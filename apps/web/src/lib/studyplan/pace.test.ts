@@ -19,7 +19,7 @@ describe('studyplan/pace', () => {
 
 	for (const c of fixture.cases) {
 		it(c.name, () => {
-			expect(planPace(c.input as PaceInput)).toEqual(c.expect);
+			expect(planPace(c.input as unknown as PaceInput)).toEqual(c.expect);
 		});
 	}
 });

@@ -109,6 +109,7 @@ export const ROUTE_FEATURES: Record<string, string> = {
 	lookups: 'lookups',
 	notebook: 'notebook',
 	p: 'routing',
+	plan: 'studyplan',
 	practice: 'features/practice',
 	reader: 'features/reader',
 	register: 'account',

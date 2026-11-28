@@ -10,7 +10,7 @@ This wiki has five parts. Pick the one that matches why you are here.
 - [Finding your way](Finding-your-way): the top bar, the phone menu, the workspace and account menus, the home page.
 - [Workspaces and languages](Workspaces-and-languages)
 - [Searching and entries](Searching-and-entries): search, radical and part lookup, entries, notes, lookup history.
-- [Flashcards: study sessions](Flashcards-study-sessions), [Decks, limits and vacation](Flashcards-decks-limits-vacation), [Daily goals](Daily-goals), [Reminders](Reminders), [Scheduling and the FSRS optimizer](Scheduling-and-FSRS)
+- [Flashcards: study sessions](Flashcards-study-sessions), [Decks, limits and vacation](Flashcards-decks-limits-vacation), [Daily goals](Daily-goals), [Study plan](Study-plan), [Reminders](Reminders), [Scheduling and the FSRS optimizer](Scheduling-and-FSRS)
 - [Reader](Reader), [Grammar lessons](Grammar-lessons) and [Scripts: kana, Hangul, Cyrillic](Scripts-trainer)
 - [Practice and drills](Practice-and-drills) and the [mistake notebook](Mistake-notebook)
 - [Journal and AI providers](Journal-and-AI)

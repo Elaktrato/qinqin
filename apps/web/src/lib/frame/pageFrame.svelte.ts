@@ -79,7 +79,9 @@ const ROUTE_TITLES: Record<string, () => string> = {
 	// Practice is a section only while a drill applies; its pages keep their title without one.
 	'/practice': () => t('features.practice.title'),
 	// The mistake notebook (#227) is no section; its pages keep its title.
-	'/notebook': () => t('study.notebook.title')
+	'/notebook': () => t('study.notebook.title'),
+	// The study plan (#226) is no section either.
+	'/plan': () => t('study.plan.title')
 };
 
 /**
