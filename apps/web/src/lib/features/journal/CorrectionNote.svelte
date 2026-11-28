@@ -3,7 +3,8 @@
 	// one line naming kind, category and the change; expanded it shows the
 	// category, what was written, the fix in --readable-good and why. The
 	// model's text is rendered as text only. The kind is a shape (filled dot
-	// vs ring) plus the visually hidden word, never colour alone.
+	// vs ring) plus the visually hidden word, never colour alone. A mistake the
+	// learner marked as not a mistake (#298) is a dashed ring, "Not a mistake".
 	import { t } from '$lib/i18n';
 	import { categoryLabel, type Correction } from './corrections';
 
@@ -13,7 +14,8 @@
 		onopen,
 		explanationLang,
 		studyLang,
-		id
+		id,
+		notMistake = false
 	}: {
 		correction: Correction;
 		open: boolean;
@@ -21,10 +23,12 @@
 		explanationLang: string;
 		studyLang: string;
 		id: string;
+		notMistake?: boolean;
 	} = $props();
 
+	const off = $derived(notMistake && correction.kind === 'mistake');
 	const kindLabel = $derived(
-		correction.kind === 'suggestion' ? t('journal.kind.suggestion') : t('journal.kind.mistake')
+		off ? t('journal.kind.notMistake') : correction.kind === 'suggestion' ? t('journal.kind.suggestion') : t('journal.kind.mistake')
 	);
 	const category = $derived(categoryLabel(correction.annotation.category));
 </script>
@@ -39,7 +43,7 @@
 >
 	<span class="visually-hidden">{kindLabel}: </span>
 	<span class="category"
-		><span class="dot" data-shape={correction.kind === 'suggestion' ? 'ring' : 'filled'} aria-hidden="true"
+		><span class="dot" data-shape={off ? 'dashed' : correction.kind === 'suggestion' ? 'ring' : 'filled'} aria-hidden="true"
 		></span>{category}</span
 	>
 	{#if open}
@@ -103,6 +107,9 @@
 	.dot[data-shape='ring'] {
 		border: 1px solid var(--grade-easy);
 	}
+	.dot[data-shape='dashed'] {
+		border: 1px dashed var(--readable-muted);
+	}
 	.one-line,
 	.fix {
 		display: block;
@@ -138,7 +145,8 @@
 		.dot[data-shape='filled'] {
 			background: CanvasText;
 		}
-		.dot[data-shape='ring'] {
+		.dot[data-shape='ring'],
+		.dot[data-shape='dashed'] {
 			border-color: CanvasText;
 		}
 	}

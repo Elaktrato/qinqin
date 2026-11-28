@@ -56,7 +56,17 @@ describe('corrections', () => {
 			listOnly: [b],
 			missing: [c]
 		});
-		expect(correctionCounts(list)).toEqual({ mistakes: 1, suggestions: 1 });
+		expect(correctionCounts(list)).toEqual({ mistakes: 1, suggestions: 1, notMistakes: 0 });
+	});
+
+	it('a mistake marked not a mistake (#298) leaves the mistakes; a mark on a suggestion counts nowhere', () => {
+		const list = corrections(review([a, b]), {
+			placed: [{ annotation: a, start: 0, end: 1 }],
+			listOnly: [b],
+			missing: []
+		});
+		expect(correctionCounts(list, [a.id])).toEqual({ mistakes: 0, suggestions: 1, notMistakes: 1 });
+		expect(correctionCounts(list, [b.id])).toEqual({ mistakes: 1, suggestions: 1, notMistakes: 0 });
 	});
 
 	it('pages forward and back and stops at the ends', () => {
