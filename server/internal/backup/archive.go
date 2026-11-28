@@ -769,6 +769,10 @@ func ownSentenceLineOK(b []byte) bool {
 		src.Start < 0 || src.Start >= src.End || src.End > sentences.MaxSourceOffset) {
 		return false // the live rule of a source (#280, reader/sentence-sources.json)
 	}
+	if m := s.TranslationAI; m != nil && (m.Provider == "" || m.Model == "" || len(m.Provider) > 64 || len(m.Model) > 200 ||
+		strings.TrimSpace(s.Translation) == "" || utf8.RuneCountInString(s.Translation) > sentences.MaxTranslationRunes) {
+		return false // the live rule of an AI translation (#184, cards/read-sentence.json)
+	}
 	if s.AI == nil {
 		return true
 	}

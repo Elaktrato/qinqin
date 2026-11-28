@@ -583,6 +583,20 @@ describe("card commands", () => {
       ]);
     });
 
+    it("leaves the word's Read the sentence cards (#184): they are the learner's own cards", async () => {
+      const read: StudyCard = {
+        id: "c-read-42",
+        kind: "read",
+        entryId: 42,
+        sentenceId: 9,
+        deckIds: ["deck-1"],
+        createdAt: "2026-01-04T00:00:00Z",
+      };
+      serve([vocab, companion, read]);
+      await deleteCards(ctx.session.study, WORKSPACE_ID, ["c-vocab-42"]);
+      expect(deletedKeys().sort()).toEqual(["card:c-vocab-42", "card:c-writing-42"].sort());
+    });
+
     it("tombstones companions and duplicates before the vocab row it was asked for", async () => {
       serve([vocab, companion, dupe]);
       await deleteCards(ctx.session.study, WORKSPACE_ID, ["c-vocab-42"]);

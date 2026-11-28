@@ -5,7 +5,7 @@
 // whenever such a word is looked up. No limit per word (owner).
 
 import { compareCanonical } from '$lib/studycore/canonical';
-import type { StudyCard } from '$lib/studycore/types';
+import { GENERAL_DECK_ID, type StudyCard } from '$lib/studycore/types';
 import type { SentenceSourceRequest } from '$lib/api/types';
 import { adoptSource, wantsSource, type SourcedSentence } from './sentence';
 
@@ -30,6 +30,12 @@ export function sameSentence<T extends { id: number; hanzi: string }>(list: read
 	return list.find((s) => normalizeSentence(s.hanzi) === wanted) ?? null;
 }
 
+/**
+ * The kinds a saved sentence becomes: Word Salad (`sentence`, #279) or Read the
+ * sentence (`read`, #184, docs/contracts/cards/read-sentence.json `plan`).
+ */
+export type SentenceCardKind = 'sentence' | 'read';
+
 /** What a new sentence card takes from the word's canonical vocab card. */
 export interface CardPart {
 	deckIds: string[];
@@ -45,15 +51,18 @@ export type SavePlan =
 /**
  * planSentenceSave decides what saving `text` for the entry does, from the
  * sentences the learner sees on it and the workspace's cards (contract
- * `plan`).
+ * `plan`). A Word Salad card needs the word in study; a read card (#184) of a
+ * word not in study goes to General.
  */
 export function planSentenceSave({
+	kind = 'sentence',
 	entryId,
 	entryKind,
 	text,
 	sentences,
 	cards
 }: {
+	kind?: SentenceCardKind;
 	entryId: number;
 	entryKind: string;
 	text: string;
@@ -63,13 +72,16 @@ export function planSentenceSave({
 	const wanted = normalizeSentence(text);
 	if (entryKind === 'character' || wanted === '') return { action: 'none' };
 	const vocab = cards.filter((c) => c.kind === 'vocab' && c.entryId === entryId).sort(compareCanonical)[0];
-	if (vocab === undefined) return { action: 'none' };
-	const card: CardPart | null = vocab.skipKinds?.includes('sentence')
-		? null
-		: { deckIds: [...vocab.deckIds], ...(vocab.written !== undefined ? { written: vocab.written } : {}) };
+	if (vocab === undefined && kind === 'sentence') return { action: 'none' };
+	const card: CardPart | null =
+		vocab === undefined
+			? { deckIds: [GENERAL_DECK_ID] }
+			: vocab.skipKinds?.includes(kind)
+				? null
+				: { deckIds: [...vocab.deckIds], ...(vocab.written !== undefined ? { written: vocab.written } : {}) };
 	const same = sameSentence(sentences, wanted);
 	if (same === null) return { action: 'save', text: wanted, card };
-	const carded = cards.some((c) => c.kind === 'sentence' && c.entryId === entryId && c.sentenceId === same.id);
+	const carded = cards.some((c) => c.kind === kind && c.entryId === entryId && c.sentenceId === same.id);
 	if (carded || card === null) return { action: 'already', sentenceId: same.id };
 	return { action: 'card', sentenceId: same.id, card };
 }
@@ -107,7 +119,7 @@ export interface SaveDeps {
 	addCard(
 		workspaceId: number,
 		entryId: number,
-		opts: { kind: 'sentence'; sentenceId: number; deckIds: string[]; written?: string }
+		opts: { kind: SentenceCardKind; sentenceId: number; deckIds: string[]; written?: string }
 	): Promise<unknown>;
 }
 
@@ -124,8 +136,9 @@ export type SaveOutcome =
  */
 export async function saveBookSentence(
 	deps: SaveDeps,
-	req: { workspaceId: number; entryId: number; entryKind: string; text: string; source?: SentenceSourceRequest }
+	req: { workspaceId: number; entryId: number; entryKind: string; text: string; source?: SentenceSourceRequest; kind?: SentenceCardKind }
 ): Promise<SaveOutcome> {
+	const kind = req.kind ?? 'sentence';
 	if (req.entryKind === 'character' || normalizeSentence(req.text) === '') return { outcome: 'none' };
 	const cards = await deps.cards(req.workspaceId);
 	const pre = planSentenceSave({ ...req, sentences: [], cards });
@@ -143,14 +156,14 @@ export async function saveBookSentence(
 		case 'already':
 			return { outcome: 'already', sentenceId: plan.sentenceId };
 		case 'card':
-			await deps.addCard(req.workspaceId, req.entryId, { kind: 'sentence', sentenceId: plan.sentenceId, ...plan.card });
+			await deps.addCard(req.workspaceId, req.entryId, { kind, sentenceId: plan.sentenceId, ...plan.card });
 			return { outcome: 'saved', sentenceId: plan.sentenceId };
 		case 'save': {
 			const created = req.source
 				? await deps.addSentence(req.entryId, plan.text, req.source)
 				: await deps.addSentence(req.entryId, plan.text);
 			if (plan.card === null) return { outcome: 'savedNoCard', sentenceId: created.id };
-			await deps.addCard(req.workspaceId, req.entryId, { kind: 'sentence', sentenceId: created.id, ...plan.card });
+			await deps.addCard(req.workspaceId, req.entryId, { kind, sentenceId: created.id, ...plan.card });
 			return { outcome: 'saved', sentenceId: created.id };
 		}
 	}

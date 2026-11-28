@@ -11,9 +11,12 @@ describe('sentenceCardIds (#279)', () => {
 			card({ id: 'b', sentenceId: 4 }),
 			card({ id: 'c', kind: 'vocab', sentenceId: 3 }),
 			card({ id: 'd', entryId: 8, sentenceId: 3 }),
-			card({ id: 'e', kind: 'cloze', sentenceId: 3 })
+			card({ id: 'e', kind: 'cloze', sentenceId: 3 }),
+			card({ id: 'f', kind: 'read', sentenceId: 3 }),
+			card({ id: 'g', kind: 'read', sentenceId: 4 })
 		];
-		expect(sentenceCardIds(cards, 7, 3)).toEqual(['a']);
+		// Read the sentence cards (#184) of that sentence go with it too.
+		expect(sentenceCardIds(cards, 7, 3)).toEqual(['a', 'f']);
 	});
 });
 

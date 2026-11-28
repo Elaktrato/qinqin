@@ -94,7 +94,8 @@ func v2Segments() []segment {
 			extra: byLanguage, encode: encodeOverlay},
 		segment{coll: "sentences", table: "sentences", stamp: "updated_at", tomb: true,
 			cols: "id, entry_id, source_pack, user_id, hanzi, pinyin, translation, updated_at, deleted_at, ai_provider, ai_model, " +
-				"source_kind, source_book_id, source_title, source_chapter, source_paragraph, source_start, source_end",
+				"source_kind, source_book_id, source_title, source_chapter, source_paragraph, source_start, source_end, " +
+				"translation_ai_provider, translation_ai_model",
 			extra: byLanguage, encode: encodeSentence},
 		segment{coll: "events", table: "study_events", stamp: "updated_at",
 			cols: "id, workspace_id, device, ts, type, payload, updated_at",
@@ -318,11 +319,13 @@ func encodeOverlay(sc scanner) (string, int64, []byte, error) {
 	return marshalRow(updated, rowid, o)
 }
 
-// syncSentence is a sentence row of the pull: `source` is always present
-// (null without one, #280), as every key of a pull row is.
+// syncSentence is a sentence row of the pull: `source` (#280) and
+// `translationAi` (#184) are always present (null without one), as every key
+// of a pull row is.
 type syncSentence struct {
 	model.Sentence
-	Source *model.SentenceSource `json:"source"`
+	Source        *model.SentenceSource `json:"source"`
+	TranslationAI *model.SentenceAI     `json:"translationAi"`
 }
 
 func encodeSentence(sc scanner) (string, int64, []byte, error) {
@@ -334,9 +337,14 @@ func encodeSentence(sc scanner) (string, int64, []byte, error) {
 	var aiProvider, aiModel string
 	var src model.SentenceSource
 	var srcBook sql.NullInt64
+	var trProvider, trModel string
 	if err := sc.Scan(&rowid, &s.ID, &s.EntryID, &s.SourcePack, &owner, &s.Hanzi, &s.Pinyin, &s.Translation, &updated, &deleted, &aiProvider, &aiModel,
-		&src.Kind, &srcBook, &src.Title, &src.Chapter, &src.Paragraph, &src.Start, &src.End); err != nil {
+		&src.Kind, &srcBook, &src.Title, &src.Chapter, &src.Paragraph, &src.Start, &src.End, &trProvider, &trModel); err != nil {
 		return "", 0, nil, err
+	}
+	var trMark *model.SentenceAI
+	if trProvider != "" || trModel != "" { // a translation an AI wrote (#184)
+		trMark = &model.SentenceAI{Provider: trProvider, Model: trModel}
 	}
 	var source *model.SentenceSource
 	if src.Kind != "" { // a sentence saved from the reader (#280)
@@ -360,7 +368,7 @@ func encodeSentence(sc scanner) (string, int64, []byte, error) {
 	if s.DeletedAt, err = parseDeleted(deleted); err != nil {
 		return "", 0, nil, err
 	}
-	return marshalRow(updated, rowid, syncSentence{Sentence: s, Source: source})
+	return marshalRow(updated, rowid, syncSentence{Sentence: s, Source: source, TranslationAI: trMark})
 }
 
 func encodeEvent(sc scanner) (string, int64, []byte, error) {

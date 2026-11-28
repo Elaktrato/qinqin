@@ -38,6 +38,11 @@ export interface Sentence {
 	credit?: SentenceCredit | null;
 	/** Where the reader saved an own sentence (#280); absent for every other sentence. */
 	source?: SentenceSource | null;
+	/**
+	 * Who wrote an own sentence's translation when an AI did (#184, Read the sentence, with the learner's own key);
+	 * absent for a typed translation and every other sentence.
+	 */
+	translationAi?: SentenceAi | null;
 }
 
 /**

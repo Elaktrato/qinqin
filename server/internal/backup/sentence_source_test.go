@@ -55,3 +55,40 @@ func TestRestoreMapsTheSentenceSourceToTheRestoredBook(t *testing.T) {
 		}
 	}
 }
+
+// An own sentence's AI translation mark (#184) goes into the backup and a
+// restore keeps it; a typed translation has none.
+func TestRestoreKeepsTheTranslationMark(t *testing.T) {
+	a, err := Open(writeZip(t, sampleFiles(t), zopts{}))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer a.Close()
+	tg, _ := sampleTarget(t)
+	if _, _, err := Restore(context.Background(), deps(tg.baseWorld), tg.UID, 0, a, Options{}); err != nil {
+		t.Fatalf("Restore: %v", err)
+	}
+	var provider, model string
+	if err := tg.DB.QueryRow(`SELECT translation_ai_provider, translation_ai_model FROM sentences
+		WHERE user_id = ? AND hanzi = '你好，世界。' AND deleted_at IS NULL`, tg.UID).Scan(&provider, &model); err != nil {
+		t.Fatal(err)
+	}
+	if provider != "anthropic" || model != "claude-sample" {
+		t.Fatalf("restored mark = %q %q", provider, model)
+	}
+	if _, err := tg.DB.Exec(`INSERT INTO sentences (entry_id, source_pack, user_id, hanzi, pinyin, translation, updated_at)
+		SELECT entry_id, '', user_id, '谢谢。', '', 'Thanks.', updated_at FROM sentences
+		WHERE user_id = ? AND hanzi = '你好，世界。'`, tg.UID); err != nil {
+		t.Fatal(err)
+	}
+	data, _ := exportBytes(t, tg.baseWorld, tg.UID)
+	got := string(mustUnzip(t, data)[PartName(NameSentences, 1)])
+	if !strings.Contains(got, `"translationAi":{"provider":"anthropic","model":"claude-sample"}`) {
+		t.Errorf("export lacks the mark:\n%s", got)
+	}
+	for _, line := range strings.Split(strings.TrimSpace(got), "\n") {
+		if strings.Contains(line, "谢谢") && strings.Contains(line, "translationAi") {
+			t.Errorf("a typed translation carries a mark: %s", line)
+		}
+	}
+}
