@@ -34,7 +34,8 @@
       "en": "The sounds of Japanese"
      },
      "focus": "listening",
-     "test": false
+     "test": false,
+     "characters": []
     },
     {
      "id": "ja-start-hiragana",
@@ -44,7 +45,8 @@
      "scripts": [
       "hiragana"
      ],
-     "test": false
+     "test": false,
+     "characters": []
     },
     {
      "id": "ja-start-katakana",
@@ -54,7 +56,8 @@
      "scripts": [
       "katakana"
      ],
-     "test": false
+     "test": false,
+     "characters": []
     }
    ]
   },
@@ -146,7 +149,9 @@
       "本",
       "漢",
       "字",
-      "辞"
+      "辞",
+      "員",
+      "勤"
      ],
      "text": {
       "title": "はじめまして",
@@ -193,7 +198,9 @@
       "風",
       "電",
       "気",
-      "東"
+      "東",
+      "箱",
+      "段"
      ],
      "text": {
       "title": "トイレはどこですか",
@@ -236,7 +243,8 @@
       "親",
       "兄",
       "弟",
-      "姉"
+      "姉",
+      "同"
      ],
      "text": {
       "title": "私の家族",
@@ -285,7 +293,9 @@
       "万",
       "八",
       "朝",
-      "明"
+      "明",
+      "号",
+      "度"
      ],
      "text": {
       "title": "毎日五つ",
@@ -370,7 +380,10 @@
       "野",
       "果",
       "御",
-      "飯"
+      "飯",
+      "台",
+      "位",
+      "所"
      ],
      "text": {
       "title": "朝ごはんと晩ごはん",
@@ -453,7 +466,9 @@
       "青",
       "靴",
       "財",
-      "銀"
+      "銀",
+      "洋",
+      "押"
      ],
      "text": {
       "title": "かばんを買います",
@@ -504,7 +519,10 @@
       "館",
       "地",
       "便",
-      "局"
+      "局",
+      "関",
+      "交",
+      "建"
      ],
      "text": {
       "title": "私の町",
@@ -552,7 +570,8 @@
       "験",
       "夏",
       "宿",
-      "留"
+      "留",
+      "徒"
      ],
      "text": {
       "title": "日本語の授業",
@@ -599,7 +618,8 @@
       "冬",
       "雪",
       "天",
-      "晴"
+      "晴",
+      "庭"
      ],
      "text": {
       "title": "日本の季節",
@@ -651,7 +671,8 @@
       "歯",
       "西",
       "南",
-      "北"
+      "北",
+      "疲"
      ],
      "text": {
       "title": "病院で",
@@ -694,7 +715,8 @@
       "雑",
       "九",
       "土",
-      "火"
+      "火",
+      "絵"
      ],
      "text": {
       "title": "土曜日と日曜日",
@@ -728,12 +750,10 @@
       "ja-grammar:n4-no-koto"
      ],
      "characters": [
-      "度",
       "最",
       "回",
       "突",
       "代",
-      "同",
       "以",
       "常",
       "次",
@@ -850,7 +870,6 @@
       "集",
       "力",
       "抜",
-      "押",
       "打",
       "進",
       "流"
@@ -922,7 +941,6 @@
       "死",
       "声",
       "命",
-      "疲",
       "身",
       "調",
       "首",
@@ -960,15 +978,12 @@
       "ja-grammar:n4-sugiru"
      ],
      "characters": [
-      "位",
       "君",
       "別",
       "他",
       "絶",
       "必",
       "勝",
-      "段",
-      "箱",
       "米"
      ],
      "text": {
@@ -995,7 +1010,6 @@
       "ja-grammar:n4-te-iku-kuru"
      ],
      "characters": [
-      "所",
       "特",
       "途",
       "側",
@@ -1003,7 +1017,8 @@
       "席",
       "正",
       "居",
-      "込"
+      "込",
+      "折"
      ],
      "text": {
       "title": "図書館への道",
@@ -1031,7 +1046,6 @@
      "characters": [
       "彼",
       "許",
-      "関",
       "係",
       "束",
       "形",
@@ -1042,7 +1056,7 @@
       "迎",
       "良",
       "告",
-      "交"
+      "式"
      ],
      "text": {
       "title": "誕生日のプレゼント",
@@ -1083,8 +1097,7 @@
       "景",
       "太",
       "陽",
-      "吹",
-      "台"
+      "吹"
      ],
      "text": {
       "title": "日本の秋",
@@ -1148,7 +1161,6 @@
       "ja-grammar:n4-te-aru"
      ],
      "characters": [
-      "員",
       "件",
       "責",
       "成",
@@ -1190,11 +1202,11 @@
       "例",
       "値",
       "文",
-      "徒",
       "研",
       "究",
       "組",
-      "科"
+      "科",
+      "制"
      ],
      "text": {
       "title": "留学の思い出",
@@ -1235,7 +1247,8 @@
       "犯",
       "和",
       "様",
-      "権"
+      "権",
+      "盗"
      ],
      "text": {
       "title": "公園のルール",
@@ -1398,7 +1411,6 @@
       "浮",
       "訪",
       "到",
-      "建",
       "京"
      ],
      "text": {
@@ -1424,7 +1436,6 @@
       "ja-grammar:n4-yasui-nikui"
      ],
      "characters": [
-      "絵",
       "破",
       "投",
       "品",
@@ -1433,7 +1444,8 @@
       "類",
       "堂",
       "掛",
-      "精"
+      "精",
+      "割"
      ],
      "text": {
       "title": "私の趣味",
@@ -1492,7 +1504,6 @@
       "ja-grammar:n3-wake-dewa-nai"
      ],
      "characters": [
-      "庭",
       "宅"
      ]
     },
@@ -1602,7 +1613,6 @@
       "ja-grammar:n3-ni-taishite"
      ],
      "characters": [
-      "割",
       "処"
      ]
     },
@@ -1661,8 +1671,7 @@
      ],
      "characters": [
       "工",
-      "列",
-      "式"
+      "列"
      ]
     },
     {
@@ -1697,7 +1706,8 @@
      "grammar": [
       "ja-grammar:n3-question-temo",
       "ja-grammar:n3-ba-hodo"
-     ]
+     ],
+     "characters": []
     },
     {
      "id": "n3-transport",
@@ -1731,8 +1741,7 @@
      ],
      "characters": [
       "福",
-      "観",
-      "洋"
+      "観"
      ]
     },
     {
@@ -1767,7 +1776,8 @@
      "grammar": [
       "ja-grammar:n3-mama",
       "ja-grammar:n3-zuni-naide"
-     ]
+     ],
+     "characters": []
     },
     {
      "id": "n3-school",
@@ -1818,7 +1828,6 @@
      ],
      "characters": [
       "務",
-      "勤",
       "職"
      ]
     },
@@ -1854,9 +1863,7 @@
       "ja-grammar:n3-shika-nai",
       "ja-grammar:n3-tte"
      ],
-     "characters": [
-      "号"
-     ]
+     "characters": []
     },
     {
      "id": "n3-media",
@@ -1872,9 +1879,7 @@
       "ja-grammar:n3-you-to-suru",
       "ja-grammar:n3-ni-yoru-to"
      ],
-     "characters": [
-      "制"
-     ]
+     "characters": []
     },
     {
      "id": "n3-science",
@@ -1887,7 +1892,8 @@
      ],
      "grammar": [
       "ja-grammar:n3-kakeru"
-     ]
+     ],
+     "characters": []
     },
     {
      "id": "n3-society",
@@ -1918,7 +1924,6 @@
       "ja-grammar:n3-phase-verbs"
      ],
      "characters": [
-      "盗",
       "官"
      ]
     },
@@ -1933,7 +1938,8 @@
      ],
      "grammar": [
       "ja-grammar:n3-totan-ni"
-     ]
+     ],
+     "characters": []
     },
     {
      "id": "n3-arts",
@@ -1946,7 +1952,8 @@
      ],
      "grammar": [
       "ja-grammar:n3-te-kara-de-nai-to"
-     ]
+     ],
+     "characters": []
     },
     {
      "id": "n3-sports",
@@ -1959,7 +1966,8 @@
      ],
      "grammar": [
       "ja-grammar:n3-ni-chigai-nai"
-     ]
+     ],
+     "characters": []
     },
     {
      "id": "n3-clothes",
@@ -1972,7 +1980,8 @@
      ],
      "grammar": [
       "ja-grammar:n3-towa-kagiranai"
-     ]
+     ],
+     "characters": []
     },
     {
      "id": "n3-time",
@@ -1986,9 +1995,7 @@
      "grammar": [
       "ja-grammar:n3-kuse-ni"
      ],
-     "characters": [
-      "折"
-     ]
+     "characters": []
     },
     {
      "id": "n3-numbers",
@@ -2001,7 +2008,8 @@
      ],
      "grammar": [
       "ja-grammar:n3-hodo-nai"
-     ]
+     ],
+     "characters": []
     },
     {
      "id": "n3-thinking",
@@ -2013,7 +2021,8 @@
      ],
      "grammar": [
       "ja-grammar:n3-ppoi-rashii"
-     ]
+     ],
+     "characters": []
     },
     {
      "id": "n3-actions",
@@ -2026,7 +2035,8 @@
      ],
      "grammar": [
       "ja-grammar:n3-ki-ga-suru"
-     ]
+     ],
+     "characters": []
     },
     {
      "id": "n3-qualities",
@@ -2038,7 +2048,8 @@
      ],
      "grammar": [
       "ja-grammar:n3-marude-you-da"
-     ]
+     ],
+     "characters": []
     },
     {
      "id": "n3-greetings",
@@ -2052,7 +2063,8 @@
      "grammar": [
       "ja-grammar:n3-koto-ka",
       "ja-grammar:n3-kenjougo"
-     ]
+     ],
+     "characters": []
     },
     {
      "id": "n3-events",
@@ -2066,7 +2078,8 @@
      ],
      "grammar": [
       "ja-grammar:n3-mono-ka"
-     ]
+     ],
+     "characters": []
     }
    ]
   }
