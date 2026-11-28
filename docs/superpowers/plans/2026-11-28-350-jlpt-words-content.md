@@ -222,15 +222,29 @@ out → N1 and N1 → N2 moves follow from the refitted cuts; the second pass an
      ≈ N3, 94.1 % within; above 作り方, 切り, 焼き, スープ; unglossed 切り): the segmenter reads 切り始めた as the noun
      切り (きり), which the review junked (the teachers judged the particle-like きり). Every other text at its level.
 
-## Pending / follow-ups
+## Downstream fix (the coordinator's second direction, 2026-11-28)
 
-1. **ja-n4-cooking** (graded, #231): gloss 切り始める, reword, or keep 切り/きり in the list (it is a word: きりがない,
-   ≈ N2–N3); or teach the segmenter that 切り始める is 切る + 始める (the #223 lemmatiser finding).
-2. **ja-course texts n4-work, n4-hobbies** exceed four new words with the new list (#223 owner).
-3. みんな shows as みな: the entry 皆 lists みな first and is usually kana; the display rule takes the first kana
+The full Go suite could not stay red, so the downstream texts were edited with the smallest change (the coordinator
+asked for it; it holds the text slot here):
+- graded `ja-n4-cooking`: 「野菜を切り始めた」 → 「まず野菜を切った」 (切り stays junked; reading 切り始める as 切る + 始める is
+  #351); `ja-n3-part-time`: glosses for パン屋 and 関わる (an unglossed above-level word fails the check; 屋 is junked,
+  関わる ≈ N2 now), text unchanged.
+- ja-course `n4-work` and `n4-hobbies`: 担当, 責任, 物語, 作品, 勝負 replaced or dropped; grammar points kept (お持ちします,
+  置いてある; 描きにくい/描きやすい). 4 and 2 new words.
+- Two teacher agents (the list-review personas A and B) checked only the changed sentences: all OK except 「本の絵」
+  (both: unclear); B's 「本に出てくる人や動物の絵」 applied. Recorded in `server/internal/library/sources/graded/texts/
+  REVIEW.md` and `plugins/data/ja-course/REVIEW.md`.
+- Re-run on a freshly seeded scratch database: `TestEveryTextIsAtItsLevel` pass (ja-n4-cooking ≈ N4, 95.6 %),
+  `TestEveryTextIsAtItsLevelSeeded` pass, `TestBundledCoursesRealFill` pass (0 unplaced, every text within four new
+  words), `TestBundledCourses` pass.
+
+## Follow-ups (for the handoff)
+
+1. #351: read 切り始める (and other masu-stem + 始める forms) through the lemmatiser.
+2. みんな shows as みな: the entry 皆 lists みな first and is usually kana; the display rule takes the first kana
    reading. A list form or a reading-order rule would be a separate change.
-4. A person's review of `floor.tsv`, `junk.tsv` and the core additions.
-5. 両側 at ≈ N1 (teachers: N3) and other too-hard non-core words: the floor only raises; an upper-bound list would be
+3. A person's review of `floor.tsv`, `junk.tsv` and the core additions.
+4. 両側 at ≈ N1 (teachers: N3) and other too-hard non-core words: the floor only raises; an upper-bound list would be
    a new rule.
 
 ## Gates (2026-11-28, Node 26.13.1)
