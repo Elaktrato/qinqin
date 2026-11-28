@@ -26,8 +26,11 @@ import {
 	matchRank,
 	matchWords,
 	levelFor,
+	listEntry,
 	parseAnchors,
 	parseCore,
+	parseFloor,
+	parseJunk,
 	parseGrammar,
 	parseJMdict,
 	parseJiten,
@@ -71,6 +74,9 @@ const JMDICT = `<?xml version="1.0" encoding="UTF-8"?>
 <!ENTITY suf "suffix">
 <!ENTITY sl "manga slang">
 <!ENTITY prt "particle">
+<!ENTITY obs "obsolete term">
+<!ENTITY derog "derogatory">
+<!ENTITY aux-v "auxiliary verb">
 ]>
 <JMdict>
 ${[
@@ -101,7 +107,12 @@ ${[
 	entry(125, k('初めまして'), r('はじめまして'), '<sense><pos>&exp;</pos><gloss>nice to meet you</gloss></sense>'),
 	entry(126, r('なんです'), '<sense><pos>&exp;</pos><gloss>it is that</gloss></sense>'),
 	entry(127, r('やばい'), '<sense><pos>&n;</pos><misc>&sl;</misc><gloss>awesome</gloss></sense>'),
-	entry(128, r('ね'), '<sense><pos>&prt;</pos><gloss>right?</gloss></sense>')
+	entry(128, r('ね'), '<sense><pos>&prt;</pos><gloss>right?</gloss></sense>'),
+	entry(129, k('寇する'), r('こうする'), sense('to invade', 'obs')),
+	entry(130, r('やがる'), '<sense><pos>&aux-v;</pos><misc>&derog;</misc><gloss>to have the nerve to</gloss></sense>'),
+	// Two entries share 駆ける/かける; the first outranks the second in the importer (news1 nf14 against nf23).
+	entry(131, '<k_ele><keb>翔る</keb><ke_pri>news1</ke_pri><ke_pri>nf14</ke_pri></k_ele>', k('駆ける'), r('かける', '<re_pri>news1</re_pri><re_pri>nf14</re_pri>'), sense('to soar')),
+	entry(132, '<k_ele><keb>駆ける</keb><ke_pri>nf23</ke_pri></k_ele>', k('駈ける'), r('かける', '<re_pri>nf23</re_pri>'), sense('to run'))
 ].join('\n')}
 </JMdict>
 `;
@@ -168,7 +179,7 @@ test('parseJiten groups the rows of one rank, ranks ascending', () => {
 
 test('parseJMdict reads forms, readings, flags, usually-kana and priority', () => {
 	const entries = parseJMdict(JMDICT);
-	assert.equal(entries.length, 28);
+	assert.equal(entries.length, 32);
 	assert.equal(entries.find((e) => e.seq === 117).expOnly, true); // the second sense inherits exp
 	assert.equal(entries.find((e) => e.seq === 104).expOnly, false);
 	const suru = entries.find((e) => e.seq === 101);
@@ -214,6 +225,16 @@ test('wordEntry writes a kanji word as {form, reading} and a kana-only word as i
 	assert.deepEqual(wordEntry(bySeq(116)), { form: '事', reading: 'こと' }); // not the search-only 縡
 });
 
+test('listEntry names an entry by a form the importer resolves to it when its head form is shared (#350)', () => {
+	const { entries, index } = fixture();
+	const bySeq = (n) => entries.find((e) => e.seq === n);
+	// 駆ける/かける is also a form of 131, which the importer ranks first: the list names 132 by 駈ける.
+	assert.deepEqual(listEntry(bySeq(132), index), { form: '駈ける', reading: 'かける' });
+	assert.deepEqual(listEntry(bySeq(131), index), { form: '翔る', reading: 'かける' }); // its head is its own
+	assert.deepEqual(listEntry(bySeq(103), index), { form: '日本', reading: 'にほん' }); // not shared: the head
+	assert.equal(listEntry(bySeq(105), index), 'テレビ');
+});
+
 // ---- the rules
 
 test('kanjiLevel: the hardest jōyō kanji wins; kana, usually-kana, ateji and non-jōyō spellings have none', () => {
@@ -255,7 +276,7 @@ test('priorityLift: basic (ichi1) words in nf01–nf06 two levels, in nf07–nf1
 });
 
 /** prepared builds a prepared word by hand: rank, kanji level, cap, priority, register floor. */
-const prepared = (o) => ({ rank: 1, k: null, lift: 0, pri: false, floor: false, fn: true, drop: null, core: null, news: false, ...o });
+const prepared = (o) => ({ rank: 1, k: null, lift: 0, pri: false, floor: false, min: null, fn: true, drop: null, core: null, news: false, ...o });
 
 test('levelFor: frequency first; kanji raise by one at most and never a priority word; lifts, floors and the core', () => {
 	const t = TEST_THRESHOLDS;
@@ -273,6 +294,10 @@ test('levelFor: frequency first; kanji raise by one at most and never a priority
 	assert.equal(levelFor(prepared({ rank: 2, fn: true }), t), 0); // kana function words (は, これ) can be ≈ N5
 	assert.equal(levelFor(prepared({ rank: 99, lift: 1, pri: true }), t), null); // beyond R1 without the newspaper tag: out
 	assert.equal(levelFor(prepared({ rank: 1, floor: true }), t), 2); // slang, interjections: ≈ N3 or harder
+	assert.equal(levelFor(prepared({ rank: 1, fn: true, floor: true }), t), 2); // a derogatory pronoun (あいつ) too
+	assert.equal(levelFor(prepared({ rank: 1, min: 3 }), t), 3); // the reviewed floor list (殺す, 魔法): no easier than its level
+	assert.equal(levelFor(prepared({ rank: 13, min: 2 }), t), 3); // never easier than the estimate
+	assert.equal(levelFor(prepared({ rank: 1, min: 3, core: 0 }), t), 0); // the core still wins
 	assert.equal(levelFor(prepared({ rank: 1, drop: 'noise' }), t), null);
 	assert.equal(levelFor(prepared({ rank: 99, drop: 'noise', core: 0 }), t), 0); // the core always applies
 	assert.equal(levelFor(prepared({ rank: 99, core: 1 }), t, { useCore: false }), null); // the estimate without it
@@ -296,6 +321,9 @@ test('dropReason: grammar, set phrases, numbers, noise and one-kana fragments go
 	assert.equal(dropReason(kana('ちょっと', 'adv'), ctx), null);
 	assert.equal(dropReason(bySeq(118), ctx), null); // 有難う
 	assert.equal(dropReason(bySeq(126), { ...ctx, grammar: new Set([126]) }), 'grammar list'); // なんです
+	assert.equal(dropReason(bySeq(129), ctx), 'archaic'); // 寇する: first sense obsolete (#350)
+	assert.equal(dropReason({ ...bySeq(129), firstMisc: new Set(['arch']) }, ctx), 'archaic');
+	assert.equal(dropReason(bySeq(104), { ...ctx, junk: new Set([104]) }), 'junk list'); // the reviewed junk list
 });
 
 test('prepareWord reads the rules off the entry', () => {
@@ -305,6 +333,9 @@ test('prepareWord reads the rules off the entry', () => {
 	assert.deepEqual({ lift: bank.lift, pri: bank.pri, news: bank.news, floor: bank.floor }, { lift: 2, pri: true, news: true, floor: false });
 	assert.equal(prepareWord({ rank: 5, entry: bySeq(127) }, ctx).floor, true); // やばい: slang
 	assert.equal(prepareWord({ rank: 5, entry: bySeq(121) }, ctx).floor, true); // an interjection not on JMdict's basic lists
+	assert.equal(prepareWord({ rank: 5, entry: bySeq(130) }, ctx).floor, true); // やがる: derogatory (#350)
+	assert.equal(prepareWord({ rank: 5, entry: bySeq(104) }, ctx).min, null);
+	assert.equal(prepareWord({ rank: 5, entry: bySeq(104) }, { ...ctx, floorList: new Map([[104, 2]]) }).min, 2);
 	assert.equal(prepareWord({ rank: 5, entry: bySeq(104) }, { ...ctx, core: new Map([[104, 0]]) }).core, 0);
 });
 
@@ -318,6 +349,15 @@ test('parseCore, parseGrammar and parseAnchors read the project lists and report
 	const grammar = parseGrammar('# x\nなんです\nのだ\n', index);
 	assert.deepEqual([...grammar.seqs].sort(), [117, 126]);
 	assert.deepEqual(parseAnchors('# x\n天気\tてんき\tN4\n'), [{ form: '天気', reading: 'てんき', max: 1 }]);
+	const floor = parseFloor('# x\n学校\tがっこう\tN3\tviolence\nテレビ\t\tN2\n未知語\tみちご\tN3\nはし\t\tN3\n', index);
+	assert.deepEqual([...floor.levelOf], [[104, 2], [105, 3]]);
+	assert.deepEqual(floor.unmatched, ['未知語/みちご']);
+	assert.deepEqual(floor.ambiguous, ['はし']);
+	assert.throws(() => parseFloor('学校\tがっこう\tN6\n', index), /level/);
+	const junk = parseJunk('# x\n寇する\tこうする\treason\n未知語\tみちご\nはし\t\n', index);
+	assert.deepEqual([...junk.seqs], [129]);
+	assert.deepEqual(junk.unmatched, ['未知語/みちご']);
+	assert.deepEqual(junk.ambiguous, ['はし']);
 });
 
 test('buildLevels: levels easiest first, by rank; a newspaper-common word beyond R1 gets in; unmatched ranks reported', () => {
@@ -456,6 +496,8 @@ function packsDir({ jiten = true } = {}) {
 	put('lists/core.tsv', 'N5\t学校\tがっこう\nN4\t大人\tおとな\n');
 	put('lists/grammar.tsv', 'なんです\n');
 	put('lists/anchors.tsv', '学校\tがっこう\tN5\n');
+	put('lists/floor.tsv', '食べる\tたべる\tN3\n');
+	put('lists/junk.tsv', '寇する\tこうする\n');
 	return root;
 }
 

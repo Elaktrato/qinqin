@@ -44,9 +44,9 @@ Method:
    with a particle or the copula and have no form starting with a kanji:
    のだ, として), set phrases of a word, a particle and a verb (言葉を失う),
    written numbers (５分), noise (repeated letters, あああ; clipped sounds,
-   っつ, ゲッ) and one-kana fragments that are not particles (expression 201, fragment 12, grammar list 25, grammar 94, noise 34, number 97, particle 50, phrase 6).
-4. Frequency first: Jiten rank ≤ 1,288 → ≈ N5, ≤ 2,196 → ≈ N4, ≤ 4,927 → ≈ N3,
-   ≤ 7,663 → ≈ N2, ≤ 10,249 → ≈ N1; beyond that a word is not listed (but see 1).
+   っつ, ゲッ) and one-kana fragments that are not particles (archaic 6, expression 201, fragment 12, grammar list 25, grammar 94, noise 34, number 97, particle 50, phrase 6).
+4. Frequency first: Jiten rank ≤ 1,290 → ≈ N5, ≤ 2,198 → ≈ N4, ≤ 4,931 → ≈ N3,
+   ≤ 7,669 → ≈ N2, ≤ 10,256 → ≈ N1; beyond that a word is not listed (but see 1).
 5. Kanji: when the hardest JLPT kanji level of the word's written form is
    harder, the word goes ONE level harder, never more, and not at all when
    JMdict gives it any priority tag. Kana-only and usually-kana words,
@@ -72,13 +72,13 @@ checks are:
   69 at their core level, 393 (73.0%) within one level, 18 not listed;
 - 81 of 81 anchor words (scripts/jlpt-words/anchors.tsv) at or under
   their allowed level;
-- of the 723 one-kanji words, 175 (24.2%) sit at their kanji's own level;
-- of the 1,796 JLPT kanji the words use, 258 (14.4%) first appear in a word
-  at the kanji's own level, 1,530 in an easier one, 8 in a harder one;
+- of the 724 one-kanji words, 175 (24.2%) sit at their kanji's own level;
+- of the 1,796 JLPT kanji the words use, 257 (14.3%) first appear in a word
+  at the kanji's own level, 1,531 in an easier one, 8 in a harder one;
 - no level is empty.
 
 A word can be a level off; treat a level as a rough guide.
 
 Each level lists its words by Jiten rank (unranked words last). Entries are
 {"form", "reading"} for a word with a kanji form, its kana for a kana-only
-word. 9,999 words; levels: ≈ N5 509, ≈ N4 1,475, ≈ N3 3,778, ≈ N2 2,599, ≈ N1 1,638.
+word. 9,999 words; levels: ≈ N5 505, ≈ N4 1,473, ≈ N3 3,783, ≈ N2 2,598, ≈ N1 1,640.

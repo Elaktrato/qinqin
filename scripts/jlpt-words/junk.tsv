@@ -1,0 +1,6 @@
+# Entries left out of the estimated JLPT word list (#350): not vocabulary a learner studies.
+# Written for qinqin (qinqin contributors, CC BY 4.0); see NOTICE.
+# Mostly kana rows of the frequency list that matched the wrong JMdict entry (し → 梓, よし → 葦), readings that only
+# occur inside compounds, fragments and loose two-word phrases. Words whose first JMdict sense is archaic or obsolete
+# are left out by rule and need no line here.
+# One word per line: form<TAB>reading<TAB>note. The reading is empty for a kana word.

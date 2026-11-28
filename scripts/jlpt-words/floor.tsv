@@ -1,0 +1,6 @@
+# Lower bounds for the estimated JLPT word list (#350): words that may not be placed easier than the level given.
+# Written for qinqin (qinqin contributors, CC BY 4.0); see NOTICE.
+# For real words a beginner course should not teach at ≈ N5–N4 although the frequency list ranks them high: rough
+# speech, violence and crime, fantasy and fiction vocabulary, written-style connectors. Words whose first JMdict sense
+# is slang, vulgar, derogatory or colloquial get ≈ N3 by rule and need no line here.
+# One word per line: form<TAB>reading<TAB>easiest level (N4 to N1)<TAB>note. The reading is empty for a kana word.

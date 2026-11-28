@@ -1,6 +1,6 @@
-core.tsv, anchors.tsv and grammar.tsv are word lists written for qinqin by the project (the core N5/N4 textbook
-words, the anchor words of the regression check and the grammar pieces left out of the estimated JLPT word list,
-#219), released under the Creative Commons Attribution 4.0 International licence (CC BY 4.0): credit "qinqin
+core.tsv, anchors.tsv, grammar.tsv, floor.tsv and junk.tsv are word lists written for qinqin by the project (the
+core N5/N4 textbook words, the anchor words of the regression check, the grammar pieces left out of the estimated
+JLPT word list, #219, and the lower bounds and junk entries of #350), released under the Creative Commons Attribution 4.0 International licence (CC BY 4.0): credit "qinqin
 contributors, CC BY 4.0 — https://github.com/Elaktrato/qinqin". The full legal code is plugins/data/ja-lemma/LICENSE.
 They copy no published JLPT list. scripts/prepare-jlpt-words.mjs reads them to build plugins/data/jlpt-words, which
 is CC BY-SA 4.0 (an adaptation of the Jiten ranks and JMdict; CC BY 4.0 content may be adapted into it).
