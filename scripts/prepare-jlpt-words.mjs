@@ -73,25 +73,26 @@ export const TARGET_CUMULATIVE = [800, 1500, 3700, 6000, 10000];
  * fitted so the cumulative size up to each level reaches its target
  * (fitThresholds; `--calibrate` prints the fit and the checks again).
  *
- * Fitted 2026-11-28 on jiten-frequency 2026-11-12, JMdict 2026-11-11,
+ * Fitted 2026-11-28 (#350) on jiten-frequency 2026-11-12, JMdict 2026-11-11,
  * jlpt-kanji kanjiapi.dev@76aa080+kanjidic2@2026-11-11 and the project lists
- * (core 538 words after the agent review). By rank: 800 / 1,500 / 3,700 /
- * 6,000 / 8,109 words; placed (after the core, the lifts and the other
- * rules): ≈ N5 509, ≈ N4 1,475, ≈ N3 3,778, ≈ N2 2,599, ≈ N1 1,638
- * (cumulative 509 / 1,984 / 5,762 / 8,361 / 9,999). Checks (no ground truth
- * exists; see the #219 plan, "Evaluation"):
- *   - anchors (scripts/jlpt-words/anchors.tsv): 81 of 81 at or under their
- *     level (the first estimate failed most of the review's examples);
- *   - core words placed by the rules alone (the core switched off): 69 of
- *     538 exact, 393 (73.0 %) within one level, 18 not listed;
- *   - two blind teacher spot checks (124 words): see the plan;
- *   - left out within R1: 201 expressions, 97 numbers, 94 grammar
- *     expressions, 50 particles, 34 noise, 25 on the grammar list, 12
- *     one-kana fragments, 6 set phrases.
+ * (core 632 words, floor 649, junk 143, after the #350 teacher review). By
+ * rank: 800 / 1,500 / 3,700 / 6,000 words; placed (after the core, the
+ * lifts, the floors and the other rules): ≈ N5 572, ≈ N4 855, ≈ N3 4,233,
+ * ≈ N2 2,725, ≈ N1 1,614 (cumulative 572 / 1,427 / 5,660 / 8,385 / 9,999).
+ * Checks (no ground truth exists; see the #219 and #350 plans):
+ *   - anchors (scripts/jlpt-words/anchors.tsv): 106 of 106 within their
+ *     levels (upper bounds, the #350 lower bounds and the words never listed);
+ *   - core words placed by the rules alone (the core switched off): 72 of
+ *     632 exact, 461 (72.9 %) within one level, 21 not listed;
+ *   - blind teacher spot checks: #219 sample 3 80–83 % of our ≈ N5/N4 words
+ *     within one level; #350 sample 4 100 % (both teachers, 30 of 30);
+ *   - left out within R1: 206 expressions, 143 on the junk list, 99 numbers,
+ *     96 grammar expressions, 50 particles, 34 noise, 25 on the grammar list,
+ *     12 one-kana fragments, 7 set phrases, 4 archaic words.
  * No base list was available (its licence is unconfirmed): accuracy against
  * a list is unmeasured. With one, run --calibrate --base <dir>.
  */
-export const THRESHOLDS = { R5: 1407, R4: 2432, R3: 5178, R2: 7926, R1: 10460 };
+export const THRESHOLDS = { R5: 1407, R4: 2432, R3: 5180, R2: 7928, R1: 10466 };
 
 /** The credit of the lists the project writes. */
 const PROJECT_CREDIT = 'qinqin contributors, CC BY 4.0';

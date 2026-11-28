@@ -6817,6 +6817,8 @@
   {"key":"j:1188680","form":"何気なく","reading":"なにげなく","topics":["function"],"confidence":0.95,"basis":"agent","review":"confirmed","by":["ja-teacher-1","ja-teacher-2"]},
   {"key":"j:1358530","form":"食卓","reading":"しょくたく","topics":["food","home"],"confidence":0.95,"basis":"agent","review":"confirmed","by":["ja-teacher-1","ja-teacher-2"]},
   {"key":"j:1409230","form":"体育館","reading":"たいいくかん","topics":["sports","school"],"confidence":0.95,"basis":"agent","review":"confirmed","by":["ja-teacher-1","ja-teacher-2"]},
+  {"key":"j:1154790","form":"案の定","reading":"あんのじょう","topics":["thinking"],"confidence":0.95,"basis":"agent","review":"confirmed","by":["ja-teacher-1","ja-teacher-2"]},
+  {"key":"j:1346370","form":"召し上がる","reading":"めしあがる","topics":["food","drink"],"confidence":0.9,"basis":"agent","review":"changed","by":["ja-teacher-1","ja-teacher-2"],"note":"Honorific verb for eat/drink; a learner meets it in keigo lessons, not as a greeting. 'greetings' is a loose association with どうぞ召し上がってください. | Honorific verb for eat/drink, taught in food and drink units (and keigo); it is a verb, not a greeting or set phrase, so greetings is a loose association"},
   {"key":"j:1000160","form":"Ｔシャツ","sense":1,"topics":["clothing"],"confidence":0.6,"basis":"picture","review":"picture"},
   {"key":"j:1001120","form":"ウンチ","sense":1,"topics":["feelings"],"confidence":0.6,"basis":"picture","review":"picture"},
   {"key":"j:1001390","form":"御田","sense":1,"topics":["food"],"confidence":0.6,"basis":"picture","review":"picture"},

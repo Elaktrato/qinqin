@@ -45,9 +45,9 @@ Method:
    with a particle or the copula and have no form starting with a kanji:
    のだ, として), set phrases of a word, a particle and a verb (言葉を失う),
    written numbers (５分), noise (repeated letters, あああ; clipped sounds,
-   っつ, ゲッ) and one-kana fragments that are not particles (archaic 4, expression 206, fragment 12, grammar list 25, grammar 96, junk list 140, noise 34, number 99, particle 50, phrase 7).
-4. Frequency first: Jiten rank ≤ 1,407 → ≈ N5, ≤ 2,432 → ≈ N4, ≤ 5,178 → ≈ N3,
-   ≤ 7,926 → ≈ N2, ≤ 10,460 → ≈ N1; beyond that a word is not listed (but see 1).
+   っつ, ゲッ) and one-kana fragments that are not particles (archaic 4, expression 206, fragment 12, grammar list 25, grammar 96, junk list 143, noise 34, number 99, particle 50, phrase 7).
+4. Frequency first: Jiten rank ≤ 1,407 → ≈ N5, ≤ 2,432 → ≈ N4, ≤ 5,180 → ≈ N3,
+   ≤ 7,928 → ≈ N2, ≤ 10,466 → ≈ N1; beyond that a word is not listed (but see 1).
 5. Kanji: when the hardest JLPT kanji level of the word's written form is
    harder, the word goes ONE level harder, never more, and not at all when
    JMdict gives it any priority tag. Kana-only and usually-kana words,
@@ -63,9 +63,9 @@ Method:
 8. Slang, vulgar, derogatory and colloquial words and interjections not on
    JMdict's basic lists go no easier than ≈ N3; words whose main sense is
    archaic or obsolete are left out.
-9. `scripts/jlpt-words/floor.tsv` (647 words) sets the easiest level of words
+9. `scripts/jlpt-words/floor.tsv` (649 words) sets the easiest level of words
    a beginner course should not teach (rough speech, violence, fantasy, words
-   too advanced for N5–N4), and `junk.tsv` (140 entries) leaves out
+   too advanced for N5–N4), and `junk.tsv` (143 entries) leaves out
    entries that are no vocabulary (a kana row matched the wrong word, bound
    readings, fragments, loose phrases); both from a review by agents acting
    as Japanese teachers (#350).
@@ -81,12 +81,12 @@ checks are:
 - 106 of 106 anchor words (scripts/jlpt-words/anchors.tsv) at or under
   their allowed level;
 - of the 709 one-kanji words, 180 (25.4%) sit at their kanji's own level;
-- of the 1,798 JLPT kanji the words use, 279 (15.5%) first appear in a word
-  at the kanji's own level, 1,510 in an easier one, 9 in a harder one;
+- of the 1,798 JLPT kanji the words use, 278 (15.5%) first appear in a word
+  at the kanji's own level, 1,511 in an easier one, 9 in a harder one;
 - no level is empty.
 
 A word can be a level off; treat a level as a rough guide.
 
 Each level lists its words by Jiten rank (unranked words last). Entries are
 {"form", "reading"} for a word with a kanji form, its kana for a kana-only
-word. 9,999 words; levels: ≈ N5 572, ≈ N4 855, ≈ N3 4,235, ≈ N2 2,725, ≈ N1 1,612.
+word. 9,999 words; levels: ≈ N5 572, ≈ N4 855, ≈ N3 4,233, ≈ N2 2,725, ≈ N1 1,614.
