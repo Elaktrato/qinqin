@@ -757,10 +757,14 @@ func jmdictLexiconEntry(x jmdictEntry, language string) (*lexicon.Entry, error) 
 			}
 		}
 		// Misc tags, then the sense's reading restrictions (<stagr>) as
-		// reading tags (docs/contracts/senses).
+		// reading tags (docs/contracts/senses), then its antonyms (<ant>)
+		// as antonym tags (#276, the word map).
 		tags := entityNames(s.Misc)
 		for _, r := range trimmed(s.Stagr) {
 			tags = append(tags, lexicon.TagReading+r)
+		}
+		for _, a := range trimmed(s.Ant) {
+			tags = append(tags, lexicon.TagAntonym+a)
 		}
 		for _, t := range tags {
 			senseUK = senseUK || t == "uk"

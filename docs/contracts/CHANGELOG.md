@@ -15,6 +15,8 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
 - **Grammar packs:** an example may carry `diagram: [{text, role}]` (`aids/README.md`, "Grammar diagrams"); the server
   validates it on import (an invalid one rejects the pack) and `GET /api/grammar/{pack}/{lesson}` serves it unchanged
   (absent when the example has none).
+- **`senses/README.md`:** JMdict `<ant>` is imported as sense tags `ant:<xref>`; they are not chips and do not change
+  the display rule. Existing databases get them at the next JMdict import.
 
 ## #226 — the exam target and study plan (contract 44)
 

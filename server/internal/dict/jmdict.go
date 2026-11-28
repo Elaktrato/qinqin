@@ -63,12 +63,13 @@ type jmdictREle struct {
 }
 
 // jmdictSense is one <sense> of the word: the readings it is restricted to
-// (<stagr>), its glosses and its misc tags (<misc>, entity references such
-// as "&uk;").
+// (<stagr>), its glosses, its misc tags (<misc>, entity references such
+// as "&uk;"), its cross-references (<xref>) and its antonyms (<ant>).
 type jmdictSense struct {
 	Stagr   []string      `xml:"stagr"`
 	Pos     []string      `xml:"pos"`
 	Xref    []string      `xml:"xref"`
+	Ant     []string      `xml:"ant"`
 	Glosses []jmdictGloss `xml:"gloss"`
 	Misc    []string      `xml:"misc"`
 }
