@@ -4,6 +4,8 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Upgrading
 
+- Migration 060 adds the AI mark of a sentence's translation (#184). An upgrade wipes nothing.
+- Migration 061 rebuilds `study_cards` without its list of card kinds (#184, as 055 did for the feature switches), so the new Read the sentence cards can be stored; every card is kept. Nothing to do beyond the usual backup.
 - Migration 059 adds the source of a saved sentence (#280). An upgrade wipes nothing; sentences saved earlier have no
   source until they are saved again from a book.
 
@@ -33,6 +35,7 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## New
 
+- Flashcards: a new card type, **Read the sentence** (#184): read a sentence you met in a book, then check its meaning. Make one with **Reading card** in the reader's popup of a word you study, or on a word's page for any sentence of your own. The back shows the translation, the readings of the words you do not know yet and a link to where you read it; tap a word to look it up. Type the translation yourself or ask **Translate with AI** (your own key; marked "Translated by AI"). Separate from Build the sentence; untick it in the study setup to leave it out.
 - Reader: a sentence saved from a book keeps where you read it (#280). The word's page shows "From *title*, chapter n"
   under it, linked to the book at that place with the word marked; cards show the line as text. A deleted book's
   title stays, without the link. Backups carry it.
