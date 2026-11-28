@@ -12,7 +12,7 @@ import (
 )
 
 // compoundsCedict: 你好 and 银行 are in the hsk-mini level list; the rest
-// are not.
+// are not. K好 is never a compound (a Latin letter).
 const compoundsCedict = "你好 你好 [ni3 hao3] /hello/\n" +
 	"好人 好人 [hao3 ren2] /good person/\n" +
 	"很好 很好 [hen3 hao3] /very good/\n" +
@@ -20,7 +20,8 @@ const compoundsCedict = "你好 你好 [ni3 hao3] /hello/\n" +
 	"你們 你们 [ni3 men5] /you (plural)/\n" +
 	"銀行 银行 [yin2 hang2] /bank/\n" +
 	"好 好 [hao3] /good/\n" +
-	"你 你 [ni3] /you/\n"
+	"你 你 [ni3] /you/\n" +
+	"K好 K好 [K hao3] /a form with a Latin letter/\n"
 
 type compoundsBody struct {
 	Compounds []struct {

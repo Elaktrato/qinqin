@@ -39,29 +39,27 @@ func (s *server) handleEntryCompounds(w http.ResponseWriter, r *http.Request) {
 	written := e.Headword()
 	chars := lexicon.CompoundChars(written)
 	groups := make([][]lexicon.CompoundCandidate, len(chars))
-	var ids []int64
 	for i, c := range chars {
 		found, err := store.CompoundCandidates(r.Context(), e.Language, c, written, e.ID)
 		if err != nil {
 			writeInternal(w, r)
 			return
 		}
-		groups[i] = found
-		for _, f := range found {
-			ids = append(ids, f.ID)
+		ids := make([]int64, len(found))
+		for j, f := range found {
+			ids[j] = f.ID
 		}
-	}
-	ords, err := levels.LowestOrd(r.Context(), s.db, ids)
-	if err != nil {
-		writeInternal(w, r)
-		return
-	}
-	for _, g := range groups {
-		for j := range g {
-			if ord, ok := ords[g[j].ID]; ok {
-				g[j].Level = ord
+		ords, err := levels.LowestOrd(r.Context(), s.db, ids)
+		if err != nil {
+			writeInternal(w, r)
+			return
+		}
+		for j := range found {
+			if ord, ok := ords[found[j].ID]; ok {
+				found[j].Level = ord
 			}
 		}
+		groups[i] = found
 	}
 	picked := lexicon.RankCompounds(groups, lexicon.CompoundsPerChar(len(chars)))
 	var pickedIDs []int64

@@ -18,9 +18,10 @@ const (
 	minCompoundLength = 2
 	maxCompoundLength = 6
 	// compoundCandidates is how many words per character the query reads
-	// before ranking: the shortest first, so the common two-character
-	// compounds are always among them.
-	compoundCandidates = 300
+	// before ranking (the shortest first): enough that every two-character
+	// compound of a common character is among them, so the level lists can
+	// put the common ones first.
+	compoundCandidates = 3000
 )
 
 // CompoundCandidate is one word that contains a character: its entry id,
@@ -97,11 +98,22 @@ func RankCompounds(groups [][]CompoundCandidate, perChar int) [][]CompoundCandid
 	return out
 }
 
+// compoundForm reports whether a form can be a compound: Han characters and
+// kana only (CC-CEDICT's "K人" or "e人" are not).
+func compoundForm(text string) bool {
+	for _, r := range text {
+		if !unicode.In(r, unicode.Han, unicode.Hiragana, unicode.Katakana) && r != 'ー' {
+			return false
+		}
+	}
+	return true
+}
+
 // CompoundCandidates returns the live words of language (kind word, not the
 // entry excludeID, no form equal to exclude) with a live form of 2 to 6
-// characters that contains char: one per entry (its shortest matching form),
-// the shortest first, at most compoundCandidates. Level is -1; the caller
-// fills it from the level lists.
+// Han characters and kana that contains char: one per entry (its shortest
+// matching form), the shortest first, at most compoundCandidates. Level is
+// -1; the caller fills it from the level lists.
 func (s Store) CompoundCandidates(ctx context.Context, language, char, exclude string, excludeID int64) ([]CompoundCandidate, error) {
 	rows, err := s.DB.QueryContext(ctx, `
 		SELECT f.entry_id, f.text, e.pri
@@ -125,7 +137,7 @@ func (s Store) CompoundCandidates(ctx context.Context, language, char, exclude s
 		if err := rows.Scan(&c.ID, &c.Text, &c.Pri); err != nil {
 			return err
 		}
-		if !seen[c.ID] && len(out) < compoundCandidates {
+		if !seen[c.ID] && len(out) < compoundCandidates && compoundForm(c.Text) {
 			seen[c.ID] = true
 			c.Level = -1
 			out = append(out, c)
