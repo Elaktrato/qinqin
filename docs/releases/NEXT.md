@@ -4,6 +4,9 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Upgrading
 
+- Word maps show JMdict's opposites (#276) once JMdict is imported again: run `qinqin seed` after upgrading. Nothing is
+  wiped; until then the map shows the other branches.
+
 - Migration 059 adds the source of a saved sentence (#280). An upgrade wipes nothing; sentences saved earlier have no
   source until they are saved again from a book.
 
@@ -32,6 +35,12 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 - Grammar lessons count like the rest of study (#277): a finished lesson is a point on the heatmap and in the weekly summary (each lesson once a day), can be a daily goal, earns 20 XP and keeps your streak going, also for the streak and days-active milestones. The best score of each lesson is worked out from your finished runs, and a run made offline is sent when you are back online.
 
 ## New
+
+- Visual aids: **grammar diagrams** and **word maps** (#276), each with its own switch in Settings → Study → Visual aids
+  (both on). A grammar lesson's diagrammed example is drawn as labelled blocks (subject, predicate, object, particles,
+  ...), every HSK 1 and N5 lesson has one (reviewed by agents acting as teachers, not yet by a person). A word's page
+  shows a small map of the words around it: words with the same character, related words, opposites and look-alike
+  characters. Both have a text version and never rely on colour alone.
 
 - Reader: a sentence saved from a book keeps where you read it (#280). The word's page shows "From *title*, chapter n"
   under it, linked to the book at that place with the word marked; cards show the line as text. A deleted book's
