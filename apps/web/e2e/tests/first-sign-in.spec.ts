@@ -25,7 +25,8 @@ const SETTLE_MS = 45_000;
 const MAX_API_REQUESTS = 200;
 
 test('the first sign-in settles: no long task, no request storm, a route change and offline preparation answer', async ({ page, context, learner }) => {
-	test.setTimeout(150_000);
+	// Up to 45 s to go quiet and 30 s for the receipt line on top of the sign-in: three times the default timeout.
+	test.slow();
 	await addCards(learner, 'ja', WORDS.map((written) => ({ kind: 'vocab' as const, written })));
 	const cdp = await context.newCDPSession(page);
 	await cdp.send('Emulation.setCPUThrottlingRate', { rate: THROTTLE });
