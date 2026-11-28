@@ -164,7 +164,7 @@
 			const data = await getStudyData(session.study, ws.id);
 			const next = planGoalEdit(data.goals ?? null, { metric: 'flashcards:new', target: n }, today);
 			if (next !== null) await saveGoals(session.study, ws.id, next);
-			status = t('study.plan.adjust.goalDone', { n: formatNumber(n) });
+			status = t('study.plan.adjust.goalDone', { count: n, n: formatNumber(n) });
 		} catch (err) {
 			status = errorText(err, t('study.plan.adjust.failed'));
 		} finally {
@@ -192,6 +192,7 @@
 </script>
 
 <div class="plan">
+	<h1>{t('study.plan.title')}</h1>
 	<p class="intro">{t('study.plan.intro')}</p>
 
 	{#if workspace === null}
@@ -249,7 +250,7 @@
 				<Section title={t('study.plan.adjust.title')}>
 					<p class="muted">{t('study.plan.adjust.hint')}</p>
 					<div class="offers">
-						{#if goal !== null}<Button disabled={busy} onclick={() => (confirm = 'goal')}>{t('study.plan.adjust.goal', { n: formatNumber(goal.target) })}</Button>{/if}
+						{#if goal !== null}<Button disabled={busy} onclick={() => (confirm = 'goal')}>{t('study.plan.adjust.goal', { count: goal.target, n: formatNumber(goal.target) })}</Button>{/if}
 						{#if limit !== null}<Button disabled={busy} onclick={() => (confirm = 'limit')}>{t('study.plan.adjust.limit', { n: formatNumber(limit) })}</Button>{/if}
 					</div>
 				</Section>
@@ -294,7 +295,7 @@
 	<Dialog
 		open={true}
 		title={t('study.plan.adjust.goalTitle')}
-		description={ready.goal === null ? t('study.plan.adjust.goalNone', { n: formatNumber(goal.target) }) : t('study.plan.adjust.goalFrom', { n: formatNumber(goal.target) })}
+		description={ready.goal === null ? t('study.plan.adjust.goalNone', { count: goal.target, n: formatNumber(goal.target) }) : t('study.plan.adjust.goalFrom', { count: goal.target, n: formatNumber(goal.target) })}
 		dismissible={!busy}
 		onclose={() => (confirm = null)}
 	>
@@ -319,6 +320,11 @@
 {/if}
 
 <style>
+	h1 {
+		margin: 0;
+		font-size: var(--font-size-xl);
+	}
+
 	.plan {
 		max-width: 40rem;
 		display: grid;
