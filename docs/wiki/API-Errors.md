@@ -105,8 +105,8 @@ Every error body is JSON `{"error": code, "message": "English sentence"}`. Branc
 | `refused` | 422 | The AI declined to answer. |
 | `truncated` | 422 | The AI answer was cut off (too long). |
 | `bad_reply` | 422 | The AI answer could not be parsed. |
-| `too_long` | 413 | Journal review: the text is longer than 5,000 characters. |
-| `empty` | 422 | Journal review or ideas: there is no text to work with. |
+| `too_long` | 413 | Journal review: the text is longer than 5,000 characters. Conversation partner and follow-up questions: the message or question is over its limit. |
+| `empty` | 422 | Journal review or ideas: there is no text to work with. Conversation partner and follow-up questions: the message or question is blank. |
 | `photo_too_large` | 413 | POST /api/journal/photos: the photo is larger than 10 MB. POST /api/account/avatar: the picture is larger than 5 MB. |
 | `unsupported_image` | 415 | POST /api/journal/photos and POST /api/account/avatar: not a JPEG, PNG or WebP image (judged by the content; SVG and GIF are not). |
 | `animated_image` | 415 | POST /api/account/avatar: an animated picture (APNG or animated WebP); only still pictures can be a profile picture. |
@@ -114,6 +114,11 @@ Every error body is JSON `{"error": code, "message": "English sentence"}`. Branc
 | `conversation_full` | 409 | Journal conversation partner: the conversation holds the maximum of 50 messages; save it or start a new one. |
 | `wrong_language` | 422 | Journal conversation partner: the AI's reply was not (mostly) in the workspace language; nothing was stored, send again. |
 | `examples_full` | 409 | AI example sentences: the word has the maximum of 10 kept AI examples; delete one first. |
+| `thread_full` | 409 | Journal follow-up questions: the thread holds the maximum of 5 questions about this correction. |
+| `followups_full` | 409 | Journal follow-up questions: the entry or conversation holds the maximum of 30 questions. |
+| `no_review` | 409 | Journal follow-up questions: the entry has no review to ask about. |
+| `review_changed` | 409 | Journal follow-up questions: the entry was reviewed again while the AI answered; nothing was stored, ask about the new review. |
+| `annotation_not_found` | 404 | Journal follow-up questions: the correction is not in the entry's review or the conversation. |
 | `conversation_limit` | 409 | Journal conversation partner: 20 conversations are open in the workspace already; save or discard one first. |
 | `too_many_photos` | 409 | Journal photos: 10 photo drafts are open already; finish or discard one first. |
 | `ocr_unavailable` | 409 | Journal photos: offline reading (OCR) is not installed on this server. |

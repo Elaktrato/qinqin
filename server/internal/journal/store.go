@@ -214,7 +214,7 @@ func GetReview(ctx context.Context, sqlDB Querier, userID, workspaceID int64, en
 // PutReview stores the review of an entry, replacing an earlier one, in one
 // statement that writes nothing when the entry is gone (ErrNotFound): a review
 // that finishes after its entry was deleted leaves nothing behind. The
-// follow-ups of an earlier review go (a read ignores them already).
+// follow-ups of the earlier review go (a restore writes them after it).
 func PutReview(ctx context.Context, sqlDB Querier, userID, workspaceID int64, r Review) error {
 	annotations := r.Annotations
 	if annotations == nil {
@@ -249,8 +249,7 @@ func PutReview(ctx context.Context, sqlDB Querier, userID, workspaceID int64, r 
 	} else if n == 0 {
 		return ErrNotFound
 	}
-	if _, err := sqlDB.ExecContext(ctx, `DELETE FROM journal_followups WHERE user_id = ? AND workspace_id = ? AND source = ? AND source_id = ? AND review_at <> ?`,
-		userID, workspaceID, SourceEntry, r.EntryID, r.CreatedAt); err != nil {
+	if err := deleteFollowups(ctx, sqlDB, userID, workspaceID, SourceEntry, r.EntryID); err != nil {
 		return fmt.Errorf("journal: put review: %w", err)
 	}
 	return nil

@@ -104,7 +104,7 @@ Rules (`followups.json`):
   the conversation's is 404 `annotation_not_found`; `""` on a conversation is 400. When the review was replaced while
   the AI answered, nothing is stored and the answer is 409 `review_changed`.
 - **The answer** (`answers`): control characters other than line breaks and tabs go, the ends are trimmed, it is cut
-  to `answerRunes`; an empty one is the provider error `bad_reply` (502).
+  to `answerRunes`; an empty one is the provider error `bad_reply` (422).
 - **What is sent:** the workspace language, the explanation language, the guidance, the entry text (capped at the
   review's 5000 code points) or the learner message, the annotation (quote, correction, explanation, category,
   kind), or for the whole-review thread every annotation and the overall summary, the thread so far, and whether
