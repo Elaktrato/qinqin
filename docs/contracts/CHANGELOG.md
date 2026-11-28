@@ -5,6 +5,11 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #276 — visual aids: grammar diagrams and word maps (contract 46)
+
+- **`aids/visual-aids.json`:** two new switches, `grammarDiagrams` and `wordMaps`, both on by default; read and written
+  like the others (`settings/README.md`).
+
 ## #226 — the exam target and study plan (contract 44)
 
 - **New `studyplan/`:** a workspace's exam target (a level of an installed level list and a date) and the plan derived

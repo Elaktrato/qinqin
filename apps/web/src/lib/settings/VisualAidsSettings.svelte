@@ -7,7 +7,7 @@
 	import { AID_KEYS, readVisualAids, visualAidPatch, type AidKey } from '$lib/aids/visualAids';
 	import Section from '$lib/ui/Section.svelte';
 
-	// Settings > Study > Visual aids (#212): one switch per aid, with a preview. Stored in the workspace's
+	// Settings > Study > Visual aids (#212, #276): one switch per aid, with a preview. Stored in the workspace's
 	// settings (synced and part of a backup); the rules are in lib/aids/visualAids.ts.
 	const session = useSession();
 	const workspace = $derived(session.workspaces.current);
@@ -19,13 +19,17 @@
 		pictures: t('settings.aids.pictures'),
 		toneColors: t('settings.aids.toneColors'),
 		toneContour: t('settings.aids.toneContour'),
-		anatomy: t('settings.aids.anatomy')
+		anatomy: t('settings.aids.anatomy'),
+		grammarDiagrams: t('settings.aids.grammarDiagrams'),
+		wordMaps: t('settings.aids.wordMaps')
 	};
 	const NOTES: Record<AidKey, string> = {
 		pictures: t('settings.aids.picturesNote'),
 		toneColors: t('settings.aids.toneColorsNote'),
 		toneContour: t('settings.aids.toneContourNote'),
-		anatomy: t('settings.aids.anatomyNote')
+		anatomy: t('settings.aids.anatomyNote'),
+		grammarDiagrams: t('settings.aids.grammarDiagramsNote'),
+		wordMaps: t('settings.aids.wordMapsNote')
 	};
 
 	async function change(key: AidKey, on: boolean): Promise<void> {
