@@ -24,7 +24,7 @@ import { randomBytes } from 'node:crypto';
 import { mkdirSync, mkdtempSync, createWriteStream, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
-import { PKG, OUT, Recorder, adb, appPid, connectPage, gmsSettled, logcatTail, screenshot, sleep, startRelaunchWatch, waitFor } from './lib.mjs';
+import { PKG, OUT, Recorder, adb, relaunches, appPid, connectPage, gmsSettled, logcatTail, screenshot, sleep, startRelaunchWatch, waitFor } from './lib.mjs';
 import { strokesPack } from './suites/common.mjs';
 import { statusBarBottom, windowChrome } from './chrome.mjs';
 import * as core from './suites/core.mjs';
@@ -251,7 +251,11 @@ function startConfigWatch() {
 
 async function main() {
 	let cards = 0;
-	if (RECOVER) rec.recover = reattach;
+	if (RECOVER) {
+		rec.recover = reattach;
+		// No page attached yet: nothing can be dead.
+		rec.since = () => cdp?.attachedAt ?? relaunches.count;
+	}
 	stopRelaunchWatch = startRelaunchWatch();
 	if (process.env.E2E_DIAG === '1') {
 		const stopConfig = startConfigWatch();

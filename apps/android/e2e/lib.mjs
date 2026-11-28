@@ -124,6 +124,8 @@ export class Cdp {
 		this.pending = new Map();
 		this.listeners = new Map();
 		this.prefix = '';
+		/** The relaunch count when this page was attached: a relaunch after it means the page is gone (#352). */
+		this.attachedAt = relaunches.count;
 		liveCdps.add(this);
 		ws.addEventListener('message', (ev) => {
 			const msg = JSON.parse(ev.data);
@@ -218,6 +220,8 @@ export class Recorder {
 		this.failed = false;
 		/** recover: set by the driver; attaches to the current page after an unplanned relaunch (recover.mjs). */
 		this.recover = null;
+		/** since: set by the driver; the relaunch count when the page in use was attached (recover.mjs, #352). */
+		this.since = null;
 	}
 
 	async step(name, fn) {
@@ -226,9 +230,15 @@ export class Recorder {
 		this.steps.push(entry);
 		console.log(`--- ${name}`);
 		try {
-			const { value: data, retried } = await withRecovery(fn, { counter: relaunches, recover: () => this.recover(), enabled: typeof this.recover === 'function' });
+			const { value: data, retried, reattached } = await withRecovery(fn, {
+				counter: relaunches,
+				recover: () => this.recover(),
+				enabled: typeof this.recover === 'function',
+				since: typeof this.since === 'function' ? this.since : undefined
+			});
 			entry.ok = true;
 			if (retried) entry.retried = true;
+			if (reattached) entry.reattached = true;
 			if (data !== undefined) entry.data = data;
 		} catch (err) {
 			entry.error = String(err.message || err);
