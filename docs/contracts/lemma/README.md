@@ -82,7 +82,7 @@ A rule `{from, to, reason, in?, out, match?, stem?, chainOnly?}` rewrites a form
     `notSuffix` entry, the `allOf` children until one is false, the `anyOf` children until one is true.
   A cost that does not fit stops the call at once (nothing of it is spent); a predicate cut short produces no
   candidate. **Growth cap:** a candidate longer than the surface plus **64** code points (`MaxGrowth`) is dropped
-  (free, not expanded). The Japanese table produces at most 16 candidates and spends at most 884 units on the
+  (free, not expanded). The Japanese table produces at most 15 candidates and spends at most 1,070 units on the
   fixture texts, so neither bound changes its output. `budget.json` pins the counting unit for unit (an engine
   takes the budget as a parameter for it).
 - A candidate is a dictionary form only when an entry's sense has a POS tag of its class
@@ -123,14 +123,14 @@ A rule-table pack's `rules.json` is at most 1 MiB ("Rule-table packs" below).
 of its prefixes share **8,192 units** (each prefix's call gets what is left, at most `MaxWork`; once spent, the
 remaining prefixes are looked up exactly only), the compound stem checks of the window share **4,096 units**, a
 prefix gets at most one compound probe per (stem, class), and the window keeps at most **128 probes** (later ones
-are dropped). The Japanese table needs at most 45 probes and 1,966 units per window on the fixture texts.
+are dropped). The Japanese table needs at most 45 probes and 2,246 units per window on the fixture texts.
 
 **Request budget.** All windows of one segmentation (`/api/segment`, a client segmenting a text) share **16,000,000
 units**: a window may start its two budgets with at most what is left, and its Deinflect units, compound units
 and **16 units per probe beyond the prefix itself** (a deinflected form or a compound stem: one more dictionary
 term) are then taken off. Once nothing is left, every later window of the text is matched **exactly** (no
 deinflection, no compounds): the result is deterministic and the request still succeeds. The Japanese table
-spends about 1.4 million Deinflect units on 5,000 runes of grammar-pack examples with no dictionary match at all
+spends about 1.8 million Deinflect units on 5,000 runes of grammar-pack examples with no dictionary match at all
 (a window at every rune, its worst case). A single lookup (`/api/lookup`, `/api/segment/at`) has the window
 bounds only.
 
@@ -195,7 +195,7 @@ spelling that marks the grammar use (に基づいて and にもとづいて) and
 
 ## Japanese table (`ja.rules.json`)
 
-Classes `v1`, `v5`, `vs`, `vk`, `adj-i`, `adj-ix` (dictionary forms), `masu`, `te` (intermediate). `adj-ix`
+Classes `v1`, `v5`, `vs`, `vk`, `adj-i`, `adj-ix`, `v5aru`, `v5u-s`, `vs-s`, `cop` (dictionary forms), `masu`, `stem`, `ta`, `te` (intermediate). `adj-ix`
 (いい, かっこいい) inflects only on its よ form (かっこよくない → かっこよい, which JMdict lists as a reading);
 the adverbial く needs a stem of two code points or a non-kana one (いく, なく, しく are not adverbials). Kana te-form
 auxiliaries fold into the verb (ている/てる, ておく/とく, てしまう/ちゃう/ちまう, てみる, ていく, てくる,
@@ -207,6 +207,32 @@ spec's "Refinements (#177)" says how it was derived); quotation と言って / �
 てはいけない / てはいけません (`prohibition`) and てもいい (`permission`) fold like てください:
 食べないでください → 食べる [request, te-form, negative]; 食べなくてもいい → 食べる [permission, te-form, negative].
 Godan imperatives are deliberately not deinflected (届け, 構え are nouns far more often).
+
+Since #351 the table also reaches (contract 48):
+
+- **たり / だり** (`listing`): たり → た, だり → だ into the intermediate class `ta`, which the past rules take
+  (`in: ["ta"]`): 聞いたり → 聞く [listing, past], 読んだり → 読む, 高かったり → 高い. ったり needs a stem of two code points
+  or a kanji (ゆったり, まったり, ぴったり are adverbs); あったり, いったり, やったり, とったり are listed whole.
+- **Auxiliaries after the verb stem**, folded like ながら and たい (the main verb is the lemma, the auxiliary a reason):
+  そう (`appearance`), そうになる (`almost`; JMdict's own expression, so 泣きそうになった is one token), にくい
+  (`difficulty`), やすい (`ease`), 始める (`beginning`), 終わる (`finishing`), すぎる (`excess`). Each rewrites to
+  the bare stem in the intermediate class `stem` (stem of two code points or a kanji); the **stem rows** (`chainOnly`,
+  `in: ["stem"]`, reason `stem`) make it a verb: い/き/…/り → う/く/…/る (godan), an い- or え-row kana or 見 出 寝 着 居 似
+  煮 得 経 干 plus る (ichidan), し → する, き → くる (whole), 来 → 来る. Being chain-only, they never read a noun such as
+  切り or 休み as a verb on its own: 切り始めた → 切る [past, beginning, stem]. そう and すぎる also follow an
+  い-adjective stem (悲しそう → 悲しい, 高すぎる → 高い; not かわいそう), and なさそう / よさそう reach ない / よい, いい.
+- **Humble お〜する** (`humble`): the する forms する, します, した, して, しない, したい after a stem of two code points, not
+  all kanji and not ending in ま, て or で, rewrite to the stem: お持ちします is お + 持ちします → 持つ [humble, stem].
+  A causative する (食べさせる → 食べする) is no humble form: the rule lists the forms, not the class.
+- **でした** → です (class `cop`, JMdict's copula tag), the whole token only: 雨でした is 雨 + でした, a function word.
+- **Conjugation gaps** (`conjugation/` `lemmaGaps`, #178): したら → する, 行ったら / いったら → 行く / いく, かったら →
+  い, くる in kana (きたら, くれば, こよう, これる, こられる, こさせる; whole), いい's よ- forms (よかった, よくない, … →
+  いい, so かっこよくない → かっこいい), the honorific い-stem (いらっしゃいます, なさいます, くださいます → class `v5aru`;
+  ございます → ござる), the 愛する pattern (愛さない, 愛せば, 愛せる, 愛そう → class `vs-s`), 勉強できる → 勉強する (a
+  stem of two code points or a kanji: できる alone stays its own verb) and the classical 問うた, 問うて (class `v5u-s`).
+  What stays a gap: the です forms of い-adjectives (高いです is 高い + です, the copula its own function word),
+  ない as ある's negative and ありません as ない's (ない is its own word), いらした, ゆく's いった, できる as する, and
+  持ってこられる.
 
 ## Rule-table packs (`lemma-rules`, #176)
 

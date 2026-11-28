@@ -23,6 +23,7 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Changed
 
+- Reader: more Japanese forms reach their dictionary word (#351): たり forms (聞いたり → 聞く), そう (泣きそう → 泣く, 悲しそうな → 悲しい), 〜にくい, 〜やすい, 〜始める, 〜終わる, 〜すぎる (描きにくい → 描く, 切り始めた → 切る), humble お〜します (お持ちします → 持つ), でした (the past of です, now a grammar word), and the conjugation trainer's honorific, kana くる and いい forms. Course and graded-reader texts are read the same way.
 - Japanese word levels (≈ JLPT, #350): rough and derogatory words (あいつ, お前, やがる), violence and fantasy (殺す, 魔法, 地獄) and about 650 words too advanced for beginners are ≈ N3 or harder; about 140 wrong or junk entries are gone (寇する, あずさ, 翔る); 日本, ください, 時, 分, 人気, 大好き, そう and about 90 more basic words are ≈ N5. Reviewed by agents acting as Japanese teachers, not yet by a person. ≈ N5 now has 572 words, ≈ N4 855. Run `qinqin seed` to install the new list; the Japanese course places its words again and introduces 24 kanji earlier.
 - Dictionary: a Japanese word written with a kanji outside the jōyō table is shown in kana (綺麗 → きれい, 賑やか → にぎやか, 嘘 → うそ), and the prefix 御 in kana where the dictionary lists that spelling (晩御飯 → 晩ご飯) (#350): on cards, in lists, search results and courses. Cards keep the form they were added with.
 - Dictionary: a word list's 虹 (にじ) is the rainbow again, not 二次 (#347): an entry where a spelling is only kept for searching no longer wins over the word that is really written that way. Level lists pick it up with `qinqin seed`.

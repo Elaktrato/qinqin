@@ -5,6 +5,27 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #351 — Lemmatizer: たり forms, stem auxiliaries, humble お〜する and でした (contract 48)
+
+- **Japanese rule table** (`lemma/ja.rules.json`, byte-identical to `server/internal/lemma/tables/ja.json` and
+  `plugins/data/ja-lemma/rules.json`; table version `2026-11-28`): new classes `v5aru`, `v5u-s`, `vs-s`, `cop`
+  (dictionary forms) and `stem`, `ta` (intermediate). たり / だり (`listing`) chain into the past rules, which now take
+  `in: ["ta"]`; そう, そうになる, にくい, やすい, 始める, 終わる, すぎる fold into the verb through the chain-only stem
+  rows (reason `stem`); humble お〜する (`humble`); でした → です (whole token); conjugation gaps closed (したら, kana
+  くる, いい's よ- forms, the honorific い-stem, the 愛する pattern, 勉強できる, 問うた). `lemma/README.md` "Japanese
+  table" lists them and what stays a gap. A client running the engine needs no engine change (format 2): only the
+  table.
+- **`lemma/deinflect.json`**: 56 new cases (each family, and rejections: ゆったり, まったり, かわいそう, みにくい, きそう,
+  切り alone, 勉強します, できる alone, かさない).
+- **`segment/cases.json`**: five cases (でした as one function word, たり forms, 切り始めた, 悲しそうな, お持ちします)
+  and eight lexicon entries.
+- **`conjugation/forms.json` `lemmaGaps`**: 182 → 73 entries. The test's class mapping (`conjugation/README.md`, "The
+  lemmatizer") accepts a word's own table class or the general one (`v5aru`/`v5`, `v5u-s`/`v5`, `vs-s`/`vs`,
+  `adj-ix`/`adj-i`).
+- **Bounds**: the Japanese table spends about 1.8 million Deinflect units on the 5,000-rune worst case (was 1.4); the
+  server test now allows an eighth of the request budget (was a tenth). Per call at most 1,070 units and 15 candidates,
+  per window 45 probes and 2,246 units.
+
 ## #184 — Read the sentence: a card kind from the learner's own sentences, and their translations (contract 46)
 
 - **New card kind `read`** (last in kind order: `vocab, sentence, writing, tone, reverse, cloze, read`): one card per
