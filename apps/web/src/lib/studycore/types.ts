@@ -2,6 +2,7 @@
 // typed study rows (docs/contracts/study/: decks and cards); review history and scheduling are separate (events, never
 // stored schedules).
 
+import type { ParsedStudyPlan } from '$lib/studyplan/row';
 import type { ParsedGoals } from '$lib/goals/goals';
 import type { DeckSettings } from './deckSettings';
 import type { FsrsState } from './fsrsParams';
@@ -133,6 +134,8 @@ export interface StudyData {
 	limits?: StudyLimits;
 	/** The workspace's `goals:workspace` row ('newer': a newer client's); absent without one. */
 	goals?: Exclude<ParsedGoals, null>;
+	/** The workspace's exam target (`study-plan`, #226; 'newer': a newer client's); absent without one. */
+	studyPlan?: Exclude<ParsedStudyPlan, null>;
 	/** Entries the learner marked known (live `known:` rows), absent without any. */
 	known?: number[];
 	/** The live marks a declaration wrote (#74), by entry; absent without any. */

@@ -6,6 +6,7 @@ import type { StudyState } from '../data';
 import { ApiError } from '$lib/api/client';
 import { GOALS_KEY, type GoalsRow } from '$lib/goals/goals';
 import { MILESTONE_KEY_PREFIX } from '$lib/milestones/catalogue';
+import { STUDY_PLAN_KEY } from '$lib/studyplan/row';
 import { PartialPushError } from '$lib/sync/push';
 import { knownMarkKey, knownMarkRow, type KnownBatch } from '../knownMarks';
 import { VACATION_PREFIX, type VacationPeriod } from '../vacation';
@@ -30,6 +31,21 @@ export async function deleteVacation(study: StudyState, id: string): Promise<voi
 export async function saveGoals(study: StudyState, workspaceId: number, row: GoalsRow): Promise<void> {
 	requireWorkspaceArg(workspaceId, 'saveGoals');
 	await putData(study, workspaceId, GOALS_KEY, row);
+}
+
+/**
+ * saveStudyPlan stores one workspace's exam target row (#226) as given (unknown members included); the caller plans it
+ * with planTargetEdit (studyplan/row.ts) on the row it read and passes that workspace, never "whatever is current now".
+ */
+export async function saveStudyPlan(study: StudyState, workspaceId: number, row: Record<string, unknown>): Promise<void> {
+	requireWorkspaceArg(workspaceId, 'saveStudyPlan');
+	await putData(study, workspaceId, STUDY_PLAN_KEY, row);
+}
+
+/** deleteStudyPlan removes a workspace's exam target (a tombstone). */
+export async function deleteStudyPlan(study: StudyState, workspaceId: number): Promise<void> {
+	requireWorkspaceArg(workspaceId, 'deleteStudyPlan');
+	await deleteData(study, workspaceId, STUDY_PLAN_KEY);
 }
 
 /**

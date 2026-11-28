@@ -41,7 +41,9 @@ import {
   saveGoals,
   setKnownMark,
   setKnownMarks,
-  saveSeenMilestones
+  saveSeenMilestones,
+  saveStudyPlan,
+  deleteStudyPlan
 } from './keyed';
 import { GENERAL_DECK_ID } from '../types';
 import { cardsInDecks, activeWeights } from '../readModel';
@@ -199,6 +201,65 @@ describe("goal row", () => {
     await expect(saveGoals(ctx.session.study, 0, goal as never)).rejects.toThrow(/workspace/);
     await expect(saveGoals(ctx.session.study, 1.5, goal as never)).rejects.toThrow(/workspace/);
     expect(calls()).toHaveLength(0);
+  });
+});
+
+describe("study plan row (#226)", () => {
+  beforeEach(() => {
+    vi.stubGlobal("localStorage", fakeStorage());
+    vi.stubGlobal("fetch", vi.fn());
+  });
+  afterEach(() => {
+    expectOneStorage();
+    vi.unstubAllGlobals();
+    vi.clearAllMocks();
+  });
+  const target = { version: 1, scheme: "hsk-words", level: 4, date: "2027-06-30", setOn: "2026-11-28", note: "kept" };
+  function pull(rows: KeyedDataRow[]) {
+    vi.mocked(fetch).mockImplementation(async (input) => {
+      if (String(input).startsWith("/api/events")) return jsonResponse([]);
+      return jsonResponse({ rows: rows });
+    });
+  }
+
+  it("reads the study-plan row of the workspace only", async () => {
+    pull([
+      pluginRow("study-plan", target, { workspaceId: 3 }),
+      pluginRow("study-plan", { ...target, level: 1 }, { workspaceId: null }),
+    ]);
+    const plan = (await loadStudyData(ctx.session.study, 3)).studyPlan;
+    expect(plan !== "newer" && plan !== undefined ? [plan.scheme, plan.level, plan.date, plan.setOn] : plan).toEqual(["hsk-words", 4, "2027-06-30", "2026-11-28"]);
+    expect((await loadStudyData(ctx.session.study, 4)).studyPlan).toBeUndefined();
+  });
+
+  it("ignores a tombstone, reads a newer row as 'newer' and reports an unreadable one", async () => {
+    pull([pluginRow("study-plan", target, { workspaceId: 3, deletedAt: "2026-11-16T00:00:00Z" })]);
+    expect((await loadStudyData(ctx.session.study, 3)).studyPlan).toBeUndefined();
+    newSession(ctx);
+    pull([pluginRow("study-plan", { version: 2 }, { workspaceId: 3 })]);
+    expect((await loadStudyData(ctx.session.study, 3)).studyPlan).toBe("newer");
+    newSession(ctx);
+    pull([pluginRow("study-plan", { version: 1, scheme: "" }, { workspaceId: 3 })]);
+    expect((await loadStudyData(ctx.session.study, 3)).studyPlan).toBeUndefined();
+    expect(ctx.session.study.unreadable.report).toMatchObject({ workspaceId: 3, counts: { rows: 1 } });
+    // An unreadable row is never overwritten (#167).
+    vi.mocked(fetch).mockClear();
+    await expect(saveStudyPlan(ctx.session.study, 3, target)).rejects.toThrow();
+    expect(putBodies()).toEqual([]);
+  });
+
+  it("saveStudyPlan PUTs the row to the workspace it was given; deleteStudyPlan tombstones it", async () => {
+    vi.mocked(fetch).mockImplementation(async () => jsonResponse({ version: 1 }));
+    const seen: number[] = [];
+    const off = onStudyChange(ctx.session.study, (w) => seen.push(w as number));
+    await saveStudyPlan(ctx.session.study, 3, target);
+    await deleteStudyPlan(ctx.session.study, 3);
+    off();
+    expect(putBodies()).toEqual([{ url: `/api/rows/study-plan?workspace=3`, body: target }]);
+    const del = calls().find(([, init]) => init?.method === "DELETE");
+    expect(String(del?.[0])).toBe(`/api/rows/study-plan?workspace=3`);
+    expect(seen).toEqual([3, 3]);
+    await expect(saveStudyPlan(ctx.session.study, 0, target)).rejects.toThrow(/workspace/);
   });
 });
 

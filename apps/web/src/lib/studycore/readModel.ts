@@ -48,6 +48,7 @@ import { VACATION_PREFIX, parseVacation, type VacationPeriod } from './vacation'
 import { KNOWN_PREFIX, parseKnownBatch, parseKnownMark } from './knownMarks';
 import type { StudySnapshot } from './plan';
 import { GOALS_KEY, parseGoalsRow, type ParsedGoals } from '$lib/goals/goals';
+import { STUDY_PLAN_KEY, parseStudyPlanRow, type ParsedStudyPlan } from '$lib/studyplan/row';
 import { MILESTONE_KEY_PREFIX } from '$lib/milestones/catalogue';
 import { parseSeenRows, tombstoneStamps } from '$lib/milestones/seen';
 import { keyedRowOf, type KeyedRow } from '$lib/sync/keyed';
@@ -142,9 +143,9 @@ function setLast<V>(map: Map<string, V>, key: string, value: V): void {
 	map.set(key, value);
 }
 
-/** isStudyKey: a keyed row the study reads (goals, known marks, vacations, milestones). */
+/** isStudyKey: a keyed row the study reads (goals, the exam target, known marks, vacations, milestones). */
 function isStudyKey(key: string): boolean {
-	return key === GOALS_KEY || key.startsWith(KNOWN_PREFIX) || key.startsWith(VACATION_PREFIX) || key.startsWith(MILESTONE_KEY_PREFIX);
+	return key === GOALS_KEY || key === STUDY_PLAN_KEY || key.startsWith(KNOWN_PREFIX) || key.startsWith(VACATION_PREFIX) || key.startsWith(MILESTONE_KEY_PREFIX);
 }
 
 /**
@@ -277,6 +278,7 @@ export function viewOf(rows: StudyRows): StudyView {
 	const limitsDecks: Record<string, Partial<LimitPair>> = {};
 	let activeRaw: unknown = null;
 	let goals: ParsedGoals = null;
+	let studyPlan: ParsedStudyPlan = null;
 	const known: number[] = [];
 	const declared: NonNullable<StudyData['knownDeclared']> = [];
 	const milestoneRows: { key: string; data: unknown; deletedAt: string | null; updatedAt?: string }[] = [];
@@ -354,6 +356,9 @@ export function viewOf(rows: StudyRows): StudyView {
 		if (row.key === GOALS_KEY) {
 			goals = parseGoalsRow(row.data);
 			if (goals === null) unreadableKeyed(slot);
+		} else if (row.key === STUDY_PLAN_KEY) {
+			studyPlan = parseStudyPlanRow(row.data);
+			if (studyPlan === null) unreadableKeyed(slot);
 		} else if (row.key.startsWith(KNOWN_PREFIX)) {
 			const entryId = parseKnownMark(row.key, row.data);
 			if (entryId !== null) {
@@ -395,6 +400,7 @@ export function viewOf(rows: StudyRows): StudyView {
 			? { limits: { workspace: limitsWorkspace, decks: limitsDecks } }
 			: {}),
 		...(goals === null ? {} : { goals }),
+		...(studyPlan === null ? {} : { studyPlan }),
 		...(known.length > 0 ? { known } : {}),
 		...(declared.length > 0 ? { knownDeclared: declared } : {}),
 		...(seenMilestones.size > 0 ? { seenMilestones } : {}),
