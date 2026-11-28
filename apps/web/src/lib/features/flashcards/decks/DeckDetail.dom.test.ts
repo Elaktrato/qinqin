@@ -307,6 +307,19 @@ describe('DeckDetail', () => {
 		await waitFor(() => expect(within(row).queryByText('Reverse off')).toBeNull());
 	});
 
+	it('lists a word\'s Read the sentence cards (#184) and removes them without the word', async () => {
+		cards = [...cards, { id: 'c-read-2', kind: 'read', entryId: 2, sentenceId: 9, deckIds: ['d1'], createdAt: '2026-01-05T00:00:00.000Z' }];
+		install();
+		await open();
+		const row = screen.getByRole('link', { name: '喜欢' }).closest('li') as HTMLElement;
+		expect(within(row).getByText('Read the sentence')).toBeTruthy();
+		await fireEvent.click(within(row).getByRole('button', { name: 'Cards of 喜欢' }));
+		expect(within(row).getByText('1 Read the sentence card')).toBeTruthy();
+		await fireEvent.click(within(row).getByRole('button', { name: 'Remove Read the sentence' }));
+		expect(deleteCards).toHaveBeenCalledWith(expect.anything(), 1, ['c-read-2']);
+		expect(dropSiblingCards).not.toHaveBeenCalled();
+	});
+
 	it('offers Remove for a kind the deck enables even before its card exists', async () => {
 		await open();
 		const row = screen.getByRole('link', { name: '喜欢' }).closest('li') as HTMLElement;

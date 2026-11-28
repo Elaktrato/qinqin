@@ -11,7 +11,10 @@ vi.mock('$lib/api/entries', () => ({
 	getEntry: vi.fn(),
 	getCharsUnderRadical: vi.fn(async () => []),
 	getSharedEntry: vi.fn(),
-	removeSentence: vi.fn(async () => {})
+	removeSentence: vi.fn(async () => {}),
+	addSentence: vi.fn(),
+	putSentenceTranslation: vi.fn(),
+	translateSentenceWithAI: vi.fn()
 }));
 vi.mock('$lib/api/audio', () => ({ getEntryAudio: vi.fn(async () => ({ terms: [], syllables: null })) }));
 vi.mock('$lib/api/frequency', () => ({
@@ -46,8 +49,8 @@ vi.mock('$lib/notes/store', async (orig) => ({
 
 import { fireEvent, within } from '@testing-library/svelte';
 import { ApiError } from '$lib/api/client';
-import { getEntry, removeSentence } from '$lib/api/entries';
-import { deleteCards } from '$lib/features/flashcards/commands/cards';
+import { getEntry, putSentenceTranslation, removeSentence } from '$lib/api/entries';
+import { addCard, deleteCards } from '$lib/features/flashcards/commands/cards';
 import { getEntryRanks } from '$lib/api/frequency';
 import { getStudyData } from '$lib/studycore/data';
 import { setUrl } from '$lib/testing/appState.svelte';
@@ -427,6 +430,29 @@ describe('removing a saved sentence', () => {
 		expect(deleteCards).toHaveBeenCalledOnce();
 		await waitFor(() => expect(document.getElementById('sentence-3')).toBeNull());
 		expect(document.getElementById('sentence-2')?.textContent).toBe('勤奋好。');
+	});
+
+	it('Reading card (#184) makes a Read the sentence card of an own sentence in the current workspace', async () => {
+		getEntryMock.mockResolvedValue(entry({ sentences: [pack, own] }));
+		render(EntryView, { props: { entryId: 5 }, context: ctx.context });
+		const buttons = await screen.findAllByRole('button', { name: 'Reading card' });
+		expect(buttons).toHaveLength(1);
+		await fireEvent.click(buttons[0]);
+		await screen.findByText('Added a Read the sentence card.');
+		expect(addCard).toHaveBeenCalledWith(expect.anything(), 1, 5, { kind: 'read', sentenceId: 3, deckIds: ['general'] });
+	});
+
+	it('the translation of an own sentence is typed on the page (#184); a pack sentence keeps plain text', async () => {
+		getEntryMock.mockResolvedValue(entry({ sentences: [{ ...pack, translation: 'Diligence is good.' }, own] }));
+		vi.mocked(putSentenceTranslation).mockResolvedValue({ ...own, translation: 'He is diligent.' } as never);
+		render(EntryView, { props: { entryId: 5 }, context: ctx.context });
+		expect(await screen.findByText('Diligence is good.')).toBeTruthy();
+		await fireEvent.click(await screen.findByRole('button', { name: 'Add a translation' }));
+		await fireEvent.input(screen.getByLabelText('Translation'), { target: { value: 'He is diligent.' } });
+		await fireEvent.click(screen.getByRole('button', { name: 'Save' }));
+		await screen.findByText('He is diligent.');
+		expect(putSentenceTranslation).toHaveBeenCalledWith(5, 3, 'He is diligent.');
+		expect(screen.getAllByRole('button', { name: /Add a translation|Edit translation/ })).toHaveLength(1);
 	});
 
 	it('a failed remove keeps the sentence and says so', async () => {

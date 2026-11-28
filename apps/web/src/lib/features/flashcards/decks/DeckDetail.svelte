@@ -527,6 +527,18 @@
 								{#if OPT_IN_KINDS.every((k) => !enabled.has(k))}
 									<li class="hint">{t('flashcards.deck.optInHint')}</li>
 								{/if}
+								{#if siblingIds(row, 'read').length > 0}
+									{@const readIds = siblingIds(row, 'read')}
+									<!-- Read the sentence (#184): the learner's own cards of this word's sentences. -->
+									<li>
+										<span>{t('flashcards.deck.readCards', { count: readIds.length })}</span>
+										<Button
+											disabled={controller.busy}
+											aria-label={t('flashcards.deck.removeNamed', { kind: kindLabel('read') })}
+											onclick={() => void act((ws) => actions.remove(ws, readIds))}>{t('flashcards.deck.remove')}</Button
+										>
+									</li>
+								{/if}
 							</ul>
 						{/if}
 					</li>

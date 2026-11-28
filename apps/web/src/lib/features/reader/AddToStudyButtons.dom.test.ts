@@ -319,6 +319,34 @@ describe('Save this sentence (#279)', () => {
 		expect(screen.queryByRole('button', { name: 'Save this sentence for 学' })).toBeNull();
 	});
 
+	it('Reading card (#184) saves the sentence with its place as a Read the sentence card in the word\'s decks', async () => {
+		studied();
+		mount({ place: { bookId: 8, chapter: 1, paragraph: 4 } });
+		await fireEvent.click(await screen.findByRole('button', { name: 'Make a Read the sentence card of the sentence with 学' }));
+		await screen.findByText('Sentence saved as a Read the sentence card.');
+		expect(addSentence).toHaveBeenCalledWith(11, '我在学中文。', { bookId: 8, chapter: 1, paragraph: 4, start: 2, end: 3 });
+		expect(addCard).toHaveBeenCalledWith(expect.anything(), 3, 11, { kind: 'read', sentenceId: 5, deckIds: ['d1'], written: '学' });
+		expect(screen.queryByRole('button', { name: 'Make a Read the sentence card of the sentence with 学' })).toBeNull();
+		// Save this sentence (Word Salad) is still offered: the kinds are separate.
+		expect(screen.getByRole('button', { name: 'Save this sentence for 学' })).toBeTruthy();
+	});
+
+	it('Reading card says so when the sentence has its read card already', async () => {
+		studied();
+		vi.mocked(getEntry).mockResolvedValue({ sentences: [{ id: 2, hanzi: '我在学中文。' }] } as never);
+		vi.mocked(getStudyData).mockResolvedValue({
+			decks: [],
+			cards: [
+				{ id: 'v11', kind: 'vocab', entryId: 11, deckIds: ['general'], createdAt: '2026-11-01T00:00:00Z' },
+				{ id: 'r11', kind: 'read', entryId: 11, sentenceId: 2, deckIds: ['general'], createdAt: '2026-11-01T00:00:00Z' }
+			]
+		});
+		mount();
+		await fireEvent.click(await screen.findByRole('button', { name: 'Make a Read the sentence card of the sentence with 学' }));
+		await screen.findByText('This sentence already has a Read the sentence card.');
+		expect(addCard).not.toHaveBeenCalled();
+	});
+
 	it('says so when the sentence is already saved', async () => {
 		studied();
 		vi.mocked(getEntry).mockResolvedValue({ sentences: [{ id: 2, hanzi: '我在学中文。' }] } as never);
