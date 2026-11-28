@@ -7,6 +7,7 @@
 	import { browserReadingsStorage, loadReadings, saveReadings } from './readings';
 	import { grammarHref } from './route';
 	import { Button } from '$lib/ui';
+	import GrammarDiagram from '$lib/aids/GrammarDiagram.svelte';
 	import { useSession } from '$lib/context/context';
 	import { useRomanisation } from '$lib/languages/useRomanisation';
 	const session = useSession();
@@ -128,6 +129,7 @@
 						</p>
 						{#if showReadings && roman.text(example.reading, language)}<p class="reading">{example.reading}</p>{/if}
 						<p class="translation">{example.translation}</p>
+						<GrammarDiagram text={example.text} parts={example.diagram} lang={textLang} />
 					</li>
 				{/each}
 			</ul>

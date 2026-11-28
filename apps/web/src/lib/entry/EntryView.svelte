@@ -13,6 +13,8 @@
 	import type { Entry, EntryBase, EntryDetail } from '$lib/api/types';
 	import Anatomy from '$lib/aids/Anatomy.svelte';
 	import EntryPicture from '$lib/aids/EntryPicture.svelte';
+	import WordMap from '$lib/aids/WordMap.svelte';
+	import { chineseScript } from '$lib/features/practice/lookAlikes/sets';
 	import AddToStudy from '$lib/entry/AddToStudy.svelte';
 	import Badges from '$lib/entry/Badges.svelte';
 	import EntryEditForm from '$lib/entry/EntryEditForm.svelte';
@@ -530,6 +532,12 @@
 				{#if readNote}<p class="read-note" role="status">{readNote}</p>{/if}
 				{#if exampleError}<p class="example-error" role="alert">{exampleError}</p>{/if}
 				{#key entry.id}<AiExamples entry={entry} onkept={addSentence} />{/key}
+				{#key entry.id}<WordMap
+						entryId={entry.id}
+						{entry}
+						{confusions}
+						hant={chineseScript(session.workspaces.current?.language ?? entry.language) === 'Hant'}
+					/>{/key}
 				{#if related.length > 0}
 					<section class="section related" aria-labelledby="related-heading">
 						<h2 id="related-heading">{t('entry.page.related')}</h2>

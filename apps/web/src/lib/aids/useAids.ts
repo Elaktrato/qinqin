@@ -4,6 +4,7 @@
 
 import { existingApp } from '$lib/context/context';
 import { fallbackTheme } from '$lib/theme/fallback';
+import { roleStyle } from './diagrams';
 import { toneColors } from './tones';
 import { NO_AIDS, readVisualAids, type VisualAids } from './visualAids';
 import type { PictureCache } from './pictures';
@@ -13,6 +14,8 @@ export interface VisualAidsView {
 	readonly aids: VisualAids;
 	/** `--tone-1: #...; ...` for the painted theme, to put on the element that holds tone-coloured text. */
 	readonly toneStyle: string;
+	/** `--role-subject-bg: #...; ...` for the painted theme, for a grammar diagram (#276). */
+	readonly roleStyle: string;
 	/** The session's picture cache, or null without a session. */
 	readonly pictures: PictureCache | null;
 }
@@ -31,6 +34,11 @@ export function useVisualAids(): VisualAidsView {
 			return toneColors(theme.colors)
 				.map((color, i) => `--tone-${i + 1}:${color}`)
 				.join(';');
+		},
+		get roleStyle(): string {
+			if (!app) return '';
+			const current = app.theme.current;
+			return roleStyle((app.theme.themeOf(current.theme) ?? fallbackTheme(current.slot)).colors);
 		},
 		get pictures(): PictureCache | null {
 			return app?.session?.caches.pictures ?? null;

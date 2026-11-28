@@ -5,6 +5,24 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #276 — visual aids: grammar diagrams and word maps (contract 48)
+
+- **`aids/visual-aids.json`:** two new switches, `grammarDiagrams` and `wordMaps`, both on by default; read and written
+  like the others (`settings/README.md`).
+- **New `aids/diagrams.json`** (rule `aids/diagrams`; Go `grammar/diagram_contract_test.go`, web `aids/diagrams.test.ts`):
+  the roles of a grammar diagram, their hues and lines, the limits, which diagrams are valid, the script conversion,
+  the text alternative and the block colours.
+- **Grammar packs:** an example may carry `diagram: [{text, role}]` (`aids/README.md`, "Grammar diagrams"); the server
+  validates it on import (an invalid one rejects the pack) and `GET /api/grammar/{pack}/{lesson}` serves it unchanged
+  (absent when the example has none).
+- **`senses/README.md`:** JMdict `<ant>` is imported as sense tags `ant:<xref>`; they are not chips and do not change
+  the display rule. Existing databases get them at the next JMdict import.
+- **New route `GET /api/entries/{id}/compounds`** (signed-in users, no access tokens; `aids/README.md`, "Word maps"): the
+  words that contain each Han character of the entry, ranked (level lists first). New fixture `aids/word-map.json`
+  (rule `aids/word-map`; Go `lexicon/compounds_contract_test.go` for `compounds`, web `aids/wordMap.test.ts` for
+  `map`): which characters, how many words, their order, and how a client builds the map's branches (compounds,
+  related, opposites, look-alikes) and its text alternative.
+
 ## #183 — read next: the count, the figures, the route and the suggestion rule (contract 47)
 
 - **New `readnext/`:** the candidates of a workspace (a library book's next chapter, every graded reader, every course

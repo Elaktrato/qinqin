@@ -287,3 +287,60 @@ test('a planted overflow fails the guard', async ({ page }) => {
 	});
 	await expectNoSidewaysScroll(page, 'a label in a positioned scrolling wrapper');
 });
+
+test('a grammar diagram and a word map fit a 360 px phone, light and dark (#276)', async ({ page, learner }) => {
+	await page.addInitScript((id) => localStorage.setItem('qinqin.workspace', String(id)), learner.workspaces.ja);
+	// The suite installs no grammar pack: a planted lesson whose example carries a diagram.
+	const pack = {
+		packId: 'e2e-grammar',
+		name: 'E2E grammar',
+		version: '1',
+		language: 'ja',
+		license: 'CC BY 4.0',
+		attribution: 'qinqin tests',
+		notice: '',
+		levels: [{ id: 'n5', name: 'N5', schemeLevels: [] }]
+	};
+	const lesson = {
+		id: 'wa',
+		level: 'n5',
+		title: 'The topic particle は',
+		summary: 'X は Y です',
+		pattern: ['X は Y です'],
+		body: ['は marks the topic.'],
+		examples: [
+			{
+				id: 'e1',
+				text: 'この図書館では本を十冊借りることができます。',
+				reading: '',
+				translation: 'At this library you can borrow ten books.',
+				focus: 'できます',
+				distractors: ['あります', 'います'],
+				diagram: [
+					['この', 'modifier'], ['図書館', 'adverbial'], ['で', 'particle'], ['は', 'particle'], ['本', 'object'],
+					['を', 'particle'], ['十冊', 'adverbial'], ['借りる', 'predicate'], ['こと', 'object'], ['が', 'particle'],
+					['できます', 'predicate']
+				].map(([text, role]) => ({ text, role }))
+			}
+		]
+	};
+	await page.route(/\/api\/grammar\/e2e-grammar\/wa$/, (route) => route.fulfill({ json: { pack, lesson, prev: '', next: '' } }));
+	const entry = await learner.entryId('ja', '学校');
+	for (const scheme of ['light', 'dark'] as const) {
+		await page.emulateMedia({ colorScheme: scheme, reducedMotion: 'reduce' });
+		await check(page, '/grammar/e2e-grammar/wa');
+		const diagram = page.getByRole('list', { name: 'Sentence parts' });
+		await expect(diagram.getByRole('listitem')).toHaveCount(11);
+		await page.getByRole('button', { name: 'Show as text' }).click();
+		await expect(page.getByText('この — modifier · 図書館 — adverbial', { exact: false })).toBeVisible();
+		await expectNoSidewaysScroll(page, `/grammar/e2e-grammar/wa (${scheme}, as text)`);
+
+		// The word map of 学校: the compounds route answers 学生 for 学 (the fixture dictionary).
+		await check(page, `/entry/${entry}`);
+		const map = page.getByTestId('word-map');
+		await expect(map.getByRole('link', { name: /学生/ })).toBeVisible();
+		await map.getByRole('button', { name: 'Show as text' }).click();
+		await expect(map.getByText(/^Words with 学: 学生/)).toBeVisible();
+		await expectNoSidewaysScroll(page, `/entry/${entry} (${scheme}, word map as text)`);
+	}
+});

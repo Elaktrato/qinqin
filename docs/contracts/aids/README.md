@@ -1,22 +1,24 @@
-# Visual aids (#212)
+# Visual aids (#212, #276)
 
-Pictures, tone colours and character anatomy: aids that add colour, shape and pictures to words, each switched on or
-off per workspace. Spec: `docs/superpowers/specs/2026-11-26-visual-aids-design.md`. Fixtures
-`{"version":1,"rule":"aids/<name>", ...}`, decoded by `apps/web/src/lib/aids/aids.contract.test.ts`. There is no new
-route and no new row: the data is what a client already has (the images packs of #216, the components packs of #71,
-the dictionary's readings and glosses).
+Pictures, tone colours, character anatomy, grammar diagrams and word maps: aids that add colour, shape and pictures to
+words and sentences, each switched on or off per workspace. Spec: `docs/superpowers/specs/2026-11-26-visual-aids-design.md`. Fixtures
+`{"version":1,"rule":"aids/<name>", ...}`, decoded by `apps/web/src/lib/aids/aids.contract.test.ts` (and `diagrams.json` by `aids/diagrams.test.ts` and the Go grammar package). There is no new
+row: the data is what a client already has (the images packs of #216, the components packs of #71, the dictionary's
+readings, glosses and cross-references, the grammar packs), plus one route for the word map's compounds,
+`GET /api/entries/{id}/compounds` (#276).
 
 ## The setting (`visual-aids.json`)
 
-The workspace-settings key `visualAids` (`settings/`): `{<aid>: boolean}` with the aids `pictures`, `toneColors`, `toneContour` and
-`anatomy`. **Defaults: all four on** (a picture shows only where an installed images pack maps the word, anatomy
-only where a components pack has the character, tone colours only on pinyin). Each switch is read alone: an absent
+The workspace-settings key `visualAids` (`settings/`): `{<aid>: boolean}` with the aids `pictures`, `toneColors`, `toneContour`,
+`anatomy`, `grammarDiagrams` and `wordMaps` (#276). **Defaults: all on** (a picture shows only where an installed images
+pack maps the word, anatomy only where a components pack has the character, tone colours only on pinyin, a grammar
+diagram only on an annotated example, a word map only where the word has related words). Each switch is read alone: an absent
 member, a non-boolean, an unknown member or a non-object value is the default (never an error); one exception: a
 stored `toneColors: false` with no stored `toneContour` reads as `toneContour: false` (before the contour had its
 own switch, `toneColors` drew both, so a learner who turned it off keeps seeing no tone marks). A client writes one
 switch at a time by merge patch (`{"visualAids": {"anatomy": false}}`) and keeps members it does not know. Because it is
 a workspace setting it is synced with the workspace and part of a backup (a restore keeps unknown members). Aids that
-are not built yet (pitch accent, grammar diagrams, word maps, gender and case colours; spec "Follow-ups") add a key
+are not built yet (pitch accent, gender and case colours; spec "Follow-ups") add a key
 when they are; an older client ignores it.
 
 ## Pictures
@@ -74,3 +76,92 @@ local one. Nothing new is bundled for this aid.
 
 Settings > Study > Visual aids: one switch per aid, a note, and a preview of the tone colours, of the contour and of an anatomy
 example that is drawn whatever the switch says.
+
+## Grammar diagrams (`diagrams.json`, #276)
+
+With `grammarDiagrams` on, an example of a grammar lesson that carries a **`diagram`** is drawn under its sentence as a
+row of blocks, one per part, on the lesson page and on a course's grammar step.
+
+- **The data** is part of the grammar pack (`packages/`, `grammar/`): an example's optional
+  `diagram: [{text, role}, ...]`, 1 to 24 parts (`maxParts`), each a `text` of 1 to 40 code points (`maxPartLength`)
+  without punctuation or white space and a `role` of `roles`. Joined in order, the parts equal the example's `text`
+  with its punctuation (Unicode category P) and white space removed. The server rejects a pack whose diagram breaks a
+  rule (`validate`, the error names `….diagram`); a client that meets an invalid one shows none. The bundled packs keep
+  them in `authored/diagrams.json` (`{"version": 1, "diagrams": {exampleId: [[text, role], ...]}}`), merged by
+  `scripts/build-grammar-pack.mjs`.
+- **Roles** (`roles`, in order; the definitions as the teacher reviews sharpened them, `DIAGRAMS-REVIEW.md` in each
+  bundled pack):
+  - `topic`: what the sentence is about (a Japanese は- or も-phrase; a fronted topic in Chinese);
+  - `subject`: the doer or the thing described (Chinese 主语, a time or place word too when nothing precedes it; in
+    Japanese usually the が-phrase, but see `object`);
+  - `predicate`: the predicate's head: a verb, a predicate adjective, a copula (是, です after a noun or な-adjective), a
+    noun as predicate (三岁, 星期三);
+  - `auxiliary`: a modal verb (会 能 想 要 可以) or a helping element after the verb (たい, ください, いる of ている, the
+    polite です after an い-adjective or たい);
+  - `object`: what the action reaches (Chinese 宾语, the noun after 是 included; Japanese を, the に-partner of verbs
+    such as 会う, and the が-phrase of 好き, 分かる, できる, 上手: what one likes, understands or can do);
+  - `complement`: the Chinese 补语 after the verb (result, degree, direction, potential, quantity: 一下); in Japanese
+    the noun or な-adjective before a copula (学生です) and the result of ～になる (医者になりました);
+  - `adverbial`: time, place, manner, degree, frequency, a prepositional phrase (状语: 在家, 对我; a time word after the
+    subject); Japanese phrases of place, time or means (に, で, へ, から, まで);
+  - `modifier`: a noun's modifier (定语), drawn as its own block before its head;
+  - `particle`: a function word that marks grammar (は が を に で の か も と; 的 了 吗 呢 吧 过 着);
+  - `connector`: a conjunction or clause link (和, から "because", てから, けど);
+  - `other`: an interjection, a vocative, a set phrase (喂, 请问, 请).
+  Lexicalised forms stay whole (ではありません, 一緒に, 書いて, 吸わないで, 読んだり; 上班 when it is not separated).
+- **Drawing**: each block shows its text and, under it, the role's name (`study.aids.diagram.role.*`); the role's
+  `line` is the block's border (`solid`, `double`, `dashed`, `dotted`, `none`), so neither colour nor line is the only
+  cue. Colours (`tint`, `colors`): the block's background is the role's `hue` mixed into the theme's `panel` by 18 %
+  (`start`), less in 2 % steps (`step`) until the theme's `text` reaches 4.5:1 on it (the panel itself at the end); its
+  edge is the hue moved toward `text` in 5 % steps until it reaches 3:1 on `panel` (the tones' rule). Channels round half
+  up. There is no motion; a focus outline appears without a transition under `prefers-reduced-motion`.
+- **Script**: a client showing the lesson in another script (traditional characters) converts the joined parts in one
+  go and cuts the result at the same code-point offsets (`convert`); a conversion that changes the length gives no
+  diagram.
+- **Text alternative** (`text`): "Show as text" prints the blocks as `<text> — <role name>` joined by ` · `.
+- **Readings**: none per block; the example's own reading line follows the romanisation settings.
+
+## Word maps (`word-map.json`, #276)
+
+With `wordMaps` on, the **entry page** shows the words around the word as a small graph: the word in the middle and one
+branch per kind, each branch named and drawn with its own line, its words as links.
+
+### Compounds (`compounds`; the server)
+
+`GET /api/entries/{id}/compounds` (signed-in users, not access tokens; 401 signed out, 404 for an unknown entry) answers
+`{"compounds": [{"char": "好", "words": [<entry base> + "glosses": [{dictionaryId, gloss}]]}]}`: one group per **Han
+character** of the entry's display form (`chars`: each once, in order, at most `maxChars` 4; kana and letters are not
+characters, so a kana word answers no groups), each with the live **words** of the entry's language (kind `word`, not
+the entry itself, no form equal to the entry's display form) that have a live form of `minLength` 2 to `maxLength` 6
+characters, Han characters and kana only (no Latin letter or digit: CC-CEDICT's `K歌`), containing the character. Of the shortest 3000 such words per character, they are ranked (`rank`): words in an installed level list first, the lowest
+level order first (over all schemes), then the entry's priority (higher first), then the shorter matching form, then
+the form's text (code-point order) and the id; a word an earlier character already shows is skipped; each character
+keeps `perChar` words: 8 for one character, else `maxTotal` 12 shared out, at most 4 each. The glosses are a search
+hit's (the first unfolded gloss of each dictionary, at most three). Nothing of the caller is read; no service-worker
+caching (the page works offline without its map).
+
+### The map (`map`; a client)
+
+A client builds the branches, in this order, leaving out an empty one (`cases`):
+
+1. **`compounds`**: the answer's groups, each word with its entry id, its first reading (`readings[0]`) and its first
+   gloss.
+2. **`related`**: the dictionaries' cross-references in sense order: each JMdict `xrefs` member's headword (before the
+   first `・`), and each CC-CEDICT gloss's `see also X[...]` (`trad|simp[...]`: the simplified form, the traditional one
+   in a traditional-script workspace); each once, never the word itself, never a word that is an opposite, at most
+   `maxRelated` 8.
+3. **`opposites`**: the `ant:` sense tags' headwords (`senses/README.md`) and each CC-CEDICT gloss's `opposite: ...
+   X[...]` (the form as for related); each once, never the word itself, at most `maxOpposites` 8.
+4. **`lookalikes`**: the look-alike sets of #228 (`lookalikes/`, as the entry page's "Easily confused with"): one group
+   per character with look-alikes; a character entry's own group has no character.
+
+Every branch holds groups `{char, words}` (`char` null outside compounds and a word's look-alikes). A word with an entry
+id links to its page, any other to the search for its text. A reading shows only when the romanisation settings show
+its type (`romanisation/`, `useRomanisation()`); kana always.
+
+- **Drawing**: each branch's line is its own pattern (compounds solid, related dashed, opposites dotted, look-alikes
+  double) beside its name, so the kind is never told by colour alone; there is no motion, and the focus outline of a
+  link appears without a transition.
+- **Text alternative** (`text`): "Show as text" prints one line per group: `Words with 主: 主要 zhǔyào (main)`,
+  `Related: 自动`, `Opposites: 被动`, `未 looks like 末` (`Looks like 末` for a character's own), readings as shown.
+

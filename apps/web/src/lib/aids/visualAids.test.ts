@@ -2,9 +2,16 @@ import { describe, expect, it } from 'vitest';
 import { AID_DEFAULTS, AID_KEYS, VISUAL_AIDS_KEY, readVisualAids, visualAidPatch } from './visualAids';
 
 describe('visual aids setting (#212)', () => {
-	it('has the pinned defaults: tone colours, anatomy and pictures on', () => {
-		expect([...AID_KEYS]).toEqual(['pictures', 'toneColors', 'toneContour', 'anatomy']);
-		expect(AID_DEFAULTS).toEqual({ pictures: true, toneColors: true, toneContour: true, anatomy: true });
+	it('has the pinned defaults: every aid on (#212, #276)', () => {
+		expect([...AID_KEYS]).toEqual(['pictures', 'toneColors', 'toneContour', 'anatomy', 'grammarDiagrams', 'wordMaps']);
+		expect(AID_DEFAULTS).toEqual({
+			pictures: true,
+			toneColors: true,
+			toneContour: true,
+			anatomy: true,
+			grammarDiagrams: true,
+			wordMaps: true
+		});
 		expect(VISUAL_AIDS_KEY).toBe('visualAids');
 	});
 
@@ -19,7 +26,9 @@ describe('visual aids setting (#212)', () => {
 			pictures: true,
 			toneColors: false,
 			toneContour: false,
-			anatomy: true
+			anatomy: true,
+			grammarDiagrams: true,
+			wordMaps: true
 		});
 	});
 

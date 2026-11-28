@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Build and validate the zh-grammar pack: merge the per-level authored
 // fragments under plugins/data/zh-grammar/authored into the shipped
-// lessons.json and a reviewable COVERAGE.md.
+// lessons.json and a reviewable COVERAGE.md; the optional
+// authored/diagrams.json adds grammar diagrams to examples (#276).
 //
 // Usage:
 //
@@ -14,6 +15,7 @@
 // additionally requires every level's fragment, every row 1..level.rows to
 // appear at least once, and the pack's total lesson range.
 import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
+import { readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -200,6 +202,61 @@ function validateLesson(path, lesson, levelId, lessonIds, exampleIds) {
 	if (contrasts < 1 || contrasts > 2) fail(`${path}.lesson: ${contrasts} contrast examples, want 1 to 2`);
 }
 
+// The grammar-diagram roles (#276), from the contract docs/contracts/aids/diagrams.json.
+export const DIAGRAM_ROLES = JSON.parse(
+	readFileSync(new URL('../docs/contracts/aids/diagrams.json', import.meta.url), 'utf8')
+).roles.map((r) => r.role);
+const DIAGRAM_SKIPPED = /[\p{P}\s]/gu;
+const MAX_DIAGRAM_PARTS = 24;
+const MAX_DIAGRAM_PART = 40;
+
+// readDiagrams reads the optional authored/diagrams.json: {version: 1, diagrams: {exampleId: [[text, role], ...]}}.
+async function readDiagrams(authoredDir) {
+	let raw;
+	try {
+		raw = await readFile(join(authoredDir, 'diagrams.json'), 'utf8');
+	} catch (err) {
+		if (err.code === 'ENOENT') return {};
+		throw err;
+	}
+	const file = JSON.parse(raw);
+	if (file?.version !== 1 || typeof file.diagrams !== 'object' || file.diagrams === null) {
+		fail('diagrams.json: want {"version": 1, "diagrams": {...}}');
+	}
+	return file.diagrams;
+}
+
+// applyDiagrams validates each authored diagram against its example (the contract's rule: known roles, parts of 1
+// to 40 characters without punctuation or white space that cover the text without its punctuation and white space)
+// and sets the example's `diagram`.
+function applyDiagrams(diagrams, lessons) {
+	const examples = new Map();
+	for (const { lesson } of lessons) for (const ex of lesson.examples) examples.set(ex.id, ex);
+	for (const [id, parts] of Object.entries(diagrams)) {
+		const ex = examples.get(id);
+		const p = `diagrams.json ${id}`;
+		if (!ex) fail(`${p}: not an example of the pack`);
+		if (!Array.isArray(parts) || parts.length < 1 || parts.length > MAX_DIAGRAM_PARTS) {
+			fail(`${p}: want 1 to ${MAX_DIAGRAM_PARTS} parts`);
+		}
+		const out = parts.map((part, i) => {
+			if (!Array.isArray(part) || part.length !== 2 || typeof part[0] !== 'string' || typeof part[1] !== 'string') {
+				fail(`${p}[${i}]: want [text, role]`);
+			}
+			const [text, role] = part;
+			if (!DIAGRAM_ROLES.includes(role)) fail(`${p}[${i}]: ${JSON.stringify(role)} is not a diagram role`);
+			if (text === '' || [...text].length > MAX_DIAGRAM_PART || text.replace(DIAGRAM_SKIPPED, '') !== text) {
+				fail(`${p}[${i}]: ${JSON.stringify(text)} must be 1 to ${MAX_DIAGRAM_PART} characters without punctuation`);
+			}
+			return { text, role };
+		});
+		const joined = out.map((x) => x.text).join('');
+		const cover = ex.text.replace(DIAGRAM_SKIPPED, '');
+		if (joined !== cover) fail(`${p}: the parts ${JSON.stringify(joined)} do not cover ${JSON.stringify(cover)}`);
+		ex.diagram = out;
+	}
+}
+
 function count(haystack, needle) {
 	if (needle === '') return 0;
 	return haystack.split(needle).length - 1;
@@ -207,7 +264,8 @@ function count(haystack, needle) {
 
 // renderLessons is the lessons.json object: the pack's levels in their
 // order and the lessons in level/row/split order, with the authoring
-// metadata (contrast, kinds) stripped.
+// metadata (contrast, kinds) stripped; an example's diagram (#276, from
+// authored/diagrams.json) is kept.
 export function renderLessons(levels, lessons, pack = PACKS.zh) {
 	const index = new Map(levels.map((lv, i) => [lv.id, i]));
 	const ordered = lessons
@@ -303,6 +361,7 @@ export async function buildGrammarPack({ authoredDir, outDir, levels, pack = PAC
 	}
 
 	if (lessons.length === 0) fail('no lessons authored (write at least one authored fragment)');
+	applyDiagrams(await readDiagrams(authoredDir), lessons);
 
 	if (complete) {
 		for (const lv of levels) {

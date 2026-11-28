@@ -77,6 +77,24 @@
             "ます",
             "を",
             "が"
+          ],
+          "diagram": [
+            {
+              "text": "私",
+              "role": "topic"
+            },
+            {
+              "text": "は",
+              "role": "particle"
+            },
+            {
+              "text": "学生",
+              "role": "complement"
+            },
+            {
+              "text": "です",
+              "role": "predicate"
+            }
           ]
         },
         {
@@ -167,6 +185,24 @@
             "ません",
             "くありません",
             "がありません"
+          ],
+          "diagram": [
+            {
+              "text": "私",
+              "role": "topic"
+            },
+            {
+              "text": "は",
+              "role": "particle"
+            },
+            {
+              "text": "先生",
+              "role": "complement"
+            },
+            {
+              "text": "ではありません",
+              "role": "predicate"
+            }
           ]
         },
         {
@@ -256,6 +292,28 @@
             "を",
             "に",
             "で"
+          ],
+          "diagram": [
+            {
+              "text": "キムさん",
+              "role": "topic"
+            },
+            {
+              "text": "は",
+              "role": "particle"
+            },
+            {
+              "text": "学生",
+              "role": "complement"
+            },
+            {
+              "text": "です",
+              "role": "predicate"
+            },
+            {
+              "text": "か",
+              "role": "particle"
+            }
           ]
         },
         {
@@ -357,6 +415,32 @@
             "を",
             "に",
             "で"
+          ],
+          "diagram": [
+            {
+              "text": "私",
+              "role": "modifier"
+            },
+            {
+              "text": "の",
+              "role": "particle"
+            },
+            {
+              "text": "名前",
+              "role": "topic"
+            },
+            {
+              "text": "は",
+              "role": "particle"
+            },
+            {
+              "text": "アンナ",
+              "role": "complement"
+            },
+            {
+              "text": "です",
+              "role": "predicate"
+            }
           ]
         },
         {
@@ -447,6 +531,24 @@
             "を",
             "に",
             "で"
+          ],
+          "diagram": [
+            {
+              "text": "リンさん",
+              "role": "topic"
+            },
+            {
+              "text": "も",
+              "role": "particle"
+            },
+            {
+              "text": "中国人",
+              "role": "complement"
+            },
+            {
+              "text": "です",
+              "role": "predicate"
+            }
           ]
         },
         {
@@ -550,6 +652,36 @@
             "それ",
             "そこ",
             "どれ"
+          ],
+          "diagram": [
+            {
+              "text": "その",
+              "role": "modifier"
+            },
+            {
+              "text": "人",
+              "role": "topic"
+            },
+            {
+              "text": "は",
+              "role": "particle"
+            },
+            {
+              "text": "私",
+              "role": "modifier"
+            },
+            {
+              "text": "の",
+              "role": "particle"
+            },
+            {
+              "text": "兄",
+              "role": "complement"
+            },
+            {
+              "text": "です",
+              "role": "predicate"
+            }
           ]
         },
         {
@@ -639,6 +771,24 @@
             "あの",
             "どの",
             "この"
+          ],
+          "diagram": [
+            {
+              "text": "駅",
+              "role": "topic"
+            },
+            {
+              "text": "は",
+              "role": "particle"
+            },
+            {
+              "text": "あそこ",
+              "role": "complement"
+            },
+            {
+              "text": "です",
+              "role": "predicate"
+            }
           ]
         },
         {
@@ -729,6 +879,28 @@
             "あります",
             "です",
             "ます"
+          ],
+          "diagram": [
+            {
+              "text": "公園",
+              "role": "adverbial"
+            },
+            {
+              "text": "に",
+              "role": "particle"
+            },
+            {
+              "text": "犬",
+              "role": "subject"
+            },
+            {
+              "text": "が",
+              "role": "particle"
+            },
+            {
+              "text": "います",
+              "role": "predicate"
+            }
           ]
         },
         {
@@ -831,6 +1003,36 @@
             "中で",
             "中へ",
             "中を"
+          ],
+          "diagram": [
+            {
+              "text": "かばん",
+              "role": "modifier"
+            },
+            {
+              "text": "の",
+              "role": "particle"
+            },
+            {
+              "text": "中",
+              "role": "adverbial"
+            },
+            {
+              "text": "に",
+              "role": "particle"
+            },
+            {
+              "text": "財布",
+              "role": "subject"
+            },
+            {
+              "text": "が",
+              "role": "particle"
+            },
+            {
+              "text": "あります",
+              "role": "predicate"
+            }
           ]
         },
         {
@@ -909,7 +1111,25 @@
             "だ",
             "る"
           ],
-          "noOrder": true
+          "noOrder": true,
+          "diagram": [
+            {
+              "text": "毎朝",
+              "role": "adverbial"
+            },
+            {
+              "text": "コーヒー",
+              "role": "object"
+            },
+            {
+              "text": "を",
+              "role": "particle"
+            },
+            {
+              "text": "飲みます",
+              "role": "predicate"
+            }
+          ]
         },
         {
           "id": "n5-masu-2",
@@ -1013,6 +1233,24 @@
             "ます",
             "でした",
             "ません"
+          ],
+          "diagram": [
+            {
+              "text": "昨日",
+              "role": "adverbial"
+            },
+            {
+              "text": "友だち",
+              "role": "object"
+            },
+            {
+              "text": "に",
+              "role": "particle"
+            },
+            {
+              "text": "会いました",
+              "role": "predicate"
+            }
           ]
         },
         {
@@ -1115,7 +1353,33 @@
             "へ",
             "が"
           ],
-          "noOrder": true
+          "noOrder": true,
+          "diagram": [
+            {
+              "text": "私",
+              "role": "topic"
+            },
+            {
+              "text": "は",
+              "role": "particle"
+            },
+            {
+              "text": "毎日",
+              "role": "adverbial"
+            },
+            {
+              "text": "新聞",
+              "role": "object"
+            },
+            {
+              "text": "を",
+              "role": "particle"
+            },
+            {
+              "text": "読みます",
+              "role": "predicate"
+            }
+          ]
         },
         {
           "id": "n5-wo-3",
@@ -1205,6 +1469,24 @@
             "を",
             "で",
             "が"
+          ],
+          "diagram": [
+            {
+              "text": "来週",
+              "role": "adverbial"
+            },
+            {
+              "text": "東京",
+              "role": "adverbial"
+            },
+            {
+              "text": "に",
+              "role": "particle"
+            },
+            {
+              "text": "行きます",
+              "role": "predicate"
+            }
           ]
         },
         {
@@ -1285,6 +1567,28 @@
             "に",
             "を",
             "へ"
+          ],
+          "diagram": [
+            {
+              "text": "子どもたち",
+              "role": "topic"
+            },
+            {
+              "text": "は",
+              "role": "particle"
+            },
+            {
+              "text": "公園",
+              "role": "adverbial"
+            },
+            {
+              "text": "で",
+              "role": "particle"
+            },
+            {
+              "text": "遊びます",
+              "role": "predicate"
+            }
           ]
         },
         {
@@ -1378,7 +1682,29 @@
             "を",
             "が"
           ],
-          "noOrder": true
+          "noOrder": true,
+          "diagram": [
+            {
+              "text": "りんご",
+              "role": "object"
+            },
+            {
+              "text": "と",
+              "role": "particle"
+            },
+            {
+              "text": "みかん",
+              "role": "object"
+            },
+            {
+              "text": "を",
+              "role": "particle"
+            },
+            {
+              "text": "買いました",
+              "role": "predicate"
+            }
+          ]
         },
         {
           "id": "n5-to-2",
@@ -1494,6 +1820,32 @@
             "会社から",
             "会社を",
             "会社が"
+          ],
+          "diagram": [
+            {
+              "text": "駅",
+              "role": "adverbial"
+            },
+            {
+              "text": "から",
+              "role": "particle"
+            },
+            {
+              "text": "会社",
+              "role": "adverbial"
+            },
+            {
+              "text": "まで",
+              "role": "particle"
+            },
+            {
+              "text": "二十分",
+              "role": "adverbial"
+            },
+            {
+              "text": "かかります",
+              "role": "predicate"
+            }
           ]
         },
         {
@@ -1561,6 +1913,28 @@
             "軽な",
             "軽だ",
             "軽く"
+          ],
+          "diagram": [
+            {
+              "text": "この",
+              "role": "modifier"
+            },
+            {
+              "text": "かばん",
+              "role": "topic"
+            },
+            {
+              "text": "は",
+              "role": "particle"
+            },
+            {
+              "text": "軽い",
+              "role": "predicate"
+            },
+            {
+              "text": "です",
+              "role": "auxiliary"
+            }
           ]
         },
         {
@@ -1651,6 +2025,28 @@
             "の",
             "い",
             "だ"
+          ],
+          "diagram": [
+            {
+              "text": "京都",
+              "role": "topic"
+            },
+            {
+              "text": "は",
+              "role": "particle"
+            },
+            {
+              "text": "きれいな",
+              "role": "modifier"
+            },
+            {
+              "text": "町",
+              "role": "complement"
+            },
+            {
+              "text": "です",
+              "role": "predicate"
+            }
           ]
         },
         {
@@ -1740,6 +2136,24 @@
             "赤いな",
             "赤な",
             "赤いの"
+          ],
+          "diagram": [
+            {
+              "text": "赤い",
+              "role": "modifier"
+            },
+            {
+              "text": "りんご",
+              "role": "object"
+            },
+            {
+              "text": "を",
+              "role": "particle"
+            },
+            {
+              "text": "食べました",
+              "role": "predicate"
+            }
           ]
         },
         {
@@ -1830,6 +2244,32 @@
             "で",
             "に",
             "へ"
+          ],
+          "diagram": [
+            {
+              "text": "私",
+              "role": "topic"
+            },
+            {
+              "text": "は",
+              "role": "particle"
+            },
+            {
+              "text": "猫",
+              "role": "object"
+            },
+            {
+              "text": "が",
+              "role": "particle"
+            },
+            {
+              "text": "好き",
+              "role": "complement"
+            },
+            {
+              "text": "です",
+              "role": "predicate"
+            }
           ]
         },
         {
@@ -1934,6 +2374,32 @@
             "を",
             "へ",
             "の"
+          ],
+          "diagram": [
+            {
+              "text": "この",
+              "role": "modifier"
+            },
+            {
+              "text": "ケーキ",
+              "role": "topic"
+            },
+            {
+              "text": "は",
+              "role": "particle"
+            },
+            {
+              "text": "私",
+              "role": "subject"
+            },
+            {
+              "text": "が",
+              "role": "particle"
+            },
+            {
+              "text": "作りました",
+              "role": "predicate"
+            }
           ]
         },
         {
@@ -2025,7 +2491,37 @@
             "ませ",
             "でしょう"
           ],
-          "noOrder": true
+          "noOrder": true,
+          "diagram": [
+            {
+              "text": "日曜日",
+              "role": "adverbial"
+            },
+            {
+              "text": "に",
+              "role": "particle"
+            },
+            {
+              "text": "一緒に",
+              "role": "adverbial"
+            },
+            {
+              "text": "テニス",
+              "role": "object"
+            },
+            {
+              "text": "を",
+              "role": "particle"
+            },
+            {
+              "text": "しません",
+              "role": "predicate"
+            },
+            {
+              "text": "か",
+              "role": "particle"
+            }
+          ]
         },
         {
           "id": "n5-mashou-2",
@@ -2114,6 +2610,36 @@
             "たく",
             "ない",
             "て"
+          ],
+          "diagram": [
+            {
+              "text": "私",
+              "role": "topic"
+            },
+            {
+              "text": "は",
+              "role": "particle"
+            },
+            {
+              "text": "日本",
+              "role": "adverbial"
+            },
+            {
+              "text": "へ",
+              "role": "particle"
+            },
+            {
+              "text": "行き",
+              "role": "predicate"
+            },
+            {
+              "text": "たい",
+              "role": "auxiliary"
+            },
+            {
+              "text": "です",
+              "role": "auxiliary"
+            }
           ]
         },
         {
@@ -2204,7 +2730,33 @@
             "書く",
             "書いた"
           ],
-          "noOrder": true
+          "noOrder": true,
+          "diagram": [
+            {
+              "text": "ここ",
+              "role": "adverbial"
+            },
+            {
+              "text": "に",
+              "role": "particle"
+            },
+            {
+              "text": "名前",
+              "role": "object"
+            },
+            {
+              "text": "を",
+              "role": "particle"
+            },
+            {
+              "text": "書いて",
+              "role": "predicate"
+            },
+            {
+              "text": "ください",
+              "role": "auxiliary"
+            }
+          ]
         },
         {
           "id": "n5-tekudasai-2",
@@ -2293,6 +2845,28 @@
             "起きって",
             "起きるて",
             "起きいて"
+          ],
+          "diagram": [
+            {
+              "text": "朝",
+              "role": "adverbial"
+            },
+            {
+              "text": "起きて",
+              "role": "predicate"
+            },
+            {
+              "text": "顔",
+              "role": "object"
+            },
+            {
+              "text": "を",
+              "role": "particle"
+            },
+            {
+              "text": "洗います",
+              "role": "predicate"
+            }
           ]
         },
         {
@@ -2382,6 +2956,28 @@
             "降りています",
             "降るています",
             "降っていです"
+          ],
+          "diagram": [
+            {
+              "text": "今",
+              "role": "adverbial"
+            },
+            {
+              "text": "雨",
+              "role": "subject"
+            },
+            {
+              "text": "が",
+              "role": "particle"
+            },
+            {
+              "text": "降って",
+              "role": "predicate"
+            },
+            {
+              "text": "います",
+              "role": "auxiliary"
+            }
           ]
         },
         {
@@ -2472,7 +3068,45 @@
             "てをいい",
             "てにいい"
           ],
-          "noOrder": true
+          "noOrder": true,
+          "diagram": [
+            {
+              "text": "ここ",
+              "role": "adverbial"
+            },
+            {
+              "text": "で",
+              "role": "particle"
+            },
+            {
+              "text": "写真",
+              "role": "object"
+            },
+            {
+              "text": "を",
+              "role": "particle"
+            },
+            {
+              "text": "撮って",
+              "role": "predicate"
+            },
+            {
+              "text": "も",
+              "role": "particle"
+            },
+            {
+              "text": "いい",
+              "role": "auxiliary"
+            },
+            {
+              "text": "です",
+              "role": "auxiliary"
+            },
+            {
+              "text": "か",
+              "role": "particle"
+            }
+          ]
         },
         {
           "id": "n5-temoii-2",
@@ -2563,7 +3197,33 @@
             "吸あない",
             "吸うない"
           ],
-          "noOrder": true
+          "noOrder": true,
+          "diagram": [
+            {
+              "text": "ここ",
+              "role": "adverbial"
+            },
+            {
+              "text": "で",
+              "role": "particle"
+            },
+            {
+              "text": "たばこ",
+              "role": "object"
+            },
+            {
+              "text": "を",
+              "role": "particle"
+            },
+            {
+              "text": "吸わないで",
+              "role": "predicate"
+            },
+            {
+              "text": "ください",
+              "role": "auxiliary"
+            }
+          ]
         },
         {
           "id": "n5-naide-2",
@@ -2652,6 +3312,40 @@
             "書き",
             "書いて",
             "書きます"
+          ],
+          "diagram": [
+            {
+              "text": "私",
+              "role": "topic"
+            },
+            {
+              "text": "は",
+              "role": "particle"
+            },
+            {
+              "text": "漢字",
+              "role": "object"
+            },
+            {
+              "text": "を",
+              "role": "particle"
+            },
+            {
+              "text": "書く",
+              "role": "predicate"
+            },
+            {
+              "text": "こと",
+              "role": "object"
+            },
+            {
+              "text": "が",
+              "role": "particle"
+            },
+            {
+              "text": "できます",
+              "role": "predicate"
+            }
           ]
         },
         {
@@ -2741,6 +3435,40 @@
             "登って",
             "登り",
             "登るた"
+          ],
+          "diagram": [
+            {
+              "text": "私",
+              "role": "topic"
+            },
+            {
+              "text": "は",
+              "role": "particle"
+            },
+            {
+              "text": "富士山",
+              "role": "adverbial"
+            },
+            {
+              "text": "に",
+              "role": "particle"
+            },
+            {
+              "text": "登った",
+              "role": "predicate"
+            },
+            {
+              "text": "こと",
+              "role": "subject"
+            },
+            {
+              "text": "が",
+              "role": "particle"
+            },
+            {
+              "text": "あります",
+              "role": "predicate"
+            }
           ]
         },
         {
@@ -2844,7 +3572,53 @@
             "読んたり",
             "読むたり"
           ],
-          "noOrder": true
+          "noOrder": true,
+          "diagram": [
+            {
+              "text": "休み",
+              "role": "modifier"
+            },
+            {
+              "text": "の",
+              "role": "particle"
+            },
+            {
+              "text": "日",
+              "role": "topic"
+            },
+            {
+              "text": "は",
+              "role": "particle"
+            },
+            {
+              "text": "本",
+              "role": "object"
+            },
+            {
+              "text": "を",
+              "role": "particle"
+            },
+            {
+              "text": "読んだり",
+              "role": "predicate"
+            },
+            {
+              "text": "映画",
+              "role": "object"
+            },
+            {
+              "text": "を",
+              "role": "particle"
+            },
+            {
+              "text": "見たり",
+              "role": "predicate"
+            },
+            {
+              "text": "します",
+              "role": "auxiliary"
+            }
+          ]
         },
         {
           "id": "n5-tari-3",
@@ -2947,6 +3721,24 @@
             "本",
             "冊",
             "人"
+          ],
+          "diagram": [
+            {
+              "text": "切手",
+              "role": "object"
+            },
+            {
+              "text": "を",
+              "role": "particle"
+            },
+            {
+              "text": "五枚",
+              "role": "adverbial"
+            },
+            {
+              "text": "買いました",
+              "role": "predicate"
+            }
           ]
         },
         {
@@ -3036,6 +3828,32 @@
             "まで",
             "ほど",
             "より"
+          ],
+          "diagram": [
+            {
+              "text": "雨",
+              "role": "complement"
+            },
+            {
+              "text": "です",
+              "role": "predicate"
+            },
+            {
+              "text": "から",
+              "role": "connector"
+            },
+            {
+              "text": "タクシー",
+              "role": "adverbial"
+            },
+            {
+              "text": "で",
+              "role": "particle"
+            },
+            {
+              "text": "行きます",
+              "role": "predicate"
+            }
           ]
         },
         {
@@ -3139,6 +3957,32 @@
             "まで",
             "より",
             "を"
+          ],
+          "diagram": [
+            {
+              "text": "日本語",
+              "role": "topic"
+            },
+            {
+              "text": "は",
+              "role": "particle"
+            },
+            {
+              "text": "難しい",
+              "role": "predicate"
+            },
+            {
+              "text": "けど",
+              "role": "connector"
+            },
+            {
+              "text": "おもしろい",
+              "role": "predicate"
+            },
+            {
+              "text": "です",
+              "role": "auxiliary"
+            }
           ]
         },
         {
@@ -3217,6 +4061,32 @@
             "から",
             "ほう",
             "まで"
+          ],
+          "diagram": [
+            {
+              "text": "東京",
+              "role": "topic"
+            },
+            {
+              "text": "は",
+              "role": "particle"
+            },
+            {
+              "text": "大阪",
+              "role": "adverbial"
+            },
+            {
+              "text": "より",
+              "role": "particle"
+            },
+            {
+              "text": "大きい",
+              "role": "predicate"
+            },
+            {
+              "text": "です",
+              "role": "auxiliary"
+            }
           ]
         },
         {
@@ -3309,6 +4179,44 @@
             "まで",
             "ほう",
             "もっと"
+          ],
+          "diagram": [
+            {
+              "text": "家族",
+              "role": "modifier"
+            },
+            {
+              "text": "の",
+              "role": "particle"
+            },
+            {
+              "text": "中",
+              "role": "adverbial"
+            },
+            {
+              "text": "で",
+              "role": "particle"
+            },
+            {
+              "text": "父",
+              "role": "subject"
+            },
+            {
+              "text": "が",
+              "role": "particle"
+            },
+            {
+              "text": "いちばん",
+              "role": "adverbial"
+            },
+            {
+              "text": "早く",
+              "role": "adverbial"
+            },
+            {
+              "text": "起きます",
+              "role": "predicate"
+            }
           ]
         },
         {
@@ -3426,7 +4334,25 @@
             "あまり",
             "いちばん"
           ],
-          "noOrder": true
+          "noOrder": true,
+          "diagram": [
+            {
+              "text": "宿題",
+              "role": "topic"
+            },
+            {
+              "text": "は",
+              "role": "particle"
+            },
+            {
+              "text": "もう",
+              "role": "adverbial"
+            },
+            {
+              "text": "終わりました",
+              "role": "predicate"
+            }
+          ]
         },
         {
           "id": "n5-mou-mada-4",
@@ -3492,6 +4418,28 @@
             "ねよ",
             "を",
             "へ"
+          ],
+          "diagram": [
+            {
+              "text": "今日",
+              "role": "topic"
+            },
+            {
+              "text": "は",
+              "role": "particle"
+            },
+            {
+              "text": "暑い",
+              "role": "predicate"
+            },
+            {
+              "text": "です",
+              "role": "auxiliary"
+            },
+            {
+              "text": "ね",
+              "role": "particle"
+            }
           ]
         },
         {
@@ -3582,6 +4530,24 @@
             "で",
             "を",
             "が"
+          ],
+          "diagram": [
+            {
+              "text": "毎朝",
+              "role": "adverbial"
+            },
+            {
+              "text": "七時",
+              "role": "adverbial"
+            },
+            {
+              "text": "に",
+              "role": "particle"
+            },
+            {
+              "text": "起きます",
+              "role": "predicate"
+            }
           ]
         },
         {
@@ -3707,6 +4673,28 @@
             "くなりました",
             "がなりました",
             "をなりました"
+          ],
+          "diagram": [
+            {
+              "text": "弟",
+              "role": "topic"
+            },
+            {
+              "text": "は",
+              "role": "particle"
+            },
+            {
+              "text": "医者",
+              "role": "complement"
+            },
+            {
+              "text": "に",
+              "role": "particle"
+            },
+            {
+              "text": "なりました",
+              "role": "predicate"
+            }
           ]
         },
         {
@@ -3797,6 +4785,36 @@
             "するてから",
             "したてから",
             "しまから"
+          ],
+          "diagram": [
+            {
+              "text": "宿題",
+              "role": "object"
+            },
+            {
+              "text": "を",
+              "role": "particle"
+            },
+            {
+              "text": "して",
+              "role": "predicate"
+            },
+            {
+              "text": "から",
+              "role": "connector"
+            },
+            {
+              "text": "テレビ",
+              "role": "object"
+            },
+            {
+              "text": "を",
+              "role": "particle"
+            },
+            {
+              "text": "見ます",
+              "role": "predicate"
+            }
           ]
         },
         {
