@@ -1,0 +1,982 @@
+{
+ "version": 1,
+ "rule": "aids/word-map",
+ "note": "Word maps (#276). `compounds`: the server's GET /api/entries/{id}/compounds (Go: server/internal/lexicon/compounds_contract_test.go). `map`: how a client builds the map from the entry, the compounds answer and the look-alike sets (web: apps/web/src/lib/aids/wordMap.test.ts).",
+ "compounds": {
+  "maxChars": 4,
+  "maxTotal": 12,
+  "minLength": 2,
+  "maxLength": 6,
+  "chars": [
+   {
+    "name": "a character entry: itself",
+    "written": "学",
+    "expect": [
+     "学"
+    ]
+   },
+   {
+    "name": "a word: each Han character once, in order",
+    "written": "学生学",
+    "expect": [
+     "学",
+     "生"
+    ]
+   },
+   {
+    "name": "kana and Latin letters are not characters",
+    "written": "食べる",
+    "expect": [
+     "食"
+    ]
+   },
+   {
+    "name": "a kana word has none",
+    "written": "これ",
+    "expect": []
+   },
+   {
+    "name": "at most four",
+    "written": "一二三四五",
+    "expect": [
+     "一",
+     "二",
+     "三",
+     "四"
+    ]
+   }
+  ],
+  "perChar": [
+   {
+    "chars": 1,
+    "expect": 8
+   },
+   {
+    "chars": 2,
+    "expect": 4
+   },
+   {
+    "chars": 3,
+    "expect": 4
+   },
+   {
+    "chars": 4,
+    "expect": 3
+   }
+  ],
+  "rank": [
+   {
+    "name": "in a level list first (lowest level first), then priority, then shorter, then text, then id",
+    "groups": [
+     [
+      {
+       "id": 1,
+       "text": "大学",
+       "pri": 0,
+       "level": null
+      },
+      {
+       "id": 2,
+       "text": "学生",
+       "pri": 0,
+       "level": 0
+      },
+      {
+       "id": 3,
+       "text": "学校",
+       "pri": 0,
+       "level": 0
+      },
+      {
+       "id": 4,
+       "text": "学习",
+       "pri": 5,
+       "level": 1
+      },
+      {
+       "id": 5,
+       "text": "数学",
+       "pri": 9,
+       "level": null
+      },
+      {
+       "id": 6,
+       "text": "留学生",
+       "pri": 9,
+       "level": null
+      },
+      {
+       "id": 7,
+       "text": "学者",
+       "pri": 9,
+       "level": null
+      }
+     ]
+    ],
+    "expect": [
+     [
+      3,
+      2,
+      4,
+      7,
+      5,
+      6,
+      1
+     ]
+    ]
+   },
+   {
+    "name": "a word under an earlier character is not repeated; each character keeps its own limit",
+    "groups": [
+     [
+      {
+       "id": 10,
+       "text": "学生",
+       "pri": 0,
+       "level": 0
+      },
+      {
+       "id": 11,
+       "text": "学校",
+       "pri": 0,
+       "level": 1
+      },
+      {
+       "id": 12,
+       "text": "学者",
+       "pri": 0,
+       "level": null
+      },
+      {
+       "id": 13,
+       "text": "学期",
+       "pri": 0,
+       "level": null
+      },
+      {
+       "id": 14,
+       "text": "学会",
+       "pri": 0,
+       "level": null
+      }
+     ],
+     [
+      {
+       "id": 10,
+       "text": "学生",
+       "pri": 0,
+       "level": 0
+      },
+      {
+       "id": 20,
+       "text": "先生",
+       "pri": 0,
+       "level": 0
+      },
+      {
+       "id": 21,
+       "text": "生日",
+       "pri": 0,
+       "level": 0
+      },
+      {
+       "id": 22,
+       "text": "生活",
+       "pri": 0,
+       "level": 1
+      },
+      {
+       "id": 23,
+       "text": "医生",
+       "pri": 0,
+       "level": 2
+      }
+     ]
+    ],
+    "expect": [
+     [
+      10,
+      11,
+      14,
+      13
+     ],
+     [
+      20,
+      21,
+      22,
+      23
+     ]
+    ]
+   },
+   {
+    "name": "a character entry keeps eight",
+    "groups": [
+     [
+      {
+       "id": 1,
+       "text": "字01",
+       "pri": 0,
+       "level": null
+      },
+      {
+       "id": 2,
+       "text": "字02",
+       "pri": 0,
+       "level": null
+      },
+      {
+       "id": 3,
+       "text": "字03",
+       "pri": 0,
+       "level": null
+      },
+      {
+       "id": 4,
+       "text": "字04",
+       "pri": 0,
+       "level": null
+      },
+      {
+       "id": 5,
+       "text": "字05",
+       "pri": 0,
+       "level": null
+      },
+      {
+       "id": 6,
+       "text": "字06",
+       "pri": 0,
+       "level": null
+      },
+      {
+       "id": 7,
+       "text": "字07",
+       "pri": 0,
+       "level": null
+      },
+      {
+       "id": 8,
+       "text": "字08",
+       "pri": 0,
+       "level": null
+      },
+      {
+       "id": 9,
+       "text": "字09",
+       "pri": 0,
+       "level": null
+      },
+      {
+       "id": 10,
+       "text": "字10",
+       "pri": 0,
+       "level": null
+      }
+     ]
+    ],
+    "expect": [
+     [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ]
+    ]
+   }
+  ]
+ },
+ "map": {
+  "maxRelated": 8,
+  "maxOpposites": 8,
+  "cases": [
+   {
+    "name": "a Chinese word: compounds per character, CC-CEDICT opposites and see-also in its glosses, the look-alikes",
+    "entry": {
+     "written": "主动",
+     "language": "zh",
+     "senseGroups": [
+      {
+       "glosses": [
+        "to take the initiative",
+        "active",
+        "opposite: passive 被動|被动[bei4 dong4]"
+       ],
+       "xrefs": [],
+       "tags": []
+      },
+      {
+       "glosses": [
+        "see also 自动[zi4 dong4]"
+       ],
+       "xrefs": [],
+       "tags": []
+      }
+     ]
+    },
+    "hant": false,
+    "compounds": [
+     {
+      "char": "主",
+      "words": [
+       {
+        "id": 1,
+        "language": "zh",
+        "kind": "word",
+        "written": "主要",
+        "readings": [
+         {
+          "type": "pinyin",
+          "value": "zhǔyào",
+          "plain": "zhǔyào",
+          "ord": 0
+         }
+        ],
+        "glosses": [
+         {
+          "dictionaryId": 1,
+          "gloss": "main"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "char": "动",
+      "words": [
+       {
+        "id": 2,
+        "language": "zh",
+        "kind": "word",
+        "written": "运动",
+        "readings": [
+         {
+          "type": "pinyin",
+          "value": "yùndòng",
+          "plain": "yùndòng",
+          "ord": 0
+         }
+        ],
+        "glosses": [
+         {
+          "dictionaryId": 1,
+          "gloss": "sport"
+         }
+        ]
+       },
+       {
+        "id": 3,
+        "language": "zh",
+        "kind": "word",
+        "written": "动物",
+        "readings": [],
+        "glosses": []
+       }
+      ]
+     }
+    ],
+    "confusions": [],
+    "expect": [
+     {
+      "kind": "compounds",
+      "groups": [
+       {
+        "char": "主",
+        "words": [
+         {
+          "text": "主要",
+          "entryId": 1,
+          "reading": {
+           "type": "pinyin",
+           "value": "zhǔyào"
+          },
+          "gloss": "main"
+         }
+        ]
+       },
+       {
+        "char": "动",
+        "words": [
+         {
+          "text": "运动",
+          "entryId": 2,
+          "reading": {
+           "type": "pinyin",
+           "value": "yùndòng"
+          },
+          "gloss": "sport"
+         },
+         {
+          "text": "动物",
+          "entryId": 3
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "kind": "related",
+      "groups": [
+       {
+        "char": null,
+        "words": [
+         {
+          "text": "自动"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "kind": "opposites",
+      "groups": [
+       {
+        "char": null,
+        "words": [
+         {
+          "text": "被动"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "traditional script: the traditional form of a CC-CEDICT reference",
+    "entry": {
+     "written": "主動",
+     "language": "zh",
+     "senseGroups": [
+      {
+       "glosses": [
+        "opposite: passive 被動|被动[bei4 dong4]"
+       ],
+       "xrefs": [],
+       "tags": []
+      }
+     ]
+    },
+    "hant": true,
+    "compounds": [],
+    "confusions": [],
+    "expect": [
+     {
+      "kind": "opposites",
+      "groups": [
+       {
+        "char": null,
+        "words": [
+         {
+          "text": "被動"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "a Japanese word: JMdict xrefs are related, ant: tags opposites; an opposite is not also related; the word itself never",
+    "entry": {
+     "written": "暑い",
+     "language": "ja",
+     "senseGroups": [
+      {
+       "glosses": [
+        "hot"
+       ],
+       "xrefs": [
+        "熱い・あつい・1",
+        "寒い",
+        "暑い"
+       ],
+       "tags": [
+        "ant:寒い",
+        "ant:涼しい・すずしい"
+       ]
+      }
+     ]
+    },
+    "hant": false,
+    "compounds": [
+     {
+      "char": "暑",
+      "words": [
+       {
+        "id": 7,
+        "language": "ja",
+        "kind": "word",
+        "written": "暑さ",
+        "readings": [
+         {
+          "type": "kana",
+          "value": "あつさ",
+          "plain": "あつさ",
+          "ord": 0
+         }
+        ],
+        "glosses": [
+         {
+          "dictionaryId": 1,
+          "gloss": "heat"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "confusions": [],
+    "expect": [
+     {
+      "kind": "compounds",
+      "groups": [
+       {
+        "char": "暑",
+        "words": [
+         {
+          "text": "暑さ",
+          "entryId": 7,
+          "reading": {
+           "type": "kana",
+           "value": "あつさ"
+          },
+          "gloss": "heat"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "kind": "related",
+      "groups": [
+       {
+        "char": null,
+        "words": [
+         {
+          "text": "熱い"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "kind": "opposites",
+      "groups": [
+       {
+        "char": null,
+        "words": [
+         {
+          "text": "寒い"
+         },
+         {
+          "text": "涼しい"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "look-alikes per character; a character entry's own group has no label",
+    "entry": {
+     "written": "未",
+     "language": "zh",
+     "senseGroups": []
+    },
+    "hant": false,
+    "compounds": [],
+    "confusions": [
+     {
+      "char": "未",
+      "others": [
+       "末"
+      ]
+     }
+    ],
+    "expect": [
+     {
+      "kind": "lookalikes",
+      "groups": [
+       {
+        "char": null,
+        "words": [
+         {
+          "text": "末"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "look-alikes of a word's characters keep their character",
+    "entry": {
+     "written": "未来",
+     "language": "zh",
+     "senseGroups": []
+    },
+    "hant": false,
+    "compounds": [],
+    "confusions": [
+     {
+      "char": "未",
+      "others": [
+       "末"
+      ]
+     }
+    ],
+    "expect": [
+     {
+      "kind": "lookalikes",
+      "groups": [
+       {
+        "char": "未",
+        "words": [
+         {
+          "text": "末"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "nothing to show: no branch",
+    "entry": {
+     "written": "これ",
+     "language": "ja",
+     "senseGroups": [
+      {
+       "glosses": [
+        "this"
+       ],
+       "xrefs": [],
+       "tags": []
+      }
+     ]
+    },
+    "hant": false,
+    "compounds": [],
+    "confusions": [],
+    "expect": []
+   },
+   {
+    "name": "at most eight related words and eight opposites, in order, each once",
+    "entry": {
+     "written": "本",
+     "language": "ja",
+     "senseGroups": [
+      {
+       "glosses": [
+        "book"
+       ],
+       "xrefs": [
+        "関0",
+        "関1",
+        "関2",
+        "関3",
+        "関4",
+        "関5",
+        "関6",
+        "関7",
+        "関8",
+        "関9",
+        "関1"
+       ],
+       "tags": [
+        "ant:反0",
+        "ant:反1",
+        "ant:反2",
+        "ant:反3",
+        "ant:反4",
+        "ant:反5",
+        "ant:反6",
+        "ant:反7",
+        "ant:反8",
+        "ant:反9"
+       ]
+      }
+     ]
+    },
+    "hant": false,
+    "compounds": [],
+    "confusions": [],
+    "expect": [
+     {
+      "kind": "related",
+      "groups": [
+       {
+        "char": null,
+        "words": [
+         {
+          "text": "関0"
+         },
+         {
+          "text": "関1"
+         },
+         {
+          "text": "関2"
+         },
+         {
+          "text": "関3"
+         },
+         {
+          "text": "関4"
+         },
+         {
+          "text": "関5"
+         },
+         {
+          "text": "関6"
+         },
+         {
+          "text": "関7"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "kind": "opposites",
+      "groups": [
+       {
+        "char": null,
+        "words": [
+         {
+          "text": "反0"
+         },
+         {
+          "text": "反1"
+         },
+         {
+          "text": "反2"
+         },
+         {
+          "text": "反3"
+         },
+         {
+          "text": "反4"
+         },
+         {
+          "text": "反5"
+         },
+         {
+          "text": "反6"
+         },
+         {
+          "text": "反7"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "text": [
+   {
+    "name": "one line per group, readings that are shown, first glosses",
+    "map": [
+     {
+      "kind": "compounds",
+      "groups": [
+       {
+        "char": "主",
+        "words": [
+         {
+          "text": "主要",
+          "entryId": 1,
+          "reading": {
+           "type": "pinyin",
+           "value": "zhǔyào"
+          },
+          "gloss": "main"
+         }
+        ]
+       },
+       {
+        "char": "动",
+        "words": [
+         {
+          "text": "运动",
+          "entryId": 2,
+          "reading": {
+           "type": "pinyin",
+           "value": "yùndòng"
+          },
+          "gloss": "sport"
+         },
+         {
+          "text": "动物",
+          "entryId": 3
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "kind": "related",
+      "groups": [
+       {
+        "char": null,
+        "words": [
+         {
+          "text": "自动"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "kind": "opposites",
+      "groups": [
+       {
+        "char": null,
+        "words": [
+         {
+          "text": "被动"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "hidden": [],
+    "expect": [
+     "Words with 主: 主要 zhǔyào (main)",
+     "Words with 动: 运动 yùndòng (sport), 动物",
+     "Related: 自动",
+     "Opposites: 被动"
+    ]
+   },
+   {
+    "name": "a hidden romanisation is left out",
+    "map": [
+     {
+      "kind": "compounds",
+      "groups": [
+       {
+        "char": "主",
+        "words": [
+         {
+          "text": "主要",
+          "entryId": 1,
+          "reading": {
+           "type": "pinyin",
+           "value": "zhǔyào"
+          },
+          "gloss": "main"
+         }
+        ]
+       },
+       {
+        "char": "动",
+        "words": [
+         {
+          "text": "运动",
+          "entryId": 2,
+          "reading": {
+           "type": "pinyin",
+           "value": "yùndòng"
+          },
+          "gloss": "sport"
+         },
+         {
+          "text": "动物",
+          "entryId": 3
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "kind": "related",
+      "groups": [
+       {
+        "char": null,
+        "words": [
+         {
+          "text": "自动"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "kind": "opposites",
+      "groups": [
+       {
+        "char": null,
+        "words": [
+         {
+          "text": "被动"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "hidden": [
+     "pinyin"
+    ],
+    "expect": [
+     "Words with 主: 主要 (main)",
+     "Words with 动: 运动 (sport), 动物",
+     "Related: 自动",
+     "Opposites: 被动"
+    ]
+   },
+   {
+    "name": "look-alikes",
+    "map": [
+     {
+      "kind": "lookalikes",
+      "groups": [
+       {
+        "char": "未",
+        "words": [
+         {
+          "text": "末"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "hidden": [],
+    "expect": [
+     "未 looks like 末"
+    ]
+   },
+   {
+    "name": "look-alikes of a character entry",
+    "map": [
+     {
+      "kind": "lookalikes",
+      "groups": [
+       {
+        "char": null,
+        "words": [
+         {
+          "text": "末"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "hidden": [],
+    "expect": [
+     "Looks like 末"
+    ]
+   }
+  ]
+ }
+}

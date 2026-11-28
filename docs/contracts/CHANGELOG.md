@@ -17,6 +17,11 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   (absent when the example has none).
 - **`senses/README.md`:** JMdict `<ant>` is imported as sense tags `ant:<xref>`; they are not chips and do not change
   the display rule. Existing databases get them at the next JMdict import.
+- **New route `GET /api/entries/{id}/compounds`** (signed-in users, no access tokens; `aids/README.md`, "Word maps"): the
+  words that contain each Han character of the entry, ranked (level lists first). New fixture `aids/word-map.json`
+  (rule `aids/word-map`; Go `lexicon/compounds_contract_test.go` for `compounds`, web `aids/wordMap.test.ts` for
+  `map`): which characters, how many words, their order, and how a client builds the map's branches (compounds,
+  related, opposites, look-alikes) and its text alternative.
 
 ## #226 — the exam target and study plan (contract 44)
 

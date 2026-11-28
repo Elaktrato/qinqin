@@ -3,8 +3,9 @@
 Pictures, tone colours, character anatomy, grammar diagrams and word maps: aids that add colour, shape and pictures to
 words and sentences, each switched on or off per workspace. Spec: `docs/superpowers/specs/2026-11-26-visual-aids-design.md`. Fixtures
 `{"version":1,"rule":"aids/<name>", ...}`, decoded by `apps/web/src/lib/aids/aids.contract.test.ts` (and `diagrams.json` by `aids/diagrams.test.ts` and the Go grammar package). There is no new
-route and no new row: the data is what a client already has (the images packs of #216, the components packs of #71,
-the dictionary's readings and glosses).
+row: the data is what a client already has (the images packs of #216, the components packs of #71, the dictionary's
+readings, glosses and cross-references, the grammar packs), plus one route for the word map's compounds,
+`GET /api/entries/{id}/compounds` (#276).
 
 ## The setting (`visual-aids.json`)
 
@@ -119,4 +120,48 @@ row of blocks, one per part, on the lesson page and on a course's grammar step.
   diagram.
 - **Text alternative** (`text`): "Show as text" prints the blocks as `<text> — <role name>` joined by ` · `.
 - **Readings**: none per block; the example's own reading line follows the romanisation settings.
+
+## Word maps (`word-map.json`, #276)
+
+With `wordMaps` on, the **entry page** shows the words around the word as a small graph: the word in the middle and one
+branch per kind, each branch named and drawn with its own line, its words as links.
+
+### Compounds (`compounds`; the server)
+
+`GET /api/entries/{id}/compounds` (signed-in users, not access tokens; 401 signed out, 404 for an unknown entry) answers
+`{"compounds": [{"char": "好", "words": [<entry base> + "glosses": [{dictionaryId, gloss}]]}]}`: one group per **Han
+character** of the entry's display form (`chars`: each once, in order, at most `maxChars` 4; kana and letters are not
+characters, so a kana word answers no groups), each with the live **words** of the entry's language (kind `word`, not
+the entry itself, no form equal to the entry's display form) that have a live form of `minLength` 2 to `maxLength` 6
+characters containing the character. They are ranked (`rank`): words in an installed level list first, the lowest
+level order first (over all schemes), then the entry's priority (higher first), then the shorter matching form, then
+the form's text (code-point order) and the id; a word an earlier character already shows is skipped; each character
+keeps `perChar` words: 8 for one character, else `maxTotal` 12 shared out, at most 4 each. The glosses are a search
+hit's (the first unfolded gloss of each dictionary, at most three). Nothing of the caller is read; no service-worker
+caching (the page works offline without its map).
+
+### The map (`map`; a client)
+
+A client builds the branches, in this order, leaving out an empty one (`cases`):
+
+1. **`compounds`**: the answer's groups, each word with its entry id, its first reading (`readings[0]`) and its first
+   gloss.
+2. **`related`**: the dictionaries' cross-references in sense order: each JMdict `xrefs` member's headword (before the
+   first `・`), and each CC-CEDICT gloss's `see also X[...]` (`trad|simp[...]`: the simplified form, the traditional one
+   in a traditional-script workspace); each once, never the word itself, never a word that is an opposite, at most
+   `maxRelated` 8.
+3. **`opposites`**: the `ant:` sense tags' headwords (`senses/README.md`) and each CC-CEDICT gloss's `opposite: ...
+   X[...]` (the form as for related); each once, never the word itself, at most `maxOpposites` 8.
+4. **`lookalikes`**: the look-alike sets of #228 (`lookalikes/`, as the entry page's "Easily confused with"): one group
+   per character with look-alikes; a character entry's own group has no character.
+
+Every branch holds groups `{char, words}` (`char` null outside compounds and a word's look-alikes). A word with an entry
+id links to its page, any other to the search for its text. A reading shows only when the romanisation settings show
+its type (`romanisation/`, `useRomanisation()`); kana always.
+
+- **Drawing**: each branch's line is its own pattern (compounds solid, related dashed, opposites dotted, look-alikes
+  double) beside its name, so the kind is never told by colour alone; there is no motion, and the focus outline of a
+  link appears without a transition.
+- **Text alternative** (`text`): "Show as text" prints one line per group: `Words with 主: 主要 zhǔyào (main)`,
+  `Related: 自动`, `Opposites: 被动`, `未 looks like 末` (`Looks like 末` for a character's own), readings as shown.
 

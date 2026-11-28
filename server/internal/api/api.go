@@ -354,6 +354,8 @@ func (s *server) routes() []route {
 		{"POST /api/account/restore/{token}", s.handleRestoreApply, accUser, nil, noTok},
 		{"GET /api/entries/{id}", s.handleGetEntry, accPublic, nil, tokReadGlobal},
 		{"GET /api/entries/{id}/chars", s.handleCharsUnderRadical, accPublic, nil, tokReadGlobal},
+		// The word map's compounds (#276): signed in, like the entry's picture; no tokens.
+		{"GET /api/entries/{id}/compounds", s.handleEntryCompounds, accUser, nil, noTok},
 		{"POST /api/entries/bases", s.handleEntryBases, accUser, nil, tokReadGlobal},
 		// The conjugation trainer (#178): its words and their forms; no tokens.
 		{"POST /api/drills/conjugation/words", s.handleConjugationWords, accUser, nil, noTok},
