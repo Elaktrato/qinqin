@@ -348,7 +348,13 @@ test('parseCore, parseGrammar and parseAnchors read the project lists and report
 	assert.throws(() => parseCore('N3\t猫\tねこ\n', index), /N5 or N4/);
 	const grammar = parseGrammar('# x\nなんです\nのだ\n', index);
 	assert.deepEqual([...grammar.seqs].sort(), [117, 126]);
-	assert.deepEqual(parseAnchors('# x\n天気\tてんき\tN4\n'), [{ form: '天気', reading: 'てんき', max: 1 }]);
+	assert.deepEqual(parseAnchors('# x\n天気\tてんき\tN4\n'), [{ form: '天気', reading: 'てんき', max: 1, min: 0 }]);
+	// #350: an easiest level too (殺す no easier than N3), and OUT for a word that must not be listed.
+	assert.deepEqual(parseAnchors('殺す\tころす\tN1\tN3\n寇する\tこうする\tOUT\n'), [
+		{ form: '殺す', reading: 'ころす', max: 4, min: 2 },
+		{ form: '寇する', reading: 'こうする', max: null, min: 0 }
+	]);
+	assert.throws(() => parseAnchors('殺す\tころす\tN3\tN1\n'), /easiest/);
 	const floor = parseFloor('# x\n学校\tがっこう\tN3\tviolence\nテレビ\t\tN2\n未知語\tみちご\tN3\nはし\t\tN3\n', index);
 	assert.deepEqual([...floor.levelOf], [[104, 2], [105, 3]]);
 	assert.deepEqual(floor.unmatched, ['未知語/みちご']);

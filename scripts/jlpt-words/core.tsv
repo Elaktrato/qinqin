@@ -4,6 +4,8 @@
 # N5–N3 courses with Genki and Minna no Nihongo; an Osaka teacher of N5/N4 adults with Marugoto and Irodori),
 # independently, then a head-teacher adjudication of their differences. Applied: 21 level changes or removals
 # and 24 added words; the notes are in docs/superpowers/plans/2026-11-27-219-jlpt-words.md ("Teacher review").
+# #350 (2026-11-28): 94 words added from the #350 teacher review (estimated N4 words every N5 textbook teaches,
+# missing basic words) and the #223/#231 findings (日本, ください, 時, 分, 人気, 大好き, そう).
 # Not yet reviewed by a person.
 # One word per line: level<TAB>form<TAB>reading. The reading is empty for a word written in kana.
 # The form is only the JMdict spelling the generator finds the entry by (如何 for どう, 居る for いる, where the kana
@@ -562,3 +564,98 @@ N5	毎晩	まいばん
 N5	電気	でんき
 N5	生まれる	うまれる
 N5	頼む	たのむ
+# --- #350 (2026-11-28): N4 estimates every N5 textbook teaches, and missing words (teacher review; see the #350 plan)
+N5	お早う	おはよう
+N5	下さい	ください
+N5	さん	
+N5	どんな	
+N5	何	なん
+N5	分	ふん
+N5	時	じ
+N5	有難うございました	ありがとうございました
+N5	如何	いかが
+N5	色々	いろいろ
+N5	うん	
+N5	伯父さん	おじさん
+N5	然う	そう
+N5	そうですね	
+N5	出来る	できる
+N5	もしもし	
+N5	クラス	
+N5	テーブル	
+N5	ベッド	
+N5	くらい	
+N5	入れる	いれる
+N5	同じ	おなじ
+N5	大好き	だいすき
+N5	女の子	おんなのこ
+N5	始める	はじめる
+N5	廊下	ろうか
+N5	建物	たてもの
+N5	後	あと
+N5	押す	おす
+N5	日本	にほん
+N5	日	ひ
+N5	時	とき
+N5	汚い	きたない
+N5	生徒	せいと
+N5	男の子	おとこのこ
+N5	疲れる	つかれる
+N5	私たち	わたしたち
+N5	箱	はこ
+N5	絵	え
+N5	開く	あく
+N5	階段	かいだん
+N5	鼻	はな
+N5	人気	にんき
+N5	シャツ	
+N5	ノート	
+N5	一昨日	おととい
+N5	会社員	かいしゃいん
+N4	住所	じゅうしょ
+N5	台所	だいどころ
+N5	庭	にわ
+N5	毎年	まいとし
+N5	洋服	ようふく
+N5	番号	ばんごう
+N5	紅茶	こうちゃ
+N5	おじいさん	
+N5	おばあさん	
+N5	エレベーター	
+N5	コップ	
+N5	パーティー	
+N5	ペン	
+N5	ボールペン	
+N5	一日	ついたち
+N5	丈夫	じょうぶ
+N5	丸い	まるい
+N5	交番	こうばん
+N4	信号	しんごう
+N5	勤める	つとめる
+N4	咲く	さく
+N5	四つ	よっつ
+N5	地図	ちず
+N5	外国人	がいこくじん
+N5	大学生	だいがくせい
+N4	太る	ふとる
+N4	夫	おっと
+N4	奥さん	おくさん
+N5	封筒	ふうとう
+N5	履く	はく
+N4	店員	てんいん
+N4	引っ越す	ひっこす
+N5	弾く	ひく
+N5	晴れる	はれる
+N5	曇る	くもる
+N5	本棚	ほんだな
+N5	橋	はし
+N5	毎月	まいつき
+N5	消しゴム	けしごむ
+N5	玄関	げんかん
+N4	痩せる	やせる
+N5	砂糖	さとう
+N5	磨く	みがく
+N5	緑	みどり
+N4	駐車場	ちゅうしゃじょう
+N5	もう一度	もういちど
+N5	入り口	いりぐち

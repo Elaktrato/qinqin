@@ -1,6 +1,152 @@
 # Entries left out of the estimated JLPT word list (#350): not vocabulary a learner studies.
 # Written for qinqin (qinqin contributors, CC BY 4.0); see NOTICE.
+# Review state: reviewed by agents (2026-11-28, #350): two native-Japanese teachers (Tokyo, 18 years of N5–N2 adult
+# courses; Sendai, 22 years of beginner and intermediate courses and graded readers), independently, then a head
+# teacher deciding where they differed; a second pass over the words that entered ≈ N4. Not yet reviewed by a person.
+# Notes: docs/superpowers/plans/2026-11-28-350-jlpt-words-content.md.
 # Mostly kana rows of the frequency list that matched the wrong JMdict entry (し → 梓, よし → 葦), readings that only
 # occur inside compounds, fragments and loose two-word phrases. Words whose first JMdict sense is archaic or obsolete
 # are left out by rule and need no line here.
 # One word per line: form<TAB>reading<TAB>note. The reading is empty for a kana word.
+# --- #350 teacher review (2026-11-28): both teachers, or the head teacher where they differed
+否々	いやいや	both teachers: repeated interjection
+仕舞った	しまった	both teachers: inflected form
+す可き	すべき	adjudicated: grammar fragment
+其れ丈	それだけ	both teachers: loose phrase
+という訳	というわけ	adjudicated: grammar phrase
+言える	いえる	adjudicated: potential form of 言う
+どうしたの		both teachers: inflected phrase
+どうしたら良い	どうしたらいい	both teachers: loose phrase
+に依る	による	adjudicated: grammar fragment
+の様に	のように	both teachers: grammar fragment
+葦	あし	both teachers: kana row matched a wrong entry (reed)
+梓	あずさ	both teachers: name or plant entry
+以て	もって	both teachers: grammar fragment
+依る	よる	both teachers: grammar fragment (によって)
+何でもない	なんでもない	adjudicated: loose phrase
+急いで	いそいで	adjudicated: inflected form of 急ぐ
+共	ども	both teachers: suffix
+系	けい	adjudicated: suffix
+御座る	ござる	both teachers: archaic verb
+思える	おもえる	adjudicated: potential form of 思う
+実	じつ	adjudicated: reading used in compounds (実は)
+上	じょう	adjudicated: reading used in compounds
+振り	ぶり	adjudicated: suffix
+新	しん	adjudicated: prefix
+人	じん	adjudicated: suffix reading
+切り	きり	adjudicated: particle fragment
+全	ぜん	adjudicated: prefix
+知らない	しらない	adjudicated: inflected form of 知る
+知れる	しれる	adjudicated: fragment of かもしれない
+通り	どおり	adjudicated: suffix reading
+的	てき	adjudicated: suffix
+風	ふう	adjudicated: suffix reading
+聞かす	きかす	adjudicated: colloquial causative form
+毎	ごと	adjudicated: suffix
+無し	なし	both teachers: fragment (also matches "pear")
+話せる	はなせる	adjudicated: potential form of 話す
+数	すう	adjudicated: reading used in compounds
+面	めん	adjudicated: reading used in compounds
+匙	さじ	both teachers: odd entry, only used in compounds or idioms
+使える	つかえる	adjudicated: potential form of 使う
+あのね		both teachers: casual phrase
+行けません	いけません	adjudicated: inflected form
+行ける	いける	adjudicated: potential form of 行く
+待たせる	またせる	adjudicated: causative form of 待つ
+この先	このさき	adjudicated: loose phrase
+訳無い	わけない	adjudicated: grammar fragment
+いい子	いいこ	adjudicated: loose phrase
+付いてる	ついてる	both teachers: inflected form
+何の	なんの	adjudicated: loose phrase 何+の
+感	かん	adjudicated: suffix
+あれだけ		both teachers: loose phrase
+その日	そのひ	adjudicated: loose phrase
+下	もと	adjudicated: literary reading of 下
+やった		adjudicated: inflected form
+今すぐ	いますぐ	adjudicated: loose phrase
+何れ丈	どれだけ	adjudicated: loose phrase
+とは		adjudicated: particle combination
+さ		both teachers: sentence-final particle fragment
+良くなる	よくなる	both teachers: inflected phrase
+無ければ	なければ	both teachers: inflection fragment
+誰にも	だれにも	adjudicated: loose phrase 誰+に+も
+付いてくる	ついてくる	adjudicated: loose te-form phrase
+関係ない	かんけいない	adjudicated: loose phrase 関係+ない
+話をする	はなしをする	adjudicated: loose phrase
+屋	や	adjudicated: suffix
+大	だい	adjudicated: prefix
+然うすれば	そうすれば	both teachers: loose phrase
+そうする		both teachers: loose phrase
+どうかした		both teachers: inflected phrase
+たる		both teachers: wrong entry (barrel) or archaic auxiliary
+でも無い	でもない	adjudicated: loose phrase
+でもある		both teachers: grammar fragment
+内	ない	both teachers: reading used in compounds
+となる		adjudicated: grammar fragment
+静かに	しずかに	adjudicated: inflected form of 静か
+こうやって		both teachers: loose phrase (こう+やって)
+それは		both teachers: loose phrase
+其れも	それも	both teachers: loose phrase (それ+も)
+とする		both teachers: grammar fragment
+居なくなる	いなくなる	both teachers: loose phrase
+人	にん	adjudicated: counter reading used only in compounds
+者	しゃ	adjudicated: suffix reading
+名	めい	adjudicated: reading used in compounds
+何処にも	どこにも	both teachers: loose phrase
+物がある	ものがある	adjudicated: grammar fragment
+何もない	なにもない	adjudicated: loose phrase
+その場	そのば	adjudicated: loose phrase
+見に行く	みにいく	adjudicated: loose phrase
+筈がない	はずがない	adjudicated: grammar phrase
+には		both teachers: particle combination
+無さそう	なさそう	both teachers: inflected form
+如何した	どうした	both teachers: inflected phrase
+ちょうど良い	ちょうどいい	both teachers: loose phrase
+この手	このて	adjudicated: loose phrase
+寇する	こうする	adjudicated: archaic wrong entry
+わね		both teachers: particle combination
+しようとする		both teachers: grammar phrase
+よく言う	よくいう	adjudicated: loose phrase
+気にしない	きにしない	adjudicated: inflected phrase
+今から	いまから	adjudicated: loose phrase
+よね		both teachers: particle combination
+悪くなる	わるくなる	adjudicated: loose phrase
+あの子	あのこ	adjudicated: loose phrase あの+子
+その間	そのあいだ	adjudicated: loose phrase
+その中	そのなか	adjudicated: loose phrase
+そうやって		both teachers: loose phrase (そう+やって)
+難い	にくい	adjudicated: suffix, taught as grammar
+貰える	もらえる	both teachers: potential form
+そんなもの		both teachers: loose phrase
+じゃ無いか	じゃないか	both teachers: phrase, not vocabulary
+いい事	いいこと	both teachers: loose phrase
+その手	そのて	adjudicated: loose phrase
+来てる	きてる	adjudicated: contracted inflected form
+その人	そのひと	adjudicated: loose phrase その+人
+この人	このひと	adjudicated: loose phrase この+人
+糞	ふん	both teachers: interjection (snort)
+ような気がする	ようなきがする	adjudicated: grammar phrase
+他にも	ほかにも	both teachers: loose phrase
+大きくなる	おおきくなる	adjudicated: loose phrase
+てよ		both teachers: inflection fragment
+へと		both teachers: particle combination
+心の中	こころのなか	adjudicated: loose phrase
+問題ない	もんだいない	adjudicated: loose phrase
+今も	いまも	adjudicated: loose phrase
+おおい		both teachers: interjection, or a duplicate kana row of 多い
+読める	よめる	adjudicated: potential form of 読む
+父	てて	both teachers: inflection fragment
+鷽	うそ	the builder (#350): the kana row うそ matched the bullfinch, not 嘘 (the teachers saw it as うそ)
+# --- #350 second pass (2026-11-28): both teachers
+いい人	いいひと	both teachers: just いい + 人
+それよりも		both teachers: just それより + も
+はっきり言う	はっきりいう	both teachers: just はっきり + 言う
+二人とも	ふたりとも	both teachers: just 二人 + とも
+今でも	いまでも	both teachers: just 今 + でも
+変わらない	かわらない	both teachers: inflected form of 変わる
+必要ない	ひつようない	both teachers: just 必要 + ない
+持てる	もてる	both teachers: potential form / slang モテる
+時間がかかる	じかんがかかる	both teachers: just 時間 + かかる
+来	らい	both teachers: prefix, only in compounds
+見られる	みられる	both teachers: inflected form of 見る
+間	かん	both teachers: reading used only in compounds

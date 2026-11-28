@@ -91,7 +91,7 @@ export const TARGET_CUMULATIVE = [800, 1500, 3700, 6000, 10000];
  * No base list was available (its licence is unconfirmed): accuracy against
  * a list is unmeasured. With one, run --calibrate --base <dir>.
  */
-export const THRESHOLDS = { R5: 1290, R4: 2198, R3: 4931, R2: 7669, R1: 10256 };
+export const THRESHOLDS = { R5: 1407, R4: 2432, R3: 5178, R2: 7926, R1: 10460 };
 
 /** The credit of the lists the project writes. */
 const PROJECT_CREDIT = 'qinqin contributors, CC BY 4.0';
@@ -103,8 +103,10 @@ export const JLPT_WORDS_NOTICE =
 	'JMdict marks as basic and common goes one or two levels easier, to ≈ N3 at most. Hard kanji (from ' +
 	'the approximate JLPT kanji list, itself from [kanjiapi.dev](https://github.com/onlyskin/kanjiapi.dev), MIT, ' +
 	'and KANJIDIC2) make a word one level harder at most, and only when JMdict does not mark it as common. About ' +
-	'540 basic textbook words have their ≈ N5 or ≈ N4 level set directly, from a list written for qinqin (CC BY ' +
+	'630 basic textbook words have their ≈ N5 or ≈ N4 level set directly, from a list written for qinqin (CC BY ' +
 	'4.0) and reviewed by agents; other words are ≈ N4 or harder, except particles and other function words. ' +
+	'Slang, rude and derogatory words, violence, fantasy and other words the reviewers found too advanced for ' +
+	'beginners are ≈ N3 or harder, and entries that are no vocabulary are left out (lists reviewed by agents). ' +
 	'The words and readings are ' +
 	'[JMdict](https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project) entries (CC BY-SA 4.0, ' +
 	'EDRDG). About 10,000 words in all, ' +
@@ -861,22 +863,34 @@ export function parseJunk(text, index) {
 	return { seqs, unmatched, ambiguous };
 }
 
-/** parseAnchors reads anchors.tsv (form, reading, the hardest level allowed). */
+/**
+ * parseAnchors reads anchors.tsv (form, reading, the hardest level allowed,
+ * optionally the easiest: 殺す may be no easier than N3, #350). A hardest
+ * level of OUT (max null) is a word that must not be listed (寇する).
+ */
 export function parseAnchors(text) {
-	return listRows(text).map(([form, reading, max]) => {
-		if (LEVEL_OF[max] === undefined) fail(`anchors.tsv: level ${max} of ${form}`);
-		return { form, reading, max: LEVEL_OF[max] };
+	return listRows(text).map(([form, reading, max, min = '']) => {
+		if (max !== 'OUT' && LEVEL_OF[max] === undefined) fail(`anchors.tsv: level ${max} of ${form}`);
+		if (min !== '' && LEVEL_OF[min] === undefined) fail(`anchors.tsv: level ${min} of ${form}`);
+		const a = { form, reading, max: max === 'OUT' ? null : LEVEL_OF[max], min: min === '' ? 0 : LEVEL_OF[min] };
+		if (a.max !== null && a.min > a.max) fail(`anchors.tsv: ${form}: the easiest level ${min} is harder than ${max}`);
+		return a;
 	});
 }
 
-/** checkAnchors looks up each anchor's level in the built list: misses are anchors missing or harder than allowed. */
+/** checkAnchors looks up each anchor's level in the built list: misses are anchors missing, listed when OUT, or outside their levels. */
 function checkAnchors(anchors, built, index) {
 	const levelOfSeq = new Map(built.placed.map((p) => [p.entry.seq, p.level]));
 	const misses = [];
 	for (const a of anchors) {
 		const m = findEntry(a.form, a.reading, index);
 		const level = m.entry ? levelOfSeq.get(m.entry.seq) : undefined;
-		if (level === undefined || level > a.max) misses.push(`${a.form}/${a.reading}: ${level === undefined ? 'not listed' : LEVEL_NAMES[level]}, want ${LEVEL_NAMES[a.max]} or easier`);
+		const name = `${a.form}/${a.reading}`;
+		if (a.max === null) {
+			if (level !== undefined) misses.push(`${name}: ${LEVEL_NAMES[level]}, want not listed`);
+		} else if (level === undefined || level > a.max || level < a.min) {
+			misses.push(`${name}: ${level === undefined ? 'not listed' : LEVEL_NAMES[level]}, want ${a.min > 0 ? `${LEVEL_NAMES[a.min]} to ` : ''}${LEVEL_NAMES[a.max]}${a.min > 0 ? '' : ' or easier'}`);
+		}
 	}
 	return { anchors: anchors.length, held: anchors.length - misses.length, misses };
 }
@@ -1188,7 +1202,7 @@ This is an estimate, not an official list:
 no official JLPT vocabulary list has been published since 2010 (the Japan
 Foundation and JEES stopped publishing the test's lists with the 2010
 revision). qinqin computes it with \`scripts/prepare-jlpt-words.mjs\` from
-four packs it already bundles and three short lists written for it:
+four packs it already bundles and five short lists written for it:
 
 - the Jiten frequency list (\`jiten-frequency\`, version ${v.jiten}),
   © Jitensoft, https://jiten.moe/frequency-dictionaries, CC BY-SA 4.0;
@@ -1201,8 +1215,9 @@ four packs it already bundles and three short lists written for it:
   https://github.com/onlyskin/kanjiapi.dev; its licence text is
   LICENSE-kanjiapi.dev here) with gap fill from KANJIDIC2 (CC BY-SA 4.0, EDRDG);
 - the jōyō kanji (\`joyo-grades\`, version ${v.joyo}, from KANJIDIC2, CC BY-SA 4.0, EDRDG);
-- \`scripts/jlpt-words/core.tsv\` (${fmt(core.levelOf.size)} N5/N4 textbook words) and
-  \`grammar.tsv\` (grammar pieces left out), written for qinqin:
+- \`scripts/jlpt-words/core.tsv\` (${fmt(core.levelOf.size)} N5/N4 textbook words),
+  \`grammar.tsv\` (grammar pieces left out), \`floor.tsv\` and \`junk.tsv\`
+  (lower bounds and entries left out), written for qinqin:
   ${PROJECT_CREDIT}, https://github.com/Elaktrato/qinqin.
 
 Licence: this pack is an adaptation of the Jiten ranks and JMdict and is
@@ -1242,8 +1257,15 @@ Method:
 7. Outside the core list a word goes no easier than ≈ N4, except a kana
    function word (a pronoun, conjunction or auxiliary: これ, でも): ≈ N5 is the textbook core, and frequency in media does not make a
    word N5.
-8. Slang, vulgar and colloquial words and interjections not on JMdict's
-   basic lists go no easier than ≈ N3.
+8. Slang, vulgar, derogatory and colloquial words and interjections not on
+   JMdict's basic lists go no easier than ≈ N3; words whose main sense is
+   archaic or obsolete are left out.
+9. \`scripts/jlpt-words/floor.tsv\` (${fmt(floor.levelOf.size)} words) sets the easiest level of words
+   a beginner course should not teach (rough speech, violence, fantasy, words
+   too advanced for N5–N4), and \`junk.tsv\` (${fmt(junk.seqs.size)} entries) leaves out
+   entries that are no vocabulary (a kana row matched the wrong word, bound
+   readings, fragments, loose phrases); both from a review by agents acting
+   as Japanese teachers (#350).
 
 The rank cuts are fitted on the rank alone to the commonly cited cumulative
 sizes of the JLPT vocabulary (${TARGET_CUMULATIVE.map(fmt).join(', ')} words up to N5 … N1;
