@@ -57,6 +57,7 @@ collection). Keys in use:
 | `masteryMap` | object `{grading, includeOutside, levels}` | each member alone: the language's default grading, `includeOutside` false, every level; see `mastery-map.json` | `stats/mapGrading.ts` | Stats → Characters (a member at a time, by merge patch) |
 | `tones` | object `{showSandhi: boolean, gradeSpoken: boolean}` | `showSandhi` true, `gradeSpoken` false, member by member (anything but a boolean is the default); see `tones.json` | `exercises/toneSettings.ts` | Settings > Study > Tones (a switch at a time, by merge patch; Chinese workspaces) |
 | `conjugation` | object `{families: {<family>: boolean}}` | each family alone: its default of `conjugation/families.json` (polite, polite-past, negative, past, te-form on; the rest off; not a boolean, unknown members ignored); see `conjugation/settings.json` | `exercises/conjugationSettings.ts` | Settings > Study > Conjugation (a family at a time, by merge patch; Japanese workspaces) |
+| `readNext` | object `{target: integer}` | `target` 95; a finite number is rounded half up and clamped to 90–98, anything else is 95; see `readnext/target.json` | `features/reader/readNext/target.ts` | the Read next section of the library (#183, by merge patch) |
 
 Readers ignore keys they do not know, and a writer never removes them: clients change settings only by a
 **merge patch**, never by writing the whole object. A restore remaps `hiddenDictionaries` (`backup/`).
