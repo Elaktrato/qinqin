@@ -9,6 +9,7 @@ import { courseState } from '$lib/features/courses/progress';
 import type { CourseState } from '$lib/studycore/courseProgress';
 import { contextForData } from '$lib/studycore/currentContext';
 import { loadStudyHistory } from '$lib/studycore/data';
+import type { StudyHistory } from '$lib/studycore/types';
 import { familiarity, knownIndex, type KnownIndex } from '$lib/studycore/known';
 import { activeWeights } from '$lib/studycore/readModel';
 import { parseDisplay } from '../displaySettings';
@@ -49,13 +50,39 @@ export function keepCourseTexts(answer: ReadNextAnswer, course: string | null, o
 	};
 }
 
-/** loadReadNext: the workspace's candidates against what the learner knows now. */
-export async function loadReadNext(session: Session, ws: Workspace): Promise<ReadNextAnswer> {
+/** What the learner knows, read from the study history once per change of it (not once per poll). */
+export interface Learner {
+	known: number[];
+	history: StudyHistory;
+}
+
+/** A load's memo of the learner: a view keeps one and empties it when the study data changes. */
+export interface LearnerMemo {
+	learner?: Promise<Learner>;
+}
+
+async function readLearner(session: Session, ws: Workspace): Promise<Learner> {
 	const history = await loadStudyHistory(session.study, ws.id);
 	const schedules = scheduleIndex(history.cards, history.reviews, activeWeights(history), contextForData(session.zone, history, ws.id).clock);
 	const index = knownIndex(history.cards, (id) => schedules.get(id) ?? null, history.known);
-	const threshold = parseDisplay(ws.settings, null).smartThreshold;
-	const answer = await fetchReadNext(ws.id, knownIds(index, threshold));
+	return { known: knownIds(index, parseDisplay(ws.settings, null).smartThreshold), history };
+}
+
+/**
+ * loadReadNext: the workspace's candidates against what the learner knows. With a memo, the known set is replayed
+ * from the review log once and reused by the polls while texts are counted; empty the memo when the study data
+ * changes.
+ */
+export async function loadReadNext(session: Session, ws: Workspace, memo: LearnerMemo = {}): Promise<ReadNextAnswer> {
+	if (memo.learner === undefined) {
+		const pending = readLearner(session, ws);
+		memo.learner = pending;
+		pending.catch(() => {
+			if (memo.learner === pending) memo.learner = undefined;
+		});
+	}
+	const { known, history } = await memo.learner;
+	const answer = await fetchReadNext(ws.id, known);
 	if (!answer.candidates.some((c) => c.kind === 'course')) return answer;
 	// featureEnabled (lib/features) without importing the feature registry, which imports this module: no row is on.
 	const coursesOn = session.features.list.find((f) => f.id === 'courses')?.enabled ?? true;

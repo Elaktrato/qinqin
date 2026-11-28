@@ -15,7 +15,7 @@
 	import { wordCountsSupported } from '../wordsPanel';
 	import type { ReadNextAnswer, ReadNextCandidate } from './api';
 	import { fallbackText, reasonText, targetLabel } from './display';
-	import { addGraded, loadReadNext } from './load';
+	import { addGraded, loadReadNext, type LearnerMemo } from './load';
 	import ReadNextRows from './ReadNextRows.svelte';
 	import { rankCandidates, shownCandidates } from './suggest';
 	import { TARGETS, readTarget, targetPatch } from './target';
@@ -47,8 +47,9 @@
 		if (!supported) return;
 		const ws = workspace;
 		const id = ws.id;
+		const memo: LearnerMemo = {};
 		const v = new ReadNextView({
-			load: () => loadReadNext(session, ws),
+			load: () => loadReadNext(session, ws, memo),
 			setTimer: (fn, ms) => setTimeout(fn, ms),
 			clearTimer: (h) => clearTimeout(h as ReturnType<typeof setTimeout>),
 			initial: heldValue<ReadNextAnswer>(session, HELD, id) ?? null,
@@ -59,7 +60,9 @@
 		void v.refresh();
 		// What the learner knows changed (a review, a mark): the figures are summed again; nothing is recounted.
 		const off = onStudyChange(session.study, (changed) => {
-			if (changed === id) void v.refresh();
+			if (changed !== id) return;
+			memo.learner = undefined;
+			void v.refresh();
 		});
 		return () => {
 			off();

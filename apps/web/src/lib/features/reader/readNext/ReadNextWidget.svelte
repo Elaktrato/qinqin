@@ -12,7 +12,7 @@
 	import type { WidgetStatus } from '$lib/widgets/types';
 	import { LIBRARY_HREF, bookHref } from '../route';
 	import type { ReadNextAnswer, ReadNextCandidate } from './api';
-	import { addGraded, loadReadNext } from './load';
+	import { addGraded, loadReadNext, type LearnerMemo } from './load';
 	import ReadNextRows from './ReadNextRows.svelte';
 	import { rankCandidates, shownCandidates } from './suggest';
 	import { readTarget } from './target';
@@ -34,8 +34,9 @@
 			return;
 		}
 		const id = ws.id;
+		const memo: LearnerMemo = {};
 		const v = new ReadNextView({
-			load: () => loadReadNext(session, ws),
+			load: () => loadReadNext(session, ws, memo),
 			setTimer: (fn, ms) => setTimeout(fn, ms),
 			clearTimer: (h) => clearTimeout(h as ReturnType<typeof setTimeout>),
 			initial: heldValue<ReadNextAnswer>(session, HELD, id) ?? null,
@@ -44,7 +45,9 @@
 		view = v;
 		void v.refresh();
 		const off = onStudyChange(session.study, (changed) => {
-			if (changed === id) void v.refresh();
+			if (changed !== id) return;
+			memo.learner = undefined;
+			void v.refresh();
 		});
 		return () => {
 			off();
