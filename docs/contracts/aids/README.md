@@ -88,11 +88,26 @@ row of blocks, one per part, on the lesson page and on a course's grammar step.
   rule (`validate`, the error names `….diagram`); a client that meets an invalid one shows none. The bundled packs keep
   them in `authored/diagrams.json` (`{"version": 1, "diagrams": {exampleId: [[text, role], ...]}}`), merged by
   `scripts/build-grammar-pack.mjs`.
-- **Roles** (`roles`, in order): `topic`, `subject`, `predicate` (the predicate's head: a verb, a predicate adjective, a
-  copula, a noun as predicate), `auxiliary` (a modal verb, an auxiliary or helping verb after the verb), `object`, `complement` (a Chinese
-  complement; a Japanese noun or adjective before a copula), `adverbial` (time, place, manner, degree, a prepositional
-  phrase), `modifier` (a noun's modifier, drawn before its head), `particle` (a function word that marks grammar),
-  `connector` (a conjunction or clause link), `other` (an interjection, a vocative, a set phrase).
+- **Roles** (`roles`, in order; the definitions as the teacher reviews sharpened them, `DIAGRAMS-REVIEW.md` in each
+  bundled pack):
+  - `topic`: what the sentence is about (a Japanese は- or も-phrase; a fronted topic in Chinese);
+  - `subject`: the doer or the thing described (Chinese 主语, a time or place word too when nothing precedes it; in
+    Japanese usually the が-phrase, but see `object`);
+  - `predicate`: the predicate's head: a verb, a predicate adjective, a copula (是, です after a noun or な-adjective), a
+    noun as predicate (三岁, 星期三);
+  - `auxiliary`: a modal verb (会 能 想 要 可以) or a helping element after the verb (たい, ください, いる of ている, the
+    polite です after an い-adjective or たい);
+  - `object`: what the action reaches (Chinese 宾语, the noun after 是 included; Japanese を, the に-partner of verbs
+    such as 会う, and the が-phrase of 好き, 分かる, できる, 上手: what one likes, understands or can do);
+  - `complement`: the Chinese 补语 after the verb (result, degree, direction, potential, quantity: 一下); in Japanese
+    the noun or な-adjective before a copula (学生です) and the result of ～になる (医者になりました);
+  - `adverbial`: time, place, manner, degree, frequency, a prepositional phrase (状语: 在家, 对我; a time word after the
+    subject); Japanese phrases of place, time or means (に, で, へ, から, まで);
+  - `modifier`: a noun's modifier (定语), drawn as its own block before its head;
+  - `particle`: a function word that marks grammar (は が を に で の か も と; 的 了 吗 呢 吧 过 着);
+  - `connector`: a conjunction or clause link (和, から "because", てから, けど);
+  - `other`: an interjection, a vocative, a set phrase (喂, 请问, 请).
+  Lexicalised forms stay whole (ではありません, 一緒に, 書いて, 吸わないで, 読んだり; 上班 when it is not separated).
 - **Drawing**: each block shows its text and, under it, the role's name (`study.aids.diagram.role.*`); the role's
   `line` is the block's border (`solid`, `double`, `dashed`, `dotted`, `none`), so neither colour nor line is the only
   cue. Colours (`tint`, `colors`): the block's background is the role's `hue` mixed into the theme's `panel` by 18 %

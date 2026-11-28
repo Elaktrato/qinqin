@@ -163,3 +163,38 @@ func TestBundledJapaneseGrammarPack(t *testing.T) {
 		t.Fatalf("imported %d lessons, want %d", len(packs[0].Lessons), len(data.Lessons))
 	}
 }
+
+// TestBundledDiagrams checks the grammar diagrams of the bundled packs (#276):
+// every lesson of the first level has exactly one example with a diagram
+// (the packs' validator already checked each against its sentence), and no
+// other level has one yet.
+func TestBundledDiagrams(t *testing.T) {
+	for _, c := range []struct {
+		pack, level string
+		lessons     int
+	}{{"zh-grammar", "hsk-1", 49}, {"ja-grammar", "n5", 41}} {
+		data, err := grammar.ReadData(filepath.Join("..", "..", "..", "plugins", "data", c.pack))
+		if err != nil {
+			t.Fatal(err)
+		}
+		annotated := 0
+		for _, l := range data.Lessons {
+			n := 0
+			for _, e := range l.Examples {
+				if len(e.Diagram) > 0 {
+					n++
+				}
+			}
+			switch {
+			case l.Level == c.level && n != 1:
+				t.Errorf("%s %s: %d diagrams, want 1", c.pack, l.ID, n)
+			case l.Level != c.level && n != 0:
+				t.Errorf("%s %s: %d diagrams above the first level", c.pack, l.ID, n)
+			}
+			annotated += n
+		}
+		if annotated != c.lessons {
+			t.Errorf("%s: %d diagrams, want %d", c.pack, annotated, c.lessons)
+		}
+	}
+}
