@@ -3,6 +3,7 @@
 	// (grammar's lesson data), then its fill-the-gap exercises with grammar's ClozeChoice. A finished run is a grammar
 	// run (#277) as on the Grammar page; the player records the course lesson. Word order is left out (its board is
 	// the flashcards feature's).
+	import GrammarDiagram from '$lib/aids/GrammarDiagram.svelte';
 	import { tick } from 'svelte';
 	import { useSession } from '$lib/context/context';
 	import { t } from '$lib/i18n';
@@ -98,6 +99,7 @@
 					<p class="example" lang={data.textLang}>{ex.text}</p>
 					{#if roman.text(ex.reading, data.view.pack.language)}<p class="reading">{ex.reading}</p>{/if}
 					<p class="translation">{ex.translation}</p>
+					<GrammarDiagram text={ex.text} parts={ex.diagram} lang={data.textLang} />
 				</li>
 			{/each}
 		</ul>

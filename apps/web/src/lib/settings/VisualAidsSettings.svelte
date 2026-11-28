@@ -3,7 +3,9 @@
 	import { t } from '$lib/i18n';
 	import { useSession } from '$lib/context/context';
 	import { readingLang, studyLang } from '$lib/i18n/lang';
+	import GrammarDiagram from '$lib/aids/GrammarDiagram.svelte';
 	import ToneText from '$lib/aids/ToneText.svelte';
+	import type { DiagramPart } from '$lib/aids/diagrams';
 	import { AID_KEYS, readVisualAids, visualAidPatch, type AidKey } from '$lib/aids/visualAids';
 	import Section from '$lib/ui/Section.svelte';
 
@@ -31,6 +33,14 @@
 		grammarDiagrams: t('settings.aids.grammarDiagramsNote'),
 		wordMaps: t('settings.aids.wordMapsNote')
 	};
+
+	// The diagram preview: a first-level sentence (zh-grammar, hsk1-modal-verbs-3).
+	const PREVIEW_DIAGRAM: DiagramPart[] = [
+		{ text: '我', role: 'subject' },
+		{ text: '想', role: 'auxiliary' },
+		{ text: '去', role: 'verb' },
+		{ text: '中国', role: 'object' }
+	];
 
 	async function change(key: AidKey, on: boolean): Promise<void> {
 		if (!workspace) return;
@@ -72,6 +82,10 @@
 						<span aria-hidden="true">+</span>
 						<span lang={studyLang('zh')} class="glyph">月</span> {t('settings.aids.anatomyMoon')}
 					</p>
+				{:else if key === 'grammarDiagrams'}
+					<div class="preview" role="group" data-testid="diagram-preview" aria-label={t('settings.aids.preview')}>
+						<GrammarDiagram text="我想去中国。" parts={PREVIEW_DIAGRAM} lang={studyLang('zh') ?? 'zh'} force />
+					</div>
 				{/if}
 			</div>
 		{/each}

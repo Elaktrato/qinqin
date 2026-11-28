@@ -4,6 +4,7 @@
 // readable in the painted theme) and a line pattern, and every block is labelled with its role's name, so colour
 // is never the only cue. Contract: docs/contracts/aids/diagrams.json.
 
+import { t } from '$lib/i18n';
 import { MIN_GRAPH, MIN_TEXT, ratio } from '$lib/theme/contrast';
 import type { ThemeColors } from '$lib/theme/types';
 import { mixColor, readableOn } from './tones';
@@ -83,6 +84,34 @@ export function convertDiagram(parts: readonly DiagramPart[], convert: (s: strin
 		at += n;
 	}
 	return at === converted.length ? out : null;
+}
+
+/** roleName: the role's name in the interface language, the label under a block. */
+export function roleName(role: DiagramRole): string {
+	switch (role) {
+		case 'topic':
+			return t('study.aids.diagram.role.topic');
+		case 'subject':
+			return t('study.aids.diagram.role.subject');
+		case 'verb':
+			return t('study.aids.diagram.role.verb');
+		case 'auxiliary':
+			return t('study.aids.diagram.role.auxiliary');
+		case 'object':
+			return t('study.aids.diagram.role.object');
+		case 'complement':
+			return t('study.aids.diagram.role.complement');
+		case 'adverbial':
+			return t('study.aids.diagram.role.adverbial');
+		case 'modifier':
+			return t('study.aids.diagram.role.modifier');
+		case 'particle':
+			return t('study.aids.diagram.role.particle');
+		case 'connector':
+			return t('study.aids.diagram.role.connector');
+		default:
+			return t('study.aids.diagram.role.other');
+	}
 }
 
 /** diagramText: the text alternative, each block with its role's name in order ("我 — subject · 想 — auxiliary"). */
