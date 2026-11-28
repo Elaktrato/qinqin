@@ -5,6 +5,7 @@ import (
 	"database/sql"
 	"errors"
 	"fmt"
+	"strings"
 )
 
 // LevelEntries is one level of a scheme with the entries it lists, in membership order.
@@ -79,4 +80,37 @@ func WordSchemeVersion(ctx context.Context, sqlDB *sql.DB, packID, language stri
 	}
 	version, err := SchemeVersion(ctx, sqlDB, id)
 	return id, version, err
+}
+
+// LanguageWordsVersion is a validator of every live word-unit scheme of language (the segmenter's level costs,
+// WordLevels, read them): the schemes' ids, and per scheme its SchemeVersion. It changes when a word list of the
+// language is installed, re-imported with other members or removed (a cache of segmenter results checks it, #183).
+func LanguageWordsVersion(ctx context.Context, sqlDB *sql.DB, language string) (string, error) {
+	rows, err := sqlDB.QueryContext(ctx, `SELECT id FROM schemes
+		WHERE language = ? AND unit = 'word' AND deleted_at IS NULL ORDER BY id`, language)
+	if err != nil {
+		return "", fmt.Errorf("word schemes of %s: %w", language, err)
+	}
+	var ids []int64
+	for rows.Next() {
+		var id int64
+		if err := rows.Scan(&id); err != nil {
+			rows.Close()
+			return "", fmt.Errorf("word schemes of %s: %w", language, err)
+		}
+		ids = append(ids, id)
+	}
+	rows.Close()
+	if err := rows.Err(); err != nil {
+		return "", fmt.Errorf("word schemes of %s: %w", language, err)
+	}
+	parts := make([]string, 0, len(ids))
+	for _, id := range ids {
+		v, err := SchemeVersion(ctx, sqlDB, id)
+		if err != nil {
+			return "", err
+		}
+		parts = append(parts, fmt.Sprintf("%d:%s", id, v))
+	}
+	return strings.Join(parts, ";"), nil
 }

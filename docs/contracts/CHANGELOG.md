@@ -5,6 +5,19 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #183 — read next: the count, the figures, the route and the suggestion rule (contract 47)
+
+- **New `readnext/`:** the candidates of a workspace (a library book's next chapter, every graded reader, every course
+  unit text of the language), the count of a text (the reader's coverage token rule, names of a graded reader left
+  out) and its figures against the known entries (`figures.json`, Go; the Go count also holds to
+  `reader/coverage.json`), the answer and the suggestion rule (`suggest.json`: right when `T ≤ percent ≤ min(T + 3,
+  100)` with a new word; web) and the workspace-settings key `readNext: {target}` (90–98, default 95; `target.json`,
+  web).
+- **New route `POST /api/library/read-next`** `{workspace, known}` (signed in, no personal access token, not cached
+  offline): the counted candidates with their figures, `pending` and `retryAfter`. The server counts for about two
+  seconds a request and keeps each tally (a book chapter's beside the book, removed with it).
+- **`settings/workspace-settings.json`:** the key `readNext`.
+
 ## #184 — Read the sentence: a card kind from the learner's own sentences, and their translations (contract 46)
 
 - **New card kind `read`** (last in kind order: `vocab, sentence, writing, tone, reverse, cloze, read`): one card per

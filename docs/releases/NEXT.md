@@ -38,6 +38,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 ## New
 
 - Flashcards: a new card type, **Read the sentence** (#184): read a sentence you met in a book, then check its meaning. Make one with **Reading card** in the reader's popup of a word you study, or on a word's page for any sentence of your own. The back shows the translation, the readings of the words you do not know yet and a link to where you read it; tap a word to look it up. Type the translation yourself or ask **Translate with AI** (your own key; marked "Translated by AI"). Separate from Build the sentence; untick it in the study setup to leave it out.
+- Reader: **Read next** (#183) on the library page and as an optional Home widget: the texts you can read at about
+  95 % known words (adjustable from 90 to 98 %): the next chapter of your books, the graded readers and your course's
+  open reading texts, each with "96% known · 4 new words". The server counts each text once and keeps the count; your
+  reviews and "I know this word" marks update the figures at once. A book's last chapter links to it.
 - Reader: a sentence saved from a book keeps where you read it (#280). The word's page shows "From *title*, chapter n"
   under it, linked to the book at that place with the word marked; cards show the line as text. A deleted book's
   title stays, without the link. Backups carry it.

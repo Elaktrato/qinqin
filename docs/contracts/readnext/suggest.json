@@ -1,0 +1,180 @@
+{
+ "version": 1,
+ "rule": "readnext/suggest",
+ "_doc": "The answer of POST /api/library/read-next and the suggestion rule (#183). answer: a full answer (Go: its Answer type encodes it member for member; web: decodeReadNext reads it; bad: answers the web decoder refuses). cases (web, a client rule): the target T and the counted candidates -> order and what is shown. A candidate is right when T <= percent <= min(T + 3, 100) and newWords >= 1; hard when percent < T; easy otherwise (above the band, or no new word). Order: right first, then the others; within each, by |100 * known / tokens - T| (the exact share, not the floored percent), then fewer newWords, then fewer tokens, then key (code-unit order). shown(limit): the right candidates in order, at most limit; when none is right, the first min(3, limit) of the order with fallback true. Web: lib/features/reader/readNext/suggest.contract.test.ts (rankCandidates, shownCandidates). Go: server/internal/readnext/contract_test.go (answer).",
+ "answer": {
+  "candidates": [
+   {
+    "key": "book:12:3", "kind": "book", "language": "ja", "title": "吾輩は猫である",
+    "tokens": 1840, "known": 1752, "percent": 95, "newWords": 41, "sampled": false,
+    "book": {"id": 12, "chapter": 3, "chapters": 11, "chapterTitle": "四"}
+   },
+   {
+    "key": "graded:ja-n4-letter", "kind": "graded", "language": "ja", "title": "おばあちゃんへの手紙",
+    "tokens": 88, "known": 85, "percent": 96, "newWords": 2, "sampled": false,
+    "graded": {"id": "ja-n4-letter", "level": 1, "levelName": "≈ N4", "bookId": 31}
+   },
+   {
+    "key": "graded:ja-n5-hello", "kind": "graded", "language": "ja", "title": "はじめまして",
+    "tokens": 60, "known": 60, "percent": 100, "newWords": 0, "sampled": false,
+    "graded": {"id": "ja-n5-hello", "level": 0, "levelName": "≈ N5", "bookId": null}
+   },
+   {
+    "key": "course:ja-course:u-market", "kind": "course", "language": "ja", "title": "市場で",
+    "tokens": 140, "known": 120, "percent": 85, "newWords": 9, "sampled": false,
+    "course": {"id": "ja-course", "unit": "u-market", "unitTitle": {"en": "At the market", "de": "Auf dem Markt"}}
+   },
+   {
+    "key": "book:40:0", "kind": "book", "language": "ja", "title": "長い本",
+    "tokens": 7012, "known": 6800, "percent": 96, "newWords": 120, "sampled": true,
+    "book": {"id": 40, "chapter": 0, "chapters": 1, "chapterTitle": ""}
+   }
+  ],
+  "pending": 2,
+  "retryAfter": 2
+ },
+ "bad": [
+  {"name": "not an object", "answer": []},
+  {"name": "no candidates list", "answer": {"pending": 0, "retryAfter": 0}},
+  {"name": "a negative pending count", "answer": {"candidates": [], "pending": -1, "retryAfter": 0}},
+  {"name": "an unknown kind", "answer": {"candidates": [{"key": "x:1", "kind": "film", "language": "ja", "title": "t", "tokens": 1, "known": 1, "percent": 100, "newWords": 0, "sampled": false}], "pending": 0, "retryAfter": 0}},
+  {"name": "a book candidate without its book", "answer": {"candidates": [{"key": "book:1:0", "kind": "book", "language": "ja", "title": "t", "tokens": 1, "known": 1, "percent": 100, "newWords": 0, "sampled": false}], "pending": 0, "retryAfter": 0}},
+  {"name": "more known than tokens", "answer": {"candidates": [{"key": "graded:a", "kind": "graded", "language": "ja", "title": "t", "tokens": 1, "known": 2, "percent": 100, "newWords": 0, "sampled": false, "graded": {"id": "a", "level": 0, "levelName": "≈ N5", "bookId": null}}], "pending": 0, "retryAfter": 0}},
+  {"name": "no tokens (an uncounted text is pending, never a candidate)", "answer": {"candidates": [{"key": "graded:a", "kind": "graded", "language": "ja", "title": "t", "tokens": 0, "known": 0, "percent": null, "newWords": 0, "sampled": false, "graded": {"id": "a", "level": 0, "levelName": "≈ N5", "bookId": null}}], "pending": 0, "retryAfter": 0}},
+  {"name": "a percent that does not follow from the counts", "answer": {"candidates": [{"key": "graded:a", "kind": "graded", "language": "ja", "title": "t", "tokens": 10, "known": 9, "percent": 95, "newWords": 1, "sampled": false, "graded": {"id": "a", "level": 0, "levelName": "≈ N5", "bookId": null}}], "pending": 0, "retryAfter": 0}}
+ ],
+ "cases": [
+  {
+   "name": "default target: the right band first, by distance; ties at a distance by fewer new words",
+   "target": 95,
+   "limit": 3,
+   "candidates": [
+    {"key": "a", "tokens": 100, "known": 96, "percent": 96, "newWords": 3},
+    {"key": "b", "tokens": 100, "known": 95, "percent": 95, "newWords": 5},
+    {"key": "c", "tokens": 100, "known": 90, "percent": 90, "newWords": 8},
+    {"key": "d", "tokens": 100, "known": 99, "percent": 99, "newWords": 1},
+    {"key": "e", "tokens": 50, "known": 50, "percent": 100, "newWords": 0}
+   ],
+   "expect": {
+    "order": [{"key": "b", "band": "right"}, {"key": "a", "band": "right"}, {"key": "d", "band": "easy"}, {"key": "e", "band": "easy"}, {"key": "c", "band": "hard"}],
+    "shown": ["b", "a"],
+    "fallback": false
+   }
+  },
+  {
+   "name": "the distance is the exact share, not the floored percent",
+   "target": 95,
+   "limit": 3,
+   "candidates": [
+    {"key": "f", "tokens": 200, "known": 191, "percent": 95, "newWords": 4},
+    {"key": "g", "tokens": 1000, "known": 951, "percent": 95, "newWords": 30}
+   ],
+   "expect": {
+    "order": [{"key": "g", "band": "right"}, {"key": "f", "band": "right"}],
+    "shown": ["g", "f"],
+    "fallback": false
+   }
+  },
+  {
+   "name": "ties: fewer new words, then fewer tokens, then the key",
+   "target": 95,
+   "limit": 10,
+   "candidates": [
+    {"key": "graded:x", "tokens": 100, "known": 96, "percent": 96, "newWords": 4},
+    {"key": "book:1:0", "tokens": 100, "known": 96, "percent": 96, "newWords": 4},
+    {"key": "course:c:u", "tokens": 200, "known": 192, "percent": 96, "newWords": 4},
+    {"key": "book:2:0", "tokens": 200, "known": 192, "percent": 96, "newWords": 2}
+   ],
+   "expect": {
+    "order": [{"key": "book:2:0", "band": "right"}, {"key": "book:1:0", "band": "right"}, {"key": "graded:x", "band": "right"}, {"key": "course:c:u", "band": "right"}],
+    "shown": ["book:2:0", "book:1:0", "graded:x", "course:c:u"],
+    "fallback": false
+   }
+  },
+  {
+   "name": "the band ends three points above the target",
+   "target": 95,
+   "limit": 5,
+   "candidates": [
+    {"key": "p98", "tokens": 100, "known": 98, "percent": 98, "newWords": 2},
+    {"key": "p99", "tokens": 1000, "known": 990, "percent": 99, "newWords": 6},
+    {"key": "p94", "tokens": 1000, "known": 949, "percent": 94, "newWords": 20}
+   ],
+   "expect": {
+    "order": [{"key": "p98", "band": "right"}, {"key": "p94", "band": "hard"}, {"key": "p99", "band": "easy"}],
+    "shown": ["p98"],
+    "fallback": false
+   }
+  },
+  {
+   "name": "target 98: up to 100 %, with at least one new word",
+   "target": 98,
+   "limit": 5,
+   "candidates": [
+    {"key": "k", "tokens": 100, "known": 98, "percent": 98, "newWords": 2},
+    {"key": "l", "tokens": 100, "known": 100, "percent": 100, "newWords": 0},
+    {"key": "m", "tokens": 1000, "known": 999, "percent": 99, "newWords": 1},
+    {"key": "n", "tokens": 100, "known": 97, "percent": 97, "newWords": 3}
+   ],
+   "expect": {
+    "order": [{"key": "k", "band": "right"}, {"key": "m", "band": "right"}, {"key": "n", "band": "hard"}, {"key": "l", "band": "easy"}],
+    "shown": ["k", "m"],
+    "fallback": false
+   }
+  },
+  {
+   "name": "target 90",
+   "target": 90,
+   "limit": 5,
+   "candidates": [
+    {"key": "q", "tokens": 100, "known": 90, "percent": 90, "newWords": 6},
+    {"key": "r", "tokens": 100, "known": 95, "percent": 95, "newWords": 3},
+    {"key": "s", "tokens": 100, "known": 93, "percent": 93, "newWords": 4}
+   ],
+   "expect": {
+    "order": [{"key": "q", "band": "right"}, {"key": "s", "band": "right"}, {"key": "r", "band": "easy"}],
+    "shown": ["q", "s"],
+    "fallback": false
+   }
+  },
+  {
+   "name": "the limit cuts the right band",
+   "target": 95,
+   "limit": 2,
+   "candidates": [
+    {"key": "t1", "tokens": 100, "known": 95, "percent": 95, "newWords": 2},
+    {"key": "t2", "tokens": 100, "known": 96, "percent": 96, "newWords": 2},
+    {"key": "t3", "tokens": 100, "known": 97, "percent": 97, "newWords": 2}
+   ],
+   "expect": {
+    "order": [{"key": "t1", "band": "right"}, {"key": "t2", "band": "right"}, {"key": "t3", "band": "right"}],
+    "shown": ["t1", "t2"],
+    "fallback": false
+   }
+  },
+  {
+   "name": "nothing is right: the three nearest, as a fallback",
+   "target": 95,
+   "limit": 5,
+   "candidates": [
+    {"key": "h80", "tokens": 100, "known": 80, "percent": 80, "newWords": 12},
+    {"key": "h85", "tokens": 100, "known": 85, "percent": 85, "newWords": 9},
+    {"key": "h70", "tokens": 100, "known": 70, "percent": 70, "newWords": 20},
+    {"key": "h91", "tokens": 100, "known": 91, "percent": 91, "newWords": 6},
+    {"key": "e100", "tokens": 10, "known": 10, "percent": 100, "newWords": 0}
+   ],
+   "expect": {
+    "order": [{"key": "h91", "band": "hard"}, {"key": "e100", "band": "easy"}, {"key": "h85", "band": "hard"}, {"key": "h80", "band": "hard"}, {"key": "h70", "band": "hard"}],
+    "shown": ["h91", "e100", "h85"],
+    "fallback": true
+   }
+  },
+  {
+   "name": "no candidates",
+   "target": 95,
+   "limit": 3,
+   "candidates": [],
+   "expect": {"order": [], "shown": [], "fallback": false}
+  }
+ ]
+}
