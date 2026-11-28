@@ -65,6 +65,7 @@ describe('Settings > Study > Visual aids (#212)', () => {
 		expect(container.querySelectorAll('[data-testid="contour-preview"] .contour')).toHaveLength(5);
 		expect(screen.getByTestId('anatomy-preview').textContent).toContain('明');
 		expect(container.querySelectorAll('[data-testid="diagram-preview"] li')).toHaveLength(4);
+		expect(container.querySelectorAll('[data-testid="word-map-preview"] .branch')).toHaveLength(2);
 	});
 
 	it('shows a failed save', async () => {

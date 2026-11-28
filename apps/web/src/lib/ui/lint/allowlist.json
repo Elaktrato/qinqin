@@ -111,5 +111,12 @@
 		"text": "border: 2px solid var(--edge)",
 		"count": 1,
 		"reason": "A grammar diagram's block border is its role's line pattern (#276): solid, double, dashed or dotted is the cue that is not a colour, and a 1px dashed or dotted hairline cannot be told apart."
+	},
+	{
+		"rule": "border",
+		"file": "lib/aids/WordMap.svelte",
+		"text": "border-top: 3px solid var(--readable-muted)",
+		"count": 1,
+		"reason": "A word map's branch line is the branch's kind drawn as a pattern (#276): solid, dashed, dotted or double is the cue that is not a colour, and a 1px dotted or double line cannot be told apart."
 	}
 ]

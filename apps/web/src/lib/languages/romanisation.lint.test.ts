@@ -14,6 +14,7 @@ const SRC = fileURLToPath(new URL('../..', import.meta.url));
 
 /** The components that render romanisation (relative to src/); each asks the rule. */
 const RENDERERS: readonly string[] = [
+	'lib/aids/WordMap.svelte',
 	'lib/components/ReadingText.svelte',
 	'lib/entry/EntryView.svelte',
 	'lib/entry/Readings.svelte',

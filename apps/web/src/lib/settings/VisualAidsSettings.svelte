@@ -6,6 +6,8 @@
 	import GrammarDiagram from '$lib/aids/GrammarDiagram.svelte';
 	import ToneText from '$lib/aids/ToneText.svelte';
 	import type { DiagramPart } from '$lib/aids/diagrams';
+	import WordMap from '$lib/aids/WordMap.svelte';
+	import type { MapBranch } from '$lib/aids/wordMap';
 	import { AID_KEYS, readVisualAids, visualAidPatch, type AidKey } from '$lib/aids/visualAids';
 	import Section from '$lib/ui/Section.svelte';
 
@@ -40,6 +42,12 @@
 		{ text: '想', role: 'auxiliary' },
 		{ text: '去', role: 'predicate' },
 		{ text: '中国', role: 'object' }
+	];
+
+	// The word-map preview: a few words around 好, drawn whatever the switch says.
+	const PREVIEW_MAP: MapBranch[] = [
+		{ kind: 'compounds', groups: [{ char: '好', words: [{ text: '你好', gloss: 'hello' }, { text: '好人', gloss: 'good person' }] }] },
+		{ kind: 'opposites', groups: [{ char: null, words: [{ text: '坏', gloss: 'bad' }] }] }
 	];
 
 	async function change(key: AidKey, on: boolean): Promise<void> {
@@ -85,6 +93,10 @@
 				{:else if key === 'grammarDiagrams'}
 					<div class="preview" role="group" data-testid="diagram-preview" aria-label={t('settings.aids.preview')}>
 						<GrammarDiagram text="我想去中国。" parts={PREVIEW_DIAGRAM} lang={studyLang('zh') ?? 'zh'} force />
+					</div>
+				{:else if key === 'wordMaps'}
+					<div class="preview" role="group" data-testid="word-map-preview" aria-label={t('settings.aids.preview')}>
+						<WordMap entryId={null} entry={{ written: '好', language: 'zh' }} preview={PREVIEW_MAP} />
 					</div>
 				{/if}
 			</div>
