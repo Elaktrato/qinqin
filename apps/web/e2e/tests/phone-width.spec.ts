@@ -178,6 +178,31 @@ test('a Read the sentence card and the entry page that makes one fit a 360 px ph
 	});
 });
 
+test('a reviewed journal entry and a conversation with follow-up questions fit a 360 px phone (#298)', async ({ page, learner }) => {
+	await page.addInitScript((id) => localStorage.setItem('qinqin.workspace', String(id)), learner.workspaces.ja);
+	await learner.api.call('PUT', '/api/ai/keys/anthropic', { key: 'sk-fake-good-key-e2e01' });
+	const ws = learner.workspaces.ja;
+	const id = ulid(Date.now());
+	await learner.api.call('PUT', `/api/journal/entries/${id}?workspace=${ws}`, { date: '2026-11-28', title: '', text: `私は${LONG}学校に行きました。`, source: 'typed' });
+	await learner.api.post('/api/journal/review', { workspaceId: ws, entryId: id });
+	// A long question and the whole-review thread: the threads wrap, never scroll sideways.
+	await learner.api.post(`/api/journal/entries/${id}/followups/ask?workspace=${ws}`, { annotationId: 'a1', text: `Why? ${LONG}`, turnId: 'pw1' });
+	await learner.api.post(`/api/journal/entries/${id}/followups/ask?workspace=${ws}`, { annotationId: '', text: LONG, turnId: 'pw2' });
+	const c = await learner.api.post<{ id: string }>(`/api/journal/conversations?workspace=${ws}`, { topic: '学校', level: 'beginner' });
+	await learner.api.post(`/api/journal/conversations/${c.id}/turn?workspace=${ws}`, { text: '', turnId: 'pw3' });
+	await learner.api.post(`/api/journal/conversations/${c.id}/turn?workspace=${ws}`, { text: '私は学校に行きました。', turnId: 'pw4' });
+	await learner.api.post(`/api/journal/conversations/${c.id}/followups/ask?workspace=${ws}`, { annotationId: 'm2a1', text: LONG, turnId: 'pw5' });
+	await test.step(`/journal/e/${id} with follow-ups`, async () => {
+		await page.goto(`/journal/e/${id}`);
+		await expect(page.getByRole('group', { name: 'Questions about the review' })).toBeVisible();
+		await expectNoSidewaysScroll(page, `/journal/e/${id}`);
+		await page.getByRole('button', { name: /^Show \d+ corrections?$/ }).click();
+		await expect(page.getByRole('dialog', { name: /Correction 1 of/ })).toContainText(LONG);
+		await expectNoSidewaysScroll(page, `/journal/e/${id} (correction sheet)`);
+	});
+	await check(page, `/journal/talk/${c.id}`);
+});
+
 test.describe('signed out', () => {
 	test.use({ signedIn: false });
 	test('the sign-in and registration pages fit a 360 px phone', async ({ page }) => {

@@ -149,7 +149,14 @@
 				data-testid="followup-question"
 			/>
 			<div class="actions">
-				<Button variant="primary" type="submit" disabled={!gate.enabled} aria-describedby={gate.hint ? `${base}-hint` : undefined}>
+				<!-- Pressing Ask leaves the focus in the field, so a phone keyboard stays up for the next question. -->
+				<Button
+					variant="primary"
+					type="submit"
+					disabled={!gate.enabled}
+					aria-describedby={gate.hint ? `${base}-hint` : undefined}
+					onmousedown={(event: MouseEvent) => event.preventDefault()}
+				>
 					{busy ? t('journal.followup.thinking') : t('journal.followup.ask')}
 				</Button>
 				<Button variant="plain" onclick={() => fu.toggle(annotationId, false)}>{t('journal.followup.hide')}</Button>
