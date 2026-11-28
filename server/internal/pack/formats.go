@@ -7,6 +7,10 @@ const (
 	FormatUnihan    = "unihan"
 	FormatJMdict    = "jmdict"
 	FormatKanjidic2 = "kanjidic2"
+	// FormatYomitan is a Yomitan term and kanji dictionary (a zip or its
+	// files: index.json and the banks), a local dictionary
+	// (docs/contracts/yomitan/).
+	FormatYomitan = "yomitan"
 
 	// Frequency pack formats: a Yomitan dictionary (zip or directory of
 	// term_meta_bank files) and a term,reading,rank CSV.
@@ -40,7 +44,7 @@ const (
 // Formats is every valid manifest format, in the order the validation
 // message lists them.
 var Formats = []string{
-	FormatJSON, FormatCedict, FormatUnihan, FormatJMdict, FormatKanjidic2,
+	FormatJSON, FormatCedict, FormatUnihan, FormatJMdict, FormatKanjidic2, FormatYomitan,
 	FormatYomitanFreq, FormatFreqCSV,
 	FormatAudioIndex, FormatComponentsTSV, FormatStrokesJSONLGz, FormatThemesJSON, FormatFontSlices, FormatRulesJSON, FormatImagesSVG, FormatCourseJSON,
 }
