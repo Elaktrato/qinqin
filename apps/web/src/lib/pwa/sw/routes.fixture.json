@@ -712,6 +712,10 @@
 		"access": "user"
 	},
 	{
+		"pattern": "POST /api/entries/{id}/sentences/{sentenceId}/translation/ai",
+		"access": "user"
+	},
+	{
 		"pattern": "POST /api/events/batch",
 		"access": "user"
 	},
@@ -809,6 +813,10 @@
 	},
 	{
 		"pattern": "PUT /api/entries/{id}",
+		"access": "user"
+	},
+	{
+		"pattern": "PUT /api/entries/{id}/sentences/{sentenceId}/translation",
 		"access": "user"
 	},
 	{

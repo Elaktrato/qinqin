@@ -171,7 +171,7 @@ describe('the study modal', () => {
 		await waitFor(() => expect((start as HTMLButtonElement).disabled).toBe(false));
 		await fireEvent.click(start);
 		const config = JSON.parse(sessionStorage.getItem(SESSION_CONFIG_KEY)!);
-		expect(config).toMatchObject({ mode: 'decks', deckIds: ['general', 'd1'], newLimit: 7, cardTypes: ['vocab'], from: location.pathname });
+		expect(config).toMatchObject({ mode: 'decks', deckIds: ['general', 'd1'], newLimit: 7, cardTypes: ['vocab', 'read'], from: location.pathname });
 		expect(config.studyAll).toBeUndefined();
 		expect(Number.isInteger(config.seed)).toBe(true);
 		expect(goto).toHaveBeenCalledWith('/study/session');

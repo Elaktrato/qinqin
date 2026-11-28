@@ -51,7 +51,7 @@ carries `workspaceId`, `version`, `updatedAt` (the server write stamp; the pull 
 
 ```jsonc
 // cards
-{"workspaceId":7,"id":"c-vocab-1201","kind":"vocab"|"sentence"|"writing"|"tone"|"reverse"|"cloze",
+{"workspaceId":7,"id":"c-vocab-1201","kind":"vocab"|"sentence"|"writing"|"tone"|"reverse"|"cloze"|"read",
  "entryId":1201,"written":null|string,"entryKind":null|"character","sentenceId":null|int,
  "skipKinds":[non-vocab kinds, vocab cards only],"deckIds":[string],"createdAt":string,"extra":{},
  "version":3,"updatedAt":"2026-11-12T10:00:00Z","deletedAt":null}
@@ -67,7 +67,7 @@ carries `workspaceId`, `version`, `updatedAt` (the server write stamp; the pull 
 ```
 
 Decode rules (`rows.json`): an unknown top-level member, a missing key, a wrong type, an `extra` that is not
-an object, an `entryId`/`sentenceId` that is not an integer in `1..2^53-1`, an unknown kind, `skipKinds` on a
+an object, an `entryId`/`sentenceId` that is not an integer in `1..2^53-1`, a `read` card without `sentenceId` (#184), an unknown kind, `skipKinds` on a
 non-vocab card, a duplicate in `deckIds`, `skipKinds` or `cardTypes`, a source or order outside its variants,
 a limit outside `0..9999`, a weight list that is not 21 numbers and an `updatedAt` that is not an RFC 3339 time or is the zero time (`0001-01-01T00:00:00Z`) are invalid. The server checks structure
 only: FSRS weight ranges stay a client rule (a set outside the ts-fsrs ranges is unusable = default weights;
@@ -114,7 +114,7 @@ New cards get a deterministic id (`c-<kind>-<entryId>`, `cards/card-ids.json`), 
 card write one row. Older cards (ULID ids) can exist twice; every client merges them **at read time**, before
 limits, queues, statistics and goals count anything. Stored rows are never rewritten.
 
-- Duplicates share a `cardKey`: `<kind>:<entryId>`, and for sentence cards `sentence:<entryId>:<sentenceId>`
+- Duplicates share a `cardKey`: `<kind>:<entryId>`, and for sentence and read cards `<kind>:<entryId>:<sentenceId>`
   (empty after the last colon when there is none). Vocab, writing and tone keys ignore `sentenceId`; two
   sentence cards about different sentences, or one with and one without a `sentenceId`, are different cards.
 - Per key the **earliest `createdAt`** survives (compared as instants: `01:00:00+01:00` ties `00:00:00Z`); ties,
@@ -143,8 +143,8 @@ keyed row and never reads its members.
 {"version": 1,
  "decks": "all" | ["general", "<deck id>", ...],   // "all" stays live: a deck created later joins
  "mode": "decks" | "levels", "schemeId": int | null, "levelName": string | null,
- "cardTypes": ["vocab" | "sentence" | "writing" | "tone"],   // the kinds that are not opt-in
- "unchecked": ["reverse" | "cloze"],   // opt-in kinds the learner switched off
+ "cardTypes": ["vocab" | "sentence" | "writing" | "tone"],   // the kinds that are neither opt-in nor own
+ "unchecked": ["reverse" | "cloze" | "read"],   // opt-in and own kinds the learner switched off
  "newLimit": 1..999, "reviewLimit": 1..999,
  "newOrder": "random" | "deck" | {"by": "added"} | {"by": "frequency"} | {"by": "level", "packId": string},
  "typeOrder": "mixed" | "grouped",
@@ -155,7 +155,8 @@ keyed row and never reads its members.
   whole row. An empty deck list is `"all"`. A kind list with no known kind is `["vocab"]`; a list of opt-in kinds
   only is an empty list. A newer `version` is read leniently.
 - **Kinds studied:** `cardTypes` (within the workspace language's `cardKinds`, `languages/profiles.json`), plus
-  each opt-in kind a deck in scope switches on (`deckSettings.cardTypes`) that is not in `unchecked`.
+  each opt-in kind a deck in scope switches on (`deckSettings.cardTypes`) that is not in `unchecked`, plus each own
+  kind (`read`, #184: Read the sentence cards only the learner makes) that is not in `unchecked`, in deck sessions only.
 - **Repair** after the read, with what the reader knows (`repair` cases; `null` = not known yet, left alone): a
   level mode with no scheme or level, or one not installed for the workspace language → decks mode, the deck
   selection kept (`levelGone`); an explicit list with no deck left (`general` always exists) → `"all"`

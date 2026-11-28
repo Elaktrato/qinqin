@@ -183,6 +183,10 @@ type Sentence struct {
 	// docs/contracts/reader/sentence-sources.json); absent for every other
 	// sentence. Own sentences are private, so the source is too.
 	Source *SentenceSource `json:"source,omitempty"`
+	// TranslationAI marks an own sentence's translation an AI wrote with the
+	// learner's own key (#184, docs/contracts/cards/read-sentence.json);
+	// absent for a typed one and for every other sentence.
+	TranslationAI *SentenceAI `json:"translationAi,omitempty"`
 }
 
 // SentenceSource is the place an own sentence was saved from: kind "book",

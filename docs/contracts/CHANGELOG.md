@@ -5,6 +5,30 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #184 — Read the sentence: a card kind from the learner's own sentences, and their translations (contract 46)
+
+- **New card kind `read`** (last in kind order: `vocab, sentence, writing, tone, reverse, cloze, read`): one card per
+  own sentence, made only by the learner (reader popup, entry page). `c-read-<entryId>`, dedupe key
+  `read:<entryId>:<sentenceId>`, no virtual id. A `read` row without `sentenceId` is invalid (`study/rows.json`, two
+  cases); `cards/card-ids.json` one case; every profile of `languages/profiles.json` offers it.
+- **Study setup** (`study/setup.json`): `unchecked` takes `read` (an own kind: studied unless unchecked, deck sessions
+  only); `cardTypes` never holds it. One parse case.
+- **Burying** (`cards/burying.json`): a reverse or cloze answer buries `read:<entryId>` too (it is not opt-in). Two
+  cases gain the key. **Hints** (`cards/hints.json`): no hint kind applies to `read` (`notApplicable`, `defaults`).
+  **XP** (`scheduler/xp.json`): `read` 15; `byKind` has `read`.
+- **New fixture `cards/read-sentence.json`** (rule `cards/read-sentence`; Go `translation`; web `translation`, `plan`,
+  `show`, `words`): the translation rule (clean, at most 400 code points), making a read card, the sentence it shows
+  (exactly its own) and the words its back lists. `cards/README.md` "Read the sentence".
+- **New routes** `PUT /api/entries/{id}/sentences/{sentenceId}/translation` and
+  `POST /api/entries/{id}/sentences/{sentenceId}/translation/ai` (signed in, no access tokens, not cached offline):
+  the learner's own sentences only (404 otherwise); the AI route uses the learner's own key through the journal's
+  limiter and errors.
+- **Sentence answers** carry `translationAi: {provider, model}` when an AI wrote the translation (absent otherwise);
+  **`sync/pull-page.json`** `sentences` rows gain the member `translationAi` (always present, null without one).
+- **Backup:** `sentences.jsonl` lines take `translationAi`; the sample archive's sentence has one; `reject.json` two
+  cases (no model; a mark without a translation). `backup/remap.json`: a read card follows its entry and sentence
+  (the derived card ids learn `c-read-<n>`).
+
 ## #350 — display form: kana for kanji outside the jōyō table, お/ご for the prefix 御 (contract 45)
 
 - **`frequency/display-form.json`** (rule `frequency/display-form`, fixture version 2): two new steps after the

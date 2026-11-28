@@ -73,21 +73,22 @@ describe('setupDeckIds', () => {
 
 describe('setupKinds', () => {
 	const none = new Set<OptInKind>();
-	it('the defaults study vocab', () => {
-		expect(setupKinds(defaultSetup(), none, 'ja')).toEqual(['vocab']);
+	it('the defaults study vocab, and the own Read the sentence cards (#184)', () => {
+		expect(setupKinds(defaultSetup(), none, 'ja')).toEqual(['vocab', 'read']);
+		expect(setupKinds({ ...defaultSetup(), unchecked: ['read'] }, none, 'ja')).toEqual(['vocab']);
 	});
 	it('an opt-in kind a deck switches on joins unless unchecked', () => {
 		const on = new Set<OptInKind>(['reverse', 'cloze']);
-		expect(setupKinds(defaultSetup(), on, 'ja')).toEqual(['vocab', 'reverse', 'cloze']);
-		expect(setupKinds({ ...defaultSetup(), unchecked: ['cloze'] }, on, 'ja')).toEqual(['vocab', 'reverse']);
+		expect(setupKinds(defaultSetup(), on, 'ja')).toEqual(['vocab', 'reverse', 'cloze', 'read']);
+		expect(setupKinds({ ...defaultSetup(), unchecked: ['cloze'] }, on, 'ja')).toEqual(['vocab', 'reverse', 'read']);
 	});
 	it('kinds the language lacks never count', () => {
-		expect(setupKinds({ ...defaultSetup(), cardTypes: ['vocab', 'tone', 'writing'] }, none, 'es')).toEqual(['vocab']);
-		expect(setupKinds({ ...defaultSetup(), cardTypes: ['vocab', 'tone'] }, none, 'zh')).toEqual(['vocab', 'tone']);
+		expect(setupKinds({ ...defaultSetup(), cardTypes: ['vocab', 'tone', 'writing'], unchecked: ['read'] }, none, 'es')).toEqual(['vocab']);
+		expect(setupKinds({ ...defaultSetup(), cardTypes: ['vocab', 'tone'], unchecked: ['read'] }, none, 'zh')).toEqual(['vocab', 'tone']);
 	});
 	it('a setup of opt-in kinds only never adds vocab', () => {
-		expect(setupKinds({ ...defaultSetup(), cardTypes: [] }, new Set<OptInKind>(['reverse']), 'ja')).toEqual(['reverse']);
-		expect(setupKinds({ ...defaultSetup(), cardTypes: [] }, none, 'ja')).toEqual([]);
+		expect(setupKinds({ ...defaultSetup(), cardTypes: [] }, new Set<OptInKind>(['reverse']), 'ja')).toEqual(['reverse', 'read']);
+		expect(setupKinds({ ...defaultSetup(), cardTypes: [], unchecked: ['read'] }, none, 'ja')).toEqual([]);
 	});
 });
 

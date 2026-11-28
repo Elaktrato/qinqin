@@ -85,6 +85,8 @@ export async function addCard(
  * rowsOfCards expands card ids to every stored row they stand for: the
  * unmerged duplicates of the card (same `cardKey`) and, for a vocab card,
  * its stored companion cards (sentence, writing, tone of the same word).
+ * A read card (Read the sentence, #184) is the learner's own card of a
+ * sentence, not a companion: it stays with its word gone or moved.
  * Deleting or moving only the merged survivor would let a duplicate or a
  * companion resurface in the old place.
  */
@@ -104,7 +106,7 @@ function rowsOfCards(
 		(card) =>
 			wanted.has(card.id) ||
 			keys.has(cardKey(card.kind, card.entryId, card.sentenceId)) ||
-			(card.kind !== 'vocab' && vocabEntries.has(card.entryId)),
+			(card.kind !== 'vocab' && card.kind !== 'read' && vocabEntries.has(card.entryId)),
 	);
 }
 

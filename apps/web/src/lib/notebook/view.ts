@@ -81,7 +81,8 @@ const KIND_LABELS: Record<StudyCardKind, MessageKey> = {
 	cloze: 'study.session.kind.cloze',
 	sentence: 'study.session.kind.sentence',
 	writing: 'study.session.kind.writing',
-	tone: 'study.session.kind.tone'
+	tone: 'study.session.kind.tone',
+	read: 'study.session.kind.read'
 };
 
 /** The kind of a course lesson from its id (`words-2`, `catch-up-1`, `grammar-ba`, `reading`, …). */

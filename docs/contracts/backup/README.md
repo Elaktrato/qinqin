@@ -21,7 +21,7 @@ workspaces.json          [{id, language, name, settings, updatedAt}]
 events/NNNNNN.jsonl      {id, workspaceId, device, ts, type, payload, updatedAt}
 rows/NNNNNN.jsonl        {workspaceId|null, key, data, version, updatedAt, modifiedAt|null}
 overlays/NNNNNN.jsonl    {entryId, written, readings, updatedAt}
-sentences/NNNNNN.jsonl   {id, entryId, hanzi, pinyin, translation, updatedAt, ai?} own sentences only; ai = {provider, model, level} on a kept AI example (#186, the rules in examples/README.md); source = {kind: "book", bookId, title, chapter, paragraph, start, end} on a sentence saved from the reader (#280, `reader/sentence-sources.json`; bookId is a book of books.json or null, a restore maps it to the new book)
+sentences/NNNNNN.jsonl   {id, entryId, hanzi, pinyin, translation, updatedAt, ai?} own sentences only; ai = {provider, model, level} on a kept AI example (#186, the rules in examples/README.md); source = {kind: "book", bookId, title, chapter, paragraph, start, end} on a sentence saved from the reader (#280, `reader/sentence-sources.json`; bookId is a book of books.json or null, a restore maps it to the new book); translationAi = {provider, model} on a translation an AI wrote (#184, `cards/read-sentence.json`; provider 1-64 and model 1-200 bytes, a translation of 1 to 400 code points)
 library/books.json       [{id, workspaceId, language, title, author, source, sourceId, sourceUrl,
                            attribution, licenseNote, chapterCount, position, createdAt}]
 library/books/<id>.json  the chapter array exactly as stored

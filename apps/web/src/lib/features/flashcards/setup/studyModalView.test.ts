@@ -22,6 +22,18 @@ describe('visibleChips', () => {
 		const chips = visibleChips({ ...defaultSetup(), mode: 'levels' }, reverseOn, 'ja');
 		expect(chips.map((c) => c.id)).not.toContain('reverse');
 	});
+	it('shows Read the sentence (#184) only once the plan has such a card, checked unless unchecked', () => {
+		expect(visibleChips(defaultSetup(), none, 'ja').map((c) => c.id)).not.toContain('read');
+		expect(visibleChips(defaultSetup(), none, 'ja', ['vocab']).map((c) => c.id)).not.toContain('read');
+		const chips = visibleChips(defaultSetup(), none, 'ja', ['vocab', 'read']);
+		expect(chips.find((c) => c.id === 'read')?.checked).toBe(true);
+		expect(chips.find((c) => c.id === 'vocab')?.locked).toBe(false);
+		const off = toggleChip(defaultSetup(), 'read', none, 'ja', ['vocab', 'read']);
+		expect(off.unchecked).toEqual(['read']);
+		expect(off.cardTypes).toEqual(['vocab']);
+		expect(chipPatch(defaultSetup(), 'read', none, 'ja', ['vocab', 'read'])).toEqual({ unchecked: ['read'] });
+		expect(visibleChips({ ...defaultSetup(), mode: 'levels' }, none, 'ja', ['vocab', 'read']).map((c) => c.id)).not.toContain('read');
+	});
 	it('locks the last selected chip, an opt-in one included', () => {
 		expect(visibleChips(defaultSetup(), none, 'ja').find((c) => c.id === 'vocab')?.locked).toBe(true);
 		expect(visibleChips(defaultSetup(), reverseOn, 'ja').find((c) => c.id === 'vocab')?.locked).toBe(false);

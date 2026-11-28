@@ -66,11 +66,11 @@ export function parseReview(event: StudyEvent): ReviewEvent | null {
 
 /**
  * cardKey identifies a card by what it teaches: kind and entry, plus the
- * sentence for sentence cards (several sentences of one entry are
+ * sentence for sentence and read cards (several sentences of one entry are
  * separate cards). Vocab, writing and tone cards ignore sentenceId,
  * which there only picks the example shown on the front.
  */
 export function cardKey(kind: StudyCardKind, entryId: number, sentenceId?: number): string {
-	if (kind === 'sentence') return `${kind}:${entryId}:${sentenceId ?? ''}`;
+	if (kind === 'sentence' || kind === 'read') return `${kind}:${entryId}:${sentenceId ?? ''}`;
 	return `${kind}:${entryId}`;
 }

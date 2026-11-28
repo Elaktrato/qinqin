@@ -7,6 +7,7 @@
     { "kind": "writing", "entryId": 1201, "id": "c-writing-1201", "cardKey": "writing:1201" },
     { "kind": "tone", "entryId": 1201, "id": "c-tone-1201", "cardKey": "tone:1201" },
     { "kind": "reverse", "entryId": 1201, "id": "c-reverse-1201", "cardKey": "reverse:1201", "virtualId": "companion:reverse:1201" },
-    { "kind": "cloze", "entryId": 1201, "sentenceId": 77, "id": "c-cloze-1201", "cardKey": "cloze:1201", "virtualId": "companion:cloze:1201" }
+    { "kind": "cloze", "entryId": 1201, "sentenceId": 77, "id": "c-cloze-1201", "cardKey": "cloze:1201", "virtualId": "companion:cloze:1201" },
+    { "kind": "read", "entryId": 1201, "sentenceId": 77, "id": "c-read-1201", "cardKey": "read:1201:77" }
   ]
 }

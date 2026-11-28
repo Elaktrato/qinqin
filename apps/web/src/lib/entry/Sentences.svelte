@@ -19,7 +19,8 @@
 		term = '',
 		aiLabelOf,
 		actions,
-		ownActions
+		ownActions,
+		ownTranslation
 	}: {
 		sentences: Sentence[];
 		/** The entry's language. */
@@ -32,6 +33,8 @@
 		actions?: Snippet<[Sentence, string]>;
 		/** Controls after the learner's own other sentences (remove, #279); `id` is its text's element id. */
 		ownActions?: Snippet<[Sentence, string]>;
+		/** The translation of the learner's own other sentences, editable (#184); the plain line without it. */
+		ownTranslation?: Snippet<[Sentence]>;
 	} = $props();
 
 	const parts = (hanzi: string) => markTerm(hanzi, term);
@@ -63,7 +66,12 @@
 								>{:else}{part.text}{/if}{/each}</p
 					>
 					{#if sentence.pinyin && roman.showsText(sentence.pinyin, language)}<p class="pinyin" lang={readingLang('pinyin', language)}>{sentence.pinyin}</p>{/if}
-					{#if sentence.translation}<p class="translation" lang={glossLang(undefined)}>{sentence.translation}</p>{/if}
+					{#if ownTranslation && sentence.userId !== null && mark === null && !sentence.credit}
+						<div class="translation">{@render ownTranslation(sentence)}</div>
+					{:else if sentence.translation}
+						<p class="translation" lang={glossLang(undefined)}>{sentence.translation}</p>
+						{#if aiMark(sentence.translationAi) !== null}<span class="tr-ai">{t('entry.translation.byAi')}</span>{/if}
+					{/if}
 					{#if mark !== null}
 						<AiTag ai={sentence.ai} label={aiLabelOf?.(mark)} />
 						{@render actions?.(sentence, `sentence-${sentence.id}`)}
@@ -129,6 +137,12 @@
 
 	.translation {
 		font-size: 0.95rem;
+		color: var(--readable-muted);
+	}
+
+	.tr-ai {
+		justify-self: start;
+		font-size: 0.7rem;
 		color: var(--readable-muted);
 	}
 

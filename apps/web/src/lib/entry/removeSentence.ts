@@ -1,14 +1,15 @@
 // Removing an own sentence of an entry (#279, docs/contracts/reader/README.md
 // "Saved sentences"): the sentence is deleted on the server, then the
-// sentence (Word Salad) cards made from it are tombstoned in every
-// workspace given (those of the entry's language). Reviews stay in the log.
+// sentence (Word Salad) and read (Read the sentence, #184) cards made from it
+// are tombstoned in every workspace given (those of the entry's language).
+// Reviews stay in the log.
 
 import type { StudyCard } from '$lib/studycore/types';
 
-/** The ids of the word's sentence cards on that sentence. */
+/** The ids of the word's sentence and read cards on that sentence. */
 export function sentenceCardIds(cards: readonly StudyCard[], entryId: number, sentenceId: number): string[] {
 	return cards
-		.filter((c) => c.kind === 'sentence' && c.entryId === entryId && c.sentenceId === sentenceId)
+		.filter((c) => (c.kind === 'sentence' || c.kind === 'read') && c.entryId === entryId && c.sentenceId === sentenceId)
 		.map((c) => c.id);
 }
 

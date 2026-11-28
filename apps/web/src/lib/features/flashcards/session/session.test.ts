@@ -278,14 +278,15 @@ describe('validateConfig', () => {
 		expect(validateConfig(config({ cardTypes: ['vocab', 'sentence'] }))).toEqual([]);
 	});
 
-	it('offers all four card types', () => {
+	it('offers every card type', () => {
 		expect(CARD_TYPES.map((type) => type.id)).toEqual([
 			'vocab',
 			'sentence',
 			'writing',
 			'tone',
 			'reverse',
-			'cloze'
+			'cloze',
+			'read'
 		]);
 		expect(CARD_TYPES.every((type) => type.available)).toBe(true);
 	});

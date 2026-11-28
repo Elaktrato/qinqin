@@ -33,7 +33,8 @@ export interface Deck {
 	source?: DeckSource;
 }
 
-export type StudyCardKind = 'vocab' | 'sentence' | 'writing' | 'tone' | 'reverse' | 'cloze';
+/** `read` (Read the sentence, #184): made only by the learner, one card per own sentence. */
+export type StudyCardKind = 'vocab' | 'sentence' | 'writing' | 'tone' | 'reverse' | 'cloze' | 'read';
 
 export const CARD_KINDS: readonly StudyCardKind[] = [
 	'vocab',
@@ -41,13 +42,28 @@ export const CARD_KINDS: readonly StudyCardKind[] = [
 	'writing',
 	'tone',
 	'reverse',
-	'cloze'
+	'cloze',
+	'read'
 ];
 
 /** Kinds a deck must switch on (deckcfg:) before they are planned. */
 export type OptInKind = 'reverse' | 'cloze';
 
 export const OPT_IN_KINDS: readonly OptInKind[] = ['reverse', 'cloze'];
+
+/**
+ * Kinds that exist only as cards the learner made (#184): never planned as a
+ * companion, studied unless the setup unchecks them (study/setup.json).
+ */
+export type OwnKind = 'read';
+
+export const OWN_KINDS: readonly OwnKind[] = ['read'];
+
+/** The kinds a study setup lists in `unchecked`: the opt-in kinds, then the own kinds. */
+export type UncheckableKind = OptInKind | OwnKind;
+
+export const UNCHECKABLE_KINDS: readonly UncheckableKind[] = [...OPT_IN_KINDS, ...OWN_KINDS];
+
 
 /** Anki-style grades: 1 Again, 2 Hard, 3 Good, 4 Easy. */
 export type ReviewGrade = 1 | 2 | 3 | 4;

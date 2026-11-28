@@ -60,7 +60,8 @@
 		writing: 'study.cardType.writing',
 		tone: 'study.cardType.tone',
 		reverse: 'study.cardType.reverse',
-		cloze: 'study.cardType.cloze'
+		cloze: 'study.cardType.cloze',
+		read: 'study.cardType.read'
 	};
 
 	const data = $derived(store.data);
@@ -525,6 +526,18 @@
 								{/each}
 								{#if OPT_IN_KINDS.every((k) => !enabled.has(k))}
 									<li class="hint">{t('flashcards.deck.optInHint')}</li>
+								{/if}
+								{#if siblingIds(row, 'read').length > 0}
+									{@const readIds = siblingIds(row, 'read')}
+									<!-- Read the sentence (#184): the learner's own cards of this word's sentences. -->
+									<li>
+										<span>{t('flashcards.deck.readCards', { count: readIds.length })}</span>
+										<Button
+											disabled={controller.busy}
+											aria-label={t('flashcards.deck.removeNamed', { kind: t('study.cardType.read') })}
+											onclick={() => void act((ws) => actions.remove(ws, readIds))}>{t('flashcards.deck.remove')}</Button
+										>
+									</li>
 								{/if}
 							</ul>
 						{/if}

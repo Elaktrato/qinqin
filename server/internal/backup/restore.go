@@ -383,7 +383,8 @@ func applyRestore(ctx context.Context, tx *sql.Tx, d RestoreDeps, userID, keepSe
 	}
 	// 5. own sentences (new ids), overlays
 	insSent, err := tx.PrepareContext(ctx, `INSERT INTO sentences (entry_id, source_pack, user_id, hanzi, pinyin, translation, updated_at, ai_provider, ai_model, ai_level,
-		source_kind, source_book_id, source_title, source_chapter, source_paragraph, source_start, source_end) VALUES (?, '', ?, ?, ?, ?, ?, ?, ?, ?, ?, NULL, ?, ?, ?, ?, ?)`)
+		source_kind, source_book_id, source_title, source_chapter, source_paragraph, source_start, source_end,
+		translation_ai_provider, translation_ai_model) VALUES (?, '', ?, ?, ?, ?, ?, ?, ?, ?, ?, NULL, ?, ?, ?, ?, ?, ?, ?)`)
 	if err != nil {
 		return nil, err
 	}
@@ -412,8 +413,12 @@ func applyRestore(ctx context.Context, tx *sql.Tx, d RestoreDeps, userID, keepSe
 		if s.Source != nil {
 			src = *s.Source
 		}
+		var trMark TranslationAI
+		if s.TranslationAI != nil {
+			trMark = *s.TranslationAI
+		}
 		r, err := insSent.ExecContext(ctx, ne, userID, s.Hanzi, s.Pinyin, s.Translation, s.UpdatedAt, aiProvider, aiModel, aiLevel,
-			src.Kind, src.Title, src.Chapter, src.Paragraph, src.Start, src.End)
+			src.Kind, src.Title, src.Chapter, src.Paragraph, src.Start, src.End, trMark.Provider, trMark.Model)
 		if err != nil {
 			return fmt.Errorf("backup: sentence: %w", err)
 		}

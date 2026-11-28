@@ -117,7 +117,8 @@
    "updatedAt",
    "deletedAt",
    "ai",
-   "source"
+   "source",
+   "translationAi"
   ],
   "events": [
    "id",
@@ -481,7 +482,8 @@
        "updatedAt": "2026-11-12T09:45:00Z",
        "deletedAt": null,
        "ai": null,
-       "source": { "kind": "book", "bookId": 3, "title": "Sample book", "chapter": 0, "paragraph": 2, "start": 0, "end": 2 }
+       "source": { "kind": "book", "bookId": 3, "title": "Sample book", "chapter": 0, "paragraph": 2, "start": 0, "end": 2 },
+       "translationAi": null
       }
      ],
      "events": [
@@ -1217,7 +1219,8 @@
        "updatedAt": "2026-11-12T09:45:00Z",
        "deletedAt": null,
        "ai": null,
-       "source": { "kind": "book", "bookId": 3, "title": "Sample book", "chapter": 0, "paragraph": 2, "start": 0, "end": 2 }
+       "source": { "kind": "book", "bookId": 3, "title": "Sample book", "chapter": 0, "paragraph": 2, "start": 0, "end": 2 },
+       "translationAi": null
       }
      ],
      "events": [
@@ -1362,7 +1365,8 @@
        "updatedAt": "2026-11-12T09:45:00Z",
        "deletedAt": null,
        "ai": null,
-       "source": { "kind": "book", "bookId": 3, "title": "Sample book", "chapter": 0, "paragraph": 2, "start": 0, "end": 2 }
+       "source": { "kind": "book", "bookId": 3, "title": "Sample book", "chapter": 0, "paragraph": 2, "start": 0, "end": 2 },
+       "translationAi": null
       }
      ],
      "events": [
@@ -1617,7 +1621,8 @@
        "updatedAt": "2026-11-12T09:45:00Z",
        "deletedAt": null,
        "ai": null,
-       "source": { "kind": "book", "bookId": 3, "title": "Sample book", "chapter": 0, "paragraph": 2, "start": 0, "end": 2 }
+       "source": { "kind": "book", "bookId": 3, "title": "Sample book", "chapter": 0, "paragraph": 2, "start": 0, "end": 2 },
+       "translationAi": null
       }
      ],
      "events": [
@@ -2948,7 +2953,8 @@
        "updatedAt": "2026-11-12T09:45:00Z",
        "deletedAt": null,
        "ai": null,
-       "source": { "kind": "book", "bookId": 3, "title": "Sample book", "chapter": 0, "paragraph": 2, "start": 0, "end": 2 }
+       "source": { "kind": "book", "bookId": 3, "title": "Sample book", "chapter": 0, "paragraph": 2, "start": 0, "end": 2 },
+       "translationAi": null
       }
      ],
      "events": [
@@ -3095,7 +3101,8 @@
        "updatedAt": "2026-11-12T09:45:00Z",
        "deletedAt": null,
        "ai": null,
-       "source": { "kind": "book", "bookId": 3, "title": "Sample book", "chapter": 0, "paragraph": 2, "start": 0, "end": 2 }
+       "source": { "kind": "book", "bookId": 3, "title": "Sample book", "chapter": 0, "paragraph": 2, "start": 0, "end": 2 },
+       "translationAi": null
       }
      ],
      "events": [
@@ -3241,7 +3248,8 @@
        "updatedAt": "2026-11-12T09:45:00Z",
        "deletedAt": null,
        "ai": null,
-       "source": { "kind": "book", "bookId": 3, "title": "Sample book", "chapter": 0, "paragraph": 2, "start": 0, "end": 2 }
+       "source": { "kind": "book", "bookId": 3, "title": "Sample book", "chapter": 0, "paragraph": 2, "start": 0, "end": 2 },
+       "translationAi": null
       }
      ],
      "events": [
@@ -3387,7 +3395,8 @@
        "updatedAt": "2026-11-12T09:45:00Z",
        "deletedAt": null,
        "ai": null,
-       "source": { "kind": "book", "bookId": 3, "title": "Sample book", "chapter": 0, "paragraph": 2, "start": 0, "end": 2 }
+       "source": { "kind": "book", "bookId": 3, "title": "Sample book", "chapter": 0, "paragraph": 2, "start": 0, "end": 2 },
+       "translationAi": null
       }
      ],
      "events": [
@@ -3534,7 +3543,8 @@
        "updatedAt": "2026-11-12T09:45:00Z",
        "deletedAt": null,
        "ai": null,
-       "source": { "kind": "book", "bookId": 3, "title": "Sample book", "chapter": 0, "paragraph": 2, "start": 0, "end": 2 }
+       "source": { "kind": "book", "bookId": 3, "title": "Sample book", "chapter": 0, "paragraph": 2, "start": 0, "end": 2 },
+       "translationAi": null
       }
      ],
      "events": [
@@ -3680,7 +3690,8 @@
        "updatedAt": "2026-11-12T09:45:00Z",
        "deletedAt": null,
        "ai": null,
-       "source": { "kind": "book", "bookId": 3, "title": "Sample book", "chapter": 0, "paragraph": 2, "start": 0, "end": 2 }
+       "source": { "kind": "book", "bookId": 3, "title": "Sample book", "chapter": 0, "paragraph": 2, "start": 0, "end": 2 },
+       "translationAi": null
       }
      ],
      "events": [

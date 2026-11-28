@@ -136,6 +136,9 @@ export function isEligible(
 			return true;
 		case 'sentence':
 			return ctx.hasSentence;
+		// Read the sentence (#184): the card's own sentence resolved (readSentenceOf).
+		case 'read':
+			return ctx.hasSentence;
 		case 'writing':
 			if (lacksGlosses(entry)) return false;
 			return (ctx.usableChars?.length ?? 0) > 0;
@@ -516,7 +519,8 @@ export function sessionCounts(
 		writing: 0,
 		tone: 0,
 		reverse: 0,
-		cloze: 0
+		cloze: 0,
+		read: 0
 	};
 	let due = 0;
 	for (const item of items) {
@@ -551,7 +555,7 @@ export function tierForCard(
 
 /** Whether Space/Enter outside a field reveals the answer of this kind of card. */
 export function revealsOnKey(kind: StudyCardKind): boolean {
-	return kind === 'vocab' || kind === 'reverse';
+	return kind === 'vocab' || kind === 'reverse' || kind === 'read';
 }
 
 /**

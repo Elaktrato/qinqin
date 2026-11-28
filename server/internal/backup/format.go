@@ -235,7 +235,8 @@ type Overlay struct {
 }
 
 // OwnSentence is a sentence the user added, or a kept AI example (#186)
-// with its mark, and where the reader saved it (#280).
+// with its mark, where the reader saved it (#280), and the mark of a
+// translation an AI wrote (#184).
 type OwnSentence struct {
 	ID          int64           `json:"id"`
 	EntryID     int64           `json:"entryId"`
@@ -245,6 +246,15 @@ type OwnSentence struct {
 	UpdatedAt   string          `json:"updatedAt"`
 	AI          *SentenceAI     `json:"ai,omitempty"`
 	Source      *SentenceSource `json:"source,omitempty"`
+	// TranslationAI marks a translation an AI wrote with the learner's key
+	// (#184, cards/read-sentence.json): provider 1-64 and model 1-200 bytes.
+	TranslationAI *TranslationAI `json:"translationAi,omitempty"`
+}
+
+// TranslationAI is the provider id and model of an AI-written translation.
+type TranslationAI struct {
+	Provider string `json:"provider"`
+	Model    string `json:"model"`
 }
 
 // SentenceSource is where the reader saved an own sentence (#280,
@@ -314,7 +324,7 @@ type Highlight struct {
 // AppVersion is written to manifests; informational only.
 const AppVersion = "0.3.0"
 
-var derivedCardID = regexp.MustCompile(`^c-(vocab|sentence|writing|tone|reverse|cloze)-(\d{1,18})$`)
+var derivedCardID = regexp.MustCompile(`^c-(vocab|sentence|writing|tone|reverse|cloze|read)-(\d{1,18})$`)
 
 // ParseDerivedCardID splits a card id of the form c-<kind>-<entryId>.
 func ParseDerivedCardID(id string) (kind string, entryID int64, ok bool) {

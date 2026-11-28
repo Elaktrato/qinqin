@@ -130,7 +130,8 @@ func ImportPack(ctx context.Context, sqlDB *sql.DB, pk pack.Pack) (Result, error
 // order scanSentence expects.
 const sentenceColumns = `id, entry_id, source_pack, user_id, hanzi, pinyin, translation, updated_at, ai_provider, ai_model,
 	credit_id, credit_owner, credit_tr_id, credit_tr_owner,
-	source_kind, source_book_id, source_title, source_chapter, source_paragraph, source_start, source_end`
+	source_kind, source_book_id, source_title, source_chapter, source_paragraph, source_start, source_end,
+	translation_ai_provider, translation_ai_model`
 
 // tatoebaPage is the page of a sentence on Tatoeba; a credited pack
 // sentence's id is its Tatoeba id.
@@ -160,13 +161,16 @@ func scanSentence(row interface{ Scan(...any) error }) (model.Sentence, error) {
 		owner, trOwner      string
 		src                 model.SentenceSource
 		srcBook             sql.NullInt64
+		trProvider, trModel string
 	)
 	if err := row.Scan(&s.ID, &s.EntryID, &s.SourcePack, &userID,
 		&s.Hanzi, &s.Pinyin, &s.Translation, &updatedAt, &aiProvider, &aiModel,
 		&creditID, &owner, &trID, &trOwner,
-		&src.Kind, &srcBook, &src.Title, &src.Chapter, &src.Paragraph, &src.Start, &src.End); err != nil {
+		&src.Kind, &srcBook, &src.Title, &src.Chapter, &src.Paragraph, &src.Start, &src.End,
+		&trProvider, &trModel); err != nil {
 		return s, err
 	}
+	s.TranslationAI = AIMark(trProvider, trModel)
 	s.Credit = creditOf(creditID, owner, trID, trOwner)
 	if src.Kind != "" {
 		if srcBook.Valid {

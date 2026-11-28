@@ -50,8 +50,10 @@
 	import ExampleActions from './examples/ExampleActions.svelte';
 	import { aiLabel, generateErrorText } from './examples/examples';
 	import { aiMark, deleteAiSentence, type ReportReason } from '$lib/api/examples';
-	import { removeSentence } from '$lib/api/entries';
-	import { deleteCards } from '$lib/features/flashcards/commands/cards';
+	import { addSentence as postSentence, removeSentence } from '$lib/api/entries';
+	import { addCard, deleteCards } from '$lib/features/flashcards/commands/cards';
+	import { saveBookSentence } from '$lib/features/reader/savedSentences';
+	import TranslationEditor from './TranslationEditor.svelte';
 	import { Button } from '$lib/ui';
 	import { removeOwnSentence } from './removeSentence';
 	import type { Sentence } from '$lib/api/types';
@@ -148,6 +150,48 @@
 			sentence.id
 		);
 		if (cardsLeft) exampleError = t('entry.sentences.cardsLeft');
+	}
+
+	// Read the sentence (#184): an own sentence becomes a card of the current
+	// workspace (its language must be the entry's); `readNote` says what happened.
+	let readNote = $state('');
+	async function makeReadCard(sentence: Sentence): Promise<void> {
+		if (!entry) return;
+		exampleError = '';
+		readNote = '';
+		const ws = session.workspaces.current;
+		if (!ws || ws.language !== entry.language) {
+			exampleError = t('entry.sentences.readNoWorkspace');
+			return;
+		}
+		try {
+			const out = await saveBookSentence(
+				{
+					cards: async (id) => (await getStudyData(session.study, id)).cards,
+					getEntry,
+					addSentence: postSentence,
+					addCard: (id, entryId, opts) => addCard(session.study, id, entryId, opts)
+				},
+				{ workspaceId: ws.id, entryId: entry.id, entryKind: entry.kind, text: sentence.hanzi, kind: 'read' }
+			);
+			readNote =
+				out.outcome === 'saved'
+					? t('entry.sentences.readAdded')
+					: out.outcome === 'already'
+						? t('reader.study.readAlready')
+						: out.outcome === 'savedNoCard'
+							? t('reader.study.readSavedNoCard')
+							: '';
+		} catch (err) {
+			exampleError = errorText(err, t('entry.sentences.readFailed'));
+		}
+	}
+
+	/** A translation saved on the page (#184) replaces the sentence in the entry. */
+	function translated(next: Sentence): void {
+		if (!entry || next.entryId !== entry.id) return;
+		entry = { ...entry, sentences: entry.sentences.map((s) => (s.id === next.id ? next : s)) };
+		refreshOfflineCopy(entry.id);
 	}
 
 	async function removeOwn(sentence: Sentence): Promise<void> {
@@ -476,9 +520,14 @@
 						<ExampleActions describedBy={id} onremove={(reason) => removeAiSentence(sentence, reason)} />
 					{/snippet}
 					{#snippet ownActions(sentence: Sentence, id: string)}
+						<Button variant="plain" aria-describedby={id} onclick={() => void makeReadCard(sentence)}>{t('entry.sentences.readCard')}</Button>
 						<Button variant="plain" aria-describedby={id} onclick={() => void removeOwn(sentence)}>{t('entry.sentences.remove')}</Button>
 					{/snippet}
+					{#snippet ownTranslation(sentence: Sentence)}
+						<TranslationEditor entryId={sentence.entryId} {sentence} onsaved={translated} />
+					{/snippet}
 				</Sentences>
+				{#if readNote}<p class="read-note" role="status">{readNote}</p>{/if}
 				{#if exampleError}<p class="example-error" role="alert">{exampleError}</p>{/if}
 				{#key entry.id}<AiExamples entry={entry} onkept={addSentence} />{/key}
 				{#if related.length > 0}
@@ -704,6 +753,12 @@
 	.example-error {
 		margin: 0;
 		color: var(--readable-bad);
+	}
+
+	.read-note {
+		margin: 0;
+		font-size: var(--font-size-xs);
+		color: var(--readable-muted);
 	}
 
 	.main,

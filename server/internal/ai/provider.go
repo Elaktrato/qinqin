@@ -116,6 +116,7 @@ type Provider interface {
 	Transcribe(ctx context.Context, c Credentials, r TranscribeRequest) (TranscribeReply, error)
 	Converse(ctx context.Context, c Credentials, r ConverseRequest) (ConverseReply, error)
 	Examples(ctx context.Context, c Credentials, r ExamplesRequest) (ExamplesReply, error)
+	Translate(ctx context.Context, c Credentials, r TranslateRequest) (TranslateReply, error)
 }
 
 // CallCounter is implemented by adapters whose key check may take more than

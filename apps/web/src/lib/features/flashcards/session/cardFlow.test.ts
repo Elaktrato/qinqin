@@ -92,6 +92,9 @@ describe('isEligible', () => {
 	it('needs a sentence for sentence cards', () => {
 		expect(isEligible('sentence', zhEntry, { language: 'zh', hasSentence: true })).toBe(true);
 		expect(isEligible('sentence', zhEntry, { language: 'zh', hasSentence: false })).toBe(false);
+		// Read the sentence (#184): its own sentence resolved, whatever the word.
+		expect(isEligible('read', zhEntry, { language: 'zh', hasSentence: true })).toBe(true);
+		expect(isEligible('read', zhEntry, { language: 'zh', hasSentence: false })).toBe(false);
 	});
 
 	it('needs at least one usable character for writing cards', () => {
@@ -465,7 +468,7 @@ describe('sessionCounts', () => {
 		expect(sessionCounts(items, reviews)).toEqual({
 			due: 1,
 			fresh: 3,
-			byKind: { vocab: 2, sentence: 0, writing: 0, tone: 2, reverse: 0, cloze: 0 }
+			byKind: { vocab: 2, sentence: 0, writing: 0, tone: 2, reverse: 0, cloze: 0, read: 0 }
 		});
 	});
 });
@@ -729,9 +732,10 @@ describe('eligibility of reverse and cloze', () => {
 });
 
 describe('runner helpers for reverse and cloze', () => {
-	it('revealsOnKey: vocab and reverse reveal on Space/Enter, the others own their keys', () => {
+	it('revealsOnKey: vocab, reverse and read (#184) reveal on Space/Enter, the others own their keys', () => {
 		expect(revealsOnKey('vocab')).toBe(true);
 		expect(revealsOnKey('reverse')).toBe(true);
+		expect(revealsOnKey('read')).toBe(true);
 		for (const kind of ['sentence', 'writing', 'tone', 'cloze'] as const) {
 			expect(revealsOnKey(kind)).toBe(false);
 		}

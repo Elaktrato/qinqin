@@ -22,5 +22,8 @@ export const KIND_TASK_LABELS: Readonly<Record<StudyCardKind, string>> = {
 	},
 	get tone() {
 		return t('study.session.kind.tone');
+	},
+	get read() {
+		return t('study.session.kind.read');
 	}
 };

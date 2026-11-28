@@ -1,4 +1,4 @@
-# Card ids, burying, cloze, eligibility, deck sessions, the session queue, the session mix and hints (reverse and cloze cards, #65; #132; #175; #215; #288)
+# Card ids, burying, cloze, eligibility, deck sessions, the session queue, the session mix, hints and Read the sentence (reverse and cloze cards, #65; #132; #175; #215; #288; #184)
 
 Rules every client implements identically. Fixtures: `{"version":1,"rule":"cards/<name>","cases":[...]}`;
 `deck-session.json` has three case lists instead: `plans`, `steps`, `eligible`; `session-mix.json` has `keys`,
@@ -7,7 +7,8 @@ Rules every client implements identically. Fixtures: `{"version":1,"rule":"cards
 
 ## Card kinds and ids
 
-Kind order everywhere: `vocab, sentence, writing, tone, reverse, cloze`. Opt-in kinds: `reverse`, `cloze`.
+Kind order everywhere: `vocab, sentence, writing, tone, reverse, cloze, read`. Opt-in kinds: `reverse`, `cloze`.
+Own kinds (cards only the learner makes, never planned as a companion): `read` (Read the sentence, #184, below).
 
 | Kind | Stored id | Dedupe `cardKey` | Virtual (planned, not created) id |
 |---|---|---|---|
@@ -17,8 +18,11 @@ Kind order everywhere: `vocab, sentence, writing, tone, reverse, cloze`. Opt-in 
 | tone | `c-tone-<entryId>` | `tone:<entryId>` | `companion:tone:<entryId>` |
 | reverse | `c-reverse-<entryId>` | `reverse:<entryId>` | `companion:reverse:<entryId>` |
 | cloze | `c-cloze-<entryId>` | `cloze:<entryId>` | `companion:cloze:<entryId>` |
+| read | `c-read-<entryId>` | `read:<entryId>:<sentenceId>` | none (never planned) |
 
-One cloze card per entry; its id never names a sentence (the sentence is chosen per showing).
+One cloze card per entry; its id never names a sentence (the sentence is chosen per showing). A read card is one
+sentence: its row must carry `sentenceId` (`study/rows.json`), and a second read card of the word takes
+`c-read-<entryId>-<sentenceId>` (as sentence cards do).
 Fixture: `card-ids.json` (`kind`, `entryId`, `sentenceId?`, `id`, `cardKey`, `virtualId?`).
 
 ## Data
@@ -27,8 +31,8 @@ Fixture: `card-ids.json` (`kind`, `entryId`, `sentenceId?`, `id`, `cardKey`, `vi
   -> `{deckId, cardTypes: ["reverse"|"cloze"], newOrder, extra}`; unknown members are kept in `extra`.
   Absent or unparsable = no opt-in kinds. Works for `general`.
 - A vocab row may carry `skipKinds: [kind]` (non-vocab kinds the learner removed for that word); duplicates union it.
-- Mastery counts only `vocab, sentence, writing, tone`. Reverse and cloze count as reviews for XP
-  (`reverse` 10, `cloze` 15), streaks, heatmap and the optimizer.
+- Mastery counts only `vocab, sentence, writing, tone`. Reverse, cloze and read count as reviews for XP
+  (`reverse` 10, `cloze` 15, `read` 15), streaks, heatmap and the optimizer.
 - Old clients ignore unknown card kinds and read an unknown review mode as `vocab`.
 
 ## Burying (`burying.json`)
@@ -37,7 +41,7 @@ Card C is buried at `now` iff some other live card S of the same entry has a rec
 `events/review-replace.json`; a replacement keeps the target's `ts`, so a changed grade buries the same) with
 `day(R.ts) === day(now)` (the learner's day, `docs/contracts/study-day/`) and `buries(S.kind, C.kind)`,
 where `buries(a, b) = a in {reverse, cloze} or b in {reverse, cloze}`. The four existing kinds never bury
-each other. Reviews of cards that no longer exist bury nothing; a card is never buried by its own reviews;
+each other; `read` is not opt-in, so it is buried by (and buries) only a reverse or cloze answer. Reviews of cards that no longer exist bury nothing; a card is never buried by its own reviews;
 Again counts. Buried cards stay due, nothing is rescheduled; they leave the queue and the due counts before
 any limit is applied. For virtual items the same rule yields keys `<kind>:<entryId>` for every kind
 (also kinds without a card) that an answered sibling of another kind buries.
@@ -291,3 +295,41 @@ and the stored reviews of earlier builds (suggestion capped at Hard) are not rew
 Ruling: the control's hints lower the suggestion but the earlier in-card helps (stroke hint, translation, give-up)
 keep their own suggestions — those were never part of the grade and changing them would shift every writing and
 word-order suggestion in already-tested sessions — cost: a stroke hint still leaves the suggestion at Good.
+
+
+## Read the sentence (`read-sentence.json`, #184)
+
+A card kind the learner makes from one of their **own** sentences (one saved from the reader, `reader/README.md`
+"Saved sentences", or any own sentence on the entry page): the sentence on the front, its meaning on the back. It is
+separate from Word Salad (`sentence`), which keeps planning from dictionary and saved sentences (owner, 2026-11-26).
+
+- **Making one** (`plan`, web `planSentenceSave` with kind `read`): the sentence is saved on the word's entry like a
+  saved sentence (the same text is the same sentence) and a `read` card is added on it: in the decks (and with the
+  `written` snapshot) of the word's canonical vocab card, or in General when the word is not in study. A vocab row
+  that skips `read` saves the sentence without a card; a sentence that has its read card already gets nothing;
+  characters and blank texts get nothing.
+- **Opt-in per sentence:** nothing makes a read card but the learner. It is never a companion and has no
+  eligibility row (#288). The study setup studies the kind unless `unchecked` lists it (`study/setup.json`), in deck
+  sessions only; a client shows its type chip only when the selected decks hold such a card.
+- **Shown** (`show`, web `readSentenceOf`): exactly the card's sentence; one that is gone or blank drops the item
+  (no other sentence stands in). No hint kind applies (`hints.json` `notApplicable`).
+- **The back** (`words`, web `unknownWords`): the translation (or none yet), the readings of the words not known
+  yet, the source ("From *title*, chapter n", a link, `reader/sentence-sources.json`). The words: the sentence's
+  segmenter matches with readings (`POST /api/segment`, `readings: true`), each with a reading, not a function word,
+  whose first candidate is not known (`reader/word-states.json`, threshold 80, the index at the session's start),
+  each entry once at its first place. Hidden romanisation hides a hidden type (`settings/romanisation.json`). A word
+  of the sentence opens the normal look-up popup once the meaning is shown. Self-graded like vocab: no suggestion.
+- **Translation** (`translation`, Go and web): typed by the learner or written by AI with the learner's own key.
+  Cleaning: a white-space run (Go `unicode.IsSpace`) is one space, control characters (Cc) and U+FFFD go, the ends
+  are trimmed; at most 400 code points (`too_long`); empty clears it. Stored on the sentence row; an AI-written one
+  carries `translationAi: {provider, model}` (a typed one none).
+  - `PUT /api/entries/{id}/sentences/{sentenceId}/translation {translation}` → 200 with the sentence; the caller's
+    own live sentence on that entry only (a pack sentence, another user's, another entry's or a deleted one is
+    404); 400 `bad_request` for a body that is not `{translation: string}`; 422 `invalid_request` for `too_long`.
+  - `POST /api/entries/{id}/sentences/{sentenceId}/translation/ai` → 200 with the sentence and its `translationAi`;
+    404 as above (checked before any call); the AI errors are the journal's (`no_key` 409, `in_flight` 409,
+    `rate_limited` 429, ...; `auth/errors.json`); an empty or over-long answer is `bad_reply` and stores nothing.
+    One provider call with the caller's key through the journal's limiter; the key is never logged or stored.
+  - Both: signed-in users, no access tokens, not cached by the service worker.
+- **Removal:** removing an own sentence removes its read cards (as its Word Salad cards). Deleting or moving a word's
+  cards leaves its read cards; the deck page lists and removes them.

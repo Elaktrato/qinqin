@@ -52,3 +52,21 @@ export function addSentence(entryId: number, hanzi: string, source?: SentenceSou
 export async function removeSentence(entryId: number, sentenceId: number): Promise<void> {
 	await api<void>(`/api/entries/${entryId}/sentences/${sentenceId}`, { method: 'DELETE' });
 }
+
+/**
+ * putSentenceTranslation stores the learner's own translation of one of their
+ * sentences (PUT /api/entries/{id}/sentences/{sentenceId}/translation, #184);
+ * the server cleans it, "" clears it, and an AI mark goes. Answers the sentence.
+ */
+export function putSentenceTranslation(entryId: number, sentenceId: number, translation: string): Promise<Sentence> {
+	return api<Sentence>(`/api/entries/${entryId}/sentences/${sentenceId}/translation`, { method: 'PUT', body: { translation } });
+}
+
+/**
+ * translateSentenceWithAI asks the learner's own AI provider for a translation
+ * of one of their sentences (POST …/translation/ai, #184); the answer is stored
+ * marked as AI-written and the sentence answered. The AI errors are the journal's.
+ */
+export function translateSentenceWithAI(entryId: number, sentenceId: number): Promise<Sentence> {
+	return api<Sentence>(`/api/entries/${entryId}/sentences/${sentenceId}/translation/ai`, { method: 'POST' });
+}

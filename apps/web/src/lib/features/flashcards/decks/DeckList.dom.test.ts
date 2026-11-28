@@ -125,7 +125,7 @@ describe('DeckList', () => {
 		await fireEvent.click(study);
 		await waitFor(() => expect(goto).toHaveBeenCalledWith('/study/session'));
 		const saved = JSON.parse(sessionStorage.getItem(SESSION_CONFIG_KEY) as string);
-		expect(saved).toMatchObject({ mode: 'decks', deckIds: ['d1'], cardTypes: ['vocab'], from: location.pathname });
+		expect(saved).toMatchObject({ mode: 'decks', deckIds: ['d1'], cardTypes: ['vocab', 'read'], from: location.pathname });
 		expect(goto).toHaveBeenCalledWith('/study/session');
 		// A one-off start never narrows the saved setup (4.4a).
 		expect(update).not.toHaveBeenCalled();
@@ -140,7 +140,7 @@ describe('DeckList', () => {
 		expect(row.textContent).toContain('+ reverse/cloze cards as you study');
 		await fireEvent.click(within(row).getByRole('button', { name: 'Study Verbs' }));
 		await waitFor(() => expect(goto).toHaveBeenCalledWith('/study/session'));
-		expect(JSON.parse(sessionStorage.getItem(SESSION_CONFIG_KEY) as string).cardTypes).toEqual(['vocab', 'reverse']);
+		expect(JSON.parse(sessionStorage.getItem(SESSION_CONFIG_KEY) as string).cardTypes).toEqual(['vocab', 'reverse', 'read']);
 	});
 
 	it('studies the kinds of the saved setup: an unchecked Reverse is left out', async () => {
@@ -157,7 +157,7 @@ describe('DeckList', () => {
 		render(DeckList, { context: ctx.context });
 		const row = (await screen.findByRole('link', { name: 'Verbs' })).closest('li') as HTMLElement;
 		await fireEvent.click(within(row).getByRole('button', { name: 'Study Verbs' }));
-		expect(JSON.parse(sessionStorage.getItem(SESSION_CONFIG_KEY) as string).cardTypes).toEqual(['vocab']);
+		expect(JSON.parse(sessionStorage.getItem(SESSION_CONFIG_KEY) as string).cardTypes).toEqual(['vocab', 'read']);
 	});
 
 	it('links Settings per deck', async () => {

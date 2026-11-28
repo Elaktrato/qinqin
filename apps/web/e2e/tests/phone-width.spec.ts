@@ -151,6 +151,33 @@ test('the mistake notebook with items fits a 360 px phone (#227)', async ({ page
 	for (const path of ['/notebook', '/notebook/practise']) await check(page, path);
 });
 
+test('a Read the sentence card and the entry page that makes one fit a 360 px phone (#184)', async ({ page, learner }) => {
+	await addCards(learner, 'ja', [{ kind: 'vocab', written: '水', reviewedDaysAgo: 3 }]);
+	const entry = await learner.entryId('ja', '水');
+	// A long own sentence with a long translation: the card and the editor wrap, never scroll sideways.
+	const own = await learner.api.post<{ id: number }>(`/api/entries/${entry}/sentences`, { hanzi: `私は毎朝${'冷たい'.repeat(12)}水を飲みます。` });
+	await learner.api.call('PUT', `/api/entries/${entry}/sentences/${own.id}/translation`, { translation: LONG });
+	const stamp = new Date().toISOString();
+	await learner.api.post('/api/sync/push', {
+		cards: [{ workspaceId: learner.workspaces.ja, id: `c-read-${entry}`, kind: 'read', entryId: entry, written: null, entryKind: null, sentenceId: own.id, skipKinds: [], deckIds: ['general'], createdAt: stamp, extra: {}, updatedAt: stamp, deletedAt: null }]
+	});
+	// A pull round ships rows of the second before it: wait until the card is in one (support/study.ts).
+	await expect
+		.poll(async () => {
+			const pulled = await learner.api.get<{ collections: { cards: { id: string }[] } }>(`/api/sync/pull?v=2&collections=cards&limit=2000&workspace=${learner.workspaces.ja}`);
+			return pulled.collections.cards.some((c) => c.id === `c-read-${entry}`);
+		})
+		.toBe(true);
+	await check(page, `/entry/${entry}`);
+	await test.step('/study/session with a Read the sentence card', async () => {
+		await page.goto('/study');
+		await page.getByRole('dialog', { name: 'Study' }).getByRole('button', { name: 'Start studying' }).click();
+		await page.getByRole('button', { name: 'Show meaning' }).click();
+		await expect(page.getByText(LONG)).toBeVisible();
+		await expectNoSidewaysScroll(page, '/study/session (Read the sentence, back)');
+	});
+});
+
 test.describe('signed out', () => {
 	test.use({ signedIn: false });
 	test('the sign-in and registration pages fit a 360 px phone', async ({ page }) => {

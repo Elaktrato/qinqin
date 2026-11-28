@@ -27,7 +27,8 @@
 	// highlighting on, `stateLine` says how well the word is known. A word
 	// already in study offers "Save this sentence" (#279): the book sentence
 	// becomes another Word Salad card; with the workspace's automatic mode
-	// on, the root popup's first result does that by itself.
+	// on, the root popup's first result does that by itself. "Reading card"
+	// (#184) makes it a Read the sentence card instead (sentence -> meaning).
 	let {
 		result,
 		workspaceId,
@@ -91,6 +92,9 @@
 	let sentenceDone = $state(false);
 	let sentenceNote = $state('');
 	let sentenceError = $state('');
+	// Read the sentence (#184): the same sentence as a card of its own kind.
+	let savingRead = $state(false);
+	let readDone = $state(false);
 
 	const saveDeps: SaveDeps = {
 		cards: async (ws) => (await getStudyData(session.study, ws)).cards,
@@ -109,6 +113,38 @@
 				return auto ? '' : t('reader.study.sentenceAlready');
 			case 'none':
 				return '';
+		}
+	}
+
+	/** Saves the book sentence as a Read the sentence card (#184). */
+	async function saveReadCard(): Promise<void> {
+		if (savingRead || readDone || !sentenceText) return;
+		const hadFocus = !!root?.contains(document.activeElement);
+		savingRead = true;
+		sentenceError = '';
+		try {
+			const out = await saveBookSentence(saveDeps, {
+				workspaceId,
+				entryId: result.entryId,
+				entryKind: result.kind,
+				text: sentenceText,
+				source,
+				kind: 'read'
+			});
+			if (out.outcome !== 'none') readDone = true;
+			sentenceNote =
+				out.outcome === 'saved'
+					? t('reader.study.readSaved')
+					: out.outcome === 'already'
+						? t('reader.study.readAlready')
+						: out.outcome === 'savedNoCard'
+							? t('reader.study.readSavedNoCard')
+							: '';
+		} catch {
+			sentenceError = t('reader.study.saveSentenceFailed');
+		} finally {
+			savingRead = false;
+			if (hadFocus) await restoreFocus();
 		}
 	}
 
@@ -147,6 +183,7 @@
 		inStudy = null;
 		marked = null;
 		sentenceDone = false;
+		readDone = false;
 		sentenceNote = '';
 		sentenceError = '';
 		getStudyData(session.study, ws).then(
@@ -278,6 +315,15 @@
 					aria-disabled={savingSentence}
 					aria-busy={savingSentence}
 					onclick={() => void saveSentence(false)}>{t('reader.study.saveSentence')}</Button
+				>
+			{/if}
+			{#if sentenceText && !readDone}
+				<Button
+					icon="add"
+					aria-label={t('reader.study.readCardNamed', { term })}
+					aria-disabled={savingRead}
+					aria-busy={savingRead}
+					onclick={() => void saveReadCard()}>{t('reader.study.readCard')}</Button
 				>
 			{/if}
 		{:else}

@@ -51,3 +51,34 @@ func TestPullShipsSentenceSources(t *testing.T) {
 		}
 	}
 }
+
+// An own sentence's AI translation mark (#184) ships on its pull row:
+// {provider, model} when an AI wrote the translation, null otherwise.
+func TestPullShipsTranslationMarks(t *testing.T) {
+	w := newWorld(t)
+	w.addWorkspace("z", "alice", "zh", "2026-11-12T07:00:00Z")
+	alice := w.users["alice"]
+	w.entry("e", "zh")
+	e := w.entries["e"]
+	w.exec(`INSERT INTO sentences (entry_id, source_pack, user_id, hanzi, pinyin, translation, updated_at,
+		translation_ai_provider, translation_ai_model)
+		VALUES (?, '', ?, '一。', '', 'One.', '2026-11-12T08:00:00Z', 'anthropic', 'm1'),
+		       (?, '', ?, '二。', '', 'Two.', '2026-11-12T08:01:00Z', '', '')`,
+		e, alice, e, alice)
+	p, err := PullPage(context.Background(), w.db, alice, PageRequest{Only: map[string]bool{"sentences": true}, Now: at("2026-12-01T00:00:00Z")}, testCatalogue)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var raw []map[string]json.RawMessage
+	json.Unmarshal(p.Collections["sentences"], &raw)
+	if len(raw) != 2 {
+		t.Fatalf("sentences = %s", p.Collections["sentences"])
+	}
+	want := []string{`{"provider":"anthropic","model":"m1"}`, `null`}
+	for i, row := range raw {
+		got, present := row["translationAi"]
+		if !present || string(got) != want[i] {
+			t.Errorf("row %d: translationAi = %s (present %v), want %s", i, got, present, want[i])
+		}
+	}
+}
