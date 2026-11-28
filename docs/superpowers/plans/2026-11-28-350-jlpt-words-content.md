@@ -232,3 +232,16 @@ out → N1 and N1 → N2 moves follow from the refitted cuts; the second pass an
 4. A person's review of `floor.tsv`, `junk.tsv` and the core additions.
 5. 両側 at ≈ N1 (teachers: N3) and other too-hard non-core words: the floor only raises; an upper-bound list would be
    a new rule.
+
+## Gates (2026-11-28, Node 26.13.1)
+
+- Go, full `go vet ./... && go test -count=1 -p 2 ./...`: 66 packages ok; gofmt clean; two failures:
+  `internal/ai TestHostnameResolvingToEmbeddedFormIsRefused` (known, no IPv6) and
+  `internal/library/sources/graded TestEveryTextIsAtItsLevel` (ja-n4-cooking, follow-up 1; not fixed by direction).
+- Seeded: `TestBundledCourses` pass; `TestBundledCoursesRealFill` 0 unplaced in both courses, fails on the
+  four-new-word rule for n4-work and n4-hobbies (follow-up 2); `TestEveryTextIsAtItsLevelSeeded` fails on
+  ja-n4-cooking only.
+- Web: `check` 0 errors 0 warnings (2,257 files); `build` ok; full vitest 814 files passed (1 skipped), 16,241 tests
+  passed, 3 skipped. e2e not run (the change is the display rule, covered by unit tests; no screen changed).
+- Scripts: `node --test scripts/*.test.mjs` 244 passed, 1 skipped; `check-sources.mjs` agrees;
+  `gen-api-docs.mjs --check` ok; `topic-coverage.mjs` ja ≈ N5–N3 100 %.
