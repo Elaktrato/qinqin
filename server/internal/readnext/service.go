@@ -135,8 +135,9 @@ type job struct {
 	cand    Candidate
 	counted bool
 	tally   Tally
-	// count counts the candidate's text and stores the tally (the cache of its kind).
-	count func(ctx context.Context) (Tally, bool, error)
+	// count counts the candidate's text, or as much of it as it can before stop says so, and keeps what it counted
+	// (the cache of its kind): the tally, whether the text was sampled, and whether the count is complete.
+	count func(ctx context.Context, stop func() bool) (t Tally, sampled, complete bool, err error)
 }
 
 // Suggest answers a workspace of the user: its candidates' figures against known. A workspace that is not the
@@ -171,21 +172,27 @@ func (s Service) Suggest(ctx context.Context, userID, workspaceID int64, known K
 		budget = DefaultBudget
 	}
 	deadline := s.now().Add(budget)
+	stop := func() bool { return s.now().After(deadline) }
 	ans := Answer{Candidates: []Candidate{}}
 	for i := range jobs {
 		j := &jobs[i]
 		if !j.counted {
-			if s.now().After(deadline) || !s.Memory.counting.TryLock() {
+			if stop() || !s.Memory.counting.TryLock() {
 				ans.Pending++
 				continue
 			}
-			t, sampled, err := j.count(ctx)
+			t, sampled, complete, err := j.count(ctx, stop)
 			s.Memory.counting.Unlock()
 			if err != nil {
 				if ctx.Err() != nil {
 					return Answer{}, ctx.Err()
 				}
 				log.Printf("readnext: %s: %v", j.cand.Key, err)
+				continue
+			}
+			if !complete {
+				// A long chapter counted in part: the rest next time, from where this request stopped.
+				ans.Pending++
 				continue
 			}
 			j.tally, j.cand.Sampled, j.counted = t, sampled, true
@@ -211,31 +218,50 @@ func (s Service) Suggest(ctx context.Context, userID, workspaceID int64, known K
 	return ans, nil
 }
 
-// countText segments paragraphs (sampled to MaxSampleRunes, long ones cut into pieces) and tallies them.
-func (s Service) countText(ctx context.Context, language string, paragraphs, names []string) (Tally, bool, error) {
-	sampled := false
-	var pieces []string
+// sample is the part of a chapter that is counted: whole paragraphs until MaxSampleRunes code points, the one
+// crossing the limit included; sampled says that paragraphs were left out.
+func sample(paragraphs []string) (taken []string, sampled bool) {
 	total := 0
-	for _, p := range paragraphs {
+	for i, p := range paragraphs {
 		if total >= MaxSampleRunes {
-			sampled = true
-			break
+			return paragraphs[:i], true
 		}
 		total += utf8.RuneCountInString(p)
-		pieces = append(pieces, cut(p, MaxPieceRunes)...)
 	}
-	matches := make([][]segment.Match, len(pieces))
-	for i, piece := range pieces {
-		if strings.TrimSpace(piece) == "" {
-			continue
+	return paragraphs, false
+}
+
+// countFrom tallies paragraphs[from:] (long ones cut into pieces), one paragraph at a time, until they are done or,
+// once it counted one, stop says so; it answers the tally of what it counted and the next paragraph to count.
+func (s Service) countFrom(ctx context.Context, language string, paragraphs, names []string, from int, stop func() bool) (Tally, int, error) {
+	var t Tally
+	i := from
+	for ; i < len(paragraphs); i++ {
+		if i > from && stop() {
+			break
 		}
-		ms, err := s.Segment.Segment(ctx, language, piece)
-		if err != nil {
-			return Tally{}, false, err
+		pieces := cut(paragraphs[i], MaxPieceRunes)
+		matches := make([][]segment.Match, len(pieces))
+		for k, piece := range pieces {
+			if strings.TrimSpace(piece) == "" {
+				continue
+			}
+			ms, err := s.Segment.Segment(ctx, language, piece)
+			if err != nil {
+				return Tally{}, 0, err
+			}
+			matches[k] = ms
 		}
-		matches[i] = ms
+		t = Merge(t, Count(language, pieces, matches, names))
 	}
-	return Count(language, pieces, matches, names), sampled, nil
+	return t, i, nil
+}
+
+// countText counts a whole short text (graded readers, course texts: never cut short).
+func (s Service) countText(ctx context.Context, language string, paragraphs, names []string) (Tally, bool, error) {
+	taken, sampled := sample(paragraphs)
+	t, _, err := s.countFrom(ctx, language, taken, names, 0, func() bool { return false })
+	return t, sampled, err
 }
 
 // cut splits a paragraph longer than max code points after sentence punctuation, else at max.
@@ -310,12 +336,12 @@ func (s Service) gradedJobs(language, fp string, books []library.Book) ([]job, e
 			if e, ok := s.Memory.get(key, fp); ok {
 				j.counted, j.tally, j.cand.Sampled = true, e.tally, e.sampled
 			}
-			j.count = func(ctx context.Context) (Tally, bool, error) {
+			j.count = func(ctx context.Context, _ func() bool) (Tally, bool, bool, error) {
 				tally, sampled, err := s.countText(ctx, language, t.Paragraphs, t.Names)
 				if err == nil {
 					s.Memory.put(key, memEntry{fp: fp, tally: tally, sampled: sampled})
 				}
-				return tally, sampled, err
+				return tally, sampled, err == nil, err
 			}
 			out = append(out, j)
 		}
@@ -338,7 +364,7 @@ func (s Service) courseJobs(ctx context.Context, language, fp string) ([]job, er
 			j.counted, j.tally, j.cand.Sampled = true, e.tally, e.sampled
 		}
 		body := t.Body
-		j.count = func(ctx context.Context) (Tally, bool, error) {
+		j.count = func(ctx context.Context, _ func() bool) (Tally, bool, bool, error) {
 			var paragraphs []string
 			for _, line := range strings.Split(body, "\n") {
 				if strings.TrimSpace(line) != "" {
@@ -349,7 +375,7 @@ func (s Service) courseJobs(ctx context.Context, language, fp string) ([]job, er
 			if err == nil {
 				s.Memory.put(key, memEntry{fp: entryFP, tally: tally, sampled: sampled})
 			}
-			return tally, sampled, err
+			return tally, sampled, err == nil, err
 		}
 		out = append(out, j)
 	}
@@ -370,7 +396,10 @@ type chapterTally struct {
 	// FP is the fingerprint the tally was counted under; "" when only the chapter's shape is known.
 	FP      string `json:"fp"`
 	Sampled bool   `json:"sampled"`
-	Tokens  int    `json:"tokens"`
+	// Done is how many paragraphs of the sample are counted; Complete: all of them (the tally is the chapter's).
+	Done     int  `json:"done"`
+	Complete bool `json:"complete"`
+	Tokens   int  `json:"tokens"`
 	// Types are the tally's entries and counts, flat: entry, count, entry, count, … (a plain array decodes fast).
 	Types []int64 `json:"types"`
 }
@@ -491,17 +520,17 @@ func (s Service) bookJobs(language, fp string, userID int64, books []library.Boo
 		key := fmt.Sprintf("book:%d:%d", b.ID, chapter)
 		j := job{cand: Candidate{Key: key, Kind: KindBook, Language: language, Title: b.Title,
 			Book: &BookRef{ID: b.ID, Chapter: chapter, Chapters: b.ChapterCount, ChapterTitle: title}}}
-		if ct, ok := file.Chapters[strconv.Itoa(chapter)]; ok && ct.FP == fp {
+		if ct, ok := file.Chapters[strconv.Itoa(chapter)]; ok && ct.FP == fp && ct.Complete {
 			j.counted, j.tally, j.cand.Sampled = true, ct.tally(), ct.Sampled
 		}
 		ch := chapter
-		j.count = func(ctx context.Context) (Tally, bool, error) {
+		j.count = func(ctx context.Context, stop func() bool) (Tally, bool, bool, error) {
 			cs, err := load()
 			if err != nil {
-				return Tally{}, false, err
+				return Tally{}, false, false, err
 			}
 			if ch >= len(cs) {
-				return Tally{}, false, library.ErrNotFound
+				return Tally{}, false, false, library.ErrNotFound
 			}
 			paragraphs := make([]string, len(cs[ch].Paragraphs))
 			for i, p := range cs[ch].Paragraphs {
@@ -511,13 +540,23 @@ func (s Service) bookJobs(language, fp string, userID int64, books []library.Boo
 				}
 				paragraphs[i] = sb.String()
 			}
-			tally, sampled, err := s.countText(ctx, language, paragraphs, nil)
-			if err != nil {
-				return Tally{}, false, err
+			taken, sampled := sample(paragraphs)
+			// Resume a count an earlier request cut short under the same fingerprint.
+			var base Tally
+			from := 0
+			if ct, ok := file.Chapters[strconv.Itoa(ch)]; ok && ct.FP == fp && !ct.Complete && ct.Done <= len(taken) {
+				base, from = ct.tally(), ct.Done
 			}
-			file.Chapters[strconv.Itoa(ch)] = chapterTally{Paragraphs: n, Title: title, FP: fp, Sampled: sampled, Tokens: tally.Tokens, Types: flat(tally)}
+			part, next, err := s.countFrom(ctx, language, taken, nil, from, stop)
+			if err != nil {
+				return Tally{}, false, false, err
+			}
+			tally := Merge(base, part)
+			complete := next >= len(taken)
+			file.Chapters[strconv.Itoa(ch)] = chapterTally{Paragraphs: n, Title: title, FP: fp, Sampled: sampled, Done: next,
+				Complete: complete, Tokens: tally.Tokens, Types: flat(tally)}
 			s.writeTallyFile(userID, b.ID, file)
-			return tally, sampled, nil
+			return tally, sampled, complete, nil
 		}
 		out = append(out, j)
 	}

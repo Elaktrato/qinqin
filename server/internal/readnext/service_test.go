@@ -368,3 +368,33 @@ func TestFingerprint(t *testing.T) {
 		t.Fatalf("fingerprints %q %q %q", a, again, other)
 	}
 }
+
+// TestLongChapterResumes: a chapter is counted a paragraph at a time within the budget; the next request goes on from
+// where the last one stopped (kept in the tally file), never counting a paragraph twice.
+func TestLongChapterResumes(t *testing.T) {
+	w := newWorld(t)
+	w.gradedF = nil
+	ctx := context.Background()
+	b := w.addBook(t, w.a, w.wa, "upload", "long", []string{"一一", "二二", "三三", "四四", "五五"})
+	clock := time.Unix(0, 0)
+	s := w.service("dev")
+	s.Budget = time.Second
+	s.Now = func() time.Time { clock = clock.Add(600 * time.Millisecond); return clock }
+	for i := range 4 {
+		ans, err := s.Suggest(ctx, w.a, w.wa, known("一"))
+		if err != nil {
+			t.Fatal(err)
+		}
+		if len(ans.Candidates) != 0 || ans.Pending != 1 || w.seg.calls.Load() != int64(i+1) {
+			t.Fatalf("request %d: %+v, %d calls", i, ans, w.seg.calls.Load())
+		}
+	}
+	ans, err := s.Suggest(ctx, w.a, w.wa, known("一"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	c := byKey(ans)["book:"+itoa(b.ID)+":0"]
+	if ans.Pending != 0 || c.Tokens != 10 || c.Known != 2 || w.seg.calls.Load() != 5 {
+		t.Fatalf("answer %+v, %d calls", ans, w.seg.calls.Load())
+	}
+}
