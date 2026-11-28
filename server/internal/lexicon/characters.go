@@ -108,10 +108,12 @@ const senseSep = "\x1f"
 
 // glossLists is e's live senses of live dictionaries, in dictionary then
 // sense order, as their JSON gloss lists joined by senseSep (NULL when
-// none): one seek on e's sense index. firstMeaning picks the gloss.
+// none): one seek on e's sense index. firstMeaning picks the gloss. A
+// local dictionary (docs/contracts/yomitan/) never gives a gloss here: the
+// list is one cached payload for every caller, signed in or not.
 const glossLists = `(SELECT group_concat(s.glosses, char(31) ORDER BY s.dictionary_id, s.ord, s.id)
 	FROM senses s
-	JOIN dictionaries d ON d.id = s.dictionary_id AND d.deleted_at IS NULL
+	JOIN dictionaries d ON d.id = s.dictionary_id AND d.deleted_at IS NULL AND d.local = 0
 	WHERE s.entry_id = e.id AND s.deleted_at IS NULL AND s.glosses <> '[]')`
 
 // radicalOf is the first live form of the live target of e's first live

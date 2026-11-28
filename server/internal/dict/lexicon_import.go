@@ -69,6 +69,9 @@ func ImportLexicon(ctx context.Context, sqlDB *sql.DB, p *pack.Pack) (Result, er
 		packID, license, attribution string
 		write                        func(ctx context.Context, tx *sql.Tx, store lexicon.Store, dictID int64) (Result, error)
 	}
+	if m.Format == pack.FormatYomitan {
+		return importYomitan(ctx, sqlDB, p)
+	}
 	var src source
 	src.packID, src.license, src.attribution = RegistryTerms(m)
 	switch m.Format {
