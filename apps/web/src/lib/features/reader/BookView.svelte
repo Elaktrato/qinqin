@@ -1217,6 +1217,10 @@
 			{/if}
 		</nav>
 	{/if}
+	{#if chapter === chapterCount - 1 && wordCountsSupported(book?.language ?? '')}
+		<!-- The end of the book (#183): what to read next, on the library page. -->
+		<p class="read-next-link"><a href={`${LIBRARY_HREF}#read-next`}>{t('reader.readNext.endLink')}</a></p>
+	{/if}
 {/snippet}
 
 <div class="page-body book" class:column={book !== null && mode === 'column'}>
@@ -1499,6 +1503,11 @@
 		justify-content: space-between;
 		gap: var(--space-3);
 		margin: var(--space-4) 0;
+	}
+
+	.read-next-link {
+		margin: var(--space-2) 0 var(--space-4);
+		text-align: end;
 	}
 
 	.chapters .next {

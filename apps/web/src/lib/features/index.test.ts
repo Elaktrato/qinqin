@@ -86,6 +86,7 @@ describe('feature widgets', () => {
 			['flashcards-summary', FLASHCARDS_ID],
 			['word-states', FLASHCARDS_ID],
 			['reading-time', READER_ID],
+			['read-next', READER_ID],
 			['scripts-progress', 'scripts'],
 			['course-continue', 'courses'],
 			['activity-heatmap', STATS_ID],

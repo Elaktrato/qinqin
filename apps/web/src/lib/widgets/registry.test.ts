@@ -52,6 +52,7 @@ describe('allWidgets', () => {
 			'flashcards-summary',
 			'word-states',
 			'reading-time',
+			'read-next',
 			'activity-heatmap',
 			'character-map-summary',
 			'summary-numbers',
@@ -62,6 +63,7 @@ describe('allWidgets', () => {
 			['core', 'normal'],
 			['flashcards', 'normal'],
 			['flashcards', 'normal'],
+			['reader', 'normal'],
 			['reader', 'normal'],
 			['stats', 'wide'],
 			['stats', 'normal'],
@@ -81,7 +83,7 @@ describe('allWidgets', () => {
 
 	it('Stats switched off takes its widgets and word states away; the goal, the week and the features stay (#295)', () => {
 		const list = ids(allWidgets([state('flashcards'), state('reader'), state('stats', false)], 'zh'));
-		expect(list).toEqual(['daily-goal', 'weekly-summary', 'flashcards-summary', 'reading-time']);
+		expect(list).toEqual(['daily-goal', 'weekly-summary', 'flashcards-summary', 'reading-time', 'read-next']);
 		// No switches loaded yet: no Stats widget flashes in.
 		expect(ids(allWidgets([], 'zh'))).toEqual(['daily-goal', 'weekly-summary']);
 		// Word states needs flashcards and Stats.
