@@ -48,6 +48,12 @@ Without a connection the summary still shows what this device knows: new cards, 
 
 Above the summary a card names milestones you reached and have not seen yet ("1,000 reviews", "a 7-day streak", "HSK 1 complete"); **Dismiss** puts it away for good. Below it, the **Milestones** section lists every milestone you have reached, newest first, with its date as muted text and new ones marked **New**. The summary's **Milestone this week** line names the milestones of the week shown. See [Milestones](Milestones).
 
+## The study plan
+
+With an exam target, the current week shows the [study plan](Study-plan)'s line under the summary: the new words
+started since Monday of the planned ones ("This week: 15 of 40 new words") and whether you are on track. A past week
+shows none.
+
 ## The home widget
 
 **This week** shows the current week so far: reviews, new cards, study time (flashcards and reading together), days active with the day strip and the streak, each compared with last week up to the same weekday. Offline its study time is the flashcard time alone, marked "(flashcards only)". New accounts have it on the home page after the daily goal; an existing home layout is not changed (add it under Settings, Home).

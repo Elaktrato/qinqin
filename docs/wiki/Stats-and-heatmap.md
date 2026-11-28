@@ -19,6 +19,7 @@ The tabs are text links at the top of the page, on desktop and on the phone; the
 | Activity | The heatmap | all |
 | Characters | "N of M learned" and the stage bar, with a link to the map | Chinese, Japanese |
 | Reading time | Total, last 7 and last 30 days, five most read books | all |
+| Study plan | Your exam target, whether you are on track and the new words a day it needs; **Set a target** while there is none ([Study plan](Study-plan)) | all |
 
 The four summary numbers reuse rules defined elsewhere: the streak is the flashcards widget's streak (days with a review, a finished grammar lesson, a drill answer or a course lesson or test), **words known** is the one known-word predicate (a manual "I know this" mark or a vocabulary card at the mastery threshold), **recall** is the decks page's overall 30-day figure (shown after 10 repeat reviews; below that it says so instead of a dash) and **studied this month** is flashcard study time, the same amount as the daily goal's `flashcards:studyTime` and the Week tab's study time. With flashcards switched off the Summary widget says how to switch them on. Both **Summary** and **Reviews per day** can also be added to the home page.
 
