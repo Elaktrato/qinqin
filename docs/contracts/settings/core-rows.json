@@ -3,6 +3,7 @@
  "rule": "settings/core-rows",
  "widgets": [
   "daily-goal",
+  "study-plan",
   "weekly-summary",
   "flashcards-summary",
   "word-states",
@@ -19,6 +20,7 @@
   "activity-heatmap",
   "flashcards-summary",
   "daily-goal",
+  "study-plan",
   "weekly-summary"
  ],
  "layout": [

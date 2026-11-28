@@ -5,6 +5,19 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #226 — the exam target and study plan (contract 44)
+
+- **New `studyplan/`:** a workspace's exam target (a level of an installed level list and a date) and the plan derived
+  from it: what counts as progress (the list's items up to the target level, covered by a valid review of a live vocab
+  card or a known mark; the course units up to the target's level position and their grammar points), the pace (words a
+  day, grammar points and units a week over the study days left, vacation days left out), the recent pace over 14 days,
+  the projected date, the status (`reached`, `passed`, `unknown`, `ahead`, `on-track`, `behind`), the expected reviews
+  a day and the week line. Fixtures `row.json`, `progress.json`, `pace.json` (web).
+- **`keyed/families.json`:** a new workspace family `study-plan` (the target row; the server, the web and the fixture
+  list it). Backed up, restored, deleted and counted in the deletion preview as a keyed row; nothing to remap.
+- **`settings/core-rows.json`:** the widget id `study-plan` (core, Home and Stats), in the default Home layout after
+  `daily-goal`. A stored layout is unchanged.
+
 ## #280 — sentence sources: a saved book sentence keeps its book and place (contract 43)
 
 - **New fixture `reader/sentence-sources.json`** (rule `reader/sentence-sources`; Go `check`, `merge`, `detach`; web

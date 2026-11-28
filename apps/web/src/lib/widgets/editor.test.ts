@@ -55,7 +55,7 @@ describe('toggleWidget', () => {
 
 	it('starts from the default layout when nothing is stored', () => {
 		expect(toggleWidget(null, 'c', true)).toEqual([...DEFAULT_LAYOUT, 'c']);
-		expect(toggleWidget(null, 'activity-heatmap', false)).toEqual(['course-continue', 'flashcards-summary', 'daily-goal', 'weekly-summary']);
+		expect(toggleWidget(null, 'activity-heatmap', false)).toEqual(['course-continue', 'flashcards-summary', 'daily-goal', 'study-plan', 'weekly-summary']);
 	});
 
 	it('keeps unknown ids and collapses duplicates', () => {
@@ -103,6 +103,7 @@ describe('moveWidget', () => {
 			'flashcards-summary',
 			'activity-heatmap',
 			'daily-goal',
+			'study-plan',
 			'weekly-summary'
 		]);
 	});

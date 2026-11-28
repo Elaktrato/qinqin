@@ -59,6 +59,7 @@ export const FEATURE_FOLDERS = [
 	'sources',
 	'starter',
 	'stats',
+	'studyplan',
 	'weekly',
 	'widgets',
 	'workspace'
@@ -108,6 +109,7 @@ export const ROUTE_FEATURES: Record<string, string> = {
 	lookups: 'lookups',
 	notebook: 'notebook',
 	p: 'routing',
+	plan: 'studyplan',
 	practice: 'features/practice',
 	reader: 'features/reader',
 	register: 'account',

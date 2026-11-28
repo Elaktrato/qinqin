@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Msg from '$lib/ui/Msg.svelte';
 	// Settings → Study: the workspace's daily goal. The rules live in
 	// lib/goals (row, texts) and ./goalForm.ts (form view model).
 	import { fetchActivity, type ActivitySource } from '$lib/api/stats';
@@ -206,6 +207,8 @@
 	{#if hint}
 		<p class="hint">{hint}</p>
 	{/if}
+	<!-- The study plan (#226) suggests a goal from an exam target. -->
+	<p class="hint"><Msg key="settings.goal.planLink">{#snippet link(text: string)}<a href="/plan">{text}</a>{/snippet}</Msg></p>
 	{#if error}
 		<p class="error" role="alert">
 			{error}

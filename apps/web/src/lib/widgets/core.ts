@@ -5,6 +5,8 @@
 import { t } from '$lib/i18n';
 import DailyGoalWidget from './DailyGoalWidget.svelte';
 import WeeklySummaryWidget from './WeeklySummaryWidget.svelte';
+import StudyPlanHome from '$lib/studyplan/StudyPlanHome.svelte';
+import StudyPlanWidget from '$lib/studyplan/StudyPlanWidget.svelte';
 import type { WidgetDef } from './types';
 
 export const coreWidgets: WidgetDef[] = [
@@ -21,6 +23,21 @@ export const coreWidgets: WidgetDef[] = [
 		// Home only: Stats stays as it was for learners without a goal.
 		surfaces: ['home'],
 		component: DailyGoalWidget
+	},
+	{
+		id: 'study-plan',
+		get title() {
+			return t('widgets.plan.title');
+		},
+		get description() {
+			return t('widgets.plan.description');
+		},
+		owner: 'core',
+		size: 'normal',
+		// Home shows it once a target is set (#226); Stats always, with "Set a target" while there is none.
+		surfaces: ['home', 'stats'],
+		component: StudyPlanWidget,
+		homeComponent: StudyPlanHome
 	},
 	{
 		id: 'weekly-summary',
