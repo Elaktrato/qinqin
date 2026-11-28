@@ -26,6 +26,15 @@ The **Overall** review sits below the text, with **What went well** and **Focus 
 
 The review is stored with the entry. Editing the text afterwards marks it as **Written for an earlier version**: corrections for words you changed move to "No longer in the text", and **Review again** asks for a new one.
 
+## Follow-up questions
+
+Every correction can be asked about (#298): open it in the margin (or the phone's bottom sheet) and press **Ask**. Type your question in any language ("Why not 了 here?", "Is my version also possible?", "Give me another example") and press **Ask** again (Ctrl+Enter or ⌘+Enter on a keyboard); the answer comes in the explanation language of the Journal settings, may quote the language you study, and names the provider and model that wrote it ("Answered by …"). Under the overall review, **Questions about the review** is the same for the whole review ("What should I practise?"). The corrections of a [conversation](#conversation-partner) can be asked about the same way.
+
+- What is sent: the entry text (or your message in the conversation), the correction (or, for the review, every correction and the summary), the questions and answers so far and your correction guidance, on your own key, nothing else. When you hide a romanisation (Settings → Appearance), the AI is asked to write none.
+- **Not a mistake:** once a mistake has an answer, you can mark it **Not a mistake** (the answer says so when the AI thinks what you wrote was fine). It then no longer counts as a mistake: the margin counts it as "not a mistake" and its dot is a dashed ring. **Count it as a mistake again** undoes it.
+- A thread holds up to 5 questions, an entry or a conversation up to 30, a question up to 500 characters (answers are cut at 1,500). As with the partner, a lost answer is picked up when it arrives, and asking the same question again never asks the AI twice.
+- The questions are stored with the review: they sync, are part of [your data](Your-data) and backups, and go with the entry, a new review, or the conversation (discarding or saving it). After you edit the entry, a question about the earlier text is marked **About an earlier version of the entry**.
+
 ## Topic ideas
 
 **Get ideas** (in the margin, and **Ideas for today** in the list) asks for writing prompts based on your recently studied words and the openings of your last entries, with **Words to try**. **Start an entry** begins an entry from an idea.
@@ -57,7 +66,7 @@ There is no automatic fallback between the two. The transcription is a draft: ch
 2. Open **Settings → AI** and **Add a provider**: pick one, enter your API key (**Get a key from <provider>** links to its page), optionally a model, and save. The key is checked with the provider (one call counts toward your hourly limit), stored encrypted, and the first stored key becomes **Active**. Only the last four characters are shown afterwards ("key …abcd").
 3. You can store one key per provider, **Make active** another, **Change model**, **Test key** and **Remove** a key. You may type any model id; the list only suggests. The defaults are the providers' flagship models, which are also the most expensive: choose a cheaper model if cost matters.
 
-Settings → AI shows, where you type a key, "Your journal text, conversation messages, guidance, the photos you choose to read with AI and the words you ask examples for, with their examples (your own saved sentences among them), are sent to <provider> when you press a button. <provider>'s terms apply.", and below the list the calls and tokens used this hour. It links to the Journal settings. A key the server can no longer read (after the server secret changed) says "Enter the key again"; a provider the server turned off says "Turned off by the server" and offers only Remove.
+Settings → AI shows, where you type a key, "Your journal text, conversation messages, questions about corrections, guidance, the photos you choose to read with AI and the words you ask examples for, with their examples (your own saved sentences among them), are sent to <provider> when you press a button. <provider>'s terms apply.", and below the list the calls and tokens used this hour. It links to the Journal settings. A key the server can no longer read (after the server secret changed) says "Enter the key again"; a provider the server turned off says "Turned off by the server" and offers only Remove.
 
 | Provider | Default model (also suggested) | Reads photos |
 |---|---|---|

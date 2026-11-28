@@ -4,6 +4,7 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Upgrading
 
+- Migration 062 adds the follow-up questions of the journal (#298). An upgrade wipes nothing.
 - Migration 060 adds the AI mark of a sentence's translation (#184). An upgrade wipes nothing.
 - Migration 061 rebuilds `study_cards` without its list of card kinds (#184, as 055 did for the feature switches), so the new Read the sentence cards can be stored; every card is kept. Nothing to do beyond the usual backup.
 - Migration 059 adds the source of a saved sentence (#280). An upgrade wipes nothing; sentences saved earlier have no
@@ -36,6 +37,8 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 - Grammar lessons count like the rest of study (#277): a finished lesson is a point on the heatmap and in the weekly summary (each lesson once a day), can be a daily goal, earns 20 XP and keeps your streak going, also for the streak and days-active milestones. The best score of each lesson is worked out from your finished runs, and a run made offline is sent when you are back online.
 
 ## New
+
+- Journal: ask about a correction (#298). Every correction of a review or a conversation has **Ask**: a short thread under it where you ask in any language and the AI answers in your explanation language, on your own key. **Questions about the review** asks about the whole review. When the answer shows that what you wrote was fine, **Not a mistake** stops it counting as a mistake. The questions are stored with the review, sync, are in backups and go with the entry or a new review.
 
 - Flashcards: a new card type, **Read the sentence** (#184): read a sentence you met in a book, then check its meaning. Make one with **Reading card** in the reader's popup of a word you study, or on a word's page for any sentence of your own. The back shows the translation, the readings of the words you do not know yet and a link to where you read it; tap a word to look it up. Type the translation yourself or ask **Translate with AI** (your own key; marked "Translated by AI"). Separate from Build the sentence; untick it in the study setup to leave it out.
 - Reader: a sentence saved from a book keeps where you read it (#280). The word's page shows "From *title*, chapter n"
