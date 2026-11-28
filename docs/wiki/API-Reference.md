@@ -198,6 +198,7 @@ A body over its limit is a 413 with the JSON body `{"error": "too_large", "messa
 | `POST /api/events/batch` | 4 MiB |
 | `POST /api/sync/push` | Push offline events, keyed rows and the typed study rows (events idempotent by id, rows last write wins); an unknown or foreign workspace is 404 and nothing is applied. Body up to 8 MiB. A keyed row of an unknown family or in the wrong scope is skipped and counted in `dataRefused` ([Core data API](Core-data-api)) |
 | `POST /api/segment` | 256 KiB |
+| `POST /api/library/read-next` | 2 MiB (`known` at most 200,000 ids) |
 | `POST /api/library/upload` | the epub up to 20 MiB (plus 1 MiB multipart overhead) |
 | `POST /api/journal/photos` | 10 MiB |
 | `POST /api/account/avatar` | the picture up to 5 MB (counted while the body is read; plus 16 KiB multipart overhead) |

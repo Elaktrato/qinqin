@@ -33,6 +33,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## New
 
+- Reader: **Read next** (#183) on the library page and as an optional Home widget: the texts you can read at about
+  95 % known words (adjustable from 90 to 98 %): the next chapter of your books, the graded readers and your course's
+  open reading texts, each with "96% known · 4 new words". The server counts each text once and keeps the count; your
+  reviews and "I know this word" marks update the figures at once. A book's last chapter links to it.
+
 - Reader: a sentence saved from a book keeps where you read it (#280). The word's page shows "From *title*, chapter n"
   under it, linked to the book at that place with the word marked; cards show the line as text. A deleted book's
   title stays, without the link. Backups carry it.

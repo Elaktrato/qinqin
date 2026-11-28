@@ -54,8 +54,9 @@ Words panel.
   name as the level list writes it) or `course: {id, unit, unitTitle}` (`unitTitle` a title map, `courses/README.md`).
   `title` is the book's, the graded text's or the unit text's title, in the text's language. Only counted candidates
   with tokens are listed: `percent` is never null there.
-- Candidates not counted yet are `pending`: the server counts for about two seconds a request, one text at a time;
-  the client asks again after `retryAfter` seconds (0 when nothing is pending) while it shows the list.
+- Candidates not counted yet are `pending`: the server counts for about two seconds a request, one text at a time
+  per server (a long chapter a paragraph at a time: the next request goes on where this one stopped); the client asks
+  again after `retryAfter` seconds (0 when nothing is pending) while it shows the list.
 - Signed in (`401 unauthorized`), no personal access token, not cached by the service worker. Body at most 2 MiB;
   `workspace` one of the caller's (`404 workspace_not_found` otherwise); `known` at most 200,000 positive integers
   (duplicates allowed); anything else `400 bad_request` / `422 invalid_request`. A workspace language the segmenter

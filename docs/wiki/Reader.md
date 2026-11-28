@@ -66,6 +66,17 @@ The **Words** tab of the side rail shows how much of the chapter you can read: "
 
 Below is the list of words you do not know yet, most frequent first (50 at a time), each with its reading, how often it appears and whether it is new or learning. Pick a deck and use **Add selected** or **Add all new words** to add them in one go (adding again adds nothing new; a word that already has a card joins the deck), or **I know these** to mark them known (with **Undo**). Word counts are available for Chinese and Japanese books.
 
+## Read next
+
+The library page starts with **Read next** (#183, Chinese and Japanese workspaces): texts where you already know most of the words, the comfortable zone for learning from reading. The candidates are the next chapter of each book in the library (the chapter you are in, or the following one once you have read to its last paragraph; a finished book drops out), every graded reader of the language (in the library or not: **Read** adds it and opens it) and the reading texts of your course's open units (when Courses is on). Each row shows where the text is from, "96% known · 4 new words" and opens it.
+
+- **Aim for** sets the target, 90 % to 98 % known (95 % by default), per workspace; the line under it says what that means ("about one new word in 20"). A text is suggested when it is at the target to three points above with at least one new word, nearest the target first, then fewer new words, then shorter. When nothing is at the target yet, the three nearest show, marked **A stretch** or **Easy**. Three show at first, **Show more** up to ten.
+- **Known** is what the Words tab calls known: a word you marked "I know this word", or whose card scores at least the reader's threshold (Display settings). A review or a mark updates the figures; nothing is counted again.
+- **Counting:** the server counts each text once with its dictionaries and keeps the count (a book chapter's beside the book, on your own server), until a dictionary, frequency or level pack changes. A long chapter is counted on its first 20,000 characters ("Counted on the start of the chapter"). The first visit to a large library fills in over a minute or two ("Counting 12 more texts…"); later visits answer at once.
+- **Home:** the optional **Read next** widget (Settings → Layout) shows the two nearest texts. The end of a book's last chapter links to **What to read next**.
+
+The rule and the route: `docs/contracts/readnext/`.
+
 ## Bookmarks, highlights and notes
 
 At the right edge of the page is a side rail of five icons: **Contents** (the chapters, the one you are reading marked), **Bookmarks**, **Highlights**, **Words** and **Display**. Each icon names itself in a tooltip; the arrow keys, Home and End move between them. Wide screens (1000 px and up) show the open tab's panel between the text and the icons; activating the open tab again collapses the panel. Narrower screens have one button for all five (in the top bar on a phone, above the text on a tablet) that opens them as a sheet at the bottom of the screen; jumping to a chapter, bookmark or highlight, or editing a highlight, closes the sheet first. Above the text a small line names the book and its author and shows a bookmark icon when the paragraph in view is bookmarked; previous and next chapter buttons sit at the end of each chapter. The keys `b`, `h` and `R` work with the panel collapsed or the sheet closed. Whether the panel is open, and which tab, is remembered in this browser.
