@@ -534,7 +534,7 @@
 										<span>{t('flashcards.deck.readCards', { count: readIds.length })}</span>
 										<Button
 											disabled={controller.busy}
-											aria-label={t('flashcards.deck.removeNamed', { kind: kindLabel('read') })}
+											aria-label={t('flashcards.deck.removeNamed', { kind: t('study.cardType.read') })}
 											onclick={() => void act((ws) => actions.remove(ws, readIds))}>{t('flashcards.deck.remove')}</Button
 										>
 									</li>
