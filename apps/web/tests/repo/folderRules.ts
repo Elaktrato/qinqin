@@ -59,6 +59,7 @@ export const FEATURE_FOLDERS = [
 	'sources',
 	'starter',
 	'stats',
+	'studyplan',
 	'weekly',
 	'widgets',
 	'workspace'

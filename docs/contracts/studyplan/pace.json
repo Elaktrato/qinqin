@@ -1,0 +1,900 @@
+{
+ "version": 1,
+ "rule": "studyplan/pace",
+ "note": "The study plan's pace and progress (#226): from what is left (progress.json's counts), the days to the target date and the vacation runs, the amounts a day and a week, the recent pace, the projected date, the status, the expected reviews a day and the week line. Web: apps/web/src/lib/studyplan/pace.ts (pace.test.ts). Expectations computed by an independent oracle written from the README's rule and checked by hand on the first case (plan #226, execution record).",
+ "constants": {
+  "recentDays": 14,
+  "aheadDays": 7,
+  "reviewsPerNewWord": 5,
+  "heavyWordsPerDay": 25,
+  "heavyReviewsPerDay": 300,
+  "maxProjectionDays": 3660
+ },
+ "cases": [
+  {
+   "name": "behind: vacation days in the window and ahead are left out",
+   "note": "days left: Dec 10 to Jan 8 is 30 days, less Dec 24-26: 27. Left at the start of today 260 + 8 = 268: ceil(268/27) = 10 a day, ceil(7*268/27) = 70 a week. Window Nov 26 to Dec 9: 14 days less Dec 1-2 = 12 study days; 10+5+15+20+10 = 60 started (Nov 25 is outside, Dec 1 counts though a vacation day): 5 a day. 260 / 5 = 52 study days after today, skipping Dec 24-26: Feb 3, after Jan 8. Reviews 84 in the window / 12 = 7, plus 5 * (10 - 5) = 32.",
+   "input": {
+    "today": "2026-12-10",
+    "date": "2027-01-08",
+    "vacation": [
+     {
+      "start": "2026-12-01",
+      "end": "2026-12-02"
+     },
+     {
+      "start": "2026-12-24",
+      "end": "2026-12-26"
+     }
+    ],
+    "words": {
+     "total": 500,
+     "remaining": 260,
+     "byDay": {
+      "2026-11-25": 50,
+      "2026-11-26": 10,
+      "2026-12-01": 5,
+      "2026-12-03": 15,
+      "2026-12-08": 20,
+      "2026-12-09": 10,
+      "2026-12-10": 8
+     }
+    },
+    "grammar": null,
+    "units": null,
+    "reviews": {
+     "byDay": {
+      "2026-11-25": 100,
+      "2026-11-26": 20,
+      "2026-12-03": 30,
+      "2026-12-09": 34,
+      "2026-12-10": 12
+     }
+    }
+   },
+   "expect": {
+    "status": "behind",
+    "daysLeft": 27,
+    "projected": "2027-02-03",
+    "recentPace": 5,
+    "reviewsPerDay": 32,
+    "heavy": false,
+    "words": {
+     "left": 268,
+     "perDay": 10,
+     "perWeek": 70
+    },
+    "grammar": null,
+    "units": null,
+    "week": {
+     "from": "2026-12-07",
+     "planned": 70,
+     "done": 38
+    }
+   }
+  },
+  {
+   "name": "on track: projected a few days before the date",
+   "note": "70 started in the 14 days: 5 a day; 300 left now: 60 study days after today is Feb 8; the date Feb 12 is 4 days later.",
+   "input": {
+    "today": "2026-12-10",
+    "date": "2027-02-12",
+    "vacation": [],
+    "words": {
+     "total": 600,
+     "remaining": 300,
+     "byDay": {
+      "2026-11-28": 30,
+      "2026-12-04": 20,
+      "2026-12-09": 20,
+      "2026-12-10": 6
+     }
+    },
+    "grammar": null,
+    "units": null,
+    "reviews": {
+     "byDay": {
+      "2026-12-09": 70
+     }
+    }
+   },
+   "expect": {
+    "status": "on-track",
+    "daysLeft": 65,
+    "projected": "2027-02-08",
+    "recentPace": 5,
+    "reviewsPerDay": 5,
+    "heavy": false,
+    "words": {
+     "left": 306,
+     "perDay": 5,
+     "perWeek": 33
+    },
+    "grammar": null,
+    "units": null,
+    "week": {
+     "from": "2026-12-07",
+     "planned": 35,
+     "done": 26
+    }
+   }
+  },
+  {
+   "name": "ahead: projected exactly a week before the date",
+   "input": {
+    "today": "2026-12-10",
+    "date": "2027-02-15",
+    "vacation": [],
+    "words": {
+     "total": 600,
+     "remaining": 300,
+     "byDay": {
+      "2026-11-28": 30,
+      "2026-12-04": 20,
+      "2026-12-09": 20
+     }
+    },
+    "grammar": null,
+    "units": null,
+    "reviews": {
+     "byDay": {}
+    }
+   },
+   "expect": {
+    "status": "ahead",
+    "daysLeft": 68,
+    "projected": "2027-02-08",
+    "recentPace": 5,
+    "reviewsPerDay": 0,
+    "heavy": false,
+    "words": {
+     "left": 300,
+     "perDay": 5,
+     "perWeek": 31
+    },
+    "grammar": null,
+    "units": null,
+    "week": {
+     "from": "2026-12-07",
+     "planned": 35,
+     "done": 20
+    }
+   }
+  },
+  {
+   "name": "on track: projected six days before the date is not yet ahead",
+   "input": {
+    "today": "2026-12-10",
+    "date": "2027-02-14",
+    "vacation": [],
+    "words": {
+     "total": 600,
+     "remaining": 300,
+     "byDay": {
+      "2026-11-28": 30,
+      "2026-12-04": 20,
+      "2026-12-09": 20
+     }
+    },
+    "grammar": null,
+    "units": null,
+    "reviews": {
+     "byDay": {}
+    }
+   },
+   "expect": {
+    "status": "on-track",
+    "daysLeft": 67,
+    "projected": "2027-02-08",
+    "recentPace": 5,
+    "reviewsPerDay": 0,
+    "heavy": false,
+    "words": {
+     "left": 300,
+     "perDay": 5,
+     "perWeek": 32
+    },
+    "grammar": null,
+    "units": null,
+    "week": {
+     "from": "2026-12-07",
+     "planned": 35,
+     "done": 20
+    }
+   }
+  },
+  {
+   "name": "on track on the date itself",
+   "input": {
+    "today": "2026-12-10",
+    "date": "2027-02-08",
+    "vacation": [],
+    "words": {
+     "total": 600,
+     "remaining": 300,
+     "byDay": {
+      "2026-11-28": 30,
+      "2026-12-04": 20,
+      "2026-12-09": 20
+     }
+    },
+    "grammar": null,
+    "units": null,
+    "reviews": {
+     "byDay": {}
+    }
+   },
+   "expect": {
+    "status": "on-track",
+    "daysLeft": 61,
+    "projected": "2027-02-08",
+    "recentPace": 5,
+    "reviewsPerDay": 0,
+    "heavy": false,
+    "words": {
+     "left": 300,
+     "perDay": 5,
+     "perWeek": 35
+    },
+    "grammar": null,
+    "units": null,
+    "week": {
+     "from": "2026-12-07",
+     "planned": 35,
+     "done": 20
+    }
+   }
+  },
+  {
+   "name": "unknown: nothing started in the window, only today",
+   "note": "today does not count for the recent pace; the pace a day still uses what was left at the start of today",
+   "input": {
+    "today": "2026-12-10",
+    "date": "2027-06-30",
+    "vacation": [],
+    "words": {
+     "total": 1200,
+     "remaining": 1190,
+     "byDay": {
+      "2026-12-10": 10
+     }
+    },
+    "grammar": null,
+    "units": null,
+    "reviews": {
+     "byDay": {
+      "2026-12-10": 10
+     }
+    }
+   },
+   "expect": {
+    "status": "unknown",
+    "daysLeft": 203,
+    "projected": null,
+    "recentPace": 0,
+    "reviewsPerDay": 30,
+    "heavy": false,
+    "words": {
+     "left": 1200,
+     "perDay": 6,
+     "perWeek": 42
+    },
+    "grammar": null,
+    "units": null,
+    "week": {
+     "from": "2026-12-07",
+     "planned": 42,
+     "done": 10
+    }
+   }
+  },
+  {
+   "name": "unknown: every day of the window was a vacation day",
+   "input": {
+    "today": "2026-12-10",
+    "date": "2027-06-30",
+    "vacation": [
+     {
+      "start": "2026-11-20",
+      "end": "2026-12-09"
+     }
+    ],
+    "words": {
+     "total": 1200,
+     "remaining": 1000,
+     "byDay": {
+      "2026-12-05": 40
+     }
+    },
+    "grammar": null,
+    "units": null,
+    "reviews": {
+     "byDay": {
+      "2026-12-05": 400
+     }
+    }
+   },
+   "expect": {
+    "status": "unknown",
+    "daysLeft": 203,
+    "projected": null,
+    "recentPace": null,
+    "reviewsPerDay": 25,
+    "heavy": false,
+    "words": {
+     "left": 1000,
+     "perDay": 5,
+     "perWeek": 35
+    },
+    "grammar": null,
+    "units": null,
+    "week": {
+     "from": "2026-12-07",
+     "planned": 20,
+     "done": 0
+    }
+   }
+  },
+  {
+   "name": "reached: nothing left, also after the date",
+   "input": {
+    "today": "2026-12-10",
+    "date": "2026-12-01",
+    "vacation": [],
+    "words": {
+     "total": 150,
+     "remaining": 0,
+     "byDay": {
+      "2026-12-10": 2,
+      "2026-12-09": 3
+     }
+    },
+    "grammar": null,
+    "units": null,
+    "reviews": {
+     "byDay": {
+      "2026-12-09": 28
+     }
+    }
+   },
+   "expect": {
+    "status": "reached",
+    "daysLeft": 0,
+    "projected": "2026-12-10",
+    "recentPace": 0.2,
+    "reviewsPerDay": 2,
+    "heavy": false,
+    "words": {
+     "left": 2,
+     "perDay": null,
+     "perWeek": null
+    },
+    "grammar": null,
+    "units": null,
+    "week": {
+     "from": "2026-12-07",
+     "planned": null,
+     "done": 5
+    }
+   }
+  },
+  {
+   "name": "passed: the date is before today, words left",
+   "note": "no amounts a day; the reviews a day are the recent ones",
+   "input": {
+    "today": "2026-12-10",
+    "date": "2026-12-09",
+    "vacation": [],
+    "words": {
+     "total": 150,
+     "remaining": 40,
+     "byDay": {
+      "2026-12-09": 3
+     }
+    },
+    "grammar": {
+     "total": 10,
+     "remaining": 2,
+     "byDay": {}
+    },
+    "units": null,
+    "reviews": {
+     "byDay": {
+      "2026-12-09": 28
+     }
+    }
+   },
+   "expect": {
+    "status": "passed",
+    "daysLeft": 0,
+    "projected": "2027-06-15",
+    "recentPace": 0.2,
+    "reviewsPerDay": 2,
+    "heavy": false,
+    "words": {
+     "left": 40,
+     "perDay": null,
+     "perWeek": null
+    },
+    "grammar": {
+     "left": 2,
+     "perDay": null,
+     "perWeek": null
+    },
+    "units": null,
+    "week": {
+     "from": "2026-12-07",
+     "planned": null,
+     "done": 3
+    }
+   }
+  },
+  {
+   "name": "heavy: more than 25 new words a day",
+   "note": "2,500 left over Dec 10 to Jan 31 (53 days): 48 a day; 14 started in the window: 1 a day; reviews 0 + 5 * 47 = 235",
+   "input": {
+    "today": "2026-12-10",
+    "date": "2027-01-31",
+    "vacation": [],
+    "words": {
+     "total": 2600,
+     "remaining": 2500,
+     "byDay": {
+      "2026-12-01": 14
+     }
+    },
+    "grammar": null,
+    "units": null,
+    "reviews": {
+     "byDay": {}
+    }
+   },
+   "expect": {
+    "status": "behind",
+    "daysLeft": 53,
+    "projected": "2033-10-14",
+    "recentPace": 1,
+    "reviewsPerDay": 235,
+    "heavy": true,
+    "words": {
+     "left": 2500,
+     "perDay": 48,
+     "perWeek": 331
+    },
+    "grammar": null,
+    "units": null,
+    "week": {
+     "from": "2026-12-07",
+     "planned": 336,
+     "done": 0
+    }
+   }
+  },
+  {
+   "name": "heavy: more than 300 expected reviews a day at a light new-word pace",
+   "input": {
+    "today": "2026-12-10",
+    "date": "2027-06-30",
+    "vacation": [],
+    "words": {
+     "total": 2000,
+     "remaining": 1000,
+     "byDay": {
+      "2026-12-01": 70
+     }
+    },
+    "grammar": null,
+    "units": null,
+    "reviews": {
+     "byDay": {
+      "2026-12-01": 2200,
+      "2026-12-02": 2200
+     }
+    }
+   },
+   "expect": {
+    "status": "on-track",
+    "daysLeft": 203,
+    "projected": "2027-06-28",
+    "recentPace": 5,
+    "reviewsPerDay": 314,
+    "heavy": true,
+    "words": {
+     "left": 1000,
+     "perDay": 5,
+     "perWeek": 35
+    },
+    "grammar": null,
+    "units": null,
+    "week": {
+     "from": "2026-12-07",
+     "planned": 35,
+     "done": 0
+    }
+   },
+   "note": "4,400 reviews over the 14 days: 314 a day; 5 new words a day at the recent pace of 5 adds none"
+  },
+  {
+   "name": "the date is today: one day left",
+   "input": {
+    "today": "2026-12-10",
+    "date": "2026-12-10",
+    "vacation": [],
+    "words": {
+     "total": 300,
+     "remaining": 12,
+     "byDay": {
+      "2026-12-08": 14,
+      "2026-12-10": 3
+     }
+    },
+    "grammar": null,
+    "units": null,
+    "reviews": {
+     "byDay": {}
+    }
+   },
+   "expect": {
+    "status": "behind",
+    "daysLeft": 1,
+    "projected": "2026-12-22",
+    "recentPace": 1,
+    "reviewsPerDay": 70,
+    "heavy": false,
+    "words": {
+     "left": 15,
+     "perDay": 15,
+     "perWeek": 105
+    },
+    "grammar": null,
+    "units": null,
+    "week": {
+     "from": "2026-12-07",
+     "planned": 105,
+     "done": 17
+    }
+   }
+  },
+  {
+   "name": "every day until the date is a vacation day: still one day",
+   "input": {
+    "today": "2026-12-10",
+    "date": "2026-12-20",
+    "vacation": [
+     {
+      "start": "2026-12-10",
+      "end": "2026-12-31"
+     }
+    ],
+    "words": {
+     "total": 300,
+     "remaining": 30,
+     "byDay": {
+      "2026-12-08": 28
+     }
+    },
+    "grammar": null,
+    "units": null,
+    "reviews": {
+     "byDay": {}
+    }
+   },
+   "expect": {
+    "status": "behind",
+    "daysLeft": 1,
+    "projected": "2027-01-15",
+    "recentPace": 2,
+    "reviewsPerDay": 140,
+    "heavy": true,
+    "words": {
+     "left": 30,
+     "perDay": 30,
+     "perWeek": 210
+    },
+    "grammar": null,
+    "units": null,
+    "week": {
+     "from": "2026-12-07",
+     "planned": 90,
+     "done": 28
+    }
+   }
+  },
+  {
+   "name": "grammar points and course units are paced like the words",
+   "note": "days left Dec 10 to Mar 31: 112. Grammar: 30 left now + 2 today = 32: ceil(32/112) = 1 a day, ceil(224/112) = 2 a week. Units: 20 + 1 = 21: 1 a day, ceil(147/112) = 2 a week",
+   "input": {
+    "today": "2026-12-10",
+    "date": "2027-03-31",
+    "vacation": [],
+    "words": {
+     "total": 1200,
+     "remaining": 700,
+     "byDay": {
+      "2026-12-01": 56,
+      "2026-12-08": 14
+     }
+    },
+    "grammar": {
+     "total": 40,
+     "remaining": 30,
+     "byDay": {
+      "2026-12-04": 1,
+      "2026-12-10": 2
+     }
+    },
+    "units": {
+     "total": 24,
+     "remaining": 20,
+     "byDay": {
+      "2026-12-10": 1
+     }
+    },
+    "reviews": {
+     "byDay": {
+      "2026-12-01": 140,
+      "2026-12-08": 140
+     }
+    }
+   },
+   "expect": {
+    "status": "behind",
+    "daysLeft": 112,
+    "projected": "2027-04-29",
+    "recentPace": 5,
+    "reviewsPerDay": 30,
+    "heavy": false,
+    "words": {
+     "left": 700,
+     "perDay": 7,
+     "perWeek": 44
+    },
+    "grammar": {
+     "left": 32,
+     "perDay": 1,
+     "perWeek": 2
+    },
+    "units": {
+     "left": 21,
+     "perDay": 1,
+     "perWeek": 2
+    },
+    "week": {
+     "from": "2026-12-07",
+     "planned": 49,
+     "done": 14
+    }
+   }
+  },
+  {
+   "name": "nothing of a kind left: zero a day and a week",
+   "input": {
+    "today": "2026-12-10",
+    "date": "2027-03-31",
+    "vacation": [],
+    "words": {
+     "total": 1200,
+     "remaining": 700,
+     "byDay": {
+      "2026-12-01": 56,
+      "2026-12-08": 14
+     }
+    },
+    "grammar": {
+     "total": 40,
+     "remaining": 0,
+     "byDay": {}
+    },
+    "units": {
+     "total": 24,
+     "remaining": 0,
+     "byDay": {}
+    },
+    "reviews": {
+     "byDay": {}
+    }
+   },
+   "expect": {
+    "status": "behind",
+    "daysLeft": 112,
+    "projected": "2027-04-29",
+    "recentPace": 5,
+    "reviewsPerDay": 10,
+    "heavy": false,
+    "words": {
+     "left": 700,
+     "perDay": 7,
+     "perWeek": 44
+    },
+    "grammar": {
+     "left": 0,
+     "perDay": 0,
+     "perWeek": 0
+    },
+    "units": {
+     "left": 0,
+     "perDay": 0,
+     "perWeek": 0
+    },
+    "week": {
+     "from": "2026-12-07",
+     "planned": 49,
+     "done": 14
+    }
+   }
+  },
+  {
+   "name": "behind with no projection: more than ten years at the recent pace",
+   "input": {
+    "today": "2026-12-10",
+    "date": "2030-12-31",
+    "vacation": [],
+    "words": {
+     "total": 100000,
+     "remaining": 99999,
+     "byDay": {
+      "2026-12-09": 1
+     }
+    },
+    "grammar": null,
+    "units": null,
+    "reviews": {
+     "byDay": {}
+    }
+   },
+   "expect": {
+    "status": "behind",
+    "daysLeft": 1483,
+    "projected": null,
+    "recentPace": 0.1,
+    "reviewsPerDay": 340,
+    "heavy": true,
+    "words": {
+     "left": 99999,
+     "perDay": 68,
+     "perWeek": 473
+    },
+    "grammar": null,
+    "units": null,
+    "week": {
+     "from": "2026-12-07",
+     "planned": 476,
+     "done": 1
+    }
+   }
+  },
+  {
+   "name": "the week line: this week's study days and the words started since Monday",
+   "note": "Monday Dec 7; Dec 12-13 are vacation days, so the week has 5 study days; started Dec 7 to 10: 4+0+6+5 = 15 (Dec 6 is last week)",
+   "input": {
+    "today": "2026-12-10",
+    "date": "2027-02-28",
+    "vacation": [
+     {
+      "start": "2026-12-12",
+      "end": "2026-12-13"
+     }
+    ],
+    "words": {
+     "total": 900,
+     "remaining": 600,
+     "byDay": {
+      "2026-12-06": 9,
+      "2026-12-07": 4,
+      "2026-12-09": 6,
+      "2026-12-10": 5
+     }
+    },
+    "grammar": null,
+    "units": null,
+    "reviews": {
+     "byDay": {}
+    }
+   },
+   "expect": {
+    "status": "behind",
+    "daysLeft": 79,
+    "projected": "2028-02-28",
+    "recentPace": 1.4,
+    "reviewsPerDay": 33,
+    "heavy": false,
+    "words": {
+     "left": 605,
+     "perDay": 8,
+     "perWeek": 54
+    },
+    "grammar": null,
+    "units": null,
+    "week": {
+     "from": "2026-12-07",
+     "planned": 40,
+     "done": 15
+    }
+   }
+  },
+  {
+   "name": "a Monday: the week starts today",
+   "input": {
+    "today": "2026-12-14",
+    "date": "2027-02-28",
+    "vacation": [],
+    "words": {
+     "total": 900,
+     "remaining": 600,
+     "byDay": {
+      "2026-12-13": 9,
+      "2026-12-14": 3
+     }
+    },
+    "grammar": null,
+    "units": null,
+    "reviews": {
+     "byDay": {}
+    }
+   },
+   "expect": {
+    "status": "behind",
+    "daysLeft": 77,
+    "projected": "2029-07-05",
+    "recentPace": 0.6,
+    "reviewsPerDay": 37,
+    "heavy": false,
+    "words": {
+     "left": 603,
+     "perDay": 8,
+     "perWeek": 55
+    },
+    "grammar": null,
+    "units": null,
+    "week": {
+     "from": "2026-12-14",
+     "planned": 56,
+     "done": 3
+    }
+   }
+  },
+  {
+   "name": "a fractional recent pace is shown to one decimal",
+   "note": "10 started over 14 days: 0.714... shown 0.7; the projection uses the exact pace: ceil(100 * 14 / 10) = 140 study days",
+   "input": {
+    "today": "2026-12-10",
+    "date": "2027-12-31",
+    "vacation": [],
+    "words": {
+     "total": 200,
+     "remaining": 100,
+     "byDay": {
+      "2026-12-03": 10
+     }
+    },
+    "grammar": null,
+    "units": null,
+    "reviews": {
+     "byDay": {
+      "2026-12-03": 11
+     }
+    }
+   },
+   "expect": {
+    "status": "ahead",
+    "daysLeft": 387,
+    "projected": "2027-04-29",
+    "recentPace": 0.7,
+    "reviewsPerDay": 2,
+    "heavy": false,
+    "words": {
+     "left": 100,
+     "perDay": 1,
+     "perWeek": 2
+    },
+    "grammar": null,
+    "units": null,
+    "week": {
+     "from": "2026-12-07",
+     "planned": 7,
+     "done": 0
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,402 @@
+{
+ "version": 1,
+ "rule": "studyplan/row",
+ "note": "The workspace keyed row `study-plan` (#226): the exam target. Web: apps/web/src/lib/studyplan/row.ts (row.test.ts). parse: the row's data as stored to the target, null (no target: an unreadable row) or \"newer\". edit: the plan of an edit on the learner's today: {put: <data>} (the row to store), {delete: true}, null (nothing to write) or {error: <code>}.",
+ "key": "study-plan",
+ "parse": [
+  {
+   "name": "a target",
+   "data": {
+    "version": 1,
+    "scheme": "hsk-words",
+    "level": 4,
+    "date": "2027-06-30",
+    "setOn": "2026-11-28"
+   },
+   "expect": {
+    "scheme": "hsk-words",
+    "level": 4,
+    "date": "2027-06-30",
+    "setOn": "2026-11-28"
+   }
+  },
+  {
+   "name": "unknown members are kept and do not matter",
+   "data": {
+    "version": 1,
+    "scheme": "jlpt-words",
+    "level": 0,
+    "date": "2027-12-06",
+    "setOn": "2026-11-28",
+    "note": "N3",
+    "later": {
+     "x": 1
+    }
+   },
+   "expect": {
+    "scheme": "jlpt-words",
+    "level": 0,
+    "date": "2027-12-06",
+    "setOn": "2026-11-28"
+   }
+  },
+  {
+   "name": "a newer version is never read or overwritten",
+   "data": {
+    "version": 2,
+    "target": "whatever"
+   },
+   "expect": "newer"
+  },
+  {
+   "name": "not an object",
+   "data": [
+    1,
+    2
+   ],
+   "expect": null
+  },
+  {
+   "name": "no version",
+   "data": {
+    "scheme": "hsk-words",
+    "level": 4,
+    "date": "2027-06-30",
+    "setOn": "2026-11-28"
+   },
+   "expect": null
+  },
+  {
+   "name": "version 0",
+   "data": {
+    "version": 0,
+    "scheme": "hsk-words",
+    "level": 4,
+    "date": "2027-06-30",
+    "setOn": "2026-11-28"
+   },
+   "expect": null
+  },
+  {
+   "name": "a scheme that is no pack id",
+   "data": {
+    "version": 1,
+    "scheme": "hsk words",
+    "level": 4,
+    "date": "2027-06-30",
+    "setOn": "2026-11-28"
+   },
+   "expect": null
+  },
+  {
+   "name": "an empty scheme",
+   "data": {
+    "version": 1,
+    "scheme": "",
+    "level": 4,
+    "date": "2027-06-30",
+    "setOn": "2026-11-28"
+   },
+   "expect": null
+  },
+  {
+   "name": "a level that is not a whole number",
+   "data": {
+    "version": 1,
+    "scheme": "hsk-words",
+    "level": 4.5,
+    "date": "2027-06-30",
+    "setOn": "2026-11-28"
+   },
+   "expect": null
+  },
+  {
+   "name": "a negative level",
+   "data": {
+    "version": 1,
+    "scheme": "hsk-words",
+    "level": -1,
+    "date": "2027-06-30",
+    "setOn": "2026-11-28"
+   },
+   "expect": null
+  },
+  {
+   "name": "a date that does not exist",
+   "data": {
+    "version": 1,
+    "scheme": "hsk-words",
+    "level": 4,
+    "date": "2027-02-30",
+    "setOn": "2026-11-28"
+   },
+   "expect": null
+  },
+  {
+   "name": "no setOn",
+   "data": {
+    "version": 1,
+    "scheme": "hsk-words",
+    "level": 4,
+    "date": "2027-06-30"
+   },
+   "expect": null
+  },
+  {
+   "name": "a date in the past is still a target (it has passed)",
+   "data": {
+    "version": 1,
+    "scheme": "hsk-words",
+    "level": 4,
+    "date": "2026-06-30",
+    "setOn": "2026-01-10"
+   },
+   "expect": {
+    "scheme": "hsk-words",
+    "level": 4,
+    "date": "2026-06-30",
+    "setOn": "2026-01-10"
+   }
+  }
+ ],
+ "edit": [
+  {
+   "name": "a first target",
+   "today": "2026-11-28",
+   "row": null,
+   "edit": {
+    "scheme": "hsk-words",
+    "level": 4,
+    "date": "2027-06-30"
+   },
+   "expect": {
+    "put": {
+     "version": 1,
+     "scheme": "hsk-words",
+     "level": 4,
+     "date": "2027-06-30",
+     "setOn": "2026-11-28"
+    }
+   }
+  },
+  {
+   "name": "the same target again: nothing is written",
+   "today": "2026-12-03",
+   "row": {
+    "version": 1,
+    "scheme": "hsk-words",
+    "level": 4,
+    "date": "2027-06-30",
+    "setOn": "2026-11-28"
+   },
+   "edit": {
+    "scheme": "hsk-words",
+    "level": 4,
+    "date": "2027-06-30"
+   },
+   "expect": null
+  },
+  {
+   "name": "a new date keeps setOn and the unknown members",
+   "today": "2026-12-03",
+   "row": {
+    "version": 1,
+    "scheme": "hsk-words",
+    "level": 4,
+    "date": "2027-06-30",
+    "setOn": "2026-11-28",
+    "note": "kept"
+   },
+   "edit": {
+    "scheme": "hsk-words",
+    "level": 4,
+    "date": "2027-09-01"
+   },
+   "expect": {
+    "put": {
+     "version": 1,
+     "scheme": "hsk-words",
+     "level": 4,
+     "date": "2027-09-01",
+     "setOn": "2026-11-28",
+     "note": "kept"
+    }
+   }
+  },
+  {
+   "name": "a new level is a new target: setOn is today",
+   "today": "2026-12-03",
+   "row": {
+    "version": 1,
+    "scheme": "hsk-words",
+    "level": 4,
+    "date": "2027-06-30",
+    "setOn": "2026-11-28"
+   },
+   "edit": {
+    "scheme": "hsk-words",
+    "level": 5,
+    "date": "2027-06-30"
+   },
+   "expect": {
+    "put": {
+     "version": 1,
+     "scheme": "hsk-words",
+     "level": 5,
+     "date": "2027-06-30",
+     "setOn": "2026-12-03"
+    }
+   }
+  },
+  {
+   "name": "another list is a new target",
+   "today": "2026-12-03",
+   "row": {
+    "version": 1,
+    "scheme": "hsk-words",
+    "level": 4,
+    "date": "2027-06-30",
+    "setOn": "2026-11-28"
+   },
+   "edit": {
+    "scheme": "hsk-chars",
+    "level": 4,
+    "date": "2027-06-30"
+   },
+   "expect": {
+    "put": {
+     "version": 1,
+     "scheme": "hsk-chars",
+     "level": 4,
+     "date": "2027-06-30",
+     "setOn": "2026-12-03"
+    }
+   }
+  },
+  {
+   "name": "today is a date a target may have",
+   "today": "2026-12-03",
+   "row": null,
+   "edit": {
+    "scheme": "hsk-words",
+    "level": 1,
+    "date": "2026-12-03"
+   },
+   "expect": {
+    "put": {
+     "version": 1,
+     "scheme": "hsk-words",
+     "level": 1,
+     "date": "2026-12-03",
+     "setOn": "2026-12-03"
+    }
+   }
+  },
+  {
+   "name": "a date before today is refused",
+   "today": "2026-12-03",
+   "row": null,
+   "edit": {
+    "scheme": "hsk-words",
+    "level": 4,
+    "date": "2026-12-02"
+   },
+   "expect": {
+    "error": "date-before-today"
+   }
+  },
+  {
+   "name": "a level that is no level is refused",
+   "today": "2026-12-03",
+   "row": null,
+   "edit": {
+    "scheme": "hsk-words",
+    "level": -2,
+    "date": "2027-06-30"
+   },
+   "expect": {
+    "error": "invalid"
+   }
+  },
+  {
+   "name": "removing a target deletes the row",
+   "today": "2026-12-03",
+   "row": {
+    "version": 1,
+    "scheme": "hsk-words",
+    "level": 4,
+    "date": "2027-06-30",
+    "setOn": "2026-11-28"
+   },
+   "edit": null,
+   "expect": {
+    "delete": true
+   }
+  },
+  {
+   "name": "removing without a row writes nothing",
+   "today": "2026-12-03",
+   "row": null,
+   "edit": null,
+   "expect": null
+  },
+  {
+   "name": "an unreadable row is never edited (another client wrote it; #167)",
+   "today": "2026-12-03",
+   "row": {
+    "version": 1,
+    "scheme": "",
+    "level": 4
+   },
+   "edit": {
+    "scheme": "hsk-words",
+    "level": 4,
+    "date": "2027-06-30"
+   },
+   "expect": {
+    "error": "unreadable"
+   }
+  },
+  {
+   "name": "a newer row is never edited",
+   "today": "2026-12-03",
+   "row": {
+    "version": 2,
+    "target": "whatever"
+   },
+   "edit": {
+    "scheme": "hsk-words",
+    "level": 4,
+    "date": "2027-06-30"
+   },
+   "expect": {
+    "error": "newer"
+   }
+  },
+  {
+   "name": "a newer row is never removed",
+   "today": "2026-12-03",
+   "row": {
+    "version": 2,
+    "target": "whatever"
+   },
+   "edit": null,
+   "expect": {
+    "error": "newer"
+   }
+  },
+  {
+   "name": "an unreadable row is never removed either",
+   "today": "2026-12-03",
+   "row": {
+    "version": 1,
+    "scheme": "",
+    "level": 4
+   },
+   "edit": null,
+   "expect": {
+    "error": "unreadable"
+   }
+  }
+ ]
+}
