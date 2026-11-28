@@ -39,7 +39,8 @@ type Level struct {
 // Example is one example sentence of a lesson. Focus is the grammar word
 // in Text; with at least two Distractors the example also yields a
 // fill-the-gap exercise. NoOrder skips the word-order exercise for a
-// sentence whose tokens have a second legal order.
+// sentence whose tokens have a second legal order. Diagram (optional) is
+// the sentence as role blocks, a grammar-diagram aid (#276).
 type Example struct {
 	ID          string   `json:"id"`
 	Text        string   `json:"text"`
@@ -48,6 +49,9 @@ type Example struct {
 	Focus       string   `json:"focus"`
 	Distractors []string `json:"distractors"`
 	NoOrder     bool     `json:"noOrder,omitempty"`
+	// Diagram is the sentence drawn as role blocks (#276, diagram.go);
+	// absent on most examples.
+	Diagram []DiagramPart `json:"diagram,omitempty"`
 }
 
 // Lesson is one grammar lesson. All text is plain text.
@@ -254,6 +258,9 @@ func (e Example) validate(p string, exampleIDs map[string]bool) error {
 		return err
 	}
 	if err := text(p+".translation", e.Translation, true, maxExampleText); err != nil {
+		return err
+	}
+	if err := validateDiagram(p+".diagram", e.Text, e.Diagram); err != nil {
 		return err
 	}
 	if e.Focus != "" && !strings.Contains(e.Text, e.Focus) {

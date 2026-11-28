@@ -1,8 +1,8 @@
-# Visual aids (#212)
+# Visual aids (#212, #276)
 
-Pictures, tone colours and character anatomy: aids that add colour, shape and pictures to words, each switched on or
-off per workspace. Spec: `docs/superpowers/specs/2026-11-26-visual-aids-design.md`. Fixtures
-`{"version":1,"rule":"aids/<name>", ...}`, decoded by `apps/web/src/lib/aids/aids.contract.test.ts`. There is no new
+Pictures, tone colours, character anatomy, grammar diagrams and word maps: aids that add colour, shape and pictures to
+words and sentences, each switched on or off per workspace. Spec: `docs/superpowers/specs/2026-11-26-visual-aids-design.md`. Fixtures
+`{"version":1,"rule":"aids/<name>", ...}`, decoded by `apps/web/src/lib/aids/aids.contract.test.ts` (and `diagrams.json` by `aids/diagrams.test.ts` and the Go grammar package). There is no new
 route and no new row: the data is what a client already has (the images packs of #216, the components packs of #71,
 the dictionary's readings and glosses).
 
@@ -75,3 +75,33 @@ local one. Nothing new is bundled for this aid.
 
 Settings > Study > Visual aids: one switch per aid, a note, and a preview of the tone colours, of the contour and of an anatomy
 example that is drawn whatever the switch says.
+
+## Grammar diagrams (`diagrams.json`, #276)
+
+With `grammarDiagrams` on, an example of a grammar lesson that carries a **`diagram`** is drawn under its sentence as a
+row of blocks, one per part, on the lesson page and on a course's grammar step.
+
+- **The data** is part of the grammar pack (`packages/`, `grammar/`): an example's optional
+  `diagram: [{text, role}, ...]`, 1 to 24 parts (`maxParts`), each a `text` of 1 to 40 code points (`maxPartLength`)
+  without punctuation or white space and a `role` of `roles`. Joined in order, the parts equal the example's `text`
+  with its punctuation (Unicode category P) and white space removed. The server rejects a pack whose diagram breaks a
+  rule (`validate`, the error names `….diagram`); a client that meets an invalid one shows none. The bundled packs keep
+  them in `authored/diagrams.json` (`{"version": 1, "diagrams": {exampleId: [[text, role], ...]}}`), merged by
+  `scripts/build-grammar-pack.mjs`.
+- **Roles** (`roles`, in order): `topic`, `subject`, `verb` (the predicate's head: a verb, a predicate adjective, a
+  copula), `auxiliary` (a modal verb, an auxiliary or helping verb after the verb), `object`, `complement` (a Chinese
+  complement; a Japanese noun or adjective before a copula), `adverbial` (time, place, manner, degree, a prepositional
+  phrase), `modifier` (a noun's modifier, drawn before its head), `particle` (a function word that marks grammar),
+  `connector` (a conjunction or clause link), `other` (an interjection, a vocative, a set phrase).
+- **Drawing**: each block shows its text and, under it, the role's name (`study.aids.diagram.role.*`); the role's
+  `line` is the block's border (`solid`, `double`, `dashed`, `dotted`, `none`), so neither colour nor line is the only
+  cue. Colours (`tint`, `colors`): the block's background is the role's `hue` mixed into the theme's `panel` by 18 %
+  (`start`), less in 2 % steps (`step`) until the theme's `text` reaches 4.5:1 on it (the panel itself at the end); its
+  edge is the hue moved toward `text` in 5 % steps until it reaches 3:1 on `panel` (the tones' rule). Channels round half
+  up. There is no motion; a focus outline appears without a transition under `prefers-reduced-motion`.
+- **Script**: a client showing the lesson in another script (traditional characters) converts the joined parts in one
+  go and cuts the result at the same code-point offsets (`convert`); a conversion that changes the length gives no
+  diagram.
+- **Text alternative** (`text`): "Show as text" prints the blocks as `<text> — <role name>` joined by ` · `.
+- **Readings**: none per block; the example's own reading line follows the romanisation settings.
+

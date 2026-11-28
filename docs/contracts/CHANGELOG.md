@@ -9,6 +9,12 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
 
 - **`aids/visual-aids.json`:** two new switches, `grammarDiagrams` and `wordMaps`, both on by default; read and written
   like the others (`settings/README.md`).
+- **New `aids/diagrams.json`** (rule `aids/diagrams`; Go `grammar/diagram_contract_test.go`, web `aids/diagrams.test.ts`):
+  the roles of a grammar diagram, their hues and lines, the limits, which diagrams are valid, the script conversion,
+  the text alternative and the block colours.
+- **Grammar packs:** an example may carry `diagram: [{text, role}]` (`aids/README.md`, "Grammar diagrams"); the server
+  validates it on import (an invalid one rejects the pack) and `GET /api/grammar/{pack}/{lesson}` serves it unchanged
+  (absent when the example has none).
 
 ## #226 — the exam target and study plan (contract 44)
 

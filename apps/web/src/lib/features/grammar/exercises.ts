@@ -1,13 +1,17 @@
 // Pure exercise logic for a lesson: cloze (fill the gap) and word order.
 
 import { shuffleTokens } from '$lib/exercises/wordSalad';
+import { convertDiagram } from '$lib/aids/diagrams';
 import type { Example, Lesson } from './types';
 
 export type Exercise =
 	| { kind: 'cloze'; example: Example; choices: string[] }
 	| { kind: 'order'; example: Example };
 
-/** convertLesson runs every displayed string of the examples through `convert` (script variant). */
+/**
+ * convertLesson runs every displayed string of the examples through `convert` (script variant). A diagram (#276) is
+ * converted as one string and cut back into its parts; it is dropped when the conversion changes its length.
+ */
 export function convertLesson(lesson: Lesson, convert: (s: string) => string): Lesson {
 	return {
 		...lesson,
@@ -15,12 +19,16 @@ export function convertLesson(lesson: Lesson, convert: (s: string) => string): L
 		summary: convert(lesson.summary),
 		pattern: lesson.pattern.map(convert),
 		body: lesson.body.map(convert),
-		examples: lesson.examples.map((e) => ({
-			...e,
-			text: convert(e.text),
-			focus: convert(e.focus),
-			distractors: e.distractors.map(convert)
-		}))
+		examples: lesson.examples.map(({ diagram, ...e }) => {
+			const converted = diagram ? convertDiagram(diagram, convert) : null;
+			return {
+				...e,
+				text: convert(e.text),
+				focus: convert(e.focus),
+				distractors: e.distractors.map(convert),
+				...(converted ? { diagram: converted } : {})
+			};
+		})
 	};
 }
 

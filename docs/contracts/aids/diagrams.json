@@ -1,0 +1,628 @@
+{
+ "version": 1,
+ "rule": "aids/diagrams",
+ "note": "Grammar diagrams (#276): an example's optional `diagram`, its roles and the block colours. Go: server/internal/grammar/diagram_contract_test.go (roles, maxParts, maxPartLength, validate). Web: apps/web/src/lib/aids/diagrams.test.ts (everything).",
+ "maxParts": 24,
+ "maxPartLength": 40,
+ "roles": [
+  {
+   "role": "topic",
+   "hue": "#56b4e9",
+   "line": "solid"
+  },
+  {
+   "role": "subject",
+   "hue": "#0072b2",
+   "line": "solid"
+  },
+  {
+   "role": "verb",
+   "hue": "#d55e00",
+   "line": "double"
+  },
+  {
+   "role": "auxiliary",
+   "hue": "#e69f00",
+   "line": "double"
+  },
+  {
+   "role": "object",
+   "hue": "#009e73",
+   "line": "solid"
+  },
+  {
+   "role": "complement",
+   "hue": "#009e73",
+   "line": "dashed"
+  },
+  {
+   "role": "adverbial",
+   "hue": "#cc79a7",
+   "line": "dashed"
+  },
+  {
+   "role": "modifier",
+   "hue": "#f0e442",
+   "line": "dashed"
+  },
+  {
+   "role": "particle",
+   "hue": "#999999",
+   "line": "dotted"
+  },
+  {
+   "role": "connector",
+   "hue": "#999999",
+   "line": "dotted"
+  },
+  {
+   "role": "other",
+   "hue": "#999999",
+   "line": "none"
+  }
+ ],
+ "tint": {
+  "start": 0.18,
+  "step": 0.02,
+  "minText": 4.5,
+  "minEdge": 3
+ },
+ "validate": [
+  {
+   "name": "a Chinese sentence: the parts cover the text without its punctuation",
+   "text": "他是学生。",
+   "diagram": [
+    {
+     "text": "他",
+     "role": "subject"
+    },
+    {
+     "text": "是",
+     "role": "verb"
+    },
+    {
+     "text": "学生",
+     "role": "object"
+    }
+   ],
+   "valid": true
+  },
+  {
+   "name": "a Japanese sentence with particles as their own blocks",
+   "text": "私は学生です。",
+   "diagram": [
+    {
+     "text": "私",
+     "role": "topic"
+    },
+    {
+     "text": "は",
+     "role": "particle"
+    },
+    {
+     "text": "学生",
+     "role": "complement"
+    },
+    {
+     "text": "です",
+     "role": "verb"
+    }
+   ],
+   "valid": true
+  },
+  {
+   "name": "punctuation inside the sentence is skipped too",
+   "text": "喂，你好！",
+   "diagram": [
+    {
+     "text": "喂",
+     "role": "other"
+    },
+    {
+     "text": "你",
+     "role": "subject"
+    },
+    {
+     "text": "好",
+     "role": "verb"
+    }
+   ],
+   "valid": true
+  },
+  {
+   "name": "white space in the text is skipped",
+   "text": "A B",
+   "diagram": [
+    {
+     "text": "A",
+     "role": "subject"
+    },
+    {
+     "text": "B",
+     "role": "verb"
+    }
+   ],
+   "valid": true
+  },
+  {
+   "name": "no diagram: nothing to check",
+   "text": "他是学生。",
+   "diagram": null,
+   "valid": true
+  },
+  {
+   "name": "a part missing",
+   "text": "他是学生。",
+   "diagram": [
+    {
+     "text": "他",
+     "role": "subject"
+    },
+    {
+     "text": "是",
+     "role": "verb"
+    }
+   ],
+   "valid": false,
+   "error": "cover"
+  },
+  {
+   "name": "parts out of order",
+   "text": "他是学生。",
+   "diagram": [
+    {
+     "text": "是",
+     "role": "verb"
+    },
+    {
+     "text": "他",
+     "role": "subject"
+    },
+    {
+     "text": "学生",
+     "role": "object"
+    }
+   ],
+   "valid": false,
+   "error": "cover"
+  },
+  {
+   "name": "an unknown role",
+   "text": "他是学生。",
+   "diagram": [
+    {
+     "text": "他",
+     "role": "subject"
+    },
+    {
+     "text": "是",
+     "role": "predicate"
+    },
+    {
+     "text": "学生",
+     "role": "object"
+    }
+   ],
+   "valid": false,
+   "error": "role"
+  },
+  {
+   "name": "an empty part",
+   "text": "他是学生。",
+   "diagram": [
+    {
+     "text": "他",
+     "role": "subject"
+    },
+    {
+     "text": "",
+     "role": "particle"
+    },
+    {
+     "text": "是",
+     "role": "verb"
+    },
+    {
+     "text": "学生",
+     "role": "object"
+    }
+   ],
+   "valid": false,
+   "error": "part"
+  },
+  {
+   "name": "a part with punctuation",
+   "text": "他是学生。",
+   "diagram": [
+    {
+     "text": "他",
+     "role": "subject"
+    },
+    {
+     "text": "是",
+     "role": "verb"
+    },
+    {
+     "text": "学生。",
+     "role": "object"
+    }
+   ],
+   "valid": false,
+   "error": "part"
+  },
+  {
+   "name": "an empty list",
+   "text": "他是学生。",
+   "diagram": [],
+   "valid": false,
+   "error": "count"
+  },
+  {
+   "name": "too many parts",
+   "text": "一一一一一一一一一一一一一一一一一一一一一一一一一",
+   "diagram": [
+    {
+     "text": "一",
+     "role": "other"
+    },
+    {
+     "text": "一",
+     "role": "other"
+    },
+    {
+     "text": "一",
+     "role": "other"
+    },
+    {
+     "text": "一",
+     "role": "other"
+    },
+    {
+     "text": "一",
+     "role": "other"
+    },
+    {
+     "text": "一",
+     "role": "other"
+    },
+    {
+     "text": "一",
+     "role": "other"
+    },
+    {
+     "text": "一",
+     "role": "other"
+    },
+    {
+     "text": "一",
+     "role": "other"
+    },
+    {
+     "text": "一",
+     "role": "other"
+    },
+    {
+     "text": "一",
+     "role": "other"
+    },
+    {
+     "text": "一",
+     "role": "other"
+    },
+    {
+     "text": "一",
+     "role": "other"
+    },
+    {
+     "text": "一",
+     "role": "other"
+    },
+    {
+     "text": "一",
+     "role": "other"
+    },
+    {
+     "text": "一",
+     "role": "other"
+    },
+    {
+     "text": "一",
+     "role": "other"
+    },
+    {
+     "text": "一",
+     "role": "other"
+    },
+    {
+     "text": "一",
+     "role": "other"
+    },
+    {
+     "text": "一",
+     "role": "other"
+    },
+    {
+     "text": "一",
+     "role": "other"
+    },
+    {
+     "text": "一",
+     "role": "other"
+    },
+    {
+     "text": "一",
+     "role": "other"
+    },
+    {
+     "text": "一",
+     "role": "other"
+    },
+    {
+     "text": "一",
+     "role": "other"
+    }
+   ],
+   "valid": false,
+   "error": "count"
+  },
+  {
+   "name": "a part longer than 40 code points",
+   "text": "一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一",
+   "diagram": [
+    {
+     "text": "一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一",
+     "role": "other"
+    }
+   ],
+   "valid": false,
+   "error": "part"
+  }
+ ],
+ "convert": [
+  {
+   "name": "converted as one string and cut at the same offsets",
+   "diagram": [
+    {
+     "text": "这",
+     "role": "subject"
+    },
+    {
+     "text": "是",
+     "role": "verb"
+    },
+    {
+     "text": "我",
+     "role": "modifier"
+    },
+    {
+     "text": "的",
+     "role": "particle"
+    },
+    {
+     "text": "书",
+     "role": "object"
+    }
+   ],
+   "converted": "這是我的書",
+   "expect": [
+    {
+     "text": "這",
+     "role": "subject"
+    },
+    {
+     "text": "是",
+     "role": "verb"
+    },
+    {
+     "text": "我",
+     "role": "modifier"
+    },
+    {
+     "text": "的",
+     "role": "particle"
+    },
+    {
+     "text": "書",
+     "role": "object"
+    }
+   ]
+  },
+  {
+   "name": "a conversion that changes the length: no diagram",
+   "diagram": [
+    {
+     "text": "他",
+     "role": "subject"
+    },
+    {
+     "text": "是",
+     "role": "verb"
+    }
+   ],
+   "converted": "他係是",
+   "expect": null
+  }
+ ],
+ "text": [
+  {
+   "name": "each block with its role name, in order",
+   "diagram": [
+    {
+     "text": "我",
+     "role": "subject"
+    },
+    {
+     "text": "想",
+     "role": "auxiliary"
+    },
+    {
+     "text": "去",
+     "role": "verb"
+    },
+    {
+     "text": "中国",
+     "role": "object"
+    }
+   ],
+   "expect": "我 — subject · 想 — auxiliary · 去 — verb · 中国 — object"
+  }
+ ],
+ "colors": [
+  {
+   "colors": {
+    "panel": "#ffffff",
+    "text": "#000000"
+   },
+   "expect": {
+    "topic": {
+     "bg": "#e1f2fb",
+     "edge": "#4999c6"
+    },
+    "subject": {
+     "bg": "#d1e6f1",
+     "edge": "#0072b2"
+    },
+    "verb": {
+     "bg": "#f7e2d1",
+     "edge": "#d55e00"
+    },
+    "auxiliary": {
+     "bg": "#fbeed1",
+     "edge": "#c48700"
+    },
+    "object": {
+     "bg": "#d1eee6",
+     "edge": "#009e73"
+    },
+    "complement": {
+     "bg": "#d1eee6",
+     "edge": "#009e73"
+    },
+    "adverbial": {
+     "bg": "#f6e7ef",
+     "edge": "#cc79a7"
+    },
+    "modifier": {
+     "bg": "#fcfadd",
+     "edge": "#9c942b"
+    },
+    "particle": {
+     "bg": "#ededed",
+     "edge": "#919191"
+    },
+    "connector": {
+     "bg": "#ededed",
+     "edge": "#919191"
+    },
+    "other": {
+     "bg": "#ededed",
+     "edge": "#919191"
+    }
+   }
+  },
+  {
+   "colors": {
+    "panel": "#1a1b26",
+    "text": "#e6e6ee"
+   },
+   "expect": {
+    "topic": {
+     "bg": "#253749",
+     "edge": "#56b4e9"
+    },
+    "subject": {
+     "bg": "#152b3f",
+     "edge": "#0072b2"
+    },
+    "verb": {
+     "bg": "#3c271f",
+     "edge": "#d55e00"
+    },
+    "auxiliary": {
+     "bg": "#3f331f",
+     "edge": "#e69f00"
+    },
+    "object": {
+     "bg": "#153334",
+     "edge": "#009e73"
+    },
+    "complement": {
+     "bg": "#153334",
+     "edge": "#009e73"
+    },
+    "adverbial": {
+     "bg": "#3a2c3d",
+     "edge": "#cc79a7"
+    },
+    "modifier": {
+     "bg": "#413f2b",
+     "edge": "#f0e442"
+    },
+    "particle": {
+     "bg": "#31323b",
+     "edge": "#999999"
+    },
+    "connector": {
+     "bg": "#31323b",
+     "edge": "#999999"
+    },
+    "other": {
+     "bg": "#31323b",
+     "edge": "#999999"
+    }
+   }
+  },
+  {
+   "colors": {
+    "panel": "#ffffff",
+    "text": "#767676"
+   },
+   "expect": {
+    "topic": {
+     "bg": "#ffffff",
+     "edge": "#639bbb"
+    },
+    "subject": {
+     "bg": "#ffffff",
+     "edge": "#0072b2"
+    },
+    "verb": {
+     "bg": "#ffffff",
+     "edge": "#d55e00"
+    },
+    "auxiliary": {
+     "bg": "#ffffff",
+     "edge": "#b48d35"
+    },
+    "object": {
+     "bg": "#ffffff",
+     "edge": "#009e73"
+    },
+    "complement": {
+     "bg": "#ffffff",
+     "edge": "#009e73"
+    },
+    "adverbial": {
+     "bg": "#ffffff",
+     "edge": "#cc79a7"
+    },
+    "modifier": {
+     "bg": "#fffefb",
+     "edge": "#959269"
+    },
+    "particle": {
+     "bg": "#ffffff",
+     "edge": "#949494"
+    },
+    "connector": {
+     "bg": "#ffffff",
+     "edge": "#949494"
+    },
+    "other": {
+     "bg": "#ffffff",
+     "edge": "#949494"
+    }
+   }
+  }
+ ]
+}
