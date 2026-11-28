@@ -20,6 +20,10 @@
 	import ClozeCard from '$lib/features/flashcards/cards/ClozeCard.svelte';
 	import ReverseCard from '$lib/features/flashcards/cards/ReverseCard.svelte';
 	import SentenceCard from '$lib/features/flashcards/cards/SentenceCard.svelte';
+	import ReadCard from '$lib/features/flashcards/cards/ReadCard.svelte';
+	import { readSentenceOf } from '$lib/features/flashcards/cards/readSentence';
+	import { scheduleIndex } from '$lib/features/flashcards/decks/deckStats';
+	import { EMPTY_KNOWN_INDEX, knownIndex, type KnownIndex } from '$lib/studycore/known';
 	import ToneCard from '$lib/features/flashcards/cards/ToneCard.svelte';
 	import VocabCard from '$lib/features/flashcards/cards/VocabCard.svelte';
 	import WritingCard from '$lib/features/flashcards/cards/WritingCard.svelte';
@@ -400,6 +404,8 @@ import type { Run } from '$lib/studycore/vacation';
 	// Segmenter results per sentence id for this session (cloze blanks).
 	let segmentCache = new Map<number, Promise<SegmentMatch[]>>();
 	let entries = $state.raw<Record<number, Entry>>({});
+	// The known words at the session's start: a Read the sentence card (#184) lists the others.
+	let sessionKnown = $state.raw<KnownIndex>(EMPTY_KNOWN_INDEX);
 	// The recordings of every entry in the queue, resolved once per session.
 	let audioMap = $state.raw<Record<string, AudioResolution>>({});
 	// True once the resolution has finished (found, failed or not needed): autoplay
@@ -635,6 +641,8 @@ import type { Run } from '$lib/studycore/vacation';
 			sessionVacation = loaded.vacation;
 			const w = weights;
 			cards = data.cards;
+			const schedules = scheduleIndex(data.cards, history, w, loaded.clock);
+			sessionKnown = knownIndex(data.cards, (cardId) => schedules.get(cardId) ?? null, data.known);
 			deckNames = new Map(data.decks.map((deck) => [deck.id, deck.name]));
 			const now = new Date();
 			// The order of new cards (#75): ranks or level keys only for entries
@@ -791,6 +799,12 @@ import type { Run } from '$lib/studycore/vacation';
 				return isEligible('tone', entry, { language, hasSentence: false }) ? base : null;
 			case 'reverse':
 				return isEligible('reverse', entry, { language, hasSentence: false }) ? base : null;
+			case 'read': {
+				// Exactly its own sentence (#184); one that is gone or blank drops the card.
+				const own = readSentenceOf(item.card ?? {}, entry.sentences);
+				const sentence = own === null ? null : (translatedSentences.get(own.id) ?? own);
+				return isEligible('read', entry, { language, hasSentence: sentence !== null }) ? { ...base, sentence } : null;
+			}
 			case 'cloze':
 				return resolveCloze(item, entry, language, history, now, base);
 			default:
@@ -997,6 +1011,13 @@ import type { Run } from '$lib/studycore/vacation';
 	function retryLoad(): void {
 		void load(session.workspaces.current?.id ?? null, session.workspaces.current?.language ?? null);
 	}
+
+	/**
+	 * Sentences translated on a card (#184), by id: a re-show in this session
+	 * shows the new translation. Not reactive: changing the entry would
+	 * resolve the card on screen again.
+	 */
+	const translatedSentences = new Map<number, Sentence>();
 
 	function retryEntry(): void {
 		ensureEntry(currentItem);
@@ -1641,6 +1662,18 @@ import type { Run } from '$lib/studycore/vacation';
 							language={sessionLanguage || current.entry.language}
 							{done}
 							onDone={onCardDone}
+						/>
+					{:else if current.item.kind === 'read' && current.sentence !== null}
+						<ReadCard
+							item={current.item}
+							entry={current.entry}
+							sentence={current.sentence}
+							revealed={done}
+							language={sessionLanguage || current.entry.language}
+							known={sessionKnown}
+							studyWorkspaceId={sessionWorkspaceId}
+							onDone={onCardDone}
+							onTranslated={(next) => translatedSentences.set(next.id, next)}
 						/>
 					{:else if current.item.kind === 'tone'}
 						<ToneCard
