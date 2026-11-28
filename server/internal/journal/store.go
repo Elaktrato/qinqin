@@ -23,7 +23,7 @@ import (
 
 // Tables are the journal's typed tables, each with a workspace_id.
 func Tables() []string {
-	return []string{"journal_entries", "journal_reviews", "journal_suggestions", "journal_settings", "journal_conversations", "journal_messages"}
+	return []string{"journal_entries", "journal_reviews", "journal_suggestions", "journal_settings", "journal_conversations", "journal_messages", "journal_followups"}
 }
 
 // ErrNotFound reports a missing entry.
@@ -160,7 +160,8 @@ func PutEntry(ctx context.Context, sqlDB Querier, userID, workspaceID int64, e E
 	return out, nil
 }
 
-// DeleteEntry removes an entry and its review; a missing entry is ErrNotFound.
+// DeleteEntry removes an entry, its review and its follow-ups; a missing
+// entry is ErrNotFound.
 func DeleteEntry(ctx context.Context, sqlDB *sql.DB, userID, workspaceID int64, id string) error {
 	tx, err := beginWrite(ctx, sqlDB)
 	if err != nil {
@@ -178,6 +179,9 @@ func DeleteEntry(ctx context.Context, sqlDB *sql.DB, userID, workspaceID int64, 
 	}
 	if _, err := tx.ExecContext(ctx, `DELETE FROM journal_reviews WHERE user_id = ? AND workspace_id = ? AND entry_id = ?`, userID, workspaceID, id); err != nil {
 		return fmt.Errorf("journal: delete review: %w", err)
+	}
+	if err := deleteFollowups(ctx, tx, userID, workspaceID, SourceEntry, id); err != nil {
+		return err
 	}
 	return tx.Commit()
 }
@@ -209,7 +213,8 @@ func GetReview(ctx context.Context, sqlDB Querier, userID, workspaceID int64, en
 
 // PutReview stores the review of an entry, replacing an earlier one, in one
 // statement that writes nothing when the entry is gone (ErrNotFound): a review
-// that finishes after its entry was deleted leaves nothing behind.
+// that finishes after its entry was deleted leaves nothing behind. The
+// follow-ups of an earlier review go (a read ignores them already).
 func PutReview(ctx context.Context, sqlDB Querier, userID, workspaceID int64, r Review) error {
 	annotations := r.Annotations
 	if annotations == nil {
@@ -243,6 +248,10 @@ func PutReview(ctx context.Context, sqlDB Querier, userID, workspaceID int64, r 
 		return fmt.Errorf("journal: put review: %w", err)
 	} else if n == 0 {
 		return ErrNotFound
+	}
+	if _, err := sqlDB.ExecContext(ctx, `DELETE FROM journal_followups WHERE user_id = ? AND workspace_id = ? AND source = ? AND source_id = ? AND review_at <> ?`,
+		userID, workspaceID, SourceEntry, r.EntryID, r.CreatedAt); err != nil {
+		return fmt.Errorf("journal: put review: %w", err)
 	}
 	return nil
 }
