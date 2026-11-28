@@ -78,3 +78,14 @@ point where the level allows:
 - Segmenter: Japanese kana runs still split against the words (わたしも｜すし → もす｜しが, 食べに → 食｜べに, のあと → のあ｜と,
   カレーパン → カレ｜ーパン, インターネット → イン…); Chinese keeps some unlisted compounds whole (早点儿, 穿着, 换成, 学会, 走出).
   The level check reads such runs again with the lowest-level reading; the reader shows the segmenter's reading.
+
+## #350: the revised JLPT word list (2026-11-28)
+
+The estimated JLPT list was revised (#350), and two Japanese texts had to change with it:
+- **ja-n4-cooking:** 「家に帰って、野菜を切り始めた。」 → 「家に帰って、まず野菜を切った。」. The segmenter reads 切り始めた as
+  the noun 切り (きり), which the revised list leaves out, so the text computed ≈ N3 (94.1 %). It is ≈ N4 again
+  (95.6 %). The real fix, reading 切り始める as 切る + 始める, belongs to #351.
+- **ja-n3-part-time:** glosses added for パン屋 (the suffix 屋 is no longer a list word) and 関わる (≈ N2 now). The text
+  is unchanged.
+
+Checked by two Japanese teacher agents (`claude -p --effort high`, no tools: a Tokyo teacher of N5–N2 adult courses and a Sendai teacher of beginner courses and graded readers), only the changed sentences: every new sentence natural and at N4; both found 「本の絵」 unclear, and teacher B's 「本に出てくる人や動物の絵」 was applied.

@@ -1,7 +1,7 @@
 # Anchor words for the estimated JLPT word list (#219): the hardest level each may get.
-# Written for qinqin (qinqin contributors, CC BY 4.0); see NOTICE. Review state: pending (agent review requested).
+# Written for qinqin (qinqin contributors, CC BY 4.0); see NOTICE. Review state: the #350 rows follow the #350 teacher review.
 # A regression check, not a source: scripts/prepare-jlpt-words.test.mjs asserts every anchor is in the pack at this
-# level or easier. form<TAB>reading<TAB>max level
+# level or easier. form<TAB>reading<TAB>max level[<TAB>min level]; a max level of OUT: never listed (#350).
 # --- the review's misses (2026-11-27): basic words the first estimate put far too hard
 天気	てんき	N4
 銀行	ぎんこう	N4
@@ -86,3 +86,31 @@
 比べる	くらべる	N3
 珍しい	めずらしい	N3
 安全	あんぜん	N3
+# --- #350 (2026-11-28): core words that came late (the #223 and #231 teacher findings)
+日本	にほん	N5
+下さい	ください	N5
+時	とき	N5
+時	じ	N5
+分	ふん	N5
+人気	にんき	N5
+大好き	だいすき	N5
+然う	そう	N5
+ありがとうございました		N5
+# --- #350: rough speech, violence and fantasy, no easier than the fourth column
+彼奴	あいつ	N1	N3
+此奴	こいつ	N1	N3
+其奴	そいつ	N1	N3
+やがる		N1	N3
+お前	おまえ	N1	N3
+野郎	やろう	N1	N3
+殺す	ころす	N1	N3
+魔法	まほう	N1	N3
+地獄	じごく	N1	N3
+鬼	おに	N1	N3
+武器	ぶき	N1	N3
+# --- #350: junk entries, never listed
+寇する	こうする	OUT
+梓	あずさ	OUT
+翔る	かける	OUT
+葦	あし	OUT
+鷽	うそ	OUT

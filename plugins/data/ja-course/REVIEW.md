@@ -68,3 +68,20 @@ owner reviews and corrects it later, in use, as with the grammar lessons. Licenc
   Reported for the reader.
 - **≈ N3 texts:** when they are written, check the units before the moved sonkeigo, kenjougo, によると and って for
   early use.
+
+## #350: the new word list (2026-11-28)
+
+The estimated JLPT list was revised (#350: slang, violence and fantasy no easier than ≈ N3, junk entries out, 94
+core words added). 24 characters now come earlier, each with the first unit whose words use it (the #223 rule,
+re-run on the real fill until stable): 勤 員 (n5-about-me), 段 箱 (n5-this-and-that), 同 (n5-family), 度 号
+(n5-numbers-time), 位 台 所 (n5-food), 押 洋 (n5-shopping), 建 関 交 (n5-town), 徒 (n5-school), 庭 (n5-weather),
+疲 (n5-body), 絵 (n5-free-time), 折 (n4-directions), 式 (n4-gifts), 制 (n4-school-life), 盗 (n4-rules), 割
+(n4-hobbies). Every word is placed again. Two texts went over the four-new-word rule because some words are ≈ N3 now, and were
+edited with the smallest change that keeps their grammar point:
+- **n4-work** (お〜する, てある): 「お客様の担当をしている」 → 「お客様に物を売る仕事をしている」; 「自分の責任だと思って、次は
+  気をつけなさい」 → 「次は気をつけなさい」. 4 new words now (お客様, 申し訳ありません, お, 持ち).
+- **n4-hobbies** (やすい/にくい): 「物語の絵」 → 「本に出てくる人や動物の絵」; 「友達と一緒に作品を作って」 → 「友達と一緒に
+  絵を描いて」; 「弟と勝負すると」 → 「弟とゲームをすると」. 2 new words now.
+- The translations follow.
+
+Checked by two Japanese teacher agents (`claude -p --effort high`, no tools: a Tokyo teacher of N5–N2 adult courses and a Sendai teacher of beginner courses and graded readers), only the changed sentences: every new sentence natural and at N4; both found 「本の絵」 unclear, and teacher B's 「本に出てくる人や動物の絵」 was applied.

@@ -12,6 +12,7 @@ import (
 // displayFixture is docs/contracts/frequency/display-form.json.
 type displayFixture struct {
 	Rule  string `json:"rule"`
+	Joyo  string `json:"joyo"`
 	Cases []struct {
 		Name  string `json:"name"`
 		Forms []struct {
@@ -61,6 +62,55 @@ func TestDisplayFormFixture(t *testing.T) {
 			if got := e.Headword(); got != c.Expected {
 				t.Errorf("%s: Headword() = %q, want %q", c.Name, got, c.Expected)
 			}
+		}
+	}
+}
+
+// TestJoyoKanji: the jōyō list of the display form rule (#350) is the
+// fixture's, and the bundled joyo-grades pack's 2,136 kanji (KANJIDIC2's
+// grades 1–6 and 8) plus the table's four allowed forms 叱 填 剥 頬.
+func TestJoyoKanji(t *testing.T) {
+	raw, err := os.ReadFile("../../../docs/contracts/frequency/display-form.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var fx displayFixture
+	if err := json.Unmarshal(raw, &fx); err != nil {
+		t.Fatal(err)
+	}
+	if lexicon.JoyoKanji() != fx.Joyo {
+		t.Fatalf("lexicon.JoyoKanji differs from the fixture's joyo")
+	}
+	raw, err = os.ReadFile("../../../plugins/data/joyo-grades/levels.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var pack struct {
+		Levels []struct {
+			Entries []string `json:"entries"`
+		} `json:"levels"`
+	}
+	if err := json.Unmarshal(raw, &pack); err != nil {
+		t.Fatal(err)
+	}
+	want := map[rune]bool{'叱': true, '填': true, '剥': true, '頬': true}
+	for _, l := range pack.Levels {
+		for _, e := range l.Entries {
+			for _, r := range e {
+				want[r] = true
+			}
+		}
+	}
+	got := map[rune]bool{}
+	for _, r := range lexicon.JoyoKanji() {
+		got[r] = true
+	}
+	if len(got) != 2140 || len(want) != 2140 {
+		t.Fatalf("jōyō list %d, pack plus allowed forms %d; want 2,140", len(got), len(want))
+	}
+	for r := range want {
+		if !got[r] || !lexicon.Joyo(r) {
+			t.Errorf("%c of joyo-grades is missing", r)
 		}
 	}
 }

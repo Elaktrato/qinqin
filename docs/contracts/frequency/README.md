@@ -80,8 +80,13 @@ after a kana match, the words panel — and the `written` snapshot of a card add
    The first sense is the first **live** sense (not tombstoned) of an **installed** dictionary (not
    uninstalled) by `(dictionaryId, ord, id)` — the order `GET /api/entries/{id}` `senseGroups`, lookup
    `senses` and the sync pull's senses (sorted by that key) give;
-3. the best written form;
-4. the best kana reading (else the first kana reading), else the first reading of any type, else `""`.
+3. when the entry has a kana reading and its best written form has a Han character outside the **jōyō table**
+   (the fixture's `joyo`: the 2,136 kanji of the 2010 常用漢字表 by code point and its allowed forms 叱 填 剥 頬;
+   々 is not counted): the best kana reading — 綺麗 → きれい, 賑やか → にぎやか, 嘘 → うそ, 咖哩 → カレー (#350);
+4. the best written form; when the entry has a kana reading and the best form contains 御, the first **later** form
+   without a rare flag that is the same text with some 御 written お or ご instead — the honorific prefix in kana, as
+   textbooks and newspapers write it: 晩御飯 → 晩ご飯, 御方 → お方; 制御 stays (#350);
+5. the best kana reading (else the first kana reading), else the first reading of any type, else `""`.
 
 Best = the first item (stored order) without a rare flag (forms `rK oK iK sK`, readings `rk ok ik sk`), else
 the first that is not search-only (`sK` / `sk`); a search-only form is never shown. Other flags (`ateji`,

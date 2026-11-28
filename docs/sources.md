@@ -496,10 +496,13 @@ byte.
     (`jiten-frequency`, CC BY-SA 4.0, Jitensoft), JMdict (`jmdict`, CC BY-SA 4.0,
     EDRDG) for the words, readings and priority tags, the JLPT kanji levels
     (`jlpt-kanji`: kanjiapi.dev, MIT, and KANJIDIC2, CC BY-SA 4.0), the jōyō kanji
-    (`joyo-grades`, KANJIDIC2) and three short lists written for qinqin under
+    (`joyo-grades`, KANJIDIC2) and five short lists written for qinqin under
     CC BY 4.0 (`scripts/jlpt-words/`, credit "qinqin contributors, CC BY 4.0"):
-    `core.tsv` (538 N5/N4 textbook words, reviewed by agents), `grammar.tsv`
-    (grammar pieces left out) and `anchors.tsv` (the regression check). The pack
+    `core.tsv` (632 N5/N4 textbook words, reviewed by agents), `grammar.tsv`
+    (grammar pieces left out), `floor.tsv` (649 lower bounds: rough speech,
+    violence, fantasy, words too advanced for beginners) and `junk.tsv` (143
+    entries that are no vocabulary), both reviewed by agents (#350), and
+    `anchors.tsv` (the regression check). The pack
     is an adaptation of the Jiten ranks and JMdict, so it is **CC BY-SA 4.0**
     (`LICENSE` is the legal code); kanjiapi.dev's MIT notice ships beside it as
     `LICENSE-kanjiapi.dev`.
@@ -510,15 +513,21 @@ byte.
     its words directly. Grammar pieces and expressions, set phrases, numerals
     with counters (十人, ５分), particles, noise (あああ, っつ) and one-kana
     fragments are left out. Otherwise **frequency is the primary signal**: Jiten
-    rank ≤ 1,288 ≈ N5, ≤ 2,196 ≈ N4, ≤ 4,927 ≈ N3, ≤ 7,663 ≈ N2, ≤ 10,249 ≈ N1. Harder
+    rank ≤ 1,407 ≈ N5, ≤ 2,432 ≈ N4, ≤ 5,180 ≈ N3, ≤ 7,928 ≈ N2, ≤ 10,466 ≈ N1. Harder
     kanji raise a word by one level at most, and not at all when JMdict gives it a
     priority tag; kana, usually-kana, ateji and non-jōyō spellings (綺麗) count as
     kana words. A word on JMdict's basic list (ichi1) among its most frequent
     newspaper words goes one or two levels easier, to ≈ N3 at most, which counters
     the media skew of the Jiten ranks (銀行, 郵便局 rank low there); such words are
     in even beyond the last cut. Outside the core a word is ≈ N4 or harder, except
-    kana pronouns and conjunctions (これ, でも); slang, colloquial words and
-    interjections not on JMdict's basic lists are ≈ N3 or harder.
+    kana pronouns and conjunctions (これ, でも); slang, derogatory and colloquial
+    words and interjections not on JMdict's basic lists are ≈ N3 or harder, and
+    words whose main sense is archaic or obsolete are left out. The reviewed
+    `floor.tsv` and `junk.tsv` (#350: two teacher agents and a head teacher over
+    every non-core ≈ N5/N4 word, then a blind check) set lower bounds (殺す, 魔法,
+    お前 ≈ N3 or harder) and leave out junk (し → 梓, よし → 葦). A word whose head
+    form the level import would resolve to another entry is named by a form of
+    its own (駆ける, also a form of 翔る, is listed as 駈ける).
   - Why: the first estimate (v0.9.0, the harder of the kanji level and the rank
     level) put basic words far too hard (嫌い, 暑い, 誕生日 and 大丈夫 at ≈ N1, 銀行
     and 野菜 at ≈ N2), because the JLPT kanji estimate puts many everyday kanji at

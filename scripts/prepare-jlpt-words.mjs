@@ -73,25 +73,26 @@ export const TARGET_CUMULATIVE = [800, 1500, 3700, 6000, 10000];
  * fitted so the cumulative size up to each level reaches its target
  * (fitThresholds; `--calibrate` prints the fit and the checks again).
  *
- * Fitted 2026-11-28 on jiten-frequency 2026-11-12, JMdict 2026-11-11,
+ * Fitted 2026-11-28 (#350) on jiten-frequency 2026-11-12, JMdict 2026-11-11,
  * jlpt-kanji kanjiapi.dev@76aa080+kanjidic2@2026-11-11 and the project lists
- * (core 538 words after the agent review). By rank: 800 / 1,500 / 3,700 /
- * 6,000 / 8,109 words; placed (after the core, the lifts and the other
- * rules): ≈ N5 509, ≈ N4 1,475, ≈ N3 3,778, ≈ N2 2,599, ≈ N1 1,638
- * (cumulative 509 / 1,984 / 5,762 / 8,361 / 9,999). Checks (no ground truth
- * exists; see the #219 plan, "Evaluation"):
- *   - anchors (scripts/jlpt-words/anchors.tsv): 81 of 81 at or under their
- *     level (the first estimate failed most of the review's examples);
- *   - core words placed by the rules alone (the core switched off): 69 of
- *     538 exact, 393 (73.0 %) within one level, 18 not listed;
- *   - two blind teacher spot checks (124 words): see the plan;
- *   - left out within R1: 201 expressions, 97 numbers, 94 grammar
- *     expressions, 50 particles, 34 noise, 25 on the grammar list, 12
- *     one-kana fragments, 6 set phrases.
+ * (core 632 words, floor 649, junk 143, after the #350 teacher review). By
+ * rank: 800 / 1,500 / 3,700 / 6,000 words; placed (after the core, the
+ * lifts, the floors and the other rules): ≈ N5 572, ≈ N4 855, ≈ N3 4,233,
+ * ≈ N2 2,725, ≈ N1 1,614 (cumulative 572 / 1,427 / 5,660 / 8,385 / 9,999).
+ * Checks (no ground truth exists; see the #219 and #350 plans):
+ *   - anchors (scripts/jlpt-words/anchors.tsv): 106 of 106 within their
+ *     levels (upper bounds, the #350 lower bounds and the words never listed);
+ *   - core words placed by the rules alone (the core switched off): 72 of
+ *     632 exact, 461 (72.9 %) within one level, 21 not listed;
+ *   - blind teacher spot checks: #219 sample 3 80–83 % of our ≈ N5/N4 words
+ *     within one level; #350 sample 4 100 % (both teachers, 30 of 30);
+ *   - left out within R1: 206 expressions, 143 on the junk list, 99 numbers,
+ *     96 grammar expressions, 50 particles, 34 noise, 25 on the grammar list,
+ *     12 one-kana fragments, 7 set phrases, 4 archaic words.
  * No base list was available (its licence is unconfirmed): accuracy against
  * a list is unmeasured. With one, run --calibrate --base <dir>.
  */
-export const THRESHOLDS = { R5: 1288, R4: 2196, R3: 4927, R2: 7663, R1: 10249 };
+export const THRESHOLDS = { R5: 1407, R4: 2432, R3: 5180, R2: 7928, R1: 10466 };
 
 /** The credit of the lists the project writes. */
 const PROJECT_CREDIT = 'qinqin contributors, CC BY 4.0';
@@ -103,8 +104,10 @@ export const JLPT_WORDS_NOTICE =
 	'JMdict marks as basic and common goes one or two levels easier, to ≈ N3 at most. Hard kanji (from ' +
 	'the approximate JLPT kanji list, itself from [kanjiapi.dev](https://github.com/onlyskin/kanjiapi.dev), MIT, ' +
 	'and KANJIDIC2) make a word one level harder at most, and only when JMdict does not mark it as common. About ' +
-	'540 basic textbook words have their ≈ N5 or ≈ N4 level set directly, from a list written for qinqin (CC BY ' +
+	'630 basic textbook words have their ≈ N5 or ≈ N4 level set directly, from a list written for qinqin (CC BY ' +
 	'4.0) and reviewed by agents; other words are ≈ N4 or harder, except particles and other function words. ' +
+	'Slang, rude and derogatory words, violence, fantasy and other words the reviewers found too advanced for ' +
+	'beginners are ≈ N3 or harder, and entries that are no vocabulary are left out (lists reviewed by agents). ' +
 	'The words and readings are ' +
 	'[JMdict](https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project) entries (CC BY-SA 4.0, ' +
 	'EDRDG). About 10,000 words in all, ' +
@@ -205,11 +208,13 @@ const readsAs = (r, keb) => !r.nokanji && (r.restr.length === 0 || r.restr.inclu
 
 /**
  * jmdictIndex indexes the entries by "form\treading" (every kanji form with
- * every reading that applies to it) and by kana ("\treading": every reading).
+ * every reading that applies to it), by kana ("\treading": every reading),
+ * by sequence number and by written form (byForm: every kanji form).
  */
 export function jmdictIndex(entries) {
 	const byKey = new Map();
 	const bySeq = new Map();
+	const byForm = new Map();
 	const add = (key, e) => {
 		const list = byKey.get(key);
 		if (!list) byKey.set(key, [e]);
@@ -217,12 +222,16 @@ export function jmdictIndex(entries) {
 	};
 	for (const e of entries) {
 		bySeq.set(e.seq, e);
+		for (const k of e.kebs) {
+			if (!byForm.has(k.text)) byForm.set(k.text, []);
+			byForm.get(k.text).push(e);
+		}
 		for (const r of e.rebs) {
 			add(`\t${r.text}`, e);
 			for (const k of e.kebs) if (readsAs(r, k.text)) add(`${k.text}\t${r.text}`, e);
 		}
 	}
-	return { byKey, bySeq };
+	return { byKey, bySeq, byForm };
 }
 
 /**
@@ -306,6 +315,55 @@ export function wordEntry(e) {
 	const fits = e.rebs.filter((r) => readsAs(r, form));
 	const reading = (fits.find((r) => !r.inf.some((i) => OFF_READING.has(i))) ?? fits[0] ?? e.rebs[0]).text;
 	return { form, reading };
+}
+
+/**
+ * importerScore approximates how the server's level import ranks the
+ * entries that share a written form and reading (lexicon BestWordReading:
+ * usually-kana entries with a priority first, then the priority score,
+ * then the entry id): [uk with a priority, the best score of its priority
+ * tags (tier 1 60, tier 2 30, nf01–nf24 100–77, nf25–nf48 53–30)].
+ */
+function importerScore(e) {
+	let score = 0;
+	for (const t of e.tags) {
+		if (['news1', 'ichi1', 'spec1', 'gai1'].includes(t)) score = Math.max(score, 60);
+		else if (['news2', 'ichi2', 'spec2', 'gai2'].includes(t)) score = Math.max(score, 30);
+		else if (/^nf\d\d$/.test(t)) {
+			const n = Number(t.slice(2));
+			score = Math.max(score, n <= 24 ? 101 - n : 78 - n);
+		}
+	}
+	return [Number(e.uk && score > 0), score];
+}
+
+/** importerPick is the entry the level import resolves form + reading to, among the JMdict entries (see importerScore). */
+function importerPick(form, reading, index) {
+	const found = (index.byForm?.get(form) ?? []).filter((e) => e.rebs.some((r) => r.text === reading));
+	const searchOnly = (e) => Number(e.kebs.some((k) => k.text === form && k.inf.includes('sK')));
+	return [...found].sort((a, b) => {
+		const [x, y] = [importerScore(a), importerScore(b)];
+		return searchOnly(a) - searchOnly(b) || y[0] - x[0] || y[1] - x[1] || a.seq - b.seq;
+	})[0];
+}
+
+/**
+ * listEntry is the word's levels.json entry (#350): wordEntry, unless the
+ * import would resolve that form and reading to another entry that also has
+ * them (駆ける/かける is a form of 翔る too, which ranks first): then the first
+ * other usual written form, with a reading that applies to it, that the
+ * import resolves to this entry (駈ける); without one, wordEntry all the same.
+ */
+export function listEntry(e, index) {
+	const item = wordEntry(e);
+	if (typeof item === 'string' || !index?.byForm) return item;
+	if (importerPick(item.form, item.reading, index) === e) return item;
+	for (const k of e.kebs) {
+		if (k.text === item.form || k.inf.some((i) => OFF_FORM.has(i))) continue;
+		const r = e.rebs.find((r) => readsAs(r, k.text) && !r.inf.some((i) => OFF_READING.has(i)));
+		if (r && importerPick(k.text, r.text, index) === e) return { form: k.text, reading: r.text };
+	}
+	return item;
 }
 
 /** kanjiLevelMap reads a jlpt-kanji levels.json: kanji → level index (0 = N5). */
@@ -427,6 +485,9 @@ const CLIPPED = /^[っッゃゅょぁぃぅぇぉャュョァィゥェォ]|[っ�
 const SMALL_KANA = /[ゃゅょぁぃぅぇぉゎャュョァィゥェォヮ]/gu;
 const KANA = /^[\p{Script=Hiragana}\p{Script=Katakana}ー]+$/u;
 
+/** ARCHAIC: the first-sense tags of a word left out as archaic (#350). */
+const ARCHAIC = ['arch', 'obs'];
+
 /** kanaText is the text a kana-written word is read as: its first reading. */
 const kanaText = (e) => e.rebs[0].text;
 
@@ -435,12 +496,18 @@ const kanaText = (e) => e.rebs[0].text;
  * review): a grammar piece on the project's list (`grammar list`, the
  * curated scripts/jlpt-words/grammar.tsv), a grammar expression
  * (GRAMMAR_HEAD), a set phrase (SET_PHRASE), a written number or counted
- * amount (５分, 十人: `number`), an expression JMdict does not count as common
+ * amount (５分, 十人: `number`), a word on the reviewed junk list
+ * (scripts/jlpt-words/junk.tsv: `junk list`), an archaic or obsolete main
+ * sense (`archaic`), an expression JMdict does not count as common
  * (`expression`), a particle (`particle`), noise (repeated letters, あああ; a clipped sound, っつ, ゲッ) or a one-kana fragment
  * that is not a particle (げ, ちょ: `fragment`).
  */
 export function dropReason(e, ctx) {
+	if (ctx.junk?.has(e.seq)) return 'junk list';
 	if (ctx.grammar?.has(e.seq)) return 'grammar list';
+	// An archaic or obsolete main sense (寇する, ござる): a kana row of the
+	// frequency list matched an old word; no learner studies it (#350).
+	if (ARCHAIC.some((m) => e.firstMisc?.has(m))) return 'archaic';
 	const kanjiFirst = e.kebs.some((k) => !k.inf.includes('sK') && HAN.test(k.text[0]));
 	if (e.expOnly && GRAMMAR_HEAD.test(kanaText(e)) && !kanjiFirst) return 'grammar';
 	const form = headForm(e) ?? kanaText(e);
@@ -459,12 +526,13 @@ export function dropReason(e, ctx) {
 }
 
 /**
- * REGISTER_MISC: a word whose main (first) sense is slang, vulgar or
- * colloquial goes no easier than ≈ N3 (#219 review); so does an interjection
+ * REGISTER_MISC: a word whose main (first) sense is slang, vulgar,
+ * derogatory (あいつ, やがる: #350) or colloquial goes no easier than ≈ N3
+ * (#219 review), a function word too; so does an interjection
  * that is not on JMdict's basic lists (はい and ええ are ichi1, あっ and うわ are
  * not). Only the first sense counts: 行く and 手 have a colloquial sense too.
  */
-const REGISTER_MISC = ['vulg', 'sl', 'col', 'm-sl', 'net-sl'];
+const REGISTER_MISC = ['vulg', 'derog', 'sl', 'col', 'm-sl', 'net-sl'];
 const registerFloor = (e) =>
 	REGISTER_MISC.some((m) => e.firstMisc.has(m)) || (e.firstPos.has('int') && !e.tags.has('ichi1') && !e.tags.has('spec1'));
 
@@ -472,8 +540,8 @@ const registerFloor = (e) =>
  * prepareWord reads off an entry everything levelFor needs, once: its rank,
  * kanji level, priority lift, whether it has any priority tag (pri), is on
  * JMdict's basic list among its 6,000 most frequent newspaper words (news:
- * such a word gets in even beyond R1), takes the register floor, why it is
- * dropped, and its core level.
+ * such a word gets in even beyond R1), takes the register floor, its level
+ * on the reviewed floor list (min), why it is dropped, and its core level.
  */
 export function prepareWord({ rank, entry }, ctx) {
 	return {
@@ -484,6 +552,7 @@ export function prepareWord({ rank, entry }, ctx) {
 		pri: entry.tags.size > 0,
 		news: nfOf(entry) <= LIFT_NF && entry.tags.has('ichi1'),
 		floor: registerFloor(entry),
+		min: ctx.floorList?.get(entry.seq) ?? null,
 		fn: functionWord(entry),
 		drop: dropReason(entry, ctx),
 		core: ctx.core?.get(entry.seq) ?? null
@@ -504,7 +573,11 @@ export function prepareWord({ rank, entry }, ctx) {
  *      one or two levels easier, to ≈ N3 at most (priorityLift);
  *   6. outside the core, no easier than ≈ N4 except kana function words
  *      (NONCORE_FLOOR);
- *   7. slang, colloquial words and interjections go no easier than ≈ N3.
+ *   7. slang, derogatory and colloquial words and interjections go no
+ *      easier than ≈ N3;
+ *   8. a word on the reviewed floor list (scripts/jlpt-words/floor.tsv:
+ *      violence, fantasy, rough speech: 殺す, 魔法, お前) goes no easier than
+ *      its level there (#350).
  */
 export function levelFor(p, thresholds, { useCore = true } = {}) {
 	if (useCore && p.core !== null) return p.core;
@@ -518,6 +591,7 @@ export function levelFor(p, thresholds, { useCore = true } = {}) {
 	if (level >= LIFT_FROM) level = Math.max(LIFT_FROM - 1, level - p.lift);
 	if (!p.fn) level = Math.max(level, NONCORE_FLOOR);
 	if (p.floor) level = Math.max(level, 2);
+	if (p.min !== null && p.min !== undefined) level = Math.max(level, p.min);
 	return level;
 }
 
@@ -547,7 +621,8 @@ function universe(words, ctx, entries) {
  * buildLevels places the words (levelFor; a base-list level, when a base list
  * is given, between the core and the estimate). Each level lists its words by
  * rank (unranked words last, by sequence number); a levels.json entry two
- * entries share is listed once, at the easier level.
+ * entries share is listed once, at the easier level. With ctx.index, each
+ * entry is named so the import resolves it to that entry (listEntry).
  */
 export function buildLevels({ words, ctx, base = null, entries = null, prepared = null }) {
 	const all = prepared ?? universe(words, { ...ctx, base }, entries);
@@ -562,13 +637,13 @@ export function buildLevels({ words, ctx, base = null, entries = null, prepared 
 	const keys = new Set();
 	const kept = [];
 	for (const p of placed) {
-		const item = wordEntry(p.entry);
+		const item = listEntry(p.entry, ctx.index);
 		if (keys.has(entryKey(item))) continue;
 		keys.add(entryKey(item));
 		levels[p.level].entries.push(item);
 		kept.push(p);
 	}
-	return { levels, placed: kept, fromBase: kept.filter((p) => p.fromBase).length, prepared: all };
+	return { levels, placed: kept, fromBase: kept.filter((p) => p.fromBase).length, prepared: all, index: ctx.index };
 }
 
 /** cumulativeCounts counts the listed words at each level or easier. */
@@ -754,22 +829,69 @@ export function parseGrammar(text, index) {
 	return { seqs, unmatched };
 }
 
-/** parseAnchors reads anchors.tsv (form, reading, the hardest level allowed). */
+/**
+ * parseFloor reads floor.tsv (form, reading, the easiest level allowed, N4
+ * to N1, then a note): levelOf maps a JMdict sequence number to that level;
+ * unmatched and ambiguous rows are reported, never guessed.
+ */
+export function parseFloor(text, index) {
+	const levelOf = new Map();
+	const unmatched = [];
+	const ambiguous = [];
+	for (const [form, reading = '', lv] of listRows(text)) {
+		if (LEVEL_OF[lv] === undefined || lv === 'N5') fail(`floor.tsv: level ${lv} of ${form}: want N4, N3, N2 or N1`);
+		const m = findEntry(form, reading, index);
+		const name = reading ? `${form}/${reading}` : form;
+		if (m.ambiguous) ambiguous.push(name);
+		else if (!m.entry) unmatched.push(name);
+		else levelOf.set(m.entry.seq, Math.max(levelOf.get(m.entry.seq) ?? 0, LEVEL_OF[lv]));
+	}
+	return { levelOf, unmatched, ambiguous };
+}
+
+/** parseJunk reads junk.tsv (form, reading, a note): seqs are the JMdict entries to leave out; unmatched and ambiguous rows are reported. */
+export function parseJunk(text, index) {
+	const seqs = new Set();
+	const unmatched = [];
+	const ambiguous = [];
+	for (const [form, reading = ''] of listRows(text)) {
+		const m = findEntry(form, reading, index);
+		const name = reading ? `${form}/${reading}` : form;
+		if (m.ambiguous) ambiguous.push(name);
+		else if (!m.entry) unmatched.push(name);
+		else seqs.add(m.entry.seq);
+	}
+	return { seqs, unmatched, ambiguous };
+}
+
+/**
+ * parseAnchors reads anchors.tsv (form, reading, the hardest level allowed,
+ * optionally the easiest: 殺す may be no easier than N3, #350). A hardest
+ * level of OUT (max null) is a word that must not be listed (寇する).
+ */
 export function parseAnchors(text) {
-	return listRows(text).map(([form, reading, max]) => {
-		if (LEVEL_OF[max] === undefined) fail(`anchors.tsv: level ${max} of ${form}`);
-		return { form, reading, max: LEVEL_OF[max] };
+	return listRows(text).map(([form, reading, max, min = '']) => {
+		if (max !== 'OUT' && LEVEL_OF[max] === undefined) fail(`anchors.tsv: level ${max} of ${form}`);
+		if (min !== '' && LEVEL_OF[min] === undefined) fail(`anchors.tsv: level ${min} of ${form}`);
+		const a = { form, reading, max: max === 'OUT' ? null : LEVEL_OF[max], min: min === '' ? 0 : LEVEL_OF[min] };
+		if (a.max !== null && a.min > a.max) fail(`anchors.tsv: ${form}: the easiest level ${min} is harder than ${max}`);
+		return a;
 	});
 }
 
-/** checkAnchors looks up each anchor's level in the built list: misses are anchors missing or harder than allowed. */
+/** checkAnchors looks up each anchor's level in the built list: misses are anchors missing, listed when OUT, or outside their levels. */
 function checkAnchors(anchors, built, index) {
 	const levelOfSeq = new Map(built.placed.map((p) => [p.entry.seq, p.level]));
 	const misses = [];
 	for (const a of anchors) {
 		const m = findEntry(a.form, a.reading, index);
 		const level = m.entry ? levelOfSeq.get(m.entry.seq) : undefined;
-		if (level === undefined || level > a.max) misses.push(`${a.form}/${a.reading}: ${level === undefined ? 'not listed' : LEVEL_NAMES[level]}, want ${LEVEL_NAMES[a.max]} or easier`);
+		const name = `${a.form}/${a.reading}`;
+		if (a.max === null) {
+			if (level !== undefined) misses.push(`${name}: ${LEVEL_NAMES[level]}, want not listed`);
+		} else if (level === undefined || level > a.max || level < a.min) {
+			misses.push(`${name}: ${level === undefined ? 'not listed' : LEVEL_NAMES[level]}, want ${a.min > 0 ? `${LEVEL_NAMES[a.min]} to ` : ''}${LEVEL_NAMES[a.max]}${a.min > 0 ? '' : ' or easier'}`);
+		}
 	}
 	return { anchors: anchors.length, held: anchors.length - misses.length, misses };
 }
@@ -904,7 +1026,7 @@ async function readInputs(packs, lists) {
 	const joyoLevels = JSON.parse((await readInput(join(packs, 'joyo-grades', 'levels.json'), joyoHint)).toString('utf8'));
 	versions.joyo = JSON.parse((await readInput(join(packs, 'joyo-grades', 'manifest.json'), joyoHint)).toString('utf8')).version;
 	const listText = {};
-	for (const name of ['core.tsv', 'grammar.tsv', 'anchors.tsv']) {
+	for (const name of ['core.tsv', 'grammar.tsv', 'floor.tsv', 'junk.tsv', 'anchors.tsv']) {
 		listText[name] = (await readInput(join(lists, name), `jlpt-words needs the project list ${name} (scripts/jlpt-words)`)).toString('utf8');
 	}
 	let jitenText;
@@ -963,7 +1085,7 @@ function dropCounts(prepared, thresholds) {
 	return counts;
 }
 
-function reportLines({ matched, built, checks, thresholds, core, grammar, anchors }) {
+function reportLines({ matched, built, checks, thresholds, core, grammar, floor, junk, anchors }) {
 	const lines = [];
 	const drops = dropCounts(built.prepared, thresholds);
 	lines.push(`thresholds: ${KEYS.map((k) => `${k} ${thresholds[k]}`).join(', ')}`);
@@ -973,6 +1095,15 @@ function reportLines({ matched, built, checks, thresholds, core, grammar, anchor
 	lines.push(`core: ${core.levelOf.size} words, ${core.unmatched.length} unmatched, ${core.ambiguous.length} ambiguous`);
 	if (core.unmatched.length || core.ambiguous.length) lines.push(`core misses: ${[...core.unmatched, ...core.ambiguous.map((a) => `${a} (ambiguous)`)].join(' ')}`);
 	lines.push(`grammar list: ${grammar.seqs.size} entries${grammar.unmatched.length ? `; not in JMdict: ${grammar.unmatched.join(' ')}` : ''}`);
+	for (const [name, list, size] of [['floor', floor, floor.levelOf.size], ['junk', junk, junk.seqs.size]]) {
+		lines.push(`${name} list: ${size} entries, ${list.unmatched.length} unmatched, ${list.ambiguous.length} ambiguous`);
+		if (list.unmatched.length || list.ambiguous.length) lines.push(`${name} misses: ${[...list.unmatched, ...list.ambiguous.map((a) => `${a} (ambiguous)`)].join(' ')}`);
+	}
+	const homographs = built.placed.filter((p) => {
+		const item = listEntry(p.entry, built.index);
+		return typeof item !== 'string' && importerPick(item.form, item.reading, built.index) !== p.entry;
+	});
+	if (built.index) lines.push(`import homographs left: ${homographs.length}${homographs.length ? ` (${homographs.map((p) => entryKey(listEntry(p.entry, built.index)).replace('\t', '/')).join(' ')})` : ''}`);
 	const ce = checks.coreEstimate;
 	lines.push(`core estimate: ${ce.words} words, ${ce.exact} exact, ${ce.exact + ce.withinOne} within one level (${pct(ce.exact + ce.withinOne, ce.words)}), ${ce.unlisted} not listed`);
 	lines.push(`anchors: ${anchors.held} of ${anchors.anchors} at or under their level`);
@@ -993,10 +1124,12 @@ async function main() {
 	const matched = matchWords(input.jiten, index);
 	const core = parseCore(input.listText['core.tsv'], index);
 	const grammar = parseGrammar(input.listText['grammar.tsv'], index);
+	const floor = parseFloor(input.listText['floor.tsv'], index);
+	const junk = parseJunk(input.listText['junk.tsv'], index);
 	const anchorList = parseAnchors(input.listText['anchors.tsv']);
 	const base = opts.base ? await readBase(opts.base) : null;
 	const baseMatch = base ? baseLevels(base.texts, index) : null;
-	const ctx = { kanji: input.kanji, joyo: input.joyo, core: core.levelOf, grammar: grammar.seqs };
+	const ctx = { kanji: input.kanji, joyo: input.joyo, core: core.levelOf, grammar: grammar.seqs, floorList: floor.levelOf, junk: junk.seqs, index };
 	const prepared = universe(matched.words, { ...ctx, base: baseMatch }, index.bySeq);
 
 	if (opts.calibrate) {
@@ -1005,7 +1138,7 @@ async function main() {
 		const fitCtx = { ...ctx, thresholds: fit.thresholds };
 		const built = buildLevels({ words: matched.words, ctx: fitCtx, prepared });
 		const checks = consistency({ built, ctx: fitCtx });
-		for (const line of reportLines({ matched, built, checks, thresholds: fit.thresholds, core, grammar, anchors: checkAnchors(anchorList, built, index) })) console.log(line);
+		for (const line of reportLines({ matched, built, checks, thresholds: fit.thresholds, core, grammar, floor, junk, anchors: checkAnchors(anchorList, built, index) })) console.log(line);
 		if (baseMatch) {
 			for (const s of baseMatch.stats) console.log(`base ${s.name}: ${s.words} words, ${s.matched} matched, ${s.unmatched.length} unmatched, ${s.ambiguous} ambiguous`);
 			const cal = calibrateWithBase({ words: matched.words, ctx, base: baseMatch });
@@ -1031,7 +1164,7 @@ async function main() {
 	const unmatchedWithin = matched.unmatched.filter((u) => u.rank <= thresholds.R1);
 	const unmatchedTSV = `rank\tterms\n${unmatchedWithin.map((u) => `${u.rank}\t${u.rows.map((r) => (r.reading ? `${r.term}/${r.reading}` : r.term)).join(' ')}`).join('\n')}${unmatchedWithin.length ? '\n' : ''}`;
 	const v = input.versions;
-	const listsSum = sha256(Buffer.from(['core.tsv', 'grammar.tsv'].map((n) => input.listText[n]).join(''))).slice(0, 7);
+	const listsSum = sha256(Buffer.from(['core.tsv', 'grammar.tsv', 'floor.tsv', 'junk.tsv'].map((n) => input.listText[n]).join(''))).slice(0, 7);
 	const version = `jiten@${v.jiten}+jmdict@${v.jmdict}+${v.kanji}+lists@${listsSum}${base ? `+base@${sha256(Buffer.from(Object.values(base.texts).join(''))).slice(0, 7)}` : ''}`;
 	const ce = checks.coreEstimate;
 	const ew = checks.kanjiEasiestWord;
@@ -1070,7 +1203,7 @@ This is an estimate, not an official list:
 no official JLPT vocabulary list has been published since 2010 (the Japan
 Foundation and JEES stopped publishing the test's lists with the 2010
 revision). qinqin computes it with \`scripts/prepare-jlpt-words.mjs\` from
-four packs it already bundles and three short lists written for it:
+four packs it already bundles and five short lists written for it:
 
 - the Jiten frequency list (\`jiten-frequency\`, version ${v.jiten}),
   © Jitensoft, https://jiten.moe/frequency-dictionaries, CC BY-SA 4.0;
@@ -1083,8 +1216,9 @@ four packs it already bundles and three short lists written for it:
   https://github.com/onlyskin/kanjiapi.dev; its licence text is
   LICENSE-kanjiapi.dev here) with gap fill from KANJIDIC2 (CC BY-SA 4.0, EDRDG);
 - the jōyō kanji (\`joyo-grades\`, version ${v.joyo}, from KANJIDIC2, CC BY-SA 4.0, EDRDG);
-- \`scripts/jlpt-words/core.tsv\` (${fmt(core.levelOf.size)} N5/N4 textbook words) and
-  \`grammar.tsv\` (grammar pieces left out), written for qinqin:
+- \`scripts/jlpt-words/core.tsv\` (${fmt(core.levelOf.size)} N5/N4 textbook words),
+  \`grammar.tsv\` (grammar pieces left out), \`floor.tsv\` and \`junk.tsv\`
+  (lower bounds and entries left out), written for qinqin:
   ${PROJECT_CREDIT}, https://github.com/Elaktrato/qinqin.
 
 Licence: this pack is an adaptation of the Jiten ranks and JMdict and is
@@ -1124,8 +1258,15 @@ Method:
 7. Outside the core list a word goes no easier than ≈ N4, except a kana
    function word (a pronoun, conjunction or auxiliary: これ, でも): ≈ N5 is the textbook core, and frequency in media does not make a
    word N5.
-8. Slang, vulgar and colloquial words and interjections not on JMdict's
-   basic lists go no easier than ≈ N3.
+8. Slang, vulgar, derogatory and colloquial words and interjections not on
+   JMdict's basic lists go no easier than ≈ N3; words whose main sense is
+   archaic or obsolete are left out.
+9. \`scripts/jlpt-words/floor.tsv\` (${fmt(floor.levelOf.size)} words) sets the easiest level of words
+   a beginner course should not teach (rough speech, violence, fantasy, words
+   too advanced for N5–N4), and \`junk.tsv\` (${fmt(junk.seqs.size)} entries) leaves out
+   entries that are no vocabulary (a kana row matched the wrong word, bound
+   readings, fragments, loose phrases); both from a review by agents acting
+   as Japanese teachers (#350).
 
 The rank cuts are fitted on the rank alone to the commonly cited cumulative
 sizes of the JLPT vocabulary (${TARGET_CUMULATIVE.map(fmt).join(', ')} words up to N5 … N1;
@@ -1152,7 +1293,7 @@ word. ${fmt(total)} words; levels: ${countsLine(built.levels)}.
 	// One entry per line, like hsk-words: half the size, and a re-run diffs by word.
 	await writeFile(join(opts.out, 'jlpt-words', 'levels.json'), levelsJSON(built.levels, 'word'));
 
-	for (const line of reportLines({ matched, built, checks, thresholds, core, grammar, anchors })) console.log(line);
+	for (const line of reportLines({ matched, built, checks, thresholds, core, grammar, floor, junk, anchors })) console.log(line);
 	if (baseMatch) for (const s of baseMatch.stats) console.log(`base ${s.name}: ${s.words} words, ${s.matched} matched, ${s.unmatched.length} unmatched (${s.unmatched.slice(0, 20).join(' ')}), ${s.ambiguous} ambiguous`);
 	console.log(`jlpt-words: ${total} words written to ${join(opts.out, 'jlpt-words')}`);
 }
