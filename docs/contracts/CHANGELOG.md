@@ -5,6 +5,16 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #350 — display form: kana for kanji outside the jōyō table, お/ご for the prefix 御 (contract 45)
+
+- **`frequency/display-form.json`** (rule `frequency/display-form`, fixture version 2): two new steps after the
+  usually-kana step. An entry with a kana reading whose best written form has a kanji outside the jōyō table is shown
+  as its best kana reading (綺麗 → きれい, 賑やか → にぎやか, 嘘 → うそ, 咖哩 → カレー); otherwise, with a kana reading, the
+  first later form without a rare flag that writes the best form's 御 as お or ご is shown (晩御飯 → 晩ご飯, 御方 → お方).
+  The fixture carries the jōyō list as `joyo` (the 2,136 kanji and the allowed forms 叱 填 剥 頬; Go
+  `lexicon.JoyoKanji`, web `lib/entry/joyo.ts`) and 13 new cases. Chinese and character entries are unchanged (no kana
+  reading). Cards added before keep their snapshot; surfaces that load the entry show the new form.
+
 ## #231 — graded readers: the text format, the level rule and the catalogue (contract 42)
 
 - **New `graded/`:** the graded reader text file (format 1: a language's levels of a word level list, texts with id,
