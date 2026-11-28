@@ -9,7 +9,7 @@ import GrammarDiagram from './GrammarDiagram.svelte';
 const parts: DiagramPart[] = [
 	{ text: '我', role: 'subject' },
 	{ text: '想', role: 'auxiliary' },
-	{ text: '去', role: 'verb' },
+	{ text: '去', role: 'predicate' },
 	{ text: '中国', role: 'object' }
 ];
 
@@ -30,10 +30,10 @@ describe('GrammarDiagram (#276)', () => {
 		expect(items.map((li) => li.textContent?.replace(/\s+/g, ' ').trim())).toEqual([
 			'我 subject',
 			'想 auxiliary',
-			'去 verb',
+			'去 predicate',
 			'中国 object'
 		]);
-		expect(items.map((li) => li.dataset.role)).toEqual(['subject', 'auxiliary', 'verb', 'object']);
+		expect(items.map((li) => li.dataset.role)).toEqual(['subject', 'auxiliary', 'predicate', 'object']);
 		expect(items.map((li) => li.dataset.line)).toEqual(['solid', 'double', 'double', 'solid']);
 		expect(items[0].querySelector('.text')?.getAttribute('lang')).toBe('zh-Hans');
 	});
@@ -43,7 +43,7 @@ describe('GrammarDiagram (#276)', () => {
 		const button = view.getByRole('button', { name: 'Show as text' });
 		expect(button.getAttribute('aria-expanded')).toBe('false');
 		await fireEvent.click(button);
-		expect(view.getByText('我 — subject · 想 — auxiliary · 去 — verb · 中国 — object')).toBeTruthy();
+		expect(view.getByText('我 — subject · 想 — auxiliary · 去 — predicate · 中国 — object')).toBeTruthy();
 		expect(view.getByRole('button', { name: 'Hide text' }).getAttribute('aria-expanded')).toBe('true');
 	});
 

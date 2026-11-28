@@ -1,5 +1,5 @@
 // Grammar diagrams (#276): an example sentence drawn as blocks, one per part, each with its role in the sentence
-// (subject, verb, object, particle, ...). The parts are hand-written in the grammar pack (an example's `diagram`)
+// (subject, predicate, object, particle, ...). The parts are hand-written in the grammar pack (an example's `diagram`)
 // and cover the sentence exactly, punctuation and white space left out. Each role has a hue (Okabe-Ito, made
 // readable in the painted theme) and a line pattern, and every block is labelled with its role's name, so colour
 // is never the only cue. Contract: docs/contracts/aids/diagrams.json.
@@ -12,7 +12,7 @@ import { mixColor, readableOn } from './tones';
 export const DIAGRAM_ROLES = [
 	'topic',
 	'subject',
-	'verb',
+	'predicate',
 	'auxiliary',
 	'object',
 	'complement',
@@ -35,7 +35,7 @@ export type RoleLine = 'solid' | 'double' | 'dashed' | 'dotted' | 'none';
 export const ROLE_STYLES: Readonly<Record<DiagramRole, { hue: string; line: RoleLine }>> = {
 	topic: { hue: '#56b4e9', line: 'solid' },
 	subject: { hue: '#0072b2', line: 'solid' },
-	verb: { hue: '#d55e00', line: 'double' },
+	predicate: { hue: '#d55e00', line: 'double' },
 	auxiliary: { hue: '#e69f00', line: 'double' },
 	object: { hue: '#009e73', line: 'solid' },
 	complement: { hue: '#009e73', line: 'dashed' },
@@ -93,8 +93,8 @@ export function roleName(role: DiagramRole): string {
 			return t('study.aids.diagram.role.topic');
 		case 'subject':
 			return t('study.aids.diagram.role.subject');
-		case 'verb':
-			return t('study.aids.diagram.role.verb');
+		case 'predicate':
+			return t('study.aids.diagram.role.predicate');
 		case 'auxiliary':
 			return t('study.aids.diagram.role.auxiliary');
 		case 'object':

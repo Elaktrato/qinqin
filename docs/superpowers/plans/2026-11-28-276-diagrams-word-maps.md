@@ -39,14 +39,15 @@ comment; the plan's §2 (content review by teacher agents) and §3 (phone first,
   them on import and serves them unchanged in `GET /api/grammar/{pack}/{lesson}` — they are part of the lesson content,
   licensed with it (CC BY 4.0), and every client gets them with the lesson — cost if wrong: a third-party pack without
   diagrams simply shows none.
-- Ruling: **the role set** (contract `aids/diagrams.json`): `topic`, `subject`, `verb` (the predicate's head: a verb, a
-  predicate adjective, a copula), `auxiliary` (modal verbs 会/能/想, Japanese auxiliaries and helping verbs after a
+- Ruling: **the role set** (contract `aids/diagrams.json`): `topic`, `subject`, `predicate` (the predicate's head: a verb, a
+  predicate adjective, a copula, a noun as predicate), `auxiliary` (modal verbs 会/能/想, Japanese auxiliaries and helping verbs after a
   verb: たい, ください, いる), `object`, `complement` (Chinese 补语; in Japanese the noun or adjective before a copula),
   `adverbial` (time, place, manner, degree, a prepositional phrase; a particle-marked phrase of place or time in
   Japanese), `modifier` (a noun's modifier, drawn as its own block before the head), `particle` (a function word that
   marks grammar: は が を に で の か; 的 了 吗 呢 吧 过 着), `connector` (a conjunction or clause link: 和 但是 から けど),
   `other` (an interjection, a vocative, a set phrase) — 11 roles cover both languages' first levels and keep a learner's
-  four from the issue (subject, verb, object, particles) — cost if wrong: a role added later is a contract change; an
+  four from the issue (subject, verb, object, particles; the issue's "verb" is `predicate`, because a Chinese adjective
+  or noun predicate (很忙, 三岁) and a Japanese copula (です) are not verbs, and the HSK 1 lessons teach "the predicate") — cost if wrong: a role added later is a contract change; an
   unknown role makes the server reject the pack (and the web shows no diagram).
 - Ruling: **blocks are flat and cover the sentence exactly**: the parts' texts, joined, equal the example's text with
   punctuation and white space removed; a function word is always its own block — a nested tree would not fit 360 px,

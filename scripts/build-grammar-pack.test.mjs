@@ -282,14 +282,14 @@ test('merges authored diagrams into their examples (#276)', async () => {
 	const { error, lessons } = await buildWithDiagrams({
 		'l1-1': [
 			['我', 'subject'],
-			['是', 'verb'],
+			['是', 'predicate'],
 			['学生', 'object']
 		]
 	});
 	assert.equal(error, '');
 	assert.deepEqual(lessons.lessons[0].examples[0].diagram, [
 		{ text: '我', role: 'subject' },
-		{ text: '是', role: 'verb' },
+		{ text: '是', role: 'predicate' },
 		{ text: '学生', role: 'object' }
 	]);
 	assert.equal('diagram' in lessons.lessons[0].examples[1], false);
@@ -297,9 +297,9 @@ test('merges authored diagrams into their examples (#276)', async () => {
 
 for (const [name, diagrams, want] of [
 	['an unknown example', { 'zz-1': [['我是学生', 'other']] }, /zz-1.*not an example/],
-	['parts that do not cover the text', { 'l1-1': [['我', 'subject'], ['是', 'verb']] }, /l1-1.*cover/],
-	['an unknown role', { 'l1-1': [['我', 'subject'], ['是', 'predicate'], ['学生', 'object']] }, /l1-1.*role/],
-	['a malformed part', { 'l1-1': [['我', 'subject', 'x'], ['是学生', 'verb']] }, /l1-1.*\[text, role\]/]
+	['parts that do not cover the text', { 'l1-1': [['我', 'subject'], ['是', 'predicate']] }, /l1-1.*cover/],
+	['an unknown role', { 'l1-1': [['我', 'subject'], ['是', 'verb'], ['学生', 'object']] }, /l1-1.*role/],
+	['a malformed part', { 'l1-1': [['我', 'subject', 'x'], ['是学生', 'predicate']] }, /l1-1.*\[text, role\]/]
 ]) {
 	test(`rejects a diagram with ${name}`, async () => {
 		const { error } = await buildWithDiagrams(diagrams);

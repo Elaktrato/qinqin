@@ -17,7 +17,7 @@ type DiagramPart struct {
 
 // DiagramRoles is the role set of a diagram block, in the contract's order.
 var DiagramRoles = []string{
-	"topic", "subject", "verb", "auxiliary", "object", "complement",
+	"topic", "subject", "predicate", "auxiliary", "object", "complement",
 	"adverbial", "modifier", "particle", "connector", "other",
 }
 

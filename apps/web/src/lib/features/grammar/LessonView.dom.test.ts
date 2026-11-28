@@ -57,7 +57,7 @@ beforeEach(() => {
 						{ text: '私', role: 'topic' },
 						{ text: 'は', role: 'particle' },
 						{ text: '学生', role: 'complement' },
-						{ text: 'です', role: 'verb' }
+						{ text: 'です', role: 'predicate' }
 					]
 				}
 			]
@@ -89,7 +89,7 @@ describe('grammar diagrams on a lesson (#276)', () => {
 			'私 topic',
 			'は particle',
 			'学生 complement',
-			'です verb'
+			'です predicate'
 		]);
 	});
 });

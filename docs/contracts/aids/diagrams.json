@@ -16,7 +16,7 @@
    "line": "solid"
   },
   {
-   "role": "verb",
+   "role": "predicate",
    "hue": "#d55e00",
    "line": "double"
   },
@@ -78,7 +78,7 @@
     },
     {
      "text": "是",
-     "role": "verb"
+     "role": "predicate"
     },
     {
      "text": "学生",
@@ -105,7 +105,7 @@
     },
     {
      "text": "です",
-     "role": "verb"
+     "role": "predicate"
     }
    ],
    "valid": true
@@ -124,7 +124,7 @@
     },
     {
      "text": "好",
-     "role": "verb"
+     "role": "predicate"
     }
    ],
    "valid": true
@@ -139,7 +139,7 @@
     },
     {
      "text": "B",
-     "role": "verb"
+     "role": "predicate"
     }
    ],
    "valid": true
@@ -160,7 +160,7 @@
     },
     {
      "text": "是",
-     "role": "verb"
+     "role": "predicate"
     }
    ],
    "valid": false,
@@ -172,7 +172,7 @@
    "diagram": [
     {
      "text": "是",
-     "role": "verb"
+     "role": "predicate"
     },
     {
      "text": "他",
@@ -196,7 +196,7 @@
     },
     {
      "text": "是",
-     "role": "predicate"
+     "role": "verb"
     },
     {
      "text": "学生",
@@ -220,7 +220,7 @@
     },
     {
      "text": "是",
-     "role": "verb"
+     "role": "predicate"
     },
     {
      "text": "学生",
@@ -240,7 +240,7 @@
     },
     {
      "text": "是",
-     "role": "verb"
+     "role": "predicate"
     },
     {
      "text": "学生。",
@@ -388,7 +388,7 @@
     },
     {
      "text": "是",
-     "role": "verb"
+     "role": "predicate"
     },
     {
      "text": "我",
@@ -411,7 +411,7 @@
     },
     {
      "text": "是",
-     "role": "verb"
+     "role": "predicate"
     },
     {
      "text": "我",
@@ -436,7 +436,7 @@
     },
     {
      "text": "是",
-     "role": "verb"
+     "role": "predicate"
     }
    ],
    "converted": "他係是",
@@ -457,14 +457,14 @@
     },
     {
      "text": "去",
-     "role": "verb"
+     "role": "predicate"
     },
     {
      "text": "中国",
      "role": "object"
     }
    ],
-   "expect": "我 — subject · 想 — auxiliary · 去 — verb · 中国 — object"
+   "expect": "我 — subject · 想 — auxiliary · 去 — predicate · 中国 — object"
   }
  ],
  "colors": [
@@ -482,7 +482,7 @@
      "bg": "#d1e6f1",
      "edge": "#0072b2"
     },
-    "verb": {
+    "predicate": {
      "bg": "#f7e2d1",
      "edge": "#d55e00"
     },
@@ -534,7 +534,7 @@
      "bg": "#152b3f",
      "edge": "#0072b2"
     },
-    "verb": {
+    "predicate": {
      "bg": "#3c271f",
      "edge": "#d55e00"
     },
@@ -586,7 +586,7 @@
      "bg": "#ffffff",
      "edge": "#0072b2"
     },
-    "verb": {
+    "predicate": {
      "bg": "#ffffff",
      "edge": "#d55e00"
     },

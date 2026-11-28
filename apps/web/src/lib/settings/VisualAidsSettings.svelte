@@ -38,7 +38,7 @@
 	const PREVIEW_DIAGRAM: DiagramPart[] = [
 		{ text: '我', role: 'subject' },
 		{ text: '想', role: 'auxiliary' },
-		{ text: '去', role: 'verb' },
+		{ text: '去', role: 'predicate' },
 		{ text: '中国', role: 'object' }
 	];
 

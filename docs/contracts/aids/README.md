@@ -88,8 +88,8 @@ row of blocks, one per part, on the lesson page and on a course's grammar step.
   rule (`validate`, the error names `….diagram`); a client that meets an invalid one shows none. The bundled packs keep
   them in `authored/diagrams.json` (`{"version": 1, "diagrams": {exampleId: [[text, role], ...]}}`), merged by
   `scripts/build-grammar-pack.mjs`.
-- **Roles** (`roles`, in order): `topic`, `subject`, `verb` (the predicate's head: a verb, a predicate adjective, a
-  copula), `auxiliary` (a modal verb, an auxiliary or helping verb after the verb), `object`, `complement` (a Chinese
+- **Roles** (`roles`, in order): `topic`, `subject`, `predicate` (the predicate's head: a verb, a predicate adjective, a
+  copula, a noun as predicate), `auxiliary` (a modal verb, an auxiliary or helping verb after the verb), `object`, `complement` (a Chinese
   complement; a Japanese noun or adjective before a copula), `adverbial` (time, place, manner, degree, a prepositional
   phrase), `modifier` (a noun's modifier, drawn before its head), `particle` (a function word that marks grammar),
   `connector` (a conjunction or clause link), `other` (an interjection, a vocative, a set phrase).
