@@ -314,7 +314,7 @@ type Highlight struct {
 // AppVersion is written to manifests; informational only.
 const AppVersion = "0.3.0"
 
-var derivedCardID = regexp.MustCompile(`^c-(vocab|sentence|writing|tone|reverse|cloze)-(\d{1,18})$`)
+var derivedCardID = regexp.MustCompile(`^c-(vocab|sentence|writing|tone|reverse|cloze|read)-(\d{1,18})$`)
 
 // ParseDerivedCardID splits a card id of the form c-<kind>-<entryId>.
 func ParseDerivedCardID(id string) (kind string, entryID int64, ok bool) {

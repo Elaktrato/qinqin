@@ -18,7 +18,7 @@ import { hasStrokeData } from '$lib/writing/strokeIndex';
 import { writableChars } from '$lib/exercises/writing';
 import { profileOf } from '$lib/languages/profiles';
 import type { StudyContext } from '$lib/studycore/studyContext';
-import { OPT_IN_KINDS, type OptInKind, type ReviewEvent, type StudyCard, type StudyCardKind } from '$lib/studycore/types';
+import { OPT_IN_KINDS, OWN_KINDS, type OptInKind, type ReviewEvent, type StudyCard, type StudyCardKind } from '$lib/studycore/types';
 
 /** The counts distinguish "none" from "some"; the session applies its own caps. */
 const COUNT_CAP = 999;
@@ -102,7 +102,7 @@ export interface SetupPlan {
 	levelSelected: boolean;
 }
 
-const NO_KINDS: Record<StudyCardKind, number> = { vocab: 0, sentence: 0, writing: 0, tone: 0, reverse: 0, cloze: 0 };
+const NO_KINDS: Record<StudyCardKind, number> = { vocab: 0, sentence: 0, writing: 0, tone: 0, reverse: 0, cloze: 0, read: 0 };
 
 function isOptIn(kind: StudyCardKind): boolean {
 	return OPT_IN_KINDS.includes(kind as OptInKind);
@@ -136,12 +136,20 @@ function deckCounts(input: SetupPlanInput, now: Date, studyAll: boolean): { due:
 	return sessionCounts(deckItems(input, now, { studyAll }), input.reviews);
 }
 
-/** The kinds the type chips may offer: the language's; opt-in ones per `optIns`, never for a level session. */
+/**
+ * The kinds the type chips may offer: the language's; opt-in ones per `optIns`, an own kind (Read the sentence, #184)
+ * only when the selected decks hold such a card; neither for a level session.
+ */
 function offeredKinds(input: SetupPlanInput): StudyCardKind[] {
 	const own = profileOf(input.language).cardKinds;
-	if (input.mode === 'levels') return own.filter((kind) => !isOptIn(kind));
+	if (input.mode === 'levels') return own.filter((kind) => !isOptIn(kind) && !isOwnKind(kind));
 	const enabled = input.optIns === 'any' ? new Set<OptInKind>(OPT_IN_KINDS) : enabledKinds(input.deckSettings, input.deckIds);
-	return own.filter((kind) => !isOptIn(kind) || enabled.has(kind as OptInKind));
+	const made = new Set(cardsInDecks(input.cards, input.deckIds).map((card) => card.kind));
+	return own.filter((kind) => (isOwnKind(kind) ? made.has(kind) : !isOptIn(kind) || enabled.has(kind as OptInKind)));
+}
+
+function isOwnKind(kind: StudyCardKind): boolean {
+	return (OWN_KINDS as readonly StudyCardKind[]).includes(kind);
 }
 
 /** The deck settings with every opt-in kind switched on for the selected decks (Advanced's view). */
@@ -246,8 +254,8 @@ export function planSetup(input: SetupPlanInput, now: Date): SetupPlan {
 		Math.min(counts.due, input.reviewLimit) + Math.min(counts.fresh, input.newLimit);
 
 	if (input.mode === 'levels') {
-		// Level sessions never plan reverse or cloze.
-		const kinds = input.kinds.filter((kind) => !isOptIn(kind));
+		// Level sessions never plan reverse, cloze or read.
+		const kinds = input.kinds.filter((kind) => !isOptIn(kind) && !isOwnKind(kind));
 		const counts = levelCounts(input, unit, kinds, selected, now, false);
 		const guidance =
 			input.status === 'no-workspace'
@@ -288,7 +296,7 @@ export function planSetup(input: SetupPlanInput, now: Date): SetupPlan {
 		selectedCards.length === 0
 			? []
 			: input.kinds
-					.filter((kind) => plan.byKind[kind] === 0 && !hidden.some((h) => h.kind === kind))
+					.filter((kind) => (!isOwnKind(kind) || offered.includes(kind)) && plan.byKind[kind] === 0 && !hidden.some((h) => h.kind === kind))
 					.map((kind) => t('study.setup.nothingOfType', { type: CARD_TYPES.find((type) => type.id === kind)?.label ?? kind }));
 	let guidance = '';
 	if (input.status === 'no-workspace') guidance = t('study.guide.noWorkspace');

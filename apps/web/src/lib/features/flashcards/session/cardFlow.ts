@@ -516,7 +516,8 @@ export function sessionCounts(
 		writing: 0,
 		tone: 0,
 		reverse: 0,
-		cloze: 0
+		cloze: 0,
+		read: 0
 	};
 	let due = 0;
 	for (const item of items) {

@@ -53,27 +53,28 @@ export const HINT_REGISTRY: readonly HintKindDef[] = [
 	{
 		id: 'reading',
 		ready: true,
-		applies: (cardKind) => cardKind !== 'tone',
+		applies: (cardKind) => cardKind !== 'tone' && cardKind !== 'read',
 		available: (entry) => entry.hasReading,
 		// The writing card has always shown the reading with the word.
-		defaults: { vocab: 'hint', sentence: 'hint', writing: 'always', tone: 'never', reverse: 'hint', cloze: 'hint' }
+		defaults: { vocab: 'hint', sentence: 'hint', writing: 'always', tone: 'never', reverse: 'hint', cloze: 'hint', read: 'never' }
 	},
 	{
 		id: 'picture',
 		// #212/#216: the images packs map words to pictures; `hasPicture` is true when the entry has one and the
 		// Pictures visual aid is on (the session asks entryPicture and passes it to hintsForEntry).
 		ready: true,
-		applies: () => true,
+		// Read the sentence (#184) is about the whole sentence: no hint kind applies.
+		applies: (cardKind) => cardKind !== 'read',
 		available: (entry) => entry.hasPicture,
-		defaults: { vocab: 'hint', sentence: 'never', writing: 'hint', tone: 'hint', reverse: 'hint', cloze: 'never' }
+		defaults: { vocab: 'hint', sentence: 'never', writing: 'hint', tone: 'hint', reverse: 'hint', cloze: 'never', read: 'never' }
 	},
 	{
 		id: 'romanisation',
 		// #284: the readings the workspace hides, last. Its defaults are the reading kind's, derived.
 		ready: true,
-		applies: (cardKind) => cardKind !== 'tone',
+		applies: (cardKind) => cardKind !== 'tone' && cardKind !== 'read',
 		available: (entry) => entry.hasRomanisation === true,
-		defaults: { vocab: 'hint', sentence: 'hint', writing: 'hint', tone: 'never', reverse: 'hint', cloze: 'hint' }
+		defaults: { vocab: 'hint', sentence: 'hint', writing: 'hint', tone: 'never', reverse: 'hint', cloze: 'hint', read: 'never' }
 	}
 ];
 

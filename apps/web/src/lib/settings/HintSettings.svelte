@@ -41,8 +41,11 @@
 		writing: t('study.session.kind.writing'),
 		tone: t('study.session.kind.tone'),
 		reverse: t('study.session.kind.reverse'),
-		cloze: t('study.session.kind.cloze')
+		cloze: t('study.session.kind.cloze'),
+		read: t('study.session.kind.read')
 	};
+	// A card kind no hint applies to (Read the sentence, #184) has no row.
+	const HINTED_CARDS = CARD_KINDS.filter((card) => STORED_HINT_KINDS.some((kind) => hintApplies(kind, card)));
 	const MODE_OPTIONS = HINT_MODES.map((mode) => ({ value: mode, label: MODE_LABELS[mode] }));
 
 	async function change(kind: StoredHintKind, card: StudyCardKind, value: string): Promise<void> {
@@ -66,7 +69,7 @@
 				<legend>{KIND_LABELS[kind]}</legend>
 				<p class="note">{KIND_NOTES[kind]}</p>
 				<ul>
-					{#each CARD_KINDS as card (card)}
+					{#each HINTED_CARDS as card (card)}
 						<li>
 							<span class="card">{CARD_LABELS[card]}</span>
 							{#if hintApplies(kind, card)}

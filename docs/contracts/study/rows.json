@@ -184,6 +184,29 @@
    }
   },
   {
+   "name": "each kind: read (Read the sentence, #184) with its sentence",
+   "collection": "cards",
+   "valid": true,
+   "row": {
+    "workspaceId": 7,
+    "id": "c-read-1201",
+    "kind": "read",
+    "entryId": 1201,
+    "written": null,
+    "entryKind": null,
+    "sentenceId": 88,
+    "skipKinds": [],
+    "deckIds": [
+     "general"
+    ],
+    "createdAt": "2026-11-10T08:00:00Z",
+    "extra": {},
+    "version": 3,
+    "updatedAt": "2026-11-12T10:00:00Z",
+    "deletedAt": null
+   }
+  },
+  {
    "name": "a card in no deck is valid (the web puts it in general)",
    "collection": "cards",
    "valid": true,
@@ -758,6 +781,30 @@
     "written": null,
     "entryKind": null,
     "sentenceId": 2.5,
+    "skipKinds": [],
+    "deckIds": [
+     "general"
+    ],
+    "createdAt": "2026-11-10T08:00:00Z",
+    "extra": {},
+    "version": 3,
+    "updatedAt": "2026-11-12T10:00:00Z",
+    "deletedAt": null
+   }
+  },
+  {
+   "name": "a read card without its sentence (#184)",
+   "collection": "cards",
+   "valid": false,
+   "member": "sentenceId",
+   "row": {
+    "workspaceId": 7,
+    "id": "c-read-1201",
+    "kind": "read",
+    "entryId": 1201,
+    "written": null,
+    "entryKind": null,
+    "sentenceId": null,
     "skipKinds": [],
     "deckIds": [
      "general"

@@ -9,7 +9,17 @@ import type { Scheme } from '$lib/api/types';
 import { parseNewOrder, type SessionNewOrder } from '$lib/studycore/newOrder';
 import type { StudySessionConfig, StudySessionMode } from '../session/session';
 import type { TypeOrder } from '../session/sessionMix';
-import { CARD_KINDS, GENERAL_DECK_ID, OPT_IN_KINDS, type OptInKind, type StudyCardKind } from '$lib/studycore/types';
+import {
+	CARD_KINDS,
+	GENERAL_DECK_ID,
+	OPT_IN_KINDS,
+	OWN_KINDS,
+	UNCHECKABLE_KINDS,
+	type OptInKind,
+	type OwnKind,
+	type StudyCardKind,
+	type UncheckableKind
+} from '$lib/studycore/types';
 
 export const STUDY_SETUP_KEY = 'study-setup';
 
@@ -20,10 +30,13 @@ export interface StudySetup {
 	mode: StudySessionMode;
 	schemeId: number | null;
 	levelName: string | null;
-	/** The chosen kinds that are not opt-in (CARD_KINDS order). */
+	/** The chosen kinds that are neither opt-in nor own kinds (CARD_KINDS order). */
 	cardTypes: StudyCardKind[];
-	/** Opt-in kinds the learner switched off; the others follow the decks. */
-	unchecked: OptInKind[];
+	/**
+	 * Opt-in kinds the learner switched off (the others follow the decks), and own kinds (Read the sentence, #184)
+	 * switched off: an own kind is studied unless it is listed here.
+	 */
+	unchecked: UncheckableKind[];
 	newLimit: number;
 	reviewLimit: number;
 	newOrder: SessionNewOrder;
@@ -63,6 +76,15 @@ function isOptIn(kind: unknown): kind is OptInKind {
 	return (OPT_IN_KINDS as readonly unknown[]).includes(kind);
 }
 
+function isOwn(kind: unknown): kind is OwnKind {
+	return (OWN_KINDS as readonly unknown[]).includes(kind);
+}
+
+/** isUncheckable: a kind the setup switches off in `unchecked` rather than choosing it in `cardTypes`. */
+export function isUncheckable(kind: unknown): kind is UncheckableKind {
+	return isOptIn(kind) || isOwn(kind);
+}
+
 function limit(value: unknown, fallback: number): number {
 	return typeof value === 'number' && Number.isInteger(value) && value >= 1 && value <= MAX_LIMIT ? value : fallback;
 }
@@ -80,9 +102,9 @@ function parseDecks(value: unknown): StudySetup['decks'] {
 function parseKinds(value: unknown): StudyCardKind[] {
 	if (!Array.isArray(value)) return [...DEFAULT_KINDS];
 	const known = value.filter((kind) => (CARD_KINDS as readonly unknown[]).includes(kind));
-	// A list with only opt-in kinds is an empty list; one with no known kind at all is the default.
+	// A list with only opt-in or own kinds is an empty list; one with no known kind at all is the default.
 	if (value.length > 0 && known.length === 0) return [...DEFAULT_KINDS];
-	return CARD_KINDS.filter((kind) => !isOptIn(kind) && known.includes(kind));
+	return CARD_KINDS.filter((kind) => !isUncheckable(kind) && known.includes(kind));
 }
 
 function parseOrder(value: unknown): SessionNewOrder {
@@ -101,7 +123,7 @@ export function parseSetup(raw: unknown): StudySetup {
 		schemeId: typeof row.schemeId === 'number' && Number.isInteger(row.schemeId) && row.schemeId > 0 ? row.schemeId : null,
 		levelName: typeof row.levelName === 'string' && row.levelName.trim() !== '' ? row.levelName : null,
 		cardTypes: parseKinds(row.cardTypes),
-		unchecked: Array.isArray(row.unchecked) ? OPT_IN_KINDS.filter((kind) => (row.unchecked as unknown[]).includes(kind)) : [],
+		unchecked: Array.isArray(row.unchecked) ? UNCHECKABLE_KINDS.filter((kind) => (row.unchecked as unknown[]).includes(kind)) : [],
 		newLimit: limit(row.newLimit, defaults.newLimit),
 		reviewLimit: limit(row.reviewLimit, defaults.reviewLimit),
 		newOrder: parseOrder(row.newOrder),
@@ -171,14 +193,19 @@ export function setupDeckIds(setup: StudySetup, decks: readonly { id: string }[]
 /**
  * setupKinds: the kinds a session over the setup studies — its chosen kinds the
  * language offers, plus each opt-in kind a deck in scope switches on (`enabled`)
- * that the learner has not unchecked.
+ * that the learner has not unchecked, plus each own kind (Read the sentence,
+ * #184: cards only the learner makes) not unchecked.
  */
 export function setupKinds(setup: StudySetup, enabled: ReadonlySet<OptInKind>, language: string): StudyCardKind[] {
 	const offered = profileOf(language).cardKinds;
 	return CARD_KINDS.filter(
 		(kind) =>
 			offered.includes(kind) &&
-			(isOptIn(kind) ? enabled.has(kind) && !setup.unchecked.includes(kind) : setup.cardTypes.includes(kind))
+			(isOptIn(kind)
+				? enabled.has(kind) && !setup.unchecked.includes(kind)
+				: isOwn(kind)
+					? !setup.unchecked.includes(kind)
+					: setup.cardTypes.includes(kind))
 	);
 }
 

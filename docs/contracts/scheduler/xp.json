@@ -7,7 +7,8 @@
   "writing": 20,
   "tone": 8,
   "reverse": 10,
-  "cloze": 15
+  "cloze": 15,
+  "read": 15
  },
  "gradeBonus": {
   "1": 0,
@@ -32,13 +33,14 @@
      "writing": 0,
      "tone": 0,
      "reverse": 0,
-     "cloze": 0
+     "cloze": 0,
+     "read": 0
     }
    }
   },
   {
    "name": "base by kind, grade bonus",
-   "note": "base vocab 10, sentence 15, writing 20, tone 8, reverse 10, cloze 15; Good +5, Easy +10, Again and Hard +0; one day: +10",
+   "note": "base vocab 10, sentence 15, writing 20, tone 8, reverse 10, cloze 15, read 15; Good +5, Easy +10, Again and Hard +0; one day: +10; the read review (#184) is 15 + 5",
    "history": [],
    "events": [
     {
@@ -112,17 +114,30 @@
       "mode": "cloze",
       "grade": 4
      }
+    },
+    {
+     "id": "01KA0000000000000000000007",
+     "workspaceId": 7,
+     "device": "web",
+     "ts": "2026-03-01T09:06:00Z",
+     "type": "review",
+     "payload": {
+      "cardId": "c1",
+      "mode": "read",
+      "grade": 3
+     }
     }
    ],
    "expect": {
-    "xp": 118,
+    "xp": 138,
     "byKind": {
      "vocab": 10,
      "sentence": 15,
      "writing": 25,
      "tone": 18,
      "reverse": 15,
-     "cloze": 25
+     "cloze": 25,
+     "read": 20
     }
    }
   },
@@ -188,7 +203,8 @@
      "writing": 0,
      "tone": 0,
      "reverse": 0,
-     "cloze": 0
+     "cloze": 0,
+     "read": 0
     }
    }
   },
@@ -247,7 +263,8 @@
      "writing": 0,
      "tone": 0,
      "reverse": 0,
-     "cloze": 0
+     "cloze": 0,
+     "read": 0
     }
    }
   },
@@ -288,7 +305,8 @@
      "writing": 0,
      "tone": 0,
      "reverse": 0,
-     "cloze": 0
+     "cloze": 0,
+     "read": 0
     }
    }
   },
@@ -354,7 +372,8 @@
      "writing": 0,
      "tone": 0,
      "reverse": 0,
-     "cloze": 0
+     "cloze": 0,
+     "read": 0
     }
    }
   },
@@ -396,7 +415,8 @@
      "writing": 30,
      "tone": 8,
      "reverse": 0,
-     "cloze": 0
+     "cloze": 0,
+     "read": 0
     }
    }
   },
@@ -440,7 +460,8 @@
      "writing": 0,
      "tone": 0,
      "reverse": 0,
-     "cloze": 0
+     "cloze": 0,
+     "read": 0
     }
    }
   },
@@ -496,7 +517,8 @@
      "writing": 0,
      "tone": 0,
      "reverse": 0,
-     "cloze": 0
+     "cloze": 0,
+     "read": 0
     }
    }
   },
@@ -553,7 +575,8 @@
      "writing": 0,
      "tone": 0,
      "reverse": 0,
-     "cloze": 0
+     "cloze": 0,
+     "read": 0
     }
    }
   },
@@ -584,7 +607,8 @@
      "writing": 0,
      "tone": 0,
      "reverse": 0,
-     "cloze": 0
+     "cloze": 0,
+     "read": 0
     }
    }
   }

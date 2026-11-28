@@ -163,6 +163,38 @@
    "note": ""
   },
   {
+   "name": "read card (#184) follows entry and sentence",
+   "op": "card",
+   "maps": {
+    "entries": {
+     "1201": 50
+    },
+    "sentences": {
+     "88": 900
+    }
+   },
+   "input": {
+    "key": "card:c-read-1201",
+    "data": {
+     "id": "c-read-1201",
+     "kind": "read",
+     "entryId": 1201,
+     "sentenceId": 88
+    }
+   },
+   "expect": {
+    "drop": false,
+    "key": "card:c-read-50",
+    "data": {
+     "id": "c-read-50",
+     "kind": "read",
+     "entryId": 50,
+     "sentenceId": 900
+    }
+   },
+   "note": ""
+  },
+  {
    "name": "unresolved pack sentence drops the sentence card",
    "op": "card",
    "maps": {

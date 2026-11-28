@@ -151,6 +151,19 @@ describe('planSetup, the card types with something to study (#289)', () => {
 		expect(noTone.hidden).toContainEqual({ kind: 'tone', reason: 'noPinyin' });
 	});
 
+	it('offers Read the sentence (#184) only when the selected decks hold such a card, and never warns without one', () => {
+		const cards = [han(1, '学校')];
+		const without = planSetup(input({ cards, kinds: ['vocab', 'read'], skip: new Set(['writing:1']) }), NOW);
+		expect(without.available).not.toContain('read');
+		expect(without.hidden.map((h) => h.kind)).not.toContain('read');
+		expect(without.warnings.join(' ')).not.toMatch(/Read the sentence/);
+		const read = build.card({ id: 'c-read-1', kind: 'read', entryId: 1, sentenceId: 9 });
+		const withCard = planSetup(input({ cards: [...cards, read], kinds: ['vocab', 'read'], skip: new Set(['writing:1']) }), NOW);
+		expect(withCard.available).toContain('read');
+		expect(withCard.byKind.read).toBe(1);
+		expect(withCard.companions).toBe(withCard.byKind.sentence);
+	});
+
 	it('a type whose words all have their card and none is due: nothing to study now', () => {
 		const cards = [han(1, '学校'), build.card({ id: 'c-sentence-1', kind: 'sentence', entryId: 1, sentenceId: 9 })];
 		const reviews = [

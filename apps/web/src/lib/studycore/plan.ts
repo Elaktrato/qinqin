@@ -105,7 +105,7 @@ export function freshCardId(
 	const taken = { has: (id: string) => ids.has(id) || unreadable.has(studyRowKey.card(id)) };
 	const base = newCardId(kind, entryId);
 	if (!taken.has(base)) return base;
-	if (kind === 'sentence' && sentenceId !== undefined) {
+	if ((kind === 'sentence' || kind === 'read') && sentenceId !== undefined) {
 		const withSentence = `${base}-${sentenceId}`;
 		if (!taken.has(withSentence)) return withSentence;
 	}

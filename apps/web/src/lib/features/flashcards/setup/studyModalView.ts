@@ -5,9 +5,9 @@ import { t, type MessageKey } from '$lib/i18n';
 import { formatList } from '$lib/i18n/format';
 import { profileOf } from '$lib/languages/profiles';
 import { CARD_TYPES, type StudySessionMode } from '../session/session';
-import { setupKinds, type SetupNote, type StudySetup } from './setup';
+import { isUncheckable, setupKinds, type SetupNote, type StudySetup } from './setup';
 import type { HiddenReason, HiddenType } from './setupPlan';
-import { CARD_KINDS, OPT_IN_KINDS, type OptInKind, type StudyCardKind } from '$lib/studycore/types';
+import { CARD_KINDS, OPT_IN_KINDS, OWN_KINDS, UNCHECKABLE_KINDS, type OptInKind, type StudyCardKind } from '$lib/studycore/types';
 
 export interface ChipView {
 	id: StudyCardKind;
@@ -19,6 +19,10 @@ export interface ChipView {
 
 function isOptIn(kind: StudyCardKind): kind is OptInKind {
 	return OPT_IN_KINDS.includes(kind as OptInKind);
+}
+
+function isOwn(kind: StudyCardKind): boolean {
+	return (OWN_KINDS as readonly StudyCardKind[]).includes(kind);
 }
 
 /**
@@ -35,10 +39,16 @@ export function visibleChips(
 	available: readonly StudyCardKind[] | null = null
 ): ChipView[] {
 	const offered = profileOf(language).cardKinds;
-	const shown = (kind: StudyCardKind) => available === null || available.includes(kind);
-	const selected = setupKinds(setup, enabled, language).filter((kind) => (setup.mode === 'decks' || !isOptIn(kind)) && shown(kind));
+	// An own kind (Read the sentence, #184) shows only once the plan knows the learner has such a card.
+	const shown = (kind: StudyCardKind) =>
+		available === null ? !isOwn(kind) : available.includes(kind);
+	// Opt-in and own kinds (Read the sentence, #184) are never studied in a level session.
+	const selected = setupKinds(setup, enabled, language).filter((kind) => (setup.mode === 'decks' || !isUncheckable(kind)) && shown(kind));
 	return CARD_KINDS.filter(
-		(kind) => offered.includes(kind) && (!isOptIn(kind) || (setup.mode === 'decks' && enabled.has(kind))) && shown(kind)
+		(kind) =>
+			offered.includes(kind) &&
+			(!isUncheckable(kind) || (setup.mode === 'decks' && (!isOptIn(kind) || enabled.has(kind)))) &&
+			shown(kind)
 	).map(
 		(kind) => {
 			const checked = selected.includes(kind);
@@ -61,10 +71,10 @@ export function toggleChip(
 	available: readonly StudyCardKind[] | null = null
 ): StudySetup {
 	let next: StudySetup;
-	if (isOptIn(id)) {
+	if (isUncheckable(id)) {
 		next = setup.unchecked.includes(id)
 			? { ...setup, unchecked: setup.unchecked.filter((kind) => kind !== id) }
-			: { ...setup, unchecked: OPT_IN_KINDS.filter((kind) => kind === id || setup.unchecked.includes(kind)) };
+			: { ...setup, unchecked: UNCHECKABLE_KINDS.filter((kind) => kind === id || setup.unchecked.includes(kind)) };
 	} else {
 		next = setup.cardTypes.includes(id)
 			? { ...setup, cardTypes: setup.cardTypes.filter((kind) => kind !== id) }
@@ -83,7 +93,7 @@ export function chipPatch(
 ): Pick<StudySetup, 'cardTypes'> | Pick<StudySetup, 'unchecked'> | Record<string, never> {
 	const next = toggleChip(setup, id, enabled, language, available);
 	if (next === setup) return {};
-	return isOptIn(id) ? { unchecked: next.unchecked } : { cardTypes: next.cardTypes };
+	return isUncheckable(id) ? { unchecked: next.unchecked } : { cardTypes: next.cardTypes };
 }
 
 export function summaryLine(input: {

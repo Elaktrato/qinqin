@@ -245,6 +245,8 @@ function parseBody(c: StudyCollection, raw: Record<string, unknown>): Record<str
 			if (written !== null && !isStr(written)) return null;
 			if (entryKind !== null && entryKind !== 'character') return null;
 			if (sentenceId !== null && !isId(sentenceId)) return null;
+			// A read card (#184) is one sentence: it carries it.
+			if (sentenceId === null && kind === 'read') return null;
 			const skips = inOrder(skipKinds, CARD_KINDS.slice(1));
 			if (skips === null || (skips.length > 0 && kind !== 'vocab')) return null;
 			if (!Array.isArray(deckIds) || !deckIds.every(isStr) || new Set(deckIds).size !== deckIds.length) return null;

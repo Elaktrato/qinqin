@@ -62,13 +62,13 @@ describe('sessionKinds', () => {
 		d1: { deckId: 'd1', cardTypes: ['reverse'], extra: {} }
 	};
 	it('adds opt-in kinds a deck enables on top of the saved kinds', () => {
-		expect(sessionKinds(defaultSetup(), ['d1'], settings, 'ja')).toEqual(['vocab', 'reverse']);
-		expect(sessionKinds(defaultSetup(), ['d2'], settings, 'ja')).toEqual(['vocab']);
+		expect(sessionKinds(defaultSetup(), ['d1'], settings, 'ja')).toEqual(['vocab', 'reverse', 'read']);
+		expect(sessionKinds(defaultSetup(), ['d2'], settings, 'ja')).toEqual(['vocab', 'read']);
 	});
 	it('respects a kind the learner unchecked', () => {
-		expect(sessionKinds({ ...defaultSetup(), unchecked: ['reverse'] }, ['d1'], settings, 'ja')).toEqual(['vocab']);
+		expect(sessionKinds({ ...defaultSetup(), unchecked: ['reverse'] }, ['d1'], settings, 'ja')).toEqual(['vocab', 'read']);
 	});
 	it('uses the saved kinds the language offers', () => {
-		expect(sessionKinds({ ...defaultSetup(), cardTypes: ['writing', 'tone'] }, ['d2'], settings, 'ja')).toEqual(['writing']);
+		expect(sessionKinds({ ...defaultSetup(), cardTypes: ['writing', 'tone'] }, ['d2'], settings, 'ja')).toEqual(['writing', 'read']);
 	});
 });

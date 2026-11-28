@@ -46,8 +46,10 @@ const MaxEntryID = 1<<53 - 1
 const MaxLimit = 9999
 
 // CardKinds are the card kinds in kind order; OptInKinds the deck card types.
+// "read" (Read the sentence, #184) is made only by the learner, one card per
+// sentence, so it carries its sentence (docs/contracts/cards/README.md).
 var (
-	CardKinds  = []string{"vocab", "sentence", "writing", "tone", "reverse", "cloze"}
+	CardKinds  = []string{"vocab", "sentence", "writing", "tone", "reverse", "cloze", "read"}
 	OptInKinds = []string{"reverse", "cloze"}
 )
 
@@ -491,6 +493,9 @@ func Validate(r Row) error {
 		}
 		if x.SentenceID != nil && (*x.SentenceID < 1 || *x.SentenceID > MaxEntryID) {
 			return invalid(f, "sentenceId", "must be an integer in 1..2^53-1")
+		}
+		if x.SentenceID == nil && x.Kind == "read" {
+			return invalid(f, "sentenceId", "is required on a read card")
 		}
 		if x.EntryKind != nil && *x.EntryKind != "character" {
 			return invalid(f, "entryKind", `must be null or "character"`)

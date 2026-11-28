@@ -34,12 +34,12 @@
 	import { decodeOrder, encodeOrder, mixedNote, sessionOrderChoices } from '$lib/features/flashcards/session/newOrderView';
 	import { cardsInDecks } from '$lib/studycore/readModel';
 	import { CARD_TYPES, type StudySessionMode } from '$lib/features/flashcards/session/session';
-	import { repairSetup, setupDeckIds, setupKinds } from '$lib/features/flashcards/setup/setup';
+	import { isUncheckable, repairSetup, setupDeckIds, setupKinds } from '$lib/features/flashcards/setup/setup';
 	import { planSetup } from '$lib/features/flashcards/setup/setupPlan';
 	import type { SetupPatch } from '$lib/features/flashcards/setup/setupStore.svelte';
 	import { deckOrdersOf } from '$lib/features/flashcards/session/sessionOrder';
 	import { parseTypeOrder, typeOrderChoices } from '$lib/features/flashcards/session/typeOrderView';
-	import { CARD_KINDS, GENERAL_DECK_ID, OPT_IN_KINDS, type OptInKind, type StudyCardKind } from '$lib/studycore/types';
+	import { CARD_KINDS, GENERAL_DECK_ID, OPT_IN_KINDS, OWN_KINDS, UNCHECKABLE_KINDS, type OptInKind, type StudyCardKind } from '$lib/studycore/types';
 	import { Button, Field, Section, Select } from '$lib/ui';
 
 	const session = useSession();
@@ -53,7 +53,8 @@
 		writing: t('study.setup.info.writing'),
 		tone: t('study.setup.info.tone'),
 		reverse: t('study.setup.info.reverse'),
-		cloze: t('study.setup.info.cloze')
+		cloze: t('study.setup.info.cloze'),
+		read: t('study.setup.info.read')
 	};
 
 	// Where "Back to study" returns (?from=, an app path only).
@@ -212,15 +213,16 @@
 		CARD_TYPES.filter(
 			(type) =>
 				profileOf(language).cardKinds.includes(type.id) &&
-				(setup?.mode !== 'levels' || !isOptIn(type.id)) &&
-				(available === null || available.includes(type.id))
+				(setup?.mode !== 'levels' || !isUncheckable(type.id)) &&
+				// An own kind (Read the sentence, #184) shows once the plan knows such a card.
+				(available === null ? !(OWN_KINDS as readonly string[]).includes(type.id) : available.includes(type.id))
 		)
 	);
 	function isOptIn(kind: string): kind is OptInKind {
 		return (OPT_IN_KINDS as readonly string[]).includes(kind);
 	}
 	const shownKinds = $derived(
-		kinds.filter((kind) => (setup?.mode !== 'levels' || !isOptIn(kind)) && visibleTypes.some((type) => type.id === kind))
+		kinds.filter((kind) => (setup?.mode !== 'levels' || !isUncheckable(kind)) && visibleTypes.some((type) => type.id === kind))
 	);
 	const app = useApp();
 	const hiddenLines = $derived(plan !== null && ready ? hiddenTypesText(plan.hidden, { admin: app.auth.user?.admin === true }) : []);
@@ -295,8 +297,17 @@
 	async function toggleCardType(id: StudyCardKind): Promise<void> {
 		typeError = '';
 		if (setup === null) return;
-		if (!isOptIn(id)) {
+		if (!isUncheckable(id)) {
 			save({ cardTypes: CARD_KINDS.filter((kind) => (kind === id ? !setup.cardTypes.includes(kind) : setup.cardTypes.includes(kind))) });
+			return;
+		}
+		// An own kind (Read the sentence, #184) has no deck switch: only the setup's uncheck.
+		if (!isOptIn(id)) {
+			save({
+				unchecked: setup.unchecked.includes(id)
+					? setup.unchecked.filter((kind) => kind !== id)
+					: UNCHECKABLE_KINDS.filter((kind) => kind === id || setup.unchecked.includes(kind))
+			});
 			return;
 		}
 		// "Reverse and Cloze apply to all decks": the switch of every deck, and the setup's uncheck.
@@ -317,7 +328,7 @@
 		}
 		pendingSettings = optimistic;
 		void session.setups.update(ws, {
-			unchecked: next ? before.unchecked.filter((kind) => kind !== id) : OPT_IN_KINDS.filter((kind) => kind === id || before.unchecked.includes(kind))
+			unchecked: next ? before.unchecked.filter((kind) => kind !== id) : UNCHECKABLE_KINDS.filter((kind) => kind === id || before.unchecked.includes(kind))
 		});
 		typeSaving = id;
 		try {
@@ -337,7 +348,7 @@
 	/** A per-deck switch under Advanced that turns a kind on clears the learner's uncheck of it. */
 	function deckTypesSaved(saved: DeckSettings): void {
 		if (setup === null) return;
-		const cleared = setup.unchecked.filter((kind) => !saved.cardTypes.includes(kind));
+		const cleared = setup.unchecked.filter((kind) => !isOptIn(kind) || !saved.cardTypes.includes(kind));
 		if (cleared.length !== setup.unchecked.length) save({ unchecked: cleared });
 	}
 
