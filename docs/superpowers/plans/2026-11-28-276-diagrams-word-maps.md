@@ -118,4 +118,59 @@ comment; the plan's §2 (content review by teacher agents) and §3 (phone first,
 
 ## Execution record
 
-(filled in as the work goes)
+1. **Plan** (`a4adf01f`).
+2. **Switches** (`83162d37`): `grammarDiagrams` and `wordMaps` in `visualAids` (fixture first: 12 failing contract
+   cases, then the code), Settings labels and notes, contract 46, CHANGELOG.
+3. **Diagram format** (`95c7feb5`): `aids/diagrams.json` (roles, hues and lines, limits, validation, conversion, text,
+   colours computed by an independent Python copy of the rule and pinned), Go `grammar.validateDiagram` (contract test
+   failed to build first, then passed), `build-grammar-pack.mjs` merging `authored/diagrams.json` (4 failing cases
+   first; the builds still reproduce both shipped `lessons.json` byte for byte without diagrams), web `diagrams.ts`
+   (test first), `convertLesson` keeps a diagram through the script conversion (test first).
+4. **Diagram view** (`178794a0`): `GrammarDiagram.svelte` (DOM test first) on the lesson page and the course grammar
+   step, Settings preview. The border lint allows the role line (`allowlist.json`, reason given).
+   `3f837a3f` renamed the role `verb` to `predicate` before any content was written (see the role-set Ruling).
+5. **Content** (`cf5789e3`): 90 diagrams (49 HSK 1, 41 N5), every one validated by the builder and the Go import.
+   Teacher review (four `claude -p --effort high` runs, no tools; prompts and answers kept in the packs'
+   `DIAGRAMS-REVIEW.md`): both Chinese teachers accepted all 49 ("ready to ship"); both Japanese teachers asked for the
+   same one change (n5-kotogadekiru-1 こと `subject` → `object`), applied. Their notes on role names went into the
+   contract's role definitions; their notes on lesson texts are content follow-ups (below).
+6. **Opposites** (`3213d94c`): JMdict `<ant>` → `ant:` tags (import test failed first), the reader's chips skip them
+   (test first), the senses contract.
+7. **Compounds** (`a86dffbe`, `c2858891`): `lexicon.CompoundChars`, `CompoundsPerChar`, `RankCompounds` (contract test
+   first; it caught my own wrong code-point order in the fixture, fixed in the fixture), `CompoundCandidates`,
+   `levels.LowestOrd`, `GET /api/entries/{id}/compounds` (`accUser`, `noTok`; 401, 404 and a second-user test),
+   routes fixture regenerated (service worker: bypass, the default), API docs regenerated. **Real-data check** on a copy
+   of a populated database (CC-CEDICT and JMdict, the bundled `hsk-words` and `jlpt-words` imported into the copy):
+   150–210 ms per character (a full scan of the forms; the map loads after the page). It showed two problems, fixed in
+   `c2858891`: a cap of 300 candidates cut common words before the level ranking (raised to 3000), and CC-CEDICT forms
+   with Latin letters (`K人`) — now only Han and kana forms. With the level lists the tops read well: 学 → 上学 中学 同学
+   大学 学习 学校 学生 小学; 日 → 毎日 今日 日本語 明日 昨日. The Latin-form API case was written after the fix, not before.
+8. **Word map** (`7f15ba30`): `wordMap.ts` (fixture-driven test first), `WordMap.svelte` (DOM tests), on the entry page,
+   Settings preview, in the romanisation guard's RENDERERS.
+9. **Phone width and docs** (`0bfc95ae`): a phone-width e2e test, light and dark with reduced motion: a planted lesson
+   with an 11-block Japanese diagram and its text, and the real entry page of 学校 whose map asks the real compounds
+   route (学 → 学生 from the fixture dictionary); wiki (Grammar lessons, Searching and entries, Settings tour),
+   `docs/sources.md`, `docs/releases/NEXT.md`.
+
+Not test-first: the Svelte styling, the Settings previews, the e2e test (written with the code it checks), the
+Latin-form API case (above).
+
+## Content follow-ups (from the teacher reviews)
+
+- Lesson texts, not diagrams: a line on the 是 lesson that the noun after 是 is its object; a separated example on the
+  separable-verbs lesson (我上了两个小时课); a note on 下雨; a question word on n5-ka-question-words; 毎日新聞 in n5-wo-2
+  also reads as the newspaper's name.
+- A per-language role glossary (what *complement* and *object* mean in Chinese and in Japanese), suggested by all four
+  reviewers; the labels are the contract's, the glossary would be new content.
+- Diagrams for the levels above HSK 1 and N5: a later content batch.
+
+## Local follow-up
+
+- **#276, Android shell:** build the APK and open a grammar lesson of HSK 1 and a word's page in the emulator. Look for:
+  the diagram blocks wrap within the screen, **Show as text** toggles, the word map's links open the word (back returns
+  to the map), no keyboard opens. If a block overflows, `GrammarDiagram.svelte` `.text` needs `word-break: break-all`.
+- **#276, real server:** after `qinqin seed` on an existing database, open 暑い: the map's **Opposites** branch shows 寒い
+  (JMdict `<ant>`); before the seed it has none. Time `GET /api/entries/{id}/compounds` for a four-character word; if it
+  is above about a second, add an index-backed path (a per-character table built at import).
+- **Synonyms:** check the Japanese WordNet licence and whether its data can be bundled; there is no clearly licensed
+  Chinese synonym list (HIT 同义词词林 is not).
