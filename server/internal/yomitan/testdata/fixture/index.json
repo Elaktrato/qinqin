@@ -1,0 +1,13 @@
+{
+  "title": "qinqin fixture Yomitan dictionary",
+  "revision": "fixture 2026-11-28",
+  "sequenced": true,
+  "format": 3,
+  "author": "qinqin contributors",
+  "url": "https://example.org/qinqin-yomitan-fixture",
+  "description": "A tiny Japanese-English dictionary written for qinqin's tests. CC0 1.0: no rights reserved.",
+  "attribution": "qinqin Yomitan test fixture, released under CC0 1.0 (written for the tests, no rights reserved)",
+  "sourceLanguage": "ja",
+  "targetLanguage": "en",
+  "frequencyMode": "rank-based"
+}

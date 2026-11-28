@@ -1,0 +1,6 @@
+[
+  ["学校", "freq", {"reading": "がっこう", "frequency": {"value": 120, "displayValue": "120㋕"}}],
+  ["走る", "freq", 450],
+  ["学校", "pitch", {"reading": "がっこう", "pitches": [{"position": 0}]}],
+  ["猫又", "ipa", {"reading": "ねこまた", "transcriptions": [{"ipa": "[nekomata]", "tags": []}]}]
+]
