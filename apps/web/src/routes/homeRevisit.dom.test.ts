@@ -59,7 +59,8 @@ const loadingLines = (): number =>
 
 /** Every default widget shows its content (no loading line; the flashcards line and the week are there). */
 const contentShown = (): boolean =>
-	document.querySelectorAll('[data-widget]').length === 4 &&
+	// Five slots: the course widget and the study plan (#226) render nothing here (no course, no target).
+	document.querySelectorAll('[data-widget]').length === 5 &&
 	loadingLines() === 0 &&
 	(document.body.textContent ?? '').includes('reviews ·') &&
 	(document.body.textContent ?? '').includes('Days active');

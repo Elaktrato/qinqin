@@ -15,6 +15,8 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   a day and the week line. Fixtures `row.json`, `progress.json`, `pace.json` (web).
 - **`keyed/families.json`:** a new workspace family `study-plan` (the target row; the server, the web and the fixture
   list it). Backed up, restored, deleted and counted in the deletion preview as a keyed row; nothing to remap.
+- **`settings/core-rows.json`:** the widget id `study-plan` (core, Home and Stats), in the default Home layout after
+  `daily-goal`. A stored layout is unchanged.
 ## #227 — the mistake notebook (contract 41)
 
 - **New `notebook/`:** the mistake notebook is derived from the study events: which `review`, `drill.<id>`, `grammar`

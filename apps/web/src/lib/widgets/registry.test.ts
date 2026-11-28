@@ -48,6 +48,7 @@ describe('allWidgets', () => {
 
 		expect(ids(list)).toEqual([
 			'daily-goal',
+			'study-plan',
 			'weekly-summary',
 			'flashcards-summary',
 			'word-states',
@@ -58,6 +59,7 @@ describe('allWidgets', () => {
 			'reviews-per-day'
 		]);
 		expect(list.map((w) => [w.owner, w.size])).toEqual([
+			['core', 'normal'],
 			['core', 'normal'],
 			['core', 'normal'],
 			['flashcards', 'normal'],
@@ -71,6 +73,7 @@ describe('allWidgets', () => {
 		// The reader has no state row here: its widget stays away, as in v0.3.0.
 		expect(ids(allWidgets([state('flashcards', false), state('stats')], 'zh'))).toEqual([
 			'daily-goal',
+			'study-plan',
 			'weekly-summary',
 			'activity-heatmap',
 			'character-map-summary',
@@ -81,9 +84,9 @@ describe('allWidgets', () => {
 
 	it('Stats switched off takes its widgets and word states away; the goal, the week and the features stay (#295)', () => {
 		const list = ids(allWidgets([state('flashcards'), state('reader'), state('stats', false)], 'zh'));
-		expect(list).toEqual(['daily-goal', 'weekly-summary', 'flashcards-summary', 'reading-time']);
+		expect(list).toEqual(['daily-goal', 'study-plan', 'weekly-summary', 'flashcards-summary', 'reading-time']);
 		// No switches loaded yet: no Stats widget flashes in.
-		expect(ids(allWidgets([], 'zh'))).toEqual(['daily-goal', 'weekly-summary']);
+		expect(ids(allWidgets([], 'zh'))).toEqual(['daily-goal', 'study-plan', 'weekly-summary']);
 		// Word states needs flashcards and Stats.
 		expect(ids(allWidgets([state('flashcards', false), state('stats')], 'zh'))).not.toContain('word-states');
 		expect(ids(allWidgets([state('flashcards'), state('stats')], 'zh'))).toContain('word-states');

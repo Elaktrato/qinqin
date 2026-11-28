@@ -30,6 +30,7 @@
 	import type { CharRow } from '$lib/api/types';
 	import type { StudyCard } from '$lib/studycore/types';
 	import { useSession } from '$lib/context/context';
+	import PlanWeekLine from '$lib/studyplan/PlanWeekLine.svelte';
 
 
 	const session = useSession();
@@ -211,6 +212,8 @@
 				milestones={milestones === null ? undefined : { items: milestones.history, titles: milestones.titles }}
 				onretry={() => void load(workspaceId, language, monday, true)}
 			/>
+			<!-- The study plan's week (#226): the current week only; nothing without a target. -->
+			{#if next === null}<PlanWeekLine monday={view.summary.monday} />{/if}
 		</div>
 	{/if}
 </section>
