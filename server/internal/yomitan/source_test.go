@@ -8,6 +8,7 @@ import (
 	"os"
 	"path/filepath"
 	"slices"
+	"strconv"
 	"strings"
 	"testing"
 
@@ -205,5 +206,35 @@ func TestRichRoundTrips(t *testing.T) {
 	again, _ := json.Marshal(out)
 	if string(again) != string(raw) {
 		t.Errorf("%s != %s", again, raw)
+	}
+}
+
+// Fingerprint's reads count against MaxTotalBytes (a zip bomb of picture
+// candidates, which nothing else opens, never inflates past it), and a
+// picture candidate is read at most MaxImageBytes (+1) like Image reads it.
+func TestFingerprintKeepsTheTotalReadCap(t *testing.T) {
+	oldTotal, oldImage := yomitan.MaxTotalBytes, yomitan.MaxImageBytes
+	defer func() { yomitan.MaxTotalBytes, yomitan.MaxImageBytes = oldTotal, oldImage }()
+	files := map[string][]byte{"index.json": []byte(`{"title":"t","format":3}`)}
+	for i := range 5 {
+		files["img/"+strconv.Itoa(i)+".png"] = bytes.Repeat([]byte{0}, 400)
+	}
+	path := writeZip(t, files)
+	fingerprint := func() error {
+		s, err := yomitan.OpenZip(path)
+		if err != nil {
+			t.Fatal(err)
+		}
+		defer s.Close()
+		_, err = s.Fingerprint("x")
+		return err
+	}
+	yomitan.MaxTotalBytes = 1000
+	if err := fingerprint(); !errors.Is(err, pack.ErrInvalidPack) {
+		t.Fatalf("2000 bytes of pictures under a 1000-byte budget: %v, want an invalid pack", err)
+	}
+	yomitan.MaxImageBytes = 10
+	if err := fingerprint(); err != nil {
+		t.Fatalf("pictures read at most 11 bytes each: %v", err)
 	}
 }

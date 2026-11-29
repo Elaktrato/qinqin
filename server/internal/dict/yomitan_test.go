@@ -181,7 +181,8 @@ func TestYomitanImportsIntoTheLexicon(t *testing.T) {
 		t.Errorf("a kana-only row makes an entry without a form: %+v", e)
 	}
 
-	cat := sensesOf(t, ctx, sqlDB, entryByKey(t, sqlDB, "character", "猫"), dictID)
+	// 猫 has no character entry of another pack: the file makes a local one.
+	cat := sensesOf(t, ctx, sqlDB, entryByKey(t, sqlDB, "character", lexicon.LocalCharacterKey(pk.ID, "猫")), dictID)
 	if len(cat) != 1 || cat[0].Glosses[0] != "cat" || !strings.Contains(cat[0].Rich, `"key":"freq","value":"1300"`) || !strings.Contains(cat[0].Rich, `"label":"Stroke count"`) {
 		t.Errorf("猫 kanji sense %+v", cat)
 	}

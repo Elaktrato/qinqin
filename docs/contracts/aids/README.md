@@ -133,7 +133,8 @@ branch per kind, each branch named and drawn with its own line, its words as lin
 character** of the entry's display form (`chars`: each once, in order, at most `maxChars` 4; kana and letters are not
 characters, so a kana word answers no groups), each with the live **words** of the entry's language (kind `word`, not
 the entry itself, no form equal to the entry's display form) that have a live form of `minLength` 2 to `maxLength` 6
-characters, Han characters and kana only (no Latin letter or digit: CC-CEDICT's `K歌`), containing the character. Of the shortest 3000 such words per character, they are ranked (`rank`): words in an installed level list first, the lowest
+characters, Han characters and kana only (no Latin letter or digit: CC-CEDICT's `K歌`), containing the character, and a
+live sense of an installed dictionary (lookup hides the rest: an uninstalled dictionary's words). Of the shortest 3000 such words per character, they are ranked (`rank`): words in an installed level list first, the lowest
 level order first (over all schemes), then the entry's priority (higher first), then the shorter matching form, then
 the form's text (code-point order) and the id; a word an earlier character already shows is skipped; each character
 keeps `perChar` words: 8 for one character, else `maxTotal` 12 shared out, at most 4 each. The glosses are a search

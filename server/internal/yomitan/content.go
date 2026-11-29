@@ -122,6 +122,10 @@ func Sanitize(raw json.RawMessage, isImage func(path string) bool) []Node {
 }
 
 // content sanitises raw at depth (the depth an element found here gets).
+// Every step down that decodes a subtree again raises the depth (an
+// element, an unknown tag, a list in a list), so at most about 2×MaxDepth
+// decodes cover any byte and the walk is linear in the item; what lies
+// beyond MaxDepth is decoded once more, by flatText.
 func (s *sanitizer) content(raw json.RawMessage, depth int) []Node {
 	raw = bytes.TrimSpace(raw)
 	if len(raw) == 0 {
@@ -141,7 +145,15 @@ func (s *sanitizer) content(raw json.RawMessage, depth int) []Node {
 		}
 		var out []Node
 		for _, it := range items {
-			out = append(out, s.content(it, depth)...)
+			it = bytes.TrimSpace(it)
+			switch {
+			case len(it) == 0 || it[0] != '[':
+				out = append(out, s.content(it, depth)...)
+			case depth >= MaxDepth: // a list in a list counts as a level
+				out = append(out, s.text(flatText(it))...)
+			default:
+				out = append(out, s.content(it, depth+1)...)
+			}
 		}
 		return out
 	case '{':
@@ -224,6 +236,10 @@ func num(v any) (float64, bool) {
 }
 
 func (s *sanitizer) element(raw json.RawMessage, depth int) []Node {
+	if depth > MaxDepth {
+		// Too deep: the element becomes its text.
+		return s.text(flatText(raw))
+	}
 	var e rawElement
 	if json.Unmarshal(raw, &e) != nil {
 		return nil
@@ -232,12 +248,7 @@ func (s *sanitizer) element(raw json.RawMessage, depth int) []Node {
 		return nil
 	}
 	if !allowed[e.Tag] {
-		return s.content(e.Content, depth)
-	}
-	if depth > MaxDepth {
-		// Too deep: the element becomes its text.
-		inner := (&sanitizer{isImage: s.isImage}).content(raw, 1)
-		return s.text(plain(inner))
+		return s.content(e.Content, depth+1) // an unknown tag counts as a level
 	}
 	if e.Tag == "img" {
 		return s.image(e)
@@ -268,6 +279,58 @@ func (s *sanitizer) element(raw json.RawMessage, depth int) []Node {
 		}
 	}
 	return []Node{n}
+}
+
+// flatText is the plain text (see plain) of the structured content raw as
+// the sanitiser would keep it, read in one decode and one walk: an element
+// beyond MaxDepth becomes this text. It stops collecting at MaxTextBytes,
+// the most a gloss keeps.
+func flatText(raw json.RawMessage) string {
+	var v any
+	if json.Unmarshal(raw, &v) != nil {
+		return ""
+	}
+	var b strings.Builder
+	writeFlat(&b, v)
+	return plain([]Node{{Text: b.String()}})
+}
+
+func writeFlat(b *strings.Builder, v any) {
+	if b.Len() >= MaxTextBytes {
+		return
+	}
+	switch v := v.(type) {
+	case string:
+		b.WriteString(cutBytes(cleanText(v), MaxTextBytes-b.Len()))
+	case []any:
+		for _, it := range v {
+			writeFlat(b, it)
+		}
+	case map[string]any:
+		tag := str(v["tag"])
+		switch {
+		case dropped[tag], tag == "rt", tag == "rp":
+		case !allowed[tag]:
+			writeFlat(b, v["content"])
+		case tag == "br":
+			b.WriteByte(' ')
+		case tag == "img":
+			alt := shortText(str(v["alt"]))
+			if alt == "" {
+				alt = shortText(str(v["description"]))
+			}
+			if alt == "" {
+				alt = shortText(str(v["title"]))
+			}
+			b.WriteString(alt)
+		case blocks[tag]:
+			b.WriteString(boundary)
+			writeFlat(b, v["content"])
+			b.WriteString(boundary)
+		default:
+			writeFlat(b, v["content"])
+		}
+	}
 }
 
 // image keeps an img of a stored picture; any other is its text.

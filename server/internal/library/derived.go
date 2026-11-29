@@ -42,14 +42,25 @@ func (s Store) ReadDerived(userID, id int64, kind string) ([]byte, error) {
 }
 
 // WriteDerived replaces a derived file of the user's book id (temp file, then rename). The caller has checked that
-// the book is the user's.
+// the book is the user's. A book whose content is gone by now (deleted while the caller counted) gets none:
+// ErrNotFound, and a file that landed beside content removed meanwhile is removed again, so a delete never leaves
+// an orphan behind (ids are never reused, so no later delete would remove it).
 func (s Store) WriteDerived(userID, id int64, kind string, content []byte) error {
 	path, err := s.derivedPath(userID, id, kind)
 	if err != nil {
 		return err
 	}
+	if _, err := os.Stat(s.path(userID, id)); errors.Is(err, os.ErrNotExist) {
+		return ErrNotFound
+	}
 	if err := writeFile(path, content); err != nil {
 		return fmt.Errorf("library: write %s of %d: %w", kind, id, err)
+	}
+	if _, err := os.Stat(s.path(userID, id)); errors.Is(err, os.ErrNotExist) {
+		if err := os.Remove(path); err != nil && !errors.Is(err, os.ErrNotExist) {
+			return fmt.Errorf("library: remove %s of deleted %d: %w", kind, id, err)
+		}
+		return ErrNotFound
 	}
 	return nil
 }

@@ -689,6 +689,153 @@
    "text": "deep"
   },
   {
+   "name": "an unknown tag counts as a level: an element inside 24 of them becomes its text",
+   "input": {
+    "tag": "x",
+    "content": {
+     "tag": "x",
+     "content": {
+      "tag": "x",
+      "content": {
+       "tag": "x",
+       "content": {
+        "tag": "x",
+        "content": {
+         "tag": "x",
+         "content": {
+          "tag": "x",
+          "content": {
+           "tag": "x",
+           "content": {
+            "tag": "x",
+            "content": {
+             "tag": "x",
+             "content": {
+              "tag": "x",
+              "content": {
+               "tag": "x",
+               "content": {
+                "tag": "x",
+                "content": {
+                 "tag": "x",
+                 "content": {
+                  "tag": "x",
+                  "content": {
+                   "tag": "x",
+                   "content": {
+                    "tag": "x",
+                    "content": {
+                     "tag": "x",
+                     "content": {
+                      "tag": "x",
+                      "content": {
+                       "tag": "x",
+                       "content": {
+                        "tag": "x",
+                        "content": {
+                         "tag": "x",
+                         "content": {
+                          "tag": "x",
+                          "content": {
+                           "tag": "x",
+                           "content": {
+                            "tag": "span",
+                            "content": "deep"
+                           }
+                          }
+                         }
+                        }
+                       }
+                      }
+                     }
+                    }
+                   }
+                  }
+                 }
+                }
+               }
+              }
+             }
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "rich": [
+    "deep"
+   ],
+   "text": "deep"
+  },
+  {
+   "name": "a list in a list counts as a level: lists nested past 24 levels become one text",
+   "input": [
+    [
+     [
+      [
+       [
+        [
+         [
+          [
+           [
+            [
+             [
+              [
+               [
+                [
+                 [
+                  [
+                   [
+                    [
+                     [
+                      [
+                       [
+                        [
+                         [
+                          [
+                           [
+                            [
+                             "deep",
+                             {
+                              "tag": "span",
+                              "content": "x"
+                             }
+                            ]
+                           ]
+                          ]
+                         ]
+                        ]
+                       ]
+                      ]
+                     ]
+                    ]
+                   ]
+                  ]
+                 ]
+                ]
+               ]
+              ]
+             ]
+            ]
+           ]
+          ]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   ],
+   "rich": [
+    "deepx"
+   ],
+   "text": "deepx"
+  },
+  {
    "name": "numbers and booleans are not content",
    "input": [
     1,

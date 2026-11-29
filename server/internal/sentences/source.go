@@ -84,6 +84,14 @@ func sourceColumns(src *model.SentenceSource) (model.SentenceSource, any) {
 	return *src, book
 }
 
+// ownBook is the stored source_book_id of a source: the book (first
+// argument) only while it is still the user's (second argument). The handler
+// checks the book first, but a delete can commit between that check and the
+// write, after its detach ran; the statement itself then stores no book, as
+// that detach would have (contract `detach`), so a sentence never names a
+// book that is gone and a backup never holds a source it cannot restore.
+const ownBook = `(SELECT id FROM library_books WHERE id = ? AND user_id = ?)`
+
 // AdoptSource gives userID's own sentence sentenceID the source when it has
 // none (contract `merge`: the same text saved again from a book); a sentence
 // with a source keeps it and a pack or another user's sentence is untouched.
@@ -92,10 +100,10 @@ func sourceColumns(src *model.SentenceSource) (model.SentenceSource, any) {
 func AdoptSource(ctx context.Context, sqlDB *sql.DB, userID, sentenceID int64, src model.SentenceSource) (bool, error) {
 	cols, book := sourceColumns(&src)
 	res, err := sqlDB.ExecContext(ctx, `
-		UPDATE sentences SET source_kind = ?, source_book_id = ?, source_title = ?, source_chapter = ?,
+		UPDATE sentences SET source_kind = ?, source_book_id = `+ownBook+`, source_title = ?, source_chapter = ?,
 			source_paragraph = ?, source_start = ?, source_end = ?, updated_at = ?
 		WHERE id = ? AND user_id = ? AND deleted_at IS NULL AND source_kind = ''`,
-		cols.Kind, book, cols.Title, cols.Chapter, cols.Paragraph, cols.Start, cols.End, pack.Now(), sentenceID, userID)
+		cols.Kind, book, userID, cols.Title, cols.Chapter, cols.Paragraph, cols.Start, cols.End, pack.Now(), sentenceID, userID)
 	if err != nil {
 		return false, fmt.Errorf("adopt source of sentence %d: %w", sentenceID, err)
 	}

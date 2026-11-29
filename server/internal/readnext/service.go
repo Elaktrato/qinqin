@@ -443,7 +443,7 @@ func (s Service) writeTallyFile(userID, bookID int64, f tallyFile) {
 	if err == nil {
 		err = s.Books.WriteDerived(userID, bookID, library.DerivedTally, raw)
 	}
-	if err != nil {
+	if err != nil && !errors.Is(err, library.ErrNotFound) { // deleted while counting: nothing to keep
 		log.Printf("readnext: keep the tally of book %d: %v", bookID, err)
 	}
 }

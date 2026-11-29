@@ -18,6 +18,8 @@ frequency pack made from its `term_meta` rows):
   frequency package is built from its frequency pack (`packages/README.md`);
 - an anonymous caller of the public routes (lookup, entry, search, characters, segment) gets none of its senses, rich
   glosses or frequencies, and no headword it made: `GET /api/entries/{id}` of a `y:` entry answers 404; its pictures are served to signed-in users only;
+- a level or sentence pack never resolves a word to a headword it made: a word only the local file has is skipped, so
+  scheme members (`GET /api/schemes/{id}/entries`, the levels package) and pack sentences never name one;
 - a user's backup holds references only, as for every dictionary (`backup/README.md`): never its glosses.
 
 The project never bundles one: the fixture dictionary is the only Yomitan file in the repository.
@@ -47,7 +49,8 @@ language.
 
 Members are read from the zip as they are needed, never unpacked: a term, kanji or meta bank at most 256 MiB, a tag
 bank and `index.json` at most 4 MiB, a picture at most 4 MiB (the bytes read, not the sizes the zip claims), at most
-50 000 members and 5 000 000 term rows, 2 GiB read in all. A member name must be a clean relative path: no `..`, no
+50 000 members and 5 000 000 term rows, 2 GiB read in all (the content hash that spots an unchanged file reads within
+the same caps). A member name must be a clean relative path: no `..`, no
 leading `/`, no `\`, no NUL; only regular files. A file without any `term_bank_*.json` or `kanji_bank_*.json` is refused
 (a frequency or pitch dictionary is a frequency pack).
 
@@ -86,8 +89,8 @@ earlier rows. The senses of a dictionary on an entry keep the order of the rows.
 ## Kanji rows (`mapping.json`, `kanji`)
 
 Format 3: `[character, onyomi, kunyomi, tags, meanings, stats]`; format 1 and 2: `[character, onyomi, kunyomi, tags,
-...meanings]`. The character must be one character (`character`). A row adds one sense to the character entry (a bare
-one is made when there is none): its meanings as glosses, its tags as `tags`, and `rich.info`: `onyomi` and `kunyomi`
+...meanings]`. The character must be one character (`character`). A row adds one sense to the character entry (when
+there is none, the row makes a bare one with key `y:<packId>:<character>`, local like the file's words): its meanings as glosses, its tags as `tags`, and `rich.info`: `onyomi` and `kunyomi`
 (the space-separated readings joined by `, `; absent when empty), one `stat` per stats key in key order (`label`: the
 tag bank's notes of the key, else the key) and `freq` (the first `kanji_meta` `freq` row of the character: its
 `displayValue`, else its value). The readings are not the entry's readings.
@@ -114,7 +117,8 @@ The server sanitises a structured-content item into a **rich gloss**: a list of 
   (or `description`) and `title`; an `img` of anything else is its `alt` or `title` as text, or nothing.
 - **Text** in strings: control characters (but line breaks and tabs) and bidi embedding, override and isolate
   characters are removed; numbers, booleans and null are not content.
-- **Limits**: elements deeper than 24 levels become their text; at most 4 000 nodes and 64 KiB of text per gloss (the
+- **Limits**: elements deeper than 24 levels become their text (an element outside the whitelist and a list directly in a
+  list count as a level too); at most 4 000 nodes and 64 KiB of text per gloss (the
   rest is cut).
 
 The **plain text** of a rich gloss (the stored gloss: cards, search, the one-gloss lists): `rt` and `rp` left out,

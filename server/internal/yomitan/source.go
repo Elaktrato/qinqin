@@ -235,9 +235,13 @@ func (s *Source) ReadIndex() (Index, error) {
 // Fingerprint hashes the members a dictionary import reads (the index,
 // every bank and every picture candidate), names and bytes, in name
 // order; extra is hashed first (the language and the manifest). It reads
-// every member once and does not count against the import's budget.
+// every member once, a picture candidate at most MaxImageBytes (+1, as
+// Image reads it) and a bank at most MaxBankBytes (+1), with a total of its
+// own capped at MaxTotalBytes: a member the import never opens still
+// cannot make it inflate more than the import itself may read.
 func (s *Source) Fingerprint(extra string) (string, error) {
 	h := sha256.New()
+	var total int64
 	fmt.Fprintf(h, "%s\x00", extra)
 	names := append([]string(nil), s.names...)
 	sort.Strings(names)
@@ -250,10 +254,17 @@ func (s *Source) Fingerprint(extra string) (string, error) {
 			return "", fmt.Errorf("%w: %s: %v", pack.ErrInvalidPack, name, err)
 		}
 		fmt.Fprintf(h, "%s\x00", name)
-		_, err = io.Copy(h, io.LimitReader(f, MaxBankBytes+1))
+		limit := MaxBankBytes
+		if name != IndexFile && !bankName.MatchString(name) {
+			limit = MaxImageBytes
+		}
+		n, err := io.Copy(h, io.LimitReader(f, min(limit+1, MaxTotalBytes+1-total)))
 		f.Close()
 		if err != nil {
 			return "", fmt.Errorf("%w: %s: %v", pack.ErrInvalidPack, name, err)
+		}
+		if total += n; total > MaxTotalBytes {
+			return "", tooLarge("the dictionary", MaxTotalBytes)
 		}
 		h.Write([]byte{0})
 	}

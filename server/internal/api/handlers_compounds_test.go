@@ -109,4 +109,14 @@ func TestEntryCompounds(t *testing.T) {
 	if fmt.Sprint(words(other)) != fmt.Sprint(words(body)) {
 		t.Errorf("bob's answer %v differs from alice's %v", words(other), words(body))
 	}
+
+	// A word without a live sense (its dictionary uninstalled, or a local
+	// file that dropped it on re-import) is no compound, as lookup hides it.
+	haoren := lexID(t, sqlDB, "zh", "word", "好人")
+	if _, err := sqlDB.Exec(`UPDATE senses SET deleted_at = '2026-11-29T00:00:00Z' WHERE entry_id = ?`, haoren); err != nil {
+		t.Fatal(err)
+	}
+	if _, body = compoundsOf(t, ts.URL, alice, hao); fmt.Sprint(words(body)) != "map[好:[你好 很好 好好学习]]" {
+		t.Errorf("compounds of 好 with 好人 retired = %s", fmt.Sprint(words(body)))
+	}
 }
