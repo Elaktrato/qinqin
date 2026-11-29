@@ -128,6 +128,18 @@ describe('the mistake notebook', () => {
 		expect(recorded[0]).toMatchObject({ type: 'drill.sample', payload: { item: 'sample-2', grade: 3 } });
 	});
 
+	it('Practise again asks the reloaded notebook, not the round before', async () => {
+		show('practise');
+		expect(await screen.findByText('sample-2')).toBeTruthy();
+		await fireEvent.click(screen.getByRole('button', { name: 'I knew it' }));
+		await fireEvent.click(await screen.findByRole('button', { name: 'See results' }));
+		// sample-2 has left the notebook meanwhile; sample-3 was answered wrong.
+		useHistory([wrongCard, ev(3, 'drill.sample', { item: 'sample-3', mode: 'self', grade: 1 }, 1)]);
+		await fireEvent.click(await screen.findByRole('button', { name: 'Practise again' }));
+		expect(await screen.findByText('sample-3')).toBeTruthy();
+		expect(screen.queryByText('sample-2')).toBeNull();
+	});
+
 	it('a look-alike answer keeps the character asked and the one given', async () => {
 		vi.spyOn(Math, 'random').mockReturnValue(0);
 		vi.spyOn(globalThis, 'fetch').mockImplementation(async () => new Response('', { status: 404 }));
