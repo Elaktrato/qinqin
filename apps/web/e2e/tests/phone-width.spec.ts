@@ -4,7 +4,9 @@
 // Data tab with a pack whose id, attribution and package line are 120
 // characters without a space. A planted overflow fails the guard, so the
 // guard cannot pass vacuously. A new screen adds its path here
-// (docs/wiki/Development.md, "Phone width").
+// (docs/wiki/Development.md, "Phone width"). The entry page and Sources with a
+// Yomitan dictionary's structured content are checked in yomitan.spec.ts, on
+// its own server (#299).
 
 import type { Page } from '@playwright/test';
 import { expect, test } from '../support/fixtures';

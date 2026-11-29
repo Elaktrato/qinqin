@@ -52,9 +52,8 @@ describe('rich glosses', () => {
 		expect(container.querySelector('script')).toBeNull();
 		expect(container.textContent).toContain('alert(1)'); // as text only
 		expect(container.querySelector('td')?.getAttribute('colspan')).toBe('2');
-		const img = container.querySelector('img');
-		expect(img?.getAttribute('src')).toBe('/api/dictionaries/7/media?path=img%2Fa.png');
-		expect(img?.getAttribute('alt')).toBe('a cat');
+		// The picture needs the bearer token: its alt text stands in until the fetch answers.
+		expect(container.querySelector('.rich-alt')?.textContent).toBe('a cat');
 		expect(container.querySelector('.pos')?.getAttribute('title')).toBe('n: noun (common)');
 	});
 

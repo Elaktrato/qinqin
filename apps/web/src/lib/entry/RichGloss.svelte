@@ -3,7 +3,8 @@
 	// from the whitelist (richGloss.ts re-checks every node), never as HTML. A search: link opens the app's search;
 	// an https link opens outside; a picture comes from the server (signed-in users).
 	import type { RichNode } from './richGloss';
-	import { mediaUrl, searchUrl } from './richGloss';
+	import { searchUrl } from './richGloss';
+	import RichImage from './RichImage.svelte';
 	import RichGloss from './RichGloss.svelte';
 	import { t } from '$lib/i18n';
 
@@ -15,14 +16,13 @@
 </script>
 
 {#each nodes as node, i (i)}
-	{#if typeof node === 'string'}{node}{:else if node.tag === 'br'}<br />{:else if node.tag === 'img' && node.path}<img
-			class="rich-img"
-			src={mediaUrl(dictionaryId, node.path)}
-			alt={node.alt ?? ''}
+	{#if typeof node === 'string'}{node}{:else if node.tag === 'br'}<br />{:else if node.tag === 'img' && node.path}<RichImage
+			{dictionaryId}
+			path={node.path}
+			alt={node.alt}
 			title={node.title}
-			loading="lazy"
-			style:width={node.width ? `${node.width}em` : undefined}
-			style:height={node.height ? `${node.height}em` : undefined}
+			width={node.width}
+			height={node.height}
 		/>{:else if node.tag === 'a' && node.href?.startsWith('search:')}<a
 			href={searchUrl(node.href)}
 			lang={node.lang}
@@ -70,11 +70,6 @@
 	}
 	:global(.rich-line-through) {
 		text-decoration: line-through;
-	}
-	.rich-img {
-		max-width: 100%;
-		height: auto;
-		vertical-align: middle;
 	}
 	/* A wide table scrolls inside the gloss, never the page (360 px, #296). */
 	.rich-table {
