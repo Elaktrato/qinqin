@@ -40,6 +40,13 @@ type Result struct {
 	// bopomofo derives for them).
 	Skipped     int
 	Unconverted int
+
+	// A Yomitan import (#299): Unchanged when the file is the stored one
+	// (nothing written); the frequency rows stored as its frequency pack;
+	// the pitch and other meta rows skipped; the pictures stored.
+	Unchanged             bool
+	FreqRows, Pitch, Meta int
+	Media                 int
 }
 
 // registerLanguage auto-registers the manifest's language as a data-only
@@ -64,7 +71,8 @@ func registerLanguage(ctx context.Context, sqlDB *sql.DB, m pack.Manifest) error
 // restamp), so an identical re-import leaves the registry row as it was.
 func upsertDictionary(ctx context.Context, tx *sql.Tx, packID, name, version, language, license, attribution, notice, stamp string) (int64, error) {
 	dictID, _, err := pack.UpsertRegistry(ctx, tx, pack.Registry{Table: "dictionaries", PackID: packID, Stamp: stamp,
-		Columns: pack.TermColumns(name, version, license, attribution, notice, pack.Column{Name: "language", Value: language})})
+		Columns: pack.TermColumns(name, version, license, attribution, notice, pack.Column{Name: "language", Value: language},
+			pack.Column{Name: "local", Value: 0})})
 	if err != nil {
 		return 0, fmt.Errorf("register dictionary %s: %w", packID, err)
 	}
@@ -88,6 +96,10 @@ func Uninstall(ctx context.Context, sqlDB *sql.DB, id int64) error {
 		WHERE dictionary_id = ? AND deleted_at IS NULL`,
 		stamp, stamp, id); err != nil {
 		return fmt.Errorf("uninstall senses of dictionary %d: %w", id, err)
+	}
+	// A dictionary's pictures go with it (a re-import writes them again).
+	if _, err := tx.ExecContext(ctx, `DELETE FROM dictionary_media WHERE dictionary_id = ?`, id); err != nil {
+		return fmt.Errorf("uninstall media of dictionary %d: %w", id, err)
 	}
 	res, err := tx.ExecContext(ctx, `
 		UPDATE dictionaries SET deleted_at = ?, updated_at = ?

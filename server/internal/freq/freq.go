@@ -110,18 +110,35 @@ func Import(ctx context.Context, sqlDB *sql.DB, p *pack.Pack) (Result, error) {
 	if err != nil {
 		return Result{}, fmt.Errorf("%w: frequency pack %s: %w", pack.ErrInvalidPack, m.ID, err)
 	}
-	hash := fingerprint(rows)
-
 	tx, err := pack.BeginWrite(ctx, sqlDB)
 	if err != nil {
 		return Result{}, fmt.Errorf("import frequency pack %s: %w", m.ID, err)
 	}
 	defer tx.Rollback()
+	result, err := write(ctx, tx, m, rows, false)
+	if err != nil {
+		return Result{}, err
+	}
+	if err := tx.Commit(); err != nil {
+		return Result{}, fmt.Errorf("import frequency pack %s: %w", m.ID, err)
+	}
+	return result, nil
+}
 
+// write stores the pack's registry row and, when that wrote, its rows,
+// in tx. local marks the server's own copy of a user's file
+// (docs/contracts/yomitan/README.md, "A local pack").
+func write(ctx context.Context, tx *sql.Tx, m pack.Manifest, rows []row, local bool) (Result, error) {
+	hash := fingerprint(rows)
 	result := Result{Entries: len(rows)}
+	localValue := 0
+	if local {
+		localValue = 1
+	}
 	id, changed, err := pack.UpsertRegistry(ctx, tx, pack.Registry{Table: "frequency_packs", PackID: m.ID, Stamp: pack.Now(),
 		Columns: pack.ManifestColumns(m, pack.Column{Name: "language", Value: m.Language},
 			pack.Column{Name: "content_hash", Value: hash},
+			pack.Column{Name: "local", Value: localValue},
 			pack.Column{Name: "ord", Expr: "(SELECT COALESCE(MAX(ord), 0) + 1 FROM frequency_packs)", InsertOnly: true})})
 	if err != nil {
 		return Result{}, fmt.Errorf("register frequency pack %s: %w", m.ID, err)
@@ -135,10 +152,36 @@ func Import(ctx context.Context, sqlDB *sql.DB, p *pack.Pack) (Result, error) {
 	if err := insertRows(ctx, tx, id, rows); err != nil {
 		return Result{}, fmt.Errorf("import frequency pack %s: %w", m.ID, err)
 	}
-	if err := tx.Commit(); err != nil {
-		return Result{}, fmt.Errorf("import frequency pack %s: %w", m.ID, err)
-	}
 	return result, nil
+}
+
+// ImportLocalYomitanTx stores the term_meta frequency rows of the Yomitan
+// dictionary in dir as the local frequency pack m (a frequency manifest of
+// the dictionary's id, name and terms) inside the dictionary import's
+// transaction. A dictionary without frequency rows registers none, and an
+// earlier local pack of that id is uninstalled.
+func ImportLocalYomitanTx(ctx context.Context, tx *sql.Tx, m pack.Manifest, dir string) (Result, error) {
+	rows, err := readYomitan(dir)
+	if err != nil {
+		return Result{}, fmt.Errorf("%w: frequency rows of %s: %w", pack.ErrInvalidPack, m.ID, err)
+	}
+	if len(rows) == 0 {
+		var id int64
+		err := tx.QueryRowContext(ctx, `SELECT id FROM frequency_packs WHERE pack_id = ? AND local = 1 AND deleted_at IS NULL`, m.ID).Scan(&id)
+		if errors.Is(err, sql.ErrNoRows) {
+			return Result{}, nil
+		}
+		if err != nil {
+			return Result{}, err
+		}
+		stamp := pack.Now()
+		if _, err := tx.ExecContext(ctx, `UPDATE frequency_packs SET deleted_at = ?, updated_at = ? WHERE id = ?`, stamp, stamp, id); err != nil {
+			return Result{}, err
+		}
+		_, err = tx.ExecContext(ctx, `DELETE FROM frequency WHERE pack_id = ?`, id)
+		return Result{}, err
+	}
+	return write(ctx, tx, m, rows, true)
 }
 
 // insertRows writes rows with rank derived from value (already final for
@@ -529,13 +572,15 @@ type PackInfo struct {
 	PackID, Name, Version, Language, License, Attribution, Notice string
 	Ord                                                           int
 	ContentHash                                                   string
+	// Local: the server's own copy of a user's Yomitan file (#299).
+	Local bool
 }
 
 // Packs lists the installed packs in priority order (ord): the first pack
 // with data for a term is the one whose frequency ordering applies.
 func (s Store) Packs(ctx context.Context) ([]PackInfo, error) {
 	rows, err := s.DB.QueryContext(ctx, `
-		SELECT id, pack_id, name, version, language, license, attribution, notice, ord, content_hash
+		SELECT id, pack_id, name, version, language, license, attribution, notice, ord, content_hash, local
 		FROM frequency_packs WHERE deleted_at IS NULL ORDER BY ord, id`)
 	if err != nil {
 		return nil, err
@@ -544,7 +589,7 @@ func (s Store) Packs(ctx context.Context) ([]PackInfo, error) {
 	var out []PackInfo
 	for rows.Next() {
 		var p PackInfo
-		if err := rows.Scan(&p.ID, &p.PackID, &p.Name, &p.Version, &p.Language, &p.License, &p.Attribution, &p.Notice, &p.Ord, &p.ContentHash); err != nil {
+		if err := rows.Scan(&p.ID, &p.PackID, &p.Name, &p.Version, &p.Language, &p.License, &p.Attribution, &p.Notice, &p.Ord, &p.ContentHash, &p.Local); err != nil {
 			return nil, err
 		}
 		out = append(out, p)
@@ -587,7 +632,7 @@ func (s Store) Rows(ctx context.Context, terms []string) ([]Row, error) {
 		rows, err := s.DB.QueryContext(ctx, `
 			SELECT f.term, f.reading, f.rank, f.display, p.id, p.name, p.ord, f.rowid
 			FROM frequency f JOIN frequency_packs p ON p.id = f.pack_id
-			WHERE p.deleted_at IS NULL AND f.term IN (`+pack.Placeholders(len(chunk))+`)
+			WHERE p.deleted_at IS NULL`+pack.LocalCondition(ctx, "p")+` AND f.term IN (`+pack.Placeholders(len(chunk))+`)
 			ORDER BY p.ord, p.id, f.rowid`, args...)
 		if err != nil {
 			return nil, err

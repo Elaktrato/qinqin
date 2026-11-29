@@ -5,6 +5,26 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #299 — Yomitan dictionaries as local packs (contract 51)
+
+- **New `yomitan/`** (rules `yomitan/mapping` and `yomitan/structured-content`; Go `yomitan/contract_test.go`, web
+  `lib/entry/richGloss.contract.test.ts`): a plain Yomitan zip is staged with a manifest written from `index.json`; how
+  term, kanji and meta rows become senses and headwords (new word entries `y:<packId>:<expression>|<reading>`); the
+  structured-content whitelist, its plain text and what a client renders; the fixture dictionary (CC0).
+- **Pack formats:** `yomitan` (a dictionary format) joins the pack manifest's formats (the validation message's list
+  gains it).
+- **`POST /api/admin/packs`:** a zip with `index.json` and no `manifest.json` is a plain Yomitan dictionary; the
+  multipart field `language`, sent before `pack`, chooses its study language. New error `pack_language_required` (422)
+  when neither names one (`auth/errors.json`). A Yomitan file without term or kanji banks is `pack_invalid`.
+- **`GET /api/admin/packs/staged/{token}`:** `progress: {done, total}` while an import that reports it runs.
+- **Sense answers** (`GET /api/entries/{id}` `senseGroups`, `GET /api/lookup` `senses`): `rich` (a Yomitan sense's
+  structured content per gloss, its tag notes, a kanji sense's info), absent for every other sense.
+- **`GET /api/dictionaries`** and **`GET /api/frequency-packs`:** `local` (boolean).
+- **New route `GET /api/dictionaries/{id}/media?path=`** (signed-in users, no access tokens, not cached by the service
+  worker): a picture of a dictionary's structured content.
+- **Local packs:** their senses, rich glosses and frequencies are left out of every answer to a caller without a full
+  session, of the characters list, of the lexicon package and of the data package plan (no `frequency.<id>` package);
+  `packages/README.md` is unchanged otherwise.
 ## #298 — Journal: follow-up questions about a correction (contract 50)
 
 - **New fixture `journal/followups.json`** (Go `followups_contract_test.go`; web `followups.contract.test.ts`): the

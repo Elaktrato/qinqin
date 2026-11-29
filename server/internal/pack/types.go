@@ -78,6 +78,9 @@ type Descriptor struct {
 	// must use it and no other type may ("" the type uses the shared
 	// formats). It must be one of Formats.
 	Format string
+	// LocalColumn: the registry has a local column (#299); a local pack
+	// (the server's own copy of a user's file) builds no data package.
+	LocalColumn bool
 }
 
 // LanguageColumn is the registry column of the type's languages: language,
@@ -99,8 +102,8 @@ func (d Descriptor) LanguageColumn() string {
 // to no entries at import time. docs/contracts/packages/pack-types.json is
 // the clients' copy (TestTableMatchesTheContract).
 var All = []Descriptor{
-	{Type: TypeDictionary, Registry: "dictionaries", Languages: One, Uploadable: true, Package: LexiconPackage},
-	{Type: TypeFrequency, Registry: "frequency_packs", Languages: One, Uploadable: true, Package: "frequency"},
+	{Type: TypeDictionary, Registry: "dictionaries", Languages: One, Uploadable: true, Package: LexiconPackage, LocalColumn: true},
+	{Type: TypeFrequency, Registry: "frequency_packs", Languages: One, Uploadable: true, Package: "frequency", LocalColumn: true},
 	{Type: TypeLevels, Registry: "schemes", Languages: One, Uploadable: true, Package: "levels", RequiresLexicon: true},
 	{Type: TypeSentences, Registry: "sentence_packs", Languages: One, Uploadable: true, Package: "sentences", RequiresLexicon: true},
 	{Type: TypeGrammar, Registry: "grammar_packs", Languages: One, Uploadable: true, Package: "grammar"},
@@ -112,6 +115,15 @@ var All = []Descriptor{
 	{Type: TypeFont, Registry: "font_packs", Languages: None, Uploadable: true, Format: FormatFontSlices},
 	{Type: TypeImages, Registry: "image_packs", Languages: Many, Uploadable: true, Package: "images", Format: FormatImagesSVG},
 	{Type: TypeCourse, Registry: "course_packs", Languages: One, Uploadable: true, Format: FormatCourseJSON},
+}
+
+// NotLocal is the condition, after a WHERE, that leaves the type's local
+// packs out: " AND local = 0" for a registry with a local column, else "".
+func (d Descriptor) NotLocal() string {
+	if d.LocalColumn {
+		return " AND local = 0"
+	}
+	return ""
 }
 
 // Index is the position of typ in All, -1 for an unknown type.

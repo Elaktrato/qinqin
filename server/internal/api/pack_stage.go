@@ -46,11 +46,19 @@ type stagedPack struct {
 	license    string // the licence the import will store; the install request must echo it
 	registryID string // pack id of the registry row the import writes
 
-	status  string
-	result  *packs.Installed
-	summary string
-	errMsg  string
-	warning string
+	status string
+	// progress is the import's (done, total) while it runs (#299).
+	progress *stageProgress
+	result   *packs.Installed
+	summary  string
+	errMsg   string
+	warning  string
+}
+
+// stageProgress is how far a running import is: units done of total.
+type stageProgress struct {
+	Done  int `json:"done"`
+	Total int `json:"total"`
 }
 
 // stageStore is the in-memory registry of staged packs, keyed by token.

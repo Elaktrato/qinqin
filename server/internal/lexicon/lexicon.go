@@ -15,6 +15,7 @@ import (
 	"time"
 
 	"qinqin/internal/lang"
+	"qinqin/internal/pack"
 )
 
 // ErrNotFound reports a lookup that matched no active entry.
@@ -39,11 +40,14 @@ type Reading struct {
 	Pri                int
 }
 
-// Sense is one meaning of an entry as one dictionary gives it.
+// Sense is one meaning of an entry as one dictionary gives it. Rich is
+// the JSON of a Yomitan sense's structured content and tag notes
+// (docs/contracts/yomitan/), "" for none.
 type Sense struct {
 	ID, DictionaryID          int64
 	Ord                       int
 	POS, Tags, Glosses, Xrefs []string
+	Rich                      string
 }
 
 // Entry is one dictionary headword, identified by (Language, Kind, Key).
@@ -178,9 +182,9 @@ func (s Store) put(ctx context.Context, tx *sql.Tx, e *Entry, dictionaryID int64
 		},
 		{
 			name:   "senses",
-			load:   `SELECT ord, pos, tags, glosses, xrefs FROM senses WHERE entry_id = ? AND deleted_at IS NULL AND dictionary_id = ? ORDER BY ord, id`,
+			load:   `SELECT ord, pos, tags, glosses, xrefs, rich FROM senses WHERE entry_id = ? AND deleted_at IS NULL AND dictionary_id = ? ORDER BY ord, id`,
 			retire: `UPDATE senses SET deleted_at = ?, updated_at = ? WHERE entry_id = ? AND deleted_at IS NULL AND dictionary_id = ?`,
-			insert: `INSERT INTO senses (entry_id, dictionary_id, ord, pos, tags, glosses, xrefs, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+			insert: `INSERT INTO senses (entry_id, dictionary_id, ord, pos, tags, glosses, xrefs, rich, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
 			args:   []any{dictionaryID},
 			rows:   senses,
 		},
@@ -756,9 +760,9 @@ func (s Store) loadChunk(ctx context.Context, ids []any, byID map[int64]*Entry) 
 	}
 
 	rows, err = s.DB.QueryContext(ctx, `
-		SELECT s.entry_id, s.id, s.dictionary_id, s.ord, s.pos, s.tags, s.glosses, s.xrefs
+		SELECT s.entry_id, s.id, s.dictionary_id, s.ord, s.pos, s.tags, s.glosses, s.xrefs, s.rich
 		FROM senses s
-		JOIN dictionaries d ON d.id = s.dictionary_id AND d.deleted_at IS NULL
+		JOIN dictionaries d ON d.id = s.dictionary_id AND d.deleted_at IS NULL`+pack.LocalCondition(ctx, "d")+`
 		WHERE s.entry_id IN (`+in+`) AND s.deleted_at IS NULL
 		ORDER BY s.entry_id, s.dictionary_id, s.ord, s.id`, ids...)
 	if err != nil {
@@ -770,7 +774,7 @@ func (s Store) loadChunk(ctx context.Context, ids []any, byID map[int64]*Entry) 
 			sn                        Sense
 			pos, tags, glosses, xrefs string
 		)
-		if err := rows.Scan(&entryID, &sn.ID, &sn.DictionaryID, &sn.Ord, &pos, &tags, &glosses, &xrefs); err != nil {
+		if err := rows.Scan(&entryID, &sn.ID, &sn.DictionaryID, &sn.Ord, &pos, &tags, &glosses, &xrefs, &sn.Rich); err != nil {
 			return err
 		}
 		for _, l := range []struct {
@@ -878,7 +882,7 @@ func encodeChildren(e *Entry) (forms, readings, senses [][]string, err error) {
 			}
 			row = append(row, v)
 		}
-		senses = append(senses, row)
+		senses = append(senses, append(row, sn.Rich))
 	}
 	return forms, readings, senses, nil
 }

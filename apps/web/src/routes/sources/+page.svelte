@@ -40,6 +40,14 @@
 	const features = featureCredits(coreFeatures, coreCredits);
 
 	let dictionaries = $state<Dictionary[]>([]);
+
+	// The local packs (#299, docs/contracts/yomitan/): the server's own copies of a user's Yomitan files.
+	function localNames(list: readonly { name: string; local?: boolean }[]): string {
+		return list
+			.filter((p) => p.local)
+			.map((p) => p.name)
+			.join(', ');
+	}
 	let loading = $state(true);
 	let error = $state('');
 	const dictionaryTable = $derived(packTable('dictionaries', dictionaries));
@@ -391,6 +399,8 @@
 				</table>
 			</div>
 			{@render notes(dictionaryTable)}
+			{@const local = localNames(dictionaries)}
+			{#if local}<p class="notice local">{t('sources.local.note', { names: local })}</p>{/if}
 		{/if}
 
 		<p class="notice">
@@ -437,6 +447,8 @@
 				</table>
 			</div>
 			{@render notes(frequencyTable)}
+			{@const localFrequency = localNames(frequencyPacks)}
+			{#if localFrequency}<p class="notice local">{t('sources.local.note', { names: localFrequency })}</p>{/if}
 		{/if}
 
 		<p class="notice">

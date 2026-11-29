@@ -260,6 +260,10 @@
 		"access": "public"
 	},
 	{
+		"pattern": "GET /api/dictionaries/{id}/media",
+		"access": "user"
+	},
+	{
 		"pattern": "GET /api/drills/counters",
 		"access": "user"
 	},

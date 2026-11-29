@@ -4,7 +4,7 @@
 
 Accepted
 
-Touched by: #179, #182, #216, #221, #274. A merge from one of these issues that changes what this record names updates the record.
+Touched by: #179, #182, #216, #221, #274, #299. A merge from one of these issues that changes what this record names updates the record.
 
 ## Context
 
@@ -44,6 +44,10 @@ types. #179 decided against a pack type (its plan's Ruling): the Chinese measure
   data row is stored (`TestReimportOfAChangedPackStoresTheChange`).
 - **Pack transactions take the write lock first** (`BeginWrite`): a transaction that read before writing
   failed with SQLITE_BUSY when another connection (the data package builder) committed in between.
+- **Local packs** (#299): a registry with `LocalColumn` in the table (dictionaries, frequency) has a `local` column; a
+  local pack (a Yomitan dictionary, the server's own copy of a user's file) builds no data package (`Descriptor.NotLocal`
+  in the plan) and is hidden from callers marked `pack.HideLocal` (anonymous callers of public routes). The format
+  `yomitan` is a shared dictionary format, not a type.
 - **Each type's not-found error** is `NotFound("<text>")`: its own text and identity, and a
   `pack.ErrNotFound`.
 

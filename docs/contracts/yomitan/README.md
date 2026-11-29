@@ -1,0 +1,130 @@
+# Yomitan dictionaries (#299)
+
+How a [Yomitan](https://github.com/yomidevs/yomitan) dictionary (a zip of `index.json` and JSON banks) becomes a qinqin
+dictionary, how its structured content is kept safe, and how clients show it. Fixtures: `mapping.json` (rule
+`yomitan/mapping`; Go `server/internal/yomitan/contract_test.go`; web `apps/web/src/lib/entry/richGloss.contract.test.ts`)
+and `structured-content.json` (rule `yomitan/structured-content`; the same tests). The fixture dictionary the tests
+import is `server/internal/yomitan/testdata/fixture/` (written for the tests, CC0 1.0).
+
+## A local pack
+
+A Yomitan dictionary is the **user's own file**: a dictionary pack of format `yomitan`, installed by an administrator
+through the staged upload with its licence review, is a **local pack** (`local` on its registry row, and on the
+frequency pack made from its `term_meta` rows):
+
+- the Sources page credits it with its attribution (`GET /api/dictionaries` answers `local: true`) and says it is the
+  server's own copy;
+- it is never in a data package: the lexicon package has no sense of it and no headword it made (`y:` keys), and no
+  frequency package is built from its frequency pack (`packages/README.md`);
+- an anonymous caller of the public routes (lookup, entry, search, characters, segment) gets none of its senses, rich
+  glosses or frequencies; its pictures are served to signed-in users only;
+- a user's backup holds references only, as for every dictionary (`backup/README.md`): never its glosses.
+
+The project never bundles one: the fixture dictionary is the only Yomitan file in the repository.
+
+## The pack
+
+An administrator uploads the **plain Yomitan zip**. A zip with `index.json` and no `manifest.json` at its top is staged
+as a pack of two files, `manifest.json` (written from `index.json`, below) and `dictionary.zip` (the upload, not
+unpacked). A pack with its own `manifest.json` of format `yomitan` holds the Yomitan files unpacked beside it or exactly
+one `.zip` of them (for `qinqin seed`). The upload's multipart field `language` (before the file) chooses the study
+language.
+
+### The manifest from `index.json` (`mapping.json`, `index`)
+
+| Field | From |
+|---|---|
+| `id` | `yomitan-` + the title's ASCII letters and digits in lower case, other runs as one `-`, at most 48 characters; a title without any: `yomitan-` + the first 12 hex digits of its SHA-256 |
+| `name` | `title` (required) |
+| `version` | `revision` with every run of characters outside `A-Z a-z 0-9 . _ -` as one `-`, trimmed of `-`; empty: `1` |
+| `language` | the upload's `language`, else `sourceLanguage` (lower case); neither: refused (`language_required`, the API's `pack_language_required`); not a language code: refused (`language`) |
+| `license` | the fixed `license` of the fixture: Yomitan's index has no licence field |
+| `attribution` | `attribution`, else `author`, else the title |
+| `notice` | `description` when it passes the notice rule (`packages/README.md`), then the `url` as a link when it is `https://`, the two separated by a blank line |
+| `format` | `yomitan`; `index.json` `format` (or `version`) must be 1, 2 or 3 (`format`) |
+
+### Limits
+
+Members are read from the zip as they are needed, never unpacked: a term, kanji or meta bank at most 256 MiB, a tag
+bank and `index.json` at most 4 MiB, a picture at most 4 MiB (the bytes read, not the sizes the zip claims), at most
+50 000 members and 5 000 000 term rows, 2 GiB read in all. A member name must be a clean relative path: no `..`, no
+leading `/`, no `\`, no NUL; only regular files. A file without any `term_bank_*.json` or `kanji_bank_*.json` is refused
+(a frequency or pitch dictionary is a frequency pack).
+
+## Term rows (`mapping.json`, `terms`)
+
+Banks are read in the order of their number (`term_bank_2.json` before `term_bank_10.json`), rows in file order.
+Format 3 rows are `[expression, reading, definitionTags, rules, score, glossary, sequence, termTags]`; format 1 and 2
+rows are `[expression, reading, tags, rules, score, ...glosses]`. A row that is not a list, has too few cells
+(`cells`), an empty or non-string expression (`expression`) or a glossary that is not a list (`glossary`) refuses the
+pack, naming the bank and the row.
+
+- **Reading**: an empty reading is the expression.
+- **Glosses**, one per glossary item: a string; `{type: "text", text}`; `{type: "structured-content", content}` as its
+  plain text, its tree in `rich`; `{type: "image", path, ...}` as its `description`, `title` or `alt` (none: dropped),
+  an `img` node in `rich`. `[term, [rules]]` (a deinflection) and unknown items are skipped. A row without a gloss
+  gives no sense.
+- **Tags** (space-separated): a definition tag whose tag-bank category is `partOfSpeech` is a `pos`; the other
+  definition tags, then the term tags, are `tags`. `tagNotes` holds the tag bank's notes of each. `rules`, `score`
+  and `sequence` are not stored.
+- **rich**: one element per gloss, `null` for a plain one (a structured gloss without any element is plain too); no
+  structured gloss at all: no `rich`.
+
+### Headwords
+
+A row attaches to the live **word entry** of the language that has a written form equal to the expression and a
+reading whose normalised value equals the reading's (for a kana-only row, where expression and reading are equal: such
+a reading, and no form or a form equal to it). Of several, the highest `pri` wins, then the lowest id, an entry not
+made by this dictionary first. Otherwise the row makes a word entry with key `y:<packId>:<expression>|<reading>`, the
+expression as its form and the reading as its reading (`kana` for Japanese, `pinyin` for Chinese, none for other
+languages; the language pack's derived readings follow). Each row adds one sense to its entry, after the senses of
+earlier rows. The senses of a dictionary on an entry keep the order of the rows.
+
+## Kanji rows (`mapping.json`, `kanji`)
+
+Format 3: `[character, onyomi, kunyomi, tags, meanings, stats]`; format 1 and 2: `[character, onyomi, kunyomi, tags,
+...meanings]`. The character must be one character (`character`). A row adds one sense to the character entry (a bare
+one is made when there is none): its meanings as glosses, its tags as `tags`, and `rich.info`: `onyomi` and `kunyomi`
+(the space-separated readings joined by `, `; absent when empty), one `stat` per stats key in key order (`label`: the
+tag bank's notes of the key, else the key) and `freq` (the first `kanji_meta` `freq` row of the character: its
+`displayValue`, else its value). The readings are not the entry's readings.
+
+## Meta rows
+
+`term_meta` `freq` rows are stored as a **frequency pack** with the dictionary's id (`frequency/README.md`, the
+`yomitan-freq` rules: `index.json`'s `frequencyMode`), local like the dictionary; a file without them has none.
+`pitch` and `ipa` rows are counted and skipped. `kanji_meta` `freq` rows go to the kanji sense (above).
+
+## Structured content (`structured-content.json`)
+
+The server sanitises a structured-content item into a **rich gloss**: a list of nodes, each a string or an element
+`{tag, content?, lang?, title?, style?, colSpan?, rowSpan?, href?, path?, width?, height?, alt?}`.
+
+- **Tags**: `br ruby rt rp span div ol ul li table thead tbody tfoot tr td th details summary a img`. An unknown tag is
+  replaced by its content; `script` and `style` give nothing. An element left without content is dropped (`br` and
+  `img` excepted).
+- **Kept**: `lang` (a language code), `title` (text, at most 200 characters), `style` — of Yomitan's style object only
+  `fontWeight: bold` (`bold`), `fontStyle: italic` (`italic`) and `textDecorationLine` `underline` / `line-through`
+  — `colSpan`/`rowSpan` on `td`/`th` (1–20), an `a`'s `href` when it is `https://` (kept) or a Yomitan query
+  `?query=<term>` (`search:<term>`; an `a` without a kept href is a `span`), an `img` whose `path` is a stored picture of
+  the zip with `width`/`height` in em (`sizeUnits` `px`, the default, divided by 16; clamped to 0.5–40) and its `alt`
+  (or `description`) and `title`; an `img` of anything else is its `alt` or `title` as text, or nothing.
+- **Text** in strings: control characters (but line breaks and tabs) and bidi embedding, override and isolate
+  characters are removed; numbers, booleans and null are not content.
+- **Limits**: elements deeper than 24 levels become their text; at most 4 000 nodes and 64 KiB of text per gloss (the
+  rest is cut).
+
+The **plain text** of a rich gloss (the stored gloss: cards, search, the one-gloss lists): `rt` and `rp` left out,
+`br` a space, the blocks (`div li tr td th ol ul table details summary`) separated by `; `, an `img` its `alt` or
+`title`, white space collapsed, at most 500 characters and then `…`. When the content has elements marked `data:
+{content: "glossary"}` (the convention of the large JMdict conversions), the text is only theirs: each of their list
+items (or the element itself when it has none), by `; `.
+
+### Clients (`client`)
+
+A client renders a rich gloss through the same whitelist, never as HTML: an element outside it gives its content,
+fields outside it are dropped, an `a` whose `href` is not `https://` or `search:<term>` is a `span`, an `img` whose
+`path` is not a clean relative path is its `alt` (else nothing), `colSpan`/`rowSpan` outside 1–20 are dropped. A
+`search:` link opens the app's search for the term; an `https://` link opens outside the app. A picture is
+`GET /api/dictionaries/{dictionaryId}/media?path=<path>` (signed-in users). The entry page and the lookup popup show
+rich glosses; everything else shows the plain glosses.

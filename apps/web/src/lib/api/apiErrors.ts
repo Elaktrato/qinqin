@@ -142,6 +142,7 @@ export const API_ERROR_KEYS: Readonly<Record<string, MessageKey>> = {
 	language_in_use: 'apiError.languageInUse',
 	pack_invalid: 'apiError.packInvalid',
 	pack_type_unsupported: 'apiError.packTypeUnsupported',
+	pack_language_required: 'apiError.packLanguageRequired',
 	pack_staged: 'apiError.packStaged',
 	pack_import_running: 'apiError.packImportRunning',
 	import_busy: 'apiError.importBusy',

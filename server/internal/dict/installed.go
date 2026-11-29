@@ -13,13 +13,16 @@ import (
 type Installed struct {
 	ID                                                            int64
 	Name, Version, License, Attribution, Notice, PackID, Language string
+	// Local: the server's own copy of a user's Yomitan file
+	// (docs/contracts/yomitan/README.md, "A local pack").
+	Local bool
 }
 
-const installedColumns = `id, name, version, license, attribution, notice, pack_id, language`
+const installedColumns = `id, name, version, license, attribution, notice, pack_id, language, local`
 
 func scanInstalled(row interface{ Scan(...any) error }) (Installed, error) {
 	var d Installed
-	err := row.Scan(&d.ID, &d.Name, &d.Version, &d.License, &d.Attribution, &d.Notice, &d.PackID, &d.Language)
+	err := row.Scan(&d.ID, &d.Name, &d.Version, &d.License, &d.Attribution, &d.Notice, &d.PackID, &d.Language, &d.Local)
 	return d, err
 }
 

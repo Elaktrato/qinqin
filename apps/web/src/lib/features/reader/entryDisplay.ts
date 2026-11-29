@@ -1,6 +1,7 @@
 // What an entry card in the lookup popup shows, derived from one lookup
 // result. Pure, so the display rules are tested without rendering.
 import { t } from '$lib/i18n';
+import { parseSenseRich, richGlossesFor, type RichInfo, type RichNode } from '$lib/entry/richGloss';
 import { formatNumber } from '$lib/i18n/format';
 import type { LookupResult } from '$lib/api/types';
 import { formatReading } from '$lib/languages/format';
@@ -88,6 +89,10 @@ export function dictionaryNames(r: LookupResult): string[] {
 export interface PopupSense extends Sense {
 	mark: SenseMark | null;
 	folded: boolean;
+	/** The rich tree of each shown gloss of a Yomitan sense (#299), null for a plain one. */
+	richGlosses: (RichNode[] | null)[];
+	/** A Yomitan kanji sense's info lines, on its first unit only. */
+	info: RichInfo[];
 }
 
 /** shownSenses are the senses with something to show, in display order: slang and vulgar units last. */
@@ -97,7 +102,9 @@ export function shownSenses(r: LookupResult): PopupSense[] {
 		glosses: u.glosses,
 		xrefs: u.firstOfSense ? u.of.xrefs : [],
 		mark: u.mark,
-		folded: u.folded
+		folded: u.folded,
+		richGlosses: richGlossesFor(u.of, u.glosses),
+		info: u.firstOfSense ? parseSenseRich(u.of.rich).info : []
 	}));
 }
 

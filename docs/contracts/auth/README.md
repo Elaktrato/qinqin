@@ -201,7 +201,7 @@ credentials -> [mfa] -> [password change] -> [enrolment] -> full.
   with another method), `range_not_satisfiable`, `precondition_failed`, `not_implemented`,
   `workspace_not_found` (every workspace 404 that answered text; sync and token creation keep `not_found`),
   `workspace_exists`, `last_workspace`, `language_unknown`, `language_built_in`, `language_in_use`,
-  `pack_invalid`, `pack_type_unsupported`, `pack_staged`, `pack_import_running`, `import_busy`, `book_exists`,
+  `pack_invalid`, `pack_type_unsupported`, `pack_language_required`, `pack_staged`, `pack_import_running`, `import_busy`, `book_exists`,
   `bookmark_limit`, `highlight_limit`, `highlight_overlap` (with `existingId`), `epub_unreadable`,
   `language_mismatch` (with `workspaceLanguage`, `bookLanguage`), `source_unavailable`,
   `source_language_unavailable`, `licence_mismatch` (installing a staged pack with another

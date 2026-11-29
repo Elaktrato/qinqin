@@ -1,0 +1,4 @@
+[
+  ["猫", "freq", 1300],
+  ["学", "freq", {"value": 60, "displayValue": "60"}]
+]
