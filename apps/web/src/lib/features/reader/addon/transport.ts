@@ -60,7 +60,9 @@ export function addonFetch(base: typeof fetch, credentials: Credentials): typeof
 		const method = init?.method ?? 'GET';
 		if (path === null || !path.startsWith('/api/') || path.includes('\\')) return Promise.reject(new AddonBlockedError('this URL'));
 		const pathname = path.split(/[?#]/, 1)[0];
-		if (pathname.split('/').some((s) => s === '.' || s === '..')) return Promise.reject(new AddonBlockedError('this URL'));
+		// The path the browser will request must be the path checked: a dot segment, plain or percent-encoded (%2e), is
+		// resolved by the URL parser into another route, so a path the parser changes at all is refused.
+		if (new URL(pathname, 'https://addon.invalid').pathname !== pathname) return Promise.reject(new AddonBlockedError('this URL'));
 		if (routeOf(method, pathname) === null) return Promise.reject(new AddonBlockedError(`${method} ${pathname}`));
 		const { server, token } = credentials();
 		if (server === '' || token === '') return Promise.reject(new AddonBlockedError('requests before sign-in'));

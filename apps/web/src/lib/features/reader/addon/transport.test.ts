@@ -63,7 +63,10 @@ describe('addonFetch', () => {
 		['an absolute URL', 'https://elsewhere.example/api/lookup', 'GET'],
 		['a protocol-relative URL', '//elsewhere.example/api/lookup', 'GET'],
 		['a non-API path', '/hanzi/U732B.json', 'GET'],
-		['a path that climbs out', '/api/../api/auth/me', 'GET']
+		['a path that climbs out', '/api/../api/auth/me', 'GET'],
+		['a percent-encoded climb (fetch resolves it to /api/sentences)', '/api/entries/%2e%2e/sentences', 'POST'],
+		['a mixed-case encoded climb', '/api/rows/%2E%2e', 'DELETE'],
+		['an encoded dot segment', '/api/rows/%2e', 'GET']
 	])('refuses %s before any request', async (_name, path, method) => {
 		const base = vi.fn(async () => ok());
 		const f = addonFetch(base as unknown as typeof fetch, () => ({ server, token: 'qq_pat_x' }));
