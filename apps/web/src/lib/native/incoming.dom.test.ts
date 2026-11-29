@@ -89,4 +89,19 @@ describe('startIncoming', () => {
 		await vi.waitFor(() => expect(open).toHaveBeenCalledOnce());
 		expect(open).toHaveBeenCalledWith('/search?q=two');
 	});
+
+	// Capacitor's bridge.reset() (onPageStarted, on the UI thread) can land after a page served by the service worker
+	// has already called addListener, which wipes it: the shell also fires a window event, which no reset clears (#352).
+	it('a warm start announced by the window event is taken even when the plugin listener was wiped', async () => {
+		const shell = fake([[], [{ kind: 'text', value: '你好 world' }]]);
+		const open = vi.fn();
+		const h = startIncoming({ ready: () => true, open });
+		await vi.waitFor(() => expect(shell.takeIncoming).toHaveBeenCalledTimes(1));
+		window.dispatchEvent(new Event('qinqinIncoming'));
+		await vi.waitFor(() => expect(open).toHaveBeenCalledWith('/search?q=' + encodeURIComponent('你好 world')));
+		h.stop();
+		window.dispatchEvent(new Event('qinqinIncoming'));
+		await Promise.resolve();
+		expect(shell.takeIncoming).toHaveBeenCalledTimes(2);
+	});
 });
