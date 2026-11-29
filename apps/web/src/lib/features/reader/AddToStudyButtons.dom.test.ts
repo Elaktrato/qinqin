@@ -412,6 +412,17 @@ describe('Save this sentence (#279)', () => {
 		expect(getEntry).not.toHaveBeenCalled();
 	});
 
+	it('the automatic mode never runs where the host turns it off (the browser add-on, #58)', async () => {
+		studied();
+		withSettings({ reader: { saveSentences: true } });
+		mount({ autoSave: false });
+		await screen.findByRole('button', { name: 'Save this sentence for 学' });
+		await tick();
+		await tick();
+		expect(addSentence).not.toHaveBeenCalled();
+		expect(getEntry).not.toHaveBeenCalled();
+	});
+
 	it('a failed automatic save shows no error', async () => {
 		studied();
 		vi.mocked(addSentence).mockRejectedValue(new Error('offline'));

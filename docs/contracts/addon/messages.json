@@ -1,7 +1,7 @@
 {
 	"version": 1,
 	"rule": "addon/messages",
-	"doc": "The postMessage shapes between the add-on's content script (in the page) and its frame (README, 'The frame messages'). toFrame: what the frame accepts from the page (parseFrameMessage); toPage: what the page accepts from the frame (parsePageMessage). A valid message decodes to `parsed` (members the type does not name are dropped); an invalid one is ignored (null). sentence: 1 to 200 code points; offset: an integer code-point index inside it; rectangles: finite numbers, w and h not negative; shown: integers 0 <= start < end; popups: at most 8 rectangles. web: lib/features/reader/addon/protocol.test.ts.",
+	"doc": "The postMessage shapes between the add-on's content script (in the page) and its frame (README, 'The frame messages'). toFrame: what the frame accepts from the page (parseFrameMessage); toPage: what the page accepts from the frame (parsePageMessage). A valid message decodes to `parsed` (members the type does not name are dropped); an invalid one is ignored (null). sentence: 1 to 200 code points; offset: an integer code-point index inside it; rectangles: finite numbers, w and h not negative; shown: integers 0 <= start < end; popups: at most 8 rectangles. toBackground: what the add-on's background accepts over runtime.sendMessage (parseWorkerMessage; README 'The frame key'): a key is 32 lower-case hex digits. pageSettings: the background's answer and push to the content script (parsePageSettingsMessage); an unknown trigger reads as shift. web: lib/features/reader/addon/protocol.test.ts, worker.test.ts.",
 	"limits": { "sentenceMax": 200, "rectsMax": 8 },
 	"toFrame": {
 		"valid": [
@@ -73,6 +73,30 @@
 					]
 				}
 			}
+		]
+	},
+	"toBackground": {
+		"valid": [
+			{ "name": "register a frame key", "message": { "qinqin": 1, "type": "registerFrame", "key": "0123456789abcdef0123456789abcdef" }, "parsed": { "qinqin": 1, "type": "registerFrame", "key": "0123456789abcdef0123456789abcdef" } },
+			{ "name": "claim a frame key", "message": { "qinqin": 1, "type": "claimFrame", "key": "0123456789abcdef0123456789abcdef", "extra": true }, "parsed": { "qinqin": 1, "type": "claimFrame", "key": "0123456789abcdef0123456789abcdef" } },
+			{ "name": "the page settings", "message": { "qinqin": 1, "type": "pageSettings" }, "parsed": { "qinqin": 1, "type": "pageSettings" } }
+		],
+		"invalid": [
+			{ "name": "a short key", "message": { "qinqin": 1, "type": "claimFrame", "key": "abc" } },
+			{ "name": "an upper-case key", "message": { "qinqin": 1, "type": "registerFrame", "key": "0123456789ABCDEF0123456789ABCDEF" } },
+			{ "name": "no key", "message": { "qinqin": 1, "type": "claimFrame" } },
+			{ "name": "no marker", "message": { "type": "pageSettings" } },
+			{ "name": "a frame message", "message": { "qinqin": 1, "type": "close" } }
+		]
+	},
+	"pageSettings": {
+		"valid": [
+			{ "name": "set up, Alt", "message": { "qinqin": 1, "type": "pageSettings", "configured": true, "trigger": "alt" }, "parsed": { "configured": true, "trigger": "alt" } },
+			{ "name": "not set up, an unknown trigger", "message": { "qinqin": 1, "type": "pageSettings", "configured": false, "trigger": "meta" }, "parsed": { "configured": false, "trigger": "shift" } }
+		],
+		"invalid": [
+			{ "name": "configured not a boolean", "message": { "qinqin": 1, "type": "pageSettings", "configured": "yes", "trigger": "alt" } },
+			{ "name": "another type", "message": { "qinqin": 1, "type": "ready", "configured": true } }
 		]
 	}
 }

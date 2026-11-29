@@ -36,7 +36,8 @@
 		place = null,
 		hold,
 		stateLine = null,
-		first = false
+		first = false,
+		autoSave = true
 	}: {
 		result: LookupResult;
 		/** The workspace the card goes to: the book's. */
@@ -51,6 +52,8 @@
 		stateLine?: string | null;
 		/** The first result of the popup (the one a lookup records). */
 		first?: boolean;
+		/** Whether the workspace's automatic sentence saving may run here; the browser add-on's frame says false (#58). */
+		autoSave?: boolean;
 	} = $props();
 
 
@@ -202,7 +205,7 @@
 					entryKind: result.kind,
 					inStudyAtOpen: inStudy
 				});
-				if (auto) void saveSentence(true);
+				if (auto && autoSave) void saveSentence(true);
 			},
 			() => {
 				if (stale) return;

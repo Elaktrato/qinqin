@@ -49,6 +49,8 @@
 			paragraph: string | null;
 			/** The paragraph's place in a library book (#280); null outside one. */
 			place?: BookPlace | null;
+			/** Whether the automatic sentence saving may run (absent: true; the browser add-on: false). */
+			autoSave?: boolean;
 			hold: (on: boolean) => void;
 			/** The word-state line of an entry (word highlighting on), else absent. */
 			stateLine?: ((entryId: number) => string) | null;
@@ -168,6 +170,7 @@
 			workspaceId={study.workspaceId}
 			paragraph={study.paragraph}
 			place={study.place ?? null}
+			autoSave={study.autoSave ?? true}
 			hold={study.hold}
 			stateLine={study.stateLine ? study.stateLine(result.entryId) : null}
 			{first}

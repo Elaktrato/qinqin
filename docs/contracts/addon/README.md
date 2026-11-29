@@ -25,9 +25,14 @@ The content script cuts the sentence around the hovered character (the reader's 
 most 200 code points) and hands the add-on's frame **only that sentence**, the hovered code-point offset in it and
 the character's rectangle (`messages.json`, `point`). The frame sends the server what the reader sends: the 12
 code points from the offset (`GET /api/lookup`, `LOOKUP_WINDOW`), dictionary text for nested lookups, and the
-sentence itself only when the learner adds the word or saves the sentence (`POST /api/entries/{id}/sentences`). A
-sentence saved from a page has **no source** (#280's source is a library book place); the page's address, title
-and other text are never sent.
+sentence itself only when the learner adds the word or saves the sentence (`POST /api/entries/{id}/sentences`). The
+workspace's automatic sentence saving (`reader.saveSentences`, `reader/README.md` "Saved sentences") **never runs in
+the add-on**: a hover is not an action. A sentence saved from a page has **no source** (#280's source is a library
+book place); the page's address, title and other text are never sent.
+
+The content script never reads the stored settings (they hold the token): it asks the add-on's background whether
+the add-on is set up and for the trigger key (`pageSettings`, below), and the background sends every tab that much,
+and only that, when the settings change. The token lives in the add-on's storage and its frame page only.
 
 ## The origins (`origins.json`)
 
@@ -62,10 +67,36 @@ The content script (in the page) and the frame (the add-on's `frame.html` in an 
 talk over a private `MessageChannel`. The content script opens the frame at `frame.html#<key>` (16 random bytes,
 hex) and, once it has loaded, posts `{"qinqin": 1, "type": "connect", "key": <key>}` with one `MessagePort` to the
 frame's window, targeted at the add-on's origin. The frame takes the first such message that comes from its parent
-with its own key and ignores every other (the page cannot read the frame's URL, so it cannot forge the key); after
-that both sides only read their port, never `window` messages. Every message on the port is `{"qinqin": 1, "type": ..., ...}`; a message of another shape is
+with its own key and ignores every other; after that both sides only read their port, never `window` messages.
+Knowing the key proves nothing by itself (a page that embeds `frame.html` chooses it), so the frame also checks it
+with the add-on's background (next section) before it reads the settings or starts a session. Every message on the port is `{"qinqin": 1, "type": ..., ...}`; a message of another shape is
 ignored. `messages.json` lists valid and invalid messages of each type; `parseFrameMessage` and
 `parsePageMessage` (`addon/protocol.ts`) decode them.
+
+### The frame key
+
+`frame.html` must be web-accessible (the content script puts it in the page), so any page could embed it with a key
+of its own and post the connect message as its parent. The key therefore counts only when the add-on's own content
+script registered it with the add-on's **background** (Chromium: a service worker; Firefox: a background script),
+over `runtime.sendMessage`, which no web page can call:
+
+- `{"qinqin": 1, "type": "registerFrame", "key": <key>}`, from the content script, on every load of its frame and
+  before it posts the connect message. The background keeps the key in `storage.session` with the tab; it refuses a
+  sender without a tab or on one of the add-on's own pages.
+- `{"qinqin": 1, "type": "claimFrame", "key": <key>}`, from the frame when the connect message arrives. `true` only
+  for a registered key, **once**, at most 30 s after it was registered, from the add-on's `frame.html` and, when the
+  browser names one, in the tab that registered it. On `false` the frame closes the port and does nothing more: no
+  settings read, no token, no session, no answer.
+- `{"qinqin": 1, "type": "pageSettings"}`, from the content script: `{"qinqin": 1, "type": "pageSettings",
+  "configured": <bool>, "trigger": "shift"|"alt"|"ctrl"|"none"}`. The background sends the same message to every
+  tab when the settings change.
+
+A key is `^[0-9a-f]{32}$`; any other message is not the background's and gets no answer. Chromium also marks the
+web-accessible resources `use_dynamic_url`, so a page cannot load `frame.html` by the add-on's published id at all
+(the content script's own frame still loads). Firefox has no such option (its origin is per installation); the key
+check above is the guard there, and it holds alone in Chromium too.
+
+### The messages on the port
 
 Page to frame:
 

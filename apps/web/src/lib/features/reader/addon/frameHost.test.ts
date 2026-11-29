@@ -44,7 +44,7 @@ describe('FrameHost', () => {
 		expect(lookup).toHaveBeenCalledWith('zh', '我是大学生。', 3, undefined, expect.any(AbortSignal));
 		expect(host.stack.frames).toHaveLength(1);
 		expect(host.stack.frames[0]).toMatchObject({ depth: 1, anchor, text: '学生', offset: 3 });
-		expect(host.info).toMatchObject({ mode: 'hover', lang: 'zh', textLang: 'zh-Hans', paragraph: '我是大学生。', source: null });
+		expect(host.info).toMatchObject({ mode: 'hover', lang: 'zh', textLang: 'zh-Hans', paragraph: '我是大学生。', source: null, autoSave: false });
 		expect(posted).toEqual([{ type: 'shown', start: 3, end: 5 }]);
 	});
 

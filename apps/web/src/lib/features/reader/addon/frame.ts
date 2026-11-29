@@ -1,7 +1,9 @@
 // The add-on's frame page (#58): the reader's lookup popups in an extension page that the content script puts over
 // the page. It runs the web app's own app context and session (record 0009) for the lookup workspace, with the
 // transport pointed at the learner's server (transport.ts), and talks to the content script over a MessagePort it
-// accepts once, from its parent, with the key in its own URL (the page cannot read a frame's URL).
+// accepts once, from its parent, with the key in its own URL. frame.html is web-accessible, so a page can embed it
+// with a key of its own: the frame reads no settings and starts no session until the background (worker.ts) confirms
+// that the add-on's content script registered that key.
 
 import { mount } from 'svelte';
 import { lookupAt } from '$lib/api/lookup';
@@ -48,20 +50,23 @@ export function popupRects(root: ParentNode): Rect[] {
 
 /** startFrame boots the frame page into `target`. */
 export async function startFrame(browser: AddonBrowser, target: HTMLElement, win: Window): Promise<void> {
-	let port: MessagePort | null = null;
+	applyStartupTheme(null);
+	const key = frameKey(win.location);
+	const port = await new Promise<MessagePort>((resolve) => acceptPort(win, key, resolve));
+	// The parent knowing the key proves nothing (a page that embeds frame.html chose it): the background must know it.
+	if (!(await browser.claimFrame(key).catch(() => false))) {
+		port.close();
+		return;
+	}
 	const early: FrameMessage[] = [];
 	let receive = (m: FrameMessage): void => void early.push(m);
-	const post = (m: PageMessage): void => port?.postMessage(pageMessage(m));
-	acceptPort(win, frameKey(win.location), (p) => {
-		port = p;
-		p.onmessage = (e) => {
-			const m = parseFrameMessage(e.data);
-			if (m !== null) receive(m);
-		};
-		post({ type: 'ready' });
-	});
+	const post = (m: PageMessage): void => port.postMessage(pageMessage(m));
+	port.onmessage = (e) => {
+		const m = parseFrameMessage(e.data);
+		if (m !== null) receive(m);
+	};
+	post({ type: 'ready' });
 
-	applyStartupTheme(null);
 	const settings = readSettings(await browser.loadSettings());
 	browser.onSettingsChange(() => win.location.reload());
 	if (settings.server === '' || settings.token === '') return;

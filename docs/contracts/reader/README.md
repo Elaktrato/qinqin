@@ -136,7 +136,8 @@ card of the word. A word is studied when the workspace has a live `vocab` card o
 - **The automatic mode** (`auto`): on when `reader.saveSentences` is `true` (anything else is off); it runs the plan
   for a result only when it is the root popup's first result (the look-up the history records) with its paragraph
   known, not a character, and the word had a vocab card when the popup opened. A word added in the same popup is not
-  saved twice.
+  saved twice. It never runs in the browser add-on (`addon/README.md`: a page sentence leaves only on the learner's
+  action).
 - **Removal** (`remove`): `DELETE /api/entries/{id}/sentences/{sentenceId}` deletes any own sentence (a tombstone);
   `?reason=` is for AI examples only (400 on another own sentence); pack sentences and other users' are 404. A
   client then tombstones the `sentence` cards of that sentence (every row with that `cardKey`) in each workspace of
