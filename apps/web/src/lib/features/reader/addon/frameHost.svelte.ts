@@ -93,7 +93,9 @@ export class FrameHost implements PopupHost {
 			note: '',
 			paragraph: this.#sentence,
 			// A web page is no library book: a saved sentence keeps no source (#280).
-			source: null
+			source: null,
+			// A page sentence leaves only when the learner acts: never the automatic saving (docs/contracts/addon).
+			autoSave: false
 		};
 		this.#deps.post({ type: 'shown', start: shown.span.start, end: shown.span.end });
 	}

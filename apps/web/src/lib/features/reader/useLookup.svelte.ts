@@ -59,6 +59,11 @@ export interface StackInfo {
 	 * null or absent outside a book (grammar lessons, conversations).
 	 */
 	source?: BookPlace | null;
+	/**
+	 * Whether the workspace's automatic sentence saving (`reader.saveSentences`) may run in this stack; absent is
+	 * true. The browser add-on sets false: a page sentence leaves the page only when the learner acts (#58).
+	 */
+	autoSave?: boolean;
 }
 
 /** A paragraph of a library book. */
