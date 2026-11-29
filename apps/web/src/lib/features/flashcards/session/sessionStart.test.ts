@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { companionNote, sessionStartError, showCompanionNote } from './sessionStart';
+import { companionNote, plansOffline, sessionStartError, showCompanionNote } from './sessionStart';
 
 describe('sessionStartError', () => {
 	it('online: the original message', () => {
@@ -27,5 +27,13 @@ describe('showCompanionNote', () => {
 		expect(showCompanionNote({ offline: true, kinds: ['vocab', 'sentence'] })).toBe(true);
 		expect(showCompanionNote({ offline: false, kinds: ['vocab', 'sentence'] })).toBe(false);
 		expect(companionNote()).toBe('Companion cards return when you are online.');
+	});
+});
+
+describe('plansOffline', () => {
+	it('offline, or online but answered from the saved copy', () => {
+		expect(plansOffline({ online: true, servedFromCacheAt: null })).toBe(false);
+		expect(plansOffline({ online: false, servedFromCacheAt: null })).toBe(true);
+		expect(plansOffline({ online: true, servedFromCacheAt: '2026-11-29T08:00:00.000Z' })).toBe(true);
 	});
 });

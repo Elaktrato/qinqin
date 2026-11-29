@@ -94,6 +94,18 @@ describe('planSetup, decks', () => {
 		expect(plan.byKind.writing).toBeGreaterThanOrEqual(0);
 		expect(plan.companions).toBe(plan.byKind.writing);
 	});
+
+	it('offline (or from the saved copy) counts no companions, as the session plans none, and keeps the types offered', () => {
+		const cards = [1, 2, 3].map((n) => build.card({ id: `c-vocab-${n}`, kind: 'vocab', entryId: n, written: '你好', deckIds: ['general'], createdAt: `2026-01-0${n}T00:00:00.000Z` }));
+		const online = planSetup(input({ cards, kinds: ['vocab', 'tone'], language: 'zh' }), NOW);
+		expect(online.companions).toBeGreaterThan(0);
+		const offline = planSetup(input({ cards, kinds: ['vocab', 'tone'], language: 'zh', offline: true }), NOW);
+		expect(offline.companions).toBe(0);
+		expect(offline.counts.fresh).toBe(3);
+		expect(offline.session).toBe(3);
+		expect(offline.available).toEqual(online.available);
+		expect(offline.warnings).toEqual([]);
+	});
 });
 
 describe('planSetup, levels', () => {
