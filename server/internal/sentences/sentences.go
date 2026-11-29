@@ -282,7 +282,7 @@ func Get(ctx context.Context, sqlDB *sql.DB, id, viewerID int64) (model.Sentence
 
 // AddUser stores s as user userID's sentence on entry entryID and
 // returns its id. s.Source, when set, is stored with it (#280; the caller
-// checked it with CheckSource). The entry may be of any kind: only pack sentences are
+// checked it with CheckSource; a book gone since is left out, see ownBook). The entry may be of any kind: only pack sentences are
 // bound to word entries, while a user also saves sentences on characters
 // and phrases (the reader saves book sentences on whatever was looked up). The row carries its owner and no source pack, so
 // pack imports and uninstalls never touch it.
@@ -291,9 +291,9 @@ func AddUser(ctx context.Context, sqlDB *sql.DB, userID, entryID int64, s model.
 	res, err := sqlDB.ExecContext(ctx, `
 		INSERT INTO sentences (entry_id, source_pack, user_id, hanzi, pinyin, translation, updated_at,
 			source_kind, source_book_id, source_title, source_chapter, source_paragraph, source_start, source_end)
-		VALUES (?, '', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+		VALUES (?, '', ?, ?, ?, ?, ?, ?, `+ownBook+`, ?, ?, ?, ?, ?)`,
 		entryID, userID, s.Hanzi, s.Pinyin, s.Translation, pack.Now(),
-		src.Kind, book, src.Title, src.Chapter, src.Paragraph, src.Start, src.End)
+		src.Kind, book, userID, src.Title, src.Chapter, src.Paragraph, src.Start, src.End)
 	if err != nil {
 		return 0, fmt.Errorf("add sentence of user %d on entry %d: %w", userID, entryID, err)
 	}

@@ -3,6 +3,8 @@ package backup
 import (
 	"context"
 	"database/sql"
+	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 )
@@ -54,6 +56,41 @@ func TestRestoreMapsTheSentenceSourceToTheRestoredBook(t *testing.T) {
 			t.Errorf("export lacks %s:\n%s", want, got)
 		}
 	}
+}
+
+// A sentence that names a book the user no longer has (a row written
+// before the book check moved into the write) is exported without the book,
+// so the archive still opens: a dangling id would make Open refuse it all.
+func TestExportLeavesOutASourceBookThatIsGone(t *testing.T) {
+	a, err := Open(writeZip(t, sampleFiles(t), zopts{}))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer a.Close()
+	tg, _ := sampleTarget(t)
+	if _, _, err := Restore(context.Background(), deps(tg.baseWorld), tg.UID, 0, a, Options{}); err != nil {
+		t.Fatalf("Restore: %v", err)
+	}
+	if _, err := tg.DB.Exec(`INSERT INTO sentences (entry_id, source_pack, user_id, hanzi, pinyin, translation, updated_at,
+		source_kind, source_book_id, source_title, source_chapter, source_paragraph, source_start, source_end)
+		SELECT entry_id, '', user_id, '再见。', '', '', updated_at, 'book', 999999, 'Gone', 1, 2, 3, 4 FROM sentences
+		WHERE user_id = ? AND hanzi = '你好，世界。'`, tg.UID); err != nil {
+		t.Fatal(err)
+	}
+	data, _ := exportBytes(t, tg.baseWorld, tg.UID)
+	if !strings.Contains(string(mustUnzip(t, data)[PartName(NameSentences, 1)]),
+		`"source":{"kind":"book","bookId":null,"title":"Gone","chapter":1,"paragraph":2,"start":3,"end":4}`) {
+		t.Fatal("the export kept the gone book's id")
+	}
+	p := filepath.Join(t.TempDir(), "gone.zip")
+	if err := os.WriteFile(p, data, 0o644); err != nil {
+		t.Fatal(err)
+	}
+	back, err := Open(p)
+	if err != nil {
+		t.Fatalf("the export does not open: %v", err)
+	}
+	back.Close()
 }
 
 // An own sentence's AI translation mark (#184) goes into the backup and a

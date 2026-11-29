@@ -176,6 +176,9 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   new book). The sample archive's sentence has one; `reject.json` adds two cases (an unlisted book, a malformed
   place).
 - **The reader** opens at `/reader/book/{bookId}/{chapter}?at={paragraph}:{start}-{end}`.
+- **A book deleted during a save** (review fix): the write itself stores the book only while it is still the
+  caller's, so a delete that commits between the check and the write leaves the source detached (title and place,
+  `bookId` null) instead of naming a gone book; the backup export writes `bookId` only for a book in the same archive.
 
 ## #231 — graded readers: the text format, the level rule and the catalogue (contract 42)
 

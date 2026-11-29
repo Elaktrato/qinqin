@@ -287,10 +287,13 @@ func WriteUser(ctx context.Context, db *sql.DB, dataDir string, userID int64, w 
 	}
 	// own sentences (pack sentences are content, not user data)
 	if counts["sentences"], err = writeParts(ctx, tx, a, NameSentences,
-		`SELECT id, entry_id, hanzi, pinyin, translation, updated_at, ai_provider, ai_model, ai_level,
-			source_kind, source_book_id, source_title, source_chapter, source_paragraph, source_start, source_end,
-			translation_ai_provider, translation_ai_model
-			FROM sentences WHERE user_id = ? AND deleted_at IS NULL ORDER BY id`, []any{userID},
+		// The book id only for a book of this snapshot: an id that names
+		// no exported book would make the whole archive unrestorable.
+		`SELECT s.id, s.entry_id, s.hanzi, s.pinyin, s.translation, s.updated_at, s.ai_provider, s.ai_model, s.ai_level,
+			s.source_kind, b.id, s.source_title, s.source_chapter, s.source_paragraph, s.source_start, s.source_end,
+			s.translation_ai_provider, s.translation_ai_model
+			FROM sentences s LEFT JOIN library_books b ON b.id = s.source_book_id AND b.user_id = s.user_id
+			WHERE s.user_id = ? AND s.deleted_at IS NULL ORDER BY s.id`, []any{userID},
 		func(rs *sql.Rows) (any, error) {
 			var s OwnSentence
 			var aiProvider, aiModel, aiLevel string
