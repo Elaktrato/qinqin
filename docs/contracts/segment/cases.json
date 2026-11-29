@@ -1107,6 +1107,131 @@
     "ichi1"
    ],
    "uk": false
+  },
+  {
+   "forms": [
+    "雨"
+   ],
+   "readings": [
+    "あめ"
+   ],
+   "pos": [
+    "n"
+   ],
+   "pri": [
+    "ichi1"
+   ],
+   "uk": false
+  },
+  {
+   "forms": [
+    "野菜"
+   ],
+   "readings": [
+    "やさい"
+   ],
+   "pos": [
+    "n"
+   ],
+   "pri": [
+    "ichi1"
+   ],
+   "uk": false
+  },
+  {
+   "forms": [
+    "切る"
+   ],
+   "readings": [
+    "きる"
+   ],
+   "pos": [
+    "v5r",
+    "vt"
+   ],
+   "pri": [
+    "ichi1"
+   ],
+   "uk": false
+  },
+  {
+   "forms": [
+    "始める"
+   ],
+   "readings": [
+    "はじめる"
+   ],
+   "pos": [
+    "v1",
+    "vt",
+    "aux-v"
+   ],
+   "pri": [
+    "ichi1"
+   ],
+   "uk": false
+  },
+  {
+   "forms": [
+    "悲しい"
+   ],
+   "readings": [
+    "かなしい"
+   ],
+   "pos": [
+    "adj-i"
+   ],
+   "pri": [
+    "ichi1"
+   ],
+   "uk": false
+  },
+  {
+   "forms": [
+    "顔"
+   ],
+   "readings": [
+    "かお"
+   ],
+   "pos": [
+    "n"
+   ],
+   "pri": [
+    "ichi1"
+   ],
+   "uk": false
+  },
+  {
+   "forms": [
+    "持つ"
+   ],
+   "readings": [
+    "もつ"
+   ],
+   "pos": [
+    "v5t",
+    "vt"
+   ],
+   "pri": [
+    "ichi1"
+   ],
+   "uk": false
+  },
+  {
+   "forms": [
+    "聞く"
+   ],
+   "readings": [
+    "きく"
+   ],
+   "pos": [
+    "v5k",
+    "vt"
+   ],
+   "pri": [
+    "ichi1"
+   ],
+   "uk": false
   }
  ],
  "cases": [
@@ -1597,6 +1722,121 @@
      "surface": "行く",
      "lemma": "行く",
      "head": "行く"
+    }
+   ]
+  },
+  {
+   "name": "でした is the copula's past, one function word (#351)",
+   "text": "昨日は雨でした。",
+   "tokens": [
+    {
+     "surface": "昨日",
+     "lemma": "昨日",
+     "head": "昨日"
+    },
+    {
+     "surface": "は",
+     "lemma": "は",
+     "head": "は",
+     "function": true
+    },
+    {
+     "surface": "雨",
+     "lemma": "雨",
+     "head": "雨"
+    },
+    {
+     "surface": "でした",
+     "lemma": "です",
+     "head": "です",
+     "function": true
+    }
+   ]
+  },
+  {
+   "name": "a たり form reaches its verb (#351)",
+   "text": "本を読んだり聞いたり。",
+   "tokens": [
+    {
+     "surface": "本",
+     "lemma": "本",
+     "head": "本"
+    },
+    {
+     "surface": "を",
+     "lemma": "を",
+     "head": "を",
+     "function": true
+    },
+    {
+     "surface": "読んだり",
+     "lemma": "読む",
+     "head": "読む"
+    },
+    {
+     "surface": "聞いたり",
+     "lemma": "聞く",
+     "head": "聞く"
+    }
+   ]
+  },
+  {
+   "name": "a verb-stem auxiliary folds into the verb (#351)",
+   "text": "野菜を切り始めた。",
+   "tokens": [
+    {
+     "surface": "野菜",
+     "lemma": "野菜",
+     "head": "野菜"
+    },
+    {
+     "surface": "を",
+     "lemma": "を",
+     "head": "を",
+     "function": true
+    },
+    {
+     "surface": "切り始めた",
+     "lemma": "切る",
+     "head": "切る"
+    }
+   ]
+  },
+  {
+   "name": "an い-adjective with そう (#351)",
+   "text": "悲しそうな顔。",
+   "tokens": [
+    {
+     "surface": "悲しそう",
+     "lemma": "悲しい",
+     "head": "悲しい"
+    },
+    {
+     "surface": "な",
+     "lemma": "な",
+     "head": "な",
+     "function": true
+    },
+    {
+     "surface": "顔",
+     "lemma": "顔",
+     "head": "顔"
+    }
+   ]
+  },
+  {
+   "name": "humble お〜します: お and the verb (#351)",
+   "text": "お持ちします。",
+   "tokens": [
+    {
+     "surface": "お",
+     "lemma": "お",
+     "head": "御"
+    },
+    {
+     "surface": "持ちします",
+     "lemma": "持つ",
+     "head": "持つ"
     }
    ]
   }

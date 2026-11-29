@@ -95,10 +95,13 @@ owner listed — cost: a follow-up issue.
 
 The reader's lemmatizer (`lemma/`) understands the same forms in reverse. `lemma_test.go` runs every form of
 `forms.json` (written and read) through the Japanese rule table and expects its word back with the lemmatizer's class
-(`v1`, `v5`, `vk`, `vs`, `adj-i`, `adj-ix`; な-adjectives are skipped: the table has no copula rules). The forms it
-cannot reach yet are listed in `lemmaGaps` as `"<word> <form>"` (the い-adjectives' です forms, いい's よ- forms,
-v5aru's い-stem, 問う's うて, the 愛する pattern, くる in kana, ある's ない, …); a listed gap that starts to
-lemmatize fails the test, so the list stays honest. Closing the gaps is the lemmatizer's work (a later issue).
+(`v1`, `v5`, `vk`, `vs`, `adj-i`, `adj-ix`; な-adjectives are skipped: the table has no copula rules). A class with a
+table class of its own is reached by it or by the general one whose tags it shares: `v5aru` by `v5aru` or `v5`,
+`v5u-s` by `v5u-s` or `v5`, `vs-s` by `vs-s` or `vs`; `adj-ix` by `adj-ix` or `adj-i` (the engine's 良い, written いい,
+is JMdict's adj-i 良い). The forms it cannot reach yet are listed in `lemmaGaps` as `"<word> <form>"`; a listed gap
+that starts to lemmatize fails the test, so the list stays honest. #351 closed 109 of the 182: what is left (73) is
+the い-adjectives' and ない's です and ありません forms (the copula stays its own token), ある's ない, いらっしゃる's
+いらした forms, ゆく's いった, できる as する, 勉強出来る and もってくる's こ- forms (`lemma/README.md`, Japanese table).
 
 Ruling: **two tables**, the engine's forward table and the lemmatizer's reverse table, held together by this test,
 not one generated from the other — the reverse table chains rules through intermediate classes and accepts
