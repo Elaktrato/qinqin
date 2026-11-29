@@ -100,17 +100,44 @@ The issue has no "Owner decisions" comment; the issue body is the spec.
 - Ruling: hidden romanisation is honoured by telling the model (`hideRomanisation`, from `useRomanisation()`) not to
   add romanisation to the answer — the answer is model text, it has no reading field the client could hide — cost if
   wrong: a model that ignores it shows a romanisation the learner hid.
+- Ruling: a new review deletes the entry's follow-ups unconditionally (not only those of another `reviewAt`) — review
+  stamps have one-second precision, so a review again within the same second kept the old threads on the new
+  annotation ids (found by the API test) — cost if wrong: none; the `reviewAt` check still refuses an answer that was
+  computed for a replaced review.
+- Ruling: the Ask button does not take the focus (mousedown is prevented) — on a phone a tap on it would move the focus
+  and close the keyboard; the field stays focused for the next question, as in chat apps — cost if wrong: a keyboard
+  user still reaches the button with Tab; Ctrl/⌘+Enter also asks.
+- Ruling: a sideways drag that starts in a text field never pages the correction sheet — selecting text in a question
+  would otherwise page to another correction — cost if wrong: the swipe starts outside the field.
 - Ruling: saving a conversation as an entry drops its follow-ups — the entry has no review and the annotations no
   longer exist — cost if wrong: the learner loses answers they read already.
 
 ## Execution record
 
-(filled in as the tasks land)
+- Task 1, plan: committed first.
+- Task 2+3, contract and store (one commit): `followups_contract_test.go` and `followups_test.go` written first and
+  seen failing (undefined symbols), then `followups.go`, migration 062, the delete rules, keyed form; the backup test
+  (`backup/followups_test.go`) was written with the export/restore code already in place (passed first time).
+- Task 4, AI: `followup_test.go` first, seen failing to compile, then `followup.go` and the wiring.
+- Task 5, API: handlers and tests written together; the first run failed for real twice (a summary with the
+  language suffix in the test; the one-second review stamp, fixed by the unconditional delete ruling above).
+- Task 6, backup: in task 2+3's commit (keyed form) with its own test.
+- Task 7, web: `followups.ts` and the state class were written before their tests (not test-first); the contract test
+  then failed on missing catalogue strings, the state test on a wrong expectation (kept turn id), the DOM test on a
+  missing space and an unbound draft — all fixed in code. The Sheet guard was test-first (seen failing without it).
+- Task 8, e2e: `journal-followups.spec.ts` (3 tests) and the phone-width case pass.
+- Merged feature/v0.9.0 at ccf09577; ContractVersion 51 as told.
 
 ## Local follow-up
 
-- Android shell: open an entry's review on a phone, open a correction, tap **Ask**, type a question; the keyboard must
-  stay up while typing and after the answer arrives (no emulator here).
+- #298, Android shell (no SDK or emulator here): build the APK (`apps/android`, as in the Android README), open a
+  reviewed entry on the phone, **Show n corrections**, **Ask**, type a question and press **Ask**. Look for: the
+  keyboard stays up while typing, after pressing Ask and when the answer arrives; the sheet does not page while
+  selecting text in the field; the back button closes the sheet. If the keyboard drops after Ask, the WebView moves
+  the focus on touch despite the prevented mousedown: also prevent `pointerdown`/`touchend` default on the button in
+  `FollowupThread.svelte`.
+- Real provider check (no keys here): ask one question with a real key per provider and check `original_ok` is
+  returned (the schema requires it).
 
 ## Pending review
 
