@@ -96,13 +96,13 @@ func TestYomitanSensesAndPicturesAreForSignedInUsers(t *testing.T) {
 		t.Fatal(err)
 	}
 	path := "/api/entries/" + itoa(entryID)
-	var anon struct {
-		SenseGroups []json.RawMessage `json:"senseGroups"`
-	}
+	// A headword the local dictionary made is part of it (Ruling 19): an
+	// anonymous caller walking the ids gets 404, not its forms and readings.
 	resp := doJSON(t, http.MethodGet, e.ts.URL, path, "", nil)
-	decodeJSON(t, resp, &anon)
-	if len(anon.SenseGroups) != 0 {
-		t.Errorf("an anonymous caller gets %d local senses", len(anon.SenseGroups))
+	body, _ := io.ReadAll(resp.Body)
+	resp.Body.Close()
+	if resp.StatusCode != http.StatusNotFound || strings.Contains(string(body), "猫又") {
+		t.Errorf("an anonymous caller gets the local headword: %d %s", resp.StatusCode, body)
 	}
 	var signed struct {
 		SenseGroups []struct {
@@ -118,7 +118,7 @@ func TestYomitanSensesAndPicturesAreForSignedInUsers(t *testing.T) {
 
 	lookup := "/api/lookup?lang=ja&offset=0&text=" + "%E7%8C%AB%E5%8F%88" // 猫又
 	resp = doJSON(t, http.MethodGet, e.ts.URL, lookup, "", nil)
-	body, _ := io.ReadAll(resp.Body)
+	body, _ = io.ReadAll(resp.Body)
 	resp.Body.Close()
 	if strings.Contains(string(body), "yōkai") {
 		t.Errorf("an anonymous lookup shows the local dictionary: %s", body)

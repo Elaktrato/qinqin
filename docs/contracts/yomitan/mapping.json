@@ -285,6 +285,60 @@
    }
   },
   {
+   "name": "a text item with line breaks: the gloss is one line, rich keeps the lines with br between them (empty lines dropped)",
+   "format": 3,
+   "row": [
+    "学校",
+    "がっこう",
+    "",
+    "",
+    0,
+    [
+     "がっこう【学校】\n（１）school\n\n（２）schoolhouse\n",
+     {
+      "type": "text",
+      "text": "one\r\ntwo"
+     },
+     "plain"
+    ],
+    1,
+    ""
+   ],
+   "term": {
+    "expression": "学校",
+    "reading": "がっこう",
+    "pos": [],
+    "tags": [],
+    "glosses": [
+     "がっこう【学校】 （１）school （２）schoolhouse",
+     "one two",
+     "plain"
+    ],
+    "rich": [
+     [
+      "がっこう【学校】",
+      {
+       "tag": "br"
+      },
+      "（１）school",
+      {
+       "tag": "br"
+      },
+      "（２）schoolhouse"
+     ],
+     [
+      "one",
+      {
+       "tag": "br"
+      },
+      "two"
+     ],
+     null
+    ],
+    "tagNotes": {}
+   }
+  },
+  {
    "name": "an image item is its description, an image without text is dropped, deinflection items are skipped",
    "format": 3,
    "images": [
