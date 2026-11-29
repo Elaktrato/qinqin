@@ -28,6 +28,9 @@ database and the SvelteKit web app embedded in the binary.
   and restore, and a server backup for administrators.
 - **Installable app**: the web app installs as a PWA and keeps studying offline; reviews sync when you are
   back online.
+- **Browser add-on**: the reader's lookup popup on any web page in Chrome, Edge and Firefox (hold Shift and point),
+  with Add to deck and the page sentence; it talks only to your own server with a revocable access token and sends
+  only the sentence you point at. Installed by hand from the release zip.
 
 ## Screenshots
 
@@ -130,7 +133,8 @@ The full documentation is the [qinqin wiki](https://github.com/Elaktrato/qinqin/
   [Journal and AI](https://github.com/Elaktrato/qinqin/wiki/Journal-and-AI),
   [Settings tour](https://github.com/Elaktrato/qinqin/wiki/Settings-tour),
   [Your data](https://github.com/Elaktrato/qinqin/wiki/Your-data),
-  [Install and offline](https://github.com/Elaktrato/qinqin/wiki/Install-and-offline).
+  [Install and offline](https://github.com/Elaktrato/qinqin/wiki/Install-and-offline),
+  [Browser add-on](https://github.com/Elaktrato/qinqin/wiki/Browser-Add-on).
 - **Running a server**: [Deploying](https://github.com/Elaktrato/qinqin/wiki/Admin-deploying),
   [Upgrading](https://github.com/Elaktrato/qinqin/wiki/Admin-upgrading),
   [Users and registration](https://github.com/Elaktrato/qinqin/wiki/Admin-users-and-registration),

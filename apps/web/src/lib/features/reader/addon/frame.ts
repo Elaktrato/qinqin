@@ -1,0 +1,109 @@
+// The add-on's frame page (#58): the reader's lookup popups in an extension page that the content script puts over
+// the page. It runs the web app's own app context and session (record 0009) for the lookup workspace, with the
+// transport pointed at the learner's server (transport.ts), and talks to the content script over a MessagePort it
+// accepts once, from its parent, with the key in its own URL (the page cannot read a frame's URL).
+
+import { mount } from 'svelte';
+import { lookupAt } from '$lib/api/lookup';
+import { setApiObserver } from '$lib/api/client';
+import { createAppContext } from '$lib/context/app.svelte';
+import { contextOf } from '$lib/context/context';
+import { browserDeps } from '$lib/context/deps';
+import { studyLang } from '$lib/i18n/lang';
+import { applyStartupTheme } from '$lib/theme/apply';
+import { cachedLookup } from '../lookupCache';
+import AddonFrame from './AddonFrame.svelte';
+import type { AddonBrowser } from './browserApi';
+import { FrameHost } from './frameHost.svelte';
+import { CONNECT, pageMessage, parseFrameMessage, type FrameMessage, type PageMessage, type Rect } from './protocol';
+import { readSettings } from './settings';
+import { addonFetch } from './transport';
+
+/** frameKey: the key of the frame's URL (`frame.html#<key>`). */
+export function frameKey(location: Pick<Location, 'hash'>): string {
+	return location.hash.replace(/^#/, '');
+}
+
+/** acceptPort calls `onPort` with the first port its parent sends with the right key; returns the remover. */
+export function acceptPort(win: Window, key: string, onPort: (port: MessagePort) => void): () => void {
+	const listener = (e: MessageEvent): void => {
+		const data = e.data as { qinqin?: unknown; type?: unknown; key?: unknown } | null;
+		if (e.source !== win.parent || key === '' || data?.qinqin !== 1 || data.type !== CONNECT || data.key !== key) return;
+		const port = e.ports[0];
+		if (port === undefined) return;
+		win.removeEventListener('message', listener);
+		onPort(port);
+	};
+	win.addEventListener('message', listener);
+	return () => win.removeEventListener('message', listener);
+}
+
+/** popupRects: the viewport rectangles of the popups under `root`. */
+export function popupRects(root: ParentNode): Rect[] {
+	return [...root.querySelectorAll('[data-lookup-popup]')].map((el) => {
+		const r = el.getBoundingClientRect();
+		return { x: r.left, y: r.top, w: r.width, h: r.height };
+	});
+}
+
+/** startFrame boots the frame page into `target`. */
+export async function startFrame(browser: AddonBrowser, target: HTMLElement, win: Window): Promise<void> {
+	let port: MessagePort | null = null;
+	const early: FrameMessage[] = [];
+	let receive = (m: FrameMessage): void => void early.push(m);
+	const post = (m: PageMessage): void => port?.postMessage(pageMessage(m));
+	acceptPort(win, frameKey(win.location), (p) => {
+		port = p;
+		p.onmessage = (e) => {
+			const m = parseFrameMessage(e.data);
+			if (m !== null) receive(m);
+		};
+		post({ type: 'ready' });
+	});
+
+	applyStartupTheme(null);
+	const settings = readSettings(await browser.loadSettings());
+	browser.onSettingsChange(() => win.location.reload());
+	if (settings.server === '' || settings.token === '') return;
+	const credentials = { server: settings.server, token: settings.token };
+	win.fetch = addonFetch(win.fetch.bind(win), () => credentials);
+	// The web client tells its observer about a refused token; the frame has no sign-in page to send anyone to.
+	setApiObserver({});
+
+	const app = createAppContext({ ...browserDeps(), worker: null });
+	app.auth.set({ token: settings.token, user: null });
+	const session = app.session;
+	if (session === null) return;
+	await session.workspaces.load().catch(() => []);
+	if (settings.workspaceId !== null) session.workspaces.select(settings.workspaceId);
+	const workspace = session.workspaces.current;
+	if (workspace === null) return;
+
+	const host = new FrameHost({
+		lookup: cachedLookup(lookupAt),
+		lang: () => workspace.language,
+		textLang: () => studyLang(workspace.language) ?? '',
+		post
+	});
+	receive = (m) => host.receive(m);
+	for (const m of early.splice(0)) host.receive(m);
+
+	win.addEventListener('keydown', (e) => {
+		if (e.key === 'Escape') host.closeTop();
+	});
+	// Links into the app open on the learner's server, in a new tab: the frame has no app pages.
+	win.document.addEventListener('click', (e) => {
+		const link = (e.target as Element | null)?.closest?.('a[href]');
+		if (!(link instanceof HTMLAnchorElement)) return;
+		const href = link.getAttribute('href') ?? '';
+		e.preventDefault();
+		const url = href.startsWith('/') && !href.startsWith('//') ? `${settings.server}${href}` : link.href;
+		if (/^https?:/.test(url)) win.open(url, '_blank', 'noopener');
+	});
+	// A navigation of a bundled web module (the add-on's $app/navigation) opens on the server too.
+	win.addEventListener('qinqin-addon-goto', (e) => {
+		const href = String((e as CustomEvent).detail ?? '');
+		if (href.startsWith('/') && !href.startsWith('//')) win.open(`${settings.server}${href}`, '_blank', 'noopener');
+	});
+	mount(AddonFrame, { target, props: { host, workspaceId: workspace.id }, context: contextOf(app) });
+}

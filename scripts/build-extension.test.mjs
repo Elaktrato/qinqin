@@ -1,0 +1,147 @@
+// The browser add-on build (#58): the per-browser manifests, the Chromium id behind the server's default origin, the
+// deterministic zip writer and, when apps/web's toolchain is installed, a real build twice (byte-identical zips and
+// SHA256SUMS). CI runs the script tests once before `npm ci` (the build test skips) and again after it.
+// node --test scripts/build-extension.test.mjs
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { test } from 'node:test';
+import { inflateRawSync } from 'node:zlib';
+import { BROWSERS, build, chromiumId, manifestFor, manifestVersion, repoRoot, zipFiles } from './build-extension.mjs';
+
+const template = JSON.parse(readFileSync(join(repoRoot, 'apps', 'extension', 'manifest.json'), 'utf8'));
+const origins = JSON.parse(readFileSync(join(repoRoot, 'docs', 'contracts', 'addon', 'origins.json'), 'utf8'));
+
+/** readZip: the entries of a zip as {name, data, method, time, date}, read from its central directory. */
+function readZip(zip) {
+	const end = zip.lastIndexOf(Buffer.from([0x50, 0x4b, 0x05, 0x06]));
+	assert.ok(end >= 0, 'an end of central directory record');
+	const count = zip.readUInt16LE(end + 10);
+	let at = zip.readUInt32LE(end + 16);
+	const out = [];
+	for (let i = 0; i < count; i++) {
+		assert.equal(zip.readUInt32LE(at), 0x02014b50);
+		const method = zip.readUInt16LE(at + 10);
+		const time = zip.readUInt16LE(at + 12);
+		const date = zip.readUInt16LE(at + 14);
+		const crc = zip.readUInt32LE(at + 16);
+		const packed = zip.readUInt32LE(at + 20);
+		const size = zip.readUInt32LE(at + 24);
+		const nameLength = zip.readUInt16LE(at + 28);
+		const extra = zip.readUInt16LE(at + 30);
+		const comment = zip.readUInt16LE(at + 32);
+		const local = zip.readUInt32LE(at + 42);
+		const name = zip.subarray(at + 46, at + 46 + nameLength).toString('utf8');
+		assert.equal(zip.readUInt32LE(local), 0x04034b50);
+		const start = local + 30 + zip.readUInt16LE(local + 26) + zip.readUInt16LE(local + 28);
+		const raw = zip.subarray(start, start + packed);
+		const data = method === 8 ? inflateRawSync(raw) : Buffer.from(raw);
+		assert.equal(data.length, size, `${name}: size`);
+		assert.equal(crc32(data), crc, `${name}: crc`);
+		out.push({ name, data, method, time, date });
+		at += 46 + nameLength + extra + comment;
+	}
+	return out;
+}
+
+function crc32(data) {
+	let c = ~0;
+	for (const b of data) {
+		c ^= b;
+		for (let k = 0; k < 8; k++) c = c & 1 ? (c >>> 1) ^ 0xedb88320 : c >>> 1;
+	}
+	return ~c >>> 0;
+}
+
+test('manifestFor keeps the shared members and adds one browser’s own', () => {
+	const chromium = manifestFor(template, 'chromium', '0.9.0');
+	assert.equal(chromium.manifest_version, 3);
+	assert.equal(chromium.version, '0.9.0');
+	assert.equal(chromium.key, template.chromium.key);
+	assert.equal(chromium.browser_specific_settings, undefined);
+	assert.equal(chromium.chromium, undefined);
+	assert.equal(chromium.firefox, undefined);
+	const firefox = manifestFor(template, 'firefox', '0.9.0');
+	assert.equal(firefox.key, undefined);
+	assert.equal(firefox.browser_specific_settings.gecko.id, template.firefox.browser_specific_settings.gecko.id);
+	for (const m of [chromium, firefox]) {
+		assert.deepEqual(m.permissions, ['storage'], 'storage only: no host permissions, no tabs');
+		assert.equal(m.host_permissions, undefined);
+		assert.equal(m.version_name, undefined);
+	}
+	assert.throws(() => manifestFor(template, 'safari', '0.9.0'), /unknown browser/);
+});
+
+test('a pre-release version keeps its numbers in `version` and the whole in `version_name`', () => {
+	assert.equal(manifestVersion('0.9.0'), '0.9.0');
+	assert.equal(manifestVersion('0.9.0-rc.1'), '0.9.0');
+	assert.throws(() => manifestVersion('v0.9.0'), /version/);
+	assert.throws(() => manifestVersion('0.9'), /version/);
+	const m = manifestFor(template, 'chromium', '0.9.0-rc.1');
+	assert.equal(m.version, '0.9.0');
+	assert.equal(m.version_name, '0.9.0-rc.1');
+	assert.equal(manifestFor(template, 'firefox', '0.9.0-rc.1').version_name, '0.9.0-rc.1');
+});
+
+test('the Chromium id of the manifest key is the server’s default add-on origin', () => {
+	const id = chromiumId(template.chromium.key);
+	assert.match(id, /^[a-p]{32}$/);
+	assert.deepEqual([`chrome-extension://${id}`], origins.default);
+});
+
+test('zipFiles writes sorted, deflated entries with a fixed time that read back', () => {
+	const files = [
+		{ name: 'b/two.txt', data: Buffer.from('two '.repeat(100)) },
+		{ name: 'a.txt', data: Buffer.from('一二三') },
+		{ name: 'empty', data: Buffer.alloc(0) }
+	];
+	const zip = zipFiles(files);
+	const back = readZip(zip);
+	assert.deepEqual(
+		back.map((e) => e.name),
+		['a.txt', 'b/two.txt', 'empty']
+	);
+	assert.equal(back[1].data.toString(), 'two '.repeat(100));
+	assert.equal(back[0].data.toString(), '一二三');
+	assert.equal(back[1].method, 8, 'compressible data is deflated');
+	assert.ok(zip.length < 400 + 100, 'the repeated text is compressed');
+	for (const e of back) {
+		assert.equal(e.time, 0);
+		assert.equal(e.date, (0 << 9) | (1 << 5) | 1, '1980-01-01');
+	}
+	assert.deepEqual(zipFiles([...files].reverse()), zip, 'the input order does not matter');
+});
+
+const toolchain = existsSync(join(repoRoot, 'apps', 'web', 'node_modules', 'vite'));
+
+test('two builds of one tree are byte-identical, with checksums of both zips', { skip: !toolchain && 'apps/web/node_modules is not installed', timeout: 300_000 }, async () => {
+	const work = mkdtempSync(join(tmpdir(), 'qinqin-addon-build-'));
+	try {
+		const one = await build({ out: join(work, 'one'), version: '0.9.0' });
+		const two = await build({ out: join(work, 'two'), version: '0.9.0' });
+		const sums = readFileSync(join(one.out, 'SHA256SUMS'), 'utf8');
+		assert.equal(sums, readFileSync(join(two.out, 'SHA256SUMS'), 'utf8'));
+		const lines = sums.trim().split('\n');
+		assert.equal(lines.length, BROWSERS.length);
+		for (const browser of BROWSERS) {
+			const zip = readFileSync(one[browser].zip);
+			assert.deepEqual(zip, readFileSync(two[browser].zip), `${browser}: byte-identical`);
+			const name = `qinqin-addon-${browser}-0.9.0.zip`;
+			assert.ok(lines.includes(`${createHash('sha256').update(zip).digest('hex')}  ${name}`), `${browser}: its checksum line`);
+			const entries = readZip(zip);
+			const names = entries.map((e) => e.name);
+			for (const f of ['manifest.json', 'content.js', 'frame.html', 'options.html', 'LICENSE.txt', 'licenses/FIGTREE-OFL.TXT', 'icon-192.png']) {
+				assert.ok(names.includes(f), `${browser}: ${f}`);
+			}
+			assert.ok(!names.some((n) => n.includes('node_modules') || n.endsWith('.map')), `${browser}: no node_modules, no source maps`);
+			const manifest = JSON.parse(entries.find((e) => e.name === 'manifest.json').data.toString());
+			assert.deepEqual(manifest, manifestFor(template, browser, '0.9.0'));
+			const frame = entries.find((e) => e.name === 'frame.html').data.toString();
+			assert.doesNotMatch(frame, /src\/frame\.ts/, 'the frame page loads the built bundle');
+		}
+	} finally {
+		rmSync(work, { recursive: true, force: true });
+	}
+});

@@ -79,8 +79,9 @@ type server struct {
 	courses       courses.Cache   // GET /api/courses/{id}: the filled courses per input fingerprint
 	readNext      readnext.Memory // POST /api/library/read-next: shared texts' tallies, one count at a time
 
-	forwardedOnce sync.Once      // logs the first honoured X-Forwarded-For
-	trusted       []netip.Prefix // proxies whose X-Forwarded-For is believed; nil: DefaultTrustedProxies
+	forwardedOnce sync.Once       // logs the first honoured X-Forwarded-For
+	trusted       []netip.Prefix  // proxies whose X-Forwarded-For is believed; nil: DefaultTrustedProxies
+	extOrigins    map[string]bool // add-on origins CORS allows (cors.go); nil: DefaultExtensionOrigins
 
 	authPolicy  *AuthPolicy // nil: DefaultAuthPolicy
 	limits      *authLimits // sign-in throttling state, built by New
@@ -234,13 +235,15 @@ func newServer(sqlDB *sql.DB, dataDir string, srcs []sources.Source, opts ...Opt
 // mux registration).
 func (s *server) handler() http.Handler {
 	mux := http.NewServeMux()
+	rules := map[string]tokenRule{}
 	for _, rt := range s.routes() {
 		if rt.access == accPublic {
 			rt.handler = s.hideLocalFromAnonymous(rt.handler)
 		}
 		mux.HandleFunc(rt.pattern, s.tokenGate(rt))
+		rules[rt.pattern] = rt.token
 	}
-	return recoverPanics(codedUnmatched(mux))
+	return recoverPanics(s.cors(mux, rules, codedUnmatched(mux)))
 }
 
 // hideLocalFromAnonymous marks the request of a caller without a full

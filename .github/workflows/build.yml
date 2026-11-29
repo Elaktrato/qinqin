@@ -73,6 +73,27 @@ jobs:
       - name: Build web
         working-directory: apps/web
         run: npm run build
+      # The browser add-on (#58): built with apps/web's toolchain, installed above. The script tests run again so the
+      # build test (two builds, byte-identical zips) is not skipped. A v* tag names the zips after the tag; other
+      # builds use apps/web/package.json's version. The release job attaches the zips and SHA256SUMS.
+      - name: Build the browser add-on
+        env:
+          REF: ${{ github.ref }}
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          node --test scripts/build-extension.test.mjs
+          args=(--out dist/addon)
+          case "$REF" in refs/tags/v*) args+=(--version "${REF_NAME#v}") ;; esac
+          node scripts/build-extension.mjs "${args[@]}"
+      - name: Upload the browser add-on
+        uses: actions/upload-artifact@v7
+        with:
+          name: browser-addon
+          path: |
+            dist/addon/*.zip
+            dist/addon/SHA256SUMS
+          retention-days: 30
+          if-no-files-found: error
       # The unit tests serve fstest.MapFS; this builds the real binary with the
       # real SPA embedded (as the Dockerfile does) and asserts through HTTP:
       # index, deep link, hashed asset, stroke data, licence text, headers.
@@ -204,7 +225,8 @@ jobs:
   # file exists, else GitHub's generated notes. Tags with a hyphen (v0.5.0-rc.1) become pre-releases. The release
   # is created as a DRAFT: the Android APK is built and signed on the owner's machine (apps/android/scripts/
   # release-local.sh), uploaded to the draft by hand, and the owner publishes it (docs/release-checklist.md).
-  # Re-running the job for a tag that already has a release changes nothing.
+  # The browser add-on's zips and their SHA256SUMS (the test job's artifact, #58) are attached to it.
+  # Re-running the job for a tag that already has a release only replaces the add-on files.
   release:
     needs: image
     if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
@@ -213,20 +235,26 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v7
+      - name: Download the browser add-on
+        uses: actions/download-artifact@v7
+        with:
+          name: browser-addon
+          path: dist/addon
       - name: Create the draft release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TAG: ${{ github.ref_name }}
         run: |
           if gh release view "$TAG" >/dev/null 2>&1; then
-            echo "Release $TAG already exists; nothing to do."
-            exit 0
-          fi
-          args=(--draft --verify-tag --title "qinqin $TAG")
-          if [ -f "docs/releases/$TAG.md" ]; then
-            args+=(--notes-file "docs/releases/$TAG.md")
+            echo "Release $TAG already exists; not created again."
           else
-            args+=(--generate-notes)
+            args=(--draft --verify-tag --title "qinqin $TAG")
+            if [ -f "docs/releases/$TAG.md" ]; then
+              args+=(--notes-file "docs/releases/$TAG.md")
+            else
+              args+=(--generate-notes)
+            fi
+            case "$TAG" in *-*) args+=(--prerelease) ;; esac
+            gh release create "$TAG" "${args[@]}"
           fi
-          case "$TAG" in *-*) args+=(--prerelease) ;; esac
-          gh release create "$TAG" "${args[@]}"
+          gh release upload "$TAG" dist/addon/*.zip dist/addon/SHA256SUMS --clobber

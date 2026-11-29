@@ -1,0 +1,23 @@
+{
+	"version": 1,
+	"rule": "addon/cors",
+	"doc": "The CORS layer for the add-on (server/internal/api/cors.go). Only an allowed origin (origins.json) on a route whose token rule is not noTok (auth/tokens-routes.json) gets CORS headers; every other request is answered as without an Origin. A preflight (OPTIONS with Access-Control-Request-Method) that qualifies is 204 with allowOrigin, allowMethods (the requested method), allowHeaders and maxAge; one that does not gets no Access-Control-* header (the browser refuses it). A real request that qualifies carries allowOrigin and exposeHeaders, whatever its status (a 401 too). Every answer to a request from an allowed origin has Vary: Origin. allowOrigin null: no Access-Control-Allow-Origin. Never Access-Control-Allow-Credentials. Go: server/internal/api/cors_test.go.",
+	"origins": ["chrome-extension://keaehilnhkohflebpfgbkgehngcoecpg"],
+	"headers": { "allowHeaders": "Authorization, Content-Type", "maxAge": "600", "exposeHeaders": "Retry-After" },
+	"cases": [
+		{ "name": "preflight of the lookup", "preflight": true, "origin": "chrome-extension://keaehilnhkohflebpfgbkgehngcoecpg", "method": "GET", "path": "/api/lookup?lang=zh&text=x&offset=0", "status": 204, "allowOrigin": "chrome-extension://keaehilnhkohflebpfgbkgehngcoecpg" },
+		{ "name": "preflight of a push", "preflight": true, "origin": "chrome-extension://keaehilnhkohflebpfgbkgehngcoecpg", "method": "POST", "path": "/api/sync/push", "status": 204, "allowOrigin": "chrome-extension://keaehilnhkohflebpfgbkgehngcoecpg" },
+		{ "name": "preflight of a keyed row write", "preflight": true, "origin": "chrome-extension://keaehilnhkohflebpfgbkgehngcoecpg", "method": "PUT", "path": "/api/rows/known:12?workspace=3", "status": 204, "allowOrigin": "chrome-extension://keaehilnhkohflebpfgbkgehngcoecpg" },
+		{ "name": "preflight of a session-only route", "preflight": true, "origin": "chrome-extension://keaehilnhkohflebpfgbkgehngcoecpg", "method": "POST", "path": "/api/auth/login", "allowOrigin": null },
+		{ "name": "preflight of me (session-only)", "preflight": true, "origin": "chrome-extension://keaehilnhkohflebpfgbkgehngcoecpg", "method": "GET", "path": "/api/auth/me", "allowOrigin": null },
+		{ "name": "preflight of an unknown route", "preflight": true, "origin": "chrome-extension://keaehilnhkohflebpfgbkgehngcoecpg", "method": "GET", "path": "/api/nothing-here", "allowOrigin": null },
+		{ "name": "preflight of a method the route lacks", "preflight": true, "origin": "chrome-extension://keaehilnhkohflebpfgbkgehngcoecpg", "method": "DELETE", "path": "/api/lookup", "allowOrigin": null },
+		{ "name": "preflight from another add-on", "preflight": true, "origin": "chrome-extension://abcdefghijklmnopabcdefghijklmnop", "method": "GET", "path": "/api/lookup", "allowOrigin": null },
+		{ "name": "preflight from a web page", "preflight": true, "origin": "https://example.com", "method": "GET", "path": "/api/lookup", "allowOrigin": null },
+		{ "name": "a token route answers with the origin", "preflight": false, "origin": "chrome-extension://keaehilnhkohflebpfgbkgehngcoecpg", "method": "GET", "path": "/api/languages", "status": 200, "allowOrigin": "chrome-extension://keaehilnhkohflebpfgbkgehngcoecpg" },
+		{ "name": "a 401 carries the origin (the add-on reads the error)", "preflight": false, "origin": "chrome-extension://keaehilnhkohflebpfgbkgehngcoecpg", "method": "GET", "path": "/api/workspaces", "bearer": "qq_pat_x", "status": 401, "allowOrigin": "chrome-extension://keaehilnhkohflebpfgbkgehngcoecpg" },
+		{ "name": "a session-only route answers without", "preflight": false, "origin": "chrome-extension://keaehilnhkohflebpfgbkgehngcoecpg", "method": "GET", "path": "/api/auth/me", "allowOrigin": null },
+		{ "name": "no Origin header, no CORS", "preflight": false, "origin": "", "method": "GET", "path": "/api/languages", "status": 200, "allowOrigin": null },
+		{ "name": "a web page origin, no CORS", "preflight": false, "origin": "https://example.com", "method": "GET", "path": "/api/languages", "status": 200, "allowOrigin": null }
+	]
+}

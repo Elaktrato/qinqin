@@ -5,6 +5,17 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #58 — Browser add-on: token scope, CORS for the add-on's origins, routes and frame messages (contract 53)
+
+- **New folder `addon/`**: the add-on signs in with a `write` personal access token without a workspace limit and
+  calls only the routes in `routes.json` (each already takes a token; no token rule changed). `origins.json`: the
+  syntax of `QINQIN_EXTENSION_ORIGINS` (unset: the add-on's Chromium origin; `none`; a list of exact
+  `chrome-extension://` and `moz-extension://` origins; anything else refuses to start). `cors.json`: CORS headers only
+  for an allowed origin on a token route (preflight 204, `Vary: Origin`, never credentials). `messages.json`: the
+  `postMessage` shapes between the content script and the add-on's frame; only the hovered sentence crosses.
+- **`GET /api/lookup` and every other token route** now answer an allowed add-on origin with
+  `Access-Control-Allow-Origin`; nothing changes for requests without an `Origin` or from web pages.
+
 ## #299 — line breaks of plain-text Yomitan glosses (contract 52)
 
 - **`yomitan/mapping`:** a string or `text` glossary item with more than one non-empty line keeps its lines in `rich`

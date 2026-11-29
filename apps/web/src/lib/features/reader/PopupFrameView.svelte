@@ -10,7 +10,8 @@
 	import { placePopup } from './placement';
 	import { MAX_DEPTH, type PopupFrame } from './popupStackCore';
 	import { ENTRIES_VISIBLE, visibleCount } from './showMore';
-	import type { LookupController, StackInfo } from './useLookup.svelte';
+	import type { PopupHost } from './popupHost';
+	import type { StackInfo } from './useLookup.svelte';
 	import { useSession } from '$lib/context/context';
 	const session = useSession();
 
@@ -32,7 +33,7 @@
 	}: {
 		frame: PopupFrame;
 		info: StackInfo;
-		lookup: LookupController;
+		lookup: PopupHost;
 		studyWorkspaceId: number | null;
 		highlighter?: HighlightActions | null;
 		/** The word-state line per entry (word highlighting on). */

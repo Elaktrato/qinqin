@@ -4,6 +4,9 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Upgrading
 
+- New server setting `QINQIN_EXTENSION_ORIGINS` (#58): which browser add-on addresses may call the token routes (CORS).
+  Unset, the qinqin add-on in Chromium browsers is allowed; Firefox users' addresses must be listed. Nothing changes for
+  the web app or the Android app. Contract 53.
 - Migration 063 adds local dictionaries (#299): two `local` columns, a content hash on dictionaries, the rich gloss of a
   sense and the pictures of a dictionary. An upgrade wipes nothing.
 - Migration 062 adds the follow-up questions of the journal (#298). An upgrade wipes nothing.
@@ -43,6 +46,14 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## New
 
+- Browser add-on (#58): the reader's lookup popup on any web page, for Chrome, Edge and Firefox. Hold Shift (or the key
+  you choose) and point at a word: the popup shows your server's dictionaries, the word's state, nested lookups, and
+  **Add to deck** with the page sentence as the example. It signs in with a personal access token (Read and write,
+  All workspaces), never your password, and sends only the sentence you point at to your own server. Not in the
+  browser stores: the release carries `qinqin-addon-chromium-<version>.zip` and `qinqin-addon-firefox-<version>.zip`
+  with `SHA256SUMS`, loaded unpacked in Chrome or Edge and as a temporary add-on in Firefox
+  ([Browser add-on](https://github.com/Elaktrato/qinqin/wiki/Browser-Add-on)). Not verified in a real Firefox or on
+  real websites by the automated tests (headless Chromium only).
 - Yomitan dictionaries (#299): an administrator uploads a Yomitan term and kanji dictionary zip as it is (Settings →
   Data, choosing the study language when the file names none). Its words join the dictionary lookups, the reader popup,
   search and the entry page as one more dictionary, with its tables, ruby, links and pictures; its kanji add their
