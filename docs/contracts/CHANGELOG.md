@@ -26,6 +26,9 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
 - **Level and sentence packs** never resolve a word to a `y:` headword (a word only a local dictionary has is skipped):
   a signed-out `GET /api/schemes/{id}/entries` answered such members, and the levels package named entries the
   lexicon package leaves out.
+- **`yomitan/structured-content`:** an element outside the whitelist and a list directly in a list count as a level
+  of the 24-level limit, and what lies beyond it becomes its text in one pass, so a deeply nested item is sanitised in
+  linear time inside the import. Two new cases in `structured-content.json`.
 
 ## #299 — Yomitan dictionaries as local packs (contract 51)
 

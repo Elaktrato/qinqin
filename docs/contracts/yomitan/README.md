@@ -116,7 +116,8 @@ The server sanitises a structured-content item into a **rich gloss**: a list of 
   (or `description`) and `title`; an `img` of anything else is its `alt` or `title` as text, or nothing.
 - **Text** in strings: control characters (but line breaks and tabs) and bidi embedding, override and isolate
   characters are removed; numbers, booleans and null are not content.
-- **Limits**: elements deeper than 24 levels become their text; at most 4 000 nodes and 64 KiB of text per gloss (the
+- **Limits**: elements deeper than 24 levels become their text (an element outside the whitelist and a list directly in a
+  list count as a level too); at most 4 000 nodes and 64 KiB of text per gloss (the
   rest is cut).
 
 The **plain text** of a rich gloss (the stored gloss: cards, search, the one-gloss lists): `rt` and `rp` left out,
