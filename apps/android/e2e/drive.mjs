@@ -26,7 +26,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { PKG, OUT, Recorder, adb, relaunches, appPid, connectPage, gmsSettled, logcatTail, screenshot, sleep, startRelaunchWatch, waitFor, waitForPage } from './lib.mjs';
 import { strokesPack } from './suites/common.mjs';
-import { statusBarBottom, windowChrome } from './chrome.mjs';
+import { showsApp, statusBarBottom, windowChrome } from './chrome.mjs';
 import * as core from './suites/core.mjs';
 import * as pages from './suites/pages.mjs';
 import * as ime from './suites/ime.mjs';
@@ -55,20 +55,31 @@ const FILL_CAP_MB = Number(process.env.E2E_FILL_CAP_MB || 1024);
 /**
  * noTitleBar: the window's view hierarchy (uiautomator) has no title or action bar, and the WebView starts at or
  * above the status bar's bottom (`dumpsys window`): at 0 edge to edge, right under the bar when Capacitor pads for
- * an older WebView (chrome.mjs). The WebView version goes into the result, for the record.
+ * an older WebView (chrome.mjs). The WebView version goes into the result, for the record. Only a dump that shows
+ * the app counts: when the app died meanwhile (the emulator's Google Play services restart kills it), `relaunch`
+ * brings its screen back and the dump is taken again.
  */
-async function noTitleBar(where) {
+async function noTitleBar(where, relaunch) {
+	let relaunched = 0;
 	// A busy emulator answers "could not get idle state" now and then: try the dump again.
 	const xml = await waitFor(
-		'a uiautomator dump',
-		() => {
+		'a uiautomator dump that shows the app',
+		async () => {
+			if (!appPid()) {
+				if (relaunched >= 2) throw new Error(`the app died ${relaunched + 1} times during the title bar check (${where})`);
+				relaunched++;
+				console.log(`the app died before the title bar check (${where}); relaunching it`);
+				await relaunch();
+				return false;
+			}
 			const out = adb(['shell', 'uiautomator', 'dump', '/sdcard/chrome.xml'], { soft: true, timeout: 60_000 });
 			if (!/dumped to/i.test(out)) return false;
 			const x = adb(['shell', 'cat', '/sdcard/chrome.xml'], { soft: true });
-			return x.includes('<hierarchy') ? x : false;
+			return x.includes('<hierarchy') && showsApp(x, PKG) ? x : false;
 		},
-		{ timeout: 90_000, interval: 3000 }
+		{ timeout: 240_000, interval: 3000 }
 	);
+	if (relaunched) num[`titleBarRelaunches_${where}`] = relaunched;
 	writeFileSync(join(OUT, `chrome-${where}.xml`), xml);
 	const windows = adb(['shell', 'dumpsys', 'window'], { soft: true, timeout: 60_000 });
 	writeFileSync(join(OUT, `chrome-${where}-dumpsys-window.txt`), windows);
@@ -331,7 +342,15 @@ async function main() {
 	});
 	if (rec.failed) return;
 
-	await rec.step('first-run screen: no title bar, the WebView starts at or above the bottom of the status bar (#283)', async () => noTitleBar('first-run'));
+	await rec.step('first-run screen: no title bar, the WebView starts at or above the bottom of the status bar (#283)', async () =>
+		noTitleBar('first-run', async () => {
+			cdp?.close();
+			adb(['shell', 'pm', 'clear', PKG], { soft: true });
+			launch();
+			cdp = await connectPage('https://localhost/', { timeout: 90_000 });
+			await waitFor('the first-run form', () => cdp.eval('!!document.getElementById("address")'), { timeout: 45_000 });
+		})
+	);
 	if (rec.failed) return;
 
 	await rec.step('first-run screen: address entry, plain-http warning, Open', async () => {
@@ -374,7 +393,14 @@ async function main() {
 	});
 	if (rec.failed) return;
 
-	await rec.step('web app: no title bar, the WebView starts at or above the bottom of the status bar (#283)', async () => noTitleBar('web-app'));
+	await rec.step('web app: no title bar, the WebView starts at or above the bottom of the status bar (#283)', async () =>
+		noTitleBar('web-app', async () => {
+			cdp?.close();
+			launch();
+			cdp = await connectPage(ORIGIN + '/', { timeout: 90_000 });
+			await waitFor('the web app', async () => (await bodyText(cdp)).trim().length > 20, { timeout: 60_000 });
+		})
+	);
 	if (rec.failed) return;
 
 	await rec.step('sign in (token in localStorage), service worker registers and controls', async () => {

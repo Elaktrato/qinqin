@@ -48,6 +48,15 @@ export function statusBarBottom(dumpsys, xml = '') {
 }
 
 /**
+ * showsApp: the dump has a node of the app's package. A dump of the launcher alone means the app is not on screen:
+ * not up yet, or killed (a Google Play services restart kills apps bound to its fonts provider).
+ */
+export function showsApp(xml, pkg) {
+	for (const m of xml.matchAll(/<node\b[^>]*>/g)) if (attrs(m[0]).package === pkg) return true;
+	return false;
+}
+
+/**
  * windowChrome: { ok, webViewTop, statusBarBottom, titles, reason } for a uiautomator dump. `titles` lists every
  * title or action bar node of the package as `<id or class> "<text>" <bounds>`; `webViewTop` is the top of the
  * first WebView (null when there is none).
