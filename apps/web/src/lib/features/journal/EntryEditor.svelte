@@ -51,8 +51,17 @@
 	} from './store';
 	import type { JournalEntry, Review } from './types';
 	import { useSession } from '$lib/context/context';
+	import { newUlid } from '$lib/events/ulid';
+	import { useRomanisation } from '$lib/languages/useRomanisation';
+	import { romanisationsOf } from '$lib/languages/romanisation';
+	import { loadProviderNames } from './providerNames';
+	import FollowupThread from './followups/FollowupThread.svelte';
+	import { askFollowup, getFollowups, markNotMistake } from './followups/api';
+	import { hidesRomanisation } from './followups/followups';
+	import { FollowupsState, type AskContext } from './followups/followupsState.svelte';
 
 	const session = useSession();
+	const romanisation = useRomanisation();
 
 	let {
 		workspaceId,
@@ -125,6 +134,39 @@
 	const anchoring = $derived(review ? anchorAnnotations(text, review.annotations, originals) : null);
 	const outdated = $derived(review ? isOutdated(text, review) : false);
 	const correctionsList = $derived(review && anchoring ? corrections(review, anchoring) : []);
+
+	// The follow-up questions of the current review (#298): one state per
+	// entry and review, made again when a new review replaces the old one.
+	let followups = $state<FollowupsState | null>(null);
+	let providerNames = $state<Map<string, string> | null>(null);
+	$effect(() => {
+		const id = entry?.id;
+		const at = review?.createdAt;
+		if (!id || !at || !persisted) {
+			followups = null;
+			return;
+		}
+		const state = untrack(
+			() =>
+				new FollowupsState(
+					{
+						load: () => getFollowups(ws, 'entry', id),
+						ask: (body, signal) => askFollowup(ws, 'entry', id, body, signal),
+						mark: (annotationId, on) => markNotMistake(ws, 'entry', id, annotationId, on),
+						newTurnId: newUlid,
+						hideRomanisation: () => hidesRomanisation(romanisationsOf(language), (type) => romanisation.shows(type))
+					},
+					'entry',
+					id
+				)
+		);
+		followups = state;
+		void state.load();
+		return () => state.dispose();
+	});
+	const askContext = $derived<AskContext | undefined>(
+		followups ? { state: followups, textOf: () => text, available: aiAvailable, banner: aiBanner, providerNames } : undefined
+	);
 	function touch(): void {
 		dirty = true;
 		saveState = 'dirty';
@@ -443,6 +485,7 @@
 	});
 
 	onMount(() => {
+		void loadProviderNames(session.caches.providerNames).then((m) => (providerNames = m));
 		if (typeof matchMedia !== 'function') return;
 		const mq = matchMedia(PHONE_MEDIA_QUERY);
 		phone = mq.matches;
@@ -634,6 +677,20 @@
 					studyLang={studyLanguage ?? language}
 				/>
 				<OverallReview {review} explanationLang={explanationLang} />
+				{#if followups}
+					<FollowupThread
+						state={followups}
+						annotationId=""
+						kind={null}
+						currentText={text}
+						available={aiAvailable}
+						banner={aiBanner}
+						{providerNames}
+						studyLang={studyLanguage ?? language}
+						{explanationLang}
+						heading={t('journal.followup.reviewHeading')}
+					/>
+				{/if}
 				<p class="foot">
 					{t('journal.editor.reviewedAt', { time: formatDate(review.createdAt) })}
 				</p>
@@ -671,6 +728,7 @@
 					onstart={startFromIdea}
 					studyLang={studyLanguage ?? language}
 					explanationLang={explanationLang}
+					ask={askContext}
 				/>
 			{:else}
 				<JournalMargin
@@ -702,6 +760,7 @@
 			onstart={startFromIdea}
 			studyLang={studyLanguage ?? language}
 			explanationLang={explanationLang}
+			ask={askContext}
 		/>
 	{/if}
 	{#if ideasSheet}

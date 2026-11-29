@@ -14,6 +14,7 @@
 	import { getCatalogue, type Catalogue } from '$lib/api/packages';
 	import type { UploadProgress } from '$lib/api/upload';
 	import { languageLabel } from '$lib/languages';
+	import { listLanguages } from '$lib/api/languages';
 	import { t } from '$lib/i18n';
 	import Msg from '$lib/ui/Msg.svelte';
 	import { Button, Dialog, Panel, Section } from '$lib/ui';
@@ -29,6 +30,7 @@
 		packagesOf,
 		packagesUnavailable,
 		progressText,
+		importProgressText,
 		replaceLines,
 		contrastSummary,
 		contrastView,
@@ -60,6 +62,11 @@
 	let file = $state<File | null>(null);
 	let progress = $state<UploadProgress>({ loaded: 0, total: 0 });
 	let staged = $state<StagedPack | null>(null);
+	// The study language of a plain Yomitan zip that names none (#299); '' = the file's own.
+	let language = $state('');
+	let languages = $state<string[]>([]);
+	// A running import's progress, when it reports one.
+	let importProgress = $state<{ done: number; total: number } | undefined>(undefined);
 	let confirmed = $state(false);
 	let notice = $state('');
 	// Called after an install or uninstall changed the installed packs.
@@ -94,7 +101,12 @@
 		}
 	}
 
-	onMount(load);
+	onMount(() => {
+		void load();
+		listLanguages()
+			.then((list) => (languages = list.map((l) => l.code)))
+			.catch(() => (languages = []));
+	});
 
 	// A pack staged but never installed is dropped when the page goes
 	// away (best effort; the server also expires it after 30 minutes).
@@ -120,7 +132,7 @@
 		upload = new AbortController();
 		phase = 'uploading';
 		try {
-			staged = await stagePack(file, { onProgress: (p) => (progress = p), signal: upload.signal });
+			staged = await stagePack(file, { onProgress: (p) => (progress = p), signal: upload.signal, language });
 			confirmed = false;
 			phase = 'review';
 		} catch (err) {
@@ -172,9 +184,10 @@
 			return;
 		}
 		phase = 'importing';
+		importProgress = undefined;
 		poll = new AbortController();
 		try {
-			const result = await waitForImport(token, { signal: poll.signal });
+			const result = await waitForImport(token, { signal: poll.signal, onStatus: (s) => (importProgress = s.progress) });
 			if (result.status === 'done') {
 				notice = t('packs.installed', { name: manifest.name, summary: result.summary ?? t('packs.installedDone') });
 				if (result.warning) error = result.warning;
@@ -244,6 +257,16 @@
 				onchange={pick}
 				disabled={phase !== 'idle'}
 			/>
+		</label>
+		<label class="file">
+			<span>{t('packs.upload.language')}</span>
+			<select bind:value={language} disabled={phase !== 'idle'}>
+				<option value="">{t('packs.upload.languageFromFile')}</option>
+				{#each languages as code (code)}
+					<option value={code}>{languageLabel(code)}</option>
+				{/each}
+			</select>
+			<span class="hint">{t('packs.upload.languageHint')}</span>
 		</label>
 		<Button
 			type="submit"
@@ -356,7 +379,12 @@
 			{#if phase === 'importing'}
 				<div class="progress" role="status">
 					<p>{t('packs.review.importing')}</p>
-					<progress aria-label={t('packs.review.importingLabel')}></progress>
+					{#if importProgress && importProgress.total > 0}
+						<p>{importProgressText(importProgress)}</p>
+						<progress max={importProgress.total} value={importProgress.done} aria-label={t('packs.review.importingLabel')}></progress>
+					{:else}
+						<progress aria-label={t('packs.review.importingLabel')}></progress>
+					{/if}
 				</div>
 			{/if}
 		</div>

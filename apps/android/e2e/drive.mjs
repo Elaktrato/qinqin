@@ -24,7 +24,7 @@ import { randomBytes } from 'node:crypto';
 import { mkdirSync, mkdtempSync, createWriteStream, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
-import { PKG, OUT, Recorder, adb, appPid, connectPage, gmsSettled, logcatTail, screenshot, sleep, startRelaunchWatch, waitFor } from './lib.mjs';
+import { PKG, OUT, Recorder, adb, relaunches, appPid, connectPage, gmsSettled, logcatTail, screenshot, sleep, startRelaunchWatch, waitFor, waitForPage } from './lib.mjs';
 import { strokesPack } from './suites/common.mjs';
 import { statusBarBottom, windowChrome } from './chrome.mjs';
 import * as core from './suites/core.mjs';
@@ -155,6 +155,11 @@ async function serverReviews() {
 
 // ---- the page ------------------------------------------------------------------------------------------------
 const bodyText = (cdp) => cdp.eval('document.body ? document.body.innerText : ""');
+/** A wait for the page to change; a timeout records the page's state under numbers.pageState[label] (#352). */
+const waitOnPage = (label, what, fn, opts) =>
+	waitForPage(cdp, ORIGIN, what, fn, opts, (state) => {
+		num.pageState = { ...(num.pageState || {}), [label]: state };
+	});
 const clickButton = (cdp, label, scope = 'button') =>
 	cdp.eval(`(() => { const b = [...document.querySelectorAll(${JSON.stringify(scope)})].find((x) => x.textContent.trim().startsWith(${JSON.stringify(label)}) && !x.disabled); if (!b) return false; b.click(); return true; })()`);
 
@@ -251,7 +256,11 @@ function startConfigWatch() {
 
 async function main() {
 	let cards = 0;
-	if (RECOVER) rec.recover = reattach;
+	if (RECOVER) {
+		rec.recover = reattach;
+		// No page attached yet: nothing can be dead.
+		rec.since = () => cdp?.attachedAt ?? relaunches.count;
+	}
 	stopRelaunchWatch = startRelaunchWatch();
 	if (process.env.E2E_DIAG === '1') {
 		const stopConfig = startConfigWatch();
@@ -374,6 +383,8 @@ async function main() {
 		await waitFor('the worker ready', () => cdp.eval('navigator.serviceWorker.ready.then(() => true)'), { timeout: 60_000 });
 		await cdp.eval('location.reload()');
 		await waitFor('the worker controlling', () => cdp.eval('navigator.serviceWorker.controller !== null'), { timeout: 30_000 });
+		// Signed in for real: Home with its greeting (the later steps need a signed-in app with its workspaces).
+		await waitOnPage('signIn', 'Home, signed in', () => cdp.eval('location.pathname === "/" && !!document.querySelector(".greet h1")'), { timeout: 45_000 });
 		const sw = await cdp.eval(SW_STATE);
 		num.serviceWorker = { registrations: sw.registrations.length, active: sw.registrations[0]?.active, controller: sw.controller };
 		num.userAgent = sw.ua;
@@ -423,7 +434,7 @@ async function shellSuite() {
 	await rec.step('share in: ACTION_SEND text/plain opens the lookup with that text', async () => {
 		// One shell string: adb would split an argument with a space into two words.
 		adb(['shell', `am start -a android.intent.action.SEND -t text/plain --es android.intent.extra.TEXT '你好 world' -n ${PKG}/qinqin.shell.MainActivity`]);
-		const where = await waitFor('the lookup', async () => {
+		const where = await waitOnPage('shareSend', 'the lookup', async () => {
 			const w = await cdp.eval('({ path: location.pathname, q: new URLSearchParams(location.search).get("q") })');
 			return w.path === '/search' && w.q === '你好 world' ? w : false;
 		}, { timeout: 30_000 });
@@ -433,7 +444,7 @@ async function shellSuite() {
 
 	await rec.step('share in: "Look up in qinqin" (ACTION_PROCESS_TEXT) opens the lookup', async () => {
 		adb(['shell', 'am', 'start', '-a', 'android.intent.action.PROCESS_TEXT', '-t', 'text/plain', '--es', 'android.intent.extra.PROCESS_TEXT', '谢谢', '-n', `${PKG}/qinqin.shell.LookupAlias`]);
-		return await waitFor('the lookup', async () => {
+		return await waitOnPage('shareProcessText', 'the lookup', async () => {
 			const w = await cdp.eval('({ path: location.pathname, q: new URLSearchParams(location.search).get("q") })');
 			return w.path === '/search' && w.q === '谢谢' ? w : false;
 		}, { timeout: 30_000 });
@@ -509,7 +520,7 @@ async function shellSuite() {
 			}
 		}
 		if (!tapped) throw new Error('the notification was not found in the shade');
-		const at = await waitFor('the route', async () => ((await cdp.eval('location.pathname')) === '/stats' ? true : false), { timeout: 30_000 });
+		const at = await waitOnPage('notificationRoute', 'the route', async () => ((await cdp.eval('location.pathname')) === '/stats' ? true : false), { timeout: 30_000 });
 		return { shown, stillPending: left.ids, routed: at, forgedIgnored: true, attempts };
 	});
 
@@ -525,7 +536,7 @@ async function shellSuite() {
 	await rec.step('offline preparation: settings page saves the cards (receipt line)', async () => {
 		const t0 = Date.now();
 		await cdp.eval("location.assign('/settings?tab=account')");
-		const line = await waitFor('"Offline: ready"', async () => (await bodyText(cdp)).match(/Offline: ready - (\d+) cards? saved/)?.[0], { timeout: 90_000, interval: 1000 });
+		const line = await waitOnPage('offlineReady', '"Offline: ready"', async () => (await bodyText(cdp)).match(/Offline: ready - (\d+) cards? saved/)?.[0], { timeout: 90_000, interval: 1000 });
 		num.prepareOfflineMs = Date.now() - t0;
 		screenshot('04-offline-ready');
 		return { line, ms: num.prepareOfflineMs };

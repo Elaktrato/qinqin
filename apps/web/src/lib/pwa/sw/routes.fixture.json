@@ -260,6 +260,10 @@
 		"access": "public"
 	},
 	{
+		"pattern": "GET /api/dictionaries/{id}/media",
+		"access": "user"
+	},
+	{
 		"pattern": "GET /api/drills/counters",
 		"access": "user"
 	},
@@ -332,11 +336,19 @@
 		"access": "user"
 	},
 	{
+		"pattern": "GET /api/journal/conversations/{id}/followups",
+		"access": "user"
+	},
+	{
 		"pattern": "GET /api/journal/entries",
 		"access": "user"
 	},
 	{
 		"pattern": "GET /api/journal/entries/{id}",
+		"access": "user"
+	},
+	{
+		"pattern": "GET /api/journal/entries/{id}/followups",
 		"access": "user"
 	},
 	{
@@ -732,11 +744,19 @@
 		"access": "user"
 	},
 	{
+		"pattern": "POST /api/journal/conversations/{id}/followups/ask",
+		"access": "user"
+	},
+	{
 		"pattern": "POST /api/journal/conversations/{id}/save",
 		"access": "user"
 	},
 	{
 		"pattern": "POST /api/journal/conversations/{id}/turn",
+		"access": "user"
+	},
+	{
+		"pattern": "POST /api/journal/entries/{id}/followups/ask",
 		"access": "user"
 	},
 	{
@@ -832,7 +852,15 @@
 		"access": "user"
 	},
 	{
+		"pattern": "PUT /api/journal/conversations/{id}/followups/marks",
+		"access": "user"
+	},
+	{
 		"pattern": "PUT /api/journal/entries/{id}",
+		"access": "user"
+	},
+	{
+		"pattern": "PUT /api/journal/entries/{id}/followups/marks",
 		"access": "user"
 	},
 	{

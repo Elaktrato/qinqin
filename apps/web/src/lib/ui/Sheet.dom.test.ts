@@ -96,6 +96,17 @@ describe('Sheet', () => {
 		expect(onnext).toHaveBeenCalledTimes(1);
 	});
 
+	it('a sideways drag that starts in a text field (selecting text) never pages (#298)', async () => {
+		const onnext = vi.fn();
+		const onprev = vi.fn();
+		await open({ onnext, onprev });
+		const note = screen.getByRole('textbox', { name: 'Note' });
+		await fireEvent.pointerDown(note, { clientX: 300, clientY: 300, pointerId: 3, isPrimary: true });
+		await fireEvent.pointerUp(note, { clientX: 150, clientY: 305, pointerId: 3 });
+		expect(onnext).not.toHaveBeenCalled();
+		expect(onprev).not.toHaveBeenCalled();
+	});
+
 	it('the arrow keys are the keyboard path for paging, not inside a text field', async () => {
 		const onnext = vi.fn();
 		const onprev = vi.fn();

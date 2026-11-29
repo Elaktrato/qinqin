@@ -94,6 +94,12 @@ export function replaceLines(staged: StagedPack): { text: string; licenceChanged
 	return lines;
 }
 
+/** importProgressText words a running import's progress ("3 of 12 files read"); '' when it reports none. */
+export function importProgressText(p: { done: number; total: number } | undefined): string {
+	if (!p || p.total <= 0) return '';
+	return t('packs.review.importProgress', { done: formatNumber(p.done), total: formatNumber(p.total) });
+}
+
 /** progressText formats an upload's progress, e.g. "3.2 of 10.6 MB (30 %)". */
 export function progressText(p: UploadProgress): string {
 	if (p.total <= 0) return t('packs.progress.bytes', { count: p.loaded });

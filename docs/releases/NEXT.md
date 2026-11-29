@@ -4,6 +4,9 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Upgrading
 
+- Migration 063 adds local dictionaries (#299): two `local` columns, a content hash on dictionaries, the rich gloss of a
+  sense and the pictures of a dictionary. An upgrade wipes nothing.
+- Migration 062 adds the follow-up questions of the journal (#298). An upgrade wipes nothing.
 - Migration 060 adds the AI mark of a sentence's translation (#184). An upgrade wipes nothing.
 - Migration 061 rebuilds `study_cards` without its list of card kinds (#184, as 055 did for the feature switches), so the new Read the sentence cards can be stored; every card is kept. Nothing to do beyond the usual backup.
 - Word maps show JMdict's opposites (#276) once JMdict is imported again: run `qinqin seed` after upgrading. Nothing is
@@ -39,6 +42,13 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 - Grammar lessons count like the rest of study (#277): a finished lesson is a point on the heatmap and in the weekly summary (each lesson once a day), can be a daily goal, earns 20 XP and keeps your streak going, also for the streak and days-active milestones. The best score of each lesson is worked out from your finished runs, and a run made offline is sent when you are back online.
 
 ## New
+
+- Yomitan dictionaries (#299): an administrator uploads a Yomitan term and kanji dictionary zip as it is (Settings →
+  Data, choosing the study language when the file names none). Its words join the dictionary lookups, the reader popup,
+  search and the entry page as one more dictionary, with its tables, ruby, links and pictures; its kanji add their
+  readings and stats; its frequency list orders lookups. It stays the server's own copy: credited on the Sources page,
+  never in offline downloads or backups, and not shown to visitors who are not signed in.
+- Journal: ask about a correction (#298). Every correction of a review or a conversation has **Ask**: a short thread under it where you ask in any language and the AI answers in your explanation language, on your own key. **Questions about the review** asks about the whole review. When the answer shows that what you wrote was fine, **Not a mistake** stops it counting as a mistake. The questions are stored with the review, sync, are in backups and go with the entry or a new review.
 
 - Flashcards: a new card type, **Read the sentence** (#184): read a sentence you met in a book, then check its meaning. Make one with **Reading card** in the reader's popup of a word you study, or on a word's page for any sentence of your own. The back shows the translation, the readings of the words you do not know yet and a link to where you read it; tap a word to look it up. Type the translation yourself or ask **Translate with AI** (your own key; marked "Translated by AI"). Separate from Build the sentence; untick it in the study setup to leave it out.
 - Reader: **Read next** (#183) on the library page and as an optional Home widget: the texts you can read at about
@@ -116,6 +126,8 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Fixed
 
+- A page that opened white on a busy phone (its first scripts failed to load while the offline copy answered) now
+  reloads itself, at most twice a minute, instead of staying blank (#352).
 - Milestones: a streak or days-active milestone reached by a grammar lesson or a drill answer alone now shows on the home page at once, not only after the next review or reading (#225).
 - Japanese texts are read a whole sentence at a time (#348): the reader and course reading lessons no longer split
   kana across words (妹がいます is 妹 | が | います, 花がきれい is 花 | が | きれい), and particles such as は, が and の

@@ -163,4 +163,81 @@ describe('withRecovery', () => {
 			})
 		).rejects.toThrow(/no WebView page/);
 	});
+
+	// #352: the relaunch fell between two steps (during an adb-only step, which passed), and the next step ran on the
+	// destroyed page's socket ("no answer in 60 s"): the page in use was attached before that relaunch.
+	describe('a relaunch since the page was attached (`since`)', () => {
+		it('re-attaches before the step when a relaunch came after the attach, and the step then passes', async () => {
+			const counter = new RelaunchCounter();
+			let attachedAt = 0;
+			counter.feed('x D/Capacitor( 1): App destroyed\n');
+			const order = [];
+			const r = await withRecovery(
+				async () => {
+					order.push('run');
+					return 'ok';
+				},
+				{
+					counter,
+					since: () => attachedAt,
+					recover: async () => {
+						order.push('recover');
+						attachedAt = counter.count;
+					}
+				}
+			);
+			expect(r).toEqual({ value: 'ok', retried: false, reattached: true });
+			expect(order).toEqual(['recover', 'run']);
+		});
+
+		it('does not re-attach when the page was attached after the last relaunch', async () => {
+			const counter = new RelaunchCounter();
+			counter.feed('x D/Capacitor( 1): App destroyed\n');
+			const recover = vi.fn();
+			const r = await withRecovery(async () => 'ok', { counter, since: () => 1, recover });
+			expect(r).toEqual({ value: 'ok', retried: false });
+			expect(recover).not.toHaveBeenCalled();
+		});
+
+		it('a dead page after a relaunch that came before the step but after the attach recovers once', async () => {
+			const counter = new RelaunchCounter();
+			let attachedAt = 0;
+			let calls = 0;
+			// A pre-step re-attach that did not help (the new page died too) is followed by the usual single retry.
+			counter.feed('x D/Capacitor( 1): App destroyed\n');
+			const recover = vi.fn(async () => {
+				attachedAt = 0; // the re-attach landed on a page that was already going away
+			});
+			const fn = vi.fn(async () => {
+				calls++;
+				if (calls === 1) throw dead();
+				return 'second';
+			});
+			const r = await withRecovery(fn, { counter, since: () => attachedAt, recover });
+			expect(r).toEqual({ value: 'second', retried: true, reattached: true });
+			expect(fn).toHaveBeenCalledTimes(2);
+			expect(recover).toHaveBeenCalledTimes(2);
+		});
+
+		it('an ordinary failure is still thrown, re-attached or not', async () => {
+			const counter = new RelaunchCounter();
+			counter.feed('x D/Capacitor( 1): App destroyed\n');
+			const fn = vi.fn(async () => {
+				throw new Error('unexpected notes: x');
+			});
+			await expect(withRecovery(fn, { counter, since: () => 0, recover: vi.fn(async () => {}) })).rejects.toThrow(/unexpected notes/);
+			expect(fn).toHaveBeenCalledTimes(1);
+		});
+
+		it('is off when disabled', async () => {
+			const counter = new RelaunchCounter();
+			counter.feed('x D/Capacitor( 1): App destroyed\n');
+			const recover = vi.fn();
+			const fn = vi.fn(async () => {
+				throw dead();
+			});
+			await expect(withRecovery(fn, { counter, since: () => 0, recover, enabled: false })).rejects.toThrow(/no answer/);
+			expect(recover).not.toHaveBeenCalled();
+		});
+	});
 });

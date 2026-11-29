@@ -88,6 +88,9 @@ type SenseOut struct {
 	DictionaryID              int64
 	DictionaryName            string
 	POS, Tags, Glosses, Xrefs []string
+	// Rich is a Yomitan sense's structured content and tag notes (JSON,
+	// docs/contracts/yomitan/), "" for none.
+	Rich string
 }
 
 // Result is one ranked entry.
@@ -551,7 +554,7 @@ func result(language string, m *match, freqs []Frequency, names map[int64]string
 	for i, s := range e.Senses {
 		r.Senses[i] = SenseOut{
 			DictionaryID: s.DictionaryID, DictionaryName: names[s.DictionaryID],
-			POS: s.POS, Tags: s.Tags, Glosses: s.Glosses, Xrefs: s.Xrefs,
+			POS: s.POS, Tags: s.Tags, Glosses: s.Glosses, Xrefs: s.Xrefs, Rich: s.Rich,
 		}
 	}
 	return r

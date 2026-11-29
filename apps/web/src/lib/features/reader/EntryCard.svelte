@@ -24,6 +24,8 @@
 	} from './entryDisplay';
 	import { SENSES_VISIBLE, visibleCount } from './showMore';
 	import { markLabel } from '$lib/entry/entrySenses';
+	import RichGloss from '$lib/entry/RichGloss.svelte';
+	import RichInfo from '$lib/entry/RichInfo.svelte';
 
 	// One dictionary entry of a lookup popup. Text that Shift+hover can look
 	// up (cross-reference headwords, glosses with Han or kana) is marked
@@ -122,8 +124,11 @@
 					<!-- Separators are expressions: Svelte trims literal whitespace at block edges. -->
 					{#each sense.glosses as gloss, g (g)}
 						{#if g > 0}{'; '}{/if}
-						{#if hasCjk(gloss)}<span class="scan" data-scan={lang} lang={textLang}>{gloss}</span>{:else}{gloss}{/if}
+						{#if sense.richGlosses[g]}<span class="rich"
+								><RichGloss nodes={sense.richGlosses[g] ?? []} dictionaryId={sense.dictionaryId} /></span
+							>{:else if hasCjk(gloss)}<span class="scan" data-scan={lang} lang={textLang}>{gloss}</span>{:else}{gloss}{/if}
 					{/each}
+					{#if sense.info.length > 0}<RichInfo info={sense.info} lang={textLang} />{/if}
 					{#if sense.xrefs.length > 0}
 						<span class="xrefs">
 							{`${t('reader.entry.seeAlso')} `}

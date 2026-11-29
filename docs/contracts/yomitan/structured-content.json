@@ -1,0 +1,857 @@
+{
+ "version": 1,
+ "rule": "yomitan/structured-content",
+ "note": "How the server turns a Yomitan structured-content item into a stored rich gloss (rich) and its plain text (text), and what a client shows of a rich gloss (client: shown). images: the zip members that are stored pictures (PNG, JPEG, GIF, WebP). README.md, 'Structured content'.",
+ "limits": {
+  "maxDepth": 24,
+  "maxNodes": 4000,
+  "maxTextBytes": 65536,
+  "maxPlainRunes": 500,
+  "minEm": 0.5,
+  "maxEm": 40,
+  "maxSpan": 20
+ },
+ "cases": [
+  {
+   "name": "a plain string",
+   "input": "to eat",
+   "rich": [
+    "to eat"
+   ],
+   "text": "to eat"
+  },
+  {
+   "name": "ruby keeps its reading; the text is the base only",
+   "input": {
+    "tag": "ruby",
+    "content": [
+     "学校",
+     {
+      "tag": "rt",
+      "content": "がっこう"
+     }
+    ]
+   },
+   "rich": [
+    {
+     "tag": "ruby",
+     "content": [
+      "学校",
+      {
+       "tag": "rt",
+       "content": [
+        "がっこう"
+       ]
+      }
+     ]
+    }
+   ],
+   "text": "学校"
+  },
+  {
+   "name": "the glossary convention: only the glossary list counts for the text",
+   "input": [
+    {
+     "tag": "ul",
+     "data": {
+      "content": "glossary"
+     },
+     "content": [
+      {
+       "tag": "li",
+       "content": "school"
+      },
+      {
+       "tag": "li",
+       "content": "schoolhouse"
+      }
+     ]
+    },
+    {
+     "tag": "div",
+     "data": {
+      "content": "example-sentence"
+     },
+     "content": "学校に行く。"
+    }
+   ],
+   "rich": [
+    {
+     "tag": "ul",
+     "content": [
+      {
+       "tag": "li",
+       "content": [
+        "school"
+       ]
+      },
+      {
+       "tag": "li",
+       "content": [
+        "schoolhouse"
+       ]
+      }
+     ]
+    },
+    {
+     "tag": "div",
+     "content": [
+      "学校に行く。"
+     ]
+    }
+   ],
+   "text": "school; schoolhouse"
+  },
+  {
+   "name": "blocks are separated, a line break is a space",
+   "input": [
+    {
+     "tag": "div",
+     "content": "one"
+    },
+    {
+     "tag": "div",
+     "content": [
+      "two",
+      {
+       "tag": "br"
+      },
+      "lines"
+     ]
+    }
+   ],
+   "rich": [
+    {
+     "tag": "div",
+     "content": [
+      "one"
+     ]
+    },
+    {
+     "tag": "div",
+     "content": [
+      "two",
+      {
+       "tag": "br"
+      },
+      "lines"
+     ]
+    }
+   ],
+   "text": "one; two lines"
+  },
+  {
+   "name": "a table keeps colSpan in range and drops rowSpan out of range",
+   "input": {
+    "tag": "table",
+    "content": [
+     {
+      "tag": "tr",
+      "content": [
+       {
+        "tag": "th",
+        "content": "Kind"
+       },
+       {
+        "tag": "td",
+        "colSpan": 2,
+        "rowSpan": 99,
+        "content": "yōkai"
+       }
+      ]
+     }
+    ]
+   },
+   "rich": [
+    {
+     "tag": "table",
+     "content": [
+      {
+       "tag": "tr",
+       "content": [
+        {
+         "tag": "th",
+         "content": [
+          "Kind"
+         ]
+        },
+        {
+         "tag": "td",
+         "colSpan": 2,
+         "content": [
+          "yōkai"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "text": "Kind; yōkai"
+  },
+  {
+   "name": "only bold, italic, underline and line-through survive of the styles",
+   "input": {
+    "tag": "span",
+    "style": {
+     "fontWeight": "bold",
+     "fontStyle": "italic",
+     "textDecorationLine": [
+      "underline",
+      "overline"
+     ],
+     "color": "red",
+     "fontSize": "400%",
+     "position": "fixed"
+    },
+    "content": "x"
+   },
+   "rich": [
+    {
+     "tag": "span",
+     "style": [
+      "bold",
+      "italic",
+      "underline"
+     ],
+     "content": [
+      "x"
+     ]
+    }
+   ],
+   "text": "x"
+  },
+  {
+   "name": "links: a Yomitan query becomes a search, https stays, anything else is a span",
+   "input": [
+    {
+     "tag": "a",
+     "href": "?query=%E5%87%84%E3%81%84&wildcards=off",
+     "content": "凄い"
+    },
+    " ",
+    {
+     "tag": "a",
+     "href": "https://example.org/x",
+     "content": "site"
+    },
+    " ",
+    {
+     "tag": "a",
+     "href": "javascript:alert(1)",
+     "content": "bad"
+    },
+    " ",
+    {
+     "tag": "a",
+     "href": "http://example.org/",
+     "content": "plain"
+    }
+   ],
+   "rich": [
+    {
+     "tag": "a",
+     "href": "search:凄い",
+     "content": [
+      "凄い"
+     ]
+    },
+    " ",
+    {
+     "tag": "a",
+     "href": "https://example.org/x",
+     "content": [
+      "site"
+     ]
+    },
+    " ",
+    {
+     "tag": "span",
+     "content": [
+      "bad"
+     ]
+    },
+    " ",
+    {
+     "tag": "span",
+     "content": [
+      "plain"
+     ]
+    }
+   ],
+   "text": "凄い site bad plain"
+  },
+  {
+   "name": "unknown tags give their content, script and style give nothing, unknown attributes go",
+   "input": [
+    {
+     "tag": "marquee",
+     "content": "moving"
+    },
+    {
+     "tag": "script",
+     "content": "alert(1)"
+    },
+    {
+     "tag": "style",
+     "content": "body{}"
+    },
+    {
+     "tag": "span",
+     "onclick": "x",
+     "class": "y",
+     "data": {
+      "a": "b"
+     },
+     "lang": "ja",
+     "title": "a note",
+     "content": "ok"
+    },
+    {
+     "tag": "span",
+     "lang": "not a lang!",
+     "content": "no"
+    }
+   ],
+   "rich": [
+    "moving",
+    {
+     "tag": "span",
+     "lang": "ja",
+     "title": "a note",
+     "content": [
+      "ok"
+     ]
+    },
+    {
+     "tag": "span",
+     "content": [
+      "no"
+     ]
+    }
+   ],
+   "text": "movingokno"
+  },
+  {
+   "name": "an image of the file keeps its size in em (px / 16), clamped",
+   "images": [
+    "img/a.png"
+   ],
+   "input": {
+    "tag": "img",
+    "path": "img/a.png",
+    "width": 64,
+    "height": 2000,
+    "sizeUnits": "px",
+    "alt": "a cat",
+    "title": "Cat",
+    "pixelated": true
+   },
+   "rich": [
+    {
+     "tag": "img",
+     "path": "img/a.png",
+     "width": 4,
+     "height": 40,
+     "alt": "a cat",
+     "title": "Cat"
+    }
+   ],
+   "text": "a cat"
+  },
+  {
+   "name": "an image size in em stays",
+   "images": [
+    "img/a.png"
+   ],
+   "input": {
+    "tag": "img",
+    "path": "img/a.png",
+    "width": 3,
+    "height": 0.1,
+    "sizeUnits": "em"
+   },
+   "rich": [
+    {
+     "tag": "img",
+     "path": "img/a.png",
+     "width": 3,
+     "height": 0.5
+    }
+   ],
+   "text": ""
+  },
+  {
+   "name": "an image that is not a stored picture becomes its alt text",
+   "images": [
+    "img/a.png"
+   ],
+   "input": [
+    {
+     "tag": "img",
+     "path": "img/missing.png",
+     "alt": "gone"
+    },
+    {
+     "tag": "img",
+     "path": "../img/a.png",
+     "title": "escape"
+    },
+    {
+     "tag": "img",
+     "path": "img/missing.png"
+    }
+   ],
+   "rich": [
+    "gone",
+    "escape"
+   ],
+   "text": "goneescape"
+  },
+  {
+   "name": "details and summary are blocks",
+   "input": {
+    "tag": "details",
+    "content": [
+     {
+      "tag": "summary",
+      "content": "Notes"
+     },
+     "hidden text"
+    ]
+   },
+   "rich": [
+    {
+     "tag": "details",
+     "content": [
+      {
+       "tag": "summary",
+       "content": [
+        "Notes"
+       ]
+      },
+      "hidden text"
+     ]
+    }
+   ],
+   "text": "Notes; hidden text"
+  },
+  {
+   "name": "an element left empty is dropped; br and img are empty by nature",
+   "input": [
+    {
+     "tag": "span"
+    },
+    {
+     "tag": "div",
+     "content": [
+      {
+       "tag": "span",
+       "content": ""
+      }
+     ]
+    },
+    "a",
+    {
+     "tag": "br"
+    },
+    "b"
+   ],
+   "rich": [
+    "a",
+    {
+     "tag": "br"
+    },
+    "b"
+   ],
+   "text": "a b"
+  },
+  {
+   "name": "control and bidi characters are removed",
+   "input": "a\u0000b‮c⁧d",
+   "rich": [
+    "abcd"
+   ],
+   "text": "abcd"
+  },
+  {
+   "name": "the text is cut at 500 characters",
+   "input": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "rich": [
+    "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+   ],
+   "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa…"
+  },
+  {
+   "name": "beyond 24 levels an element becomes its text",
+   "input": {
+    "tag": "span",
+    "content": {
+     "tag": "span",
+     "content": {
+      "tag": "span",
+      "content": {
+       "tag": "span",
+       "content": {
+        "tag": "span",
+        "content": {
+         "tag": "span",
+         "content": {
+          "tag": "span",
+          "content": {
+           "tag": "span",
+           "content": {
+            "tag": "span",
+            "content": {
+             "tag": "span",
+             "content": {
+              "tag": "span",
+              "content": {
+               "tag": "span",
+               "content": {
+                "tag": "span",
+                "content": {
+                 "tag": "span",
+                 "content": {
+                  "tag": "span",
+                  "content": {
+                   "tag": "span",
+                   "content": {
+                    "tag": "span",
+                    "content": {
+                     "tag": "span",
+                     "content": {
+                      "tag": "span",
+                      "content": {
+                       "tag": "span",
+                       "content": {
+                        "tag": "span",
+                        "content": {
+                         "tag": "span",
+                         "content": {
+                          "tag": "span",
+                          "content": {
+                           "tag": "span",
+                           "content": {
+                            "tag": "span",
+                            "content": {
+                             "tag": "span",
+                             "content": "deep"
+                            }
+                           }
+                          }
+                         }
+                        }
+                       }
+                      }
+                     }
+                    }
+                   }
+                  }
+                 }
+                }
+               }
+              }
+             }
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "rich": [
+    {
+     "tag": "span",
+     "content": [
+      {
+       "tag": "span",
+       "content": [
+        {
+         "tag": "span",
+         "content": [
+          {
+           "tag": "span",
+           "content": [
+            {
+             "tag": "span",
+             "content": [
+              {
+               "tag": "span",
+               "content": [
+                {
+                 "tag": "span",
+                 "content": [
+                  {
+                   "tag": "span",
+                   "content": [
+                    {
+                     "tag": "span",
+                     "content": [
+                      {
+                       "tag": "span",
+                       "content": [
+                        {
+                         "tag": "span",
+                         "content": [
+                          {
+                           "tag": "span",
+                           "content": [
+                            {
+                             "tag": "span",
+                             "content": [
+                              {
+                               "tag": "span",
+                               "content": [
+                                {
+                                 "tag": "span",
+                                 "content": [
+                                  {
+                                   "tag": "span",
+                                   "content": [
+                                    {
+                                     "tag": "span",
+                                     "content": [
+                                      {
+                                       "tag": "span",
+                                       "content": [
+                                        {
+                                         "tag": "span",
+                                         "content": [
+                                          {
+                                           "tag": "span",
+                                           "content": [
+                                            {
+                                             "tag": "span",
+                                             "content": [
+                                              {
+                                               "tag": "span",
+                                               "content": [
+                                                {
+                                                 "tag": "span",
+                                                 "content": [
+                                                  {
+                                                   "tag": "span",
+                                                   "content": [
+                                                    "deep"
+                                                   ]
+                                                  }
+                                                 ]
+                                                }
+                                               ]
+                                              }
+                                             ]
+                                            }
+                                           ]
+                                          }
+                                         ]
+                                        }
+                                       ]
+                                      }
+                                     ]
+                                    }
+                                   ]
+                                  }
+                                 ]
+                                }
+                               ]
+                              }
+                             ]
+                            }
+                           ]
+                          }
+                         ]
+                        }
+                       ]
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "text": "deep"
+  },
+  {
+   "name": "numbers and booleans are not content",
+   "input": [
+    1,
+    true,
+    null,
+    "x"
+   ],
+   "rich": [
+    "x"
+   ],
+   "text": "x"
+  }
+ ],
+ "client": [
+  {
+   "name": "a server tree is shown as it is",
+   "rich": [
+    {
+     "tag": "ruby",
+     "content": [
+      "学校",
+      {
+       "tag": "rt",
+       "content": [
+        "がっこう"
+       ]
+      }
+     ]
+    }
+   ],
+   "shown": [
+    {
+     "tag": "ruby",
+     "content": [
+      "学校",
+      {
+       "tag": "rt",
+       "content": [
+        "がっこう"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "a tag outside the whitelist gives its content",
+   "rich": [
+    {
+     "tag": "script",
+     "content": [
+      "x"
+     ]
+    },
+    {
+     "tag": "iframe",
+     "content": [
+      "y"
+     ]
+    }
+   ],
+   "shown": [
+    "x",
+    "y"
+   ]
+  },
+  {
+   "name": "an unsafe link is a span",
+   "rich": [
+    {
+     "tag": "a",
+     "href": "javascript:alert(1)",
+     "content": [
+      "bad"
+     ]
+    },
+    {
+     "tag": "a",
+     "href": "search:",
+     "content": [
+      "empty"
+     ]
+    }
+   ],
+   "shown": [
+    {
+     "tag": "span",
+     "content": [
+      "bad"
+     ]
+    },
+    {
+     "tag": "span",
+     "content": [
+      "empty"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "an image path that leaves the file is its alt text",
+   "rich": [
+    {
+     "tag": "img",
+     "path": "../x.png",
+     "alt": "x"
+    },
+    {
+     "tag": "img",
+     "path": "/etc/x.png"
+    }
+   ],
+   "shown": [
+    "x"
+   ]
+  },
+  {
+   "name": "unknown fields and styles are dropped",
+   "rich": [
+    {
+     "tag": "span",
+     "style": [
+      "bold",
+      "blink"
+     ],
+     "onclick": "x",
+     "colSpan": 3,
+     "content": [
+      "t"
+     ]
+    },
+    {
+     "tag": "td",
+     "colSpan": 50,
+     "content": [
+      "c"
+     ]
+    }
+   ],
+   "shown": [
+    {
+     "tag": "span",
+     "style": [
+      "bold"
+     ],
+     "content": [
+      "t"
+     ]
+    },
+    {
+     "tag": "td",
+     "content": [
+      "c"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "not a list is nothing",
+   "rich": {
+    "tag": "span"
+   },
+   "shown": []
+  }
+ ]
+}

@@ -23,7 +23,7 @@ A data pack carries content: a dictionary, a level list, a frequency list, sente
 | `type` | `dictionary`, `levels`, `sentences`, `frequency`, `grammar`, `audio`, `components`, `strokes`, `lemma-rules`, `theme`, `font`, `images` or `course`. |
 | `language` | Required; a code like `es` or `pt-br` (lowercase, `-` separators). A `strokes` or `images` pack states `languages` instead; a `theme` or `font` pack states neither. |
 | `languages` | `strokes` and `images` packs only, and required there: a list of such codes, no duplicates (for example `["zh", "ja"]`). It registers no language. |
-| `format` | `json`, `cedict`, `unihan`, `jmdict`, `kanjidic2`, `yomitan-freq`, `freq-csv`, `audio-index`, `components-tsv`, `hanzi-writer-jsonl-gz`, `themes-json`, `font-slices`, `rules-json`, `images-svg` or `course-json`. Must suit the type, see below (`themes-json` is for theme packs only and theme packs use only it; the same for `font-slices` and font packs, for `rules-json` and lemma-rules packs, and for `course-json` and course packs). |
+| `format` | `json`, `cedict`, `unihan`, `jmdict`, `kanjidic2`, `yomitan`, `yomitan-freq`, `freq-csv`, `audio-index`, `components-tsv`, `hanzi-writer-jsonl-gz`, `themes-json`, `font-slices`, `rules-json`, `images-svg` or `course-json`. Must suit the type, see below (`themes-json` is for theme packs only and theme packs use only it; the same for `font-slices` and font packs, for `rules-json` and lemma-rules packs, and for `course-json` and course packs). |
 | `license` | Required. A pack without licence terms is rejected. |
 | `attribution` | Required. A pack without attribution is rejected. |
 | `notice` | Optional longer caveat for the Sources page: plain text, links only as `[text](https://...)`, at most 4,000 bytes (`ValidateNotice`). |
@@ -34,6 +34,7 @@ A data pack carries content: a dictionary, a level list, a frequency list, sente
 |---|---|---|
 | `dictionary` | `json` | `dictionary.json` (entries with `written`, optional `trad`, `kind`, `readings`, `glosses`) |
 | `dictionary` | `cedict`, `unihan`, `jmdict`, `kanjidic2` | the upstream file of that format |
+| `dictionary` | `yomitan` | a Yomitan term and kanji dictionary: its `.zip`, or its unpacked `index.json` and banks (a local dictionary, below; a plain Yomitan zip needs no manifest) |
 | `frequency` | `yomitan-freq` or `freq-csv` | A Yomitan frequency dictionary (the downloaded `.zip`, or its unpacked `index.json` and `term_meta_bank_*.json`), or `freq.csv` / `freq.csv.gz` with the header `term,reading,rank` |
 | `levels` | `json` | `levels.json` |
 | `sentences` | `json` | `sentences.json`: `{"entries": [{"word", "sentences": [{"hanzi", "pinyin", "translation", "id", "by", "tid", "tby"}]}]}`; `hanzi` (the sentence) and `translation` are required, `pinyin` (the reading: pinyin, or kana for Japanese) is optional; `id`, `by`, `tid`, `tby` credit the sentence where its source requires it (Tatoeba: `id` is its Tatoeba id and `by` its owner, `tid` and `tby` the id and owner of the translation; `tid` is required with an `id`, the owners may be left out); a sentence listed under several words repeats them, there is no separate credits list, and a top-level `credits` map is refused |
@@ -64,6 +65,24 @@ A theme pack holds one or more colour themes in `themes.json` (at most 64, 256 K
 A font pack holds one or more hanzi/kanji faces (Sans, Serif or Kai for simplified Chinese, traditional Chinese or Japanese) cut into WOFF2 slices by Unicode range, so a page downloads only the slices of the characters it shows. `faces.json` names each face (`face`, `script`, the `original` face, `weight`, `style`) and its slices (`slices/<sha256>.woff2` with a CSS `unicodeRange`); it is at most 4 MiB and strict like a theme file, and the full rules and error codes are in `docs/contracts/fonts/README.md`. Every slice must start with `wOF2`, be at most 2 MiB and match the sha256 in its name; at most 1,500 slices per pack. Only one installed pack may provide a face (the same face, script and style with overlapping weights): a pack whose face another pack provides is refused until that pack is uninstalled. The slices are stored under `<data>/fonts` and served at `GET /fonts/<sha256>.woff2` (public, cached for a year as immutable); `GET /api/fonts` lists the installed faces for signed-in users. Font packs are uploaded like other packs (the review checks every slice first) or installed with `qinqin seed`; they are never committed: `node scripts/prepare-font-pack.mjs --source <id> --out <dir>` builds one from a pinned upstream face (see [Data and licences](Data-and-licences)).
 
 At import the server keeps each pack's licence files: the regular files at the pack root named `LICENSE*`, `LICENCE*`, `ATTRIBUTION*`, `NOTICE*` or `COPYING*` (case-insensitive, at most 8 files of 256 KiB each, valid UTF-8; others are skipped with a log line). They travel verbatim in the pack's data package under `LICENSES/<pack id>/`, so ship the licence text next to the manifest. A re-import replaces them; an uninstall removes them.
+
+## A Yomitan dictionary (local)
+
+A Yomitan dictionary (#299) — the zip a learner already has for Yomitan — is uploaded **as it is** in Settings → Data:
+a zip with `index.json` at its top and no `manifest.json` is staged with a manifest the server writes from the index
+(id `yomitan-<title>`, version from `revision`, the study language from `sourceLanguage` or the upload form's **Study
+language**, attribution from `attribution` or `author`; `docs/contracts/yomitan/README.md`). The zip is not unpacked:
+the import reads its banks one by one (a bank at most 256 MiB, 2 GiB in all, 50,000 members, 5,000,000 term rows), and
+the Data tab shows how many files are read. Term rows become one more dictionary of the lexicon, attached to the
+existing word by written form and reading or as a new word; kanji rows add their meanings, readings and stats to the
+character; structured content (lists, tables, ruby, links, pictures) is kept through a whitelist and shown on the entry
+page and in the lookup popup; frequency rows become a frequency pack of the same id; pitch rows are skipped. A file with
+only frequency or pitch rows is refused: install it as a frequency pack (below, format `yomitan-freq`).
+
+Such a dictionary is a **local pack**, the server's own copy of the user's file: the Sources page credits it with its
+attribution and says so, it is never in a data package (offline lookups do not have it), never in a user's backup
+(cards keep references only), never shown to visitors who are not signed in, and its pictures are served to signed-in
+users only. For `qinqin seed`, put a `manifest.json` with `"format": "yomitan"` next to the zip (the fields above).
 
 ## A frequency pack, for example
 

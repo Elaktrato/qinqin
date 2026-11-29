@@ -237,10 +237,25 @@ func (s *server) handler() http.Handler {
 	mux := http.NewServeMux()
 	rules := map[string]tokenRule{}
 	for _, rt := range s.routes() {
+		if rt.access == accPublic {
+			rt.handler = s.hideLocalFromAnonymous(rt.handler)
+		}
 		mux.HandleFunc(rt.pattern, s.tokenGate(rt))
 		rules[rt.pattern] = rt.token
 	}
 	return recoverPanics(s.cors(mux, rules, codedUnmatched(mux)))
+}
+
+// hideLocalFromAnonymous marks the request of a caller without a full
+// session so the lexicon, lookup and frequency reads leave local packs out
+// (pack.HideLocal; docs/contracts/yomitan/README.md, "A local pack").
+func (s *server) hideLocalFromAnonymous(next http.HandlerFunc) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		if s.optionalUser(r) == nil {
+			r = r.WithContext(pack.HideLocal(r.Context()))
+		}
+		next(w, r)
+	}
 }
 
 // access is the route's declared policy, checked against the handler's real
@@ -402,6 +417,8 @@ func (s *server) routes() []route {
 		{"GET /api/stats/activity", s.handleActivity, accUser, nil, tokReadWS},
 		{"GET /api/dictionaries", s.handleListDictionaries, accPublic, nil, tokReadGlobal},
 		{"POST /api/admin/dictionaries", s.handleInstallDictionary, accAdmin, nil, noTok},
+		// A picture of a dictionary's structured content (#299): signed in, no tokens.
+		{"GET /api/dictionaries/{id}/media", s.handleDictionaryMedia, accUser, nil, noTok},
 		{"DELETE /api/admin/dictionaries/{id}", s.handleUninstallDictionary, accAdmin, nil, noTok},
 		{"GET /api/frequency-packs", s.handleListFrequencyPacks, accPublic, nil, tokReadGlobal},
 		{"GET /api/component-packs", s.handleListComponentPacks, accPublic, nil, tokReadGlobal},
@@ -479,6 +496,13 @@ func (s *server) routes() []route {
 		{"DELETE /api/journal/conversations/{id}", s.handleDeleteConversation, accUser, nil, noTok},
 		{"POST /api/journal/conversations/{id}/turn", s.handleConversationTurn, accUser, nil, noTok},
 		{"POST /api/journal/conversations/{id}/save", s.handleSaveConversation, accUser, nil, noTok},
+		// Follow-up questions about corrections (#298): the same routes for an entry's review and a conversation.
+		{"GET /api/journal/entries/{id}/followups", s.handleGetFollowups, accUser, nil, noTok},
+		{"POST /api/journal/entries/{id}/followups/ask", s.handleAskFollowup, accUser, nil, noTok},
+		{"PUT /api/journal/entries/{id}/followups/marks", s.handleMarkFollowup, accUser, nil, noTok},
+		{"GET /api/journal/conversations/{id}/followups", s.handleGetFollowups, accUser, nil, noTok},
+		{"POST /api/journal/conversations/{id}/followups/ask", s.handleAskFollowup, accUser, nil, noTok},
+		{"PUT /api/journal/conversations/{id}/followups/marks", s.handleMarkFollowup, accUser, nil, noTok},
 		{"GET /api/features", s.handleListFeatures, accUser, nil, tokReadAny},
 		{"POST /api/library/upload", s.handleUploadBook, accUser, nil, tokWriteAny},
 		{"GET /api/library/books", s.handleListBooks, accUser, nil, tokReadWS},

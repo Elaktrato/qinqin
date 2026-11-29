@@ -73,9 +73,15 @@ var handlers = []handler{
 			if err != nil {
 				return "", err
 			}
+			if r.Unchanged {
+				return "unchanged", nil
+			}
 			line := fmt.Sprintf("%d entries, %d senses", r.Entries, r.Senses)
 			if r.Skipped > 0 || r.Unconverted > 0 {
 				line += fmt.Sprintf(" (skipped %d malformed lines, %d pinyin unconverted)", r.Skipped, r.Unconverted)
+			}
+			if pk.Format == pack.FormatYomitan {
+				line += fmt.Sprintf(", %d pictures, %d frequency rows; skipped %d pitch and %d other meta rows", r.Media, r.FreqRows, r.Pitch, r.Meta)
 			}
 			return line, nil
 		},
