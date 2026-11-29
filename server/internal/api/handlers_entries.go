@@ -11,6 +11,7 @@ import (
 	"qinqin/internal/lexicon"
 	"qinqin/internal/model"
 	"qinqin/internal/overlay"
+	"qinqin/internal/pack"
 )
 
 // handleGetEntry serves GET /api/entries/{id} with the lexicon entry, its
@@ -136,6 +137,12 @@ func (s *server) entryFromPath(w http.ResponseWriter, r *http.Request) (*lexicon
 	}
 	if err != nil {
 		writeInternal(w, r)
+		return nil, false
+	}
+	// A headword a local dictionary made is part of that dictionary: a caller
+	// who may not see local packs finds no such entry (yomitan/README.md).
+	if pack.LocalHidden(r.Context()) && strings.HasPrefix(e.Key, lexicon.LocalKeyPrefix) {
+		writeError(w, http.StatusNotFound, "not_found", "Entry not found.")
 		return nil, false
 	}
 	return e, true

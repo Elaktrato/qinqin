@@ -17,7 +17,7 @@ frequency pack made from its `term_meta` rows):
 - it is never in a data package: the lexicon package has no sense of it and no headword it made (`y:` keys), and no
   frequency package is built from its frequency pack (`packages/README.md`);
 - an anonymous caller of the public routes (lookup, entry, search, characters, segment) gets none of its senses, rich
-  glosses or frequencies; its pictures are served to signed-in users only;
+  glosses or frequencies, and no headword it made: `GET /api/entries/{id}` of a `y:` entry answers 404; its pictures are served to signed-in users only;
 - a user's backup holds references only, as for every dictionary (`backup/README.md`): never its glosses.
 
 The project never bundles one: the fixture dictionary is the only Yomitan file in the repository.
