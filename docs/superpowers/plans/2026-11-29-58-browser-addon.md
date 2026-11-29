@@ -198,6 +198,16 @@ extension code; a local run finished it on the owner's machine the same day.
   the contract README's connect message; the `build` workflow builds the zips in the test job, uploads them as the
   `browser-addon` artifact, and the release job attaches them with `SHA256SUMS` (`--clobber`). The workflow change
   cannot be run locally: the next CI run checks the artifact, the first `v*` tag the release upload.
+- **Gates found** (local): `docker-compose.yml` did not pass `QINQIN_EXTENSION_ORIGINS` (Go
+  `TestDocumentedEnvReachesTheStack`, after the wiki row was added; fixed); the options component brought its own
+  `<main>` (now in `options.html`) and used `--muted` (now `--readable-muted`); `oneStorage.test.ts` read the
+  transport's route allow-list as a keyed-row writer (exempted, with the reason); `conventions.spec.ts` read
+  `test.setTimeout(` as a sleep (the spec uses `test.describe.configure({ timeout })`).
+- **Gates on the branch** (local, 2026-11-29): `gofmt -l` empty, `go vet` and `go test ./...` (70 packages ok);
+  `npm run check` 0 errors; `npm run build`; vitest 16839 passed, 3 skipped (857 files); e2e 107 passed (the full
+  suite, Chromium 134 through `QINQIN_E2E_CHROMIUM`, no retries); `node --test scripts/*.test.mjs` 254 passed,
+  1 skipped (the font pack build, which needs `scripts/fonts`); `gen-api-docs --check` clean (no route changed); no
+  conflict markers; CHANGELOG top heading contract 53 = `ContractVersion`.
 
 ## Local follow-up
 
