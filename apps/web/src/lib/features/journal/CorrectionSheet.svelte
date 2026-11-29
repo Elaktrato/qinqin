@@ -3,7 +3,8 @@
 	// "Correction n of total", holding the expanded note. Swipe or the arrow
 	// keys page through the corrections in text order; closing returns focus
 	// to the mark of the correction shown last. The ideas variant uses the
-	// same Sheet.
+	// same Sheet. With `ask` (#298) the correction shows its follow-up
+	// questions under it (swiping inside the question field never pages).
 	import { t } from '$lib/i18n';
 	import Sheet from '$lib/ui/Sheet.svelte';
 	import type { Correction } from './corrections';
@@ -11,6 +12,8 @@
 	import CorrectionNote from './CorrectionNote.svelte';
 	import IdeasPanel from './IdeasPanel.svelte';
 	import type { AiGate } from './editorLogic';
+	import FollowupThread from './followups/FollowupThread.svelte';
+	import type { AskContext } from './followups/followupsState.svelte';
 
 	let {
 		mode,
@@ -22,7 +25,8 @@
 		explanationLang,
 		workspaceId,
 		gate,
-		onstart
+		onstart,
+		ask
 	}: {
 		mode: 'corrections' | 'ideas';
 		corrections: Correction[];
@@ -34,6 +38,7 @@
 		workspaceId?: number;
 		gate?: AiGate;
 		onstart?: (title: string) => void;
+		ask?: AskContext;
 	} = $props();
 
 	let sheetOpen = $state(true);
@@ -89,7 +94,21 @@
 					{explanationLang}
 					{studyLang}
 					id={`sheet-${current.annotation.id}`}
+					notMistake={ask?.state.isNotMistake(current.annotation.id) ?? false}
 				/>
+				{#if ask}
+					<FollowupThread
+						state={ask.state}
+						annotationId={current.annotation.id}
+						kind={current.kind}
+						currentText={ask.textOf(current.annotation.id)}
+						available={ask.available}
+						banner={ask.banner}
+						providerNames={ask.providerNames}
+						{studyLang}
+						{explanationLang}
+					/>
+				{/if}
 			</div>
 		{/if}
 	</Sheet>

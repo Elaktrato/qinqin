@@ -331,10 +331,11 @@ func deleteConversationTx(ctx context.Context, q Querier, userID, workspaceID in
 	if _, err := q.ExecContext(ctx, `DELETE FROM journal_messages WHERE user_id = ? AND workspace_id = ? AND conversation_id = ?`, userID, workspaceID, id); err != nil {
 		return fmt.Errorf("journal: delete messages: %w", err)
 	}
-	return nil
+	return deleteFollowups(ctx, q, userID, workspaceID, SourceConversation, id)
 }
 
-// DeleteConversation discards a conversation with its messages; a missing
+// DeleteConversation discards a conversation with its messages and its
+// follow-ups; a missing
 // one is ErrNotFound.
 func DeleteConversation(ctx context.Context, sqlDB *sql.DB, userID, workspaceID int64, id string) error {
 	tx, err := beginWrite(ctx, sqlDB)

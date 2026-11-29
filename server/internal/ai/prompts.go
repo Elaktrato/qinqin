@@ -106,7 +106,7 @@ func transcribeUserMessage(r TranscribeRequest) string {
 }
 
 // systemPrompt returns the system prompt of a task ("review", "suggest",
-// "transcribe", "converse", "examples" or "translate"). The base constants are byte-identical for every adapter; the
+// "transcribe", "converse", "examples", "translate" or "followup"). The base constants are byte-identical for every adapter; the
 // modes without a schema parameter append the schema as a constant suffix.
 func systemPrompt(task string, mode Structured) string {
 	base, schema := "", ""
@@ -123,6 +123,8 @@ func systemPrompt(task string, mode Structured) string {
 		base, schema = examplesSystemPrompt, examplesSchema
 	case "translate":
 		base, schema = translateSystemPrompt, translateSchema
+	case "followup":
+		base, schema = followupSystemPrompt, followupSchema
 	default:
 		panic("ai: unknown task " + task)
 	}
@@ -144,6 +146,8 @@ func taskSchema(task string) string {
 		return examplesSchema
 	case "translate":
 		return translateSchema
+	case "followup":
+		return followupSchema
 	}
 	return transcribeSchema
 }

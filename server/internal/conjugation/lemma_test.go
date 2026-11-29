@@ -8,23 +8,32 @@ import (
 	"qinqin/internal/lemma"
 )
 
-// lemmaClass is the reader lemmatizer's word class (server/internal/lemma/
-// tables/ja.json "classes") of an engine class; "" for none (な-adjectives:
-// the lemmatizer has no copula rules).
-func lemmaClass(class string) string {
+// lemmaClasses are the reader lemmatizer's word classes (server/internal/
+// lemma/tables/ja.json "classes") that reach a word of an engine class;
+// none for な-adjectives (the lemmatizer has no copula rules). A class
+// with its own table class (v5aru, v5u-s, vs-s) is reached by it or by the
+// general one whose tags it shares (v5, vs); the engine's adj-ix 良い is
+// JMdict's adj-i 良い, so its kanji forms reach it through adj-i (#351).
+func lemmaClasses(class string) []string {
 	switch {
 	case class == "v1" || class == "v1-s":
-		return "v1"
+		return []string{"v1"}
+	case class == "v5aru" || class == "v5u-s":
+		return []string{"v5", class}
 	case strings.HasPrefix(class, "v5"):
-		return "v5"
+		return []string{"v5"}
 	case class == "vk":
-		return "vk"
-	case class == "vs-i" || class == "vs-s":
-		return "vs"
-	case class == "adj-i" || class == "adj-ix":
-		return class
+		return []string{"vk"}
+	case class == "vs-i":
+		return []string{"vs"}
+	case class == "vs-s":
+		return []string{"vs", "vs-s"}
+	case class == "adj-i":
+		return []string{"adj-i"}
+	case class == "adj-ix":
+		return []string{"adj-ix", "adj-i"}
 	}
-	return ""
+	return nil
 }
 
 // TestFormsDeinflect is the shared rule with the reader (#165): every form
@@ -34,12 +43,12 @@ func lemmaClass(class string) string {
 func TestFormsDeinflect(t *testing.T) {
 	fx := loadForms(t)
 	table := lemma.For("ja")
-	reaches := func(surface string, words []string, class string) bool {
+	reaches := func(surface string, words []string, classes []string) bool {
 		if slices.Contains(words, surface) {
 			return true
 		}
 		return slices.ContainsFunc(table.Deinflect(surface), func(c lemma.Candidate) bool {
-			return slices.Contains(words, c.Form) && c.Class == class
+			return slices.Contains(words, c.Form) && slices.Contains(classes, c.Class)
 		})
 	}
 	gaps := map[string]bool{}
@@ -48,8 +57,8 @@ func TestFormsDeinflect(t *testing.T) {
 	}
 	seen := map[string]bool{}
 	for _, c := range fx.Conjugate {
-		class := lemmaClass(c.Class)
-		if class == "" {
+		class := lemmaClasses(c.Class)
+		if class == nil {
 			continue
 		}
 		written := append([]string{c.Written}, c.Spellings...)

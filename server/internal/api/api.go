@@ -493,6 +493,13 @@ func (s *server) routes() []route {
 		{"DELETE /api/journal/conversations/{id}", s.handleDeleteConversation, accUser, nil, noTok},
 		{"POST /api/journal/conversations/{id}/turn", s.handleConversationTurn, accUser, nil, noTok},
 		{"POST /api/journal/conversations/{id}/save", s.handleSaveConversation, accUser, nil, noTok},
+		// Follow-up questions about corrections (#298): the same routes for an entry's review and a conversation.
+		{"GET /api/journal/entries/{id}/followups", s.handleGetFollowups, accUser, nil, noTok},
+		{"POST /api/journal/entries/{id}/followups/ask", s.handleAskFollowup, accUser, nil, noTok},
+		{"PUT /api/journal/entries/{id}/followups/marks", s.handleMarkFollowup, accUser, nil, noTok},
+		{"GET /api/journal/conversations/{id}/followups", s.handleGetFollowups, accUser, nil, noTok},
+		{"POST /api/journal/conversations/{id}/followups/ask", s.handleAskFollowup, accUser, nil, noTok},
+		{"PUT /api/journal/conversations/{id}/followups/marks", s.handleMarkFollowup, accUser, nil, noTok},
 		{"GET /api/features", s.handleListFeatures, accUser, nil, tokReadAny},
 		{"POST /api/library/upload", s.handleUploadBook, accUser, nil, tokWriteAny},
 		{"GET /api/library/books", s.handleListBooks, accUser, nil, tokReadWS},

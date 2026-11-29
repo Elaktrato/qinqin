@@ -86,3 +86,47 @@ func TestRealJapaneseSentences(t *testing.T) {
 		}
 	}
 }
+
+// #351 on the shipped JMdict: the forms the course texts, the graded
+// readers and #348 found unreached (聞いたり read 聞いた｜り, 泣きそう 泣き｜そう,
+// お持ちします お｜持ち｜します, 描きにくい with 描 unmatched, 切り始めた the noun
+// 切り, でした で｜した, 悲しそうな 悲｜しそ｜うな) reach their dictionary word:
+// a token is its surface, (lemma) where that differs, * for a function word.
+func TestRealJapaneseForms(t *testing.T) {
+	cases := []struct{ text, want string }{
+		{"日曜日は家で音楽を聞いたり、雑誌を読んだりします。", "日曜日｜は*｜家｜で*｜音楽｜を*｜聞いたり(聞く)｜雑誌｜を*｜読んだり(読む)｜します(する)"},
+		{"試験は難しくて、泣きそうになった。", "試験｜は*｜難しくて(難しい)｜泣きそうになった(泣く)"},
+		{"新しい物をお持ちします。", "新しい｜物｜を*｜お｜持ちします(持つ)"},
+		{"人の顔は描きにくいが、動物は描きやすい。", "人｜の*｜顔｜は*｜描きにくい(描く)｜が*｜動物｜は*｜描きやすい(描く)"},
+		{"家に帰って、野菜を切り始めた。", "家｜に*｜帰って(帰る)｜野菜｜を*｜切り始めた(切る)"},
+		{"昨日は雨でした。", "昨日｜は*｜雨｜でした(です)*"},
+		{"彼は悲しそうな顔をした。", "彼｜は*｜悲しそう(悲しい)｜な*｜顔｜を*｜した(する)"},
+	}
+	var texts []string
+	for _, c := range cases {
+		texts = append(texts, c.text)
+	}
+	sqlDB := dbtest.Open(t)
+	realdict.Import(t, sqlDB, "ja", realWords(texts)...)
+	svc := service(sqlDB)
+	for _, c := range cases {
+		ms, err := svc.Segment(context.Background(), "ja", c.text)
+		if err != nil {
+			t.Fatal(err)
+		}
+		var got []string
+		for _, m := range ms {
+			s := m.Surface
+			if m.Lemma != m.Surface {
+				s += "(" + m.Lemma + ")"
+			}
+			if m.Function {
+				s += "*"
+			}
+			got = append(got, s)
+		}
+		if g := strings.Join(got, "｜"); g != c.want {
+			t.Errorf("Segment(%q) = %s, want %s", c.text, g, c.want)
+		}
+	}
+}

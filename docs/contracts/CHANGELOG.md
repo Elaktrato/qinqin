@@ -5,7 +5,7 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## #299 — Yomitan dictionaries as local packs (contract 50)
+## #299 — Yomitan dictionaries as local packs (contract 51)
 
 - **New `yomitan/`** (rules `yomitan/mapping` and `yomitan/structured-content`; Go `yomitan/contract_test.go`, web
   `lib/entry/richGloss.contract.test.ts`): a plain Yomitan zip is staged with a manifest written from `index.json`; how
@@ -25,6 +25,42 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
 - **Local packs:** their senses, rich glosses and frequencies are left out of every answer to a caller without a full
   session, of the characters list, of the lexicon package and of the data package plan (no `frequency.<id>` package);
   `packages/README.md` is unchanged otherwise.
+## #298 — Journal: follow-up questions about a correction (contract 50)
+
+- **New fixture `journal/followups.json`** (Go `followups_contract_test.go`; web `followups.contract.test.ts`): the
+  limits (`questionRunes` 500, `answerRunes` 1500, `questionsPerThread` 5, `questionsPerDocument` 30), what an ask
+  accepts, the stored answer, the "not a mistake" marks, older versions, mistake counts and lenient reads.
+  `journal/README.md` "Follow-up questions".
+- **New routes** (signed in, `?workspace=`, no access tokens, not cached offline), for `entries/{id}` and
+  `conversations/{id}`: `GET /api/journal/{source}/followups`, `POST /api/journal/{source}/followups/ask`
+  `{annotationId, text, turnId, hideRomanisation?}` (one AI call with the learner's own key; a stored `turnId`
+  answers without a call; 409 `in_flight`, `thread_full`, `followups_full`, `no_review`, `review_changed`; 404
+  `annotation_not_found`; 413 `too_long`; 422 `empty`), `PUT /api/journal/{source}/followups/marks`
+  `{annotationId, notMistake}`.
+- **Deleted** with the entry, by a new review, when a conversation is discarded or saved, with the workspace and the
+  account. **Backup:** keyed rows `journal:followups:entry:<entryId>` and `journal:followups:conversation:<id>`
+  (`backup/README.md`).
+
+## #351 — Lemmatizer: たり forms, stem auxiliaries, humble お〜する and でした (contract 49)
+
+- **Japanese rule table** (`lemma/ja.rules.json`, byte-identical to `server/internal/lemma/tables/ja.json` and
+  `plugins/data/ja-lemma/rules.json`; table version `2026-11-28`): new classes `v5aru`, `v5u-s`, `vs-s`, `cop`
+  (dictionary forms) and `stem`, `ta` (intermediate). たり / だり (`listing`) chain into the past rules, which now take
+  `in: ["ta"]`; そう, そうになる, にくい, やすい, 始める, 終わる, すぎる fold into the verb through the chain-only stem
+  rows (reason `stem`); humble お〜する (`humble`); でした → です (whole token); conjugation gaps closed (したら, kana
+  くる, いい's よ- forms, the honorific い-stem, the 愛する pattern, 勉強できる, 問うた). `lemma/README.md` "Japanese
+  table" lists them and what stays a gap. A client running the engine needs no engine change (format 2): only the
+  table.
+- **`lemma/deinflect.json`**: 56 new cases (each family, and rejections: ゆったり, まったり, かわいそう, みにくい, きそう,
+  切り alone, 勉強します, できる alone, かさない).
+- **`segment/cases.json`**: five cases (でした as one function word, たり forms, 切り始めた, 悲しそうな, お持ちします)
+  and eight lexicon entries.
+- **`conjugation/forms.json` `lemmaGaps`**: 182 → 73 entries. The test's class mapping (`conjugation/README.md`, "The
+  lemmatizer") accepts a word's own table class or the general one (`v5aru`/`v5`, `v5u-s`/`v5`, `vs-s`/`vs`,
+  `adj-ix`/`adj-i`).
+- **Bounds**: the Japanese table spends about 1.8 million Deinflect units on the 5,000-rune worst case (was 1.4); the
+  server test now allows an eighth of the request budget (was a tenth). Per call at most 1,070 units and 15 candidates,
+  per window 45 probes and 2,246 units.
 
 ## #276 — visual aids: grammar diagrams and word maps (contract 48)
 

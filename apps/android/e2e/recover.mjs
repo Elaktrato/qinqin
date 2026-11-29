@@ -49,19 +49,32 @@ export function looksDead(err) {
 }
 
 /**
- * withRecovery: runs `fn`; if it throws a dead-page error while the activity was relaunched during it, runs
- * `recover()` (attach to the new page) and `fn` once more. Anything else is thrown as it is. A step whose page
- * died without a relaunch stays a failure: this is not a general retry.
- * Returns { value, retried }.
+ * withRecovery: runs `fn`; if it throws a dead-page error while the activity was relaunched, runs `recover()`
+ * (attach to the new page) and `fn` once more. Anything else is thrown as it is. A step whose page died without a
+ * relaunch stays a failure: this is not a general retry.
+ *
+ * `since` (a function) gives the relaunch count when the page in use was attached (#352). A relaunch after that
+ * counts too, not only one during the step: one that came during an adb-only step leaves the next step on a dead
+ * socket ("no answer in 60 s"). When the count is already past it before the step starts, the step re-attaches
+ * first instead of waiting a minute for the dead socket.
+ * Returns { value, retried } (and `reattached: true` after such a re-attach).
  */
-export async function withRecovery(fn, { counter, recover, enabled = true }) {
+export async function withRecovery(fn, { counter, recover, enabled = true, since }) {
 	const before = counter.count;
-	try {
-		return { value: await fn(), retried: false };
-	} catch (err) {
-		if (!enabled || !looksDead(err) || counter.count <= before) throw err;
-		console.log(`the activity was relaunched during the step (${err.message}); attaching to the new page and running the step again`);
+	const attached = () => (typeof since === 'function' ? since() : before);
+	let reattached = false;
+	if (enabled && counter.count > attached()) {
+		console.log(`the activity was relaunched since the page was attached; attaching to the new page before the step`);
 		await recover();
-		return { value: await fn(), retried: true };
+		reattached = true;
+	}
+	const done = (value, retried) => (reattached ? { value, retried, reattached } : { value, retried });
+	try {
+		return done(await fn(), false);
+	} catch (err) {
+		if (!enabled || !looksDead(err) || counter.count <= Math.min(before, attached())) throw err;
+		console.log(`the activity was relaunched (${err.message}); attaching to the new page and running the step again`);
+		await recover();
+		return done(await fn(), true);
 	}
 }

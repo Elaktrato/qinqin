@@ -36,16 +36,26 @@ export function corrections(_review: Review, anchoring: Anchoring): Correction[]
 	}));
 }
 
-/** correctionCounts: mistakes and suggestions that are still in the text. */
-export function correctionCounts(list: readonly Correction[]): { mistakes: number; suggestions: number } {
+/**
+ * correctionCounts: mistakes and suggestions that are still in the text. A
+ * mistake the learner marked as not a mistake (#298, `notMistakes`) counts
+ * as neither; it is counted in `notMistakes`.
+ */
+export function correctionCounts(
+	list: readonly Correction[],
+	notMistakes: readonly string[] = []
+): { mistakes: number; suggestions: number; notMistakes: number } {
+	const marked = new Set(notMistakes);
 	let mistakes = 0;
 	let suggestions = 0;
+	let off = 0;
 	for (const c of list) {
 		if (c.state === 'missing') continue;
 		if (c.kind === 'suggestion') suggestions += 1;
+		else if (marked.has(c.annotation.id)) off += 1;
 		else mistakes += 1;
 	}
-	return { mistakes, suggestions };
+	return { mistakes, suggestions, notMistakes: off };
 }
 
 /**
