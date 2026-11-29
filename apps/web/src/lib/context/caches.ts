@@ -41,11 +41,16 @@ export class AudioCache {
 export class CourseCache {
 	readonly lists = new Map<string, CourseInfo[]>();
 	readonly courses = new Map<string, Course>();
+	/** The lists (`list.<language>`) and courses read from the server this session, or being read. */
+	readonly checked = new Set<string>();
+	/** Called when a refresh replaced a held list or course with a different one (components, removed on destroy). */
+	readonly listeners = new Set<() => void>();
 
 	/** clear forgets everything (the session end). */
 	clear(): void {
 		this.lists.clear();
 		this.courses.clear();
+		this.checked.clear();
 	}
 }
 

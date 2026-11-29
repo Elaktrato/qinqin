@@ -4,7 +4,7 @@ vi.mock('$lib/api/courses', async (importOriginal) => ({ ...(await importOrigina
 
 import { course, courses, type CourseInfo } from '$lib/api/courses';
 import { memoryStorage, newSession, testContext, type TestContext } from '$lib/testing/context';
-import { COURSE_COPY_PREFIX, chosenCourse, heldCourse, heldCourseList, pickCourse, refreshCourse, refreshCourseList, workspaceCourse } from './courseData';
+import { COURSE_COPY_PREFIX, chosenCourse, heldCourse, heldCourseList, onCourseChange, pickCourse, refreshCourse, refreshCourseList, workspaceCourse } from './courseData';
 import { testCourse } from './testing/course';
 
 const info = (id: string, language = 'zh'): CourseInfo => ({ id, name: id, version: '1', language, license: 'CC-BY-4.0', attribution: '', notice: '', title: { en: id } });
@@ -31,6 +31,40 @@ describe('the course of a workspace (#225)', () => {
 		expect((await workspaceCourse(ctx.session, { id: 1, language: 'zh' }))?.id).toBe('zh-a');
 		expect(courses).toHaveBeenCalledTimes(1);
 		expect(course).toHaveBeenCalledTimes(1);
+	});
+
+	it('answers from the device copy at once and refreshes it behind, once a session, announcing a new fill', async () => {
+		vi.mocked(course).mockImplementation(async (id: string) => ({ ...testCourse(), id }));
+		await workspaceCourse(ctx.session, { id: 1, language: 'zh' });
+		newSession(ctx, 'expired');
+		vi.clearAllMocks();
+		vi.mocked(courses).mockResolvedValue([info('zh-b'), info('zh-a')]);
+		vi.mocked(course).mockImplementation(async (id: string) => ({ ...testCourse(), id, fill: 'f2' }));
+		const heard = vi.fn();
+		const off = onCourseChange(ctx.session, heard);
+		expect((await workspaceCourse(ctx.session, { id: 1, language: 'zh' }))?.fill).toBe('f1');
+		await vi.waitFor(() => expect(heard).toHaveBeenCalledTimes(1));
+		expect(heldCourse(ctx.session, 'zh-a')?.fill).toBe('f2');
+		expect((await workspaceCourse(ctx.session, { id: 1, language: 'zh' }))?.fill).toBe('f2');
+		expect(courses).toHaveBeenCalledTimes(1);
+		expect(course).toHaveBeenCalledTimes(1);
+		off();
+	});
+
+	it('a course removed on the server: the refresh behind announces it and the next answer is null', async () => {
+		await refreshCourseList(ctx.session, 'zh');
+		await refreshCourse(ctx.session, 'zh-test');
+		pickCourse(ctx.session, 1, 'zh-test');
+		vi.mocked(courses).mockResolvedValue([info('zh-test')]);
+		await refreshCourseList(ctx.session, 'zh');
+		newSession(ctx, 'expired');
+		vi.mocked(courses).mockResolvedValue([]);
+		const heard = vi.fn();
+		const off = onCourseChange(ctx.session, heard);
+		expect((await workspaceCourse(ctx.session, { id: 1, language: 'zh' }))?.id).toBe('zh-test');
+		await vi.waitFor(() => expect(heard).toHaveBeenCalled());
+		expect(await workspaceCourse(ctx.session, { id: 1, language: 'zh' })).toBeNull();
+		off();
 	});
 
 	it('is null without a course for the language, and when the server cannot be read', async () => {

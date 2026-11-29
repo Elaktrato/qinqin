@@ -54,6 +54,19 @@ describe('Continue course on Home (#225)', () => {
 		expect(screen.getByText('1 of 4 units done · 0 of 5 words met')).toBeTruthy();
 	});
 
+	it('shows the held course at once and follows a new fill the refresh behind brings', async () => {
+		// The held copy (an earlier session): the first unit has no lesson left to start with but "sounds".
+		ctx.session.caches.courses.lists.set('zh', [info]);
+		ctx.session.caches.courses.courses.set('zh-test', testCourse());
+		const refilled = testCourse();
+		refilled.fill = 'f2';
+		refilled.sections[0].units[0].lessons = [{ id: 'listening-2', kind: 'listening' }];
+		vi.mocked(course).mockResolvedValue(refilled);
+		render(CourseWidget, { context: ctx.context });
+		await waitFor(() => expect(screen.getByRole('link', { name: 'Start: Listening' }).getAttribute('href')).toBe('/courses/play/zh-test/sounds/listening-2'));
+		expect(course).toHaveBeenCalledTimes(1);
+	});
+
 	it('a finished course points to what comes next', async () => {
 		vi.mocked(loadStudyHistory).mockResolvedValue(history({ courseEvents: [ev('1', { kind: 'section-exam', section: 'level-2', score: 1, total: 1, passed: true })] }));
 		render(CourseWidget, { context: ctx.context });

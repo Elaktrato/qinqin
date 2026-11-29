@@ -7,7 +7,7 @@
 	import { t } from '$lib/i18n';
 	import { useSession } from '$lib/context/context';
 	import { COURSES_ID, featureEnabled } from '$lib/features';
-	import { workspaceCourse } from '$lib/features/courses/courseData';
+	import { onCourseChange, workspaceCourse } from '$lib/features/courses/courseData';
 	import { courseHome } from '$lib/features/courses/home';
 	import { courseState } from '$lib/features/courses/progress';
 	import { courseHref } from '$lib/features/courses/route';
@@ -50,9 +50,12 @@
 		};
 		const offLog = session.events.onChange(again);
 		const offWrite = onStudyChange(session.study, again);
+		// A refresh behind brought a new course fill (or the course is gone).
+		const offCourse = onCourseChange(session, () => changes++);
 		return () => {
 			offLog();
 			offWrite();
+			offCourse();
 		};
 	});
 
