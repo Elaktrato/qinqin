@@ -112,7 +112,7 @@ address lets no page act as a signed-in user.
 - **"The server did not accept this token"**: the token is wrong, expired or revoked. Make a new one.
 - **"This token is limited to one workspace"**: make a token for **All workspaces**.
 - **No popup on a page**: the add-on is not set up (no server, token or workspace saved), the trigger key is not
-  held, the text is in a form field or an image, or the page was open before you saved the settings (reload it).
+  held, the text is in a form field or an image.
   Pages of the browser itself (`chrome://`, the web stores, `about:` pages) do not run add-ons. In Firefox, check the
   add-on's website permission (above).
 

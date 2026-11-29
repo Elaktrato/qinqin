@@ -15,6 +15,12 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   `postMessage` shapes between the content script and the add-on's frame; only the hovered sentence crosses.
 - **`GET /api/lookup` and every other token route** now answer an allowed add-on origin with
   `Access-Control-Allow-Origin`; nothing changes for requests without an `Origin` or from web pages.
+- **Review fixes** (`addon/README.md` "The frame key", "What leaves the page"): the frame starts only for a key the
+  add-on's content script registered with its background (`registerFrame`/`claimFrame`, once, 30 s, same tab), so a
+  page that embeds `frame.html` itself gets nothing; Chromium loads `frame.html` only by its dynamic URL; the content
+  script gets `pageSettings` (set up or not, the trigger) instead of the stored settings, so the token never enters a
+  web page; the reader's automatic sentence saving never runs in the add-on; the transport refuses percent-encoded
+  dot segments.
 
 ## #299 — line breaks of plain-text Yomitan glosses (contract 52)
 

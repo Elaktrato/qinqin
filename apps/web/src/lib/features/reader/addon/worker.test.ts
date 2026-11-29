@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import fixture from '../../../../../../../docs/contracts/addon/messages.json';
 import { AddonWorker, FRAME_KEY_TTL_MS, parsePageSettingsMessage, parseWorkerMessage, type KeyStore, type Sender } from './worker';
 
 // The add-on's background (#58): a frame key counts only when the add-on's own content script registered it, and
@@ -98,5 +99,20 @@ describe('AddonWorker page settings', () => {
 		expect(parsePageSettingsMessage(answer)).toEqual({ configured: true, trigger: 'alt' });
 		expect(parsePageSettingsMessage({ qinqin: 1, type: 'pageSettings', configured: 'yes' })).toBeNull();
 		expect(parsePageSettingsMessage({ qinqin: 1, type: 'pageSettings', configured: false, trigger: 'meta' })).toEqual({ configured: false, trigger: 'shift' });
+	});
+});
+
+describe('addon/messages.json toBackground and pageSettings', () => {
+	it.each(fixture.toBackground.valid.map((c) => [c.name, c] as const))('%s decodes', (_n, c) => {
+		expect(parseWorkerMessage(c.message)).toEqual(c.parsed);
+	});
+	it.each(fixture.toBackground.invalid.map((c) => [c.name, c] as const))('%s is ignored', (_n, c) => {
+		expect(parseWorkerMessage(c.message)).toBeNull();
+	});
+	it.each(fixture.pageSettings.valid.map((c) => [c.name, c] as const))('%s decodes', (_n, c) => {
+		expect(parsePageSettingsMessage(c.message)).toEqual(c.parsed);
+	});
+	it.each(fixture.pageSettings.invalid.map((c) => [c.name, c] as const))('%s is ignored', (_n, c) => {
+		expect(parsePageSettingsMessage(c.message)).toBeNull();
 	});
 });
