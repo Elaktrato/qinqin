@@ -32,7 +32,7 @@ browsers and Firefox, built from one codebase and the web app's own lookup code,
 - `scripts/build-extension.mjs`: Vite builds with apps/web's toolchain (no second install), the per-browser
   manifests, the zips (a small store-only zip writer) and the checksums.
 - `docs/contracts/addon/`: the token scope, the CORS rule, the origin syntax, the routes the add-on uses and the
-  frame message shapes, with fixtures decoded by Go and web tests. Contract 52 (renumbered on merge).
+  frame message shapes, with fixtures decoded by Go and web tests. Contract 53 (52 went to a #299 follow-up).
 
 ## Tasks
 
@@ -116,9 +116,39 @@ browsers and Firefox, built from one codebase and the web app's own lookup code,
 - Ruling: the add-on is built with apps/web's toolchain (Vite, the Svelte plugin) through
   `scripts/build-extension.mjs`, with no `package.json` or lockfile of its own — one install, the same versions
   the web app is tested with — cost if wrong: an add-on-only dependency later needs its own package.
-- Ruling: the zips are written by a small store-only zip writer in the build script (no `zip` binary, no
-  dependency): deterministic (fixed timestamps, sorted entries), so two builds of one commit are byte-identical —
-  cost if wrong: larger zips (the add-on is a few hundred kB).
+- Ruling: the zips are written by a small zip writer in the build script (no `zip` binary, no dependency):
+  deterministic (fixed timestamps, sorted entries), so two builds of one commit with one toolchain are
+  byte-identical — cost if wrong: none known.
+- Ruling (2026-11-29, local run, replaces "store-only"): entries are deflated with Node's own zlib (level 9; stored
+  when deflating does not make an entry smaller). The bundle is about 2.7 MB of JavaScript, CSS and the Figtree
+  font, and deflating brings each zip from 2.7 MB to 1.0 MB. Node's zlib is deterministic for one Node version —
+  cost if wrong: a different Node version may give other bytes (the checksums are of the zips CI built, so a
+  release is unaffected).
+- Ruling (local run): the build takes a release version `MAJOR.MINOR.PATCH[-pre]`. Browsers accept only numbers in
+  a manifest's `version`, so a pre-release (`0.9.0-rc.1`) has `version` `0.9.0` and `version_name` `0.9.0-rc.1`, and
+  the zips are named with the whole version. CI passes the tag (without `v`) on a `v*` tag and otherwise uses
+  apps/web/package.json's version — cost if wrong: an rc and its release share a manifest `version`, which only
+  matters for store updates (none).
+- Ruling (local run): the zips carry qinqin's licence as `LICENSE.txt` and every notice the web app ships
+  (`apps/web/static/*.TXT`) under `licenses/`: the bundle includes the Figtree font (OFL) and parts of the web
+  app's libraries, and copying all notices is simpler and safer than tracking which ones a bundle needs — cost if
+  wrong: a few kB of notices for code the bundle does not carry.
+- Ruling (local run): the Firefox manifest has no `data_collection_permissions` yet. It only matters for Mozilla's
+  signing (an owner step); temporary loading ignores it. Sending the hovered sentence to the learner's own server is
+  arguably not "collection" by the developer, and the owner decides how to declare it when signing — cost if wrong:
+  the signing submission asks for it, and one manifest line is added then.
+- Ruling (local run): the content script posts the connect message to `protocol//host` of the add-on's URL, not
+  `URL.origin`: the URL standard gives the non-special schemes `chrome-extension:` and `moz-extension:` an opaque
+  origin (`"null"`), which jsdom follows and an engine may too — cost if wrong: none.
+- Ruling (local run): the add-on looks up with mouse pointers only (a touchpad is a mouse); touch and pen are left to
+  the page, as the phone sheet is not used — cost if wrong: none for desktop browsers.
+- Ruling (local run): the frame reads the workspace (and with it the hidden romanisation, `useRomanisation()`) once
+  when a page loads; a setting changed on the server applies to pages loaded afterwards, and the add-on's own
+  settings reload every open frame — cost if wrong: a learner reloads a page after changing romanisation.
+- Ruling (local run): the e2e runs headless Chromium with `launchPersistentContext` and `--load-extension` (Chromium's
+  new headless mode loads extensions); locally `QINQIN_E2E_CHROMIUM` points it at an installed Chromium when the
+  Playwright version's own build is missing. Firefox cannot load an unpacked MV3 add-on under Playwright, so Firefox
+  stays a hand check — cost if wrong: a Firefox-only break shows only in the local follow-up.
 - Ruling: CI builds the zips in the existing web job (one Node step, seconds) and uploads them as a workflow
   artifact; a `v*` tag attaches them and `SHA256SUMS` to the GitHub release next to the APK — cost if wrong:
   seconds per run.
@@ -128,10 +158,6 @@ browsers and Firefox, built from one codebase and the web app's own lookup code,
 - Ruling: Firefox signing (self-distribution needs an add-ons account) is an owner step; until then Firefox loads
   the zip as a temporary add-on — cost if wrong: none (owner decision of 2026-11-25).
 
-## Local follow-up
-
-See "Local follow-up" at the end (filled in at the end of the run).
-
 ## Pending review
 
 UI strings only (`reader.addon.*` keys: the options page and the frame); no study content. The German and Japanese catalogues are
@@ -139,4 +165,70 @@ built later in v0.9.0 (#144/#145) and translate these strings with the rest.
 
 ## Execution record
 
-(filled in per task)
+Two runs. The cloud run (2026-11-29, stopped by the owner's call) wrote the plan, the server and most of the web and
+extension code; a local run finished it on the owner's machine the same day.
+
+- **Task 2, contract and server** (cloud, `95dc2d71`): `addon/` fixtures, `ParseExtensionOrigins`,
+  `WithExtensionOrigins`, the CORS layer, `QINQIN_EXTENSION_ORIGINS`. The Go tests (`cors_test.go`: the origins and
+  CORS fixtures, the default and `none`, every add-on route takes a token; `cmd/qinqin` start-up refusal) pass on the
+  merged state. Whether they were written before the code is not recorded in that commit; treat them as written
+  with it.
+- **Merge** (local): `feature/v0.9.0` merged in (#299 Yomitan and others). Conflicts only in the contract version
+  files; the add-on became **contract 53** (52 is a #299 follow-up landing on the integration branch).
+- **Task 3, web modules** (cloud WIP `8a2d3598`, gates never run there): `sentenceSpan`, `PopupHost`, settings,
+  page text, trigger, protocol (fixture), transport (routes fixture), options check, frame host, each with unit
+  tests written in the same commit (order unknown). The local run found them green as they were.
+  - Local, **test after code**: `pageAgent.dom.test.ts` (no frame before set-up or without the trigger key, only
+    the hovered sentence crosses, `noWord` in a form field, Escape and scroll close, pointer events only over a
+    popup) and `frame.dom.test.ts` (the keyed port, refused senders). Writing them needed one seam (`PageAgent`
+    takes the caret lookup) and found one bug: the connect target came from `URL.origin`, `"null"` under the URL
+    standard for extension schemes; now `protocol//host`.
+- **Task 4, extension and build** (cloud WIP; local finish): entry points and components as the WIP wrote them.
+  `scripts/build-extension.test.mjs` was written **test-first** in the local run (red on the missing
+  `manifestVersion` and `zipFiles`), then the build script gained deflate, pre-release versions and the
+  `licenses/` folder. The build test (two real builds, byte-identical zips, the checksum lines, the files inside,
+  the manifests) skips when apps/web is not installed, so CI runs it again after `npm ci`.
+- **Task 5, e2e** (cloud draft; local finish): the draft failed only because a card pushed in the current second
+  shows in the next pull round; the spec now polls as `support/study.ts` does. Added locally: every request the
+  add-on makes goes to the server or the add-on itself, carries no other sentence of the page, no page address and
+  no page referrer; a third test checks the popup shows pinyin by default and none when the workspace hides it.
+  Not test-first: the spec was a draft before the code was finished and was fixed against the running add-on.
+- **Task 6, docs and CI** (local, not test-driven): wiki `Browser-Add-on.md` (and the sidebar, Home, Project layout,
+  `QINQIN_EXTENSION_ORIGINS` in Environment variables), README, `docs/releases/NEXT.md`, the release checklist,
+  the contract README's connect message; the `build` workflow builds the zips in the test job, uploads them as the
+  `browser-addon` artifact, and the release job attaches them with `SHA256SUMS` (`--clobber`). The workflow change
+  cannot be run locally: the next CI run checks the artifact, the first `v*` tag the release upload.
+
+## Local follow-up
+
+With the owner, on a desktop with Chrome (or Edge) and Firefox 128 or newer, against a real qinqin server built
+from this branch (or the release candidate):
+
+1. Build: `npm --prefix apps/web ci && node scripts/build-extension.mjs`. Check `apps/extension/dist/SHA256SUMS`
+   with `cd apps/extension/dist && sha256sum -c SHA256SUMS`. (From a release: download the two zips and
+   `SHA256SUMS`, `sha256sum -c --ignore-missing SHA256SUMS`.)
+2. Server: make a token in **Settings → Account → Access tokens** (Read and write, All workspaces).
+3. **Chrome/Edge:** `chrome://extensions` → Developer mode → **Load unpacked** → `apps/extension/dist/chromium`
+   (or the unzipped `qinqin-addon-chromium-<v>.zip`). The id must be `keaehilnhkohflebpfgbkgehngcoecpg`. Open
+   **Details → Extension options**: server address, token, **Check** ("Connected."), workspace, **Save**.
+4. **Firefox:** `about:debugging#/runtime/this-firefox` → **Load Temporary Add-on…** →
+   `apps/extension/dist/qinqin-addon-firefox-<v>.zip`. In `about:addons` → the add-on → **Permissions**, allow all
+   websites if Firefox asks. Open its options, copy **This add-on's address**, restart the server with
+   `QINQIN_EXTENSION_ORIGINS=chrome-extension://keaehilnhkohflebpfgbkgehngcoecpg,<that address>`, then Check and
+   Save. Note whether reloading the temporary add-on changes the address (the wiki says it can).
+5. On real pages, both browsers:
+   - a Chinese page (a Wikipedia zh article, a news site) and a Japanese one (NHK News Web Easy, a ja Wikipedia
+     article): Shift+hover a word; the popup shows the server's entry, the word state line, nested lookup (Shift
+     over a gloss word in the popup), Escape, click outside and scroll close it;
+   - **Add to deck** on a word, then on the server: the card is in the chosen workspace and its example sentence is
+     the page sentence (the entry page, "Your sentences"); **I know this**, **Save this sentence**, **Reading card**;
+   - the trigger key set to Alt, Ctrl and none; a page with a sticky header, a page in an iframe-heavy layout, a
+     page with ruby (furigana) — readings must not be part of the sentence;
+   - dark mode in the OS: the popup follows the house theme;
+   - privacy: the browser's network panel of the add-on frame (right-click the popup → Inspect, or
+     `chrome://extensions` → inspect views) shows only `/api/...` calls to the server, lookup `text=` windows from
+     the hovered word, and no page address;
+   - revoke the token on the server: note what the next lookup shows (not checked by the tests; expected: an error
+     line in the popup or none), and the options page's Check says the token is refused.
+6. Firefox signing (owner, optional): sign for self-distribution with an add-ons account (`web-ext sign
+   --channel=unlisted`), deciding the `data_collection_permissions` declaration then.
