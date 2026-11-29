@@ -26,9 +26,10 @@ const PAGE = `<!doctype html><html lang="ja"><head><meta charset="utf-8"><title>
 let work: string;
 let unpacked: string;
 
+// The build hook runs two Vite builds: about 10 s alone, more beside the other worker.
+test.describe.configure({ timeout: 180_000 });
+
 test.beforeAll(() => {
-	// Two Vite builds: about 10 s alone, more beside the other worker.
-	test.setTimeout(180_000);
 	work = mkdtempSync(join(tmpdir(), 'qinqin-addon-'));
 	execFileSync(process.execPath, [join(repoRoot, 'scripts', 'build-extension.mjs'), '--out', join(work, 'dist')], { stdio: 'pipe' });
 	unpacked = join(work, 'dist', 'chromium');
