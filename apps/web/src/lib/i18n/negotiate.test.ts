@@ -15,9 +15,10 @@ describe('negotiate', () => {
 		expect(negotiate([], ['en'])).toBe('en');
 		expect(negotiate(['', '*', '---'], ['en', 'de'])).toBe('en');
 	});
-	it('today only en is supported, so everything resolves to en', () => {
-		expect(SUPPORTED_LANGUAGES).toEqual(['en']);
-		expect(negotiate(['zh-TW', 'ja'], SUPPORTED_LANGUAGES)).toBe('en');
+	it('the catalogues are en and de (#144): a German browser gets de, anything else en', () => {
+		expect(SUPPORTED_LANGUAGES).toEqual(['en', 'de']);
+		expect(negotiate(['de-AT', 'en'], SUPPORTED_LANGUAGES)).toBe('de');
+		expect(negotiate(['zh-TW', 'fr'], SUPPORTED_LANGUAGES)).toBe('en');
 	});
 });
 

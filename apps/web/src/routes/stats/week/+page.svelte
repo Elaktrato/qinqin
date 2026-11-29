@@ -184,6 +184,7 @@
 			<IconButton
 				label={t('weekly.page.next')}
 				icon="forward"
+				placement="below-end"
 				disabled={next === null}
 				onclick={() => next !== null && go(next)}
 			/>

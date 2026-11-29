@@ -40,7 +40,8 @@ afterEach(() => vi.restoreAllMocks());
 
 describe('resolveInterfaceLanguage', () => {
 	it('signed out: the browser languages', () => {
-		expect(resolveInterfaceLanguage(undefined, ['de-DE', 'en-GB'])).toBe('en');
+		expect(resolveInterfaceLanguage(undefined, ['de-DE', 'en-GB'])).toBe('de');
+		expect(resolveInterfaceLanguage(undefined, ['fr-FR', 'en-GB'])).toBe('en');
 		expect(resolveInterfaceLanguage(undefined, [])).toBe('en');
 	});
 	it('signed in: the stored setting; an empty setting follows the browser', () => {

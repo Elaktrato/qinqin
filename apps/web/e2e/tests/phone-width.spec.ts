@@ -13,6 +13,7 @@ import { expect, test } from '../support/fixtures';
 import { PHONE, expectNoSidewaysScroll, sidewaysOverflow } from '../support/layout';
 import { addBook, addCards } from '../support/study';
 import { ulid } from '../support/api';
+import { interfaceLang, msg, msgPattern } from '../support/messages';
 
 test.use({ viewport: PHONE, hasTouch: true, isMobile: true });
 // Many pages per test: a longer hang backstop than the suite's 60 s.
@@ -30,6 +31,9 @@ const LONG = 'x'.repeat(120);
 async function open(page: Page, path: string): Promise<void> {
 	await page.goto(path);
 	await expect(page.getByRole('heading', { level: 1 }).first()).toBeVisible();
+	// The chromium-de/-ja projects (playwright.config.ts) run this spec in a translated interface: the page must be in
+	// that language, so a check of an English page cannot pass for it.
+	await expect(page.locator('html')).toHaveAttribute('lang', interfaceLang());
 	await page.waitForLoadState('networkidle');
 }
 
@@ -134,7 +138,7 @@ test('Home and the roadmap with a course fit a 360 px phone: the start card, the
 	await check(page, '/courses');
 	await expect(page.getByTestId('course-graduation')).toBeVisible();
 	await check(page, '/');
-	await expect(page.getByTestId('course-widget').getByText('You have finished the course.')).toBeVisible();
+	await expect(page.getByTestId('course-widget').getByText(msg('widgets.course.done'))).toBeVisible();
 });
 
 test('the mistake notebook with items fits a 360 px phone (#227)', async ({ page, learner }) => {
@@ -173,8 +177,8 @@ test('a Read the sentence card and the entry page that makes one fit a 360 px ph
 	await check(page, `/entry/${entry}`);
 	await test.step('/study/session with a Read the sentence card', async () => {
 		await page.goto('/study');
-		await page.getByRole('dialog', { name: 'Study' }).getByRole('button', { name: 'Start studying' }).click();
-		await page.getByRole('button', { name: 'Show meaning' }).click();
+		await page.getByRole('dialog', { name: msg('study.modal.title') }).getByRole('button', { name: msg('study.summary.start') }).click();
+		await page.getByRole('button', { name: msg('flashcards.read.showMeaning') }).click();
 		await expect(page.getByText(LONG)).toBeVisible();
 		await expectNoSidewaysScroll(page, '/study/session (Read the sentence, back)');
 	});
@@ -196,10 +200,10 @@ test('a reviewed journal entry and a conversation with follow-up questions fit a
 	await learner.api.post(`/api/journal/conversations/${c.id}/followups/ask?workspace=${ws}`, { annotationId: 'm2a1', text: LONG, turnId: 'pw5' });
 	await test.step(`/journal/e/${id} with follow-ups`, async () => {
 		await page.goto(`/journal/e/${id}`);
-		await expect(page.getByRole('group', { name: 'Questions about the review' })).toBeVisible();
+		await expect(page.getByRole('group', { name: msg('journal.followup.reviewHeading') })).toBeVisible();
 		await expectNoSidewaysScroll(page, `/journal/e/${id}`);
-		await page.getByRole('button', { name: /^Show \d+ corrections?$/ }).click();
-		await expect(page.getByRole('dialog', { name: /Correction 1 of/ })).toContainText(LONG);
+		await page.getByRole('button', { name: msgPattern('journal.sheet.open') }).click();
+		await expect(page.getByRole('dialog', { name: msgPattern('journal.sheet.position') })).toContainText(LONG);
 		await expectNoSidewaysScroll(page, `/journal/e/${id} (correction sheet)`);
 	});
 	await check(page, `/journal/talk/${c.id}`);
@@ -259,10 +263,11 @@ test('a planted overflow fails the guard', async ({ page }) => {
 	await open(page, '/');
 	expect((await sidewaysOverflow(page)).offenders, 'Home fits before anything is planted').toEqual([]);
 
-	// A long unbroken string in a paragraph: its box fits, its text does not.
+	// A long unbroken string in a paragraph that opts out of the body's overflow-wrap: its box fits, its text does not.
 	await page.evaluate((long) => {
 		const p = document.createElement('p');
 		p.className = 'planted-text';
+		p.style.overflowWrap = 'normal';
 		p.textContent = long;
 		document.querySelector('main')!.append(p);
 	}, LONG.repeat(3));
@@ -356,18 +361,18 @@ test('a grammar diagram and a word map fit a 360 px phone, light and dark (#276)
 	for (const scheme of ['light', 'dark'] as const) {
 		await page.emulateMedia({ colorScheme: scheme, reducedMotion: 'reduce' });
 		await check(page, '/grammar/e2e-grammar/wa');
-		const diagram = page.getByRole('list', { name: 'Sentence parts' });
+		const diagram = page.getByRole('list', { name: msg('study.aids.diagram.title') });
 		await expect(diagram.getByRole('listitem')).toHaveCount(11);
-		await page.getByRole('button', { name: 'Show as text' }).click();
-		await expect(page.getByText('この — modifier · 図書館 — adverbial', { exact: false })).toBeVisible();
+		await page.getByRole('button', { name: msg('study.aids.diagram.showText') }).click();
+		await expect(page.getByText(`この — ${msg('study.aids.diagram.role.modifier')} · 図書館 — ${msg('study.aids.diagram.role.adverbial')}`, { exact: false })).toBeVisible();
 		await expectNoSidewaysScroll(page, `/grammar/e2e-grammar/wa (${scheme}, as text)`);
 
 		// The word map of 学校: the compounds route answers 学生 for 学 (the fixture dictionary).
 		await check(page, `/entry/${entry}`);
 		const map = page.getByTestId('word-map');
 		await expect(map.getByRole('link', { name: /学生/ })).toBeVisible();
-		await map.getByRole('button', { name: 'Show as text' }).click();
-		await expect(map.getByText(/^Words with 学: 学生/)).toBeVisible();
+		await map.getByRole('button', { name: msg('study.aids.wordMap.showText') }).click();
+		await expect(map.getByText(new RegExp('^' + msg('study.aids.wordMap.text.compounds', { char: '学', words: '学生' })))).toBeVisible();
 		await expectNoSidewaysScroll(page, `/entry/${entry} (${scheme}, word map as text)`);
 	}
 });

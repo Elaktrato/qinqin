@@ -30,5 +30,10 @@ export default defineConfig({
 		// pre-installed Chromium): QINQIN_E2E_CHROMIUM=/path/to/chrome.
 		launchOptions: process.env.QINQIN_E2E_CHROMIUM ? { executablePath: process.env.QINQIN_E2E_CHROMIUM } : {}
 	},
-	projects: [{ name: 'chromium' }]
+	projects: [
+		{ name: 'chromium' },
+		// Every screen at 360 px in each translated interface language (#144, #145): the phone-width spec again with
+		// a browser that asks for that language, which the app negotiates (no stored setting in a fresh account).
+		{ name: 'chromium-de', use: { locale: 'de-DE' }, testMatch: /phone-width\.spec\.ts$/ }
+	]
 });

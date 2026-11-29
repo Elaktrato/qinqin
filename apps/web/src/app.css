@@ -113,6 +113,15 @@ body {
 	margin: 0;
 	background: var(--panel);
 	color: var(--text);
+	/* A word longer than its box breaks instead of pushing the page sideways (#296): German compounds
+	   ("Grammatikwiederholung") are wider than a 360 px heading (#144). */
+	overflow-wrap: break-word;
+}
+
+/* German headings hyphenate at syllables (the browser's hyphenation for <html lang="de">); without a dictionary the
+   overflow-wrap above still breaks the word (#144). */
+:lang(de) :is(h1, h2, h3) {
+	hyphens: auto;
 }
 
 /* Scrollbars (owner request, 2026-11-25): thin, rounded and in the theme's

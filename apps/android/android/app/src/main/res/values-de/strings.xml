@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- German (#144). app_name comes from identity.json (app/build.gradle resValue). -->
+    <string name="title_activity_main">qinqin</string>
+    <string name="shortcut_change_server">Server wechseln</string>
+    <string name="lookup_in_qinqin">In qinqin nachschlagen</string>
+</resources>
