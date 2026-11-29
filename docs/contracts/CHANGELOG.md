@@ -23,6 +23,9 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   whose glosses put the headword line and the numbered senses on separate lines. New case in `mapping.json`.
 - **`GET /api/entries/{id}`:** an anonymous caller gets 404 for a headword a local dictionary made (`y:` key); it got
   the headword's forms and readings without senses, so walking the ids gave the dictionary's headword list away.
+- **Level and sentence packs** never resolve a word to a `y:` headword (a word only a local dictionary has is skipped):
+  a signed-out `GET /api/schemes/{id}/entries` answered such members, and the levels package named entries the
+  lexicon package leaves out.
 
 ## #299 — Yomitan dictionaries as local packs (contract 51)
 

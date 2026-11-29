@@ -18,6 +18,8 @@ frequency pack made from its `term_meta` rows):
   frequency package is built from its frequency pack (`packages/README.md`);
 - an anonymous caller of the public routes (lookup, entry, search, characters, segment) gets none of its senses, rich
   glosses or frequencies, and no headword it made: `GET /api/entries/{id}` of a `y:` entry answers 404; its pictures are served to signed-in users only;
+- a level or sentence pack never resolves a word to a headword it made: a word only the local file has is skipped, so
+  scheme members (`GET /api/schemes/{id}/entries`, the levels package) and pack sentences never name one;
 - a user's backup holds references only, as for every dictionary (`backup/README.md`): never its glosses.
 
 The project never bundles one: the fixture dictionary is the only Yomitan file in the repository.

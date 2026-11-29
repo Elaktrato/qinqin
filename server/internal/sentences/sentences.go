@@ -88,7 +88,7 @@ func ImportPack(ctx context.Context, sqlDB *sql.DB, pk pack.Pack) (Result, error
 	// Resolve every group's word before writing anything: sentence
 	// packs never create entries, so every sentence must attach to an
 	// existing one.
-	store := lexicon.Store{DB: sqlDB}
+	store := lexicon.Store{DB: sqlDB, NoLocal: true} // never a local file's headword (#299)
 	var (
 		rows    []sentenceRow
 		skipped []string
