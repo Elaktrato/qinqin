@@ -1,4 +1,7 @@
 import { describe, expect, it } from 'vitest';
+import { afterEach } from 'vitest';
+import { installCatalogue, resetCatalogue } from '$lib/i18n';
+import ja from '$lib/i18n/messages/ja.json';
 
 import type { Deck, StudyCard } from '$lib/studycore/types';
 import { deleteDeckText } from './deleteText';
@@ -26,7 +29,7 @@ describe('deleteDeckText', () => {
 			...Array.from({ length: 9 }, (_, i) => card(10 + i, ['d1']))
 		];
 		expect(deleteDeckText(target, cards, [target, verbs])).toBe(
-			'Delete “Greetings”? Its 12 cards: 3 stay in Verbs, 9 move to General.'
+			'Delete “Greetings”? Its 12 cards: 3 stay in Verbs and 9 move to General.'
 		);
 	});
 
@@ -43,5 +46,22 @@ describe('deleteDeckText', () => {
 		expect(deleteDeckText(target, [card(1, ['d1', 'general'])], [target])).toBe(
 			'Delete “Greetings”? Its 1 card stays in General.'
 		);
+	});
+});
+
+// The split of a deck's cards follows the interface language (#145).
+describe('deleteDeckText in a Japanese interface', () => {
+	afterEach(() => resetCatalogue());
+	it('joins the destinations with 、', () => {
+		installCatalogue('ja', ja);
+		const cards = [
+			...Array.from({ length: 3 }, (_, i) => card(i, ['d1', 'd2'])),
+			...Array.from({ length: 9 }, (_, i) => card(10 + i, ['d1']))
+		];
+		const target = deck('d1', 'Greetings');
+		const verbs = deck('d2', 'Verbs');
+		const text = deleteDeckText(target, cards, [target, verbs]);
+		expect(text).toContain('、');
+		expect(text).not.toContain(', ');
 	});
 });

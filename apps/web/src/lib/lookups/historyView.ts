@@ -3,7 +3,7 @@
 
 import { readingBeside } from '$lib/entry/displayForm';
 import { t } from '$lib/i18n';
-import { formatDay } from '$lib/i18n/format';
+import { formatDay, formatList } from '$lib/i18n/format';
 import type { EntryBase } from '$lib/api/types';
 import { GENERAL_DECK_ID } from '$lib/studycore/types';
 import type { Deck } from '$lib/studycore/types';
@@ -26,7 +26,7 @@ export interface HistoryRow {
 	missing: boolean;
 }
 
-/** whereText: 《A》, 《B》, lessons, search; a book the library lacks is "a removed book". */
+/** whereText: 《A》, 《B》, lessons and search, as a list of the interface language; a book the library lacks is "a removed book". */
 export function whereText(item: LookupItem, books: ReadonlyMap<number, string>): string {
 	const parts: string[] = [];
 	let removed = false;
@@ -36,13 +36,13 @@ export function whereText(item: LookupItem, books: ReadonlyMap<number, string>):
 			if (!removed) parts.push(t('lookups.where.removedBook'));
 			removed = true;
 		} else {
-			parts.push(`《${title}》`);
+			parts.push(t('lookups.where.book', { title }));
 		}
 	}
 	if (item.books.length === 0 && (item.sources.reader ?? 0) > 0) parts.push(t('lookups.where.reader'));
 	if ((item.sources.lesson ?? 0) > 0) parts.push(t('lookups.where.lessons'));
 	if ((item.sources.search ?? 0) > 0) parts.push(t('lookups.where.search'));
-	return parts.join(', ');
+	return formatList(parts);
 }
 
 /** dayLabel: "3 Nov", with the year when it is not today's year (the format locale's short day). */
@@ -92,7 +92,7 @@ export function addResultText(r: { created: number; joined: number; skipped: num
 	if (r.joined > 0) parts.push(t('lookups.add.joined', { count: r.joined }));
 	const result =
 		parts.length > 0
-			? t('lookups.add.done', { parts: parts.join('; ') })
+			? t('lookups.add.done', { parts: formatList(parts) })
 			: r.skipped > 0
 				? t('lookups.add.alreadyIn', { deck })
 				: t('lookups.add.nothing');

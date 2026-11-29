@@ -103,7 +103,7 @@ describe('DeckSettingsView', () => {
 		await screen.findByLabelText('Deck name');
 		await fireEvent.click(screen.getByRole('button', { name: 'Delete deck' }));
 		const dialog = screen.getByRole('alertdialog');
-		expect(dialog.textContent).toContain('Delete “Greetings”? Its 3 cards: 1 stays in Verbs, 2 move to General.');
+		expect(dialog.textContent).toContain('Delete “Greetings”? Its 3 cards: 1 stays in Verbs and 2 move to General.');
 		expect(deleteDeck).not.toHaveBeenCalled();
 		await fireEvent.click(screen.getByRole('button', { name: 'Delete “Greetings”' }));
 		await waitFor(() => expect(deleteDeck).toHaveBeenCalledWith(expect.anything(), 1, 'd1'));

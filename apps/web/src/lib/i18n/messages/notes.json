@@ -1,5 +1,6 @@
 {
 	"account.backup.replaces": "{counts} is a comma-separated list such as \"3 workspaces, 120 cards\" or the word account.backup.nothing.",
+	"account.backup.unresolvedWord": "A word the backup names that this server lacks, with what refers to it (e.g. \"2 cards and 1 edit\").",
 	"account.data.nothingChanged": "{problem} is a full sentence explaining why the restore failed.",
 	"account.otp.codeWrongLeft": "{left} is account.otp.attemptsLeft (\"2 attempts left\").",
 	"account.recovery.fileTitle": "First line of the downloaded recovery-codes text file; {site} is the server's host name.",
@@ -40,6 +41,7 @@
 	"journal.ai.waitSeconds": "Short for seconds (\"30 s\").",
 	"journal.ai.withRetry": "{text} is a full sentence (an AI error), {wait} journal.ai.waitSeconds or waitMinutes.",
 	"journal.review.readyMissing": "{missing} is the number of corrections whose text was edited away.",
+	"lookups.where.book": "A book title in the list of where a word was looked up (the books are Chinese or Japanese texts). Quote it the way your language quotes a book title.",
 	"milestones.card.status": "Announced by screen readers: {heading} is milestones.card.*, {titles} a comma-separated list of milestone titles.",
 	"milestones.title.levelComplete": "{level} is the level's name (\"HSK Words · HSK 1\").",
 	"milestones.title.reviews": "{n} is the formatted threshold (\"1,000\"); the plural follows the same number. Keep in step with docs/contracts/milestones/catalogue.json titles.",

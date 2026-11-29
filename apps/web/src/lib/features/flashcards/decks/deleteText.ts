@@ -5,6 +5,7 @@
 import { GENERAL_DECK_ID } from '$lib/studycore/types';
 import type { Deck, StudyCard } from '$lib/studycore/types';
 import { t } from '$lib/i18n';
+import { formatList } from '$lib/i18n/format';
 
 export function deleteDeckText(
 	deck: Deck,
@@ -35,5 +36,5 @@ export function deleteDeckText(
 		.sort((a, b) => (names.get(a[0]) ?? '').localeCompare(names.get(b[0]) ?? ''))
 		.map(([id, n]) => t('flashcards.delete.staysIn', { count: n, deck: names.get(id) ?? id }));
 	if (toGeneral > 0) parts.push(t('flashcards.delete.movesToGeneral', { count: toGeneral }));
-	return t('flashcards.delete.split', { head, count: total, parts: parts.join(', ') });
+	return t('flashcards.delete.split', { head, count: total, parts: formatList(parts) });
 }
