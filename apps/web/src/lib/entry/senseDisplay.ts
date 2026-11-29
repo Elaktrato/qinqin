@@ -84,6 +84,9 @@ export const MINOR_TAGS = ['arch', 'obs', 'rare', 'dated', 'surname'] as const;
 /** The sense tag prefix naming a reading a sense belongs to ("reading:hē"); untagged senses fit every reading. */
 export const TAG_READING = 'reading:';
 
+/** The sense tag prefix naming an opposite of the sense ("ant:暑い", a JMdict <ant>; #276): shown in the word map, never as a chip. */
+export const TAG_ANTONYM = 'ant:';
+
 /** minorGloss: the gloss starts with a minor prefix, ignoring case. */
 export function minorGloss(gloss: string): boolean {
 	const lower = gloss.toLowerCase();

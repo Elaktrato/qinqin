@@ -103,7 +103,9 @@ test('Japanese with romaji hidden: kana everywhere, the romaji only as the last 
 
 	await page.goto(`/entry/${id}`);
 	await expect(page.getByLabel('Readings')).toContainText('がっこう');
-	expect(await visibleText(page)).not.toMatch(/gakk?ou|gakkō/i);
+	// The setting was changed through the API just before the page loaded; wait (bounded) until the page follows it
+	// rather than reading the text in the same tick (it flaked under load, see the v0.9.0 handoff).
+	await expect.poll(() => visibleText(page), { timeout: 5000 }).not.toMatch(/gakk?ou|gakkō/i);
 	await noHorizontalScroll(page);
 
 	await startStudying(page);

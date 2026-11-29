@@ -1,6 +1,7 @@
 // TypeScript mirrors of the grammar API (server/internal/grammar). The
 // server always sends `pattern`, `distractors` and `schemeLevels` as arrays.
 
+import type { DiagramPart } from '$lib/aids/diagrams';
 import type { GrammarProgress } from '$lib/studycore/grammarRuns';
 
 export interface SchemeLevel {
@@ -23,6 +24,8 @@ export interface Example {
 	distractors: string[];
 	/** When true, the sentence has a second legal order, so no word-order exercise is built (the cloze still is). */
 	noOrder?: boolean;
+	/** The sentence as role blocks, a grammar-diagram aid (#276; docs/contracts/aids/diagrams.json); absent on most. */
+	diagram?: DiagramPart[];
 }
 
 export interface Lesson {

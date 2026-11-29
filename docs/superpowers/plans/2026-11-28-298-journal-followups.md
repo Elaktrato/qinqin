@@ -1,7 +1,7 @@
 # Journal: ask follow-up questions about a correction (#298, 2026-11-28)
 
 Milestone v0.9.0, phase 5 ("#298, journal follow-ups"). Branch `feature/v090-298-journal-followups` from
-`feature/v0.9.0` (7bff6a67, ContractVersion 46; this branch uses 49 as told, the orchestrator renumbers). This
+`feature/v0.9.0` (7bff6a67, ContractVersion 46; this branch used 49, then 51 after merging feature/v0.9.0 at ccf09577, as told, the orchestrator renumbers). This
 builder does **not** hold the text-heavy slot: UI strings only, no teacher reviews (none are needed: the feature
 writes no content; English UI strings only, no `de`/`ja` catalogues exist yet).
 
@@ -58,7 +58,7 @@ The issue has no "Owner decisions" comment; the issue body is the spec.
 ## Tasks
 
 1. Plan (this file).
-2. Contract: `docs/contracts/journal/followups.json`, README section, CHANGELOG, ContractVersion 49.
+2. Contract: `docs/contracts/journal/followups.json`, README section, CHANGELOG, ContractVersion 49 (51 after the merge).
 3. Server store: migration 062, `journal/followups.go` (rules, store, keyed form), delete rules, contract test.
 4. AI: `ai/followup.go` (prompt, schema, adapters, fake, aitest canned reply).
 5. API: the routes, tests (401, isolation, thread, retry, caps, stale, not a mistake, a review replaced during the

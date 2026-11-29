@@ -95,6 +95,21 @@ describe('convertLesson', () => {
 		expect(clozeParts(ex.text, ex.focus)).toEqual({ before: '这', after: '人' });
 		expect(l.examples[0].focus).toBe('个');
 	});
+	it('converts a diagram as one string, or drops it when the length changes (#276)', () => {
+		const diagram = [
+			{ text: '这个', role: 'subject' as const },
+			{ text: '人', role: 'object' as const }
+		];
+		const out = convertLesson(lesson([example('ge-2', { text: '这个人', diagram })]), (s) => s.replaceAll('个', '個'));
+		expect(out.examples[0].diagram).toEqual([
+			{ text: '这個', role: 'subject' },
+			{ text: '人', role: 'object' }
+		]);
+		const longer = convertLesson(lesson([example('ge-3', { text: '这个人', diagram })]), (s) => s.replaceAll('个', '一個'));
+		expect(longer.examples[0].diagram).toBeUndefined();
+		const none = convertLesson(lesson([example('ge-4')]), (s) => s);
+		expect('diagram' in none.examples[0]).toBe(false);
+	});
 	it('leaves the reading alone', () => {
 		const l = lesson([example('a', { reading: 'wǒ shì' })]);
 		expect(convertLesson(l, () => 'X').examples[0].reading).toBe('wǒ shì');

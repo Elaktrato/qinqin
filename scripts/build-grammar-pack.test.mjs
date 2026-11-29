@@ -259,3 +259,50 @@ test('the ja pack renders its own scheme, heading and coverage column', async ()
 		rmSync(dir, { recursive: true, force: true });
 	}
 });
+
+// diagramsErrorOf builds the fixture fragment with an authored diagrams.json (#276) and returns the error ('' when
+// it passes) and the built lessons.
+async function buildWithDiagrams(diagrams) {
+	const dir = mkdtempSync(join(tmpdir(), 'grammar-'));
+	try {
+		writeFileSync(join(dir, 'x.json'), JSON.stringify(fragment(), null, 2));
+		writeFileSync(join(dir, 'diagrams.json'), JSON.stringify({ version: 1, diagrams }, null, 2));
+		try {
+			await buildGrammarPack({ authoredDir: dir, outDir: dir, levels: FIXTURE_LEVELS });
+			return { error: '', lessons: JSON.parse(readFileSync(join(dir, 'lessons.json'), 'utf8')) };
+		} catch (err) {
+			return { error: err.message, lessons: null };
+		}
+	} finally {
+		rmSync(dir, { recursive: true, force: true });
+	}
+}
+
+test('merges authored diagrams into their examples (#276)', async () => {
+	const { error, lessons } = await buildWithDiagrams({
+		'l1-1': [
+			['我', 'subject'],
+			['是', 'predicate'],
+			['学生', 'object']
+		]
+	});
+	assert.equal(error, '');
+	assert.deepEqual(lessons.lessons[0].examples[0].diagram, [
+		{ text: '我', role: 'subject' },
+		{ text: '是', role: 'predicate' },
+		{ text: '学生', role: 'object' }
+	]);
+	assert.equal('diagram' in lessons.lessons[0].examples[1], false);
+});
+
+for (const [name, diagrams, want] of [
+	['an unknown example', { 'zz-1': [['我是学生', 'other']] }, /zz-1.*not an example/],
+	['parts that do not cover the text', { 'l1-1': [['我', 'subject'], ['是', 'predicate']] }, /l1-1.*cover/],
+	['an unknown role', { 'l1-1': [['我', 'subject'], ['是', 'verb'], ['学生', 'object']] }, /l1-1.*role/],
+	['a malformed part', { 'l1-1': [['我', 'subject', 'x'], ['是学生', 'predicate']] }, /l1-1.*\[text, role\]/]
+]) {
+	test(`rejects a diagram with ${name}`, async () => {
+		const { error } = await buildWithDiagrams(diagrams);
+		assert.match(error, want);
+	});
+}

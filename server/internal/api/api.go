@@ -21,6 +21,7 @@ import (
 	"qinqin/internal/library/sources"
 	"qinqin/internal/mail"
 	"qinqin/internal/pack"
+	"qinqin/internal/readnext"
 	"qinqin/internal/secretbox"
 	"qinqin/internal/update"
 )
@@ -73,9 +74,10 @@ type server struct {
 	chars charactersCache    // GET /api/characters payloads
 	comps componentsPayloads // GET /api/components payloads
 
-	freqTop       freq.TopCache // GET /api/frequency-packs/{id}/top: resolved starter decks per pack content
-	freqTopBodies starterBodies // and its answers per pack, size and lexicon version
-	courses       courses.Cache // GET /api/courses/{id}: the filled courses per input fingerprint
+	freqTop       freq.TopCache   // GET /api/frequency-packs/{id}/top: resolved starter decks per pack content
+	freqTopBodies starterBodies   // and its answers per pack, size and lexicon version
+	courses       courses.Cache   // GET /api/courses/{id}: the filled courses per input fingerprint
+	readNext      readnext.Memory // POST /api/library/read-next: shared texts' tallies, one count at a time
 
 	forwardedOnce sync.Once      // logs the first honoured X-Forwarded-For
 	trusted       []netip.Prefix // proxies whose X-Forwarded-For is believed; nil: DefaultTrustedProxies
@@ -354,6 +356,8 @@ func (s *server) routes() []route {
 		{"POST /api/account/restore/{token}", s.handleRestoreApply, accUser, nil, noTok},
 		{"GET /api/entries/{id}", s.handleGetEntry, accPublic, nil, tokReadGlobal},
 		{"GET /api/entries/{id}/chars", s.handleCharsUnderRadical, accPublic, nil, tokReadGlobal},
+		// The word map's compounds (#276): signed in, like the entry's picture; no tokens.
+		{"GET /api/entries/{id}/compounds", s.handleEntryCompounds, accUser, nil, noTok},
 		{"POST /api/entries/bases", s.handleEntryBases, accUser, nil, tokReadGlobal},
 		// The conjugation trainer (#178): its words and their forms; no tokens.
 		{"POST /api/drills/conjugation/words", s.handleConjugationWords, accUser, nil, noTok},
@@ -499,6 +503,7 @@ func (s *server) routes() []route {
 		{"GET /api/library/sources/{source}/browse", s.handleBrowseSource, accUser, nil, noTok},
 		{"POST /api/library/sources/{source}/import", s.handleImportSource, accUser, nil, noTok},
 		{"GET /api/library/graded", s.handleGradedCatalogue, accUser, nil, noTok},
+		{"POST /api/library/read-next", s.handleReadNext, accUser, nil, noTok},
 		{"PUT /api/features/{id}", s.handleSetFeature, accUser, nil, tokWriteAny},
 		{"GET /api/rows", s.handleListRows, accUser, nil, tokReadWS},
 		{"GET /api/rows/{key}", s.handleGetRow, accUser, nil, tokReadWS},

@@ -205,6 +205,10 @@ describe('senseChips', () => {
 		expect(senseChips(sense({ pos: ['n'], tags: ['reading:hē', 'col'] }))).toEqual(['n', 'col']);
 	});
 
+	it('leaves out antonym tags (#276: the word map shows them)', () => {
+		expect(senseChips(sense({ pos: ['adj-i'], tags: ['ant:寒い', 'col'] }))).toEqual(['adj-i', 'col']);
+	});
+
 	it('leaves out the tags a mark chip says (#345)', () => {
 		expect(senseChips(sense({ pos: ['n'], tags: ['sl', 'uk', 'derog', 'vulg', 'net-sl', 'm-sl', 'arch'] }))).toEqual(['n', 'arch']);
 	});

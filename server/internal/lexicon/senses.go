@@ -24,6 +24,11 @@ const (
 // without one applies to every reading.
 const TagReading = "reading:"
 
+// TagAntonym prefixes a sense tag naming an opposite of the sense (a JMdict
+// <ant>, a cross-reference like "暑い" or "上・うえ・1"): "ant:暑い" (#276,
+// the word map). A client shows it nowhere as a chip.
+const TagAntonym = "ant:"
+
 // Marks of a sensitive unit, strongest first.
 const (
 	MarkVulgar     = "vulg"
