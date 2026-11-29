@@ -176,7 +176,7 @@ func gloss(raw json.RawMessage, isImage func(string) bool) (string, []Node) {
 		if json.Unmarshal(raw, &s) != nil {
 			return "", nil
 		}
-		return strings.TrimSpace(strings.Join(strings.Fields(cleanText(s)), " ")), nil
+		return textGloss(s)
 	case '{':
 	default:
 		return "", nil // a deinflection [term, [rules]], or not an item
@@ -191,7 +191,7 @@ func gloss(raw json.RawMessage, isImage func(string) bool) (string, []Node) {
 	}
 	switch item.Type {
 	case "text":
-		return strings.TrimSpace(strings.Join(strings.Fields(cleanText(item.Text)), " ")), nil
+		return textGloss(item.Text)
 	case "structured-content":
 		nodes := Sanitize(item.Content, isImage)
 		return PlainText(nodes), nodes
@@ -209,6 +209,42 @@ func gloss(raw json.RawMessage, isImage func(string) bool) (string, []Node) {
 		return text, s.image(e)
 	}
 	return "", nil
+}
+
+// maxTextLines caps the lines a text gloss keeps apart in rich; the rest
+// joins the last line.
+const maxTextLines = 200
+
+// textGloss is the plain text of a text item (one line) and, when the text
+// has more than one non-empty line, its lines with br between them: the
+// line breaks of a plain-text dictionary separate its headword line and
+// numbered senses.
+func textGloss(t string) (string, []Node) {
+	t = cleanText(strings.ReplaceAll(t, "\r", ""))
+	plain := strings.Join(strings.Fields(t), " ")
+	if plain == "" {
+		return "", nil
+	}
+	var lines []string
+	for _, l := range strings.Split(t, "\n") {
+		if l = strings.Join(strings.Fields(l), " "); l != "" {
+			lines = append(lines, l)
+		}
+	}
+	if len(lines) < 2 {
+		return plain, nil
+	}
+	if len(lines) > maxTextLines {
+		lines = append(lines[:maxTextLines-1], strings.Join(lines[maxTextLines-1:], " "))
+	}
+	nodes := make([]Node, 0, 2*len(lines)-1)
+	for i, l := range lines {
+		if i > 0 {
+			nodes = append(nodes, Node{Tag: "br"})
+		}
+		nodes = append(nodes, Node{Text: l})
+	}
+	return plain, nodes
 }
 
 // ParseKanji reads one kanji row; freq is the character's kanji_meta

@@ -60,7 +60,10 @@ rows are `[expression, reading, tags, rules, score, ...glosses]`. A row that is 
 pack, naming the bank and the row.
 
 - **Reading**: an empty reading is the expression.
-- **Glosses**, one per glossary item: a string; `{type: "text", text}`; `{type: "structured-content", content}` as its
+- **Glosses**, one per glossary item: a string; `{type: "text", text}` (a string or text with more than one non-empty
+  line is one line in the gloss, white space collapsed, and its lines with a `br` between them in `rich`: the line
+  breaks of a plain-text dictionary separate its headword line and numbered senses; empty lines are dropped, at most
+  200 lines, the rest joins the last); `{type: "structured-content", content}` as its
   plain text, its tree in `rich`; `{type: "image", path, ...}` as its `description`, `title` or `alt` (none: dropped),
   an `img` node in `rich`. `[term, [rules]]` (a deinflection) and unknown items are skipped. A row without a gloss
   gives no sense.
