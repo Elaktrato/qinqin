@@ -120,7 +120,10 @@ one without the word left out, keeping one, reporting one, the AI-written mark a
 scroll at 360 px on every main page, Settings tab and Admin section (above); the first sign-in on a phone with the
 CPU slowed down 4x (`tests/first-sign-in.spec.ts`, #352: Home goes quiet within 45 s and stays under 200 API
 requests, no main-thread task of 1.5 s, a route change in 5 s and "Offline: ready" in 30 s; the failure message
-names the requests or the long tasks).
+names the requests or the long tasks), and a long session in the same spec (four rounds over fourteen routes in one
+page: event listeners after a garbage collection and live timers do not grow, Home goes quiet afterwards); a first
+import that fails at start reloads the page instead of leaving it blank (`tests/boot-retry.spec.ts`, the boot retry
+in `src/app.html`).
 
 Not covered, still checked by hand: Firefox and Safari (WebKit), real phones and the installed app (install
 prompt, home-screen app, safe areas, the on-screen keyboard), the update bar after a new version, the stroke
