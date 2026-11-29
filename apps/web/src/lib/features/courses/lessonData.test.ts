@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
+import { ApiError } from '$lib/api/client';
 import type { Entry, SearchHit } from '$lib/api/types';
 import type { DisplayLesson } from '$lib/features/grammar/lessonData';
 import { courseKnownIndex, loadCharacterInfo, loadGrammarItems, loadWordInfo } from './lessonData';
@@ -21,6 +22,21 @@ describe('lesson data (#222)', () => {
 			{ key: 'c', form: 'c', reading: '', entryId: 3, gloss: null }
 		]);
 		expect(fetchEntry).toHaveBeenCalledTimes(3);
+	});
+
+	it('loadWordInfo reports a failed load (offline, server error), but not an entry that is gone (404)', async () => {
+		const offline = { failed: false };
+		await loadWordInfo([word('a', 1), word('b', 2)], async (id) => {
+			if (id === 2) throw new TypeError('offline');
+			return entry(id, 'hi');
+		}, offline);
+		expect(offline.failed).toBe(true);
+		const gone = { failed: false };
+		const info = await loadWordInfo([word('a', 1)], async () => {
+			throw new ApiError(404, '{"error":"not_found","message":"no entry"}');
+		}, gone);
+		expect(gone.failed).toBe(false);
+		expect(info.get('a')?.gloss).toBeNull();
 	});
 
 	it('loadCharacterInfo: the character entry a search finds, with its first reading and gloss; none when absent', async () => {
@@ -50,6 +66,11 @@ describe('lesson data (#222)', () => {
 		expect(item).toMatchObject({ id: 'e1', before: '我', after: '学生。', answer: '是', translation: 'I am a student.' });
 		expect([...item.choices].sort()).toEqual(['在', '是', '有']);
 		expect(load).toHaveBeenCalledTimes(3);
+		const report = { failed: false };
+		await loadGrammarItems(['g:shi', 'g:gone'], load, report);
+		expect(report.failed).toBe(false);
+		await loadGrammarItems(['g:boom'], load, report);
+		expect(report.failed).toBe(true);
 	});
 
 	it('courseKnownIndex: the shared predicate index over the history (marks, carded words)', () => {

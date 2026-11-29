@@ -144,6 +144,38 @@ describe('the lesson player (#222)', () => {
 		expect(recorded[1].payload).toMatchObject({ kind: 'unit-test', passed: true });
 	});
 
+	it('a unit test or exam whose words or grammar could not load records nothing and offers Try again', async () => {
+		// Offline: the entries fail, so no word is askable; that is not "nothing to ask" (Ruling 9).
+		vi.mocked(loadWordInfo).mockImplementation(async (words, _fetch, report) => {
+			if (report) report.failed = true;
+			return new Map(words.map((w) => [w.key, { key: w.key, form: w.form, reading: w.reading, entryId: w.entryId, gloss: null }]));
+		});
+		render(LessonPlayer, { props: { route: { view: 'test', course: 'zh-test', unit: 'study' } }, context: ctx.context });
+		await screen.findByText(/could not load/);
+		expect(screen.queryByRole('heading', { name: 'Passed' })).toBeNull();
+		expect(recorded).toEqual([]);
+		// Back online: Try again builds the test.
+		vi.mocked(loadWordInfo).mockImplementation(async (words) => new Map(words.map((w) => [w.key, { key: w.key, form: w.form, reading: w.reading, entryId: w.entryId, gloss: GLOSS[w.key] ?? null }])));
+		await fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
+		await waitFor(() => expect(document.querySelector('.question')).not.toBeNull());
+		cleanup();
+		vi.mocked(loadGrammarItems).mockImplementationOnce(async (_points, _load, report) => {
+			if (report) report.failed = true;
+			return new Map();
+		});
+		render(LessonPlayer, { props: { route: { view: 'placement', course: 'zh-test', section: 'level-1' } }, context: ctx.context });
+		await screen.findByText(/could not load/);
+		expect(recorded).toEqual([]);
+	});
+
+	it('a test that truly has nothing to ask still passes (Ruling 9)', async () => {
+		vi.mocked(loadWordInfo).mockImplementation(async (words) => new Map(words.map((w) => [w.key, { key: w.key, form: w.form, reading: w.reading, entryId: w.entryId, gloss: null }])));
+		render(LessonPlayer, { props: { route: { view: 'test', course: 'zh-test', unit: 'study' } }, context: ctx.context });
+		await screen.findByRole('heading', { level: 1, name: 'Passed' });
+		await waitFor(() => expect(recorded).toHaveLength(1));
+		expect(recorded[0].payload).toMatchObject({ kind: 'unit-test', unit: 'study', score: 0, total: 0, passed: true });
+	});
+
 	it('placement: a passed exam offers the next one and Start here; a failed first exam places at the start', async () => {
 		render(LessonPlayer, { props: { route: { view: 'placement', course: 'zh-test', section: 'level-1' } }, context: ctx.context });
 		await screen.findByText(/Placement asks the section exams/);
