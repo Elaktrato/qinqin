@@ -171,7 +171,7 @@ describe('PageAgent', () => {
 		await new Promise((r) => setTimeout(r, 20));
 		window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
 		await new Promise((r) => setTimeout(r, 20));
-		expect(received).toEqual([], 'no popup open yet: nothing to close');
+		expect(received, 'no popup open yet: nothing to close').toEqual([]);
 		port.postMessage(pageMessage({ type: 'shown', start: 3, end: 4 }));
 		await new Promise((r) => setTimeout(r, 20));
 		window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));

@@ -63,6 +63,11 @@
 #                    client that reaches the port directly could otherwise
 #                    forge the header and dodge the per-client limits. Or a
 #                    comma list of CIDRs/addresses (a CDN's ranges, one proxy).
+#   QINQIN_EXTENSION_ORIGINS  which browser add-on addresses may call the token
+#                    routes (CORS). Empty = the qinqin add-on in Chromium
+#                    browsers. "none" = no add-on. Or a comma list of exact
+#                    chrome-extension://<id> and moz-extension://<uuid>
+#                    addresses (Firefox: each installation has its own).
 #   QINQIN_AUTO_SEED  0, false or off stops the first start from installing the
 #                    bundled packs (default on; the demo packs are never
 #                    installed this way). See the wiki page Admin-deploying,
@@ -103,6 +108,7 @@ services:
       QINQIN_SMTP_ALLOW_PRIVATE: ${QINQIN_SMTP_ALLOW_PRIVATE:-}
       QINQIN_AI_PROVIDER: ${QINQIN_AI_PROVIDER:-}
       QINQIN_TRUSTED_PROXIES: ${QINQIN_TRUSTED_PROXIES:-}
+      QINQIN_EXTENSION_ORIGINS: ${QINQIN_EXTENSION_ORIGINS:-}
       QINQIN_UPDATE_TOKEN: ${QINQIN_UPDATE_TOKEN:-}
       QINQIN_VAPID_SUBJECT: ${QINQIN_VAPID_SUBJECT:-}
       QINQIN_BOOTSTRAP_ADMIN: ${QINQIN_BOOTSTRAP_ADMIN:-}
