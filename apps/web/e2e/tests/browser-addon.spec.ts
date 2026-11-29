@@ -184,7 +184,7 @@ test('a page that embeds the add-on’s frame itself, with a key it chose, gets 
 		// The hostile page: frame.html at the add-on's published id, then the connect message as the frame's parent.
 		const page = await openSite(
 			ctx,
-			`<!doctype html><html><body><iframe id="f" src="chrome-extension://${ADDON_ID}/frame.html#k"></iframe><script>
+			`<!doctype html><html><body><p id="c" lang="ja">学校に行きます。</p><iframe id="f" src="chrome-extension://${ADDON_ID}/frame.html#k"></iframe><script>
 			window.answers = [];
 			const f = document.getElementById('f');
 			f.addEventListener('load', () => {
@@ -200,9 +200,13 @@ test('a page that embeds the add-on’s frame itself, with a key it chose, gets 
 		// static URL of a use_dynamic_url resource (the iframe still fires load, empty), and a frame that does load
 		// (Firefox has no dynamic URL) waits for the background, which never heard of key k.
 		await expect.poll(() => page.evaluate(() => (window as unknown as { connected?: boolean }).connected === true)).toBe(true);
-		await page.waitForTimeout(1500);
+		// A control instead of a fixed wait: the real add-on looks up a word on the same page. Once that lookup reached
+		// the server, the hostile frame had every chance to send its own; none of its sentence may have left.
+		await page.keyboard.down('Shift');
+		await hover(page, '#c', '学');
+		await expect.poll(() => sent.some((u) => decodeURIComponent(u).includes('学校'))).toBe(true);
 		expect(await page.evaluate(() => (window as unknown as { answers: unknown[] }).answers)).toEqual([]);
-		expect(sent).toEqual([]);
+		expect(sent.filter((u) => decodeURIComponent(u).includes('水を飲'))).toEqual([]);
 	} finally {
 		await ctx.close();
 	}
