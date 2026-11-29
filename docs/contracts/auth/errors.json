@@ -126,6 +126,7 @@
   "language_in_use": {"status": 409, "meaning": "Admin languages: workspaces or installed packs still use the language. The body carries usage, counts only (never who): {workspaces, dictionaries, levelLists, frequencyPacks, sentencePacks, grammarPacks, audioPacks, legacySentences}, each an integer (dictionaries and legacySentences 0 or 1). legacySentences: shared sentences without a registry row (imported before v0.2.0; GET /api/admin/packs does not list them); the message names each such pack with its removal route DELETE /api/admin/sentences/{pack}."},
   "pack_invalid": {"status": 400, "meaning": "The uploaded pack is not a valid pack; the message names the rule it breaks (never a server path)."},
   "pack_type_unsupported": {"status": 422, "meaning": "The pack's type is unknown or cannot be installed through this route (audio packs are installed on the host)."},
+  "pack_language_required": {"status": 422, "meaning": "A plain Yomitan dictionary names no study language (index.json sourceLanguage): upload it again with the multipart field language (docs/contracts/yomitan/)."},
   "pack_staged": {"status": 429, "meaning": "A pack is already staged for review: install or discard it first."},
   "pack_import_running": {"status": 409, "meaning": "A pack import is already running on this server; try again when it has finished."},
   "import_busy": {"status": 429, "meaning": "A library import from a source is already running for this user; wait for it to finish."},

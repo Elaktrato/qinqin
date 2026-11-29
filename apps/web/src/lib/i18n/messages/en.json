@@ -569,6 +569,7 @@
 	"apiError.ocrUnavailable": "Offline reading is not installed on this server.",
 	"apiError.packImportRunning": "A pack is already being imported. Try again when it has finished.",
 	"apiError.packInvalid": "This is not a valid pack.",
+	"apiError.packLanguageRequired": "This Yomitan dictionary does not say which language it is for. Choose the study language and upload it again.",
 	"apiError.packStaged": "A pack is waiting for review. Install or discard it first.",
 	"apiError.packTypeUnsupported": "This kind of pack cannot be installed here.",
 	"apiError.packageNotFound": "No data package with that id and revision.",

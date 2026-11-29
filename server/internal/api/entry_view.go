@@ -3,6 +3,7 @@ package api
 import (
 	"context"
 	"database/sql"
+	"encoding/json"
 	"fmt"
 
 	"qinqin/internal/dict"
@@ -57,6 +58,9 @@ type senseGroup struct {
 	Tags           []string `json:"tags"`
 	Glosses        []string `json:"glosses"`
 	Xrefs          []string `json:"xrefs"`
+	// Rich: a Yomitan sense's structured content and tag notes
+	// (docs/contracts/yomitan/); absent for every other sense.
+	Rich json.RawMessage `json:"rich,omitempty"`
 }
 
 // searchGloss is the first gloss of one dictionary for a search hit.
@@ -155,7 +159,7 @@ func buildEntryResponse(ctx context.Context, sqlDB *sql.DB, e *lexicon.Entry, vi
 		d := dicts[sn.DictionaryID]
 		resp.SenseGroups = append(resp.SenseGroups, senseGroup{
 			DictionaryID: d.ID, DictionaryName: d.Name, PackID: d.PackID, License: d.License, Attribution: d.Attribution,
-			POS: sn.POS, Tags: sn.Tags, Glosses: sn.Glosses, Xrefs: sn.Xrefs,
+			POS: sn.POS, Tags: sn.Tags, Glosses: sn.Glosses, Xrefs: sn.Xrefs, Rich: richOf(sn.Rich),
 		})
 		for _, g := range sn.Glosses {
 			resp.Senses = append(resp.Senses, model.SenseView{

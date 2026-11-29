@@ -37,11 +37,14 @@ type dictionaryBody struct {
 	Notice      string `json:"notice"`
 	PackID      string `json:"packId"`
 	Language    string `json:"language"`
+	// Local: the server's own copy of a user's Yomitan file (#299); the
+	// Sources page says so.
+	Local bool `json:"local"`
 }
 
 func toDictionaryBody(d dict.Installed) dictionaryBody {
 	return dictionaryBody{ID: d.ID, Name: d.Name, Version: d.Version, License: d.License, Attribution: d.Attribution,
-		Notice: d.Notice, PackID: d.PackID, Language: d.Language}
+		Notice: d.Notice, PackID: d.PackID, Language: d.Language, Local: d.Local}
 }
 
 // handleListDictionaries serves GET /api/dictionaries with every

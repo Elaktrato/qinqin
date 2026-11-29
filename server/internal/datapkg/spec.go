@@ -144,7 +144,7 @@ var registries = func() []registry {
 		out = append(out, registry{
 			typ:             Type(d.Package),
 			packType:        d.Type,
-			query:           `SELECT pack_id, name, version, ` + lang + `, license, attribution, notice FROM ` + d.Registry + ` WHERE deleted_at IS NULL`,
+			query:           `SELECT pack_id, name, version, ` + lang + `, license, attribution, notice FROM ` + d.Registry + ` WHERE deleted_at IS NULL` + d.NotLocal(),
 			manyLanguages:   d.Languages == pack.Many,
 			optional:        d.OptionalPackage,
 			requiresLexicon: d.RequiresLexicon,
@@ -164,7 +164,7 @@ func Plan(ctx context.Context, q Querier) ([]Spec, error) {
 	var specs []Spec
 	lexicons := map[string]*Spec{}
 	lex := pack.Lexicon()
-	err := scanPacks(ctx, q, `SELECT pack_id, name, version, language, license, attribution, notice FROM `+lex.Registry+` WHERE deleted_at IS NULL`,
+	err := scanPacks(ctx, q, `SELECT pack_id, name, version, language, license, attribution, notice FROM `+lex.Registry+` WHERE deleted_at IS NULL`+lex.NotLocal(),
 		func(packID, name, version, language, license, attribution, notice string) error {
 			id := string(TypeLexicon) + "." + language
 			if _, _, err := ParseID(id); err != nil {

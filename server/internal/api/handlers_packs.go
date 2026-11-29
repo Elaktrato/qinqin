@@ -1,7 +1,10 @@
 package api
 
 import (
+	"archive/zip"
+	"encoding/json"
 	"errors"
+	"fmt"
 	"io"
 	"io/fs"
 	"log"
@@ -18,6 +21,7 @@ import (
 	"qinqin/internal/packs"
 	"qinqin/internal/sentences"
 	"qinqin/internal/themes"
+	"qinqin/internal/yomitan"
 )
 
 // handleListPacks serves GET /api/admin/packs: every live pack of every
@@ -240,7 +244,7 @@ func (s *server) handleStagePack(w http.ResponseWriter, r *http.Request) {
 	}()
 
 	r.Body = http.MaxBytesReader(w, r.Body, maxPackUpload+1<<20)
-	size, ok := s.receivePackZip(w, r, zipPath)
+	size, language, ok := s.receivePackZip(w, r, zipPath)
 	if !ok {
 		return
 	}
@@ -254,7 +258,20 @@ func (s *server) handleStagePack(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	defer zf.Close()
-	if err := pack.ExtractZipAt(zf, size, dir, pack.DefaultZipLimits); err != nil {
+	// A plain Yomitan zip (index.json at the top, no manifest.json) is not
+	// unpacked: it is staged as a manifest written from its index beside the
+	// zip itself (docs/contracts/yomitan/README.md, "The pack").
+	if zr, err := zip.NewReader(zf, size); err == nil && yomitan.IsPlainZip(zr) {
+		zf.Close()
+		if err := stageYomitan(dir, zipPath, language); err != nil {
+			if yomitan.IsLanguageRequired(err) {
+				writeError(w, http.StatusUnprocessableEntity, "pack_language_required", "This Yomitan dictionary names no study language: choose one and upload it again.")
+				return
+			}
+			writePackError(w, r, err, dir, s.dataDir)
+			return
+		}
+	} else if err := pack.ExtractZipAt(zf, size, dir, pack.DefaultZipLimits); err != nil {
 		if !errors.Is(err, pack.ErrInvalidPack) {
 			log.Printf("pack: unpack upload: %v", err)
 			writeInternal(w, r)
@@ -362,20 +379,22 @@ func (s *server) handleStagePack(w http.ResponseWriter, r *http.Request) {
 }
 
 // receivePackZip streams the multipart "pack" part of the request into
-// path and returns its size. It answers the error itself and reports
+// path and returns its size and the "language" field sent before it (the
+// study language of a plain Yomitan zip, "" none). It answers the error itself and reports
 // false on any problem; the 413 covers both the body cap and the zip cap.
-func (s *server) receivePackZip(w http.ResponseWriter, r *http.Request, path string) (int64, bool) {
+func (s *server) receivePackZip(w http.ResponseWriter, r *http.Request, path string) (int64, string, bool) {
 	tooLarge := func() { writeError(w, http.StatusRequestEntityTooLarge, "too_large", tooLargeMessage) }
+	language := ""
 	mr, err := r.MultipartReader()
 	if err != nil {
 		writeError(w, http.StatusBadRequest, "bad_request", "Multipart form with a pack zip required.")
-		return 0, false
+		return 0, "", false
 	}
 	for {
 		part, err := mr.NextPart()
 		if err == io.EOF {
 			writeError(w, http.StatusBadRequest, "bad_request", "Multipart field \"pack\" with the pack zip required.")
-			return 0, false
+			return 0, "", false
 		}
 		if err != nil {
 			var big *http.MaxBytesError
@@ -384,7 +403,16 @@ func (s *server) receivePackZip(w http.ResponseWriter, r *http.Request, path str
 			} else {
 				writeError(w, http.StatusBadRequest, "bad_request", "Multipart form with a pack zip required.")
 			}
-			return 0, false
+			return 0, "", false
+		}
+		if part.FormName() == "language" && part.FileName() == "" {
+			v, err := io.ReadAll(io.LimitReader(part, 64))
+			if err != nil {
+				writeError(w, http.StatusBadRequest, "bad_request", "The upload was interrupted.")
+				return 0, "", false
+			}
+			language = strings.TrimSpace(string(v))
+			continue
 		}
 		if part.FormName() != "pack" || part.FileName() == "" {
 			continue
@@ -392,7 +420,7 @@ func (s *server) receivePackZip(w http.ResponseWriter, r *http.Request, path str
 		f, err := os.OpenFile(path, os.O_CREATE|os.O_WRONLY|os.O_TRUNC, 0o600)
 		if err != nil {
 			writeInternal(w, r)
-			return 0, false
+			return 0, "", false
 		}
 		n, err := io.Copy(f, io.LimitReader(part, maxPackUpload+1))
 		cerr := f.Close()
@@ -400,15 +428,15 @@ func (s *server) receivePackZip(w http.ResponseWriter, r *http.Request, path str
 		switch {
 		case errors.As(err, &big) || n > maxPackUpload:
 			tooLarge()
-			return 0, false
+			return 0, "", false
 		case err != nil:
 			writeError(w, http.StatusBadRequest, "bad_request", "The upload was interrupted.")
-			return 0, false
+			return 0, "", false
 		case cerr != nil:
 			writeInternal(w, r)
-			return 0, false
+			return 0, "", false
 		}
-		return n, true
+		return n, language, true
 	}
 }
 
@@ -428,4 +456,36 @@ func (s *server) handleDiscardStaged(w http.ResponseWriter, r *http.Request) {
 		os.RemoveAll(dir)
 		w.WriteHeader(http.StatusNoContent)
 	}
+}
+
+// stageYomitan stages the plain Yomitan zip at zipPath into dir: its
+// members checked, manifest.json written from index.json (language the
+// upload's choice), the zip moved in as yomitan.ZipName. A file without
+// term or kanji banks is refused (a frequency or pitch dictionary).
+func stageYomitan(dir, zipPath, language string) error {
+	src, err := yomitan.OpenZip(zipPath)
+	if err != nil {
+		return err
+	}
+	ix, err := src.ReadIndex()
+	hasBanks := src.HasDictionaryBanks()
+	src.Close()
+	if err != nil {
+		return err
+	}
+	if !hasBanks {
+		return fmt.Errorf("%w: the Yomitan file has no term or kanji banks: a frequency or pitch dictionary is installed as a frequency pack (wiki, Data pack format)", pack.ErrInvalidPack)
+	}
+	m, err := yomitan.ManifestFor(ix, language)
+	if err != nil {
+		return err
+	}
+	raw, err := json.MarshalIndent(m, "", "  ")
+	if err != nil {
+		return err
+	}
+	if err := os.WriteFile(filepath.Join(dir, "manifest.json"), raw, 0o644); err != nil {
+		return err
+	}
+	return os.Rename(zipPath, filepath.Join(dir, yomitan.ZipName))
 }

@@ -235,9 +235,24 @@ func newServer(sqlDB *sql.DB, dataDir string, srcs []sources.Source, opts ...Opt
 func (s *server) handler() http.Handler {
 	mux := http.NewServeMux()
 	for _, rt := range s.routes() {
+		if rt.access == accPublic {
+			rt.handler = s.hideLocalFromAnonymous(rt.handler)
+		}
 		mux.HandleFunc(rt.pattern, s.tokenGate(rt))
 	}
 	return recoverPanics(codedUnmatched(mux))
+}
+
+// hideLocalFromAnonymous marks the request of a caller without a full
+// session so the lexicon, lookup and frequency reads leave local packs out
+// (pack.HideLocal; docs/contracts/yomitan/README.md, "A local pack").
+func (s *server) hideLocalFromAnonymous(next http.HandlerFunc) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		if s.optionalUser(r) == nil {
+			r = r.WithContext(pack.HideLocal(r.Context()))
+		}
+		next(w, r)
+	}
 }
 
 // access is the route's declared policy, checked against the handler's real
@@ -399,6 +414,8 @@ func (s *server) routes() []route {
 		{"GET /api/stats/activity", s.handleActivity, accUser, nil, tokReadWS},
 		{"GET /api/dictionaries", s.handleListDictionaries, accPublic, nil, tokReadGlobal},
 		{"POST /api/admin/dictionaries", s.handleInstallDictionary, accAdmin, nil, noTok},
+		// A picture of a dictionary's structured content (#299): signed in, no tokens.
+		{"GET /api/dictionaries/{id}/media", s.handleDictionaryMedia, accUser, nil, noTok},
 		{"DELETE /api/admin/dictionaries/{id}", s.handleUninstallDictionary, accAdmin, nil, noTok},
 		{"GET /api/frequency-packs", s.handleListFrequencyPacks, accPublic, nil, tokReadGlobal},
 		{"GET /api/component-packs", s.handleListComponentPacks, accPublic, nil, tokReadGlobal},

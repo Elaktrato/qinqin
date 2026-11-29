@@ -17,6 +17,8 @@ type frequencyPackBody struct {
 	License     string `json:"license"`
 	Attribution string `json:"attribution"`
 	Notice      string `json:"notice"`
+	// Local: made from a user's Yomitan file (#299).
+	Local bool `json:"local"`
 }
 
 // handleListFrequencyPacks serves GET /api/frequency-packs with every
@@ -30,7 +32,7 @@ func (s *server) handleListFrequencyPacks(w http.ResponseWriter, r *http.Request
 	list := make([]frequencyPackBody, 0, len(packs))
 	for _, p := range packs {
 		list = append(list, frequencyPackBody{ID: p.ID, PackID: p.PackID, Name: p.Name, Version: p.Version,
-			Language: p.Language, License: p.License, Attribution: p.Attribution, Notice: p.Notice})
+			Language: p.Language, License: p.License, Attribution: p.Attribution, Notice: p.Notice, Local: p.Local})
 	}
 	writeJSON(w, http.StatusOK, list)
 }

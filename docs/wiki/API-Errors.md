@@ -132,6 +132,7 @@ Every error body is JSON `{"error": code, "message": "English sentence"}`. Branc
 | `language_in_use` | 409 | Admin languages: workspaces or installed packs still use the language. The body carries usage, counts only (never who): {workspaces, dictionaries, levelLists, frequencyPacks, sentencePacks, grammarPacks, audioPacks, legacySentences}, each an integer (dictionaries and legacySentences 0 or 1). legacySentences: shared sentences without a registry row (imported before v0.2.0; GET /api/admin/packs does not list them); the message names each such pack with its removal route DELETE /api/admin/sentences/{pack}. |
 | `pack_invalid` | 400 | The uploaded pack is not a valid pack; the message names the rule it breaks (never a server path). |
 | `pack_type_unsupported` | 422 | The pack's type is unknown or cannot be installed through this route (audio packs are installed on the host). |
+| `pack_language_required` | 422 | A plain Yomitan dictionary names no study language (index.json sourceLanguage): upload it again with the multipart field language (docs/contracts/yomitan/). |
 | `pack_staged` | 429 | A pack is already staged for review: install or discard it first. |
 | `pack_import_running` | 409 | A pack import is already running on this server; try again when it has finished. |
 | `import_busy` | 429 | A library import from a source is already running for this user; wait for it to finish. |
