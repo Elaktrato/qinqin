@@ -272,6 +272,10 @@
 		"access": "public"
 	},
 	{
+		"pattern": "GET /api/entries/{id}/compounds",
+		"access": "user"
+	},
+	{
 		"pattern": "GET /api/entries/{id}/examples",
 		"access": "user"
 	},
@@ -757,6 +761,10 @@
 	},
 	{
 		"pattern": "POST /api/library/books/{id}/highlights",
+		"access": "user"
+	},
+	{
+		"pattern": "POST /api/library/read-next",
 		"access": "user"
 	},
 	{

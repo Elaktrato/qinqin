@@ -1,18 +1,33 @@
-// Visual aids (#212): pictures, tone colours and character anatomy, each switched on or off per workspace
-// (workspace settings key `visualAids`; docs/contracts/aids/). Defaults: all three on - a picture only shows
-// where an installed images pack has one, anatomy only where a components pack has the character.
+// Visual aids (#212, #276): pictures, tone colours, character anatomy, grammar diagrams and word maps, each switched
+// on or off per workspace (workspace settings key `visualAids`; docs/contracts/aids/). Defaults: all on - a picture
+// only shows where an installed images pack has one, anatomy only where a components pack has the character, a
+// diagram only on an annotated example, a word map only where related words exist.
 
-export const AID_KEYS = ['pictures', 'toneColors', 'toneContour', 'anatomy'] as const;
+export const AID_KEYS = ['pictures', 'toneColors', 'toneContour', 'anatomy', 'grammarDiagrams', 'wordMaps'] as const;
 export type AidKey = (typeof AID_KEYS)[number];
 export type VisualAids = Record<AidKey, boolean>;
 
 /** The workspace-settings key (docs/contracts/settings/workspace-settings.json). */
 export const VISUAL_AIDS_KEY = 'visualAids';
 
-export const AID_DEFAULTS: Readonly<VisualAids> = { pictures: true, toneColors: true, toneContour: true, anatomy: true };
+export const AID_DEFAULTS: Readonly<VisualAids> = {
+	pictures: true,
+	toneColors: true,
+	toneContour: true,
+	anatomy: true,
+	grammarDiagrams: true,
+	wordMaps: true
+};
 
 /** Every aid off: what a component outside a signed-in session sees. */
-export const NO_AIDS: Readonly<VisualAids> = { pictures: false, toneColors: false, toneContour: false, anatomy: false };
+export const NO_AIDS: Readonly<VisualAids> = {
+	pictures: false,
+	toneColors: false,
+	toneContour: false,
+	anatomy: false,
+	grammarDiagrams: false,
+	wordMaps: false
+};
 
 const isObject = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
 

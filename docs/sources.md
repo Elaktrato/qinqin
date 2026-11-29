@@ -104,6 +104,9 @@ unverified facts marked unverified) must stay the same in both places.
   The syllabus grants no reuse licence. The levels are qinqin's estimates, not
   official HSK levels. It **has not been reviewed by a native speaker**; errors
   are possible.
+  Its HSK 1 lessons carry one **grammar diagram** each (#276; `authored/diagrams.json`),
+  the sentence's parts and their roles, also CC BY 4.0, reviewed by agents acting as
+  Chinese teachers (`DIAGRAMS-REVIEW.md`), not yet by a person.
 - **Japanese grammar (≈ JLPT levels)** (`ja-grammar`, type `grammar`; bundled):
   grammar lessons in five levels (≈ N5 to N1), each grammar point taught with
   4–8 example sentences, kana readings, translations and exercise answers,
@@ -114,6 +117,9 @@ unverified facts marked unverified) must stay the same in both places.
   not taken from JLPT preparation books or other published lists. The levels
   are qinqin's estimates, not official JLPT levels. It **has not been reviewed
   by a native speaker**; errors are possible.
+  Its N5 lessons carry one **grammar diagram** each (#276; `authored/diagrams.json`),
+  the sentence's parts and their roles, also CC BY 4.0, reviewed by agents acting as
+  Japanese teachers (`DIAGRAMS-REVIEW.md`), not yet by a person.
 
 ## Courses
 

@@ -336,7 +336,7 @@ func (s Store) SetPosition(ctx context.Context, userID, id int64, position strin
 }
 
 // Delete removes one of the user's books: its row, its bookmarks and
-// highlights (in the same transaction) and its content file. The user's
+// highlights (in the same transaction), its content file and its derived files. The user's
 // sentences saved from it keep their title and place without the book
 // (#280, sentences.DetachBooks, same transaction).
 func (s Store) Delete(ctx context.Context, userID, id int64) error {
@@ -381,7 +381,7 @@ func (s Store) Delete(ctx context.Context, userID, id int64) error {
 	if err := os.Remove(s.path(userID, id)); err != nil && !errors.Is(err, os.ErrNotExist) {
 		return fmt.Errorf("library: delete content %d: %w", id, err)
 	}
-	return nil
+	return s.removeDerived(userID, id)
 }
 
 // DeleteWorkspaceBooks deletes, inside the caller's transaction, every
@@ -430,7 +430,7 @@ func DeleteWorkspaceBooks(ctx context.Context, tx *sql.Tx, userID, workspaceID i
 	return ids, nil
 }
 
-// RemoveContent removes the content files of the user's books ids, the
+// RemoveContent removes the content files (and derived files) of the user's books ids, the
 // second half of DeleteWorkspaceBooks. A missing file is not an error;
 // every other failure is reported, joined, after trying all of them.
 func (s Store) RemoveContent(userID int64, ids []int64) error {
@@ -438,6 +438,9 @@ func (s Store) RemoveContent(userID int64, ids []int64) error {
 	for _, id := range ids {
 		if err := os.Remove(s.path(userID, id)); err != nil && !errors.Is(err, os.ErrNotExist) {
 			errs = append(errs, fmt.Errorf("library: remove content %d: %w", id, err))
+		}
+		if err := s.removeDerived(userID, id); err != nil {
+			errs = append(errs, err)
 		}
 	}
 	return errors.Join(errs...)

@@ -44,6 +44,18 @@ func TestReadDataValid(t *testing.T) {
 	}
 }
 
+// TestDiagramDecodes: an example's diagram (#276) is read and kept.
+func TestDiagramDecodes(t *testing.T) {
+	with := strings.Replace(validJSON, `"focus": "吗"`, `"focus": "吗", "diagram": [{"text": "我", "role": "subject"}, {"text": "是", "role": "predicate"}, {"text": "学生", "role": "object"}, {"text": "吗", "role": "particle"}]`, 1)
+	d, err := grammar.ReadData(write(t, with))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := d.Lessons[0].Examples[0].Diagram; len(got) != 4 || got[3] != (grammar.DiagramPart{Text: "吗", Role: "particle"}) {
+		t.Errorf("diagram = %+v", got)
+	}
+}
+
 func TestNoOrder(t *testing.T) {
 	// Present and true decodes.
 	withFlag := strings.Replace(validJSON, `"focus": "吗"`, `"focus": "吗", "noOrder": true`, 1)
@@ -96,6 +108,9 @@ func TestReadDataRules(t *testing.T) {
 		{"distractor equals focus", `["很", "在"]`, `["很", "吗"]`, "lessons[0].examples[0].distractors[1]"},
 		{"distractor long", `["很", "在"]`, `["很", "` + long(121) + `"]`, "lessons[0].examples[0].distractors[1]"},
 		{"unknown field", `"title": "T"`, `"title": "T", "extra": 1`, "extra"},
+		{"diagram does not cover the text", `"focus": "吗"`, `"focus": "吗", "diagram": [{"text": "我", "role": "subject"}]`, "lessons[0].examples[0].diagram"},
+		{"diagram role unknown", `"focus": "吗"`, `"focus": "吗", "diagram": [{"text": "我是学生吗", "role": "verb"}]`, "lessons[0].examples[0].diagram[0].role"},
+		{"diagram part field unknown", `"focus": "吗"`, `"focus": "吗", "diagram": [{"text": "我是学生吗", "role": "other", "x": 1}]`, "x"},
 	}
 	for _, c := range cases {
 		t.Run(c.name, func(t *testing.T) {

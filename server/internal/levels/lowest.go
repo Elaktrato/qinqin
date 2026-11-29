@@ -105,3 +105,41 @@ func WordLevels(ctx context.Context, db *sql.DB, language string, ids []int64) (
 	}
 	return out, nil
 }
+
+// LowestOrd returns, for each entry id in an active scheme, the smallest
+// level order over all its schemes, from one query (#276: the word map puts
+// words of a level list first, the lowest level first). An entry in no
+// active scheme is absent.
+func LowestOrd(ctx context.Context, db *sql.DB, ids []int64) (map[int64]int, error) {
+	out := map[int64]int{}
+	if len(ids) == 0 {
+		return out, nil
+	}
+	args := make([]any, len(ids))
+	for i, id := range ids {
+		args[i] = id
+	}
+	rows, err := db.QueryContext(ctx, `
+		SELECT m.entry_id, MIN(l.ord)
+		FROM level_members m
+		JOIN levels l ON l.id = m.level_id AND l.deleted_at IS NULL
+		JOIN schemes s ON s.id = l.scheme_id AND s.deleted_at IS NULL
+		WHERE m.deleted_at IS NULL AND m.entry_id IN (`+pack.Placeholders(len(ids))+`)
+		GROUP BY m.entry_id`, args...)
+	if err != nil {
+		return nil, fmt.Errorf("levels: lowest order: %w", err)
+	}
+	defer rows.Close()
+	for rows.Next() {
+		var id int64
+		var ord int
+		if err := rows.Scan(&id, &ord); err != nil {
+			return nil, fmt.Errorf("levels: lowest order: %w", err)
+		}
+		out[id] = ord
+	}
+	if err := rows.Err(); err != nil {
+		return nil, fmt.Errorf("levels: lowest order: %w", err)
+	}
+	return out, nil
+}

@@ -13,6 +13,7 @@
 	import { Button } from '$lib/ui';
 	import { useSession } from '$lib/context/context';
 	import { heldValue, holdValue } from '$lib/widgets/widgetLoad.svelte';
+	import ReadNextSection from './readNext/ReadNextSection.svelte';
 	const session = useSession();
 
 	const MAX_BYTES = 20 * 1024 * 1024;
@@ -150,6 +151,7 @@
 	</h1>
 
 	{#if workspace}
+		{#key workspace.id}<ReadNextSection {workspace} />{/key}
 		<section class="upload" aria-labelledby="upload-heading">
 			<h2 id="upload-heading">{t('reader.library.addEpub')}</h2>
 			{#if bookLanguage}

@@ -5,6 +5,37 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #276 — visual aids: grammar diagrams and word maps (contract 48)
+
+- **`aids/visual-aids.json`:** two new switches, `grammarDiagrams` and `wordMaps`, both on by default; read and written
+  like the others (`settings/README.md`).
+- **New `aids/diagrams.json`** (rule `aids/diagrams`; Go `grammar/diagram_contract_test.go`, web `aids/diagrams.test.ts`):
+  the roles of a grammar diagram, their hues and lines, the limits, which diagrams are valid, the script conversion,
+  the text alternative and the block colours.
+- **Grammar packs:** an example may carry `diagram: [{text, role}]` (`aids/README.md`, "Grammar diagrams"); the server
+  validates it on import (an invalid one rejects the pack) and `GET /api/grammar/{pack}/{lesson}` serves it unchanged
+  (absent when the example has none).
+- **`senses/README.md`:** JMdict `<ant>` is imported as sense tags `ant:<xref>`; they are not chips and do not change
+  the display rule. Existing databases get them at the next JMdict import.
+- **New route `GET /api/entries/{id}/compounds`** (signed-in users, no access tokens; `aids/README.md`, "Word maps"): the
+  words that contain each Han character of the entry, ranked (level lists first). New fixture `aids/word-map.json`
+  (rule `aids/word-map`; Go `lexicon/compounds_contract_test.go` for `compounds`, web `aids/wordMap.test.ts` for
+  `map`): which characters, how many words, their order, and how a client builds the map's branches (compounds,
+  related, opposites, look-alikes) and its text alternative.
+
+## #183 — read next: the count, the figures, the route and the suggestion rule (contract 47)
+
+- **New `readnext/`:** the candidates of a workspace (a library book's next chapter, every graded reader, every course
+  unit text of the language), the count of a text (the reader's coverage token rule, names of a graded reader left
+  out) and its figures against the known entries (`figures.json`, Go; the Go count also holds to
+  `reader/coverage.json`), the answer and the suggestion rule (`suggest.json`: right when `T ≤ percent ≤ min(T + 3,
+  100)` with a new word; web) and the workspace-settings key `readNext: {target}` (90–98, default 95; `target.json`,
+  web).
+- **New route `POST /api/library/read-next`** `{workspace, known}` (signed in, no personal access token, not cached
+  offline): the counted candidates with their figures, `pending` and `retryAfter`. The server counts for about two
+  seconds a request and keeps each tally (a book chapter's beside the book, removed with it).
+- **`settings/workspace-settings.json`:** the key `readNext`.
+
 ## #184 — Read the sentence: a card kind from the learner's own sentences, and their translations (contract 46)
 
 - **New card kind `read`** (last in kind order: `vocab, sentence, writing, tone, reverse, cloze, read`): one card per
