@@ -140,6 +140,8 @@ export interface SenseGroup {
 	tags: string[];
 	glosses: string[];
 	xrefs: string[];
+	/** A Yomitan sense's rich column (docs/contracts/yomitan/, lib/entry/richGloss.ts); absent for other senses. */
+	rich?: unknown;
 }
 
 // Entry is GET /api/entries/{id}: the shared row plus the caller's
@@ -239,6 +241,8 @@ export interface Dictionary {
 	packId: string;
 	/** The language the dictionary covers ('' for rows from before pack management). */
 	language: string;
+	/** The server's own copy of a user's Yomitan file (#299): credited, never shared. */
+	local?: boolean;
 }
 
 // ComponentPart is one part of GET /api/components: its glyph, its stroke
@@ -310,6 +314,8 @@ export interface FrequencyPack {
 	attribution: string;
 	/** The pack's notice mini-markup (lib/sources/notice.ts); '' when none. */
 	notice?: string;
+	/** Made from a user's Yomitan file (#299): credited, never shared. */
+	local?: boolean;
 }
 
 export interface Workspace {
@@ -367,6 +373,8 @@ export interface LookupResult {
 		tags: string[];
 		glosses: string[];
 		xrefs: string[];
+		/** A Yomitan sense's rich column (docs/contracts/yomitan/); absent for other senses. */
+		rich?: unknown;
 	}[];
 	pri: number;
 	/** The entry's lowest level in each installed levels scheme, scheme order. */

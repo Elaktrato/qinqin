@@ -18,6 +18,8 @@ export interface EntrySense {
 	tags: string[];
 	glosses: string[];
 	xrefs: string[];
+	/** A Yomitan sense's structured content, tag notes and kanji info (richGloss.ts); absent otherwise. */
+	rich?: unknown;
 }
 
 /**

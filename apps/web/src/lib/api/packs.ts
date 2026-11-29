@@ -69,6 +69,8 @@ export const MAX_PACK_UPLOAD = 128 * 1024 * 1024;
 
 export interface StagedStatus {
 	status: 'staged' | 'importing' | 'done' | 'failed';
+	/** How far a running import is (files read of the total; a Yomitan dictionary reports it). */
+	progress?: { done: number; total: number };
 	pack?: InstalledPack;
 	summary?: string;
 	error?: string;
@@ -94,7 +96,12 @@ export function listPacks(): Promise<InstalledPack[]> {
 /** stagePack uploads a pack zip; the server validates it and answers with the manifest it parsed. */
 export function stagePack(
 	file: File,
-	opts: { onProgress?: (p: UploadProgress) => void; signal?: AbortSignal } = {}
+	opts: {
+		onProgress?: (p: UploadProgress) => void;
+		signal?: AbortSignal;
+		/** The study language of a plain Yomitan zip that names none (#299); '' or absent: the file's own. */
+		language?: string;
+	} = {}
 ): Promise<StagedPack> {
 	if (file.size > MAX_PACK_UPLOAD) {
 		return Promise.reject(
@@ -102,6 +109,8 @@ export function stagePack(
 		);
 	}
 	const form = new FormData();
+	// The language goes first: the server reads it before the zip.
+	if (opts.language) form.append('language', opts.language);
 	form.append('pack', file, file.name);
 	return uploadWithProgress<StagedPack>('/api/admin/packs', form, opts);
 }
@@ -122,7 +131,13 @@ function abortError(): DOMException {
 /** waitForImport polls the status every 2 s until the import is done or failed. */
 export async function waitForImport(
 	token: string,
-	opts: { intervalMs?: number; signal?: AbortSignal; sleep?: (ms: number) => Promise<void> } = {}
+	opts: {
+		intervalMs?: number;
+		signal?: AbortSignal;
+		sleep?: (ms: number) => Promise<void>;
+		/** Called with every status read while the import runs (its progress). */
+		onStatus?: (s: StagedStatus) => void;
+	} = {}
 ): Promise<StagedStatus> {
 	const interval = opts.intervalMs ?? 2000;
 	const sleep = opts.sleep ?? ((ms: number) => new Promise<void>((r) => setTimeout(r, ms)));
@@ -130,6 +145,7 @@ export async function waitForImport(
 		if (opts.signal?.aborted) throw abortError();
 		const status = await stagedStatus(token, opts.signal);
 		if (status.status === 'done' || status.status === 'failed') return status;
+		opts.onStatus?.(status);
 		await sleep(interval);
 	}
 }

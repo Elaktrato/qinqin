@@ -8,6 +8,10 @@
 	import { useSession } from '$lib/context/context';
 	import { Tag } from '$lib/ui';
 	import { entrySenses, markLabel, pageGroups } from './entrySenses';
+	import { parseSenseRich, richGlossesFor } from './richGloss';
+	import { tagTitle } from './richView';
+	import RichGloss from './RichGloss.svelte';
+	import RichInfo from './RichInfo.svelte';
 	const session = useSession();
 	let {
 		senses,
@@ -58,9 +62,17 @@
 				<h2 id={`meanings-${group.dictionaryId}`} tabindex="-1">{t('entry.page.meaningsFrom', { dictionary: group.dictionaryName })}</h2>
 				<ol class="glosses">
 					{#each group.units as unit, u (u)}
+						{@const rich = richGlossesFor(unit.of, unit.glosses)}
+						{@const extra = parseSenseRich(unit.of.rich)}
 						{#each unit.glosses as gloss, index (index)}
+							{@const tree = rich[index]}
 							<li lang={glossLang(undefined)}>
-								{#if unit.mark}<span class="mark"><Tag>{markLabel(unit.mark)}</Tag></span>{/if}{#if unit.of.pos.length > 0}<span class="pos">{unit.of.pos.join(', ')}</span>{/if}{gloss}
+								{#if unit.mark}<span class="mark"><Tag>{markLabel(unit.mark)}</Tag></span>{/if}{#if unit.of.pos.length > 0}<span
+										class="pos"
+										title={tagTitle(unit.of.pos, extra.tagNotes)}>{unit.of.pos.join(', ')}</span
+									>{/if}{#if tree}<span class="rich"><RichGloss nodes={tree} dictionaryId={group.dictionaryId} /></span
+									>{:else}{gloss}{/if}
+								{#if index === 0 && unit.firstOfSense}<RichInfo info={extra.info} lang={session.workspaces.current?.language} />{/if}
 							</li>
 						{/each}
 					{/each}
@@ -129,6 +141,10 @@
 		margin-inline-end: var(--space-2);
 		font-size: var(--font-size-label);
 		color: var(--readable-muted);
+	}
+
+	.rich {
+		overflow-wrap: anywhere;
 	}
 
 	.source {
