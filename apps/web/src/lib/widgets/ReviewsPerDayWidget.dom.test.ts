@@ -1,4 +1,6 @@
 import { EventLog } from '$lib/events';
+import { installCatalogue, resetCatalogue } from '$lib/i18n';
+import ja from '$lib/i18n/messages/ja.json';
 import type { MockInstance } from 'vitest';
 import { testContext, type TestContext } from '$lib/testing/context';
 import { cleanup, render, screen, waitFor } from '@testing-library/svelte';
@@ -195,5 +197,16 @@ describe('ReviewsPerDayWidget', () => {
 			expect.stringMatching(/3 Nov|4 Nov/),
 			expect.stringContaining('18 Nov')
 		]);
+	});
+});
+
+// Today's day is one whole message (#145): Japanese puts 今日 beside the day, not after the count.
+describe('ReviewsPerDayWidget in a Japanese interface', () => {
+	afterEach(() => resetCatalogue());
+	it('marks today beside the day', async () => {
+		installCatalogue('ja', ja);
+		const { container } = render(ReviewsPerDayWidget, { context: ctx.context });
+		await waitFor(() => expect(container.querySelector('[data-day="2026-11-18"]')?.getAttribute('title')).toMatch(/（今日）：/));
+		expect(container.querySelector('[data-day="2026-11-18"]')?.getAttribute('title')).not.toContain(',');
 	});
 });

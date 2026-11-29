@@ -53,8 +53,7 @@
 
 	function dayText(day: ReviewDay): string {
 		const date = formatDay(day.day, { day: 'numeric', month: 'short' });
-		const text = t('stats.reviewsPerDay.day', { day: date, count: day.count });
-		return day.today ? `${text}, ${t('stats.reviewsPerDay.today')}` : text;
+		return t(day.today ? 'stats.reviewsPerDay.dayToday' : 'stats.reviewsPerDay.day', { day: date, count: day.count });
 	}
 
 	function height(day: ReviewDay): string {
