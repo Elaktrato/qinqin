@@ -50,6 +50,23 @@ export function readSettings(raw: unknown): AddonSettings {
 	return out;
 }
 
+/**
+ * What the content script knows of the settings: whether the add-on is set up (a server, a token and a workspace) and
+ * the trigger key. It gets them from the background (worker.ts), never the stored settings, so the token stays out
+ * of the web page's process.
+ */
+export interface PageSettings {
+	configured: boolean;
+	trigger: TriggerKey;
+}
+
+export const UNCONFIGURED: Readonly<PageSettings> = Object.freeze({ configured: false, trigger: DEFAULT_SETTINGS.trigger });
+
+/** pageSettingsOf: the page's part of the settings. */
+export function pageSettingsOf(s: AddonSettings): PageSettings {
+	return { configured: s.server !== '' && s.token !== '' && s.workspaceId !== null, trigger: s.trigger };
+}
+
 /** The modifier state of a pointer or key event. */
 export interface Modifiers {
 	shiftKey: boolean;

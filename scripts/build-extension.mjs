@@ -218,18 +218,21 @@ export async function build({ out = join(extRoot, 'dist'), version } = {}) {
 			}
 		}
 	});
-	// The content script: one classic script (a content script cannot be a module), no CSS.
-	await vite.build({
-		...common(svelte),
-		build: {
-			outDir: stage,
-			emptyOutDir: false,
-			target: 'es2022',
-			cssCodeSplit: false,
-			lib: { entry: join(extRoot, 'src', 'content.ts'), formats: ['iife'], name: 'qinqinAddon', fileName: () => 'content.js' },
-			rollupOptions: { output: { inlineDynamicImports: true } }
-		}
-	});
+	// The content script and the background: one classic script each (a content script cannot be a module, and
+	// Firefox's background scripts are classic too), no CSS.
+	for (const name of ['content', 'background']) {
+		await vite.build({
+			...common(svelte),
+			build: {
+				outDir: stage,
+				emptyOutDir: false,
+				target: 'es2022',
+				cssCodeSplit: false,
+				lib: { entry: join(extRoot, 'src', `${name}.ts`), formats: ['iife'], name: 'qinqinAddon', fileName: () => `${name}.js` },
+				rollupOptions: { output: { inlineDynamicImports: true } }
+			}
+		});
+	}
 	cpSync(join(webRoot, 'static', 'icons', 'icon-192.png'), join(stage, 'icon-192.png'));
 	cpSync(join(webRoot, 'static', 'QINQIN-LICENSE.TXT'), join(stage, 'LICENSE.txt'));
 	// The notices the web app ships (its font, icons and libraries; the bundle carries some of them): all of them.

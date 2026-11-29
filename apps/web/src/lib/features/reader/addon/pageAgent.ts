@@ -8,7 +8,8 @@ import { caretUnderPoint } from '../dom';
 import type { AddonBrowser } from './browserApi';
 import { cutSentence, pageRuns, rangeOf, type PageCut, type PageRuns } from './pageText';
 import { CONNECT, frameMessage, parsePageMessage, type FrameMessage, type Rect } from './protocol';
-import { readSettings, triggerHeld, type AddonSettings } from './settings';
+import { UNCONFIGURED, triggerHeld, type PageSettings } from './settings';
+import { parsePageSettingsMessage } from './worker';
 
 /** The reader's hover debounce (useLookup.svelte.ts). */
 export const HOVER_DEBOUNCE_MS = 80;
@@ -37,7 +38,7 @@ interface Hovered {
 export class PageAgent {
 	#browser: AddonBrowser;
 	#win: Window;
-	#settings: AddonSettings;
+	#settings: PageSettings;
 	#iframe: HTMLIFrameElement | null = null;
 	#port: MessagePort | null = null;
 	#rects: Rect[] = [];
@@ -50,16 +51,16 @@ export class PageAgent {
 	#queue: FrameMessage[] = [];
 	#caretAt: CaretAt;
 
-	constructor(browser: AddonBrowser, win: Window, settings: AddonSettings, caretAt: CaretAt = caretUnderPoint) {
+	constructor(browser: AddonBrowser, win: Window, settings: PageSettings, caretAt: CaretAt = caretUnderPoint) {
 		this.#browser = browser;
 		this.#win = win;
 		this.#settings = settings;
 		this.#caretAt = caretAt;
 	}
 
-	/** Whether the add-on is set up: a server, a token and a workspace. */
+	/** Whether the add-on is set up: a server, a token and a workspace (the background says; the page never sees the token). */
 	get configured(): boolean {
-		return this.#settings.server !== '' && this.#settings.token !== '' && this.#settings.workspaceId !== null;
+		return this.#settings.configured;
 	}
 
 	/** start listens on the page; returns the stop. */
@@ -83,10 +84,9 @@ export class PageAgent {
 		win.addEventListener('pointerdown', onDown, true);
 		win.addEventListener('scroll', onScroll, { capture: true, passive: true });
 		win.document.addEventListener('visibilitychange', onHide);
-		const stopSettings = this.#browser.onSettingsChange(() => {
-			void this.#browser.loadSettings().then((raw) => {
-				this.#settings = readSettings(raw);
-			});
+		const stopSettings = this.#browser.onPageSettingsChange((message) => {
+			const settings = parsePageSettingsMessage(message);
+			if (settings !== null) this.#settings = settings;
 		});
 		return () => {
 			clearTimeout(this.#timer);
@@ -177,14 +177,28 @@ export class PageAgent {
 		// origin, which some engines follow.
 		const base = new URL(this.#browser.url(''));
 		const target = `${base.protocol}//${base.host}`;
+		// The key is registered with the background first; the frame starts only once it has claimed it there.
 		iframe.addEventListener('load', () => {
-			const channel = new MessageChannel();
-			channel.port1.onmessage = (e) => this.#receive(e.data);
-			iframe.contentWindow?.postMessage({ qinqin: 1, type: CONNECT, key }, target, [channel.port2]);
-			this.#port = channel.port1;
-			for (const m of this.#queue.splice(0)) this.#port.postMessage(frameMessage(m));
+			this.#port?.close();
+			this.#port = null;
+			void this.#browser.registerFrame(key).then((registered) => {
+				if (!registered || this.#iframe !== iframe) return;
+				const channel = new MessageChannel();
+				channel.port1.onmessage = (e) => this.#receive(e.data);
+				iframe.contentWindow?.postMessage({ qinqin: 1, type: CONNECT, key }, target, [channel.port2]);
+				this.#port = channel.port1;
+				for (const m of this.#queue.splice(0)) this.#port.postMessage(frameMessage(m));
+			});
 		});
 		this.#ensureHighlightStyle();
+	}
+
+	/** No popup open: the page takes every pointer event again and nothing is highlighted. */
+	#reset(): void {
+		this.#open = false;
+		this.#rects = [];
+		this.#capture(false);
+		this.#highlight(null);
 	}
 
 	#ensureHighlightStyle(): void {
@@ -222,10 +236,7 @@ export class PageAgent {
 				this.#capture(false);
 				return;
 			case 'closed':
-				this.#open = false;
-				this.#rects = [];
-				this.#capture(false);
-				this.#highlight(null);
+				this.#reset();
 				return;
 			case 'ready':
 				return;
@@ -233,8 +244,9 @@ export class PageAgent {
 	}
 }
 
-/** startPage runs the content script: reads the settings and starts the agent. */
+/** startPage runs the content script: asks the background for the page's part of the settings and starts the agent. */
 export async function startPage(browser: AddonBrowser, win: Window): Promise<void> {
-	const agent = new PageAgent(browser, win, readSettings(await browser.loadSettings()));
+	const settings = parsePageSettingsMessage(await browser.pageSettings().catch(() => null)) ?? { ...UNCONFIGURED };
+	const agent = new PageAgent(browser, win, settings);
 	agent.start();
 }

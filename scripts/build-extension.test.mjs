@@ -74,6 +74,15 @@ test('manifestFor keeps the shared members and adds one browser’s own', () => 
 	assert.throws(() => manifestFor(template, 'safari', '0.9.0'), /unknown browser/);
 });
 
+test('the frame is web-accessible in both, behind a per-session URL in Chromium; each browser has its background', () => {
+	const chromium = manifestFor(template, 'chromium', '0.9.0');
+	const firefox = manifestFor(template, 'firefox', '0.9.0');
+	assert.deepEqual(chromium.background, { service_worker: 'background.js' });
+	assert.deepEqual(firefox.background, { scripts: ['background.js'] }, 'Firefox runs no extension service worker');
+	assert.deepEqual(chromium.web_accessible_resources, [{ resources: ['frame.html', 'assets/*'], matches: ['<all_urls>'], use_dynamic_url: true }]);
+	assert.deepEqual(firefox.web_accessible_resources, [{ resources: ['frame.html', 'assets/*'], matches: ['<all_urls>'] }], 'Firefox knows no use_dynamic_url (its origin is per installation)');
+});
+
 test('clearOutputs removes only what a build writes, and refuses the repository or a folder above it', () => {
 	const work = mkdtempSync(join(tmpdir(), 'qinqin-addon-out-'));
 	try {
@@ -152,7 +161,7 @@ test('two builds of one tree are byte-identical, with checksums of both zips', {
 			assert.ok(lines.includes(`${createHash('sha256').update(zip).digest('hex')}  ${name}`), `${browser}: its checksum line`);
 			const entries = readZip(zip);
 			const names = entries.map((e) => e.name);
-			for (const f of ['manifest.json', 'content.js', 'frame.html', 'options.html', 'LICENSE.txt', 'licenses/FIGTREE-OFL.TXT', 'icon-192.png']) {
+			for (const f of ['manifest.json', 'content.js', 'background.js', 'frame.html', 'options.html', 'LICENSE.txt', 'licenses/FIGTREE-OFL.TXT', 'icon-192.png']) {
 				assert.ok(names.includes(f), `${browser}: ${f}`);
 			}
 			assert.ok(!names.some((n) => n.includes('node_modules') || n.endsWith('.map')), `${browser}: no node_modules, no source maps`);
