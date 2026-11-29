@@ -24,6 +24,12 @@ packs listed in the script); and every manifest `notice` follows the server's
 rules. To credit something new, see "Credits and the Sources page" on the wiki
 page `docs/wiki/Data-and-licences.md`.
 
+**Yomitan dictionaries (#299) are never bundled.** A Yomitan file an administrator uploads is a local pack, the
+server's own copy of the user's file: the Sources page credits it with the attribution of its `index.json` and says
+it is a local copy; it is never in a data package or a backup and never shown to visitors who are not signed in
+(`docs/contracts/yomitan/README.md`). The only Yomitan file in the repository is the test fixture
+`server/internal/yomitan/testdata/fixture/`, written for the tests and dedicated to the public domain (CC0 1.0).
+
 The repository bundles four upstream dictionaries, one frequency list and
 four level lists (HSK 3.0 characters, HSK 3.0 words, JLPT kanji, the estimated JLPT words) under `plugins/data/` so that a fresh clone or Docker image
 seeds offline (`qinqin seed`):
