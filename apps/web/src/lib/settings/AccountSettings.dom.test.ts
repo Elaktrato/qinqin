@@ -224,7 +224,7 @@ describe('Settings → Account: interface language', () => {
 	it('offers the browser default and each supported language by its own name', async () => {
 		render(AccountSettings, { context: ctx.context });
 		const select = screen.getByLabelText('Interface language') as HTMLSelectElement;
-		expect([...select.options].map((o) => o.textContent?.trim())).toEqual(['Browser default (English)', 'English']);
+		expect([...select.options].map((o) => o.textContent?.trim())).toEqual(['Browser default (English)', 'English', 'Deutsch']);
 		expect(select.value).toBe('');
 	});
 

@@ -1,0 +1,23 @@
+{
+	"mail.emailChanged.body": "Die E-Mail-Adresse deines Kontos bei {site} wurde geändert.\n\nLinks zum Zurücksetzen des Passworts und Anmeldecodes gehen ab jetzt an die neue Adresse. Noch offene Links zum Zurücksetzen wurden ungültig gemacht.\n\nWarst du das nicht, hat jemand mit Zugriff auf deine Sitzung sie geändert: Melde dich an, prüfe Einstellungen, Konto, und bitte die Administration um Hilfe, falls du dich nicht anmelden kannst.\n",
+	"mail.emailChanged.subject": "Deine qinqin-E-Mail-Adresse wurde geändert",
+	"mail.loginCode.body": "Dein Anmeldecode für {site} lautet:\n\n{code}\n\nEr ist {minutes} Minuten gültig und funktioniert einmal.\n\nWarst du das nicht, ignoriere diese Nachricht und gib den Code an niemanden weiter.\n",
+	"mail.loginCode.subject": "Dein qinqin-Anmeldecode",
+	"mail.mfaCode.body": "Dein Code für die Zwei-Schritt-Bestätigung bei {site} lautet:\n\n{code}\n\nEr ist {minutes} Minuten gültig und funktioniert einmal.\n\nWarst du das nicht, kennt jemand dein Passwort: Ändere es und ignoriere diesen Code.\n",
+	"mail.mfaCode.subject": "Dein qinqin-Bestätigungscode",
+	"mail.reminder.body": "Hallo von {site}.\n\n{lines}\n\nqinqin öffnen: {link}\n\nDu bekommst diese E-Mail, weil du Lernerinnerungen eingeschaltet hast. Mit einem Klick bestellst du diese E-Mails ab: {unsubscribe}\n\nDu kannst sie auch unter Einstellungen, Mitteilungen ändern.\n",
+	"mail.reminder.subject": "Deine qinqin-Lernerinnerung",
+	"mail.reminderDue.body": "{count, plural, one {# Karte ist zur Wiederholung fällig.} other {# Karten sind zur Wiederholung fällig.}}",
+	"mail.reminderGoal.body": "Dein Tagesziel ist heute noch nicht erreicht.",
+	"mail.reminderPageAsk.body": "Die E-Mails mit Lernerinnerungen für dieses Konto abbestellen?",
+	"mail.reminderPageButton.body": "E-Mails abbestellen",
+	"mail.reminderPageDone.body": "Erledigt. Du bekommst keine E-Mails mit Lernerinnerungen mehr. Unter Einstellungen, Mitteilungen kannst du sie wieder einschalten.",
+	"mail.reminderStreak.body": "{count, plural, one {Deine Serie ist in Gefahr: # Tag. Lerne heute, um sie zu halten.} other {Deine Serie ist in Gefahr: # Tage. Lerne heute, um sie zu halten.}}",
+	"mail.reminderTest.body": "Dies ist eine Test-Erinnerung. E-Mail-Erinnerungen funktionieren.",
+	"mail.reset.body": "{hours, plural, one {Jemand hat angefordert, das Passwort deines Kontos bei {site} zurückzusetzen.\n\nÖffne diesen Link innerhalb von # Stunde, um ein neues Passwort zu wählen:\n\n{link}\n\nWarst du das nicht, ignoriere diese Nachricht: Nichts ändert sich, solange der Link nicht benutzt wird.\n} other {Jemand hat angefordert, das Passwort deines Kontos bei {site} zurückzusetzen.\n\nÖffne diesen Link innerhalb von # Stunden, um ein neues Passwort zu wählen:\n\n{link}\n\nWarst du das nicht, ignoriere diese Nachricht: Nichts ändert sich, solange der Link nicht benutzt wird.\n}}",
+	"mail.reset.subject": "qinqin-Passwort zurücksetzen",
+	"mail.test.body": "Dies ist eine Testnachricht von {site}. Der E-Mail-Versand funktioniert.\n\nWarst du das nicht, ignoriere diese Nachricht: Sie wurde von einem Admin der Website gesendet.\n",
+	"mail.test.subject": "qinqin-Testnachricht",
+	"mail.verifyEmail.body": "Bestätige diese E-Mail-Adresse für dein Konto bei {site} mit diesem Code:\n\n{code}\n\nEr ist {minutes} Minuten gültig.\n\nWarst du das nicht, ignoriere diese Nachricht: Die Adresse bleibt unbestätigt.\n",
+	"mail.verifyEmail.subject": "Bestätige deine E-Mail-Adresse für qinqin"
+}
