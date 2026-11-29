@@ -95,7 +95,7 @@
 	}
 </script>
 
-<main class="options">
+<div class="options">
 	<h1>{t('reader.addon.options.title')}</h1>
 	<p class="intro">{t('reader.addon.options.intro')}</p>
 	<form onsubmit={save}>
@@ -137,7 +137,7 @@
 		</Section>
 	{/if}
 	<p class="hint">{t('reader.addon.options.privacy')}</p>
-</main>
+</div>
 
 <style>
 	.options {
@@ -153,7 +153,7 @@
 	}
 	.intro,
 	.hint {
-		color: var(--muted);
+		color: var(--readable-muted);
 		font-size: var(--font-size-s);
 	}
 	.actions {
