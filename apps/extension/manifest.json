@@ -1,0 +1,13 @@
+{
+	"manifest_version": 3,
+	"name": "qinqin lookup",
+	"description": "Look up Chinese and Japanese words on any web page with your own qinqin server, and add them to your decks.",
+	"version": "0.0.0",
+	"icons": { "48": "icon-192.png", "128": "icon-192.png" },
+	"permissions": ["storage"],
+	"content_scripts": [{ "matches": ["<all_urls>"], "js": ["content.js"], "run_at": "document_idle", "all_frames": false }],
+	"web_accessible_resources": [{ "resources": ["frame.html", "assets/*"], "matches": ["<all_urls>"] }],
+	"options_ui": { "page": "options.html", "open_in_tab": true },
+	"chromium": { "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAs8UdZS3Qfz+0mX4ykJ1zPjApUxo40OhE+MvEATe1OpfUSTujvOynw5D7sO3uUjejkjZ2jgNOhI+nO8oSNcsAcJpwrWGogv6EtKjBERbOM0nIBhBn54gN4lqwTQ2VhWqm7SCdVvT6fKi5ahYb0QEieLRU2GqiBd86cDRR1oSlClPg4BVECu04eZ7NyYKqoeZEYFZoEVVECOn7/wIIlWUa6kCsv1O537yNzDe5mCUyRdUDGeMYy7+mSg1QYM7NX+FkxqZx5FGGztwUn7GB+jVcGG1UDAWQx/r9mYpjrOQkkRyJ7+c4w/GuYu6UGY0cgpusEv+14LiWnG5F+gNwqzPhJQIDAQAB" },
+	"firefox": { "browser_specific_settings": { "gecko": { "id": "lookup-addon@qinqin", "strict_min_version": "128.0" } } }
+}

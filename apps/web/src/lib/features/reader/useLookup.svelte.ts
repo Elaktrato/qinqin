@@ -28,6 +28,7 @@ import { hoverable } from './lookup';
 import { cachedLookup } from './lookupCache';
 import { offsetFromRun, paragraphString, sliceCodePoints } from './paragraphText';
 import { anchorOf, inPopup, onLookupBackdrop, PopupPointer } from './popupPointer.svelte';
+import type { PopupHost } from './popupHost';
 import { PopupStack } from './popupStack.svelte';
 import { lookupSelection, selectionSpanTarget } from './selectionLookup';
 import { TAP_IGNORE, TAP_SETTLE_MS, TapTracker, tapProbes, touchClick, type PointerSample } from './tapGesture';
@@ -107,7 +108,7 @@ function reducedMotion(): boolean {
 	return typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
-export class LookupController {
+export class LookupController implements PopupHost {
 	readonly stack = new PopupStack();
 	info = $state<StackInfo | null>(null);
 	readonly popups: PopupPointer;

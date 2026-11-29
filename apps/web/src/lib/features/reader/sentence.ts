@@ -87,22 +87,21 @@ function clamp(n: number, lo: number, hi: number): number {
 }
 
 /**
- * sentenceAround returns the sentence of `paragraph` holding the code-point
- * span [start, end): cut at sentence-final punctuation (。！？．!?…, with
- * closing quotes and brackets right after it), line breaks and the
- * paragraph edges, never between a full stop and its closing mark and
- * never inside an open quotation (see sentenceEnds). A sentence longer than SENTENCE_MAX
- * code points is cut to a window of that size around the span. The
- * result is trimmed.
+ * sentenceSpan returns where the sentence of `paragraph` holding the
+ * code-point span [start, end) is, as code-point offsets: cut at
+ * sentence-final punctuation (。！？．!?…, with closing quotes and brackets
+ * right after it), line breaks and the paragraph edges, never between a full
+ * stop and its closing mark and never inside an open quotation (see
+ * sentenceEnds). A sentence longer than SENTENCE_MAX code points is cut to a
+ * window of that size around the span. White space at its ends is left out.
  */
-export function sentenceAround(paragraph: string, start: number, end: number): string {
+export function sentenceSpan(paragraph: string, start: number, end: number): { start: number; end: number } {
 	const cps = Array.from(paragraph);
 	const n = cps.length;
-	if (n === 0) return '';
+	if (n === 0) return { start: 0, end: 0 };
 	const s = clamp(start, 0, n);
 	const e = clamp(Math.max(end, s), s, n);
 	const ends = sentenceEnds(cps);
-
 	// The sentence holding the first code point of the span (the last one
 	// for a span at the very end), extended to the one holding its last.
 	const first = Math.min(s, n - 1);
@@ -110,7 +109,6 @@ export function sentenceAround(paragraph: string, start: number, end: number): s
 	const index = ends.findIndex((at) => at > first);
 	const a = index > 0 ? ends[index - 1] : 0;
 	const b = ends.find((at) => at > last) ?? n;
-
 	let from = a;
 	let to = b;
 	if (to - from > SENTENCE_MAX) {
@@ -122,7 +120,18 @@ export function sentenceAround(paragraph: string, start: number, end: number): s
 		}
 		to = from + SENTENCE_MAX;
 	}
-	return cps.slice(from, to).join('').trim();
+	while (from < to && SPACE.test(cps[from])) from++;
+	while (to > from && SPACE.test(cps[to - 1])) to--;
+	return { start: from, end: to };
+}
+
+/**
+ * sentenceAround returns the sentence of `paragraph` holding the code-point
+ * span [start, end) (sentenceSpan), trimmed.
+ */
+export function sentenceAround(paragraph: string, start: number, end: number): string {
+	const span = sentenceSpan(paragraph, start, end);
+	return Array.from(paragraph).slice(span.start, span.end).join('').trim();
 }
 
 /**

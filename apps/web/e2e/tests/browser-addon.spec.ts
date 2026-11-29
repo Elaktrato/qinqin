@@ -1,0 +1,176 @@
+// The browser add-on (#58) in headless Chromium: the unpacked build (scripts/build-extension.mjs) loaded with
+// --load-extension, signed in on its options page with a personal access token, then Shift+hover on a page of
+// another site opens the reader's popup with the server's entry, and "Add to deck" adds the word with the page
+// sentence. Only the hovered sentence reaches the server. Firefox and a real site are a local check
+// (docs/wiki/Browser-Add-on.md).
+
+import { chromium, type BrowserContext, type Frame, type Page, type Request } from '@playwright/test';
+import { execFileSync } from 'node:child_process';
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { repoRoot } from '../support/build';
+import { expect, test, type Learner } from '../support/fixtures';
+import { PHONE, expectNoSidewaysScroll } from '../support/layout';
+import { centreOf } from '../support/pointer';
+
+// The id Chromium derives from the public key in apps/extension/manifest.json (and the server's default origin).
+const ADDON_ID = 'keaehilnhkohflebpfgbkgehngcoecpg';
+const SITE = 'http://addon-site.test/';
+const PAGE = `<!doctype html><html lang="ja"><head><meta charset="utf-8"><title>site</title></head>
+<body style="font-size: 24px; padding: 40px">
+<p id="a">私は学校に行きます。</p>
+<p id="b">毎朝、<b>水</b>を飲みます。それから出かけます。</p>
+</body></html>`;
+
+let work: string;
+let unpacked: string;
+
+test.beforeAll(() => {
+	work = mkdtempSync(join(tmpdir(), 'qinqin-addon-'));
+	execFileSync(process.execPath, [join(repoRoot, 'scripts', 'build-extension.mjs'), '--out', join(work, 'dist')], { stdio: 'pipe' });
+	unpacked = join(work, 'dist', 'chromium');
+	const manifest = JSON.parse(readFileSync(join(unpacked, 'manifest.json'), 'utf8'));
+	expect(manifest.manifest_version).toBe(3);
+});
+
+test.afterAll(() => {
+	rmSync(work, { recursive: true, force: true });
+});
+
+async function launch(): Promise<BrowserContext> {
+	const profile = mkdtempSync(join(work, 'profile-'));
+	return chromium.launchPersistentContext(profile, {
+		channel: 'chromium',
+		headless: true,
+		locale: 'en-US',
+		viewport: { width: 1200, height: 800 },
+		args: [`--disable-extensions-except=${unpacked}`, `--load-extension=${unpacked}`],
+		...(process.env.QINQIN_E2E_CHROMIUM ? { executablePath: process.env.QINQIN_E2E_CHROMIUM } : {})
+	});
+}
+
+async function makeToken(learner: Learner): Promise<string> {
+	const created = await learner.api.post<{ token: string }>('/api/account/tokens', {
+		name: 'browser add-on',
+		scope: 'write',
+		workspaceId: null,
+		expiresInDays: 30,
+		currentPassword: learner.password
+	});
+	return created.token;
+}
+
+async function signIn(ctx: BrowserContext, server: string, token: string): Promise<Page> {
+	const options = await ctx.newPage();
+	await options.goto(`chrome-extension://${ADDON_ID}/options.html`);
+	await options.getByLabel('Server address').fill(server);
+	await options.getByLabel('Access token').fill(token);
+	await options.getByRole('button', { name: 'Check' }).click();
+	await expect(options.getByText('Connected.')).toBeVisible();
+	await options.getByLabel('Workspace').selectOption({ label: 'Japanese' });
+	await options.getByRole('button', { name: 'Save' }).click();
+	await expect(options.getByText('Saved.')).toBeVisible();
+	return options;
+}
+
+async function openSite(ctx: BrowserContext): Promise<Page> {
+	const page = await ctx.newPage();
+	await page.route(`${SITE}**`, (route) => route.fulfill({ contentType: 'text/html; charset=utf-8', body: PAGE }));
+	await page.goto(SITE);
+	return page;
+}
+
+async function addonFrame(page: Page): Promise<Frame> {
+	await expect.poll(() => page.frames().some((f) => f.url().startsWith(`chrome-extension://${ADDON_ID}/frame.html`))).toBe(true);
+	return page.frames().find((f) => f.url().startsWith(`chrome-extension://${ADDON_ID}/frame.html`))!;
+}
+
+async function hover(page: Page, selector: string, text: string): Promise<void> {
+	const { x, y } = await centreOf(page.locator(selector), text);
+	await page.mouse.move(x - 30, y);
+	await page.mouse.move(x, y, { steps: 4 });
+}
+
+test('Shift+hover on any page opens the reader popup, and Add to deck keeps the page sentence', async ({ server, learner }) => {
+	const token = await makeToken(learner);
+	const ctx = await launch();
+	const sent: Request[] = [];
+	ctx.on('request', (r) => {
+		if (r.url().startsWith(server.url)) sent.push(r);
+	});
+	try {
+		await signIn(ctx, server.url, token);
+		const page = await openSite(ctx);
+
+		// Plain hover looks nothing up (the trigger key is Shift): checked below, no lookup window starts at 学.
+		await hover(page, '#a', '学');
+
+		await page.keyboard.down('Shift');
+		await hover(page, '#b', '水');
+		const frame = await addonFrame(page);
+		const popup = frame.getByRole('dialog', { name: /水/ });
+		await expect(popup).toBeVisible();
+		await expect(popup).toContainText('みず');
+		await expect(popup).toContainText('water');
+		// The word state line is the reader's (no card yet).
+		await expect(popup).toContainText('New word');
+		await page.keyboard.up('Shift');
+
+		// As a learner does: the pointer travels into the popup (the frame then takes pointer events) and clicks.
+		const add = popup.getByRole('button', { name: 'Add to deck: 水' });
+		const box = (await add.boundingBox())!;
+		await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2, { steps: 8 });
+		await add.click();
+		await expect(popup.getByText('In study')).toBeVisible();
+
+		const entryId = await learner.entryId('ja', '水');
+		const pulled = await learner.api.get<{ collections: { cards: { kind: string; entryId: number; sentenceId?: number | null }[] } }>(
+			`/api/sync/pull?v=2&collections=cards&limit=2000&workspace=${learner.workspaces.ja}`
+		);
+		const card = pulled.collections.cards.find((c) => c.kind === 'vocab' && c.entryId === entryId);
+		console.log('DEBUG', entryId, JSON.stringify(pulled.collections.cards), learner.workspaces, await Promise.all(sent.map(async (r) => `${r.method()} ${r.url()} ${(await r.response())?.status()} ${r.postData() ?? ''}`)));
+		expect(card).toBeDefined();
+		const entry = await learner.api.get<{ sentences: { id: number; hanzi: string; userId: number | null; source?: unknown }[] }>(`/api/entries/${entryId}`);
+		const own = entry.sentences.filter((s) => s.userId !== null);
+		expect(own.map((s) => s.hanzi)).toEqual(['毎朝、水を飲みます。']);
+		expect(own[0].source ?? null).toBeNull();
+		expect(card!.sentenceId).toBe(own[0].id);
+
+		// Escape closes the popup.
+		await page.mouse.move(5, 5);
+		await page.keyboard.press('Escape');
+		await expect(popup).toBeHidden();
+
+		// What reached the server: no other sentence of the page, no page address; every request carried the token.
+		for (const r of sent) {
+			const payload = `${decodeURIComponent(r.url())} ${r.postData() ?? ''}`;
+			expect(payload).not.toContain('私は学校');
+			expect(payload).not.toContain('それから');
+			expect(payload).not.toContain('addon-site.test');
+			if (r.method() !== 'OPTIONS') expect(await r.headerValue('authorization')).toBe(`Bearer ${token}`);
+		}
+		const windows = sent.filter((r) => r.url().includes('/api/lookup?')).map((r) => new URL(r.url()).searchParams.get('text') ?? '');
+		expect(windows.length).toBeGreaterThan(0);
+		expect(windows.every((w) => w.startsWith('水'))).toBe(true);
+	} finally {
+		await ctx.close();
+	}
+});
+
+test('the options page fits a phone and says when the server refuses the token', async ({ server, learner }) => {
+	const token = await makeToken(learner);
+	const ctx = await launch();
+	try {
+		const options = await signIn(ctx, server.url, token);
+		await options.setViewportSize(PHONE);
+		await expectNoSidewaysScroll(options, 'the add-on options page');
+		await expect(options.getByText(`chrome-extension://${ADDON_ID}`)).toBeVisible();
+
+		await learner.api.call('DELETE', '/api/account/tokens');
+		await options.getByRole('button', { name: 'Check' }).click();
+		await expect(options.getByText('The server did not accept this token. Check it, or make a new one.')).toBeVisible();
+	} finally {
+		await ctx.close();
+	}
+});
