@@ -1,6 +1,6 @@
 // The emulator check of #283: no title or action bar, and the WebView starts at or above the status bar's bottom.
 import { describe, expect, it } from 'vitest';
-import { statusBarBottom, windowChrome } from './chrome.mjs';
+import { showsApp, statusBarBottom, windowChrome } from './chrome.mjs';
 
 const PKG = 'io.github.elaktrato.qinqin';
 const node = (attrs) =>
@@ -31,6 +31,17 @@ describe('statusBarBottom', () => {
 	});
 	it('is null when nothing says', () => {
 		expect(statusBarBottom('nothing here', dump(node({})))).toBeNull();
+	});
+});
+
+describe('showsApp', () => {
+	it('is false for a dump of the launcher: the app was killed (a Google Play services restart) or is not up yet', () => {
+		const launcher = node({ package: 'com.google.android.apps.nexuslauncher', 'resource-id': 'com.google.android.apps.nexuslauncher:id/launcher' });
+		expect(showsApp(dump(launcher), PKG)).toBe(false);
+		expect(showsApp('', PKG)).toBe(false);
+	});
+	it("is true once a node of the app's package is in the dump", () => {
+		expect(showsApp(dump(node({}), webView(0)), PKG)).toBe(true);
 	});
 });
 
