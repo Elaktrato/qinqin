@@ -160,6 +160,11 @@ func serve(ctx context.Context, data string, listen func() (net.Listener, error)
 	if err != nil {
 		return fmt.Errorf("QINQIN_TRUSTED_PROXIES: %w", err)
 	}
+	// The browser add-on's origins (#58): CORS on the token routes only.
+	extOrigins, err := api.ParseExtensionOrigins(os.Getenv("QINQIN_EXTENSION_ORIGINS"))
+	if err != nil {
+		return fmt.Errorf("QINQIN_EXTENSION_ORIGINS: %w", err)
+	}
 	registerLanguages()
 	sqlDB, err := openData(data)
 	if err != nil {
@@ -281,7 +286,7 @@ func serve(ctx context.Context, data string, listen func() (net.Listener, error)
 		return err
 	} else {
 		log.Printf("qinqin listening on %s (data: %s)", ln.Addr(), data)
-		srv := newHTTPServer(rootHandler(webdist.Dist, api.New(sqlDB, data, librarySources(data, sqlDB), api.WithAI(aiSvc), api.WithMail(mailSvc), api.WithPush(pushSubject, netguard.GuardPolicy{}), api.WithSecrets(sec.Current, sec.Previous), api.WithOCR(tess), api.WithStageSweeper(bg, 5*time.Minute), api.WithBackgroundGroup(&apiJobs), api.WithTrustedProxies(trusted), api.WithPackages(pkgs), api.WithBuild(buildInfo()), api.WithUpdateChecker(update.NewChecker(update.Config{Token: os.Getenv("QINQIN_UPDATE_TOKEN")})))))
+		srv := newHTTPServer(rootHandler(webdist.Dist, api.New(sqlDB, data, librarySources(data, sqlDB), api.WithAI(aiSvc), api.WithMail(mailSvc), api.WithPush(pushSubject, netguard.GuardPolicy{}), api.WithSecrets(sec.Current, sec.Previous), api.WithOCR(tess), api.WithStageSweeper(bg, 5*time.Minute), api.WithBackgroundGroup(&apiJobs), api.WithTrustedProxies(trusted), api.WithExtensionOrigins(extOrigins), api.WithPackages(pkgs), api.WithBuild(buildInfo()), api.WithUpdateChecker(update.NewChecker(update.Config{Token: os.Getenv("QINQIN_UPDATE_TOKEN")})))))
 		if err := runHTTP(ctx, srv, ln, httpGrace, log.Printf); err != nil {
 			log.Printf("%v", err)
 		}

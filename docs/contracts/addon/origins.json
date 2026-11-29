@@ -1,0 +1,29 @@
+{
+	"version": 1,
+	"rule": "addon/origins",
+	"doc": "QINQIN_EXTENSION_ORIGINS: the origins the server sends CORS headers to. A comma list of exact origins, chrome-extension://<32 letters a-p> or moz-extension://<lowercase UUID>; blanks around items and empty items are ignored, duplicates kept once in first order. Unset or blank: the default. 'none' (any case): no CORS. Anything else refuses to start (error: true). Go: server/internal/api/cors_test.go; web: lib/features/reader/addon/origin.test.ts.",
+	"default": ["chrome-extension://keaehilnhkohflebpfgbkgehngcoecpg"],
+	"cases": [
+		{ "name": "unset", "value": "", "origins": ["chrome-extension://keaehilnhkohflebpfgbkgehngcoecpg"] },
+		{ "name": "blank", "value": "   ", "origins": ["chrome-extension://keaehilnhkohflebpfgbkgehngcoecpg"] },
+		{ "name": "none", "value": "none", "origins": [] },
+		{ "name": "none in any case", "value": " None ", "origins": [] },
+		{ "name": "a chromium origin", "value": "chrome-extension://abcdefghijklmnopabcdefghijklmnop", "origins": ["chrome-extension://abcdefghijklmnopabcdefghijklmnop"] },
+		{ "name": "a firefox origin", "value": "moz-extension://0b5c9a4e-8f1d-4c2b-9e3a-7d6f5e4c3b2a", "origins": ["moz-extension://0b5c9a4e-8f1d-4c2b-9e3a-7d6f5e4c3b2a"] },
+		{ "name": "a list, trimmed, empty items ignored", "value": " chrome-extension://abcdefghijklmnopabcdefghijklmnop , moz-extension://0b5c9a4e-8f1d-4c2b-9e3a-7d6f5e4c3b2a ,", "origins": ["chrome-extension://abcdefghijklmnopabcdefghijklmnop", "moz-extension://0b5c9a4e-8f1d-4c2b-9e3a-7d6f5e4c3b2a"] },
+		{ "name": "duplicates once", "value": "moz-extension://0b5c9a4e-8f1d-4c2b-9e3a-7d6f5e4c3b2a,chrome-extension://abcdefghijklmnopabcdefghijklmnop,moz-extension://0b5c9a4e-8f1d-4c2b-9e3a-7d6f5e4c3b2a", "origins": ["moz-extension://0b5c9a4e-8f1d-4c2b-9e3a-7d6f5e4c3b2a", "chrome-extension://abcdefghijklmnopabcdefghijklmnop"] },
+		{ "name": "the default is not added to a list", "value": "moz-extension://0b5c9a4e-8f1d-4c2b-9e3a-7d6f5e4c3b2a", "origins": ["moz-extension://0b5c9a4e-8f1d-4c2b-9e3a-7d6f5e4c3b2a"] },
+		{ "name": "a web origin", "value": "https://example.com", "error": true },
+		{ "name": "a wildcard", "value": "*", "error": true },
+		{ "name": "a wildcard id", "value": "chrome-extension://*", "error": true },
+		{ "name": "a trailing slash", "value": "chrome-extension://abcdefghijklmnopabcdefghijklmnop/", "error": true },
+		{ "name": "a chromium id with letters past p", "value": "chrome-extension://abcdefghijklmnopqrstuvwxyzabcdef", "error": true },
+		{ "name": "a short chromium id", "value": "chrome-extension://abcdefghijklmnop", "error": true },
+		{ "name": "an upper-case chromium id", "value": "chrome-extension://ABCDEFGHIJKLMNOPABCDEFGHIJKLMNOP", "error": true },
+		{ "name": "a firefox uuid without dashes", "value": "moz-extension://0b5c9a4e8f1d4c2b9e3a7d6f5e4c3b2a", "error": true },
+		{ "name": "an upper-case firefox uuid", "value": "moz-extension://0B5C9A4E-8F1D-4C2B-9E3A-7D6F5E4C3B2A", "error": true },
+		{ "name": "one bad item fails the list", "value": "chrome-extension://abcdefghijklmnopabcdefghijklmnop,https://example.com", "error": true },
+		{ "name": "only commas", "value": " , ", "error": true },
+		{ "name": "none inside a list", "value": "none,chrome-extension://abcdefghijklmnopabcdefghijklmnop", "error": true }
+	]
+}
