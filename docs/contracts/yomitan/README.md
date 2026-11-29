@@ -49,7 +49,8 @@ language.
 
 Members are read from the zip as they are needed, never unpacked: a term, kanji or meta bank at most 256 MiB, a tag
 bank and `index.json` at most 4 MiB, a picture at most 4 MiB (the bytes read, not the sizes the zip claims), at most
-50 000 members and 5 000 000 term rows, 2 GiB read in all. A member name must be a clean relative path: no `..`, no
+50 000 members and 5 000 000 term rows, 2 GiB read in all (the content hash that spots an unchanged file reads within
+the same caps). A member name must be a clean relative path: no `..`, no
 leading `/`, no `\`, no NUL; only regular files. A file without any `term_bank_*.json` or `kanji_bank_*.json` is refused
 (a frequency or pitch dictionary is a frequency pack).
 

@@ -29,6 +29,8 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
 - **`yomitan/structured-content`:** an element outside the whitelist and a list directly in a list count as a level
   of the 24-level limit, and what lies beyond it becomes its text in one pass, so a deeply nested item is sanitised in
   linear time inside the import. Two new cases in `structured-content.json`.
+- **Limits:** the content hash of an upload reads within the 2 GiB total and a picture candidate at most 4 MiB, so
+  members nothing else opens no longer get past the read budget.
 
 ## #299 — Yomitan dictionaries as local packs (contract 51)
 
