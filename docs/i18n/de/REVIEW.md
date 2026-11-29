@@ -121,3 +121,10 @@ Register
 - **Judgement calls between A and B** (both proposals were acceptable): `settings.ai.add.working` = "Läuft…"
   (B, shorter than "Einen Moment…"); `scripts.build.result` = "Aussprache: {roman}" (B); `practice.weakest.*` =
   "Schwächen üben" (A); `flashcards.sched.previewLine` = "Median-Intervall" (a combined wording).
+
+## Added after the review (2026-11-29, #145)
+
+Four keys came from code changes that the Japanese review prompted, after this review: `lookups.where.book`
+(„{title}“), `account.backup.unresolvedWord` ({word} ({details})), `reader.words.joinClauses` ({before}; {after}) and
+`stats.reviewsPerDay.dayToday` (… Wiederholungen, heute). They are short and follow the reviewed wording, but no
+teacher agent read them: look at them in the owner's review.
