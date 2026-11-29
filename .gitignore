@@ -39,3 +39,6 @@ syllabus*.tsv
 
 # stray vitest caches from running tests at apps/ level
 /apps/node_modules/
+
+# the owner's own Yomitan dictionary for local import tests (commercial; never committed)
+/example dictionary local/
