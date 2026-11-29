@@ -179,13 +179,30 @@ function common(svelte) {
 	};
 }
 
-/** build runs the two Vite builds and writes the per-browser folders, the zips and SHA256SUMS. Returns their paths. */
+/** The names a build writes under its output directory (and nothing else is removed there). */
+const OUTPUTS = /^(chromium|firefox|\.stage|SHA256SUMS|qinqin-addon-(chromium|firefox)-.+\.zip)$/;
+
+/**
+ * clearOutputs removes what an earlier build wrote under `out` (OUTPUTS) and keeps everything else, so a mistyped
+ * --out deletes nothing of its own. The repository root and the folders above it are refused outright.
+ */
+export function clearOutputs(out) {
+	const dir = resolve(out);
+	const rel = relative(dir, repoRoot);
+	if (rel === '' || !rel.startsWith('..')) throw new Error(`refusing --out ${dir}: it is the repository or a folder above it`);
+	if (!existsSync(dir)) return;
+	for (const name of readdirSync(dir)) {
+		if (OUTPUTS.test(name)) rmSync(join(dir, name), { recursive: true, force: true });
+	}
+}
+
+/** build runs the Vite builds and writes the per-browser folders, the zips and SHA256SUMS. Returns their paths. */
 export async function build({ out = join(extRoot, 'dist'), version } = {}) {
 	const v = version ?? JSON.parse(readFileSync(join(webRoot, 'package.json'), 'utf8')).version;
 	const template = JSON.parse(readFileSync(join(extRoot, 'manifest.json'), 'utf8'));
 	const { vite, svelte } = await webToolchain();
 	const stage = join(out, '.stage');
-	rmSync(out, { recursive: true, force: true });
+	clearOutputs(out);
 	mkdirSync(stage, { recursive: true });
 	// The frame and options pages (ES modules, hashed assets under assets/).
 	await vite.build({

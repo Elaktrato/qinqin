@@ -4,12 +4,12 @@
 // node --test scripts/build-extension.test.mjs
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import { test } from 'node:test';
 import { inflateRawSync } from 'node:zlib';
-import { BROWSERS, build, chromiumId, manifestFor, manifestVersion, repoRoot, zipFiles } from './build-extension.mjs';
+import { BROWSERS, build, chromiumId, clearOutputs, manifestFor, manifestVersion, repoRoot, zipFiles } from './build-extension.mjs';
 
 const template = JSON.parse(readFileSync(join(repoRoot, 'apps', 'extension', 'manifest.json'), 'utf8'));
 const origins = JSON.parse(readFileSync(join(repoRoot, 'docs', 'contracts', 'addon', 'origins.json'), 'utf8'));
@@ -72,6 +72,26 @@ test('manifestFor keeps the shared members and adds one browser’s own', () => 
 		assert.equal(m.version_name, undefined);
 	}
 	assert.throws(() => manifestFor(template, 'safari', '0.9.0'), /unknown browser/);
+});
+
+test('clearOutputs removes only what a build writes, and refuses the repository or a folder above it', () => {
+	const work = mkdtempSync(join(tmpdir(), 'qinqin-addon-out-'));
+	try {
+		mkdirSync(join(work, 'chromium', 'assets'), { recursive: true });
+		mkdirSync(join(work, 'firefox'));
+		mkdirSync(join(work, '.stage'));
+		mkdirSync(join(work, 'notes'));
+		for (const f of ['chromium/assets/a.js', 'qinqin-addon-chromium-0.9.0.zip', 'qinqin-addon-firefox-0.9.0.zip', 'SHA256SUMS', 'keep.txt', 'notes/n.md']) {
+			writeFileSync(join(work, f), 'x');
+		}
+		clearOutputs(work);
+		assert.deepEqual(readdirSync(work).sort(), ['keep.txt', 'notes']);
+		assert.throws(() => clearOutputs(repoRoot), /refus/);
+		assert.throws(() => clearOutputs(dirname(repoRoot)), /refus/);
+		clearOutputs(join(work, 'missing'));
+	} finally {
+		rmSync(work, { recursive: true, force: true });
+	}
 });
 
 test('a pre-release version keeps its numbers in `version` and the whole in `version_name`', () => {
