@@ -100,7 +100,7 @@
 	async function record(entry: RoundEntry, answer: DrillAnswerInput): Promise<boolean> {
 		const ws = workspace;
 		if (ws === null) return false;
-		const kept = await session.outbox.recordEvent(answerEvent(ws.id, entry.drill, entry.item.key, answer.mode, answer.grade));
+		const kept = await session.outbox.recordEvent(answerEvent(ws.id, entry.drill, entry.item.key, answer.mode, answer.grade, Date.now(), answer.extra));
 		return kept !== null;
 	}
 </script>

@@ -9,6 +9,9 @@ vi.mock('$lib/studycore/data', async (importOriginal) => ({
 	...(await importOriginal<typeof import('$lib/studycore/data')>()),
 	loadStudyHistory: vi.fn()
 }));
+// The tone-pair drill (Chinese) reads the level lists and the entry bases; none here.
+vi.mock('$lib/api/schemes', () => ({ getSchemes: vi.fn(async () => []), getSchemeEntries: vi.fn(async () => []) }));
+vi.mock('$lib/api/entryBases', () => ({ loadEntryBases: vi.fn(async () => new Map()) }));
 vi.mock('$app/navigation', () => ({ goto: vi.fn(async () => {}) }));
 
 import { goto } from '$app/navigation';
@@ -123,5 +126,25 @@ describe('the mistake notebook', () => {
 		await fireEvent.click(screen.getByRole('button', { name: 'I knew it' }));
 		await waitFor(() => expect(recorded).toHaveLength(1));
 		expect(recorded[0]).toMatchObject({ type: 'drill.sample', payload: { item: 'sample-2', grade: 3 } });
+	});
+
+	it('a look-alike answer keeps the character asked and the one given', async () => {
+		vi.spyOn(Math, 'random').mockReturnValue(0);
+		vi.spyOn(globalThis, 'fetch').mockImplementation(async () => new Response('', { status: 404 }));
+		ctx.session.workspaces.set({ list: [], current: { id: 1, language: 'zh', name: 'zh', settings: {}, updatedAt: 't' } as never });
+		const word: StudyCard = { id: 'c-zh-1', kind: 'vocab', entryId: 2, written: '未来', deckIds: ['general'], createdAt: '2026-11-01T00:00:00Z' };
+		vi.mocked(loadStudyHistory).mockResolvedValue(
+			historyOf(1, { decks: [], cards: [word] }, [
+				ev(4, 'review', { cardId: 'c-zh-1', mode: 'vocab', grade: 3 }, 5),
+				ev(5, 'drill.look-alikes', { item: '未末', mode: 'recognise', grade: 1, asked: '未', given: '末' }, 1)
+			])
+		);
+		show('practise');
+		const choices = await screen.findByRole('group', { name: /Choose/ });
+		await fireEvent.click(within(choices).getAllByRole('button')[0]);
+		await waitFor(() => expect(recorded).toHaveLength(1));
+		expect(recorded[0].type).toBe('drill.look-alikes');
+		expect(Object.keys(recorded[0].payload as object)).toEqual(['item', 'mode', 'grade', 'asked', 'given']);
+		expect(recorded[0].payload).toMatchObject({ item: '未末', asked: '未' });
 	});
 });
