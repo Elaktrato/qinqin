@@ -13,9 +13,21 @@ import com.getcapacitor.annotation.CapacitorPlugin;
 public class SharePlugin extends Plugin {
     private static final int MAX_OUT = 20000;
 
+    /** The window event the web app also listens to (INCOMING_EVENT in apps/web lib/native/incoming.ts). */
+    static final String INCOMING_EVENT = "qinqinIncoming";
+
+    /**
+     * An arrival is announced twice: the plugin event, and a window event. Capacitor's bridge.reset() runs on
+     * onPageStarted, on the UI thread, and can land after a page the service worker served has already added its
+     * plugin listener, which it then wipes ("No listeners found for event incoming", #352); a window listener
+     * survives it. The web app takes the queue either way, and taking an empty queue is harmless.
+     */
     @Override
     public void load() {
-        IncomingStore.onArrival(() -> notifyListeners("incoming", new JSObject()));
+        IncomingStore.onArrival(() -> {
+            notifyListeners("incoming", new JSObject());
+            getBridge().triggerWindowJSEvent(INCOMING_EVENT);
+        });
     }
 
     /** `{text, title?}`: opens the share sheet. Resolves when it is shown; what the person does there is not reported. */

@@ -16,6 +16,14 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
 - **`GET /api/lookup` and every other token route** now answer an allowed add-on origin with
   `Access-Control-Allow-Origin`; nothing changes for requests without an `Origin` or from web pages.
 
+## #299 — line breaks of plain-text Yomitan glosses (contract 52)
+
+- **`yomitan/mapping`:** a string or `text` glossary item with more than one non-empty line keeps its lines in `rich`
+  (text nodes with a `br` between them); the stored gloss stays one line. Found with a real monolingual dictionary,
+  whose glosses put the headword line and the numbered senses on separate lines. New case in `mapping.json`.
+- **`GET /api/entries/{id}`:** an anonymous caller gets 404 for a headword a local dictionary made (`y:` key); it got
+  the headword's forms and readings without senses, so walking the ids gave the dictionary's headword list away.
+
 ## #299 — Yomitan dictionaries as local packs (contract 51)
 
 - **New `yomitan/`** (rules `yomitan/mapping` and `yomitan/structured-content`; Go `yomitan/contract_test.go`, web
