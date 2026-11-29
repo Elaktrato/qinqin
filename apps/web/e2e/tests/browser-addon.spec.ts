@@ -63,22 +63,22 @@ async function makeToken(learner: Learner): Promise<string> {
 	return created.token;
 }
 
-async function signIn(ctx: BrowserContext, server: string, token: string): Promise<Page> {
+async function signIn(ctx: BrowserContext, server: string, token: string, workspace = 'Japanese'): Promise<Page> {
 	const options = await ctx.newPage();
 	await options.goto(`chrome-extension://${ADDON_ID}/options.html`);
 	await options.getByLabel('Server address').fill(server);
 	await options.getByLabel('Access token').fill(token);
 	await options.getByRole('button', { name: 'Check' }).click();
 	await expect(options.getByText('Connected.')).toBeVisible();
-	await options.getByLabel('Workspace').selectOption({ label: 'Japanese' });
+	await options.getByLabel('Workspace').selectOption({ label: workspace });
 	await options.getByRole('button', { name: 'Save' }).click();
 	await expect(options.getByText('Saved.')).toBeVisible();
 	return options;
 }
 
-async function openSite(ctx: BrowserContext): Promise<Page> {
+async function openSite(ctx: BrowserContext, body = PAGE): Promise<Page> {
 	const page = await ctx.newPage();
-	await page.route(`${SITE}**`, (route) => route.fulfill({ contentType: 'text/html; charset=utf-8', body: PAGE }));
+	await page.route(`${SITE}**`, (route) => route.fulfill({ contentType: 'text/html; charset=utf-8', body }));
 	await page.goto(SITE);
 	return page;
 }
@@ -182,6 +182,38 @@ test('the options page fits a phone and says when the server refuses the token',
 		await learner.api.call('DELETE', '/api/account/tokens');
 		await options.getByRole('button', { name: 'Check' }).click();
 		await expect(options.getByText('The server did not accept this token. Check it, or make a new one.')).toBeVisible();
+	} finally {
+		await ctx.close();
+	}
+});
+
+test('the popup follows the workspace’s hidden romanisation', async ({ server, learner }) => {
+	const token = await makeToken(learner);
+	const ctx = await launch();
+	try {
+		await signIn(ctx, server.url, token, 'Chinese');
+		const page = await openSite(
+			ctx,
+			'<!doctype html><html lang="zh"><head><meta charset="utf-8"></head><body style="font-size: 24px; padding: 40px"><p id="z">你好，中国。</p></body></html>'
+		);
+		const lookUp = async () => {
+			await page.keyboard.down('Shift');
+			await hover(page, '#z', '你');
+			const popup = (await addonFrame(page)).getByRole('dialog', { name: /你好/ });
+			await expect(popup).toContainText('hello');
+			await page.keyboard.up('Shift');
+			return popup;
+		};
+		// Shown by default, as in the reader.
+		await expect(await lookUp()).toContainText('nǐ hǎo');
+
+		// Settings → Study → Romanisation: Show pinyin and Show bopomofo on Never (settings/romanisation.json); a page
+		// loaded afterwards has a new frame, which reads the workspace again.
+		await learner.api.call('PUT', `/api/workspaces/${learner.workspaces.zh}`, { settings: { romanisation: { pinyin: 'never', bopomofo: 'never' } } });
+		await page.reload();
+		const text = await (await lookUp()).innerText();
+		expect(text).not.toMatch(/[āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]/);
+		expect(text).not.toMatch(/[\u3100-\u312f]/);
 	} finally {
 		await ctx.close();
 	}
