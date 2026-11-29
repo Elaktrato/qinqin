@@ -7,16 +7,18 @@
 //   qinqin-addon-chromium-<v>.zip and qinqin-addon-firefox-<v>.zip
 //   SHA256SUMS                    sha256sum format, one line per zip
 //
-// The zips are deterministic (sorted entries, fixed timestamps, stored): one commit builds byte-identical zips.
-// Usage: node scripts/build-extension.mjs [--out DIR] [--version X.Y.Z]
-// The version defaults to apps/web/package.json's.
+// The zips are deterministic (sorted entries, fixed timestamps, deflated by Node's zlib): one commit built with one
+// toolchain gives byte-identical zips.
+// Usage: node scripts/build-extension.mjs [--out DIR] [--version X.Y.Z[-pre]]
+// The version defaults to apps/web/package.json's. A pre-release (0.9.0-rc.1) keeps its numbers in the manifest's
+// `version` (browsers take numbers only) and the whole in `version_name` and the zip names.
 
 import { createHash } from 'node:crypto';
 import { cpSync, existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, symlinkSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { crc32 } from 'node:zlib';
+import { constants, crc32, deflateRawSync } from 'node:zlib';
 
 const here = dirname(fileURLToPath(import.meta.url));
 export const repoRoot = resolve(here, '..');
@@ -25,15 +27,27 @@ const webRoot = join(repoRoot, 'apps', 'web');
 
 export const BROWSERS = ['chromium', 'firefox'];
 
+/** manifestVersion: the numbers of a release version (`0.9.0-rc.1` → `0.9.0`), the form a manifest's `version` takes. */
+export function manifestVersion(version) {
+	const m = /^(\d+\.\d+\.\d+)(-[0-9A-Za-z.-]+)?$/.exec(version);
+	if (!m) throw new Error(`a release version is MAJOR.MINOR.PATCH[-pre], not ${version}`);
+	return m[1];
+}
+
 /**
  * manifestFor turns the template (apps/extension/manifest.json: shared members plus a `chromium` and a `firefox`
- * member) into one browser's manifest with the given version.
+ * member) into one browser's manifest with the given release version.
  */
 export function manifestFor(template, browser, version) {
 	if (!BROWSERS.includes(browser)) throw new Error(`unknown browser ${browser}`);
-	if (!/^\d+(\.\d+){0,3}$/.test(version)) throw new Error(`a manifest version is 1 to 4 dot-separated numbers, not ${version}`);
+	const numbers = manifestVersion(version);
 	const { chromium, firefox, ...shared } = template;
-	return { ...shared, version, ...(browser === 'chromium' ? chromium : firefox) };
+	return {
+		...shared,
+		version: numbers,
+		...(numbers === version ? {} : { version_name: version }),
+		...(browser === 'chromium' ? chromium : firefox)
+	};
 }
 
 /** chromiumId: the extension id Chromium derives from a manifest `key` (base64 SPKI): sha256, first 16 bytes, a-p. */
@@ -46,8 +60,11 @@ export function chromiumId(key) {
 const DOS_TIME = 0;
 const DOS_DATE = (0 << 9) | (1 << 5) | 1;
 
-/** zipStore writes a zip of `files` ([{name, data}], names with '/'), stored (no compression), entries sorted. */
-export function zipStore(files) {
+/**
+ * zipFiles writes a zip of `files` ([{name, data}], names with '/'): entries sorted by name, the fixed DOS time above,
+ * each deflated (level 9) unless that would not make it smaller (then stored).
+ */
+export function zipFiles(files) {
 	const sorted = [...files].sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
 	const locals = [];
 	const centrals = [];
@@ -55,34 +72,37 @@ export function zipStore(files) {
 	for (const { name, data } of sorted) {
 		const nameBytes = Buffer.from(name, 'utf8');
 		const crc = crc32(data) >>> 0;
+		const deflated = deflateRawSync(data, { level: constants.Z_BEST_COMPRESSION });
+		const method = deflated.length < data.length ? 8 : 0;
+		const body = method === 8 ? deflated : data;
 		const local = Buffer.alloc(30);
 		local.writeUInt32LE(0x04034b50, 0);
 		local.writeUInt16LE(20, 4); // version needed
 		local.writeUInt16LE(0x0800, 6); // UTF-8 names
-		local.writeUInt16LE(0, 8); // stored
+		local.writeUInt16LE(method, 8);
 		local.writeUInt16LE(DOS_TIME, 10);
 		local.writeUInt16LE(DOS_DATE, 12);
 		local.writeUInt32LE(crc, 14);
-		local.writeUInt32LE(data.length, 18);
+		local.writeUInt32LE(body.length, 18);
 		local.writeUInt32LE(data.length, 22);
 		local.writeUInt16LE(nameBytes.length, 26);
 		local.writeUInt16LE(0, 28);
-		locals.push(local, nameBytes, data);
+		locals.push(local, nameBytes, body);
 		const central = Buffer.alloc(46);
 		central.writeUInt32LE(0x02014b50, 0);
 		central.writeUInt16LE(20, 4); // made by
 		central.writeUInt16LE(20, 6);
 		central.writeUInt16LE(0x0800, 8);
-		central.writeUInt16LE(0, 10);
+		central.writeUInt16LE(method, 10);
 		central.writeUInt16LE(DOS_TIME, 12);
 		central.writeUInt16LE(DOS_DATE, 14);
 		central.writeUInt32LE(crc, 16);
-		central.writeUInt32LE(data.length, 20);
+		central.writeUInt32LE(body.length, 20);
 		central.writeUInt32LE(data.length, 24);
 		central.writeUInt16LE(nameBytes.length, 28);
 		central.writeUInt32LE(offset, 42);
 		centrals.push(central, nameBytes);
-		offset += 30 + nameBytes.length + data.length;
+		offset += 30 + nameBytes.length + body.length;
 	}
 	const centralSize = centrals.reduce((n, b) => n + b.length, 0);
 	const end = Buffer.alloc(22);
@@ -195,6 +215,11 @@ export async function build({ out = join(extRoot, 'dist'), version } = {}) {
 	});
 	cpSync(join(webRoot, 'static', 'icons', 'icon-192.png'), join(stage, 'icon-192.png'));
 	cpSync(join(webRoot, 'static', 'QINQIN-LICENSE.TXT'), join(stage, 'LICENSE.txt'));
+	// The notices the web app ships (its font, icons and libraries; the bundle carries some of them): all of them.
+	mkdirSync(join(stage, 'licenses'));
+	for (const name of readdirSync(join(webRoot, 'static')).filter((n) => n.endsWith('.TXT')).sort()) {
+		cpSync(join(webRoot, 'static', name), join(stage, 'licenses', name));
+	}
 	const sums = [];
 	const results = {};
 	for (const browser of BROWSERS) {
@@ -202,7 +227,7 @@ export async function build({ out = join(extRoot, 'dist'), version } = {}) {
 		cpSync(stage, dir, { recursive: true });
 		writeFileSync(join(dir, 'manifest.json'), `${JSON.stringify(manifestFor(template, browser, v), null, '\t')}\n`);
 		const zipName = `qinqin-addon-${browser}-${v}.zip`;
-		const zip = zipStore(filesOf(dir));
+		const zip = zipFiles(filesOf(dir));
 		writeFileSync(join(out, zipName), zip);
 		sums.push(`${sha256(zip)}  ${zipName}`);
 		results[browser] = { dir, zip: join(out, zipName) };
