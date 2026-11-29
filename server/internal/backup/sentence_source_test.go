@@ -129,3 +129,37 @@ func TestRestoreKeepsTheTranslationMark(t *testing.T) {
 		}
 	}
 }
+
+// A restore removes the replaced books' derived files (the read-next tally,
+// library/derived.go) with their content: no later delete names those ids.
+func TestRestoreRemovesTheReplacedBooksDerivedFiles(t *testing.T) {
+	tg, _ := sampleTarget(t)
+	restore := func() {
+		t.Helper()
+		a, err := Open(writeZip(t, sampleFiles(t), zopts{}))
+		if err != nil {
+			t.Fatal(err)
+		}
+		defer a.Close()
+		if _, _, err := Restore(context.Background(), deps(tg.baseWorld), tg.UID, 0, a, Options{}); err != nil {
+			t.Fatalf("Restore: %v", err)
+		}
+	}
+	restore()
+	var book int64
+	if err := tg.DB.QueryRow(`SELECT id FROM library_books WHERE user_id = ?`, tg.UID).Scan(&book); err != nil {
+		t.Fatal(err)
+	}
+	dir := filepath.Join(tg.Data, "books", itoa(int(tg.UID)))
+	tally := filepath.Join(dir, itoa(int(book))+".tally.json")
+	if err := os.WriteFile(tally, []byte(`{}`), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	restore()
+	if _, err := os.Stat(filepath.Join(dir, itoa(int(book))+".json")); !os.IsNotExist(err) {
+		t.Fatalf("the replaced book's content stayed: %v", err)
+	}
+	if _, err := os.Stat(tally); !os.IsNotExist(err) {
+		t.Fatalf("the replaced book's tally stayed: %v", err)
+	}
+}

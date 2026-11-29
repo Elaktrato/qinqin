@@ -26,6 +26,7 @@ import (
 	"qinqin/internal/i18n"
 	"qinqin/internal/journal"
 	"qinqin/internal/lang"
+	"qinqin/internal/library"
 	"qinqin/internal/study"
 	"qinqin/internal/study/rows"
 )
@@ -262,10 +263,10 @@ func Restore(ctx context.Context, d RestoreDeps, userID, keepSessionID int64, a 
 				}
 			}
 		}
-		for _, id := range oldBooks {
-			if err := os.Remove(filepath.Join(userBooks, strconv.FormatInt(id, 10)+".json")); err != nil && !errors.Is(err, os.ErrNotExist) {
-				log.Printf("restore of user %d: remove old book %d: %v", userID, id, err)
-			}
+		// The replaced books' content and derived files (a read-next tally):
+		// no later delete names those ids again.
+		if err := (library.Store{Dir: filepath.Join(d.DataDir, "books")}).RemoveContent(userID, oldBooks); err != nil {
+			log.Printf("restore of user %d: remove old books: %v", userID, err)
 		}
 		if err := os.RemoveAll(filepath.Join(d.DataDir, "journal", uid)); err != nil {
 			log.Printf("restore of user %d: remove journal photos: %v", userID, err)
