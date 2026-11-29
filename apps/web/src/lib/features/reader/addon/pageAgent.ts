@@ -177,10 +177,12 @@ export class PageAgent {
 		// origin, which some engines follow.
 		const base = new URL(this.#browser.url(''));
 		const target = `${base.protocol}//${base.host}`;
-		// The key is registered with the background first; the frame starts only once it has claimed it there.
+		// Every load (the frame reloads when the settings change) is a new frame: no popup is open in it yet. The key
+		// is registered with the background first; the frame starts only once it has claimed it there.
 		iframe.addEventListener('load', () => {
 			this.#port?.close();
 			this.#port = null;
+			this.#reset();
 			void this.#browser.registerFrame(key).then((registered) => {
 				if (!registered || this.#iframe !== iframe) return;
 				const channel = new MessageChannel();

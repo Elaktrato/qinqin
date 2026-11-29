@@ -272,6 +272,20 @@ describe('PageAgent and the frame’s lifecycle', () => {
 		return { iframe, load };
 	}
 
+	it('a frame that reloads with a popup open leaves no dead strip on the page', async () => {
+		const { iframe, load } = await opened();
+		const port = (await load())!;
+		port.postMessage(pageMessage({ type: 'shown', start: 0, end: 1 }));
+		port.postMessage(pageMessage({ type: 'popups', rects: [{ x: 100, y: 100, w: 200, h: 100 }] }));
+		await new Promise((r) => setTimeout(r, 20));
+		move({ x: 150, y: 150 });
+		expect(iframe.style.pointerEvents).toBe('auto');
+		// The settings changed: the frame reloads without saying `closed`.
+		expect(await load()).not.toBeNull();
+		move({ x: 150, y: 150 });
+		expect(iframe.style.pointerEvents).toBe('none');
+	});
+
 	it('connects only once the background took the key, and never reads the stored settings (they hold the token)', async () => {
 		registerAnswer = false;
 		const { load } = await opened();
