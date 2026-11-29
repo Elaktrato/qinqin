@@ -96,8 +96,10 @@ test('Shift+hover on any page opens the reader popup, and Add to deck keeps the 
 	const token = await makeToken(learner);
 	const ctx = await launch();
 	const sent: Request[] = [];
+	// Every request the add-on makes (its frame, its options page), wherever it goes; the served page's own
+	// request is the only one left out.
 	ctx.on('request', (r) => {
-		if (r.url().startsWith(server.url)) sent.push(r);
+		if (!r.url().startsWith(SITE)) sent.push(r);
 	});
 	try {
 		await signIn(ctx, server.url, token);
@@ -125,12 +127,16 @@ test('Shift+hover on any page opens the reader popup, and Add to deck keeps the 
 		await expect(popup.getByText('In study')).toBeVisible();
 
 		const entryId = await learner.entryId('ja', '水');
-		const pulled = await learner.api.get<{ collections: { cards: { kind: string; entryId: number; sentenceId?: number | null }[] } }>(
-			`/api/sync/pull?v=2&collections=cards&limit=2000&workspace=${learner.workspaces.ja}`
-		);
-		const card = pulled.collections.cards.find((c) => c.kind === 'vocab' && c.entryId === entryId);
-		console.log('DEBUG', entryId, JSON.stringify(pulled.collections.cards), learner.workspaces, await Promise.all(sent.map(async (r) => `${r.method()} ${r.url()} ${(await r.response())?.status()} ${r.postData() ?? ''}`)));
-		expect(card).toBeDefined();
+		// A pull round ships rows stamped before its `until` (a whole second, docs/contracts/sync): poll for the card.
+		type PulledCard = { kind: string; entryId: number; sentenceId?: number | null };
+		const pulledCard = async (): Promise<PulledCard | undefined> => {
+			const pulled = await learner.api.get<{ collections: { cards: PulledCard[] } }>(
+				`/api/sync/pull?v=2&collections=cards&limit=2000&workspace=${learner.workspaces.ja}`
+			);
+			return pulled.collections.cards.find((c) => c.kind === 'vocab' && c.entryId === entryId);
+		};
+		await expect.poll(pulledCard).toBeDefined();
+		const card = await pulledCard();
 		const entry = await learner.api.get<{ sentences: { id: number; hanzi: string; userId: number | null; source?: unknown }[] }>(`/api/entries/${entryId}`);
 		const own = entry.sentences.filter((s) => s.userId !== null);
 		expect(own.map((s) => s.hanzi)).toEqual(['毎朝、水を飲みます。']);
@@ -143,14 +149,18 @@ test('Shift+hover on any page opens the reader popup, and Add to deck keeps the 
 		await expect(popup).toBeHidden();
 
 		// What reached the server: no other sentence of the page, no page address; every request carried the token.
-		for (const r of sent) {
+		const toServer = sent.filter((r) => r.url().startsWith(server.url));
+		const elsewhere = sent.map((r) => r.url()).filter((u) => !u.startsWith(server.url) && !u.startsWith(`chrome-extension://${ADDON_ID}/`));
+		expect(elsewhere).toEqual([]);
+		for (const r of toServer) {
 			const payload = `${decodeURIComponent(r.url())} ${r.postData() ?? ''}`;
 			expect(payload).not.toContain('私は学校');
 			expect(payload).not.toContain('それから');
 			expect(payload).not.toContain('addon-site.test');
+			expect((await r.headerValue('referer')) ?? '').not.toContain('addon-site.test');
 			if (r.method() !== 'OPTIONS') expect(await r.headerValue('authorization')).toBe(`Bearer ${token}`);
 		}
-		const windows = sent.filter((r) => r.url().includes('/api/lookup?')).map((r) => new URL(r.url()).searchParams.get('text') ?? '');
+		const windows = toServer.filter((r) => r.url().includes('/api/lookup?')).map((r) => new URL(r.url()).searchParams.get('text') ?? '');
 		expect(windows.length).toBeGreaterThan(0);
 		expect(windows.every((w) => w.startsWith('水'))).toBe(true);
 	} finally {
