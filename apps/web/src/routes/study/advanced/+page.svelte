@@ -44,6 +44,7 @@
 	import { Button, Field, Section, Select } from '$lib/ui';
 
 	const session = useSession();
+	const app = useApp();
 	const data = createSetupData(session, { fresh: true });
 
 	const MAX_LIMIT = 999;
@@ -227,7 +228,6 @@
 	const shownKinds = $derived(
 		kinds.filter((kind) => (setup?.mode !== 'levels' || !isUncheckable(kind)) && visibleTypes.some((type) => type.id === kind))
 	);
-	const app = useApp();
 	const hiddenLines = $derived(plan !== null && ready ? hiddenTypesText(plan.hidden, { admin: app.auth.user?.admin === true }) : []);
 
 	const orderView = $derived(
