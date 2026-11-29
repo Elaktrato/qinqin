@@ -15,9 +15,10 @@ describe('negotiate', () => {
 		expect(negotiate([], ['en'])).toBe('en');
 		expect(negotiate(['', '*', '---'], ['en', 'de'])).toBe('en');
 	});
-	it('the catalogues are en and de (#144): a German browser gets de, anything else en', () => {
-		expect(SUPPORTED_LANGUAGES).toEqual(['en', 'de']);
+	it('the catalogues are en, de and ja (#144, #145): a German or Japanese browser gets its language, anything else en', () => {
+		expect(SUPPORTED_LANGUAGES).toEqual(['en', 'de', 'ja']);
 		expect(negotiate(['de-AT', 'en'], SUPPORTED_LANGUAGES)).toBe('de');
+		expect(negotiate(['ja-JP', 'en'], SUPPORTED_LANGUAGES)).toBe('ja');
 		expect(negotiate(['zh-TW', 'fr'], SUPPORTED_LANGUAGES)).toBe('en');
 	});
 });

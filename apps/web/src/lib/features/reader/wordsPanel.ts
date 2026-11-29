@@ -65,7 +65,7 @@ export function addResultText(r: AddWordsResult, deck: string): string {
 		parts.push(t('reader.words.nothingNew', { deck }));
 	}
 	if (r.missing > 0) parts.push(t('reader.words.missing', { count: n(r.missing) }));
-	return parts.join('; ');
+	return parts.reduce((before, after) => t('reader.words.joinClauses', { before, after }));
 }
 
 export function markResultText(written: number): string {

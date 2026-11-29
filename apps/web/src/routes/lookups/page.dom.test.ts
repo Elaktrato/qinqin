@@ -90,7 +90,7 @@ describe('/lookups page', () => {
 		const rows = within(await screen.findByRole('list', { name: 'Looked-up words' })).getAllByRole('listitem');
 		expect(rows[0].textContent).toContain('×4');
 		expect(rows[0].textContent).toContain('last 3 Nov');
-		expect(rows[0].textContent).toContain('《三体》, search');
+		expect(rows[0].textContent).toContain('《三体》 and search');
 		expect(rows[0].textContent).toContain('No card');
 		expect(rows[1].textContent).toContain('In study');
 		expect(within(rows[0]).getByRole('link', { name: '词1' }).getAttribute('href')).toBe('/entry/1');

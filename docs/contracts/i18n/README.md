@@ -11,7 +11,7 @@ and built-in manifest text (below).
 ## Catalogue files
 
 - One flat JSON object per language, keys sorted, values strings: `apps/web/src/lib/i18n/messages/<lang>.json`
-  (`en.json`, `de.json`). The web catalogue is the source of truth for every client key; Android converts it
+  (`en.json`, `de.json`, `ja.json`). The web catalogue is the source of truth for every client key; Android converts it
   (below) and keeps Android-only keys under `android.*` in its own file.
 - Optional translator notes: `apps/web/src/lib/i18n/messages/notes.json` (`key → note`, English, never shown).
 - The server's mails: `server/internal/mail/messages/<lang>.json`, same format, keys `mail.<kind>.subject` and
@@ -93,7 +93,7 @@ q-value (server). For each candidate in order: an exact match ignoring case in t
 `zh` candidate without a script the script is inserted (`zh-TW`, `zh-HK`, `zh-MO` → `zh-Hant`, every other `zh`
 → `zh-Hans`); then trailing subtags are dropped one at a time. First hit wins, spelled as the supported list
 spells it; no hit → `en`. The supported list is the catalogues that exist: on the web every
-`messages/<tag>.json` (`catalogueLanguages`), `en` first; today `["en", "de"]`.
+`messages/<tag>.json` (`catalogueLanguages`), `en` first; today `["en", "de", "ja"]`.
 
 Formatting locale (web and Android; `negotiate.json` `formatLocale`): dates and numbers use the interface
 language plus the region of the first device language with the same primary subtag (`en` + `en-GB` → `en-GB`),

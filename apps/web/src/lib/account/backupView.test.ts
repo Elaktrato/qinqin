@@ -1,4 +1,7 @@
 import { describe, expect, it } from 'vitest';
+import { afterEach } from 'vitest';
+import { installCatalogue, resetCatalogue } from '$lib/i18n';
+import ja from '$lib/i18n/messages/ja.json';
 import {
 	canApply, clearLocalAfterRestore, countsLine, errorText, formatBytes, needsDropAck, nextPollDelay, replaceSentence,
 	restoreSentence, stageProblem, unresolvedLines, type ApplyForm, type Report
@@ -17,14 +20,14 @@ const form = (o: Partial<ApplyForm> = {}): ApplyForm => ({
 
 describe('report sentences', () => {
 	it('names what is replaced and what comes back', () => {
-		expect(countsLine(report().replaces)).toBe('3 workspaces, 9,876 study events, 1 card');
+		expect(countsLine(report().replaces)).toBe('3 workspaces, 9,876 study events and 1 card');
 		expect(replaceSentence(report())).toContain('replace everything you have now: 3 workspaces');
-		expect(restoreSentence(report())).toBe('From the backup (made 2026-11-15): 2 workspaces, 1 book.');
+		expect(restoreSentence(report())).toBe('From the backup (made 2026-11-15): 2 workspaces and 1 book.');
 		expect(countsLine(zero)).toBe('nothing');
 	});
 	it('lists unresolved words with what refers to them', () => {
 		const r = report({ unresolved: { entries: [{ written: '水', language: 'zh', cards: 2, overlays: 1 }], entryCount: 3, sentences: 0, droppedRows: 3 } });
-		expect(unresolvedLines(r)).toEqual(['水 (2 cards, 1 edit)', 'and 2 more']);
+		expect(unresolvedLines(r)).toEqual(['水 (2 cards and 1 edit)', 'and 2 more']);
 		expect(needsDropAck(r)).toBe(true);
 		expect(needsDropAck(report())).toBe(false);
 	});
@@ -42,7 +45,7 @@ describe('report sentences', () => {
 				droppedRows: 6
 			}
 		});
-		expect(unresolvedLines(r)).toEqual(['马 (1 card, 1 note)', '牛 (2 notes)', '羊 (1 card, 1 edit)']);
+		expect(unresolvedLines(r)).toEqual(['马 (1 card and 1 note)', '牛 (2 notes)', '羊 (1 card and 1 edit)']);
 	});
 });
 
@@ -110,3 +113,14 @@ describe('clearLocalAfterRestore', () => {
 	});
 });
 
+// Counts and the details of a word follow the interface language (#145).
+describe('in a Japanese interface', () => {
+	afterEach(() => resetCatalogue());
+	it('countsLine joins with 、 and unresolvedLines uses full-width parentheses', () => {
+		installCatalogue('ja', ja);
+		expect(countsLine(report().replaces)).not.toContain(', ');
+		expect(countsLine(report().replaces)).toContain('、');
+		const r = report({ unresolved: { entries: [{ written: '水', cards: 2, overlays: 1 }], entryCount: 1, sentences: 0, droppedRows: 0 } } as Partial<Report>);
+		expect(unresolvedLines(r)[0]).toMatch(/^水（.+、.+）$/);
+	});
+});

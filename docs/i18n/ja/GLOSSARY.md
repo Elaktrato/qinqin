@@ -1,0 +1,264 @@
+# Japanese glossary (qinqin, ja)
+
+Sentences: polite です/ます. Labels, buttons, tabs, headings: short noun or verb-stem phrases (保存, カードを追加).
+FSRS, Anki, PWA, qinqin, dictionary/pack/font/licence names stay as they are. Punctuation 、。（）「」・; Latin and digits half-width.
+
+## General rules
+
+- Errors "Could not X." → 「Xできませんでした。」; "Try again." → 「もう一度お試しください。」
+- Retry (button) → 「再試行」 everywhere (keeps it apart from the grade button もう一度).
+- Status lines: 「読み込み中…」「保存中…」「確認中…」.
+- "Tap/press" in prose → 「タップ」; "type" (keyboard) → 「入力」.
+- A formatted date argument: 「{day}に作成」, 「{when}に学習」.
+
+| English | Japanese | Note |
+|---|---|---|
+| deck | デッキ | as Anki's Japanese UI |
+| card / flashcard | カード / 単語カード | 単語カード only where the English stresses flashcard |
+| note (Anki note) | ノート | Anki JP |
+| review (flashcards, noun/verb) | 復習 / 復習する | spaced repetition |
+| review (journal: the AI's feedback on an entry) | 添削 / 添削する, 添削済み | what a Japanese teacher does to a written entry; never 復習 |
+| correction (one fix inside an entry) | 訂正 | |
+| due | 復習予定 (count label: 復習) | 「復習予定のカード」 in prose; count label 「復習 3」 as Anki JP's deck list; filter "Due only" = 復習予定のみ |
+| overdue | 期限切れ | |
+| new / learning / young / mature | 新規 / 学習中 / 未定着 / 定着 | 学習中 is only this card state; "words you study / in study" = 学習している単語 (short label: 学習対象); 新規・学習中 as Anki JP; Anki's 未熟/成熟 sound odd for words; 定着 is the word teachers use for "firmly learnt", 未定着 is its clear counterpart |
+| lapse | 忘却 (count: 忘却 3回) | Anki JP 「忘却回数」 |
+| leech | リーチ | Anki JP |
+| Again / Hard / Good / Easy | もう一度 / 難しい / 正解 / 簡単 | exactly Anki's Japanese buttons: Anki users switch without relearning; 正解 reads as "I got it", which is what Good means |
+| grade (verb) | 評価する | |
+| streak | 連続記録 ("day streak" = {n}日連続) | Duolingo JP term; short; 連続 alone is too bare for a label |
+| goal / daily goal | 目標 / 1日の目標 | |
+| EXP / XP | XP | stays |
+| level (XP / game) | レベル | as Japanese games |
+| level (HSK, JLPT, course, level list) | 級 | 「HSK 3級」, JLPT 「N5」 (generic "level" = 級, as the old 1〜4級 and everyday usage); keeps レベル free for the game level |
+| level list / level scheme | 級別リスト / 級の体系 | |
+| level check | 実力チェック | short self-assessed estimate; avoids 級/レベル clash |
+| placement test / placement (course) | プレースメントテスト / 開始位置を決める | language-school term; course placement "find your place" = 開始位置 |
+| workspace | ワークスペース | standard (Slack, Notion JP); 作業スペース sounds informal |
+| study language | 学習言語 | |
+| interface language | 表示言語 | |
+| reader (feature) | リーダー | feature name; generic reading = 読書 |
+| look up / lookup | 調べる / 辞書引き | lookup history = 辞書引き履歴; search = 検索 |
+| popup | ポップアップ | |
+| entry (dictionary) | 項目 | |
+| entry (journal) | 日記 (1件の日記) | |
+| headword | 見出し語 | |
+| reading (of a word) | 読み | 音読み・訓読み; Chinese: 発音 where clearer |
+| gloss | 訳語 | |
+| meaning / sense | 意味 / 語義 | sense = numbered 語義 |
+| example sentence | 例文 | |
+| own sentence | 自作の例文 | |
+| cloze | 穴埋め | 穴埋めカード |
+| reverse card | 逆方向カード | |
+| Word Salad (unscramble a sentence) | 並べ替え | the Japanese school exercise is 「並べ替え問題」; a literal ワードサラダ means incoherent speech (a psychiatric term) |
+| Build the sentence | 文の組み立て | the Word Salad card in prose |
+| Read the sentence (card) | 文読み / 文読みカード | |
+| drill | ドリル | Japanese schoolchildren use 漢字ドリル・計算ドリル, so ドリル is neutral and exact |
+| practice (area / verb) | 練習 / 練習する | |
+| course / unit / lesson | コース / ユニット / レッスン | |
+| section / section exam | セクション / セクション試験 | |
+| unit test | ユニットテスト | |
+| mistake notebook | 間違いノート | what Japanese students keep |
+| graded reader | レベル別読み物 | Japanese 多読 term; inside this compound レベル is fine |
+| read next | 次に読む | |
+| journal | 日記 | |
+| follow-up question | 追加の質問 | |
+| conversation / partner (AI) | 会話 / 会話相手 | |
+| study buddy (mascot) | 学習仲間 | |
+| widget | ウィジェット | |
+| data pack / pack | データパック / パック | |
+| dictionary | 辞書 | |
+| frequency list | 頻度リスト | |
+| sources / credits | 出典 / クレジット | |
+| backup / restore | バックアップ / 復元 | |
+| account | アカウント | |
+| administrator | 管理者 | |
+| access token | アクセストークン | |
+| sign in / sign out / log out | ログイン / ログアウト | Japanese UI standard |
+| two-step / two-factor sign-in | 2段階認証 | one term for the feature; recovery code = リカバリーコード; authenticator app = 認証アプリ; the code = 確認コード |
+| study session | 学習セッション (short: セッション) | sign-in session = ログインセッション |
+| offline / sync | オフライン / 同期 | |
+| settings | 設定 | |
+| appearance | 外観 | |
+| theme | テーマ | |
+| romanisation / hide romanisation | 発音表記 / 発音表記を隠す | covers ピンイン and ローマ字 in one word |
+| tone / tone sandhi / tone pair | 声調 / 変調 / 声調ペア | |
+| stroke order | 筆順 | |
+| writing pad | 手書きパッド | |
+| measure word (Chinese 量词) | 量詞 | |
+| counter (Japanese) | 助数詞 | |
+| conjugation | 活用 | |
+| look-alike characters | 似た字 | |
+| mastery map | 習得マップ | |
+| heatmap | ヒートマップ | |
+| activity | アクティビティ | |
+| stats | 統計 | |
+| milestone | マイルストーン | |
+| study plan | 学習計画 | |
+| exam target | 受験目標 | |
+| browser add-on | ブラウザ拡張機能 | Chrome JP 「拡張機能」 |
+| highlight (reader) | ハイライト | marking text in a book |
+| known-word mark / known word | 既知マーク / 既知語 | "I know this" button = 知っている; never ハイライト |
+| study event | 学習記録 | |
+| library | ライブラリ | |
+| upload / download | アップロード / ダウンロード | |
+| user | ユーザー | |
+| AI / AI key / provider | AI / AIキー / プロバイダー | |
+| study history | 学習履歴 | |
+
+## Added while translating chunks 01–06
+
+| English | Japanese | Note |
+|---|---|---|
+| invite / invite link | 招待 / 招待リンク | registration open / by invite / closed = 受付中 / 招待制 / 停止中 (saved: 誰でも登録できるようにしました。) |
+| reset link | リセット用リンク | |
+| recovery code | リカバリーコード | |
+| authenticator app | 認証アプリ | |
+| emailed codes / email codes (2FA method) | メール認証 | the emailed code itself = メールのコード (parallel to アプリのコード); passwordless sign-in by emailed code = メールで届くコードでのログイン; sign-in code = ログイン用コード |
+| "a second step" (2FA concept) | 2段階認証 | rephrase, never 「第2ステップ」 |
+| server backup | サーバーのバックアップ | |
+| offline reading (OCR of journal photos) | オフライン文字認識 | |
+| bookmark (books) | しおり | highlight stays ハイライト |
+| package (server-built download) | パッケージ / データパッケージ | keeps it apart from pack = パック |
+| review of a staged pack (licence check) | 確認 / 確認待ち | neither 復習 nor 添削 |
+| Starter mode / Starter words | スターターモード / スターター単語 | |
+| level session | 級別学習セッション | |
+| catch-up lesson | おさらい{n} | |
+| find your place (course placement) | 開始位置を決める | |
+| level of AI examples / conversation | 難易度 (levels 初級・中級・上級) | not 級 (that is HSK/JLPT), not レベル (game) |
+| "Start where you are" / generic proficiency | 実力 | 「今の実力から始める」 |
+| badges (level labels on an entry) | ラベル | not バッジ (achievements) |
+| written form | 表記 | also written = 別表記 |
+| radical / strokes | 部首 / #画 | |
+| variant (character) | 異体字 | |
+| right / wrong (answer marks) | 正解 / 不正解 | "Correct!" = 正解！ |
+| Try again (as a retry of a test) | もう一度挑戦 | Retry buttons stay 再試行 |
+| "Once more" (course question) | もう一回 | keeps もう一度 for the grade |
+| Done / Locked / Open / Skipped (lesson states) | 完了 / ロック中 / 受講可能 / スキップ済み | |
+| audit lines "{who} {what}" | 「{who}が{what}」, actions as 〜しました | |
+| counters in lists | 本#冊, カード#枚, #語, #件, #回, ワークスペース・デッキ#個, #問 (answers) | no space before the number; reviews are events = #回 |
+| "Not now" | あとで | |
+| Settings paths in running text ("Settings, Account" / "Settings → AI") | 「設定」の「アカウント」, 「設定 → AI」 | follow the English form (comma vs arrow) |
+
+## Added while translating chunks 07–12
+
+| English | Japanese | Note |
+|---|---|---|
+| General (the default deck) | 一般 | in running text 「一般」 |
+| mastered (deck/word stats) | 定着 | same word as mature; studied = 学習済み, not studied = 未学習 |
+| vacation / On vacation | 休暇 / 休暇中 | goal paused = 目標は一時停止 |
+| hint | ヒント | "Hint shown: X" = ヒント（X）を表示しました。 |
+| Check (answer button) | 答え合わせ | "Enter checks your answer" = Enterで答え合わせ |
+| Not quite. | 不正解。 | shown for every wrong answer; pairs with 正解。 "The answer is X" = 正解はXです |
+| level deck / Starter deck | 級別デッキ / スターターデッキ | |
+| known (word state, lookups) | 既知 | |
+| optimise (FSRS) / parameters / weights | 最適化 / パラメータ / 重み | |
+| fitting (FSRS) / training (progress) | 推定 / トレーニング中 | never 学習 (clashes with study/learning) |
+| log loss / RMSE | 対数損失 / RMSE | |
+| stability (FSRS) | 安定度 | |
+| interval | 間隔 | |
+| recall (30-day retention) | 想起率 | |
+| syllable | 音節 | "syllable 2" = 2音節目 |
+| tones 1–4 / neutral tone | 第1声〜第4声 / 軽声 | |
+| explanation language (journal) | 解説の言語 | |
+| correction guidance | 添削への要望 | |
+| transcription (photo) | 文字起こし | |
+| mistake / suggestion / not a mistake | 間違い / 提案 / 間違いではない | |
+| conversation levels | 入門・初級・中級・上級 | four steps; label 難易度 |
+| milestone reached | 達成 | "reached {date}" = {date}に達成 |
+| note (a user's own note on an entry) | メモ | not ノート (that is the Anki note) |
+| attribution (licence) | 帰属表示 | |
+| uninstall / bundled packs | アンインストール / 同梱のパック | |
+| lemmatizer rules | 原形化ルール | |
+| weakest items (practice) | 苦手な項目 / 苦手を練習 | bands: 苦手・まあまあ・得意・未練習 |
+| Japanese forms (conjugation drill) | 辞書形・て形・普通体/丁寧体の〜形・使役形・受身形・可能形・意向形・ば条件形・たら条件形 | Japanese school-grammar names |
+| list separator | 、 | |
+| colon in labels | ：(full-width) | "{label}: {value}" = {label}：{value} |
+
+## Added while translating chunks 13–18
+
+| English | Japanese | Note |
+|---|---|---|
+| device | 端末 | never デバイス; "this phone" = このスマートフォン |
+| import (texts, packs) | インポート / インポート中… | not 取り込み |
+| source (text source: Aozora, Gutenberg) | ソース | credits/attribution stay 出典; "Source: X" under a book = 出典：X |
+| suggestions | おすすめ | |
+| browser add-on options | 拡張機能 / トリガーキー / ポインターを合わせる | |
+| bookmark name labels in aria text | しおり「{label}」, 名前のないしおり | highlight = ハイライト「{text}」 |
+| Chapter n / Chapter n of total | 第{n}章 / 第{n}章／全{total}章 | Question n of total = 第{n}問／全{total}問 |
+| book titles in messages | 『{title}』 | |
+| script (simplified/traditional switch) | 字体 | converter = 字体変換ツール |
+| original (text) | 原文 | |
+| ruby (reader) | ルビ | |
+| fonts Sans / Serif / Kai | ゴシック体 / 明朝体 / 楷書体 | |
+| memory score | 記憶スコア | |
+| new word (in a graded reader / text stats) | 新出語 | "# different new words" = 新出語#種類 |
+| coverage "{percent} known" | 既知{percent} | |
+| Scripts (feature) / writing system / chart | 文字 / 文字体系 / 文字表 | Script practice = 文字の練習 |
+| kana groups | 基本・濁音・半濁音・拗音・記号 | Hangul: 初声・中声(母音)・終声（パッチム）・合成母音・濃音 |
+| script modes Recognise / Recall / Read / Type / Write | 見分ける / 思い出す / 読む / 入力 / 書く | |
+| radical number | 部首番号{n} | part = 部品; total strokes = 総画数 |
+| text-to-speech settings (Android) | 音声出力（テキスト読み上げ）の設定 | button: 音声出力の設定を開く — not language settings |
+| interface/settings states | 使用中 (active provider) / 使用する (make active) | |
+| endpoint / base URL / structured mode | エンドポイント / ベースURL / 構造化モード | |
+| visual aids | 視覚的な補助 | tone colours = 声調の色分け; tone contour = 声調の線; word maps = 単語マップ; grammar diagrams = 文法図解; character anatomy = 字の成り立ち |
+| accent (colour) | アクセントカラー | |
+| corners round / soft / sharp | 角丸 / やや丸 / 直角 | spacing comfortable / compact = ゆったり / コンパクト |
+| daily limits | 1日の上限 | new cards per day = 1日の新規カード数; reviews per day = 1日の復習数 |
+| Features (Settings tab) | 機能 | |
+| home page / widget order | ホーム画面 / {n}番目（全{count}個） | ホームページ means a website |
+| heatmap layouts garden / month / week | ガーデングリッド / 月間カレンダー / 今週 | |
+| declare known / declaration | 既知として登録 / 登録 | "Mark as known" = 既知としてマーク |
+| "I know it" / "Not sure" (placement, level check) | 知っている / 自信がない | |
+| bottom bar / side menu / phone navigation | 下部バー / サイドメニュー / スマートフォンのナビゲーション | |
+| reminders / quiet hours / web push | リマインダー / 通知停止時間 / Webプッシュ | |
+| personal notes | 自分のメモ | |
+
+## Added while translating chunks 19–24 and the mails
+
+| English | Japanese | Note |
+|---|---|---|
+| revoke (token) | 無効にする / 無効化 | as earlier chunks; invites/links stay 取り消す |
+| expiry / expires after | 有効期限 / 有効期間 | "Expires in # days" = あと#日で期限切れ |
+| read only / read and write | 読み取り専用 / 読み取りと書き込み | |
+| time zone / study day | タイムゾーン / 学習日 | |
+| instance (self-hosted server) | インスタンス | as apiError.emailDisabled |
+| character map (= mastery map) | 習得マップ | one name for both English names |
+| map stages Not studied / Started / Growing / Solid / Learned | 未学習 / 学習開始 / 成長中 / 安定 / 習得 | filter "In progress" = 学習途中; 学習中・定着 stay the card states |
+| grading (map grouping) / scheme | 分類 / 体系 (級の体系) | |
+| kanji grade groups | 学年・小学{n}年・中学校以降（区分8）・人名用漢字 | HK: 小学{n}年（香港）; GB2312 第1水準/第2水準 |
+| card kinds (session) Recognise / Recall / Fill the gap / Build the sentence / Tones / Write | 認識 / 想起 / 穴埋め / 文の組み立て / 声調 / 手書き | card types: 単語・逆方向・穴埋め・並べ替え・文読み・声調・手書き |
+| companion cards | 関連カード | sentence/writing/tone cards made from a word |
+| My decks (session source) | マイデッキ | as flashcards.list.yourDecks |
+| target (study plan) | 目標 | widget description keeps 受験目標 |
+| On track / Ahead / Behind | 予定どおり / 予定より先行 / 予定より遅れ | |
+| points (activity) | ポイント | |
+| active day (weekly) | 学習あり / 学習した日 | |
+| flower stages | 芽・つぼみ・開花中・満開・お休み・まだなし | |
+| sentence roles | 主語・述語・目的語・補語・連用修飾語・修飾語・主題・助詞・助動詞・接続語 | |
+| topic labels | トピックラベル | |
+| roadmap (course) | ロードマップ | |
+| "If this was not you" (mail) | お心当たりがない場合は | mails: subjects 「qinqinの〜」 |
+
+## Decisions after the two teacher reviews (2026-11-29, binding)
+
+| English | Japanese | Note |
+|---|---|---|
+| you / your (addressing the learner) | omit, or 自分の / ご自身の / この / お使いの / 登録済みの | あなた only as the chat speaker label (journal.followup.you, journal.talk.you); own row in the user list = 自分 |
+| opposites (word maps) | 反対語 | everywhere, never 対義語 |
+| Always / Never (radio pair) | 常に表示 / 表示しない | never a lone 常に |
+| status lines in progress | 〜中… | never 〜中。 (読み込み中…, 送信中…) |
+| Writing card | 手書きカード | never 書き取りカード |
+| Sentence card (Word Salad) in prose | 並べ替え(カード) | 文のカード could be 文読み; the card-kind label Build the sentence stays 文の組み立て |
+| a browsed week that can be past | この週… | 今週 only where the string is always the current week |
+| character anatomy: parts 日 / 月 | 太陽 / 月 | meanings, not readings |
+| "That did not work." | 操作に失敗しました。 | not うまくいきませんでした |
+| "Question n of total" (drills) | 第{n}問／全{of}問 | |
+| number of levels | 全#級 | （#級） reads as one level |
+| your server (self-hosted instance) | お使いのサーバー | add-on settings heading: 接続先のサーバー |
+| search field (Home, Search) | 辞書を検索 | |
+| look up in progress (popup) | 調べています… | 検索 is search |
+| the active workspace chip | 使用中 | |
+| vacation: Schedule / scheduled / active | 休暇を登録 / 予定 / 期間中 | |
+| derived level (tooltip) | この級の単語に含まれる字として推定 | badge stays 推定 |
+| joined result pieces | reader clauses joined by 。 (reader.words.joinClauses); history add result = stems + {parts}しました。 | lists use the locale's 、 |

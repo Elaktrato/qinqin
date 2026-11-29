@@ -1,0 +1,144 @@
+# Review record: Japanese interface catalogue (ja, #145)
+
+## Who reviewed
+
+- **Reviewer A, "佐藤先生"**: an agent acting as a native-Japanese teacher, at high reasoning effort.
+- **Reviewer B, "田中先生"**: an agent acting as a native-Japanese teacher, at high reasoning effort.
+- **Adjudicator**: an agent acting as a senior Japanese localisation editor and native Japanese teacher. It applied
+  the findings, settled the keys where A and B disagreed, and ran the glossary decisions across the whole catalogue
+  and the mails.
+- Date: 2026-11-29.
+
+Both reviewers read every string independently: the 24 interface chunks, the mails and the Android strings. They
+did not see each other's findings. **No person has reviewed the catalogue yet.** It ships marked as reviewed by
+agents; a native speaker should still read it.
+
+## Counts
+
+Findings per reviewer:
+
+| Reviewer | error | improve | total |
+|---|---|---|---|
+| A (佐藤先生) | 4 | 125 | 129 |
+| B (田中先生) | 5 | 119 | 124 |
+| total | 9 | 244 | 253 |
+
+The findings cover 181 string keys plus 9 glossary-level proposals (11 findings). Both reviewers flagged 63 of
+the keys.
+
+What happened to them:
+
+| Outcome | A | B | total |
+|---|---|---|---|
+| applied as proposed (incl. glossary proposals adopted via the decisions file) | 87 | 82 | 169 |
+| merged (the other reviewer's wording, a combined one, or adapted to a glossary decision) | 33 | 40 | 73 |
+| fragment finding fixed in code (the string itself was right) | 5 | 0 | 5 |
+| skipped | 4 | 2 | 6 |
+
+All 9 error findings are fixed. The glossary sweep changed 47 more strings that neither reviewer had flagged
+(see below). Every chunk, `mail.ja.json` and `android.ja.json` passes `tools.py check ja` with 0 errors (the
+"unchanged from English" notes are format-only strings such as `{scheme} {level}` and `{count} / {max}`).
+
+## Glossary decisions
+
+Binding, from `glossary-decisions-ja.md`, now written into `glossary-ja.md`.
+
+| Term | Before | Now |
+|---|---|---|
+| "Not quite." (wrong answer) | 惜しい。 | 不正解。 |
+| emailed codes (2FA method) / the code | メールでのコード | メール認証 / メールのコード |
+| registration states | 公開・招待制・停止 | 受付中・招待制・停止中 |
+| "Hint shown: X" | ヒントを表示：X | ヒント（X）を表示しました。 |
+| home page | ホームページ | ホーム画面 |
+| due count label | 予定 {n} | 復習 {n} (prose: 復習予定) |
+| map stages Growing / Solid; filter In progress | 学習中 / 定着; 学習中 | 成長中 / 安定; 学習途中 |
+| words you study | 学習中の単語 | 学習している単語 (short label 学習対象) |
+| opposites | 反対語 / 対義語 | 反対語 |
+| あなた / あなたの | ~25 strings | dropped or 自分の / ご自身の / この / お使いの / 登録済みの; kept only for the two chat speaker labels |
+| Always / Never | 常に / 表示しない | 常に表示 / 表示しない |
+| status lines | 読み込み中。 / 送信中。 / 読み込み中 | …中… |
+| Writing card | 書き取りカード | 手書きカード |
+| Sentence card in prose | 文のカード | 並べ替え |
+| counters | カード #枚 | カード#枚 |
+| a browsed (possibly past) week | 今週… | この週… |
+| anatomy parts of 日 / 月 | ひ / つき | 太陽 / 月 |
+
+Sweep outside the flagged keys (47 strings): 7 wrong-answer strings (惜しい), 7 emailed-code strings (including the
+admin switch for passwordless sign-in by emailed code, now メールで届くコードでのログイン, and
+`account.otp.emailCode` = メールのコード), 11 home-page strings, 6 due-count labels, 3 hint-shown notes, 3 map
+stage/filter labels, 7 "words you study" strings (`lookups.state.learning` and `settings.levelCheck.learning` became
+学習対象), `entry.study.added` (並べ替え), and the registration labels 受付中 / 停止中. 予定 was left where it means a
+plan or a scheduled vacation, 公開 where it means published or public, 今週 where the string has a separate
+past-week variant, and 学習中 where it is the learning state or a lesson "Now".
+
+## Notable corrections (errors and the most visible fixes)
+
+Meaning
+- `flashcards.system.levels`: （3級） → （全3級）: the count of levels read as the level name "grade 3" (A and B).
+- `account.backup.entryNotes`, `admin.delete.preview.keyedRows`: ノート → メモ: the learner's own notes, not
+  Anki notes (A).
+- `apiError.emailUnverified`: "the address must be in use on this server" → このサーバーでメールアドレスの利用が有効に
+  なっている必要があります (B; the server checks that email addresses are switched on).
+- `weekly.badge.allVacation`: 今週はずっと休暇中 → この週はずっと休暇中: the chip also shows on past weeks (A).
+- `reader.addon.options.problem.server`: 〜から入力してください ("enter from") → 〜で始まる…を入力してください (B).
+- `settings.vacation.cancelLabel`: 休暇{period}を取り消す → 休暇（{period}）を取り消す: the period phrase misparsed (A, B).
+- `study.summary.dueDot`: 件が予定・ → 件が復習予定・ (A, B).
+- `practice.conjugation.family.potential`: 可能（〜できる） → 可能（〜える／〜られる）: 〜できる is only する's potential.
+- `reader.contents.currentSuffix`: （読書中） → （現在の章）; `journal.margin.label`: 余白 ("blank space") → 欄外の訂正.
+- `stats.summary.studied`: 今月の学習 → 今月の学習時間 (the value is a duration).
+
+Register and naturalness
+- うまくいきませんでした → 操作に失敗しました (5 strings).
+- Field labels for one's own password: 〜を確認するための自分のパスワード → 自分のパスワード（〜の確認用）(5 strings).
+- `settings.account.delete.lastAdmin`: あなたは最後の管理者です → ほかに管理者がいません。
+- Mails: 誰かがあなたのパスワードを知っています → 第三者にパスワードを知られています; the email-changed mail now says
+  ログイン中のセッションを使える第三者によって変更されています。
+- `activity.source.review.count`: reviews counted with 回, not 枚.
+- `practice.round.position`: 問題 1/10 → 第1問／全10問.
+
+## FRAGMENT findings
+
+Fixed in code (the adjudicator only translated the messages):
+- lists: joined with the locale's list separator (、) instead of an ASCII ", " (`account.backup.restores`,
+  `flashcards.delete.split`);
+- book titles: `lookups.where.book` = 『{title}』;
+- a word's details: `account.backup.unresolvedWord` = {word}（{details}）;
+- the reader's add result: `reader.words.joinClauses` = {before}。{after}; `reader.words.addedJoined` reworded to
+  すでにカードがあった#語も同じデッキに加えました so it reads after 。;
+- today's reviews bar: `stats.reviewsPerDay.dayToday` = {day}（今日）：復習#回.
+
+Reworded as pieces, still joined in code:
+- the lookup history's add result (formatList, 、): stems + `lookups.add.done` = {parts}しました。, giving
+  「Xに新しいカードを3枚追加、2語をデッキに登録しました。」;
+- the deck delete split: nominal pieces after 内訳：, giving 「…カード5枚の内訳：「X」に残る2枚、「一般」に移る3枚。」;
+- the study summary line (deck mode): 「12 枚のカード（デッキ 2 個）・ 3 件が復習予定・ 5 件が新規」; the level mode
+  still reads 「120 語／ HSK 3級 · 3 件が復習予定・…」 (one message per line with the numbers as arguments would be the
+  real fix);
+- the library's book count: 本#冊： followed by the workspace label (unchanged);
+- the words widget: 「120 語がデッキにあります・ 30 枚の新規カードが学習待ち」 (mixed sentence/noun style remains).
+
+## Skipped findings
+
+- A `reader.library.booksIn` and B `reader.library.booksIn` (本#冊があるワークスペース：): needs a code change (one
+  message with the workspace); B's piece is longer and no clearer under the heading ほかのワークスペースの本.
+- B `entry.badges.derived` (単語から): no clearer as a badge; the tooltip now explains it, badge stays 推定.
+- A `settings.vacation.scheduled` (予約済み): the button became 休暇を登録 (B), so 予約済み no longer matches; 予定 pairs
+  with 期間中.
+- A `study.aids.wordMap.opposites` / `.text.opposites` (対義語): the decision chose 反対語 everywhere.
+
+Judgement calls where neither proposal was taken verbatim: `widgets.plan.description` (A asked for a 〜を表示します
+sentence, but the sibling widget descriptions are noun lists, so it became 受験目標と必要なペース、予定に対する進み具合。),
+`settings.ai.note` (billed to the key's account), `journal.talk.privacy` and `journal.credit.anthropic` (ご自身の, as
+自分の after サーバーが would read as the server's own key), `courses.roadmap.findPlace` (少し知っている方：開始位置を決める),
+`flashcards.sched.previewLine` (復習予定：今すぐ…), `settings.levelCheck.experimental` (実験的機能, shortened).
+
+## What a person should look at first
+
+1. The joined pieces above, in the running app: the study summary line, the words widget, the library's book count,
+   the lookup history's add result and the deck delete dialog.
+2. The wrong-answer feedback 不正解。 in every drill and card: it is plain and factual by decision; check it does not
+   feel harsh to learners.
+3. The あなた removal: labels such as 登録済みのアドレス, 接続先のサーバー, 登録済みのプロバイダー, 自分 in the user list.
+4. The Stats page: card states 学習中・定着 next to map stages 成長中・安定 and the filter 学習途中.
+5. 学習対象 as a short label (`lookups.state.learning`, `settings.levelCheck.learning`) and メールで届くコードでのログイン
+   for the passwordless admin switch: both are longer or newer coinages than the rest.

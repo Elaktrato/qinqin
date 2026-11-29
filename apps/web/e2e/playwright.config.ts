@@ -34,6 +34,7 @@ export default defineConfig({
 		{ name: 'chromium' },
 		// Every screen at 360 px in each translated interface language (#144, #145): the phone-width spec again with
 		// a browser that asks for that language, which the app negotiates (no stored setting in a fresh account).
-		{ name: 'chromium-de', use: { locale: 'de-DE' }, testMatch: /phone-width\.spec\.ts$/ }
+		{ name: 'chromium-de', use: { locale: 'de-DE' }, testMatch: /phone-width\.spec\.ts$/ },
+		{ name: 'chromium-ja', use: { locale: 'ja-JP' }, testMatch: /phone-width\.spec\.ts$/ }
 	]
 });

@@ -115,6 +115,12 @@ test('Japanese: a counter typed in kana, and a counter reading through the IME',
 	await counter.fill('まい');
 	await counter.press('Enter');
 	await expect(verdict).toContainText('Right: 枚【まい】');
+	// The verdict shows as the answer is counted; its write-ahead to the outbox lands a moment later. The full page
+	// load below would cut that write short under load, so wait until the answer reached the server (the app's own
+	// navigation keeps the page alive and the write completes).
+	await expect
+		.poll(async () => (await learner.api.events(ws)).some((e) => e.type === 'drill.counters'))
+		.toBe(true);
 
 	await page.goto('/practice/counter-readings');
 	const reading = page.getByRole('textbox', { name: 'Reading' });
