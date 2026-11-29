@@ -117,7 +117,13 @@ long page scrolls), the top bar's logo link to Home on every page in bottom-bar 
 journal conversation with the fake AI partner (its opening, the lookup popup on a reply, corrections in the
 margin, saving it as an entry); AI example sentences on an entry with the fake provider (generating them, the
 one without the word left out, keeping one, reporting one, the AI-written mark after a reload); no sideways
-scroll at 360 px on every main page, Settings tab and Admin section (above).
+scroll at 360 px on every main page, Settings tab and Admin section (above); the first sign-in on a phone with the
+CPU slowed down 4x (`tests/first-sign-in.spec.ts`, #352: Home goes quiet within 45 s and stays under 200 API
+requests, no main-thread task of 1.5 s, a route change in 5 s and "Offline: ready" in 30 s; the failure message
+names the requests or the long tasks), and a long session in the same spec (four rounds over fourteen routes in one
+page: event listeners after a garbage collection and live timers do not grow, Home goes quiet afterwards); a first
+import that fails at start reloads the page instead of leaving it blank (`tests/boot-retry.spec.ts`, the boot retry
+in `src/app.html`).
 
 Not covered, still checked by hand: Firefox and Safari (WebKit), real phones and the installed app (install
 prompt, home-screen app, safe areas, the on-screen keyboard), the update bar after a new version, the stroke
@@ -270,5 +276,12 @@ npm run assemble         # builds the first-run screen, cap sync, ./gradlew asse
 # the APK: android/app/build/outputs/apk/debug/app-debug.apk
 cd android && ./gradlew --no-daemon testDebugUnitTest   # JVM tests
 ```
+
+The emulator job's driver (`apps/android/e2e/drive.mjs`, run by `android-emulator.yml`) attaches to the WebView
+over DevTools. The emulator image sometimes relaunches the activity on its own; the driver counts the relaunches
+in logcat and, when one came after it attached to the page in use, attaches to the new page before the next step,
+or runs a step whose page died once more (`e2e/recover.mjs`). When a step waits in vain for the page to change, its
+error and `numbers.pageState` in `e2e-out/summary.json` hold the page's path, text, worker state, a timed probe
+through the service worker and around it, the DevTools targets and a one-line reading (`e2e/diagnose.mjs`).
 
 Android Studio opens `apps/android/android`. The package id and the launcher name are in `apps/android/identity.json` (a placeholder until the owner confirms them); a local build's version is `apps/android/package.json`'s with versionCode 1; a release build takes both from the tag. Signing keys are never in the repository or in GitHub: the owner signs on their own machine with `apps/android/scripts/release-local.sh vX.Y.Z` (needs `JAVA_HOME`, `ANDROID_HOME`, a local keystore given by `QINQIN_KEYSTORE_FILE` and `QINQIN_KEY_ALIAS`; it asks for the passwords; the script's header explains everything), which writes `dist/qinqin-<version>.apk` and its `.sha256` ([Android](Android#install)).

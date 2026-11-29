@@ -47,7 +47,11 @@
 	// the root layout creates it and disposes it when it unmounts.
 	const given = existingApp();
 	const app = provideApp(given ?? createAppContext(browserDeps()));
-	onMount(() => app.start());
+	onMount(() => {
+		// The app has started: app.html's boot retry leaves a later failing import to the router (#352).
+		document.documentElement.setAttribute('data-app-started', '');
+		app.start();
+	});
 	// The Android shell's back button and system bars; nothing in a browser (lib/native).
 	onMount(() => startNative());
 	// Reminders on the phone: the shell's local notifications are the device channel's port (#137).

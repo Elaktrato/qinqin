@@ -4,6 +4,7 @@ import { execFileSync, spawn } from 'node:child_process';
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { RelaunchCounter, withRecovery } from './recover.mjs';
+import { PAGE_STATE, diagnose } from './diagnose.mjs';
 
 export const PKG = process.env.E2E_PACKAGE || 'io.github.elaktrato.qinqin';
 export const OUT = process.env.E2E_OUT || join(process.cwd(), 'e2e-out');
@@ -124,6 +125,8 @@ export class Cdp {
 		this.pending = new Map();
 		this.listeners = new Map();
 		this.prefix = '';
+		/** The relaunch count when this page was attached: a relaunch after it means the page is gone (#352). */
+		this.attachedAt = relaunches.count;
 		liveCdps.add(this);
 		ws.addEventListener('message', (ev) => {
 			const msg = JSON.parse(ev.data);
@@ -210,6 +213,43 @@ export async function connectPage(prefix, { timeout = 60_000 } = {}) {
 	);
 }
 
+/**
+ * pageState: what the page is doing (diagnose.mjs PAGE_STATE) plus the DevTools page targets on `origin`, and a
+ * one-line reading. Never throws: a dead page gives `{ error }`.
+ */
+export async function pageState(cdp, origin) {
+	let state;
+	try {
+		const r = await cdp.send('Runtime.evaluate', { expression: PAGE_STATE, awaitPromise: true, returnByValue: true }, 20_000);
+		state = r.result?.value ?? { error: r.exceptionDetails?.text ?? 'no value' };
+	} catch (err) {
+		state = { error: String(err.message || err) };
+	}
+	try {
+		const pages = (await (await fetch('http://127.0.0.1:9222/json')).json()).filter((t) => t.type === 'page');
+		state.targets = pages.filter((t) => t.url.startsWith(origin)).map((t) => t.url);
+		state.otherTargets = pages.filter((t) => !t.url.startsWith(origin)).map((t) => t.url);
+	} catch (err) {
+		state.targets = null;
+		state.targetsError = String(err.message || err);
+	}
+	return { reading: state.error ? `no answer from the page (${state.error})` : diagnose(state), ...state };
+}
+
+/**
+ * waitForPage: waitFor for a page change (a navigation, a line the page shows); when it times out, the error
+ * carries the page state (#352), and `record(state)` keeps it for the summary.
+ */
+export async function waitForPage(cdp, origin, what, fn, opts, record = () => {}) {
+	try {
+		return await waitFor(what, fn, opts);
+	} catch (err) {
+		const state = await pageState(cdp, origin);
+		record(state);
+		throw new Error(`${err.message}; page: ${state.reading}; ${JSON.stringify({ ...state, reading: undefined })}`);
+	}
+}
+
 /** A step recorder: every step is timed; a failure is recorded and the next steps that depend on it are skipped by the caller. */
 export class Recorder {
 	constructor() {
@@ -218,6 +258,8 @@ export class Recorder {
 		this.failed = false;
 		/** recover: set by the driver; attaches to the current page after an unplanned relaunch (recover.mjs). */
 		this.recover = null;
+		/** since: set by the driver; the relaunch count when the page in use was attached (recover.mjs, #352). */
+		this.since = null;
 	}
 
 	async step(name, fn) {
@@ -226,9 +268,15 @@ export class Recorder {
 		this.steps.push(entry);
 		console.log(`--- ${name}`);
 		try {
-			const { value: data, retried } = await withRecovery(fn, { counter: relaunches, recover: () => this.recover(), enabled: typeof this.recover === 'function' });
+			const { value: data, retried, reattached } = await withRecovery(fn, {
+				counter: relaunches,
+				recover: () => this.recover(),
+				enabled: typeof this.recover === 'function',
+				since: typeof this.since === 'function' ? this.since : undefined
+			});
 			entry.ok = true;
 			if (retried) entry.retried = true;
+			if (reattached) entry.reattached = true;
 			if (data !== undefined) entry.data = data;
 		} catch (err) {
 			entry.error = String(err.message || err);

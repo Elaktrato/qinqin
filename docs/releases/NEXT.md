@@ -119,6 +119,8 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Fixed
 
+- A page that opened white on a busy phone (its first scripts failed to load while the offline copy answered) now
+  reloads itself, at most twice a minute, instead of staying blank (#352).
 - Milestones: a streak or days-active milestone reached by a grammar lesson or a drill answer alone now shows on the home page at once, not only after the next review or reading (#225).
 - Japanese texts are read a whole sentence at a time (#348): the reader and course reading lessons no longer split
   kana across words (妹がいます is 妹 | が | います, 花がきれい is 花 | が | きれい), and particles such as は, が and の
