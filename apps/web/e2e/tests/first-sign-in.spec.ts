@@ -91,3 +91,99 @@ test('the first sign-in settles: no long task, no request storm, a route change 
 		description: JSON.stringify({ throttle: THROTTLE, apiRequests: api.length, longTasks: longTasks.length, longestTaskMs: longest, routeMs, offlineReadyMs: Date.now() - offlineAt })
 	});
 });
+
+/** A long session: route after route in one page (client-side navigations), as a learner uses the app for a while. */
+const ROUTES = ['/flashcards', '/reader', '/search?q=学校', '/lookups', '/journal', '/grammar', '/notebook', '/plan', '/practice', '/stats', '/courses', '/settings?tab=study', '/settings?tab=notifications', '/'];
+/** Rounds over ROUTES. */
+const ROUNDS = 4;
+/**
+ * Event listeners the last rounds may hold beyond the first (after a garbage collection; measured: 144 after every
+ * round, once 203 when the collection left a page behind). One listener left per visit is 28 or more by round 3.
+ */
+const LISTENER_GROWTH = 20;
+
+test('a long session at 4x CPU: route changes answer, nothing piles up, Home goes quiet after it', async ({ page, context, learner }) => {
+	test.slow();
+	await addCards(learner, 'ja', WORDS.map((written) => ({ kind: 'vocab' as const, written })));
+	const cdp = await context.newCDPSession(page);
+	await cdp.send('Emulation.setCPUThrottlingRate', { rate: THROTTLE });
+	await cdp.send('Performance.enable');
+	// Live intervals and long timeouts, so a poll or retry loop that each visit starts again shows up.
+	await page.addInitScript(() => {
+		const live = new Set<number>();
+		const w = window as unknown as { qqLiveTimers: () => number };
+		const setI = window.setInterval.bind(window);
+		const clearI = window.clearInterval.bind(window);
+		const setT = window.setTimeout.bind(window);
+		const clearT = window.clearTimeout.bind(window);
+		window.setInterval = ((fn: TimerHandler, ms?: number, ...a: unknown[]) => {
+			const id = setI(fn, ms, ...a);
+			live.add(id);
+			return id;
+		}) as typeof window.setInterval;
+		window.clearInterval = ((id?: number) => {
+			if (id !== undefined) live.delete(id);
+			clearI(id);
+		}) as typeof window.clearInterval;
+		window.setTimeout = ((fn: TimerHandler, ms?: number, ...a: unknown[]) => {
+			let id = 0;
+			const run = typeof fn === 'function' ? (...b: unknown[]) => (live.delete(id), (fn as (...x: unknown[]) => unknown)(...b)) : fn;
+			id = setT(run, ms, ...a);
+			if ((ms ?? 0) >= 1000) live.add(id);
+			return id;
+		}) as typeof window.setTimeout;
+		window.clearTimeout = ((id?: number) => {
+			if (id !== undefined) live.delete(id);
+			clearT(id);
+		}) as typeof window.clearTimeout;
+		w.qqLiveTimers = () => live.size;
+	});
+	const api: number[] = [];
+	page.on('request', (req) => {
+		if (new URL(req.url()).pathname.startsWith('/api/')) api.push(Date.now());
+	});
+
+	await page.goto('/');
+	await expect(page.getByRole('heading', { level: 1, name: /^Good (morning|afternoon|evening)$/ })).toBeVisible({ timeout: 30_000 });
+	// After a garbage collection: listeners of pages that were left only count while something still holds them.
+	const listeners = async () => {
+		await cdp.send('HeapProfiler.collectGarbage');
+		await cdp.send('HeapProfiler.collectGarbage');
+		return (await cdp.send('Performance.getMetrics')).metrics.find((m) => m.name === 'JSEventListeners')?.value ?? 0;
+	};
+	const rounds: { listeners: number; timers: number; slowestMs: number; slowest: string }[] = [];
+	for (let round = 0; round < ROUNDS; round++) {
+		let slowestMs = 0;
+		let slowest = '';
+		for (const href of ROUTES) {
+			const at = Date.now();
+			// A client-side navigation, as a link in the app makes (the share-in lookup and a notification route too).
+			await page.evaluate((h) => {
+				const a = document.createElement('a');
+				a.href = h;
+				document.body.append(a);
+				a.click();
+				a.remove();
+			}, href);
+			const want = new URL(href, 'http://x');
+			await expect.poll(() => page.evaluate(() => location.pathname + location.search), { timeout: 5000 }).toBe(want.pathname + want.search);
+			await expect(page.getByRole('heading', { level: 1 }).first()).toBeVisible({ timeout: 5000 });
+			if (Date.now() - at > slowestMs) [slowestMs, slowest] = [Date.now() - at, href];
+		}
+		rounds.push({ listeners: await listeners(), timers: await page.evaluate(() => (window as unknown as { qqLiveTimers: () => number }).qqLiveTimers()), slowestMs, slowest });
+	}
+	// The last two rounds against the first: a pile-up grows every round, a page the collector kept once does not.
+	const first = rounds[0];
+	const settled = Math.min(...rounds.slice(-2).map((r) => r.listeners));
+	expect(settled, `event listeners after each round: ${JSON.stringify(rounds)}`).toBeLessThanOrEqual(first.listeners + LISTENER_GROWTH);
+	for (const r of rounds.slice(1)) expect(r.timers, `live intervals and long timeouts after each round: ${JSON.stringify(rounds)}`).toBeLessThanOrEqual(first.timers);
+	// Back on Home after the session: it goes quiet as after the first sign-in.
+	const homeAt = Date.now();
+	const quietFor = () => Date.now() - Math.max(homeAt, ...api);
+	try {
+		await expect.poll(quietFor, { timeout: SETTLE_MS, intervals: [500] }).toBeGreaterThanOrEqual(QUIET_MS);
+	} catch (err) {
+		throw new Error(`Home never went quiet after the session: ${api.filter((t) => t > Date.now() - QUIET_MS).length} API requests in the last ${QUIET_MS} ms\n${String(err)}`);
+	}
+	test.info().annotations.push({ type: 'long session (#352)', description: JSON.stringify(rounds) });
+});
