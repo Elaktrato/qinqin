@@ -170,10 +170,18 @@ func langsOf(files []string) []string {
 }
 
 // withCatalogue installs a test-only language for the duration of the test.
+// A real catalogue of that language comes back afterwards.
 func withCatalogue(t *testing.T, lang string, cat map[string]string) {
 	t.Helper()
+	prev, had := catalogues[lang]
 	catalogues[lang] = cat
-	t.Cleanup(func() { delete(catalogues, lang) })
+	t.Cleanup(func() {
+		if had {
+			catalogues[lang] = prev
+		} else {
+			delete(catalogues, lang)
+		}
+	})
 }
 
 func TestLanguageChoice(t *testing.T) {
@@ -183,8 +191,9 @@ func TestLanguageChoice(t *testing.T) {
 		{"", "de-AT,en;q=0.5", "de"},
 		{"en", "de", "en"},
 		{"de", "", "de"},
-		{"fr", "de", "en"}, // a stored language without a catalogue: en, not the header
-		{"", "fr, ja;q=0.5", "en"},
+		{"fr", "de", "en"},         // a stored language without a catalogue: en, not the header
+		{"", "fr, ja;q=0.5", "ja"}, // ja has a catalogue (#145)
+		{"", "fr, ko;q=0.5", "en"},
 	} {
 		if got := Language(c.setting, c.header); got != c.want {
 			t.Errorf("Language(%q, %q) = %q, want %q", c.setting, c.header, got, c.want)

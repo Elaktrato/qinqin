@@ -1,0 +1,23 @@
+{
+	"mail.emailChanged.body": "{site}のアカウントのメールアドレスが変更されました。\n\n今後、パスワードのリセット用リンクとログイン用コードは新しいアドレスに届きます。有効だったリセット用リンクは取り消されました。\n\nお心当たりがない場合は、あなたのログインセッションを使える誰かが変更しています。ログインして「設定」の「アカウント」を確認してください。ログインできない場合は、管理者にお問い合わせください。\n",
+	"mail.emailChanged.subject": "qinqinのメールアドレスが変更されました",
+	"mail.loginCode.body": "{site}のログイン用コードは次のとおりです。\n\n{code}\n\n有効期間は{minutes}分で、1回だけ使えます。\n\nお心当たりがない場合は、このメールを無視してください。コードは誰にも教えないでください。\n",
+	"mail.loginCode.subject": "qinqinのログイン用コード",
+	"mail.mfaCode.body": "{site}の2段階認証の確認コードは次のとおりです。\n\n{code}\n\n有効期間は{minutes}分で、1回だけ使えます。\n\nお心当たりがない場合は、誰かがあなたのパスワードを知っています。パスワードを変更し、このコードは無視してください。\n",
+	"mail.mfaCode.subject": "qinqinの2段階認証コード",
+	"mail.reminder.body": "{site}から学習のリマインダーをお送りします。\n\n{lines}\n\nqinqinを開く：{link}\n\n学習リマインダーをオンにしているため、このメールをお送りしています。次のリンクから、ワンクリックで配信を停止できます：{unsubscribe}\n\n「設定」の「通知」でも変更できます。\n",
+	"mail.reminder.subject": "qinqinの学習リマインダー",
+	"mail.reminderDue.body": "{count, plural, other {復習予定のカードが#枚あります。}}",
+	"mail.reminderGoal.body": "今日の1日の目標はまだ達成されていません。",
+	"mail.reminderPageAsk.body": "このアカウントへの学習リマインダーのメールを停止しますか？",
+	"mail.reminderPageButton.body": "メールを停止",
+	"mail.reminderPageDone.body": "停止しました。今後、学習リマインダーのメールは届きません。「設定」の「通知」で再びオンにできます。",
+	"mail.reminderStreak.body": "{count, plural, other {#日の連続記録が途切れそうです。記録を続けるには、今日学習してください。}}",
+	"mail.reminderTest.body": "これはテスト用のリマインダーです。メールでのリマインダーは正常に動作しています。",
+	"mail.reset.body": "{hours, plural, other {{site}のアカウントのパスワードのリセットが依頼されました。\n\n新しいパスワードを設定するには、#時間以内に次のリンクを開いてください。\n\n{link}\n\nお心当たりがない場合は、このメールを無視してください。リンクが使われない限り、何も変更されません。\n}}",
+	"mail.reset.subject": "qinqinのパスワードのリセット",
+	"mail.test.body": "これは{site}からのテストメッセージです。メールは正常に配信されています。\n\nお心当たりがない場合は、このメールを無視してください。サイトの管理者が送信したものです。\n",
+	"mail.test.subject": "qinqinのテストメッセージ",
+	"mail.verifyEmail.body": "次のコードで、{site}のアカウントのこのメールアドレスを確認してください。\n\n{code}\n\n有効期間は{minutes}分です。\n\nお心当たりがない場合は、このメールを無視してください。アドレスは未確認のままになります。\n",
+	"mail.verifyEmail.subject": "qinqinのメールアドレスの確認"
+}
