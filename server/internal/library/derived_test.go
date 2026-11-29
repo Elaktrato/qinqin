@@ -73,3 +73,24 @@ func TestDeleteRemovesDerivedFiles(t *testing.T) {
 		t.Fatalf("files remain: %d", n)
 	}
 }
+
+// TestWriteDerivedAfterDeleteWritesNothing: a read-next count that loaded a book before its delete and writes the
+// tally after it leaves no orphan file (ids are never reused, so no later delete would remove it).
+func TestWriteDerivedAfterDeleteWritesNothing(t *testing.T) {
+	f := setup(t)
+	s := f.Store
+	ctx := context.Background()
+	bk, err := s.Create(ctx, book(f.a, f.wa, "d1"), chapters())
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := s.Delete(ctx, f.a, bk.ID); err != nil {
+		t.Fatal(err)
+	}
+	if err := s.WriteDerived(f.a, bk.ID, library.DerivedTally, []byte(`{}`)); !errors.Is(err, library.ErrNotFound) {
+		t.Fatalf("write after the delete: %v, want ErrNotFound", err)
+	}
+	if n := countFiles(t, s.Dir); n != 0 {
+		t.Fatalf("files remain: %d", n)
+	}
+}
