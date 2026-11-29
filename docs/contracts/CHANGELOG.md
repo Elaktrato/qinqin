@@ -5,6 +5,22 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #298 — Journal: follow-up questions about a correction (contract 50)
+
+- **New fixture `journal/followups.json`** (Go `followups_contract_test.go`; web `followups.contract.test.ts`): the
+  limits (`questionRunes` 500, `answerRunes` 1500, `questionsPerThread` 5, `questionsPerDocument` 30), what an ask
+  accepts, the stored answer, the "not a mistake" marks, older versions, mistake counts and lenient reads.
+  `journal/README.md` "Follow-up questions".
+- **New routes** (signed in, `?workspace=`, no access tokens, not cached offline), for `entries/{id}` and
+  `conversations/{id}`: `GET /api/journal/{source}/followups`, `POST /api/journal/{source}/followups/ask`
+  `{annotationId, text, turnId, hideRomanisation?}` (one AI call with the learner's own key; a stored `turnId`
+  answers without a call; 409 `in_flight`, `thread_full`, `followups_full`, `no_review`, `review_changed`; 404
+  `annotation_not_found`; 413 `too_long`; 422 `empty`), `PUT /api/journal/{source}/followups/marks`
+  `{annotationId, notMistake}`.
+- **Deleted** with the entry, by a new review, when a conversation is discarded or saved, with the workspace and the
+  account. **Backup:** keyed rows `journal:followups:entry:<entryId>` and `journal:followups:conversation:<id>`
+  (`backup/README.md`).
+
 ## #351 — Lemmatizer: たり forms, stem auxiliaries, humble お〜する and でした (contract 49)
 
 - **Japanese rule table** (`lemma/ja.rules.json`, byte-identical to `server/internal/lemma/tables/ja.json` and

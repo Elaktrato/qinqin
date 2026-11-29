@@ -1,6 +1,6 @@
 # Journal documents (`/api/journal/*`)
 
-Issues #103, #185 and #199. The journal is a core feature with a per-user switch (`features/`). Its documents are
+Issues #103, #185, #199 and #298. The journal is a core feature with a per-user switch (`features/`). Its documents are
 typed storage of the server (`server/internal/journal/store.go`, migration 044), each scoped to one workspace
 of one user. None of them is in the paged pull; clients read and write them through these routes (every one
 takes `?workspace=<id>` of the caller: missing or not an integer is 400 `bad_request`, an unknown or foreign
@@ -25,7 +25,8 @@ a stored value that is no longer listed reads as `en`, and `guidance` (at most 2
 that length when read.
 
 A personal backup carries these documents in their keyed form (`journal:entry:<id>`, `journal:review:<entryId>`,
-`journal:suggestions`, `journal:settings`, `journal:conversation:<id>`; `backup/README.md`).
+`journal:suggestions`, `journal:settings`, `journal:conversation:<id>`, `journal:followups:entry:<entryId>`,
+`journal:followups:conversation:<id>`; `backup/README.md`).
 
 ## Conversations
 
@@ -70,6 +71,59 @@ same id, is dropped and counted.
 A client reads a conversation leniently (`reads`): an unknown level reads as `beginner`, a message of another role
 or without text is dropped, annotations that are not a list read as none, an annotation without a string `quote`
 is dropped and an unknown `kind` is a mistake.
+
+## Follow-up questions
+
+Issue #298: the learner asks about a correction. Every correction of a review and of a conversation's learner
+message has a thread; an entry's review also has one thread about the whole review. Typed storage (table
+`journal_followups`, migration 062): one **follow-ups document** per entry or conversation. Rules and cases:
+[`followups.json`](followups.json). Every route takes `?workspace=` as above, `{source}` is `entries/{id}` or
+`conversations/{id}`; none takes an access token, none is cached offline:
+
+| Route | Does |
+| --- | --- |
+| `GET /api/journal/{source}/followups` | the document; one with no threads and no marks when none is stored. 404 `not_found` when the entry or conversation is missing |
+| `POST /api/journal/{source}/followups/ask` `{annotationId, text, turnId, hideRomanisation?}` | one AI call with the learner's own key (the journal's `no_key`, rate limit, `in_flight` and provider errors); stores the question and the answer together, both marked with `turnId`, and answers the document. A stored `turnId` (a retry after a lost answer) answers the stored document without a call. A failed call stores nothing |
+| `PUT /api/journal/{source}/followups/marks` `{annotationId, notMistake}` | marks a `mistake` annotation as not a mistake (`true`) or clears the mark; answers the document |
+
+The document: `{source: "entry" | "conversation", sourceId, reviewAt, threads: [{annotationId, messages: [{seq,
+role: "learner" | "tutor", text, textHash, originalOk?, model?, provider?, turnId, createdAt}]}], notMistakes:
+[annotationId], updatedAt}`. `annotationId` is an annotation of the entry's current review (`a<n>`) or of a learner
+message of the conversation (`m<seq>a<n>`); `""` is the thread about the whole review (entries only). A thread's
+messages are numbered 1..n, a learner question and the tutor's answer in turns. `reviewAt` is the `createdAt` of
+the review the threads and marks belong to (`""` for a conversation). `textHash` is the `TextHash` of the text the
+question was about (the entry text when asked, or the learner message). `originalOk` is the model's judgement that
+the learner's original was fine; `model` and `provider` name who answered (AI, shown as such).
+
+Rules (`followups.json`):
+
+- **Limits** (`limits`): a question of at most `questionRunes` code points of plain text (blank is 422 `empty`, longer
+  413 `too_long`, control characters 400); `questionsPerThread` questions per thread (409 `thread_full`) and
+  `questionsPerDocument` per document (409 `followups_full`). `turnId` is required, `^[0-9A-Za-z_-]{1,64}$`.
+- **Asking** (`ask`): an entry needs its review (409 `no_review`); an `annotationId` that is not one of the review's or
+  the conversation's is 404 `annotation_not_found`; `""` on a conversation is 400. When the review was replaced while
+  the AI answered, nothing is stored and the answer is 409 `review_changed`.
+- **The answer** (`answers`): control characters other than line breaks and tabs go, the ends are trimmed, it is cut
+  to `answerRunes`; an empty one is the provider error `bad_reply` (422).
+- **What is sent:** the workspace language, the explanation language, the guidance, the entry text (capped at the
+  review's 5000 code points) or the learner message, the annotation (quote, correction, explanation, category,
+  kind), or for the whole-review thread every annotation and the overall summary, the thread so far, and whether
+  the learner hides romanisation (`hideRomanisation`: the model is asked to add none). Nothing else.
+- **Older versions** (`older`): a message is about an older version when its `textHash` is set and differs from the
+  hash of the entry's current text. The thread is kept and shown, marked as such.
+- **Not a mistake** (`marks`, `counts`): only a `mistake` can be marked (400 otherwise; clearing is always allowed).
+  A marked mistake no longer counts as a mistake wherever a client counts mistakes (the journal's margin, the
+  corrections button; a future mistake notebook source); a mark on an id that is no mistake counts nowhere.
+- **Deleted** with the entry, by a new review of the entry (a read returns only the document whose `reviewAt` is the
+  current review's), when the conversation is discarded or saved as an entry, with the workspace and the account.
+- **Backup:** `journal:followups:entry:<entryId>` and `journal:followups:conversation:<id>`, after the reviews and the
+  conversations. A restore keeps a document only when its entry has the review of `reviewAt` (or its conversation
+  was restored), every thread names an annotation of it (`""` only for an entry), its messages keep the live rules
+  (numbering, roles in turns, caps, a learner message without model and provider, the turn ids valid), and every
+  mark names a mistake; anything else is dropped and counted.
+- **Reads** (`reads`): a client reads leniently: an unknown source reads as `entry`, missing lists as empty, a thread
+  without a string `annotationId` and a message of another role or without text are dropped, a non-boolean
+  `originalOk` is absent, a mark that is not a string is dropped.
 
 ## Review documents
 
@@ -129,6 +183,7 @@ list-only / missing sections rather than dropping it. An annotation whose
 | `kind-resolve.json` | model kind → stored kind (trim, case fold, closed set, default mistake) | `server/internal/journal/resolve_contract_test.go` |
 | `review-docs.json` | stored document → what a client shows (kinds, legacy rows, bogus kinds, malformed fields, extra keys) | `apps/web/src/lib/features/journal/review.test.ts` |
 | `entries.json` | what `PUT` of an entry and of the settings accepts, the limits, the settings defaults and lenient reads | `server/internal/journal/entries_contract_test.go`, `apps/web/src/lib/features/journal/entries.contract.test.ts` |
+| `followups.json` | the limits of a follow-up thread, what an ask accepts, the stored answer, marks, older versions, mistake counts, lenient reads | `server/internal/journal/followups_contract_test.go`, `apps/web/src/lib/features/journal/followups/followups.contract.test.ts` |
 | `conversations.json` | the levels and limits of a conversation, what a start and a turn accept, the transcript of a saved one, lenient reads | `server/internal/journal/conversation_contract_test.go`, `apps/web/src/lib/features/journal/conversation/conversations.contract.test.ts` |
 
 Fixtures win over code. The server is the only writer of `kind`; every client

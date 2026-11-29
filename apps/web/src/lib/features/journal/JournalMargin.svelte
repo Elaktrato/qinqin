@@ -3,11 +3,14 @@
 	// The journal's margin (#103): topic ideas while writing, corrections
 	// after a review. Corrections are a list in text order; list-only and
 	// missing ones follow under their own headings. Unboxed, hairlines only.
+	// With `ask` (#298) the open correction shows its follow-up questions.
 	import { t } from '$lib/i18n';
 	import { correctionCounts, type Correction } from './corrections';
 	import CorrectionNote from './CorrectionNote.svelte';
 	import IdeasPanel from './IdeasPanel.svelte';
 	import type { AiGate } from './editorLogic';
+	import FollowupThread from './followups/FollowupThread.svelte';
+	import type { AskContext } from './followups/followupsState.svelte';
 
 	let {
 		mode,
@@ -18,7 +21,8 @@
 		gate,
 		onstart,
 		studyLang,
-		explanationLang
+		explanationLang,
+		ask
 	}: {
 		mode: 'ideas' | 'corrections';
 		corrections: Correction[];
@@ -29,9 +33,11 @@
 		onstart?: (title: string) => void;
 		studyLang: string;
 		explanationLang: string;
+		ask?: AskContext;
 	} = $props();
 
-	const counts = $derived(correctionCounts(corrections));
+	const marks = $derived(ask?.state.doc.notMistakes ?? []);
+	const counts = $derived(correctionCounts(corrections, marks));
 	const placed = $derived(corrections.filter((c) => c.state === 'placed'));
 	const listOnly = $derived(corrections.filter((c) => c.state === 'listOnly'));
 	const missing = $derived(corrections.filter((c) => c.state === 'missing'));
@@ -53,6 +59,22 @@
 	});
 </script>
 
+{#snippet thread(correction: Correction)}
+	{#if ask}
+		<FollowupThread
+			state={ask.state}
+			annotationId={correction.annotation.id}
+			kind={correction.kind}
+			currentText={ask.textOf(correction.annotation.id)}
+			available={ask.available}
+			banner={ask.banner}
+			providerNames={ask.providerNames}
+			{studyLang}
+			{explanationLang}
+		/>
+	{/if}
+{/snippet}
+
 <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
 <aside
 	class="margin"
@@ -71,7 +93,9 @@
 	{:else if mode === 'corrections'}
 		<h3 class="heading">{t('journal.margin.corrections', { count: placed.length + listOnly.length })}</h3>
 		{#if corrections.length > 0}
-			<p class="counts">{t('journal.margin.mistakes', { count: counts.mistakes })} · {t('journal.margin.suggestions', { count: counts.suggestions })}</p>
+			<p class="counts">{t('journal.margin.mistakes', { count: counts.mistakes })} · {t('journal.margin.suggestions', { count: counts.suggestions })}{counts.notMistakes > 0
+					? ` · ${t('journal.margin.notMistakes', { count: counts.notMistakes })}`
+					: ''}</p>
 		{:else}
 			<p class="hint">{t('journal.annotations.none')}</p>
 		{/if}
@@ -85,7 +109,11 @@
 						{explanationLang}
 						{studyLang}
 						id={`correction-${correction.annotation.id}`}
+						notMistake={marks.includes(correction.annotation.id)}
 					/>
+					{#if ask && openId === correction.annotation.id}
+						{@render thread(correction)}
+					{/if}
 				{/each}
 			</div>
 		{/if}
@@ -100,7 +128,11 @@
 						{explanationLang}
 						{studyLang}
 						id={`correction-${correction.annotation.id}`}
+						notMistake={marks.includes(correction.annotation.id)}
 					/>
+					{#if ask && openId === correction.annotation.id}
+						{@render thread(correction)}
+					{/if}
 				{/each}
 			</div>
 		{/if}
@@ -112,6 +144,9 @@
 					<li>
 						<span lang={studyLang}>{correction.annotation.quote} → {correction.annotation.correction}</span>
 						<p class="why" lang={explanationLang}>{correction.annotation.explanation}</p>
+						{#if ask && ask.state.thread(correction.annotation.id).messages.length > 0}
+							{@render thread(correction)}
+						{/if}
 					</li>
 				{/each}
 			</ul>

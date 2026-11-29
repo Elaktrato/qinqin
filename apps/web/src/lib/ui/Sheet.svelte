@@ -85,6 +85,11 @@
 
 	function down(e: PointerEvent, handle: boolean): void {
 		if (e.isPrimary === false) return;
+		// Selecting text in a field (a follow-up question, #298) never pages the sheet.
+		if (!handle && editable(e.target)) {
+			start = null;
+			return;
+		}
 		start = { x: e.clientX, y: e.clientY, at: performance.now(), id: e.pointerId };
 		if (handle) {
 			dragging = true;
