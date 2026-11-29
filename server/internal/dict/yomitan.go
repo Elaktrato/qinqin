@@ -197,8 +197,10 @@ func importYomitan(ctx context.Context, sqlDB *sql.DB, p *pack.Pack) (Result, er
 		if err != nil {
 			return err
 		}
-		if !ok {
-			if id, err = store.PutTx(ctx, tx, bareCharacter(m.Language, k.Character), 0); err != nil {
+		if !ok { // a character no other pack has: local, keyed like the file's words
+			e := bareCharacter(m.Language, k.Character)
+			e.Key = lexicon.LocalCharacterKey(m.ID, k.Character)
+			if id, err = store.PutTx(ctx, tx, e, 0); err != nil {
 				return err
 			}
 		}

@@ -9,10 +9,18 @@ import (
 	"strings"
 )
 
-// LocalKeyPrefix starts the key of a word entry a Yomitan dictionary made
+// LocalKeyPrefix starts the key of a word or character entry a Yomitan dictionary made
 // (docs/contracts/yomitan/README.md, "Headwords"): y:<packId>:<expression>|<reading>.
 // The data packages leave such entries out.
 const LocalKeyPrefix = "y:"
+
+// LocalCharacterKey is the key of the character entry dictionary packID
+// makes for a kanji row of a character no other pack has: local like its
+// words, so no filter of LocalKeyPrefix lets the local file's character set
+// out. A later re-import finds it again by this key.
+func LocalCharacterKey(packID, character string) string {
+	return LocalKeyPrefix + packID + ":" + character
+}
 
 // LocalKey is the key of the word entry dictionary packID makes for a
 // headword it does not find.

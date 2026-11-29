@@ -87,6 +87,10 @@ func TestLocalYomitanDictionaryIsInNoPackage(t *testing.T) {
 	if n := p.count(t, `SELECT COUNT(*) FROM entries WHERE ext_key LIKE 'y:%'`); n != 0 {
 		t.Errorf("%d headwords the local pack made", n)
 	}
+	// 猫 is a character only the local file's kanji bank has: no entry for it.
+	if n := p.count(t, `SELECT COUNT(*) FROM entries e JOIN forms f ON f.entry_id = e.id WHERE e.kind = 'character' AND f.text = '猫'`); n != 0 {
+		t.Errorf("%d character entries only the local pack made", n)
+	}
 	if n := p.count(t, `SELECT COUNT(*) FROM senses WHERE glosses LIKE '%nekomata%' OR glosses LIKE '%schoolhouse%' OR glosses LIKE '%cat%'`); n != 0 {
 		t.Errorf("%d senses of the local pack", n)
 	}

@@ -89,8 +89,8 @@ earlier rows. The senses of a dictionary on an entry keep the order of the rows.
 ## Kanji rows (`mapping.json`, `kanji`)
 
 Format 3: `[character, onyomi, kunyomi, tags, meanings, stats]`; format 1 and 2: `[character, onyomi, kunyomi, tags,
-...meanings]`. The character must be one character (`character`). A row adds one sense to the character entry (a bare
-one is made when there is none): its meanings as glosses, its tags as `tags`, and `rich.info`: `onyomi` and `kunyomi`
+...meanings]`. The character must be one character (`character`). A row adds one sense to the character entry (when
+there is none, the row makes a bare one with key `y:<packId>:<character>`, local like the file's words): its meanings as glosses, its tags as `tags`, and `rich.info`: `onyomi` and `kunyomi`
 (the space-separated readings joined by `, `; absent when empty), one `stat` per stats key in key order (`label`: the
 tag bank's notes of the key, else the key) and `freq` (the first `kanji_meta` `freq` row of the character: its
 `displayValue`, else its value). The readings are not the entry's readings.

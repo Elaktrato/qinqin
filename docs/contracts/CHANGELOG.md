@@ -31,6 +31,8 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   linear time inside the import. Two new cases in `structured-content.json`.
 - **Limits:** the content hash of an upload reads within the 2 GiB total and a picture candidate at most 4 MiB, so
   members nothing else opens no longer get past the read budget.
+- **Kanji rows:** a character no other pack has gets a local entry keyed `y:<packId>:<character>` (it was keyed by the
+  character), so the lexicon package and the anonymous filters leave the file's character set out like its words.
 
 ## #299 — Yomitan dictionaries as local packs (contract 51)
 
