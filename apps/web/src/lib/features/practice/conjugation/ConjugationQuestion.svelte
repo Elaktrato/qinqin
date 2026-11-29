@@ -10,7 +10,7 @@
 	import { Button, Field } from '$lib/ui';
 	import { useRomanisation } from '$lib/languages/useRomanisation';
 	import type { DrillQuestionProps } from '../types';
-	import { checkTyped, produceChoices, recogniseChoices, shownAnswer, type Verdict } from './check';
+	import { checkTyped, normaliseAnswer, produceChoices, recogniseChoices, shownAnswer, type Verdict } from './check';
 	import { submitsAnswer } from './ime';
 	import { formLabel } from './labels';
 	import type { ConjugationItemData } from './items';
@@ -29,6 +29,8 @@
 	let composing = $state(false);
 	let choosing = $state(false);
 	let verdict = $state<Verdict | null>(null);
+	// An empty answer is refused ("type first"), never graded, as in the counter and tone-pair questions.
+	let problem = $state('');
 	let picked = $state('');
 	let field = $state<HTMLInputElement | HTMLTextAreaElement | undefined>();
 	let produceOptions = $state<string[]>([]);
@@ -42,6 +44,7 @@
 		composing = false;
 		choosing = false;
 		verdict = null;
+		problem = '';
 		picked = '';
 		produceOptions = produceChoices(d.word, d.form, Math.random);
 		recognise = recogniseChoices(d.word, d.form, Math.random);
@@ -55,6 +58,11 @@
 
 	function check(): void {
 		if (answered || verdict !== null) return;
+		if (normaliseAnswer(typed) === '') {
+			problem = t('practice.conjugation.typeFirst');
+			return;
+		}
+		problem = '';
 		verdict = checkTyped(typed, answers);
 		onAnswer({ mode: 'produce', grade: verdict === 'wrong' ? 1 : 3 });
 	}
@@ -123,6 +131,7 @@
 					<Button variant="primary" onclick={check}>{t('practice.conjugation.check')}</Button>
 					<Button onclick={() => (choosing = true)}>{t('practice.conjugation.showChoices')}</Button>
 				</div>
+				<p class="problem">{#if problem}<span role="alert">{problem}</span>{/if}</p>
 			{/if}
 		</div>
 	{/if}
@@ -189,6 +198,10 @@
 		display: grid;
 		gap: var(--space-2);
 		min-width: 0;
+	}
+	.problem {
+		margin: 0;
+		min-height: 1lh;
 	}
 	.verdict {
 		margin: 0;

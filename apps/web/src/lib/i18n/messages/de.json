@@ -1992,6 +1992,7 @@
 	"practice.conjugation.right": "Richtig.",
 	"practice.conjugation.showChoices": "Auswahl zeigen",
 	"practice.conjugation.title": "Konjugation",
+	"practice.conjugation.typeFirst": "Tippe zuerst die Form ein.",
 	"practice.conjugation.wrong": "Nicht ganz. Die Antwort ist {answer}.",
 	"practice.conjugation.wrongForm": "Nicht ganz. Richtig ist: {form}.",
 	"practice.counterReadings.accepted": "Richtig. Die Standardlesung ist {answer}.",

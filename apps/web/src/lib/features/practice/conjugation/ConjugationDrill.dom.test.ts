@@ -192,6 +192,25 @@ describe('the conjugation drill', () => {
 		await waitFor(() => expect(recorded[0]?.payload).toEqual({ item: '7:past', mode: 'produce', grade: 1 }));
 	});
 
+	it('an empty answer is refused, not graded: nothing is recorded and the field keeps its focus', async () => {
+		open({ conjugation: { families: { polite: false, 'polite-past': false, negative: false, 'te-form': false } } }, [answer(1, '7:past', 3)]);
+		show('conjugation');
+		const field = (await screen.findByLabelText('Your answer')) as HTMLInputElement;
+		await waitFor(() => expect(document.activeElement).toBe(field));
+		await fireEvent.keyDown(field, { key: 'Enter', keyCode: 13 });
+		expect((await screen.findByRole('alert')).textContent).toBe('Type the form first.');
+		await fireEvent.input(field, { target: { value: '  ' } });
+		await fireEvent.click(screen.getByRole('button', { name: 'Check' }));
+		expect(screen.queryByRole('status')).toBeNull();
+		expect(recorded).toHaveLength(0);
+		expect(field.readOnly).toBe(false);
+		// A typed answer clears the problem.
+		await fireEvent.input(field, { target: { value: 'たべなかった' } });
+		await fireEvent.click(screen.getByRole('button', { name: 'Check' }));
+		await waitFor(() => expect(recorded[0]?.payload).toEqual({ item: '7:past', mode: 'produce', grade: 3 }));
+		expect(screen.queryByRole('alert')).toBeNull();
+	});
+
 	it('has no items with every family off', async () => {
 		open({ conjugation: { families: { polite: false, 'polite-past': false, negative: false, past: false, 'te-form': false } } });
 		show('');

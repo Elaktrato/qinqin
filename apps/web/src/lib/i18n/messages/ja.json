@@ -1992,6 +1992,7 @@
 	"practice.conjugation.right": "正解。",
 	"practice.conjugation.showChoices": "選択肢を表示",
 	"practice.conjugation.title": "活用",
+	"practice.conjugation.typeFirst": "先に活用形を入力してください。",
 	"practice.conjugation.wrong": "不正解。正解は{answer}です。",
 	"practice.conjugation.wrongForm": "不正解。これは{form}です。",
 	"practice.counterReadings.accepted": "正解。標準の読みは{answer}です。",
