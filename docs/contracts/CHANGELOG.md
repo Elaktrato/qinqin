@@ -106,6 +106,8 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   (rule `aids/word-map`; Go `lexicon/compounds_contract_test.go` for `compounds`, web `aids/wordMap.test.ts` for
   `map`): which characters, how many words, their order, and how a client builds the map's branches (compounds,
   related, opposites, look-alikes) and its text alternative.
+- **Compounds** (review fix): a word without a live sense of an installed dictionary (an uninstalled dictionary's,
+  or a headword a local file dropped on re-import) is no compound, as lookup already hides it.
 
 ## #183 — read next: the count, the figures, the route and the suggestion rule (contract 47)
 
