@@ -82,6 +82,11 @@
 		onAnswer({ mode: 'recognise', grade: verdict === 'wrong' ? 1 : 3 });
 	}
 
+	// A tap on Check leaves the focus in the field (the phone keyboard stays up).
+	function keepFieldFocus(event: PointerEvent): void {
+		if (document.activeElement === field) event.preventDefault();
+	}
+
 	function onkeydown(event: KeyboardEvent): void {
 		if (!submitsAnswer(event, composing)) return;
 		event.preventDefault();
@@ -128,7 +133,7 @@
 			/>
 			{#if !answered}
 				<div class="actions">
-					<Button variant="primary" onclick={check}>{t('practice.conjugation.check')}</Button>
+					<Button variant="primary" onpointerdown={keepFieldFocus} onclick={check}>{t('practice.conjugation.check')}</Button>
 					<Button onclick={() => (choosing = true)}>{t('practice.conjugation.showChoices')}</Button>
 				</div>
 				<p class="problem">{#if problem}<span role="alert">{problem}</span>{/if}</p>

@@ -211,6 +211,15 @@ describe('the conjugation drill', () => {
 		expect(screen.queryByRole('alert')).toBeNull();
 	});
 
+	it('a tap on Check leaves the focus in the field (the phone keyboard stays up)', async () => {
+		open({ conjugation: { families: { polite: false, 'polite-past': false, negative: false, 'te-form': false } } }, [answer(1, '7:past', 3)]);
+		show('conjugation');
+		const field = (await screen.findByLabelText('Your answer')) as HTMLInputElement;
+		await waitFor(() => expect(document.activeElement).toBe(field));
+		await fireEvent.input(field, { target: { value: 'たべなかった' } });
+		expect(await fireEvent.pointerDown(screen.getByRole('button', { name: 'Check' }))).toBe(false);
+	});
+
 	it('has no items with every family off', async () => {
 		open({ conjugation: { families: { polite: false, 'polite-past': false, negative: false, past: false, 'te-form': false } } });
 		show('');
