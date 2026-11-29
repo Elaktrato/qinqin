@@ -2130,7 +2130,7 @@
 	"reader.addon.options.server.title": "Your server",
 	"reader.addon.options.signOut": "Forget the token",
 	"reader.addon.options.title": "Lookup add-on",
-	"reader.addon.options.token.hint": "On your server, make an access token with read and write access and no workspace limit (Account, Access tokens). You can revoke it there at any time. Never enter your password here.",
+	"reader.addon.options.token.hint": "On your server, make an access token with read and write access and no workspace limit (Settings, Account, Access tokens). You can revoke it there at any time. Never enter your password here.",
 	"reader.addon.options.token.label": "Access token",
 	"reader.addon.options.trigger.alt": "Alt (Option)",
 	"reader.addon.options.trigger.ctrl": "Ctrl",

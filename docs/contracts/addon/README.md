@@ -59,8 +59,11 @@ operator adds it to the list.
 ## The frame messages (`messages.json`)
 
 The content script (in the page) and the frame (the add-on's `frame.html` in an iframe the content script adds)
-talk through `postMessage`, the frame checking that a message comes from its parent and the content script that it
-comes from the frame's window. Every message is `{"qinqin": 1, "type": ..., ...}`; a message of another shape is
+talk over a private `MessageChannel`. The content script opens the frame at `frame.html#<key>` (16 random bytes,
+hex) and, once it has loaded, posts `{"qinqin": 1, "type": "connect", "key": <key>}` with one `MessagePort` to the
+frame's window, targeted at the add-on's origin. The frame takes the first such message that comes from its parent
+with its own key and ignores every other (the page cannot read the frame's URL, so it cannot forge the key); after
+that both sides only read their port, never `window` messages. Every message on the port is `{"qinqin": 1, "type": ..., ...}`; a message of another shape is
 ignored. `messages.json` lists valid and invalid messages of each type; `parseFrameMessage` and
 `parsePageMessage` (`addon/protocol.ts`) decode them.
 

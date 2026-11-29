@@ -28,6 +28,7 @@
 - [Your data](Your-data)
 - [Install and offline](Install-and-offline)
 - [The Android app](Android)
+- [Browser add-on](Browser-Add-on)
 
 **Running a server**
 

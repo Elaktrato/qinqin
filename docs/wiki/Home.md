@@ -20,6 +20,7 @@ This wiki has five parts. Pick the one that matches why you are here.
 - [Your data: export and restore](Your-data)
 - [Install as an app and study offline](Install-and-offline)
 - [The Android app](Android): the web app of your own server in a native shell.
+- [Browser add-on](Browser-Add-on): the reader's lookup popup on any web page, in Chrome, Edge and Firefox.
 
 ## Running a server
 
