@@ -1,0 +1,217 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import type { AddonBrowser } from './browserApi';
+import { HOVER_DEBOUNCE_MS, PageAgent, inRects, randomKey } from './pageAgent';
+import { pageMessage, type FrameMessage } from './protocol';
+import { DEFAULT_SETTINGS, type AddonSettings } from './settings';
+
+// The content script (#58): only a trigger-key hover over page text reaches the frame, and what crosses is the
+// hovered sentence and nothing else. jsdom has no layout, so the caret under the pointer is given.
+
+const FRAME_URL = 'chrome-extension://keaehilnhkohflebpfgbkgehngcoecpg/';
+const SIGNED_IN: AddonSettings = { server: 'https://qinqin.example', token: 'qq_fake_token_for_tests', workspaceId: 3, trigger: 'shift' };
+
+function browser(): AddonBrowser {
+	return {
+		loadSettings: async () => SIGNED_IN,
+		saveSettings: async () => undefined,
+		onSettingsChange: () => () => undefined,
+		url: (path) => `${FRAME_URL}${path}`
+	};
+}
+
+function move(opts: { shift?: boolean; alt?: boolean; ctrl?: boolean; type?: string; x?: number; y?: number } = {}): void {
+	const e = new MouseEvent('pointermove', {
+		clientX: opts.x ?? 50,
+		clientY: opts.y ?? 50,
+		shiftKey: opts.shift ?? false,
+		altKey: opts.alt ?? false,
+		ctrlKey: opts.ctrl ?? false,
+		bubbles: true
+	});
+	Object.defineProperty(e, 'pointerType', { value: opts.type ?? 'mouse' });
+	window.dispatchEvent(e);
+}
+
+describe('PageAgent', () => {
+	let iframes: HTMLIFrameElement[];
+	let stop: (() => void) | null;
+	let caret: { node: Node; offset: number } | null;
+
+	beforeEach(() => {
+		vi.useFakeTimers();
+		iframes = [];
+		stop = null;
+		document.body.innerHTML = '<p id="a">私は学校に行きます。</p><p id="b">毎朝、<b>水</b>を飲みます。それから出かけます。</p>';
+		caret = { node: document.querySelector('b')!.firstChild!, offset: 0 };
+		const create = document.createElement.bind(document);
+		vi.spyOn(document, 'createElement').mockImplementation(((tag: string, options?: ElementCreationOptions) => {
+			const el = create(tag, options);
+			if (el instanceof HTMLIFrameElement) iframes.push(el);
+			return el;
+		}) as typeof document.createElement);
+		// jsdom has no layout: every range has an empty box.
+		if (!Range.prototype.getBoundingClientRect) {
+			Range.prototype.getBoundingClientRect = () => ({ left: 0, top: 0, width: 0, height: 0 }) as DOMRect;
+		}
+	});
+
+	afterEach(() => {
+		stop?.();
+		vi.restoreAllMocks();
+		vi.useRealTimers();
+		document.body.innerHTML = '';
+		document.querySelectorAll('qinqin-addon').forEach((el) => el.remove());
+	});
+
+	function start(settings: AddonSettings = SIGNED_IN): PageAgent {
+		const agent = new PageAgent(browser(), window, settings, () => caret);
+		stop = agent.start();
+		return agent;
+	}
+
+	/** Connects the frame as frame.ts does (the port sent with the key) and returns what reaches it. */
+	async function connect(): Promise<{ received: FrameMessage[]; key: string; port: MessagePort }> {
+		expect(iframes).toHaveLength(1);
+		const iframe = iframes[0];
+		const url = new URL(iframe.src);
+		expect(`${url.protocol}//${url.host}${url.pathname}`).toBe(`chrome-extension://keaehilnhkohflebpfgbkgehngcoecpg/frame.html`);
+		const key = url.hash.slice(1);
+		let port: MessagePort | null = null;
+		let target = '';
+		// jsdom gives an iframe in a shadow root no window: the frame's window is a stand-in.
+		const postMessage = (message: unknown, origin: string, transfer?: Transferable[]): void => {
+			expect(message).toEqual({ qinqin: 1, type: 'connect', key });
+			target = origin;
+			port = transfer![0] as MessagePort;
+		};
+		Object.defineProperty(iframe, 'contentWindow', { value: { postMessage } });
+		iframe.dispatchEvent(new Event('load'));
+		expect(target).toBe('chrome-extension://keaehilnhkohflebpfgbkgehngcoecpg');
+		const received: FrameMessage[] = [];
+		port!.onmessage = (e) => received.push(e.data as FrameMessage);
+		vi.useRealTimers();
+		await new Promise((r) => setTimeout(r, 20));
+		return { received, key, port: port! };
+	}
+
+	it('does nothing before it is set up', () => {
+		start({ ...DEFAULT_SETTINGS });
+		move({ shift: true });
+		vi.advanceTimersByTime(HOVER_DEBOUNCE_MS * 2);
+		expect(iframes).toHaveLength(0);
+		expect(document.querySelector('qinqin-addon')).toBeNull();
+	});
+
+	it('does not look up without the trigger key, or for a touch or pen', () => {
+		start();
+		move();
+		move({ alt: true });
+		move({ shift: true, type: 'touch' });
+		vi.advanceTimersByTime(HOVER_DEBOUNCE_MS * 2);
+		expect(iframes).toHaveLength(0);
+	});
+
+	it('sends the frame the hovered sentence and offset only, after the hover debounce', async () => {
+		start();
+		move({ shift: true });
+		vi.advanceTimersByTime(HOVER_DEBOUNCE_MS - 1);
+		expect(iframes).toHaveLength(0);
+		vi.advanceTimersByTime(1);
+		expect(document.querySelector('qinqin-addon')).not.toBeNull();
+		const { received, key } = await connect();
+		expect(key).toMatch(/^[0-9a-f]{32}$/);
+		expect(received).toEqual([{ qinqin: 1, type: 'point', sentence: '毎朝、水を飲みます。', offset: 3, anchor: { x: 0, y: 0, w: 0, h: 0 } }]);
+		expect(JSON.stringify(received)).not.toContain('私は');
+		expect(JSON.stringify(received)).not.toContain('それから');
+	});
+
+	it('the trigger key is the one set: Alt, or none for plain hover', async () => {
+		start({ ...SIGNED_IN, trigger: 'alt' });
+		move({ shift: true });
+		vi.advanceTimersByTime(HOVER_DEBOUNCE_MS);
+		expect(iframes).toHaveLength(0);
+		move({ alt: true });
+		vi.advanceTimersByTime(HOVER_DEBOUNCE_MS);
+		expect(iframes).toHaveLength(1);
+		stop?.();
+		iframes = [];
+		start({ ...SIGNED_IN, trigger: 'none' });
+		move({ ctrl: true });
+		vi.advanceTimersByTime(HOVER_DEBOUNCE_MS);
+		expect(iframes).toHaveLength(0);
+		move();
+		vi.advanceTimersByTime(HOVER_DEBOUNCE_MS);
+		expect(iframes).toHaveLength(1);
+	});
+
+	it('a hover off page text, or in a form field, tells the frame there is no word', async () => {
+		start();
+		move({ shift: true });
+		vi.advanceTimersByTime(HOVER_DEBOUNCE_MS);
+		const { received } = await connect();
+		received.length = 0;
+		document.body.insertAdjacentHTML('beforeend', '<textarea>秘密の下書き</textarea>');
+		caret = { node: document.querySelector('textarea')!.firstChild!, offset: 1 };
+		vi.useFakeTimers();
+		move({ shift: true });
+		vi.advanceTimersByTime(HOVER_DEBOUNCE_MS);
+		vi.useRealTimers();
+		await new Promise((r) => setTimeout(r, 20));
+		expect(received).toEqual([{ qinqin: 1, type: 'noWord' }]);
+	});
+
+	it('Escape and a scroll close an open popup; messages from the page itself are ignored', async () => {
+		start();
+		move({ shift: true });
+		vi.advanceTimersByTime(HOVER_DEBOUNCE_MS);
+		const { received, port } = await connect();
+		received.length = 0;
+		// A message on the window (anyone can post one) is not the frame's port.
+		window.postMessage(pageMessage({ type: 'shown', start: 0, end: 1 }), '*');
+		await new Promise((r) => setTimeout(r, 20));
+		window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+		await new Promise((r) => setTimeout(r, 20));
+		expect(received).toEqual([], 'no popup open yet: nothing to close');
+		port.postMessage(pageMessage({ type: 'shown', start: 3, end: 4 }));
+		await new Promise((r) => setTimeout(r, 20));
+		window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+		window.dispatchEvent(new Event('scroll'));
+		await new Promise((r) => setTimeout(r, 20));
+		expect(received).toEqual([
+			{ qinqin: 1, type: 'close' },
+			{ qinqin: 1, type: 'close' }
+		]);
+	});
+
+	it('the iframe takes pointer events only over a popup', async () => {
+		start();
+		move({ shift: true });
+		vi.advanceTimersByTime(HOVER_DEBOUNCE_MS);
+		const { port } = await connect();
+		const iframe = iframes[0];
+		expect(iframe.style.pointerEvents).toBe('none');
+		port.postMessage(pageMessage({ type: 'shown', start: 3, end: 4 }));
+		port.postMessage(pageMessage({ type: 'popups', rects: [{ x: 100, y: 100, w: 200, h: 100 }] }));
+		await new Promise((r) => setTimeout(r, 20));
+		move({ x: 150, y: 150 });
+		expect(iframe.style.pointerEvents).toBe('auto');
+		port.postMessage(pageMessage({ type: 'left' }));
+		await new Promise((r) => setTimeout(r, 20));
+		expect(iframe.style.pointerEvents).toBe('none');
+	});
+});
+
+describe('inRects and randomKey', () => {
+	it('inRects is inclusive at the top left and exclusive at the bottom right', () => {
+		const rects = [{ x: 10, y: 10, w: 10, h: 10 }];
+		expect(inRects(rects, 10, 10)).toBe(true);
+		expect(inRects(rects, 19.9, 19.9)).toBe(true);
+		expect(inRects(rects, 20, 15)).toBe(false);
+		expect(inRects([], 0, 0)).toBe(false);
+	});
+	it('randomKey is hex of the given length, different each time', () => {
+		expect(randomKey()).toMatch(/^[0-9a-f]{32}$/);
+		expect(randomKey(4)).toMatch(/^[0-9a-f]{8}$/);
+		expect(randomKey()).not.toBe(randomKey());
+	});
+});

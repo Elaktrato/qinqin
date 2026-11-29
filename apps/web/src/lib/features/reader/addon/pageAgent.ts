@@ -26,6 +26,9 @@ export function randomKey(bytes = 16): string {
 	return [...a].map((b) => b.toString(16).padStart(2, '0')).join('');
 }
 
+/** The caret before the character under a viewport point (dom.ts caretUnderPoint; tests give their own). */
+export type CaretAt = (x: number, y: number) => { node: Node; offset: number } | null;
+
 interface Hovered {
 	page: PageRuns;
 	cut: PageCut;
@@ -45,11 +48,13 @@ export class PageAgent {
 	#host: HTMLElement | null = null;
 	/** Messages sent before the frame's port is connected. */
 	#queue: FrameMessage[] = [];
+	#caretAt: CaretAt;
 
-	constructor(browser: AddonBrowser, win: Window, settings: AddonSettings) {
+	constructor(browser: AddonBrowser, win: Window, settings: AddonSettings, caretAt: CaretAt = caretUnderPoint) {
 		this.#browser = browser;
 		this.#win = win;
 		this.#settings = settings;
+		this.#caretAt = caretAt;
 	}
 
 	/** Whether the add-on is set up: a server, a token and a workspace. */
@@ -116,7 +121,7 @@ export class PageAgent {
 	}
 
 	#probe(x: number, y: number): void {
-		const caret = caretUnderPoint(x, y);
+		const caret = this.#caretAt(x, y);
 		const node = caret?.node;
 		if (!caret || !(node instanceof Text) || this.#inOwnHost(node)) return this.#noWord();
 		const page = pageRuns(node);
@@ -168,7 +173,10 @@ export class PageAgent {
 		doc.documentElement.appendChild(host);
 		this.#host = host;
 		this.#iframe = iframe;
-		const target = new URL(this.#browser.url('')).origin;
+		// Not URL.origin: the URL standard gives a non-special scheme (chrome-extension:, moz-extension:) an opaque
+		// origin, which some engines follow.
+		const base = new URL(this.#browser.url(''));
+		const target = `${base.protocol}//${base.host}`;
 		iframe.addEventListener('load', () => {
 			const channel = new MessageChannel();
 			channel.port1.onmessage = (e) => this.#receive(e.data);
