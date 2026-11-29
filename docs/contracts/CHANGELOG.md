@@ -15,6 +15,12 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   `postMessage` shapes between the content script and the add-on's frame; only the hovered sentence crosses.
 - **`GET /api/lookup` and every other token route** now answer an allowed add-on origin with
   `Access-Control-Allow-Origin`; nothing changes for requests without an `Origin` or from web pages.
+- **Review fixes** (`addon/README.md` "The frame key", "What leaves the page"): the frame starts only for a key the
+  add-on's content script registered with its background (`registerFrame`/`claimFrame`, once, 30 s, same tab), so a
+  page that embeds `frame.html` itself gets nothing; Chromium loads `frame.html` only by its dynamic URL; the content
+  script gets `pageSettings` (set up or not, the trigger) instead of the stored settings, so the token never enters a
+  web page; the reader's automatic sentence saving never runs in the add-on; the transport refuses percent-encoded
+  dot segments.
 
 ## #299 — line breaks of plain-text Yomitan glosses (contract 52)
 
@@ -23,6 +29,16 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   whose glosses put the headword line and the numbered senses on separate lines. New case in `mapping.json`.
 - **`GET /api/entries/{id}`:** an anonymous caller gets 404 for a headword a local dictionary made (`y:` key); it got
   the headword's forms and readings without senses, so walking the ids gave the dictionary's headword list away.
+- **Level and sentence packs** never resolve a word to a `y:` headword (a word only a local dictionary has is skipped):
+  a signed-out `GET /api/schemes/{id}/entries` answered such members, and the levels package named entries the
+  lexicon package leaves out.
+- **`yomitan/structured-content`:** an element outside the whitelist and a list directly in a list count as a level
+  of the 24-level limit, and what lies beyond it becomes its text in one pass, so a deeply nested item is sanitised in
+  linear time inside the import. Two new cases in `structured-content.json`.
+- **Limits:** the content hash of an upload reads within the 2 GiB total and a picture candidate at most 4 MiB, so
+  members nothing else opens no longer get past the read budget.
+- **Kanji rows:** a character no other pack has gets a local entry keyed `y:<packId>:<character>` (it was keyed by the
+  character), so the lexicon package and the anonymous filters leave the file's character set out like its words.
 
 ## #299 — Yomitan dictionaries as local packs (contract 51)
 
@@ -98,6 +114,8 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   (rule `aids/word-map`; Go `lexicon/compounds_contract_test.go` for `compounds`, web `aids/wordMap.test.ts` for
   `map`): which characters, how many words, their order, and how a client builds the map's branches (compounds,
   related, opposites, look-alikes) and its text alternative.
+- **Compounds** (review fix): a word without a live sense of an installed dictionary (an uninstalled dictionary's,
+  or a headword a local file dropped on re-import) is no compound, as lookup already hides it.
 
 ## #183 — read next: the count, the figures, the route and the suggestion rule (contract 47)
 
@@ -176,6 +194,9 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   new book). The sample archive's sentence has one; `reject.json` adds two cases (an unlisted book, a malformed
   place).
 - **The reader** opens at `/reader/book/{bookId}/{chapter}?at={paragraph}:{start}-{end}`.
+- **A book deleted during a save** (review fix): the write itself stores the book only while it is still the
+  caller's, so a delete that commits between the check and the write leaves the source detached (title and place,
+  `bookId` null) instead of naming a gone book; the backup export writes `bookId` only for a book in the same archive.
 
 ## #231 — graded readers: the text format, the level rule and the catalogue (contract 42)
 

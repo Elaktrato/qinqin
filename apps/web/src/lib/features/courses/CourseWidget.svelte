@@ -11,7 +11,7 @@
 	import { WidgetLoad } from '$lib/widgets/widgetLoad.svelte';
 	import type { Course } from '$lib/api/courses';
 	import { NEXT_TEST } from '$lib/studycore/courseProgress';
-	import { workspaceCourse } from './courseData';
+	import { onCourseChange, workspaceCourse } from './courseData';
 	import { courseHome, type CourseHomeModel } from './home';
 	import { courseState } from './progress';
 	import { lessonLabel, titleText } from './roadmap';
@@ -50,7 +50,7 @@
 		const ws = workspace;
 		void load(ws === null ? null : { id: ws.id, language: ws.language });
 	});
-	// A finished lesson elsewhere (another tab, a sync) moves the next step.
+	// A finished lesson elsewhere (another tab, a sync) or a new course fill moves the next step.
 	$effect(() => {
 		const ws = workspace;
 		if (ws === null) return;
@@ -59,9 +59,12 @@
 		};
 		const offLog = session.events.onChange(again);
 		const offWrite = onStudyChange(session.study, again);
+		// A refresh behind brought a new course fill (or the course is gone).
+		const offCourse = onCourseChange(session, () => again(ws.id));
 		return () => {
 			offLog();
 			offWrite();
+			offCourse();
 		};
 	});
 

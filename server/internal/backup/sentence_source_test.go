@@ -3,6 +3,8 @@ package backup
 import (
 	"context"
 	"database/sql"
+	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 )
@@ -56,6 +58,41 @@ func TestRestoreMapsTheSentenceSourceToTheRestoredBook(t *testing.T) {
 	}
 }
 
+// A sentence that names a book the user no longer has (a row written
+// before the book check moved into the write) is exported without the book,
+// so the archive still opens: a dangling id would make Open refuse it all.
+func TestExportLeavesOutASourceBookThatIsGone(t *testing.T) {
+	a, err := Open(writeZip(t, sampleFiles(t), zopts{}))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer a.Close()
+	tg, _ := sampleTarget(t)
+	if _, _, err := Restore(context.Background(), deps(tg.baseWorld), tg.UID, 0, a, Options{}); err != nil {
+		t.Fatalf("Restore: %v", err)
+	}
+	if _, err := tg.DB.Exec(`INSERT INTO sentences (entry_id, source_pack, user_id, hanzi, pinyin, translation, updated_at,
+		source_kind, source_book_id, source_title, source_chapter, source_paragraph, source_start, source_end)
+		SELECT entry_id, '', user_id, '再见。', '', '', updated_at, 'book', 999999, 'Gone', 1, 2, 3, 4 FROM sentences
+		WHERE user_id = ? AND hanzi = '你好，世界。'`, tg.UID); err != nil {
+		t.Fatal(err)
+	}
+	data, _ := exportBytes(t, tg.baseWorld, tg.UID)
+	if !strings.Contains(string(mustUnzip(t, data)[PartName(NameSentences, 1)]),
+		`"source":{"kind":"book","bookId":null,"title":"Gone","chapter":1,"paragraph":2,"start":3,"end":4}`) {
+		t.Fatal("the export kept the gone book's id")
+	}
+	p := filepath.Join(t.TempDir(), "gone.zip")
+	if err := os.WriteFile(p, data, 0o644); err != nil {
+		t.Fatal(err)
+	}
+	back, err := Open(p)
+	if err != nil {
+		t.Fatalf("the export does not open: %v", err)
+	}
+	back.Close()
+}
+
 // An own sentence's AI translation mark (#184) goes into the backup and a
 // restore keeps it; a typed translation has none.
 func TestRestoreKeepsTheTranslationMark(t *testing.T) {
@@ -90,5 +127,39 @@ func TestRestoreKeepsTheTranslationMark(t *testing.T) {
 		if strings.Contains(line, "谢谢") && strings.Contains(line, "translationAi") {
 			t.Errorf("a typed translation carries a mark: %s", line)
 		}
+	}
+}
+
+// A restore removes the replaced books' derived files (the read-next tally,
+// library/derived.go) with their content: no later delete names those ids.
+func TestRestoreRemovesTheReplacedBooksDerivedFiles(t *testing.T) {
+	tg, _ := sampleTarget(t)
+	restore := func() {
+		t.Helper()
+		a, err := Open(writeZip(t, sampleFiles(t), zopts{}))
+		if err != nil {
+			t.Fatal(err)
+		}
+		defer a.Close()
+		if _, _, err := Restore(context.Background(), deps(tg.baseWorld), tg.UID, 0, a, Options{}); err != nil {
+			t.Fatalf("Restore: %v", err)
+		}
+	}
+	restore()
+	var book int64
+	if err := tg.DB.QueryRow(`SELECT id FROM library_books WHERE user_id = ?`, tg.UID).Scan(&book); err != nil {
+		t.Fatal(err)
+	}
+	dir := filepath.Join(tg.Data, "books", itoa(int(tg.UID)))
+	tally := filepath.Join(dir, itoa(int(book))+".tally.json")
+	if err := os.WriteFile(tally, []byte(`{}`), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	restore()
+	if _, err := os.Stat(filepath.Join(dir, itoa(int(book))+".json")); !os.IsNotExist(err) {
+		t.Fatalf("the replaced book's content stayed: %v", err)
+	}
+	if _, err := os.Stat(tally); !os.IsNotExist(err) {
+		t.Fatalf("the replaced book's tally stayed: %v", err)
 	}
 }

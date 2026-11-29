@@ -128,3 +128,9 @@ Four keys came from code changes that the Japanese review prompted, after this r
 („{title}“), `account.backup.unresolvedWord` ({word} ({details})), `reader.words.joinClauses` ({before}; {after}) and
 `stats.reviewsPerDay.dayToday` (… Wiederholungen, heute). They are short and follow the reviewed wording, but no
 teacher agent read them: look at them in the owner's review.
+
+## The review fix wave (2026-11-29)
+
+Two new keys, each read by both teacher agents (A and B, as above): `practice.conjugation.typeFirst` ("Tippe zuerst die
+Form ein.", OK by both) and `courses.player.testUnavailable` (both proposed "…nicht gestartet, und es wurde nichts
+gespeichert." for "…nicht gestartet und nichts wurde gespeichert."; applied).

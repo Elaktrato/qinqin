@@ -69,6 +69,7 @@
 					paragraph: isRoot ? info.paragraph || null : null,
 					// Where that paragraph is in a book: a saved sentence keeps it (#280).
 					place: isRoot ? (info.source ?? null) : null,
+					autoSave: info.autoSave ?? true,
 					hold,
 					stateLine
 				}

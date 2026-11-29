@@ -136,7 +136,8 @@ card of the word. A word is studied when the workspace has a live `vocab` card o
 - **The automatic mode** (`auto`): on when `reader.saveSentences` is `true` (anything else is off); it runs the plan
   for a result only when it is the root popup's first result (the look-up the history records) with its paragraph
   known, not a character, and the word had a vocab card when the popup opened. A word added in the same popup is not
-  saved twice.
+  saved twice. It never runs in the browser add-on (`addon/README.md`: a page sentence leaves only on the learner's
+  action).
 - **Removal** (`remove`): `DELETE /api/entries/{id}/sentences/{sentenceId}` deletes any own sentence (a tombstone);
   `?reason=` is for AI examples only (400 on another own sentence); pack sentences and other users' are 404. A
   client then tombstones the `sentence` cards of that sentence (every row with that `cardKey`) in each workspace of
@@ -187,7 +188,9 @@ Grammar lessons and conversations save no source.
   a source keeps it; a pack sentence gets none. A change moves `updatedAt` (the pull ships it). Clients that find the
   same own sentence without a source on the entry post again with the source, so the server adopts it.
 - **A deleted book** (`detach`): a book delete or a workspace delete sets `bookId` to `null` in the same transaction
-  and moves `updatedAt`; kind, title and place stay. Other users' sentences are never touched.
+  and moves `updatedAt`; kind, title and place stay. Other users' sentences are never touched. A save or an adopted
+  source whose book is deleted between the server's check and its write is stored the same way, without the book, and
+  a backup writes `bookId` only for a book it holds.
 - **The link** (`link`): `/reader/book/{bookId}/{chapter}?at={paragraph}:{start}-{end}`; none without a book or for
   another kind. **`at`** (`at`): `^\d+:\d+-\d+$` with `start < end ≤ 100000` and `paragraph ≤ 100000`, else ignored.
   The reader scrolls to the paragraph instead of the saved position, marks the word and saves the position from

@@ -8,7 +8,15 @@ export function companionNote(): string {
 	return t('study.offline.companion');
 }
 
-const COMPANION_KINDS: readonly StudyCardKind[] = ['sentence', 'writing', 'tone', 'reverse', 'cloze'];
+export const COMPANION_KINDS: readonly StudyCardKind[] = ['sentence', 'writing', 'tone', 'reverse', 'cloze'];
+
+/**
+ * plansOffline: a session started now plans offline (real cards only, no companions): the device is offline or the
+ * study data came from the saved copy. The one rule for the session, the study setup's counts and Home's widget.
+ */
+export function plansOffline(offline: { online: boolean; servedFromCacheAt: string | null }): boolean {
+	return !offline.online || offline.servedFromCacheAt !== null;
+}
 
 /** sessionStartError: why a session did not start, in offline terms when that is the reason. */
 export function sessionStartError(opts: { offline: boolean; mode: StudySessionMode; fallback: string }): string {

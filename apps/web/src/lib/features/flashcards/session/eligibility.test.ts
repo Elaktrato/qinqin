@@ -114,6 +114,31 @@ describe('EligibilityIndex', () => {
 });
 
 describe('companionEntryIds', () => {
+	it('an answer asked before forget (or clear) is not stored when it lands; the entry is asked again', async () => {
+		const answers: Array<(a: Record<string, string[]>) => void> = [];
+		const { idx, fetch } = index(() => new Promise((resolve) => answers.push(resolve)));
+		const first = idx.ensure([1, 2]);
+		// A sentence was added to entry 1 while the batch was in flight.
+		idx.forget(1);
+		answers[0]({ '1': [], '2': [] });
+		await first;
+		expect(idx.knows(1)).toBe(false);
+		expect(idx.skip().has('sentence:1')).toBe(false);
+		expect(idx.knows(2)).toBe(true);
+		const again = idx.ensure([1]);
+		expect(fetch).toHaveBeenCalledTimes(2);
+		expect(fetch.mock.calls[1][0]).toEqual([1]);
+		answers[1]({ '1': ['sentence'] });
+		await again;
+		expect(idx.skip().has('sentence:1')).toBe(false);
+		expect(idx.knows(1)).toBe(true);
+		const late = idx.ensure([3]);
+		idx.clear();
+		answers[2]({ '3': [] });
+		await late;
+		expect(idx.knows(3)).toBe(false);
+	});
+
 	it('lists the entries of the vocab cards once', async () => {
 		const { companionEntryIds } = await import('./eligibility.svelte');
 		expect(

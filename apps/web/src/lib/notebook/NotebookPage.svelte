@@ -97,10 +97,17 @@
 		void goto('/study/session');
 	}
 
+	// "Practise again": the round of the reloaded notebook (an item may have left it, the drills' next questions
+	// differ), so the round view waits for the new load instead of remounting with the old data.
+	function practiseAgain(): void {
+		data = null;
+		generation += 1;
+	}
+
 	async function record(entry: RoundEntry, answer: DrillAnswerInput): Promise<boolean> {
 		const ws = workspace;
 		if (ws === null) return false;
-		const kept = await session.outbox.recordEvent(answerEvent(ws.id, entry.drill, entry.item.key, answer.mode, answer.grade));
+		const kept = await session.outbox.recordEvent(answerEvent(ws.id, entry.drill, entry.item.key, answer.mode, answer.grade, Date.now(), answer.extra));
 		return kept !== null;
 	}
 </script>
@@ -121,7 +128,7 @@
 		<p role="status">{t('common.loading')}</p>
 	{:else if route.view === 'practise'}
 		{#key generation}
-			<RoundView {title} entries={round} drills={[...data.ctx.drills.values()]} {record} backHref={NOTEBOOK_HREF} onAgain={() => (generation += 1)} />
+			<RoundView {title} entries={round} drills={[...data.ctx.drills.values()]} {record} backHref={NOTEBOOK_HREF} onAgain={practiseAgain} />
 		{/key}
 	{:else}
 		<h1>{title}</h1>

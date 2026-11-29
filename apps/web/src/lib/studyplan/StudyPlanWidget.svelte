@@ -8,6 +8,7 @@
 	import { useSession } from '$lib/context/context';
 	import { Button, Chip } from '$lib/ui';
 	import { onStudyChange, touches } from '$lib/studycore/data';
+	import { onCourseChange } from '$lib/features/courses/courseData';
 	import { onContextStale } from '$lib/studycore/currentContext';
 	import WidgetCard from '$lib/widgets/WidgetCard.svelte';
 	import { WidgetLoad } from '$lib/widgets/widgetLoad.svelte';
@@ -48,9 +49,12 @@
 		};
 		const offLog = session.events.onChange(again);
 		const offWrite = onStudyChange(session.study, again);
+		// A refresh behind brought a new course fill (or the course is gone).
+		const offCourse = onCourseChange(session, () => again(ws.id));
 		return () => {
 			offLog();
 			offWrite();
+			offCourse();
 		};
 	});
 </script>

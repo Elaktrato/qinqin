@@ -142,3 +142,10 @@ sentence, but the sibling widget descriptions are noun lists, so it became 受�
 4. The Stats page: card states 学習中・定着 next to map stages 成長中・安定 and the filter 学習途中.
 5. 学習対象 as a short label (`lookups.state.learning`, `settings.levelCheck.learning`) and メールで届くコードでのログイン
    for the passwordless admin switch: both are longer or newer coinages than the rest.
+
+## The review fix wave (2026-11-29)
+
+Two new keys, each read by both teacher agents (A and B, as above): `practice.conjugation.typeFirst`
+(「先に活用形を入力してください。」, OK by both) and `courses.player.testUnavailable`: both asked for the passive
+(開始されず / 開始されておらず) instead of 始まらず, and B for 何も instead of 結果も ("nothing was recorded"); applied as
+「…テストは開始されず、何も記録されていません。…」.

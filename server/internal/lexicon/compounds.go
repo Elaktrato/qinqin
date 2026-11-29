@@ -111,7 +111,9 @@ func compoundForm(text string) bool {
 
 // CompoundCandidates returns the live words of language (kind word, not the
 // entry excludeID, no form equal to exclude) with a live form of 2 to 6
-// Han characters and kana that contains char: one per entry (its shortest
+// Han characters and kana that contains char and a live sense of an
+// installed dictionary (lookup hides the rest, an uninstalled dictionary's
+// words among them): one per entry (its shortest
 // matching form), the shortest first, at most compoundCandidates. Level is
 // -1; the caller fills it from the level lists.
 func (s Store) CompoundCandidates(ctx context.Context, language, char, exclude string, excludeID int64) ([]CompoundCandidate, error) {
@@ -123,6 +125,8 @@ func (s Store) CompoundCandidates(ctx context.Context, language, char, exclude s
 		  AND f.text LIKE ? ESCAPE '\' AND f.text <> ? AND f.entry_id <> ?
 		  AND length(f.text) BETWEEN ? AND ?
 		  AND NOT EXISTS (SELECT 1 FROM forms x WHERE x.entry_id = f.entry_id AND x.deleted_at IS NULL AND x.text = ?)
+		  AND EXISTS (SELECT 1 FROM senses s JOIN dictionaries d ON d.id = s.dictionary_id AND d.deleted_at IS NULL
+			WHERE s.entry_id = f.entry_id AND s.deleted_at IS NULL)
 		ORDER BY length(f.text), f.pri DESC, f.text, f.entry_id
 		LIMIT ?`,
 		language, "%"+likeEscape(char)+"%", exclude, excludeID, minCompoundLength, maxCompoundLength, exclude,

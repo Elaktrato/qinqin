@@ -79,7 +79,7 @@ import type { Run } from '$lib/studycore/vacation';
 	import { MAX_RESHOWS, applyGrade, progressOf, removeAt } from '$lib/features/flashcards/session/requeue';
 	import { SESSION_CONFIG_KEY, loadConfig } from '$lib/features/flashcards/session/session';
 	import { safeFrom } from '$lib/routing/here';
-	import { companionNote, sessionStartError, showCompanionNote } from '$lib/features/flashcards/session/sessionStart';
+	import { companionNote, plansOffline, sessionStartError, showCompanionNote } from '$lib/features/flashcards/session/sessionStart';
 	import { addCard } from '$lib/features/flashcards/commands/cards';
 	import { loadStudyData, withStudy } from '$lib/studycore/data';
 	import { activeWeights } from '$lib/studycore/readModel';
@@ -623,7 +623,7 @@ import type { Run } from '$lib/studycore/vacation';
 			if (seq !== requestSeq) return;
 
 			// Offline (or answered from the saved copy): real cards only, see planCompanions.
-			offlineSession = !app.offline.online || app.offline.servedFromCacheAt !== null;
+			offlineSession = plansOffline(app.offline);
 			// Online, the server says which words can make which companion (#288):
 			// none is planned that would be dropped when shown.
 			if (!offlineSession) {

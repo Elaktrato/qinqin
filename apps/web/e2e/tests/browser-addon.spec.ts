@@ -171,6 +171,47 @@ test('Shift+hover on any page opens the reader popup, and Add to deck keeps the 
 	}
 });
 
+test('a page that embeds the add-on’s frame itself, with a key it chose, gets no session', async ({ server, learner }) => {
+	const token = await makeToken(learner);
+	const ctx = await launch();
+	const sent: string[] = [];
+	ctx.on('request', (r) => {
+		if (r.url().startsWith(server.url)) sent.push(r.url());
+	});
+	try {
+		await signIn(ctx, server.url, token);
+		sent.length = 0;
+		// The hostile page: frame.html at the add-on's published id, then the connect message as the frame's parent.
+		const page = await openSite(
+			ctx,
+			`<!doctype html><html><body><p id="c" lang="ja">学校に行きます。</p><iframe id="f" src="chrome-extension://${ADDON_ID}/frame.html#k"></iframe><script>
+			window.answers = [];
+			const f = document.getElementById('f');
+			f.addEventListener('load', () => {
+				const c = new MessageChannel();
+				c.port1.onmessage = (e) => window.answers.push(e.data);
+				f.contentWindow.postMessage({ qinqin: 1, type: 'connect', key: 'k' }, '*', [c.port2]);
+				c.port1.postMessage({ qinqin: 1, type: 'point', sentence: '水を飲みます。', offset: 0, anchor: { x: 1, y: 1, w: 1, h: 1 } });
+				window.connected = true;
+			});
+			</script></body></html>`
+		);
+		// Two walls, each enough alone (checked once by removing the other): Chromium refuses a page's load of the
+		// static URL of a use_dynamic_url resource (the iframe still fires load, empty), and a frame that does load
+		// (Firefox has no dynamic URL) waits for the background, which never heard of key k.
+		await expect.poll(() => page.evaluate(() => (window as unknown as { connected?: boolean }).connected === true)).toBe(true);
+		// A control instead of a fixed wait: the real add-on looks up a word on the same page. Once that lookup reached
+		// the server, the hostile frame had every chance to send its own; none of its sentence may have left.
+		await page.keyboard.down('Shift');
+		await hover(page, '#c', '学');
+		await expect.poll(() => sent.some((u) => decodeURIComponent(u).includes('学校'))).toBe(true);
+		expect(await page.evaluate(() => (window as unknown as { answers: unknown[] }).answers)).toEqual([]);
+		expect(sent.filter((u) => decodeURIComponent(u).includes('水を飲'))).toEqual([]);
+	} finally {
+		await ctx.close();
+	}
+});
+
 test('the options page fits a phone and says when the server refuses the token', async ({ server, learner }) => {
 	const token = await makeToken(learner);
 	const ctx = await launch();

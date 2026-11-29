@@ -2,20 +2,38 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { AddonBrowser } from './browserApi';
 import { HOVER_DEBOUNCE_MS, PageAgent, inRects, randomKey } from './pageAgent';
 import { pageMessage, type FrameMessage } from './protocol';
-import { DEFAULT_SETTINGS, type AddonSettings } from './settings';
+import { UNCONFIGURED, type PageSettings } from './settings';
 
 // The content script (#58): only a trigger-key hover over page text reaches the frame, and what crosses is the
 // hovered sentence and nothing else. jsdom has no layout, so the caret under the pointer is given.
 
 const FRAME_URL = 'chrome-extension://keaehilnhkohflebpfgbkgehngcoecpg/';
-const SIGNED_IN: AddonSettings = { server: 'https://qinqin.example', token: 'qq_fake_token_for_tests', workspaceId: 3, trigger: 'shift' };
+const SIGNED_IN: PageSettings = { configured: true, trigger: 'shift' };
+
+/** The keys the content script registered with the background, and whether the settings were ever read. */
+let registered: string[] = [];
+let settingsRead = false;
+let registerAnswer = true;
 
 function browser(): AddonBrowser {
 	return {
-		loadSettings: async () => SIGNED_IN,
+		loadSettings: async () => {
+			settingsRead = true;
+			return {};
+		},
 		saveSettings: async () => undefined,
-		onSettingsChange: () => () => undefined,
-		url: (path) => `${FRAME_URL}${path}`
+		onSettingsChange: () => {
+			settingsRead = true;
+			return () => undefined;
+		},
+		url: (path) => `${FRAME_URL}${path}`,
+		registerFrame: async (key) => {
+			registered.push(key);
+			return registerAnswer;
+		},
+		claimFrame: async () => false,
+		pageSettings: async () => ({ qinqin: 1, type: 'pageSettings', ...SIGNED_IN }),
+		onPageSettingsChange: () => () => undefined
 	};
 }
 
@@ -39,6 +57,9 @@ describe('PageAgent', () => {
 
 	beforeEach(() => {
 		vi.useFakeTimers();
+		registered = [];
+		settingsRead = false;
+		registerAnswer = true;
 		iframes = [];
 		stop = null;
 		document.body.innerHTML = '<p id="a">私は学校に行きます。</p><p id="b">毎朝、<b>水</b>を飲みます。それから出かけます。</p>';
@@ -63,7 +84,7 @@ describe('PageAgent', () => {
 		document.querySelectorAll('qinqin-addon').forEach((el) => el.remove());
 	});
 
-	function start(settings: AddonSettings = SIGNED_IN): PageAgent {
+	function start(settings: PageSettings = SIGNED_IN): PageAgent {
 		const agent = new PageAgent(browser(), window, settings, () => caret);
 		stop = agent.start();
 		return agent;
@@ -84,9 +105,11 @@ describe('PageAgent', () => {
 			target = origin;
 			port = transfer![0] as MessagePort;
 		};
-		Object.defineProperty(iframe, 'contentWindow', { value: { postMessage } });
+		Object.defineProperty(iframe, 'contentWindow', { value: { postMessage }, configurable: true });
 		iframe.dispatchEvent(new Event('load'));
-		expect(target).toBe('chrome-extension://keaehilnhkohflebpfgbkgehngcoecpg');
+		expect(target, 'no connect before the background has the key').toBe('');
+		await vi.waitFor(() => expect(target).toBe('chrome-extension://keaehilnhkohflebpfgbkgehngcoecpg'));
+		expect(registered).toEqual([key]);
 		const received: FrameMessage[] = [];
 		port!.onmessage = (e) => received.push(e.data as FrameMessage);
 		vi.useRealTimers();
@@ -95,7 +118,7 @@ describe('PageAgent', () => {
 	}
 
 	it('does nothing before it is set up', () => {
-		start({ ...DEFAULT_SETTINGS });
+		start({ ...UNCONFIGURED });
 		move({ shift: true });
 		vi.advanceTimersByTime(HOVER_DEBOUNCE_MS * 2);
 		expect(iframes).toHaveLength(0);
@@ -126,7 +149,7 @@ describe('PageAgent', () => {
 	});
 
 	it('the trigger key is the one set: Alt, or none for plain hover', async () => {
-		start({ ...SIGNED_IN, trigger: 'alt' });
+		start({ configured: true, trigger: 'alt' });
 		move({ shift: true });
 		vi.advanceTimersByTime(HOVER_DEBOUNCE_MS);
 		expect(iframes).toHaveLength(0);
@@ -135,7 +158,7 @@ describe('PageAgent', () => {
 		expect(iframes).toHaveLength(1);
 		stop?.();
 		iframes = [];
-		start({ ...SIGNED_IN, trigger: 'none' });
+		start({ configured: true, trigger: 'none' });
 		move({ ctrl: true });
 		vi.advanceTimersByTime(HOVER_DEBOUNCE_MS);
 		expect(iframes).toHaveLength(0);
@@ -198,6 +221,77 @@ describe('PageAgent', () => {
 		port.postMessage(pageMessage({ type: 'left' }));
 		await new Promise((r) => setTimeout(r, 20));
 		expect(iframe.style.pointerEvents).toBe('none');
+	});
+});
+
+describe('PageAgent and the frame’s lifecycle', () => {
+	let iframes: HTMLIFrameElement[];
+	let stop: (() => void) | null = null;
+
+	beforeEach(() => {
+		registered = [];
+		settingsRead = false;
+		registerAnswer = true;
+		iframes = [];
+		document.body.innerHTML = '<p><b>水</b>を飲みます。</p>';
+		const create = document.createElement.bind(document);
+		vi.spyOn(document, 'createElement').mockImplementation(((tag: string, options?: ElementCreationOptions) => {
+			const el = create(tag, options);
+			if (el instanceof HTMLIFrameElement) iframes.push(el);
+			return el;
+		}) as typeof document.createElement);
+		if (!Range.prototype.getBoundingClientRect) {
+			Range.prototype.getBoundingClientRect = () => ({ left: 0, top: 0, width: 0, height: 0 }) as DOMRect;
+		}
+	});
+
+	afterEach(() => {
+		stop?.();
+		vi.restoreAllMocks();
+		document.body.innerHTML = '';
+		document.querySelectorAll('qinqin-addon').forEach((el) => el.remove());
+	});
+
+	async function opened(): Promise<{ iframe: HTMLIFrameElement; load: () => Promise<MessagePort | null> }> {
+		const caret = { node: document.querySelector('b')!.firstChild!, offset: 0 };
+		const agent = new PageAgent(browser(), window, SIGNED_IN, () => caret);
+		stop = agent.start();
+		move({ shift: true });
+		await new Promise((r) => setTimeout(r, HOVER_DEBOUNCE_MS + 10));
+		const iframe = iframes[0];
+		const load = async (): Promise<MessagePort | null> => {
+			let port: MessagePort | null = null;
+			Object.defineProperty(iframe, 'contentWindow', {
+				value: { postMessage: (_m: unknown, _o: string, t?: Transferable[]) => (port = t![0] as MessagePort) },
+				configurable: true
+			});
+			iframe.dispatchEvent(new Event('load'));
+			await new Promise((r) => setTimeout(r, 20));
+			return port;
+		};
+		return { iframe, load };
+	}
+
+	it('a frame that reloads with a popup open leaves no dead strip on the page', async () => {
+		const { iframe, load } = await opened();
+		const port = (await load())!;
+		port.postMessage(pageMessage({ type: 'shown', start: 0, end: 1 }));
+		port.postMessage(pageMessage({ type: 'popups', rects: [{ x: 100, y: 100, w: 200, h: 100 }] }));
+		await new Promise((r) => setTimeout(r, 20));
+		move({ x: 150, y: 150 });
+		expect(iframe.style.pointerEvents).toBe('auto');
+		// The settings changed: the frame reloads without saying `closed`.
+		expect(await load()).not.toBeNull();
+		move({ x: 150, y: 150 });
+		expect(iframe.style.pointerEvents).toBe('none');
+	});
+
+	it('connects only once the background took the key, and never reads the stored settings (they hold the token)', async () => {
+		registerAnswer = false;
+		const { load } = await opened();
+		expect(await load()).toBeNull();
+		expect(registered).toHaveLength(1);
+		expect(settingsRead).toBe(false);
 	});
 });
 

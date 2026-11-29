@@ -106,6 +106,8 @@ func TestSentenceSourceMergeContract(t *testing.T) {
 	for _, c := range fx.Merge {
 		t.Run(c.Name, func(t *testing.T) {
 			e := newExamplesEnv(t)
+			addBook(t, e, e.alice, 5)
+			addBook(t, e, e.alice, 6)
 			var id int64
 			switch {
 			case c.Existing == nil:
@@ -177,6 +179,8 @@ func TestSentenceSourceDetachContract(t *testing.T) {
 	for _, c := range fx.Detach {
 		t.Run(c.Name, func(t *testing.T) {
 			e := newExamplesEnv(t)
+			addBook(t, e, e.alice, 5)
+			addBook(t, e, e.alice, 6)
 			ids := map[int64]int64{} // fixture id -> row id
 			for _, s := range c.Sentences {
 				m := sentencesModel("句子" + string(rune('A'+s.ID)) + "。")
@@ -191,6 +195,10 @@ func TestSentenceSourceDetachContract(t *testing.T) {
 			bobSrc := sentences.BookSource(sentences.SourceRequest{BookID: 5, Chapter: 0, Paragraph: 0, Start: 0, End: 1}, "Bob's")
 			bobs, err := sentences.AddUser(e.ctx, e.db, e.bob, e.xuexi, model.Sentence{Hanzi: "鲍勃。", Source: &bobSrc})
 			if err != nil {
+				t.Fatal(err)
+			}
+			// Book ids are global, so the same id on Bob's row is set directly.
+			if _, err := e.db.Exec(`UPDATE sentences SET source_book_id = 5 WHERE id = ?`, bobs); err != nil {
 				t.Fatal(err)
 			}
 			const old = "2020-01-01T00:00:00Z"

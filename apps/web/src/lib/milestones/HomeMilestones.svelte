@@ -5,6 +5,7 @@
 	// workspace is dropped.
 	import { untrack } from 'svelte';
 	import { ALL_WORKSPACES, onStudyChange } from '$lib/studycore/data';
+	import { onCourseChange } from '$lib/features/courses/courseData';
 	import MilestoneCard from './MilestoneCard.svelte';
 	import { loadMilestones, markSeen, type MilestonesView } from './loadMilestones';
 	import { useSession } from '$lib/context/context';
@@ -49,9 +50,14 @@
 		};
 		const offLog = session.events.onChange(again);
 		const offWrite = onStudyChange(session.study, again);
+		// A refresh behind brought a new course fill (or the course is gone).
+		const offCourse = onCourseChange(session, () => {
+			if (id !== null) again(id);
+		});
 		return () => {
 			offLog();
 			offWrite();
+			offCourse();
 		};
 	});
 

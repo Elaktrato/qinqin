@@ -100,7 +100,7 @@ browsers and Firefox, built from one codebase and the web app's own lookup code,
   known index (cards, replayed schedules, known marks), always shown: with no page overlay the popup is the only
   place a state can show — cost if wrong: a learner who finds it noisy has no switch yet.
 - Ruling: sentence sources (#279/#280): a sentence saved from a web page is saved like the reader's (example
-  sentence, Save this sentence, Reading card, the workspace's automatic mode), with **no source**: #280's source is
+  sentence, Save this sentence, Reading card), with **no source**: #280's source is
   a library book place, and a page URL would leave the page — cost if wrong: such sentences show no "where it was
   read" link, as sentences from grammar lessons.
 - Ruling: lookups from the add-on are not recorded in the lookup history (#72) in v0.9.0: the history's `sources`
@@ -158,6 +158,53 @@ browsers and Firefox, built from one codebase and the web app's own lookup code,
 - Ruling: Firefox signing (self-distribution needs an add-ons account) is an owner step; until then Firefox loads
   the zip as a temporary add-on — cost if wrong: none (owner decision of 2026-11-25).
 
+### Rulings of the review fixes (2026-11-29, findings W2/S3b)
+
+- Ruling: the frame accepts the connect message only for a key the add-on's content script registered with the
+  add-on's background over `runtime.sendMessage` (`registerFrame`), and claims it there (`claimFrame`) before it
+  reads the settings or starts a session; a refused claim closes the port and does nothing more — a page can embed
+  the web-accessible `frame.html` with a key it chose and is its parent, so the URL key alone proved nothing; runtime
+  messaging is the one channel both Chromium MV3 and Firefox MV3 give content scripts and extension pages but no web
+  page (no `externally_connectable`) — cost if wrong: the background is one more moving part; if it is not running a
+  lookup waits for the browser to start it.
+- Ruling: the keys live in `storage.session` in the background (both browsers since before Firefox 128), one item per
+  key, good once, for 30 s, from `frame.html`, in the registering tab when the browser names the claimer's tab — not
+  in memory, since a service worker may stop between register and claim; not `storage.session` read by the frame and
+  content script directly, which needs `setAccessLevel` (a background anyway) and would let any of the add-on's
+  contexts read every key — cost if wrong: a frame that takes over 30 s to load gets no session until the page
+  reloads.
+- Ruling: the content script registers its key on **every** load of its frame, right before the connect message —
+  the frame reloads on every settings change and a claimed key is spent — cost if wrong: none found.
+- Ruling: the tab check is skipped when the browser names no tab for the claiming frame — the key is secret either
+  way; the tab is defence in depth, and failing closed there would risk a Firefox case the e2e cannot run — cost if
+  wrong: none while the key stays secret.
+- Ruling: Chromium's web-accessible entry has `use_dynamic_url: true`; Firefox's has not (the manifests are per
+  browser: `web_accessible_resources` and `background` moved into each browser's member). The e2e showed the
+  content script's own frame still loads by `runtime.getURL` with the published id, the CORS origin stays
+  `chrome-extension://keaehilnhkohflebpfgbkgehngcoecpg`, and a page's iframe of that URL loads nothing; with either
+  wall removed the other alone still stops the page (each checked once) — cost if wrong: a later Chromium that
+  changes the dynamic URL rules breaks loading, which the e2e catches.
+- Ruling: the background is Chromium's `service_worker` and Firefox's `background.scripts` (Firefox runs no
+  extension service worker), one classic script built like the content script — cost if wrong: none.
+- Ruling: the content script no longer reads the stored settings; it asks the background for `pageSettings`
+  (`configured`, `trigger`) and the background pushes that to every tab (`tabs.query` + `tabs.sendMessage`, no
+  `tabs` permission needed) when the settings change — a content script shares the page's process, so the token
+  stays out of it; `storage.onChanged` in the content script would deliver the token too — cost if wrong: a tab
+  whose content script misses the push keeps the old trigger until it reloads. A page open before the add-on was set
+  up now works without a reload.
+- Ruling: the reader's automatic sentence saving (`reader.saveSentences`) never runs in the add-on frame
+  (`StackInfo.autoSave: false`, passed down to `AddToStudyButtons`) — the owner's rule: only the hovered sentence
+  leaves the page, and only when the learner acts; a hover is not an action — cost if wrong: a learner who turned the
+  mode on gets no automatic sentences from web pages (Save this sentence is one click).
+- Ruling: every load of the frame starts with no popup open on the page side (no rectangles, no pointer capture, no
+  highlight) — a settings change reloads the frame without a `closed` message — cost if wrong: none.
+- Ruling: the transport refuses any path the URL parser would change (`new URL(path).pathname !== path`) instead of
+  looking for `.`/`..` only — `%2e%2e` is a dot segment too — cost if wrong: a caller that sends an unencoded space
+  or similar is refused (the callers encode).
+- Ruling: the build removes only what it writes under `--out` (`chromium/`, `firefox/`, `.stage`, the zips,
+  `SHA256SUMS`) and refuses the repository root and the folders above it — cost if wrong: a stale file of another
+  name stays in the output folder (the zips are built from `chromium/` and `firefox/` only).
+
 ## Pending review
 
 UI strings only (`reader.addon.*` keys: the options page and the frame); no study content. The German and Japanese catalogues are
@@ -209,6 +256,14 @@ extension code; a local run finished it on the owner's machine the same day.
   1 skipped (the font pack build, which needs `scripts/fonts`); `gen-api-docs --check` clean (no route changed); no
   conflict markers; CHANGELOG top heading contract 53 = `ContractVersion`.
 
+- **Review fixes** (2026-11-29, `fix/v090-review-addon`, test-first): each finding got a failing test first —
+  `AddToStudyButtons.dom.test.ts` "the automatic mode never runs where the host turns it off" and the `autoSave`
+  member in `frameHost.test.ts`; `frame.dom.test.ts` "a frame embedded by a page with its own key gets no session";
+  `transport.test.ts` (encoded climbs); `pageAgent.dom.test.ts` "a frame that reloads with a popup open leaves no
+  dead strip" (red with the reset line removed); `build-extension.test.mjs` `clearOutputs`. `worker.test.ts` was
+  written with the background module. e2e: "a page that embeds the add-on's frame itself, with a key it chose, gets
+  no session" — red (`ready`, `shown`) with both walls removed, green with each one alone.
+
 ## Local follow-up
 
 With the owner, on a desktop with Chrome (or Edge) and Firefox 128 or newer, against a real qinqin server built
@@ -238,6 +293,9 @@ from this branch (or the release candidate):
    - privacy: the browser's network panel of the add-on frame (right-click the popup → Inspect, or
      `chrome://extensions` → inspect views) shows only `/api/...` calls to the server, lookup `text=` windows from
      the hovered word, and no page address;
+   - a page that embeds `frame.html` itself (the e2e's hostile page, served locally, with the Firefox add-on's
+     `moz-extension://` address) shows no popup and makes no request to the server;
+   - change the trigger key on the options page with a page open in another tab: the page follows without a reload;
    - revoke the token on the server: note what the next lookup shows (not checked by the tests; expected: an error
      line in the popup or none), and the options page's Check says the token is refused.
 6. Firefox signing (owner, optional): sign for self-distribution with an add-ons account (`web-ext sign

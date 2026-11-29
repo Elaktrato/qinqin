@@ -75,6 +75,11 @@ const (
 // Store reads and writes the lexicon on a SQLite database.
 type Store struct {
 	DB *sql.DB
+	// NoLocal leaves the headwords a local dictionary made (LocalKeyPrefix)
+	// out of the Best resolutions (Best, BestWord, BestWordReading): a level
+	// or sentence pack resolves only to entries every copy of the content
+	// has, so its members never depend on, or give away, a local file (#299).
+	NoLocal bool
 }
 
 // Put writes e keyed by (Language, Kind, Key), reviving a soft-deleted
@@ -320,7 +325,7 @@ const (
 		SELECT e.id FROM forms f
 		CROSS JOIN entries e ON e.id = f.entry_id
 		WHERE f.text = ? AND f.deleted_at IS NULL
-		  AND e.language = ? AND e.kind = ? AND e.deleted_at IS NULL
+		  AND e.language = ? AND e.kind = ? AND e.deleted_at IS NULL` + localFilter + `
 		ORDER BY (? = 'character' AND f.ord = 0) DESC, ` + searchOnlyLast + `, (e.uk = 1 AND e.pri > 0) DESC, e.pri DESC, e.id
 		LIMIT 1`
 )
@@ -330,6 +335,10 @@ const (
 // after every entry where it is a real written form, whatever the
 // priorities (#347). Flags are a JSON list of strings.
 const searchOnlyLast = `(f.flags LIKE '%"sK"%')`
+
+// localFilter, over the entries alias e, leaves out a local dictionary's
+// headwords when its parameter is 1 (Store.NoLocal).
+const localFilter = ` AND (? = 0 OR e.ext_key NOT LIKE '` + LocalKeyPrefix + `%')`
 
 // Best returns the best-ranked active entry of the language and kind that
 // has form as an active form: an entry where the form is not search-only
@@ -355,7 +364,7 @@ func (s Store) getResolved(ctx context.Context, id int64, err error) (*Entry, er
 // bestID is Best without loading the entry.
 func (s Store) bestID(ctx context.Context, language, kind, form string) (int64, error) {
 	var id int64
-	err := s.DB.QueryRowContext(ctx, bestQuery, form, language, kind, kind).Scan(&id)
+	err := s.DB.QueryRowContext(ctx, bestQuery, form, language, kind, s.NoLocal, kind).Scan(&id)
 	if errors.Is(err, sql.ErrNoRows) {
 		return 0, ErrNotFound
 	}
@@ -378,7 +387,7 @@ const bestKanaWordQuery = `
 	CROSS JOIN entries e ON e.id = r.entry_id
 	WHERE r.plain = ? AND r.type = 'kana' AND r.ord = 0 AND r.deleted_at IS NULL
 	  AND (? = 0 OR r.value = r.plain)
-	  AND e.language = ? AND e.kind = 'word' AND e.deleted_at IS NULL
+	  AND e.language = ? AND e.kind = 'word' AND e.deleted_at IS NULL` + localFilter + `
 	  AND (e.uk = 1 OR NOT EXISTS (
 		SELECT 1 FROM forms f WHERE f.entry_id = e.id AND f.deleted_at IS NULL))
 	ORDER BY (r.value = ?) DESC, e.pri DESC, e.id
@@ -416,7 +425,7 @@ func (s Store) bestWordID(ctx context.Context, language, form string) (int64, er
 	if plain == form {
 		hiragana = 1 // NormalizeReading folds katakana to hiragana: an unchanged word is hiragana
 	}
-	err = s.DB.QueryRowContext(ctx, bestKanaWordQuery, plain, hiragana, language, form).Scan(&id)
+	err = s.DB.QueryRowContext(ctx, bestKanaWordQuery, plain, hiragana, language, s.NoLocal, form).Scan(&id)
 	if errors.Is(err, sql.ErrNoRows) {
 		return 0, ErrNotFound
 	}
@@ -434,7 +443,7 @@ const bestFormReadingQuery = `
 	SELECT e.id FROM forms f
 	CROSS JOIN entries e ON e.id = f.entry_id
 	WHERE f.text = ? AND f.deleted_at IS NULL
-	  AND e.language = ? AND e.kind = 'word' AND e.deleted_at IS NULL
+	  AND e.language = ? AND e.kind = 'word' AND e.deleted_at IS NULL` + localFilter + `
 	  AND EXISTS (SELECT 1 FROM readings r
 		WHERE r.entry_id = e.id AND r.deleted_at IS NULL AND (r.plain IN (?, ?) OR r.value = ?))
 	ORDER BY ` + searchOnlyLast + `, (e.uk = 1 AND e.pri > 0) DESC, e.pri DESC, e.id
@@ -462,7 +471,7 @@ func (s Store) BestWordReadingID(ctx context.Context, language, form, reading st
 		p := lang.For(language)
 		kana, toneless := p.NormalizeReading("kana", reading), p.NormalizeReading("pinyin", reading)
 		var id int64
-		err := s.DB.QueryRowContext(ctx, bestFormReadingQuery, form, language, kana, toneless, reading).Scan(&id)
+		err := s.DB.QueryRowContext(ctx, bestFormReadingQuery, form, language, s.NoLocal, kana, toneless, reading).Scan(&id)
 		if err == nil {
 			return id, nil
 		}
