@@ -856,6 +856,7 @@
 	"courses.player.sayWord": "Sprich es aus",
 	"courses.player.scripts": "Übe die Schriftzeichen im Schrifttrainer:",
 	"courses.player.test": "Einheitentest: {unit}",
+	"courses.player.testUnavailable": "Für diesen Test ließen sich nicht alle Wörter und Grammatikpunkte laden. Er wurde deshalb nicht gestartet und nichts wurde gespeichert. Prüfe deine Verbindung und versuch es noch einmal.",
 	"courses.question.again": "Noch einmal",
 	"courses.question.form": "Welches Wort bedeutet das?",
 	"courses.question.gap": "Lücke",

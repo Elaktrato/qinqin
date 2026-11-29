@@ -1,6 +1,7 @@
 // The courses a learner sees, held for the session and on the device (#222, Rulings 6–8): GET /api/courses and
 // GET /api/courses/{id} answer signed-in users only and the service worker does not keep them, so the app does
-// (#221 ruling 28). A page shows what is held at once and refreshes it behind (#290). The device copy
+// (#221 ruling 28). A page shows what is held at once and refreshes it behind (#290), once a session; a refresh that
+// changes what was held tells the listeners (onCourseChange), so Home's widgets show the new fill. The device copy
 // (localStorage `qinqin.course.v1.<user>.<key>`) is only ever read for its own user and is removed at sign-out
 // (context/session.svelte.ts); storage that is full or denied leaves the session's copy only.
 
@@ -49,12 +50,28 @@ export function heldCourseList(session: Held, language: string): CourseInfo[] | 
 	return lists.get(language) ?? null;
 }
 
+/** onCourseChange calls `fn` whenever a refresh replaces a held course list or course with a different one. */
+export function onCourseChange(session: Held, fn: () => void): () => void {
+	const listeners = session.caches.courses.listeners;
+	listeners.add(fn);
+	return () => listeners.delete(fn);
+}
+
+function changed(session: Held): void {
+	for (const fn of [...session.caches.courses.listeners]) fn();
+}
+
+const ids = (list: readonly CourseInfo[] | undefined) => list?.map((c) => `${c.id}@${c.version}`).join(',');
+
 /** refreshCourseList reads the installed courses of a language and holds them. Errors reject and keep what is held. */
 export async function refreshCourseList(session: Held, language: string): Promise<CourseInfo[]> {
 	const list = byId(await loadCourses(language));
 	if (session.alive) {
+		const before = session.caches.courses.lists.get(language);
 		session.caches.courses.lists.set(language, list);
+		session.caches.courses.checked.add(`list.${language}`);
 		write(session, `list.${language}`, list);
+		if (before !== undefined && ids(before) !== ids(list)) changed(session);
 	}
 	return list;
 }
@@ -79,7 +96,9 @@ export async function refreshCourse(session: Held, id: string): Promise<Course |
 	if (fresh === null || !session.alive) return fresh;
 	const before = heldCourse(session, id);
 	session.caches.courses.courses.set(id, fresh);
+	session.caches.courses.checked.add(id);
 	if (before?.fill !== fresh.fill) write(session, id, fresh);
+	if (before !== null && before.fill !== fresh.fill) changed(session);
 	return fresh;
 }
 
@@ -98,17 +117,31 @@ export function chosenCourse(session: Held, workspaceId: number, list: readonly 
 	return list.find((c) => c.id === picked) ?? byId(list)[0] ?? null;
 }
 
+/** behind refreshes a held list or course once a session, without waiting; a failure lets a later answer try again. */
+function behind(session: Held, key: string, refresh: () => Promise<unknown>): void {
+	const checked = session.caches.courses.checked;
+	if (checked.has(key)) return;
+	checked.add(key);
+	refresh().catch(() => checked.delete(key));
+}
+
 /**
  * workspaceCourse: the filled course of a workspace (the device's pick, else the first by id), from what is held, read
- * from the server only when nothing is; null without a course for the language or when it cannot be read. Never
- * rejects: Home's widget and the milestones (#225) show nothing rather than an error.
+ * from the server when nothing is, else refreshed behind once a session (onCourseChange tells of a change); null
+ * without a course for the language or when it cannot be read. Never rejects: Home's widget and the milestones (#225)
+ * show nothing rather than an error.
  */
 export async function workspaceCourse(session: Held, workspace: { id: number; language: string }): Promise<Course | null> {
 	try {
-		const list = heldCourseList(session, workspace.language) ?? (await refreshCourseList(session, workspace.language));
+		let list = heldCourseList(session, workspace.language);
+		if (list === null) list = await refreshCourseList(session, workspace.language);
+		else behind(session, `list.${workspace.language}`, () => refreshCourseList(session, workspace.language));
 		const info = chosenCourse(session, workspace.id, list);
 		if (info === null) return null;
-		return heldCourse(session, info.id) ?? (await refreshCourse(session, info.id));
+		const held = heldCourse(session, info.id);
+		if (held === null) return await refreshCourse(session, info.id);
+		behind(session, info.id, () => refreshCourse(session, info.id));
+		return held;
 	} catch {
 		return null;
 	}

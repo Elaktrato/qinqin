@@ -14,6 +14,7 @@ import { limitsOf } from '$lib/studycore/limits';
 import { cardsInDecks } from '$lib/studycore/readModel';
 import { CARD_TYPES, type StudySessionMode } from '../session/session';
 import { buriedLevelEntries, buriedNow } from '../session/siblings';
+import { COMPANION_KINDS } from '../session/sessionStart';
 import { hasStrokeData } from '$lib/writing/strokeIndex';
 import { writableChars } from '$lib/exercises/writing';
 import { profileOf } from '$lib/languages/profiles';
@@ -52,6 +53,11 @@ export interface SetupPlanInput {
 	language: string;
 	/** `kind:entryId` companions the eligibility index rules out (EligibilityIndex.skip). */
 	skip?: ReadonlySet<string>;
+	/**
+	 * The session would start offline (plansOffline): it plans no companions, so the counts and `session` leave them
+	 * out too; the types stay offered (their companions return online).
+	 */
+	offline?: boolean;
 	/**
 	 * Which opt-in kinds may be offered: `enabled` (the modal) those a selected
 	 * deck switches on; `any` (Advanced, whose switch turns them on for every
@@ -111,7 +117,7 @@ function isOptIn(kind: StudyCardKind): boolean {
 function deckItems(
 	input: SetupPlanInput,
 	now: Date,
-	opts: { studyAll?: boolean; limits?: boolean; kinds?: readonly StudyCardKind[]; deckSettings?: Record<string, DeckSettings> } = {}
+	opts: { studyAll?: boolean; limits?: boolean; kinds?: readonly StudyCardKind[]; deckSettings?: Record<string, DeckSettings>; online?: boolean } = {}
 ) {
 	const kinds = opts.kinds ?? input.kinds;
 	if (input.deckIds.length === 0 || kinds.length === 0) return [];
@@ -128,6 +134,7 @@ function deckItems(
 		deckSettings: opts.deckSettings ?? input.deckSettings,
 		ctx: input.ctx,
 		skip: input.skip,
+		offline: opts.online !== true && input.offline === true,
 		...(opts.studyAll === true ? { studyAll: true } : {})
 	});
 }
@@ -190,7 +197,8 @@ function deckAvailability(input: SetupPlanInput, now: Date, offered: readonly St
 	const passes = [offered.filter((kind) => !isOptIn(kind)), ...offered.filter(isOptIn).map((kind) => [kind])];
 	const found = new Set<StudyCardKind>();
 	for (const kinds of passes) {
-		for (const item of deckItems(input, now, { studyAll: true, kinds, deckSettings })) found.add(item.kind);
+		// Planned as online: offline, a companion type is not empty, only out of reach until the connection returns.
+		for (const item of deckItems(input, now, { studyAll: true, kinds, deckSettings, online: true })) found.add(item.kind);
 	}
 	return offered.filter((kind) => !found.has(kind)).map((kind) => ({ kind, reason: deckHiddenReason(input, kind, selected) }));
 }
@@ -297,6 +305,8 @@ export function planSetup(input: SetupPlanInput, now: Date): SetupPlan {
 			? []
 			: input.kinds
 					.filter((kind) => (!isOwnKind(kind) || offered.includes(kind)) && plan.byKind[kind] === 0 && !hidden.some((h) => h.kind === kind))
+					// Offline, companions wait for the connection (showCompanionNote says so), they are not missing.
+					.filter((kind) => input.offline !== true || !COMPANION_KINDS.includes(kind))
 					.map((kind) => t('study.setup.nothingOfType', { type: CARD_TYPES.find((type) => type.id === kind)?.label ?? kind }));
 	let guidance = '';
 	if (input.status === 'no-workspace') guidance = t('study.guide.noWorkspace');

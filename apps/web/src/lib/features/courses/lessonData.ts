@@ -1,9 +1,12 @@
 // What a lesson loads besides the course (#222): the dictionary entries of its words, for their glosses (the worker
 // keeps GET /api/entries/{id}, so the roadmap fetches the next units' entries while online, Ruling 9), and the
 // character entries of a script lesson. A word whose entry cannot be read has no gloss: it is introduced, not asked.
-// A test (#224) also loads the gap exercises of its grammar lessons and the learner's known index.
+// A test (#224) also loads the gap exercises of its grammar lessons and the learner's known index. A test tells a load
+// that failed (offline, a server error: LoadReport) apart from content that is gone, so it never passes on nothing it
+// could not load.
 
 import type { CourseWord } from '$lib/api/courses';
+import { ApiError } from '$lib/api/client';
 import { getEntry } from '$lib/api/entries';
 import { search } from '$lib/api/search';
 import type { Entry, SearchHit } from '$lib/api/types';
@@ -28,15 +31,28 @@ async function each<T>(items: readonly T[], run: (item: T) => Promise<void>): Pr
 	await Promise.all(Array.from({ length: Math.min(CONCURRENCY, items.length) }, worker));
 }
 
-/** loadWordInfo: the words by key, in order, each with the short gloss of its entry. Never rejects. */
-export async function loadWordInfo(words: readonly CourseWord[], fetchEntry: (id: number) => Promise<Entry> = getEntry): Promise<Map<string, WordInfo>> {
+/** LoadReport: set to failed when something could not be loaded (offline, a server error) rather than being gone. */
+export interface LoadReport {
+	failed: boolean;
+}
+
+const gone = (err: unknown) => err instanceof ApiError && err.status === 404;
+
+/** loadWordInfo: the words by key, in order, each with the short gloss of its entry. Never rejects; an entry that
+ * could not be loaded (not one that is gone) sets report.failed. */
+export async function loadWordInfo(
+	words: readonly CourseWord[],
+	fetchEntry: (id: number) => Promise<Entry> = getEntry,
+	report?: LoadReport
+): Promise<Map<string, WordInfo>> {
 	const unique = [...new Map(words.map((w) => [w.key, w])).values()];
 	const glosses = new Map<number, string | null>();
 	await each([...new Set(unique.map((w) => w.entryId))], async (id) => {
 		try {
 			glosses.set(id, shortGloss((await fetchEntry(id)).senses ?? []));
-		} catch {
+		} catch (err) {
 			glosses.set(id, null);
+			if (report && !gone(err)) report.failed = true;
 		}
 	});
 	return new Map(unique.map((w) => [w.key, { key: w.key, form: w.form, reading: w.reading, entryId: w.entryId, gloss: glosses.get(w.entryId) ?? null }]));
@@ -62,10 +78,12 @@ export async function loadCharacterInfo(
 }
 
 /** loadGrammarItems: the fill-the-gap exercises of each grammar point's lesson, by point; a point whose lesson is
- * missing or cannot load gives none. Never rejects. */
+ * missing or cannot load gives none. Never rejects; a lesson that could not be loaded (not one that is gone) sets
+ * report.failed. */
 export async function loadGrammarItems(
 	points: readonly string[],
-	load: (pack: string, id: string) => Promise<DisplayLesson | null> = loadDisplayLesson
+	load: (pack: string, id: string) => Promise<DisplayLesson | null> = loadDisplayLesson,
+	report?: LoadReport
 ): Promise<Map<string, GapItem[]>> {
 	const out = new Map<string, GapItem[]>();
 	await each([...new Set(points)], async (point) => {
@@ -82,8 +100,9 @@ export async function loadGrammarItems(
 				items.push({ id: ex.example.id, before: parts.before, after: parts.after, answer: ex.example.focus, choices: ex.choices, translation: ex.example.translation || null, title: data.lesson.title });
 			}
 			if (items.length > 0) out.set(point, items);
-		} catch {
+		} catch (err) {
 			// Offline or gone: the test has no questions on this point.
+			if (report && !gone(err)) report.failed = true;
 		}
 	});
 	return new Map(points.filter((p) => out.has(p)).map((p) => [p, out.get(p)!]));

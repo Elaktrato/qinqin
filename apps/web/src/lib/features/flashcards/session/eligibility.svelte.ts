@@ -38,6 +38,10 @@ export class EligibilityIndex {
 	/** Kinds found unusable when shown, `kind:entryId`. */
 	readonly #ruledOut = new Set<string>();
 	readonly #pending = new Map<number, Promise<void>>();
+	/** Per entry, bumped by forget: an answer asked before is not stored (it may predate the change). */
+	readonly #epochs = new Map<number, number>();
+	/** Bumped by clear: no answer asked before is stored. */
+	#generation = 0;
 	#version = $state(0);
 	#skip: { version: number; set: Set<string> } | null = null;
 
@@ -110,14 +114,19 @@ export class EligibilityIndex {
 	}
 
 	async #request(ids: number[]): Promise<void> {
+		const generation = this.#generation;
+		const epochs = ids.map((id) => this.#epochs.get(id) ?? 0);
 		let answer: Record<string, readonly string[]>;
 		try {
 			answer = await this.#deps.fetch(ids);
 		} catch {
 			return;
 		}
+		if (generation !== this.#generation) return;
 		const at = this.#deps.now();
-		for (const id of ids) {
+		for (const [i, id] of ids.entries()) {
+			// Forgotten while asked: the answer may not know the change; the entry stays unknown and is asked again.
+			if ((this.#epochs.get(id) ?? 0) !== epochs[i]) continue;
 			const kinds = answer?.[String(id)];
 			this.#rows.set(id, { kinds: new Set(Array.isArray(kinds) ? kinds : []), at });
 		}
@@ -147,6 +156,8 @@ export class EligibilityIndex {
 	/** The entry changed (a sentence added): ask again. */
 	forget(entryId: number): void {
 		this.#rows.delete(entryId);
+		this.#epochs.set(entryId, (this.#epochs.get(entryId) ?? 0) + 1);
+		this.#pending.delete(entryId);
 		for (const key of [...this.#ruledOut]) if (key.endsWith(`:${entryId}`)) this.#ruledOut.delete(key);
 		this.#version++;
 	}
@@ -156,6 +167,8 @@ export class EligibilityIndex {
 		this.#rows.clear();
 		this.#ruledOut.clear();
 		this.#pending.clear();
+		this.#epochs.clear();
+		this.#generation++;
 		this.#skip = null;
 		this.#version++;
 	}

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { plansOffline } from './session/sessionStart';
 	import { errorText } from '$lib/api/apiErrors';
 	import { t } from '$lib/i18n';
 	import Msg from '$lib/ui/Msg.svelte';
@@ -99,7 +100,7 @@
 		if (noWorkspace || cards.length === 0) {
 			return { reviews: 0, new: 0, unlimited: false, limitedOut: 0 };
 		}
-		const companions = { language: session.workspaces.current?.language ?? '', skip: session.eligibility.skip(), offline: !app.offline.online };
+		const companions = { language: session.workspaces.current?.language ?? '', skip: session.eligibility.skip(), offline: plansOffline(app.offline) };
 		return leftToday({ cards, reviews, deckIds, kinds, deckSettings, now: new Date(), w: weights, ctx, companions });
 	});
 

@@ -36,6 +36,7 @@
 	import { CARD_TYPES, type StudySessionMode } from '$lib/features/flashcards/session/session';
 	import { isUncheckable, repairSetup, setupDeckIds, setupKinds } from '$lib/features/flashcards/setup/setup';
 	import { planSetup } from '$lib/features/flashcards/setup/setupPlan';
+	import { companionNote, plansOffline, showCompanionNote } from '$lib/features/flashcards/session/sessionStart';
 	import type { SetupPatch } from '$lib/features/flashcards/setup/setupStore.svelte';
 	import { deckOrdersOf } from '$lib/features/flashcards/session/sessionOrder';
 	import { parseTypeOrder, typeOrderChoices } from '$lib/features/flashcards/session/typeOrderView';
@@ -43,6 +44,7 @@
 	import { Button, Field, Section, Select } from '$lib/ui';
 
 	const session = useSession();
+	const app = useApp();
 	const data = createSetupData(session, { fresh: true });
 
 	const MAX_LIMIT = 999;
@@ -175,6 +177,8 @@
 						language,
 						// The words the server says cannot make a card of a kind (#288).
 						skip: session.eligibility.skip(),
+						// Offline (or from the saved copy) Start plans no companions (plansOffline, as the session).
+						offline: plansOffline(app.offline),
 						// The Reverse and Cloze switches here turn a kind on for every deck.
 						optIns: 'any',
 						level: {
@@ -224,7 +228,6 @@
 	const shownKinds = $derived(
 		kinds.filter((kind) => (setup?.mode !== 'levels' || !isUncheckable(kind)) && visibleTypes.some((type) => type.id === kind))
 	);
-	const app = useApp();
 	const hiddenLines = $derived(plan !== null && ready ? hiddenTypesText(plan.hidden, { admin: app.auth.user?.admin === true }) : []);
 
 	const orderView = $derived(
@@ -418,6 +421,7 @@
 					<p class="hint">{t('study.summary.companions', { count: plan.companions })}</p>
 				{/if}
 			{/if}
+			{#if setup.mode === 'decks' && showCompanionNote({ offline: plansOffline(app.offline), kinds })}<p class="hint">{companionNote()}</p>{/if}
 			{#if plan.warnings.length > 0}
 				<ul class="warnings" aria-label={t('study.summary.warnings')}>
 					{#each plan.warnings as warning (warning)}<li>{warning}</li>{/each}

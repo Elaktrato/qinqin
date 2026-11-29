@@ -7,6 +7,7 @@
 	import { Button } from '$lib/ui';
 	import { useSession } from '$lib/context/context';
 	import { onStudyChange } from '$lib/studycore/data';
+	import { onCourseChange } from '$lib/features/courses/courseData';
 	import WidgetCard from '$lib/widgets/WidgetCard.svelte';
 	import { heldValue, holdValue } from '$lib/widgets/widgetLoad.svelte';
 	import type { WidgetStatus } from '$lib/widgets/types';
@@ -49,8 +50,11 @@
 			memo.learner = undefined;
 			void v.refresh();
 		});
+		// A refresh behind brought a new course fill (or the course is gone).
+		const offCourse = onCourseChange(session, () => void v.refresh());
 		return () => {
 			off();
+			offCourse();
 			v.dispose();
 		};
 	});

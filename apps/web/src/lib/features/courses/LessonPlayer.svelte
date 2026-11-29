@@ -47,7 +47,7 @@
 	const back = courseHref({ view: 'roadmap', course: null });
 
 	type Found = { unit: CourseUnit | null; lesson: CourseLesson | null; title: string; locked: boolean };
-	let status = $state<'loading' | 'ready' | 'gone' | 'locked' | 'error'>('loading');
+	let status = $state<'loading' | 'ready' | 'gone' | 'locked' | 'error' | 'unavailable'>('loading');
 	let found = $state.raw<Found | null>(null);
 	let info = $state.raw<Map<string, WordInfo>>(new Map());
 	let characters = $state.raw<Map<string, WordInfo>>(new Map());
@@ -103,9 +103,12 @@
 			const section = route.view === 'test' ? null : (course.sections.find((s) => s.id === route.section) ?? null);
 			if (unit === null && section === null) return void (status = 'gone');
 			const testSeed = `${seed}:${attempt}`;
-			info = await loadWordInfo(wordsToLoad(course, unit ? { unit: unit.id } : { section: section!.id }, index, testSeed));
+			// A test whose words or grammar could not load (offline, a server error) is not one with nothing to ask
+			// (Ruling 9): it neither passes nor records anything; the learner can try again.
+			const report = { failed: false };
+			info = await loadWordInfo(wordsToLoad(course, unit ? { unit: unit.id } : { section: section!.id }, index, testSeed), undefined, report);
 			const points = (unit ? [unit] : section!.units).flatMap((u) => u.lessons.flatMap((l) => (l.kind === 'grammar' && l.available ? [l.point] : [])));
-			grammarItems = await loadGrammarItems(points);
+			grammarItems = await loadGrammarItems(points, undefined, report);
 			const input = { course, info, index, voice, readingShown: (r: string) => roman.showsText(r, course.language), grammar: grammarItems, seed: testSeed };
 			const flow = unit ? buildUnitTest({ ...input, unit: unit.id })! : buildSectionExam({ ...input, section: section!.id })!;
 			steps = flow.steps;
@@ -115,6 +118,7 @@
 				? t('courses.player.test', { unit: titleText(unit.title, getLanguage()) })
 				: t(route.view === 'placement' ? 'courses.player.placement' : 'courses.player.exam', { section: titleText(section!.title, getLanguage()) });
 			found = { unit, lesson: null, title, locked: false };
+			if (report.failed) return void (status = 'unavailable');
 		} else {
 			const unit = units.find((u) => u.id === route.unit);
 			if (!unit) return void (status = 'gone');
@@ -301,6 +305,9 @@
 			<h1 tabindex="-1">{t('features.courses.title')}</h1>
 			<p>{t('courses.player.gone')}</p>
 			<Button href={back}>{t('courses.player.backToCourse')}</Button>
+		{:else if status === 'unavailable'}
+			<h1 tabindex="-1">{found?.title}</h1>
+			<p class="error" role="alert">{t('courses.player.testUnavailable')}</p>
 		{:else if status === 'locked'}
 			<h1 tabindex="-1">{found?.title}</h1>
 			<p>{t('courses.player.locked')}</p>
@@ -382,6 +389,12 @@
 		{/if}
 	</div>
 
+	{#if status === 'unavailable'}
+		<footer class="dock">
+			<Button variant="primary" onclick={() => void retry()}>{t('courses.summary.tryAgain')}</Button>
+			<Button href={back}>{t('courses.player.backToCourse')}</Button>
+		</footer>
+	{/if}
 	{#if status === 'ready'}
 		<footer class="dock">
 			{#if summary}

@@ -856,6 +856,7 @@
 	"courses.player.sayWord": "言ってみる",
 	"courses.player.scripts": "文字トレーナーで文字を練習しましょう：",
 	"courses.player.test": "ユニットテスト：{unit}",
+	"courses.player.testUnavailable": "このテストの単語と文法をすべて読み込めなかったため、テストは始まらず、結果も記録されていません。接続を確認して、もう一度お試しください。",
 	"courses.question.again": "もう一回",
 	"courses.question.form": "この意味の単語はどれですか？",
 	"courses.question.gap": "空欄",

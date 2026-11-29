@@ -19,6 +19,7 @@
 	import { newSessionSeed, saveConfig } from '../session/session';
 	import { repairSetup, setupDeckIds, setupKinds, setupSessionConfig } from './setup';
 	import { planSetup } from './setupPlan';
+	import { companionNote, plansOffline, showCompanionNote } from '../session/sessionStart';
 	import type { StudyCardKind } from '$lib/studycore/types';
 	import { Button, Dialog, IconButton, Sheet } from '$lib/ui';
 	import UnreadableRowsNotice from '../UnreadableRowsNotice.svelte';
@@ -114,6 +115,8 @@
 						language,
 						// The words the server says cannot make a card of a kind (#288).
 						skip: session.eligibility.skip(),
+						// Offline (or from the saved copy) Start plans no companions (plansOffline, as the session).
+						offline: plansOffline(app.offline),
 						level: {
 							scheme,
 							levelName: setup.levelName,
@@ -238,6 +241,7 @@
 				{/if}
 			</fieldset>
 			{#each hiddenLines as line (line)}<p class="line muted hidden-types">{line}</p>{/each}
+			{#if ready && setup.mode === 'decks' && showCompanionNote({ offline: plansOffline(app.offline), kinds })}<p class="line muted">{companionNote()}</p>{/if}
 			{#if ready && plan.warnings.length > 0}
 				<ul class="warnings" aria-label={t('study.summary.warnings')}>
 					{#each plan.warnings as warning (warning)}<li>{warning}</li>{/each}

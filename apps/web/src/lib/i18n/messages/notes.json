@@ -21,6 +21,7 @@
 	"app.workspaces.delete.cardsAndDecks": "{cards} is app.workspaces.delete.cards (\"12 flashcards\"), {decks} app.workspaces.delete.decks (\"2 decks\").",
 	"auth.error.rateLimitedSignIn": "{wait} is a format.duration.* text (\"6 seconds\", \"15 minutes\").",
 	"common.audio.credit": "{credits} lists the recordings' attribution and licence, separated by semicolons.",
+	"courses.player.testUnavailable": "Shown instead of a unit test, section exam or placement exam when some of its words or grammar lessons failed to load (offline or a server error). The test counts as neither passed nor failed; a Try again button follows.",
 	"entry.reading.kun": "Japanese kun'yomi reading label.",
 	"entry.reading.labelled": "<reading> wraps the reading itself (pinyin, kana…), read in the study language.",
 	"entry.reading.on": "Japanese on'yomi reading label (\"On: カン\").",
