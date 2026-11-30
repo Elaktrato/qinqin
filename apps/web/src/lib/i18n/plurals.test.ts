@@ -61,6 +61,9 @@ const CASES: [MessageKey, MessageArgs, string, string][] = [
 	['flashcards.browse.delete.confirm', {}, 'Delete 1 card', 'Delete 2 cards'],
 	['flashcards.browse.count', { shown: '1' }, '1 of 1 card', '1 of 2 cards'],
 	['flashcards.browse.done.moved', { deck: 'Verbs' }, '1 card moved to Verbs.', '2 cards moved to Verbs.'],
+	['flashcards.browse.panel.days', {}, '1 day', '2 days'],
+	['flashcards.browse.done.tagged', { tag: 'verbs' }, 'Tag “verbs” added to 1 card.', 'Tag “verbs” added to 2 cards.'],
+	['flashcards.browse.done.untagged', { tag: 'verbs' }, 'Tag “verbs” removed from 1 card.', 'Tag “verbs” removed from 2 cards.'],
 	[
 		'app.workspaces.delete.books',
 		{},
