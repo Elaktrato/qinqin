@@ -84,4 +84,31 @@ test('filters in the address, a saved filter, a bulk tag with undo, a reset and 
 	await page.goBack();
 	await expect(panel).toBeHidden();
 	await expect(page).not.toHaveURL(/card=/);
+
+	// Cram these cards (#303): a practice session over exactly the selection.
+	await page.getByLabel(msg('flashcards.browse.selectRow', { word: '学校' })).uncheck();
+	await page.getByLabel(msg('flashcards.browse.selectRow', { word: '水' })).check();
+	await page.getByLabel(msg('flashcards.browse.selectRow', { word: '私' })).check();
+	await page.getByRole('button', { name: msg('flashcards.browse.bulk.cram') }).click();
+	await expect(page).toHaveURL(/\/study\/session$/);
+	await expect(page.getByText(msg('study.practice.cram'), { exact: true })).toBeVisible();
+	await expect(page.getByText(msg('study.session.count', { position: 1, total: 2 }))).toBeVisible();
+});
+
+test('the search field follows Back and Forward', async ({ page, learner }) => {
+	await addCards(learner, 'ja', [{ kind: 'vocab', written: '水' }]);
+	await page.goto('/flashcards/cards?q=%E6%B0%B4');
+	const search = page.getByLabel(msg('flashcards.browse.search'));
+	await expect(search).toHaveValue('水');
+	await page.getByRole('link', { name: msg('flashcards.deck.back') }).click();
+	await page.getByRole('link', { name: msg('flashcards.browse.link') }).click();
+	await expect(page).toHaveURL(/\/flashcards\/cards$/);
+	await expect(search).toHaveValue('');
+	await page.goBack();
+	await page.goBack();
+	await expect(page).toHaveURL(/q=/);
+	await expect(search).toHaveValue('水');
+	await page.goForward();
+	await page.goForward();
+	await expect(search).toHaveValue('');
 });
