@@ -408,3 +408,28 @@ native-German teacher agents ("Becker", "Wolf"). Applied (orchestrator's decisio
 - The no-voice sentences are joined with `joinSentences` (a code change for Japanese; German unchanged).
 - Glossary: rows for Sprachausgabe, Stimme, Vorlesen and Nachsprechen.
 - Not applied: Wolf's „Auswahl zu Ende vorgelesen“ (Becker's shorter form chosen).
+
+## Text import (2026-11-30, #69)
+
+The new keys of the text import (`reader.import.*`, `reader.source.*`, `reader.error.textImport`, five `apiError.*`)
+and the neighbours it made stale, read by two native-German teacher agents ("Becker", "Wolf"). Applied
+(orchestrator's decisions):
+
+- `apiError.importEmpty` (both, must-fix): „Darin wurde kein chinesischer oder japanischer Text gefunden. Nimm einen
+  Text, eine Datei oder eine Webseite auf Chinesisch oder Japanisch.“ (Becker); en and ja got a next step too.
+- `apiError.importUnsupported` (both): „Dieses Format lässt sich nicht importieren. Nimm eine Text-, EPUB- oder
+  Untertiteldatei oder gib eine Webadresse ein.“ — the code also answers a web address.
+- `apiError.importEncoding`: matches the English (a file: save as UTF-8; a web page: copy and paste the text).
+- `reader.import.reading` (both): „Text wird eingelesen…“ (Wolf). `reader.import.formatTerm` (both): „Format“ (Wolf).
+- `reader.error.textImport` (both): „Der Text ließ sich nicht importieren. Versuch es noch einmal.“ (Wolf).
+- `reader.import.hint` (both): „… Der Text kommt in die Bibliothek …“.
+- `reader.import.chooseFile` / `chosenFile` (both): „Datei auswählen“ / „Ausgewählt: {name}“.
+- `reader.import.urlHint` (both): „Der Server ruft die Seite ab …“. `apiError.urlBlocked` (Becker): „Gib … ein“.
+- `reader.import.moreChapters` (Wolf, nit): „… und # weitere Kapitel“.
+- `reader.library.emptyHint` (both): retired (its meaning changed); new `reader.library.emptyHintImport` „Füge oben
+  einen eigenen Text hinzu oder importiere einen Text aus einer Quelle.“
+- `apiError.epubUnreadable` (now reachable from the panel): a next step, „Wähle eine andere EPUB-Datei oder kopiere
+  den Text und füge ihn ein.“
+- Code: an import over 20 MB shows the limit (`reader.error.fileTooLarge` for a file, new `reader.error.textTooLarge`
+  „Dieser Text ist zu groß für den Import (höchstens 20 MB).“ for a paste or page) instead of the generic too-large text.
+- Not applied: Becker's „Text wird analysiert…“ and „Erkannt als“ (Wolf's forms chosen).

@@ -81,6 +81,7 @@
     "reader.library.languageHint",
     "reader.library.uploading",
     "reader.error.upload",
-    "reader.error.unreadable"
+    "reader.error.unreadable",
+    "reader.library.emptyHint"
   ]
 }

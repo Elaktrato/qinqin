@@ -163,7 +163,7 @@
 	{:else if books.length === 0}
 		<p>
 			{t('reader.library.empty')}{#if bookLanguage}
-				{t('reader.library.emptyHint')}{/if}
+				{t('reader.library.emptyHintImport')}{/if}
 		</p>
 		{#if others.length > 0}
 			<section class="elsewhere" aria-labelledby="elsewhere-heading">

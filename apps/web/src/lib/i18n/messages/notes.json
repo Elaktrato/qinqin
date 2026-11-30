@@ -298,6 +298,7 @@
 	"reader.import.textHint": "第一章 stays as it is: an example of a Chinese or Japanese chapter heading in the pasted text.",
 	"reader.import.withEncoding": "{format} is one of reader.import.format.*, {encoding} a character encoding name such as Shift_JIS or GB18030.",
 	"reader.library.booksIn": "Followed by the workspace's name and language (\"2 books in 日本語 (Japanese)\").",
+	"reader.library.emptyHintImport": "Under an empty library; \"above\" is the import panel (paste, file, web address).",
 	"reader.popup.none": "<term> wraps the looked-up text (study language).",
 	"reader.source.paste": "The source of a book in the library list, after its author and language.",
 	"reader.sources.matchedReading": "<reading> wraps the reading in the study language (romaji, pinyin or kana).",
