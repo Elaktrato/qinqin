@@ -8,7 +8,7 @@
 	import { useApp } from '$lib/context/context';
 	import { learnerKeys } from '$lib/shortcuts/bindings';
 	import { keyOfEvent, RESERVED_PRESS } from '$lib/shortcuts/keys';
-	import { isAppleDevice, keyLabel } from '$lib/shortcuts/labels';
+	import { keyLabel, pressLabel } from '$lib/shortcuts/labels';
 	import { SCOPES, SHORTCUTS, shortcutDef, type ShortcutDef } from '$lib/shortcuts/registry';
 	import ShortcutKeys from '$lib/shortcuts/ShortcutKeys.svelte';
 	import Button from '$lib/ui/Button.svelte';
@@ -69,7 +69,7 @@
 			} else if (result.reason === 'clash') {
 				error = t('settings.keyboard.clash', { key: keyLabel(key).text, other: shortcutDef(result.other ?? '')?.label() ?? '' });
 			} else if (result.reason === 'reserved') {
-				error = t('settings.keyboard.reserved', { key: key === RESERVED_PRESS ? keyName(event) : keyLabel(key).text });
+				error = t('settings.keyboard.reserved', { key: key === RESERVED_PRESS ? pressLabel(event) : keyLabel(key).text });
 			} else {
 				error = t('settings.keyboard.saveFailed');
 			}
@@ -78,13 +78,6 @@
 		} finally {
 			busy = false;
 		}
-	}
-
-	/** keyName: a Ctrl or Meta press as it reads (it has no written form). */
-	function keyName(event: KeyboardEvent): string {
-		const mods = [event.ctrlKey ? 'Ctrl' : '', event.metaKey ? (isAppleDevice() ? '⌘' : 'Meta') : '', event.altKey ? 'Alt' : ''].filter(Boolean);
-		const key = event.key.length === 1 ? event.key.toUpperCase() : event.key;
-		return [...mods, key].join('+');
 	}
 
 	async function reset(def: ShortcutDef | null): Promise<void> {

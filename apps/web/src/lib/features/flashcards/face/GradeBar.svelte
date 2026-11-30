@@ -42,21 +42,31 @@
 	];
 
 	const shortcuts = useShortcuts();
-	/** The learner's key for a grade (#306), as it reads. */
-	function keyOf(grade: ReviewGrade): string {
+	/** The learner's key for a grade (#306), as it reads; null when the grade has no key. */
+	function keyOf(grade: ReviewGrade): string | null {
 		const keys = shortcuts.keysOf(`study.grade.${grade}`);
-		return keys.length > 0 ? keyLabel(keys[0]).spoken : t('app.shortcuts.noKey');
+		return keys.length > 0 ? keyLabel(keys[0]).spoken : null;
 	}
 
 	function nameOf(grade: ReviewGrade, label: string): string {
 		const isSuggested = suggested === grade;
 		const key = keyOf(grade);
 		if (intervals === null) {
+			if (key === null) {
+				return isSuggested
+					? t('study.session.gradePracticeSuggestedNoKey', { grade: label })
+					: t('study.session.gradePracticeNoKey', { grade: label });
+			}
 			return isSuggested
 				? t('study.session.gradePracticeSuggested', { grade: label, key })
 				: t('study.session.gradePractice', { grade: label, key });
 		}
 		const when = longInterval(intervals[grade]);
+		if (key === null) {
+			return isSuggested
+				? t('study.session.gradeNextSuggestedNoKey', { grade: label, when })
+				: t('study.session.gradeNextNoKey', { grade: label, when });
+		}
 		return isSuggested
 			? t('study.session.gradeNextSuggested', { grade: label, when, key })
 			: t('study.session.gradeNext', { grade: label, when, key });

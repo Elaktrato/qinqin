@@ -53,6 +53,24 @@ export function keyLabel(key: string, apple: boolean = isAppleDevice()): KeyLabe
 	return { text: all.map((p) => p.text).join(apple ? '' : '+'), spoken: all.map((p) => p.spoken).join(' ') };
 }
 
+/**
+ * pressLabel: how a press with Ctrl or Meta reads (it has no written form; a refusal names it). Ctrl, Meta and
+ * Shift come from the catalogue (German keyboards print Strg); Apple devices show ⌃ ⌘ ⌥ ⇧ without "+".
+ */
+export function pressLabel(
+	e: { key: string; ctrlKey?: boolean; metaKey?: boolean; altKey?: boolean; shiftKey?: boolean },
+	apple: boolean = isAppleDevice()
+): string {
+	const mods: string[] = [];
+	if (e.ctrlKey) mods.push(apple ? '⌃' : t('app.shortcuts.key.ctrl'));
+	if (e.metaKey) mods.push(apple ? '⌘' : t('app.shortcuts.key.meta'));
+	if (e.altKey) mods.push(apple ? '⌥' : 'Alt');
+	if (e.shiftKey) mods.push(apple ? '⇧' : t('app.shortcuts.key.shift'));
+	const name = e.key === ' ' ? 'Space' : e.key;
+	const key = [...name].length === 1 ? name.toUpperCase() : base(name).text;
+	return [...mods, key].join(apple ? '' : '+');
+}
+
 /** ariaKeys: the aria-keyshortcuts value of a shortcut's keys (written form is the ARIA syntax). */
 export function ariaKeys(keys: readonly string[]): string | undefined {
 	return keys.length === 0 ? undefined : keys.join(' ');
