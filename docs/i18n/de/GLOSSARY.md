@@ -256,7 +256,7 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font names stay as they are.
 | English | German | Note |
 |---|---|---|
 | leech / leeches (a card forgotten again and again) | die Problemkarte / die Problemkarten | not Anki DE „Lästling“; the view and the filter: „Problemkarten“, „Nur Problemkarten“ |
-| the tag “leech” | der Tag „leech“ | the stored tag value stays English and in „…“; „mit dem Tag „leech“ versehen“ |
-| lapse (in the leech settings) | vergessen („8× vergessen“; „wie oft du eine Karte vergessen hast“) | as the browser's lapses; a lapse is a „Nochmal“ on a card already reviewed |
-| A card is a leech after N lapses | Problemkarte ab „N× vergessen“ | label + option read as one phrase |
-| tag it and suspend it | mit dem Tag „leech“ versehen und aussetzen | suspend = aussetzen (#302) |
+| the tag “leech” | der Tag „leech“ | the stored tag value stays English and in „…“ (nested: „den Tag ‚leech‘ hinzufügen“); the verb is „hinzufügen“, as the browser's „Tag hinzufügen…“ |
+| lapse (in the leech settings) | vergessen (option „8× vergessen“; running text „8-mal vergessen“) | as the browser's lapses; a lapse is a „Nochmal“ on a card already reviewed |
+| A card is a leech after N lapses (threshold select) | Grenze für Problemkarten (option „N× vergessen“) | the label stands on its own; never „ab … vergessen“ |
+| tag it / tag it and suspend it | Tag ‚leech‘ hinzufügen / Tag ‚leech‘ hinzufügen und aussetzen (in the catalogue with „…“) | suspend = aussetzen (#302); short enough for the closed select at 360 px |
