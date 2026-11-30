@@ -7,8 +7,6 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
 
 ## #69 — import your own text (contract 65)
 
-Contract 64 is #232 (read aloud) and 66 is #141 (deck export) on parallel branches: renumber on merge.
-
 - **New route `POST /api/library/import`** (`library/README.md` "Importing your own text"; never with an access token):
   paste, a text, epub or subtitle file (SRT, VTT, ASS/SSA) or a web page fetched through the network guard, previewed
   (`preview=1`: title, languages, format, encoding, chapters) or stored as a library book (`source` `paste`, `file`,
@@ -18,6 +16,17 @@ Contract 64 is #232 (read aloud) and 66 is #141 (deck export) on parallel branch
 - **New error codes** (`auth/errors.json`): `import_unsupported` (415), `import_encoding` (422), `import_empty` (422),
   `url_blocked` (422), `fetch_failed` (502); `import_busy` also covers a page fetch.
 - **New setting** `QINQIN_IMPORT_ALLOW_PRIVATE` (server environment): page fetches from private addresses.
+
+## #232 — read aloud in the reader (contract 64)
+
+- **New fixture `reader/read-aloud.json`** (rule `reader/read-aloud`; reader README "Read aloud"): the utterances of a
+  paragraph (the saved-sentence rule, trimmed, unspeakable pieces dropped, 300 code points at most, cut at a pause
+  mark), the range read (the paragraph in view to the chapter's end, or a selection clipped), the shadowing turn
+  (`clamp(round(1.5 × spoken ms), 1000, 60000)`) and the workspace setting `readAloud {rate, shadowing}`.
+- **`settings/workspace-settings.json`**: the key `readAloud` and a merge case (one member at a time).
+- **`shortcuts/shortcuts.json`**: four reader shortcuts `reader.aloud` (P), `reader.aloud.stop` (S),
+  `reader.aloud.previous` (`,`), `reader.aloud.next` (`.`), and two remap cases.
+- No route, no stored row: the setting travels in the workspace settings.
 
 ## #229 — dictation cards (contract 63)
 

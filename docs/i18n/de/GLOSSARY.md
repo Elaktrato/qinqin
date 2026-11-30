@@ -278,3 +278,7 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font names stay as they are.
 | Start focus session (button) | Schwächen üben (as practice.weakest.start) | not „Üben starten“, which belongs to review ahead and cram (#303) |
 | Leeches (source chip) | Problemkarten | as the Leeches filter (#66); the suspended note: „… ist ausgesetzt und wird nicht abgefragt“ |
 | reviewed card (empty state) | bereits wiederholte Karte | |
+| text-to-speech (the device's) / its settings | die Sprachausgabe / die Sprachausgabe-Einstellungen (deines Geräts) | as the button settings.audio.voiceSettings „Sprachausgabe-Einstellungen öffnen“; not „Einstellungen zur Sprachausgabe“ (#232) |
+| voice (a text-to-speech voice) | die Stimme | „ist keine Stimme für {language} installiert“; „Gerätestimme“ for the device voice (#232) |
+| Read aloud (the reader's feature) | Vorlesen | button and region „Vorlesen“, status „Wird vorgelesen“, „Vorlesen beendet“ (#232) |
+| Shadowing (read aloud's mode that pauses after each sentence) | Nachsprechen | the learner repeats after the voice: „Sprich den Satz nach“; not the loanword „Shadowing“ (#232) |
