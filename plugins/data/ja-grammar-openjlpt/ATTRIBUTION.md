@@ -27,12 +27,21 @@ and English translations.
 `scripts/build-openjlpt-grammar.mjs` converts the files; nothing is rewritten by hand.
 
 - Each point becomes one lesson with OpenJLPT's `id` (stable across OpenJLPT's level moves): the pattern is the
-  title, the meaning the summary, the formation's alternatives (split at ` / `) the pattern lines, the notes the
-  body (the meaning when a point has no notes). A pattern with kanji gets a first body line "Reading: " and
+  title, the meaning the summary, the formation the pattern lines (split at ` / ` into one line per form only when
+  every piece names the grammar point and never inside brackets; otherwise OpenJLPT's line is kept whole), the notes
+  the body (the meaning when a point has no notes). A pattern with kanji gets a first body line "Reading: " and
   OpenJLPT's kana reading. The romaji and the tags are left out (the app shows no romaji unless asked).
 - Examples keep their sentence and translation; the reading is the ruby turned into kana (none for a kana-only
-  sentence). Where the pattern (without 〜 and its （note）) occurs exactly once in a sentence and is at least two
-  characters long, it is marked as the example's focus, which the app highlights. No fill-the-gap answers are
+  sentence). Where an alternative of the pattern (without 〜 and its （note）) occurs exactly once in a sentence and
+  is at least two characters long, the longest such alternative is marked as the example's focus, which the app
+  highlights.
+- Two translations are corrected by qinqin (`scripts/openjlpt-grammar/corrections.json`, applied only while
+  OpenJLPT's text still reads as below; found by qinqin's teacher review, 2026-11-30):
+  - `toki-3` (日本へ行ったとき、友達にお土産を買いました。): "When I went to Japan, I bought souvenirs for my friends
+    there." → "When I went to Japan, I bought souvenirs there for my friends." (the souvenirs are for friends back
+    home);
+  - `mono-ka-3` (あの人の気持ちなんて、君に分かるものか。): "As if you could understand how she feels." → "As if you
+    could understand how that person feels." (あの人 has no gender). No fill-the-gap answers are
   added, so the practice of a lesson is word order only.
 - `sameAs` links 328 points to the lesson of qinqin's own `ja-grammar` pack that teaches the same point
   (`scripts/openjlpt-grammar/overlaps.tsv`, qinqin contributors, CC BY 4.0; curated by agents, not yet reviewed by
@@ -48,5 +57,11 @@ Grammar page shows them as "≈ N5" to "≈ N1" next to qinqin's own estimates.
 ## Review state
 
 Converted 2026-11-30. A spot sample as the app shows it
-(`docs/superpowers/plans/2026-11-30-openjlpt-grammar-sample.md`) goes to native-Japanese teacher agents; their
-findings are recorded here. Not reviewed by a person for qinqin.
+(`docs/superpowers/plans/2026-11-30-openjlpt-grammar-sample.md`) was reviewed by two native-Japanese teacher agents
+(2026-11-30, verdict: ship after fixes). Applied: the longest-first highlight (あそこ, させる, くなかった, に至っては,
+たとたんに, つつも, わりには), formation lines kept whole unless each piece is a whole form, the two translations
+above, the overlap table (〜べくして no longer shown inside the べく lesson; 〜ところに / 〜ところへ / 〜ところを linked
+to qinqin's ところを lesson). Left as OpenJLPT wrote them, to be reported upstream: ではあるまいし's formation lacks
+わけ, ものか's lacks Noun + な, がほしい's note lacks ほしがる for other people, and a few levels sit one off the usual
+placement (ながら N5, について N3, ような / ように N3). Details: the plan's "Teacher review" notes. Not reviewed by a
+person for qinqin.

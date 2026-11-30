@@ -233,7 +233,7 @@ the Grammar page shows such a point with that lesson.
 | 34 | 〜ずに | zu-ni | n3-zuni-naide |
 | 35 | 〜まま | mama | n3-mama |
 | 36 | 〜うちに | uchi-ni | n3-uchi-ni |
-| 37 | 〜ところに / 〜ところへ / 〜ところを | tokoro-ni-tokoro-e-tokoro-o |  |
+| 37 | 〜ところに / 〜ところへ / 〜ところを | tokoro-ni-tokoro-e-tokoro-o | n1-tokoro-wo |
 | 38 | 〜ば〜ほど | ba-hodo | n3-ba-hodo |
 | 39 | 〜ほど | hodo | n3-hodo-kurai |
 | 40 | 〜くらい / 〜ぐらい（extent） | kurai-gurai-extent | n3-hodo-kurai |
@@ -543,7 +543,7 @@ the Grammar page shows such a point with that lesson.
 | 110 | 〜きっての | kitte-no |  |
 | 111 | 〜ずとも | zu-tomo |  |
 | 112 | 〜とはいえ | to-wa-ie | n1-towaie |
-| 113 | 〜べくして | beku-shite | n1-beku |
+| 113 | 〜べくして | beku-shite |  |
 | 114 | 〜じみる / 〜じみた | jimiru-jimita |  |
 | 115 | 〜ぐるみ | gurumi |  |
 | 116 | 〜にもほどがある | ni-mo-hodo-ga-aru |  |

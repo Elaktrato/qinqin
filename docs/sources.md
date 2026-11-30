@@ -136,8 +136,9 @@ unverified facts marked unverified) must stay the same in both places.
   (https://github.com/evanclan/OpenJLPT), OpenJLPT contributors, CC BY-SA 4.0". The pack is an adaptation (converted
   by `scripts/build-openjlpt-grammar.mjs --openjlpt <dir>`, which reads the files as data: the pattern becomes the
   lesson title, the formation its pattern lines, the notes its body, a "Reading:" line is added for a pattern with
-  kanji, the ruby becomes a kana reading, the pattern is highlighted where it occurs once in a sentence; no exercise
-  answers are added) and is shared under CC BY-SA 4.0 (`plugins/data/ja-grammar-openjlpt`, with `LICENSE`, the legal
+  kanji, the ruby becomes a kana reading, the pattern is highlighted where it occurs once in a sentence, two
+  translations are corrected after qinqin's teacher review (`scripts/openjlpt-grammar/corrections.json`, CC BY-SA
+  4.0, listed in `ATTRIBUTION.md`); no exercise answers are added) and is shared under CC BY-SA 4.0 (`plugins/data/ja-grammar-openjlpt`, with `LICENSE`, the legal
   code, and `ATTRIBUTION.md`). The levels are OpenJLPT's ("the consensus of common JLPT preparation materials"), not
   official levels; the JLPT publishes no grammar list. OpenJLPT's other sources are **not** in this pack: Jonathan
   Waller's lists give OpenJLPT its word and kanji levels, Tatoeba its word examples, JMdict and KANJIDIC2 its word and

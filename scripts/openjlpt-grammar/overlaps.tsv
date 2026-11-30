@@ -3,7 +3,8 @@
 # Columns: openjlpt id<TAB>ja-grammar lesson id(s), comma-separated, at most 5<TAB>confidence (high|medium)<TAB>why.
 # "Same point": the ja-grammar lesson teaches that exact pattern with the same meaning as one of its main subjects;
 # a related pattern, a side remark or a different use of the same form is not listed.
-# Review state: curated by two agents (2026-11-30) from the full lists; not yet reviewed by a person.
+# Review state: curated by two agents (2026-11-30) from the full lists; two native-Japanese teacher agents reviewed
+# it (2026-11-30: beku-shite removed, tokoro-ni-tokoro-e-tokoro-o added); not yet reviewed by a person.
 wa	n5-wa-ga	high	は as topic marker is a main subject
 ga-subject	n5-wa-ga	high	が marking subject/new information is a main subject
 o	n5-wo	high	を marks the direct object
@@ -162,6 +163,7 @@ ki-ga-suru	n3-ki-ga-suru	high	気がする: have a feeling
 zu-ni	n3-zuni-naide	high	ずに: without doing
 mama	n3-mama	high	まま: unchanged state
 uchi-ni	n3-uchi-ni	high	うちに: while, before it changes
+tokoro-ni-tokoro-e-tokoro-o	n1-tokoro-wo	medium	Lesson teaches ところを (caught/helped at that moment) and contrasts ところに
 ba-hodo	n3-ba-hodo	high	ば〜ほど: the more the more
 hodo	n3-hodo-kurai	high	ほど: to the extent that
 kurai-gurai-extent	n3-hodo-kurai	high	くらい: extent, at least
@@ -331,4 +333,3 @@ n-ga-tame-ni	n1-ngatame	high	Same pattern んがため(に)
 n-bakari	n1-tobakarini	high	Lesson bundles んばかり, as if about to
 ni-kakotsukete	n1-nikakotsukete	high	Same pattern にかこつけて
 to-wa-ie	n1-towaie	high	Same pattern とはいえ
-beku-shite	n1-beku	medium	べくして is only a pattern sub-line, not in the summary

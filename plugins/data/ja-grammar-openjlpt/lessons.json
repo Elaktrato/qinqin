@@ -3854,7 +3854,7 @@
           "id": "toki-3",
           "text": "日本へ行ったとき、友達にお土産を買いました。",
           "reading": "にほんへいったとき、ともだちにおみやげをかいました。",
-          "translation": "When I went to Japan, I bought souvenirs for my friends there.",
+          "translation": "When I went to Japan, I bought souvenirs there for my friends.",
           "focus": "とき",
           "distractors": []
         }
@@ -8808,6 +8808,9 @@
           "focus": "ところを",
           "distractors": []
         }
+      ],
+      "sameAs": [
+        "ja-grammar:n1-tokoro-wo"
       ]
     },
     {
@@ -12132,7 +12135,7 @@
           "id": "mono-ka-3",
           "text": "あの人の気持ちなんて、君に分かるものか。",
           "reading": "あのひとのきもちなんて、きみにわかるものか。",
-          "translation": "As if you could understand how she feels.",
+          "translation": "As if you could understand how that person feels.",
           "focus": "ものか",
           "distractors": []
         }
@@ -20516,9 +20519,6 @@
           "focus": "べくして",
           "distractors": []
         }
-      ],
-      "sameAs": [
-        "ja-grammar:n1-beku"
       ]
     },
     {
