@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Community</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&amp;family=Noto+Sans+SC:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: {{c.page}}; color: {{c.text}}; font-family: Figtree, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+  <dc-import name="TopBar" title="Community" theme="{{theme}}" hint-size="390px,64px"></dc-import>
+
+  <div role="tablist" aria-label="Community" style="display: flex; margin: 0 20px; border-bottom: 1px solid {{c.line}}">
+    <sc-for list="{{tabs}}" as="t" hint-placeholder-count="4">
+      <button role="tab" aria-selected="{{t.selected}}" onClick="{{t.pick}}" style="flex-grow: 1; height: 44px; margin-bottom: -1px; border: none; border-bottom: 2.5px solid {{t.border}}; background: transparent; color: {{t.color}}; font: inherit; font-size: 14px; font-weight: {{t.weight}}">{{t.label}}</button>
+    </sc-for>
+  </div>
+
+  <main style="flex-grow: 1; display: flex; flex-direction: column; padding: 18px 20px 12px 20px; min-height: 0">
+
+    <sc-if value="{{isActivity}}" hint-placeholder-val="{{ true }}">
+      <div style="display: flex; justify-content: space-between; align-items: baseline">
+        <h2 style="margin: 0; font-size: 17px; font-weight: 800">Reach your unit</h2>
+        <span style="font-size: 13px; color: {{c.muted}}">Book club · 4 days left</span>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 14px; margin-top: 16px">
+        <sc-for list="{{people}}" as="m" hint-placeholder-count="3">
+          <div style="display: flex; align-items: center; gap: 12px">
+            <span style="width: 32px; height: 32px; border-radius: 16px; background: {{m.tint}}; color: {{m.ink}}; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800">{{m.initial}}</span>
+            <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 6px">
+              <span style="display: flex; justify-content: space-between; font-size: 14px"><span style="font-weight: 700">{{m.name}}</span><span style="color: {{c.muted}}">{{m.target}}</span></span>
+              <span style="display: block; height: 4px; border-radius: 2px; background: {{c.hair}}"><span style="display: block; height: 4px; border-radius: 2px; width: {{m.pct}}; background: {{c.accent}}"></span></span>
+            </span>
+          </div>
+        </sc-for>
+      </div>
+
+      <h2 style="margin: 30px 0 0 0; font-size: 12px; font-weight: 700; color: {{c.muted}}; text-transform: uppercase; letter-spacing: 0.06em">Lately</h2>
+      <sc-for list="{{feed}}" as="f" hint-placeholder-count="4">
+        <div style="display: flex; align-items: center; gap: 12px; padding: 12px 0">
+          <span style="width: 32px; height: 32px; border-radius: 16px; background: {{f.tint}}; color: {{f.ink}}; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800">{{f.initial}}</span>
+          <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 1px">
+            <span style="font-size: 15px; line-height: 1.35">{{f.text}}</span>
+            <span style="font-size: 12px; color: {{c.muted}}">{{f.when}}</span>
+          </span>
+          <button aria-label="{{f.cheerLabel}}" aria-pressed="{{f.cheered}}" style="width: 44px; height: 44px; border: none; background: transparent; color: {{f.cheerColor}}; display: flex; align-items: center; justify-content: center; gap: 3px; font: inherit; font-size: 12px; font-weight: 700">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="{{f.cheerFill}}" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11l4-7a2 2 0 0 1 2 2v4h5a2 2 0 0 1 2 2.3l-1.2 6A2 2 0 0 1 16.8 20H7zM3 11h4v9H3z"></path></svg>{{f.count}}
+          </button>
+        </div>
+      </sc-for>
+    </sc-if>
+
+    <sc-if value="{{isGroups}}" hint-placeholder-val="{{ false }}">
+      <sc-for list="{{groups}}" as="g" hint-placeholder-count="3">
+        <a href="GroupPage.dc.html" style="display: flex; flex-direction: column; gap: 8px; padding: 14px 0 18px 0; color: {{c.text}}; text-decoration: none">
+          <span style="display: flex; align-items: center; gap: 8px">
+            <span style="font-size: 17px; font-weight: 800">{{g.name}}</span>
+            <sc-if value="{{g.isAdmin}}" hint-placeholder-val="{{ false }}">
+              <span style="padding: 1px 8px; border-radius: 10px; border: 1.5px solid {{c.accent}}; color: {{c.accent}}; font-size: 11px; font-weight: 700">{{g.role}}</span>
+            </sc-if>
+          </span>
+          <span style="display: flex; align-items: center; gap: 10px">
+            <span style="display: flex">
+              <sc-for list="{{g.faces}}" as="f" hint-placeholder-count="4">
+                <span style="width: 26px; height: 26px; margin-right: -6px; border-radius: 13px; border: 2px solid {{c.page}}; background: {{f.tint}}; color: {{f.ink}}; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800">{{f.initial}}</span>
+              </sc-for>
+            </span>
+            <span style="font-size: 13px; color: {{c.muted}}; margin-left: 6px">{{g.members}}</span>
+          </span>
+          <span style="font-size: 14px; color: {{c.muted}}">{{g.now}}</span>
+        </a>
+      </sc-for>
+      <div style="display: flex; gap: 22px; margin-top: 6px">
+        <a href="GroupJoin.dc.html" style="display: flex; align-items: center; gap: 8px; min-height: 44px; text-decoration: none; color: {{c.accent}}; font-size: 14px; font-weight: 700">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Join with an invite
+        </a>
+        <a href="GroupNew.dc.html" style="display: flex; align-items: center; gap: 8px; min-height: 44px; text-decoration: none; color: {{c.muted}}; font-size: 14px; font-weight: 600">Start a group</a>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{isFriends}}" hint-placeholder-val="{{ false }}">
+      <sc-if value="{{hasRequest}}" hint-placeholder-val="{{ true }}">
+        <div style="display: flex; align-items: center; gap: 12px; padding-bottom: 18px">
+          <span style="width: 36px; height: 36px; border-radius: 18px; background: {{c.tintA}}; color: {{c.inkA}}; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 800">L</span>
+          <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 1px">
+            <span style="font-size: 15px; font-weight: 700">Lena wants to be friends</span>
+            <span style="font-size: 12px; color: {{c.muted}}">You're both in Book club</span>
+          </span>
+          <button onClick="{{accept}}" style="height: 36px; padding: 0 12px; border: none; background: transparent; color: {{c.accent}}; font: inherit; font-size: 14px; font-weight: 800">Accept</button>
+        </div>
+      </sc-if>
+      <h2 style="margin: 0; font-size: 12px; font-weight: 700; color: {{c.muted}}; text-transform: uppercase; letter-spacing: 0.06em">Today</h2>
+      <sc-for list="{{friends}}" as="f" hint-placeholder-count="3">
+        <div style="display: flex; align-items: center; gap: 12px; padding: 14px 0">
+          <a href="Profile.dc.html" aria-label="Profile" style="position: relative; width: 40px; height: 40px; color: inherit; text-decoration: none">
+            <svg width="40" height="40" viewBox="0 0 40 40" aria-label="{{f.goalAria}}" role="img" style="position: absolute; inset: 0">
+              <circle cx="20" cy="20" r="18" fill="none" stroke="{{c.hair}}" stroke-width="2.5"></circle>
+              <circle cx="20" cy="20" r="18" fill="none" stroke="{{c.accent}}" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="{{f.dash}}" transform="rotate(-90 20 20)"></circle>
+            </svg>
+            <span style="position: absolute; inset: 5px; border-radius: 15px; background: {{f.tint}}; color: {{f.ink}}; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800">{{f.initial}}</span>
+          </a>
+          <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 1px">
+            <span style="font-size: 15px; font-weight: 700">{{f.name}}</span>
+            <span style="font-size: 13px; color: {{c.muted}}">{{f.line}}</span>
+          </span>
+          <button aria-label="{{f.nudgeLabel}}" style="height: 44px; padding: 0 4px; border: none; background: transparent; color: {{f.nudgeColor}}; font: inherit; font-size: 13px; font-weight: 700">{{f.nudge}}</button>
+        </div>
+      </sc-for>
+      <a href="FriendAdd.dc.html" style="display: flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 4px; text-decoration: none; color: {{c.accent}}; font-size: 14px; font-weight: 700">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Add a friend
+      </a>
+      <p style="margin: 14px 0 0 0; font-size: 12px; line-height: 1.5; color: {{c.muted}}">Friends see only what you share: streak and today's goal. Never your decks, journal or history.</p>
+    </sc-if>
+
+    <sc-if value="{{isShared}}" hint-placeholder-val="{{ false }}">
+      <h2 style="margin: 0; font-size: 12px; font-weight: 700; color: {{c.muted}}; text-transform: uppercase; letter-spacing: 0.06em">Decks</h2>
+      <sc-for list="{{decks}}" as="d" hint-placeholder-count="3">
+        <a href="DeckShared.dc.html" style="display: flex; align-items: center; gap: 12px; padding: 12px 0; color: {{c.text}}; text-decoration: none">
+          <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 3px">
+            <span style="font-size: 15px; font-weight: 700">{{d.name}}</span>
+            <span style="font-size: 12px; color: {{c.muted}}">{{d.meta}}</span>
+          </span>
+          <span style="display: flex; flex-direction: column; align-items: flex-end; gap: 2px">
+            <span style="display: flex; align-items: center; gap: 3px; font-size: 13px; font-weight: 700"><svg width="13" height="13" viewBox="0 0 24 24" fill="{{c.gold}}" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"></path></svg>{{d.rating}}</span>
+            <span style="font-size: 12px; font-weight: 700; color: {{d.stateColor}}">{{d.state}}</span>
+          </span>
+        </a>
+      </sc-for>
+
+      <h2 style="margin: 24px 0 0 0; font-size: 12px; font-weight: 700; color: {{c.muted}}; text-transform: uppercase; letter-spacing: 0.06em">Mnemonics for your words</h2>
+      <sc-for list="{{mnemonics}}" as="n" hint-placeholder-count="2">
+        <div style="display: flex; gap: 14px; padding: 12px 0">
+          <span lang="zh-Hans" style="font-family: 'Noto Sans SC', sans-serif; font-size: 30px; line-height: 1.1">{{n.ch}}</span>
+          <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 4px">
+            <span style="font-size: 14px; line-height: 1.45">{{n.text}}</span>
+            <span style="font-size: 12px; color: {{c.muted}}">{{n.by}} · ▲ {{n.votes}} · <span style="color: {{c.accent}}; font-weight: 700">Copy to my note</span></span>
+          </span>
+        </div>
+      </sc-for>
+    </sc-if>
+  </main>
+
+  <dc-import name="TabBar" current="community" theme="{{theme}}" hint-size="390px,84px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["day","night"],"default":"day"},"tab":{"editor":"enum","options":["Activity","Groups","Friends","Shared"],"default":"Activity"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { tab: props.tab ?? 'Activity', request: true };
+  }
+  renderVals() {
+    const theme = this.props.theme ?? 'day';
+    const night = theme === 'night';
+    const c = night
+      ? { page: '#201533', line: '#1e579c', hair: 'rgba(174,187,219,0.16)', text: '#ffffff', muted: '#aebbdb', accent: '#0ce6f2', gold: '#ffd166', good: '#7fd8b0', tintA: '#3b2a66', inkA: '#b69cff' }
+      : { page: '#ffffff', line: '#c6e2ee', hair: '#e8f3f8', text: '#201533', muted: '#4b4d73', accent: '#0077b3', gold: '#c99a10', good: '#2e8b6f', tintA: '#e6dcfb', inkA: '#6b3fd6' };
+    const P = night
+      ? [['#203562', '#7ab8ff'], ['#3b2a66', '#b69cff'], ['#1d4a45', '#7fd8b0'], ['#4a1d3b', '#ff7ab8']]
+      : [['#cfe9f5', '#1e579c'], ['#e6dcfb', '#6b3fd6'], ['#d7f1e3', '#0b6b47'], ['#f8dceb', '#a3195f']];
+    const face = (initial, i) => ({ initial, tint: P[i % 4][0], ink: P[i % 4][1] });
+    const tab = this.state.tab;
+    const tabs = ['Activity', 'Groups', 'Friends', 'Shared'].map((label) => {
+      const on = tab === label;
+      return { label, selected: on ? 'true' : 'false', border: on ? c.accent : 'transparent', color: on ? c.accent : c.muted, weight: on ? 700 : 600, pick: () => this.setState({ tab: label }) };
+    });
+    const len = 2 * Math.PI * 18;
+    return {
+      theme, c, tabs,
+      isActivity: tab === 'Activity', isGroups: tab === 'Groups', isFriends: tab === 'Friends', isShared: tab === 'Shared',
+      people: [
+        { ...face('E', 0), name: 'You', target: 'unit 7 of 9', pct: '78%' },
+        { ...face('M', 1), name: 'Mei', target: 'unit 9 of 9 · done', pct: '100%' },
+        { ...face('J', 2), name: 'Jonas', target: 'unit 4 of 6', pct: '66%' }
+      ],
+      feed: [
+        { ...face('M', 1), text: 'Mei finished section 2', when: '2 hours ago', count: '3', cheered: 'true', cheerColor: c.accent, cheerFill: c.accent, cheerLabel: 'You cheered, 3 cheers' },
+        { ...face('J', 2), text: 'Jonas reached a 30-day streak', when: 'yesterday', count: '5', cheered: 'false', cheerColor: c.muted, cheerFill: 'none', cheerLabel: 'Cheer, 5 cheers' },
+        { ...face('A', 3), text: 'Ana shared the deck "Market words"', when: 'yesterday', count: '1', cheered: 'false', cheerColor: c.muted, cheerFill: 'none', cheerLabel: 'Cheer, 1 cheer' },
+        { ...face('L', 0), text: 'Lena met her goal 7 days in a row', when: '2 days ago', count: '', cheered: 'false', cheerColor: c.muted, cheerFill: 'none', cheerLabel: 'Cheer' }
+      ],
+      groups: [
+        { name: 'Book club', role: '', isAdmin: false, members: '6 members', now: 'Challenge: reach your unit · 4 days left', faces: [face('M', 1), face('J', 2), face('A', 3), face('L', 0)] },
+        { name: 'Chinese evening class', role: 'Group admin', isAdmin: true, members: '14 students', now: '2 assignments due this week', faces: [face('K', 2), face('S', 3), face('T', 0), face('P', 1)] },
+        { name: 'Family', role: '', isAdmin: false, members: '3 members', now: 'Nothing new', faces: [face('O', 0), face('R', 3)] }
+      ],
+      hasRequest: this.state.request, accept: () => this.setState({ request: false }),
+      friends: [
+        { ...face('M', 1), name: 'Mei', line: '21-day streak · goal met', dash: `${len.toFixed(1)} ${len.toFixed(1)}`, goalAria: 'Goal met', nudge: '', nudgeLabel: '', nudgeColor: c.muted },
+        { ...face('J', 2), name: 'Jonas', line: '30-day streak · 40% of goal', dash: `${(0.4 * len).toFixed(1)} ${len.toFixed(1)}`, goalAria: '40 percent of goal', nudge: 'Nudge', nudgeLabel: 'Send Jonas a nudge', nudgeColor: c.accent },
+        { ...face('A', 3), name: 'Ana', line: 'hasn’t studied today', dash: `0 ${len.toFixed(1)}`, goalAria: 'Not started', nudge: 'Nudge', nudgeLabel: 'Send Ana a nudge', nudgeColor: c.accent }
+      ],
+      decks: [
+        { name: 'Market words', meta: 'Ana · 84 words · HSK 2–3', rating: '4.8', state: 'Added', stateColor: c.good },
+        { name: 'Classroom phrases', meta: 'Chinese evening class · 120 words', rating: '4.6', state: 'Add', stateColor: c.accent },
+        { name: 'Measure words you need', meta: 'Mei · 40 words · HSK 1–2', rating: '4.9', state: 'Add', stateColor: c.accent }
+      ],
+      mnemonics: [
+        { ch: '休', text: 'A person (亻) leaning against a tree (木): resting.', by: 'Mei', votes: '24' },
+        { ch: '明', text: 'Sun and moon together: bright.', by: 'anonymous', votes: '17' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

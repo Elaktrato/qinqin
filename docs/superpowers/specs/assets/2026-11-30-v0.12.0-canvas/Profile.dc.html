@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Profile</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&amp;family=Noto+Sans+SC:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: {{c.page}}; color: {{c.text}}; font-family: Figtree, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+  <header style="display: flex; align-items: center; gap: 4px; height: 56px; padding: 0 4px">
+    <a href="{{back}}" aria-label="Back" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: {{c.text}}">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
+    </a>
+    <span style="flex-grow: 1"></span>
+    <sc-if value="{{other}}" hint-placeholder-val="{{ true }}">
+      <button onClick="{{toggleMenu}}" aria-label="More" aria-expanded="{{menuOpen}}" style="width: 44px; height: 44px; border: none; background: transparent; color: {{c.muted}}; display: flex; align-items: center; justify-content: center">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"></circle><circle cx="12" cy="12" r="1.8"></circle><circle cx="19" cy="12" r="1.8"></circle></svg>
+      </button>
+    </sc-if>
+    <sc-if value="{{me}}" hint-placeholder-val="{{ false }}">
+      <a href="Settings.dc.html" aria-label="Settings" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: {{c.muted}}">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"></path></svg>
+      </a>
+    </sc-if>
+  </header>
+
+  <sc-if value="{{showMenu}}" hint-placeholder-val="{{ false }}">
+    <div role="menu" style="position: absolute; top: 52px; right: 12px; z-index: 2; width: 210px; border-radius: 16px; background: {{c.page}}; box-shadow: 0 10px 34px rgba(32,21,51,0.22); padding: 6px 0">
+      <sc-for list="{{menu}}" as="m" hint-placeholder-count="3">
+        <button role="menuitem" style="width: 100%; height: 46px; padding: 0 16px; border: none; background: transparent; color: {{m.color}}; font: inherit; font-size: 15px; font-weight: 600; text-align: left">{{m.label}}</button>
+      </sc-for>
+    </div>
+  </sc-if>
+
+  <main style="flex-grow: 1; display: flex; flex-direction: column; padding: 0 20px 16px 20px">
+    <div style="display: flex; align-items: center; gap: 16px">
+      <span style="flex-shrink: 0; width: 72px; height: 72px; border-radius: 36px; background: {{p.tint}}; color: {{p.ink}}; display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 800">{{p.initial}}</span>
+      <span style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+        <span style="font-size: 24px; font-weight: 800">{{p.name}}</span>
+        <span style="font-size: 14px; color: {{c.muted}}">{{p.handle}}</span>
+        <span style="font-size: 14px; color: {{c.muted}}">{{p.studies}}</span>
+      </span>
+    </div>
+    <p style="margin: 12px 0 0 0; font-size: 15px; line-height: 1.5">{{p.bio}}</p>
+
+    <div style="display: flex; gap: 12px; margin-top: 14px">
+      <sc-for list="{{actions}}" as="a" hint-placeholder-count="2">
+        <a href="{{a.href}}" onClick="{{a.press}}" style="flex-grow: 1; height: 44px; border-radius: 14px; box-sizing: border-box; border: {{a.border}}; background: {{a.bg}}; color: {{a.fg}}; text-decoration: none; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700">{{a.label}}</a>
+      </sc-for>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 22px; padding: 14px 0; border-top: 1px solid {{c.hair}}; border-bottom: 1px solid {{c.hair}}">
+      <sc-for list="{{stats}}" as="s" hint-placeholder-count="3">
+        <span style="display: flex; flex-direction: column; align-items: center; gap: 2px">
+          <span style="font-size: 22px; font-weight: 800">{{s.value}}</span>
+          <span style="font-size: 12px; color: {{c.muted}}">{{s.label}}</span>
+        </span>
+      </sc-for>
+    </div>
+
+    <sc-if value="{{other}}" hint-placeholder-val="{{ true }}">
+      <h2 style="margin: 20px 0 0 0; padding-bottom: 8px; border-bottom: 1px solid {{c.line}}; font-size: 12px; font-weight: 700; color: {{c.muted}}; text-transform: uppercase; letter-spacing: 0.06em">Groups you share</h2>
+      <span style="padding-top: 10px; font-size: 15px">Book club · Chinese evening class</span>
+    </sc-if>
+
+    <h2 style="margin: 20px 0 0 0; padding-bottom: 8px; border-bottom: 1px solid {{c.line}}; font-size: 12px; font-weight: 700; color: {{c.muted}}; text-transform: uppercase; letter-spacing: 0.06em">Shared</h2>
+    <sc-for list="{{shared}}" as="d" hint-placeholder-count="3">
+      <a href="{{d.href}}" style="display: flex; align-items: center; gap: 12px; padding: 11px 0; color: {{c.text}}; text-decoration: none">
+        <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px">
+          <span style="font-size: 15px; font-weight: 700">{{d.name}}</span>
+          <span style="font-size: 12px; color: {{c.muted}}">{{d.meta}}</span>
+        </span>
+        <span style="font-size: 13px; font-weight: 700; color: {{d.badgeColor}}">{{d.badge}}</span>
+      </a>
+    </sc-for>
+
+    <p style="margin: auto 0 0 0; font-size: 12px; line-height: 1.5; color: {{c.muted}}">{{note}}</p>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["day","night"],"default":"day"},"who":{"editor":"enum","options":["other","me"],"default":"other"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { menu: false, cheered: false };
+  }
+  renderVals() {
+    const theme = this.props.theme ?? 'day';
+    const night = theme === 'night';
+    const c = night
+      ? { page: '#201533', soft: '#252446', line: '#1e579c', hair: 'rgba(174,187,219,0.16)', text: '#ffffff', muted: '#aebbdb', accent: '#0ce6f2', onAccent: '#201533', gold: '#ffd166', good: '#7fd8b0', bad: '#f08aa0' }
+      : { page: '#ffffff', soft: '#eef9fd', line: '#c6e2ee', hair: '#e8f3f8', text: '#201533', muted: '#4b4d73', accent: '#0077b3', onAccent: '#ffffff', gold: '#c99a10', good: '#2e8b6f', bad: '#c8556a' };
+    const other = (this.props.who ?? 'other') === 'other';
+    const { menu, cheered } = this.state;
+    const outline = `1.5px solid ${c.line}`;
+    const p = other
+      ? { initial: 'M', tint: night ? '#3b2a66' : '#e6dcfb', ink: night ? '#b69cff' : '#6b3fd6', name: 'Mei', handle: '@mei · friends since March', studies: '🇨🇳 Chinese · HSK 4   🇯🇵 Japanese · N5', bio: 'Reading 活着 slowly. Happy to swap mnemonics.' }
+      : { initial: 'E', tint: c.soft, ink: c.accent, name: 'Elak', handle: '@elak · joined June', studies: '🇨🇳 Chinese · HSK 3   🇯🇵 Japanese · N4', bio: 'Learning for trips to Taipei and Osaka.' };
+    return {
+      theme, c, p, other, me: !other,
+      back: other ? 'CommunityFriends.dc.html' : 'Main.dc.html',
+      menuOpen: menu ? 'true' : 'false', showMenu: other && menu, toggleMenu: () => this.setState({ menu: !menu }),
+      menu: [['Remove friend', c.text], ['Block Mei', c.bad], ['Report', c.bad]].map(([label, color]) => ({ label, color })),
+      actions: other
+        ? [
+            { label: '✓ Friends', href: 'Profile.dc.html', border: outline, bg: 'transparent', fg: c.text, press: () => {} },
+            { label: cheered ? 'Cheered today' : 'Cheer', href: 'Profile.dc.html', border: 'none', bg: cheered ? c.soft : c.accent, fg: cheered ? c.accent : c.onAccent, press: () => this.setState({ cheered: true }) }
+          ]
+        : [
+            { label: 'Edit profile', href: 'ProfileEdit.dc.html', border: outline, bg: 'transparent', fg: c.text, press: () => {} },
+            { label: 'What others see', href: 'ProfilePrivacy.dc.html', border: outline, bg: 'transparent', fg: c.text, press: () => {} }
+          ],
+      stats: (other ? [['41', 'day streak'], ['1,820', 'words'], ['5 of 7', 'days this week']] : [['23', 'day streak'], ['940', 'words'], ['6 of 7', 'days this week']]).map(([value, label]) => ({ value, label })),
+      shared: (other
+        ? [['Kitchen and cooking', 'Deck · 120 words · ★ 4.6 from 9', 'Add', c.accent, 'DeckShared.dc.html'],
+           ['活着 vocabulary, ch. 1–3', 'Deck · 210 words · ★ 4.9 from 14', 'Added', c.good, 'DeckShared.dc.html'],
+           ['31 mnemonics', 'Latest: 故乡 · ▲ 12', 'See all', c.accent, 'MnemonicsShared.dc.html']]
+        : [['Taipei trip', 'Deck · 64 words · with Book club · ★ 4.5 from 4', 'Edit', c.accent, 'DeckShared.dc.html'],
+           ['8 mnemonics', 'Latest: 故乡 · ▲ 4', 'See all', c.accent, 'MnemonicsShared.dc.html']]
+      ).map(([name, meta, badge, badgeColor, href]) => ({ name, meta, badge, badgeColor, href })),
+      note: other
+        ? 'Mei chooses what shows here. You never see her decks in progress, journal or history.'
+        : 'Friends and groups see this page. Everyone else on the server sees only your name and what you shared with everyone.'
+    };
+  }
+}
+</script>
+</body>
+</html>

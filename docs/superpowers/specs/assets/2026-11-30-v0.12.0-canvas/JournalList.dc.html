@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Journal</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&amp;family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Sans+JP:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+input::placeholder,textarea::placeholder{color:inherit;opacity:.55}
+@keyframes qq-ring{0%{transform:scale(.35);opacity:.7}100%{transform:scale(1.6);opacity:0}}
+@media (prefers-reduced-motion: reduce){.qq-ring{animation:none!important;opacity:.25}}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: {{c.page}}; color: {{c.text}}; font-family: Figtree, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+  <header style="display: flex; align-items: center; gap: 4px; height: 56px; padding: 0 4px; flex-shrink: 0">
+    <a href="Read.dc.html" aria-label="Back" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: {{c.text}}">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
+    </a>
+    <span style="flex-grow: 1; font-size: 17px; font-weight: 800">Journal</span>
+  </header>
+  <main style="flex-grow: 1; display: flex; flex-direction: column; padding: 0 20px 18px 20px">
+    <a href="Journal.dc.html" style="display: flex; flex-direction: column; gap: 4px; padding: 4px 0 8px 0; color: {{c.text}}; text-decoration: none">
+      <span style="font-size: 12px; font-weight: 700; color: {{c.muted}}; text-transform: uppercase; letter-spacing: 0.06em">Today's idea</span>
+      <span style="font-size: 17px; font-weight: 700">What did you eat today, and where?</span>
+      <span lang="zh-Hans" style="font-size: 14px; color: {{c.muted}}">Try 了 and a measure word or two.</span>
+      <span style="margin-top: 8px; display: flex; align-items: center; gap: 8px; color: {{c.accent}}; font-size: 15px; font-weight: 800"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Write today's entry</span>
+    </a>
+    <div style="display: flex; gap: 22px; padding: 4px 0; border-bottom: 1px solid {{c.line}}; font-size: 14px; font-weight: 700">
+      <a href="JournalTalk.dc.html" style="min-height: 44px; display: flex; align-items: center; color: {{c.accent}}; text-decoration: none">Talk it through</a>
+      <a href="JournalPhoto.dc.html" style="min-height: 44px; display: flex; align-items: center; color: {{c.accent}}; text-decoration: none">From a photo of a page</a>
+    </div>
+    <sc-for list="{{entries}}" as="e" hint-placeholder-count="5">
+      <a href="{{e.href}}" style="display: flex; gap: 14px; padding: 14px 0; border-bottom: 1px solid {{c.hair}}; color: {{c.text}}; text-decoration: none">
+        <span style="flex-shrink: 0; width: 40px; display: flex; flex-direction: column; align-items: center"><span style="font-size: 20px; font-weight: 800; line-height: 1">{{e.day}}</span><span style="font-size: 11px; color: {{c.muted}}; text-transform: uppercase">{{e.month}}</span></span>
+        <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 4px; min-width: 0">
+          <span lang="zh-Hans" style="font-family: 'Noto Sans SC', sans-serif; font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{e.text}}</span>
+          <span style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: {{e.statusColor}}; font-weight: 700"><span style="width: 7px; height: 7px; border-radius: 4px; background: {{e.statusColor}}"></span>{{e.status}}<span style="color: {{c.muted}}; font-weight: 500">· {{e.meta}}</span></span>
+        </span>
+      </a>
+    </sc-for>
+    <span style="margin-top: 14px; font-size: 13px; color: {{c.muted}}">12 entries · 31 corrections learned · 9 sentences in your decks</span>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["day","night"],"default":"day"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {};
+  }
+  renderVals() {
+    const theme = this.props.theme ?? 'day';
+    const night = theme === 'night';
+    const c = night
+      ? { page: '#201533', line: '#1e579c', hair: 'rgba(174,187,219,0.16)', soft: '#252446', text: '#ffffff', muted: '#aebbdb', accent: '#0ce6f2', onAccent: '#201533', good: '#7fd8b0', bad: '#f08aa0', off: '#3a3960', logo: '/_blob/c9bf423820619c7122a04bfbbde2b1e4' }
+      : { page: '#ffffff', line: '#c6e2ee', hair: '#e8f3f8', soft: '#eef9fd', text: '#201533', muted: '#4b4d73', accent: '#0077b3', onAccent: '#ffffff', good: '#2e8b6f', bad: '#c8556a', off: '#d5e3ea', logo: '/_blob/68c350af79f6217a859763b9bba89a22' };
+    const sw = (key) => { const on = !!this.state[key]; return { checked: on ? 'true' : 'false', track: on ? c.accent : c.off, knob: on ? c.onAccent : c.page, side: on ? 'flex-end' : 'flex-start', toggle: () => this.setState({ [key]: !on }) }; };
+    const G = night ? { again: '#f08aa0', hard: '#f0b878', good: '#7fd8b0', easy: '#7ab8ff' } : { again: '#c8556a', hard: '#b5762a', good: '#2e8b6f', easy: '#2a7ab8' };
+    return {
+      theme, c,
+      entries: [
+        ['28', 'Nov', '今天早上我和朋友去了菜市场…', 'Draft', c.muted, '84 characters', 'Journal.dc.html'],
+        ['26', 'Nov', '今天我去了超市买了很多水果。天气很冷…', '2 corrections', G.hard, '1 question asked', 'Journal.dc.html'],
+        ['24', 'Nov', '周末我在家看书，看了三个小时。', 'All correct', G.good, '42 characters', 'Journal.dc.html'],
+        ['21', 'Nov', '我的故乡是一个小城市，有很多山。', '3 corrections', G.hard, '2 added to decks', 'Journal.dc.html'],
+        ['18', 'Nov', '昨天下雨了，所以我没有出去。', 'All correct', G.good, '30 characters', 'Journal.dc.html']
+      ].map(([day, month, text, status, statusColor, meta, href]) => ({ day, month, text, status, statusColor, meta, href }))
+    };
+  }
+}
+</script>
+</body>
+</html>

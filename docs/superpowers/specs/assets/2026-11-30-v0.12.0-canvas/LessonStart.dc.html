@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lesson: start</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&amp;family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Sans+JP:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+input::placeholder,textarea::placeholder{color:inherit;opacity:.55}
+@keyframes qq-ring{0%{transform:scale(.35);opacity:.7}100%{transform:scale(1.6);opacity:0}}
+@media (prefers-reduced-motion: reduce){.qq-ring{animation:none!important;opacity:.25}}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: {{c.page}}; color: {{c.text}}; font-family: Figtree, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+  <header style="display: flex; align-items: center; gap: 4px; height: 56px; padding: 0 4px; flex-shrink: 0">
+    <a href="Course.dc.html" aria-label="Back" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: {{c.text}}">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
+    </a>
+    <span style="flex-grow: 1; font-size: 17px; font-weight: 800">Unit 4 · lesson 6</span>
+  </header>
+  <main style="flex-grow: 1; display: flex; flex-direction: column; padding: 0 24px 26px 24px">
+    <span style="font-size: 28px; font-weight: 800">At the market</span>
+    <span style="margin-top: 4px; font-size: 15px; color: {{c.muted}}">About 8 minutes · 6 new words · 1 grammar point</span>
+    <h2 style="margin: 24px 0 0 0; padding-bottom: 8px; border-bottom: 1px solid {{c.line}}; font-size: 12px; font-weight: 700; color: {{c.muted}}; text-transform: uppercase; letter-spacing: 0.06em">You'll learn</h2>
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 12px; padding-top: 14px">
+      <sc-for list="{{words}}" as="w" hint-placeholder-count="6">
+        <span style="display: flex; flex-direction: column; align-items: center; gap: 2px"><span lang="zh-Hans" style="font-family: 'Noto Sans SC', sans-serif; font-size: 22px">{{w.zh}}</span><span style="font-size: 12px; color: {{c.muted}}">{{w.en}}</span></span>
+      </sc-for>
+    </div>
+    <a href="GrammarPoint.dc.html" style="display: flex; align-items: center; gap: 12px; margin-top: 18px; min-height: 52px; border-top: 1px solid {{c.hair}}; border-bottom: 1px solid {{c.hair}}; color: {{c.text}}; text-decoration: none">
+      <span lang="zh-Hans" style="font-family: 'Noto Sans SC', sans-serif; font-size: 18px; color: {{c.accent}}; font-weight: 700; min-width: 50px">把</span>
+      <span style="flex-grow: 1; font-size: 14px">Doing something to an object</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{c.muted}}" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex-shrink: 0"><path d="M9 6l6 6-6 6"></path></svg>
+    </a>
+    <h2 style="margin: 20px 0 0 0; padding-bottom: 8px; border-bottom: 1px solid {{c.line}}; font-size: 12px; font-weight: 700; color: {{c.muted}}; text-transform: uppercase; letter-spacing: 0.06em">Steps</h2>
+    <sc-for list="{{steps}}" as="s" hint-placeholder-count="4">
+      <span style="display: flex; align-items: center; gap: 12px; min-height: 40px; font-size: 15px"><span style="width: 22px; text-align: center; font-weight: 800; color: {{c.accent}}">{{s.n}}</span>{{s.label}}<span style="flex-grow: 1"></span><span style="font-size: 12px; color: {{c.muted}}">{{s.min}}</span></span>
+    </sc-for>
+    <a href="LessonStep.dc.html" style="margin-top: auto; display: flex; align-items: center; justify-content: center; height: 52px; border-radius: 18px; background: {{c.accent}}; color: {{c.onAccent}}; text-decoration: none; font-size: 16px; font-weight: 700; flex-shrink: 0">Start lesson</a>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["day","night"],"default":"day"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {};
+  }
+  renderVals() {
+    const theme = this.props.theme ?? 'day';
+    const night = theme === 'night';
+    const c = night
+      ? { page: '#201533', line: '#1e579c', hair: 'rgba(174,187,219,0.16)', soft: '#252446', text: '#ffffff', muted: '#aebbdb', accent: '#0ce6f2', onAccent: '#201533', good: '#7fd8b0', bad: '#f08aa0', off: '#3a3960', logo: '/_blob/c9bf423820619c7122a04bfbbde2b1e4' }
+      : { page: '#ffffff', line: '#c6e2ee', hair: '#e8f3f8', soft: '#eef9fd', text: '#201533', muted: '#4b4d73', accent: '#0077b3', onAccent: '#ffffff', good: '#2e8b6f', bad: '#c8556a', off: '#d5e3ea', logo: '/_blob/68c350af79f6217a859763b9bba89a22' };
+    const sw = (key) => { const on = !!this.state[key]; return { checked: on ? 'true' : 'false', track: on ? c.accent : c.off, knob: on ? c.onAccent : c.page, side: on ? 'flex-end' : 'flex-start', toggle: () => this.setState({ [key]: !on }) }; };
+    return {
+      theme, c,
+      words: [['便宜', 'cheap'], ['贵', 'expensive'], ['斤', 'half a kilo'], ['找钱', 'give change'], ['一共', 'altogether'], ['菜市场', 'food market']].map(([zh, en]) => ({ zh, en })),
+      steps: [['Meet the words', '2 min'], ['How 把 works', '2 min'], ['Practise', '3 min'], ['A short dialogue', '1 min']].map(([label, min], i) => ({ n: String(i + 1), label, min }))
+    };
+  }
+}
+</script>
+</body>
+</html>

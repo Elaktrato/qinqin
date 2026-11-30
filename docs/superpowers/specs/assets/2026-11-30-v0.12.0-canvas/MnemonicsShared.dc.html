@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Shared mnemonics for 故乡</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&amp;family=Noto+Sans+SC:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: {{c.page}}; color: {{c.text}}; font-family: Figtree, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+  <header style="display: flex; align-items: center; gap: 4px; height: 56px; padding: 0 4px">
+    <a href="Entry.dc.html" aria-label="Back to 故乡" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: {{c.text}}">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
+    </a>
+    <span style="font-size: 17px; font-weight: 800">Mnemonics</span>
+  </header>
+
+  <main style="flex-grow: 1; display: flex; flex-direction: column; padding: 0 20px 16px 20px">
+    <div style="display: flex; align-items: baseline; gap: 12px">
+      <span lang="zh-Hans" style="font-family: 'Noto Sans SC', sans-serif; font-size: 34px; font-weight: 500">故乡</span>
+      <span style="font-size: 15px; color: {{c.muted}}">gùxiāng · hometown</span>
+    </div>
+
+    <div role="tablist" aria-label="Sort" style="display: flex; gap: 22px; margin-top: 14px; border-bottom: 1px solid {{c.line}}">
+      <sc-for list="{{sorts}}" as="t" hint-placeholder-count="2">
+        <button role="tab" aria-selected="{{t.selected}}" onClick="{{t.pick}}" style="height: 40px; padding: 0; border: none; border-bottom: 2.5px solid {{t.border}}; margin-bottom: -1px; background: transparent; color: {{t.color}}; font: inherit; font-size: 14px; font-weight: {{t.weight}}">{{t.label}}</button>
+      </sc-for>
+    </div>
+
+    <div style="display: flex; gap: 12px; padding: 14px 0; border-bottom: 1px solid {{c.hair}}">
+      <span style="flex-shrink: 0; width: 34px; height: 34px; border-radius: 17px; background: {{c.soft}}; color: {{c.accent}}; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800">E</span>
+      <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 4px">
+        <span style="font-size: 13px"><b>You</b> <span style="color: {{c.muted}}">· shared with your groups</span></span>
+        <span style="font-size: 15px; line-height: 1.45">故 "old" + 乡 "village": the old village you come from.</span>
+        <span style="display: flex; gap: 18px; font-size: 13px; color: {{c.muted}}"><span>▲ 4</span><a href="MnemonicShare.dc.html" style="color: {{c.accent}}; font-weight: 700; text-decoration: none">Edit</a><span style="font-weight: 700">Stop sharing</span></span>
+      </span>
+    </div>
+
+    <sc-for list="{{items}}" as="m" hint-placeholder-count="3">
+      <div style="display: flex; gap: 12px; padding: 14px 0; border-bottom: 1px solid {{c.hair}}">
+        <a href="{{m.href}}" aria-label="{{m.profileLabel}}" style="flex-shrink: 0; width: 34px; height: 34px; border-radius: 17px; background: {{m.tint}}; color: {{m.ink}}; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; text-decoration: none">{{m.initial}}</a>
+        <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 4px">
+          <span style="font-size: 13px"><b>{{m.name}}</b> <span style="color: {{c.muted}}">· {{m.where}}</span></span>
+          <span style="font-size: 15px; line-height: 1.45">{{m.text}}</span>
+          <span style="display: flex; align-items: center; gap: 18px">
+            <button onClick="{{m.vote}}" aria-pressed="{{m.voted}}" aria-label="{{m.voteLabel}}" style="height: 32px; padding: 0; border: none; background: transparent; color: {{m.voteColor}}; font: inherit; font-size: 13px; font-weight: 700; display: flex; align-items: center; gap: 5px">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="{{m.voteFill}}" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l8 10h-5v6H9v-6H4z"></path></svg>{{m.votes}}
+            </button>
+            <button onClick="{{m.copy}}" style="height: 32px; padding: 0; border: none; background: transparent; color: {{m.copyColor}}; font: inherit; font-size: 13px; font-weight: 700">{{m.copyText}}</button>
+            <span style="flex-grow: 1"></span>
+            <button aria-label="Report" style="height: 32px; padding: 0; border: none; background: transparent; color: {{c.muted}}; display: flex; align-items: center">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"></path></svg>
+            </button>
+          </span>
+        </span>
+      </div>
+    </sc-for>
+    <p style="margin: 14px 0 0 0; font-size: 12px; line-height: 1.5; color: {{c.muted}}">Copying adds it under your own note. It doesn't replace what you wrote.</p>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["day","night"],"default":"day"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { sort: 'Most upvoted', voted: { 0: true }, copied: {} };
+  }
+  renderVals() {
+    const theme = this.props.theme ?? 'day';
+    const night = theme === 'night';
+    const c = night
+      ? { page: '#201533', soft: '#252446', line: '#1e579c', hair: 'rgba(174,187,219,0.16)', text: '#ffffff', muted: '#aebbdb', accent: '#0ce6f2', good: '#7fd8b0' }
+      : { page: '#ffffff', soft: '#eef9fd', line: '#c6e2ee', hair: '#e8f3f8', text: '#201533', muted: '#4b4d73', accent: '#0077b3', good: '#2e8b6f' };
+    const P = night
+      ? [['#3b2a66', '#b69cff'], ['#4a1d3b', '#ff7ab8'], ['#1d4a45', '#7fd8b0']]
+      : [['#e6dcfb', '#6b3fd6'], ['#f8dceb', '#a3195f'], ['#d7f1e3', '#0b6b47']];
+    const sort = this.state.sort;
+    const raw = [
+      ['M', 'Mei', 'Book club', 'The old (古) days hit (攵) you when you think of your home village (乡).', 12, 'yesterday'],
+      ['A', 'Ana', 'everyone', 'Picture an old man walking back to his village: 故 is the old, 乡 the place he grew up.', 7, '3 days ago'],
+      ['?', 'Anonymous', 'everyone', 'gù like "go": go back to your xiāng, your home.', 3, 'today']
+    ];
+    const list = sort === 'Newest' ? [raw[2], raw[0], raw[1]] : raw;
+    const { voted, copied } = this.state;
+    return {
+      theme, c,
+      sorts: ['Most upvoted', 'Newest'].map((label) => {
+        const on = sort === label;
+        return { label, selected: on ? 'true' : 'false', border: on ? c.accent : 'transparent', color: on ? c.accent : c.muted, weight: on ? 700 : 600, pick: () => this.setState({ sort: label }) };
+      }),
+      items: list.map(([initial, name, where, text, n, when]) => {
+        const i = raw.findIndex((r) => r[1] === name);
+        const v = !!voted[i];
+        const cp = !!copied[i];
+        return {
+          initial, name, text, where: `${where} · ${when}`, tint: P[i][0], ink: P[i][1],
+          href: name === 'Anonymous' ? 'MnemonicsShared.dc.html' : 'Profile.dc.html', profileLabel: name === 'Anonymous' ? 'Anonymous' : `${name}'s profile`,
+          votes: String(n + (v ? 1 : 0) - (i === 0 ? 1 : 0)), voted: v ? 'true' : 'false', voteLabel: v ? 'Remove upvote' : 'Upvote',
+          voteColor: v ? c.accent : c.muted, voteFill: v ? c.accent : 'none',
+          vote: () => this.setState({ voted: { ...voted, [i]: !v } }),
+          copyText: cp ? 'Copied to your note' : 'Copy to my note', copyColor: cp ? c.good : c.accent,
+          copy: () => this.setState({ copied: { ...copied, [i]: true } })
+        };
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

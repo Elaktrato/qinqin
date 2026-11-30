@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Settings: features</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+input::placeholder,textarea::placeholder{color:inherit;opacity:.55}
+@keyframes qq-ring{0%{transform:scale(.35);opacity:.7}100%{transform:scale(1.6);opacity:0}}
+@media (prefers-reduced-motion: reduce){.qq-ring{animation:none!important;opacity:.25}}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: {{c.page}}; color: {{c.text}}; font-family: Figtree, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+  <header style="display: flex; align-items: center; gap: 4px; height: 56px; padding: 0 4px; flex-shrink: 0">
+    <a href="Settings.dc.html" aria-label="Back" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: {{c.text}}">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
+    </a>
+    <span style="flex-grow: 1; font-size: 17px; font-weight: 800">Features</span><span aria-label="Workspace: Chinese" style="font-size: 20px; padding: 0 12px">🇨🇳</span>
+  </header>
+  <main style="flex-grow: 1; display: flex; flex-direction: column; padding: 0 20px 18px 20px; min-height: 0">
+<p style="margin: 0 0 0 0; font-size: 12px; line-height: 1.5; color: {{c.muted}}">Turn off what you don't use. Its tab, cards and reminders go quiet; nothing is deleted.</p>
+    <div style="margin-top: 8px; border-top: 1px solid {{c.line}}"></div>
+    <button role="switch" aria-checked="{{course.checked}}" onClick="{{course.toggle}}" style="display: flex; align-items: center; gap: 12px; min-height: 54px; padding: 0; border: none; border-bottom: 1px solid {{c.hair}}; background: transparent; color: {{c.text}}; font: inherit; text-align: left">
+      <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 600">Course</span><span style="font-size: 12px; color: {{c.muted}}">Lessons in order, unit by unit</span></span>
+      <span style="flex-shrink: 0; width: 44px; height: 26px; border-radius: 13px; background: {{course.track}}; display: flex; align-items: center; padding: 3px; box-sizing: border-box; justify-content: {{course.side}}"><span style="width: 20px; height: 20px; border-radius: 10px; background: {{course.knob}}"></span></span>
+    </button>
+    <button role="switch" aria-checked="{{reading.checked}}" onClick="{{reading.toggle}}" style="display: flex; align-items: center; gap: 12px; min-height: 54px; padding: 0; border: none; border-bottom: 1px solid {{c.hair}}; background: transparent; color: {{c.text}}; font: inherit; text-align: left">
+      <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 600">Reading</span><span style="font-size: 12px; color: {{c.muted}}">Books and articles with lookup</span></span>
+      <span style="flex-shrink: 0; width: 44px; height: 26px; border-radius: 13px; background: {{reading.track}}; display: flex; align-items: center; padding: 3px; box-sizing: border-box; justify-content: {{reading.side}}"><span style="width: 20px; height: 20px; border-radius: 10px; background: {{reading.knob}}"></span></span>
+    </button>
+    <button role="switch" aria-checked="{{journal.checked}}" onClick="{{journal.toggle}}" style="display: flex; align-items: center; gap: 12px; min-height: 54px; padding: 0; border: none; border-bottom: 1px solid {{c.hair}}; background: transparent; color: {{c.text}}; font: inherit; text-align: left">
+      <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 600">Journal</span><span style="font-size: 12px; color: {{c.muted}}">Write and get corrections</span></span>
+      <span style="flex-shrink: 0; width: 44px; height: 26px; border-radius: 13px; background: {{journal.track}}; display: flex; align-items: center; padding: 3px; box-sizing: border-box; justify-content: {{journal.side}}"><span style="width: 20px; height: 20px; border-radius: 10px; background: {{journal.knob}}"></span></span>
+    </button>
+    <button role="switch" aria-checked="{{scripts.checked}}" onClick="{{scripts.toggle}}" style="display: flex; align-items: center; gap: 12px; min-height: 54px; padding: 0; border: none; border-bottom: 1px solid {{c.hair}}; background: transparent; color: {{c.text}}; font: inherit; text-align: left">
+      <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 600">Scripts</span><span style="font-size: 12px; color: {{c.muted}}">Kana and bopomofo practice</span></span>
+      <span style="flex-shrink: 0; width: 44px; height: 26px; border-radius: 13px; background: {{scripts.track}}; display: flex; align-items: center; padding: 3px; box-sizing: border-box; justify-content: {{scripts.side}}"><span style="width: 20px; height: 20px; border-radius: 10px; background: {{scripts.knob}}"></span></span>
+    </button>
+    <button role="switch" aria-checked="{{drills.checked}}" onClick="{{drills.toggle}}" style="display: flex; align-items: center; gap: 12px; min-height: 54px; padding: 0; border: none; border-bottom: 1px solid {{c.hair}}; background: transparent; color: {{c.text}}; font: inherit; text-align: left">
+      <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 600">Drills</span><span style="font-size: 12px; color: {{c.muted}}">Tone pairs, measure words, look-alikes</span></span>
+      <span style="flex-shrink: 0; width: 44px; height: 26px; border-radius: 13px; background: {{drills.track}}; display: flex; align-items: center; padding: 3px; box-sizing: border-box; justify-content: {{drills.side}}"><span style="width: 20px; height: 20px; border-radius: 10px; background: {{drills.knob}}"></span></span>
+    </button>
+    <button role="switch" aria-checked="{{stats.checked}}" onClick="{{stats.toggle}}" style="display: flex; align-items: center; gap: 12px; min-height: 54px; padding: 0; border: none; border-bottom: 1px solid {{c.hair}}; background: transparent; color: {{c.text}}; font: inherit; text-align: left">
+      <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 600">Progress</span><span style="font-size: 12px; color: {{c.muted}}">Charts, forecast and goals</span></span>
+      <span style="flex-shrink: 0; width: 44px; height: 26px; border-radius: 13px; background: {{stats.track}}; display: flex; align-items: center; padding: 3px; box-sizing: border-box; justify-content: {{stats.side}}"><span style="width: 20px; height: 20px; border-radius: 10px; background: {{stats.knob}}"></span></span>
+    </button>
+    <button role="switch" aria-checked="{{community.checked}}" onClick="{{community.toggle}}" style="display: flex; align-items: center; gap: 12px; min-height: 54px; padding: 0; border: none; border-bottom: 1px solid {{c.hair}}; background: transparent; color: {{c.text}}; font: inherit; text-align: left">
+      <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 600">Community</span><span style="font-size: 12px; color: {{c.muted}}">Groups, friends and sharing</span></span>
+      <span style="flex-shrink: 0; width: 44px; height: 26px; border-radius: 13px; background: {{community.track}}; display: flex; align-items: center; padding: 3px; box-sizing: border-box; justify-content: {{community.side}}"><span style="width: 20px; height: 20px; border-radius: 10px; background: {{community.knob}}"></span></span>
+    </button>
+    <div style="display: flex; align-items: center; gap: 12px; min-height: 54px; border-bottom: 1px solid {{c.hair}}; color: {{c.muted}}">
+      <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 1px"><span style="font-size: 15px; font-weight: 600">Flashcards and dictionary</span><span style="font-size: 12px">Always on</span></span>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>
+    </div>
+    <p style="margin: 10px 0 0 0; font-size: 12px; line-height: 1.5; color: {{c.muted}}">Community is turned on for everyone by your server admin.</p>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["day","night"],"default":"day"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { course: true, reading: true, journal: true, scripts: true, drills: true, stats: true, community: true };
+  }
+  renderVals() {
+    const theme = this.props.theme ?? 'day';
+    const night = theme === 'night';
+    const c = night
+      ? { page: '#201533', line: '#1e579c', hair: 'rgba(174,187,219,0.16)', soft: '#252446', text: '#ffffff', muted: '#aebbdb', accent: '#0ce6f2', onAccent: '#201533', good: '#7fd8b0', bad: '#f08aa0', off: '#3a3960', logo: '/_blob/c9bf423820619c7122a04bfbbde2b1e4' }
+      : { page: '#ffffff', line: '#c6e2ee', hair: '#e8f3f8', soft: '#eef9fd', text: '#201533', muted: '#4b4d73', accent: '#0077b3', onAccent: '#ffffff', good: '#2e8b6f', bad: '#c8556a', off: '#d5e3ea', logo: '/_blob/68c350af79f6217a859763b9bba89a22' };
+    const sw = (key) => { const on = !!this.state[key]; return { checked: on ? 'true' : 'false', track: on ? c.accent : c.off, knob: on ? c.onAccent : c.page, side: on ? 'flex-end' : 'flex-start', toggle: () => this.setState({ [key]: !on }) }; };
+    const tabsOf = (labels, cur, key) => labels.map((label) => { const on = cur === label; return { label, selected: on ? 'true' : 'false', border: on ? c.accent : 'transparent', color: on ? c.accent : c.muted, weight: on ? 700 : 600, pick: () => this.setState({ [key]: label }) }; });
+    const radio = (on) => ({ checked: on ? 'true' : 'false', ring: on ? c.accent : c.line, dot: on ? c.accent : 'transparent', weight: on ? 700 : 500 });
+    const stepOf = (key, step, min, max, fmt) => { const v = this.state[key]; return { value: fmt ? fmt(v) : String(v), less: () => this.setState({ [key]: Math.max(min, v - step) }), more: () => this.setState({ [key]: Math.min(max, v + step) }) }; };
+    return { theme, c, course: sw('course'), reading: sw('reading'), journal: sw('journal'), scripts: sw('scripts'), drills: sw('drills'), stats: sw('stats'), community: { ...sw('community'), toggle: () => {} } };
+  }
+}
+</script>
+</body>
+</html>

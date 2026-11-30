@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Settings: sound and speaking</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+input::placeholder,textarea::placeholder{color:inherit;opacity:.55}
+@keyframes qq-ring{0%{transform:scale(.35);opacity:.7}100%{transform:scale(1.6);opacity:0}}
+@media (prefers-reduced-motion: reduce){.qq-ring{animation:none!important;opacity:.25}}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: {{c.page}}; color: {{c.text}}; font-family: Figtree, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+  <header style="display: flex; align-items: center; gap: 4px; height: 56px; padding: 0 4px; flex-shrink: 0">
+    <a href="Settings.dc.html" aria-label="Back" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: {{c.text}}">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
+    </a>
+    <span style="flex-grow: 1; font-size: 17px; font-weight: 800">Sound and speaking</span><span aria-label="Workspace: Chinese" style="font-size: 20px; padding: 0 12px">🇨🇳</span>
+  </header>
+  <main style="flex-grow: 1; display: flex; flex-direction: column; padding: 0 20px 18px 20px; min-height: 0">
+<h2 style="margin: 4px 0 0 0; padding-bottom: 8px; border-bottom: 1px solid {{c.line}}; font-size: 12px; font-weight: 700; color: {{c.muted}}; text-transform: uppercase; letter-spacing: 0.06em">Voice</h2>
+    <div role="radiogroup" aria-label="Voice">
+      <sc-for list="{{voices}}" as="r" hint-placeholder-count="3">
+        <button role="radio" aria-checked="{{r.checked}}" onClick="{{r.pick}}" style="width: 100%; display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 0; border: none; border-bottom: 1px solid {{c.hair}}; background: transparent; color: {{c.text}}; font: inherit; text-align: left">
+          <span style="flex-shrink: 0; width: 20px; height: 20px; border-radius: 10px; box-sizing: border-box; border: 2px solid {{r.ring}}; display: flex; align-items: center; justify-content: center"><span style="width: 10px; height: 10px; border-radius: 5px; background: {{r.dot}}"></span></span>
+          <span style="display: flex; flex-direction: column; gap: 1px"><span style="font-size: 15px; font-weight: {{r.weight}}">{{r.label}}</span><span style="font-size: 12px; color: {{c.muted}}">{{r.sub}}</span></span>
+        </button>
+      </sc-for>
+    </div>
+    <div style="display: flex; align-items: center; gap: 12px; min-height: 52px; border-bottom: 1px solid {{c.hair}}">
+      <span style="font-size: 15px; font-weight: 600">Speed</span>
+      <label for="sp" style="position: absolute; width: 1px; height: 1px; overflow: hidden">Speed</label>
+      <input id="sp" type="range" min="50" max="130" value="{{speed}}" onInput="{{setSpeed}}" style="flex-grow: 1; accent-color: {{c.accent}}">
+      <span style="min-width: 44px; text-align: right; font-size: 14px; font-weight: 800">{{speedLabel}}</span>
+    </div>
+    <button role="switch" aria-checked="{{autoplay.checked}}" onClick="{{autoplay.toggle}}" style="display: flex; align-items: center; gap: 12px; min-height: 54px; padding: 0; border: none; border-bottom: 1px solid {{c.hair}}; background: transparent; color: {{c.text}}; font: inherit; text-align: left">
+      <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 600">Play words on their own</span><span style="font-size: 12px; color: {{c.muted}}">When a card or entry opens</span></span>
+      <span style="flex-shrink: 0; width: 44px; height: 26px; border-radius: 13px; background: {{autoplay.track}}; display: flex; align-items: center; padding: 3px; box-sizing: border-box; justify-content: {{autoplay.side}}"><span style="width: 20px; height: 20px; border-radius: 10px; background: {{autoplay.knob}}"></span></span>
+    </button>
+    <button role="switch" aria-checked="{{effects.checked}}" onClick="{{effects.toggle}}" style="display: flex; align-items: center; gap: 12px; min-height: 54px; padding: 0; border: none; border-bottom: 1px solid {{c.hair}}; background: transparent; color: {{c.text}}; font: inherit; text-align: left">
+      <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 600">Sounds and vibration</span><span style="font-size: 12px; color: {{c.muted}}">A soft tap when you grade</span></span>
+      <span style="flex-shrink: 0; width: 44px; height: 26px; border-radius: 13px; background: {{effects.track}}; display: flex; align-items: center; padding: 3px; box-sizing: border-box; justify-content: {{effects.side}}"><span style="width: 20px; height: 20px; border-radius: 10px; background: {{effects.knob}}"></span></span>
+    </button>
+    <h2 style="margin: 20px 0 0 0; padding-bottom: 8px; border-bottom: 1px solid {{c.line}}; font-size: 12px; font-weight: 700; color: {{c.muted}}; text-transform: uppercase; letter-spacing: 0.06em">Speaking</h2>
+    <div style="display: flex; align-items: center; gap: 12px; min-height: 54px; border-bottom: 1px solid {{c.hair}}">
+      <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 1px"><span style="font-size: 15px; font-weight: 600">Microphone</span><span style="font-size: 12px; color: {{c.good}}">Allowed · recordings stay on this phone</span></span>
+    </div>
+    <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 50px; border-bottom: 1px solid {{c.hair}}">
+      <span style="font-size: 15px; font-weight: 600">How strict</span>
+      <div role="radiogroup" aria-label="How strict" style="display: flex; gap: 14px">
+        <sc-for list="{{strict}}" as="t" hint-placeholder-count="3">
+          <button role="radio" aria-checked="{{t.selected}}" onClick="{{t.pick}}" style="height: 40px; padding: 0; border: none; border-bottom: 2.5px solid {{t.border}}; background: transparent; color: {{t.color}}; font: inherit; font-size: 14px; font-weight: {{t.weight}}">{{t.label}}</button>
+        </sc-for>
+      </div>
+    </div>
+    <button role="switch" aria-checked="{{keepRec.checked}}" onClick="{{keepRec.toggle}}" style="display: flex; align-items: center; gap: 12px; min-height: 54px; padding: 0; border: none; border-bottom: 1px solid {{c.hair}}; background: transparent; color: {{c.text}}; font: inherit; text-align: left">
+      <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 600">Keep my recordings</span><span style="font-size: 12px; color: {{c.muted}}">So you can hear how you improved</span></span>
+      <span style="flex-shrink: 0; width: 44px; height: 26px; border-radius: 13px; background: {{keepRec.track}}; display: flex; align-items: center; padding: 3px; box-sizing: border-box; justify-content: {{keepRec.side}}"><span style="width: 20px; height: 20px; border-radius: 10px; background: {{keepRec.knob}}"></span></span>
+    </button>
+    <p style="margin: 10px 0 0 0; font-size: 12px; line-height: 1.5; color: {{c.muted}}">Voices come from this server. More can be added by an admin.</p>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["day","night"],"default":"day"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { voice: 'mei', speed: 100, autoplay: true, effects: true, keepRec: false, strict: 'Normal' };
+  }
+  renderVals() {
+    const theme = this.props.theme ?? 'day';
+    const night = theme === 'night';
+    const c = night
+      ? { page: '#201533', line: '#1e579c', hair: 'rgba(174,187,219,0.16)', soft: '#252446', text: '#ffffff', muted: '#aebbdb', accent: '#0ce6f2', onAccent: '#201533', good: '#7fd8b0', bad: '#f08aa0', off: '#3a3960', logo: '/_blob/c9bf423820619c7122a04bfbbde2b1e4' }
+      : { page: '#ffffff', line: '#c6e2ee', hair: '#e8f3f8', soft: '#eef9fd', text: '#201533', muted: '#4b4d73', accent: '#0077b3', onAccent: '#ffffff', good: '#2e8b6f', bad: '#c8556a', off: '#d5e3ea', logo: '/_blob/68c350af79f6217a859763b9bba89a22' };
+    const sw = (key) => { const on = !!this.state[key]; return { checked: on ? 'true' : 'false', track: on ? c.accent : c.off, knob: on ? c.onAccent : c.page, side: on ? 'flex-end' : 'flex-start', toggle: () => this.setState({ [key]: !on }) }; };
+    const tabsOf = (labels, cur, key) => labels.map((label) => { const on = cur === label; return { label, selected: on ? 'true' : 'false', border: on ? c.accent : 'transparent', color: on ? c.accent : c.muted, weight: on ? 700 : 600, pick: () => this.setState({ [key]: label }) }; });
+    const radio = (on) => ({ checked: on ? 'true' : 'false', ring: on ? c.accent : c.line, dot: on ? c.accent : 'transparent', weight: on ? 700 : 500 });
+    const stepOf = (key, step, min, max, fmt) => { const v = this.state[key]; return { value: fmt ? fmt(v) : String(v), less: () => this.setState({ [key]: Math.max(min, v - step) }), more: () => this.setState({ [key]: Math.min(max, v + step) }) }; };
+    return { theme, c, voices: [['mei', 'Xiaomei', 'Female · standard Mandarin'], ['yun', 'Yunjian', 'Male · standard Mandarin'], ['tw', 'Hsiaochen', 'Female · Taiwan']].map(([id, label, sub]) => ({ label, sub, ...radio(this.state.voice === id), pick: () => this.setState({ voice: id }) })),
+      speed: String(this.state.speed), speedLabel: `${(this.state.speed / 100).toFixed(1)}×`, setSpeed: (e) => this.setState({ speed: Number(e?.target?.value ?? this.state.speed) }),
+      autoplay: sw('autoplay'), effects: sw('effects'), keepRec: sw('keepRec'), strict: tabsOf(['Easy', 'Normal', 'Strict'], this.state.strict, 'strict') };
+  }
+}
+</script>
+</body>
+</html>

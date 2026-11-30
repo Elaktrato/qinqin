@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Admin: accounts</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+input::placeholder,textarea::placeholder{color:inherit;opacity:.55}
+@keyframes qq-ring{0%{transform:scale(.35);opacity:.7}100%{transform:scale(1.6);opacity:0}}
+@media (prefers-reduced-motion: reduce){.qq-ring{animation:none!important;opacity:.25}}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: {{c.page}}; color: {{c.text}}; font-family: Figtree, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+  <header style="display: flex; align-items: center; gap: 4px; height: 56px; padding: 0 4px; flex-shrink: 0">
+    <a href="AdminHome.dc.html" aria-label="Back" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: {{c.text}}">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
+    </a>
+    <span style="flex-grow: 1; font-size: 17px; font-weight: 800">Accounts</span>
+    <a href="AdminUserNew.dc.html" style="height: 44px; padding: 0 12px; display: flex; align-items: center; gap: 6px; color: {{c.accent}}; font-size: 14px; font-weight: 700; text-decoration: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>New</a>
+  </header>
+  <main style="flex-grow: 1; display: flex; flex-direction: column; padding: 0 20px 18px 20px; min-height: 0">
+<div style="display: flex; align-items: center; gap: 10px; height: 44px; border-bottom: 1.5px solid {{c.line}}; color: {{c.muted}}">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4 4"></path></svg>
+      <label for="q" style="position: absolute; width: 1px; height: 1px; overflow: hidden">Search</label>
+      <input id="q" placeholder="Name, user name or email" style="flex-grow: 1; border: none; background: transparent; color: {{c.text}}; font: inherit; font-size: 16px; outline: none; padding: 0">
+    </div>
+    <div role="tablist" aria-label="Show" style="display: flex; gap: 18px; border-bottom: 1px solid {{c.line}}; margin-top: 4px">
+      <sc-for list="{{filters}}" as="t" hint-placeholder-count="3">
+        <button role="tab" aria-selected="{{t.selected}}" onClick="{{t.pick}}" style="height: 44px; padding: 0; margin-bottom: -1px; border: none; border-bottom: 2.5px solid {{t.border}}; background: transparent; color: {{t.color}}; font: inherit; font-size: 15px; font-weight: {{t.weight}}">{{t.label}}</button>
+      </sc-for>
+    </div>
+    <sc-for list="{{users}}" as="u" hint-placeholder-count="8">
+      <a href="AdminUser.dc.html" style="display: flex; align-items: center; gap: 12px; min-height: 58px; border-bottom: 1px solid {{c.hair}}; color: {{c.text}}; text-decoration: none">
+        <span style="flex-shrink: 0; width: 34px; height: 34px; border-radius: 17px; background: {{u.tint}}; color: {{u.ink}}; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800">{{u.initial}}</span>
+        <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 1px; min-width: 0"><span style="font-size: 15px; font-weight: 700">{{u.name}}</span><span style="font-size: 12px; color: {{c.muted}}">{{u.role}} · {{u.seen}}</span></span>
+        <span style="font-size: 12px; font-weight: 800; color: {{u.flagColor}}">{{u.flag}}</span>
+      </a>
+    </sc-for>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["day","night"],"default":"day"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { f: 'All' };
+  }
+  renderVals() {
+    const theme = this.props.theme ?? 'day';
+    const night = theme === 'night';
+    const c = night
+      ? { page: '#201533', line: '#1e579c', hair: 'rgba(174,187,219,0.16)', soft: '#252446', text: '#ffffff', muted: '#aebbdb', accent: '#0ce6f2', onAccent: '#201533', good: '#7fd8b0', bad: '#f08aa0', off: '#3a3960', logo: '/_blob/c9bf423820619c7122a04bfbbde2b1e4' }
+      : { page: '#ffffff', line: '#c6e2ee', hair: '#e8f3f8', soft: '#eef9fd', text: '#201533', muted: '#4b4d73', accent: '#0077b3', onAccent: '#ffffff', good: '#2e8b6f', bad: '#c8556a', off: '#d5e3ea', logo: '/_blob/68c350af79f6217a859763b9bba89a22' };
+    const sw = (key) => { const on = !!this.state[key]; return { checked: on ? 'true' : 'false', track: on ? c.accent : c.off, knob: on ? c.onAccent : c.page, side: on ? 'flex-end' : 'flex-start', toggle: () => this.setState({ [key]: !on }) }; };
+    const P = night
+      ? [['#203562', '#7ab8ff'], ['#3b2a66', '#b69cff'], ['#1d4a45', '#7fd8b0'], ['#4a1d3b', '#ff7ab8']]
+      : [['#cfe9f5', '#1e579c'], ['#e6dcfb', '#6b3fd6'], ['#d7f1e3', '#0b6b47'], ['#f8dceb', '#a3195f']];
+    const face = (initial, i) => ({ initial, tint: P[i % 4][0], ink: P[i % 4][1] });
+    const tabsOf = (labels, cur, key) => labels.map((label) => { const on = cur === label; return { label, selected: on ? 'true' : 'false', border: on ? c.accent : 'transparent', color: on ? c.accent : c.muted, weight: on ? 700 : 600, pick: () => this.setState({ [key]: label }) }; });
+    const radio = (on) => ({ checked: on ? 'true' : 'false', ring: on ? c.accent : c.line, dot: on ? c.accent : 'transparent', weight: on ? 700 : 500 });
+    const stepOf = (key, step, min, max, fmt) => { const v = this.state[key]; return { value: fmt ? fmt(v) : String(v), less: () => this.setState({ [key]: Math.max(min, v - step) }), more: () => this.setState({ [key]: Math.min(max, v + step) }) }; };
+    return { theme, c, filters: tabsOf(['All', 'Admins', 'Inactive', 'Locked'], this.state.f, 'f'),
+      users: [["Elak (you)", "Admin", "Now", 0, ""], ["Mei", "Admin", "2 h ago", 1, ""], ["Jonas", "Group admin \u00b7 Book club", "Today", 2, ""], ["Ana", "Member", "Yesterday", 3, ""], ["Lena", "Member", "5 days ago", 0, "No two-step yet"], ["Tom\u00e1s", "Member", "Never signed in", 1, "Invited"], ["Kai", "Member", "7 months ago", 2, "Inactive"], ["Sam", "Member", "2 weeks ago", 3, "Locked"]].filter(([, role, , , flag]) => this.state.f === 'All' || (this.state.f === 'Admins' && /dmin/.test(role)) || flag === this.state.f).map(([name, role, seen, i, flag]) => ({ ...face(name[0], i), name, role, seen, flag, flagColor: flag === 'Locked' || flag.startsWith('No') ? c.bad : c.muted })) };
+  }
+}
+</script>
+</body>
+</html>
