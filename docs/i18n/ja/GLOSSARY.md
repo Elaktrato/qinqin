@@ -321,4 +321,7 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font/licence names stay as they are. Pu
 | Anki package (.apkg) | Ankiパッケージ（.apkg） | パッケージ alone is the server-built data package; here always with Anki |
 | Anki note | Ankiノート | Anki JP 「ノート」; cloze notes = 穴埋めノート |
 | Include the schedule and review history | 復習スケジュールと復習履歴を含める | schedule = 復習スケジュール |
-| credits (sources in the file) | 出典 | as sources / credits |
+| credits (sources in the file) | 出典 | as sources / credits; 「記載されます」 (the file does not exist yet when the dialog shows) |
+| Anki file (in notes) | Ankiパッケージ | never Ankiファイル: one name in the dialog |
+| Preparing the file… (status) | ファイルを準備中… | status lines use 〜中…, not 〜しています… |
+| new card (a card without a schedule in the exported file) | 新規カード | as flashcards.settings.newCards; say it is the exported file, not the learner's cards |
