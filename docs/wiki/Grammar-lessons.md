@@ -4,14 +4,17 @@
 
 ## What there is to learn
 
-Lessons come from **grammar packs** installed on the server. The page lists the packs for the language of the current workspace ("Grammar · Chinese"), each as a section, and inside it the levels with their lessons. A level can carry a badge such as "≈ HSK 1" when the matching level list is installed; the "≈" says the match is approximate. Each section ends with the pack's licence and attribution.
+Lessons come from **grammar packs** installed on the server. The page shows the packs for the language of the current workspace ("Grammar · Japanese") as **one list per level**: links at the top jump to each level, and inside a level come qinqin's own lessons first, then the points of any other pack, under the pack's name. A level can carry a badge such as "≈ HSK 1" when the matching level list is installed; the "≈" says the match is approximate. The page ends with each pack's licence and attribution.
 
-qinqin ships two packs, both written for qinqin and released under CC BY 4.0, and both installed on the first start:
+When another pack teaches the same point as one of qinqin's lessons in the same level, it gets no row of its own: the lesson's row says "Also in Japanese grammar points (OpenJLPT):" and links its points (for example 〜ましょう, 〜ましょうか, 〜ませんか under qinqin's lesson on ませんか, ましょう and ましょうか). When the same point sits at another level, its row says "Same point as …" with the lesson and its level. A lesson lists the same point in the other packs under **The same point in other lessons**, both ways.
 
-- **Chinese grammar (HSK-aligned)**: 386 lessons in seven levels, ≈ HSK 1 to 7–9. The topics follow the grammar outline of the HSK 3.0 syllabus, used as a topic index only; the explanations, examples and exercises are qinqin's own.
-- **Japanese grammar (≈ JLPT levels)**: 265 lessons in five levels, ≈ N5 to N1. The JLPT publishes no grammar list, so the choice and order of points are qinqin's own.
+qinqin ships three packs, all installed on the first start:
 
-Each point has 4–8 example sentences with readings and translations. The levels are qinqin's estimates, not official HSK or JLPT levels, and neither pack has been reviewed by a native speaker yet. For a language without a pack the page says "No grammar lessons for this language yet" and links to the Sources page, which lists the packs that are installed. An administrator can install more packs ([installing packs](Admin-data-packs); format: [Data pack format](Data-pack-format)).
+- **Chinese grammar (HSK-aligned)**: 386 lessons in seven levels, ≈ HSK 1 to 7–9, written for qinqin (CC BY 4.0). The topics follow the grammar outline of the HSK 3.0 syllabus, used as a topic index only; the explanations, examples and exercises are qinqin's own.
+- **Japanese grammar (≈ JLPT levels)**: 265 lessons in five levels, ≈ N5 to N1, written for qinqin (CC BY 4.0). The JLPT publishes no grammar list, so the choice and order of points are qinqin's own.
+- **Japanese grammar points (OpenJLPT)**: the 526 grammar points of [OpenJLPT](https://github.com/evanclan/OpenJLPT) (CC BY-SA 4.0, written by the OpenJLPT contributors), N5 to N1 by OpenJLPT's placement. Each has its pattern, meaning, how it is formed, a note and two or three examples with readings and translations. They have no fill-the-gap answers, so their practice and review are word order only. 328 of them teach the same point as one of qinqin's lessons and show with it.
+
+qinqin's lessons have 4–8 example sentences each. The levels are estimates, not official HSK or JLPT levels, and no pack has been reviewed by a native speaker yet. For a language without a pack the page says "No grammar lessons for this language yet" and links to the Sources page, which lists the packs that are installed. An administrator can install more packs ([installing packs](Admin-data-packs); format: [Data pack format](Data-pack-format)).
 
 ## A lesson
 

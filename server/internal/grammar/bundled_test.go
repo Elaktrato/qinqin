@@ -164,6 +164,106 @@ func TestBundledJapaneseGrammarPack(t *testing.T) {
 	}
 }
 
+// TestBundledOpenJLPTGrammarPack checks the committed ja-grammar-openjlpt
+// pack (OpenJLPT plan, Task B): the CC BY-SA manifest, OpenJLPT's 526 points
+// by level, readings on every example with kanji, no invented exercise
+// answers, every sameAs naming a ja-grammar lesson, and both packs imported
+// together relating the shared points in both directions.
+func TestBundledOpenJLPTGrammarPack(t *testing.T) {
+	root := filepath.Join("..", "..", "..", "plugins", "data")
+	dir := filepath.Join(root, "ja-grammar-openjlpt")
+	pk, err := pack.LoadPack(dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	m := pk.Manifest
+	if m.ID != "ja-grammar-openjlpt" || m.Language != "ja" || m.License != "CC-BY-SA-4.0" || m.Version != "openjlpt@0d1d341" {
+		t.Fatalf("manifest: %+v", m)
+	}
+	data, err := grammar.ReadData(dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	ja, err := grammar.ReadData(filepath.Join(root, "ja-grammar"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	jaIDs := map[string]bool{}
+	for _, l := range ja.Lessons {
+		jaIDs[l.ID] = true
+	}
+	perLevel := map[string]int{}
+	linked := 0
+	for _, l := range data.Lessons {
+		perLevel[l.Level]++
+		// Teacher review: a pattern line never breaks a bracket and never repeats.
+		seenLine := map[string]bool{}
+		for _, line := range l.Pattern {
+			open := strings.Count(line, "(") + strings.Count(line, "（")
+			if open != strings.Count(line, ")")+strings.Count(line, "）") || seenLine[line] {
+				t.Errorf("%s: pattern line %q is broken or repeated", l.ID, line)
+			}
+			seenLine[line] = true
+		}
+		for _, e := range l.Examples {
+			if e.Translation == "" || len(e.Distractors) != 0 {
+				t.Errorf("%s: want a translation and no distractors", e.ID)
+			}
+			if strings.ContainsFunc(e.Text, func(r rune) bool { return r >= 0x4e00 && r <= 0x9fff }) && e.Reading == "" {
+				t.Errorf("%s: kanji without a reading", e.ID)
+			}
+			if e.Focus != "" && strings.Count(e.Text, e.Focus) != 1 {
+				t.Errorf("%s: focus %q occurs %d times, want 1", e.ID, e.Focus, strings.Count(e.Text, e.Focus))
+			}
+		}
+		if len(l.SameAs) > 0 {
+			linked++
+		}
+		for _, point := range l.SameAs {
+			packID, lessonID, ok := grammar.SplitPoint(point)
+			if !ok || packID != "ja-grammar" || !jaIDs[lessonID] {
+				t.Errorf("%s: sameAs %q is not a ja-grammar lesson", l.ID, point)
+			}
+		}
+	}
+	want := map[string]int{"n5": 81, "n4": 98, "n3": 101, "n2": 123, "n1": 123}
+	for id, n := range want {
+		if perLevel[id] != n {
+			t.Errorf("level %s: %d points, want %d", id, perLevel[id], n)
+		}
+	}
+	if linked != 328 {
+		t.Errorf("%d points linked to ja-grammar, want 328", linked)
+	}
+
+	sqlDB := dbtest.Open(t)
+	ctx := t.Context()
+	jaPack, err := pack.LoadPack(filepath.Join(root, "ja-grammar"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, p := range []pack.Pack{jaPack, pk} {
+		if _, err := grammar.Import(ctx, sqlDB, p); err != nil {
+			t.Fatal(err)
+		}
+	}
+	v, err := grammar.LessonByID(ctx, sqlDB, "ja-grammar", "n5-mashou")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var got []string
+	for _, r := range v.Related {
+		got = append(got, r.Lesson)
+	}
+	if strings.Join(got, ",") != "mashou,mashou-ka,masen-ka" {
+		t.Errorf("n5-mashou related = %v", got)
+	}
+	v, err = grammar.LessonByID(ctx, sqlDB, "ja-grammar-openjlpt", "wa")
+	if err != nil || len(v.Related) != 1 || v.Related[0].Lesson != "n5-wa-ga" || v.Related[0].PackName != "Japanese grammar (≈ JLPT levels)" {
+		t.Errorf("wa related = %+v, %v", v.Related, err)
+	}
+}
+
 // TestBundledDiagrams checks the grammar diagrams of the bundled packs (#276):
 // every lesson of the first level has exactly one example with a diagram
 // (the packs' validator already checked each against its sentence), and no

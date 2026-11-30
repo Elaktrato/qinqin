@@ -36,6 +36,8 @@ export interface Lesson {
 	pattern: string[];
 	body: string[];
 	examples: Example[];
+	/** The same grammar point in other packs, "<packId>:<lessonId>"; absent when none. */
+	sameAs?: string[];
 }
 
 export interface LessonSummary {
@@ -44,6 +46,8 @@ export interface LessonSummary {
 	title: string;
 	summary: string;
 	examples: number;
+	/** The same grammar point in other packs, "<packId>:<lessonId>"; absent when none. */
+	sameAs?: string[];
 }
 
 export interface PackInfo {
@@ -59,11 +63,22 @@ export interface PackInfo {
 	lessons?: LessonSummary[];
 }
 
+/** An installed lesson of another pack that teaches the same point (sameAs, either direction). */
+export interface RelatedLesson {
+	pack: string;
+	packName: string;
+	lesson: string;
+	level: string;
+	title: string;
+}
+
 export interface LessonView {
 	pack: PackInfo;
 	lesson: Lesson;
 	prev: string;
 	next: string;
+	/** Always an array from the server; older servers omit it. */
+	related?: RelatedLesson[];
 }
 
 /** A learner's result for one lesson, replayed from its runs (lib/studycore/grammarRuns.ts). */

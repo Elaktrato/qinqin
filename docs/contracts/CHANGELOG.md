@@ -21,6 +21,11 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   script gets `pageSettings` (set up or not, the trigger) instead of the stored settings, so the token never enters a
   web page; the reader's automatic sentence saving never runs in the add-on; the transport refuses percent-encoded
   dot segments.
+- **Grammar packs (OpenJLPT plan, Task B, same contract):** a lesson in `lessons.json` may carry `sameAs` (at most 5
+  points `<packId>:<lessonId>` of other packs teaching the same grammar point; a pack naming itself is refused) and a
+  pack may hold up to 1,000 lessons (was 500). `GET /api/grammar` lesson summaries carry `sameAs` when the lesson has
+  one; `GET /api/grammar/{pack}/{lesson}` adds `related` (always an array): the installed lessons of the other packs
+  of the language that the lesson names or that name it, `{pack, packName, lesson, level, title}`.
 
 ## #299 — line breaks of plain-text Yomitan glosses (contract 52)
 

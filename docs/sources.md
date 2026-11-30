@@ -126,6 +126,28 @@ unverified facts marked unverified) must stay the same in both places.
   Its N5 lessons carry one **grammar diagram** each (#276; `authored/diagrams.json`),
   the sentence's parts and their roles, also CC BY 4.0, reviewed by agents acting as
   Japanese teachers (`DIAGRAMS-REVIEW.md`), not yet by a person.
+- **Japanese grammar points (OpenJLPT)** (`ja-grammar-openjlpt`, type `grammar`; bundled): the 526 grammar points of
+  [OpenJLPT](https://github.com/evanclan/OpenJLPT) (N5 81, N4 98, N3 101, N2 123, N1 123), release 0.3.0, commit
+  `0d1d3410bec90bd4098a7c72de820543cb4f707c`, `data/json/grammar/n5.json` … `n1.json` (SHA-256 pinned in
+  `scripts/openjlpt-grammar/pin.json`): pattern, meaning, formation, notes and two or three example sentences with
+  their reviewed kana readings and English translations each. **CC BY-SA 4.0**, © the OpenJLPT contributors, who
+  state the grammar dataset is original writing ("the explanations and all example sentences were written for
+  OpenJLPT, not copied from textbooks or sites", `sources/grammar/README.md`). Credit: "Grammar points from OpenJLPT
+  (https://github.com/evanclan/OpenJLPT), OpenJLPT contributors, CC BY-SA 4.0". The pack is an adaptation (converted
+  by `scripts/build-openjlpt-grammar.mjs --openjlpt <dir>`, which reads the files as data: the pattern becomes the
+  lesson title, the formation its pattern lines, the notes its body, a "Reading:" line is added for a pattern with
+  kanji, the ruby becomes a kana reading, the pattern is highlighted where it occurs once in a sentence, two
+  translations are corrected after qinqin's teacher review (`scripts/openjlpt-grammar/corrections.json`, CC BY-SA
+  4.0, listed in `ATTRIBUTION.md`); no exercise answers are added) and is shared under CC BY-SA 4.0 (`plugins/data/ja-grammar-openjlpt`, with `LICENSE`, the legal
+  code, and `ATTRIBUTION.md`). The levels are OpenJLPT's ("the consensus of common JLPT preparation materials"), not
+  official levels; the JLPT publishes no grammar list. OpenJLPT's other sources are **not** in this pack: Jonathan
+  Waller's lists give OpenJLPT its word and kanji levels, Tatoeba its word examples, JMdict and KANJIDIC2 its word and
+  kanji data; none of them is used for its grammar. The pack's `sameAs` links (328 points to the `ja-grammar` lesson
+  teaching the same point) come from `scripts/openjlpt-grammar/overlaps.tsv`, written for qinqin (CC BY 4.0, ids
+  only; curated by agents, not yet reviewed by a person); `ja-grammar` itself contains no OpenJLPT text and stays
+  CC BY 4.0. The Grammar page lists both packs as one list per level, qinqin's lessons first. Not reviewed by a native
+  speaker for qinqin; a spot sample as the app shows it goes to teacher agents
+  (`docs/superpowers/plans/2026-11-30-openjlpt-grammar-sample.md`).
 
 ## Courses
 

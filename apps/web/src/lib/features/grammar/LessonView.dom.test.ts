@@ -81,6 +81,28 @@ describe('a grammar lesson in the lighter look (#106)', () => {
 	});
 });
 
+describe('the same point in other packs (OpenJLPT plan, Task B)', () => {
+	it('links each related lesson with its pack, and shows nothing without one', async () => {
+		const base = await vi.mocked(loadDisplayLesson).getMockImplementation()!('basics', 'l1');
+		vi.mocked(loadDisplayLesson).mockResolvedValue({
+			...base!,
+			view: {
+				...base!.view,
+				related: [{ pack: 'ja-grammar-openjlpt', packName: 'Japanese grammar points (OpenJLPT)', lesson: 'wa', level: 'n5', title: '〜は' }]
+			}
+		});
+		render(LessonView, { props: { pack: 'basics', lessonId: 'l1' }, context: ctx.context });
+		expect(await screen.findByRole('heading', { name: 'The same point in other lessons' })).toBeTruthy();
+		expect(screen.getByRole('link', { name: '〜は' }).getAttribute('href')).toBe('/grammar/ja-grammar-openjlpt/wa');
+		expect(screen.getByText('Japanese grammar points (OpenJLPT)')).toBeTruthy();
+	});
+	it('has no related section for a lesson without one', async () => {
+		render(LessonView, { props: { pack: 'basics', lessonId: 'l1' }, context: ctx.context });
+		await screen.findByRole('heading', { name: 'The は particle' });
+		expect(screen.queryByRole('heading', { name: 'The same point in other lessons' })).toBeNull();
+	});
+});
+
 describe('grammar diagrams on a lesson (#276)', () => {
 	it('draws an annotated example as labelled blocks', async () => {
 		render(LessonView, { props: { pack: 'basics', lessonId: 'l1' }, context: ctx.context });

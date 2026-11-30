@@ -63,6 +63,10 @@ type Lesson struct {
 	Pattern  []string  `json:"pattern"`
 	Body     []string  `json:"body"`
 	Examples []Example `json:"examples"`
+	// SameAs (optional) names the same grammar point in other packs as
+	// "<packId>:<lessonId>" points, so a client can show the two together
+	// (OpenJLPT plan, Task B). A target that is not installed is ignored.
+	SameAs []string `json:"sameAs,omitempty"`
 }
 
 // Data is the decoded lessons.json.
@@ -74,7 +78,7 @@ type Data struct {
 // Validation limits; lengths count Unicode code points.
 const (
 	maxLevels       = 50
-	maxLessons      = 500
+	maxLessons      = 1000
 	maxTitle        = 120
 	maxSummary      = 300
 	maxPatternLines = 5
@@ -86,9 +90,22 @@ const (
 	maxDistractors  = 4
 	maxDistractor   = 120
 	maxFileBytes    = 4 << 20
+	maxSameAs       = 5
+	maxLessonID     = 128
 )
 
 var idPattern = regexp.MustCompile(`^[a-z0-9]+(-[a-z0-9]+)*$`)
+
+// SplitPoint splits a grammar point "<packId>:<lessonId>" (the key of a
+// `grammar` event, docs/contracts/grammar/README.md); ok is false when it
+// is not one.
+func SplitPoint(point string) (packID, lessonID string, ok bool) {
+	packID, lessonID, found := strings.Cut(point, ":")
+	if !found || !packIDPattern.MatchString(packID) || len(lessonID) > maxLessonID || !idPattern.MatchString(lessonID) {
+		return "", "", false
+	}
+	return packID, lessonID, true
+}
 
 // ReadData reads and validates the lessons.json in dir. The whole pack
 // is rejected on the first violation; the error wraps pack.ErrInvalidPack
@@ -231,6 +248,19 @@ func (l Lesson) validate(p string, levelIDs, lessonIDs, exampleIDs map[string]bo
 		if err := text(fmt.Sprintf("%s.body[%d]", p, i), s, true, maxParagraph); err != nil {
 			return err
 		}
+	}
+	if len(l.SameAs) > maxSameAs {
+		return fmt.Errorf("%s.sameAs: %d points, at most %d", p, len(l.SameAs), maxSameAs)
+	}
+	seenPoint := map[string]bool{}
+	for i, point := range l.SameAs {
+		if _, _, ok := SplitPoint(point); !ok {
+			return fmt.Errorf("%s.sameAs[%d]: %q is not a grammar point (<packId>:<lessonId>)", p, i, point)
+		}
+		if seenPoint[point] {
+			return fmt.Errorf("%s.sameAs[%d]: %q is listed twice", p, i, point)
+		}
+		seenPoint[point] = true
 	}
 	if n := len(l.Examples); n < 1 || n > maxExamples {
 		return fmt.Errorf("%s.examples: %d examples, want 1 to %d", p, n, maxExamples)
