@@ -268,3 +268,18 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font/licence names stay as they are. Pu
 | vacation: Schedule / scheduled / active | 休暇を登録 / 予定 / 期間中 | |
 | derived level (tooltip) | この級の単語に含まれる字として推定 | badge stays 推定 |
 | joined result pieces | reader clauses joined by 。 (reader.words.joinClauses); history add result = stems + {parts}しました。 | lists use the locale's 、 |
+
+## Card browser (#305)
+
+| English | Japanese | Note |
+|---|---|---|
+| card browser / Browse cards | カードを一覧で見る（ページ見出し: カード） | every card of the workspace in one list |
+| tag (on a card) | タグ / タグを追加・タグを外す | one word per tag |
+| reset the schedule | スケジュールをリセット（確認: 復習スケジュールをリセットしますか？） | the card starts over as 新規; reviews stay in 学習履歴 |
+| filter / saved filter / clear filters | フィルター / 保存したフィルター / フィルターを解除 | as the search page (search.filters.*); 絞り込む only as a verb (linkHint) |
+| in review (card state, not due yet) | 復習（期限前） | not 復習待ち (reads as due now); due stays 復習予定; 学習中 stays learning |
+| buried until tomorrow | 明日まで保留 | bury = 保留 (see suspend: 出題停止) |
+| interval / stability / difficulty | 間隔 / 安定度 / 難易度 | stability as in the FSRS row above |
+| lapses (column, filter) | 忘却回数 (lower limit: 下限; phone row: 忘却 #回) | |
+| cram these cards (#303 hook in the browser) | このカードを集中練習 | |
+| ascending / descending | 昇順 / 降順 | |

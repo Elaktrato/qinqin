@@ -39,6 +39,7 @@ var Families = []Family{
 	{"goals:workspace", false, ScopeWorkspace},
 	{"study-setup", false, ScopeWorkspace},
 	{"study-plan", false, ScopeWorkspace},
+	{"card-filters", false, ScopeWorkspace},
 	{"vacation:", true, ScopeGlobal},
 	{"home-layout", false, ScopeGlobal},
 	{"activity-view", false, ScopeGlobal},

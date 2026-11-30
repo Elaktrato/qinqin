@@ -20,6 +20,10 @@ Fixtures:
 - `suspend.json` — suspended cards (#302): reading and writing `extra.suspended`, what a planner leaves out, and
   resuming (see Suspended cards below; web: `apps/web/src/lib/studycore/suspend.contract.test.ts`; Go:
   `server/internal/study/rows/suspend_contract_test.go`, the written rows decode strictly and survive the backup codec).
+- `card-browser.json` — the card browser (#305): card tags (`extra.tags`), the reset mark (`extra.reset`) and what it
+  detaches from a card's history, lapses, the filter query (parse, canonical form, matching, sorting) and the saved
+  filters row `card-filters` (see Card browser below; web: `apps/web/src/lib/features/flashcards/browse/*.contract.test.ts`;
+  Go: `server/internal/study/rows/browser_contract_test.go`, the written rows decode strictly and survive the backup codec).
 - `practice.json` — practice sessions (#303, review ahead and cram): the `practice` event (parse, write), reviews and
   practice answers read apart, what a practice session plans, EXP and the streak (see Practice sessions below; web:
   `apps/web/src/lib/studycore/practice.contract.test.ts`).
@@ -127,6 +131,53 @@ every card write, so it never unsuspends a card by moving it).
   them out; `words`, `cards`, the word states, `studied`, `mastered` and `reviews30` still count them. Mastery keeps
   their last strength (the map marks a character whose reviewed cards are all suspended).
 
+## Card browser: tags, reset, lapses, the filter query and saved filters (`card-browser.json`, #305)
+
+The card browser (`/flashcards/cards`) lists every card of a workspace. Two more client members of the card row
+follow the rules of `extra.suspended`: written by clients, stored, shipped, backed up and restored verbatim by the
+server, echoed by every client on its card writes.
+
+```jsonc
+"extra": {"tags": ["leech", "verbs"],            // tags: one word each, 1-40 characters, at most 20
+          "reset": {"at": "2026-11-30T10:00:00Z"}} // the schedule starts over after this instant
+```
+
+- **Tags** (`tags`): read from a list of strings, each NFC and trimmed; an empty one, one with whitespace inside or
+  one longer than 40 characters is dropped; a repeat in another case keeps the first spelling; at most 20 are read.
+  Adding a tag that is there in any case, or to a card with 20, changes nothing; removing ignores case. A card without
+  tags drops a readable list and keeps a value that is not a list. Merged duplicates (`canonical.json`) take the
+  union, the survivor's first. #66 tags a leech `leech`.
+- **Reset** (`reset`): an object whose `at` is an RFC 3339 time. The card's reviews at or before that instant stop
+  counting for the card: its schedule, lapses, last review, burying and mastery start over (the card is new again).
+  They stay in the log and keep counting for EXP, streaks, the heatmap and review totals (`history`: `counted` are
+  the card's, `detached` belong to no card). Write rules as for a suspension; merged duplicates take the latest reset.
+  An older client ignores the member and schedules the card from its whole history.
+- **Lapses** (`lapses`): the Again grades of a card's reviews after its first one (after a reset: after the first
+  review since the reset). #66 counts leeches with the same rule.
+- **The filter query** (`query`): the address of the browser and the stored form of a saved filter, an
+  `application/x-www-form-urlencoded` string. Parameters: `q` (text, trimmed), `deck`, `kind`, `state` (each: any of),
+  `due=<from>..<to>` (whole learner days from today, either end open, at least one given), `lapses` (an integer of
+  at least 1), `level` (any of, `<scheme name>:<level name>`), `tag` (all of, normalised as above), `sort` (`added`,
+  `written`, `reading`, `kind`, `deck`, `due`, `interval`, `lapses`, `last`, `level`, `tags`; default `added`), `dir`
+  (`asc`, `desc`; default `desc`). Unknown parameters and values are dropped. The **canonical form** writes the
+  parameters in that order, repeats once, decks and levels by code point, kinds and states in their own order (kinds:
+  vocab, sentence, writing, tone, reverse, cloze, read; states: new, learning, review, due, suspended, buried), tags by
+  their lower case, and leaves defaults out.
+- **Matching** (`rows`, `match`): text matches, ignoring case (NFKC, lower case), the written form, any reading's
+  value or plain form, or any gloss. States: `suspended` the suspended cards; the others only cards that are not:
+  `new` never reviewed, `learning` in a learning step (FSRS state 1 or 3), `review` in review and not due yet, `due`
+  due now (`isDueNow`, no card on a vacation day), `buried` buried now (`cards/burying.json`). `due` ranges compare the
+  learner day of the card's due time with today (suspended cards included; a new card has none). Results come in the
+  sort order.
+- **Sorting** (`sort`): `written`, `reading` (the first reading) and `level` (the first level) by code point, `kind`
+  in kind order, `deck` by the name of the card's first deck by name, `due`, `interval` (due minus last review),
+  `lapses`, `last` (last review) and `added` (created) by value, `tags` by the lower case of the joined tags. A card
+  without the value (no schedule, no reading, no level, no tags) comes last in either direction; ties by card id.
+- **Saved filters** (`savedFilters`): the workspace keyed row `card-filters` (`keyed/families.json`):
+  `{"filters": [{"id", "name", "query"}]}`. Read: an id of 1 to 64 characters `[A-Za-z0-9_-]` and a name (trimmed,
+  cut to 60 characters) are required; a repeated id or a name repeated in another case keeps the first; the query is
+  read as a filter query and kept in canonical form (not a string: the empty query); at most 30 are read. Clients
+  write the whole list.
 ## Practice sessions (`practice.json`, #303)
 
 Review ahead and cram let a learner practise without changing the schedule. Their answers are study events of their

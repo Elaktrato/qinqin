@@ -167,9 +167,21 @@ A card you never want to see again for now, but do not want to delete, can be **
 
 - **In a session:** **Suspend** next to Back, or the key S, suspends the card on screen (only that card; a card that does not exist yet, such as a new companion, cannot be suspended, and an offline session offers no Suspend). The next card comes up. Back (Z) shows the suspended card with **Unsuspend** in place of the grades; it then comes again after the card you are on.
 - **On a word's page:** **Suspend** next to "In study deck" suspends all of the word's cards; a "Suspended" chip and **Unsuspend** show while any of them is.
-- **Card manager** (**Study → Advanced**) and a deck's page: select words and press **Suspend** or **Unsuspend**; the toast undoes it. The card manager's **Show** list has **Suspended words**.
+- **Card browser** (**Flashcards → Browse cards**): select cards and press **Suspend** or **Unsuspend**; the toast undoes it. The **State** filter has **Suspended**. A deck's page does the same for whole words.
 
 The decks list, a deck's page and Stats say how many cards are suspended. Due and new counts, retention ("Recall") and reminders leave suspended cards out; words, cards, word states and mastered words still count them, and on the mastery map a character whose reviewed cards are all suspended keeps its colour with a dashed outline. Suspending syncs with your other devices and is in backups.
+
+## The card browser
+
+**Flashcards → Browse cards** (or **Browse this deck's cards** on a deck's page, or **Browse cards** under **Study → Advanced**) lists every card of the workspace, one row per card: the word, its reading (hidden with your romanisation setting), the card type, deck, when it is due, the interval, how often you forgot it (lapses: Again after its first review), the last review, its level and its tags. It handles tens of thousands of cards: only the rows on screen are drawn.
+
+- **Search** looks in the written form, the readings and the meanings. **Filters** (above the table on a wide screen, in a sheet behind **Filters** on a phone): decks, card types, state (new, learning, in review, due, suspended, buried until tomorrow), the due range in days from today (−7 to 0 is the last week's overdue cards), lapses at least N, levels and tags (a card must have every ticked tag). Sort by any column (click its header on a wide screen) or with **Sort by** in the filters.
+- The filters are part of the page address, so Back, a reload and a bookmark keep them. **Save filter** stores the current filters under a name for this workspace (on all your devices); pick it again from **Saved filters**. Up to 30.
+- **Selecting:** tick the box of a row, Shift-click for a range, or **Select all N cards** for every card that matches the filters. On a phone, long-press a card (or press **Select**) to start selecting.
+- **Bulk actions** on the selected cards: **Move…** to a deck, **Suspend**, **Unsuspend**, **Reset…** (the cards start over as new cards; their past reviews stay in your history and keep counting for XP and streaks; it asks first and says how many), **Add tag…**, **Remove tag…**, **Cram these cards** (a cram session with exactly the selected cards: practice answers that leave the schedule as it is, see [Review ahead and cram](#review-ahead-and-cram)) and **Delete…** (asks first). The toast's **Undo** takes back the last action. They act on exactly the selected cards, not on a word's other cards.
+- **A card's panel** (tap or click its word): the entry link, its decks, level and tags (add or remove), whether it is suspended, its schedule (due, interval, stability, difficulty, reviews, lapses) and its review history with the grade and the interval each review gave; reviews from before a reset are marked. **Suspend**/**Unsuspend** and **Reset the schedule** are here too. Back closes it.
+
+Tags are one word each (up to 40 characters, at most 20 per card) and are not case-sensitive. Tags, resets and suspensions sync and are in backups. A reset is ignored by an app version older than v0.10.0.
 
 ## Review ahead and cram
 
