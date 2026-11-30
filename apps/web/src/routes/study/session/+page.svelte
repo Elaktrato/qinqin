@@ -16,6 +16,7 @@
 	import { readAudioSettings } from '$lib/audio/settings';
 	import { autoplayDue, cardAudio, preloadClips } from '$lib/audio/cue';
 	import { useShortcutScope } from '$lib/shortcuts/store.svelte';
+	import { suspendedNote } from '$lib/features/flashcards/session/suspendNote';
 	import { ariaKeys, keyLabel } from '$lib/shortcuts/labels';
 	import { SHORTCUTS } from '$lib/shortcuts/registry';
 	import { getSchemeEntries, getSchemes } from '$lib/api/schemes';
@@ -1181,7 +1182,7 @@ import type { Run } from '$lib/studycore/vacation';
 			if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
 			buryNote = '';
 			queue = suspendInQueue(queue, index);
-			gradedMessage = t('study.session.suspendedNote');
+			gradedMessage = suspendedNote(shortcuts.keysOf('study.back'));
 			ensureEntry(queue[index]);
 			await tick();
 			faceHeading?.focus();
