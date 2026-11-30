@@ -1,13 +1,14 @@
 #!/usr/bin/env node
-// Build the estimated JLPT word list, the bundled levels pack jlpt-words
-// (≈ N5 … ≈ N1), from data already in the repository (#219).
+// Build the approximate JLPT word list, the bundled levels pack jlpt-words
+// (≈ N5 … ≈ N1): Jonathan Waller's word levels where he lists a word, and
+// qinqin's estimate for the rest (#219; OpenJLPT plan 2026-11-30).
 //
 // Usage:
-//   node scripts/prepare-jlpt-words.mjs [--packs <dir>] [--lists <dir>] [--out <dir>] [--base <dir>]
-//   node scripts/prepare-jlpt-words.mjs --calibrate [--packs <dir>] [--lists <dir>] [--base <dir>]
+//   node scripts/prepare-jlpt-words.mjs --openjlpt <dir> [--packs <dir>] [--lists <dir>] [--out <dir>]
+//   node scripts/prepare-jlpt-words.mjs --calibrate [--openjlpt <dir>] [--packs <dir>] [--lists <dir>]
 //
-// Inputs, all bundled under <packs> (default plugins/data); nothing here
-// touches the network:
+// Inputs bundled under <packs> (default plugins/data); nothing here touches
+// the network:
 //   jiten-frequency/freq.csv.gz  Jiten word frequency ranks (CC BY-SA 4.0)
 //   jmdict/jmdict.xml.gz         JMdict (CC BY-SA 4.0, EDRDG)
 //   jlpt-kanji/levels.json       the approximate JLPT kanji levels
@@ -15,15 +16,24 @@
 //   joyo-grades/levels.json      the jōyō kanji (KANJIDIC2, CC BY-SA 4.0)
 // with their LICENSE files and manifest versions, and the project lists in
 // <lists> (default scripts/jlpt-words: core.tsv, grammar.tsv, anchors.tsv,
-// CC BY 4.0). It (re)writes <out>/jlpt-words (default <out> = <packs>).
+// CC BY 4.0). And, outside the repository, a clone of OpenJLPT (CC BY-SA
+// 4.0) at the commit scripts/prepare-level-packs.mjs pins (--openjlpt <dir>;
+// only data/json/vocab/n5.json … n1.json and LICENSE are read, nothing is
+// executed). It (re)writes <out>/jlpt-words (default <out> = <packs>); the
+// pack is only written with --openjlpt.
 //
 // No official JLPT vocabulary list has been published since 2010. The
-// estimate (levelFor; the #219 teacher review set its rules):
+// levels, in this order:
+//   - the core list scripts/jlpt-words/core.tsv (N5/N4 textbook words,
+//     written for qinqin, CC BY 4.0) sets its words' level directly;
+//   - a word on Waller's lists (openjlptLevels: matched by OpenJLPT's
+//     jmdict_id, else by form and reading; unmatched and ambiguous words go
+//     to UNMATCHED.tsv, never guessed) keeps Waller's level;
+//   - every other word gets the estimate (levelFor; the #219 teacher review
+//     set its rules):
 //   - one Jiten rank is one word, matched to the JMdict entry that has most
 //     of its rows as a written form with that reading (matchRank); ranks no
 //     entry matches go to UNMATCHED.tsv, never guessed;
-//   - the core list scripts/jlpt-words/core.tsv (N5/N4 textbook words,
-//     written for qinqin, CC BY 4.0) sets its words' level directly;
 //   - grammar pieces, set phrases, written numbers, noise and one-kana
 //     fragments are left out (dropReason, scripts/jlpt-words/grammar.tsv);
 //   - the Jiten rank level is the primary signal (thresholds R5 < … < R1;
@@ -35,16 +45,13 @@
 //   - JMdict priority tags lift a word (priorityLift); slang, colloquial
 //     words and interjections go no easier than ≈ N3.
 // scripts/jlpt-words/anchors.tsv lists words with the hardest level they may
-// get: a regression check, reported by the CLI and asserted by the tests.
+// get: a regression check of the estimate, reported by the CLI and asserted
+// by the tests (on the estimate alone, without OpenJLPT).
 //
-// The optional base list (--base <dir>, a local step: its licence must be
-// confirmed first, see the #219 plan) is a directory with n5.csv … n1.csv
-// whose `expression` and `reading` columns name the words (the format of
-// the Waller-derived open-anki-jlpt-decks files) and its LICENSE. Each base
-// word is matched to JMdict by form and reading (unmatched and ambiguous
-// words are reported per level), keeps its base level, and the estimate
-// fills the rest. --calibrate --base fits the thresholds on 80 % of the base
-// words and reports the agreement on the 20 % held out, per level.
+// --calibrate prints the cumulative fit of the cuts and, with --openjlpt,
+// the cuts fitted on 80 % of Waller's words (calibrateWithBase) with the
+// per-level agreement on the training and the held-out words, for those cuts
+// and for the shipped ones (THRESHOLDS, SHIPPED_CUTS).
 //
 // The output depends only on the input files: a re-run reproduces the pack
 // byte for byte.
@@ -54,7 +61,17 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { gunzipSync } from 'node:zlib';
 import { levelsJSON } from './prepare-hsk-syllabus.mjs';
-import { OPENJLPT_CREDIT, PackError, WALLER_CREDIT, records, vocabForms, writePack } from './prepare-level-packs.mjs';
+import {
+	OPENJLPT_COMMIT,
+	OPENJLPT_CREDIT,
+	OPENJLPT_SHA256,
+	PackError,
+	WALLER_CREDIT,
+	parseOpenJlptVocab,
+	readOpenJlpt,
+	records,
+	writePack
+} from './prepare-level-packs.mjs';
 
 /** The level names, easiest first: "≈" says they are an estimate. */
 export const LEVEL_NAMES = ['≈ N5', '≈ N4', '≈ N3', '≈ N2', '≈ N1'];
@@ -69,49 +86,62 @@ const KEYS = ['R5', 'R4', 'R3', 'R2', 'R1'];
 export const TARGET_CUMULATIVE = [800, 1500, 3700, 6000, 10000];
 
 /**
- * THRESHOLDS are the Jiten rank cuts (rank ≤ R5 → ≈ N5, … ≤ R1 → ≈ N1),
- * fitted so the cumulative size up to each level reaches its target
- * (fitThresholds; `--calibrate` prints the fit and the checks again).
+ * THRESHOLDS are the Jiten rank cuts (rank ≤ R5 → ≈ N5, … ≤ R1 → ≈ N1) of
+ * the estimate, which places the words neither on Waller's lists nor in the
+ * core. R5–R2 are fitted to agree with Waller's levels (calibrateWithBase);
+ * R1 is fitted so the whole list, Waller's words included, holds the
+ * commonly cited 10,000 words (fitR1). `--calibrate --openjlpt <dir>` prints
+ * the fits and the checks again.
  *
- * Fitted 2026-11-28 (#350) on jiten-frequency 2026-11-12, JMdict 2026-11-11,
- * jlpt-kanji kanjiapi.dev@76aa080+kanjidic2@2026-11-11 and the project lists
- * (core 632 words, floor 649, junk 143, after the #350 teacher review). By
- * rank: 800 / 1,500 / 3,700 / 6,000 words; placed (after the core, the
- * lifts, the floors and the other rules): ≈ N5 572, ≈ N4 855, ≈ N3 4,233,
- * ≈ N2 2,725, ≈ N1 1,614 (cumulative 572 / 1,427 / 5,660 / 8,385 / 9,999).
- * Checks (no ground truth exists; see the #219 and #350 plans):
- *   - anchors (scripts/jlpt-words/anchors.tsv): 106 of 106 within their
- *     levels (upper bounds, the #350 lower bounds and the words never listed);
- *   - core words placed by the rules alone (the core switched off): 72 of
- *     632 exact, 461 (72.9 %) within one level, 21 not listed;
- *   - blind teacher spot checks: #219 sample 3 80–83 % of our ≈ N5/N4 words
- *     within one level; #350 sample 4 100 % (both teachers, 30 of 30);
- *   - left out within R1: 206 expressions, 143 on the junk list, 99 numbers,
- *     96 grammar expressions, 50 particles, 34 noise, 25 on the grammar list,
- *     12 one-kana fragments, 7 set phrases, 4 archaic words.
- * No base list was available (its licence is unconfirmed): accuracy against
- * a list is unmeasured. With one, run --calibrate --base <dir>.
+ * Fitted 2026-11-30 on jiten-frequency 2026-11-12, JMdict 2026-11-11,
+ * jlpt-kanji openjlpt@0d1d341+kanjidic2@2026-11-11, OpenJLPT 0d1d341 and the
+ * project lists (core 632 words, floor 649, junk 143). Exact agreement of the
+ * estimate (the core switched off; a word it leaves out counts as ≈ N1) with
+ * Waller's level, on the 7,494 Waller words Jiten ranks, split by JMdict
+ * sequence number (holdsOut): 5,989 train, 1,505 held out.
+ *   - These cuts: train 2,699 (45.1 %), held out 665 (44.2 %: ≈ N5 5/140,
+ *     ≈ N4 41/133, ≈ N3 206/356, ≈ N2 57/319, ≈ N1 356/557).
+ *   - The cumulative fit shipped before (R5 1407, R4 2432, R3 5180, R2 7928,
+ *     R1 10466): train 2,461 (41.1 %), held out 631 (41.9 %: ≈ N5 5/140,
+ *     ≈ N4 69/133, ≈ N3 217/356, ≈ N2 58/319, ≈ N1 282/557).
+ * The held-out agreement is better, so these cuts ship (the OpenJLPT plan's
+ * Ruling); they are tighter, so a word Waller does not list goes harder (his
+ * lists hold the common words). Both agreements are low below ≈ N1: outside
+ * the core the estimate places nothing at ≈ N5 but function words
+ * (NONCORE_FLOOR), and a media frequency rank is a weak signal for the JLPT
+ * levels. Waller's words keep his level, so the cuts only place the words he
+ * does not list (2,280 in the pack). R1 is not searched: searched, it runs to
+ * the end of the frequency list (every word Jiten ranks would be in).
+ * Checks of the estimate alone (no ground truth exists; see the #219 and #350
+ * plans), reported by --calibrate and asserted by the tests: anchors
+ * (scripts/jlpt-words/anchors.tsv) 106 of 106; core words placed by the rules
+ * alone 330 of 632 (52.2 %) within one level (72.9 % with the previous cuts).
  */
-export const THRESHOLDS = { R5: 1407, R4: 2432, R3: 5180, R2: 7928, R1: 10466 };
+export const THRESHOLDS = { R5: 896, R4: 1073, R3: 2739, R2: 3881, R1: 6087 };
+
+/** SHIPPED_CUTS names the fit THRESHOLDS comes from: 'cumulative' (fitThresholds) or 'base' (calibrateWithBase). */
+export const SHIPPED_CUTS = 'base';
 
 /** The credit of the lists the project writes. */
 const PROJECT_CREDIT = 'qinqin contributors, CC BY 4.0';
 
 export const JLPT_WORDS_NOTICE =
-	'The JLPT word levels are an estimate, not an official list: no official JLPT vocabulary list has been ' +
-	'published since 2010. qinqin computes them from data it already bundles. A word\'s level comes mainly from ' +
-	'how often it is used ([Jiten](https://jiten.moe/frequency-dictionaries) frequency ranks, CC BY-SA 4.0). A word ' +
-	'JMdict marks as basic and common goes one or two levels easier, to ≈ N3 at most. Hard kanji (from ' +
-	"the approximate JLPT kanji list: [Jonathan Waller's](https://www.tanos.co.uk/jlpt/) levels, CC BY, via [OpenJLPT](https://github.com/evanclan/OpenJLPT), CC BY-SA 4.0, " +
-	'and KANJIDIC2) make a word one level harder at most, and only when JMdict does not mark it as common. About ' +
-	'630 basic textbook words have their ≈ N5 or ≈ N4 level set directly, from a list written for qinqin (CC BY ' +
-	'4.0) and reviewed by agents; other words are ≈ N4 or harder, except particles and other function words. ' +
-	'Slang, rude and derogatory words, violence, fantasy and other words the reviewers found too advanced for ' +
-	'beginners are ≈ N3 or harder, and entries that are no vocabulary are left out (lists reviewed by agents). ' +
+	'The JLPT word levels are approximate: no official JLPT vocabulary list has been published since 2010. ' +
+	"About 7,700 words take their level from [Jonathan Waller's JLPT Resources](https://www.tanos.co.uk/jlpt/) " +
+	'(CC BY), the community lists most learning tools use, as cleaned up by ' +
+	'[OpenJLPT](https://github.com/evanclan/OpenJLPT) (CC BY-SA 4.0). About 630 basic textbook words have their ' +
+	'≈ N5 or ≈ N4 level set directly, from a list written for qinqin (CC BY 4.0) and reviewed by agents; it ' +
+	'overrides Waller where the reviewers placed a basic word easier or harder. The other words are an estimate ' +
+	"qinqin computes from data it already bundles: a word's level comes mainly from how often it is used " +
+	'([Jiten](https://jiten.moe/frequency-dictionaries) frequency ranks, CC BY-SA 4.0, with the rank cuts fitted ' +
+	"to agree with Waller's levels). A word JMdict marks as basic and common goes one or two levels easier, to " +
+	'≈ N3 at most. Hard kanji (from the JLPT kanji list) make a word one level harder at most, and only when ' +
+	'JMdict does not mark it as common. Estimated words are ≈ N4 or harder, except particles and other function ' +
+	'words; slang, rude and derogatory words, violence, fantasy and other words the reviewers found too advanced ' +
+	'for beginners are ≈ N3 or harder, and entries that are no vocabulary are left out (lists reviewed by agents). ' +
 	'The words and readings are ' +
 	'[JMdict](https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project) entries (CC BY-SA 4.0, ' +
-	'EDRDG). About 10,000 words in all, ' +
-	'as commonly cited for N1; a word can be a level off. The list is CC BY-SA 4.0.';
+	'EDRDG). About 10,000 words in all, as commonly cited for N1; a word can be a level off. The list is CC BY-SA 4.0.';
 
 const HAN = /\p{Script=Han}/u;
 const ITERATION_MARK = '々';
@@ -646,15 +676,44 @@ export function buildLevels({ words, ctx, base = null, entries = null, prepared 
 	return { levels, placed: kept, fromBase: kept.filter((p) => p.fromBase).length, prepared: all, index: ctx.index };
 }
 
-/** cumulativeCounts counts the listed words at each level or easier. */
-function cumulativeCounts(prepared, thresholds) {
+/**
+ * cumulativeCounts counts the listed words at each level or easier; with a
+ * base list as buildLevels places them: the core, then the base levels, then
+ * the estimate.
+ */
+function cumulativeCounts(prepared, thresholds, base = null) {
 	const per = [0, 0, 0, 0, 0];
 	for (const p of prepared) {
-		const level = levelFor(p, thresholds);
+		const level = (p.core === null ? base?.levelOf.get(p.entry.seq) : undefined) ?? levelFor(p, thresholds);
 		if (level !== null) per[level]++;
 	}
 	let total = 0;
 	return per.map((n) => (total += n));
+}
+
+/** listableRanks are the Jiten ranks of the words the rank cuts are fitted on: not dropped, not core, ranked. */
+const listableRanks = (all) => all.filter((p) => !p.drop && p.core === null && p.rank !== Infinity).map((p) => p.rank).sort((a, b) => a - b);
+
+/**
+ * fitR1 is the smallest listable rank, from R2 on, at which the whole list
+ * (with a base list, its words included) reaches `target` words; with the
+ * cuts R5–R2 given. R1 decides only what is in: the core, the base words
+ * and the newspaper words beyond it add to the list. null when the list
+ * cannot reach the target.
+ */
+function fitR1(all, thresholds, target, base = null) {
+	const ranks = listableRanks(all);
+	if (ranks.length === 0) return null;
+	const total = (cut) => cumulativeCounts(all, { ...thresholds, R1: cut }, base)[4];
+	let a = Math.max(ranks.findIndex((r) => r >= thresholds.R2), 0);
+	let b = ranks.length - 1;
+	if (total(ranks[b]) < target) return null;
+	while (a < b) {
+		const mid = (a + b) >> 1;
+		if (total(ranks[mid]) >= target) b = mid;
+		else a = mid + 1;
+	}
+	return ranks[b];
 }
 
 /**
@@ -666,34 +725,22 @@ function cumulativeCounts(prepared, thresholds) {
  * reported (`cumulative`). Fitting the final sizes instead collapses the rank
  * bands (measured 2026-11-28: R5 = R4 = 646, and the core words placed by the
  * rules alone fall from 87.8 % to 64.5 % within one level). A target the data
- * cannot reach takes every word, and its level is named in `short`.
+ * cannot reach takes every word, and its level is named in `short`. R1 is
+ * fitted on the placed total (fitR1); with a base list, on the whole list,
+ * base words included (the cuts R5–R2 do not depend on it).
  */
-export function fitThresholds({ words, ctx, targets = TARGET_CUMULATIVE, entries = null, prepared = null }) {
-	const all = prepared ?? universe(words, ctx, entries);
-	const ranks = all.filter((p) => !p.drop && p.core === null && p.rank !== Infinity).map((p) => p.rank).sort((a, b) => a - b);
+export function fitThresholds({ words, ctx, base = null, targets = TARGET_CUMULATIVE, entries = null, prepared = null }) {
+	const all = prepared ?? universe(words, { ...ctx, base }, entries);
+	const ranks = listableRanks(all);
 	const thresholds = {};
 	const short = [];
 	KEYS.forEach((key, i) => {
 		if (ranks.length < targets[i]) short.push(LEVEL_NAMES[i]);
 		thresholds[key] = ranks[Math.min(targets[i], ranks.length) - 1] ?? 0;
 	});
-	// R1 alone is then fitted on the placed total: it decides only what is in,
-	// and the core and newspaper words beyond it add to the list.
-	if (!short.includes(LEVEL_NAMES[4])) {
-		const lo = ranks.findIndex((r) => r >= thresholds.R2);
-		let a = Math.max(lo, 0);
-		let b = Math.min(targets[4], ranks.length) - 1;
-		const total = (cut) => cumulativeCounts(all, { ...thresholds, R1: cut })[4];
-		if (total(ranks[a]) >= targets[4]) b = a;
-		while (a < b) {
-			const mid = (a + b) >> 1;
-			if (total(ranks[mid]) >= targets[4]) b = mid;
-			else a = mid + 1;
-		}
-		thresholds.R1 = ranks[b];
-	}
+	if (!short.includes(LEVEL_NAMES[4])) thresholds.R1 = fitR1(all, thresholds, targets[4], base) ?? thresholds.R1;
 	const rankCumulative = KEYS.map((key) => ranks.filter((r) => r <= thresholds[key]).length);
-	return { thresholds, rankCumulative, cumulative: cumulativeCounts(all, thresholds), short };
+	return { thresholds, rankCumulative, cumulative: cumulativeCounts(all, thresholds, base), short };
 }
 
 /**
@@ -879,12 +926,23 @@ export function parseAnchors(text) {
 	});
 }
 
-/** checkAnchors looks up each anchor's level in the built list: misses are anchors missing, listed when OUT, or outside their levels. */
+/**
+ * checkAnchors looks up each anchor's level in the built list: misses are
+ * anchors missing, listed when OUT, or outside their levels. An anchor whose
+ * word keeps a Waller level is not checked (counted in waller).
+ */
 function checkAnchors(anchors, built, index) {
 	const levelOfSeq = new Map(built.placed.map((p) => [p.entry.seq, p.level]));
+	const fromBase = new Set(built.placed.filter((p) => p.fromBase).map((p) => p.entry.seq));
 	const misses = [];
+	let waller = 0;
 	for (const a of anchors) {
 		const m = findEntry(a.form, a.reading, index);
+		// The anchors check the estimate: a word on Waller's lists keeps his level.
+		if (m.entry && fromBase.has(m.entry.seq)) {
+			waller++;
+			continue;
+		}
 		const level = m.entry ? levelOfSeq.get(m.entry.seq) : undefined;
 		const name = `${a.form}/${a.reading}`;
 		if (a.max === null) {
@@ -893,64 +951,96 @@ function checkAnchors(anchors, built, index) {
 			misses.push(`${name}: ${level === undefined ? 'not listed' : LEVEL_NAMES[level]}, want ${a.min > 0 ? `${LEVEL_NAMES[a.min]} to ` : ''}${LEVEL_NAMES[a.max]}${a.min > 0 ? '' : ' or easier'}`);
 		}
 	}
-	return { anchors: anchors.length, held: anchors.length - misses.length, misses };
+	return { anchors: anchors.length - waller, held: anchors.length - waller - misses.length, misses, waller };
 }
 
-// ---- the optional base list
+// ---- the base list: Waller's word levels, read from OpenJLPT
+
+/** toHiragana folds katakana to hiragana (ナン → なん), to compare readings. */
+const toHiragana = (s) => s.replace(/[ァ-ヶ]/gu, (c) => String.fromCharCode(c.codePointAt(0) - 0x60));
 
 /**
- * baseLevels matches the base list (n5.csv … n1.csv, `expression` and
- * `reading` columns, parsed like the open-anki-jlpt-decks files with
- * vocabForms) to JMdict: a form with a reading by both, a form without one
- * as a kanji form with any reading or as a kana reading. One candidate (or
- * one that is clearly first: more priority tags) is a match; two equal
- * candidates are ambiguous and reported, never guessed; none is unmatched.
- * A word keeps the easiest level that lists it. levelOf maps a sequence
- * number to its level index; stats per level: words, matched, unmatched
- * (forms), ambiguous.
+ * idReadingFits reports whether the JMdict entry an OpenJLPT word names by
+ * its jmdict_id has the word's reading (katakana and hiragana alike): as it
+ * is, without a trailing する (OpenJLPT lists する verbs whole: コピーする is
+ * JMdict's コピー), or, for an adverb, without a trailing と or に (ゆっくりと is
+ * JMdict's ゆっくり). An id whose entry lacks the reading names another word
+ * (しいんと, a sound word, carries the id of 死因 "cause of death"): the word
+ * is then matched by form and reading instead.
  */
-export function baseLevels(texts, index) {
-	const levelOf = new Map();
-	const stats = [];
-	LEVEL_NAMES.forEach((name, i) => {
-		const file = `n${5 - i}.csv`;
-		if (texts[file] === undefined) fail(`base list: ${file} is missing`);
-		const rows = records(texts[file], file, ['expression', 'reading']);
-		const s = { name, words: 0, matched: 0, unmatched: [], ambiguous: 0 };
-		for (const row of rows) {
-			for (const { form, reading } of vocabForms(row.expression, row.reading).forms) {
-				s.words++;
-				let found;
-				if (reading) found = index.byKey.get(`${form}\t${reading}`) ?? [];
-				else {
-					const set = new Set(index.byKey.get(`\t${form}`) ?? []);
-					for (const [key, list] of index.byKey) if (key.startsWith(`${form}\t`)) list.forEach((e) => set.add(e));
-					found = [...set];
-				}
-				if (found.length === 0) {
-					s.unmatched.push(reading ? `${form}/${reading}` : form);
-					continue;
-				}
-				const sorted = [...found].sort((a, b) => b.pri - a.pri || a.seq - b.seq);
-				if (sorted.length > 1 && sorted[1].pri === sorted[0].pri) {
-					s.ambiguous++;
-					continue;
-				}
-				s.matched++;
-				if (!levelOf.has(sorted[0].seq)) levelOf.set(sorted[0].seq, i);
-			}
-		}
-		stats.push(s);
+function idReadingFits(e, reading) {
+	const want = toHiragana(reading);
+	const adverb = [...e.pos].some((p) => p.startsWith('adv'));
+	return e.rebs.some((r) => {
+		const have = toHiragana(r.text);
+		if (have === want) return true;
+		if (want.endsWith('する') && have === want.slice(0, -2)) return true;
+		return adverb && /[とに]$/u.test(want) && have === want.slice(0, -1);
 	});
+}
+
+/**
+ * openjlptLevels matches Jonathan Waller's word lists, as OpenJLPT gives them
+ * (parseOpenJlptVocab: {word, reading, level, jmdictId}), to JMdict entries:
+ * by OpenJLPT's jmdict_id when that entry has the word's reading
+ * (idReadingFits), else by form and reading (a kana word by its reading),
+ * one entry or the one clearly first (findEntry); two equal candidates are
+ * ambiguous and reported, never guessed; none is unmatched. A word keeps the
+ * easiest level that lists it. levelOf maps a sequence number to its level
+ * index; stats per level: words, byId, byForm, unmatched and ambiguous
+ * (word/reading), repeats (an entry an easier or the same level already
+ * holds: あっち after あちら, 速い after 早い).
+ */
+export function openjlptLevels(vocab, index) {
+	const levelOf = new Map();
+	const stats = LEVEL_NAMES.map((name) => ({ name, words: 0, byId: 0, byForm: 0, unmatched: [], ambiguous: [], repeats: 0 }));
+	for (const v of vocab) {
+		const i = LEVEL_OF[v.level];
+		if (i === undefined) fail(`OpenJLPT: ${v.word} has level ${v.level}`);
+		const s = stats[i];
+		s.words++;
+		let entry = v.jmdictId !== null ? index.bySeq.get(v.jmdictId) : undefined;
+		if (entry && idReadingFits(entry, v.reading)) s.byId++;
+		else {
+			const m = findEntry(v.word, v.word === v.reading ? '' : v.reading, index);
+			const name = `${v.word}/${v.reading}`;
+			if (m.ambiguous) {
+				s.ambiguous.push(name);
+				continue;
+			}
+			if (!m.entry) {
+				s.unmatched.push(name);
+				continue;
+			}
+			entry = m.entry;
+			s.byForm++;
+		}
+		if (levelOf.has(entry.seq)) s.repeats++;
+		else levelOf.set(entry.seq, i);
+	}
 	return { levelOf, stats };
 }
 
-/** agreement counts, per level of the base list, the words the estimate (the core switched off) places at the same level. */
+/**
+ * holdsOut is the calibration split: the held-out 20 % are the words whose
+ * JMdict sequence number, divided by ten, is a multiple of 5. (Most sequence
+ * numbers end in 0, so "a multiple of 5" itself, the split the #219 plan
+ * named, held out 99 % of the base words.)
+ */
+export const holdsOut = (seq) => Math.floor(seq / 10) % 5 === 0;
+
+/**
+ * agreement counts, per level of the base list, the words the estimate (the
+ * core switched off) places at the same level. A word the estimate leaves out
+ * counts as ≈ N1, its hardest level: the base keeps it in the list anyway, so
+ * the question is only which level the estimate would give it, and R1 (what
+ * is in) stays out of the score.
+ */
 function agreement(items, thresholds) {
 	const perLevel = LEVEL_NAMES.map((name) => ({ name, words: 0, agree: 0 }));
 	for (const p of items) {
 		perLevel[p.level].words++;
-		if (levelFor(p, thresholds, { useCore: false }) === p.level) perLevel[p.level].agree++;
+		if ((levelFor(p, thresholds, { useCore: false }) ?? LEVEL_NAMES.length - 1) === p.level) perLevel[p.level].agree++;
 	}
 	const words = perLevel.reduce((n, l) => n + l.words, 0);
 	const agree = perLevel.reduce((n, l) => n + l.agree, 0);
@@ -958,25 +1048,32 @@ function agreement(items, thresholds) {
 }
 
 /**
- * calibrateWithBase fits the thresholds on the base words Jiten ranks whose
- * sequence number is not a multiple of 5 (80 %), maximising exact agreement
- * by coordinate search over a rank grid from the cumulative fit, and reports
- * the agreement on the train and held-out (multiple of 5) words per level.
+ * calibrateWithBase fits the rank cuts R5–R2 on the base words Jiten ranks
+ * that holdsOut keeps for training (80 %), maximising exact agreement of the
+ * estimate (the core switched off) with the base levels by coordinate search
+ * over a rank grid, starting from the cumulative fit. R1 is not searched: it
+ * decides which words are in at all, not their level (searched, it runs to
+ * the end of the frequency list: every word Jiten ranks would be in); it is
+ * fitted last so the whole list, base words included, holds
+ * TARGET_CUMULATIVE[4] words (fitR1). It reports the
+ * agreement on the training and the held-out words per level, for the fitted
+ * cuts and for the `shipped` ones.
  */
-export function calibrateWithBase({ words, ctx, base }) {
+export function calibrateWithBase({ words, ctx, base, shipped = THRESHOLDS }) {
 	const prepared = words.map((w) => prepareWord(w, ctx));
 	const items = prepared.filter((p) => base.levelOf.has(p.entry.seq)).map((p) => ({ ...p, level: base.levelOf.get(p.entry.seq) }));
-	const train = items.filter((p) => p.entry.seq % 5 !== 0);
-	const holdout = items.filter((p) => p.entry.seq % 5 === 0);
+	const train = items.filter((p) => !holdsOut(p.entry.seq));
+	const holdout = items.filter((p) => holdsOut(p.entry.seq));
 	const sortedRanks = [...new Set(words.map((w) => w.rank))].sort((a, b) => a - b);
 	const grid = [...new Set(Array.from({ length: 401 }, (_, i) => sortedRanks[Math.floor((i * (sortedRanks.length - 1)) / 400)]))].filter((x) => x !== undefined);
-	let thresholds = { ...fitThresholds({ words, ctx, prepared }).thresholds };
+	let thresholds = { ...fitThresholds({ words, ctx, entries: ctx.index?.bySeq ?? null }).thresholds };
 	let best = agreement(train, thresholds).agree;
+	const searched = KEYS.slice(0, -1);
 	for (let sweep = 0; sweep < 10; sweep++) {
 		let improved = false;
-		KEYS.forEach((key, i) => {
+		searched.forEach((key, i) => {
 			const lo = i === 0 ? 0 : thresholds[KEYS[i - 1]];
-			const hi = i === KEYS.length - 1 ? Infinity : thresholds[KEYS[i + 1]];
+			const hi = thresholds[KEYS[i + 1]];
 			for (const cut of grid) {
 				if (cut < lo || cut > hi || cut === thresholds[key]) continue;
 				const trial = { ...thresholds, [key]: cut };
@@ -990,7 +1087,15 @@ export function calibrateWithBase({ words, ctx, base }) {
 		});
 		if (!improved) break;
 	}
-	return { thresholds, train: agreement(train, thresholds), holdout: agreement(holdout, thresholds) };
+	// R1 last: the whole list, base words included, holds TARGET_CUMULATIVE[4] words.
+	const whole = universe(words, { ...ctx, base }, ctx.index?.bySeq ?? null);
+	thresholds.R1 = fitR1(whole, thresholds, TARGET_CUMULATIVE[4], base) ?? thresholds.R1;
+	return {
+		thresholds,
+		train: agreement(train, thresholds),
+		holdout: agreement(holdout, thresholds),
+		shipped: { train: agreement(train, shipped), holdout: agreement(holdout, shipped) }
+	};
 }
 
 // ---- the CLI
@@ -1048,24 +1153,21 @@ async function readInputs(packs, lists) {
 	};
 }
 
-async function readBase(dir) {
-	const texts = {};
-	for (const n of ['n5', 'n4', 'n3', 'n2', 'n1']) {
-		texts[`${n}.csv`] = (await readInput(join(dir, `${n}.csv`), 'the base list needs n5.csv … n1.csv')).toString('utf8').replace(/^﻿/, '');
-	}
-	const license = await readInput(join(dir, 'LICENSE'), 'the base list needs its licence text as LICENSE');
-	return { texts, license };
-}
-
 function parseArgs(argv) {
 	const opts = { calibrate: false };
+	const usage = 'usage: node scripts/prepare-jlpt-words.mjs [--calibrate] [--packs <dir>] [--lists <dir>] [--out <dir>] --openjlpt <dir>';
 	for (let i = 0; i < argv.length; i++) {
 		const a = argv[i];
 		if (a === '--calibrate') opts.calibrate = true;
-		else if (a === '--packs' || a === '--out' || a === '--base' || a === '--lists') {
+		else if (a === '--packs' || a === '--out' || a === '--openjlpt' || a === '--lists') {
 			if (argv[i + 1] === undefined) fail(`${a} needs a directory`);
 			opts[a.slice(2)] = resolve(argv[++i]);
-		} else fail(`unknown argument ${a}; usage: node scripts/prepare-jlpt-words.mjs [--calibrate] [--packs <dir>] [--lists <dir>] [--out <dir>] [--base <dir>]`);
+		} else fail(`unknown argument ${a}; ${usage}`);
+	}
+	// The shipped pack takes Waller's levels from OpenJLPT: without it the
+	// generator would quietly write the estimate alone.
+	if (!opts.calibrate && opts.openjlpt === undefined) {
+		fail(`--openjlpt <dir> is required to write the pack (a clone of OpenJLPT at ${OPENJLPT_COMMIT.slice(0, 7)}; see scripts/prepare-level-packs.mjs); ${usage}`);
 	}
 	const here = dirname(fileURLToPath(import.meta.url));
 	opts.packs ??= resolve(join(here, '..', 'plugins', 'data'));
@@ -1106,7 +1208,7 @@ function reportLines({ matched, built, checks, thresholds, core, grammar, floor,
 	if (built.index) lines.push(`import homographs left: ${homographs.length}${homographs.length ? ` (${homographs.map((p) => entryKey(listEntry(p.entry, built.index)).replace('\t', '/')).join(' ')})` : ''}`);
 	const ce = checks.coreEstimate;
 	lines.push(`core estimate: ${ce.words} words, ${ce.exact} exact, ${ce.exact + ce.withinOne} within one level (${pct(ce.exact + ce.withinOne, ce.words)}), ${ce.unlisted} not listed`);
-	lines.push(`anchors: ${anchors.held} of ${anchors.anchors} at or under their level`);
+	lines.push(`anchors: ${anchors.held} of ${anchors.anchors} at or under their level${anchors.waller ? `; ${anchors.waller} more keep their Waller level, not checked` : ''}`);
 	for (const m of anchors.misses) lines.push(`anchor miss ${m}`);
 	lines.push(`single-kanji agreement: ${checks.singleKanji.agree} of ${checks.singleKanji.words} (${pct(checks.singleKanji.agree, checks.singleKanji.words)})`);
 	const ew = checks.kanjiEasiestWord;
@@ -1116,6 +1218,11 @@ function reportLines({ matched, built, checks, thresholds, core, grammar, floor,
 	checks.samples.forEach((s, i) => lines.push(`sample ${LEVEL_NAMES[i]}: ${s.join(' ')}`));
 	return lines;
 }
+
+const cutsLine = (t) => KEYS.map((k) => `${k} ${t[k]}`).join(', ');
+const agreementLine = (a) => `${a.agree} of ${a.words} (${pct(a.agree, a.words)}); ${a.perLevel.map((l) => `${l.name} ${l.agree}/${l.words} (${pct(l.agree, l.words)})`).join(', ')}`;
+const baseStatsLine = (s) =>
+	`Waller ${s.name}: ${s.words} words, ${s.byId + s.byForm} matched (${s.byId} by JMdict id, ${s.byForm} by form and reading), ${s.unmatched.length} unmatched, ${s.ambiguous.length} ambiguous, ${s.repeats} repeats`;
 
 async function main() {
 	const opts = parseArgs(process.argv.slice(2));
@@ -1127,53 +1234,63 @@ async function main() {
 	const floor = parseFloor(input.listText['floor.tsv'], index);
 	const junk = parseJunk(input.listText['junk.tsv'], index);
 	const anchorList = parseAnchors(input.listText['anchors.tsv']);
-	const base = opts.base ? await readBase(opts.base) : null;
-	const baseMatch = base ? baseLevels(base.texts, index) : null;
+	const openjlpt = opts.openjlpt ? await readOpenJlpt(opts.openjlpt) : null;
+	const base = openjlpt ? openjlptLevels(parseOpenJlptVocab(openjlpt.vocabTexts), index) : null;
 	const ctx = { kanji: input.kanji, joyo: input.joyo, core: core.levelOf, grammar: grammar.seqs, floorList: floor.levelOf, junk: junk.seqs, index };
-	const prepared = universe(matched.words, { ...ctx, base: baseMatch }, index.bySeq);
+	const prepared = universe(matched.words, { ...ctx, base }, index.bySeq);
 
 	if (opts.calibrate) {
-		const fit = fitThresholds({ words: matched.words, ctx, prepared });
-		console.log(`cumulative fit: ${KEYS.map((k) => `${k} ${fit.thresholds[k]}`).join(', ')}; by rank ${fit.rankCumulative.join(' / ')}; placed ${fit.cumulative.join(' / ')}${fit.short.length ? `; short: ${fit.short.join(', ')}` : ''}`);
-		const fitCtx = { ...ctx, thresholds: fit.thresholds };
-		const built = buildLevels({ words: matched.words, ctx: fitCtx, prepared });
-		const checks = consistency({ built, ctx: fitCtx });
-		for (const line of reportLines({ matched, built, checks, thresholds: fit.thresholds, core, grammar, floor, junk, anchors: checkAnchors(anchorList, built, index) })) console.log(line);
-		if (baseMatch) {
-			for (const s of baseMatch.stats) console.log(`base ${s.name}: ${s.words} words, ${s.matched} matched, ${s.unmatched.length} unmatched, ${s.ambiguous} ambiguous`);
-			const cal = calibrateWithBase({ words: matched.words, ctx, base: baseMatch });
-			console.log(`base-fitted: ${KEYS.map((k) => `${k} ${cal.thresholds[k]}`).join(', ')}`);
-			for (const [name, a] of [['train', cal.train], ['holdout', cal.holdout]]) {
-				console.log(`${name}: ${a.agree} of ${a.words} (${pct(a.agree, a.words)}); ${a.perLevel.map((l) => `${l.name} ${pct(l.agree, l.words)} of ${l.words}`).join(', ')}`);
-			}
-			const held = prepared.filter((p) => baseMatch.levelOf.has(p.entry.seq) && p.entry.seq % 5 === 0).map((p) => ({ ...p, level: baseMatch.levelOf.get(p.entry.seq) }));
-			const asShipped = agreement(held, THRESHOLDS);
-			console.log(`holdout with the shipped thresholds: ${asShipped.agree} of ${asShipped.words} (${pct(asShipped.agree, asShipped.words)}); ${asShipped.perLevel.map((l) => `${l.name} ${pct(l.agree, l.words)} of ${l.words}`).join(', ')}`);
+		const fit = fitThresholds({ words: matched.words, ctx, prepared: universe(matched.words, ctx, index.bySeq) });
+		console.log(`cumulative-fitted: ${cutsLine(fit.thresholds)}`);
+		console.log(`  by rank ${fit.rankCumulative.join(' / ')}; placed ${fit.cumulative.join(' / ')}${fit.short.length ? `; short: ${fit.short.join(', ')}` : ''}`);
+		if (base) {
+			for (const s of base.stats) console.log(baseStatsLine(s));
+			const cal = calibrateWithBase({ words: matched.words, ctx, base });
+			console.log(`base-fitted: ${cutsLine(cal.thresholds)}`);
+			console.log(`  train   ${agreementLine(cal.train)}`);
+			console.log(`  holdout ${agreementLine(cal.holdout)}`);
+			console.log(`shipped: ${cutsLine(THRESHOLDS)} (${SHIPPED_CUTS}-fitted)`);
+			console.log(`  train   ${agreementLine(cal.shipped.train)}`);
+			console.log(`  holdout ${agreementLine(cal.shipped.holdout)}`);
+		} else {
+			console.log(`shipped: ${cutsLine(THRESHOLDS)} (${SHIPPED_CUTS}-fitted)`);
 		}
+		// The checks of the pack the shipped cuts build (with the base list when given).
+		const shipCtx = { ...ctx, thresholds: THRESHOLDS };
+		const built = buildLevels({ words: matched.words, ctx: shipCtx, base, prepared });
+		const checks = consistency({ built, ctx: shipCtx });
+		for (const line of reportLines({ matched, built, checks, thresholds: THRESHOLDS, core, grammar, floor, junk, anchors: checkAnchors(anchorList, built, index) })) console.log(line);
 		return;
 	}
 
 	const thresholds = THRESHOLDS;
 	const runCtx = { ...ctx, thresholds };
-	const built = buildLevels({ words: matched.words, ctx: runCtx, base: baseMatch, prepared });
+	const built = buildLevels({ words: matched.words, ctx: runCtx, base, prepared });
 	const checks = consistency({ built, ctx: runCtx });
 	const anchors = checkAnchors(anchorList, built, index);
 	const drops = dropCounts(built.prepared, thresholds);
 	const total = built.levels.reduce((n, l) => n + l.entries.length, 0);
 	const fromCore = built.placed.filter((p) => p.core).length;
+	const baseInList = built.placed.filter((p) => base.levelOf.has(p.entry.seq)).length;
+	const coreInBase = built.placed.filter((p) => p.core && base.levelOf.has(p.entry.seq)).length;
+	const coreOverBase = built.placed.filter((p) => p.core && base.levelOf.has(p.entry.seq) && base.levelOf.get(p.entry.seq) !== p.level).length;
+	const estimated = total - built.fromBase - fromCore;
 	const unmatchedWithin = matched.unmatched.filter((u) => u.rank <= thresholds.R1);
-	const unmatchedTSV = `rank\tterms\n${unmatchedWithin.map((u) => `${u.rank}\t${u.rows.map((r) => (r.reading ? `${r.term}/${r.reading}` : r.term)).join(' ')}`).join('\n')}${unmatchedWithin.length ? '\n' : ''}`;
+	const unmatchedRows = [
+		...unmatchedWithin.map((u) => `jiten\t${u.rank}\t${u.rows.map((r) => (r.reading ? `${r.term}/${r.reading}` : r.term)).join(' ')}`),
+		...base.stats.flatMap((s) => [...s.unmatched.map((w) => `waller\t${s.name.replace('≈ ', '')}\t${w}`), ...s.ambiguous.map((w) => `waller\t${s.name.replace('≈ ', '')}\t${w} (ambiguous)`)])
+	];
+	const unmatchedTSV = `source\tkey\tterms\n${unmatchedRows.map((r) => `${r}\n`).join('')}`;
 	const v = input.versions;
 	const listsSum = sha256(Buffer.from(['core.tsv', 'grammar.tsv', 'floor.tsv', 'junk.tsv'].map((n) => input.listText[n]).join(''))).slice(0, 7);
-	const version = `jiten@${v.jiten}+jmdict@${v.jmdict}+${v.kanji}+lists@${listsSum}${base ? `+base@${sha256(Buffer.from(Object.values(base.texts).join(''))).slice(0, 7)}` : ''}`;
+	const openjlptTag = `openjlpt@${OPENJLPT_COMMIT.slice(0, 7)}`;
+	// jlpt-kanji is built from the same OpenJLPT commit and names it; name it here when it does not.
+	const version = `jiten@${v.jiten}+jmdict@${v.jmdict}+${v.kanji}+lists@${listsSum}${v.kanji.includes(openjlptTag) ? '' : `+${openjlptTag}`}`;
 	const ce = checks.coreEstimate;
 	const ew = checks.kanjiEasiestWord;
-
-	const baseText = baseMatch
-		? `\n\nBase list: ${built.fromBase} words keep the level of the base list read from n5.csv … n1.csv (SHA-256 of the five files: ${sha256(Buffer.from(Object.values(base.texts).join('')))}); see LICENSE-base. Per level: ${baseMatch.stats.map((s) => `${s.name} ${s.words} words, ${s.matched} matched, ${s.unmatched.length} unmatched, ${s.ambiguous} ambiguous`).join('; ')}. The estimate fills the rest.`
-		: '';
+	const baseMatched = base.stats.reduce((n, s) => n + s.byId + s.byForm, 0);
+	const baseWords = base.stats.reduce((n, s) => n + s.words, 0);
 	const extraFiles = { 'UNMATCHED.tsv': unmatchedTSV };
-	if (base) extraFiles['LICENSE-base'] = base.license;
 
 	await writePack(join(opts.out, 'jlpt-words'), {
 		manifest: {
@@ -1182,13 +1299,14 @@ async function main() {
 			version,
 			type: 'levels',
 			language: 'ja',
-			license: base ? 'CC BY-SA 4.0 (see LICENSE-base for the base list)' : 'CC BY-SA 4.0',
+			license: 'CC BY-SA 4.0',
 			attribution:
-				'An estimate of JLPT N5–N1 vocabulary levels by qinqin (scripts/prepare-jlpt-words.mjs; no official JLPT vocabulary list since 2010), ' +
-				'derived from the Jiten frequency list (CC BY-SA 4.0, © Jitensoft, https://jiten.moe), JMdict (CC BY-SA 4.0, © EDRDG, https://www.edrdg.org/), ' +
-				`the approximate JLPT kanji levels (${WALLER_CREDIT}, via ${OPENJLPT_CREDIT}; KANJIDIC2, CC BY-SA 4.0, © EDRDG) ` +
-				`and a core list of N5/N4 words written for qinqin (${PROJECT_CREDIT}, https://github.com/Elaktrato/qinqin)` +
-				(base ? '; base list levels from the files in LICENSE-base' : ''),
+				'Approximate JLPT N5–N1 vocabulary levels (no official JLPT vocabulary list since 2010): ' +
+				`the words on Waller's lists at their level, from ${WALLER_CREDIT}, via ${OPENJLPT_CREDIT} (commit ${OPENJLPT_COMMIT.slice(0, 7)}); ` +
+				'the rest estimated by qinqin (scripts/prepare-jlpt-words.mjs) from the Jiten frequency list (CC BY-SA 4.0, © Jitensoft, https://jiten.moe), ' +
+				'JMdict (CC BY-SA 4.0, © EDRDG, https://www.edrdg.org/), ' +
+				`the approximate JLPT kanji levels (Waller via OpenJLPT; KANJIDIC2, CC BY-SA 4.0, © EDRDG) ` +
+				`and a core list of N5/N4 words written for qinqin (${PROJECT_CREDIT}, https://github.com/Elaktrato/qinqin)`,
 			notice: JLPT_WORDS_NOTICE,
 			format: 'json'
 		},
@@ -1198,12 +1316,26 @@ async function main() {
 		extraFiles,
 		attribution: `# JLPT words (approximate), ≈ N5 to ≈ N1
 
-Japanese words grouped by an estimated JLPT level, ≈ N5 (easiest) to ≈ N1.
-This is an estimate, not an official list:
-no official JLPT vocabulary list has been published since 2010 (the Japan
+Japanese words grouped by an approximate JLPT level, ≈ N5 (easiest) to ≈ N1.
+No official JLPT vocabulary list has been published since 2010 (the Japan
 Foundation and JEES stopped publishing the test's lists with the 2010
-revision). qinqin computes it with \`scripts/prepare-jlpt-words.mjs\` from
-four packs it already bundles and five short lists written for it:
+revision), so every N5–N1 word list is an unofficial approximation. This
+pack takes the one most learning tools use, Jonathan Waller's, and
+qinqin's estimate fills in the words it does not list.
+
+Base levels: Jonathan Waller's JLPT Resources (tanos.co.uk),
+https://www.tanos.co.uk/jlpt/, licensed CC BY. Waller's site states
+(snapshot of 2025-11-14,
+https://web.archive.org/web/20251114165345/https://www.tanos.co.uk/):
+"Everything on this site (that I'm not selling), is licenced under Creative
+Commons "BY". Basically this means... use anything here however you like
+(commercial or non-commercial), but credit my site. (A link would be nice.)"
+Read from OpenJLPT, https://github.com/evanclan/OpenJLPT (commit
+${OPENJLPT_COMMIT}), licensed CC BY-SA 4.0: \`data/json/vocab/n5.json\` …
+\`n1.json\` (Waller's words cleaned up and linked to JMdict; SHA-256 below).
+
+The estimate uses four packs qinqin already bundles and five short lists
+written for it:
 
 - the Jiten frequency list (\`jiten-frequency\`, version ${v.jiten}),
   © Jitensoft, https://jiten.moe/frequency-dictionaries, CC BY-SA 4.0;
@@ -1221,79 +1353,109 @@ four packs it already bundles and five short lists written for it:
   (lower bounds and entries left out), written for qinqin:
   ${PROJECT_CREDIT}, https://github.com/Elaktrato/qinqin.
 
-Licence: this pack is an adaptation of the Jiten ranks and JMdict and is
+Licence: this pack adapts OpenJLPT, the Jiten ranks and JMdict and is
 shared under CC BY-SA 4.0 (LICENSE is the legal code, copied from the
-bundled jmdict pack). Whoever redistributes it keeps these credits and
-shares changes under CC BY-SA 4.0.
+bundled jmdict pack; OpenJLPT's LICENSE is the same text). Whoever
+redistributes it keeps these credits (Waller's site with a link, OpenJLPT,
+Jiten, JMdict, qinqin) and shares changes under CC BY-SA 4.0.
 
 Method:
 
-1. Words: one Jiten rank is matched to the JMdict entry that has most of
+1. Waller's words: each OpenJLPT word is matched to the JMdict entry its
+   \`jmdict_id\` names when that entry has the word's reading (as it is,
+   without a trailing する, or for an adverb without a trailing と or に),
+   else by its written form and reading; two equal candidates are reported,
+   never guessed. ${fmt(baseMatched)} of ${fmt(baseWords)} words match; per level: ${base.stats
+		.map((s) => `${s.name.replace('≈ ', '')} ${fmt(s.byId + s.byForm)} of ${fmt(s.words)}`)
+		.join(', ')}. The words
+   that match no entry or two are listed in UNMATCHED.tsv (source
+   \`waller\`). A word Waller lists twice (another spelling, a level apart)
+   keeps the easier level. ${fmt(built.fromBase)} words keep their Waller level here.
+2. The core list sets the level of its ${fmt(fromCore)} words directly, before
+   Waller's level: ${fmt(coreInBase)} of them are on Waller's lists, ${fmt(coreOverBase)} at
+   another level (the core's teacher review placed basic words such as 週, 円 and
+   ジュース at ≈ N5, where Waller lists them at N3).
+3. Every other word gets the estimate (${fmt(estimated)} words), as follows.
+4. Words: one Jiten rank is matched to the JMdict entry that has most of
    its rows (every form and reading Jiten lists under the rank) as a written
    form with that reading, a kana row as a reading. Ties go to the
    kana-written entry, then the one with more priority tags, then the lower
    sequence number. ${fmt(matched.unmatched.length)} ranks match no entry; the ${fmt(unmatchedWithin.length)} within the cut
-   below are listed in UNMATCHED.tsv, never guessed. Words on JMdict's basic
-   list (ichi1) among its 6,000 most frequent newspaper words (nf01–nf12) are
-   in even when Jiten ranks them beyond the cut (郵便局, 切手).
-2. The core list sets the level of its ${fmt(fromCore)} words directly.
-3. Left out (within the cut): grammar pieces on the project's list and
-   grammar expressions (JMdict entries that are only expressions, start
-   with a particle or the copula and have no form starting with a kanji:
-   のだ, として), set phrases of a word, a particle and a verb (言葉を失う),
-   written numbers (５分), noise (repeated letters, あああ; clipped sounds,
-   っつ, ゲッ) and one-kana fragments that are not particles (${Object.entries(drops).sort().map(([k, n]) => `${k} ${fmt(n)}`).join(', ')}).
-4. Frequency first: Jiten rank ≤ ${fmt(thresholds.R5)} → ≈ N5, ≤ ${fmt(thresholds.R4)} → ≈ N4, ≤ ${fmt(thresholds.R3)} → ≈ N3,
-   ≤ ${fmt(thresholds.R2)} → ≈ N2, ≤ ${fmt(thresholds.R1)} → ≈ N1; beyond that a word is not listed (but see 1).
-5. Kanji: when the hardest JLPT kanji level of the word's written form is
+   below are listed in UNMATCHED.tsv (source \`jiten\`), never guessed. Words
+   on JMdict's basic list (ichi1) among its 6,000 most frequent newspaper
+   words (nf01–nf12) are in even when Jiten ranks them beyond the cut.
+5. Left out (within the cut, unless on Waller's lists): grammar pieces on
+   the project's list and grammar expressions (JMdict entries that are only
+   expressions, start with a particle or the copula and have no form
+   starting with a kanji: のだ, として), set phrases of a word, a particle and
+   a verb (言葉を失う), written numbers (５分), noise (repeated letters,
+   あああ; clipped sounds, っつ, ゲッ) and one-kana fragments that are not
+   particles (${Object.entries(drops).sort().map(([k, n]) => `${k} ${fmt(n)}`).join(', ')}).
+6. Frequency first: Jiten rank ≤ ${fmt(thresholds.R5)} → ≈ N5, ≤ ${fmt(thresholds.R4)} → ≈ N4, ≤ ${fmt(thresholds.R3)} → ≈ N3,
+   ≤ ${fmt(thresholds.R2)} → ≈ N2, ≤ ${fmt(thresholds.R1)} → ≈ N1; beyond that a word is not listed (but see 4).
+7. Kanji: when the hardest JLPT kanji level of the word's written form is
    harder, the word goes ONE level harder, never more, and not at all when
    JMdict gives it any priority tag. Kana-only and usually-kana words,
    ateji spellings (綺麗) and spellings with a kanji outside the jōyō set
    count as kana words.
-6. JMdict's priority tags lift a word that rank puts at ≈ N2 or harder,
+8. JMdict's priority tags lift a word that rank puts at ≈ N2 or harder,
    to ≈ N3 at most: two levels for a word on JMdict's basic list (ichi1)
    among its 3,000 most frequent newspaper words (nf01–nf06), one level for
    one among the 6,000 most frequent (nf07–nf12), or tagged spec1 or gai1.
-7. Outside the core list a word goes no easier than ≈ N4, except a kana
-   function word (a pronoun, conjunction or auxiliary: これ, でも): ≈ N5 is the textbook core, and frequency in media does not make a
-   word N5.
-8. Slang, vulgar, derogatory and colloquial words and interjections not on
-   JMdict's basic lists go no easier than ≈ N3; words whose main sense is
-   archaic or obsolete are left out.
-9. \`scripts/jlpt-words/floor.tsv\` (${fmt(floor.levelOf.size)} words) sets the easiest level of words
-   a beginner course should not teach (rough speech, violence, fantasy, words
-   too advanced for N5–N4), and \`junk.tsv\` (${fmt(junk.seqs.size)} entries) leaves out
-   entries that are no vocabulary (a kana row matched the wrong word, bound
-   readings, fragments, loose phrases); both from a review by agents acting
-   as Japanese teachers (#350).
+9. Outside the core list a word goes no easier than ≈ N4, except a kana
+   function word (a pronoun, conjunction or auxiliary: これ, でも): ≈ N5 is
+   the textbook core, and frequency in media does not make a word N5.
+10. Slang, vulgar, derogatory and colloquial words and interjections not on
+    JMdict's basic lists go no easier than ≈ N3; words whose main sense is
+    archaic or obsolete are left out.
+11. \`scripts/jlpt-words/floor.tsv\` (${fmt(floor.levelOf.size)} words) sets the easiest level of words
+    a beginner course should not teach (rough speech, violence, fantasy, words
+    too advanced for N5–N4), and \`junk.tsv\` (${fmt(junk.seqs.size)} entries) leaves out
+    entries that are no vocabulary (a kana row matched the wrong word, bound
+    readings, fragments, loose phrases); both from a review by agents acting
+    as Japanese teachers (#350). Neither overrides a Waller level.
 
-The rank cuts are fitted on the rank alone to the commonly cited cumulative
+${SHIPPED_CUTS === 'base' ? `The rank cuts R5–R2 were fitted on 80 % of Waller's words to agree with
+Waller's levels and checked on the other 20 % (held out by JMdict sequence
+number); R1 is fitted so the whole list, Waller's words included, has
+${fmt(TARGET_CUMULATIVE[4])} words, the commonly cited size of the JLPT vocabulary.` : `The rank cuts are fitted on the rank alone to the commonly cited cumulative
 sizes of the JLPT vocabulary (${TARGET_CUMULATIVE.map(fmt).join(', ')} words up to N5 … N1;
-sizes, not a list), the last one on the whole list; the rules above then move
-words, so the level sizes differ from those (see the level counts below). There is no ground truth to measure accuracy against; the
-checks are:
+sizes, not a list), the last one on the estimate's whole list; cuts fitted
+to agree with Waller's levels did no better on held-out words (see
+\`node scripts/prepare-jlpt-words.mjs --calibrate --openjlpt <dir>\`).`}
+The rules above then move words, so the level sizes differ from the cited
+sizes (see the level counts below). The checks of the estimate:
 
 - the ${fmt(ce.words)} core words placed by the rules alone (the core switched off):
   ${fmt(ce.exact)} at their core level, ${fmt(ce.exact + ce.withinOne)} (${pct(ce.exact + ce.withinOne, ce.words)}) within one level, ${fmt(ce.unlisted)} not listed;
-- ${fmt(anchors.held)} of ${fmt(anchors.anchors)} anchor words (scripts/jlpt-words/anchors.tsv) at or under
-  their allowed level;
+- ${fmt(anchors.held)} of ${fmt(anchors.anchors)} anchor words (scripts/jlpt-words/anchors.tsv) the estimate
+  places are at or under their allowed level (${fmt(anchors.waller)} more keep their Waller level);
 - of the ${fmt(checks.singleKanji.words)} one-kanji words, ${fmt(checks.singleKanji.agree)} (${pct(checks.singleKanji.agree, checks.singleKanji.words)}) sit at their kanji's own level;
 - of the ${fmt(ew.kanji)} JLPT kanji the words use, ${fmt(ew.same)} (${pct(ew.same, ew.kanji)}) first appear in a word
   at the kanji's own level, ${fmt(ew.easier)} in an easier one, ${fmt(ew.harder)} in a harder one;
 - ${checks.monotonic ? 'no level is empty' : 'SOME LEVEL IS EMPTY'}.
 
-A word can be a level off; treat a level as a rough guide.${baseText}
+A word can be a level off; treat a level as a rough guide. ${fmt(baseInList)} of the
+listed words are on Waller's lists.
 
 Each level lists its words by Jiten rank (unranked words last). Entries are
 {"form", "reading"} for a word with a kanji form, its kana for a kana-only
 word. ${fmt(total)} words; levels: ${countsLine(built.levels)}.
+
+Input files from OpenJLPT (SHA-256):
+
+${Object.keys(OPENJLPT_SHA256)
+	.filter((n) => n.startsWith('data/json/vocab/') || n === 'LICENSE')
+	.map((n) => `    ${openjlpt.sums[n]}  ${n}`)
+	.join('\n')}
 `
 	});
 	// One entry per line, like hsk-words: half the size, and a re-run diffs by word.
 	await writeFile(join(opts.out, 'jlpt-words', 'levels.json'), levelsJSON(built.levels, 'word'));
 
 	for (const line of reportLines({ matched, built, checks, thresholds, core, grammar, floor, junk, anchors })) console.log(line);
-	if (baseMatch) for (const s of baseMatch.stats) console.log(`base ${s.name}: ${s.words} words, ${s.matched} matched, ${s.unmatched.length} unmatched (${s.unmatched.slice(0, 20).join(' ')}), ${s.ambiguous} ambiguous`);
+	for (const s of base.stats) console.log(`${baseStatsLine(s)}${s.unmatched.length || s.ambiguous.length ? `: ${[...s.unmatched, ...s.ambiguous.map((w) => `${w} (ambiguous)`)].join(' ')}` : ''}`);
+	console.log(`Waller words in the list: ${built.fromBase} at their Waller level, ${coreInBase} in the core (${coreOverBase} of them at another level); estimated ${estimated}`);
 	console.log(`jlpt-words: ${total} words written to ${join(opts.out, 'jlpt-words')}`);
 }
 

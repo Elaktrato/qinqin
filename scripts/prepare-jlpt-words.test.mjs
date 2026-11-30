@@ -12,15 +12,17 @@ import { gzipSync } from 'node:zlib';
 import {
 	JLPT_WORDS_NOTICE,
 	LEVEL_NAMES,
+	SHIPPED_CUTS,
 	TARGET_CUMULATIVE,
 	THRESHOLDS,
-	baseLevels,
 	buildLevels,
 	calibrateWithBase,
 	consistency,
 	dropReason,
 	fitThresholds,
+	holdsOut,
 	jmdictIndex,
+	openjlptLevels,
 	kanjiLevel,
 	kanjiLevelMap,
 	matchRank,
@@ -39,6 +41,7 @@ import {
 	rankLevel,
 	wordEntry
 } from './prepare-jlpt-words.mjs';
+import { parseOpenJlptVocab } from './prepare-level-packs.mjs';
 
 const script = fileURLToPath(new URL('./prepare-jlpt-words.mjs', import.meta.url));
 const dirs = [];
@@ -429,52 +432,101 @@ test('consistency: single-kanji agreement, the core estimate, monotonic levels, 
 	assert.equal(c.samples.length, 5);
 });
 
-// ---- the optional base list
+// ---- the base list: Waller's word levels from OpenJLPT
 
-const BASE = {
-	'n5.csv': 'expression,reading,meaning\n学校,がっこう,x\n犬,いぬ,x\n',
-	'n4.csv': 'expression,reading,meaning\n風,ふう,x\n',
-	'n3.csv': 'expression,reading,meaning\n未知語,みちご,x\n箸,はし,x\n',
-	'n2.csv': 'expression,reading,meaning\n鳥,とり,x\n',
-	'n1.csv': 'expression,reading,meaning\nはし,,x\n'
+/**
+ * OPENJLPT is an OpenJLPT-shaped vocabulary list (made-up levels, not
+ * Waller's): matched by JMdict id, by form and reading when the id's entry
+ * lacks the reading, or reported.
+ */
+const OPENJLPT = {
+	n5: [
+		{ word: '学校', reading: 'がっこう', level: 'N5', jmdict_id: 104 },
+		{ word: '犬', reading: 'いぬ', level: 'N5', jmdict_id: 109 }
+	],
+	n4: [
+		{ word: '風', reading: 'ふう', level: 'N4', jmdict_id: 106 }, // the id names 風 かぜ, which lacks ふう: by form and reading
+		{ word: '勉強する', reading: 'べんきょうする', level: 'N4', jmdict_id: 110 } // a する verb: 勉強 read べんきょう
+	],
+	n3: [
+		{ word: '未知語', reading: 'みちご', level: 'N3' }, // no id, no JMdict entry: unmatched
+		{ word: '箸', reading: 'はし', level: 'N3', jmdict_id: 113 }
+	],
+	n2: [{ word: '鳥', reading: 'とり', level: 'N2', jmdict_id: 114 }],
+	n1: [
+		{ word: 'はし', reading: 'はし', level: 'N1' }, // no id; the kana alone names 橋 and 箸: ambiguous
+		{ word: '学校', reading: 'がっこう', level: 'N1', jmdict_id: 104 } // listed again: keeps N5
+	]
 };
+const openjlptVocab = () => parseOpenJlptVocab(Object.fromEntries(Object.entries(OPENJLPT).map(([n, list]) => [n, JSON.stringify(list)])));
 
-test('baseLevels matches base words by form and reading and reports the unmatched and ambiguous', () => {
+test('openjlptLevels matches Waller words by JMdict id, then by form and reading, and reports the rest per level', () => {
 	const { index } = fixture();
-	const b = baseLevels(BASE, index);
-	assert.equal(b.levelOf.get(104), 0); // 学校
-	assert.equal(b.levelOf.get(109), 0); // 犬
-	assert.equal(b.levelOf.get(107), 1); // 風 ふう, not 風 かぜ
-	assert.equal(b.levelOf.get(113), 2); // 箸 はし, not 橋
-	assert.equal(b.levelOf.get(114), 3); // 鳥
-	assert.deepEqual(b.stats[2].unmatched, ['未知語/みちご']);
-	assert.equal(b.stats[4].ambiguous, 1); // はし alone: 橋 or 箸
-	assert.equal(b.levelOf.has(112), false); // an ambiguous base word is reported, never guessed
+	const b = openjlptLevels(openjlptVocab(), index);
+	assert.deepEqual([...b.levelOf], [[104, 0], [109, 0], [107, 1], [110, 1], [113, 2], [114, 3]]);
+	assert.deepEqual(
+		b.stats.map((s) => [s.name, s.words, s.byId, s.byForm, s.unmatched, s.ambiguous, s.repeats]),
+		[
+			['≈ N5', 2, 2, 0, [], [], 0],
+			['≈ N4', 2, 1, 1, [], [], 0],
+			['≈ N3', 2, 1, 0, ['未知語/みちご'], [], 0],
+			['≈ N2', 1, 1, 0, [], [], 0],
+			['≈ N1', 2, 1, 0, [], ['はし/はし'], 1]
+		]
+	);
 });
 
-test('buildLevels with a base list keeps the base levels and estimates the rest', () => {
+test('holdsOut holds out about one in five JMdict sequence numbers (most end in 0)', () => {
+	assert.equal(holdsOut(1000000), true);
+	assert.equal(holdsOut(1000010), false);
+	const seqs = Array.from({ length: 1000 }, (_, i) => 1000000 + 10 * i);
+	assert.equal(seqs.filter(holdsOut).length, 200);
+});
+
+test('buildLevels with a base list: the core first, then the base levels, the estimate for the rest', () => {
 	const { index, jiten, ctx } = fixture();
 	const { words } = matchWords(jiten, index);
-	const base = baseLevels(BASE, index);
-	const { levels, fromBase } = buildLevels({ words, ctx: { ...ctx, thresholds: TEST_THRESHOLDS }, base, entries: index.bySeq });
-	assert.deepEqual(forms(levels[0]), ['此れ/これ', '学校/がっこう', '犬/いぬ']);
-	assert.deepEqual(forms(levels[1]), ['為る/する', '日本/にほん', 'テレビ', '風/かぜ', '食べる/たべる', '風/ふう']);
-	assert.deepEqual(forms(levels[2]), ['勉強/べんきょう', '猫/ねこ', '箸/はし', '銀行/ぎんこう']); // 箸 beyond R1 but in the base list
+	const base = openjlptLevels(openjlptVocab(), index);
+	const core = new Map([[109, 1]]); // 犬: the core says ≈ N4, the base ≈ N5: the core wins
+	const { levels, fromBase } = buildLevels({ words, ctx: { ...ctx, core, thresholds: TEST_THRESHOLDS }, base, entries: index.bySeq });
+	assert.deepEqual(forms(levels[0]), ['此れ/これ', '学校/がっこう']);
+	assert.deepEqual(forms(levels[1]), ['為る/する', '日本/にほん', 'テレビ', '風/かぜ', '食べる/たべる', '犬/いぬ', '勉強/べんきょう', '風/ふう']);
+	assert.deepEqual(forms(levels[2]), ['猫/ねこ', '箸/はし', '銀行/ぎんこう']); // 箸 beyond R1 but in the base list
 	assert.deepEqual(forms(levels[3]), ['鳥/とり']);
 	assert.deepEqual(forms(levels[4]), ['橋/はし']);
 	assert.equal(fromBase, 5);
 });
 
-test('calibrateWithBase fits on 80 % and reports per-level agreement on the held-out 20 %', () => {
+test('fitThresholds with a base list fits R1 on the whole list, base words included', () => {
 	const { index, jiten, ctx } = fixture();
 	const { words } = matchWords(jiten, index);
-	const base = baseLevels(BASE, index);
-	const a = calibrateWithBase({ words, ctx, base });
-	const b = calibrateWithBase({ words, ctx, base });
+	const base = openjlptLevels(openjlptVocab(), index);
+	const without = fitThresholds({ words, ctx, targets: [4, 8, 10, 12, 14] });
+	const withBase = fitThresholds({ words, ctx, base, targets: [4, 8, 10, 12, 14] });
+	// The rank cuts R5–R2 do not depend on the base. 箸 (15) and 鳥 (14) are in by the base, so R1 drops from
+	// 14 to 13, as low as it goes (R2): the whole list then holds 15 words.
+	assert.deepEqual({ ...withBase.thresholds, R1: 0 }, { ...without.thresholds, R1: 0 });
+	assert.equal(without.thresholds.R1, 14);
+	assert.equal(withBase.thresholds.R1, 13);
+	assert.equal(withBase.cumulative[4], 15);
+});
+
+test('calibrateWithBase fits R5–R2 on 80 % and reports train and held-out agreement for the fitted and the shipped cuts', () => {
+	const { index, jiten, ctx } = fixture();
+	const { words } = matchWords(jiten, index);
+	const base = openjlptLevels(openjlptVocab(), index);
+	const a = calibrateWithBase({ words, ctx, base, shipped: TEST_THRESHOLDS });
+	const b = calibrateWithBase({ words, ctx, base, shipped: TEST_THRESHOLDS });
 	assert.deepEqual(a, b);
-	assert.equal(a.holdout.words + a.train.words, 5); // the base words Jiten ranks: 学校 犬 風ふう 箸 鳥
+	// The base words Jiten ranks: held out 学校 犬 風ふう (seq 104–109), training 勉強 箸 鳥 (110–114).
+	assert.equal(a.holdout.words, 3);
+	assert.equal(a.train.words, 3);
+	assert.equal(a.shipped.holdout.words, 3);
+	assert.equal(a.shipped.train.words, 3);
 	assert.equal(a.holdout.perLevel.length, 5);
-	assert.ok(a.thresholds.R5 <= a.thresholds.R4);
+	assert.ok(a.thresholds.R5 <= a.thresholds.R4 && a.thresholds.R4 <= a.thresholds.R3 && a.thresholds.R3 <= a.thresholds.R2 && a.thresholds.R2 <= a.thresholds.R1);
+	// R1 is not searched: it keeps the size fit on the whole list.
+	assert.equal(a.thresholds.R1, fitThresholds({ words, ctx, base }).thresholds.R1);
 });
 
 // ---- the CLI
@@ -504,6 +556,9 @@ function packsDir({ jiten = true } = {}) {
 	put('lists/anchors.tsv', '学校\tがっこう\tN5\n');
 	put('lists/floor.tsv', '食べる\tたべる\tN3\n');
 	put('lists/junk.tsv', '寇する\tこうする\n');
+	for (const [n, list] of Object.entries(OPENJLPT)) put(`openjlpt/data/json/vocab/${n}.json`, JSON.stringify(list, null, 2));
+	for (const n of ['n5', 'n4', 'n3', 'n2', 'n1']) put(`openjlpt/data/json/kanji/${n}.json`, '[]');
+	put('openjlpt/LICENSE', 'CC BY-SA 4.0 legal code\n');
 	return root;
 }
 
@@ -512,7 +567,7 @@ const PACK_FILES = ['manifest.json', 'levels.json', 'LICENSE', 'ATTRIBUTION.md',
 test('the CLI writes the pack byte for byte the same on a re-run', () => {
 	const packs = packsDir();
 	const run = (out) => {
-		const res = spawnSync(process.execPath, [script, '--packs', packs, '--lists', join(packs, 'lists'), '--out', out], { encoding: 'utf8' });
+		const res = spawnSync(process.execPath, [script, '--packs', packs, '--lists', join(packs, 'lists'), '--openjlpt', join(packs, 'openjlpt'), '--out', out], { encoding: 'utf8' });
 		assert.equal(res.status, 0, res.stderr);
 		return PACK_FILES.map((f) => readFileSync(join(out, 'jlpt-words', f), 'utf8'));
 	};
@@ -525,28 +580,46 @@ test('the CLI writes the pack byte for byte the same on a re-run', () => {
 	assert.equal(manifest.type, 'levels');
 	assert.equal(manifest.license, 'CC BY-SA 4.0');
 	assert.equal(manifest.notice, JLPT_WORDS_NOTICE);
+	assert.match(manifest.version, /\+openjlpt@0d1d341/);
+	assert.match(manifest.attribution, /Jonathan Waller's JLPT Resources \(tanos\.co\.uk\), CC BY, https:\/\/www\.tanos\.co\.uk\/jlpt\//);
+	assert.match(manifest.attribution, /OpenJLPT \(CC BY-SA 4\.0\), https:\/\/github\.com\/evanclan\/OpenJLPT/);
 	const lv = JSON.parse(a[1]);
 	assert.equal(lv.unit, 'word');
 	assert.deepEqual(names(lv.levels), LEVEL_NAMES);
-	assert.equal(a[2], 'CC BY-SA 4.0 legal code\n'); // JMdict's and Jiten's licence
+	assert.equal(a[2], 'CC BY-SA 4.0 legal code\n'); // JMdict's, Jiten's and OpenJLPT's licence
 	assert.deepEqual(readdirSync(join(packs, 'a', 'jlpt-words')).sort(), [...PACK_FILES].sort()); // no kanjiapi.dev notice left
-	assert.match(a[3], /no official JLPT vocabulary list has been published since 2010/);
+	assert.match(a[3], /No official JLPT vocabulary list has been published since 2010/);
+	assert.match(a[3], /https:\/\/web\.archive\.org\/web\/20251114165345\/https:\/\/www\.tanos\.co\.uk\//);
 	assert.doesNotMatch(a[3], /kanjiapi/);
 	assert.doesNotMatch(manifest.attribution, /kanjiapi/);
-	assert.match(a[4], /^rank\tterms\n5\tんだ\n/);
+	// UNMATCHED.tsv: the Jiten ranks within the cut and the Waller words JMdict lacks or cannot tell apart.
+	assert.equal(a[4], 'source\tkey\tterms\njiten\t5\tんだ\nwaller\tN3\t未知語/みちご\nwaller\tN1\tはし/はし (ambiguous)\n');
 });
 
 test('the CLI fails clearly without the Jiten pack and writes nothing', () => {
 	const packs = packsDir({ jiten: false });
-	const res = spawnSync(process.execPath, [script, '--packs', packs, '--lists', join(packs, 'lists'), '--out', join(packs, 'out')], { encoding: 'utf8' });
+	const res = spawnSync(process.execPath, [script, '--packs', packs, '--lists', join(packs, 'lists'), '--openjlpt', join(packs, 'openjlpt'), '--out', join(packs, 'out')], { encoding: 'utf8' });
 	assert.equal(res.status, 1);
 	assert.match(res.stderr, /jiten-frequency/);
 	assert.equal(existsSync(join(packs, 'out')), false);
 });
 
-test('the notice says it is an estimate and credits its inputs in the notice mini-markup', () => {
-	assert.match(JLPT_WORDS_NOTICE, /^The JLPT word levels are an estimate, not an official list: no official JLPT vocabulary list has been published since 2010\./);
-	for (const link of ['(https://jiten.moe/frequency-dictionaries)', '(https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project)', '(https://www.tanos.co.uk/jlpt/)', '(https://github.com/evanclan/OpenJLPT)']) {
+test('the CLI writes no pack without OpenJLPT: the shipped levels are Waller\'s', () => {
+	const packs = packsDir();
+	const res = spawnSync(process.execPath, [script, '--packs', packs, '--lists', join(packs, 'lists'), '--out', join(packs, 'out')], { encoding: 'utf8' });
+	assert.equal(res.status, 1);
+	assert.match(res.stderr, /--openjlpt/);
+	assert.equal(existsSync(join(packs, 'out')), false);
+});
+
+test('the notice credits Waller, OpenJLPT and the estimate\'s inputs in the notice mini-markup', () => {
+	assert.match(JLPT_WORDS_NOTICE, /^The JLPT word levels are approximate: no official JLPT vocabulary list has been published since 2010\./);
+	for (const link of [
+		"[Jonathan Waller's JLPT Resources](https://www.tanos.co.uk/jlpt/)",
+		'[OpenJLPT](https://github.com/evanclan/OpenJLPT)',
+		'(https://jiten.moe/frequency-dictionaries)',
+		'(https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project)'
+	]) {
 		assert.ok(JLPT_WORDS_NOTICE.includes(link), link);
 	}
 	assert.doesNotMatch(JLPT_WORDS_NOTICE, /kanjiapi/);
@@ -554,20 +627,29 @@ test('the notice says it is an estimate and credits its inputs in the notice min
 	assert.doesNotMatch(JLPT_WORDS_NOTICE, /\]\((?!https:)/);
 });
 
-test('the committed pack is what the generator writes from the bundled data', () => {
+// The committed pack needs OpenJLPT, which is never committed: set
+// QINQIN_OPENJLPT to a clone at the pinned commit to run this check.
+const OPENJLPT_DIR = process.env.QINQIN_OPENJLPT;
+const noOpenjlpt = !OPENJLPT_DIR || !existsSync(join(OPENJLPT_DIR, 'data', 'json', 'vocab', 'n5.json'));
+
+test('the committed pack is what the generator writes from the bundled data and OpenJLPT', { skip: noOpenjlpt && 'QINQIN_OPENJLPT is not set to an OpenJLPT clone' }, () => {
 	const packs = fileURLToPath(new URL('../plugins/data', import.meta.url));
 	const out = mkdtempSync(join(tmpdir(), 'jlpt-words-bundled-'));
 	dirs.push(out);
-	const res = spawnSync(process.execPath, [script, '--packs', packs, '--out', out], { encoding: 'utf8' });
+	const res = spawnSync(process.execPath, [script, '--packs', packs, '--openjlpt', OPENJLPT_DIR, '--out', out], { encoding: 'utf8' });
 	assert.equal(res.status, 0, res.stderr);
 	for (const f of PACK_FILES) {
-		assert.equal(readFileSync(join(out, 'jlpt-words', f), 'utf8'), readFileSync(join(packs, 'jlpt-words', f), 'utf8'), `${f} differs: re-run node scripts/prepare-jlpt-words.mjs`);
+		assert.equal(readFileSync(join(out, 'jlpt-words', f), 'utf8'), readFileSync(join(packs, 'jlpt-words', f), 'utf8'), `${f} differs: re-run node scripts/prepare-jlpt-words.mjs --openjlpt <dir>`);
 	}
-	// The shipped cuts are the cumulative fit on the bundled data.
 	assert.match(res.stdout, new RegExp(`thresholds: R5 ${THRESHOLDS.R5}, R4 ${THRESHOLDS.R4}, R3 ${THRESHOLDS.R3}, R2 ${THRESHOLDS.R2}, R1 ${THRESHOLDS.R1}`));
-	const fit = spawnSync(process.execPath, [script, '--calibrate', '--packs', packs], { encoding: 'utf8' });
+});
+
+test('the shipped cuts are the calibration --calibrate prints', { skip: noOpenjlpt && 'QINQIN_OPENJLPT is not set to an OpenJLPT clone' }, () => {
+	const packs = fileURLToPath(new URL('../plugins/data', import.meta.url));
+	const fit = spawnSync(process.execPath, [script, '--calibrate', '--packs', packs, '--openjlpt', OPENJLPT_DIR], { encoding: 'utf8' });
 	assert.equal(fit.status, 0, fit.stderr);
-	assert.match(fit.stdout, new RegExp(`^cumulative fit: R5 ${THRESHOLDS.R5}, R4 ${THRESHOLDS.R4}, R3 ${THRESHOLDS.R3}, R2 ${THRESHOLDS.R2}, R1 ${THRESHOLDS.R1};`));
+	assert.match(fit.stdout, new RegExp(`^shipped: R5 ${THRESHOLDS.R5}, R4 ${THRESHOLDS.R4}, R3 ${THRESHOLDS.R3}, R2 ${THRESHOLDS.R2}, R1 ${THRESHOLDS.R1} \\(${SHIPPED_CUTS}-fitted\\)$`, 'm'));
+	assert.match(fit.stdout, new RegExp(`^${SHIPPED_CUTS}-fitted: R5 ${THRESHOLDS.R5}, R4 ${THRESHOLDS.R4}, R3 ${THRESHOLDS.R3}, R2 ${THRESHOLDS.R2}, R1 ${THRESHOLDS.R1}$`, 'm'));
 });
 
 test('the anchors hold, the core list matches JMdict, and the estimate agrees with the core without it', () => {
@@ -585,7 +667,10 @@ test('the anchors hold, the core list matches JMdict, and the estimate agrees wi
 	// spot check showed the non-core words far too easy, and the fix (outside the core, ≈ N4 or harder; lifts
 	// stop at ≈ N3) costs this measure. The days of the week, 切手, 晴れ and the like rank 10,000–35,000 in
 	// Jiten, so frequency alone cannot place them: the core does. The floor keeps it from sliding.
+	// 2026-11-30 (OpenJLPT): the cuts fitted on Waller's levels are tighter and place the core at 52.2 %
+	// within one level (72.9 % before); the estimate now places only the words Waller does not list, and
+	// basic words come from Waller or the core, so the floor is 50 %.
 	const core = /^core estimate: (\d+) words, (\d+) exact, (\d+) within one level/m.exec(res.stdout);
 	assert.ok(core, res.stdout);
-	assert.ok(Number(core[3]) / Number(core[1]) >= 0.7, core[0]);
+	assert.ok(Number(core[3]) / Number(core[1]) >= 0.5, core[0]);
 });

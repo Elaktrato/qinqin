@@ -1,11 +1,25 @@
 # JLPT words (approximate), ≈ N5 to ≈ N1
 
-Japanese words grouped by an estimated JLPT level, ≈ N5 (easiest) to ≈ N1.
-This is an estimate, not an official list:
-no official JLPT vocabulary list has been published since 2010 (the Japan
+Japanese words grouped by an approximate JLPT level, ≈ N5 (easiest) to ≈ N1.
+No official JLPT vocabulary list has been published since 2010 (the Japan
 Foundation and JEES stopped publishing the test's lists with the 2010
-revision). qinqin computes it with `scripts/prepare-jlpt-words.mjs` from
-four packs it already bundles and five short lists written for it:
+revision), so every N5–N1 word list is an unofficial approximation. This
+pack takes the one most learning tools use, Jonathan Waller's, and
+qinqin's estimate fills in the words it does not list.
+
+Base levels: Jonathan Waller's JLPT Resources (tanos.co.uk),
+https://www.tanos.co.uk/jlpt/, licensed CC BY. Waller's site states
+(snapshot of 2025-11-14,
+https://web.archive.org/web/20251114165345/https://www.tanos.co.uk/):
+"Everything on this site (that I'm not selling), is licenced under Creative
+Commons "BY". Basically this means... use anything here however you like
+(commercial or non-commercial), but credit my site. (A link would be nice.)"
+Read from OpenJLPT, https://github.com/evanclan/OpenJLPT (commit
+0d1d3410bec90bd4098a7c72de820543cb4f707c), licensed CC BY-SA 4.0: `data/json/vocab/n5.json` …
+`n1.json` (Waller's words cleaned up and linked to JMdict; SHA-256 below).
+
+The estimate uses four packs qinqin already bundles and five short lists
+written for it:
 
 - the Jiten frequency list (`jiten-frequency`, version 2026-11-12),
   © Jitensoft, https://jiten.moe/frequency-dictionaries, CC BY-SA 4.0;
@@ -23,69 +37,94 @@ four packs it already bundles and five short lists written for it:
   (lower bounds and entries left out), written for qinqin:
   qinqin contributors, CC BY 4.0, https://github.com/Elaktrato/qinqin.
 
-Licence: this pack is an adaptation of the Jiten ranks and JMdict and is
+Licence: this pack adapts OpenJLPT, the Jiten ranks and JMdict and is
 shared under CC BY-SA 4.0 (LICENSE is the legal code, copied from the
-bundled jmdict pack). Whoever redistributes it keeps these credits and
-shares changes under CC BY-SA 4.0.
+bundled jmdict pack; OpenJLPT's LICENSE is the same text). Whoever
+redistributes it keeps these credits (Waller's site with a link, OpenJLPT,
+Jiten, JMdict, qinqin) and shares changes under CC BY-SA 4.0.
 
 Method:
 
-1. Words: one Jiten rank is matched to the JMdict entry that has most of
+1. Waller's words: each OpenJLPT word is matched to the JMdict entry its
+   `jmdict_id` names when that entry has the word's reading (as it is,
+   without a trailing する, or for an adverb without a trailing と or に),
+   else by its written form and reading; two equal candidates are reported,
+   never guessed. 7,798 of 7,811 words match; per level: N5 674 of 674, N4 630 of 630, N3 1,658 of 1,659, N2 1,772 of 1,778, N1 3,064 of 3,070. The words
+   that match no entry or two are listed in UNMATCHED.tsv (source
+   `waller`). A word Waller lists twice (another spelling, a level apart)
+   keeps the easier level. 7,085 words keep their Waller level here.
+2. The core list sets the level of its 632 words directly, before
+   Waller's level: 600 of them are on Waller's lists, 49 at
+   another level (the core's teacher review placed basic words such as 週, 円 and
+   ジュース at ≈ N5, where Waller lists them at N3).
+3. Every other word gets the estimate (2,280 words), as follows.
+4. Words: one Jiten rank is matched to the JMdict entry that has most of
    its rows (every form and reading Jiten lists under the rank) as a written
    form with that reading, a kana row as a reading. Ties go to the
    kana-written entry, then the one with more priority tags, then the lower
-   sequence number. 10,944 ranks match no entry; the 9 within the cut
-   below are listed in UNMATCHED.tsv, never guessed. Words on JMdict's basic
-   list (ichi1) among its 6,000 most frequent newspaper words (nf01–nf12) are
-   in even when Jiten ranks them beyond the cut (郵便局, 切手).
-2. The core list sets the level of its 632 words directly.
-3. Left out (within the cut): grammar pieces on the project's list and
-   grammar expressions (JMdict entries that are only expressions, start
-   with a particle or the copula and have no form starting with a kanji:
-   のだ, として), set phrases of a word, a particle and a verb (言葉を失う),
-   written numbers (５分), noise (repeated letters, あああ; clipped sounds,
-   っつ, ゲッ) and one-kana fragments that are not particles (archaic 4, expression 206, fragment 12, grammar list 25, grammar 96, junk list 143, noise 34, number 99, particle 50, phrase 7).
-4. Frequency first: Jiten rank ≤ 1,407 → ≈ N5, ≤ 2,432 → ≈ N4, ≤ 5,180 → ≈ N3,
-   ≤ 7,928 → ≈ N2, ≤ 10,466 → ≈ N1; beyond that a word is not listed (but see 1).
-5. Kanji: when the hardest JLPT kanji level of the word's written form is
+   sequence number. 10,944 ranks match no entry; the 5 within the cut
+   below are listed in UNMATCHED.tsv (source `jiten`), never guessed. Words
+   on JMdict's basic list (ichi1) among its 6,000 most frequent newspaper
+   words (nf01–nf12) are in even when Jiten ranks them beyond the cut.
+5. Left out (within the cut, unless on Waller's lists): grammar pieces on
+   the project's list and grammar expressions (JMdict entries that are only
+   expressions, start with a particle or the copula and have no form
+   starting with a kanji: のだ, として), set phrases of a word, a particle and
+   a verb (言葉を失う), written numbers (５分), noise (repeated letters,
+   あああ; clipped sounds, っつ, ゲッ) and one-kana fragments that are not
+   particles (archaic 4, expression 114, fragment 11, grammar list 24, grammar 65, junk list 142, noise 28, number 47, particle 49, phrase 3).
+6. Frequency first: Jiten rank ≤ 896 → ≈ N5, ≤ 1,073 → ≈ N4, ≤ 2,739 → ≈ N3,
+   ≤ 3,881 → ≈ N2, ≤ 6,087 → ≈ N1; beyond that a word is not listed (but see 4).
+7. Kanji: when the hardest JLPT kanji level of the word's written form is
    harder, the word goes ONE level harder, never more, and not at all when
    JMdict gives it any priority tag. Kana-only and usually-kana words,
    ateji spellings (綺麗) and spellings with a kanji outside the jōyō set
    count as kana words.
-6. JMdict's priority tags lift a word that rank puts at ≈ N2 or harder,
+8. JMdict's priority tags lift a word that rank puts at ≈ N2 or harder,
    to ≈ N3 at most: two levels for a word on JMdict's basic list (ichi1)
    among its 3,000 most frequent newspaper words (nf01–nf06), one level for
    one among the 6,000 most frequent (nf07–nf12), or tagged spec1 or gai1.
-7. Outside the core list a word goes no easier than ≈ N4, except a kana
-   function word (a pronoun, conjunction or auxiliary: これ, でも): ≈ N5 is the textbook core, and frequency in media does not make a
-   word N5.
-8. Slang, vulgar, derogatory and colloquial words and interjections not on
-   JMdict's basic lists go no easier than ≈ N3; words whose main sense is
-   archaic or obsolete are left out.
-9. `scripts/jlpt-words/floor.tsv` (649 words) sets the easiest level of words
-   a beginner course should not teach (rough speech, violence, fantasy, words
-   too advanced for N5–N4), and `junk.tsv` (143 entries) leaves out
-   entries that are no vocabulary (a kana row matched the wrong word, bound
-   readings, fragments, loose phrases); both from a review by agents acting
-   as Japanese teachers (#350).
+9. Outside the core list a word goes no easier than ≈ N4, except a kana
+   function word (a pronoun, conjunction or auxiliary: これ, でも): ≈ N5 is
+   the textbook core, and frequency in media does not make a word N5.
+10. Slang, vulgar, derogatory and colloquial words and interjections not on
+    JMdict's basic lists go no easier than ≈ N3; words whose main sense is
+    archaic or obsolete are left out.
+11. `scripts/jlpt-words/floor.tsv` (649 words) sets the easiest level of words
+    a beginner course should not teach (rough speech, violence, fantasy, words
+    too advanced for N5–N4), and `junk.tsv` (143 entries) leaves out
+    entries that are no vocabulary (a kana row matched the wrong word, bound
+    readings, fragments, loose phrases); both from a review by agents acting
+    as Japanese teachers (#350). Neither overrides a Waller level.
 
-The rank cuts are fitted on the rank alone to the commonly cited cumulative
-sizes of the JLPT vocabulary (800, 1,500, 3,700, 6,000, 10,000 words up to N5 … N1;
-sizes, not a list), the last one on the whole list; the rules above then move
-words, so the level sizes differ from those (see the level counts below). There is no ground truth to measure accuracy against; the
-checks are:
+The rank cuts R5–R2 were fitted on 80 % of Waller's words to agree with
+Waller's levels and checked on the other 20 % (held out by JMdict sequence
+number); R1 is fitted so the whole list, Waller's words included, has
+10,000 words, the commonly cited size of the JLPT vocabulary.
+The rules above then move words, so the level sizes differ from the cited
+sizes (see the level counts below). The checks of the estimate:
 
 - the 632 core words placed by the rules alone (the core switched off):
-  72 at their core level, 461 (72.9%) within one level, 21 not listed;
-- 106 of 106 anchor words (scripts/jlpt-words/anchors.tsv) at or under
-  their allowed level;
-- of the 709 one-kanji words, 191 (26.9%) sit at their kanji's own level;
-- of the 1,798 JLPT kanji the words use, 298 (16.6%) first appear in a word
-  at the kanji's own level, 1,488 in an easier one, 12 in a harder one;
+  60 at their core level, 330 (52.2%) within one level, 36 not listed;
+- 86 of 86 anchor words (scripts/jlpt-words/anchors.tsv) the estimate
+  places are at or under their allowed level (20 more keep their Waller level);
+- of the 809 one-kanji words, 261 (32.3%) sit at their kanji's own level;
+- of the 1,864 JLPT kanji the words use, 545 (29.2%) first appear in a word
+  at the kanji's own level, 1,308 in an easier one, 11 in a harder one;
 - no level is empty.
 
-A word can be a level off; treat a level as a rough guide.
+A word can be a level off; treat a level as a rough guide. 7,685 of the
+listed words are on Waller's lists.
 
 Each level lists its words by Jiten rank (unranked words last). Entries are
 {"form", "reading"} for a word with a kanji form, its kana for a kana-only
-word. 9,999 words; levels: ≈ N5 572, ≈ N4 855, ≈ N3 4,236, ≈ N2 2,724, ≈ N1 1,612.
+word. 9,997 words; levels: ≈ N5 728, ≈ N4 680, ≈ N3 2,284, ≈ N2 2,539, ≈ N1 3,766.
+
+Input files from OpenJLPT (SHA-256):
+
+    cbb221c9a3a92108fcd02fb088d9afacc70bc8c96570d5730425de0a49dad5f3  data/json/vocab/n5.json
+    b38512a6dc1e06a3615f377b3e58184c4a85b6f769c2e3f58f2a4ef0e1810927  data/json/vocab/n4.json
+    17ca6bcbba9d212c3c9d38c38cecc2adef0fd8718cb7157bb48dd9d3a1724948  data/json/vocab/n3.json
+    4c7053d1b61f71ca4004252cafdf89439c65531900e7bab6c53078802acf3c5b  data/json/vocab/n2.json
+    09325eb676ec26044e9019afb5ddd460a394a0d8cb51b0b34d30d03124c131ff  data/json/vocab/n1.json
+    28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5  LICENSE
