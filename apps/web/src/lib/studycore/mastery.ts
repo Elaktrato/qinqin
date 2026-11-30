@@ -22,6 +22,12 @@ export interface CharMastery {
 	stage: MasteryStage;
 	/** Reviewed cards whose written form contains the character. */
 	reviewedCards: number;
+	/**
+	 * How many of those are suspended (#302); absent when none. A suspended
+	 * card keeps its last strength in the score; the map marks a character
+	 * whose reviewed cards are all suspended.
+	 */
+	suspended?: number;
 }
 
 // A year of stability is the ceiling: the formula reaches 1.0 there.
@@ -109,9 +115,9 @@ export function masteryFromSchedules(
 	scheduleOf: (cardId: string) => Schedule | null
 ): Map<string, CharMastery> {
 	const wanted = new Set(chars.filter((char) => char.length > 0));
-	const totals = new Map<string, { sum: number; count: number }>();
+	const totals = new Map<string, { sum: number; count: number; suspended: number }>();
 	for (const char of wanted) {
-		totals.set(char, { sum: 0, count: 0 });
+		totals.set(char, { sum: 0, count: 0, suspended: 0 });
 	}
 
 	if (wanted.size > 0) {
@@ -130,6 +136,7 @@ export function masteryFromSchedules(
 				if (total === undefined) continue;
 				total.sum += strength;
 				total.count += 1;
+				if (card.suspended !== undefined) total.suspended += 1;
 			}
 		}
 	}
@@ -142,7 +149,12 @@ export function masteryFromSchedules(
 			continue;
 		}
 		const score = Math.round((100 * total.sum) / total.count);
-		mastery.set(char, { score, stage: stageOf(score), reviewedCards: total.count });
+		mastery.set(char, {
+			score,
+			stage: stageOf(score),
+			reviewedCards: total.count,
+			...(total.suspended > 0 ? { suspended: total.suspended } : {})
+		});
 	}
 	return mastery;
 }

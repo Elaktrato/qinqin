@@ -234,9 +234,12 @@
 		<a
 			href="/entry/{cell.char.i}"
 			class="cell st-{cell.stage}"
+			class:paused={cell.paused === true}
 			data-i={i}
 			tabindex={i === stop ? 0 : -1}
-			aria-label="{cell.char.c}, {STAGE_NAME[cell.stage]}"
+			aria-label={cell.paused === true
+				? t('stats.map.cellPaused', { char: cell.char.c, stage: STAGE_NAME[cell.stage] })
+				: t('stats.map.cell', { char: cell.char.c, stage: STAGE_NAME[cell.stage] })}
 			><span class="glyph">{cell.char.c}</span></a
 		>
 	{/each}
@@ -281,6 +284,13 @@
 		justify-content: center;
 		border-radius: calc(var(--radius) * 0.35);
 		background: var(--panel);
+	}
+
+	/* Every reviewed card behind the cell is suspended (#302): a dashed
+	   edge on the glyph tile; the tip and the label say it in words. */
+	.cell.paused .glyph {
+		outline: 1px dashed var(--muted);
+		outline-offset: -2px;
 	}
 
 	.cell:focus-visible {

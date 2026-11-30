@@ -48,6 +48,7 @@ export const SHORTCUTS: readonly ShortcutDef[] = [
 	{ id: 'global.help', scope: 'global', keys: ['?'], label: () => t('app.shortcuts.action.help') },
 	{ id: 'study.back', scope: 'study', keys: ['Z'], label: () => t('app.shortcuts.action.back') },
 	{ id: 'study.hint', scope: 'study', keys: ['H'], field: 'alt', label: () => t('app.shortcuts.action.hint') },
+	{ id: 'study.suspend', scope: 'study', keys: ['S'], label: () => t('app.shortcuts.action.suspend') },
 	{ id: 'study.reveal', scope: 'study.flip', keys: ['Space', 'Enter'], label: () => t('app.shortcuts.action.reveal') },
 	{ id: 'study.grade.1', scope: 'study.grade', keys: ['1'], label: grade(() => t('study.grade.again')) },
 	{ id: 'study.grade.2', scope: 'study.grade', keys: ['2'], label: grade(() => t('study.grade.hard')) },

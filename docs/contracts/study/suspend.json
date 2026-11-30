@@ -1,0 +1,120 @@
+{
+  "version": 1,
+  "rule": "study/suspend",
+  "member": "extra.suspended",
+  "reasons": ["manual", "leech"],
+  "parse": [
+    {"name": "a manual suspension", "value": {"at": "2026-11-30T10:00:00Z", "reason": "manual"}, "expect": {"at": "2026-11-30T10:00:00Z", "reason": "manual"}},
+    {"name": "a leech suspension (#66)", "value": {"at": "2026-11-30T10:00:00Z", "reason": "leech"}, "expect": {"at": "2026-11-30T10:00:00Z", "reason": "leech"}},
+    {"name": "a time with an offset is kept as written", "value": {"at": "2026-11-30T19:00:00+09:00", "reason": "manual"}, "expect": {"at": "2026-11-30T19:00:00+09:00", "reason": "manual"}},
+    {"name": "no reason reads as manual", "value": {"at": "2026-11-30T10:00:00Z"}, "expect": {"at": "2026-11-30T10:00:00Z", "reason": "manual"}},
+    {"name": "an empty reason reads as manual", "value": {"at": "2026-11-30T10:00:00Z", "reason": ""}, "expect": {"at": "2026-11-30T10:00:00Z", "reason": "manual"}},
+    {"name": "a reason that is not a string reads as manual", "value": {"at": "2026-11-30T10:00:00Z", "reason": 5}, "expect": {"at": "2026-11-30T10:00:00Z", "reason": "manual"}},
+    {"name": "a reason this version does not know is kept", "value": {"at": "2026-11-30T10:00:00Z", "reason": "focus"}, "expect": {"at": "2026-11-30T10:00:00Z", "reason": "focus"}},
+    {"name": "other members are ignored", "value": {"at": "2026-11-30T10:00:00Z", "reason": "manual", "note": "x"}, "expect": {"at": "2026-11-30T10:00:00Z", "reason": "manual"}},
+    {"name": "true is not a suspension", "value": true, "expect": null},
+    {"name": "a bare time is not a suspension", "value": "2026-11-30T10:00:00Z", "expect": null},
+    {"name": "an empty object is not a suspension", "value": {}, "expect": null},
+    {"name": "a time that is not RFC 3339 is not a suspension", "value": {"at": "yesterday", "reason": "manual"}, "expect": null},
+    {"name": "a date without a time is not a suspension", "value": {"at": "2026-11-30", "reason": "manual"}, "expect": null},
+    {"name": "null is not a suspension", "value": null, "expect": null}
+  ],
+  "write": [
+    {
+      "name": "suspending adds the member and keeps the rest of extra",
+      "card": {"id": "c-vocab-1201", "kind": "vocab", "entryId": 1201, "deckIds": ["general"], "createdAt": "2026-11-10T08:00:00Z", "suspended": {"at": "2026-11-30T10:00:00Z", "reason": "manual"}},
+      "stored": {"later": 1},
+      "expect": {"id": "c-vocab-1201", "kind": "vocab", "entryId": 1201, "written": null, "entryKind": null, "sentenceId": null, "skipKinds": [], "deckIds": ["general"], "createdAt": "2026-11-10T08:00:00Z", "extra": {"later": 1, "suspended": {"at": "2026-11-30T10:00:00Z", "reason": "manual"}}}
+    },
+    {
+      "name": "unsuspending drops the member and keeps the rest of extra",
+      "card": {"id": "c-vocab-1201", "kind": "vocab", "entryId": 1201, "deckIds": ["general"], "createdAt": "2026-11-10T08:00:00Z"},
+      "stored": {"later": 1, "suspended": {"at": "2026-11-30T10:00:00Z", "reason": "leech"}},
+      "expect": {"id": "c-vocab-1201", "kind": "vocab", "entryId": 1201, "written": null, "entryKind": null, "sentenceId": null, "skipKinds": [], "deckIds": ["general"], "createdAt": "2026-11-10T08:00:00Z", "extra": {"later": 1}}
+    },
+    {
+      "name": "re-adding a deleted card's id does not bring its old suspension back",
+      "note": "the tombstone's extra is echoed (study/README.md), the readable suspension is not",
+      "card": {"id": "c-vocab-1201", "kind": "vocab", "entryId": 1201, "deckIds": ["general"], "createdAt": "2026-12-01T08:00:00Z"},
+      "stored": {"suspended": {"at": "2026-11-30T10:00:00Z", "reason": "manual"}},
+      "expect": {"id": "c-vocab-1201", "kind": "vocab", "entryId": 1201, "written": null, "entryKind": null, "sentenceId": null, "skipKinds": [], "deckIds": ["general"], "createdAt": "2026-12-01T08:00:00Z", "extra": {}}
+    },
+    {
+      "name": "a value this version cannot read is not ours to remove",
+      "card": {"id": "c-vocab-1201", "kind": "vocab", "entryId": 1201, "deckIds": ["d1"], "createdAt": "2026-11-10T08:00:00Z"},
+      "stored": {"suspended": {"since": "2026-11-30"}},
+      "expect": {"id": "c-vocab-1201", "kind": "vocab", "entryId": 1201, "written": null, "entryKind": null, "sentenceId": null, "skipKinds": [], "deckIds": ["d1"], "createdAt": "2026-11-10T08:00:00Z", "extra": {"suspended": {"since": "2026-11-30"}}}
+    },
+    {
+      "name": "a suspension replaces a value this version cannot read",
+      "card": {"id": "c-sentence-1201", "kind": "sentence", "entryId": 1201, "sentenceId": 77, "deckIds": ["general"], "createdAt": "2026-11-10T08:00:00Z", "suspended": {"at": "2026-11-30T10:00:00Z", "reason": "leech"}},
+      "stored": {"suspended": true},
+      "expect": {"id": "c-sentence-1201", "kind": "sentence", "entryId": 1201, "written": null, "entryKind": null, "sentenceId": 77, "skipKinds": [], "deckIds": ["general"], "createdAt": "2026-11-10T08:00:00Z", "extra": {"suspended": {"at": "2026-11-30T10:00:00Z", "reason": "leech"}}}
+    }
+  ],
+  "plan": [
+    {
+      "name": "suspended due and new cards are never planned and plan no companions",
+      "now": "2026-03-14T12:00:00.000Z",
+      "kinds": ["vocab", "sentence"],
+      "deckIds": ["general"],
+      "cards": [
+        {"id": "c-vocab-1", "kind": "vocab", "entryId": 1, "deckIds": ["general"], "createdAt": "2026-01-01T00:00:00Z", "schedule": {"state": 2, "stability": 5, "due": "2026-03-13T00:00:00.000Z"}},
+        {"id": "c-vocab-2", "kind": "vocab", "entryId": 2, "deckIds": ["general"], "createdAt": "2026-01-02T00:00:00Z", "schedule": {"state": 2, "stability": 5, "due": "2026-03-12T00:00:00.000Z"}, "suspended": {"at": "2026-03-13T00:00:00Z", "reason": "manual"}},
+        {"id": "c-vocab-3", "kind": "vocab", "entryId": 3, "deckIds": ["general"], "createdAt": "2026-01-03T00:00:00Z", "schedule": null},
+        {"id": "c-vocab-4", "kind": "vocab", "entryId": 4, "deckIds": ["general"], "createdAt": "2026-01-04T00:00:00Z", "schedule": null, "suspended": {"at": "2026-03-13T00:00:00Z", "reason": "leech"}}
+      ],
+      "expect": {"due": ["c-vocab-1"], "fresh": ["c-vocab-3"], "companions": ["sentence:1", "sentence:3"]}
+    },
+    {
+      "name": "a suspended companion card is not due and still blocks its virtual card",
+      "now": "2026-03-14T12:00:00.000Z",
+      "kinds": ["vocab", "sentence"],
+      "deckIds": ["general"],
+      "cards": [
+        {"id": "c-vocab-5", "kind": "vocab", "entryId": 5, "deckIds": ["general"], "createdAt": "2026-01-01T00:00:00Z", "schedule": {"state": 2, "stability": 30, "due": "2026-04-13T00:00:00.000Z"}},
+        {"id": "c-sentence-5", "kind": "sentence", "entryId": 5, "sentenceId": 50, "deckIds": ["general"], "createdAt": "2026-01-05T00:00:00Z", "schedule": {"state": 2, "stability": 2, "due": "2026-03-10T00:00:00.000Z"}, "suspended": {"at": "2026-03-11T00:00:00Z", "reason": "manual"}}
+      ],
+      "expect": {"due": [], "fresh": [], "companions": []}
+    }
+  ],
+  "level": [
+    {
+      "name": "a word level skips a suspended card's word entirely (no virtual item either)",
+      "now": "2026-03-14T12:00:00.000Z",
+      "unit": "word",
+      "entries": [{"id": 1, "kind": "word"}, {"id": 2, "kind": "word"}, {"id": 3, "kind": "word"}, {"id": 4, "kind": "word"}],
+      "cards": [
+        {"id": "c-vocab-1", "kind": "vocab", "entryId": 1, "deckIds": ["general"], "createdAt": "2026-01-01T00:00:00Z", "reviews": [{"ts": "2026-03-01T09:00:00.000Z", "grade": 3}]},
+        {"id": "c-vocab-2", "kind": "vocab", "entryId": 2, "deckIds": ["general"], "createdAt": "2026-01-01T00:00:00Z", "reviews": [{"ts": "2026-03-01T09:00:00.000Z", "grade": 3}], "suspended": {"at": "2026-03-02T00:00:00Z", "reason": "manual"}},
+        {"id": "c-vocab-3", "kind": "vocab", "entryId": 3, "deckIds": ["general"], "createdAt": "2026-01-01T00:00:00Z", "reviews": [], "suspended": {"at": "2026-03-02T00:00:00Z", "reason": "manual"}}
+      ],
+      "expect": ["c-vocab-1", "level:4"]
+    },
+    {
+      "name": "a character level skips a suspended card but plans the character's other kind",
+      "now": "2026-03-14T12:00:00.000Z",
+      "unit": "character",
+      "kinds": ["vocab", "writing"],
+      "entries": [{"id": 7, "kind": "character", "written": "日"}],
+      "cards": [
+        {"id": "c-vocab-7", "kind": "vocab", "entryId": 7, "entryKind": "character", "written": "日", "deckIds": ["general"], "createdAt": "2026-01-01T00:00:00Z", "reviews": [{"ts": "2026-03-01T09:00:00.000Z", "grade": 3}], "suspended": {"at": "2026-03-02T00:00:00Z", "reason": "manual"}}
+      ],
+      "expect": ["level:writing:7"]
+    }
+  ],
+  "resume": [
+    {
+      "name": "unsuspending resumes the schedule it had: due, not new",
+      "note": "the review history is replayed unchanged; while suspended the card is neither due nor new, afterwards it is due from its last review",
+      "now": "2026-06-01T12:00:00.000Z",
+      "card": {"id": "c-vocab-9", "kind": "vocab", "entryId": 9, "deckIds": ["general"], "createdAt": "2026-01-01T00:00:00Z"},
+      "reviews": [
+        {"ts": "2026-01-02T09:00:00.000Z", "grade": 3},
+        {"ts": "2026-01-05T09:00:00.000Z", "grade": 3}
+      ],
+      "suspended": {"at": "2026-01-06T00:00:00Z", "reason": "manual"},
+      "expect": {"suspended": {"due": [], "fresh": []}, "unsuspended": {"due": ["c-vocab-9"], "fresh": []}}
+    }
+  ]
+}

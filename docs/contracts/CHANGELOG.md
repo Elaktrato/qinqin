@@ -7,8 +7,6 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
 
 ## #306 — Keyboard shortcuts: the registry, the keyed row `shortcuts` (contract 55)
 
-Numbered 55 because #302 takes 54 on a parallel branch; renumber on merge.
-
 - **New folder `shortcuts/`** (`shortcuts.json`; web `lib/shortcuts/*.contract.test.ts`): the registry of every
   keyboard shortcut (id, scope, default keys, fixed widget conventions, the hint's Alt-in-a-text-field rule), the
   scopes active together, the written form of a key and how a key press becomes it (Shift exact for letters only,
@@ -16,8 +14,22 @@ Numbered 55 because #302 takes 54 on a parallel branch; renumber on merge.
   own keys: the user-global keyed row `shortcuts` `{"version": 1, "keys": {"<id>": "<key>"}}`, how it resolves (the
   learner's key wins over another shortcut's default) and when a remap is refused (`unknown`, `fixed`, `invalid`,
   `reserved`, `clash` naming the other shortcut).
+- **Suspend (#302, contract 54) is a shortcut:** `study.suspend`, scope `study`, default `S`, remappable.
 - **`keyed/families.json`:** the family `shortcuts` (user-global). No new route: the row syncs, backs up, restores
   and goes with the account like every keyed row.
+
+## #302 — suspended cards (contract 54)
+
+- **New fixture `study/suspend.json`** (rule `study/suspend`; README "Suspended cards"): a card is suspended by the
+  client member `extra.suspended = {at, reason}` of its typed row (`reason` `manual` or `leech`, #66; other strings
+  kept). How it is read, how a card write keeps or drops it, what every planner leaves out (never due, never new,
+  never a companion source, no level item), and resuming from the kept review history. The server stores it
+  verbatim (no typed member, no route change); an older client keeps it on its card writes.
+- **`study/rows.json`** and **`backup/study-rows.json`**: a card with `extra.suspended` (decoded strictly, carried
+  through push, pull, backup and restore).
+- **`study/canonical.json`**: a merged card is suspended when the survivor or a duplicate is.
+- **`decks/deck-stats.json`**: deck numbers gain `suspended` (the scope's suspended cards); due, new and retention
+  leave suspended cards out.
 
 ## #58 — Browser add-on: token scope, CORS for the add-on's origins, routes and frame messages (contract 53)
 

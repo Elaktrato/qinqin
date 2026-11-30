@@ -28,6 +28,7 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font names stay as they are.
 | overdue | überfällig | |
 | new / learning / young / mature | neu / in Lernphase (short: Lernen) / jung / gefestigt | Anki DE uses „ausgereift“; „gefestigt“ says what it means for a learner (firmly learnt) and is short. As stats labels: Neu, Lernen, Jung, Gefestigt. |
 | lapse | das Vergessen (count: „vergessen“), Rückfall | Anki-like: a known card forgotten again; „3× vergessen“. |
+| suspend / unsuspend / suspended (a card out of every session, #302) | aussetzen / wieder aufnehmen / ausgesetzt | Anki DE „Aussetzen“; keeps it apart from bury = „zurückstellen“ (until tomorrow). |
 | leech | die Problemkarte | Anki DE „Lästling/Egel“ is opaque; „Problemkarte“ says what it is. (Not used in the catalogue yet.) |
 | Again / Hard / Good / Easy | Nochmal / Schwer / Gut / Einfach | Anki DE grade buttons |
 | grade (verb) | bewerten | „Karte selbst bewerten“ |

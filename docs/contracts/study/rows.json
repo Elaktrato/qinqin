@@ -69,6 +69,34 @@
    }
   },
   {
+   "name": "a suspended card (#302): extra.suspended is a client member, carried verbatim",
+   "collection": "cards",
+   "valid": true,
+   "row": {
+    "workspaceId": 7,
+    "id": "c-vocab-1201",
+    "kind": "vocab",
+    "entryId": 1201,
+    "written": "你好",
+    "entryKind": null,
+    "sentenceId": null,
+    "skipKinds": [],
+    "deckIds": [
+     "general"
+    ],
+    "createdAt": "2026-11-10T08:00:00Z",
+    "extra": {
+     "suspended": {
+      "at": "2026-11-30T10:00:00Z",
+      "reason": "leech"
+     }
+    },
+    "version": 4,
+    "updatedAt": "2026-11-30T10:00:01Z",
+    "deletedAt": null
+   }
+  },
+  {
    "name": "sentence card with its sentence",
    "collection": "cards",
    "valid": true,

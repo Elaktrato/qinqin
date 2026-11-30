@@ -9,6 +9,7 @@
 import { t } from '$lib/i18n';
 import { GENERAL_DECK_ID } from '$lib/studycore/types';
 import { cardScore, MASTERY_THRESHOLD } from '$lib/studycore/mastery';
+import { isSuspended } from '$lib/studycore/suspend';
 import { dueCounts } from '../session/dueCounts';
 import { isValidReview, scheduleFor, type Schedule } from '$lib/studycore/scheduler';
 import type { DeckSettings } from '$lib/studycore/deckSettings';
@@ -37,6 +38,8 @@ export interface DeckNumbers {
 	cards: number;
 	due: number;
 	fresh: number;
+	/** Cards of the scope that are suspended (#302): never due or new, left out of retention. */
+	suspended: number;
 	states: WordStateCounts;
 	studied: number;
 	mastered: number;
@@ -142,7 +145,9 @@ export function deckNumbers(input: DeckNumbersInput): DeckNumbers {
 	const scopeDecks = deckId === null ? [...existing] : [deckId];
 	const wanted = new Set(scopeDecks);
 	const scope = cards.filter((card) => card.deckIds.some((id) => wanted.has(id)));
+	// Reviews of suspended cards stay in reviews30 but not in retention (#302).
 	const scopeIds = new Set(scope.map((card) => card.id));
+	const suspendedIds = new Set(scope.filter(isSuspended).map((card) => card.id));
 
 	const states = emptyCounts();
 	let mastered = 0;
@@ -179,7 +184,7 @@ export function deckNumbers(input: DeckNumbersInput): DeckNumbers {
 		const d = day.dayOf(fact.ms);
 		if (d < from || d > today) continue;
 		reviews30 += 1;
-		if (fact.first) continue;
+		if (fact.first || suspendedIds.has(fact.cardId)) continue;
 		eligible += 1;
 		if (fact.grade >= 2) kept += 1;
 	}
@@ -189,6 +194,7 @@ export function deckNumbers(input: DeckNumbersInput): DeckNumbers {
 		cards: scope.length,
 		due,
 		fresh,
+		suspended: suspendedIds.size,
 		states,
 		studied: states.total - states.new,
 		mastered,

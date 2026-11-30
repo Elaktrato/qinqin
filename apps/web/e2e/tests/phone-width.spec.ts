@@ -184,6 +184,35 @@ test('a Read the sentence card and the entry page that makes one fit a 360 px ph
 	});
 });
 
+test('a suspended word fits a 360 px phone: the entry page, the decks, the card manager and Back in a session (#302)', async ({ page, learner }) => {
+	await addCards(learner, 'ja', [
+		{ kind: 'vocab', written: '学校', reviewedDaysAgo: 3 },
+		{ kind: 'vocab', written: '水' },
+		{ kind: 'vocab', written: '私' }
+	]);
+	const entry = await learner.entryId('ja', '学校');
+	await open(page, `/entry/${entry}`);
+	await page.getByRole('button', { name: msg('entry.study.suspendLabel') }).click();
+	await expect(page.getByRole('button', { name: msg('entry.study.unsuspend') })).toBeVisible();
+	await expectNoSidewaysScroll(page, `/entry/${entry} (suspended)`);
+	for (const path of ['/flashcards', '/flashcards/deck/general', '/stats']) await check(page, path);
+	await test.step('/study/advanced with the card manager open', async () => {
+		await open(page, '/study/advanced');
+		await page.getByText(msgPattern('entry.cards.title')).click();
+		await expect(page.getByRole('button', { name: msg('entry.cards.unsuspend'), exact: true })).toBeVisible();
+		await expectNoSidewaysScroll(page, '/study/advanced (card manager)');
+	});
+	await test.step('/study/session with Suspend and Back on a suspended card', async () => {
+		await page.goto('/study');
+		await page.getByRole('dialog', { name: msg('study.modal.title') }).getByRole('button', { name: msg('study.summary.start') }).click();
+		await page.getByRole('button', { name: msg('study.session.suspendLabel') }).click();
+		await expectNoSidewaysScroll(page, '/study/session (after Suspend)');
+		await page.getByRole('button', { name: msg('study.session.regrade.backLabel') }).click();
+		await expect(page.getByRole('button', { name: msg('study.session.unsuspend') })).toBeVisible();
+		await expectNoSidewaysScroll(page, '/study/session (Back on a suspended card)');
+	});
+});
+
 test('a reviewed journal entry and a conversation with follow-up questions fit a 360 px phone (#298)', async ({ page, learner }) => {
 	await page.addInitScript((id) => localStorage.setItem('qinqin.workspace', String(id)), learner.workspaces.ja);
 	await learner.api.call('PUT', '/api/ai/keys/anthropic', { key: 'sk-fake-good-key-e2e01' });

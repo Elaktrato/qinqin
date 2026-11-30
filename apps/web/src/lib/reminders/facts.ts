@@ -7,6 +7,7 @@
 // studied); buried cards and "skip" flags are not applied, and new cards are never counted. `dueNow` is the
 // decks page's overall due count (deckNumbers), daily limits not applied.
 
+import { isSuspended } from '$lib/studycore/suspend';
 import { api as defaultApi } from '../api/client';
 import type { Session } from '$lib/context/session.svelte';
 import { loadGoalStatus, type GoalView } from '$lib/goals/loadGoal';
@@ -127,7 +128,8 @@ export async function computeFacts(session: Session, workspaceId: number, now: D
 	const dues: string[] = [];
 	for (const card of data.cards) {
 		const schedule = index.get(card.id);
-		if (schedule && kinds.includes(card.kind) && card.deckIds.some((id) => existing.has(id))) dues.push(schedule.due);
+		// A suspended card never comes due (#302).
+		if (schedule && !isSuspended(card) && kinds.includes(card.kind) && card.deckIds.some((id) => existing.has(id))) dues.push(schedule.due);
 	}
 	const today = ctx.day.today(now.getTime());
 	const goal = await loadGoalStatus(session, workspaceId, { now: now.getTime() });

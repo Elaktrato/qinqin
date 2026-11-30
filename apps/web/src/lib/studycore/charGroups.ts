@@ -40,6 +40,8 @@ export interface CellState {
 	score: number;
 	stage: Stage;
 	reviewedCards: number;
+	/** Every reviewed card behind the score is suspended (#302): the cell is marked. */
+	paused?: true;
 }
 
 export interface SectionStats {
@@ -323,15 +325,18 @@ export function cellStates(
 	return chars.map((row) => {
 		let score = 0;
 		let reviewedCards = 0;
+		let suspended = 0;
 		for (const form of [row.c, ...(row.v ?? [])]) {
 			const m = mastery.get(form);
 			if (m === undefined) continue;
 			if (m.score > score || (m.score === score && m.reviewedCards > reviewedCards)) {
 				score = m.score;
 				reviewedCards = m.reviewedCards;
+				suspended = m.suspended ?? 0;
 			}
 		}
-		return { char: row, score, stage: stageOf(score), reviewedCards };
+		const paused = reviewedCards > 0 && suspended === reviewedCards;
+		return { char: row, score, stage: stageOf(score), reviewedCards, ...(paused ? { paused: true as const } : {}) };
 	});
 }
 

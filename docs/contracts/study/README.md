@@ -17,6 +17,9 @@ Fixtures:
   `apps/web/src/lib/features/flashcards/setup/setup.test.ts`; Go: `server/internal/keyed/setup_contract_test.go`, key and scope).
 - `canonical.json` — duplicate cards merged at read time: `{cards, reviews}` and the merged `{cards, reviews,
   merged}` (web: `apps/web/src/lib/studycore/canonical.test.ts`).
+- `suspend.json` — suspended cards (#302): reading and writing `extra.suspended`, what a planner leaves out, and
+  resuming (see Suspended cards below; web: `apps/web/src/lib/studycore/suspend.contract.test.ts`; Go:
+  `server/internal/study/rows/suspend_contract_test.go`, the written rows decode strictly and survive the backup codec).
 
 Web: `apps/web/src/lib/studycore/rows.ts` (strict parse, the study shapes, `sameBody`) and `store.ts` (typed
 pull and push; a write is never sent when it would change nothing). The web decodes `rows.json` and
@@ -87,7 +90,39 @@ typed value always wins: the server drops `extra` members shadowed by a set type
 
 Members of `extra` a client reads (written by clients, never by the server): `reading` on a card (#346), a string,
 the reading the card is pinned to (the Starter add flow writes it from the set's `reading`); its back shows only that
-reading's meanings (`senses/README.md`). Anything else (not a string, empty) is no pin.
+reading's meanings (`senses/README.md`). Anything else (not a string, empty) is no pin. `suspended` on a card (#302): see
+Suspended cards below.
+
+## Suspended cards (`suspend.json`, #302)
+
+A suspended card stays a card (its row, reviews and schedule are kept) but no session plans it until it is
+unsuspended. The state is the client member `extra.suspended` of the card row: written by clients, never by the
+server, which stores, ships, backs up and restores it verbatim like the rest of `extra` (an older client echoes it on
+every card write, so it never unsuspends a card by moving it).
+
+```jsonc
+"extra": {"suspended": {"at": "2026-11-30T10:00:00Z",   // when it was suspended, RFC 3339
+                        "reason": "manual" | "leech"}}   // #66 writes "leech"; other strings are kept
+```
+
+- **Read** (`parse`): an object whose `at` is an RFC 3339 date-time is a suspension; its `reason` is a non-empty
+  string, else `manual`; other members are ignored. Anything else (`true`, a bare time, `{}`, a bad time) is "not
+  suspended".
+- **Write** (`write`): a suspended card writes the member; a card that is not suspended drops a readable member
+  (unsuspending; re-adding a deleted card's id does not bring its old suspension back) and keeps one this version
+  cannot read. Unsuspending is an ordinary card write: last write wins on the card row.
+- **Planning** (`plan`, `level`): a suspended card is never due, never new and never a companion source (a suspended
+  vocab card plans no virtual sentence, writing, tone, reverse or cloze card). A suspended companion card still
+  counts as the word's card of its kind, so no virtual card replaces it. A level session leaves a suspended card's
+  word or character kind out entirely (no virtual item). The word's other cards keep their own state.
+- **Resuming** (`resume`): nothing about the schedule is stored, so unsuspending replays the same reviews: the card
+  is due at its old due time (overdue = due now) and its next interval follows FSRS from the last review; it never
+  becomes new again.
+- **Duplicates** (`canonical.json`): a merged card is suspended when the survivor or any duplicate is; it takes the
+  first suspension in survivor order. Suspending writes every stored row of the card key.
+- **Counts** (`decks/deck-stats.json`): `suspended` counts the scope's suspended cards; due, new and retention leave
+  them out; `words`, `cards`, the word states, `studied`, `mastered` and `reviews30` still count them. Mastery keeps
+  their last strength (the map marks a character whose reviewed cards are all suspended).
 
 ## Last-write-wins and tombstones (`lww.json`)
 

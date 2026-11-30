@@ -11,6 +11,7 @@ import { isValidReview, scheduleFor, sortedReviews } from '$lib/studycore/schedu
 import { orderNew } from '$lib/studycore/newOrder';
 import { dayCountsCached, NO_LIMIT, type Candidate } from '$lib/studycore/limits';
 import { isDueNow, type StudyContext } from '$lib/studycore/studyContext';
+import { isSuspended } from '$lib/studycore/suspend';
 import { GENERAL_DECK_ID, type ReviewEvent, type StudyCard, type StudyCardKind } from '$lib/studycore/types';
 
 export type LevelUnit = 'word' | 'character';
@@ -152,6 +153,8 @@ function wordCandidates(options: BuildLevelQueueOptions): LevelCandidates {
 		seen.add(entry.id);
 
 		const card = cardByEntry.get(entry.id);
+		// A suspended card's word is left out: neither its card nor a virtual item (#302).
+		if (card !== undefined && isSuspended(card)) continue;
 		if (card === undefined) {
 			virtual.push({
 				cardId: virtualLevelId('vocab', entry.id),
@@ -268,6 +271,8 @@ function characterCandidates(options: BuildLevelQueueOptions): LevelCandidates {
 				continue;
 			}
 			const card = cardByKey.get(`${kind}:${entry.id}`);
+			// A suspended card is left out, with no virtual item in its place (#302).
+			if (card !== undefined && isSuspended(card)) continue;
 			const target = kind === 'writing' ? freshWriting : freshVocab;
 			if (kind === 'writing' && gated && !(card !== undefined && firstReviewMs.has(card.id))) {
 				const recognition = cardByKey.get(`vocab:${entry.id}`);
