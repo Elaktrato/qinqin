@@ -204,9 +204,10 @@ test('on a long chapter the bar stays in view, clear of the phone’s bottom bar
 	const box = await bar.boundingBox();
 	expect(box, 'the bar is laid out').not.toBeNull();
 	expect(box!.y + box!.height).toBeLessThanOrEqual(PHONE.height + 0.5);
-	const nav = page.locator('[data-bottom-bar]');
+	const nav = page.locator('nav[data-bottom-bar]');
 	if ((await nav.count()) > 0 && (await nav.isVisible())) {
 		const navBox = await nav.boundingBox();
-		expect(box!.y + box!.height, 'the bar ends above the bottom bar').toBeLessThanOrEqual(navBox!.y + 0.5);
+		// Within the bar's 1 px top border: the bottom bar's height is --bottom-bar-space, its border drawn on top.
+		expect(box!.y + box!.height, 'the bar ends above the bottom bar').toBeLessThanOrEqual(navBox!.y + 1);
 	}
 });
