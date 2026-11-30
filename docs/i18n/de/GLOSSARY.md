@@ -278,3 +278,14 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font names stay as they are.
 | Start focus session (button) | Schwächen üben (as practice.weakest.start) | not „Üben starten“, which belongs to review ahead and cram (#303) |
 | Leeches (source chip) | Problemkarten | as the Leeches filter (#66); the suspended note: „… ist ausgesetzt und wird nicht abgefragt“ |
 | reviewed card (empty state) | bereits wiederholte Karte | |
+
+## Card export (#141)
+
+| English | German | Note |
+|---|---|---|
+| export / Export… (button) | exportieren / Exportieren… | the noun „der Export“ |
+| CSV for spreadsheets | CSV für Tabellen | „Tabelle“ = Excel, LibreOffice, Google Tabellen |
+| Anki package (.apkg) | Anki-Paket (.apkg) | not „Download-Paket“ (that is a server-built data package) |
+| Anki note | die Anki-Notiz | Anki DE „Notiz“; cloze notes = „Lückentext-Notizen“ |
+| Include the schedule and review history | Wiederholungsplan und bisherige Wiederholungen einschließen | schedule = Wiederholungsplan; „Verlauf“ alone would read as the lookup or study history |
+| credits (dictionary and sentence sources in the file) | die Angaben (Quellenangaben) | „Lass diese Angaben drin, wenn du sie weitergibst.“ |

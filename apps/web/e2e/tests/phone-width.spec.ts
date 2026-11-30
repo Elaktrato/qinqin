@@ -240,7 +240,7 @@ test('a dictation card, its marked answer and its settings fit a 360 px phone (#
 	});
 });
 
-test('a suspended word fits a 360 px phone: the entry page, the decks, the card browser and Back in a session (#302, #305)', async ({ page, learner }) => {
+test('a suspended word fits a 360 px phone: the entry page, the decks, the card browser, its export dialog and Back in a session (#302, #305, #141)', async ({ page, learner }) => {
 	await addCards(learner, 'ja', [
 		{ kind: 'vocab', written: '学校', reviewedDaysAgo: 3 },
 		{ kind: 'vocab', written: '水' },
@@ -266,6 +266,13 @@ test('a suspended word fits a 360 px phone: the entry page, the decks, the card 
 		await page.getByRole('button', { name: '学校' }).click();
 		await expect(page.getByRole('dialog', { name: '学校' })).toBeVisible();
 		await expectNoSidewaysScroll(page, '/flashcards/cards (card panel)');
+		await page.keyboard.press('Escape');
+		// The export dialog (#141) with the Anki choice and its notes.
+		await page.getByRole('button', { name: msg('flashcards.browse.export.open') }).click();
+		const exportDialog = page.getByRole('dialog', { name: msg('flashcards.browse.export.title', { count: 3 }) });
+		await exportDialog.locator('[data-export-format="apkg"]').check();
+		await exportDialog.locator('[data-export-scheduling]').check();
+		await expectNoSidewaysScroll(page, '/flashcards/cards (export dialog)');
 		await page.keyboard.press('Escape');
 	});
 	await test.step('/study/session with Suspend and Back on a suspended card', async () => {
