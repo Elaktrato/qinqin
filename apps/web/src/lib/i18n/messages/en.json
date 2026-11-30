@@ -3582,7 +3582,7 @@
 	"stats.forecast.range": "Range",
 	"stats.forecast.rangeDays": "{count, plural, one {# day} other {# days}}",
 	"stats.forecast.showTable": "Show as table",
-	"stats.forecast.summary": "{count, plural, one {# review in the next {days} days, {today} today} other {# reviews in the next {days} days, {today} today}}",
+	"stats.forecast.summary": "{count, plural, one {# review in the next {days} days, {today} of them today.} other {# reviews in the next {days} days, {today} of them today.}}",
 	"stats.forecast.today": "Today",
 	"stats.forecast.vacation": "Vacation",
 	"stats.map.allCharacters": "All characters",
