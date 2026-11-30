@@ -20,6 +20,7 @@ import (
 	"qinqin/internal/journal"
 	"qinqin/internal/library/sources"
 	"qinqin/internal/mail"
+	"qinqin/internal/netguard"
 	"qinqin/internal/pack"
 	"qinqin/internal/readnext"
 	"qinqin/internal/secretbox"
@@ -52,6 +53,10 @@ type server struct {
 
 	importMu  sync.Mutex
 	importing map[int64]bool // users with an import in flight
+
+	// importPolicy is the network guard of the text import's URL fetch
+	// (#69): private targets only with QINQIN_IMPORT_ALLOW_PRIVATE.
+	importPolicy netguard.GuardPolicy
 
 	// packMu serializes pack imports and uninstalls of every type, the
 	// legacy per-type routes included.
@@ -507,6 +512,7 @@ func (s *server) routes() []route {
 		{"PUT /api/journal/conversations/{id}/followups/marks", s.handleMarkFollowup, accUser, nil, noTok},
 		{"GET /api/features", s.handleListFeatures, accUser, nil, tokReadAny},
 		{"POST /api/library/upload", s.handleUploadBook, accUser, nil, tokWriteAny},
+		{"POST /api/library/import", s.handleImportText, accUser, nil, noTok},
 		{"GET /api/library/books", s.handleListBooks, accUser, nil, tokReadWS},
 		{"GET /api/library/books/{id}", s.handleGetBook, accUser, nil, tokReadAny},
 		{"GET /api/library/books/{id}/chapters/{n}", s.handleGetChapter, accUser, nil, tokReadAny},

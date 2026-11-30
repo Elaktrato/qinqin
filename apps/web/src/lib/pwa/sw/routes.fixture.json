@@ -788,6 +788,10 @@
 		"access": "user"
 	},
 	{
+		"pattern": "POST /api/library/import",
+		"access": "user"
+	},
+	{
 		"pattern": "POST /api/library/read-next",
 		"access": "user"
 	},
