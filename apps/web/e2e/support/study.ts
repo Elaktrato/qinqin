@@ -85,6 +85,32 @@ async function settled(learner: Learner, ws: number, cardIds: string[], deckSett
 	}
 }
 
+/**
+ * Writes a workspace's keyed row and waits until a pull round from scratch ships it as written, so the page's
+ * first round has it: a round ships rows stamped before its `until`, a whole second (docs/contracts/sync), and a
+ * row written in the second the page loads would arrive only with the next round.
+ */
+export async function putRow(learner: Learner, ws: number, key: string, data: unknown): Promise<void> {
+	await learner.api.call('PUT', `/api/rows/${key}?workspace=${ws}`, data);
+	// Key order is not the server's promise: compare with sorted keys.
+	const canon = (v: unknown): string =>
+		JSON.stringify(v, (_k, x: unknown) =>
+			x !== null && typeof x === 'object' && !Array.isArray(x)
+				? Object.fromEntries(Object.entries(x as Record<string, unknown>).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)))
+				: x
+		);
+	const want = canon(data);
+	const deadline = Date.now() + 5000;
+	for (;;) {
+		const page = await learner.api.get<{ collections: { rows?: { key: string; data: unknown }[] } }>(
+			`/api/sync/pull?v=2&collections=rows&limit=2000&workspace=${ws}`
+		);
+		if ((page.collections.rows ?? []).some((r) => r.key === key && canon(r.data) === want)) return;
+		if (Date.now() > deadline) throw new Error(`the row ${key} never appeared in a pull round`);
+		await new Promise((r) => setTimeout(r, 100));
+	}
+}
+
 /** Uploads a one-chapter epub to a workspace's library; returns the book id. */
 export async function addBook(learner: Learner, language: string, title: string, paragraphs: string[]): Promise<number> {
 	const form = new FormData();
