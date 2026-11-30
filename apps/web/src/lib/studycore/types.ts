@@ -64,6 +64,21 @@ export type UncheckableKind = OptInKind | OwnKind;
 
 export const UNCHECKABLE_KINDS: readonly UncheckableKind[] = [...OPT_IN_KINDS, ...OWN_KINDS];
 
+const KIND_TOKEN = /^[a-z][a-z0-9-]{0,31}$/;
+
+/** isKindToken: the shape of every card kind, known or not (contract 60). */
+export function isKindToken(value: unknown): value is string {
+	return typeof value === 'string' && KIND_TOKEN.test(value);
+}
+
+/**
+ * isForeignKind: a kind token this version does not know, a newer client's
+ * card kind (docs/contracts/cards/README.md, "Unknown card kinds"). Its cards
+ * are protected and skipped; in `skipKinds` and `cardTypes` it is kept.
+ */
+export function isForeignKind(value: unknown): value is string {
+	return isKindToken(value) && !(CARD_KINDS as readonly string[]).includes(value);
+}
 
 /** Anki-style grades: 1 Again, 2 Hard, 3 Good, 4 Easy. */
 export type ReviewGrade = 1 | 2 | 3 | 4;
@@ -145,6 +160,12 @@ export interface StudyCard {
 	 * lazy creation does not bring them back. Absent = nothing skipped.
 	 */
 	skipKinds?: StudyCardKind[];
+	/**
+	 * Vocab rows only: the kinds of `skipKinds` a newer client wrote that this
+	 * version does not know (contract 60), written back unchanged after the
+	 * known ones so an edit here never drops them. Absent = none.
+	 */
+	keptSkipKinds?: string[];
 	deckIds: string[];
 	createdAt: string;
 	/**

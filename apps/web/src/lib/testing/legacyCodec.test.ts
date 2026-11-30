@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import fixture from '../../../../../docs/contracts/backup/study-rows.json';
-import { parseRow, bodyOf, type StudyCollection } from '$lib/studycore/rows';
+import { foreignCard, parseRow, bodyOf, type StudyCollection } from '$lib/studycore/rows';
 import { fromLegacy, legacyFamily, toLegacy, typedPull } from './legacyCodec';
 
 interface Case {
@@ -24,6 +24,12 @@ describe('test-only legacy codec (docs/contracts/backup/study-rows.json)', () =>
 				return;
 			}
 			expect(got?.collection).toBe(c.expect.collection);
+			if (foreignCard({ ...got!.body, ...meta })) {
+				// A foreign kind (contract 60): carried verbatim, though this version does not load it.
+				expect(got!.body).toEqual(c.expect.row);
+				expect(toLegacy('cards', got!.body as never, fixture.modifiedAt)).toEqual({ key: c.key, data: c.roundTrip });
+				return;
+			}
 			const row = parseRow(c.expect.collection, { ...got!.body, ...meta });
 			expect(row).not.toBeNull();
 			expect(bodyOf(row!)).toEqual(c.expect.row);

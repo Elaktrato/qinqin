@@ -5,6 +5,20 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #135 — unknown card kinds are skipped, never refused (contract 60)
+
+Renumber on merge: 58 (#305) and 59 (#162) are on parallel branches.
+
+- **Foreign kinds** (`cards/README.md` "Unknown card kinds"): a kind token (`^[a-z][a-z0-9-]{0,31}$`) that is not a
+  known kind. The server stores, pulls, backs up and restores such a card verbatim instead of refusing the push (400)
+  or failing the export; `skipKinds` and `cardTypes` may hold foreign kinds after the known ones.
+- **`study/rows.json`**: the "unknown kind" case is now valid (`foreign: true`); new cases for kind tokens, foreign
+  kinds in `skipKinds` and `cardTypes`, and known kinds outside a list's kinds.
+- **`sync/unreadable-rows.json`**: a card of a foreign kind is protected but not counted (`expect.foreign`); a vocab
+  card and deck settings naming a foreign kind are readable and write it back unchanged (`expect.kept`).
+- **`backup/study-rows.json`**: the codec carries foreign kinds (the `bogus` skip kind is now kept; a kind that is
+  not a kind token stays `unreadable`).
+
 ## #303 — review ahead and cram: practice events (contract 57)
 
 - **New event type `practice`** (`events/README.md`, Event types and Payloads): an answer in a review-ahead or cram

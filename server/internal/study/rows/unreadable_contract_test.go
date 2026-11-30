@@ -3,6 +3,7 @@ package rows
 import (
 	"encoding/json"
 	"os"
+	"strings"
 	"testing"
 )
 
@@ -44,6 +45,16 @@ func TestUnreadableRowsFixture(t *testing.T) {
 		unreadable := 0
 		for i, r := range list {
 			row, err := Decode(f, r.Row)
+			// A card of a foreign kind (contract 60) is a valid row for the
+			// server, which stores and ships it; a client that does not study
+			// the kind protects it without counting it.
+			foreign := strings.HasPrefix(r.Why, "foreign kind")
+			if foreign {
+				if err != nil {
+					t.Errorf("%s[%d] (%s): a foreign-kind row must decode: %v", f, i, r.Why, err)
+				}
+				continue
+			}
 			want := r.Why == "readable"
 			if (err == nil) != want {
 				t.Errorf("%s[%d] (%s): Decode error %v, readable %v", f, i, r.Why, err, want)

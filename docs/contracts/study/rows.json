@@ -235,6 +235,32 @@
    }
   },
   {
+   "name": "skipKinds: a foreign kind token kept after the known kinds (contract 60)",
+   "collection": "cards",
+   "valid": true,
+   "row": {
+    "workspaceId": 7,
+    "id": "c-vocab-1201",
+    "kind": "vocab",
+    "entryId": 1201,
+    "written": null,
+    "entryKind": null,
+    "sentenceId": null,
+    "skipKinds": [
+     "tone",
+     "flash"
+    ],
+    "deckIds": [
+     "general"
+    ],
+    "createdAt": "2026-11-10T08:00:00Z",
+    "extra": {},
+    "version": 3,
+    "updatedAt": "2026-11-12T10:00:00Z",
+    "deletedAt": null
+   }
+  },
+  {
    "name": "a card in no deck is valid (the web puts it in general)",
    "collection": "cards",
    "valid": true,
@@ -677,19 +703,165 @@
    }
   },
   {
-   "name": "unknown kind",
+   "name": "a foreign kind (a newer client's card kind, contract 60): valid, kept verbatim; a client that does not study it protects it",
    "collection": "cards",
-   "valid": false,
-   "member": "kind",
+   "valid": true,
    "row": {
     "workspaceId": 7,
-    "id": "c-vocab-1201",
+    "id": "c-flash-1201",
     "kind": "flash",
     "entryId": 1201,
     "written": null,
     "entryKind": null,
     "sentenceId": null,
     "skipKinds": [],
+    "deckIds": [
+     "general"
+    ],
+    "createdAt": "2026-11-10T08:00:00Z",
+    "extra": {},
+    "version": 3,
+    "updatedAt": "2026-11-12T10:00:00Z",
+    "deletedAt": null
+   },
+   "foreign": true
+  },
+  {
+   "name": "a foreign kind with a hyphen and digits is a kind token",
+   "collection": "cards",
+   "valid": true,
+   "row": {
+    "workspaceId": 7,
+    "id": "c-read-aloud2-1201",
+    "kind": "read-aloud2",
+    "entryId": 1201,
+    "written": null,
+    "entryKind": null,
+    "sentenceId": null,
+    "skipKinds": [],
+    "deckIds": [
+     "general"
+    ],
+    "createdAt": "2026-11-10T08:00:00Z",
+    "extra": {},
+    "version": 3,
+    "updatedAt": "2026-11-12T10:00:00Z",
+    "deletedAt": null
+   },
+   "foreign": true
+  },
+  {
+   "name": "a kind that is not a kind token: upper case",
+   "collection": "cards",
+   "valid": false,
+   "member": "kind",
+   "row": {
+    "workspaceId": 7,
+    "id": "c-Flash-1201",
+    "kind": "Flash",
+    "entryId": 1201,
+    "written": null,
+    "entryKind": null,
+    "sentenceId": null,
+    "skipKinds": [],
+    "deckIds": [
+     "general"
+    ],
+    "createdAt": "2026-11-10T08:00:00Z",
+    "extra": {},
+    "version": 3,
+    "updatedAt": "2026-11-12T10:00:00Z",
+    "deletedAt": null
+   }
+  },
+  {
+   "name": "a kind that is not a kind token: empty",
+   "collection": "cards",
+   "valid": false,
+   "member": "kind",
+   "row": {
+    "workspaceId": 7,
+    "id": "c--1201",
+    "kind": "",
+    "entryId": 1201,
+    "written": null,
+    "entryKind": null,
+    "sentenceId": null,
+    "skipKinds": [],
+    "deckIds": [
+     "general"
+    ],
+    "createdAt": "2026-11-10T08:00:00Z",
+    "extra": {},
+    "version": 3,
+    "updatedAt": "2026-11-12T10:00:00Z",
+    "deletedAt": null
+   }
+  },
+  {
+   "name": "a kind that is not a kind token: 33 characters",
+   "collection": "cards",
+   "valid": false,
+   "member": "kind",
+   "row": {
+    "workspaceId": 7,
+    "id": "c-x-1201",
+    "kind": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "entryId": 1201,
+    "written": null,
+    "entryKind": null,
+    "sentenceId": null,
+    "skipKinds": [],
+    "deckIds": [
+     "general"
+    ],
+    "createdAt": "2026-11-10T08:00:00Z",
+    "extra": {},
+    "version": 3,
+    "updatedAt": "2026-11-12T10:00:00Z",
+    "deletedAt": null
+   }
+  },
+  {
+   "name": "a kind that is not a kind token: punctuation",
+   "collection": "cards",
+   "valid": false,
+   "member": "kind",
+   "row": {
+    "workspaceId": 7,
+    "id": "c-x-1201",
+    "kind": "flash!",
+    "entryId": 1201,
+    "written": null,
+    "entryKind": null,
+    "sentenceId": null,
+    "skipKinds": [],
+    "deckIds": [
+     "general"
+    ],
+    "createdAt": "2026-11-10T08:00:00Z",
+    "extra": {},
+    "version": 3,
+    "updatedAt": "2026-11-12T10:00:00Z",
+    "deletedAt": null
+   }
+  },
+  {
+   "name": "skipKinds on a foreign-kind card",
+   "collection": "cards",
+   "valid": false,
+   "member": "skipKinds",
+   "row": {
+    "workspaceId": 7,
+    "id": "c-flash-1201",
+    "kind": "flash",
+    "entryId": 1201,
+    "written": null,
+    "entryKind": null,
+    "sentenceId": null,
+    "skipKinds": [
+     "tone"
+    ],
     "deckIds": [
      "general"
     ],
@@ -936,6 +1108,59 @@
     "skipKinds": [
      "tone",
      "tone"
+    ],
+    "deckIds": [
+     "general"
+    ],
+    "createdAt": "2026-11-10T08:00:00Z",
+    "extra": {},
+    "version": 3,
+    "updatedAt": "2026-11-12T10:00:00Z",
+    "deletedAt": null
+   }
+  },
+  {
+   "name": "a duplicate foreign kind in skipKinds",
+   "collection": "cards",
+   "valid": false,
+   "member": "skipKinds",
+   "row": {
+    "workspaceId": 7,
+    "id": "c-vocab-1201",
+    "kind": "vocab",
+    "entryId": 1201,
+    "written": null,
+    "entryKind": null,
+    "sentenceId": null,
+    "skipKinds": [
+     "flash",
+     "flash"
+    ],
+    "deckIds": [
+     "general"
+    ],
+    "createdAt": "2026-11-10T08:00:00Z",
+    "extra": {},
+    "version": 3,
+    "updatedAt": "2026-11-12T10:00:00Z",
+    "deletedAt": null
+   }
+  },
+  {
+   "name": "skipKinds member that is not a kind token",
+   "collection": "cards",
+   "valid": false,
+   "member": "skipKinds",
+   "row": {
+    "workspaceId": 7,
+    "id": "c-vocab-1201",
+    "kind": "vocab",
+    "entryId": 1201,
+    "written": null,
+    "entryKind": null,
+    "sentenceId": null,
+    "skipKinds": [
+     "Not a kind"
     ],
     "deckIds": [
      "general"
@@ -1267,6 +1492,25 @@
    }
   },
   {
+   "name": "card types: reverse and cloze, then a foreign kind token kept (contract 60)",
+   "collection": "deckSettings",
+   "valid": true,
+   "row": {
+    "workspaceId": 7,
+    "deckId": "general",
+    "cardTypes": [
+     "reverse",
+     "cloze",
+     "flash"
+    ],
+    "newOrder": null,
+    "extra": {},
+    "version": 3,
+    "updatedAt": "2026-11-12T10:00:00Z",
+    "deletedAt": null
+   }
+  },
+  {
    "name": "an always-on kind as a card type",
    "collection": "deckSettings",
    "valid": false,
@@ -1276,6 +1520,43 @@
     "deckId": "general",
     "cardTypes": [
      "vocab"
+    ],
+    "newOrder": null,
+    "extra": {},
+    "version": 3,
+    "updatedAt": "2026-11-12T10:00:00Z",
+    "deletedAt": null
+   }
+  },
+  {
+   "name": "an own kind (read) as a card type",
+   "collection": "deckSettings",
+   "valid": false,
+   "member": "cardTypes",
+   "row": {
+    "workspaceId": 7,
+    "deckId": "general",
+    "cardTypes": [
+     "read"
+    ],
+    "newOrder": null,
+    "extra": {},
+    "version": 3,
+    "updatedAt": "2026-11-12T10:00:00Z",
+    "deletedAt": null
+   }
+  },
+  {
+   "name": "a card type that is not a kind token",
+   "collection": "deckSettings",
+   "valid": false,
+   "member": "cardTypes",
+   "row": {
+    "workspaceId": 7,
+    "deckId": "general",
+    "cardTypes": [
+     "reverse",
+     "Flash"
     ],
     "newOrder": null,
     "extra": {},

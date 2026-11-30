@@ -90,7 +90,9 @@ the topic ideas, the export's). A journal row without a workspace is dropped by 
 ### The keyed-row codec (`study-rows.json`)
 
 `FromLegacy(key, data)` reads a keyed row exactly as the v0.3.0 web parsers did (key/payload agreement,
-`deckIds` cleaned to unique strings, `skipKinds`/`cardTypes` to known kinds in kind order, limits only at
+`deckIds` cleaned to unique strings, `skipKinds`/`cardTypes` to known kinds in kind order followed by the foreign kind
+tokens once each as given (contract 60: a card of a foreign kind is carried verbatim too, `cards/README.md`
+"Unknown card kinds"; a kind that is not a kind token is still `unreadable`), limits only at
 `version: 1`, members beyond a source or order variant dropped). A row the v0.3.0 parsers ignored is
 `unreadable` (and so is a card whose `entryId` is not an integer in `1..2^53-1`; a `sentenceId` that is not
 one stays in `extra`, since the v0.3.0 web read such a card). `ToLegacy` writes the keyed object back; deck

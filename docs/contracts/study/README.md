@@ -73,12 +73,17 @@ carries `workspaceId`, `version`, `updatedAt` (the server write stamp; the pull 
 ```
 
 Decode rules (`rows.json`): an unknown top-level member, a missing key, a wrong type, an `extra` that is not
-an object, an `entryId`/`sentenceId` that is not an integer in `1..2^53-1`, a `read` card without `sentenceId` (#184), an unknown kind, `skipKinds` on a
-non-vocab card, a duplicate in `deckIds`, `skipKinds` or `cardTypes`, a source or order outside its variants,
+an object, an `entryId`/`sentenceId` that is not an integer in `1..2^53-1`, a `read` card without `sentenceId` (#184), a kind that is
+not a kind token, `skipKinds` on a non-vocab card, a known kind outside `skipKinds`' or `cardTypes`' kinds, a duplicate in
+`deckIds`, `skipKinds` or `cardTypes`, a source or order outside its variants,
 a limit outside `0..9999`, a weight list that is not 21 numbers and an `updatedAt` that is not an RFC 3339 time or is the zero time (`0001-01-01T00:00:00Z`) are invalid. The server checks structure
 only: FSRS weight ranges stay a client rule (a set outside the ts-fsrs ranges is unusable = default weights;
 the rule and its cases are `scheduler/fsrs.json`).
 On push `version` is ignored and may be left out, and `deletedAt` may be left out (= live).
+A **foreign kind** (a kind token, `^[a-z][a-z0-9-]{0,31}$`, that is not a known kind: a newer client's) is valid as a
+card's `kind` and in `skipKinds` and `cardTypes` (after the known kinds, in the order given); the server keeps it
+verbatim and a client skips and protects such a card (`cards/README.md`, "Unknown card kinds"; cases marked
+`foreign` decode on the server and are protected, not loaded, by a client).
 
 `extra` holds every member the typed shape does not carry, verbatim (a newer client's member, or a known
 member whose stored value the typed shape cannot carry, under its own name). `extra` must not carry a

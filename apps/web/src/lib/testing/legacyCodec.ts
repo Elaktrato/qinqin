@@ -14,6 +14,7 @@ import {
 	type StudyRow,
 	type StudyRowBody
 } from '$lib/studycore/rows';
+import { CARD_KINDS, OPT_IN_KINDS, isForeignKind, isKindToken } from '$lib/studycore/types';
 
 type Obj = Record<string, unknown>;
 
@@ -32,7 +33,7 @@ export function legacyFamily(key: string): StudyCollection | null {
 	return null;
 }
 
-const KINDS = ['vocab', 'sentence', 'writing', 'tone', 'reverse', 'cloze'];
+const KINDS: readonly string[] = CARD_KINDS;
 const MAX_ID = 2 ** 53 - 1;
 
 function isRecord(v: unknown): v is Obj {
@@ -43,8 +44,12 @@ function entryInt(v: unknown): number | null {
 	return typeof v === 'number' && Number.isInteger(v) && v >= 1 && v <= MAX_ID ? v : null;
 }
 
-function kindsOf(v: unknown, allowed: string[]): string[] | null {
-	return Array.isArray(v) ? allowed.filter((k) => v.includes(k)) : null;
+// The allowed kinds in kind order, then the foreign kind tokens once each as given (contract 60).
+function kindsOf(v: unknown, allowed: readonly string[]): string[] | null {
+	if (!Array.isArray(v)) return null;
+	const out = allowed.filter((k) => v.includes(k));
+	for (const k of v) if (isForeignKind(k) && !out.includes(k)) out.push(k);
+	return out;
 }
 
 function take(o: Obj, name: string): { has: boolean; v: unknown } {
@@ -87,7 +92,7 @@ export function fromLegacy(key: string, data: unknown): { collection: StudyColle
 			const id = str('id');
 			const kind = str('kind');
 			const createdAt = str('createdAt');
-			if (id === null || kind === null || createdAt === null || !KINDS.includes(kind)) return null;
+			if (id === null || kind === null || createdAt === null || !isKindToken(kind)) return null;
 			if (key !== `card:${id}`) return null;
 			const entryId = entryInt(o.entryId);
 			if (entryId === null || !Array.isArray(o.deckIds)) return null;
@@ -135,7 +140,7 @@ export function fromLegacy(key: string, data: unknown): { collection: StudyColle
 		case 'deckSettings': {
 			const deckId = str('deckId');
 			if (deckId === null || deckId === '' || key !== `deckcfg:${deckId}`) return null;
-			const body: Obj = { deckId, cardTypes: kindsOf(o.cardTypes, ['reverse', 'cloze']) ?? [], newOrder: null };
+			const body: Obj = { deckId, cardTypes: kindsOf(o.cardTypes, OPT_IN_KINDS) ?? [], newOrder: null };
 			for (const n of ['deckId', 'cardTypes', 'updatedAt']) delete o[n];
 			const no = take(o, 'newOrder');
 			if (no.has) {

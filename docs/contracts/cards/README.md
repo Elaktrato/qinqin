@@ -33,7 +33,28 @@ Fixture: `card-ids.json` (`kind`, `entryId`, `sentenceId?`, `id`, `cardKey`, `vi
 - A vocab row may carry `skipKinds: [kind]` (non-vocab kinds the learner removed for that word); duplicates union it.
 - Mastery counts only `vocab, sentence, writing, tone`. Reverse, cloze and read count as reviews for XP
   (`reverse` 10, `cloze` 15, `read` 15), streaks, heatmap and the optimizer.
-- Old clients ignore unknown card kinds and read an unknown review mode as `vocab`.
+- Clients skip card kinds they do not know (below) and read an unknown review mode as `vocab`.
+
+## Unknown card kinds (contract 60)
+
+A **kind token** is `^[a-z][a-z0-9-]{0,31}$`; a kind token that is not one of a version's kinds is a **foreign kind**
+(a newer client's). Fixtures: `study/rows.json` (cases marked `foreign`), `sync/unreadable-rows.json` (`expect.foreign`,
+`expect.kept`), `backup/study-rows.json`.
+
+- **The server** stores, pulls, backs up and restores a card of a foreign kind verbatim: the kind rules (a read card's
+  `sentenceId`) are those of the known kinds, and `skipKinds` stays a vocab member. A kind that is not a kind token is
+  still invalid.
+- **`skipKinds` and `cardTypes`** may hold foreign kinds: the known kinds first in kind order, then the foreign ones in
+  the order given; a duplicate, a known kind outside the list's kinds (`vocab` in either, `read` as a card type) or a
+  value that is not a kind token is invalid. A client reads the known ones and **writes the foreign ones back
+  unchanged** after them whenever it writes that row (web `StudyCard.keptSkipKinds`, `DeckSettings.keptCardTypes`).
+- **A client** treats a card row that is readable but for a foreign kind as **protected, not counted**: it never
+  reaches the card list (no plan, count, view or statistic sees it), no write replaces it, no new card takes its id
+  (`sync/` "Reading rows"), and it is not part of the unreadable-rows notice. Its reviews still count as reviews of
+  mode `vocab` for EXP and the streak (the review rule above).
+- **Before contract 60** a card of an unknown kind, and a row whose `skipKinds` or `cardTypes` name one, were
+  unreadable rows (`sync/` "Reading rows", #167): skipped, protected, counted in the notice. Such clients still behave
+  so; nothing they do drops or rewrites the row.
 
 ## Burying (`burying.json`)
 

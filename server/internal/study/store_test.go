@@ -185,7 +185,7 @@ func TestApplyBumpsVersionAndRefusesInvalid(t *testing.T) {
 		}
 	}
 	bad := card(t, 7, "c2", 1).(*rows.Card)
-	bad.Kind = "flash"
+	bad.Kind = "Flash!" // not a kind token (a foreign kind such as "flash" is valid, contract 60)
 	if _, err := study.Apply(context.Background(), sqlDB, 1, bad, time.Now(), false); err == nil {
 		t.Error("invalid row applied")
 	}

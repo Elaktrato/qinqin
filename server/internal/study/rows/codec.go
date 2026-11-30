@@ -143,7 +143,9 @@ func uniqueStrings(raw json.RawMessage) ([]string, bool) {
 }
 
 // kindsOf is the web's cleanCardTypes / cleanSkipKinds: the allowed kinds
-// the list holds, in kind order.
+// the list holds, in kind order, then its foreign kind tokens once each in
+// the order given (contract 60: a newer client's kind is carried, never
+// dropped); anything else is dropped.
 func kindsOf(raw json.RawMessage, allowed []string) ([]string, bool) {
 	list, ok := value(raw).([]any)
 	if !ok {
@@ -152,6 +154,11 @@ func kindsOf(raw json.RawMessage, allowed []string) ([]string, bool) {
 	out := []string{}
 	for _, k := range allowed {
 		if slices.Contains(list, any(k)) {
+			out = append(out, k)
+		}
+	}
+	for _, v := range list {
+		if k, isStr := v.(string); isStr && IsForeignKind(k) && !slices.Contains(out, k) {
 			out = append(out, k)
 		}
 	}
@@ -196,7 +203,8 @@ func cardFromLegacy(key string, o object) (Row, error) {
 	id, ok1 := o.str("id")
 	kind, ok2 := o.str("kind")
 	createdAt, ok3 := o.str("createdAt")
-	if !ok1 || !ok3 || !ok2 || !slices.Contains(CardKinds, kind) {
+	// A foreign kind (a newer client's, contract 60) is read and written back verbatim.
+	if !ok1 || !ok3 || !ok2 || !IsKindToken(kind) {
 		return nil, unreadable(key, "id, kind or createdAt")
 	}
 	if key != cardPrefix+id {
