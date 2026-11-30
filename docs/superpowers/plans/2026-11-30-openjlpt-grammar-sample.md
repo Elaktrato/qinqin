@@ -4,6 +4,8 @@ Plan: `docs/superpowers/plans/2026-11-30-openjlpt.md`, Task B. Pack: `plugins/da
 
 Each point below is written **exactly as the app shows it**: the title (OpenJLPT's pattern), the summary (its meaning), the pattern block (its formation, one line per alternative), the explanation (a "Reading:" line when the pattern has kanji, then OpenJLPT's notes), and the examples (sentence, kana reading, translation). **[Bold brackets]** mark the part highlighted in the accent colour (the pattern where it occurs exactly once in the sentence). These lessons have no fill-the-gap answers: practice and review are word order only. The romaji and tags of OpenJLPT are not shown.
 
+Regenerated 2026-11-30 after the teacher review (two native-Japanese teacher agents, verdict: ship after fixes): highlights take the longest alternative, formation lines are split only into whole forms, two translations are corrected (`toki-3`, `mono-ka-3`), and the overlap table changed (see the plan's Task B notes, "Teacher review").
+
 Reviewers: please judge (1) whether each sentence, reading and translation is natural and correct, (2) whether the level fits, (3) whether the highlighted part is the grammar point, (4) whether the overlap with qinqin's own lesson (where named) really is the same point, and (5) for points without a link, whether one of qinqin's lessons does teach the same point.
 
 ## How the two packs show together
@@ -18,10 +20,10 @@ Reviewers: please judge (1) whether each sentence, reading and translation is na
 |---|---|---|---|---|
 | N5 | 81 | 61 | 6 | 14 |
 | N4 | 98 | 54 | 12 | 32 |
-| N3 | 101 | 51 | 13 | 37 |
+| N3 | 101 | 51 | 14 | 36 |
 | N2 | 123 | 54 | 6 | 63 |
-| N1 | 123 | 70 | 1 | 52 |
-| All | 526 | 290 | 38 | 198 |
+| N1 | 123 | 69 | 1 | 53 |
+| All | 526 | 289 | 39 | 198 |
 
 Points linked to a qinqin lesson of another level (they keep their own row):
 
@@ -49,6 +51,7 @@ Points linked to a qinqin lesson of another level (they keep their own row):
 | N3 | 〜ものだ (`mono-da`) | ものだ: that is how things are; used to; one should (`n2-mono-da`) | N2 |
 | N3 | 〜ことだ (`koto-da`) | ことだ: the best thing to do is (`n2-kotoda`) | N2 |
 | N3 | 〜ような / 〜ように（like） (`you-na-you-ni-like`) | ようだ and みたいだ: it seems, it looks like (`n4-you-mitai`) | N4 |
+| N3 | 〜ところに / 〜ところへ / 〜ところを (`tokoro-ni-tokoro-e-tokoro-o`) | ところを: at a moment when, while someone is in a situation (`n1-tokoro-wo`) | N1 |
 | N3 | 〜たら〜た (`tara-ta`) | たら: if, when, after (`n4-tara`) | N4 |
 | N3 | 〜ないことはない (`nai-koto-wa-nai`) | ないことはない: it is not impossible, but … (`n2-nai-koto-wa-nai`) | N2 |
 | N3 | 〜てしょうがない / 〜てしかたがない (`te-shou-ga-nai-te-shikata-ga-nai`) | てしょうがない / てたまらない / てならない: unbearably, can’t help feeling (`n2-te-tamaranai`) | N2 |
@@ -66,9 +69,9 @@ Points linked to a qinqin lesson of another level (they keep their own row):
 | N2 | 〜とは限らない (`to-wa-kagiranai`) | とは限らない: not necessarily, not always (`n3-towa-kagiranai`) | N3 |
 | N1 | 〜(よ)うものなら (`you-mono-nara`) | ものなら: if only one could; if you dare (`n2-mono-nara`) | N2 |
 
-Medium-confidence links (the curators' doubt): `kurai-gurai` → `n3-hodo-kurai`, `kute-de` → `n5-te-linking`, `you-ga-you-to` → `n1-ouga-maiga`, `beku-shite` → `n1-beku`.
+Medium-confidence links: `kurai-gurai` → `n3-hodo-kurai`, `kute-de` → `n5-te-linking`, `you-ga-you-to` → `n1-ouga-maiga`, `tokoro-ni-tokoro-e-tokoro-o` → `n1-tokoro-wo` (added by the teacher review; `beku-shite` → `n1-beku` was removed: a different meaning of the same form).
 
-## The sample (27 points)
+## The sample (28 points)
 
 ### Level N5 · First sentences
 
@@ -150,10 +153,7 @@ In the list: No row of its own: inside the row of qinqin's lesson **ませんか
 
 Pattern:
 
-> Verb-plain
-> i-Adj
-> na-Adj
-> Noun + でしょう
+> Verb-plain / i-Adj / na-Adj / Noun + でしょう
 
 Typical of weather forecasts. Said with rising intonation, it asks the listener to agree. Plain form: だろう (N4).
 
@@ -249,10 +249,7 @@ In the list: No row of its own: inside the row of qinqin's lesson **てしまう
 
 Pattern:
 
-> Verb-plain
-> i-Adj + そうだ
-> na-Adj + だ + そうだ
-> Noun + だ + そうだ
+> Verb-plain / i-Adj + そうだ / na-Adj + だ + そうだ / Noun + だ + そうだ
 
 Attaches to full plain forms, unlike the 'looks like' そうだ, which attaches to stems. It has no past or negative form.
 
@@ -301,10 +298,7 @@ In the list: Own row under the "Japanese grammar points (OpenJLPT)" subheading o
 
 Pattern:
 
-> Verb-plain
-> i-Adj
-> na-Adj + な
-> Noun + の + とき
+> Verb-plain / i-Adj / na-Adj + な / Noun + の + とき
 
 The verb's tense shows the order: 行くとき means before or on the way (the going isn't finished yet); 行ったとき means after arriving. Often written 時 in kanji.
 
@@ -318,7 +312,7 @@ Examples:
    I bought a new bag before my trip to Japan.
 3. 日本へ行った**[とき]**、友達にお土産を買いました。  
    にほんへいったとき、ともだちにおみやげをかいました。  
-   When I went to Japan, I bought souvenirs for my friends there.
+   When I went to Japan, I bought souvenirs there for my friends.
 
 In the list: Own row under the "Japanese grammar points (OpenJLPT)" subheading of its level; no link.
 
@@ -328,10 +322,7 @@ In the list: Own row under the "Japanese grammar points (OpenJLPT)" subheading o
 
 Pattern:
 
-> Verb-plain
-> i-Adj + はずがない
-> na-Adj + な + はずがない
-> Noun + の + はずがない
+> Verb-plain / i-Adj + はずがない / na-Adj + な + はずがない / Noun + の + はずがない
 
 Strong denial based on reasoning. 〜ないはずだ ('should not be') is a milder expectation.
 
@@ -382,8 +373,7 @@ In the list: No row of its own: inside the row of qinqin's lesson **について
 
 Pattern:
 
-> Verb-dict
-> Verb-nai + わけにはいかない
+> Verb-dict / Verb-nai + わけにはいかない
 
 The action is physically possible but ruled out by duty, circumstances or common sense. 〜ないわけにはいかない means 'have to; can't avoid doing'.
 
@@ -482,10 +472,7 @@ In the list: No row of its own: inside the row of qinqin's lesson **ずに and �
 
 Pattern:
 
-> Verb-dict
-> Verb-ta
-> i-Adj
-> na-Adj + な + ものだ
+> Verb-dict / Verb-ta / i-Adj / na-Adj + な + ものだ
 
 Main uses: general truth or natural tendency, a social norm (should), a nostalgic past habit with 〜たものだ, and deep feeling (時間がたつのは早いものだ). Casual: 〜もんだ.
 
@@ -503,6 +490,30 @@ Examples:
 
 In the list: Own row, with the line "Same point as ものだ: that is how things are; used to; one should (Level N2 · Nuance and attitude)"; both lessons list each other under "The same point in other lessons".
 
+#### 〜ところに / 〜ところへ / 〜ところを  (`tokoro-ni-tokoro-e-tokoro-o`, N3)
+
+*just when; at the moment (someone arrives or something interrupts)*
+
+Pattern:
+
+> Verb-dict / Verb-te + いる / Verb-ta + ところに / ところへ / ところを
+
+ところに/へ: something happens or someone arrives at that moment, often interrupting. ところを: the scene is the object of a verb like 見る, 見つかる, 助ける. Set phrase: お忙しいところを.
+
+Examples:
+
+1. 出かけようとしている**[ところに]**、友達から電話がかかってきた。  
+   でかけようとしているところに、ともだちからでんわがかかってきた。  
+   Just as I was about to go out, a friend called.
+2. みんなで君の話をしている**[ところへ]**、ちょうど君が来た。  
+   みんなできみのはなしをしているところへ、ちょうどきみがきた。  
+   Just as we were all talking about you, you showed up.
+3. 授業中にスマホを見ている**[ところを]**、先生に見られてしまった。  
+   じゅぎょうちゅうにスマホをみているところを、せんせいにみられてしまった。  
+   The teacher caught me looking at my phone during class.
+
+In the list: Own row, with the line "Same point as ところを: at a moment when, while someone is in a situation (Level N1 · Mastery)"; both lessons list each other under "The same point in other lessons".
+
 ### Level N2 · Nuance and attitude
 
 #### 〜に基づいて  (`ni-motozuite`, N2)
@@ -511,9 +522,7 @@ In the list: Own row, with the line "Same point as ものだ: that is how things
 
 Pattern:
 
-> Noun + に基づいて
-> Noun + に基づく + Noun
-> Noun + に基づいた + Noun
+> Noun + に基づいて / Noun + に基づく + Noun / Noun + に基づいた + Noun
 
 Reading: 〜にもとづいて
 
@@ -565,9 +574,7 @@ In the list: Own row under the "Japanese grammar points (OpenJLPT)" subheading o
 
 Pattern:
 
-> Noun + に伴って
-> Verb-dict + の + に伴って
-> Noun + に伴う + Noun
+> Noun + に伴って / Verb-dict + の + に伴って / Noun + に伴う + Noun
 
 Reading: 〜にともなって
 
@@ -593,11 +600,7 @@ In the list: Own row under the "Japanese grammar points (OpenJLPT)" subheading o
 
 Pattern:
 
-> Verb-dict
-> Verb-te + いる
-> i-Adj
-> na-Adj + である
-> Noun + である + かぎり
+> Verb-dict / Verb-te + いる / i-Adj / na-Adj + である / Noun + である + かぎり
 
 'As long as' a condition holds, or 'as far as' the limit of knowledge or ability (私の知るかぎり, できるかぎり). Also written 限り. Different from 〜に限り (limited to).
 
@@ -621,9 +624,7 @@ In the list: No row of its own: inside the row of qinqin's lesson **かぎり: a
 
 Pattern:
 
-> Verb-dict
-> i-Adj
-> na-Adj + な + ものか
+> Verb-dict / i-Adj / na-Adj + な + ものか
 
 Strong emotional denial or refusal; not a real question. Conversational form: 〜もんか; polite/feminine: 〜ものですか.
 
@@ -637,7 +638,7 @@ Examples:
    As if I'd give up just because I failed once or twice.
 3. あの人の気持ちなんて、君に分かる**[ものか]**。  
    あのひとのきもちなんて、きみにわかるものか。  
-   As if you could understand how she feels.
+   As if you could understand how that person feels.
 
 In the list: Own row, with the line "Same point as ものか: no way, as if I would (Level N3 · Connected speech)"; both lessons list each other under "The same point in other lessons".
 
@@ -649,10 +650,7 @@ In the list: Own row, with the line "Same point as ものか: no way, as if I wo
 
 Pattern:
 
-> Verb-plain
-> i-Adj
-> na-Adj
-> Noun + とはいえ
+> Verb-plain / i-Adj / na-Adj / Noun + とはいえ
 
 Admits a fact, then says the expected result doesn't fully follow. Can open a sentence ('that said'). More formal than 〜といっても.
 
@@ -692,7 +690,7 @@ Examples:
    もともとむりのあるけいかくだったので、しっぱいすべくしてしっぱいした。  
    It was an unrealistic plan from the start, so it failed as it was bound to.
 
-In the list: No row of its own: inside the row of qinqin's lesson **べく: in order to, with the aim of** (`n1-beku`) as a link after "Also in Japanese grammar points (OpenJLPT):". Both lessons list each other under "The same point in other lessons".
+In the list: Own row under the "Japanese grammar points (OpenJLPT)" subheading of its level; no link.
 
 #### 〜(よ)うが / 〜(よ)うと  (`you-ga-you-to`, N1)
 
@@ -700,11 +698,7 @@ In the list: No row of its own: inside the row of qinqin's lesson **べく: in o
 
 Pattern:
 
-> Verb-volitional + が
-> Verb-volitional + と
-> i-Adj stem + かろうが
-> na-Adj + だろうが
-> Noun + だろうが
+> Verb-volitional + が / Verb-volitional + と / i-Adj stem + かろうが / na-Adj + だろうが / Noun + だろうが
 
 More emphatic than 〜ても; often with question words (何を, どこへ, いくら) or どんなに. The main clause shows the result is unaffected.
 
