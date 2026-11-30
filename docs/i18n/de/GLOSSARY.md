@@ -272,3 +272,6 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font names stay as they are.
 | weakest characters (source) / weak character (count) | Schwächste Zeichen / schwaches Zeichen | the map button: „Schwächste Zeichen üben“ |
 | Focus on (the source legend) | Schwerpunkt | |
 | schedule (in the intro) | der Wiederholungsplan | as study.practice.unchanged |
+| Start focus session (button) | Schwächen üben (as practice.weakest.start) | not „Üben starten“, which belongs to review ahead and cram (#303) |
+| Leeches (source chip) | Problemkarten | as the Leeches filter (#66); the suspended note: „… ist ausgesetzt und wird nicht abgefragt“ |
+| reviewed card (empty state) | bereits wiederholte Karte | |
