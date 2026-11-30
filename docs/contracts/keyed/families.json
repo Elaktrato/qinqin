@@ -18,7 +18,8 @@
   {"key": "widget-options", "prefix": false, "scope": "user-global", "contract": "settings/"},
   {"key": "nav-layout", "prefix": false, "scope": "user-global", "contract": "settings/"},
   {"key": "appearance", "prefix": false, "scope": "user-global", "contract": "themes/"},
-  {"key": "reminders", "prefix": false, "scope": "user-global", "contract": "reminders/"}
+  {"key": "reminders", "prefix": false, "scope": "user-global", "contract": "reminders/"},
+  {"key": "shortcuts", "prefix": false, "scope": "user-global", "contract": "shortcuts/"}
  ],
  "cases": [
   {"name": "a note in a workspace", "key": "note:1201", "scope": "workspace", "accept": true},
@@ -39,6 +40,8 @@
   {"name": "an exact study setup key with more after it", "key": "study-setup:1", "scope": "workspace", "accept": false, "answer": "unknown"},
   {"name": "a typed study key is no keyed row", "key": "card:c-vocab-1", "scope": "workspace", "accept": false, "answer": "unknown"},
   {"name": "a former journal key", "key": "entry:01JD0000000000000000000001", "scope": "workspace", "accept": false, "answer": "unknown"},
+  {"name": "the learner's keyboard shortcuts", "key": "shortcuts", "scope": "user-global", "accept": true},
+  {"name": "keyboard shortcuts in a workspace", "key": "shortcuts", "scope": "workspace", "accept": false, "answer": "scope"},
   {"name": "an unknown key", "key": "knownfilter", "scope": "workspace", "accept": false, "answer": "unknown"}
  ]
 }

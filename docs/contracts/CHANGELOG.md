@@ -5,6 +5,19 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #306 — Keyboard shortcuts: the registry, the keyed row `shortcuts` (contract 55)
+
+- **New folder `shortcuts/`** (`shortcuts.json`; web `lib/shortcuts/*.contract.test.ts`): the registry of every
+  keyboard shortcut (id, scope, default keys, fixed widget conventions, the hint's Alt-in-a-text-field rule), the
+  scopes active together, the written form of a key and how a key press becomes it (Shift exact for letters only,
+  Alt by the physical key, no Ctrl or Meta, IME compositions never), the reserved keys, matching, and the learner's
+  own keys: the user-global keyed row `shortcuts` `{"version": 1, "keys": {"<id>": "<key>"}}`, how it resolves (the
+  learner's key wins over another shortcut's default) and when a remap is refused (`unknown`, `fixed`, `invalid`,
+  `reserved`, `clash` naming the other shortcut).
+- **Suspend (#302, contract 54) is a shortcut:** `study.suspend`, scope `study`, default `S`, remappable.
+- **`keyed/families.json`:** the family `shortcuts` (user-global). No new route: the row syncs, backs up, restores
+  and goes with the account like every keyed row.
+
 ## #302 — suspended cards (contract 54)
 
 - **New fixture `study/suspend.json`** (rule `study/suspend`; README "Suspended cards"): a card is suspended by the

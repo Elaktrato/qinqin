@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { AudioClip, AudioResolution } from '$lib/api/audio';
 import type { Entry } from '$lib/api/types';
-import { autoplayDue, cardAudio, isPlayKey } from './cue';
+import { autoplayDue, cardAudio } from './cue';
 
 const clip = (n: string): AudioClip => ({ url: `/c/${n}.opus`, packId: 'p', license: 'CC0', attribution: 'A', source: '' });
 const entry = { id: 5, language: 'ja', written: '風', readings: [] } as unknown as Entry;
@@ -36,11 +36,4 @@ describe('autoplayDue waits for the recordings', () => {
 	});
 });
 
-describe('isPlayKey', () => {
-	it('is p, either case, without modifiers', () => {
-		expect(isPlayKey({ key: 'p' })).toBe(true);
-		expect(isPlayKey({ key: 'P' })).toBe(true);
-		expect(isPlayKey({ key: 'p', ctrlKey: true })).toBe(false);
-		expect(isPlayKey({ key: 'q' })).toBe(false);
-	});
-});
+// The play key is the registry's `study.play` (lib/shortcuts, docs/contracts/shortcuts/shortcuts.json).

@@ -180,3 +180,35 @@ Five new keys of the Grammar page, read by two native-German teacher agents ("Be
   (orchestrator: keep the rest); the line sits under the deck's numbers, which name the cards.
 - `stats.map.cell` (new in the fix wave, „{char}, {stage}“): the cell label was a hard-coded template; no teacher read
   it (it has no words).
+
+## Keyboard shortcuts (2026-11-30, #306)
+
+The 66 new keys of the `?` overlay, Settings → Keyboard and the study key line, read by two native-German teacher
+agents ("Becker", "Wolf"). Both approved after the should-fixes. Applied (orchestrator's decisions):
+
+- Code, found by Wolf: the refusal of a Ctrl/Meta press printed a hard-coded „Ctrl“. The modifier names are catalogue
+  keys now (`app.shortcuts.key.ctrl` „Strg“, `app.shortcuts.key.meta` „Meta“); Apple devices keep ⌃ ⌘ ⌥ ⇧.
+- Code, found by Wolf: a grade without a key read „…, Taste Keine Taste“ in the grade buttons' accessible names. Four
+  variants without the key part now (`study.session.grade{Next,NextSuggested,Practice,PracticeSuggested}NoKey`).
+- `app.shortcuts.action.grade` (Wolf): it was quoted again inside other messages („Taste für „Mit „Gut“ bewerten“
+  ändern“). Now quote-free „Bewerten: {grade}“ (English "Grade: {grade}").
+- `app.shortcuts.scope.tone` (both): „Ton-Karten“ (glossary).
+- `settings.keyboard.reserved` (both: „Wähl“ → „Wähle“; Wolf: a named key needs an article): „Diese Taste ({key}) ist
+  für den Browser oder das System reserviert. Wähle eine andere.“
+- `settings.keyboard.saved` (Wolf: „… nutzt jetzt Leertaste.“ has no article): „Neue Taste für „{action}“: {key}.“
+- `settings.keyboard.clash` (Wolf, same reason): „Diese Taste ({key}) ist schon für „{other}“ vergeben.“
+- `app.shortcuts.action.closeLookup` (both: a verbal noun can't be closed): Becker's „Wörterbuch-Pop-up schließen“
+  (the reader calls it Pop-up); not Wolf's „Wörterbuchfenster schließen“.
+- `study.session.keysCustom` / `keysCustomNoHelp` (both; Becker's compact form, matching the other key lines):
+  „Tasten: eigene Belegung · {key} zeigt sie“, „Tasten: eigene Belegung · siehe Einstellungen → Tastatur“ (arrow as
+  in the glossary). Not applied: Wolf's sentence forms.
+- `settings.keyboard.intro` (both): no bare „?,“, „Tastenbelegung“, „der aktuellen Ansicht“ (Wolf's word in Becker's
+  sentence).
+- `app.shortcuts.action.help` (both, nit): „Tastenkürzel zeigen“.
+- `settings.keyboard.needsKeyboard` (both, nit): „physische Tastatur“.
+- `settings.keyboard.saveFailed` (Becker, nit): „Deine Tastenbelegung ließ sich nicht speichern. …“
+- `settings.keyboard.resetDone` (both, nit): Wolf's „„{action}“ nutzt wieder die Standardbelegung.“ (an action may
+  have two keys); not Becker's „… ist wieder auf den Standard zurückgesetzt.“
+- `app.shortcuts.scope.choice` (both, nit): Wolf's „Antwortmöglichkeiten“; not Becker's „Antwortauswahl“.
+- `app.shortcuts.noKey`: kept „Keine Taste“ (fine alone, Wolf; it is no longer composed after „Taste“).
+- Glossary: „Tastatur“ added to the Settings tabs row.

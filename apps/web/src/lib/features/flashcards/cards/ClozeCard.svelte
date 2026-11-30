@@ -5,7 +5,8 @@
 	import { onMount } from 'svelte';
 	import type { Entry, Sentence } from '$lib/api/types';
 	import AiTag from '$lib/components/AiTag.svelte';
-	import { choiceForKeyEvent } from '$lib/components/clozeKeys';
+	import { choiceKey, choiceOfKey } from '$lib/shortcuts/choices';
+	import { useShortcuts } from '$lib/shortcuts/store.svelte';
 	import type { CardResult, FlowItem } from '../session/cardFlow';
 	import { normalizeAnswer, suggestClozeGrade, type ClozeMode, type ClozePrompt } from '$lib/exercises/cloze';
 	import Button from '$lib/ui/Button.svelte';
@@ -77,19 +78,15 @@
 
 	// Choose mode: 1–4 pick a choice until the card is answered; then the
 	// digits belong to the grade bar.
+	// The choice keys from the shortcut registry (#306): the scope `choice` while choosing.
+	const shortcuts = useShortcuts();
+	$effect(() => {
+		if (mode === 'choose') return shortcuts.enter('choice');
+	});
+
 	function onWindowKeydown(event: KeyboardEvent): void {
 		if (mode !== 'choose' || outcome !== null || done) return;
-		const index = choiceForKeyEvent(
-			{
-				key: event.key,
-				ctrlKey: event.ctrlKey,
-				metaKey: event.metaKey,
-				altKey: event.altKey,
-				isComposing: isImeKey(event),
-				target: event.target instanceof HTMLElement ? event.target : null
-			},
-			choices.length
-		);
+		const index = isImeKey(event) ? null : choiceOfKey(shortcuts, event, choices.length);
 		if (index === null) return;
 		event.preventDefault();
 		pick(choices[index]);
@@ -137,11 +134,11 @@
 						class:right={finished && choice === prompt.answer}
 						class:wrong={choice === picked && choice !== prompt.answer}
 						disabled={finished}
-						aria-keyshortcuts={String(i + 1)}
+						aria-keyshortcuts={choiceKey(shortcuts, i)?.key}
 						lang={language}
 						onclick={() => pick(choice)}
 					>
-						<kbd aria-hidden="true">{i + 1}</kbd>
+						{#if choiceKey(shortcuts, i)}<kbd aria-hidden="true">{choiceKey(shortcuts, i)?.text}</kbd>{/if}
 						<span>{choice}</span>
 						{#if finished && choice === prompt.answer}<Icon name="check" size="s" />{/if}
 					</button>

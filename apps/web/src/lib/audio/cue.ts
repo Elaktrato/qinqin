@@ -35,11 +35,6 @@ export function autoplayDue(i: {
 	return i.done && i.autoplay && i.ready && i.playedFor !== i.key;
 }
 
-/** isPlayKey is the study key `p` (the session only honours it after the reveal). */
-export function isPlayKey(e: { key: string; ctrlKey?: boolean; metaKey?: boolean; altKey?: boolean }): boolean {
-	return !e.ctrlKey && !e.metaKey && !e.altKey && e.key.toLowerCase() === 'p';
-}
-
 /** preloadClips warms the clip cache of a card that is about to be shown. */
 export function preloadClips(clips: ClipCache, audio: CardAudio | null | undefined): void {
 	for (const clip of audio?.clips ?? []) void clipObjectUrl(clips, clip.url).catch(() => {});

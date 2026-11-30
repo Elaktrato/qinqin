@@ -1,5 +1,7 @@
 <script lang="ts">
 	import { isImeKey } from '$lib/ui/ime';
+	import { ariaKeys } from '$lib/shortcuts/labels';
+	import { useShortcuts } from '$lib/shortcuts/store.svelte';
 	import { t } from '$lib/i18n';
 	import Msg from '$lib/ui/Msg.svelte';
 	import { formatDate } from '$lib/i18n/format';
@@ -137,6 +139,8 @@
 		event.preventDefault();
 		cancelDelete(id);
 	}
+	// The bookmark key as the learner has it (#306).
+	const shortcuts = useShortcuts();
 </script>
 
 <section class="bookmarks" aria-labelledby="bookmarks-heading">
@@ -151,7 +155,7 @@
 		class:remove={here !== null}
 		aria-disabled={!canToggle && !failed}
 		aria-busy={list.saving || list.loading}
-		aria-keyshortcuts="B"
+		aria-keyshortcuts={ariaKeys(shortcuts.keysOf('reader.bookmark'))}
 		aria-describedby={failed ? 'bookmarks-load-error' : 'bookmark-here-hint'}
 		onclick={ontoggle}
 	>
