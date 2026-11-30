@@ -18,6 +18,7 @@ describe('statsOrder', () => {
 			'character-map-summary',
 			'activity-heatmap',
 			'reviews-per-day',
+			'review-forecast',
 			'flashcards-summary',
 			'word-states',
 			'summary-numbers'

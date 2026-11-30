@@ -5,9 +5,7 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## #303 — review ahead and cram: practice events (contract 58)
-
-Renumber on merge: contracts 55–57 (#306, #305, #304) run in parallel.
+## #303 — review ahead and cram: practice events (contract 57)
 
 - **New event type `practice`** (`events/README.md`, Event types and Payloads): an answer in a review-ahead or cram
   session, `{cardId, mode, grade, session: "ahead" | "cram", meta?, replaces?}`. No scheduler reads it; a client
@@ -21,6 +19,30 @@ Renumber on merge: contracts 55–57 (#306, #305, #304) run in parallel.
 - **`events/review-replace.json`**: a link needs both events to be of the same type (two new cases); `practice`
   answers follow the rule among themselves.
 - **`backup/remap.json`**: a `practice` event's `cardId` follows its card on restore like a review's.
+
+## #304 — review forecast (contract 56)
+
+- **New fixture `stats/forecast.json`** (rule `stats/forecast`; `stats/README.md` "The review forecast"): the reviews
+  due on each learner day of the next 7, 30 or 90 days by word state (learning, young, mature), plus the new cards
+  the daily limits admit day by day. A card counts on the learner day of its due instant (before today: today, and
+  overdue; buried today: tomorrow), vacation dates hold nothing (their cards move to the next date), suspended cards
+  are left out, new cards follow `admit()` of `scheduler/daily-limits` from what earlier days left. Derived, never
+  stored; in-app only (no route, no server code).
+- **Widget id `review-forecast`** (Stats, requires flashcards) joins the web registry list in
+  `settings/core-rows.json`; it is not in the default Home layout.
+
+## #306 — Keyboard shortcuts: the registry, the keyed row `shortcuts` (contract 55)
+
+- **New folder `shortcuts/`** (`shortcuts.json`; web `lib/shortcuts/*.contract.test.ts`): the registry of every
+  keyboard shortcut (id, scope, default keys, fixed widget conventions, the hint's Alt-in-a-text-field rule), the
+  scopes active together, the written form of a key and how a key press becomes it (Shift exact for letters only,
+  Alt by the physical key, no Ctrl or Meta, IME compositions never), the reserved keys, matching, and the learner's
+  own keys: the user-global keyed row `shortcuts` `{"version": 1, "keys": {"<id>": "<key>"}}`, how it resolves (the
+  learner's key wins over another shortcut's default) and when a remap is refused (`unknown`, `fixed`, `invalid`,
+  `reserved`, `clash` naming the other shortcut).
+- **Suspend (#302, contract 54) is a shortcut:** `study.suspend`, scope `study`, default `S`, remappable.
+- **`keyed/families.json`:** the family `shortcuts` (user-global). No new route: the row syncs, backs up, restores
+  and goes with the account like every keyed row.
 
 ## #302 — suspended cards (contract 54)
 

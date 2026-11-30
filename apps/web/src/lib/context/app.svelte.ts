@@ -12,6 +12,7 @@ import { createNavLayoutStore, type NavLayoutStore } from '../frame/navLayoutSto
 import { PageFrame } from '../frame/pageFrame.svelte';
 import { InstallPrompt } from '../pwa/installPrompt.svelte';
 import { createThemeStore, type ThemeStore } from '../theme/store.svelte';
+import { ShortcutStore } from '../shortcuts/store.svelte';
 import { Connectivity } from '../pwa/offlineState.svelte';
 import { createWorkerRegistration, type WorkerRegistration } from '../pwa/register.svelte';
 import { Auth, type AuthState } from '$lib/auth/auth.svelte';
@@ -29,6 +30,8 @@ export class AppContext {
 	readonly worker: WorkerRegistration;
 	/** The installed themes, the person's appearance row and the device's light/dark switch. */
 	readonly theme: ThemeStore;
+	/** The learner's keyboard shortcuts (#306): their keys, the screen's scopes, the `?` overlay. */
+	readonly shortcuts = new ShortcutStore();
 	/** The person's phone navigation (bottom bar or side menu). */
 	readonly navLayout: NavLayoutStore;
 	/** The faces of the installed font packs. */

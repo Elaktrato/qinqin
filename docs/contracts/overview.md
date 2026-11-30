@@ -29,6 +29,7 @@ where the rule is implemented today.
 | Features | `features/` (the per-user switches of the four core features) |
 | Version | `version/` (`GET /api/version`, the contract version, the native bridge level and features, the administrator's release check) |
 | Settings | `settings/` (workspace settings keys and their merge; the user-global keyed rows `home-layout`, `activity-view`, `widget-options` and `nav-layout`) |
+| Keyboard | `shortcuts/` (the shortcut registry, keys and matching, the learner's own keys in the `shortcuts` row) |
 | Reminders | `reminders/` (the opt-in `reminders` row, the client's facts, the plan the shell schedules local notifications from, web push routes, the email unsubscribe link) |
 | Data safety | `backup/` (archive format 2, id remapping) |
 | Starter mode | `starter/` (the stage of a word from its own review history, what the front shows at each stage, the `starter` workspace setting, the Starter set format and its routes; builds on `cards/` hints and `images/`) |
@@ -45,7 +46,7 @@ Every folder, in dependency order (this page's sync model and Events sections af
 
 `auth/` → `languages/` → `study-day/` → `packages/` → `yomitan/` → `sync/` → `keyed/` → `features/` → `version/` → `events/` → `study/` → `cards/` → `tones/` → `scheduler/` → `decks/` →
 `levels/` → `frequency/` → `senses/` → `goals/` → `studyplan/` → `weekly/` → `stats/` → `milestones/` → `lemma/` → `segment/` → `reader/` → `library/` → `graded/` → `notes/` → `lookups/` →
-`radicals/` → `strokes/` → `images/` → `aids/` → `starter/` → `topics/` → `journal/` → `grammar/` → `courses/` → `readnext/` → `drills/` → `conjugation/` → `counters/` → `lookalikes/` → `notebook/` → `settings/` → `reminders/` → `themes/` → `fonts/` → `overlays/` → `examples/` → `backup/` → `pwa/` → `addon/` → `i18n/`
+`radicals/` → `strokes/` → `images/` → `aids/` → `starter/` → `topics/` → `journal/` → `grammar/` → `courses/` → `readnext/` → `drills/` → `conjugation/` → `counters/` → `lookalikes/` → `notebook/` → `settings/` → `shortcuts/` → `reminders/` → `themes/` → `fonts/` → `overlays/` → `examples/` → `backup/` → `pwa/` → `addon/` → `i18n/`
 
 ## Sync model
 
@@ -115,7 +116,7 @@ Every folder, in dependency order (this page's sync model and Events sections af
   use `rows` only for the keyed rows below.
 - The keyed study rows (`goals:workspace`, `study-setup`, `study-plan`, `known:*`, `vacation:*`, `milestone:*`), the personal notes (`note:*`,
   `notecfg`), the lookup history (`lookups`, `lookupcfg`) and the user-global UI rows (`home-layout`,
-  `activity-view`, `widget-options`, `nav-layout`, `appearance`) are keyed rows (`keyed/`).
+  `activity-view`, `widget-options`, `nav-layout`, `appearance`, `shortcuts`) are keyed rows (`keyed/`).
 - There are no code plugins (#199, record 0006). Flashcards, the reader, the journal and grammar are core
   features with a per-user switch (`features/`: `GET /api/features`, `PUT /api/features/{id} {enabled}`; the
   pull collection `features`). Switching off only hides the feature in the client; the server never refuses
@@ -189,6 +190,7 @@ fixes the shape.
 | `activity-view` | **user-global** | `{version: 1, scope: "workspace"\|"all", hidden: [activity type]}`; any other version reads as the default | `activity/viewPrefs.ts` | `settings/core-rows.json` |
 | `widget-options` | **user-global** | `{version: 1, "activity-heatmap": {layout: "garden"\|"month"\|"week"}}`; no row, a bad version or an unknown layout = `garden`; a newer version is read leniently; every other key kept on write (top-level and inner); re-read before write | `widgets/options.ts` | `settings/widget-options.json` |
 | `appearance` | **user-global** | `{version: 1, mode: "system"\|"light"\|"dark", light: {theme, accent}, dark: {theme, accent}, corners: "sharp"\|"soft"\|"round", spacing: "compact"\|"comfortable", hanziFont: "sans"\|"serif"\|"kai"}`; no row = the defaults (qinqin Day / Night, azure / cyan); each member falls back on its own; a newer version is read leniently; unknown members kept on write; never validated by the server, never remapped on restore | `theme/appearance.ts` (next run) | `themes/appearance.json` |
+| `shortcuts` | **user-global** | `{version: 1, keys: {"<shortcut id>": "<key>"}}`: the learner's own keyboard keys (#306), one key per remapped shortcut replacing its defaults; unknown ids kept on write and ignored on read; a malformed, reserved, fixed or clashing entry is ignored; no row = the defaults | `lib/shortcuts/bindings.ts` | `shortcuts/shortcuts.json` |
 | Overlays (entry edits) | per user and entry (`user_edits`, not a keyed row); pulled as `overlays` | `{entryId, written: string\|null, readings: [{type, value}]\|null, updatedAt}`; `null` = untouched; server-stamped, last arrival wins | `server/internal/overlay` | `overlays/overlay.json` |
 | Reader library, bookmarks, highlights, book position | written through `/api/library/books/{id}[/bookmarks\|/highlights\|/position]`; pulled as the `books`, `bookmarks`, `highlights` collections of the paged pull (`sync/`), deletions as tombstones from `library_deletions` | see `library/README.md`, `apps/web/src/lib/api/types.ts` (`Bookmark`, `Highlight`) and `server/internal/library` | `features/reader/bookmarks.ts`, `highlights.ts` | `library/rows.json` |
 | `read`, `journal`, `session`, `view` events | workspace (events table, not rows) | see the Events section | `lib/events/eventPayloads.ts` | `events/payloads.json`, `events/activity.json` |

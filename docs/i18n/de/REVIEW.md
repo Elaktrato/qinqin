@@ -180,3 +180,59 @@ Five new keys of the Grammar page, read by two native-German teacher agents ("Be
   (orchestrator: keep the rest); the line sits under the deck's numbers, which name the cards.
 - `stats.map.cell` (new in the fix wave, „{char}, {stage}“): the cell label was a hard-coded template; no teacher read
   it (it has no words).
+
+## Keyboard shortcuts (2026-11-30, #306)
+
+The 66 new keys of the `?` overlay, Settings → Keyboard and the study key line, read by two native-German teacher
+agents ("Becker", "Wolf"). Both approved after the should-fixes. Applied (orchestrator's decisions):
+
+- Code, found by Wolf: the refusal of a Ctrl/Meta press printed a hard-coded „Ctrl“. The modifier names are catalogue
+  keys now (`app.shortcuts.key.ctrl` „Strg“, `app.shortcuts.key.meta` „Meta“); Apple devices keep ⌃ ⌘ ⌥ ⇧.
+- Code, found by Wolf: a grade without a key read „…, Taste Keine Taste“ in the grade buttons' accessible names. Four
+  variants without the key part now (`study.session.grade{Next,NextSuggested,Practice,PracticeSuggested}NoKey`).
+- `app.shortcuts.action.grade` (Wolf): it was quoted again inside other messages („Taste für „Mit „Gut“ bewerten“
+  ändern“). Now quote-free „Bewerten: {grade}“ (English "Grade: {grade}").
+- `app.shortcuts.scope.tone` (both): „Ton-Karten“ (glossary).
+- `settings.keyboard.reserved` (both: „Wähl“ → „Wähle“; Wolf: a named key needs an article): „Diese Taste ({key}) ist
+  für den Browser oder das System reserviert. Wähle eine andere.“
+- `settings.keyboard.saved` (Wolf: „… nutzt jetzt Leertaste.“ has no article): „Neue Taste für „{action}“: {key}.“
+- `settings.keyboard.clash` (Wolf, same reason): „Diese Taste ({key}) ist schon für „{other}“ vergeben.“
+- `app.shortcuts.action.closeLookup` (both: a verbal noun can't be closed): Becker's „Wörterbuch-Pop-up schließen“
+  (the reader calls it Pop-up); not Wolf's „Wörterbuchfenster schließen“.
+- `study.session.keysCustom` / `keysCustomNoHelp` (both; Becker's compact form, matching the other key lines):
+  „Tasten: eigene Belegung · {key} zeigt sie“, „Tasten: eigene Belegung · siehe Einstellungen → Tastatur“ (arrow as
+  in the glossary). Not applied: Wolf's sentence forms.
+- `settings.keyboard.intro` (both): no bare „?,“, „Tastenbelegung“, „der aktuellen Ansicht“ (Wolf's word in Becker's
+  sentence).
+- `app.shortcuts.action.help` (both, nit): „Tastenkürzel zeigen“.
+- `settings.keyboard.needsKeyboard` (both, nit): „physische Tastatur“.
+- `settings.keyboard.saveFailed` (Becker, nit): „Deine Tastenbelegung ließ sich nicht speichern. …“
+- `settings.keyboard.resetDone` (both, nit): Wolf's „„{action}“ nutzt wieder die Standardbelegung.“ (an action may
+  have two keys); not Becker's „… ist wieder auf den Standard zurückgesetzt.“
+- `app.shortcuts.scope.choice` (both, nit): Wolf's „Antwortmöglichkeiten“; not Becker's „Antwortauswahl“.
+- `app.shortcuts.noKey`: kept „Keine Taste“ (fine alone, Wolf; it is no longer composed after „Taste“).
+- Glossary: „Tastatur“ added to the Settings tabs row.
+
+## Review forecast (2026-11-30, #304)
+
+The 21 new keys of the forecast widget (`widgets.forecast.*`, `stats.forecast.*`), read by two native-German teacher
+agents ("Becker", "Wolf"). Two must-fixes (both teachers found both), the rest should-fixes and nits. Applied
+(orchestrator's decisions):
+
+- `stats.forecast.summary` (must-fix, both): it had no full stop, and the widget put `newCards` straight after it in
+  the same paragraph („… 4 heute Dazu kommen …“; English and Japanese the same). Now a full sentence in every language
+  with Wolf's „davon“: „… in den nächsten {days} Tagen, davon {today} heute.“ The widget joins the two sentences per
+  language (code: `joinSentences`, no space after 。).
+- `stats.forecast.overdueAfter` (must-fix, both): „für 3. Dez.“ lacks the article and breaks the glossary's „am“ before
+  a date. Now „Darunter ist/sind # überfällige Karte(n), sie wird/werden nach deinem Urlaub am {day} mitgezählt.“
+  (Becker's „Darunter“, Wolf's „am … mitgezählt“; not Wolf's longer „Unter den Wiederholungen“).
+- `stats.forecast.overdue` (both): parallel: „Darunter ist/sind …, sie wird/werden heute mitgezählt.“
+- `stats.forecast.newCards` (both: „nach deinen Tageslimits“ reads as temporal): Becker's „im Rahmen deiner
+  Tageslimits“; not Wolf's „laut deinen Tageslimits“.
+- `stats.forecast.note` (both: „Plan“ collides with the Lernplan; „stehen“ is loose): Wolf's „Berechnet nach dem
+  heutigen Stand deiner Karten. Jede Wiederholung plant spätere ein, die hier noch nicht zu sehen sind.“
+- `stats.forecast.allVacation` (Wolf, nit: „im … im“): „Du hast den ganzen Zeitraum Urlaub.“ (orchestrator's wording).
+- `study.session.unsuspendedNote` (Wolf, nit, a #302 leftover: the capital „Sie“ after the colon reads like the formal
+  Sie): „Karte wieder aufgenommen – sie erscheint nach der aktuellen Karte noch einmal.“
+- Not applied: `widgets.forecast.title` „Wiederholungsprognose“ (Becker, nit, optional); „Wiederholungsvorschau“ fits
+  360 px and stays.

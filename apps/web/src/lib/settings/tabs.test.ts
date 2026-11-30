@@ -73,12 +73,13 @@ describe('features tab', () => {
 
 describe('account tab', () => {
 	it('is visible to everyone, between AI and Data', () => {
-		expect(visibleSettingsTabs(false)).toEqual(['workspaces', 'layout', 'appearance', 'study', 'features', 'notifications', 'ai', 'account']);
+		expect(visibleSettingsTabs(false)).toEqual(['workspaces', 'layout', 'appearance', 'study', 'keyboard', 'features', 'notifications', 'ai', 'account']);
 		expect(visibleSettingsTabs(true)).toEqual([
 			'workspaces',
 			'layout',
 			'appearance',
 			'study',
+			'keyboard',
 			'features',
 			'notifications',
 			'ai',
@@ -89,6 +90,16 @@ describe('account tab', () => {
 		expect(SETTINGS_TAB_LABELS.account).toBe('Account');
 		expect(parseSettingsTab('account')).toBe('account');
 		expect(settingsTabHref('account')).toBe('/settings?tab=account');
+	});
+});
+
+describe('keyboard tab (#306)', () => {
+	it('is visible to everyone, after Study, and deep-linkable', () => {
+		expect(SETTINGS_TABS.indexOf('keyboard')).toBe(SETTINGS_TABS.indexOf('study') + 1);
+		expect(parseSettingsTab('keyboard')).toBe('keyboard');
+		expect(SETTINGS_TAB_LABELS.keyboard).toBe('Keyboard');
+		expect(settingsTabHref('keyboard')).toBe('/settings?tab=keyboard');
+		expect(settingsTitleParts('keyboard', null)).toEqual(['Keyboard', 'Settings']);
 	});
 });
 

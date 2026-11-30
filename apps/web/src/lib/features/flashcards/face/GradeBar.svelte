@@ -13,6 +13,8 @@
 	import { t } from '$lib/i18n';
 	import { longInterval, shortInterval } from '../session/intervalText';
 	import type { ReviewGrade } from '$lib/studycore/types';
+	import { keyLabel } from '$lib/shortcuts/labels';
+	import { useShortcuts } from '$lib/shortcuts/store.svelte';
 
 	type Source = 'click' | 'activation';
 
@@ -39,17 +41,35 @@
 		{ grade: 4, key: 'easy', label: t('study.grade.easy') }
 	];
 
+	const shortcuts = useShortcuts();
+	/** The learner's key for a grade (#306), as it reads; null when the grade has no key. */
+	function keyOf(grade: ReviewGrade): string | null {
+		const keys = shortcuts.keysOf(`study.grade.${grade}`);
+		return keys.length > 0 ? keyLabel(keys[0]).spoken : null;
+	}
+
 	function nameOf(grade: ReviewGrade, label: string): string {
 		const isSuggested = suggested === grade;
+		const key = keyOf(grade);
 		if (intervals === null) {
+			if (key === null) {
+				return isSuggested
+					? t('study.session.gradePracticeSuggestedNoKey', { grade: label })
+					: t('study.session.gradePracticeNoKey', { grade: label });
+			}
 			return isSuggested
-				? t('study.session.gradePracticeSuggested', { grade: label, key: grade })
-				: t('study.session.gradePractice', { grade: label, key: grade });
+				? t('study.session.gradePracticeSuggested', { grade: label, key })
+				: t('study.session.gradePractice', { grade: label, key });
 		}
 		const when = longInterval(intervals[grade]);
+		if (key === null) {
+			return isSuggested
+				? t('study.session.gradeNextSuggestedNoKey', { grade: label, when })
+				: t('study.session.gradeNextNoKey', { grade: label, when });
+		}
 		return isSuggested
-			? t('study.session.gradeNextSuggested', { grade: label, when, key: grade })
-			: t('study.session.gradeNext', { grade: label, when, key: grade });
+			? t('study.session.gradeNextSuggested', { grade: label, when, key })
+			: t('study.session.gradeNext', { grade: label, when, key });
 	}
 </script>
 

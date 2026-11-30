@@ -14,7 +14,11 @@
 	import { activate, canSound, headwordClips } from '$lib/audio/button';
 	import { withShownWritten } from '$lib/features/flashcards/cards/cardView';
 	import { readAudioSettings } from '$lib/audio/settings';
-	import { autoplayDue, cardAudio, isPlayKey, preloadClips } from '$lib/audio/cue';
+	import { autoplayDue, cardAudio, preloadClips } from '$lib/audio/cue';
+	import { useShortcutScope } from '$lib/shortcuts/store.svelte';
+	import { suspendedNote } from '$lib/features/flashcards/session/suspendNote';
+	import { ariaKeys, keyLabel } from '$lib/shortcuts/labels';
+	import { SHORTCUTS } from '$lib/shortcuts/registry';
 	import { getSchemeEntries, getSchemes } from '$lib/api/schemes';
 	import type { Entry, EntryBase, SegmentMatch, Sentence } from '$lib/api/types';
 	import ClozeCard from '$lib/features/flashcards/cards/ClozeCard.svelte';
@@ -145,7 +149,24 @@ import type { Run } from '$lib/studycore/vacation';
 	const session = useSession();
 	const app = useApp();
 
-	const GRADE_KEYS: Record<string, ReviewGrade> = { '1': 1, '2': 2, '3': 3, '4': 4 };
+	// The session's keys come from the shortcut registry (#306): the learner's own keys, else the defaults.
+	const shortcuts = useShortcutScope('study');
+	useShortcutScope('study.flip', shortcuts);
+	useShortcutScope('study.grade', shortcuts);
+	const GRADES: readonly ReviewGrade[] = [1, 2, 3, 4];
+	/** gradeOfKey: the grade a key press gives (study.grade.1–4), or undefined. */
+	function gradeOfKey(event: KeyboardEvent): ReviewGrade | undefined {
+		return GRADES.find((grade) => shortcuts.matches(`study.grade.${grade}`, event));
+	}
+	// The key line describes the default keys; with the learner's own keys it points to the overlay.
+	const STUDY_SCOPES = new Set(['study', 'study.flip', 'study.grade', 'study.tone', 'study.tiles', 'choice']);
+	const ownKeys = $derived(
+		SHORTCUTS.some((s) => STUDY_SCOPES.has(s.scope) && !s.fixed && shortcuts.keysOf(s.id).join(' ') !== s.keys.join(' '))
+	);
+	const ownKeysLine = $derived.by(() => {
+		const help = shortcuts.keysOf('global.help');
+		return help.length > 0 ? t('study.session.keysCustom', { key: keyLabel(help[0]).text }) : t('study.session.keysCustomNoHelp');
+	});
 	const GRADE_NAMES: Record<ReviewGrade, string> = {
 		1: t('study.grade.again'),
 		2: t('study.grade.hard'),
@@ -1204,7 +1225,7 @@ import type { Run } from '$lib/studycore/vacation';
 			if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
 			buryNote = '';
 			queue = suspendInQueue(queue, index);
-			gradedMessage = t('study.session.suspendedNote');
+			gradedMessage = suspendedNote(shortcuts.keysOf('study.back'));
 			ensureEntry(queue[index]);
 			await tick();
 			faceHeading?.focus();
@@ -1477,22 +1498,22 @@ import type { Run } from '$lib/studycore/vacation';
 	 * tones), then 1–4 grade. The runner never handles a key before then.
 	 */
 	function onKeydown(event: KeyboardEvent): void {
+		// The registry refuses held, handled, composing and Ctrl/Meta presses (lib/shortcuts).
 		if (event.defaultPrevented || event.repeat) return;
-		if (event.metaKey || event.ctrlKey || event.altKey) return;
 		// Back (#131): Z steps back, Escape returns; never into a field or a card's input.
 		if (!blocksGradeKeys(event.target)) {
-			if ((event.key === 'z' || event.key === 'Z') && steps.length > 0 && !grading) {
+			if (shortcuts.matches('study.back', event) && steps.length > 0 && !grading) {
 				event.preventDefault();
 				void goBack();
 				return;
 			}
-			if (event.key === 'Escape' && viewing !== null) {
+			if (shortcuts.matches('study.leave', event) && viewing !== null) {
 				event.preventDefault();
 				void leaveBack();
 				return;
 			}
-			// Suspend (#302): S, before or after the answer.
-			if ((event.key === 's' || event.key === 'S') && canSuspend) {
+			// Suspend (#302): S (study.suspend), before or after the answer.
+			if (shortcuts.matches('study.suspend', event) && canSuspend) {
 				event.preventDefault();
 				void suspendCurrent();
 				return;
@@ -1500,7 +1521,7 @@ import type { Run } from '$lib/studycore/vacation';
 		}
 		if (viewing !== null) {
 			if (blocksGradeKeys(event.target) || viewing.suspended === true) return;
-			const value = GRADE_KEYS[event.key];
+			const value = gradeOfKey(event);
 			if (value !== undefined) {
 				event.preventDefault();
 				void regrade(value);
@@ -1512,7 +1533,7 @@ import type { Run } from '$lib/studycore/vacation';
 
 		if (!done) {
 			if (!revealsOnKey(current.item.kind) || isInteractive(event.target)) return;
-			if (event.key === ' ' || event.key === 'Enter') {
+			if (shortcuts.matches('study.reveal', event)) {
 				event.preventDefault();
 				revealByKey();
 			}
@@ -1520,13 +1541,13 @@ import type { Run } from '$lib/studycore/vacation';
 		}
 
 		if (blocksGradeKeys(event.target)) return;
-		if (isPlayKey(event) && canSound(currentAudio)) {
+		if (shortcuts.matches('study.play', event) && canSound(currentAudio)) {
 			// Only after the reveal: this branch is past the `!done` return.
 			event.preventDefault();
 			playCurrent();
 			return;
 		}
-		const value = GRADE_KEYS[event.key];
+		const value = gradeOfKey(event);
 		if (value !== undefined) {
 			event.preventDefault();
 			void submitGrade(value, 'key-digit');
@@ -1657,7 +1678,7 @@ import type { Run } from '$lib/studycore/vacation';
 			<div class="actions">
 				<Button variant="primary" href={safeFrom(config.from)} onclick={(e: MouseEvent) => backToStudy(e, false)}>{t('study.session.done')}</Button>
 				{#if steps.length > 0}
-					<Button aria-keyshortcuts="z" onclick={() => void goBack()}>{t('study.session.regrade.summaryBack')}</Button>
+					<Button aria-keyshortcuts={ariaKeys(shortcuts.keysOf('study.back'))} onclick={() => void goBack()}>{t('study.session.regrade.summaryBack')}</Button>
 				{/if}
 			</div>
 		</Section>
@@ -1683,7 +1704,9 @@ import type { Run } from '$lib/studycore/vacation';
 					})
 				: t('study.session.count', { position: queueProgress.position, total: queueProgress.total })}
 			done={shownDone && shownCard !== null}
-			keys={viewing !== null
+			keys={ownKeys
+				? ownKeysLine
+				: viewing !== null
 				? viewing.suspended === true
 					? t('study.session.suspendedKeys')
 					: t('study.session.regrade.keys')
@@ -1762,7 +1785,7 @@ import type { Run } from '$lib/studycore/vacation';
 					<Button
 						variant="plain"
 						aria-label={t('study.session.regrade.backLabel')}
-						aria-keyshortcuts="z"
+						aria-keyshortcuts={ariaKeys(shortcuts.keysOf('study.back'))}
 						disabled={grading || backAt === 0}
 						onclick={() => void goBack()}>{t('study.session.regrade.back')}</Button
 					>
@@ -1775,7 +1798,7 @@ import type { Run } from '$lib/studycore/vacation';
 					<Button
 						variant="plain"
 						aria-label={t('study.session.suspendLabel')}
-						aria-keyshortcuts="s"
+						aria-keyshortcuts={ariaKeys(shortcuts.keysOf('study.suspend'))}
 						disabled={!canSuspend}
 						onclick={() => void suspendCurrent()}>{t('study.session.suspend')}</Button
 					>

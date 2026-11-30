@@ -10,6 +10,7 @@ export const STATS_ORDER: readonly string[] = [
 	'word-states',
 	'flashcards-summary',
 	'reviews-per-day',
+	'review-forecast',
 	'activity-heatmap',
 	'character-map-summary',
 	'reading-time'

@@ -7,6 +7,7 @@ import { t } from '$lib/i18n';
 import { ApiError } from '$lib/api/client';
 import { bookmarkAt, bookmarkName, type Bookmark } from './bookmarks';
 import { apiErrorMessage } from './errors';
+import { defaultMatcher } from '$lib/shortcuts/bindings';
 
 export interface BookmarkApi {
 	list(bookId: number): Promise<Bookmark[]>;
@@ -246,14 +247,17 @@ export interface KeyLike {
 }
 
 /**
- * bookmarkKey says whether a keydown is the bookmark shortcut: a plain
- * `b` (Caps Lock allowed, no modifiers, not held, not part of an IME
- * composition), not while typing into a field and not with a lookup popup
- * open.
+ * bookmarkKey says whether a keydown is the bookmark shortcut
+ * (`reader.bookmark`, default a plain `b`, Caps Lock allowed; the registry
+ * refuses modifiers, held keys and IME compositions), not while typing into a
+ * field and not with a lookup popup open.
  */
-export function bookmarkKey(e: KeyLike, ctx: { typing: boolean; popupOpen: boolean }): boolean {
-	if (e.key !== 'b' && e.key !== 'B') return false;
-	if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return false;
-	if (e.repeat || e.isComposing || e.defaultPrevented) return false;
+export function bookmarkKey(
+	e: KeyLike,
+	ctx: { typing: boolean; popupOpen: boolean; matches?: (e: KeyLike) => boolean }
+): boolean {
+	if (!(ctx.matches ?? isBookmarkDefault)(e)) return false;
 	return !ctx.typing && !ctx.popupOpen;
 }
+// The registry's `reader.bookmark` with its default key (#306); the reader passes the learner's.
+const isBookmarkDefault = defaultMatcher('reader.bookmark');

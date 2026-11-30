@@ -188,7 +188,7 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font names stay as they are.
 | Recognise / Recall / Type / Write / Read (Scripts modes) | Erkennen / Abrufen / Tippen / Schreiben / Lesen | „Erinnern“ needs „sich“ or an object; „Abrufen“ is the learning term |
 | part / component (character search) | der Bestandteil | „Radikale und Bestandteile“ |
 | declare / declaration (known words) | angeben / die Angabe | „Deine Angaben“ |
-| Settings tabs | Konto, Admin, KI, Darstellung, Daten, Funktionen, Layout, Mitteilungen, Lernen, Arbeitsbereiche | in running text „Einstellungen, Konto“ or „Einstellungen → Daten“ as the English |
+| Settings tabs | Konto, Admin, KI, Darstellung, Daten, Funktionen, Layout, Mitteilungen, Lernen, Tastatur, Arbeitsbereiche | in running text „Einstellungen, Konto“ or „Einstellungen → Daten“ as the English |
 | notification(s) | die Mitteilung(en) | short (iOS/Android DE); web push = Web-Push |
 | reminder / quiet hours | die Erinnerung / die Ruhezeiten | |
 | daily limits | die Tageslimits | |

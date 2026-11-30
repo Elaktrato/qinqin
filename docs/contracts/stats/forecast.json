@@ -1,0 +1,200 @@
+{
+  "version": 1,
+  "rule": "stats/forecast",
+  "note": "Hand-derived from README.md \"The review forecast\". Each card gives its derived schedule ({due, state, stability}; null = never reviewed), so the rule does not depend on FSRS. `decks` are the existing decks besides `general`; `limits` the workspace's limit rows (absent field = fall back, null = unlimited, defaults 20 new / 200 reviews); `newDone` today's used new-card count per deck; `buried` the cards a sibling buried today; `vacation` the workspace's merged runs as known today. `expect.days` lists only the days with something on them (every other day of the horizon is all zero); `expect.vacation` the vacation dates inside the horizon.",
+  "cases": [
+    {
+      "name": "due days, later today, overdue and the horizon edge",
+      "note": "Today is 2026-11-30 in Europe/Berlin (UTC+1), horizon 7 days: 2026-11-30 .. 2026-12-06. a is overdue (counted on today and in overdue), b is a learning step due at 21:00 local today, c is due at 00:30 local on 1 December (23:30 UTC on 30 November), d at 23:59:59 local on the last day, e at local midnight after it (outside), f is suspended (left out).",
+      "now": "2026-11-30T09:00:00Z",
+      "zone": "Europe/Berlin",
+      "days": 7,
+      "decks": [],
+      "limits": { "workspace": null, "decks": {} },
+      "newDone": {},
+      "vacation": [],
+      "buried": [],
+      "cards": [
+        { "id": "a", "deckIds": ["general"], "createdAt": "2026-01-01T00:00:00Z", "schedule": { "due": "2026-11-20T08:00:00Z", "state": 2, "stability": 30 } },
+        { "id": "b", "deckIds": ["general"], "createdAt": "2026-01-02T00:00:00Z", "schedule": { "due": "2026-11-30T20:00:00Z", "state": 1, "stability": 0.4 } },
+        { "id": "c", "deckIds": ["general"], "createdAt": "2026-01-03T00:00:00Z", "schedule": { "due": "2026-11-30T23:30:00Z", "state": 2, "stability": 5 } },
+        { "id": "d", "deckIds": ["general"], "createdAt": "2026-01-04T00:00:00Z", "schedule": { "due": "2026-12-06T22:59:59Z", "state": 2, "stability": 10 } },
+        { "id": "e", "deckIds": ["general"], "createdAt": "2026-01-05T00:00:00Z", "schedule": { "due": "2026-12-06T23:00:00Z", "state": 2, "stability": 10 } },
+        { "id": "f", "deckIds": ["general"], "createdAt": "2026-01-06T00:00:00Z", "suspended": true, "schedule": { "due": "2026-11-30T08:00:00Z", "state": 2, "stability": 40 } }
+      ],
+      "expect": {
+        "overdue": 1,
+        "vacation": [],
+        "days": {
+          "2026-11-30": { "learning": 1, "young": 0, "mature": 1, "new": 0 },
+          "2026-12-01": { "learning": 0, "young": 1, "mature": 0, "new": 0 },
+          "2026-12-06": { "learning": 0, "young": 1, "mature": 0, "new": 0 }
+        }
+      }
+    },
+    {
+      "name": "a daylight saving change inside the horizon",
+      "note": "America/New_York; today 2027-03-12, horizon 2027-03-12 .. 2027-03-18; clocks go forward on 14 March (UTC-5 to UTC-4). a: 04:30 UTC on 14 March is 23:30 EST on 13 March. b: 04:30 UTC on 15 March is 00:30 EDT on 15 March (it would be 23:30 on 14 March at the old offset). c: 03:59:59 UTC on 19 March is the last second of 18 March (EDT); d at 04:00 UTC is midnight of 19 March, outside. Stability 25 is mature.",
+      "now": "2027-03-12T15:00:00Z",
+      "zone": "America/New_York",
+      "days": 7,
+      "decks": [],
+      "limits": { "workspace": null, "decks": {} },
+      "newDone": {},
+      "vacation": [],
+      "buried": [],
+      "cards": [
+        { "id": "a", "deckIds": ["general"], "createdAt": "2027-01-01T00:00:00Z", "schedule": { "due": "2027-03-14T04:30:00Z", "state": 2, "stability": 25 } },
+        { "id": "b", "deckIds": ["general"], "createdAt": "2027-01-02T00:00:00Z", "schedule": { "due": "2027-03-15T04:30:00Z", "state": 2, "stability": 25 } },
+        { "id": "c", "deckIds": ["general"], "createdAt": "2027-01-03T00:00:00Z", "schedule": { "due": "2027-03-19T03:59:59Z", "state": 2, "stability": 25 } },
+        { "id": "d", "deckIds": ["general"], "createdAt": "2027-01-04T00:00:00Z", "schedule": { "due": "2027-03-19T04:00:00Z", "state": 2, "stability": 25 } }
+      ],
+      "expect": {
+        "overdue": 0,
+        "vacation": [],
+        "days": {
+          "2027-03-13": { "learning": 0, "young": 0, "mature": 1, "new": 0 },
+          "2027-03-15": { "learning": 0, "young": 0, "mature": 1, "new": 0 },
+          "2027-03-18": { "learning": 0, "young": 0, "mature": 1, "new": 0 }
+        }
+      }
+    },
+    {
+      "name": "vacation days ahead hold nothing and admit no new cards",
+      "note": "UTC; today 2026-11-30, vacation 2 and 3 December. New-card limit 2 a day, one already used today: today admits n1, 1 December n2 and n3, the vacation days none, 4 December n4 and n5. a is overdue (today); b is due on 4 December. A day's new cards are counted apart from its reviews.",
+      "now": "2026-11-30T12:00:00Z",
+      "zone": "UTC",
+      "days": 7,
+      "decks": [],
+      "limits": { "workspace": { "new": 2 }, "decks": {} },
+      "newDone": { "general": 1 },
+      "vacation": [{ "start": "2026-12-02", "end": "2026-12-03" }],
+      "buried": [],
+      "cards": [
+        { "id": "a", "deckIds": ["general"], "createdAt": "2026-01-01T00:00:00Z", "schedule": { "due": "2026-11-25T10:00:00Z", "state": 2, "stability": 3 } },
+        { "id": "b", "deckIds": ["general"], "createdAt": "2026-01-02T00:00:00Z", "schedule": { "due": "2026-12-04T10:00:00Z", "state": 2, "stability": 4 } },
+        { "id": "n1", "deckIds": ["general"], "createdAt": "2026-02-01T00:00:00Z", "schedule": null },
+        { "id": "n2", "deckIds": ["general"], "createdAt": "2026-02-02T00:00:00Z", "schedule": null },
+        { "id": "n3", "deckIds": ["general"], "createdAt": "2026-02-03T00:00:00Z", "schedule": null },
+        { "id": "n4", "deckIds": ["general"], "createdAt": "2026-02-04T00:00:00Z", "schedule": null },
+        { "id": "n5", "deckIds": ["general"], "createdAt": "2026-02-05T00:00:00Z", "schedule": null }
+      ],
+      "expect": {
+        "overdue": 1,
+        "vacation": ["2026-12-02", "2026-12-03"],
+        "days": {
+          "2026-11-30": { "learning": 0, "young": 1, "mature": 0, "new": 1 },
+          "2026-12-01": { "learning": 0, "young": 0, "mature": 0, "new": 2 },
+          "2026-12-04": { "learning": 0, "young": 1, "mature": 0, "new": 2 }
+        }
+      }
+    },
+    {
+      "name": "today on vacation moves the overdue cards to the first day after it",
+      "note": "UTC; today 2026-11-30 is inside the run 29 November .. 1 December. a (overdue since 25 November, young) and b (relearning, due 1 December: a hand-made schedule, the study clock would never place it there) move to 2 December, the first date that is not a vacation date; a still counts as overdue. The one new card waits for 2 December too.",
+      "now": "2026-11-30T12:00:00Z",
+      "zone": "UTC",
+      "days": 7,
+      "decks": [],
+      "limits": { "workspace": { "new": 5 }, "decks": {} },
+      "newDone": {},
+      "vacation": [{ "start": "2026-11-29", "end": "2026-12-01" }],
+      "buried": [],
+      "cards": [
+        { "id": "a", "deckIds": ["general"], "createdAt": "2026-01-01T00:00:00Z", "schedule": { "due": "2026-11-25T10:00:00Z", "state": 2, "stability": 3 } },
+        { "id": "b", "deckIds": ["general"], "createdAt": "2026-01-02T00:00:00Z", "schedule": { "due": "2026-12-01T10:00:00Z", "state": 3, "stability": 1.5 } },
+        { "id": "n1", "deckIds": ["general"], "createdAt": "2026-02-01T00:00:00Z", "schedule": null }
+      ],
+      "expect": {
+        "overdue": 1,
+        "vacation": ["2026-11-30", "2026-12-01"],
+        "days": {
+          "2026-12-02": { "learning": 1, "young": 1, "mature": 0, "new": 1 }
+        }
+      }
+    },
+    {
+      "name": "a card buried today counts on tomorrow",
+      "note": "UTC; today 2026-11-30. b is due today but buried (a sibling was answered today): it counts on 1 December. c is buried too but due on 3 December: burying only moves today's cards.",
+      "now": "2026-11-30T12:00:00Z",
+      "zone": "UTC",
+      "days": 7,
+      "decks": [],
+      "limits": { "workspace": null, "decks": {} },
+      "newDone": {},
+      "vacation": [],
+      "buried": ["b", "c"],
+      "cards": [
+        { "id": "a", "deckIds": ["general"], "createdAt": "2026-01-01T00:00:00Z", "schedule": { "due": "2026-11-30T10:00:00Z", "state": 2, "stability": 3 } },
+        { "id": "b", "deckIds": ["general"], "createdAt": "2026-01-02T00:00:00Z", "schedule": { "due": "2026-11-30T08:00:00Z", "state": 2, "stability": 3 } },
+        { "id": "c", "deckIds": ["general"], "createdAt": "2026-01-03T00:00:00Z", "schedule": { "due": "2026-12-03T08:00:00Z", "state": 2, "stability": 3 } }
+      ],
+      "expect": {
+        "overdue": 0,
+        "vacation": [],
+        "days": {
+          "2026-11-30": { "learning": 0, "young": 1, "mature": 0, "new": 0 },
+          "2026-12-01": { "learning": 0, "young": 1, "mature": 0, "new": 0 },
+          "2026-12-03": { "learning": 0, "young": 1, "mature": 0, "new": 0 }
+        }
+      }
+    },
+    {
+      "name": "per-deck new-card limits, a card in two decks",
+      "note": "UTC; today 2026-11-30, horizon 3 days. Workspace limit 3 new a day, deck d1 1. Order x1..x6 (by createdAt). Day 1: x1 (d1 full), x2 and x3 refused (d1), x4, x5, x6 (d2 full). Day 2: x2 (d1 full), x3 refused. Day 3: x3 (d1 and d2 both have room).",
+      "now": "2026-11-30T12:00:00Z",
+      "zone": "UTC",
+      "days": 3,
+      "decks": ["d1", "d2"],
+      "limits": { "workspace": { "new": 3 }, "decks": { "d1": { "new": 1 } } },
+      "newDone": {},
+      "vacation": [],
+      "buried": [],
+      "cards": [
+        { "id": "x1", "deckIds": ["d1"], "createdAt": "2026-02-01T00:00:00Z", "schedule": null },
+        { "id": "x2", "deckIds": ["d1"], "createdAt": "2026-02-02T00:00:00Z", "schedule": null },
+        { "id": "x3", "deckIds": ["d1", "d2"], "createdAt": "2026-02-03T00:00:00Z", "schedule": null },
+        { "id": "x4", "deckIds": ["d2"], "createdAt": "2026-02-04T00:00:00Z", "schedule": null },
+        { "id": "x5", "deckIds": ["d2"], "createdAt": "2026-02-05T00:00:00Z", "schedule": null },
+        { "id": "x6", "deckIds": ["d2"], "createdAt": "2026-02-06T00:00:00Z", "schedule": null }
+      ],
+      "expect": {
+        "overdue": 0,
+        "vacation": [],
+        "days": {
+          "2026-11-30": { "learning": 0, "young": 0, "mature": 0, "new": 4 },
+          "2026-12-01": { "learning": 0, "young": 0, "mature": 0, "new": 1 },
+          "2026-12-02": { "learning": 0, "young": 0, "mature": 0, "new": 1 }
+        }
+      }
+    },
+    {
+      "name": "unlimited new cards, the default limit and suspended new cards",
+      "note": "UTC; today 2026-11-30, horizon 2 days. Deck u is unlimited (new: null): all its cards come today. The general deck has no row: the default 20 a day, with 19 used today, admits g1 today and g2 tomorrow. s is suspended and never offered.",
+      "now": "2026-11-30T12:00:00Z",
+      "zone": "UTC",
+      "days": 2,
+      "decks": ["u"],
+      "limits": { "workspace": null, "decks": { "u": { "new": null } } },
+      "newDone": { "general": 19 },
+      "vacation": [],
+      "buried": [],
+      "cards": [
+        { "id": "u1", "deckIds": ["u"], "createdAt": "2026-02-01T00:00:00Z", "schedule": null },
+        { "id": "u2", "deckIds": ["u"], "createdAt": "2026-02-02T00:00:00Z", "schedule": null },
+        { "id": "u3", "deckIds": ["u"], "createdAt": "2026-02-03T00:00:00Z", "schedule": null },
+        { "id": "g1", "deckIds": ["general"], "createdAt": "2026-02-04T00:00:00Z", "schedule": null },
+        { "id": "g2", "deckIds": ["general"], "createdAt": "2026-02-05T00:00:00Z", "schedule": null },
+        { "id": "s", "deckIds": ["u"], "createdAt": "2026-01-01T00:00:00Z", "suspended": true, "schedule": null }
+      ],
+      "expect": {
+        "overdue": 0,
+        "vacation": [],
+        "days": {
+          "2026-11-30": { "learning": 0, "young": 0, "mature": 0, "new": 4 },
+          "2026-12-01": { "learning": 0, "young": 0, "mature": 0, "new": 1 }
+        }
+      }
+    }
+  ]
+}

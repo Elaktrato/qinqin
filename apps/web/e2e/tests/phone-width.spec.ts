@@ -20,7 +20,7 @@ test.use({ viewport: PHONE, hasTouch: true, isMobile: true });
 test.describe.configure({ timeout: 120_000 });
 
 /** The learner's Settings tabs (lib/settings/tabs.ts; Data and Admin are the administrator's). */
-const LEARNER_TABS = ['workspaces', 'layout', 'appearance', 'study', 'features', 'notifications', 'ai', 'account'];
+const LEARNER_TABS = ['workspaces', 'layout', 'appearance', 'study', 'keyboard', 'features', 'notifications', 'ai', 'account'];
 /** The Admin tab's sections (ADMIN_SECTIONS in lib/settings/tabs.ts). */
 const ADMIN_SECTIONS = ['users', 'invites', 'email', 'security', 'backup', 'updates'];
 
@@ -231,6 +231,29 @@ test('the practice choices and a cram session fit a 360 px phone (#303)', async 
 	await dialog.getByRole('button', { name: msg('study.practice.start') }).click();
 	await expect(page.getByText(msg('study.practice.cram'), { exact: true })).toBeVisible();
 	await expectNoSidewaysScroll(page, '/study/session (cram)');
+});
+
+test('the review forecast fits a 360 px phone: 90 days, a long deck name and the table open (#304)', async ({ page, learner }) => {
+	// A deck whose name has no break opportunity, pushed first: the cards' pull wait below covers it too.
+	const stamp = new Date().toISOString();
+	const deckName = 'x'.repeat(60);
+	await learner.api.post('/api/sync/push', {
+		decks: [{ workspaceId: learner.workspaces.ja, id: ulid(Date.now()), name: deckName, createdAt: stamp, source: null, extra: {}, updatedAt: stamp, deletedAt: null }]
+	});
+	await addCards(learner, 'ja', [
+		{ kind: 'vocab', written: '学校', reviewedDaysAgo: 3 },
+		{ kind: 'vocab', written: '本', reviewedDaysAgo: 20 },
+		{ kind: 'vocab', written: '水' }
+	]);
+	await open(page, '/stats');
+	const widget = page.getByRole('region', { name: msg('widgets.forecast.title') });
+	await expect(widget.getByTestId('forecast-summary')).toBeVisible();
+	await expect(widget.getByRole('combobox', { name: msg('stats.forecast.deck') }).locator('option', { hasText: deckName })).toBeAttached();
+	await widget.getByRole('radio', { name: msg('stats.forecast.rangeDays', { count: 90 }) }).check();
+	await expect(widget.locator('.chart [data-day]')).toHaveCount(90);
+	await widget.getByText(msg('stats.forecast.showTable')).click();
+	await expect(widget.getByRole('table', { name: msg('stats.forecast.caption') })).toBeVisible();
+	await expectNoSidewaysScroll(page, '/stats (forecast, 90 days, table open)');
 });
 
 test('a reviewed journal entry and a conversation with follow-up questions fit a 360 px phone (#298)', async ({ page, learner }) => {
