@@ -60,8 +60,8 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font names stay as they are.
 | own sentence | eigener Satz | |
 | cloze | der Lückentext | card type: Lückentext-Karte |
 | reverse card | die Umkehrkarte | |
-| Listening (card type, #135) / Listen (session task) | Hören / die Hören-Karte | infinitive stem like „Schreiben“; compounds as „{kind}-Karte“; same word for the card type and the task. The sound of a word is „Klang“ or „abspielen“, never „Ton“ (that is a tone) |
-| homophones / Sounds the same (listening answer) | Gleich klingend (heading) / gleich klingende Wörter (prose) | works for one word or many; „Homophone“ only in technical text |
+| Listening (card type, #135) / Listen (session task) | Hören / die Hören-Karte | infinitive stem like „Schreiben“; compounds as „Hören-Karte“ (the {kind}-Karte template), also in prose lists („Umkehr-, Lückentext- und Hören-Karten“); same word for the card type and the task. The sound of a word is „Klang“ (verb: „abspielen“), never „Ton“ (that is a tone) |
+| homophones / Sounds the same (listening answer) | Gleich klingende Wörter | heading and prose; works for one word or many; „Homophone“ only in technical text |
 | written form (hint on listening cards) | die Schreibung | the hint label is „Schreibung“ |
 | Word Salad (card type: unscramble a sentence) | Wortsalat | real German idiom for jumbled words, exactly the game; keep capital W as a name |
 | drill | die Übung | „Drill“ sounds military in German; „Konjugationsübung“ |

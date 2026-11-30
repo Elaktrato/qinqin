@@ -103,7 +103,7 @@ describe('ListeningCard without a sound', () => {
 		expect(screen.queryByRole('button', { name: 'Play the word' })).toBeNull();
 		const status = screen.getByRole('status');
 		expect(status.textContent).toContain('No sound for this word on this device');
-		expect(status.textContent).toContain('no recording of this word');
+		expect(status.textContent).toContain('No installed audio pack has a recording of this word');
 		expect(status.textContent).toContain('device voice is switched off');
 		await fireEvent.click(screen.getByRole('button', { name: 'Skip for now' }));
 		expect(onSkip).toHaveBeenCalledTimes(1);
