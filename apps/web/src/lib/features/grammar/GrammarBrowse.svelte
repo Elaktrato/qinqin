@@ -5,7 +5,7 @@
 	import { getSchemes } from '$lib/api/schemes';
 	import { languageLabel } from '$lib/languages';
 	import { formatDate } from '$lib/i18n/format';
-	import { browseSections } from './browse';
+	import { browseView, shortLevelName } from './browse';
 	import { grammarHref } from './route';
 	import { loadReview, type ReviewData } from './review/review';
 	import type { Scheme } from '$lib/api/types';
@@ -40,7 +40,9 @@
 		);
 	});
 
-	const sections = $derived(data === null ? [] : browseSections(data.packs, schemes, data.progress, data.states, now));
+	const view = $derived(data === null ? null : browseView(data.packs, schemes, data.progress, data.states, now));
+	const levels = $derived(view?.levels ?? []);
+	const anchor = (id: string) => `grammar-level-${id}`;
 	const toReview = $derived(data === null ? 0 : data.round.due + data.round.new);
 	// The soonest review of an installed learned point (when nothing is due).
 	const nextReview = $derived.by(() => {
@@ -66,7 +68,7 @@
 		<p class="error" role="alert">{error}</p>
 	{:else if data === null}
 		<p role="status">{t('common.loading')}</p>
-	{:else if sections.length === 0}
+	{:else if levels.length === 0}
 		<p>
 			<Msg key="grammar.none">{#snippet link(text: string)}<a href="/sources">{text}</a>{/snippet}</Msg>
 		</p>
@@ -82,24 +84,30 @@
 				{/if}
 			</Section>
 		{/if}
-		{#each sections as section (section.packId)}
-			<Section title={section.packName}>
-				{#each section.levels as level (level.id)}
-					<h3 class="level">
-						{level.name}
-						{#each level.badges as badge (badge)}<Chip>{badge}</Chip>{/each}
-					</h3>
+		{#if levels.length > 1}
+			<nav class="jump" aria-label={t('grammar.browse.levels')}>
+				{#each levels as level (level.id)}<a href={`#${anchor(level.id)}`}>{shortLevelName(level.name)}</a>{/each}
+			</nav>
+		{/if}
+		{#each levels as level (level.id)}
+			<Section>
+				<h2 class="level" id={anchor(level.id)}>
+					{level.name}
+					{#each level.badges as badge (badge)}<Chip>{badge}</Chip>{/each}
+				</h2>
+				{#each level.groups as group (group.packId)}
+					{#if level.groups.length > 1}<h3 class="pack">{group.packName}</h3>{/if}
 					<ul class="lessons">
-						{#each level.lessons as lesson (lesson.id)}
+						{#each group.lessons as lesson (lesson.id)}
 							<li>
-								<a
-									class="lesson"
-									href={grammarHref({ view: 'lesson', pack: section.packId, lesson: lesson.id })}
-								>
+								<a class="lesson" href={grammarHref({ view: 'lesson', pack: group.packId, lesson: lesson.id })}>
 									<span class="done" aria-hidden="true">{lesson.progress ? '✓' : ''}</span>
 									<span class="text">
 										<span class="title">{lesson.title}</span>
 										<span class="summary">{lesson.summary}</span>
+										{#if lesson.samePoint}
+											<span class="same">{t('grammar.browse.sameAs', { title: lesson.samePoint.title, level: lesson.samePoint.level })}</span>
+										{/if}
 										{#if lesson.review}
 											<span class="status" class:due={lesson.review.due}>
 												{lesson.review.due
@@ -118,15 +126,29 @@
 										</span>
 									{/if}
 								</a>
+								{#if lesson.also.length > 0}
+									<p class="also">
+										<span class="also-label">{t('grammar.browse.alsoIn', { pack: lesson.also[0].packName })}</span>
+										{#each lesson.also as other (other.packId + ':' + other.id)}
+											<a href={grammarHref({ view: 'lesson', pack: other.packId, lesson: other.id })}
+												>{#if other.progress}<span aria-hidden="true">✓ </span><span class="visually-hidden"
+														>{`${t('grammar.browse.done')} `}</span
+													>{/if}{other.title}</a
+											>
+										{/each}
+									</p>
+								{/if}
 							</li>
 						{/each}
 					</ul>
 				{/each}
-				<p class="credits">
-					{section.credits.license} · {section.credits.attribution}
-				</p>
 			</Section>
 		{/each}
+		<Section>
+			{#each view?.credits ?? [] as credit (credit.packId)}
+				<p class="credits">{credit.packName}: {credit.license} · {credit.attribution}</p>
+			{/each}
+		</Section>
 	{/if}
 </div>
 
@@ -142,8 +164,57 @@
 		flex-wrap: wrap;
 		align-items: center;
 		gap: var(--space-2);
-		margin-block: var(--space-4) var(--space-1);
+		margin-block: 0 var(--space-1);
 		font-size: var(--font-size-l);
+		scroll-margin-top: var(--space-6);
+	}
+
+	/* The jump links to each level: a long list on a phone (OpenJLPT plan, Task B). */
+	.jump {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-1) var(--space-3);
+	}
+
+	.jump a {
+		display: inline-flex;
+		align-items: center;
+		min-height: var(--hit);
+	}
+
+	.pack {
+		margin-block: var(--space-3) 0;
+		font-size: var(--font-size-s);
+		font-weight: var(--weight-medium);
+		color: var(--readable-muted);
+	}
+
+	.same {
+		font-size: var(--font-size-s);
+		color: var(--readable-muted);
+	}
+
+	/* The same point in a later pack, inside the row it shares (no row of its own). */
+	.also {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		column-gap: var(--space-3);
+		margin: 0;
+		padding-inline-start: calc(1.25rem + var(--space-3));
+		padding-block-end: var(--space-1);
+		font-size: var(--font-size-s);
+	}
+
+	.also-label {
+		color: var(--readable-muted);
+	}
+
+	.also a {
+		display: inline-flex;
+		align-items: center;
+		min-height: var(--hit);
+		overflow-wrap: anywhere;
 	}
 
 	/* Points are hairline rows, not cards (#106). */
@@ -225,7 +296,7 @@
 	}
 
 	.credits {
-		margin-block: var(--space-4) 0;
+		margin-block: 0 var(--space-2);
 		font-size: var(--font-size-label);
 		color: var(--readable-muted);
 	}

@@ -376,3 +376,58 @@ test('a grammar diagram and a word map fit a 360 px phone, light and dark (#276)
 		await expectNoSidewaysScroll(page, `/entry/${entry} (${scheme}, word map as text)`);
 	}
 });
+
+test('two grammar packs as one list per level fit a 360 px phone (OpenJLPT plan, Task B)', async ({ page, learner }) => {
+	await page.addInitScript((id) => localStorage.setItem('qinqin.workspace', String(id)), learner.workspaces.ja);
+	// The suite installs no grammar pack: qinqin's own lessons and a second pack whose points name them (sameAs).
+	const credits = { version: '1', language: 'ja', notice: '' };
+	const levels = [
+		{ id: 'n5', name: 'Level N5 · First sentences', schemeLevels: [] },
+		{ id: 'n4', name: 'Level N4 · Everyday Japanese', schemeLevels: [] }
+	];
+	const ownLessons = [
+		{ id: 'n5-mashou', level: 'n5', title: 'ませんか, ましょう, ましょうか: inviting and offering', summary: 'V-ます stem + ましょう', examples: 6 },
+		{ id: 'n4-deshou', level: 'n4', title: 'でしょう / だろう: probably, right?', summary: 'plain form + でしょう', examples: 6 }
+	];
+	const ownPack = { ...credits, packId: 'e2e-own', name: 'Japanese grammar (≈ JLPT levels)', license: 'CC-BY-4.0', attribution: 'qinqin tests', levels };
+	const points = {
+		...credits,
+		packId: 'e2e-points',
+		name: 'Japanese grammar points (OpenJLPT)',
+		license: 'CC-BY-SA-4.0',
+		attribution: `OpenJLPT contributors, CC BY-SA 4.0 ${LONG}`,
+		levels,
+		lessons: [
+			{ id: 'mashou', level: 'n5', title: '〜ましょう', summary: "let's (do)", examples: 3, sameAs: ['e2e-own:n5-mashou'] },
+			{ id: 'mashou-ka', level: 'n5', title: '〜ましょうか', summary: 'shall I ...?', examples: 3, sameAs: ['e2e-own:n5-mashou'] },
+			{ id: 'masen-ka', level: 'n5', title: '〜ませんか', summary: "won't you ...?", examples: 3, sameAs: ['e2e-own:n5-mashou'] },
+			{ id: 'deshou', level: 'n5', title: '〜でしょう', summary: 'probably; I think; ..., right?', examples: 3, sameAs: ['e2e-own:n4-deshou'] },
+			{ id: 'nakereba-naranai-nakute-wa-ikenai', level: 'n5', title: '〜なければならない / 〜なくてはいけない', summary: 'must; have to', examples: 3 }
+		]
+	};
+	await page.route(/\/api\/grammar(\?.*)?$/, (route) => route.fulfill({ json: [{ ...ownPack, lessons: ownLessons }, points] }));
+	const lesson = {
+		id: 'n5-mashou',
+		level: 'n5',
+		title: ownLessons[0].title,
+		summary: ownLessons[0].summary,
+		pattern: ['V-ます stem + ませんか', 'V-ます stem + ましょう'],
+		body: ['ましょう invites.'],
+		examples: [{ id: 'e1', text: '一緒に行きましょう。', reading: 'いっしょにいきましょう。', translation: "Let's go together.", focus: 'ましょう', distractors: ['ます', 'でしょう'] }]
+	};
+	const related = points.lessons.slice(0, 3).map((l) => ({ pack: points.packId, packName: points.name, lesson: l.id, level: 'n5', title: l.title }));
+	await page.route(/\/api\/grammar\/e2e-own\/n5-mashou$/, (route) =>
+		route.fulfill({ json: { pack: ownPack, lesson, prev: '', next: 'n4-deshou', related } })
+	);
+
+	await check(page, '/grammar');
+	await expect(page.getByRole('navigation', { name: msg('grammar.browse.levels') })).toBeVisible();
+	await expect(page.getByRole('heading', { name: points.name })).toBeVisible();
+	await expect(page.getByText(msg('grammar.browse.alsoIn', { pack: points.name }))).toBeVisible();
+	await expect(page.getByRole('link', { name: '〜ませんか' })).toBeVisible();
+	await expect(page.getByText(msg('grammar.browse.sameAs', { title: ownLessons[1].title, level: levels[1].name }))).toBeVisible();
+
+	await check(page, '/grammar/e2e-own/n5-mashou');
+	await expect(page.getByRole('heading', { name: msg('grammar.lesson.related') })).toBeVisible();
+	await expect(page.getByRole('link', { name: '〜ましょうか' })).toBeVisible();
+});
