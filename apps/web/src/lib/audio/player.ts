@@ -6,10 +6,14 @@ export interface Player {
 	 * Plays the clips one after the other. A newer play, speak or stop ends
 	 * this one (the promise then resolves quietly). Rejects when a clip
 	 * cannot be played, so the caller can fall back to the device voice.
+	 * `rate` is the playback rate (0.75: slow playback, #229), the pitch kept; default 1.
 	 */
-	play(clips: AudioClip[]): Promise<void>;
-	/** Speaks text with a device voice of lang; false when there is none. onEnd runs when the speech ends or is interrupted. */
-	speak(text: string, lang: string, onEnd?: () => void): boolean;
+	play(clips: AudioClip[], rate?: number): Promise<void>;
+	/**
+	 * Speaks text with a device voice of lang; false when there is none. onEnd runs when the speech ends or is
+	 * interrupted. `rate` scales the voice's normal rate (0.75: slow playback, #229); default 1.
+	 */
+	speak(text: string, lang: string, onEnd?: () => void, rate?: number): boolean;
 	/** Stops whatever is playing, recordings and speech. */
 	stop(): void;
 	readonly playing: boolean;
@@ -108,7 +112,7 @@ export function createPlayer(
 		get playing() {
 			return busy;
 		},
-		async play(clips) {
+		async play(clips, rate = 1) {
 			cancel();
 			if (clips.length === 0) return;
 			el ??= make();
@@ -121,6 +125,10 @@ export function createPlayer(
 					const src = readySrc(clip.url) ?? (await resolveSrc(clip.url));
 					if (current !== mine) return;
 					audio.src = src;
+					// A new source resets the rate to the default one, so both are set after it.
+					audio.defaultPlaybackRate = rate;
+					audio.playbackRate = rate;
+					audio.preservesPitch = true;
 					const ended = waitFor(audio);
 					try {
 						await audio.play();
@@ -138,7 +146,7 @@ export function createPlayer(
 				}
 			}
 		},
-		speak(text, lang, onEnd) {
+		speak(text, lang, onEnd, rate = 1) {
 			if (native !== null) {
 				if (native.state(lang) !== 'ok') return false;
 				cancel();
@@ -152,7 +160,7 @@ export function createPlayer(
 					}
 					onEnd?.();
 				};
-				void native.speak(text, lang).then(end, end);
+				void (rate === 1 ? native.speak(text, lang) : native.speak(text, lang, rate)).then(end, end);
 				return true;
 			}
 			if (!synth || typeof SpeechSynthesisUtterance === 'undefined') return false;
@@ -162,6 +170,7 @@ export function createPlayer(
 			const u = new SpeechSynthesisUtterance(text);
 			u.voice = voice;
 			u.lang = voice.lang;
+			u.rate = rate;
 			busy = true;
 			const mine = {};
 			current = mine;

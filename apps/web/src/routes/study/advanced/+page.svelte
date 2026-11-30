@@ -57,7 +57,8 @@
 		reverse: t('study.setup.info.reverse'),
 		cloze: t('study.setup.info.cloze'),
 		read: t('study.setup.info.read'),
-		listening: t('study.setup.info.listening')
+		listening: t('study.setup.info.listening'),
+		dictation: t('study.setup.info.dictation')
 	};
 
 	// Where "Back to study" returns (?from=, an app path only).

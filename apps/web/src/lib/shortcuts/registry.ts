@@ -54,7 +54,7 @@ export const SHORTCUTS: readonly ShortcutDef[] = [
 	{ id: 'study.grade.2', scope: 'study.grade', keys: ['2'], label: grade(() => t('study.grade.hard')) },
 	{ id: 'study.grade.3', scope: 'study.grade', keys: ['3'], label: grade(() => t('study.grade.good')) },
 	{ id: 'study.grade.4', scope: 'study.grade', keys: ['4'], label: grade(() => t('study.grade.easy')) },
-	{ id: 'study.play', scope: 'study.grade', keys: ['P'], label: () => t('app.shortcuts.action.play') },
+	{ id: 'study.play', scope: 'study.grade', keys: ['P'], field: 'alt', label: () => t('app.shortcuts.action.play') },
 	{ id: 'study.leave', scope: 'study.grade', keys: ['Escape'], fixed: true, label: () => t('app.shortcuts.action.leave') },
 	{ id: 'study.tone.1', scope: 'study.tone', keys: ['1'], label: tone(1) },
 	{ id: 'study.tone.2', scope: 'study.tone', keys: ['2'], label: tone(2) },

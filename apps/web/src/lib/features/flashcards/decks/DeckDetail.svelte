@@ -66,7 +66,8 @@
 		reverse: 'study.cardType.reverse',
 		cloze: 'study.cardType.cloze',
 		read: 'study.cardType.read',
-		listening: 'study.cardType.listening'
+		listening: 'study.cardType.listening',
+		dictation: 'study.cardType.dictation'
 	};
 
 	const data = $derived(store.data);

@@ -9,6 +9,7 @@
     { "kind": "reverse", "entryId": 1201, "id": "c-reverse-1201", "cardKey": "reverse:1201", "virtualId": "companion:reverse:1201" },
     { "kind": "cloze", "entryId": 1201, "sentenceId": 77, "id": "c-cloze-1201", "cardKey": "cloze:1201", "virtualId": "companion:cloze:1201" },
     { "kind": "read", "entryId": 1201, "sentenceId": 77, "id": "c-read-1201", "cardKey": "read:1201:77" },
-    { "kind": "listening", "entryId": 1201, "id": "c-listening-1201", "cardKey": "listening:1201", "virtualId": "companion:listening:1201" }
+    { "kind": "listening", "entryId": 1201, "id": "c-listening-1201", "cardKey": "listening:1201", "virtualId": "companion:listening:1201" },
+    { "kind": "dictation", "entryId": 1202, "id": "c-dictation-1202", "cardKey": "dictation:1202", "virtualId": "companion:dictation:1202" }
   ]
 }

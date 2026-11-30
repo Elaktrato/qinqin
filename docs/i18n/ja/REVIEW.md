@@ -370,3 +370,23 @@ native-Japanese teacher agents ("Sato", "Tanaka"). No must-fix. Applied (orchest
 - Glossary (Tanaka): a note that 苦手を練習 is shared with the Practice page's drills on purpose.
 - Not applied: 「苦手を復習」 throughout (Tanaka, optional), the legend 出題するカード (Sato, optional; 対象 pairs with
   対象外), Sato's emptyText rewrite.
+
+## Dictation (2026-11-30, #229)
+
+The 21 new keys of dictation cards (`flashcards.dictation.*`, `settings.dictation.*`, `study.cardType.dictation`,
+`study.session.kind.dictation`, `study.session.keys.dictation`, `study.setup.info.dictation`) and the four changed
+opt-in lists, read by two native-Japanese teacher agents ("Sato", "Tanaka"). Applied (orchestrator's decisions):
+
+- `flashcards.dictation.typed` (both, must-fix): 「入力した答え」, no あなた (Sato's wording; Tanaka 「自分の入力」).
+- `flashcards.dictation.reading` (Sato should-fix, Tanaka nit): 「発音は合っていますが、表記が違います。」 (聞き取り is the
+  card type).
+- `flashcards.dictation.freeLeft` (both, should-fix): 「あと#回は、ヒントにならずに再生できます。」. With no free replay left
+  (also 0 free before the first play) the card shows `replayHint` instead (a code change, tested: the message parser
+  refuses `=0` branches, so Tanaka's `=0` form is not used).
+- `flashcards.dictation.marks` (both, should-fix): 「#文字中{right}文字が合っています。」, with the full stop.
+- `study.setup.info.dictation` (Tanaka, should-fix): 「単語を聞いて、入力します（単語のみ）。」; the card name 書き取り stays.
+- `settings.dictation.slowNote` (both, nit): 「オンにすると、単語を普通の4分の3の速さで再生します。カードの「普通の速さで再生」をタップすると、1回だけ普通の速さで再生します。」 (普通 throughout, タップ).
+- `settings.dictation.intro` (Sato, nit): 「書き取りカードで、入力する前に単語を再生するときの設定です。」
+- Glossary (both): the Writing card row (手書きカード, never 書き取りカード) and the dictation row (入力, never 書く) refer to
+  each other.
+- Not applied: 読み instead of 発音 in `reading` (Tanaka, nit), その1回だけ (Tanaka, nit).

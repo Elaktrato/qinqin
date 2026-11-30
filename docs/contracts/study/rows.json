@@ -258,6 +258,29 @@
    }
   },
   {
+   "name": "each kind: dictation (#229)",
+   "collection": "cards",
+   "valid": true,
+   "row": {
+    "workspaceId": 7,
+    "id": "c-dictation-1201",
+    "kind": "dictation",
+    "entryId": 1201,
+    "written": null,
+    "entryKind": null,
+    "sentenceId": null,
+    "skipKinds": [],
+    "deckIds": [
+     "general"
+    ],
+    "createdAt": "2026-11-10T08:00:00Z",
+    "extra": {},
+    "version": 3,
+    "updatedAt": "2026-11-12T10:00:00Z",
+    "deletedAt": null
+   }
+  },
+  {
    "name": "skipKinds: listening (#135) among the known kinds, before a foreign one",
    "collection": "cards",
    "valid": true,
@@ -273,6 +296,33 @@
      "tone",
      "cloze",
      "listening",
+     "flash"
+    ],
+    "deckIds": [
+     "general"
+    ],
+    "createdAt": "2026-11-10T08:00:00Z",
+    "extra": {},
+    "version": 3,
+    "updatedAt": "2026-11-12T10:00:00Z",
+    "deletedAt": null
+   }
+  },
+  {
+   "name": "skipKinds: dictation (#229) after listening, before a foreign one",
+   "collection": "cards",
+   "valid": true,
+   "row": {
+    "workspaceId": 7,
+    "id": "c-vocab-1201",
+    "kind": "vocab",
+    "entryId": 1201,
+    "written": null,
+    "entryKind": null,
+    "sentenceId": null,
+    "skipKinds": [
+     "listening",
+     "dictation",
      "flash"
     ],
     "deckIds": [
@@ -1572,6 +1622,26 @@
      "reverse",
      "cloze",
      "listening"
+    ],
+    "newOrder": null,
+    "extra": {},
+    "version": 3,
+    "updatedAt": "2026-11-12T10:00:00Z",
+    "deletedAt": null
+   }
+  },
+  {
+   "name": "card types: dictation (#229) is an opt-in kind, last",
+   "collection": "deckSettings",
+   "valid": true,
+   "row": {
+    "workspaceId": 7,
+    "deckId": "general",
+    "cardTypes": [
+     "reverse",
+     "cloze",
+     "listening",
+     "dictation"
     ],
     "newOrder": null,
     "extra": {},

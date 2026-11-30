@@ -136,7 +136,7 @@
         "type": "practice",
         "payload": {
           "cardId": "c1",
-          "mode": "dictation",
+          "mode": "shadowing",
           "grade": 3,
           "session": "ahead"
         }
