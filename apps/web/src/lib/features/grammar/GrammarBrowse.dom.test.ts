@@ -155,7 +155,7 @@ describe('two packs as one list per level (OpenJLPT plan, Task B)', () => {
 		expect(screen.getByRole('heading', { name: 'More points' })).toBeTruthy();
 		expect(screen.getByText('Also in More points:')).toBeTruthy();
 		expect(screen.getByRole('link', { name: '〜ましょう' }).getAttribute('href')).toBe('/grammar/more/mashou');
-		expect(screen.getByRole('link', { name: /Done:.*〜ませんか/ })).toBeTruthy();
+		expect(screen.getByRole('link', { name: /Practised:.*〜ませんか/ })).toBeTruthy();
 		expect(screen.getByText('Same point as でしょう (Level N4 · Everyday)')).toBeTruthy();
 		const jump = screen.getByRole('navigation', { name: 'Levels' });
 		expect([...jump.querySelectorAll('a')].map((a) => [a.textContent, a.getAttribute('href')])).toEqual([

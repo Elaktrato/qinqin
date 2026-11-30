@@ -1442,7 +1442,7 @@
 	"goals.streak.days": "{count, plural, one {Goal streak: # day} other {Goal streak: # days}}",
 	"grammar.bestScore": "Best score",
 	"grammar.browse.alsoIn": "Also in {pack}:",
-	"grammar.browse.done": "Done:",
+	"grammar.browse.done": "Practised:",
 	"grammar.browse.levels": "Levels",
 	"grammar.browse.sameAs": "Same point as {title} ({level})",
 	"grammar.chooseWorkspace": "Choose a workspace to see its grammar lessons.",

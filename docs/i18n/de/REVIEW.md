@@ -134,3 +134,19 @@ teacher agent read them: look at them in the owner's review.
 Two new keys, each read by both teacher agents (A and B, as above): `practice.conjugation.typeFirst` ("Tippe zuerst die
 Form ein.", OK by both) and `courses.player.testUnavailable` (both proposed "…nicht gestartet, und es wurde nichts
 gespeichert." for "…nicht gestartet und nichts wurde gespeichert."; applied).
+
+## OpenJLPT grammar strings (2026-11-30, v0.9.0 Task B)
+
+Five new keys of the Grammar page, read by two native-German teacher agents ("Becker", "Wolf"):
+
+- `grammar.browse.done`: both: „Erledigt“ claims the lesson is finished, but the check mark only means a practice
+  result exists (and „Fertig“ is an action label nearby). Applied: „Geübt:“ (the English source became "Practised:"
+  for the same reason).
+- `grammar.browse.sameAs`: both: {title} is a full lesson title with its own colon, so German needs „wie in“ and
+  quotation marks; Wolf: the line wraps to three lines at 360 px, so „Punkt“ instead of „Grammatikpunkt“. Applied:
+  „Derselbe Punkt wie in „{title}“ ({level})“.
+- `grammar.lesson.related`: Becker: „Dieser“ points at the point shown; Wolf: the 44-character heading wraps at
+  360 px. Applied (orchestrator's combination): „Dieser Punkt in anderen Lektionen“.
+- `grammar.browse.alsoIn`: Becker (nit) proposed „Auch im Paket {pack}:“. Not applied: the bare pack name already
+  reads well and matches „Aus {pack}“ elsewhere; kept „Auch in {pack}:“.
+- `grammar.browse.levels`: no finding; kept „Stufen“.

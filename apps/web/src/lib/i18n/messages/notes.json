@@ -40,7 +40,7 @@
 	"flashcards.widget.streakDone": "Follows flashcards.widget.streakDays on the same line.",
 	"goals.progress.newCards": "{amount} is today's count; # is the target, which the plural follows (\"32 of 50 new cards today\").",
 	"grammar.browse.alsoIn": "Grammar page, under a lesson row: the same grammar point in another installed pack follows as links (its pattern, e.g. 〜ましょう). {pack} is that pack's name, e.g. \"Japanese grammar points (OpenJLPT)\".",
-	"grammar.browse.done": "Screen-reader prefix before a linked grammar point the learner has already practised (the visible mark is a check mark).",
+	"grammar.browse.done": "Screen-reader prefix before a linked grammar point the learner has practised at least once (the visible mark is a check mark; it means a practice result exists, not that the point is finished or learned).",
 	"grammar.browse.levels": "Label of the row of jump links to each level of the Grammar page (Level N5, Level N4 ...).",
 	"grammar.browse.sameAs": "Grammar page, small line in a lesson row: another installed pack teaches the same point at another level. {title} is that lesson's title, {level} its level name, e.g. \"Level N4 · Everyday Japanese\".",
 	"grammar.lesson.related": "Heading on a grammar lesson above links to the lessons of other installed packs that teach the same point.",

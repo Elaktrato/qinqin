@@ -149,3 +149,17 @@ Two new keys, each read by both teacher agents (A and B, as above): `practice.co
 (「先に活用形を入力してください。」, OK by both) and `courses.player.testUnavailable`: both asked for the passive
 (開始されず / 開始されておらず) instead of 始まらず, and B for 何も instead of 結果も ("nothing was recorded"); applied as
 「…テストは開始されず、何も記録されていません。…」.
+
+## OpenJLPT grammar strings (2026-11-30, v0.9.0 Task B)
+
+Five new keys of the Grammar page, read by two native-Japanese teacher agents ("Sato", "Tanaka") together with the
+OpenJLPT grammar pack:
+
+- `grammar.browse.levels`: both: 「レベル」 breaks the glossary (級 for HSK, JLPT, course and list levels; レベル only
+  for the XP level). Applied: 「級」.
+- `grammar.browse.done`: changed with the English source ("Practised:": the check mark means a practice result
+  exists, not that the point is finished). Applied: 「練習済み：」 (orchestrator's wording; no teacher agent read it).
+- `grammar.browse.sameAs`: Sato (nit) proposed 「「{title}」（{level}）と同じ文法項目です」, since {level} is an English
+  level name and reads heavily first. Not applied (orchestrator: keep as is): 「{level}の「{title}」と同じ文法項目です」.
+- `grammar.browse.alsoIn` (「{pack}にもあります：」) and `grammar.lesson.related` (「ほかのレッスンにある同じ文法項目」):
+  no finding; kept.
