@@ -150,3 +150,33 @@ Five new keys of the Grammar page, read by two native-German teacher agents ("Be
 - `grammar.browse.alsoIn`: Becker (nit) proposed „Auch im Paket {pack}:“. Not applied: the bare pack name already
   reads well and matches „Aus {pack}“ elsewhere; kept „Auch in {pack}:“.
 - `grammar.browse.levels`: no finding; kept „Stufen“.
+
+## Suspended cards (2026-11-30, v0.10.0 #302)
+
+25 new keys (`study.actions.(un)suspended`, `study.session.suspend*`/`unsuspend*`, `entry.study.suspend*`,
+`entry.cards.(un)suspend*`/`showSuspended`, `flashcards.deck.suspendedCount`, `stats.summary.suspended`,
+`stats.map.cellPaused`/`tipPaused`), plus `stats.map.cell` from the fix wave. Read by two native-German teacher agents
+("Becker", "Wolf"); both: ship after fixes, nothing blocking. The term („aussetzen“ / „wieder aufnehmen“ /
+„ausgesetzt“, Anki DE, apart from „zurückstellen“ for burying) had no finding.
+
+- `study.session.suspendLabel`, `entry.study.suspendLabel`: both: „kommt in keiner Wiederholung mehr“ is not
+  idiomatic (Wolf: „kommen“ needs „vor“; Becker proposed „Lernsitzung“). Applied (Wolf's wording): „Sie erscheint
+  nicht mehr in deinen Wiederholungen …“ / „Seine Karten erscheinen nicht mehr in deinen Wiederholungen …“.
+- `entry.study.suspendFailed`: both: one does not „change“ a suspension; the message serves both directions.
+  Applied (Wolf): „Dieses Wort ließ sich nicht aussetzen oder wieder aufnehmen.“
+- `stats.summary.suspended`: both: „zählt … für deine Wiederholungen“ is wrong, German says „zur Trefferquote“; Becker:
+  the capital „Sie zählen“ after the colon reads like formal Sie. Applied (Becker): „… ist ausgesetzt und bleibt bei
+  deinen Wiederholungen und der Trefferquote außen vor.“ (plural „bleiben“).
+- `study.session.suspendedNote`: Wolf: „Mit Z“ gives a phone user nothing to act on; name the visible Back button.
+  Applied, in every language (the English source changed too): „Karte ausgesetzt. Über „Zurück“ (Taste Z) kannst du
+  sie wieder aufnehmen.“
+- `study.session.keysSuspend`: both (nit): „S setzt aus“ evokes a stalling engine. Applied: „{keys} · S setzt die
+  Karte aus“.
+- `stats.map.tipPaused`: Becker (nit): needs the possessive; Wolf (nit): a fragment like the other tip parts. Applied
+  (both combined): „Alle Karten dieses Zeichens ausgesetzt“.
+- `study.session.unsuspendedNote`: Becker (nit): „kommt … noch einmal“ is colloquial. Applied: „Sie erscheint nach der
+  aktuellen Karte noch einmal.“
+- `flashcards.deck.suspendedCount`: Wolf (nit): alone on the deck page „3 ausgesetzt“ lacks a noun. Not applied
+  (orchestrator: keep the rest); the line sits under the deck's numbers, which name the cards.
+- `stats.map.cell` (new in the fix wave, „{char}, {stage}“): the cell label was a hard-coded template; no teacher read
+  it (it has no words).

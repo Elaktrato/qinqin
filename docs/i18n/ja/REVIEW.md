@@ -163,3 +163,31 @@ OpenJLPT grammar pack:
   level name and reads heavily first. Not applied (orchestrator: keep as is): 「{level}の「{title}」と同じ文法項目です」.
 - `grammar.browse.alsoIn` (「{pack}にもあります：」) and `grammar.lesson.related` (「ほかのレッスンにある同じ文法項目」):
   no finding; kept.
+
+## Suspended cards (2026-11-30, v0.10.0 #302)
+
+25 new keys (`study.actions.(un)suspended`, `study.session.suspend*`/`unsuspend*`, `entry.study.suspend*`,
+`entry.cards.(un)suspend*`/`showSuspended`, `flashcards.deck.suspendedCount`, `stats.summary.suspended`,
+`stats.map.cellPaused`/`tipPaused`), plus `stats.map.cell` from the fix wave. Read by two native-Japanese teacher
+agents ("Sato", "Tanaka"); both: ship after fixes, nothing blocking.
+
+- The term: Sato proposed Anki JP's 休止 / 休止を解除 / 休止中 for every key (not 保留, which is bury here), as an owner
+  decision. Not applied (orchestrator ruling, also in the #302 plan): 出題停止 / 出題を再開 / 出題停止中 stays: it
+  explains itself to learners who never used Anki, and both teachers call it clear. Cost if wrong: renaming about 12
+  strings.
+- `study.session.unsuspendedNote`: Sato: もう一度 is the Again button's label; 現在のカード as in
+  `study.session.regrade.return`; pair it with suspendedNote. Applied: 「カードの出題を再開しました。現在のカードの次に出題されます。」
+- `study.session.suspendedNote`: Sato: 「再開できます」 alone can read as resuming the session. Applied, and it now names
+  the visible Back button for phones (orchestrator, every language): 「カードの出題を停止しました。「戻る」（Zキー）で出題を再開できます。」
+- `stats.map.tipPaused`: both: the tip joins noun fragments with ' · ', so no です. Applied: 「すべてのカードが出題停止中」.
+- `stats.summary.suspended`: Sato (should-fix) and Tanaka (nit): one verb for two things (cards are not shown in
+  reviews, and not counted in recall); counter order カード#枚. Applied (Sato's wording):
+  「カード#枚が出題停止中です。復習には出題されず、想起率にも含まれません。」
+- `entry.study.suspendFailed`: Tanaka (should-fix), Sato (nit): 停止 is not 変更-d; the message serves both directions.
+  Applied (Tanaka): 「この単語の出題停止の設定を変更できませんでした。」
+- `study.session.suspendLabel`, `entry.study.suspendLabel`: Tanaka (nit): noun ending + colon + ます mixes styles;
+  「出なくなります」 is the change of state; Sato (nit): name the word's cards. Applied:
+  「このカードの出題を停止します。再開するまで復習に出なくなります。」 / 「この単語のカードの出題を停止します。再開するまで復習に出なくなります。」
+- `study.session.buried` (existing, outside this change): Sato: Anki JP says 今日の学習から除外 for bury and uses 保留 for
+  neither. Not changed here; a follow-up in the #302 plan.
+- `stats.map.cell` (new, 「{char}、{stage}」): the cell label was a hard-coded template with an ASCII comma.
