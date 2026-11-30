@@ -1,0 +1,299 @@
+{
+  "version": 1,
+  "rule": "export/cards",
+  "columns": [
+    "card_id", "entry_id", "kind", "written", "reading", "meaning", "sentence", "sentence_translation", "decks", "tags",
+    "suspended", "created", "state", "due", "interval_days", "stability", "difficulty", "reviews", "lapses",
+    "last_review", "source"
+  ],
+  "apkgKinds": ["vocab", "reverse", "cloze"],
+  "limits": { "maxCards": 50000, "maxBodyBytes": 8388608, "maxReviews": 500000, "ticketSeconds": 60 },
+  "request": [
+    {
+      "name": "with scheduling, a reviewed card sends its schedule, reviews and lapses",
+      "scheduling": true,
+      "row": {
+        "id": "c-vocab-1201",
+        "schedule": { "due": "2026-12-10T09:00:00.000Z", "state": 2, "stability": 12.5, "difficulty": 5.25 },
+        "last": "2026-11-28T09:00:00.000Z",
+        "reviews": 4,
+        "lapses": 1
+      },
+      "expect": {
+        "id": "c-vocab-1201",
+        "schedule": {
+          "state": 2, "due": "2026-12-10T09:00:00.000Z", "stability": 12.5, "difficulty": 5.25,
+          "lastReview": "2026-11-28T09:00:00.000Z", "reviews": 4, "lapses": 1
+        }
+      }
+    },
+    {
+      "name": "with scheduling, a card never reviewed sends no schedule (it exports as new)",
+      "scheduling": true,
+      "row": { "id": "c-cloze-1201", "schedule": null, "last": null, "reviews": 0, "lapses": 0 },
+      "expect": { "id": "c-cloze-1201", "schedule": null }
+    },
+    {
+      "name": "without scheduling only the id goes",
+      "scheduling": false,
+      "row": {
+        "id": "c-vocab-1201",
+        "schedule": { "due": "2026-12-10T09:00:00.000Z", "state": 2, "stability": 12.5, "difficulty": 5.25 },
+        "last": "2026-11-28T09:00:00.000Z",
+        "reviews": 4,
+        "lapses": 1
+      },
+      "expect": { "id": "c-vocab-1201", "schedule": null }
+    }
+  ],
+  "schedule": [
+    {
+      "name": "a review schedule",
+      "value": { "state": 2, "due": "2026-12-10T09:00:00.000Z", "stability": 12.5, "difficulty": 5.25, "lastReview": "2026-11-28T09:00:00Z", "reviews": 4, "lapses": 1 },
+      "valid": true
+    },
+    {
+      "name": "no last review is allowed",
+      "value": { "state": 1, "due": "2026-12-01T09:00:00+01:00", "stability": 0.5, "difficulty": 6, "lastReview": null, "reviews": 1, "lapses": 0 },
+      "valid": true
+    },
+    { "name": "a state outside 0..3", "value": { "state": 4, "due": "2026-12-10T09:00:00Z", "stability": 1, "difficulty": 5, "lastReview": null, "reviews": 1, "lapses": 0 }, "valid": false },
+    { "name": "a fractional state", "value": { "state": 1.5, "due": "2026-12-10T09:00:00Z", "stability": 1, "difficulty": 5, "lastReview": null, "reviews": 1, "lapses": 0 }, "valid": false },
+    { "name": "a due that is no RFC 3339 time", "value": { "state": 2, "due": "2026-12-10", "stability": 1, "difficulty": 5, "lastReview": null, "reviews": 1, "lapses": 0 }, "valid": false },
+    { "name": "a negative stability", "value": { "state": 2, "due": "2026-12-10T09:00:00Z", "stability": -1, "difficulty": 5, "lastReview": null, "reviews": 1, "lapses": 0 }, "valid": false },
+    { "name": "a difficulty above 10", "value": { "state": 2, "due": "2026-12-10T09:00:00Z", "stability": 1, "difficulty": 10.5, "lastReview": null, "reviews": 1, "lapses": 0 }, "valid": false },
+    { "name": "negative reviews", "value": { "state": 2, "due": "2026-12-10T09:00:00Z", "stability": 1, "difficulty": 5, "lastReview": null, "reviews": -1, "lapses": 0 }, "valid": false },
+    { "name": "a bad last review", "value": { "state": 2, "due": "2026-12-10T09:00:00Z", "stability": 1, "difficulty": 5, "lastReview": "yesterday", "reviews": 1, "lapses": 0 }, "valid": false },
+    { "name": "a missing member", "value": { "state": 2, "due": "2026-12-10T09:00:00Z", "stability": 1, "difficulty": 5, "lastReview": null, "reviews": 1 }, "valid": false },
+    { "name": "not an object", "value": "2026-12-10T09:00:00Z", "valid": false }
+  ],
+  "csv": [
+    {
+      "name": "a vocab card: written form, reading and meaning of a shared dictionary; the local dictionary's sense is left out",
+      "note": "decks by name with the client's name for general, tags space-separated in their order, no scheduling: the schedule columns are empty",
+      "scheduling": false,
+      "generalDeck": "General",
+      "decks": [{ "id": "d1", "name": "Money" }],
+      "dictionaries": [
+        { "id": 1, "name": "CC-CEDICT", "license": "CC BY-SA 4.0", "local": false },
+        { "id": 2, "name": "My Yomitan dictionary", "license": "unknown", "local": true }
+      ],
+      "entries": [
+        {
+          "id": 1201, "key": "银行", "written": "银行", "readings": ["yín háng"],
+          "senses": [{ "dictionary": 1, "glosses": ["bank"] }, { "dictionary": 2, "glosses": ["financial institution"] }]
+        }
+      ],
+      "sentences": [],
+      "cards": [
+        {
+          "workspaceId": 7, "id": "c-vocab-1201", "kind": "vocab", "entryId": 1201, "written": "银行", "entryKind": null, "sentenceId": null,
+          "skipKinds": [], "deckIds": ["d1", "general"], "createdAt": "2026-11-01T10:00:00Z", "extra": { "tags": ["finance", "HSK"] },
+          "version": 1, "updatedAt": "2026-11-01T10:00:00Z", "deletedAt": null
+        }
+      ],
+      "schedules": {},
+      "expect": [
+        ["c-vocab-1201", "1201", "vocab", "银行", "yín háng", "bank", "", "", "General; Money", "finance HSK", "false", "2026-11-01T10:00:00Z", "", "", "", "", "", "", "", "", "CC-CEDICT (CC BY-SA 4.0)"]
+      ]
+    },
+    {
+      "name": "with scheduling: a suspended review card and a card never reviewed",
+      "note": "the interval is due minus last review in days; stability and difficulty at most 4 decimals; a card without a schedule is new with 0 reviews and lapses",
+      "scheduling": true,
+      "generalDeck": "General",
+      "decks": [{ "id": "d1", "name": "Money" }],
+      "dictionaries": [{ "id": 1, "name": "CC-CEDICT", "license": "CC BY-SA 4.0", "local": false }],
+      "entries": [{ "id": 1201, "key": "银行", "written": "银行", "readings": ["yín háng"], "senses": [{ "dictionary": 1, "glosses": ["bank"] }] }],
+      "sentences": [],
+      "cards": [
+        {
+          "workspaceId": 7, "id": "c-reverse-1201", "kind": "reverse", "entryId": 1201, "written": null, "entryKind": null, "sentenceId": null,
+          "skipKinds": [], "deckIds": ["d1"], "createdAt": "2026-11-02T10:00:00Z",
+          "extra": { "suspended": { "at": "2026-11-20T00:00:00Z", "reason": "manual" } },
+          "version": 1, "updatedAt": "2026-11-02T10:00:00Z", "deletedAt": null
+        },
+        {
+          "workspaceId": 7, "id": "c-vocab-1201", "kind": "vocab", "entryId": 1201, "written": "银行", "entryKind": null, "sentenceId": null,
+          "skipKinds": [], "deckIds": ["d1"], "createdAt": "2026-11-01T10:00:00Z", "extra": {},
+          "version": 1, "updatedAt": "2026-11-01T10:00:00Z", "deletedAt": null
+        }
+      ],
+      "schedules": {
+        "c-reverse-1201": { "state": 2, "due": "2026-12-10T09:00:00.000Z", "stability": 12.3456789, "difficulty": 5.5, "lastReview": "2026-11-28T09:00:00Z", "reviews": 4, "lapses": 1 }
+      },
+      "expect": [
+        ["c-reverse-1201", "1201", "reverse", "银行", "yín háng", "bank", "", "", "Money", "", "true", "2026-11-02T10:00:00Z", "review", "2026-12-10T09:00:00Z", "12", "12.3457", "5.5", "4", "1", "2026-11-28T09:00:00Z", "CC-CEDICT (CC BY-SA 4.0)"],
+        ["c-vocab-1201", "1201", "vocab", "银行", "yín háng", "bank", "", "", "Money", "", "false", "2026-11-01T10:00:00Z", "new", "", "", "", "", "0", "0", "", "CC-CEDICT (CC BY-SA 4.0)"]
+      ]
+    },
+    {
+      "name": "a headword a local dictionary made: the written form only, unless the learner's own reading is there",
+      "note": "a y: key never exports the local file's readings or senses; the learner's own overlay reading is the learner's",
+      "scheduling": false,
+      "generalDeck": "Allgemein",
+      "decks": [],
+      "dictionaries": [{ "id": 2, "name": "My Yomitan dictionary", "license": "unknown", "local": true }],
+      "entries": [
+        { "id": 9001, "key": "y:積読", "written": "積読", "readings": ["つんどく"], "senses": [{ "dictionary": 2, "glosses": ["buying books and not reading them"] }] },
+        { "id": 9002, "key": "y:木漏れ日", "written": "木漏れ日", "readings": ["こもれび"], "senses": [{ "dictionary": 2, "glosses": ["sunlight through trees"] }], "ownReadings": ["こもれび"] }
+      ],
+      "sentences": [],
+      "cards": [
+        {
+          "workspaceId": 7, "id": "c-vocab-9001", "kind": "vocab", "entryId": 9001, "written": "積読", "entryKind": null, "sentenceId": null,
+          "skipKinds": [], "deckIds": ["general"], "createdAt": "2026-11-03T10:00:00Z", "extra": {},
+          "version": 1, "updatedAt": "2026-11-03T10:00:00Z", "deletedAt": null
+        },
+        {
+          "workspaceId": 7, "id": "c-vocab-9002", "kind": "vocab", "entryId": 9002, "written": null, "entryKind": null, "sentenceId": null,
+          "skipKinds": [], "deckIds": ["general"], "createdAt": "2026-11-03T11:00:00Z", "extra": {},
+          "version": 1, "updatedAt": "2026-11-03T11:00:00Z", "deletedAt": null
+        }
+      ],
+      "schedules": {},
+      "expect": [
+        ["c-vocab-9001", "9001", "vocab", "積読", "", "", "", "", "Allgemein", "", "false", "2026-11-03T10:00:00Z", "", "", "", "", "", "", "", "", ""],
+        ["c-vocab-9002", "9002", "vocab", "木漏れ日", "こもれび", "", "", "", "Allgemein", "", "false", "2026-11-03T11:00:00Z", "", "", "", "", "", "", "", "", ""]
+      ]
+    },
+    {
+      "name": "a pinned reading, readings and glosses capped, formula-looking cells",
+      "note": "extra.reading pins the reading; otherwise up to 4 distinct readings joined by '; '; up to 8 glosses; a cell starting with = + - @ gets a leading apostrophe",
+      "scheduling": false,
+      "generalDeck": "General",
+      "decks": [],
+      "dictionaries": [{ "id": 1, "name": "CC-CEDICT", "license": "CC BY-SA 4.0", "local": false }],
+      "entries": [
+        { "id": 1300, "key": "行", "written": "行", "readings": ["xíng", "háng", "hàng", "héng", "xíng"], "senses": [{ "dictionary": 1, "glosses": ["=to walk", "row", "line", "trade", "profession", "firm", "capable", "OK", "will do", "competent"] }] },
+        { "id": 1301, "key": "加", "written": "加", "readings": ["jiā"], "senses": [{ "dictionary": 1, "glosses": ["to add"] }] }
+      ],
+      "sentences": [],
+      "cards": [
+        {
+          "workspaceId": 7, "id": "c-vocab-1300", "kind": "vocab", "entryId": 1300, "written": "行", "entryKind": null, "sentenceId": null,
+          "skipKinds": [], "deckIds": [], "createdAt": "2026-11-04T10:00:00Z", "extra": { "reading": "háng" },
+          "version": 1, "updatedAt": "2026-11-04T10:00:00Z", "deletedAt": null
+        },
+        {
+          "workspaceId": 7, "id": "c-vocab-1300b", "kind": "vocab", "entryId": 1300, "written": "行", "entryKind": null, "sentenceId": null,
+          "skipKinds": [], "deckIds": [], "createdAt": "2026-11-04T10:00:00Z", "extra": {},
+          "version": 1, "updatedAt": "2026-11-04T10:00:00Z", "deletedAt": null
+        },
+        {
+          "workspaceId": 7, "id": "c-vocab-1301", "kind": "vocab", "entryId": 1301, "written": "+加", "entryKind": null, "sentenceId": null,
+          "skipKinds": [], "deckIds": [], "createdAt": "2026-11-04T10:00:00Z", "extra": { "tags": ["@home"] },
+          "version": 1, "updatedAt": "2026-11-04T10:00:00Z", "deletedAt": null
+        }
+      ],
+      "schedules": {},
+      "expect": [
+        ["c-vocab-1300", "1300", "vocab", "行", "háng", "'=to walk; row; line; trade; profession; firm; capable; OK", "", "", "", "", "false", "2026-11-04T10:00:00Z", "", "", "", "", "", "", "", "", "CC-CEDICT (CC BY-SA 4.0)"],
+        ["c-vocab-1300b", "1300", "vocab", "行", "xíng; háng; hàng; héng", "'=to walk; row; line; trade; profession; firm; capable; OK", "", "", "", "", "false", "2026-11-04T10:00:00Z", "", "", "", "", "", "", "", "", "CC-CEDICT (CC BY-SA 4.0)"],
+        ["c-vocab-1301", "1301", "vocab", "'+加", "jiā", "to add", "", "", "", "'@home", "false", "2026-11-04T10:00:00Z", "", "", "", "", "", "", "", "", "CC-CEDICT (CC BY-SA 4.0)"]
+      ]
+    },
+    {
+      "name": "a read card names its sentence, a cloze card its first sentence that holds the word, with their credits",
+      "note": "sentence and read cards with a sentenceId show that sentence; a cloze card the first of the entry's first 8 non-blank sentences that holds the written form; a sentence card without a sentenceId shows none",
+      "scheduling": false,
+      "generalDeck": "General",
+      "decks": [],
+      "dictionaries": [{ "id": 1, "name": "CC-CEDICT", "license": "CC BY-SA 4.0", "local": false }],
+      "entries": [{ "id": 1201, "key": "银行", "written": "银行", "readings": ["yín háng"], "senses": [{ "dictionary": 1, "glosses": ["bank"] }] }],
+      "sentences": [
+        { "id": 55, "entryId": 1201, "text": "我去银行。", "translation": "I go to the bank.", "credit": "Tatoeba #123 by alice (CC BY 2.0 FR)" },
+        { "id": 56, "entryId": 1201, "text": " ", "translation": "", "credit": "" },
+        { "id": 57, "entryId": 1201, "text": "你好。", "translation": "Hello.", "credit": "" },
+        { "id": 58, "entryId": 1201, "text": "我在银行工作。", "translation": "I work at a bank.", "credit": "" }
+      ],
+      "cards": [
+        {
+          "workspaceId": 7, "id": "c-read-1201", "kind": "read", "entryId": 1201, "written": "银行", "entryKind": null, "sentenceId": 55,
+          "skipKinds": [], "deckIds": [], "createdAt": "2026-11-05T10:00:00Z", "extra": {},
+          "version": 1, "updatedAt": "2026-11-05T10:00:00Z", "deletedAt": null
+        },
+        {
+          "workspaceId": 7, "id": "c-sentence-1201", "kind": "sentence", "entryId": 1201, "written": "银行", "entryKind": null, "sentenceId": null,
+          "skipKinds": [], "deckIds": [], "createdAt": "2026-11-05T10:00:00Z", "extra": {},
+          "version": 1, "updatedAt": "2026-11-05T10:00:00Z", "deletedAt": null
+        },
+        {
+          "workspaceId": 7, "id": "c-cloze-1201", "kind": "cloze", "entryId": 1201, "written": "银行", "entryKind": null, "sentenceId": null,
+          "skipKinds": [], "deckIds": [], "createdAt": "2026-11-05T10:00:00Z", "extra": {},
+          "version": 1, "updatedAt": "2026-11-05T10:00:00Z", "deletedAt": null
+        }
+      ],
+      "schedules": {},
+      "expect": [
+        ["c-read-1201", "1201", "read", "银行", "yín háng", "bank", "我去银行。", "I go to the bank.", "", "", "false", "2026-11-05T10:00:00Z", "", "", "", "", "", "", "", "", "CC-CEDICT (CC BY-SA 4.0); Tatoeba #123 by alice (CC BY 2.0 FR)"],
+        ["c-sentence-1201", "1201", "sentence", "银行", "yín háng", "bank", "", "", "", "", "false", "2026-11-05T10:00:00Z", "", "", "", "", "", "", "", "", "CC-CEDICT (CC BY-SA 4.0)"],
+        ["c-cloze-1201", "1201", "cloze", "银行", "yín háng", "bank", "我去银行。", "I go to the bank.", "", "", "false", "2026-11-05T10:00:00Z", "", "", "", "", "", "", "", "", "CC-CEDICT (CC BY-SA 4.0); Tatoeba #123 by alice (CC BY 2.0 FR)"]
+      ]
+    },
+    {
+      "name": "a missing entry, a deck that is gone and a newer client's card kind",
+      "note": "the written form falls back to the card's snapshot; a deck id without a live deck is left out; a foreign kind is exported verbatim",
+      "scheduling": false,
+      "generalDeck": "General",
+      "decks": [],
+      "dictionaries": [],
+      "entries": [],
+      "sentences": [],
+      "cards": [
+        {
+          "workspaceId": 7, "id": "c-flashy-77", "kind": "flashy", "entryId": 77, "written": "猫", "entryKind": null, "sentenceId": null,
+          "skipKinds": [], "deckIds": ["gone"], "createdAt": "2026-11-06T10:00:00Z", "extra": {},
+          "version": 1, "updatedAt": "2026-11-06T10:00:00Z", "deletedAt": null
+        }
+      ],
+      "schedules": {},
+      "expect": [
+        ["c-flashy-77", "77", "flashy", "猫", "", "", "", "", "", "", "false", "2026-11-06T10:00:00Z", "", "", "", "", "", "", "", "", ""]
+      ]
+    }
+  ],
+  "cloze": [
+    { "name": "the first sentence that holds the written form, its first occurrence", "written": "银行", "meaning": "bank", "sentences": ["我去学校。", "银行在银行旁边。", "我去银行。"], "expect": "{{c1::银行}}在银行旁边。" },
+    { "name": "no sentence holds it: the meaning is the hint", "written": "银行", "meaning": "bank", "sentences": ["你好。"], "expect": "{{c1::银行::bank}}" },
+    { "name": "no sentence and no meaning", "written": "银行", "meaning": "", "sentences": [], "expect": "{{c1::银行}}" },
+    { "name": "HTML is escaped", "written": "银行", "meaning": "bank", "sentences": ["<b>银行</b> & co"], "expect": "&lt;b&gt;{{c1::银行}}&lt;/b&gt; &amp; co" },
+    { "name": "only the first 8 non-blank sentences are candidates", "written": "银行", "meaning": "bank", "sentences": ["a", "", "b", "c", "d", "e", "f", "g", "h", "银行"], "expect": "{{c1::银行::bank}}" },
+    { "name": "cloze markers in the hint become spaces", "written": "银行", "meaning": "a::b}}c{{d", "sentences": [], "expect": "{{c1::银行::a b c d}}" }
+  ],
+  "revlog": [
+    {
+      "name": "learn, review, relearn; intervals to the next review, the last to the due",
+      "note": "ivl in days (rounded) from one day on, negative seconds below; time from meta.durationMs, at most 60000",
+      "reviews": [
+        { "ts": "2026-11-01T09:00:00Z", "grade": 3, "durationMs": 4200 },
+        { "ts": "2026-11-01T09:10:00Z", "grade": 1, "durationMs": 90000 },
+        { "ts": "2026-11-02T09:10:00Z", "grade": 3 }
+      ],
+      "due": "2026-11-05T09:10:00Z",
+      "expect": [
+        { "ease": 3, "ivl": -600, "lastIvl": 0, "factor": 0, "time": 4200, "type": 0 },
+        { "ease": 1, "ivl": 1, "lastIvl": -600, "factor": 2500, "time": 60000, "type": 1 },
+        { "ease": 3, "ivl": 3, "lastIvl": 1, "factor": 2500, "time": 0, "type": 2 }
+      ]
+    },
+    {
+      "name": "one review without a due",
+      "reviews": [{ "ts": "2026-11-01T09:00:00Z", "grade": 4, "durationMs": -5 }],
+      "due": null,
+      "expect": [{ "ease": 4, "ivl": 0, "lastIvl": 0, "factor": 0, "time": 0, "type": 0 }]
+    },
+    {
+      "name": "intervals round to whole days",
+      "reviews": [
+        { "ts": "2026-11-01T09:00:00Z", "grade": 3 },
+        { "ts": "2026-11-03T22:00:00Z", "grade": 3 }
+      ],
+      "due": "2026-11-10T08:00:00Z",
+      "expect": [
+        { "ease": 3, "ivl": 3, "lastIvl": 0, "factor": 0, "time": 0, "type": 0 },
+        { "ease": 3, "ivl": 6, "lastIvl": 3, "factor": 2500, "time": 0, "type": 1 }
+      ]
+    }
+  ]
+}
