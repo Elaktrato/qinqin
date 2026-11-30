@@ -11,6 +11,8 @@ vi.mock('$lib/api/library', () => ({
 }));
 
 import { listAllBooks, listBooks } from '$lib/api/library';
+import { installCatalogue, resetCatalogue } from '$lib/i18n';
+import ja from '$lib/i18n/messages/ja.json';
 import type { Book } from '$lib/api/types';
 import { primaryActions } from '$lib/ui/testing/primary';
 import Library from './Library.svelte';
@@ -96,5 +98,24 @@ describe('Library opened again (#290)', () => {
 		expect(await screen.findByText(/Could not refresh/)).toBeTruthy();
 		expect(screen.getByText('Book 2')).toBeTruthy();
 		expect(screen.queryByRole('alert')).toBeNull();
+	});
+});
+
+describe('the empty library (#69 follow-up)', () => {
+	afterEach(() => resetCatalogue());
+
+	it('joins "empty" and the import hint with a space in English', async () => {
+		vi.mocked(listBooks).mockResolvedValue([]);
+		render(Library, { context: ctx.context });
+		const p = await screen.findByText(/library is empty/);
+		expect(p.textContent?.trim()).toBe("This workspace's library is empty. Add your own text above, or import a text from a source.");
+	});
+
+	it('joins them without a space after 。 in Japanese', async () => {
+		installCatalogue('ja', ja);
+		vi.mocked(listBooks).mockResolvedValue([]);
+		render(Library, { context: ctx.context });
+		const p = await screen.findByText(new RegExp(ja['reader.library.empty']));
+		expect(p.textContent?.trim()).toBe(ja['reader.library.empty'] + ja['reader.library.emptyHintImport']);
 	});
 });

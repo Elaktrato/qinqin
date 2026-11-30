@@ -71,7 +71,7 @@ describe('apiErrorMessage', () => {
 		expect(apiErrorMessage(coded(422, 'import_empty'), 'textImport')).toMatch(/no Chinese or Japanese text/);
 		// Over 20 MB (413 too_large, review of #69): a file says the file is too large, a paste or a page the text.
 		expect(apiErrorMessage(coded(413, 'too_large'), 'fileImport')).toBe('This file is too large (max 20 MB).');
-		expect(apiErrorMessage(coded(413, 'too_large'), 'textImport')).toBe('This text is too large to import (max 20 MB).');
+		expect(apiErrorMessage(coded(413, 'too_large'), 'textImport')).toBe('This text is too large to import (max 20 MB). Import a pasted text in several parts.');
 		expect(apiErrorMessage(coded(422, 'import_encoding'), 'fileImport')).toMatch(/UTF-8/);
 		expect(apiErrorMessage('weird', 'fileImport')).toBe('Could not import the text.');
 		// A source import keeps its own status sentences.
