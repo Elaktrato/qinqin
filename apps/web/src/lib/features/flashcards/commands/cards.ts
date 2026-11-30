@@ -266,7 +266,7 @@ export async function moveCards(
 }
 
 /** rowsOfKeys: the stored rows of the cards' own keys (each card and its unmerged duplicates). */
-function rowsOfKeys(all: readonly StudyCard[], ids: readonly string[]): StudyCard[] {
+export function rowsOfKeys(all: readonly StudyCard[], ids: readonly string[]): StudyCard[] {
 	const wanted = new Set(ids);
 	const keys = new Set(
 		all.filter((card) => wanted.has(card.id)).map((card) => cardKey(card.kind, card.entryId, card.sentenceId)),
