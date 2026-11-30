@@ -1057,6 +1057,54 @@
         "reviews": [],
         "merged": 1
       }
+    },
+    {
+      "name": "a suspended duplicate suspends the survivor (#302)",
+      "note": "the survivor takes the first suspension in survivor order: its own, then each duplicate's",
+      "cards": [
+        {
+          "id": "01HZZZ0000000000000000000D",
+          "kind": "vocab",
+          "entryId": 8,
+          "deckIds": [
+            "general"
+          ],
+          "createdAt": "2026-01-02T00:00:00Z",
+          "suspended": {
+            "at": "2026-11-30T10:00:00Z",
+            "reason": "leech"
+          }
+        },
+        {
+          "id": "01HZZZ0000000000000000000C",
+          "kind": "vocab",
+          "entryId": 8,
+          "deckIds": [
+            "general"
+          ],
+          "createdAt": "2026-01-01T00:00:00Z"
+        }
+      ],
+      "reviews": [],
+      "expect": {
+        "cards": [
+          {
+            "id": "01HZZZ0000000000000000000C",
+            "kind": "vocab",
+            "entryId": 8,
+            "deckIds": [
+              "general"
+            ],
+            "createdAt": "2026-01-01T00:00:00Z",
+            "suspended": {
+              "at": "2026-11-30T10:00:00Z",
+              "reason": "leech"
+            }
+          }
+        ],
+        "reviews": [],
+        "merged": 1
+      }
     }
   ]
 }

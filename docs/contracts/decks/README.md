@@ -15,13 +15,17 @@ deck (General always exists), each counted once.
   `score = round(100 * log2(1 + stability) / log2(366))` (stability clamped to 0..365 inside the log).
   Reverse and cloze cards never change states, studied or mastered.
 - `due` / `fresh` = what a session started now over the scope would take with unlimited limits, of the
-  given effective `kinds`, buried cards removed (`cards/`), opt-in kinds only where a deck of the scope
-  enables them.
+  given effective `kinds`, buried and suspended cards removed (`cards/`, `study/suspend.json`), opt-in kinds only
+  where a deck of the scope enables them.
+- `suspended` = cards of the scope (all kinds) that are suspended (#302). They still count in `words`, `cards`,
+  the states, `studied`, `mastered` and `reviews30`.
 - `reviews30` = recorded reviews (all kinds) of the scope's cards whose learner day lies in the 30 days
   `today-29 .. today`. `retention` = among those, the reviews of cards that had an earlier review (any time;
   ties by event id) -> share with grade >= 2; `null` below 10 such reviews (`retentionBase` is their count).
+  Reviews of suspended cards are left out of `retention` and `retentionBase`.
 - Fixture cards carry their derived `schedule` (`state`, `stability`, `due`); implementations take it as
-  given, so the file does not depend on the FSRS parameters.
+  given, so the file does not depend on the FSRS parameters. A fixture card's `suspended` is its
+  `extra.suspended` as read (`study/suspend.json`).
 
 ## System decks (`system-deck-ids.json`)
 

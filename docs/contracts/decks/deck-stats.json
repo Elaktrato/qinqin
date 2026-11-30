@@ -203,6 +203,7 @@
       "mastered": 1,
       "due": 1,
       "fresh": 0,
+      "suspended": 0,
       "reviews30": 3,
       "retention": null,
       "retentionBase": 2
@@ -228,6 +229,7 @@
       "mastered": 1,
       "due": 2,
       "fresh": 1,
+      "suspended": 0,
       "reviews30": 8,
       "retention": null,
       "retentionBase": 4
@@ -253,6 +255,7 @@
       "mastered": 1,
       "due": 3,
       "fresh": 1,
+      "suspended": 0,
       "reviews30": 9,
       "retention": null,
       "retentionBase": 4
@@ -375,6 +378,7 @@
       "mastered": 0,
       "due": 0,
       "fresh": 0,
+      "suspended": 0,
       "reviews30": 12,
       "retention": 0.8182,
       "retentionBase": 11
@@ -399,7 +403,267 @@
       "mastered": 0,
       "due": 0,
       "fresh": 0,
+      "suspended": 0,
       "reviews30": 12,
+      "retention": 0.8182,
+      "retentionBase": 11
+     }
+    }
+   ]
+  },
+  {
+   "name": "suspended cards (#302): counted apart, never due or new, left out of retention",
+   "now": "2026-03-14T12:00:00.000Z",
+   "today": "2026-03-14",
+   "decks": [],
+   "deckSettings": {},
+   "cards": [
+    {
+     "id": "c-vocab-9",
+     "kind": "vocab",
+     "entryId": 9,
+     "deckIds": [
+      "general"
+     ],
+     "schedule": {
+      "state": 2,
+      "stability": 10,
+      "due": "2026-04-01T00:00:00.000Z"
+     }
+    },
+    {
+     "id": "c-vocab-10",
+     "kind": "vocab",
+     "entryId": 10,
+     "deckIds": [
+      "general"
+     ],
+     "schedule": {
+      "state": 2,
+      "stability": 3,
+      "due": "2026-03-13T00:00:00.000Z"
+     },
+     "suspended": {
+      "at": "2026-03-13T11:00:00Z",
+      "reason": "leech"
+     }
+    },
+    {
+     "id": "c-vocab-11",
+     "kind": "vocab",
+     "entryId": 11,
+     "deckIds": [
+      "general"
+     ],
+     "schedule": null,
+     "suspended": {
+      "at": "2026-03-13T11:00:00Z",
+      "reason": "manual"
+     }
+    },
+    {
+     "id": "c-vocab-12",
+     "kind": "vocab",
+     "entryId": 12,
+     "deckIds": [
+      "general"
+     ],
+     "schedule": null
+    }
+   ],
+   "reviews": [
+    {
+     "cardId": "c-vocab-9",
+     "ts": "2026-03-02T09:00:00.000Z",
+     "day": "2026-03-02",
+     "grade": 3
+    },
+    {
+     "cardId": "c-vocab-9",
+     "ts": "2026-03-03T09:00:00.000Z",
+     "day": "2026-03-03",
+     "grade": 1
+    },
+    {
+     "cardId": "c-vocab-9",
+     "ts": "2026-03-04T09:00:00.000Z",
+     "day": "2026-03-04",
+     "grade": 1
+    },
+    {
+     "cardId": "c-vocab-9",
+     "ts": "2026-03-05T09:00:00.000Z",
+     "day": "2026-03-05",
+     "grade": 3
+    },
+    {
+     "cardId": "c-vocab-9",
+     "ts": "2026-03-06T09:00:00.000Z",
+     "day": "2026-03-06",
+     "grade": 3
+    },
+    {
+     "cardId": "c-vocab-9",
+     "ts": "2026-03-07T09:00:00.000Z",
+     "day": "2026-03-07",
+     "grade": 3
+    },
+    {
+     "cardId": "c-vocab-9",
+     "ts": "2026-03-08T09:00:00.000Z",
+     "day": "2026-03-08",
+     "grade": 3
+    },
+    {
+     "cardId": "c-vocab-9",
+     "ts": "2026-03-09T09:00:00.000Z",
+     "day": "2026-03-09",
+     "grade": 3
+    },
+    {
+     "cardId": "c-vocab-9",
+     "ts": "2026-03-10T09:00:00.000Z",
+     "day": "2026-03-10",
+     "grade": 3
+    },
+    {
+     "cardId": "c-vocab-9",
+     "ts": "2026-03-11T09:00:00.000Z",
+     "day": "2026-03-11",
+     "grade": 3
+    },
+    {
+     "cardId": "c-vocab-9",
+     "ts": "2026-03-12T09:00:00.000Z",
+     "day": "2026-03-12",
+     "grade": 3
+    },
+    {
+     "cardId": "c-vocab-9",
+     "ts": "2026-03-13T09:00:00.000Z",
+     "day": "2026-03-13",
+     "grade": 3
+    },
+    {
+     "cardId": "c-vocab-10",
+     "ts": "2026-03-02T10:00:00.000Z",
+     "day": "2026-03-02",
+     "grade": 1
+    },
+    {
+     "cardId": "c-vocab-10",
+     "ts": "2026-03-03T10:00:00.000Z",
+     "day": "2026-03-03",
+     "grade": 1
+    },
+    {
+     "cardId": "c-vocab-10",
+     "ts": "2026-03-04T10:00:00.000Z",
+     "day": "2026-03-04",
+     "grade": 1
+    },
+    {
+     "cardId": "c-vocab-10",
+     "ts": "2026-03-05T10:00:00.000Z",
+     "day": "2026-03-05",
+     "grade": 1
+    },
+    {
+     "cardId": "c-vocab-10",
+     "ts": "2026-03-06T10:00:00.000Z",
+     "day": "2026-03-06",
+     "grade": 1
+    },
+    {
+     "cardId": "c-vocab-10",
+     "ts": "2026-03-07T10:00:00.000Z",
+     "day": "2026-03-07",
+     "grade": 1
+    },
+    {
+     "cardId": "c-vocab-10",
+     "ts": "2026-03-08T10:00:00.000Z",
+     "day": "2026-03-08",
+     "grade": 1
+    },
+    {
+     "cardId": "c-vocab-10",
+     "ts": "2026-03-09T10:00:00.000Z",
+     "day": "2026-03-09",
+     "grade": 1
+    },
+    {
+     "cardId": "c-vocab-10",
+     "ts": "2026-03-10T10:00:00.000Z",
+     "day": "2026-03-10",
+     "grade": 1
+    },
+    {
+     "cardId": "c-vocab-10",
+     "ts": "2026-03-11T10:00:00.000Z",
+     "day": "2026-03-11",
+     "grade": 1
+    },
+    {
+     "cardId": "c-vocab-10",
+     "ts": "2026-03-12T10:00:00.000Z",
+     "day": "2026-03-12",
+     "grade": 1
+    },
+    {
+     "cardId": "c-vocab-10",
+     "ts": "2026-03-13T10:00:00.000Z",
+     "day": "2026-03-13",
+     "grade": 1
+    }
+   ],
+   "expected": [
+    {
+     "deckId": "general",
+     "kinds": [
+      "vocab"
+     ],
+     "numbers": {
+      "words": 4,
+      "cards": 4,
+      "states": {
+       "new": 2,
+       "learning": 0,
+       "young": 2,
+       "mature": 0,
+       "total": 4
+      },
+      "studied": 2,
+      "mastered": 0,
+      "due": 0,
+      "fresh": 1,
+      "suspended": 2,
+      "reviews30": 24,
+      "retention": 0.8182,
+      "retentionBase": 11
+     }
+    },
+    {
+     "deckId": null,
+     "kinds": [
+      "vocab"
+     ],
+     "numbers": {
+      "words": 4,
+      "cards": 4,
+      "states": {
+       "new": 2,
+       "learning": 0,
+       "young": 2,
+       "mature": 0,
+       "total": 4
+      },
+      "studied": 2,
+      "mastered": 0,
+      "due": 0,
+      "fresh": 1,
+      "suspended": 2,
+      "reviews30": 24,
       "retention": 0.8182,
       "retentionBase": 11
      }
