@@ -4,7 +4,7 @@ import { API_ERROR_KEYS } from '$lib/api/apiErrors';
 import { t, type MessageKey } from '$lib/i18n';
 
 export type ErrorContext =
-	| 'upload'
+	| 'textImport'
 	| 'import'
 	| 'list'
 	| 'delete'
@@ -22,7 +22,7 @@ export type ErrorContext =
 	| 'display';
 
 const fallbacks: Record<ErrorContext, MessageKey> = {
-	upload: 'reader.error.upload',
+	textImport: 'reader.error.textImport',
 	import: 'reader.error.import',
 	list: 'reader.error.list',
 	delete: 'reader.error.delete',
@@ -85,6 +85,11 @@ export function apiErrorMessage(err: unknown, context: ErrorContext): string {
 				workspace: languageLabel(mismatch.workspace)
 			});
 		}
+		// A text import's refusals each have their own code (library/import.json `errors`): its sentence says
+		// what to do (save as UTF-8, use a public address), more than a status can.
+		if (context === 'textImport' && err.code !== undefined && Object.hasOwn(API_ERROR_KEYS, err.code)) {
+			return t(API_ERROR_KEYS[err.code]);
+		}
 		switch (err.status) {
 			case 409:
 				if (kind === 'bookmark') {
@@ -101,11 +106,6 @@ export function apiErrorMessage(err: unknown, context: ErrorContext): string {
 					return t('reader.error.highlightTooLong');
 				}
 				return t('reader.error.fileTooLarge');
-			case 422:
-				if (context === 'upload') {
-					return t('reader.error.unreadable');
-				}
-				break;
 			case 429:
 				return t('reader.error.importBusy');
 			case 502:

@@ -75,6 +75,12 @@
     "entry.cards.selectedCount",
     "entry.cards.show",
     "entry.cards.showSuspended",
-    "entry.cards.title"
+    "entry.cards.title",
+    "reader.library.addEpub",
+    "reader.library.file",
+    "reader.library.languageHint",
+    "reader.library.uploading",
+    "reader.error.upload",
+    "reader.error.unreadable"
   ]
 }

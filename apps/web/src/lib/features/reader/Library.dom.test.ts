@@ -5,7 +5,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 vi.mock('$lib/api/library', () => ({
 	listBooks: vi.fn(),
 	listAllBooks: vi.fn(),
-	uploadBook: vi.fn(),
+	previewImport: vi.fn(),
+	importText: vi.fn(),
 	deleteBook: vi.fn()
 }));
 
@@ -49,16 +50,16 @@ afterEach(() => {
 });
 
 describe('Library in the lighter look (#106)', () => {
-	it('has one primary upload; books are hairline rows with secondary actions', async () => {
+	it('has one primary action (the import); books are hairline rows with secondary actions', async () => {
 		render(Library, { context: ctx.context });
 		await screen.findByRole('link', { name: 'Book 1' });
+		expect(screen.getByRole('heading', { name: 'Add your own text' })).toBeTruthy();
 		expect(primaryActions(document.body)).toHaveLength(1);
-		expect(screen.getByRole('button', { name: 'Add an epub' }).className).toContain('primary');
+		expect(screen.getByRole('button', { name: 'Next' }).className).toContain('primary');
 		const row = screen.getByRole('link', { name: 'Book 1' }).closest('li') as HTMLElement;
 		expect(row.querySelector('.button.secondary')).toBeTruthy();
-		const file = screen.getByLabelText('Epub file (max 20 MB)') as HTMLInputElement;
-		expect(file.type).toBe('file');
-		expect(file.classList.contains('visually-hidden')).toBe(true);
+		// The source reads as words: an epub upload is "Epub".
+		expect(row.textContent).toContain('Epub');
 	});
 });
 

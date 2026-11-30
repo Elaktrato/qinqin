@@ -5,10 +5,7 @@ import { apiErrorMessage } from './errors';
 describe('apiErrorMessage', () => {
 	it('maps known statuses', () => {
 		expect(apiErrorMessage(new ApiError(409, 'x'), 'import')).toMatch(/already in your library/);
-		expect(apiErrorMessage(new ApiError(413, 'x'), 'upload')).toMatch(/too large \(max 20 MB\)/);
-		expect(apiErrorMessage(new ApiError(422, 'x'), 'upload')).toMatch(
-			/could not be read as an epub, or its language is not Chinese or Japanese/
-		);
+		expect(apiErrorMessage(new ApiError(413, 'x'), 'textImport')).toMatch(/too large \(max 20 MB\)/);
 		expect(apiErrorMessage(new ApiError(429, 'x'), 'import')).toMatch(
 			/another import is already running, try again in a moment/i
 		);
@@ -33,12 +30,12 @@ describe('apiErrorMessage', () => {
 
 	it('falls back for network and unknown errors', () => {
 		expect(apiErrorMessage(new TypeError('Failed to fetch'), 'delete')).toMatch(/could not/i);
-		expect(apiErrorMessage('weird', 'upload')).toMatch(/could not/i);
+		expect(apiErrorMessage('weird', 'textImport')).toBe('Could not import the text.');
 	});
 
 	it('keeps 404 import-only and 409 generic across contexts', () => {
 		expect(apiErrorMessage(new ApiError(404, ''), 'list')).toMatch(/could not/i);
-		expect(apiErrorMessage(new ApiError(409, ''), 'upload')).toMatch(/already in your library/);
+		expect(apiErrorMessage(new ApiError(409, ''), 'textImport')).toMatch(/already in your library/);
 	});
 
 	it('explains a book in another language than the workspace', () => {
@@ -51,7 +48,7 @@ describe('apiErrorMessage', () => {
 				bookLanguage: 'zh'
 			})
 		);
-		expect(apiErrorMessage(err, 'upload')).toBe(
+		expect(apiErrorMessage(err, 'textImport')).toBe(
 			'This book is in Chinese, but this workspace is Japanese. Switch to a Chinese workspace to add it.'
 		);
 		expect(apiErrorMessage(err, 'import')).toBe(
@@ -60,7 +57,20 @@ describe('apiErrorMessage', () => {
 	});
 
 	it('does not read a mismatch out of plain text any more', () => {
-		expect(apiErrorMessage(new ApiError(422, 'workspace language is ja, book is zh'), 'upload')).toMatch(/could not be read as an epub/);
+		expect(apiErrorMessage(new ApiError(422, 'workspace language is ja, book is zh'), 'textImport')).toBe(
+			'Could not import the text.'
+		);
+	});
+
+	it('a text import refusal shows the sentence of its code (#69), even for 502 and 429', () => {
+		const coded = (status: number, error: string) => new ApiError(status, JSON.stringify({ error, message: 'x' }));
+		expect(apiErrorMessage(coded(422, 'import_encoding'), 'textImport')).toMatch(/UTF-8/);
+		expect(apiErrorMessage(coded(422, 'url_blocked'), 'textImport')).toMatch(/cannot be fetched/);
+		expect(apiErrorMessage(coded(502, 'fetch_failed'), 'textImport')).toMatch(/page could not be fetched/);
+		expect(apiErrorMessage(coded(415, 'import_unsupported'), 'textImport')).toMatch(/cannot be imported/);
+		expect(apiErrorMessage(coded(422, 'import_empty'), 'textImport')).toMatch(/no Chinese or Japanese text/);
+		// A source import keeps its own status sentences.
+		expect(apiErrorMessage(coded(502, 'source_unavailable'), 'import')).toMatch(/unavailable right now/);
 	});
 
 	it('has calm messages for browse suggestions', () => {
@@ -73,7 +83,7 @@ describe('apiErrorMessage', () => {
 		expect(apiErrorMessage(new ApiError(502, 'x'), 'browse')).toMatch(/unavailable right now/);
 	});
 
-	it('only maps 422 specially for upload', () => {
+	it('maps no bare 422 to an epub sentence', () => {
 		expect(apiErrorMessage(new ApiError(422, ''), 'import')).not.toMatch(/epub/);
 	});
 
@@ -127,7 +137,7 @@ describe('apiErrorMessage', () => {
 				'This highlight or its note is too long to save.'
 			);
 		}
-		expect(apiErrorMessage(new ApiError(413, 'x'), 'upload')).toBe('This file is too large (max 20 MB).');
+		expect(apiErrorMessage(new ApiError(413, 'x'), 'textImport')).toBe('This file is too large (max 20 MB).');
 		expect(apiErrorMessage(new ApiError(422, 'note too long'), 'highlight')).toBe('Could not save the highlight.');
 		expect(apiErrorMessage(new TypeError('Failed to fetch'), 'highlight')).toBe(
 			'Could not save the highlight.'
