@@ -27,7 +27,8 @@
       "matchesBySentence": {},
       "kinds": [
         "writing",
-        "reverse"
+        "reverse",
+        "listening"
       ],
       "strokes": [
         "私"
@@ -86,7 +87,8 @@
         "sentence",
         "writing",
         "reverse",
-        "cloze"
+        "cloze",
+        "listening"
       ],
       "strokes": [
         "食"
@@ -144,7 +146,8 @@
       "kinds": [
         "sentence",
         "writing",
-        "reverse"
+        "reverse",
+        "listening"
       ],
       "strokes": [
         "学"
@@ -187,7 +190,8 @@
       ],
       "matchesBySentence": {},
       "kinds": [
-        "reverse"
+        "reverse",
+        "listening"
       ],
       "strokes": []
     },
@@ -225,7 +229,8 @@
         "sentence",
         "writing",
         "reverse",
-        "cloze"
+        "cloze",
+        "listening"
       ],
       "strokes": [
         "学",
@@ -299,7 +304,8 @@
       "kinds": [
         "sentence",
         "writing",
-        "reverse"
+        "reverse",
+        "listening"
       ],
       "strokes": [
         "本"
@@ -351,7 +357,8 @@
       "kinds": [
         "sentence",
         "writing",
-        "reverse"
+        "reverse",
+        "listening"
       ],
       "strokes": [
         "橋"
@@ -404,7 +411,8 @@
         "sentence",
         "writing",
         "reverse",
-        "cloze"
+        "cloze",
+        "listening"
       ],
       "strokes": [
         "橋"
@@ -454,7 +462,8 @@
         "sentence",
         "writing",
         "tone",
-        "reverse"
+        "reverse",
+        "listening"
       ],
       "strokes": [
         "中",
@@ -486,7 +495,8 @@
       "matchesBySentence": {},
       "kinds": [
         "writing",
-        "reverse"
+        "reverse",
+        "listening"
       ],
       "strokes": [
         "学",
@@ -523,7 +533,8 @@
       "kinds": [
         "writing",
         "tone",
-        "reverse"
+        "reverse",
+        "listening"
       ],
       "strokes": [
         "学",
@@ -556,7 +567,8 @@
       "kinds": [
         "writing",
         "tone",
-        "reverse"
+        "reverse",
+        "listening"
       ],
       "strokes": [
         "花",
@@ -588,7 +600,8 @@
       "matchesBySentence": {},
       "kinds": [
         "writing",
-        "reverse"
+        "reverse",
+        "listening"
       ],
       "strokes": [
         "中",
@@ -709,7 +722,8 @@
       "matchesBySentence": {},
       "kinds": [
         "sentence",
-        "reverse"
+        "reverse",
+        "listening"
       ],
       "strokes": []
     },
@@ -768,7 +782,8 @@
         "ケ"
       ],
       "kinds": [
-        "reverse"
+        "reverse",
+        "listening"
       ]
     }
   ]

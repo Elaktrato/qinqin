@@ -117,6 +117,47 @@
    }
   },
   {
+   "name": "a listening card (#135)",
+   "key": "card:c-listening-1201",
+   "data": {
+    "id": "c-listening-1201",
+    "kind": "listening",
+    "entryId": 1201,
+    "deckIds": [
+     "d1"
+    ],
+    "createdAt": "2026-11-10T08:00:00Z",
+    "written": "你好"
+   },
+   "expect": {
+    "collection": "cards",
+    "row": {
+     "id": "c-listening-1201",
+     "kind": "listening",
+     "entryId": 1201,
+     "written": "你好",
+     "entryKind": null,
+     "sentenceId": null,
+     "skipKinds": [],
+     "deckIds": [
+      "d1"
+     ],
+     "createdAt": "2026-11-10T08:00:00Z",
+     "extra": {}
+    }
+   },
+   "roundTrip": {
+    "id": "c-listening-1201",
+    "kind": "listening",
+    "entryId": 1201,
+    "deckIds": [
+     "d1"
+    ],
+    "createdAt": "2026-11-10T08:00:00Z",
+    "written": "你好"
+   }
+  },
+  {
    "name": "every member set, deck ids and skipKinds cleaned: known kinds in kind order, then foreign kind tokens (contract 60)",
    "key": "card:c-vocab-1201",
    "data": {
@@ -134,6 +175,7 @@
     "entryKind": "character",
     "skipKinds": [
      "tone",
+     "listening",
      "writing",
      "tone",
      "bogus",
@@ -155,6 +197,7 @@
      "skipKinds": [
       "writing",
       "tone",
+      "listening",
       "bogus"
      ],
      "deckIds": [
@@ -179,6 +222,7 @@
     "skipKinds": [
      "writing",
      "tone",
+     "listening",
      "bogus"
     ]
    }
@@ -1273,6 +1317,7 @@
    "data": {
     "deckId": "01JDECK0000000000000000001",
     "cardTypes": [
+     "listening",
      "cloze",
      "reverse",
      "cloze",
@@ -1294,6 +1339,7 @@
      "cardTypes": [
       "reverse",
       "cloze",
+      "listening",
       "flash"
      ],
      "newOrder": {
@@ -1308,6 +1354,7 @@
     "cardTypes": [
      "reverse",
      "cloze",
+     "listening",
      "flash"
     ],
     "newOrder": {

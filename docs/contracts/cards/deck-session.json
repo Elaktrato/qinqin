@@ -1513,6 +1513,251 @@
     "reserve": [],
     "backfillLeft": 30
    }
+  },
+  {
+   "name": "listening (#135) is opt-in: planned as a companion from a deck that switches it on",
+   "note": "only general switches listening on; d2's word gets none",
+   "history": [],
+   "now": "2026-03-10T12:00:00Z",
+   "language": "zh",
+   "deckIds": [
+    "general",
+    "d2"
+   ],
+   "kinds": [
+    "vocab",
+    "listening"
+   ],
+   "newLimit": 20,
+   "reviewLimit": 200,
+   "weights": "default",
+   "deckSettings": {
+    "general": [
+     "listening"
+    ],
+    "d2": []
+   },
+   "cards": [
+    {
+     "id": "v1",
+     "kind": "vocab",
+     "entryId": 1,
+     "written": "公式",
+     "deckIds": [
+      "general"
+     ],
+     "createdAt": "2026-01-01T00:00:00Z"
+    },
+    {
+     "id": "v2",
+     "kind": "vocab",
+     "entryId": 2,
+     "written": "工事",
+     "deckIds": [
+      "d2"
+     ],
+     "createdAt": "2026-01-02T00:00:00Z"
+    }
+   ],
+   "reviews": [
+    {
+     "cardId": "v1",
+     "ts": "2026-03-09T00:00:00Z",
+     "grade": 4
+    },
+    {
+     "cardId": "v2",
+     "ts": "2026-03-09T00:00:00Z",
+     "grade": 4
+    }
+   ],
+   "expect": {
+    "queue": [
+     "companion:listening:1"
+    ],
+    "reserve": [],
+    "backfillLeft": 40
+   }
+  },
+  {
+   "name": "listening comes after reverse and cloze: at most one opt-in per word",
+   "note": "word 1 gets reverse; word 2 has a reverse and a cloze card, so it gets listening",
+   "history": [],
+   "now": "2026-03-10T12:00:00Z",
+   "language": "zh",
+   "deckIds": [
+    "general"
+   ],
+   "kinds": [
+    "vocab",
+    "reverse",
+    "cloze",
+    "listening"
+   ],
+   "newLimit": 20,
+   "reviewLimit": 200,
+   "weights": "default",
+   "deckSettings": {
+    "general": [
+     "reverse",
+     "cloze",
+     "listening"
+    ]
+   },
+   "cards": [
+    {
+     "id": "v1",
+     "kind": "vocab",
+     "entryId": 1,
+     "written": "学习",
+     "deckIds": [
+      "general"
+     ],
+     "createdAt": "2026-01-01T00:00:00Z"
+    },
+    {
+     "id": "v2",
+     "kind": "vocab",
+     "entryId": 2,
+     "written": "学习",
+     "deckIds": [
+      "general"
+     ],
+     "createdAt": "2026-01-02T00:00:00Z"
+    },
+    {
+     "id": "r2",
+     "kind": "reverse",
+     "entryId": 2,
+     "written": "学习",
+     "deckIds": [
+      "general"
+     ],
+     "createdAt": "2026-01-03T00:00:00Z"
+    },
+    {
+     "id": "c2",
+     "kind": "cloze",
+     "entryId": 2,
+     "written": "学习",
+     "deckIds": [
+      "general"
+     ],
+     "createdAt": "2026-01-03T00:00:00Z"
+    }
+   ],
+   "reviews": [
+    {
+     "cardId": "v1",
+     "ts": "2026-03-09T00:00:00Z",
+     "grade": 4
+    },
+    {
+     "cardId": "v2",
+     "ts": "2026-03-09T00:00:00Z",
+     "grade": 4
+    },
+    {
+     "cardId": "r2",
+     "ts": "2026-03-09T00:00:00Z",
+     "grade": 4
+    },
+    {
+     "cardId": "c2",
+     "ts": "2026-03-09T00:00:00Z",
+     "grade": 4
+    }
+   ],
+   "expect": {
+    "queue": [
+     "companion:reverse:1",
+     "companion:listening:2"
+    ],
+    "reserve": [],
+    "backfillLeft": 40
+   }
+  },
+  {
+   "name": "a stored listening card is due like any card; a word that skips listening plans none",
+   "note": "l1 is due; word 2 lists listening in skipKinds",
+   "history": [],
+   "now": "2026-03-10T12:00:00Z",
+   "language": "zh",
+   "deckIds": [
+    "general"
+   ],
+   "kinds": [
+    "vocab",
+    "listening"
+   ],
+   "newLimit": 20,
+   "reviewLimit": 200,
+   "weights": "default",
+   "deckSettings": {
+    "general": [
+     "listening"
+    ]
+   },
+   "cards": [
+    {
+     "id": "v1",
+     "kind": "vocab",
+     "entryId": 1,
+     "written": "公式",
+     "deckIds": [
+      "general"
+     ],
+     "createdAt": "2026-01-01T00:00:00Z"
+    },
+    {
+     "id": "l1",
+     "kind": "listening",
+     "entryId": 1,
+     "written": "公式",
+     "deckIds": [
+      "general"
+     ],
+     "createdAt": "2026-01-02T00:00:00Z"
+    },
+    {
+     "id": "v2",
+     "kind": "vocab",
+     "entryId": 2,
+     "written": "工事",
+     "skipKinds": [
+      "listening"
+     ],
+     "deckIds": [
+      "general"
+     ],
+     "createdAt": "2026-01-03T00:00:00Z"
+    }
+   ],
+   "reviews": [
+    {
+     "cardId": "v1",
+     "ts": "2026-03-01T00:00:00Z",
+     "grade": 3
+    },
+    {
+     "cardId": "l1",
+     "ts": "2026-03-01T00:00:00Z",
+     "grade": 1
+    },
+    {
+     "cardId": "v2",
+     "ts": "2026-03-09T00:00:00Z",
+     "grade": 4
+    }
+   ],
+   "expect": {
+    "queue": [
+     "l1",
+     "v1"
+    ],
+    "reserve": [],
+    "backfillLeft": 40
+   }
   }
  ],
  "steps": [

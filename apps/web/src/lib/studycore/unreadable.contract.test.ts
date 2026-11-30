@@ -177,7 +177,8 @@ describe('docs/contracts/sync/unreadable-rows.json', () => {
 		await saveDeckCardTypes(ctx.session.study, WS, deckId, ['cloze']);
 		const items = pushes().flatMap((body) => [...(body.cards ?? []), ...(body.deckSettings ?? [])]);
 		const pushedCard = items.find((item) => item.id === cardId)!;
-		expect(pushedCard.skipKinds).toEqual(keptSkips);
+		// tone leaves; the known kinds stay, then the newer client's ones, unchanged.
+		expect(pushedCard.skipKinds).toEqual([...(card.skipKinds ?? []).filter((kind) => kind !== 'tone'), ...keptSkips]);
 		const pushedDeck = items.find((item) => item.deckId === deckId)!;
 		expect(pushedDeck.cardTypes).toEqual(['cloze', ...keptTypes]);
 	});

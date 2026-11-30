@@ -92,6 +92,15 @@ describe('hints contract: hintsForEntry with hidden romanisation (#284)', () => 
 	}
 });
 
+describe('hints contract: the written form as a hint (#135)', () => {
+	for (const c of fixture.writtenEntries) {
+		it(c.name, () => {
+			const entry = { written: c.written, readings: c.readings.map((value) => ({ type: 'pinyin', value })) };
+			expect(hintsForEntry(entry).hasWritten).toBe(c.expect);
+		});
+	}
+});
+
 describe('hints contract: the grade rule', () => {
 	for (const c of fixture.grades) {
 		it(`${c.suggested} with ${c.used} hint(s) is ${c.expect}`, () => {

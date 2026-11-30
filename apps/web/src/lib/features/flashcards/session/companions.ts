@@ -13,8 +13,8 @@ export const COMPANION_PREFIX = 'companion:';
 
 export type CompanionKind = 'sentence' | 'writing' | 'tone' | OptInKind;
 
-/** Kind order; the opt-in kinds come last (reverse is preferred over cloze). */
-const COMPANION_KINDS: readonly CompanionKind[] = ['sentence', 'writing', 'tone', 'reverse', 'cloze'];
+/** Kind order; the opt-in kinds come last (reverse is preferred over cloze, cloze over listening). */
+const COMPANION_KINDS: readonly CompanionKind[] = ['sentence', 'writing', 'tone', 'reverse', 'cloze', 'listening'];
 
 /** A not-yet-created card of `kind` for a vocab card's entry. */
 export interface CompanionItem {

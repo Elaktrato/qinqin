@@ -222,7 +222,7 @@ keyed row and never reads its members.
  "decks": "all" | ["general", "<deck id>", ...],   // "all" stays live: a deck created later joins
  "mode": "decks" | "levels", "schemeId": int | null, "levelName": string | null,
  "cardTypes": ["vocab" | "sentence" | "writing" | "tone"],   // the kinds that are neither opt-in nor own
- "unchecked": ["reverse" | "cloze" | "read"],   // opt-in and own kinds the learner switched off
+ "unchecked": ["reverse" | "cloze" | "listening" | "read"],   // opt-in and own kinds the learner switched off
  "newLimit": 1..999, "reviewLimit": 1..999,
  "newOrder": "random" | "deck" | {"by": "added"} | {"by": "frequency"} | {"by": "level", "packId": string},
  "typeOrder": "mixed" | "grouped",

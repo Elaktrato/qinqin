@@ -33,8 +33,11 @@ export interface Deck {
 	source?: DeckSource;
 }
 
-/** `read` (Read the sentence, #184): made only by the learner, one card per own sentence. */
-export type StudyCardKind = 'vocab' | 'sentence' | 'writing' | 'tone' | 'reverse' | 'cloze' | 'read';
+/**
+ * `read` (Read the sentence, #184): made only by the learner, one card per own sentence. `listening` (#135): the
+ * word's sound on the front, its meaning recalled; opt-in per deck.
+ */
+export type StudyCardKind = 'vocab' | 'sentence' | 'writing' | 'tone' | 'reverse' | 'cloze' | 'read' | 'listening';
 
 export const CARD_KINDS: readonly StudyCardKind[] = [
 	'vocab',
@@ -43,13 +46,14 @@ export const CARD_KINDS: readonly StudyCardKind[] = [
 	'tone',
 	'reverse',
 	'cloze',
-	'read'
+	'read',
+	'listening'
 ];
 
 /** Kinds a deck must switch on (deckcfg:) before they are planned. */
-export type OptInKind = 'reverse' | 'cloze';
+export type OptInKind = 'reverse' | 'cloze' | 'listening';
 
-export const OPT_IN_KINDS: readonly OptInKind[] = ['reverse', 'cloze'];
+export const OPT_IN_KINDS: readonly OptInKind[] = ['reverse', 'cloze', 'listening'];
 
 /**
  * Kinds that exist only as cards the learner made (#184): never planned as a

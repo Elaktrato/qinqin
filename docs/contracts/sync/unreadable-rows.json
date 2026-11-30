@@ -114,6 +114,7 @@
      "sentenceId": null,
      "skipKinds": [
       "tone",
+      "listening",
       "flash"
      ],
      "deckIds": [
@@ -287,6 +288,7 @@
      "deckId": "01JDECK0000000000000000003",
      "cardTypes": [
       "reverse",
+      "listening",
       "flash"
      ],
      "newOrder": null,

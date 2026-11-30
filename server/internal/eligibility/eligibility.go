@@ -1,6 +1,7 @@
 // Package eligibility answers, per dictionary entry, which companion cards
 // (docs/contracts/cards/) a study session can make of it: a word salad
-// (sentence), a writing card, a tone card, a reverse card and a cloze card.
+// (sentence), a writing card, a tone card, a reverse card, a cloze card and a
+// listening card (#135).
 // They are the rules a card applies when it is shown, decided before the
 // session is planned, so a count never promises a card the session then
 // drops (#288; docs/contracts/cards/eligibility.json).
@@ -27,13 +28,14 @@ import (
 )
 
 // The kinds this package answers, in the card kind order
-// (vocab, sentence, writing, tone, reverse, cloze).
+// (vocab, sentence, writing, tone, reverse, cloze, read, listening).
 const (
-	Sentence = "sentence"
-	Writing  = "writing"
-	Tone     = "tone"
-	Reverse  = "reverse"
-	Cloze    = "cloze"
+	Sentence  = "sentence"
+	Writing   = "writing"
+	Tone      = "tone"
+	Reverse   = "reverse"
+	Cloze     = "cloze"
+	Listening = "listening"
 )
 
 // ClozeCandidates is how many of an entry's non-blank sentences a cloze card
@@ -99,6 +101,11 @@ func Kinds(ctx context.Context, e Entry, seg SegmentFunc) ([]string, error) {
 				break
 			}
 		}
+	}
+	// Listening (#135) is graded on the meaning: a word with a gloss, as
+	// for reverse. Whether the device can sound it is the client's call.
+	if e.Kind == "word" && e.Glosses > 0 {
+		kinds = append(kinds, Listening)
 	}
 	return kinds, nil
 }
