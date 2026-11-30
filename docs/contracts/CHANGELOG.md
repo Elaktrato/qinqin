@@ -5,6 +5,20 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #306 — Keyboard shortcuts: the registry, the keyed row `shortcuts` (contract 55)
+
+Numbered 55 because #302 takes 54 on a parallel branch; renumber on merge.
+
+- **New folder `shortcuts/`** (`shortcuts.json`; web `lib/shortcuts/*.contract.test.ts`): the registry of every
+  keyboard shortcut (id, scope, default keys, fixed widget conventions, the hint's Alt-in-a-text-field rule), the
+  scopes active together, the written form of a key and how a key press becomes it (Shift exact for letters only,
+  Alt by the physical key, no Ctrl or Meta, IME compositions never), the reserved keys, matching, and the learner's
+  own keys: the user-global keyed row `shortcuts` `{"version": 1, "keys": {"<id>": "<key>"}}`, how it resolves (the
+  learner's key wins over another shortcut's default) and when a remap is refused (`unknown`, `fixed`, `invalid`,
+  `reserved`, `clash` naming the other shortcut).
+- **`keyed/families.json`:** the family `shortcuts` (user-global). No new route: the row syncs, backs up, restores
+  and goes with the account like every keyed row.
+
 ## #58 — Browser add-on: token scope, CORS for the add-on's origins, routes and frame messages (contract 53)
 
 - **New folder `addon/`**: the add-on signs in with a `write` personal access token without a workspace limit and
