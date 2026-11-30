@@ -391,3 +391,20 @@ Applied (orchestrator's decisions):
 - `settings.dictation.freeReplaysNote` (Becker): „zählt als Hinweis“ (no „ein“) and „bevor du antwortest“.
 - Glossary (Wolf): the Diktat row says the learner's input is „eintippen“.
 - Not applied: none beyond the alternatives named above.
+
+## Read aloud (2026-11-30, #232)
+
+The 30 new keys of read aloud in the reader (`reader.aloud.*` and four `app.shortcuts.action.*`), read by two
+native-German teacher agents ("Becker", "Wolf"). Applied (orchestrator's decisions):
+
+- `reader.aloud.shadowing` (Wolf should-fix; Becker kept the loanword): „Nachsprechen“ — the mode pauses so the
+  learner repeats afterwards, which German teaching calls Nachsprechen; it matches the hint and „Sprich den Satz nach“.
+  The hint is now visible under the switch (a code change, tested; both reviewers noted it was only a tooltip).
+- `reader.aloud.selectionEnd` (both, should-fix): „Ende der Auswahl“ (Becker), parallel to „Ende des Buchs“.
+- `reader.aloud.noVoice` (Wolf, nit): „Auf diesem Gerät ist keine Stimme für {language} installiert, …“.
+- `reader.aloud.noVoiceFix`, `reader.aloud.failed` (both, nit): „Sprachausgabe-Einstellungen deines Geräts“, as the
+  button under the message.
+- `reader.aloud.nothing` (Wolf, nit): „Hier gibt es nichts vorzulesen.“
+- The no-voice sentences are joined with `joinSentences` (a code change for Japanese; German unchanged).
+- Glossary: rows for Sprachausgabe, Stimme, Vorlesen and Nachsprechen.
+- Not applied: Wolf's „Auswahl zu Ende vorgelesen“ (Becker's shorter form chosen).
