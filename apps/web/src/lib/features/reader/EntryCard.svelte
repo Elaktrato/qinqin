@@ -28,7 +28,8 @@
 	import RichInfo from '$lib/entry/RichInfo.svelte';
 
 	// One dictionary entry of a lookup popup. Text that Shift+hover can look
-	// up (cross-reference headwords, glosses with Han or kana) is marked
+	// up (cross-reference headwords, glosses with Han or kana, rich ones of a
+	// monolingual dictionary included) is marked
 	// data-scan with the lookup language `lang`; plain English glosses, xref
 	// readings and sense numbers are not. `textLang` is the lang attribute
 	// of CJK text (zh-Hans/zh-Hant pick glyphs, as in the reader text).
@@ -126,7 +127,9 @@
 					<!-- Separators are expressions: Svelte trims literal whitespace at block edges. -->
 					{#each sense.glosses as gloss, g (g)}
 						{#if g > 0}{'; '}{/if}
-						{#if sense.richGlosses[g]}<span class="rich"
+						{#if sense.richGlosses[g] && hasCjk(gloss)}<span class="rich scan" data-scan={lang} lang={textLang}
+								><RichGloss nodes={sense.richGlosses[g] ?? []} dictionaryId={sense.dictionaryId} /></span
+							>{:else if sense.richGlosses[g]}<span class="rich"
 								><RichGloss nodes={sense.richGlosses[g] ?? []} dictionaryId={sense.dictionaryId} /></span
 							>{:else if hasCjk(gloss)}<span class="scan" data-scan={lang} lang={textLang}>{gloss}</span>{:else}{gloss}{/if}
 					{/each}
