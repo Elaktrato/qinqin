@@ -390,3 +390,20 @@ opt-in lists, read by two native-Japanese teacher agents ("Sato", "Tanaka"). App
 - Glossary (both): the Writing card row (手書きカード, never 書き取りカード) and the dictation row (入力, never 書く) refer to
   each other.
 - Not applied: 読み instead of 発音 in `reading` (Tanaka, nit), その1回だけ (Tanaka, nit).
+
+## Read aloud (2026-11-30, #232)
+
+The 30 new keys of read aloud in the reader (`reader.aloud.*` and four `app.shortcuts.action.*`), read by two
+native-Japanese teacher agents ("Sato", "Tanaka"). Applied (orchestrator's decisions):
+
+- `reader.aloud.yourTurn` (both, must-fix): 「今の文を声に出して言ってみましょう。」, no あなた (Sato).
+- `reader.aloud.tryAgain` (both, must-fix): 「再試行」, the glossary's retry button.
+- `reader.aloud.noVoiceFix` (both, should-fix, code): the no-voice sentences are joined with `joinSentences`, so no
+  space follows 。 (tested).
+- `reader.aloud.noVoice` (both): 「この端末には{language}の読み上げ音声がないため、文章を読み上げられません。」 (Tanaka).
+- `reader.aloud.shadowingHint` (both, should-fix): 「文ごとに間を空けるので、その間に声に出して繰り返せます。」 (Sato). The
+  hint is now visible under the switch (a code change, tested).
+- `reader.aloud.selectionEnd` (both): 「選択範囲を読み上げました」. `reader.aloud.bookEnd` (both, nit): 「本の最後まで読み上げました」.
+- `reader.aloud.turning`: 「次の章へ移動中…」.
+- シャドーイング stays.
+- Not applied: Tanaka's 「今の文を声に出して繰り返しましょう。」 and 「後に続けて声に出せます」 (Sato's forms chosen).

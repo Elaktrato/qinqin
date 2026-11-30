@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { t } from '$lib/i18n';
+	import { Icon } from '$lib/ui';
 	import { HIGHLIGHT_COLORS } from './highlights';
 	import { HIGHLIGHT_IN, type HighlightActions } from './highlightUi';
 
@@ -49,6 +50,13 @@
 		</svg>
 		{t('reader.highlights.note')}
 	</button>
+	{#if actions.readAloud}
+		<!-- Read the selection aloud (#232): on a phone the only way, the sheet covers the reader's own button. -->
+		<button type="button" class="note-btn" onclick={() => actions.readAloud?.()}>
+			<Icon name="sound" size="s" />
+			{t('reader.aloud.start')}
+		</button>
+	{/if}
 </div>
 <p
 	class="hl-notice"

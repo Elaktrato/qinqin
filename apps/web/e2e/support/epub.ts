@@ -49,7 +49,13 @@ export function zip(files: ZipFile[]): Buffer {
 
 /** An epub with one chapter of the given paragraphs (plain text, no markup). */
 export function epub(title: string, language: string, paragraphs: string[]): Buffer {
+	return epubChapters(title, language, [paragraphs]);
+}
+
+/** An epub with one chapter per list of paragraphs (plain text, no markup). */
+export function epubChapters(title: string, language: string, chapters: string[][]): Buffer {
 	const text = (s: string) => Buffer.from(s, 'utf8');
+	const ids = chapters.map((_, i) => `c${i + 1}`);
 	return zip([
 		{ name: 'mimetype', data: text('application/epub+zip') },
 		{
@@ -65,16 +71,16 @@ export function epub(title: string, language: string, paragraphs: string[]): Buf
 				'<?xml version="1.0" encoding="utf-8"?><package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="id">' +
 					`<metadata xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:identifier id="id">e2e-${title}</dc:identifier>` +
 					`<dc:title>${title}</dc:title><dc:language>${language}</dc:language></metadata>` +
-					'<manifest><item id="c1" href="c1.xhtml" media-type="application/xhtml+xml"/></manifest>' +
-					'<spine><itemref idref="c1"/></spine></package>'
+					`<manifest>${ids.map((id) => `<item id="${id}" href="${id}.xhtml" media-type="application/xhtml+xml"/>`).join('')}</manifest>` +
+					`<spine>${ids.map((id) => `<itemref idref="${id}"/>`).join('')}</spine></package>`
 			)
 		},
-		{
-			name: 'OEBPS/c1.xhtml',
+		...chapters.map((paragraphs, i) => ({
+			name: `OEBPS/${ids[i]}.xhtml`,
 			data: text(
 				'<?xml version="1.0" encoding="utf-8"?><html xmlns="http://www.w3.org/1999/xhtml">' +
 					`<head><title>${title}</title></head><body>${paragraphs.map((p) => `<p>${p}</p>`).join('')}</body></html>`
 			)
-		}
+		}))
 	]);
 }

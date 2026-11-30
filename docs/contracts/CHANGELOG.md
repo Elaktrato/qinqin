@@ -7,7 +7,6 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
 
 ## #141 — card export as CSV and Anki (contract 66)
 
-- Renumber on merge: #232 (read aloud) takes 64 and #69 (text import) 65 on parallel branches; this entry is 66.
 - **New folder `export/`** (README, fixture `cards.json`, rule `export/cards`): `POST /api/export/cards` (a session;
   the caller's own live cards of one of the caller's workspaces, 1 to 50,000, body at most 8 MiB, 10 at once then 30
   per hour) issues a 60 s single-use ticket; `GET /api/export/cards/{ticket}` streams a CSV (one row per card of every
@@ -19,6 +18,17 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   readings of a headword it made); every row and note names its sources; no media.
 - **New error codes** (`auth/errors.json`): `export_no_cards`, `export_no_anki_cards`, `export_too_large` (422);
   `export_running` also covers a running card export.
+
+## #232 — read aloud in the reader (contract 64)
+
+- **New fixture `reader/read-aloud.json`** (rule `reader/read-aloud`; reader README "Read aloud"): the utterances of a
+  paragraph (the saved-sentence rule, trimmed, unspeakable pieces dropped, 300 code points at most, cut at a pause
+  mark), the range read (the paragraph in view to the chapter's end, or a selection clipped), the shadowing turn
+  (`clamp(round(1.5 × spoken ms), 1000, 60000)`) and the workspace setting `readAloud {rate, shadowing}`.
+- **`settings/workspace-settings.json`**: the key `readAloud` and a merge case (one member at a time).
+- **`shortcuts/shortcuts.json`**: four reader shortcuts `reader.aloud` (P), `reader.aloud.stop` (S),
+  `reader.aloud.previous` (`,`), `reader.aloud.next` (`.`), and two remap cases.
+- No route, no stored row: the setting travels in the workspace settings.
 
 ## #229 — dictation cards (contract 63)
 
