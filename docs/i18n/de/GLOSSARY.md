@@ -63,7 +63,7 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font names stay as they are.
 | Listening (card type, #135) / Listen (session task) | Hören / die Hören-Karte | infinitive stem like „Schreiben“; compounds as „Hören-Karte“ (the {kind}-Karte template), also in prose lists („Umkehr-, Lückentext- und Hören-Karten“); same word for the card type and the task. The sound of a word is „Klang“ (verb: „abspielen“), never „Ton“ (that is a tone) |
 | homophones / Sounds the same (listening answer) | Gleich klingende Wörter | heading and prose; works for one word or many; „Homophone“ only in technical text |
 | written form (hint on listening cards) | die Schreibung | the hint label is „Schreibung“ |
-| Dictation (card type and session task, #229) | Diktat / die Diktat-Karte | the same word for the card type and the task (as Hören); compounds „Diktat-Karte“, in prose lists „Hören- und Diktat-Karten“ |
+| Dictation (card type and session task, #229) | Diktat / die Diktat-Karte | the same word for the card type and the task (as Hören); compounds „Diktat-Karte“, in prose lists „Hören- und Diktat-Karten“; the learner's input is „eintippen“ („Tipp das Wort ein“), not „schreiben“/„aufschreiben“ (that is the Schreiben card) |
 | replay (play the word again, dictation) | erneut abspielen / das Abspielen | never „Wiederholung“ (that is a flashcard review): „Jedes weitere Abspielen zählt als Hinweis.“ |
 | slow playback / normal speed | langsam abspielen / normales Tempo | button „Langsamer“; 0,75× with a decimal comma |
 | Word Salad (card type: unscramble a sentence) | Wortsalat | real German idiom for jumbled words, exactly the game; keep capital W as a name |

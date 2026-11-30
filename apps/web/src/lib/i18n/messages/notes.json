@@ -187,7 +187,7 @@
 	"flashcards.delete.staysIn": "{deck} is a deck name.",
 	"flashcards.dictation.answer": "Label before the correct written form on a dictation card's answer; missing characters are marked.",
 	"flashcards.dictation.field": "Label of the dictation card's text field. The learner types the word (keyboard or IME: pinyin, kana).",
-	"flashcards.dictation.freeLeft": "Status under the play buttons: how many more replays before the answer do not count as a hint (#229; 3 by default). „Wiederholung“ (de) is a flashcard review, so not used for a replay.",
+	"flashcards.dictation.freeLeft": "Status under the play buttons: how many more replays before the answer do not count as a hint (#229; 3 by default); never shown at 0 (the card shows replayHint instead). „Wiederholung“ (de) is a flashcard review, so not used for a replay.",
 	"flashcards.dictation.front": "Accessible name of the dictation card's front (screen readers): the part with the sound, the meaning and the field.",
 	"flashcards.dictation.marks": "Summary of the character marks on a dictation card's answer, for screen readers and as a visible line: {right} characters of the correct word were typed.",
 	"flashcards.dictation.normalSpeed": "Button on a dictation card when slow playback is the default: plays the word once at normal speed.",
