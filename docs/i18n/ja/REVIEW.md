@@ -163,3 +163,39 @@ OpenJLPT grammar pack:
   level name and reads heavily first. Not applied (orchestrator: keep as is): 「{level}の「{title}」と同じ文法項目です」.
 - `grammar.browse.alsoIn` (「{pack}にもあります：」) and `grammar.lesson.related` (「ほかのレッスンにある同じ文法項目」):
   no finding; kept.
+
+## Keyboard shortcuts (2026-11-30, #306)
+
+The 66 new keys of the `?` overlay, Settings → Keyboard and the study key line, read by two native-Japanese teacher
+agents ("Sato", "Tanaka"). One must-fix (both) plus should-fixes. Applied (orchestrator's decisions; where the two
+differed, the neighbouring strings' style decided):
+
+- `app.shortcuts.scope.study` (must-fix, both): 学習中 is reserved for the card state. Now 「学習セッション」 (glossary).
+- No space between a placeholder or Latin key and Japanese anywhere in the new keys (Sato, Tanaka): `inField`
+  「入力欄では{key}」, `hold` 「{key}を押したまま」, `reserved`, `clash`, `saved`, `listeningLabel`, `keysCustom`.
+- 初期設定 → 既定, the word every other Settings tab uses (both): `default` 「既定：{keys}」, `intro`, `resetLabel`
+  「「{action}」のキーを既定に戻す」, `resetDone` 「「{action}」のキーを既定に戻しました。」 (Sato: the key is the object),
+  `resetAllDone` 「すべてのショートカットを既定のキーに戻しました。」.
+- `settings.keyboard.reserved` (both): ブラウザ (glossary), Sato's wording.
+- `app.shortcuts.action.check` (both): 「答え合わせ」 (glossary, the tone card's button).
+- `app.shortcuts.scope.tiles` (both): 「並べ替えカード」.
+- `app.shortcuts.action.leave` (Tanaka): 「現在のカードに戻る」 (= study.session.regrade.return).
+- テキスト入力欄 → 入力欄 (both).
+- `app.shortcuts.action.closeLookup` (both): Tanaka's 「辞書のポップアップを閉じる」.
+- `app.shortcuts.action.highlight` (Sato): 「選択範囲をハイライト」 (= reader.highlights.bar).
+- `app.shortcuts.action.scan` (both): 「ポインターを合わせた単語を調べる」.
+- `settings.keyboard.clash` (Sato): 「…に割り当てられています。」 (the OS term); not Tanaka's 使われています.
+- `settings.keyboard.saved` (both): 「「{action}」のキーを{key}に変更しました。」.
+- `settings.keyboard.listeningLabel` (both): 「「{action}」の新しいキーを押してください（Escでキャンセル）」.
+- `app.shortcuts.action.choice` (Tanaka): 「{n}番の選択肢を選ぶ」; not Sato's 「選択肢{n}を選ぶ」.
+- `study.session.keysCustom` / `keysCustomNoHelp`: Sato's fragment style of the key lines (キー：…・…, no 。) with
+  「設定 → キーボード」; not Tanaka's sentence forms.
+- `settings.keyboard.intro` (both): 既定, 入力欄, 「?」キー, 設定したキー (Sato's wording).
+- `app.shortcuts.noKey` (Tanaka): 「未設定」. The composed 「キーキーなし」 is gone: grade labels without a key have their
+  own variants now (`study.session.grade*NoKey`).
+- Nits applied: `bookmark` 「しおりを追加・削除」 (Sato, as the reader says), `cancelDrag` 「ドラッグをキャンセル」 (both),
+  `prevSyllable`/`nextSyllable` 「前の音節へ」「次の音節へ」 (Sato), `key.space` 「Space」 (Tanaka, as the key line).
+- `app.shortcuts.action.grade` (orchestrator, for all languages): quote-free 「評価：{grade}」, since it is quoted again
+  inside other messages.
+- Not applied: Tanaka's nits on `scope.flip` (「答えを表示する前」) and `scope.grade` (「答えを表示したあと」); Sato did
+  not raise them and the orchestrator's list did not include them. Kept 「答えを見る前」「答えを見た後」.

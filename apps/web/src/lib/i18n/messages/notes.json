@@ -149,7 +149,7 @@
 	"study.session.gradePracticeNoKey": "Like study.session.gradePractice, for a grade that currently has no key.",
 	"study.session.gradePracticeSuggestedNoKey": "Like study.session.gradePracticeSuggested, for a grade that currently has no key.",
 	"study.session.keysCustom": "The key line under a flashcard when the learner changed keys; {key} is the key that opens the shortcut list (default \"?\").",
-	"study.session.keysCustomNoHelp": "Like study.session.keysCustom, when the shortcut list itself has no key.",
+	"study.session.keysCustomNoHelp": "Like study.session.keysCustom, when the shortcut list itself has no key. \"Settings → Keyboard\" is the path to the tab (settings.title, settings.tabs.keyboard).",
 	"study.session.keysHint": "{keys} is the line of keys of the card; this appends the key for the Hint button.",
 	"study.summary.cardsIn": "Between bold numbers: \"<b>12</b> cards in <b>2</b> decks · <b>3</b> due · <b>5</b> new\"; each fragment is one message.",
 	"weekly.bars.day": "{day} is the weekday name (\"Monday\"); {now} is an amount phrase such as \"42 points\" (stats.activity.points) or \"Not available offline\"; {last} is a bare formatted number (\"30\"), because the template spells the unit once.",
