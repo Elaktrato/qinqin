@@ -57,7 +57,8 @@ describe('allWidgets', () => {
 			'activity-heatmap',
 			'character-map-summary',
 			'summary-numbers',
-			'reviews-per-day'
+			'reviews-per-day',
+			'review-forecast'
 		]);
 		expect(list.map((w) => [w.owner, w.size])).toEqual([
 			['core', 'normal'],
@@ -69,6 +70,7 @@ describe('allWidgets', () => {
 			['reader', 'normal'],
 			['stats', 'wide'],
 			['stats', 'normal'],
+			['stats', 'wide'],
 			['stats', 'wide'],
 			['stats', 'wide']
 		]);
@@ -116,6 +118,22 @@ describe('allWidgets', () => {
 			surfaces: ['stats', 'home']
 		});
 		expect(DEFAULT_LAYOUT).not.toContain('reviews-per-day');
+	});
+
+	it('review-forecast is Stats\', wide, needs flashcards, on Stats and Home with a strip, not in the default home layout (#304)', () => {
+		const list = allWidgets([state('flashcards'), state('stats')], 'zh');
+		const forecast = list.find((w) => w.id === 'review-forecast')!;
+		expect(forecast).toMatchObject({
+			title: 'Review forecast',
+			owner: 'stats',
+			requires: ['flashcards'],
+			size: 'wide',
+			surfaces: ['stats', 'home']
+		});
+		expect(forecast.homeComponent).toBeDefined();
+		expect(DEFAULT_LAYOUT).not.toContain('review-forecast');
+		expect(ids(allWidgets([state('flashcards', false), state('stats')], 'zh'))).not.toContain('review-forecast');
+		expect(ids(allWidgets([state('flashcards'), state('stats', false)], 'zh'))).not.toContain('review-forecast');
 	});
 
 	it('offers this week on the home page only (Stats has the Week tab)', () => {

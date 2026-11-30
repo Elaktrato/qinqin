@@ -36,6 +36,7 @@
 	import Logo from '$lib/frame/Logo.svelte';
 	import LogoutDialog from '$lib/account/LogoutDialog.svelte';
 	import StudyModal from '$lib/features/flashcards/setup/StudyModal.svelte';
+	import ShortcutsOverlay from '$lib/shortcuts/ShortcutsOverlay.svelte';
 	import { applyHanziVars, hanziVars } from '$lib/fonts/hanziVars';
 	import '../app.css';
 	import '$lib/fonts/hanzi.css';
@@ -288,10 +289,21 @@
 		themeUser = id;
 		void app.theme.setUser(id);
 		void app.navLayout.setUser(id);
+		void app.shortcuts.setUser(id);
 		// The installed font pack faces (#97): the list needs a session.
 		if (id === null) app.fonts.clear();
 		else void app.fonts.load();
 	});
+
+	// The `?` overlay (#306): `?` outside a text field opens it (and closes it again); not over another
+	// open dialog. Every key press tells the store a hardware keyboard is likely (the account menu item).
+	function onShortcutKey(e: KeyboardEvent): void {
+		app.shortcuts.noteKey(e);
+		if (!signedIn || restricted || !app.shortcuts.matches('global.help', e)) return;
+		if (!app.shortcuts.overlayOpen && document.querySelector('dialog[open]') !== null) return;
+		e.preventDefault();
+		app.shortcuts.overlayOpen = !app.shortcuts.overlayOpen;
+	}
 
 	// Back to the front: another device may have changed the phone navigation.
 	$effect(() => {
@@ -343,6 +355,8 @@
 		if (target !== null) void navigate(target);
 	});
 </script>
+
+<svelte:window onkeydown={onShortcutKey} />
 
 <!-- A new session mounts a new page tree: nothing a page held of the
      previous user survives a switch (record 0009). -->
@@ -414,6 +428,7 @@
 			{#if app.logoutPrompt !== null}<LogoutDialog />{/if}
 			<!-- The study modal (one per session), opened by every Study button. -->
 			{#if signedIn && !restricted && session !== null}<StudyModal />{/if}
+			{#if signedIn && !restricted}<ShortcutsOverlay store={app.shortcuts} />{/if}
 
 			<!-- The one main landmark of every page (the skip link's target):
 			     pages bring plain containers, never their own <main>. -->

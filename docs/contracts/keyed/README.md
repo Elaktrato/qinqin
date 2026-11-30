@@ -5,7 +5,7 @@ key and scope (one workspace, or user-global), with the sync rules of the paged 
 the plugin data store of the retired code plugins and has **no namespace**. The server
 (`server/internal/keyed`) accepts only the key families of [`families.json`](families.json), each in its one
 scope; the shapes of the documents are pinned by the folder each family names (`notes/`, `lookups/`,
-`reader/`, `milestones/`, `goals/`, `study/`, `studyplan/`, `scheduler/`, `settings/`, `themes/`).
+`reader/`, `milestones/`, `goals/`, `study/`, `studyplan/`, `scheduler/`, `settings/`, `themes/`, `reminders/`, `shortcuts/`).
 
 | Family | Scope | Contract |
 | --- | --- | --- |
@@ -22,6 +22,7 @@ scope; the shapes of the documents are pinned by the folder each family names (`
 | `home-layout`, `activity-view`, `widget-options`, `nav-layout` | user-global | `settings/` |
 | `appearance` | user-global | `themes/` |
 | `reminders` | user-global | `reminders/` |
+| `shortcuts` | user-global | `shortcuts/` |
 
 A prefix family is the prefix and at least one more character (`note:` alone is no key); any other family is the
 exact key. Keys are 1 to 512 bytes. A new family is a contract change: a line here, in `families.json`, and in

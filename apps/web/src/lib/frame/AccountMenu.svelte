@@ -33,6 +33,8 @@
 	} = $props();
 
 	const uid = $props.id();
+	// A fine pointer (a mouse or a trackpad) usually comes with a keyboard.
+	const keyboard = typeof matchMedia === 'function' && matchMedia('(any-pointer: fine)').matches;
 	let open = $state(false);
 	let level = $state<'top' | 'theme'>('top');
 	let error = $state('');
@@ -95,6 +97,10 @@
 					{#if app.auth.user?.admin}
 						<MenuItem href="/settings?tab=admin" icon="admin">{t('nav.account.adminSettings')}</MenuItem>
 					{/if}
+				{/if}
+				{#if !restricted && (keyboard || app.shortcuts.keyboardSeen)}
+					<!-- The keyboard shortcuts (#306): only where a keyboard is likely (a fine pointer, or a key pressed). -->
+					<MenuItem icon="info" onselect={() => (app.shortcuts.overlayOpen = true)}>{t('app.shortcuts.title')}</MenuItem>
 				{/if}
 				<!-- The open Sources page, for a restricted session too. -->
 				<MenuItem href="/sources" icon="library">{t('nav.sources')}</MenuItem>

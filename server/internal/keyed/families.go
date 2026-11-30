@@ -47,6 +47,7 @@ var Families = []Family{
 	{"nav-layout", false, ScopeGlobal},
 	{"appearance", false, ScopeGlobal},
 	{"reminders", false, ScopeGlobal},
+	{"shortcuts", false, ScopeGlobal},
 }
 
 // MaxKey caps a key's length in bytes.

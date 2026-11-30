@@ -5,9 +5,7 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## #305 — card browser: tags, reset, the filter query, saved filters (contract 56)
-
-Renumber on merge: contract 54 is #302's and 55 is #306's (built in parallel); if the order changes, this entry, `ContractVersion` and `version/version.json` move with it.
+## #305 — card browser: tags, reset, the filter query, saved filters (contract 58)
 
 - **New fixture `study/card-browser.json`** (rule `study/card-browser`; study README "Card browser"): card tags as the
   client member `extra.tags` (one word each, 1–40 characters, case-insensitive, at most 20); the reset mark
@@ -19,6 +17,30 @@ Renumber on merge: contract 54 is #302's and 55 is #306's (built in parallel); i
 - **`keyed/families.json`**: new workspace family `card-filters` (saved card filters).
 - **`POST /api/entries/bases`** (`decks/README.md`): optional `"with": ["glosses", "levels"]` adds `glosses` and
   `levels` to every row; without it nothing changes, unknown names are ignored.
+
+## #304 — review forecast (contract 56)
+
+- **New fixture `stats/forecast.json`** (rule `stats/forecast`; `stats/README.md` "The review forecast"): the reviews
+  due on each learner day of the next 7, 30 or 90 days by word state (learning, young, mature), plus the new cards
+  the daily limits admit day by day. A card counts on the learner day of its due instant (before today: today, and
+  overdue; buried today: tomorrow), vacation dates hold nothing (their cards move to the next date), suspended cards
+  are left out, new cards follow `admit()` of `scheduler/daily-limits` from what earlier days left. Derived, never
+  stored; in-app only (no route, no server code).
+- **Widget id `review-forecast`** (Stats, requires flashcards) joins the web registry list in
+  `settings/core-rows.json`; it is not in the default Home layout.
+
+## #306 — Keyboard shortcuts: the registry, the keyed row `shortcuts` (contract 55)
+
+- **New folder `shortcuts/`** (`shortcuts.json`; web `lib/shortcuts/*.contract.test.ts`): the registry of every
+  keyboard shortcut (id, scope, default keys, fixed widget conventions, the hint's Alt-in-a-text-field rule), the
+  scopes active together, the written form of a key and how a key press becomes it (Shift exact for letters only,
+  Alt by the physical key, no Ctrl or Meta, IME compositions never), the reserved keys, matching, and the learner's
+  own keys: the user-global keyed row `shortcuts` `{"version": 1, "keys": {"<id>": "<key>"}}`, how it resolves (the
+  learner's key wins over another shortcut's default) and when a remap is refused (`unknown`, `fixed`, `invalid`,
+  `reserved`, `clash` naming the other shortcut).
+- **Suspend (#302, contract 54) is a shortcut:** `study.suspend`, scope `study`, default `S`, remappable.
+- **`keyed/families.json`:** the family `shortcuts` (user-global). No new route: the row syncs, backs up, restores
+  and goes with the account like every keyed row.
 
 ## #302 — suspended cards (contract 54)
 

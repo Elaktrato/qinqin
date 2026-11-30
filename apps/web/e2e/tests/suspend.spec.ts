@@ -39,7 +39,7 @@ test('suspend a card in a session, then undo it from Back', async ({ page, learn
 	await expect(page.getByText(msg('study.session.count', { position: 1, total: 2 }))).toBeVisible();
 
 	await page.keyboard.press('s');
-	await expect(page.getByText(msg('study.session.suspendedNote'))).toBeAttached();
+	await expect(page.getByText(msg('study.session.suspendedNote', { key: 'Z' }))).toBeAttached();
 	// The next card is on screen, and the session holds one card now.
 	await expect(page.getByText(msg('study.session.count', { position: 1, total: 1 }))).toBeVisible();
 	await expect.poll(async () => (await suspendedIds(learner, ws)).length).toBe(1);

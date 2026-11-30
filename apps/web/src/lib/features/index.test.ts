@@ -92,7 +92,8 @@ describe('feature widgets', () => {
 			['activity-heatmap', STATS_ID],
 			['character-map-summary', STATS_ID],
 			['summary-numbers', STATS_ID],
-			['reviews-per-day', STATS_ID]
+			['reviews-per-day', STATS_ID],
+			['review-forecast', STATS_ID]
 		]);
 	});
 });
