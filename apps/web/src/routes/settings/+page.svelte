@@ -27,6 +27,7 @@
 	import RomanisationSettings from '$lib/settings/RomanisationSettings.svelte';
 	import WorkspaceLanguageSettings from '$lib/settings/WorkspaceLanguageSettings.svelte';
 	import ToneSettings from '$lib/settings/ToneSettings.svelte';
+	import DictationSettings from '$lib/settings/DictationSettings.svelte';
 	import ConjugationSettings from '$lib/settings/ConjugationSettings.svelte';
 	import AppearanceSettings from '$lib/settings/AppearanceSettings.svelte';
 	import ShortcutSettings from '$lib/settings/ShortcutSettings.svelte';
@@ -333,6 +334,7 @@
 				<VisualAidsSettings />
 				<RomanisationSettings />
 				<ToneSettings />
+				<DictationSettings />
 				<ConjugationSettings />
 				<KnownSettings />
 				<LevelCheck />
