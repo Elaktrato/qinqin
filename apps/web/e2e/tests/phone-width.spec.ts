@@ -57,6 +57,7 @@ test('every main page fits a 360 px phone', async ({ page, learner }) => {
 	const paths = [
 		'/',
 		'/flashcards',
+		'/flashcards/cards',
 		'/study',
 		'/study/scheduling',
 		'/study/advanced',
@@ -184,7 +185,7 @@ test('a Read the sentence card and the entry page that makes one fit a 360 px ph
 	});
 });
 
-test('a suspended word fits a 360 px phone: the entry page, the decks, the card manager and Back in a session (#302)', async ({ page, learner }) => {
+test('a suspended word fits a 360 px phone: the entry page, the decks, the card browser and Back in a session (#302, #305)', async ({ page, learner }) => {
 	await addCards(learner, 'ja', [
 		{ kind: 'vocab', written: '学校', reviewedDaysAgo: 3 },
 		{ kind: 'vocab', written: '水' },
@@ -196,11 +197,21 @@ test('a suspended word fits a 360 px phone: the entry page, the decks, the card 
 	await expect(page.getByRole('button', { name: msg('entry.study.unsuspend') })).toBeVisible();
 	await expectNoSidewaysScroll(page, `/entry/${entry} (suspended)`);
 	for (const path of ['/flashcards', '/flashcards/deck/general', '/stats']) await check(page, path);
-	await test.step('/study/advanced with the card manager open', async () => {
-		await open(page, '/study/advanced');
-		await page.getByText(msgPattern('entry.cards.title')).click();
+	await test.step('/flashcards/cards: the filter sheet, a selection with its bulk bar, the card panel', async () => {
+		await open(page, '/flashcards/cards');
+		await page.getByRole('button', { name: msg('flashcards.browse.filters'), exact: true }).click();
+		await expect(page.getByRole('dialog', { name: msg('flashcards.browse.filters') })).toBeVisible();
+		await expectNoSidewaysScroll(page, '/flashcards/cards (filters)');
+		await page.keyboard.press('Escape');
+		await page.getByRole('button', { name: msg('flashcards.browse.select'), exact: true }).click();
+		await page.getByLabel(msg('flashcards.browse.selectRow', { word: '学校' })).check();
 		await expect(page.getByRole('button', { name: msg('entry.cards.unsuspend'), exact: true })).toBeVisible();
-		await expectNoSidewaysScroll(page, '/study/advanced (card manager)');
+		await expectNoSidewaysScroll(page, '/flashcards/cards (selection)');
+		await page.getByRole('button', { name: msg('flashcards.browse.endSelection') }).click();
+		await page.getByRole('button', { name: '学校' }).click();
+		await expect(page.getByRole('dialog', { name: '学校' })).toBeVisible();
+		await expectNoSidewaysScroll(page, '/flashcards/cards (card panel)');
+		await page.keyboard.press('Escape');
 	});
 	await test.step('/study/session with Suspend and Back on a suspended card', async () => {
 		await page.goto('/study');

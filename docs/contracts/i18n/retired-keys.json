@@ -57,6 +57,24 @@
     "flashcards.card.showReading",
     "flashcards.writing.hint",
     "settings.account.interfaceLanguage.hint",
-    "stats.reviewsPerDay.today"
+    "stats.reviewsPerDay.today",
+    "entry.cards.allDecks",
+    "entry.cards.chooseDeck",
+    "entry.cards.confirmDelete",
+    "entry.cards.confirmText",
+    "entry.cards.deleteCount",
+    "entry.cards.deleteOne",
+    "entry.cards.fallbackLabel",
+    "entry.cards.hint",
+    "entry.cards.move",
+    "entry.cards.moveTo",
+    "entry.cards.none",
+    "entry.cards.noneInDeck",
+    "entry.cards.selectAll",
+    "entry.cards.selected",
+    "entry.cards.selectedCount",
+    "entry.cards.show",
+    "entry.cards.showSuspended",
+    "entry.cards.title"
   ]
 }

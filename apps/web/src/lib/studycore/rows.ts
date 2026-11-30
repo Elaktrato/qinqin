@@ -11,6 +11,8 @@ import { validWeights, type ParamSet } from './fsrsParams';
 import type { LimitPair } from './limits';
 import { parseNewOrder, type NewOrder } from './newOrder';
 import { parseSuspension, suspendedExtra, SUSPENDED_MEMBER } from './suspend';
+import { parseTags, tagsExtra, TAGS_MEMBER } from './tags';
+import { parseReset, resetExtra, RESET_MEMBER } from './reset';
 import { CARD_KINDS, OPT_IN_KINDS, type Deck, type DeckSource, type OptInKind, type StudyCard, type StudyCardKind } from './types';
 
 export type StudyCollection = 'cards' | 'decks' | 'deckSettings' | 'limits' | 'fsrsSets' | 'fsrsActive';
@@ -399,12 +401,17 @@ export function cardOf(r: CardBody): StudyCard {
 	// So is the suspension (#302).
 	const suspended = parseSuspension(r.extra[SUSPENDED_MEMBER]);
 	if (suspended !== null) card.suspended = suspended;
+	// And the tags and the reset (#305).
+	const tags = parseTags(r.extra[TAGS_MEMBER]);
+	if (tags.length > 0) card.tags = tags;
+	const reset = parseReset(r.extra[RESET_MEMBER]);
+	if (reset !== null) card.reset = reset;
 	// Key order as the legacy rows had it (tests compare objects).
 	return orderCard(card);
 }
 
 function orderCard(card: StudyCard): StudyCard {
-	const { id, kind, entryId, written, entryKind, sentenceId, skipKinds, deckIds, createdAt, reading, suspended } = card;
+	const { id, kind, entryId, written, entryKind, sentenceId, skipKinds, deckIds, createdAt, reading, suspended, tags, reset } = card;
 	return {
 		id,
 		kind,
@@ -416,7 +423,9 @@ function orderCard(card: StudyCard): StudyCard {
 		deckIds,
 		createdAt,
 		...(reading === undefined ? {} : { reading }),
-		...(suspended === undefined ? {} : { suspended })
+		...(suspended === undefined ? {} : { suspended }),
+		...(tags === undefined ? {} : { tags }),
+		...(reset === undefined ? {} : { reset })
 	};
 }
 
@@ -439,7 +448,10 @@ export function cardRow(c: StudyCard, extra: Extra = {}): CardBody {
 		createdAt: c.createdAt,
 		extra: {}
 	};
-	const kept = suspendedExtra(c.reading === undefined ? extra : { ...extra, reading: c.reading }, c.suspended);
+	const kept = resetExtra(
+		tagsExtra(suspendedExtra(c.reading === undefined ? extra : { ...extra, reading: c.reading }, c.suspended), c.tags),
+		c.reset
+	);
 	body.extra = withoutShadowed('cards', { ...body, extra: kept });
 	return body;
 }
