@@ -48,8 +48,11 @@ export async function probeVoice(lang: string): Promise<VoiceState> {
 /** What the audio player needs of the shell's voice. */
 export interface NativeSpeech {
 	state(lang: string): VoiceState;
-	/** Resolves true when the text was spoken to the end; false when it was interrupted or there is no voice. */
-	speak(text: string, lang: string): Promise<boolean>;
+	/**
+	 * Resolves true when the text was spoken to the end; false when it was interrupted or there is no voice. `rate`
+	 * defaults to SPEECH_RATE (read aloud, #232, passes the learner's speed; the shell keeps it within 0.5–2.0).
+	 */
+	speak(text: string, lang: string, rate?: number): Promise<boolean>;
 	stop(): void;
 }
 
@@ -59,9 +62,9 @@ export function nativeSpeech(): NativeSpeech | null {
 	if (s === null) return null;
 	return {
 		state: voiceState,
-		async speak(text, lang) {
+		async speak(text, lang, rate = SPEECH_RATE) {
 			try {
-				return (await s.speak({ text, lang, rate: SPEECH_RATE })).spoken;
+				return (await s.speak({ text, lang, rate })).spoken;
 			} catch {
 				known.set(key(lang), 'missing');
 				return false;
