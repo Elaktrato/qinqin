@@ -96,8 +96,9 @@ import type { Run } from '$lib/studycore/vacation';
 	import { buildLevelPlan, type LevelUnit } from '$lib/features/flashcards/session/levelQueue';
 	import { MAX_RESHOWS, applyGrade, progressOf, removeAt } from '$lib/features/flashcards/session/requeue';
 	import { SESSION_CONFIG_KEY, loadConfig } from '$lib/features/flashcards/session/session';
-	import { practiceRequestOf, recordsPractice } from '$lib/features/flashcards/session/practiceSession';
+	import { focusRequestOf, practiceRequestOf, recordsPractice } from '$lib/features/flashcards/session/practiceSession';
 	import { planPractice } from '$lib/features/flashcards/session/practicePlan';
+	import { planFocus } from '$lib/features/flashcards/session/focusPlan';
 	import { safeFrom } from '$lib/routing/here';
 	import { companionNote, plansOffline, sessionStartError, showCompanionNote } from '$lib/features/flashcards/session/sessionStart';
 	import { addCard, restoreCards, suspendCards, unsuspendCards } from '$lib/features/flashcards/commands/cards';
@@ -309,8 +310,16 @@ import type { Run } from '$lib/studycore/vacation';
 	// cards only (no companions), applies no limits and buries nothing.
 	const practiceMode = config.practice ?? null;
 	const recordsAsPractice = practiceMode !== null && recordsPractice(practiceMode);
+	// A focus session (#76) is planned like one but records ordinary reviews.
+	const focusMode = practiceMode?.type === 'focus';
 	const practiceLabel =
-		practiceMode === null ? null : practiceMode.type === 'ahead' ? t('study.practice.ahead') : t('study.practice.cram');
+		practiceMode === null
+			? null
+			: practiceMode.type === 'focus'
+				? t('study.focus.tag')
+				: practiceMode.type === 'ahead'
+					? t('study.practice.ahead')
+					: t('study.practice.cram');
 	// The order of card types (#132): the same seed, so a reload keeps the mix.
 	// Deck sessions show a new word's Recognise card before its other types;
 	// a character level gates writing itself.
@@ -765,7 +774,22 @@ import type { Run } from '$lib/studycore/vacation';
 			orderNote = order.note ?? '';
 			const keyOf = order.key;
 			const practiceRequest = practiceRequestOf(config, levelRequest.entries.map((entry) => entry.id));
-			if (practiceRequest !== null) {
+			const focusRequest = focusRequestOf(config);
+			if (focusRequest !== null) {
+				// A focus session (#76): the weakest characters' cards or the leeches, from every deck, shuffled with
+				// the seed; answered as ordinary reviews.
+				queue = planFocus({
+					request: focusRequest,
+					cards: data.cards,
+					scheduleOf: (cardId) => schedules.get(cardId) ?? null,
+					reviews: history,
+					now,
+					day: loaded.day,
+					seed: sessionSeed
+				}).map(fromCard);
+				reserve = [];
+				backfillLeft = 0;
+			} else if (practiceRequest !== null) {
 				// Review ahead or cram (#303): stored cards only, in the planner's order (cram shuffled with the seed).
 				queue = planPractice({
 					request: practiceRequest,
@@ -1558,7 +1582,7 @@ import type { Run } from '$lib/studycore/vacation';
 						entry: current.entry,
 						addCard: withStudy(session.study, addCard),
 						recordReview:
-							practiceMode !== null && recordsAsPractice
+							practiceMode !== null && practiceMode.type !== 'focus' && recordsAsPractice
 								? (ws, cardId, grade, mode, meta) =>
 										session.outbox.recordPractice(ws, cardId, grade, mode ?? item.kind, practiceMode.type, meta)
 								: (...args) => session.outbox.recordReview(...args)
@@ -1797,8 +1821,8 @@ import type { Run } from '$lib/studycore/vacation';
 	{:else if showGrammar}
 		<ReviewRound embedded onDone={grammarFinished} />
 	{:else if queue.length === 0 && sessionGrammarRuns.length === 0}
-		<Section title={practiceMode !== null ? t('study.session.practiceEmpty') : t('study.session.empty')} level={2}>
-			<p class="hint">{practiceMode !== null ? t('study.session.practiceEmptyText') : t('study.session.emptyText')}</p>
+		<Section title={focusMode ? t('study.focus.empty') : practiceMode !== null ? t('study.session.practiceEmpty') : t('study.session.empty')} level={2}>
+			<p class="hint">{focusMode ? t('study.focus.emptyText') : practiceMode !== null ? t('study.session.practiceEmptyText') : t('study.session.emptyText')}</p>
 			<div class="actions"><Button href="/study" onclick={(e: MouseEvent) => backToStudy(e, true)}>{t('study.session.back')}</Button></div>
 		</Section>
 	{:else if (complete || queue.length === 0) && viewing === null}

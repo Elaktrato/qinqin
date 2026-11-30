@@ -3,6 +3,7 @@
 // Pure. The planner is practicePlan.ts; the rule docs/contracts/study/practice.json.
 
 import { CARD_KINDS, GENERAL_DECK_ID, type StudyCardKind } from '$lib/studycore/types';
+import { FOCUS_SOURCES, validFocusSize, type FocusRequest, type FocusSource } from './focusPlan';
 import { validPracticeDays, validPracticeSize, type PracticeRequest } from './practicePlan';
 import { newSessionSeed, type StudySessionConfig } from './session';
 
@@ -10,7 +11,9 @@ export type PracticeConfig =
 	| { type: 'ahead'; days: number; size: number | null; real: boolean }
 	| { type: 'cram'; source: 'setup'; size: number | null }
 	| { type: 'cram'; source: 'failed'; days: number; size: number | null }
-	| { type: 'cram'; source: 'cards'; size: number | null };
+	| { type: 'cram'; source: 'cards'; size: number | null }
+	/** A focus session (#76, focusPlan.ts): its answers are ordinary reviews. */
+	| { type: 'focus'; source: FocusSource; size: number | null };
 
 function isRecord(value: unknown): value is Record<string, unknown> {
 	return typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -18,7 +21,12 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 
 /** parsePracticeConfig reads the stored member; null when it cannot be read (the session config is then dropped). */
 export function parsePracticeConfig(raw: unknown): PracticeConfig | null {
-	if (!isRecord(raw) || !('size' in raw) || !validPracticeSize(raw.size)) return null;
+	if (!isRecord(raw) || !('size' in raw)) return null;
+	if (raw.type === 'focus') {
+		const source = FOCUS_SOURCES.find((s) => s === raw.source);
+		return source !== undefined && validFocusSize(source, raw.size) ? { type: 'focus', source, size: raw.size } : null;
+	}
+	if (!validPracticeSize(raw.size)) return null;
 	const size = raw.size;
 	if (raw.type === 'ahead') {
 		return validPracticeDays(raw.days) ? { type: 'ahead', days: raw.days, size, real: raw.real === true } : null;
@@ -29,9 +37,20 @@ export function parsePracticeConfig(raw: unknown): PracticeConfig | null {
 	return null;
 }
 
-/** recordsPractice: the session writes `practice` events (everything but review ahead counted as real reviews). */
+/**
+ * recordsPractice: the session writes `practice` events (everything but review ahead counted as real reviews and
+ * focus sessions, #76).
+ */
 export function recordsPractice(practice: PracticeConfig): boolean {
-	return !(practice.type === 'ahead' && practice.real);
+	return !(practice.type === 'focus' || (practice.type === 'ahead' && practice.real));
+}
+
+/** focusRequestOf: what the focus planner is asked for (the session's card types, every deck); null otherwise. */
+export function focusRequestOf(config: StudySessionConfig): FocusRequest | null {
+	const practice = config.practice;
+	if (practice?.type !== 'focus') return null;
+	const kinds = CARD_KINDS.filter((kind): kind is StudyCardKind => config.cardTypes.includes(kind));
+	return { source: practice.source, kinds, size: practice.size };
 }
 
 /**
@@ -41,7 +60,7 @@ export function recordsPractice(practice: PracticeConfig): boolean {
  */
 export function practiceRequestOf(config: StudySessionConfig, levelEntryIds: readonly number[]): PracticeRequest | null {
 	const practice = config.practice;
-	if (practice === undefined) return null;
+	if (practice === undefined || practice.type === 'focus') return null;
 	if (practice.type === 'cram' && practice.source === 'cards') {
 		return { type: 'cram', source: 'cards', cardIds: [...(config.cardIds ?? [])], size: practice.size };
 	}

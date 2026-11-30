@@ -352,3 +352,21 @@ agents ("Sato", "Tanaka") after a first builder-side review. Applied (orchestrat
 - `noSound.noClip`: 「この単語の録音が入った音声パックはインストールされていません。」 (the old line assumed packs were installed).
 - `noSound.noVoice` (Sato): ends 「…端末の音声出力（テキスト読み上げ）の設定で追加できます。」
 - Not applied: none.
+
+## Focus sessions (2026-11-30, #76)
+
+The 18 new keys of focus sessions (`study.focus.*`, `stats.map.practiseWeak`, `flashcards.widget.focus`), read by two
+native-Japanese teacher agents ("Sato", "Tanaka"). No must-fix. Applied (orchestrator's decisions):
+
+- `study.focus.start` (both, should-fix): 「苦手の練習を開始」; 「学習セッションを開始」 was too close to the normal
+  session's 「学習を開始」, and 「練習を開始」 is review ahead and cram's. Glossary row changed.
+- `study.focus.fromSetup` (both, should-fix): 「すべてのデッキから、選択中の種類のカードを出題します。」 (cards come from
+  the decks, not card types).
+- `study.focus.intro` (Tanaka should-fix, Sato nit): 「苦手なところを重点的に練習します。」; the second sentence unchanged.
+- `study.focus.weakHint` (both, nit): 「記憶がいちばん弱いカード」 (定着 is a card state) and one card per word:
+  「習得マップで特に苦手な漢字を含む単語ごとに1枚ずつ、記憶がいちばん弱いカードを出題します。」
+- `study.focus.leechesHint` (both, nit): ends 「…を出題します。」 like weakHint: 「何度も忘れてしまうカード（タグ「leech」付き）を出題します。」
+- `study.focus.tag` (Sato, nit): 「苦手練習」, an activity noun like 先取り復習 and 集中練習, not a verdict on the card.
+- Glossary (Tanaka): a note that 苦手を練習 is shared with the Practice page's drills on purpose.
+- Not applied: 「苦手を復習」 throughout (Tanaka, optional), the legend 出題するカード (Sato, optional; 対象 pairs with
+  対象外), Sato's emptyText rewrite.
