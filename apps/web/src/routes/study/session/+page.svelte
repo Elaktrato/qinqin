@@ -25,6 +25,16 @@
 	import ReverseCard from '$lib/features/flashcards/cards/ReverseCard.svelte';
 	import SentenceCard from '$lib/features/flashcards/cards/SentenceCard.svelte';
 	import ReadCard from '$lib/features/flashcards/cards/ReadCard.svelte';
+	import ListeningCard from '$lib/features/flashcards/cards/ListeningCard.svelte';
+	import {
+		listeningAudio,
+		listeningSound,
+		voiceReady,
+		type ListeningSound,
+		type NoSound
+	} from '$lib/features/flashcards/cards/listening';
+	import { getHomophones, type Homophone } from '$lib/api/homophones';
+	import type { CardAudio } from '$lib/audio/cue';
 	import { readSentenceOf } from '$lib/features/flashcards/cards/readSentence';
 	import { scheduleIndex } from '$lib/features/flashcards/decks/deckStats';
 	import { EMPTY_KNOWN_INDEX, knownIndex, type KnownIndex } from '$lib/studycore/known';
@@ -258,7 +268,8 @@ import type { Run } from '$lib/studycore/vacation';
 		tone: t('study.cardType.tone'),
 		reverse: t('study.cardType.reverse'),
 		cloze: t('study.cardType.cloze'),
-		read: t('study.cardType.read')
+		read: t('study.cardType.read'),
+		listening: t('study.cardType.listening')
 	};
 
 	const STUDY_KINDS: readonly StudyCardKind[] = CARD_KINDS;
@@ -277,7 +288,8 @@ import type { Run } from '$lib/studycore/vacation';
 		tone: t('study.session.keys.tone'),
 		reverse: t('study.session.keys.reverse'),
 		cloze: t('study.session.keys.cloze'),
-		read: t('study.session.keys.read')
+		read: t('study.session.keys.read'),
+		listening: t('study.session.keys.listening')
 	};
 
 	// The SPA has no SSR, so the tab's setup is readable during init.
@@ -323,6 +335,8 @@ import type { Run } from '$lib/studycore/vacation';
 			choices: string[];
 			accepted: Set<string>;
 		};
+		/** Listening (#135): the word's sound, what the front can play, and why it cannot. */
+		listening?: { audio: CardAudio; sound: ListeningSound; noSound: NoSound | null };
 	}
 
 	/**
@@ -478,6 +492,9 @@ import type { Run } from '$lib/studycore/vacation';
 	// The card being shown and how far the learner got with it. `done`
 	// unlocks the grade buttons; `suggested` is preselected on them.
 	let reverseCard = $state<ReverseCard | null>(null);
+	let listeningCard = $state<ListeningCard | null>(null);
+	// The listening cards' homophones (#135), by entry id; absent = not asked or unavailable.
+	let homophones = $state.raw<Record<string, Homophone[]>>({});
 	let resolved = $state.raw<Resolved | null>(null);
 	let done = $state(false);
 	let suggested = $state<ReviewGrade | null>(null);
@@ -862,6 +879,14 @@ import type { Run } from '$lib/studycore/vacation';
 				return isEligible('tone', entry, { language, hasSentence: false }) ? base : null;
 			case 'reverse':
 				return isEligible('reverse', entry, { language, hasSentence: false }) ? base : null;
+			case 'listening': {
+				if (!isEligible('listening', entry, { language, hasSentence: false })) return null;
+				const listening = await resolveListening(item, entry);
+				// A planned card that cannot make a sound on this device is never created (#135); a stored one says why.
+				if (listening.sound === 'none' && item.virtual) return null;
+				fetchHomophones(item.entryId);
+				return { ...base, listening };
+			}
 			case 'read': {
 				// Exactly its own sentence (#184); one that is gone or blank drops the card.
 				const own = readSentenceOf(item.card ?? {}, entry.sentences);
@@ -873,6 +898,41 @@ import type { Run } from '$lib/studycore/vacation';
 			default:
 				return null;
 		}
+	}
+
+	/**
+	 * resolveListening finds a listening card's sound (#135): a headword clip of the installed packs (online only:
+	 * recordings are not kept offline), else the device voice when the setting is on and the device has one.
+	 */
+	async function resolveListening(item: FlowItem, entry: Entry): Promise<NonNullable<Resolved['listening']>> {
+		const online = app.offline.online;
+		let res: AudioResolution | undefined = online ? audioMap[String(item.entryId)] : undefined;
+		if (res === undefined && online && app.auth.token) {
+			res = (await resolveAudio(session.caches.audio, [item.entryId]))[String(item.entryId)];
+		}
+		const audio = listeningAudio(entry, res, audioSettings, item.card?.reading);
+		const voice = audio.clips.length === 0 && audio.deviceVoice ? await voiceReady(audio.lang) : false;
+		const sound = listeningSound(audio, voice);
+		return { audio, sound, noSound: sound === 'none' ? { offline: !online, voiceOff: !audioSettings.deviceVoice } : null };
+	}
+
+	/** fetchHomophones asks once per entry for the words that sound the same; a failure only means none are shown. */
+	function fetchHomophones(entryId: number): void {
+		const key = String(entryId);
+		if (key in homophones || !app.auth.token || !app.offline.online) return;
+		void getHomophones(entryId).then(
+			(words) => (homophones = { ...homophones, [key]: words }),
+			() => undefined
+		);
+	}
+
+	/** skipListening leaves a stored listening card without a sound for later: nothing is recorded, it stays due. */
+	async function skipListening(item: FlowItem): Promise<void> {
+		session.player.stop();
+		dropIneligible(item, null);
+		gradedMessage = t('flashcards.listening.skipped');
+		await tick();
+		faceHeading?.focus();
 	}
 
 	/** segmentOf caches one sentence's segmenter matches for the session. */
@@ -995,17 +1055,37 @@ import type { Run } from '$lib/studycore/vacation';
 		});
 	}
 
-	// Vocab, tone and reverse cards pronounce their word (reverse only after the reveal).
+	// Vocab, tone and reverse cards pronounce their word (reverse only after the reveal); a listening card's front
+	// is its word's sound (#135).
 	function hasWordAudio(item: FlowItem): boolean {
-		return item.kind === 'vocab' || item.kind === 'tone' || item.kind === 'reverse';
+		return item.kind === 'vocab' || item.kind === 'tone' || item.kind === 'reverse' || item.kind === 'listening';
 	}
 
 	const audioSettings = $derived(readAudioSettings(session.workspaces.current?.settings));
 	const currentAudio = $derived(
-		shownCard !== null && hasWordAudio(shownCard.item)
-			? cardAudio(shownCard.entry, audioMap[String(shownCard.item.entryId)], audioSettings)
-			: null
+		shownCard !== null && shownCard.item.kind === 'listening'
+			? shownCard.listening !== undefined && shownCard.listening.sound !== 'none'
+				? shownCard.listening.audio
+				: null
+			: shownCard !== null && hasWordAudio(shownCard.item)
+				? cardAudio(shownCard.entry, audioMap[String(shownCard.item.entryId)], audioSettings)
+				: null
 	);
+	let listenedFor: string | null = null;
+
+	// A listening card plays its word once on its own when it appears (#135): the front is the sound.
+	$effect(() => {
+		const current = resolved;
+		if (current === null || current.item.kind !== 'listening' || done || viewing !== null) return;
+		const key = `${index}:${current.item.cardId}`;
+		if (listenedFor === key) return;
+		listenedFor = key;
+		if (current.listening?.sound === undefined || current.listening.sound === 'none') return;
+		untrack(() => {
+			playCurrent();
+			listeningCard?.markPlayed();
+		});
+	});
 	let autoplayedFor: string | null = null;
 
 	function playCurrent(): void {
@@ -1532,6 +1612,12 @@ import type { Run } from '$lib/studycore/vacation';
 		if (current === null || complete) return;
 
 		if (!done) {
+			// A listening card's front is its sound (#135): P plays it again before the answer too.
+			if (current.item.kind === 'listening' && !isInteractive(event.target) && shortcuts.matches('study.play', event) && canSound(currentAudio)) {
+				event.preventDefault();
+				playCurrent();
+				return;
+			}
 			if (!revealsOnKey(current.item.kind) || isInteractive(event.target)) return;
 			if (shortcuts.matches('study.reveal', event)) {
 				event.preventDefault();
@@ -1711,7 +1797,7 @@ import type { Run } from '$lib/studycore/vacation';
 					? t('study.session.suspendedKeys')
 					: t('study.session.regrade.keys')
 				: withSuspendKey(withBackKey(withHintKey(
-						done && canSound(currentAudio)
+						done && canSound(currentAudio) && item.kind !== 'listening'
 							? t('study.session.keysPlays', { keys: KEY_HINTS[item.kind] })
 							: KEY_HINTS[item.kind]
 					)))}
@@ -1875,6 +1961,20 @@ import type { Run } from '$lib/studycore/vacation';
 							studyWorkspaceId={sessionWorkspaceId}
 							onDone={onCardDone}
 							onTranslated={(next) => translatedSentences.set(next.id, next)}
+						/>
+					{:else if current.item.kind === 'listening' && current.listening !== undefined}
+						<ListeningCard
+							bind:this={listeningCard}
+							item={current.item}
+							entry={current.entry}
+							revealed={done}
+							onDone={onCardDone}
+							audio={current.listening.audio}
+							sound={current.listening.sound}
+							noSound={current.listening.noSound}
+							onPlay={playCurrent}
+							onSkip={viewing === null && !current.item.virtual ? () => void skipListening(current.item) : undefined}
+							homophones={homophones[String(current.entry.id)] ?? null}
 						/>
 					{:else if current.item.kind === 'tone'}
 						<ToneCard

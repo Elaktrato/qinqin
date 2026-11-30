@@ -1,4 +1,4 @@
-// The session's names of the six card kinds (#101, design §9): the exercise
+// The session's names of the card kinds (#101, design §9): the exercise
 // the learner is doing. Settings, decks and the XP breakdown keep the card
 // type names (study.cardType.*).
 import { t } from '$lib/i18n';
@@ -25,5 +25,8 @@ export const KIND_TASK_LABELS: Readonly<Record<StudyCardKind, string>> = {
 	},
 	get read() {
 		return t('study.session.kind.read');
+	},
+	get listening() {
+		return t('study.session.kind.listening');
 	}
 };

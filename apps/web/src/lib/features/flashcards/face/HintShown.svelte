@@ -9,7 +9,9 @@
 	import { useCardHints } from './cardHints.svelte';
 	import { useRomanisation } from '$lib/languages/useRomanisation';
 
-	let { entry }: { entry: Pick<Entry, 'readings' | 'language'> & Partial<Pick<Entry, 'id'>> } = $props();
+	import { studyLang } from '$lib/i18n/lang';
+
+	let { entry }: { entry: Pick<Entry, 'readings' | 'language'> & Partial<Pick<Entry, 'id' | 'written'>> } = $props();
 	const hints = useCardHints();
 	// Hidden romanisation (#284): the reading hint is the readings the learner sees; the hidden ones are the
 	// romanisation hint, the last step, shown only when asked for.
@@ -29,6 +31,12 @@
 			{/each}
 		</ul>
 	{/if}
+	{#if kind === 'written' && entry.written}
+		<!-- The listening card's written form (#135): the word as it is written, asked for as a hint. -->
+		<p class="hint-written" data-hint="written" lang={studyLang(entry.language)}>
+			<span class="visually-hidden">{t('settings.hints.kind.written')}: </span>{entry.written}
+		</p>
+	{/if}
 	{#if kind === 'romanisation' && hidden.length > 0}
 		<ul class="hint-readings" data-hint="romanisation" aria-label={t('flashcards.card.romanisation')}>
 			{#each hidden as reading, i (`${reading.type}:${i}`)}
@@ -39,6 +47,12 @@
 {/each}
 
 <style>
+	.hint-written {
+		margin: 0;
+		font-family: var(--font-hanzi);
+		font-size: 1.5rem;
+		text-align: center;
+	}
 	.hint-readings {
 		display: flex;
 		flex-wrap: wrap;

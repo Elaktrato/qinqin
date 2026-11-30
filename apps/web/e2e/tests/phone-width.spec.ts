@@ -184,6 +184,29 @@ test('a Read the sentence card and the entry page that makes one fit a 360 px ph
 	});
 });
 
+test('a listening card without a sound, its answer and the deck switches fit a 360 px phone (#135)', async ({ page, learner }) => {
+	// The test browser has no voice and the server no audio pack: the card shows its longest state, the no-sound note.
+	await addCards(
+		learner,
+		'ja',
+		[
+			{ kind: 'vocab', written: '水', reviewedDaysAgo: 3 },
+			{ kind: 'listening', written: '水' }
+		],
+		['listening']
+	);
+	await check(page, '/flashcards/deck/general/settings');
+	await test.step('/study/session with a listening card', async () => {
+		await page.goto('/study');
+		await page.getByRole('dialog', { name: msg('study.modal.title') }).getByRole('button', { name: msg('study.summary.start') }).click();
+		await expect(page.getByRole('button', { name: msg('flashcards.listening.skip') })).toBeVisible();
+		await expectNoSidewaysScroll(page, '/study/session (listening, no sound)');
+		await page.getByRole('button', { name: msg('flashcards.card.showAnswer') }).click();
+		await expect(page.getByText('water')).toBeVisible();
+		await expectNoSidewaysScroll(page, '/study/session (listening, answer)');
+	});
+});
+
 test('a suspended word fits a 360 px phone: the entry page, the decks, the card manager and Back in a session (#302)', async ({ page, learner }) => {
 	await addCards(learner, 'ja', [
 		{ kind: 'vocab', written: '学校', reviewedDaysAgo: 3 },
