@@ -309,6 +309,25 @@ The 22 new and changed keys of several daily goals (`goals.name.*`, `goals.item.
 - Not applied: `goals.name.studyTime` „Minuten Kartenlernen“ (Wolf, nit; it would have to change with
   `goals.progress.studyTime`).
 
+## Leeches (2026-11-30, #66)
+
+The 19 new keys of leeches (`study.session.leech.*`, `flashcards.browse.filter.leech`, `flashcards.browse.saved.leeches`,
+`settings.leeches.*`), read by two native-German teacher agents ("Becker", "Wolf"). No must-fix. Applied
+(orchestrator's decisions):
+
+- `settings.leeches.action.tag` / `.suspend` (both, should-fix): „Tag „leech“ hinzufügen“ / „Tag „leech“ hinzufügen und
+  aussetzen“ (Wolf's verb, as the browser's „Tag hinzufügen…“; the old 42-character option would be cut off in the
+  closed select at 360 px). Becker's „vergeben“ not applied.
+- `settings.leeches.threshold` (Wolf, should-fix): „Grenze für Problemkarten“; „Problemkarte ab“ + „8× vergessen“ was
+  „ab vergessen“. The option stays „#× vergessen“.
+- `settings.leeches.hint` (both, should-fix): present perfect, noun phrases with the glossary terms, three sentences,
+  „die die Grenze schon erreicht haben“ and „zu Beginn deiner nächsten Lernsitzung“ (Wolf's version).
+- The three session lines (Wolf should-fix, Becker nit): „#-mal“, as the catalogue and Duden write it with digits.
+- `study.session.leech.offline` (Wolf): „Sie wird markiert, sobald du wieder online lernst.“ (no second „Problemkarte“;
+  it happens at the next online session, not on reconnecting).
+- `settings.leeches.intro` (Wolf, nit): „Die Einstellung betrifft alle deine Arbeitsbereiche.“ (no doubled „gilt“).
+- Glossary (Wolf, nit): the Leeches rows follow the decisions; nested quotes as ‚leech‘ inside „…“.
+
 ## Listening cards (2026-11-30, #135)
 
 The 23 new and changed keys of listening cards (`study.cardType.listening`, `study.session.kind.listening`,

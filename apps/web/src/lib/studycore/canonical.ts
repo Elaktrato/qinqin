@@ -9,6 +9,7 @@
 import { cardKey } from './reviewParse';
 import { laterReset } from './reset';
 import { mergeTags } from './tags';
+import { strongerMark } from './leech';
 import { CARD_KINDS, type ReviewEvent, type StudyCard, type StudyCardKind } from './types';
 
 /**
@@ -79,6 +80,9 @@ function mergeInto(survivor: StudyCard, others: readonly StudyCard[]): StudyCard
 		if (other.tags !== undefined) merged.tags = mergeTags(merged.tags ?? [], other.tags);
 		const reset = laterReset(merged.reset, other.reset);
 		if (reset !== undefined) merged.reset = reset;
+		// The leech mark with more lapses wins (#66, study/leeches.json).
+		const leech = strongerMark(merged.leech, other.leech);
+		if (leech !== undefined) merged.leech = leech;
 	}
 	return merged;
 }

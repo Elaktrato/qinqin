@@ -48,6 +48,7 @@ import {
 } from './rows';
 import { rawIdentity, type UnreadableCounts } from './unreadable';
 import { VACATION_PREFIX, parseVacation, type VacationPeriod } from './vacation';
+import { LEECH_POLICY_KEY, parseLeechPolicy } from './leech';
 import { KNOWN_PREFIX, parseKnownBatch, parseKnownMark } from './knownMarks';
 import type { StudySnapshot } from './plan';
 import { GOALS_KEY, parseGoalsRow, type ParsedGoals } from '$lib/goals/goals';
@@ -146,9 +147,9 @@ function setLast<V>(map: Map<string, V>, key: string, value: V): void {
 	map.set(key, value);
 }
 
-/** isStudyKey: a keyed row the study reads (goals, the exam target, known marks, vacations, milestones). */
+/** isStudyKey: a keyed row the study reads (goals, the exam target, known marks, vacations, milestones, the leech policy). */
 function isStudyKey(key: string): boolean {
-	return key === GOALS_KEY || key === STUDY_PLAN_KEY || key.startsWith(KNOWN_PREFIX) || key.startsWith(VACATION_PREFIX) || key.startsWith(MILESTONE_KEY_PREFIX);
+	return key === GOALS_KEY || key === LEECH_POLICY_KEY || key === STUDY_PLAN_KEY || key.startsWith(KNOWN_PREFIX) || key.startsWith(VACATION_PREFIX) || key.startsWith(MILESTONE_KEY_PREFIX);
 }
 
 /**
@@ -278,6 +279,7 @@ export function viewOf(rows: StudyRows): StudyView {
 	const sets: ParamSet[] = [];
 	const deckSettings: Record<string, DeckSettings> = {};
 	const vacations: VacationPeriod[] = [];
+	let leechPolicy: StudyData['leechPolicy'];
 	let limitsWorkspace: Partial<LimitPair> | null = null;
 	const limitsDecks: Record<string, Partial<LimitPair>> = {};
 	let activeRaw: unknown = null;
@@ -338,6 +340,11 @@ export function viewOf(rows: StudyRows): StudyView {
 
 	for (const [slot, row] of rows.keyed) {
 		if (row.workspaceId === null) {
+			// The leech policy (#66) is read tolerantly: a bad row is the default, never unreadable.
+			if (row.key === LEECH_POLICY_KEY) {
+				if (row.deletedAt === null) leechPolicy = parseLeechPolicy(row.data);
+				continue;
+			}
 			if (!row.key.startsWith(VACATION_PREFIX) || row.deletedAt !== null) continue;
 			const period = parseVacation(row.key, row.data);
 			if (period !== null) vacations.push(period);
@@ -400,6 +407,7 @@ export function viewOf(rows: StudyRows): StudyView {
 		fsrs: resolveState(sets, activeRaw),
 		...(Object.keys(deckSettings).length > 0 ? { deckSettings } : {}),
 		...(vacations.length > 0 ? { vacations } : {}),
+		...(leechPolicy === undefined ? {} : { leechPolicy }),
 		...(limitsWorkspace !== null || Object.keys(limitsDecks).length > 0
 			? { limits: { workspace: limitsWorkspace, decks: limitsDecks } }
 			: {}),

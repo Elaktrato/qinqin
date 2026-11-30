@@ -6,7 +6,7 @@
 
 import type { FlowItem } from './cardFlow';
 import { MAX_RESHOWS, REQUEUE_GAP } from './requeue';
-import type { AnswerEvent, ReviewGrade } from '$lib/studycore/types';
+import type { AnswerEvent, ReviewGrade, StudyCard } from '$lib/studycore/types';
 import type { SaladTier } from '$lib/exercises/wordSalad';
 
 /** Graded showings Back can reach (spec Ruling: bounded, more than anyone scrolls back). */
@@ -28,6 +28,12 @@ export interface GradedStep<S = unknown> {
 	finishedAt: number;
 	/** The live recorded review (after a change: the replacement); null for practice. */
 	review: AnswerEvent | null;
+	/**
+	 * Set when this answer made the card a leech and the rule wrote it (#66):
+	 * the stored rows and the page's copy as they were, so a changed grade
+	 * can undo it.
+	 */
+	leech?: { before: StudyCard[]; card: StudyCard };
 	/** The Word Salad tier of the showing; a re-show keeps it. */
 	tier?: SaladTier;
 	/** The page's resolved card, shown without replaying the exercise. */
@@ -121,6 +127,16 @@ export function suspendInQueue(queue: readonly FlowItem[], index: number): FlowI
 export function unsuspendInQueue(queue: readonly FlowItem[], frontier: number, item: FlowItem): FlowItem[] {
 	const at = frontier < queue.length ? frontier + 1 : queue.length;
 	return [...queue.slice(0, at), item, ...queue.slice(at)];
+}
+
+/**
+ * dropUpcoming takes a card's showings at or after `frontier` out of the queue
+ * (a leech suspended at its answer, #66); earlier positions never move. The
+ * input is never mutated; the same array comes back when nothing changes.
+ */
+export function dropUpcoming(queue: readonly FlowItem[], frontier: number, cardId: string): FlowItem[] {
+	if (!queue.some((item, i) => i >= frontier && item.cardId === cardId)) return queue as FlowItem[];
+	return queue.filter((item, i) => i < frontier || item.cardId !== cardId);
 }
 
 /** replaceSessionReview puts the replacement where the review `oldId` was. */

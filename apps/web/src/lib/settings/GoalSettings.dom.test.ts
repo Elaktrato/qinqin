@@ -5,6 +5,7 @@ import { studyDay as studyDayOf } from '$lib/time/studyDay';
 const SHARED_DAY = studyDayOf([]);
 import { testContext, type TestContext } from '$lib/testing/context';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/svelte';
+import { tick } from 'svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('$lib/studycore/data', async (importOriginal) => ({
@@ -316,6 +317,37 @@ describe('GoalSettings: the other goals (#162)', () => {
 		await fireEvent.click(within(screen.getByRole('form', { name: 'Main goal of this workspace' })).getByRole('button', { name: 'Remove goal' }));
 		await waitFor(() => expect(saveGoals).toHaveBeenCalledTimes(1));
 		expect(await screen.findByText('Main goal removed. New main goal: 10 new cards.')).toBeTruthy();
+	});
+
+	it('follows the goals row when a later round brings it, not a change of another workspace', async () => {
+		// A row written in the second of the load arrives only with the next pull round (docs/contracts/sync), or
+		// another tab or device writes it later: the open section must show it then.
+		setup();
+		const { metric } = await form();
+		expect(metric.value).toBe('');
+		expect(screen.queryByRole('heading', { name: 'More goals' })).toBeNull();
+		const calls = vi.mocked(getStudyData).mock.calls.length;
+		vi.mocked(getStudyData).mockResolvedValue({
+			decks: [],
+			cards: [],
+			goals: multi([{ id: 'b', metric: 'flashcards:new', target: 10 }])
+		});
+		ctx.session.study.cache.markStale(2);
+		await tick();
+		expect(vi.mocked(getStudyData).mock.calls.length).toBe(calls);
+		ctx.session.study.cache.markStale(1);
+		expect(await screen.findByRole('form', { name: 'Goal: 10 new cards' })).toBeTruthy();
+		await waitFor(() => expect((screen.getAllByLabelText('Count')[0] as HTMLSelectElement).value).toBe('activity:review'));
+	});
+
+	it('keeps what is typed in the main form when the row arrives', async () => {
+		setup({ goals: goal('activity:review', 50) });
+		const { target } = await form();
+		await fireEvent.input(target, { target: { value: '70' } });
+		vi.mocked(getStudyData).mockResolvedValue({ decks: [], cards: [], goals: multi([{ id: 'b', metric: 'flashcards:new', target: 10 }]) });
+		ctx.session.study.cache.markStale(1);
+		expect(await screen.findByRole('form', { name: 'Goal: 10 new cards' })).toBeTruthy();
+		expect((screen.getAllByLabelText('Target')[0] as HTMLInputElement).value).toBe('70');
 	});
 
 	it('at five goals Add a goal gives way to the limit', async () => {

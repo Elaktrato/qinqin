@@ -321,6 +321,21 @@ The 21 new and changed keys of several daily goals (`goals.name.*`, `goals.item.
 - `settings.goal.full` (Sato): 「目標が上限の#個に達しました。」.
 - `widgets.goal.description` (Tanaka): the glossary term 目標の連続記録.
 
+## Leeches (2026-11-30, #66)
+
+The 19 new keys of leeches (`study.session.leech.*`, `flashcards.browse.filter.leech`, `flashcards.browse.saved.leeches`,
+`settings.leeches.*`), read by two native-Japanese teacher agents ("Sato", "Tanaka"). Applied (orchestrator's
+decisions):
+
+- `settings.leeches.hint` (Sato must-fix, Tanaka should-fix; the same text from both): 「忘却とは、復習済みのカードで「もう一度」
+  を選ぶことです。…忘却回数がすでに設定した回数に達しているカードは、次の学習セッションでリーチとして扱われます。」 (「その回数を忘れる」
+  read as "forgot the count"; 一度 next to もう一度; 学習セッション in full on a settings page).
+- Tag word order (Tanaka, should-fix): タグ「leech」 as the card browser writes tags (flashcards.browse.done.tagged,
+  panel.removeTag): `settings.leeches.action.tag` 「タグ「leech」を付ける」, `.suspend` 「タグ「leech」を付けて出題を停止する」,
+  `study.session.leech.tagged` / `.suspended`; glossary rows to match.
+- The three session lines (Sato, nit): 「これまでに#回忘れました」, so the count reads as the total.
+- `study.session.leech.offline` (both, nit): 「オンラインに戻ると、」 as the catalogue says it; Sato's 「リーチとして記録されます」.
+
 ## Listening cards (2026-11-30, #135)
 
 The 23 new and changed keys of listening cards (`study.cardType.listening`, `study.session.kind.listening`,

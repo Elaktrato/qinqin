@@ -194,6 +194,17 @@ export interface StudyCard {
 	 * longer count for it. Stored as the row's `extra.reset` (reset.ts).
 	 */
 	reset?: CardReset;
+	/**
+	 * Set once the leech rule acted on the card (#66): when, and at how many
+	 * lapses. Never shown; stored as the row's `extra.leech` (leech.ts).
+	 */
+	leech?: LeechMark;
+}
+
+/** The leech rule's mark on a card (#66): it acted at `lapses` lapses, at `at`. */
+export interface LeechMark {
+	at: string;
+	lapses: number;
 }
 
 /** A card's reset (#305): the instant its schedule started over. */
@@ -223,6 +234,8 @@ export interface StudyData {
 	deckSettings?: Record<string, DeckSettings>;
 	/** The user's vacation periods (user-global rows), absent when there are none. */
 	vacations?: VacationPeriod[];
+	/** The user's leech policy (the user-global `leech-policy` row, #66, studycore/leech.ts); absent without one: the default. */
+	leechPolicy?: { threshold: number; action: 'tag' | 'suspend' | 'off' };
 	/** The workspace's daily limit rows; absent without any. */
 	limits?: StudyLimits;
 	/** The workspace's `goals:workspace` row ('newer': a newer client's); absent without one. */

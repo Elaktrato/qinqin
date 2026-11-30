@@ -11,7 +11,7 @@
 import type { Page } from '@playwright/test';
 import { expect, test } from '../support/fixtures';
 import { PHONE, expectNoSidewaysScroll, sidewaysOverflow } from '../support/layout';
-import { addBook, addCards } from '../support/study';
+import { addBook, addCards, putRow } from '../support/study';
 import { ulid } from '../support/api';
 import { interfaceLang, msg, msgPattern } from '../support/messages';
 
@@ -244,6 +244,53 @@ test('a suspended word fits a 360 px phone: the entry page, the decks, the card 
 		await page.getByRole('button', { name: msg('study.session.regrade.backLabel') }).click();
 		await expect(page.getByRole('button', { name: msg('study.session.unsuspend') })).toBeVisible();
 		await expectNoSidewaysScroll(page, '/study/session (Back on a suspended card)');
+	});
+});
+
+test('a new leech fits a 360 px phone: the note in the session, the summary, the Leeches view and its settings (#66)', async ({ page, learner }) => {
+	await addCards(learner, 'ja', [{ kind: 'vocab', written: '水' }]);
+	const ws = learner.workspaces.ja;
+	const id = `c-vocab-${await learner.entryId('ja', '水')}`;
+	// A first review, then 7 Again grades a day apart: the next Again is the eighth lapse.
+	const start = Date.now() - 30 * 86_400_000;
+	const events = Array.from({ length: 8 }, (_, i) => {
+		const ts = start + i * 86_400_000;
+		return { id: ulid(ts), workspaceId: ws, device: 'e2e', ts: new Date(ts).toISOString(), type: 'review', payload: { cardId: id, mode: 'vocab', grade: i === 0 ? 3 : 1 } };
+	});
+	await learner.api.post('/api/sync/push', { events });
+	await test.step('/study/session: the leech note, then the summary', async () => {
+		await page.goto('/study');
+		await page.getByRole('dialog', { name: msg('study.modal.title') }).getByRole('button', { name: msg('study.summary.start') }).click();
+		await page.getByRole('button', { name: msg('flashcards.card.showAnswer') }).click();
+		await page.getByRole('button', { name: new RegExp(`^${msg('study.grade.again')}[,、]`) }).click();
+		await expect(page.locator('[data-leech-note]')).toHaveText(msg('study.session.leech.tagged', { count: 8 }));
+		await expectNoSidewaysScroll(page, '/study/session (leech note)');
+		// The re-show of the Again, then the summary with the leech line.
+		await page.getByRole('button', { name: msg('flashcards.card.showAnswer') }).click();
+		await page.getByRole('button', { name: new RegExp(`^${msg('study.grade.good')}[,、]`) }).click();
+		await expect(page.locator('[data-new-leeches]')).toContainText(msg('study.session.leech.summary', { count: 1 }));
+		await expectNoSidewaysScroll(page, '/study/session (summary with a new leech)');
+	});
+	await test.step('/flashcards/cards?leech=1 with the filter sheet', async () => {
+		// The card row was rewritten this second: a pull round ships it only once that second is over (support/study.ts).
+		await expect
+			.poll(async () => {
+				const pulled = await learner.api.get<{ collections: { cards: { id: string; extra: { tags?: string[] } }[] } }>(
+					`/api/sync/pull?v=2&collections=cards&limit=2000&workspace=${ws}`
+				);
+				return pulled.collections.cards.find((c) => c.id === id)?.extra.tags;
+			})
+			.toEqual(['leech']);
+		await open(page, '/flashcards/cards?leech=1');
+		await page.getByRole('button', { name: msg('flashcards.browse.filtersCount', { count: 1 }), exact: true }).click();
+		await expect(page.getByLabel(msg('flashcards.browse.filter.leech'))).toBeChecked();
+		await expectNoSidewaysScroll(page, '/flashcards/cards?leech=1 (filters)');
+		await page.keyboard.press('Escape');
+	});
+	await test.step('/settings?tab=study: the leech settings', async () => {
+		await open(page, '/settings?tab=study');
+		await expect(page.locator('[data-leech-settings]').getByLabel(msg('settings.leeches.threshold'))).toBeVisible();
+		await expectNoSidewaysScroll(page, '/settings?tab=study (leeches)');
 	});
 });
 
@@ -542,7 +589,7 @@ test('five daily goals fit a 360 px phone: the list on Home, the forms in Settin
 	const ws = learner.workspaces.zh;
 	await page.addInitScript((id) => localStorage.setItem('qinqin.workspace', String(id)), ws);
 	const slot = (id: string, metric: string, target: number) => ({ id, history: [{ from: '2026-01-01', metric, target }] });
-	await learner.api.call('PUT', `/api/rows/goals:workspace?workspace=${ws}`, {
+	await putRow(learner, ws, 'goals:workspace', {
 		version: 1,
 		showStreak: true,
 		history: [{ from: '2026-01-01', metric: 'activity:review', target: 9999 }],

@@ -134,6 +134,10 @@
 			value={query.lapses ?? ''}
 			onchange={(e) => setLapses(e.currentTarget.value)}
 		/>
+		<label class="check"
+			><input type="checkbox" checked={query.leech} onchange={() => set({ leech: !query.leech })} data-leech-filter />
+			{t('flashcards.browse.filter.leech')}</label
+		>
 	</fieldset>
 
 	{#if levels.length > 0}

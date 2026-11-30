@@ -61,6 +61,7 @@
 	} from '$lib/features/flashcards/session/cardFlow';
 	import {
 		backFrom,
+		dropUpcoming,
 		pushStep,
 		regradeAction,
 		regradeQueue,
@@ -99,7 +100,11 @@ import type { Run } from '$lib/studycore/vacation';
 	import { planPractice } from '$lib/features/flashcards/session/practicePlan';
 	import { safeFrom } from '$lib/routing/here';
 	import { companionNote, plansOffline, sessionStartError, showCompanionNote } from '$lib/features/flashcards/session/sessionStart';
-	import { addCard, suspendCards, unsuspendCards } from '$lib/features/flashcards/commands/cards';
+	import { addCard, restoreCards, suspendCards, unsuspendCards } from '$lib/features/flashcards/commands/cards';
+	import { catchUpLeeches, markLeeches } from '$lib/features/flashcards/commands/leeches';
+	import { LEECHES_QUERY, leechAtAnswer, leechNote as leechNoteText, sessionCopy, withMarks } from '$lib/features/flashcards/session/leechStep';
+	import { DEFAULT_LEECH_POLICY, type LeechPolicy } from '$lib/studycore/leech';
+	import { flashcardsHref } from '$lib/features/flashcards/route';
 	import { loadStudyData, withStudy } from '$lib/studycore/data';
 	import { activeWeights } from '$lib/studycore/readModel';
 	import { getFrequencyPacks } from '$lib/api/frequency';
@@ -453,6 +458,12 @@ import type { Run } from '$lib/studycore/vacation';
 	let reshown = $state(0);
 	// Said once a graded answer buried related cards; cleared by the next grade.
 	let buryNote = $state('');
+	// The learner's leech policy (#66), read with the session's data; the line said
+	// when an answer made a card a leech (cleared by the next grade), and how
+	// many cards became leeches in this session (the summary).
+	let leechPolicy = $state.raw<LeechPolicy>(DEFAULT_LEECH_POLICY);
+	let leechNote = $state('');
+	let newLeeches = $state(0);
 	// Segmenter results per sentence id for this session (cloze blanks).
 	let segmentCache = new Map<number, Promise<SegmentMatch[]>>();
 	let entries = $state.raw<Record<number, Entry>>({});
@@ -647,6 +658,9 @@ import type { Run } from '$lib/studycore/vacation';
 		index = 0;
 		reshown = 0;
 		buryNote = '';
+		leechNote = '';
+		newLeeches = 0;
+		leechPolicy = DEFAULT_LEECH_POLICY;
 		orderNote = '';
 		segmentCache = new Map();
 		entries = {};
@@ -693,6 +707,20 @@ import type { Run } from '$lib/studycore/vacation';
 			if (!offlineSession) {
 				await session.eligibility.ensure(companionEntryIds(data.cards));
 				if (seq !== requestSeq) return;
+			}
+			// Leeches (#66): the rule acts on every card it is due on before the queue is
+			// planned (answers given offline, a lowered threshold), so a suspended leech is
+			// not planned. A failure waits for the next start.
+			leechPolicy = data.leechPolicy ?? DEFAULT_LEECH_POLICY;
+			if (!offlineSession) {
+				try {
+					const at = new Date().toISOString();
+					const marked = await catchUpLeeches(session.study, workspaceId, data, { at });
+					if (seq !== requestSeq) return;
+					if (marked.length > 0) data.cards = withMarks(data.cards, marked, leechPolicy, at);
+				} catch {
+					// Retried at the next start or when the card browser opens.
+				}
 			}
 			const history = data.reviews;
 			reviews = history;
@@ -1253,6 +1281,10 @@ import type { Run } from '$lib/studycore/vacation';
 			}
 			queue = regradeQueue(queue, index, step, value);
 			steps = steps.map((other, i) => (i === at ? { ...other, grade: value, review } : other));
+			// A changed grade undoes the leech this answer made, or (now Again) asks the rule (#66).
+			if (step.leech !== undefined && value !== 1) await undoLeech(at, workspaceId);
+			else if (step.leech === undefined && value === 1 && review?.type === 'review') await leechAfterAnswer(at, workspaceId, index + 1);
+			if (sessionWorkspaceId !== workspaceId) return;
 			gradedMessage = recordsAsPractice
 				? t('study.session.practiceRegraded', { grade: GRADE_NAMES[value] })
 				: shownIntervals === null
@@ -1264,6 +1296,64 @@ import type { Run } from '$lib/studycore/vacation';
 			faceHeading?.focus();
 		} finally {
 			grading = false;
+		}
+	}
+
+	/**
+	 * leechAfterAnswer asks the leech rule about the card of step `at`, whose
+	 * Again was just recorded (#66, docs/contracts/study/leeches.json). Due and
+	 * online, the card's rows are written (tag, mark, with suspend a leech
+	 * suspension; its showings from `frontier` on leave the queue) and the step keeps the
+	 * rows as they were for Back. Offline only the line is said: the next online
+	 * start writes it. A failed write is silent: the next start retries.
+	 */
+	async function leechAfterAnswer(at: number, workspaceId: number, frontier: number): Promise<void> {
+		const step = steps[at];
+		if (step === undefined) return;
+		const cardId = step.item.cardId;
+		const card = cards.find((c) => c.id === cardId);
+		const verdict = leechAtAnswer(leechPolicy, card, [...reviews, ...sessionReviews]);
+		if (!verdict.due || card === undefined) return;
+		const policy = leechPolicy;
+		const when = new Date().toISOString();
+		if (offlineSession) {
+			cards = cards.map((c) => (c.id === cardId ? sessionCopy(policy, c, verdict.lapses, when, true) : c));
+			leechNote = leechNoteText(verdict.lapses, 'offline');
+			return;
+		}
+		try {
+			const before = await markLeeches(session.study, workspaceId, [{ cardId, lapses: verdict.lapses }], policy, { at: when });
+			if (sessionWorkspaceId !== workspaceId) return;
+			const suspends = policy.action === 'suspend' && card.suspended === undefined;
+			cards = cards.map((c) => (c.id === cardId ? sessionCopy(policy, c, verdict.lapses, when, false) : c));
+			if (suspends) queue = dropUpcoming(queue, frontier, cardId);
+			steps = steps.map((other, i) => (i === at ? { ...other, leech: { before, card } } : other));
+			newLeeches += 1;
+			leechNote = leechNoteText(verdict.lapses, suspends ? 'suspended' : 'tagged');
+		} catch {
+			// The next session start (or the card browser) writes it.
+		}
+	}
+
+	/** undoLeech writes the rows of step `at` back as they were before its answer made the card a leech. */
+	async function undoLeech(at: number, workspaceId: number): Promise<void> {
+		const step = steps[at];
+		const made = step?.leech;
+		if (step === undefined || made === undefined) return;
+		try {
+			await restoreCards(session.study, workspaceId, made.before, { onlyLive: true });
+			if (sessionWorkspaceId !== workspaceId) return;
+			cards = cards.map((c) => (c.id === made.card.id ? made.card : c));
+			steps = steps.map((other, i) => {
+				if (i !== at) return other;
+				const { leech: _gone, ...rest } = other;
+				void _gone;
+				return rest;
+			});
+			newLeeches = Math.max(0, newLeeches - 1);
+			leechNote = '';
+		} catch {
+			// The card stays a leech; the learner can untag it in the card browser.
 		}
 	}
 
@@ -1304,6 +1394,7 @@ import type { Run } from '$lib/studycore/vacation';
 			cards = cards.map((card) => (card.id === item.cardId ? { ...card, suspended: { at: new Date().toISOString(), reason: 'manual' } } : card));
 			if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
 			buryNote = '';
+			leechNote = '';
 			queue = suspendInQueue(queue, index);
 			gradedMessage = suspendedNote(shortcuts.keysOf('study.back'));
 			ensureEntry(queue[index]);
@@ -1526,6 +1617,7 @@ import type { Run } from '$lib/studycore/vacation';
 			// focus (below), so Space/Enter keep reaching the window.
 			if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
 			buryNote = '';
+			leechNote = '';
 			if (result !== null && !recordsAsPractice) {
 				// The answer may bury the word's other cards until tomorrow (a practice answer buries nothing, #303).
 				const next = buryAfterAnswer({ queue: step.queue, reserve, backfillLeft }, index, {
@@ -1543,6 +1635,11 @@ import type { Run } from '$lib/studycore/vacation';
 				queue = step.queue;
 			}
 			index = step.index;
+			// Leeches (#66): an Again recorded as a review may make the card a leech now.
+			if (value === 1 && recorded?.type === 'review') {
+				await leechAfterAnswer(steps.length - 1, workspaceId, index);
+				if (sessionWorkspaceId !== workspaceId) return;
+			}
 			ensureEntry(queue[index]);
 			// Screen readers hear the new card; keyboard users keep Space/Enter.
 			await tick();
@@ -1741,6 +1838,12 @@ import type { Run } from '$lib/studycore/vacation';
 			{#if recordsAsPractice}
 				<p class="hint" data-practice-unchanged>{t('study.session.practiceUnchanged')}</p>
 			{/if}
+			{#if newLeeches > 0}
+				<p class="leeches" data-new-leeches>
+					{t('study.session.leech.summary', { count: newLeeches })}
+					<a href={`${flashcardsHref({ view: 'cards' })}?${LEECHES_QUERY}`}>{t('study.session.leech.show')}</a>
+				</p>
+			{/if}
 		</Section>
 		<Section>
 			<div
@@ -1833,6 +1936,9 @@ import type { Run } from '$lib/studycore/vacation';
 				{/if}
 				{#if buryNote}
 					<p class="hint" role="status">{buryNote}</p>
+				{/if}
+				{#if leechNote}
+					<p class="hint leech-note" role="status" data-leech-note>{leechNote}</p>
 				{/if}
 				{#if orderNote}
 					<p class="hint" role="status">{orderNote}</p>
@@ -2080,6 +2186,19 @@ import type { Run } from '$lib/studycore/vacation';
 
 	.streak {
 		margin: var(--space-3) 0;
+	}
+
+	.leeches {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-1) var(--space-2);
+		margin: var(--space-3) 0 0;
+	}
+
+	.leeches a {
+		display: inline-flex;
+		align-items: center;
+		min-height: var(--hit);
 	}
 
 	@media (forced-colors: active) {

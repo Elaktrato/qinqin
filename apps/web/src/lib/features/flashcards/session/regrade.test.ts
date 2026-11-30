@@ -4,6 +4,7 @@ import type { FlowItem } from './cardFlow';
 import {
 	BACK_LIMIT,
 	backFrom,
+	dropUpcoming,
 	pushStep,
 	regradeAction,
 	regradeQueue,
@@ -211,5 +212,19 @@ describe('suspending from a session (#302)', () => {
 		const suspended: GradedStep = { ...step(1, queue, 3), grade: null, suspended: true, review: null };
 		expect(regradeAction(suspended, 1)).toBe('none');
 		expect(regradeAction(suspended, 4)).toBe('none');
+	});
+});
+
+describe('a leech suspended at its answer (#66)', () => {
+	it('takes the card\'s showings at or after the frontier out; earlier ones stay', () => {
+		const queue = [item('b'), item('a'), item('c'), item('b', { reshow: 1 }), item('d')];
+		const next = dropUpcoming(queue, 2, 'b');
+		expect(ids(next)).toEqual(['b', 'a', 'c', 'd']);
+		expect(ids(queue)).toEqual(['b', 'a', 'c', 'b*1', 'd']);
+	});
+
+	it('hands the same queue back when the card is not ahead', () => {
+		const queue = [item('b'), item('a'), item('c')];
+		expect(dropUpcoming(queue, 1, 'b')).toBe(queue);
 	});
 });

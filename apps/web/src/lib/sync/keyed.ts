@@ -44,7 +44,8 @@ export const ROW_FAMILIES: readonly RowFamily[] = [
 	{ key: 'nav-layout', prefix: false, scope: 'user-global' },
 	{ key: 'appearance', prefix: false, scope: 'user-global' },
 	{ key: 'reminders', prefix: false, scope: 'user-global' },
-	{ key: 'shortcuts', prefix: false, scope: 'user-global' }
+	{ key: 'shortcuts', prefix: false, scope: 'user-global' },
+	{ key: 'leech-policy', prefix: false, scope: 'user-global' }
 ];
 
 /** rowFamilyOf: the family of a key, or null when no family accepts it (keys are 1 to 512 bytes). */

@@ -12,7 +12,7 @@
 	import { api } from '$lib/api/client';
 	import { errorText } from '$lib/api/apiErrors';
 	import { loadEntryBases } from '$lib/api/entryBases';
-	import { useSession } from '$lib/context/context';
+	import { useApp, useSession } from '$lib/context/context';
 	import { t } from '$lib/i18n';
 	import { formatNumber } from '$lib/i18n/format';
 	import { useRomanisation } from '$lib/languages/useRomanisation';
@@ -22,6 +22,8 @@
 	import { keyedData } from '$lib/sync/keyed';
 	import { Button, Dialog, Field, Select, Sheet } from '$lib/ui';
 	import { bulkCards, bulkRestore, type BulkChange } from '../commands/bulk';
+	import { catchUpLeeches } from '../commands/leeches';
+	import { LEECHES_QUERY } from '../session/leechStep';
 	import { PartialCardsError } from '../commands/cards';
 	import { UNDO_MS } from '../decks/cardActions';
 	import { createDecksData } from '../decks/decksData.svelte';
@@ -49,6 +51,7 @@
 	} from './savedFilters';
 
 	const session = useSession();
+	const app = useApp();
 	const roman = useRomanisation();
 	const store = createDecksData(session);
 	const workspaceId = $derived(session.workspaces.current?.id ?? null);
@@ -60,6 +63,23 @@
 	$effect(() => onContextStale(session.zone, () => void store.load(workspaceId)));
 
 	const data = $derived(store.data);
+
+	// ---- leeches (#66) ----------------------------------------------------------------------------
+	// Once per workspace while the browser is open (and online), the leech rule acts on every card it is
+	// due on (answers given offline, a lowered threshold), so the Leeches view is right without a session.
+	const caughtUp = new Set<number>();
+	$effect(() => {
+		const snap = data;
+		if (snap === null || caughtUp.has(snap.workspaceId) || !app.offline.online) return;
+		caughtUp.add(snap.workspaceId);
+		untrack(() => {
+			catchUpLeeches(session.study, snap.workspaceId, snap)
+				.then((marked) => {
+					if (marked.length > 0 && snap.workspaceId === workspaceId) void store.load(snap.workspaceId);
+				})
+				.catch(() => undefined);
+		});
+	});
 
 	// ---- layout -----------------------------------------------------------------------------------
 	// The table from 64rem; a list of two-line rows below (one structure, BrowseList).
@@ -423,8 +443,17 @@
 	});
 	const canonical = $derived(writeQuery(query));
 	const currentSaved = $derived(saved.find((f) => f.query === canonical) ?? null);
+	// The built-in Leeches view (#66): first in the list, not stored, never deleted.
+	const LEECHES_ID = 'builtin:leeches';
+	const selectedSaved = $derived(currentSaved?.id ?? (canonical === LEECHES_QUERY ? LEECHES_ID : ''));
 
 	function applySaved(id: string): void {
+		if (id === LEECHES_ID) {
+			const next = parseQuery(LEECHES_QUERY);
+			setQuery(next);
+			text = next.q;
+			return;
+		}
 		const filter = saved.find((f) => f.id === id);
 		if (filter === undefined) return;
 		const next = parseQuery(filter.query);
@@ -508,10 +537,11 @@
 			<div class="saved">
 				<Select
 					label={t('flashcards.browse.saved.label')}
-					value={currentSaved?.id ?? ''}
+					value={selectedSaved}
 					onchange={(e) => applySaved((e.currentTarget as HTMLSelectElement).value)}
 					options={[
 						{ value: '', label: saved.length === 0 ? t('flashcards.browse.saved.none') : t('flashcards.browse.saved.choose') },
+						{ value: LEECHES_ID, label: t('flashcards.browse.saved.leeches') },
 						...saved.map((f) => ({ value: f.id, label: f.name }))
 					]}
 				/>
