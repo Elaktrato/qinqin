@@ -408,3 +408,25 @@ native-German teacher agents ("Becker", "Wolf"). Applied (orchestrator's decisio
 - The no-voice sentences are joined with `joinSentences` (a code change for Japanese; German unchanged).
 - Glossary: rows for Sprachausgabe, Stimme, Vorlesen and Nachsprechen.
 - Not applied: Wolf's „Auswahl zu Ende vorgelesen“ (Becker's shorter form chosen).
+
+## Card export (2026-11-30, #141)
+
+The 21 new keys of the card export (`flashcards.browse.export.*` and three `apiError.export*`), read by two
+native-German teacher agents ("Becker", "Wolf"). Applied (orchestrator's decisions):
+
+- Every language: `failed` says what to do („… Versuch es noch einmal.“, both); `apiError.exportTooLarge` names the
+  one switch („… oder ohne Wiederholungsplan und bisherige Wiederholungen.“, both); `schedulingHint` says only the
+  exported file starts over („Sonst beginnt in der exportierten Datei jede Karte als neue Karte.“).
+- `sources` (Becker must-fix, Wolf should-fix): „… werden nicht exportiert. Die Datei nennt die Wörterbücher und
+  Beispielsätze, die sie nutzt: Lass diese Nachweise drin, wenn du die Datei weitergibst.“ — credits are „Nachweise“
+  as on the Sources page (Wolf); „Angaben“ are the known-word declarations. Becker's „Quellenangaben“ not taken.
+- `noAnki` / `apiError.exportNoAnkiCards` (Becker): „Keine dieser Karten lässt sich als Anki-Paket exportieren. Wähle
+  CSV.“ / „… Exportiere sie als CSV.“ — „passt in …“ read as a size limit.
+- `csvOnly` (both): „# Karte kommt / # Karten kommen nicht in die Anki-Datei. Nur als CSV exportieren lassen sich:
+  {kinds}.“ (Becker's form; „fehlt“ sounded like data loss).
+- `apiError.exportNoCards` (both, nit): „Diese Karten gibt es nicht mehr. …“.
+- `tooMany` (both, nit): „Ein Export kann höchstens # Karten umfassen. Filtere enger oder wähle weniger Karten aus.“
+- `csv` (Becker, nit): „CSV für Tabellenprogramme“; `csvHint` (Wolf, nit): „… die Nachweise der Karte“; `apkgHint`
+  (Becker, nit): „… eines Wortes … zu einer gemeinsamen Anki-Notiz …“.
+- Glossary: credits = „die Nachweise“ (not „Angaben“), the CSV row, the csvOnly and noAnki patterns.
+- Not applied: Wolf's „Lass diese Nachweise in der Datei“ and his tooMany wording (Becker's forms chosen).

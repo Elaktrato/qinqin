@@ -407,3 +407,26 @@ native-Japanese teacher agents ("Sato", "Tanaka"). Applied (orchestrator's decis
 - `reader.aloud.turning`: 「次の章へ移動中…」.
 - シャドーイング stays.
 - Not applied: Tanaka's 「今の文を声に出して繰り返しましょう。」 and 「後に続けて声に出せます」 (Sato's forms chosen).
+
+## Card export (2026-11-30, #141)
+
+The 21 new keys of the card export (`flashcards.browse.export.*` and three `apiError.export*`), read by two
+native-Japanese teacher agents ("Sato", "Tanaka"). Applied (orchestrator's decisions):
+
+- Every language: `failed` 「…もう一度お試しください。」 (both); `apiError.exportTooLarge` names the one switch:
+  「…カードを減らすか、「復習スケジュールと復習履歴を含める」をオフにしてください。」 (Sato); `schedulingHint`
+  「含めない場合、書き出したファイルではすべてのカードが新規カードとして扱われます。」 (Sato: it read as a reset of the
+  learner's own cards).
+- `working` (both): 「ファイルを準備中…」, the catalogue's 〜中… status style.
+- `tooMany` (both): 「一度にエクスポートできるカードは#枚までです。フィルターで絞り込むか、選択するカードを減らしてください。」
+  (Tanaka's 「カードは」; 選択を絞り込む is not natural).
+- `apiError.exportNoCards` (both): 「これらのカードはもうありません（別の端末で削除された可能性があります）。
+  ページを再読み込みしてから、もう一度お試しください。」 (Tanaka).
+- 「Ankiパッケージ」 everywhere, never 「Ankiファイル」 (both): `csvOnly`; `noAnki` 「どのカードもAnkiパッケージには含め
+  られません。形式でCSVを選んでください。」 and `apiError.exportNoAnkiCards` 「…CSVでエクスポートしてください。」 (Sato's
+  「どのカードも」, Tanaka's pointer to the format choice in the dialog).
+- `apkgHint` (Tanaka): 「同じ単語から作った単語カードと…」.
+- `sources` (both, nit): 「…出典が記載されます。共有するときは、この出典を残してください。」 (記載されます: the file does
+  not exist yet; ファイル only once).
+- Glossary rows: Anki file = Ankiパッケージ, ファイルを準備中…, 新規カード (in the exported file).
+- Not applied: Sato's 「Yomitan辞書から取った意味」.
