@@ -123,6 +123,16 @@ export function unsuspendInQueue(queue: readonly FlowItem[], frontier: number, i
 	return [...queue.slice(0, at), item, ...queue.slice(at)];
 }
 
+/**
+ * dropUpcoming takes a card's showings at or after `frontier` out of the queue
+ * (a leech suspended at its answer, #66); earlier positions never move. The
+ * input is never mutated; the same array comes back when nothing changes.
+ */
+export function dropUpcoming(queue: readonly FlowItem[], frontier: number, cardId: string): FlowItem[] {
+	if (!queue.some((item, i) => i >= frontier && item.cardId === cardId)) return queue as FlowItem[];
+	return queue.filter((item, i) => i < frontier || item.cardId !== cardId);
+}
+
 /** replaceSessionReview puts the replacement where the review `oldId` was. */
 export function replaceSessionReview<E extends AnswerEvent>(
 	reviews: readonly E[],

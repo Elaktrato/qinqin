@@ -1,13 +1,14 @@
 // The card browser's filter query (#305): the browser's address and the stored
 // form of a saved filter. Parsing, the canonical form, matching and sorting.
 // Every filter is one entry of FILTERS (its parameter, how it is read and
-// written, and its test), so a new filter (#66's leeches, say) is one entry
+// written, and its test), so a new filter (#66's leeches) is one entry
 // and one member of BrowseQuery. Pure; rule:
 // docs/contracts/study/card-browser.json ("Card browser" in study/README.md).
 
 import { daysBetweenDates } from '$lib/time/studyDay';
 import { CARD_KINDS, type StudyCardKind } from '$lib/studycore/types';
 import { normalizeTag, tagKey, hasTag } from '$lib/studycore/tags';
+import { isLeech } from '$lib/studycore/leech';
 import { fold, type BrowseRow } from './browseRows';
 
 /** The card states the state filter offers, in their canonical order. */
@@ -32,6 +33,8 @@ export interface BrowseQuery {
 	states: BrowseState[];
 	due: DueRange | null;
 	lapses: number | null;
+	/** Only leeches (#66, study/leeches.json): tagged `leech` or suspended as one. */
+	leech: boolean;
 	levels: string[];
 	tags: string[];
 	sort: SortKey;
@@ -42,7 +45,7 @@ export const DEFAULT_SORT: SortKey = 'added';
 export const DEFAULT_DIR: SortDir = 'desc';
 
 export function emptyQuery(): BrowseQuery {
-	return { q: '', decks: [], kinds: [], states: [], due: null, lapses: null, levels: [], tags: [], sort: DEFAULT_SORT, dir: DEFAULT_DIR };
+	return { q: '', decks: [], kinds: [], states: [], due: null, lapses: null, leech: false, levels: [], tags: [], sort: DEFAULT_SORT, dir: DEFAULT_DIR };
 }
 
 /** What matching needs beyond the rows: the moment, the learner's day and the deck names. */
@@ -178,6 +181,15 @@ export const FILTERS: readonly FilterDef[] = [
 		test: (row, q) => row.lapses >= q.lapses!
 	},
 	{
+		param: 'leech',
+		read: (values, q) => void (q.leech = values.includes('1')),
+		write: (q, out) => {
+			if (q.leech) out.append('leech', '1');
+		},
+		active: (q) => q.leech,
+		test: (row) => isLeech(row.card)
+	},
+	{
 		param: 'level',
 		read: (values, q) => void (q.levels = uniqueSorted(values.filter((v) => v.includes(':')))),
 		write: (q, out) => q.levels.forEach((v) => out.append('level', v)),
@@ -210,7 +222,7 @@ export const FILTERS: readonly FilterDef[] = [
 ];
 
 /** The order parameters are written in (study/card-browser.json "canonical form"). */
-const WRITE_ORDER = ['q', 'deck', 'kind', 'state', 'due', 'lapses', 'level', 'tag'];
+const WRITE_ORDER = ['q', 'deck', 'kind', 'state', 'due', 'lapses', 'leech', 'level', 'tag'];
 
 /** parseQuery reads an address query (with or without '?'); unknown parameters and values are dropped. */
 export function parseQuery(search: string | URLSearchParams): BrowseQuery {

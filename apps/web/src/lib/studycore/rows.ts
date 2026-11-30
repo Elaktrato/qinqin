@@ -13,6 +13,7 @@ import { parseNewOrder, type NewOrder } from './newOrder';
 import { parseSuspension, suspendedExtra, SUSPENDED_MEMBER } from './suspend';
 import { parseTags, tagsExtra, TAGS_MEMBER } from './tags';
 import { parseReset, resetExtra, RESET_MEMBER } from './reset';
+import { leechMarkExtra, parseLeechMark, LEECH_MARK_MEMBER } from './leech';
 import { CARD_KINDS, OPT_IN_KINDS, type Deck, type DeckSource, type OptInKind, type StudyCard, type StudyCardKind } from './types';
 
 export type StudyCollection = 'cards' | 'decks' | 'deckSettings' | 'limits' | 'fsrsSets' | 'fsrsActive';
@@ -406,12 +407,15 @@ export function cardOf(r: CardBody): StudyCard {
 	if (tags.length > 0) card.tags = tags;
 	const reset = parseReset(r.extra[RESET_MEMBER]);
 	if (reset !== null) card.reset = reset;
+	// And the leech mark (#66).
+	const leech = parseLeechMark(r.extra[LEECH_MARK_MEMBER]);
+	if (leech !== null) card.leech = leech;
 	// Key order as the legacy rows had it (tests compare objects).
 	return orderCard(card);
 }
 
 function orderCard(card: StudyCard): StudyCard {
-	const { id, kind, entryId, written, entryKind, sentenceId, skipKinds, deckIds, createdAt, reading, suspended, tags, reset } = card;
+	const { id, kind, entryId, written, entryKind, sentenceId, skipKinds, deckIds, createdAt, reading, suspended, tags, reset, leech } = card;
 	return {
 		id,
 		kind,
@@ -425,7 +429,8 @@ function orderCard(card: StudyCard): StudyCard {
 		...(reading === undefined ? {} : { reading }),
 		...(suspended === undefined ? {} : { suspended }),
 		...(tags === undefined ? {} : { tags }),
-		...(reset === undefined ? {} : { reset })
+		...(reset === undefined ? {} : { reset }),
+		...(leech === undefined ? {} : { leech })
 	};
 }
 
@@ -448,9 +453,9 @@ export function cardRow(c: StudyCard, extra: Extra = {}): CardBody {
 		createdAt: c.createdAt,
 		extra: {}
 	};
-	const kept = resetExtra(
-		tagsExtra(suspendedExtra(c.reading === undefined ? extra : { ...extra, reading: c.reading }, c.suspended), c.tags),
-		c.reset
+	const kept = leechMarkExtra(
+		resetExtra(tagsExtra(suspendedExtra(c.reading === undefined ? extra : { ...extra, reading: c.reading }, c.suspended), c.tags), c.reset),
+		c.leech
 	);
 	body.extra = withoutShadowed('cards', { ...body, extra: kept });
 	return body;
