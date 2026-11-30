@@ -108,6 +108,16 @@ func TestServeRejectsBadTrustedProxies(t *testing.T) {
 	}
 }
 
+// A bad QINQIN_EXTENSION_ORIGINS (a web origin, a wildcard) stops startup
+// too: CORS never opens wider than the add-on's origins (#58).
+func TestServeRejectsBadExtensionOrigins(t *testing.T) {
+	t.Setenv("QINQIN_EXTENSION_ORIGINS", "https://example.com")
+	err := serveCmd([]string{"--addr", "127.0.0.1:0", "--data", t.TempDir()})
+	if err == nil || !strings.Contains(err.Error(), "QINQIN_EXTENSION_ORIGINS") || !strings.Contains(err.Error(), "https://example.com") {
+		t.Fatalf("serveCmd error = %v, want one naming QINQIN_EXTENSION_ORIGINS and the item", err)
+	}
+}
+
 // Every response, API or static, tells browsers not to send a Referer and
 // not to be framed.
 func TestRootHandlerSetsBrowserHeaders(t *testing.T) {

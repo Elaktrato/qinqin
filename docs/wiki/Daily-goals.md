@@ -11,7 +11,7 @@ Set the goal under Settings, Study, **Daily goal** (`/settings?tab=study`). Pick
 | Flashcard reviews | every review you grade, learning steps included (the same count as the heatmap) | 1 to 9999 |
 | New cards | cards reviewed for the first time that day | 1 to 9999 |
 | Flashcard study time | the time spent answering cards, at most 60 seconds per card, so an open tab does not count as study | 1 to 1440 minutes |
-| Reading, Journal entries and other activity | whatever the activity statistics count for that source (reading in minutes, journal entries as a count) | 1 to 9999, or 1 to 1440 minutes |
+| Reading, Journal entries, Grammar lessons, Course lessons, drill answers and other activity | whatever the activity statistics count for that source (reading in minutes, journal entries as a count, grammar lessons finished, each lesson once a day; course lessons, unit tests and section exams, each once a day) | 1 to 9999, or 1 to 1440 minutes |
 
 There is one goal per workspace. Choose **No daily goal** or press **Remove goal** to stop. If your new-card goal is above the workspace's daily new-card limit, Settings says so ("Your daily new-card limit is 20; raise it to reach this goal"); nothing is changed for you.
 
@@ -37,6 +37,7 @@ The goal streak counts the days in a row on which you reached the goal, ending t
 - **Home**: the **Daily goal** widget with a progress ring, "32 of 50 flashcard reviews today" and the goal streak; without a goal it offers **Set a daily goal**. New accounts have it on the home page after the flashcards summary; an existing home layout is not changed (add it under Settings, Home).
 - **Weekly summary**: "Daily goal met on 4 of 6 days" for the week ([Weekly summary](Weekly-summary)); vacation days and days without a goal are left out, and today counts once it is reached.
 - **Flashcards widget**: a small ring ("32/50") and the goal streak next to the review streak. Without a goal the widget looks as before.
+- **Study plan**: with an exam target, the [study plan](Study-plan) offers its new words a day as the goal (**Make N new cards a day my daily goal**, after asking); it never changes the goal by itself. Settings → Study links to it.
 - **Activity heatmap**: in this workspace each day's tooltip names its progress and flower stage, for example "21 of 50 — Bud" (Nothing yet, Sprout, Bud, Opening, In bloom, Resting on vacation days). The stage is text only until the flower drawings exist ([Stats and the heatmap](Stats-and-heatmap)).
 
 The ring is read out by screen readers with its numbers ("Goal reached: 62 of 50 flashcard reviews today"); the words are on screen too, so nothing depends on colour, and it does not animate when your system asks for reduced motion.

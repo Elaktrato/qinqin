@@ -40,8 +40,8 @@ function widget(id: string, extra: Partial<WidgetDef> = {}): WidgetDef {
 const ids = (list: WidgetDef[]) => list.map((w) => w.id);
 
 describe('DEFAULT_LAYOUT', () => {
-	it('is today’s home: the heatmap, the flashcards summary, the daily goal, then this week', () => {
-		expect(DEFAULT_LAYOUT).toEqual(['activity-heatmap', 'flashcards-summary', 'daily-goal', 'weekly-summary']);
+	it('is today’s home: the heatmap, the flashcards summary, the daily goal, the study plan, then this week', () => {
+		expect(DEFAULT_LAYOUT).toEqual(['course-continue', 'activity-heatmap', 'flashcards-summary', 'daily-goal', 'study-plan', 'weekly-summary']);
 	});
 
 	it('a stored layout without this week stays without it', () => {

@@ -4,6 +4,8 @@
 // decks, lookup terms). The web applies it itself only where it builds a
 // snapshot from a lookup result (the reader popup).
 
+import { isJoyo } from './joyo';
+
 export interface DisplayEntry {
 	forms: readonly { text: string; flags?: readonly string[] }[];
 	readings: readonly { type: string; value: string; flags?: readonly string[] }[];
@@ -63,9 +65,13 @@ export function shownWritten(
 /**
  * displayForm: 1. a list form written only in kana that is one of the
  * entry's kana readings (not search-only); 2. when the first sense is tagged
- * uk, the best kana reading; 3. the best written form; 4. the best kana
- * reading (else the first), else the first reading, else ''. Best = the
- * first without a rare flag, else the first that is not search-only.
+ * uk, the best kana reading; 3. with a kana reading, when the best written
+ * form has a kanji outside the jōyō table (々 is none), the best kana reading
+ * (綺麗 → きれい, #350); 4. the best written form, or, with a kana reading,
+ * the first later form without a rare flag that writes its 御 as お or ご
+ * (晩御飯 → 晩ご飯, #350); 5. the best kana reading (else the first), else the
+ * first reading, else ''. Best = the first without a rare flag, else the
+ * first that is not search-only.
  */
 export function displayForm(entry: DisplayEntry, listForm?: string): string {
 	const kana: Flagged[] = entry.readings
@@ -77,9 +83,39 @@ export function displayForm(entry: DisplayEntry, listForm?: string): string {
 	if (kana.length > 0 && firstSenseUK(entry)) return bestKana();
 	const forms = entry.forms.map((f) => ({ text: f.text, flags: f.flags ?? [] }));
 	const form = best(forms, RARE_FORM, 'sK');
-	if (form !== null) return form;
+	if (form !== null) {
+		if (kana.length === 0) return form;
+		if (!allJoyo(form)) return bestKana();
+		return kanaPrefixForm(form, forms);
+	}
 	if (kana.length > 0) return bestKana();
 	return entry.readings[0]?.value ?? '';
+}
+
+const HAN = /\p{Script=Han}/u;
+
+/** allJoyo: every kanji of text is a jōyō kanji (々 and non-Han characters do not count). */
+function allJoyo(text: string): boolean {
+	return [...text].every((ch) => ch === '々' || !HAN.test(ch) || isJoyo(ch));
+}
+
+/** kanaPrefixForm: the first form without a rare flag equal to form except that some 御 is お or ご there, else form. */
+function kanaPrefixForm(form: string, forms: readonly Flagged[]): string {
+	if (!form.includes('御')) return form;
+	const want = [...form];
+	for (const f of forms) {
+		if (f.text === form || f.flags.some((x) => RARE_FORM.includes(x))) continue;
+		const got = [...f.text];
+		if (got.length !== want.length) continue;
+		let prefix = false;
+		const same = want.every((ch, i) => {
+			if (got[i] === ch) return true;
+			if (ch === '御' && (got[i] === 'お' || got[i] === 'ご')) return (prefix = true);
+			return false;
+		});
+		if (same && prefix) return f.text;
+	}
+	return form;
 }
 
 /**

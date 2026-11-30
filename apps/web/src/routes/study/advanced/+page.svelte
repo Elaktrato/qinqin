@@ -10,11 +10,12 @@
 	import { getFrequencyPacks } from '$lib/api/frequency';
 	import { fetchSchemeCharacters } from '$lib/api/schemes';
 	import type { CharRow, FrequencyPack, Level } from '$lib/api/types';
-	import { useSession } from '$lib/context/context';
+	import { useApp, useSession } from '$lib/context/context';
+	import { STATS_ID, featureKnownOff } from '$lib/features';
 	import CardManager from '$lib/features/flashcards/decks/CardManager.svelte';
 	import DeckCardTypes from '$lib/features/flashcards/decks/DeckCardTypes.svelte';
 	import { createSetupData } from '$lib/features/flashcards/setup/setupData.svelte';
-	import { noteText } from '$lib/features/flashcards/setup/studyModalView';
+	import { hiddenTypesText, noteText } from '$lib/features/flashcards/setup/studyModalView';
 	import UnreadableRowsNotice from '$lib/features/flashcards/UnreadableRowsNotice.svelte';
 	import { t } from '$lib/i18n';
 	import { usesHan } from '$lib/languages';
@@ -22,27 +23,28 @@
 	import { pageTitle } from '$lib/routing/pageTitle';
 	import { safeFrom } from '$lib/routing/here';
 	import { vacationBanner, vacationStatus } from '$lib/settings/vacationForm';
-	import type { SchemeLevelMembers } from '$lib/study/charGroups';
-	import { saveDeckCardTypesForDecks } from '$lib/study/commands/decks';
-	import { onContextStale } from '$lib/study/currentContext';
-	import { onStudyChange, touches } from '$lib/study/data';
-	import { cleanCardTypes, enabledKinds, type DeckSettings } from '$lib/study/deckSettings';
-	import { loadIneligible } from '$lib/study/ineligible';
-	import { levelMastery } from '$lib/study/levelMastery';
-	import { startTodayText } from '$lib/study/limitsText';
-	import { resolveSessionOrder } from '$lib/study/newOrder';
-	import { decodeOrder, encodeOrder, mixedNote, sessionOrderChoices } from '$lib/study/newOrderView';
-	import { cardsInDecks } from '$lib/study/readModel';
-	import { CARD_TYPES, type StudySessionMode } from '$lib/study/session';
-	import { repairSetup, setupDeckIds, setupKinds } from '$lib/study/setup';
-	import { planSetup } from '$lib/study/setupPlan';
-	import type { SetupPatch } from '$lib/study/setupStore.svelte';
-	import { deckOrdersOf } from '$lib/study/sessionOrder';
-	import { parseTypeOrder, typeOrderChoices } from '$lib/study/typeOrderView';
-	import { CARD_KINDS, GENERAL_DECK_ID, OPT_IN_KINDS, type OptInKind, type StudyCardKind } from '$lib/study/types';
+	import type { SchemeLevelMembers } from '$lib/studycore/charGroups';
+	import { saveDeckCardTypesForDecks } from '$lib/features/flashcards/commands/decks';
+	import { onContextStale } from '$lib/studycore/currentContext';
+	import { onStudyChange, touches } from '$lib/studycore/data';
+	import { cleanCardTypes, enabledKinds, type DeckSettings } from '$lib/studycore/deckSettings';
+	import { levelMastery } from '$lib/studycore/levelMastery';
+	import { startTodayText } from '$lib/features/flashcards/session/limitsText';
+	import { resolveSessionOrder } from '$lib/studycore/newOrder';
+	import { decodeOrder, encodeOrder, mixedNote, sessionOrderChoices } from '$lib/features/flashcards/session/newOrderView';
+	import { cardsInDecks } from '$lib/studycore/readModel';
+	import { CARD_TYPES, type StudySessionMode } from '$lib/features/flashcards/session/session';
+	import { isUncheckable, repairSetup, setupDeckIds, setupKinds } from '$lib/features/flashcards/setup/setup';
+	import { planSetup } from '$lib/features/flashcards/setup/setupPlan';
+	import { companionNote, plansOffline, showCompanionNote } from '$lib/features/flashcards/session/sessionStart';
+	import type { SetupPatch } from '$lib/features/flashcards/setup/setupStore.svelte';
+	import { deckOrdersOf } from '$lib/features/flashcards/session/sessionOrder';
+	import { parseTypeOrder, typeOrderChoices } from '$lib/features/flashcards/session/typeOrderView';
+	import { CARD_KINDS, GENERAL_DECK_ID, OPT_IN_KINDS, OWN_KINDS, UNCHECKABLE_KINDS, type OptInKind, type StudyCardKind } from '$lib/studycore/types';
 	import { Button, Field, Section, Select } from '$lib/ui';
 
 	const session = useSession();
+	const app = useApp();
 	const data = createSetupData(session, { fresh: true });
 
 	const MAX_LIMIT = 999;
@@ -53,7 +55,8 @@
 		writing: t('study.setup.info.writing'),
 		tone: t('study.setup.info.tone'),
 		reverse: t('study.setup.info.reverse'),
-		cloze: t('study.setup.info.cloze')
+		cloze: t('study.setup.info.cloze'),
+		read: t('study.setup.info.read')
 	};
 
 	// Where "Back to study" returns (?from=, an app path only).
@@ -172,7 +175,12 @@
 						weights: data.weights,
 						ctx: data.ctx,
 						language,
-						skip: workspaceId === null ? undefined : loadIneligible(workspaceId),
+						// The words the server says cannot make a card of a kind (#288).
+						skip: session.eligibility.skip(),
+						// Offline (or from the saved copy) Start plans no companions (plansOffline, as the session).
+						offline: plansOffline(app.offline),
+						// The Reverse and Cloze switches here turn a kind on for every deck.
+						optIns: 'any',
 						level: {
 							scheme,
 							levelName: setup.levelName,
@@ -202,14 +210,25 @@
 			: vacationBanner(vacationStatus(data.vacations, workspaceId, data.ctx.day.today()), data.ctx.day.today())
 	);
 
-	// The card types: the language's, opt-in ones only for deck sessions.
+	// The card types: the language's, opt-in ones only for deck sessions; once the
+	// counts are known only those with something to study (#289).
+	const available = $derived(plan !== null && ready ? plan.available : null);
 	const visibleTypes = $derived(
-		CARD_TYPES.filter((type) => profileOf(language).cardKinds.includes(type.id) && (setup?.mode !== 'levels' || !isOptIn(type.id)))
+		CARD_TYPES.filter(
+			(type) =>
+				profileOf(language).cardKinds.includes(type.id) &&
+				(setup?.mode !== 'levels' || !isUncheckable(type.id)) &&
+				// An own kind (Read the sentence, #184) shows once the plan knows such a card.
+				(available === null ? !(OWN_KINDS as readonly string[]).includes(type.id) : available.includes(type.id))
+		)
 	);
 	function isOptIn(kind: string): kind is OptInKind {
 		return (OPT_IN_KINDS as readonly string[]).includes(kind);
 	}
-	const shownKinds = $derived(kinds.filter((kind) => setup?.mode !== 'levels' || !isOptIn(kind)));
+	const shownKinds = $derived(
+		kinds.filter((kind) => (setup?.mode !== 'levels' || !isUncheckable(kind)) && visibleTypes.some((type) => type.id === kind))
+	);
+	const hiddenLines = $derived(plan !== null && ready ? hiddenTypesText(plan.hidden, { admin: app.auth.user?.admin === true }) : []);
 
 	const orderView = $derived(
 		sessionOrderChoices({
@@ -281,8 +300,17 @@
 	async function toggleCardType(id: StudyCardKind): Promise<void> {
 		typeError = '';
 		if (setup === null) return;
-		if (!isOptIn(id)) {
+		if (!isUncheckable(id)) {
 			save({ cardTypes: CARD_KINDS.filter((kind) => (kind === id ? !setup.cardTypes.includes(kind) : setup.cardTypes.includes(kind))) });
+			return;
+		}
+		// An own kind (Read the sentence, #184) has no deck switch: only the setup's uncheck.
+		if (!isOptIn(id)) {
+			save({
+				unchecked: setup.unchecked.includes(id)
+					? setup.unchecked.filter((kind) => kind !== id)
+					: UNCHECKABLE_KINDS.filter((kind) => kind === id || setup.unchecked.includes(kind))
+			});
 			return;
 		}
 		// "Reverse and Cloze apply to all decks": the switch of every deck, and the setup's uncheck.
@@ -303,7 +331,7 @@
 		}
 		pendingSettings = optimistic;
 		void session.setups.update(ws, {
-			unchecked: next ? before.unchecked.filter((kind) => kind !== id) : OPT_IN_KINDS.filter((kind) => kind === id || before.unchecked.includes(kind))
+			unchecked: next ? before.unchecked.filter((kind) => kind !== id) : UNCHECKABLE_KINDS.filter((kind) => kind === id || before.unchecked.includes(kind))
 		});
 		typeSaving = id;
 		try {
@@ -323,7 +351,7 @@
 	/** A per-deck switch under Advanced that turns a kind on clears the learner's uncheck of it. */
 	function deckTypesSaved(saved: DeckSettings): void {
 		if (setup === null) return;
-		const cleared = setup.unchecked.filter((kind) => !saved.cardTypes.includes(kind));
+		const cleared = setup.unchecked.filter((kind) => !isOptIn(kind) || !saved.cardTypes.includes(kind));
 		if (cleared.length !== setup.unchecked.length) save({ unchecked: cleared });
 	}
 
@@ -348,7 +376,7 @@
 	{/if}
 	<p class="hint">{t('study.setup.intro')}</p>
 	<UnreadableRowsNotice {workspaceId} />
-	{#if session.workspaces.current && usesHan(session.workspaces.current.language)}
+	{#if session.workspaces.current && usesHan(session.workspaces.current.language) && !featureKnownOff(STATS_ID, session.features)}
 		<p class="hint"><a href="/stats/characters">{t('study.setup.masteryMap')}</a></p>
 	{/if}
 	{#if note !== null}<p class="hint" role="status">{note}</p>{/if}
@@ -393,6 +421,7 @@
 					<p class="hint">{t('study.summary.companions', { count: plan.companions })}</p>
 				{/if}
 			{/if}
+			{#if setup.mode === 'decks' && showCompanionNote({ offline: plansOffline(app.offline), kinds })}<p class="hint">{companionNote()}</p>{/if}
 			{#if plan.warnings.length > 0}
 				<ul class="warnings" aria-label={t('study.summary.warnings')}>
 					{#each plan.warnings as warning (warning)}<li>{warning}</li>{/each}
@@ -542,6 +571,7 @@
 					</li>
 				{/each}
 			</ul>
+			{#each hiddenLines as line (line)}<p class="hint">{line}</p>{/each}
 			{#if typeError}
 				<p class="error" role="alert">{typeError}</p>
 			{/if}

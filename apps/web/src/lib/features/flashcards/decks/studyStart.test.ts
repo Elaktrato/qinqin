@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { defaultSetup, type StudySetup } from '$lib/study/setup';
-import type { DeckSettings } from '$lib/study/deckSettings';
+import { defaultSetup, type StudySetup } from '../setup/setup';
+import type { DeckSettings } from '$lib/studycore/deckSettings';
 import { deckSessionConfig, levelSessionConfig, sessionKinds } from './studyStart';
 
 const SETUP: StudySetup = {
@@ -62,13 +62,13 @@ describe('sessionKinds', () => {
 		d1: { deckId: 'd1', cardTypes: ['reverse'], extra: {} }
 	};
 	it('adds opt-in kinds a deck enables on top of the saved kinds', () => {
-		expect(sessionKinds(defaultSetup(), ['d1'], settings, 'ja')).toEqual(['vocab', 'reverse']);
-		expect(sessionKinds(defaultSetup(), ['d2'], settings, 'ja')).toEqual(['vocab']);
+		expect(sessionKinds(defaultSetup(), ['d1'], settings, 'ja')).toEqual(['vocab', 'reverse', 'read']);
+		expect(sessionKinds(defaultSetup(), ['d2'], settings, 'ja')).toEqual(['vocab', 'read']);
 	});
 	it('respects a kind the learner unchecked', () => {
-		expect(sessionKinds({ ...defaultSetup(), unchecked: ['reverse'] }, ['d1'], settings, 'ja')).toEqual(['vocab']);
+		expect(sessionKinds({ ...defaultSetup(), unchecked: ['reverse'] }, ['d1'], settings, 'ja')).toEqual(['vocab', 'read']);
 	});
 	it('uses the saved kinds the language offers', () => {
-		expect(sessionKinds({ ...defaultSetup(), cardTypes: ['writing', 'tone'] }, ['d2'], settings, 'ja')).toEqual(['writing']);
+		expect(sessionKinds({ ...defaultSetup(), cardTypes: ['writing', 'tone'] }, ['d2'], settings, 'ja')).toEqual(['writing', 'read']);
 	});
 });

@@ -1,0 +1,93 @@
+// The page side of the add-on (#58): from the text node under the pointer to the one sentence the frame may see.
+// The text of the hovered character's block (its paragraph on most pages) is read as runs, one per text node, as the
+// reader reads a paragraph; the reader's sentence rule (sentenceSpan) cuts the sentence around the character.
+
+import { hoverable } from '../lookup';
+import { locate, offsetFromRun, paragraphString, sliceCodePoints, type Run } from '../paragraphText';
+import { sentenceSpan } from '../sentence';
+
+/** The hovered sentence, the hovered code point in it, and where the sentence starts in the runs (code points). */
+export interface PageCut {
+	sentence: string;
+	offset: number;
+	start: number;
+}
+
+/** cutSentence: the sentence around UTF-16 offset `utf16` of run `runIndex`; null when nothing there is looked up. */
+export function cutSentence(runs: readonly Run[], runIndex: number, utf16: number): PageCut | null {
+	const run = runs[runIndex];
+	if (run === undefined || utf16 < 0 || utf16 >= run.text.length) return null;
+	const paragraph = paragraphString([...runs]);
+	const at = offsetFromRun([...runs], runIndex, utf16);
+	if (!hoverable(sliceCodePoints(paragraph, at, at + 1))) return null;
+	const span = sentenceSpan(paragraph, at, at + 1);
+	if (at < span.start || at >= span.end) return null;
+	return { sentence: sliceCodePoints(paragraph, span.start, span.end), offset: at - span.start, start: span.start };
+}
+
+/** Elements whose text is never page text to look up in (scripts, styles, form fields, ruby readings). */
+const SKIP = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'TEMPLATE', 'TEXTAREA', 'INPUT', 'SELECT', 'RT', 'RP']);
+
+/** How many UTF-16 units of the block are read on each side of the hovered node (a sentence is at most 200 code points). */
+const READ_AROUND = 1000;
+
+function isInline(el: Element): boolean {
+	const view = el.ownerDocument.defaultView;
+	const display = view ? view.getComputedStyle(el).display : '';
+	return display === 'inline' || display === 'contents' || display.startsWith('ruby');
+}
+
+/** The nearest ancestor of `node` that is not inline: the block whose text is the paragraph. */
+export function blockOf(node: Node): Element | null {
+	let el = node.parentElement;
+	while (el !== null && el.parentElement !== null && isInline(el)) el = el.parentElement;
+	return el;
+}
+
+/** Whether `node` sits in a left-out element below `top` (null: anywhere above it). */
+function skipped(node: Node, top: Element | null): boolean {
+	for (let el = node.parentElement; el !== null && el !== top; el = el.parentElement) if (SKIP.has(el.tagName)) return true;
+	return false;
+}
+
+/** The text nodes of a block around `hit` and the index of `hit` among them. */
+export interface PageRuns {
+	nodes: Text[];
+	runs: Run[];
+	index: number;
+}
+
+/**
+ * pageRuns reads the text nodes of `hit`'s block in document order, at most READ_AROUND UTF-16 units on each side
+ * of `hit`, leaving out scripts, form fields and ruby readings. Null when `hit` is itself left out.
+ */
+export function pageRuns(hit: Text): PageRuns | null {
+	if (skipped(hit, null)) return null;
+	const block = blockOf(hit);
+	if (block === null) return null;
+	const doc = hit.ownerDocument;
+	const all: Text[] = [];
+	const walker = doc.createTreeWalker(block, NodeFilter.SHOW_TEXT);
+	for (let n = walker.nextNode(); n !== null; n = walker.nextNode()) {
+		if (n === hit || !skipped(n, block)) all.push(n as Text);
+	}
+	const at = all.indexOf(hit);
+	if (at < 0) return null;
+	let from = at;
+	for (let before = 0; from > 0 && before < READ_AROUND; ) before += all[--from].data.length;
+	let to = at + 1;
+	for (let after = 0; to < all.length && after < READ_AROUND; ) after += all[to++].data.length;
+	const nodes = all.slice(from, to);
+	return { nodes, runs: nodes.map((n) => ({ text: n.data })), index: at - from };
+}
+
+/** rangeOf: the DOM range of code points [start, end) of the runs' text, or null when the runs are empty. */
+export function rangeOf(page: PageRuns, start: number, end: number): Range | null {
+	if (page.nodes.length === 0) return null;
+	const a = locate(page.runs, start);
+	const b = locate(page.runs, end);
+	const range = page.nodes[0].ownerDocument.createRange();
+	range.setStart(page.nodes[a.runIndex], a.utf16Offset);
+	range.setEnd(page.nodes[b.runIndex], b.utf16Offset);
+	return range;
+}

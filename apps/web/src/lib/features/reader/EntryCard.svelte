@@ -4,9 +4,12 @@
 	import type { LookupResult } from '$lib/api/types';
 	import { partitionSenses } from '$lib/workspace/dictionaryVisibility';
 	import AddToStudyButtons from './AddToStudyButtons.svelte';
+	import type { BookPlace } from './useLookup.svelte';
 	import { Chip } from '$lib/ui';
+	import { useRomanisation } from '$lib/languages/useRomanisation';
 	import {
 		dictionaryNames,
+		firstVisible,
 		frequencyLabel,
 		hasCjk,
 		joinForms,
@@ -20,9 +23,13 @@
 		shownSenses
 	} from './entryDisplay';
 	import { SENSES_VISIBLE, visibleCount } from './showMore';
+	import { markLabel } from '$lib/entry/entrySenses';
+	import RichGloss from '$lib/entry/RichGloss.svelte';
+	import RichInfo from '$lib/entry/RichInfo.svelte';
 
 	// One dictionary entry of a lookup popup. Text that Shift+hover can look
-	// up (cross-reference headwords, glosses with Han or kana) is marked
+	// up (cross-reference headwords, glosses with Han or kana, rich ones of a
+	// monolingual dictionary included) is marked
 	// data-scan with the lookup language `lang`; plain English glosses, xref
 	// readings and sense numbers are not. `textLang` is the lang attribute
 	// of CJK text (zh-Hans/zh-Hant pick glyphs, as in the reader text).
@@ -41,6 +48,10 @@
 		study?: {
 			workspaceId: number;
 			paragraph: string | null;
+			/** The paragraph's place in a library book (#280); null outside one. */
+			place?: BookPlace | null;
+			/** Whether the automatic sentence saving may run (absent: true; the browser add-on: false). */
+			autoSave?: boolean;
 			hold: (on: boolean) => void;
 			/** The word-state line of an entry (word highlighting on), else absent. */
 			stateLine?: ((entryId: number) => string) | null;
@@ -52,7 +63,9 @@
 	} = $props();
 
 	const ruby = $derived(rubyReading(result, lang));
-	const reading = $derived(readingLine(result, lang));
+	// Hidden romanisation (#284): the popup and the phone sheet show no hidden reading.
+	const roman = useRomanisation();
+	const reading = $derived(readingLine(result, lang, roman.shows));
 	const forms = $derived(otherForms(result));
 	const sources = $derived(dictionaryNames(result));
 	const levels = $derived(levelChips(result));
@@ -68,8 +81,9 @@
 		sensesList?.focus();
 	}
 	const senses = $derived(revealed ? allSenses : partition.shown);
-	let shown = $state(SENSES_VISIBLE);
-	const visible = $derived(visibleCount(senses.length, 0, shown));
+	// Slang, vulgar and derogatory senses come last and never show before "more" (#345, docs/contracts/senses).
+	let steps = $state(0);
+	const visible = $derived(visibleCount(senses.length, firstVisible(senses), steps * SENSES_VISIBLE));
 	const more = $derived(senses.length - visible);
 </script>
 
@@ -108,12 +122,18 @@
 		<ol class="senses" bind:this={sensesList} tabindex="-1">
 			{#each senses.slice(0, visible) as sense, i (i)}
 				<li>
+					{#if sense.mark}<span class="pos mark">{markLabel(sense.mark)}</span>{/if}
 					{#each senseChips(sense) as chip, c (c)}<span class="pos">{chip}</span>{/each}
 					<!-- Separators are expressions: Svelte trims literal whitespace at block edges. -->
 					{#each sense.glosses as gloss, g (g)}
 						{#if g > 0}{'; '}{/if}
-						{#if hasCjk(gloss)}<span class="scan" data-scan={lang} lang={textLang}>{gloss}</span>{:else}{gloss}{/if}
+						{#if sense.richGlosses[g] && hasCjk(gloss)}<span class="rich scan" data-scan={lang} lang={textLang}
+								><RichGloss nodes={sense.richGlosses[g] ?? []} dictionaryId={sense.dictionaryId} /></span
+							>{:else if sense.richGlosses[g]}<span class="rich"
+								><RichGloss nodes={sense.richGlosses[g] ?? []} dictionaryId={sense.dictionaryId} /></span
+							>{:else if hasCjk(gloss)}<span class="scan" data-scan={lang} lang={textLang}>{gloss}</span>{:else}{gloss}{/if}
 					{/each}
+					{#if sense.info.length > 0}<RichInfo info={sense.info} lang={textLang} />{/if}
 					{#if sense.xrefs.length > 0}
 						<span class="xrefs">
 							{`${t('reader.entry.seeAlso')} `}
@@ -129,7 +149,7 @@
 			{/each}
 		</ol>
 		{#if more > 0}
-			<button type="button" class="more" onclick={() => (shown = visibleCount(senses.length, shown))}>
+			<button type="button" class="more" onclick={() => (steps += 1)}>
 				{moreLabel(more, 'sense')}
 			</button>
 		{/if}
@@ -152,6 +172,8 @@
 			{result}
 			workspaceId={study.workspaceId}
 			paragraph={study.paragraph}
+			place={study.place ?? null}
+			autoSave={study.autoSave ?? true}
 			hold={study.hold}
 			stateLine={study.stateLine ? study.stateLine(result.entryId) : null}
 			{first}
@@ -221,6 +243,9 @@
 		margin-inline-end: var(--space-1);
 		color: var(--readable-muted);
 		font-size: var(--font-size-xs);
+	}
+	.mark {
+		font-weight: var(--weight-medium);
 	}
 
 	.source {

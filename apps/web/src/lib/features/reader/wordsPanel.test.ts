@@ -1,4 +1,7 @@
 import { describe, expect, it } from 'vitest';
+import { afterEach } from 'vitest';
+import { installCatalogue, resetCatalogue } from '$lib/i18n';
+import ja from '$lib/i18n/messages/ja.json';
 import type { Coverage } from './coverage';
 import {
 	PAGE_SIZE,
@@ -94,5 +97,16 @@ describe('stateLineText (the popup state line)', () => {
 		expect(stateLineText(3, index, 80)).toBe('Known — marked by you');
 		expect(stateLineText(1, index, 80)).toBe('Known — marked by you');
 		expect(stateLineText(1, { ...index, marks: new Set() }, 80)).toBe('Known — memory score 85');
+	});
+});
+
+// The result's clauses join the way the interface language joins sentences (#145): 。 in Japanese, never '; '.
+describe('addResultText in a Japanese interface', () => {
+	afterEach(() => resetCatalogue());
+	it('joins the clauses with 。', () => {
+		installCatalogue('ja', ja);
+		const text = addResultText({ created: 40, joined: 3, skipped: 0, missing: 2 }, '一般');
+		expect(text).not.toContain(';');
+		expect(text.split('。')).toHaveLength(3);
 	});
 });

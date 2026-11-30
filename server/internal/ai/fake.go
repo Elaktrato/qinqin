@@ -29,6 +29,11 @@ import (
 //     ja mention 学校) and Review's corrections of the new message.
 //   - Examples (examples.go): four fixed sentences around the word and one
 //     without it, for the server's word check.
+//   - Translate (translate.go): a fixed English line with the sentence's
+//     length; [[fake:empty]] answers an empty one, [[fake:401]] a rejected key.
+//   - FollowUp (followup.go): "A fake answer in <explanation language> about
+//     <quote>."; [[fake:fine]] judges the original fine, [[fake:empty]]
+//     answers an empty one, [[fake:401]] a rejected key, [[fake:busy]] busy.
 type Fake struct{}
 
 func (Fake) Validate(_ context.Context, c Credentials) error {

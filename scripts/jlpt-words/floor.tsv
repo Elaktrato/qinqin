@@ -1,0 +1,662 @@
+# Lower bounds for the estimated JLPT word list (#350): words that may not be placed easier than the level given.
+# Written for qinqin (qinqin contributors, CC BY 4.0); see NOTICE.
+# Review state: reviewed by agents (2026-11-28, #350): two native-Japanese teachers (Tokyo, 18 years of N5–N2 adult
+# courses; Sendai, 22 years of beginner and intermediate courses and graded readers), independently, then a head
+# teacher deciding where they differed; a second pass over the words that entered ≈ N4. Not yet reviewed by a person.
+# Notes: docs/superpowers/plans/2026-11-28-350-jlpt-words-content.md.
+# For real words a beginner course should not teach at ≈ N5–N4 although the frequency list ranks them high: rough
+# speech, violence and crime, fantasy and fiction vocabulary, written-style connectors. Words whose first JMdict sense
+# is slang, vulgar, derogatory or colloquial get ≈ N3 by rule and need no line here.
+# One word per line: form<TAB>reading<TAB>easiest level (N4 to N1)<TAB>note. The reading is empty for a kana word.
+# --- #350 teacher review (2026-11-28): both teachers, or the head teacher where they differed
+糞	くそ	N1	both teachers: vulgar
+放つ	はなつ	N1	adjudicated: literary
+断つ	たつ	N1	adjudicated: literary
+執拗い	しつこい	N2	adjudicated: advanced adjective
+せめて		N2	both teachers: advanced adverb
+抑	そもそも	N2	both teachers: advanced adverb
+どうやら		N2	both teachers: advanced adverb
+のみ		N2	both teachers: written style
+やがる		N2	both teachers: vulgar auxiliary
+闇	やみ	N2	adjudicated: fantasy/literary
+意志	いし	N2	adjudicated: abstract word
+一切	いっさい	N2	adjudicated: formal
+永遠	えいえん	N2	adjudicated: literary
+応える	こたえる	N2	adjudicated: literary
+何者	なにもの	N2	adjudicated: fiction-heavy
+果たす	はたす	N2	adjudicated: written
+解放	かいほう	N2	adjudicated: beyond beginner level
+確信	かくしん	N2	adjudicated: abstract word
+覚悟	かくご	N2	adjudicated: fiction-heavy
+勘弁	かんべん	N2	adjudicated: colloquial, advanced
+巻き込む	まきこむ	N2	adjudicated: beyond beginner level
+耐える	たえる	N2	adjudicated: literary
+敢えて	あえて	N2	both teachers: advanced adverb
+気配	けはい	N2	adjudicated: literary
+逆らう	さからう	N2	adjudicated: beyond beginner level
+巨大	きょだい	N2	adjudicated: written
+強引	ごういん	N2	adjudicated: beyond beginner level
+駆ける	かける	N2	adjudicated: literary
+警戒	けいかい	N2	adjudicated: beyond beginner level
+撃つ	うつ	N2	adjudicated: violence
+隙	すき	N2	adjudicated: fiction-heavy
+捲る	まくる	N2	both teachers: slang auxiliary
+限界	げんかい	N2	adjudicated: beyond beginner level
+光景	こうけい	N2	adjudicated: literary
+行為	こうい	N2	adjudicated: formal
+告げる	つげる	N2	adjudicated: literary
+再び	ふたたび	N2	adjudicated: written
+最早	もはや	N2	both teachers: literary adverb
+作戦	さくせん	N2	adjudicated: military/fiction
+仕掛ける	しかける	N2	adjudicated: beyond beginner level
+視線	しせん	N2	adjudicated: literary
+事無く	ことなく	N2	both teachers: written grammar
+自ら	みずから	N2	adjudicated: written
+自覚	じかく	N2	adjudicated: abstract word
+自体	じたい	N2	adjudicated: abstract word
+襲う	おそう	N2	adjudicated: violence
+純粋	じゅんすい	N2	adjudicated: beyond beginner level
+勝利	しょうり	N2	adjudicated: formal
+尚	なお	N2	both teachers: written connector
+衝撃	しょうげき	N2	adjudicated: literary
+証拠	しょうこ	N2	adjudicated: crime/fiction
+乗り越える	のりこえる	N2	adjudicated: advanced verb
+新た	あらた	N2	adjudicated: written
+勢い	いきおい	N2	adjudicated: advanced noun
+正に	まさに	N2	both teachers: written adverb
+正体	しょうたい	N2	adjudicated: fiction-heavy
+狙う	ねらう	N2	adjudicated: fiction/crime-heavy
+相当	そうとう	N2	adjudicated: advanced adverb
+奪う	うばう	N2	adjudicated: crime/fiction
+探る	さぐる	N2	adjudicated: beyond beginner level
+地	ち	N2	both teachers: literary noun
+地獄	じごく	N2	adjudicated: fantasy/religion
+抵抗	ていこう	N2	adjudicated: beyond beginner level
+展開	てんかい	N2	adjudicated: abstract word
+動揺	どうよう	N2	adjudicated: literary
+同士	どうし	N2	adjudicated: beyond beginner level
+導く	みちびく	N2	adjudicated: literary
+瞳	ひとみ	N2	adjudicated: literary
+把握	はあく	N2	adjudicated: formal
+破壊	はかい	N2	adjudicated: violence
+背後	はいご	N2	adjudicated: literary
+背負う	せおう	N2	adjudicated: literary
+迫る	せまる	N2	adjudicated: literary
+爆発	ばくはつ	N2	adjudicated: violence
+武器	ぶき	N2	adjudicated: violence
+保つ	たもつ	N2	adjudicated: written verb
+飽くまで	あくまで	N2	both teachers: advanced adverb
+本来	ほんらい	N2	adjudicated: written
+満たす	みたす	N2	adjudicated: written
+妙	みょう	N2	adjudicated: literary
+名乗る	なのる	N2	adjudicated: fiction-heavy
+野郎	やろう	N2	adjudicated: vulgar
+油断	ゆだん	N2	adjudicated: beyond beginner level
+唯一	ゆいいつ	N2	adjudicated: written
+予感	よかん	N2	adjudicated: literary
+裏切る	うらぎる	N2	adjudicated: fiction-heavy
+連中	れんちゅう	N2	adjudicated: rough
+魂	たましい	N2	adjudicated: fantasy/literary
+嘗て	かつて	N2	both teachers: written adverb
+凡ゆる	あらゆる	N2	both teachers: written adnominal
+関わる	かかわる	N2	adjudicated: beyond beginner level
+奇跡	きせき	N2	adjudicated: literary
+刺激	しげき	N2	adjudicated: advanced noun
+事態	じたい	N2	adjudicated: formal
+堂々	どうどう	N2	adjudicated: literary
+寧ろ	むしろ	N2	both teachers: advanced adverb
+我が	わが	N2	adjudicated: formal/literary
+その物	そのもの	N2	both teachers: advanced expression
+居場所	いばしょ	N2	adjudicated: beyond beginner level
+となると		N2	both teachers: advanced grammar
+其れこそ	それこそ	N2	both teachers: advanced expression
+とは言え	とはいえ	N2	both teachers: written connector
+と言った	といった	N2	both teachers: written style
+あっさり		N3	adjudicated: beyond beginner adverb
+あら		N3	adjudicated: gendered interjection, fiction over-ranked
+おい		N3	both teachers: rough interjection
+お仕舞い	おしまい	N3	adjudicated: N3 noun
+お前	おまえ	N3	adjudicated: rude pronoun
+きつい		N3	adjudicated: N3 adjective
+こっそり		N3	adjudicated: N3 adverb
+これ迄	これまで	N3	adjudicated: N3 expression
+さっさと		N3	both teachers: N3 adverb, rough tone
+さっぱり		N3	adjudicated: N3 adverb
+其奴	そいつ	N3	both teachers: rough speech
+然う然う	そうそう	N3	adjudicated: casual reduplicated interjection
+そっくり		N3	adjudicated: N3 word
+そっと		N3	adjudicated: N3 adverb
+その内	そのうち	N3	adjudicated: N3 adverb
+それ程	それほど	N3	adjudicated: N3 adverb
+たった		N3	adjudicated: N3 adverb
+たっぷり		N3	adjudicated: N3 adverb
+だらけ		N3	both teachers: N2 suffix
+つい		N3	both teachers: N3 adverb
+序でに	ついでに	N3	adjudicated: N3 adverb
+である		N3	both teachers: written-style copula
+と言うのは	というのは	N3	both teachers: N3 grammar
+とんでも無い	とんでもない	N3	adjudicated: beyond beginner level
+どうせ		N3	both teachers: N3 adverb
+どうにか		N3	adjudicated: N3 adverb
+ばれる		N3	both teachers: casual or slangy
+ぶつかる		N3	adjudicated: N3 verb
+可き	べき	N3	both teachers: N3 grammar
+本の	ほんの	N3	adjudicated: N3 adnominal
+軈て	やがて	N3	both teachers: literary adverb
+イメージ		N3	adjudicated: N3 loanword
+キス		N3	adjudicated: not beginner vocabulary
+ショック		N3	adjudicated: N3 loanword
+セット		N3	adjudicated: N3 loanword
+タイミング		N3	adjudicated: N3 loanword
+データ		N3	adjudicated: N3 loanword
+パパ		N3	adjudicated: childish/casual
+ミス		N3	adjudicated: N3 loanword
+メンバー		N3	adjudicated: N3 loanword
+愛	あい	N3	adjudicated: fiction-heavy
+愛する	あいする	N3	adjudicated: literary
+握る	にぎる	N3	adjudicated: beyond beginner level
+扱い	あつかい	N3	adjudicated: beyond beginner level
+扱う	あつかう	N3	adjudicated: beyond beginner level
+以来	いらい	N3	adjudicated: written
+囲む	かこむ	N3	adjudicated: beyond beginner level
+意外	いがい	N3	adjudicated: beyond beginner level
+意思	いし	N3	adjudicated: abstract word
+意識	いしき	N3	adjudicated: abstract word
+異常	いじょう	N3	adjudicated: beyond beginner level
+一気	いっき	N3	adjudicated: beyond beginner level
+一瞬	いっしゅん	N3	adjudicated: literary
+一体	いったい	N3	adjudicated: emphatic, beyond beginner
+一方	いっぽう	N3	adjudicated: written
+印象	いんしょう	N3	adjudicated: beyond beginner level
+因みに	ちなみに	N3	adjudicated: N3 connector
+隠す	かくす	N3	adjudicated: beyond beginner level
+隠れる	かくれる	N3	adjudicated: beyond beginner level
+噂	うわさ	N3	adjudicated: beyond beginner level
+運命	うんめい	N3	adjudicated: fiction-heavy
+鋭い	するどい	N3	adjudicated: beyond beginner level
+奥	おく	N3	adjudicated: beyond beginner level
+殴る	なぐる	N3	adjudicated: violence
+穏やか	おだやか	N3	adjudicated: beyond beginner level
+何だか	なんだか	N3	adjudicated: N3 adverb
+何て	なんて	N3	both teachers: N3 grammar
+何と	なんと	N3	adjudicated: exclamatory, beyond beginner
+何とか	なんとか	N3	adjudicated: N3 adverb
+何時までも	いつまでも	N3	adjudicated: N3 adverb
+価値	かち	N3	adjudicated: abstract word
+可能性	かのうせい	N3	adjudicated: abstract word
+過去	かこ	N3	adjudicated: beyond beginner level
+回復	かいふく	N3	adjudicated: beyond beginner level
+改めて	あらためて	N3	adjudicated: beyond beginner level
+開始	かいし	N3	adjudicated: formal
+確実	かくじつ	N3	adjudicated: beyond beginner level
+確認	かくにん	N3	adjudicated: beyond beginner level
+覚え	おぼえ	N3	adjudicated: beyond beginner level
+額	ひたい	N3	adjudicated: beyond beginner level
+活動	かつどう	N3	adjudicated: beyond beginner level
+叶う	かなう	N3	adjudicated: literary
+堪らない	たまらない	N3	both teachers: advanced expression
+完全	かんぜん	N3	adjudicated: beyond beginner level
+感じる	かんじる	N3	adjudicated: beyond beginner level
+感覚	かんかく	N3	adjudicated: abstract word
+感謝	かんしゃ	N3	adjudicated: beyond beginner level
+感情	かんじょう	N3	adjudicated: abstract word
+環境	かんきょう	N3	adjudicated: abstract word
+甘える	あまえる	N3	adjudicated: beyond beginner level
+管理	かんり	N3	adjudicated: formal
+関する	かんする	N3	adjudicated: written grammar
+丸で	まるで	N3	both teachers: N3 adverb
+含む	ふくむ	N3	adjudicated: beyond beginner level
+含める	ふくめる	N3	adjudicated: beyond beginner level
+願う	ねがう	N3	adjudicated: beyond beginner level
+基本	きほん	N3	adjudicated: beyond beginner level
+既に	すでに	N3	both teachers: written adverb
+期待	きたい	N3	adjudicated: beyond beginner level
+記憶	きおく	N3	adjudicated: beyond beginner level
+記録	きろく	N3	adjudicated: beyond beginner level
+輝く	かがやく	N3	adjudicated: literary
+鬼	おに	N3	adjudicated: fantasy
+疑う	うたがう	N3	adjudicated: beyond beginner level
+疑問	ぎもん	N3	adjudicated: beyond beginner level
+逆に	ぎゃくに	N3	adjudicated: beyond beginner level
+救う	すくう	N3	adjudicated: fiction-heavy
+求める	もとめる	N3	adjudicated: written style
+去る	さる	N3	adjudicated: literary
+許す	ゆるす	N3	adjudicated: beyond beginner level
+距離	きょり	N3	adjudicated: beyond beginner level
+共に	ともに	N3	both teachers: written adverb
+叫ぶ	さけぶ	N3	adjudicated: beyond beginner level
+恐らく	おそらく	N3	both teachers: written adverb
+恐ろしい	おそろしい	N3	adjudicated: beyond beginner level
+恐怖	きょうふ	N3	adjudicated: literary
+興奮	こうふん	N3	adjudicated: beyond beginner level
+響く	ひびく	N3	adjudicated: literary
+近づく	ちかづく	N3	adjudicated: beyond beginner level
+金	かね	N3	adjudicated: rough form of お金
+金	きん	N3	adjudicated: gold, N3
+苦しむ	くるしむ	N3	adjudicated: beyond beginner level
+苦労	くろう	N3	adjudicated: beyond beginner level
+具体的	ぐたいてき	N3	adjudicated: formal
+空間	くうかん	N3	adjudicated: abstract word
+偶然	ぐうぜん	N3	adjudicated: beyond beginner level
+繋がる	つながる	N3	adjudicated: N3 verb
+決して	けっして	N3	adjudicated: N3 adverb
+決定	けってい	N3	adjudicated: formal
+結果	けっか	N3	adjudicated: beyond beginner level
+件	けん	N3	adjudicated: formal
+嫌う	きらう	N3	adjudicated: beyond beginner level
+権利	けんり	N3	adjudicated: formal
+見事	みごと	N3	adjudicated: beyond beginner level
+見守る	みまもる	N3	adjudicated: beyond beginner level
+元	もと	N3	adjudicated: beyond beginner level
+現れる	あらわれる	N3	adjudicated: beyond beginner level
+現実	げんじつ	N3	adjudicated: abstract word
+現場	げんば	N3	adjudicated: beyond beginner level
+限り	かぎり	N3	adjudicated: N3 grammar
+限る	かぎる	N3	adjudicated: beyond beginner level
+後悔	こうかい	N3	adjudicated: beyond beginner level
+お出で	おいで	N3	adjudicated: casual imperative
+語る	かたる	N3	adjudicated: literary
+誤解	ごかい	N3	adjudicated: beyond beginner level
+口にする	くちにする	N3	adjudicated: idiom
+向ける	むける	N3	adjudicated: beyond beginner level
+慌てる	あわてる	N3	adjudicated: beyond beginner level
+攻撃	こうげき	N3	adjudicated: violence
+更に	さらに	N3	both teachers: written-style adverb
+行き成り	いきなり	N3	both teachers: N3 adverb
+行動	こうどう	N3	adjudicated: beyond beginner level
+告白	こくはく	N3	adjudicated: beyond beginner level
+込める	こめる	N3	adjudicated: beyond beginner level
+今後	こんご	N3	adjudicated: formal
+混乱	こんらん	N3	adjudicated: beyond beginner level
+最も	もっとも	N3	adjudicated: written
+最大	さいだい	N3	adjudicated: beyond beginner level
+才能	さいのう	N3	adjudicated: beyond beginner level
+際	さい	N3	adjudicated: formal
+罪	つみ	N3	adjudicated: crime
+作品	さくひん	N3	adjudicated: beyond beginner level
+殺す	ころす	N3	adjudicated: violence
+使用	しよう	N3	adjudicated: formal
+姿	すがた	N3	adjudicated: literary
+思わず	おもわず	N3	adjudicated: beyond beginner level
+指示	しじ	N3	adjudicated: beyond beginner level
+支える	ささえる	N3	adjudicated: beyond beginner level
+死	し	N3	adjudicated: literary
+私	あたし	N3	both teachers: casual gendered pronoun
+事件	じけん	N3	adjudicated: crime
+事実	じじつ	N3	adjudicated: abstract word
+事情	じじょう	N3	adjudicated: beyond beginner level
+時点	じてん	N3	adjudicated: formal
+次第	しだい	N3	adjudicated: N3 grammar
+示す	しめす	N3	adjudicated: written style
+自身	じしん	N3	adjudicated: formal
+失う	うしなう	N3	adjudicated: literary
+疾っくに	とっくに	N3	both teachers: advanced adverb
+実際	じっさい	N3	adjudicated: beyond beginner level
+者	もの	N3	both teachers: formal or written noun
+取り戻す	とりもどす	N3	adjudicated: fiction-heavy
+守る	まもる	N3	adjudicated: beyond beginner level
+手に入る	てにはいる	N3	adjudicated: idiom
+手に入れる	てにいれる	N3	adjudicated: idiom, fiction-heavy
+手段	しゅだん	N3	adjudicated: formal
+受け止める	うけとめる	N3	adjudicated: beyond beginner level
+受け入れる	うけいれる	N3	adjudicated: beyond beginner level
+周囲	しゅうい	N3	adjudicated: written
+従う	したがう	N3	adjudicated: beyond beginner level
+重ねる	かさねる	N3	adjudicated: beyond beginner level
+出来事	できごと	N3	adjudicated: beyond beginner level
+瞬間	しゅんかん	N3	adjudicated: beyond beginner level
+傷つける	きずつける	N3	adjudicated: beyond beginner level
+勝負	しょうぶ	N3	adjudicated: fiction-heavy
+少年	しょうねん	N3	adjudicated: literary
+焦る	あせる	N3	adjudicated: beyond beginner level
+証明	しょうめい	N3	adjudicated: beyond beginner level
+場	ば	N3	adjudicated: beyond beginner level
+常に	つねに	N3	adjudicated: written
+状況	じょうきょう	N3	adjudicated: abstract word
+状態	じょうたい	N3	adjudicated: abstract word
+譲る	ゆずる	N3	adjudicated: beyond beginner level
+触れる	ふれる	N3	adjudicated: literary
+信じる	しんじる	N3	adjudicated: beyond beginner level
+信頼	しんらい	N3	adjudicated: beyond beginner level
+慎重	しんちょう	N3	adjudicated: beyond beginner level
+振り返る	ふりかえる	N3	adjudicated: beyond beginner level
+真逆	まさか	N3	both teachers: N3 adverb
+真剣	しんけん	N3	adjudicated: beyond beginner level
+真実	しんじつ	N3	adjudicated: abstract word
+神	かみ	N3	adjudicated: fantasy/religion
+身	み	N3	adjudicated: literary
+震える	ふるえる	N3	adjudicated: literary
+人生	じんせい	N3	adjudicated: beyond beginner level
+人物	じんぶつ	N3	adjudicated: formal
+遂に	ついに	N3	both teachers: N3 adverb
+世間	せけん	N3	adjudicated: beyond beginner level
+正直	しょうじき	N3	adjudicated: beyond beginner level
+正面	まとも	N3	both teachers: advanced adjective
+盛り上がる	もりあがる	N3	adjudicated: beyond beginner level
+精神	せいしん	N3	adjudicated: abstract word
+責める	せめる	N3	adjudicated: beyond beginner level
+責任	せきにん	N3	adjudicated: beyond beginner level
+説得	せっとく	N3	adjudicated: beyond beginner level
+漸く	ようやく	N3	both teachers: written adverb
+全く	まったく	N3	adjudicated: N3 adverb
+全身	ぜんしん	N3	adjudicated: beyond beginner level
+全力	ぜんりょく	N3	adjudicated: beyond beginner level
+素直	すなお	N3	adjudicated: beyond beginner level
+想像	そうぞう	N3	adjudicated: beyond beginner level
+相手	あいて	N3	adjudicated: beyond beginner level
+相変わらず	あいかわらず	N3	adjudicated: beyond beginner level
+騒ぎ	さわぎ	N3	adjudicated: beyond beginner level
+其れでも	それでも	N3	adjudicated: N3 connector
+存在	そんざい	N3	adjudicated: abstract written word
+対応	たいおう	N3	adjudicated: business/formal
+態と	わざと	N3	adjudicated: N3 adverb
+態度	たいど	N3	adjudicated: beyond beginner level
+大した	たいした	N3	adjudicated: beyond beginner level
+大人しい	おとなしい	N3	adjudicated: N3 adjective
+第一	だいいち	N3	adjudicated: formal
+但し	ただし	N3	adjudicated: written connector
+担当	たんとう	N3	adjudicated: business vocabulary
+知識	ちしき	N3	adjudicated: beyond beginner level
+地面	じめん	N3	adjudicated: beyond beginner level
+中心	ちゅうしん	N3	adjudicated: beyond beginner level
+仲間	なかま	N3	adjudicated: fiction-heavy
+眺める	ながめる	N3	adjudicated: literary
+調査	ちょうさ	N3	adjudicated: formal
+超	ちょう	N3	adjudicated: slang intensifier
+頂戴	ちょうだい	N3	adjudicated: casual/dated request
+直接	ちょくせつ	N3	adjudicated: beyond beginner level
+直前	ちょくぜん	N3	adjudicated: beyond beginner level
+沈む	しずむ	N3	adjudicated: beyond beginner level
+追う	おう	N3	adjudicated: literary
+通じる	つうじる	N3	adjudicated: beyond beginner level
+掴む	つかむ	N3	adjudicated: N3 verb
+潰す	つぶす	N3	adjudicated: beyond beginner level
+程度	ていど	N3	adjudicated: beyond beginner level
+諦める	あきらめる	N3	adjudicated: beyond beginner level
+天	てん	N3	adjudicated: literary
+纏める	まとめる	N3	adjudicated: N3 verb
+兎に角	とにかく	N3	adjudicated: N3 adverb
+兎も角	ともかく	N3	both teachers: advanced adverb
+登場	とうじょう	N3	adjudicated: beyond beginner level
+奴	やつ	N3	both teachers: rough speech
+怒り	いかり	N3	adjudicated: literary
+倒す	たおす	N3	adjudicated: violence-heavy
+当時	とうじ	N3	adjudicated: written
+当然	とうぜん	N3	adjudicated: beyond beginner level
+逃がす	にがす	N3	adjudicated: beyond beginner level
+逃げ出す	にげだす	N3	adjudicated: beyond beginner level
+同じく	おなじく	N3	adjudicated: formal
+突っ込む	つっこむ	N3	adjudicated: colloquial
+突然	とつぜん	N3	adjudicated: beyond beginner level
+謎	なぞ	N3	adjudicated: fiction-heavy
+任せる	まかせる	N3	adjudicated: beyond beginner level
+認める	みとめる	N3	adjudicated: beyond beginner level
+納得	なっとく	N3	adjudicated: beyond beginner level
+能力	のうりょく	N3	adjudicated: abstract word
+肌	はだ	N3	adjudicated: beyond beginner level
+発見	はっけん	N3	adjudicated: beyond beginner level
+発言	はつげん	N3	adjudicated: formal
+発生	はっせい	N3	adjudicated: formal
+抜ける	ぬける	N3	adjudicated: beyond beginner level
+判断	はんだん	N3	adjudicated: beyond beginner level
+反応	はんのう	N3	adjudicated: beyond beginner level
+否定	ひてい	N3	adjudicated: abstract word
+彼奴	あいつ	N3	both teachers: rough speech
+扉	とびら	N3	adjudicated: literary; beginners use ドア
+非常	ひじょう	N3	adjudicated: formal
+表情	ひょうじょう	N3	adjudicated: literary
+不幸	ふこう	N3	adjudicated: beyond beginner level
+不図	ふと	N3	both teachers: literary adverb
+浮かぶ	うかぶ	N3	adjudicated: beyond beginner level
+腹	はら	N3	adjudicated: rough; beginners use お腹
+物語	ものがたり	N3	adjudicated: literary
+物凄い	ものすごい	N3	adjudicated: N3 adjective
+然も	しかも	N3	both teachers: advanced connector
+報告	ほうこく	N3	adjudicated: beyond beginner level
+崩れる	くずれる	N3	adjudicated: beyond beginner level
+抱える	かかえる	N3	adjudicated: beyond beginner level
+訪れる	おとずれる	N3	adjudicated: written
+暴れる	あばれる	N3	adjudicated: violence-heavy
+望む	のぞむ	N3	adjudicated: literary
+本気	ほんき	N3	adjudicated: beyond beginner level
+本人	ほんにん	N3	adjudicated: beyond beginner level
+魔法	まほう	N3	adjudicated: fantasy
+埋める	うめる	N3	adjudicated: beyond beginner level
+味方	みかた	N3	adjudicated: fiction-heavy
+未来	みらい	N3	adjudicated: beyond beginner level
+夢中	むちゅう	N3	adjudicated: beyond beginner level
+無事	ぶじ	N3	adjudicated: beyond beginner level
+名	な	N3	adjudicated: literary; learners use 名前
+命	いのち	N3	adjudicated: fiction-heavy
+命令	めいれい	N3	adjudicated: beyond beginner level
+明らか	あきらか	N3	adjudicated: written
+滅茶苦茶	めちゃくちゃ	N3	adjudicated: slang
+黙る	だまる	N3	adjudicated: brusque, beyond beginner
+目覚める	めざめる	N3	adjudicated: literary
+目指す	めざす	N3	adjudicated: beyond beginner level
+役目	やくめ	N3	adjudicated: beyond beginner level
+只	ただ	N3	adjudicated: N3 adverb/connector
+有難い	ありがたい	N3	adjudicated: N3 adjective
+余計	よけい	N3	adjudicated: beyond beginner level
+余裕	よゆう	N3	adjudicated: beyond beginner level
+与える	あたえる	N3	adjudicated: written style
+揺れる	ゆれる	N3	adjudicated: beyond beginner level
+様子	ようす	N3	adjudicated: beyond beginner level
+理解	りかい	N3	adjudicated: beyond beginner level
+裏	うら	N3	adjudicated: beyond beginner level
+離す	はなす	N3	adjudicated: beyond beginner level
+離れる	はなれる	N3	adjudicated: beyond beginner level
+立場	たちば	N3	adjudicated: beyond beginner level
+略	ほぼ	N3	adjudicated: N3 adverb
+流石	さすが	N3	both teachers: N3 adverb
+溜まる	たまる	N3	adjudicated: N3 verb
+冷静	れいせい	N3	adjudicated: beyond beginner level
+何れ	いずれ	N3	both teachers: advanced adverb
+巫山戯る	ふざける	N3	both teachers: N3 verb, rough tone
+揶揄う	からかう	N3	both teachers: N3 verb
+舐める	なめる	N3	adjudicated: slangy senses dominate
+一生	いっしょう	N3	adjudicated: beyond beginner level
+俺	おれ	N3	adjudicated: rough male pronoun
+共	とも	N3	both teachers: written or compound use
+此奴	こいつ	N3	both teachers: rough speech
+傷	きず	N3	adjudicated: violence-heavy
+少女	しょうじょ	N3	adjudicated: literary
+側	がわ	N3	adjudicated: beyond beginner level
+他人	たにん	N3	adjudicated: beyond beginner level
+敵	てき	N3	adjudicated: fiction/violence
+避ける	さける	N3	adjudicated: beyond beginner level
+描く	えがく	N3	adjudicated: literary
+偖	さて	N3	adjudicated: not beginner connector
+怪しい	あやしい	N3	adjudicated: beyond beginner level
+或いは	あるいは	N3	both teachers: written connector
+位置	いち	N3	adjudicated: beyond beginner level
+一々	いちいち	N3	both teachers: advanced adverb
+愈	いよいよ	N3	both teachers: N3 adverb
+得る	える	N3	adjudicated: written style
+行う	おこなう	N3	adjudicated: written style
+恐れる	おそれる	N3	adjudicated: literary
+落ち着く	おちつく	N3	adjudicated: beyond beginner level
+思い	おもい	N3	adjudicated: abstract noun
+影	かげ	N3	adjudicated: literary
+可哀想	かわいそう	N3	adjudicated: N3 adjective
+完璧	かんぺき	N3	adjudicated: beyond beginner level
+傷つく	きずつく	N3	adjudicated: beyond beginner level
+切っ掛け	きっかけ	N3	adjudicated: N3 noun
+協力	きょうりょく	N3	adjudicated: beyond beginner level
+食う	くう	N3	adjudicated: rough male speech
+越える	こえる	N3	adjudicated: beyond beginner level
+少なくとも	すくなくとも	N3	adjudicated: beyond beginner level
+戦い	たたかい	N3	adjudicated: fiction/violence
+戦う	たたかう	N3	adjudicated: fiction/violence
+仮令	たとえ	N3	both teachers: N3 grammar
+偶々	たまたま	N3	adjudicated: N3 adverb
+頼る	たよる	N3	adjudicated: beyond beginner level
+取りあえず	とりあえず	N3	adjudicated: N3 adverb
+情けない	なさけない	N3	adjudicated: beyond beginner level
+何もかも	なにもかも	N3	adjudicated: beyond beginner level
+何となく	なんとなく	N3	adjudicated: N3 adverb
+激しい	はげしい	N3	adjudicated: beyond beginner level
+馬鹿	ばか	N3	both teachers: rude
+必死	ひっし	N3	adjudicated: fiction-heavy
+日々	ひび	N3	adjudicated: literary
+益々	ますます	N3	adjudicated: N3 adverb
+見つめる	みつめる	N3	adjudicated: literary
+見逃す	みのがす	N3	adjudicated: beyond beginner level
+向かう	むかう	N3	adjudicated: beyond beginner level
+勿体ない	もったいない	N3	adjudicated: N3 adjective
+元々	もともと	N3	adjudicated: N3 adverb
+態々	わざわざ	N3	adjudicated: N3 adverb
+我々	われわれ	N3	adjudicated: formal/written
+済まない	すまない	N3	both teachers: rough male apology
+所為	せい	N3	both teachers: N3 grammar noun
+対する	たいする	N3	adjudicated: written grammar
+詰まり	つまり	N3	adjudicated: connector beyond beginner
+違いない	ちがいない	N3	adjudicated: N3 grammar
+何故か	なぜか	N3	adjudicated: N3 adverb
+可笑しな	おかしな	N3	adjudicated: N3 adnominal
+おいおい		N3	adjudicated: rough interjection
+癖に	くせに	N3	both teachers: N3 grammar, critical tone
+如何か	どうか	N3	adjudicated: N3 adverb
+俺たち	おれたち	N3	adjudicated: rough pronoun
+手を出す	てをだす	N3	adjudicated: idiom
+どうしようも無い	どうしようもない	N3	adjudicated: beyond beginner level
+代	だい	N3	adjudicated: N3 suffix noun
+あいつ等	あいつら	N3	both teachers: rough speech
+この世	このよ	N3	adjudicated: literary
+斯うして	こうして	N3	both teachers: narrative expression
+それにしても		N3	both teachers: advanced connector
+一寸した	ちょっとした	N3	adjudicated: N3 adnominal
+それより		N3	adjudicated: N3 expression
+訳がない	わけがない	N3	both teachers: N3 grammar
+それなのに		N3	adjudicated: N3 connector
+だが		N3	both teachers: written or rough connector
+訳ではない	わけではない	N3	both teachers: N3 grammar
+どうでも良い	どうでもいい	N3	adjudicated: casual expression
+おっと		N3	adjudicated: interjection, fiction over-ranked
+こいつ等	こいつら	N3	both teachers: rough speech
+としたら		N3	both teachers: N3 grammar
+二度と	にどと	N3	adjudicated: beyond beginner level
+と言うことは	ということは	N3	both teachers: N3 grammar
+流石に	さすがに	N3	both teachers: N3 adverb
+と言うか	というか	N3	both teachers: casual N3 expression
+訳じゃない	わけじゃない	N3	both teachers: N3 grammar
+なのに		N3	adjudicated: N3 connector
+其れと	それと	N3	adjudicated: casual connector
+事はない	ことはない	N3	both teachers: N3 grammar
+よし		N3	adjudicated: interjection, rough tone
+吐く	はく	N3	adjudicated: beyond beginner level
+打付ける	ぶつける	N3	adjudicated: N3 verb
+やっぱ		N3	both teachers: slang contraction
+余っ程	よっぽど	N3	both teachers: advanced adverb
+お前ら	おまえら	N3	adjudicated: rude pronoun
+お前たち	おまえたち	N3	adjudicated: rude pronoun
+抑える	おさえる	N3	adjudicated: beyond beginner level
+抱く	だく	N3	adjudicated: beyond beginner level
+そしたら		N3	adjudicated: casual connector
+# --- #350 second pass (2026-11-28): words that entered ≈ N4 after the first changes; both teachers, or the head teacher
+余りにも	あまりにも	N3	both teachers: emphatic, intermediate
+憾む	うらむ	N2	both teachers: negative/fiction-heavy
+親父	おやじ	N3	both teachers: rough/casual speech
+かのように		N2	both teachers: grammar pattern
+限り限り	ぎりぎり	N3	both teachers: intermediate
+精々	せいぜい	N2	both teachers: nuanced
+台詞	せりふ	N2	both teachers: advanced
+そう言った	そういった	N3	both teachers: written-style demonstrative
+其れなり	それなり	N2	both teachers: nuanced
+それ等	それら	N3	both teachers: written style
+と言うより	というより	N3	both teachers: grammar pattern
+とすれば		N2	both teachers: grammar pattern
+増し	まし	N3	both teachers: nuanced
+やれやれ		N3	both teachers: interjection, fiction-heavy
+我儘	わがまま	N3	both teachers: intermediate
+僅か	わずか	N3	both teachers: written style
+中央	ちゅうおう	N3	both teachers: intermediate
+今更	いまさら	N3	both teachers: nuanced adverb
+体調	たいちょう	N3	both teachers: intermediate
+体験	たいけん	N3	both teachers: intermediate
+例の	れいの	N3	both teachers: casual "that (thing)", not a beginner word
+依頼	いらい	N2	both teachers: formal/advanced
+個人	こじん	N3	both teachers: intermediate
+出会い	であい	N3	both teachers: intermediate
+加える	くわえる	N3	both teachers: intermediate
+及ぶ	およぶ	N2	both teachers: written style
+収まる	おさまる	N2	both teachers: advanced
+各	かく	N2	both teachers: prefix, written style
+同様	どうよう	N2	both teachers: written style
+向き合う	むきあう	N2	both teachers: compound verb
+呼吸	こきゅう	N3	both teachers: intermediate
+問う	とう	N2	both teachers: written style
+増す	ます	N2	both teachers: written style
+変更	へんこう	N3	both teachers: intermediate
+天才	てんさい	N3	both teachers: intermediate
+完了	かんりょう	N3	both teachers: formal
+実力	じつりょく	N3	both teachers: intermediate
+容赦	ようしゃ	N1	both teachers: advanced, fiction-heavy
+対象	たいしょう	N2	both teachers: advanced
+尊敬	そんけい	N3	both teachers: intermediate
+尽くす	つくす	N2	both teachers: advanced
+崩す	くずす	N2	both teachers: advanced
+左右	さゆう	N3	both teachers: Sino-Japanese, written style
+差し出す	さしだす	N2	both teachers: compound verb
+巻く	まく	N3	both teachers: intermediate
+幸い	さいわい	N3	both teachers: intermediate
+底	そこ	N3	both teachers: intermediate
+恋愛	れんあい	N3	both teachers: intermediate
+悩み	なやみ	N3	both teachers: intermediate
+感心	かんしん	N3	both teachers: intermediate
+感触	かんしょく	N1	both teachers: advanced
+憧れる	あこがれる	N3	both teachers: intermediate
+手にする	てにする	N2	both teachers: idiomatic
+抜け出す	ぬけだす	N2	both teachers: compound verb
+招く	まねく	N3	both teachers: intermediate
+挟む	はさむ	N3	both teachers: advanced
+控える	ひかえる	N2	both teachers: advanced
+支配	しはい	N2	both teachers: advanced, fiction-heavy
+整える	ととのえる	N2	both teachers: advanced
+映像	えいぞう	N2	both teachers: advanced
+最中	さいちゅう	N3	both teachers: intermediate
+望み	のぞみ	N3	both teachers: advanced
+案外	あんがい	N3	both teachers: intermediate
+構える	かまえる	N2	both teachers: advanced, combat stance sense
+様子を見る	ようすをみる	N3	both teachers: idiomatic phrase
+毒	どく	N3	both teachers: fiction-heavy
+決意	けつい	N2	both teachers: advanced
+湧く	わく	N2	both teachers: advanced
+満ちる	みちる	N2	both teachers: literary
+漏れる	もれる	N2	both teachers: advanced
+炎	ほのお	N2	both teachers: fantasy-heavy
+特殊	とくしゅ	N2	both teachers: advanced
+狙い	ねらい	N2	both teachers: advanced
+理想	りそう	N3	both teachers: intermediate
+直後	ちょくご	N2	both teachers: advanced
+確保	かくほ	N2	both teachers: formal/advanced
+稼ぐ	かせぐ	N2	both teachers: advanced
+第	だい	N3	both teachers: prefix
+範囲	はんい	N3	both teachers: intermediate
+絡む	からむ	N1	both teachers: advanced
+絶望	ぜつぼう	N2	both teachers: fiction-heavy
+縛る	しばる	N2	both teachers: violence/advanced
+肝心	かんじん	N2	both teachers: advanced
+脳	のう	N3	both teachers: advanced
+至る	いたる	N1	both teachers: written style
+表	ひょう	N3	both teachers: intermediate
+要求	ようきゅう	N2	both teachers: formal
+視界	しかい	N2	both teachers: advanced
+言い出す	いいだす	N3	both teachers: compound verb
+訴える	うったえる	N2	both teachers: legal/advanced
+評価	ひょうか	N3	both teachers: advanced
+認識	にんしき	N2	both teachers: advanced
+誓う	ちかう	N2	both teachers: fiction-heavy
+貴重	きちょう	N2	both teachers: advanced
+資料	しりょう	N3	both teachers: intermediate
+資格	しかく	N3	both teachers: intermediate
+近づける	ちかづける	N3	both teachers: intermediate
+退屈	たいくつ	N3	both teachers: intermediate
+連続	れんぞく	N3	both teachers: intermediate
+防ぐ	ふせぐ	N3	both teachers: intermediate
+順調	じゅんちょう	N3	both teachers: intermediate
+驚き	おどろき	N3	both teachers: derived noun
+決まって	きまって	N2	adjudicated: adverb "invariably"; formal, not beginner vocabulary
+# --- #350 blind check (2026-11-28): both blind-check teachers put these two levels harder
+武装	ぶそう	N1	blind check: both teachers N1
+縁	ふち	N2	blind check: teachers N2 and N1

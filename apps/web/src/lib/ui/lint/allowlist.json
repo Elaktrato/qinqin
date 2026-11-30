@@ -73,9 +73,9 @@
 	{
 		"rule": "opacity",
 		"file": "lib/features/flashcards/cards/WritingPad.svelte",
-		"text": ".outline.scaffold",
+		"text": ".trace, .trace-start",
 		"count": 1,
-		"reason": "The writing pad's scaffold: a faint drawing of the character to trace over (a graphic, not text)."
+		"reason": "The writing pad's traced stroke after three misses (#287): a faint drawing of that one stroke and its start to trace over (a graphic, not text)."
 	},
 	{
 		"rule": "opacity",
@@ -104,5 +104,19 @@
 		"text": "border-block-end: 2px solid var(--accent)",
 		"count": 1,
 		"reason": "The round checkbox tick is a control mark, not a box hairline (#95)."
+	},
+	{
+		"rule": "border",
+		"file": "lib/aids/GrammarDiagram.svelte",
+		"text": "border: 2px solid var(--edge)",
+		"count": 1,
+		"reason": "A grammar diagram's block border is its role's line pattern (#276): solid, double, dashed or dotted is the cue that is not a colour, and a 1px dashed or dotted hairline cannot be told apart."
+	},
+	{
+		"rule": "border",
+		"file": "lib/aids/WordMap.svelte",
+		"text": "border-top: 3px solid var(--readable-muted)",
+		"count": 1,
+		"reason": "A word map's branch line is the branch's kind drawn as a pattern (#276): solid, dashed, dotted or double is the cue that is not a colour, and a 1px dotted or double line cannot be told apart."
 	}
 ]

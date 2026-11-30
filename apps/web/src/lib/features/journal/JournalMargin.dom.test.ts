@@ -5,6 +5,7 @@ import type { Correction } from './corrections';
 import type { AiGate } from './editorLogic';
 
 import JournalMargin from './JournalMargin.svelte';
+import { FollowupsState } from './followups/followupsState.svelte';
 
 let ctx: TestContext = testContext();
 beforeEach(() => {
@@ -97,5 +98,20 @@ describe('JournalMargin (#103)', () => {
 		render(JournalMargin, { props: { mode: 'ideas', corrections: [], openId: null, onopen: vi.fn(), ...ideas }, context: ctx.context });
 		expect(screen.getByRole('complementary', { name: 'Margin' })).toBeTruthy();
 		expect(screen.getByRole('heading', { name: 'Ideas for today' })).toBeTruthy();
+	});
+
+	it('with follow-ups (#298): the open correction shows its thread; a marked mistake leaves the count and reads Not a mistake', async () => {
+		const state = new FollowupsState(
+			{ load: async () => null, ask: async () => Promise.reject(new Error('x')), mark: async () => Promise.reject(new Error('x')), newTurnId: () => 't', hideRomanisation: () => false },
+			'entry',
+			'e1'
+		);
+		state.set({ source: 'entry', sourceId: 'e1', reviewAt: 'r', threads: [], notMistakes: ['a'], updatedAt: 'u' });
+		const ask = { state, textOf: () => 'text', available: true, banner: null, providerNames: null };
+		render(JournalMargin, { props: { mode: 'corrections', corrections: list, openId: 'a', onopen: vi.fn(), ...ideas, ask }, context: ctx.context });
+		expect(document.querySelector('.counts')?.textContent?.replace(/\s+/g, ' ')).toBe('1 mistake · 1 suggestion · 1 not a mistake');
+		expect(document.getElementById('correction-a')?.textContent).toContain('Not a mistake');
+		expect(screen.getByRole('group', { name: 'Ask about this correction' })).toBeTruthy();
+		expect(screen.getAllByRole('group', { name: 'Ask about this correction' })).toHaveLength(1);
 	});
 });

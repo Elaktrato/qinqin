@@ -1,0 +1,231 @@
+# German glossary (qinqin, de)
+
+Informal du everywhere. Buttons/menu items: infinitive ("Speichern"). Instructions: du-imperative ("Wähle …").
+FSRS, Anki, PWA, qinqin, dictionary/pack/font names stay as they are.
+
+## Rules after the two teacher reviews (2026-11-29, binding)
+
+- Dash: German typography, spaced en dash „ – “ (not the English em dash „—“). A dash inside a name or a range (23.–29., 1–5) stays unspaced.
+- Status lines are neutral: „Wird geladen…“, „Wird geprüft…“, „Die Antwort steht noch aus…“. No dropped-subject verbs.
+- A formatted date takes „am“: „gelernt am {when}“, „zuletzt am {day}“. A bare clock time takes „Uhr“.
+- FSRS figures „on your reviews“ = „bei deinen Wiederholungen“ (or „gemessen an allen deinen Wiederholungen“), never „auf deinen Wiederholungen“.
+- Limits: „bereits die Höchstzahl an/von …“ for every „as many … as it can hold“ message.
+- A licence: a work „steht unter CC BY-SA 4.0“, not „wird geteilt unter“; credited = „Der Nachweis steht …“.
+- Gender-neutral where it costs nothing: „Mindestens ein Admin muss bleiben.“, „Ich fange gerade erst an“ instead of „Ich bin Anfänger“.
+- Watch sentence-initial „Ihr“ after a colon: it reads as formal Sie. Use „…, weil ihr Arbeitsbereich …“.
+- Tapping: „antippen“ / „auf … tippen“; transitive „tippen“ means typing. Typing text in prose may be „schreiben“ to avoid the clash.
+
+| English | German | Note |
+|---|---|---|
+| deck | das Deck, die Decks | Anki DE says „Stapel“, but „Deck“ is what German Anki/flashcard users say too, it is shorter on 360 px and avoids „Stapel“ = pile (e.g. a pile of overdue cards). |
+| card / flashcard | die Karte / Lernkarte | „Lernkarte“ only where the English stresses flashcard; otherwise „Karte“. |
+| note (Anki note) | die Notiz | as Anki DE |
+| review (noun, flashcards) | die Wiederholung | Anki DE; „Review“ is jargon. |
+| review (verb, flashcards) | wiederholen | |
+| review (journal, the AI's feedback on an entry) | die Durchsicht | keeps it apart from flashcard Wiederholung |
+| correction | die Korrektur | |
+| due | fällig | „3 fällig“, „fällige Karten“ |
+| overdue | überfällig | |
+| new / learning / young / mature | neu / in Lernphase (short: Lernen) / jung / gefestigt | Anki DE uses „ausgereift“; „gefestigt“ says what it means for a learner (firmly learnt) and is short. As stats labels: Neu, Lernen, Jung, Gefestigt. |
+| lapse | das Vergessen (count: „vergessen“), Rückfall | Anki-like: a known card forgotten again; „3× vergessen“. |
+| leech | die Problemkarte | Anki DE „Lästling/Egel“ is opaque; „Problemkarte“ says what it is. (Not used in the catalogue yet.) |
+| Again / Hard / Good / Easy | Nochmal / Schwer / Gut / Einfach | Anki DE grade buttons |
+| grade (verb) | bewerten | „Karte selbst bewerten“ |
+| streak | die Serie | as Duolingo DE; „day streak“ = „Tage in Folge“, „goal streak“ = „Zielserie“. Short and established. |
+| goal / daily goal | das Ziel / das Tagesziel | |
+| EXP / XP | XP | stays |
+| level (XP / gamification) | das Level | as German games |
+| level (HSK, JLPT, course, graded reader) | die Stufe | „HSK-Stufe 3“, „Stufe N5“ |
+| level list | die Stufenliste | |
+| level check | der Niveau-Check | short re-check of the level; keep apart from placement test |
+| placement test / placement | der Einstufungstest / die Einstufung | school term |
+| workspace | der Arbeitsbereich | standard UI term |
+| study language | die Lernsprache | |
+| interface language | die Anzeigesprache | shorter than Oberflächensprache |
+| reader (feature) | der Reader | feature name, understood; generic „reading“ = Lesen |
+| lookup / look up | das Nachschlagen / nachschlagen | „Lookup history“ = Nachschlageverlauf |
+| popup | das Pop-up | Duden spelling |
+| entry | der Eintrag | dictionary and journal entry |
+| headword | das Stichwort | lexicography term |
+| reading (of a word) | die Lesung | On-Lesung/Kun-Lesung; for Chinese often „Aussprache“ where clearer |
+| gloss | die Übersetzung | short English equivalent in a dictionary entry |
+| meaning / sense | die Bedeutung | sense = numbered Bedeutung |
+| example sentence | der Beispielsatz | |
+| own sentence | eigener Satz | |
+| cloze | der Lückentext | card type: Lückentext-Karte |
+| reverse card | die Umkehrkarte | |
+| Word Salad (card type: unscramble a sentence) | Wortsalat | real German idiom for jumbled words, exactly the game; keep capital W as a name |
+| drill | die Übung | „Drill“ sounds military in German; „Konjugationsübung“ |
+| practice (area / verb) | Üben (area name) / üben | „Practice“ page = Üben |
+| course / unit / lesson | der Kurs / die Einheit / die Lektion | |
+| section exam | die Abschnittsprüfung | |
+| unit test | der Einheitentest | not „Einheitstest“ (= uniform test) |
+| mistake notebook | das Fehlerheft | school term |
+| graded reader | die Stufenlektüre | German publishers' term for level-graded readers |
+| read next | Als Nächstes lesen | |
+| journal | das Tagebuch | |
+| follow-up question | die Rückfrage | |
+| conversation (AI partner) | das Gespräch | AI partner = Gesprächspartner |
+| study buddy (mascot) | der Lernbegleiter | |
+| widget | das Widget | |
+| pack (data pack) | das Paket / Datenpaket | |
+| dictionary | das Wörterbuch | |
+| frequency list | die Häufigkeitsliste | |
+| sources | die Quellen | |
+| backup / restore | die Sicherung (Backup in compounds is fine) / wiederherstellen, die Wiederherstellung | „Backup-Datei“ ok |
+| account | das Konto | |
+| administrator | der Administrator / Admin | |
+| access token | das Zugriffstoken | |
+| sign in / sign out / log out | anmelden / abmelden | |
+| two-step sign-in / two-factor / two-step check | die Zwei-Faktor-Anmeldung (the code: der Bestätigungscode) | one term for one feature, also for „two-step“ in the English; never „Anmeldung in zwei Schritten“ or „Zwei-Schritt-Bestätigung“. recovery code = Wiederherstellungscode; authenticator app = Authenticator-App; „a second step“ (concept) = ein zweiter Schritt |
+| session (study) | die Lernsitzung (short: Sitzung) | sign-in session = Anmeldesitzung |
+| offline / sync | offline / synchronisieren, die Synchronisierung | |
+| settings | die Einstellungen | |
+| appearance | die Darstellung | |
+| theme | das Design | as in German OS/apps |
+| romanisation / hide romanisation | die Umschrift / Umschrift ausblenden | |
+| tone / tone sandhi / tone pair | der Ton / das Tonsandhi / das Tonpaar | |
+| stroke order | die Strichfolge | |
+| writing pad | das Schreibfeld | draw a character / letter = schreiben („Schreibe das Zeichen …“), never „Zeichne das Zeichen“ |
+| measure word / counter | das Zählwort | standard German term for 量词 / 助数詞 |
+| conjugation | die Konjugation | |
+| look-alike characters | ähnliche Zeichen | |
+| mastery map | die Lernlandkarte | never bare „Karte“ for the map: „Karte“ is a flashcard in this app. Not „Wissenskarte“. |
+| heatmap | die Heatmap | |
+| activity | die Aktivität | |
+| stats | die Statistik | |
+| milestone | der Meilenstein | |
+| study plan | der Lernplan | |
+| exam target | das Prüfungsziel | |
+| add-on (browser add-on) | das Add-on / Browser-Add-on | Firefox DE term |
+| study event | das Lernereignis | backup counts |
+| library | die Bibliothek | |
+| upload / download | hochladen / herunterladen; der Upload / Download | |
+
+## Added while translating chunks 01–06
+
+| English | German | Note |
+|---|---|---|
+| administrator (in running text, "ask an administrator") | die Administration / ein Admin | gender-neutral and short; labels/roles keep „Administrator“ |
+| user (admin role/list) | der Benutzer | |
+| invite / invite link | die Einladung / der Einladungslink | |
+| reset link | der Link zum Zurücksetzen | |
+| recovery code | der Wiederherstellungscode | |
+| authenticator app | die Authenticator-App | |
+| two-factor (authentication) | die Zwei-Faktor-Anmeldung | for two-step sign-in too (see above) |
+| Two-step check (sign-in screen title) | Zwei-Faktor-Anmeldung | the mailed/app code = Bestätigungscode |
+| server backup | die Serversicherung | |
+| offline reading (OCR of journal photos) | die Offline-Texterkennung | |
+| highlight / bookmark (books) | die Markierung / das Lesezeichen | |
+| AI / AI key / provider | KI / KI-Schlüssel / der Anbieter | |
+| study history | der Lernverlauf | |
+| Starter mode / Starter words | Starter-Modus / Starter-Wörter | feature name kept |
+| level session | die Stufen-Lernsitzung | |
+| catch-up lesson | Aufholen {n} | |
+| find your place (course placement) | Einstieg finden | |
+| meet a word (course) | ein Wort kennenlernen | |
+| measure words / counters (drills) | Zählwörter (both) | Chinese and Japanese drills never appear in the same workspace |
+| counter readings | Zählwort-Lesungen | |
+| radical / stroke | das Radikal / der Strich | |
+| written form | die Schreibung | |
+| badges (level labels on an entry) | Kennzeichen | not „Abzeichen“ (that is achievements) |
+| "Could not X." errors | „X ließ sich nicht …“ / „… konnte nicht …“ / short: „Laden fehlgeschlagen.“ | never spoken „… ging nicht“ / „… geht nicht“; „Rückgängig machen fehlgeschlagen“ is wrong, say „Das ließ sich nicht rückgängig machen.“ |
+| "Try again." / Retry | „Versuch es noch einmal.“ | button (Retry and Try again alike): „Noch einmal versuchen“ everywhere, never „Erneut versuchen“ or bare „Noch einmal“ |
+| "Loading…/Saving…" / "Checking…" / "Still waiting for …" | „Wird geladen…“ / „Wird gespeichert…“ / „Wird geprüft…“ / „Die Antwort steht noch aus…“ | status lines are neutral (passive or a noun subject); never a dropped-subject verb („Warte noch …“, „Prüfe …“, „Lade …“, „Suche …“), which reads as an order to the learner |
+
+## Added while translating chunks 07–12
+
+| English | German | Note |
+|---|---|---|
+| Read the sentence (card type) | Satzlesen / die Satzlesen-Karte | compact name that compounds („Satzlesen-Karte“); use it for study.cardType.read and study.session.kind.read too |
+| {kind} card (card type name + card) | „{kind}-Karte“ | Umkehr-Karte, Lückentext-Karte, Satzlesen-Karte |
+| General (default deck) | Allgemein | deck name |
+| mastered (deck/stats counts) | beherrscht | keep apart from mature = gefestigt |
+| studied (counts) | gelernt | |
+| Recall (30-day share, stats) | die Trefferquote | „Trefferquote, letzte 30 Tage“ |
+| On vacation | Im Urlaub | vacation = der Urlaub |
+| Features (settings section) | Funktionen | „Einstellungen → Funktionen“ |
+| Scripts (feature/page) / script practice | Schriften / Schriftübungen | |
+| Optimise (FSRS parameters) | optimieren / die Optimierung | log loss = Log Loss, RMSE stays; fitting = Anpassen |
+| hint | der Hinweis | |
+| level deck / starter deck | das Stufendeck / das Starter-Deck | |
+| level pack | das Stufenpaket | |
+| grammar point / grammar review | der Grammatikpunkt / die Grammatikwiederholung | grammar review is SRS, so Wiederholung (not Durchsicht) |
+| Review (journal button) / reviewed | Durchsehen / durchgesehen | „Wird durchgesehen…“ |
+| explanation language | die Erklärungssprache | |
+| transcription (photo) | die Abschrift | |
+| partner (AI conversation) | der Gesprächspartner | |
+| Beginner / Elementary / Intermediate / Advanced | Anfangsstufe / Grundstufe / Mittelstufe / Oberstufe | AI conversation level; one noun series as language schools name levels |
+| licence / attribution | die Lizenz / die Namensnennung | CC term |
+| package (server-built download from packs) | das Download-Paket | keeps it apart from pack = Paket; not „Bündel“ |
+| item (drill/practice item) | die Aufgabe, die Aufgaben | „Schwächste Aufgaben“, „{drill}: schwächste Aufgaben“; „Schwächen üben“ for Practise weakest; in the notebook „Übungsaufgaben“. Not „Element“ |
+| Practise (button) | Üben | |
+| set (look-alike characters) | die Gruppe | |
+| tone names (Mandarin) | erster Ton, hoch und gleichbleibend / zweiter Ton, steigend / dritter Ton, fallend-steigend / vierter Ton, fallend / neutraler Ton | |
+| Japanese forms | Kausativ, Konditional, einfache Verneinung, Passiv, einfache Vergangenheit, höflich, Potential, て-Form, Volitional, Wörterbuchform | |
+| milestone "reached {date}" | erreicht am {date} | general rule: a formatted date after a participle or noun takes „am“ („gelernt am {when}“, „Importiert am {date}“, „Wiederholung am {when}“); relative times („vor 3 Tagen“) do not |
+
+## Added while translating chunks 13–18
+
+| English | German | Note |
+|---|---|---|
+| Build the sentence (study.session.kind.sentence, the Word Salad card in prose) | Satzbau / die Satzbau-Karte | compounds like „Satzlesen-Karte“; card-type label stays „Wortsalat“ |
+| memory score (0–100 per word) | der Gedächtniswert | „Bekannt – Gedächtniswert 80“ |
+| I know this / I know it (button) | Kenne ich | reader, placement test, level check; „Not sure“ = „Nicht sicher“. The mark it sets (noun) = die „Kenne ich“-Angabe, or rephrase „als bekannt markiert“; never „Markierung“ (that is the reader highlight) |
+| character map (= mastery map) | die Lernlandkarte | same feature as stats.map |
+| highlight (reader) | die Markierung / markieren | highlight editor = Markierungseditor. „Markierung“ is reserved for highlights; a bookmark „setzt ein Lesezeichen“, selecting a word is „auswählen“ |
+| trigger key (add-on) | die Auslösetaste | Shift = Umschalt, Ctrl = Strg |
+| ruby (reading marks over text) | Ruby / Ruby-Größe | „die im Buch gedruckten Lesehilfen“ where explained |
+| Simplified / Traditional (script switch) | Vereinfacht / Traditionell | script converter = Schriftumwandlung |
+| font styles Sans / Serif / Kai | Serifenlos / Mit Serifen / Kai | reader and Settings → Darstellung |
+| letter (Scripts trainer: kana, hangul, Cyrillic) | das Zeichen | „Buchstabe“ only for Latin/Cyrillic comparisons |
+| Recognise / Recall / Type / Write / Read (Scripts modes) | Erkennen / Abrufen / Tippen / Schreiben / Lesen | „Erinnern“ needs „sich“ or an object; „Abrufen“ is the learning term |
+| part / component (character search) | der Bestandteil | „Radikale und Bestandteile“ |
+| declare / declaration (known words) | angeben / die Angabe | „Deine Angaben“ |
+| Settings tabs | Konto, Admin, KI, Darstellung, Daten, Funktionen, Layout, Mitteilungen, Lernen, Arbeitsbereiche | in running text „Einstellungen, Konto“ or „Einstellungen → Daten“ as the English |
+| notification(s) | die Mitteilung(en) | short (iOS/Android DE); web push = Web-Push |
+| reminder / quiet hours | die Erinnerung / die Ruhezeiten | |
+| daily limits | die Tageslimits | |
+| home page (widgets) | die Startseite | heatmap layouts: Gartenraster / Monatskalender / Diese Woche |
+| bottom bar / side menu / phone navigation | untere Leiste / Seitenmenü / Smartphone-Navigation | |
+| visual aids | visuelle Hilfen | tone colours = Tonfarben, tone contour = Tonlinie, word maps = Wortnetze, character anatomy = Zeichenaufbau |
+| endpoint (AI) | der Endpunkt | custom endpoints = eigene Endpunkte |
+| theme light / dark slot | Helles Design / Dunkles Design | mode Hell / Dunkel / System |
+| "press/tap a button" in prose | tippen | used throughout; no „klicken“ |
+| last administrator (gender-neutral) | „Niemand außer dir hat Administratorrechte.“ | avoid „der letzte Administrator“ |
+
+## Added while translating chunks 19–24 and the mails
+
+| English | German | Note |
+|---|---|---|
+| card type labels (study.cardType.*) | Vokabel / Umkehr / Lückentext / Wortsalat / Schreiben / Ton / Satzlesen | stems that compound via „{kind}-Karte“ |
+| session task names (study.session.kind.*) | Erkennen / Abrufen / Lückentext / Satzbau / Schreiben / Töne / Satzlesen | cloze as „Lückentext“ (not „Lücke füllen“) so „{kind}-Karte“ still works |
+| Tones card(s) in prose | Ton-Karte(n) | |
+| companion cards (sentence/writing/tone made at first study) | die Zusatzkarten | |
+| vacation (scheduled pause) | der Urlaub, die Urlaube; Urlaub planen / beginnen / beenden | |
+| time zone / study day | die Zeitzone / der Lerntag | |
+| revoke (token) | widerrufen | |
+| level scheme | das Stufensystem | „Wähle ein Stufensystem“ |
+| level session / deck session | Stufen-Lernsitzung / Deck-Lernsitzung | |
+| study level (mastery map filter) | die Lernstufe | |
+| mastery stages on the map (legend) | die Phasen: Nicht begonnen / Angefangen / Im Aufbau / Gefestigt / Gelernt | „Stufe“ stays reserved for levels |
+| grading (map: what it is grouped by) | die Einteilung | |
+| school grade (Japanese kyōiku / HK primary) | Schuljahr {n} / Grundschuljahr {n} (Hongkong) | |
+| variant forms | die Varianten | |
+| sentence parts (diagram) | Satzglieder: Subjekt, Prädikat, Objekt, Thema (topic), Adverbial, Komplement, Attribut (modifier), Hilfsverb, Partikel, Verbindungswort, Sonstiges | |
+| word map (aid, singular) | das Wortnetz | |
+| weight (FSRS parameter) | das Gewicht | parameter set = Parametersatz |
+| scheduling | die Zeitplanung | |
+| target (study plan) / pace / on track | das Ziel / das Tempo / im Plan | ahead/behind = Dem Plan voraus / Im Rückstand; „ob du im Plan bist“ in prose; recent pace = aktuelles Tempo |
+| mistake notebook item | der Eintrag | drill items in the notebook = Übungsaufgaben |
+| buried (sibling cards) | zurückgestellt | Anki DE |
+| tile (Word Salad) | die Kachel | |
+| tier (session level) | die Ebene | keeps „Stufe“ free |
+| roadmap (course) | der Lernpfad | |
+| topic labels / topics | Themenkennzeichen / Themen | |
+| credits (Sources page) | die Nachweise | attribution = Namensnennung; bundled = mitgeliefert; upstream = Original- |
+| public domain | gemeinfrei | |
+| instance (self-hosted server) | die Instanz | |
+| lemmatizer rules | Lemmatisierungsregeln | |
+| study reminder (mail) | die Lernerinnerung; abbestellen = unsubscribe | |
+| access token columns | Zugriff / Aktionen / Ablauf / Zuletzt genutzt; Expires after = Gültig für | |

@@ -88,8 +88,9 @@ func TestMigration038StudyTables(t *testing.T) {
 		`INSERT INTO study_fsrs_active (user_id, workspace_id, set_id, changed_at, version, updated_at, modified_at) VALUES (1, 7, NULL, NULL, 1, 't', 't')`,
 	}
 	execAll(t, sqlDB, ok...)
+	// An unknown kind is no longer the table's to refuse: migration 061 (#184) left the list of kinds to
+	// rows.CardKinds, which every push checks.
 	bad := []string{
-		`INSERT INTO study_cards (user_id, workspace_id, id, kind, entry_id, created_at, version, updated_at, modified_at) VALUES (1, 7, 'x1', 'x', 1, 't', 1, 't', 't')`,
 		`INSERT INTO study_cards (user_id, workspace_id, id, kind, entry_id, entry_kind, created_at, version, updated_at, modified_at) VALUES (1, 7, 'x2', 'vocab', 1, 'word', 't', 1, 't', 't')`,
 		`INSERT INTO study_cards (user_id, workspace_id, id, kind, entry_id, created_at, extra, version, updated_at, modified_at) VALUES (1, 7, 'x3', 'vocab', 1, 't', '[]', 1, 't', 't')`,
 		`INSERT INTO study_cards (user_id, workspace_id, id, kind, entry_id, created_at, extra, version, updated_at, modified_at) VALUES (1, 7, 'x4', 'vocab', 1, 't', 'not json', 1, 't', 't')`,

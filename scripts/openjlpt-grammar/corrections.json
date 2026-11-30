@@ -1,0 +1,16 @@
+[
+  {
+    "example": "toki-3",
+    "field": "translation",
+    "from": "When I went to Japan, I bought souvenirs for my friends there.",
+    "to": "When I went to Japan, I bought souvenirs there for my friends.",
+    "why": "Teacher review 2026-11-30: \"for my friends there\" puts the friends in Japan; お土産 are bought in Japan for friends back home, and the point of 行ったとき is that the buying happened there."
+  },
+  {
+    "example": "mono-ka-3",
+    "field": "translation",
+    "from": "As if you could understand how she feels.",
+    "to": "As if you could understand how that person feels.",
+    "why": "Teacher review 2026-11-30: あの人 does not say whether the person is a man or a woman; \"she\" adds a gender the Japanese does not have."
+  }
+]

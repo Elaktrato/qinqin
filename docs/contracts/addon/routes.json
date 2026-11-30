@@ -1,0 +1,20 @@
+{
+	"version": 1,
+	"rule": "addon/routes",
+	"doc": "The routes the browser add-on calls, and nothing else: its transport (apps/web/src/lib/features/reader/addon/transport.ts) refuses any other path before a request is made. Each one takes a personal access token (auth/tokens-routes.json) with the scope given, so CORS opens it (cors.json). Go: server/internal/api/cors_test.go; web: lib/features/reader/addon/transport.test.ts.",
+	"routes": [
+		{ "pattern": "DELETE /api/rows/{key}", "scope": "write" },
+		{ "pattern": "GET /api/entries/{id}", "scope": "read" },
+		{ "pattern": "GET /api/events", "scope": "read" },
+		{ "pattern": "GET /api/features", "scope": "read" },
+		{ "pattern": "GET /api/lookup", "scope": "read" },
+		{ "pattern": "GET /api/me/time-zone", "scope": "read" },
+		{ "pattern": "GET /api/rows", "scope": "read" },
+		{ "pattern": "GET /api/rows/{key}", "scope": "read" },
+		{ "pattern": "GET /api/sync/pull", "scope": "read" },
+		{ "pattern": "GET /api/workspaces", "scope": "read" },
+		{ "pattern": "POST /api/entries/{id}/sentences", "scope": "write" },
+		{ "pattern": "POST /api/sync/push", "scope": "write" },
+		{ "pattern": "PUT /api/rows/{key}", "scope": "write" }
+	]
+}

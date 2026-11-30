@@ -1,0 +1,153 @@
+{
+ "version": 1,
+ "rule": "readnext/figures",
+ "_doc": "How the server counts a candidate text (#183). tally: paragraphs and the segmenter's matches per paragraph (offsets are code points of the paragraph) and the text's names -> tokens and the token count per entry (the first candidate's entry), entries ascending. A token is a match whose surface holds a word character (zh: Han, 々, 〆; ja: also hiragana and katakana, not the lone ー) and that is no function word (reader/coverage.json); a match overlapping a listed name is left out (graded readers). figures: a tally and the known entry ids -> tokens, known (tokens of known entries), percent = floor(100 * known / tokens) or null without tokens, newWords = entries of the tally not known. Go: server/internal/readnext/contract_test.go (Tally, Figures). Web: lib/features/reader/readNext/api.contract.test.ts decodes every figures expect as a candidate's figures.",
+ "tally": [
+  {
+   "name": "zh: one token per match, by its first entry",
+   "lang": "zh",
+   "paragraphs": ["我爱猫。"],
+   "names": [],
+   "matches": [[
+    {"start": 0, "end": 1, "surface": "我", "lemma": "我", "entries": [{"id": 1, "kind": "word"}]},
+    {"start": 1, "end": 2, "surface": "爱", "lemma": "爱", "entries": [{"id": 2, "kind": "word"}, {"id": 9, "kind": "character"}]},
+    {"start": 2, "end": 3, "surface": "猫", "lemma": "猫", "entries": [{"id": 3, "kind": "word"}]}
+   ]],
+   "expect": {"tokens": 3, "types": [[1, 1], [2, 1], [3, 1]]}
+  },
+  {
+   "name": "zh: a repeated word counts every time",
+   "lang": "zh",
+   "paragraphs": ["猫，猫，猫。"],
+   "names": [],
+   "matches": [[
+    {"start": 0, "end": 1, "surface": "猫", "lemma": "猫", "entries": [{"id": 3, "kind": "word"}]},
+    {"start": 2, "end": 3, "surface": "猫", "lemma": "猫", "entries": [{"id": 3, "kind": "word"}]},
+    {"start": 4, "end": 5, "surface": "猫", "lemma": "猫", "entries": [{"id": 3, "kind": "word"}]}
+   ]],
+   "expect": {"tokens": 3, "types": [[3, 3]]}
+  },
+  {
+   "name": "ja: a function word is no token",
+   "lang": "ja",
+   "paragraphs": ["猫が好き"],
+   "names": [],
+   "matches": [[
+    {"start": 0, "end": 1, "surface": "猫", "lemma": "猫", "entries": [{"id": 10, "kind": "word"}]},
+    {"start": 1, "end": 2, "surface": "が", "lemma": "が", "entries": [{"id": 11, "kind": "word"}], "function": true},
+    {"start": 2, "end": 4, "surface": "好き", "lemma": "好き", "entries": [{"id": 12, "kind": "word"}]}
+   ]],
+   "expect": {"tokens": 2, "types": [[10, 1], [12, 1]]}
+  },
+  {
+   "name": "ja: kana words are tokens, the lone ー, Latin and digits are not",
+   "lang": "ja",
+   "paragraphs": ["ねこ ー CD 2024"],
+   "names": [],
+   "matches": [[
+    {"start": 0, "end": 2, "surface": "ねこ", "lemma": "ねこ", "entries": [{"id": 10, "kind": "word", "reading": true}]},
+    {"start": 3, "end": 4, "surface": "ー", "lemma": "ー", "entries": [{"id": 13, "kind": "word"}]},
+    {"start": 5, "end": 7, "surface": "CD", "lemma": "CD", "entries": [{"id": 14, "kind": "word"}]},
+    {"start": 8, "end": 12, "surface": "2024", "lemma": "2024", "entries": [{"id": 15, "kind": "word"}]}
+   ]],
+   "expect": {"tokens": 1, "types": [[10, 1]]}
+  },
+  {
+   "name": "zh: kana is no word character in Chinese",
+   "lang": "zh",
+   "paragraphs": ["の猫"],
+   "names": [],
+   "matches": [[
+    {"start": 0, "end": 1, "surface": "の", "lemma": "の", "entries": [{"id": 16, "kind": "word"}]},
+    {"start": 1, "end": 2, "surface": "猫", "lemma": "猫", "entries": [{"id": 3, "kind": "word"}]}
+   ]],
+   "expect": {"tokens": 1, "types": [[3, 1]]}
+  },
+  {
+   "name": "zh: paragraphs add up",
+   "lang": "zh",
+   "paragraphs": ["我爱猫。", "", "猫爱我。"],
+   "names": [],
+   "matches": [
+    [
+     {"start": 0, "end": 1, "surface": "我", "lemma": "我", "entries": [{"id": 1, "kind": "word"}]},
+     {"start": 1, "end": 2, "surface": "爱", "lemma": "爱", "entries": [{"id": 2, "kind": "word"}]},
+     {"start": 2, "end": 3, "surface": "猫", "lemma": "猫", "entries": [{"id": 3, "kind": "word"}]}
+    ],
+    [],
+    [
+     {"start": 0, "end": 1, "surface": "猫", "lemma": "猫", "entries": [{"id": 3, "kind": "word"}]},
+     {"start": 1, "end": 2, "surface": "爱", "lemma": "爱", "entries": [{"id": 2, "kind": "word"}]},
+     {"start": 2, "end": 3, "surface": "我", "lemma": "我", "entries": [{"id": 1, "kind": "word"}]}
+    ]
+   ],
+   "expect": {"tokens": 6, "types": [[1, 2], [2, 2], [3, 2]]}
+  },
+  {
+   "name": "zh: a match overlapping a name is left out, in every paragraph",
+   "lang": "zh",
+   "paragraphs": ["王明爱猫。", "小王明白了。"],
+   "names": ["王明"],
+   "matches": [
+    [
+     {"start": 0, "end": 1, "surface": "王", "lemma": "王", "entries": [{"id": 20, "kind": "word"}]},
+     {"start": 1, "end": 2, "surface": "明", "lemma": "明", "entries": [{"id": 21, "kind": "word"}]},
+     {"start": 2, "end": 3, "surface": "爱", "lemma": "爱", "entries": [{"id": 2, "kind": "word"}]},
+     {"start": 3, "end": 4, "surface": "猫", "lemma": "猫", "entries": [{"id": 3, "kind": "word"}]}
+    ],
+    [
+     {"start": 0, "end": 2, "surface": "小王", "lemma": "小王", "entries": [{"id": 22, "kind": "word"}]},
+     {"start": 2, "end": 4, "surface": "明白", "lemma": "明白", "entries": [{"id": 23, "kind": "word"}]},
+     {"start": 4, "end": 5, "surface": "了", "lemma": "了", "entries": [{"id": 24, "kind": "word"}], "function": true}
+    ]
+   ],
+   "expect": {"tokens": 2, "types": [[2, 1], [3, 1]]}
+  },
+  {
+   "name": "no matches: no tokens",
+   "lang": "ja",
+   "paragraphs": ["。。。"],
+   "names": [],
+   "matches": [[]],
+   "expect": {"tokens": 0, "types": []}
+  }
+ ],
+ "figures": [
+  {
+   "name": "95 % known, one new word",
+   "tally": {"tokens": 20, "types": [[1, 10], [2, 5], [3, 4], [4, 1]]},
+   "known": [1, 2, 3],
+   "expect": {"tokens": 20, "known": 19, "percent": 95, "newWords": 1}
+  },
+  {
+   "name": "the percent is floored",
+   "tally": {"tokens": 3, "types": [[1, 2], [2, 1]]},
+   "known": [1],
+   "expect": {"tokens": 3, "known": 2, "percent": 66, "newWords": 1}
+  },
+  {
+   "name": "nothing known: every entry is a new word",
+   "tally": {"tokens": 7, "types": [[1, 3], [2, 2], [3, 2]]},
+   "known": [],
+   "expect": {"tokens": 7, "known": 0, "percent": 0, "newWords": 3}
+  },
+  {
+   "name": "everything known",
+   "tally": {"tokens": 4, "types": [[5, 4]]},
+   "known": [5],
+   "expect": {"tokens": 4, "known": 4, "percent": 100, "newWords": 0}
+  },
+  {
+   "name": "known ids outside the text and duplicates change nothing",
+   "tally": {"tokens": 10, "types": [[1, 9], [2, 1]]},
+   "known": [1, 1, 77, 88],
+   "expect": {"tokens": 10, "known": 9, "percent": 90, "newWords": 1}
+  },
+  {
+   "name": "no tokens: no percent",
+   "tally": {"tokens": 0, "types": []},
+   "known": [1],
+   "expect": {"tokens": 0, "known": 0, "percent": null, "newWords": 0}
+  }
+ ]
+}

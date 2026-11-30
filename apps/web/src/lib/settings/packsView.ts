@@ -34,11 +34,12 @@ export const PACK_TYPE_LABELS: Readonly<Record<PackType, string>> = labelRecord(
 	'lemma-rules': 'packs.type.lemmaRules',
 	font: 'packs.type.font',
 	theme: 'packs.type.theme',
-	images: 'packs.type.images'
+	images: 'packs.type.images',
+	course: 'packs.type.course'
 });
 
 // The server's list order (docs/contracts/packages/pack-types.json).
-const TYPE_ORDER: PackType[] = ['dictionary', 'frequency', 'levels', 'sentences', 'grammar', 'audio', 'components', 'strokes', 'lemma-rules', 'theme', 'font', 'images'];
+const TYPE_ORDER: PackType[] = ['dictionary', 'frequency', 'levels', 'sentences', 'grammar', 'audio', 'components', 'strokes', 'lemma-rules', 'theme', 'font', 'images', 'course'];
 
 /** packLanguages is the languages a listed pack covers: a strokes pack's list, else its one language. */
 export function packLanguages(pack: InstalledPack): string[] {
@@ -93,6 +94,12 @@ export function replaceLines(staged: StagedPack): { text: string; licenceChanged
 	return lines;
 }
 
+/** importProgressText words a running import's progress ("3 of 12 files read"); '' when it reports none. */
+export function importProgressText(p: { done: number; total: number } | undefined): string {
+	if (!p || p.total <= 0) return '';
+	return t('packs.review.importProgress', { done: formatNumber(p.done), total: formatNumber(p.total) });
+}
+
 /** progressText formats an upload's progress, e.g. "3.2 of 10.6 MB (30 %)". */
 export function progressText(p: UploadProgress): string {
 	if (p.total <= 0) return t('packs.progress.bytes', { count: p.loaded });
@@ -115,7 +122,8 @@ const UNINSTALL: Record<PackType, MessageKey> = {
 	audio: 'packs.uninstall.audio',
 	font: 'packs.uninstall.font',
 	theme: 'packs.uninstall.theme',
-	images: 'packs.uninstall.images'
+	images: 'packs.uninstall.images',
+	course: 'packs.uninstall.course'
 };
 
 /** uninstallWarning says what an uninstall removes and what stays. */

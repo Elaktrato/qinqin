@@ -25,7 +25,7 @@ afterEach(() => {
 describe('Settings > Study > Visual aids (#212)', () => {
 	it('has a switch per aid, all on by default', () => {
 		open();
-		for (const name of ['Pictures', 'Tone colours', 'Tone contour', 'Character anatomy']) {
+		for (const name of ['Pictures', 'Tone colours', 'Tone contour', 'Character anatomy', 'Grammar diagrams', 'Word maps']) {
 			expect((screen.getByRole('checkbox', { name }) as HTMLInputElement).checked).toBe(true);
 		}
 	});
@@ -64,6 +64,8 @@ describe('Settings > Study > Visual aids (#212)', () => {
 		expect(container.querySelectorAll('[data-testid="tone-preview"] .contour')).toHaveLength(0);
 		expect(container.querySelectorAll('[data-testid="contour-preview"] .contour')).toHaveLength(5);
 		expect(screen.getByTestId('anatomy-preview').textContent).toContain('明');
+		expect(container.querySelectorAll('[data-testid="diagram-preview"] li')).toHaveLength(4);
+		expect(container.querySelectorAll('[data-testid="word-map-preview"] .branch')).toHaveLength(2);
 	});
 
 	it('shows a failed save', async () => {

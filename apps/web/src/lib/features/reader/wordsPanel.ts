@@ -1,9 +1,9 @@
 // The Words rail tab's view model (#68): texts, paging and the deck list.
 // Pure; WordsPanel.svelte only renders it.
 import { profileOf } from '$lib/languages/profiles';
-import { GENERAL_DECK_ID } from '$lib/study/types';
-import { familiarity, type KnownIndex } from '$lib/study/known';
-import type { Deck } from '$lib/study/types';
+import { GENERAL_DECK_ID } from '$lib/studycore/types';
+import { familiarity, type KnownIndex } from '$lib/studycore/known';
+import type { Deck } from '$lib/studycore/types';
 import type { Coverage } from './coverage';
 import type { AddWordsResult } from './wordActions';
 import { t } from '$lib/i18n';
@@ -65,7 +65,7 @@ export function addResultText(r: AddWordsResult, deck: string): string {
 		parts.push(t('reader.words.nothingNew', { deck }));
 	}
 	if (r.missing > 0) parts.push(t('reader.words.missing', { count: n(r.missing) }));
-	return parts.join('; ');
+	return parts.reduce((before, after) => t('reader.words.joinClauses', { before, after }));
 }
 
 export function markResultText(written: number): string {

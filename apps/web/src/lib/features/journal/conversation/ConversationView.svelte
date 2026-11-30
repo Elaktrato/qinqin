@@ -28,7 +28,13 @@
 	import { discardConversation, getConversation, saveConversation, sendTurn } from './conversations';
 	import { conversationCorrections, isFull, lastAnswer, levelLabel, runTurn, saveAsEntry, sendableText, turnErrorText, turnGate } from './talk';
 	import type { Conversation } from './types';
+	import { useRomanisation } from '$lib/languages/useRomanisation';
+	import { romanisationsOf } from '$lib/languages/romanisation';
+	import { askFollowup, getFollowups, markNotMistake } from '../followups/api';
+	import { hidesRomanisation } from '../followups/followups';
+	import { FollowupsState, type AskContext } from '../followups/followupsState.svelte';
 	const session = useSession();
+	const romanisation = useRomanisation();
 
 	let {
 		workspaceId,
@@ -41,6 +47,23 @@
 	const ws = untrack(() => workspaceId);
 	const aborter = new AbortController();
 	onDestroy(() => aborter.abort());
+
+	// The follow-up questions about the corrections (#298), for this conversation.
+	const followups = untrack(
+		() =>
+			new FollowupsState(
+				{
+					load: () => getFollowups(ws, 'conversation', id),
+					ask: (body, signal) => askFollowup(ws, 'conversation', id, body, signal),
+					mark: (annotationId, on) => markNotMistake(ws, 'conversation', id, annotationId, on),
+					newTurnId: newUlid,
+					hideRomanisation: () => hidesRomanisation(romanisationsOf(studyLang), (type) => romanisation.shows(type))
+				},
+				'conversation',
+				id
+			)
+	);
+	onDestroy(() => followups.dispose());
 
 	let conversation = $state<Conversation | null>(null);
 	let status = $state<'loading' | 'ready' | 'gone' | 'error'>('loading');
@@ -66,6 +89,12 @@
 	const messages = $derived(conversation?.messages ?? []);
 	const corrections = $derived(conversationCorrections(messages));
 	const sheetCorrections = $derived(corrections.list.filter((c) => c.state === 'placed'));
+	/** The learner message an annotation (m<seq>a<n>) belongs to. */
+	function messageTextOf(annotationId: string): string {
+		const seq = Number(/^m(\d+)a/.exec(annotationId)?.[1]);
+		return messages.find((m) => m.seq === seq)?.text ?? '';
+	}
+	const askContext = $derived<AskContext>({ state: followups, textOf: messageTextOf, available: aiAvailable, banner: aiBanner, providerNames: names });
 	const full = $derived(isFull(messages));
 	const gate = $derived(turnGate({ available: aiAvailable, banner: aiBanner, opened: messages.length > 0, full, busy, text }));
 	const answer = $derived(lastAnswer(messages));
@@ -94,6 +123,7 @@
 			(c) => {
 				conversation = c;
 				status = c === null ? 'gone' : 'ready';
+				if (c !== null) void followups.load();
 			},
 			() => (status = 'error')
 		);
@@ -293,7 +323,7 @@
 
 	{#if !phone && status === 'ready' && corrections.list.length > 0}
 		<div class="margin-col">
-			<JournalMargin mode="corrections" corrections={corrections.list} {openId} onopen={openCorrection} {studyLang} {explanationLang} />
+			<JournalMargin mode="corrections" corrections={corrections.list} {openId} onopen={openCorrection} {studyLang} {explanationLang} ask={askContext} />
 		</div>
 	{/if}
 </div>
@@ -310,6 +340,7 @@
 		}}
 		{studyLang}
 		{explanationLang}
+		ask={askContext}
 	/>
 {/if}
 

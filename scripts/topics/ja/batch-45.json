@@ -1,0 +1,26 @@
+{
+ "language": "ja",
+ "batch": 45,
+ "reviewers": {
+  "suggest": "ja-labeller",
+  "a": "ja-teacher-1",
+  "b": "ja-teacher-2",
+  "c": "ja-teacher-3"
+ },
+ "items": [
+  {"i":6327,"key":"j:1154790","form":"案の定","reading":"あんのじょう"},
+  {"i":6328,"key":"j:1346370","form":"召し上がる","reading":"めしあがる"}
+ ],
+ "suggest": [
+  {"i":6327,"t":["thinking"]},
+  {"i":6328,"t":["food","drink","greetings"]}
+ ],
+ "a": [
+  {"i":6327,"v":"ok"},
+  {"i":6328,"v":"change","t":["food","drink"],"n":"Honorific verb for eat/drink; a learner meets it in keigo lessons, not as a greeting. 'greetings' is a loose association with どうぞ召し上がってください."}
+ ],
+ "b": [
+  {"i":6327,"v":"ok"},
+  {"i":6328,"v":"change","t":["food","drink"],"n":"Honorific verb for eat/drink, taught in food and drink units (and keigo); it is a verb, not a greeting or set phrase, so greetings is a loose association"}
+ ]
+}

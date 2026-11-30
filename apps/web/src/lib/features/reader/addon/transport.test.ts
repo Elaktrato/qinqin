@@ -1,0 +1,83 @@
+import { describe, expect, it, vi } from 'vitest';
+import fixture from '../../../../../../../docs/contracts/addon/routes.json';
+import { ADDON_ROUTES, AddonBlockedError, addonFetch, routeOf } from './transport';
+
+// docs/contracts/addon/routes.json: the add-on's frame reaches exactly these routes of the learner's server.
+describe('addon/routes.json', () => {
+	it('is the transport allowlist', () => {
+		expect([...ADDON_ROUTES].sort()).toEqual(fixture.routes.map((r) => r.pattern).sort());
+	});
+});
+
+describe('routeOf', () => {
+	it.each([
+		['GET', '/api/lookup', 'GET /api/lookup'],
+		['GET', '/api/entries/12', 'GET /api/entries/{id}'],
+		['POST', '/api/entries/12/sentences', 'POST /api/entries/{id}/sentences'],
+		['PUT', '/api/rows/known:12', 'PUT /api/rows/{key}'],
+		['get', '/api/workspaces', 'GET /api/workspaces']
+	])('%s %s is %s', (method, path, want) => {
+		expect(routeOf(method, path)).toBe(want);
+	});
+	it.each([
+		['POST', '/api/lookup'],
+		['GET', '/api/entries'],
+		['GET', '/api/entries/12/chars'],
+		['GET', '/api/entries//sentences'],
+		['POST', '/api/segment'],
+		['POST', '/api/auth/login'],
+		['GET', '/api/auth/me'],
+		['GET', '/api/account/tokens']
+	])('%s %s is not the add-on’s', (method, path) => {
+		expect(routeOf(method, path)).toBeNull();
+	});
+});
+
+describe('addonFetch', () => {
+	const ok = () => new Response('{}', { status: 200 });
+	const server = 'https://qinqin.example.org';
+
+	it('sends an allowed path to the server with the token', async () => {
+		const base = vi.fn(async (_url: string, _init?: RequestInit) => ok());
+		const f = addonFetch(base as unknown as typeof fetch, () => ({ server, token: 'qq_pat_x' }));
+		await f('/api/lookup?lang=zh&text=%E7%8C%AB&offset=0', { headers: { accept: 'application/json' } });
+		expect(base).toHaveBeenCalledTimes(1);
+		const [url, init] = base.mock.calls[0];
+		expect(url).toBe('https://qinqin.example.org/api/lookup?lang=zh&text=%E7%8C%AB&offset=0');
+		const headers = new Headers(init?.headers);
+		expect(headers.get('authorization')).toBe('Bearer qq_pat_x');
+		expect(headers.get('accept')).toBe('application/json');
+		expect(init?.credentials).toBe('omit');
+	});
+
+	it('replaces an Authorization header the caller set', async () => {
+		const base = vi.fn(async (_url: string, _init?: RequestInit) => ok());
+		const f = addonFetch(base as unknown as typeof fetch, () => ({ server, token: 'qq_pat_x' }));
+		await f('/api/sync/push', { method: 'POST', headers: { authorization: 'Bearer other' }, body: '{}' });
+		expect(new Headers(base.mock.calls[0][1]?.headers).get('authorization')).toBe('Bearer qq_pat_x');
+	});
+
+	it.each([
+		['a route not in the list', '/api/segment', 'POST'],
+		['a session-only route', '/api/auth/me', 'GET'],
+		['an absolute URL', 'https://elsewhere.example/api/lookup', 'GET'],
+		['a protocol-relative URL', '//elsewhere.example/api/lookup', 'GET'],
+		['a non-API path', '/hanzi/U732B.json', 'GET'],
+		['a path that climbs out', '/api/../api/auth/me', 'GET'],
+		['a percent-encoded climb (fetch resolves it to /api/sentences)', '/api/entries/%2e%2e/sentences', 'POST'],
+		['a mixed-case encoded climb', '/api/rows/%2E%2e', 'DELETE'],
+		['an encoded dot segment', '/api/rows/%2e', 'GET']
+	])('refuses %s before any request', async (_name, path, method) => {
+		const base = vi.fn(async () => ok());
+		const f = addonFetch(base as unknown as typeof fetch, () => ({ server, token: 'qq_pat_x' }));
+		await expect(f(path, { method })).rejects.toBeInstanceOf(AddonBlockedError);
+		expect(base).not.toHaveBeenCalled();
+	});
+
+	it('refuses everything while no server or token is set', async () => {
+		const base = vi.fn(async () => ok());
+		const f = addonFetch(base as unknown as typeof fetch, () => ({ server: '', token: '' }));
+		await expect(f('/api/lookup')).rejects.toBeInstanceOf(AddonBlockedError);
+		expect(base).not.toHaveBeenCalled();
+	});
+});

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Msg from '$lib/ui/Msg.svelte';
 	// Settings → Study: the workspace's daily goal. The rules live in
 	// lib/goals (row, texts) and ./goalForm.ts (form view model).
 	import { fetchActivity, type ActivitySource } from '$lib/api/stats';
@@ -6,10 +7,10 @@
 	import { BUILTIN_SOURCES } from '$lib/goals/builtinSources';
 	import { activityType, type GoalsRow } from '$lib/goals/goals';
 	import { metricOptions, type MetricOption } from '$lib/goals/goalText';
-	import { onContextStale } from '$lib/study/currentContext';
-	import { effectiveLimits } from '$lib/study/limits';
-	import { saveGoals } from '$lib/study/commands/keyed';
-	import { getStudyData } from '$lib/study/data';
+	import { onContextStale } from '$lib/studycore/currentContext';
+	import { effectiveLimits } from '$lib/studycore/limits';
+	import { saveGoals } from '$lib/studycore/commands/keyed';
+	import { getStudyData } from '$lib/studycore/data';
 	import { formFrom, limitHint, planForm, type GoalFormState } from './goalForm';
 	import { Button, Field, Section, Select } from '$lib/ui';
 	import { useSession } from '$lib/context/context';
@@ -206,6 +207,8 @@
 	{#if hint}
 		<p class="hint">{hint}</p>
 	{/if}
+	<!-- The study plan (#226) suggests a goal from an exam target. -->
+	<p class="hint"><Msg key="settings.goal.planLink">{#snippet link(text: string)}<a href="/plan">{text}</a>{/snippet}</Msg></p>
 	{#if error}
 		<p class="error" role="alert">
 			{error}

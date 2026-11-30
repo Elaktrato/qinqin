@@ -1,0 +1,600 @@
+{
+ "version": 1,
+ "rule": "yomitan/mapping",
+ "note": "How a Yomitan dictionary becomes a qinqin dictionary: the manifest written from index.json (index; refused: the reason's key), the sense of a term row (terms; term null: no sense) and of a kanji row (kanji), given the tag bank (tags) and the stored pictures (images). README.md.",
+ "license": "Your own copy: the terms are those its attribution states",
+ "tags": {
+  "n": {
+   "category": "partOfSpeech",
+   "notes": "noun (common)"
+  },
+  "v5r": {
+   "category": "partOfSpeech",
+   "notes": "Godan verb"
+  },
+  "P": {
+   "category": "popular",
+   "notes": "popular term"
+  },
+  "col": {
+   "category": "misc",
+   "notes": "colloquial"
+  },
+  "strokes": {
+   "category": "misc",
+   "notes": "Stroke count"
+  }
+ },
+ "index": [
+  {
+   "name": "every field",
+   "index": {
+    "title": "Jitendex Sample",
+    "revision": "2026.11.01 build 3",
+    "format": 3,
+    "author": "A. Author",
+    "url": "https://example.org/dict",
+    "description": "A sample dictionary.",
+    "attribution": "Sample attribution (CC BY-SA 4.0)",
+    "sourceLanguage": "ja",
+    "targetLanguage": "en"
+   },
+   "language": "",
+   "manifest": {
+    "id": "yomitan-jitendex-sample",
+    "name": "Jitendex Sample",
+    "version": "2026.11.01-build-3",
+    "type": "dictionary",
+    "language": "ja",
+    "license": "Your own copy: the terms are those its attribution states",
+    "attribution": "Sample attribution (CC BY-SA 4.0)",
+    "notice": "A sample dictionary.\n\n[https://example.org/dict](https://example.org/dict)",
+    "format": "yomitan"
+   }
+  },
+  {
+   "name": "the upload's language wins, the attribution falls back to the author",
+   "index": {
+    "title": "Sample",
+    "revision": "1",
+    "format": 3,
+    "author": "A. Author",
+    "sourceLanguage": "ja"
+   },
+   "language": "zh",
+   "manifest": {
+    "id": "yomitan-sample",
+    "name": "Sample",
+    "version": "1",
+    "type": "dictionary",
+    "language": "zh",
+    "license": "Your own copy: the terms are those its attribution states",
+    "attribution": "A. Author",
+    "notice": "",
+    "format": "yomitan"
+   }
+  },
+  {
+   "name": "a title without ASCII letters is hashed; no attribution and no author give the title; format 1 is read; an http url is no link",
+   "index": {
+    "title": "大辞林",
+    "revision": "",
+    "version": 1,
+    "url": "http://example.org",
+    "sourceLanguage": "JA"
+   },
+   "language": "",
+   "manifest": {
+    "id": "yomitan-acae66b96f9c",
+    "name": "大辞林",
+    "version": "1",
+    "type": "dictionary",
+    "language": "ja",
+    "license": "Your own copy: the terms are those its attribution states",
+    "attribution": "大辞林",
+    "notice": "",
+    "format": "yomitan"
+   }
+  },
+  {
+   "name": "a description that breaks the notice rule is left out",
+   "index": {
+    "title": "Odd",
+    "revision": "r1",
+    "format": 3,
+    "attribution": "x",
+    "description": "see [this](javascript:1)",
+    "sourceLanguage": "ja"
+   },
+   "language": "",
+   "manifest": {
+    "id": "yomitan-odd",
+    "name": "Odd",
+    "version": "r1",
+    "type": "dictionary",
+    "language": "ja",
+    "license": "Your own copy: the terms are those its attribution states",
+    "attribution": "x",
+    "notice": "",
+    "format": "yomitan"
+   }
+  },
+  {
+   "name": "no language anywhere",
+   "index": {
+    "title": "T",
+    "revision": "1",
+    "format": 3
+   },
+   "language": "",
+   "refused": "language_required"
+  },
+  {
+   "name": "no title",
+   "index": {
+    "revision": "1",
+    "format": 3,
+    "sourceLanguage": "ja"
+   },
+   "language": "",
+   "refused": "title"
+  },
+  {
+   "name": "an unknown format",
+   "index": {
+    "title": "T",
+    "revision": "1",
+    "format": 4,
+    "sourceLanguage": "ja"
+   },
+   "language": "",
+   "refused": "format"
+  },
+  {
+   "name": "a language that is not a code",
+   "index": {
+    "title": "T",
+    "revision": "1",
+    "format": 3,
+    "sourceLanguage": "Japanese"
+   },
+   "language": "",
+   "refused": "language"
+  }
+ ],
+ "terms": [
+  {
+   "name": "a v3 row: part-of-speech tags are pos, other definition tags and the term tags are tags",
+   "format": 3,
+   "row": [
+    "学校",
+    "がっこう",
+    "n col",
+    "",
+    10,
+    [
+     "school",
+     {
+      "type": "text",
+      "text": "schoolhouse"
+     }
+    ],
+    1001,
+    "P"
+   ],
+   "term": {
+    "expression": "学校",
+    "reading": "がっこう",
+    "pos": [
+     "n"
+    ],
+    "tags": [
+     "col",
+     "P"
+    ],
+    "glosses": [
+     "school",
+     "schoolhouse"
+    ],
+    "rich": null,
+    "tagNotes": {
+     "n": "noun (common)",
+     "col": "colloquial",
+     "P": "popular term"
+    }
+   }
+  },
+  {
+   "name": "an empty reading is the expression; null tags are none; an unknown tag has no note",
+   "format": 3,
+   "row": [
+    "ありがとう",
+    "",
+    null,
+    "",
+    0,
+    [
+     "thank you"
+    ],
+    0,
+    "zz"
+   ],
+   "term": {
+    "expression": "ありがとう",
+    "reading": "ありがとう",
+    "pos": [],
+    "tags": [
+     "zz"
+    ],
+    "glosses": [
+     "thank you"
+    ],
+    "rich": null,
+    "tagNotes": {}
+   }
+  },
+  {
+   "name": "a structured-content item is its text, its tree in rich",
+   "format": 3,
+   "row": [
+    "学校",
+    "がっこう",
+    "",
+    "",
+    0,
+    [
+     "school",
+     {
+      "type": "structured-content",
+      "content": {
+       "tag": "span",
+       "style": {
+        "fontWeight": "bold"
+       },
+       "content": "big school"
+      }
+     }
+    ],
+    1,
+    ""
+   ],
+   "term": {
+    "expression": "学校",
+    "reading": "がっこう",
+    "pos": [],
+    "tags": [],
+    "glosses": [
+     "school",
+     "big school"
+    ],
+    "rich": [
+     null,
+     [
+      {
+       "tag": "span",
+       "style": [
+        "bold"
+       ],
+       "content": [
+        "big school"
+       ]
+      }
+     ]
+    ],
+    "tagNotes": {}
+   }
+  },
+  {
+   "name": "a text item with line breaks: the gloss is one line, rich keeps the lines with br between them (empty lines dropped)",
+   "format": 3,
+   "row": [
+    "学校",
+    "がっこう",
+    "",
+    "",
+    0,
+    [
+     "がっこう【学校】\n（１）school\n\n（２）schoolhouse\n",
+     {
+      "type": "text",
+      "text": "one\r\ntwo"
+     },
+     "plain"
+    ],
+    1,
+    ""
+   ],
+   "term": {
+    "expression": "学校",
+    "reading": "がっこう",
+    "pos": [],
+    "tags": [],
+    "glosses": [
+     "がっこう【学校】 （１）school （２）schoolhouse",
+     "one two",
+     "plain"
+    ],
+    "rich": [
+     [
+      "がっこう【学校】",
+      {
+       "tag": "br"
+      },
+      "（１）school",
+      {
+       "tag": "br"
+      },
+      "（２）schoolhouse"
+     ],
+     [
+      "one",
+      {
+       "tag": "br"
+      },
+      "two"
+     ],
+     null
+    ],
+    "tagNotes": {}
+   }
+  },
+  {
+   "name": "an image item is its description, an image without text is dropped, deinflection items are skipped",
+   "format": 3,
+   "images": [
+    "img/a.png"
+   ],
+   "row": [
+    "猫又",
+    "ねこまた",
+    "",
+    "",
+    0,
+    [
+     {
+      "type": "image",
+      "path": "img/a.png",
+      "description": "a picture",
+      "width": 32
+     },
+     {
+      "type": "image",
+      "path": "img/a.png"
+     },
+     [
+      "猫",
+      [
+       "plural"
+      ]
+     ],
+     "cat demon"
+    ],
+    2,
+    ""
+   ],
+   "term": {
+    "expression": "猫又",
+    "reading": "ねこまた",
+    "pos": [],
+    "tags": [],
+    "glosses": [
+     "a picture",
+     "cat demon"
+    ],
+    "rich": [
+     [
+      {
+       "tag": "img",
+       "path": "img/a.png",
+       "width": 2,
+       "alt": "a picture"
+      }
+     ],
+     null
+    ],
+    "tagNotes": {}
+   }
+  },
+  {
+   "name": "a row of deinflections only gives no sense",
+   "format": 3,
+   "row": [
+    "走った",
+    "はしった",
+    "",
+    "",
+    0,
+    [
+     [
+      "走る",
+      [
+       "past"
+      ]
+     ]
+    ],
+    3,
+    ""
+   ],
+   "term": null
+  },
+  {
+   "name": "a v1 row: the glosses are the cells after the score",
+   "format": 1,
+   "row": [
+    "走る",
+    "はしる",
+    "v5r",
+    "v5",
+    8,
+    "to run",
+    "to dash"
+   ],
+   "term": {
+    "expression": "走る",
+    "reading": "はしる",
+    "pos": [
+     "v5r"
+    ],
+    "tags": [],
+    "glosses": [
+     "to run",
+     "to dash"
+    ],
+    "rich": null,
+    "tagNotes": {
+     "v5r": "Godan verb"
+    }
+   }
+  },
+  {
+   "name": "a row that is not a list",
+   "format": 3,
+   "row": {
+    "expression": "x"
+   },
+   "refused": "row"
+  },
+  {
+   "name": "an empty expression",
+   "format": 3,
+   "row": [
+    "",
+    "a",
+    "",
+    "",
+    0,
+    [
+     "x"
+    ],
+    0,
+    ""
+   ],
+   "refused": "expression"
+  },
+  {
+   "name": "a glossary that is not a list",
+   "format": 3,
+   "row": [
+    "x",
+    "",
+    "",
+    "",
+    0,
+    "x",
+    0,
+    ""
+   ],
+   "refused": "glossary"
+  },
+  {
+   "name": "too few cells",
+   "format": 3,
+   "row": [
+    "x",
+    "",
+    "",
+    "",
+    0
+   ],
+   "refused": "cells"
+  }
+ ],
+ "kanji": [
+  {
+   "name": "a v3 kanji row: readings, meanings, tags and stats in rich.info",
+   "format": 3,
+   "row": [
+    "猫",
+    "ビョウ",
+    "ねこ",
+    "jouyou",
+    [
+     "cat"
+    ],
+    {
+     "strokes": "11",
+     "grade": "8"
+    }
+   ],
+   "freq": "1300",
+   "kanji": {
+    "character": "猫",
+    "glosses": [
+     "cat"
+    ],
+    "tags": [
+     "jouyou"
+    ],
+    "info": [
+     {
+      "key": "onyomi",
+      "value": "ビョウ"
+     },
+     {
+      "key": "kunyomi",
+      "value": "ねこ"
+     },
+     {
+      "key": "stat",
+      "name": "grade",
+      "label": "grade",
+      "value": "8"
+     },
+     {
+      "key": "stat",
+      "name": "strokes",
+      "label": "Stroke count",
+      "value": "11"
+     },
+     {
+      "key": "freq",
+      "value": "1300"
+     }
+    ]
+   }
+  },
+  {
+   "name": "a v1 kanji row: meanings after the tags; several readings are joined by a comma",
+   "format": 1,
+   "row": [
+    "学",
+    "ガク カク",
+    "まな.ぶ",
+    "",
+    "study",
+    "learning"
+   ],
+   "kanji": {
+    "character": "学",
+    "glosses": [
+     "study",
+     "learning"
+    ],
+    "tags": [],
+    "info": [
+     {
+      "key": "onyomi",
+      "value": "ガク, カク"
+     },
+     {
+      "key": "kunyomi",
+      "value": "まな.ぶ"
+     }
+    ]
+   }
+  },
+  {
+   "name": "a kanji row of more than one character",
+   "format": 3,
+   "row": [
+    "猫猫",
+    "",
+    "",
+    "",
+    [],
+    {}
+   ],
+   "refused": "character"
+  }
+ ]
+}

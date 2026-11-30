@@ -1,0 +1,32 @@
+[
+  ["学校", "がっこう", "n", "", 10, ["school"], 1001, "P"],
+  ["学校", "がっこう", "n", "", 5, [{"type": "structured-content", "content": [
+    {"tag": "ul", "data": {"content": "glossary"}, "content": [
+      {"tag": "li", "content": "school (institution)"},
+      {"tag": "li", "content": "schoolhouse"}
+    ]},
+    {"tag": "div", "data": {"content": "example-sentence"}, "lang": "ja", "content": [
+      {"tag": "ruby", "content": ["学校", {"tag": "rt", "content": "がっこう"}]},
+      "に行く。"
+    ]}
+  ]}], 1001, "P"],
+  ["猫又", "ねこまた", "n", "", 0, [{"type": "structured-content", "content": {"tag": "table", "content": [
+    {"tag": "tr", "content": [{"tag": "th", "content": "Kind"}, {"tag": "td", "content": "a yōkai"}]},
+    {"tag": "tr", "content": [{"tag": "th", "content": "Tails"}, {"tag": "td", "colSpan": 2, "content": "two"}]},
+    {"tag": "tr", "content": [{"tag": "th", "content": "Picture"}, {"tag": "td", "content": [
+      {"tag": "img", "path": "img/nekomata.png", "width": 4, "height": 4, "sizeUnits": "em", "alt": "a two-tailed cat"}
+    ]}]}
+  ]}}, {"type": "image", "path": "img/nekomata.png", "description": "picture of a nekomata"}], 2001, ""],
+  ["走る", "はしる", "v5r", "v5", 8, ["to run", "to travel (of vehicles)", {"type": "text", "text": "to hurry"}], 3001, "P"],
+  ["走った", "はしった", "", "", 0, [["走る", ["past"]]], 3002, ""],
+  ["すごい", "すごい", "adj-i col", "adj-i", 0, ["amazing", {"type": "structured-content", "content": [
+    {"tag": "span", "style": {"fontWeight": "bold", "color": "red", "fontSize": "400%"}, "content": "terrific"},
+    " ",
+    {"tag": "a", "href": "?query=%E5%87%84%E3%81%84&wildcards=off", "content": "凄い"},
+    " ",
+    {"tag": "a", "href": "javascript:alert(1)", "content": "a bad link"},
+    {"tag": "marquee", "content": " (unknown tag)"},
+    {"tag": "img", "path": "img/fake.png", "alt": "not a picture"}
+  ]}], 4001, ""],
+  ["ありがとう", "", "int", "", 0, ["thank you"], 5001, "P uk"]
+]

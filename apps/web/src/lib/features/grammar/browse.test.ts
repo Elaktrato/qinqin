@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { browseSections } from './browse';
+import { browseView, orderPacks, shortLevelName } from './browse';
 import type { PackInfo, Progress } from './types';
 
 const pack: PackInfo = {
@@ -19,74 +19,153 @@ const pack: PackInfo = {
 		{ id: 'b', level: 'l2', title: 'B', summary: '', examples: 4 }
 	]
 };
-const done: Progress = { completedAt: '2026-01-01T00:00:00Z', best: 3, total: 8 };
+const done: Progress = { completedAt: '2026-01-01T00:00:00Z', best: 3, total: 8, runs: 1 };
+const rowsOf = (v: ReturnType<typeof browseView>) => v.levels.flatMap((l) => l.groups.flatMap((g) => g.lessons));
 
-describe('browseSections', () => {
+describe('browseView', () => {
 	// Ruling (#198): every installed pack shows; the pack's old plugin state is not read.
 	it('shows every installed pack', () => {
-		expect(browseSections([pack], [], new Map()).map((s) => s.packId)).toEqual([pack.packId]);
+		const v = browseView([pack], [], new Map());
+		expect(v.levels.flatMap((l) => l.groups.map((g) => g.packId))).toEqual(['p', 'p']);
+		expect(v.credits.map((c) => c.packId)).toEqual(['p']);
 	});
-	it('shows no sections for no packs', () => {
-		expect(browseSections([], [], new Map())).toEqual([]);
+	it('shows nothing for no packs', () => {
+		expect(browseView([], [], new Map())).toEqual({ levels: [], credits: [] });
 	});
 	it('attaches progress and drops orphan rows', () => {
 		const progress = new Map([
 			['p:a', done],
 			['p:gone', done]
 		]);
-		const [section] = browseSections([pack], [], progress);
-		expect(section.levels[0].lessons[0].progress).toEqual(done);
-		expect(section.levels[1].lessons[0].progress).toBeNull();
-		expect(section.levels.flatMap((l) => l.lessons)).toHaveLength(2);
+		const rows = rowsOf(browseView([pack], [], progress));
+		expect(rows.map((r) => r.progress)).toEqual([done, null]);
+		expect(rows).toHaveLength(2);
 	});
 	it('shows a badge only when the scheme pack and level exist', () => {
-		const without = browseSections([pack], [], new Map())[0];
-		expect(without.levels[0].badges).toEqual([]);
-		const wrongLevel = browseSections(
-			[pack],
-			[{ packId: 'hsk-words', levels: [{ name: 'HSK 2' }] }],
-			new Map()
-		)[0];
+		expect(browseView([pack], [], new Map()).levels[0].badges).toEqual([]);
+		const wrongLevel = browseView([pack], [{ packId: 'hsk-words', levels: [{ name: 'HSK 2' }] }], new Map());
 		expect(wrongLevel.levels[0].badges).toEqual([]);
-		const withScheme = browseSections(
-			[pack],
-			[{ packId: 'hsk-words', levels: [{ name: 'HSK 1' }] }],
-			new Map()
-		)[0];
-		expect(withScheme.levels[0].badges).toEqual(['≈ HSK 1']);
-		expect(withScheme.levels[1].badges).toEqual([]);
+		const withScheme = browseView([pack], [{ packId: 'hsk-words', levels: [{ name: 'HSK 1' }] }], new Map());
+		expect(withScheme.levels.map((l) => l.badges)).toEqual([['≈ HSK 1'], []]);
 	});
 	it('keeps credits and omits empty levels', () => {
-		const p = { ...pack, lessons: [pack.lessons![0]] };
-		const [section] = browseSections([p], [], new Map());
-		expect(section.levels.map((l) => l.id)).toEqual(['l1']);
-		expect(section.credits).toEqual({ license: 'CC0-1.0', attribution: 'me', version: '1' });
+		const v = browseView([{ ...pack, lessons: [pack.lessons![0]] }], [], new Map());
+		expect(v.levels.map((l) => l.id)).toEqual(['l1']);
+		expect(v.credits).toEqual([{ packId: 'p', packName: 'Pack', license: 'CC0-1.0', attribution: 'me', version: '1' }]);
 	});
 	it('groups a full seven-level pack of 350 lessons', () => {
 		const names = ['HSK 1', 'HSK 2', 'HSK 3', 'HSK 4', 'HSK 5', 'HSK 6', 'HSK 7–9'];
 		const full: PackInfo = {
 			...pack,
 			packId: 'zh-grammar',
-			levels: names.map((name, i) => ({
-				id: `hsk-${i + 1}`,
-				name: `Level ${i + 1}`,
-				schemeLevels: [{ scheme: 'hsk-words', level: name }]
-			})),
+			levels: names.map((name, i) => ({ id: `hsk-${i + 1}`, name: `Level ${i + 1}`, schemeLevels: [{ scheme: 'hsk-words', level: name }] })),
 			lessons: names.flatMap((_, i) =>
-				Array.from({ length: 50 }, (_, j) => ({
-					id: `l${i + 1}-${j}`,
-					level: `hsk-${i + 1}`,
-					title: `Lesson ${j}`,
-					summary: '',
-					examples: 5
-				}))
+				Array.from({ length: 50 }, (_, j) => ({ id: `l${i + 1}-${j}`, level: `hsk-${i + 1}`, title: `Lesson ${j}`, summary: '', examples: 5 }))
 			)
 		};
-		const scheme = [{ packId: 'hsk-words', levels: names.map((name) => ({ name })) }];
-		const [section] = browseSections([full], scheme, new Map());
-		expect(section.levels).toHaveLength(7);
-		expect(section.levels.flatMap((l) => l.lessons)).toHaveLength(350);
-		expect(section.levels[0].badges).toEqual(['≈ HSK 1']);
-		expect(section.levels[6].badges).toEqual(['≈ HSK 7–9']);
+		const v = browseView([full], [{ packId: 'hsk-words', levels: names.map((name) => ({ name })) }], new Map());
+		expect(v.levels).toHaveLength(7);
+		expect(rowsOf(v)).toHaveLength(350);
+		expect(v.levels[0].badges).toEqual(['≈ HSK 1']);
+		expect(v.levels[6].badges).toEqual(['≈ HSK 7–9']);
+	});
+	it('gives each learned lesson its review status at now (#181)', () => {
+		const state = { point: 'p:a', learnedAt: '2026-01-01T00:00:00Z', reviews: 1, lastReviewed: '2026-01-02T00:00:00Z', firstReviewAt: 0, due: '2026-01-03T00:00:00Z', stability: 1, difficulty: 5, state: 2 };
+		const [a, b] = rowsOf(browseView([pack], [], new Map(), new Map([['p:a', state]]), Date.parse('2026-01-04T00:00:00Z')));
+		expect(a.review).toEqual({ due: true, dueAt: '2026-01-03T00:00:00Z', lastReviewed: '2026-01-02T00:00:00Z', learnedAt: '2026-01-01T00:00:00Z' });
+		expect(b.review).toBeNull();
+	});
+});
+
+// OpenJLPT plan, Task B: two packs of a language as one list per level.
+describe('browseView with a second pack that names the first (sameAs)', () => {
+	const own: PackInfo = {
+		...pack,
+		packId: 'ja-grammar',
+		name: 'Own lessons',
+		language: 'ja',
+		levels: [
+			{ id: 'n5', name: 'Level N5 · First sentences', schemeLevels: [] },
+			{ id: 'n4', name: 'Level N4 · Everyday', schemeLevels: [] }
+		],
+		lessons: [
+			{ id: 'n5-mashou', level: 'n5', title: 'ましょう', summary: '', examples: 6 },
+			{ id: 'n5-wa-ga', level: 'n5', title: 'は and が', summary: '', examples: 6 },
+			{ id: 'n4-deshou', level: 'n4', title: 'でしょう', summary: '', examples: 6 }
+		]
+	};
+	// Its id sorts first, as a pack id may: the pack order still puts it second.
+	const other: PackInfo = {
+		...pack,
+		packId: 'aa-points',
+		name: 'More points',
+		language: 'ja',
+		license: 'CC-BY-SA-4.0',
+		levels: [
+			{ id: 'n5', name: 'N5', schemeLevels: [] },
+			{ id: 'n4', name: 'N4', schemeLevels: [] },
+			{ id: 'n3', name: 'N3', schemeLevels: [] }
+		],
+		lessons: [
+			{ id: 'mashou', level: 'n5', title: '〜ましょう', summary: '', examples: 3, sameAs: ['ja-grammar:n5-mashou'] },
+			{ id: 'masen-ka', level: 'n5', title: '〜ませんか', summary: '', examples: 3, sameAs: ['ja-grammar:n5-mashou'] },
+			{ id: 'deshou', level: 'n5', title: '〜でしょう', summary: '', examples: 3, sameAs: ['ja-grammar:n4-deshou'] },
+			{ id: 'ya', level: 'n5', title: '〜や', summary: '', examples: 3 },
+			{ id: 'gone', level: 'n4', title: '〜x', summary: '', examples: 3, sameAs: ['ja-grammar:nope'] },
+			{ id: 'n3-only', level: 'n3', title: '〜わけ', summary: '', examples: 3 }
+		]
+	};
+
+	it('puts the pack that is named first', () => {
+		expect(orderPacks([other, own]).map((p) => p.packId)).toEqual(['ja-grammar', 'aa-points']);
+		expect(orderPacks([own, pack]).map((p) => p.packId)).toEqual(['ja-grammar', 'p']);
+	});
+
+	it('merges levels by id, the first pack naming them', () => {
+		const v = browseView([other, own], [], new Map());
+		expect(v.levels.map((l) => [l.id, l.name])).toEqual([
+			['n5', 'Level N5 · First sentences'],
+			['n4', 'Level N4 · Everyday'],
+			['n3', 'N3']
+		]);
+		expect(v.levels[0].groups.map((g) => g.packId)).toEqual(['ja-grammar', 'aa-points']);
+		expect(v.levels[2].groups.map((g) => g.packId)).toEqual(['aa-points']);
+		expect(v.credits.map((c) => c.packId)).toEqual(['ja-grammar', 'aa-points']);
+	});
+
+	it('shows a same-level point inside its row, with its own progress', () => {
+		const v = browseView([other, own], [], new Map([['aa-points:masen-ka', done]]));
+		const [ownN5, otherN5] = v.levels[0].groups;
+		const mashou = ownN5.lessons.find((r) => r.id === 'n5-mashou')!;
+		expect(mashou.also.map((a) => [a.id, a.packId, a.packName])).toEqual([
+			['mashou', 'aa-points', 'More points'],
+			['masen-ka', 'aa-points', 'More points']
+		]);
+		expect(mashou.also[1].progress).toEqual(done);
+		expect(otherN5.lessons.map((r) => r.id)).toEqual(['deshou', 'ya']);
+	});
+
+	it('keeps a point of another level as a row that names the lesson', () => {
+		const v = browseView([other, own], [], new Map());
+		const deshou = v.levels[0].groups[1].lessons.find((r) => r.id === 'deshou')!;
+		expect(deshou.samePoint).toEqual({ title: 'でしょう', level: 'Level N4 · Everyday' });
+		const ya = v.levels[0].groups[1].lessons.find((r) => r.id === 'ya')!;
+		expect(ya.samePoint).toBeNull();
+		// A target that is not installed: a plain row.
+		const gone = v.levels[1].groups[1].lessons.find((r) => r.id === 'gone')!;
+		expect(gone.samePoint).toBeNull();
+	});
+
+	it('shows every point as a row when the named pack is not installed', () => {
+		const v = browseView([other], [], new Map());
+		expect(rowsOf(v).map((r) => r.id)).toEqual(['mashou', 'masen-ka', 'deshou', 'ya', 'gone', 'n3-only']);
+		expect(rowsOf(v).every((r) => r.also.length === 0 && r.samePoint === null)).toBe(true);
+	});
+});
+
+describe('shortLevelName', () => {
+	it('drops the subtitle', () => {
+		expect(shortLevelName('Level N5 · First sentences')).toBe('Level N5');
+		expect(shortLevelName('Part 1')).toBe('Part 1');
 	});
 });

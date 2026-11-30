@@ -1,6 +1,9 @@
 // TypeScript mirrors of the grammar API (server/internal/grammar). The
 // server always sends `pattern`, `distractors` and `schemeLevels` as arrays.
 
+import type { DiagramPart } from '$lib/aids/diagrams';
+import type { GrammarProgress } from '$lib/studycore/grammarRuns';
+
 export interface SchemeLevel {
 	scheme: string;
 	level: string;
@@ -21,6 +24,8 @@ export interface Example {
 	distractors: string[];
 	/** When true, the sentence has a second legal order, so no word-order exercise is built (the cloze still is). */
 	noOrder?: boolean;
+	/** The sentence as role blocks, a grammar-diagram aid (#276; docs/contracts/aids/diagrams.json); absent on most. */
+	diagram?: DiagramPart[];
 }
 
 export interface Lesson {
@@ -31,6 +36,8 @@ export interface Lesson {
 	pattern: string[];
 	body: string[];
 	examples: Example[];
+	/** The same grammar point in other packs, "<packId>:<lessonId>"; absent when none. */
+	sameAs?: string[];
 }
 
 export interface LessonSummary {
@@ -39,6 +46,8 @@ export interface LessonSummary {
 	title: string;
 	summary: string;
 	examples: number;
+	/** The same grammar point in other packs, "<packId>:<lessonId>"; absent when none. */
+	sameAs?: string[];
 }
 
 export interface PackInfo {
@@ -54,16 +63,23 @@ export interface PackInfo {
 	lessons?: LessonSummary[];
 }
 
+/** An installed lesson of another pack that teaches the same point (sameAs, either direction). */
+export interface RelatedLesson {
+	pack: string;
+	packName: string;
+	lesson: string;
+	level: string;
+	title: string;
+}
+
 export interface LessonView {
 	pack: PackInfo;
 	lesson: Lesson;
 	prev: string;
 	next: string;
+	/** Always an array from the server; older servers omit it. */
+	related?: RelatedLesson[];
 }
 
-/** A learner's result for one lesson. */
-export interface Progress {
-	completedAt: string;
-	best: number;
-	total: number;
-}
+/** A learner's result for one lesson, replayed from its runs (lib/studycore/grammarRuns.ts). */
+export type Progress = GrammarProgress;

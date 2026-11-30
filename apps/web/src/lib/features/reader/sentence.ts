@@ -87,22 +87,21 @@ function clamp(n: number, lo: number, hi: number): number {
 }
 
 /**
- * sentenceAround returns the sentence of `paragraph` holding the code-point
- * span [start, end): cut at sentence-final punctuation (。！？．!?…, with
- * closing quotes and brackets right after it), line breaks and the
- * paragraph edges, never between a full stop and its closing mark and
- * never inside an open quotation (see sentenceEnds). A sentence longer than SENTENCE_MAX
- * code points is cut to a window of that size around the span. The
- * result is trimmed.
+ * sentenceSpan returns where the sentence of `paragraph` holding the
+ * code-point span [start, end) is, as code-point offsets: cut at
+ * sentence-final punctuation (。！？．!?…, with closing quotes and brackets
+ * right after it), line breaks and the paragraph edges, never between a full
+ * stop and its closing mark and never inside an open quotation (see
+ * sentenceEnds). A sentence longer than SENTENCE_MAX code points is cut to a
+ * window of that size around the span. White space at its ends is left out.
  */
-export function sentenceAround(paragraph: string, start: number, end: number): string {
+export function sentenceSpan(paragraph: string, start: number, end: number): { start: number; end: number } {
 	const cps = Array.from(paragraph);
 	const n = cps.length;
-	if (n === 0) return '';
+	if (n === 0) return { start: 0, end: 0 };
 	const s = clamp(start, 0, n);
 	const e = clamp(Math.max(end, s), s, n);
 	const ends = sentenceEnds(cps);
-
 	// The sentence holding the first code point of the span (the last one
 	// for a span at the very end), extended to the one holding its last.
 	const first = Math.min(s, n - 1);
@@ -110,7 +109,6 @@ export function sentenceAround(paragraph: string, start: number, end: number): s
 	const index = ends.findIndex((at) => at > first);
 	const a = index > 0 ? ends[index - 1] : 0;
 	const b = ends.find((at) => at > last) ?? n;
-
 	let from = a;
 	let to = b;
 	if (to - from > SENTENCE_MAX) {
@@ -122,7 +120,18 @@ export function sentenceAround(paragraph: string, start: number, end: number): s
 		}
 		to = from + SENTENCE_MAX;
 	}
-	return cps.slice(from, to).join('').trim();
+	while (from < to && SPACE.test(cps[from])) from++;
+	while (to > from && SPACE.test(cps[to - 1])) to--;
+	return { start: from, end: to };
+}
+
+/**
+ * sentenceAround returns the sentence of `paragraph` holding the code-point
+ * span [start, end) (sentenceSpan), trimmed.
+ */
+export function sentenceAround(paragraph: string, start: number, end: number): string {
+	const span = sentenceSpan(paragraph, start, end);
+	return Array.from(paragraph).slice(span.start, span.end).join('').trim();
 }
 
 /**
@@ -135,15 +144,51 @@ export function bookSentence(paragraph: string, start: number, end: number): str
 	return sentence === word ? '' : sentence;
 }
 
-/** normalizeSentence collapses whitespace runs to one space and trims. */
-export function normalizeSentence(text: string): string {
-	return text.replace(/\s+/gu, ' ').trim();
-}
+import type { SentenceSourceRequest } from '$lib/api/types';
+import { normalizeSentence } from './savedSentences';
+// The contract's rule (reader/saved-sentences.json): whitespace runs become one space, the ends are trimmed.
+export { normalizeSentence };
 
 /** The calls resolveBookSentence makes (injected for tests). */
 export interface SentenceApi {
-	getEntry(entryId: number): Promise<{ sentences?: { id: number; hanzi: string }[] | null }>;
-	addSentence(entryId: number, hanzi: string): Promise<{ id: number }>;
+	getEntry(entryId: number): Promise<{ sentences?: SourcedSentence[] | null }>;
+	addSentence(entryId: number, hanzi: string, source?: SentenceSourceRequest): Promise<{ id: number }>;
+}
+
+/** What the save paths read of an entry's sentence. */
+export interface SourcedSentence {
+	id: number;
+	hanzi: string;
+	/** The owner (own sentences) or null (pack); absent in tests that do not care. */
+	userId?: number | null;
+	source?: unknown;
+}
+
+/**
+ * wantsSource: an own sentence without a source gets the book's when the
+ * same text is saved from the reader (#280, contract `merge`: the server
+ * adopts it on the POST).
+ */
+export function wantsSource(sentence: SourcedSentence, source: SentenceSourceRequest | undefined): boolean {
+	return source !== undefined && typeof sentence.userId === 'number' && (sentence.source ?? null) === null;
+}
+
+function post(api: Pick<SentenceApi, 'addSentence'>, entryId: number, text: string, source?: SentenceSourceRequest) {
+	return source ? api.addSentence(entryId, text, source) : api.addSentence(entryId, text);
+}
+
+/** adoptSource posts the text again with the source; a failure only loses the source. */
+export async function adoptSource(
+	api: Pick<SentenceApi, 'addSentence'>,
+	entryId: number,
+	text: string,
+	source: SentenceSourceRequest
+): Promise<void> {
+	try {
+		await api.addSentence(entryId, text, source);
+	} catch {
+		// The sentence stays as it was, without a source.
+	}
 }
 
 /**
@@ -156,19 +201,23 @@ export interface SentenceApi {
 export async function resolveBookSentence(
 	api: SentenceApi,
 	entryId: number,
-	text: string
+	text: string,
+	source?: SentenceSourceRequest
 ): Promise<{ sentenceId: number | undefined; failed: boolean }> {
 	const wanted = normalizeSentence(text);
 	if (!wanted) return { sentenceId: undefined, failed: false };
 	try {
 		const entry = await api.getEntry(entryId);
 		const same = (entry.sentences ?? []).find((s) => normalizeSentence(s.hanzi) === wanted);
-		if (same) return { sentenceId: same.id, failed: false };
+		if (same) {
+			if (source && wantsSource(same, source)) await adoptSource(api, entryId, wanted, source);
+			return { sentenceId: same.id, failed: false };
+		}
 	} catch {
 		// Could not check: posting may still work, a duplicate is harmless.
 	}
 	try {
-		const created = await api.addSentence(entryId, wanted);
+		const created = await post(api, entryId, wanted, source);
 		return { sentenceId: created.id, failed: false };
 	} catch {
 		return { sentenceId: undefined, failed: true };

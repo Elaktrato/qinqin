@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"slices"
 	"sort"
 	"strings"
 
@@ -33,6 +34,8 @@ type LessonSummary struct {
 	Title    string `json:"title"`
 	Summary  string `json:"summary"`
 	Examples int    `json:"examples"`
+	// SameAs: the lesson's sameAs points (schema.go); absent when none.
+	SameAs []string `json:"sameAs,omitempty"`
 }
 
 // PackInfo is an installed grammar pack: its credits, ordered levels and
@@ -49,14 +52,26 @@ type PackInfo struct {
 	Lessons     []LessonSummary `json:"lessons,omitempty"`
 }
 
+// Related is an installed lesson of another pack of the same language
+// that teaches the same grammar point: one the lesson's sameAs names, or
+// one whose sameAs names the lesson.
+type Related struct {
+	Pack     string `json:"pack"`
+	PackName string `json:"packName"`
+	Lesson   string `json:"lesson"`
+	Level    string `json:"level"`
+	Title    string `json:"title"`
+}
+
 // LessonView is one lesson with its pack's credits (without the lesson
-// list) and the neighbouring lesson ids in the pack's level order; ""
-// at the ends.
+// list), the neighbouring lesson ids in the pack's level order ("" at
+// the ends) and the related lessons of other installed packs (never nil).
 type LessonView struct {
-	Pack   PackInfo `json:"pack"`
-	Lesson Lesson   `json:"lesson"`
-	Prev   string   `json:"prev"`
-	Next   string   `json:"next"`
+	Pack    PackInfo  `json:"pack"`
+	Lesson  Lesson    `json:"lesson"`
+	Prev    string    `json:"prev"`
+	Next    string    `json:"next"`
+	Related []Related `json:"related"`
 }
 
 // Import installs the grammar pack: the pack row is upserted and its
@@ -79,6 +94,13 @@ func Import(ctx context.Context, sqlDB *sql.DB, pk pack.Pack) (Result, error) {
 	data, err := ReadData(pk.Dir)
 	if err != nil {
 		return Result{}, err
+	}
+	for i, l := range data.Lessons {
+		for j, point := range l.SameAs {
+			if packID, _, _ := SplitPoint(point); packID == m.ID {
+				return Result{}, fmt.Errorf("%w: %s of %s: lessons[%d].sameAs[%d]: %q names the pack itself", pack.ErrInvalidPack, lessonsFile, m.ID, i, j, point)
+			}
+		}
 	}
 	levelsJSON, err := json.Marshal(data.Levels)
 	if err != nil {
@@ -279,6 +301,7 @@ func loadSummaries(ctx context.Context, sqlDB *sql.DB, packRowID int64, levels [
 			content string
 			l       struct {
 				Examples []json.RawMessage `json:"examples"`
+				SameAs   []string          `json:"sameAs"`
 			}
 		)
 		if err := rows.Scan(&s.ID, &s.Level, &s.Title, &s.Summary, &content); err != nil {
@@ -288,6 +311,7 @@ func loadSummaries(ctx context.Context, sqlDB *sql.DB, packRowID int64, levels [
 			return nil, fmt.Errorf("decode grammar lesson %s: %w", s.ID, err)
 		}
 		s.Examples = len(l.Examples)
+		s.SameAs = l.SameAs
 		list = append(list, s)
 	}
 	if err := rows.Err(); err != nil {
@@ -351,7 +375,33 @@ func LessonByID(ctx context.Context, sqlDB *sql.DB, packID, lessonID string) (Le
 	if idx < len(pk.Lessons)-1 {
 		v.Next = pk.Lessons[idx+1].ID
 	}
+	if v.Related, err = related(ctx, sqlDB, pk, v.Lesson); err != nil {
+		return LessonView{}, err
+	}
 	pk.Lessons = nil
 	v.Pack = pk
 	return v, nil
+}
+
+// related lists the installed lessons of the other packs of pk's language
+// that teach lesson's point (sameAs, either direction), in pack, then
+// lesson order; never nil.
+func related(ctx context.Context, sqlDB *sql.DB, pk PackInfo, lesson Lesson) ([]Related, error) {
+	out := []Related{}
+	packs, err := loadPacks(ctx, sqlDB, pk.Language, "", true)
+	if err != nil {
+		return nil, err
+	}
+	self := pk.PackID + ":" + lesson.ID
+	for _, other := range packs {
+		if other.PackID == pk.PackID {
+			continue
+		}
+		for _, s := range other.Lessons {
+			if slices.Contains(lesson.SameAs, other.PackID+":"+s.ID) || slices.Contains(s.SameAs, self) {
+				out = append(out, Related{Pack: other.PackID, PackName: other.Name, Lesson: s.ID, Level: s.Level, Title: s.Title})
+			}
+		}
+	}
+	return out, nil
 }

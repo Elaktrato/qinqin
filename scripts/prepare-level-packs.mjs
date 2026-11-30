@@ -1,44 +1,38 @@
 #!/usr/bin/env node
 // Convert the upstream JLPT and HSK 3.0 lists into qinqin level packs.
 //
-// Three modes. The JLPT kanji pack is bundled in the repository; the JLPT
-// vocabulary pack is NOT (its licence chain could not be verified): it is an
-// optional, local-only pack you generate yourself. The --hsk local mode (the
+// Two modes. The JLPT kanji pack is bundled in the repository. (The JLPT
+// word levels are the bundled pack jlpt-words, built by
+// scripts/prepare-jlpt-words.mjs from the same OpenJLPT input; the former
+// local-only --jlpt-vocab mode is gone.) The --hsk local mode (the
 // ivankra/hsk30 files, whose data may be Ministry of Education copyright) is
 // superseded by the bundled official HSK 3.0 packs hsk-words and hsk-chars,
 // built with scripts/prepare-hsk-syllabus.mjs; it remains for local use only.
 //
 // Usage:
-//   node scripts/prepare-level-packs.mjs <upstream-dir> [<packs-dir>]
-//   node scripts/prepare-level-packs.mjs --calibrate <upstream-dir> [<packs-dir>]
+//   node scripts/prepare-level-packs.mjs <openjlpt-dir> [<packs-dir>]
+//   node scripts/prepare-level-packs.mjs --calibrate <openjlpt-dir> [<packs-dir>]
 //   node scripts/prepare-level-packs.mjs --hsk <hsk-dir> [<local-packs-dir>]
-//   node scripts/prepare-level-packs.mjs --jlpt-vocab <jlpt-vocab-dir> [<local-packs-dir>]
 //
-// JLPT mode: <upstream-dir> must hold the two upstream files of the kanji
-// list, downloaded unmodified from the pinned commit below (a maintainer
-// step; nothing here touches the network):
+// JLPT mode: <openjlpt-dir> is a clone of OpenJLPT (CC BY-SA 4.0) at the
+// pinned commit below, kept outside the repository and never committed (a
+// maintainer step; nothing here touches the network, and nothing from the
+// clone is executed, only its JSON files and LICENSE are read):
 //
-//   curl -fsSLo jlpt.tsv              https://raw.githubusercontent.com/onlyskin/kanjiapi.dev/76aa080cdf56aa7587304d925e1435bb93469b79/jlpt.tsv
-//   curl -fsSLo kanjiapi.dev-LICENSE  https://raw.githubusercontent.com/onlyskin/kanjiapi.dev/76aa080cdf56aa7587304d925e1435bb93469b79/LICENSE
+//   git clone https://github.com/evanclan/OpenJLPT /path/to/openjlpt
+//   git -C /path/to/openjlpt checkout 0d1d3410bec90bd4098a7c72de820543cb4f707c
 //
-// It also reads the bundled KANJIDIC2 (<packs-dir>/kanjidic2/kanjidic2.xml.gz
-// and its LICENSE) and (re)writes the pack directory jlpt-kanji under
-// <packs-dir> (default plugins/data): the approximate scheme "JLPT kanji
-// (approximate)", kanjiapi.dev's levels plus a level derived from KANJIDIC2
-// for the kanji it omits (see gapLevel and the calibration notes there).
-// --calibrate prints the evaluation behind the gap-fill thresholds.
-//
-// JLPT vocabulary mode (optional, local use only, not bundled): <jlpt-vocab-dir>
-// holds the JLPT vocabulary CSVs of open-anki-jlpt-decks and its licence, as
-// published at the pinned commit:
-//
-//   base=https://raw.githubusercontent.com/jamsinclair/open-anki-jlpt-decks/1ad66734417aca9dbcca6b2d5ee440cb13ab3ba0
-//   for n in n5 n4 n3 n2 n1; do curl -fsSLo $n.csv $base/src/$n.csv; done
-//   curl -fsSLo LICENSE $base/LICENSE
-//
-// It (re)writes jlpt-words under <local-packs-dir> (default plugins/data-local,
-// gitignored; created if missing). Seed it with:
-// qinqin seed --packs plugins/data,plugins/data-local
+// It reads data/json/kanji/n5.json … n1.json (Jonathan Waller's JLPT kanji
+// levels, CC BY, plus OpenJLPT's "supplementary" jōyō kanji),
+// data/json/vocab/n5.json … n1.json (Waller's word levels, to check where a
+// supplementary kanji was placed) and LICENSE, and the bundled KANJIDIC2
+// (<packs-dir>/kanjidic2/kanjidic2.xml.gz and its LICENSE), and (re)writes
+// the pack directory jlpt-kanji under <packs-dir> (default plugins/data):
+// the approximate scheme "JLPT kanji (approximate)", Waller's levels, the
+// supplementary kanji at the level of the easiest Waller word that uses
+// them, and a level derived from KANJIDIC2 for every other kanji (see
+// gapLevel and the calibration notes there). --calibrate prints the
+// evaluation behind the gap-fill thresholds.
 //
 // HSK mode (optional, local use only, not bundled): <hsk-dir> must hold the
 // three upstream files of ivankra/hsk30 at the pinned commit:
@@ -66,30 +60,34 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { gunzipSync } from 'node:zlib';
 
-const KANJIAPI_COMMIT = '76aa080cdf56aa7587304d925e1435bb93469b79';
+/** The pinned OpenJLPT commit (v0.3.0); jlpt-words reads the same one. */
+export const OPENJLPT_COMMIT = '0d1d3410bec90bd4098a7c72de820543cb4f707c';
 const HSK30_COMMIT = '4ff9e3915ce87baaecd7ebe263085573a4ea3192';
-const JLPT_DECKS_COMMIT = '1ad66734417aca9dbcca6b2d5ee440cb13ab3ba0';
 
-const PINNED_SHA256 = {
-	'jlpt.tsv': '52ff4165bc3bac8d5784c8521c41a2255c0346a580d8f24ab0f259451564ccfe',
-	'kanjiapi.dev-LICENSE': '8d46c4a0a18ed265ad8824e54c2f2ae672a6c1c8dd01177e3928fb03e45be2c9'
+/** The OpenJLPT files the level packs read, with their SHA-256 at OPENJLPT_COMMIT. */
+export const OPENJLPT_SHA256 = {
+	'data/json/kanji/n5.json': 'c81458831e5e2e807ce0bb81a5af971d493ac8a9243701005eb57fe353990fce',
+	'data/json/kanji/n4.json': 'a034d51bea0ee6c9ee1cc48b1cc83d9602641b9f5d38d99a55f5136f447a58d8',
+	'data/json/kanji/n3.json': 'c81669777f0ea37f848105babf8177ab36e968900307e5118b57e4156ed05fef',
+	'data/json/kanji/n2.json': '2e3bd6f9a26d8794aad2dd770b094836bc6c478950202d631e5fb9233e26cc85',
+	'data/json/kanji/n1.json': '1814dd4fd4b363854fb861f091c2ca408bac01c96dddb6e9b3a5e2566069a79e',
+	'data/json/vocab/n5.json': 'cbb221c9a3a92108fcd02fb088d9afacc70bc8c96570d5730425de0a49dad5f3',
+	'data/json/vocab/n4.json': 'b38512a6dc1e06a3615f377b3e58184c4a85b6f769c2e3f58f2a4ef0e1810927',
+	'data/json/vocab/n3.json': '17ca6bcbba9d212c3c9d38c38cecc2adef0fd8718cb7157bb48dd9d3a1724948',
+	'data/json/vocab/n2.json': '4c7053d1b61f71ca4004252cafdf89439c65531900e7bab6c53078802acf3c5b',
+	'data/json/vocab/n1.json': '09325eb676ec26044e9019afb5ddd460a394a0d8cb51b0b34d30d03124c131ff',
+	LICENSE: '28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5'
 };
+
+/** The credits every pack built from OpenJLPT carries (the OpenJLPT Ruling "credit both"). */
+export const WALLER_CREDIT = "Jonathan Waller's JLPT Resources (tanos.co.uk), CC BY, https://www.tanos.co.uk/jlpt/";
+export const OPENJLPT_CREDIT = 'OpenJLPT (CC BY-SA 4.0), https://github.com/evanclan/OpenJLPT';
 
 // The ivankra/hsk30 files (HSK mode), read from <hsk-dir>.
 const PINNED_HSK_SHA256 = {
 	'hsk30.csv': '8c2b73f74776240bcf154624730fc6fb2c42c254d5c5d0f88943878b8e575b9b',
 	'hsk30-chars.csv': '8c5957108e6dafd120be10518a827a4d834ea3ce29acbfedeff1022cd7d05280',
 	'hsk30-LICENSE': '9cd70c000ea23c899e71b2cbe7c28e18c60937f6e74d1b344d2923f6bddae44a'
-};
-
-// The open-anki-jlpt-decks files, read from <jlpt-vocab-dir>.
-const PINNED_VOCAB_SHA256 = {
-	'n5.csv': 'f89abc86b391c4f2b551bbf8910b0de6cd600973b3a9f8d98347513921929ebe',
-	'n4.csv': '0e835f40a8d2a1f191d7aa499076002756fa099b95634758376f43c73793e9f6',
-	'n3.csv': 'ba071571d344e60b0e1fd11cd2e98a6aaa04515361653ca45147129460531297',
-	'n2.csv': '2d0f1ddd6222881cd9fc2ca701db74300af99b3f1f84d5ac3c18411c20f0c055',
-	'n1.csv': '120911636c019899552aa6d7bd64b036ecef4bedfe272a744f75735c46aae5cd',
-	LICENSE: 'dfb9747630305cda572f2ed4f77586593ead9f886dc784ee3cd4e35a19acd9eb'
 };
 
 // HSK 3.0 levels as the lists spell them, and the level names the packs use.
@@ -121,17 +119,13 @@ nothing beyond them.`;
 // 4,000 bytes).
 export const JLPT_KANJI_NOTICE =
 	'The JLPT kanji levels are approximate: the JLPT has published no official kanji lists since 2010. ' +
-	'Most come from [kanjiapi.dev](https://github.com/onlyskin/kanjiapi.dev) (MIT), which does not state ' +
-	'where its list comes from. qinqin gives the kanji that list leaves out (mainly jōyō kanji such as 分, ' +
-	'可, 無 and 的) a level estimated from [KANJIDIC2](https://www.edrdg.org/wiki/index.php/KANJIDIC_Project) ' +
-	'(CC BY-SA 4.0, EDRDG): its pre-2010 JLPT level where it has one, else the school grade.';
-
-export const JLPT_VOCAB_NOTICE =
-	'The JLPT vocabulary lists on this instance were installed locally by its operator; qinqin does not ' +
-	'bundle them because their licence chain could not be verified. They come from ' +
-	'[open-anki-jlpt-decks](https://github.com/jamsinclair/open-anki-jlpt-decks) (labelled MIT), which its ' +
-	'README says was taken from chyyran/jlpt-anki-decks, based on the tanos.co.uk lists by Jonathan Waller ' +
-	'(described as Creative Commons Attribution; the page could not be reached, so this is unverified).';
+	"Most come from [Jonathan Waller's JLPT Resources](https://www.tanos.co.uk/jlpt/) (CC BY), the community " +
+	'lists most learning tools use, as cleaned up by [OpenJLPT](https://github.com/evanclan/OpenJLPT) (CC BY-SA 4.0). ' +
+	"Kanji Waller's lists leave out take the level of the easiest word on his lists written with them when that " +
+	'is N3 or harder (頃 and 謎 N3; a word met at N5 or N4 is met in kana). qinqin gives the remaining ones a level estimated from ' +
+	'[KANJIDIC2](https://www.edrdg.org/wiki/index.php/KANJIDIC_Project) (CC BY-SA 4.0, EDRDG): its pre-2010 ' +
+	'JLPT level where it has one, else the school grade. One correction is recorded after a teacher review: 暑 N4 ' +
+	"(Waller's lists have N1).";
 
 export const HSK30_NOTICE =
 	"This instance's operator also installed older, locally generated HSK 3.0 lists, superseded by the " +
@@ -225,36 +219,111 @@ function uniquePush(list, seen, value) {
 	}
 }
 
-/** jlptLevels reads kanjiapi.dev's jlpt.tsv: `<n>\t<kanji run>` per level. */
-function jlptLevels(text) {
-	const byLevel = new Map();
-	for (const line of text.split('\n')) {
-		if (line.trim() === '') continue;
-		const [n, run, ...rest] = line.split('\t');
-		if (rest.length > 0 || !JLPT_LEVELS.includes(n) || run === undefined) {
-			fail(`jlpt.tsv: unexpected line ${JSON.stringify(line.slice(0, 40))}`);
-		}
-		if (byLevel.has(n)) fail(`jlpt.tsv: level ${n} appears twice`);
-		byLevel.set(n, Array.from(run.trim()));
+/** jlptJSON parses one OpenJLPT level file (n5.json … n1.json): a JSON array. */
+function jlptJSON(text, file) {
+	let list;
+	try {
+		list = JSON.parse(stripBOM(text));
+	} catch (err) {
+		fail(`${file}: not JSON: ${err.message}`);
 	}
+	if (!Array.isArray(list)) fail(`${file}: want a JSON array`);
+	return list;
+}
+
+/**
+ * parseOpenJlptKanji reads OpenJLPT's data/json/kanji/n5.json … n1.json
+ * (texts keyed n5 … n1): levels holds Jonathan Waller's kanji, N5 first, in
+ * file order; supplementary maps each kanji OpenJLPT marks `supplementary`
+ * (a jōyō kanji missing from Waller's lists, which OpenJLPT places itself)
+ * to the level OpenJLPT gives it. Each record's level must match its file,
+ * and a kanji may appear once.
+ */
+export function parseOpenJlptKanji(texts) {
 	const seen = new Map();
-	return JLPT_LEVELS.map((n) => {
-		const chars = byLevel.get(n);
-		if (chars === undefined) fail(`jlpt.tsv: level ${n} is missing`);
+	const supplementary = new Map();
+	const levels = JLPT_LEVELS.map((n) => {
+		const file = `kanji/n${n}.json`;
+		if (texts[`n${n}`] === undefined) fail(`${file} is missing`);
 		const entries = [];
-		const inLevel = new Set();
-		for (const ch of chars) {
-			if (!HAN.test(ch)) fail(`jlpt.tsv: N${n} holds non-Han ${JSON.stringify(ch)}`);
-			if (seen.has(ch)) fail(`jlpt.tsv: ${ch} is in N${seen.get(ch)} and N${n}`);
-			seen.set(ch, n);
-			uniquePush(entries, inLevel, ch);
+		for (const k of jlptJSON(texts[`n${n}`], file)) {
+			const ch = k?.character;
+			if (typeof ch !== 'string' || !HAN.test(ch)) fail(`${file}: ${JSON.stringify(ch)} is not one Han character`);
+			if (k.level !== `N${n}`) fail(`${file}: ${ch} has level ${k.level}, want N${n}`);
+			if (seen.has(ch)) fail(`${file}: ${ch} is in ${seen.get(ch)} and N${n}`);
+			seen.set(ch, `N${n}`);
+			if (k.supplementary === true) supplementary.set(ch, `N${n}`);
+			else entries.push(ch);
 		}
 		return { name: `N${n}`, entries };
 	});
+	return { levels, supplementary };
 }
 
-// The gap fill of the approximate JLPT kanji pack: kanji kanjiapi.dev's list
-// leaves out get a level derived from three KANJIDIC2 fields, the old
+/**
+ * parseOpenJlptVocab reads OpenJLPT's data/json/vocab/n5.json … n1.json
+ * (texts keyed n5 … n1) into {word, reading, level, jmdictId} records, N5
+ * first, in file order (jmdictId null when OpenJLPT has none).
+ */
+export function parseOpenJlptVocab(texts) {
+	const out = [];
+	for (const n of JLPT_LEVELS) {
+		const file = `vocab/n${n}.json`;
+		if (texts[`n${n}`] === undefined) fail(`${file} is missing`);
+		for (const v of jlptJSON(texts[`n${n}`], file)) {
+			const word = typeof v?.word === 'string' ? v.word.trim() : '';
+			const reading = typeof v?.reading === 'string' ? v.reading.trim() : '';
+			if (word === '') fail(`${file}: a record without a word`);
+			if (reading === '') fail(`${file}: ${word} has no reading`);
+			if (v.level !== `N${n}`) fail(`${file}: ${word} has level ${v.level}, want N${n}`);
+			const id = v.jmdict_id;
+			if (id !== undefined && id !== null && !Number.isInteger(id)) fail(`${file}: ${word} has a non-integer jmdict_id`);
+			out.push({ word, reading, level: `N${n}`, jmdictId: id ?? null });
+		}
+	}
+	return out;
+}
+
+/** WORD_ROUTE_EASIEST is the easiest level a kanji gets from a Waller word (the teacher review of 2026-11-30). */
+export const WORD_ROUTE_EASIEST = 'N3';
+
+/** KANJI_OVERRIDES are recorded level corrections, applied last: kanji → {level, reason}. */
+export const KANJI_OVERRIDES = new Map([
+	['暑', { level: 'N4', reason: 'grade 3 and on the old 4級 list, and 暑い is an N5 word; Waller/OpenJLPT have N1 (a data gap); teacher review 2026-11-30' }]
+]);
+
+/**
+ * parseJMdictUk reads the JMdict sequence numbers of the entries with a sense
+ * usually written in kana (misc uk).
+ */
+export function parseJMdictUk(xml) {
+	const out = new Set();
+	for (const chunk of xml.split('<entry>').slice(1)) {
+		const body = chunk.slice(0, chunk.indexOf('</entry>'));
+		const seq = Number(/<ent_seq>(\d+)<\/ent_seq>/.exec(body)?.[1]);
+		if (seq && body.includes('<misc>&uk;</misc>')) out.add(seq);
+	}
+	return out;
+}
+
+/**
+ * easiestWordLevel is the easiest level of a Waller word whose written form
+ * uses the kanji, or null; a word whose JMdict entry (jmdict_id) is in `uk`
+ * (usually written in kana: 大丈夫 aside, learners meet 貼る, 無くす, 凄い as
+ * はる, なくす, すごい) does not count.
+ */
+export function easiestWordLevel(ch, vocab, uk = new Set()) {
+	let best = null;
+	for (const v of vocab) {
+		if (!v.word.includes(ch) || (v.jmdictId !== null && uk.has(v.jmdictId))) continue;
+		if (best === null || JLPT_LEVELS.indexOf(v.level.slice(1)) < JLPT_LEVELS.indexOf(best.slice(1))) best = v.level;
+	}
+	return best;
+}
+
+// The gap fill of the approximate JLPT kanji pack: kanji Waller's lists
+// leave out (and that no Waller word places, see approxJlptLevels) get a
+// level derived from three KANJIDIC2 fields, the old
 // (pre-2010) four-level <jlpt>, the school <grade> (1–6 kyōiku, 8 the rest of
 // the jōyō list, 9–10 jinmeiyō name kanji) and the newspaper <freq> rank
 // (1 = most frequent of 2,500). The thresholds below were calibrated on
@@ -263,7 +332,11 @@ function jlptLevels(text) {
 // KANJIDIC2 2026-11-11. Split: a kanji whose code point is a multiple of 5
 // is held out (449 kanji, 20.3%), the others train (1,762); each constant
 // is the best fit on the training kanji alone, ties to the lowest value.
-// `node scripts/prepare-level-packs.mjs --calibrate <upstream-dir>` prints
+// That list holds exactly Waller's 2,211 kanji at Waller's levels (checked
+// 2026-11-30 against OpenJLPT 0d1d341: the same kanji per level, in another
+// order), so the reference set and every number below are unchanged with
+// Waller's lists as the base.
+// `node scripts/prepare-level-packs.mjs --calibrate <openjlpt-dir>` prints
 // these numbers again.
 //
 // Old level 2 (739 kanji in KANJIDIC2, 733 of them in the reference list:
@@ -318,7 +391,7 @@ export const GRADE_LEVEL_MAX = [
 const OLD_LEVEL_MAP = { 4: 'N5', 3: 'N4', 1: 'N1' };
 
 /**
- * gapLevel is the level the approximate pack gives a kanji kanjiapi.dev does
+ * gapLevel is the level the approximate pack gives a kanji Waller does
  * not list, from its KANJIDIC2 fields {grade, freq, old} (null when absent),
  * or null when it stays out of the scheme: rule a, an old <jlpt> level
  * (4→N5, 3→N4, 1→N1; 2 → N3 at or below OLD2_N3_MAX_FREQ, else N2); rule b,
@@ -370,19 +443,36 @@ export function parseKanjidic2(xml) {
 }
 
 /**
- * approxJlptLevels builds the approximate N5–N1 levels: every kanji of
- * kanjiapi.dev's jlpt.tsv at its listed level, in file order, then each
- * kanji it leaves out that gapLevel places, appended to its level by
- * frequency rank (none last), then code point. added counts the appended
- * kanji by rule: old (an old <jlpt> level) and grade (the grade rule).
+ * approxJlptLevels builds the approximate N5–N1 levels from Waller's lists
+ * as OpenJLPT gives them ({levels, supplementary} of parseOpenJlptKanji and
+ * the vocab of parseOpenJlptVocab) and KANJIDIC2: every Waller kanji at its
+ * level, in file order; then, appended to their levels by frequency rank
+ * (none last), then code point, each supplementary kanji at the level of the
+ * easiest Waller word written with it (so the level comes from Waller, the
+ * OpenJLPT Ruling), skipping words usually written in kana (uk: the JMdict
+ * ids of parseJMdictUk), when that level is WORD_ROUTE_EASIEST or harder (a
+ * word met at N5/N4 is met in kana; the teacher review of 2026-11-30); every
+ * other kanji, these included when the route does not place them, as gapLevel
+ * places it. Last, each recorded override moves its kanji to the
+ * end of its level. added counts the kanji by rule: word (a Waller word
+ * level), old (an old <jlpt> level), grade (the grade rule) and override.
  */
-export function approxJlptLevels(tsv, kanjidic) {
-	const levels = jlptLevels(tsv);
+export function approxJlptLevels({ levels: waller, supplementary, vocab, uk = new Set() }, kanjidic, overrides = KANJI_OVERRIDES) {
+	const levels = waller.map((level) => ({ name: level.name, entries: [...level.entries] }));
 	const listed = new Set(levels.flatMap((level) => level.entries));
 	const gap = new Map(levels.map((level) => [level.name, []]));
-	const added = { old: 0, grade: 0 };
+	const added = { word: 0, old: 0, grade: 0, override: 0 };
+	const placed = new Set();
+	const order = levels.map((level) => level.name);
+	for (const ch of supplementary.keys()) {
+		const level = listed.has(ch) ? null : easiestWordLevel(ch, vocab, uk);
+		if (level === null || order.indexOf(level) < order.indexOf(WORD_ROUTE_EASIEST)) continue;
+		gap.get(level).push({ ch, freq: kanjidic.get(ch)?.freq ?? Infinity });
+		placed.add(ch);
+		added.word++;
+	}
 	for (const [ch, info] of kanjidic) {
-		if (listed.has(ch)) continue;
+		if (listed.has(ch) || placed.has(ch)) continue;
 		const level = gapLevel(info);
 		if (level === null) continue;
 		gap.get(level).push({ ch, freq: info.freq ?? Infinity });
@@ -392,6 +482,15 @@ export function approxJlptLevels(tsv, kanjidic) {
 		const extra = gap.get(level.name).sort((a, b) => a.freq - b.freq || a.ch.codePointAt(0) - b.ch.codePointAt(0));
 		level.entries.push(...extra.map((e) => e.ch));
 	}
+	for (const [ch, o] of overrides) {
+		const to = levels.find((level) => level.name === (typeof o === 'string' ? o : o.level));
+		if (to === undefined) fail(`kanji override ${ch}: unknown level`);
+		// An override moves a listed kanji; one the inputs do not list stays out.
+		if (!levels.some((level) => level.entries.includes(ch))) continue;
+		for (const level of levels) level.entries = level.entries.filter((e) => e !== ch);
+		to.entries.push(ch);
+		added.override++;
+	}
 	return { levels, added };
 }
 
@@ -400,13 +499,13 @@ const holdsOut = (ch) => ch.codePointAt(0) % 5 === 0;
 
 /**
  * calibrate refits OLD2_N3_MAX_FREQ and GRADE_LEVEL_MAX on the training
- * part of the reference list (exhaustive search, ties to the lowest value)
- * and returns the report lines: the fitted values and the agreement per
- * level on the training and held-out kanji.
+ * part of the reference levels (Waller's lists; exhaustive search, ties to
+ * the lowest value) and returns the report lines: the fitted values and the
+ * agreement per level on the training and held-out kanji.
  */
-export function calibrate(tsv, kanjidic) {
+export function calibrate(reference, kanjidic) {
 	const ref = [];
-	for (const level of jlptLevels(tsv)) {
+	for (const level of reference) {
 		for (const ch of level.entries) {
 			const info = kanjidic.get(ch);
 			if (info !== undefined) ref.push({ ch, level: level.name, ...info });
@@ -550,109 +649,6 @@ export function hskWordLevels(text) {
 	return { rows: rows.length, repeats, levels };
 }
 
-// A cleaned JLPT vocabulary form: kana, kanji, 々, ー and ヶ only.
-const VOCAB_FORM = /^[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}ー々ヶ]+$/u;
-const EDGE_TILDES = /^[～〜~]+|[～〜~]+$/gu;
-const HAS_TILDE = /[～〜~]/u;
-
-const KANA_READING = /^[\p{Script=Hiragana}\p{Script=Katakana}ー]+$/u;
-
-/** cleanPiece strips the list's notes, spaces and affix tildes from one piece. */
-function cleanPiece(piece) {
-	return piece
-		.replace(/[（(][^)）]*[)）]/gu, '')
-		.replace(/\s+/gu, '')
-		.replace(EDGE_TILDES, '');
-}
-
-/**
- * stripSuru reduces a する verb to its noun when the noun has two or more
- * characters (勉強する → 勉強, コピーする → コピー), which is how JMdict
- * lists them. A one-character stem keeps する: 関する, 対する and 愛する
- * are JMdict words of their own, and 関 alone is an unrelated noun.
- */
-export function stripSuru(form) {
-	return form.length >= 4 && form.endsWith('する') ? form.slice(0, -2) : form;
-}
-
-/**
- * vocabForms returns the word forms of one row of open-anki-jlpt-decks,
- * each with its reading when the row gives one, and the number of pieces
- * it dropped. Variants separated by ";" each count (足; 脚); a
- * parenthesised note goes (しまった (かん) → しまった; (かさを～) さす →
- * さす); a tilde that marks a prefix or suffix at either end goes (～円 →
- * 円, お～ → お); a piece with a tilde inside (いくら～ても, a pattern) or
- * any other character left over is dropped; a する verb with a stem of
- * two or more characters becomes its noun (stripSuru). Readings pair with
- * the pieces by position when the counts match; a single reading applies
- * to every piece (足; 脚 read あし); otherwise, or when a reading is not
- * kana, the forms go without.
- */
-export function vocabForms(expression, reading = '') {
-	const forms = [];
-	let dropped = 0;
-	const pieces = expression.split(/[;；]/u);
-	const readings = reading
-		.split(/[;；]/u)
-		.map(cleanPiece)
-		.filter((r) => r !== '');
-	for (const [i, piece] of pieces.entries()) {
-		const form = cleanPiece(piece);
-		if (form === '') continue;
-		if (HAS_TILDE.test(form) || !VOCAB_FORM.test(form)) {
-			dropped++;
-			continue;
-		}
-		let r = readings.length === pieces.length ? readings[i] : readings.length === 1 ? readings[0] : '';
-		if (!r || !KANA_READING.test(r)) r = '';
-		const stem = stripSuru(form);
-		if (stem !== form && r.endsWith('する')) r = r.slice(0, -2);
-		else if (stem !== form) r = '';
-		forms.push({ form: stem, reading: r === stem ? '' : r });
-	}
-	return { forms, dropped };
-}
-
-/** packEntry is a levels.json entry: the form, or {form, reading}. */
-function packEntry({ form, reading }) {
-	return reading ? { form, reading } : form;
-}
-
-/**
- * jlptVocabLevels reads n5.csv … n1.csv: each row's expression and
- * reading give its forms (vocabForms). A form with its reading joins only
- * the easiest level that lists it, once, in file order: one entry carries
- * one level of the scheme. The reading lets the importer pick the word
- * read so among the words written with the form (風 かぜ, not 振り ふり).
- */
-function jlptVocabLevels(texts) {
-	const seen = new Set();
-	const stats = [];
-	const levels = JLPT_LEVELS.map((n) => {
-		const name = `n${n}.csv`;
-		const rows = records(texts[name], name, ['expression', 'reading']);
-		const entries = [];
-		let dropped = 0;
-		let repeats = 0;
-		for (const row of rows) {
-			const result = vocabForms(row.expression, row.reading);
-			dropped += result.dropped;
-			for (const item of result.forms) {
-				const key = `${item.form}\t${item.reading}`;
-				if (seen.has(key)) {
-					repeats++;
-					continue;
-				}
-				seen.add(key);
-				entries.push(packEntry(item));
-			}
-		}
-		stats.push({ name: `N${n}`, rows: rows.length, forms: entries.length, dropped, repeats });
-		return { name: `N${n}`, entries };
-	});
-	return { levels, stats };
-}
-
 function sha256(buffer) {
 	return createHash('sha256').update(buffer).digest('hex');
 }
@@ -708,24 +704,40 @@ function sumsBlock(sums, files) {
 }
 
 /**
- * readJlptInputs reads kanjiapi.dev's two files from upstream (warning when
- * one differs from the pinned sum) and the bundled KANJIDIC2 from
- * <packs>/kanjidic2; a missing file fails before anything is written.
+ * readOpenJlpt reads the OpenJLPT files the level packs use (OPENJLPT_SHA256:
+ * the kanji and vocabulary lists and LICENSE) from a clone of OpenJLPT,
+ * warning when one differs from the pinned sum; a missing file fails before
+ * anything is written. It returns the file contents and their sums, keyed by
+ * their path in the clone.
  */
-async function readJlptInputs(upstream, packs) {
+export async function readOpenJlpt(dir) {
 	const files = {};
 	const sums = {};
-	for (const name of Object.keys(PINNED_SHA256)) {
+	for (const name of Object.keys(OPENJLPT_SHA256)) {
 		try {
-			files[name] = await readFile(join(upstream, name));
+			files[name] = await readFile(join(dir, name));
 		} catch (err) {
-			fail(`read ${name} from ${upstream}: ${err.message}`);
+			fail(
+				`read ${name} from ${dir} (${err.code ?? err.message}): the JLPT levels need a clone of OpenJLPT at commit ` +
+					`${OPENJLPT_COMMIT} (https://github.com/evanclan/OpenJLPT; commands in scripts/prepare-level-packs.mjs)`
+			);
 		}
 		sums[name] = sha256(files[name]);
-		if (sums[name] !== PINNED_SHA256[name]) {
-			console.warn(`prepare-level-packs: warning: ${name} differs from the pinned upstream file (sha256 ${sums[name]})`);
+		if (sums[name] !== OPENJLPT_SHA256[name]) {
+			console.warn(`warning: OpenJLPT ${name} differs from the pinned file of commit ${OPENJLPT_COMMIT.slice(0, 7)} (sha256 ${sums[name]})`);
 		}
 	}
+	const texts = (kind) => Object.fromEntries(JLPT_LEVELS.map((n) => [`n${n}`, files[`data/json/${kind}/n${n}.json`].toString('utf8')]));
+	return { files, sums, kanjiTexts: texts('kanji'), vocabTexts: texts('vocab') };
+}
+
+/**
+ * readJlptInputs reads the OpenJLPT lists (readOpenJlpt) and the bundled
+ * KANJIDIC2 from <packs>/kanjidic2; a missing file fails before anything is
+ * written.
+ */
+async function readJlptInputs(openjlpt, packs) {
+	const { files, sums, kanjiTexts, vocabTexts } = await readOpenJlpt(openjlpt);
 	const kanjidicDir = join(packs, 'kanjidic2');
 	for (const name of ['kanjidic2.xml.gz', 'LICENSE']) {
 		try {
@@ -745,96 +757,126 @@ async function readJlptInputs(upstream, packs) {
 		fail(`KANJIDIC2: ${join(kanjidicDir, 'kanjidic2.xml.gz')} is not gzip: ${err.message}`);
 	}
 	const created = /<date_of_creation>([^<]*)<\/date_of_creation>/.exec(xml)?.[1] ?? 'unknown date';
+	const jmdictPath = join(packs, 'jmdict', 'jmdict.xml.gz');
+	let jmdictXml;
+	try {
+		files['jmdict/jmdict.xml.gz'] = await readFile(jmdictPath);
+		jmdictXml = gunzipSync(files['jmdict/jmdict.xml.gz']).toString('utf8');
+	} catch (err) {
+		fail(`read ${jmdictPath} (${err.code ?? err.message}): the JLPT kanji levels need the bundled JMdict (plugins/data/jmdict) to skip words usually written in kana`);
+	}
+	sums['jmdict/jmdict.xml.gz'] = sha256(files['jmdict/jmdict.xml.gz']);
 	return {
 		files,
 		sums,
-		tsv: stripBOM(files['jlpt.tsv'].toString('utf8')),
+		waller: { ...parseOpenJlptKanji(kanjiTexts), vocab: parseOpenJlptVocab(vocabTexts), uk: parseJMdictUk(jmdictXml) },
 		kanjidic: parseKanjidic2(xml),
 		kanjidicDate: created
 	};
 }
 
 function jlptDirs(args, usage) {
-	const [upstreamArg, packsArg] = args;
-	if (upstreamArg === undefined) fail(usage);
+	const [openjlptArg, packsArg] = args;
+	if (openjlptArg === undefined) fail(usage);
 	const here = dirname(fileURLToPath(import.meta.url));
-	return { upstream: resolve(upstreamArg), packs: resolve(packsArg ?? join(here, '..', 'plugins', 'data')) };
+	return { openjlpt: resolve(openjlptArg), packs: resolve(packsArg ?? join(here, '..', 'plugins', 'data')) };
 }
 
 /** mainCalibrate prints the evaluation behind the gap-fill constants. */
 async function mainCalibrate(args) {
-	const { upstream, packs } = jlptDirs(args, 'usage: node scripts/prepare-level-packs.mjs --calibrate <upstream-dir> [<packs-dir>]');
-	const { tsv, kanjidic } = await readJlptInputs(upstream, packs);
-	for (const line of calibrate(tsv, kanjidic)) console.log(line);
+	const { openjlpt, packs } = jlptDirs(args, 'usage: node scripts/prepare-level-packs.mjs --calibrate <openjlpt-dir> [<packs-dir>]');
+	const { waller, kanjidic } = await readJlptInputs(openjlpt, packs);
+	for (const line of calibrate(waller.levels, kanjidic)) console.log(line);
 }
 
 async function mainJlpt(args) {
-	const { upstream, packs } = jlptDirs(args, 'usage: node scripts/prepare-level-packs.mjs <upstream-dir> [<packs-dir>]');
-	const { files, sums, tsv, kanjidic, kanjidicDate } = await readJlptInputs(upstream, packs);
+	const { openjlpt, packs } = jlptDirs(args, 'usage: node scripts/prepare-level-packs.mjs <openjlpt-dir> [<packs-dir>]');
+	const { files, sums, waller, kanjidic, kanjidicDate } = await readJlptInputs(openjlpt, packs);
 
-	const base = jlptLevels(tsv);
+	const base = waller.levels;
 	const listed = new Set(base.flatMap((level) => level.entries));
-	const { levels, added } = approxJlptLevels(tsv, kanjidic);
+	const { levels, added } = approxJlptLevels(waller, kanjidic);
 	const perLevel = levels.map((level, i) => `${level.name} ${base[i].entries.length} + ${level.entries.length - base[i].entries.length}`).join(', ');
 	const joyo = [...kanjidic].filter(([, k]) => k.grade !== null && k.grade <= 8);
 	const joyoMissing = joyo.filter(([ch]) => !listed.has(ch)).length;
-	const joyoPlaced = new Set(levels.flatMap((level) => level.entries));
-	const joyoLeft = joyo.filter(([ch]) => !joyoPlaced.has(ch)).length;
-	const gradeEight = [...kanjidic].filter(([ch, k]) => !listed.has(ch) && k.old === null && k.grade === 8).length;
+	const placed = new Set(levels.flatMap((level) => level.entries));
+	const joyoLeft = joyo.filter(([ch]) => !placed.has(ch)).length;
 	const nameKanji = base[base.length - 1].entries.filter((ch) => (kanjidic.get(ch)?.grade ?? 0) >= 9).length;
 	const total = levels.reduce((n, level) => n + level.entries.length, 0);
+	const viaWord = (ch) => ['N3', 'N2', 'N1'].includes(easiestWordLevel(ch, waller.vocab, waller.uk));
+	const byGap = [...placed].filter((ch) => !listed.has(ch) && !KANJI_OVERRIDES.has(ch) && !(waller.supplementary.has(ch) && viaWord(ch)));
+	const gapSupplementary = byGap.filter((ch) => waller.supplementary.has(ch)).length;
+	const gradeEight = byGap.filter((ch) => kanjidic.get(ch)?.old === null && kanjidic.get(ch)?.grade === 8).length;
 
-	const kanjiapiSource = `https://github.com/onlyskin/kanjiapi.dev (commit ${KANJIAPI_COMMIT})`;
+	const openjlptSource = `https://github.com/evanclan/OpenJLPT (commit ${OPENJLPT_COMMIT})`;
 	await writePack(join(packs, 'jlpt-kanji'), {
 		manifest: {
 			id: 'jlpt-kanji',
 			name: 'JLPT kanji (approximate)',
-			version: `kanjiapi.dev@${KANJIAPI_COMMIT.slice(0, 7)}+kanjidic2@${kanjidicDate}`,
+			version: `openjlpt@${OPENJLPT_COMMIT.slice(0, 7)}+kanjidic2@${kanjidicDate}`,
 			type: 'levels',
 			language: 'ja',
-			license: 'MIT AND CC BY-SA 4.0',
+			license: 'CC BY-SA 4.0',
 			attribution:
 				'An approximation of the JLPT N5–N1 kanji levels (the JLPT publishes no official kanji list since 2010): ' +
-				'base list kanjiapi.dev jlpt.tsv (MIT, © 2023 Iridium Szreter, provenance not stated upstream), ' +
-				'https://github.com/onlyskin/kanjiapi.dev; kanji it omits placed by qinqin (scripts/prepare-level-packs.mjs) ' +
-				'from KANJIDIC2 (CC BY-SA 4.0, © EDRDG) old JLPT level, school grade and frequency rank',
+				`levels from ${WALLER_CREDIT}, via ${OPENJLPT_CREDIT} (commit ${OPENJLPT_COMMIT.slice(0, 7)}); ` +
+				"jōyō kanji Waller's lists omit at the level of the easiest Waller word using them; other kanji placed by qinqin " +
+				'(scripts/prepare-level-packs.mjs) from KANJIDIC2 (CC BY-SA 4.0, © EDRDG) old JLPT level, school grade and frequency rank',
 			notice: JLPT_KANJI_NOTICE,
 			format: 'json'
 		},
 		unit: 'character',
 		levels,
-		license: files['kanjiapi.dev-LICENSE'],
+		license: files.LICENSE,
 		extraFiles: { 'LICENSE-KANJIDIC2': files['kanjidic2/LICENSE'] },
 		attribution: `# JLPT kanji levels (N5–N1), approximate
 
 Kanji grouped by the current JLPT levels N5 (easiest) to N1. This is an
 approximation: the Japan Foundation and JEES have published no official
 kanji list since the 2010 revision of the test, so every N5–N1 kanji list is
-an unofficial reconstruction, and this pack is one more, built by qinqin
-from two sources.
+an unofficial reconstruction. This pack follows the one most learning tools
+use, Jonathan Waller's, and fills its gaps.
 
-Base list: \`jlpt.tsv\` of kanjiapi.dev, ${kanjiapiSource}.
-Licence: MIT, Copyright 2023 Iridium Szreter. See LICENSE in this directory
-for the full text, copied verbatim from the upstream repository.
-kanjiapi.dev does not say where \`jlpt.tsv\` comes from. Every kanji it lists
-keeps its level here.
+Levels: Jonathan Waller's JLPT Resources (tanos.co.uk),
+https://www.tanos.co.uk/jlpt/, licensed CC BY. Waller's site states
+(snapshot of 2025-11-14,
+https://web.archive.org/web/20251114165345/https://www.tanos.co.uk/):
+"Everything on this site (that I'm not selling), is licenced under Creative
+Commons "BY". Basically this means... use anything here however you like
+(commercial or non-commercial), but credit my site. (A link would be nice.)"
+Every kanji on Waller's lists keeps Waller's level here.
+
+Read from OpenJLPT, ${openjlptSource}, licensed CC BY-SA 4.0 (see
+LICENSE in this directory, copied verbatim from the OpenJLPT repository):
+\`data/json/kanji/n5.json\` … \`n1.json\` (Waller's kanji, and the jōyō kanji
+Waller's lists omit, marked \`supplementary\`) and \`data/json/vocab/n5.json\`
+… \`n1.json\` (Waller's word levels). OpenJLPT's NOTICE.md credits Waller's
+lists for the level assignments.
 
 Gap fill: KANJIDIC2 (dated ${kanjidicDate}), © Electronic Dictionary Research
 and Development Group (EDRDG), https://www.edrdg.org/wiki/index.php/KANJIDIC_Project,
 licensed under CC BY-SA 4.0 (EDRDG licence statement:
 https://www.edrdg.org/edrdg/licence.html; see LICENSE-KANJIDIC2 in this
-directory, copied from the bundled kanjidic2 pack). The levels of the kanji the base list
-omits are adapted from KANJIDIC2 data and are licensed under CC BY-SA 4.0;
-the base list's levels stay under its MIT licence. Whoever redistributes
-this pack follows both: keep both notices and licence texts, and share
-changes to the derived levels under CC BY-SA 4.0.
+directory, copied from the bundled kanjidic2 pack).
 
-Compared with KANJIDIC2, the base list leaves ${joyoMissing} of the
-${joyo.length} jōyō kanji in no level, among them the common 分, 可, 無 and 的,
-and its N1 holds ${nameKanji} jinmeiyō (name) kanji such as 伊, 智, 弘 and 彦.
-\`scripts/prepare-level-packs.mjs\` places each kanji the base list omits,
+This pack is shared under CC BY-SA 4.0 (ShareAlike from OpenJLPT and
+KANJIDIC2). Whoever redistributes it keeps these credits (Waller's site with
+a link, OpenJLPT, KANJIDIC2) and shares changes under CC BY-SA 4.0.
+
+Compared with KANJIDIC2, Waller's lists leave ${joyoMissing} of the
+${joyo.length} jōyō kanji in no level, among them the common 分, 誰 and 頃,
+and Waller's N1 holds ${nameKanji} jinmeiyō (name) kanji such as 伊, 智, 弘 and 彦.
+\`scripts/prepare-level-packs.mjs\` places each kanji Waller's lists omit,
 in this order:
 
+w. A kanji OpenJLPT marks \`supplementary\` (a jōyō kanji missing from
+   Waller's lists, by OpenJLPT's count; 凄 is not jōyō) takes the level of
+   the easiest word on Waller's lists written with it when that is
+   ${WORD_ROUTE_EASIEST} or harder: a word met at N5 or N4 is met in kana, so such a kanji
+   goes by the rules below (誰, 丈, 分). Words JMdict marks as usually written
+   in kana (貼る, 無くす, 凄い) do not count. ${added.word} kanji
+   (頃, 謎, 鍋 N3; 枕, 餅 N2). The other ${gapSupplementary} go by the rules below
+   (OpenJLPT puts them at N1 or at their kana word's level).
 a. A kanji with a pre-2010 four-level JLPT level in KANJIDIC2 (\`<jlpt>\`):
    4 → N5, 3 → N4, 1 → N1; 2 → N3 when its newspaper frequency rank
    (\`<freq>\`) is ${OLD2_N3_MAX_FREQ} or better, else (or with no rank) N2.
@@ -845,144 +887,33 @@ b. Else a jōyō kanji (\`<grade>\` 1–8), by school grade:
    with no frequency rank → N1. ${added.grade} kanji.
 c. Anything else (jinmeiyō name kanji, kanji with no grade) is not listed.
 
-The thresholds were calibrated against the base list itself (its
-${listed.size} kanji are the reference; 20% held out by code point); the evaluation is recorded
-next to the constants in the script and reproduced by
-\`node scripts/prepare-level-packs.mjs --calibrate <upstream-dir>\`. Every
+The thresholds of a and b were calibrated against Waller's lists themselves
+(their ${listed.size} kanji are the reference; 20% held out by code point); the
+evaluation is recorded next to the constants in the script and reproduced by
+\`node scripts/prepare-level-packs.mjs --calibrate <openjlpt-dir>\`. Every
 reference kanji also has an old KANJIDIC2 level, so these are measurements
 on kanji like the ones rule a places, not like the ones rule b places. On
-the held-out kanji the old-level mapping agrees with the base list on about
+the held-out kanji the old-level mapping agrees with Waller on about
 four in five. The grade rule agrees on about three in five, but that was
 measured on kanji that have an old level; rule b places only kanji without
-one, ${added.grade - gradeEight === 0 ? 'all' : `${gradeEight} of ${added.grade}`} of them grade 8, mostly the 2010 jōyō additions
-(such as 誰, 頃, 俺 and 闇), all at N1. How well it does on them is
-unmeasured, and probably worse for the common ones: KANJIDIC2's frequency
-rank is newspaper data from before 2010 and under-ranks them. Treat a
-derived level as a rough guide. ${joyoLeft === 0 ? 'Every jōyō kanji now has a level.' : `${joyoLeft} jōyō kanji still have no level.`}
+one, ${gradeEight} of them grade 8 (mostly 2010 jōyō additions such as 闇
+and 鍵 that no Waller word is written with), all at N1.
+Treat a derived level as a rough guide. ${joyoLeft === 0 ? 'Every jōyō kanji now has a level.' : `${joyoLeft} jōyō kanji still have no level.`}
 
-Order: each level lists the base kanji in file order, then the added kanji
-by frequency rank (none last), then code point. ${total} kanji; levels
-(base + added): ${perLevel}.
+Recorded overrides (applied last, ${added.override}): ${[...KANJI_OVERRIDES].map(([ch, o]) => `${ch} → ${o.level} (${o.reason})`).join('; ')}.
+
+Order: each level lists Waller's kanji in OpenJLPT's file order, then the
+added kanji by frequency rank (none last), then code point. ${total} kanji;
+levels (Waller + added): ${perLevel}.
 
 Input files (SHA-256):
 
-${sumsBlock(sums, ['jlpt.tsv', 'kanjiapi.dev-LICENSE', 'kanjidic2/kanjidic2.xml.gz', 'kanjidic2/LICENSE'])}
+${sumsBlock(sums, [...Object.keys(OPENJLPT_SHA256).filter((n) => n.startsWith('data/json/kanji/') || n.startsWith('data/json/vocab/')), 'LICENSE', 'kanjidic2/kanjidic2.xml.gz', 'kanjidic2/LICENSE', 'jmdict/jmdict.xml.gz'])}
 `
 	});
 
 	console.log(`jlpt-kanji: ${total} kanji; ${countsLine(levels)}`);
-	console.log(`  base ${listed.size}; added ${added.old} by old JLPT level, ${added.grade} by grade; per level (base + added): ${perLevel}`);
-}
-
-/**
- * mainJlptVocab converts the optional, local-only JLPT vocabulary pack. It is
- * not bundled in the repository (its upstream licence chain could not be verified).
- */
-async function mainJlptVocab(args) {
-	const [vocabArg, localArg] = args;
-	if (vocabArg === undefined) {
-		fail('usage: node scripts/prepare-level-packs.mjs --jlpt-vocab <jlpt-vocab-dir> [<local-packs-dir>]');
-	}
-	const here = dirname(fileURLToPath(import.meta.url));
-	const vocabDir = resolve(vocabArg);
-	const packs = resolve(localArg ?? join(here, '..', 'plugins', 'data-local'));
-
-	const vocabFiles = {};
-	const vocabSums = {};
-	for (const name of Object.keys(PINNED_VOCAB_SHA256)) {
-		try {
-			vocabFiles[name] = await readFile(join(vocabDir, name));
-		} catch (err) {
-			fail(
-				`${name} is missing in ${vocabDir} (${err.code ?? err.message}). JLPT vocabulary is not bundled; download n5.csv … n1.csv ` +
-					'and LICENSE from https://github.com/jamsinclair/open-anki-jlpt-decks first (commands in this ' +
-					"script's header)"
-			);
-		}
-		vocabSums[name] = sha256(vocabFiles[name]);
-		if (vocabSums[name] !== PINNED_VOCAB_SHA256[name]) {
-			console.warn(`prepare-level-packs: warning: ${name} differs from the pinned upstream file (sha256 ${vocabSums[name]})`);
-		}
-	}
-	const vocabTexts = Object.fromEntries(
-		Object.entries(vocabFiles).map(([name, buffer]) => [name, stripBOM(buffer.toString('utf8'))])
-	);
-
-	const vocab = jlptVocabLevels(vocabTexts);
-
-	const vocabSource = `https://github.com/jamsinclair/open-anki-jlpt-decks (commit ${JLPT_DECKS_COMMIT})`;
-	const vocabFormCount = vocab.levels.reduce((sum, level) => sum + level.entries.length, 0);
-	const vocabStats = vocab.stats
-		.map((s) => `${s.name}: ${s.rows} rows, ${s.forms} forms, ${s.dropped} pieces dropped, ${s.repeats} repeats`)
-		.join('\n- ');
-	await writePack(join(packs, 'jlpt-words'), {
-		manifest: {
-			id: 'jlpt-words',
-			name: 'JLPT (vocabulary)',
-			version: `open-anki-jlpt-decks@${JLPT_DECKS_COMMIT.slice(0, 7)}`,
-			type: 'levels',
-			language: 'ja',
-			license: 'MIT',
-			attribution:
-				'NOT BUNDLED, local use only. ' +
-				'open-anki-jlpt-decks (MIT, © 2020 Jamie Sinclair), https://github.com/jamsinclair/open-anki-jlpt-decks — ' +
-				'unofficial N5–N1 vocabulary lists; per its README taken from chyyran/jlpt-anki-decks, based on the tanos.co.uk ' +
-				'lists (Jonathan Waller, described as CC BY; unverified, the licence chain of this pack could not be confirmed)',
-			notice: JLPT_VOCAB_NOTICE,
-			format: 'json'
-		},
-		unit: 'word',
-		levels: vocab.levels,
-		license: vocabFiles.LICENSE,
-		attribution: `# JLPT vocabulary levels (N5–N1)
-
-Japanese words grouped by JLPT level, N5 (easiest) to N1, from \`src/n5.csv\`
-… \`src/n1.csv\` of open-anki-jlpt-decks, ${vocabSource}.
-
-Licence: MIT, Copyright (c) 2020 Jamie Sinclair. See LICENSE in this
-directory for the full text, copied verbatim from the upstream repository.
-
-Status: NOT BUNDLED with qinqin, local use only. This pack was generated
-locally by the user and must not be committed or redistributed. Its upstream
-licence chain could not be verified (see Provenance).
-
-Provenance: the open-anki-jlpt-decks README says "Original deck data was
-taken from https://github.com/chyyran/jlpt-anki-decks, which were based on
-decks from tanos.co.uk". The tanos.co.uk lists are Jonathan Waller's
-unofficial JLPT lists, described as published under a Creative Commons
-Attribution (CC BY) licence; that page could not be reached when this pack
-was made, so the description is not verified here, and the MIT label of
-open-anki-jlpt-decks may not cover data derived from it. The JLPT has published
-no official vocabulary list since the 2010 revision of the test; these
-lists are reconstructions and not an official release.
-
-Conversion (\`scripts/prepare-level-packs.mjs\`): the \`expression\` column of
-each level file gives the forms. Variants separated by ";" each count;
-parenthesised notes are removed (しまった (かん) → しまった); a tilde marking a
-prefix or suffix at either end is removed (～円 → 円); a piece with a tilde
-inside (a grammar pattern such as いくら～ても) or other leftover characters is
-dropped; a する verb whose stem has two or more characters becomes its noun,
-as JMdict lists it (勉強する → 勉強), while 関する or 愛する stay whole. The
-\`reading\` column goes with each kanji form ({"form": "風", "reading": "かぜ"})
-so the importer picks the word read so (風 かぜ, not the usually-kana 振り
-ふり); readings pair with the variants by position, or one reading applies to
-all. A form with its reading keeps only the easiest level that lists it, once.
-The \`meaning\` column is not used. ${vocabFormCount} forms; levels:
-${countsLine(vocab.levels)}.
-
-- ${vocabStats}
-
-Input files (SHA-256):
-
-${sumsBlock(vocabSums, Object.keys(PINNED_VOCAB_SHA256))}
-`
-	});
-
-	console.log(`jlpt-words: ${vocabFormCount} forms; ${countsLine(vocab.levels)}`);
-	for (const s of vocab.stats) {
-		console.log(`  ${s.name}: ${s.rows} rows, ${s.dropped} pieces dropped, ${s.repeats} forms already listed (same or easier level)`);
-	}
-	console.log(`written to ${packs} (not bundled, local use only)`);
+	console.log(`  Waller ${listed.size}; added ${added.word} by a Waller word level, ${added.old} by old JLPT level, ${added.grade} by grade, ${added.override} by override; per level (Waller + added): ${perLevel}`);
 }
 
 /**
@@ -1126,7 +1057,6 @@ ${sumsBlock(sums, hskFiles)}
 async function main() {
 	const args = process.argv.slice(2);
 	if (args[0] === '--hsk') return mainHsk(args.slice(1));
-	if (args[0] === '--jlpt-vocab') return mainJlptVocab(args.slice(1));
 	if (args[0] === '--calibrate') return mainCalibrate(args.slice(1));
 	return mainJlpt(args);
 }

@@ -226,6 +226,30 @@
    }
   },
   {
+   "name": "a sentence's source names a book the archive does not have",
+   "builder": "sentence_source_unlisted_book",
+   "code": "backup_invalid",
+   "note": "#280: a source's bookId is a book of library/books.json or null"
+  },
+  {
+   "name": "a sentence's source has a malformed place",
+   "builder": "sentence_source_malformed",
+   "code": "backup_invalid",
+   "note": "#280: the live rule of reader/sentence-sources.json (kind book, chapter and paragraph >= 0, 0 <= start < end)"
+  },
+  {
+   "name": "a sentence's AI translation mark has no model",
+   "builder": "sentence_translation_ai_malformed",
+   "code": "backup_invalid",
+   "note": "#184: translationAi is {provider, model}, provider 1-64 and model 1-200 bytes (cards/read-sentence.json)"
+  },
+  {
+   "name": "an AI translation mark on a sentence without a translation",
+   "builder": "sentence_translation_ai_without_translation",
+   "code": "backup_invalid",
+   "note": "#184: a marked translation has 1 to 400 code points"
+  },
+  {
    "name": "truncated archive",
    "builder": "truncated_archive",
    "code": "backup_invalid",

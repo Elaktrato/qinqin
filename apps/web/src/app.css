@@ -113,6 +113,15 @@ body {
 	margin: 0;
 	background: var(--panel);
 	color: var(--text);
+	/* A word longer than its box breaks instead of pushing the page sideways (#296): German compounds
+	   ("Grammatikwiederholung") are wider than a 360 px heading (#144). */
+	overflow-wrap: break-word;
+}
+
+/* German headings hyphenate at syllables (the browser's hyphenation for <html lang="de">); without a dictionary the
+   overflow-wrap above still breaks the word (#144). */
+:lang(de) :is(h1, h2, h3) {
+	hyphens: auto;
 }
 
 /* Scrollbars (owner request, 2026-11-25): thin, rounded and in the theme's
@@ -203,7 +212,8 @@ body {
 	position: absolute;
 	width: 1px;
 	height: 1px;
-	margin: -1px;
+	/* No negative margin: at the left edge it would stick out of a phone's screen (#285, the 360 px guard). */
+	margin: 0;
 	padding: 0;
 	overflow: hidden;
 	clip-path: inset(50%);
@@ -404,6 +414,27 @@ label:has(> input[autocomplete='one-time-code']) {
 	input[autocomplete='one-time-code']:focus {
 		outline: 2px solid Highlight;
 		outline-offset: 2px;
+	}
+}
+
+/* The sideways-scrolling box of a table wider than a phone (#296): the table
+   scrolls inside it instead of widening the page. Positioned, so absolutely
+   positioned content (a visually hidden column label) scrolls with it. Give
+   it tabindex="0", role="region" and a label: a scrolling region is keyboard
+   reachable (WCAG 2.1.1). */
+.ui-table-scroll {
+	position: relative;
+	overflow-x: auto;
+}
+
+.ui-table-scroll:focus-visible {
+	outline: var(--focus-ring);
+	outline-offset: var(--focus-ring-offset);
+}
+
+@media (forced-colors: active) {
+	.ui-table-scroll:focus-visible {
+		outline-color: Highlight;
 	}
 }
 

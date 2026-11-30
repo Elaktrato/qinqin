@@ -5,7 +5,7 @@ key and scope (one workspace, or user-global), with the sync rules of the paged 
 the plugin data store of the retired code plugins and has **no namespace**. The server
 (`server/internal/keyed`) accepts only the key families of [`families.json`](families.json), each in its one
 scope; the shapes of the documents are pinned by the folder each family names (`notes/`, `lookups/`,
-`reader/`, `milestones/`, `goals/`, `study/`, `scheduler/`, `settings/`, `themes/`).
+`reader/`, `milestones/`, `goals/`, `study/`, `studyplan/`, `scheduler/`, `settings/`, `themes/`).
 
 | Family | Scope | Contract |
 | --- | --- | --- |
@@ -16,6 +16,7 @@ scope; the shapes of the documents are pinned by the folder each family names (`
 | `milestone:<id>` | workspace | `milestones/` |
 | `goals:workspace` | workspace | `goals/` |
 | `study-setup` | workspace | `study/` (`setup.json`) |
+| `study-plan` | workspace | `studyplan/` (`row.json`) |
 | `vacation:<ULID>` | user-global | `scheduler/` |
 | `home-layout`, `activity-view`, `widget-options`, `nav-layout` | user-global | `settings/` |
 | `appearance` | user-global | `themes/` |

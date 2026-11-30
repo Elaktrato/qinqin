@@ -1346,6 +1346,722 @@
      ]
     }
    ]
+  },
+  {
+   "name": "godan たり (#351)",
+   "surface": "聞いたり",
+   "expect": [
+    {
+     "form": "聞く",
+     "class": "v5",
+     "reasons": [
+      "listing",
+      "past"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "godan だり",
+   "surface": "読んだり",
+   "expect": [
+    {
+     "form": "読む",
+     "class": "v5",
+     "reasons": [
+      "listing",
+      "past"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ichidan たり",
+   "surface": "食べたり",
+   "expect": [
+    {
+     "form": "食べる",
+     "class": "v1",
+     "reasons": [
+      "listing",
+      "past"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "godan ったり",
+   "surface": "笑ったり",
+   "expect": [
+    {
+     "form": "笑う",
+     "class": "v5",
+     "reasons": [
+      "listing",
+      "past"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "する たり",
+   "surface": "したり",
+   "expect": [
+    {
+     "form": "する",
+     "class": "vs",
+     "reasons": [
+      "listing",
+      "past"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "来る たり",
+   "surface": "来たり",
+   "expect": [
+    {
+     "form": "来る",
+     "class": "vk",
+     "reasons": [
+      "listing",
+      "past"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "い-adjective たり",
+   "surface": "高かったり",
+   "expect": [
+    {
+     "form": "高い",
+     "class": "adj-i",
+     "reasons": [
+      "listing",
+      "past"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "negative たり",
+   "surface": "行かなかったり",
+   "expect": [
+    {
+     "form": "行かない",
+     "class": "adj-i",
+     "reasons": [
+      "listing",
+      "past"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "kana ある たり",
+   "surface": "あったり",
+   "expect": [
+    {
+     "form": "ある",
+     "class": "v5",
+     "reasons": [
+      "listing"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ゆったり is no たり form of a one-kana stem",
+   "surface": "ゆったり",
+   "expect": [],
+   "reject": [
+    "ゆう",
+    "ゆる",
+    "ゆつ"
+   ]
+  },
+  {
+   "name": "まったり is no たり form of a one-kana stem",
+   "surface": "まったり",
+   "expect": [],
+   "reject": [
+    "まつ",
+    "まう",
+    "まる"
+   ]
+  },
+  {
+   "name": "godan appearance そう (#351)",
+   "surface": "泣きそう",
+   "expect": [
+    {
+     "form": "泣く",
+     "class": "v5",
+     "reasons": [
+      "appearance",
+      "stem"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ichidan appearance そう",
+   "surface": "落ちそう",
+   "expect": [
+    {
+     "form": "落ちる",
+     "class": "v1",
+     "reasons": [
+      "appearance",
+      "stem"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "する appearance そう",
+   "surface": "勉強しそう",
+   "expect": [
+    {
+     "form": "勉強する",
+     "class": "vs",
+     "reasons": [
+      "appearance",
+      "stem"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "almost そうになる (JMdict's expression, folded)",
+   "surface": "泣きそうになった",
+   "expect": [
+    {
+     "form": "泣く",
+     "class": "v5",
+     "reasons": [
+      "past",
+      "almost",
+      "stem"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "い-adjective appearance そう",
+   "surface": "悲しそう",
+   "expect": [
+    {
+     "form": "悲しい",
+     "class": "adj-i",
+     "reasons": [
+      "appearance"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "よさそう",
+   "surface": "よさそう",
+   "expect": [
+    {
+     "form": "よい",
+     "class": "adj-i",
+     "reasons": [
+      "appearance"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "negative appearance そう",
+   "surface": "食べなさそう",
+   "expect": [
+    {
+     "form": "食べない",
+     "class": "adj-i",
+     "reasons": [
+      "appearance"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "かわいそう is not かわいい",
+   "surface": "かわいそう",
+   "expect": [],
+   "reject": [
+    "かわいい"
+   ]
+  },
+  {
+   "name": "difficulty にくい (#351)",
+   "surface": "描きにくい",
+   "expect": [
+    {
+     "form": "描く",
+     "class": "v5",
+     "reasons": [
+      "difficulty",
+      "stem"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "difficulty にくい, past",
+   "surface": "描きにくかった",
+   "expect": [
+    {
+     "form": "描く",
+     "class": "v5",
+     "reasons": [
+      "past",
+      "difficulty",
+      "stem"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ease やすい",
+   "surface": "読みやすい",
+   "expect": [
+    {
+     "form": "読む",
+     "class": "v5",
+     "reasons": [
+      "ease",
+      "stem"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ichidan ease やすい",
+   "surface": "食べやすい",
+   "expect": [
+    {
+     "form": "食べる",
+     "class": "v1",
+     "reasons": [
+      "ease",
+      "stem"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "みにくい is not 見る",
+   "surface": "みにくい",
+   "expect": [],
+   "reject": [
+    "みる"
+   ]
+  },
+  {
+   "name": "beginning 始める (#351)",
+   "surface": "切り始める",
+   "expect": [
+    {
+     "form": "切る",
+     "class": "v5",
+     "reasons": [
+      "beginning",
+      "stem"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "beginning 始める, past",
+   "surface": "切り始めた",
+   "expect": [
+    {
+     "form": "切る",
+     "class": "v5",
+     "reasons": [
+      "past",
+      "beginning",
+      "stem"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ichidan beginning 始める",
+   "surface": "食べ始めた",
+   "expect": [
+    {
+     "form": "食べる",
+     "class": "v1",
+     "reasons": [
+      "past",
+      "beginning",
+      "stem"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "finishing 終わる",
+   "surface": "読み終わった",
+   "expect": [
+    {
+     "form": "読む",
+     "class": "v5",
+     "reasons": [
+      "past",
+      "finishing",
+      "stem"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "excess すぎる",
+   "surface": "食べすぎた",
+   "expect": [
+    {
+     "form": "食べる",
+     "class": "v1",
+     "reasons": [
+      "past",
+      "excess",
+      "stem"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "excess すぎる after an い-adjective",
+   "surface": "高すぎる",
+   "expect": [
+    {
+     "form": "高い",
+     "class": "adj-i",
+     "reasons": [
+      "excess"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "humble お〜します (#351)",
+   "surface": "持ちします",
+   "expect": [
+    {
+     "form": "持つ",
+     "class": "v5",
+     "reasons": [
+      "humble",
+      "stem"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "humble お〜しました",
+   "surface": "持ちしました",
+   "expect": [
+    {
+     "form": "持つ",
+     "class": "v5",
+     "reasons": [
+      "past",
+      "humble",
+      "stem"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ichidan humble",
+   "surface": "見せします",
+   "expect": [
+    {
+     "form": "見せる",
+     "class": "v1",
+     "reasons": [
+      "humble",
+      "stem"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "an all-kanji stem is no ichidan humble form",
+   "surface": "着する",
+   "expect": [],
+   "reject": [
+    "着る"
+   ]
+  },
+  {
+   "name": "でした is the past of です (#351)",
+   "surface": "でした",
+   "expect": [
+    {
+     "form": "です",
+     "class": "cop",
+     "reasons": [
+      "past"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "する conditional たら",
+   "surface": "したら",
+   "expect": [
+    {
+     "form": "する",
+     "class": "vs",
+     "reasons": [
+      "conditional"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "いく conditional",
+   "surface": "行ったら",
+   "expect": [
+    {
+     "form": "行く",
+     "class": "v5",
+     "reasons": [
+      "conditional"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "kana くる conditional",
+   "surface": "きたら",
+   "expect": [
+    {
+     "form": "くる",
+     "class": "vk",
+     "reasons": [
+      "conditional"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "kana くる ば",
+   "surface": "くれば",
+   "expect": [
+    {
+     "form": "くる",
+     "class": "vk",
+     "reasons": [
+      "conditional"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "kana くる potential",
+   "surface": "これる",
+   "expect": [
+    {
+     "form": "くる",
+     "class": "vk",
+     "reasons": [
+      "potential"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "い-adjective conditional",
+   "surface": "高かったら",
+   "expect": [
+    {
+     "form": "高い",
+     "class": "adj-i",
+     "reasons": [
+      "conditional"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "いい よかった",
+   "surface": "よかった",
+   "expect": [
+    {
+     "form": "いい",
+     "class": "adj-ix",
+     "reasons": [
+      "past"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "かっこいい negative",
+   "surface": "かっこよくない",
+   "expect": [
+    {
+     "form": "かっこいい",
+     "class": "adj-ix",
+     "reasons": [
+      "negative"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "honorific い-stem",
+   "surface": "いらっしゃいます",
+   "expect": [
+    {
+     "form": "いらっしゃる",
+     "class": "v5aru",
+     "reasons": [
+      "polite"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "honorific い-stem, negative past",
+   "surface": "なさいませんでした",
+   "expect": [
+    {
+     "form": "なさる",
+     "class": "v5aru",
+     "reasons": [
+      "negative past",
+      "polite"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ござる polite",
+   "surface": "ございます",
+   "expect": [
+    {
+     "form": "ござる",
+     "class": "v5",
+     "reasons": [
+      "polite"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "愛する pattern negative",
+   "surface": "愛さない",
+   "expect": [
+    {
+     "form": "愛する",
+     "class": "vs-s",
+     "reasons": [
+      "negative"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "愛する pattern potential",
+   "surface": "愛せる",
+   "expect": [
+    {
+     "form": "愛する",
+     "class": "vs-s",
+     "reasons": [
+      "potential"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "a one-kana stem is no 愛する pattern",
+   "surface": "かさない",
+   "expect": [],
+   "reject": [
+    "かする"
+   ]
+  },
+  {
+   "name": "potential of a する compound",
+   "surface": "勉強できる",
+   "expect": [
+    {
+     "form": "勉強する",
+     "class": "vs",
+     "reasons": [
+      "potential"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "できる alone is not する",
+   "surface": "できる",
+   "expect": [],
+   "reject": [
+    "する"
+   ]
+  },
+  {
+   "name": "classical past of 問う",
+   "surface": "問うた",
+   "expect": [
+    {
+     "form": "問う",
+     "class": "v5u-s",
+     "reasons": [
+      "past"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "classical te-form of 問う",
+   "surface": "問うて",
+   "expect": [
+    {
+     "form": "問う",
+     "class": "v5u-s",
+     "reasons": [
+      "te-form"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "a noun ending in a stem kana is no verb stem on its own",
+   "surface": "切り",
+   "expect": [],
+   "reject": [
+    "切る"
+   ]
+  },
+  {
+   "name": "a one-kana stem takes no auxiliary",
+   "surface": "きそう",
+   "expect": [],
+   "reject": [
+    "くる",
+    "きる"
+   ]
+  },
+  {
+   "name": "a kanji stem is no humble form",
+   "surface": "勉強します",
+   "expect": [],
+   "reject": [
+    "勉強",
+    "勉強る"
+   ]
   }
  ]
 }

@@ -1,6 +1,9 @@
 package lexicon
 
-import "slices"
+import (
+	"slices"
+	"unicode"
+)
 
 // The display form rule (contract: docs/contracts/frequency/display-form.json;
 // the web's lib/entry/displayForm.ts implements the same rule).
@@ -24,8 +27,14 @@ var rareReadingFlags = []string{"rk", "ok", "ik", "sk"}
 //     of the entry's kana readings that is not search-only (sk);
 //  2. for an entry whose first sense is tagged uk (usually kana), its best
 //     kana reading;
-//  3. its best written form;
-//  4. its best kana reading (else its first kana reading), else its first
+//  3. for an entry with a kana reading whose best written form has a kanji
+//     outside the jōyō table (joyo.go; 々 is no kanji here), its best kana
+//     reading: 綺麗 → きれい, 賑やか → にぎやか, 嘘 → うそ (#350);
+//  4. its best written form; for an entry with a kana reading, the first
+//     later form without a rare flag that writes the best form's 御 as お or
+//     ご instead (晩御飯 → 晩ご飯, 御方 → お方: the honorific prefix is
+//     written in kana, #350);
+//  5. its best kana reading (else its first kana reading), else its first
 //     reading of any type, else "".
 //
 // Best is the first item without a rare flag, else the first that is not
@@ -46,7 +55,13 @@ func (e Entry) DisplayForm(listForm string) string {
 		forms[i] = flagged{f.Text, f.Flags}
 	}
 	if t, ok := best(forms, rareFormFlags, "sK"); ok {
-		return t
+		if len(kana) == 0 {
+			return t
+		}
+		if !allJoyo(t) {
+			return bestKana(kana)
+		}
+		return kanaPrefixForm(t, forms)
 	}
 	if len(kana) > 0 {
 		return bestKana(kana)
@@ -55,6 +70,49 @@ func (e Entry) DisplayForm(listForm string) string {
 		return e.Readings[0].Value
 	}
 	return ""
+}
+
+// allJoyo reports whether every Han character of s is a jōyō kanji (々
+// and other non-Han characters do not count).
+func allJoyo(s string) bool {
+	for _, r := range s {
+		if r != '々' && unicode.Is(unicode.Han, r) && !Joyo(r) {
+			return false
+		}
+	}
+	return true
+}
+
+// kanaPrefixForm is the first form of forms without a rare flag that
+// equals t except that some 御 of t is お or ご there, else t.
+func kanaPrefixForm(t string, forms []flagged) string {
+	if !slices.Contains([]rune(t), '御') {
+		return t
+	}
+	want := []rune(t)
+	for _, f := range forms {
+		if slices.ContainsFunc(f.flags, func(x string) bool { return slices.Contains(rareFormFlags, x) }) {
+			continue
+		}
+		got := []rune(f.text)
+		if len(got) != len(want) || f.text == t {
+			continue
+		}
+		same, kanaPrefix := true, false
+		for i := range want {
+			switch {
+			case got[i] == want[i]:
+			case want[i] == '御' && (got[i] == 'お' || got[i] == 'ご'):
+				kanaPrefix = true
+			default:
+				same = false
+			}
+		}
+		if same && kanaPrefix {
+			return f.text
+		}
+	}
+	return t
 }
 
 // Headword is the entry's display form without a list form (see

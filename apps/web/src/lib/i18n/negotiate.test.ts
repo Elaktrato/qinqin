@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { SUPPORTED_LANGUAGES, formatLocale, isLanguageSetting, negotiate } from './negotiate';
+import { SUPPORTED_LANGUAGES, catalogueLanguages, formatLocale, isLanguageSetting, negotiate } from './negotiate';
 
 // Unit cases beside negotiate.json and language-tags.json (contract.test.ts).
 
@@ -15,9 +15,28 @@ describe('negotiate', () => {
 		expect(negotiate([], ['en'])).toBe('en');
 		expect(negotiate(['', '*', '---'], ['en', 'de'])).toBe('en');
 	});
-	it('today only en is supported, so everything resolves to en', () => {
-		expect(SUPPORTED_LANGUAGES).toEqual(['en']);
-		expect(negotiate(['zh-TW', 'ja'], SUPPORTED_LANGUAGES)).toBe('en');
+	it('the catalogues are en, de and ja (#144, #145): a German or Japanese browser gets its language, anything else en', () => {
+		expect(SUPPORTED_LANGUAGES).toEqual(['en', 'de', 'ja']);
+		expect(negotiate(['de-AT', 'en'], SUPPORTED_LANGUAGES)).toBe('de');
+		expect(negotiate(['ja-JP', 'en'], SUPPORTED_LANGUAGES)).toBe('ja');
+		expect(negotiate(['zh-TW', 'fr'], SUPPORTED_LANGUAGES)).toBe('en');
+	});
+});
+
+describe('catalogueLanguages: the list is the catalogue files (#297)', () => {
+	it('is every messages/<tag>.json, en first, the rest sorted; notes.json and other names are not languages', () => {
+		const files = ['./messages/notes.json', './messages/ja.json', './messages/en.json', './messages/de.json', './messages/zh-Hant.json'];
+		expect(catalogueLanguages(files)).toEqual(['en', 'de', 'ja', 'zh-Hant']);
+		expect(catalogueLanguages(['./messages/README.json', './messages/EN.json', './messages/de_DE.json', './other/fr.json'])).toEqual(['en']);
+	});
+
+	it('always has en (the source catalogue), even when handed no files', () => {
+		expect(catalogueLanguages([])).toEqual(['en']);
+	});
+
+	it('a second catalogue file makes it negotiable with no other change', () => {
+		const supported = catalogueLanguages(['./messages/en.json', './messages/xx.json']);
+		expect(negotiate(['xx-YY'], supported)).toBe('xx');
 	});
 });
 

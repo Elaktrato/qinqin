@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import fixture from '../../../../../docs/contracts/frequency/display-form.json';
 import { displayForm, readingBeside, shownWritten, type DisplayEntry } from './displayForm';
+import { JOYO_KANJI, isJoyo } from './joyo';
 
 describe('displayForm (frequency/display-form.json)', () => {
 	it('is the display form rule', () => {
@@ -11,6 +12,13 @@ describe('displayForm (frequency/display-form.json)', () => {
 	it.each(fixture.cases)('$name', (c) => {
 		const listForm = 'listForm' in c ? (c.listForm as string) : undefined;
 		expect(displayForm(c as DisplayEntry, listForm)).toBe(c.expected);
+	});
+
+	it('uses the fixture\'s jōyō list (#350)', () => {
+		expect(JOYO_KANJI).toBe(fixture.joyo);
+		expect([...JOYO_KANJI]).toHaveLength(2140);
+		expect(isJoyo('麗')).toBe(true);
+		expect(isJoyo('綺')).toBe(false);
 	});
 
 	it('reads missing flags and tags as none', () => {

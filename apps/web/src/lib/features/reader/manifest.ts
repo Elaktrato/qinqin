@@ -4,6 +4,8 @@
 import { t } from '$lib/i18n';
 import type { FeatureDef } from '$lib/features';
 import ReadingTimeWidget from '$lib/widgets/ReadingTimeWidget.svelte';
+import ReadNextWidget from './readNext/ReadNextWidget.svelte';
+import { wordCountsSupported } from './wordsPanel';
 
 export const readerDef: FeatureDef = {
 	widgets: [
@@ -19,6 +21,21 @@ export const readerDef: FeatureDef = {
 			size: 'normal',
 			surfaces: ['stats', 'home'],
 			component: ReadingTimeWidget
+		},
+		{
+			// Optional (#183): not in the default layout.
+			id: 'read-next',
+			get title() {
+				return t('reader.readNext.widget.title');
+			},
+			get description() {
+				return t('reader.readNext.widget.description');
+			},
+			owner: 'reader',
+			size: 'normal',
+			appliesTo: wordCountsSupported,
+			surfaces: ['home'],
+			component: ReadNextWidget
 		}
 	]
 };
