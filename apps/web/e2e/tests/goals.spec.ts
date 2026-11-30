@@ -4,6 +4,7 @@
 
 import { expect, test } from '../support/fixtures';
 import { PHONE, expectNoSidewaysScroll } from '../support/layout';
+import { putRow } from '../support/study';
 
 test.use({ viewport: PHONE, hasTouch: true, isMobile: true });
 
@@ -12,7 +13,7 @@ type GoalsRow = { history: { metric: string | null; target: number | null }[]; o
 test('a learner adds a second daily goal, sees it on Home, makes it the main goal and removes the other', async ({ page, learner }) => {
 	const ws = learner.workspaces.zh;
 	await page.addInitScript((id) => localStorage.setItem('qinqin.workspace', String(id)), ws);
-	await learner.api.call('PUT', `/api/rows/goals:workspace?workspace=${ws}`, {
+	await putRow(learner, ws, 'goals:workspace', {
 		version: 1,
 		showStreak: true,
 		history: [{ from: '2026-01-01', metric: 'flashcards:new', target: 5 }]

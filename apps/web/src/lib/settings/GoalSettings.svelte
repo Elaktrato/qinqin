@@ -11,7 +11,7 @@
 	import { onContextStale } from '$lib/studycore/currentContext';
 	import { effectiveLimits } from '$lib/studycore/limits';
 	import { saveGoals } from '$lib/studycore/commands/keyed';
-	import { getStudyData } from '$lib/studycore/data';
+	import { getStudyData, onStudyChange, touches } from '$lib/studycore/data';
 	import {
 		formFrom,
 		limitHint,
@@ -121,6 +121,39 @@
 
 	$effect(() => {
 		void load(workspaceId);
+	});
+
+	/**
+	 * follow: the goals row as the study cache holds it now, after a pull round
+	 * changed this workspace's rows — a row written in the second of the load
+	 * arrives only with the next round (docs/contracts/sync), or another tab or
+	 * device wrote it. The main form follows unless something is typed in it;
+	 * the other goals' forms remount on their own key when their goal changed.
+	 */
+	async function follow(workspace: number): Promise<void> {
+		if (!loaded || busy || workspace !== loadedFor) return;
+		const mine = ++seq;
+		try {
+			const data = await getStudyData(session.study, workspace);
+			if (mine !== seq || workspace !== loadedFor) return;
+			const shown = formFrom(row, today);
+			const untouched = form.metric === shown.metric && form.target === shown.target && form.showStreak === shown.showStreak;
+			const goals = data.goals ?? null;
+			newer = goals === 'newer';
+			row = goals === 'newer' ? null : goals;
+			newLimit = effectiveLimits(data.limits?.workspace ?? null, null).new;
+			if (untouched) form = formFrom(row, today);
+		} catch {
+			// A failed re-read keeps what is shown; the next round tries again.
+		}
+	}
+
+	$effect(() => {
+		const id = workspaceId;
+		if (id === null) return;
+		return onStudyChange(session.study, (changed) => {
+			if (touches(changed, id)) void follow(id);
+		});
 	});
 
 	async function write(next: GoalsRow | null, done = t('common.state.saved')): Promise<boolean> {

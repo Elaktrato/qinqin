@@ -11,7 +11,7 @@
 import type { Page } from '@playwright/test';
 import { expect, test } from '../support/fixtures';
 import { PHONE, expectNoSidewaysScroll, sidewaysOverflow } from '../support/layout';
-import { addBook, addCards } from '../support/study';
+import { addBook, addCards, putRow } from '../support/study';
 import { ulid } from '../support/api';
 import { interfaceLang, msg, msgPattern } from '../support/messages';
 
@@ -519,7 +519,7 @@ test('five daily goals fit a 360 px phone: the list on Home, the forms in Settin
 	const ws = learner.workspaces.zh;
 	await page.addInitScript((id) => localStorage.setItem('qinqin.workspace', String(id)), ws);
 	const slot = (id: string, metric: string, target: number) => ({ id, history: [{ from: '2026-01-01', metric, target }] });
-	await learner.api.call('PUT', `/api/rows/goals:workspace?workspace=${ws}`, {
+	await putRow(learner, ws, 'goals:workspace', {
 		version: 1,
 		showStreak: true,
 		history: [{ from: '2026-01-01', metric: 'activity:review', target: 9999 }],
