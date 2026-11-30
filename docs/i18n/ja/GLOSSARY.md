@@ -283,3 +283,13 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font/licence names stay as they are. Pu
 | lapses (column, filter) | 忘却回数 (lower limit: 下限; phone row: 忘却 #回) | |
 | cram these cards (#303 hook in the browser) | このカードを集中練習 | |
 | ascending / descending | 昇順 / 降順 | |
+
+## Leeches (#66)
+
+| English | Japanese | Note |
+|---|---|---|
+| leech / leeches | リーチ | Anki JP; the view and the filter: リーチ, リーチのみ |
+| the tag “leech” | 「leech」タグ | the stored tag value stays English in 「」; 「leech」タグを付ける |
+| lapse (in the leech settings) | 忘却 (threshold label: リーチとみなす忘却回数; option: #回) | a lapse is もう一度 on a card already reviewed |
+| tag it and suspend it | 「leech」タグを付けて出題を停止する | suspend = 出題停止 (#302) |
+| cards (count) | カード#枚 | as the rest of the catalogue |

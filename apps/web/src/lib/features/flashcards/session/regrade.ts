@@ -6,7 +6,7 @@
 
 import type { FlowItem } from './cardFlow';
 import { MAX_RESHOWS, REQUEUE_GAP } from './requeue';
-import type { AnswerEvent, ReviewGrade } from '$lib/studycore/types';
+import type { AnswerEvent, ReviewGrade, StudyCard } from '$lib/studycore/types';
 import type { SaladTier } from '$lib/exercises/wordSalad';
 
 /** Graded showings Back can reach (spec Ruling: bounded, more than anyone scrolls back). */
@@ -28,6 +28,12 @@ export interface GradedStep<S = unknown> {
 	finishedAt: number;
 	/** The live recorded review (after a change: the replacement); null for practice. */
 	review: AnswerEvent | null;
+	/**
+	 * Set when this answer made the card a leech and the rule wrote it (#66):
+	 * the stored rows and the page's copy as they were, so a changed grade
+	 * can undo it.
+	 */
+	leech?: { before: StudyCard[]; card: StudyCard };
 	/** The Word Salad tier of the showing; a re-show keeps it. */
 	tier?: SaladTier;
 	/** The page's resolved card, shown without replaying the exercise. */

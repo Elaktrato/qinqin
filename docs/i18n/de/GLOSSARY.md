@@ -34,7 +34,7 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font names stay as they are.
 | schedule (the cards' due dates) | der Wiederholungsplan | „Dein Wiederholungsplan bleibt, wie er ist.“ Flashcards only; a drill item's own schedule and the vacation hint stay „Zeitplan“; not „Lernplan“ (= the study plan); scheduling settings = „Zeitplanung“ |
 | Count these as real reviews | Als echte Wiederholungen zählen | |
 | suspend / unsuspend / suspended (a card out of every session, #302) | aussetzen / wieder aufnehmen / ausgesetzt | Anki DE „Aussetzen“; keeps it apart from bury = „zurückstellen“ (until tomorrow). |
-| leech | die Problemkarte | Anki DE „Lästling/Egel“ is opaque; „Problemkarte“ says what it is. (Not used in the catalogue yet.) |
+| leech | die Problemkarte | Anki DE „Lästling/Egel“ is opaque; „Problemkarte“ says what it is. Used since #66 (see Leeches). |
 | Again / Hard / Good / Easy | Nochmal / Schwer / Gut / Einfach | Anki DE grade buttons |
 | grade (verb) | bewerten | „Karte selbst bewerten“ |
 | streak | die Serie | as Duolingo DE; „day streak“ = „Tage in Folge“, „goal streak“ = „Zielserie“. Short and established. |
@@ -250,3 +250,13 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font names stay as they are.
 | lapses (filter legend) | Wie oft vergessen (column: Vergessen; count: „3× vergessen“) | |
 | cram these cards (#303 hook in the browser) | Diese Karten pauken | |
 | stability / difficulty (FSRS) | die Stabilität / die Schwierigkeit | |
+
+## Leeches (#66)
+
+| English | German | Note |
+|---|---|---|
+| leech / leeches (a card forgotten again and again) | die Problemkarte / die Problemkarten | not Anki DE „Lästling“; the view and the filter: „Problemkarten“, „Nur Problemkarten“ |
+| the tag “leech” | der Tag „leech“ | the stored tag value stays English and in „…“; „mit dem Tag „leech“ versehen“ |
+| lapse (in the leech settings) | vergessen („8× vergessen“; „wie oft du eine Karte vergessen hast“) | as the browser's lapses; a lapse is a „Nochmal“ on a card already reviewed |
+| A card is a leech after N lapses | Problemkarte ab „N× vergessen“ | label + option read as one phrase |
+| tag it and suspend it | mit dem Tag „leech“ versehen und aussetzen | suspend = aussetzen (#302) |
