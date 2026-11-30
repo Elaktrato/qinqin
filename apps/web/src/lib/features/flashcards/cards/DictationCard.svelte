@@ -361,7 +361,7 @@
 		text-align: center;
 	}
 	.entry.right :global(input) {
-		border-bottom: 2px solid var(--good);
+		border-bottom-color: var(--good);
 	}
 	.feedback {
 		display: inline-flex;

@@ -14,6 +14,7 @@ import { PHONE, expectNoSidewaysScroll, sidewaysOverflow } from '../support/layo
 import { addBook, addCards, putRow } from '../support/study';
 import { ulid } from '../support/api';
 import { interfaceLang, msg, msgPattern } from '../support/messages';
+import { fakeVoice } from '../support/voice';
 
 test.use({ viewport: PHONE, hasTouch: true, isMobile: true });
 // Many pages per test: a longer hang backstop than the suite's 60 s.
@@ -205,6 +206,37 @@ test('a listening card without a sound, its answer and the deck switches fit a 3
 		await page.getByRole('button', { name: msg('flashcards.card.showAnswer') }).click();
 		await expect(page.getByText('water')).toBeVisible();
 		await expectNoSidewaysScroll(page, '/study/session (listening, answer)');
+	});
+});
+
+test('a dictation card, its marked answer and its settings fit a 360 px phone (#229)', async ({ page, learner }) => {
+	// A stand-in voice, so the card shows its field; a wrong answer shows the longest answer, the character marks.
+	await fakeVoice(page, true);
+	await addCards(
+		learner,
+		'ja',
+		[
+			{ kind: 'vocab', written: '水', reviewedDaysAgo: 3 },
+			{ kind: 'dictation', written: '水' }
+		],
+		['dictation']
+	);
+	await test.step('/study/session with a dictation card', async () => {
+		await page.goto('/study');
+		await page.getByRole('dialog', { name: msg('study.modal.title') }).getByRole('button', { name: msg('study.summary.start') }).click();
+		const field = page.getByRole('textbox', { name: msg('flashcards.dictation.field') });
+		await expect(field).toBeVisible();
+		await expect(page.getByRole('button', { name: msg('flashcards.dictation.slower') })).toBeVisible();
+		await expectNoSidewaysScroll(page, '/study/session (dictation, front)');
+		await field.fill('氷水');
+		await field.press('Enter');
+		await expect(page.getByTestId('dictation-marks')).toBeVisible();
+		await expectNoSidewaysScroll(page, '/study/session (dictation, marked answer)');
+	});
+	await test.step('Settings > Study > Dictation', async () => {
+		await open(page, '/settings?tab=study');
+		await expect(page.getByRole('heading', { name: msg('settings.dictation.title') })).toBeVisible();
+		await expectNoSidewaysScroll(page, '/settings study (dictation)');
 	});
 });
 
