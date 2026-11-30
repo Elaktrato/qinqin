@@ -5,7 +5,9 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## #303 — review ahead and cram: practice events (contract 58, renumber on merge)
+## #303 — review ahead and cram: practice events (contract 58)
+
+Renumber on merge: contracts 55–57 (#306, #305, #304) run in parallel.
 
 - **New event type `practice`** (`events/README.md`, Event types and Payloads): an answer in a review-ahead or cram
   session, `{cardId, mode, grade, session: "ahead" | "cram", meta?, replaces?}`. No scheduler reads it; a client
