@@ -84,7 +84,7 @@ list itself (`docs/contracts/topics/topics.json`, ids and scopes) is the project
 
 The MIT licence of the code does **not** cover the bundled data. Dictionaries, frequency lists, stroke data,
 fonts, audio and the other third-party sources (CC-CEDICT, JMdict, KANJIDIC2, KanjiVG, Unihan, Jiten,
-Kanji alive, OpenMoji and more) stay under their own licences, which differ from pack to pack (several are
+Kanji alive, OpenMoji, OpenJLPT and more) stay under their own licences, which differ from pack to pack (several are
 CC BY-SA, which asks for share-alike). They are listed, with links and pinned versions, in
 [`docs/sources.md`](docs/sources.md) and on the app's Sources page, and each pack carries its licence text
 and an `ATTRIBUTION.md` in `plugins/data/<pack>/`.
@@ -100,6 +100,17 @@ ranks and JMdict, it is shared under **CC BY-SA 4.0**, not under the project's C
 adapted into a CC BY-SA 4.0 work), and keeps the credits of its inputs and kanjiapi.dev's MIT notice
 (`LICENSE-kanjiapi.dev`). It is a levels pack served on its own, so no CC BY pack embeds it (a course pack refers to
 it by pack id). See `docs/sources.md`, "JLPT words (approximate)".
+
+### OpenJLPT's grammar points (`ja-grammar-openjlpt`): CC BY-SA 4.0
+
+`plugins/data/ja-grammar-openjlpt` holds the 526 grammar points of [OpenJLPT](https://github.com/evanclan/OpenJLPT)
+(the OpenJLPT contributors' original writing, CC BY-SA 4.0), converted by `scripts/build-openjlpt-grammar.mjs`. It is an
+adaptation and stays under **CC BY-SA 4.0**, with OpenJLPT's licence text and credit. It is a pack of its own on
+purpose: OpenJLPT text is never merged into `ja-grammar`, which would put the project's own CC BY 4.0 lessons under
+ShareAlike. The pack only points at `ja-grammar` lessons by id (`sameAs`, from `scripts/openjlpt-grammar/overlaps.tsv`,
+CC BY 4.0, `scripts/openjlpt-grammar/NOTICE`); the Grammar page shows the two packs side by side, each with its own
+credit, as it shows any two packs. Like the other BY-SA packs it is served by the running server, never compiled into
+the binary or the web build. See `docs/sources.md`, "Japanese grammar points (OpenJLPT)".
 
 ### Pictures (OpenMoji and Mulberry Symbols)
 
