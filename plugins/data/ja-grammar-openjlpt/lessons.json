@@ -223,9 +223,7 @@
       "title": "〜に（destination）",
       "summary": "to; into (the destination of movement)",
       "pattern": [
-        "Noun + に + 行く",
-        "来る",
-        "帰る"
+        "Noun + に + 行く / 来る / 帰る"
       ],
       "body": [
         "Close in meaning to へ. に puts the focus on the arrival point, へ on the direction."
@@ -266,8 +264,7 @@
       "title": "〜に（place of existence）",
       "summary": "in; at; on (where someone or something is)",
       "pattern": [
-        "Noun + に + ある",
-        "いる"
+        "Noun + に + ある / いる"
       ],
       "body": [
         "Used with ある, いる and 住む. For the place where an action happens (eat, study, play), use で instead."
@@ -2602,10 +2599,7 @@
       "title": "〜でしょう",
       "summary": "probably; I think; ..., right?",
       "pattern": [
-        "Verb-plain",
-        "i-Adj",
-        "na-Adj",
-        "Noun + でしょう"
+        "Verb-plain / i-Adj / na-Adj / Noun + でしょう"
       ],
       "body": [
         "Typical of weather forecasts. Said with rising intonation, it asks the listener to agree. Plain form: だろう (N4)."
@@ -2646,9 +2640,7 @@
       "title": "〜くなる / 〜になる",
       "summary": "become; get; turn",
       "pattern": [
-        "i-Adj-ku + なる",
-        "na-Adj + になる",
-        "Noun + になる"
+        "i-Adj-ku + なる / na-Adj + になる / Noun + になる"
       ],
       "body": [
         "いい becomes よくなる. Often used in the past to describe a change that has happened: 大きくなりました."
@@ -3200,7 +3192,7 @@
           "text": "トイレはあそこです。",
           "reading": "",
           "translation": "The restroom is over there.",
-          "focus": "そこ",
+          "focus": "あそこ",
           "distractors": []
         },
         {
@@ -3251,7 +3243,7 @@
           "text": "先週見た映画はおもしろくなかったです。",
           "reading": "せんしゅうみたえいがはおもしろくなかったです。",
           "translation": "The movie I saw last week wasn't interesting.",
-          "focus": "かった",
+          "focus": "くなかった",
           "distractors": []
         }
       ],
@@ -3265,10 +3257,7 @@
       "title": "〜な（na-adjective）",
       "summary": "na-adjectives: take な before a noun and です or だ at the end of a sentence",
       "pattern": [
-        "na-Adj + な + Noun",
-        "na-Adj + です",
-        "na-Adj + ではありません",
-        "na-Adj + でした"
+        "na-Adj + な + Noun / na-Adj + です / na-Adj + ではありません / na-Adj + でした"
       ],
       "body": [
         "Before a noun, add な: 静かな部屋. At the end of a sentence they change like nouns. きれい and きらい end in い but are な-adjectives."
@@ -3309,9 +3298,7 @@
       "title": "〜くて / 〜で",
       "summary": "and (linking adjectives or nouns)",
       "pattern": [
-        "i-Adj-ku + て",
-        "na-Adj + で",
-        "Noun + で"
+        "i-Adj-ku + て / na-Adj + で / Noun + で"
       ],
       "body": [
         "いい becomes よくて. Join qualities that point the same way (both good or both bad); for a contrast, use が instead."
@@ -3841,10 +3828,7 @@
       "title": "〜とき",
       "summary": "when; at the time when",
       "pattern": [
-        "Verb-plain",
-        "i-Adj",
-        "na-Adj + な",
-        "Noun + の + とき"
+        "Verb-plain / i-Adj / na-Adj + な / Noun + の + とき"
       ],
       "body": [
         "The verb's tense shows the order: 行くとき means before or on the way (the going isn't finished yet); 行ったとき means after arriving. Often written 時 in kanji."
@@ -3882,9 +3866,7 @@
       "title": "〜間 / 〜間に",
       "summary": "while; during (the whole time); at some point during",
       "pattern": [
-        "Verb-te + いる",
-        "Verb-dict",
-        "Noun + の + 間（に）"
+        "Verb-te + いる / Verb-dict / Noun + の + 間（に）"
       ],
       "body": [
         "Reading: 〜あいだ / 〜あいだに",
@@ -3926,9 +3908,7 @@
       "title": "〜そうだ（appearance）",
       "summary": "looks like; seems; looks about to",
       "pattern": [
-        "Verb-stem",
-        "i-Adj stem",
-        "na-Adj + そうだ"
+        "Verb-stem / i-Adj stem / na-Adj + そうだ"
       ],
       "body": [
         "A judgment from what you see. いい → よさそう, ない → なさそう. Not used with adjectives for plainly visible traits (赤い, かわいい); かわいそう means 'pitiful'."
@@ -3969,10 +3949,7 @@
       "title": "〜そうだ（hearsay）",
       "summary": "I heard that; they say that",
       "pattern": [
-        "Verb-plain",
-        "i-Adj + そうだ",
-        "na-Adj + だ + そうだ",
-        "Noun + だ + そうだ"
+        "Verb-plain / i-Adj + そうだ / na-Adj + だ + そうだ / Noun + だ + そうだ"
       ],
       "body": [
         "Attaches to full plain forms, unlike the 'looks like' そうだ, which attaches to stems. It has no past or negative form."
@@ -4013,10 +3990,7 @@
       "title": "〜らしい（hearsay/conjecture）",
       "summary": "apparently; it seems; I hear",
       "pattern": [
-        "Verb-plain",
-        "i-Adj",
-        "na-Adj",
-        "Noun + らしい"
+        "Verb-plain / i-Adj / na-Adj / Noun + らしい"
       ],
       "body": [
         "Based on something heard or read, so the speaker sounds a little detached. The 'typical of' らしい (男らしい) is a separate N3 point."
@@ -4057,10 +4031,7 @@
       "title": "〜ようだ",
       "summary": "it seems; it appears (judging from evidence)",
       "pattern": [
-        "Verb-plain",
-        "i-Adj + ようだ",
-        "na-Adj + な + ようだ",
-        "Noun + の + ようだ"
+        "Verb-plain / i-Adj + ようだ / na-Adj + な + ようだ / Noun + の + ようだ"
       ],
       "body": [
         "A somewhat formal way to state a judgment from what you observe or feel; みたいだ is the casual equivalent. The 'like, as if' use is covered at N3."
@@ -4101,10 +4072,7 @@
       "title": "〜みたい",
       "summary": "seems like; looks like; like (casual)",
       "pattern": [
-        "Verb-plain",
-        "i-Adj",
-        "na-Adj",
-        "Noun + みたい"
+        "Verb-plain / i-Adj / na-Adj / Noun + みたい"
       ],
       "body": [
         "Casual equivalent of ようだ. It attaches directly to nouns and na-adjectives (静かみたい) without な or の. Before a noun it becomes みたいな."
@@ -4145,9 +4113,7 @@
       "title": "〜すぎる",
       "summary": "too; too much; excessively",
       "pattern": [
-        "Verb-stem",
-        "i-Adj stem",
-        "na-Adj + すぎる"
+        "Verb-stem / i-Adj stem / na-Adj + すぎる"
       ],
       "body": [
         "Conjugates like a Group 2 verb (すぎた, すぎて). いい → よすぎる, and the adjective ない → なさすぎる."
@@ -4266,8 +4232,7 @@
       "title": "〜つもり",
       "summary": "intend to; plan to",
       "pattern": [
-        "Verb-dict",
-        "Verb-nai + つもり"
+        "Verb-dict / Verb-nai + つもり"
       ],
       "body": [
         "States a firm personal intention. 〜つもりはない means 'have no intention of'. Asking a superior 〜つもりですか can sound blunt."
@@ -4351,8 +4316,7 @@
       "title": "〜ことにする",
       "summary": "decide to",
       "pattern": [
-        "Verb-dict",
-        "Verb-nai + ことにする"
+        "Verb-dict / Verb-nai + ことにする"
       ],
       "body": [
         "A decision made by the speaker; compare 〜ことになる. 〜ことにしている (N3) means 'make it a rule to'."
@@ -4393,8 +4357,7 @@
       "title": "〜ことになる",
       "summary": "it has been decided that; it turns out that",
       "pattern": [
-        "Verb-dict",
-        "Verb-nai + ことになる"
+        "Verb-dict / Verb-nai + ことになる"
       ],
       "body": [
         "Presents a decision as made by others or by circumstances. People also use it for their own decisions to sound less assertive."
@@ -4477,8 +4440,7 @@
       "title": "〜える / 〜られる（potential）",
       "summary": "can; be able to (potential form)",
       "pattern": [
-        "Verb-dict (Group 1: final u → e) + る",
-        "Verb-nai stem + られる (Group 2)"
+        "Verb-dict (Group 1: final u → e) + る / Verb-nai stem + られる (Group 2)"
       ],
       "body": [
         "Irregular: する → できる, 来る → 来られる. The object often takes が instead of を. In casual speech Group 2 verbs often drop ら (見れる)."
@@ -4573,7 +4535,7 @@
           "text": "母は毎日弟に野菜を食べさせる。",
           "reading": "はははまいにちおとうとにやさいをたべさせる。",
           "translation": "My mother makes my little brother eat vegetables every day.",
-          "focus": "せる",
+          "focus": "させる",
           "distractors": []
         },
         {
@@ -4645,8 +4607,7 @@
       "title": "〜おう / 〜よう",
       "summary": "let's (casual); I'll (volitional form)",
       "pattern": [
-        "Verb-dict (Group 1: final u → o) + う",
-        "Verb-stem + よう (Group 2)"
+        "Verb-dict (Group 1: final u → o) + う / Verb-stem + よう (Group 2)"
       ],
       "body": [
         "Irregular: する → しよう, 来る → 来よう. The plain equivalent of 〜ましょう."
@@ -4729,8 +4690,7 @@
       "title": "〜え / 〜ろ",
       "summary": "do it! (imperative form; blunt command)",
       "pattern": [
-        "Verb-dict (Group 1: final u → e)",
-        "Verb-stem + ろ (Group 2)"
+        "Verb-dict (Group 1: final u → e) / Verb-stem + ろ (Group 2)"
       ],
       "body": [
         "Irregular: する → しろ, 来る → 来い, くれる → くれ. Very blunt; heard mainly from men, on signs, in emergencies and in cheering (がんばれ)."
@@ -4844,10 +4804,7 @@
       "title": "〜ば",
       "summary": "if",
       "pattern": [
-        "Verb-ba",
-        "i-Adj stem + ければ",
-        "na-Adj + なら",
-        "Noun + なら"
+        "Verb-ba / i-Adj stem + ければ / na-Adj + なら / Noun + なら"
       ],
       "body": [
         "Focuses on the condition needed for a result. When the main clause is a request or invitation, たら is usually more natural unless the ば-clause is a state (ある, いる, adjectives)."
@@ -4888,10 +4845,7 @@
       "title": "〜たら",
       "summary": "if; when; after",
       "pattern": [
-        "Verb-ta + ら",
-        "i-Adj stem + かったら",
-        "na-Adj + だったら",
-        "Noun + だったら"
+        "Verb-ta + ら / i-Adj stem + かったら / na-Adj + だったら / Noun + だったら"
       ],
       "body": [
         "The most versatile conditional and very common in speech. With events certain to happen it means 'when/after'."
@@ -4932,10 +4886,7 @@
       "title": "〜なら",
       "summary": "if (it's the case that); if you're talking about",
       "pattern": [
-        "Verb-plain",
-        "i-Adj",
-        "na-Adj",
-        "Noun + なら"
+        "Verb-plain / i-Adj / na-Adj / Noun + なら"
       ],
       "body": [
         "Takes up what the listener said or a situation assumed to be true, then gives advice or an opinion. Unlike たら, the main action can come before the なら-clause."
@@ -4976,11 +4927,7 @@
       "title": "〜と（conditional）",
       "summary": "when; if; whenever (natural or automatic result)",
       "pattern": [
-        "Verb-dict",
-        "Verb-nai",
-        "i-Adj + と",
-        "na-Adj + だ + と",
-        "Noun + だ + と"
+        "Verb-dict / Verb-nai / i-Adj + と / na-Adj + だ + と / Noun + だ + と"
       ],
       "body": [
         "For natural results, how machines work, directions and habits. The main clause cannot be a request, wish or invitation."
@@ -5021,10 +4968,7 @@
       "title": "〜ても / 〜でも",
       "summary": "even if; even though",
       "pattern": [
-        "Verb-te + も",
-        "i-Adj-ku + ても",
-        "na-Adj + でも",
-        "Noun + でも"
+        "Verb-te + も / i-Adj-ku + ても / na-Adj + でも / Noun + でも"
       ],
       "body": [
         "With question words or いくら it means 'no matter ...' (何を食べても, いくら待っても)."
@@ -5065,10 +5009,7 @@
       "title": "〜のに（although）",
       "summary": "although; even though (with surprise or dissatisfaction)",
       "pattern": [
-        "Verb-plain",
-        "i-Adj + のに",
-        "na-Adj + な + のに",
-        "Noun + な + のに"
+        "Verb-plain / i-Adj + のに / na-Adj + な + のに / Noun + な + のに"
       ],
       "body": [
         "Carries surprise, disappointment or complaint. The main clause cannot be a request or intention; use けど or ても there."
@@ -5109,8 +5050,7 @@
       "title": "〜のに（purpose）",
       "summary": "for; in order to (with use, time or cost)",
       "pattern": [
-        "Verb-dict + のに",
-        "Noun + に"
+        "Verb-dict + のに / Noun + に"
       ],
       "body": [
         "Usually followed by words like 使う, いい, 便利, 必要 or かかる. With a noun, just に is used (旅行に便利)."
@@ -5148,10 +5088,7 @@
       "title": "〜ので",
       "summary": "because; since",
       "pattern": [
-        "Verb-plain",
-        "i-Adj + ので",
-        "na-Adj + な + ので",
-        "Noun + な + ので"
+        "Verb-plain / i-Adj + ので / na-Adj + な + ので / Noun + な + ので"
       ],
       "body": [
         "Sounds softer and more objective than から, so it is preferred when giving reasons politely or apologizing."
@@ -5192,10 +5129,7 @@
       "title": "〜て（reason）",
       "summary": "because; so (cause of a feeling or state)",
       "pattern": [
-        "Verb-te",
-        "i-Adj stem + くて",
-        "na-Adj + で",
-        "Noun + で"
+        "Verb-te / i-Adj stem + くて / na-Adj + で / Noun + で"
       ],
       "body": [
         "The second part is usually a feeling, a potential form or a result, not a request or intention (use から or ので for those). Negative: 〜なくて (会えなくて寂しい)."
@@ -5233,10 +5167,7 @@
       "title": "〜し",
       "summary": "and what's more; and besides (listing reasons)",
       "pattern": [
-        "Verb-plain",
-        "i-Adj + し",
-        "na-Adj + だ + し",
-        "Noun + だ + し"
+        "Verb-plain / i-Adj + し / na-Adj + だ + し / Noun + だ + し"
       ],
       "body": [
         "Lists several reasons or points. A single し hints that there are other reasons too."
@@ -5319,9 +5250,7 @@
       "title": "〜ために",
       "summary": "in order to; for (the sake of); because of",
       "pattern": [
-        "Verb-dict",
-        "Verb-ta",
-        "Noun + の + ために"
+        "Verb-dict / Verb-ta / Noun + の + ために"
       ],
       "body": [
         "For purpose, the verb must be something the subject can control (compare 〜ように). The 'because of' use sounds fairly formal."
@@ -5363,8 +5292,7 @@
       "title": "〜ように（purpose）",
       "summary": "so that; in order that",
       "pattern": [
-        "Verb-dict",
-        "Verb-nai + ように"
+        "Verb-dict / Verb-nai + ように"
       ],
       "body": [
         "Used with verbs the subject can't directly control: potential forms, 分かる, 見える, negatives. For deliberate actions use ために."
@@ -5405,8 +5333,7 @@
       "title": "〜ようにする",
       "summary": "try to; make sure to; make a habit of",
       "pattern": [
-        "Verb-dict",
-        "Verb-nai + ようにする"
+        "Verb-dict / Verb-nai + ようにする"
       ],
       "body": [
         "〜ようにしている describes a habit you keep up. Compare 〜ようになる, a change that comes about."
@@ -5447,8 +5374,7 @@
       "title": "〜ようになる",
       "summary": "come to; reach the point where (change in ability or habit)",
       "pattern": [
-        "Verb-dict",
-        "Verb-nai + ようになる"
+        "Verb-dict / Verb-nai + ようになる"
       ],
       "body": [
         "Often used with potential verbs. For 'no longer', 〜なくなる is usually more natural than 〜ないようになる."
@@ -5566,8 +5492,7 @@
       "title": "〜がる",
       "summary": "(someone else) feels; shows signs of feeling",
       "pattern": [
-        "i-Adj stem",
-        "na-Adj + がる"
+        "i-Adj stem / na-Adj + がる"
       ],
       "body": [
         "Turns feeling adjectives (怖い, 寂しい, ほしい) into verbs describing how others seem to feel. The object of the feeling takes を."
@@ -5605,10 +5530,7 @@
       "title": "〜かもしれない",
       "summary": "might; may; possibly",
       "pattern": [
-        "Verb-plain",
-        "i-Adj",
-        "na-Adj",
-        "Noun + かもしれない"
+        "Verb-plain / i-Adj / na-Adj / Noun + かもしれない"
       ],
       "body": [
         "About 50% certainty or less. In casual speech it is often shortened to かも."
@@ -5649,10 +5571,7 @@
       "title": "〜だろう",
       "summary": "probably; I suppose (plain form of でしょう)",
       "pattern": [
-        "Verb-plain",
-        "i-Adj",
-        "na-Adj",
-        "Noun + だろう"
+        "Verb-plain / i-Adj / na-Adj / Noun + だろう"
       ],
       "body": [
         "Common in writing and in men's casual speech; でしょう is the polite form. Often used with たぶん or きっと, or as 〜だろうと思う."
@@ -5693,10 +5612,7 @@
       "title": "〜はずだ",
       "summary": "should be; is expected to (based on reasoning)",
       "pattern": [
-        "Verb-plain",
-        "i-Adj + はずだ",
-        "na-Adj + な + はずだ",
-        "Noun + の + はずだ"
+        "Verb-plain / i-Adj + はずだ / na-Adj + な + はずだ / Noun + の + はずだ"
       ],
       "body": [
         "A confident expectation based on facts or logic, not a guess. It does not mean 'should' as a duty."
@@ -5737,10 +5653,7 @@
       "title": "〜はずがない",
       "summary": "can't be; there's no way that",
       "pattern": [
-        "Verb-plain",
-        "i-Adj + はずがない",
-        "na-Adj + な + はずがない",
-        "Noun + の + はずがない"
+        "Verb-plain / i-Adj + はずがない / na-Adj + な + はずがない / Noun + の + はずがない"
       ],
       "body": [
         "Strong denial based on reasoning. 〜ないはずだ ('should not be') is a milder expectation."
@@ -5781,10 +5694,7 @@
       "title": "〜んです / 〜のです",
       "summary": "it's that ...; (explaining or asking for an explanation)",
       "pattern": [
-        "Verb-plain",
-        "i-Adj + んです",
-        "na-Adj + な + んです",
-        "Noun + な + んです"
+        "Verb-plain / i-Adj + んです / na-Adj + な + んです / Noun + な + んです"
       ],
       "body": [
         "Adds a sense of explaining a situation or asking for the background. Casual forms are 〜んだ and 〜の. Overusing it can sound pushy."
@@ -5822,10 +5732,7 @@
       "title": "〜かどうか",
       "summary": "whether or not",
       "pattern": [
-        "Verb-plain",
-        "i-Adj",
-        "na-Adj",
-        "Noun + かどうか"
+        "Verb-plain / i-Adj / na-Adj / Noun + かどうか"
       ],
       "body": [
         "Embeds a yes-no question in a sentence. For questions with a question word, use 〜か alone (何時に来るか)."
@@ -5866,10 +5773,7 @@
       "title": "〜か（embedded question）",
       "summary": "embedded question (what, where, who, etc.)",
       "pattern": [
-        "Question word + ... + Verb-plain",
-        "i-Adj",
-        "na-Adj",
-        "Noun + か"
+        "Question word + ... + Verb-plain / i-Adj / na-Adj / Noun + か"
       ],
       "body": [
         "After a noun or na-adjective, だ is dropped (誰の傘か知らない)."
@@ -5910,10 +5814,7 @@
       "title": "〜と思う",
       "summary": "I think that",
       "pattern": [
-        "Verb-plain",
-        "i-Adj + と思う",
-        "na-Adj + だ + と思う",
-        "Noun + だ + と思う"
+        "Verb-plain / i-Adj + と思う / na-Adj + だ + と思う / Noun + だ + と思う"
       ],
       "body": [
         "Reading: 〜とおもう",
@@ -6118,9 +6019,7 @@
       "title": "〜ところだ",
       "summary": "be about to; be in the middle of; have just done",
       "pattern": [
-        "Verb-dict",
-        "Verb-te + いる",
-        "Verb-ta + ところだ"
+        "Verb-dict / Verb-te + いる / Verb-ta + ところだ"
       ],
       "body": [
         "Dictionary form: about to. 〜ているところ: in the middle of. 〜たところ: just finished. It pinpoints the stage of an action."
@@ -6281,9 +6180,7 @@
       "title": "〜ほど〜ない",
       "summary": "not as ... as",
       "pattern": [
-        "Noun",
-        "Verb-plain + ほど + i-Adj-ku + ない",
-        "na-Adj + ではない"
+        "Noun / Verb-plain + ほど + i-Adj-ku + ない / na-Adj + ではない"
       ],
       "body": [
         "The item before ほど is the standard of comparison. Always followed by a negative."
@@ -6438,8 +6335,7 @@
       "title": "〜までに",
       "summary": "by (a deadline); before",
       "pattern": [
-        "Noun",
-        "Verb-dict + までに"
+        "Noun / Verb-dict + までに"
       ],
       "body": [
         "までに marks a deadline for a one-time action; まで marks how long something continues (六時まで働く)."
@@ -6480,8 +6376,7 @@
       "title": "〜ことがある",
       "summary": "sometimes; there are times when",
       "pattern": [
-        "Verb-dict",
-        "Verb-nai + ことがある"
+        "Verb-dict / Verb-nai + ことがある"
       ],
       "body": [
         "Takes the dictionary or ない form. With the past form (〜たことがある) it means 'have done before' instead."
@@ -6519,8 +6414,7 @@
       "title": "〜ないといけない / 〜なくちゃ",
       "summary": "have to; must (conversational)",
       "pattern": [
-        "Verb-nai + といけない",
-        "Verb-nai stem + なくちゃ"
+        "Verb-nai + といけない / Verb-nai stem + なくちゃ"
       ],
       "body": [
         "Everyday alternatives to なければならない. なくちゃ comes from なくては; なきゃ (from なければ) is also very common."
@@ -6558,8 +6452,7 @@
       "title": "〜させてください",
       "summary": "please let me (do)",
       "pattern": [
-        "Verb-nai stem + せてください (Group 1)",
-        "Verb-nai stem + させてください (Group 2)"
+        "Verb-nai stem + せてください (Group 1) / Verb-nai stem + させてください (Group 2)"
       ],
       "body": [
         "Built on the causative て-form (する → させて). 〜させていただけませんか is more polite."
@@ -6600,11 +6493,7 @@
       "title": "尊敬語",
       "summary": "honorific verbs; respectful language for others' actions",
       "pattern": [
-        "いらっしゃる（行く・来る・いる）",
-        "召し上がる（食べる・飲む）",
-        "おっしゃる（言う）",
-        "なさる（する）",
-        "ご覧になる（見る） / くださる（くれる）"
+        "いらっしゃる（行く・来る・いる） / 召し上がる（食べる・飲む） / おっしゃる（言う） / なさる（する） / ご覧になる（見る） / くださる（くれる）"
       ],
       "body": [
         "Reading: そんけいご",
@@ -6646,11 +6535,7 @@
       "title": "謙譲語",
       "summary": "humble verbs; modest language for one's own actions",
       "pattern": [
-        "参る（行く・来る）",
-        "おる（いる）",
-        "いただく（食べる・飲む・もらう）",
-        "申す（言う）",
-        "いたす（する） / 拝見する（見る） / 伺う（聞く・訪ねる）"
+        "参る（行く・来る） / おる（いる） / いただく（食べる・飲む・もらう） / 申す（言う） / いたす（する） / 拝見する（見る） / 伺う（聞く・訪ねる）"
       ],
       "body": [
         "Reading: けんじょうご",
@@ -6775,8 +6660,7 @@
       "title": "〜でございます",
       "summary": "is; am; are (very polite copula)",
       "pattern": [
-        "Noun",
-        "na-Adj + でございます"
+        "Noun / na-Adj + でございます"
       ],
       "body": [
         "The very polite version of です, typical of shop and hotel staff speaking to customers. ございます on its own is the polite form of あります."
@@ -6898,8 +6782,7 @@
       "title": "〜ばよかった",
       "summary": "should have (done); I wish I had",
       "pattern": [
-        "Verb-ba + よかった",
-        "Verb-nai stem + なければよかった"
+        "Verb-ba + よかった / Verb-nai stem + なければよかった"
       ],
       "body": [
         "Expresses regret about the past. 〜たらよかった is a common conversational alternative."
@@ -6967,8 +6850,7 @@
       "title": "〜ほうがいい",
       "summary": "had better; should",
       "pattern": [
-        "Verb-ta",
-        "Verb-nai + ほうがいい"
+        "Verb-ta / Verb-nai + ほうがいい"
       ],
       "body": [
         "For advice, the past form (行ったほうがいい) is the usual choice and sounds stronger. The negative uses the ない form, not the past."
@@ -7243,9 +7125,7 @@
       "title": "〜くする / 〜にする（make）",
       "summary": "make (something) ...; change something to a state",
       "pattern": [
-        "i-Adj-ku + する",
-        "na-Adj + に + する",
-        "Noun + に + する"
+        "i-Adj-ku + する / na-Adj + に + する / Noun + に + する"
       ],
       "body": [
         "Someone deliberately changes something. Compare 〜くなる / 〜になる, where the change happens by itself."
@@ -7321,11 +7201,7 @@
       "title": "〜かな / 〜かしら",
       "summary": "I wonder",
       "pattern": [
-        "Verb-plain",
-        "i-Adj",
-        "na-Adj",
-        "Noun + かな",
-        "かしら"
+        "Verb-plain / i-Adj / na-Adj / Noun + かな / かしら"
       ],
       "body": [
         "A soft question, often said to oneself. かしら sounds feminine and a little old-fashioned. 〜ないかな can express a wish (早く来ないかな)."
@@ -7443,10 +7319,7 @@
       "title": "〜わけだ",
       "summary": "no wonder; that's why; it follows that",
       "pattern": [
-        "Verb-plain",
-        "i-Adj",
-        "na-Adj + な",
-        "Noun + という + わけだ"
+        "Verb-plain / i-Adj / na-Adj + な / Noun + という + わけだ"
       ],
       "body": [
         "States a conclusion that follows naturally from known facts, often with a feeling of 'now I understand'. Often preceded by だから, それで or どうりで."
@@ -7487,10 +7360,7 @@
       "title": "〜わけではない",
       "summary": "it doesn't mean that; it's not that; not necessarily",
       "pattern": [
-        "Verb-plain",
-        "i-Adj",
-        "na-Adj + な",
-        "Noun + という + わけではない"
+        "Verb-plain / i-Adj / na-Adj + な / Noun + という + わけではない"
       ],
       "body": [
         "A partial or soft denial of what the listener might assume. Often with いつも, 全部 or 必ずしも. Not the same as 〜わけがない, which flatly rules something out."
@@ -7531,10 +7401,7 @@
       "title": "〜わけがない",
       "summary": "there's no way that; cannot possibly",
       "pattern": [
-        "Verb-plain",
-        "i-Adj",
-        "na-Adj + な",
-        "Noun + の + わけがない"
+        "Verb-plain / i-Adj / na-Adj + な / Noun + の + わけがない"
       ],
       "body": [
         "The speaker's strong conviction that something is impossible. Casual: 〜わけない. Close to 〜はずがない, but sounds more emotional and less based on reasoning."
@@ -7575,8 +7442,7 @@
       "title": "〜わけにはいかない",
       "summary": "can't afford to; can't very well; must not (for social or moral reasons)",
       "pattern": [
-        "Verb-dict",
-        "Verb-nai + わけにはいかない"
+        "Verb-dict / Verb-nai + わけにはいかない"
       ],
       "body": [
         "The action is physically possible but ruled out by duty, circumstances or common sense. 〜ないわけにはいかない means 'have to; can't avoid doing'."
@@ -7617,10 +7483,7 @@
       "title": "〜ものだ",
       "summary": "it's natural that; one should; used to (nostalgia); how ...! (deep feeling)",
       "pattern": [
-        "Verb-dict",
-        "Verb-ta",
-        "i-Adj",
-        "na-Adj + な + ものだ"
+        "Verb-dict / Verb-ta / i-Adj / na-Adj + な + ものだ"
       ],
       "body": [
         "Main uses: general truth or natural tendency, a social norm (should), a nostalgic past habit with 〜たものだ, and deep feeling (時間がたつのは早いものだ). Casual: 〜もんだ."
@@ -7738,11 +7601,7 @@
       "title": "〜ものだから / 〜もので",
       "summary": "because; since (explaining or excusing a situation)",
       "pattern": [
-        "Verb-plain",
-        "i-Adj",
-        "na-Adj + な",
-        "Noun + な + ものだから",
-        "もので"
+        "Verb-plain / i-Adj / na-Adj + な / Noun + な + ものだから / もので"
       ],
       "body": [
         "Explains or excuses something that wasn't fully under the speaker's control. The main clause can't be a command or request. もので is common in polite apologies."
@@ -7780,8 +7639,7 @@
       "title": "〜ことだ",
       "summary": "should; the best thing is to (advice)",
       "pattern": [
-        "Verb-dict",
-        "Verb-nai + ことだ"
+        "Verb-dict / Verb-nai + ことだ"
       ],
       "body": [
         "Personal advice from someone in a position to give it (teacher, parent, senior). Not used toward superiors. Compare 〜ものだ, which appeals to general norms."
@@ -7863,8 +7721,7 @@
       "title": "〜ことにしている",
       "summary": "make it a rule to; make a point of",
       "pattern": [
-        "Verb-dict",
-        "Verb-nai + ことにしている"
+        "Verb-dict / Verb-nai + ことにしている"
       ],
       "body": [
         "A personal rule the speaker (or subject) decided on and keeps. Compare 〜ことになっている, a rule or plan set by others."
@@ -7905,8 +7762,7 @@
       "title": "〜ことになっている",
       "summary": "it has been arranged that; it's the rule that; be supposed to",
       "pattern": [
-        "Verb-dict",
-        "Verb-nai + ことになっている"
+        "Verb-dict / Verb-nai + ことになっている"
       ],
       "body": [
         "Rules, customs or plans decided by others (a company, school, society), not a personal choice. Compare 〜ことにしている."
@@ -7947,8 +7803,7 @@
       "title": "〜こと（instruction）",
       "summary": "must; do (written rule or instruction)",
       "pattern": [
-        "Verb-dict",
-        "Verb-nai + こと"
+        "Verb-dict / Verb-nai + こと"
       ],
       "body": [
         "Ends a sentence with こと to state a rule. Found in notices, regulations and teacher-to-student instructions. Impersonal; not used toward superiors."
@@ -7986,9 +7841,7 @@
       "title": "〜ように言う / 〜ように頼む",
       "summary": "tell someone to do; ask someone to do (reported command or request)",
       "pattern": [
-        "Verb-dict",
-        "Verb-nai + ように言う",
-        "ように頼む"
+        "Verb-dict / Verb-nai + ように言う / ように頼む"
       ],
       "body": [
         "Reading: 〜ようにいう / 〜ようにたのむ",
@@ -8152,10 +8005,7 @@
       "title": "〜一方で",
       "summary": "while; on the other hand; at the same time",
       "pattern": [
-        "Verb-plain",
-        "i-Adj",
-        "na-Adj + な",
-        "Noun + である + 一方で"
+        "Verb-plain / i-Adj / na-Adj + な / Noun + である + 一方で"
       ],
       "body": [
         "Reading: 〜いっぽうで",
@@ -8194,11 +8044,7 @@
       "title": "〜に対して",
       "summary": "toward; against; in contrast to",
       "pattern": [
-        "Noun + に対して",
-        "Noun + に対する + Noun",
-        "Verb-plain",
-        "i-Adj",
-        "na-Adj + な + のに対して"
+        "Noun + に対して / Noun + に対する + Noun / Verb-plain / i-Adj / na-Adj + な + のに対して"
       ],
       "body": [
         "Reading: 〜にたいして",
@@ -8366,10 +8212,7 @@
       "title": "〜ばかりでなく",
       "summary": "not only ... but also",
       "pattern": [
-        "Verb-plain",
-        "i-Adj",
-        "na-Adj + な",
-        "Noun + ばかりでなく"
+        "Verb-plain / i-Adj / na-Adj + な / Noun + ばかりでなく"
       ],
       "body": [
         "Same meaning as 〜だけでなく but a little more formal. The second part usually contains も or まで."
@@ -8407,10 +8250,7 @@
       "title": "〜だけでなく",
       "summary": "not only ... but also",
       "pattern": [
-        "Verb-plain",
-        "i-Adj",
-        "na-Adj + な",
-        "Noun + だけでなく"
+        "Verb-plain / i-Adj / na-Adj + な / Noun + だけでなく"
       ],
       "body": [
         "Common in both speech and writing. Casual: 〜だけじゃなくて. Slightly less formal than 〜ばかりでなく."
@@ -8528,9 +8368,7 @@
       "title": "〜っぽい",
       "summary": "-ish; -like; tends to (casual)",
       "pattern": [
-        "Noun",
-        "Verb-stem",
-        "i-Adj stem + っぽい"
+        "Noun / Verb-stem / i-Adj stem + っぽい"
       ],
       "body": [
         "Noun + っぽい: seems like X though it isn't (大人っぽい). Verb-stem + っぽい: tends to (怒りっぽい). Compare 〜らしい, which means truly typical of X."
@@ -8611,9 +8449,7 @@
       "title": "〜ような / 〜ように（like）",
       "summary": "like; as; such as",
       "pattern": [
-        "Verb-plain",
-        "Noun + の + ような",
-        "ように"
+        "Verb-plain / Noun + の + ような / ように"
       ],
       "body": [
         "ような comes before nouns, ように before verbs and adjectives. AのようなB can also mean 'B such as A'. Casual: 〜みたいな / 〜みたいに."
@@ -8696,10 +8532,7 @@
       "title": "〜に違いない",
       "summary": "must be; surely; no doubt",
       "pattern": [
-        "Verb-plain",
-        "i-Adj",
-        "na-Adj",
-        "Noun + に違いない"
+        "Verb-plain / i-Adj / na-Adj / Noun + に違いない"
       ],
       "body": [
         "Reading: 〜にちがいない",
@@ -8741,10 +8574,7 @@
       "title": "〜に決まっている",
       "summary": "certainly; is bound to; of course",
       "pattern": [
-        "Verb-plain",
-        "i-Adj",
-        "na-Adj",
-        "Noun + に決まっている"
+        "Verb-plain / i-Adj / na-Adj / Noun + に決まっている"
       ],
       "body": [
         "Reading: 〜にきまっている",
@@ -8783,11 +8613,7 @@
       "title": "〜気がする",
       "summary": "have a feeling that; feel like",
       "pattern": [
-        "Verb-plain",
-        "i-Adj",
-        "na-Adj + な + 気がする",
-        "Verb-plain",
-        "Noun + の + ような + 気がする"
+        "Verb-plain / i-Adj / na-Adj + な + 気がする / Verb-plain / Noun + の + ような + 気がする"
       ],
       "body": [
         "Reading: 〜きがする",
@@ -8870,11 +8696,7 @@
       "title": "〜まま",
       "summary": "as it is; unchanged; while still (in a state)",
       "pattern": [
-        "Verb-ta",
-        "Verb-nai",
-        "i-Adj",
-        "na-Adj + な",
-        "Noun + の + まま"
+        "Verb-ta / Verb-nai / i-Adj / na-Adj + な / Noun + の + まま"
       ],
       "body": [
         "An expected change hasn't happened and the state continues. Often suggests something unusual or undesirable (leaving the lights on, shoes on indoors)."
@@ -8915,11 +8737,7 @@
       "title": "〜うちに",
       "summary": "while (before it changes); before it's too late; in the course of",
       "pattern": [
-        "Verb-dict",
-        "Verb-te + いる",
-        "Verb-nai",
-        "i-Adj",
-        "na-Adj + な / Noun + の + うちに"
+        "Verb-dict / Verb-te + いる / Verb-nai / i-Adj / na-Adj + な / Noun + の + うちに"
       ],
       "body": [
         "Do something while a condition lasts, before it changes; or a change that happens unnoticed during an activity. Compare 〜間に, which marks a fixed period without that urgency."
@@ -8960,11 +8778,7 @@
       "title": "〜ところに / 〜ところへ / 〜ところを",
       "summary": "just when; at the moment (someone arrives or something interrupts)",
       "pattern": [
-        "Verb-dict",
-        "Verb-te + いる",
-        "Verb-ta + ところに",
-        "ところへ",
-        "ところを"
+        "Verb-dict / Verb-te + いる / Verb-ta + ところに / ところへ / ところを"
       ],
       "body": [
         "ところに/へ: something happens or someone arrives at that moment, often interrupting. ところを: the scene is the object of a verb like 見る, 見つかる, 助ける. Set phrase: お忙しいところを."
@@ -9045,10 +8859,7 @@
       "title": "〜ほど",
       "summary": "to the extent that; so ... that",
       "pattern": [
-        "Verb-plain",
-        "i-Adj",
-        "na-Adj + な",
-        "Noun + ほど"
+        "Verb-plain / i-Adj / na-Adj + な / Noun + ほど"
       ],
       "body": [
         "Shows degree with an example or comparison. Often interchangeable with 〜くらい, but ほど sounds more formal and suits high degrees; it can't mark something as minimal."
@@ -9089,10 +8900,7 @@
       "title": "〜くらい / 〜ぐらい（extent）",
       "summary": "to the extent that; so ... that; at least (something minimal)",
       "pattern": [
-        "Verb-plain",
-        "i-Adj",
-        "na-Adj + な",
-        "Noun + くらい"
+        "Verb-plain / i-Adj / na-Adj + な / Noun + くらい"
       ],
       "body": [
         "Like 〜ほど, shows degree. くらい can also mark something as small or easy ('at least; such a simple thing as'), a use ほど doesn't have."
@@ -9344,8 +9152,7 @@
       "title": "〜にしては",
       "summary": "for (considering it's); unexpectedly for",
       "pattern": [
-        "Verb-plain",
-        "Noun + にしては"
+        "Verb-plain / Noun + にしては"
       ],
       "body": [
         "The result is different from what you'd expect of X. Doesn't follow adjectives; compare 〜わりに, which can and focuses on degree (price, age, effort)."
@@ -9383,8 +9190,7 @@
       "title": "〜にしても",
       "summary": "even if; even considering; granted that",
       "pattern": [
-        "Verb-plain",
-        "Noun + にしても"
+        "Verb-plain / Noun + にしても"
       ],
       "body": [
         "Accepts a point, then says it doesn't change the speaker's view. Often accepts a fact; compare 〜としても, which is more purely hypothetical."
@@ -9505,8 +9311,7 @@
       "title": "〜に代わって",
       "summary": "instead of; on behalf of; replacing",
       "pattern": [
-        "Noun + に代わって",
-        "Noun + に代わり"
+        "Noun + に代わって / Noun + に代わり"
       ],
       "body": [
         "Reading: 〜にかわって",
@@ -9545,10 +9350,7 @@
       "title": "〜代わりに",
       "summary": "instead of; in exchange for; to make up for",
       "pattern": [
-        "Verb-plain",
-        "i-Adj",
-        "na-Adj + な",
-        "Noun + の + 代わりに"
+        "Verb-plain / i-Adj / na-Adj + な / Noun + の + 代わりに"
       ],
       "body": [
         "Reading: 〜かわりに",
@@ -9630,8 +9432,7 @@
       "title": "〜につれて",
       "summary": "as (one thing changes, another changes too)",
       "pattern": [
-        "Verb-dict",
-        "Noun + につれて"
+        "Verb-dict / Noun + につれて"
       ],
       "body": [
         "Both halves describe gradual change. The main clause can't be a request or the speaker's intention. Close to 〜に従って and 〜とともに."
@@ -9708,8 +9509,7 @@
       "title": "〜たびに",
       "summary": "every time; whenever",
       "pattern": [
-        "Verb-dict",
-        "Noun + の + たびに"
+        "Verb-dict / Noun + の + たびに"
       ],
       "body": [
         "Each time A happens, B happens too. More emphatic than 〜と or 〜ときはいつも."
@@ -9789,8 +9589,7 @@
       "title": "〜最中に",
       "summary": "right in the middle of; while (busy with)",
       "pattern": [
-        "Verb-te + いる",
-        "Noun + の + 最中に"
+        "Verb-te + いる / Noun + の + 最中に"
       ],
       "body": [
         "Reading: 〜さいちゅうに",
@@ -9832,9 +9631,7 @@
       "title": "〜ついでに",
       "summary": "while (at it); on the occasion of; since one is doing it anyway",
       "pattern": [
-        "Verb-dict",
-        "Verb-ta",
-        "Noun + の + ついでに"
+        "Verb-dict / Verb-ta / Noun + の + ついでに"
       ],
       "body": [
         "The main action happens anyway; the second is added because it's convenient. Compare N1 〜がてら."
@@ -9875,10 +9672,7 @@
       "title": "〜おかげで",
       "summary": "thanks to; because of (good result)",
       "pattern": [
-        "Verb-plain",
-        "i-Adj",
-        "na-Adj + な",
-        "Noun + の + おかげで"
+        "Verb-plain / i-Adj / na-Adj + な / Noun + の + おかげで"
       ],
       "body": [
         "Cause of a good result, with a feeling of gratitude. Sometimes used sarcastically for a bad result (君のおかげで遅刻したよ). Compare 〜せいで (blame)."
@@ -9919,10 +9713,7 @@
       "title": "〜せいで",
       "summary": "because of; due to (bad result, blame)",
       "pattern": [
-        "Verb-plain",
-        "i-Adj",
-        "na-Adj + な",
-        "Noun + の + せいで"
+        "Verb-plain / i-Adj / na-Adj + な / Noun + の + せいで"
       ],
       "body": [
         "Cause of a bad result, placing blame. 〜のせいにする = 'blame something on'. The opposite feeling of 〜おかげで."
@@ -9975,7 +9766,7 @@
           "text": "立ち上がったとたんに、めまいがした。",
           "reading": "たちあがったとたんに、めまいがした。",
           "translation": "The moment I stood up, I felt dizzy.",
-          "focus": "たとたん",
+          "focus": "たとたんに",
           "distractors": []
         },
         {
@@ -10046,10 +9837,7 @@
       "title": "〜たって / 〜だって",
       "summary": "even if; no matter (casual)",
       "pattern": [
-        "Verb-ta + って",
-        "i-Adj-ku + たって",
-        "na-Adj",
-        "Noun + だって"
+        "Verb-ta + って / i-Adj-ku + たって / na-Adj / Noun + だって"
       ],
       "body": [
         "Colloquial form of 〜ても / 〜でも, often with いくら or question words. だって also means 'because' at the start of a sentence, and 'even' after nouns."
@@ -10087,9 +9875,7 @@
       "title": "〜ないことはない",
       "summary": "it's not that ... not; can if necessary; not impossible",
       "pattern": [
-        "Verb-nai",
-        "i-Adj-ku + ない",
-        "na-Adj + でない + ことはない"
+        "Verb-nai / i-Adj-ku + ない / na-Adj + でない + ことはない"
       ],
       "body": [
         "A double negative giving a hesitant 'yes'. Also 〜ないこともない. Don't confuse with Verb-dict + ことはない ('there's no need to')."
@@ -10130,10 +9916,7 @@
       "title": "〜てしょうがない / 〜てしかたがない",
       "summary": "extremely; can't help (feeling); unbearably",
       "pattern": [
-        "Verb-te",
-        "i-Adj-ku + て",
-        "na-Adj + で + しょうがない",
-        "しかたがない"
+        "Verb-te / i-Adj-ku + て / na-Adj + で + しょうがない / しかたがない"
       ],
       "body": [
         "For feelings and sensations the speaker can't control. しょうがない is more casual. Unlike 〜てたまらない, it also works with spontaneous verbs like 気になる or 涙が出る."
@@ -10174,9 +9957,7 @@
       "title": "〜てたまらない",
       "summary": "unbearably; dying to; extremely (feeling)",
       "pattern": [
-        "Verb-te",
-        "i-Adj-ku + て",
-        "na-Adj + で + たまらない"
+        "Verb-te / i-Adj-ku + て / na-Adj + で + たまらない"
       ],
       "body": [
         "Strong, direct feelings or bodily sensations; very common with desire (〜たくてたまらない). Not used for objective facts. Compare 〜てしかたがない."
@@ -10296,8 +10077,7 @@
       "title": "〜ばいい",
       "summary": "should; all you need to do is; I hope (with のに/けど: I wish)",
       "pattern": [
-        "Verb-ba + いい",
-        "i-Adj stem + ければ + いい"
+        "Verb-ba + いい / i-Adj stem + ければ + いい"
       ],
       "body": [
         "Asks for or gives advice (〜ばいいですか = 'what should I do?'). 〜ばいいのに = 'I wish'. 〜たらいい is a near-synonym; 〜ほうがいい sounds more insistent."
@@ -10338,10 +10118,7 @@
       "title": "〜場合（は）",
       "summary": "in the case of; if; in the event that",
       "pattern": [
-        "Verb-plain",
-        "i-Adj",
-        "na-Adj + な",
-        "Noun + の + 場合（は）"
+        "Verb-plain / i-Adj / na-Adj + な / Noun + の + 場合（は）"
       ],
       "body": [
         "Reading: 〜ばあい（は）",
@@ -10380,11 +10157,7 @@
       "title": "〜とすれば / 〜としたら",
       "summary": "if; supposing that; assuming",
       "pattern": [
-        "Verb-plain",
-        "i-Adj",
-        "na-Adj + だ",
-        "Noun + だ + とすれば",
-        "としたら"
+        "Verb-plain / i-Adj / na-Adj + だ / Noun + だ + とすれば / としたら"
       ],
       "body": [
         "Sets up a hypothesis and considers what follows. Often with もし or 仮に. としたら is more conversational; とすれば sounds more like logical reasoning."
@@ -10422,10 +10195,7 @@
       "title": "〜としても",
       "summary": "even if; even supposing",
       "pattern": [
-        "Verb-plain",
-        "i-Adj",
-        "na-Adj + だ",
-        "Noun + だ + としても"
+        "Verb-plain / i-Adj / na-Adj + だ / Noun + だ + としても"
       ],
       "body": [
         "Hypothetical concession: even assuming A, B still holds. More hypothetical than 〜ても; compare 〜にしても, which often accepts a fact."
@@ -10584,8 +10354,7 @@
       "title": "〜というのは",
       "summary": "what is meant by ... is; ... means; the reason is",
       "pattern": [
-        "Noun",
-        "Sentence + というのは"
+        "Noun / Sentence + というのは"
       ],
       "body": [
         "Introduces a word to define or a situation to comment on. Casual: 〜って. At the start of a sentence, というのは introduces a reason ending in 〜からだ. Written: 〜とは."
@@ -10623,10 +10392,7 @@
       "title": "〜というより",
       "summary": "rather than; not so much A as B",
       "pattern": [
-        "Verb-plain",
-        "i-Adj",
-        "na-Adj",
-        "Noun + というより"
+        "Verb-plain / i-Adj / na-Adj / Noun + というより"
       ],
       "body": [
         "Corrects or refines a description: the second one fits better. Often followed by むしろ."
@@ -10667,10 +10433,7 @@
       "title": "〜わりに / 〜わりには",
       "summary": "considering; for (unexpectedly)",
       "pattern": [
-        "Verb-plain",
-        "i-Adj",
-        "na-Adj + な",
-        "Noun + の + わりに"
+        "Verb-plain / i-Adj / na-Adj + な / Noun + の + わりに"
       ],
       "body": [
         "The result doesn't match the degree you'd expect from A (price, age, effort). Can follow adjectives, unlike 〜にしては."
@@ -10689,7 +10452,7 @@
           "text": "兄はよく食べるわりには、全然太らない。",
           "reading": "あにはよくたべるわりには、ぜんぜんふとらない。",
           "translation": "Considering how much he eats, my older brother never gains weight.",
-          "focus": "わりに",
+          "focus": "わりには",
           "distractors": []
         },
         {
@@ -10711,10 +10474,7 @@
       "title": "〜くせに",
       "summary": "even though; despite (critical, reproachful)",
       "pattern": [
-        "Verb-plain",
-        "i-Adj",
-        "na-Adj + な",
-        "Noun + の + くせに"
+        "Verb-plain / i-Adj / na-Adj + な / Noun + の + くせに"
       ],
       "body": [
         "Like 〜のに, but with contempt or reproach toward the subject. Both clauses share the same subject; rarely used about oneself. Casual."
@@ -10832,9 +10592,7 @@
       "title": "〜っけ",
       "summary": "was it?; did I?; (trying to recall)",
       "pattern": [
-        "Verb-ta",
-        "Noun + だ",
-        "Noun + だった + っけ"
+        "Verb-ta / Noun + だ / Noun + だった + っけ"
       ],
       "body": [
         "Checks something you've forgotten, or recalls the past fondly (〜たっけ). Polite forms: 〜でしたっけ, 〜ましたっけ."
@@ -10875,8 +10633,7 @@
       "title": "〜ますように",
       "summary": "I hope; may (wish, prayer)",
       "pattern": [
-        "Verb-stem + ますように",
-        "Verb-stem + ませんように"
+        "Verb-stem + ますように / Verb-stem + ませんように"
       ],
       "body": [
         "Used for wishes and prayers, e.g. at a shrine or on tanabata strips, and at the end of letters wishing someone well."
@@ -10914,10 +10671,7 @@
       "title": "〜ふりをする",
       "summary": "pretend to; act as if",
       "pattern": [
-        "Verb-plain",
-        "i-Adj",
-        "na-Adj + な",
-        "Noun + の + ふりをする"
+        "Verb-plain / i-Adj / na-Adj + な / Noun + の + ふりをする"
       ],
       "body": [
         "Deliberately giving a false impression. Verb-ta is common: 寝たふり, 死んだふり."
@@ -10998,8 +10752,7 @@
       "title": "〜がち",
       "summary": "tend to; be prone to; often",
       "pattern": [
-        "Verb-stem",
-        "Noun + がち"
+        "Verb-stem / Noun + がち"
       ],
       "body": [
         "A frequent tendency toward something undesirable. Compare 〜やすい (easily happens, can be neutral) and 〜気味 (a slight sign of a condition now)."
@@ -11040,8 +10793,7 @@
       "title": "〜気味",
       "summary": "a touch of; slightly; somewhat (in that condition)",
       "pattern": [
-        "Noun",
-        "Verb-stem + 気味"
+        "Noun / Verb-stem + 気味"
       ],
       "body": [
         "Reading: 〜ぎみ",
@@ -11164,8 +10916,7 @@
       "title": "〜かける",
       "summary": "half-done; start to; be about to",
       "pattern": [
-        "Verb-stem + かける",
-        "Verb-stem + かけの + Noun"
+        "Verb-stem + かける / Verb-stem + かけの + Noun"
       ],
       "body": [
         "An action has started but isn't finished, or something is on the verge of happening (死にかける). Verb-stem + かけの + noun describes the half-finished thing."
@@ -11565,10 +11316,7 @@
       "title": "〜とおりに / 〜どおりに",
       "summary": "as; in the way that; exactly as",
       "pattern": [
-        "Verb-dict",
-        "Verb-ta",
-        "Noun + の + とおりに",
-        "Noun + どおりに"
+        "Verb-dict / Verb-ta / Noun + の + とおりに / Noun + どおりに"
       ],
       "body": [
         "Doing something exactly like a model, instruction or prediction. Directly after a noun it becomes どおり (予定どおり, 思いどおり). に is often dropped. そのとおりだ = 'exactly'."
@@ -11696,9 +11444,7 @@
       "title": "〜に伴って",
       "summary": "along with; as; accompanying",
       "pattern": [
-        "Noun + に伴って",
-        "Verb-dict + の + に伴って",
-        "Noun + に伴う + Noun"
+        "Noun + に伴って / Verb-dict + の + に伴って / Noun + に伴う + Noun"
       ],
       "body": [
         "Reading: 〜にともなって",
@@ -11737,8 +11483,7 @@
       "title": "〜に応じて",
       "summary": "according to; depending on; in response to",
       "pattern": [
-        "Noun + に応じて",
-        "Noun + に応じた + Noun"
+        "Noun + に応じて / Noun + に応じた + Noun"
       ],
       "body": [
         "Reading: 〜におうじて",
@@ -11780,9 +11525,7 @@
       "title": "〜に反して",
       "summary": "contrary to; against; in violation of",
       "pattern": [
-        "Noun + に反して",
-        "Noun + に反する + Noun",
-        "Noun + に反した + Noun"
+        "Noun + に反して / Noun + に反する + Noun / Noun + に反した + Noun"
       ],
       "body": [
         "Reading: 〜にはんして",
@@ -11824,9 +11567,7 @@
       "title": "〜に基づいて",
       "summary": "based on; on the basis of",
       "pattern": [
-        "Noun + に基づいて",
-        "Noun + に基づく + Noun",
-        "Noun + に基づいた + Noun"
+        "Noun + に基づいて / Noun + に基づく + Noun / Noun + に基づいた + Noun"
       ],
       "body": [
         "Reading: 〜にもとづいて",
@@ -11868,8 +11609,7 @@
       "title": "〜にわたって",
       "summary": "over; throughout; spanning (a whole period or area)",
       "pattern": [
-        "Noun + にわたって",
-        "Noun + にわたる + Noun"
+        "Noun + にわたって / Noun + にわたる + Noun"
       ],
       "body": [
         "Stresses the full extent of a long period, a wide area or many items (多岐にわたる). Not used for short or small spans."
@@ -11910,8 +11650,7 @@
       "title": "〜に沿って",
       "summary": "along; in line with; following",
       "pattern": [
-        "Noun + に沿って",
-        "Noun + に沿った + Noun"
+        "Noun + に沿って / Noun + に沿った + Noun"
       ],
       "body": [
         "Reading: 〜にそって",
@@ -11984,8 +11723,7 @@
       "title": "〜をめぐって",
       "summary": "over; concerning; surrounding (an issue of dispute)",
       "pattern": [
-        "Noun + をめぐって",
-        "Noun + をめぐる + Noun"
+        "Noun + をめぐって / Noun + をめぐる + Noun"
       ],
       "body": [
         "The verb that follows is about debate, conflict or competition (議論する, 対立する, 争う). Unlike 〜について, it isn't used for simply explaining a topic."
@@ -12066,9 +11804,7 @@
       "title": "〜をきっかけに",
       "summary": "taking the opportunity of; triggered by; with ... as the start",
       "pattern": [
-        "Noun + をきっかけに",
-        "Noun + をきっかけとして",
-        "Verb-plain + の + をきっかけに"
+        "Noun + をきっかけに / Noun + をきっかけとして / Verb-plain + の + をきっかけに"
       ],
       "body": [
         "Marks an event that led to a new start or change. The formal equivalent 〜を契機に is common in writing."
@@ -12101,9 +11837,7 @@
       "title": "〜を除いて",
       "summary": "except; excluding; apart from",
       "pattern": [
-        "Noun + を除いて",
-        "Noun + を除き",
-        "Noun + を除く + Noun"
+        "Noun + を除いて / Noun + を除き / Noun + を除く + Noun"
       ],
       "body": [
         "Reading: 〜をのぞいて",
@@ -12142,10 +11876,7 @@
       "title": "〜かのようだ",
       "summary": "as if; as though (when it isn't really so)",
       "pattern": [
-        "Verb-plain",
-        "i-Adj + かのようだ",
-        "na-Adj + である + かのようだ",
-        "Noun + である + かのようだ"
+        "Verb-plain / i-Adj + かのようだ / na-Adj + である + かのようだ / Noun + である + かのようだ"
       ],
       "body": [
         "More literary than 〜ようだ and clearly signals that the comparison is not literally true. Often paired with まるで. Also 〜かのように / 〜かのような."
@@ -12375,9 +12106,7 @@
       "title": "〜ものか",
       "summary": "no way (will I); as if; I'll never",
       "pattern": [
-        "Verb-dict",
-        "i-Adj",
-        "na-Adj + な + ものか"
+        "Verb-dict / i-Adj / na-Adj + な + ものか"
       ],
       "body": [
         "Strong emotional denial or refusal; not a real question. Conversational form: 〜もんか; polite/feminine: 〜ものですか."
@@ -12418,11 +12147,7 @@
       "title": "〜ものの",
       "summary": "although; even though (but the expected result doesn't follow)",
       "pattern": [
-        "Verb-plain",
-        "i-Adj",
-        "na-Adj + な",
-        "na-Adj + である",
-        "Noun + である + ものの"
+        "Verb-plain / i-Adj / na-Adj + な / na-Adj + である / Noun + である + ものの"
       ],
       "body": [
         "Admits the first fact, then says things didn't go as it would suggest. More written than 〜けれども."
@@ -12535,9 +12260,7 @@
       "title": "〜ものがある",
       "summary": "there is something (about it that is) ...; it really is",
       "pattern": [
-        "Verb-dict",
-        "i-Adj",
-        "na-Adj + な + ものがある"
+        "Verb-dict / i-Adj / na-Adj + な + ものがある"
       ],
       "body": [
         "Expresses the speaker's strong impression of a quality sensed in something. It's an evaluation, not a statement about literal existence."
@@ -12575,9 +12298,7 @@
       "title": "〜ことか",
       "summary": "how ...!; how much ...!",
       "pattern": [
-        "Question word + … + Verb-plain",
-        "i-Adj",
-        "na-Adj + な + ことか"
+        "Question word + … + Verb-plain / i-Adj / na-Adj + な + ことか"
       ],
       "body": [
         "Usually paired with どんなに, どれほど, 何度, etc. Not a real question; it conveys deep feeling. Slightly written or dramatic in tone."
@@ -12618,9 +12339,7 @@
       "title": "〜ことに（は）",
       "summary": "(emotion)-ly; what is (surprising, sad, etc.) is that",
       "pattern": [
-        "Verb-ta",
-        "i-Adj",
-        "na-Adj + な + ことに（は）"
+        "Verb-ta / i-Adj / na-Adj + な + ことに（は）"
       ],
       "body": [
         "An emotion word (驚いた, 残念な, うれしい, 不思議な) states the speaker's feeling before giving the fact. Fairly written."
@@ -12724,11 +12443,7 @@
       "title": "〜ことから",
       "summary": "from the fact that; because; judging from",
       "pattern": [
-        "Verb-plain",
-        "i-Adj",
-        "na-Adj + な",
-        "na-Adj + である",
-        "Noun + である + ことから"
+        "Verb-plain / i-Adj / na-Adj + な / na-Adj + である / Noun + である + ことから"
       ],
       "body": [
         "Gives the evidence or origin behind a name, judgment or conclusion. Common in explanations of place names and in reports."
@@ -12761,10 +12476,7 @@
       "title": "〜ないことには",
       "summary": "unless; if ... not (then it can't happen)",
       "pattern": [
-        "Verb-nai",
-        "i-Adj-ku + ない",
-        "na-Adj + でない",
-        "Noun + でない + ことには"
+        "Verb-nai / i-Adj-ku + ない / na-Adj + でない / Noun + でない + ことには"
       ],
       "body": [
         "The main clause is negative (分からない, できない, 始まらない): without A, B can't happen. More emphatic than 〜なければ."
@@ -12879,10 +12591,7 @@
       "title": "〜あまり（に）",
       "summary": "so much that; out of excessive; because of too much",
       "pattern": [
-        "Verb-dict",
-        "Verb-ta",
-        "na-Adj + な",
-        "Noun + の + あまり（に）"
+        "Verb-dict / Verb-ta / na-Adj + な / Noun + の + あまり（に）"
       ],
       "body": [
         "An extreme degree of a feeling or state leads to an unusual, often unwanted result. Mostly with emotion nouns (緊張, 心配, 驚き, 悲しみ)."
@@ -12920,10 +12629,7 @@
       "title": "〜上（に）",
       "summary": "besides; on top of; in addition to",
       "pattern": [
-        "Verb-plain",
-        "i-Adj",
-        "na-Adj + な",
-        "Noun + である + 上（に）"
+        "Verb-plain / i-Adj / na-Adj + な / Noun + である + 上（に）"
       ],
       "body": [
         "Reading: 〜うえ（に）",
@@ -13009,9 +12715,7 @@
       "title": "〜以上（は）",
       "summary": "since; now that; as long as",
       "pattern": [
-        "Verb-plain",
-        "na-Adj + である",
-        "Noun + である + 以上（は）"
+        "Verb-plain / na-Adj + である / Noun + である + 以上（は）"
       ],
       "body": [
         "Reading: 〜いじょう（は）",
@@ -13053,8 +12757,7 @@
       "title": "〜からには",
       "summary": "now that; since (having done/being ..., one must)",
       "pattern": [
-        "Verb-plain",
-        "Noun + である + からには"
+        "Verb-plain / Noun + である + からには"
       ],
       "body": [
         "Expresses resolve: having reached this situation, one should see it through. Often ends with 〜たい, 〜つもりだ, 〜なければならない. Compare 〜以上(は), which is more formal and neutral."
@@ -13087,10 +12790,7 @@
       "title": "〜からこそ",
       "summary": "precisely because; it is because ... that",
       "pattern": [
-        "Verb-plain",
-        "i-Adj",
-        "na-Adj + だ",
-        "Noun + だ + からこそ"
+        "Verb-plain / i-Adj / na-Adj + だ / Noun + だ + からこそ"
       ],
       "body": [
         "Stresses that this reason, and no other, is the real one, often a reason the listener wouldn't expect. Frequently ends with 〜のだ."
@@ -13263,9 +12963,7 @@
       "title": "〜際（に）",
       "summary": "when; at the time of; on the occasion of",
       "pattern": [
-        "Verb-dict",
-        "Verb-ta",
-        "Noun + の + 際（に）"
+        "Verb-dict / Verb-ta / Noun + の + 際（に）"
       ],
       "body": [
         "Reading: 〜さい（に）",
@@ -13511,10 +13209,7 @@
       "title": "〜ばかりか",
       "summary": "not only ... but also",
       "pattern": [
-        "Verb-plain",
-        "i-Adj",
-        "na-Adj + な",
-        "Noun + ばかりか"
+        "Verb-plain / i-Adj / na-Adj + な / Noun + ばかりか"
       ],
       "body": [
         "Stronger than 〜だけでなく; the second item is often more surprising and marked by も, まで or さえ. Unlike 〜だけでなく, it isn't followed by commands or requests."
@@ -13555,11 +13250,7 @@
       "title": "〜ばかりに",
       "summary": "simply because; just because (with a bad result)",
       "pattern": [
-        "Verb-plain",
-        "i-Adj",
-        "na-Adj + な",
-        "na-Adj + である",
-        "Noun + である + ばかりに"
+        "Verb-plain / i-Adj / na-Adj + な / na-Adj + である / Noun + である + ばかりに"
       ],
       "body": [
         "The main clause is an unwanted result, often with regret. The set form 〜たいばかりに ('just because one wanted to') explains a strong motive."
@@ -13730,11 +13421,7 @@
       "title": "〜反面 / 〜半面",
       "summary": "on the other hand; while (it is ...)",
       "pattern": [
-        "Verb-plain",
-        "i-Adj",
-        "na-Adj + な",
-        "na-Adj + である",
-        "Noun + である + 反面"
+        "Verb-plain / i-Adj / na-Adj + な / na-Adj + である / Noun + である + 反面"
       ],
       "body": [
         "Reading: 〜はんめん / 〜はんめん",
@@ -13776,11 +13463,7 @@
       "title": "〜ながら（も）",
       "summary": "although; despite; while (contrary to expectation)",
       "pattern": [
-        "Verb-stem",
-        "Verb-nai",
-        "i-Adj",
-        "na-Adj",
-        "Noun + ながら（も）"
+        "Verb-stem / Verb-nai / i-Adj / na-Adj / Noun + ながら（も）"
       ],
       "body": [
         "Not the 'while doing' ながら: the subject is in state A, yet B is true. Set phrases: 残念ながら, 知りながら, 及ばずながら."
@@ -13841,7 +13524,7 @@
           "text": "体に悪いと分かりつつも、夜更かしがやめられない。",
           "reading": "からだにわるいとわかりつつも、よふかしがやめられない。",
           "translation": "Even though I know it's bad for me, I can't stop staying up late.",
-          "focus": "つつ",
+          "focus": "つつも",
           "distractors": []
         },
         {
@@ -14196,8 +13879,7 @@
       "title": "〜てからでないと",
       "summary": "not until (after doing); only after",
       "pattern": [
-        "Verb-te + からでないと",
-        "Verb-te + からでなければ"
+        "Verb-te + からでないと / Verb-te + からでなければ"
       ],
       "body": [
         "The main clause is negative or expresses difficulty: B can't happen unless A is done first."
@@ -14273,8 +13955,7 @@
       "title": "〜に過ぎない",
       "summary": "merely; nothing more than; only",
       "pattern": [
-        "Verb-plain",
-        "Noun + に過ぎない"
+        "Verb-plain / Noun + に過ぎない"
       ],
       "body": [
         "Reading: 〜にすぎない",
@@ -14313,9 +13994,7 @@
       "title": "〜に限る",
       "summary": "nothing beats; the best thing is",
       "pattern": [
-        "Verb-dict",
-        "Verb-nai",
-        "Noun + に限る"
+        "Verb-dict / Verb-nai / Noun + に限る"
       ],
       "body": [
         "Reading: 〜にかぎる",
@@ -14463,11 +14142,7 @@
       "title": "〜かぎり",
       "summary": "as long as; as far as (to the limit of)",
       "pattern": [
-        "Verb-dict",
-        "Verb-te + いる",
-        "i-Adj",
-        "na-Adj + である",
-        "Noun + である + かぎり"
+        "Verb-dict / Verb-te + いる / i-Adj / na-Adj + である / Noun + である + かぎり"
       ],
       "body": [
         "'As long as' a condition holds, or 'as far as' the limit of knowledge or ability (私の知るかぎり, できるかぎり). Also written 限り. Different from 〜に限り (limited to)."
@@ -14541,8 +14216,7 @@
       "title": "〜にかけては",
       "summary": "when it comes to; in terms of (skill)",
       "pattern": [
-        "Noun + にかけては",
-        "Noun + にかけても"
+        "Noun + にかけては / Noun + にかけても"
       ],
       "body": [
         "Praises someone's ability in a specific field; typically followed by 誰にも負けない, 一番だ, 自信がある."
@@ -14575,8 +14249,7 @@
       "title": "〜にこたえて",
       "summary": "in response to; meeting (expectations, requests)",
       "pattern": [
-        "Noun + にこたえて",
-        "Noun + にこたえる + Noun"
+        "Noun + にこたえて / Noun + にこたえる + Noun"
       ],
       "body": [
         "Used with nouns like 期待, 要望, 声援, 要求. Also written 〜に応えて. Compare 〜に応じて, which means adjusting to a condition."
@@ -14614,9 +14287,7 @@
       "title": "〜に先立って",
       "summary": "prior to; before",
       "pattern": [
-        "Noun + に先立って",
-        "Verb-dict + に先立って",
-        "Noun + に先立つ + Noun"
+        "Noun + に先立って / Verb-dict + に先立って / Noun + に先立つ + Noun"
       ],
       "body": [
         "Reading: 〜にさきだって",
@@ -14647,10 +14318,7 @@
       "title": "〜にしろ / 〜にせよ",
       "summary": "even if; whether ... or ...; in any case",
       "pattern": [
-        "Verb-plain",
-        "i-Adj",
-        "na-Adj",
-        "Noun + にしろ・にせよ"
+        "Verb-plain / i-Adj / na-Adj / Noun + にしろ・にせよ"
       ],
       "body": [
         "Same meaning as 〜にしても (N3) but more formal; にせよ is the most written. The paired form AにしろBにしろ means 'whether A or B'."
@@ -14719,10 +14387,7 @@
       "title": "〜に相違ない",
       "summary": "without doubt; must be; surely",
       "pattern": [
-        "Verb-plain",
-        "i-Adj",
-        "na-Adj",
-        "Noun + に相違ない"
+        "Verb-plain / i-Adj / na-Adj / Noun + に相違ない"
       ],
       "body": [
         "Reading: 〜にそういない",
@@ -14753,11 +14418,7 @@
       "title": "〜に越したことはない",
       "summary": "it's best to; nothing is better than",
       "pattern": [
-        "Verb-dict",
-        "Verb-nai",
-        "i-Adj",
-        "na-Adj",
-        "Noun + に越したことはない"
+        "Verb-dict / Verb-nai / i-Adj / na-Adj / Noun + に越したことはない"
       ],
       "body": [
         "Reading: 〜にこしたことはない",
@@ -14830,10 +14491,7 @@
       "title": "〜にもかかわらず",
       "summary": "despite; in spite of; although",
       "pattern": [
-        "Verb-plain",
-        "i-Adj",
-        "na-Adj + である",
-        "Noun + にもかかわらず"
+        "Verb-plain / i-Adj / na-Adj + である / Noun + にもかかわらず"
       ],
       "body": [
         "A formal counterpart of 〜のに, common in news and writing; stresses that the result goes against what A would lead one to expect. Don't confuse with 〜にかかわらず (regardless of)."
@@ -15055,8 +14713,7 @@
       "title": "〜に向けて",
       "summary": "toward; aimed at; in preparation for; addressed to",
       "pattern": [
-        "Noun + に向けて",
-        "Noun + に向けた + Noun"
+        "Noun + に向けて / Noun + に向けた + Noun"
       ],
       "body": [
         "Reading: 〜にむけて",
@@ -15137,9 +14794,7 @@
       "title": "〜抜きで / 〜抜きに",
       "summary": "without; leaving out",
       "pattern": [
-        "Noun + 抜きで",
-        "Noun + 抜きに",
-        "Noun + 抜きの + Noun"
+        "Noun + 抜きで / Noun + 抜きに / Noun + 抜きの + Noun"
       ],
       "body": [
         "Reading: 〜ぬきで / 〜ぬきに",
@@ -15208,9 +14863,7 @@
       "title": "〜を中心に",
       "summary": "centered on; focusing on; mainly",
       "pattern": [
-        "Noun + を中心に",
-        "Noun + を中心として",
-        "Noun + を中心とした + Noun"
+        "Noun + を中心に / Noun + を中心として / Noun + を中心とした + Noun"
       ],
       "body": [
         "Reading: 〜をちゅうしんに",
@@ -15400,11 +15053,7 @@
       "title": "〜かというと",
       "summary": "if you ask whether (actually, not); the reason why ... is",
       "pattern": [
-        "Verb-plain",
-        "i-Adj",
-        "na-Adj",
-        "Noun + かというと",
-        "Question word + … + かというと"
+        "Verb-plain / i-Adj / na-Adj / Noun + かというと / Question word + … + かというと"
       ],
       "body": [
         "With a question word (なぜ, どうして) it introduces an explanation. Without one, it raises a question only to deny the easy assumption (〜かというと、そうではない). Also 〜かといえば."
@@ -15628,10 +15277,7 @@
       "title": "〜どころか",
       "summary": "far from; let alone; on the contrary",
       "pattern": [
-        "Verb-plain",
-        "i-Adj",
-        "na-Adj",
-        "Noun + どころか"
+        "Verb-plain / i-Adj / na-Adj / Noun + どころか"
       ],
       "body": [
         "Either the reality is the opposite of A, or not even something lesser than A is possible (AどころかBも〜ない)."
@@ -15672,8 +15318,7 @@
       "title": "〜どころではない",
       "summary": "this is no time for; out of the question",
       "pattern": [
-        "Verb-dict",
-        "Noun + どころではない"
+        "Verb-dict / Noun + どころではない"
       ],
       "body": [
         "The circumstances make A impossible or unthinkable right now. Casual: 〜どころじゃない."
@@ -15706,10 +15351,7 @@
       "title": "〜とは限らない",
       "summary": "not necessarily; not always",
       "pattern": [
-        "Verb-plain",
-        "i-Adj",
-        "na-Adj",
-        "Noun + とは限らない"
+        "Verb-plain / i-Adj / na-Adj / Noun + とは限らない"
       ],
       "body": [
         "Reading: 〜とはかぎらない",
@@ -15743,10 +15385,7 @@
       "title": "〜というものだ",
       "summary": "that's what (A) is; that's just how it is; that's really",
       "pattern": [
-        "Verb-plain",
-        "i-Adj",
-        "na-Adj",
-        "Noun + というものだ"
+        "Verb-plain / i-Adj / na-Adj / Noun + というものだ"
       ],
       "body": [
         "A firm opinion about what something really is or how things naturally are. Often used to criticize an attitude."
@@ -15784,10 +15423,7 @@
       "title": "〜というものではない",
       "summary": "it's not (necessarily) the case that; it doesn't follow that",
       "pattern": [
-        "Verb-plain",
-        "i-Adj",
-        "na-Adj",
-        "Noun + というものではない"
+        "Verb-plain / i-Adj / na-Adj / Noun + というものではない"
       ],
       "body": [
         "Rejects an oversimplified belief; often with 〜ばいい or 〜さえ〜ば. 〜というものでもない is a softer variant."
@@ -15817,10 +15453,7 @@
       "title": "〜といっても",
       "summary": "although I say; even though (it's called)",
       "pattern": [
-        "Verb-plain",
-        "i-Adj",
-        "na-Adj",
-        "Noun + といっても"
+        "Verb-plain / i-Adj / na-Adj / Noun + といっても"
       ],
       "body": [
         "Corrects or limits what the listener might assume from the first statement. Often followed by たった, ただ or 〜しか〜ない."
@@ -15954,8 +15587,7 @@
       "title": "〜（よ）うではないか",
       "summary": "let's (formal call to action); why don't we",
       "pattern": [
-        "Verb-volitional + ではないか",
-        "Verb-volitional + ではありませんか"
+        "Verb-volitional + ではないか / Verb-volitional + ではありませんか"
       ],
       "body": [
         "A strong, formal appeal to a group, typical of speeches and editorials. The casual version is 〜(よ)うじゃないか."
@@ -16098,10 +15730,7 @@
       "title": "〜せいか",
       "summary": "perhaps because; maybe due to",
       "pattern": [
-        "Verb-plain",
-        "i-Adj",
-        "na-Adj + な",
-        "Noun + の + せいか"
+        "Verb-plain / i-Adj / na-Adj + な / Noun + の + せいか"
       ],
       "body": [
         "The speaker isn't sure of the cause. Mostly for bad or neutral results; for good results おかげか is also used."
@@ -16142,10 +15771,7 @@
       "title": "〜だけあって / 〜だけに",
       "summary": "as might be expected (since); precisely because; all the more because",
       "pattern": [
-        "Verb-plain",
-        "i-Adj",
-        "na-Adj + な",
-        "Noun + だけあって・だけに"
+        "Verb-plain / i-Adj / na-Adj + な / Noun + だけあって・だけに"
       ],
       "body": [
         "だけあって praises a result that matches expectations (often with さすが). だけに also means 'all the more because' and can lead to negative outcomes."
@@ -16186,10 +15812,7 @@
       "title": "〜だけのことはある",
       "summary": "it's no wonder; it lives up to; as expected of",
       "pattern": [
-        "Verb-plain",
-        "i-Adj",
-        "na-Adj + な",
-        "Noun + だけのことはある"
+        "Verb-plain / i-Adj / na-Adj + な / Noun + だけのことはある"
       ],
       "body": [
         "Judges a result as fully justified by the effort, price or reputation; often with さすが. Like 〜だけあって, but placed at the end of the sentence."
@@ -16292,8 +15915,7 @@
       "title": "〜ずに済む / 〜ないで済む",
       "summary": "get by without; not have to; be spared from",
       "pattern": [
-        "Verb-nai stem + ずに済む",
-        "Verb-nai + で済む"
+        "Verb-nai stem + ずに済む / Verb-nai + で済む"
       ],
       "body": [
         "Reading: 〜ずにすむ / 〜ないですむ",
@@ -16354,8 +15976,7 @@
       "title": "〜がてら",
       "summary": "while; on the way; taking the opportunity of",
       "pattern": [
-        "Verb-stem",
-        "Noun + がてら"
+        "Verb-stem / Noun + がてら"
       ],
       "body": [
         "One outing serves two purposes; the main clause is usually a movement (行く, 寄る, 歩く). Compare 〜かたがた (formal, greetings and visits) and 〜かたわら (two long-term activities)."
@@ -16388,8 +16009,7 @@
       "title": "〜かたわら",
       "summary": "while also; alongside (one's main occupation)",
       "pattern": [
-        "Verb-dict",
-        "Noun + の + かたわら"
+        "Verb-dict / Noun + の + かたわら"
       ],
       "body": [
         "Two activities pursued in parallel over a long period (a job and a side pursuit), not a one-off action. As a plain noun, かたわら also means 'beside'."
@@ -16668,8 +16288,7 @@
       "title": "〜と相まって",
       "summary": "combined with; coupled with",
       "pattern": [
-        "Noun + と相まって",
-        "Noun + も相まって"
+        "Noun + と相まって / Noun + も相まって"
       ],
       "body": [
         "Reading: 〜とあいまって",
@@ -16711,10 +16330,7 @@
       "title": "〜ともなると / 〜ともなれば",
       "summary": "when it comes to; once (a certain level or stage) is reached",
       "pattern": [
-        "Noun",
-        "Verb-dict + ともなると",
-        "Noun",
-        "Verb-dict + ともなれば"
+        "Noun / Verb-dict + ともなると / Noun / Verb-dict + ともなれば"
       ],
       "body": [
         "The noun marks a notably high status, time or amount; the rest states what naturally comes with it."
@@ -16879,11 +16495,7 @@
       "title": "〜に至る / 〜に至って / 〜に至っては",
       "summary": "reach; lead to; only when it came to; as for (the most extreme case)",
       "pattern": [
-        "Noun",
-        "Verb-dict + に至る",
-        "Noun",
-        "Verb-dict + に至って",
-        "Noun + に至っては"
+        "Noun / Verb-dict + に至る / Noun / Verb-dict + に至って / Noun + に至っては"
       ],
       "body": [
         "Reading: 〜にいたる / 〜にいたって / 〜にいたっては",
@@ -16911,7 +16523,7 @@
           "text": "最近の若者は新聞を読まないと言われるが、弟に至ってはテレビのニュースさえ見ない。",
           "reading": "さいきんのわかものはしんぶんをよまないといわれるが、おとうとにいたってはテレビのニュースさえみない。",
           "translation": "Young people today are said not to read newspapers, and as for my younger brother, he doesn't even watch the TV news.",
-          "focus": "に至って",
+          "focus": "に至っては",
           "distractors": []
         }
       ],
@@ -17093,11 +16705,7 @@
       "title": "〜(よ)うが / 〜(よ)うと",
       "summary": "no matter (what, how); even if",
       "pattern": [
-        "Verb-volitional + が",
-        "Verb-volitional + と",
-        "i-Adj stem + かろうが",
-        "na-Adj + だろうが",
-        "Noun + だろうが"
+        "Verb-volitional + が / Verb-volitional + と / i-Adj stem + かろうが / na-Adj + だろうが / Noun + だろうが"
       ],
       "body": [
         "More emphatic than 〜ても; often with question words (何を, どこへ, いくら) or どんなに. The main clause shows the result is unaffected."
@@ -17221,8 +16829,7 @@
       "title": "〜かぎりだ",
       "summary": "extremely; I feel so (emotion)",
       "pattern": [
-        "i-Adj",
-        "na-Adj + な + かぎりだ"
+        "i-Adj / na-Adj + な + かぎりだ"
       ],
       "body": [
         "Expresses the speaker's own strong feeling with emotion adjectives (うれしい, 寂しい, 心細い, うらやましい, 残念な). Not used for other people's feelings."
@@ -17301,10 +16908,7 @@
       "title": "〜かと思いきや",
       "summary": "just when one thought ...; contrary to expectation",
       "pattern": [
-        "Verb-plain",
-        "i-Adj",
-        "na-Adj",
-        "Noun + かと思いきや"
+        "Verb-plain / i-Adj / na-Adj / Noun + かと思いきや"
       ],
       "body": [
         "Reading: 〜かとおもいきや",
@@ -17346,9 +16950,7 @@
       "title": "〜きらいがある",
       "summary": "have a (bad) tendency to",
       "pattern": [
-        "Verb-dict",
-        "Verb-nai",
-        "Noun + の + きらいがある"
+        "Verb-dict / Verb-nai / Noun + の + きらいがある"
       ],
       "body": [
         "Always critical; common in commentary about people's habits or institutions. Compare conversational 〜がち and neutral 〜傾向がある."
@@ -17517,9 +17119,7 @@
       "title": "〜こととて",
       "summary": "because; since (as an excuse or apology)",
       "pattern": [
-        "Verb-plain",
-        "na-Adj + な",
-        "Noun + の + こととて"
+        "Verb-plain / na-Adj + な / Noun + の + こととて"
       ],
       "body": [
         "Old-fashioned and formal, mainly in apologies or requests for understanding. Often with ぬ (知らぬこととて 'since I didn't know')."
@@ -17682,8 +17282,7 @@
       "title": "〜ずにはおかない / 〜ないではおかない",
       "summary": "will definitely (do); cannot fail to (cause a reaction)",
       "pattern": [
-        "Verb-nai stem + ずにはおかない (する → せずにはおかない)",
-        "Verb-nai + ではおかない"
+        "Verb-nai stem + ずにはおかない (する → せずにはおかない) / Verb-nai + ではおかない"
       ],
       "body": [
         "Two uses: firm resolve, or something that inevitably causes a feeling or reaction. Compare 〜ずにはいられない (N2), one's own irresistible urge."
@@ -17724,8 +17323,7 @@
       "title": "〜ずにはすまない / 〜ないではすまない",
       "summary": "must (do); won't get away without (doing)",
       "pattern": [
-        "Verb-nai stem + ずにはすまない (する → せずにはすまない)",
-        "Verb-nai + ではすまない"
+        "Verb-nai stem + ずにはすまない (する → せずにはすまない) / Verb-nai + ではすまない"
       ],
       "body": [
         "The obligation comes from social norms or the situation, not personal desire. 〜ずには済まされない is a stronger variant."
@@ -17766,8 +17364,7 @@
       "title": "〜そばから",
       "summary": "as soon as (and again and again)",
       "pattern": [
-        "Verb-dict",
-        "Verb-ta + そばから"
+        "Verb-dict / Verb-ta + そばから"
       ],
       "body": [
         "A repeated pattern where the second action undoes the first, often with frustration. Unlike 〜や否や or 〜なり, it is not used for a single one-off event."
@@ -18096,8 +17693,7 @@
       "title": "〜手前",
       "summary": "since (considering how it looks to others); out of consideration for",
       "pattern": [
-        "Verb-plain",
-        "Noun + の + 手前"
+        "Verb-plain / Noun + の + 手前"
       ],
       "body": [
         "Reading: 〜てまえ",
@@ -18177,10 +17773,7 @@
       "title": "〜とあって",
       "summary": "because (of a special situation); as it is",
       "pattern": [
-        "Verb-plain",
-        "i-Adj",
-        "na-Adj",
-        "Noun + とあって"
+        "Verb-plain / i-Adj / na-Adj / Noun + とあって"
       ],
       "body": [
         "The cause is a special, noteworthy situation, and the main clause reports its natural, observed result. Common in news; not used for the speaker's own wishes or requests."
@@ -18221,8 +17814,7 @@
       "title": "〜とあれば",
       "summary": "if it's (for); if (such a special case) is so",
       "pattern": [
-        "Verb-plain",
-        "Noun + とあれば"
+        "Verb-plain / Noun + とあれば"
       ],
       "body": [
         "A special condition under which one would make an exception or do something difficult. Frequently 〜のためとあれば."
@@ -18301,8 +17893,7 @@
       "title": "〜といったところだ",
       "summary": "at most; about; more or less",
       "pattern": [
-        "Noun",
-        "Verb-dict + といったところだ"
+        "Noun / Verb-dict + といったところだ"
       ],
       "body": [
         "A rough, modest estimate: the amount or level isn't large. Often with せいぜい or まあ. Also 〜というところだ."
@@ -18340,10 +17931,7 @@
       "title": "〜といえども",
       "summary": "even though; even (someone like)",
       "pattern": [
-        "Verb-plain",
-        "i-Adj",
-        "na-Adj",
-        "Noun + といえども"
+        "Verb-plain / i-Adj / na-Adj / Noun + といえども"
       ],
       "body": [
         "Formal version of 〜といっても / 〜であっても: even someone with that status is not exempt. Often with いかなる or たとえ."
@@ -18384,9 +17972,7 @@
       "title": "〜といったらない",
       "summary": "indescribably; extremely; beyond words",
       "pattern": [
-        "i-Adj",
-        "na-Adj",
-        "Noun + といったらない"
+        "i-Adj / na-Adj / Noun + といったらない"
       ],
       "body": [
         "Works for both positive and negative feelings. Casual forms: 〜ったらない, and 〜といったらありゃしない (negative only)."
@@ -18468,9 +18054,7 @@
       "title": "〜としたところで / 〜にしたところで",
       "summary": "even if; even supposing; even for (someone)",
       "pattern": [
-        "Verb-plain",
-        "Noun + としたところで",
-        "Noun + にしたところで"
+        "Verb-plain / Noun + としたところで / Noun + にしたところで"
       ],
       "body": [
         "Like 〜としても / 〜にしても, but stresses that the outcome won't change. Casual: 〜としたって / 〜にしたって."
@@ -18508,10 +18092,7 @@
       "title": "〜とは",
       "summary": "(to think) that ...!; I'm surprised that",
       "pattern": [
-        "Verb-plain",
-        "i-Adj",
-        "na-Adj",
-        "Noun + とは"
+        "Verb-plain / i-Adj / na-Adj / Noun + とは"
       ],
       "body": [
         "Can end the sentence, leaving the reaction unsaid, or be followed by 思わなかった, 驚いた, etc. Different from definitional 〜とは ('X means ...')."
@@ -19071,8 +18652,7 @@
       "title": "〜にあって",
       "summary": "in (a situation or position); at (a time)",
       "pattern": [
-        "Noun + にあって(は",
-        "も)"
+        "Noun + にあって(は / も)"
       ],
       "body": [
         "A formal 〜で / 〜において that stresses being in a special situation. にあっても = 'even in'; にあっては = 'in (such a position)'."
@@ -19191,8 +18771,7 @@
       "title": "〜に即して",
       "summary": "in accordance with; based on (the facts, actual conditions)",
       "pattern": [
-        "Noun + に即して",
-        "Noun + に即した + Noun"
+        "Noun + に即して / Noun + に即した + Noun"
       ],
       "body": [
         "Reading: 〜にそくして",
@@ -19322,8 +18901,7 @@
       "title": "〜にとどまらず",
       "summary": "not limited to; not stopping at; going beyond",
       "pattern": [
-        "Noun",
-        "Verb-plain + にとどまらず"
+        "Noun / Verb-plain + にとどまらず"
       ],
       "body": [
         "Stresses that something spreads beyond an expected scope or area. Close to 〜に限らず (N2) but with a stronger sense of expansion."
@@ -19487,11 +19065,7 @@
       "title": "〜のみならず",
       "summary": "not only ... but also",
       "pattern": [
-        "Noun",
-        "Verb-plain",
-        "i-Adj + のみならず",
-        "na-Adj + である + のみならず",
-        "Noun + である + のみならず"
+        "Noun / Verb-plain / i-Adj + のみならず / na-Adj + である + のみならず / Noun + である + のみならず"
       ],
       "body": [
         "Formal written equivalent of 〜だけでなく / 〜ばかりでなく. Can also open a sentence: のみならず、…"
@@ -19570,10 +19144,7 @@
       "title": "〜ばこそ",
       "summary": "precisely because; only because",
       "pattern": [
-        "Verb-ba + こそ",
-        "i-Adj stem + ければこそ",
-        "na-Adj + であればこそ",
-        "Noun + であればこそ"
+        "Verb-ba + こそ / i-Adj stem + ければこそ / na-Adj + であればこそ / Noun + であればこそ"
       ],
       "body": [
         "Stresses a positive or well-meant reason, often to explain something that might be misunderstood. More literary than 〜からこそ."
@@ -19885,8 +19456,7 @@
       "title": "〜めく",
       "summary": "show signs of; become like; -ish",
       "pattern": [
-        "Noun + めく",
-        "Noun + めいた + Noun"
+        "Noun + めく / Noun + めいた + Noun"
       ],
       "body": [
         "Limited to certain nouns: 春めく, 秋めく, 謎めく, 皮肉めく, 冗談めく, 言い訳めく. More literary than 〜らしい / 〜っぽい."
@@ -19965,9 +19535,7 @@
       "title": "〜ものを",
       "summary": "if only (..., but); although (regret or reproach)",
       "pattern": [
-        "Verb-plain",
-        "i-Adj",
-        "na-Adj + な + ものを"
+        "Verb-plain / i-Adj / na-Adj + な + ものを"
       ],
       "body": [
         "Regret, dissatisfaction or reproach that things didn't go as they could have. Often with 〜ば / 〜たら; can end the sentence: 言ってくれればよかったものを."
@@ -20008,8 +19576,7 @@
       "title": "〜や否や",
       "summary": "as soon as; the moment; no sooner ... than",
       "pattern": [
-        "Verb-dict + や否や",
-        "Verb-dict + や"
+        "Verb-dict + や否や / Verb-dict + や"
       ],
       "body": [
         "Reading: 〜やいなや",
@@ -20051,10 +19618,7 @@
       "title": "〜ゆえ(に)",
       "summary": "because of; due to; therefore",
       "pattern": [
-        "Noun + (の) + ゆえ(に)",
-        "Verb-plain + (が) + ゆえ(に)",
-        "i-Adj + (が) + ゆえ(に)",
-        "na-Adj + である + がゆえに"
+        "Noun + (の) + ゆえ(に) / Verb-plain + (が) + ゆえ(に) / i-Adj + (が) + ゆえ(に) / na-Adj + である + がゆえに"
       ],
       "body": [
         "Formal written 'because'; 〜がゆえに is emphatic and 〜ゆえの + Noun modifies a noun. At the start of a sentence, ゆえに means 'therefore' (logic, math)."
@@ -20457,8 +20021,7 @@
       "title": "〜うえは",
       "summary": "now that; since (one must)",
       "pattern": [
-        "Verb-dict",
-        "Verb-ta + うえは"
+        "Verb-dict / Verb-ta + うえは"
       ],
       "body": [
         "Like 〜以上(は) and 〜からには (N2) but stiffer; the second half expresses resolve, obligation or advice. Also written 上は."
@@ -20535,10 +20098,7 @@
       "title": "〜だの〜だの",
       "summary": "things like A and B (complaining list)",
       "pattern": [
-        "Noun",
-        "Verb-plain",
-        "i-Adj",
-        "na-Adj + だの + ... + だの"
+        "Noun / Verb-plain / i-Adj / na-Adj + だの + ... + だの"
       ],
       "body": [
         "Lists examples with annoyance or disapproval, often followed by と(言う). Compare neutral 〜やら〜やら (N2) and 〜とか〜とか."
@@ -20693,8 +20253,7 @@
       "title": "〜に言わせれば",
       "summary": "if you ask (someone); in (someone's) opinion",
       "pattern": [
-        "Noun + に言わせれば",
-        "Noun + に言わせると"
+        "Noun + に言わせれば / Noun + に言わせると"
       ],
       "body": [
         "Reading: 〜にいわせれば",
@@ -20886,10 +20445,7 @@
       "title": "〜とはいえ",
       "summary": "although; even though; that said",
       "pattern": [
-        "Verb-plain",
-        "i-Adj",
-        "na-Adj",
-        "Noun + とはいえ"
+        "Verb-plain / i-Adj / na-Adj / Noun + とはいえ"
       ],
       "body": [
         "Admits a fact, then says the expected result doesn't fully follow. Can open a sentence ('that said'). More formal than 〜といっても."
@@ -21048,10 +20604,7 @@
       "title": "〜にもほどがある",
       "summary": "there's a limit to; too ... (beyond what's acceptable)",
       "pattern": [
-        "Noun",
-        "na-Adj",
-        "i-Adj",
-        "Verb-dict + にもほどがある"
+        "Noun / na-Adj / i-Adj / Verb-dict + にもほどがある"
       ],
       "body": [
         "Strong criticism or indignation that something has gone too far. Conversational and emotional."
@@ -21128,8 +20681,7 @@
       "title": "〜に則って",
       "summary": "in accordance with (rules, law, tradition)",
       "pattern": [
-        "Noun + に則って",
-        "Noun + に則った + Noun"
+        "Noun + に則って / Noun + に則った + Noun"
       ],
       "body": [
         "Reading: 〜にのっとって",
@@ -21246,11 +20798,7 @@
       "title": "〜とみえる / 〜とみえて",
       "summary": "it seems (judging from evidence); apparently",
       "pattern": [
-        "Verb-plain",
-        "i-Adj",
-        "na-Adj",
-        "Noun + とみえる",
-        "Verb-plain / i-Adj / na-Adj / Noun + とみえて"
+        "Verb-plain / i-Adj / na-Adj / Noun + とみえる / Verb-plain / i-Adj / na-Adj / Noun + とみえて"
       ],
       "body": [
         "An inference from what one observes; with 〜とみえて the observed evidence follows. More literary than 〜らしい / 〜ようだ. Also written と見える."
@@ -21288,8 +20836,7 @@
       "title": "〜を踏まえて",
       "summary": "based on; taking into account; in light of",
       "pattern": [
-        "Noun + を踏まえて",
-        "Noun + を踏まえた + Noun"
+        "Noun + を踏まえて / Noun + を踏まえた + Noun"
       ],
       "body": [
         "Reading: 〜をふまえて",

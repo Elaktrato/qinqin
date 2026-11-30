@@ -14,7 +14,9 @@
 // pin.json records (never committed); only data/json/grammar/n5..n1.json are
 // read, as data, and each must have the pinned SHA-256. --overlaps (default
 // scripts/openjlpt-grammar/overlaps.tsv) links points to the ja-grammar
-// lessons that teach the same point; --ja-grammar (default
+// lessons that teach the same point; corrections.json beside it holds qinqin's
+// marked changes to OpenJLPT's text (applied only to the text they were
+// written for); --ja-grammar (default
 // plugins/data/ja-grammar) is where those lessons are checked. --check builds
 // in memory and fails when the committed files differ.
 import { createHash } from 'node:crypto';
@@ -100,21 +102,94 @@ export function readingFromFurigana(furigana, sentence) {
 	return reading;
 }
 
+/** cores: the pattern's alternatives without 〜 and a full-width （note）, e.g. "〜せる / 〜させる" → せる, させる. */
+function cores(pattern) {
+	return pattern
+		.replace(/（[^）]*）/g, '')
+		.split(/\s*[／/]\s*/)
+		.map((raw) => raw.trim().replace(/^[〜～]/, ''))
+		.filter((alt) => alt !== '');
+}
+
 /**
- * deriveFocus is the part of an example the lesson highlights: the first
+ * deriveFocus is the part of an example the lesson highlights: the longest
  * alternative of the pattern (〜 and a full-width （note） dropped) that is at
- * least two characters long and occurs exactly once in the sentence; '' when
- * none does (a conjugated or discontinuous pattern, or a one-character
- * particle that could hit inside a word).
+ * least two characters long and occurs exactly once in the sentence, so あそこ
+ * wins over the そこ inside it; '' when none does (a conjugated or
+ * discontinuous pattern, or a one-character particle that could hit inside a
+ * word).
  */
 export function deriveFocus(pattern, sentence) {
-	const core = pattern.replace(/（[^）]*）/g, '');
-	for (const raw of core.split(/\s*[／/]\s*/)) {
-		const alt = raw.trim().replace(/^[〜～]/, '');
+	const alts = cores(pattern).sort((a, b) => runes(b) - runes(a));
+	for (const alt of alts) {
 		if (/[〜～…]/.test(alt) || runes(alt) < 2) continue;
 		if (count(sentence, alt) === 1) return alt;
 	}
 	return '';
+}
+
+/** splitTop splits at " / " outside brackets ((), （）, [], {}). */
+function splitTop(s) {
+	const out = [];
+	let depth = 0;
+	let start = 0;
+	for (let i = 0; i < s.length; i++) {
+		const c = s[i];
+		if ('(（[{'.includes(c)) depth++;
+		else if (')）]}'.includes(c)) depth = Math.max(0, depth - 1);
+		else if (depth === 0 && s.startsWith(' / ', i)) {
+			out.push(s.slice(start, i));
+			start = i + 3;
+			i += 2;
+		}
+	}
+	out.push(s.slice(start));
+	return out.map((x) => x.trim()).filter(Boolean);
+}
+
+/**
+ * patternLines is the lesson's pattern block from OpenJLPT's formation. The
+ * formation's " / " separates both whole alternatives and the choices inside
+ * one slot ("Noun + に + 行く / 来る / 帰る", the brace layouts "Verb-plain /
+ * i-Adj / Noun + でしょう"), so it is split into lines only when every piece
+ * names the grammar point (one of its alternatives; a te- or ta-form slot
+ * supplies the pattern's leading て, で, た or だ), never inside brackets;
+ * otherwise the line stays as OpenJLPT wrote it.
+ */
+export function patternLines(pattern, formation) {
+	const points = cores(pattern).flatMap((c) => c.split(/[〜～…]/)).filter((c) => c !== '');
+	const carries = (piece) =>
+		points.some((c) => piece.includes(c) || (/^[てでただ]/.test(c) && runes(c) > 2 && piece.includes(c.slice(1))));
+	const pieces = splitTop(formation);
+	const lines = pieces.length > 1 && pieces.every(carries) ? pieces : [formation.trim()];
+	return [...new Set(lines)];
+}
+
+/**
+ * parseCorrections reads corrections.json: qinqin's marked changes to
+ * OpenJLPT's text, [{example, field: "translation", from, to, why}]. `from`
+ * is the text the change was written for; the build refuses to apply it to
+ * anything else.
+ */
+export function parseCorrections(raw) {
+	let list;
+	try {
+		list = JSON.parse(raw);
+	} catch (err) {
+		fail(`corrections.json: not valid JSON: ${err.message}`);
+	}
+	if (!Array.isArray(list)) fail('corrections.json: want a list');
+	return list.map((c, i) => {
+		const at = `corrections.json[${i}]`;
+		if (c === null || typeof c !== 'object') fail(`${at}: must be an object`);
+		if (typeof c.example !== 'string' || !ID.test(c.example)) fail(`${at}.example: not an example id`);
+		if (c.field !== 'translation') fail(`${at}.field: ${JSON.stringify(c.field)}, want "translation"`);
+		const from = text(`${at}.from`, c.from, { max: MAX_TEXT });
+		const to = text(`${at}.to`, c.to, { max: MAX_TEXT });
+		const why = text(`${at}.why`, c.why, { max: MAX_PARAGRAPH });
+		if (from === to) fail(`${at}: changes nothing`);
+		return { example: c.example, field: c.field, from, to, why };
+	});
 }
 
 /** parseOverlaps reads overlaps.tsv: OpenJLPT id → ja-grammar lesson ids. */
@@ -158,7 +233,7 @@ export function toLesson(p, sameAs) {
 	const formation = text(`${at}.formation`, p.formation, { max: MAX_PARAGRAPH });
 	const notes = text(`${at}.notes`, p.notes, { required: false, max: MAX_PARAGRAPH });
 
-	let lines = formation.split(/\s+\/\s+/).map((l) => l.trim()).filter(Boolean);
+	let lines = patternLines(pattern, formation);
 	if (lines.length > MAX_PATTERN_LINES) {
 		lines = [...lines.slice(0, MAX_PATTERN_LINES - 1), lines.slice(MAX_PATTERN_LINES - 1).join(' / ')];
 	}
@@ -207,10 +282,10 @@ export function manifestFor(pin) {
 		type: 'grammar',
 		language: 'ja',
 		license: 'CC-BY-SA-4.0',
-		attribution: `Grammar points from OpenJLPT ${pin.release} (commit ${short}), OpenJLPT contributors, CC BY-SA 4.0 (https://github.com/evanclan/OpenJLPT): patterns, meanings, formation, notes, example sentences, readings and translations as written there. Levels are OpenJLPT's (unofficial; the JLPT publishes no grammar list). Converted for qinqin; the links to qinqin's own lessons are qinqin's.`,
+		attribution: `Grammar points from OpenJLPT ${pin.release} (commit ${short}), OpenJLPT contributors, CC BY-SA 4.0 (https://github.com/evanclan/OpenJLPT): patterns, meanings, formation, notes, example sentences, readings and translations as written there, a few translations corrected by qinqin. Levels are OpenJLPT's (unofficial; the JLPT publishes no grammar list). Converted for qinqin; the links to qinqin's own lessons are qinqin's.`,
 		format: 'json',
 		notice:
-			`Grammar points from [OpenJLPT](https://github.com/evanclan/OpenJLPT) (release ${pin.release}, commit ${short}), written by the OpenJLPT contributors and released under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); this pack is shared under the same licence. The explanations and example sentences are OpenJLPT's original writing; qinqin converted them unchanged and added only the links to its own lessons that teach the same point.\n\n` +
+			`Grammar points from [OpenJLPT](https://github.com/evanclan/OpenJLPT) (release ${pin.release}, commit ${short}), written by the OpenJLPT contributors and released under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); this pack is shared under the same licence. The explanations and example sentences are OpenJLPT's original writing; qinqin converted them, corrected a few translations (listed in the pack's ATTRIBUTION.md) and added the links to its own lessons that teach the same point.\n\n` +
 			`The JLPT publishes no grammar list. The levels are OpenJLPT's placement (“the consensus of common JLPT preparation materials”), not official levels. The lessons have no fill-the-gap answers; practice is word order. Not reviewed by a native speaker for qinqin.`
 	};
 }
@@ -244,7 +319,7 @@ const json = (v) => `${JSON.stringify(v, null, 2)}\n`;
  * them, and writes (or with check compares) lessons.json, manifest.json and
  * COVERAGE.md in outDir.
  */
-export async function buildPack({ openjlptDir, overlapsFile, jaGrammarDir, outDir, pin, check = false }) {
+export async function buildPack({ openjlptDir, overlapsFile, correctionsFile, jaGrammarDir, outDir, pin, check = false }) {
 	const lessons = [];
 	const ids = new Set();
 	const perLevel = {};
@@ -276,6 +351,14 @@ export async function buildPack({ openjlptDir, overlapsFile, jaGrammarDir, outDi
 		for (const t of targets) if (!jaLessons.has(t)) fail(`overlaps.tsv: ${id}: ${t} is not a ja-grammar lesson`);
 	}
 	for (const p of raw) lessons.push(toLesson(p, overlaps.get(p.id)));
+	const examples = new Map(lessons.flatMap((l) => l.examples.map((e) => [e.id, e])));
+	const corrections = parseCorrections(await readFile(correctionsFile, 'utf8'));
+	for (const c of corrections) {
+		const e = examples.get(c.example);
+		if (!e) fail(`corrections.json: ${c.example} is not an example of the pack`);
+		if (e[c.field] !== c.from) fail(`corrections.json: ${c.example} ${c.field} no longer reads ${JSON.stringify(c.from)} (OpenJLPT changed it)`);
+		e[c.field] = c.to;
+	}
 
 	const files = {
 		'lessons.json': json({
@@ -300,7 +383,7 @@ export async function buildPack({ openjlptDir, overlapsFile, jaGrammarDir, outDi
 		for (const [name, content] of Object.entries(files)) await writeFile(join(outDir, name), content);
 	}
 	const focus = lessons.reduce((n, l) => n + l.examples.filter((e) => e.focus !== '').length, 0);
-	return { lessons: lessons.length, perLevel, overlaps: overlaps.size, focus };
+	return { lessons: lessons.length, perLevel, overlaps: overlaps.size, focus, corrections: corrections.length };
 }
 
 async function main(argv) {
@@ -327,13 +410,14 @@ async function main(argv) {
 	const result = await buildPack({
 		openjlptDir: resolve(openjlpt),
 		overlapsFile: overlaps ? resolve(overlaps) : join(root, 'scripts', 'openjlpt-grammar', 'overlaps.tsv'),
+		correctionsFile: join(root, 'scripts', 'openjlpt-grammar', 'corrections.json'),
 		jaGrammarDir: ja ? resolve(ja) : join(root, 'plugins', 'data', TARGET_PACK),
 		outDir,
 		pin,
 		check
 	});
 	const levels = Object.entries(result.perLevel).map(([k, v]) => `${k} ${v}`).join(', ');
-	console.log(`${result.lessons} points (${levels}), ${result.overlaps} linked to ja-grammar, ${result.focus} examples with a highlighted pattern`);
+	console.log(`${result.lessons} points (${levels}), ${result.overlaps} linked to ja-grammar, ${result.focus} examples with a highlighted pattern, ${result.corrections} corrections`);
 	console.log(check ? `${outDir} is current` : `wrote ${outDir}`);
 }
 

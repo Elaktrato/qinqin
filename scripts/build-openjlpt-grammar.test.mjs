@@ -9,7 +9,9 @@ import {
 	OpenJlptError,
 	buildPack,
 	deriveFocus,
+	parseCorrections,
 	parseOverlaps,
+	patternLines,
 	readingFromFurigana,
 	toLesson
 } from './build-openjlpt-grammar.mjs';
@@ -58,6 +60,64 @@ test('deriveFocus marks the pattern only where it occurs once, two characters or
 	assert.equal(deriveFocus('〜くなる', '寒くなりました。'), '');
 });
 
+// Teacher review (Task B): the longest alternative wins, so a shorter one inside it never cuts the word.
+test('deriveFocus tries the alternatives longest first', () => {
+	assert.equal(deriveFocus('ここ / そこ / あそこ / どこ', 'トイレはあそこです。'), 'あそこ');
+	assert.equal(deriveFocus('〜せる / 〜させる', '母は毎日弟に野菜を食べさせる。'), 'させる');
+	assert.equal(deriveFocus('〜くない / 〜かった / 〜くなかった', '先週見た映画はおもしろくなかったです。'), 'くなかった');
+	assert.equal(deriveFocus('〜に至る / 〜に至って / 〜に至っては', '弟に至っては、一度も来ない。'), 'に至っては');
+	assert.equal(deriveFocus('〜たとたん / 〜たとたんに', '立ち上がったとたんに、めまいがした。'), 'たとたんに');
+	assert.equal(deriveFocus('〜つつ / 〜つつも', '体に悪いと分かりつつも、やめられない。'), 'つつも');
+	assert.equal(deriveFocus('〜わりに / 〜わりには', 'よく食べるわりには、やせている。'), 'わりには');
+	// The longer one is absent: the shorter one still marks.
+	assert.equal(deriveFocus('〜たとたん / 〜たとたんに', 'ドアを開けたとたん、猫が出た。'), 'たとたん');
+});
+
+// Teacher review (Task B): a formation is split into lines only when every piece names the grammar point and never
+// inside brackets; otherwise OpenJLPT's line stays whole (a slot's alternatives or a brace layout).
+test('patternLines splits only into pieces that each carry the point', () => {
+	assert.deepEqual(patternLines('〜が好き / 〜が嫌い', 'Noun + が好き / Noun + が嫌い / Verb-dict + の + が好き'), [
+		'Noun + が好き',
+		'Noun + が嫌い',
+		'Verb-dict + の + が好き'
+	]);
+	assert.deepEqual(patternLines('ここ / そこ / あそこ / どこ', 'ここ / そこ / あそこ / どこ'), ['ここ', 'そこ', 'あそこ', 'どこ']);
+	assert.deepEqual(patternLines('〜に（destination）', 'Noun + に + 行く / 来る / 帰る'), ['Noun + に + 行く / 来る / 帰る']);
+	assert.deepEqual(patternLines('〜に（place of existence）', 'Noun + に + ある / いる'), ['Noun + に + ある / いる']);
+	assert.deepEqual(patternLines('〜にあって', 'Noun + にあって(は / も)'), ['Noun + にあって(は / も)']);
+	assert.deepEqual(patternLines('〜ほど〜ない', 'Noun / Verb-plain + ほど + i-Adj-ku + ない / na-Adj + ではない'), [
+		'Noun / Verb-plain + ほど + i-Adj-ku + ない / na-Adj + ではない'
+	]);
+	assert.deepEqual(patternLines('〜ともなると / 〜ともなれば', 'Noun / Verb-dict + ともなると / Noun / Verb-dict + ともなれば'), [
+		'Noun / Verb-dict + ともなると / Noun / Verb-dict + ともなれば'
+	]);
+	assert.deepEqual(
+		patternLines('〜気がする', 'Verb-plain / i-Adj / na-Adj + な + 気がする / Verb-plain / Noun + の + ような + 気がする'),
+		['Verb-plain / i-Adj / na-Adj + な + 気がする / Verb-plain / Noun + の + ような + 気がする']
+	);
+	assert.deepEqual(patternLines('〜でしょう', 'Verb-plain / i-Adj / na-Adj / Noun + でしょう'), ['Verb-plain / i-Adj / na-Adj / Noun + でしょう']);
+	// A te-form slot supplies the て of the pattern.
+	assert.deepEqual(patternLines('〜てもいい', 'Verb-te + もいい / Verb-te + も構わない'), ['Verb-te + もいい / Verb-te + も構わない']);
+	assert.deepEqual(patternLines('〜てもいい', 'Verb-te + もいい / i-Adj-ku + てもいい'), ['Verb-te + もいい', 'i-Adj-ku + てもいい']);
+	// Brackets stay balanced in every line, and no line repeats.
+	for (const [pattern, formation] of [
+		['〜にあって', 'Noun + にあって(は / も)'],
+		['〜に至る / 〜に至って / 〜に至っては', 'Noun / Verb-dict + に至る / Noun / Verb-dict + に至って / Noun + に至っては']
+	]) {
+		const lines = patternLines(pattern, formation);
+		assert.equal(new Set(lines).size, lines.length);
+		for (const l of lines) assert.equal((l.match(/[(（]/g) ?? []).length, (l.match(/[)）]/g) ?? []).length, l);
+	}
+});
+
+test('parseCorrections reads the marked changes to OpenJLPT text', () => {
+	const c = parseCorrections(JSON.stringify([{ example: 'toki-3', field: 'translation', from: 'a', to: 'b', why: 'w' }]));
+	assert.deepEqual(c, [{ example: 'toki-3', field: 'translation', from: 'a', to: 'b', why: 'w' }]);
+	assert.throws(() => parseCorrections('[{"example":"toki-3","field":"text","from":"a","to":"b","why":"w"}]'), /field/);
+	assert.throws(() => parseCorrections('[{"example":"toki-3","field":"translation","from":"a","to":"a","why":"w"}]'), /changes nothing/);
+	assert.throws(() => parseCorrections('[{"example":"toki-3","field":"translation","from":"a","to":"b"}]'), /why/);
+});
+
 test('parseOverlaps reads the curated table and refuses mistakes', () => {
 	const m = parseOverlaps('# comment\nwa\tn5-wa-ga\thigh\twhy\nni-time\tn5-ni-he,n5-time\thigh\twhy\n');
 	assert.deepEqual([...m], [['wa', ['n5-wa-ga']], ['ni-time', ['n5-ni-he', 'n5-time']]]);
@@ -74,7 +134,7 @@ test('toLesson maps a point onto the grammar pack format', () => {
 		level: 'n5',
 		title: '〜てもいい',
 		summary: 'may; it is okay to',
-		pattern: ['Verb-te + もいい', 'Verb-te + も構わない'],
+		pattern: ['Verb-te + もいい / Verb-te + も構わない'],
 		body: ['Reading: 〜てもいい', 'Add ですか to ask for permission politely.'],
 		examples: [
 			{
@@ -105,7 +165,7 @@ test('toLesson refuses data the server would refuse', () => {
 	assert.throws(() => toLesson(point({ notes: 'bad\u0000' })), /control/);
 });
 
-async function fixture({ n5 = [point()], overlaps = 'te-mo-ii\tn5-temoii\thigh\twhy\n', lessons = ['n5-temoii'] } = {}) {
+async function fixture({ n5 = [point()], overlaps = 'te-mo-ii\tn5-temoii\thigh\twhy\n', lessons = ['n5-temoii'], corrections = '[]' } = {}) {
 	const root = await mkdtemp(join(tmpdir(), 'openjlpt-'));
 	const oj = join(root, 'openjlpt');
 	await mkdir(join(oj, 'data', 'json', 'grammar'), { recursive: true });
@@ -117,17 +177,18 @@ async function fixture({ n5 = [point()], overlaps = 'te-mo-ii\tn5-temoii\thigh\t
 	}
 	const pin = { source: 'x', commit: '0d1d3410bec90bd4098a7c72de820543cb4f707c', release: '0.3.0', files };
 	await writeFile(join(root, 'overlaps.tsv'), overlaps);
+	await writeFile(join(root, 'corrections.json'), corrections);
 	const ja = join(root, 'ja-grammar');
 	await mkdir(ja);
 	await writeFile(join(ja, 'lessons.json'), JSON.stringify({ levels: [], lessons: lessons.map((id) => ({ id })) }));
-	return { root, oj, pin, overlaps: join(root, 'overlaps.tsv'), ja, out: join(root, 'out') };
+	return { root, oj, pin, overlaps: join(root, 'overlaps.tsv'), corrections: join(root, 'corrections.json'), ja, out: join(root, 'out') };
 }
 
 test('buildPack writes the pack and --check finds it current, then stale', async () => {
 	const f = await fixture();
-	const opts = { openjlptDir: f.oj, overlapsFile: f.overlaps, jaGrammarDir: f.ja, outDir: f.out, pin: f.pin };
+	const opts = { openjlptDir: f.oj, overlapsFile: f.overlaps, correctionsFile: f.corrections, jaGrammarDir: f.ja, outDir: f.out, pin: f.pin };
 	const result = await buildPack(opts);
-	assert.deepEqual(result, { lessons: 1, perLevel: { n5: 1, n4: 0, n3: 0, n2: 0, n1: 0 }, overlaps: 1, focus: 2 });
+	assert.deepEqual(result, { lessons: 1, perLevel: { n5: 1, n4: 0, n3: 0, n2: 0, n1: 0 }, overlaps: 1, focus: 2, corrections: 0 });
 	const lessons = JSON.parse(await readFile(join(f.out, 'lessons.json'), 'utf8'));
 	assert.deepEqual(lessons.levels.map((l) => l.id), ['n5', 'n4', 'n3', 'n2', 'n1']);
 	assert.deepEqual(lessons.levels[0].schemeLevels, [{ scheme: 'jlpt-kanji', level: 'N5' }]);
@@ -148,7 +209,7 @@ test('buildPack refuses an input that is not the pinned one', async () => {
 	const f = await fixture();
 	const pin = { ...f.pin, files: { ...f.pin.files, 'data/json/grammar/n5.json': '0'.repeat(64) } };
 	await assert.rejects(
-		buildPack({ openjlptDir: f.oj, overlapsFile: f.overlaps, jaGrammarDir: f.ja, outDir: f.out, pin }),
+		buildPack({ openjlptDir: f.oj, overlapsFile: f.overlaps, correctionsFile: f.corrections, jaGrammarDir: f.ja, outDir: f.out, pin }),
 		/n5\.json.*pin/
 	);
 });
@@ -156,12 +217,12 @@ test('buildPack refuses an input that is not the pinned one', async () => {
 test('buildPack refuses an overlap that names an unknown point or lesson', async () => {
 	const unknownLesson = await fixture({ lessons: ['n5-other'] });
 	await assert.rejects(
-		buildPack({ openjlptDir: unknownLesson.oj, overlapsFile: unknownLesson.overlaps, jaGrammarDir: unknownLesson.ja, outDir: unknownLesson.out, pin: unknownLesson.pin }),
+		buildPack({ openjlptDir: unknownLesson.oj, overlapsFile: unknownLesson.overlaps, correctionsFile: unknownLesson.corrections, jaGrammarDir: unknownLesson.ja, outDir: unknownLesson.out, pin: unknownLesson.pin }),
 		/n5-temoii.*not a ja-grammar lesson/
 	);
 	const unknownPoint = await fixture({ overlaps: 'nope\tn5-temoii\thigh\twhy\n' });
 	await assert.rejects(
-		buildPack({ openjlptDir: unknownPoint.oj, overlapsFile: unknownPoint.overlaps, jaGrammarDir: unknownPoint.ja, outDir: unknownPoint.out, pin: unknownPoint.pin }),
+		buildPack({ openjlptDir: unknownPoint.oj, overlapsFile: unknownPoint.overlaps, correctionsFile: unknownPoint.corrections, jaGrammarDir: unknownPoint.ja, outDir: unknownPoint.out, pin: unknownPoint.pin }),
 		/nope.*not an OpenJLPT point/
 	);
 });
@@ -169,12 +230,28 @@ test('buildPack refuses an overlap that names an unknown point or lesson', async
 test('buildPack refuses a point filed under another level or an id used twice', async () => {
 	const wrong = await fixture({ n5: [point({ level: 'N4' })] });
 	await assert.rejects(
-		buildPack({ openjlptDir: wrong.oj, overlapsFile: wrong.overlaps, jaGrammarDir: wrong.ja, outDir: wrong.out, pin: wrong.pin }),
+		buildPack({ openjlptDir: wrong.oj, overlapsFile: wrong.overlaps, correctionsFile: wrong.corrections, jaGrammarDir: wrong.ja, outDir: wrong.out, pin: wrong.pin }),
 		/n5\.json.*N4/
 	);
 	const twice = await fixture({ n5: [point(), point()] });
 	await assert.rejects(
-		buildPack({ openjlptDir: twice.oj, overlapsFile: twice.overlaps, jaGrammarDir: twice.ja, outDir: twice.out, pin: twice.pin }),
+		buildPack({ openjlptDir: twice.oj, overlapsFile: twice.overlaps, correctionsFile: twice.corrections, jaGrammarDir: twice.ja, outDir: twice.out, pin: twice.pin }),
 		/te-mo-ii.*twice/
 	);
+});
+
+test('buildPack applies a correction only to the text it was written for', async () => {
+	const fix = JSON.stringify([{ example: 'te-mo-ii-1', field: 'translation', from: 'May I take a photo?', to: 'May I take a picture?', why: 'w' }]);
+	const f = await fixture({ corrections: fix });
+	const opts = { openjlptDir: f.oj, overlapsFile: f.overlaps, correctionsFile: f.corrections, jaGrammarDir: f.ja, outDir: f.out, pin: f.pin };
+	await buildPack(opts);
+	const lessons = JSON.parse(await readFile(join(f.out, 'lessons.json'), 'utf8'));
+	assert.equal(lessons.lessons[0].examples[0].translation, 'May I take a picture?');
+	const stale = await fixture({ corrections: fix.replace('May I take a photo?', 'Something else') });
+	await assert.rejects(
+		buildPack({ ...opts, openjlptDir: stale.oj, correctionsFile: stale.corrections, outDir: stale.out }),
+		/te-mo-ii-1.*no longer reads/
+	);
+	const unknown = await fixture({ corrections: fix.replace('te-mo-ii-1', 'te-mo-ii-9') });
+	await assert.rejects(buildPack({ ...opts, correctionsFile: unknown.corrections, outDir: unknown.out }), /te-mo-ii-9.*not an example/);
 });

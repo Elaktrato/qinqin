@@ -196,6 +196,15 @@ func TestBundledOpenJLPTGrammarPack(t *testing.T) {
 	linked := 0
 	for _, l := range data.Lessons {
 		perLevel[l.Level]++
+		// Teacher review: a pattern line never breaks a bracket and never repeats.
+		seenLine := map[string]bool{}
+		for _, line := range l.Pattern {
+			open := strings.Count(line, "(") + strings.Count(line, "（")
+			if open != strings.Count(line, ")")+strings.Count(line, "）") || seenLine[line] {
+				t.Errorf("%s: pattern line %q is broken or repeated", l.ID, line)
+			}
+			seenLine[line] = true
+		}
 		for _, e := range l.Examples {
 			if e.Translation == "" || len(e.Distractors) != 0 {
 				t.Errorf("%s: want a translation and no distractors", e.ID)
