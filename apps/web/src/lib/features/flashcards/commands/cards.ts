@@ -13,6 +13,7 @@ import { cardRow } from '$lib/studycore/rows';
 import { GENERAL_DECK_ID, type StudyCard, type StudyCardKind } from '$lib/studycore/types';
 import { extraOf, freshCardId, studyDelete, studyWrite, type StudySnapshot } from '$lib/studycore/plan';
 import { planningView } from '$lib/studycore/data';
+import { withSuspension, type SuspendReason } from '$lib/studycore/suspend';
 import { pushOptional, pushStudy, replanned, requireWorkspaceArg } from '$lib/studycore/commands/write';
 
 /**
@@ -262,6 +263,82 @@ export async function moveCards(
 		}
 	}
 	return moved;
+}
+
+/** rowsOfKeys: the stored rows of the cards' own keys (each card and its unmerged duplicates). */
+function rowsOfKeys(all: readonly StudyCard[], ids: readonly string[]): StudyCard[] {
+	const wanted = new Set(ids);
+	const keys = new Set(
+		all.filter((card) => wanted.has(card.id)).map((card) => cardKey(card.kind, card.entryId, card.sentenceId)),
+	);
+	return all.filter((card) => wanted.has(card.id) || keys.has(cardKey(card.kind, card.entryId, card.sentenceId)));
+}
+
+/** Which rows a suspend or unsuspend takes: the cards (session), or their words (entry page, card manager). */
+export interface SuspendScope {
+	/** Take the word like delete and move do: duplicates and, for a vocab id, its companions. */
+	word?: boolean;
+}
+
+/** setSuspension writes one suspension state to the scope's rows that differ; returns them as they were. */
+async function setSuspension(
+	study: StudyState,
+	workspaceId: number,
+	ids: readonly string[],
+	scope: SuspendScope,
+	suspended: boolean,
+	next: (row: StudyCard) => StudyCard,
+): Promise<StudyCard[]> {
+	if (ids.length === 0) return [];
+	const { data: { cards }, snapshot: snap } = await planningView(study, workspaceId);
+	const rows = (scope.word === true ? rowsOfCards : rowsOfKeys)(cards, ids);
+	const changed: StudyCard[] = [];
+	for (const row of rows.filter((candidate) => (candidate.suspended !== undefined) !== suspended)) {
+		try {
+			const write = studyWrite(snap, 'cards', cardRow(next(row), extraOf(snap, 'cards', row.id)));
+			if (write !== null) await pushStudy(study, workspaceId, [write]);
+			changed.push(row);
+		} catch (err) {
+			throw new PartialCardsError(errorText(err, t('study.store.updateFailed')), changed, err);
+		}
+	}
+	return changed;
+}
+
+/**
+ * suspendCards takes cards out of every session (#302,
+ * docs/contracts/study/suspend.json): their rows gain `extra.suspended`;
+ * reviews and schedule stay. Without `word` only each card's own key (the
+ * card and its stored duplicates); with it the word like moveCards. Rows
+ * already suspended are not rewritten. Returns the rows as they were, for
+ * undo through restoreCards (with `onlyLive`); a failure throws
+ * PartialCardsError with the rows already written. #66 passes `reason:
+ * 'leech'`.
+ */
+export async function suspendCards(
+	study: StudyState,
+	workspaceId: number,
+	ids: readonly string[],
+	opts: SuspendScope & { reason?: SuspendReason; at?: string } = {},
+): Promise<StudyCard[]> {
+	requireWorkspaceArg(workspaceId, 'suspendCards');
+	const suspension = { at: opts.at ?? new Date().toISOString(), reason: opts.reason ?? 'manual' };
+	return setSuspension(study, workspaceId, ids, opts, true, (row) => withSuspension(row, suspension));
+}
+
+/**
+ * unsuspendCards brings suspended cards back: the member is dropped and the
+ * card is planned again from its kept schedule. Same scope, return and
+ * failure rules as suspendCards.
+ */
+export async function unsuspendCards(
+	study: StudyState,
+	workspaceId: number,
+	ids: readonly string[],
+	opts: SuspendScope = {},
+): Promise<StudyCard[]> {
+	requireWorkspaceArg(workspaceId, 'unsuspendCards');
+	return setSuspension(study, workspaceId, ids, opts, false, (row) => withSuspension(row, null));
 }
 
 /**
