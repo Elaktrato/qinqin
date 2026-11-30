@@ -289,3 +289,22 @@ teacher agents ("Becker", "Wolf"). Wolf's two must-fix and the shared should-fix
   `done.moved` „ins Deck …“ (would need `flashcards.deck.moveQuestion` too) (Becker); `filter.due` „Fälligkeit“,
   `saved.delete` „Filter löschen“ (Wolf).
 - New with the #303 merge: `bulk.cram` „Diese Karten pauken“ (#303's term).
+
+
+## Multiple daily goals (2026-11-30, #162)
+
+The 22 new and changed keys of several daily goals (`goals.name.*`, `goals.item.status`, `settings.goal.*`,
+`weekly.goal.other*`, `weekly.term.otherGoal`, `widgets.goal.*`), read by two native-German teacher agents ("Becker",
+"Wolf"). No must-fix. Applied (orchestrator's decisions):
+
+- All languages (both): `settings.goal.formLabel` names the main goal („Hauptziel dieses Arbeitsbereichs“; en "Main
+  goal of this workspace"), so a screen reader tells the forms apart; `settings.goal.title` and `widgets.goal.title`
+  plural („Tagesziele“; en "Daily goals").
+- `settings.goal.hint` (both, should-fix): the plural clause „frühere Tage behalten ihre damaligen Ziele“; the opening
+  „Tagesziele für diesen Arbeitsbereich:“ (Becker).
+- `settings.goal.duplicate` (Wolf): „Diese Aktivität zählt schon ein anderes Ziel; wähle eine andere.“
+- `settings.goal.gone` (Wolf): „… an anderer Stelle geändert oder entfernt …“.
+- `widgets.goal.description` (both): „Fortschritt bei deinen Tageszielen“.
+- `settings.goal.mainHint` (Becker): „sowie“ for the first „und“.
+- Not applied: `goals.name.studyTime` „Minuten Kartenlernen“ (Wolf, nit; it would have to change with
+  `goals.progress.studyTime`).
