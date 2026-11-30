@@ -13,10 +13,10 @@ four packs it already bundles and five short lists written for it:
   and Development Group (EDRDG),
   https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project,
   CC BY-SA 4.0 (EDRDG licence statement: https://www.edrdg.org/edrdg/licence.html);
-- the approximate JLPT kanji levels (`jlpt-kanji`, version kanjiapi.dev@76aa080+kanjidic2@2026-11-11):
-  kanjiapi.dev's list (MIT, Copyright 2023 Iridium Szreter,
-  https://github.com/onlyskin/kanjiapi.dev; its licence text is
-  LICENSE-kanjiapi.dev here) with gap fill from KANJIDIC2 (CC BY-SA 4.0, EDRDG);
+- the approximate JLPT kanji levels (`jlpt-kanji`, version openjlpt@0d1d341+kanjidic2@2026-11-11):
+  Jonathan Waller's JLPT Resources (tanos.co.uk, https://www.tanos.co.uk/jlpt/,
+  CC BY) via OpenJLPT (https://github.com/evanclan/OpenJLPT, CC BY-SA 4.0),
+  with gap fill from KANJIDIC2 (CC BY-SA 4.0, EDRDG);
 - the jōyō kanji (`joyo-grades`, version kanjidic2@2026-315, from KANJIDIC2, CC BY-SA 4.0, EDRDG);
 - `scripts/jlpt-words/core.tsv` (632 N5/N4 textbook words),
   `grammar.tsv` (grammar pieces left out), `floor.tsv` and `junk.tsv`
@@ -26,8 +26,7 @@ four packs it already bundles and five short lists written for it:
 Licence: this pack is an adaptation of the Jiten ranks and JMdict and is
 shared under CC BY-SA 4.0 (LICENSE is the legal code, copied from the
 bundled jmdict pack). Whoever redistributes it keeps these credits and
-shares changes under CC BY-SA 4.0; the MIT notice of kanjiapi.dev stays with
-it.
+shares changes under CC BY-SA 4.0.
 
 Method:
 
@@ -80,13 +79,13 @@ checks are:
   72 at their core level, 461 (72.9%) within one level, 21 not listed;
 - 106 of 106 anchor words (scripts/jlpt-words/anchors.tsv) at or under
   their allowed level;
-- of the 709 one-kanji words, 180 (25.4%) sit at their kanji's own level;
-- of the 1,798 JLPT kanji the words use, 278 (15.5%) first appear in a word
-  at the kanji's own level, 1,511 in an easier one, 9 in a harder one;
+- of the 709 one-kanji words, 191 (26.9%) sit at their kanji's own level;
+- of the 1,798 JLPT kanji the words use, 298 (16.6%) first appear in a word
+  at the kanji's own level, 1,488 in an easier one, 12 in a harder one;
 - no level is empty.
 
 A word can be a level off; treat a level as a rough guide.
 
 Each level lists its words by Jiten rank (unranked words last). Entries are
 {"form", "reading"} for a word with a kanji form, its kana for a kana-only
-word. 9,999 words; levels: ≈ N5 572, ≈ N4 855, ≈ N3 4,233, ≈ N2 2,725, ≈ N1 1,614.
+word. 9,999 words; levels: ≈ N5 572, ≈ N4 855, ≈ N3 4,236, ≈ N2 2,724, ≈ N1 1,612.

@@ -11,7 +11,7 @@
 //   jiten-frequency/freq.csv.gz  Jiten word frequency ranks (CC BY-SA 4.0)
 //   jmdict/jmdict.xml.gz         JMdict (CC BY-SA 4.0, EDRDG)
 //   jlpt-kanji/levels.json       the approximate JLPT kanji levels
-//                                (kanjiapi.dev MIT + KANJIDIC2 CC BY-SA 4.0)
+//                                (Waller's levels via OpenJLPT + KANJIDIC2, CC BY-SA 4.0)
 //   joyo-grades/levels.json      the jōyō kanji (KANJIDIC2, CC BY-SA 4.0)
 // with their LICENSE files and manifest versions, and the project lists in
 // <lists> (default scripts/jlpt-words: core.tsv, grammar.tsv, anchors.tsv,
@@ -54,7 +54,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { gunzipSync } from 'node:zlib';
 import { levelsJSON } from './prepare-hsk-syllabus.mjs';
-import { PackError, records, vocabForms, writePack } from './prepare-level-packs.mjs';
+import { OPENJLPT_CREDIT, PackError, WALLER_CREDIT, records, vocabForms, writePack } from './prepare-level-packs.mjs';
 
 /** The level names, easiest first: "≈" says they are an estimate. */
 export const LEVEL_NAMES = ['≈ N5', '≈ N4', '≈ N3', '≈ N2', '≈ N1'];
@@ -102,7 +102,7 @@ export const JLPT_WORDS_NOTICE =
 	'published since 2010. qinqin computes them from data it already bundles. A word\'s level comes mainly from ' +
 	'how often it is used ([Jiten](https://jiten.moe/frequency-dictionaries) frequency ranks, CC BY-SA 4.0). A word ' +
 	'JMdict marks as basic and common goes one or two levels easier, to ≈ N3 at most. Hard kanji (from ' +
-	'the approximate JLPT kanji list, itself from [kanjiapi.dev](https://github.com/onlyskin/kanjiapi.dev), MIT, ' +
+	"the approximate JLPT kanji list: [Jonathan Waller's](https://www.tanos.co.uk/jlpt/) levels, CC BY, via [OpenJLPT](https://github.com/evanclan/OpenJLPT), CC BY-SA 4.0, " +
 	'and KANJIDIC2) make a word one level harder at most, and only when JMdict does not mark it as common. About ' +
 	'630 basic textbook words have their ≈ N5 or ≈ N4 level set directly, from a list written for qinqin (CC BY ' +
 	'4.0) and reviewed by agents; other words are ≈ N4 or harder, except particles and other function words. ' +
@@ -1172,7 +1172,7 @@ async function main() {
 	const baseText = baseMatch
 		? `\n\nBase list: ${built.fromBase} words keep the level of the base list read from n5.csv … n1.csv (SHA-256 of the five files: ${sha256(Buffer.from(Object.values(base.texts).join('')))}); see LICENSE-base. Per level: ${baseMatch.stats.map((s) => `${s.name} ${s.words} words, ${s.matched} matched, ${s.unmatched.length} unmatched, ${s.ambiguous} ambiguous`).join('; ')}. The estimate fills the rest.`
 		: '';
-	const extraFiles = { 'LICENSE-kanjiapi.dev': await readInput(join(opts.packs, 'jlpt-kanji', 'LICENSE'), 'jlpt-kanji LICENSE'), 'UNMATCHED.tsv': unmatchedTSV };
+	const extraFiles = { 'UNMATCHED.tsv': unmatchedTSV };
 	if (base) extraFiles['LICENSE-base'] = base.license;
 
 	await writePack(join(opts.out, 'jlpt-words'), {
@@ -1186,7 +1186,7 @@ async function main() {
 			attribution:
 				'An estimate of JLPT N5–N1 vocabulary levels by qinqin (scripts/prepare-jlpt-words.mjs; no official JLPT vocabulary list since 2010), ' +
 				'derived from the Jiten frequency list (CC BY-SA 4.0, © Jitensoft, https://jiten.moe), JMdict (CC BY-SA 4.0, © EDRDG, https://www.edrdg.org/), ' +
-				'the approximate JLPT kanji levels (kanjiapi.dev, MIT, © 2023 Iridium Szreter; KANJIDIC2, CC BY-SA 4.0, © EDRDG) ' +
+				`the approximate JLPT kanji levels (${WALLER_CREDIT}, via ${OPENJLPT_CREDIT}; KANJIDIC2, CC BY-SA 4.0, © EDRDG) ` +
 				`and a core list of N5/N4 words written for qinqin (${PROJECT_CREDIT}, https://github.com/Elaktrato/qinqin)` +
 				(base ? '; base list levels from the files in LICENSE-base' : ''),
 			notice: JLPT_WORDS_NOTICE,
@@ -1212,9 +1212,9 @@ four packs it already bundles and five short lists written for it:
   https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project,
   CC BY-SA 4.0 (EDRDG licence statement: https://www.edrdg.org/edrdg/licence.html);
 - the approximate JLPT kanji levels (\`jlpt-kanji\`, version ${v.kanji}):
-  kanjiapi.dev's list (MIT, Copyright 2023 Iridium Szreter,
-  https://github.com/onlyskin/kanjiapi.dev; its licence text is
-  LICENSE-kanjiapi.dev here) with gap fill from KANJIDIC2 (CC BY-SA 4.0, EDRDG);
+  Jonathan Waller's JLPT Resources (tanos.co.uk, https://www.tanos.co.uk/jlpt/,
+  CC BY) via OpenJLPT (https://github.com/evanclan/OpenJLPT, CC BY-SA 4.0),
+  with gap fill from KANJIDIC2 (CC BY-SA 4.0, EDRDG);
 - the jōyō kanji (\`joyo-grades\`, version ${v.joyo}, from KANJIDIC2, CC BY-SA 4.0, EDRDG);
 - \`scripts/jlpt-words/core.tsv\` (${fmt(core.levelOf.size)} N5/N4 textbook words),
   \`grammar.tsv\` (grammar pieces left out), \`floor.tsv\` and \`junk.tsv\`
@@ -1224,8 +1224,7 @@ four packs it already bundles and five short lists written for it:
 Licence: this pack is an adaptation of the Jiten ranks and JMdict and is
 shared under CC BY-SA 4.0 (LICENSE is the legal code, copied from the
 bundled jmdict pack). Whoever redistributes it keeps these credits and
-shares changes under CC BY-SA 4.0; the MIT notice of kanjiapi.dev stays with
-it.
+shares changes under CC BY-SA 4.0.
 
 Method:
 

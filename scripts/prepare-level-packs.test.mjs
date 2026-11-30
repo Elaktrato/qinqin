@@ -2,7 +2,7 @@
 //   node --test scripts/prepare-level-packs.test.mjs
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
@@ -16,12 +16,13 @@ import {
 	PackError,
 	approxJlptLevels,
 	calibrate,
+	easiestWordLevel,
 	gapLevel,
 	hskWordLevels,
 	parseKanjidic2,
-	records,
-	stripSuru,
-	vocabForms
+	parseOpenJlptKanji,
+	parseOpenJlptVocab,
+	records
 } from './prepare-level-packs.mjs';
 
 const script = fileURLToPath(new URL('./prepare-level-packs.mjs', import.meta.url));
@@ -57,25 +58,53 @@ function kanjidic2XML(chars) {
 	return `<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE kanjidic2 [\n<!ELEMENT literal (#PCDATA)>\n]>\n<kanjidic2>\n<header><file_version>4</file_version><database_version>2026-315</database_version><date_of_creation>2026-11-11</date_of_creation></header>\n${body}\n</kanjidic2>\n`;
 }
 
-// The synthetic fixture: one kanji per rule. 日 and 語 are in the base list,
-// with KANJIDIC2 fields that would put them elsewhere: the base wins.
-const FIXTURE_TSV = '5\t日\n4\t語\n3\t\n2\t\n1\t\n';
+// The synthetic fixture: OpenJLPT-shaped kanji and vocabulary lists (made-up
+// levels, not Waller's) and KANJIDIC2 fields, one kanji per rule. 日 and 語
+// are on Waller's lists with KANJIDIC2 fields that would put them elsewhere:
+// Waller's level wins.
+const KANJI_FILES = {
+	n5: [
+		{ character: '日', level: 'N5' },
+		{ character: '分', level: 'N5', supplementary: true }, // the easiest Waller word 自分 is N5: kept
+		{ character: '誰', level: 'N5', supplementary: true } // the word 誰 is N5: kept (the grade rule says N1)
+	],
+	n4: [{ character: '語', level: 'N4' }],
+	n3: [{ character: '畑', level: 'N3', supplementary: true }], // no Waller word at N3 (畑 is N4 here): KANJIDIC2
+	n2: [],
+	n1: [
+		{ character: '岡', level: 'N1', supplementary: true }, // no Waller word uses it: KANJIDIC2 (grade 4 → N3)
+		{ character: '闇', level: 'N1', supplementary: true } // no Waller word: KANJIDIC2 (no frequency → N1)
+	]
+};
+const VOCAB_FILES = {
+	n5: [
+		{ word: '自分', reading: 'じぶん', level: 'N5', jmdict_id: 1 },
+		{ word: '誰', reading: 'だれ', level: 'N5', jmdict_id: 2 }
+	],
+	n4: [{ word: '畑', reading: 'はたけ', level: 'N4', jmdict_id: 3 }],
+	n3: [],
+	n2: [],
+	n1: [{ word: '分', reading: 'ぶん', level: 'N1', jmdict_id: 4 }]
+};
 const FIXTURE_KANJI = [
 	{ literal: '日', grade: 1, freq: 1, jlpt: 4 },
-	{ literal: '語', grade: 8, freq: 2400, jlpt: 1 }, // base N4 kept
-	{ literal: '分', grade: 2, freq: 24, jlpt: 4 }, // old 4 → N5
+	{ literal: '語', grade: 8, freq: 2400, jlpt: 1 }, // Waller N4 kept
+	{ literal: '分', grade: 2, freq: 24, jlpt: 4 }, // supplementary, by its word: N5
 	{ literal: '畑', grade: 3, freq: 1176, jlpt: 3 }, // old 3 → N4
 	{ literal: '的', grade: 4, freq: OLD2_N3_MAX_FREQ, jlpt: 2 }, // old 2, at the cut → N3
 	{ literal: '坊', grade: 8, freq: OLD2_N3_MAX_FREQ + 1, jlpt: 2 }, // old 2, beyond the cut → N2
 	{ literal: '璽', grade: 8, jlpt: 2 }, // old 2, no frequency → N2
 	{ literal: '吾', grade: 9, freq: 1828, jlpt: 1 }, // old 1 → N1 (even a name kanji)
 	{ literal: '岡', grade: 4, freq: 463 }, // grade 4 → N3
-	{ literal: '誰', grade: 8, freq: 1933 }, // grade 8 → N1
+	{ literal: '誰', grade: 8, freq: 1933 }, // supplementary, by its word: N5
 	{ literal: '闇', grade: 8 }, // jōyō, no frequency → N1
 	{ literal: '伊', grade: 9, freq: 1300 }, // jinmeiyō, no old level: not listed
 	{ literal: '彦', grade: 10 }, // jinmeiyō: not listed
 	{ literal: '乂' } // no grade, no old level: not listed
 ];
+
+/** openjlptTexts is the fixture as the file texts parseOpenJlptKanji and parseOpenJlptVocab read. */
+const openjlptTexts = (files) => Object.fromEntries(Object.entries(files).map(([n, list]) => [n, JSON.stringify(list)]));
 
 test('parseKanjidic2 reads literal, grade, frequency and the old JLPT level', () => {
 	const kd = parseKanjidic2(kanjidic2XML(FIXTURE_KANJI));
@@ -117,20 +146,60 @@ test('gapLevel lists no jinmeiyō or grade-less kanji without an old level', () 
 	assert.equal(gapLevel({ grade: null, freq: null, old: null }), null);
 });
 
-test('approxJlptLevels keeps the base list and appends the gap fill', () => {
-	const kd = parseKanjidic2(kanjidic2XML(FIXTURE_KANJI));
-	const { levels, added } = approxJlptLevels(FIXTURE_TSV, kd);
+test('parseOpenJlptKanji splits Waller kanji from the supplementary ones and checks the files', () => {
+	const { levels, supplementary } = parseOpenJlptKanji(openjlptTexts(KANJI_FILES));
 	assert.deepEqual(
 		levels.map((l) => [l.name, l.entries]),
 		[
-			['N5', ['日', '分']],
-			['N4', ['語', '畑']],
-			['N3', ['岡', '的']], // by frequency rank: 463, then the cut
-			['N2', ['坊', '璽']],
-			['N1', ['吾', '誰', '闇']]
+			['N5', ['日']],
+			['N4', ['語']],
+			['N3', []],
+			['N2', []],
+			['N1', []]
 		]
 	);
-	assert.deepEqual(added, { old: 6, grade: 3 });
+	assert.deepEqual([...supplementary], [['分', 'N5'], ['誰', 'N5'], ['畑', 'N3'], ['岡', 'N1'], ['闇', 'N1']]);
+	const bad = (files, re) => assert.throws(() => parseOpenJlptKanji(openjlptTexts({ ...KANJI_FILES, ...files })), (err) => err instanceof PackError && re.test(err.message));
+	bad({ n4: [{ character: '語', level: 'N3' }] }, /n4\.json: 語 has level N3/);
+	bad({ n4: [{ character: '日', level: 'N4' }] }, /日 is in N5 and N4/);
+	bad({ n4: [{ character: 'あ', level: 'N4' }] }, /not one Han character/);
+	assert.throws(() => parseOpenJlptKanji({ ...openjlptTexts(KANJI_FILES), n2: '{' }), (err) => err instanceof PackError && /n2\.json/.test(err.message));
+});
+
+test('parseOpenJlptVocab reads word, reading, level and the JMdict id of every level', () => {
+	const vocab = parseOpenJlptVocab(openjlptTexts(VOCAB_FILES));
+	assert.deepEqual(vocab[0], { word: '自分', reading: 'じぶん', level: 'N5', jmdictId: 1 });
+	assert.equal(vocab.length, 4);
+	const noId = parseOpenJlptVocab(openjlptTexts({ ...VOCAB_FILES, n2: [{ word: 'おげんきで', reading: 'おげんきで', level: 'N2' }] }));
+	assert.equal(noId.find((v) => v.level === 'N2').jmdictId, null);
+	assert.throws(
+		() => parseOpenJlptVocab(openjlptTexts({ ...VOCAB_FILES, n3: [{ word: '猫', level: 'N3' }] })),
+		(err) => err instanceof PackError && /n3\.json: 猫 has no reading/.test(err.message)
+	);
+});
+
+test('easiestWordLevel is the easiest level of a Waller word that uses the kanji', () => {
+	const vocab = parseOpenJlptVocab(openjlptTexts(VOCAB_FILES));
+	assert.equal(easiestWordLevel('分', vocab), 'N5'); // 自分 N5 beats 分 N1
+	assert.equal(easiestWordLevel('畑', vocab), 'N4');
+	assert.equal(easiestWordLevel('岡', vocab), null);
+});
+
+test('approxJlptLevels keeps Waller, places supplementary kanji by their easiest word, and fills the gaps from KANJIDIC2', () => {
+	const kd = parseKanjidic2(kanjidic2XML(FIXTURE_KANJI));
+	const waller = { ...parseOpenJlptKanji(openjlptTexts(KANJI_FILES)), vocab: parseOpenJlptVocab(openjlptTexts(VOCAB_FILES)) };
+	const { levels, added } = approxJlptLevels(waller, kd);
+	assert.deepEqual(
+		levels.map((l) => [l.name, l.entries]),
+		[
+			['N5', ['日', '分', '誰']], // Waller first, then the added by frequency rank
+			['N4', ['語', '畑']], // 畑: OpenJLPT's N3 is no Waller word level, KANJIDIC2 old level 3
+			['N3', ['岡', '的']], // by frequency rank: 463, then the cut
+			['N2', ['坊', '璽']],
+			['N1', ['吾', '闇']]
+		]
+	);
+	assert.deepEqual(added, { word: 2, old: 5, grade: 2 });
 });
 
 test('approxJlptLevels orders the added kanji by frequency, then code point', () => {
@@ -142,7 +211,8 @@ test('approxJlptLevels orders the added kanji by frequency, then code point', ()
 			{ literal: '宛', grade: 8 }
 		])
 	);
-	const { levels } = approxJlptLevels('5\t\n4\t\n3\t\n2\t\n1\t\n', kd);
+	const empty = { levels: ['N5', 'N4', 'N3', 'N2', 'N1'].map((name) => ({ name, entries: [] })), supplementary: new Map(), vocab: [] };
+	const { levels } = approxJlptLevels(empty, kd);
 	assert.deepEqual(levels[4].entries, ['誰', '俺', '宛', '闇']);
 });
 
@@ -150,7 +220,8 @@ test('calibrate reports the split, the fitted values beside the constants and pe
 	// The fixture's KANJIDIC2 kanji as a reference list: 日 is held out
 	// (U+65E5, a multiple of 5), 語 trains.
 	const kd = parseKanjidic2(kanjidic2XML(FIXTURE_KANJI));
-	const lines = calibrate('5\t日分\n4\t語畑\n3\t的岡\n2\t坊\n1\t吾誰\n', kd);
+	const ref = [['N5', '日分'], ['N4', '語畑'], ['N3', '的岡'], ['N2', '坊'], ['N1', '吾誰']].map(([name, s]) => ({ name, entries: [...s] }));
+	const lines = calibrate(ref, kd);
 	const text = lines.join('\n');
 	assert.match(lines[0], /^reference 9 kanji: train \d+, held out \d+ \(code point % 5 === 0\)$/);
 	assert.match(text, new RegExp(`old level 2 cut: \\d+ \\(constant ${OLD2_N3_MAX_FREQ}\\)`));
@@ -161,12 +232,15 @@ test('calibrate reports the split, the fitted values beside the constants and pe
 	assert.doesNotMatch(text, /NaN/);
 });
 
-/** jlptFixture writes the upstream dir and a packs dir with a KANJIDIC2 fixture. */
-function jlptFixture(dir, { withKanjidic = true } = {}) {
-	const upstream = join(dir, 'upstream');
-	mkdirSync(upstream);
-	writeFileSync(join(upstream, 'jlpt.tsv'), FIXTURE_TSV);
-	writeFileSync(join(upstream, 'kanjiapi.dev-LICENSE'), 'MIT licence text\n');
+/** jlptFixture writes an OpenJLPT dir and a packs dir with a KANJIDIC2 fixture. */
+function jlptFixture(dir, { withKanjidic = true, withVocab = true } = {}) {
+	const openjlpt = join(dir, 'openjlpt');
+	for (const [sub, files] of [['kanji', KANJI_FILES], ['vocab', VOCAB_FILES]]) {
+		if (sub === 'vocab' && !withVocab) continue;
+		mkdirSync(join(openjlpt, 'data', 'json', sub), { recursive: true });
+		for (const [n, list] of Object.entries(files)) writeFileSync(join(openjlpt, 'data', 'json', sub, `${n}.json`), JSON.stringify(list, null, 2));
+	}
+	writeFileSync(join(openjlpt, 'LICENSE'), 'CC BY-SA 4.0 legal code\n');
 	const packs = join(dir, 'packs');
 	mkdirSync(packs);
 	if (withKanjidic) {
@@ -174,14 +248,14 @@ function jlptFixture(dir, { withKanjidic = true } = {}) {
 		writeFileSync(join(packs, 'kanjidic2', 'kanjidic2.xml.gz'), gzipSync(Buffer.from(kanjidic2XML(FIXTURE_KANJI))));
 		writeFileSync(join(packs, 'kanjidic2', 'LICENSE'), 'CC BY-SA 4.0 licence text\n');
 	}
-	return { upstream, packs };
+	return { openjlpt, packs };
 }
 
 test('JLPT mode fails clearly when the bundled KANJIDIC2 is missing', () => {
 	const dir = mkdtempSync(join(tmpdir(), 'jlpt-kanji-missing-'));
 	try {
-		const { upstream, packs } = jlptFixture(dir, { withKanjidic: false });
-		const r = spawnSync(process.execPath, [script, upstream, packs], { encoding: 'utf8' });
+		const { openjlpt, packs } = jlptFixture(dir, { withKanjidic: false });
+		const r = spawnSync(process.execPath, [script, openjlpt, packs], { encoding: 'utf8' });
 		assert.equal(r.status, 1);
 		assert.match(r.stderr, /kanjidic2\.xml\.gz/);
 		assert.match(r.stderr, /KANJIDIC2/);
@@ -191,70 +265,58 @@ test('JLPT mode fails clearly when the bundled KANJIDIC2 is missing', () => {
 	}
 });
 
+test('JLPT mode fails clearly when an OpenJLPT file is missing', () => {
+	const dir = mkdtempSync(join(tmpdir(), 'jlpt-kanji-noopenjlpt-'));
+	try {
+		const { openjlpt, packs } = jlptFixture(dir, { withVocab: false });
+		const r = spawnSync(process.execPath, [script, openjlpt, packs], { encoding: 'utf8' });
+		assert.equal(r.status, 1);
+		assert.match(r.stderr, /data\/json\/vocab\/n5\.json/);
+		assert.match(r.stderr, /OpenJLPT/);
+		assert.equal(existsSync(join(packs, 'jlpt-kanji')), false);
+	} finally {
+		rmSync(dir, { recursive: true, force: true });
+	}
+});
+
 test('JLPT mode writes the approximate pack deterministically', () => {
 	const dir = mkdtempSync(join(tmpdir(), 'jlpt-kanji-'));
 	try {
-		const { upstream, packs } = jlptFixture(dir);
+		const { openjlpt, packs } = jlptFixture(dir);
 		const files = ['manifest.json', 'levels.json', 'LICENSE', 'LICENSE-KANJIDIC2', 'ATTRIBUTION.md'];
 		const run = () => {
-			const r = spawnSync(process.execPath, [script, upstream, packs], { encoding: 'utf8' });
+			const r = spawnSync(process.execPath, [script, openjlpt, packs], { encoding: 'utf8' });
 			assert.equal(r.status, 0, r.stderr);
 			return files.map((f) => readFileSync(join(packs, 'jlpt-kanji', f), 'utf8'));
 		};
 		const a = run();
 		const b = run();
 		assert.deepEqual(a, b);
+		assert.deepEqual(readdirSync(join(packs, 'jlpt-kanji')).sort(), [...files].sort()); // no kanjiapi.dev notice left
 		const manifest = JSON.parse(a[0]);
 		assert.equal(manifest.id, 'jlpt-kanji');
 		assert.equal(manifest.name, 'JLPT kanji (approximate)');
-		assert.match(manifest.license, /MIT/);
-		assert.match(manifest.license, /CC BY-SA 4\.0/);
-		assert.match(manifest.attribution, /kanjiapi\.dev/);
+		assert.equal(manifest.license, 'CC BY-SA 4.0');
+		assert.match(manifest.version, /^openjlpt@0d1d341\+kanjidic2@2026-11-11$/);
+		assert.match(manifest.attribution, /Jonathan Waller's JLPT Resources \(tanos\.co\.uk\), CC BY, https:\/\/www\.tanos\.co\.uk\/jlpt\//);
+		assert.match(manifest.attribution, /OpenJLPT \(CC BY-SA 4\.0\), https:\/\/github\.com\/evanclan\/OpenJLPT/);
 		assert.match(manifest.attribution, /KANJIDIC2/);
+		assert.doesNotMatch(manifest.attribution, /kanjiapi/);
 		assert.match(manifest.attribution, /approximat/i);
 		assert.equal(manifest.notice, JLPT_KANJI_NOTICE);
 		assert.deepEqual(Object.keys(manifest), ['id', 'name', 'version', 'type', 'language', 'license', 'attribution', 'notice', 'format']);
 		assert.equal(JSON.parse(a[1]).levels.reduce((n, l) => n + l.entries.length, 0), 11);
-		assert.equal(a[2], 'MIT licence text\n');
+		assert.equal(a[2], 'CC BY-SA 4.0 legal code\n'); // OpenJLPT's LICENSE
 		assert.equal(a[3], 'CC BY-SA 4.0 licence text\n');
 		assert.match(a[4], /approximation/);
 		assert.match(a[4], /EDRDG/);
 		assert.match(a[4], /2010/);
+		assert.match(a[4], /https:\/\/www\.tanos\.co\.uk\/jlpt\//);
+		assert.match(a[4], /https:\/\/github\.com\/evanclan\/OpenJLPT/);
+		assert.doesNotMatch(a[4], /kanjiapi/);
 	} finally {
 		rmSync(dir, { recursive: true, force: true });
 	}
-});
-
-test('stripSuru keeps する after a one-character stem', () => {
-	for (const verb of ['関する', '対する', '値する', '摩する', '愛する']) {
-		assert.equal(stripSuru(verb), verb);
-	}
-	assert.equal(stripSuru('勉強する'), '勉強');
-	assert.equal(stripSuru('コピーする'), 'コピー');
-	assert.equal(stripSuru('する'), 'する');
-});
-
-test('vocabForms pairs readings with the pieces', () => {
-	assert.deepEqual(vocabForms('風', 'かぜ').forms, [{ form: '風', reading: 'かぜ' }]);
-	assert.deepEqual(vocabForms('足; 脚', 'あし').forms, [
-		{ form: '足', reading: 'あし' },
-		{ form: '脚', reading: 'あし' }
-	]);
-	assert.deepEqual(vocabForms('いい; よい', 'いい; よい').forms, [
-		{ form: 'いい', reading: '' },
-		{ form: 'よい', reading: '' }
-	]);
-	assert.deepEqual(vocabForms('伯父; 叔父さん', 'おじ').forms, [
-		{ form: '伯父', reading: 'おじ' },
-		{ form: '叔父さん', reading: 'おじ' }
-	]);
-	assert.deepEqual(vocabForms('～円', '～えん').forms, [{ form: '円', reading: 'えん' }]);
-	assert.deepEqual(vocabForms('勉強する', 'べんきょうする').forms, [{ form: '勉強', reading: 'べんきょう' }]);
-	assert.deepEqual(vocabForms('関する', 'かんする').forms, [{ form: '関する', reading: 'かんする' }]);
-	assert.deepEqual(vocabForms('風', 'kaze').forms, [{ form: '風', reading: '' }]);
-	const pattern = vocabForms('いくら～ても', 'いくら～ても');
-	assert.deepEqual(pattern.forms, []);
-	assert.equal(pattern.dropped, 1);
 });
 
 test('hskWordLevels keeps a repeated word at its lowest level only', () => {
@@ -327,9 +389,11 @@ test('--hsk writes the local-only packs deterministically', () => {
 test('the pack notices carry the Sources page caveats in the notice mini-markup', () => {
 	for (const notice of [JLPT_KANJI_NOTICE, HSK30_NOTICE]) assertValidNotice(notice);
 	assert.match(JLPT_KANJI_NOTICE, /^The JLPT kanji levels are approximate: the JLPT has published no official kanji lists since 2010\./);
-	assert.match(JLPT_KANJI_NOTICE, /\[kanjiapi\.dev\]\(https:\/\/github\.com\/onlyskin\/kanjiapi\.dev\) \(MIT\)/);
+	assert.match(JLPT_KANJI_NOTICE, /\[Jonathan Waller's JLPT Resources\]\(https:\/\/www\.tanos\.co\.uk\/jlpt\/\) \(CC BY\)/);
+	assert.match(JLPT_KANJI_NOTICE, /\[OpenJLPT\]\(https:\/\/github\.com\/evanclan\/OpenJLPT\) \(CC BY-SA 4\.0\)/);
+	assert.doesNotMatch(JLPT_KANJI_NOTICE, /kanjiapi/);
 	assert.match(JLPT_KANJI_NOTICE, /\[KANJIDIC2\]\(https:\/\/www\.edrdg\.org\/wiki\/index\.php\/KANJIDIC_Project\)/);
-	assert.match(JLPT_KANJI_NOTICE, /分, 可, 無 and 的/);
+	assert.match(JLPT_KANJI_NOTICE, /分, 誰 and 頃/);
 	assert.match(HSK30_NOTICE, /superseded by the bundled official word and character lists/);
 	assert.match(HSK30_NOTICE, /\[ivankra\/hsk30\]\(https:\/\/github\.com\/ivankra\/hsk30\)/);
 	assert.match(HSK30_NOTICE, /版权所有：中华人民共和国教育部/);

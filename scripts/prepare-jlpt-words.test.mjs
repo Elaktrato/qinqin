@@ -3,7 +3,7 @@
 //   node --test scripts/prepare-jlpt-words.test.mjs
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { after, test } from 'node:test';
@@ -495,8 +495,8 @@ function packsDir({ jiten = true } = {}) {
 	put('jmdict/LICENSE', 'CC BY-SA 4.0 legal code\n');
 	put('jmdict/manifest.json', JSON.stringify({ id: 'jmdict', version: '2026-11-11' }));
 	put('jlpt-kanji/levels.json', JSON.stringify(KANJI));
-	put('jlpt-kanji/LICENSE', 'MIT licence text\n');
-	put('jlpt-kanji/manifest.json', JSON.stringify({ id: 'jlpt-kanji', version: 'kanjiapi.dev@76aa080+kanjidic2@2026-11-11' }));
+	put('jlpt-kanji/LICENSE', 'CC BY-SA 4.0 legal code\n');
+	put('jlpt-kanji/manifest.json', JSON.stringify({ id: 'jlpt-kanji', version: 'openjlpt@0d1d341+kanjidic2@2026-11-11' }));
 	put('joyo-grades/levels.json', JSON.stringify(JOYO));
 	put('joyo-grades/manifest.json', JSON.stringify({ id: 'joyo-grades', version: 'kanjidic2@2026-11-11' }));
 	put('lists/core.tsv', 'N5\t学校\tがっこう\nN4\t大人\tおとな\n');
@@ -507,7 +507,7 @@ function packsDir({ jiten = true } = {}) {
 	return root;
 }
 
-const PACK_FILES = ['manifest.json', 'levels.json', 'LICENSE', 'LICENSE-kanjiapi.dev', 'ATTRIBUTION.md', 'UNMATCHED.tsv'];
+const PACK_FILES = ['manifest.json', 'levels.json', 'LICENSE', 'ATTRIBUTION.md', 'UNMATCHED.tsv'];
 
 test('the CLI writes the pack byte for byte the same on a re-run', () => {
 	const packs = packsDir();
@@ -529,9 +529,11 @@ test('the CLI writes the pack byte for byte the same on a re-run', () => {
 	assert.equal(lv.unit, 'word');
 	assert.deepEqual(names(lv.levels), LEVEL_NAMES);
 	assert.equal(a[2], 'CC BY-SA 4.0 legal code\n'); // JMdict's and Jiten's licence
-	assert.equal(a[3], 'MIT licence text\n'); // kanjiapi.dev's, via jlpt-kanji
-	assert.match(a[4], /no official JLPT vocabulary list has been published since 2010/);
-	assert.match(a[5], /^rank\tterms\n5\tんだ\n/);
+	assert.deepEqual(readdirSync(join(packs, 'a', 'jlpt-words')).sort(), [...PACK_FILES].sort()); // no kanjiapi.dev notice left
+	assert.match(a[3], /no official JLPT vocabulary list has been published since 2010/);
+	assert.doesNotMatch(a[3], /kanjiapi/);
+	assert.doesNotMatch(manifest.attribution, /kanjiapi/);
+	assert.match(a[4], /^rank\tterms\n5\tんだ\n/);
 });
 
 test('the CLI fails clearly without the Jiten pack and writes nothing', () => {
@@ -544,9 +546,10 @@ test('the CLI fails clearly without the Jiten pack and writes nothing', () => {
 
 test('the notice says it is an estimate and credits its inputs in the notice mini-markup', () => {
 	assert.match(JLPT_WORDS_NOTICE, /^The JLPT word levels are an estimate, not an official list: no official JLPT vocabulary list has been published since 2010\./);
-	for (const link of ['(https://jiten.moe/frequency-dictionaries)', '(https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project)', '(https://github.com/onlyskin/kanjiapi.dev)']) {
+	for (const link of ['(https://jiten.moe/frequency-dictionaries)', '(https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project)', '(https://www.tanos.co.uk/jlpt/)', '(https://github.com/evanclan/OpenJLPT)']) {
 		assert.ok(JLPT_WORDS_NOTICE.includes(link), link);
 	}
+	assert.doesNotMatch(JLPT_WORDS_NOTICE, /kanjiapi/);
 	assert.ok(Buffer.byteLength(JLPT_WORDS_NOTICE) <= 4000);
 	assert.doesNotMatch(JLPT_WORDS_NOTICE, /\]\((?!https:)/);
 });
