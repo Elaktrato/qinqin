@@ -53,6 +53,9 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font/licence names stay as they are. Pu
 | listening (card type / session task, #135) | 聞き取り | card: 聞き取りカード; both the card type and the task name, like 穴埋め and 声調 |
 | homophones / Sounds the same (listening answer) | 同じ発音の単語 | heading; avoid technical 同音異義語 in the UI |
 | written form (hint on listening cards) | 表記 | hint kind; row label 「聞き取りカードの表記」 |
+| dictation (card type / session task, #229) | 書き取り | card: 書き取りカード; both the card type and the task name, like 聞き取り |
+| replay (play the word again, dictation) | もう一度再生 / 再生 | "counts as a hint" = ヒント1回として数えます |
+| slow playback / normal speed | ゆっくり再生 / 普通の速さで再生 | 0.75倍 |
 | text-to-speech voice (next to 録音・音声パック) | 読み上げ音声 | elsewhere 端末の音声 |
 | Word Salad (unscramble a sentence) | 並べ替え | the Japanese school exercise is 「並べ替え問題」; a literal ワードサラダ means incoherent speech (a psychiatric term) |
 | Build the sentence | 文の組み立て | the Word Salad card in prose |
