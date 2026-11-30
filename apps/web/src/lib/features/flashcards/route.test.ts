@@ -3,6 +3,7 @@ import { flashcardsHref, flashcardsTitle, parseDecodedFlashcardsRoute, parseFlas
 
 const ROUTES: FlashcardsRoute[] = [
 	{ view: 'list' },
+	{ view: 'cards' },
 	{ view: 'deck', deckId: 'general' },
 	{ view: 'deck', deckId: '01JABC' },
 	{ view: 'settings', deckId: 'd-lvl-hsk-words-b06fd2ac' },

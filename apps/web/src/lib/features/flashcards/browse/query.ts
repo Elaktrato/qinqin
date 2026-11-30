@@ -98,6 +98,12 @@ function hasState(row: BrowseRow, state: BrowseState, env: QueryEnv): boolean {
 	}
 }
 
+/** rowState: the one state the card panel names (suspended first, then buried, due, learning, review, new). */
+export function rowState(row: BrowseRow, env: QueryEnv): BrowseState {
+	for (const state of ['suspended', 'buried', 'due', 'learning', 'review'] as const) if (hasState(row, state, env)) return state;
+	return 'new';
+}
+
 const dueDays = new WeakMap<BrowseRow, { today: string; off: number }>();
 
 /** The learner day of the row's due time minus today (memoised per row and today). */

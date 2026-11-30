@@ -56,14 +56,11 @@ const CASES: [MessageKey, MessageArgs, string, string][] = [
 	['account.backup.entryEdits', {}, '1 edit', '2 edits'],
 	['account.backup.entryNotes', {}, '1 note', '2 notes'],
 	// search, entry and shared components (Task 12)
-	['entry.cards.selectedCount', {}, '1 selected', '2 selected'],
-	[
-		'entry.cards.confirmText',
-		{},
-		'Delete 1 word from every deck, with its other cards? You can undo this right after.',
-		'Delete 2 words from every deck, with their other cards? You can undo this right after.'
-	],
-	['entry.cards.deleteCount', {}, 'Delete 1 card', 'Delete 2 cards'],
+	// the card browser (#305)
+	['flashcards.browse.selected', {}, '1 selected', '2 selected'],
+	['flashcards.browse.delete.confirm', {}, 'Delete 1 card', 'Delete 2 cards'],
+	['flashcards.browse.count', { shown: '1' }, '1 of 1 card', '1 of 2 cards'],
+	['flashcards.browse.done.moved', { deck: 'Verbs' }, '1 card moved to Verbs.', '2 cards moved to Verbs.'],
 	[
 		'app.workspaces.delete.books',
 		{},

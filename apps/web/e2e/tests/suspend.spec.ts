@@ -1,6 +1,6 @@
 // Flow: suspending cards (#302, docs/contracts/study/suspend.json). In a session Suspend (or S) takes the card out
 // and Back (Z) undoes it with Unsuspend; the entry page suspends the word; the decks list counts it apart; the card
-// manager suspends and unsuspends a selection. Each step checks the card row the server holds: `extra.suspended`.
+// browser (#305) unsuspends a selection. Each step checks the card row the server holds: `extra.suspended`.
 
 import { expect, test } from '../support/fixtures';
 import type { Learner } from '../support/fixtures';
@@ -57,7 +57,7 @@ test('suspend a card in a session, then undo it from Back', async ({ page, learn
 	await expect(page.getByText(msg('study.session.count', { position: 1, total: 2 }))).toBeVisible();
 });
 
-test('the entry page suspends a word, the decks list counts it, the card manager brings it back', async ({ page, learner }) => {
+test('the entry page suspends a word, the decks list counts it, the card browser brings it back', async ({ page, learner }) => {
 	await addCards(learner, 'ja', [
 		{ kind: 'vocab', written: '学校', reviewedDaysAgo: 3 },
 		{ kind: 'vocab', written: '水' }
@@ -74,13 +74,11 @@ test('the entry page suspends a word, the decks list counts it, the card manager
 	await page.goto('/flashcards');
 	await expect(page.getByText(msg('flashcards.deck.suspendedCount', { count: 1 })).first()).toBeVisible();
 
-	// The card manager: the Suspended filter lists the word; Unsuspend brings it back, undoable from the toast.
-	await page.goto('/study/advanced');
-	await page.getByText(msg('entry.cards.title', { count: 2 })).click();
-	await page.getByLabel(msg('entry.cards.show')).selectOption(':suspended');
-	await page.getByLabel(msg('entry.cards.selectAll', { count: 1 })).check();
+	// The card browser (#305): the Suspended filter lists the card; Unsuspend brings it back, undoable from the toast.
+	await page.goto('/flashcards/cards?state=suspended');
+	await page.getByLabel(msg('flashcards.browse.selectAll', { count: 1 })).check();
 	await page.getByRole('button', { name: msg('entry.cards.unsuspend'), exact: true }).click();
-	await expect(page.getByText(msg('study.actions.unsuspended', { count: 1 }))).toBeVisible();
+	await expect(page.getByText(msg('flashcards.browse.done.unsuspended', { count: 1 }))).toBeVisible();
 	await expect.poll(() => suspendedIds(learner, ws)).toEqual([]);
 	await page.getByRole('button', { name: msg('common.action.undo') }).click();
 	await expect.poll(() => suspendedIds(learner, ws)).toEqual([`c-vocab-${entry}`]);

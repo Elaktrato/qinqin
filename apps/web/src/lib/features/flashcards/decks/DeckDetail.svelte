@@ -373,6 +373,7 @@
 			<div class="actions">
 				<Button variant="primary" onclick={study}>{t('flashcards.deck.study')}</Button>
 				<Button href={flashcardsHref({ view: 'settings', deckId })}>{t('flashcards.deck.settings')}</Button>
+				<Button href={`${flashcardsHref({ view: 'cards' })}?${new URLSearchParams({ deck: deckId })}`}>{t('flashcards.browse.linkDeck')}</Button>
 			</div>
 		</section>
 

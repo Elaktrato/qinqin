@@ -44,6 +44,12 @@ const ALLOWED: Record<string, Record<string, string>> = {
 	'/src/lib/features/flashcards/session/intervalText.ts': {
 		'/ DAY': 'intervalParts: the length of a grade interval (a duration in 24 h units, docs/contracts/scheduler), not a day bucket'
 	},
+	'/src/lib/features/flashcards/browse/browseRows.ts': {
+		'/ DAY': 'intervalDays: the gap from the last review to the due time (a duration in 24 h units, #305), not a day bucket'
+	},
+	'/src/lib/features/flashcards/browse/cardHistory.ts': {
+		'/ DAY': 'intervalDays: the interval a review gave (a duration in 24 h units, #305), not a day bucket'
+	},
 	'/src/lib/account/tokensView.ts': {
 		'/ DAY': 'expiryText: how long an access token still lives (a duration in 24 h units), not a day bucket'
 	},
