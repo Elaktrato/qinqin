@@ -1,5 +1,6 @@
 import { testContext, type TestContext } from '$lib/testing/context';
 import { cleanup, render, screen, waitFor } from '@testing-library/svelte';
+import { tick } from 'svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('$lib/goals/loadGoal', () => ({ loadGoalStatus: vi.fn() }));
@@ -166,6 +167,22 @@ describe('DailyGoalWidget', () => {
 		render(DailyGoalWidget, { context: ctx.context });
 		expect(await screen.findByText('Choose a workspace in the header to set a daily goal.')).toBeTruthy();
 		expect(loadGoalStatus).not.toHaveBeenCalled();
+	});
+
+	it('follows the goals row when a later round brings it, not a change of another workspace (#162)', async () => {
+		vi.mocked(loadGoalStatus).mockResolvedValue(view({ row: null, today: NONE, streak: null }));
+		render(DailyGoalWidget, { context: ctx.context });
+		await screen.findByRole('link', { name: 'Set a daily goal' });
+		const calls = vi.mocked(loadGoalStatus).mock.calls.length;
+		vi.mocked(loadGoalStatus).mockResolvedValue(
+			view({ others: [{ id: 'b', day: today({ metric: 'flashcards:new', target: 10, amount: 4, fraction: 0.4 }) }] })
+		);
+		ctx.session.study.cache.markStale(2);
+		await tick();
+		expect(vi.mocked(loadGoalStatus).mock.calls.length).toBe(calls);
+		ctx.session.study.cache.markStale(1);
+		expect(await screen.findByText('4 of 10 new cards today')).toBeTruthy();
+		expect(screen.getByRole('progressbar').getAttribute('aria-valuetext')).toBe('32 of 50 flashcard reviews today');
 	});
 
 	it('shows the error with Try again, which forces a reload', async () => {
