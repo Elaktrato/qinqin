@@ -75,10 +75,10 @@ describe('AiVoiceSettings', () => {
 		expect((screen.getByRole('combobox', { name: 'Model' }) as HTMLSelectElement).value).toBe('gpt-4o-mini-tts');
 		expect((screen.getByRole('combobox', { name: 'Speed' }) as HTMLSelectElement).value).toBe('1');
 		expect(screen.getByRole('button', { name: 'Listen' })).toBeTruthy();
-		expect(screen.getByText(/Only the text being spoken is sent to OpenAI/)).toBeTruthy();
+		expect(screen.getByText(/Only the text to be spoken is sent to OpenAI/)).toBeTruthy();
 		expect(screen.getByText(/up to 200 MB/)).toBeTruthy();
 		expect(screen.getByText(/Made by AI/)).toBeTruthy();
-		expect(await screen.findByText('AI audio on your server: 3.2 MB of 200 MB')).toBeTruthy();
+		expect(await screen.findByText('AI audio stored on this server for your account: 3.2 MB of 200 MB')).toBeTruthy();
 	});
 
 	it('a new provider starts from its default model and voice', async () => {

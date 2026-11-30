@@ -43,7 +43,7 @@ test('the AI voice is off by default; switched on it plays a sample from the lea
 	await toggle.click();
 	await expect(page.getByRole('combobox', { name: 'Provider' })).toHaveValue('openai');
 	await expect(page.getByRole('combobox', { name: 'Voice' })).toHaveValue('coral');
-	await expect(page.getByText('Only the text being spoken is sent to OpenAI, with your key. Nothing else about you or your study is sent.')).toBeVisible();
+	await expect(page.getByText('Only the text to be spoken is sent to OpenAI, with your key. Nothing else about you or your study is sent.')).toBeVisible();
 	await expectNoSidewaysScroll(page, 'the AI voice settings, on');
 	// The switch reaches the server with the workspace's settings.
 	await expect.poll(() => aiVoiceSetting(learner)).toMatchObject({ enabled: true, provider: 'openai' });
@@ -54,7 +54,7 @@ test('the AI voice is off by default; switched on it plays a sample from the lea
 	// Listen: the sample is made once with the learner's key, then the server answers it from the cache.
 	await page.getByRole('button', { name: 'Listen' }).click();
 	await expect.poll(async () => (await usage(learner)).clips).toBe(1);
-	await expect(page.getByText(/^AI audio on your server: [\d.]+ MB of 200 MB$/)).toBeVisible();
+	await expect(page.getByText(/^AI audio stored on this server for your account: [\d.]+ MB of 200 MB$/)).toBeVisible();
 	await expect(page.getByRole('button', { name: 'Listen' })).toBeEnabled();
 	await page.getByRole('button', { name: 'Listen' }).click();
 	await expect(page.getByRole('button', { name: 'Listen' })).toBeEnabled();
