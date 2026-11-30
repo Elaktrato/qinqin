@@ -54,7 +54,8 @@ describe('aiVoiceSource', () => {
 		const ai = fakeAi({ clip: () => Promise.reject(new Error('429')) });
 		const v = aiVoiceSource(ai, fakePlayer());
 		expect(await v.speak('你好。', 'zh', 1)).toBe('failed');
-		expect(ai.failed).toHaveBeenCalledOnce();
+		// Read aloud hands a failed sentence to the device voice whatever the fallback setting.
+		expect(ai.failed).toHaveBeenCalledWith(expect.any(Error), true);
 	});
 
 	it('is missing when the AI voice cannot be used (off, offline, cooling down)', async () => {

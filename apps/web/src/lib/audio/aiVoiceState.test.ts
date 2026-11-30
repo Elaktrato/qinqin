@@ -54,16 +54,23 @@ describe('AiVoice', () => {
 		expect(s.voice.usable('再见', 'zh')).toBe(false);
 	});
 
-	it('a failure cools it down for a minute and says so once', () => {
+	it('a failure cools it down for a minute and says so once, with whether the device voice takes over', () => {
 		const s = setup(ON);
-		s.voice.failed(new Error('x'));
-		s.voice.failed(new Error('y'));
+		s.voice.failed(new Error('x'), true);
+		s.voice.failed(new Error('y'), true);
 		expect(s.notify).toHaveBeenCalledOnce();
+		expect(s.notify).toHaveBeenCalledWith(true);
 		expect(s.voice.usable('你好', 'zh')).toBe(false);
 		s.advance(59_999);
 		expect(s.voice.cooling).toBe(true);
 		s.advance(1);
 		expect(s.voice.usable('你好', 'zh')).toBe(true);
+	});
+
+	it('without the device voice the notice does not promise it', () => {
+		const s = setup(ON);
+		s.voice.failed(new Error('x'));
+		expect(s.notify).toHaveBeenCalledWith(false);
 	});
 
 	it('a rate limit cools it down for its Retry-After', () => {

@@ -14,8 +14,8 @@ export interface AiSpeech {
 	usable(text: string, lang: string): boolean;
 	/** The object URL of the clip; rejects when it cannot be had. */
 	clip(text: string, lang: string): Promise<string>;
-	/** A clip could not be had or played: cool down. */
-	failed(err: unknown): void;
+	/** A clip could not be had or played: cool down. `device`: the device voice takes over this time. */
+	failed(err: unknown, device?: boolean): void;
 	/** The learner's speed, applied on playback. */
 	readonly speed: number;
 }
@@ -27,8 +27,8 @@ export interface AiVoiceDeps {
 	online?: () => boolean;
 	now?: () => number;
 	fetch?: (req: SpeechRequest) => Promise<Blob>;
-	/** Says once per cool-down that the device voice speaks instead. */
-	notify?: () => void;
+	/** Says once per cool-down that the AI voice is unavailable, and whether the device voice speaks instead. */
+	notify?: (device: boolean) => void;
 }
 
 /** The slot name of a clip: what makes it (the server's key adds the defaults; the slot only has to be stable). */
@@ -97,10 +97,10 @@ export class AiVoice implements AiSpeech {
 		);
 	}
 
-	failed(err: unknown): void {
+	failed(err: unknown, device = false): void {
 		const wasCooling = this.cooling;
 		const retry = err instanceof ApiError && err.status === 429 && err.retryAfterSeconds !== undefined ? err.retryAfterSeconds * 1000 : 0;
 		this.#coolUntil = this.#now() + Math.max(retry, AI_VOICE_COOLDOWN_MS);
-		if (!wasCooling) this.#deps.notify?.();
+		if (!wasCooling) this.#deps.notify?.(device);
 	}
 }

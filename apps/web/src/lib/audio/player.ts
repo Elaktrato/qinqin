@@ -217,7 +217,7 @@ export function createPlayer(
 		current = mine;
 		aiToken = mine;
 		const toDevice = (err: unknown) => {
-			voice.failed(err);
+			voice.failed(err, device);
 			if (aiToken !== mine) return onEnd?.(); // stopped, or something newer plays: do not talk over it
 			aiToken = null;
 			if (current === mine) current = null;

@@ -82,6 +82,7 @@ describe('createPlayer: play result and the AI voice (#301)', () => {
 		await tick();
 		await tick();
 		expect(ai.failed).toHaveBeenCalledOnce();
+		expect(ai.failed).toHaveBeenCalledWith(expect.any(Error), true);
 		expect(native.speak).toHaveBeenCalledWith('你好', 'zh');
 		expect(onEnd).toHaveBeenCalledOnce();
 	});
@@ -110,6 +111,7 @@ describe('createPlayer: play result and the AI voice (#301)', () => {
 		p.speak('你好', 'zh', onEnd, 1, { ai: true, device: false });
 		await tick();
 		await tick();
+		expect(ai.failed).toHaveBeenCalledWith(expect.any(Error), false);
 		expect(native.speak).not.toHaveBeenCalled();
 		expect(onEnd).toHaveBeenCalledOnce();
 	});

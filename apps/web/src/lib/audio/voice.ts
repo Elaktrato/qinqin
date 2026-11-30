@@ -138,7 +138,7 @@ export function deviceVoice(deps: DeviceVoiceDeps = {}): VoiceSource {
  * aiVoiceSource: the AI voice (#301) as a voice source. A sentence's clip is fetched (or found in the session's
  * slots) and played on the shared player at the read-aloud speed × the learner's AI speed; another sound on the
  * player interrupts it. A clip that cannot be had or played cools the AI voice down and answers `failed`, so
- * withFallback hands the sentence to the device voice. Fetches run one after the other (the server has one speech
+ * withFallback hands the sentence to the device voice (read aloud uses it whatever the fallback setting). Fetches run one after the other (the server has one speech
  * call in flight per learner): prepare queues the next sentence behind the current one.
  */
 export function aiVoiceSource(ai: AiSpeech, player: Player): VoiceSource {
@@ -169,7 +169,7 @@ export function aiVoiceSource(ai: AiSpeech, player: Player): VoiceSource {
 			} catch (err) {
 				if (mine !== token) return 'interrupted';
 				mine = null;
-				ai.failed(err);
+				ai.failed(err, true);
 				return 'failed';
 			}
 			if (mine !== token) return 'interrupted';
@@ -177,7 +177,7 @@ export function aiVoiceSource(ai: AiSpeech, player: Player): VoiceSource {
 				const ended = await player.play([aiClip(url)], rate * ai.speed);
 				return ended ? 'ended' : 'interrupted';
 			} catch (err) {
-				ai.failed(err);
+				ai.failed(err, true);
 				return 'failed';
 			} finally {
 				if (mine === token) mine = null;

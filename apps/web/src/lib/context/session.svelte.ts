@@ -143,7 +143,7 @@ export class Session {
 		this.aiVoice = new AiVoice({
 			settings: () => this.workspaces.current?.settings,
 			clips: this.caches.clips,
-			notify: () => this.notices.show(t('common.audio.aiVoiceUnavailable'))
+			notify: (device) => this.notices.show(t(device ? 'common.audio.aiVoiceUnavailableDevice' : 'common.audio.aiVoiceUnavailable'))
 		});
 		if (deps.document !== null) this.onDispose(this.lookups.recorder.attach(deps.document));
 		this.onDispose((reason) => {
