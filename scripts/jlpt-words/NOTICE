@@ -1,8 +1,8 @@
-core.tsv, anchors.tsv, grammar.tsv, floor.tsv and junk.tsv are word lists written for qinqin by the project (the
+core.tsv, anchors.tsv, grammar.tsv, floor.tsv, junk.tsv and overrides.tsv are word lists written for qinqin by the project (the
 core N5/N4 textbook words, the anchor words of the regression check, the grammar pieces left out of the estimated
-JLPT word list, #219, and the lower bounds and junk entries of #350), released under the Creative Commons Attribution 4.0 International licence (CC BY 4.0): credit "qinqin
+JLPT word list, #219, and the lower bounds and junk entries of #350, and the level overrides of the OpenJLPT teacher review of 2026-11-30), released under the Creative Commons Attribution 4.0 International licence (CC BY 4.0): credit "qinqin
 contributors, CC BY 4.0 — https://github.com/Elaktrato/qinqin". The full legal code is plugins/data/ja-lemma/LICENSE.
-They copy no published JLPT list. scripts/prepare-jlpt-words.mjs reads them to build plugins/data/jlpt-words, which
-is CC BY-SA 4.0 (an adaptation of the Jiten ranks and JMdict; CC BY 4.0 content may be adapted into it).
-Review state: core.tsv, floor.tsv and junk.tsv reviewed by agents acting as Japanese teachers (#219, #350); not yet
+They copy no published JLPT list (overrides.tsv corrects levels of Jonathan Waller's lists, CC BY, read from OpenJLPT). scripts/prepare-jlpt-words.mjs reads them to build plugins/data/jlpt-words, which
+is CC BY-SA 4.0 (an adaptation of OpenJLPT, the Jiten ranks and JMdict; CC BY 4.0 content may be adapted into it).
+Review state: core.tsv, floor.tsv, junk.tsv and overrides.tsv reviewed by agents acting as Japanese teachers (#219, #350, 2026-11-30); not yet
 reviewed by a person.

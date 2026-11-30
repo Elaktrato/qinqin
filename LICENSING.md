@@ -89,17 +89,29 @@ CC BY-SA, which asks for share-alike). They are listed, with links and pinned ve
 [`docs/sources.md`](docs/sources.md) and on the app's Sources page, and each pack carries its licence text
 and an `ATTRIBUTION.md` in `plugins/data/<pack>/`.
 
-### The estimated JLPT word levels (`jlpt-words`): CC BY-SA 4.0
+### The JLPT level packs (`jlpt-kanji`, `jlpt-words`): CC BY-SA 4.0, crediting Waller and OpenJLPT
 
-`plugins/data/jlpt-words` is computed by `scripts/prepare-jlpt-words.mjs` from four bundled packs: the Jiten
-frequency ranks (CC BY-SA 4.0), JMdict (CC BY-SA 4.0, EDRDG), the JLPT kanji levels (`jlpt-kanji`: kanjiapi.dev, MIT,
-and KANJIDIC2, CC BY-SA 4.0) and the jōyō kanji (`joyo-grades`, KANJIDIC2), and from five short lists the project
-writes, `scripts/jlpt-words/core.tsv`, `grammar.tsv`, `floor.tsv`, `junk.tsv` and `anchors.tsv` (CC BY 4.0, credit "qinqin contributors, CC BY
-4.0"; `scripts/jlpt-words/NOTICE`). It copies no published JLPT vocabulary list. Being an adaptation of the Jiten
-ranks and JMdict, it is shared under **CC BY-SA 4.0**, not under the project's CC BY 4.0 (CC BY 4.0 content may be
-adapted into a CC BY-SA 4.0 work), and keeps the credits of its inputs and kanjiapi.dev's MIT notice
-(`LICENSE-kanjiapi.dev`). It is a levels pack served on its own, so no CC BY pack embeds it (a course pack refers to
-it by pack id). See `docs/sources.md`, "JLPT words (approximate)".
+Both JLPT level packs take their levels from Jonathan Waller's JLPT Resources (tanos.co.uk,
+https://www.tanos.co.uk/jlpt/), which the site licenses under Creative Commons "BY" ("use anything here however you
+like (commercial or non-commercial), but credit my site. (A link would be nice.)", Wayback snapshot of 2025-11-14,
+quoted in `docs/sources.md`), as read from OpenJLPT (https://github.com/evanclan/OpenJLPT, CC BY-SA 4.0, pinned
+commit 0d1d341; the clone stays outside the repository). Each pack credits "Jonathan Waller's JLPT Resources
+(tanos.co.uk), CC BY" with the link and "OpenJLPT (CC BY-SA 4.0)" with its link in its manifest, notice and
+`ATTRIBUTION.md`, and is shared under **CC BY-SA 4.0** (ShareAlike from OpenJLPT), not under the project's CC BY 4.0.
+Neither carries kanjiapi.dev's list or its MIT notice any more.
+
+- `plugins/data/jlpt-kanji` (`scripts/prepare-level-packs.mjs`): Waller's kanji levels, the jōyō kanji he omits at
+  the level of his easiest word using them, and the rest placed from KANJIDIC2 (CC BY-SA 4.0, EDRDG;
+  `LICENSE-KANJIDIC2`).
+- `plugins/data/jlpt-words` (`scripts/prepare-jlpt-words.mjs`): Waller's word levels, then for the other words an
+  estimate computed from four bundled packs: the Jiten frequency ranks (CC BY-SA 4.0), JMdict (CC BY-SA 4.0, EDRDG),
+  the JLPT kanji levels (`jlpt-kanji`) and the jōyō kanji (`joyo-grades`, KANJIDIC2), and from five short lists the
+  project writes, `scripts/jlpt-words/core.tsv`, `grammar.tsv`, `floor.tsv`, `junk.tsv` and `anchors.tsv` (CC BY 4.0,
+  credit "qinqin contributors, CC BY 4.0"; `scripts/jlpt-words/NOTICE`; CC BY 4.0 content may be adapted into a CC
+  BY-SA 4.0 work).
+
+They are levels packs served on their own, so no CC BY pack embeds them (a course pack refers to them by pack id).
+See `docs/sources.md`, "Jonathan Waller's JLPT lists" and the two packs.
 
 ### OpenJLPT's grammar points (`ja-grammar-openjlpt`): CC BY-SA 4.0
 

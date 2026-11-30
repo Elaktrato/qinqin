@@ -40,16 +40,18 @@ func TestBundledLevelPacks(t *testing.T) {
 		files                    []string // files that must sit beside the manifest
 		notice                   []string // substrings the manifest notice must hold
 	}{
-		// kanjiapi.dev's 2,211 kanji plus the 176 it omits that the
-		// KANJIDIC2 gap fill places (scripts/prepare-level-packs.mjs).
+		// Waller's 2,211 kanji (via OpenJLPT 0d1d341), 87 jōyō kanji at the
+		// level of the easiest Waller word using them, and 89 the KANJIDIC2
+		// gap fill places (scripts/prepare-level-packs.mjs).
 		{"jlpt-kanji", "JLPT kanji (approximate)", "ja", "character", jlpt, 2387,
-			"MIT AND CC BY-SA 4.0", []string{"ATTRIBUTION.md", "LICENSE", "LICENSE-KANJIDIC2"},
-			[]string{"The JLPT kanji levels are approximate", "(https://github.com/onlyskin/kanjiapi.dev)", "KANJIDIC2"}},
-		// The estimate: Jiten ranks cut at the commonly cited cumulative
-		// size of 10,000, less one {form, reading} two entries share.
-		{"jlpt-words", "JLPT words (approximate)", "ja", "word", jlptApprox, 9999,
-			"CC BY-SA 4.0", []string{"ATTRIBUTION.md", "LICENSE", "LICENSE-kanjiapi.dev", "UNMATCHED.tsv"},
-			[]string{"an estimate, not an official list", "since 2010", "(https://jiten.moe/frequency-dictionaries)", "JMdict"}},
+			"CC BY-SA 4.0", []string{"ATTRIBUTION.md", "LICENSE", "LICENSE-KANJIDIC2"},
+			[]string{"The JLPT kanji levels are approximate", "(https://www.tanos.co.uk/jlpt/)", "(https://github.com/evanclan/OpenJLPT)", "KANJIDIC2"}},
+		// Waller's words (via OpenJLPT 0d1d341), the core list and the
+		// estimate, cut at the commonly cited size of 10,000 words, less the
+		// inflected forms dropped and the {form, reading} two entries share.
+		{"jlpt-words", "JLPT words (approximate)", "ja", "word", jlptApprox, 9989,
+			"CC BY-SA 4.0", []string{"ATTRIBUTION.md", "LICENSE", "UNMATCHED.tsv"},
+			[]string{"approximate", "since 2010", "(https://www.tanos.co.uk/jlpt/)", "(https://github.com/evanclan/OpenJLPT)", "(https://jiten.moe/frequency-dictionaries)", "JMdict"}},
 		// 11,000 syllabus rows less 41 homographs with the reading of an
 		// easier one (本1, 本2 běn).
 		{"hsk-words", "HSK 3.0 (words)", "zh", "word", hsk, 10959,
