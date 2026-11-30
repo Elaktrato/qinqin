@@ -1,0 +1,334 @@
+# OpenJLPT grammar points that teach the same point as a lesson of qinqin's ja-grammar pack (OpenJLPT plan, Task B).
+# Written for qinqin (qinqin contributors, CC BY 4.0); see NOTICE. Holds ids only, no OpenJLPT text.
+# Columns: openjlpt id<TAB>ja-grammar lesson id(s), comma-separated, at most 5<TAB>confidence (high|medium)<TAB>why.
+# "Same point": the ja-grammar lesson teaches that exact pattern with the same meaning as one of its main subjects;
+# a related pattern, a side remark or a different use of the same form is not listed.
+# Review state: curated by two agents (2026-11-30) from the full lists; not yet reviewed by a person.
+wa	n5-wa-ga	high	は as topic marker is a main subject
+ga-subject	n5-wa-ga	high	が marking subject/new information is a main subject
+o	n5-wo	high	を marks the direct object
+ni-time	n5-ni-he,n5-time	high	に for a point in time
+ni-destination	n5-ni-he	high	に marks the destination of movement
+ni-location	n5-ni-arimasu-position	high	Place に あります/います: place of existence
+e	n5-ni-he	high	へ marks direction of movement
+de-place	n5-de	high	place で V: place of action
+de-means	n5-de	high	means / tool で V
+to-and	n5-to	high	N1 と N2: and
+to-with	n5-to	high	person と V: with
+mo	n5-mo	high	も: also, too
+no	n5-no	high	N1 の N2: possession/description
+kara-from	n5-kara-made	high	から as starting point in time/place
+made	n5-kara-made,n4-madeni-made	high	まで: until, up to
+ka-question	n5-ka-question-words	high	statement + か makes a question
+ne	n5-ne-yo	high	sentence + ね: seeking agreement
+yo	n5-ne-yo	high	sentence + よ: new information
+yori	n5-yori-nohouga	high	A は B より: than
+no-hou-ga-yori	n5-yori-nohouga	high	A のほうが B より pattern line
+to-to-dochira-ga	n5-yori-nohouga	high	A と B と、どちらが pattern line
+no-naka-de-ga-ichiban	n5-ichiban	high	N の中で A がいちばん pattern line
+desu	n5-desu	high	です polite copula
+da	n5-desu	high	だ plain copula in title and pattern
+de-wa-arimasen-ja-nai	n5-dewa-arimasen	high	ではありません / じゃない: is not
+deshita	n5-dewa-arimasen	high	でした: was
+masu	n5-masu	high	V-stem + ます
+masen	n5-masu	high	V-stem + ません
+mashita	n5-mashita	high	V-stem + ました
+masen-deshita	n5-mashita	high	V-stem + ませんでした
+nai	n5-naide,n4-plain-forms	high	ない form as plain negative
+ta	n4-plain-forms	high	plain past た form
+mashou	n5-mashou	high	V-stem + ましょう
+mashou-ka	n5-mashou	high	V-stem + ましょうか
+masen-ka	n5-mashou	high	V-stem + ませんか invitation
+tai	n5-tai	high	V-stem + たい: want to
+o-kudasai	n5-tekudasai	high	N を ください pattern line
+te-kudasai	n5-tekudasai	high	V-て + ください
+naide-kudasai	n5-naide	high	V-ない + でください
+te-mo-ii	n5-temoii	high	V-て + もいい
+te-wa-ikenai	n5-temoii	high	V-て + はいけない
+nakereba-naranai-nakute-wa-ikenai	n4-nakereba-naranai	high	なければならない / なくてはいけない: must
+nakute-mo-ii	n4-nakutemoii	high	なくてもいい: need not
+te-iru	n5-teiru	high	V-て + いる: ongoing action and state
+te	n5-te-linking	high	て form linking actions in order
+te-kara	n5-mae-ato	high	V-て + から pattern line
+tari-tari-suru	n5-tari	high	たり〜たりする
+ta-koto-ga-aru	n5-takotogaaru	high	たことがある: experience
+mae-ni	n5-mae-ato	high	V-dict / N の + 前に
+ato-de	n5-mae-ato	high	V-た / N の + あとで
+nagara	n4-nagara	high	V-stem + ながら: two actions at once
+ga-suki-ga-kirai	n5-ga-suki	high	N が 好き / 嫌い
+ga-jouzu-ga-heta	n5-ga-suki	high	N が 上手 / 下手 pattern line
+ga-aru-ga-iru	n5-arimasu-imasu	high	N が あります / います
+kara-reason	n5-kara-because	high	から: because
+ga-but	n5-ga-kedo	high	clause + が: but
+deshou	n4-deshou-darou	high	plain form + でしょう: probably
+ku-naru-ni-naru	n5-naru	high	くなる / になる: become
+mada-te-inai	n5-mou-mada	high	まだ + V-ていません
+mou-ta	n5-mou-mada	high	もう + V-ました
+kurai-gurai	n3-hodo-kurai	medium	number + くらい (about) is one of three pattern lines
+kore-sore-are-dore	n5-kore-kono	high	これ / それ / あれ / どれ
+kono-sono-ano-dono	n5-kore-kono	high	この / その / あの / どの + N
+koko-soko-asoko-doko	n5-koko-kochira	high	ここ / そこ / あそこ / どこ
+ku-nai-katta-ku-nakatta	n5-i-adjectives	high	い-adjective くない / かった / くなかった
+na-na-adjective	n5-na-adjectives	high	な-adjective forms
+kute-de	n5-te-linking	medium	A-くて linking adjectives; で for nouns/な-A not explicit
+ageru-kureru-morau	n4-ageru-kureru-morau	high	あげる / くれる / もらう
+te-ageru	n4-te-ageru-kureru-morau	high	V-て あげる
+te-kureru	n4-te-ageru-kureru-morau	high	V-て くれる
+te-morau	n4-te-ageru-kureru-morau	high	V-て もらう
+te-iku	n4-te-iku-kuru	high	V-て + いく
+te-kuru	n4-te-iku-kuru	high	V-て + くる
+te-shimau-chau	n4-te-shimau	high	てしまう / ちゃう
+te-oku	n4-te-oku	high	ておく: do in advance
+te-miru	n4-te-miru	high	てみる: try doing
+te-aru	n4-te-aru	high	てある: resulting state of deliberate action
+aida-aida-ni	n4-aida-ni	high	間 / 間に
+sou-da-appearance	n4-sou-appearance	high	そうだ (appearance)
+sou-da-hearsay	n4-sou-hearsay	high	そうだ (hearsay)
+rashii	n4-rashii	high	plain form + らしい: apparently
+you-da	n4-you-mitai	high	ようだ: it seems
+mitai	n4-you-mitai	high	みたいだ: seems like, like
+sugiru	n4-sugiru	high	すぎる: too much
+tsumori	n4-tsumori-yotei	high	つもりだ: intend to
+yotei	n4-tsumori-yotei	high	予定だ: be scheduled to
+koto-ni-suru	n4-koto-ni-suru-naru	high	ことにする: decide to
+koto-ni-naru	n4-koto-ni-suru-naru	high	ことになる: it is decided
+koto-ga-dekiru	n5-kotogadekiru,n4-potential	high	V-dict + ことができる
+eru-rareru-potential	n4-potential	high	potential verbs える / られる
+reru-rareru-passive	n4-passive	high	passive れる / られる
+seru-saseru	n4-causative	high	causative せる / させる
+serareru-saserareru	n3-saserareru	high	causative passive させられる
+ou-you	n4-volitional	high	volitional おう / よう
+you-to-omou	n4-volitional	high	V-volitional + と思う pattern line
+ba	n4-ba-conditional	high	ば conditional
+tara	n4-tara	high	たら: if, when
+nara	n4-nara	high	なら: if that is the case, as for
+to	n4-to-conditional	high	と conditional: whenever
+te-mo-de-mo	n4-temo	high	ても / でも: even if
+noni-although	n4-noni	high	のに: although (disappointment)
+node	n4-node	high	ので: because
+shi	n4-shi	high	し: listing reasons
+kedo-keredomo	n5-ga-kedo	high	clause + けど: but
+tame-ni	n4-tame-ni,n3-tame-ni-cause	high	ために: purpose (n4) and cause (n3)
+you-ni	n4-you-ni-purpose	high	ように: so that
+you-ni-suru	n4-you-ni-suru	high	ようにする: make sure to, habit
+you-ni-naru	n4-you-ni-naru	high	ようになる: change in ability or habit
+kamo-shirenai	n4-kamoshirenai	high	かもしれない: might
+darou	n4-deshou-darou	high	だろう: probably
+hazu-da	n4-hazu	high	はずだ: should be
+hazu-ga-nai	n3-wake-ga-nai	high	はずがない in title and pattern
+ka-dou-ka	n4-ka-douka	high	かどうか: whether
+ka-embedded-question	n4-ka-douka	high	question word … plain form + か pattern line
+to-omou	n4-to-omou	high	と思う: I think
+to-iu-say	n4-to-iu	high	と言う: quoting
+bakari	n3-bakari	high	N ばかり: nothing but
+ta-bakari	n4-ta-bakari	high	たばかり: have just done
+tokoro-da	n4-tokoro-da	high	ところだ: about to / in middle / just did
+yasui-nikui	n4-yasui-nikui	high	やすい / にくい
+hajimeru-owaru-tsuzukeru	n3-phase-verbs	high	V-stem + 始める / 続ける / 終わる
+dasu	n3-phase-verbs	high	V-stem + 出す: burst into
+hodo-nai	n3-hodo-nai	high	A は B ほど〜ない
+made-ni	n4-madeni-made	high	までに: by a deadline
+sasete-kudasai	n3-sasete-kudasai	high	causative-て + ください: please let me
+sonkeigo	n3-sonkeigo	high	special respectful verbs
+kenjougo	n3-kenjougo	high	special humble verbs
+o-ni-naru	n4-o-ninaru-o-suru	high	お + V-stem + になる
+o-suru	n4-o-ninaru-o-suru	high	お + V-stem + する / ご + N + する
+no-koto-nominalizer	n4-no-koto	high	の / こと nominalizers
+hou-ga-ii	n4-hougaii	high	ほうがいい: had better
+toka-toka	n3-toka	high	とか listing examples
+naide	n3-zuni-naide	high	V-ない + で: without doing
+wake-da	n3-wake-da	high	わけだ: no wonder
+wake-de-wa-nai	n3-wake-dewa-nai	high	わけではない: not that
+wake-ga-nai	n3-wake-ga-nai	high	わけがない: no way
+wake-ni-wa-ikanai	n2-wake-ni-wa-ikanai	high	わけにはいかない: cannot (duty)
+mono-da	n2-mono-da	high	ものだ: nature, nostalgia, one should
+koto-da	n2-kotoda	high	ことだ: advice
+koto-wa-nai	n3-koto-wa-nai	high	ことはない: no need to
+koto-ni-shite-iru	n3-koto-ni-natteiru	high	ことにしている: personal rule
+koto-ni-natte-iru	n3-koto-ni-natteiru	high	ことになっている: rule, arrangement
+you-ni-iu-you-ni-tanomu	n3-you-ni-iu	high	ように言う / 頼む
+you-to-suru	n3-you-to-suru	high	ようとする: try to, about to
+ippou-da	n3-ippou-da	high	一方だ: more and more
+ni-taishite	n3-ni-taishite	high	に対して: toward, in contrast
+ni-tsuite	n3-ni-tsuite	high	について: about
+ni-yotte-ni-yoru	n3-ni-yotte	high	によって: by, depending on
+ni-yoru-to-ni-yoreba	n3-ni-yoru-to	high	によると / によれば: according to
+rashii-typical-of	n3-ppoi-rashii	high	N らしい: typical of
+ppoi	n3-ppoi-rashii	high	っぽい: -ish
+you-na-you-ni-like	n4-you-mitai	high	ような N / ように V meaning like
+marude-you-da	n3-marude-you-da	high	まるで〜ようだ
+ni-chigai-nai	n3-ni-chigai-nai	high	に違いない: must be
+ki-ga-suru	n3-ki-ga-suru	high	気がする: have a feeling
+zu-ni	n3-zuni-naide	high	ずに: without doing
+mama	n3-mama	high	まま: unchanged state
+uchi-ni	n3-uchi-ni	high	うちに: while, before it changes
+ba-hodo	n3-ba-hodo	high	ば〜ほど: the more the more
+hodo	n3-hodo-kurai	high	ほど: to the extent that
+kurai-gurai-extent	n3-hodo-kurai	high	くらい: extent, at least
+sae	n3-sae	high	N さえ: even
+sae-ba	n3-sae	high	さえ〜ば: as long as
+koso	n3-koso	high	こそ: precisely
+to-shite	n3-toshite	high	として: as, in the role of
+ni-totte	n3-ni-totte	high	にとって: for, from viewpoint of
+ni-kanshite-ni-kansuru	n3-ni-tsuite	high	に関して / に関する in title and pattern
+kawari-ni	n3-kawari-ni	high	代わりに: instead of
+tabi-ni	n3-tabi-ni	high	たびに: every time
+saichuu-ni	n3-saichuu-ni	high	最中に: right in the middle of
+tsuide-ni	n3-tsuideni	high	ついでに: while at it
+okage-de	n3-okage-de	high	おかげで: thanks to
+sei-de	n3-okage-de	high	せいで in title and pattern
+ta-totan-ta-totan-ni	n3-totan-ni	high	たとたん(に)
+tara-ta	n4-tara	high	V-たら、B (past) discovery pattern line
+nai-koto-wa-nai	n2-nai-koto-wa-nai	high	ないことはない: not impossible
+te-shou-ga-nai-te-shikata-ga-nai	n2-te-tamaranai	high	てしょうがない / しかたがない
+te-tamaranai	n2-te-tamaranai	high	てたまらない
+te-bakari-iru	n3-te-bakari-iru	high	てばかりいる
+ba-ii	n3-ba-ii	high	ばいい: should, all you need
+toka-hearsay	n3-toka	high	plain form + とか (I hear) pattern line
+tte	n3-tte	high	って: quotation and topic
+to-iu-yori	n2-to-iu-yori	high	というより: rather than
+wari-ni-wari-ni-wa	n3-wari-ni	high	わりに: considering
+kuse-ni	n3-kuse-ni	high	くせに: even though (critical)
+kke	n3-kke	high	っけ: trying to recall
+muki-muke	n2-muke	high	向け / 向き
+gachi	n2-gimi-gachi	high	がち: tend to
+gimi	n2-gimi-gachi	high	気味: a touch of
+kiru-kirenai	n3-kiru	high	きる / きれない
+kakeru	n3-kakeru	high	かける: half done
+beki-da-beki-de-wa-nai	n3-beki-da	high	べきだ / べきではない
+shika-nai-no-choice	n3-shika-nai	high	V-dict しかない: no choice
+tokoro-datta	n3-tokoro-datta	high	ところだった: nearly
+kara-to-itte	n2-karatoitte	high	からといって: just because
+toori-ni-doori-ni	n3-toori-ni	high	とおり(に) / どおり(に)
+nanka-nante	n3-nanka-nante	high	なんか / なんて
+ni-saishite	n2-sai-nisaishite	high	Lesson teaches に際して (on the occasion of) alongside 際(に)
+ni-oujite	n2-ni-ojite	high	Same pattern に応じて, according to / in response to
+ni-hanshite	n2-ni-hanshite	high	Same pattern に反して, contrary to
+ni-motozuite	n2-ni-sotte	high	Lesson bundles に基づいて (based on) with に沿って
+ni-watatte	n2-ni-watatte	high	Same pattern にわたって, over / throughout
+ni-sotte	n2-ni-sotte	high	Same pattern に沿って, along / in line with
+o-megutte	n2-o-megutte	high	Same pattern をめぐって, over a dispute
+o-kikkake-ni	n2-o-kikkake-ni	high	Same pattern をきっかけに, triggered by
+kanenai	n2-kanenai	high	Same pattern かねない, could well (bad outcome)
+kaneru	n2-kaneru	high	Same pattern かねる, politely unable
+zu-ni-wa-irarenai	n2-zunihairarenai	high	Same pattern ずにはいられない, cannot help doing
+mono-ka	n3-mono-ka	high	Same pattern ものか, no way / as if I would
+mono-no	n2-monono	high	Same pattern ものの, although
+mono-nara	n2-mono-nara	high	Same pattern potential + ものなら, if only one could
+koto-ka	n3-koto-ka	high	Same pattern ことか, how very ...!
+koto-ni-wa	n2-kotoni	high	Same pattern emotion + ことに, (much) to my ...
+koto-naku	n2-kotonaku	high	Same pattern ことなく, without doing
+koto-kara	n2-kotokara	high	Same pattern ことから, from the fact that
+nai-koto-ni-wa	n2-nai-koto-ni-wa	high	Same pattern ないことには, unless
+ageku	n2-ageku	high	Same pattern あげく, in the end after all that
+ue-ni	n2-ueni	high	Same pattern うえ(に), on top of
+ue-de	n2-uede	high	Same pattern うえで, after doing / in doing
+ijou-wa	n2-ijou-karaniwa	high	Lesson teaches 以上(は), now that
+kara-ni-wa	n2-ijou-karaniwa	high	Lesson teaches からには, now that
+kara-koso	n2-karakoso	high	Same pattern からこそ, precisely because
+sai-ni	n2-sai-nisaishite	high	Lesson teaches 際(に), formal when
+shidai	n2-shidai-assoonas	high	Same pattern 次第, as soon as
+shidai-da-shidai-de	n2-shidaida	high	Same pattern 次第だ / 次第で, depends on
+sue-ni	n2-sueni	high	Same pattern 末(に), after a long process
+ta-tokoro-de	n1-tatokorode	high	Same pattern たところで, even if (no use)
+ta-tokoro	n2-tatokoro	high	Same pattern たところ, when I did, it turned out
+bakari-ka	n2-bakarika	high	Same pattern ばかりか, not only but also
+wa-tomokaku	n2-wa-tomokaku	high	Same pattern はともかく, setting aside
+hanmen	n2-hanmen	high	Same pattern 反面, on the other hand
+nagara-mo	n1-nagaramo	high	Same pattern ながらも, although
+tsutsu-tsutsu-mo	n2-tsutsu	high	Lesson teaches つつ and つつも, while / although
+tsutsu-aru	n2-tsutsu	high	Lesson teaches つつある, steadily becoming
+uru-enai	n2-uru	high	Same pattern 得る / 得ない, possible / impossible
+te-naranai	n2-te-tamaranai	high	Lesson teaches てならない among three feeling endings
+te-kara-de-nai-to	n3-te-kara-de-nai-to	high	Same pattern てからでないと, not until
+te-irai	n2-teirai	high	Same pattern て以来, ever since
+kagiri	n2-kagiri	high	Same pattern かぎり, as long as / as far as
+nai-kagiri	n2-kagiri	high	Lesson teaches V-ない + かぎり, unless
+ni-kakete-wa	n2-ni-kakete-wa	high	Same pattern にかけては, when it comes to (skill)
+ni-hoka-naranai	n2-ni-hoka-naranai	high	Same pattern にほかならない, nothing other than
+ni-atatte	n2-ni-atatte	high	Same pattern にあたって, on the occasion of
+ni-kakawarazu	n2-ni-kakawarazu	high	Same pattern にかかわらず, regardless of
+no-moto-de-no-moto-ni	n2-no-moto-de	high	Same pattern のもとで / のもとに, under
+o-chuushin-ni	n2-o-hajime	high	Lesson bundles を中心に (centred on) with をはじめ
+o-towazu	n2-ni-kakawarazu	high	Lesson bundles を問わず (regardless of)
+o-hajime	n2-o-hajime	high	Same pattern をはじめ, starting with
+kiri	n2-kiri	high	Same pattern きり, ever since / only
+kko-nai	n2-kkonai	high	Same pattern っこない, no way
+dokoro-ka	n2-dokoroka	high	Same pattern どころか, far from
+dokoro-de-wa-nai	n2-dokoro-dewanai	high	Same pattern どころではない, no time for
+to-wa-kagiranai	n3-towa-kagiranai	high	Same pattern とは限らない, not necessarily
+to-itte-mo	n2-to-ittemo	high	Same pattern といっても, although one says
+osore-ga-aru	n2-osoregaaru	high	Same pattern おそれがある, risk that
+sei-ka	n2-seika	high	Same pattern せいか, perhaps because
+dake-atte-dake-ni	n2-dakeatte-dakeni	high	Same patterns だけあって / だけに
+gatera	n1-katagata-gatera	high	Lesson teaches がてら
+katawara	n1-katawara	high	Same pattern かたわら, alongside main occupation
+ga-hayai-ka	n1-gahayaika-yainaya	high	Lesson teaches が早いか, the moment
+sura	n1-sura-dani	high	Lesson teaches すら, even
+zukume	n1-zukume	high	Same pattern ずくめ, nothing but
+tara-saigo-ga-saigo	n1-taga-saigo	high	Same pattern たが最後 / たら最後
+te-yamanai	n1-teyamanai	high	Same pattern てやまない, never cease to
+to-aimatte	n1-to-aimatte	high	Same pattern と相まって, combined with
+tomo-naru-to-tomo-nareba	n1-tomonaruto	high	Same pattern ともなると / ともなれば
+nara-de-wa	n1-naradewa	high	Same pattern ならでは, unique to
+beku	n1-beku	high	Same pattern べく, in order to
+you-mono-nara	n2-mono-nara	high	Lesson teaches volitional + ものなら (ようものなら)
+ni-itaru-ni-itatte-ni-itatte-wa	n1-niitatte	high	Lesson teaches に至って / に至っては / に至るまで
+o-kinjienai	n1-wokinjienai	high	Same pattern を禁じ得ない
+o-yogi-naku-sareru	n1-woyoginakusareru	high	Same pattern を余儀なくされる
+atte-no	n1-atteno	high	Same pattern あっての
+ikan-de-ikan-ni-yorazu	n1-ikan	high	Same patterns いかんで / いかんによらず
+you-ga-you-to	n1-ouga-maiga	medium	Lesson covers question word + volitional が only as a sub-line
+you-ga-mai-ga-you-to-mai-to	n1-ouga-maiga	high	Same pattern (よ)うが〜まいが, whether or not
+you-ni-mo-nai	n1-ounimo-nai	high	Same pattern (よ)うにも〜ない
+katagata	n1-katagata-gatera	high	Lesson teaches かたがた
+ka-to-omoikiya	n1-toomoikiya	high	Lesson teaches と思いきや incl. かと思いきや
+kirai-ga-aru	n1-kirai-ga-aru	high	Same pattern きらいがある
+kiwamaru-kiwamari-nai	n1-kiwamaru	high	Same pattern 極まる / 極まりない
+no-kiwami	n1-no-itari	high	Lesson bundles の極み with の至り
+gotoki-gotoku	n1-gotoki-gotoku	high	Same pattern ごとき / ごとく
+koto-tote	n1-kototote	high	Same pattern こととて
+koto-nashi-ni	n1-kotonashini	high	Same pattern ことなしに, without
+shimatsu-da	n1-shimatsuda	high	Same pattern 始末だ
+zu-ni-wa-okanai-nai-de-wa-okanai	n1-zuniha-okanai	high	Lesson teaches ずにはおかない
+zu-ni-wa-sumanai-nai-de-wa-sumanai	n1-zuniha-okanai	high	Lesson bundles ずにはすまない
+soba-kara	n1-sobakara	high	Same pattern そばから
+tari-tomo	n1-taritomo	high	Same pattern たりとも
+dani	n1-sura-dani	high	Lesson teaches だに in fixed phrases
+taru	n1-taru	high	Same pattern たる
+tsu-tsu	n1-tsu-tsu	high	Same pattern つ〜つ
+de-are-de-are-de-are	n1-deare	high	Same pattern であれ / であれ〜であれ
+to-atte	n1-toatte	high	Same pattern とあって
+to-areba	n1-toareba	high	Same pattern とあれば
+to-iedomo	n1-toiedomo	high	Same pattern といえども
+to-ittara-nai	n1-toittaranai	high	Same pattern といったらない
+to-kitara	n1-tokitara	high	Same pattern ときたら
+to-bakari-ni	n1-tobakarini	high	Same pattern とばかりに, as if to say
+nai-made-mo	n1-naimademo	high	Same pattern ないまでも
+nakushite-wa	n1-kotonashini	high	Lesson bundles なくして(は), without
+nari	n1-nari	high	Same pattern なり, as soon as
+nari-ni-nari-no	n1-narini	high	Same pattern なりに / なりの
+ni-atte	n1-niatte	high	Same pattern にあって
+ni-sokushite	n1-nisokushite	high	Same pattern に即して
+ni-taeru-ni-taenai	n1-nitaenai	high	Same pattern にたえる / にたえない
+ni-taru	n1-nitaru	high	Same pattern に足る
+ni-hikikae	n1-nihikikae	high	Same pattern にひきかえ
+ni-mo-mashite	n1-nimomashite	high	Same pattern にもまして
+no-itari	n1-no-itari	high	Same pattern の至り
+wa-oroka	n1-waoroka	high	Same pattern はおろか
+bekarazu-bekarazaru	n1-bekarazu	high	Same pattern べからず / べからざる
+majiki	n1-majiki	high	Same pattern まじき
+made-mo-nai	n1-mademonai	high	Same pattern までもない
+made-da-made-no-koto-da	n1-mademonai	high	Lesson bundles までだ, I will simply / merely
+mo-saru-koto-nagara	n1-mosarukotonagara	high	Same pattern もさることながら
+mono-o	n1-monowo	high	Same pattern ものを
+ya-ina-ya	n1-gahayaika-yainaya	high	Lesson teaches や否や
+yue-ni	n1-yueni	high	Same pattern ゆえ(に)
+o-oite	n1-wooite	high	Same pattern をおいて
+o-kawakiri-ni	n1-wokawakirini	high	Same pattern を皮切りに
+o-mono-tomo-sezu	n1-womonotomosezu	high	Same pattern をものともせず
+n-ga-tame-ni	n1-ngatame	high	Same pattern んがため(に)
+n-bakari	n1-tobakarini	high	Lesson bundles んばかり, as if about to
+ni-kakotsukete	n1-nikakotsukete	high	Same pattern にかこつけて
+to-wa-ie	n1-towaie	high	Same pattern とはいえ
+beku-shite	n1-beku	medium	べくして is only a pattern sub-line, not in the summary
