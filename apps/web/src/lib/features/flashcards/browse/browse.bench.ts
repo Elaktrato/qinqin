@@ -17,12 +17,12 @@ const index = scheduleIndex(cards, reviews, DEFAULT_W, IDENTITY_CLOCK);
 const facts = cardFacts(reviews);
 const rows = buildRows({ cards, facts, index, bases, buried: new Set() });
 const env = bigEnv();
-const opts = { iterations: 10, time: 0 };
+const opts = () => ({ iterations: 10, time: 0 });
 
 describe('loading (once per load)', () => {
 	bench('schedule index: the FSRS replay of the decks data (existing)', () => void scheduleIndex(cards, reviews, DEFAULT_W, IDENTITY_CLOCK), { iterations: 3, time: 0 });
-	bench('facts: one pass over the reviews', () => void cardFacts(reviews), opts);
-	bench('rows: 20,000', () => void buildRows({ cards, facts, index, bases, buried: new Set() }), opts);
+	bench('facts: one pass over the reviews', () => void cardFacts(reviews), opts());
+	bench('rows: 20,000', () => void buildRows({ cards, facts, index, bases, buried: new Set() }), opts());
 });
 
 describe('filter and sort (per change of the address)', () => {
@@ -36,6 +36,6 @@ describe('filter and sort (per change of the address)', () => {
 		['all, sorted by deck name', 'sort=deck']
 	] as const) {
 		const q = parseQuery(query);
-		bench(name, () => void filterRows(rows, q, env), opts);
+		bench(name, () => void filterRows(rows, q, env), opts());
 	}
 });

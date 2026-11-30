@@ -29,7 +29,7 @@ vi.stubGlobal(
 );
 
 const ctx = studyContext();
-const opts = { iterations: 5, time: 0 };
+const opts = () => ({ iterations: 5, time: 0 });
 
 describe('bulk actions on 20,000 cards', () => {
 	bench(
@@ -38,7 +38,7 @@ describe('bulk actions on 20,000 cards', () => {
 			newSession(ctx);
 			await bulkCards(ctx.session.study, WORKSPACE_ID, ids, { type: 'suspend' });
 		},
-		opts
+		opts()
 	);
 	bench(
 		'suspend, then its undo (100 pushes each)',
@@ -47,7 +47,7 @@ describe('bulk actions on 20,000 cards', () => {
 			const before = await bulkCards(ctx.session.study, WORKSPACE_ID, ids, { type: 'suspend' });
 			await bulkRestore(ctx.session.study, WORKSPACE_ID, before, { revive: false });
 		},
-		opts
+		opts()
 	);
 	bench(
 		'move to another deck',
@@ -55,7 +55,7 @@ describe('bulk actions on 20,000 cards', () => {
 			newSession(ctx);
 			await bulkCards(ctx.session.study, WORKSPACE_ID, ids, { type: 'move', deckId: 'deck-2' });
 		},
-		opts
+		opts()
 	);
 	bench(
 		'add a tag',
@@ -63,6 +63,6 @@ describe('bulk actions on 20,000 cards', () => {
 			newSession(ctx);
 			await bulkCards(ctx.session.study, WORKSPACE_ID, ids, { type: 'tag', tag: 'leech' });
 		},
-		opts
+		opts()
 	);
 });
