@@ -18,7 +18,10 @@ export interface GradedStep<S = unknown> {
 	pos: number;
 	/** The item as graded, with the real card of a virtual item once it was created. */
 	item: FlowItem;
-	grade: ReviewGrade;
+	/** null: the card was suspended from the session, not graded (#302). */
+	grade: ReviewGrade | null;
+	/** The card was suspended here; Back offers Unsuspend instead of the grades. */
+	suspended?: true;
 	/** The exercise's suggestion, shown again. */
 	suggested: ReviewGrade | null;
 	/** When the card was finished: the interval preview's `now`. */
@@ -47,9 +50,9 @@ export function backFrom(count: number, at: number | null): number | null {
 	return Math.max(0, at - 1);
 }
 
-/** What choosing `grade` on a step does. */
+/** What choosing `grade` on a step does; a suspended step has no grade to change. */
 export function regradeAction(step: GradedStep, grade: ReviewGrade): 'none' | 'replace' | 'queue' {
-	if (grade === step.grade) return 'none';
+	if (grade === step.grade || step.suspended === true) return 'none';
 	return step.review === null ? 'queue' : 'replace';
 }
 
@@ -97,6 +100,27 @@ export function regradeQueue(
 	let at = Math.max(Math.min(pos + 1 + REQUEUE_GAP, next.length), earliest);
 	while (at < next.length && next[at].reshow !== undefined) at += 1;
 	return [...next.slice(0, at), again, ...next.slice(at)];
+}
+
+/**
+ * suspendInQueue takes the card at `index` out of the session (#302): it and
+ * its pending re-shows leave the queue, so the next card moves up to `index`.
+ * The input is never mutated.
+ */
+export function suspendInQueue(queue: readonly FlowItem[], index: number): FlowItem[] {
+	const item = queue[index];
+	if (item === undefined) return queue as FlowItem[];
+	return queue.filter((other, i) => i < index || (i > index && other.cardId !== item.cardId));
+}
+
+/**
+ * unsuspendInQueue queues a suspended step's card again: right after the
+ * current card (`frontier`), or at the end on the summary, where it becomes
+ * the current card. The input is never mutated.
+ */
+export function unsuspendInQueue(queue: readonly FlowItem[], frontier: number, item: FlowItem): FlowItem[] {
+	const at = frontier < queue.length ? frontier + 1 : queue.length;
+	return [...queue.slice(0, at), item, ...queue.slice(at)];
 }
 
 /** replaceSessionReview puts the replacement where the review `oldId` was. */
