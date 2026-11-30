@@ -239,7 +239,7 @@
 			tabindex={i === stop ? 0 : -1}
 			aria-label={cell.paused === true
 				? t('stats.map.cellPaused', { char: cell.char.c, stage: STAGE_NAME[cell.stage] })
-				: `${cell.char.c}, ${STAGE_NAME[cell.stage]}`}
+				: t('stats.map.cell', { char: cell.char.c, stage: STAGE_NAME[cell.stage] })}
 			><span class="glyph">{cell.char.c}</span></a
 		>
 	{/each}
