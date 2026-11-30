@@ -1,7 +1,6 @@
-// Timings of a bulk action on 20,000 cards (#305): planning every row against
-// the read model and pushing it in chunks of 200 (the server answered by a
-// stub, so this measures the client's part and counts the requests). Loose
-// bounds; the numbers are recorded in the #305 plan.
+// A bulk action on 20,000 cards (#305), counted, not timed: one read of the
+// workspace and 100 pushes of 200 rows (never one request per card), and the
+// undo the same. The timings are in the #305 plan (browse.bench.ts).
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { newSession, studyContext, type TestContext } from '$lib/testing/context';
@@ -30,27 +29,19 @@ function serve(rows: StudyCard[]): void {
 	});
 }
 
-describe('bulk action timings at 20,000 cards', () => {
+describe('bulk actions on 20,000 cards', () => {
 	useStudyStoreMocks();
 
-	it('suspends, undoes and moves 20,000 cards in 100 requests each', async () => {
+	it('suspends, undoes and moves them in 100 pushes each', async () => {
 		const cards = Array.from({ length: CARDS }, (_, i) => card(`c-vocab-${i + 1}`, i + 1, ['deck-1']));
 		serve(cards);
 		const ids = cards.map((c) => c.id);
-		const ms: Record<string, number> = {};
-		const t0 = performance.now();
 		const before = await bulkCards(ctx.session.study, WORKSPACE_ID, ids, { type: 'suspend' });
-		ms['suspend 20,000 (plan + 100 pushes, first read included)'] = Math.round(performance.now() - t0);
 		expect(before).toHaveLength(CARDS);
 		expect(pushBodies()).toHaveLength(100);
-		const t1 = performance.now();
 		await bulkRestore(ctx.session.study, WORKSPACE_ID, before, { revive: false });
-		ms['undo 20,000'] = Math.round(performance.now() - t1);
-		const t2 = performance.now();
+		expect(pushBodies()).toHaveLength(200);
 		await bulkCards(ctx.session.study, WORKSPACE_ID, ids, { type: 'move', deckId: 'deck-2' });
-		ms['move 20,000'] = Math.round(performance.now() - t2);
 		expect(pushBodies()).toHaveLength(300);
-		console.log(`bulk timings (${CARDS} cards), ms:\n${JSON.stringify(ms, null, 2)}`);
-		for (const [label, value] of Object.entries(ms)) expect(value, label).toBeLessThan(20_000);
 	}, 60_000);
 });
