@@ -482,7 +482,7 @@ byte.
   kanji levels with qinqin's gap fill. The Japan Foundation and JEES have published
   no kanji list since the 2010 revision of the test, so every N5–N1 list is an
   unofficial reconstruction; this one is labelled approximate in the app.
-  Levels N5 (84 kanji), N4 (169), N3 (393), N2 (398), N1 (1,343), easiest
+  Levels N5 (80 kanji), N4 (167), N3 (391), N2 (397), N1 (1,352), easiest
   first, 2,387 in all. **CC BY-SA 4.0** (`LICENSE` is OpenJLPT's, the CC BY-SA 4.0
   legal code; `LICENSE-KANJIDIC2` beside it).
   - Base list: Waller's 2,211 kanji keep their level (N5 79, N4 166, N3 367, N2 367,
@@ -490,28 +490,32 @@ byte.
     before 2026-11-30, at the same levels (checked against OpenJLPT 0d1d341), so no
     kanji of Waller's lists moved; kanjiapi.dev's MIT list (of unstated provenance)
     and its notice are gone.
-  - Waller's lists leave 172 of the 2,136 jōyō kanji in no level, among them the
-    common 分, 誰 and 頃. OpenJLPT marks them `supplementary` and puts each at the
-    level of the easiest Waller word whose written form uses it, otherwise N1. qinqin
-    keeps OpenJLPT's level when it comes from such a word (a level from Waller, the
-    OpenJLPT plan's Ruling): 87 kanji (分 誰 丈 無 貼 N5; 坊 凄 痩 N4; 的 可 身 頃 謎
-    鍋 … N3; 狙 枕 餅 … N2; 俺 闇 賭 … N1). The other 85 (no Waller word uses them:
-    岡 阪 埼 茨 栃 阜, 鍵, 箸, 椅 …) and every other kanji keep qinqin's placement
+  - Waller's lists leave 172 kanji in no level that OpenJLPT marks `supplementary`
+    (jōyō kanji by OpenJLPT's count; 凄 is not jōyō), among them the common 分, 誰
+    and 頃. OpenJLPT puts each at the level of the easiest Waller word whose written
+    form uses it, otherwise N1. qinqin takes such a word's level only when it is N3
+    or harder and the word is not usually written in kana (JMdict `uk`, from the
+    bundled JMdict): learners meet 誰, 大丈夫, 貼る, 無くす, 凄い at N5/N4 in kana
+    (the teacher review of 2026-11-30). 68 kanji (頃 謎 鍋 畑 … N3; 狙 枕 餅 … N2;
+    俺 闇 賭 … N1). The other 104 (分 N5, 無 N3, 坊 N2, 誰 丈 貼 凄 痩 僅 籠 N1,
+    岡 阪 埼 茨 栃 阜 N3, 鍵 箸 椅 N1 …) and every other kanji keep qinqin's placement
     from three KANJIDIC2 fields (**CC BY-SA 4.0, EDRDG**): (a) a pre-2010
     four-level JLPT level (`<jlpt>`): 4 → N5, 3 → N4, 1 → N1, 2 → N3 at newspaper
-    frequency rank (`<freq>`) 521 or better, else N2 (7 kanji, e.g. 里 寿 吾 N1);
+    frequency rank (`<freq>`) 521 or better, else N2 (11 kanji, e.g. 分 N5, 無 N3, 坊 N2, 吾 N1);
     (b) otherwise a jōyō kanji (`<grade>` 1–8) by school grade: grade 1 → N5,
-    2 → N4, 3–4 → N3, 5 → N2, 6 and 8 → N1, and N1 with no frequency rank (82
-    kanji, e.g. 岡 阪 N3, 鍵 箸 椅 N1); (c) anything else (jinmeiyō name kanji,
+    2 → N4, 3–4 → N3, 5 → N2, 6 and 8 → N1, and N1 with no frequency rank (97
+    kanji, e.g. 岡 阪 N3, 誰 鍵 箸 椅 N1); (c) anything else (jinmeiyō name kanji,
     kanji with no grade) stays under "Not in this scheme". Every jōyō kanji has a
-    level; Waller's N1 holds 247 jinmeiyō kanji such as 伊, 智, 弘 and 彦.
+    level; Waller's N1 holds 247 jinmeiyō kanji such as 伊, 智, 弘 and 彦. One
+    recorded override comes last: 暑 N4 (grade 3, old 4級, 暑い is N5; Waller and
+    OpenJLPT have N1; teacher review 2026-11-30).
   - Calibration: the thresholds of (a) and (b) were fitted on the 2,211 reference
     kanji (80%; those whose code point is a multiple of 5 held out), unchanged
     since that set is Waller's. On the held-out kanji the old-level mapping agrees
     with Waller on 83% and the grade rule on 63% of the jōyō kanji; frequency-rank
     thresholds were tried for (b) and did worse (54%). Every reference kanji also
     has an old KANJIDIC2 level, so the grade rule was calibrated on kanji with an
-    old level, while it only places kanji without one (76 of its 82 are grade 8,
+    old level, while it only places kanji without one (91 of its 97 are grade 8,
     all put at N1). A derived level is a rough guide. The numbers are recorded
     next to the constants in the script, and
     `node scripts/prepare-level-packs.mjs --calibrate <openjlpt-dir>` prints them
@@ -521,15 +525,17 @@ byte.
   plan of 2026-11-30): Waller's word levels, a reviewed core list, and qinqin's
   estimate for the words Waller does not list, labelled "≈ N5" … "≈ N1" in the
   app. No official JLPT vocabulary list has been published since 2010. Levels
-  ≈ N5 728, ≈ N4 680, ≈ N3 2,284, ≈ N2 2,539, ≈ N1 3,766 words, 9,997 in all:
-  7,085 at Waller's level, 632 from the core list (600 of them on Waller's lists,
-  49 at another level), 2,280 estimated.
+  ≈ N5 817, ≈ N4 738, ≈ N3 2,331, ≈ N2 2,468, ≈ N1 3,635 words, 9,989 in all:
+  43 from reviewed overrides, 629 from the core list (597 of them on Waller's
+  lists, 46 at another level), 7,066 at Waller's level, 2,251 estimated.
   - Inputs: OpenJLPT's vocabulary lists (Waller's words, above), the Jiten
     frequency ranks (`jiten-frequency`, CC BY-SA 4.0, Jitensoft), JMdict (`jmdict`,
     CC BY-SA 4.0, EDRDG) for the words, readings and priority tags, the JLPT kanji
     levels (`jlpt-kanji`), the jōyō kanji (`joyo-grades`, KANJIDIC2) and five short
     lists written for qinqin under CC BY 4.0 (`scripts/jlpt-words/`, credit
-    "qinqin contributors, CC BY 4.0"): `core.tsv` (632 N5/N4 textbook words,
+    "qinqin contributors, CC BY 4.0"): `overrides.tsv` (43 reviewed level
+    corrections at any level, each with its reason; teacher review 2026-11-30),
+    `core.tsv` (629 N5/N4 textbook words,
     reviewed by agents), `grammar.tsv` (grammar pieces left out), `floor.tsv` (649
     lower bounds: rough speech, violence, fantasy, words too advanced for
     beginners) and `junk.tsv` (143 entries that are no vocabulary), both reviewed
@@ -545,9 +551,12 @@ byte.
     1,658/1,659, N2 1,772/1,778, N1 3,064/3,070; 7,797 by id, 1 by form); the 13
     left (よると, 一段と, おげんきで, しいんと, 煌々と …: set phrases, and an id that
     names another word) are listed in `UNMATCHED.tsv` with the source `waller`. A
-    word Waller lists twice keeps the easier level. The core list comes first
-    (its teacher review placed basic words such as 週, 円, ジュース at ≈ N5, where
-    Waller lists them at N3), then Waller's level, then the estimate. Waller's
+    word Waller lists twice keeps the easier level. The reviewed overrides come
+    first (counters and suffixes Waller lists at N3/N1: 枚 冊 回 歳 階 ≈ N5; 日本人,
+    ない ≈ N5; おばあちゃん ≈ N4; 自信 俺 ≈ N3; 名目 麻薬 急性 ≈ N1), then the core
+    list (its teacher review placed basic words such as 週, 円, ジュース at ≈ N5,
+    where Waller lists them at N3; 自分, 半分 and 答える left it for Waller's N5),
+    then Waller's level, then the estimate. Waller's
     words keep their level even where a rule of the estimate would leave them out
     or hold them back (the floor and junk lists, numbers such as 一人).
   - Estimate, for every other word (rules set by the #219 teacher review of
