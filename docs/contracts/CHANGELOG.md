@@ -5,8 +5,9 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## #304 — review forecast (contract 57; renumber on merge)
+## #304 — review forecast (contract 57)
 
+- **Contract number:** 57 while #306 (55) and #305 (56) are built in parallel; renumber on merge.
 - **New fixture `stats/forecast.json`** (rule `stats/forecast`; `stats/README.md` "The review forecast"): the reviews
   due on each learner day of the next 7, 30 or 90 days by word state (learning, young, mature), plus the new cards
   the daily limits admit day by day. A card counts on the learner day of its due instant (before today: today, and
