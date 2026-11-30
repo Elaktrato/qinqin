@@ -514,3 +514,20 @@ test('two grammar packs as one list per level fit a 360 px phone (OpenJLPT plan,
 	await expect(page.getByRole('heading', { name: msg('grammar.lesson.related') })).toBeVisible();
 	await expect(page.getByRole('link', { name: '〜ましょうか' })).toBeVisible();
 });
+
+test('five daily goals fit a 360 px phone: the list on Home, the forms in Settings → Study, the lines in Stats → Week (#162)', async ({ page, learner }) => {
+	const ws = learner.workspaces.zh;
+	await page.addInitScript((id) => localStorage.setItem('qinqin.workspace', String(id)), ws);
+	const slot = (id: string, metric: string, target: number) => ({ id, history: [{ from: '2026-01-01', metric, target }] });
+	await learner.api.call('PUT', `/api/rows/goals:workspace?workspace=${ws}`, {
+		version: 1,
+		showStreak: true,
+		history: [{ from: '2026-01-01', metric: 'activity:review', target: 9999 }],
+		others: [slot('b', 'flashcards:new', 9999), slot('c', 'flashcards:studyTime', 1440), slot('d', 'activity:read', 1440), slot('e', 'activity:journal', 9999)]
+	});
+	await check(page, '/');
+	await expect(page.getByRole('list', { name: msg('widgets.goal.others') }).getByRole('listitem')).toHaveCount(4);
+	await check(page, '/settings?tab=study');
+	await expect(page.getByText(msg('settings.goal.full', { max: 5 }))).toBeVisible();
+	await check(page, '/stats/week');
+});

@@ -42,6 +42,7 @@ function view(reviews: number | null = 12, activityError: string | null = null):
 		mature: null,
 		characters: null,
 		goal: null,
+		otherGoals: [],
 		allVacation: false,
 		nothingToCompare: false
 	};

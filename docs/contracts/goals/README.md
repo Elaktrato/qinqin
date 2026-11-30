@@ -3,8 +3,9 @@
 Issue #67 (daily goals). Rule source: `docs/superpowers/specs/2026-11-16-v030s-daily-goals-design.md`; the
 learner's day is `docs/contracts/study-day/`, vacation runs are `docs/contracts/scheduler/`. Every client
 (web, Android) implements these rules and runs the fixtures in this folder. Fixtures win over code
-(`goal-rows.json`, `goal-amounts.json`, `goal-days.json`, `goal-streak.json`, `flower-stages.json`). Fixture
-format: see `docs/contracts/README.md`. The server is unchanged: no Go test decodes these files.
+(`goal-rows.json`, `goal-others.json`, `goal-amounts.json`, `goal-days.json`, `goal-streak.json`, `flower-stages.json`). Fixture
+format: see `docs/contracts/README.md`. The server never reads the row (a keyed row, stored verbatim); its one Go
+test (`server/internal/backup/goals_test.go`) carries a row of `goal-others.json` through backup and restore.
 
 Progress is **never stored**: nothing writes amounts or statuses; they are derived from the event log every
 time.
@@ -62,6 +63,58 @@ Edits (`goal-rows.json`, `op: "edit"`, `expect: null` = nothing is written) on t
 - A new row is `{version: 1, showStreak: true, history: [...]}`. At most 400 understood entries are written: the oldest
   are dropped (entries kept verbatim come on top).
 - A `"newer"` row is never edited.
+
+## Other goals (`goal-others.json`, #162)
+
+A workspace has up to **5 goals** on a day: the **primary goal** (`history` above, unchanged) and other goals in
+the member `others`. Owner decision (2026-11-19, option C; 2026-11-27): the primary goal alone drives the ring,
+the goal streak, the heatmap flower and the weekly summary's goal line; other goals show their progress (Home's
+list, Stats → Week) and keep their own history. The row stays `version: 1`, so a client that knows only the
+primary keeps working and writes `others` back verbatim (an unknown top-level key, see above).
+
+```json
+{ "version": 1, "showStreak": true,
+  "history": [ { "from": "2026-11-16", "metric": "activity:review", "target": 50 } ],
+  "others": [ { "id": "k3q9xa", "history": [ { "from": "2026-11-30", "metric": "activity:read", "target": 20 } ] } ] }
+```
+
+Reading (`op: "goals"`: the goals in effect on `day`; `op: "parse"`):
+
+- `others` is kept **as written** by parsing (never normalised). Not an array: no other goals (kept verbatim
+  until a goal is added, which replaces it).
+- A **slot** is an object with `id` (a string of 1..64 characters, not `"primary"`) and `history` (an array,
+  else `[]`). A slot that is not an object, lacks a valid id, or repeats an earlier slot's id is not read and
+  is written back verbatim in its place. Unknown slot keys are kept.
+- A slot's `history` is read exactly like the primary's (entries, sorting, unknown entries left out and kept);
+  the goal of the slot on day `D` is its last entry with `from <= D`.
+- The **goals of day `D`**: `{id: "primary", metric, target}` when the primary has a goal on `D`, then
+  `{id, metric, target}` of each slot with a goal on `D`, in array order. Reading never cuts the list at 5 (a
+  row written elsewhere may hold more).
+
+Edits (`op: "edit"`; `expect` a row, `null` = nothing is written, or `{error}`); each changes one history with
+the primary's same-day rules (a `today` entry is replaced, and removed when it would equal the goal of the day
+before); the other histories and every unreadable slot stay as they are, in place:
+
+| Edit | Result |
+| --- | --- |
+| `{add: {metric, target}, id}` | `duplicate` when a goal of today counts the same metric; `full` with 5 goals today; without a primary goal today it sets the primary (the id is unused); else a slot `{id, history: [{from: today, metric, target}]}` is appended (`others` created). The id must be a valid slot id no entry of `others` carries (a client error otherwise) |
+| `{set: {metric, target}, id}` | `id` `"primary"`: the primary edit above (`duplicate`; `full` when there is no primary today and 5 goals). A slot: `unknown` unless it has a goal today; `duplicate` when another goal of today counts the metric |
+| `{remove: id}` | a slot with a goal today gets `{from: today, metric: null, target: null}` (`unknown` otherwise); a slot whose understood history ends up empty and holds no unknown entries is dropped (added and removed on one day). `"primary"`: without other goals today the primary removal; with others, **the first other goal of today is promoted** (the primary takes its goal, the slot gets null, both from today) |
+| `{makePrimary: id}` | a slot with a goal today (`unknown` otherwise) swaps with the primary from today: the primary takes the slot's goal, the slot the primary's (null when there was none) |
+
+- At most 100 understood entries per slot (the oldest dropped) and at most **20 slots**: when an `add` makes 21,
+  the retired slots (no goal today and no goal from a later date) go first, the one with the oldest last entry
+  first.
+- `op: "v1edit"`: an edit of the primary alone (`planGoalEdit` above) keeps `others` verbatim.
+- Ruling: a duplicate metric is refused only by these edits; the primary edit above (the study plan's "make this
+  my daily goal") does not check it, and a row with duplicates reads fine — two targets for one count add
+  nothing — cost if wrong: one more check in the primary edit.
+- Ruling: "make primary" swaps from today and the goal streak follows the primary, whatever it counted on each
+  day — cost if wrong: a learner who swaps keeps a streak earned on the other metric.
+
+**Day status of another goal:** `goalDay` (below) on the slot's history, so the same statuses (`none`,
+`vacation`, `met`, `open`, `missed`, unavailable). Other goals have **no streak and no flower**. Stats → Week
+counts each other goal's `met` and `missed` days of the week (the skipped days left out), as the primary's line.
 
 ## Amounts (`goal-amounts.json`)
 
@@ -132,3 +185,8 @@ a tombstone is absent). Amounts for `activity:*` come from `GET /api/stats/activ
 that request fails, `flashcards:*` days are still evaluated and `activity:*` days are unavailable (the web shows
 its error line, not "no longer counted"). Vacation runs
 as in `scheduler/`. Use the same day status and streak rules; never store progress.
+
+Other goals (#162): a client that shows only the primary goal is correct as long as it writes `others` back
+verbatim (it must not drop the member on an edit of the primary). A client that shows them runs `goal-others.json`;
+the activity window is also needed when another goal of today has an `activity:*` metric (other goals have no
+streak, so only today is needed for them on Home).

@@ -1,17 +1,30 @@
 <script lang="ts">
 	import Msg from '$lib/ui/Msg.svelte';
+	import { tick, untrack } from 'svelte';
 	// Settings → Study: the workspace's daily goal. The rules live in
 	// lib/goals (row, texts) and ./goalForm.ts (form view model).
 	import { fetchActivity, type ActivitySource } from '$lib/api/stats';
 	import { t } from '$lib/i18n';
 	import { BUILTIN_SOURCES } from '$lib/goals/builtinSources';
-	import { activityType, type GoalsRow } from '$lib/goals/goals';
-	import { metricOptions, type MetricOption } from '$lib/goals/goalText';
+	import { MAX_GOALS, PRIMARY_GOAL, goalsOn, type GoalMetric, type GoalsRow } from '$lib/goals/goals';
+	import { goalName, metricOptions, type MetricOption } from '$lib/goals/goalText';
 	import { onContextStale } from '$lib/studycore/currentContext';
 	import { effectiveLimits } from '$lib/studycore/limits';
 	import { saveGoals } from '$lib/studycore/commands/keyed';
 	import { getStudyData } from '$lib/studycore/data';
-	import { formFrom, limitHint, planForm, type GoalFormState } from './goalForm';
+	import {
+		formFrom,
+		limitHint,
+		newGoalId,
+		optionsFor,
+		otherFormFrom,
+		planForm,
+		planOther,
+		planOtherAction,
+		type GoalFormState,
+		type OtherGoalFormState
+	} from './goalForm';
+	import OtherGoalForm from './OtherGoalForm.svelte';
 	import { Button, Field, Section, Select } from '$lib/ui';
 	import { useSession } from '$lib/context/context';
 
@@ -39,23 +52,28 @@
 	let sourcesSeq = 0;
 
 	const workspaceId = $derived(session.workspaces.current?.id ?? null);
+	const allOptions = $derived(metricOptions(sources));
 	// A goal whose activity is no longer a source stays selectable, so the
-	// form can still save the streak switch or remove it.
-	const options = $derived.by<MetricOption[]>(() => {
-		const list = metricOptions(sources);
-		if (form.metric !== '' && !list.some((o) => o.metric === form.metric)) {
-			const type = activityType(form.metric) ?? form.metric;
-			list.push({ metric: form.metric, label: `${type} (no longer counted)`, unit: 'count' });
-		}
-		return list;
-	});
+	// form can still save the streak switch or remove it; metrics another
+	// goal of today counts are left out (#162).
+	const options = $derived<MetricOption[]>(optionsFor(allOptions, row, today, PRIMARY_GOAL, form.metric));
 	const unit = $derived(options.find((o) => o.metric === form.metric)?.unit ?? 'count');
 	const hint = $derived(limitHint(form, newLimit));
 	const hasGoal = $derived(formFrom(row, today).metric !== '');
 	const disabled = $derived(!loaded || busy || newer || workspaceId === null);
+	// The other goals of today (#162), in the row's order.
+	const goalsToday = $derived(goalsOn(row, today));
+	const others = $derived(goalsToday.filter((g) => g.id !== PRIMARY_GOAL));
+	const full = $derived(goalsToday.length >= MAX_GOALS);
+	let adding = $state(false);
+	// Where the last action's status line shows: by the main form or under the other goals.
+	let messageAt = $state<'main' | 'others'>('main');
+	const otherOptions = (id: string | null) => (metric: GoalMetric | '') => optionsFor(allOptions, row, today, id, metric);
 
 	async function load(workspace: number | null, force = false): Promise<void> {
 		const mine = ++seq;
+		// Another workspace closes the new-goal form; a reload after a save keeps it.
+		if (workspace !== untrack(() => loadedFor)) adding = false;
 		loaded = false;
 		loadFailed = false;
 		loadedFor = null;
@@ -105,49 +123,73 @@
 		void load(workspaceId);
 	});
 
-	async function write(next: GoalsRow | null): Promise<void> {
+	async function write(next: GoalsRow | null, done = t('common.state.saved')): Promise<boolean> {
 		if (next === null) {
 			message = t('settings.goal.noChanges');
-			return;
+			return false;
 		}
 		const target = loadedFor;
 		if (target === null || target !== workspaceId) {
 			error = t('settings.goal.workspaceChanged');
-			return;
+			return false;
 		}
 		busy = true;
 		try {
 			await saveGoals(session.study, target, next);
 			await load(target, true);
-			message = t('common.state.saved');
+			message = done;
+			return true;
 		} catch {
 			error = t('settings.goal.saveFailed');
+			return false;
 		} finally {
 			busy = false;
 		}
 	}
 
-	async function save(event: SubmitEvent): Promise<void> {
-		event.preventDefault();
+	/** run: clears the lines, then writes the planned row or shows why not; `at` is where the status shows. */
+	async function run(
+		plan: { row: GoalsRow | null } | { error: string },
+		done?: string,
+		at: 'main' | 'others' = 'main'
+	): Promise<boolean> {
 		message = '';
 		error = '';
-		const plan = planForm(row, form, options, today);
+		messageAt = at;
 		if ('error' in plan) {
 			error = plan.error;
-			return;
+			return false;
 		}
-		await write(plan.row);
+		return write(plan.row, done);
+	}
+
+	async function save(event: SubmitEvent): Promise<void> {
+		event.preventDefault();
+		await run(planForm(row, form, options, today));
 	}
 
 	async function remove(): Promise<void> {
-		message = '';
-		error = '';
 		const plan = planForm(row, { ...form, metric: '', target: '' }, options, today);
-		if ('error' in plan) {
-			error = plan.error;
-			return;
-		}
-		await write(plan.row);
+		const promoted = 'promoted' in plan && plan.promoted !== undefined ? plan.promoted : null;
+		await run(plan, promoted === null ? undefined : t('settings.goal.promoted', { goal: goalName(promoted, sources) }));
+	}
+
+	async function saveOther(id: string | null, other: OtherGoalFormState, choices: MetricOption[]): Promise<void> {
+		const saved = await run(planOther(row, other, choices, today, id, newGoalId()), undefined, 'others');
+		if (saved && id === null) adding = false;
+	}
+
+	// The new-goal form takes the focus, and gives it back to Add a goal on Cancel.
+	async function openAdd(): Promise<void> {
+		adding = true;
+		await tick();
+		document.getElementById('goal-new-metric')?.focus();
+	}
+
+	async function closeAdd(): Promise<void> {
+		adding = false;
+		await tick();
+		document.getElementById('goal-add')?.focus();
 	}
 </script>
 
@@ -165,6 +207,10 @@
 		<p class="note" role="status">
 			{t('settings.goal.newer')}
 		</p>
+	{/if}
+	{#if hasGoal || others.length > 0}
+		<h3 class="sub">{t('settings.goal.main')}</h3>
+		<p class="hint">{t('settings.goal.mainHint')}</p>
 	{/if}
 	<form novalidate onsubmit={save} aria-label={t('settings.goal.formLabel')}>
 		<div class="field">
@@ -201,11 +247,47 @@
 			{#if hasGoal}
 				<Button tone="danger" {disabled} onclick={() => void remove()}>{t('settings.goal.remove')}</Button>
 			{/if}
-			{#if message}<span role="status">{message}</span>{/if}
+			{#if message && messageAt === 'main'}<span role="status">{message}</span>{/if}
 		</div>
 	</form>
 	{#if hint}
 		<p class="hint">{hint}</p>
+	{/if}
+	{#if loaded && !newer && (hasGoal || others.length > 0)}
+		<!-- The other goals (#162): one form each, then Add a goal. -->
+		<h3 class="sub">{t('settings.goal.others')}</h3>
+		<p class="hint">{t('settings.goal.othersHint', { max: MAX_GOALS })}</p>
+		{#each others as other (`${other.id}|${other.metric}|${other.target}`)}
+			<OtherGoalForm
+				idPrefix="goal-{other.id}"
+				label={t('settings.goal.otherLabel', { goal: goalName(other, sources) })}
+				initial={otherFormFrom(other)}
+				optionsOf={otherOptions(other.id)}
+				{disabled}
+				{newLimit}
+				onsave={(next, choices) => void saveOther(other.id, next, choices)}
+				onremove={() => void run(planOtherAction(row, { remove: other.id }, today), undefined, 'others')}
+				onmakemain={() => void run(planOtherAction(row, { makePrimary: other.id }, today), undefined, 'others')}
+			/>
+		{/each}
+		{#if adding}
+			<OtherGoalForm
+				idPrefix="goal-new"
+				label={t('settings.goal.newLabel')}
+				initial={otherFormFrom(null)}
+				optionsOf={otherOptions(null)}
+				{disabled}
+				{newLimit}
+				isNew
+				onsave={(next, choices) => void saveOther(null, next, choices)}
+				oncancel={() => void closeAdd()}
+			/>
+		{:else if full}
+			<p class="note">{t('settings.goal.full', { max: MAX_GOALS })}</p>
+		{:else}
+			<div class="add"><Button id="goal-add" {disabled} onclick={() => void openAdd()}>{t('settings.goal.add')}</Button></div>
+		{/if}
+		{#if message && messageAt === 'others'}<p class="note" role="status">{message}</p>{/if}
 	{/if}
 	<!-- The study plan (#226) suggests a goal from an exam target. -->
 	<p class="hint"><Msg key="settings.goal.planLink">{#snippet link(text: string)}<a href="/plan">{text}</a>{/snippet}</Msg></p>
@@ -255,6 +337,15 @@
 		gap: var(--space-2);
 		align-items: center;
 		width: 100%;
+	}
+
+	.sub {
+		margin: var(--space-4) 0 var(--space-1);
+		font-size: 0.95rem;
+	}
+
+	.add {
+		margin-block: var(--space-2);
 	}
 
 	.unit {
