@@ -69,6 +69,7 @@ var aiMessages = map[string]string{
 	"no_selection":      "Choose which provider to use in Settings → AI.",
 	"unknown_provider":  "That provider does not exist.",
 	"provider_disabled": "This provider is turned off by the server.",
+	"no_speech":         "This provider has no AI voices. Choose OpenAI or Google Gemini.",
 	"endpoint_blocked":  "That address is not allowed.",
 	"forbidden":         "Only an admin can do that.",
 	"invalid_endpoint":  "That endpoint is not valid.",
@@ -97,7 +98,7 @@ func writeAIError(w http.ResponseWriter, err error) {
 	}
 	status := http.StatusUnprocessableEntity
 	switch code {
-	case "no_key", "ai_disabled", "key_undecryptable", "in_flight", "no_selection", "no_vision", "provider_disabled":
+	case "no_key", "ai_disabled", "key_undecryptable", "in_flight", "no_selection", "no_vision", "no_speech", "provider_disabled":
 		status = http.StatusConflict
 	case "unknown_provider":
 		status = http.StatusNotFound
@@ -107,12 +108,15 @@ func writeAIError(w http.ResponseWriter, err error) {
 		status = http.StatusRequestEntityTooLarge
 	case "rate_limited":
 		status = http.StatusTooManyRequests
-		wait := time.Minute
+		wait, limit := time.Minute, ai.HourlyLimit
 		if errors.As(err, &rl) {
 			wait = rl.RetryAfter
+			if rl.Limit > 0 {
+				limit = rl.Limit
+			}
 		}
 		w.Header().Set("Retry-After", strconv.Itoa(secondsCeil(wait)))
-		msg = fmt.Sprintf("You have used %d AI calls this hour. Try again in %d minutes.", ai.HourlyLimit, max(1, int(math.Ceil(wait.Minutes()))))
+		msg = fmt.Sprintf("You have used %d AI calls this hour. Try again in %d minutes.", limit, max(1, int(math.Ceil(wait.Minutes()))))
 	case "busy":
 		status = http.StatusServiceUnavailable
 		wait := 30 * time.Second
