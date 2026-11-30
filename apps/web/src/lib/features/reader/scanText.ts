@@ -18,27 +18,40 @@ export interface ScanTarget {
 	lang: string;
 }
 
-function textOf(node: Node): string {
-	if (node.nodeType === TEXT_NODE) return node.nodeValue ?? '';
-	let text = '';
-	for (const child of node.childNodes) text += textOf(child);
-	return text;
-}
+// A rich gloss (Yomitan structured content) renders ruby, line breaks and
+// blocks: a ruby reading is not part of the text, and a line break or the end
+// of a block ends a line, so a word never runs on into the next line or cell.
+const SKIPPED = new Set(['RT', 'RP']);
+const BLOCKS = new Set(['DIV', 'P', 'LI', 'UL', 'OL', 'TABLE', 'TR', 'TD', 'TH', 'THEAD', 'TBODY', 'TFOOT', 'DETAILS', 'SUMMARY']);
 
-// UTF-16 length of the text before `target` inside `within`, or null when
-// `target` is not inside it.
-function textBefore(within: Node, target: Node): number | null {
-	let length = 0;
-	const walk = (node: Node): boolean => {
-		if (node === target) return true;
+// The text of `region` and the UTF-16 position of the caret in it: null for
+// a caret outside the region or on text the region leaves out (a reading).
+function readRegion(region: Node, caretNode: Node, caretOffset: number): { text: string; caret: number } | null {
+	let text = '';
+	let caret: number | null = null;
+	const walk = (node: Node, skipped: boolean) => {
 		if (node.nodeType === TEXT_NODE) {
-			length += node.nodeValue?.length ?? 0;
-			return false;
+			const value = node.nodeValue ?? '';
+			if (node === caretNode) caret = skipped ? -1 : text.length + Math.min(Math.max(0, caretOffset), value.length);
+			if (!skipped) text += value;
+			return;
 		}
-		for (const child of node.childNodes) if (walk(child)) return true;
-		return false;
+		if (node.nodeType !== ELEMENT_NODE) return;
+		const name = (node.nodeName ?? '').toUpperCase();
+		const skip = skipped || SKIPPED.has(name);
+		const children = Array.from(node.childNodes);
+		children.forEach((child, i) => {
+			if (node === caretNode && i === caretOffset) caret = skip ? -1 : text.length;
+			walk(child, skip);
+		});
+		if (node === caretNode && caret === null) caret = skip ? -1 : text.length;
+		if (skip) return;
+		if (name === 'BR') text += '\n';
+		else if (BLOCKS.has(name) && text !== '' && !text.endsWith('\n')) text += '\n';
 	};
-	return walk(within) ? length : null;
+	walk(region, false);
+	if (caret === null || caret < 0) return null;
+	return { text, caret };
 }
 
 /**
@@ -55,21 +68,12 @@ export function scanTarget(root: HTMLElement, caretNode: Node, caretOffset: numb
 		}
 		if (n === root) {
 			if (!region) return null;
-			const before = textBefore(region, caretNode);
-			if (before === null) return null;
-			let inNode: number;
-			if (caretNode.nodeType === TEXT_NODE) {
-				inNode = Math.min(Math.max(0, caretOffset), caretNode.nodeValue?.length ?? 0);
-			} else {
-				inNode = 0;
-				const children = Array.from(caretNode.childNodes).slice(0, Math.max(0, caretOffset));
-				for (const child of children) inNode += textOf(child).length;
-			}
-			const text = textOf(region);
+			const read = readRegion(region, caretNode, caretOffset);
+			if (!read) return null;
 			return {
 				element: region as HTMLElement,
-				text,
-				offset: utf16ToCodePoint(text, before + inNode),
+				text: read.text,
+				offset: utf16ToCodePoint(read.text, read.caret),
 				lang: region.getAttribute('data-scan') ?? ''
 			};
 		}

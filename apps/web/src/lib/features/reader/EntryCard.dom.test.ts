@@ -137,3 +137,36 @@ describe('EntryCard folds slang and vulgar senses', () => {
 		expect(items()).toEqual(['fowl; chicken', 'variant of 雞|鸡[ji1]', 'vulgar (slang) prostitute']);
 	});
 });
+
+describe('EntryCard rich glosses and nested lookups', () => {
+	// A monolingual dictionary (大辞林 as a Yomitan zip) writes structured glosses: their Japanese text is what a
+	// learner looks up next, with Shift, inside the popup.
+	const mono = {
+		...result,
+		term: '様子',
+		reading: 'ようす',
+		matched: '様子',
+		senses: [
+			{
+				...sense(7, '物事の状態やありさま'),
+				rich: { glosses: [['物事の', { tag: 'ruby', content: ['状態', { tag: 'rt', content: ['じょうたい'] }] }, 'やありさま']] }
+			},
+			{ ...sense(8, 'appearance'), rich: { glosses: [['appearance']] } }
+		]
+	} as unknown as LookupResult;
+
+	it('marks a rich gloss with Han or kana as a scan region in the lookup language', () => {
+		const { container } = render(EntryCard, { result: mono, lang: 'ja', textLang: 'ja' });
+		const regions = [...container.querySelectorAll('[data-scan]')];
+		const region = regions.find((r) => r.textContent?.includes('ありさま'));
+		expect(region?.getAttribute('data-scan')).toBe('ja');
+		expect(region?.getAttribute('lang')).toBe('ja');
+		expect(region?.querySelector('rt')?.textContent).toBe('じょうたい');
+	});
+
+	it('leaves a rich gloss without Han or kana unscannable, as a plain English gloss', () => {
+		const { container } = render(EntryCard, { result: mono, lang: 'ja', textLang: 'ja' });
+		const regions = [...container.querySelectorAll('[data-scan]')];
+		expect(regions.some((r) => r.textContent?.includes('appearance'))).toBe(false);
+	});
+});
