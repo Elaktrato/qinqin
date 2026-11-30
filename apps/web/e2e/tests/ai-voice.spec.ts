@@ -19,9 +19,10 @@ interface Usage {
 
 const usage = (learner: Learner) => learner.api.get<Usage>('/api/ai/speech');
 
-async function aiVoiceSetting(learner: Learner, ws: number): Promise<unknown> {
-	const list = await learner.api.get<{ id: number; settings: Record<string, unknown> }[]>('/api/workspaces');
-	return list.find((w) => w.id === ws)?.settings?.aiVoice;
+/** The aiVoice setting the server holds for the workspace Settings showed (the only one that has one). */
+async function aiVoiceSetting(learner: Learner): Promise<unknown> {
+	const list = await learner.api.get<{ id: number; settings: Record<string, unknown> | null }[]>('/api/workspaces');
+	return list.map((w) => w.settings?.aiVoice).find((v) => v !== undefined);
 }
 
 async function openAudioSettings(page: Page): Promise<void> {
@@ -45,11 +46,10 @@ test('the AI voice is off by default; switched on it plays a sample from the lea
 	await expect(page.getByText('Only the text being spoken is sent to OpenAI, with your key. Nothing else about you or your study is sent.')).toBeVisible();
 	await expectNoSidewaysScroll(page, 'the AI voice settings, on');
 	// The switch reaches the server with the workspace's settings.
-	const ws = learner.workspaces.zh;
-	await expect.poll(() => aiVoiceSetting(learner, ws)).toMatchObject({ enabled: true, provider: 'openai' });
+	await expect.poll(() => aiVoiceSetting(learner)).toMatchObject({ enabled: true, provider: 'openai' });
 
 	await page.getByRole('combobox', { name: 'Voice' }).selectOption('nova');
-	await expect.poll(() => aiVoiceSetting(learner, ws)).toMatchObject({ voice: 'nova' });
+	await expect.poll(() => aiVoiceSetting(learner)).toMatchObject({ voice: 'nova' });
 
 	// Listen: the sample is made once with the learner's key, then the server answers it from the cache.
 	await page.getByRole('button', { name: 'Listen' }).click();
