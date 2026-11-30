@@ -206,6 +206,9 @@
 					{:else}
 						<span>{t('flashcards.list.due', { count: deck.numbers.due })}</span>
 						<span>{t('flashcards.list.new', { count: deck.numbers.fresh })}</span>
+						{#if deck.numbers.suspended > 0}
+							<span>{t('flashcards.deck.suspendedCount', { count: deck.numbers.suspended })}</span>
+						{/if}
 						{#if store.data !== null && limitsLeftToday !== null}
 							{@const left = deckLeftText(limitsLeftToday(deck.id, store.data, deck.kinds))}
 							{#if left !== null}<span class="left">{left}</span>{/if}

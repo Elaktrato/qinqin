@@ -10,11 +10,14 @@
 		moveCards,
 		restoreCards,
 		skipKind,
-		unskipKind
+		suspendCards,
+		unskipKind,
+		unsuspendCards
 	} from '../commands/cards';
+	import { isSuspended } from '$lib/studycore/suspend';
 	import { rangeIds, toggleId, wordsOfCards } from './cardSelection';
 	import type { Deck, StudyCard } from '$lib/studycore/types';
-	import { Button, Select } from '$lib/ui';
+	import { Button, Select, Tag } from '$lib/ui';
 	import { useSession } from '$lib/context/context';
 	const session = useSession();
 
@@ -52,6 +55,8 @@
 		dropSiblingCards: withStudy(session.study, dropSiblingCards),
 		skipKind: withStudy(session.study, skipKind),
 		unskipKind: withStudy(session.study, unskipKind),
+		suspendCards: withStudy(session.study, suspendCards),
+		unsuspendCards: withStudy(session.study, unsuspendCards),
 		onchanged: () => onchanged?.()
 	});
 	let controller = $state<CardActionsState>({ busy: false, error: '', undo: null });
@@ -62,8 +67,14 @@
 
 	const deckName = $derived(new Map(decks.map((deck) => [deck.id, deck.name])));
 	const words = $derived(wordsOfCards(cards));
+	// The Show filter: every deck, one deck, or the suspended words (#302).
+	const SUSPENDED_FILTER = ':suspended';
 	const visible = $derived(
-		filter === 'all' ? words : words.filter((card) => card.deckIds.includes(filter))
+		filter === 'all'
+			? words
+			: filter === SUSPENDED_FILTER
+				? words.filter(isSuspended)
+				: words.filter((card) => card.deckIds.includes(filter))
 	);
 	const visibleIds = $derived(visible.map((card) => card.id));
 	// A selection never keeps ids that are gone or filtered out.
@@ -133,6 +144,17 @@
 		selected = [];
 	}
 
+	/** suspend or unsuspend the chosen words (#302); undoable from the toast. */
+	async function setSuspended(suspend: boolean): Promise<void> {
+		if (chosen.length === 0) return;
+		const ids = [...chosen];
+		await (suspend ? actions.suspend(workspaceId, ids) : actions.unsuspend(workspaceId, ids));
+		selected = [];
+	}
+
+	const anySuspended = $derived(chosen.some((id) => words.some((card) => card.id === id && isSuspended(card))));
+	const anyActive = $derived(chosen.some((id) => words.some((card) => card.id === id && !isSuspended(card))));
+
 	function undoLast(): Promise<void> {
 		return actions.undo();
 	}
@@ -173,7 +195,8 @@
 					bind:value={filter}
 					options={[
 						{ value: 'all', label: t('entry.cards.allDecks') },
-						...decks.map((deck) => ({ value: deck.id, label: deck.name }))
+						...decks.map((deck) => ({ value: deck.id, label: deck.name })),
+						{ value: SUSPENDED_FILTER, label: t('entry.cards.showSuspended') }
 					]}
 				/>
 			</div>
@@ -200,6 +223,12 @@
 			</div>
 			<Button disabled={chosen.length === 0 || target === '' || busy} onclick={move}>
 				{t('entry.cards.move')}
+			</Button>
+			<Button disabled={!anyActive || busy} onclick={() => void setSuspended(true)}>
+				{t('entry.cards.suspend')}
+			</Button>
+			<Button disabled={!anySuspended || busy} onclick={() => void setSuspended(false)}>
+				{t('entry.cards.unsuspend')}
 			</Button>
 			<Button
 				tone="danger"
@@ -237,6 +266,7 @@
 							onkeydown={(event) => rowKey(event, card)}
 						/>
 						<span class="word" lang={studyLang(session.workspaces.current?.language)}>{label(card)}</span>
+						{#if isSuspended(card)}<Tag>{t('entry.cards.suspended')}</Tag>{/if}
 						<span class="decks">{decksOf(card)}</span>
 					</label>
 					<Button
