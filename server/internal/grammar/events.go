@@ -52,8 +52,8 @@ func LegacyEvent(key string, data json.RawMessage, updatedAt string) (ts time.Ti
 	if !IsLegacyKeyed(key) {
 		return time.Time{}, nil, false
 	}
-	pack, lesson, found := strings.Cut(strings.TrimPrefix(key, LegacyKeyPrefix), ":")
-	if !found || !packIDPattern.MatchString(pack) || len(lesson) > 128 || !idPattern.MatchString(lesson) {
+	pack, lesson, ok := SplitPoint(strings.TrimPrefix(key, LegacyKeyPrefix))
+	if !ok {
 		return time.Time{}, nil, false
 	}
 	var v struct {

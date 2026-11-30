@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"io"
 	"net/http"
+	"strings"
 	"testing"
 
 	"qinqin/internal/grammar"
@@ -92,6 +93,10 @@ func TestGrammarRoutes(t *testing.T) {
 	}
 	if _, has := view.Pack["lessons"]; has {
 		t.Errorf("lesson view's pack carries the lesson list: %v", view.Pack)
+	}
+	// The related lessons of other packs (sameAs) are always an array.
+	if !strings.Contains(string(body), `"related":[]`) {
+		t.Errorf("lesson view lacks an empty related array: %s", body)
 	}
 
 	// Unknown lesson and pack: 404 with the JSON error.
