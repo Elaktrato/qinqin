@@ -37,6 +37,7 @@
 		clozeDistractorPool,
 		deckSessionPlan,
 		dropItem,
+		fromCard,
 		isEligible,
 		levelSessionItems,
 		rememberDrop,
@@ -84,6 +85,8 @@ import type { Run } from '$lib/studycore/vacation';
 	import { buildLevelPlan, type LevelUnit } from '$lib/features/flashcards/session/levelQueue';
 	import { MAX_RESHOWS, applyGrade, progressOf, removeAt } from '$lib/features/flashcards/session/requeue';
 	import { SESSION_CONFIG_KEY, loadConfig } from '$lib/features/flashcards/session/session';
+	import { practiceRequestOf, recordsPractice } from '$lib/features/flashcards/session/practiceSession';
+	import { planPractice } from '$lib/features/flashcards/session/practicePlan';
 	import { safeFrom } from '$lib/routing/here';
 	import { companionNote, plansOffline, sessionStartError, showCompanionNote } from '$lib/features/flashcards/session/sessionStart';
 	import { addCard, suspendCards, unsuspendCards } from '$lib/features/flashcards/commands/cards';
@@ -97,6 +100,8 @@ import type { Run } from '$lib/studycore/vacation';
 	import { mixFlowQueue } from '$lib/features/flashcards/session/sessionMix';
 	import {
 		CARD_KINDS,
+		type AnswerEvent,
+		type PracticeEvent,
 		type ReviewEvent,
 		type ReviewGrade,
 		type ReviewMeta,
@@ -282,6 +287,13 @@ import type { Run } from '$lib/studycore/vacation';
 	// per tab (sessionSeedOf), never a new one per load.
 	const sessionSeed = sessionSeedOf(config);
 	const kinds: StudyCardKind[] = CARD_KINDS.filter((kind) => config.cardTypes.includes(kind));
+	// A practice session (#303, docs/contracts/study/practice.json): review ahead or cram. Its answers are
+	// `practice` events that no scheduler reads, unless review ahead counts as real reviews; it plans stored
+	// cards only (no companions), applies no limits and buries nothing.
+	const practiceMode = config.practice ?? null;
+	const recordsAsPractice = practiceMode !== null && recordsPractice(practiceMode);
+	const practiceLabel =
+		practiceMode === null ? null : practiceMode.type === 'ahead' ? t('study.practice.ahead') : t('study.practice.cram');
 	// The order of card types (#132): the same seed, so a reload keeps the mix.
 	// Deck sessions show a new word's Recognise card before its other types;
 	// a character level gates writing itself.
@@ -415,6 +427,9 @@ import type { Run } from '$lib/studycore/vacation';
 	let drillAnswers = $state.raw<readonly DrillAnswer[]>([]);
 	// And its course steps (#225).
 	let courseSteps = $state.raw<readonly CourseStep[]>([]);
+	// And its practice answers (#303), and this session's: EXP and the streak count them, no schedule reads them.
+	let practiceAnswers = $state.raw<readonly PracticeEvent[]>([]);
+	let sessionPractice = $state.raw<PracticeEvent[]>([]);
 	// Back (#131): the graded showings of this session (newest last) and the
 	// one shown again, if any (an index into `steps`; null: the current card).
 	let steps = $state.raw<GradedStep<Resolved>[]>([]);
@@ -539,16 +554,23 @@ import type { Run } from '$lib/studycore/vacation';
 	const showGrammar = $derived(sessionReady && grammarPending && (queue.length === 0 || (complete && viewing === null)));
 	const allGrammarRuns = $derived([...grammarRuns, ...sessionGrammarRuns]);
 
-	const historyXp = $derived(xpFromReviews(reviews, studyDay.dayOf, grammarRuns, drillAnswers, courseSteps));
-	const totalXp = $derived(xpFromReviews([...reviews, ...sessionReviews], studyDay.dayOf, allGrammarRuns, drillAnswers, courseSteps));
+	const historyXp = $derived(xpFromReviews(reviews, studyDay.dayOf, grammarRuns, drillAnswers, courseSteps, practiceAnswers));
+	const allPractice = $derived([...practiceAnswers, ...sessionPractice]);
+	const totalXp = $derived(
+		xpFromReviews([...reviews, ...sessionReviews], studyDay.dayOf, allGrammarRuns, drillAnswers, courseSteps, allPractice)
+	);
 	const sessionXp = $derived(totalXp - historyXp);
 	const progress = $derived(levelProgress(totalXp));
-	const streak = $derived(dailyStreak([...reviews, ...sessionReviews], Date.now(), studyDay, sessionVacation, allGrammarRuns, drillAnswers, courseSteps));
+	const streak = $derived(
+		dailyStreak([...reviews, ...sessionReviews], Date.now(), studyDay, sessionVacation, allGrammarRuns, drillAnswers, courseSteps, allPractice)
+	);
 	// Per-kind XP of this session and the grammar runs' EXP; whatever they do not explain is the daily bonus.
 	const kindXp = $derived(xpByKind(sessionReviews));
 	const grammarXp = $derived(sessionGrammarRuns.length * LESSON_RUN_XP);
+	// A practice answer's EXP (#303) has no daily bonus, so this is all of it.
+	const practiceXp = $derived(xpFromReviews([], studyDay.dayOf, [], [], [], sessionPractice));
 	const dailyBonusXp = $derived(
-		sessionXp - grammarXp - Object.values(kindXp).reduce((sum, value) => sum + value, 0)
+		sessionXp - grammarXp - practiceXp - Object.values(kindXp).reduce((sum, value) => sum + value, 0)
 	);
 
 	function grammarFinished(runs: GrammarRun[]): void {
@@ -601,6 +623,8 @@ import type { Run } from '$lib/studycore/vacation';
 		grammarRuns = [];
 		drillAnswers = [];
 		courseSteps = [];
+		practiceAnswers = [];
+		sessionPractice = [];
 		steps = [];
 		backAt = null;
 		index = 0;
@@ -658,6 +682,7 @@ import type { Run } from '$lib/studycore/vacation';
 			grammarRuns = data.grammarRuns;
 			drillAnswers = data.drillAnswers ?? [];
 			courseSteps = data.courseSteps ?? [];
+			practiceAnswers = data.practice ?? [];
 			weights = activeWeights(data);
 			const loaded = contextForData(session.zone, data, workspaceId);
 			sessionClock = loaded.clock;
@@ -670,7 +695,7 @@ import type { Run } from '$lib/studycore/vacation';
 			const now = new Date();
 			// The order of new cards (#75): ranks or level keys only for entries
 			// that can be new; offline or on failure the order added, with a note.
-			const order = await sessionNewKey(
+			const order = practiceMode !== null ? { key: null, note: undefined } : await sessionNewKey(
 				{
 					mode: config.mode,
 					order: sessionNewOrder(config),
@@ -694,7 +719,22 @@ import type { Run } from '$lib/studycore/vacation';
 			if (seq !== requestSeq) return;
 			orderNote = order.note ?? '';
 			const keyOf = order.key;
-			if (config.mode === 'levels') {
+			const practiceRequest = practiceRequestOf(config, levelRequest.entries.map((entry) => entry.id));
+			if (practiceRequest !== null) {
+				// Review ahead or cram (#303): stored cards only, in the planner's order (cram shuffled with the seed).
+				queue = planPractice({
+					request: practiceRequest,
+					cards: data.cards,
+					scheduleOf: (cardId) => schedules.get(cardId) ?? null,
+					reviews: history,
+					practice: data.practice ?? [],
+					now,
+					day: loaded.day,
+					seed: sessionSeed
+				}).map(fromCard);
+				reserve = [];
+				backfillLeft = 0;
+			} else if (config.mode === 'levels') {
 				// Character levels study recognition and writing; word levels vocab
 				// only. Companions are deck-only. A dropped virtual item (no stroke
 				// data) is replaced from the reserve, as in a deck session.
@@ -1053,7 +1093,7 @@ import type { Run } from '$lib/studycore/vacation';
 	 * A re-show is practice (never recorded): no interval.
 	 */
 	const intervals = $derived.by((): Record<ReviewGrade, number> | null => {
-		if (!done || resolved === null || finishedAt === null || resolved.item.reshow !== undefined) return null;
+		if (!done || resolved === null || finishedAt === null || resolved.item.reshow !== undefined || recordsAsPractice) return null;
 		const item = resolved.item;
 		return nextIntervals(
 			item.virtual ? null : item.cardId,
@@ -1070,7 +1110,7 @@ import type { Run } from '$lib/studycore/vacation';
 	 * A practice step (a re-show) has none.
 	 */
 	const backIntervals = $derived.by((): Record<ReviewGrade, number> | null => {
-		if (viewing === null || viewing.review === null) return null;
+		if (viewing === null || viewing.review === null || recordsAsPractice) return null;
 		const own = viewing.review.id;
 		return nextIntervals(
 			viewing.item.cardId,
@@ -1126,13 +1166,16 @@ import type { Run } from '$lib/studycore/vacation';
 				if (sessionWorkspaceId !== workspaceId) return;
 				// Not kept (its workspace was deleted): the notice said so.
 				if (next === null) return;
-				sessionReviews = replaceSessionReview(sessionReviews, review.id, next);
+				// A practice answer is replaced by a practice answer (#303).
+				if (next.type === 'practice') sessionPractice = replaceSessionReview(sessionPractice, review.id, next);
+				else sessionReviews = replaceSessionReview(sessionReviews, review.id, next);
 				review = next;
 			}
 			queue = regradeQueue(queue, index, step, value);
 			steps = steps.map((other, i) => (i === at ? { ...other, grade: value, review } : other));
-			gradedMessage =
-				shownIntervals === null
+			gradedMessage = recordsAsPractice
+				? t('study.session.practiceRegraded', { grade: GRADE_NAMES[value] })
+				: shownIntervals === null
 					? t('study.session.regrade.changedPractice', { grade: GRADE_NAMES[value] })
 					: t('study.session.regrade.changed', { grade: GRADE_NAMES[value], when: longInterval(shownIntervals[value]) });
 			backAt = null;
@@ -1343,7 +1386,11 @@ import type { Run } from '$lib/studycore/vacation';
 						currentWorkspaceId: session.workspaces.current?.id ?? null,
 						entry: current.entry,
 						addCard: withStudy(session.study, addCard),
-						recordReview: (...args) => session.outbox.recordReview(...args)
+						recordReview:
+							practiceMode !== null && recordsAsPractice
+								? (ws, cardId, grade, mode, meta) =>
+										session.outbox.recordPractice(ws, cardId, grade, mode ?? item.kind, practiceMode.type, meta)
+								: (...args) => session.outbox.recordReview(...args)
 					})
 			});
 			if (!step.ok) {
@@ -1354,7 +1401,7 @@ import type { Run } from '$lib/studycore/vacation';
 			buzzOnGrade(session.workspaces.current?.settings, value);
 
 			const result = step.recorded;
-			let recorded: ReviewEvent | null = null;
+			let recorded: AnswerEvent | null = null;
 			if (result === null) {
 				// A re-show is practice: no review event, so FSRS, XP, streak and
 				// the log count the card once.
@@ -1368,10 +1415,15 @@ import type { Run } from '$lib/studycore/vacation';
 				// that was not kept (its workspace is gone) has no id to name: its
 				// step changes the session only, like practice.
 				recorded = result.review ?? null;
-				sessionReviews = [
-					...sessionReviews,
-					recorded ?? sessionReview(result.card, value, workspaceId, item.kind, meta)
-				];
+				if (recordsAsPractice) {
+					// A practice answer (#303): EXP and the streak only; a lost one (its workspace is gone) counts nowhere.
+					if (recorded?.type === 'practice') sessionPractice = [...sessionPractice, recorded];
+				} else {
+					sessionReviews = [
+						...sessionReviews,
+						recorded?.type === 'review' ? recorded : sessionReview(result.card, value, workspaceId, item.kind, meta)
+					];
+				}
 			}
 			const gradedItem =
 				result === null ? item : { ...item, cardId: result.card.id, virtual: false, card: result.card };
@@ -1385,16 +1437,17 @@ import type { Run } from '$lib/studycore/vacation';
 				tier: current.tier,
 				shown: { ...current, item: gradedItem }
 			});
-			gradedMessage =
-				shownIntervals === null
+			gradedMessage = recordsAsPractice
+				? t('study.session.practiceGraded', { grade: GRADE_NAMES[value] })
+				: shownIntervals === null
 					? t('study.session.gradedPractice', { grade: GRADE_NAMES[value] })
 					: t('study.session.graded', { grade: GRADE_NAMES[value], when: longInterval(shownIntervals[value]) });
 			// The grade bar goes with the card; the next card's heading takes the
 			// focus (below), so Space/Enter keep reaching the window.
 			if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
 			buryNote = '';
-			if (result !== null) {
-				// The answer may bury the word's other cards until tomorrow.
+			if (result !== null && !recordsAsPractice) {
+				// The answer may bury the word's other cards until tomorrow (a practice answer buries nothing, #303).
 				const next = buryAfterAnswer({ queue: step.queue, reserve, backfillLeft }, index, {
 					kind: item.kind,
 					entryId: item.entryId,
@@ -1561,15 +1614,19 @@ import type { Run } from '$lib/studycore/vacation';
 	{:else if showGrammar}
 		<ReviewRound embedded onDone={grammarFinished} />
 	{:else if queue.length === 0 && sessionGrammarRuns.length === 0}
-		<Section title={t('study.session.empty')} level={2}>
-			<p class="hint">{t('study.session.emptyText')}</p>
+		<Section title={practiceMode !== null ? t('study.session.practiceEmpty') : t('study.session.empty')} level={2}>
+			<p class="hint">{practiceMode !== null ? t('study.session.practiceEmptyText') : t('study.session.emptyText')}</p>
 			<div class="actions"><Button href="/study" onclick={(e: MouseEvent) => backToStudy(e, true)}>{t('study.session.back')}</Button></div>
 		</Section>
 	{:else if (complete || queue.length === 0) && viewing === null}
 		<h1 class="summary-title">{t('study.session.complete')}</h1>
 		<Section>
 			<div class="stats">
-				<Stat value={formatNumber(sessionReviews.length)} label={t('study.session.reviews', { count: sessionReviews.length })} />
+				{#if recordsAsPractice}
+					<Stat value={formatNumber(sessionPractice.length)} label={t('study.session.practiceAnswers', { count: sessionPractice.length })} />
+				{:else}
+					<Stat value={formatNumber(sessionReviews.length)} label={t('study.session.reviews', { count: sessionReviews.length })} />
+				{/if}
 				{#if sessionGrammarRuns.length > 0}
 					<Stat value={formatNumber(sessionGrammarRuns.length)} label={t('study.session.grammar', { count: sessionGrammarRuns.length })} />
 				{/if}
@@ -1588,10 +1645,16 @@ import type { Run } from '$lib/studycore/vacation';
 				{#if grammarXp > 0}
 					<li>{t('study.session.grammarXp')} <strong>+{grammarXp}</strong></li>
 				{/if}
+				{#if practiceXp > 0}
+					<li>{t('study.session.practiceXp')} <strong>+{practiceXp}</strong></li>
+				{/if}
 				{#if dailyBonusXp > 0}
 					<li>{t('study.session.dailyBonus')} <strong>+{dailyBonusXp}</strong></li>
 				{/if}
 			</ul>
+			{#if recordsAsPractice}
+				<p class="hint" data-practice-unchanged>{t('study.session.practiceUnchanged')}</p>
+			{/if}
 		</Section>
 		<Section>
 			<div
@@ -1655,6 +1718,9 @@ import type { Run } from '$lib/studycore/vacation';
 			bind:heading={faceHeading}
 		>
 			{#snippet chips()}
+				{#if practiceLabel !== null}
+					<Tag>{practiceLabel}</Tag>
+				{/if}
 				{#if viewing !== null && viewing.suspended === true}
 					<Tag>{t('study.session.suspendedChip')}</Tag>
 				{:else if viewing !== null && viewing.grade !== null}

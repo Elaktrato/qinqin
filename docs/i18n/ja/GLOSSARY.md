@@ -147,6 +147,11 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font/licence names stay as they are. Pu
 | General (the default deck) | 一般 | in running text 「一般」 |
 | mastered (deck/word stats) | 定着 | same word as mature; studied = 学習済み, not studied = 未学習 |
 | vacation / On vacation | 休暇 / 休暇中 | goal paused = 目標は一時停止 |
+| review ahead (practice session, #303) | 先取り復習 | the schedule does not change |
+| cram (practice session, #303) | 集中練習 | not 詰め込み (pejorative) |
+| practice answer / Flashcard practice (activity) | 練習の解答 / カードの練習 | never 復習: it is not one |
+| schedule (the cards' due dates) | 復習スケジュール | 「復習スケジュールは変わりません。」 |
+| Count these as real reviews | 通常の復習として記録する | |
 | suspend / unsuspend / suspended (a card out of every session, #302) | 出題停止 / 出題を再開 / 出題停止中 | not 保留: the catalogue already uses 保留 for bury (until tomorrow) |
 | hint | ヒント | "Hint shown: X" = ヒント（X）を表示しました。 |
 | Check (answer button) | 答え合わせ | "Enter checks your answer" = Enterで答え合わせ |

@@ -20,6 +20,9 @@ Fixtures:
 - `suspend.json` — suspended cards (#302): reading and writing `extra.suspended`, what a planner leaves out, and
   resuming (see Suspended cards below; web: `apps/web/src/lib/studycore/suspend.contract.test.ts`; Go:
   `server/internal/study/rows/suspend_contract_test.go`, the written rows decode strictly and survive the backup codec).
+- `practice.json` — practice sessions (#303, review ahead and cram): the `practice` event (parse, write), reviews and
+  practice answers read apart, what a practice session plans, EXP and the streak (see Practice sessions below; web:
+  `apps/web/src/lib/studycore/practice.contract.test.ts`).
 
 Web: `apps/web/src/lib/studycore/rows.ts` (strict parse, the study shapes, `sameBody`) and `store.ts` (typed
 pull and push; a write is never sent when it would change nothing). The web decodes `rows.json` and
@@ -123,6 +126,41 @@ every card write, so it never unsuspends a card by moving it).
 - **Counts** (`decks/deck-stats.json`): `suspended` counts the scope's suspended cards; due, new and retention leave
   them out; `words`, `cards`, the word states, `studied`, `mastered` and `reviews30` still count them. Mastery keeps
   their last strength (the map marks a character whose reviewed cards are all suspended).
+
+## Practice sessions (`practice.json`, #303)
+
+Review ahead and cram let a learner practise without changing the schedule. Their answers are study events of their
+own type, **`practice`** (`events/README.md`), which no scheduler reads:
+
+```jsonc
+{"type": "practice", "payload": {"cardId": "c-vocab-12", "mode": "vocab", "grade": 3,
+                                 "session": "ahead" | "cram",   // which kind of practice session
+                                 "meta": {…}, "replaces": "<id>"}}   // optional, as on a review
+```
+
+- **Read** (`parse`): the review payload rule (`events/review-parse.json`) for `cardId`, `mode`, `grade`, `meta` and
+  `replaces`; `session` is `ahead` or `cram`, anything else reads as `cram`. A client that knows only `review`
+  events reads none of these (it parses `type: "review"` only), so an older client neither schedules nor rejects them.
+- **Write** (`write`): members in the order `cardId, mode, grade, session, meta, replaces`; one event per first
+  showing of a card in the session (a re-show after Again records nothing, as in every session). A changed grade
+  (Back, #131) is a new `practice` event naming the one it replaces: the replaced-review rule within one type
+  (`events/review-replace.json`).
+- **Apart from reviews** (`history`): replay, next intervals, daily limits, burying, retention, deck numbers,
+  mastery, the optimizer and the "new cards" goal read reviews only; practice answers are a list of their own.
+- **What counts them** (`xp`, `streak`): 5 EXP plus the grade bonus per answer (no daily bonus of its own), the
+  streak and days active (milestones), and the activity cell `practice` (heatmap, goals, weekly summary;
+  `events/activity.json`).
+- **Planning** (`plan`): only stored cards that are not suspended (`suspend.json`), of the chosen card types; no
+  companions, no new cards created, no daily or session limits; the learner picks a session size (10, 20, 50, 100
+  or all).
+  - **Review ahead**, N days: reviewed cards due after now and before the start of learner day today + N + 1,
+    soonest first (then by id). Cards already due are left out.
+  - **Cram**, shuffled with the session seed: the setup's cards (its decks, or the cards whose entry is in its
+    level; new cards included); the cards with an Again in the last N learner days (today included; reviews and
+    practice answers, replaced ones left out); or a list of card ids (the card browser's selection, #305: decks and
+    card types do not narrow it).
+- **"Count these as real reviews"** (review ahead only, off by default, not offered on a vacation day): the answers
+  are ordinary `review` events, scheduled by FSRS as early reviews; nothing in this section applies to them.
 
 ## Last-write-wins and tombstones (`lww.json`)
 

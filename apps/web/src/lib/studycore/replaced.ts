@@ -4,7 +4,7 @@
 // counts. Pure; applied once to the review log before anything counts.
 
 import { isValidReview } from './scheduler';
-import type { ReviewEvent } from './types';
+import type { AnswerEvent } from './types';
 
 /** The whole second of a review's instant: a link needs the same one. */
 function secondOf(ts: string): number {
@@ -14,12 +14,13 @@ function secondOf(ts: string): number {
 /**
  * liveReviews drops every replaced review, keeping the input order (and
  * the objects). A review links to the one its `replaces` names when both
- * are valid, of the same workspace and card, in the same whole second;
+ * are valid, of the same type (a practice answer, #303, links only to a
+ * practice answer), workspace and card, in the same whole second;
  * any other reference is ignored. Invalid reviews pass through untouched
  * (the counters skip them). Returns the input array when nothing is
  * replaced.
  */
-export function liveReviews<T extends ReviewEvent>(reviews: readonly T[]): T[] {
+export function liveReviews<T extends AnswerEvent>(reviews: readonly T[]): T[] {
 	const byId = new Map<string, T>();
 	let linking = false;
 	for (const review of reviews) {
@@ -55,6 +56,7 @@ export function liveReviews<T extends ReviewEvent>(reviews: readonly T[]): T[] {
 		if (target === undefined || target === review.id) continue;
 		const other = byId.get(target);
 		if (other === undefined) continue;
+		if (other.type !== review.type) continue;
 		if (other.workspaceId !== review.workspaceId) continue;
 		if (other.payload.cardId !== review.payload.cardId) continue;
 		if (secondOf(other.ts) !== secondOf(review.ts)) continue;

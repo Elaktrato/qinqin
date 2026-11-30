@@ -2473,6 +2473,77 @@
     }
    },
    "note": "the person's theme choice (themes/appearance.json) names no entry, card, book or workspace: nothing is remapped"
+  },
+  {
+   "name": "practice events (#303) follow their card like review events",
+   "op": "events",
+   "maps": {
+    "entries": {
+     "1": 2
+    },
+    "workspaces": {
+     "7": 70
+    }
+   },
+   "input": {
+    "cards": [
+     {
+      "key": "card:c-vocab-1",
+      "data": {
+       "id": "c-vocab-1",
+       "kind": "vocab",
+       "entryId": 1
+      }
+     }
+    ],
+    "events": [
+     {
+      "type": "practice",
+      "workspaceId": 7,
+      "payload": {
+       "cardId": "c-vocab-1",
+       "mode": "vocab",
+       "grade": 3,
+       "session": "cram"
+      }
+     },
+     {
+      "type": "practice",
+      "workspaceId": 7,
+      "payload": {
+       "cardId": "c-writing-1",
+       "mode": "writing",
+       "grade": 1,
+       "session": "ahead"
+      }
+     }
+    ]
+   },
+   "expect": {
+    "events": [
+     {
+      "drop": false,
+      "workspaceId": 70,
+      "payload": {
+       "cardId": "c-vocab-2",
+       "mode": "vocab",
+       "grade": 3,
+       "session": "cram"
+      }
+     },
+     {
+      "drop": false,
+      "workspaceId": 70,
+      "payload": {
+       "cardId": "c-writing-2",
+       "mode": "writing",
+       "grade": 1,
+       "session": "ahead"
+      }
+     }
+    ]
+   },
+   "note": "the second card has no row in the archive: its derived id still follows the entry"
   }
  ]
 }

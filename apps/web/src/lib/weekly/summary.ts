@@ -12,7 +12,7 @@ import type { CourseStep } from '$lib/studycore/courseCounting';
 import type { DrillAnswer } from '$lib/studycore/drills';
 import type { GrammarRun } from '$lib/studycore/grammarRuns';
 import { isValidReview } from '$lib/studycore/scheduler';
-import type { ReviewEvent } from '$lib/studycore/types';
+import type { PracticeEvent, ReviewEvent } from '$lib/studycore/types';
 import { isVacationDay, type Run } from '$lib/studycore/vacation';
 import { addDays, type StudyDay } from '../time/studyDay';
 import { reviewsKey } from './replay';
@@ -76,6 +76,8 @@ export interface WeekInputs {
 	drillAnswers?: readonly DrillAnswer[];
 	/** The workspace's course steps (#225): they keep the streak too. */
 	courseSteps?: readonly CourseStep[];
+	/** The workspace's practice answers (#303): they keep the streak too. */
+	practice?: readonly PracticeEvent[];
 	vacation: readonly Run[];
 	/** null = the activity request failed (offline). */
 	activity: { cells: readonly ActivityCell[]; sources: readonly ActivitySource[] } | null;
@@ -234,7 +236,8 @@ export function weekSummary(passes: WeekPasses, input: WeekInputs): WeekSummary 
 		vacation,
 		(input.grammarRuns ?? []).filter((run) => run.workspaceId === workspaceId),
 		(input.drillAnswers ?? []).filter((answer) => answer.workspaceId === workspaceId),
-		(input.courseSteps ?? []).filter((step) => step.workspaceId === workspaceId)
+		(input.courseSteps ?? []).filter((step) => step.workspaceId === workspaceId),
+		(input.practice ?? []).filter((answer) => answer.workspaceId === workspaceId)
 	).current;
 
 	const cuts = weekCutoffs(monday, today, day);

@@ -1,0 +1,1406 @@
+{
+  "version": 1,
+  "rule": "study/practice",
+  "note": "Practice sessions (#303): review ahead and cram answers are `practice` events that no scheduler reads. parse: a stored event as a practice answer (null: not one); a client that only knows `review` (parseReview) reads none of these events. write: the payload a client writes, member order included (JSON text). history: the workspace's reviews and practice answers as read apart (ids in replay order, replaced ones left out). plan: the cards a practice session holds over planCards; `schedules` gives each card's due instant (null: never reviewed); ordered false compares as a set; count, when given, is the session's length. xp and streak: EXP and the daily streak over the events (workspace 7, UTC).",
+  "event": "practice",
+  "sessions": [
+    "ahead",
+    "cram"
+  ],
+  "practiceAnswerXp": 5,
+  "parse": [
+    {
+      "name": "a review-ahead answer",
+      "event": {
+        "id": "01KAPZ00000000000000000001",
+        "workspaceId": 7,
+        "device": "web",
+        "ts": "2026-03-14T10:00:00Z",
+        "type": "practice",
+        "payload": {
+          "cardId": "c1",
+          "mode": "vocab",
+          "grade": 3,
+          "session": "ahead"
+        }
+      },
+      "expect": {
+        "cardId": "c1",
+        "mode": "vocab",
+        "grade": 3,
+        "session": "ahead"
+      }
+    },
+    {
+      "name": "a cram answer with meta",
+      "event": {
+        "id": "01KAPZ00000000000000000002",
+        "workspaceId": 7,
+        "device": "web",
+        "ts": "2026-03-14T10:00:00Z",
+        "type": "practice",
+        "payload": {
+          "cardId": "c1",
+          "mode": "writing",
+          "grade": 1,
+          "session": "cram",
+          "meta": {
+            "hints": 2,
+            "durationMs": 5400
+          }
+        }
+      },
+      "expect": {
+        "cardId": "c1",
+        "mode": "writing",
+        "grade": 1,
+        "session": "cram",
+        "meta": {
+          "hints": 2,
+          "durationMs": 5400
+        }
+      }
+    },
+    {
+      "name": "no session reads as cram",
+      "event": {
+        "id": "01KAPZ00000000000000000003",
+        "workspaceId": 7,
+        "device": "web",
+        "ts": "2026-03-14T10:00:00Z",
+        "type": "practice",
+        "payload": {
+          "cardId": "c1",
+          "mode": "vocab",
+          "grade": 2
+        }
+      },
+      "expect": {
+        "cardId": "c1",
+        "mode": "vocab",
+        "grade": 2,
+        "session": "cram"
+      }
+    },
+    {
+      "name": "a session this version does not know reads as cram",
+      "event": {
+        "id": "01KAPZ00000000000000000004",
+        "workspaceId": 7,
+        "device": "web",
+        "ts": "2026-03-14T10:00:00Z",
+        "type": "practice",
+        "payload": {
+          "cardId": "c1",
+          "mode": "vocab",
+          "grade": 4,
+          "session": "exam"
+        }
+      },
+      "expect": {
+        "cardId": "c1",
+        "mode": "vocab",
+        "grade": 4,
+        "session": "cram"
+      }
+    },
+    {
+      "name": "a session that is not a string reads as cram",
+      "event": {
+        "id": "01KAPZ00000000000000000005",
+        "workspaceId": 7,
+        "device": "web",
+        "ts": "2026-03-14T10:00:00Z",
+        "type": "practice",
+        "payload": {
+          "cardId": "c1",
+          "mode": "vocab",
+          "grade": 3,
+          "session": 1
+        }
+      },
+      "expect": {
+        "cardId": "c1",
+        "mode": "vocab",
+        "grade": 3,
+        "session": "cram"
+      }
+    },
+    {
+      "name": "an unknown mode reads as vocab",
+      "event": {
+        "id": "01KAPZ00000000000000000006",
+        "workspaceId": 7,
+        "device": "web",
+        "ts": "2026-03-14T10:00:00Z",
+        "type": "practice",
+        "payload": {
+          "cardId": "c1",
+          "mode": "listening",
+          "grade": 3,
+          "session": "ahead"
+        }
+      },
+      "expect": {
+        "cardId": "c1",
+        "mode": "vocab",
+        "grade": 3,
+        "session": "ahead"
+      }
+    },
+    {
+      "name": "a replacement keeps replaces",
+      "event": {
+        "id": "01KAPZ00000000000000000008",
+        "workspaceId": 7,
+        "device": "web",
+        "ts": "2026-03-14T10:00:00Z",
+        "type": "practice",
+        "payload": {
+          "cardId": "c1",
+          "mode": "vocab",
+          "grade": 3,
+          "session": "cram",
+          "replaces": "01KAPZ00000000000000000007"
+        }
+      },
+      "expect": {
+        "cardId": "c1",
+        "mode": "vocab",
+        "grade": 3,
+        "session": "cram",
+        "replaces": "01KAPZ00000000000000000007"
+      }
+    },
+    {
+      "name": "bad meta is dropped whole, the answer stays",
+      "event": {
+        "id": "01KAPZ00000000000000000009",
+        "workspaceId": 7,
+        "device": "web",
+        "ts": "2026-03-14T10:00:00Z",
+        "type": "practice",
+        "payload": {
+          "cardId": "c1",
+          "mode": "vocab",
+          "grade": 3,
+          "session": "cram",
+          "meta": {
+            "hints": -1
+          }
+        }
+      },
+      "expect": {
+        "cardId": "c1",
+        "mode": "vocab",
+        "grade": 3,
+        "session": "cram"
+      }
+    },
+    {
+      "name": "extra members are dropped",
+      "event": {
+        "id": "01KAPZ00000000000000000010",
+        "workspaceId": 7,
+        "device": "web",
+        "ts": "2026-03-14T10:00:00Z",
+        "type": "practice",
+        "payload": {
+          "cardId": "c1",
+          "mode": "vocab",
+          "grade": 3,
+          "session": "ahead",
+          "later": true
+        }
+      },
+      "expect": {
+        "cardId": "c1",
+        "mode": "vocab",
+        "grade": 3,
+        "session": "ahead"
+      }
+    },
+    {
+      "name": "a string grade is no answer",
+      "event": {
+        "id": "01KAPZ00000000000000000011",
+        "workspaceId": 7,
+        "device": "web",
+        "ts": "2026-03-14T10:00:00Z",
+        "type": "practice",
+        "payload": {
+          "cardId": "c1",
+          "mode": "vocab",
+          "grade": "3",
+          "session": "cram"
+        }
+      },
+      "expect": null
+    },
+    {
+      "name": "grade 0 is no answer",
+      "event": {
+        "id": "01KAPZ00000000000000000012",
+        "workspaceId": 7,
+        "device": "web",
+        "ts": "2026-03-14T10:00:00Z",
+        "type": "practice",
+        "payload": {
+          "cardId": "c1",
+          "mode": "vocab",
+          "grade": 0,
+          "session": "cram"
+        }
+      },
+      "expect": null
+    },
+    {
+      "name": "grade 5 is no answer",
+      "event": {
+        "id": "01KAPZ00000000000000000013",
+        "workspaceId": 7,
+        "device": "web",
+        "ts": "2026-03-14T10:00:00Z",
+        "type": "practice",
+        "payload": {
+          "cardId": "c1",
+          "mode": "vocab",
+          "grade": 5,
+          "session": "cram"
+        }
+      },
+      "expect": null
+    },
+    {
+      "name": "an empty card id is no answer",
+      "event": {
+        "id": "01KAPZ00000000000000000014",
+        "workspaceId": 7,
+        "device": "web",
+        "ts": "2026-03-14T10:00:00Z",
+        "type": "practice",
+        "payload": {
+          "cardId": "",
+          "mode": "vocab",
+          "grade": 3,
+          "session": "cram"
+        }
+      },
+      "expect": null
+    },
+    {
+      "name": "a payload that is not an object is no answer",
+      "event": {
+        "id": "01KAPZ00000000000000000015",
+        "workspaceId": 7,
+        "device": "web",
+        "ts": "2026-03-14T10:00:00Z",
+        "type": "practice",
+        "payload": null
+      },
+      "expect": null
+    },
+    {
+      "name": "a review is not a practice answer",
+      "event": {
+        "id": "01KAPZ00000000000000000016",
+        "workspaceId": 7,
+        "device": "web",
+        "ts": "2026-03-14T10:00:00Z",
+        "type": "review",
+        "payload": {
+          "cardId": "c1",
+          "mode": "vocab",
+          "grade": 3
+        }
+      },
+      "expect": null
+    }
+  ],
+  "write": [
+    {
+      "name": "review ahead",
+      "input": {
+        "cardId": "c1",
+        "mode": "vocab",
+        "grade": 3,
+        "session": "ahead"
+      },
+      "expect": "{\"cardId\":\"c1\",\"mode\":\"vocab\",\"grade\":3,\"session\":\"ahead\"}"
+    },
+    {
+      "name": "cram with meta",
+      "input": {
+        "cardId": "c-writing-12",
+        "mode": "writing",
+        "grade": 2,
+        "session": "cram",
+        "meta": {
+          "hints": 1,
+          "durationMs": 3000
+        }
+      },
+      "expect": "{\"cardId\":\"c-writing-12\",\"mode\":\"writing\",\"grade\":2,\"session\":\"cram\",\"meta\":{\"hints\":1,\"durationMs\":3000}}"
+    },
+    {
+      "name": "a changed grade (Back) names the answer it replaces, last",
+      "input": {
+        "cardId": "c1",
+        "mode": "vocab",
+        "grade": 3,
+        "session": "cram",
+        "meta": {
+          "hints": 0
+        },
+        "replaces": "01KAPZ00000000000000000007"
+      },
+      "expect": "{\"cardId\":\"c1\",\"mode\":\"vocab\",\"grade\":3,\"session\":\"cram\",\"meta\":{\"hints\":0},\"replaces\":\"01KAPZ00000000000000000007\"}"
+    }
+  ],
+  "history": [
+    {
+      "name": "reviews and practice answers are read apart; the schedule replays the reviews only",
+      "note": "the test also checks that the card's schedule from the history equals its schedule from the review events alone",
+      "workspaceId": 7,
+      "events": [
+        {
+          "id": "01KAPZ00000000000000000020",
+          "workspaceId": 7,
+          "device": "web",
+          "ts": "2026-03-10T09:00:00Z",
+          "type": "review",
+          "payload": {
+            "cardId": "c1",
+            "mode": "vocab",
+            "grade": 3
+          }
+        },
+        {
+          "id": "01KAPZ00000000000000000021",
+          "workspaceId": 7,
+          "device": "web",
+          "ts": "2026-03-11T09:00:00Z",
+          "type": "practice",
+          "payload": {
+            "cardId": "c1",
+            "mode": "vocab",
+            "grade": 1,
+            "session": "ahead"
+          }
+        },
+        {
+          "id": "01KAPZ00000000000000000022",
+          "workspaceId": 7,
+          "device": "web",
+          "ts": "2026-03-11T09:01:00Z",
+          "type": "practice",
+          "payload": {
+            "cardId": "c1",
+            "mode": "vocab",
+            "grade": 4,
+            "session": "cram"
+          }
+        },
+        {
+          "id": "01KAPZ00000000000000000023",
+          "workspaceId": 8,
+          "device": "web",
+          "ts": "2026-03-12T09:00:00Z",
+          "type": "practice",
+          "payload": {
+            "cardId": "c1",
+            "mode": "vocab",
+            "grade": 1,
+            "session": "cram"
+          }
+        },
+        {
+          "id": "01KAPZ00000000000000000024",
+          "workspaceId": 7,
+          "device": "web",
+          "ts": "2026-03-13T09:00:00Z",
+          "type": "review",
+          "payload": {
+            "cardId": "c1",
+            "mode": "vocab",
+            "grade": 3
+          }
+        }
+      ],
+      "expect": {
+        "reviews": [
+          "01KAPZ00000000000000000020",
+          "01KAPZ00000000000000000024"
+        ],
+        "practice": [
+          "01KAPZ00000000000000000021",
+          "01KAPZ00000000000000000022"
+        ]
+      }
+    },
+    {
+      "name": "a changed practice grade replaces the practice answer, never a review",
+      "workspaceId": 7,
+      "events": [
+        {
+          "id": "01KAPZ00000000000000000030",
+          "workspaceId": 7,
+          "device": "web",
+          "ts": "2026-03-14T09:00:00Z",
+          "type": "review",
+          "payload": {
+            "cardId": "c1",
+            "mode": "vocab",
+            "grade": 1
+          }
+        },
+        {
+          "id": "01KAPZ00000000000000000031",
+          "workspaceId": 7,
+          "device": "web",
+          "ts": "2026-03-14T09:00:00Z",
+          "type": "practice",
+          "payload": {
+            "cardId": "c1",
+            "mode": "vocab",
+            "grade": 3,
+            "session": "cram",
+            "replaces": "01KAPZ00000000000000000030"
+          }
+        },
+        {
+          "id": "01KAPZ00000000000000000032",
+          "workspaceId": 7,
+          "device": "web",
+          "ts": "2026-03-14T09:05:00Z",
+          "type": "practice",
+          "payload": {
+            "cardId": "c2",
+            "mode": "vocab",
+            "grade": 1,
+            "session": "cram"
+          }
+        },
+        {
+          "id": "01KAPZ00000000000000000033",
+          "workspaceId": 7,
+          "device": "web",
+          "ts": "2026-03-14T09:05:00Z",
+          "type": "practice",
+          "payload": {
+            "cardId": "c2",
+            "mode": "vocab",
+            "grade": 3,
+            "session": "cram",
+            "replaces": "01KAPZ00000000000000000032"
+          }
+        }
+      ],
+      "expect": {
+        "reviews": [
+          "01KAPZ00000000000000000030"
+        ],
+        "practice": [
+          "01KAPZ00000000000000000031",
+          "01KAPZ00000000000000000033"
+        ]
+      }
+    }
+  ],
+  "planCards": [
+    {
+      "id": "c1",
+      "kind": "vocab",
+      "entryId": 1,
+      "deckIds": [
+        "d1"
+      ],
+      "createdAt": "2026-03-01T08:00:00Z"
+    },
+    {
+      "id": "c2",
+      "kind": "vocab",
+      "entryId": 2,
+      "deckIds": [
+        "d1"
+      ],
+      "createdAt": "2026-03-01T08:00:00Z"
+    },
+    {
+      "id": "c3",
+      "kind": "vocab",
+      "entryId": 3,
+      "deckIds": [
+        "d1"
+      ],
+      "createdAt": "2026-03-01T08:00:00Z"
+    },
+    {
+      "id": "c4",
+      "kind": "vocab",
+      "entryId": 4,
+      "deckIds": [
+        "d1"
+      ],
+      "createdAt": "2026-03-01T08:00:00Z"
+    },
+    {
+      "id": "c5",
+      "kind": "vocab",
+      "entryId": 5,
+      "deckIds": [
+        "d1"
+      ],
+      "createdAt": "2026-03-01T08:00:00Z"
+    },
+    {
+      "id": "c6",
+      "kind": "vocab",
+      "entryId": 6,
+      "deckIds": [
+        "d1"
+      ],
+      "createdAt": "2026-03-01T08:00:00Z"
+    },
+    {
+      "id": "c7",
+      "kind": "vocab",
+      "entryId": 7,
+      "deckIds": [
+        "d1"
+      ],
+      "createdAt": "2026-03-01T08:00:00Z",
+      "suspended": {
+        "at": "2026-03-10T10:00:00Z",
+        "reason": "manual"
+      }
+    },
+    {
+      "id": "c8",
+      "kind": "sentence",
+      "entryId": 1,
+      "deckIds": [
+        "d1"
+      ],
+      "createdAt": "2026-03-01T08:00:00Z"
+    },
+    {
+      "id": "c9",
+      "kind": "vocab",
+      "entryId": 9,
+      "deckIds": [
+        "d2"
+      ],
+      "createdAt": "2026-03-01T08:00:00Z"
+    },
+    {
+      "id": "c10",
+      "kind": "vocab",
+      "entryId": 10,
+      "deckIds": [
+        "d1"
+      ],
+      "createdAt": "2026-03-01T08:00:00Z"
+    }
+  ],
+  "schedules": {
+    "c1": "2026-03-14T18:00:00Z",
+    "c2": "2026-03-15T09:00:00Z",
+    "c3": "2026-03-17T23:59:59Z",
+    "c4": "2026-03-18T00:00:00Z",
+    "c5": "2026-03-14T08:00:00Z",
+    "c6": null,
+    "c7": "2026-03-15T10:00:00Z",
+    "c8": "2026-03-15T08:00:00Z",
+    "c9": "2026-03-15T07:00:00Z",
+    "c10": "2026-03-15T16:00:00Z"
+  },
+  "plan": [
+    {
+      "name": "review ahead, 1 day: the rest of today and tomorrow, soonest first",
+      "now": "2026-03-14T12:00:00Z",
+      "zone": "UTC",
+      "request": {
+        "type": "ahead",
+        "days": 1,
+        "scope": {
+          "deckIds": [
+            "d1"
+          ]
+        },
+        "kinds": [
+          "vocab"
+        ],
+        "size": null
+      },
+      "events": [],
+      "ordered": true,
+      "expect": [
+        "c1",
+        "c2",
+        "c10"
+      ],
+      "note": "c5 is already due (Start studies it), c6 is new (no due date), c7 suspended, c9 in another deck"
+    },
+    {
+      "name": "review ahead, 3 days: up to the start of the fourth day",
+      "now": "2026-03-14T12:00:00Z",
+      "zone": "UTC",
+      "request": {
+        "type": "ahead",
+        "days": 3,
+        "scope": {
+          "deckIds": [
+            "d1"
+          ]
+        },
+        "kinds": [
+          "vocab"
+        ],
+        "size": null
+      },
+      "events": [],
+      "ordered": true,
+      "expect": [
+        "c1",
+        "c2",
+        "c10",
+        "c3"
+      ],
+      "note": "c4 is due exactly at the start of 2026-03-18 and is left out"
+    },
+    {
+      "name": "review ahead follows the chosen card types",
+      "now": "2026-03-14T12:00:00Z",
+      "zone": "UTC",
+      "request": {
+        "type": "ahead",
+        "days": 3,
+        "scope": {
+          "deckIds": [
+            "d1"
+          ]
+        },
+        "kinds": [
+          "vocab",
+          "sentence"
+        ],
+        "size": null
+      },
+      "events": [],
+      "ordered": true,
+      "expect": [
+        "c1",
+        "c8",
+        "c2",
+        "c10",
+        "c3"
+      ]
+    },
+    {
+      "name": "review ahead, a session size keeps the soonest",
+      "now": "2026-03-14T12:00:00Z",
+      "zone": "UTC",
+      "request": {
+        "type": "ahead",
+        "days": 3,
+        "scope": {
+          "deckIds": [
+            "d1"
+          ]
+        },
+        "kinds": [
+          "vocab"
+        ],
+        "size": 2
+      },
+      "events": [],
+      "ordered": true,
+      "expect": [
+        "c1",
+        "c2",
+        "c10",
+        "c3"
+      ],
+      "count": 2,
+      "note": "expect lists the candidates; count is the session's length"
+    },
+    {
+      "name": "review ahead counts learner days in the learner's zone",
+      "now": "2026-03-14T12:00:00Z",
+      "zone": "Asia/Tokyo",
+      "request": {
+        "type": "ahead",
+        "days": 1,
+        "scope": {
+          "deckIds": [
+            "d1"
+          ]
+        },
+        "kinds": [
+          "vocab"
+        ],
+        "size": null
+      },
+      "events": [],
+      "ordered": true,
+      "expect": [
+        "c1",
+        "c2"
+      ],
+      "note": "now is 21:00 on 2026-03-14 in Tokyo; tomorrow ends at 2026-03-15T15:00:00Z, so c10 (01:00 on 2026-03-16 in Tokyo) is left out"
+    },
+    {
+      "name": "review ahead over a level: the cards whose entry is in the level",
+      "now": "2026-03-14T12:00:00Z",
+      "zone": "UTC",
+      "request": {
+        "type": "ahead",
+        "days": 7,
+        "scope": {
+          "entryIds": [
+            1,
+            2,
+            7
+          ]
+        },
+        "kinds": [
+          "vocab",
+          "sentence"
+        ],
+        "size": null
+      },
+      "events": [],
+      "ordered": true,
+      "expect": [
+        "c1",
+        "c8",
+        "c2"
+      ]
+    },
+    {
+      "name": "cram this setup's decks: every stored card of the scope, new ones included, suspended ones never",
+      "now": "2026-03-14T12:00:00Z",
+      "zone": "UTC",
+      "request": {
+        "type": "cram",
+        "source": "setup",
+        "scope": {
+          "deckIds": [
+            "d1"
+          ]
+        },
+        "kinds": [
+          "vocab"
+        ],
+        "size": null
+      },
+      "events": [],
+      "ordered": false,
+      "expect": [
+        "c1",
+        "c10",
+        "c2",
+        "c3",
+        "c4",
+        "c5",
+        "c6"
+      ],
+      "note": "shuffled with the session seed: compared as a set"
+    },
+    {
+      "name": "cram a level",
+      "now": "2026-03-14T12:00:00Z",
+      "zone": "UTC",
+      "request": {
+        "type": "cram",
+        "source": "setup",
+        "scope": {
+          "entryIds": [
+            1,
+            2,
+            7
+          ]
+        },
+        "kinds": [
+          "vocab",
+          "sentence"
+        ],
+        "size": null
+      },
+      "events": [],
+      "ordered": false,
+      "expect": [
+        "c1",
+        "c2",
+        "c8"
+      ]
+    },
+    {
+      "name": "cram with a session size takes that many of the scope",
+      "now": "2026-03-14T12:00:00Z",
+      "zone": "UTC",
+      "request": {
+        "type": "cram",
+        "source": "setup",
+        "scope": {
+          "deckIds": [
+            "d1"
+          ]
+        },
+        "kinds": [
+          "vocab"
+        ],
+        "size": 3
+      },
+      "events": [],
+      "ordered": false,
+      "expect": [
+        "c1",
+        "c10",
+        "c2",
+        "c3",
+        "c4",
+        "c5",
+        "c6"
+      ],
+      "count": 3,
+      "note": "expect lists the scope; count is the session's length"
+    },
+    {
+      "name": "cram cards failed in the last 3 learner days (reviews and practice answers alike)",
+      "now": "2026-03-14T12:00:00Z",
+      "zone": "UTC",
+      "request": {
+        "type": "cram",
+        "source": "failed",
+        "days": 3,
+        "scope": {
+          "deckIds": [
+            "d1"
+          ]
+        },
+        "kinds": [
+          "vocab"
+        ],
+        "size": null
+      },
+      "events": [
+        {
+          "id": "01KAPZ00000000000000000040",
+          "workspaceId": 7,
+          "device": "web",
+          "ts": "2026-03-12T10:00:00Z",
+          "type": "review",
+          "payload": {
+            "cardId": "c2",
+            "mode": "vocab",
+            "grade": 1
+          }
+        },
+        {
+          "id": "01KAPZ00000000000000000041",
+          "workspaceId": 7,
+          "device": "web",
+          "ts": "2026-03-11T23:00:00Z",
+          "type": "review",
+          "payload": {
+            "cardId": "c3",
+            "mode": "vocab",
+            "grade": 1
+          }
+        },
+        {
+          "id": "01KAPZ00000000000000000042",
+          "workspaceId": 7,
+          "device": "web",
+          "ts": "2026-03-14T09:00:00Z",
+          "type": "practice",
+          "payload": {
+            "cardId": "c4",
+            "mode": "vocab",
+            "grade": 1,
+            "session": "cram"
+          }
+        },
+        {
+          "id": "01KAPZ00000000000000000043",
+          "workspaceId": 7,
+          "device": "web",
+          "ts": "2026-03-13T10:00:00Z",
+          "type": "review",
+          "payload": {
+            "cardId": "c5",
+            "mode": "vocab",
+            "grade": 3
+          }
+        },
+        {
+          "id": "01KAPZ00000000000000000044",
+          "workspaceId": 7,
+          "device": "web",
+          "ts": "2026-03-13T10:00:00Z",
+          "type": "review",
+          "payload": {
+            "cardId": "c7",
+            "mode": "vocab",
+            "grade": 1
+          }
+        },
+        {
+          "id": "01KAPZ00000000000000000045",
+          "workspaceId": 7,
+          "device": "web",
+          "ts": "2026-03-13T10:00:00Z",
+          "type": "review",
+          "payload": {
+            "cardId": "c9",
+            "mode": "vocab",
+            "grade": 1
+          }
+        },
+        {
+          "id": "01KAPZ00000000000000000046",
+          "workspaceId": 7,
+          "device": "web",
+          "ts": "2026-03-13T11:00:00Z",
+          "type": "review",
+          "payload": {
+            "cardId": "c1",
+            "mode": "vocab",
+            "grade": 1
+          }
+        },
+        {
+          "id": "01KAPZ00000000000000000047",
+          "workspaceId": 7,
+          "device": "web",
+          "ts": "2026-03-13T11:00:00Z",
+          "type": "review",
+          "payload": {
+            "cardId": "c1",
+            "mode": "vocab",
+            "grade": 3,
+            "replaces": "01KAPZ00000000000000000046"
+          }
+        },
+        {
+          "id": "01KAPZ00000000000000000048",
+          "workspaceId": 8,
+          "device": "web",
+          "ts": "2026-03-13T12:00:00Z",
+          "type": "review",
+          "payload": {
+            "cardId": "c6",
+            "mode": "vocab",
+            "grade": 1
+          }
+        }
+      ],
+      "ordered": false,
+      "expect": [
+        "c2",
+        "c4"
+      ],
+      "note": "c3's Again is on 2026-03-11 (before the window), c5 was Good, c7 is suspended, c9 is in another deck, c1's Again was replaced by Good, the c6 event is of another workspace"
+    },
+    {
+      "name": "cram cards failed today only",
+      "now": "2026-03-14T12:00:00Z",
+      "zone": "UTC",
+      "request": {
+        "type": "cram",
+        "source": "failed",
+        "days": 1,
+        "scope": {
+          "deckIds": [
+            "d1"
+          ]
+        },
+        "kinds": [
+          "vocab"
+        ],
+        "size": null
+      },
+      "events": [
+        {
+          "id": "01KAPZ00000000000000000040",
+          "workspaceId": 7,
+          "device": "web",
+          "ts": "2026-03-12T10:00:00Z",
+          "type": "review",
+          "payload": {
+            "cardId": "c2",
+            "mode": "vocab",
+            "grade": 1
+          }
+        },
+        {
+          "id": "01KAPZ00000000000000000041",
+          "workspaceId": 7,
+          "device": "web",
+          "ts": "2026-03-11T23:00:00Z",
+          "type": "review",
+          "payload": {
+            "cardId": "c3",
+            "mode": "vocab",
+            "grade": 1
+          }
+        },
+        {
+          "id": "01KAPZ00000000000000000042",
+          "workspaceId": 7,
+          "device": "web",
+          "ts": "2026-03-14T09:00:00Z",
+          "type": "practice",
+          "payload": {
+            "cardId": "c4",
+            "mode": "vocab",
+            "grade": 1,
+            "session": "cram"
+          }
+        },
+        {
+          "id": "01KAPZ00000000000000000043",
+          "workspaceId": 7,
+          "device": "web",
+          "ts": "2026-03-13T10:00:00Z",
+          "type": "review",
+          "payload": {
+            "cardId": "c5",
+            "mode": "vocab",
+            "grade": 3
+          }
+        },
+        {
+          "id": "01KAPZ00000000000000000044",
+          "workspaceId": 7,
+          "device": "web",
+          "ts": "2026-03-13T10:00:00Z",
+          "type": "review",
+          "payload": {
+            "cardId": "c7",
+            "mode": "vocab",
+            "grade": 1
+          }
+        },
+        {
+          "id": "01KAPZ00000000000000000045",
+          "workspaceId": 7,
+          "device": "web",
+          "ts": "2026-03-13T10:00:00Z",
+          "type": "review",
+          "payload": {
+            "cardId": "c9",
+            "mode": "vocab",
+            "grade": 1
+          }
+        },
+        {
+          "id": "01KAPZ00000000000000000046",
+          "workspaceId": 7,
+          "device": "web",
+          "ts": "2026-03-13T11:00:00Z",
+          "type": "review",
+          "payload": {
+            "cardId": "c1",
+            "mode": "vocab",
+            "grade": 1
+          }
+        },
+        {
+          "id": "01KAPZ00000000000000000047",
+          "workspaceId": 7,
+          "device": "web",
+          "ts": "2026-03-13T11:00:00Z",
+          "type": "review",
+          "payload": {
+            "cardId": "c1",
+            "mode": "vocab",
+            "grade": 3,
+            "replaces": "01KAPZ00000000000000000046"
+          }
+        },
+        {
+          "id": "01KAPZ00000000000000000048",
+          "workspaceId": 8,
+          "device": "web",
+          "ts": "2026-03-13T12:00:00Z",
+          "type": "review",
+          "payload": {
+            "cardId": "c6",
+            "mode": "vocab",
+            "grade": 1
+          }
+        }
+      ],
+      "ordered": false,
+      "expect": [
+        "c4"
+      ]
+    },
+    {
+      "name": "cram a list of cards (the card browser's selection): decks and card types do not narrow it",
+      "now": "2026-03-14T12:00:00Z",
+      "zone": "UTC",
+      "request": {
+        "type": "cram",
+        "source": "cards",
+        "cardIds": [
+          "c3",
+          "c7",
+          "c8",
+          "c9",
+          "gone"
+        ],
+        "scope": {
+          "deckIds": [
+            "d1"
+          ]
+        },
+        "kinds": [
+          "vocab"
+        ],
+        "size": null
+      },
+      "events": [],
+      "ordered": false,
+      "expect": [
+        "c3",
+        "c8",
+        "c9"
+      ],
+      "note": "c7 is suspended, gone is no card"
+    }
+  ],
+  "xp": [
+    {
+      "name": "a practice answer earns 5 plus the grade bonus, no daily bonus",
+      "events": [
+        {
+          "id": "01KAPZ00000000000000000050",
+          "workspaceId": 7,
+          "device": "web",
+          "ts": "2026-03-14T09:00:00Z",
+          "type": "practice",
+          "payload": {
+            "cardId": "c1",
+            "mode": "writing",
+            "grade": 3,
+            "session": "cram"
+          }
+        }
+      ],
+      "expect": 10
+    },
+    {
+      "name": "a review keeps its EXP and the daily bonus next to practice answers",
+      "events": [
+        {
+          "id": "01KAPZ00000000000000000051",
+          "workspaceId": 7,
+          "device": "web",
+          "ts": "2026-03-14T09:00:00Z",
+          "type": "review",
+          "payload": {
+            "cardId": "c1",
+            "mode": "vocab",
+            "grade": 3
+          }
+        },
+        {
+          "id": "01KAPZ00000000000000000052",
+          "workspaceId": 7,
+          "device": "web",
+          "ts": "2026-03-14T09:01:00Z",
+          "type": "practice",
+          "payload": {
+            "cardId": "c2",
+            "mode": "vocab",
+            "grade": 1,
+            "session": "ahead"
+          }
+        },
+        {
+          "id": "01KAPZ00000000000000000053",
+          "workspaceId": 7,
+          "device": "web",
+          "ts": "2026-03-14T09:02:00Z",
+          "type": "practice",
+          "payload": {
+            "cardId": "c3",
+            "mode": "vocab",
+            "grade": 4,
+            "session": "ahead"
+          }
+        }
+      ],
+      "expect": 45,
+      "note": "review 10 + 5 + daily 10 = 25; practice 5 + 0 and 5 + 10"
+    },
+    {
+      "name": "a replaced practice answer earns nothing",
+      "events": [
+        {
+          "id": "01KAPZ00000000000000000054",
+          "workspaceId": 7,
+          "device": "web",
+          "ts": "2026-03-14T09:00:00Z",
+          "type": "practice",
+          "payload": {
+            "cardId": "c1",
+            "mode": "vocab",
+            "grade": 1,
+            "session": "cram"
+          }
+        },
+        {
+          "id": "01KAPZ00000000000000000055",
+          "workspaceId": 7,
+          "device": "web",
+          "ts": "2026-03-14T09:00:00Z",
+          "type": "practice",
+          "payload": {
+            "cardId": "c1",
+            "mode": "vocab",
+            "grade": 4,
+            "session": "cram",
+            "replaces": "01KAPZ00000000000000000054"
+          }
+        }
+      ],
+      "expect": 15
+    },
+    {
+      "name": "an unreadable practice answer earns nothing",
+      "events": [
+        {
+          "id": "01KAPZ00000000000000000056",
+          "workspaceId": 7,
+          "device": "web",
+          "ts": "2026-03-14T09:00:00Z",
+          "type": "practice",
+          "payload": {
+            "cardId": "c1",
+            "mode": "vocab",
+            "grade": 5,
+            "session": "cram"
+          }
+        }
+      ],
+      "expect": 0
+    }
+  ],
+  "streak": [
+    {
+      "name": "practice days keep the streak",
+      "now": "2026-03-10T12:00:00Z",
+      "events": [
+        {
+          "id": "01KAPZ00000000000000000060",
+          "workspaceId": 7,
+          "device": "web",
+          "ts": "2026-03-08T10:00:00Z",
+          "type": "practice",
+          "payload": {
+            "cardId": "c1",
+            "mode": "vocab",
+            "grade": 3,
+            "session": "cram"
+          }
+        },
+        {
+          "id": "01KAPZ00000000000000000061",
+          "workspaceId": 7,
+          "device": "web",
+          "ts": "2026-03-09T10:00:00Z",
+          "type": "practice",
+          "payload": {
+            "cardId": "c1",
+            "mode": "vocab",
+            "grade": 1,
+            "session": "ahead"
+          }
+        },
+        {
+          "id": "01KAPZ00000000000000000062",
+          "workspaceId": 7,
+          "device": "web",
+          "ts": "2026-03-10T10:00:00Z",
+          "type": "practice",
+          "payload": {
+            "cardId": "c1",
+            "mode": "vocab",
+            "grade": 3,
+            "session": "cram"
+          }
+        }
+      ],
+      "expect": {
+        "current": 3,
+        "best": 3,
+        "todayDone": true
+      }
+    },
+    {
+      "name": "a review day and a practice day make a run of two",
+      "now": "2026-03-10T12:00:00Z",
+      "events": [
+        {
+          "id": "01KAPZ00000000000000000063",
+          "workspaceId": 7,
+          "device": "web",
+          "ts": "2026-03-09T10:00:00Z",
+          "type": "review",
+          "payload": {
+            "cardId": "c1",
+            "mode": "vocab",
+            "grade": 3
+          }
+        },
+        {
+          "id": "01KAPZ00000000000000000064",
+          "workspaceId": 7,
+          "device": "web",
+          "ts": "2026-03-10T10:00:00Z",
+          "type": "practice",
+          "payload": {
+            "cardId": "c1",
+            "mode": "vocab",
+            "grade": 3,
+            "session": "cram"
+          }
+        }
+      ],
+      "expect": {
+        "current": 2,
+        "best": 2,
+        "todayDone": true
+      }
+    },
+    {
+      "name": "an unreadable practice answer keeps no day",
+      "now": "2026-03-10T12:00:00Z",
+      "events": [
+        {
+          "id": "01KAPZ00000000000000000065",
+          "workspaceId": 7,
+          "device": "web",
+          "ts": "2026-03-10T10:00:00Z",
+          "type": "practice",
+          "payload": {
+            "cardId": "",
+            "mode": "vocab",
+            "grade": 3,
+            "session": "cram"
+          }
+        }
+      ],
+      "expect": {
+        "current": 0,
+        "best": 0,
+        "todayDone": false
+      }
+    }
+  ]
+}

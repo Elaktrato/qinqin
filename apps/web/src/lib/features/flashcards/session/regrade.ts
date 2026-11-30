@@ -6,7 +6,7 @@
 
 import type { FlowItem } from './cardFlow';
 import { MAX_RESHOWS, REQUEUE_GAP } from './requeue';
-import type { ReviewEvent, ReviewGrade } from '$lib/studycore/types';
+import type { AnswerEvent, ReviewGrade } from '$lib/studycore/types';
 import type { SaladTier } from '$lib/exercises/wordSalad';
 
 /** Graded showings Back can reach (spec Ruling: bounded, more than anyone scrolls back). */
@@ -27,7 +27,7 @@ export interface GradedStep<S = unknown> {
 	/** When the card was finished: the interval preview's `now`. */
 	finishedAt: number;
 	/** The live recorded review (after a change: the replacement); null for practice. */
-	review: ReviewEvent | null;
+	review: AnswerEvent | null;
 	/** The Word Salad tier of the showing; a re-show keeps it. */
 	tier?: SaladTier;
 	/** The page's resolved card, shown without replaying the exercise. */
@@ -124,10 +124,10 @@ export function unsuspendInQueue(queue: readonly FlowItem[], frontier: number, i
 }
 
 /** replaceSessionReview puts the replacement where the review `oldId` was. */
-export function replaceSessionReview(
-	reviews: readonly ReviewEvent[],
+export function replaceSessionReview<E extends AnswerEvent>(
+	reviews: readonly E[],
 	oldId: string,
-	next: ReviewEvent
-): ReviewEvent[] {
+	next: E
+): E[] {
 	return reviews.map((review) => (review.id === oldId ? next : review));
 }
