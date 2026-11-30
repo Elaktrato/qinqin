@@ -15,6 +15,7 @@ import (
 	"time"
 
 	"qinqin/internal/lang"
+	"qinqin/internal/pack"
 )
 
 // ErrNotFound reports a lookup that matched no active entry.
@@ -39,11 +40,14 @@ type Reading struct {
 	Pri                int
 }
 
-// Sense is one meaning of an entry as one dictionary gives it.
+// Sense is one meaning of an entry as one dictionary gives it. Rich is
+// the JSON of a Yomitan sense's structured content and tag notes
+// (docs/contracts/yomitan/), "" for none.
 type Sense struct {
 	ID, DictionaryID          int64
 	Ord                       int
 	POS, Tags, Glosses, Xrefs []string
+	Rich                      string
 }
 
 // Entry is one dictionary headword, identified by (Language, Kind, Key).
@@ -71,6 +75,11 @@ const (
 // Store reads and writes the lexicon on a SQLite database.
 type Store struct {
 	DB *sql.DB
+	// NoLocal leaves the headwords a local dictionary made (LocalKeyPrefix)
+	// out of the Best resolutions (Best, BestWord, BestWordReading): a level
+	// or sentence pack resolves only to entries every copy of the content
+	// has, so its members never depend on, or give away, a local file (#299).
+	NoLocal bool
 }
 
 // Put writes e keyed by (Language, Kind, Key), reviving a soft-deleted
@@ -178,9 +187,9 @@ func (s Store) put(ctx context.Context, tx *sql.Tx, e *Entry, dictionaryID int64
 		},
 		{
 			name:   "senses",
-			load:   `SELECT ord, pos, tags, glosses, xrefs FROM senses WHERE entry_id = ? AND deleted_at IS NULL AND dictionary_id = ? ORDER BY ord, id`,
+			load:   `SELECT ord, pos, tags, glosses, xrefs, rich FROM senses WHERE entry_id = ? AND deleted_at IS NULL AND dictionary_id = ? ORDER BY ord, id`,
 			retire: `UPDATE senses SET deleted_at = ?, updated_at = ? WHERE entry_id = ? AND deleted_at IS NULL AND dictionary_id = ?`,
-			insert: `INSERT INTO senses (entry_id, dictionary_id, ord, pos, tags, glosses, xrefs, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+			insert: `INSERT INTO senses (entry_id, dictionary_id, ord, pos, tags, glosses, xrefs, rich, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
 			args:   []any{dictionaryID},
 			rows:   senses,
 		},
@@ -316,14 +325,25 @@ const (
 		SELECT e.id FROM forms f
 		CROSS JOIN entries e ON e.id = f.entry_id
 		WHERE f.text = ? AND f.deleted_at IS NULL
-		  AND e.language = ? AND e.kind = ? AND e.deleted_at IS NULL
-		ORDER BY (? = 'character' AND f.ord = 0) DESC, (e.uk = 1 AND e.pri > 0) DESC, e.pri DESC, e.id
+		  AND e.language = ? AND e.kind = ? AND e.deleted_at IS NULL` + localFilter + `
+		ORDER BY (? = 'character' AND f.ord = 0) DESC, ` + searchOnlyLast + `, (e.uk = 1 AND e.pri > 0) DESC, e.pri DESC, e.id
 		LIMIT 1`
 )
 
+// searchOnlyLast is the ORDER BY key, over the matched form f, that puts an
+// entry having the form only as a search-only form (JMdict sK: 虹 of 二次)
+// after every entry where it is a real written form, whatever the
+// priorities (#347). Flags are a JSON list of strings.
+const searchOnlyLast = `(f.flags LIKE '%"sK"%')`
+
+// localFilter, over the entries alias e, leaves out a local dictionary's
+// headwords when its parameter is 1 (Store.NoLocal).
+const localFilter = ` AND (? = 0 OR e.ext_key NOT LIKE '` + LocalKeyPrefix + `%')`
+
 // Best returns the best-ranked active entry of the language and kind that
-// has form as an active form: usually-kana entries that carry a priority
-// first, then priority (higher first), then entry id. A character first
+// has form as an active form: an entry where the form is not search-only
+// (sK) first, then usually-kana entries that carry a priority, then
+// priority (higher first), then entry id. A character first
 // prefers an entry headed by the form (its first form): CC-CEDICT folds
 // 覆 into 复's entry as a traditional form, and 覆 also heads its own. It
 // returns ErrNotFound when no entry has the form.
@@ -344,7 +364,7 @@ func (s Store) getResolved(ctx context.Context, id int64, err error) (*Entry, er
 // bestID is Best without loading the entry.
 func (s Store) bestID(ctx context.Context, language, kind, form string) (int64, error) {
 	var id int64
-	err := s.DB.QueryRowContext(ctx, bestQuery, form, language, kind, kind).Scan(&id)
+	err := s.DB.QueryRowContext(ctx, bestQuery, form, language, kind, s.NoLocal, kind).Scan(&id)
 	if errors.Is(err, sql.ErrNoRows) {
 		return 0, ErrNotFound
 	}
@@ -367,7 +387,7 @@ const bestKanaWordQuery = `
 	CROSS JOIN entries e ON e.id = r.entry_id
 	WHERE r.plain = ? AND r.type = 'kana' AND r.ord = 0 AND r.deleted_at IS NULL
 	  AND (? = 0 OR r.value = r.plain)
-	  AND e.language = ? AND e.kind = 'word' AND e.deleted_at IS NULL
+	  AND e.language = ? AND e.kind = 'word' AND e.deleted_at IS NULL` + localFilter + `
 	  AND (e.uk = 1 OR NOT EXISTS (
 		SELECT 1 FROM forms f WHERE f.entry_id = e.id AND f.deleted_at IS NULL))
 	ORDER BY (r.value = ?) DESC, e.pri DESC, e.id
@@ -405,7 +425,7 @@ func (s Store) bestWordID(ctx context.Context, language, form string) (int64, er
 	if plain == form {
 		hiragana = 1 // NormalizeReading folds katakana to hiragana: an unchanged word is hiragana
 	}
-	err = s.DB.QueryRowContext(ctx, bestKanaWordQuery, plain, hiragana, language, form).Scan(&id)
+	err = s.DB.QueryRowContext(ctx, bestKanaWordQuery, plain, hiragana, language, s.NoLocal, form).Scan(&id)
 	if errors.Is(err, sql.ErrNoRows) {
 		return 0, ErrNotFound
 	}
@@ -418,15 +438,15 @@ func (s Store) bestWordID(ctx context.Context, language, form string) (int64, er
 // bestFormReadingQuery is BestWordReading's first step, driven from forms
 // like bestQuery: a word entry with the written form that also has the
 // reading, compared by its plain form (the language pack's kana folding)
-// or as written, ranked like Best.
+// or as written, ranked like Best (a search-only form last).
 const bestFormReadingQuery = `
 	SELECT e.id FROM forms f
 	CROSS JOIN entries e ON e.id = f.entry_id
 	WHERE f.text = ? AND f.deleted_at IS NULL
-	  AND e.language = ? AND e.kind = 'word' AND e.deleted_at IS NULL
+	  AND e.language = ? AND e.kind = 'word' AND e.deleted_at IS NULL` + localFilter + `
 	  AND EXISTS (SELECT 1 FROM readings r
 		WHERE r.entry_id = e.id AND r.deleted_at IS NULL AND (r.plain IN (?, ?) OR r.value = ?))
-	ORDER BY (e.uk = 1 AND e.pri > 0) DESC, e.pri DESC, e.id
+	ORDER BY ` + searchOnlyLast + `, (e.uk = 1 AND e.pri > 0) DESC, e.pri DESC, e.id
 	LIMIT 1`
 
 // BestWordReading is BestWord for a written form whose reading is known
@@ -451,7 +471,7 @@ func (s Store) BestWordReadingID(ctx context.Context, language, form, reading st
 		p := lang.For(language)
 		kana, toneless := p.NormalizeReading("kana", reading), p.NormalizeReading("pinyin", reading)
 		var id int64
-		err := s.DB.QueryRowContext(ctx, bestFormReadingQuery, form, language, kana, toneless, reading).Scan(&id)
+		err := s.DB.QueryRowContext(ctx, bestFormReadingQuery, form, language, s.NoLocal, kana, toneless, reading).Scan(&id)
 		if err == nil {
 			return id, nil
 		}
@@ -749,9 +769,9 @@ func (s Store) loadChunk(ctx context.Context, ids []any, byID map[int64]*Entry) 
 	}
 
 	rows, err = s.DB.QueryContext(ctx, `
-		SELECT s.entry_id, s.id, s.dictionary_id, s.ord, s.pos, s.tags, s.glosses, s.xrefs
+		SELECT s.entry_id, s.id, s.dictionary_id, s.ord, s.pos, s.tags, s.glosses, s.xrefs, s.rich
 		FROM senses s
-		JOIN dictionaries d ON d.id = s.dictionary_id AND d.deleted_at IS NULL
+		JOIN dictionaries d ON d.id = s.dictionary_id AND d.deleted_at IS NULL`+pack.LocalCondition(ctx, "d")+`
 		WHERE s.entry_id IN (`+in+`) AND s.deleted_at IS NULL
 		ORDER BY s.entry_id, s.dictionary_id, s.ord, s.id`, ids...)
 	if err != nil {
@@ -763,7 +783,7 @@ func (s Store) loadChunk(ctx context.Context, ids []any, byID map[int64]*Entry) 
 			sn                        Sense
 			pos, tags, glosses, xrefs string
 		)
-		if err := rows.Scan(&entryID, &sn.ID, &sn.DictionaryID, &sn.Ord, &pos, &tags, &glosses, &xrefs); err != nil {
+		if err := rows.Scan(&entryID, &sn.ID, &sn.DictionaryID, &sn.Ord, &pos, &tags, &glosses, &xrefs, &sn.Rich); err != nil {
 			return err
 		}
 		for _, l := range []struct {
@@ -871,7 +891,7 @@ func encodeChildren(e *Entry) (forms, readings, senses [][]string, err error) {
 			}
 			row = append(row, v)
 		}
-		senses = append(senses, row)
+		senses = append(senses, append(row, sn.Rich))
 	}
 	return forms, readings, senses, nil
 }

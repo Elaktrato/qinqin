@@ -8,6 +8,7 @@ import (
 
 	"qinqin/internal/audio"
 	"qinqin/internal/components"
+	"qinqin/internal/courses"
 	"qinqin/internal/dict"
 	"qinqin/internal/fonts"
 	"qinqin/internal/freq"
@@ -72,9 +73,15 @@ var handlers = []handler{
 			if err != nil {
 				return "", err
 			}
+			if r.Unchanged {
+				return "unchanged", nil
+			}
 			line := fmt.Sprintf("%d entries, %d senses", r.Entries, r.Senses)
 			if r.Skipped > 0 || r.Unconverted > 0 {
 				line += fmt.Sprintf(" (skipped %d malformed lines, %d pinyin unconverted)", r.Skipped, r.Unconverted)
+			}
+			if pk.Format == pack.FormatYomitan {
+				line += fmt.Sprintf(", %d pictures, %d frequency rows; skipped %d pitch and %d other meta rows", r.Media, r.FreqRows, r.Pitch, r.Meta)
 			}
 			return line, nil
 		},
@@ -248,6 +255,19 @@ var handlers = []handler{
 		},
 		uninstall: func(ctx context.Context, sqlDB *sql.DB, packID string, _ options) error {
 			return images.Uninstall(ctx, sqlDB, packID)
+		},
+	},
+	{
+		typ: pack.TypeCourse,
+		importPack: func(ctx context.Context, sqlDB *sql.DB, pk pack.Pack, _ options) (string, error) {
+			r, err := courses.Import(ctx, sqlDB, pk)
+			if err != nil {
+				return "", err
+			}
+			return fmt.Sprintf("%d sections, %d units", r.Sections, r.Units), nil
+		},
+		uninstall: func(ctx context.Context, sqlDB *sql.DB, packID string, _ options) error {
+			return courses.Uninstall(ctx, sqlDB, packID)
 		},
 	},
 }

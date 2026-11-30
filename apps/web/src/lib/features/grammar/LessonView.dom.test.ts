@@ -52,7 +52,13 @@ beforeEach(() => {
 					focus: '学生',
 					reading: '',
 					translation: 'I am a student.',
-					distractors: []
+					distractors: [],
+					diagram: [
+						{ text: '私', role: 'topic' },
+						{ text: 'は', role: 'particle' },
+						{ text: '学生', role: 'complement' },
+						{ text: 'です', role: 'predicate' }
+					]
 				}
 			]
 		}
@@ -72,5 +78,40 @@ describe('a grammar lesson in the lighter look (#106)', () => {
 		const practice = screen.getByRole('link', { name: 'Practice' });
 		expect(primaryActions(document.body)).toEqual([practice]);
 		expect(practice.className).toContain('primary');
+	});
+});
+
+describe('the same point in other packs (OpenJLPT plan, Task B)', () => {
+	it('links each related lesson with its pack, and shows nothing without one', async () => {
+		const base = await vi.mocked(loadDisplayLesson).getMockImplementation()!('basics', 'l1');
+		vi.mocked(loadDisplayLesson).mockResolvedValue({
+			...base!,
+			view: {
+				...base!.view,
+				related: [{ pack: 'ja-grammar-openjlpt', packName: 'Japanese grammar points (OpenJLPT)', lesson: 'wa', level: 'n5', title: '〜は' }]
+			}
+		});
+		render(LessonView, { props: { pack: 'basics', lessonId: 'l1' }, context: ctx.context });
+		expect(await screen.findByRole('heading', { name: 'The same point in other lessons' })).toBeTruthy();
+		expect(screen.getByRole('link', { name: '〜は' }).getAttribute('href')).toBe('/grammar/ja-grammar-openjlpt/wa');
+		expect(screen.getByText('Japanese grammar points (OpenJLPT)')).toBeTruthy();
+	});
+	it('has no related section for a lesson without one', async () => {
+		render(LessonView, { props: { pack: 'basics', lessonId: 'l1' }, context: ctx.context });
+		await screen.findByRole('heading', { name: 'The は particle' });
+		expect(screen.queryByRole('heading', { name: 'The same point in other lessons' })).toBeNull();
+	});
+});
+
+describe('grammar diagrams on a lesson (#276)', () => {
+	it('draws an annotated example as labelled blocks', async () => {
+		render(LessonView, { props: { pack: 'basics', lessonId: 'l1' }, context: ctx.context });
+		const list = await screen.findByRole('list', { name: 'Sentence parts' });
+		expect([...list.querySelectorAll('li')].map((li) => li.textContent?.replace(/\s+/g, ' ').trim())).toEqual([
+			'私 topic',
+			'は particle',
+			'学生 complement',
+			'です predicate'
+		]);
 	});
 });

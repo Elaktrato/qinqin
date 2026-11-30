@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Reader: a selection</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&amp;family=Noto+Sans+SC:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: {{c.page}}; color: {{c.text}}; font-family: Figtree, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+  <header style="display: flex; align-items: center; gap: 4px; height: 60px; padding: 0 8px 0 4px">
+    <a href="Reader.dc.html" aria-label="Back to the chapter" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: {{c.text}}">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
+    </a>
+    <span lang="zh-Hans" style="flex-grow: 1; font-size: 17px; font-weight: 700">故乡 · 第二章</span>
+  </header>
+  <div style="height: 3px; margin: 0 16px; border-radius: 2px; background: {{c.hair}}"><div style="width: 38%; height: 3px; border-radius: 2px; background: {{c.accent}}"></div></div>
+
+  <article lang="zh-Hans" style="position: relative; padding: 20px 22px; font-family: 'Noto Sans SC', sans-serif; font-size: 21px; line-height: 2.05; letter-spacing: 0.02em">
+    我冒了严寒，回到相隔二千余里，别了二十余年的故乡去。时候既然是深冬；渐近故乡时，天气又阴晦了，<span style="background: {{c.select}}; border-radius: 4px; padding: 2px 0; box-shadow: inset 0 -2px 0 {{c.accent}}">冷风吹进船舱中，呜呜的响</span>，从篷隙向外一望，苍黄的天底下，远近横着几个萧索的荒村，没有一些活气。
+  </article>
+
+  <div role="toolbar" aria-label="Selection: 冷风吹进船舱中，呜呜的响" style="position: absolute; left: 16px; right: 16px; top: 148px; display: flex; align-items: center; gap: 2px; padding: 6px; border-radius: 18px; background: {{c.bar}}; box-shadow: 0 10px 30px rgba(32,21,51,0.22)">
+    <sc-for list="{{swatches}}" as="s" hint-placeholder-count="4">
+      <button onClick="{{s.pick}}" aria-label="{{s.label}}" aria-pressed="{{s.pressed}}" style="width: 40px; height: 44px; border: none; background: transparent; display: flex; align-items: center; justify-content: center; padding: 0">
+        <span style="width: 24px; height: 24px; border-radius: 12px; background: {{s.color}}; box-shadow: {{s.ring}}"></span>
+      </button>
+    </sc-for>
+    <span style="width: 1px; height: 26px; background: {{c.barLine}}; margin: 0 4px"></span>
+    <sc-for list="{{tools}}" as="t" hint-placeholder-count="3">
+      <button aria-label="{{t.label}}" style="flex-grow: 1; height: 44px; border: none; background: transparent; color: {{c.barText}}; display: flex; align-items: center; justify-content: center">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg>
+      </button>
+    </sc-for>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["day","night"],"default":"day"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { picked: 'yellow' };
+  }
+  renderVals() {
+    const theme = this.props.theme ?? 'day';
+    const night = theme === 'night';
+    const c = night
+      ? { page: '#201533', hair: 'rgba(174,187,219,0.16)', text: '#ffffff', muted: '#aebbdb', accent: '#0ce6f2', select: 'rgba(12,230,242,0.18)', bar: '#252446', barLine: 'rgba(174,187,219,0.25)', barText: '#ffffff' }
+      : { page: '#ffffff', hair: '#e8f3f8', text: '#201533', muted: '#4b4d73', accent: '#0077b3', select: 'rgba(0,119,179,0.12)', bar: '#201533', barLine: 'rgba(255,255,255,0.2)', barText: '#ffffff' };
+    // The four highlight colours the reader already has (--highlight-yellow/green/blue/pink), as each theme draws them.
+    const hl = night
+      ? { yellow: '#ffd166', green: '#5fe39a', blue: '#7ab8ff', pink: '#ff7ab8' }
+      : { yellow: '#f6c945', green: '#58c98b', blue: '#5aa9e6', pink: '#ec6aa8' };
+    const picked = this.state.picked;
+    return {
+      theme, c,
+      swatches: ['yellow', 'green', 'blue', 'pink'].map((id) => ({
+        label: `Highlight in ${id}`, pressed: picked === id ? 'true' : 'false', color: hl[id],
+        ring: picked === id ? `0 0 0 2px ${c.bar}, 0 0 0 4px ${hl[id]}` : 'none',
+        pick: () => this.setState({ picked: id })
+      })),
+      tools: [
+        { label: 'Add a note', icon: 'M5 5h14v10H9l-4 4zM9 9h6M9 12h4' },
+        { label: 'Look up', icon: 'M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM20 20l-4.8-4.8' },
+        { label: 'Copy', icon: 'M8 8h11v12H8zM5 16V4h11' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

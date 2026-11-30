@@ -3,6 +3,7 @@ package api
 import (
 	"context"
 	"database/sql"
+	"encoding/json"
 	"fmt"
 
 	"qinqin/internal/dict"
@@ -31,6 +32,10 @@ type entryResponse struct {
 	Badges      []model.Badge     `json:"badges"`
 	Sentences   []model.Sentence  `json:"sentences"`
 	Characters  []entryCharacter  `json:"characters"`
+	// PictureTargets are the strings the entry's picture is looked up by
+	// (pictureTargets, docs/contracts/images/): a client that answers
+	// pictures offline from the images packages asks the same ones (#274).
+	PictureTargets []string `json:"pictureTargets"`
 }
 
 // formView is one written form of an entry: its text, its source flags
@@ -53,6 +58,9 @@ type senseGroup struct {
 	Tags           []string `json:"tags"`
 	Glosses        []string `json:"glosses"`
 	Xrefs          []string `json:"xrefs"`
+	// Rich: a Yomitan sense's structured content and tag notes
+	// (docs/contracts/yomitan/); absent for every other sense.
+	Rich json.RawMessage `json:"rich,omitempty"`
 }
 
 // searchGloss is the first gloss of one dictionary for a search hit.
@@ -129,10 +137,11 @@ func buildEntryResponse(ctx context.Context, sqlDB *sql.DB, e *lexicon.Entry, vi
 		return nil, fmt.Errorf("entry %d: %w", e.ID, err)
 	}
 	resp := &entryResponse{
-		EntryBase:   bases[0],
-		Forms:       make([]formView, 0, len(e.Forms)),
-		Senses:      []model.SenseView{},
-		SenseGroups: make([]senseGroup, 0, len(e.Senses)),
+		EntryBase:      bases[0],
+		Forms:          make([]formView, 0, len(e.Forms)),
+		Senses:         []model.SenseView{},
+		SenseGroups:    make([]senseGroup, 0, len(e.Senses)),
+		PictureTargets: pictureTargets(e),
 	}
 	for _, f := range e.Forms {
 		resp.Forms = append(resp.Forms, formView{Text: f.Text, Flags: f.Flags, Pri: f.Pri})
@@ -150,7 +159,7 @@ func buildEntryResponse(ctx context.Context, sqlDB *sql.DB, e *lexicon.Entry, vi
 		d := dicts[sn.DictionaryID]
 		resp.SenseGroups = append(resp.SenseGroups, senseGroup{
 			DictionaryID: d.ID, DictionaryName: d.Name, PackID: d.PackID, License: d.License, Attribution: d.Attribution,
-			POS: sn.POS, Tags: sn.Tags, Glosses: sn.Glosses, Xrefs: sn.Xrefs,
+			POS: sn.POS, Tags: sn.Tags, Glosses: sn.Glosses, Xrefs: sn.Xrefs, Rich: richOf(sn.Rich),
 		})
 		for _, g := range sn.Glosses {
 			resp.Senses = append(resp.Senses, model.SenseView{

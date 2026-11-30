@@ -117,6 +117,10 @@ func (s *server) runStagedImport(ctx context.Context, token string, userID int64
 			errMsg = shutdownImportText
 			return
 		}
+		// The import reports how far it is (the Yomitan import: banks read).
+		ctx := pack.WithProgress(ctx, func(done, total int) {
+			s.stages().with(token, userID, s.now(), func(p *stagedPack) { p.progress = &stageProgress{Done: done, Total: total} })
+		})
 		if summary, err = importer(ctx, s.db, st.pack); err != nil {
 			errMsg = packErrorText(err, st.dir, s.dataDir)
 			if ctx.Err() != nil {
@@ -162,14 +166,18 @@ func (s *server) handleStagedStatus(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	var out struct {
-		Status  string           `json:"status"`
-		Pack    *packs.Installed `json:"pack,omitempty"`
-		Summary string           `json:"summary,omitempty"`
-		Error   string           `json:"error,omitempty"`
-		Warning string           `json:"warning,omitempty"`
+		Status   string           `json:"status"`
+		Progress *stageProgress   `json:"progress,omitempty"`
+		Pack     *packs.Installed `json:"pack,omitempty"`
+		Summary  string           `json:"summary,omitempty"`
+		Error    string           `json:"error,omitempty"`
+		Warning  string           `json:"warning,omitempty"`
 	}
 	found := s.stages().with(r.PathValue("token"), u.ID, s.now(), func(st *stagedPack) {
 		out.Status, out.Pack, out.Summary, out.Error, out.Warning = st.status, st.result, st.summary, st.errMsg, st.warning
+		if st.status == stageImporting {
+			out.Progress = st.progress
+		}
 	})
 	if !found {
 		writeError(w, http.StatusNotFound, "not_found", "Staged pack not found.")

@@ -135,9 +135,14 @@
 		pointer-events: none;
 		opacity: 0;
 		visibility: hidden;
-		transition:
-			opacity var(--motion-fast) var(--ease-standard),
-			visibility 0s linear var(--motion-fast);
+	}
+	/* A closed tip takes no room: invisible alone, it still sticks out of a phone's screen beside a trigger at
+	   the edge and widens the page (a longer translation, #144). It closes at once; opening fades in. */
+	.tip:not([data-open='true']) {
+		max-width: 0;
+		max-height: 0;
+		padding: 0;
+		overflow: hidden;
 	}
 	.tip[data-open='true'] {
 		opacity: 1;

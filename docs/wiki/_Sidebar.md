@@ -9,11 +9,15 @@
 - [Flashcards: study sessions](Flashcards-study-sessions)
 - [Decks, limits and vacation](Flashcards-decks-limits-vacation)
 - [Daily goals](Daily-goals)
+- [Study plan](Study-plan)
 - [Reminders](Reminders)
 - [Scheduling and FSRS](Scheduling-and-FSRS)
 - [Reader](Reader)
 - [Grammar lessons](Grammar-lessons)
 - [Scripts trainer](Scripts-trainer)
+- [Practice and drills](Practice-and-drills)
+- [Mistake notebook](Mistake-notebook)
+- [Courses](Courses)
 - [Journal and AI](Journal-and-AI)
 - [Stats and heatmap](Stats-and-heatmap)
 - [Weekly summary](Weekly-summary)
@@ -24,6 +28,7 @@
 - [Your data](Your-data)
 - [Install and offline](Install-and-offline)
 - [The Android app](Android)
+- [Browser add-on](Browser-Add-on)
 
 **Running a server**
 
@@ -52,6 +57,7 @@
 
 - [Data and licences](Data-and-licences)
 - [Dictionary data model](Dictionary-data-model)
+- [Courses data model](Courses-data-model)
 - [Troubleshooting](Troubleshooting)
 - [FAQ](FAQ)
 

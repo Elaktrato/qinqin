@@ -54,6 +54,9 @@ export interface IncomingHandle {
 	stop(): void;
 }
 
+/** The window event the shell fires when something arrives (Bridge.triggerWindowJSEvent in SharePlugin). */
+export const INCOMING_EVENT = 'qinqinIncoming';
+
 /** startIncoming takes what the shell queued (now, and whenever something arrives) and opens it when ready. */
 export function startIncoming(deps: IncomingDeps): IncomingHandle {
 	const shell = sharePlugin();
@@ -82,6 +85,11 @@ export function startIncoming(deps: IncomingDeps): IncomingHandle {
 		}
 	};
 
+	// The shell announces an arrival twice: the plugin event, and a window event (INCOMING_EVENT). Capacitor's
+	// bridge.reset() runs on onPageStarted, on the UI thread, and can land after a page the service worker served
+	// has already added its plugin listener, which it then wipes; no reset clears a window listener (#352).
+	const onWindowEvent = (): void => void take();
+	window.addEventListener(INCOMING_EVENT, onWindowEvent);
 	let listener: { remove(): Promise<void> } | null = null;
 	void Promise.resolve(shell.addListener('incoming', () => void take()))
 		.then((l) => {
@@ -94,6 +102,7 @@ export function startIncoming(deps: IncomingDeps): IncomingHandle {
 		poke,
 		stop() {
 			stopped = true;
+			window.removeEventListener(INCOMING_EVENT, onWindowEvent);
 			void listener?.remove().catch(() => undefined);
 		}
 	};

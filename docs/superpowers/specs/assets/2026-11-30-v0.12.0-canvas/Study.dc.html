@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Study</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: {{c.page}}; color: {{c.text}}; font-family: Figtree, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+  <dc-import name="TopBar" title="Study" theme="{{theme}}" hint-size="390px,64px"></dc-import>
+
+  <main style="position: relative; flex-grow: 1; display: flex; flex-direction: column; padding: 4px 20px 16px 20px">
+    <div style="position: absolute; left: 0; bottom: 0">
+      <dc-import name="KoiField" theme="{{theme}}" seed="{{ 3 }}" count="{{ 4 }}" w="{{ 390 }}" h="{{ 220 }}" hint-size="390px,220px"></dc-import>
+    </div>
+
+    <a href="Session.dc.html" style="position: relative; overflow: hidden; display: flex; align-items: center; gap: 14px; height: 76px; box-sizing: border-box; padding: 0 18px; border-radius: 22px; background: {{c.accent}}; color: {{c.onAccent}}; text-decoration: none">
+      <img src="{{c.logoOn}}" alt="" width="150" height="150" style="position: absolute; right: -30px; top: -38px; opacity: 0.16">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="position: relative"><path d="M8 5.5v13a1 1 0 0 0 1.5.9l10-6.5a1 1 0 0 0 0-1.7l-10-6.5A1 1 0 0 0 8 5.5z"></path></svg>
+      <span style="position: relative; display: flex; flex-direction: column; gap: 1px">
+        <span style="font-size: 19px; font-weight: 800">Study all</span>
+        <span style="font-size: 14px; opacity: 0.9">48 cards · 6 drills · 3 grammar</span>
+      </span>
+    </a>
+
+    <div style="position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 18px; padding-top: 28px">
+      <sc-for list="{{modes}}" as="m" hint-placeholder-count="9">
+        <a href="{{m.href}}" style="position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 12px 0; color: {{c.text}}; text-decoration: none">
+          <span style="position: relative; width: 52px; height: 48px; color: {{c.accent}}; display: flex; align-items: center; justify-content: center">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{m.icon}}"></path></svg>
+            <sc-if value="{{m.hasBadge}}" hint-placeholder-val="{{ false }}">
+              <span style="position: absolute; top: -4px; right: -14px; font-size: 12px; font-weight: 800; color: {{c.accent}}">{{m.badge}}</span>
+            </sc-if>
+          </span>
+          <span style="font-size: 14px; font-weight: 700">{{m.label}}</span>
+        </a>
+      </sc-for>
+    </div>
+  </main>
+
+  <dc-import name="TabBar" current="study" theme="{{theme}}" hint-size="390px,84px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["day","night"],"default":"day"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const theme = this.props.theme ?? 'day';
+    const c = theme === 'night'
+      ? { page: '#201533', soft: '#252446', text: '#ffffff', muted: '#aebbdb', accent: '#0ce6f2', onAccent: '#201533', logoOn: '/_blob/9a7f6c2381730ba5abb599b2433f4562' }
+      : { page: '#ffffff', soft: '#eef9fd', text: '#201533', muted: '#4b4d73', accent: '#0077b3', onAccent: '#ffffff', logoOn: '/_blob/9a7f6c2381730ba5abb599b2433f4562' };
+    const m = (label, icon, badge, href) => ({ label, icon, badge: badge ?? '', hasBadge: !!badge, href: href ?? 'Session.dc.html' });
+    return {
+      theme, c,
+      modes: [
+        m('Course', 'M5 20c0-6 3-9 7-9s7 3 7 9M12 11V4M12 4l5 2-5 2', null, 'Course.dc.html'),
+        m('Flashcards', 'M3.5 9.5h13v11h-13zM8 6h10a2.5 2.5 0 0 1 2.5 2.5V17', '48'),
+        m('Drills', 'M3 12h4l2.5-6 5 12 2.5-6h4', '6'),
+        m('Grammar', 'M5 6h14M5 12h10M5 18h6M17 15l2 2 3-4', '3', 'Grammar.dc.html'),
+        m('Listening', 'M4 15v-3a8 8 0 0 1 16 0v3M4 15h3v5H4zM17 15h3v5h-3z'),
+        m('Speaking', 'M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21'),
+        m('Scripts', 'M6 4h7M9.5 4v16M14 9c3 0 5 2 5 5.5S17 20 14 20', null, 'Scripts.dc.html'),
+        m('Cards', 'M4 6h16M4 12h16M4 18h10', null, 'Decks.dc.html'),
+        m('Mistakes', 'M12 4l9 16H3zM12 10v4M12 17v.5', '9')
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

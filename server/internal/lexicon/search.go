@@ -9,6 +9,7 @@ import (
 	"strings"
 
 	"qinqin/internal/lang"
+	"qinqin/internal/pack"
 )
 
 // defaultSearchLimit caps a search whose query sets no Limit.
@@ -84,7 +85,7 @@ func (s Store) Search(ctx context.Context, q SearchQuery) ([]SearchHit, error) {
 		order  []int64
 		source = map[int64]string{}
 	)
-	for _, t := range searchTiers(q, text) {
+	for _, t := range searchTiers(q, text, pack.LocalCondition(ctx, "d")) {
 		if len(order) >= limit {
 			break
 		}
@@ -138,8 +139,12 @@ type searchTier struct {
 // of the language (see byFormQuery). The gloss tier is a substring match
 // and so a scan; it walks the language's entries and their senses by
 // index.
-func searchTiers(q SearchQuery, text string) []searchTier {
+func searchTiers(q SearchQuery, text, local string) []searchTier {
 	filter, base := candidateFilter(q)
+	if local != "" {
+		// A caller who may not see local packs finds no headword one made.
+		filter += ` AND e.ext_key NOT LIKE '` + LocalKeyPrefix + `%'`
+	}
 	with := func(args ...any) []any {
 		return append(slices.Clone(args), base...)
 	}
@@ -170,7 +175,7 @@ func searchTiers(q SearchQuery, text string) []searchTier {
 	lo, hi := prefixRange(strings.ToLower(text))
 	tiers = append(tiers,
 		readingTier(`r.plain >= ? AND r.plain < ? AND r.type = 'bopomofo'`, lo, hi),
-		glossTier(filter, with, text),
+		glossTier(filter, with, text, local),
 	)
 	return tiers
 }
@@ -180,14 +185,16 @@ func searchTiers(q SearchQuery, text string) []searchTier {
 // cheap LIKE over the column text (with text JSON-escaped the way the
 // column stores it) prefilters, and json_each confirms the match lies
 // within one gloss, not across the array's punctuation.
-func glossTier(filter string, with func(...any) []any, text string) searchTier {
+// local is the local-pack condition over the dictionaries alias d
+// (pack.LocalCondition).
+func glossTier(filter string, with func(...any) []any, text, local string) searchTier {
 	encoded, _ := json.Marshal(text) // a string always marshals
 	inColumn := "%" + likeEscape(string(encoded[1:len(encoded)-1])) + "%"
 	inGloss := "%" + likeEscape(text) + "%"
 	return searchTier{
 		query: `SELECT e.id, 'gloss' FROM entries e
 			JOIN senses s ON s.entry_id = e.id AND s.deleted_at IS NULL
-			JOIN dictionaries d ON d.id = s.dictionary_id AND d.deleted_at IS NULL
+			JOIN dictionaries d ON d.id = s.dictionary_id AND d.deleted_at IS NULL` + local + `
 			WHERE s.glosses LIKE ? ESCAPE '\'
 			  AND EXISTS (SELECT 1 FROM json_each(s.glosses) g WHERE g.value LIKE ? ESCAPE '\')` + filter + `
 			GROUP BY e.id` + rankOrder,

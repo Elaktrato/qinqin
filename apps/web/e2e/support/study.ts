@@ -60,24 +60,27 @@ export async function addCards(learner: Learner, language: string, cards: CardSp
 			? [{ workspaceId: ws, deckId: 'general', cardTypes, newOrder: null, extra: {}, updatedAt: stamp, deletedAt: null }]
 			: [];
 	await learner.api.post('/api/sync/push', { cards: rows, deckSettings, events });
-	await settled(learner, ws, rows.map((r) => r.id));
+	await settled(learner, ws, rows.map((r) => r.id), deckSettings.length > 0);
 }
 
 /**
  * A pull round ships rows stamped before its `until`, a whole second
  * (docs/contracts/sync): rows written in the second the page loads arrive
  * only with the next round. Waits until a round ships every pushed card, so
- * the page's first pull sees them.
+ * the page's first pull sees them; with `deckSettings`, the general deck's
+ * settings too (pushed with the cards, they may land a second later).
  */
-async function settled(learner: Learner, ws: number, cardIds: string[]): Promise<void> {
+async function settled(learner: Learner, ws: number, cardIds: string[], deckSettings: boolean): Promise<void> {
 	const deadline = Date.now() + 5000;
 	for (;;) {
-		const page = await learner.api.get<{ collections: { cards: { id: string }[] }; more: boolean }>(
-			`/api/sync/pull?v=2&collections=cards&limit=2000&workspace=${ws}`
-		);
+		const page = await learner.api.get<{
+			collections: { cards: { id: string }[]; deckSettings?: { deckId: string }[] };
+			more: boolean;
+		}>(`/api/sync/pull?v=2&collections=cards,deckSettings&limit=2000&workspace=${ws}`);
 		const shipped = new Set(page.collections.cards.map((c) => c.id));
-		if (cardIds.every((id) => shipped.has(id))) return;
-		if (Date.now() > deadline) throw new Error('pushed cards never appeared in a pull round');
+		const settingsShipped = !deckSettings || (page.collections.deckSettings ?? []).some((d) => d.deckId === 'general');
+		if (cardIds.every((id) => shipped.has(id)) && settingsShipped) return;
+		if (Date.now() > deadline) throw new Error('pushed cards or deck settings never appeared in a pull round');
 		await new Promise((r) => setTimeout(r, 100));
 	}
 }

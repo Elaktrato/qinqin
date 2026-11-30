@@ -5,26 +5,26 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 const { goto } = vi.hoisted(() => ({ goto: vi.fn() }));
 vi.mock('$app/navigation', () => ({ goto }));
 vi.mock('$lib/api/schemes', () => ({ getSchemes: vi.fn(async () => []), getSchemeEntries: vi.fn() }));
-vi.mock('$lib/study/data', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/study/data')>()),
+vi.mock('$lib/studycore/data', async (importOriginal) => ({
+	...(await importOriginal<typeof import('$lib/studycore/data')>()),
 	loadStudyHistory: vi.fn(),
 	invalidateStudyHistory: vi.fn()
 }));
-vi.mock('$lib/study/commands/decks', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/study/commands/decks')>()),
+vi.mock('../commands/decks', async (importOriginal) => ({
+	...(await importOriginal<typeof import('../commands/decks')>()),
 	createDeck: vi.fn(),
 	renameDeck: vi.fn(),
 	deleteDeck: vi.fn()
 }));
 
-import { loadStudyHistory } from '$lib/study/data';
-import { createDeck, deleteDeck, renameDeck } from '$lib/study/commands/decks';
-import { SESSION_CONFIG_KEY } from '$lib/study/session';
-import { defaultSetup } from '$lib/study/setup';
-import type { Deck, ReviewEvent, StudyCard, StudyHistory } from '$lib/study/types';
+import { loadStudyHistory } from '$lib/studycore/data';
+import { createDeck, deleteDeck, renameDeck } from '../commands/decks';
+import { SESSION_CONFIG_KEY } from '../session/session';
+import { defaultSetup } from '../setup/setup';
+import type { Deck, ReviewEvent, StudyCard, StudyHistory } from '$lib/studycore/types';
 import { primaryActions } from '$lib/ui/testing/primary';
 import DeckList from './DeckList.svelte';
-import { StudySetups } from '$lib/study/setupStore.svelte';
+import { StudySetups } from '../setup/setupStore.svelte';
 import * as build from '$lib/testing/study';
 
 let ctx: TestContext = testContext();
@@ -125,7 +125,7 @@ describe('DeckList', () => {
 		await fireEvent.click(study);
 		await waitFor(() => expect(goto).toHaveBeenCalledWith('/study/session'));
 		const saved = JSON.parse(sessionStorage.getItem(SESSION_CONFIG_KEY) as string);
-		expect(saved).toMatchObject({ mode: 'decks', deckIds: ['d1'], cardTypes: ['vocab'], from: location.pathname });
+		expect(saved).toMatchObject({ mode: 'decks', deckIds: ['d1'], cardTypes: ['vocab', 'read'], from: location.pathname });
 		expect(goto).toHaveBeenCalledWith('/study/session');
 		// A one-off start never narrows the saved setup (4.4a).
 		expect(update).not.toHaveBeenCalled();
@@ -140,7 +140,7 @@ describe('DeckList', () => {
 		expect(row.textContent).toContain('+ reverse/cloze cards as you study');
 		await fireEvent.click(within(row).getByRole('button', { name: 'Study Verbs' }));
 		await waitFor(() => expect(goto).toHaveBeenCalledWith('/study/session'));
-		expect(JSON.parse(sessionStorage.getItem(SESSION_CONFIG_KEY) as string).cardTypes).toEqual(['vocab', 'reverse']);
+		expect(JSON.parse(sessionStorage.getItem(SESSION_CONFIG_KEY) as string).cardTypes).toEqual(['vocab', 'reverse', 'read']);
 	});
 
 	it('studies the kinds of the saved setup: an unchecked Reverse is left out', async () => {
@@ -157,7 +157,7 @@ describe('DeckList', () => {
 		render(DeckList, { context: ctx.context });
 		const row = (await screen.findByRole('link', { name: 'Verbs' })).closest('li') as HTMLElement;
 		await fireEvent.click(within(row).getByRole('button', { name: 'Study Verbs' }));
-		expect(JSON.parse(sessionStorage.getItem(SESSION_CONFIG_KEY) as string).cardTypes).toEqual(['vocab']);
+		expect(JSON.parse(sessionStorage.getItem(SESSION_CONFIG_KEY) as string).cardTypes).toEqual(['vocab', 'read']);
 	});
 
 	it('links Settings per deck', async () => {

@@ -1,4 +1,7 @@
 import { describe, expect, it } from 'vitest';
+import { afterEach } from 'vitest';
+import { installCatalogue, resetCatalogue } from '$lib/i18n';
+import ja from '$lib/i18n/messages/ja.json';
 import type { EntryBase } from '$lib/api/types';
 import { parseLookups, type LookupItem } from './lookups';
 import { PAGE_SIZE, addResultText, dayLabel, deckOptions, historyCountText, historyRows, stateLabel, whereText } from './historyView';
@@ -21,10 +24,10 @@ const books = new Map([
 
 describe('whereText', () => {
 	it('names books, then lessons and search', () => {
-		expect(whereText(item(1, { books: [17, 4], sources: { reader: 3, lesson: 1, search: 2 } }), books)).toBe('《三体》, 《活着》, lessons, search');
+		expect(whereText(item(1, { books: [17, 4], sources: { reader: 3, lesson: 1, search: 2 } }), books)).toBe('《三体》, 《活着》, lessons and search');
 	});
 	it('a book the library no longer has reads "a removed book", once', () => {
-		expect(whereText(item(1, { books: [99, 17, 98] }), books)).toBe('a removed book, 《三体》');
+		expect(whereText(item(1, { books: [99, 17, 98] }), books)).toBe('a removed book and 《三体》');
 	});
 	it('reader lookups without a book say reader; unknown sources say nothing', () => {
 		expect(whereText(item(1, { books: [], sources: { reader: 2 } }), books)).toBe('reader');
@@ -82,7 +85,7 @@ describe('labels', () => {
 		expect(stateLabel('known')).toBe('Known');
 	});
 	it('the add result names created and joined counts', () => {
-		expect(addResultText({ created: 2, joined: 1, skipped: 0, missing: 0 }, 'General')).toBe('Added 2 new cards to General; 1 word joined the deck.');
+		expect(addResultText({ created: 2, joined: 1, skipped: 0, missing: 0 }, 'General')).toBe('Added 2 new cards to General and 1 word joined the deck.');
 		expect(addResultText({ created: 1, joined: 0, skipped: 0, missing: 0 }, 'HSK')).toBe('Added 1 new card to HSK.');
 		expect(addResultText({ created: 0, joined: 0, skipped: 2, missing: 0 }, 'HSK')).toBe('Nothing to add: these words are already in HSK.');
 		expect(addResultText({ created: 0, joined: 0, skipped: 0, missing: 1 }, 'HSK')).toBe('Nothing to add. 1 word is not in the dictionary any more.');
@@ -115,5 +118,17 @@ describe('historyCountText', () => {
 		expect(historyCountText(3, 12, 'nocard')).toBe('3 of 12 words with no card yet');
 		expect(historyCountText(0, 12, 'nocard')).toBe('0 of 12 words with no card yet');
 		expect(historyCountText(1, 1, 'nocard')).toBe('1 of 1 word with no card yet');
+	});
+});
+
+// Lists and book titles follow the interface language (#145): Japanese joins with 、 and quotes titles with 『』.
+describe('in a Japanese interface', () => {
+	afterEach(() => resetCatalogue());
+	it('whereText and addResultText join with 、 and quote titles with 『』', () => {
+		installCatalogue('ja', ja);
+		const where = whereText(item(1, { books: [17, 4], sources: { reader: 3, search: 2 } }), books);
+		expect(where).toContain('『三体』、『活着』');
+		expect(where).not.toMatch(/[,;《]/);
+		expect(addResultText({ created: 2, joined: 1, skipped: 0, missing: 0 }, 'General')).not.toMatch(/[,;]/);
 	});
 });

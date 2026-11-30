@@ -2,15 +2,16 @@
 
 Every user-visible client string comes from a message catalogue; a second interface language is a new catalogue
 file plus a human translation, nothing else (issue #73). This folder is the rule every client (web, Android, the
-Go server's mails) implements identically. Translations are written by people; no machine bulk translation is
-ever committed. Status: final — the format, key scheme, syntax, negotiation, Android conversion, the
+Go server's mails) implements identically. Translations are written by hand (by translator agents under the owner's rules, v0.9.0), each catalogue
+reviewed string by string by two native-teacher agents whose record sits in `docs/i18n/<lang>/REVIEW.md` with the
+glossary, and later by a person; no unreviewed machine translation is ever committed. Status: final — the format, key scheme, syntax, negotiation, Android conversion, the
 interface-language route, the server's mail catalogue, `lang` attributes, locale formatting, API errors by code
 and built-in manifest text (below).
 
 ## Catalogue files
 
 - One flat JSON object per language, keys sorted, values strings: `apps/web/src/lib/i18n/messages/<lang>.json`
-  (`en.json` only today). The web catalogue is the source of truth for every client key; Android converts it
+  (`en.json`, `de.json`, `ja.json`). The web catalogue is the source of truth for every client key; Android converts it
   (below) and keeps Android-only keys under `android.*` in its own file.
 - Optional translator notes: `apps/web/src/lib/i18n/messages/notes.json` (`key → note`, English, never shown).
 - The server's mails: `server/internal/mail/messages/<lang>.json`, same format, keys `mail.<kind>.subject` and
@@ -31,7 +32,7 @@ at most 120 characters. The first segment is one of this closed list:
 <!-- areas:start -->
 `app`, `nav`, `common`, `auth`, `account`, `search`, `entry`, `study`, `flashcards`, `reader`, `journal`,
 `grammar`, `stats`, `weekly`, `goals`, `notes`, `lookups`, `settings`, `admin`, `sources`, `packs`, `pwa`,
-`widgets`, `activity`, `apiError`, `format`, `features`, `milestones`, `scripts`
+`widgets`, `activity`, `apiError`, `format`, `features`, `milestones`, `scripts`, `topics`, `practice`, `courses`
 <!-- areas:end -->
 
 - A key is **stable and never reused**. Changing a message's meaning means a new key; a removed key is appended
@@ -86,12 +87,13 @@ Reference implementation `apps/web/scripts/i18n-android.mjs` (`node scripts/i18n
 
 ## Interface language
 
-Resolution (fixture `negotiate.json`, implemented on the web, on Android and in Go): candidates = the stored
-setting if non-empty, else `navigator.languages` (web), the device list (Android), or `Accept-Language` by
+Resolution (fixture `negotiate.json`, implemented on the web, on Android and in Go): candidates = the setting that
+applies if non-empty (the workspace's own, else the account's: `settings/interface-language.json`, #297), else `navigator.languages` (web), the device list (Android), or `Accept-Language` by
 q-value (server). For each candidate in order: an exact match ignoring case in the supported list; then for a
 `zh` candidate without a script the script is inserted (`zh-TW`, `zh-HK`, `zh-MO` → `zh-Hant`, every other `zh`
 → `zh-Hans`); then trailing subtags are dropped one at a time. First hit wins, spelled as the supported list
-spells it; no hit → `en`. Today the supported list is `["en"]`.
+spells it; no hit → `en`. The supported list is the catalogues that exist: on the web every
+`messages/<tag>.json` (`catalogueLanguages`), `en` first; today `["en", "de", "ja"]`.
 
 Formatting locale (web and Android; `negotiate.json` `formatLocale`): dates and numbers use the interface
 language plus the region of the first device language with the same primary subtag (`en` + `en-GB` → `en-GB`),

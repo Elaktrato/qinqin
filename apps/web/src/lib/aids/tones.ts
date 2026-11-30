@@ -4,7 +4,7 @@
 // darkened or lightened toward the theme's text colour until they read on the panel. Contract: docs/contracts/aids/.
 
 import { t } from '$lib/i18n';
-import { parsePinyin } from '$lib/study/tones';
+import { parsePinyin } from '$lib/exercises/tones';
 import { MIN_TEXT, ratio } from '$lib/theme/contrast';
 import type { ThemeColors } from '$lib/theme/types';
 
@@ -99,7 +99,8 @@ export const TONE_SPECTRUM: readonly string[] = ['#0072b2', '#e69f00', '#009e73'
 
 const channel = (hex: string, i: number): number => parseInt(hex.slice(1 + i * 2, 3 + i * 2), 16);
 
-function mix(from: string, to: string, p: number): string {
+/** mixColor: `from` moved toward `to` by the share `p` (0 to 1), each channel rounded half up. */
+export function mixColor(from: string, to: string, p: number): string {
 	return (
 		'#' +
 		[0, 1, 2]
@@ -112,11 +113,14 @@ function mix(from: string, to: string, p: number): string {
 	);
 }
 
-/** readable: `color` moved toward the theme text in 5% steps until it reads on the panel (the text itself at the end). */
-function readable(color: string, colors: Pick<ThemeColors, 'panel' | 'text'>): string {
+/**
+ * readableOn: `color` moved toward the theme text in 5% steps until it reaches `min` on the panel (the text itself at
+ * the end). Text uses 4.5:1; a line or an edge (grammar diagrams, #276) 3:1.
+ */
+export function readableOn(color: string, colors: Pick<ThemeColors, 'panel' | 'text'>, min = MIN_TEXT): string {
 	for (let step = 0; step <= 20; step++) {
-		const c = step === 20 ? colors.text : mix(color, colors.text, step / 20);
-		if (ratio(c, colors.panel) >= MIN_TEXT) return c;
+		const c = step === 20 ? colors.text : mixColor(color, colors.text, step / 20);
+		if (ratio(c, colors.panel) >= min) return c;
 	}
 	return colors.text;
 }
@@ -126,7 +130,7 @@ function readable(color: string, colors: Pick<ThemeColors, 'panel' | 'text'>): s
  * on the panel; the neutral tone is the theme's muted text colour (or the text colour when muted does not read).
  */
 export function toneColors(colors: Pick<ThemeColors, 'panel' | 'text' | 'muted'>): string[] {
-	const out = TONE_SPECTRUM.map((c) => readable(c, colors));
+	const out = TONE_SPECTRUM.map((c) => readableOn(c, colors));
 	out.push(ratio(colors.muted, colors.panel) >= MIN_TEXT ? colors.muted : colors.text);
 	return out;
 }

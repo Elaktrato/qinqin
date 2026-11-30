@@ -2,6 +2,7 @@ package grammar_test
 
 import (
 	"errors"
+	"fmt"
 	"os"
 	"path/filepath"
 	"strings"
@@ -41,6 +42,18 @@ func TestReadDataValid(t *testing.T) {
 	}
 	if d.Levels[0].SchemeLevels[0].Scheme != "hsk-words" {
 		t.Errorf("schemeLevels = %+v", d.Levels[0].SchemeLevels)
+	}
+}
+
+// TestDiagramDecodes: an example's diagram (#276) is read and kept.
+func TestDiagramDecodes(t *testing.T) {
+	with := strings.Replace(validJSON, `"focus": "吗"`, `"focus": "吗", "diagram": [{"text": "我", "role": "subject"}, {"text": "是", "role": "predicate"}, {"text": "学生", "role": "object"}, {"text": "吗", "role": "particle"}]`, 1)
+	d, err := grammar.ReadData(write(t, with))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := d.Lessons[0].Examples[0].Diagram; len(got) != 4 || got[3] != (grammar.DiagramPart{Text: "吗", Role: "particle"}) {
+		t.Errorf("diagram = %+v", got)
 	}
 }
 
@@ -96,6 +109,9 @@ func TestReadDataRules(t *testing.T) {
 		{"distractor equals focus", `["很", "在"]`, `["很", "吗"]`, "lessons[0].examples[0].distractors[1]"},
 		{"distractor long", `["很", "在"]`, `["很", "` + long(121) + `"]`, "lessons[0].examples[0].distractors[1]"},
 		{"unknown field", `"title": "T"`, `"title": "T", "extra": 1`, "extra"},
+		{"diagram does not cover the text", `"focus": "吗"`, `"focus": "吗", "diagram": [{"text": "我", "role": "subject"}]`, "lessons[0].examples[0].diagram"},
+		{"diagram role unknown", `"focus": "吗"`, `"focus": "吗", "diagram": [{"text": "我是学生吗", "role": "verb"}]`, "lessons[0].examples[0].diagram[0].role"},
+		{"diagram part field unknown", `"focus": "吗"`, `"focus": "吗", "diagram": [{"text": "我是学生吗", "role": "other", "x": 1}]`, "x"},
 	}
 	for _, c := range cases {
 		t.Run(c.name, func(t *testing.T) {
@@ -170,6 +186,61 @@ func TestReadDataRejectsTrailingJSON(t *testing.T) {
 	}
 	if _, err := grammar.ReadData(write(t, validJSON+"\n\n")); err != nil {
 		t.Errorf("trailing whitespace rejected: %v", err)
+	}
+}
+
+// TestSameAs: a lesson may name the same grammar point in other packs
+// ("<packId>:<lessonId>", OpenJLPT plan Task B); absent means none.
+func TestSameAs(t *testing.T) {
+	with := strings.Replace(validJSON, `"title": "T"`, `"title": "T", "sameAs": ["ja-grammar:n5-desu", "other.pack:x-1"]`, 1)
+	d, err := grammar.ReadData(write(t, with))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := d.Lessons[0].SameAs; len(got) != 2 || got[0] != "ja-grammar:n5-desu" {
+		t.Errorf("sameAs = %v", got)
+	}
+	d, err = grammar.ReadData(write(t, validJSON))
+	if err != nil || d.Lessons[0].SameAs != nil {
+		t.Errorf("absent sameAs = %v, %v", d.Lessons[0].SameAs, err)
+	}
+	bad := map[string]string{
+		"no colon":     `["ja-grammar"]`,
+		"two colons":   `["a:b:c"]`,
+		"bad lesson":   `["ja-grammar:N5"]`,
+		"bad pack":     `["ja grammar:n5"]`,
+		"empty lesson": `["ja-grammar:"]`,
+		"duplicate":    `["p:a", "p:a"]`,
+		"too many":     `["p:a", "p:b", "p:c", "p:d", "p:e", "p:f"]`,
+	}
+	for name, list := range bad {
+		_, err := grammar.ReadData(write(t, strings.Replace(validJSON, `"title": "T"`, `"title": "T", "sameAs": `+list, 1)))
+		if !errors.Is(err, pack.ErrInvalidPack) || !strings.Contains(err.Error(), "lessons[0].sameAs") {
+			t.Errorf("%s: err = %v, want a lessons[0].sameAs ErrInvalidPack", name, err)
+		}
+	}
+}
+
+// TestLessonLimit: a pack holds up to 1,000 lessons (OpenJLPT's grammar has 526).
+func TestLessonLimit(t *testing.T) {
+	build := func(n int) string {
+		var b strings.Builder
+		b.WriteString(`{"levels": [{"id": "l", "name": "L"}], "lessons": [`)
+		for i := 0; i < n; i++ {
+			if i > 0 {
+				b.WriteString(",")
+			}
+			fmt.Fprintf(&b, `{"id": "l%d", "level": "l", "title": "T", "summary": "S", "body": ["B"],
+			  "examples": [{"id": "e%d", "text": "x", "translation": "y"}]}`, i, i)
+		}
+		b.WriteString("]}")
+		return b.String()
+	}
+	if _, err := grammar.ReadData(write(t, build(1000))); err != nil {
+		t.Errorf("1000 lessons: %v", err)
+	}
+	if _, err := grammar.ReadData(write(t, build(1001))); err == nil || !strings.Contains(err.Error(), "lessons: 1001 lessons") {
+		t.Errorf("1001 lessons: err = %v", err)
 	}
 }
 

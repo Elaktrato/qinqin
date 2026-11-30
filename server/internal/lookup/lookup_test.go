@@ -151,13 +151,18 @@ func hanashi(withVs bool) string {
 }
 
 // homophones is 40 nouns read こう, for the result cap.
+// homophones are 40 words read こう, written with the first 40 jōyō kanji
+// by code point (a kanji outside the table would be shown in kana, #350).
 func homophones() string {
 	var b strings.Builder
 	for i := 0; i < 40; i++ {
-		fmt.Fprintf(&b, "<entry>\n<ent_seq>%d</ent_seq>\n<k_ele><keb>%c</keb></k_ele>\n<r_ele><reb>こう</reb></r_ele>\n<sense><pos>&n;</pos><gloss>kou %d</gloss></sense>\n</entry>\n", 2900000+i, rune(0x5400+i), i)
+		fmt.Fprintf(&b, "<entry>\n<ent_seq>%d</ent_seq>\n<k_ele><keb>%c</keb></k_ele>\n<r_ele><reb>こう</reb></r_ele>\n<sense><pos>&n;</pos><gloss>kou %d</gloss></sense>\n</entry>\n", 2900000+i, homophone(i), i)
 	}
 	return b.String()
 }
+
+// homophone is the written form of homophones' i-th word.
+func homophone(i int) rune { return []rune(lexicon.JoyoKanji())[i] }
 
 // zhLines is CC-CEDICT: traditional, simplified, [pinyin], /glosses/.
 const zhLines = `學習 学习 [xue2 xi2] /to learn/to study/
@@ -551,7 +556,7 @@ func TestResultsCapped(t *testing.T) {
 		t.Errorf("results = %d, want %d", len(rs), lookup.MaxEntries)
 	}
 	// All tie up to the headword: the lowest code points survive the cap.
-	if rs[0].Term != string(rune(0x5400)) || rs[29].Term != string(rune(0x5400+29)) {
+	if rs[0].Term != string(homophone(0)) || rs[29].Term != string(homophone(29)) {
 		t.Errorf("first/last = %s/%s", rs[0].Term, rs[29].Term)
 	}
 }

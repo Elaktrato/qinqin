@@ -248,8 +248,24 @@
 		"access": "public"
 	},
 	{
+		"pattern": "GET /api/courses",
+		"access": "user"
+	},
+	{
+		"pattern": "GET /api/courses/{id}",
+		"access": "user"
+	},
+	{
 		"pattern": "GET /api/dictionaries",
 		"access": "public"
+	},
+	{
+		"pattern": "GET /api/dictionaries/{id}/media",
+		"access": "user"
+	},
+	{
+		"pattern": "GET /api/drills/counters",
+		"access": "user"
 	},
 	{
 		"pattern": "GET /api/entries/{id}",
@@ -258,6 +274,10 @@
 	{
 		"pattern": "GET /api/entries/{id}/chars",
 		"access": "public"
+	},
+	{
+		"pattern": "GET /api/entries/{id}/compounds",
+		"access": "user"
 	},
 	{
 		"pattern": "GET /api/entries/{id}/examples",
@@ -288,10 +308,6 @@
 		"access": "public"
 	},
 	{
-		"pattern": "GET /api/grammar/progress",
-		"access": "user"
-	},
-	{
 		"pattern": "GET /api/grammar/{pack}/{lesson}",
 		"access": "public"
 	},
@@ -301,6 +317,10 @@
 	},
 	{
 		"pattern": "GET /api/images/entries/{id}",
+		"access": "user"
+	},
+	{
+		"pattern": "GET /api/images/reports",
 		"access": "user"
 	},
 	{
@@ -316,11 +336,19 @@
 		"access": "user"
 	},
 	{
+		"pattern": "GET /api/journal/conversations/{id}/followups",
+		"access": "user"
+	},
+	{
 		"pattern": "GET /api/journal/entries",
 		"access": "user"
 	},
 	{
 		"pattern": "GET /api/journal/entries/{id}",
+		"access": "user"
+	},
+	{
+		"pattern": "GET /api/journal/entries/{id}/followups",
 		"access": "user"
 	},
 	{
@@ -365,6 +393,10 @@
 	},
 	{
 		"pattern": "GET /api/library/books/{id}/highlights",
+		"access": "user"
+	},
+	{
+		"pattern": "GET /api/library/graded",
 		"access": "user"
 	},
 	{
@@ -668,6 +700,14 @@
 		"access": "public"
 	},
 	{
+		"pattern": "POST /api/drills/conjugation/words",
+		"access": "user"
+	},
+	{
+		"pattern": "POST /api/drills/measure-words/words",
+		"access": "user"
+	},
+	{
 		"pattern": "POST /api/entries/bases",
 		"access": "user"
 	},
@@ -688,15 +728,23 @@
 		"access": "user"
 	},
 	{
+		"pattern": "POST /api/entries/{id}/sentences/{sentenceId}/translation/ai",
+		"access": "user"
+	},
+	{
 		"pattern": "POST /api/events/batch",
 		"access": "user"
 	},
 	{
-		"pattern": "POST /api/grammar/progress",
+		"pattern": "POST /api/images/reports",
 		"access": "user"
 	},
 	{
 		"pattern": "POST /api/journal/conversations",
+		"access": "user"
+	},
+	{
+		"pattern": "POST /api/journal/conversations/{id}/followups/ask",
 		"access": "user"
 	},
 	{
@@ -705,6 +753,10 @@
 	},
 	{
 		"pattern": "POST /api/journal/conversations/{id}/turn",
+		"access": "user"
+	},
+	{
+		"pattern": "POST /api/journal/entries/{id}/followups/ask",
 		"access": "user"
 	},
 	{
@@ -732,6 +784,10 @@
 		"access": "user"
 	},
 	{
+		"pattern": "POST /api/library/read-next",
+		"access": "user"
+	},
+	{
 		"pattern": "POST /api/library/sources/{source}/import",
 		"access": "user"
 	},
@@ -753,6 +809,10 @@
 	},
 	{
 		"pattern": "POST /api/segment",
+		"access": "user"
+	},
+	{
+		"pattern": "POST /api/study/eligibility",
 		"access": "user"
 	},
 	{
@@ -784,11 +844,23 @@
 		"access": "user"
 	},
 	{
+		"pattern": "PUT /api/entries/{id}/sentences/{sentenceId}/translation",
+		"access": "user"
+	},
+	{
 		"pattern": "PUT /api/features/{id}",
 		"access": "user"
 	},
 	{
+		"pattern": "PUT /api/journal/conversations/{id}/followups/marks",
+		"access": "user"
+	},
+	{
 		"pattern": "PUT /api/journal/entries/{id}",
+		"access": "user"
+	},
+	{
+		"pattern": "PUT /api/journal/entries/{id}/followups/marks",
 		"access": "user"
 	},
 	{

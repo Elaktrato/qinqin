@@ -2,8 +2,8 @@
 
 import { API_ERROR_KEYS, apiErrorText } from '$lib/api/apiErrors';
 import { t, type MessageKey } from '$lib/i18n';
-import { formatNumber } from '$lib/i18n/format';
-import { PENDING_REVIEWS_KEY } from '$lib/study/events';
+import { formatList, formatNumber } from '$lib/i18n/format';
+import { PENDING_REVIEWS_KEY } from '$lib/studycore/events';
 
 export interface Counts {
 	workspaces: number;
@@ -57,7 +57,7 @@ export function countsLine(c: Counts): string {
 		[c.sentences, 'account.backup.countSentences']
 	];
 	const out = parts.filter(([n]) => n > 0).map(([n, key]) => t(key, { count: n }));
-	return out.length ? out.join(', ') : t('account.backup.nothing');
+	return out.length ? formatList(out) : t('account.backup.nothing');
 }
 
 export function replaceSentence(r: Report): string {
@@ -78,7 +78,7 @@ export function unresolvedLines(r: Report): string[] {
 			notes ? t('account.backup.entryNotes', { count: notes }) : ''
 		].filter(Boolean);
 		const word = e.written || t('account.backup.unknownWord');
-		return bits.length ? `${word} (${bits.join(', ')})` : word;
+		return bits.length ? t('account.backup.unresolvedWord', { word, details: formatList(bits) }) : word;
 	});
 	const more = r.unresolved.entryCount - r.unresolved.entries.length;
 	if (more > 0) lines.push(t('account.backup.more', { count: formatNumber(more) }));

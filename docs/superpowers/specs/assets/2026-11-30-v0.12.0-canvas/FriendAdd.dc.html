@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Add a friend</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&amp;family=Noto+Sans+SC:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+input::placeholder,textarea::placeholder{color:inherit;opacity:.55}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: {{c.dim}}; color: {{c.text}}; font-family: Figtree, system-ui, sans-serif; overflow: hidden">
+  <a href="CommunityFriends.dc.html" aria-label="Close" style="position: absolute; inset: 0"></a>
+  <section role="dialog" aria-label="Add a friend" style="position: absolute; left: 0; right: 0; bottom: 0; height: 72%; box-sizing: border-box; border-radius: 28px 28px 0 0; background: {{c.page}}; box-shadow: 0 -12px 40px rgba(32,21,51,0.18); padding: 10px 20px 22px 20px; display: flex; flex-direction: column">
+    <div style="align-self: center; width: 40px; height: 5px; border-radius: 3px; background: {{c.line}}"></div>
+    <span style="margin-top: 14px; font-size: 19px; font-weight: 800">Add a friend</span>
+    <div style="display: flex; align-items: center; gap: 10px; margin-top: 10px; border-bottom: 1.5px solid {{c.accent}}">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{c.muted}}" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM20 20l-4.8-4.8"></path></svg>
+      <label for="who" style="position: absolute; width: 1px; height: 1px; overflow: hidden">Exact user name or email</label>
+      <input id="who" placeholder="Exact user name or email" value="" style="flex-grow: 1; height: 46px; border: none; background: transparent; color: {{c.text}}; font: inherit; font-size: 16px; outline: none; padding: 0">
+    </div>
+    <p style="margin: 6px 0 0 0; font-size: 12px; color: {{c.muted}}">Only an exact match is found, so nobody can browse the list of users.</p>
+    <h2 style="margin: 22px 0 0 0; padding-bottom: 8px; border-bottom: 1px solid {{c.line}}; font-size: 12px; font-weight: 700; color: {{c.muted}}; text-transform: uppercase; letter-spacing: 0.06em">From your groups</h2>
+    <sc-for list="{{people}}" as="p" hint-placeholder-count="3">
+      <div style="display: flex; align-items: center; gap: 12px; padding: 12px 0">
+        <span style="width: 36px; height: 36px; border-radius: 18px; background: {{p.tint}}; color: {{p.ink}}; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 800">{{p.initial}}</span>
+        <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 1px"><span style="font-size: 15px; font-weight: 700">{{p.name}}</span><span style="font-size: 12px; color: {{c.muted}}">{{p.where}}</span></span>
+        <button onClick="{{p.send}}" style="height: 40px; padding: 0 6px; border: none; background: transparent; color: {{p.color}}; font: inherit; font-size: 14px; font-weight: 800">{{p.action}}</button>
+      </div>
+    </sc-for>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["day","night"],"default":"day"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { sent: { Jonas: true } };
+  }
+  renderVals() {
+    const theme = this.props.theme ?? 'day';
+    const night = theme === 'night';
+    const c = night
+      ? { page: '#201533', dim: 'rgba(10,6,20,0.55)', line: '#1e579c', hair: 'rgba(174,187,219,0.16)', soft: '#252446', text: '#ffffff', muted: '#aebbdb', accent: '#0ce6f2', onAccent: '#201533', good: '#7fd8b0', gold: '#ffd166', off: '#3a3960' }
+      : { page: '#ffffff', dim: 'rgba(32,21,51,0.35)', line: '#c6e2ee', hair: '#e8f3f8', soft: '#eef9fd', text: '#201533', muted: '#4b4d73', accent: '#0077b3', onAccent: '#ffffff', good: '#2e8b6f', gold: '#c99a10', off: '#d5e3ea' };
+    const P = night
+      ? [['#203562', '#7ab8ff'], ['#3b2a66', '#b69cff'], ['#1d4a45', '#7fd8b0'], ['#4a1d3b', '#ff7ab8']]
+      : [['#cfe9f5', '#1e579c'], ['#e6dcfb', '#6b3fd6'], ['#d7f1e3', '#0b6b47'], ['#f8dceb', '#a3195f']];
+    const face = (initial, i) => ({ initial, tint: P[i % 4][0], ink: P[i % 4][1] });
+    const radio = (key, id) => ({ checked: this.state[key] === id ? 'true' : 'false', ring: this.state[key] === id ? c.accent : c.line, dot: this.state[key] === id ? c.accent : 'transparent', weight: this.state[key] === id ? 700 : 500, pick: () => this.setState({ [key]: id }) });
+    const sw = (key) => { const on = !!this.state[key]; return { checked: on ? 'true' : 'false', track: on ? c.accent : c.off, knob: on ? c.onAccent : c.page, side: on ? 'flex-end' : 'flex-start', toggle: () => this.setState({ [key]: !on }) }; };
+    const sent = this.state.sent;
+    return {
+      theme, c,
+      people: [['Ana', 'Book club', 3], ['Jonas', 'Book club', 2], ['Kai', 'Chinese evening class', 1]].map(([name, where, i]) => ({
+        name, where, ...face(name[0], i), action: sent[name] ? 'Sent' : 'Add', color: sent[name] ? c.muted : c.accent,
+        send: () => this.setState({ sent: { ...sent, [name]: true } })
+      }))
+    };
+  }
+}
+</script>
+</body>
+</html>

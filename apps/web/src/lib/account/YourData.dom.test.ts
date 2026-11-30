@@ -75,7 +75,7 @@ describe('YourData', () => {
 		render(YourData, { props: { reload, storage }, context: ctx.context });
 		await choose();
 		expect(api.uploadRestore).toHaveBeenCalled();
-		expect(await screen.findByText(/replace everything you have now: 3 workspaces, 9,876 study events/)).toBeTruthy();
+		expect(await screen.findByText(/replace everything you have now: 3 workspaces and 9,876 study events/)).toBeTruthy();
 		expect(screen.getByText(/From the backup \(made 2026-11-15\): 2 workspaces/)).toBeTruthy();
 		const restore = screen.getByRole('button', { name: 'Restore' }) as HTMLButtonElement;
 		expect(restore.disabled).toBe(true);

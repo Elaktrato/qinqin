@@ -253,3 +253,28 @@ func TestTypedCollectionsOverHTTP(t *testing.T) {
 		}
 	}
 }
+
+// Every card kind of rows.CardKinds can be stored and pulled (#184: the
+// table's own list of kinds missed `read` until migration 061).
+func TestPushStoresEveryCardKind(t *testing.T) {
+	ctx := context.Background()
+	sqlDB := dbtest.Open(t)
+	alice := newUser(t, sqlDB, "alice")
+	ws := newWorkspace(t, sqlDB, alice)
+	at := time.Now().UTC().Add(-time.Minute)
+	kinds := []string{"vocab", "sentence", "writing", "tone", "reverse", "cloze", "read"}
+	var items []json.RawMessage
+	for _, k := range kinds {
+		row := strings.Replace(string(typedItem("cards", ws, "c-"+k+"-1201", at)), `"kind":"vocab"`, `"kind":"`+k+`"`, 1)
+		row = strings.Replace(row, `"sentenceId":null`, `"sentenceId":77`, 1)
+		items = append(items, json.RawMessage(row))
+	}
+	res, err := chinsync.Push(ctx, sqlDB, alice, typedBody("cards", items...))
+	if err != nil || res.DataAccepted != len(kinds) {
+		t.Fatalf("push = %+v, %v; want %d accepted", res, err, len(kinds))
+	}
+	d, err := pullDelta(ctx, sqlDB, alice, false, map[string]bool{"cards": true})
+	if err != nil || len(d.Cards) != len(kinds) {
+		t.Fatalf("pull = %d cards, %v", len(d.Cards), err)
+	}
+}

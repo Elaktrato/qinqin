@@ -1,0 +1,15 @@
+overlaps.tsv (which OpenJLPT grammar point teaches the same point as which lesson of qinqin's ja-grammar pack) and
+pin.json (the OpenJLPT commit and the SHA-256 of the grammar files the pack is built from) were written for qinqin by
+the project and are released under the Creative Commons Attribution 4.0 International licence (CC BY 4.0): credit
+"qinqin contributors, CC BY 4.0 — https://github.com/Elaktrato/qinqin". The full legal code is
+plugins/data/ja-lemma/LICENSE. They hold ids and hashes only, no OpenJLPT text.
+
+corrections.json (qinqin's corrections of OpenJLPT translations) quotes the OpenJLPT translations it replaces and is
+therefore shared under CC BY-SA 4.0, like the pack: credit "Grammar points from OpenJLPT
+(https://github.com/evanclan/OpenJLPT), OpenJLPT contributors, CC BY-SA 4.0; corrections by qinqin contributors". The
+legal code is plugins/data/ja-grammar-openjlpt/LICENSE.
+
+scripts/build-openjlpt-grammar.mjs reads them with an OpenJLPT checkout (--openjlpt <dir>, never committed) to build
+plugins/data/ja-grammar-openjlpt, which is CC BY-SA 4.0 (OpenJLPT's licence).
+Review state: overlaps.tsv curated by two agents and reviewed by two native-Japanese teacher agents (2026-11-30);
+not yet reviewed by a person.

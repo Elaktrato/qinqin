@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Import</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&amp;family=Noto+Sans+SC:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: {{c.page}}; color: {{c.text}}; font-family: Figtree, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+  <header style="display: flex; align-items: center; gap: 4px; height: 56px; padding: 0 4px">
+    <a href="Read.dc.html" aria-label="Back to Read" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: {{c.text}}">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
+    </a>
+    <span style="font-size: 18px; font-weight: 700">Import</span>
+  </header>
+
+  <main style="flex-grow: 1; display: flex; flex-direction: column; padding: 0 20px 20px 20px">
+    <h2 style="margin: 8px 0 0 0; padding-bottom: 8px; border-bottom: 1px solid {{c.line}}; font-size: 12px; font-weight: 700; color: {{c.muted}}; text-transform: uppercase; letter-spacing: 0.06em">Your own text</h2>
+    <sc-for list="{{own}}" as="o" hint-placeholder-count="3">
+      <a href="{{o.href}}" style="display: flex; align-items: center; gap: 14px; min-height: 64px; border-bottom: 1px solid {{c.hair}}; color: {{c.text}}; text-decoration: none">
+        <span style="width: 40px; height: 40px; border-radius: 13px; background: {{c.soft}}; color: {{c.accent}}; display: flex; align-items: center; justify-content: center">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{o.icon}}"></path></svg>
+        </span>
+        <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px">
+          <span style="font-size: 16px; font-weight: 700">{{o.label}}</span>
+          <span style="font-size: 13px; color: {{c.muted}}">{{o.detail}}</span>
+        </span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{c.muted}}" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+      </a>
+    </sc-for>
+
+    <h2 style="margin: 26px 0 0 0; padding-bottom: 8px; border-bottom: 1px solid {{c.line}}; font-size: 12px; font-weight: 700; color: {{c.muted}}; text-transform: uppercase; letter-spacing: 0.06em">Free libraries</h2>
+    <sc-for list="{{libraries}}" as="l" hint-placeholder-count="2">
+      <a href="Read.dc.html" style="display: flex; align-items: center; gap: 14px; min-height: 64px; border-bottom: 1px solid {{c.hair}}; color: {{c.text}}; text-decoration: none">
+        <span lang="{{l.lang}}" style="width: 40px; height: 40px; border-radius: 13px; background: {{c.soft}}; color: {{c.accent}}; display: flex; align-items: center; justify-content: center; font-family: 'Noto Sans SC', sans-serif; font-size: 18px; font-weight: 700">{{l.mark}}</span>
+        <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px">
+          <span style="font-size: 16px; font-weight: 700">{{l.label}}</span>
+          <span style="font-size: 13px; color: {{c.muted}}">{{l.detail}}</span>
+        </span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{c.muted}}" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+      </a>
+    </sc-for>
+
+    <p style="margin: 22px 0 0 0; font-size: 13px; line-height: 1.5; color: {{c.muted}}">Imported texts stay on your server and are only visible to you.</p>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["day","night"],"default":"day"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const theme = this.props.theme ?? 'day';
+    const c = theme === 'night'
+      ? { page: '#201533', soft: '#252446', line: '#1e579c', hair: 'rgba(174,187,219,0.16)', text: '#ffffff', muted: '#aebbdb', accent: '#0ce6f2' }
+      : { page: '#ffffff', soft: '#eef9fd', line: '#c6e2ee', hair: '#e8f3f8', text: '#201533', muted: '#4b4d73', accent: '#0077b3' };
+    return {
+      theme, c,
+      own: [
+        { label: 'Paste text', detail: 'From anywhere you copied it', href: 'ImportConfirm.dc.html', icon: 'M8 4h8v3H8zM6 6H5v15h14V6h-1M9 12h6M9 16h4' },
+        { label: 'A file', detail: 'epub, txt, or subtitles (srt, vtt)', href: 'ImportConfirm.dc.html', icon: 'M6 3h8l4 4v14H6zM14 3v4h4M12 11v6M9.5 14.5L12 17l2.5-2.5' },
+        { label: 'A web page', detail: 'Paste a link; the article text is kept', href: 'ImportConfirm.dc.html', icon: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18' }
+      ],
+      libraries: [
+        { label: 'Aozora Bunko', detail: 'Japanese classics, public domain', mark: '青', lang: 'ja' },
+        { label: 'Project Gutenberg', detail: 'Chinese classics, public domain', mark: '书', lang: 'zh-Hans' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

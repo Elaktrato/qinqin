@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dictionary</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&amp;family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Serif+SC:wght@500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: {{c.chrome}}; color: {{c.text}}; font-family: Figtree, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+  <dc-import name="TopBar" title="Dictionary" theme="{{theme}}" hint-size="390px,64px"></dc-import>
+
+  <main style="flex-grow: 1; display: flex; flex-direction: column; gap: 14px; padding: 4px 16px 16px 16px">
+    <div style="display: flex; align-items: center; gap: 8px; height: 56px; padding: 0 8px 0 16px; border-radius: 20px; background: {{c.panel}}; border: 2px solid {{c.accent}}">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{{c.muted}}" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM20 20l-4.8-4.8"></path></svg>
+      <label for="q" style="position: absolute; width: 1px; height: 1px; overflow: hidden">Search</label>
+      <input id="q" value="guxiang" style="flex-grow: 1; min-width: 0; border: none; outline: none; background: transparent; color: {{c.text}}; font: inherit; font-size: 17px">
+      <a href="DictionaryDraw.dc.html" aria-label="Draw a character" style="width: 44px; height: 44px; border: none; border-radius: 14px; background: {{c.raised}}; color: {{c.accent}}; display: flex; align-items: center; justify-content: center">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4-1 10-10-3-3L5 16zM14 7l3 3"></path></svg>
+      </a>
+    </div>
+
+    <div role="tablist" aria-label="Show" style="display: flex; border-bottom: 1px solid {{c.line}}; margin-top: -4px">
+      <sc-for list="{{filters}}" as="f" hint-placeholder-count="4">
+        <button role="tab" aria-selected="{{f.selected}}" onClick="{{f.pick}}" style="flex-grow: 1; height: 44px; margin-bottom: -1px; border: none; border-bottom: 2.5px solid {{f.border}}; background: transparent; color: {{f.color}}; font: inherit; font-size: 14px; font-weight: {{f.weight}}">{{f.label}}</button>
+      </sc-for>
+    </div>
+
+    <h2 style="margin: 6px 0 0 0; padding-bottom: 8px; border-bottom: 1px solid {{c.line}}; font-size: 12px; font-weight: 700; color: {{c.muted}}; text-transform: uppercase; letter-spacing: 0.06em">Words · 3</h2>
+    <div style="display: flex; flex-direction: column; margin-top: -14px; background: {{c.panel}}; overflow: hidden">
+      <sc-for list="{{results}}" as="r" hint-placeholder-count="4">
+        <a href="{{r.href}}" style="display: flex; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px solid {{c.raised}}; color: {{c.text}}; text-decoration: none">
+          <span lang="zh-Hans" style="min-width: 64px; font-family: 'Noto Sans SC', sans-serif; font-size: 26px; font-weight: 500">{{r.word}}</span>
+          <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 3px; min-width: 0">
+            <span style="font-size: 15px; font-weight: 700; color: {{c.accent}}">{{r.reading}}</span>
+            <span style="font-size: 14px; color: {{c.muted}}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{r.gloss}}</span>
+            <span style="display: flex; gap: 5px; margin-top: 3px; overflow: hidden">
+              <sc-for list="{{r.tags}}" as="t" hint-placeholder-count="2">
+                <span style="flex-shrink: 0; padding: 0 7px; border-radius: 9px; border: 1.5px solid {{t.border}}; color: {{t.color}}; font-size: 11px; font-weight: 700; line-height: 16px">{{t.text}}</span>
+              </sc-for>
+            </span>
+          </span>
+          <svg width="30" height="30" viewBox="0 0 30 30" role="img" aria-label="{{r.aria}}" style="flex-shrink: 0">
+            <circle cx="15" cy="15" r="11.5" fill="none" stroke="{{c.hair}}" stroke-width="3.5"></circle>
+            <circle cx="15" cy="15" r="11.5" fill="none" stroke="{{r.stage}}" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="{{r.dash}}" transform="rotate(-90 15 15)"></circle>
+          </svg>
+        </a>
+      </sc-for>
+    </div>
+    <div style="margin-top: auto; display: flex; justify-content: space-between; padding-top: 10px; border-top: 1px solid {{c.raised}}; font-size: 14px; font-weight: 700">
+      <a href="SearchParts.dc.html" style="min-height: 44px; display: flex; align-items: center; color: {{c.accent}}; text-decoration: none">Find by parts</a>
+      <a href="Lookups.dc.html" style="min-height: 44px; display: flex; align-items: center; color: {{c.accent}}; text-decoration: none">Looked up</a>
+      <a href="SearchAll.dc.html" style="min-height: 44px; display: flex; align-items: center; color: {{c.accent}}; text-decoration: none">Your journal and books</a>
+    </div>
+  </main>
+
+  <dc-import name="TabBar" current="dictionary" theme="{{theme}}" hint-size="390px,84px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["day","night"],"default":"day"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { tab: 'All' };
+  }
+  renderVals() {
+    const theme = this.props.theme ?? 'day';
+    const c = theme === 'night'
+      ? { chrome: '#201533', panel: '#201533', raised: '#203562', hair: 'rgba(174,187,219,0.2)', line: '#1e579c', text: '#ffffff', muted: '#aebbdb', accent: '#0ce6f2', good: '#5fe39a' }
+      : { chrome: '#ffffff', panel: '#ffffff', raised: '#eef6fa', hair: '#e3eff5', line: '#c6e2ee', text: '#201533', muted: '#4b4d73', accent: '#0077b3', good: '#0b8457' };
+    const tab = this.state.tab;
+    const f = (label) => { const on = tab === label; return { label, selected: on ? 'true' : 'false', border: on ? c.accent : 'transparent', color: on ? c.accent : c.muted, weight: on ? 700 : 600, pick: () => this.setState({ tab: label }) }; };
+    const cramp = theme === 'night' ? ['rgba(12,230,242,0.36)', '#0ce6f2'] : ['rgba(0,119,179,0.38)', '#0077b3'];
+    c.grid = theme === 'night' ? 'rgba(255,255,255,0.14)' : 'rgba(32,21,51,0.12)';
+    return {
+      theme, c,
+      chars: [
+        { glyph: '故', reading: 'gù', pct: '86%', stage: cramp[1], aria: '故, character: mature, 86 percent' },
+        { glyph: '乡', reading: 'xiāng', pct: '32%', stage: cramp[0], aria: '乡, character: learning, 32 percent' }
+      ],
+      filters: [f('All'), f('Words'), f('Characters'), f('My notes')],
+      results: [
+        ['故乡', 'gùxiāng', 'hometown; native place', ['HSK 3', '#2,140', 'noun', 'In 2 decks', 'Note'], 0.74, 3],
+        ['古巷', 'gǔxiàng', 'old lane; ancient alley', ['#31,870', 'noun'], 0, -1],
+        ['鼓响', 'gǔxiǎng', 'sound of a drum', ['#44,012'], 0, -1]
+      ].map(([word, reading, gloss, allTags, pct, stage]) => {
+        // At most three tags in a row; the rest fold into "+n". Your own tags (decks, notes) use the accent outline.
+        const mine = (t) => t.startsWith('In ') || t === 'Note';
+        // The level tag always comes first, whatever order the data has; then frequency, word kind, your own tags.
+        const rank = (t) => /^(HSK|JLPT|N[1-5]|TOCFL|CEFR|≈)/.test(t) ? 0 : t.startsWith('#') ? 1 : mine(t) ? 3 : 2;
+        allTags = [...allTags].sort((a, b) => rank(a) - rank(b));
+        const shown = allTags.slice(0, 3).map((text) => ({ text, border: mine(text) ? c.accent : c.line, color: mine(text) ? c.accent : c.muted }));
+        if (allTags.length > 3) shown.push({ text: `+${allTags.length - 3}`, border: 'transparent', color: c.muted });
+        const tags = shown;
+        const ramp = theme === 'night'
+          ? ['rgba(12,230,242,0.36)', 'rgba(12,230,242,0.36)', 'rgba(12,230,242,0.62)', '#0ce6f2', '#e8fdff']
+          : ['rgba(0,119,179,0.38)', 'rgba(0,119,179,0.38)', 'rgba(0,119,179,0.65)', '#0077b3', '#203562'];
+        const len = 2 * Math.PI * 11.5;
+        const names = ['New', 'Learning', 'Young', 'Mature', 'Mastered'];
+        return {
+          word, reading, gloss, tags,
+          href: allTags.includes('character') ? 'Character.dc.html' : 'Entry.dc.html',
+          stage: stage < 0 ? 'transparent' : ramp[stage],
+          dash: `${(pct * len).toFixed(1)} ${len.toFixed(1)}`,
+          aria: stage < 0 ? 'Not studied' : `${names[stage]}, ${Math.round(pct * 100)} percent`
+        };
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -6,6 +6,7 @@ import (
 	"encoding/hex"
 	"errors"
 	"fmt"
+	"log"
 	"net/http"
 	"strings"
 	"time"
@@ -88,15 +89,16 @@ func Authenticate(r *http.Request, sqlDB *sql.DB) (*Principal, error) {
 	var admin, must int
 	var email, verified sql.NullString
 	var mustAfter sql.NullInt64
+	var lastUsed string
 	err := sqlDB.QueryRowContext(r.Context(), `
 		SELECT users.id, users.username, users.admin, users.email, users.email_verified_at,
 		       users.must_change_password, users.must_change_after, users.created_at,
-		       sessions.id, sessions.level
+		       sessions.id, sessions.level, sessions.last_used_at
 		FROM sessions JOIN users ON users.id = sessions.user_id
 		WHERE sessions.token_hash = ? AND users.disabled_at IS NULL AND sessions.last_used_at > ?`,
 		hashToken(token), at.Add(-SessionIdle).Format(time.RFC3339)).Scan(
 		&p.User.ID, &p.User.Username, &admin, &email, &verified, &must, &mustAfter, &p.User.CreatedAt,
-		&p.SessionID, &p.Level)
+		&p.SessionID, &p.Level, &lastUsed)
 	if errors.Is(err, sql.ErrNoRows) {
 		return nil, nil
 	}
@@ -110,10 +112,18 @@ func Authenticate(r *http.Request, sqlDB *sql.DB) (*Principal, error) {
 		p.User.Email = &email.String
 	}
 	p.TemporarySession = p.User.MustChangePassword && mustAfter.Valid && p.SessionID > mustAfter.Int64
+	// A read that sees a recent stamp writes nothing, and a due touch that
+	// cannot write (another writer holds the lock, as a pack import does for
+	// minutes) is skipped: the stamp only bounds the idle expiry, which a
+	// later request moves on.
+	cutoff := at.Add(-lastUsedEvery).Format(time.RFC3339)
+	if lastUsed >= cutoff {
+		return &p, nil
+	}
 	if _, err := sqlDB.ExecContext(r.Context(),
 		`UPDATE sessions SET last_used_at = ? WHERE id = ? AND last_used_at < ?`,
-		at.Format(time.RFC3339), p.SessionID, at.Add(-lastUsedEvery).Format(time.RFC3339)); err != nil {
-		return nil, fmt.Errorf("touch session: %w", err)
+		at.Format(time.RFC3339), p.SessionID, cutoff); err != nil {
+		log.Printf("auth: session %d: last use not recorded: %v", p.SessionID, err)
 	}
 	return &p, nil
 }

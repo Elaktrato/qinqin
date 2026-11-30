@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Entry: 故乡</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&amp;family=Noto+Sans+SC:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: {{c.page}}; color: {{c.text}}; font-family: Figtree, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+  <header style="display: flex; align-items: center; height: 56px; padding: 0 4px">
+    <a href="Dictionary.dc.html" aria-label="Back to results" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: {{c.text}}">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
+    </a>
+    <span style="flex-grow: 1"></span>
+    <sc-for list="{{tools}}" as="t" hint-placeholder-count="3">
+      <button aria-label="{{t.label}}" style="width: 44px; height: 44px; border: none; background: transparent; color: {{c.muted}}; display: flex; align-items: center; justify-content: center">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg>
+      </button>
+    </sc-for>
+  </header>
+
+  <main style="flex-grow: 1; display: flex; flex-direction: column; padding: 0 24px">
+    <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; padding-top: 4px">
+      <span lang="zh-Hans" style="display: flex; font-family: 'Noto Sans SC', sans-serif; font-size: 58px; font-weight: 500; line-height: 1.1">
+        <sc-for list="{{chars}}" as="k" hint-placeholder-count="2">
+          <a href="Character.dc.html" aria-label="{{k.aria}}" style="color: {{c.text}}; text-decoration: underline dotted {{c.line}}; text-underline-offset: 10px; text-decoration-thickness: 2px">{{k.glyph}}</a>
+        </sc-for>
+      </span>
+      <a href="CharStats.dc.html" aria-label="Mastery 74 percent, mature. Open stats" style="display: flex; flex-direction: column; align-items: center; gap: 2px; margin-bottom: 6px; text-decoration: none">
+        <svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true">
+          <circle cx="28" cy="28" r="23" fill="none" stroke="{{c.hair}}" stroke-width="6"></circle>
+          <circle cx="28" cy="28" r="23" fill="none" stroke="{{c.stage}}" stroke-width="6" stroke-linecap="round" stroke-dasharray="106.9 144.5" transform="rotate(-90 28 28)"></circle>
+          <text x="28" y="33" text-anchor="middle" font-family="Figtree, sans-serif" font-size="14" font-weight="800" fill="{{c.text}}">74%</text>
+        </svg>
+        <span style="font-size: 11px; font-weight: 700; color: {{c.muted}}">Mature</span>
+      </a>
+    </div>
+    <div style="display: flex; align-items: center; gap: 10px; margin-top: 6px">
+      <span style="font-size: 20px; font-weight: 700; color: {{c.accent}}">gùxiāng</span>
+      <span style="padding: 1px 9px; border-radius: 11px; border: 1.5px solid {{c.line}}; color: {{c.muted}}; font-size: 12px; font-weight: 600">≈ HSK 3</span>
+    </div>
+
+    <span style="margin-top: 16px; font-size: 11px; font-weight: 700; color: {{c.muted}}; text-transform: uppercase; letter-spacing: 0.06em">CC-CEDICT</span>
+    <ol style="margin: 4px 0 0 0; padding: 0 0 0 20px; display: flex; flex-direction: column; gap: 2px; font-size: 18px; line-height: 1.45">
+      <li>hometown; native place</li>
+      <li>birthplace</li>
+    </ol>
+    <span style="margin-top: 10px; font-size: 11px; font-weight: 700; color: {{c.muted}}; text-transform: uppercase; letter-spacing: 0.06em">My grammar notes</span>
+    <span style="margin-top: 2px; font-size: 15px; line-height: 1.45">Literary; often after 回到, 想念, 离开</span>
+    <span style="margin-top: 6px; font-size: 13px; color: {{c.muted}}">Wiktionary (Chinese): 1 more meaning · <a href="EntrySuggest.dc.html" style="color: {{c.accent}}; font-weight: 700; text-decoration: none">Suggest a correction</a></span>
+
+    <div style="display: flex; gap: 16px; margin-top: 10px; font-size: 14px; color: {{c.muted}}">
+      <sc-for list="{{chars}}" as="k" hint-placeholder-count="2">
+        <a href="Character.dc.html" style="display: flex; align-items: baseline; gap: 6px; color: {{c.muted}}; text-decoration: none">
+          <span lang="zh-Hans" style="font-family: 'Noto Sans SC', sans-serif; font-size: 16px; color: {{c.text}}">{{k.glyph}}</span>{{k.gloss}}
+        </a>
+      </sc-for>
+    </div>
+
+    <h2 style="margin: 18px 0 0 0; padding-bottom: 8px; border-bottom: 1px solid {{c.line}}; font-size: 12px; font-weight: 700; color: {{c.muted}}; text-transform: uppercase; letter-spacing: 0.06em">Examples</h2>
+    <sc-for list="{{examples}}" as="e" hint-placeholder-count="2">
+      <div style="display: flex; flex-direction: column; gap: 2px; padding: 12px 0; border-bottom: 1px solid {{c.hair}}">
+        <span lang="zh-Hans" style="font-family: 'Noto Sans SC', sans-serif; font-size: 17px; line-height: 1.6">{{e.zh}}</span>
+        <span style="font-size: 14px; color: {{c.muted}}">{{e.en}}</span>
+      </div>
+    </sc-for>
+
+    <h2 style="margin: 22px 0 0 0; padding-bottom: 8px; border-bottom: 1px solid {{c.line}}; font-size: 12px; font-weight: 700; color: {{c.muted}}; text-transform: uppercase; letter-spacing: 0.06em; display: flex; justify-content: space-between; align-items: baseline"><span>Your note</span><a href="MnemonicShare.dc.html" style="display: inline-flex; align-items: center; gap: 5px; text-transform: none; letter-spacing: 0; font-size: 13px; color: {{c.accent}}; text-decoration: none"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 8.5 12 4l4.5 4.5M5 14v5h14v-5"></path></svg>Share</a></h2>
+    <p style="margin: 10px 0 0 0; font-size: 15px; line-height: 1.5; color: {{c.muted}}">故 "old" + 乡 "village": the old village you come from.</p>
+    <span style="margin-top: 6px; font-size: 13px; color: {{c.muted}}">2 shared mnemonics from others · <a href="MnemonicsShared.dc.html" style="color: {{c.accent}}; font-weight: 700; text-decoration: none">See them</a></span>
+  </main>
+
+  <div style="display: flex; gap: 10px; padding: 12px 24px 28px 24px">
+    <button style="flex-grow: 1; height: 44px; border-radius: 14px; border: none; background: {{c.accent}}; color: {{c.onAccent}}; font: inherit; font-size: 15px; font-weight: 700">Add to deck</button>
+    <button style="flex-grow: 1; height: 44px; border-radius: 14px; border: 1.5px solid {{c.line}}; background: transparent; color: {{c.text}}; font: inherit; font-size: 15px; font-weight: 600">I know this</button>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["day","night"],"default":"day"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const theme = this.props.theme ?? 'day';
+    const c = theme === 'night'
+      ? { page: '#201533', line: '#1e579c', hair: 'rgba(174,187,219,0.16)', text: '#ffffff', muted: '#aebbdb', accent: '#0ce6f2', onAccent: '#201533', stage: '#0ce6f2' }
+      : { page: '#ffffff', line: '#c6e2ee', hair: '#e8f3f8', text: '#201533', muted: '#4b4d73', accent: '#0077b3', onAccent: '#ffffff', stage: '#0077b3' };
+    return {
+      theme, c,
+      tools: [
+        { label: 'Play', icon: 'M4 9.5h3.5L12 5.5v13l-4.5-4H4zM16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11' },
+        { label: 'Practise writing', icon: 'M4 20l4-1 10-10-3-3L5 16zM14 7l3 3' },
+        { label: 'More', icon: 'M5 12h.5M12 12h.5M19 12h.5' }
+      ],
+      chars: [
+        { glyph: '故', gloss: 'old, former', aria: '故: open the character' },
+        { glyph: '乡', gloss: 'village, home', aria: '乡: open the character' }
+      ],
+      examples: [
+        { zh: '我很想念我的故乡。', en: 'I miss my hometown very much.' },
+        { zh: '他回到了故乡。', en: 'He went back to his hometown.' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,152 @@
+# Review record: German interface catalogue (de, #144)
+
+## Who reviewed
+
+- **Reviewer A, "Dr. Keller"**: an agent acting as a native-German teacher, at high reasoning effort.
+- **Reviewer B, "Herr Brandt"**: an agent acting as a native-German teacher, at high reasoning effort.
+- **Adjudicator**: an agent acting as a senior German localisation editor and native German teacher. It applied the
+  findings, settled the keys where A and B disagreed, and ran the glossary decisions across the whole catalogue.
+- Date: 2026-11-29.
+
+Both reviewers read every string independently: the 24 interface chunks, the mails and the Android strings. They
+did not see each other's findings. **No person has reviewed the catalogue yet.** The owner reviews it later; until
+then this is an agent review only.
+
+## Counts
+
+Findings per reviewer:
+
+| Reviewer | error | improve | total |
+|---|---|---|---|
+| A (Dr. Keller) | 16 | 187 | 203 |
+| B (Herr Brandt) | 29 | 177 | 206 |
+| total | 45 | 364 | 409 |
+
+The findings cover 253 distinct keys. Both reviewers flagged 156 of them. 11 findings were glossary-level
+proposals, not single strings.
+
+What happened to them:
+
+| Outcome | A | B | total |
+|---|---|---|---|
+| applied as proposed | 160 | 155 | 315 |
+| merged (key fixed with the other reviewer's wording or a combined one) | 36 | 43 | 79 |
+| glossary proposals adopted (via the decisions file) | 7 | 7 | 14 |
+| skipped | 0 | 1 | 1 |
+
+All 45 error findings are fixed. The glossary sweep then changed 72 more strings across the catalogue, none of them
+flagged by either reviewer (see below). Every chunk, `mail.de.json` and `android.de.json` passes `tools.py check de`
+with 0 errors.
+
+## Glossary decisions
+
+These are binding, from `glossary-decisions-de.md`, and are now written into `glossary-de.md`.
+
+| Term | Before | Now |
+|---|---|---|
+| AI partner levels | Einstieg / Grundstufe / Mittelstufe / Fortgeschritten | Anfangsstufe / Grundstufe / Mittelstufe / Oberstufe |
+| drill item | Element | Aufgabe (Schwächste Aufgaben, Schwächen üben) |
+| two-step sign-in / two-factor | Anmeldung in zwei Schritten / Zwei-Schritt-Bestätigung | Zwei-Faktor-Anmeldung; the code: Bestätigungscode |
+| mastery map | Wissenskarte (and bare "Karte") | Lernlandkarte |
+| dash | — | spaced en dash " – " |
+| status lines | Warte noch auf … / Prüfe … / Suche … | … steht noch aus / Wird geprüft … / … werden gesucht |
+| Recall (Scripts mode, session task) | Erinnern | Abrufen |
+| server-built package | Bündel | Download-Paket |
+| ahead of / behind plan | Vor dem Plan / Hinter dem Plan | Dem Plan voraus / Im Rückstand |
+| known mark (noun) | Markierung | "Kenne ich"-Angabe, or "als bekannt markiert"; Markierung only for reader highlights |
+| formatted date | gelernt {when} | gelernt am {when} |
+| "on your reviews" | auf deinen Wiederholungen | bei deinen Wiederholungen / gemessen an allen deinen Wiederholungen |
+| writing a character | Zeichne das Zeichen | Schreibe das Zeichen |
+| Retry button | Erneut versuchen / Noch einmal | Noch einmal versuchen |
+
+Changes from the sweep outside the flagged keys: 22 two-factor strings, 19 mastery-map strings (four of them
+used bare "Karte" for the map), 3 drill-item strings, 3 package strings, 2 Recall labels, 2 plan statuses,
+8 Retry buttons, 2 AI levels, the "Suche nach Ideen…" status line, the known-mark noun in
+`settings.levelCheck.coverageNote`, and "markieren" for selecting a word in `lookups.empty`/`lookups.recordHint`,
+which became "auswählen". Two more were for consistency: "Kopieren ging nicht." became "Kopieren fehlgeschlagen."
+(5 strings, the same register fix as `common.notRefreshed`), and `study.types.intro` now says "Satz-, Schreib- und
+Ton-Karten" like the other two strings for the same cards.
+
+## Notable corrections
+
+Meaning
+- `app.home.courseStart.newTitle`: "Ich fange mit {language} neu an" (= starting over) → "{language} ist neu für mich"
+- `courses.player.saidIt`: "Hab ich gesagt" (also reads as "told you so") → "Nachgesprochen"
+- `courses.player.locked`: "… um vorzuspringen" (= to jut out) → "… um sie zu überspringen"
+- `entry.examples.stillWaiting` and 4 siblings: "Warte noch auf die Antwort…" (reads as an order) → "Die Antwort steht noch aus…"
+- `reader.study.markFailed`: "Diese Markierung ließ sich nicht speichern." (points at highlights) → "Die „Kenne ich“-Angabe ließ sich nicht speichern."
+- `settings.languages.addHint`: "Fügt die Sprache der Liste der Arbeitsbereiche hinzu." → "Danach steht die Sprache für Arbeitsbereiche zur Auswahl."
+- `settings.tokens.revokedToo`: "… sind ebenfalls widerrufen" (shown before the action) → "… werden ebenfalls widerrufen"
+- `packs.contrast.below`: "Darunter" → "Zu niedrig"; `flashcards.sched.savedSets`: "Gespeicherte Sätze" → "Gespeicherte Parametersätze"
+
+Grammar
+- `account.data.downloadHint`: "… Wortänderungen, eigenen Sätze" → "… eigene Sätze" (strong inflection without a determiner)
+- `admin.delete.preview.studyEvents`: "# gespeicherte Wiederholung oder Lernereignis" → "# gespeichertes Lern- oder Wiederholungsereignis"
+- `flashcards.salad.empty`: "Tippe oder zieh die Wörter …" (tippen = type) → "Tippe die Wörter … an oder zieh sie hierher."
+- `goals.progress.studyTime`: "{amount} von # Minuten Lernkarten heute" → "… # Minuten Lernzeit mit Lernkarten heute"
+- `lookups.prompt.add`: "Dieses # zu {deck} hinzufügen" → "Dieses Wort …" / "Diese # Wörter zu {deck} hinzufügen"
+- `reader.error.mismatch`: "… aber dieser Arbeitsbereich ist {workspace}" → "… dieser Arbeitsbereich aber für {workspace}"
+- `settings.known.preview`: "würde als bekannt markiert." → "würde als bekannt markiert werden."
+- `weekly.window.nothing`: "Letzte Woche gibt es nichts …" → "Letzte Woche gab es nichts …"
+
+Register
+- `study.outbox.notSaved` and siblings: "…: Ihr Arbeitsbereich wurde gelöscht" (reads as formal Sie) → "…, weil ihr Arbeitsbereich gelöscht wurde"
+- `apiError.animatedImage`: "Animierte Bilder gehen nicht." → "Animierte Bilder lassen sich nicht verwenden."
+- `settings.ai.usage`: "Tokens rein, … raus" → "Tokens Eingabe, … Ausgabe"
+- `journal.settings.placeholder`: "Ich bin Anfänger, …" → "Ich fange gerade erst an, …"
+
+## Skipped findings
+
+- `weekly.row.studyTime` (B, improve, "Lernzeit mit Karten"): kept "Lernzeit mit Lernkarten" so that it matches
+  `goals.metric.studyTime` and the goal progress line. The English stresses "flashcard", and that is where the
+  glossary uses "Lernkarte".
+
+## Left for the owner's review
+
+- **Generic masculine kept in two short labels**: "Gesprächspartner" (AI partner: `journal.talk.waiting`,
+  `journal.talk.thinking`) and "Benutzer" (the admin list, "unter Benutzer"). A neutral form would be longer.
+- **"tippen" vs "klicken"**: the catalogue says "tippen" everywhere, as the glossary decided, desktop included.
+- **"Abrufen" in compounds**: `study.session.cardHeading` builds "{kind}-Karte", so the Recall task reads
+  "Abrufen-Karte". It read "Erinnern-Karte" before and was no better. Please check it on screen.
+- **`stats.map.slot.secondary`**: KANJIDIC grade 8 is now "Sekundarstufe (Kategorie 8)". It is not a school year,
+  so B's "Schuljahr 8" was not used.
+- **"Element" kept twice**: in `admin.delete.preview.keyedRows` and `apiError.studyRowUnreadable` it means a
+  generic stored record, not a drill item, so the Aufgabe decision does not apply.
+- **"Markiere den Link / die Codes"** (copy fallbacks): "markieren" here is the standard verb for selecting text,
+  outside the reader. It was left as is.
+- **`settings.conjugation.later`**: "Formen für den Einstieg" (beginner forms) is kept. "Einstieg" was dropped
+  only as an AI level name.
+- **`apiError.followupsFull` / `apiError.threadFull`**: "so viele Fragen gestellt, wie … erlaubt" was kept. The
+  person is the subject, so it reads naturally, unlike the "Höchstzahl" limit messages.
+- **Judgement calls between A and B** (both proposals were acceptable): `settings.ai.add.working` = "Läuft…"
+  (B, shorter than "Einen Moment…"); `scripts.build.result` = "Aussprache: {roman}" (B); `practice.weakest.*` =
+  "Schwächen üben" (A); `flashcards.sched.previewLine` = "Median-Intervall" (a combined wording).
+
+## Added after the review (2026-11-29, #145)
+
+Four keys came from code changes that the Japanese review prompted, after this review: `lookups.where.book`
+(„{title}“), `account.backup.unresolvedWord` ({word} ({details})), `reader.words.joinClauses` ({before}; {after}) and
+`stats.reviewsPerDay.dayToday` (… Wiederholungen, heute). They are short and follow the reviewed wording, but no
+teacher agent read them: look at them in the owner's review.
+
+## The review fix wave (2026-11-29)
+
+Two new keys, each read by both teacher agents (A and B, as above): `practice.conjugation.typeFirst` ("Tippe zuerst die
+Form ein.", OK by both) and `courses.player.testUnavailable` (both proposed "…nicht gestartet, und es wurde nichts
+gespeichert." for "…nicht gestartet und nichts wurde gespeichert."; applied).
+
+## OpenJLPT grammar strings (2026-11-30, v0.9.0 Task B)
+
+Five new keys of the Grammar page, read by two native-German teacher agents ("Becker", "Wolf"):
+
+- `grammar.browse.done`: both: „Erledigt“ claims the lesson is finished, but the check mark only means a practice
+  result exists (and „Fertig“ is an action label nearby). Applied: „Geübt:“ (the English source became "Practised:"
+  for the same reason).
+- `grammar.browse.sameAs`: both: {title} is a full lesson title with its own colon, so German needs „wie in“ and
+  quotation marks; Wolf: the line wraps to three lines at 360 px, so „Punkt“ instead of „Grammatikpunkt“. Applied:
+  „Derselbe Punkt wie in „{title}“ ({level})“.
+- `grammar.lesson.related`: Becker: „Dieser“ points at the point shown; Wolf: the 44-character heading wraps at
+  360 px. Applied (orchestrator's combination): „Dieser Punkt in anderen Lektionen“.
+- `grammar.browse.alsoIn`: Becker (nit) proposed „Auch im Paket {pack}:“. Not applied: the bare pack name already
+  reads well and matches „Aus {pack}“ elsewhere; kept „Auch in {pack}:“.
+- `grammar.browse.levels`: no finding; kept „Stufen“.

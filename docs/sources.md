@@ -24,8 +24,14 @@ packs listed in the script); and every manifest `notice` follows the server's
 rules. To credit something new, see "Credits and the Sources page" on the wiki
 page `docs/wiki/Data-and-licences.md`.
 
+**Yomitan dictionaries (#299) are never bundled.** A Yomitan file an administrator uploads is a local pack, the
+server's own copy of the user's file: the Sources page credits it with the attribution of its `index.json` and says
+it is a local copy; it is never in a data package or a backup and never shown to visitors who are not signed in
+(`docs/contracts/yomitan/README.md`). The only Yomitan file in the repository is the test fixture
+`server/internal/yomitan/testdata/fixture/`, written for the tests and dedicated to the public domain (CC0 1.0).
+
 The repository bundles four upstream dictionaries, one frequency list and
-three level lists (HSK 3.0 characters, HSK 3.0 words, JLPT kanji) under `plugins/data/` so that a fresh clone or Docker image
+four level lists (HSK 3.0 characters, HSK 3.0 words, JLPT kanji, JLPT words) under `plugins/data/` so that a fresh clone or Docker image
 seeds offline (`qinqin seed`):
 
 **Japanese**
@@ -36,10 +42,11 @@ seeds offline (`qinqin seed`):
 | **JMdict** (`jmdict`) | Japanese–English words and meanings; its priority and usually-kana tags rank homophones in the Reader | CC BY-SA 4.0 (EDRDG) | https://www.edrdg.org/ |
 | **Jiten frequency list** (`jiten-frequency`) | Japanese word frequency ranks that order lookup results | CC BY-SA 4.0 (Jitensoft) | https://jiten.moe/frequency-dictionaries |
 | **Jōyō kanji by school grade** (`joyo-grades`), derived from KANJIDIC2 | The 2,136 jōyō kanji by school grade (Grade 1–6, Secondary) | CC BY-SA 4.0 (EDRDG) | https://www.edrdg.org/wiki/index.php/KANJIDIC_Project |
-| **JLPT kanji (approximate)** (`jlpt-kanji`), from kanjiapi.dev and KANJIDIC2 | Kanji by approximate JLPT level N5–N1 | MIT (© 2023 Iridium Szreter); derived levels CC BY-SA 4.0 (EDRDG) | https://github.com/onlyskin/kanjiapi.dev |
+| **JLPT kanji (approximate)** (`jlpt-kanji`), Jonathan Waller's levels via OpenJLPT, gaps filled from KANJIDIC2 | Kanji by approximate JLPT level N5–N1 | CC BY-SA 4.0 (OpenJLPT, EDRDG); Waller's levels CC BY (credit tanos.co.uk) | https://www.tanos.co.uk/jlpt/, https://github.com/evanclan/OpenJLPT |
+| **JLPT words (approximate)** (`jlpt-words`), Jonathan Waller's levels via OpenJLPT, a reviewed core list, and qinqin's estimate (Jiten ranks, JMdict, `jlpt-kanji`) for the rest | 9,997 words by approximate JLPT level ≈ N5–≈ N1 (no official list since 2010) | CC BY-SA 4.0 (adapts OpenJLPT, the Jiten ranks and JMdict; Waller's levels CC BY, credit tanos.co.uk; the core list CC BY 4.0, qinqin contributors) | https://www.tanos.co.uk/jlpt/, https://github.com/evanclan/OpenJLPT, `scripts/prepare-jlpt-words.mjs` |
 | **KanjiVG components** (`kanjivg-components`), derived from KanjiVG r20260714 | The parts each kanji is drawn from (6,312 kanji), for the radical and part lookup | CC BY-SA 3.0 (© Ulrich Apel); the derived index under the same licence | https://kanjivg.tagaini.net |
 
-Optional, local only (not bundled): **JLPT vocabulary** (`jlpt-words`, from open-anki-jlpt-decks); see "Japanese" under "Level lists". **Chinese components** (`zh-components`) for the radical and part lookup; see "Character components".
+Optional, local only (not bundled): **Chinese components** (`zh-components`) for the radical and part lookup; see "Character components".
 
 **Other**
 
@@ -103,6 +110,9 @@ unverified facts marked unverified) must stay the same in both places.
   The syllabus grants no reuse licence. The levels are qinqin's estimates, not
   official HSK levels. It **has not been reviewed by a native speaker**; errors
   are possible.
+  Its HSK 1 lessons carry one **grammar diagram** each (#276; `authored/diagrams.json`),
+  the sentence's parts and their roles, also CC BY 4.0, reviewed by agents acting as
+  Chinese teachers (`DIAGRAMS-REVIEW.md`), not yet by a person.
 - **Japanese grammar (≈ JLPT levels)** (`ja-grammar`, type `grammar`; bundled):
   grammar lessons in five levels (≈ N5 to N1), each grammar point taught with
   4–8 example sentences, kana readings, translations and exercise answers,
@@ -113,6 +123,43 @@ unverified facts marked unverified) must stay the same in both places.
   not taken from JLPT preparation books or other published lists. The levels
   are qinqin's estimates, not official JLPT levels. It **has not been reviewed
   by a native speaker**; errors are possible.
+  Its N5 lessons carry one **grammar diagram** each (#276; `authored/diagrams.json`),
+  the sentence's parts and their roles, also CC BY 4.0, reviewed by agents acting as
+  Japanese teachers (`DIAGRAMS-REVIEW.md`), not yet by a person.
+- **Japanese grammar points (OpenJLPT)** (`ja-grammar-openjlpt`, type `grammar`; bundled): the 526 grammar points of
+  [OpenJLPT](https://github.com/evanclan/OpenJLPT) (N5 81, N4 98, N3 101, N2 123, N1 123), release 0.3.0, commit
+  `0d1d3410bec90bd4098a7c72de820543cb4f707c`, `data/json/grammar/n5.json` … `n1.json` (SHA-256 pinned in
+  `scripts/openjlpt-grammar/pin.json`): pattern, meaning, formation, notes and two or three example sentences with
+  their reviewed kana readings and English translations each. **CC BY-SA 4.0**, © the OpenJLPT contributors, who
+  state the grammar dataset is original writing ("the explanations and all example sentences were written for
+  OpenJLPT, not copied from textbooks or sites", `sources/grammar/README.md`). Credit: "Grammar points from OpenJLPT
+  (https://github.com/evanclan/OpenJLPT), OpenJLPT contributors, CC BY-SA 4.0". The pack is an adaptation (converted
+  by `scripts/build-openjlpt-grammar.mjs --openjlpt <dir>`, which reads the files as data: the pattern becomes the
+  lesson title, the formation its pattern lines, the notes its body, a "Reading:" line is added for a pattern with
+  kanji, the ruby becomes a kana reading, the pattern is highlighted where it occurs once in a sentence, two
+  translations are corrected after qinqin's teacher review (`scripts/openjlpt-grammar/corrections.json`, CC BY-SA
+  4.0, listed in `ATTRIBUTION.md`); no exercise answers are added) and is shared under CC BY-SA 4.0 (`plugins/data/ja-grammar-openjlpt`, with `LICENSE`, the legal
+  code, and `ATTRIBUTION.md`). The levels are OpenJLPT's ("the consensus of common JLPT preparation materials"), not
+  official levels; the JLPT publishes no grammar list. OpenJLPT's other sources are **not** in this pack: Jonathan
+  Waller's lists give OpenJLPT its word and kanji levels, Tatoeba its word examples, JMdict and KANJIDIC2 its word and
+  kanji data; none of them is used for its grammar. The pack's `sameAs` links (328 points to the `ja-grammar` lesson
+  teaching the same point) come from `scripts/openjlpt-grammar/overlaps.tsv`, written for qinqin (CC BY 4.0, ids
+  only; curated by agents, not yet reviewed by a person); `ja-grammar` itself contains no OpenJLPT text and stays
+  CC BY 4.0. The Grammar page lists both packs as one list per level, qinqin's lessons first. Not reviewed by a native
+  speaker for qinqin; a spot sample as the app shows it goes to teacher agents
+  (`docs/superpowers/plans/2026-11-30-openjlpt-grammar-sample.md`).
+
+## Courses
+
+- **Chinese course (≈ HSK 1–4)** (`zh-course`, type `course`; bundled) and **Japanese course (≈ JLPT N5–N3)**
+  (`ja-course`, type `course`; bundled): the course skeletons (sections, units, themes, the placement of the
+  grammar lessons, the characters each unit introduces, checkpoints) and the reading texts with their English
+  translations, **written for qinqin by the project and released under CC BY 4.0** (credit: "qinqin contributors,
+  CC BY 4.0", https://github.com/Elaktrato/qinqin; `plugins/data/zh-course` and `plugins/data/ja-course`, each with
+  `LICENSE`, `ATTRIBUTION.md` and `REVIEW.md`). The selection and order are qinqin's own, not taken from a textbook,
+  a course or a syllabus. The packs contain **no level-list words**: each server fills the units from its installed
+  `hsk-words` or `jlpt-words` list, which keep their own licences (above). The content was **reviewed by agents
+  acting as native-speaker teachers, not yet by a person** (`REVIEW.md`); errors are possible.
 
 ## Writing-system trainer data (kana, Hangul, Cyrillic)
 
@@ -156,10 +203,63 @@ images pack. The **project wrote them**: the choice and order of words, the
 glosses and the picture pairing. They copy no third-party text; the dictionary
 entries and the pictures they point at stay under their own licences (see
 "Pictures"), and each file's `license` is **CC BY 4.0** (credit "qinqin contributors, CC BY 4.0";
-the owner decided on 2026-11-26 against a CC0 exception, `LICENSING.md`). They are seeds, not reviewed lists: `humanReviewed` is
-`false`, and they hold 47 (Chinese) and 55 (Japanese) words where the issue asks
-for 100 to 300; a person has not yet read every word against the dictionary.
+the owner decided on 2026-11-26 against a CC0 exception, `LICENSING.md`). They hold 146 (Chinese) and 145 (Japanese) words (#275; the owner's
+target was about 150), each with the picture the server serves for it. They were
+**reviewed by agents acting as native-speaker teachers, not yet by a person**: two
+teacher agents per language and an adjudicator read every word, its dictionary entry
+and its picture (notes: `server/internal/starter/sets/REVIEW.md`); `humanReviewed` stays
+`false` until the owner has read them, and each file's `attribution` says so.
 Licence confirmed by the owner on 2026-11-26.
+
+## Counters and measure words (Practice, #179)
+
+`server/internal/counters/table/counters-ja.json` (embedded in the server) is the Japanese counters table of the
+counter drills: 32 counters, what each counts, the numbers asked, the readings of number + counter with their sound
+changes (the rule in `docs/contracts/counters/`, the irregular readings in the table) and 161 example nouns.
+`measures-zh.json` corrects the Chinese measure words the measure-word drill reads from the installed CC-CEDICT's
+`CL:` notes (nouns left out, lists reordered or extended, question glosses). The **project wrote both** (CC BY 4.0,
+credit "qinqin contributors, CC BY 4.0"; JMdict lists no counter per noun, so nothing is taken from it, and no
+commercial list was copied). The Chinese measure words are CC-CEDICT's (CC BY-SA 4.0), derived when a drill asks and
+never bundled separately. Both files were **reviewed by agents acting as teachers, not yet by a person** (two Japanese
+teachers and an adjudicator for the table and its readings, two Chinese teachers for a sample of 161 derived nouns;
+notes: `server/internal/counters/table/REVIEW.md`); `humanReviewed` stays `false`. Credited on the Sources page under
+Practice.
+
+## Look-alike character sets (Practice, #228)
+
+`apps/web/src/lib/features/practice/lookAlikes/data/look-alikes-zh.json` and `look-alikes-ja.json` (bundled in the web
+app, loaded when the drill needs them) are the sets of the look-alike drill: 53 Chinese sets (simplified, traditional
+and both) and 56 Japanese sets (kana, kana/kanji and kanji), each character with its readings, a short meaning, an
+example word, and per set a note and the strokes that make the difference. The **project wrote them** (CC BY 4.0,
+credit "qinqin contributors, CC BY 4.0"); no third-party list was copied, and nothing is derived from the KanjiVG
+component index (CC BY-SA 3.0), Unihan or a dictionary. The bopomofo is the server's own conversion of the pinyin; the
+stroke counts and marks were checked against the Hanzi Writer stroke data (Arphic Public License; read in a test, not
+copied). The answer draws the highlights on the installed strokes packs at run time. **Reviewed by agents acting as
+teachers, not yet by a person** (two Chinese and two Japanese teachers and an adjudicator; notes:
+`lookAlikes/data/REVIEW.md`); `humanReviewed` stays `false`. Credited on the Sources page under Practice.
+
+## Topic labels (courses, #220)
+
+`server/internal/topics/labels/zh.json` and `ja.json` (embedded in the server) give words their **topics** (49
+themes such as food, family, travel, `docs/contracts/topics/topics.json`), so a course can fill its units by theme.
+The **project wrote them**, and they are shared under **CC BY-SA 4.0** (not the project's usual CC BY 4.0): they
+are adapted in part from OpenMoji's emoji groups and keyed to CC-CEDICT and JMdict words whose senses the agents read,
+all CC BY-SA 4.0. Credit: "qinqin contributors, CC BY-SA 4.0", with CC-CEDICT (MDBG and the CC-CEDICT community) or
+JMdict (EDRDG) and OpenMoji, as each file's `attribution` gives it:
+
+- Words of HSK 1–4 (the bundled `hsk-words` list, used only to choose which words to label; no levels are copied)
+  and ≈ N5–N3 (the estimated JLPT word list of #219) were labelled by an agent from their CC-CEDICT or JMdict senses
+  and reviewed by two agents acting as native-speaker teachers of the language; a third decided where they disagreed.
+  Each label keeps its confidence, review state, reviewers and their notes. **Reviewed by agents, not yet by a person**
+  (`humanReviewed: false`).
+- Other words with an OpenMoji picture (#216) get the topic of the picture's emoji group and subgroup, through the
+  project's table `scripts/topics/openmoji-topics.tsv` (basis `picture`, not teacher-reviewed). The concept → group
+  table `scripts/topics/openmoji-groups.tsv` comes from OpenMoji 17.0.0 `openmoji.json` (CC BY-SA 4.0); the labels
+  files hold no emoji ids and no dictionary glosses.
+
+They are built by `scripts/build-topic-labels.mjs` from the committed batches (`scripts/topics/`); the agent step is
+`scripts/topic-agents.mjs`, the coverage report `scripts/topic-coverage.mjs`. The Sources page credits them under
+"Built into the app".
 
 ## Example sentences (Tatoeba)
 
@@ -357,11 +457,12 @@ Decompositions **not bundled**:
 
 The character map groups by, and entries carry badges from, installed level
 schemes (the map reads each scheme's per-level characters from
-`GET /api/schemes/{id}/characters`). Five are bundled: two derived from bundled dictionaries (below) and HSK 3.0 characters and
+`GET /api/schemes/{id}/characters`). Six are bundled: two derived from bundled dictionaries (below), HSK 3.0 characters and
 words, generated by `scripts/prepare-hsk-syllabus.mjs` from the official syllabus (see "Chinese:
-HSK 3.0" below), and the approximate JLPT kanji, generated by `scripts/prepare-level-packs.mjs` from
-upstream files pinned by commit and the bundled KANJIDIC2 (the download commands are in the script's
-header; each pack's `ATTRIBUTION.md` records the commit and the SHA-256 of the
+HSK 3.0" below), and the approximate JLPT kanji and words, generated by `scripts/prepare-level-packs.mjs` and
+`scripts/prepare-jlpt-words.mjs` from OpenJLPT pinned by commit (a clone kept outside the repository), the bundled
+KANJIDIC2 and, for the words, four more bundled packs and the project's lists (below; the clone commands are in
+`scripts/prepare-level-packs.mjs`'s header; each pack's `ATTRIBUTION.md` records the commit and the SHA-256 of the
 inputs). Re-running the script on the same files reproduces the packs byte for
 byte.
 
@@ -383,86 +484,151 @@ byte.
   Copyright Act art. 13 (2), which supports the derived pack but is not needed
   as a source. Wikipedia's tables (CC BY-SA 4.0) were not used: editor-compiled
   and redundant with KANJIDIC2.
-- **JLPT kanji (approximate)** (`jlpt-kanji`, unit `character`): an
-  approximation built by qinqin. The Japan Foundation and JEES have published
+- **Jonathan Waller's JLPT lists** (the levels of `jlpt-kanji` and `jlpt-words`): Jonathan Waller's JLPT
+  Resources, https://www.tanos.co.uk/jlpt/, the community N5–N1 lists most learning tools use. The site's
+  licence statement, quoted by the owner from the Wayback Machine snapshot of 2025-11-14,
+  https://web.archive.org/web/20251114165345/https://www.tanos.co.uk/ :
+
+  > Everything on this site (that I'm not selling), is licenced under Creative Commons "BY". Basically this means...
+  > use anything here however you like (commercial or non-commercial), but credit my site. (A link would be nice.)
+
+  qinqin reads the lists from **OpenJLPT** (https://github.com/evanclan/OpenJLPT, **CC BY-SA 4.0**), v0.3.0 at
+  commit `0d1d3410bec90bd4098a7c72de820543cb4f707c`, which cleans them up, links the words to JMdict and keeps a
+  verbatim snapshot of Waller's files (`sources/waller/`); its NOTICE.md credits Waller for the level assignments.
+  The clone is kept outside the repository and never committed; the generators read only
+  `data/json/kanji/n5.json` … `n1.json`, `data/json/vocab/n5.json` … `n1.json` and `LICENSE`, pinned by SHA-256
+  (`scripts/prepare-level-packs.mjs`, `OPENJLPT_SHA256`). Every pack carrying the data credits "Jonathan Waller's
+  JLPT Resources (tanos.co.uk), CC BY" with the link and "OpenJLPT (CC BY-SA 4.0)" with its link, and is CC BY-SA
+  4.0 (ShareAlike from OpenJLPT). The lists are unofficial approximations: the JLPT publishes none.
+- **JLPT kanji (approximate)** (`jlpt-kanji`, unit `character`): Waller's
+  kanji levels with qinqin's gap fill. The Japan Foundation and JEES have published
   no kanji list since the 2010 revision of the test, so every N5–N1 list is an
   unofficial reconstruction; this one is labelled approximate in the app.
-  Levels N5 (80 kanji), N4 (166), N3 (377), N2 (369), N1 (1,395), easiest
-  first, 2,387 in all.
-  - Base list: `jlpt.tsv` of [kanjiapi.dev](https://github.com/onlyskin/kanjiapi.dev),
-    **MIT licence, Copyright 2023 Iridium Szreter** (the full text is the pack's
-    `LICENSE`); kanjiapi.dev does not say where it comes from. Its 2,211 kanji
-    keep their level (N5 79, N4 166, N3 367, N2 367, N1 1,232).
-  - Gap fill: kanjiapi.dev leaves 172 of the 2,136 jōyō kanji in no level,
-    among them the common 分, 可, 無 and 的. The script places each kanji it
-    omits from three KANJIDIC2 fields (**CC BY-SA 4.0, EDRDG**; the licence text
-    is the pack's `LICENSE-KANJIDIC2`, and the derived levels are under it):
-    (a) a pre-2010 four-level JLPT level (`<jlpt>`): 4 → N5, 3 → N4, 1 → N1,
-    2 → N3 at newspaper frequency rank (`<freq>`) 521 or better, else N2 (19
-    kanji, e.g. 分 N5, 可 無 的 身 N3, 畑 坊 N2, 里 寿 吾 N1); (b) otherwise a
-    jōyō kanji (`<grade>` 1–8) by school grade: grade 1 → N5, 2 → N4, 3–4 → N3,
-    5 → N2, 6 and 8 → N1, and N1 with no frequency rank (157 kanji, e.g. 岡 阪
-    N3, 誰 闇 俺 N1); (c) anything else (jinmeiyō name kanji, kanji with no
-    grade) stays under "Not in this scheme". Every jōyō kanji now has a level;
-    kanjiapi.dev's N1 still holds 247 jinmeiyō kanji such as 伊, 智, 弘 and 彦.
-  - Calibration: the thresholds were fitted on kanjiapi.dev's own list (80% of
-    its kanji; those whose code point is a multiple of 5 held out). On the
-    held-out kanji the old-level mapping agrees with kanjiapi.dev on 83% and
-    the grade rule on 63% of the jōyō kanji; frequency-rank thresholds were
-    tried for (b) and did worse (54%). Every kanji of kanjiapi.dev's list also
-    has an old KANJIDIC2 level, so the grade rule was calibrated on kanji
-    with an old level, while it only places kanji without one: 151 of its
-    157 are grade-8 kanji, mostly the 2010 jōyō additions such as 誰, 頃, 俺
-    and 闇, all put at N1. Its accuracy on those is unmeasured (the reference
-    list cannot measure it) and probably lower for the common ones.
-    KANJIDIC2's frequency rank is newspaper data from before 2010 and
-    under-ranks them (74 of the 151 have no rank). A derived level is a rough
-    guide. The numbers are recorded next to the constants in the script, and
-    `node scripts/prepare-level-packs.mjs --calibrate <upstream-dir>` prints
-    them again.
+  Levels N5 (80 kanji), N4 (167), N3 (391), N2 (397), N1 (1,352), easiest
+  first, 2,387 in all. **CC BY-SA 4.0** (`LICENSE` is OpenJLPT's, the CC BY-SA 4.0
+  legal code; `LICENSE-KANJIDIC2` beside it).
+  - Base list: Waller's 2,211 kanji keep their level (N5 79, N4 166, N3 367, N2 367,
+    N1 1,232). They are exactly the kanji of kanjiapi.dev's `jlpt.tsv`, the base list
+    before 2026-11-30, at the same levels (checked against OpenJLPT 0d1d341), so no
+    kanji of Waller's lists moved; kanjiapi.dev's MIT list (of unstated provenance)
+    and its notice are gone.
+  - Waller's lists leave 172 kanji in no level that OpenJLPT marks `supplementary`
+    (jōyō kanji by OpenJLPT's count; 凄 is not jōyō), among them the common 分, 誰
+    and 頃. OpenJLPT puts each at the level of the easiest Waller word whose written
+    form uses it, otherwise N1. qinqin takes such a word's level only when it is N3
+    or harder and the word is not usually written in kana (JMdict `uk`, from the
+    bundled JMdict): learners meet 誰, 大丈夫, 貼る, 無くす, 凄い at N5/N4 in kana
+    (the teacher review of 2026-11-30). 68 kanji (頃 謎 鍋 畑 … N3; 狙 枕 餅 … N2;
+    俺 闇 賭 … N1). The other 104 (分 N5, 無 N3, 坊 N2, 誰 丈 貼 凄 痩 僅 籠 N1,
+    岡 阪 埼 茨 栃 阜 N3, 鍵 箸 椅 N1 …) and every other kanji keep qinqin's placement
+    from three KANJIDIC2 fields (**CC BY-SA 4.0, EDRDG**): (a) a pre-2010
+    four-level JLPT level (`<jlpt>`): 4 → N5, 3 → N4, 1 → N1, 2 → N3 at newspaper
+    frequency rank (`<freq>`) 521 or better, else N2 (11 kanji, e.g. 分 N5, 無 N3, 坊 N2, 吾 N1);
+    (b) otherwise a jōyō kanji (`<grade>` 1–8) by school grade: grade 1 → N5,
+    2 → N4, 3–4 → N3, 5 → N2, 6 and 8 → N1, and N1 with no frequency rank (97
+    kanji, e.g. 岡 阪 N3, 誰 鍵 箸 椅 N1); (c) anything else (jinmeiyō name kanji,
+    kanji with no grade) stays under "Not in this scheme". Every jōyō kanji has a
+    level; Waller's N1 holds 247 jinmeiyō kanji such as 伊, 智, 弘 and 彦. One
+    recorded override comes last: 暑 N4 (grade 3, old 4級, 暑い is N5; Waller and
+    OpenJLPT have N1; teacher review 2026-11-30).
+  - Calibration: the thresholds of (a) and (b) were fitted on the 2,211 reference
+    kanji (80%; those whose code point is a multiple of 5 held out), unchanged
+    since that set is Waller's. On the held-out kanji the old-level mapping agrees
+    with Waller on 83% and the grade rule on 63% of the jōyō kanji; frequency-rank
+    thresholds were tried for (b) and did worse (54%). Every reference kanji also
+    has an old KANJIDIC2 level, so the grade rule was calibrated on kanji with an
+    old level, while it only places kanji without one (91 of its 97 are grade 8,
+    all put at N1). A derived level is a rough guide. The numbers are recorded
+    next to the constants in the script, and
+    `node scripts/prepare-level-packs.mjs --calibrate <openjlpt-dir>` prints them
+    again.
   - KANJIDIC2's `<jlpt>` field is still not imported as a scheme of its own.
-- **JLPT vocabulary** (`jlpt-words`, unit `word`; optional, local only, NOT
-  bundled): `src/n5.csv` … `src/n1.csv` of
-  [open-anki-jlpt-decks](https://github.com/jamsinclair/open-anki-jlpt-decks),
-  labelled **MIT licence, Copyright (c) 2020 Jamie Sinclair** (the full text is
-  the pack's `LICENSE`). It is not bundled because its upstream licence chain
-  could not be verified. Its README says: "Original deck data was taken from
-  https://github.com/chyyran/jlpt-anki-decks, which were based on decks from
-  tanos.co.uk". The tanos.co.uk lists are Jonathan Waller's unofficial JLPT
-  lists, described as published under Creative Commons Attribution (CC BY);
-  that description was not verified here (the site could not be reached).
-  Like the kanji lists, they are reconstructions, not official JLPT lists.
-  The `expression` column gives the forms: variants split on ";", notes in
-  parentheses and affix tildes removed (～円 → 円), grammar patterns with an
-  inner tilde dropped (4 pieces), a する verb whose stem has two or more
-  characters reduced to its noun (勉強する → 勉強; 関する and 愛する stay
-  whole, as JMdict lists them). Each kanji form carries the `reading` column
-  (`{"form": "風", "reading": "かぜ"}`), so the importer picks the word read
-  so: without it, a form-only lookup put 風 on the usually-kana 振り (ふり)
-  and 外 on 他 (ほか). Each form with its reading is kept once, at its
-  easiest level: N5 728, N4 668, N3 2,134, N2 1,784, N1 2,694 entries.
-  Against the bundled JMdict 168 forms do not resolve and are skipped at
-  seed time (N5 19, N4 16, N3 18, N2 66, N1 49), mostly kana spellings of
-  words JMdict writes with kanji (けんか, よい, にぎやか) and set phrases
-  (いってきます).
-
-  To generate and install it locally (from the repository root):
-
-  ```bash
-  mkdir /tmp/jlpt-vocab && cd /tmp/jlpt-vocab
-  base=https://raw.githubusercontent.com/jamsinclair/open-anki-jlpt-decks/1ad66734417aca9dbcca6b2d5ee440cb13ab3ba0
-  for n in n5 n4 n3 n2 n1; do curl -fsSLo $n.csv $base/src/$n.csv; done
-  curl -fsSLo LICENSE $base/LICENSE
-  cd -
-  node scripts/prepare-level-packs.mjs --jlpt-vocab /tmp/jlpt-vocab   # writes plugins/data-local/
-  qinqin seed --packs plugins/data,plugins/data-local
-  ```
-
-  The converter stops with a clear message if a file is missing and writes only
-  into the gitignored `plugins/data-local/`; the generated `ATTRIBUTION.md`
-  states "not bundled, local use only". Under Docker, mount `plugins/data-local`
-  and seed both roots as described in "Local-only data". The map's "Group by"
-  and the Sources page pick it up like any installed scheme.
+- **JLPT words (approximate)** (`jlpt-words`, unit `word`; bundled, #219, OpenJLPT
+  plan of 2026-11-30): Waller's word levels, a reviewed core list, and qinqin's
+  estimate for the words Waller does not list, labelled "≈ N5" … "≈ N1" in the
+  app. No official JLPT vocabulary list has been published since 2010. Levels
+  ≈ N5 817, ≈ N4 738, ≈ N3 2,331, ≈ N2 2,468, ≈ N1 3,635 words, 9,989 in all:
+  43 from reviewed overrides, 629 from the core list (597 of them on Waller's
+  lists, 46 at another level), 7,066 at Waller's level, 2,251 estimated.
+  - Inputs: OpenJLPT's vocabulary lists (Waller's words, above), the Jiten
+    frequency ranks (`jiten-frequency`, CC BY-SA 4.0, Jitensoft), JMdict (`jmdict`,
+    CC BY-SA 4.0, EDRDG) for the words, readings and priority tags, the JLPT kanji
+    levels (`jlpt-kanji`), the jōyō kanji (`joyo-grades`, KANJIDIC2) and five short
+    lists written for qinqin under CC BY 4.0 (`scripts/jlpt-words/`, credit
+    "qinqin contributors, CC BY 4.0"): `overrides.tsv` (43 reviewed level
+    corrections at any level, each with its reason; teacher review 2026-11-30),
+    `core.tsv` (629 N5/N4 textbook words,
+    reviewed by agents), `grammar.tsv` (grammar pieces left out), `floor.tsv` (649
+    lower bounds: rough speech, violence, fantasy, words too advanced for
+    beginners) and `junk.tsv` (143 entries that are no vocabulary), both reviewed
+    by agents (#350), and `anchors.tsv` (the regression check). The pack adapts
+    OpenJLPT, the Jiten ranks and JMdict, so it is **CC BY-SA 4.0** (`LICENSE` is
+    the legal code, the same text as OpenJLPT's); it no longer carries a
+    kanjiapi.dev notice.
+  - Waller's words (`scripts/prepare-jlpt-words.mjs --openjlpt <dir>`): each
+    OpenJLPT word is matched to the JMdict entry its `jmdict_id` names when that
+    entry has the word's reading (also without a trailing する, or for an adverb
+    without a trailing と or に), else by form and reading; two equal candidates are
+    reported, never guessed. 7,798 of 7,811 match (N5 674/674, N4 630/630, N3
+    1,658/1,659, N2 1,772/1,778, N1 3,064/3,070; 7,797 by id, 1 by form); the 13
+    left (よると, 一段と, おげんきで, しいんと, 煌々と …: set phrases, and an id that
+    names another word) are listed in `UNMATCHED.tsv` with the source `waller`. A
+    word Waller lists twice keeps the easier level. The reviewed overrides come
+    first (counters and suffixes Waller lists at N3/N1: 枚 冊 回 歳 階 ≈ N5; 日本人,
+    ない ≈ N5; おばあちゃん ≈ N4; 自信 俺 ≈ N3; 名目 麻薬 急性 ≈ N1), then the core
+    list (its teacher review placed basic words such as 週, 円, ジュース at ≈ N5,
+    where Waller lists them at N3; 自分, 半分 and 答える left it for Waller's N5),
+    then Waller's level, then the estimate. Waller's
+    words keep their level even where a rule of the estimate would leave them out
+    or hold them back (the floor and junk lists, numbers such as 一人).
+  - Estimate, for every other word (rules set by the #219 teacher review of
+    2026-11-27): one Jiten rank is matched to the JMdict entry that has most of
+    its rows as a written form with that reading (unmatched ranks within the cut
+    are listed in `UNMATCHED.tsv` with the source `jiten`, never guessed).
+    Grammar pieces and expressions, set phrases, numerals with counters (十人,
+    ５分), particles, noise (あああ, っつ) and one-kana fragments are left out.
+    Otherwise **frequency is the primary signal**: Jiten rank ≤ 896 ≈ N5,
+    ≤ 1,073 ≈ N4, ≤ 2,739 ≈ N3, ≤ 3,881 ≈ N2, ≤ 6,087 ≈ N1. Harder kanji raise a
+    word by one level at most, and not at all when JMdict gives it a priority tag;
+    kana, usually-kana, ateji and non-jōyō spellings (綺麗) count as kana words. A
+    word on JMdict's basic list (ichi1) among its most frequent newspaper words
+    goes one or two levels easier, to ≈ N3 at most; such words are in even beyond
+    the last cut. Outside the core a word is ≈ N4 or harder, except kana pronouns
+    and conjunctions (これ, でも); slang, derogatory and colloquial words and
+    interjections not on JMdict's basic lists are ≈ N3 or harder, and words whose
+    main sense is archaic or obsolete are left out. The reviewed `floor.tsv` and
+    `junk.tsv` (#350) set lower bounds (殺す, 魔法, お前 ≈ N3 or harder) and leave
+    out junk. A word whose head form the level import would resolve to another
+    entry is named by a form of its own (駆ける is listed as 駈ける).
+  - Cuts (`--calibrate --openjlpt <dir>`): R5–R2 are fitted on 80 % of the Waller
+    words Jiten ranks to agree exactly with Waller's level (the estimate alone, the
+    core switched off; a word it leaves out counts as ≈ N1) and checked on the 20 %
+    held out (JMdict sequence number / 10 a multiple of 5): held out 665 of 1,505
+    (44.2 %), against 631 (41.9 %) for the cuts shipped before (fitted to the cited
+    sizes: R5 1,407, R4 2,432, R3 5,180, R2 7,928, R1 10,466), so the Waller-fitted
+    cuts ship. R1 is fitted so the whole list, Waller's words included, holds the
+    commonly cited 10,000 words. Per level the agreement is weak below ≈ N1 (≈ N5
+    5/140: outside the core nothing but function words is ≈ N5; ≈ N4 41/133,
+    ≈ N3 206/356, ≈ N2 57/319, ≈ N1 356/557): a media frequency rank is a weak
+    signal for a JLPT level, which is why Waller's levels come first.
+  - Why the estimate has these rules: the first estimate (the harder of the kanji
+    level and the rank level) put basic words far too hard (嫌い, 暑い, 誕生日 and
+    大丈夫 at ≈ N1, 銀行 and 野菜 at ≈ N2), because the JLPT kanji levels put many
+    everyday kanji at N1 (暑, 嫌, 僕, 傘: Waller's kanji levels, which follow the
+    pre-2010 four-level scale). A kanji *written* is harder than the word *spoken*,
+    so the word rules limit the kanji's effect. The core list sets these words
+    (嫌い, 暑い, 銀行 ≈ N5), and Waller lists them at N5 too.
+  - Evaluation of the estimate alone (no ground truth): 106 of 106 anchor words at
+    or under their allowed level (`--calibrate` without OpenJLPT; in the pack, 86
+    anchors are placed by the estimate and all hold, 20 keep their Waller level);
+    the core words placed by the rules alone (the core switched off) 52.2 % within
+    one level (72.9 % with the previous cuts); the #219 and #350 blind spot checks
+    by teacher agents were run on the estimate before the Waller levels. A word can
+    be a level off; treat a level as a rough guide. The numbers are beside the
+    constants in the script and in the #219 plan ("Local follow-up results").
+  - The former local-only `jlpt-words` pack ("JLPT (vocabulary)",
+    `prepare-level-packs.mjs --jlpt-vocab`) and the CSV base-list option
+    (`--base`) are gone.
 
 ### Chinese: 通用规范汉字表 levels
 
@@ -569,7 +735,7 @@ word and character lists;
 `scripts/prepare-level-packs.mjs --hsk` still generates them into the
 gitignored `plugins/data-local/` for local use only.
 
-The JLPT lists are not official releases; the HSK 3.0 word and character
+The JLPT lists are not official releases (the word list is qinqin's estimate); the HSK 3.0 word and character
 lists are the official syllabus's. The project is not affiliated with either test.
 
 The hand-written CC0 samples `hsk-mini` and `jlpt-mini` live in `plugins/samples/`,
@@ -871,6 +1037,18 @@ never a reason to leave a theme out; every built-in theme reaches 4.5:1 for
 text on its panel and for button text on its default accent. An administrator can add more themes by uploading a theme
 pack (Settings → Data), whose review shows the measured contrast.
 
+## Graded readers (Reader, #231)
+
+`server/internal/library/sources/graded/texts/zh.json` and `ja.json` (embedded in the server) are the Reader's graded
+readers: 20 Chinese texts (≈ HSK 1–4) and 15 Japanese texts (≈ N5–N3), five a level, stories, dialogues and
+informational texts, each with its proper names and the glossed words above its level (a reading and a short English
+meaning). The **project wrote them** (CC BY 4.0, credit "qinqin contributors, CC BY 4.0"; `NOTICE`); no third-party
+text was copied. They are checked against the bundled word level lists (`hsk-words`, `jlpt-words`) with the shipped
+dictionaries (CC-CEDICT, JMdict), which are not part of the files. They were **reviewed by agents acting as teachers,
+not yet by a person** (two teachers and an adjudicator per language; notes: `texts/REVIEW.md`); `humanReviewed` stays
+`false`. A text added to a library keeps the credit as the book's attribution and licence note; the Sources page credits
+them under "Built into the app" (`apps/web/src/lib/sources/coreCredits.ts`). Format: `docs/contracts/graded/README.md`. No pack type (record 0008; plan Ruling 2).
+
 ## Reader text sources
 
 The Reader (see `docs/wiki/Reader.md`) imports public-domain works on user request. Nothing
@@ -1006,12 +1184,13 @@ Bundled pictures for words (issue #216): two **images packs**, each its own pack
 credit. They are data packs of type `images` (see the wiki's Data-pack-format page and
 `docs/contracts/images/README.md`), fetched at image build time, never committed, never compiled into the binary and
 never bundled in the web build or the APK's web assets: the web app and the APK get pictures from the server
-(`GET /api/images/entries/{id}`). Licence evidence checked 2026-11-25 against the upstream files.
+(`GET /api/images/entries/{id}`, and for offline use the server-built data package `images.<packId>`, #274, which
+the device keeps under the pack's licence and notice). Licence evidence checked 2026-11-25 against the upstream files.
 
 | Pack | Upstream | Licence | Pictures | Word mappings |
 |---|---|---|---|---|
-| `images-openmoji` | [OpenMoji](https://openmoji.org) 17.0.0, black-outline SVGs (`openmoji-svg-black.zip`, 3,702,558 bytes) | CC BY-SA 4.0 (README and `LICENSE.txt`) | 962 (1.7 MB of SVG) | 3,172 (zh 1,936, ja 1,236) |
-| `images-mulberry` | [Mulberry Symbols](https://mulberrysymbols.org) v3.6.1 by Steve Lee (`mulberry-symbols.zip`, 52,347,398 bytes; 3,435 symbols) | CC BY-SA 4.0 (website and `LICENSE.txt`: "Copyright 2018-2026 Steve Lee ... Creative Commons Attribution-Share Alike License", link to `by-sa/4.0`), not 2.0 UK as an older note said | 711 (4.6 MB of SVG, in colour) | 2,570 (zh 541, ja 2,029) |
+| `images-openmoji` | [OpenMoji](https://openmoji.org) 17.0.0, black-outline SVGs (`openmoji-svg-black.zip`, 3,702,558 bytes) | CC BY-SA 4.0 (README and `LICENSE.txt`) | 967 (1.7 MB of SVG) | 3,165 (zh 1,935, ja 1,230) |
+| `images-mulberry` | [Mulberry Symbols](https://mulberrysymbols.org) v3.6.1 by Steve Lee (`mulberry-symbols.zip`, 52,347,398 bytes; 3,435 symbols) | CC BY-SA 4.0 (website and `LICENSE.txt`: "Copyright 2018-2026 Steve Lee ... Creative Commons Attribution-Share Alike License", link to `by-sa/4.0`), not 2.0 UK as an older note said | 707 (4.6 MB of SVG, in colour) | 2,315 (zh 514, ja 1,801) |
 
 - **Credit** (shown on the Sources page and in each pack's `ATTRIBUTION.md`): OpenMoji's own wording, "All emojis
   designed by OpenMoji – the open-source emoji and icon project. License: CC BY-SA 4.0"; Mulberry's, "Mulberry Symbols
@@ -1033,12 +1212,15 @@ never bundled in the web build or the APK's web assets: the web app and the APK 
   and tags, and Mulberry's English symbol names; it is distributed with the packs under CC BY-SA 4.0 and carries the
   Unicode notice. `scripts/build-picture-map.mjs` makes it (rules in `scripts/picture-match.mjs`, tested); 92 rows are
   hand-checked overrides (`scripts/images/openmoji/manual.tsv`). Only words an unambiguous match covers have a
-  picture; the rest wait on a review list. For Chinese, Mulberry covers only words of the HSK 3.0 word list (a
+  picture. The doubtful automatic rows of the Starter words, HSK 1-2 and ≈ N5-N4 (532) were reviewed by teacher
+  agents (#274, `scripts/images/review/`, not yet by a person): 262 removed (`scripts/images/<pack>/removed.tsv`), 14
+  changed to another OpenMoji picture (manual rows; 106 in all now), 256 kept. For Chinese, Mulberry covers only words of the HSK 3.0 word list (a
   selection gate at build time; no list data is copied); for Japanese, only JMdict words with a priority marking.
 - **Mulberry** pictures with a `<style>` or another element outside the drawing vocabulary (346 of 3,435) are left out: the server accepts drawings only.
 - **Quality.** About 90% of a 60-word sample of the automatic OpenMoji rows was right at a glance; wrong ones are
   mostly a homonym or a near meaning (a "dress" for clothing). The base sets for the Starter mode (#214) are
-  described under "Starter sets" (47 and 55 words so far, not yet hand-reviewed; the issue asks for 100-300 per language).
+  described under "Starter sets" (146 and 145 words, reviewed by agents, not yet by a person; every Starter word's
+  picture was looked at, and the doubtful rows it found are listed in `server/internal/starter/sets/REVIEW.md`).
 - **Not bundled:** ARASAAC (CC BY-NC-SA, non-commercial); Wikimedia Commons pictures via Wikidata (per-file
   licences, later); OpenMoji's colour set (a later per-user choice).
 

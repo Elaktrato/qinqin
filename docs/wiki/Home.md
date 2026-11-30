@@ -10,8 +10,9 @@ This wiki has five parts. Pick the one that matches why you are here.
 - [Finding your way](Finding-your-way): the top bar, the phone menu, the workspace and account menus, the home page.
 - [Workspaces and languages](Workspaces-and-languages)
 - [Searching and entries](Searching-and-entries): search, radical and part lookup, entries, notes, lookup history.
-- [Flashcards: study sessions](Flashcards-study-sessions), [Decks, limits and vacation](Flashcards-decks-limits-vacation), [Daily goals](Daily-goals), [Reminders](Reminders), [Scheduling and the FSRS optimizer](Scheduling-and-FSRS)
+- [Flashcards: study sessions](Flashcards-study-sessions), [Decks, limits and vacation](Flashcards-decks-limits-vacation), [Daily goals](Daily-goals), [Study plan](Study-plan), [Reminders](Reminders), [Scheduling and the FSRS optimizer](Scheduling-and-FSRS)
 - [Reader](Reader), [Grammar lessons](Grammar-lessons) and [Scripts: kana, Hangul, Cyrillic](Scripts-trainer)
+- [Practice and drills](Practice-and-drills) and the [mistake notebook](Mistake-notebook)
 - [Journal and AI providers](Journal-and-AI)
 - [Stats and the activity heatmap](Stats-and-heatmap), [Weekly summary](Weekly-summary), [Milestones](Milestones)
 - [Settings tour](Settings-tour) and [Appearance and themes](Appearance-and-themes): colour themes, accent, corners, spacing and the hanzi font.
@@ -19,6 +20,7 @@ This wiki has five parts. Pick the one that matches why you are here.
 - [Your data: export and restore](Your-data)
 - [Install as an app and study offline](Install-and-offline)
 - [The Android app](Android): the web app of your own server in a native shell.
+- [Browser add-on](Browser-Add-on): the reader's lookup popup on any web page, in Chrome, Edge and Firefox.
 
 ## Running a server
 

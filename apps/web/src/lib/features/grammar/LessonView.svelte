@@ -7,7 +7,9 @@
 	import { browserReadingsStorage, loadReadings, saveReadings } from './readings';
 	import { grammarHref } from './route';
 	import { Button } from '$lib/ui';
+	import GrammarDiagram from '$lib/aids/GrammarDiagram.svelte';
 	import { useSession } from '$lib/context/context';
+	import { useRomanisation } from '$lib/languages/useRomanisation';
 	const session = useSession();
 
 	let { pack, lessonId }: { pack: string; lessonId: string } = $props();
@@ -46,6 +48,8 @@
 	const bodyStart = $derived(lesson?.pattern.length ?? 0);
 	const exampleStart = $derived(bodyStart + (lesson?.body.length ?? 0));
 	const language = $derived(data?.view.pack.language ?? '');
+	// Hidden romanisation (#284): an example's reading line follows the workspace's switches.
+	const roman = useRomanisation();
 	const textLang = $derived(data?.textLang ?? '');
 
 	// Words are added to study in the current workspace only when it is the lesson's language.
@@ -72,8 +76,10 @@
 		return lookup.listen(el);
 	});
 
+	// The same point in other installed packs (sameAs, OpenJLPT plan Task B).
+	const related = $derived(data?.view.related ?? []);
 	const practiceHref = $derived(grammarHref({ view: 'practice', pack, lesson: lessonId }));
-	const hasReadings = $derived(lesson?.examples.some((e) => e.reading !== '') ?? false);
+	const hasReadings = $derived(lesson?.examples.some((e) => roman.text(e.reading, language) !== '') ?? false);
 </script>
 
 <div class="page-body lesson">
@@ -123,8 +129,9 @@
 									)}{:else}{example.text}{/if}</span
 							>
 						</p>
-						{#if showReadings && example.reading}<p class="reading">{example.reading}</p>{/if}
+						{#if showReadings && roman.text(example.reading, language)}<p class="reading">{example.reading}</p>{/if}
 						<p class="translation">{example.translation}</p>
+						<GrammarDiagram text={example.text} parts={example.diagram} lang={textLang} />
 					</li>
 				{/each}
 			</ul>
@@ -133,6 +140,22 @@
 		<p class="practice">
 			<Button variant="primary" href={practiceHref}>{t('grammar.lesson.practice')}</Button>
 		</p>
+
+		{#if related.length > 0}
+			<section class="related" aria-labelledby="grammar-related">
+				<h2 id="grammar-related">{t('grammar.lesson.related')}</h2>
+				<ul>
+					{#each related as other (other.pack + ':' + other.lesson)}
+						<li>
+							<a href={grammarHref({ view: 'lesson', pack: other.pack, lesson: other.lesson })}
+								><span lang={textLang}>{other.title}</span></a
+							>
+							<span class="related-pack">{other.packName}</span>
+						</li>
+					{/each}
+				</ul>
+			</section>
+		{/if}
 
 		<nav class="neighbours" aria-label={t('grammar.lesson.lessons')}>
 			{#if data.view.prev}
@@ -234,6 +257,35 @@
 
 	.practice {
 		margin-block: var(--space-5) var(--space-2);
+	}
+
+	.related h2 {
+		margin-block: var(--space-4) var(--space-1);
+		font-size: var(--font-size-m);
+	}
+
+	.related ul {
+		list-style: none;
+		margin: 0 0 var(--space-3);
+		padding: 0;
+	}
+
+	.related li {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		column-gap: var(--space-2);
+	}
+
+	.related a {
+		display: inline-flex;
+		align-items: center;
+		min-height: var(--hit);
+	}
+
+	.related-pack {
+		font-size: var(--font-size-s);
+		color: var(--readable-muted);
 	}
 
 	.neighbours {

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lesson: a step</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&amp;family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Sans+JP:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+input::placeholder,textarea::placeholder{color:inherit;opacity:.55}
+@keyframes qq-ring{0%{transform:scale(.35);opacity:.7}100%{transform:scale(1.6);opacity:0}}
+@media (prefers-reduced-motion: reduce){.qq-ring{animation:none!important;opacity:.25}}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: {{c.page}}; color: {{c.text}}; font-family: Figtree, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+  <header style="display: flex; align-items: center; gap: 8px; height: 60px; padding: 0 8px 0 4px; flex-shrink: 0">
+    <a href="LessonStart.dc.html" aria-label="Leave the lesson" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: {{c.muted}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></a>
+    <div role="progressbar" aria-label="Lesson steps" aria-valuemin="1" aria-valuemax="4" aria-valuenow="2" style="flex-grow: 1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px">
+      <sc-for list="{{segs}}" as="s" hint-placeholder-count="4"><span style="height: 6px; border-radius: 3px; background: {{s}}"></span></sc-for>
+    </div>
+    <span style="width: 48px; text-align: right; font-size: 13px; font-weight: 700; color: {{c.muted}}">2 of 4</span>
+  </header>
+  <main style="flex-grow: 1; display: flex; flex-direction: column; padding: 8px 24px 26px 24px">
+    <span style="font-size: 13px; font-weight: 700; color: {{c.muted}}; text-transform: uppercase; letter-spacing: 0.06em">How 把 works</span>
+    <span lang="zh-Hans" style="margin-top: 12px; font-family: 'Noto Sans SC', sans-serif; font-size: 20px; color: {{c.accent}}; font-weight: 700">Subject + 把 + Object + Verb + result</span>
+    <p style="margin: 10px 0 0 0; font-size: 16px; line-height: 1.55">把 brings the object forward, so you can say what happened to it.</p>
+    <div style="display: flex; flex-direction: column; gap: 2px; padding: 14px 0; margin-top: 8px; border-top: 1px solid {{c.hair}}; border-bottom: 1px solid {{c.hair}}">
+      <span lang="zh-Hans" style="font-family: 'Noto Sans SC', sans-serif; font-size: 22px">我<b style="color: {{c.accent}}">把</b>钱<b>找</b>给你。</span>
+      <span style="font-size: 14px; color: {{c.accent}}">Wǒ bǎ qián zhǎo gěi nǐ.</span>
+      <span style="font-size: 14px; color: {{c.muted}}">I'll give you your change.</span>
+    </div>
+
+    <span style="margin-top: 22px; font-size: 16px; font-weight: 800">Which one is right?</span>
+    <div role="radiogroup" aria-label="Which one is right" style="margin-top: 6px">
+      <sc-for list="{{options}}" as="o" hint-placeholder-count="3">
+        <button role="radio" aria-checked="{{o.checked}}" onClick="{{o.pick}}" style="width: 100%; display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 0; border: none; border-bottom: 1px solid {{c.hair}}; background: transparent; color: {{o.color}}; font: inherit; text-align: left">
+          <span style="width: 8px; height: 8px; border-radius: 4px; background: {{o.dot}}"></span>
+          <span lang="zh-Hans" style="flex-grow: 1; font-family: 'Noto Sans SC', sans-serif; font-size: 19px">{{o.zh}}</span>
+          <span style="font-size: 13px; font-weight: 700">{{o.verdict}}</span>
+        </button>
+      </sc-for>
+    </div>
+    <sc-if value="{{answered}}" hint-placeholder-val="{{ true }}">
+      <span style="margin-top: 10px; font-size: 14px; line-height: 1.5; color: {{c.muted}}">{{why}}</span>
+    </sc-if>
+    <a href="Session.dc.html" style="margin-top: auto; display: flex; align-items: center; justify-content: center; height: 52px; border-radius: 18px; background: {{nextBg}}; color: {{nextFg}}; text-decoration: none; font-size: 16px; font-weight: 700">Continue</a>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["day","night"],"default":"day"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { pick: 1 };
+  }
+  renderVals() {
+    const theme = this.props.theme ?? 'day';
+    const night = theme === 'night';
+    const c = night
+      ? { page: '#201533', line: '#1e579c', hair: 'rgba(174,187,219,0.16)', soft: '#252446', text: '#ffffff', muted: '#aebbdb', accent: '#0ce6f2', onAccent: '#201533', good: '#7fd8b0', bad: '#f08aa0', off: '#3a3960', logo: '/_blob/c9bf423820619c7122a04bfbbde2b1e4' }
+      : { page: '#ffffff', line: '#c6e2ee', hair: '#e8f3f8', soft: '#eef9fd', text: '#201533', muted: '#4b4d73', accent: '#0077b3', onAccent: '#ffffff', good: '#2e8b6f', bad: '#c8556a', off: '#d5e3ea', logo: '/_blob/68c350af79f6217a859763b9bba89a22' };
+    const sw = (key) => { const on = !!this.state[key]; return { checked: on ? 'true' : 'false', track: on ? c.accent : c.off, knob: on ? c.onAccent : c.page, side: on ? 'flex-end' : 'flex-start', toggle: () => this.setState({ [key]: !on }) }; };
+    const G = night ? { again: '#f08aa0', hard: '#f0b878', good: '#7fd8b0', easy: '#7ab8ff' } : { again: '#c8556a', hard: '#b5762a', good: '#2e8b6f', easy: '#2a7ab8' };
+    const pick = this.state.pick;
+    const opts = [['我把苹果吃了。', true], ['我把吃苹果了。', false], ['我吃把苹果了。', false]];
+    return {
+      theme, c, answered: pick !== null,
+      segs: [0, 1, 2, 3].map((i) => (i < 1 ? c.accent : i === 1 ? c.accent : c.hair)),
+      options: opts.map(([zh, ok], i) => {
+        const chosen = pick === i;
+        const show = pick !== null && (chosen || ok);
+        return { zh, checked: chosen ? 'true' : 'false', pick: () => this.setState({ pick: i }), color: show ? (ok ? G.good : G.again) : c.text, dot: show ? (ok ? G.good : G.again) : c.line, verdict: show ? (ok ? 'Right' : 'Not quite') : '' };
+      }),
+      why: pick === 0 ? 'Yes: 把 + the apple + ate it. The verb comes after the object.' : 'The object (苹果) goes right after 把, then the verb: 我把苹果吃了.',
+      nextBg: pick !== null ? c.accent : c.hair, nextFg: pick !== null ? c.onAccent : c.muted
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -115,10 +115,10 @@ func TestMatchQueriesUseTheTextIndexes(t *testing.T) {
 			{"ByForm", fmt.Sprintf(byFormQuery, in), keyArgs(n, "ja"), "SEARCH f USING INDEX idx_forms_text"},
 			{"ByReading", fmt.Sprintf(byReadingQuery, in), keyArgs(n, "ja"), "SEARCH r USING INDEX idx_readings_plain"},
 			{"ByReadingKind", fmt.Sprintf(byReadingKindQuery, in), keyArgs(n, "ja", "word"), "SEARCH r USING INDEX idx_readings_plain"},
-			{"Best (character)", bestQuery, []any{"f1", "ja", "character", "character"}, "SEARCH f USING INDEX idx_forms_text"},
-			{"Best (word)", bestQuery, []any{"f1", "ja", "word", "word"}, "SEARCH f USING INDEX idx_forms_text"},
-			{"BestWordReading", bestFormReadingQuery, []any{"f1", "ja", "r1", "r1", "r1"}, "SEARCH f USING INDEX idx_forms_text"},
-			{"BestWord fallback", bestKanaWordQuery, []any{"r1", 1, "ja", "r1"}, "SEARCH r USING INDEX idx_readings_plain"},
+			{"Best (character)", bestQuery, []any{"f1", "ja", "character", false, "character"}, "SEARCH f USING INDEX idx_forms_text"},
+			{"Best (word)", bestQuery, []any{"f1", "ja", "word", false, "word"}, "SEARCH f USING INDEX idx_forms_text"},
+			{"BestWordReading", bestFormReadingQuery, []any{"f1", "ja", false, "r1", "r1", "r1"}, "SEARCH f USING INDEX idx_forms_text"},
+			{"BestWord fallback", bestKanaWordQuery, []any{"r1", 1, "ja", false, "r1"}, "SEARCH r USING INDEX idx_readings_plain"},
 		}
 		for _, tt := range tests {
 			got := plan(t, sqlDB, tt.query, tt.args...)
@@ -157,7 +157,7 @@ func TestSearchTiersUseTheTextIndexes(t *testing.T) {
 		// Unfiltered: the form and reading tiers seek the text indexes
 		// and join entries by primary key; the gloss tier, a substring
 		// match, reaches senses through their entry index.
-		tiers := searchTiers(SearchQuery{Lang: "ja"}, "r1")
+		tiers := searchTiers(SearchQuery{Lang: "ja"}, "r1", "")
 		if len(tiers) != len(tierNames) {
 			t.Fatalf("%d tiers, want %d", len(tiers), len(tierNames))
 		}
@@ -188,7 +188,7 @@ func TestSearchTiersUseTheTextIndexes(t *testing.T) {
 		}
 		// Scheme-filtered: no child or entry table is scanned; the
 		// member list may drive the reading tiers.
-		for i, tr := range searchTiers(SearchQuery{Lang: "ja", Kind: "word", SchemeID: "x", LevelName: "1"}, "r1") {
+		for i, tr := range searchTiers(SearchQuery{Lang: "ja", Kind: "word", SchemeID: "x", LevelName: "1"}, "r1", "") {
 			got := plan(t, sqlDB, tr.query+` LIMIT ?`, append(tr.args, 50)...)
 			for _, alias := range []string{"f", "r", "e", "s", "m"} {
 				if strings.Contains(got, "SCAN "+alias+";") || strings.HasSuffix(got, "SCAN "+alias) {

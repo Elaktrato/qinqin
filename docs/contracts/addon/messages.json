@@ -1,0 +1,102 @@
+{
+	"version": 1,
+	"rule": "addon/messages",
+	"doc": "The postMessage shapes between the add-on's content script (in the page) and its frame (README, 'The frame messages'). toFrame: what the frame accepts from the page (parseFrameMessage); toPage: what the page accepts from the frame (parsePageMessage). A valid message decodes to `parsed` (members the type does not name are dropped); an invalid one is ignored (null). sentence: 1 to 200 code points; offset: an integer code-point index inside it; rectangles: finite numbers, w and h not negative; shown: integers 0 <= start < end; popups: at most 8 rectangles. toBackground: what the add-on's background accepts over runtime.sendMessage (parseWorkerMessage; README 'The frame key'): a key is 32 lower-case hex digits. pageSettings: the background's answer and push to the content script (parsePageSettingsMessage); an unknown trigger reads as shift. web: lib/features/reader/addon/protocol.test.ts, worker.test.ts.",
+	"limits": { "sentenceMax": 200, "rectsMax": 8 },
+	"toFrame": {
+		"valid": [
+			{
+				"name": "a point",
+				"message": { "qinqin": 1, "type": "point", "sentence": "我喜欢猫。", "offset": 3, "anchor": { "x": 10.5, "y": 20, "w": 16, "h": 18 } },
+				"parsed": { "type": "point", "sentence": "我喜欢猫。", "offset": 3, "anchor": { "x": 10.5, "y": 20, "w": 16, "h": 18 } }
+			},
+			{
+				"name": "a point counts code points, not UTF-16 units",
+				"message": { "qinqin": 1, "type": "point", "sentence": "𠮷野家で食べた。", "offset": 1, "anchor": { "x": 0, "y": 0, "w": 0, "h": 0 } },
+				"parsed": { "type": "point", "sentence": "𠮷野家で食べた。", "offset": 1, "anchor": { "x": 0, "y": 0, "w": 0, "h": 0 } }
+			},
+			{
+				"name": "members a type does not name are dropped",
+				"message": { "qinqin": 1, "type": "point", "sentence": "猫", "offset": 0, "anchor": { "x": 1, "y": 2, "w": 3, "h": 4, "z": 9 }, "url": "https://example.com/" },
+				"parsed": { "type": "point", "sentence": "猫", "offset": 0, "anchor": { "x": 1, "y": 2, "w": 3, "h": 4 } }
+			},
+			{ "name": "no word", "message": { "qinqin": 1, "type": "noWord" }, "parsed": { "type": "noWord" } },
+			{ "name": "close", "message": { "qinqin": 1, "type": "close" }, "parsed": { "type": "close" } }
+		],
+		"invalid": [
+			{ "name": "not an object", "message": "point" },
+			{ "name": "null", "message": null },
+			{ "name": "no marker", "message": { "type": "close" } },
+			{ "name": "another marker version", "message": { "qinqin": 2, "type": "close" } },
+			{ "name": "an unknown type", "message": { "qinqin": 1, "type": "navigate" } },
+			{ "name": "a page message sent to the frame", "message": { "qinqin": 1, "type": "ready" } },
+			{ "name": "an empty sentence", "message": { "qinqin": 1, "type": "point", "sentence": "", "offset": 0, "anchor": { "x": 0, "y": 0, "w": 0, "h": 0 } } },
+			{ "name": "a sentence over 200 code points", "message": { "qinqin": 1, "type": "point", "sentence": "猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫猫", "offset": 0, "anchor": { "x": 0, "y": 0, "w": 0, "h": 0 } } },
+			{ "name": "an offset past the sentence", "message": { "qinqin": 1, "type": "point", "sentence": "猫", "offset": 1, "anchor": { "x": 0, "y": 0, "w": 0, "h": 0 } } },
+			{ "name": "an offset in UTF-16 units past the code points", "message": { "qinqin": 1, "type": "point", "sentence": "𠮷野", "offset": 2, "anchor": { "x": 0, "y": 0, "w": 0, "h": 0 } } },
+			{ "name": "a fractional offset", "message": { "qinqin": 1, "type": "point", "sentence": "猫です", "offset": 1.5, "anchor": { "x": 0, "y": 0, "w": 0, "h": 0 } } },
+			{ "name": "a negative offset", "message": { "qinqin": 1, "type": "point", "sentence": "猫です", "offset": -1, "anchor": { "x": 0, "y": 0, "w": 0, "h": 0 } } },
+			{ "name": "no anchor", "message": { "qinqin": 1, "type": "point", "sentence": "猫", "offset": 0 } },
+			{ "name": "a negative width", "message": { "qinqin": 1, "type": "point", "sentence": "猫", "offset": 0, "anchor": { "x": 0, "y": 0, "w": -1, "h": 0 } } },
+			{ "name": "a string coordinate", "message": { "qinqin": 1, "type": "point", "sentence": "猫", "offset": 0, "anchor": { "x": "0", "y": 0, "w": 0, "h": 0 } } }
+		]
+	},
+	"toPage": {
+		"valid": [
+			{ "name": "ready", "message": { "qinqin": 1, "type": "ready" }, "parsed": { "type": "ready" } },
+			{ "name": "shown", "message": { "qinqin": 1, "type": "shown", "start": 2, "end": 4 }, "parsed": { "type": "shown", "start": 2, "end": 4 } },
+			{
+				"name": "popups",
+				"message": { "qinqin": 1, "type": "popups", "rects": [{ "x": 1, "y": 2, "w": 300, "h": 200 }, { "x": 40, "y": 60, "w": 300, "h": 120 }] },
+				"parsed": { "type": "popups", "rects": [{ "x": 1, "y": 2, "w": 300, "h": 200 }, { "x": 40, "y": 60, "w": 300, "h": 120 }] }
+			},
+			{ "name": "no popups", "message": { "qinqin": 1, "type": "popups", "rects": [] }, "parsed": { "type": "popups", "rects": [] } },
+			{ "name": "left", "message": { "qinqin": 1, "type": "left" }, "parsed": { "type": "left" } },
+			{ "name": "closed", "message": { "qinqin": 1, "type": "closed" }, "parsed": { "type": "closed" } }
+		],
+		"invalid": [
+			{ "name": "a frame message sent to the page", "message": { "qinqin": 1, "type": "close" } },
+			{ "name": "an empty span", "message": { "qinqin": 1, "type": "shown", "start": 2, "end": 2 } },
+			{ "name": "a reversed span", "message": { "qinqin": 1, "type": "shown", "start": 3, "end": 2 } },
+			{ "name": "a negative start", "message": { "qinqin": 1, "type": "shown", "start": -1, "end": 2 } },
+			{ "name": "rects not a list", "message": { "qinqin": 1, "type": "popups", "rects": { "x": 1 } } },
+			{ "name": "a bad rect", "message": { "qinqin": 1, "type": "popups", "rects": [{ "x": 1, "y": 2, "w": 3 }] } },
+			{
+				"name": "more than 8 rects",
+				"message": {
+					"qinqin": 1,
+					"type": "popups",
+					"rects": [
+						{ "x": 0, "y": 0, "w": 1, "h": 1 }, { "x": 0, "y": 0, "w": 1, "h": 1 }, { "x": 0, "y": 0, "w": 1, "h": 1 },
+						{ "x": 0, "y": 0, "w": 1, "h": 1 }, { "x": 0, "y": 0, "w": 1, "h": 1 }, { "x": 0, "y": 0, "w": 1, "h": 1 },
+						{ "x": 0, "y": 0, "w": 1, "h": 1 }, { "x": 0, "y": 0, "w": 1, "h": 1 }, { "x": 0, "y": 0, "w": 1, "h": 1 }
+					]
+				}
+			}
+		]
+	},
+	"toBackground": {
+		"valid": [
+			{ "name": "register a frame key", "message": { "qinqin": 1, "type": "registerFrame", "key": "0123456789abcdef0123456789abcdef" }, "parsed": { "qinqin": 1, "type": "registerFrame", "key": "0123456789abcdef0123456789abcdef" } },
+			{ "name": "claim a frame key", "message": { "qinqin": 1, "type": "claimFrame", "key": "0123456789abcdef0123456789abcdef", "extra": true }, "parsed": { "qinqin": 1, "type": "claimFrame", "key": "0123456789abcdef0123456789abcdef" } },
+			{ "name": "the page settings", "message": { "qinqin": 1, "type": "pageSettings" }, "parsed": { "qinqin": 1, "type": "pageSettings" } }
+		],
+		"invalid": [
+			{ "name": "a short key", "message": { "qinqin": 1, "type": "claimFrame", "key": "abc" } },
+			{ "name": "an upper-case key", "message": { "qinqin": 1, "type": "registerFrame", "key": "0123456789ABCDEF0123456789ABCDEF" } },
+			{ "name": "no key", "message": { "qinqin": 1, "type": "claimFrame" } },
+			{ "name": "no marker", "message": { "type": "pageSettings" } },
+			{ "name": "a frame message", "message": { "qinqin": 1, "type": "close" } }
+		]
+	},
+	"pageSettings": {
+		"valid": [
+			{ "name": "set up, Alt", "message": { "qinqin": 1, "type": "pageSettings", "configured": true, "trigger": "alt" }, "parsed": { "configured": true, "trigger": "alt" } },
+			{ "name": "not set up, an unknown trigger", "message": { "qinqin": 1, "type": "pageSettings", "configured": false, "trigger": "meta" }, "parsed": { "configured": false, "trigger": "shift" } }
+		],
+		"invalid": [
+			{ "name": "configured not a boolean", "message": { "qinqin": 1, "type": "pageSettings", "configured": "yes", "trigger": "alt" } },
+			{ "name": "another type", "message": { "qinqin": 1, "type": "ready", "configured": true } }
+		]
+	}
+}

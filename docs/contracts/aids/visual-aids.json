@@ -7,13 +7,17 @@
   "pictures",
   "toneColors",
   "toneContour",
-  "anatomy"
+  "anatomy",
+  "grammarDiagrams",
+  "wordMaps"
  ],
  "defaults": {
   "pictures": true,
   "toneColors": true,
   "toneContour": true,
-  "anatomy": true
+  "anatomy": true,
+  "grammarDiagrams": true,
+  "wordMaps": true
  },
  "parse": [
   {
@@ -23,7 +27,9 @@
     "pictures": true,
     "toneColors": true,
     "toneContour": true,
-    "anatomy": true
+    "anatomy": true,
+    "grammarDiagrams": true,
+    "wordMaps": true
    }
   },
   {
@@ -37,7 +43,9 @@
     "pictures": true,
     "toneColors": true,
     "toneContour": true,
-    "anatomy": false
+    "anatomy": false,
+    "grammarDiagrams": true,
+    "wordMaps": true
    }
   },
   {
@@ -51,7 +59,9 @@
     "pictures": true,
     "toneColors": false,
     "toneContour": false,
-    "anatomy": true
+    "anatomy": true,
+    "grammarDiagrams": true,
+    "wordMaps": true
    }
   },
   {
@@ -66,7 +76,9 @@
     "pictures": true,
     "toneColors": false,
     "toneContour": true,
-    "anatomy": true
+    "anatomy": true,
+    "grammarDiagrams": true,
+    "wordMaps": true
    }
   },
   {
@@ -80,7 +92,9 @@
     "pictures": true,
     "toneColors": true,
     "toneContour": false,
-    "anatomy": true
+    "anatomy": true,
+    "grammarDiagrams": true,
+    "wordMaps": true
    }
   },
   {
@@ -90,14 +104,18 @@
      "pictures": false,
      "toneColors": false,
      "toneContour": false,
-     "anatomy": false
+     "anatomy": false,
+     "grammarDiagrams": false,
+     "wordMaps": false
     }
    },
    "expect": {
     "pictures": false,
     "toneColors": false,
     "toneContour": false,
-    "anatomy": false
+    "anatomy": false,
+    "grammarDiagrams": false,
+    "wordMaps": false
    }
   },
   {
@@ -114,7 +132,9 @@
     "pictures": true,
     "toneColors": true,
     "toneContour": true,
-    "anatomy": true
+    "anatomy": true,
+    "grammarDiagrams": true,
+    "wordMaps": true
    }
   },
   {
@@ -129,7 +149,9 @@
     "pictures": true,
     "toneColors": true,
     "toneContour": true,
-    "anatomy": false
+    "anatomy": false,
+    "grammarDiagrams": true,
+    "wordMaps": true
    }
   },
   {
@@ -143,7 +165,41 @@
     "pictures": true,
     "toneColors": true,
     "toneContour": true,
-    "anatomy": true
+    "anatomy": true,
+    "grammarDiagrams": true,
+    "wordMaps": true
+   }
+  },
+  {
+   "name": "the grammar diagrams off alone (#276)",
+   "settings": {
+    "visualAids": {
+     "grammarDiagrams": false
+    }
+   },
+   "expect": {
+    "pictures": true,
+    "toneColors": true,
+    "toneContour": true,
+    "anatomy": true,
+    "grammarDiagrams": false,
+    "wordMaps": true
+   }
+  },
+  {
+   "name": "the word maps off alone (#276)",
+   "settings": {
+    "visualAids": {
+     "wordMaps": false
+    }
+   },
+   "expect": {
+    "pictures": true,
+    "toneColors": true,
+    "toneContour": true,
+    "anatomy": true,
+    "grammarDiagrams": true,
+    "wordMaps": false
    }
   }
  ],
@@ -165,6 +221,16 @@
    "patch": {
     "visualAids": {
      "toneContour": false
+    }
+   }
+  },
+  {
+   "name": "the word-map switch is written alone",
+   "aid": "wordMaps",
+   "on": false,
+   "patch": {
+    "visualAids": {
+     "wordMaps": false
     }
    }
   }

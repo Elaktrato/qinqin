@@ -109,7 +109,7 @@ func Import(ctx context.Context, sqlDB *sql.DB, pk pack.Pack) (Result, error) {
 
 	// Resolve and derive before writing anything: level packs never
 	// create entries, so every membership must already exist.
-	store := lexicon.Store{DB: sqlDB}
+	store := lexicon.Store{DB: sqlDB, NoLocal: true} // never a local file's headword (#299)
 	var (
 		ms         []member
 		skipped    []string

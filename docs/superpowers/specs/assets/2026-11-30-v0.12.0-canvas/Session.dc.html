@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Study session</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&amp;family=Noto+Sans+SC:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: {{c.page}}; color: {{c.text}}; font-family: Figtree, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+  <header style="display: flex; align-items: center; gap: 8px; height: 60px; padding: 0 8px 0 4px">
+    <a href="SessionDone.dc.html" aria-label="End session" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: {{c.muted}}">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+    </a>
+    <div role="progressbar" aria-label="Session progress" aria-valuemin="0" aria-valuemax="20" aria-valuenow="7" style="flex-grow: 1; height: 6px; border-radius: 3px; background: {{c.hair}}">
+      <div style="width: 35%; height: 6px; border-radius: 3px; background: {{c.accent}}"></div>
+    </div>
+    <span style="width: 48px; text-align: right; font-size: 14px; font-weight: 700; color: {{c.muted}}">7/20</span>
+  </header>
+
+  <main style="flex-grow: 1; display: flex; flex-direction: column; padding: 8px 16px 0 16px">
+    <article style="flex-grow: 1; display: flex; flex-direction: column; padding: 8px 6px 12px 6px">
+      <div style="display: flex; flex-wrap: wrap; gap: 6px">
+        <span style="padding: 3px 10px; border-radius: 12px; border: 1.5px solid {{c.accent}}; color: {{c.accent}}; font-size: 13px; font-weight: 700">Word</span>
+        <span style="padding: 3px 10px; border-radius: 12px; border: 1.5px solid {{c.line}}; color: {{c.muted}}; font-size: 13px; font-weight: 600">≈ HSK 3</span>
+        <span style="padding: 3px 10px; border-radius: 12px; border: 1.5px solid {{c.line}}; color: {{c.muted}}; font-size: 13px; font-weight: 600">故乡 · Reading</span>
+      </div>
+
+      <div style="flex-grow: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px">
+        <sc-if value="{{shown}}" hint-placeholder-val="{{ false }}">
+          <span style="font-size: 22px; font-weight: 600; color: {{c.accent}}">gùxiāng</span>
+        </sc-if>
+        <span lang="zh-Hans" style="font-family: 'Noto Sans SC', sans-serif; font-size: 84px; font-weight: 500; line-height: 1">故乡</span>
+        <sc-if value="{{shown}}" hint-placeholder-val="{{ false }}">
+          <span style="font-size: 20px; font-weight: 600; text-align: center">hometown; native place</span>
+          <span lang="zh-Hans" style="max-width: 300px; text-align: center; font-family: 'Noto Sans SC', sans-serif; font-size: 17px; line-height: 1.6; color: {{c.muted}}">我在<b style="color: {{c.text}}">故乡</b>住了二十年。</span>
+        </sc-if>
+      </div>
+
+      <div style="display: flex; justify-content: center; gap: 12px">
+        <button aria-label="Play the word" style="width: 48px; height: 48px; border-radius: 24px; border: none; background: transparent; color: {{c.accent}}; display: flex; align-items: center; justify-content: center">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4zM16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"></path></svg>
+        </button>
+        <sc-if value="{{hidden}}" hint-placeholder-val="{{ true }}">
+          <button aria-label="Hint" style="width: 48px; height: 48px; border-radius: 24px; border: none; background: transparent; color: {{c.accent}}; display: flex; align-items: center; justify-content: center">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"></path></svg>
+          </button>
+        </sc-if>
+      </div>
+    </article>
+  </main>
+
+  <div style="padding: 14px 16px 28px 16px">
+    <sc-if value="{{hidden}}" hint-placeholder-val="{{ true }}">
+      <button onClick="{{reveal}}" style="width: 100%; height: 52px; border-radius: 18px; border: none; background: {{c.accent}}; color: {{c.onAccent}}; font: inherit; font-size: 16px; font-weight: 700">Show answer</button>
+    </sc-if>
+    <sc-if value="{{shown}}" hint-placeholder-val="{{ false }}">
+      <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid {{c.hair}}">
+        <sc-for list="{{grades}}" as="g" hint-placeholder-count="4">
+          <button onClick="{{g.pick}}" style="height: 60px; border: none; border-left: {{g.divider}}; background: transparent; color: {{c.text}}; font: inherit; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px">
+            <span style="display: flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 700"><span style="width: 7px; height: 7px; border-radius: 4px; background: {{g.col}}"></span>{{g.label}}</span>
+            <span style="font-size: 12px; font-weight: 600; color: {{c.muted}}">{{g.when}}</span>
+          </button>
+        </sc-for>
+      </div>
+    </sc-if>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["day","night"],"default":"day"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { shown: false };
+  }
+  renderVals() {
+    const theme = this.props.theme ?? 'day';
+    const night = theme === 'night';
+    const c = night
+      ? { page: '#201533', raised: '#252446', line: '#1e579c', hair: 'rgba(174,187,219,0.16)', text: '#ffffff', muted: '#aebbdb', accent: '#0ce6f2', onAccent: '#201533' }
+      : { page: '#ffffff', raised: '#eef9fd', line: '#c6e2ee', hair: '#e8f3f8', text: '#201533', muted: '#4b4d73', accent: '#0077b3', onAccent: '#ffffff' };
+    const g = night
+      ? [['Again', '1m', '#f08aa0'], ['Hard', '8m', '#f0b878'], ['Good', '3d', '#7fd8b0'], ['Easy', '8d', '#7ab8ff']]
+      : [['Again', '1m', '#c8556a'], ['Hard', '8m', '#b5762a'], ['Good', '3d', '#2e8b6f'], ['Easy', '8d', '#2a7ab8']];
+    const next = () => this.setState({ shown: false });
+    return {
+      theme, c,
+      shown: this.state.shown, hidden: !this.state.shown,
+      reveal: () => this.setState({ shown: true }),
+      grades: g.map(([label, when, col], i) => ({ label, when, col, divider: i === 0 ? 'none' : `1px solid ${c.hair}`, pick: next }))
+    };
+  }
+}
+</script>
+</body>
+</html>

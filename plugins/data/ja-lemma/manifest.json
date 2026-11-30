@@ -1,7 +1,7 @@
 {
   "id": "ja-lemma",
   "name": "Japanese lemmatizer rules",
-  "version": "2026-11-22",
+  "version": "2026-11-28",
   "type": "lemma-rules",
   "language": "ja",
   "license": "CC-BY-4.0",

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Settings: study</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+input::placeholder,textarea::placeholder{color:inherit;opacity:.55}
+@keyframes qq-ring{0%{transform:scale(.35);opacity:.7}100%{transform:scale(1.6);opacity:0}}
+@media (prefers-reduced-motion: reduce){.qq-ring{animation:none!important;opacity:.25}}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: {{c.page}}; color: {{c.text}}; font-family: Figtree, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+  <header style="display: flex; align-items: center; gap: 4px; height: 56px; padding: 0 4px; flex-shrink: 0">
+    <a href="Settings.dc.html" aria-label="Back" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: {{c.text}}">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
+    </a>
+    <span style="flex-grow: 1; font-size: 17px; font-weight: 800">Study</span><span aria-label="Workspace: Chinese" style="font-size: 20px; padding: 0 12px">🇨🇳</span>
+  </header>
+  <main style="flex-grow: 1; display: flex; flex-direction: column; padding: 0 20px 18px 20px; min-height: 0">
+<div style="display: flex; align-items: center; gap: 12px; min-height: 54px; border-bottom: 1px solid {{c.hair}}">
+      <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 1px"><span style="font-size: 15px; font-weight: 600">New words a day</span><span style="font-size: 12px; color: {{c.muted}}">About 46 reviews a day after a month</span></span>
+      <button onClick="{{newPer.less}}" aria-label="Less" style="width: 36px; height: 36px; border-radius: 18px; border: 1.5px solid {{c.line}}; background: transparent; color: {{c.text}}; font: inherit; font-size: 18px">−</button>
+      <span style="min-width: 40px; text-align: center; font-size: 17px; font-weight: 800">{{newPer.value}}</span>
+      <button onClick="{{newPer.more}}" aria-label="More" style="width: 36px; height: 36px; border-radius: 18px; border: 1.5px solid {{c.line}}; background: transparent; color: {{c.text}}; font: inherit; font-size: 18px">+</button>
+    </div>
+    <div style="display: flex; align-items: center; gap: 12px; min-height: 54px; border-bottom: 1px solid {{c.hair}}">
+      <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 1px"><span style="font-size: 15px; font-weight: 600">Most reviews a day</span><span style="font-size: 12px; color: {{c.muted}}">Extra reviews wait for tomorrow</span></span>
+      <button onClick="{{maxRev.less}}" aria-label="Less" style="width: 36px; height: 36px; border-radius: 18px; border: 1.5px solid {{c.line}}; background: transparent; color: {{c.text}}; font: inherit; font-size: 18px">−</button>
+      <span style="min-width: 40px; text-align: center; font-size: 17px; font-weight: 800">{{maxRev.value}}</span>
+      <button onClick="{{maxRev.more}}" aria-label="More" style="width: 36px; height: 36px; border-radius: 18px; border: 1.5px solid {{c.line}}; background: transparent; color: {{c.text}}; font: inherit; font-size: 18px">+</button>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 8px; padding: 12px 0; border-bottom: 1px solid {{c.hair}}">
+      <span style="display: flex; justify-content: space-between"><span style="font-size: 15px; font-weight: 600">How much to remember</span><span style="font-size: 15px; font-weight: 800; color: {{c.accent}}">{{ret}}%</span></span>
+      <label for="ret" style="position: absolute; width: 1px; height: 1px; overflow: hidden">How much to remember</label>
+      <input id="ret" type="range" min="80" max="97" value="{{ret}}" onInput="{{setRet}}" style="width: 100%; accent-color: {{c.accent}}">
+      <span style="font-size: 12px; color: {{c.muted}}">{{retNote}}</span>
+    </div>
+    <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 50px; border-bottom: 1px solid {{c.hair}}">
+      <span style="font-size: 15px; font-weight: 600">New cards come</span>
+      <div role="radiogroup" aria-label="New cards come" style="display: flex; gap: 14px">
+        <sc-for list="{{order}}" as="t" hint-placeholder-count="3">
+          <button role="radio" aria-checked="{{t.selected}}" onClick="{{t.pick}}" style="height: 40px; padding: 0; border: none; border-bottom: 2.5px solid {{t.border}}; background: transparent; color: {{t.color}}; font: inherit; font-size: 14px; font-weight: {{t.weight}}">{{t.label}}</button>
+        </sc-for>
+      </div>
+    </div>
+    <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 50px; border-bottom: 1px solid {{c.hair}}">
+      <span style="font-size: 15px; font-weight: 600">A new day starts at</span>
+      <div role="radiogroup" aria-label="A new day starts at" style="display: flex; gap: 14px">
+        <sc-for list="{{dayStart}}" as="t" hint-placeholder-count="3">
+          <button role="radio" aria-checked="{{t.selected}}" onClick="{{t.pick}}" style="height: 40px; padding: 0; border: none; border-bottom: 2.5px solid {{t.border}}; background: transparent; color: {{t.color}}; font: inherit; font-size: 14px; font-weight: {{t.weight}}">{{t.label}}</button>
+        </sc-for>
+      </div>
+    </div>
+    <h2 style="margin: 20px 0 0 0; padding-bottom: 8px; border-bottom: 1px solid {{c.line}}; font-size: 12px; font-weight: 700; color: {{c.muted}}; text-transform: uppercase; letter-spacing: 0.06em">In "Study all"</h2>
+    <div style="display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px">
+      <sc-for list="{{kinds}}" as="k" hint-placeholder-count="8">
+        <button role="checkbox" aria-checked="{{k.checked}}" onClick="{{k.toggle}}" style="display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0; border: none; border-bottom: 1px solid {{c.hair}}; background: transparent; color: {{c.text}}; font: inherit; text-align: left">
+          <span style="width: 18px; height: 18px; border-radius: 5px; box-sizing: border-box; border: 2px solid {{k.ring}}; background: {{k.fill}}; color: {{c.onAccent}}; font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center">{{k.tick}}</span>
+          <span style="font-size: 14px; font-weight: 600">{{k.label}}</span>
+        </button>
+      </sc-for>
+    </div>
+    <p style="margin: 10px 0 0 0; font-size: 12px; line-height: 1.5; color: {{c.muted}}">Only kinds you already have cards for are listed.</p>
+    <a href="SettingsKnown.dc.html" style="display: flex; align-items: center; gap: 12px; min-height: 50px; border-bottom: 1px solid {{c.hair}}; color: {{c.text}}; text-decoration: none">
+      <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 1px; min-width: 0"><span style="font-size: 15px; font-weight: 600">What you already know</span></span><span style="font-size: 14px; color: {{c.muted}}; text-align: right">HSK 1</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{c.muted}}" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex-shrink: 0"><path d="M9 6l6 6-6 6"></path></svg>
+    </a>
+    <a href="SettingsScheduling.dc.html" style="display: flex; align-items: center; gap: 12px; min-height: 50px; border-bottom: 1px solid {{c.hair}}; color: {{c.text}}; text-decoration: none">
+      <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 1px; min-width: 0"><span style="font-size: 15px; font-weight: 600">Scheduling and leeches</span></span><span style="font-size: 14px; color: {{c.muted}}; text-align: right">fitted 2 weeks ago</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{c.muted}}" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex-shrink: 0"><path d="M9 6l6 6-6 6"></path></svg>
+    </a>
+    <a href="SettingsTimeOff.dc.html" style="display: flex; align-items: center; gap: 12px; min-height: 50px; border-bottom: 1px solid {{c.hair}}; color: {{c.text}}; text-decoration: none">
+      <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 1px; min-width: 0"><span style="font-size: 15px; font-weight: 600">Time off</span></span><span style="font-size: 14px; color: {{c.muted}}; text-align: right">Off</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{c.muted}}" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex-shrink: 0"><path d="M9 6l6 6-6 6"></path></svg>
+    </a>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["day","night"],"default":"day"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { newPer: 6, maxRev: 200, ret: 90, order: 'Mixed in', dayStart: '04:00', kinds: [true, true, true, true, true, true, true, false] };
+  }
+  renderVals() {
+    const theme = this.props.theme ?? 'day';
+    const night = theme === 'night';
+    const c = night
+      ? { page: '#201533', line: '#1e579c', hair: 'rgba(174,187,219,0.16)', soft: '#252446', text: '#ffffff', muted: '#aebbdb', accent: '#0ce6f2', onAccent: '#201533', good: '#7fd8b0', bad: '#f08aa0', off: '#3a3960', logo: '/_blob/c9bf423820619c7122a04bfbbde2b1e4' }
+      : { page: '#ffffff', line: '#c6e2ee', hair: '#e8f3f8', soft: '#eef9fd', text: '#201533', muted: '#4b4d73', accent: '#0077b3', onAccent: '#ffffff', good: '#2e8b6f', bad: '#c8556a', off: '#d5e3ea', logo: '/_blob/68c350af79f6217a859763b9bba89a22' };
+    const sw = (key) => { const on = !!this.state[key]; return { checked: on ? 'true' : 'false', track: on ? c.accent : c.off, knob: on ? c.onAccent : c.page, side: on ? 'flex-end' : 'flex-start', toggle: () => this.setState({ [key]: !on }) }; };
+    const tabsOf = (labels, cur, key) => labels.map((label) => { const on = cur === label; return { label, selected: on ? 'true' : 'false', border: on ? c.accent : 'transparent', color: on ? c.accent : c.muted, weight: on ? 700 : 600, pick: () => this.setState({ [key]: label }) }; });
+    const radio = (on) => ({ checked: on ? 'true' : 'false', ring: on ? c.accent : c.line, dot: on ? c.accent : 'transparent', weight: on ? 700 : 500 });
+    const stepOf = (key, step, min, max, fmt) => { const v = this.state[key]; return { value: fmt ? fmt(v) : String(v), less: () => this.setState({ [key]: Math.max(min, v - step) }), more: () => this.setState({ [key]: Math.min(max, v + step) }) }; };
+    return { theme, c, newPer: stepOf('newPer', 1, 0, 50), maxRev: stepOf('maxRev', 50, 50, 1000), ret: String(this.state.ret),
+      setRet: (e) => this.setState({ ret: Number(e?.target?.value ?? this.state.ret) }),
+      retNote: this.state.ret >= 93 ? 'More reviews, fewer slips' : this.state.ret <= 85 ? 'Fewer reviews, more you\'ll forget' : 'The usual balance',
+      order: tabsOf(['Mixed in', 'First', 'Last'], this.state.order, 'order'), dayStart: tabsOf(['00:00', '04:00', '06:00'], this.state.dayStart, 'dayStart'),
+      kinds: ['Word', 'Meaning → word', 'Write it', 'Tones', 'Listen', 'Build sentence', 'Fill the gap', 'Grammar'].map((label, i) => { const on = this.state.kinds[i]; return { label, checked: on ? 'true' : 'false', ring: on ? c.accent : c.line, fill: on ? c.accent : 'transparent', tick: on ? '✓' : '', toggle: () => { const n = [...this.state.kinds]; n[i] = !on; this.setState({ kinds: n }); } }; }) };
+  }
+}
+</script>
+</body>
+</html>

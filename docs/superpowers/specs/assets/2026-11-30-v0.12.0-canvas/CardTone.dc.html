@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Card: tones</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&amp;family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Serif+SC:wght@500&amp;family=Noto+Sans+JP:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: {{c.page}}; color: {{c.text}}; font-family: Figtree, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+  <header style="display: flex; align-items: center; gap: 8px; height: 60px; padding: 0 8px 0 4px">
+    <a href="Main.dc.html" aria-label="End session" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: {{c.muted}}">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+    </a>
+    <div role="progressbar" aria-label="Session progress" aria-valuemin="0" aria-valuemax="20" aria-valuenow="12" style="flex-grow: 1; height: 6px; border-radius: 3px; background: {{c.hair}}">
+      <div style="width: 60%; height: 6px; border-radius: 3px; background: {{c.accent}}"></div>
+    </div>
+    <span style="width: 48px; text-align: right; font-size: 14px; font-weight: 700; color: {{c.muted}}">12/20</span>
+  </header>
+
+  <main style="flex-grow: 1; display: flex; flex-direction: column; padding: 8px 16px 0 16px; min-height: 0">
+    <article style="flex-grow: 1; display: flex; flex-direction: column; padding: 8px 6px 12px 6px; min-height: 0">
+      <div style="display: flex; flex-wrap: wrap; gap: 6px">
+        <span style="padding: 3px 10px; border-radius: 12px; border: 1.5px solid {{c.accent}}; color: {{c.accent}}; font-size: 13px; font-weight: 700">Tones</span>
+        <span style="padding: 3px 10px; border-radius: 12px; border: 1.5px solid {{c.line}}; color: {{c.muted}}; font-size: 13px; font-weight: 600">≈ HSK 3</span>
+      </div>
+      <div style="flex-grow: 1; display: flex; flex-direction: column; justify-content: center; gap: 18px">
+        <span style="text-align: center; font-size: 15px; color: {{c.muted}}">Swipe each tone, or pick it below</span>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+          <sc-for list="{{pads}}" as="p" hint-placeholder-count="2">
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 10px">
+              <div style="position: relative; width: 100%; aspect-ratio: 1; border-radius: 20px; background: {{c.soft}}; display: flex; align-items: center; justify-content: center">
+                <span lang="zh-Hans" style="font-family: 'Noto Sans SC', sans-serif; font-size: 64px; color: {{c.text}}; opacity: 0.18">{{p.char}}</span>
+                <svg width="100%" height="100%" viewBox="0 0 100 100" aria-hidden="true" style="position: absolute; inset: 0">
+                  <path d="{{p.answer}}" fill="none" stroke="{{c.good}}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity="0.5" stroke-dasharray="4 6"></path>
+                  <path d="{{p.contour}}" fill="none" stroke="{{p.stroke}}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+              </div>
+              <span style="font-size: 15px; font-weight: 700; color: {{p.markColor}}">{{p.mark}}</span>
+              <div style="display: flex; gap: 2px">
+                <sc-for list="{{p.tones}}" as="t" hint-placeholder-count="5">
+                  <button onClick="{{t.pick}}" aria-pressed="{{t.pressed}}" style="width: 30px; height: 36px; border: none; border-radius: 9px; background: {{t.bg}}; color: {{t.fg}}; font: inherit; font-size: 14px; font-weight: 700">{{t.n}}</button>
+                </sc-for>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <div style="padding: 14px 16px 28px 16px">
+    <sc-if value="{{unchecked}}" hint-placeholder-val="{{ true }}">
+      <button onClick="{{check}}" style="width: 100%; height: 52px; border-radius: 18px; border: none; background: {{c.accent}}; color: {{c.onAccent}}; font: inherit; font-size: 16px; font-weight: 700">Check</button>
+    </sc-if>
+    <sc-if value="{{checked}}" hint-placeholder-val="{{ false }}">
+      <sc-if value="{{hasNote}}" hint-placeholder-val="{{ false }}">
+        <p style="margin: 0 0 10px 0; text-align: center; font-size: 14px; color: {{c.muted}}">{{note}}</p>
+      </sc-if>
+      <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid {{c.hair}}">
+        <sc-for list="{{grades}}" as="g" hint-placeholder-count="4">
+          <button onClick="{{g.pick}}" style="position: relative; height: 60px; border: none; border-left: {{g.divider}}; background: transparent; color: {{g.fg}}; font: inherit; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px">
+            <span style="display: flex; align-items: center; gap: 6px; font-size: 15px; font-weight: {{g.weight}}"><span style="width: 7px; height: 7px; border-radius: 4px; background: {{g.col}}"></span>{{g.label}}</span>
+            <span style="font-size: 12px; font-weight: 600; color: {{c.muted}}">{{g.when}}</span>
+            <span style="position: absolute; left: 22%; right: 22%; bottom: 6px; height: 3px; border-radius: 2px; background: {{g.bar}}"></span>
+          </button>
+        </sc-for>
+      </div>
+    </sc-if>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["day","night"],"default":"day"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { chosen: [4, 3], checked: true, suggest: 1 };
+  }
+  renderVals() {
+    const theme = this.props.theme ?? 'day';
+    const night = theme === 'night';
+    const c = night
+      ? { page: '#201533', soft: '#252446', line: '#1e579c', hair: 'rgba(174,187,219,0.16)', text: '#ffffff', muted: '#aebbdb', accent: '#0ce6f2', onAccent: '#201533', good: '#7fd8b0', bad: '#f08aa0', grid: 'rgba(255,255,255,0.14)' }
+      : { page: '#ffffff', soft: '#eef9fd', line: '#c6e2ee', hair: '#e8f3f8', text: '#201533', muted: '#4b4d73', accent: '#0077b3', onAccent: '#ffffff', good: '#2e8b6f', bad: '#c8556a', grid: 'rgba(32,21,51,0.12)' };
+    // Softer grade colours that sit with the water palette; they mark, they don't shout.
+    const tint = (hex, a) => { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`; };
+    const grades = (night
+      ? [['Again', '1m', '#f08aa0'], ['Hard', '8m', '#f0b878'], ['Good', '3d', '#7fd8b0'], ['Easy', '8d', '#7ab8ff']]
+      : [['Again', '1m', '#c8556a'], ['Hard', '8m', '#b5762a'], ['Good', '3d', '#2e8b6f'], ['Easy', '8d', '#2a7ab8']]
+    ).map(([label, when, col], i) => {
+      const sug = (this.state.suggest ?? -1) === i;
+      return { label, when, col, fg: sug ? col : c.text, weight: sug ? 800 : 600, bar: sug ? col : 'transparent', divider: i === 0 ? 'none' : `1px solid ${c.hair}`, pick: () => this.setState({ chosen: [null, null], checked: false, suggest: -1 }) };
+    });
+    const CONTOUR = { 1: 'M20 28H80', 2: 'M20 72L80 28', 3: 'M20 45C35 80 55 80 80 30', 4: 'M20 28L80 75', 5: 'M46 50h8' };
+    const chosen = this.state.chosen;
+    return {
+      theme, c, grades,
+      checked: this.state.checked, unchecked: !this.state.checked,
+      hasNote: true, note: '乡 is first tone: xiāng · suggested: Hard',
+      check: () => this.setState({ checked: true, suggest: 1 }),
+      pads: ['故', '乡'].map((char, i) => ({
+        char, contour: chosen[i] ? CONTOUR[chosen[i]] : '',
+        answer: this.state.checked && chosen[i] !== [4, 1][i] ? CONTOUR[[4, 1][i]] : '',
+        stroke: !this.state.checked ? c.accent : chosen[i] === [4, 1][i] ? c.good : c.bad,
+        mark: !this.state.checked ? ' ' : chosen[i] === [4, 1][i] ? 'gù ✓' : 'xiāng',
+        markColor: chosen[i] === [4, 1][i] ? c.good : c.bad,
+        tones: [1, 2, 3, 4, 5].map((n) => ({
+          n: n === 5 ? '·' : String(n), pressed: chosen[i] === n ? 'true' : 'false',
+          bg: chosen[i] === n ? c.accent : 'transparent', fg: chosen[i] === n ? c.onAccent : c.muted,
+          pick: () => { const next = [...chosen]; next[i] = n; this.setState({ chosen: next }); }
+        }))
+      }))
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Progress: choose the characters</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: {{c.dim}}; color: {{c.text}}; font-family: Figtree, system-ui, sans-serif; overflow: hidden">
+  <a href="ProgressCharacters.dc.html" aria-label="Close" style="position: absolute; inset: 0"></a>
+  <section role="dialog" aria-label="Which characters the map shows" style="position: absolute; left: 0; right: 0; bottom: 0; height: 78%; box-sizing: border-box; border-radius: 28px 28px 0 0; background: {{c.page}}; box-shadow: 0 -12px 40px rgba(32,21,51,0.18); padding: 10px 20px 22px 20px; display: flex; flex-direction: column">
+    <div style="align-self: center; width: 40px; height: 5px; border-radius: 3px; background: {{c.line}}"></div>
+
+    <h2 style="margin: 14px 0 0 0; padding-bottom: 8px; border-bottom: 1px solid {{c.line}}; font-size: 12px; font-weight: 700; color: {{c.muted}}; text-transform: uppercase; letter-spacing: 0.06em">Group by</h2>
+    <div role="radiogroup" aria-label="Group by">
+      <sc-for list="{{gradings}}" as="g" hint-placeholder-count="4">
+        <button role="radio" aria-checked="{{g.checked}}" onClick="{{g.pick}}" style="width: 100%; display: flex; align-items: center; gap: 12px; min-height: 50px; padding: 0; border: none; border-bottom: 1px solid {{c.hair}}; background: transparent; color: {{c.text}}; font: inherit; text-align: left">
+          <span style="width: 20px; height: 20px; border-radius: 10px; box-sizing: border-box; border: 2px solid {{g.ring}}; display: flex; align-items: center; justify-content: center"><span style="width: 10px; height: 10px; border-radius: 5px; background: {{g.dot}}"></span></span>
+          <span style="flex-grow: 1; font-size: 16px; font-weight: {{g.weight}}">{{g.label}}</span>
+          <span style="font-size: 13px; color: {{c.muted}}">{{g.detail}}</span>
+        </button>
+      </sc-for>
+    </div>
+
+    <h2 style="margin: 20px 0 0 0; padding-bottom: 8px; border-bottom: 1px solid {{c.line}}; display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; color: {{c.muted}}; text-transform: uppercase; letter-spacing: 0.06em"><span>Levels you study</span><span style="text-transform: none; letter-spacing: 0">{{count}} characters</span></h2>
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding-top: 12px">
+      <sc-for list="{{levels}}" as="l" hint-placeholder-count="6">
+        <button role="checkbox" aria-checked="{{l.checked}}" onClick="{{l.toggle}}" style="height: 44px; border: none; border-radius: 12px; background: {{l.bg}}; color: {{l.fg}}; font: inherit; font-size: 15px; font-weight: 700">{{l.label}}</button>
+      </sc-for>
+    </div>
+
+    <button role="switch" aria-checked="{{outsideChecked}}" onClick="{{toggleOutside}}" style="display: flex; align-items: center; gap: 12px; min-height: 60px; margin-top: 14px; padding: 0; border: none; border-top: 1px solid {{c.hair}}; background: transparent; color: {{c.text}}; font: inherit; text-align: left">
+      <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px">
+        <span style="font-size: 16px; font-weight: 600">Include characters outside HSK</span>
+        <span style="font-size: 13px; color: {{c.muted}}">{{outsideNote}}</span>
+      </span>
+      <span style="width: 44px; height: 26px; border-radius: 13px; background: {{track}}; display: flex; align-items: center; padding: 3px; box-sizing: border-box; justify-content: {{side}}">
+        <span style="width: 20px; height: 20px; border-radius: 10px; background: {{knob}}"></span>
+      </span>
+    </button>
+
+    <a href="ProgressCharacters.dc.html" style="margin-top: auto; display: flex; align-items: center; justify-content: center; height: 52px; border-radius: 18px; background: {{c.accent}}; color: {{c.onAccent}}; text-decoration: none; font-size: 16px; font-weight: 700">Done</a>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["day","night"],"default":"day"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { grading: 'hsk', levels: [true, true, true, false, false, false], outside: false };
+  }
+  renderVals() {
+    const theme = this.props.theme ?? 'day';
+    const night = theme === 'night';
+    const c = night
+      ? { page: '#201533', dim: 'rgba(10,6,20,0.55)', line: '#1e579c', hair: 'rgba(174,187,219,0.16)', soft: '#252446', text: '#ffffff', muted: '#aebbdb', accent: '#0ce6f2', onAccent: '#201533', off: '#3a3960' }
+      : { page: '#ffffff', dim: 'rgba(32,21,51,0.35)', line: '#c6e2ee', hair: '#e8f3f8', soft: '#eef9fd', text: '#201533', muted: '#4b4d73', accent: '#0077b3', onAccent: '#ffffff', off: '#d5e3ea' };
+    const g = this.state.grading;
+    const gradings = [
+      ['hsk', 'HSK levels', 'default'], ['grade', 'School grade', ''], ['freq', 'How common', 'by frequency'], ['strokes', 'Stroke count', '']
+    ].map(([id, label, detail]) => ({
+      label, detail, checked: g === id ? 'true' : 'false', weight: g === id ? 700 : 500,
+      ring: g === id ? c.accent : c.line, dot: g === id ? c.accent : 'transparent', pick: () => this.setState({ grading: id })
+    }));
+    const sizes = [300, 300, 300, 600, 600, 600];
+    const lv = this.state.levels;
+    const levels = lv.map((on, i) => ({
+      label: `HSK ${i + 1}`, checked: on ? 'true' : 'false', bg: on ? c.accent : c.soft, fg: on ? c.onAccent : c.muted,
+      toggle: () => { const next = [...lv]; next[i] = !on; this.setState({ levels: next }); }
+    }));
+    const count = lv.reduce((n, on, i) => n + (on ? sizes[i] : 0), 0);
+    const out = this.state.outside;
+    return {
+      theme, c, gradings, levels, count: count.toLocaleString('en'),
+      outsideChecked: out ? 'true' : 'false', toggleOutside: () => this.setState({ outside: !out }),
+      outsideNote: out ? '213 more you know, in their own group at the end' : 'Off: the map shows only the levels above',
+      track: out ? c.accent : c.off, knob: out ? c.onAccent : c.page, side: out ? 'flex-end' : 'flex-start'
+    };
+  }
+}
+</script>
+</body>
+</html>

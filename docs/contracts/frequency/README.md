@@ -51,8 +51,10 @@ term written only in hiragana, katakana and ー) first takes the word with no wr
 reading is exactly the term and whose priority is above 0, highest priority, then lowest id (so `で` is
 the particle, not the usually-kana 出; a kana-only `こと` without priority does not displace 事). Every
 other row, and a kana row without such a word, resolves like a level pack word (`BestWordReading`: form +
-reading, then the form, then the kana reading fallback); level imports never use the kana step. Skip unresolved rows and entries already taken; stop at `size`
-entries or after `4 × size` rows. Fixture: a toy Japanese lexicon (`forms`, kana `readings`, `pri`, `uk`)
+reading, then the form, then the kana reading fallback; among the entries with the form, one where it is a real
+written form comes before one where it is only search-only, `sK`, whatever the priorities: 虹 with にじ is the
+rainbow, not 二次, #347); level imports never use the kana step. Skip unresolved rows and entries already taken; stop at `size`
+entries or after `4 × size` rows. Fixture: a toy Japanese lexicon (`forms`, optional `formFlags`, kana `readings`, `pri`, `uk`)
 and toy packs; `expected` lists entry keys with the rank of the row that took them. Sizes other than 500,
 1000, 2000 appear only in this fixture.
 
@@ -78,8 +80,13 @@ after a kana match, the words panel — and the `written` snapshot of a card add
    The first sense is the first **live** sense (not tombstoned) of an **installed** dictionary (not
    uninstalled) by `(dictionaryId, ord, id)` — the order `GET /api/entries/{id}` `senseGroups`, lookup
    `senses` and the sync pull's senses (sorted by that key) give;
-3. the best written form;
-4. the best kana reading (else the first kana reading), else the first reading of any type, else `""`.
+3. when the entry has a kana reading and its best written form has a Han character outside the **jōyō table**
+   (the fixture's `joyo`: the 2,136 kanji of the 2010 常用漢字表 by code point and its allowed forms 叱 填 剥 頬;
+   々 is not counted): the best kana reading — 綺麗 → きれい, 賑やか → にぎやか, 嘘 → うそ, 咖哩 → カレー (#350);
+4. the best written form; when the entry has a kana reading and the best form contains 御, the first **later** form
+   without a rare flag that is the same text with some 御 written お or ご instead — the honorific prefix in kana, as
+   textbooks and newspapers write it: 晩御飯 → 晩ご飯, 御方 → お方; 制御 stays (#350);
+5. the best kana reading (else the first kana reading), else the first reading of any type, else `""`.
 
 Best = the first item (stored order) without a rare flag (forms `rK oK iK sK`, readings `rk ok ik sk`), else
 the first that is not search-only (`sK` / `sk`); a search-only form is never shown. Other flags (`ateji`,

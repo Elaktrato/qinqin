@@ -45,16 +45,84 @@ Issue #204 asked for CC0 for the charts and an earlier version of this file made
 `"license": "CC-BY-4.0"`; a `NOTICE` next to each (the copies in the web build and in the server binary) names the
 licence and points at the legal code in `plugins/data/ja-lemma/LICENSE`, as the lemma table does.
 The Starter lists copy no third-party text; the dictionary entries and pictures they point at keep their own
-licences. `scripts/check-sources.mjs` (rule i) checks the licence field, the credit and the notices.
+licences. They were reviewed by agents acting as native-speaker teachers (#275, `server/internal/starter/sets/REVIEW.md`),
+not yet by a person. `scripts/check-sources.mjs` (rule i) checks the licence field, the credit and the notices.
+
+### The counters table and the measure-word corrections: CC BY 4.0
+
+The Japanese counters table of the counter drills (`server/internal/counters/table/counters-ja.json`, #179: counters,
+what they count, the readings of number + counter, example nouns) and the corrections to the Chinese measure words
+(`measures-zh.json`: nouns left out, lists reordered or extended, question glosses) are written by the project and are
+under CC BY 4.0, with a `NOTICE` beside them and the credit in each file (rule i). They copy no third-party list. The
+Chinese measure words themselves are read at run time from the installed CC-CEDICT's `CL:` notes and keep CC-CEDICT's
+licence (CC BY-SA 4.0); nothing derived from CC-CEDICT is bundled. Reviewed by agents acting as teachers, not yet by a
+person (`server/internal/counters/table/REVIEW.md`).
+
+### The look-alike character sets: CC BY 4.0
+
+The sets of the look-alike drill (`apps/web/src/lib/features/practice/lookAlikes/data/look-alikes-zh.json` and
+`look-alikes-ja.json`, #228: the sets, the readings, meanings, example words and notes of their characters, and the
+strokes the answer highlights) are written by the project and are under CC BY 4.0, with a `NOTICE` beside them and the
+credit in each file (rule i). They copy no third-party list and are not derived from KanjiVG (whose component index is
+CC BY-SA 3.0 and stays its own pack), Unihan or a dictionary. The stroke data the answer draws them with is served from
+the installed strokes packs and keeps its own licence. Reviewed by agents acting as teachers, not yet by a person
+(`REVIEW.md` beside them).
+
+### The topic labels: CC BY-SA 4.0
+
+The topic labels of words (`server/internal/topics/labels/zh.json` and `ja.json`, #220) are written for the project
+(the topics were suggested by an agent and reviewed by agents acting as native-language teachers, or taken from the
+group of the word's OpenMoji picture through the project's own group → topic table) and are shared under
+**CC BY-SA 4.0**, not the project's CC BY 4.0 (orchestrator ruling, 2026-11-28, under the owner's "licensing first"
+rule): they are adapted in part from OpenMoji's emoji groups and are keyed to CC-CEDICT and JMdict words whose senses
+the agents read, all CC BY-SA 4.0. Each file's `attribution` credits qinqin contributors, CC-CEDICT or JMdict and
+OpenMoji; the group table `scripts/topics/openmoji-groups.tsv`, the group → topic table and the review batches in
+`scripts/topics/` are under the same licence (`scripts/topics/NOTICE.md`). The owner may loosen this later. The topic
+list itself (`docs/contracts/topics/topics.json`, ids and scopes) is the project's and stays CC BY 4.0.
 
 ## Third-party data keeps its own licence
 
 The MIT licence of the code does **not** cover the bundled data. Dictionaries, frequency lists, stroke data,
 fonts, audio and the other third-party sources (CC-CEDICT, JMdict, KANJIDIC2, KanjiVG, Unihan, Jiten,
-Kanji alive, OpenMoji and more) stay under their own licences, which differ from pack to pack (several are
+Kanji alive, OpenMoji, OpenJLPT and more) stay under their own licences, which differ from pack to pack (several are
 CC BY-SA, which asks for share-alike). They are listed, with links and pinned versions, in
 [`docs/sources.md`](docs/sources.md) and on the app's Sources page, and each pack carries its licence text
 and an `ATTRIBUTION.md` in `plugins/data/<pack>/`.
+
+### The JLPT level packs (`jlpt-kanji`, `jlpt-words`): CC BY-SA 4.0, crediting Waller and OpenJLPT
+
+Both JLPT level packs take their levels from Jonathan Waller's JLPT Resources (tanos.co.uk,
+https://www.tanos.co.uk/jlpt/), which the site licenses under Creative Commons "BY" ("use anything here however you
+like (commercial or non-commercial), but credit my site. (A link would be nice.)", Wayback snapshot of 2025-11-14,
+quoted in `docs/sources.md`), as read from OpenJLPT (https://github.com/evanclan/OpenJLPT, CC BY-SA 4.0, pinned
+commit 0d1d341; the clone stays outside the repository). Each pack credits "Jonathan Waller's JLPT Resources
+(tanos.co.uk), CC BY" with the link and "OpenJLPT (CC BY-SA 4.0)" with its link in its manifest, notice and
+`ATTRIBUTION.md`, and is shared under **CC BY-SA 4.0** (ShareAlike from OpenJLPT), not under the project's CC BY 4.0.
+Neither carries kanjiapi.dev's list or its MIT notice any more.
+
+- `plugins/data/jlpt-kanji` (`scripts/prepare-level-packs.mjs`): Waller's kanji levels, the jōyō kanji he omits at
+  the level of his easiest word using them, and the rest placed from KANJIDIC2 (CC BY-SA 4.0, EDRDG;
+  `LICENSE-KANJIDIC2`).
+- `plugins/data/jlpt-words` (`scripts/prepare-jlpt-words.mjs`): Waller's word levels, then for the other words an
+  estimate computed from four bundled packs: the Jiten frequency ranks (CC BY-SA 4.0), JMdict (CC BY-SA 4.0, EDRDG),
+  the JLPT kanji levels (`jlpt-kanji`) and the jōyō kanji (`joyo-grades`, KANJIDIC2), and from five short lists the
+  project writes, `scripts/jlpt-words/core.tsv`, `grammar.tsv`, `floor.tsv`, `junk.tsv` and `anchors.tsv` (CC BY 4.0,
+  credit "qinqin contributors, CC BY 4.0"; `scripts/jlpt-words/NOTICE`; CC BY 4.0 content may be adapted into a CC
+  BY-SA 4.0 work).
+
+They are levels packs served on their own, so no CC BY pack embeds them (a course pack refers to them by pack id).
+See `docs/sources.md`, "Jonathan Waller's JLPT lists" and the two packs.
+
+### OpenJLPT's grammar points (`ja-grammar-openjlpt`): CC BY-SA 4.0
+
+`plugins/data/ja-grammar-openjlpt` holds the 526 grammar points of [OpenJLPT](https://github.com/evanclan/OpenJLPT)
+(the OpenJLPT contributors' original writing, CC BY-SA 4.0), converted by `scripts/build-openjlpt-grammar.mjs`. It is an
+adaptation and stays under **CC BY-SA 4.0**, with OpenJLPT's licence text and credit. It is a pack of its own on
+purpose: OpenJLPT text is never merged into `ja-grammar`, which would put the project's own CC BY 4.0 lessons under
+ShareAlike. The pack only points at `ja-grammar` lessons by id (`sameAs`, from `scripts/openjlpt-grammar/overlaps.tsv`,
+CC BY 4.0, `scripts/openjlpt-grammar/NOTICE`); the Grammar page shows the two packs side by side, each with its own
+credit, as it shows any two packs. Like the other BY-SA packs it is served by the running server, never compiled into
+the binary or the web build. See `docs/sources.md`, "Japanese grammar points (OpenJLPT)".
 
 ### Pictures (OpenMoji and Mulberry Symbols)
 
@@ -77,6 +145,9 @@ Both packs are adaptations of KanjiVG and stay under CC BY-SA 3.0 (the stroke pa
 centre lines were widened into outlines in the stroke-data format). Like every BY-SA pack (OpenMoji, Mulberry,
 KanjiVG) each stays its own data pack, served by the running server: never compiled into the Go binary
 (`go:embed`), never in the web build and never in the Android APK. See `docs/sources.md`, "Stroke-order data".
+Two small test fixtures are KanjiVG data under the same CC BY-SA 3.0, each with a README: six SVG files in
+`scripts/testdata/kanjivg/` and the stroke medians of 18 characters in `apps/web/src/lib/writing/fixtures/joins.json`
+(an adaptation, made by `apps/web/scripts/make-join-fixtures.mjs`, #292). Tests read them; no app code imports them.
 
 ### The HSK lists
 

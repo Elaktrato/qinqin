@@ -14,19 +14,23 @@ database and the SvelteKit web app embedded in the binary.
 - **Flashcards with FSRS**: decks, starter decks from a frequency list, HSK and JLPT level decks, vocab,
   Word Salad, writing, tone, reverse and cloze cards, daily limits, vacation mode and an optimizer.
 - **Reader**: import epubs or public-domain works from Aozora Bunko and Project Gutenberg, a Yomitan-style
-  lookup popup, pinyin or furigana over words, coverage of what you know, bookmarks, highlights and notes.
-- **Grammar lessons** and a **Journal** with an optional AI review, using your own key for the provider you
+  lookup popup, pinyin or furigana over words, coverage of what you know, "read next" suggestions at your level,
+  bookmarks, highlights and notes.
+- **Grammar lessons** with spaced review of the points you learned, and a **Journal** with an optional AI review, using your own key for the provider you
   choose (Anthropic, OpenAI, Gemini, DeepSeek, Mistral, xAI, Groq, OpenRouter or a custom endpoint), and
   photo import read offline (Tesseract) or by AI.
-- **Statistics**: an activity heatmap, daily goals, a weekly summary, milestones and a character mastery map.
+- **Statistics**: an activity heatmap, daily goals, an exam target with a study plan, a weekly summary, milestones and a character mastery map.
 - **Workspaces**: keep Chinese and Japanese apart, or split one language into several named workspaces.
 - **Themes**: a light and a dark colour theme of your choice, accent, corners, spacing and the hanzi font.
 - **Interface language**: every interface text comes from one catalogue (English today); the language is a
-  per-user setting.
+  per-user setting, and each workspace may choose its own.
 - **Accounts**: registration modes and invites, two-step sign-in, password reset by mail, personal backup
   and restore, and a server backup for administrators.
 - **Installable app**: the web app installs as a PWA and keeps studying offline; reviews sync when you are
   back online.
+- **Browser add-on**: the reader's lookup popup on any web page in Chrome, Edge and Firefox (hold Shift and point),
+  with Add to deck and the page sentence; it talks only to your own server with a revocable access token and sends
+  only the sentence you point at. Installed by hand from the release zip.
 
 ## Screenshots
 
@@ -129,7 +133,8 @@ The full documentation is the [qinqin wiki](https://github.com/Elaktrato/qinqin/
   [Journal and AI](https://github.com/Elaktrato/qinqin/wiki/Journal-and-AI),
   [Settings tour](https://github.com/Elaktrato/qinqin/wiki/Settings-tour),
   [Your data](https://github.com/Elaktrato/qinqin/wiki/Your-data),
-  [Install and offline](https://github.com/Elaktrato/qinqin/wiki/Install-and-offline).
+  [Install and offline](https://github.com/Elaktrato/qinqin/wiki/Install-and-offline),
+  [Browser add-on](https://github.com/Elaktrato/qinqin/wiki/Browser-Add-on).
 - **Running a server**: [Deploying](https://github.com/Elaktrato/qinqin/wiki/Admin-deploying),
   [Upgrading](https://github.com/Elaktrato/qinqin/wiki/Admin-upgrading),
   [Users and registration](https://github.com/Elaktrato/qinqin/wiki/Admin-users-and-registration),

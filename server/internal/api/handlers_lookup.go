@@ -1,6 +1,7 @@
 package api
 
 import (
+	"encoding/json"
 	"log"
 	"net/http"
 	"slices"
@@ -46,6 +47,18 @@ type lookupSense struct {
 	Tags           []string `json:"tags"`
 	Glosses        []string `json:"glosses"`
 	Xrefs          []string `json:"xrefs"`
+	// Rich: a Yomitan sense's structured content and tag notes
+	// (docs/contracts/yomitan/); absent for every other sense.
+	Rich json.RawMessage `json:"rich,omitempty"`
+}
+
+// richOf is a stored rich column as raw JSON, nil for none (or a value
+// that is not JSON, which an import never writes).
+func richOf(s string) json.RawMessage {
+	if s == "" || !json.Valid([]byte(s)) {
+		return nil
+	}
+	return json.RawMessage(s)
 }
 
 // lookupResult is the wire form of lookup.Result; its slices are never nil.
@@ -104,6 +117,7 @@ func toLookupResult(r lookup.Result) lookupResult {
 		out.Senses = append(out.Senses, lookupSense{
 			DictionaryID: s.DictionaryID, DictionaryName: s.DictionaryName,
 			POS: nonNil(s.POS), Tags: nonNil(s.Tags), Glosses: nonNil(s.Glosses), Xrefs: nonNil(s.Xrefs),
+			Rich: richOf(s.Rich),
 		})
 	}
 	return out

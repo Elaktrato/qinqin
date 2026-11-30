@@ -14,12 +14,14 @@ import (
 
 	"qinqin/internal/ai"
 	"qinqin/internal/auth"
+	"qinqin/internal/courses"
 	"qinqin/internal/datapkg"
 	"qinqin/internal/freq"
 	"qinqin/internal/journal"
 	"qinqin/internal/library/sources"
 	"qinqin/internal/mail"
 	"qinqin/internal/pack"
+	"qinqin/internal/readnext"
 	"qinqin/internal/secretbox"
 	"qinqin/internal/update"
 )
@@ -72,11 +74,14 @@ type server struct {
 	chars charactersCache    // GET /api/characters payloads
 	comps componentsPayloads // GET /api/components payloads
 
-	freqTop       freq.TopCache // GET /api/frequency-packs/{id}/top: resolved starter decks per pack content
-	freqTopBodies starterBodies // and its answers per pack, size and lexicon version
+	freqTop       freq.TopCache   // GET /api/frequency-packs/{id}/top: resolved starter decks per pack content
+	freqTopBodies starterBodies   // and its answers per pack, size and lexicon version
+	courses       courses.Cache   // GET /api/courses/{id}: the filled courses per input fingerprint
+	readNext      readnext.Memory // POST /api/library/read-next: shared texts' tallies, one count at a time
 
-	forwardedOnce sync.Once      // logs the first honoured X-Forwarded-For
-	trusted       []netip.Prefix // proxies whose X-Forwarded-For is believed; nil: DefaultTrustedProxies
+	forwardedOnce sync.Once       // logs the first honoured X-Forwarded-For
+	trusted       []netip.Prefix  // proxies whose X-Forwarded-For is believed; nil: DefaultTrustedProxies
+	extOrigins    map[string]bool // add-on origins CORS allows (cors.go); nil: DefaultExtensionOrigins
 
 	authPolicy  *AuthPolicy // nil: DefaultAuthPolicy
 	limits      *authLimits // sign-in throttling state, built by New
@@ -230,10 +235,27 @@ func newServer(sqlDB *sql.DB, dataDir string, srcs []sources.Source, opts ...Opt
 // mux registration).
 func (s *server) handler() http.Handler {
 	mux := http.NewServeMux()
+	rules := map[string]tokenRule{}
 	for _, rt := range s.routes() {
+		if rt.access == accPublic {
+			rt.handler = s.hideLocalFromAnonymous(rt.handler)
+		}
 		mux.HandleFunc(rt.pattern, s.tokenGate(rt))
+		rules[rt.pattern] = rt.token
 	}
-	return recoverPanics(codedUnmatched(mux))
+	return recoverPanics(s.cors(mux, rules, codedUnmatched(mux)))
+}
+
+// hideLocalFromAnonymous marks the request of a caller without a full
+// session so the lexicon, lookup and frequency reads leave local packs out
+// (pack.HideLocal; docs/contracts/yomitan/README.md, "A local pack").
+func (s *server) hideLocalFromAnonymous(next http.HandlerFunc) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		if s.optionalUser(r) == nil {
+			r = r.WithContext(pack.HideLocal(r.Context()))
+		}
+		next(w, r)
+	}
 }
 
 // access is the route's declared policy, checked against the handler's real
@@ -352,8 +374,17 @@ func (s *server) routes() []route {
 		{"POST /api/account/restore/{token}", s.handleRestoreApply, accUser, nil, noTok},
 		{"GET /api/entries/{id}", s.handleGetEntry, accPublic, nil, tokReadGlobal},
 		{"GET /api/entries/{id}/chars", s.handleCharsUnderRadical, accPublic, nil, tokReadGlobal},
+		// The word map's compounds (#276): signed in, like the entry's picture; no tokens.
+		{"GET /api/entries/{id}/compounds", s.handleEntryCompounds, accUser, nil, noTok},
 		{"POST /api/entries/bases", s.handleEntryBases, accUser, nil, tokReadGlobal},
+		// The conjugation trainer (#178): its words and their forms; no tokens.
+		{"POST /api/drills/conjugation/words", s.handleConjugationWords, accUser, nil, noTok},
+		// The measure-word and counter drills (#179): their nouns, and the counters' readings; no tokens.
+		{"POST /api/drills/measure-words/words", s.handleMeasureWordsWords, accUser, nil, noTok},
+		{"GET /api/drills/counters", s.handleCounterReadings, accUser, nil, noTok},
 		{"POST /api/entries/frequency-ranks", s.handleFrequencyRanks, accUser, nil, noTok},
+		// The companion kinds an entry can make, decided before a session is planned (#288).
+		{"POST /api/study/eligibility", s.handleStudyEligibility, accUser, nil, noTok},
 		{"PUT /api/entries/{id}", s.handlePutEntry, accUser, nil, tokWriteAny},
 		{"POST /api/entries/{id}/sentences", s.handleAddSentence, accUser, nil, tokWriteAny},
 		// AI example sentences (#186): the caller's own AI key; no access tokens.
@@ -361,7 +392,9 @@ func (s *server) routes() []route {
 		{"POST /api/entries/{id}/examples", s.handleGenerateExamples, accUser, nil, noTok},
 		{"POST /api/entries/{id}/examples/{draftId}/keep", s.handleKeepExample, accUser, nil, noTok},
 		{"DELETE /api/entries/{id}/examples/{draftId}", s.handleDiscardExample, accUser, nil, noTok},
-		{"DELETE /api/entries/{id}/sentences/{sentenceId}", s.handleDeleteAIExample, accUser, nil, noTok},
+		{"DELETE /api/entries/{id}/sentences/{sentenceId}", s.handleDeleteOwnSentence, accUser, nil, noTok},
+		{"PUT /api/entries/{id}/sentences/{sentenceId}/translation", s.handlePutSentenceTranslation, accUser, nil, noTok},
+		{"POST /api/entries/{id}/sentences/{sentenceId}/translation/ai", s.handleAITranslateSentence, accUser, nil, noTok},
 		{"GET /api/search", s.handleSearch, accPublic, nil, tokReadGlobal},
 		{"GET /api/segment/at", s.handleSegmentAt, accPublic, nil, tokReadGlobal},
 		{"POST /api/segment", s.handleSegment, accUser, nil, tokReadGlobal},
@@ -384,6 +417,8 @@ func (s *server) routes() []route {
 		{"GET /api/stats/activity", s.handleActivity, accUser, nil, tokReadWS},
 		{"GET /api/dictionaries", s.handleListDictionaries, accPublic, nil, tokReadGlobal},
 		{"POST /api/admin/dictionaries", s.handleInstallDictionary, accAdmin, nil, noTok},
+		// A picture of a dictionary's structured content (#299): signed in, no tokens.
+		{"GET /api/dictionaries/{id}/media", s.handleDictionaryMedia, accUser, nil, noTok},
 		{"DELETE /api/admin/dictionaries/{id}", s.handleUninstallDictionary, accAdmin, nil, noTok},
 		{"GET /api/frequency-packs", s.handleListFrequencyPacks, accPublic, nil, tokReadGlobal},
 		{"GET /api/component-packs", s.handleListComponentPacks, accPublic, nil, tokReadGlobal},
@@ -391,17 +426,19 @@ func (s *server) routes() []route {
 		{"GET /api/frequency-packs/{id}/top", s.handleFrequencyTop, accUser, nil, noTok},
 		{"GET /api/grammar", s.handleListGrammar, accPublic, nil, tokReadGlobal},
 		{"GET /api/grammar/{pack}/{lesson}", s.handleGrammarLesson, accPublic, nil, tokReadGlobal},
-		{"GET /api/grammar/progress", s.handleListGrammarProgress, accUser, nil, noTok},
-		{"POST /api/grammar/progress", s.handleRecordGrammarRun, accUser, nil, noTok},
 		{"GET /api/audio/entries/{id}", s.handleAudioEntry, accUser, nil, tokReadAny},
 		{"POST /api/audio/resolve", s.handleAudioResolve, accUser, nil, noTok},
 		{"GET /api/audio/clips/{file}", s.handleAudioClip, accUser, nil, tokReadAny},
 		{"GET /api/audio-packs", s.handleListAudioPacks, accPublic, nil, tokReadGlobal},
 		{"GET /api/audio-packs/{id}/credits", s.handleAudioCredits, accPublic, nil, tokReadGlobal},
 		{"GET /api/images/entries/{id}", s.handleEntryPicture, accUser, nil, noTok},
+		{"GET /api/images/reports", s.handleReportedPictures, accUser, nil, noTok},
+		{"POST /api/images/reports", s.handleReportPicture, accUser, nil, noTok},
 		{"GET /api/image-packs", s.handleListImagePacks, accPublic, nil, noTok},
 		{"GET /api/starter-sets", s.handleListStarterSets, accPublic, nil, noTok},
 		{"GET /api/starter-sets/{id}", s.handleStarterSet, accUser, nil, noTok},
+		{"GET /api/courses", s.handleListCourses, accUser, nil, noTok},
+		{"GET /api/courses/{id}", s.handleCourse, accUser, nil, noTok},
 		{"GET /api/schemes", s.handleListSchemes, accPublic, nil, tokReadGlobal},
 		{"GET /api/schemes/{id}/entries", s.handleSchemeEntries, accPublic, nil, tokReadGlobal},
 		{"GET /api/schemes/{id}/characters", s.handleSchemeCharacters, accPublic, nil, tokReadGlobal},
@@ -459,6 +496,13 @@ func (s *server) routes() []route {
 		{"DELETE /api/journal/conversations/{id}", s.handleDeleteConversation, accUser, nil, noTok},
 		{"POST /api/journal/conversations/{id}/turn", s.handleConversationTurn, accUser, nil, noTok},
 		{"POST /api/journal/conversations/{id}/save", s.handleSaveConversation, accUser, nil, noTok},
+		// Follow-up questions about corrections (#298): the same routes for an entry's review and a conversation.
+		{"GET /api/journal/entries/{id}/followups", s.handleGetFollowups, accUser, nil, noTok},
+		{"POST /api/journal/entries/{id}/followups/ask", s.handleAskFollowup, accUser, nil, noTok},
+		{"PUT /api/journal/entries/{id}/followups/marks", s.handleMarkFollowup, accUser, nil, noTok},
+		{"GET /api/journal/conversations/{id}/followups", s.handleGetFollowups, accUser, nil, noTok},
+		{"POST /api/journal/conversations/{id}/followups/ask", s.handleAskFollowup, accUser, nil, noTok},
+		{"PUT /api/journal/conversations/{id}/followups/marks", s.handleMarkFollowup, accUser, nil, noTok},
 		{"GET /api/features", s.handleListFeatures, accUser, nil, tokReadAny},
 		{"POST /api/library/upload", s.handleUploadBook, accUser, nil, tokWriteAny},
 		{"GET /api/library/books", s.handleListBooks, accUser, nil, tokReadWS},
@@ -478,6 +522,8 @@ func (s *server) routes() []route {
 		{"GET /api/library/sources/{source}/search", s.handleSearchSource, accUser, nil, noTok},
 		{"GET /api/library/sources/{source}/browse", s.handleBrowseSource, accUser, nil, noTok},
 		{"POST /api/library/sources/{source}/import", s.handleImportSource, accUser, nil, noTok},
+		{"GET /api/library/graded", s.handleGradedCatalogue, accUser, nil, noTok},
+		{"POST /api/library/read-next", s.handleReadNext, accUser, nil, noTok},
 		{"PUT /api/features/{id}", s.handleSetFeature, accUser, nil, tokWriteAny},
 		{"GET /api/rows", s.handleListRows, accUser, nil, tokReadWS},
 		{"GET /api/rows/{key}", s.handleGetRow, accUser, nil, tokReadWS},

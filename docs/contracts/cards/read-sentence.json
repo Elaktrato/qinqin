@@ -1,0 +1,628 @@
+{
+ "version": 1,
+ "rule": "cards/read-sentence",
+ "note": "Read the sentence (#184): a card kind `read` the learner makes from one of their own sentences (reader popup, entry page). translation: the rule every client and the server apply to a translation the learner types or an AI writes (Go: server/internal/sentences/translation_contract_test.go; web: apps/web/src/lib/features/flashcards/cards/readSentence.contract.test.ts). Cleaning: every character Go's unicode.IsSpace calls white space (the set the cases list) starts a run that becomes one space, control characters (Unicode Cc) and U+FFFD are dropped, the ends are trimmed; then at most limits.translationRunes code points, else the error too_long. An empty result clears the translation. plan (web: planSentenceSave with kind read): what making a read card from a sentence does, from the sentences the learner sees on the entry and the workspace's cards: a word in study gives its canonical vocab card's decks and snapshot, a word not in study General; a vocab row that skips read saves the sentence without a card; characters and blank texts get nothing. show (web: readSentenceOf): the card shows exactly its sentence; one that is gone or blank drops the item. words (web: unknownWords): the back lists, in sentence order, each segmenter match that has a reading, is not a function word and whose first candidate is not known (reader/word-states.json at the given threshold), each entry once at its first place.",
+ "limits": {
+  "translationRunes": 400
+ },
+ "translation": [
+  {
+   "name": "a plain translation is kept",
+   "in": "I read this sentence in a book.",
+   "out": "I read this sentence in a book."
+  },
+  {
+   "name": "white space runs become one space and the ends are trimmed",
+   "in": "  I  read\tthis\n\nsentence.\u3000",
+   "out": "I read this sentence."
+  },
+  {
+   "name": "every white space of the set counts (NEL, NBSP, ogham, en quad … hair, line and paragraph separators, NNBSP, MMSP, ideographic)",
+   "in": "a\u0085b\u00a0c\u1680d\u2000e\u200af\u2028g\u2029h\u202fi\u205fj\u3000k\u000bl\fm",
+   "out": "a b c d e f g h i j k l m"
+  },
+  {
+   "name": "control characters go without leaving a space",
+   "in": "tr\u0000ans\u0007la\u001ftion\u007f\u0080\u009f",
+   "out": "translation"
+  },
+  {
+   "name": "a replacement character goes",
+   "in": "bro\ufffdken",
+   "out": "broken"
+  },
+  {
+   "name": "a zero-width no-break space is not white space: it stays",
+   "in": "a\ufeffb",
+   "out": "a\ufeffb"
+  },
+  {
+   "name": "only white space and controls is empty: the translation is cleared",
+   "in": " \u0001\n\t ",
+   "out": ""
+  },
+  {
+   "name": "an empty translation clears it",
+   "in": "",
+   "out": ""
+  },
+  {
+   "name": "400 code points is the most",
+   "in": "意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意",
+   "out": "意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意"
+  },
+  {
+   "name": "401 code points is too long",
+   "in": "意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意",
+   "error": "too_long"
+  },
+  {
+   "name": "the limit counts after cleaning",
+   "in": "  意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意  \n",
+   "out": "意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意意"
+  },
+  {
+   "name": "an astral character is one code point",
+   "in": "𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋",
+   "out": "𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋𠀋"
+  }
+ ],
+ "plan": [
+  {
+   "name": "a word in study: a new sentence is saved and gets a read card in the word's decks",
+   "entryId": 7,
+   "entryKind": "word",
+   "text": "他在学习。",
+   "sentences": [
+    {
+     "id": 1,
+     "hanzi": "我喜欢学习。"
+    }
+   ],
+   "cards": [
+    {
+     "id": "v7",
+     "kind": "vocab",
+     "entryId": 7,
+     "written": "学习",
+     "deckIds": [
+      "general",
+      "d1"
+     ],
+     "createdAt": "2026-11-01T00:00:00Z"
+    }
+   ],
+   "want": {
+    "action": "save",
+    "text": "他在学习。",
+    "card": {
+     "deckIds": [
+      "general",
+      "d1"
+     ],
+     "written": "学习"
+    }
+   }
+  },
+  {
+   "name": "a word not in study: the read card goes to General, without a snapshot",
+   "entryId": 7,
+   "entryKind": "word",
+   "text": "他在学习。",
+   "sentences": [],
+   "cards": [],
+   "want": {
+    "action": "save",
+    "text": "他在学习。",
+    "card": {
+     "deckIds": [
+      "general"
+     ]
+    }
+   }
+  },
+  {
+   "name": "an existing sentence (normalised text) without a read card gets one",
+   "entryId": 7,
+   "entryKind": "word",
+   "text": "我喜欢 学习。",
+   "sentences": [
+    {
+     "id": 1,
+     "hanzi": "我喜欢\u3000学习。"
+    }
+   ],
+   "cards": [
+    {
+     "id": "v7",
+     "kind": "vocab",
+     "entryId": 7,
+     "written": "学习",
+     "deckIds": [
+      "general"
+     ],
+     "createdAt": "2026-11-01T00:00:00Z"
+    },
+    {
+     "id": "s7",
+     "kind": "sentence",
+     "entryId": 7,
+     "sentenceId": 1,
+     "deckIds": [
+      "general"
+     ],
+     "createdAt": "2026-11-02T00:00:00Z"
+    }
+   ],
+   "want": {
+    "action": "card",
+    "sentenceId": 1,
+    "card": {
+     "deckIds": [
+      "general"
+     ],
+     "written": "学习"
+    }
+   }
+  },
+  {
+   "name": "a Word Salad card of the sentence is another kind: the read card is still made",
+   "entryId": 7,
+   "entryKind": "word",
+   "text": "我喜欢学习。",
+   "sentences": [
+    {
+     "id": 1,
+     "hanzi": "我喜欢学习。"
+    }
+   ],
+   "cards": [
+    {
+     "id": "s7",
+     "kind": "sentence",
+     "entryId": 7,
+     "sentenceId": 1,
+     "deckIds": [
+      "d2"
+     ],
+     "createdAt": "2026-11-02T00:00:00Z"
+    }
+   ],
+   "want": {
+    "action": "card",
+    "sentenceId": 1,
+    "card": {
+     "deckIds": [
+      "general"
+     ]
+    }
+   }
+  },
+  {
+   "name": "a sentence that has its read card is already done",
+   "entryId": 7,
+   "entryKind": "word",
+   "text": "我喜欢学习。",
+   "sentences": [
+    {
+     "id": 1,
+     "hanzi": "我喜欢学习。"
+    }
+   ],
+   "cards": [
+    {
+     "id": "v7",
+     "kind": "vocab",
+     "entryId": 7,
+     "written": "学习",
+     "deckIds": [
+      "general"
+     ],
+     "createdAt": "2026-11-01T00:00:00Z"
+    },
+    {
+     "id": "r7",
+     "kind": "read",
+     "entryId": 7,
+     "sentenceId": 1,
+     "deckIds": [
+      "general"
+     ],
+     "createdAt": "2026-11-02T00:00:00Z"
+    }
+   ],
+   "want": {
+    "action": "already",
+    "sentenceId": 1
+   }
+  },
+  {
+   "name": "a word whose vocab row skips read: the sentence is saved without a card",
+   "entryId": 7,
+   "entryKind": "word",
+   "text": "他在学习。",
+   "sentences": [],
+   "cards": [
+    {
+     "id": "v7",
+     "kind": "vocab",
+     "entryId": 7,
+     "written": "学习",
+     "deckIds": [
+      "general"
+     ],
+     "createdAt": "2026-11-01T00:00:00Z",
+     "skipKinds": [
+      "read"
+     ]
+    }
+   ],
+   "want": {
+    "action": "save",
+    "text": "他在学习。",
+    "card": null
+   }
+  },
+  {
+   "name": "a character entry gets nothing",
+   "entryId": 7,
+   "entryKind": "character",
+   "text": "他在学习。",
+   "sentences": [],
+   "cards": [
+    {
+     "id": "v7",
+     "kind": "vocab",
+     "entryId": 7,
+     "written": "学习",
+     "deckIds": [
+      "general"
+     ],
+     "createdAt": "2026-11-01T00:00:00Z"
+    }
+   ],
+   "want": {
+    "action": "none"
+   }
+  },
+  {
+   "name": "a blank text gets nothing",
+   "entryId": 7,
+   "entryKind": "word",
+   "text": " \u3000 ",
+   "sentences": [],
+   "cards": [
+    {
+     "id": "v7",
+     "kind": "vocab",
+     "entryId": 7,
+     "written": "学习",
+     "deckIds": [
+      "general"
+     ],
+     "createdAt": "2026-11-01T00:00:00Z"
+    }
+   ],
+   "want": {
+    "action": "none"
+   }
+  }
+ ],
+ "show": [
+  {
+   "name": "the card shows its own sentence",
+   "sentenceId": 2,
+   "sentences": [
+    {
+     "id": 1,
+     "hanzi": "一。"
+    },
+    {
+     "id": 2,
+     "hanzi": "二。"
+    }
+   ],
+   "want": 2
+  },
+  {
+   "name": "a sentence that is gone drops the card (no other sentence stands in)",
+   "sentenceId": 3,
+   "sentences": [
+    {
+     "id": 1,
+     "hanzi": "一。"
+    }
+   ],
+   "want": null
+  },
+  {
+   "name": "a blank sentence drops the card",
+   "sentenceId": 1,
+   "sentences": [
+    {
+     "id": 1,
+     "hanzi": " \t"
+    }
+   ],
+   "want": null
+  },
+  {
+   "name": "a card without a sentence id shows nothing",
+   "sentenceId": null,
+   "sentences": [
+    {
+     "id": 1,
+     "hanzi": "一。"
+    }
+   ],
+   "want": null
+  }
+ ],
+ "words": [
+  {
+   "name": "new and learning words are listed with their readings, in sentence order; known words are not",
+   "threshold": 80,
+   "index": {
+    "scores": {
+     "10": 95,
+     "11": 30
+    },
+    "carded": [
+     10,
+     11
+    ],
+    "marks": []
+   },
+   "matches": [
+    {
+     "start": 0,
+     "end": 1,
+     "surface": "我",
+     "entries": [
+      {
+       "id": 10
+      }
+     ],
+     "reading": {
+      "type": "pinyin",
+      "value": "wǒ"
+     }
+    },
+    {
+     "start": 1,
+     "end": 3,
+     "surface": "喜欢",
+     "entries": [
+      {
+       "id": 11
+      }
+     ],
+     "reading": {
+      "type": "pinyin",
+      "value": "xǐhuan"
+     }
+    },
+    {
+     "start": 3,
+     "end": 5,
+     "surface": "学习",
+     "entries": [
+      {
+       "id": 12
+      }
+     ],
+     "reading": {
+      "type": "pinyin",
+      "value": "xuéxí"
+     }
+    }
+   ],
+   "want": [
+    {
+     "start": 1,
+     "end": 3,
+     "surface": "喜欢",
+     "entryId": 11,
+     "reading": {
+      "type": "pinyin",
+      "value": "xǐhuan"
+     }
+    },
+    {
+     "start": 3,
+     "end": 5,
+     "surface": "学习",
+     "entryId": 12,
+     "reading": {
+      "type": "pinyin",
+      "value": "xuéxí"
+     }
+    }
+   ]
+  },
+  {
+   "name": "a manual known mark wins; a function word and a match without a reading are left out",
+   "threshold": 80,
+   "index": {
+    "scores": {},
+    "carded": [],
+    "marks": [
+     20
+    ]
+   },
+   "matches": [
+    {
+     "start": 0,
+     "end": 2,
+     "surface": "今日",
+     "entries": [
+      {
+       "id": 20
+      }
+     ],
+     "reading": {
+      "type": "kana",
+      "value": "きょう"
+     }
+    },
+    {
+     "start": 2,
+     "end": 3,
+     "surface": "は",
+     "entries": [
+      {
+       "id": 21
+      }
+     ],
+     "reading": {
+      "type": "kana",
+      "value": "は"
+     },
+     "function": true
+    },
+    {
+     "start": 3,
+     "end": 4,
+     "surface": "雨",
+     "entries": [
+      {
+       "id": 22
+      }
+     ]
+    },
+    {
+     "start": 4,
+     "end": 5,
+     "surface": "だ",
+     "entries": [
+      {
+       "id": 23
+      }
+     ],
+     "reading": {
+      "type": "kana",
+      "value": "だ"
+     }
+    }
+   ],
+   "want": [
+    {
+     "start": 4,
+     "end": 5,
+     "surface": "だ",
+     "entryId": 23,
+     "reading": {
+      "type": "kana",
+      "value": "だ"
+     }
+    }
+   ]
+  },
+  {
+   "name": "a word met twice is listed once, at its first place; only the first candidate counts",
+   "threshold": 80,
+   "index": {
+    "scores": {
+     "31": 100
+    },
+    "carded": [
+     31
+    ],
+    "marks": []
+   },
+   "matches": [
+    {
+     "start": 0,
+     "end": 1,
+     "surface": "行",
+     "entries": [
+      {
+       "id": 30
+      },
+      {
+       "id": 31
+      }
+     ],
+     "reading": {
+      "type": "pinyin",
+      "value": "xíng"
+     }
+    },
+    {
+     "start": 1,
+     "end": 2,
+     "surface": "行",
+     "entries": [
+      {
+       "id": 30
+      }
+     ],
+     "reading": {
+      "type": "pinyin",
+      "value": "xíng"
+     }
+    }
+   ],
+   "want": [
+    {
+     "start": 0,
+     "end": 1,
+     "surface": "行",
+     "entryId": 30,
+     "reading": {
+      "type": "pinyin",
+      "value": "xíng"
+     }
+    }
+   ]
+  },
+  {
+   "name": "the threshold is the session's: a score of 70 is known at 60",
+   "threshold": 60,
+   "index": {
+    "scores": {
+     "40": 70
+    },
+    "carded": [
+     40
+    ],
+    "marks": []
+   },
+   "matches": [
+    {
+     "start": 0,
+     "end": 2,
+     "surface": "中文",
+     "entries": [
+      {
+       "id": 40
+      }
+     ],
+     "reading": {
+      "type": "pinyin",
+      "value": "zhōngwén"
+     }
+    }
+   ],
+   "want": []
+  },
+  {
+   "name": "a match with no candidate is left out",
+   "threshold": 80,
+   "index": {
+    "scores": {},
+    "carded": [],
+    "marks": []
+   },
+   "matches": [
+    {
+     "start": 0,
+     "end": 1,
+     "surface": "？",
+     "entries": []
+    }
+   ],
+   "want": []
+  }
+ ]
+}

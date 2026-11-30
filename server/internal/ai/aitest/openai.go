@@ -105,6 +105,12 @@ func CannedText(system, user string) string {
 			map[string]any{"text": word + "很好。", "reading": "… hěn hǎo", "translation": "It is good (fake)."},
 		}})
 		return string(b)
+	case strings.Contains(system, "follow-up question about a correction"):
+		b, _ := json.Marshal(map[string]any{"answer": "A follow-up answer (fake).", "original_ok": false})
+		return string(b)
+	case strings.Contains(system, "You translate one sentence a language learner met"):
+		b, _ := json.Marshal(map[string]any{"translation": "A translation (fake)."})
+		return string(b)
 	case strings.Contains(system, "conversation partner for a language learner"):
 		// The reply is Chinese; the learner's new message (if any) gets one correction.
 		anns := []any{}

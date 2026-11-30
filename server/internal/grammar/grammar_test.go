@@ -317,3 +317,81 @@ func TestUninstallThenReinstall(t *testing.T) {
 		t.Errorf("after reinstall: %+v", got)
 	}
 }
+
+// extraPack is a second zh pack whose lessons name zh-grammar-mini's
+// (sameAs, OpenJLPT plan Task B): "copula" is shi's point, "gone" names a
+// lesson that does not exist, "alone" names nothing.
+func extraPack(t *testing.T, sameAs string) pack.Pack {
+	t.Helper()
+	manifest := `{"id":"zh-extra","name":"Extra points","version":"1","type":"grammar","language":"zh","license":"CC-BY-SA-4.0","attribution":"me","format":"json"}`
+	lessons := `{"levels": [{"id": "a1-1", "name": "A1"}], "lessons": [
+	  {"id": "copula", "level": "a1-1", "title": "〜是", "summary": "is", "sameAs": ` + sameAs + `, "body": ["B"],
+	   "examples": [{"id": "copula-1", "text": "他是老师。", "translation": "He is a teacher."}]},
+	  {"id": "gone", "level": "a1-1", "title": "G", "summary": "g", "sameAs": ["zh-grammar-mini:nope"], "body": ["B"],
+	   "examples": [{"id": "gone-1", "text": "x", "translation": "y"}]},
+	  {"id": "alone", "level": "a1-1", "title": "A", "summary": "a", "body": ["B"],
+	   "examples": [{"id": "alone-1", "text": "x", "translation": "y"}]}]}`
+	return packWith(t, manifest, lessons)
+}
+
+func TestSameAsListedAndRelated(t *testing.T) {
+	ctx := context.Background()
+	sqlDB := dbtest.Open(t)
+	if _, err := grammar.Import(ctx, sqlDB, loadMini(t)); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := grammar.Import(ctx, sqlDB, extraPack(t, `["zh-grammar-mini:shi"]`)); err != nil {
+		t.Fatal(err)
+	}
+	packs, err := grammar.ListPacks(ctx, sqlDB, "zh")
+	if err != nil || len(packs) != 2 {
+		t.Fatalf("packs = %+v, %v", packs, err)
+	}
+	extra := packs[0]
+	if extra.PackID != "zh-extra" || len(extra.Lessons[0].SameAs) != 1 || extra.Lessons[0].SameAs[0] != "zh-grammar-mini:shi" ||
+		extra.Lessons[2].SameAs != nil {
+		t.Errorf("summaries = %+v", extra.Lessons)
+	}
+
+	// Both directions; a target that is not installed is left out.
+	v, err := grammar.LessonByID(ctx, sqlDB, "zh-extra", "copula")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(v.Related) != 1 || v.Related[0] != (grammar.Related{Pack: "zh-grammar-mini", PackName: "Chinese grammar mini", Lesson: "shi", Level: "a1-1", Title: "是: A is B"}) {
+		t.Errorf("copula related = %+v", v.Related)
+	}
+	if len(v.Lesson.SameAs) != 1 {
+		t.Errorf("lesson sameAs = %v", v.Lesson.SameAs)
+	}
+	v, err = grammar.LessonByID(ctx, sqlDB, "zh-grammar-mini", "shi")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(v.Related) != 1 || v.Related[0] != (grammar.Related{Pack: "zh-extra", PackName: "Extra points", Lesson: "copula", Level: "a1-1", Title: "〜是"}) {
+		t.Errorf("shi related = %+v", v.Related)
+	}
+	for _, id := range []string{"gone", "alone"} {
+		v, err = grammar.LessonByID(ctx, sqlDB, "zh-extra", id)
+		if err != nil || v.Related == nil || len(v.Related) != 0 {
+			t.Errorf("%s related = %#v, %v; want empty non-nil", id, v.Related, err)
+		}
+	}
+	// An uninstalled pack's lessons are no longer related.
+	if err := grammar.Uninstall(ctx, sqlDB, "zh-extra"); err != nil {
+		t.Fatal(err)
+	}
+	v, _ = grammar.LessonByID(ctx, sqlDB, "zh-grammar-mini", "shi")
+	if len(v.Related) != 0 {
+		t.Errorf("after uninstall related = %+v", v.Related)
+	}
+}
+
+func TestImportRejectsSameAsOwnPack(t *testing.T) {
+	ctx := context.Background()
+	sqlDB := dbtest.Open(t)
+	_, err := grammar.Import(ctx, sqlDB, extraPack(t, `["zh-extra:alone"]`))
+	if !errors.Is(err, pack.ErrInvalidPack) || !strings.Contains(err.Error(), "sameAs") {
+		t.Errorf("err = %v, want a sameAs ErrInvalidPack", err)
+	}
+}

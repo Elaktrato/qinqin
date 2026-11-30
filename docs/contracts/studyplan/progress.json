@@ -1,0 +1,176 @@
+{
+ "version": 1,
+ "rule": "studyplan/progress",
+ "note": "What counts as progress towards a target (#226): the target's items (every level of the list up to and including the target level, each entry once), which are covered and on which learner day, the course units up to the target's level position and their grammar points, and the reviews by learner day. The output is the input of pace.json. Web: apps/web/src/lib/studyplan/progress.ts (progress.test.ts). Hand-worked (plan #226).",
+ "cases": [
+  {
+   "name": "words, grammar and units of a target",
+   "note": "Shanghai is UTC+8. Items: levels 1 and 2 (ord <= 2): 1,2,3,4 and 3 (again),5,6,7,8 = 8 entries. Covered: 1 (first vocab review Dec 1; its second review is no new start), 2 (a grade-1 review at 01:00 Dec 10 local: today; its writing card's earlier review does not count), 4 (marked, no review: no day), 6 (marked and reviewed: its review's day, 23:59:59 Dec 8 local). Not covered: 3, 5 (an invalid grade), 7 (a writing card only), 8. Entry 9 is level 3: reviewed, not an item. Reviews by day count every valid review given (cX is no live card). Course: the start section and levels 1-2 count (position 2): u-start, u1, u2, u3; grammar g:a g:b g:c g:d in course order. g:a learned by its 8/10 run (Dec 4 local); g:b and g:c are in u2, done today; g:d only a review run and a run of 0 exercises: not learned; g:e is a level 3 unit's.",
+   "input": {
+    "zone": "Asia/Shanghai",
+    "today": "2026-12-10",
+    "levels": [{"ord": 1, "entries": [1, 2, 3, 4]}, {"ord": 3, "entries": [9, 10]}, {"ord": 2, "entries": [3, 5, 6, 7, 8]}],
+    "target": 2,
+    "cards": [
+     {"id": "c1", "kind": "vocab", "entryId": 1},
+     {"id": "c2", "kind": "vocab", "entryId": 2},
+     {"id": "c2w", "kind": "writing", "entryId": 2},
+     {"id": "c5", "kind": "vocab", "entryId": 5},
+     {"id": "c6", "kind": "vocab", "entryId": 6},
+     {"id": "c7w", "kind": "writing", "entryId": 7},
+     {"id": "c9", "kind": "vocab", "entryId": 9}
+    ],
+    "reviews": [
+     {"cardId": "c1", "grade": 3, "ts": "2026-12-05T02:00:00Z"},
+     {"cardId": "c1", "grade": 3, "ts": "2026-12-01T02:00:00Z"},
+     {"cardId": "c2w", "grade": 3, "ts": "2026-11-30T01:00:00Z"},
+     {"cardId": "c2", "grade": 1, "ts": "2026-12-09T17:00:00Z"},
+     {"cardId": "c5", "grade": 0, "ts": "2026-12-08T00:00:00Z"},
+     {"cardId": "c6", "grade": 4, "ts": "2026-12-08T15:59:59Z"},
+     {"cardId": "c9", "grade": 3, "ts": "2026-12-09T03:00:00Z"},
+     {"cardId": "c7w", "grade": 3, "ts": "2026-12-09T04:00:00Z"},
+     {"cardId": "cX", "grade": 3, "ts": "2026-12-09T05:00:00Z"}
+    ],
+    "marks": [4, 6],
+    "course": {"sections": [
+     {"level": null, "units": [{"id": "u-start", "grammar": []}]},
+     {"level": 1, "units": [{"id": "u1", "grammar": ["g:a", "g:b"]}, {"id": "u2", "grammar": ["g:b", "g:c"]}]},
+     {"level": 2, "units": [{"id": "u3", "grammar": ["g:d"]}]},
+     {"level": 3, "units": [{"id": "u4", "grammar": ["g:e"]}]}
+    ]},
+    "unitsDone": {"u-start": "before", "u2": "today", "u4": "before"},
+    "grammarRuns": [
+     {"point": "g:a", "mode": "lesson", "score": 7, "total": 10, "ts": "2026-12-02T00:00:00Z"},
+     {"point": "g:a", "mode": "lesson", "score": 8, "total": 10, "ts": "2026-12-04T00:00:00Z"},
+     {"point": "g:d", "mode": "review", "score": 10, "total": 10, "ts": "2026-12-06T00:00:00Z"},
+     {"point": "g:d", "mode": "lesson", "score": 0, "total": 0, "ts": "2026-12-07T00:00:00Z"},
+     {"point": "g:e", "mode": "lesson", "score": 10, "total": 10, "ts": "2026-12-07T00:00:00Z"}
+    ]
+   },
+   "expect": {
+    "position": 2,
+    "words": {"total": 8, "remaining": 4, "byDay": {"2026-12-01": 1, "2026-12-08": 1, "2026-12-10": 1}},
+    "grammar": {"total": 4, "remaining": 1, "byDay": {"2026-12-04": 1, "2026-12-10": 2}},
+    "units": {"total": 4, "remaining": 2, "byDay": {"2026-12-10": 1}},
+    "reviews": {"byDay": {"2026-11-30": 1, "2026-12-01": 1, "2026-12-05": 1, "2026-12-08": 1, "2026-12-09": 3, "2026-12-10": 1}}
+   }
+  },
+  {
+   "name": "without a course: no grammar and no units",
+   "input": {
+    "zone": "UTC",
+    "today": "2026-12-10",
+    "levels": [{"ord": 5, "entries": [11, 12]}, {"ord": 7, "entries": [13]}],
+    "target": 5,
+    "cards": [{"id": "a", "kind": "vocab", "entryId": 12}],
+    "reviews": [{"cardId": "a", "grade": 2, "ts": "2026-12-10T08:00:00Z"}],
+    "marks": [],
+    "course": null,
+    "unitsDone": {},
+    "grammarRuns": []
+   },
+   "expect": {
+    "position": 1,
+    "words": {"total": 2, "remaining": 1, "byDay": {"2026-12-10": 1}},
+    "grammar": null,
+    "units": null,
+    "reviews": {"byDay": {"2026-12-10": 1}}
+   }
+  },
+  {
+   "name": "the position is the target's rank in its list, not its ord",
+   "note": "ords 5 and 7 are the list's levels 1 and 2: the course's sections up to level 2 count",
+   "input": {
+    "zone": "UTC",
+    "today": "2026-12-10",
+    "levels": [{"ord": 5, "entries": [11, 12]}, {"ord": 7, "entries": [13]}],
+    "target": 7,
+    "cards": [],
+    "reviews": [],
+    "marks": [13],
+    "course": {"sections": [
+     {"level": 1, "units": [{"id": "a1", "grammar": ["p:x"]}]},
+     {"level": 2, "units": [{"id": "a2", "grammar": ["p:x", "p:y"]}]},
+     {"level": 3, "units": [{"id": "a3", "grammar": ["p:z"]}]}
+    ]},
+    "unitsDone": {"a1": "before"},
+    "grammarRuns": []
+   },
+   "expect": {
+    "position": 2,
+    "words": {"total": 3, "remaining": 2, "byDay": {}},
+    "grammar": {"total": 2, "remaining": 1, "byDay": {}},
+    "units": {"total": 2, "remaining": 1, "byDay": {}},
+    "reviews": {"byDay": {}}
+   }
+  },
+  {
+   "name": "a learned point keeps its day when its unit is done later",
+   "note": "the learned run's day wins over the unit's; a point of a unit done before today with no learned run is covered without a day",
+   "input": {
+    "zone": "UTC",
+    "today": "2026-12-10",
+    "levels": [{"ord": 1, "entries": [1]}],
+    "target": 1,
+    "cards": [],
+    "reviews": [],
+    "marks": [],
+    "course": {"sections": [{"level": 1, "units": [{"id": "u", "grammar": ["p:a", "p:b"]}]}]},
+    "unitsDone": {"u": "today"},
+    "grammarRuns": [
+     {"point": "p:a", "mode": "lesson", "score": 4, "total": 5, "ts": "2026-12-03T10:00:00Z"},
+     {"point": "p:a", "mode": "lesson", "score": 5, "total": 5, "ts": "2026-12-10T10:00:00Z"}
+    ]
+   },
+   "expect": {
+    "position": 1,
+    "words": {"total": 1, "remaining": 1, "byDay": {}},
+    "grammar": {"total": 2, "remaining": 0, "byDay": {"2026-12-03": 1, "2026-12-10": 1}},
+    "units": {"total": 1, "remaining": 0, "byDay": {"2026-12-10": 1}},
+    "reviews": {"byDay": {}}
+   }
+  },
+  {
+   "name": "a target level the list no longer has: no progress (the target is unavailable)",
+   "input": {
+    "zone": "UTC",
+    "today": "2026-12-10",
+    "levels": [{"ord": 1, "entries": [1]}, {"ord": 2, "entries": [2]}],
+    "target": 6,
+    "cards": [],
+    "reviews": [],
+    "marks": [],
+    "course": null,
+    "unitsDone": {},
+    "grammarRuns": []
+   },
+   "expect": null
+  },
+  {
+   "name": "a learned point needs total > 0 and 100 * score >= 80 * total; a review run never makes it learned",
+   "input": {
+    "zone": "UTC",
+    "today": "2026-12-10",
+    "levels": [{"ord": 1, "entries": []}],
+    "target": 1,
+    "cards": [],
+    "reviews": [],
+    "marks": [],
+    "course": {"sections": [{"level": 1, "units": [{"id": "u", "grammar": ["p:a", "p:b", "p:c"]}]}]},
+    "unitsDone": {},
+    "grammarRuns": [
+     {"point": "p:a", "mode": "lesson", "score": 3, "total": 4, "ts": "2026-12-01T10:00:00Z"},
+     {"point": "p:b", "mode": "review", "score": 4, "total": 4, "ts": "2026-12-01T10:00:00Z"},
+     {"point": "p:c", "mode": "lesson", "score": 4, "total": 5, "ts": "2026-12-02T10:00:00Z"}
+    ]
+   },
+   "expect": {
+    "position": 1,
+    "words": {"total": 0, "remaining": 0, "byDay": {}},
+    "grammar": {"total": 3, "remaining": 2, "byDay": {"2026-12-02": 1}},
+    "units": {"total": 1, "remaining": 1, "byDay": {}},
+    "reviews": {"byDay": {}}
+   }
+  }
+ ]
+}

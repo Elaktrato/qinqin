@@ -1,0 +1,41 @@
+{
+ "version": 1,
+ "rule": "readnext/target",
+ "_doc": "The workspace-settings key readNext: {target} (#183): the share of known words a suggestion aims at. parse: settings -> target: a finite number is rounded (half up) and clamped to 90..98; anything else (absent, not an object, not a number) is 95. patch: target -> the merge patch PUT /api/workspaces/{id} {settings: patch} sends. oneIn: target -> about one new word in round(100 / (100 - target)), the number the one-line reasoning shows. Web: lib/features/reader/readNext/target.test.ts.",
+ "key": "readNext",
+ "default": 95,
+ "min": 90,
+ "max": 98,
+ "parse": [
+  {"name": "null settings", "settings": null, "expect": 95},
+  {"name": "no key", "settings": {"reader": {"smartThreshold": 70}}, "expect": 95},
+  {"name": "not an object", "settings": {"readNext": 93}, "expect": 95},
+  {"name": "an array", "settings": {"readNext": [93]}, "expect": 95},
+  {"name": "no target member", "settings": {"readNext": {}}, "expect": 95},
+  {"name": "a stored target", "settings": {"readNext": {"target": 93}}, "expect": 93},
+  {"name": "the lowest", "settings": {"readNext": {"target": 90}}, "expect": 90},
+  {"name": "the highest", "settings": {"readNext": {"target": 98}}, "expect": 98},
+  {"name": "below the range is clamped", "settings": {"readNext": {"target": 50}}, "expect": 90},
+  {"name": "above the range is clamped", "settings": {"readNext": {"target": 100}}, "expect": 98},
+  {"name": "a fraction is rounded", "settings": {"readNext": {"target": 96.5}}, "expect": 97},
+  {"name": "a fraction below half", "settings": {"readNext": {"target": 93.4}}, "expect": 93},
+  {"name": "a numeric string is not a number", "settings": {"readNext": {"target": "96"}}, "expect": 95},
+  {"name": "null", "settings": {"readNext": {"target": null}}, "expect": 95},
+  {"name": "a boolean", "settings": {"readNext": {"target": true}}, "expect": 95}
+ ],
+ "patch": [
+  {"target": 93, "expect": {"readNext": {"target": 93}}},
+  {"target": 98, "expect": {"readNext": {"target": 98}}}
+ ],
+ "oneIn": [
+  {"target": 90, "expect": 10},
+  {"target": 91, "expect": 11},
+  {"target": 92, "expect": 13},
+  {"target": 93, "expect": 14},
+  {"target": 94, "expect": 17},
+  {"target": 95, "expect": 20},
+  {"target": 96, "expect": 25},
+  {"target": 97, "expect": 33},
+  {"target": 98, "expect": 50}
+ ]
+}

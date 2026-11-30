@@ -140,9 +140,11 @@ func TestSegmentationRequestWorkIsBounded(t *testing.T) {
 	}
 }
 
-// The Japanese table needs a tenth of the request budget at most on
+// The Japanese table needs an eighth of the request budget at most on
 // 5,000 runes of real Japanese (the grammar pack's examples) with no
-// dictionary match at all, the worst case: a window at every rune.
+// dictionary match at all, the worst case: a window at every rune. (A
+// tenth until #351: the たり, stem-auxiliary and humble rules took it from
+// about 1.4 to 1.8 million units.)
 func TestJapaneseRequestStaysFarUnderTheBudget(t *testing.T) {
 	raw, err := os.ReadFile(filepath.Join("..", "..", "..", "plugins", "data", "ja-grammar", "lessons.json"))
 	if err != nil {
@@ -163,7 +165,7 @@ func TestJapaneseRequestStaysFarUnderTheBudget(t *testing.T) {
 	}
 	work := lemma.WorkDone() - before
 	t.Logf("Japanese, 5,000 runes, no dictionary: %d Deinflect units (request budget %d)", work, lookup.MaxRequestWork)
-	if work*10 > lookup.MaxRequestWork {
-		t.Errorf("Japanese needs %d units, more than a tenth of %d", work, lookup.MaxRequestWork)
+	if work*8 > lookup.MaxRequestWork {
+		t.Errorf("Japanese needs %d units, more than an eighth of %d", work, lookup.MaxRequestWork)
 	}
 }

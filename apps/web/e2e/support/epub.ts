@@ -3,12 +3,12 @@
 
 import { crc32 } from 'node:zlib';
 
-interface ZipFile {
+export interface ZipFile {
 	name: string;
 	data: Buffer;
 }
 
-function zip(files: ZipFile[]): Buffer {
+export function zip(files: ZipFile[]): Buffer {
 	const parts: Buffer[] = [];
 	const central: Buffer[] = [];
 	let offset = 0;

@@ -1,46 +1,15 @@
 // The core app's own widgets: they exist whatever features are switched on.
+// The statistics widgets (heatmap, character map, summary, reviews per day)
+// belong to the Stats feature since #295 (lib/stats/manifest.ts).
 
-import { hasCharacterMap } from '$lib/languages/profiles';
-import ActivityHeatmap from '$lib/activity/ActivityHeatmap.svelte';
 import { t } from '$lib/i18n';
-import ActivityHome from './ActivityHome.svelte';
-import CharacterMapSummary from './CharacterMapSummary.svelte';
 import DailyGoalWidget from './DailyGoalWidget.svelte';
-import ReviewsPerDayWidget from './ReviewsPerDayWidget.svelte';
-import SummaryWidget from './SummaryWidget.svelte';
 import WeeklySummaryWidget from './WeeklySummaryWidget.svelte';
+import StudyPlanHome from '$lib/studyplan/StudyPlanHome.svelte';
+import StudyPlanWidget from '$lib/studyplan/StudyPlanWidget.svelte';
 import type { WidgetDef } from './types';
 
 export const coreWidgets: WidgetDef[] = [
-	{
-		id: 'activity-heatmap',
-		get title() {
-			return t('widgets.activity.title');
-		},
-		get description() {
-			return t('widgets.activity.description');
-		},
-		owner: 'core',
-		size: 'wide',
-		surfaces: ['stats', 'home'],
-		component: ActivityHeatmap,
-		// Home shows the layout chosen in Settings → Home; Stats the garden grid.
-		homeComponent: ActivityHome
-	},
-	{
-		id: 'character-map-summary',
-		get title() {
-			return t('widgets.characters.title');
-		},
-		get description() {
-			return t('widgets.characters.description');
-		},
-		owner: 'core',
-		size: 'normal',
-		appliesTo: hasCharacterMap,
-		surfaces: ['stats', 'home'],
-		component: CharacterMapSummary
-	},
 	{
 		id: 'daily-goal',
 		get title() {
@@ -56,30 +25,19 @@ export const coreWidgets: WidgetDef[] = [
 		component: DailyGoalWidget
 	},
 	{
-		id: 'summary-numbers',
+		id: 'study-plan',
 		get title() {
-			return t('widgets.summary.title');
+			return t('widgets.plan.title');
 		},
 		get description() {
-			return t('widgets.summary.description');
+			return t('widgets.plan.description');
 		},
 		owner: 'core',
-		size: 'wide',
-		surfaces: ['stats', 'home'],
-		component: SummaryWidget
-	},
-	{
-		id: 'reviews-per-day',
-		get title() {
-			return t('widgets.reviewsPerDay.title');
-		},
-		get description() {
-			return t('widgets.reviewsPerDay.description');
-		},
-		owner: 'core',
-		size: 'wide',
-		surfaces: ['stats', 'home'],
-		component: ReviewsPerDayWidget
+		size: 'normal',
+		// Home shows it once a target is set (#226); Stats always, with "Set a target" while there is none.
+		surfaces: ['home', 'stats'],
+		component: StudyPlanWidget,
+		homeComponent: StudyPlanHome
 	},
 	{
 		id: 'weekly-summary',
