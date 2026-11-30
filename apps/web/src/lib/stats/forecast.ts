@@ -88,6 +88,20 @@ export function totalOf(day: ForecastDay): number {
 	return reviewsOf(day) + day.fresh;
 }
 
+/**
+ * joinSentences puts whole sentences into one line: a space between them,
+ * none after a full-width full stop (Japanese and Chinese write none); empty
+ * parts are left out.
+ */
+export function joinSentences(parts: readonly string[]): string {
+	let out = '';
+	for (const part of parts) {
+		if (part === '') continue;
+		out += out === '' || /[。！？]$/.test(out) ? part : ` ${part}`;
+	}
+	return out;
+}
+
 const NO_COUNTS: DayCounts = { newDone: new Map(), reviewDone: new Map(), reviewedToday: new Set(), firstDay: new Map() };
 
 /**

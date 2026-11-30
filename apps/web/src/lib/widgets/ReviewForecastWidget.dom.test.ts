@@ -2,6 +2,8 @@ import { EventLog } from '$lib/events';
 import type { MockInstance } from 'vitest';
 import { testContext, type TestContext } from '$lib/testing/context';
 import * as build from '$lib/testing/study';
+import { installCatalogue, resetCatalogue } from '$lib/i18n';
+import ja from '$lib/i18n/messages/ja.json';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -79,8 +81,11 @@ afterEach(() => {
 describe('ReviewForecastWidget (#304)', () => {
 	it('30 days by default: the summary, the overdue line, decorative bars and a legend with the totals', async () => {
 		const { container } = render(ReviewForecastWidget, { context: ctx.context });
-		expect(await screen.findByText(/7 reviews in the next 30 days, 3 today/)).toBeTruthy();
-		expect(screen.getByTestId('forecast-summary').textContent).toContain('Plus 3 new cards at your daily limits.');
+		await screen.findByText(/in the next 30 days/);
+		// Two sentences, each with its full stop, one space between them.
+		expect(screen.getByTestId('forecast-summary').textContent?.trim()).toBe(
+			'7 reviews in the next 30 days, 3 of them today. Plus 3 new cards at your daily limits.'
+		);
 		expect(screen.getByText('Includes 1 overdue card, counted on today.')).toBeTruthy();
 		expect(container.querySelectorAll('.chart [data-day]')).toHaveLength(30);
 		expect(container.querySelector('.chart')?.getAttribute('aria-hidden')).toBe('true');
@@ -120,7 +125,9 @@ describe('ReviewForecastWidget (#304)', () => {
 		const days = [...container.querySelectorAll('.strip li')];
 		expect(days).toHaveLength(7);
 		expect(days[0].getAttribute('aria-label')).toBe('Today: 6 cards');
-		expect(days[5].getAttribute('aria-label')).toBe('Sat: vacation');
+		// Spoken: the long weekday; seen: the short one.
+		expect(days[5].getAttribute('aria-label')).toBe('Saturday: vacation');
+		expect(days[5].querySelector('.strip-label')?.textContent).toBe('Sat');
 		expect(container.querySelector('.range')).toBeNull();
 		expect(container.querySelector('table')).toBeNull();
 	});
@@ -137,5 +144,18 @@ describe('ReviewForecastWidget (#304)', () => {
 		);
 		render(ReviewForecastWidget, { context: ctx.context });
 		expect(await screen.findByText('Includes 2 overdue cards, counted on 2 Dec, after your vacation.')).toBeTruthy();
+	});
+
+	it('Japanese: the two summary sentences join without a space after 。', async () => {
+		installCatalogue('ja', ja);
+		try {
+			render(ReviewForecastWidget, { context: ctx.context });
+			await waitFor(() => expect(screen.getByTestId('forecast-summary').textContent).toContain('今後30日間'));
+			expect(screen.getByTestId('forecast-summary').textContent?.trim()).toBe(
+				'今後30日間の復習は7回、うち今日は3回です。ほかに、1日の上限どおりに進めると新規カードが3枚出題されます。'
+			);
+		} finally {
+			resetCatalogue();
+		}
 	});
 });

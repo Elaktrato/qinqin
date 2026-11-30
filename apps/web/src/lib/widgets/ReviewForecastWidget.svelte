@@ -18,6 +18,7 @@
 		DEFAULT_FORECAST_RANGE,
 		FORECAST_RANGES,
 		HOME_FORECAST_DAYS,
+		joinSentences,
 		reviewForecast,
 		reviewsOf,
 		totalOf,
@@ -120,7 +121,14 @@
 		)
 	);
 	const reviewTotal = $derived(totals.learning + totals.young + totals.mature);
-	const todayReviews = $derived(series[0] === undefined ? 0 : reviewsOf(series[0]));
+	const todayCount = $derived(series[0] === undefined ? 0 : reviewsOf(series[0]));
+	// Two sentences in one line, spaced as the language writes them (no space after 。).
+	const summaryText = $derived(
+		joinSentences([
+			t('stats.forecast.summary', { count: reviewTotal, days, today: todayCount }),
+			totals.fresh > 0 ? t('stats.forecast.newCards', { count: totals.fresh }) : ''
+		])
+	);
 	const busiest = $derived(series.reduce((max, d) => Math.max(max, totalOf(d)), 0));
 	const allVacation = $derived(series.length > 0 && series.every((d) => d.vacation));
 	const firstStudyDay = $derived(series.find((d) => !d.vacation) ?? null);
@@ -162,8 +170,13 @@
 		return day.today ? t('stats.forecast.today') : formatDay(day.day, { weekday: 'short', day: 'numeric', month: 'short' });
 	}
 
-	function stripLabel(day: ForecastDay): string {
-		return day.today ? t('stats.forecast.today') : formatWeekday(day.day, 'short');
+	// Seen: the short weekday; spoken: the long one (a lone 水 can be read みず).
+	function stripLabel(day: ForecastDay, style: 'short' | 'long' = 'short'): string {
+		return day.today ? t('stats.forecast.today') : formatWeekday(day.day, style);
+	}
+
+	function spokenDay(day: ForecastDay): string {
+		return dayText(day, stripLabel(day, 'long'));
 	}
 
 	function dayText(day: ForecastDay, label: string): string {
@@ -248,12 +261,7 @@
 			</div>
 		{/if}
 
-		<p class="summary" data-testid="forecast-summary">
-			{t('stats.forecast.summary', { count: reviewTotal, days, today: todayReviews })}
-			{#if totals.fresh > 0}
-				{t('stats.forecast.newCards', { count: totals.fresh })}
-			{/if}
-		</p>
+		<p class="summary" data-testid="forecast-summary">{summaryText}</p>
 		{#if allVacation}
 			<p class="note">{t('stats.forecast.allVacation')}</p>
 		{:else if forecast.overdue > 0 && firstStudyDay !== null}
@@ -267,7 +275,7 @@
 		{#if compact}
 			<ol class="strip" aria-label={t('stats.forecast.caption')}>
 				{#each series as day (day.day)}
-					<li class="strip-day" class:today={day.today} class:vacation={day.vacation} aria-label={dayText(day, stripLabel(day))}>
+					<li class="strip-day" class:today={day.today} class:vacation={day.vacation} aria-label={spokenDay(day)}>
 						<span class="strip-track" aria-hidden="true">
 							{#if !day.vacation && totalOf(day) > 0}
 								<span class="strip-bar" style:height={share(totalOf(day))}></span>

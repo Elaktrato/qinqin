@@ -6,7 +6,19 @@ import { describe, expect, it } from 'vitest';
 import fixture from '../../../../../docs/contracts/stats/forecast.json';
 import { studyDay } from '$lib/time/studyDay';
 import type { LimitPair } from '$lib/studycore/limits';
-import { forecastDays, type ForecastCard } from './forecast';
+import { forecastDays, joinSentences, type ForecastCard } from './forecast';
+
+describe('joinSentences (the forecast summary line)', () => {
+	it('separates sentences with a space, but none after a full-width full stop', () => {
+		expect(joinSentences(['7 reviews in the next 30 days, 3 of them today.', 'Plus 3 new cards at your daily limits.'])).toBe(
+			'7 reviews in the next 30 days, 3 of them today. Plus 3 new cards at your daily limits.'
+		);
+		expect(joinSentences(['今後30日間の復習は7回、うち今日は3回です。', 'ほかに、新規カードが3枚出題されます。'])).toBe(
+			'今後30日間の復習は7回、うち今日は3回です。ほかに、新規カードが3枚出題されます。'
+		);
+		expect(joinSentences(['Nur ein Satz.', ''])).toBe('Nur ein Satz.');
+	});
+});
 
 interface FixtureCard {
 	id: string;
