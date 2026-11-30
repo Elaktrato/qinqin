@@ -47,9 +47,9 @@ func TestBundledLevelPacks(t *testing.T) {
 			"CC BY-SA 4.0", []string{"ATTRIBUTION.md", "LICENSE", "LICENSE-KANJIDIC2"},
 			[]string{"The JLPT kanji levels are approximate", "(https://www.tanos.co.uk/jlpt/)", "(https://github.com/evanclan/OpenJLPT)", "KANJIDIC2"}},
 		// Waller's words (via OpenJLPT 0d1d341), the core list and the
-		// estimate, cut at the commonly cited size of 10,000 words, less
-		// three {form, reading} two entries share.
-		{"jlpt-words", "JLPT words (approximate)", "ja", "word", jlptApprox, 9997,
+		// estimate, cut at the commonly cited size of 10,000 words, less the
+		// inflected forms dropped and the {form, reading} two entries share.
+		{"jlpt-words", "JLPT words (approximate)", "ja", "word", jlptApprox, 9989,
 			"CC BY-SA 4.0", []string{"ATTRIBUTION.md", "LICENSE", "UNMATCHED.tsv"},
 			[]string{"approximate", "since 2010", "(https://www.tanos.co.uk/jlpt/)", "(https://github.com/evanclan/OpenJLPT)", "(https://jiten.moe/frequency-dictionaries)", "JMdict"}},
 		// 11,000 syllabus rows less 41 homographs with the reading of an

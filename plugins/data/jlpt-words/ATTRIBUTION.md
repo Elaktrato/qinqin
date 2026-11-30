@@ -32,7 +32,7 @@ written for it:
   CC BY) via OpenJLPT (https://github.com/evanclan/OpenJLPT, CC BY-SA 4.0),
   with gap fill from KANJIDIC2 (CC BY-SA 4.0, EDRDG);
 - the jōyō kanji (`joyo-grades`, version kanjidic2@2026-315, from KANJIDIC2, CC BY-SA 4.0, EDRDG);
-- `scripts/jlpt-words/core.tsv` (632 N5/N4 textbook words),
+- `scripts/jlpt-words/core.tsv` (629 N5/N4 textbook words),
   `grammar.tsv` (grammar pieces left out), `floor.tsv` and `junk.tsv`
   (lower bounds and entries left out), written for qinqin:
   qinqin contributors, CC BY 4.0, https://github.com/Elaktrato/qinqin.
@@ -52,12 +52,17 @@ Method:
    never guessed. 7,798 of 7,811 words match; per level: N5 674 of 674, N4 630 of 630, N3 1,658 of 1,659, N2 1,772 of 1,778, N1 3,064 of 3,070. The words
    that match no entry or two are listed in UNMATCHED.tsv (source
    `waller`). A word Waller lists twice (another spelling, a level apart)
-   keeps the easier level. 7,085 words keep their Waller level here.
-2. The core list sets the level of its 632 words directly, before
-   Waller's level: 600 of them are on Waller's lists, 49 at
+   keeps the easier level. 7,066 words keep their Waller level here.
+0. `scripts/jlpt-words/overrides.tsv` (42 rows, each with its reason; a
+   teacher review of 2026-11-30) sets the level of 42 words before every other source:
+   counters and suffixes Waller lists at N3/N1 (枚, 冊, 回, 歳 ≈ N5), family words
+   (おばあちゃん ≈ N4), 自信 and 俺 ≈ N3, and register-specific estimates placed
+   too easy (名目, 麻薬 ≈ N1).
+2. The core list sets the level of its 629 words directly, before
+   Waller's level: 597 of them are on Waller's lists, 46 at
    another level (the core's teacher review placed basic words such as 週, 円 and
    ジュース at ≈ N5, where Waller lists them at N3).
-3. Every other word gets the estimate (2,280 words), as follows.
+3. Every other word gets the estimate (2,252 words), as follows.
 4. Words: one Jiten rank is matched to the JMdict entry that has most of
    its rows (every form and reading Jiten lists under the rank) as a written
    form with that reading, a kana row as a reading. Ties go to the
@@ -96,6 +101,13 @@ Method:
     entries that are no vocabulary (a kana row matched the wrong word, bound
     readings, fragments, loose phrases); both from a review by agents acting
     as Japanese teachers (#350). Neither overrides a Waller level.
+12. Then, on the estimated words (teacher review 2026-11-30): an inflected
+    form of a listed word is dropped (8: 疲れた, 頑張って; the past
+    and te-form rules of the bundled ja-lemma table, and not for adverbs and
+    nouns such as せめて), and a compound of listed words goes to its hardest
+    part's level when that is easier (233: お部屋, また今度, 久しぶりに;
+    お/ご + a word, a word + さん/ちゃん/に/です/でした/だ, or two words one of
+    which has two letters or more; the lower bounds of 10 and 11 still hold).
 
 The rank cuts R5–R2 were fitted on 80 % of Waller's words to agree with
 Waller's levels and checked on the other 20 % (held out by JMdict sequence
@@ -104,13 +116,13 @@ number); R1 is fitted so the whole list, Waller's words included, has
 The rules above then move words, so the level sizes differ from the cited
 sizes (see the level counts below). The checks of the estimate:
 
-- the 632 core words placed by the rules alone (the core switched off):
-  60 at their core level, 330 (52.2%) within one level, 36 not listed;
+- the 629 core words placed by the rules alone (the core switched off):
+  57 at their core level, 327 (52.0%) within one level, 36 not listed;
 - 86 of 86 anchor words (scripts/jlpt-words/anchors.tsv) the estimate
-  places are at or under their allowed level (20 more keep their Waller level);
-- of the 809 one-kanji words, 261 (32.3%) sit at their kanji's own level;
-- of the 1,864 JLPT kanji the words use, 540 (29.0%) first appear in a word
-  at the kanji's own level, 1,314 in an easier one, 10 in a harder one;
+  places are at or under their allowed level (20 more keep their Waller level or a reviewed override);
+- of the 809 one-kanji words, 262 (32.4%) sit at their kanji's own level;
+- of the 1,864 JLPT kanji the words use, 537 (28.8%) first appear in a word
+  at the kanji's own level, 1,319 in an easier one, 8 in a harder one;
 - no level is empty.
 
 A word can be a level off; treat a level as a rough guide. 7,685 of the
@@ -118,7 +130,7 @@ listed words are on Waller's lists.
 
 Each level lists its words by Jiten rank (unranked words last). Entries are
 {"form", "reading"} for a word with a kanji form, its kana for a kana-only
-word. 9,997 words; levels: ≈ N5 728, ≈ N4 680, ≈ N3 2,284, ≈ N2 2,539, ≈ N1 3,766.
+word. 9,989 words; levels: ≈ N5 812, ≈ N4 743, ≈ N3 2,331, ≈ N2 2,468, ≈ N1 3,635.
 
 Input files from OpenJLPT (SHA-256):
 

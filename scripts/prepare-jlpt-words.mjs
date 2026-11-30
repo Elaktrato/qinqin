@@ -115,7 +115,9 @@ export const TARGET_CUMULATIVE = [800, 1500, 3700, 6000, 10000];
  * Checks of the estimate alone (no ground truth exists; see the #219 and #350
  * plans), reported by --calibrate and asserted by the tests: anchors
  * (scripts/jlpt-words/anchors.tsv) 106 of 106; core words placed by the rules
- * alone 330 of 632 (52.2 %) within one level (72.9 % with the previous cuts).
+ * alone 327 of 629 (52.0 %) within one level (72.9 % with the previous cuts). The 2026-11-30 teacher review
+ * (the hard-kanji bump skips any word usually written in kana) left the held-out agreement unchanged, so the
+ * cuts were not refitted.
  */
 export const THRESHOLDS = { R5: 896, R4: 1073, R3: 2739, R2: 3881, R1: 6087 };
 
@@ -131,7 +133,8 @@ export const JLPT_WORDS_NOTICE =
 	'(CC BY), the community lists most learning tools use, as cleaned up by ' +
 	'[OpenJLPT](https://github.com/evanclan/OpenJLPT) (CC BY-SA 4.0). About 630 basic textbook words have their ' +
 	'≈ N5 or ≈ N4 level set directly, from a list written for qinqin (CC BY 4.0) and reviewed by agents; it ' +
-	'overrides Waller where the reviewers placed a basic word easier or harder. The other words are an estimate ' +
+	'overrides Waller where the reviewers placed a basic word easier or harder, and a short list of corrections from a ' +
+	'teacher review comes first (counters such as 枚 and 回 at ≈ N5, 自信 at ≈ N3). The other words are an estimate ' +
 	"qinqin computes from data it already bundles: a word's level comes mainly from how often it is used " +
 	'([Jiten](https://jiten.moe/frequency-dictionaries) frequency ranks, CC BY-SA 4.0, with the rank cuts fitted ' +
 	"to agree with Waller's levels). A word JMdict marks as basic and common goes one or two levels easier, to " +
@@ -419,7 +422,8 @@ export function kanjiLevelMap(levels) {
  * word is to learn.
  */
 export function kanjiLevel(e, kanji, joyo = null) {
-	if (kanaWritten(e)) return null;
+	// Usually kana in any sense (お婆ちゃん): the kanji say nothing (teacher review 2026-11-30).
+	if (kanaWritten(e) || e.misc?.has('uk')) return null;
 	const head = e.kebs.find((k) => k.text === headForm(e));
 	if (head?.inf.includes('ateji')) return null;
 	let level = null;
@@ -585,7 +589,8 @@ export function prepareWord({ rank, entry }, ctx) {
 		min: ctx.floorList?.get(entry.seq) ?? null,
 		fn: functionWord(entry),
 		drop: dropReason(entry, ctx),
-		core: ctx.core?.get(entry.seq) ?? null
+		core: ctx.core?.get(entry.seq) ?? null,
+		override: ctx.override?.get(entry.seq) ?? null
 	};
 }
 
@@ -639,12 +644,141 @@ function universe(words, ctx, entries) {
 		const extra = [];
 		for (const e of entries.values()) {
 			if (ranked.has(e.seq)) continue;
-			if (ctx.core?.has(e.seq) || ctx.base?.levelOf.has(e.seq) || (nfOf(e) <= LIFT_NF && e.tags.has('ichi1'))) extra.push(e);
+			if (ctx.core?.has(e.seq) || ctx.override?.has(e.seq) || ctx.base?.levelOf.has(e.seq) || (nfOf(e) <= LIFT_NF && e.tags.has('ichi1'))) extra.push(e);
 		}
 		extra.sort((a, b) => a.seq - b.seq);
 		for (const e of extra) out.push(prepareWord({ rank: Infinity, entry: e }, ctx));
 	}
 	return out;
+}
+
+/**
+ * placeWord is a prepared word's level and where it comes from: a reviewed
+ * override (scripts/jlpt-words/overrides.tsv, teacher review 2026-11-30)
+ * first, then the core list, then the base list (Waller), then the estimate
+ * (levelFor; level null when it is not listed).
+ */
+function placeWord(p, thresholds, base) {
+	if (p.override !== null && p.override !== undefined) return { level: p.override, src: 'override' };
+	if (p.core !== null) return { level: p.core, src: 'core' };
+	if (base?.levelOf.has(p.entry.seq)) return { level: base.levelOf.get(p.entry.seq), src: 'base' };
+	return { level: levelFor(p, thresholds), src: 'estimate' };
+}
+
+/** classMatches reports whether a JMdict entry's parts of speech fall in a ja-lemma class (its tags or tag prefixes). */
+function classMatches(e, name, classes) {
+	const c = classes?.[name];
+	if (!c || (!c.tags && !c.prefixes)) return false;
+	return [...e.pos].some((p) => c.tags?.includes(p) || c.prefixes?.some((x) => p.startsWith(x)));
+}
+
+/**
+ * deinflect undoes one rule of the ja-lemma table (plugins/data/ja-lemma/rules.json,
+ * CC BY 4.0, the server's own): every {text, out} a suffix rule turns text into,
+ * out naming the class the result must have.
+ */
+export function deinflect(text, rules) {
+	const out = [];
+	for (const r of rules.rules ?? []) {
+		if (!r.from || !text.endsWith(r.from) || text === r.from) continue;
+		// Only the past and te-forms (疲れた, 頑張って): a stem rule would read the noun 思い as 思う.
+		if (!r.in?.some((c) => c === 'ta' || c === 'te')) continue;
+		const cand = text.slice(0, -r.from.length) + (r.to ?? '');
+		if (cand !== '' && !out.some((o) => o.text === cand && o.out === r.out)) out.push({ text: cand, out: r.out });
+	}
+	return out;
+}
+
+const COMPOUND_PREFIXES = ['お', 'ご', '御'];
+const OWN_SENSE_POS = new Set(['adv', 'adv-to', 'n', 'pn', 'conj', 'prt', 'adj-na', 'adj-no', 'n-adv', 'ctr', 'suf', 'pref']);
+const COMPOUND_SUFFIXES = ['さん', 'ちゃん', 'でした', 'です', 'だ', 'に'];
+
+/**
+ * refineEstimates applies the teacher review's two rules (2026-11-30) to the
+ * words the estimate places, using the listed words of every source:
+ *   - an inflected form of a listed word (疲れた of 疲れる, 頑張って of 頑張る:
+ *     deinflect gives a listed JMdict entry of the right class) is dropped;
+ *   - a compound made of listed words takes the level of its hardest part:
+ *     お/ご + a word (お部屋), a word + さん/ちゃん/に/です/でした/だ (久しぶりに), or
+ *     two words, one of two letters or more (また今度, 日本人); its written form
+ *     is tried, and the reading of a kana-written word. A split of two
+ *     one-letter words is not tried (名目 is no 名 + 目), and the rule only makes
+ *     a word easier (a harder part is mostly a misreading: ことに + なる).
+ * Neither rule touches a word with a sense of its own (adverbs such as せめて,
+ * nouns, conjunctions) for the first, and only the past and te-form rules of
+ * the table are used (a stem rule reads the noun 思い as 思う).
+ * It returns the placed words left, the dropped ones ({entry, lemma}) and the
+ * compounds ({entry, level, parts}).
+ */
+export function refineEstimates({ placed, index, rules }) {
+	const listedSeqs = new Set(placed.map((p) => p.entry.seq));
+	const dropped = [];
+	const kept = [];
+	for (const p of placed) {
+		let lemma = null;
+		// A word with a sense of its own (せめて, 決まって adverbs; nouns, conjunctions) is no mere inflection.
+		if (p.src === 'estimate' && ![...p.entry.pos].some((x) => OWN_SENSE_POS.has(x))) {
+			const texts = [headForm(p.entry), kanaWritten(p.entry) ? kanaText(p.entry) : null].filter((t) => t);
+			for (const t of texts) {
+				for (const c of deinflect(t, rules)) {
+					const found = [...(index.byForm?.get(c.text) ?? []), ...(index.byKey.get(`\t${c.text}`) ?? [])];
+					if (found.some((e) => e !== p.entry && listedSeqs.has(e.seq) && classMatches(e, c.out, rules.classes))) {
+						lemma = c.text;
+						break;
+					}
+				}
+				if (lemma) break;
+			}
+		}
+		if (lemma) dropped.push({ entry: p.entry, lemma });
+		else kept.push(p);
+	}
+	const listed = new Map();
+	const add = (t, level) => {
+		if (!listed.has(t) || level < listed.get(t)) listed.set(t, level);
+	};
+	// Written forms, the kana of kana-written words, and readings of three kana or more: short readings split 失礼 into しつ + れい.
+	for (const p of kept) {
+		for (const k of p.entry.kebs) if (!k.inf.includes('sK')) add(k.text, p.level);
+		const kana = kanaWritten(p.entry) || p.entry.kebs.length === 0;
+		for (const r of p.entry.rebs) if (!r.inf.some((i) => OFF_READING.has(i)) && (kana || [...r.text].length >= 3)) add(r.text, p.level);
+	}
+	const word = (t) => listed.has(t) && (HAN.test(t) || [...t].length >= 2);
+	const split = (t) => {
+		for (const pre of COMPOUND_PREFIXES) {
+			const rest = t.slice(pre.length);
+			if (t.startsWith(pre) && rest !== '' && word(rest)) return { parts: [pre, rest], level: listed.get(rest) };
+		}
+		for (const suf of COMPOUND_SUFFIXES) {
+			const stem = t.slice(0, -suf.length);
+			if (t.endsWith(suf) && stem !== '' && word(stem)) return { parts: [stem, suf], level: listed.get(stem) };
+		}
+		const chars = [...t];
+		for (let i = 1; i < chars.length; i++) {
+			const a = chars.slice(0, i).join('');
+			const b = chars.slice(i).join('');
+			if (Math.max(i, chars.length - i) < 2) continue; // 名目 is no 名 + 目
+			if (word(a) && word(b)) return { parts: [a, b], level: Math.max(listed.get(a), listed.get(b)) };
+		}
+		return null;
+	};
+	const compounds = [];
+	const out = kept.map((p) => {
+		if (p.src !== 'estimate') return p;
+		const texts = [headForm(p.entry), kanaWritten(p.entry) ? kanaText(p.entry) : null].filter((t) => t);
+		for (const t of texts) {
+			const c = split(t);
+			// The reviewed lower bounds still hold (お前 is お + 前, but rough speech: floor.tsv ≈ N3).
+			if (c) c.level = Math.max(c.level, p.min ?? 0, p.floor ? 2 : 0);
+			// Only easier: a harder part is mostly a misreading (ことに + なる for ことになる).
+			if (c && c.level < p.level) {
+				compounds.push({ entry: p.entry, level: c.level, parts: c.parts, from: p.level });
+				return { ...p, level: c.level, src: 'compound' };
+			}
+		}
+		return p;
+	});
+	return { placed: out, dropped, compounds };
 }
 
 /**
@@ -658,10 +792,11 @@ export function buildLevels({ words, ctx, base = null, entries = null, prepared 
 	const all = prepared ?? universe(words, { ...ctx, base }, entries);
 	const placed = [];
 	for (const p of all) {
-		const fromBase = p.core === null ? base?.levelOf.get(p.entry.seq) : undefined;
-		const level = fromBase ?? levelFor(p, ctx.thresholds);
-		if (level !== null) placed.push({ rank: p.rank, entry: p.entry, level, fromBase: fromBase !== undefined, core: p.core !== null });
+		const { level, src } = placeWord(p, ctx.thresholds, base);
+		if (level !== null) placed.push({ rank: p.rank, entry: p.entry, level, src, fromBase: src === 'base', core: src === 'core', min: p.min, floor: p.floor });
 	}
+	const refined = ctx.rules && ctx.index ? refineEstimates({ placed, index: ctx.index, rules: ctx.rules }) : null;
+	if (refined) placed.splice(0, placed.length, ...refined.placed);
 	placed.sort((a, b) => a.level - b.level || a.rank - b.rank || a.entry.seq - b.entry.seq);
 	const levels = LEVEL_NAMES.map((name) => ({ name, entries: [] }));
 	const keys = new Set();
@@ -673,7 +808,7 @@ export function buildLevels({ words, ctx, base = null, entries = null, prepared 
 		levels[p.level].entries.push(item);
 		kept.push(p);
 	}
-	return { levels, placed: kept, fromBase: kept.filter((p) => p.fromBase).length, prepared: all, index: ctx.index };
+	return { levels, placed: kept, fromBase: kept.filter((p) => p.fromBase).length, prepared: all, index: ctx.index, dropped: refined?.dropped ?? [], compounds: refined?.compounds ?? [] };
 }
 
 /**
@@ -684,7 +819,7 @@ export function buildLevels({ words, ctx, base = null, entries = null, prepared 
 function cumulativeCounts(prepared, thresholds, base = null) {
 	const per = [0, 0, 0, 0, 0];
 	for (const p of prepared) {
-		const level = (p.core === null ? base?.levelOf.get(p.entry.seq) : undefined) ?? levelFor(p, thresholds);
+		const { level } = placeWord(p, thresholds, base);
 		if (level !== null) per[level]++;
 	}
 	let total = 0;
@@ -897,6 +1032,29 @@ export function parseFloor(text, index) {
 }
 
 /** parseJunk reads junk.tsv (form, reading, a note): seqs are the JMdict entries to leave out; unmatched and ambiguous rows are reported. */
+/**
+ * parseOverrides reads overrides.tsv (form, reading, level N5–N1, reason):
+ * reviewed level corrections at any level, applied before every other source
+ * (placeWord). Each reason names its review ("teacher review 2026-11-30").
+ * levelOf maps a JMdict sequence number to its level; unmatched and ambiguous
+ * rows are reported, never guessed.
+ */
+export function parseOverrides(text, index) {
+	const levelOf = new Map();
+	const unmatched = [];
+	const ambiguous = [];
+	for (const [form, reading = '', lv, reason = ''] of listRows(text)) {
+		if (LEVEL_OF[lv] === undefined) fail(`overrides.tsv: level ${lv} of ${form}: want N5, N4, N3, N2 or N1`);
+		if (!/teacher review \d{4}-\d{2}-\d{2}/.test(reason)) fail(`overrides.tsv: ${form}: the reason must name its teacher review (teacher review YYYY-MM-DD)`);
+		const m = findEntry(form, reading, index);
+		const name = reading ? `${form}/${reading}` : form;
+		if (m.ambiguous) ambiguous.push(name);
+		else if (!m.entry) unmatched.push(name);
+		else levelOf.set(m.entry.seq, LEVEL_OF[lv]);
+	}
+	return { levelOf, unmatched, ambiguous };
+}
+
 export function parseJunk(text, index) {
 	const seqs = new Set();
 	const unmatched = [];
@@ -933,7 +1091,7 @@ export function parseAnchors(text) {
  */
 function checkAnchors(anchors, built, index) {
 	const levelOfSeq = new Map(built.placed.map((p) => [p.entry.seq, p.level]));
-	const fromBase = new Set(built.placed.filter((p) => p.fromBase).map((p) => p.entry.seq));
+	const fromBase = new Set(built.placed.filter((p) => p.fromBase || p.src === 'override').map((p) => p.entry.seq));
 	const misses = [];
 	let waller = 0;
 	for (const a of anchors) {
@@ -1131,7 +1289,7 @@ async function readInputs(packs, lists) {
 	const joyoLevels = JSON.parse((await readInput(join(packs, 'joyo-grades', 'levels.json'), joyoHint)).toString('utf8'));
 	versions.joyo = JSON.parse((await readInput(join(packs, 'joyo-grades', 'manifest.json'), joyoHint)).toString('utf8')).version;
 	const listText = {};
-	for (const name of ['core.tsv', 'grammar.tsv', 'floor.tsv', 'junk.tsv', 'anchors.tsv']) {
+	for (const name of ['core.tsv', 'grammar.tsv', 'floor.tsv', 'junk.tsv', 'overrides.tsv', 'anchors.tsv']) {
 		listText[name] = (await readInput(join(lists, name), `jlpt-words needs the project list ${name} (scripts/jlpt-words)`)).toString('utf8');
 	}
 	let jitenText;
@@ -1149,7 +1307,10 @@ async function readInputs(packs, lists) {
 		jiten: parseJiten(jitenText),
 		entries: parseJMdict(jmdictText),
 		kanji: kanjiLevelMap(JSON.parse(files.kanji.toString('utf8'))),
-		joyo: new Set(joyoLevels.levels.flatMap((l) => l.entries))
+		joyo: new Set(joyoLevels.levels.flatMap((l) => l.entries)),
+		rules: JSON.parse(
+			(await readInput(join(packs, 'ja-lemma', 'rules.json'), 'jlpt-words needs the bundled ja-lemma rules (plugins/data/ja-lemma) to drop inflected forms')).toString('utf8')
+		)
 	};
 }
 
@@ -1187,7 +1348,7 @@ function dropCounts(prepared, thresholds) {
 	return counts;
 }
 
-function reportLines({ matched, built, checks, thresholds, core, grammar, floor, junk, anchors }) {
+function reportLines({ matched, built, checks, thresholds, core, grammar, floor, junk, overrides, anchors }) {
 	const lines = [];
 	const drops = dropCounts(built.prepared, thresholds);
 	lines.push(`thresholds: ${KEYS.map((k) => `${k} ${thresholds[k]}`).join(', ')}`);
@@ -1197,7 +1358,7 @@ function reportLines({ matched, built, checks, thresholds, core, grammar, floor,
 	lines.push(`core: ${core.levelOf.size} words, ${core.unmatched.length} unmatched, ${core.ambiguous.length} ambiguous`);
 	if (core.unmatched.length || core.ambiguous.length) lines.push(`core misses: ${[...core.unmatched, ...core.ambiguous.map((a) => `${a} (ambiguous)`)].join(' ')}`);
 	lines.push(`grammar list: ${grammar.seqs.size} entries${grammar.unmatched.length ? `; not in JMdict: ${grammar.unmatched.join(' ')}` : ''}`);
-	for (const [name, list, size] of [['floor', floor, floor.levelOf.size], ['junk', junk, junk.seqs.size]]) {
+	for (const [name, list, size] of [['floor', floor, floor.levelOf.size], ['junk', junk, junk.seqs.size], ['override', overrides, overrides.levelOf.size]]) {
 		lines.push(`${name} list: ${size} entries, ${list.unmatched.length} unmatched, ${list.ambiguous.length} ambiguous`);
 		if (list.unmatched.length || list.ambiguous.length) lines.push(`${name} misses: ${[...list.unmatched, ...list.ambiguous.map((a) => `${a} (ambiguous)`)].join(' ')}`);
 	}
@@ -1208,7 +1369,9 @@ function reportLines({ matched, built, checks, thresholds, core, grammar, floor,
 	if (built.index) lines.push(`import homographs left: ${homographs.length}${homographs.length ? ` (${homographs.map((p) => entryKey(listEntry(p.entry, built.index)).replace('\t', '/')).join(' ')})` : ''}`);
 	const ce = checks.coreEstimate;
 	lines.push(`core estimate: ${ce.words} words, ${ce.exact} exact, ${ce.exact + ce.withinOne} within one level (${pct(ce.exact + ce.withinOne, ce.words)}), ${ce.unlisted} not listed`);
-	lines.push(`anchors: ${anchors.held} of ${anchors.anchors} at or under their level${anchors.waller ? `; ${anchors.waller} more keep their Waller level, not checked` : ''}`);
+	lines.push(`inflected forms of listed words dropped: ${built.dropped.length}${built.dropped.length ? ` (${built.dropped.slice(0, 30).map((d) => `${entryKey(wordEntry(d.entry)).replace('\t', '/')}→${d.lemma}`).join(' ')}${built.dropped.length > 30 ? ' …' : ''})` : ''}`);
+	lines.push(`compounds of listed words at their hardest part: ${built.compounds.length}${built.compounds.length ? ` (${built.compounds.slice(0, 30).map((c) => `${c.parts.join('+')} ${LEVEL_NAMES[c.from]}→${LEVEL_NAMES[c.level]}`).join(', ')}${built.compounds.length > 30 ? ' …' : ''})` : ''}`);
+	lines.push(`anchors: ${anchors.held} of ${anchors.anchors} at or under their level${anchors.waller ? `; ${anchors.waller} more keep their Waller level or a reviewed override, not checked` : ''}`);
 	for (const m of anchors.misses) lines.push(`anchor miss ${m}`);
 	lines.push(`single-kanji agreement: ${checks.singleKanji.agree} of ${checks.singleKanji.words} (${pct(checks.singleKanji.agree, checks.singleKanji.words)})`);
 	const ew = checks.kanjiEasiestWord;
@@ -1233,10 +1396,11 @@ async function main() {
 	const grammar = parseGrammar(input.listText['grammar.tsv'], index);
 	const floor = parseFloor(input.listText['floor.tsv'], index);
 	const junk = parseJunk(input.listText['junk.tsv'], index);
+	const overrides = parseOverrides(input.listText['overrides.tsv'], index);
 	const anchorList = parseAnchors(input.listText['anchors.tsv']);
 	const openjlpt = opts.openjlpt ? await readOpenJlpt(opts.openjlpt) : null;
 	const base = openjlpt ? openjlptLevels(parseOpenJlptVocab(openjlpt.vocabTexts), index) : null;
-	const ctx = { kanji: input.kanji, joyo: input.joyo, core: core.levelOf, grammar: grammar.seqs, floorList: floor.levelOf, junk: junk.seqs, index };
+	const ctx = { kanji: input.kanji, joyo: input.joyo, core: core.levelOf, override: overrides.levelOf, grammar: grammar.seqs, floorList: floor.levelOf, junk: junk.seqs, index, rules: input.rules };
 	const prepared = universe(matched.words, { ...ctx, base }, index.bySeq);
 
 	if (opts.calibrate) {
@@ -1259,7 +1423,7 @@ async function main() {
 		const shipCtx = { ...ctx, thresholds: THRESHOLDS };
 		const built = buildLevels({ words: matched.words, ctx: shipCtx, base, prepared });
 		const checks = consistency({ built, ctx: shipCtx });
-		for (const line of reportLines({ matched, built, checks, thresholds: THRESHOLDS, core, grammar, floor, junk, anchors: checkAnchors(anchorList, built, index) })) console.log(line);
+		for (const line of reportLines({ matched, built, checks, thresholds: THRESHOLDS, core, grammar, floor, junk, overrides, anchors: checkAnchors(anchorList, built, index) })) console.log(line);
 		return;
 	}
 
@@ -1274,7 +1438,8 @@ async function main() {
 	const baseInList = built.placed.filter((p) => base.levelOf.has(p.entry.seq)).length;
 	const coreInBase = built.placed.filter((p) => p.core && base.levelOf.has(p.entry.seq)).length;
 	const coreOverBase = built.placed.filter((p) => p.core && base.levelOf.has(p.entry.seq) && base.levelOf.get(p.entry.seq) !== p.level).length;
-	const estimated = total - built.fromBase - fromCore;
+	const fromOverride = built.placed.filter((p) => p.src === 'override').length;
+	const estimated = built.placed.filter((p) => p.src === 'estimate' || p.src === 'compound').length;
 	const unmatchedWithin = matched.unmatched.filter((u) => u.rank <= thresholds.R1);
 	const unmatchedRows = [
 		...unmatchedWithin.map((u) => `jiten\t${u.rank}\t${u.rows.map((r) => (r.reading ? `${r.term}/${r.reading}` : r.term)).join(' ')}`),
@@ -1282,7 +1447,7 @@ async function main() {
 	];
 	const unmatchedTSV = `source\tkey\tterms\n${unmatchedRows.map((r) => `${r}\n`).join('')}`;
 	const v = input.versions;
-	const listsSum = sha256(Buffer.from(['core.tsv', 'grammar.tsv', 'floor.tsv', 'junk.tsv'].map((n) => input.listText[n]).join(''))).slice(0, 7);
+	const listsSum = sha256(Buffer.from(['core.tsv', 'grammar.tsv', 'floor.tsv', 'junk.tsv', 'overrides.tsv'].map((n) => input.listText[n]).join(''))).slice(0, 7);
 	const openjlptTag = `openjlpt@${OPENJLPT_COMMIT.slice(0, 7)}`;
 	// jlpt-kanji is built from the same OpenJLPT commit and names it; name it here when it does not.
 	const version = `jiten@${v.jiten}+jmdict@${v.jmdict}+${v.kanji}+lists@${listsSum}${v.kanji.includes(openjlptTag) ? '' : `+${openjlptTag}`}`;
@@ -1371,6 +1536,11 @@ Method:
    that match no entry or two are listed in UNMATCHED.tsv (source
    \`waller\`). A word Waller lists twice (another spelling, a level apart)
    keeps the easier level. ${fmt(built.fromBase)} words keep their Waller level here.
+0. \`scripts/jlpt-words/overrides.tsv\` (${fmt(overrides.levelOf.size)} rows, each with its reason; a
+   teacher review of 2026-11-30) sets the level of ${fmt(fromOverride)} words before every other source:
+   counters and suffixes Waller lists at N3/N1 (枚, 冊, 回, 歳 ≈ N5), family words
+   (おばあちゃん ≈ N4), 自信 and 俺 ≈ N3, and register-specific estimates placed
+   too easy (名目, 麻薬 ≈ N1).
 2. The core list sets the level of its ${fmt(fromCore)} words directly, before
    Waller's level: ${fmt(coreInBase)} of them are on Waller's lists, ${fmt(coreOverBase)} at
    another level (the core's teacher review placed basic words such as 週, 円 and
@@ -1414,6 +1584,13 @@ Method:
     entries that are no vocabulary (a kana row matched the wrong word, bound
     readings, fragments, loose phrases); both from a review by agents acting
     as Japanese teachers (#350). Neither overrides a Waller level.
+12. Then, on the estimated words (teacher review 2026-11-30): an inflected
+    form of a listed word is dropped (${fmt(built.dropped.length)}: 疲れた, 頑張って; the past
+    and te-form rules of the bundled ja-lemma table, and not for adverbs and
+    nouns such as せめて), and a compound of listed words goes to its hardest
+    part's level when that is easier (${fmt(built.compounds.length)}: お部屋, また今度, 久しぶりに;
+    お/ご + a word, a word + さん/ちゃん/に/です/でした/だ, or two words one of
+    which has two letters or more; the lower bounds of 10 and 11 still hold).
 
 ${SHIPPED_CUTS === 'base' ? `The rank cuts R5–R2 were fitted on 80 % of Waller's words to agree with
 Waller's levels and checked on the other 20 % (held out by JMdict sequence
@@ -1429,7 +1606,7 @@ sizes (see the level counts below). The checks of the estimate:
 - the ${fmt(ce.words)} core words placed by the rules alone (the core switched off):
   ${fmt(ce.exact)} at their core level, ${fmt(ce.exact + ce.withinOne)} (${pct(ce.exact + ce.withinOne, ce.words)}) within one level, ${fmt(ce.unlisted)} not listed;
 - ${fmt(anchors.held)} of ${fmt(anchors.anchors)} anchor words (scripts/jlpt-words/anchors.tsv) the estimate
-  places are at or under their allowed level (${fmt(anchors.waller)} more keep their Waller level);
+  places are at or under their allowed level (${fmt(anchors.waller)} more keep their Waller level or a reviewed override);
 - of the ${fmt(checks.singleKanji.words)} one-kanji words, ${fmt(checks.singleKanji.agree)} (${pct(checks.singleKanji.agree, checks.singleKanji.words)}) sit at their kanji's own level;
 - of the ${fmt(ew.kanji)} JLPT kanji the words use, ${fmt(ew.same)} (${pct(ew.same, ew.kanji)}) first appear in a word
   at the kanji's own level, ${fmt(ew.easier)} in an easier one, ${fmt(ew.harder)} in a harder one;
@@ -1453,9 +1630,9 @@ ${Object.keys(OPENJLPT_SHA256)
 	// One entry per line, like hsk-words: half the size, and a re-run diffs by word.
 	await writeFile(join(opts.out, 'jlpt-words', 'levels.json'), levelsJSON(built.levels, 'word'));
 
-	for (const line of reportLines({ matched, built, checks, thresholds, core, grammar, floor, junk, anchors })) console.log(line);
+	for (const line of reportLines({ matched, built, checks, thresholds, core, grammar, floor, junk, overrides, anchors })) console.log(line);
 	for (const s of base.stats) console.log(`${baseStatsLine(s)}${s.unmatched.length || s.ambiguous.length ? `: ${[...s.unmatched, ...s.ambiguous.map((w) => `${w} (ambiguous)`)].join(' ')}` : ''}`);
-	console.log(`Waller words in the list: ${built.fromBase} at their Waller level, ${coreInBase} in the core (${coreOverBase} of them at another level); estimated ${estimated}`);
+	console.log(`Waller words in the list: ${built.fromBase} at their Waller level, ${coreInBase} in the core (${coreOverBase} of them at another level); overrides ${fromOverride}; estimated ${estimated}`);
 	console.log(`jlpt-words: ${total} words written to ${join(opts.out, 'jlpt-words')}`);
 }
 

@@ -33,6 +33,9 @@ import {
 	parseCore,
 	parseFloor,
 	parseJunk,
+	parseOverrides,
+	refineEstimates,
+	deinflect,
 	parseGrammar,
 	parseJMdict,
 	parseJiten,
@@ -41,7 +44,7 @@ import {
 	rankLevel,
 	wordEntry
 } from './prepare-jlpt-words.mjs';
-import { parseOpenJlptVocab } from './prepare-level-packs.mjs';
+import { PackError, parseOpenJlptVocab } from './prepare-level-packs.mjs';
 
 const script = fileURLToPath(new URL('./prepare-jlpt-words.mjs', import.meta.url));
 const dirs = [];
@@ -253,6 +256,8 @@ test('kanjiLevel: the hardest jōyō kanji wins; kana, usually-kana, ateji and n
 	assert.equal(kanjiLevel({ kebs: [{ text: '人々', inf: [] }], rebs: [], uk: false }, kanji, joyo), 0); // 々 ignored
 	// Only search-only kanji forms (the particle の, searchable as 乃): written in kana.
 	assert.equal(kanjiLevel({ kebs: [{ text: '乃', inf: ['sK'] }], rebs: [{ text: 'の', inf: [], restr: [], nokanji: false }], uk: false }, kanji, joyo), null);
+	// Usually kana in any sense (お婆ちゃん): the kanji do not count either (teacher review 2026-11-30).
+	assert.equal(kanjiLevel({ kebs: [{ text: '鳥', inf: [] }], rebs: [], uk: false, misc: new Set(['uk']) }, kanji, joyo), null);
 });
 
 test('rankLevel follows the thresholds; beyond R1 is not listed', () => {
@@ -483,6 +488,77 @@ test('holdsOut holds out about one in five JMdict sequence numbers (most end in 
 	assert.equal(seqs.filter(holdsOut).length, 200);
 });
 
+test('parseOverrides reads level, reason and the review mark, and reports what JMdict lacks', () => {
+	const { index } = fixture();
+	const o = parseOverrides('# comment\n犬\tいぬ\tN2\tthe dog, for the test; teacher review 2026-11-30\n未知語\tみちご\tN1\tnone; teacher review 2026-11-30\nはし\t\tN3\tambiguous; teacher review 2026-11-30\n', index);
+	assert.deepEqual([...o.levelOf], [[109, 3]]);
+	assert.deepEqual(o.unmatched, ['未知語/みちご']);
+	assert.deepEqual(o.ambiguous, ['はし']);
+	assert.throws(() => parseOverrides('犬\tいぬ\tN2\tno mark\n', index), (err) => err instanceof PackError && /teacher review/.test(err.message));
+	assert.throws(() => parseOverrides('犬\tいぬ\tN9\treason; teacher review 2026-11-30\n', index), (err) => err instanceof PackError && /N9/.test(err.message));
+});
+
+test('buildLevels: an override beats the core, the base and the estimate, and brings in a word nothing else lists', () => {
+	const { index, jiten, ctx } = fixture();
+	const { words } = matchWords(jiten, index);
+	const base = openjlptLevels(openjlptVocab(), index);
+	const core = new Map([[109, 1]]); // 犬
+	const override = new Map([[109, 3], [104, 2], [115, 0]]); // 犬 over the core, 学校 over the base, 大人 (not ranked, not listed)
+	const { levels, placed } = buildLevels({ words, ctx: { ...ctx, core, override, thresholds: TEST_THRESHOLDS }, base, entries: index.bySeq });
+	assert.ok(forms(levels[3]).includes('犬/いぬ'));
+	assert.ok(forms(levels[2]).includes('学校/がっこう'));
+	assert.ok(forms(levels[0]).includes('大人/おとな'));
+	assert.equal(placed.find((p) => p.entry.seq === 109).src, 'override');
+	assert.equal(placed.find((p) => p.entry.seq === 113).src, 'base');
+	assert.equal(placed.find((p) => p.entry.seq === 111).src, 'estimate');
+});
+
+test('deinflect undoes one ja-lemma rule and names the class of the result', () => {
+	const rules = { classes: { v1: { tags: ['v1'] }, v5: { prefixes: ['v5'] } }, rules: [{ from: 'た', to: 'る', in: ['ta'], out: 'v1' }, { from: 'って', to: 'る', in: ['te'], out: 'v5' }] };
+	assert.deepEqual(deinflect('疲れた', rules), [{ text: '疲れる', out: 'v1' }]);
+	assert.deepEqual(deinflect('頑張って', rules), [{ text: '頑張る', out: 'v5' }]);
+	assert.deepEqual(deinflect('猫', rules), []);
+});
+
+test('refineEstimates drops inflected forms of listed words and gives a compound of listed words its hardest part', () => {
+	const xml = `<JMdict>
+<entry><ent_seq>1</ent_seq><k_ele><keb>疲れる</keb></k_ele><r_ele><reb>つかれる</reb></r_ele><sense><pos>&v1;</pos><gloss>to tire</gloss></sense></entry>
+<entry><ent_seq>2</ent_seq><k_ele><keb>疲れた</keb></k_ele><r_ele><reb>つかれた</reb></r_ele><sense><pos>&adj-f;</pos><gloss>tired</gloss></sense></entry>
+<entry><ent_seq>3</ent_seq><k_ele><keb>部屋</keb></k_ele><r_ele><reb>へや</reb></r_ele><sense><pos>&n;</pos><gloss>room</gloss></sense></entry>
+<entry><ent_seq>4</ent_seq><k_ele><keb>お部屋</keb></k_ele><r_ele><reb>おへや</reb></r_ele><sense><pos>&n;</pos><gloss>room</gloss></sense></entry>
+<entry><ent_seq>5</ent_seq><k_ele><keb>今度</keb></k_ele><r_ele><reb>こんど</reb></r_ele><sense><pos>&n;</pos><gloss>next time</gloss></sense></entry>
+<entry><ent_seq>6</ent_seq><r_ele><reb>また</reb></r_ele><sense><pos>&adv;</pos><gloss>again</gloss></sense></entry>
+<entry><ent_seq>7</ent_seq><k_ele><keb>又今度</keb></k_ele><r_ele><reb>またこんど</reb></r_ele><sense><pos>&exp;</pos><misc>&uk;</misc><gloss>another time</gloss></sense></entry>
+<entry><ent_seq>8</ent_seq><k_ele><keb>猫</keb></k_ele><r_ele><reb>ねこ</reb></r_ele><sense><pos>&n;</pos><gloss>cat</gloss></sense></entry>
+<entry><ent_seq>9</ent_seq><k_ele><keb>猫手</keb></k_ele><r_ele><reb>ねこて</reb></r_ele><sense><pos>&n;</pos><gloss>cat paw</gloss></sense></entry>
+<entry><ent_seq>10</ent_seq><k_ele><keb>手</keb></k_ele><r_ele><reb>て</reb></r_ele><sense><pos>&n;</pos><gloss>hand</gloss></sense></entry>
+</JMdict>`;
+	const index = jmdictIndex(parseJMdict(xml));
+	const e = (seq) => index.bySeq.get(seq);
+	const rules = { classes: { v1: { tags: ['v1'] } }, rules: [{ from: 'た', to: 'る', in: ['ta'], out: 'v1' }] };
+	const placed = [
+		{ entry: e(1), level: 0, src: 'base' },
+		{ entry: e(3), level: 0, src: 'base' },
+		{ entry: e(5), level: 1, src: 'base' },
+		{ entry: e(6), level: 0, src: 'core' },
+		{ entry: e(8), level: 2, src: 'estimate' },
+		{ entry: e(2), level: 2, src: 'estimate' }, // 疲れた: 疲れる is listed → dropped
+		{ entry: e(4), level: 4, src: 'estimate' }, // お部屋: お + 部屋 → ≈ N5
+		{ entry: e(7), level: 4, src: 'estimate' }, // またこんど: また + 今度 → ≈ N4
+		{ entry: e(10), level: 0, src: 'base' },
+		{ entry: e(9), level: 4, src: 'estimate' } // 猫手: two one-letter words, not split
+	];
+	const r = refineEstimates({ placed, index, rules });
+	assert.deepEqual(r.dropped.map((d) => [d.entry.seq, d.lemma]), [[2, '疲れる']]);
+	assert.deepEqual(r.compounds.map((c) => [c.entry.seq, c.level, c.parts]), [[4, 0, ['お', '部屋']], [7, 1, ['また', 'こんど']]]);
+	const levelOf = new Map(r.placed.map((p) => [p.entry.seq, p.level]));
+	assert.equal(levelOf.has(2), false);
+	assert.equal(levelOf.get(4), 0);
+	assert.equal(levelOf.get(7), 1);
+	assert.equal(levelOf.get(9), 4);
+	assert.equal(levelOf.get(8), 2);
+});
+
 test('buildLevels with a base list: the core first, then the base levels, the estimate for the rest', () => {
 	const { index, jiten, ctx } = fixture();
 	const { words } = matchWords(jiten, index);
@@ -556,6 +632,8 @@ function packsDir({ jiten = true } = {}) {
 	put('lists/anchors.tsv', '学校\tがっこう\tN5\n');
 	put('lists/floor.tsv', '食べる\tたべる\tN3\n');
 	put('lists/junk.tsv', '寇する\tこうする\n');
+	put('lists/overrides.tsv', '犬\tいぬ\tN2\ta test override; teacher review 2026-11-30\n');
+	put('ja-lemma/rules.json', JSON.stringify({ classes: { v1: { tags: ['v1'] } }, rules: [{ from: 'た', to: 'る', in: ['ta'], out: 'v1' }] }));
 	for (const [n, list] of Object.entries(OPENJLPT)) put(`openjlpt/data/json/vocab/${n}.json`, JSON.stringify(list, null, 2));
 	for (const n of ['n5', 'n4', 'n3', 'n2', 'n1']) put(`openjlpt/data/json/kanji/${n}.json`, '[]');
 	put('openjlpt/LICENSE', 'CC BY-SA 4.0 legal code\n');
@@ -586,6 +664,7 @@ test('the CLI writes the pack byte for byte the same on a re-run', () => {
 	const lv = JSON.parse(a[1]);
 	assert.equal(lv.unit, 'word');
 	assert.deepEqual(names(lv.levels), LEVEL_NAMES);
+	assert.ok(lv.levels[3].entries.some((e) => e.form === '犬'), 'lists/overrides.tsv puts 犬 at ≈ N2');
 	assert.equal(a[2], 'CC BY-SA 4.0 legal code\n'); // JMdict's, Jiten's and OpenJLPT's licence
 	assert.deepEqual(readdirSync(join(packs, 'a', 'jlpt-words')).sort(), [...PACK_FILES].sort()); // no kanjiapi.dev notice left
 	assert.match(a[3], /No official JLPT vocabulary list has been published since 2010/);

@@ -1,0 +1,52 @@
+# Level overrides for the JLPT word list (jlpt-words): reviewed corrections at any level, applied before the core
+# list, Waller's levels and the estimate. Written for qinqin (qinqin contributors, CC BY 4.0); see NOTICE.
+# Source: two native-Japanese teacher reviews of the OpenJLPT levels (2026-11-30, agents; findings and decisions in
+# docs/superpowers/plans/2026-11-27-219-jlpt-words.md, "Teacher review"). Not yet reviewed by a person.
+# form<TAB>reading<TAB>level<TAB>reason (one line, naming the review). The form only finds the JMdict entry.
+# --- N5: counters and suffixes Waller lists at N3/N1, taught in the first months
+枚	まい	N5	counter for flat things (二枚), first-year textbooks; Waller N1; teacher review 2026-11-30
+冊	さつ	N5	counter for books (三冊); Waller N1; teacher review 2026-11-30
+匹	ひき	N5	counter for small animals; Waller N1; teacher review 2026-11-30
+個	こ	N5	counter for small things; Waller N1; teacher review 2026-11-30
+歳	さい	N5	age counter (二十歳); Waller N1; teacher review 2026-11-30
+階	かい	N5	floor counter (何階); Waller N1; teacher review 2026-11-30
+ヶ月	かげつ	N5	counter for months (三か月); Waller N1; teacher review 2026-11-30
+人	じん	N5	nationality suffix (日本人); Waller N1; teacher review 2026-11-30
+回	かい	N5	counter for times (一日三回); Waller N3; teacher review 2026-11-30
+番	ばん	N5	number in a series (一番, 三番); Waller N3; teacher review 2026-11-30
+日	にち	N5	counter for days (一日, 何日); Waller N3; teacher review 2026-11-30
+日本人	にほんじん	N5	Japanese person, a first-lesson word; not on Waller's lists, estimate N1; teacher review 2026-11-30
+無い	ない	N5	the plain negative of ある (お金がない); estimate N4; teacher review 2026-11-30
+頃	ころ	N5	〜ごろ for times (三時ごろ); Waller N3; teacher review 2026-11-30
+# --- N4
+お爺ちゃん	おじいちゃん	N4	family word in N5/N4 dialogues; estimate N1; teacher review 2026-11-30
+お婆ちゃん	おばあちゃん	N4	family word in N5/N4 dialogues; estimate N2 (おばあさん is N5); teacher review 2026-11-30
+お兄ちゃん	おにいちゃん	N4	family word in N5/N4 dialogues; estimate N3; teacher review 2026-11-30
+お姉ちゃん	おねえちゃん	N4	family word in N5/N4 dialogues; teacher review 2026-11-30
+年生	ねんせい	N4	school year (三年生); Waller N1; teacher review 2026-11-30
+様	さま	N4	polite suffix (お客様); Waller N1; teacher review 2026-11-30
+丁目	ちょうめ	N4	block number in addresses; Waller N1; teacher review 2026-11-30
+泊	はく	N4	counter for nights (二泊); Waller N1; teacher review 2026-11-30
+番目	ばんめ	N4	ordinal suffix (二番目); Waller N1; teacher review 2026-11-30
+がる		N4	〜がる (ほしがる) is N4 grammar; Waller N1; teacher review 2026-11-30
+方	ほう	N4	〜ほうがいい, こちらのほう; Waller N3; teacher review 2026-11-30
+失礼しました	しつれいしました	N4	set phrase beside 失礼します (core N4); estimate N3; teacher review 2026-11-30
+# compounds of listed words the generator's compound rule cannot split (a one-letter part, an inflected part)
+一口	ひとくち	N4	a bite, a sip: 一 + 口; estimate N1; teacher review 2026-11-30
+多すぎる	おおすぎる	N4	too many: 多い + すぎる; estimate N1; teacher review 2026-11-30
+連れてくる	つれてくる	N4	to bring along: 連れる + 来る; estimate N2; teacher review 2026-11-30
+# --- N3
+放課後	ほうかご	N3	after school, met in school stories; estimate N1; teacher review 2026-11-30
+自信	じしん	N3	自信がある/ない, in N3 vocabulary books; Waller N1; teacher review 2026-11-30
+俺	おれ	N3	learners must recognise it early (dialogues, listening); Waller N1; teacher review 2026-11-30
+部	ぶ	N3	department, club (テニス部); teacher review 2026-11-30
+勝手	かって	N3	taught at N3, not N4; estimate N4; teacher review 2026-11-30
+勝手に	かってに	N3	taught at N3, not N4; estimate N4; teacher review 2026-11-30
+# --- N2 and N1: register-specific estimates placed too easy
+公約	こうやく	N2	election pledge, newspaper register; teacher review 2026-11-30
+有罪	ゆうざい	N2	legal register; teacher review 2026-11-30
+名目	めいもく	N1	pretext, formal register; estimate N3; teacher review 2026-11-30
+所詮	しょせん	N1	literary adverb; estimate N3; teacher review 2026-11-30
+主	ぬし	N1	archaic/fantasy "master"; estimate N3; teacher review 2026-11-30
+急性	きゅうせい	N1	medical register; estimate N3; teacher review 2026-11-30
+麻薬	まやく	N1	narcotics, specialist register; estimate N3; teacher review 2026-11-30
