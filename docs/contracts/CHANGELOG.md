@@ -7,8 +7,6 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
 
 ## #232 — read aloud in the reader (contract 64)
 
-Renumber on merge: #76 (focus sessions) is 62 and #229 (dictation) 63 on parallel branches.
-
 - **New fixture `reader/read-aloud.json`** (rule `reader/read-aloud`; reader README "Read aloud"): the utterances of a
   paragraph (the saved-sentence rule, trimmed, unspeakable pieces dropped, 300 code points at most, cut at a pause
   mark), the range read (the paragraph in view to the chapter's end, or a selection clipped), the shadowing turn
@@ -17,6 +15,31 @@ Renumber on merge: #76 (focus sessions) is 62 and #229 (dictation) 63 on paralle
 - **`shortcuts/shortcuts.json`**: four reader shortcuts `reader.aloud` (P), `reader.aloud.stop` (S),
   `reader.aloud.previous` (`,`), `reader.aloud.next` (`.`), and two remap cases.
 - No route, no stored row: the setting travels in the workspace settings.
+
+## #229 — dictation cards (contract 63)
+
+- **New card kind `dictation`** (`cards/README.md` "Dictation"; last in kind order, opt-in per deck after `reverse`,
+  `cloze` and `listening`): the front plays the word and shows its meaning, the learner types it; EXP 10, never
+  mastery; buries and is buried as an opt-in kind. `study/rows.json`, `card-ids.json`, `burying.json`,
+  `deck-session.json`, `languages/profiles.json` (every language's `cardKinds`), `study/setup.json` (`unchecked`),
+  `scheduler/xp.json`, `decks/char-mastery.json`, `backup/study-rows.json`.
+- **`POST /api/study/eligibility`** answers `dictation` for a `word` entry with a gloss (`eligibility.json`).
+- **New fixture `cards/dictation.json`** (rule `cards/dictation`): normalising a typed answer, the verdict (right,
+  reading, wrong, empty) and its grade, the character marks, replays as hints (3 free by default), the card result,
+  the `dictation` setting, the hint entry of a kana word, the slow rates (0.75).
+- **`hints.json`**: `dictation` defaults (reading `hint`, picture `never`, romanisation `hint`); `written` is not
+  applicable on dictation (it is the answer).
+- **Workspace setting `dictation`** `{slow, freeReplays}` (`settings/README.md`, `workspace-settings.json` `keys`).
+- **`shortcuts/`**: `study.play` is a `field: "alt"` shortcut (Alt+P replays from a text field).
+
+## #76 — focus sessions from weak characters and leeches (contract 62)
+
+- **New fixture `study/focus.json`** (rule `study/focus`; study README "Focus sessions"): the weak characters (the
+  map's strength below 80, weakest first, tie by code point) and what a focus session plans: reviewed, not suspended,
+  not buried cards of the chosen card types from every deck; for `weak` the weakest card of each word that contains a
+  weak character (one card per word), for `leeches` the leeches (#66), weakest first; the first `size` (10, 20, 50,
+  100; leeches also all), shuffled with the session seed. The answers are ordinary `review` events. No route, row or
+  event change: the server stores nothing new.
 
 ## #135 — listening cards; unknown card kinds are skipped, never refused (contract 61)
 

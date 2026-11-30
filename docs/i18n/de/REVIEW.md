@@ -351,3 +351,43 @@ teacher agents ("Becker", "Wolf") after a first builder-side review. Applied (or
 - Not applied: `homophones` „Klingt gleich“ (Wolf; Becker's plural noun phrase taken), `skipNote` „Es wird keine
   Bewertung gespeichert …“ (Becker; Wolf's taken), `noClip` „Für dieses Wort ist keine Aufnahme installiert.“ (Wolf;
   Becker's taken).
+
+## Focus sessions (2026-11-30, #76)
+
+The 18 new keys of focus sessions (`study.focus.*`, `stats.map.practiseWeak`, `flashcards.widget.focus`), read by two
+native-German teacher agents ("Becker", "Wolf"). No must-fix. Applied (orchestrator's decisions):
+
+- `study.focus.weakHint` (both, should-fix): a noun phrase with the head noun first, like the leeches hint: „Die
+  schwächste Karte jedes Worts, das eines deiner schwächsten Zeichen auf der Lernlandkarte enthält.“
+- `study.focus.fromSetup` (both, should-fix): „aus allen Decks“ read as belonging to the card types; Wolf's „Es gelten
+  die zuvor gewählten Kartentypen; geübt wird mit Karten aus allen Decks.“
+- `study.focus.intro` (Becker should-fix, Wolf nit): no „Übe … Übung“; Becker's „Übe gezielt, wo es am meisten hakt.
+  Deine Antworten zählen als normale Wiederholungen – dein Wiederholungsplan und die Lernlandkarte passen sich daran
+  an.“
+- `study.focus.emptyText` (Becker nit, Wolf should-fix): Becker's „bereits wiederholte Karte … lerne erst noch etwas
+  weiter“.
+- `study.focus.start` (both, nit): „Schwächen üben“ (as practice.weakest.start and the heading); „Üben starten“ stays
+  review ahead and cram's, which leave the schedule alone.
+- `study.focus.suspended` (Becker, nit): „… wird/werden nicht abgefragt.“ instead of the colloquial „bleibt außen vor“.
+- Glossary (both, nit): rows for the start button, the Problemkarten chip and the reviewed card.
+- Not applied: the tag „Schwachstellen“ (Becker, optional; the glossary's „Schwächen“ stays).
+
+## Dictation (2026-11-30, #229)
+
+The 21 new keys of dictation cards and the four changed opt-in lists, read by two native-German teacher agents
+("Becker", "Wolf"). One input verb throughout: „eintippen“ (aufschreiben/schreiben suggested the Schreiben card).
+Applied (orchestrator's decisions):
+
+- `flashcards.dictation.freeLeft` (both, should-fix): one „Du kannst es noch einmal abspielen, ohne dass es als
+  Hinweis zählt.“, other „Du kannst es noch #-mal abspielen, ohne dass es als Hinweis zählt.“ (Wolf). With no free
+  replay left (also 0 free before the first play) the card shows `replayHint` instead (a code change, tested; the
+  parser refuses `=0`). Becker's „Abspielen ohne Hinweis: noch #“ not used.
+- `study.setup.info.dictation` (Wolf, should-fix): „Hör dir das Wort an und tipp es ein (nur Wörter).“
+- `flashcards.dictation.prompt` (both, nit): „Hör zu und tipp dann das Wort ein.“ (Wolf; Becker's „schreib … auf“ not used).
+- `flashcards.dictation.field` (Wolf): „Tipp ein, was du hörst“. `flashcards.dictation.front` (Wolf): „Wort zum Anhören und Eintippen“.
+- `flashcards.dictation.answer` (both): „Richtige Schreibung“.
+- `settings.dictation.intro` (Wolf): „So spielen Diktat-Karten das Wort ab, bevor du es eintippst.“
+- `settings.dictation.slowNote` (both): „… mit „Normales Tempo“ auf der Karte …“.
+- `settings.dictation.freeReplaysNote` (Becker): „zählt als Hinweis“ (no „ein“) and „bevor du antwortest“.
+- Glossary (Wolf): the Diktat row says the learner's input is „eintippen“.
+- Not applied: none beyond the alternatives named above.

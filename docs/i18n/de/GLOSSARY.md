@@ -63,6 +63,9 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font names stay as they are.
 | Listening (card type, #135) / Listen (session task) | Hören / die Hören-Karte | infinitive stem like „Schreiben“; compounds as „Hören-Karte“ (the {kind}-Karte template), also in prose lists („Umkehr-, Lückentext- und Hören-Karten“); same word for the card type and the task. The sound of a word is „Klang“ (verb: „abspielen“), never „Ton“ (that is a tone) |
 | homophones / Sounds the same (listening answer) | Gleich klingende Wörter | heading and prose; works for one word or many; „Homophone“ only in technical text |
 | written form (hint on listening cards) | die Schreibung | the hint label is „Schreibung“ |
+| Dictation (card type and session task, #229) | Diktat / die Diktat-Karte | the same word for the card type and the task (as Hören); compounds „Diktat-Karte“, in prose lists „Hören- und Diktat-Karten“; the learner's input is „eintippen“ („Tipp das Wort ein“), not „schreiben“/„aufschreiben“ (that is the Schreiben card) |
+| replay (play the word again, dictation) | erneut abspielen / das Abspielen | never „Wiederholung“ (that is a flashcard review): „Jedes weitere Abspielen zählt als Hinweis.“ |
+| slow playback / normal speed | langsam abspielen / normales Tempo | button „Langsamer“; 0,75× with a decimal comma |
 | Word Salad (card type: unscramble a sentence) | Wortsalat | real German idiom for jumbled words, exactly the game; keep capital W as a name |
 | drill | die Übung | „Drill“ sounds military in German; „Konjugationsübung“ |
 | practice (area / verb) | Üben (area name) / üben | „Practice“ page = Üben |
@@ -263,3 +266,15 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font names stay as they are.
 | lapse (in the leech settings) | vergessen (option „8× vergessen“; running text „8-mal vergessen“) | as the browser's lapses; a lapse is a „Nochmal“ on a card already reviewed |
 | A card is a leech after N lapses (threshold select) | Grenze für Problemkarten (option „N× vergessen“) | the label stands on its own; never „ab … vergessen“ |
 | tag it / tag it and suspend it | Tag ‚leech‘ hinzufügen / Tag ‚leech‘ hinzufügen und aussetzen (in the catalogue with „…“) | suspend = aussetzen (#302); short enough for the closed select at 360 px |
+
+## Focus sessions (#76)
+
+| English | German | Note |
+|---|---|---|
+| focus session (the study window's view, heading and link) | Schwächen üben (link „Schwächen üben…“; home widget the same) | the glossary's „Schwächen üben“ for practise weakest; not „Fokus-Lernsitzung“; the session tag: „Schwächen“ |
+| weakest characters (source) / weak character (count) | Schwächste Zeichen / schwaches Zeichen | the map button: „Schwächste Zeichen üben“ |
+| Focus on (the source legend) | Schwerpunkt | |
+| schedule (in the intro) | der Wiederholungsplan | as study.practice.unchanged |
+| Start focus session (button) | Schwächen üben (as practice.weakest.start) | not „Üben starten“, which belongs to review ahead and cram (#303) |
+| Leeches (source chip) | Problemkarten | as the Leeches filter (#66); the suspended note: „… ist ausgesetzt und wird nicht abgefragt“ |
+| reviewed card (empty state) | bereits wiederholte Karte | |

@@ -77,6 +77,12 @@
    "owner": "apps/web/src/lib/exercises/toneSettings.ts"
   },
   {
+   "key": "dictation",
+   "shape": "object: {slow: boolean, freeReplays: integer 0..10}",
+   "default": "slow false, freeReplays 3, member by member; a number is rounded half up and clamped; see cards/dictation.json",
+   "owner": "apps/web/src/lib/features/flashcards/cards/dictation.ts"
+  },
+  {
    "key": "readNext",
    "shape": "object: {target: integer 90..98}",
    "default": "target 95; a number is rounded and clamped, anything else is 95; see readnext/target.json",

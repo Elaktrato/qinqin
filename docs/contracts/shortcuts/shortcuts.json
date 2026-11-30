@@ -25,7 +25,7 @@
   {"id": "study.grade.2", "scope": "study.grade", "keys": ["2"]},
   {"id": "study.grade.3", "scope": "study.grade", "keys": ["3"]},
   {"id": "study.grade.4", "scope": "study.grade", "keys": ["4"]},
-  {"id": "study.play", "scope": "study.grade", "keys": ["P"]},
+  {"id": "study.play", "scope": "study.grade", "keys": ["P"], "field": "alt"},
   {"id": "study.leave", "scope": "study.grade", "keys": ["Escape"], "fixed": true},
   {"id": "study.tone.1", "scope": "study.tone", "keys": ["1"]},
   {"id": "study.tone.2", "scope": "study.tone", "keys": ["2"]},
@@ -149,6 +149,8 @@
   {"name": "the learner's key", "id": "study.grade.1", "row": {"version": 1, "keys": {"study.grade.1": "J"}}, "event": {"key": "j", "code": "KeyJ"}, "match": true},
   {"name": "the default no longer acts once remapped", "id": "study.grade.1", "row": {"version": 1, "keys": {"study.grade.1": "J"}}, "event": {"key": "1", "code": "Digit1"}, "match": false},
   {"name": "a field shortcut remapped keeps its Alt rule", "id": "study.hint", "row": {"version": 1, "keys": {"study.hint": "K"}}, "event": {"key": "k", "code": "KeyK", "alt": true}, "inField": true, "match": true},
+  {"name": "replay in the dictation field (#229): Alt+P", "id": "study.play", "event": {"key": "π", "code": "KeyP", "alt": true}, "inField": true, "match": true},
+  {"name": "P in the dictation field is a letter", "id": "study.play", "event": {"key": "p", "code": "KeyP"}, "inField": true, "match": false},
   {"name": "a fixed shortcut with Alt", "id": "study.tiles.left", "event": {"key": "ArrowLeft", "code": "ArrowLeft", "alt": true}, "match": true},
   {"name": "a fixed shortcut without its Alt", "id": "study.tiles.left", "event": {"key": "ArrowLeft", "code": "ArrowLeft"}, "match": false}
  ],

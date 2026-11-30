@@ -1,0 +1,455 @@
+{
+  "version": 1,
+  "rule": "study/focus",
+  "note": "Focus sessions (#76): a session of the weakest characters' cards or of the leeches, answered as ordinary reviews (study/README.md \"Focus sessions\"). cards and schedules are shared by every case (a schedule's stability in days; null: never reviewed). weak: the weak characters, weakest first, with the map's score (decks/char-mastery.json strength: the rounded mean of the cards' strength). plan: the candidates in order before the session size (`candidates`) and, with `expect`, the session's cards as a set (the session shuffles them with its seed). events: the review log the bury rule reads (cards/burying.json); now and zone give the learner's day. suspendedLeeches: the leeches the focus view counts as suspended (never planned).",
+  "sources": [
+    "weak",
+    "leeches"
+  ],
+  "sizes": [
+    10,
+    20,
+    50,
+    100
+  ],
+  "defaultSize": 20,
+  "masteryThreshold": 80,
+  "cards": [
+    {
+      "id": "c1",
+      "kind": "vocab",
+      "entryId": 1,
+      "deckIds": [
+        "d1"
+      ],
+      "createdAt": "2026-03-01T08:00:00Z",
+      "written": "学生"
+    },
+    {
+      "id": "c2",
+      "kind": "writing",
+      "entryId": 1,
+      "deckIds": [
+        "d1"
+      ],
+      "createdAt": "2026-03-01T08:00:00Z",
+      "written": "学生"
+    },
+    {
+      "id": "c3",
+      "kind": "vocab",
+      "entryId": 2,
+      "deckIds": [
+        "d1"
+      ],
+      "createdAt": "2026-03-01T08:00:00Z",
+      "written": "学校"
+    },
+    {
+      "id": "c4",
+      "kind": "vocab",
+      "entryId": 3,
+      "deckIds": [
+        "d2"
+      ],
+      "createdAt": "2026-03-01T08:00:00Z",
+      "written": "生活"
+    },
+    {
+      "id": "c5",
+      "kind": "vocab",
+      "entryId": 4,
+      "deckIds": [
+        "d1"
+      ],
+      "createdAt": "2026-03-01T08:00:00Z",
+      "written": "大"
+    },
+    {
+      "id": "c6",
+      "kind": "vocab",
+      "entryId": 5,
+      "deckIds": [
+        "d1"
+      ],
+      "createdAt": "2026-03-01T08:00:00Z",
+      "written": "校"
+    },
+    {
+      "id": "c7",
+      "kind": "vocab",
+      "entryId": 6,
+      "deckIds": [
+        "d1"
+      ],
+      "createdAt": "2026-03-01T08:00:00Z",
+      "written": "学",
+      "suspended": {
+        "at": "2026-03-10T10:00:00Z",
+        "reason": "manual"
+      }
+    },
+    {
+      "id": "c8",
+      "kind": "reverse",
+      "entryId": 2,
+      "deckIds": [
+        "d1"
+      ],
+      "createdAt": "2026-03-01T08:00:00Z",
+      "written": "学校"
+    },
+    {
+      "id": "c9",
+      "kind": "vocab",
+      "entryId": 7,
+      "deckIds": [
+        "d1"
+      ],
+      "createdAt": "2026-03-01T08:00:00Z",
+      "written": "人",
+      "tags": [
+        "leech"
+      ]
+    },
+    {
+      "id": "c10",
+      "kind": "sentence",
+      "entryId": 8,
+      "deckIds": [
+        "d1"
+      ],
+      "createdAt": "2026-03-01T08:00:00Z",
+      "written": "人口",
+      "tags": [
+        "leech"
+      ],
+      "suspended": {
+        "at": "2026-03-12T10:00:00Z",
+        "reason": "leech"
+      }
+    },
+    {
+      "id": "c11",
+      "kind": "vocab",
+      "entryId": 9,
+      "deckIds": [
+        "d1"
+      ],
+      "createdAt": "2026-03-01T08:00:00Z",
+      "written": "口",
+      "tags": [
+        "Leech"
+      ]
+    },
+    {
+      "id": "c12",
+      "kind": "vocab",
+      "entryId": 10,
+      "deckIds": [
+        "d1"
+      ],
+      "createdAt": "2026-03-01T08:00:00Z",
+      "written": "かな"
+    },
+    {
+      "id": "c13",
+      "kind": "listening",
+      "entryId": 11,
+      "deckIds": [
+        "d1"
+      ],
+      "createdAt": "2026-03-01T08:00:00Z",
+      "written": "水"
+    }
+  ],
+  "schedules": {
+    "c1": {
+      "due": "2026-03-20T08:00:00Z",
+      "stability": 1
+    },
+    "c2": {
+      "due": "2026-03-20T08:00:00Z",
+      "stability": 0.5
+    },
+    "c3": {
+      "due": "2026-03-20T08:00:00Z",
+      "stability": 3
+    },
+    "c4": {
+      "due": "2026-03-20T08:00:00Z",
+      "stability": 400
+    },
+    "c5": {
+      "due": "2026-03-20T08:00:00Z",
+      "stability": 200
+    },
+    "c6": null,
+    "c7": {
+      "due": "2026-03-20T08:00:00Z",
+      "stability": 0.2
+    },
+    "c8": {
+      "due": "2026-03-20T08:00:00Z",
+      "stability": 0.1
+    },
+    "c9": {
+      "due": "2026-03-20T08:00:00Z",
+      "stability": 10
+    },
+    "c10": {
+      "due": "2026-03-20T08:00:00Z",
+      "stability": 5
+    },
+    "c11": {
+      "due": "2026-03-20T08:00:00Z",
+      "stability": 2
+    },
+    "c12": {
+      "due": "2026-03-20T08:00:00Z",
+      "stability": 1
+    },
+    "c13": {
+      "due": "2026-03-20T08:00:00Z",
+      "stability": 0.3
+    }
+  },
+  "weak": {
+    "expect": [
+      {
+        "char": "学",
+        "score": 11
+      },
+      {
+        "char": "校",
+        "score": 23
+      },
+      {
+        "char": "口",
+        "score": 24
+      },
+      {
+        "char": "人",
+        "score": 35
+      },
+      {
+        "char": "生",
+        "score": 40
+      }
+    ],
+    "note": "活 (100) and 大 (90) are learned; 水 has only a listening card and かな no Han character; c6 (校) is never reviewed; the suspended c7 and c10 keep their strength in the score; the reverse c8 does not count (not a mastery kind)"
+  },
+  "plan": [
+    {
+      "name": "weak characters, three card types: one card per word, the weakest first",
+      "now": "2026-03-14T12:00:00Z",
+      "zone": "UTC",
+      "events": [],
+      "request": {
+        "source": "weak",
+        "kinds": [
+          "vocab",
+          "writing",
+          "reverse"
+        ],
+        "size": null
+      },
+      "candidates": [
+        "c8",
+        "c2",
+        "c11",
+        "c9",
+        "c4"
+      ],
+      "note": "学: c8 (reverse, word 2) and c2 (writing, word 1) are the weakest cards of their words; c1 and c3 share those words; 校 adds nothing new; c4 is in another deck (decks do not narrow a focus session); c6 is new, c7 and c10 suspended"
+    },
+    {
+      "name": "weak characters, vocab only",
+      "now": "2026-03-14T12:00:00Z",
+      "zone": "UTC",
+      "events": [],
+      "request": {
+        "source": "weak",
+        "kinds": [
+          "vocab"
+        ],
+        "size": null
+      },
+      "candidates": [
+        "c1",
+        "c3",
+        "c11",
+        "c9",
+        "c4"
+      ]
+    },
+    {
+      "name": "the session size takes the weakest candidates",
+      "now": "2026-03-14T12:00:00Z",
+      "zone": "UTC",
+      "events": [],
+      "request": {
+        "source": "weak",
+        "kinds": [
+          "vocab"
+        ],
+        "size": 3
+      },
+      "candidates": [
+        "c1",
+        "c3",
+        "c11",
+        "c9",
+        "c4"
+      ],
+      "expect": [
+        "c1",
+        "c3",
+        "c11"
+      ]
+    },
+    {
+      "name": "a card buried by today's answer of a sibling is left out",
+      "now": "2026-03-14T12:00:00Z",
+      "zone": "UTC",
+      "events": [
+        {
+          "id": "01KAFC00000000000000000001",
+          "workspaceId": 7,
+          "device": "web",
+          "ts": "2026-03-14T09:00:00Z",
+          "type": "review",
+          "payload": {
+            "cardId": "c3",
+            "mode": "vocab",
+            "grade": 3
+          }
+        }
+      ],
+      "request": {
+        "source": "weak",
+        "kinds": [
+          "vocab",
+          "writing",
+          "reverse"
+        ],
+        "size": null
+      },
+      "candidates": [
+        "c2",
+        "c3",
+        "c11",
+        "c9",
+        "c4"
+      ],
+      "note": "the vocab answer of word 2 today buries its reverse card c8 until tomorrow, so c3 is word 2's card"
+    },
+    {
+      "name": "yesterday's answer buries nothing today",
+      "now": "2026-03-14T12:00:00Z",
+      "zone": "UTC",
+      "events": [
+        {
+          "id": "01KAFC00000000000000000002",
+          "workspaceId": 7,
+          "device": "web",
+          "ts": "2026-03-13T09:00:00Z",
+          "type": "review",
+          "payload": {
+            "cardId": "c3",
+            "mode": "vocab",
+            "grade": 3
+          }
+        }
+      ],
+      "request": {
+        "source": "weak",
+        "kinds": [
+          "vocab",
+          "writing",
+          "reverse"
+        ],
+        "size": null
+      },
+      "candidates": [
+        "c8",
+        "c2",
+        "c11",
+        "c9",
+        "c4"
+      ]
+    },
+    {
+      "name": "the learner's day decides what is today",
+      "now": "2026-03-14T12:00:00Z",
+      "zone": "Pacific/Honolulu",
+      "events": [
+        {
+          "id": "01KAFC00000000000000000001",
+          "workspaceId": 7,
+          "device": "web",
+          "ts": "2026-03-14T09:00:00Z",
+          "type": "review",
+          "payload": {
+            "cardId": "c3",
+            "mode": "vocab",
+            "grade": 3
+          }
+        }
+      ],
+      "request": {
+        "source": "weak",
+        "kinds": [
+          "vocab",
+          "writing",
+          "reverse"
+        ],
+        "size": null
+      },
+      "candidates": [
+        "c8",
+        "c2",
+        "c11",
+        "c9",
+        "c4"
+      ],
+      "note": "in Honolulu (UTC-10) the review at 09:00 UTC was on 2026-03-13 and now is 2026-03-14 02:00: no burying"
+    },
+    {
+      "name": "leeches: tagged in any case, not suspended, weakest first",
+      "now": "2026-03-14T12:00:00Z",
+      "zone": "UTC",
+      "events": [],
+      "request": {
+        "source": "leeches",
+        "kinds": [
+          "vocab",
+          "sentence"
+        ],
+        "size": null
+      },
+      "candidates": [
+        "c11",
+        "c9"
+      ],
+      "suspendedLeeches": 1,
+      "note": "c10 is a leech suspended for the reason leech (#66): never planned, counted"
+    },
+    {
+      "name": "leeches of card types not chosen are left out",
+      "now": "2026-03-14T12:00:00Z",
+      "zone": "UTC",
+      "events": [],
+      "request": {
+        "source": "leeches",
+        "kinds": [
+          "writing"
+        ],
+        "size": 20
+      },
+      "candidates": [],
+      "expect": [],
+      "suspendedLeeches": 0
+    }
+  ]
+}

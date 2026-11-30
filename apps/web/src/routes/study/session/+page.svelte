@@ -26,6 +26,8 @@
 	import SentenceCard from '$lib/features/flashcards/cards/SentenceCard.svelte';
 	import ReadCard from '$lib/features/flashcards/cards/ReadCard.svelte';
 	import ListeningCard from '$lib/features/flashcards/cards/ListeningCard.svelte';
+	import DictationCard from '$lib/features/flashcards/cards/DictationCard.svelte';
+	import { DICTATION_SLOW, dictationHintEntry, readDictationSettings } from '$lib/features/flashcards/cards/dictation';
 	import {
 		listeningAudio,
 		listeningSound,
@@ -96,8 +98,9 @@ import type { Run } from '$lib/studycore/vacation';
 	import { buildLevelPlan, type LevelUnit } from '$lib/features/flashcards/session/levelQueue';
 	import { MAX_RESHOWS, applyGrade, progressOf, removeAt } from '$lib/features/flashcards/session/requeue';
 	import { SESSION_CONFIG_KEY, loadConfig } from '$lib/features/flashcards/session/session';
-	import { practiceRequestOf, recordsPractice } from '$lib/features/flashcards/session/practiceSession';
+	import { focusRequestOf, practiceRequestOf, recordsPractice } from '$lib/features/flashcards/session/practiceSession';
 	import { planPractice } from '$lib/features/flashcards/session/practicePlan';
+	import { planFocus } from '$lib/features/flashcards/session/focusPlan';
 	import { safeFrom } from '$lib/routing/here';
 	import { companionNote, plansOffline, sessionStartError, showCompanionNote } from '$lib/features/flashcards/session/sessionStart';
 	import { addCard, restoreCards, suspendCards, unsuspendCards } from '$lib/features/flashcards/commands/cards';
@@ -253,11 +256,16 @@ import type { Run } from '$lib/studycore/vacation';
 		void pictureTick;
 		return visualAids.pictures && (session.caches.pictures.peek(id) ?? null) !== null;
 	};
+	// A dictation card (#229) offers no reading hint for a word whose written form is a reading: it would be the answer.
+	const hintEntryOf = (current: { item: FlowItem; entry: Entry }) => {
+		const entry = hintsForEntry(current.entry, { hasPicture: hasPicture(current.entry.id), romanisation: romanisation.prefs });
+		return current.item.kind === 'dictation' ? dictationHintEntry(entry) : entry;
+	};
 	const hintPlanOf = (current: { item: FlowItem; entry: Entry }) =>
 		resolveHints({
 			cardKind: current.item.kind,
 			settings: hintSettings,
-			entry: hintsForEntry(current.entry, { hasPicture: hasPicture(current.entry.id), romanisation: romanisation.prefs }),
+			entry: hintEntryOf(current),
 			forced: starterOf(current)?.forced
 		});
 	$effect(() => {
@@ -274,7 +282,8 @@ import type { Run } from '$lib/studycore/vacation';
 		reverse: t('study.cardType.reverse'),
 		cloze: t('study.cardType.cloze'),
 		read: t('study.cardType.read'),
-		listening: t('study.cardType.listening')
+		listening: t('study.cardType.listening'),
+		dictation: t('study.cardType.dictation')
 	};
 
 	const STUDY_KINDS: readonly StudyCardKind[] = CARD_KINDS;
@@ -294,7 +303,8 @@ import type { Run } from '$lib/studycore/vacation';
 		reverse: t('study.session.keys.reverse'),
 		cloze: t('study.session.keys.cloze'),
 		read: t('study.session.keys.read'),
-		listening: t('study.session.keys.listening')
+		listening: t('study.session.keys.listening'),
+		dictation: t('study.session.keys.dictation')
 	};
 
 	// The SPA has no SSR, so the tab's setup is readable during init.
@@ -309,8 +319,16 @@ import type { Run } from '$lib/studycore/vacation';
 	// cards only (no companions), applies no limits and buries nothing.
 	const practiceMode = config.practice ?? null;
 	const recordsAsPractice = practiceMode !== null && recordsPractice(practiceMode);
+	// A focus session (#76) is planned like one but records ordinary reviews.
+	const focusMode = practiceMode?.type === 'focus';
 	const practiceLabel =
-		practiceMode === null ? null : practiceMode.type === 'ahead' ? t('study.practice.ahead') : t('study.practice.cram');
+		practiceMode === null
+			? null
+			: practiceMode.type === 'focus'
+				? t('study.focus.tag')
+				: practiceMode.type === 'ahead'
+					? t('study.practice.ahead')
+					: t('study.practice.cram');
 	// The order of card types (#132): the same seed, so a reload keeps the mix.
 	// Deck sessions show a new word's Recognise card before its other types;
 	// a character level gates writing itself.
@@ -342,6 +360,8 @@ import type { Run } from '$lib/studycore/vacation';
 		};
 		/** Listening (#135): the word's sound, what the front can play, and why it cannot. */
 		listening?: { audio: CardAudio; sound: ListeningSound; noSound: NoSound | null };
+		/** Dictation (#229): the same sound as a listening card. */
+		dictation?: { audio: CardAudio; sound: ListeningSound; noSound: NoSound | null };
 	}
 
 	/**
@@ -504,6 +524,7 @@ import type { Run } from '$lib/studycore/vacation';
 	// unlocks the grade buttons; `suggested` is preselected on them.
 	let reverseCard = $state<ReverseCard | null>(null);
 	let listeningCard = $state<ListeningCard | null>(null);
+	let dictationCard = $state<DictationCard | null>(null);
 	// The listening cards' homophones (#135), by entry id; absent = not asked or unavailable.
 	let homophones = $state.raw<Record<string, Homophone[]>>({});
 	let resolved = $state.raw<Resolved | null>(null);
@@ -765,7 +786,22 @@ import type { Run } from '$lib/studycore/vacation';
 			orderNote = order.note ?? '';
 			const keyOf = order.key;
 			const practiceRequest = practiceRequestOf(config, levelRequest.entries.map((entry) => entry.id));
-			if (practiceRequest !== null) {
+			const focusRequest = focusRequestOf(config);
+			if (focusRequest !== null) {
+				// A focus session (#76): the weakest characters' cards or the leeches, from every deck, shuffled with
+				// the seed; answered as ordinary reviews.
+				queue = planFocus({
+					request: focusRequest,
+					cards: data.cards,
+					scheduleOf: (cardId) => schedules.get(cardId) ?? null,
+					reviews: history,
+					now,
+					day: loaded.day,
+					seed: sessionSeed
+				}).map(fromCard);
+				reserve = [];
+				backfillLeft = 0;
+			} else if (practiceRequest !== null) {
 				// Review ahead or cram (#303): stored cards only, in the planner's order (cram shuffled with the seed).
 				queue = planPractice({
 					request: practiceRequest,
@@ -915,6 +951,13 @@ import type { Run } from '$lib/studycore/vacation';
 				fetchHomophones(item.entryId);
 				return { ...base, listening };
 			}
+			case 'dictation': {
+				if (!isEligible('dictation', entry, { language, hasSentence: false })) return null;
+				const dictation = await resolveListening(item, entry);
+				// As listening (#135): a planned card that cannot make a sound here is never created; a stored one says why.
+				if (dictation.sound === 'none' && item.virtual) return null;
+				return { ...base, dictation };
+			}
 			case 'read': {
 				// Exactly its own sentence (#184); one that is gone or blank drops the card.
 				const own = readSentenceOf(item.card ?? {}, entry.sentences);
@@ -954,7 +997,7 @@ import type { Run } from '$lib/studycore/vacation';
 		);
 	}
 
-	/** skipListening leaves a stored listening card without a sound for later: nothing is recorded, it stays due. */
+	/** skipListening leaves a stored listening or dictation card without a sound for later: nothing is recorded, it stays due. */
 	async function skipListening(item: FlowItem): Promise<void> {
 		session.player.stop();
 		dropIneligible(item, null);
@@ -1084,16 +1127,22 @@ import type { Run } from '$lib/studycore/vacation';
 	}
 
 	// Vocab, tone and reverse cards pronounce their word (reverse only after the reveal); a listening card's front
-	// is its word's sound (#135).
+	// is its word's sound (#135), and so is a dictation card's (#229).
 	function hasWordAudio(item: FlowItem): boolean {
-		return item.kind === 'vocab' || item.kind === 'tone' || item.kind === 'reverse' || item.kind === 'listening';
+		return item.kind === 'vocab' || item.kind === 'tone' || item.kind === 'reverse' || hearsFirst(item);
+	}
+
+	/** A card whose front is its word's sound: listening (#135) and dictation (#229). */
+	function hearsFirst(item: FlowItem): boolean {
+		return item.kind === 'listening' || item.kind === 'dictation';
 	}
 
 	const audioSettings = $derived(readAudioSettings(session.workspaces.current?.settings));
+	const dictationSettings = $derived(readDictationSettings(session.workspaces.current?.settings));
 	const currentAudio = $derived(
-		shownCard !== null && shownCard.item.kind === 'listening'
-			? shownCard.listening !== undefined && shownCard.listening.sound !== 'none'
-				? shownCard.listening.audio
+		shownCard !== null && hearsFirst(shownCard.item)
+			? (shownCard.listening ?? shownCard.dictation) !== undefined && (shownCard.listening ?? shownCard.dictation)?.sound !== 'none'
+				? ((shownCard.listening ?? shownCard.dictation)?.audio ?? null)
 				: null
 			: shownCard !== null && hasWordAudio(shownCard.item)
 				? cardAudio(shownCard.entry, audioMap[String(shownCard.item.entryId)], audioSettings)
@@ -1101,24 +1150,32 @@ import type { Run } from '$lib/studycore/vacation';
 	);
 	let listenedFor: string | null = null;
 
-	// A listening card plays its word once on its own when it appears (#135): the front is the sound.
+	// A listening card plays its word once on its own when it appears (#135): the front is the sound. So does a
+	// dictation card (#229), at its setting's speed; that first play is not a replay.
 	$effect(() => {
 		const current = resolved;
-		if (current === null || current.item.kind !== 'listening' || done || viewing !== null) return;
+		if (current === null || !hearsFirst(current.item) || done || viewing !== null) return;
 		const key = `${index}:${current.item.cardId}`;
 		if (listenedFor === key) return;
 		listenedFor = key;
-		if (current.listening?.sound === undefined || current.listening.sound === 'none') return;
+		const heard = current.listening ?? current.dictation;
+		if (heard?.sound === undefined || heard.sound === 'none') return;
 		untrack(() => {
+			if (current.item.kind === 'dictation') {
+				playCurrent(dictationSettings.slow ? DICTATION_SLOW : undefined);
+				dictationCard?.markPlayed();
+				return;
+			}
 			playCurrent();
 			listeningCard?.markPlayed();
 		});
 	});
 	let autoplayedFor: string | null = null;
 
-	function playCurrent(): void {
+	/** playCurrent plays the card's word; `rate` 0.75 is a dictation card's slow playback (#229). */
+	function playCurrent(rate?: number): void {
 		if (!canSound(currentAudio) || currentAudio === null) return;
-		void activate(session.player, currentAudio, currentAudio.lang).catch(() => {});
+		void activate(session.player, currentAudio, currentAudio.lang, rate === 1 ? undefined : rate).catch(() => {});
 	}
 
 	// Autoplay: once per card, right after the reveal, only when the workspace
@@ -1503,6 +1560,11 @@ import type { Run } from '$lib/studycore/vacation';
 			reverseCard.finish();
 			return;
 		}
+		// A dictation card (#229) likewise checks what was typed and counts its replays.
+		if (resolved.item.kind === 'dictation' && dictationCard !== null) {
+			dictationCard.finish();
+			return;
+		}
 		void onCardDone({ suggested: null, meta: {} });
 	}
 
@@ -1558,7 +1620,7 @@ import type { Run } from '$lib/studycore/vacation';
 						entry: current.entry,
 						addCard: withStudy(session.study, addCard),
 						recordReview:
-							practiceMode !== null && recordsAsPractice
+							practiceMode !== null && practiceMode.type !== 'focus' && recordsAsPractice
 								? (ws, cardId, grade, mode, meta) =>
 										session.outbox.recordPractice(ws, cardId, grade, mode ?? item.kind, practiceMode.type, meta)
 								: (...args) => session.outbox.recordReview(...args)
@@ -1715,6 +1777,12 @@ import type { Run } from '$lib/studycore/vacation';
 				playCurrent();
 				return;
 			}
+			// A dictation card (#229) replays with P, or Alt+P from its field (study.play is a field shortcut); it counts.
+			if (current.item.kind === 'dictation' && shortcuts.matches('study.play', event) && canSound(currentAudio)) {
+				event.preventDefault();
+				dictationCard?.replay();
+				return;
+			}
 			if (!revealsOnKey(current.item.kind) || isInteractive(event.target)) return;
 			if (shortcuts.matches('study.reveal', event)) {
 				event.preventDefault();
@@ -1797,8 +1865,8 @@ import type { Run } from '$lib/studycore/vacation';
 	{:else if showGrammar}
 		<ReviewRound embedded onDone={grammarFinished} />
 	{:else if queue.length === 0 && sessionGrammarRuns.length === 0}
-		<Section title={practiceMode !== null ? t('study.session.practiceEmpty') : t('study.session.empty')} level={2}>
-			<p class="hint">{practiceMode !== null ? t('study.session.practiceEmptyText') : t('study.session.emptyText')}</p>
+		<Section title={focusMode ? t('study.focus.empty') : practiceMode !== null ? t('study.session.practiceEmpty') : t('study.session.empty')} level={2}>
+			<p class="hint">{focusMode ? t('study.focus.emptyText') : practiceMode !== null ? t('study.session.practiceEmptyText') : t('study.session.emptyText')}</p>
 			<div class="actions"><Button href="/study" onclick={(e: MouseEvent) => backToStudy(e, true)}>{t('study.session.back')}</Button></div>
 		</Section>
 	{:else if (complete || queue.length === 0) && viewing === null}
@@ -1900,7 +1968,7 @@ import type { Run } from '$lib/studycore/vacation';
 					? t('study.session.suspendedKeys')
 					: t('study.session.regrade.keys')
 				: withSuspendKey(withBackKey(withHintKey(
-						done && canSound(currentAudio) && item.kind !== 'listening'
+						done && canSound(currentAudio) && !hearsFirst(item)
 							? t('study.session.keysPlays', { keys: KEY_HINTS[item.kind] })
 							: KEY_HINTS[item.kind]
 					)))}
@@ -2081,6 +2149,21 @@ import type { Run } from '$lib/studycore/vacation';
 							onPlay={playCurrent}
 							onSkip={viewing === null && !current.item.virtual ? () => void skipListening(current.item) : undefined}
 							homophones={homophones[String(current.entry.id)] ?? null}
+						/>
+					{:else if current.item.kind === 'dictation' && current.dictation !== undefined}
+						<DictationCard
+							bind:this={dictationCard}
+							item={current.item}
+							entry={current.entry}
+							revealed={done}
+							language={sessionLanguage || current.entry.language}
+							onDone={onCardDone}
+							audio={current.dictation.audio}
+							sound={current.dictation.sound}
+							noSound={current.dictation.noSound}
+							settings={dictationSettings}
+							onPlay={(rate) => playCurrent(rate)}
+							onSkip={viewing === null && !current.item.virtual ? () => void skipListening(current.item) : undefined}
 						/>
 					{:else if current.item.kind === 'tone'}
 						<ToneCard

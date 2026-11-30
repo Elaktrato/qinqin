@@ -17,7 +17,8 @@ A shortcut has an `id` (the stored name, never translated), a `scope`, its defau
 optionally:
 - `fixed: true` — a widget convention (Escape returns, arrows move, Enter checks, hold Shift to scan): listed, never
   remapped, its defaults kept even where they are reserved;
-- `field: "alt"` — the hint's rule: in a text field the shortcut is its key with Alt (where the plain key is a
+- `field: "alt"` — the hint's rule (and since #229 the replay's, `study.play`, so a dictation card replays with Alt+P
+  from its field): in a text field the shortcut is its key with Alt (where the plain key is a
   letter being typed); outside a field the key with or without Alt;
 - `hold: true` — the key is held, not pressed (the reader's Shift scan); listed only, matched by its own handler.
 

@@ -287,7 +287,8 @@ describe('validateConfig', () => {
 			'reverse',
 			'cloze',
 			'read',
-			'listening'
+			'listening',
+			'dictation'
 		]);
 		expect(CARD_TYPES.every((type) => type.available)).toBe(true);
 	});

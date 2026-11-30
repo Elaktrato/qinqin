@@ -2,7 +2,7 @@
 // says how it ended. Today the only source is the device voice — the Android shell's text-to-speech (QinqinSpeech)
 // or the page's speech synthesis. AI voices (#301) are another source with the same interface; read aloud does not
 // care which one speaks. Single words and recordings stay with the shared player (player.ts).
-import { nativeSpeech, openVoiceSettings, probeVoice, type NativeSpeech, type VoiceState } from '../native/speech';
+import { nativeSpeech, openVoiceSettings, probeVoice, SPEECH_RATE, type NativeSpeech, type VoiceState } from '../native/speech';
 import { deviceVoiceFor } from './player';
 
 /** ok: it can speak the language; missing: no voice for it; unsupported: this platform can't speak at all. */
@@ -96,7 +96,8 @@ export function deviceVoice(deps: DeviceVoiceDeps = {}): VoiceSource {
 				};
 				settle = end;
 				if (native !== null) {
-					native.speak(text, lang, rate).then(
+					// The source's rate is absolute (the browser's utterance rate); NativeSpeech scales the learner rate.
+					native.speak(text, lang, rate / SPEECH_RATE).then(
 						(spoken) => {
 							if (mine !== seq) return end('interrupted');
 							end(spoken ? 'ended' : native.state(lang) === 'missing' ? 'failed' : 'interrupted');

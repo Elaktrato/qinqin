@@ -14,6 +14,7 @@ import { PHONE, expectNoSidewaysScroll, sidewaysOverflow } from '../support/layo
 import { addBook, addCards, putRow } from '../support/study';
 import { ulid } from '../support/api';
 import { interfaceLang, msg, msgPattern } from '../support/messages';
+import { fakeVoice } from '../support/voice';
 
 test.use({ viewport: PHONE, hasTouch: true, isMobile: true });
 // Many pages per test: a longer hang backstop than the suite's 60 s.
@@ -208,6 +209,37 @@ test('a listening card without a sound, its answer and the deck switches fit a 3
 	});
 });
 
+test('a dictation card, its marked answer and its settings fit a 360 px phone (#229)', async ({ page, learner }) => {
+	// A stand-in voice, so the card shows its field; a wrong answer shows the longest answer, the character marks.
+	await fakeVoice(page, true);
+	await addCards(
+		learner,
+		'ja',
+		[
+			{ kind: 'vocab', written: '水', reviewedDaysAgo: 3 },
+			{ kind: 'dictation', written: '水' }
+		],
+		['dictation']
+	);
+	await test.step('/study/session with a dictation card', async () => {
+		await page.goto('/study');
+		await page.getByRole('dialog', { name: msg('study.modal.title') }).getByRole('button', { name: msg('study.summary.start') }).click();
+		const field = page.getByRole('textbox', { name: msg('flashcards.dictation.field') });
+		await expect(field).toBeVisible();
+		await expect(page.getByRole('button', { name: msg('flashcards.dictation.slower') })).toBeVisible();
+		await expectNoSidewaysScroll(page, '/study/session (dictation, front)');
+		await field.fill('氷水');
+		await field.press('Enter');
+		await expect(page.getByTestId('dictation-marks')).toBeVisible();
+		await expectNoSidewaysScroll(page, '/study/session (dictation, marked answer)');
+	});
+	await test.step('Settings > Study > Dictation', async () => {
+		await open(page, '/settings?tab=study');
+		await expect(page.getByRole('heading', { name: msg('settings.dictation.title') })).toBeVisible();
+		await expectNoSidewaysScroll(page, '/settings study (dictation)');
+	});
+});
+
 test('a suspended word fits a 360 px phone: the entry page, the decks, the card browser and Back in a session (#302, #305)', async ({ page, learner }) => {
 	await addCards(learner, 'ja', [
 		{ kind: 'vocab', written: '学校', reviewedDaysAgo: 3 },
@@ -312,6 +344,27 @@ test('the practice choices and a cram session fit a 360 px phone (#303)', async 
 	await dialog.getByRole('button', { name: msg('study.practice.start') }).click();
 	await expect(page.getByText(msg('study.practice.cram'), { exact: true })).toBeVisible();
 	await expectNoSidewaysScroll(page, '/study/session (cram)');
+});
+
+test('the focus choices, a focus session and the entry on Home fit a 360 px phone (#76)', async ({ page, learner }) => {
+	await addCards(learner, 'ja', [
+		{ kind: 'vocab', written: '学校', reviewedDaysAgo: 1 },
+		{ kind: 'vocab', written: '水' }
+	]);
+	await open(page, '/');
+	await expect(page.getByRole('button', { name: msg('flashcards.widget.focus') })).toBeVisible();
+	await expectNoSidewaysScroll(page, '/ (focus entry)');
+	await page.getByRole('button', { name: msg('flashcards.widget.focus') }).click();
+	const dialog = page.getByRole('dialog', { name: msg('study.modal.title') });
+	await expect(dialog.locator('[data-focus-count]')).toContainText(msg('study.focus.weakCount', { count: 2 }));
+	await expectNoSidewaysScroll(page, '/ (focus choices, weakest characters)');
+	await dialog.getByRole('radio', { name: msg('study.focus.sourceLeeches') }).check();
+	await expect(dialog.getByRole('radio', { name: msg('study.practice.sizeAll') })).toBeVisible();
+	await expectNoSidewaysScroll(page, '/ (focus choices, leeches)');
+	await dialog.getByRole('radio', { name: msg('study.focus.sourceWeak') }).check();
+	await dialog.getByRole('button', { name: msg('study.focus.start') }).click();
+	await expect(page.getByText(msg('study.focus.tag'), { exact: true })).toBeVisible();
+	await expectNoSidewaysScroll(page, '/study/session (focus)');
 });
 
 test('the review forecast fits a 360 px phone: 90 days, a long deck name and the table open (#304)', async ({ page, learner }) => {

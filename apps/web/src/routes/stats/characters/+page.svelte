@@ -637,6 +637,12 @@
 					</button>
 				{/each}
 			</div>
+			<!-- Focus sessions (#76): the study window on the weakest characters' cards. -->
+			<p class="focus-entry">
+				<Button variant="secondary" type="button" data-focus-weak onclick={() => session.studyModal.show({ focus: 'weak' })}>
+					{t('stats.map.practiseWeak')}
+				</Button>
+			</p>
 		</section>
 		{/if}
 
@@ -1158,5 +1164,8 @@
 		.sk-block {
 			animation: none;
 		}
+	}
+	.focus-entry {
+		margin: var(--space-3, 0.75rem) 0 0;
 	}
 </style>

@@ -53,6 +53,9 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font/licence names stay as they are. Pu
 | listening (card type / session task, #135) | 聞き取り | card: 聞き取りカード; both the card type and the task name, like 穴埋め and 声調 |
 | homophones / Sounds the same (listening answer) | 同じ発音の単語 | heading; avoid technical 同音異義語 in the UI |
 | written form (hint on listening cards) | 表記 | hint kind; row label 「聞き取りカードの表記」 |
+| dictation (card type / session task, #229) | 書き取り | card: 書き取りカード; both the card type and the task name, like 聞き取り; the learner types, so the action is 入力 (never 書く); not the Writing card (手書きカード) |
+| replay (play the word again, dictation) | もう一度再生 / 再生 | "counts as a hint" = ヒント1回として数えます |
+| slow playback / normal speed | ゆっくり再生 / 普通の速さで再生 | 0.75倍 |
 | text-to-speech voice (next to 録音・音声パック) | 読み上げ音声 | elsewhere 端末の音声 |
 | Word Salad (unscramble a sentence) | 並べ替え | the Japanese school exercise is 「並べ替え問題」; a literal ワードサラダ means incoherent speech (a psychiatric term) |
 | Build the sentence | 文の組み立て | the Word Salad card in prose |
@@ -258,7 +261,7 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font/licence names stay as they are. Pu
 | opposites (word maps) | 反対語 | everywhere, never 対義語 |
 | Always / Never (radio pair) | 常に表示 / 表示しない | never a lone 常に |
 | status lines in progress | 〜中… | never 〜中。 (読み込み中…, 送信中…) |
-| Writing card | 手書きカード | never 書き取りカード |
+| Writing card | 手書きカード | never 書き取りカード (that is the dictation card, #229: see its row) |
 | Sentence card (Word Salad) in prose | 並べ替え(カード) | 文のカード could be 文読み; the card-kind label Build the sentence stays 文の組み立て |
 | a browsed week that can be past | この週… | 今週 only where the string is always the current week |
 | character anatomy: parts 日 / 月 | 太陽 / 月 | meanings, not readings |
@@ -297,3 +300,14 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font/licence names stay as they are. Pu
 | lapse (in the leech settings) | 忘却 (threshold label: リーチとみなす忘却回数; option: #回; a total: これまでに#回忘れました) | a lapse is もう一度 on a 復習済み card; the next session in settings text: 次の学習セッション |
 | tag it and suspend it | タグ「leech」を付けて出題を停止する | suspend = 出題停止 (#302) |
 | cards (count) | カード#枚 | as the rest of the catalogue |
+
+## Focus sessions (#76)
+
+| English | Japanese | Note |
+|---|---|---|
+| focus session (the study window's view, heading and link) | 苦手を練習 (link 苦手を練習…; home widget the same) | shared on purpose with the Practice page's drills (practice.weakest: 苦手を練習), although these answers are ordinary reviews (the intro says so); the session tag: 苦手練習 (an activity noun like 先取り復習, 集中練習) |
+| Start focus session (button) | 苦手の練習を開始 | not 学習を開始 (the normal session) or 練習を開始 (review ahead and cram, #303) |
+| the weakest card (hints) | 記憶がいちばん弱いカード | not 定着していない (定着 is a card state); both hints end in 「…を出題します。」 |
+| weakest characters (source) / weak characters (count) | 苦手な漢字 / 苦手な漢字：#字 | the map button: 苦手な漢字を練習 |
+| Focus on (the source legend) | 対象 | |
+| suspended leeches (note) | 出題停止中のリーチ#枚 | suspend = 出題停止 (#302); count with 枚 |

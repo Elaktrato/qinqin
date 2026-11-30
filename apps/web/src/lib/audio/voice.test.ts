@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { NativeSpeech, VoiceState } from '../native/speech';
+import { SPEECH_RATE, type NativeSpeech, type VoiceState } from '../native/speech';
 import { deviceVoice } from './voice';
 
 // A stand-in speech synthesis: records utterances; tests end them by hand.
@@ -131,7 +131,8 @@ describe('deviceVoice in the Android shell', () => {
 	it('speaks with the rate; spoken is ended, not spoken is an interruption unless the voice is missing', async () => {
 		const ok = shell('ok', async () => true);
 		expect(await ok.v.speak('你好。', 'zh', 1.25)).toBe('ended');
-		expect(ok.native.speak).toHaveBeenCalledWith('你好。', 'zh', 1.25);
+		// NativeSpeech scales the learner rate (#229): 1.25 absolute is 1.25 / SPEECH_RATE of it, so the shell hears 1.25.
+		expect(ok.native.speak).toHaveBeenCalledWith('你好。', 'zh', 1.25 / SPEECH_RATE);
 		const stopped = shell('ok', async () => false);
 		expect(await stopped.v.speak('你好。', 'zh', 1)).toBe('interrupted');
 		const broken = shell('missing', async () => false);

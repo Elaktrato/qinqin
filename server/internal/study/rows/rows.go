@@ -49,10 +49,11 @@ const MaxLimit = 9999
 // CardKinds are the card kinds in kind order; OptInKinds the deck card types.
 // "read" (Read the sentence, #184) is made only by the learner, one card per
 // sentence, so it carries its sentence (docs/contracts/cards/README.md).
-// "listening" (#135) plays the word and asks its meaning; opt-in per deck.
+// "listening" (#135) plays the word and asks its meaning; "dictation" (#229)
+// plays it and asks for it typed; both opt-in per deck.
 var (
-	CardKinds  = []string{"vocab", "sentence", "writing", "tone", "reverse", "cloze", "read", "listening"}
-	OptInKinds = []string{"reverse", "cloze", "listening"}
+	CardKinds  = []string{"vocab", "sentence", "writing", "tone", "reverse", "cloze", "read", "listening", "dictation"}
+	OptInKinds = []string{"reverse", "cloze", "listening", "dictation"}
 )
 
 // kindToken is the shape of every card kind, known or not (contract 61).

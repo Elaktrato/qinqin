@@ -51,7 +51,8 @@
       "buriedKeys": [
         "reverse:1",
         "cloze:1",
-        "listening:1"
+        "listening:1",
+        "dictation:1"
       ],
       "now": "2026-03-10T12:00:00Z",
       "today": "2026-03-10"
@@ -105,7 +106,8 @@
       "buriedKeys": [
         "reverse:1",
         "cloze:1",
-        "listening:1"
+        "listening:1",
+        "dictation:1"
       ],
       "now": "2026-03-10T12:00:00Z",
       "today": "2026-03-10"
@@ -166,7 +168,8 @@
         "tone:1",
         "cloze:1",
         "read:1",
-        "listening:1"
+        "listening:1",
+        "dictation:1"
       ],
       "now": "2026-03-10T12:00:00Z",
       "today": "2026-03-10"
@@ -227,7 +230,8 @@
         "tone:1",
         "reverse:1",
         "read:1",
-        "listening:1"
+        "listening:1",
+        "dictation:1"
       ],
       "now": "2026-03-10T12:00:00Z",
       "today": "2026-03-10"
@@ -274,7 +278,8 @@
       "buriedKeys": [
         "reverse:1",
         "cloze:1",
-        "listening:1"
+        "listening:1",
+        "dictation:1"
       ],
       "now": "2026-03-10T12:00:00Z",
       "today": "2026-03-10"
@@ -426,7 +431,8 @@
       "buriedKeys": [
         "reverse:1",
         "cloze:1",
-        "listening:1"
+        "listening:1",
+        "dictation:1"
       ],
       "now": "2026-03-10T12:00:00Z",
       "today": "2026-03-10"
@@ -459,7 +465,8 @@
       "buriedKeys": [
         "reverse:1",
         "cloze:1",
-        "listening:1"
+        "listening:1",
+        "dictation:1"
       ],
       "now": "2026-03-10T12:00:00Z",
       "today": "2026-03-10"
@@ -485,7 +492,8 @@
       "buriedKeys": [
         "reverse:1",
         "cloze:1",
-        "listening:1"
+        "listening:1",
+        "dictation:1"
       ],
       "now": "2026-03-10T12:00:00Z",
       "today": "2026-03-10"
@@ -528,7 +536,8 @@
         "tone:9",
         "reverse:9",
         "cloze:9",
-        "read:9"
+        "read:9",
+        "dictation:9"
       ],
       "now": "2026-03-10T12:00:00Z",
       "today": "2026-03-10"
@@ -561,7 +570,86 @@
       "buriedKeys": [
         "reverse:8",
         "cloze:8",
-        "listening:8"
+        "listening:8",
+        "dictation:8"
+      ],
+      "now": "2026-03-10T12:00:00Z",
+      "today": "2026-03-10"
+    },
+    {
+      "name": "dictation (#229) is opt-in: its answer buries every sibling, a listening card too",
+      "cards": [
+        {
+          "id": "c-vocab-7",
+          "kind": "vocab",
+          "entryId": 7
+        },
+        {
+          "id": "c-listening-7",
+          "kind": "listening",
+          "entryId": 7
+        },
+        {
+          "id": "c-dictation-7",
+          "kind": "dictation",
+          "entryId": 7
+        }
+      ],
+      "reviews": [
+        {
+          "cardId": "c-dictation-7",
+          "ts": "2026-03-10T09:00:00Z",
+          "day": "2026-03-10",
+          "grade": 3
+        }
+      ],
+      "buriedCardIds": [
+        "c-vocab-7",
+        "c-listening-7"
+      ],
+      "buriedKeys": [
+        "vocab:7",
+        "sentence:7",
+        "writing:7",
+        "tone:7",
+        "reverse:7",
+        "cloze:7",
+        "read:7",
+        "listening:7"
+      ],
+      "now": "2026-03-10T12:00:00Z",
+      "today": "2026-03-10"
+    },
+    {
+      "name": "a vocab answer buries the dictation card (#229) and its virtual key",
+      "cards": [
+        {
+          "id": "c-vocab-6",
+          "kind": "vocab",
+          "entryId": 6
+        },
+        {
+          "id": "c-dictation-6",
+          "kind": "dictation",
+          "entryId": 6
+        }
+      ],
+      "reviews": [
+        {
+          "cardId": "c-vocab-6",
+          "ts": "2026-03-10T09:00:00Z",
+          "day": "2026-03-10",
+          "grade": 1
+        }
+      ],
+      "buriedCardIds": [
+        "c-dictation-6"
+      ],
+      "buriedKeys": [
+        "reverse:6",
+        "cloze:6",
+        "listening:6",
+        "dictation:6"
       ],
       "now": "2026-03-10T12:00:00Z",
       "today": "2026-03-10"

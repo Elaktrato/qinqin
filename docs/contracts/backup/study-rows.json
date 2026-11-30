@@ -158,6 +158,47 @@
    }
   },
   {
+   "name": "a dictation card (#229)",
+   "key": "card:c-dictation-1201",
+   "data": {
+    "id": "c-dictation-1201",
+    "kind": "dictation",
+    "entryId": 1201,
+    "deckIds": [
+     "d1"
+    ],
+    "createdAt": "2026-11-10T08:00:00Z",
+    "written": "你好"
+   },
+   "expect": {
+    "collection": "cards",
+    "row": {
+     "id": "c-dictation-1201",
+     "kind": "dictation",
+     "entryId": 1201,
+     "written": "你好",
+     "entryKind": null,
+     "sentenceId": null,
+     "skipKinds": [],
+     "deckIds": [
+      "d1"
+     ],
+     "createdAt": "2026-11-10T08:00:00Z",
+     "extra": {}
+    }
+   },
+   "roundTrip": {
+    "id": "c-dictation-1201",
+    "kind": "dictation",
+    "entryId": 1201,
+    "deckIds": [
+     "d1"
+    ],
+    "createdAt": "2026-11-10T08:00:00Z",
+    "written": "你好"
+   }
+  },
+  {
    "name": "every member set, deck ids and skipKinds cleaned: known kinds in kind order, then foreign kind tokens (contract 61)",
    "key": "card:c-vocab-1201",
    "data": {
