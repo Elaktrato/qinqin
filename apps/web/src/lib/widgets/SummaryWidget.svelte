@@ -77,6 +77,7 @@
 					reviews: data.reviews,
 					grammarRuns: data.grammarRuns,
 					drillAnswers: data.drillAnswers,
+					practice: data.practice,
 					courseSteps: data.courseSteps,
 					known: data.known,
 					vacation: ctx.vacation,

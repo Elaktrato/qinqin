@@ -3,7 +3,7 @@
 // still filter by workspace themselves.
 
 import type { StudyEvent } from '$lib/events';
-import { CARD_KINDS, type ReviewEvent, type ReviewGrade, type ReviewMeta, type StudyCardKind } from './types';
+import { CARD_KINDS, type ReviewEvent, type ReviewGrade, type ReviewMeta, type ReviewPayload, type StudyCardKind } from './types';
 
 function isCount(value: unknown): value is number {
 	return typeof value === 'number' && Number.isInteger(value) && value >= 0;
@@ -36,13 +36,11 @@ function parseMeta(raw: unknown): ReviewMeta | undefined {
 }
 
 /**
- * parseReview narrows a stored event to a review. The real mode is kept;
- * a missing or unknown mode (events from before kinds existed) reads as
- * 'vocab'. A grade outside 1..4 or a missing card id rejects the event.
+ * parseReviewPayload reads a review's payload (docs/contracts/events/review-parse.json); a practice answer's payload
+ * (#303) follows the same rule. The real mode is kept; a missing or unknown mode (events from before kinds existed)
+ * reads as 'vocab'. A grade outside 1..4 or a missing card id rejects it (null).
  */
-export function parseReview(event: StudyEvent): ReviewEvent | null {
-	if (event.type !== 'review') return null;
-	const payload = event.payload;
+export function parseReviewPayload(payload: unknown): ReviewPayload | null {
 	if (typeof payload !== 'object' || payload === null) return null;
 	const { cardId, grade, mode, meta, replaces } = payload as Record<string, unknown>;
 	if (typeof cardId !== 'string' || cardId === '') return null;
@@ -52,16 +50,23 @@ export function parseReview(event: StudyEvent): ReviewEvent | null {
 	const realMode: StudyCardKind = CARD_KINDS.includes(mode as StudyCardKind)
 		? (mode as StudyCardKind)
 		: 'vocab';
-	const parsed: ReviewEvent = {
-		...event,
-		type: 'review',
-		payload: { cardId, mode: realMode, grade: grade as ReviewGrade }
-	};
+	const parsed: ReviewPayload = { cardId, mode: realMode, grade: grade as ReviewGrade };
 	const parsedMeta = parseMeta(meta);
-	if (parsedMeta !== undefined) parsed.payload.meta = parsedMeta;
+	if (parsedMeta !== undefined) parsed.meta = parsedMeta;
 	// A changed grade names the review it replaces (#131, review-replace.json).
-	if (typeof replaces === 'string' && replaces !== '') parsed.payload.replaces = replaces;
+	if (typeof replaces === 'string' && replaces !== '') parsed.replaces = replaces;
 	return parsed;
+}
+
+/**
+ * parseReview narrows a stored event to a review: only `type: "review"` (a
+ * `practice` answer, #303, is never one), then parseReviewPayload.
+ */
+export function parseReview(event: StudyEvent): ReviewEvent | null {
+	if (event.type !== 'review') return null;
+	const payload = parseReviewPayload(event.payload);
+	if (payload === null) return null;
+	return { ...event, type: 'review', payload };
 }
 
 /**

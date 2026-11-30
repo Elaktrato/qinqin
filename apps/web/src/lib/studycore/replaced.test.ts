@@ -4,6 +4,7 @@ import type { StudyEvent } from '$lib/events';
 import fixture from '../../../../../docs/contracts/events/review-replace.json';
 import { DEFAULT_W } from './fsrsParams';
 import { liveReviews } from './replaced';
+import { parsePractice } from './practice';
 import { parseReview } from './reviewParse';
 import { isValidReview, scheduleFor, sortedReviews } from './scheduler';
 import { IDENTITY_CLOCK } from './studyClock';
@@ -19,8 +20,11 @@ interface Case {
 const cases = (fixture as unknown as { rule: string; cases: Case[] }).cases;
 const generated = (fixture as unknown as { generated: { generator: string; seed: number; cases: Case[] } }).generated;
 
+// Reviews and practice answers (#303): the rule runs over both, links only within a type.
 function parsed(events: readonly StudyEvent[]): ReviewEvent[] {
-	return events.map(parseReview).filter((e): e is ReviewEvent => e !== null);
+	return events
+		.map((event) => parseReview(event) ?? (parsePractice(event) as unknown as ReviewEvent | null))
+		.filter((e): e is ReviewEvent => e !== null);
 }
 
 describe('docs/contracts/events/review-replace.json: liveReviews', () => {

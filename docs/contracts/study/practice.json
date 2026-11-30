@@ -718,8 +718,12 @@
       "ordered": true,
       "expect": [
         "c1",
-        "c2"
-      ]
+        "c2",
+        "c10",
+        "c3"
+      ],
+      "count": 2,
+      "note": "expect lists the candidates; count is the session's length"
     },
     {
       "name": "review ahead counts learner days in the learner's zone",

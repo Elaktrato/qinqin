@@ -352,6 +352,51 @@ describe('recordReplacement (#131)', () => {
 
 		expect(pending()).toEqual([event]);
 	});
+
+	it('replaces a practice answer with a practice answer, keeping its session (#303)', async () => {
+		const answer = { ...target, type: 'practice' as const, payload: { ...target.payload, session: 'ahead' as const } };
+		const event = await outbox.recordReplacement(answer, 4);
+
+		const [sent] = lastBatch().events;
+		expect(sent).toEqual(event);
+		expect(sent.type).toBe('practice');
+		expect(JSON.stringify(sent.payload)).toBe(
+			'{"cardId":"card-1","mode":"writing","grade":4,"session":"ahead","meta":{"mistakes":3,"durationMs":9000},"replaces":"01KAPZ00000000000000000001"}'
+		);
+		expect(sent.ts).toBe(target.ts);
+	});
+});
+
+describe('recordPractice (#303)', () => {
+	beforeEach(() => {
+		setOutboxUser(1, 'secret');
+		vi.stubGlobal('localStorage', fakeStorage());
+		vi.stubGlobal('fetch', vi.fn());
+		vi.mocked(fetch).mockResolvedValue(jsonResponse({ accepted: 1, duplicates: 0 }));
+	});
+
+	afterEach(() => {
+		vi.unstubAllGlobals();
+	});
+
+	it('posts a practice event, never a review', async () => {
+		const event = await outbox.recordPractice(7, 'card-1', 1, 'vocab', 'cram', { hints: 1 });
+
+		const [sent] = lastBatch().events;
+		expect(sent).toEqual(event);
+		expect(sent.type).toBe('practice');
+		expect(sent.workspaceId).toBe(7);
+		expect(sent.id).toMatch(ULID);
+		expect(JSON.stringify(sent.payload)).toBe('{"cardId":"card-1","mode":"vocab","grade":1,"session":"cram","meta":{"hints":1}}');
+	});
+
+	it('is kept in the outbox when the POST fails (offline sessions)', async () => {
+		vi.mocked(fetch).mockRejectedValue(new Error('offline'));
+
+		const event = await outbox.recordPractice(7, 'card-1', 3, 'vocab', 'ahead');
+
+		expect(pending()).toEqual([event]);
+	});
 });
 
 describe('flushPendingReviews', () => {

@@ -15,7 +15,11 @@ import { t } from '$lib/i18n';
 import { newUlid, ulidTime } from '$lib/events/ulid';
 import { flushable, settle, type OutboxItem } from './outbox';
 import { createOutboxStore, OUTBOX_KEY_V2, type OutboxStore } from './outboxStore';
+import { PRACTICE_EVENT, practicePayload } from './practice';
 import type {
+	AnswerEvent,
+	PracticeEvent,
+	PracticeSession,
 	ReviewEvent,
 	ReviewGrade,
 	ReviewMeta,
@@ -179,29 +183,65 @@ export class ReviewOutbox {
 	}
 
 	/**
+	 * recordPractice records one practice answer (review ahead or cram, #303,
+	 * docs/contracts/study/practice.json): a `practice` event that no
+	 * scheduler reads, kept like a review (write-ahead outbox, retried).
+	 */
+	async recordPractice(
+		workspaceId: number,
+		cardId: string,
+		grade: ReviewGrade,
+		mode: StudyCardKind,
+		session: PracticeSession,
+		meta?: ReviewMeta
+	): Promise<PracticeEvent | null> {
+		return this.#record({
+			id: newUlid(),
+			workspaceId,
+			device: DEVICE,
+			ts: new Date(this.#deps.now()).toISOString(),
+			type: PRACTICE_EVENT,
+			payload: practicePayload({ cardId, mode, grade, session, meta })
+		});
+	}
+
+	/**
 	 * recordReplacement records a changed grade (#131,
-	 * docs/contracts/events/review-replace.json): a new review with a fresh id
-	 * that copies the target's card, mode, meta, workspace and ts and names it
+	 * docs/contracts/events/review-replace.json): a new event of the target's
+	 * type (a review, or a practice answer, #303) with a fresh id that copies
+	 * the target's card, mode, meta (and session), workspace and ts and names it
 	 * in `replaces`. Recorded like any review (outbox on failure); the outbox
 	 * item of the target is never touched.
 	 */
-	async recordReplacement(target: ReviewEvent, grade: ReviewGrade): Promise<ReviewEvent | null> {
-		const payload: ReviewPayload = { cardId: target.payload.cardId, mode: target.payload.mode, grade };
-		if (target.payload.meta !== undefined) payload.meta = target.payload.meta;
-		payload.replaces = target.id;
+	async recordReplacement<E extends AnswerEvent>(target: E, grade: ReviewGrade): Promise<E | null> {
 		// The id must sort above the id it names (the family's greatest id
 		// survives): never earlier than the target's time + 1 ms, whatever this
 		// device's clock says.
 		const after = ulidTime(target.id);
 		const now = this.#deps.now();
+		const id = newUlid(after === null ? now : Math.max(now, after + 1));
+		if (target.type === 'practice') {
+			const p = target.payload;
+			return this.#record({
+				id,
+				workspaceId: target.workspaceId,
+				device: DEVICE,
+				ts: target.ts,
+				type: PRACTICE_EVENT,
+				payload: practicePayload({ cardId: p.cardId, mode: p.mode, grade, session: p.session, meta: p.meta, replaces: target.id })
+			} as E);
+		}
+		const payload: ReviewPayload = { cardId: target.payload.cardId, mode: target.payload.mode, grade };
+		if (target.payload.meta !== undefined) payload.meta = target.payload.meta;
+		payload.replaces = target.id;
 		return this.#record({
-			id: newUlid(after === null ? now : Math.max(now, after + 1)),
+			id,
 			workspaceId: target.workspaceId,
 			device: DEVICE,
 			ts: target.ts,
 			type: 'review',
 			payload
-		});
+		} as E);
 	}
 
 	/**
