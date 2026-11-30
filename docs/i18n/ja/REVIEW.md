@@ -320,3 +320,20 @@ The 21 new and changed keys of several daily goals (`goals.name.*`, `goals.item.
 - `settings.goal.noLongerCounted` (both): 「{type}（集計対象外）」 (Tanaka's shorter form).
 - `settings.goal.full` (Sato): 「目標が上限の#個に達しました。」.
 - `widgets.goal.description` (Tanaka): the glossary term 目標の連続記録.
+
+## Listening cards (2026-11-30, #135)
+
+The 23 new and changed keys of listening cards (`study.cardType.listening`, `study.session.kind.listening`,
+`study.session.keys.listening`, `study.setup.info.listening`, `settings.hints.kind.written*`, `flashcards.listening.*`,
+`flashcards.hint.shownWritten`, `flashcards.hint.written`, and the opt-in lists), read by two native-Japanese teacher
+agents ("Sato", "Tanaka") after a first builder-side review. Applied (orchestrator's decisions):
+
+- All languages (Tanaka, must-fix): the written-form hint was announced as the picture; new
+  `flashcards.hint.shownWritten` 「ヒント（表記）を表示しました。」.
+- The hidden label before the written form sat inside the study-language `lang` (Sato) and had a hard-coded ": "
+  (Tanaka): it now comes from `flashcards.hint.written` 「表記：{written}」, and only the word carries `lang`.
+- `flashcards.listening.play` (Tanaka): 「音声を再生」 (`playAgain` stays). Keys line 「Pで再生」 (Tanaka).
+- `skipNote` / `skipped` (Sato): 「評価は記録されず、カードの予定は変わりません。」 / 「今回はスキップしました。カードの予定は変わりません。」
+- `noSound.noClip`: 「この単語の録音が入った音声パックはインストールされていません。」 (the old line assumed packs were installed).
+- `noSound.noVoice` (Sato): ends 「…端末の音声出力（テキスト読み上げ）の設定で追加できます。」
+- Not applied: none.
