@@ -1,0 +1,568 @@
+{
+	"version": 1,
+	"rule": "goals/goal-others",
+	"cases": [
+		{
+			"name": "a row without others has only the primary goal",
+			"op": "goals",
+			"day": "2026-11-30",
+			"row": { "version": 1, "history": [{ "from": "2026-11-16", "metric": "activity:review", "target": 50 }] },
+			"expect": [{ "id": "primary", "metric": "activity:review", "target": 50 }]
+		},
+		{
+			"name": "the primary first, then the others in effect in array order",
+			"op": "goals",
+			"day": "2026-11-30",
+			"row": {
+				"version": 1,
+				"history": [{ "from": "2026-11-16", "metric": "activity:review", "target": 50 }],
+				"others": [
+					{ "id": "b", "history": [{ "from": "2026-11-20", "metric": "flashcards:new", "target": 10 }] },
+					{ "id": "c", "history": [{ "from": "2026-12-01", "metric": "activity:read", "target": 20 }] },
+					{
+						"id": "d",
+						"history": [
+							{ "from": "2026-11-28", "metric": null, "target": null },
+							{ "from": "2026-11-18", "metric": "flashcards:studyTime", "target": 15 }
+						]
+					},
+					{ "id": "a", "history": [{ "from": "2026-11-30", "metric": "activity:journal", "target": 1 }] }
+				]
+			},
+			"expect": [
+				{ "id": "primary", "metric": "activity:review", "target": 50 },
+				{ "id": "b", "metric": "flashcards:new", "target": 10 },
+				{ "id": "a", "metric": "activity:journal", "target": 1 }
+			]
+		},
+		{
+			"name": "a slot's history is read like the primary's on an earlier day",
+			"op": "goals",
+			"day": "2026-11-27",
+			"row": {
+				"version": 1,
+				"history": [],
+				"others": [
+					{
+						"id": "d",
+						"history": [
+							{ "from": "2026-11-28", "metric": null, "target": null },
+							{ "from": "2026-11-18", "metric": "flashcards:studyTime", "target": 15 }
+						]
+					}
+				]
+			},
+			"expect": [{ "id": "d", "metric": "flashcards:studyTime", "target": 15 }]
+		},
+		{
+			"name": "unreadable slots are skipped: no id, the reserved id, a repeated id, not an object; unknown entries never decide",
+			"op": "goals",
+			"day": "2026-11-30",
+			"row": {
+				"version": 1,
+				"history": [],
+				"others": [
+					{ "history": [{ "from": "2026-11-20", "metric": "flashcards:new", "target": 10 }] },
+					{ "id": "primary", "history": [{ "from": "2026-11-20", "metric": "flashcards:new", "target": 10 }] },
+					{ "id": "", "history": [{ "from": "2026-11-20", "metric": "flashcards:new", "target": 10 }] },
+					"x",
+					{
+						"id": "b",
+						"history": [
+							{ "from": "2026-11-20", "metric": "activity:read", "target": 20 },
+							{ "from": "2026-11-25", "metric": "future:metric", "target": 3 }
+						]
+					},
+					{ "id": "b", "history": [{ "from": "2026-11-20", "metric": "flashcards:new", "target": 10 }] }
+				]
+			},
+			"expect": [{ "id": "b", "metric": "activity:read", "target": 20 }]
+		},
+		{
+			"name": "others that is not an array reads as no other goals",
+			"op": "goals",
+			"day": "2026-11-30",
+			"row": { "version": 1, "history": [], "others": { "b": 1 } },
+			"expect": []
+		},
+		{
+			"name": "parse keeps others verbatim",
+			"op": "parse",
+			"raw": {
+				"version": 1,
+				"history": [{ "from": "2026-11-16", "metric": "activity:review", "target": 50 }],
+				"others": [{ "id": "b", "colour": "red", "history": [{ "from": "2026-11-20", "metric": "nope", "target": 1 }] }, 7]
+			},
+			"expect": {
+				"version": 1,
+				"showStreak": true,
+				"history": [{ "from": "2026-11-16", "metric": "activity:review", "target": 50 }],
+				"others": [{ "id": "b", "colour": "red", "history": [{ "from": "2026-11-20", "metric": "nope", "target": 1 }] }, 7]
+			}
+		},
+		{
+			"name": "add without any goal sets the primary",
+			"op": "edit",
+			"today": "2026-11-30",
+			"row": null,
+			"edit": { "add": { "metric": "activity:review", "target": 50 }, "id": "b" },
+			"expect": {
+				"version": 1,
+				"showStreak": true,
+				"history": [{ "from": "2026-11-30", "metric": "activity:review", "target": 50 }]
+			}
+		},
+		{
+			"name": "add next to a primary goal appends a slot",
+			"op": "edit",
+			"today": "2026-11-30",
+			"row": { "version": 1, "showStreak": false, "history": [{ "from": "2026-11-16", "metric": "activity:review", "target": 50 }] },
+			"edit": { "add": { "metric": "activity:read", "target": 20 }, "id": "b" },
+			"expect": {
+				"version": 1,
+				"showStreak": false,
+				"history": [{ "from": "2026-11-16", "metric": "activity:review", "target": 50 }],
+				"others": [{ "id": "b", "history": [{ "from": "2026-11-30", "metric": "activity:read", "target": 20 }] }]
+			}
+		},
+		{
+			"name": "add a metric another goal counts today is refused",
+			"op": "edit",
+			"today": "2026-11-30",
+			"row": {
+				"version": 1,
+				"history": [{ "from": "2026-11-16", "metric": "activity:review", "target": 50 }],
+				"others": [{ "id": "b", "history": [{ "from": "2026-11-20", "metric": "flashcards:new", "target": 10 }] }]
+			},
+			"edit": { "add": { "metric": "flashcards:new", "target": 5 }, "id": "c" },
+			"expect": { "error": "duplicate" }
+		},
+		{
+			"name": "a metric a retired goal counted may be added again",
+			"op": "edit",
+			"today": "2026-11-30",
+			"row": {
+				"version": 1,
+				"history": [{ "from": "2026-11-16", "metric": "activity:review", "target": 50 }],
+				"others": [
+					{
+						"id": "b",
+						"history": [
+							{ "from": "2026-11-20", "metric": "flashcards:new", "target": 10 },
+							{ "from": "2026-11-25", "metric": null, "target": null }
+						]
+					}
+				]
+			},
+			"edit": { "add": { "metric": "flashcards:new", "target": 5 }, "id": "c" },
+			"expect": {
+				"version": 1,
+				"showStreak": true,
+				"history": [{ "from": "2026-11-16", "metric": "activity:review", "target": 50 }],
+				"others": [
+					{
+						"id": "b",
+						"history": [
+							{ "from": "2026-11-20", "metric": "flashcards:new", "target": 10 },
+							{ "from": "2026-11-25", "metric": null, "target": null }
+						]
+					},
+					{ "id": "c", "history": [{ "from": "2026-11-30", "metric": "flashcards:new", "target": 5 }] }
+				]
+			}
+		},
+		{
+			"name": "a sixth goal is refused",
+			"op": "edit",
+			"today": "2026-11-30",
+			"row": {
+				"version": 1,
+				"history": [{ "from": "2026-11-16", "metric": "activity:review", "target": 50 }],
+				"others": [
+					{ "id": "b", "history": [{ "from": "2026-11-20", "metric": "flashcards:new", "target": 10 }] },
+					{ "id": "c", "history": [{ "from": "2026-11-20", "metric": "flashcards:studyTime", "target": 10 }] },
+					{ "id": "d", "history": [{ "from": "2026-11-20", "metric": "activity:read", "target": 10 }] },
+					{ "id": "e", "history": [{ "from": "2026-11-20", "metric": "activity:journal", "target": 1 }] }
+				]
+			},
+			"edit": { "add": { "metric": "activity:practice", "target": 10 }, "id": "f" },
+			"expect": { "error": "full" }
+		},
+		{
+			"name": "set changes one slot from today and leaves the others alone",
+			"op": "edit",
+			"today": "2026-11-30",
+			"row": {
+				"version": 1,
+				"history": [{ "from": "2026-11-16", "metric": "activity:review", "target": 50 }],
+				"others": [
+					{ "id": "b", "pinned": true, "history": [{ "from": "2026-11-20", "metric": "flashcards:new", "target": 10 }] },
+					{ "id": "c", "history": [{ "from": "2026-11-20", "metric": "activity:read", "target": 20 }] }
+				]
+			},
+			"edit": { "set": { "metric": "flashcards:new", "target": 15 }, "id": "b" },
+			"expect": {
+				"version": 1,
+				"showStreak": true,
+				"history": [{ "from": "2026-11-16", "metric": "activity:review", "target": 50 }],
+				"others": [
+					{
+						"id": "b",
+						"pinned": true,
+						"history": [
+							{ "from": "2026-11-20", "metric": "flashcards:new", "target": 10 },
+							{ "from": "2026-11-30", "metric": "flashcards:new", "target": 15 }
+						]
+					},
+					{ "id": "c", "history": [{ "from": "2026-11-20", "metric": "activity:read", "target": 20 }] }
+				]
+			}
+		},
+		{
+			"name": "set to the goal in effect writes nothing",
+			"op": "edit",
+			"today": "2026-11-30",
+			"row": {
+				"version": 1,
+				"history": [{ "from": "2026-11-16", "metric": "activity:review", "target": 50 }],
+				"others": [{ "id": "b", "history": [{ "from": "2026-11-20", "metric": "flashcards:new", "target": 10 }] }]
+			},
+			"edit": { "set": { "metric": "flashcards:new", "target": 10 }, "id": "b" },
+			"expect": null
+		},
+		{
+			"name": "set back on the same day removes the day's entry",
+			"op": "edit",
+			"today": "2026-11-30",
+			"row": {
+				"version": 1,
+				"history": [{ "from": "2026-11-16", "metric": "activity:review", "target": 50 }],
+				"others": [
+					{
+						"id": "b",
+						"history": [
+							{ "from": "2026-11-20", "metric": "flashcards:new", "target": 10 },
+							{ "from": "2026-11-30", "metric": "flashcards:new", "target": 15 }
+						]
+					}
+				]
+			},
+			"edit": { "set": { "metric": "flashcards:new", "target": 10 }, "id": "b" },
+			"expect": {
+				"version": 1,
+				"showStreak": true,
+				"history": [{ "from": "2026-11-16", "metric": "activity:review", "target": 50 }],
+				"others": [{ "id": "b", "history": [{ "from": "2026-11-20", "metric": "flashcards:new", "target": 10 }] }]
+			}
+		},
+		{
+			"name": "set the primary to a metric another goal counts is refused",
+			"op": "edit",
+			"today": "2026-11-30",
+			"row": {
+				"version": 1,
+				"history": [{ "from": "2026-11-16", "metric": "activity:review", "target": 50 }],
+				"others": [{ "id": "b", "history": [{ "from": "2026-11-20", "metric": "flashcards:new", "target": 10 }] }]
+			},
+			"edit": { "set": { "metric": "flashcards:new", "target": 20 }, "id": "primary" },
+			"expect": { "error": "duplicate" }
+		},
+		{
+			"name": "set the primary works as the v1 edit and keeps others",
+			"op": "edit",
+			"today": "2026-11-30",
+			"row": {
+				"version": 1,
+				"history": [{ "from": "2026-11-16", "metric": "activity:review", "target": 50 }],
+				"others": [{ "id": "b", "history": [{ "from": "2026-11-20", "metric": "flashcards:new", "target": 10 }] }]
+			},
+			"edit": { "set": { "metric": "activity:review", "target": 60 }, "id": "primary" },
+			"expect": {
+				"version": 1,
+				"showStreak": true,
+				"history": [
+					{ "from": "2026-11-16", "metric": "activity:review", "target": 50 },
+					{ "from": "2026-11-30", "metric": "activity:review", "target": 60 }
+				],
+				"others": [{ "id": "b", "history": [{ "from": "2026-11-20", "metric": "flashcards:new", "target": 10 }] }]
+			}
+		},
+		{
+			"name": "set a goal that is not in effect today is refused",
+			"op": "edit",
+			"today": "2026-11-30",
+			"row": {
+				"version": 1,
+				"history": [{ "from": "2026-11-16", "metric": "activity:review", "target": 50 }],
+				"others": [
+					{
+						"id": "b",
+						"history": [
+							{ "from": "2026-11-20", "metric": "flashcards:new", "target": 10 },
+							{ "from": "2026-11-25", "metric": null, "target": null }
+						]
+					}
+				]
+			},
+			"edit": { "set": { "metric": "flashcards:new", "target": 15 }, "id": "b" },
+			"expect": { "error": "unknown" }
+		},
+		{
+			"name": "remove a slot ends it from today and keeps its history",
+			"op": "edit",
+			"today": "2026-11-30",
+			"row": {
+				"version": 1,
+				"history": [{ "from": "2026-11-16", "metric": "activity:review", "target": 50 }],
+				"others": [{ "id": "b", "history": [{ "from": "2026-11-20", "metric": "flashcards:new", "target": 10 }] }]
+			},
+			"edit": { "remove": "b" },
+			"expect": {
+				"version": 1,
+				"showStreak": true,
+				"history": [{ "from": "2026-11-16", "metric": "activity:review", "target": 50 }],
+				"others": [
+					{
+						"id": "b",
+						"history": [
+							{ "from": "2026-11-20", "metric": "flashcards:new", "target": 10 },
+							{ "from": "2026-11-30", "metric": null, "target": null }
+						]
+					}
+				]
+			}
+		},
+		{
+			"name": "remove a slot added today drops it",
+			"op": "edit",
+			"today": "2026-11-30",
+			"row": {
+				"version": 1,
+				"history": [{ "from": "2026-11-16", "metric": "activity:review", "target": 50 }],
+				"others": [
+					{ "id": "b", "history": [{ "from": "2026-11-30", "metric": "flashcards:new", "target": 10 }] },
+					{ "id": "c", "history": [{ "from": "2026-11-20", "metric": "activity:read", "target": 20 }] }
+				]
+			},
+			"edit": { "remove": "b" },
+			"expect": {
+				"version": 1,
+				"showStreak": true,
+				"history": [{ "from": "2026-11-16", "metric": "activity:review", "target": 50 }],
+				"others": [{ "id": "c", "history": [{ "from": "2026-11-20", "metric": "activity:read", "target": 20 }] }]
+			}
+		},
+		{
+			"name": "remove keeps a slot's unknown entries after the understood ones",
+			"op": "edit",
+			"today": "2026-11-30",
+			"row": {
+				"version": 1,
+				"history": [{ "from": "2026-11-16", "metric": "activity:review", "target": 50 }],
+				"others": [
+					{
+						"id": "b",
+						"history": [
+							{ "from": "2026-11-26", "metric": "future:metric", "target": 3 },
+							{ "from": "2026-11-30", "metric": "flashcards:new", "target": 10 }
+						]
+					}
+				]
+			},
+			"edit": { "remove": "b" },
+			"expect": {
+				"version": 1,
+				"showStreak": true,
+				"history": [{ "from": "2026-11-16", "metric": "activity:review", "target": 50 }],
+				"others": [{ "id": "b", "history": [{ "from": "2026-11-26", "metric": "future:metric", "target": 3 }] }]
+			}
+		},
+		{
+			"name": "remove the primary promotes the first other goal",
+			"op": "edit",
+			"today": "2026-11-30",
+			"row": {
+				"version": 1,
+				"history": [{ "from": "2026-11-16", "metric": "activity:review", "target": 50 }],
+				"others": [
+					{
+						"id": "x",
+						"history": [
+							{ "from": "2026-11-18", "metric": "activity:journal", "target": 1 },
+							{ "from": "2026-11-22", "metric": null, "target": null }
+						]
+					},
+					{ "id": "b", "history": [{ "from": "2026-11-20", "metric": "flashcards:new", "target": 10 }] },
+					{ "id": "c", "history": [{ "from": "2026-11-20", "metric": "activity:read", "target": 20 }] }
+				]
+			},
+			"edit": { "remove": "primary" },
+			"expect": {
+				"version": 1,
+				"showStreak": true,
+				"history": [
+					{ "from": "2026-11-16", "metric": "activity:review", "target": 50 },
+					{ "from": "2026-11-30", "metric": "flashcards:new", "target": 10 }
+				],
+				"others": [
+					{
+						"id": "x",
+						"history": [
+							{ "from": "2026-11-18", "metric": "activity:journal", "target": 1 },
+							{ "from": "2026-11-22", "metric": null, "target": null }
+						]
+					},
+					{
+						"id": "b",
+						"history": [
+							{ "from": "2026-11-20", "metric": "flashcards:new", "target": 10 },
+							{ "from": "2026-11-30", "metric": null, "target": null }
+						]
+					},
+					{ "id": "c", "history": [{ "from": "2026-11-20", "metric": "activity:read", "target": 20 }] }
+				]
+			}
+		},
+		{
+			"name": "remove the primary without others is the v1 removal",
+			"op": "edit",
+			"today": "2026-11-30",
+			"row": { "version": 1, "history": [{ "from": "2026-11-16", "metric": "activity:review", "target": 50 }] },
+			"edit": { "remove": "primary" },
+			"expect": {
+				"version": 1,
+				"showStreak": true,
+				"history": [
+					{ "from": "2026-11-16", "metric": "activity:review", "target": 50 },
+					{ "from": "2026-11-30", "metric": null, "target": null }
+				]
+			}
+		},
+		{
+			"name": "remove a goal that is not in effect today is refused",
+			"op": "edit",
+			"today": "2026-11-30",
+			"row": { "version": 1, "history": [{ "from": "2026-11-16", "metric": "activity:review", "target": 50 }] },
+			"edit": { "remove": "b" },
+			"expect": { "error": "unknown" }
+		},
+		{
+			"name": "make primary swaps the two goals from today",
+			"op": "edit",
+			"today": "2026-11-30",
+			"row": {
+				"version": 1,
+				"showStreak": true,
+				"history": [{ "from": "2026-11-16", "metric": "activity:review", "target": 50 }],
+				"others": [{ "id": "b", "history": [{ "from": "2026-11-20", "metric": "flashcards:new", "target": 10 }] }]
+			},
+			"edit": { "makePrimary": "b" },
+			"expect": {
+				"version": 1,
+				"showStreak": true,
+				"history": [
+					{ "from": "2026-11-16", "metric": "activity:review", "target": 50 },
+					{ "from": "2026-11-30", "metric": "flashcards:new", "target": 10 }
+				],
+				"others": [
+					{
+						"id": "b",
+						"history": [
+							{ "from": "2026-11-20", "metric": "flashcards:new", "target": 10 },
+							{ "from": "2026-11-30", "metric": "activity:review", "target": 50 }
+						]
+					}
+				]
+			}
+		},
+		{
+			"name": "make primary twice on one day leaves no trace",
+			"op": "edit",
+			"today": "2026-11-30",
+			"row": {
+				"version": 1,
+				"history": [
+					{ "from": "2026-11-16", "metric": "activity:review", "target": 50 },
+					{ "from": "2026-11-30", "metric": "flashcards:new", "target": 10 }
+				],
+				"others": [
+					{
+						"id": "b",
+						"history": [
+							{ "from": "2026-11-20", "metric": "flashcards:new", "target": 10 },
+							{ "from": "2026-11-30", "metric": "activity:review", "target": 50 }
+						]
+					}
+				]
+			},
+			"edit": { "makePrimary": "b" },
+			"expect": {
+				"version": 1,
+				"showStreak": true,
+				"history": [{ "from": "2026-11-16", "metric": "activity:review", "target": 50 }],
+				"others": [{ "id": "b", "history": [{ "from": "2026-11-20", "metric": "flashcards:new", "target": 10 }] }]
+			}
+		},
+		{
+			"name": "unreadable slots stay in place when another slot is edited",
+			"op": "edit",
+			"today": "2026-11-30",
+			"row": {
+				"version": 1,
+				"history": [{ "from": "2026-11-16", "metric": "activity:review", "target": 50 }],
+				"others": [7, { "id": "b", "history": [{ "from": "2026-11-20", "metric": "flashcards:new", "target": 10 }] }, { "kind": "x" }]
+			},
+			"edit": { "set": { "metric": "flashcards:new", "target": 12 }, "id": "b" },
+			"expect": {
+				"version": 1,
+				"showStreak": true,
+				"history": [{ "from": "2026-11-16", "metric": "activity:review", "target": 50 }],
+				"others": [
+					7,
+					{
+						"id": "b",
+						"history": [
+							{ "from": "2026-11-20", "metric": "flashcards:new", "target": 10 },
+							{ "from": "2026-11-30", "metric": "flashcards:new", "target": 12 }
+						]
+					},
+					{ "kind": "x" }
+				]
+			}
+		},
+		{
+			"name": "others that is not an array is replaced by the first added goal",
+			"op": "edit",
+			"today": "2026-11-30",
+			"row": {
+				"version": 1,
+				"history": [{ "from": "2026-11-16", "metric": "activity:review", "target": 50 }],
+				"others": "garbage"
+			},
+			"edit": { "add": { "metric": "activity:read", "target": 20 }, "id": "b" },
+			"expect": {
+				"version": 1,
+				"showStreak": true,
+				"history": [{ "from": "2026-11-16", "metric": "activity:review", "target": 50 }],
+				"others": [{ "id": "b", "history": [{ "from": "2026-11-30", "metric": "activity:read", "target": 20 }] }]
+			}
+		},
+		{
+			"name": "a v1 edit of the primary keeps others verbatim",
+			"op": "v1edit",
+			"today": "2026-11-30",
+			"row": {
+				"version": 1,
+				"history": [{ "from": "2026-11-16", "metric": "activity:review", "target": 50 }],
+				"others": [{ "id": "b", "history": [{ "from": "2026-11-20", "metric": "flashcards:new", "target": 10 }] }]
+			},
+			"edit": { "showStreak": false },
+			"expect": {
+				"version": 1,
+				"showStreak": false,
+				"history": [{ "from": "2026-11-16", "metric": "activity:review", "target": 50 }],
+				"others": [{ "id": "b", "history": [{ "from": "2026-11-20", "metric": "flashcards:new", "target": 10 }] }]
+			}
+		}
+	]
+}

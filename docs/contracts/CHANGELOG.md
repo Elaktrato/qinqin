@@ -5,6 +5,23 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #162 — multiple daily goals per workspace (contract 59)
+
+Renumber on merge: contract 58 is reserved for #305 on a parallel branch.
+
+- **`goals:workspace` gains the member `others`** (`goals/README.md` "Other goals"): up to 5 goals per workspace on
+  a day, the primary goal (`history`, unchanged) plus goal slots `{id, history}` with the same history rules. The
+  row stays `version: 1`: a client that knows only the primary keeps showing it, its streak and flowers, and
+  writes `others` back verbatim (unknown top-level keys were always kept). Nothing is migrated.
+- **New fixture `goals/goal-others.json`** (rule `goals/goal-others`): reading the slots (unreadable ones kept in
+  place), the goals of a day, and the edits `add`, `set`, `remove` (removing the primary promotes the first other
+  goal) and `makePrimary` (a swap from today), with the refusals `full`, `duplicate` and `unknown`; 100 entries
+  per slot, 20 slots.
+- The primary goal alone drives the ring, the goal streak, the heatmap flower and the weekly summary's goal line
+  (owner, option C); other goals have no streak. Stats → Week adds one line per other goal.
+- No route, no server code: the row is a keyed row and travels through sync, backup, restore and account delete
+  verbatim (pinned by `server/internal/backup/goals_test.go`).
+
 ## #303 — review ahead and cram: practice events (contract 57)
 
 - **New event type `practice`** (`events/README.md`, Event types and Payloads): an answer in a review-ahead or cram
