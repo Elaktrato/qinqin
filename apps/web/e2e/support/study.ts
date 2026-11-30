@@ -1,7 +1,7 @@
 // Study data written through the push API in the shapes of
 // docs/contracts/study/rows.json and events/payloads.json.
 
-import { epub } from './epub';
+import { epubChapters } from './epub';
 import { ulid } from './api';
 import type { Learner } from './fixtures';
 
@@ -113,9 +113,14 @@ export async function putRow(learner: Learner, ws: number, key: string, data: un
 
 /** Uploads a one-chapter epub to a workspace's library; returns the book id. */
 export async function addBook(learner: Learner, language: string, title: string, paragraphs: string[]): Promise<number> {
+	return addBookChapters(learner, language, title, [paragraphs]);
+}
+
+/** addBookChapters uploads a book of several chapters (one list of paragraphs each). */
+export async function addBookChapters(learner: Learner, language: string, title: string, chapters: string[][]): Promise<number> {
 	const form = new FormData();
 	form.set('workspace', String(learner.workspaces[language]));
-	form.set('file', new Blob([new Uint8Array(epub(title, language, paragraphs))]), 'book.epub');
+	form.set('file', new Blob([new Uint8Array(epubChapters(title, language, chapters))]), 'book.epub');
 	const book = await learner.api.post<{ id: number }>('/api/library/upload', form);
 	return book.id;
 }
