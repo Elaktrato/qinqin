@@ -60,7 +60,7 @@ Alt+E/F browser menu, Alt+Space window menu) and the modifiers working.
 
 A press matches a shortcut when its written form is one of the shortcut's resolved keys, and it is not held
 (`repeat`), not handled already (`defaultPrevented`), and not in an IME composition. In a text field (an input
-that takes text, a textarea, a select, an editable element) only a `field: "alt"` shortcut matches, and only with
+that takes text, a textarea, an editable element; not a closed select) only a `field: "alt"` shortcut matches, and only with
 Alt. Handlers add their own guards on top (a card's own input, an open menu, the reader's lookup popup).
 
 ## The row `shortcuts` (`row`, `resolve`)
@@ -79,8 +79,8 @@ Resolving (the keys every shortcut has now):
 
 ## A remap (`remap`, `reset`)
 
-Refused, with the first reason that applies: `unknown` (no such shortcut), `fixed`, `invalid` (not a written
-form), `reserved`, `clash` — another shortcut in the same scope or a scope active at the same time already has
+Refused, with the first reason that applies: `unknown` (no such shortcut), `fixed`, `reserved` (also a press
+with Ctrl or Meta), `invalid` (not a written form), `clash` — another shortcut in the same scope or a scope active at the same time already has
 the key after resolving the row without this shortcut's entry; the answer names that shortcut (`other`, the
 first in registry order), and the client says its name. Accepted: the entry is written; a key equal to the
 shortcut's only default removes the entry instead. A reset removes one entry, or every entry of a known shortcut
