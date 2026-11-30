@@ -5,6 +5,21 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #305 — card browser: tags, reset, the filter query, saved filters (contract 56)
+
+Renumber on merge: contract 54 is #302's and 55 is #306's (built in parallel); if the order changes, this entry, `ContractVersion` and `version/version.json` move with it.
+
+- **New fixture `study/card-browser.json`** (rule `study/card-browser`; study README "Card browser"): card tags as the
+  client member `extra.tags` (one word each, 1–40 characters, case-insensitive, at most 20); the reset mark
+  `extra.reset = {at}` (the card's reviews up to `at` stop counting for it: new again; EXP, streaks and the heatmap
+  keep them); lapses (Again after a card's first review; #66 counts the same); the filter query of the browser's
+  address and of saved filters (parameters, canonical form, matching, sorting); the saved filters row. The server
+  stores both members verbatim (no typed member, no route change for them).
+- **`study/canonical.json`**: merged duplicates take the union of the tags and the latest reset.
+- **`keyed/families.json`**: new workspace family `card-filters` (saved card filters).
+- **`POST /api/entries/bases`** (`decks/README.md`): optional `"with": ["glosses", "levels"]` adds `glosses` and
+  `levels` to every row; without it nothing changes, unknown names are ignored.
+
 ## #302 — suspended cards (contract 54)
 
 - **New fixture `study/suspend.json`** (rule `study/suspend`; README "Suspended cards"): a card is suspended by the
