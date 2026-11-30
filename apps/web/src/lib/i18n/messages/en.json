@@ -1361,6 +1361,8 @@
 	"flashcards.hint.shownPicture": "Hint shown: the picture.",
 	"flashcards.hint.shownReading": "Hint shown: the reading.",
 	"flashcards.hint.shownRomanisation": "Hint shown: the romanisation.",
+	"flashcards.hint.shownWritten": "Hint shown: the written form.",
+	"flashcards.hint.written": "Written form: {written}",
 	"flashcards.list.create": "Create deck",
 	"flashcards.list.createFailed": "Could not create the deck.",
 	"flashcards.list.deleteNamed": "Delete {name}",

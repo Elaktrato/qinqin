@@ -18,6 +18,13 @@
 	const roman = useRomanisation();
 	const shown = $derived(roman.shown(entry.readings));
 	const hidden = $derived(roman.hidden(entry.readings));
+	// The words around {written} in the hint's label ("Written form: {written}", 「表記：{written}」).
+	const MARK = '\u0001';
+	const writtenLabel = $derived.by(() => {
+		const text = t('flashcards.hint.written', { written: MARK });
+		const at = text.indexOf(MARK);
+		return at < 0 ? [`${text} `, ''] : [text.slice(0, at), text.slice(at + MARK.length)];
+	});
 </script>
 
 {#each hints.visible as kind (kind)}
@@ -33,9 +40,11 @@
 	{/if}
 	{#if kind === 'written' && entry.written}
 		<!-- The listening card's written form (#135): the word as it is written, asked for as a hint. -->
-		<p class="hint-written" data-hint="written" lang={studyLang(entry.language)}>
-			<span class="visually-hidden">{t('settings.hints.kind.written')}: </span>{entry.written}
-		</p>
+		<!-- The label (with the interface's own colon) is read in the interface language; only the word is study text. -->
+		<p class="hint-written" data-hint="written"
+			><span class="visually-hidden">{writtenLabel[0]}</span><span lang={studyLang(entry.language)}>{entry.written}</span
+			><span class="visually-hidden">{writtenLabel[1]}</span></p
+		>
 	{/if}
 	{#if kind === 'romanisation' && hidden.length > 0}
 		<ul class="hint-readings" data-hint="romanisation" aria-label={t('flashcards.card.romanisation')}>

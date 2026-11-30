@@ -80,8 +80,14 @@ describe('ListeningCard front', () => {
 		expect(screen.queryByText('公式')).toBeNull();
 		await fireEvent.click(screen.getByRole('button', { name: 'Hint' }));
 		const written = document.querySelector('[data-hint="written"]');
-		expect(written?.textContent).toContain('公式');
-		expect(written?.getAttribute('lang')).toMatch(/^zh/);
+		expect(written?.textContent).toBe('Written form: 公式');
+		// Only the word is in the study language: the label is read in the interface's voice.
+		expect(written?.getAttribute('lang')).toBeNull();
+		const word = written?.querySelector('[lang]');
+		expect(word?.textContent).toBe('公式');
+		expect(word?.getAttribute('lang')).toMatch(/^zh/);
+		// The announcement names the written form, not the picture.
+		expect(screen.getByTestId('hint-note').textContent).toBe('Hint shown: the written form.');
 	});
 
 	it('Show answer finishes the card self-graded (no suggestion)', async () => {

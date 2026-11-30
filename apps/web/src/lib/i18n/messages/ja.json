@@ -1361,6 +1361,8 @@
 	"flashcards.hint.shownPicture": "ヒント（画像）を表示しました。",
 	"flashcards.hint.shownReading": "ヒント（読み）を表示しました。",
 	"flashcards.hint.shownRomanisation": "ヒント（発音表記）を表示しました。",
+	"flashcards.hint.shownWritten": "ヒント（表記）を表示しました。",
+	"flashcards.hint.written": "表記：{written}",
 	"flashcards.list.create": "デッキを作成",
 	"flashcards.list.createFailed": "デッキを作成できませんでした。",
 	"flashcards.list.deleteNamed": "{name}を削除",

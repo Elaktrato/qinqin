@@ -1361,6 +1361,8 @@
 	"flashcards.hint.shownPicture": "Hinweis gezeigt: das Bild.",
 	"flashcards.hint.shownReading": "Hinweis gezeigt: die Lesung.",
 	"flashcards.hint.shownRomanisation": "Hinweis gezeigt: die Umschrift.",
+	"flashcards.hint.shownWritten": "Hinweis gezeigt: die Schreibung.",
+	"flashcards.hint.written": "Schreibung: {written}",
 	"flashcards.list.create": "Deck erstellen",
 	"flashcards.list.createFailed": "Das Deck ließ sich nicht erstellen.",
 	"flashcards.list.deleteNamed": "{name} löschen",

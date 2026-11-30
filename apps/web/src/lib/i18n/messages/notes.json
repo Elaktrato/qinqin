@@ -183,6 +183,7 @@
 	"flashcards.deck.suspendedCount": "Beside the due and new counts of a deck: how many of its cards are suspended (out of reviews until unsuspended).",
 	"flashcards.delete.split": "{head} is flashcards.delete.head; {parts} a comma-separated list of flashcards.delete.staysIn / movesToGeneral.",
 	"flashcards.delete.staysIn": "{deck} is a deck name.",
+	"flashcards.hint.written": "Screen-reader label of the listening card's written-form hint; {written} is the word (in the study language), shown on its own. Use the interface language's colon.",
 	"flashcards.listening.front": "Accessible name of the listening card's front (screen readers): the part that holds the sound.",
 	"flashcards.listening.homophones": "Heading of the list of other words that sound the same as the answer (homophones), on the listening card's answer.",
 	"flashcards.listening.noSound.noClip": "First reason line of the no-sound state; followed by noSound.voiceOff or noSound.noVoice in the same paragraph.",
