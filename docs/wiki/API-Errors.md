@@ -92,6 +92,7 @@ Every error body is JSON `{"error": code, "message": "English sentence"}`. Branc
 | `ai_disabled` | 409 | AI routes: QINQIN_SECRET is missing or invalid, or the server's AI provider setting is invalid; no key can be stored or used. |
 | `key_undecryptable` | 409 | AI routes: the stored key was sealed with another QINQIN_SECRET and cannot be read; enter it again. |
 | `in_flight` | 409 | AI routes: another AI request of this user is still running. |
+| `no_speech` | 409 | POST /api/ai/speech: the chosen provider has no speech output (#301). Use the device voice or choose OpenAI or Google Gemini. |
 | `no_vision` | 409 | POST /api/journal/photos/{id}/transcribe: the active model cannot read photos; the message names model and provider. Offer offline reading. |
 | `unknown_provider` | 404 | AI routes: no provider with that id. |
 | `invalid_model` | 422 | The model id is empty or not letters, digits and . _ : / @ - (at most 200 characters). |

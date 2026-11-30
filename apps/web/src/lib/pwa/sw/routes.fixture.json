@@ -80,6 +80,10 @@
 		"access": "user"
 	},
 	{
+		"pattern": "DELETE /api/ai/speech",
+		"access": "user"
+	},
+	{
 		"pattern": "DELETE /api/entries/{id}/examples/{draftId}",
 		"access": "user"
 	},
@@ -201,6 +205,10 @@
 	},
 	{
 		"pattern": "GET /api/ai/providers",
+		"access": "user"
+	},
+	{
+		"pattern": "GET /api/ai/speech",
 		"access": "user"
 	},
 	{
@@ -653,6 +661,10 @@
 	},
 	{
 		"pattern": "POST /api/ai/keys/{provider}/test",
+		"access": "user"
+	},
+	{
+		"pattern": "POST /api/ai/speech",
 		"access": "user"
 	},
 	{
