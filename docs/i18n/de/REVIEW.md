@@ -408,3 +408,24 @@ native-German teacher agents ("Becker", "Wolf"). Applied (orchestrator's decisio
 - The no-voice sentences are joined with `joinSentences` (a code change for Japanese; German unchanged).
 - Glossary: rows for Sprachausgabe, Stimme, Vorlesen and Nachsprechen.
 - Not applied: Wolf's „Auswahl zu Ende vorgelesen“ (Becker's shorter form chosen).
+
+## AI voices (2026-11-30, #301)
+
+The 27 new keys of AI voices (`settings.audio.ai.*`, `common.audio.aiVoice*`, `apiError.noSpeech`,
+`admin.delete.preview.aiAudio`, `sources.audio.aiVoice`, the changed `settings.workspaces.audioHint`), read by two
+native-German teacher agents ("Becker", "Wolf"). Applied (orchestrator's decisions):
+
+- `common.audio.aiVoiceUnavailable` (Wolf should-fix, Becker nit; code): two variants, „Die KI-Stimme ist gerade nicht
+  verfügbar.“ and, when the device voice takes over, „…, deshalb spricht die Gerätestimme.“ (`…Device`, tested).
+- `settings.audio.ai.lede` (both): „Gerätestimme“ and the cost per new clip: „…; dein Anbieter kann dir jeden neuen
+  Clip in Rechnung stellen.“
+- `settings.audio.ai.storage` (both): „auf diesem Server“, „insgesamt bis zu 200 MB“, „Serversicherungen“.
+- `settings.audio.ai.usage` (both; Wolf: the cache is per account): „KI-Audio für dein Konto auf diesem Server: …“;
+  `settings.workspaces.audioHint` says the stored KI-Audio belongs to the account.
+- `settings.audio.ai.privacy` (both): „Nur der Text, der vorgelesen werden soll, wird … gesendet.“
+- `settings.audio.ai.playing` (both): no space before the ellipsis.
+- `sources.audio.aiVoice` (both): who switches it on (eine lernende Person) and what is kept (die Clips), Wolf's form.
+- `settings.audio.ai.noKey` (both, nit): two short sentences. `settings.audio.ai.choose`: „Anbieter auswählen…“.
+  `settings.audio.ai.sampleFailed` (Wolf): „ließ sich … nicht abspielen“. `apiError.noSpeech` (both): „bietet keine
+  KI-Stimmen an. Wähle in den KI-Einstellungen …“.
+- Not applied: Becker's „Sie springt ein…“ lede and „Kosten anfallen“ (the cost wording now names each new clip).
