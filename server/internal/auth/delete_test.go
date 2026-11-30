@@ -404,3 +404,29 @@ func TestDeleteUserRemovesShortcutsRow(t *testing.T) {
 		t.Fatalf("shortcuts rows after the delete: deleted user %d, other user %d; want 0 and 1", count(a), count(b))
 	}
 }
+
+// The learner's leech policy (#66, docs/contracts/study/leeches.json) is a
+// user-global keyed row: an account delete takes it, another user's stays.
+func TestDeleteUserRemovesLeechPolicyRow(t *testing.T) {
+	sqlDB, users := usersFixture(t)
+	ctx := context.Background()
+	admin := mkUser(t, sqlDB, "alice", true)
+	a := mkUser(t, sqlDB, "doomed", false)
+	b := mkUser(t, sqlDB, "stays", false)
+	for _, id := range []int64{a, b} {
+		if _, err := sqlDB.Exec(`INSERT INTO keyed_rows (user_id, workspace_id, key, data, version, updated_at, modified_at)
+			VALUES (?, NULL, 'leech-policy', '{"version":1,"threshold":6,"action":"suspend"}', 1, '2026-11-30T08:00:00Z', '2026-11-30T08:00:00Z')`, id); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if err := users.DeleteUser(ctx, admin, a, t.TempDir()); err != nil {
+		t.Fatal(err)
+	}
+	count := func(id int64) (n int) {
+		sqlDB.QueryRow(`SELECT COUNT(*) FROM keyed_rows WHERE user_id = ? AND key = 'leech-policy'`, id).Scan(&n)
+		return n
+	}
+	if count(a) != 0 || count(b) != 1 {
+		t.Fatalf("leech-policy rows after the delete: deleted user %d, other user %d; want 0 and 1", count(a), count(b))
+	}
+}
