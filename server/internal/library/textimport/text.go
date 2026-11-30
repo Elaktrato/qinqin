@@ -1,0 +1,151 @@
+package textimport
+
+import (
+	"regexp"
+	"strconv"
+	"strings"
+	"unicode"
+	"unicode/utf8"
+
+	"qinqin/internal/library"
+)
+
+const (
+	// chapterMaxChars is the most code points a chapter holds before it
+	// is cut at a paragraph boundary.
+	chapterMaxChars = 10000
+	// headingMaxChars is the longest line that can be a chapter heading.
+	headingMaxChars = 40
+	// The caps an epub has too (library/epub).
+	maxChapters   = 2000
+	maxParagraphs = 500_000
+)
+
+var (
+	numberedHeading = regexp.MustCompile(`^第[0-9０-９一二三四五六七八九十百千万零〇两兩]+[章回話话节節卷巻部篇幕集]`)
+	latinHeading    = regexp.MustCompile(`^(?i:chapter)\s+([0-9]+|[ivxlcdmIVXLCDM]+)\b`)
+	markdownHeading = regexp.MustCompile(`^#{1,3}\s+(.*?)[\s#]*$`)
+	loneHeadings    = map[string]bool{
+		"序章": true, "終章": true, "终章": true, "楔子": true, "序": true, "尾声": true, "尾聲": true,
+		"あとがき": true, "まえがき": true, "プロローグ": true, "エピローグ": true,
+	}
+)
+
+// heading reports whether a trimmed line is a chapter heading and gives
+// its title: at most headingMaxChars code points, no sentence-ending
+// punctuation, and a numbered heading (第一章), a lone one (序章),
+// "Chapter n" or a Markdown heading up to ###.
+func heading(line string) (string, bool) {
+	if utf8.RuneCountInString(line) > headingMaxChars || strings.ContainsAny(line, "。！？!?") {
+		return "", false
+	}
+	if m := markdownHeading.FindStringSubmatch(line); m != nil {
+		return m[1], m[1] != ""
+	}
+	if numberedHeading.MatchString(line) || latinHeading.MatchString(line) || loneHeadings[line] {
+		return line, true
+	}
+	return "", false
+}
+
+// cleanLine drops control characters (a tab becomes a space) and trims
+// white space, the ideographic space included.
+func cleanLine(s string) string {
+	s = strings.Map(func(r rune) rune {
+		switch {
+		case r == '\t':
+			return ' '
+		case r == '\uFEFF' || unicode.IsControl(r):
+			return -1
+		}
+		return r
+	}, s)
+	return strings.TrimFunc(s, unicode.IsSpace)
+}
+
+// lines normalises line ends and returns the cleaned, non-empty lines.
+func lines(text string) []string {
+	text = strings.ReplaceAll(text, "\r\n", "\n")
+	text = strings.ReplaceAll(text, "\r", "\n")
+	var out []string
+	for _, l := range strings.Split(text, "\n") {
+		if l = cleanLine(l); l != "" {
+			out = append(out, l)
+		}
+	}
+	return out
+}
+
+// textChapters splits plain text into chapters: every non-empty line is
+// a paragraph, a heading line starts a chapter and titles it, a chapter
+// without paragraphs is left out, and a long chapter is cut.
+func textChapters(text string) ([]library.Chapter, error) {
+	var (
+		chapters []library.Chapter
+		cur      library.Chapter
+	)
+	push := func() {
+		if len(cur.Paragraphs) > 0 {
+			chapters = append(chapters, cur)
+		}
+	}
+	for _, l := range lines(text) {
+		if title, ok := heading(l); ok {
+			push()
+			cur = library.Chapter{Title: title}
+			continue
+		}
+		cur.Paragraphs = append(cur.Paragraphs, library.Paragraph{{Text: l}})
+	}
+	push()
+	return finish(chapters)
+}
+
+// finish cuts long chapters and enforces the caps.
+func finish(chapters []library.Chapter) ([]library.Chapter, error) {
+	var out []library.Chapter
+	paras := 0
+	for _, c := range chapters {
+		paras += len(c.Paragraphs)
+		out = append(out, split(c)...)
+	}
+	if len(out) == 0 {
+		return nil, ErrEmpty
+	}
+	if len(out) > maxChapters || paras > maxParagraphs {
+		return nil, ErrTooLarge
+	}
+	return out, nil
+}
+
+// split cuts a chapter longer than chapterMaxChars at paragraph
+// boundaries; later parts carry the title with " (2)", " (3)"…
+func split(c library.Chapter) []library.Chapter {
+	var (
+		parts []library.Chapter
+		cur   []library.Paragraph
+		size  int
+	)
+	for _, p := range c.Paragraphs {
+		n := 0
+		for _, r := range p {
+			n += utf8.RuneCountInString(r.Text)
+		}
+		if len(cur) > 0 && size+n > chapterMaxChars {
+			parts = append(parts, library.Chapter{Paragraphs: cur})
+			cur, size = nil, 0
+		}
+		cur = append(cur, p)
+		size += n
+	}
+	if len(cur) > 0 {
+		parts = append(parts, library.Chapter{Paragraphs: cur})
+	}
+	for i := range parts {
+		parts[i].Title = c.Title
+		if i > 0 && c.Title != "" {
+			parts[i].Title = c.Title + " (" + strconv.Itoa(i+1) + ")"
+		}
+	}
+	return parts
+}
