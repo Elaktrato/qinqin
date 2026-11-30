@@ -21,9 +21,10 @@
 	);
 </script>
 
-<Sheet bind:open={store.overlayOpen} label={t('app.shortcuts.title')}>
+<!-- Focus starts on the heading: on the close button its tooltip would take the first Escape. -->
+<Sheet bind:open={store.overlayOpen} label={t('app.shortcuts.title')} initialFocus="[data-overlay-heading]">
 	<div class="overlay" data-testid="shortcuts-overlay">
-		<h2>{t('app.shortcuts.title')}</h2>
+		<h2 tabindex="-1" data-overlay-heading>{t('app.shortcuts.title')}</h2>
 		{#each sections as section (section.id)}
 			<section aria-labelledby="{uid}-{section.id}" data-scope={section.id}>
 				<h3 id="{uid}-{section.id}">{section.label}</h3>

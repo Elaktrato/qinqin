@@ -6,7 +6,7 @@ import ShortcutSettings from './ShortcutSettings.svelte';
 
 let ctx: TestContext;
 let stored: unknown;
-let saveRow: ReturnType<typeof vi.fn>;
+let saveRow: ReturnType<typeof vi.fn<(v: unknown) => Promise<void>>>;
 let store: ShortcutStore;
 
 async function setup(row: unknown = null, save: (v: unknown) => Promise<void> = async (v) => void (stored = v)) {

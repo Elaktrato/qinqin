@@ -27,6 +27,8 @@ test('? lists the study shortcuts first and closes again', async ({ page, learne
 	await expect(headings.first()).toHaveText('Studying');
 	await expect(headings.last()).toHaveText('Everywhere');
 	await expect(overlay.locator('[data-shortcut="study.grade.3"]')).toContainText('3');
+	// Focus starts on the heading (a focused close button's tooltip would take the first Escape).
+	await expect(overlay.getByRole('heading', { level: 2 })).toBeFocused();
 	// A grade key under the open overlay grades nothing.
 	await page.keyboard.press('3');
 	await expect(overlay).toBeVisible();
