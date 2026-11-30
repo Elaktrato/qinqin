@@ -5,7 +5,9 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## #301 — AI voices (contract 67; renumber on merge: #69 = 65, #141 = 66 run in parallel)
+## #301 — AI voices (contract 67)
+
+Renumber on merge: #69 text import (65) and #141 deck export (66) run on parallel branches.
 
 - **New contract folder `audio/`** with the fixture `audio/ai-voice.json` (rule `audio/ai-voice`): the voice order of a
   play (a recording, then an AI voice when switched on, online and not cooling down, then the device voice), the cache
