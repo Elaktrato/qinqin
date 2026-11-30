@@ -30,6 +30,8 @@ export interface HighlightActions {
 	readonly notice: string;
 	pick(color: HighlightColor): void;
 	note(): void;
+	/** Reads the selection aloud (#232); the bar shows the button only when it is given. */
+	readAloud?: () => void;
 }
 
 export const COLOR_NAMES: Readonly<Record<HighlightColor, string>> = labelRecord({

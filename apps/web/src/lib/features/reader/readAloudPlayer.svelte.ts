@@ -277,6 +277,11 @@ export class ReadAloudPlayer {
 		}
 	}
 
+	/** openSettings opens the system's voice settings (the Android shell), where a missing voice is installed. */
+	async openSettings(): Promise<void> {
+		await (this.#voice ?? this.#deps.voice()).openSettings();
+	}
+
 	/** hidden: the page went out of sight (screen locked, another app or tab): pause where it is. */
 	hidden(): void {
 		this.pause();

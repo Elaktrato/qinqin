@@ -76,6 +76,10 @@ export const SHORTCUTS: readonly ShortcutDef[] = [
 	{ id: 'reader.bookmark', scope: 'reader', keys: ['B'], label: () => t('app.shortcuts.action.bookmark') },
 	{ id: 'reader.highlight', scope: 'reader', keys: ['H'], label: () => t('app.shortcuts.action.highlight') },
 	{ id: 'reader.reveal', scope: 'reader', keys: ['R'], label: () => t('app.shortcuts.action.readings') },
+	{ id: 'reader.aloud', scope: 'reader', keys: ['P'], label: () => t('app.shortcuts.action.readAloud') },
+	{ id: 'reader.aloud.stop', scope: 'reader', keys: ['S'], label: () => t('app.shortcuts.action.stopReading') },
+	{ id: 'reader.aloud.previous', scope: 'reader', keys: [','], label: () => t('app.shortcuts.action.previousSentence') },
+	{ id: 'reader.aloud.next', scope: 'reader', keys: ['.'], label: () => t('app.shortcuts.action.nextSentence') },
 	{ id: 'reader.close', scope: 'reader', keys: ['Escape'], fixed: true, label: () => t('app.shortcuts.action.closeLookup') },
 	{ id: 'reader.scan', scope: 'reader', keys: ['Shift'], fixed: true, hold: true, label: () => t('app.shortcuts.action.scan') }
 ];

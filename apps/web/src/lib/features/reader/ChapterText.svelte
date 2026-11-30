@@ -281,9 +281,21 @@
 		text-underline-offset: 0.2em;
 	}
 
+	/* The sentence being read aloud (#232): a wash of the reading accent, underlined, so it stays apart from the
+	   looked-up word and the learner's highlights. Not in the accessibility tree (a CSS highlight). */
+	:global(::highlight(reader-aloud)) {
+		background-color: color-mix(in srgb, var(--reading-accent) 16%, transparent);
+		text-decoration: underline 2px var(--reading-accent);
+		text-underline-offset: 0.25em;
+	}
+
 	/* Forced colours: the looked-up word is the system selection, user
 	   highlights the system mark colours (their names stay in the panel). */
 	@media (forced-colors: active) {
+		:global(::highlight(reader-aloud)) {
+			background-color: Highlight;
+			color: HighlightText;
+		}
 		:global(::highlight(reader-lookup)) {
 			background-color: Highlight;
 			color: HighlightText;

@@ -445,14 +445,14 @@ describe('BookView rail (#102)', () => {
 		expect(await screen.findByRole('button', { name: 'Close the highlight editor' })).toBeTruthy();
 	});
 
-	it('the bookmark and highlight live regions are outside the rail and the sheet', async () => {
+	it('the bookmark, highlight and read-aloud live regions are outside the rail and the sheet', async () => {
 		setWidth(1280);
 		render(BookView, { props: { id: 1, chapter: 0 }, context: ctx.context });
 		const rail = await screen.findByRole('complementary', { name: 'Side panel' });
 		const regions = [...document.querySelectorAll('[role="status"], [role="alert"]')].filter((el) =>
 			el.classList.contains('visually-hidden')
 		);
-		expect(regions).toHaveLength(4);
+		expect(regions).toHaveLength(5);
 		for (const region of regions) expect(rail.contains(region)).toBe(false);
 	});
 
