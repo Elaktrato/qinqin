@@ -263,3 +263,16 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font/licence names stay as they are. Pu
 | vacation: Schedule / scheduled / active | 休暇を登録 / 予定 / 期間中 | |
 | derived level (tooltip) | この級の単語に含まれる字として推定 | badge stays 推定 |
 | joined result pieces | reader clauses joined by 。 (reader.words.joinClauses); history add result = stems + {parts}しました。 | lists use the locale's 、 |
+
+## Card browser (#305)
+
+| English | Japanese | Note |
+|---|---|---|
+| card browser / Browse cards | カードを一覧で見る（ページ見出し: カード） | every card of the workspace in one list |
+| tag (on a card) | タグ / タグを追加・タグを外す | one word per tag |
+| reset the schedule | スケジュールをリセット（確認: 復習スケジュールをリセットしますか？） | the card starts over as 新規; reviews stay in 学習履歴 |
+| filter / saved filter / clear filters | 絞り込み / 保存した絞り込み / 絞り込みを解除 | |
+| in review (card state, not due yet) | 復習待ち | due stays 復習予定; 学習中 stays learning |
+| buried until tomorrow | 明日まで保留 | bury = 保留 (see suspend: 出題停止) |
+| interval / stability / difficulty | 間隔 / 安定性 / 難易度 | |
+| ascending / descending | 昇順 / 降順 | |

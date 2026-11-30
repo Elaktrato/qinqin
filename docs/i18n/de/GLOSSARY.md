@@ -230,3 +230,16 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font names stay as they are.
 | lemmatizer rules | Lemmatisierungsregeln | |
 | study reminder (mail) | die Lernerinnerung; abbestellen = unsubscribe | |
 | access token columns | Zugriff / Aktionen / Ablauf / Zuletzt genutzt; Expires after = Gültig für | |
+
+## Card browser (#305)
+
+| English | German | Note |
+|---|---|---|
+| card browser / Browse cards | Karten durchsuchen (page title: Karten) | the page lists every card of the workspace |
+| tag (on a card) | der Tag, die Tags; taggen | as in Anki DE; one word per tag |
+| reset the schedule | den Zeitplan zurücksetzen | the card starts over as a new card; reviews stay |
+| filter / saved filter / clear filters | der Filter / gespeicherter Filter / Filter zurücksetzen | |
+| in review (card state, not due yet) | in Wiederholung | due stays „fällig“ |
+| buried until tomorrow | bis morgen zurückgestellt | bury = zurückstellen |
+| interval | das Intervall | |
+| stability / difficulty (FSRS) | die Stabilität / die Schwierigkeit | |
