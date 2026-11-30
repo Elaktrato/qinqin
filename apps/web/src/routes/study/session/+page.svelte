@@ -50,6 +50,8 @@
 		regradeAction,
 		regradeQueue,
 		replaceSessionReview,
+		suspendInQueue,
+		unsuspendInQueue,
 		type GradedStep
 	} from '$lib/features/flashcards/session/regrade';
 	import { companionEntryIds } from '$lib/features/flashcards/session/eligibility.svelte';
@@ -80,7 +82,7 @@ import type { Run } from '$lib/studycore/vacation';
 	import { SESSION_CONFIG_KEY, loadConfig } from '$lib/features/flashcards/session/session';
 	import { safeFrom } from '$lib/routing/here';
 	import { companionNote, plansOffline, sessionStartError, showCompanionNote } from '$lib/features/flashcards/session/sessionStart';
-	import { addCard } from '$lib/features/flashcards/commands/cards';
+	import { addCard, suspendCards, unsuspendCards } from '$lib/features/flashcards/commands/cards';
 	import { loadStudyData, withStudy } from '$lib/studycore/data';
 	import { activeWeights } from '$lib/studycore/readModel';
 	import { getFrequencyPacks } from '$lib/api/frequency';
@@ -1088,7 +1090,7 @@ import type { Run } from '$lib/studycore/vacation';
 		const workspaceId = sessionWorkspaceId;
 		if (at === null || grading || workspaceId === null) return;
 		const step = steps[at];
-		if (step === undefined) return;
+		if (step === undefined || step.suspended === true) return;
 		const action = regradeAction(step, value);
 		if (action === 'none') {
 			await leaveBack();
@@ -1119,6 +1121,92 @@ import type { Run } from '$lib/studycore/vacation';
 		} finally {
 			grading = false;
 		}
+	}
+
+	/**
+	 * canSuspend: the card on screen is a stored card (a virtual item has no
+	 * row to mark until its first grade) and nothing else is running (#302).
+	 */
+	const canSuspend = $derived(
+		viewing === null && !complete && !grading && resolved !== null && resolved.item.virtual !== true && !offlineSession
+	);
+
+	/**
+	 * suspendCurrent suspends the card on screen (#302, key S): its row gains
+	 * extra.suspended, it and its pending re-shows leave the queue and the
+	 * next card shows. Back reaches the step, where Unsuspend undoes it.
+	 */
+	async function suspendCurrent(): Promise<void> {
+		const current = resolved;
+		const workspaceId = sessionWorkspaceId;
+		if (!canSuspend || current === null || workspaceId === null) return;
+		const item = current.item;
+		gradeError = '';
+		grading = true;
+		try {
+			await suspendCards(session.study, workspaceId, [item.cardId]);
+			if (sessionWorkspaceId !== workspaceId) return;
+			steps = pushStep(steps, {
+				pos: index,
+				item,
+				grade: null,
+				suspended: true,
+				suggested: null,
+				finishedAt: finishedAt ?? Date.now(),
+				review: null,
+				tier: current.tier,
+				shown: current
+			});
+			cards = cards.map((card) => (card.id === item.cardId ? { ...card, suspended: { at: new Date().toISOString(), reason: 'manual' } } : card));
+			if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+			buryNote = '';
+			queue = suspendInQueue(queue, index);
+			gradedMessage = t('study.session.suspendedNote');
+			ensureEntry(queue[index]);
+			await tick();
+			faceHeading?.focus();
+		} catch (err) {
+			if (sessionWorkspaceId === workspaceId) gradeError = errorText(err, t('study.session.suspendFailed'));
+		} finally {
+			grading = false;
+		}
+	}
+
+	/** unsuspendStep undoes a suspend shown by Back: the card comes again after the current one. */
+	async function unsuspendStep(): Promise<void> {
+		const at = backAt;
+		const workspaceId = sessionWorkspaceId;
+		if (at === null || grading || workspaceId === null) return;
+		const step = steps[at];
+		if (step === undefined || step.suspended !== true) return;
+		gradeError = '';
+		grading = true;
+		try {
+			await unsuspendCards(session.study, workspaceId, [step.item.cardId]);
+			if (sessionWorkspaceId !== workspaceId) return;
+			cards = cards.map((card) => {
+				if (card.id !== step.item.cardId) return card;
+				const { suspended: _gone, ...rest } = card;
+				void _gone;
+				return rest;
+			});
+			queue = unsuspendInQueue(queue, index, step.item);
+			steps = steps.filter((_, i) => i !== at);
+			gradedMessage = t('study.session.unsuspendedNote');
+			backAt = null;
+			ensureEntry(queue[index]);
+			await tick();
+			faceHeading?.focus();
+		} catch (err) {
+			if (sessionWorkspaceId === workspaceId) gradeError = errorText(err, t('study.session.unsuspendFailed'));
+		} finally {
+			grading = false;
+		}
+	}
+
+	/** withSuspendKey adds "S suspends" while the card on screen can be suspended. */
+	function withSuspendKey(keys: string): string {
+		return canSuspend ? t('study.session.keysSuspend', { keys }) : keys;
 	}
 
 	/** The card's first deck (General for general) and its level ("JLPT kanji N5"), each a tag on the face (#286). */
@@ -1350,9 +1438,15 @@ import type { Run } from '$lib/studycore/vacation';
 				void leaveBack();
 				return;
 			}
+			// Suspend (#302): S, before or after the answer.
+			if ((event.key === 's' || event.key === 'S') && canSuspend) {
+				event.preventDefault();
+				void suspendCurrent();
+				return;
+			}
 		}
 		if (viewing !== null) {
-			if (blocksGradeKeys(event.target)) return;
+			if (blocksGradeKeys(event.target) || viewing.suspended === true) return;
 			const value = GRADE_KEYS[event.key];
 			if (value !== undefined) {
 				event.preventDefault();
@@ -1527,16 +1621,20 @@ import type { Run } from '$lib/studycore/vacation';
 				: t('study.session.count', { position: queueProgress.position, total: queueProgress.total })}
 			done={shownDone && shownCard !== null}
 			keys={viewing !== null
-				? t('study.session.regrade.keys')
-				: withBackKey(withHintKey(
+				? viewing.suspended === true
+					? t('study.session.suspendedKeys')
+					: t('study.session.regrade.keys')
+				: withSuspendKey(withBackKey(withHintKey(
 						done && canSound(currentAudio)
 							? t('study.session.keysPlays', { keys: KEY_HINTS[item.kind] })
 							: KEY_HINTS[item.kind]
-					))}
+					)))}
 			bind:heading={faceHeading}
 		>
 			{#snippet chips()}
-				{#if viewing !== null}
+				{#if viewing !== null && viewing.suspended === true}
+					<Tag>{t('study.session.suspendedChip')}</Tag>
+				{:else if viewing !== null && viewing.grade !== null}
 					<Tag>{t('study.session.regrade.chip', { grade: GRADE_NAMES[viewing.grade] })}</Tag>
 				{/if}
 				{#if item.kind === 'sentence' && shownCard !== null}
@@ -1569,7 +1667,13 @@ import type { Run } from '$lib/studycore/vacation';
 				{/if}
 			{/snippet}
 			{#snippet grades()}
-				{#if viewing !== null}
+				{#if viewing !== null && viewing.suspended === true}
+					<div class="unsuspend">
+						<Button variant="primary" disabled={grading} onclick={() => void unsuspendStep()}
+							>{t('study.session.unsuspend')}</Button
+						>
+					</div>
+				{:else if viewing !== null}
 					<GradeBar
 						intervals={backIntervals}
 						suggested={viewing.suggested}
@@ -1600,6 +1704,14 @@ import type { Run } from '$lib/studycore/vacation';
 				{#if viewing !== null}
 					<Button variant="plain" aria-keyshortcuts="Escape" onclick={() => void leaveBack()}
 						>{t('study.session.regrade.return')}</Button
+					>
+				{:else if resolved !== null && resolved.item.virtual !== true && !offlineSession}
+					<Button
+						variant="plain"
+						aria-label={t('study.session.suspendLabel')}
+						aria-keyshortcuts="s"
+						disabled={!canSuspend}
+						onclick={() => void suspendCurrent()}>{t('study.session.suspend')}</Button
 					>
 				{/if}
 			{/snippet}
@@ -1712,6 +1824,11 @@ import type { Run } from '$lib/studycore/vacation';
 
 	.loading-card {
 		text-align: center;
+	}
+
+	.unsuspend {
+		display: flex;
+		justify-content: center;
 	}
 
 	.error {

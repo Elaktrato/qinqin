@@ -3,6 +3,7 @@
 // and manageable), with the state of the word, a folded search string
 // built once, filters and sorts. Pure; the component only renders.
 
+import { isSuspended } from '$lib/studycore/suspend';
 import { shownWritten } from '$lib/entry/displayForm';
 import { t } from '$lib/i18n';
 import type { EntryBase } from '$lib/api/types';
@@ -24,8 +25,10 @@ export interface DeckRow {
 	state: WordState;
 	/** The vocab card's 0-100 memory score. */
 	score: number;
-	/** The earliest due instant among the entry's reviewed cards. */
+	/** The earliest due instant among the entry's reviewed cards that are not suspended. */
 	nextDue: string | null;
+	/** How many of the row's cards are suspended (#302). */
+	suspended: number;
 	addedAt: string;
 	/** Folded written form, readings and entry id. */
 	search: string;
@@ -65,6 +68,8 @@ export function deckRows(
 		const schedule = vocab === null ? null : (index.get(vocab.id) ?? null);
 		let nextDue: string | null = null;
 		for (const card of group) {
+			// A suspended card is never due (#302).
+			if (isSuspended(card)) continue;
 			const due = index.get(card.id)?.due;
 			if (due !== undefined && (nextDue === null || instant(due) < instant(nextDue))) nextDue = due;
 		}
@@ -78,11 +83,22 @@ export function deckRows(
 			state: classifySchedule(schedule),
 			score: schedule === null ? 0 : cardScore(schedule.stability),
 			nextDue,
+			suspended: group.filter(isSuspended).length,
 			addedAt: (vocab ?? group[0]).createdAt,
 			search: foldSearch([written, ...readings, String(entryId)].join(SEP))
 		});
 	}
 	return rows.sort((a, b) => a.entryId - b.entryId);
+}
+
+/**
+ * wordSuspended: every card of the word is suspended (#302), its Read the
+ * sentence cards aside (they are the learner's own and a word's suspend
+ * leaves them). The deck page's "Suspended" chip shows only then.
+ */
+export function wordSuspended(row: Pick<DeckRow, 'vocab' | 'siblings'>): boolean {
+	const cards = [row.vocab, ...row.siblings].filter((card): card is StudyCard => card !== null && card.kind !== 'read');
+	return cards.length > 0 && cards.every(isSuspended);
 }
 
 export interface RowQuery {

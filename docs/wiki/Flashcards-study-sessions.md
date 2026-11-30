@@ -106,6 +106,7 @@ The actions sit at the bottom of the screen. Before the answer there is one butt
 | Tones | 1 to 5 set the highlighted syllable's tone (5 is neutral), ← and → move, Backspace clears, Enter checks; then 1 to 4 grade |
 | Every card with a hint left | H asks for the next hint (Alt+H inside a text field, where H is a letter) |
 | Every card, once one was graded | Z goes back to the card graded before (see [Changing a grade](#changing-a-grade)); there 1 to 4 change its grade and Esc returns |
+| Every card you already have | S suspends it (see [Suspending a card](#suspending-a-card)) |
 
 ## Hints
 
@@ -159,6 +160,16 @@ Clicked **Again** when you meant **Good**? Press **Back** (next to the grade but
 A changed grade undoes what the old one did in the session: an Again card's re-show is taken out again (unless you already saw it), and changing to Again queues one, a few cards later. The schedule, XP, streak, the daily counts, the heatmap, goals, milestones, Stats and the optimizer's training data all count the card once, with the new grade, and on the same day as before. Burying and the daily limits do not depend on the grade, so they stay as they were.
 
 Back belongs to the open session: after a reload, a workspace switch or a new session the earlier grades stay as they are. It works offline too; the change is sent with the other queued reviews. Nothing is ever edited or deleted: the new grade is a new review that names the one it replaces, so another device (or an older copy of the app that does not know about it yet) sees both until it catches up.
+
+## Suspending a card
+
+A card you never want to see again for now, but do not want to delete, can be **suspended**: no session plans it, it is never due or new, and a suspended word plans no sentence, writing, tone, reverse or cloze card. Its reviews and schedule are kept, so **Unsuspend** brings it back where it was: due at its old due date (at once if that has passed), never as a new card.
+
+- **In a session:** **Suspend** next to Back, or the key S, suspends the card on screen (only that card; a card that does not exist yet, such as a new companion, cannot be suspended, and an offline session offers no Suspend). The next card comes up. Back (Z) shows the suspended card with **Unsuspend** in place of the grades; it then comes again after the card you are on.
+- **On a word's page:** **Suspend** next to "In study deck" suspends all of the word's cards; a "Suspended" chip and **Unsuspend** show while any of them is.
+- **Card manager** (**Study → Advanced**) and a deck's page: select words and press **Suspend** or **Unsuspend**; the toast undoes it. The card manager's **Show** list has **Suspended words**.
+
+The decks list, a deck's page and Stats say how many cards are suspended. Due and new counts, retention ("Recall") and reminders leave suspended cards out; words, cards, word states and mastered words still count them, and on the mastery map a character whose reviewed cards are all suspended keeps its colour with a dashed outline. Suspending syncs with your other devices and is in backups.
 
 ## The end of a session
 

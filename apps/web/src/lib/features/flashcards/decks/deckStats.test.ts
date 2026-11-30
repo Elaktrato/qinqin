@@ -27,6 +27,7 @@ interface FixtureCard {
 	entryId: number;
 	deckIds: string[];
 	schedule: Schedule | null;
+	suspended?: { at: string; reason: string };
 }
 interface FixtureCase {
 	name: string;
@@ -40,12 +41,13 @@ interface FixtureCase {
 }
 
 function toCards(list: FixtureCard[]): StudyCard[] {
-	return list.map(({ id, kind, entryId, deckIds }) => ({
+	return list.map(({ id, kind, entryId, deckIds, suspended }) => ({
 		id,
 		kind,
 		entryId,
 		deckIds,
-		createdAt: '2026-01-01T00:00:00.000Z'
+		createdAt: '2026-01-01T00:00:00.000Z',
+		...(suspended === undefined ? {} : { suspended })
 	}));
 }
 

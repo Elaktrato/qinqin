@@ -47,8 +47,8 @@ export function keyOf(card: StudyCard): string {
  * mergeInto returns the survivor enriched by its duplicates: it stays in
  * every deck any of them was in (a card added to a deck on another device
  * must not vanish from that deck), and a missing written snapshot or
- * sentence is taken from the oldest duplicate that has one. The
- * survivor's own fields always win.
+ * sentence is taken from the oldest duplicate that has one, and so is a
+ * suspension. The survivor's own fields always win.
  */
 function mergeInto(survivor: StudyCard, others: readonly StudyCard[]): StudyCard {
 	const merged: StudyCard = { ...survivor, deckIds: [...survivor.deckIds] };
@@ -68,6 +68,10 @@ function mergeInto(survivor: StudyCard, others: readonly StudyCard[]): StudyCard
 		if (other.skipKinds !== undefined) {
 			const union = cleanSkipKinds([...(merged.skipKinds ?? []), ...other.skipKinds]);
 			if (union.length > 0) merged.skipKinds = union;
+		}
+		// A suspended duplicate suspends the card (#302, study/suspend.json).
+		if (merged.suspended === undefined && other.suspended !== undefined) {
+			merged.suspended = { ...other.suspended };
 		}
 	}
 	return merged;
