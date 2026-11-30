@@ -297,3 +297,12 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font/licence names stay as they are. Pu
 | lapse (in the leech settings) | 忘却 (threshold label: リーチとみなす忘却回数; option: #回; a total: これまでに#回忘れました) | a lapse is もう一度 on a 復習済み card; the next session in settings text: 次の学習セッション |
 | tag it and suspend it | タグ「leech」を付けて出題を停止する | suspend = 出題停止 (#302) |
 | cards (count) | カード#枚 | as the rest of the catalogue |
+
+## Focus sessions (#76)
+
+| English | Japanese | Note |
+|---|---|---|
+| focus session (the study window's view, heading and link) | 苦手を練習 (link 苦手を練習…; home widget the same) | the glossary's 苦手を練習; the session tag: 苦手; start button: 学習セッションを開始 |
+| weakest characters (source) / weak characters (count) | 苦手な漢字 / 苦手な漢字：#字 | the map button: 苦手な漢字を練習 |
+| Focus on (the source legend) | 対象 | |
+| suspended leeches (note) | 出題停止中のリーチ#枚 | suspend = 出題停止 (#302); count with 枚 |

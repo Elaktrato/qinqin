@@ -263,3 +263,12 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font names stay as they are.
 | lapse (in the leech settings) | vergessen (option „8× vergessen“; running text „8-mal vergessen“) | as the browser's lapses; a lapse is a „Nochmal“ on a card already reviewed |
 | A card is a leech after N lapses (threshold select) | Grenze für Problemkarten (option „N× vergessen“) | the label stands on its own; never „ab … vergessen“ |
 | tag it / tag it and suspend it | Tag ‚leech‘ hinzufügen / Tag ‚leech‘ hinzufügen und aussetzen (in the catalogue with „…“) | suspend = aussetzen (#302); short enough for the closed select at 360 px |
+
+## Focus sessions (#76)
+
+| English | German | Note |
+|---|---|---|
+| focus session (the study window's view, heading and link) | Schwächen üben (link „Schwächen üben…“; home widget the same) | the glossary's „Schwächen üben“ for practise weakest; not „Fokus-Lernsitzung“; the session tag: „Schwächen“ |
+| weakest characters (source) / weak character (count) | Schwächste Zeichen / schwaches Zeichen | the map button: „Schwächste Zeichen üben“ |
+| Focus on (the source legend) | Schwerpunkt | |
+| schedule (in the intro) | der Wiederholungsplan | as study.practice.unchanged |

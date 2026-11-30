@@ -193,6 +193,15 @@ A **leech** is a card you keep forgetting. A lapse is an **Again** on a card you
 - **Back** on the answer that made a card a leech and a grade other than Again takes the leech back.
 - **Offline**, the session still tells you; the tag (or the suspension) is written at your next online session or when you open the card browser.
 
+## Focus sessions
+
+One tap to practise what needs it most. **Focus session…** in the study window, **Practise weak characters** on the mastery map (Stats → Characters) and **Practise weak spots** on the home flashcards widget open the focus choices:
+
+- **Weakest characters:** the characters of the mastery map below the learned mark (80), weakest first. For each, the session takes the weakest card of every word that contains it, one card per word.
+- **Leeches:** the cards tagged `leech` (see Leeches above). Suspended leeches are left out; the choices say how many there are and link to them.
+- **Size:** 10, **20** (the default), 50 or 100 cards; for leeches also All. The card types chosen in the study window apply; every deck counts.
+- Your answers are **normal reviews**: your schedule and the mastery map follow them, and the leech rule, Back and burying work as in any session. Only cards you have reviewed before are taken (new cards stay with **Start studying**). Not offered on a vacation day. Works offline from your saved data.
+
 ## Review ahead and cram
 
 Before an exam or a trip you can practise without the extra answers changing your schedule. In the study window, **Review ahead or cram…** opens the practice choices; they use the decks (or the level) and the card types chosen there.
