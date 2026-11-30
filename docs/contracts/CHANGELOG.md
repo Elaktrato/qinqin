@@ -12,7 +12,7 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   not buried cards of the chosen card types from every deck; for `weak` the weakest card of each word that contains a
   weak character (one card per word), for `leeches` the leeches (#66), weakest first; the first `size` (10, 20, 50,
   100; leeches also all), shuffled with the session seed. The answers are ordinary `review` events. No route, row or
-  event change: the server stores nothing new. Contract 62 while #229 (dictation, 63) runs in parallel: renumber on merge.
+  event change: the server stores nothing new.
 
 ## #135 — listening cards; unknown card kinds are skipped, never refused (contract 61)
 
