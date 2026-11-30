@@ -5,6 +5,7 @@ import { t, type MessageKey } from '$lib/i18n';
 
 export type ErrorContext =
 	| 'textImport'
+	| 'fileImport'
 	| 'import'
 	| 'list'
 	| 'delete'
@@ -23,6 +24,7 @@ export type ErrorContext =
 
 const fallbacks: Record<ErrorContext, MessageKey> = {
 	textImport: 'reader.error.textImport',
+	fileImport: 'reader.error.textImport',
 	import: 'reader.error.import',
 	list: 'reader.error.list',
 	delete: 'reader.error.delete',
@@ -87,7 +89,12 @@ export function apiErrorMessage(err: unknown, context: ErrorContext): string {
 		}
 		// A text import's refusals each have their own code (library/import.json `errors`): its sentence says
 		// what to do (save as UTF-8, use a public address), more than a status can.
-		if (context === 'textImport' && err.code !== undefined && Object.hasOwn(API_ERROR_KEYS, err.code)) {
+		// Over the cap (413 too_large) a file and a paste or page get their own sentence with the limit.
+		const textImport = context === 'textImport' || context === 'fileImport';
+		if (textImport && err.status === 413) {
+			return t(context === 'fileImport' ? 'reader.error.fileTooLarge' : 'reader.error.textTooLarge');
+		}
+		if (textImport && err.code !== undefined && Object.hasOwn(API_ERROR_KEYS, err.code)) {
 			return t(API_ERROR_KEYS[err.code]);
 		}
 		switch (err.status) {

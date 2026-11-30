@@ -73,7 +73,7 @@
 			await tick();
 			confirmHeading?.focus();
 		} catch (err) {
-			error = apiErrorMessage(err, 'textImport');
+			error = apiErrorMessage(err, kind === 'file' ? 'fileImport' : 'textImport');
 		} finally {
 			busy = false;
 		}
@@ -92,7 +92,7 @@
 			if (fileInput) fileInput.value = '';
 			onimported(book);
 		} catch (err) {
-			error = apiErrorMessage(err, 'textImport');
+			error = apiErrorMessage(err, kind === 'file' ? 'fileImport' : 'textImport');
 		} finally {
 			busy = false;
 		}

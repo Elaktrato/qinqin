@@ -2510,6 +2510,7 @@
 	"reader.error.search": "Die Quelle ließ sich nicht durchsuchen.",
 	"reader.error.sourceDown": "Die Quelle ist gerade nicht erreichbar, versuch es später noch einmal.",
 	"reader.error.textImport": "Der Text konnte nicht importiert werden.",
+	"reader.error.textTooLarge": "Dieser Text ist zu groß für den Import (höchstens 20 MB).",
 	"reader.error.workGone": "Dieses Werk ist bei der Quelle nicht verfügbar.",
 	"reader.graded.adding": "Wird hinzugefügt…",
 	"reader.graded.allLevels": "Alle Stufen",

@@ -283,6 +283,7 @@
 	"reader.display.fontApp": "Reader font option that follows the app-wide hanzi font of Settings → Appearance; {font} is its current name (settings.appearance.hanziFont.sans, .serif or .kai).",
 	"reader.editor.noteKept": "{failure} is a full sentence saying why the highlight was not saved.",
 	"reader.error.mismatch": "{book} and {workspace} are language names (\"Japanese\", \"Chinese\").",
+	"reader.error.textTooLarge": "A pasted text or a fetched web page over the 20 MB import limit (a file shows reader.error.fileTooLarge).",
 	"reader.highlights.name": "Lower case: used inside other messages (\"Delete highlight 猫…\").",
 	"reader.highlights.noteFollows": "Screen-reader text between the highlight's colour and its note; starts with a comma.",
 	"reader.import.characters": "The length of a text in characters (Han, kana, punctuation).",

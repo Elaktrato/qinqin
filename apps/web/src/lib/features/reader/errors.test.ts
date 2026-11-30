@@ -5,7 +5,7 @@ import { apiErrorMessage } from './errors';
 describe('apiErrorMessage', () => {
 	it('maps known statuses', () => {
 		expect(apiErrorMessage(new ApiError(409, 'x'), 'import')).toMatch(/already in your library/);
-		expect(apiErrorMessage(new ApiError(413, 'x'), 'textImport')).toMatch(/too large \(max 20 MB\)/);
+		expect(apiErrorMessage(new ApiError(413, 'x'), 'fileImport')).toMatch(/too large \(max 20 MB\)/);
 		expect(apiErrorMessage(new ApiError(429, 'x'), 'import')).toMatch(
 			/another import is already running, try again in a moment/i
 		);
@@ -69,6 +69,11 @@ describe('apiErrorMessage', () => {
 		expect(apiErrorMessage(coded(502, 'fetch_failed'), 'textImport')).toMatch(/page could not be fetched/);
 		expect(apiErrorMessage(coded(415, 'import_unsupported'), 'textImport')).toMatch(/cannot be imported/);
 		expect(apiErrorMessage(coded(422, 'import_empty'), 'textImport')).toMatch(/no Chinese or Japanese text/);
+		// Over 20 MB (413 too_large, review of #69): a file says the file is too large, a paste or a page the text.
+		expect(apiErrorMessage(coded(413, 'too_large'), 'fileImport')).toBe('This file is too large (max 20 MB).');
+		expect(apiErrorMessage(coded(413, 'too_large'), 'textImport')).toBe('This text is too large to import (max 20 MB).');
+		expect(apiErrorMessage(coded(422, 'import_encoding'), 'fileImport')).toMatch(/UTF-8/);
+		expect(apiErrorMessage('weird', 'fileImport')).toBe('Could not import the text.');
 		// A source import keeps its own status sentences.
 		expect(apiErrorMessage(coded(502, 'source_unavailable'), 'import')).toMatch(/unavailable right now/);
 	});
@@ -137,7 +142,7 @@ describe('apiErrorMessage', () => {
 				'This highlight or its note is too long to save.'
 			);
 		}
-		expect(apiErrorMessage(new ApiError(413, 'x'), 'textImport')).toBe('This file is too large (max 20 MB).');
+		expect(apiErrorMessage(new ApiError(413, 'x'), 'fileImport')).toBe('This file is too large (max 20 MB).');
 		expect(apiErrorMessage(new ApiError(422, 'note too long'), 'highlight')).toBe('Could not save the highlight.');
 		expect(apiErrorMessage(new TypeError('Failed to fetch'), 'highlight')).toBe(
 			'Could not save the highlight.'

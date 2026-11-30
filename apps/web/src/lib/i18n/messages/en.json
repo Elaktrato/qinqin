@@ -2510,6 +2510,7 @@
 	"reader.error.search": "Could not search the source.",
 	"reader.error.sourceDown": "The source is unavailable right now, try again later.",
 	"reader.error.textImport": "Could not import the text.",
+	"reader.error.textTooLarge": "This text is too large to import (max 20 MB).",
 	"reader.error.workGone": "This work is not available from the source.",
 	"reader.graded.adding": "Adding…",
 	"reader.graded.allLevels": "All levels",

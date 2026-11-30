@@ -2510,6 +2510,7 @@
 	"reader.error.search": "ソースを検索できませんでした。",
 	"reader.error.sourceDown": "現在ソースを利用できません。しばらくしてからもう一度お試しください。",
 	"reader.error.textImport": "テキストをインポートできませんでした。",
+	"reader.error.textTooLarge": "テキストが長すぎます（最大20 MB）。いくつかに分けてから、もう一度お試しください。",
 	"reader.error.workGone": "この作品はソースから入手できません。",
 	"reader.graded.adding": "追加中…",
 	"reader.graded.allLevels": "すべての級",
