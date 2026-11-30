@@ -433,3 +433,8 @@ and the neighbours it made stale, read by two native-German teacher agents ("Bec
 - Code: an import over 20 MB shows the limit (`reader.error.fileTooLarge` for a file, new `reader.error.textTooLarge`
   „Dieser Text ist zu groß für den Import (höchstens 20 MB).“ for a paste or page) instead of the generic too-large text.
 - Not applied: Becker's „Text wird analysiert…“ and „Erkannt als“ (Wolf's forms chosen).
+- Follow-up (second review of the two late strings): `reader.error.textTooLarge` says what to do and that splitting
+  only helps a pasted text: „Dieser Text ist zu groß für den Import (höchstens 20 MB). Einen eingefügten Text kannst
+  du in mehreren Teilen importieren.“; `reader.library.emptyHintImport`: „Füge oben einen eigenen Text hinzu oder
+  importiere etwas aus einer Quelle.“ Code: the empty-library line lost the space between its two sentences (Svelte
+  drops the whitespace at the start of an `{#if}` block); it is joined with `joinSentences` now (tested).

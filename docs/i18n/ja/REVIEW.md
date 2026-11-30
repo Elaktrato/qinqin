@@ -426,3 +426,4 @@ and the neighbours it made stale, read by two native-Japanese teacher agents ("S
 - `reader.library.emptyHint` (both): retired (its meaning changed); new `reader.library.emptyHintImport` 「テキストを貼り付けるか、ファイルやWebページを追加するか、ソースから文章をインポートしてください。」 (Tanaka).
 - Code (Tanaka): an import over 20 MB shows the limit: `reader.error.fileTooLarge` for a file, new `reader.error.textTooLarge` 「テキストが長すぎます（最大20 MB）。いくつかに分けてから、もう一度お試しください。」 for a paste or page.
 - Not applied: Sato's importEmpty and emptyHint wording, Tanaka's hint and urlBlocked wording, 「保存します」 in urlHint.
+- Follow-up (second review of the two late strings): `reader.error.textTooLarge` 「テキストが大きすぎてインポートできません（最大20 MB）。貼り付けたテキストは、いくつかに分けてインポートしてください。」 (splitting only helps a pasted text); `reader.library.emptyHintImport` 「上の「自分のテキストを追加」でテキストを追加するか、ソースからテキストをインポートしてください。」. Code: the empty-library line is joined with `joinSentences` (no space after 。, a space in en and de; tested).
