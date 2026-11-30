@@ -86,6 +86,7 @@
   "ai_disabled": {"status": 409, "meaning": "AI routes: QINQIN_SECRET is missing or invalid, or the server's AI provider setting is invalid; no key can be stored or used."},
   "key_undecryptable": {"status": 409, "meaning": "AI routes: the stored key was sealed with another QINQIN_SECRET and cannot be read; enter it again."},
   "in_flight": {"status": 409, "meaning": "AI routes: another AI request of this user is still running."},
+  "no_speech": {"status": 409, "meaning": "POST /api/ai/speech: the chosen provider has no speech output (#301). Use the device voice or choose OpenAI or Google Gemini."},
   "no_vision": {"status": 409, "meaning": "POST /api/journal/photos/{id}/transcribe: the active model cannot read photos; the message names model and provider. Offer offline reading."},
   "unknown_provider": {"status": 404, "meaning": "AI routes: no provider with that id."},
   "invalid_model": {"status": 422, "meaning": "The model id is empty or not letters, digits and . _ : / @ - (at most 200 characters)."},

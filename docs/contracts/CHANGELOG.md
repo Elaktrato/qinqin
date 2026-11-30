@@ -5,6 +5,23 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #301 — AI voices (contract 67; renumber on merge: #69 = 65, #141 = 66 run in parallel)
+
+- **New contract folder `audio/`** with the fixture `audio/ai-voice.json` (rule `audio/ai-voice`): the voice order of a
+  play (a recording, then an AI voice when switched on, online and not cooling down, then the device voice), the cache
+  key of a generated clip (sha256 over a prefix, language, provider, model, voice, speed and the NFC-trimmed text), the
+  limits (200 MB per user, 300 code points, 8 MiB per clip, 200 speech calls an hour, 60 s cool-down), the
+  least-recently-used eviction and the workspace setting `aiVoice {enabled, provider, model, voice, speed}`.
+- **New routes** `POST /api/ai/speech` (the audio of a text: cached or made with the caller's key), `GET
+  /api/ai/speech` (`{bytes, clips, capBytes}`), `DELETE /api/ai/speech` (204); signed-in users, never a token.
+- **`GET /api/ai/providers`**: a provider may carry `speech {defaultModel, models, defaultVoice, voices}` (OpenAI and
+  Google Gemini).
+- **New error code** `no_speech` (409, `auth/errors.json`).
+- **Deletion preview**: the field `aiAudio` (the clips of the account).
+- **`settings/workspace-settings.json`**: the key `aiVoice` and a merge case (one member at a time).
+- Stored data: migration 064 `ai_speech_clips` (no text), files under `<data>/ai-speech/<user>/`; never in a personal
+  export or a server backup, deleted with the account.
+
 ## #232 — read aloud in the reader (contract 64)
 
 - **New fixture `reader/read-aloud.json`** (rule `reader/read-aloud`; reader README "Read aloud"): the utterances of a

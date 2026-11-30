@@ -93,6 +93,12 @@
    "shape": "object: {rate: number, shadowing: boolean}",
    "default": "rate 0.9 (snapped to the steps), shadowing false, member by member; see reader/read-aloud.json",
    "owner": "apps/web/src/lib/features/reader/readAloud.ts"
+  },
+  {
+   "key": "aiVoice",
+   "shape": "object: {enabled: boolean, provider: string, model: string, voice: string, speed: number}",
+   "default": "enabled false (off), provider/model/voice \"\", speed 1 (snapped to the steps), member by member; see audio/ai-voice.json",
+   "owner": "apps/web/src/lib/audio/aiVoice.svelte.ts"
   }
  ],
  "parse": [
@@ -529,6 +535,13 @@
    "stored": {"readAloud": {"rate": 0.9, "shadowing": true, "voice": "device"}},
    "patch": {"readAloud": {"rate": 1.25}},
    "expect": {"status": 200, "settings": {"readAloud": {"rate": 1.25, "shadowing": true, "voice": "device"}}}
+  },
+  {
+   "name": "AI voice, one member at a time",
+   "note": "switching the AI voice on keeps the chosen provider, voice and an unknown member (#301)",
+   "stored": {"aiVoice": {"enabled": false, "provider": "openai", "voice": "nova", "pitch": 2}},
+   "patch": {"aiVoice": {"enabled": true}},
+   "expect": {"status": 200, "settings": {"aiVoice": {"enabled": true, "provider": "openai", "voice": "nova", "pitch": 2}}}
   }
  ]
 }
