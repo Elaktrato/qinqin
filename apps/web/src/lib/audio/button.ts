@@ -11,6 +11,8 @@ export interface ButtonInput {
 	deviceVoice: boolean;
 	/** Whether this device has a voice for the language (known only in the browser). */
 	voiceAvailable: boolean;
+	/** The AI voice is on (#301): it speaks where there is no clip, before the device voice. */
+	ai?: boolean;
 }
 
 export interface ButtonState {
@@ -31,31 +33,40 @@ export function creditLine(clips: AudioClip[]): string {
 
 /**
  * buttonState decides whether a play button exists at all. It is visible
- * with at least one clip, or with the device voice on, text to speak and a
- * voice for the language — never a button that cannot make a sound.
+ * with at least one clip, or with text to speak and either the AI voice on
+ * (#301) or the device voice on with a voice for the language — never a
+ * button that cannot make a sound.
  */
 export function buttonState(i: ButtonInput): ButtonState {
 	if (i.clips.length > 0) return { visible: true, mode: 'clips', title: creditLine(i.clips) };
+	if (i.ai && !!i.speakText) return { visible: true, mode: 'voice', title: t('common.audio.aiVoice') };
 	const voice = i.deviceVoice && !!i.speakText && i.voiceAvailable;
 	return { visible: voice, mode: 'voice', title: t('common.audio.deviceVoice') };
 }
 
 /**
  * activate plays what the button stands for and resolves when it is done
- * (or superseded). A clip that fails falls back to the device voice when
- * that is allowed.
+ * (or superseded), in the voice order of docs/contracts/audio/ai-voice.json:
+ * the clips, then the AI voice when it is on (#301), then the device voice
+ * when that is allowed; each step that fails falls through to the next.
  */
 export async function activate(
 	player: Player,
-	i: Pick<ButtonInput, 'clips' | 'speakText' | 'deviceVoice'>,
+	i: Pick<ButtonInput, 'clips' | 'speakText' | 'deviceVoice' | 'ai'>,
 	lang: string,
 	/** The playback rate (0.75: slow playback, #229); absent is the normal rate. */
 	rate?: number
 ): Promise<void> {
-	const speakAvailable = i.deviceVoice && !!i.speakText;
+	const speakAvailable = (i.deviceVoice || !!i.ai) && !!i.speakText;
 	const speak = () =>
 		new Promise<void>((resolve) => {
-			if (!(rate === undefined ? player.speak(i.speakText ?? '', lang, resolve) : player.speak(i.speakText ?? '', lang, resolve, rate))) resolve();
+			const text = i.speakText ?? '';
+			const started = i.ai
+				? player.speak(text, lang, resolve, rate ?? 1, { ai: true, device: i.deviceVoice })
+				: rate === undefined
+					? player.speak(text, lang, resolve)
+					: player.speak(text, lang, resolve, rate);
+			if (!started) resolve();
 		});
 	if (i.clips.length > 0) {
 		try {
@@ -105,8 +116,8 @@ export function playLabel(what: string | undefined): string {
 
 /**
  * canSound says whether pressing play on a card would make a sound: a clip, or
- * the device voice switched on with text to speak and a voice for the language.
- * `voices` defaults to the browser's.
+ * text to speak with the AI voice on (#301) or the device voice switched on and
+ * a voice for the language. `voices` defaults to the browser's.
  */
 export function canSound(
 	audio: CardAudio | null | undefined,
@@ -114,5 +125,6 @@ export function canSound(
 ): boolean {
 	if (!audio) return false;
 	if (audio.clips.length > 0) return true;
+	if (audio.ai && audio.speakText !== '') return true;
 	return audio.deviceVoice && audio.speakText !== '' && hasDeviceVoice(audio.lang, voices);
 }

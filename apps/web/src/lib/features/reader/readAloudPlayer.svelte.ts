@@ -159,6 +159,9 @@ export class ReadAloudPlayer {
 			else if (end === 'interrupted') this.#set('paused'); // another sound took the voice
 			else this.#fail('failed');
 		});
+		// The next sentence gets ready while this one is spoken (an AI voice fetches its clip, #301).
+		const next = this.plan[this.index + 1];
+		if (next) voice.prepare?.(next.text, this.#lang);
 	}
 
 	#afterSentence(spokenMs: number): void {

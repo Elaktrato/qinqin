@@ -27,6 +27,8 @@ import { keyedData } from '../sync/keyed';
 import { WorkspaceRecovery } from '$lib/workspace/workspaceGone';
 import { Workspaces } from '$lib/workspace/workspaces.svelte';
 import { createPlayer, type Player } from '../audio/player';
+import { AiVoice } from '../audio/aiVoice.svelte';
+import { t } from '../i18n';
 import { clipObjectUrl, readyClipUrl } from '../audio/source';
 import { SessionCaches } from './caches';
 import type { AppDeps } from './deps';
@@ -69,6 +71,8 @@ export class Session {
 	/** The caches of server answers (audio, characters, entry bases, schemes, clips, ...). */
 	readonly caches = new SessionCaches();
 	#player: Player | null = null;
+	/** The AI voice of the current workspace (#301): off unless the learner switched it on. */
+	readonly aiVoice: AiVoice;
 	/** The lookup history recorder (#72). */
 	readonly lookups = new LookupsState();
 	/** The saved study setup of each workspace (the keyed row `study-setup`). */
@@ -136,6 +140,11 @@ export class Session {
 			exists: (ws) => !this.workspaces.loaded || this.workspaces.list.some((w) => w.id === ws)
 		});
 		this.eligibility = new EligibilityIndex({ fetch: (ids) => fetchEligibility(api, ids), now });
+		this.aiVoice = new AiVoice({
+			settings: () => this.workspaces.current?.settings,
+			clips: this.caches.clips,
+			notify: () => this.notices.show(t('common.audio.aiVoiceUnavailable'))
+		});
 		if (deps.document !== null) this.onDispose(this.lookups.recorder.attach(deps.document));
 		this.onDispose((reason) => {
 			this.#player?.stop();
@@ -163,7 +172,9 @@ export class Session {
 			undefined,
 			undefined,
 			(url) => clipObjectUrl(this.caches.clips, url),
-			(url) => readyClipUrl(this.caches.clips, url)
+			(url) => readyClipUrl(this.caches.clips, url),
+			undefined,
+			this.aiVoice
 		);
 		return this.#player;
 	}

@@ -973,7 +973,8 @@ import type { Run } from '$lib/studycore/vacation';
 
 	/**
 	 * resolveListening finds a listening card's sound (#135): a headword clip of the installed packs (online only:
-	 * recordings are not kept offline), else the device voice when the setting is on and the device has one.
+	 * recordings are not kept offline), else the AI voice when it is on and online (#301), else the device voice when
+	 * the setting is on and the device has one.
 	 */
 	async function resolveListening(item: FlowItem, entry: Entry): Promise<NonNullable<Resolved['listening']>> {
 		const online = app.offline.online;
@@ -981,7 +982,8 @@ import type { Run } from '$lib/studycore/vacation';
 		if (res === undefined && online && app.auth.token) {
 			res = (await resolveAudio(session.caches.audio, [item.entryId]))[String(item.entryId)];
 		}
-		const audio = listeningAudio(entry, res, audioSettings, item.card?.reading);
+		// The AI voice (#301) only online: offline it would only delay the device voice.
+		const audio = listeningAudio(entry, res, audioSettings, item.card?.reading, session.aiVoice.on && online);
 		const voice = audio.clips.length === 0 && audio.deviceVoice ? await voiceReady(audio.lang) : false;
 		const sound = listeningSound(audio, voice);
 		return { audio, sound, noSound: sound === 'none' ? { offline: !online, voiceOff: !audioSettings.deviceVoice } : null };
@@ -1145,7 +1147,7 @@ import type { Run } from '$lib/studycore/vacation';
 				? ((shownCard.listening ?? shownCard.dictation)?.audio ?? null)
 				: null
 			: shownCard !== null && hasWordAudio(shownCard.item)
-				? cardAudio(shownCard.entry, audioMap[String(shownCard.item.entryId)], audioSettings)
+				? cardAudio(shownCard.entry, audioMap[String(shownCard.item.entryId)], audioSettings, session.aiVoice.on && app.offline.online)
 				: null
 	);
 	let listenedFor: string | null = null;

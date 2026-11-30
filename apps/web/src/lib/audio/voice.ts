@@ -1,9 +1,11 @@
 // The speech layer for running text (#232 read aloud): a voice source speaks one utterance at a time at a speed and
-// says how it ended. Today the only source is the device voice — the Android shell's text-to-speech (QinqinSpeech)
-// or the page's speech synthesis. AI voices (#301) are another source with the same interface; read aloud does not
-// care which one speaks. Single words and recordings stay with the shared player (player.ts).
+// says how it ended. The device voice — the Android shell's text-to-speech (QinqinSpeech) or the page's speech
+// synthesis — and the AI voice (#301, its clips played on the shared player) are sources with the same interface;
+// withFallback puts the AI voice first and the device voice behind it. Read aloud does not care which one speaks.
+// Single words and recordings stay with the shared player (player.ts).
 import { nativeSpeech, openVoiceSettings, probeVoice, SPEECH_RATE, type NativeSpeech, type VoiceState } from '../native/speech';
-import { deviceVoiceFor } from './player';
+import type { AiSpeech } from './aiVoice.svelte';
+import { aiClip, deviceVoiceFor, type Player } from './player';
 
 /** ok: it can speak the language; missing: no voice for it; unsupported: this platform can't speak at all. */
 export type VoiceCheck = 'ok' | 'missing' | 'unsupported';
@@ -11,11 +13,13 @@ export type VoiceCheck = 'ok' | 'missing' | 'unsupported';
 export type SpeakEnd = 'ended' | 'interrupted' | 'failed';
 
 export interface VoiceSource {
-	/** 'device' (the AI voices of #301 add theirs). */
+	/** 'device' or 'ai' (#301). */
 	readonly id: string;
 	check(lang: string): Promise<VoiceCheck>;
 	/** Speaks the text; a newer speak or a stop interrupts it. Never rejects. */
 	speak(text: string, lang: string, rate: number): Promise<SpeakEnd>;
+	/** Gets the next utterance ready while one is spoken (the AI voice fetches its clip); optional. */
+	prepare?(text: string, lang: string): void;
 	stop(): void;
 	/** The system settings where voices are installed can be opened (the Android shell). */
 	readonly canOpenSettings: boolean;
@@ -126,6 +130,97 @@ export function deviceVoice(deps: DeviceVoiceDeps = {}): VoiceSource {
 			interruptCurrent();
 			if (native !== null) native.stop();
 			else synth?.cancel();
+		}
+	};
+}
+
+/**
+ * aiVoiceSource: the AI voice (#301) as a voice source. A sentence's clip is fetched (or found in the session's
+ * slots) and played on the shared player at the read-aloud speed × the learner's AI speed; another sound on the
+ * player interrupts it. A clip that cannot be had or played cools the AI voice down and answers `failed`, so
+ * withFallback hands the sentence to the device voice. Fetches run one after the other (the server has one speech
+ * call in flight per learner): prepare queues the next sentence behind the current one.
+ */
+export function aiVoiceSource(ai: AiSpeech, player: Player): VoiceSource {
+	let mine: object | null = null;
+	let queue: Promise<unknown> = Promise.resolve();
+	const fetchClip = (text: string, lang: string): Promise<string> => {
+		const next = queue.then(() => ai.clip(text, lang));
+		queue = next.catch(() => undefined);
+		return next;
+	};
+	return {
+		id: 'ai',
+		canOpenSettings: false,
+		openSettings: async () => undefined,
+		async check(lang) {
+			return ai.usable('', lang) ? 'ok' : 'missing';
+		},
+		prepare(text, lang) {
+			if (ai.usable(text, lang)) void fetchClip(text, lang).catch(() => undefined);
+		},
+		async speak(text, lang, rate) {
+			const token = {};
+			mine = token;
+			if (!ai.usable(text, lang)) return 'failed';
+			let url: string;
+			try {
+				url = await fetchClip(text, lang);
+			} catch (err) {
+				if (mine !== token) return 'interrupted';
+				mine = null;
+				ai.failed(err);
+				return 'failed';
+			}
+			if (mine !== token) return 'interrupted';
+			try {
+				const ended = await player.play([aiClip(url)], rate * ai.speed);
+				return ended ? 'ended' : 'interrupted';
+			} catch (err) {
+				ai.failed(err);
+				return 'failed';
+			} finally {
+				if (mine === token) mine = null;
+			}
+		},
+		stop() {
+			if (mine === null) return;
+			mine = null;
+			player.stop();
+		}
+	};
+}
+
+/**
+ * withFallback speaks with `primary` (the AI voice) and hands an utterance it fails on to `fallback` (the device
+ * voice); a check passes when either can speak. The system voice settings are the fallback's.
+ */
+export function withFallback(primary: VoiceSource, fallback: VoiceSource): VoiceSource {
+	let seq = 0;
+	return {
+		id: primary.id,
+		get canOpenSettings() {
+			return fallback.canOpenSettings;
+		},
+		openSettings: () => fallback.openSettings(),
+		async check(lang) {
+			if ((await primary.check(lang)) === 'ok') return 'ok';
+			return fallback.check(lang);
+		},
+		prepare(text, lang) {
+			primary.prepare?.(text, lang);
+		},
+		async speak(text, lang, rate) {
+			const mine = ++seq;
+			const end = await primary.speak(text, lang, rate);
+			if (end !== 'failed') return end;
+			if (mine !== seq) return 'interrupted';
+			return fallback.speak(text, lang, rate);
+		},
+		stop() {
+			seq++;
+			primary.stop();
+			fallback.stop();
 		}
 	};
 }

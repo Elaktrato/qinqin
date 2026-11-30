@@ -98,7 +98,7 @@
    "key": "aiVoice",
    "shape": "object: {enabled: boolean, provider: string, model: string, voice: string, speed: number}",
    "default": "enabled false (off), provider/model/voice \"\", speed 1 (snapped to the steps), member by member; see audio/ai-voice.json",
-   "owner": "apps/web/src/lib/audio/aiVoice.svelte.ts"
+   "owner": "apps/web/src/lib/audio/aiVoice.ts"
   }
  ],
  "parse": [

@@ -29,7 +29,9 @@
 	let playing = $state(false);
 	let mine = false;
 
-	const view = $derived(buttonState({ clips, speakText, deviceVoice, voiceAvailable }));
+	// The AI voice of the workspace (#301) speaks where there is no clip, before the device voice.
+	const ai = $derived(session.aiVoice.on);
+	const view = $derived(buttonState({ clips, speakText, deviceVoice, voiceAvailable, ai }));
 
 	// Fetch the clip as soon as the button exists, so a tap can start the audio in
 	// the same tick (iOS Safari only plays inside the user's tap); until it has
@@ -63,7 +65,7 @@
 		mine = true;
 		playing = true;
 		try {
-			await activate(player, { clips, speakText, deviceVoice }, lang);
+			await activate(player, { clips, speakText, deviceVoice, ai }, lang);
 		} finally {
 			playing = false;
 		}

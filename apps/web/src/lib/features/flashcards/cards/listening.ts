@@ -32,23 +32,30 @@ export function listeningAudio(
 	entry: Pick<Entry, 'written' | 'language' | 'readings'>,
 	res: AudioResolution | null | undefined,
 	settings: AudioSettings,
-	pinned?: string
+	pinned?: string,
+	/** The AI voice is on (#301). */
+	ai = false
 ): CardAudio {
 	return {
 		clips: headwordClips(res ?? null),
 		speakText: listeningSpeakText(entry, pinned),
 		lang: entry.language,
-		deviceVoice: settings.deviceVoice
+		deviceVoice: settings.deviceVoice,
+		...(ai ? { ai } : {})
 	};
 }
 
 /** What the front can play: a recording, the device voice, or nothing. */
 export type ListeningSound = 'clip' | 'voice' | 'none';
 
-/** listeningSound: a clip first, else the device voice when it is on, has text and the device has a voice. */
+/**
+ * listeningSound: a clip first, else a voice: the AI voice when it is on (#301), or the device voice when it is on
+ * and the device has one; either needs text.
+ */
 export function listeningSound(audio: CardAudio, voice: boolean): ListeningSound {
 	if (audio.clips.length > 0) return 'clip';
-	return audio.deviceVoice && audio.speakText !== '' && voice ? 'voice' : 'none';
+	if (audio.speakText === '') return 'none';
+	return audio.ai || (audio.deviceVoice && voice) ? 'voice' : 'none';
 }
 
 /** Why a card has no sound: no recording (or offline, where recordings are not played), and the voice off or missing. */
