@@ -227,3 +227,27 @@ differed, the neighbouring strings' style decided):
   inside other messages.
 - Not applied: Tanaka's nits on `scope.flip` (「答えを表示する前」) and `scope.grade` (「答えを表示したあと」); Sato did
   not raise them and the orchestrator's list did not include them. Kept 「答えを見る前」「答えを見た後」.
+
+## Review forecast (2026-11-30, #304)
+
+The 21 new keys of the forecast widget (`widgets.forecast.*`, `stats.forecast.*`), read by two native-Japanese teacher
+agents ("Sato", "Tanaka"). One must-fix (Sato; Tanaka raised the same as a should-fix). Applied (orchestrator's
+decisions):
+
+- `stats.forecast.summary` (must-fix): a noun fragment without 。 ran straight into the `newCards` sentence in the same
+  paragraph. Now 「今後{days}日間の復習は#回、うち今日は{today}回です。」 (both proposed it). Code: the two sentences are
+  joined without the half-width space after 。 that the template used to leave (Tanaka).
+- `stats.forecast.newCards` (both: 「あります」 reads as if the cards merely exist; 上限に沿って is stiff): Tanaka's
+  「ほかに、1日の上限どおりに進めると新規カードが#枚出題されます。」; not Sato's 「…加わる見込みです。」.
+- `widgets.forecast.description` (both: 数日間 undersells 30 and 90 days): Tanaka's noun phrase 「今後の1日ごとの復習と新規
+  カード」 (like the neighbouring reviewsPerDay description); not Sato's sentence.
+- `widgets.forecast.empty` (Sato, nit): 今後 instead of これから, one term with the title.
+- `stats.forecast.dayTitle` (Sato should-fix, Tanaka nit): 「{day}：カード#枚」 (the counter with its noun).
+- Code (Sato, nit): the Home strip's spoken label uses the long weekday (水曜日), so a lone 水 is not read みず; the visible
+  label stays 水.
+- `stats.forecast.overdue` / `overdueAfter` (both, nit): 「…の分として数えています」.
+- `stats.forecast.note` (both, nit): 基づく in kanji, and Tanaka's 「次の復習が追加されます」.
+- `app.shortcuts.action.suspend` (both, a #306 leftover: alone in the list 出題を停止 reads like ending the session):
+  「カードの出題を停止」.
+- Not applied: `app.shortcuts.key.meta` → Win (both, nit; Meta stays, it also fits Linux), Tanaka's optional alignment
+  of `study.session.suspendedNote` (キー first).
