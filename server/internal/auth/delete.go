@@ -139,6 +139,12 @@ var userTables = []UserTable{
 		PreviewKey: "aiKeys", Count: `SELECT COUNT(*) FROM ai_keys WHERE user_id = ?1`, Export: ExportSkip, ExportReason: skipSecurity, Restore: RestoreKeep},
 	{Name: "ai_selection", Columns: []string{"user_id"}, Statements: []string{`DELETE FROM ai_selection WHERE user_id = ?1`}, Export: ExportSkip, ExportReason: skipSecurity, Restore: RestoreKeep},
 	{Name: "ai_calls", Columns: []string{"user_id"}, Statements: []string{`DELETE FROM ai_calls WHERE user_id = ?1`}, Export: ExportSkip, ExportReason: skipSecurity, Restore: RestoreKeep},
+	// AI voices (#301, migration 064): a cache of the clips an AI voice made, the
+	// audio in <data>/ai-speech/<id> (UserDirs). Made again on demand, so never
+	// exported; a restore keeps this server's cache.
+	{Name: "ai_speech_clips", Columns: []string{"user_id"}, Statements: []string{`DELETE FROM ai_speech_clips WHERE user_id = ?1`},
+		PreviewKey: "aiAudio", Count: `SELECT COUNT(*) FROM ai_speech_clips WHERE user_id = ?1`,
+		Export: ExportSkip, ExportReason: "a cache of generated audio, made again on demand", Restore: RestoreKeep},
 	{Name: "sessions", Columns: []string{"user_id"}, Statements: []string{`DELETE FROM sessions WHERE user_id = ?1`},
 		PreviewKey: "sessions", Count: `SELECT COUNT(*) FROM sessions WHERE user_id = ?1`, Export: ExportSkip, ExportReason: skipSecurity, Restore: RestoreKeep},
 	// Personal access tokens (only their hashes are stored): never exported,
@@ -182,7 +188,8 @@ var keptTables = []UserTable{
 // deletion removes after the commit.
 // "backups/pre-restore" holds the safety exports a restore writes first,
 // "avatars" the profile pictures.
-var UserDirs = []string{"books", "journal", "avatars", "backups/pre-restore"}
+// "ai-speech" the clips of AI voices (#301, aispeech.Dir).
+var UserDirs = []string{"books", "journal", "avatars", "backups/pre-restore", "ai-speech"}
 
 // UserTables returns the registry (deleted, then kept) for features that
 // must make the same per-table decision, such as the personal export.
@@ -207,7 +214,8 @@ type Preview struct {
 	ExampleReports       int `json:"exampleReports"`
 	PictureReports       int `json:"pictureReports"`
 	AccessTokens         int `json:"accessTokens"`
-	Avatar               int `json:"avatar"` // 1 when the user has a profile picture
+	Avatar               int `json:"avatar"`  // 1 when the user has a profile picture
+	AIAudio              int `json:"aiAudio"` // the clips of AI voices (#301)
 }
 
 // DeletionPreview counts what DeleteUser would remove, from the same
@@ -222,7 +230,7 @@ func DeletionPreview(ctx context.Context, sqlDB *sql.DB, id int64) (Preview, err
 	var p Preview
 	fields := map[string]*int{"workspaces": &p.Workspaces, "studyEvents": &p.StudyEvents, "keyedRows": &p.KeyedRows, "cards": &p.Cards,
 		"books": &p.Books, "journalEntries": &p.JournalEntries, "journalConversations": &p.JournalConversations, "journalPhotos": &p.JournalPhotos, "aiKeys": &p.AIKeys, "sessions": &p.Sessions,
-		"overlays": &p.Overlays, "sentences": &p.Sentences, "exampleReports": &p.ExampleReports, "pictureReports": &p.PictureReports, "accessTokens": &p.AccessTokens, "avatar": &p.Avatar}
+		"overlays": &p.Overlays, "sentences": &p.Sentences, "exampleReports": &p.ExampleReports, "pictureReports": &p.PictureReports, "accessTokens": &p.AccessTokens, "avatar": &p.Avatar, "aiAudio": &p.AIAudio}
 	for _, t := range userTables {
 		if t.PreviewKey == "" {
 			continue
