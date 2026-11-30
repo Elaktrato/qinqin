@@ -249,6 +249,15 @@ test('a new leech fits a 360 px phone: the note in the session, the summary, the
 		await expectNoSidewaysScroll(page, '/study/session (summary with a new leech)');
 	});
 	await test.step('/flashcards/cards?leech=1 with the filter sheet', async () => {
+		// The card row was rewritten this second: a pull round ships it only once that second is over (support/study.ts).
+		await expect
+			.poll(async () => {
+				const pulled = await learner.api.get<{ collections: { cards: { id: string; extra: { tags?: string[] } }[] } }>(
+					`/api/sync/pull?v=2&collections=cards&limit=2000&workspace=${ws}`
+				);
+				return pulled.collections.cards.find((c) => c.id === id)?.extra.tags;
+			})
+			.toEqual(['leech']);
 		await open(page, '/flashcards/cards?leech=1');
 		await page.getByRole('button', { name: msg('flashcards.browse.filtersCount', { count: 1 }), exact: true }).click();
 		await expect(page.getByLabel(msg('flashcards.browse.filter.leech'))).toBeChecked();

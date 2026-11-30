@@ -72,11 +72,15 @@ test('Settings → Leeches: a lowered threshold with suspend applies at the next
 	await section.getByLabel(msg('settings.leeches.threshold')).selectOption('4');
 	await expect(section.getByRole('status')).toHaveText(msg('settings.leeches.saved'));
 	await section.getByLabel(msg('settings.leeches.action')).selectOption('suspend');
-	await expect.poll(async () => (await learner.api.get<{ data: unknown }>('/api/rows/leech-policy')).data).toMatchObject({
-		version: 1,
-		threshold: 4,
-		action: 'suspend'
-	});
+	// Stored, and in a pull round (a round ships rows of the seconds before it): the next page load reads it.
+	await expect
+		.poll(async () => {
+			const pulled = await learner.api.get<{ collections: { rows: { key: string; workspaceId: number | null; data: unknown }[] } }>(
+				`/api/sync/pull?v=2&collections=rows&limit=2000&workspace=${ws}`
+			);
+			return pulled.collections.rows.find((r) => r.key === 'leech-policy' && r.workspaceId === null)?.data;
+		})
+		.toMatchObject({ version: 1, threshold: 4, action: 'suspend' });
 
 	// The session start suspends the card as a leech before planning: nothing is left to study.
 	await page.goto('/study');
