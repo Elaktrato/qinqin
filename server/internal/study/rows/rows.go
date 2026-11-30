@@ -55,7 +55,7 @@ var (
 	OptInKinds = []string{"reverse", "cloze", "listening"}
 )
 
-// kindToken is the shape of every card kind, known or not (contract 60).
+// kindToken is the shape of every card kind, known or not (contract 61).
 var kindToken = regexp.MustCompile(`^[a-z][a-z0-9-]{0,31}$`)
 
 // IsKindToken reports whether s has the shape of a card kind.
@@ -613,7 +613,7 @@ func hasDup(list []string) bool {
 }
 
 // inKindOrder returns the allowed kinds of list in the order of allowed, then
-// its foreign kind tokens in the order given (contract 60: a newer client's
+// its foreign kind tokens in the order given (contract 61: a newer client's
 // kind is kept, never dropped); false when list holds a duplicate, a known
 // kind outside allowed, or a value that is not a kind token.
 func inKindOrder(list, allowed []string) ([]string, bool) {

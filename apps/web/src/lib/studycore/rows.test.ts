@@ -36,7 +36,7 @@ interface RowsCase {
 	name: string;
 	collection: StudyCollection;
 	valid: boolean;
-	/** A card of a foreign kind (contract 60): valid on the server, protected and skipped here. */
+	/** A card of a foreign kind (contract 61): valid on the server, protected and skipped here. */
 	foreign?: boolean;
 	row: Record<string, unknown>;
 }
@@ -66,7 +66,7 @@ describe('study rows contract (docs/contracts/study/rows.json)', () => {
 				return;
 			}
 			if (c.foreign === true) {
-				// A valid row of a kind this version does not study (contract 60): not loaded, protected quietly.
+				// A valid row of a kind this version does not study (contract 61): not loaded, protected quietly.
 				expect(parsed).toBeNull();
 				expect(foreignCard(structuredClone(c.row))).toBe(true);
 				return;
@@ -81,7 +81,7 @@ describe('study rows contract (docs/contracts/study/rows.json)', () => {
 		});
 	}
 
-	it('keeps a newer client\'s kinds in skipKinds and cardTypes through a read and a write (contract 60)', () => {
+	it('keeps a newer client\'s kinds in skipKinds and cardTypes through a read and a write (contract 61)', () => {
 		const vocab = (rowsFixture.cases as RowsCase[])[0].row;
 		const card = parseRow('cards', { ...vocab, skipKinds: ['tone', 'flash'] }) as CardRow;
 		expect(card).not.toBeNull();

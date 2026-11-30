@@ -25,7 +25,7 @@ describe('test-only legacy codec (docs/contracts/backup/study-rows.json)', () =>
 			}
 			expect(got?.collection).toBe(c.expect.collection);
 			if (foreignCard({ ...got!.body, ...meta })) {
-				// A foreign kind (contract 60): carried verbatim, though this version does not load it.
+				// A foreign kind (contract 61): carried verbatim, though this version does not load it.
 				expect(got!.body).toEqual(c.expect.row);
 				expect(toLegacy('cards', got!.body as never, fixture.modifiedAt)).toEqual({ key: c.key, data: c.roundTrip });
 				return;

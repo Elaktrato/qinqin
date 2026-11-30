@@ -152,7 +152,7 @@ client (web and Android):
    `study/canonical.json` joins the two once both are readable); a deck delete tombstones only rows it read. The row
    stays on the server as written, so the client that wrote it still reads it.
 4. A row of another workspace is not counted, readable or not (`workspace=` already filters them out).
-5. **A card of a foreign kind** (contract 60, `cards/README.md` "Unknown card kinds"; `_why` "foreign kind" in the
+5. **A card of a foreign kind** (contract 61, `cards/README.md` "Unknown card kinds"; `_why` "foreign kind" in the
    fixture) is protected like an unreadable row but **not counted** (`expect.foreign`): it is not damaged, this
    version does not study its kind. The server decodes it. A vocab card or deck settings naming a foreign kind in
    `skipKinds` or `cardTypes` are readable; the foreign kinds are written back unchanged (`expect.kept`).

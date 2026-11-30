@@ -158,7 +158,7 @@
    }
   },
   {
-   "name": "every member set, deck ids and skipKinds cleaned: known kinds in kind order, then foreign kind tokens (contract 60)",
+   "name": "every member set, deck ids and skipKinds cleaned: known kinds in kind order, then foreign kind tokens (contract 61)",
    "key": "card:c-vocab-1201",
    "data": {
     "id": "c-vocab-1201",
@@ -876,7 +876,7 @@
    }
   },
   {
-   "name": "a foreign kind (contract 60): read and written back verbatim",
+   "name": "a foreign kind (contract 61): read and written back verbatim",
    "key": "card:c-flash-1201",
    "data": {
     "id": "c-flash-1201",
@@ -1312,7 +1312,7 @@
    }
   },
   {
-   "name": "level order, card types cleaned: opt-in kinds in kind order, then foreign kind tokens (contract 60)",
+   "name": "level order, card types cleaned: opt-in kinds in kind order, then foreign kind tokens (contract 61)",
    "key": "deckcfg:01JDECK0000000000000000001",
    "data": {
     "deckId": "01JDECK0000000000000000001",

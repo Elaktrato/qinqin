@@ -50,7 +50,7 @@ export interface CardBody {
 	written: string | null;
 	entryKind: 'character' | null;
 	sentenceId: number | null;
-	/** Known non-vocab kinds in kind order, then a newer client's kind tokens as given (contract 60). */
+	/** Known non-vocab kinds in kind order, then a newer client's kind tokens as given (contract 61). */
 	skipKinds: string[];
 	deckIds: string[];
 	createdAt: string;
@@ -67,7 +67,7 @@ export interface DeckBody {
 
 export interface DeckSettingsBody {
 	deckId: string;
-	/** Known opt-in kinds in kind order, then a newer client's kind tokens as given (contract 60). */
+	/** Known opt-in kinds in kind order, then a newer client's kind tokens as given (contract 61). */
 	cardTypes: string[];
 	newOrder: NewOrder | null;
 	extra: Extra;
@@ -179,7 +179,7 @@ function sameKeys(o: Record<string, unknown>, keys: readonly string[]): boolean 
 
 /**
  * The listed members of `list` in the order of `allowed`, then its foreign kind tokens in the order given
- * (contract 60: a newer client's kind is kept); null on a duplicate, a known kind outside `allowed` or a value
+ * (contract 61: a newer client's kind is kept); null on a duplicate, a known kind outside `allowed` or a value
  * that is not a kind token.
  */
 function inOrder(list: unknown, allowed: readonly string[]): string[] | null {
@@ -342,7 +342,7 @@ export function parseRow(c: StudyCollection, raw: unknown): StudyRow | null {
 
 /**
  * foreignCard: whether a card row the strict decode refused is a card of a
- * foreign kind (a newer client's kind, contract 60) and otherwise readable.
+ * foreign kind (a newer client's kind, contract 61) and otherwise readable.
  * The study load protects such a row like an unreadable one (never
  * rewritten, its id never reused) but does not count or report it: it is
  * not damaged, this version simply does not study its kind
@@ -426,7 +426,7 @@ export function cardOf(r: CardBody): StudyCard {
 		const known = r.skipKinds.filter((kind): kind is StudyCardKind => (CARD_KINDS as readonly string[]).includes(kind));
 		const kept = r.skipKinds.filter(isForeignKind);
 		if (known.length > 0) card.skipKinds = known;
-		// A newer client's kinds (contract 60): kept for the write back, never planned on.
+		// A newer client's kinds (contract 61): kept for the write back, never planned on.
 		if (kept.length > 0) card.keptSkipKinds = kept;
 	}
 	// The pinned reading (#346) is a member of extra, not a typed one.
@@ -471,7 +471,7 @@ function orderCard(card: StudyCard): StudyCard {
  * suspendedExtra: a card that is not suspended drops a readable one).
  */
 export function cardRow(c: StudyCard, extra: Extra = {}): CardBody {
-	// A newer client's kinds go back after the known ones, unchanged (contract 60).
+	// A newer client's kinds go back after the known ones, unchanged (contract 61).
 	const skipKinds = c.kind === 'vocab' ? [...cleanSkipKinds(c.skipKinds ?? []), ...foreignKinds(c.keptSkipKinds ?? [])] : [];
 	const body: CardBody = {
 		id: c.id,
@@ -511,7 +511,7 @@ export function settingsOf(r: DeckSettingsBody): DeckSettings {
 		cardTypes: cleanCardTypes(r.cardTypes),
 		...(r.newOrder === null ? {} : { newOrder: r.newOrder }),
 		extra: { ...r.extra },
-		// A newer client's card types (contract 60): kept for the write back, never planned on.
+		// A newer client's card types (contract 61): kept for the write back, never planned on.
 		...(kept.length === 0 ? {} : { keptCardTypes: kept })
 	};
 }

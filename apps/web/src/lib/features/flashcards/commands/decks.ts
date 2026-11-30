@@ -95,7 +95,7 @@ export async function saveDeckCardTypes(
 			cardTypes: cleanCardTypes(cardTypes),
 			...(stored?.newOrder ? { newOrder: stored.newOrder } : {}),
 			extra: stored?.extra ?? extraOf(snap, 'deckSettings', deckId),
-			// A newer client's card types stay switched on (contract 60).
+			// A newer client's card types stay switched on (contract 61).
 			...(stored?.keptCardTypes ? { keptCardTypes: stored.keptCardTypes } : {}),
 		};
 		const write = studyWrite(snap, 'deckSettings', settingsRow(next));

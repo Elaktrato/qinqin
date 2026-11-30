@@ -44,7 +44,7 @@ function entryInt(v: unknown): number | null {
 	return typeof v === 'number' && Number.isInteger(v) && v >= 1 && v <= MAX_ID ? v : null;
 }
 
-// The allowed kinds in kind order, then the foreign kind tokens once each as given (contract 60).
+// The allowed kinds in kind order, then the foreign kind tokens once each as given (contract 61).
 function kindsOf(v: unknown, allowed: readonly string[]): string[] | null {
 	if (!Array.isArray(v)) return null;
 	const out = allowed.filter((k) => v.includes(k));

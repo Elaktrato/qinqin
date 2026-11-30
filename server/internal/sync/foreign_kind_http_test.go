@@ -13,7 +13,7 @@ import (
 	"qinqin/internal/dbtest"
 )
 
-// A card of a kind this server does not know (a newer client's, contract 60)
+// A card of a kind this server does not know (a newer client's, contract 61)
 // is pushed, stored and pulled back verbatim, and so are a vocab card's and a
 // deck's foreign kind tokens (docs/contracts/cards/README.md, "Unknown card
 // kinds"): an older server never refuses a newer client's push for it. A

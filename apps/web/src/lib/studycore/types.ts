@@ -70,7 +70,7 @@ export const UNCHECKABLE_KINDS: readonly UncheckableKind[] = [...OPT_IN_KINDS, .
 
 const KIND_TOKEN = /^[a-z][a-z0-9-]{0,31}$/;
 
-/** isKindToken: the shape of every card kind, known or not (contract 60). */
+/** isKindToken: the shape of every card kind, known or not (contract 61). */
 export function isKindToken(value: unknown): value is string {
 	return typeof value === 'string' && KIND_TOKEN.test(value);
 }
@@ -166,7 +166,7 @@ export interface StudyCard {
 	skipKinds?: StudyCardKind[];
 	/**
 	 * Vocab rows only: the kinds of `skipKinds` a newer client wrote that this
-	 * version does not know (contract 60), written back unchanged after the
+	 * version does not know (contract 61), written back unchanged after the
 	 * known ones so an edit here never drops them. Absent = none.
 	 */
 	keptSkipKinds?: string[];

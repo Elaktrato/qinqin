@@ -37,7 +37,7 @@ Fixture: `card-ids.json` (`kind`, `entryId`, `sentenceId?`, `id`, `cardKey`, `vi
   (`reverse` 10, `cloze` 15, `read` 15, `listening` 10), streaks, heatmap and the optimizer.
 - Clients skip card kinds they do not know (below) and read an unknown review mode as `vocab`.
 
-## Unknown card kinds (contract 60)
+## Unknown card kinds (contract 61)
 
 A **kind token** is `^[a-z][a-z0-9-]{0,31}$`; a kind token that is not one of a version's kinds is a **foreign kind**
 (a newer client's). Fixtures: `study/rows.json` (cases marked `foreign`), `sync/unreadable-rows.json` (`expect.foreign`,
@@ -54,7 +54,7 @@ A **kind token** is `^[a-z][a-z0-9-]{0,31}$`; a kind token that is not one of a 
   reaches the card list (no plan, count, view or statistic sees it), no write replaces it, no new card takes its id
   (`sync/` "Reading rows"), and it is not part of the unreadable-rows notice. Its reviews still count as reviews of
   mode `vocab` for EXP and the streak (the review rule above).
-- **Before contract 60** a card of an unknown kind, and a row whose `skipKinds` or `cardTypes` name one, were
+- **Before contract 61** a card of an unknown kind, and a row whose `skipKinds` or `cardTypes` name one, were
   unreadable rows (`sync/` "Reading rows", #167): skipped, protected, counted in the notice. Such clients still behave
   so; nothing they do drops or rewrites the row.
 

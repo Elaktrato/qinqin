@@ -286,7 +286,7 @@
    }
   },
   {
-   "name": "skipKinds: a foreign kind token kept after the known kinds (contract 60)",
+   "name": "skipKinds: a foreign kind token kept after the known kinds (contract 61)",
    "collection": "cards",
    "valid": true,
    "row": {
@@ -754,7 +754,7 @@
    }
   },
   {
-   "name": "a foreign kind (a newer client's card kind, contract 60): valid, kept verbatim; a client that does not study it protects it",
+   "name": "a foreign kind (a newer client's card kind, contract 61): valid, kept verbatim; a client that does not study it protects it",
    "collection": "cards",
    "valid": true,
    "row": {
@@ -1543,7 +1543,7 @@
    }
   },
   {
-   "name": "card types: reverse and cloze, then a foreign kind token kept (contract 60)",
+   "name": "card types: reverse and cloze, then a foreign kind token kept (contract 61)",
    "collection": "deckSettings",
    "valid": true,
    "row": {

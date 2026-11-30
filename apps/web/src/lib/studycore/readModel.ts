@@ -167,7 +167,7 @@ export function mergeRows(rows: StudyRows, collections: Record<string, unknown[]
 		if (!newerOrSame(stamp, held)) return;
 		rows.typed.delete(key);
 		rows.keyed.delete(key);
-		// A tombstone has nothing to show; a card of a foreign kind (contract 60) is not damaged, only not studied here.
+		// A tombstone has nothing to show; a card of a foreign kind (contract 61) is not damaged, only not studied here.
 		const counted = !quiet && !(isRecord(raw) && typeof raw.deletedAt === 'string');
 		setLast(rows.unreadable, key, { collection, counted, ...(stamp === undefined ? {} : { stamp }) });
 		changed = true;

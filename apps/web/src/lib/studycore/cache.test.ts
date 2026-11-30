@@ -244,7 +244,7 @@ describe('StudyCache: unreadable rows across rounds', () => {
 	});
 });
 
-describe('StudyCache: a card of a foreign kind (contract 60)', () => {
+describe('StudyCache: a card of a foreign kind (contract 61)', () => {
 	it('is protected but neither loaded nor counted, across rounds', async () => {
 		const s = setup();
 		s.server.putTyped('cards', cardAt('a', 1, '2026-01-01T00:00:00Z'));

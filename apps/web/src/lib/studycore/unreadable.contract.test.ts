@@ -152,7 +152,7 @@ describe('docs/contracts/sync/unreadable-rows.json', () => {
 		expect(pushedKeys().filter((k) => k.startsWith('deckSettings:'))).toEqual([]);
 	});
 
-	it('a card of a foreign kind is protected but neither loaded nor counted (contract 60)', async () => {
+	it('a card of a foreign kind is protected but neither loaded nor counted (contract 61)', async () => {
 		const data = await loadStudyData(ctx.session.study, WS);
 		const raw = await loadRawStudyData(ctx.session.study, WS);
 		for (const id of fixture.expect.foreign.cards) {
@@ -165,7 +165,7 @@ describe('docs/contracts/sync/unreadable-rows.json', () => {
 		await expect(addCard(ctx.session.study, WS, 1202)).resolves.toBeDefined();
 	});
 
-	it('writes a newer client\'s kinds back unchanged when a vocab card or a deck is edited (contract 60)', async () => {
+	it('writes a newer client\'s kinds back unchanged when a vocab card or a deck is edited (contract 61)', async () => {
 		const [cardId, keptSkips] = Object.entries(fixture.expect.kept.cards)[0];
 		const [deckId, keptTypes] = Object.entries(fixture.expect.kept.deckSettings)[0];
 		const data = await loadStudyData(ctx.session.study, WS);
