@@ -302,7 +302,9 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font/licence names stay as they are. Pu
 
 | English | Japanese | Note |
 |---|---|---|
-| focus session (the study window's view, heading and link) | 苦手を練習 (link 苦手を練習…; home widget the same) | the glossary's 苦手を練習; the session tag: 苦手; start button: 学習セッションを開始 |
+| focus session (the study window's view, heading and link) | 苦手を練習 (link 苦手を練習…; home widget the same) | shared on purpose with the Practice page's drills (practice.weakest: 苦手を練習), although these answers are ordinary reviews (the intro says so); the session tag: 苦手練習 (an activity noun like 先取り復習, 集中練習) |
+| Start focus session (button) | 苦手の練習を開始 | not 学習を開始 (the normal session) or 練習を開始 (review ahead and cram, #303) |
+| the weakest card (hints) | 記憶がいちばん弱いカード | not 定着していない (定着 is a card state); both hints end in 「…を出題します。」 |
 | weakest characters (source) / weak characters (count) | 苦手な漢字 / 苦手な漢字：#字 | the map button: 苦手な漢字を練習 |
 | Focus on (the source legend) | 対象 | |
 | suspended leeches (note) | 出題停止中のリーチ#枚 | suspend = 出題停止 (#302); count with 枚 |
