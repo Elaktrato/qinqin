@@ -81,7 +81,6 @@ test('export the shown cards as CSV and read it back; the selection as an Anki p
 	for (const r of rows) expect(col(r, 'decks')).not.toBe('');
 
 	// The selection as an Anki package: the listening card stays out, and the dialog says so.
-	await page.getByRole('button', { name: msg('flashcards.browse.select'), exact: true }).click();
 	await page.getByLabel(msg('flashcards.browse.selectAll', { count: 3 })).check();
 	await page.getByRole('button', { name: msg('flashcards.browse.export.open') }).click();
 	const anki = page.getByRole('dialog', { name: msg('flashcards.browse.export.title', { count: 3 }) });
