@@ -48,7 +48,7 @@ test('the eighth lapse makes a leech: tagged, said in the session, listed in the
 	expect((await pulledCard(learner, ws, id))?.extra.tags).toBeUndefined();
 
 	await page.getByRole('button', { name: msg('flashcards.card.showAnswer') }).click();
-	await page.getByRole('button', { name: new RegExp(`^${msg('study.grade.again')}\\b`) }).click();
+	await page.getByRole('button', { name: new RegExp(`^${msg('study.grade.again')}[,、]`) }).click();
 	await expect(page.locator('[data-leech-note]')).toHaveText(msg('study.session.leech.tagged', { count: 8 }));
 	await expect.poll(async () => (await pulledCard(learner, ws, id))?.extra.tags).toEqual(['leech']);
 	const row = await pulledCard(learner, ws, id);

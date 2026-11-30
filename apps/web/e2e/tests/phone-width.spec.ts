@@ -239,12 +239,12 @@ test('a new leech fits a 360 px phone: the note in the session, the summary, the
 		await page.goto('/study');
 		await page.getByRole('dialog', { name: msg('study.modal.title') }).getByRole('button', { name: msg('study.summary.start') }).click();
 		await page.getByRole('button', { name: msg('flashcards.card.showAnswer') }).click();
-		await page.getByRole('button', { name: new RegExp(`^${msg('study.grade.again')}\\b`) }).click();
+		await page.getByRole('button', { name: new RegExp(`^${msg('study.grade.again')}[,、]`) }).click();
 		await expect(page.locator('[data-leech-note]')).toHaveText(msg('study.session.leech.tagged', { count: 8 }));
 		await expectNoSidewaysScroll(page, '/study/session (leech note)');
 		// The re-show of the Again, then the summary with the leech line.
 		await page.getByRole('button', { name: msg('flashcards.card.showAnswer') }).click();
-		await page.getByRole('button', { name: new RegExp(`^${msg('study.grade.good')}\\b`) }).click();
+		await page.getByRole('button', { name: new RegExp(`^${msg('study.grade.good')}[,、]`) }).click();
 		await expect(page.locator('[data-new-leeches]')).toContainText(msg('study.session.leech.summary', { count: 1 }));
 		await expectNoSidewaysScroll(page, '/study/session (summary with a new leech)');
 	});
