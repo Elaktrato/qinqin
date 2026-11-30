@@ -8,6 +8,8 @@
 	import Button from '$lib/ui/Button.svelte';
 	import { useShortcuts } from '$lib/shortcuts/store.svelte';
 	import { useCardHints } from './cardHints.svelte';
+	import type { HintKind } from './hints';
+	import type { MessageKey } from '$lib/i18n';
 
 	const hints = useCardHints();
 	// The hint key from the shortcut registry (#306, `study.hint`: H, or Alt+H in a text field).
@@ -22,13 +24,19 @@
 	let inTextField = $state(false);
 	const FIELD = 'input, textarea, select, [contenteditable="true"], [data-card-input]';
 
+	// What the live region says after each hint kind (a new kind adds its line here).
+	const SHOWN = {
+		reading: 'flashcards.hint.shownReading',
+		picture: 'flashcards.hint.shownPicture',
+		written: 'flashcards.hint.shownWritten',
+		romanisation: 'flashcards.hint.shownRomanisation'
+	} as const satisfies Record<HintKind, MessageKey>;
+
 	function ask(): void {
 		const button = document.activeElement instanceof HTMLElement && document.activeElement.dataset.testid === 'hint-button';
 		const kind = hints.reveal();
 		if (kind === null) return;
-		announcement = t(
-			kind === 'reading' ? 'flashcards.hint.shownReading' : kind === 'romanisation' ? 'flashcards.hint.shownRomanisation' : 'flashcards.hint.shownPicture'
-		);
+		announcement = t(SHOWN[kind]);
 		// The button goes away with the last hint: a focused button would drop focus to the page, so the
 		// announcement (which says what was shown) takes it.
 		if (button && !hints.canReveal) void tick().then(() => note?.focus());

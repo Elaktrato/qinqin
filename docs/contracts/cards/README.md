@@ -1,4 +1,4 @@
-# Card ids, burying, cloze, eligibility, deck sessions, the session queue, the session mix, hints and Read the sentence (reverse and cloze cards, #65; #132; #175; #215; #288; #184)
+# Card ids, burying, cloze, eligibility, deck sessions, the session queue, the session mix, hints, Read the sentence and Listening (reverse and cloze cards, #65; #132; #175; #215; #288; #184; #135)
 
 Rules every client implements identically. Fixtures: `{"version":1,"rule":"cards/<name>","cases":[...]}`;
 `deck-session.json` has three case lists instead: `plans`, `steps`, `eligible`; `session-mix.json` has `keys`,
@@ -7,7 +7,8 @@ Rules every client implements identically. Fixtures: `{"version":1,"rule":"cards
 
 ## Card kinds and ids
 
-Kind order everywhere: `vocab, sentence, writing, tone, reverse, cloze, read`. Opt-in kinds: `reverse`, `cloze`.
+Kind order everywhere: `vocab, sentence, writing, tone, reverse, cloze, read, listening`. Opt-in kinds: `reverse`, `cloze`,
+`listening` (#135, below).
 Own kinds (cards only the learner makes, never planned as a companion): `read` (Read the sentence, #184, below).
 
 | Kind | Stored id | Dedupe `cardKey` | Virtual (planned, not created) id |
@@ -19,6 +20,7 @@ Own kinds (cards only the learner makes, never planned as a companion): `read` (
 | reverse | `c-reverse-<entryId>` | `reverse:<entryId>` | `companion:reverse:<entryId>` |
 | cloze | `c-cloze-<entryId>` | `cloze:<entryId>` | `companion:cloze:<entryId>` |
 | read | `c-read-<entryId>` | `read:<entryId>:<sentenceId>` | none (never planned) |
+| listening | `c-listening-<entryId>` | `listening:<entryId>` | `companion:listening:<entryId>` |
 
 One cloze card per entry; its id never names a sentence (the sentence is chosen per showing). A read card is one
 sentence: its row must carry `sentenceId` (`study/rows.json`), and a second read card of the word takes
@@ -28,19 +30,40 @@ Fixture: `card-ids.json` (`kind`, `entryId`, `sentenceId?`, `id`, `cardKey`, `vi
 ## Data
 
 - Deck switch: the typed `deckSettings` row of the deck (`study/README.md`; legacy key `deckcfg:<deckId>`)
-  -> `{deckId, cardTypes: ["reverse"|"cloze"], newOrder, extra}`; unknown members are kept in `extra`.
+  -> `{deckId, cardTypes: ["reverse"|"cloze"|"listening"], newOrder, extra}`; unknown members are kept in `extra`.
   Absent or unparsable = no opt-in kinds. Works for `general`.
 - A vocab row may carry `skipKinds: [kind]` (non-vocab kinds the learner removed for that word); duplicates union it.
-- Mastery counts only `vocab, sentence, writing, tone`. Reverse, cloze and read count as reviews for XP
-  (`reverse` 10, `cloze` 15, `read` 15), streaks, heatmap and the optimizer.
-- Old clients ignore unknown card kinds and read an unknown review mode as `vocab`.
+- Mastery counts only `vocab, sentence, writing, tone`. Reverse, cloze, read and listening count as reviews for XP
+  (`reverse` 10, `cloze` 15, `read` 15, `listening` 10), streaks, heatmap and the optimizer.
+- Clients skip card kinds they do not know (below) and read an unknown review mode as `vocab`.
+
+## Unknown card kinds (contract 61)
+
+A **kind token** is `^[a-z][a-z0-9-]{0,31}$`; a kind token that is not one of a version's kinds is a **foreign kind**
+(a newer client's). Fixtures: `study/rows.json` (cases marked `foreign`), `sync/unreadable-rows.json` (`expect.foreign`,
+`expect.kept`), `backup/study-rows.json`.
+
+- **The server** stores, pulls, backs up and restores a card of a foreign kind verbatim: the kind rules (a read card's
+  `sentenceId`) are those of the known kinds, and `skipKinds` stays a vocab member. A kind that is not a kind token is
+  still invalid.
+- **`skipKinds` and `cardTypes`** may hold foreign kinds: the known kinds first in kind order, then the foreign ones in
+  the order given; a duplicate, a known kind outside the list's kinds (`vocab` in either, `read` as a card type) or a
+  value that is not a kind token is invalid. A client reads the known ones and **writes the foreign ones back
+  unchanged** after them whenever it writes that row (web `StudyCard.keptSkipKinds`, `DeckSettings.keptCardTypes`).
+- **A client** treats a card row that is readable but for a foreign kind as **protected, not counted**: it never
+  reaches the card list (no plan, count, view or statistic sees it), no write replaces it, no new card takes its id
+  (`sync/` "Reading rows"), and it is not part of the unreadable-rows notice. Its reviews still count as reviews of
+  mode `vocab` for EXP and the streak (the review rule above).
+- **Before contract 61** a card of an unknown kind, and a row whose `skipKinds` or `cardTypes` name one, were
+  unreadable rows (`sync/` "Reading rows", #167): skipped, protected, counted in the notice. Such clients still behave
+  so; nothing they do drops or rewrites the row.
 
 ## Burying (`burying.json`)
 
 Card C is buried at `now` iff some other live card S of the same entry has a recorded review R (not replaced,
 `events/review-replace.json`; a replacement keeps the target's `ts`, so a changed grade buries the same) with
 `day(R.ts) === day(now)` (the learner's day, `docs/contracts/study-day/`) and `buries(S.kind, C.kind)`,
-where `buries(a, b) = a in {reverse, cloze} or b in {reverse, cloze}`. The four existing kinds never bury
+where `buries(a, b) = a in {reverse, cloze, listening} or b in {reverse, cloze, listening}` (the opt-in kinds). The four existing kinds never bury
 each other; `read` is not opt-in, so it is buried by (and buries) only a reverse or cloze answer. Reviews of cards that no longer exist bury nothing; a card is never buried by its own reviews;
 Again counts. Buried cards stay due, nothing is rescheduled; they leave the queue and the due counts before
 any limit is applied. For virtual items the same rule yields keys `<kind>:<entryId>` for every kind
@@ -96,12 +119,12 @@ kind), optional `vacation` runs, `limits` rows (`scheduler/`), `deckSettings` (d
    session limits (`daily-limits.json`).
 5. **Companions** (virtual items, created on their first grade): for every vocab card in a session deck,
    oldest first (`createdAt`, then id), one item per selected companion kind it has no card of: `sentence`,
-   `writing`, `tone`, then the opt-in `reverse` and `cloze`. Never for a kind the word skips, a `kind:entryId`
+   `writing`, `tone`, then the opt-in `reverse`, `cloze` and `listening`. Never for a kind the word skips, a `kind:entryId`
    in `skip` (ruled out by the eligibility index, below), a kind buried today, or writing when the vocab card's
    `written` snapshot has no Han character (no snapshot: decided when shown). Character vocab cards (`entryKind: "character"`)
    get only writing, from the learner day after their first review. Opt-in kinds: only from a session deck that
    enables them, never for a word with a queued real card, **at most one per word, reverse preferred** (cloze
-   when reverse cannot be planned). Items are taken round-robin by kind (one of each kind per round, in kind
+   when reverse cannot be planned, listening when neither can). Items are taken round-robin by kind (one of each kind per round, in kind
    order). **Offline nothing is planned** (a companion becomes a card by a row write; the offline outbox
    carries review events only).
 6. **Budget and reserve** (the session queue below, over the real cards then the companions): companions are
@@ -126,7 +149,8 @@ kind), optional `vacation` runs, `limits` rows (`scheduler/`), `deckSettings` (d
 sentence when a sentence resolved; writing when the word has Han characters with stroke data (`usableChars`)
 and is not a character entry without glosses; tone when the workspace language is Chinese and a pinyin
 reading parses as clean toned pinyin (tone marks, not numbers); reverse for a `word` entry with a gloss;
-cloze when an eligible cloze sentence resolved.
+cloze when an eligible cloze sentence resolved; listening for a `word` entry with a gloss (as reverse; the sound is
+checked when shown, below).
 
 Ruling: the fixture pins the **plan** and eligibility, not which sentence a sentence card shows or how a
 virtual item is graded — sentence choice and cloze are already pinned (`cloze.json`), grade suggestions are
@@ -146,12 +170,13 @@ shows. The rules are the show-time rules above (`eligible`), moved to planning:
 | `tone` | a tonal language (`languages/`) and a pinyin reading that parses as clean toned pinyin (tone marks, no numbers or punctuation; a lone neutral `r` joins the syllable before it) | server |
 | `reverse` | a `word` entry with at least one gloss | server |
 | `writing` | a Han character of the written form has stroke data in an installed strokes pack (whatever its language), and the entry is not a `character` without glosses | server |
+| `listening` | a `word` entry with at least one gloss (#135: graded on the meaning); whether the device can sound it is decided when shown | server |
 
 The sentences are those the viewer may see (pack sentences, then the viewer's own); the written form and readings
 are the viewer's (their entry patch applied). Another user's sentences never count.
 
 **Route.** `POST /api/study/eligibility {"ids": [<entry id>, ...]}` (1 to 500 positive ids; duplicates once) →
-`200 {"entries": {"<id>": ["sentence", "writing", "tone", "reverse", "cloze"]}}`, each list in kind order, every asked id
+`200 {"entries": {"<id>": ["sentence", "writing", "tone", "reverse", "cloze", "listening"]}}`, each list in kind order, every asked id
 answered, an unknown entry with `[]`. `400 bad_request` for a malformed body or ids, `401` without a session, `429
 rate_limited` while the user's segmentation slots (shared with `POST /api/segment`) are taken. No access tokens; not
 cached by the service worker (an offline session plans no companions).
@@ -207,7 +232,7 @@ reserve and burying are unchanged. Web: `lib/features/flashcards/session/session
 - **Blocks**: the due block (a real card with a valid review) and the new block (never reviewed or virtual), each
   keeping its items; output `[...due, ...new]`.
 - **Order** (the session setup's `typeOrder`, absent = `mixed`): `grouped` sorts each block stably by kind order
-  (`vocab, sentence, writing, tone, reverse, cloze`), incoming order inside a kind, then runs the spacing of step 4
+  (`vocab, sentence, writing, tone, reverse, cloze, read, listening`), incoming order inside a kind, then runs the spacing of step 4
   below with `gap = 1` (so a word is not back to back at a seam between two groups; vocab first applies); no seed.
 - **Vocab first** (`vocabFirst`, deck sessions only): in the new block a non-vocab item may not go while a vocab
   item of its word is left in the block, so a new word's Recognise card comes before its other types. Items that
@@ -266,6 +291,10 @@ Optional help a learner asks for during a review instead of looking at the answe
   (Recognise), `sentence`, `reverse` (Recall) and `cloze`, always on `writing` (the writing card has always shown
   it), never on `tone` (there it is the answer: `notApplicable`); picture is a hint on `vocab`, `writing`, `tone` and
   `reverse`, never on `sentence` and `cloze`.
+- **The written-form kind** (#135, registry order `reading, picture, written, romanisation`): `written`, the entry's
+  written form, applies only to `listening` cards (whose front is the sound), default `hint`; an entry offers it when
+  its written form is not blank and not one of its readings (`hasWritten`; a kana word has none: `writtenEntries`). On
+  a listening card the reading is a hint too and the picture `never` by default (it would show the meaning).
 - **Setting**: the workspace-settings key `hints` (`settings/`): `{<kind>: {<card kind>: <mode>}}`, written one cell at
   a time by merge patch. Read cell by cell: an absent cell, an unknown mode, a non-object member, an unknown kind or
   card kind is the default (never an error); a pair in `notApplicable` is `never` whatever is stored. Because it is a
@@ -333,3 +362,40 @@ separate from Word Salad (`sentence`), which keeps planning from dictionary and 
   - Both: signed-in users, no access tokens, not cached by the service worker.
 - **Removal:** removing an own sentence removes its read cards (as its Word Salad cards). Deleting or moving a word's
   cards leaves its read cards; the deck page lists and removes them.
+
+## Listening (`listening.json`, #135)
+
+A card kind that plays a word and asks its meaning (owner, 2026-11-27). Web: `lib/features/flashcards/cards/listening.ts`
+and `ListeningCard.svelte`, decoded by `listening.contract.test.ts`; Go: `server/internal/lexicon/homophones.go`
+(`homophones_contract_test.go`).
+
+- **Kind and ids:** `listening`, last in kind order; `c-listening-<entryId>`, `listening:<entryId>`,
+  `companion:listening:<entryId>` (`card-ids.json`). **Opt-in per deck** (`deckSettings.cardTypes`), planned as a
+  companion of a vocab card like reverse and cloze (at most one opt-in item per word, after reverse and cloze); it
+  buries and is buried like them (`burying.json`); eligible for a `word` entry with a gloss (`eligibility.json`). The
+  study setup lists it in `unchecked` when the learner switches it off (`study/setup.json`).
+- **The front** is the sound only: a headword clip of the installed audio packs (`GET /api/audio/entries/{id}`, online
+  only: recordings are not kept offline), else the device voice when the workspace's device-voice setting is on and
+  the device has a voice for the language (`sound` cases). The voice says the written form, or on a Japanese card the
+  pinned reading, else the first kana reading (`speakText` cases). The front plays once when the card appears; the
+  learner replays it (button, `study.play`).
+- **Hints:** the hint kind `written` (the written form, `hints.json`) applies only to listening, default `hint`; the
+  reading is a hint too, the picture never by default (it would show the meaning). A hint lowers the suggestion as on
+  every card.
+- **Grade:** self-graded on the meaning, no suggestion. The answer shows the written form, the readings (hidden
+  romanisation respected), the meaning and the homophones.
+- **No sound** (no clip, and no device voice or the setting off): a planned companion is dropped when shown and ruled
+  out for the session (`dropItem` replaces it from the reserve); a stored card says so, with why, and offers *Skip for
+  now* (the item leaves the session, nothing is recorded, it stays due) besides the hints and the answer.
+- **Counts:** reviews, EXP (10, the same as `vocab`, so a client that reads the mode as `vocab` counts the same),
+  the streak, the heatmap and the optimizer; never mastery.
+- **Homophones** (`GET /api/entries/{id}/homophones`, signed-in users, no access tokens): the live `word` entries of
+  the entry's language (not the entry, with a live sense of an installed dictionary; a local pack's headwords only for
+  a caller who may see them) with a reading of the language's sound type (`languages/` profile `readings`: pinyin,
+  kana) whose **sound key** equals one of the entry's (`soundKeys` cases: NFC, lower case, no white space,
+  apostrophes, hyphens or middle dots, Japanese katakana folded to hiragana; tone marks stay). Ranked: in a level list
+  first (the lowest level first), then priority, then id; at most 8. `200 {"homophones": [{id, language, kind,
+  written, readings, attrs, radicalId, glosses: [{dictionaryId, gloss}]}]}`; a language without sound readings
+  answers `[]`; `401` without a session, `404 not_found` for an unknown entry. Dictionary readings, not the learner's
+  entry edits.
+

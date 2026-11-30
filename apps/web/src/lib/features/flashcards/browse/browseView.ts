@@ -44,6 +44,8 @@ export function kindLabel(kind: StudyCardKind): string {
 			return t('study.cardType.cloze');
 		case 'read':
 			return t('study.cardType.read');
+		case 'listening':
+			return t('study.cardType.listening');
 	}
 }
 

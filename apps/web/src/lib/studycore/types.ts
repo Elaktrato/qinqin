@@ -33,8 +33,11 @@ export interface Deck {
 	source?: DeckSource;
 }
 
-/** `read` (Read the sentence, #184): made only by the learner, one card per own sentence. */
-export type StudyCardKind = 'vocab' | 'sentence' | 'writing' | 'tone' | 'reverse' | 'cloze' | 'read';
+/**
+ * `read` (Read the sentence, #184): made only by the learner, one card per own sentence. `listening` (#135): the
+ * word's sound on the front, its meaning recalled; opt-in per deck.
+ */
+export type StudyCardKind = 'vocab' | 'sentence' | 'writing' | 'tone' | 'reverse' | 'cloze' | 'read' | 'listening';
 
 export const CARD_KINDS: readonly StudyCardKind[] = [
 	'vocab',
@@ -43,13 +46,14 @@ export const CARD_KINDS: readonly StudyCardKind[] = [
 	'tone',
 	'reverse',
 	'cloze',
-	'read'
+	'read',
+	'listening'
 ];
 
 /** Kinds a deck must switch on (deckcfg:) before they are planned. */
-export type OptInKind = 'reverse' | 'cloze';
+export type OptInKind = 'reverse' | 'cloze' | 'listening';
 
-export const OPT_IN_KINDS: readonly OptInKind[] = ['reverse', 'cloze'];
+export const OPT_IN_KINDS: readonly OptInKind[] = ['reverse', 'cloze', 'listening'];
 
 /**
  * Kinds that exist only as cards the learner made (#184): never planned as a
@@ -64,6 +68,21 @@ export type UncheckableKind = OptInKind | OwnKind;
 
 export const UNCHECKABLE_KINDS: readonly UncheckableKind[] = [...OPT_IN_KINDS, ...OWN_KINDS];
 
+const KIND_TOKEN = /^[a-z][a-z0-9-]{0,31}$/;
+
+/** isKindToken: the shape of every card kind, known or not (contract 61). */
+export function isKindToken(value: unknown): value is string {
+	return typeof value === 'string' && KIND_TOKEN.test(value);
+}
+
+/**
+ * isForeignKind: a kind token this version does not know, a newer client's
+ * card kind (docs/contracts/cards/README.md, "Unknown card kinds"). Its cards
+ * are protected and skipped; in `skipKinds` and `cardTypes` it is kept.
+ */
+export function isForeignKind(value: unknown): value is string {
+	return isKindToken(value) && !(CARD_KINDS as readonly string[]).includes(value);
+}
 
 /** Anki-style grades: 1 Again, 2 Hard, 3 Good, 4 Easy. */
 export type ReviewGrade = 1 | 2 | 3 | 4;
@@ -145,6 +164,12 @@ export interface StudyCard {
 	 * lazy creation does not bring them back. Absent = nothing skipped.
 	 */
 	skipKinds?: StudyCardKind[];
+	/**
+	 * Vocab rows only: the kinds of `skipKinds` a newer client wrote that this
+	 * version does not know (contract 61), written back unchanged after the
+	 * known ones so an edit here never drops them. Absent = none.
+	 */
+	keptSkipKinds?: string[];
 	deckIds: string[];
 	createdAt: string;
 	/**

@@ -11,6 +11,7 @@ import (
 	"errors"
 	"fmt"
 	"reflect"
+	"regexp"
 	"slices"
 	"time"
 )
@@ -48,10 +49,23 @@ const MaxLimit = 9999
 // CardKinds are the card kinds in kind order; OptInKinds the deck card types.
 // "read" (Read the sentence, #184) is made only by the learner, one card per
 // sentence, so it carries its sentence (docs/contracts/cards/README.md).
+// "listening" (#135) plays the word and asks its meaning; opt-in per deck.
 var (
-	CardKinds  = []string{"vocab", "sentence", "writing", "tone", "reverse", "cloze", "read"}
-	OptInKinds = []string{"reverse", "cloze"}
+	CardKinds  = []string{"vocab", "sentence", "writing", "tone", "reverse", "cloze", "read", "listening"}
+	OptInKinds = []string{"reverse", "cloze", "listening"}
 )
+
+// kindToken is the shape of every card kind, known or not (contract 61).
+var kindToken = regexp.MustCompile(`^[a-z][a-z0-9-]{0,31}$`)
+
+// IsKindToken reports whether s has the shape of a card kind.
+func IsKindToken(s string) bool { return kindToken.MatchString(s) }
+
+// IsForeignKind reports whether s is a kind token that is not one of
+// CardKinds: a newer client's card kind. Such a card is a valid row, stored,
+// shipped and backed up verbatim, which a client that does not know the kind
+// skips and protects (docs/contracts/cards/README.md, "Unknown card kinds").
+func IsForeignKind(s string) bool { return IsKindToken(s) && !slices.Contains(CardKinds, s) }
 
 // Meta is the sync part of every row. UpdatedAt is the server write stamp
 // (on push: the edit time); ModifiedAt, the stored edit time, never travels
@@ -485,7 +499,8 @@ func Validate(r Row) error {
 	switch x := r.(type) {
 	case *Card:
 		extra = &x.Extra
-		if !slices.Contains(CardKinds, x.Kind) {
+		// A foreign kind is valid; the kind rules below are those of the known kinds.
+		if !IsKindToken(x.Kind) {
 			return invalid(f, "kind", "is not a card kind")
 		}
 		if x.EntryID < 1 || x.EntryID > MaxEntryID {
@@ -505,7 +520,7 @@ func Validate(r Row) error {
 		}
 		clean, ok := inKindOrder(x.SkipKinds, CardKinds[1:])
 		if !ok {
-			return invalid(f, "skipKinds", "must hold distinct non-vocab kinds")
+			return invalid(f, "skipKinds", "must hold distinct non-vocab kinds or foreign kind tokens")
 		}
 		x.SkipKinds = clean
 		if hasDup(x.DeckIDs) {
@@ -532,7 +547,7 @@ func Validate(r Row) error {
 		}
 		clean, ok := inKindOrder(x.CardTypes, OptInKinds)
 		if !ok {
-			return invalid(f, "cardTypes", "must hold distinct opt-in kinds (reverse, cloze)")
+			return invalid(f, "cardTypes", "must hold distinct opt-in kinds or foreign kind tokens")
 		}
 		x.CardTypes = orEmpty(clean)
 		if x.NewOrder != nil {
@@ -597,8 +612,10 @@ func hasDup(list []string) bool {
 	return false
 }
 
-// inKindOrder returns list in the order of allowed; false when list holds a
-// duplicate or a value outside allowed.
+// inKindOrder returns the allowed kinds of list in the order of allowed, then
+// its foreign kind tokens in the order given (contract 61: a newer client's
+// kind is kept, never dropped); false when list holds a duplicate, a known
+// kind outside allowed, or a value that is not a kind token.
 func inKindOrder(list, allowed []string) ([]string, bool) {
 	if hasDup(list) {
 		return nil, false
@@ -606,6 +623,11 @@ func inKindOrder(list, allowed []string) ([]string, bool) {
 	out := []string{}
 	for _, k := range allowed {
 		if slices.Contains(list, k) {
+			out = append(out, k)
+		}
+	}
+	for _, k := range list {
+		if IsForeignKind(k) {
 			out = append(out, k)
 		}
 	}

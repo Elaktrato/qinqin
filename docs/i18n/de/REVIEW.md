@@ -327,3 +327,27 @@ The 19 new keys of leeches (`study.session.leech.*`, `flashcards.browse.filter.l
   it happens at the next online session, not on reconnecting).
 - `settings.leeches.intro` (Wolf, nit): „Die Einstellung betrifft alle deine Arbeitsbereiche.“ (no doubled „gilt“).
 - Glossary (Wolf, nit): the Leeches rows follow the decisions; nested quotes as ‚leech‘ inside „…“.
+
+## Listening cards (2026-11-30, #135)
+
+The 23 new and changed keys of listening cards (`study.cardType.listening`, `study.session.kind.listening`,
+`study.session.keys.listening`, `study.setup.info.listening`, `settings.hints.kind.written*`, `flashcards.listening.*`,
+`flashcards.hint.shownWritten`, `flashcards.hint.written`, and the opt-in lists `flashcards.deck.optInHint`,
+`flashcards.list.extras`, `flashcards.settings.cardTypesHint`, `study.types.intro`), read by two native-German
+teacher agents ("Becker", "Wolf") after a first builder-side review. Applied (orchestrator's decisions):
+
+- All languages (Wolf, must-fix): the written-form hint was announced as the picture; new
+  `flashcards.hint.shownWritten` „Hinweis gezeigt: die Schreibung.“ The hidden label before the word was read in the
+  study language; it now comes from `flashcards.hint.written` „Schreibung: {written}“ with only the word in `lang`.
+- `noSound.noClip` (both, should-fix): „Kein installiertes Audiopaket enthält eine Aufnahme dieses Worts.“ (the old
+  line assumed packs were installed; en changed with it).
+- `noSound.noVoice` (both): „Auf diesem Gerät ist keine Stimme für diese Sprache installiert; in den
+  Sprachausgabe-Einstellungen des Geräts kannst du eine hinzufügen.“
+- `settings.hints.kind.writtenNote` (Becker): „… Nur auf Hören-Karten, die vorne nur den Klang abspielen.“
+- `homophones` (Becker): „Gleich klingende Wörter“ (glossary row too). `skipNote` (Wolf): „Die Karte wird nicht
+  bewertet und bleibt fällig.“ `front` (Becker): „Wort zum Anhören“. Keys line without „noch einmal“ (Becker).
+- Glossary (Wolf): the Listening row note names the {kind}-Karte template and the prose lists, and „abspielen“ is the
+  verb, „Klang“ the noun.
+- Not applied: `homophones` „Klingt gleich“ (Wolf; Becker's plural noun phrase taken), `skipNote` „Es wird keine
+  Bewertung gespeichert …“ (Becker; Wolf's taken), `noClip` „Für dieses Wort ist keine Aufnahme installiert.“ (Wolf;
+  Becker's taken).

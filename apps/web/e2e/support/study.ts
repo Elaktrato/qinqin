@@ -6,7 +6,7 @@ import { ulid } from './api';
 import type { Learner } from './fixtures';
 
 export interface CardSpec {
-	kind: 'vocab' | 'reverse';
+	kind: 'vocab' | 'reverse' | 'listening';
 	written: string;
 	/** Days ago of one earlier review graded Easy (not due today; buries nothing today). */
 	reviewedDaysAgo?: number;

@@ -95,7 +95,8 @@ export const CARD_TYPES = [
 	{ id: 'tone', get label() { return t('study.cardType.tone'); }, available: true },
 	{ id: 'reverse', get label() { return t('study.cardType.reverse'); }, available: true },
 	{ id: 'cloze', get label() { return t('study.cardType.cloze'); }, available: true },
-	{ id: 'read', get label() { return t('study.cardType.read'); }, available: true }
+	{ id: 'read', get label() { return t('study.cardType.read'); }, available: true },
+	{ id: 'listening', get label() { return t('study.cardType.listening'); }, available: true }
 ] as const;
 
 /** The documented starting point: General deck, 20 new, 100 reviews. */

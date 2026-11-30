@@ -30,6 +30,7 @@ import {
 	activeOf,
 	cardOf,
 	deckOf,
+	foreignCard,
 	identityOf,
 	limitsOf,
 	parseRow,
@@ -160,14 +161,15 @@ function isStudyKey(key: string): boolean {
  */
 export function mergeRows(rows: StudyRows, collections: Record<string, unknown[] | undefined>, workspaceId: number): boolean {
 	let changed = false;
-	const protect = (key: string, collection: Counted, raw: unknown): void => {
+	const protect = (key: string, collection: Counted, raw: unknown, quiet = false): void => {
 		const stamp = stampOfRaw(raw);
 		const typedKey = collection === 'rows' ? undefined : key;
 		const held = heldStamp(rows, key, typedKey === undefined ? rows.keyed.get(key) : rows.typed.get(key));
 		if (!newerOrSame(stamp, held)) return;
 		rows.typed.delete(key);
 		rows.keyed.delete(key);
-		const counted = !(isRecord(raw) && typeof raw.deletedAt === 'string');
+		// A tombstone has nothing to show; a card of a foreign kind (contract 61) is not damaged, only not studied here.
+		const counted = !quiet && !(isRecord(raw) && typeof raw.deletedAt === 'string');
 		setLast(rows.unreadable, key, { collection, counted, ...(stamp === undefined ? {} : { stamp }) });
 		changed = true;
 	};
@@ -188,7 +190,7 @@ export function mergeRows(rows: StudyRows, collections: Record<string, unknown[]
 				if (typeof where === 'number' && where !== workspaceId) continue;
 				const identity = rawIdentity(collection, raw);
 				if (identity === null) anonymous(collection, raw);
-				else protect(studyKey(collection, identity), collection, raw);
+				else protect(studyKey(collection, identity), collection, raw, collection === 'cards' && foreignCard(raw));
 				continue;
 			}
 			if (row.workspaceId !== workspaceId) continue;

@@ -4,6 +4,7 @@
 // A hint KIND is registered once below (reading and picture, the picture when an images pack maps the entry and the
 // Pictures visual aid is on, #212/#216). Each kind has a MODE per card kind: always (part of the front), hint (hidden until asked)
 // or never. Starter mode (#214) reuses this: it passes `forced` modes per stage instead of the settings.
+// Listening (#135): the `written` kind is the written form, a hint only on the listening card (its front is the sound).
 // Hidden romanisation (#284): the `reading` kind offers only the readings that are shown; the hidden ones are the
 // `romanisation` kind, revealed last and never stored (its mode follows the reading kind's: `never` stays `never`,
 // `always` and `hint` become `hint`, so asking for it always counts as a hint).
@@ -11,11 +12,11 @@
 import { CARD_KINDS, type ReviewGrade, type ReviewMeta, type StudyCardKind } from '$lib/studycore/types';
 import { ROMANISATION_DEFAULTS, hiddenReadings, shownReadings, type Romanisation } from '$lib/languages/romanisation';
 
-export const HINT_KINDS = ['reading', 'picture', 'romanisation'] as const;
+export const HINT_KINDS = ['reading', 'picture', 'written', 'romanisation'] as const;
 export type HintKind = (typeof HINT_KINDS)[number];
 
 /** The kinds with a row in Settings > Hints (stored under `hints`); the others derive their mode. */
-export const STORED_HINT_KINDS = ['reading', 'picture'] as const satisfies readonly HintKind[];
+export const STORED_HINT_KINDS = ['reading', 'picture', 'written'] as const satisfies readonly HintKind[];
 export type StoredHintKind = (typeof STORED_HINT_KINDS)[number];
 
 /** A derived kind's mode from the kind it follows: never stays never, anything else is a hint. */
@@ -35,6 +36,8 @@ export interface HintEntry {
 	hasPicture: boolean;
 	/** A reading the hidden-romanisation setting hides (#284); absent = none. */
 	hasRomanisation?: boolean;
+	/** A written form that is not one of the readings (#135, a kana-only word has none); absent = none. */
+	hasWritten?: boolean;
 }
 
 export interface HintKindDef {
@@ -56,7 +59,7 @@ export const HINT_REGISTRY: readonly HintKindDef[] = [
 		applies: (cardKind) => cardKind !== 'tone' && cardKind !== 'read',
 		available: (entry) => entry.hasReading,
 		// The writing card has always shown the reading with the word.
-		defaults: { vocab: 'hint', sentence: 'hint', writing: 'always', tone: 'never', reverse: 'hint', cloze: 'hint', read: 'never' }
+		defaults: { vocab: 'hint', sentence: 'hint', writing: 'always', tone: 'never', reverse: 'hint', cloze: 'hint', read: 'never', listening: 'hint' }
 	},
 	{
 		id: 'picture',
@@ -66,7 +69,17 @@ export const HINT_REGISTRY: readonly HintKindDef[] = [
 		// Read the sentence (#184) is about the whole sentence: no hint kind applies.
 		applies: (cardKind) => cardKind !== 'read',
 		available: (entry) => entry.hasPicture,
-		defaults: { vocab: 'hint', sentence: 'never', writing: 'hint', tone: 'hint', reverse: 'hint', cloze: 'never', read: 'never' }
+		// Listening (#135) is graded on the meaning: a picture would show it.
+		defaults: { vocab: 'hint', sentence: 'never', writing: 'hint', tone: 'hint', reverse: 'hint', cloze: 'never', read: 'never', listening: 'never' }
+	},
+	{
+		id: 'written',
+		// #135: the listening card's front is the sound; its written form is a hint (owner, 2026-11-27). Every other
+		// card kind shows the written form or asks for it.
+		ready: true,
+		applies: (cardKind) => cardKind === 'listening',
+		available: (entry) => entry.hasWritten === true,
+		defaults: { vocab: 'never', sentence: 'never', writing: 'never', tone: 'never', reverse: 'never', cloze: 'never', read: 'never', listening: 'hint' }
 	},
 	{
 		id: 'romanisation',
@@ -74,7 +87,7 @@ export const HINT_REGISTRY: readonly HintKindDef[] = [
 		ready: true,
 		applies: (cardKind) => cardKind !== 'tone' && cardKind !== 'read',
 		available: (entry) => entry.hasRomanisation === true,
-		defaults: { vocab: 'hint', sentence: 'hint', writing: 'hint', tone: 'never', reverse: 'hint', cloze: 'hint', read: 'never' }
+		defaults: { vocab: 'hint', sentence: 'hint', writing: 'hint', tone: 'never', reverse: 'hint', cloze: 'hint', read: 'never', listening: 'hint' }
 	}
 ];
 
@@ -130,15 +143,22 @@ export function hintPatch(kind: StoredHintKind, cardKind: StudyCardKind, mode: H
  * (`hasPicture`: an images pack maps the entry and the Pictures visual aid is on; the default is none).
  */
 export function hintsForEntry(
-	entry: { readings: readonly { type: string; value?: string }[] },
+	entry: { readings: readonly { type: string; value?: string }[]; written?: string },
 	opts: { hasPicture?: boolean; romanisation?: Readonly<Romanisation> } = {}
 ): HintEntry {
 	const prefs = opts.romanisation ?? ROMANISATION_DEFAULTS;
 	return {
 		hasReading: shownReadings(entry.readings, prefs).length > 0,
 		hasPicture: opts.hasPicture === true,
-		hasRomanisation: hiddenReadings(entry.readings, prefs).length > 0
+		hasRomanisation: hiddenReadings(entry.readings, prefs).length > 0,
+		hasWritten: writtenHint(entry)
 	};
+}
+
+/** writtenHint: whether the written form is a hint of its own: not blank and not one of the readings (a kana word). */
+function writtenHint(entry: { readings: readonly { value?: string }[]; written?: string }): boolean {
+	const written = entry.written?.trim() ?? '';
+	return written !== '' && !entry.readings.some((reading) => reading.value === written);
 }
 
 /** The hints of one card: shown from the start, and offered one at a time (both in the fixed order). */

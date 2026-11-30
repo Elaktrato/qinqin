@@ -5,6 +5,28 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #135 — listening cards; unknown card kinds are skipped, never refused (contract 61)
+
+- **New card kind `listening`** (`cards/README.md` "Listening"; last in kind order, opt-in per deck after `reverse` and
+  `cloze`): the front plays the word, the learner recalls its meaning, self-graded; EXP 10, never mastery; buries and
+  is buried as an opt-in kind. `study/rows.json`, `card-ids.json`, `burying.json`, `deck-session.json`,
+  `languages/profiles.json` (every language's `cardKinds`), `study/setup.json` (`unchecked`), `scheduler/xp.json`,
+  `decks/char-mastery.json`, `backup/study-rows.json`.
+- **`POST /api/study/eligibility`** answers `listening` for a `word` entry with a gloss (`eligibility.json`).
+- **New hint kind `written`** (`hints.json`): the written form, a hint only on listening cards (default `hint`; reading
+  `hint`, picture `never` there); stored in the workspace setting `hints` like reading and picture.
+- **New route `GET /api/entries/{id}/homophones`** and fixture `cards/listening.json` (rule `cards/listening`): the
+  words that sound the same (sound keys), what the device voice says and what the front can play.
+- **Foreign kinds** (`cards/README.md` "Unknown card kinds"): a kind token (`^[a-z][a-z0-9-]{0,31}$`) that is not a
+  known kind. The server stores, pulls, backs up and restores such a card verbatim instead of refusing the push (400)
+  or failing the export; `skipKinds` and `cardTypes` may hold foreign kinds after the known ones.
+- **`study/rows.json`**: the "unknown kind" case is now valid (`foreign: true`); new cases for kind tokens, foreign
+  kinds in `skipKinds` and `cardTypes`, and known kinds outside a list's kinds.
+- **`sync/unreadable-rows.json`**: a card of a foreign kind is protected but not counted (`expect.foreign`); a vocab
+  card and deck settings naming a foreign kind are readable and write it back unchanged (`expect.kept`).
+- **`backup/study-rows.json`**: the codec carries foreign kinds (the `bogus` skip kind is now kept; a kind that is
+  not a kind token stays `unreadable`).
+
 ## #66 — leeches: the per-user policy, the leech mark, the Leeches filter (contract 60)
 
 - **New fixture `study/leeches.json`** (rule `study/leeches`; study README "Leeches"): the learner's policy in the

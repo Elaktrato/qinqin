@@ -45,15 +45,15 @@ func (p Profile) HasCardKind(kind string) bool {
 
 var (
 	allPractice = []string{"decks", "levels", "characterMap"}
-	plainKinds  = []string{"vocab", "sentence", "reverse", "cloze", "read"}
+	plainKinds  = []string{"vocab", "sentence", "reverse", "cloze", "read", "listening"}
 )
 
 // Profiles are the profiles in the fixture's order; the fallback is last.
 var Profiles = []Profile{
 	{Code: "zh", Script: ScriptHan, Readings: []string{"pinyin"}, Romanisations: []string{"pinyin", "bopomofo"}, Segmentation: "dictionary", Tones: true, Strokes: true, Variants: true,
-		CardKinds: []string{"vocab", "sentence", "writing", "tone", "reverse", "cloze", "read"}, PracticeModes: allPractice, WritingSystems: []string{}},
+		CardKinds: []string{"vocab", "sentence", "writing", "tone", "reverse", "cloze", "read", "listening"}, PracticeModes: allPractice, WritingSystems: []string{}},
 	{Code: "ja", Script: ScriptHan, Readings: []string{"kana"}, Romanisations: []string{"romaji"}, Segmentation: "dictionary", Kana: true,
-		CardKinds: []string{"vocab", "sentence", "writing", "reverse", "cloze", "read"}, PracticeModes: allPractice, WritingSystems: []string{"hiragana", "katakana"}},
+		CardKinds: []string{"vocab", "sentence", "writing", "reverse", "cloze", "read", "listening"}, PracticeModes: allPractice, WritingSystems: []string{"hiragana", "katakana"}},
 	{Code: "es", Script: ScriptLatin, Readings: []string{}, Romanisations: []string{}, Segmentation: "spaces", CardKinds: plainKinds, PracticeModes: []string{"decks", "levels"}, WritingSystems: []string{}},
 	{Code: "ko", Script: ScriptOther, Readings: []string{}, Romanisations: []string{}, Segmentation: "spaces", CardKinds: plainKinds, PracticeModes: []string{"decks", "levels"}, WritingSystems: []string{"hangul"}},
 	{Code: "ru", Script: ScriptOther, Readings: []string{}, Romanisations: []string{}, Segmentation: "spaces", CardKinds: plainKinds, PracticeModes: []string{"decks", "levels"}, WritingSystems: []string{"cyrillic"}},

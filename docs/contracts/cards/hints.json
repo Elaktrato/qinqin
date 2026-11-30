@@ -1,14 +1,15 @@
 {
  "version": 1,
  "rule": "cards/hints",
- "note": "Hint kinds, their mode per card kind, the plan of one card and the grade rule (#215). Web: apps/web/src/lib/features/flashcards/face/hints.ts, decoded by hints.contract.test.ts. An entry is {hasReading, hasPicture, hasRomanisation} (hasRomanisation absent = false). romanisation (#284) is a derived kind: never stored, its mode follows `derived` (the reading kind: never stays never, always and hint become hint). entries: hintsForEntry with the hidden-romanisation setting (settings/romanisation.json).",
- "kinds": ["reading", "picture", "romanisation"],
+ "note": "Hint kinds, their mode per card kind, the plan of one card and the grade rule (#215). Web: apps/web/src/lib/features/flashcards/face/hints.ts, decoded by hints.contract.test.ts. An entry is {hasReading, hasPicture, hasRomanisation, hasWritten} (hasRomanisation and hasWritten absent = false). written (#135) is the written form, a hint only on the listening card (whose front is the sound); an entry offers it when its written form is not blank and not one of its readings (a kana word has none; writtenEntries). romanisation (#284) is a derived kind: never stored, its mode follows `derived` (the reading kind: never stays never, always and hint become hint). entries: hintsForEntry with the hidden-romanisation setting (settings/romanisation.json).",
+ "kinds": ["reading", "picture", "written", "romanisation"],
  "modes": ["always", "hint", "never"],
- "notApplicable": [{ "kind": "reading", "cardKind": "tone" }, { "kind": "romanisation", "cardKind": "tone" }, { "kind": "reading", "cardKind": "read" }, { "kind": "picture", "cardKind": "read" }, { "kind": "romanisation", "cardKind": "read" }],
+ "notApplicable": [{ "kind": "reading", "cardKind": "tone" }, { "kind": "romanisation", "cardKind": "tone" }, { "kind": "reading", "cardKind": "read" }, { "kind": "picture", "cardKind": "read" }, { "kind": "romanisation", "cardKind": "read" }, { "kind": "written", "cardKind": "vocab" }, { "kind": "written", "cardKind": "sentence" }, { "kind": "written", "cardKind": "writing" }, { "kind": "written", "cardKind": "tone" }, { "kind": "written", "cardKind": "reverse" }, { "kind": "written", "cardKind": "cloze" }, { "kind": "written", "cardKind": "read" }],
  "defaults": {
-  "reading": { "vocab": "hint", "sentence": "hint", "writing": "always", "tone": "never", "reverse": "hint", "cloze": "hint", "read": "never" },
-  "picture": { "vocab": "hint", "sentence": "never", "writing": "hint", "tone": "hint", "reverse": "hint", "cloze": "never", "read": "never" },
-  "romanisation": { "vocab": "hint", "sentence": "hint", "writing": "hint", "tone": "never", "reverse": "hint", "cloze": "hint", "read": "never" }
+  "reading": { "vocab": "hint", "sentence": "hint", "writing": "always", "tone": "never", "reverse": "hint", "cloze": "hint", "read": "never", "listening": "hint" },
+  "picture": { "vocab": "hint", "sentence": "never", "writing": "hint", "tone": "hint", "reverse": "hint", "cloze": "never", "read": "never", "listening": "never" },
+  "written": { "vocab": "never", "sentence": "never", "writing": "never", "tone": "never", "reverse": "never", "cloze": "never", "read": "never", "listening": "hint" },
+  "romanisation": { "vocab": "hint", "sentence": "hint", "writing": "hint", "tone": "never", "reverse": "hint", "cloze": "hint", "read": "never", "listening": "hint" }
  },
  "settings": [
   { "name": "no hints member: the defaults", "settings": {}, "expect": "defaults" },
@@ -17,7 +18,7 @@
    "name": "one cell changed, the rest default",
    "settings": { "hints": { "reading": { "vocab": "always" } } },
    "expect": {
-    "reading": { "vocab": "always", "sentence": "hint", "writing": "always", "tone": "never", "reverse": "hint", "cloze": "hint", "read": "never" },
+    "reading": { "vocab": "always", "sentence": "hint", "writing": "always", "tone": "never", "reverse": "hint", "cloze": "hint", "read": "never", "listening": "hint" },
     "picture": "defaults"
    }
   },
@@ -39,163 +40,46 @@
    "settings": { "hints": { "reading": ["always"], "picture": { "vocab": "never" } } },
    "expect": {
     "reading": "defaults",
-    "picture": { "vocab": "never", "sentence": "never", "writing": "hint", "tone": "hint", "reverse": "hint", "cloze": "never", "read": "never" }
+    "picture": { "vocab": "never", "sentence": "never", "writing": "hint", "tone": "hint", "reverse": "hint", "cloze": "never", "read": "never", "listening": "never" }
    }
   },
   {
    "name": "the romanisation row follows the reading row and a stored one is ignored",
    "settings": {
     "hints": {
-     "reading": { "vocab": "never", "writing": "always", "cloze": "hint", "read": "never" },
+     "reading": { "vocab": "never", "writing": "always", "cloze": "hint", "read": "never", "listening": "hint" },
      "romanisation": { "vocab": "always", "sentence": "never" }
     }
    },
    "expect": {
-    "reading": { "vocab": "never", "sentence": "hint", "writing": "always", "tone": "never", "reverse": "hint", "cloze": "hint", "read": "never" },
-    "romanisation": { "vocab": "never", "sentence": "hint", "writing": "hint", "tone": "never", "reverse": "hint", "cloze": "hint", "read": "never" }
+    "reading": { "vocab": "never", "sentence": "hint", "writing": "always", "tone": "never", "reverse": "hint", "cloze": "hint", "read": "never", "listening": "hint" },
+    "romanisation": { "vocab": "never", "sentence": "hint", "writing": "hint", "tone": "never", "reverse": "hint", "cloze": "hint", "read": "never", "listening": "hint" }
    }
   }
  ],
  "plans": [
-  {
-   "name": "vocab: reading is a hint, the entry has no picture",
-   "cardKind": "vocab",
-   "settings": {},
-   "entry": { "hasReading": true, "hasPicture": false },
-   "always": [],
-   "onRequest": ["reading"]
-  },
-  {
-   "name": "writing: reading always shown by default",
-   "cardKind": "writing",
-   "settings": {},
-   "entry": { "hasReading": true, "hasPicture": false },
-   "always": ["reading"],
-   "onRequest": []
-  },
-  {
-   "name": "tone: reading never; a picture would be a hint",
-   "cardKind": "tone",
-   "settings": {},
-   "entry": { "hasReading": true, "hasPicture": false },
-   "always": [],
-   "onRequest": []
-  },
-  {
-   "name": "an entry without a reading offers no reading",
-   "cardKind": "vocab",
-   "settings": {},
-   "entry": { "hasReading": false, "hasPicture": false },
-   "always": [],
-   "onRequest": []
-  },
-  {
-   "name": "reading never",
-   "cardKind": "reverse",
-   "settings": { "hints": { "reading": { "reverse": "never" } } },
-   "entry": { "hasReading": true, "hasPicture": false },
-   "always": [],
-   "onRequest": []
-  },
-  {
-   "name": "an entry with a picture: both hints, in the fixed order reading then picture",
-   "cardKind": "vocab",
-   "settings": {},
-   "entry": { "hasReading": true, "hasPicture": true },
-   "always": [],
-   "onRequest": ["reading", "picture"]
-  },
-  {
-   "name": "picture always, reading as a hint",
-   "cardKind": "vocab",
-   "settings": { "hints": { "picture": { "vocab": "always" } } },
-   "entry": { "hasReading": true, "hasPicture": true },
-   "always": ["picture"],
-   "onRequest": ["reading"]
-  },
-  {
-   "name": "both always keep the fixed order",
-   "cardKind": "reverse",
-   "settings": { "hints": { "picture": { "reverse": "always" }, "reading": { "reverse": "always" } } },
-   "entry": { "hasReading": true, "hasPicture": true },
-   "always": ["reading", "picture"],
-   "onRequest": []
-  },
-  {
-   "name": "a picture setting without a picture shows nothing",
-   "cardKind": "reverse",
-   "settings": { "hints": { "picture": { "reverse": "always" } } },
-   "entry": { "hasReading": true, "hasPicture": false },
-   "always": [],
-   "onRequest": ["reading"]
-  },
-  {
-   "name": "forced modes (Starter, #214) win over the settings",
-   "cardKind": "vocab",
-   "settings": { "hints": { "reading": { "vocab": "never" } } },
-   "forced": { "reading": "always", "picture": "hint" },
-   "entry": { "hasReading": true, "hasPicture": true },
-   "always": ["reading"],
-   "onRequest": ["picture"]
-  },
-  {
-   "name": "a forced mode cannot show what the entry lacks",
-   "cardKind": "vocab",
-   "settings": {},
-   "forced": { "picture": "always" },
-   "entry": { "hasReading": true, "hasPicture": false },
-   "always": [],
-   "onRequest": ["reading"]
-  },
-  {
-   "name": "romanisation hidden: the shown readings first, the romanisation last",
-   "cardKind": "vocab",
-   "settings": {},
-   "entry": { "hasReading": true, "hasPicture": true, "hasRomanisation": true },
-   "always": [],
-   "onRequest": ["reading", "picture", "romanisation"]
-  },
-  {
-   "name": "every reading hidden: the romanisation hint alone",
-   "cardKind": "reverse",
-   "settings": {},
-   "entry": { "hasReading": false, "hasPicture": false, "hasRomanisation": true },
-   "always": [],
-   "onRequest": ["romanisation"]
-  },
-  {
-   "name": "writing: the shown reading always, the romanisation still a hint",
-   "cardKind": "writing",
-   "settings": {},
-   "entry": { "hasReading": true, "hasPicture": false, "hasRomanisation": true },
-   "always": ["reading"],
-   "onRequest": ["romanisation"]
-  },
-  {
-   "name": "tone: no romanisation hint (the pinyin is the answer)",
-   "cardKind": "tone",
-   "settings": {},
-   "entry": { "hasReading": false, "hasPicture": false, "hasRomanisation": true },
-   "always": [],
-   "onRequest": []
-  },
-  {
-   "name": "reading never: no romanisation hint either",
-   "cardKind": "vocab",
-   "settings": { "hints": { "reading": { "vocab": "never" } } },
-   "entry": { "hasReading": true, "hasPicture": false, "hasRomanisation": true },
-   "always": [],
-   "onRequest": []
-  },
-  {
-   "name": "a forced reading mode decides the romanisation too (Starter)",
-   "cardKind": "vocab",
-   "settings": {},
-   "forced": { "reading": "never", "picture": "always" },
-   "entry": { "hasReading": true, "hasPicture": true, "hasRomanisation": true },
-   "always": ["picture"],
-   "onRequest": []
-  }
+  {"name": "vocab: reading is a hint, the entry has no picture", "cardKind": "vocab", "settings": {}, "entry": {"hasReading": true, "hasPicture": false}, "always": [], "onRequest": ["reading"]},
+  {"name": "writing: reading always shown by default", "cardKind": "writing", "settings": {}, "entry": {"hasReading": true, "hasPicture": false}, "always": ["reading"], "onRequest": []},
+  {"name": "tone: reading never; a picture would be a hint", "cardKind": "tone", "settings": {}, "entry": {"hasReading": true, "hasPicture": false}, "always": [], "onRequest": []},
+  {"name": "an entry without a reading offers no reading", "cardKind": "vocab", "settings": {}, "entry": {"hasReading": false, "hasPicture": false}, "always": [], "onRequest": []},
+  {"name": "reading never", "cardKind": "reverse", "settings": {"hints": {"reading": {"reverse": "never"}}}, "entry": {"hasReading": true, "hasPicture": false}, "always": [], "onRequest": []},
+  {"name": "an entry with a picture: both hints, in the fixed order reading then picture", "cardKind": "vocab", "settings": {}, "entry": {"hasReading": true, "hasPicture": true}, "always": [], "onRequest": ["reading", "picture"]},
+  {"name": "picture always, reading as a hint", "cardKind": "vocab", "settings": {"hints": {"picture": {"vocab": "always"}}}, "entry": {"hasReading": true, "hasPicture": true}, "always": ["picture"], "onRequest": ["reading"]},
+  {"name": "both always keep the fixed order", "cardKind": "reverse", "settings": {"hints": {"picture": {"reverse": "always"}, "reading": {"reverse": "always"}}}, "entry": {"hasReading": true, "hasPicture": true}, "always": ["reading", "picture"], "onRequest": []},
+  {"name": "a picture setting without a picture shows nothing", "cardKind": "reverse", "settings": {"hints": {"picture": {"reverse": "always"}}}, "entry": {"hasReading": true, "hasPicture": false}, "always": [], "onRequest": ["reading"]},
+  {"name": "forced modes (Starter, #214) win over the settings", "cardKind": "vocab", "settings": {"hints": {"reading": {"vocab": "never"}}}, "forced": {"reading": "always", "picture": "hint"}, "entry": {"hasReading": true, "hasPicture": true}, "always": ["reading"], "onRequest": ["picture"]},
+  {"name": "a forced mode cannot show what the entry lacks", "cardKind": "vocab", "settings": {}, "forced": {"picture": "always"}, "entry": {"hasReading": true, "hasPicture": false}, "always": [], "onRequest": ["reading"]},
+  {"name": "romanisation hidden: the shown readings first, the romanisation last", "cardKind": "vocab", "settings": {}, "entry": {"hasReading": true, "hasPicture": true, "hasRomanisation": true}, "always": [], "onRequest": ["reading", "picture", "romanisation"]},
+  {"name": "every reading hidden: the romanisation hint alone", "cardKind": "reverse", "settings": {}, "entry": {"hasReading": false, "hasPicture": false, "hasRomanisation": true}, "always": [], "onRequest": ["romanisation"]},
+  {"name": "writing: the shown reading always, the romanisation still a hint", "cardKind": "writing", "settings": {}, "entry": {"hasReading": true, "hasPicture": false, "hasRomanisation": true}, "always": ["reading"], "onRequest": ["romanisation"]},
+  {"name": "tone: no romanisation hint (the pinyin is the answer)", "cardKind": "tone", "settings": {}, "entry": {"hasReading": false, "hasPicture": false, "hasRomanisation": true}, "always": [], "onRequest": []},
+  {"name": "reading never: no romanisation hint either", "cardKind": "vocab", "settings": {"hints": {"reading": {"vocab": "never"}}}, "entry": {"hasReading": true, "hasPicture": false, "hasRomanisation": true}, "always": [], "onRequest": []},
+  {"name": "a forced reading mode decides the romanisation too (Starter)", "cardKind": "vocab", "settings": {}, "forced": {"reading": "never", "picture": "always"}, "entry": {"hasReading": true, "hasPicture": true, "hasRomanisation": true}, "always": ["picture"], "onRequest": []},
+  {"name": "listening (#135): the reading, then the written form; a picture would give the meaning away", "cardKind": "listening", "settings": {}, "entry": {"hasReading": true, "hasPicture": true, "hasWritten": true}, "always": [], "onRequest": ["reading", "written"]},
+  {"name": "listening with pinyin hidden: the written form, then the romanisation last", "cardKind": "listening", "settings": {}, "entry": {"hasReading": false, "hasPicture": false, "hasRomanisation": true, "hasWritten": true}, "always": [], "onRequest": ["written", "romanisation"]},
+  {"name": "listening: a kana word offers no separate written form", "cardKind": "listening", "settings": {}, "entry": {"hasReading": true, "hasPicture": false, "hasWritten": false}, "always": [], "onRequest": ["reading"]},
+  {"name": "listening: the written form never, as the learner chose", "cardKind": "listening", "settings": {"hints": {"written": {"listening": "never"}}}, "entry": {"hasReading": true, "hasPicture": false, "hasWritten": true}, "always": [], "onRequest": ["reading"]},
+  {"name": "the written form is no hint on any other card kind", "cardKind": "vocab", "settings": {"hints": {"written": {"vocab": "hint"}}}, "entry": {"hasReading": true, "hasPicture": false, "hasWritten": true}, "always": [], "onRequest": ["reading"]}
  ],
  "grades": [
   { "suggested": null, "used": 0, "expect": null },
@@ -234,7 +118,7 @@
    "expect": { "suggested": 1, "meta": { "mistakes": 1, "hints": 1 } }
   }
  ],
- "storedKinds": ["reading", "picture"],
+ "storedKinds": ["reading", "picture", "written"],
  "derived": { "romanisation": "reading" },
  "entries": [
   {
@@ -267,5 +151,10 @@
    "settings": { "romanisation": { "romaji": "never" } },
    "expect": { "hasReading": false, "hasRomanisation": false }
   }
+ ],
+ "writtenEntries": [
+  {"name": "a written form that is not a reading", "written": "公式", "readings": ["gōng shì"], "expect": true},
+  {"name": "a kana word: its written form is its reading", "written": "する", "readings": ["する"], "expect": false},
+  {"name": "a blank written form", "written": " ", "readings": ["x"], "expect": false}
  ]
 }

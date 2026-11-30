@@ -56,7 +56,8 @@
 		tone: t('study.setup.info.tone'),
 		reverse: t('study.setup.info.reverse'),
 		cloze: t('study.setup.info.cloze'),
-		read: t('study.setup.info.read')
+		read: t('study.setup.info.read'),
+		listening: t('study.setup.info.listening')
 	};
 
 	// Where "Back to study" returns (?from=, an app path only).
