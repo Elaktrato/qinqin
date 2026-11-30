@@ -16,6 +16,7 @@
 	import ReadNextSection from './readNext/ReadNextSection.svelte';
 	import ImportPanel from './ImportPanel.svelte';
 	import { sourceLabel } from './textImport';
+	import { joinSentences } from '$lib/stats/forecast';
 	const session = useSession();
 
 	// The library of the selected workspace: switching the workspace in
@@ -162,8 +163,7 @@
 		<Button onclick={() => workspaceId !== null && load(workspaceId)}>{t('reader.library.retry')}</Button>
 	{:else if books.length === 0}
 		<p>
-			{t('reader.library.empty')}{#if bookLanguage}
-				{t('reader.library.emptyHintImport')}{/if}
+			{joinSentences([t('reader.library.empty'), bookLanguage ? t('reader.library.emptyHintImport') : ''])}
 		</p>
 		{#if others.length > 0}
 			<section class="elsewhere" aria-labelledby="elsewhere-heading">
