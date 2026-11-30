@@ -5,6 +5,19 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #232 — read aloud in the reader (contract 64)
+
+Renumber on merge: #76 (focus sessions) is 62 and #229 (dictation) 63 on parallel branches.
+
+- **New fixture `reader/read-aloud.json`** (rule `reader/read-aloud`; reader README "Read aloud"): the utterances of a
+  paragraph (the saved-sentence rule, trimmed, unspeakable pieces dropped, 300 code points at most, cut at a pause
+  mark), the range read (the paragraph in view to the chapter's end, or a selection clipped), the shadowing turn
+  (`clamp(round(1.5 × spoken ms), 1000, 60000)`) and the workspace setting `readAloud {rate, shadowing}`.
+- **`settings/workspace-settings.json`**: the key `readAloud` and a merge case (one member at a time).
+- **`shortcuts/shortcuts.json`**: four reader shortcuts `reader.aloud` (P), `reader.aloud.stop` (S),
+  `reader.aloud.previous` (`,`), `reader.aloud.next` (`.`), and two remap cases.
+- No route, no stored row: the setting travels in the workspace settings.
+
 ## #135 — listening cards; unknown card kinds are skipped, never refused (contract 61)
 
 - **New card kind `listening`** (`cards/README.md` "Listening"; last in kind order, opt-in per deck after `reverse` and

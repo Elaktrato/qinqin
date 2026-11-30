@@ -197,3 +197,30 @@ Grammar lessons and conversations save no source.
   there.
 - **The label** (`label`): "From *title*, chapter n" with n one-based; an empty (blank) title reads as an untitled
   book; without a book the text has no link.
+
+## Read aloud (`read-aloud.json`, #232)
+
+The reader speaks the text with a voice source (today the device voice: the Android shell's QinqinSpeech, else the
+page's speech synthesis; AI voices, #301, are another source behind the same interface) and highlights the sentence
+being spoken. What every client computes alike:
+
+- **Utterances** of a paragraph: its displayed text (the script variant applied, ruby left out; the offsets are the
+  code points `rangeForSpan` draws) cut by the sentence rule of saved sentences (`sentence.ts` `sentenceEnds`: full
+  stops with the closing marks after them, never inside an open quotation, line breaks). White space is trimmed off
+  both ends; a piece without a letter or digit (`＊＊＊`, `……`) is dropped; a sentence longer than `maxUtterance`
+  (300) code points is cut after the last pause mark (`、，,；;：:` or white space) in its first 300, else at 300, and
+  the rest is cut the same way.
+- **The range**: from a place `{p, offset}` to a place or the chapter's end. Without a selection the start is the
+  first paragraph in view (the reading position), offset 0, to the chapter's end; reading then goes on into the next
+  chapter, from its first paragraph. With a selection in the chapter text it is the selection (across paragraphs),
+  each utterance clipped to it, trimmed again, dropped when nothing speakable is left; reading ends there.
+- **Shadowing**: after each utterance the learner's turn lasts `clamp(round(1.5 × spoken), 1000, 60000)` ms, `spoken`
+  the measured time the voice took for it (owner, 2026-11-27: 1.5× the length of the sentence).
+- **The setting** `readAloud` (workspace settings): `{rate, shadowing}`, member by member: `rate` snaps to the nearest
+  of `0.6, 0.75, 0.9, 1, 1.25` (a tie to the slower; anything but a finite number is `0.9`), `shadowing` a boolean
+  (default `false`). Written one member at a time by merge patch; unknown members are kept.
+
+Not shared (client behaviour, see `docs/superpowers/plans/2026-11-30-232-read-aloud.md`): pause stops the voice and
+resume speaks the sentence again from its start; the page being hidden pauses; the screen is kept on while reading;
+the keys `reader.aloud` (P), `reader.aloud.stop` (S), `reader.aloud.previous` (`,`) and `reader.aloud.next` (`.`) are
+in the shortcut registry (`shortcuts/`).

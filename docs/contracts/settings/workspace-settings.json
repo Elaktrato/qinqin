@@ -81,6 +81,12 @@
    "shape": "object: {target: integer 90..98}",
    "default": "target 95; a number is rounded and clamped, anything else is 95; see readnext/target.json",
    "owner": "apps/web/src/lib/features/reader/readNext/target.ts"
+  },
+  {
+   "key": "readAloud",
+   "shape": "object: {rate: number, shadowing: boolean}",
+   "default": "rate 0.9 (snapped to the steps), shadowing false, member by member; see reader/read-aloud.json",
+   "owner": "apps/web/src/lib/features/reader/readAloud.ts"
   }
  ],
  "parse": [
@@ -510,6 +516,13 @@
      }
     }
    }
+  },
+  {
+   "name": "read aloud, one member at a time",
+   "note": "changing the speed keeps the shadowing switch and an unknown member (#232)",
+   "stored": {"readAloud": {"rate": 0.9, "shadowing": true, "voice": "device"}},
+   "patch": {"readAloud": {"rate": 1.25}},
+   "expect": {"status": 200, "settings": {"readAloud": {"rate": 1.25, "shadowing": true, "voice": "device"}}}
   }
  ]
 }
