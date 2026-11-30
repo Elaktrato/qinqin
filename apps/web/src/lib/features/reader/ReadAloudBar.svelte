@@ -107,7 +107,8 @@
 	   wrapping under them). */
 	.aloud-bar {
 		position: sticky;
-		bottom: 0;
+		/* Clear of the phone bottom bar (app.css --bottom-bar-space, the safe area included). */
+		bottom: var(--bottom-bar-space, 0px);
 		z-index: 2;
 		display: flex;
 		flex-wrap: wrap;

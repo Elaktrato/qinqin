@@ -192,3 +192,21 @@ test('without a voice the bar says why and closes', async ({ page, learner }) =>
 	await expect(bar).toHaveCount(0);
 	expect(await said(page)).toEqual([]);
 });
+
+test('on a long chapter the bar stays in view, clear of the phone’s bottom bar', async ({ page, learner }) => {
+	await fakeVoice(page, true);
+	const paragraphs = Array.from({ length: 40 }, (_, i) => `第${i + 1}段落の文です。`);
+	const bookId = await addBookChapters(learner, 'ja', '長い本', [paragraphs]);
+	await page.goto(`/reader/book/${bookId}/0`);
+	await page.getByRole('button', { name: 'Read aloud' }).click();
+	const bar = page.getByRole('region', { name: 'Read aloud' });
+	await expect.poll(() => said(page)).toEqual(['第1段落の文です。']);
+	const box = await bar.boundingBox();
+	expect(box, 'the bar is laid out').not.toBeNull();
+	expect(box!.y + box!.height).toBeLessThanOrEqual(PHONE.height + 0.5);
+	const nav = page.locator('[data-bottom-bar]');
+	if ((await nav.count()) > 0 && (await nav.isVisible())) {
+		const navBox = await nav.boundingBox();
+		expect(box!.y + box!.height, 'the bar ends above the bottom bar').toBeLessThanOrEqual(navBox!.y + 0.5);
+	}
+});
