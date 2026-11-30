@@ -1,0 +1,75 @@
+{
+ "version": 1,
+ "rule": "reader/read-aloud",
+ "_doc": "Read aloud in the reader (#232, contract 64; README \"Read aloud\"). split: a paragraph's displayed text (script variant applied, ruby left out) -> its utterances [start, end, text], code-point offsets: the sentence rule of saved sentences (sentenceEnds), white space trimmed off both ends, pieces without a letter or digit dropped, a sentence longer than maxUtterance cut after the last pause mark within the window (else hard at maxUtterance). A case's text is `text`, or `parts` ([string, times] joined; its expected texts are null, read them off the offsets). range: the paragraphs of a chapter, from a place {p, offset} to a place or null (the chapter's end) -> [p, start, end] of every utterance to speak, each clipped to the range, trimmed again and dropped when nothing speakable is left. shadow: the learner's turn after a sentence = clamp(round(factor x spokenMs), minMs, maxMs); round is half away from zero. settings: the workspace-settings key readAloud {rate, shadowing}: rate snaps to the nearest of rates (a tie within 1e-9 to the slower), anything but a finite number is defaultRate; shadowing anything but a boolean is false; patch = the merge patch of the one member changed. Web: lib/features/reader/readAloud.test.ts. Go: server/internal/api/contract_read_aloud_test.go (shadow, rates within the Android shell's 0.5..2.0).",
+ "maxUtterance": 300,
+ "pauseMarks": ["、", "，", ",", "；", ";", "：", ":"],
+ "pauseMarksNote": "and any white space",
+ "split": [
+  {"name": "two Japanese sentences", "text": "私は学校に行きます。水を飲みます。", "expect": [[0, 10, "私は学校に行きます。"], [10, 17, "水を飲みます。"]]},
+  {"name": "a quotation closes its sentence", "text": "「行こう。」と言った。", "expect": [[0, 6, "「行こう。」"], [6, 11, "と言った。"]]},
+  {"name": "Chinese full stops and a question", "text": "你好。你去哪儿？", "expect": [[0, 3, "你好。"], [3, 8, "你去哪儿？"]]},
+  {"name": "white space is trimmed, a blank tail dropped", "text": "  Hello there. How are you?  ", "expect": [[2, 14, "Hello there."], [15, 27, "How are you?"]]},
+  {"name": "a line break ends a sentence", "text": "一行目\n二行目", "expect": [[0, 3, "一行目"], [4, 7, "二行目"]]},
+  {"name": "a piece without letters or digits is dropped", "text": "第一章\n＊＊＊\n本文。", "expect": [[0, 3, "第一章"], [8, 11, "本文。"]]},
+  {"name": "a decimal point does not split", "text": "3.5 cm.", "expect": [[0, 7, "3.5 cm."]]},
+  {"name": "digits alone are speakable", "text": "1990。", "expect": [[0, 5, "1990。"]]},
+  {"name": "an empty paragraph", "text": "", "expect": []},
+  {"name": "a long sentence is cut after its last pause mark in the window", "parts": [["あ", 299], ["、", 1], ["い", 30]], "expect": [[0, 300, null], [300, 330, null]]},
+  {"name": "a long sentence without pause marks is cut hard", "parts": [["あ", 650]], "expect": [[0, 300, null], [300, 600, null], [600, 650, null]]},
+  {"name": "an early pause mark is the cut", "parts": [["あ", 10], ["、", 1], ["い", 400]], "expect": [[0, 11, null], [11, 311, null], [311, 411, null]]},
+  {"name": "white space as the pause mark is trimmed", "parts": [["a", 295], [" ", 1], ["b", 10]], "expect": [[0, 295, null], [296, 306, null]]},
+  {"name": "exactly the limit stays whole", "parts": [["あ", 300]], "expect": [[0, 300, null]]}
+ ],
+ "range": [
+  {"name": "from the first paragraph to the chapter's end", "paragraphs": ["一。二。", "三。", "", "四。五。"], "from": {"p": 0, "offset": 0}, "to": null, "expect": [[0, 0, 2], [0, 2, 4], [1, 0, 2], [3, 0, 2], [3, 2, 4]]},
+  {"name": "from the paragraph in view", "paragraphs": ["一。二。", "三。", "", "四。五。"], "from": {"p": 1, "offset": 0}, "to": null, "expect": [[1, 0, 2], [3, 0, 2], [3, 2, 4]]},
+  {"name": "a selection inside one paragraph is clipped", "paragraphs": ["今日は晴れ。明日は雨。"], "from": {"p": 0, "offset": 3}, "to": {"p": 0, "offset": 9}, "expect": [[0, 3, 6], [0, 6, 9]]},
+  {"name": "a selection across paragraphs", "paragraphs": ["今日は晴れ。明日は雨。", "三。", "四。"], "from": {"p": 0, "offset": 6}, "to": {"p": 1, "offset": 1}, "expect": [[0, 6, 11], [1, 0, 1]]},
+  {"name": "a clipped piece with nothing speakable is dropped", "paragraphs": ["一。二。"], "from": {"p": 0, "offset": 1}, "to": {"p": 0, "offset": 3}, "expect": [[0, 2, 3]]},
+  {"name": "a clipped piece is trimmed", "paragraphs": ["Hello there. How are you?"], "from": {"p": 0, "offset": 5}, "to": {"p": 0, "offset": 17}, "expect": [[0, 6, 12], [0, 13, 16]]},
+  {"name": "a start past the last paragraph", "paragraphs": ["一。"], "from": {"p": 3, "offset": 0}, "to": null, "expect": []},
+  {"name": "an end before the start", "paragraphs": ["一。二。"], "from": {"p": 0, "offset": 3}, "to": {"p": 0, "offset": 1}, "expect": []}
+ ],
+ "shadow": {
+  "factor": 1.5,
+  "minMs": 1000,
+  "maxMs": 60000,
+  "cases": [
+   {"spokenMs": 0, "expect": 1000},
+   {"spokenMs": -50, "expect": 1000},
+   {"spokenMs": 400, "expect": 1000},
+   {"spokenMs": 666, "expect": 1000},
+   {"spokenMs": 667, "expect": 1001},
+   {"spokenMs": 2000, "expect": 3000},
+   {"spokenMs": 2345, "expect": 3518},
+   {"spokenMs": 39999, "expect": 59999},
+   {"spokenMs": 40000, "expect": 60000},
+   {"spokenMs": 90000, "expect": 60000}
+  ]
+ },
+ "settings": {
+  "key": "readAloud",
+  "rates": [0.6, 0.75, 0.9, 1, 1.25],
+  "defaultRate": 0.9,
+  "parse": [
+   {"name": "null settings", "settings": null, "expect": {"rate": 0.9, "shadowing": false}},
+   {"name": "no key", "settings": {"audioAutoplay": true}, "expect": {"rate": 0.9, "shadowing": false}},
+   {"name": "not an object", "settings": {"readAloud": 1}, "expect": {"rate": 0.9, "shadowing": false}},
+   {"name": "an array", "settings": {"readAloud": [1, true]}, "expect": {"rate": 0.9, "shadowing": false}},
+   {"name": "both stored", "settings": {"readAloud": {"rate": 1.25, "shadowing": true}}, "expect": {"rate": 1.25, "shadowing": true}},
+   {"name": "a rate between steps snaps to the nearest", "settings": {"readAloud": {"rate": 0.7}}, "expect": {"rate": 0.75, "shadowing": false}},
+   {"name": "a tie goes to the slower step", "settings": {"readAloud": {"rate": 0.825}}, "expect": {"rate": 0.75, "shadowing": false}},
+   {"name": "too fast", "settings": {"readAloud": {"rate": 5}}, "expect": {"rate": 1.25, "shadowing": false}},
+   {"name": "too slow", "settings": {"readAloud": {"rate": 0}}, "expect": {"rate": 0.6, "shadowing": false}},
+   {"name": "a numeric string is not a number", "settings": {"readAloud": {"rate": "1"}}, "expect": {"rate": 0.9, "shadowing": false}},
+   {"name": "null rate", "settings": {"readAloud": {"rate": null, "shadowing": true}}, "expect": {"rate": 0.9, "shadowing": true}},
+   {"name": "shadowing not a boolean", "settings": {"readAloud": {"rate": 1, "shadowing": "yes"}}, "expect": {"rate": 1, "shadowing": false}},
+   {"name": "unknown members are ignored", "settings": {"readAloud": {"voice": "ai", "shadowing": true}}, "expect": {"rate": 0.9, "shadowing": true}}
+  ],
+  "patch": [
+   {"change": {"rate": 1}, "expect": {"readAloud": {"rate": 1}}},
+   {"change": {"shadowing": true}, "expect": {"readAloud": {"shadowing": true}}}
+  ]
+ }
+}

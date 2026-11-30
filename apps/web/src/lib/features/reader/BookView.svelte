@@ -72,7 +72,7 @@
 	import PopupStackView from './PopupStackView.svelte';
 	import ReaderRail from './ReaderRail.svelte';
 	import ContentsPanel from './ContentsPanel.svelte';
-	import { Icon, IconButton } from '$lib/ui';
+	import { Button, Icon, IconButton } from '$lib/ui';
 	import { setPageActions } from '$lib/frame/pageFrame.svelte';
 	import { FRAME_PHONE_BREAKPOINT } from '$lib/frame/breakpoint';
 	import {
@@ -84,7 +84,7 @@
 	import { topParagraph as firstInView } from './visibility';
 	import { BookmarkList, bookmarkKey, inWidget, isTextEntry } from './bookmarkList.svelte';
 	import { bookmarkedParagraphs, snippetAt, type Bookmark } from './bookmarks';
-	import { paragraphElement, rangeForSpan } from './dom';
+	import { paragraphElement, rangeForSpan, selectionPlaces } from './dom';
 	import { apiErrorMessage } from './errors';
 	import { displayRuns, paragraphString } from './paragraphText';
 	import { inPopup } from './popupPointer.svelte';
@@ -97,6 +97,21 @@
 	import { recordLookup } from '$lib/lookups/sink';
 	import { prepareVariant, type Variant } from './variants';
 	import { useSession } from '$lib/context/context';
+	import { deviceVoice, type VoiceSource } from '$lib/audio/voice';
+	import { keepAwake } from '$lib/native/awake';
+	import { languageLabel } from '$lib/languages';
+	import ReadAloudBar from './ReadAloudBar.svelte';
+	import { ReadAloudPlayer } from './readAloudPlayer.svelte';
+	import { liveText } from './readAloudText';
+	import {
+		DEFAULT_RATE,
+		planRange,
+		readAloudPatch,
+		readAloudSettings,
+		type Place,
+		type PlannedUtterance,
+		type ReadAloudSettings
+	} from './readAloud';
 
 	const session = useSession();
 
@@ -922,7 +937,8 @@
 			return highlightNotice;
 		},
 		pick: (color) => void highlightSelection(actionTarget(), color, false),
-		note: () => void highlightSelection(actionTarget(), lastColor, true)
+		note: () => void highlightSelection(actionTarget(), lastColor, true),
+		readAloud: () => readSelectionAloud()
 	};
 
 	// `h` highlights the current selection in the last colour.
@@ -1107,6 +1123,225 @@
 	const bookmarkAlert = $derived(bookmarks.error || (bookmarksFailed ? bookmarks.loadError : ''));
 	const highlightAlert = $derived(highlights.error || (highlightsFailed ? highlights.loadError : ''));
 
+	// --- read aloud (#232) ---
+
+	// The device voice reads from the paragraph in view (or the selection) to the chapter's end and on into the next
+	// chapter; the sentence being spoken is a CSS highlight. The player is readAloudPlayer.svelte.ts, the rules
+	// readAloud.ts (contract reader/read-aloud.json); speed and shadowing are the workspace setting `readAloud`.
+	const ALOUD_HIGHLIGHT = 'reader-aloud';
+	let voiceSource: VoiceSource | null = null;
+	let aloudMark = $state.raw<PlannedUtterance | null>(null);
+	// The chapter the plan was made for, and the one a turn is on its way to.
+	let aloudChapter: number | null = null;
+	let aloudTurnTo: number | null = null;
+	let aloudButton = $state<HTMLElement | undefined>(undefined);
+	let aloudPause = $state<HTMLElement | undefined>(undefined);
+	let aloudBar = $state<HTMLElement | undefined>(undefined);
+	const aloud = new ReadAloudPlayer({
+		voice: () => (voiceSource ??= deviceVoice()),
+		keepAwake,
+		onSentence: (u) => {
+			aloudMark = u;
+			drawAloud(u, true);
+		},
+		onChapterEnd: turnAloudChapter
+	});
+	const bookLanguage = $derived(book ? languageLabel(book.language) : '');
+	const aloudLive = $derived(liveText(aloud, bookLanguage));
+	// The voice of the book's script: traditional characters read best with a Taiwanese voice.
+	const speechLang = $derived(book?.language === 'zh' && variant === 'traditional' ? 'zh-TW' : (book?.language ?? ''));
+	const canReadAloud = $derived(book !== null && content !== null && content.n === chapter && paragraphs.length > 0);
+
+	// Speed and shadowing: the workspace's setting (another device's change arrives with the next pull), a change
+	// shown at once while it saves; without a workspace they last for this visit.
+	let aloudLocal = $state<ReadAloudSettings>({ rate: DEFAULT_RATE, shadowing: false });
+	let aloudPending = $state<Partial<ReadAloudSettings>>({});
+	const aloudPrefs = $derived<ReadAloudSettings>({
+		...(studyWorkspaceId === null ? aloudLocal : readAloudSettings(settingsOf(studyWorkspaceId))),
+		...aloudPending
+	});
+	$effect(() => {
+		const p = aloudPrefs;
+		untrack(() => {
+			aloud.setRate(p.rate);
+			if (aloud.shadowing !== p.shadowing) aloud.setShadowing(p.shadowing);
+		});
+	});
+	async function changeAloud(change: Partial<ReadAloudSettings>): Promise<void> {
+		const wsId = studyWorkspaceId;
+		if (wsId === null) {
+			aloudLocal = { ...aloudLocal, ...change };
+			return;
+		}
+		aloudPending = { ...aloudPending, ...change };
+		displayNotice = '';
+		try {
+			await session.workspaces.setSettings(wsId, readAloudPatch(change));
+		} catch (err) {
+			displayNotice = apiErrorMessage(err, 'display');
+		} finally {
+			const rest = { ...aloudPending };
+			for (const k of Object.keys(change) as (keyof ReadAloudSettings)[]) if (rest[k] === change[k]) delete rest[k];
+			aloudPending = rest;
+		}
+	}
+
+	function reducedMotion(): boolean {
+		return typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+	}
+
+	// The sentence's start goes to the middle of the screen when the sentence is not wholly in view above the bar.
+	function scrollAlong(range: Range): void {
+		if (typeof range.getBoundingClientRect !== 'function') return;
+		const rect = range.getBoundingClientRect();
+		const barTop = aloudBar?.getBoundingClientRect().top ?? window.innerHeight;
+		if (rect.top >= 0 && rect.bottom <= Math.min(window.innerHeight, barTop)) return;
+		const start = range.startContainer;
+		const el = start instanceof Element ? start : start.parentElement;
+		el?.scrollIntoView({ block: 'center', behavior: reducedMotion() ? 'auto' : 'smooth' });
+	}
+
+	function drawAloud(u: PlannedUtterance | null, scroll: boolean): void {
+		const runs = u ? paragraphs[u.p] : undefined;
+		const range = u && runs && container ? rangeForSpan(container, u.p, runs, u.start, u.end) : null;
+		if (typeof CSS !== 'undefined' && 'highlights' in CSS) {
+			if (range) CSS.highlights.set(ALOUD_HIGHLIGHT, new Highlight(range));
+			else CSS.highlights.delete(ALOUD_HIGHLIGHT);
+		}
+		if (scroll && range) scrollAlong(range);
+	}
+	// The paragraph re-rendered under the highlight (readings arriving, a highlight, the display): draw it again.
+	$effect(() => {
+		void readings.pieces;
+		void readings.words;
+		void visible.drawn;
+		void display;
+		void paragraphs;
+		const u = aloudMark;
+		void tick().then(() => {
+			if (aloudMark === u) drawAloud(u, false);
+		});
+	});
+
+	/** The selection in the chapter text right now, as places; null without one. */
+	function selectionNow(): { from: Place; to: Place } | null {
+		const selection = typeof window === 'undefined' ? null : window.getSelection();
+		if (!container || !selection || selection.rangeCount === 0 || selection.isCollapsed) return null;
+		return selectionPlaces(container, selection.getRangeAt(0), (p) => paragraphs[p]);
+	}
+
+	function startAloud(range: { from: Place; to: Place } | null): void {
+		if (!canReadAloud || !content) return;
+		const texts = paragraphs.map((p) => paragraphString(p));
+		const from = range?.from ?? { p: topParagraph ?? 0, offset: 0 };
+		aloudChapter = content.n;
+		aloudTurnTo = null;
+		// A word or recording playing now would talk over the voice.
+		session.player.stop();
+		void aloud.start(planRange(texts, from, range?.to ?? null), { lang: speechLang, openEnded: range === null });
+		void tick().then(() => aloudPause?.focus());
+	}
+
+	function readSelectionAloud(): void {
+		const span = actionTarget();
+		const range = selectionNow() ?? (span ? { from: { p: span.p, offset: span.start }, to: { p: span.p, offset: span.end } } : null);
+		lookup.close();
+		window.getSelection()?.removeAllRanges();
+		startAloud(range);
+	}
+
+	// The chapter ran out: on to the next one (the URL changes as with the chapter link); false at the book's end.
+	function turnAloudChapter(): boolean {
+		if (!content || content.n + 1 >= chapterCount) return false;
+		const next = content.n + 1;
+		aloudTurnTo = next;
+		goto(bookHref(id, next)).catch(() => {
+			if (aloudTurnTo === next) aloud.close();
+		});
+		return true;
+	}
+	// A turn lands: go on from the first paragraph. Any other chapter change (a link, the contents, a bookmark
+	// elsewhere) or a chapter that fails to load ends read aloud.
+	$effect(() => {
+		const loaded = content;
+		const n = chapter;
+		const failed = chapterError !== '';
+		untrack(() => {
+			if (!aloud.open) return;
+			if (aloud.state === 'turning') {
+				if (n !== aloudTurnTo || failed) {
+					aloud.close();
+				} else if (loaded && loaded.n === n) {
+					aloudChapter = n;
+					aloudTurnTo = null;
+					void tick().then(() => aloud.continueWith(planRange(paragraphs.map((p) => paragraphString(p)), { p: 0, offset: 0 }, null)));
+				}
+				return;
+			}
+			if (n !== aloudChapter) aloud.close();
+		});
+	});
+	// Another book, or the script changed under the plan's offsets: stop.
+	$effect(() => {
+		void openBookId;
+		void variant;
+		untrack(() => aloud.close());
+	});
+
+	// The page out of sight (the screen locked, another app or tab): pause where it is.
+	$effect(() => {
+		const onVisibility = (): void => {
+			if (document.visibilityState === 'hidden') aloud.hidden();
+		};
+		document.addEventListener('visibilitychange', onVisibility);
+		return () => document.removeEventListener('visibilitychange', onVisibility);
+	});
+	onDestroy(() => {
+		aloud.close();
+		drawAloud(null, false);
+	});
+
+	// Focus: a problem replacing the controls takes focus into the bar; the bar closing gives it back to Read aloud.
+	let aloudWasOpen = false;
+	$effect(() => {
+		const state = aloud.state;
+		untrack(() => {
+			const active = document.activeElement;
+			const lost = active === null || active === document.body || !active.isConnected;
+			if (state === 'problem') {
+				void tick().then(() => {
+					if (aloudBar && (lost || aloudBar.contains(document.activeElement) || document.activeElement === document.body))
+						aloudBar.querySelector<HTMLElement>('button')?.focus();
+				});
+			} else if (state === 'idle' && aloudWasOpen) {
+				void tick().then(() => {
+					const now = document.activeElement;
+					if (now === null || now === document.body) aloudButton?.focus();
+				});
+			}
+			aloudWasOpen = state !== 'idle';
+		});
+	});
+
+	// The keys (#306 registry): P reads aloud, pauses and resumes; S stops; `,` and `.` move by sentence.
+	$effect(() => {
+		const onKey = (e: KeyboardEvent): void => {
+			const target = e.target instanceof HTMLElement ? e.target : null;
+			if (highlightKeyBusy(target, document, inPopup(e.target))) return;
+			let act: (() => void) | null = null;
+			if (shortcuts.matches('reader.aloud', e, false)) act = () => (aloud.open ? aloud.toggle() : startAloud(selectionNow()));
+			else if (!aloud.open) return;
+			else if (shortcuts.matches('reader.aloud.stop', e, false)) act = () => aloud.stop();
+			else if (shortcuts.matches('reader.aloud.previous', e, false)) act = () => aloud.previous();
+			else if (shortcuts.matches('reader.aloud.next', e, false)) act = () => aloud.next();
+			if (!act) return;
+			e.preventDefault();
+			act();
+		};
+		window.addEventListener('keydown', onKey);
+		return () => window.removeEventListener('keydown', onKey);
+	});
+
 	// --- reading time ---
 
 	// One timer per opened book. The effect re-runs (cleanup first) when
@@ -1231,7 +1466,14 @@
 	<div class="reading">
 		<div class="top-row">
 			<a class="back" href={LIBRARY_HREF}>{t('reader.sources.back')}</a>
-			<span class="page-rail-button">{@render railButton((el) => (pageButton = el))}</span>
+			<span class="top-actions">
+				{#if canReadAloud && !aloud.open}
+					<Button variant="plain" icon="sound" bind:element={aloudButton} onclick={() => startAloud(selectionNow())}
+						>{t('reader.aloud.start')}</Button
+					>
+				{/if}
+				<span class="page-rail-button">{@render railButton((el) => (pageButton = el))}</span>
+			</span>
 		</div>
 
 		{#if bookError}
@@ -1288,6 +1530,16 @@
 					/>
 				</article>
 				{@render chapterNav()}
+			{/if}
+			{#if aloud.open}
+				<ReadAloudBar
+					player={aloud}
+					language={bookLanguage}
+					onrate={(rate) => void changeAloud({ rate })}
+					onshadowing={(shadowing) => void changeAloud({ shadowing })}
+					bind:pauseButton={aloudPause}
+					bind:element={aloudBar}
+				/>
 			{/if}
 
 			<footer class="credits">
@@ -1410,6 +1662,8 @@
 	<p class="visually-hidden" role="alert">{bookmarkAlert}</p>
 	<p class="visually-hidden" role="status" aria-live="polite">{highlightLive}</p>
 	<p class="visually-hidden" role="alert">{highlightAlert}</p>
+	<!-- Read aloud: state changes only (readAloudText.ts), never each sentence. -->
+	<p class="visually-hidden" role="status" aria-live="polite">{aloudLive}</p>
 </div>
 
 <style>
@@ -1461,6 +1715,13 @@
 
 	.back {
 		color: var(--readable-muted);
+	}
+
+	.top-actions {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--space-2);
+		margin-inline-start: auto;
 	}
 
 	/* The book line: small, the title and author in the book's script. */

@@ -216,6 +216,26 @@ export function highlightSpan(
 	return { ...first.value, clamped: !spans.next().done };
 }
 
+/**
+ * selectionPlaces maps a DOM range to where it starts and ends in the chapter text (code points), across
+ * paragraphs: read aloud (#232) reads a selection from its first covered paragraph to its last. Null when the range
+ * covers no chapter text.
+ */
+export function selectionPlaces(
+	container: Element,
+	range: Range,
+	runsOf: RunsOf
+): { from: { p: number; offset: number }; to: { p: number; offset: number } } | null {
+	let first: { p: number; start: number; end: number } | null = null;
+	let last: { p: number; start: number; end: number } | null = null;
+	for (const span of coveredSpans(container, range, runsOf)) {
+		first ??= span;
+		last = span;
+	}
+	if (!first || !last) return null;
+	return { from: { p: first.p, offset: first.start }, to: { p: last.p, offset: last.end } };
+}
+
 function* coveredSpans(
 	container: Element,
 	range: Range,
