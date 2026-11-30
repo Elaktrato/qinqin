@@ -300,6 +300,10 @@
 		"access": "user"
 	},
 	{
+		"pattern": "GET /api/export/cards/{ticket}",
+		"access": "public"
+	},
+	{
 		"pattern": "GET /api/features",
 		"access": "user"
 	},
@@ -752,6 +756,10 @@
 		"access": "user"
 	},
 	{
+		"pattern": "POST /api/export/cards",
+		"access": "user"
+	},
+	{
 		"pattern": "POST /api/images/reports",
 		"access": "user"
 	},
@@ -797,6 +805,10 @@
 	},
 	{
 		"pattern": "POST /api/library/books/{id}/highlights",
+		"access": "user"
+	},
+	{
+		"pattern": "POST /api/library/import",
 		"access": "user"
 	},
 	{

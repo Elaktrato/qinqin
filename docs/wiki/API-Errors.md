@@ -52,7 +52,10 @@ Every error body is JSON `{"error": code, "message": "English sentence"}`. Branc
 | `mfa_enrollment_required` | 403 | The session must enrol a second factor before anything else; the token stays valid. |
 | `wrong_password` | 403 | The re-entered current password is wrong. 403, never 401, so the client keeps its token. |
 | `current_password_required` | 403 | The current password was not sent but this session must give it (everything except the session born from the temporary-password login). Refused before any attempt is counted; show the field. |
-| `export_running` | 409 | An export of the user's data is already streaming (backup contract). Try again when it has finished. |
+| `export_running` | 409 | An export of the user's data is already streaming (backup contract), or one of the user's card exports (export contract, #141). Try again when it has finished. |
+| `export_no_cards` | 422 | Card export (#141): none of the requested card ids is one of the caller's live cards in that workspace. |
+| `export_no_anki_cards` | 422 | Card export (#141): an Anki package was asked for, but none of the cards is of a kind Anki takes (vocab, reverse, cloze); export them as CSV. |
+| `export_too_large` | 422 | Card export (#141): past a limit of the export contract (the reviews of a history, the size of the Anki collection); export fewer cards, or without the history. |
 | `restore_running` | 409 | A restore of the user's data is running (or an export is refused because one is). Poll the stage; nothing can be started beside it. |
 | `backup_running` | 409 | An administrator's whole-server backup is already running; one at a time. |
 | `stage_not_ready` | 409 | The uploaded backup is still being checked, was refused or was already used; apply only when the status is ready. |
@@ -141,7 +144,12 @@ Every error body is JSON `{"error": code, "message": "English sentence"}`. Branc
 | `pack_language_required` | 422 | A plain Yomitan dictionary names no study language (index.json sourceLanguage): upload it again with the multipart field language (docs/contracts/yomitan/). |
 | `pack_staged` | 429 | A pack is already staged for review: install or discard it first. |
 | `pack_import_running` | 409 | A pack import is already running on this server; try again when it has finished. |
-| `import_busy` | 429 | A library import from a source is already running for this user; wait for it to finish. |
+| `import_busy` | 429 | A library import from a source, or a text import fetching a web page (POST /api/library/import kind url), is already running for this user; wait for it to finish. |
+| `import_unsupported` | 415 | POST /api/library/import: not a text, epub or subtitle file (a binary file), or the web page has a content type the import does not read (library/import.json). |
+| `import_encoding` | 422 | POST /api/library/import: the text file is in no encoding the server recognises (UTF-8, UTF-16 with a byte order mark, Shift_JIS, EUC-JP, GB18030, Big5); save it as UTF-8. |
+| `import_empty` | 422 | POST /api/library/import: the text, subtitles or page hold no Chinese or Japanese text (no Han, no kana). |
+| `url_blocked` | 422 | POST /api/library/import kind url: the address is not an absolute http(s) URL without login, or it (or a redirect) points at an address the network guard refuses: link-local, metadata, unspecified or multicast always, private ones unless QINQIN_IMPORT_ALLOW_PRIVATE is set. |
+| `fetch_failed` | 502 | POST /api/library/import kind url: the page could not be fetched (no answer, more than 20 seconds, more than 5 redirects, or a status other than 2xx). The message never carries the address. |
 | `book_exists` | 409 | The book is already in this workspace's library. |
 | `bookmark_limit` | 409 | The book already has the maximum number of bookmarks (200). |
 | `highlight_limit` | 409 | The book already has the maximum number of highlights (2000). |

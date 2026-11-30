@@ -1,0 +1,412 @@
+{
+ "version": 1,
+ "rule": "library-import",
+ "_doc": "Importing your own text into the reader library (#69): POST /api/library/import. maxBytes caps one file, a paste and a fetched page. kinds are the form field kind's values; extensions map a file name's extension (lower case) to its format, anything else is sniffed; sources name the book's source for each kind and format. chapters: input text -> the chapters (title, paragraphs as plain text; a case with repeat appends line, repeated times, as paragraphs after the input and gives the chapter titles and paragraph counts). subtitles: input in format -> chapters (10-minute windows of the cue start, one cue per paragraph). language: the detection rule and cases (detected '' = Han only, fits both; empty: true = no Han and no kana, 422 import_empty). encodings: text encoded by the test in encoding (with a byte order mark when bom) is detected as encoding in a workspace of language; refused cases are bytes (hex) that no candidate reads (422 import_encoding). titles: the title of a book for a kind, file name, text and confirmed title. errors: the codes the route answers besides the common ones (auth/errors.json). Decoded by server/internal/library/textimport/contract_test.go and apps/web/src/lib/features/reader/textImport.test.ts.",
+ "maxBytes": 20971520,
+ "previewChapters": 50,
+ "chapterMaxChars": 10000,
+ "headingMaxChars": 40,
+ "titleMaxChars": 200,
+ "kinds": [
+  "paste",
+  "file",
+  "url"
+ ],
+ "extensions": {
+  ".txt": "text",
+  ".text": "text",
+  ".md": "text",
+  ".epub": "epub",
+  ".srt": "srt",
+  ".vtt": "vtt",
+  ".ass": "ass",
+  ".ssa": "ass"
+ },
+ "sources": {
+  "paste": "paste",
+  "file:text": "file",
+  "file:srt": "subtitles",
+  "file:vtt": "subtitles",
+  "file:ass": "subtitles",
+  "file:epub": "upload",
+  "url": "web"
+ },
+ "chapters": [
+  {
+   "name": "chapter headings start chapters; text before the first is an untitled chapter",
+   "input": "前言\n\n第一章 出发\n他走了。\n天很冷。\n第二章\n她来了。",
+   "want": [
+    {
+     "title": "",
+     "paragraphs": [
+      "前言"
+     ]
+    },
+    {
+     "title": "第一章 出发",
+     "paragraphs": [
+      "他走了。",
+      "天很冷。"
+     ]
+    },
+    {
+     "title": "第二章",
+     "paragraphs": [
+      "她来了。"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "CR LF, CR and ideographic indentation; empty lines are no paragraphs",
+   "input": "　　今日は雨です。\r\n\r\n  明日は晴れ。\r明後日は？",
+   "want": [
+    {
+     "title": "",
+     "paragraphs": [
+      "今日は雨です。",
+      "明日は晴れ。",
+      "明後日は？"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Markdown headings up to ###",
+   "input": "# 私の日記\n朝ご飯を食べた。\n## 二日目 ##\n本を読んだ。\n#### 小見出し\n夜。",
+   "want": [
+    {
+     "title": "私の日記",
+     "paragraphs": [
+      "朝ご飯を食べた。"
+     ]
+    },
+    {
+     "title": "二日目",
+     "paragraphs": [
+      "本を読んだ。",
+      "#### 小見出し",
+      "夜。"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "a heading without text is left out",
+   "input": "第一章\n第二章\n内容。",
+   "want": [
+    {
+     "title": "第二章",
+     "paragraphs": [
+      "内容。"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "full-width numerals, 話 and 回; lone headings",
+   "input": "序章\n始まり。\n第３話　再会\n会えた。\n第十二回：别离\n走了。\nエピローグ\n終わり。",
+   "want": [
+    {
+     "title": "序章",
+     "paragraphs": [
+      "始まり。"
+     ]
+    },
+    {
+     "title": "第３話　再会",
+     "paragraphs": [
+      "会えた。"
+     ]
+    },
+    {
+     "title": "第十二回：别离",
+     "paragraphs": [
+      "走了。"
+     ]
+    },
+    {
+     "title": "エピローグ",
+     "paragraphs": [
+      "終わり。"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "a line over 40 characters or ending a sentence is no heading",
+   "input": "第一章では主人公が旅に出る理由が詳しく説明されていて、とても長い文章になっていますがまだ続きます\n第二部分是问题。\n第一章",
+   "want": [
+    {
+     "title": "",
+     "paragraphs": [
+      "第一章では主人公が旅に出る理由が詳しく説明されていて、とても長い文章になっていますがまだ続きます",
+      "第二部分是问题。"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Chapter n in Latin letters",
+   "input": "Chapter 1\n山。\nCHAPTER IV: 川\n川。",
+   "want": [
+    {
+     "title": "Chapter 1",
+     "paragraphs": [
+      "山。"
+     ]
+    },
+    {
+     "title": "CHAPTER IV: 川",
+     "paragraphs": [
+      "川。"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "control characters go, a tab is a space",
+   "input": "水\u0007を\t飲む。",
+   "want": [
+    {
+     "title": "",
+     "paragraphs": [
+      "水を 飲む。"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "a chapter over 10,000 characters is cut at paragraph boundaries",
+   "input": "第一章",
+   "repeat": {
+    "line": "天天天天天天天天天天天天天天天天天天天天天天天天天天天天天天天天天天天天天天天天天天天天天天天天天。",
+    "times": 250
+   },
+   "wantTitles": [
+    "第一章",
+    "第一章 (2)"
+   ],
+   "wantParagraphs": [
+    200,
+    50
+   ]
+  }
+ ],
+ "subtitles": [
+  {
+   "name": "SRT: tags removed, a repeated cue dropped, lines joined, 10-minute chapters",
+   "format": "srt",
+   "input": "1\n00:00:01,000 --> 00:00:03,000\n<i>你好</i>\n\n2\n00:00:04,000 --> 00:00:06,000\n你好\n\n3\n00:10:05,000 --> 00:10:07,000\n我是\n小明\n\n4\n00:10:08.500 --> 00:10:09,000\nHello\nworld {\\an8}\n",
+   "want": [
+    {
+     "title": "0:00:00",
+     "paragraphs": [
+      "你好"
+     ]
+    },
+    {
+     "title": "0:10:00",
+     "paragraphs": [
+      "我是小明",
+      "Hello world"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "VTT: NOTE and STYLE skipped, cue ids, settings, voice and class tags, entities",
+   "format": "vtt",
+   "input": "WEBVTT - 字幕\n\nNOTE a comment\nmore\n\nSTYLE\n::cue { color: red }\n\nintro\n00:01.000 --> 00:02.500 align:start\n<v 太郎>こんにちは&amp;さようなら</v>\n\n00:00:03.000 --> 00:00:04.000\n<c.yellow>元気</c><00:00:03.500>ですか\n\n01:00:00.000 --> 01:00:01.000\nまた&nbsp;ね\n",
+   "want": [
+    {
+     "title": "0:00:00",
+     "paragraphs": [
+      "こんにちは&さようなら",
+      "元気ですか"
+     ]
+    },
+    {
+     "title": "1:00:00",
+     "paragraphs": [
+      "また ね"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ASS: Format names the fields, Comment skipped, overrides dropped, sorted by start",
+   "format": "ass",
+   "input": "[Script Info]\nTitle: x\n\n[V4+ Styles]\nFormat: Name, Fontname\nStyle: Default,Arial\n\n[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\nDialogue: 0,0:00:05.00,0:00:07.00,Default,,0,0,0,,{\\an8}第二句,还有逗号\nComment: 0,0:00:01.00,0:00:02.00,Default,,0,0,0,,注释\nDialogue: 0,0:00:01.00,0:00:03.00,Default,,0,0,0,,第一句\\N下一行\nDialogue: 0,0:00:08.00,0:00:09.00,Default,,0,0,0,,Hi\\hthere\n",
+   "want": [
+    {
+     "title": "0:00:00",
+     "paragraphs": [
+      "第一句下一行",
+      "第二句,还有逗号",
+      "Hi there"
+     ]
+    }
+   ]
+  }
+ ],
+ "language": {
+  "kanaShare": 0.05,
+  "markerShare": 0.01,
+  "simplifiedMarkers": "们这说么时过还对发个为给让认话东见长门问间开关书车马应经现头实",
+  "cases": [
+   {
+    "text": "私は学生です。",
+    "detected": "ja"
+   },
+   {
+    "text": "这是我们的书。",
+    "detected": "zh"
+   },
+   {
+    "text": "我是学生。",
+    "detected": ""
+   },
+   {
+    "text": "東京大学",
+    "detected": ""
+   },
+   {
+    "text": "これは这个",
+    "detected": "ja"
+   },
+   {
+    "text": "Hello world 123",
+    "empty": true
+   }
+  ]
+ },
+ "encodings": {
+  "threshold": 0.6,
+  "cases": [
+   {
+    "name": "UTF-8",
+    "encoding": "UTF-8",
+    "language": "ja",
+    "text": "吾輩は猫である。名前はまだ無い。"
+   },
+   {
+    "name": "UTF-8 with a BOM",
+    "encoding": "UTF-8",
+    "bom": true,
+    "language": "zh",
+    "text": "我们今天去学校。"
+   },
+   {
+    "name": "UTF-16LE with a BOM",
+    "encoding": "UTF-16LE",
+    "bom": true,
+    "language": "ja",
+    "text": "吾輩は猫である。"
+   },
+   {
+    "name": "UTF-16BE with a BOM",
+    "encoding": "UTF-16BE",
+    "bom": true,
+    "language": "zh",
+    "text": "我们今天去学校。"
+   },
+   {
+    "name": "Shift_JIS",
+    "encoding": "Shift_JIS",
+    "language": "ja",
+    "text": "吾輩は猫である。名前はまだ無い。どこで生れたかとんと見当がつかぬ。何でも薄暗いじめじめした所でニャーニャー泣いていた事だけは記憶している。"
+   },
+   {
+    "name": "Shift_JIS in a Chinese workspace",
+    "encoding": "Shift_JIS",
+    "language": "zh",
+    "text": "吾輩は猫である。名前はまだ無い。どこで生れたかとんと見当がつかぬ。"
+   },
+   {
+    "name": "EUC-JP",
+    "encoding": "EUC-JP",
+    "language": "ja",
+    "text": "吾輩は猫である。名前はまだ無い。どこで生れたかとんと見当がつかぬ。何でも薄暗いじめじめした所でニャーニャー泣いていた事だけは記憶している。"
+   },
+   {
+    "name": "GB18030",
+    "encoding": "GB18030",
+    "language": "zh",
+    "text": "我们今天去学校，老师说明天要考试。这本书很有意思，我已经看了两遍了。"
+   },
+   {
+    "name": "GB18030 in a Japanese workspace",
+    "encoding": "GB18030",
+    "language": "ja",
+    "text": "我们今天去学校，老师说明天要考试。这本书很有意思，我已经看了两遍了。"
+   },
+   {
+    "name": "Big5",
+    "encoding": "Big5",
+    "language": "zh",
+    "text": "我們今天去學校，老師說明天要考試。這本書很有意思，我已經看了兩遍了。"
+   }
+  ],
+  "refused": [
+   {
+    "name": "bytes no candidate reads",
+    "hex": "ff80ff80ff80fe"
+   }
+  ]
+ },
+ "titles": [
+  {
+   "kind": "paste",
+   "text": "\n  今日の天気\n晴れです。",
+   "want": "今日の天気"
+  },
+  {
+   "kind": "paste",
+   "text": "这是一个非常非常长的句子，它的长度超过了三十个字，所以标题会被截断在这里。",
+   "want": "这是一个非常非常长的句子，它的长度超过了三十个字，所以标题会…"
+  },
+  {
+   "kind": "file",
+   "filename": "story.txt",
+   "text": "山。",
+   "want": "story"
+  },
+  {
+   "kind": "file",
+   "filename": "my  book.srt",
+   "text": "山。",
+   "want": "my book"
+  },
+  {
+   "kind": "file",
+   "filename": "C:\\docs\\名前.txt",
+   "text": "山。",
+   "want": "名前"
+  },
+  {
+   "kind": "file",
+   "filename": "",
+   "text": "第一行\n第二行",
+   "want": "第一行"
+  },
+  {
+   "kind": "paste",
+   "text": "山。",
+   "title": "  新しい   題  ",
+   "want": "新しい 題"
+  }
+ ],
+ "errors": [
+  "import_unsupported",
+  "import_encoding",
+  "import_empty",
+  "url_blocked",
+  "fetch_failed",
+  "epub_unreadable",
+  "language_mismatch",
+  "book_exists",
+  "import_busy",
+  "too_large"
+ ]
+}

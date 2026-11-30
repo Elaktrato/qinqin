@@ -183,7 +183,7 @@ func Parse(r io.ReaderAt, size int64) (Meta, []library.Chapter, error) {
 		if !ok {
 			continue
 		}
-		title, paras, err := extract(content, b)
+		title, paras, err := extract(content, b, false)
 		if err != nil {
 			return Meta{}, nil, err
 		}
@@ -235,10 +235,15 @@ func resolve(opfPath, href string) string {
 	return strings.TrimPrefix(path.Clean("/"+path.Join(path.Dir(opfPath), href)), "/")
 }
 
-func isBlock(tag string) bool {
+func isBlock(tag string, wide bool) bool {
 	switch tag {
 	case "p", "div", "h1", "h2", "h3", "h4", "h5", "h6", "li", "br":
 		return true
+	case "blockquote", "pre", "section", "article", "main", "header", "footer", "aside", "nav", "ul", "ol", "dl",
+		"dt", "dd", "table", "tr", "td", "th", "caption", "figure", "figcaption", "hr", "address", "details", "summary":
+		// Web pages (ExtractHTML) lay text out in more block elements
+		// than an epub's chapters do.
+		return wide
 	}
 	return false
 }
@@ -272,7 +277,7 @@ type budget struct{ text, runs, paras int }
 // extract tokenizes one XHTML document into its first heading's text
 // and its paragraphs, spending from b and failing with ErrInvalid when
 // it runs out.
-func extract(content []byte, b *budget) (string, []library.Paragraph, error) {
+func extract(content []byte, b *budget, wide bool) (string, []library.Paragraph, error) {
 	z := html.NewTokenizer(bytes.NewReader(content))
 	var (
 		paras   []library.Paragraph
@@ -406,7 +411,7 @@ func extract(content []byte, b *budget) (string, []library.Paragraph, error) {
 					inRp--
 				}
 			}
-			if skip == 0 && isBlock(name) {
+			if skip == 0 && isBlock(name, wide) {
 				flush()
 				if isHeading(name) {
 					if start {
@@ -438,6 +443,15 @@ func extract(content []byte, b *budget) (string, []library.Paragraph, error) {
 		paras = append(paras[:titleAt], paras[titleAt+1:]...)
 	}
 	return title, paras, nil
+}
+
+// ExtractHTML reads one (X)HTML document, such as a web page's article,
+// into its first heading's text and its paragraphs, with the same ruby
+// handling and output caps as an epub chapter and a wider set of block
+// elements (lists, tables, quotes, sections). Scripts and styles are
+// skipped. ErrInvalid: the output caps are exceeded.
+func ExtractHTML(content []byte) (string, []library.Paragraph, error) {
+	return extract(content, &budget{text: lim.Text, runs: lim.Runs, paras: lim.Paragraphs}, true)
 }
 
 // paragraphText is the base text of p with whitespace runs collapsed to

@@ -282,3 +282,16 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font names stay as they are.
 | voice (a text-to-speech voice) | die Stimme | „ist keine Stimme für {language} installiert“; „Gerätestimme“ for the device voice (#232) |
 | Read aloud (the reader's feature) | Vorlesen | button and region „Vorlesen“, status „Wird vorgelesen“, „Vorlesen beendet“ (#232) |
 | Shadowing (read aloud's mode that pauses after each sentence) | Nachsprechen | the learner repeats after the voice: „Sprich den Satz nach“; not the loanword „Shadowing“ (#232) |
+
+## Card export (#141)
+
+| English | German | Note |
+|---|---|---|
+| export / Export… (button) | exportieren / Exportieren… | the noun „der Export“ |
+| CSV for spreadsheets | CSV für Tabellenprogramme | Excel, LibreOffice, Google Tabellen; bare „Tabelle“ is any table |
+| Anki package (.apkg) | Anki-Paket (.apkg) | not „Download-Paket“ (that is a server-built data package) |
+| Anki note | die Anki-Notiz | Anki DE „Notiz“; cloze notes = „Lückentext-Notizen“ |
+| Include the schedule and review history | Wiederholungsplan und bisherige Wiederholungen einschließen | schedule = Wiederholungsplan; „Verlauf“ alone would read as the lookup or study history |
+| credits (dictionary and sentence sources in the file) | die Nachweise | as the Sources page; never „Angaben“ (= the known-word declarations): „Lass diese Nachweise drin, wenn du die Datei weitergibst.“ |
+| Anki-only kinds note (cards left out of the Anki file) | „… kommt/kommen nicht in die Anki-Datei. Nur als CSV exportieren lassen sich: {kinds}.“ | a planned omission, not „fehlt“; the types after the colon |
+| None of these cards can go to Anki | „Keine dieser Karten lässt sich als Anki-Paket exportieren.“ | not „passt in …“ (reads as a size limit) |

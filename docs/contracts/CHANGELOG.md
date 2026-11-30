@@ -7,8 +7,6 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
 
 ## #301 — AI voices (contract 67)
 
-Renumber on merge: #69 text import (65) and #141 deck export (66) run on parallel branches.
-
 - **New contract folder `audio/`** with the fixture `audio/ai-voice.json` (rule `audio/ai-voice`): the voice order of a
   play (a recording, then an AI voice when switched on, online and not cooling down, then the device voice), the cache
   key of a generated clip (sha256 over a prefix, language, provider, model, voice, speed and the NFC-trimmed text), the
@@ -23,6 +21,32 @@ Renumber on merge: #69 text import (65) and #141 deck export (66) run on paralle
 - **`settings/workspace-settings.json`**: the key `aiVoice` and a merge case (one member at a time).
 - Stored data: migration 064 `ai_speech_clips` (no text), files under `<data>/ai-speech/<user>/`; never in a personal
   export or a server backup, deleted with the account.
+
+## #141 — card export as CSV and Anki (contract 66)
+
+- **New folder `export/`** (README, fixture `cards.json`, rule `export/cards`): `POST /api/export/cards` (a session;
+  the caller's own live cards of one of the caller's workspaces, 1 to 50,000, body at most 8 MiB, 10 at once then 30
+  per hour) issues a 60 s single-use ticket; `GET /api/export/cards/{ticket}` streams a CSV (one row per card of every
+  kind, the 21 `columns`) or an Anki `.apkg` (collection schema 11: vocab and reverse of one entry as one note with
+  two templates, cloze cards as cloze notes, the other kinds CSV only, counted as `csvOnly`). With `scheduling` the
+  client sends each reviewed card's schedule (the server has no FSRS) and the package carries the revlog of the
+  counted reviews.
+- **Licensing rule**: meanings only from dictionaries that are not local (never a Yomitan file's senses or the
+  readings of a headword it made); every row and note names its sources; no media.
+- **New error codes** (`auth/errors.json`): `export_no_cards`, `export_no_anki_cards`, `export_too_large` (422);
+  `export_running` also covers a running card export.
+
+## #69 — import your own text (contract 65)
+
+- **New route `POST /api/library/import`** (`library/README.md` "Importing your own text"; never with an access token):
+  paste, a text, epub or subtitle file (SRT, VTT, ASS/SSA) or a web page fetched through the network guard, previewed
+  (`preview=1`: title, languages, format, encoding, chapters) or stored as a library book (`source` `paste`, `file`,
+  `subtitles`, `upload`, `web`; `sourceUrl` for a page).
+- **New fixture `library/import.json`** (rule `library-import`): limits, extensions, sources, chapter headings and
+  cuts, subtitles, the language rule, encoding detection, titles, the route's error codes.
+- **New error codes** (`auth/errors.json`): `import_unsupported` (415), `import_encoding` (422), `import_empty` (422),
+  `url_blocked` (422), `fetch_failed` (502); `import_busy` also covers a page fetch.
+- **New setting** `QINQIN_IMPORT_ALLOW_PRIVATE` (server environment): page fetches from private addresses.
 
 ## #232 — read aloud in the reader (contract 64)
 

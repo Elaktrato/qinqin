@@ -51,6 +51,8 @@
 #                    by default; enable only if you trust every admin.
 #   QINQIN_SMTP_ALLOW_PRIVATE "1" lets the mail server be on loopback or a
 #                    private network (a relay container, a LAN host).
+#   QINQIN_IMPORT_ALLOW_PRIVATE "1" lets the reader's text import fetch pages
+#                    from loopback or private addresses (an intranet wiki).
 #   QINQIN_VAPID_SUBJECT optional contact (mailto: or https) for web push services
 #   QINQIN_UPDATE_TOKEN  optional GitHub token (no scopes) for the release check
 #                    of Settings, Admin, Updates, when a shared address hits
@@ -106,6 +108,7 @@ services:
       QINQIN_AI_PROVIDERS: ${QINQIN_AI_PROVIDERS:-}
       QINQIN_AI_ALLOW_PRIVATE: ${QINQIN_AI_ALLOW_PRIVATE:-}
       QINQIN_SMTP_ALLOW_PRIVATE: ${QINQIN_SMTP_ALLOW_PRIVATE:-}
+      QINQIN_IMPORT_ALLOW_PRIVATE: ${QINQIN_IMPORT_ALLOW_PRIVATE:-}
       QINQIN_AI_PROVIDER: ${QINQIN_AI_PROVIDER:-}
       QINQIN_TRUSTED_PROXIES: ${QINQIN_TRUSTED_PROXIES:-}
       QINQIN_EXTENSION_ORIGINS: ${QINQIN_EXTENSION_ORIGINS:-}
