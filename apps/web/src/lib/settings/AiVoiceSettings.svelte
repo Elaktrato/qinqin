@@ -1,0 +1,222 @@
+<script lang="ts">
+	// The AI voice of a workspace (#301, docs/contracts/audio/): off by default; the provider (one the learner holds
+	// a working key for that has voices), the voice, the model, the speed, a sample, what is sent and kept, and the
+	// learner's AI audio on the server with a button to clear it.
+	import { onMount } from 'svelte';
+	import { errorText } from '$lib/api/apiErrors';
+	import { clearSpeech, getAiProviders, getAiStatus, getSpeechUsage, type ProviderInfo, type SpeechUsage } from '$lib/api/ai';
+	import { AI_VOICE_SPEEDS, aiVoicePatch, aiVoiceSample, readAiVoice, type AiVoiceSettings } from '$lib/audio/aiVoice';
+	import { aiClip } from '$lib/audio/player';
+	import { useSession } from '$lib/context/context';
+	import { t } from '$lib/i18n';
+	import { formatNumber } from '$lib/i18n/format';
+	import Button from '$lib/ui/Button.svelte';
+	import Section from '$lib/ui/Section.svelte';
+	import Select from '$lib/ui/Select.svelte';
+
+	let {
+		settings,
+		language,
+		onChange
+	}: {
+		settings: Record<string, unknown>;
+		/** The workspace's study language: the sample is spoken in it. */
+		language: string;
+		/** Saves a settings patch of the workspace. */
+		onChange: (patch: Record<string, unknown>) => Promise<void>;
+	} = $props();
+
+	const session = useSession();
+	const current = $derived(readAiVoice(settings));
+	// The values shown while a save is in flight; dropped on failure.
+	let pending = $state<Partial<AiVoiceSettings>>({});
+	const shown = $derived<AiVoiceSettings>({ ...current, ...pending });
+
+	let providers = $state.raw<ProviderInfo[]>([]);
+	let loaded = $state(false);
+	let usage = $state<SpeechUsage | null>(null);
+	let saving = $state(false);
+	let busy = $state(false);
+	let error = $state('');
+	let status = $state('');
+
+	const provider = $derived(providers.find((p) => p.id === shown.provider) ?? null);
+	const speech = $derived(provider?.speech ?? null);
+	const sample = $derived(aiVoiceSample(language));
+	const mb = (bytes: number) => formatNumber(bytes / 1_000_000, { maximumFractionDigits: bytes > 0 && bytes < 100_000 ? 2 : 1 });
+
+	onMount(async () => {
+		try {
+			const [list, st] = await Promise.all([getAiProviders(), getAiStatus()]);
+			const keyed = new Set(st.keys.filter((k) => k.state === 'ok').map((k) => k.provider));
+			providers = list.providers.filter((p) => p.speech !== undefined && keyed.has(p.id));
+		} catch {
+			providers = [];
+		}
+		loaded = true;
+		await refreshUsage();
+	});
+
+	async function refreshUsage(): Promise<void> {
+		try {
+			usage = await getSpeechUsage();
+		} catch {
+			usage = null;
+		}
+	}
+
+	async function change(patch: Partial<AiVoiceSettings>): Promise<void> {
+		error = '';
+		status = '';
+		saving = true;
+		pending = { ...pending, ...patch };
+		try {
+			await onChange(aiVoicePatch(patch));
+		} catch (err) {
+			error = errorText(err, t('settings.saveFailed'));
+		} finally {
+			const rest = { ...pending };
+			for (const k of Object.keys(patch) as (keyof AiVoiceSettings)[]) if (rest[k] === patch[k]) delete rest[k];
+			pending = rest;
+			saving = false;
+		}
+	}
+
+	function toggle(on: boolean): void {
+		// Switching on picks the first provider with voices when none is chosen yet.
+		const first = providers[0]?.id ?? '';
+		void change(on && shown.provider === '' && first !== '' ? { enabled: true, provider: first } : { enabled: on });
+	}
+
+	async function listen(): Promise<void> {
+		error = '';
+		status = '';
+		busy = true;
+		try {
+			const url = await session.aiVoice.clipWith(shown, sample, language);
+			status = t('settings.audio.ai.playing');
+			await session.player.play([aiClip(url)], shown.speed);
+			status = '';
+			await refreshUsage();
+		} catch (err) {
+			status = '';
+			error = errorText(err, t('settings.audio.ai.sampleFailed'));
+		} finally {
+			busy = false;
+		}
+	}
+
+	async function clear(): Promise<void> {
+		error = '';
+		status = '';
+		busy = true;
+		try {
+			await clearSpeech();
+			status = t('settings.audio.ai.cleared');
+			await refreshUsage();
+		} catch (err) {
+			error = errorText(err, t('settings.audio.ai.clearFailed'));
+		} finally {
+			busy = false;
+		}
+	}
+</script>
+
+<Section title={t('settings.audio.ai.title')} level={4}>
+	<div class="ai-voice" aria-busy={saving || busy}>
+		<p class="hint">{t('settings.audio.ai.lede')}</p>
+		{#if loaded && providers.length === 0}
+			<p class="hint">{t('settings.audio.ai.noKey')}</p>
+			<p><Button href="/settings?tab=ai">{t('settings.audio.ai.openAi')}</Button></p>
+		{/if}
+		<label class="switch">
+			<input
+				type="checkbox"
+				checked={shown.enabled}
+				disabled={!loaded || (providers.length === 0 && !shown.enabled)}
+				onchange={(event) => toggle(event.currentTarget.checked)}
+			/>
+			{t('settings.audio.ai.enable')}
+		</label>
+		{#if shown.enabled && providers.length > 0}
+			<Select
+				label={t('settings.audio.ai.provider')}
+				value={shown.provider}
+				options={[
+					...(provider === null ? [{ value: shown.provider, label: t('settings.audio.ai.choose'), disabled: true }] : []),
+					...providers.map((p) => ({ value: p.id, label: p.name }))
+				]}
+				onchange={(event) => void change({ provider: event.currentTarget.value, model: '', voice: '' })}
+			/>
+			{#if speech}
+				<Select
+					label={t('settings.audio.ai.voice')}
+					value={shown.voice || speech.defaultVoice}
+					options={speech.voices.map((v) => ({ value: v.id, label: v.label }))}
+					onchange={(event) => void change({ voice: event.currentTarget.value })}
+				/>
+				{#if speech.models.length > 1}
+					<Select
+						label={t('settings.audio.ai.model')}
+						value={shown.model || speech.defaultModel}
+						options={speech.models.map((m) => ({ value: m.id, label: m.label }))}
+						onchange={(event) => void change({ model: event.currentTarget.value })}
+					/>
+				{/if}
+				<Select
+					label={t('settings.audio.ai.speed')}
+					value={String(shown.speed)}
+					options={AI_VOICE_SPEEDS.map((s) => ({ value: String(s), label: t('settings.audio.ai.speedValue', { speed: formatNumber(s) }) }))}
+					onchange={(event) => void change({ speed: Number(event.currentTarget.value) })}
+				/>
+				{#if sample}
+					<p><Button onclick={() => void listen()} disabled={busy}>{t('settings.audio.ai.listen')}</Button></p>
+				{/if}
+				<p class="note">{t('settings.audio.ai.privacy', { provider: provider?.name ?? '' })}</p>
+			{/if}
+		{/if}
+		<p class="note">{t('settings.audio.ai.madeByAi')}</p>
+		<p class="note">{t('settings.audio.ai.storage')}</p>
+		{#if usage}
+			<p class="usage">{t('settings.audio.ai.usage', { used: mb(usage.bytes), cap: mb(usage.capBytes) })}</p>
+			{#if usage.clips > 0}
+				<p><Button onclick={() => void clear()} disabled={busy}>{t('settings.audio.ai.clear')}</Button></p>
+			{/if}
+		{/if}
+		<p class="status" role="status">{status}</p>
+		{#if error}
+			<p class="error" role="alert">{error}</p>
+		{/if}
+	</div>
+</Section>
+
+<style>
+	.ai-voice {
+		display: grid;
+		gap: var(--space-2);
+		min-width: 0;
+	}
+
+	.ai-voice p {
+		margin: 0;
+	}
+
+	.switch {
+		display: flex;
+		align-items: center;
+		gap: var(--space-2);
+		min-height: var(--hit);
+	}
+
+	.note,
+	.usage {
+		color: var(--readable-muted);
+		overflow-wrap: anywhere;
+	}
+
+	.error {
+		color: var(--readable-bad);
+		padding-inline-start: var(--space-2);
+		border-inline-start: 3px solid var(--bad);
+	}
+</style>

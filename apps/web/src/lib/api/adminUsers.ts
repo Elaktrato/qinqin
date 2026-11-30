@@ -41,6 +41,8 @@ export interface DeletionPreview {
 	accessTokens?: number;
 	/** 1 when the account has a profile picture (#189). */
 	avatar?: number;
+	/** Clips of AI voices (#301). */
+	aiAudio?: number;
 }
 
 export async function listUsers(): Promise<AdminUserDto[]> {

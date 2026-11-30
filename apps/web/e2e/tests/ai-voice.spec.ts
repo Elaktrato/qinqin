@@ -1,0 +1,106 @@
+// AI voices (#301), on a 360 px phone, with the server's fake provider and the learner's own key: Settings →
+// Workspaces → Audio has the AI voice switched off by default; switching it on picks the provider with voices, says
+// what is sent and kept, plays a sample (made once, then from the cache) and clears the AI audio. A listening card on
+// a device without a voice speaks with the AI voice instead of saying it has no sound.
+
+import type { Page } from '@playwright/test';
+import { expect, seedRandom, test, type Learner } from '../support/fixtures';
+import { PHONE, expectNoSidewaysScroll } from '../support/layout';
+import { addCards } from '../support/study';
+import { fakeVoice } from '../support/voice';
+
+test.use({ viewport: PHONE, hasTouch: true, isMobile: true });
+
+interface Usage {
+	bytes: number;
+	clips: number;
+	capBytes: number;
+}
+
+const usage = (learner: Learner) => learner.api.get<Usage>('/api/ai/speech');
+
+async function aiVoiceSetting(learner: Learner, ws: number): Promise<unknown> {
+	const list = await learner.api.get<{ id: number; settings: Record<string, unknown> }[]>('/api/workspaces');
+	return list.find((w) => w.id === ws)?.settings?.aiVoice;
+}
+
+async function openAudioSettings(page: Page): Promise<void> {
+	await page.goto('/settings?tab=workspaces');
+	await expect(page.getByRole('heading', { name: 'AI voice' })).toBeVisible();
+}
+
+test('the AI voice is off by default; switched on it plays a sample from the learner’s key and clears its audio', async ({ page, learner }) => {
+	await learner.api.call('PUT', '/api/ai/keys/openai', { key: 'sk-fake-good-key-e2e301' });
+	await openAudioSettings(page);
+	const toggle = page.getByRole('checkbox', { name: 'Use an AI voice where there is no recording' });
+	await expect(toggle).toBeEnabled();
+	await expect(toggle).not.toBeChecked();
+	await expect(page.getByRole('combobox', { name: 'Provider' })).toHaveCount(0);
+	await expect(page.getByText(/Made by AI/)).toBeVisible();
+	await expectNoSidewaysScroll(page, 'the AI voice settings, off');
+
+	await toggle.click();
+	await expect(page.getByRole('combobox', { name: 'Provider' })).toHaveValue('openai');
+	await expect(page.getByRole('combobox', { name: 'Voice' })).toHaveValue('coral');
+	await expect(page.getByText('Only the text being spoken is sent to OpenAI, with your key. Nothing else about you or your study is sent.')).toBeVisible();
+	await expectNoSidewaysScroll(page, 'the AI voice settings, on');
+	// The switch reaches the server with the workspace's settings.
+	const ws = learner.workspaces.zh;
+	await expect.poll(() => aiVoiceSetting(learner, ws)).toMatchObject({ enabled: true, provider: 'openai' });
+
+	await page.getByRole('combobox', { name: 'Voice' }).selectOption('nova');
+	await expect.poll(() => aiVoiceSetting(learner, ws)).toMatchObject({ voice: 'nova' });
+
+	// Listen: the sample is made once with the learner's key, then the server answers it from the cache.
+	await page.getByRole('button', { name: 'Listen' }).click();
+	await expect.poll(async () => (await usage(learner)).clips).toBe(1);
+	await expect(page.getByText(/^AI audio on your server: [\d.]+ MB of 200 MB$/)).toBeVisible();
+	await expect(page.getByRole('button', { name: 'Listen' })).toBeEnabled();
+	await page.getByRole('button', { name: 'Listen' }).click();
+	await expect(page.getByRole('button', { name: 'Listen' })).toBeEnabled();
+	expect((await usage(learner)).clips).toBe(1);
+
+	await page.getByRole('button', { name: 'Clear AI audio' }).click();
+	await expect(page.getByRole('status').filter({ hasText: 'AI audio cleared.' })).toBeVisible();
+	await expect(page.getByRole('button', { name: 'Clear AI audio' })).toHaveCount(0);
+	expect((await usage(learner)).clips).toBe(0);
+});
+
+test('without a key for a provider with voices, the AI voice points to the AI settings', async ({ page, learner }) => {
+	await openAudioSettings(page);
+	await expect(page.getByText(/add an API key for a provider with voices/)).toBeVisible();
+	await expect(page.getByRole('link', { name: 'Open AI settings' })).toHaveAttribute('href', '/settings?tab=ai');
+	await expect(page.getByRole('checkbox', { name: 'Use an AI voice where there is no recording' })).toBeDisabled();
+	await expectNoSidewaysScroll(page, 'the AI voice settings without a key');
+	expect((await usage(learner)).clips).toBe(0);
+});
+
+test('a listening card on a device without a voice speaks with the AI voice', async ({ page, learner }) => {
+	await fakeVoice(page, false);
+	await learner.api.call('PUT', '/api/ai/keys/openai', { key: 'sk-fake-good-key-e2e301b' });
+	await learner.api.call('PUT', `/api/workspaces/${learner.workspaces.ja}`, { settings: { aiVoice: { enabled: true, provider: 'openai' } } });
+	await addCards(
+		learner,
+		'ja',
+		[
+			{ kind: 'vocab', written: '水', reviewedDaysAgo: 3 },
+			{ kind: 'listening', written: '水' }
+		],
+		['listening']
+	);
+	await seedRandom(page, 301);
+	await page.goto('/study');
+	const modal = page.getByRole('dialog', { name: 'Study' });
+	await expect(modal.getByRole('checkbox', { name: 'Listening' })).toBeChecked();
+	await modal.getByRole('button', { name: 'Start studying' }).click();
+	await expect(page).toHaveURL(/\/study\/session$/);
+
+	const card = page.getByRole('article', { name: /^Listen card/ });
+	const play = card.getByRole('button', { name: /^(Play the word|Play again)$/ });
+	await expect(play).toBeVisible();
+	await expect(card.getByText('No sound for this word on this device')).toHaveCount(0);
+	await play.click();
+	// The clip of the word was made with the learner's key and kept on the server.
+	await expect.poll(async () => (await usage(learner)).clips).toBeGreaterThanOrEqual(1);
+	await expectNoSidewaysScroll(page, 'the listening card with an AI voice');
+});
