@@ -277,3 +277,46 @@ read by two native-Japanese teacher agents ("Sato", "Tanaka"). No must-fix. Appl
   wording; not 「日数か」, which a cram over the setup's cards does not have).
 - Not applied: `study.practice.count` 「対象：カード#枚」 (Tanaka, nit); `study.session.emptyText` final 「。」 (Sato, nit,
   outside #303: left for a catalogue sweep).
+
+
+## Card browser (2026-11-30, #305)
+
+The 121 new keys of the card browser, read by two native-Japanese teacher agents ("Sato", "Tanaka"). Applied
+(orchestrator's decisions):
+
+- `panel.stability` 安定度 (Tanaka, must-fix: the glossary's FSRS term) and the glossary row 間隔 / 安定度 / 難易度.
+- `state.review` 復習（期限前） (Sato must-fix, Tanaka should-fix: 復習待ち read as due now); not Tanaka's 次の復習待ち.
+  Glossary row updated.
+- The filter noun is フィルター as on the search page (Tanaka): `filters`, `filtersCount`, `filter.clear`, every
+  `saved.*` key (`saved.none` 保存したフィルターはありません); 絞り込み stays only as the verb in `linkHint`. Not
+  Sato's 保存した条件. Glossary row updated.
+- `col.lapses`, `filter.lapses` 忘却回数 (Sato); `filter.lapsesAtLeast` 下限 (Sato; both said 最少 is wrong).
+- `filter.dueFrom` 何日後から, `filter.dueTo` 何日後まで (Sato; both said 開始日/終了日 promise a date).
+- `filter.dueHint`, `delete.text` (選択したカードは…, 削除の直後なら), `reset.text` (カード#枚が新規カードに戻り…,
+  リセットの直後なら) as Sato rewrote them (Tanaka agreed on the points).
+- `working` 処理中…{total}枚中{done}枚 (both). `selectAll` 該当する#枚を選択 (Tanaka; no one-card variant needed:
+  it reads well for 1). `tag.invalid` as a polite request (both; Sato's wording). `count` 全#枚中{shown}枚 (Sato).
+  `filter.tags` タグ（選んだものをすべて含む） (both). `basesFailed` 検索は表記だけで行います (both asked; Sato's).
+- Behaviour, all languages: `panel.days` a plural with the number; tags quoted 「{tag}」 in the toasts.
+- Not applied (one reviewer only, nits): `linkHint` 中黒 (Sato); `title`/`flashcards.title.cards`/`listLabel`
+  カード一覧, `basesLoading` 項目#件…, `count` …を表示 (Tanaka).
+- New with the #303 merge: `bulk.cram` このカードを集中練習 (#303's term).
+
+
+## Multiple daily goals (2026-11-30, #162)
+
+The 21 new and changed keys of several daily goals (`goals.name.*`, `goals.item.status`, `settings.goal.*`,
+`weekly.goal.other*`, `weekly.term.otherGoal`, `widgets.goal.*`), read by two native-Japanese teacher agents ("Sato",
+"Tanaka"). No must-fix. Applied (orchestrator's decisions):
+
+- All languages: `settings.goal.formLabel` names the main goal 「このワークスペースのメインの目標」; the section title
+  stays 「1日の目標」 (no plural in Japanese).
+- `settings.goal.othersHint` (both, should-fix): one sentence joined with が, the other goals as the subject, ホーム画面
+  (Tanaka) and 含まれません (Sato).
+- `settings.goal.duplicate` (both, should-fix): Sato's 「この対象はすでにほかの目標で設定されています。…」.
+- `settings.goal.promoted` (both): two full sentences, 「{goal}が新しいメインの目標になりました。」.
+- `settings.goal.mainHint` (Tanaka): ホーム画面.
+- `settings.goal.hint` (Sato): 「すべての目標と目標の連続記録が一時停止します。」 (bare 連続記録 is the study streak).
+- `settings.goal.noLongerCounted` (both): 「{type}（集計対象外）」 (Tanaka's shorter form).
+- `settings.goal.full` (Sato): 「目標が上限の#個に達しました。」.
+- `widgets.goal.description` (Tanaka): the glossary term 目標の連続記録.

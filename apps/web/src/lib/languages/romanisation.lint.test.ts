@@ -20,6 +20,7 @@ const RENDERERS: readonly string[] = [
 	'lib/entry/Readings.svelte',
 	'lib/entry/Sentences.svelte',
 	'lib/entry/examples/AiExamples.svelte',
+	'lib/features/flashcards/browse/BrowseList.svelte',
 	'lib/features/flashcards/cards/ClozeCard.svelte',
 	'lib/features/flashcards/cards/ListeningCard.svelte',
 	'lib/features/flashcards/cards/ReadCard.svelte',

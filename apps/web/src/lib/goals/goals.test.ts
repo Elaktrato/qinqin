@@ -1,15 +1,22 @@
 import { describe, expect, it } from 'vitest';
 import { addDays } from '../time/studyDay';
 import fixture from '../../../../../docs/contracts/goals/goal-rows.json';
+import othersFixture from '../../../../../docs/contracts/goals/goal-others.json';
 import {
 	GOALS_KEY,
 	MAX_GOAL_ENTRIES,
+	MAX_SLOT_ENTRIES,
+	MAX_SLOTS,
 	goalOn,
+	goalsOn,
 	isGoalMetric,
+	otherSlots,
 	parseGoalsRow,
 	planGoalEdit,
+	planGoalsEdit,
 	targetRange,
 	type GoalEdit,
+	type GoalsEdit,
 	type GoalsRow
 } from './goals';
 
@@ -163,5 +170,112 @@ describe('planGoalEdit', () => {
 		planGoalEdit(row, { metric: 'activity:review', target: 6 }, '2026-11-16');
 		planGoalEdit(row, { showStreak: false }, '2026-11-16');
 		expect(row).toEqual(copy);
+	});
+});
+
+type OthersCase =
+	| { name: string; op: 'goals'; day: string; row: unknown; expect: unknown }
+	| { name: string; op: 'parse'; raw: unknown; expect: unknown }
+	| { name: string; op: 'edit'; today: string; row: unknown; edit: GoalsEdit; expect: unknown }
+	| { name: string; op: 'v1edit'; today: string; row: unknown; edit: GoalEdit; expect: unknown };
+
+describe('goal-others.json (#162)', () => {
+	const all = othersFixture.cases as unknown as OthersCase[];
+	const named = <T extends OthersCase['op']>(op: T) =>
+		all.filter((c): c is Extract<OthersCase, { op: T }> => c.op === op).map((c) => [c.name, c] as const);
+
+	it('has cases of every op', () => {
+		for (const op of ['goals', 'parse', 'edit', 'v1edit'] as const) expect(named(op).length).toBeGreaterThan(0);
+	});
+
+	it.each(named('goals'))('goals: %s', (_name, c) => {
+		expect(goalsOn(rowOf(c.row), c.day)).toEqual(c.expect);
+	});
+
+	it.each(named('parse'))('parse: %s', (_name, c) => {
+		expect(parseGoalsRow(c.raw)).toEqual(c.expect);
+	});
+
+	it.each(named('edit'))('edit: %s', (_name, c) => {
+		const result = planGoalsEdit(rowOf(c.row), c.edit, c.today);
+		if (c.expect !== null && typeof c.expect === 'object' && 'error' in c.expect) expect(result).toEqual(c.expect);
+		else expect(result).toEqual({ row: c.expect });
+	});
+
+	it.each(named('v1edit'))('v1 edit: %s', (_name, c) => {
+		expect(planGoalEdit(rowOf(c.row), c.edit, c.today)).toEqual(c.expect);
+	});
+});
+
+describe('planGoalsEdit', () => {
+	const today = '2026-11-30';
+	const base = (others: unknown[]) =>
+		rowOf({ version: 1, history: [{ from: '2026-11-01', metric: 'activity:review', target: 50 }], others });
+
+	it('refuses a new slot id that is not free', () => {
+		const row = base([{ id: 'b', history: [{ from: '2026-11-20', metric: 'flashcards:new', target: 10 }] }]);
+		const add = (id: string): GoalsEdit => ({ add: { metric: 'activity:read', target: 5 }, id });
+		expect(() => planGoalsEdit(row, add('b'), today)).toThrow(RangeError);
+		expect(() => planGoalsEdit(row, add('primary'), today)).toThrow(RangeError);
+		expect(() => planGoalsEdit(row, add(''), today)).toThrow(RangeError);
+		expect(() => planGoalsEdit(row, add('x'.repeat(65)), today)).toThrow(RangeError);
+		expect(planGoalsEdit(row, add('c'), today)).toHaveProperty('row');
+	});
+
+	it('throws on a newer row and an invalid goal', () => {
+		expect(() => planGoalsEdit('newer', { remove: 'b' }, today)).toThrow();
+		expect(() => planGoalsEdit(base([]), { add: { metric: 'flashcards:new', target: 0 }, id: 'b' }, today)).toThrow(RangeError);
+	});
+
+	it(`keeps at most ${MAX_SLOT_ENTRIES} entries of a slot, dropping the oldest`, () => {
+		const history = Array.from({ length: MAX_SLOT_ENTRIES }, (_, i) => ({
+			from: addDays('2026-01-01', i),
+			metric: 'flashcards:new' as const,
+			target: i + 1
+		}));
+		const result = planGoalsEdit(base([{ id: 'b', history }]), { set: { metric: 'flashcards:new', target: 999 }, id: 'b' }, today);
+		const slot = otherSlots((result as { row: GoalsRow }).row)[0];
+		expect(slot.history).toHaveLength(MAX_SLOT_ENTRIES);
+		expect(slot.history[0]).toEqual(history[1]);
+		expect(slot.history.at(-1)).toEqual({ from: today, metric: 'flashcards:new', target: 999 });
+	});
+
+	it(`keeps at most ${MAX_SLOTS} slots: the retired slot with the oldest last change goes first`, () => {
+		const retired = (id: string, end: string) => ({
+			id,
+			history: [
+				{ from: '2026-01-01', metric: 'flashcards:new', target: 1 },
+				{ from: end, metric: null, target: null }
+			]
+		});
+		const others = [
+			...Array.from({ length: MAX_SLOTS - 2 }, (_, i) => retired(`r${i}`, addDays('2026-06-01', i))),
+			retired('old', '2026-02-01'),
+			// No goal today but one ahead: not retired.
+			{ id: 'ahead', history: [{ from: '2026-12-05', metric: 'activity:read', target: 3 }] }
+		];
+		const result = planGoalsEdit(base(others), { add: { metric: 'activity:journal', target: 1 }, id: 'new' }, today);
+		const ids = otherSlots((result as { row: GoalsRow }).row).map((s) => s.id);
+		expect(ids).toHaveLength(MAX_SLOTS);
+		expect(ids).not.toContain('old');
+		expect(ids).toContain('ahead');
+		expect(ids.at(-1)).toBe('new');
+	});
+
+	it('does not mutate its input', () => {
+		const row = base([{ id: 'b', history: [{ from: '2026-11-20', metric: 'flashcards:new', target: 10 }] }]);
+		const copy = structuredClone(row);
+		planGoalsEdit(row, { makePrimary: 'b' }, today);
+		planGoalsEdit(row, { remove: 'primary' }, today);
+		planGoalsEdit(row, { set: { metric: 'flashcards:new', target: 3 }, id: 'b' }, today);
+		expect(row).toEqual(copy);
+	});
+
+	it('an old client editing the primary keeps every other goal (round trip through parse)', () => {
+		const row = base([{ id: 'b', history: [{ from: '2026-11-20', metric: 'flashcards:new', target: 10 }] }]);
+		const written = planGoalEdit(row, null, today)!;
+		expect(goalsOn(rowOf(JSON.parse(JSON.stringify(written))), today)).toEqual([
+			{ id: 'b', metric: 'flashcards:new', target: 10 }
+		]);
 	});
 });

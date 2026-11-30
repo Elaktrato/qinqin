@@ -3,6 +3,7 @@ import { t, type MessageKey } from '$lib/i18n';
 
 export type FlashcardsRoute =
 	| { view: 'list' }
+	| { view: 'cards' }
 	| { view: 'deck'; deckId: string }
 	| { view: 'settings'; deckId: string }
 	| { view: 'system-level'; packId: string; level: string }
@@ -23,6 +24,7 @@ export function parseFlashcardsRoute(rest: string): FlashcardsRoute {
 	} catch {
 		return LIST;
 	}
+	if (parts.length === 1 && parts[0] === 'cards') return { view: 'cards' };
 	if (parts.length === 2 && parts[0] === 'deck') return { view: 'deck', deckId: parts[1] };
 	if (parts.length === 3 && parts[0] === 'deck' && parts[2] === 'settings') {
 		return { view: 'settings', deckId: parts[1] };
@@ -56,6 +58,8 @@ export function flashcardsHref(route: FlashcardsRoute): string {
 	switch (route.view) {
 		case 'list':
 			return '/flashcards';
+		case 'cards':
+			return '/flashcards/cards';
 		case 'deck':
 			return `/flashcards/deck/${enc(route.deckId)}`;
 		case 'settings':
@@ -69,6 +73,7 @@ export function flashcardsHref(route: FlashcardsRoute): string {
 
 const VIEW_TITLES: Record<FlashcardsRoute['view'], MessageKey> = {
 	list: 'flashcards.title.decks',
+	cards: 'flashcards.title.cards',
 	deck: 'flashcards.title.deck',
 	settings: 'flashcards.title.settings',
 	'system-level': 'flashcards.title.levelDeck',

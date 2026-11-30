@@ -1105,6 +1105,8 @@
         "reviews": [],
         "merged": 1
       }
-    }
+    },
+    {"name": "tags of the survivor and its duplicates are joined (#305)", "note": "the survivor's tags first, then each duplicate's new ones, compared case-insensitively", "cards": [{"id": "01HZZZ0000000000000000000F", "kind": "vocab", "entryId": 9, "deckIds": ["general"], "createdAt": "2026-01-02T00:00:00Z", "tags": ["Verbs", "leech"]}, {"id": "01HZZZ0000000000000000000E", "kind": "vocab", "entryId": 9, "deckIds": ["general"], "createdAt": "2026-01-01T00:00:00Z", "tags": ["verbs"]}], "reviews": [], "expect": {"cards": [{"id": "01HZZZ0000000000000000000E", "kind": "vocab", "entryId": 9, "deckIds": ["general"], "createdAt": "2026-01-01T00:00:00Z", "tags": ["verbs", "leech"]}], "reviews": [], "merged": 1}},
+    {"name": "the latest reset of the survivor and its duplicates wins (#305)", "cards": [{"id": "01HZZZ0000000000000000000H", "kind": "vocab", "entryId": 10, "deckIds": ["general"], "createdAt": "2026-01-02T00:00:00Z", "reset": {"at": "2026-11-30T10:00:00Z"}}, {"id": "01HZZZ0000000000000000000G", "kind": "vocab", "entryId": 10, "deckIds": ["general"], "createdAt": "2026-01-01T00:00:00Z", "reset": {"at": "2026-11-20T10:00:00Z"}}], "reviews": [], "expect": {"cards": [{"id": "01HZZZ0000000000000000000G", "kind": "vocab", "entryId": 10, "deckIds": ["general"], "createdAt": "2026-01-01T00:00:00Z", "reset": {"at": "2026-11-30T10:00:00Z"}}], "reviews": [], "merged": 1}}
   ]
 }

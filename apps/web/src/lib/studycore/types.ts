@@ -184,6 +184,21 @@ export interface StudyCard {
 	 * (docs/contracts/study/suspend.json); read and written by suspend.ts.
 	 */
 	suspended?: Suspension;
+	/**
+	 * The card's tags (#305), one word each; absent without any. Stored as the
+	 * row's `extra.tags` (docs/contracts/study/card-browser.json; tags.ts).
+	 */
+	tags?: string[];
+	/**
+	 * Set once the card's schedule was reset (#305): its reviews up to `at` no
+	 * longer count for it. Stored as the row's `extra.reset` (reset.ts).
+	 */
+	reset?: CardReset;
+}
+
+/** A card's reset (#305): the instant its schedule started over. */
+export interface CardReset {
+	at: string;
 }
 
 /** A card's suspension (#302): when, and why (`manual`, `leech` (#66), or a newer client's reason as read). */

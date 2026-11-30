@@ -36,6 +36,7 @@ export const ROW_FAMILIES: readonly RowFamily[] = [
 	{ key: 'goals:workspace', prefix: false, scope: 'workspace' },
 	{ key: 'study-setup', prefix: false, scope: 'workspace' },
 	{ key: 'study-plan', prefix: false, scope: 'workspace' },
+	{ key: 'card-filters', prefix: false, scope: 'workspace' },
 	{ key: 'vacation:', prefix: true, scope: 'user-global' },
 	{ key: 'home-layout', prefix: false, scope: 'user-global' },
 	{ key: 'activity-view', prefix: false, scope: 'user-global' },

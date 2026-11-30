@@ -264,7 +264,7 @@ describe('StudySettings limits wording', () => {
 describe('StudySettings daily goal', () => {
 	it('has the daily goal section above the vacation section', async () => {
 		setup();
-		const goal = await screen.findByRole('heading', { name: 'Daily goal' });
+		const goal = await screen.findByRole('heading', { name: 'Daily goals' });
 		const vacation = screen.getByRole('heading', { name: 'Vacation' });
 		expect(goal.compareDocumentPosition(vacation) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
 	});

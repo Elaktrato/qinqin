@@ -13,6 +13,7 @@
 // replaces it. A row of another workspace is not this view's business.
 
 import { canonicalCards } from './canonical';
+import { applyResets } from './reset';
 import { DEFAULT_W, resolveState, type ParamSet } from './fsrsParams';
 import type { DeckSettings } from './deckSettings';
 import type { LimitPair } from './limits';
@@ -447,7 +448,10 @@ export function withQueued(events: readonly StudyEvent[], queued: readonly Study
  * the course events (#222) and the mistake-notebook marks (#227).
  */
 export function historyOf(workspaceId: number, data: StudyData, events: readonly StudyEvent[]): StudyHistory {
-	const { cards, reviews, merged } = canonicalCards(data.cards, reviewsOf(workspaceId, events));
+	const canonical = canonicalCards(data.cards, reviewsOf(workspaceId, events));
+	const { cards, merged } = canonical;
+	// A reset card's earlier reviews leave it (#305, reset.ts); EXP and streaks still count them.
+	const reviews = applyResets(cards, canonical.reviews);
 	const courseEvents = events.filter((event) => event?.workspaceId === workspaceId && event.type === COURSE_EVENT);
 	return { ...data, cards, reviews, merged, grammarRuns: grammarRunsOf(workspaceId, events), drillAnswers: drillAnswersOf(workspaceId, events), practice: practiceOf(workspaceId, events), courseSteps: courseStepsOf(workspaceId, events), courseEvents, notebookMarks: notebookMarksOf(workspaceId, events) };
 }

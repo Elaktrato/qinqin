@@ -5,9 +5,7 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## #135 — listening cards; unknown card kinds are skipped, never refused (contract 60)
-
-Renumber on merge: 58 (#305) and 59 (#162) are on parallel branches.
+## #135 — listening cards; unknown card kinds are skipped, never refused (contract 61)
 
 - **New card kind `listening`** (`cards/README.md` "Listening"; last in kind order, opt-in per deck after `reverse` and
   `cloze`): the front plays the word, the learner recalls its meaning, self-graded; EXP 10, never mastery; buries and
@@ -28,6 +26,34 @@ Renumber on merge: 58 (#305) and 59 (#162) are on parallel branches.
   card and deck settings naming a foreign kind are readable and write it back unchanged (`expect.kept`).
 - **`backup/study-rows.json`**: the codec carries foreign kinds (the `bogus` skip kind is now kept; a kind that is
   not a kind token stays `unreadable`).
+
+## #162 — multiple daily goals per workspace (contract 59)
+
+- **`goals:workspace` gains the member `others`** (`goals/README.md` "Other goals"): up to 5 goals per workspace on
+  a day, the primary goal (`history`, unchanged) plus goal slots `{id, history}` with the same history rules. The
+  row stays `version: 1`: a client that knows only the primary keeps showing it, its streak and flowers, and
+  writes `others` back verbatim (unknown top-level keys were always kept). Nothing is migrated.
+- **New fixture `goals/goal-others.json`** (rule `goals/goal-others`): reading the slots (unreadable ones kept in
+  place), the goals of a day, and the edits `add`, `set`, `remove` (removing the primary promotes the first other
+  goal) and `makePrimary` (a swap from today), with the refusals `full`, `duplicate` and `unknown`; 100 entries
+  per slot, 20 slots.
+- The primary goal alone drives the ring, the goal streak, the heatmap flower and the weekly summary's goal line
+  (owner, option C); other goals have no streak. Stats → Week adds one line per other goal.
+- No route, no server code: the row is a keyed row and travels through sync, backup, restore and account delete
+  verbatim (pinned by `server/internal/backup/goals_test.go`).
+
+## #305 — card browser: tags, reset, the filter query, saved filters (contract 58)
+
+- **New fixture `study/card-browser.json`** (rule `study/card-browser`; study README "Card browser"): card tags as the
+  client member `extra.tags` (one word each, 1–40 characters, case-insensitive, at most 20); the reset mark
+  `extra.reset = {at}` (the card's reviews up to `at` stop counting for it: new again; EXP, streaks and the heatmap
+  keep them); lapses (Again after a card's first review; #66 counts the same); the filter query of the browser's
+  address and of saved filters (parameters, canonical form, matching, sorting); the saved filters row. The server
+  stores both members verbatim (no typed member, no route change for them).
+- **`study/canonical.json`**: merged duplicates take the union of the tags and the latest reset.
+- **`keyed/families.json`**: new workspace family `card-filters` (saved card filters).
+- **`POST /api/entries/bases`** (`decks/README.md`): optional `"with": ["glosses", "levels"]` adds `glosses` and
+  `levels` to every row; without it nothing changes, unknown names are ignored.
 
 ## #303 — review ahead and cram: practice events (contract 57)
 

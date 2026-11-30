@@ -1,0 +1,201 @@
+{
+  "version": 1,
+  "rule": "study/card-browser",
+  "members": {"tags": "extra.tags", "reset": "extra.reset"},
+  "tagLimits": {"maxLength": 40, "maxPerCard": 20},
+  "tags": {
+    "parse": [
+      {"name": "a list of tags", "value": ["leech", "verbs"], "expect": ["leech", "verbs"]},
+      {"name": "tags are trimmed and NFC", "value": [" verbs ", "café"], "expect": ["verbs", "café"]},
+      {"name": "the first spelling wins over a case-insensitive repeat", "value": ["Verbs", "verbs", "VERBS"], "expect": ["Verbs"]},
+      {"name": "a tag with whitespace inside is dropped", "value": ["two words", "ok"], "expect": ["ok"]},
+      {"name": "empty, too long and non-string items are dropped", "value": ["", "  ", 5, null, "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "ok"], "expect": ["ok"]},
+      {"name": "forty characters are allowed", "value": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "expect": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"]},
+      {"name": "at most twenty are read", "value": ["t1", "t2", "t3", "t4", "t5", "t6", "t7", "t8", "t9", "t10", "t11", "t12", "t13", "t14", "t15", "t16", "t17", "t18", "t19", "t20", "t21"], "expect": ["t1", "t2", "t3", "t4", "t5", "t6", "t7", "t8", "t9", "t10", "t11", "t12", "t13", "t14", "t15", "t16", "t17", "t18", "t19", "t20"]},
+      {"name": "a string is no list", "value": "leech", "expect": []},
+      {"name": "an object is no list", "value": {"leech": true}, "expect": []},
+      {"name": "null is no list", "value": null, "expect": []}
+    ],
+    "normalize": [
+      {"name": "a plain tag", "input": "leech", "expect": "leech"},
+      {"name": "trimmed", "input": "  hard  ", "expect": "hard"},
+      {"name": "full-width letters stay as typed (NFC only)", "input": "Ａ", "expect": "Ａ"},
+      {"name": "a Chinese tag", "input": "动词", "expect": "动词"},
+      {"name": "whitespace inside is refused", "input": "two words", "expect": null},
+      {"name": "an ideographic space inside is refused", "input": "a　b", "expect": null},
+      {"name": "empty is refused", "input": "   ", "expect": null},
+      {"name": "41 characters are refused", "input": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "expect": null}
+    ],
+    "add": [
+      {"name": "a new tag goes last", "tags": ["a"], "tag": "b", "expect": ["a", "b"]},
+      {"name": "a tag already there in another case changes nothing", "tags": ["Leech"], "tag": "leech", "expect": ["Leech"]},
+      {"name": "a card with twenty tags takes no more", "tags": ["t1", "t2", "t3", "t4", "t5", "t6", "t7", "t8", "t9", "t10", "t11", "t12", "t13", "t14", "t15", "t16", "t17", "t18", "t19", "t20"], "tag": "t21", "expect": ["t1", "t2", "t3", "t4", "t5", "t6", "t7", "t8", "t9", "t10", "t11", "t12", "t13", "t14", "t15", "t16", "t17", "t18", "t19", "t20"]}
+    ],
+    "remove": [
+      {"name": "removing ignores case", "tags": ["Leech", "verbs"], "tag": "leech", "expect": ["verbs"]},
+      {"name": "removing a tag that is not there changes nothing", "tags": ["verbs"], "tag": "leech", "expect": ["verbs"]}
+    ],
+    "write": [
+      {
+        "name": "tags are written and the rest of extra is kept",
+        "card": {"id": "c-vocab-1201", "kind": "vocab", "entryId": 1201, "deckIds": ["general"], "createdAt": "2026-11-10T08:00:00Z", "tags": ["leech", "verbs"]},
+        "stored": {"later": 1},
+        "expect": {"id": "c-vocab-1201", "kind": "vocab", "entryId": 1201, "written": null, "entryKind": null, "sentenceId": null, "skipKinds": [], "deckIds": ["general"], "createdAt": "2026-11-10T08:00:00Z", "extra": {"later": 1, "tags": ["leech", "verbs"]}}
+      },
+      {
+        "name": "a card without tags drops a readable list",
+        "card": {"id": "c-vocab-1201", "kind": "vocab", "entryId": 1201, "deckIds": ["general"], "createdAt": "2026-11-10T08:00:00Z"},
+        "stored": {"tags": ["leech"]},
+        "expect": {"id": "c-vocab-1201", "kind": "vocab", "entryId": 1201, "written": null, "entryKind": null, "sentenceId": null, "skipKinds": [], "deckIds": ["general"], "createdAt": "2026-11-10T08:00:00Z", "extra": {}}
+      },
+      {
+        "name": "a value that is not a list is not ours to remove",
+        "card": {"id": "c-vocab-1201", "kind": "vocab", "entryId": 1201, "deckIds": ["general"], "createdAt": "2026-11-10T08:00:00Z"},
+        "stored": {"tags": "leech"},
+        "expect": {"id": "c-vocab-1201", "kind": "vocab", "entryId": 1201, "written": null, "entryKind": null, "sentenceId": null, "skipKinds": [], "deckIds": ["general"], "createdAt": "2026-11-10T08:00:00Z", "extra": {"tags": "leech"}}
+      }
+    ]
+  },
+  "reset": {
+    "parse": [
+      {"name": "a reset", "value": {"at": "2026-11-30T10:00:00Z"}, "expect": {"at": "2026-11-30T10:00:00Z"}},
+      {"name": "other members are ignored", "value": {"at": "2026-11-30T10:00:00+09:00", "by": "x"}, "expect": {"at": "2026-11-30T10:00:00+09:00"}},
+      {"name": "a bad time is no reset", "value": {"at": "2026-11-30"}, "expect": null},
+      {"name": "a bare time is no reset", "value": "2026-11-30T10:00:00Z", "expect": null},
+      {"name": "true is no reset", "value": true, "expect": null}
+    ],
+    "write": [
+      {
+        "name": "a reset is written with the suspension and tags",
+        "card": {"id": "c-vocab-1201", "kind": "vocab", "entryId": 1201, "deckIds": ["general"], "createdAt": "2026-11-10T08:00:00Z", "suspended": {"at": "2026-11-29T10:00:00Z", "reason": "manual"}, "tags": ["verbs"], "reset": {"at": "2026-11-30T10:00:00Z"}},
+        "stored": {},
+        "expect": {"id": "c-vocab-1201", "kind": "vocab", "entryId": 1201, "written": null, "entryKind": null, "sentenceId": null, "skipKinds": [], "deckIds": ["general"], "createdAt": "2026-11-10T08:00:00Z", "extra": {"suspended": {"at": "2026-11-29T10:00:00Z", "reason": "manual"}, "tags": ["verbs"], "reset": {"at": "2026-11-30T10:00:00Z"}}}
+      },
+      {
+        "name": "a card without a reset drops a readable one (undo, a re-added id)",
+        "card": {"id": "c-vocab-1201", "kind": "vocab", "entryId": 1201, "deckIds": ["general"], "createdAt": "2026-11-10T08:00:00Z"},
+        "stored": {"reset": {"at": "2026-11-30T10:00:00Z"}, "later": true},
+        "expect": {"id": "c-vocab-1201", "kind": "vocab", "entryId": 1201, "written": null, "entryKind": null, "sentenceId": null, "skipKinds": [], "deckIds": ["general"], "createdAt": "2026-11-10T08:00:00Z", "extra": {"later": true}}
+      },
+      {
+        "name": "a reset this version cannot read is kept",
+        "card": {"id": "c-vocab-1201", "kind": "vocab", "entryId": 1201, "deckIds": ["general"], "createdAt": "2026-11-10T08:00:00Z"},
+        "stored": {"reset": 3},
+        "expect": {"id": "c-vocab-1201", "kind": "vocab", "entryId": 1201, "written": null, "entryKind": null, "sentenceId": null, "skipKinds": [], "deckIds": ["general"], "createdAt": "2026-11-10T08:00:00Z", "extra": {"reset": 3}}
+      }
+    ],
+    "history": [
+      {
+        "name": "reviews up to the reset leave the card; later ones stay",
+        "cards": [{"id": "c-vocab-1", "kind": "vocab", "entryId": 1, "deckIds": ["general"], "createdAt": "2026-11-01T00:00:00Z", "reset": {"at": "2026-11-20T12:00:00Z"}}],
+        "reviews": [
+          {"id": "r1", "cardId": "c-vocab-1", "ts": "2026-11-10T09:00:00Z", "grade": 3},
+          {"id": "r2", "cardId": "c-vocab-1", "ts": "2026-11-20T12:00:00Z", "grade": 1},
+          {"id": "r3", "cardId": "c-vocab-1", "ts": "2026-11-21T09:00:00Z", "grade": 3}
+        ],
+        "expect": {"counted": ["r3"], "detached": ["r1", "r2"]}
+      },
+      {
+        "name": "a reset compares instants, not text",
+        "cards": [{"id": "c-vocab-1", "kind": "vocab", "entryId": 1, "deckIds": ["general"], "createdAt": "2026-11-01T00:00:00Z", "reset": {"at": "2026-11-20T21:00:00+09:00"}}],
+        "reviews": [
+          {"id": "r1", "cardId": "c-vocab-1", "ts": "2026-11-20T11:59:59Z", "grade": 3},
+          {"id": "r2", "cardId": "c-vocab-1", "ts": "2026-11-20T12:00:01Z", "grade": 3}
+        ],
+        "expect": {"counted": ["r2"], "detached": ["r1"]}
+      },
+      {
+        "name": "other cards' reviews are untouched",
+        "cards": [
+          {"id": "c-vocab-1", "kind": "vocab", "entryId": 1, "deckIds": ["general"], "createdAt": "2026-11-01T00:00:00Z", "reset": {"at": "2026-11-20T12:00:00Z"}},
+          {"id": "c-vocab-2", "kind": "vocab", "entryId": 2, "deckIds": ["general"], "createdAt": "2026-11-01T00:00:00Z"}
+        ],
+        "reviews": [
+          {"id": "r1", "cardId": "c-vocab-2", "ts": "2026-11-10T09:00:00Z", "grade": 3},
+          {"id": "r2", "cardId": "c-vocab-1", "ts": "2026-11-10T09:00:00Z", "grade": 3}
+        ],
+        "expect": {"counted": ["r1"], "detached": ["r2"]}
+      }
+    ]
+  },
+  "lapses": [
+    {"name": "no reviews", "grades": [], "expect": 0},
+    {"name": "an Again on the first review is no lapse", "grades": [1, 3, 3], "expect": 0},
+    {"name": "each later Again is a lapse", "grades": [3, 1, 3, 1, 1, 4], "expect": 3},
+    {"name": "only reviews after a reset count (the first one after it is the first)", "grades": [1, 3], "expect": 0}
+  ],
+  "query": {
+    "now": "2026-11-30T12:00:00Z",
+    "today": "2026-11-30",
+    "decks": [{"id": "general", "name": "General"}, {"id": "d1", "name": "Animals"}, {"id": "d2", "name": "Verbs"}],
+    "parse": [
+      {"name": "nothing is everything, newest first", "search": "", "expect": {"q": "", "decks": [], "kinds": [], "states": [], "due": null, "lapses": null, "levels": [], "tags": [], "sort": "added", "dir": "desc"}, "canonical": ""},
+      {"name": "a full query in another order", "search": "?tag=leech&state=due&deck=d2&deck=d1&q=%20Hao%20&kind=vocab&due=-3..7&lapses=8&level=HSK%202.0%3A1&sort=due&dir=asc", "expect": {"q": "Hao", "decks": ["d1", "d2"], "kinds": ["vocab"], "states": ["due"], "due": {"from": -3, "to": 7}, "lapses": 8, "levels": ["HSK 2.0:1"], "tags": ["leech"], "sort": "due", "dir": "asc"}, "canonical": "q=Hao&deck=d1&deck=d2&kind=vocab&state=due&due=-3..7&lapses=8&level=HSK+2.0%3A1&tag=leech&sort=due&dir=asc"},
+      {"name": "unknown values and parameters are dropped", "search": "?kind=poem&state=sleepy&sort=colour&dir=up&lapses=0&due=a..b&card=c-vocab-1&x=1", "expect": {"q": "", "decks": [], "kinds": [], "states": [], "due": null, "lapses": null, "levels": [], "tags": [], "sort": "added", "dir": "desc"}, "canonical": ""},
+      {"name": "repeats count once; states and kinds keep their own order", "search": "?state=suspended&state=new&state=new&kind=cloze&kind=vocab", "expect": {"q": "", "decks": [], "kinds": ["vocab", "cloze"], "states": ["new", "suspended"], "due": null, "lapses": null, "levels": [], "tags": [], "sort": "added", "dir": "desc"}, "canonical": "kind=vocab&kind=cloze&state=new&state=suspended"},
+      {"name": "an open end of the due range", "search": "?due=..0", "expect": {"q": "", "decks": [], "kinds": [], "states": [], "due": {"from": null, "to": 0}, "lapses": null, "levels": [], "tags": [], "sort": "added", "dir": "desc"}, "canonical": "due=..0"},
+      {"name": "a tag is normalised and repeats in another case count once", "search": "?tag=%20Leech&tag=leech", "expect": {"q": "", "decks": [], "kinds": [], "states": [], "due": null, "lapses": null, "levels": [], "tags": ["Leech"], "sort": "added", "dir": "desc"}, "canonical": "tag=Leech"},
+      {"name": "the direction defaults to descending", "search": "?sort=lapses", "expect": {"q": "", "decks": [], "kinds": [], "states": [], "due": null, "lapses": null, "levels": [], "tags": [], "sort": "lapses", "dir": "desc"}, "canonical": "sort=lapses"}
+    ],
+    "rows": [
+      {"id": "c-vocab-1", "kind": "vocab", "entryId": 1, "written": "你好", "readings": [{"value": "nǐ hǎo", "plain": "ni hao"}], "glosses": ["hello", "hi"], "levels": ["HSK 2.0:1"], "deckIds": ["d1"], "tags": [], "suspended": false, "buried": false, "schedule": {"due": "2026-11-29T08:00:00Z", "state": 2}, "lastReview": "2026-11-19T08:00:00Z", "lapses": 0, "createdAt": "2026-11-01T00:00:00Z"},
+      {"id": "c-sentence-1", "kind": "sentence", "entryId": 1, "written": "你好", "readings": [{"value": "nǐ hǎo", "plain": "ni hao"}], "glosses": ["hello", "hi"], "levels": ["HSK 2.0:1"], "deckIds": ["d1"], "tags": ["leech"], "suspended": false, "buried": true, "schedule": {"due": "2026-12-03T08:00:00Z", "state": 2}, "lastReview": "2026-11-28T08:00:00Z", "lapses": 9, "createdAt": "2026-11-02T00:00:00Z"},
+      {"id": "c-vocab-2", "kind": "vocab", "entryId": 2, "written": "猫", "readings": [{"value": "māo", "plain": "mao"}], "glosses": ["cat"], "levels": [], "deckIds": ["d1", "d2"], "tags": ["Animals"], "suspended": true, "buried": false, "schedule": {"due": "2026-11-20T08:00:00Z", "state": 2}, "lastReview": "2026-11-10T08:00:00Z", "lapses": 2, "createdAt": "2026-11-03T00:00:00Z"},
+      {"id": "c-vocab-3", "kind": "vocab", "entryId": 3, "written": "跑", "readings": [{"value": "pǎo", "plain": "pao"}], "glosses": ["to run"], "levels": ["HSK 2.0:2"], "deckIds": ["d2"], "tags": [], "suspended": false, "buried": false, "schedule": null, "lastReview": null, "lapses": 0, "createdAt": "2026-11-04T00:00:00Z"},
+      {"id": "c-writing-3", "kind": "writing", "entryId": 3, "written": "跑", "readings": [], "glosses": [], "levels": ["HSK 2.0:2"], "deckIds": ["general"], "tags": [], "suspended": false, "buried": false, "schedule": {"due": "2026-11-30T12:30:00Z", "state": 1}, "lastReview": "2026-11-30T12:20:00Z", "lapses": 1, "createdAt": "2026-11-05T00:00:00Z"}
+    ],
+    "match": [
+      {"name": "everything", "search": "", "expect": ["c-writing-3", "c-vocab-3", "c-vocab-2", "c-sentence-1", "c-vocab-1"]},
+      {"name": "text in the written form", "search": "?q=%E7%8C%AB", "expect": ["c-vocab-2"]},
+      {"name": "text in a reading ignores case", "search": "?q=MAO", "expect": ["c-vocab-2"]},
+      {"name": "text in a reading with tone marks", "search": "?q=n%C7%90", "expect": ["c-sentence-1", "c-vocab-1"]},
+      {"name": "text in a gloss", "search": "?q=run", "expect": ["c-vocab-3"]},
+      {"name": "a deck: any of", "search": "?deck=d2&deck=general", "expect": ["c-writing-3", "c-vocab-3", "c-vocab-2"]},
+      {"name": "a kind", "search": "?kind=sentence", "expect": ["c-sentence-1"]},
+      {"name": "new", "search": "?state=new", "expect": ["c-vocab-3"]},
+      {"name": "learning", "search": "?state=learning", "expect": ["c-writing-3"]},
+      {"name": "due: due now and not suspended", "search": "?state=due", "expect": ["c-vocab-1"]},
+      {"name": "review: in review, not yet due, not suspended", "search": "?state=review", "expect": ["c-sentence-1"]},
+      {"name": "suspended", "search": "?state=suspended", "expect": ["c-vocab-2"]},
+      {"name": "buried", "search": "?state=buried", "expect": ["c-sentence-1"]},
+      {"name": "states: any of", "search": "?state=new&state=suspended", "expect": ["c-vocab-3", "c-vocab-2"]},
+      {"name": "due by today, overdue included (suspended cards too)", "search": "?due=..0", "expect": ["c-writing-3", "c-vocab-2", "c-vocab-1"]},
+      {"name": "due in the next days", "search": "?due=1..7", "expect": ["c-sentence-1"]},
+      {"name": "overdue by at least five days", "search": "?due=..-5", "expect": ["c-vocab-2"]},
+      {"name": "lapses at least N", "search": "?lapses=2", "expect": ["c-vocab-2", "c-sentence-1"]},
+      {"name": "a level", "search": "?level=HSK%202.0%3A2", "expect": ["c-writing-3", "c-vocab-3"]},
+      {"name": "a tag ignores case", "search": "?tag=animals", "expect": ["c-vocab-2"]},
+      {"name": "tags: all of", "search": "?tag=leech&tag=animals", "expect": []},
+      {"name": "filters combine", "search": "?deck=d1&state=due&state=review&q=hello", "expect": ["c-sentence-1", "c-vocab-1"]}
+    ],
+    "sort": [
+      {"name": "added, oldest first", "search": "?sort=added&dir=asc", "expect": ["c-vocab-1", "c-sentence-1", "c-vocab-2", "c-vocab-3", "c-writing-3"]},
+      {"name": "due ascending, cards without a schedule last", "search": "?sort=due&dir=asc", "expect": ["c-vocab-2", "c-vocab-1", "c-writing-3", "c-sentence-1", "c-vocab-3"]},
+      {"name": "due descending, cards without a schedule still last", "search": "?sort=due&dir=desc", "expect": ["c-sentence-1", "c-writing-3", "c-vocab-1", "c-vocab-2", "c-vocab-3"]},
+      {"name": "lapses descending, ties by id", "search": "?sort=lapses", "expect": ["c-sentence-1", "c-vocab-2", "c-writing-3", "c-vocab-1", "c-vocab-3"]},
+      {"name": "interval (due minus last review) ascending", "search": "?sort=interval&dir=asc", "expect": ["c-writing-3", "c-sentence-1", "c-vocab-1", "c-vocab-2", "c-vocab-3"]},
+      {"name": "last review descending", "search": "?sort=last&dir=desc", "expect": ["c-writing-3", "c-sentence-1", "c-vocab-1", "c-vocab-2", "c-vocab-3"]},
+      {"name": "kind in kind order", "search": "?sort=kind&dir=asc", "expect": ["c-vocab-1", "c-vocab-2", "c-vocab-3", "c-sentence-1", "c-writing-3"]},
+      {"name": "deck by the name of its first deck by name", "search": "?sort=deck&dir=asc", "expect": ["c-sentence-1", "c-vocab-1", "c-vocab-2", "c-writing-3", "c-vocab-3"]},
+      {"name": "reading by code point", "search": "?sort=reading&dir=asc", "expect": ["c-vocab-2", "c-sentence-1", "c-vocab-1", "c-vocab-3", "c-writing-3"]},
+      {"name": "level, cards without one last", "search": "?sort=level&dir=asc", "expect": ["c-sentence-1", "c-vocab-1", "c-vocab-3", "c-writing-3", "c-vocab-2"]},
+      {"name": "tags, cards without one last", "search": "?sort=tags&dir=asc", "expect": ["c-vocab-2", "c-sentence-1", "c-vocab-1", "c-vocab-3", "c-writing-3"]},
+      {"name": "written by code point", "search": "?sort=written&dir=asc", "expect": ["c-sentence-1", "c-vocab-1", "c-vocab-2", "c-vocab-3", "c-writing-3"]}
+    ]
+  },
+  "savedFilters": {
+    "key": "card-filters",
+    "scope": "workspace",
+    "limits": {"maxFilters": 30, "maxName": 60, "maxId": 64},
+    "parse": [
+      {"name": "named filters, their queries in canonical form", "data": {"filters": [{"id": "f1", "name": " Leeches ", "query": "lapses=8&tag=leech"}, {"id": "f2", "name": "Due verbs", "query": "?state=due&deck=d2"}]}, "expect": [{"id": "f1", "name": "Leeches", "query": "lapses=8&tag=leech"}, {"id": "f2", "name": "Due verbs", "query": "deck=d2&state=due"}]},
+      {"name": "entries without an id or a name are skipped", "data": {"filters": [{"name": "x", "query": ""}, {"id": "f1", "name": "  ", "query": ""}, {"id": "f2", "name": "ok", "query": ""}, "f3"]}, "expect": [{"id": "f2", "name": "ok", "query": ""}]},
+      {"name": "an id off [A-Za-z0-9_-] or longer than 64 is skipped", "data": {"filters": [{"id": "a b", "name": "x", "query": ""}, {"id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "name": "y", "query": ""}]}, "expect": []},
+      {"name": "a repeated id or a name repeated in another case keeps the first", "data": {"filters": [{"id": "f1", "name": "Due", "query": "state=due"}, {"id": "f1", "name": "Other", "query": ""}, {"id": "f2", "name": "due", "query": ""}]}, "expect": [{"id": "f1", "name": "Due", "query": "state=due"}]},
+      {"name": "a name longer than 60 characters is cut to 60", "data": {"filters": [{"id": "f1", "name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "query": ""}]}, "expect": [{"id": "f1", "name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "query": ""}]},
+      {"name": "a query that is not a string is the empty query", "data": {"filters": [{"id": "f1", "name": "All", "query": 5}]}, "expect": [{"id": "f1", "name": "All", "query": ""}]},
+      {"name": "anything but an object with a list is no filters", "data": [1, 2], "expect": []},
+      {"name": "null is no filters", "data": null, "expect": []}
+    ]
+  }
+}

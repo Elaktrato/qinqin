@@ -238,3 +238,18 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font names stay as they are.
 | lemmatizer rules | Lemmatisierungsregeln | |
 | study reminder (mail) | die Lernerinnerung; abbestellen = unsubscribe | |
 | access token columns | Zugriff / Aktionen / Ablauf / Zuletzt genutzt; Expires after = Gültig für | |
+
+## Card browser (#305)
+
+| English | German | Note |
+|---|---|---|
+| card browser / Browse cards | Karten durchsuchen (page title: Karten) | the page lists every card of the workspace |
+| tag (on a card) | der Tag, die Tags; taggen | German Anki/AnkiDroid mostly say „Schlagwörter“; we keep „Tag“ for brevity (common in German apps; „Stichwort“ is taken: headword). One word per tag; a learner's tag in running text in „…“ |
+| reset the schedule | den Zeitplan zurücksetzen | the card starts over as a new card; reviews stay |
+| filter / saved filter / clear filters | der Filter / gespeicherter Filter / Filter zurücksetzen | |
+| learning / in review (card states in the card browser) | In Lernphase / In Wiederholung | due stays „fällig“; the short „Lernen“ stays the stats label |
+| buried until tomorrow | bis morgen zurückgestellt | bury = zurückstellen |
+| interval | das Intervall | |
+| lapses (filter legend) | Wie oft vergessen (column: Vergessen; count: „3× vergessen“) | |
+| cram these cards (#303 hook in the browser) | Diese Karten pauken | |
+| stability / difficulty (FSRS) | die Stabilität / die Schwierigkeit | |

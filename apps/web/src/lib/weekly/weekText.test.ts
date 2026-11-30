@@ -181,6 +181,7 @@ describe('summaryLines', () => {
 		mature: { value: 2, previous: 1 },
 		characters: null,
 		goal: { met: 2, of: 6 },
+		otherGoals: [],
 		allVacation: false,
 		nothingToCompare: false,
 		...over
@@ -209,6 +210,23 @@ describe('summaryLines', () => {
 		expect(lines[8]).toMatchObject({ value: '2', comparison: '1 more than the week before' });
 		expect(lines[9]).toMatchObject({ value: '3', comparison: '2 fewer than the week before' });
 		expect(lines[10]).toMatchObject({ value: 'Daily goal met on 2 of 6 days', comparison: null });
+	});
+
+	it('adds one line per other goal after the daily goal on the page, none in the compact layout (#162)', () => {
+		const s = summary({
+			otherGoals: [
+				{ id: 'b', metric: 'flashcards:new', target: 10, met: 3, of: 5 },
+				{ id: 'c', metric: 'activity:drill', target: 4, met: 0, of: 0 }
+			]
+		});
+		const lines = summaryLines(s, [drill], null, false);
+		expect(lines.slice(-3).map((l) => [l.id, l.term, l.value])).toEqual([
+			['goal', 'Daily goal', 'Daily goal met on 2 of 6 days'],
+			['goal-b', 'Goal: 10 new cards', 'Met on 3 of 5 days'],
+			['goal-c', 'Goal: 4 drill', 'No goal days to count']
+		]);
+		expect(summaryLines({ ...s, inProgress: true }, [drill], null, false).at(-2)?.value).toBe('Met on 3 of 5 days so far');
+		expect(summaryLines(s, [drill], null, true).some((l) => l.id.startsWith('goal-'))).toBe(false);
 	});
 
 	it('leaves out comparisons with nothing to compare or offline', () => {
@@ -244,7 +262,7 @@ describe('characters unavailable', () => {
 	it('keeps the row with the offline text', () => {
 		const s = {
 			monday: '2026-11-09', today: '2026-11-18', inProgress: false, compareThrough: '2026-11-08', rows: [], days: [], previousDays: [],
-			daysActive: { active: 0, of: 7, localOnly: false }, streak: 0, mature: null, characters: null, goal: null,
+			daysActive: { active: 0, of: 7, localOnly: false }, streak: 0, mature: null, characters: null, goal: null, otherGoals: [],
 			allVacation: false, nothingToCompare: false
 		} as WeekSummary;
 		expect(summaryLines(s, [], 'unavailable', false).find((l) => l.id === 'characters')).toEqual({

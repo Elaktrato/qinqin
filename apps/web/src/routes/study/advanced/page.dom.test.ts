@@ -25,13 +25,6 @@ vi.mock('$lib/features/flashcards/commands/decks', async (importOriginal) => ({
 	...(await importOriginal<typeof import('$lib/features/flashcards/commands/decks')>()),
 	saveDeckCardTypesForDecks: vi.fn()
 }));
-const cardManager = vi.hoisted(() => ({ props: [] as Record<string, unknown>[] }));
-vi.mock('$lib/features/flashcards/decks/CardManager.svelte', () => ({
-	default: (_anchor: unknown, props: Record<string, unknown>) => {
-		cardManager.props.push(props);
-		return {};
-	}
-}));
 
 import { fetchCharacters } from '$lib/api/characters';
 import { getFrequencyPacks } from '$lib/api/frequency';
@@ -446,11 +439,10 @@ describe('the study cache (#193)', () => {
 		await waitFor(() => expect(loadStudyData).toHaveBeenCalledTimes(2));
 	});
 
-	it("leaves the card manager's reloads to onStudyChange: one reload per change, not two", async () => {
-		cardManager.props.length = 0;
+	it('links to the card browser where the card manager was (#305)', async () => {
 		render(Page, { context: ctx.context });
-		await waitFor(() => expect(cardManager.props.length).toBeGreaterThan(0));
-		expect(cardManager.props.at(-1)?.onchanged).toBeUndefined();
+		const link = await screen.findByRole('link', { name: 'Browse cards' });
+		expect(link.getAttribute('href')).toBe('/flashcards/cards');
 	});
 });
 

@@ -6,7 +6,10 @@ import { afterEach, describe, expect, it, beforeEach } from 'vitest';
 import type { Entry, Workspace } from '$lib/api/types';
 import type { FlowItem } from '$lib/features/flashcards/session/cardFlow';
 import type { StudyCard } from '$lib/studycore/types';
-import CardManager from '$lib/features/flashcards/decks/CardManager.svelte';
+import BrowseList from '$lib/features/flashcards/browse/BrowseList.svelte';
+import { makeRow } from '$lib/features/flashcards/browse/browseRows';
+import { romanisationView } from '$lib/languages/useRomanisation';
+import { ROMANISATION_DEFAULTS } from '$lib/languages/romanisation';
 import ToneCard from '$lib/features/flashcards/cards/ToneCard.svelte';
 import CardHarness from '$lib/features/flashcards/face/testing/CardHarness.svelte';
 
@@ -30,16 +33,33 @@ afterEach(() => {
 	ctx.session.workspaces.set({ list: [], current: null });
 });
 
-describe('CardManager (the lang="zh" bug)', () => {
+describe('the card browser list (the lang="zh" bug)', () => {
 	it('a Japanese workspace tags its words ja, and the interface text has no lang of its own', async () => {
-		ctx.session.workspaces.set({ list: [workspace('ja')], current: workspace('ja') });
-		const cards: StudyCard[] = [
-			{ id: 'c-vocab-1', kind: 'vocab', entryId: 1, written: '食べる', deckIds: ['general'], createdAt: '2026-01-01T00:00:00.000Z' }
-		];
-		render(CardManager, { props: { workspaceId: 1, cards, decks: [], onchanged: async () => {} }, context: ctx.context });
+		const card: StudyCard = { id: 'c-vocab-1', kind: 'vocab', entryId: 1, written: '食べる', deckIds: ['general'], createdAt: '2026-01-01T00:00:00.000Z' };
+		const row = makeRow({ card, base: null, schedule: null, lastMs: null, lapses: 0, reviews: 0, buried: false });
+		render(BrowseList, {
+			props: {
+				rows: [row],
+				wide: false,
+				selecting: false,
+				selected: new Set<string>(),
+				language: 'ja',
+				roman: romanisationView(() => ROMANISATION_DEFAULTS),
+				dayEnv: { today: '2026-01-01', dayOf: () => '2026-01-01' },
+				deckName: () => 'General',
+				sort: 'added',
+				dir: 'desc',
+				showReading: true,
+				onsort: () => {},
+				onopen: () => {},
+				ontoggle: () => {},
+				onlongpress: () => {}
+			},
+			context: ctx.context
+		});
 		const word = screen.getByText('食べる');
 		expect(word.closest('[lang]')?.getAttribute('lang')).toBe('ja');
-		expect(screen.getByText(/Manage cards/).closest('[lang]')).toBeNull();
+		expect(screen.getByText(/Vocab/).closest('[lang]')).toBeNull();
 	});
 });
 
@@ -72,7 +92,7 @@ describe('ToneCard', () => {
 
 // Every audited component of study text takes its `lang` from lib/i18n/lang.ts (no third source).
 const AUDITED = [
-	'lib/features/flashcards/decks/CardManager.svelte',
+	'lib/features/flashcards/browse/BrowseList.svelte',
 	'lib/features/flashcards/cards/ToneCard.svelte',
 	'lib/features/flashcards/cards/VocabCard.svelte',
 	'lib/features/flashcards/cards/ReverseCard.svelte',

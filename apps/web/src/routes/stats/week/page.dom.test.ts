@@ -54,6 +54,7 @@ function view(monday: string, reviews = 12): WeekView {
 		mature: null,
 		characters: null,
 		goal: null,
+		otherGoals: [],
 		allVacation: false,
 		nothingToCompare: true
 	};

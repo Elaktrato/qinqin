@@ -12,8 +12,8 @@
 	import type { CharRow, FrequencyPack, Level } from '$lib/api/types';
 	import { useApp, useSession } from '$lib/context/context';
 	import { STATS_ID, featureKnownOff } from '$lib/features';
-	import CardManager from '$lib/features/flashcards/decks/CardManager.svelte';
 	import DeckCardTypes from '$lib/features/flashcards/decks/DeckCardTypes.svelte';
+	import { flashcardsHref } from '$lib/features/flashcards/route';
 	import { createSetupData } from '$lib/features/flashcards/setup/setupData.svelte';
 	import { hiddenTypesText, noteText } from '$lib/features/flashcards/setup/studyModalView';
 	import UnreadableRowsNotice from '$lib/features/flashcards/UnreadableRowsNotice.svelte';
@@ -515,10 +515,11 @@
 				<p class="hint"><a href="/flashcards">{t('study.decks.manage')}</a></p>
 			</Section>
 
-			{#if workspaceId !== null}
-				<!-- Its writes reach the page through onStudyChange (one reload each). -->
-				<CardManager {workspaceId} cards={data.cards} decks={allDecks} />
-			{/if}
+			<!-- Managing cards (move, suspend, tag, reset, delete) is the card browser's (#305). -->
+			<p class="hint">
+				<a href={flashcardsHref({ view: 'cards' })}>{t('flashcards.browse.link')}</a>
+				· {t('flashcards.browse.linkHint')}
+			</p>
 		{:else}
 			<Section title={t('study.level.title')} headingId="levels-heading">
 				<p class="hint">{t('study.level.intro')}</p>

@@ -262,3 +262,49 @@ read by two native-German teacher agents ("Becker", "Wolf"). No must-fix. Applie
   Zeitplanung (Becker).
 - Not applied: `study.practice.ahead` as the session tag (Wolf, nit, „acceptable“): the tag keeps the chip's word next
   to the card's kind.
+
+
+## Card browser (2026-11-30, #305)
+
+The 121 new keys of the card browser (`flashcards.browse.*`, `flashcards.title.cards`), read by two native-German
+teacher agents ("Becker", "Wolf"). Wolf's two must-fix and the shared should-fix applied (orchestrator's decisions):
+
+- Behaviour, all languages: `panel.days` is a plural with the number passed in (both: „1 Tage“ / "1 days");
+  `done.tagged` / `done.untagged` quote the tag („{tag}“; Wolf; en “{tag}”, ja 「{tag}」); the wide table's Last
+  review column is 9rem and Lapses 5.5rem, so „Zuletzt wiederholt“ and „Vergessen“ are not cut (Wolf); the phone
+  row's lapses text does not wrap (Wolf). Tests: `plurals.test.ts`.
+- `reset.text`, `delete.text` (both; Wolf must-fix): sentence-initial „Ihre …“ read as Sie next to „deinem“: „Die
+  bisherigen Wiederholungen …“, „zählen weiterhin“ (Wolf); the one form „Die Karte beginnt von vorn …“ (Becker).
+- `reset.confirm` (Becker): one form „Karte zurücksetzen“ (the panel's single card).
+- `panel.suspendedSince` (Becker): „seit dem {day}“.
+- `filter.dueHint` (both): „Tage, von heute aus gezählt: … Ein leeres Feld bedeutet: keine Grenze.“ (Becker's opening,
+  Wolf's ending).
+- `filter.tags` (both): Wolf's „Tags (Karte hat alle)“, not Becker's longer „… alle gewählten“.
+- `lapsesShort` (both): „#× vergessen“ as the glossary writes it.
+- `state.learning` (Wolf): „In Lernphase“, beside „In Wiederholung“ (kept; Becker's „In Wiederholungsphase“ nit not
+  applied).
+- `move.deck` (both): „Zieldeck“. `filter.lapses` (both): „Wie oft vergessen“. `saved.deleteNamed` (Wolf): „…“ quotes.
+- Glossary (Wolf): the Tag row says German Anki mostly writes „Schlagwörter“ and we keep „Tag“ for brevity.
+- Not applied (nits): `panel.when` „Zeitpunkt“, `filter.dueFrom` „Von Tag“, `bulk.reset` „Zeitplan zurücksetzen…“,
+  `done.moved` „ins Deck …“ (would need `flashcards.deck.moveQuestion` too) (Becker); `filter.due` „Fälligkeit“,
+  `saved.delete` „Filter löschen“ (Wolf).
+- New with the #303 merge: `bulk.cram` „Diese Karten pauken“ (#303's term).
+
+
+## Multiple daily goals (2026-11-30, #162)
+
+The 22 new and changed keys of several daily goals (`goals.name.*`, `goals.item.status`, `settings.goal.*`,
+`weekly.goal.other*`, `weekly.term.otherGoal`, `widgets.goal.*`), read by two native-German teacher agents ("Becker",
+"Wolf"). No must-fix. Applied (orchestrator's decisions):
+
+- All languages (both): `settings.goal.formLabel` names the main goal („Hauptziel dieses Arbeitsbereichs“; en "Main
+  goal of this workspace"), so a screen reader tells the forms apart; `settings.goal.title` and `widgets.goal.title`
+  plural („Tagesziele“; en "Daily goals").
+- `settings.goal.hint` (both, should-fix): the plural clause „frühere Tage behalten ihre damaligen Ziele“; the opening
+  „Tagesziele für diesen Arbeitsbereich:“ (Becker).
+- `settings.goal.duplicate` (Wolf): „Diese Aktivität zählt schon ein anderes Ziel; wähle eine andere.“
+- `settings.goal.gone` (Wolf): „… an anderer Stelle geändert oder entfernt …“.
+- `widgets.goal.description` (both): „Fortschritt bei deinen Tageszielen“.
+- `settings.goal.mainHint` (Becker): „sowie“ for the first „und“.
+- Not applied: `goals.name.studyTime` „Minuten Kartenlernen“ (Wolf, nit; it would have to change with
+  `goals.progress.studyTime`).

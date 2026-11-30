@@ -7,6 +7,8 @@
 // others count for it. Stored data is never rewritten.
 
 import { cardKey } from './reviewParse';
+import { laterReset } from './reset';
+import { mergeTags } from './tags';
 import { CARD_KINDS, type ReviewEvent, type StudyCard, type StudyCardKind } from './types';
 
 /**
@@ -73,6 +75,10 @@ function mergeInto(survivor: StudyCard, others: readonly StudyCard[]): StudyCard
 		if (merged.suspended === undefined && other.suspended !== undefined) {
 			merged.suspended = { ...other.suspended };
 		}
+		// Tags join; the latest reset wins (#305, study/card-browser.json).
+		if (other.tags !== undefined) merged.tags = mergeTags(merged.tags ?? [], other.tags);
+		const reset = laterReset(merged.reset, other.reset);
+		if (reset !== undefined) merged.reset = reset;
 	}
 	return merged;
 }
