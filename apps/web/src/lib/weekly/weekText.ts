@@ -8,6 +8,7 @@ import { t, type MessageKey } from '../i18n';
 import { formatDay, formatDayRange, formatWeekday } from '../i18n/format';
 import { formatDuration } from '../stats/readingTime';
 import { activityLabel } from '../activity/sources';
+import { goalName } from '../goals/goalText';
 import { addDays } from '../time/studyDay';
 import type { CountRow, WeekDay, WeekSummary } from './summary';
 import { previousWeek, weekOf } from './week';
@@ -149,6 +150,13 @@ export function goalText(goal: { met: number; of: number }, inProgress: boolean)
 	return inProgress ? t('weekly.goal.soFar', args) : t('weekly.goal.text', args);
 }
 
+/** otherGoalText: "Met on 3 of 5 days" for another goal's line (#162). */
+export function otherGoalText(goal: { met: number; of: number }, inProgress: boolean): string {
+	if (goal.of === 0) return t('weekly.goal.none');
+	const args = { count: goal.of, met: goal.met };
+	return inProgress ? t('weekly.goal.otherSoFar', args) : t('weekly.goal.otherText', args);
+}
+
 /** The characters row: counted, counting, failed to load (offline), or not shown. */
 export type CharactersState = { value: number; previous: number } | null | 'pending' | 'unavailable';
 
@@ -246,5 +254,10 @@ export function summaryLines(
 		lines.push(countLine('characters', t('weekly.term.characters'), { ...characters, unit: 'count' }, s.nothingToCompare, s.inProgress));
 	}
 	if (s.goal !== null) lines.push(plain('goal', t('weekly.term.goal'), goalText(s.goal, s.inProgress)));
+	// The other goals (#162), page only: the weekly goal line above counts the main goal.
+	for (const other of s.otherGoals ?? []) {
+		const term = t('weekly.term.otherGoal', { goal: goalName(other, sources) });
+		lines.push(plain(`goal-${other.id}`, term, otherGoalText(other, s.inProgress)));
+	}
 	return lines;
 }
