@@ -48,16 +48,18 @@ export function buttonState(i: ButtonInput): ButtonState {
 export async function activate(
 	player: Player,
 	i: Pick<ButtonInput, 'clips' | 'speakText' | 'deviceVoice'>,
-	lang: string
+	lang: string,
+	/** The playback rate (0.75: slow playback, #229); absent is the normal rate. */
+	rate?: number
 ): Promise<void> {
 	const speakAvailable = i.deviceVoice && !!i.speakText;
 	const speak = () =>
 		new Promise<void>((resolve) => {
-			if (!player.speak(i.speakText ?? '', lang, resolve)) resolve();
+			if (!(rate === undefined ? player.speak(i.speakText ?? '', lang, resolve) : player.speak(i.speakText ?? '', lang, resolve, rate))) resolve();
 		});
 	if (i.clips.length > 0) {
 		try {
-			await player.play(i.clips);
+			await (rate === undefined ? player.play(i.clips) : player.play(i.clips, rate));
 		} catch {
 			if (speakAvailable) await speak();
 		}

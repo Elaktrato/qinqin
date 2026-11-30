@@ -49,6 +49,13 @@ describe('device voice in the shell', () => {
 		expect(speak).toHaveBeenCalledWith({ text: '你好', lang: 'zh', rate: SPEECH_RATE });
 	});
 
+	it('slow playback (#229) speaks at 0.75 of the learner rate', async () => {
+		const speak = vi.fn(async () => ({ spoken: true }));
+		shell({ isAvailable: async () => ({ available: true }), speak });
+		await nativeSpeech()?.speak('公式', 'zh', 0.75);
+		expect(speak).toHaveBeenCalledWith({ text: '公式', lang: 'zh', rate: SPEECH_RATE * 0.75 });
+	});
+
 	it('a missing voice on speak marks the language missing', async () => {
 		shell({ isAvailable: async () => ({ available: true }), speak: vi.fn().mockRejectedValue(new Error('no voice')) });
 		const s = nativeSpeech();
