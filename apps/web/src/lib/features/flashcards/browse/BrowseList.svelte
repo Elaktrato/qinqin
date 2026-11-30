@@ -59,8 +59,8 @@
 		deck: 'minmax(6rem, 1fr)',
 		due: '6.5rem',
 		interval: '5rem',
-		lapses: '3.5rem',
-		last: '7rem',
+		lapses: '5.5rem',
+		last: '9rem',
 		level: '6rem',
 		tags: 'minmax(5rem, 1fr)'
 	};
@@ -286,7 +286,7 @@
 									</span>
 									<span class="line muted small">
 										<span class="meta">{kindLabel(row.card.kind)} · {decksOf(row)}</span>
-										{#if row.lapses > 0}<span>{t('flashcards.browse.lapsesShort', { count: row.lapses })}</span>{/if}
+										{#if row.lapses > 0}<span class="nowrap">{t('flashcards.browse.lapsesShort', { count: row.lapses })}</span>{/if}
 										{#if row.suspended}<span class="flag">{t('flashcards.browse.state.suspended')}</span>{/if}
 									</span>
 								</button>
@@ -461,6 +461,10 @@
 
 	.small {
 		font-size: 0.85rem;
+	}
+
+	.nowrap {
+		white-space: nowrap;
 	}
 
 	.flag {

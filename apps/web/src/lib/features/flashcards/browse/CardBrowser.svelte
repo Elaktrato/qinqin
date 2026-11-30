@@ -32,6 +32,10 @@
 	import FilterPanel from './FilterPanel.svelte';
 	import { buildRows, cardFacts, rowBaseOf, type BrowseRow, type RowBase } from './browseRows';
 	import { cardHistory } from './cardHistory';
+	import { cramSelection } from './cram';
+	import { searchTextAfter } from './searchText';
+	import { saveConfig } from '../session/session';
+	import { here } from '$lib/routing/here';
 	import { doneText } from './browseView';
 	import { activeFilters, filterRows, parseQuery, rowState, writeQuery, type BrowseQuery, type QueryEnv, type SortKey } from './query';
 	import {
@@ -144,17 +148,31 @@
 	}
 
 	function setQuery(next: BrowseQuery): void {
+		sentQ = next.q;
 		void goto(hrefOf(next, openId), { replaceState: true, keepFocus: true, noScroll: true });
 	}
 
 	// The search field: the address follows after a short pause.
 	let text = $state(untrack(() => parseQuery(page.url.searchParams).q));
+	// The text this page last wrote to the address: anything else came from Back, Forward or a saved filter.
+	let sentQ = untrack(() => parseQuery(page.url.searchParams).q);
 	let searchTimer: ReturnType<typeof setTimeout> | undefined;
 	function onSearch(value: string): void {
 		text = value;
 		clearTimeout(searchTimer);
 		searchTimer = setTimeout(() => setQuery({ ...query, q: value }), 200);
 	}
+	$effect(() => {
+		const urlQ = query.q;
+		untrack(() => {
+			const next = searchTextAfter(urlQ, sentQ, text);
+			if (next !== text) {
+				clearTimeout(searchTimer);
+				text = next;
+			}
+			sentQ = urlQ;
+		});
+	});
 
 	function sortBy(key: SortKey): void {
 		setQuery({ ...query, sort: key, dir: query.sort === key && query.dir === 'asc' ? 'desc' : 'asc' });
@@ -282,6 +300,13 @@
 		}
 	}
 
+	/** Cram these cards (#303): a practice session over exactly the selection; Done comes back here. */
+	function cram(): void {
+		if (chosen.length === 0) return;
+		saveConfig(cramSelection(chosen, here()));
+		void goto('/study/session');
+	}
+
 	// The dialogs of the bulk bar.
 	let dialog = $state<DialogKind | null>(null);
 	let dialogOpen = $state(false);
@@ -403,8 +428,8 @@
 		const filter = saved.find((f) => f.id === id);
 		if (filter === undefined) return;
 		const next = parseQuery(filter.query);
-		text = next.q;
 		setQuery(next);
+		text = next.q;
 	}
 
 	async function storeSaved(next: SavedFilter[]): Promise<boolean> {
@@ -540,6 +565,7 @@
 					<Button disabled={busy} onclick={() => openDialog('reset')}>{t('flashcards.browse.bulk.reset')}</Button>
 					<Button disabled={busy} onclick={() => openDialog('tag')}>{t('flashcards.browse.bulk.addTag')}</Button>
 					<Button disabled={busy || chosenTags.length === 0} onclick={() => openDialog('untag')}>{t('flashcards.browse.bulk.removeTag')}</Button>
+					<Button disabled={busy} onclick={cram}>{t('flashcards.browse.bulk.cram')}</Button>
 					<Button tone="danger" disabled={busy} onclick={() => openDialog('delete')}>{t('flashcards.browse.bulk.delete')}</Button>
 				</div>
 			{/if}

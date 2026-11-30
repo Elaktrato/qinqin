@@ -62,6 +62,8 @@
 
 	const reading = $derived(roman.text(row.reading, language));
 	const days = (n: number): string => formatNumber(n, { maximumFractionDigits: 1 });
+	/** A day count for a plural message: one decimal, as the number it is (1 day, 1.5 days). */
+	const dayCount = (n: number): number => Math.round(n * 10) / 10;
 </script>
 
 <div class="panel">
@@ -145,7 +147,7 @@
 			{/if}
 			{#if row.schedule !== null}
 				<dt>{t('flashcards.browse.panel.stability')}</dt>
-				<dd>{t('flashcards.browse.panel.days', { days: days(row.schedule.stability) })}</dd>
+				<dd>{t('flashcards.browse.panel.days', { count: dayCount(row.schedule.stability) })}</dd>
 				<dt>{t('flashcards.browse.panel.difficulty')}</dt>
 				<dd>{days(row.schedule.difficulty)}</dd>
 			{/if}
