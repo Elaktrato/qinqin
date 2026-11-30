@@ -289,7 +289,7 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font/licence names stay as they are. Pu
 | English | Japanese | Note |
 |---|---|---|
 | leech / leeches | リーチ | Anki JP; the view and the filter: リーチ, リーチのみ |
-| the tag “leech” | 「leech」タグ | the stored tag value stays English in 「」; 「leech」タグを付ける |
-| lapse (in the leech settings) | 忘却 (threshold label: リーチとみなす忘却回数; option: #回) | a lapse is もう一度 on a card already reviewed |
-| tag it and suspend it | 「leech」タグを付けて出題を停止する | suspend = 出題停止 (#302) |
+| the tag “leech” | タグ「leech」 | the stored tag value stays English in 「」, after タグ as in flashcards.browse.done.tagged; タグ「leech」を付ける |
+| lapse (in the leech settings) | 忘却 (threshold label: リーチとみなす忘却回数; option: #回; a total: これまでに#回忘れました) | a lapse is もう一度 on a 復習済み card; the next session in settings text: 次の学習セッション |
+| tag it and suspend it | タグ「leech」を付けて出題を停止する | suspend = 出題停止 (#302) |
 | cards (count) | カード#枚 | as the rest of the catalogue |
