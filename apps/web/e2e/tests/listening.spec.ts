@@ -30,7 +30,8 @@ async function fakeVoice(page: Page, withVoice: boolean): Promise<void> {
 			getVoices: () => voices,
 			speak(u: Utterance) {
 				spoken.push(u.text);
-				setTimeout(() => u.onend?.(), 20);
+				// Ends on the next microtask: asynchronous like a real voice, without a timer (conventions.spec).
+				queueMicrotask(() => u.onend?.());
 			},
 			cancel() {},
 			pause() {},
