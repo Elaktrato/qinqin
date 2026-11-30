@@ -5,14 +5,14 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## #76 — focus sessions from weak characters and leeches (contract 62, renumber on merge)
+## #76 — focus sessions from weak characters and leeches (contract 62)
 
 - **New fixture `study/focus.json`** (rule `study/focus`; study README "Focus sessions"): the weak characters (the
   map's strength below 80, weakest first, tie by code point) and what a focus session plans: reviewed, not suspended,
   not buried cards of the chosen card types from every deck; for `weak` the weakest card of each word that contains a
   weak character (one card per word), for `leeches` the leeches (#66), weakest first; the first `size` (10, 20, 50,
   100; leeches also all), shuffled with the session seed. The answers are ordinary `review` events. No route, row or
-  event change: the server stores nothing new.
+  event change: the server stores nothing new. Contract 62 while #229 (dictation, 63) runs in parallel: renumber on merge.
 
 ## #135 — listening cards; unknown card kinds are skipped, never refused (contract 61)
 
