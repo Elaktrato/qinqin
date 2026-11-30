@@ -5,6 +5,21 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #66 — leeches: the per-user policy, the leech mark, the Leeches filter (contract 60)
+
+- **New fixture `study/leeches.json`** (rule `study/leeches`; study README "Leeches"): the learner's policy in the
+  user-global keyed row `leech-policy` `{"version": 1, "threshold": 2-99, "action": "tag" | "suspend" | "off"}` (no row
+  or a bad one: 8 and `tag`; an unknown action reads as `tag`; unknown members kept on write); the client member
+  `extra.leech = {at, lapses}` of a card row (the rule acted at that many lapses; never shown); when the rule acts (at
+  the threshold without a mark or with a mark older than the card's reset, then every `ceil(threshold / 2)` further
+  lapses); what acting writes (the tag `leech`, the mark, with `suspend` a suspension of reason `leech` unless already
+  suspended); what counts as a leech (tagged `leech` or suspended for `leech`). Lapses are `card-browser.json`'s:
+  practice answers (#303) never count. The server stores the member and the row verbatim (no route change).
+- **`study/card-browser.json`**: the filter query gains `leech=1` (the Leeches filter), written after `lapses`; every
+  parsed query has `leech` (false without it).
+- **`study/canonical.json`**: merged duplicates take the leech mark with more lapses (equal: the later one).
+- **`keyed/families.json`**: new user-global family `leech-policy`.
+
 ## #162 — multiple daily goals per workspace (contract 59)
 
 - **`goals:workspace` gains the member `others`** (`goals/README.md` "Other goals"): up to 5 goals per workspace on

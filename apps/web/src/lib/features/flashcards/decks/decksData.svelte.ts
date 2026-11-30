@@ -15,6 +15,7 @@ import type { DeckSettings } from '$lib/studycore/deckSettings';
 import { loadStudyHistory } from '$lib/studycore/data';
 import { activeWeights } from '$lib/studycore/readModel';
 import type { Deck, ReviewEvent, StudyCard } from '$lib/studycore/types';
+import type { LeechPolicy } from '$lib/studycore/leech';
 import { addDays } from '$lib/time/studyDay';
 import { contextForData } from '$lib/studycore/currentContext';
 import type { StudyContext } from '$lib/studycore/studyContext';
@@ -31,6 +32,8 @@ export interface DecksSnapshot {
 	index: ScheduleIndex;
 	/** Entries the learner marked known (#68). */
 	known: number[];
+	/** The learner's leech policy (#66); absent without a row (the default). */
+	leechPolicy?: LeechPolicy;
 	now: Date;
 	ctx: StudyContext;
 	addDays: typeof addDays;
@@ -80,6 +83,7 @@ export function createDecksData(session: Session) {
 				weights,
 				index: scheduleIndex(data.cards, data.reviews, weights, ctx.clock),
 				known: data.known ?? [],
+				...(data.leechPolicy === undefined ? {} : { leechPolicy: data.leechPolicy }),
 				now: new Date(),
 				ctx,
 				addDays

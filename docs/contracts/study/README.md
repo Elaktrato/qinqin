@@ -24,6 +24,11 @@ Fixtures:
   detaches from a card's history, lapses, the filter query (parse, canonical form, matching, sorting) and the saved
   filters row `card-filters` (see Card browser below; web: `apps/web/src/lib/features/flashcards/browse/*.contract.test.ts`;
   Go: `server/internal/study/rows/browser_contract_test.go`, the written rows decode strictly and survive the backup codec).
+- `leeches.json` — leeches (#66): the user-global keyed row `leech-policy`, the leech mark `extra.leech`, when the rule
+  acts and what it writes, what counts as a leech, the card browser's Leeches filter (see Leeches below; web:
+  `apps/web/src/lib/studycore/leech.contract.test.ts`, `apps/web/src/lib/features/flashcards/browse/leeches.contract.test.ts`;
+  Go: `server/internal/study/rows/leech_contract_test.go`, the written rows decode strictly and survive the backup codec;
+  the row: `keyed/`, `backup/leech_policy_test.go`, `cmd/qinqin/core_rows_test.go`).
 - `practice.json` — practice sessions (#303, review ahead and cram): the `practice` event (parse, write), reviews and
   practice answers read apart, what a practice session plans, EXP and the streak (see Practice sessions below; web:
   `apps/web/src/lib/studycore/practice.contract.test.ts`).
@@ -157,7 +162,7 @@ server, echoed by every client on its card writes.
 - **The filter query** (`query`): the address of the browser and the stored form of a saved filter, an
   `application/x-www-form-urlencoded` string. Parameters: `q` (text, trimmed), `deck`, `kind`, `state` (each: any of),
   `due=<from>..<to>` (whole learner days from today, either end open, at least one given), `lapses` (an integer of
-  at least 1), `level` (any of, `<scheme name>:<level name>`), `tag` (all of, normalised as above), `sort` (`added`,
+  at least 1), `leech` (`1`: the leeches, #66, "Leeches" below), `level` (any of, `<scheme name>:<level name>`), `tag` (all of, normalised as above), `sort` (`added`,
   `written`, `reading`, `kind`, `deck`, `due`, `interval`, `lapses`, `last`, `level`, `tags`; default `added`), `dir`
   (`asc`, `desc`; default `desc`). Unknown parameters and values are dropped. The **canonical form** writes the
   parameters in that order, repeats once, decks and levels by code point, kinds and states in their own order (kinds:
@@ -178,6 +183,35 @@ server, echoed by every client on its card writes.
   cut to 60 characters) are required; a repeated id or a name repeated in another case keeps the first; the query is
   read as a filter query and kept in canonical form (not a string: the empty query); at most 30 are read. Clients
   write the whole list.
+## Leeches (`leeches.json`, #66)
+
+A leech is a card the learner keeps forgetting. What happens is the learner's choice, for every workspace.
+
+- **The policy** (`policy`): the user-global keyed row `leech-policy` (`keyed/families.json`)
+  `{"version": 1, "threshold": 8, "action": "tag"}`. Read: no row, a value that is not an object, or a `version` that
+  is not an integer of at least 1 is the default (`threshold` 8, `action` `tag`); a newer version is read leniently. A
+  `threshold` that is not an integer from 2 to 99 is 8; an `action` other than `tag`, `suspend` or `off` is `tag` (a
+  newer client's action degrades to the default, never to doing nothing). Write: the stored row with `threshold` and
+  `action` replaced, every other member kept, `version` 1 unless the stored one is higher.
+- **The mark** (`mark`): the client member `extra.leech = {"at": RFC 3339, "lapses": n}` (an integer of at least 1) of
+  a card row: the rule acted on the card when it had `n` lapses. It is never shown; it keeps the rule from acting twice
+  (across devices too) and from re-tagging a card the learner cleared. Read, write and keep rules as for a suspension
+  (a card without a mark drops a readable one and keeps one this version cannot read); merged duplicates
+  (`canonical.json`) take the mark with more lapses, on a tie the later `at`.
+- **When the rule acts** (`acts`): `lapses` are `card-browser.json`'s (Again grades of review events after the card's
+  first review, after a reset only; `practice` events never count, #303). The rule acts when `action` is not `off`,
+  `lapses ≥ threshold`, and the card has no mark, or its mark is not later than the card's reset (`at` instants), or
+  `lapses ≥ mark.lapses + ceil(threshold / 2)`.
+- **Acting** (`apply`): the card gains the tag `leech` (`addTag`: nothing when it has it in any case or holds 20 tags)
+  and the mark `{at: now, lapses}`; with `suspend` also a suspension `{at: now, reason: "leech"}` unless it is already
+  suspended (a manual suspension stays manual). Clients act at the answer that reaches the threshold and, on a session
+  start or when the card browser loads, for every card the rule would act on (answers given offline, a lowered
+  threshold). Every stored row of the card's key is written.
+- **A leech** (`isLeech`): a card tagged `leech` (any case) or suspended for the reason `leech`. Removing the tag and
+  unsuspending ends it; the mark stays.
+- **The Leeches filter** (`filter`): the card browser's query parameter `leech=1` (any other value is dropped),
+  written after `lapses`; it keeps the leeches.
+
 ## Practice sessions (`practice.json`, #303)
 
 Review ahead and cram let a learner practise without changing the schedule. Their answers are study events of their

@@ -183,6 +183,16 @@ The decks list, a deck's page and Stats say how many cards are suspended. Due an
 
 Tags are one word each (up to 40 characters, at most 20 per card) and are not case-sensitive. Tags, resets and suspensions sync and are in backups. A reset is ignored by an app version older than v0.10.0.
 
+## Leeches
+
+A **leech** is a card you keep forgetting. A lapse is an **Again** on a card you had already reviewed (answers in review ahead and cram sessions never count). When a card reaches **8 lapses** it becomes a leech: by default it gets the tag `leech` and keeps coming up. The session says so under the card ("Leech: you have forgotten this card 8 times. It is tagged “leech”."), and the end of the session counts the new leeches with a **Show leeches** link.
+
+- **Settings → Study → Leeches** sets after how many lapses (3 to 20) a card is a leech and what happens then: **Tag it “leech”** (the default), **Tag it “leech” and suspend it**, or **Do nothing**. The setting is yours, for every workspace, and syncs. Cards that already have that many lapses are marked at your next study session.
+- **The card browser** has a **Leeches** entry at the top of its saved filters and **Leeches only** in its filters (next to Lapses): cards tagged `leech` or suspended as leeches. From there you can cram them, edit the word's note, unsuspend them, remove the tag or delete them.
+- A card you keep failing after you removed the tag is flagged again every 4 further lapses (half the threshold). A card whose schedule was reset starts over.
+- **Back** on the answer that made a card a leech and a grade other than Again takes the leech back.
+- **Offline**, the session still tells you; the tag (or the suspension) is written at your next online session or when you open the card browser.
+
 ## Review ahead and cram
 
 Before an exam or a trip you can practise without the extra answers changing your schedule. In the study window, **Review ahead or cram…** opens the practice choices; they use the decks (or the level) and the card types chosen there.

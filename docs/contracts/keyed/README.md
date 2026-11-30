@@ -23,6 +23,7 @@ scope; the shapes of the documents are pinned by the folder each family names (`
 | `appearance` | user-global | `themes/` |
 | `reminders` | user-global | `reminders/` |
 | `shortcuts` | user-global | `shortcuts/` |
+| `leech-policy` | user-global | `study/` |
 
 A prefix family is the prefix and at least one more character (`note:` alone is no key); any other family is the
 exact key. Keys are 1 to 512 bytes. A new family is a contract change: a line here, in `families.json`, and in

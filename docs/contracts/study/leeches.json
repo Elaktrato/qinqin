@@ -1,0 +1,112 @@
+{
+ "version": 1,
+ "rule": "study/leeches",
+ "note": "Leeches (#66): the learner's policy in the user-global keyed row `leech-policy`, the invisible leech mark `extra.leech` on a card row, when the rule acts, what acting writes, what counts as a leech, and the card browser's Leeches filter. study/README.md \"Leeches\" says the rule in words. Lapses are study/card-browser.json `lapses` (review events only; practice answers never count).",
+ "key": "leech-policy",
+ "scope": "user-global",
+ "row": {"version": 1, "threshold": 6, "action": "suspend"},
+ "policy": {
+  "default": {"threshold": 8, "action": "tag"},
+  "threshold": {"min": 2, "max": 99},
+  "actions": ["tag", "suspend", "off"],
+  "parse": [
+   {"name": "no row is the default", "data": null, "expect": {"threshold": 8, "action": "tag"}},
+   {"name": "a full row", "data": {"version": 1, "threshold": 6, "action": "suspend"}, "expect": {"threshold": 6, "action": "suspend"}},
+   {"name": "off", "data": {"version": 1, "threshold": 8, "action": "off"}, "expect": {"threshold": 8, "action": "off"}},
+   {"name": "the lowest threshold", "data": {"version": 1, "threshold": 2, "action": "tag"}, "expect": {"threshold": 2, "action": "tag"}},
+   {"name": "the highest threshold", "data": {"version": 1, "threshold": 99, "action": "tag"}, "expect": {"threshold": 99, "action": "tag"}},
+   {"name": "a threshold of 1 reads as 8", "data": {"version": 1, "threshold": 1, "action": "suspend"}, "expect": {"threshold": 8, "action": "suspend"}},
+   {"name": "a threshold over 99 reads as 8", "data": {"version": 1, "threshold": 100, "action": "tag"}, "expect": {"threshold": 8, "action": "tag"}},
+   {"name": "a threshold that is not an integer reads as 8", "data": {"version": 1, "threshold": 7.5, "action": "tag"}, "expect": {"threshold": 8, "action": "tag"}},
+   {"name": "a threshold as text reads as 8", "data": {"version": 1, "threshold": "6", "action": "tag"}, "expect": {"threshold": 8, "action": "tag"}},
+   {"name": "an action this version does not know reads as tag, never off", "data": {"version": 1, "threshold": 6, "action": "move"}, "expect": {"threshold": 6, "action": "tag"}},
+   {"name": "a missing action reads as tag", "data": {"version": 1, "threshold": 6}, "expect": {"threshold": 6, "action": "tag"}},
+   {"name": "a newer version is read leniently", "data": {"version": 2, "threshold": 10, "action": "suspend", "deck": "x"}, "expect": {"threshold": 10, "action": "suspend"}},
+   {"name": "version 0 is the default", "data": {"version": 0, "threshold": 6, "action": "suspend"}, "expect": {"threshold": 8, "action": "tag"}},
+   {"name": "no version is the default", "data": {"threshold": 6, "action": "suspend"}, "expect": {"threshold": 8, "action": "tag"}},
+   {"name": "a list is the default", "data": [6, "suspend"], "expect": {"threshold": 8, "action": "tag"}}
+  ],
+  "write": [
+   {"name": "a first write", "base": null, "policy": {"threshold": 6, "action": "suspend"}, "expect": {"version": 1, "threshold": 6, "action": "suspend"}},
+   {"name": "unknown members are kept", "base": {"version": 1, "threshold": 8, "action": "tag", "later": {"x": 1}}, "policy": {"threshold": 10, "action": "off"}, "expect": {"version": 1, "threshold": 10, "action": "off", "later": {"x": 1}}},
+   {"name": "a newer version stays", "base": {"version": 2, "threshold": 8, "action": "tag"}, "policy": {"threshold": 5, "action": "tag"}, "expect": {"version": 2, "threshold": 5, "action": "tag"}},
+   {"name": "a base that is no row is replaced", "base": "broken", "policy": {"threshold": 8, "action": "tag"}, "expect": {"version": 1, "threshold": 8, "action": "tag"}}
+  ]
+ },
+ "mark": {
+  "member": "extra.leech",
+  "parse": [
+   {"name": "a mark", "value": {"at": "2026-11-30T10:00:00Z", "lapses": 8}, "expect": {"at": "2026-11-30T10:00:00Z", "lapses": 8}},
+   {"name": "other members are ignored", "value": {"at": "2026-11-30T19:00:00+09:00", "lapses": 12, "by": "x"}, "expect": {"at": "2026-11-30T19:00:00+09:00", "lapses": 12}},
+   {"name": "zero lapses is no mark", "value": {"at": "2026-11-30T10:00:00Z", "lapses": 0}, "expect": null},
+   {"name": "lapses that are not an integer are no mark", "value": {"at": "2026-11-30T10:00:00Z", "lapses": 2.5}, "expect": null},
+   {"name": "lapses as text are no mark", "value": {"at": "2026-11-30T10:00:00Z", "lapses": "8"}, "expect": null},
+   {"name": "no time is no mark", "value": {"lapses": 8}, "expect": null},
+   {"name": "a date without a time is no mark", "value": {"at": "2026-11-30", "lapses": 8}, "expect": null},
+   {"name": "true is no mark", "value": true, "expect": null},
+   {"name": "null is no mark", "value": null, "expect": null}
+  ],
+  "write": [
+   {"name": "a mark is written and the rest of extra kept", "card": {"id": "c-vocab-1201", "kind": "vocab", "entryId": 1201, "deckIds": ["general"], "createdAt": "2026-11-10T08:00:00Z", "leech": {"at": "2026-11-30T10:00:00Z", "lapses": 8}}, "stored": {"later": 1}, "expect": {"id": "c-vocab-1201", "kind": "vocab", "entryId": 1201, "written": null, "entryKind": null, "sentenceId": null, "skipKinds": [], "deckIds": ["general"], "createdAt": "2026-11-10T08:00:00Z", "extra": {"later": 1, "leech": {"at": "2026-11-30T10:00:00Z", "lapses": 8}}}},
+   {"name": "a card without a mark drops a readable one", "card": {"id": "c-vocab-1201", "kind": "vocab", "entryId": 1201, "deckIds": ["general"], "createdAt": "2026-11-10T08:00:00Z"}, "stored": {"later": 1, "leech": {"at": "2026-11-30T10:00:00Z", "lapses": 8}}, "expect": {"id": "c-vocab-1201", "kind": "vocab", "entryId": 1201, "written": null, "entryKind": null, "sentenceId": null, "skipKinds": [], "deckIds": ["general"], "createdAt": "2026-11-10T08:00:00Z", "extra": {"later": 1}}},
+   {"name": "a mark this version cannot read is kept", "card": {"id": "c-vocab-1201", "kind": "vocab", "entryId": 1201, "deckIds": ["general"], "createdAt": "2026-11-10T08:00:00Z"}, "stored": {"leech": "yes"}, "expect": {"id": "c-vocab-1201", "kind": "vocab", "entryId": 1201, "written": null, "entryKind": null, "sentenceId": null, "skipKinds": [], "deckIds": ["general"], "createdAt": "2026-11-10T08:00:00Z", "extra": {"leech": "yes"}}},
+   {"name": "a suspended leech: tag, suspension and mark together", "card": {"id": "c-vocab-1201", "kind": "vocab", "entryId": 1201, "deckIds": ["general"], "createdAt": "2026-11-10T08:00:00Z", "suspended": {"at": "2026-11-30T10:00:00Z", "reason": "leech"}, "tags": ["leech"], "leech": {"at": "2026-11-30T10:00:00Z", "lapses": 8}}, "stored": {}, "expect": {"id": "c-vocab-1201", "kind": "vocab", "entryId": 1201, "written": null, "entryKind": null, "sentenceId": null, "skipKinds": [], "deckIds": ["general"], "createdAt": "2026-11-10T08:00:00Z", "extra": {"suspended": {"at": "2026-11-30T10:00:00Z", "reason": "leech"}, "tags": ["leech"], "leech": {"at": "2026-11-30T10:00:00Z", "lapses": 8}}}}
+  ]
+ },
+ "acts": {
+  "refire": "ceil(threshold / 2)",
+  "cases": [
+   {"name": "7 lapses: not yet", "policy": {"threshold": 8, "action": "tag"}, "card": {"id": "c-vocab-1201", "kind": "vocab", "entryId": 1201, "deckIds": ["general"], "createdAt": "2026-11-10T08:00:00Z"}, "lapses": 7, "expect": false},
+   {"name": "the eighth lapse makes a leech", "policy": {"threshold": 8, "action": "tag"}, "card": {"id": "c-vocab-1201", "kind": "vocab", "entryId": 1201, "deckIds": ["general"], "createdAt": "2026-11-10T08:00:00Z"}, "lapses": 8, "expect": true},
+   {"name": "more lapses without a mark (answers given offline): a leech", "policy": {"threshold": 8, "action": "tag"}, "card": {"id": "c-vocab-1201", "kind": "vocab", "entryId": 1201, "deckIds": ["general"], "createdAt": "2026-11-10T08:00:00Z"}, "lapses": 11, "expect": true},
+   {"name": "off never acts", "policy": {"threshold": 8, "action": "off"}, "card": {"id": "c-vocab-1201", "kind": "vocab", "entryId": 1201, "deckIds": ["general"], "createdAt": "2026-11-10T08:00:00Z"}, "lapses": 30, "expect": false},
+   {"name": "a lower threshold", "policy": {"threshold": 5, "action": "suspend"}, "card": {"id": "c-vocab-1201", "kind": "vocab", "entryId": 1201, "deckIds": ["general"], "createdAt": "2026-11-10T08:00:00Z"}, "lapses": 5, "expect": true},
+   {"name": "marked at 8: not again at 8", "policy": {"threshold": 8, "action": "tag"}, "card": {"id": "c-vocab-1201", "kind": "vocab", "entryId": 1201, "deckIds": ["general"], "createdAt": "2026-11-10T08:00:00Z", "leech": {"at": "2026-11-30T10:00:00Z", "lapses": 8}}, "lapses": 8, "expect": false},
+   {"name": "marked at 8: not again at 11", "policy": {"threshold": 8, "action": "tag"}, "card": {"id": "c-vocab-1201", "kind": "vocab", "entryId": 1201, "deckIds": ["general"], "createdAt": "2026-11-10T08:00:00Z", "leech": {"at": "2026-11-30T10:00:00Z", "lapses": 8}}, "lapses": 11, "expect": false},
+   {"name": "marked at 8: again at 12 (half the threshold later)", "policy": {"threshold": 8, "action": "tag"}, "card": {"id": "c-vocab-1201", "kind": "vocab", "entryId": 1201, "deckIds": ["general"], "createdAt": "2026-11-10T08:00:00Z", "leech": {"at": "2026-11-30T10:00:00Z", "lapses": 8}}, "lapses": 12, "expect": true},
+   {"name": "threshold 5: half is rounded up (marked at 5, 7 lapses)", "policy": {"threshold": 5, "action": "tag"}, "card": {"id": "c-vocab-1201", "kind": "vocab", "entryId": 1201, "deckIds": ["general"], "createdAt": "2026-11-10T08:00:00Z", "leech": {"at": "2026-11-30T10:00:00Z", "lapses": 5}}, "lapses": 7, "expect": false},
+   {"name": "threshold 5: half is rounded up (marked at 5, 8 lapses)", "policy": {"threshold": 5, "action": "tag"}, "card": {"id": "c-vocab-1201", "kind": "vocab", "entryId": 1201, "deckIds": ["general"], "createdAt": "2026-11-10T08:00:00Z", "leech": {"at": "2026-11-30T10:00:00Z", "lapses": 5}}, "lapses": 8, "expect": true},
+   {"name": "a mark from before the card's reset is ignored", "policy": {"threshold": 8, "action": "tag"}, "card": {"id": "c-vocab-1201", "kind": "vocab", "entryId": 1201, "deckIds": ["general"], "createdAt": "2026-11-10T08:00:00Z", "reset": {"at": "2026-11-25T10:00:00Z"}, "leech": {"at": "2026-11-20T10:00:00Z", "lapses": 8}}, "lapses": 8, "expect": true},
+   {"name": "a mark from after the card's reset counts", "policy": {"threshold": 8, "action": "tag"}, "card": {"id": "c-vocab-1201", "kind": "vocab", "entryId": 1201, "deckIds": ["general"], "createdAt": "2026-11-10T08:00:00Z", "reset": {"at": "2026-11-25T10:00:00Z"}, "leech": {"at": "2026-11-28T10:00:00Z", "lapses": 8}}, "lapses": 9, "expect": false},
+   {"name": "a card the learner tagged by hand is still marked", "policy": {"threshold": 8, "action": "tag"}, "card": {"id": "c-vocab-1201", "kind": "vocab", "entryId": 1201, "deckIds": ["general"], "createdAt": "2026-11-10T08:00:00Z", "tags": ["Leech"]}, "lapses": 8, "expect": true},
+   {"name": "a manually suspended card is still marked", "policy": {"threshold": 8, "action": "suspend"}, "card": {"id": "c-vocab-1201", "kind": "vocab", "entryId": 1201, "deckIds": ["general"], "createdAt": "2026-11-10T08:00:00Z", "suspended": {"at": "2026-11-30T10:00:00Z", "reason": "manual"}}, "lapses": 8, "expect": true},
+   {"name": "a mark below a raised threshold waits for the threshold", "policy": {"threshold": 12, "action": "tag"}, "card": {"id": "c-vocab-1201", "kind": "vocab", "entryId": 1201, "deckIds": ["general"], "createdAt": "2026-11-10T08:00:00Z", "leech": {"at": "2026-11-30T10:00:00Z", "lapses": 8}}, "lapses": 11, "expect": false},
+   {"name": "a raised threshold acts at the threshold or the step, whichever is later", "policy": {"threshold": 12, "action": "tag"}, "card": {"id": "c-vocab-1201", "kind": "vocab", "entryId": 1201, "deckIds": ["general"], "createdAt": "2026-11-10T08:00:00Z", "leech": {"at": "2026-11-30T10:00:00Z", "lapses": 8}}, "lapses": 14, "expect": true}
+  ]
+ },
+ "apply": [
+  {"name": "tag: the tag and the mark", "policy": {"threshold": 8, "action": "tag"}, "card": {"id": "c-vocab-1201", "kind": "vocab", "entryId": 1201, "deckIds": ["general"], "createdAt": "2026-11-10T08:00:00Z"}, "lapses": 8, "at": "2026-11-30T10:00:00Z", "expect": {"id": "c-vocab-1201", "kind": "vocab", "entryId": 1201, "deckIds": ["general"], "createdAt": "2026-11-10T08:00:00Z", "tags": ["leech"], "leech": {"at": "2026-11-30T10:00:00Z", "lapses": 8}}},
+  {"name": "suspend: the tag, the mark and a leech suspension", "policy": {"threshold": 8, "action": "suspend"}, "card": {"id": "c-vocab-1201", "kind": "vocab", "entryId": 1201, "deckIds": ["general"], "createdAt": "2026-11-10T08:00:00Z"}, "lapses": 8, "at": "2026-11-30T10:00:00Z", "expect": {"id": "c-vocab-1201", "kind": "vocab", "entryId": 1201, "deckIds": ["general"], "createdAt": "2026-11-10T08:00:00Z", "suspended": {"at": "2026-11-30T10:00:00Z", "reason": "leech"}, "tags": ["leech"], "leech": {"at": "2026-11-30T10:00:00Z", "lapses": 8}}},
+  {"name": "suspend: a manual suspension stays manual", "policy": {"threshold": 8, "action": "suspend"}, "card": {"id": "c-vocab-1201", "kind": "vocab", "entryId": 1201, "deckIds": ["general"], "createdAt": "2026-11-10T08:00:00Z", "suspended": {"at": "2026-11-29T10:00:00Z", "reason": "manual"}}, "lapses": 8, "at": "2026-11-30T10:00:00Z", "expect": {"id": "c-vocab-1201", "kind": "vocab", "entryId": 1201, "deckIds": ["general"], "createdAt": "2026-11-10T08:00:00Z", "suspended": {"at": "2026-11-29T10:00:00Z", "reason": "manual"}, "tags": ["leech"], "leech": {"at": "2026-11-30T10:00:00Z", "lapses": 8}}},
+  {"name": "flagged again: no second tag in any case, the mark moves on", "policy": {"threshold": 8, "action": "tag"}, "card": {"id": "c-vocab-1201", "kind": "vocab", "entryId": 1201, "deckIds": ["general"], "createdAt": "2026-11-10T08:00:00Z", "tags": ["verbs", "Leech"], "leech": {"at": "2026-11-20T10:00:00Z", "lapses": 8}}, "lapses": 12, "at": "2026-11-30T10:00:00Z", "expect": {"id": "c-vocab-1201", "kind": "vocab", "entryId": 1201, "deckIds": ["general"], "createdAt": "2026-11-10T08:00:00Z", "tags": ["verbs", "Leech"], "leech": {"at": "2026-11-30T10:00:00Z", "lapses": 12}}},
+  {"name": "a card with 20 tags gets the mark only", "policy": {"threshold": 8, "action": "tag"}, "card": {"id": "c-vocab-1201", "kind": "vocab", "entryId": 1201, "deckIds": ["general"], "createdAt": "2026-11-10T08:00:00Z", "tags": ["t0", "t1", "t2", "t3", "t4", "t5", "t6", "t7", "t8", "t9", "t10", "t11", "t12", "t13", "t14", "t15", "t16", "t17", "t18", "t19"]}, "lapses": 8, "at": "2026-11-30T10:00:00Z", "expect": {"id": "c-vocab-1201", "kind": "vocab", "entryId": 1201, "deckIds": ["general"], "createdAt": "2026-11-10T08:00:00Z", "tags": ["t0", "t1", "t2", "t3", "t4", "t5", "t6", "t7", "t8", "t9", "t10", "t11", "t12", "t13", "t14", "t15", "t16", "t17", "t18", "t19"], "leech": {"at": "2026-11-30T10:00:00Z", "lapses": 8}}}
+ ],
+ "isLeech": [
+  {"name": "tagged leech", "card": {"id": "c-vocab-1201", "kind": "vocab", "entryId": 1201, "deckIds": ["general"], "createdAt": "2026-11-10T08:00:00Z", "tags": ["leech"]}, "expect": true},
+  {"name": "tagged in another case", "card": {"id": "c-vocab-1201", "kind": "vocab", "entryId": 1201, "deckIds": ["general"], "createdAt": "2026-11-10T08:00:00Z", "tags": ["LEECH"]}, "expect": true},
+  {"name": "suspended for the leech reason, tag removed", "card": {"id": "c-vocab-1201", "kind": "vocab", "entryId": 1201, "deckIds": ["general"], "createdAt": "2026-11-10T08:00:00Z", "suspended": {"at": "2026-11-30T10:00:00Z", "reason": "leech"}}, "expect": true},
+  {"name": "suspended by hand", "card": {"id": "c-vocab-1201", "kind": "vocab", "entryId": 1201, "deckIds": ["general"], "createdAt": "2026-11-10T08:00:00Z", "suspended": {"at": "2026-11-30T10:00:00Z", "reason": "manual"}}, "expect": false},
+  {"name": "only the mark (the learner removed the tag)", "card": {"id": "c-vocab-1201", "kind": "vocab", "entryId": 1201, "deckIds": ["general"], "createdAt": "2026-11-10T08:00:00Z", "leech": {"at": "2026-11-30T10:00:00Z", "lapses": 8}}, "expect": false},
+  {"name": "nothing", "card": {"id": "c-vocab-1201", "kind": "vocab", "entryId": 1201, "deckIds": ["general"], "createdAt": "2026-11-10T08:00:00Z"}, "expect": false}
+ ],
+ "filter": {
+  "param": "leech",
+  "parse": [
+   {"name": "the Leeches filter", "search": "?leech=1", "leech": true, "canonical": "leech=1"},
+   {"name": "any other value is dropped", "search": "?leech=yes&leech=0", "leech": false, "canonical": ""},
+   {"name": "it is written after lapses, before level", "search": "?tag=verbs&leech=1&lapses=8&level=HSK%202.0%3A1", "leech": true, "canonical": "lapses=8&leech=1&level=HSK+2.0%3A1&tag=verbs"}
+  ],
+  "rows": [
+   {"id": "c-1", "tags": [], "suspended": null, "lapses": 9, "createdAt": "2026-11-01T00:00:00Z"},
+   {"id": "c-2", "tags": ["leech"], "suspended": null, "lapses": 8, "createdAt": "2026-11-02T00:00:00Z"},
+   {"id": "c-3", "tags": [], "suspended": "leech", "lapses": 7, "createdAt": "2026-11-03T00:00:00Z"},
+   {"id": "c-4", "tags": ["Leech"], "suspended": "leech", "lapses": 12, "createdAt": "2026-11-04T00:00:00Z"},
+   {"id": "c-5", "tags": [], "suspended": "manual", "lapses": 10, "createdAt": "2026-11-05T00:00:00Z"}
+  ],
+  "match": [
+   {"name": "leeches: tagged or suspended as a leech, newest first", "search": "?leech=1", "expect": ["c-4", "c-3", "c-2"]},
+   {"name": "suspended leeches", "search": "?leech=1&state=suspended", "expect": ["c-4", "c-3"]},
+   {"name": "leeches by lapses, most first", "search": "?leech=1&sort=lapses", "expect": ["c-4", "c-2", "c-3"]}
+  ]
+ }
+}

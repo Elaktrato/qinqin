@@ -21,6 +21,7 @@
 	import AudioSettings from '$lib/settings/AudioSettings.svelte';
 	import FeedbackSettings from '$lib/settings/FeedbackSettings.svelte';
 	import HintSettings from '$lib/settings/HintSettings.svelte';
+	import LeechSettings from '$lib/settings/LeechSettings.svelte';
 	import StarterSettings from '$lib/starter/StarterSettings.svelte';
 	import VisualAidsSettings from '$lib/settings/VisualAidsSettings.svelte';
 	import RomanisationSettings from '$lib/settings/RomanisationSettings.svelte';
@@ -327,6 +328,7 @@
 				<StudyDaySettings />
 				<StudySettings />
 				<HintSettings />
+				{#if activeTab === 'study'}<LeechSettings />{/if}
 				<StarterSettings />
 				<VisualAidsSettings />
 				<RomanisationSettings />
