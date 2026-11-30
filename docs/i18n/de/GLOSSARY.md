@@ -28,10 +28,10 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font names stay as they are.
 | overdue | überfällig | |
 | new / learning / young / mature | neu / in Lernphase (short: Lernen) / jung / gefestigt | Anki DE uses „ausgereift“; „gefestigt“ says what it means for a learner (firmly learnt) and is short. As stats labels: Neu, Lernen, Jung, Gefestigt. |
 | lapse | das Vergessen (count: „vergessen“), Rückfall | Anki-like: a known card forgotten again; „3× vergessen“. |
-| review ahead (practice session, #303) | Vorziehen (label) / Wiederholungen vorziehen | the schedule stays; not „Vorauslernen“ |
+| review ahead (practice session, #303) | Vorziehen (chip and session tag only) / Wiederholungen vorziehen (links, headings, prose) | the schedule stays; not „Vorauslernen“. Bare „vorziehen“ also means „bevorzugen“: use the full form wherever no legend or hint stands next to it |
 | cram (practice session, #303) | Pauken (label) / pauken | everyday word for exam cramming, fits du |
 | practice answer (a review-ahead or cram answer) / Flashcard practice (activity) | die Übungsantwort / Kartenübungen | never „Wiederholung“: it is not one |
-| schedule (the cards' due dates) | der Wiederholungsplan | „Dein Wiederholungsplan bleibt, wie er ist.“ |
+| schedule (the cards' due dates) | der Wiederholungsplan | „Dein Wiederholungsplan bleibt, wie er ist.“ Flashcards only; a drill item's own schedule and the vacation hint stay „Zeitplan“; not „Lernplan“ (= the study plan); scheduling settings = „Zeitplanung“ |
 | Count these as real reviews | Als echte Wiederholungen zählen | |
 | suspend / unsuspend / suspended (a card out of every session, #302) | aussetzen / wieder aufnehmen / ausgesetzt | Anki DE „Aussetzen“; keeps it apart from bury = „zurückstellen“ (until tomorrow). |
 | leech | die Problemkarte | Anki DE „Lästling/Egel“ is opaque; „Problemkarte“ says what it is. (Not used in the catalogue yet.) |

@@ -236,3 +236,29 @@ agents ("Becker", "Wolf"). Two must-fixes (both teachers found both), the rest s
   Sie): „Karte wieder aufgenommen – sie erscheint nach der aktuellen Karte noch einmal.“
 - Not applied: `widgets.forecast.title` „Wiederholungsprognose“ (Becker, nit, optional); „Wiederholungsvorschau“ fits
   360 px and stays.
+
+## Review ahead and cram (2026-11-30, #303)
+
+The 32 new keys of review ahead and cram (`study.practice.*`, `study.session.practice*`, `activity.source.practice.*`),
+read by two native-German teacher agents ("Becker", "Wolf"). No must-fix. Applied (orchestrator's decisions):
+
+- Behaviour, all languages (both, should-fix/nit; Japanese and the English source the same): with „Als echte
+  Wiederholungen zählen“ on, the hints and the title still promised an unchanged schedule. The promise is now its own
+  line, `study.practice.unchanged` „Dein Wiederholungsplan bleibt, wie er ist.“, shown only while the answers are
+  practice; the title is neutral („Wiederholungen vorziehen oder pauken“, Wolf's idea, with the full form); the hints
+  lost the sentence (aheadHint takes Wolf's „die am frühesten fälligen zuerst“). Test in `StudyModal.dom.test.ts`.
+- `study.practice.fromSetup` (both): the practice view replaces the study window, so „hier gewählten“ pointed at
+  nothing, and „Nutzt …“ dropped the subject (Wolf): Wolf's „Es gelten die zuvor gewählten Decks oder die Stufe sowie
+  die Kartentypen.“
+- `study.practice.sourceSetup` (both): Becker's „Zuvor gewählte Decks oder Stufe“; not Wolf's „Gewählte Decks oder
+  Stufe“.
+- `study.practice.open` (both): bare „Vorziehen“ reads as „bevorzugen“: „Wiederholungen vorziehen oder pauken…“.
+- `study.practice.realNote` (both): „Intervalle“ as in the catalogue, the comparison with a review on the due day:
+  Wolf's wording with „weniger stark“.
+- `study.practice.sourceFailed` (Becker): „Kürzlich nicht gewusst“ (a later Gut does not undo it).
+- `study.session.practiceXp` (Becker): „Kartenübungen“, not the area name „Üben“.
+- `study.practice.cramHint` (both, nit): Becker's „Karten deiner Wahl, so oft du willst.“
+- Glossary: bare „Vorziehen“ only for the chip and the tag (both); Wiederholungsplan apart from Zeitplan / Lernplan /
+  Zeitplanung (Becker).
+- Not applied: `study.practice.ahead` as the session tag (Wolf, nit, „acceptable“): the tag keeps the chip's word next
+  to the card's kind.
