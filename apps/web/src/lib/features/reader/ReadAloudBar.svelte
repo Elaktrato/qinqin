@@ -80,7 +80,7 @@
 					{#each RATES as r (r)}<option value={String(r)}>{rateLabel(r)}</option>{/each}
 				</select>
 			</label>
-			<label class="shadowing" title={t('reader.aloud.shadowingHint')}>
+			<label class="shadowing">
 				<input
 					type="checkbox"
 					checked={player.shadowing}
@@ -89,7 +89,8 @@
 				/>
 				<span>{t('reader.aloud.shadowing')}</span>
 			</label>
-			<span class="visually-hidden" id="aloud-shadowing-hint">{t('reader.aloud.shadowingHint')}</span>
+			<!-- Visible under the switch: on a phone there is no tooltip to explain the term. -->
+			<p class="hint" id="aloud-shadowing-hint">{t('reader.aloud.shadowingHint')}</p>
 		</div>
 		{#if stateText}
 			<p class="state">{stateText}</p>
@@ -164,6 +165,13 @@
 		accent-color: var(--accent);
 	}
 
+	.hint {
+		flex-basis: 100%;
+		margin: 0;
+		font-size: var(--font-size-xs);
+		color: var(--readable-muted);
+	}
+
 	.state,
 	.problem {
 		flex-basis: 100%;
@@ -212,15 +220,6 @@
 			animation: none;
 			transform: none;
 		}
-	}
-
-	.visually-hidden {
-		position: absolute;
-		width: 1px;
-		height: 1px;
-		overflow: hidden;
-		clip-path: inset(50%);
-		white-space: nowrap;
 	}
 
 	@media (forced-colors: active) {

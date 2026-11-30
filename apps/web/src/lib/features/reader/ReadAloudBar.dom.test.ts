@@ -65,7 +65,12 @@ describe('ReadAloudBar', () => {
 		expect(onrate).toHaveBeenCalledWith(1.25);
 		const shadowing = screen.getByRole('checkbox', { name: 'Shadowing' });
 		expect(shadowing.getAttribute('aria-describedby')).toBe('aloud-shadowing-hint');
-		expect(document.getElementById('aloud-shadowing-hint')?.textContent).toBe('Pauses after each sentence so you can repeat it.');
+		const hint = document.getElementById('aloud-shadowing-hint')!;
+		expect(hint.textContent).toBe('Pauses after each sentence so you can repeat it.');
+		// Seen on a phone too: visible text, not a tooltip or hidden description.
+		expect(hint.classList.contains('visually-hidden')).toBe(false);
+		expect(hint.closest('[title]')).toBeNull();
+		expect(screen.getByText('Pauses after each sentence so you can repeat it.')).toBe(hint);
 		await fireEvent.click(shadowing);
 		expect(onshadowing).toHaveBeenCalledWith(true);
 	});
