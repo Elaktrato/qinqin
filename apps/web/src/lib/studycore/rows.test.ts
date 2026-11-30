@@ -101,6 +101,32 @@ describe('study rows contract (docs/contracts/study/rows.json)', () => {
 		expect(settingsRow({ ...s, cardTypes: [] }).cardTypes).toEqual(['flash']);
 	});
 
+	it('a vocab card with a newer client\'s skip kind, a leech mark (#66) and other extra members loses nothing on write', () => {
+		const vocab = (rowsFixture.cases as RowsCase[])[0].row;
+		const extra = {
+			leech: { at: '2026-11-30T09:00:00Z', lapses: 8 },
+			suspended: { at: '2026-11-30T09:00:00Z', reason: 'leech' },
+			futureMember: { x: 1 }
+		};
+		const row = parseRow('cards', { ...vocab, skipKinds: ['listening', 'flash'], extra }) as CardRow;
+		expect(row).not.toBeNull();
+		const card = cardOf(row);
+		expect(card.skipKinds).toEqual(['listening']);
+		expect(card.keptSkipKinds).toEqual(['flash']);
+		expect(card.leech).toEqual({ at: '2026-11-30T09:00:00Z', lapses: 8 });
+		// Moving the card (another deck) writes everything back: the foreign kind after the known ones, the mark,
+		// the suspension and the member this version does not know.
+		const written = cardRow({ ...card, deckIds: ['general', 'd2'] }, row.extra);
+		expect(written.skipKinds).toEqual(['listening', 'flash']);
+		expect(written.extra).toEqual(extra);
+		expect(parseRow('cards', { ...written, workspaceId: 7, updatedAt: '2026-11-30T10:00:00Z' })).not.toBeNull();
+		// Clearing the mark (the card is no leech any more) keeps the foreign kind.
+		const cleared = cardRow({ ...card, leech: undefined }, row.extra);
+		expect(cleared.skipKinds).toEqual(['listening', 'flash']);
+		expect(cleared.extra).not.toHaveProperty('leech');
+		expect(cleared.extra).toHaveProperty('futureMember');
+	});
+
 	it('never parses a row of an unknown collection', () => {
 		expect(parseRow('card' as StudyCollection, (rowsFixture.cases as RowsCase[])[0].row)).toBeNull();
 	});
