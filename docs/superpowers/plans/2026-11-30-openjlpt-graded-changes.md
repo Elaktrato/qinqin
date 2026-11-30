@@ -97,3 +97,21 @@ clear, and is glossed.
 
 - `docs/contracts/graded/catalogue.json`: ja-n4-party's length 242 → 239 (the fixture of `GET /api/library/graded`).
 - `server/internal/library/sources/graded/texts/REVIEW.md`: a section on this change.
+
+## After the teacher review (2026-11-30)
+
+Both teacher agents found the reworded texts natural except three sentences, and the reviewed level overrides (回 ≈ N5,
+おばあちゃん ≈ N4, 達 ≈ N5) made two glosses unnecessary. Applied:
+
+| Text | Before (first wave) | After |
+|---|---|---|
+| ja-n4-trains | 日本の電車は、ほとんど時間に遅れません。 | 日本の電車は、ほとんど遅れません。 (時間に遅れる is said of people) |
+| ja-n4-trains | 電車の中では、電話で話すのはよくないと考えられています。大きい声で話すのも同じです。 | 電車の中では、電話で話したり、大きい声で話したりするのはよくないと考えられています。 |
+| ja-n4-wallet | さいふは、お店の人が大切に持っていてくれた。 | さいふは、お店の人が取っておいてくれた。 (大切に持つ is for one's own things; 取っておく is at the level) |
+| ja-n3-festival | gloss つながる "to be connected, to bond" | "to come together, to be connected" |
+| ja-n4-doctor | gloss 回 | removed (回 ≈ N5 now) |
+| ja-n3-letter | gloss おばあちゃん | removed (おばあちゃん ≈ N4 now); the wording stays as reworded |
+
+Check after: ja-n4-doctor ≈ N4 100 %, nothing above; ja-n4-wallet ≈ N4 98.6 % (カード); ja-n4-trains ≈ N4 97.2 % (カード);
+ja-n3-festival ≈ N3 95.9 % (屋台 神様 つながる, all glossed); ja-n3-letter ≈ N3 98.5 % (煮物, glossed). No catalogue
+fixture length changed (the fixture holds ja-n5-bread and ja-n4-party).
