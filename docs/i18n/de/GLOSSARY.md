@@ -288,8 +288,10 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font names stay as they are.
 | English | German | Note |
 |---|---|---|
 | export / Export… (button) | exportieren / Exportieren… | the noun „der Export“ |
-| CSV for spreadsheets | CSV für Tabellen | „Tabelle“ = Excel, LibreOffice, Google Tabellen |
+| CSV for spreadsheets | CSV für Tabellenprogramme | Excel, LibreOffice, Google Tabellen; bare „Tabelle“ is any table |
 | Anki package (.apkg) | Anki-Paket (.apkg) | not „Download-Paket“ (that is a server-built data package) |
 | Anki note | die Anki-Notiz | Anki DE „Notiz“; cloze notes = „Lückentext-Notizen“ |
 | Include the schedule and review history | Wiederholungsplan und bisherige Wiederholungen einschließen | schedule = Wiederholungsplan; „Verlauf“ alone would read as the lookup or study history |
-| credits (dictionary and sentence sources in the file) | die Angaben (Quellenangaben) | „Lass diese Angaben drin, wenn du sie weitergibst.“ |
+| credits (dictionary and sentence sources in the file) | die Nachweise | as the Sources page; never „Angaben“ (= the known-word declarations): „Lass diese Nachweise drin, wenn du die Datei weitergibst.“ |
+| Anki-only kinds note (cards left out of the Anki file) | „… kommt/kommen nicht in die Anki-Datei. Nur als CSV exportieren lassen sich: {kinds}.“ | a planned omission, not „fehlt“; the types after the colon |
+| None of these cards can go to Anki | „Keine dieser Karten lässt sich als Anki-Paket exportieren.“ | not „passt in …“ (reads as a size limit) |
