@@ -21,7 +21,8 @@ vi.mock('$lib/api/images', async (importOriginal) => ({
 const outboxFakes = vi.hoisted(() => ({
 	flush: vi.fn(async () => {}),
 	recordReview: vi.fn<import('$lib/studycore/events').ReviewOutbox['recordReview']>(async () => null),
-	recordReplacement: vi.fn<import('$lib/studycore/events').ReviewOutbox['recordReplacement']>(async () => null)
+	recordReplacement: vi.fn<import('$lib/studycore/events').ReviewOutbox['recordReplacement']>(async () => null),
+	recordPractice: vi.fn<import('$lib/studycore/events').ReviewOutbox['recordPractice']>(async () => null)
 }));
 vi.mock('$lib/studycore/data', async (importOriginal) => ({
 	...(await importOriginal<typeof import('$lib/studycore/data')>()),
@@ -60,7 +61,7 @@ import { getEntry } from '$lib/api/entries';
 import { entryPicture } from '$lib/api/images';
 import { loadNoteCfg, loadNotes } from '$lib/notes/store';
 import { getSchemeEntries, getSchemes } from '$lib/api/schemes';
-const { recordReplacement, recordReview } = outboxFakes;
+const { recordPractice, recordReplacement, recordReview } = outboxFakes;
 import { SESSION_CONFIG_KEY } from '$lib/features/flashcards/session/session';
 import { mixFlowQueue } from '$lib/features/flashcards/session/sessionMix';
 import { addCard } from '$lib/features/flashcards/commands/cards';
@@ -1208,5 +1209,104 @@ describe('grammar review in a session (#181)', () => {
 		render(Page, { context: ctx.context });
 		expect(await screen.findByText('Nothing to study')).toBeTruthy();
 		expect(screen.queryByRole('button', { name: 'Finish grammar' })).toBeNull();
+	});
+});
+
+describe('practice sessions: review ahead and cram (#303)', () => {
+	const word = (id: number): StudyCard => ({ id: `v${id}`, kind: 'vocab', entryId: id, written: GLYPHS[id], deckIds: ['general'], createdAt: '2026-01-01T00:00:00.000Z' });
+	function configurePractice(practice: unknown): void {
+		sessionStorage.setItem(
+			SESSION_CONFIG_KEY,
+			JSON.stringify({ mode: 'decks', schemeId: null, levelName: null, deckIds: ['general'], newLimit: 1, reviewLimit: 1, cardTypes: ['vocab'], seed: 7, practice })
+		);
+	}
+	let seq = 0;
+	beforeEach(() => {
+		seq = 0;
+		vi.mocked(recordPractice).mockImplementation(async (workspaceId, cardId, grade, mode, session, meta) => ({
+			id: `01KAPZ000000000000000000P${++seq}`,
+			workspaceId,
+			device: 'web',
+			ts: '2026-11-30T09:00:00.000Z',
+			type: 'practice',
+			payload: { cardId, mode, grade, session, ...(meta ? { meta } : {}) }
+		}));
+		vi.mocked(recordReplacement).mockImplementation(async (target, grade) => ({
+			...target,
+			id: `01KAPZ000000000000000000R${++seq}`,
+			payload: { ...target.payload, grade, replaces: target.id }
+		}));
+	});
+	afterEach(() => {
+		vi.mocked(recordPractice).mockReset();
+		vi.mocked(recordReplacement).mockReset();
+	});
+
+	async function gradeShown(name: RegExp): Promise<void> {
+		await fireEvent.click(await screen.findByRole('button', { name: 'Show answer' }));
+		await fireEvent.click(screen.getByRole('button', { name }));
+	}
+
+	it('cram records practice answers, never reviews; no limits, no intervals, the schedule unchanged', async () => {
+		configurePractice({ type: 'cram', source: 'setup', size: null });
+		// Three new cards and session limits of 1: cram takes all three, new ones included.
+		history([word(11), word(12), word(13)], []);
+		render(Page, { context: ctx.context });
+		expect(await screen.findByText('1 / 3')).toBeTruthy();
+		expect(screen.getByText('Cram')).toBeTruthy();
+		await fireEvent.click(await screen.findByRole('button', { name: 'Show answer' }));
+		// No interval preview: a practice answer changes no interval.
+		expect(document.querySelector('.interval')).toBeNull();
+		await fireEvent.click(screen.getByRole('button', { name: /^Good/ }));
+		await waitFor(() => expect(recordPractice).toHaveBeenCalledTimes(1));
+		expect(vi.mocked(recordPractice).mock.calls[0].slice(2, 5)).toEqual([3, 'vocab', 'cram']);
+		expect(await screen.findByText('Good. Your schedule stays as it is.')).toBeTruthy();
+		await gradeShown(/^Good/);
+		await gradeShown(/^Easy/);
+		expect(await screen.findByText('Session complete')).toBeTruthy();
+		expect(recordReview).not.toHaveBeenCalled();
+		expect(screen.getByText('practice answers')).toBeTruthy();
+		// 3 x 5 + Good 5 + Good 5 + Easy 10 = 35, no daily bonus.
+		expect(screen.getAllByText('+35').length).toBeGreaterThan(0);
+		expect(screen.getByText('Practice only: your schedule has not changed.')).toBeTruthy();
+	});
+
+	it('Back in cram replaces the practice answer with a practice answer', async () => {
+		configurePractice({ type: 'cram', source: 'setup', size: 2 });
+		history([word(11), word(12), word(13)], []);
+		render(Page, { context: ctx.context });
+		expect(await screen.findByText('1 / 2')).toBeTruthy();
+		await gradeShown(/^Again/);
+		expect(await screen.findByText(/^2 \/ 2/)).toBeTruthy();
+		await fireEvent.keyDown(window, { key: 'z' });
+		expect(await screen.findByText('Graded Again')).toBeTruthy();
+		await fireEvent.keyDown(window, { key: '3' });
+		await waitFor(() => expect(recordReplacement).toHaveBeenCalledTimes(1));
+		expect(vi.mocked(recordReplacement).mock.calls[0][0].type).toBe('practice');
+		expect(await screen.findByText('Changed to Good. Your schedule stays as it is.')).toBeTruthy();
+		expect(recordReview).not.toHaveBeenCalled();
+	});
+
+	it('review ahead counted as real reviews records reviews with intervals', async () => {
+		const now = Date.now();
+		// Reviewed with Good a minute ago: due in the next days, not now.
+		const reviewed = build.review({ cardId: 'v11', ts: new Date(now - 60_000).toISOString(), grade: 3, id: 'r1' });
+		configurePractice({ type: 'ahead', days: 30, size: null, real: true });
+		history([word(11), word(12)], [reviewed]);
+		render(Page, { context: ctx.context });
+		expect(await screen.findByText('1 / 1')).toBeTruthy();
+		expect(screen.getByText('Review ahead')).toBeTruthy();
+		await gradeShown(/^Good/);
+		await waitFor(() => expect(recordReview).toHaveBeenCalledTimes(1));
+		expect(vi.mocked(recordReview).mock.calls[0][1]).toBe('v11');
+		expect(recordPractice).not.toHaveBeenCalled();
+	});
+
+	it('nothing to practise says so', async () => {
+		configurePractice({ type: 'ahead', days: 1, size: 20, real: false });
+		history([word(11)], []);
+		render(Page, { context: ctx.context });
+		expect(await screen.findByText('Nothing to practise')).toBeTruthy();
+		expect(screen.getByText('No card matches this choice. Choose other days or cards.')).toBeTruthy();
 	});
 });

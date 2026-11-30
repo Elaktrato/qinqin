@@ -18,7 +18,7 @@ import type { DeckSettings } from '$lib/studycore/deckSettings';
 import { DEFAULT_W } from '$lib/studycore/fsrsParams';
 import { activeWeights } from '$lib/studycore/readModel';
 import type { StudyContext } from '$lib/studycore/studyContext';
-import type { Deck, ReviewEvent, StudyCard, StudyHistory } from '$lib/studycore/types';
+import type { Deck, PracticeEvent, ReviewEvent, StudyCard, StudyHistory } from '$lib/studycore/types';
 import type { VacationPeriod } from '$lib/studycore/vacation';
 import { companionEntryIds } from '../session/eligibility.svelte';
 
@@ -39,6 +39,8 @@ export function createSetupData(session: Session, opts: { fresh: boolean }) {
 	let decks = $state.raw<Deck[]>([]);
 	let cards = $state.raw<StudyCard[]>([]);
 	let reviews = $state.raw<ReviewEvent[]>([]);
+	// The practice answers (#303): review ahead and cram read the cards failed recently from them too.
+	let practice = $state.raw<PracticeEvent[]>([]);
 	let deckSettings = $state.raw<Record<string, DeckSettings>>({});
 	let weights = $state.raw<readonly number[]>(DEFAULT_W);
 	let ctx = $state.raw<StudyContext>(currentContext(session.zone));
@@ -57,6 +59,7 @@ export function createSetupData(session: Session, opts: { fresh: boolean }) {
 		decks = data.decks;
 		cards = data.cards;
 		reviews = data.reviews;
+		practice = data.practice ?? [];
 		deckSettings = data.deckSettings ?? {};
 		weights = activeWeights(data);
 		ctx = contextForData(session.zone, data, ws);
@@ -103,6 +106,9 @@ export function createSetupData(session: Session, opts: { fresh: boolean }) {
 		},
 		get reviews() {
 			return reviews;
+		},
+		get practice() {
+			return practice;
 		},
 		get deckSettings() {
 			return deckSettings;
@@ -160,6 +166,7 @@ export function createSetupData(session: Session, opts: { fresh: boolean }) {
 				decks = [];
 				cards = [];
 				reviews = [];
+				practice = [];
 				status = 'no-workspace';
 				return;
 			}
@@ -178,6 +185,7 @@ export function createSetupData(session: Session, opts: { fresh: boolean }) {
 				decks = [];
 				cards = [];
 				reviews = [];
+				practice = [];
 				error = errorText(err, t('study.setup.decksFailed'));
 				status = 'error';
 			}

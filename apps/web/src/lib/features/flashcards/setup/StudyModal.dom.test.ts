@@ -352,3 +352,61 @@ describe('grammar review in the study modal (#181)', () => {
 		expect((within(dialog).getByRole('button', { name: 'Start studying' }) as HTMLButtonElement).disabled).toBe(true);
 	});
 });
+
+describe('the study modal: review ahead and cram (#303)', () => {
+	async function openPractice(): Promise<HTMLElement> {
+		const dialog = await open();
+		const link = within(dialog).getByRole('button', { name: 'Review ahead or cram…' }) as HTMLButtonElement;
+		await waitFor(() => expect(link.disabled).toBe(false));
+		await fireEvent.click(link);
+		await within(dialog).findByRole('heading', { name: 'Practise without changing your schedule' });
+		return dialog;
+	}
+
+	it('review ahead counts the cards due in the next days; "count as real reviews" is off', async () => {
+		const now = Date.now();
+		const reviewed = (n: number, daysAgo: number) =>
+			build.review({ cardId: `c-vocab-${n}`, ts: new Date(now - daysAgo * 86_400_000).toISOString(), grade: 3, id: `r${n}` });
+		vi.mocked(loadStudyHistory).mockResolvedValue(
+			build.history({ decks: [DECK], cards: [vocab(1), vocab(2, ['d1']), vocab(3)], reviews: [reviewed(1, 0), reviewed(2, 0)] })
+		);
+		const dialog = await openPractice();
+		expect((within(dialog).getByRole('radio', { name: 'Review ahead' }) as HTMLInputElement).checked).toBe(true);
+		const real = within(dialog).getByRole('checkbox', { name: 'Count these as real reviews' }) as HTMLInputElement;
+		expect(real.checked).toBe(false);
+		// Two cards reviewed today with Good are due within the next days; c-vocab-3 is new.
+		await fireEvent.click(within(dialog).getByRole('radio', { name: '7 days' }));
+		await waitFor(() => expect(dialog.querySelector('[data-practice-count]')?.textContent).toContain('2 cards to practise'));
+		await fireEvent.click(within(dialog).getByRole('button', { name: 'Start practice' }));
+		const config = JSON.parse(sessionStorage.getItem(SESSION_CONFIG_KEY)!);
+		expect(config.practice).toEqual({ type: 'ahead', days: 7, size: 20, real: false });
+		expect(config.grammar).toBeUndefined();
+		expect(goto).toHaveBeenCalledWith('/study/session');
+		expect(ctx.session.studyModal.open).toBe(false);
+	});
+
+	it('cram covers every card of the decks, new ones included, and starts with the chosen size', async () => {
+		const dialog = await openPractice();
+		await fireEvent.click(within(dialog).getByRole('radio', { name: 'Cram' }));
+		expect(within(dialog).queryByRole('checkbox', { name: 'Count these as real reviews' })).toBeNull();
+		await waitFor(() => expect(dialog.querySelector('[data-practice-count]')?.textContent).toContain('2 cards to practise'));
+		await fireEvent.click(within(dialog).getByRole('radio', { name: '10' }));
+		expect(dialog.querySelector('[data-practice-count]')?.textContent).toContain('This session: 2 cards');
+		await fireEvent.click(within(dialog).getByRole('button', { name: 'Start practice' }));
+		expect(JSON.parse(sessionStorage.getItem(SESSION_CONFIG_KEY)!).practice).toEqual({ type: 'cram', source: 'setup', size: 10 });
+	});
+
+	it('nothing failed recently: Start practice is disabled', async () => {
+		const dialog = await openPractice();
+		await fireEvent.click(within(dialog).getByRole('radio', { name: 'Cram' }));
+		await fireEvent.click(within(dialog).getByRole('radio', { name: 'Failed recently' }));
+		await waitFor(() => expect(dialog.querySelector('[data-practice-count]')?.textContent).toContain('0 cards to practise'));
+		expect((within(dialog).getByRole('button', { name: 'Start practice' }) as HTMLButtonElement).disabled).toBe(true);
+	});
+
+	it('Back returns to the main view', async () => {
+		const dialog = await openPractice();
+		await fireEvent.click(within(dialog).getByRole('button', { name: 'Back' }));
+		expect(within(dialog).getByRole('button', { name: 'Start studying' })).toBeTruthy();
+	});
+});
