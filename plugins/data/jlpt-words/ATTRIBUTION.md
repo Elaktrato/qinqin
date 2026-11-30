@@ -53,8 +53,8 @@ Method:
    that match no entry or two are listed in UNMATCHED.tsv (source
    `waller`). A word Waller lists twice (another spelling, a level apart)
    keeps the easier level. 7,066 words keep their Waller level here.
-0. `scripts/jlpt-words/overrides.tsv` (42 rows, each with its reason; a
-   teacher review of 2026-11-30) sets the level of 42 words before every other source:
+0. `scripts/jlpt-words/overrides.tsv` (43 rows, each with its reason; a
+   teacher review of 2026-11-30) sets the level of 43 words before every other source:
    counters and suffixes Waller lists at N3/N1 (枚, 冊, 回, 歳 ≈ N5), family words
    (おばあちゃん ≈ N4), 自信 and 俺 ≈ N3, and register-specific estimates placed
    too easy (名目, 麻薬 ≈ N1).
@@ -62,7 +62,7 @@ Method:
    Waller's level: 597 of them are on Waller's lists, 46 at
    another level (the core's teacher review placed basic words such as 週, 円 and
    ジュース at ≈ N5, where Waller lists them at N3).
-3. Every other word gets the estimate (2,252 words), as follows.
+3. Every other word gets the estimate (2,251 words), as follows.
 4. Words: one Jiten rank is matched to the JMdict entry that has most of
    its rows (every form and reading Jiten lists under the rank) as a written
    form with that reading, a kana row as a reading. Ties go to the
@@ -105,7 +105,7 @@ Method:
     form of a listed word is dropped (8: 疲れた, 頑張って; the past
     and te-form rules of the bundled ja-lemma table, and not for adverbs and
     nouns such as せめて), and a compound of listed words goes to its hardest
-    part's level when that is easier (233: お部屋, また今度, 久しぶりに;
+    part's level when that is easier (234: お部屋, また今度, 久しぶりに;
     お/ご + a word, a word + さん/ちゃん/に/です/でした/だ, or two words one of
     which has two letters or more; the lower bounds of 10 and 11 still hold).
 
@@ -130,7 +130,7 @@ listed words are on Waller's lists.
 
 Each level lists its words by Jiten rank (unranked words last). Entries are
 {"form", "reading"} for a word with a kanji form, its kana for a kana-only
-word. 9,989 words; levels: ≈ N5 812, ≈ N4 743, ≈ N3 2,331, ≈ N2 2,468, ≈ N1 3,635.
+word. 9,989 words; levels: ≈ N5 817, ≈ N4 738, ≈ N3 2,331, ≈ N2 2,468, ≈ N1 3,635.
 
 Input files from OpenJLPT (SHA-256):
 

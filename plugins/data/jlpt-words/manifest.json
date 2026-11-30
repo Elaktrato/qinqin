@@ -1,7 +1,7 @@
 {
   "id": "jlpt-words",
   "name": "JLPT words (approximate)",
-  "version": "jiten@2026-11-12+jmdict@2026-11-11+openjlpt@0d1d341+kanjidic2@2026-11-11+lists@6c27a10",
+  "version": "jiten@2026-11-12+jmdict@2026-11-11+openjlpt@0d1d341+kanjidic2@2026-11-11+lists@fe2ea56",
   "type": "levels",
   "language": "ja",
   "license": "CC BY-SA 4.0",
