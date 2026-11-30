@@ -301,3 +301,22 @@ The 121 new keys of the card browser, read by two native-Japanese teacher agents
 - Not applied (one reviewer only, nits): `linkHint` 中黒 (Sato); `title`/`flashcards.title.cards`/`listLabel`
   カード一覧, `basesLoading` 項目#件…, `count` …を表示 (Tanaka).
 - New with the #303 merge: `bulk.cram` このカードを集中練習 (#303's term).
+
+
+## Multiple daily goals (2026-11-30, #162)
+
+The 21 new and changed keys of several daily goals (`goals.name.*`, `goals.item.status`, `settings.goal.*`,
+`weekly.goal.other*`, `weekly.term.otherGoal`, `widgets.goal.*`), read by two native-Japanese teacher agents ("Sato",
+"Tanaka"). No must-fix. Applied (orchestrator's decisions):
+
+- All languages: `settings.goal.formLabel` names the main goal 「このワークスペースのメインの目標」; the section title
+  stays 「1日の目標」 (no plural in Japanese).
+- `settings.goal.othersHint` (both, should-fix): one sentence joined with が, the other goals as the subject, ホーム画面
+  (Tanaka) and 含まれません (Sato).
+- `settings.goal.duplicate` (both, should-fix): Sato's 「この対象はすでにほかの目標で設定されています。…」.
+- `settings.goal.promoted` (both): two full sentences, 「{goal}が新しいメインの目標になりました。」.
+- `settings.goal.mainHint` (Tanaka): ホーム画面.
+- `settings.goal.hint` (Sato): 「すべての目標と目標の連続記録が一時停止します。」 (bare 連続記録 is the study streak).
+- `settings.goal.noLongerCounted` (both): 「{type}（集計対象外）」 (Tanaka's shorter form).
+- `settings.goal.full` (Sato): 「目標が上限の#個に達しました。」.
+- `widgets.goal.description` (Tanaka): the glossary term 目標の連続記録.

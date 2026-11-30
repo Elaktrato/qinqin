@@ -162,23 +162,221 @@ export function planGoalEdit(row: ParsedGoals, edit: GoalEdit, today: string): G
 			? { version: 1, showStreak: edit.showStreak, history: [] }
 			: withForeign(row, { ...row, showStreak: edit.showStreak });
 	}
-	if (edit !== null && (!isGoalMetric(edit.metric) || !validTarget(edit.metric, edit.target))) {
-		throw new RangeError('invalid goal');
-	}
-	const goal: Goal | null = edit === null ? null : { metric: edit.metric, target: edit.target };
-	if (sameGoal(goalOn(row, today), goal)) return null;
-
+	const goal = edit === null ? null : checkGoal(edit);
 	const base: GoalsRow = row ?? { version: 1, showStreak: true, history: [] };
-	const history = [...base.history];
-	const index = history.findIndex((entry) => entry.from === today);
+	const history = editHistory(base.history, goal, today, MAX_GOAL_ENTRIES);
+	if (history === null) return null;
+	return withForeign(row, { ...base, history });
+}
+
+function checkGoal(goal: Goal): Goal {
+	if (!isGoalMetric(goal.metric) || !validTarget(goal.metric, goal.target)) throw new RangeError('invalid goal');
+	return { metric: goal.metric, target: goal.target };
+}
+
+/**
+ * editHistory: one goal history (understood entries, sorted) with `goal` in
+ * effect from `today`, or null when that is already so. The contract's
+ * same-day rules: a `today` entry is replaced, and removed when it would
+ * equal the goal of the day before; at most `max` entries (oldest dropped).
+ */
+function editHistory(history: readonly GoalEntry[], goal: Goal | null, today: string, max: number): GoalEntry[] | null {
+	const asRow = (entries: GoalEntry[]): GoalsRow => ({ version: 1, showStreak: true, history: entries });
+	if (sameGoal(goalOn(asRow([...history]), today), goal)) return null;
+	const next = [...history];
+	const index = next.findIndex((entry) => entry.from === today);
 	const values = { from: today, metric: goal?.metric ?? null, target: goal?.target ?? null };
 	if (index >= 0) {
-		const before = goalOn({ ...base, history: history.filter((e) => e.from < today) }, addDays(today, -1));
-		if (sameGoal(before, goal)) history.splice(index, 1);
-		else history[index] = { ...history[index], ...values };
+		const before = goalOn(asRow(next.filter((e) => e.from < today)), addDays(today, -1));
+		if (sameGoal(before, goal)) next.splice(index, 1);
+		else next[index] = { ...next[index], ...values };
 	} else {
-		history.push(values);
+		next.push(values);
 	}
-	const sorted = sortEntries(history);
-	return withForeign(row, { ...base, history: sorted.slice(Math.max(0, sorted.length - MAX_GOAL_ENTRIES)) });
+	const sorted = sortEntries(next);
+	return sorted.slice(Math.max(0, sorted.length - max));
+}
+
+// ---- Other goals (#162): the member `others`, one slot per goal ----------
+// The primary goal stays `history` (every v1 reader keeps working); each
+// other goal is a slot {id, history} read with the same history rules.
+// `others` is kept as written: readers derive the slots, an edit rewrites
+// only the slot it changes. Rule and fixtures: docs/contracts/goals/
+// (goal-others.json).
+
+/** The id of the primary goal in goalsOn and planGoalsEdit (never a slot id). */
+export const PRIMARY_GOAL = 'primary';
+/** Goals in effect on one day, the primary included (owner, #162). */
+export const MAX_GOALS = 5;
+export const MAX_SLOT_ENTRIES = 100;
+export const MAX_SLOTS = 20;
+const MAX_ID_LENGTH = 64;
+
+export interface GoalSlot {
+	id: string;
+	/** Understood entries, sorted as the primary history. */
+	history: GoalEntry[];
+}
+
+/** A goal in effect on a day: the primary (`id: 'primary'`) or a slot. */
+export interface DayGoal extends Goal {
+	id: string;
+}
+
+export type GoalsEdit =
+	| { add: Goal; id: string }
+	| { set: Goal; id: string }
+	| { remove: string }
+	| { makePrimary: string };
+
+export type GoalsEditError = 'full' | 'duplicate' | 'unknown';
+
+interface ReadSlot extends GoalSlot {
+	/** Position in the row's `others` array. */
+	index: number;
+	raw: Record<string, unknown>;
+	/** Entries this client does not understand, written back after the understood ones. */
+	foreign: unknown[];
+}
+
+function isSlotId(value: unknown): value is string {
+	return typeof value === 'string' && value.length >= 1 && value.length <= MAX_ID_LENGTH && value !== PRIMARY_GOAL;
+}
+
+function rawOthers(row: GoalsRow | null): unknown[] {
+	return row !== null && Array.isArray(row.others) ? row.others : [];
+}
+
+function readSlots(row: GoalsRow | null): ReadSlot[] {
+	const seen = new Set<string>();
+	const out: ReadSlot[] = [];
+	rawOthers(row).forEach((raw, index) => {
+		if (!isRecord(raw) || !isSlotId(raw.id) || seen.has(raw.id)) return;
+		seen.add(raw.id);
+		const entries: GoalEntry[] = [];
+		const foreign: unknown[] = [];
+		for (const value of Array.isArray(raw.history) ? raw.history : []) {
+			const entry = parseEntry(value);
+			if (entry === null) foreign.push(value);
+			else entries.push({ ...entry });
+		}
+		out.push({ id: raw.id, history: sortEntries(entries), index, raw, foreign });
+	});
+	return out;
+}
+
+/** otherSlots: the readable slots of `others`, in array order (of a repeated id the first). */
+export function otherSlots(row: GoalsRow | null): GoalSlot[] {
+	return readSlots(row).map(({ id, history }) => ({ id, history }));
+}
+
+/** slotRow: a slot as a goal row, so goalDay and goalDays read it as they read the primary. */
+export function slotRow(slot: GoalSlot): GoalsRow {
+	return { version: 1, showStreak: false, history: slot.history };
+}
+
+/** goalsOn: the primary goal of `day`, then each slot's goal of `day`, in array order. */
+export function goalsOn(row: GoalsRow | null, day: string): DayGoal[] {
+	const out: DayGoal[] = [];
+	const primary = goalOn(row, day);
+	if (primary !== null) out.push({ id: PRIMARY_GOAL, ...primary });
+	for (const slot of readSlots(row)) {
+		const goal = goalOn(slotRow(slot), day);
+		if (goal !== null) out.push({ id: slot.id, ...goal });
+	}
+	return out;
+}
+
+/** withSlot: `base` with one slot's understood history replaced (the slot dropped when nothing is left). */
+function withSlot(base: GoalsRow, slot: ReadSlot, history: GoalEntry[]): GoalsRow {
+	const others = [...rawOthers(base)];
+	if (history.length === 0 && slot.foreign.length === 0) others.splice(slot.index, 1);
+	else others[slot.index] = { ...slot.raw, history: [...history, ...slot.foreign] };
+	return { ...base, others };
+}
+
+/** trimSlots: at most MAX_SLOTS readable slots; retired ones (no goal today or later), oldest last change first, go. */
+function trimSlots(row: GoalsRow, today: string): GoalsRow {
+	let next = row;
+	for (;;) {
+		const slots = readSlots(next);
+		if (slots.length <= MAX_SLOTS) return next;
+		const retired = slots.filter(
+			(s) => goalOn(slotRow(s), today) === null && !s.history.some((e) => e.from > today && e.metric !== null)
+		);
+		if (retired.length === 0) return next;
+		const last = (s: ReadSlot) => s.history.at(-1)?.from ?? '';
+		const oldest = retired.reduce((a, b) => (last(b) < last(a) ? b : a));
+		const others = [...rawOthers(next)];
+		others.splice(oldest.index, 1);
+		next = { ...next, others };
+	}
+}
+
+/** swap: the primary takes the slot's goal of today, the slot takes `toSlot`, both from today. */
+function swap(row: GoalsRow, slot: ReadSlot, toSlot: Goal | null, today: string): GoalsRow {
+	const goal = goalOn(slotRow(slot), today)!;
+	const base = planGoalEdit(row, goal, today) ?? row;
+	const history = editHistory(slot.history, toSlot, today, MAX_SLOT_ENTRIES);
+	return history === null ? base : withSlot(base, slot, history);
+}
+
+/**
+ * planGoalsEdit: the row an edit of one goal writes (null: nothing changes),
+ * or why it is refused. `add` without a primary goal today sets the primary;
+ * removing the primary promotes the first other goal of today. Throws on a
+ * 'newer' row, an invalid goal or a new slot id that is not free.
+ */
+export function planGoalsEdit(
+	row: ParsedGoals,
+	edit: GoalsEdit,
+	today: string
+): { row: GoalsRow | null } | { error: GoalsEditError } {
+	if (row === 'newer') throw new Error('the goal row was written by a newer version of qinqin');
+	if (!isDay(today)) throw new RangeError(`not a day: ${today}`);
+	const goals = goalsOn(row, today);
+	const primary = goalOn(row, today);
+	const slotToday = (id: string): ReadSlot | null =>
+		readSlots(row).find((s) => s.id === id && goalOn(slotRow(s), today) !== null) ?? null;
+	const taken = (metric: GoalMetric, except: string | null): boolean =>
+		goals.some((g) => g.metric === metric && g.id !== except);
+
+	if ('add' in edit) {
+		const goal = checkGoal(edit.add);
+		if (taken(goal.metric, null)) return { error: 'duplicate' };
+		if (goals.length >= MAX_GOALS) return { error: 'full' };
+		if (row === null || primary === null) return { row: planGoalEdit(row, goal, today) };
+		if (!isSlotId(edit.id) || rawOthers(row).some((s) => isRecord(s) && s.id === edit.id)) {
+			throw new RangeError(`not a free goal id: ${String(edit.id)}`);
+		}
+		const slot = { id: edit.id, history: [{ from: today, metric: goal.metric, target: goal.target }] };
+		return { row: trimSlots({ ...row, others: [...rawOthers(row), slot] }, today) };
+	}
+	if ('set' in edit) {
+		const goal = checkGoal(edit.set);
+		if (edit.id === PRIMARY_GOAL) {
+			if (primary === null && goals.length >= MAX_GOALS) return { error: 'full' };
+			if (taken(goal.metric, PRIMARY_GOAL)) return { error: 'duplicate' };
+			return { row: planGoalEdit(row, goal, today) };
+		}
+		const slot = slotToday(edit.id);
+		if (row === null || slot === null) return { error: 'unknown' };
+		if (taken(goal.metric, slot.id)) return { error: 'duplicate' };
+		const history = editHistory(slot.history, goal, today, MAX_SLOT_ENTRIES);
+		return { row: history === null ? null : withSlot(row, slot, history) };
+	}
+	if ('remove' in edit) {
+		if (edit.remove === PRIMARY_GOAL) {
+			if (row === null || primary === null) return { row: null };
+			const next = goals.find((g) => g.id !== PRIMARY_GOAL);
+			if (next === undefined) return { row: planGoalEdit(row, null, today) };
+			return { row: swap(row, slotToday(next.id)!, null, today) };
+		}
+		const slot = slotToday(edit.remove);
+		if (row === null || slot === null) return { error: 'unknown' };
+		return { row: withSlot(row, slot, editHistory(slot.history, null, today, MAX_SLOT_ENTRIES)!) };
+	}
+	const slot = slotToday(edit.makePrimary);
+	if (row === null || slot === null) return { error: 'unknown' };
+	return { row: swap(row, slot, primary, today) };
 }

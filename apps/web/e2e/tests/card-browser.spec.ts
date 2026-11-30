@@ -51,7 +51,13 @@ test('filters in the address, a saved filter, a bulk tag with undo, a reset and 
 	await page.getByLabel(msg('flashcards.browse.saved.name')).fill('New words');
 	await page.getByRole('dialog').getByRole('button', { name: msg('common.action.save') }).click();
 	await expect
-		.poll(async () => (await learner.api.get<{ data: { filters: { name: string; query: string }[] } }>(`/api/rows/card-filters?workspace=${ws}`)).data.filters)
+		// The row may not exist on the server yet (404 until the write lands): keep polling.
+		.poll(async () =>
+			learner.api
+				.get<{ data: { filters: { name: string; query: string }[] } }>(`/api/rows/card-filters?workspace=${ws}`)
+				.then((row) => row.data.filters)
+				.catch(() => null)
+		)
 		.toEqual([expect.objectContaining({ name: 'New words', query: 'state=new' })]);
 
 	// Every card tagged at once, then undone from the toast.

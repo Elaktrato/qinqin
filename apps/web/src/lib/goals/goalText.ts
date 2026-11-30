@@ -54,6 +54,28 @@ export function progressText(day: GoalDay, sources: readonly ActivitySource[]): 
 	return t('goals.progress.today', { progress: activityText(sourceOf(day.metric, sources), day.target, amount) });
 }
 
+/** goalName: a goal in words, "50 flashcard reviews", "20 minutes of flashcard study" (#162). */
+export function goalName(goal: { metric: GoalMetric; target: number }, sources: readonly ActivitySource[]): string {
+	if (goal.metric === 'flashcards:new') return t('goals.name.newCards', { count: goal.target });
+	if (goal.metric === 'flashcards:studyTime') return t('goals.name.studyTime', { count: goal.target });
+	return activityText(sourceOf(goal.metric, sources), goal.target, formatNumber(goal.target));
+}
+
+/**
+ * otherGoalText: one line of Home's list of other goals (#162): the progress
+ * sentence ("Goal reached: …" when met), or the goal's name with why there is
+ * no progress (vacation, no longer counted, the activity failed to load).
+ */
+export function otherGoalText(day: GoalDay, sources: readonly ActivitySource[], activityError: string | null): string {
+	if (day.metric === null || day.target === null) return progressText(day, sources);
+	const name = goalName({ metric: day.metric, target: day.target }, sources);
+	if (day.unavailable) {
+		return t('goals.item.status', { goal: name, status: activityError ?? t('goals.status.unavailable') });
+	}
+	if (day.status === 'vacation') return t('goals.item.status', { goal: name, status: t('goals.status.vacation') });
+	return ariaText(day, sources);
+}
+
 /** shortText: "32/50" for the small ring; empty without a goal. */
 export function shortText(day: GoalDay): string {
 	if (day.target === null) return '';

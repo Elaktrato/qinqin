@@ -5,7 +5,7 @@
 
 import type { ActivityCell, ActivitySource } from '../api/stats';
 import { activityAmounts, amountsOf, flashcardAmounts, type FlashcardDay } from '../goals/amounts';
-import type { GoalsRow } from '../goals/goals';
+import { otherSlots, slotRow, type GoalMetric, type GoalsRow } from '../goals/goals';
 import { goalDays, type UnitOf } from '../goals/progress';
 import { dailyStreak } from '$lib/studycore/exp';
 import type { CourseStep } from '$lib/studycore/courseCounting';
@@ -60,6 +60,8 @@ export interface WeekSummary {
 	mature: Pair | null;
 	characters: Pair | null;
 	goal: { met: number; of: number } | null;
+	/** The other goals with days in the week (#162), in the row's order: the goal of their last day, met of counted. */
+	otherGoals: OtherGoalWeek[];
 	allVacation: boolean;
 	nothingToCompare: boolean;
 }
@@ -263,6 +265,7 @@ export function weekSummary(passes: WeekPasses, input: WeekInputs): WeekSummary 
 		mature: pair(input.mature),
 		characters: pair(input.characters),
 		goal: goalLine(input, week, today, flash, act, days),
+		otherGoals: otherGoalLines(input, week, today, flash, act, days),
 		allVacation: days.some((d) => d.state === 'vacation') && days.every((d) => d.state === 'vacation' || d.state === 'skipped'),
 		nothingToCompare
 	};
@@ -277,15 +280,61 @@ function goalLine(
 	days: WeekDay[]
 ): WeekSummary['goal'] {
 	const row = input.goals;
-	if (row === null || week.length === 0) return null;
+	if (row === null) return null;
+	const counted = countGoalDays(row, input, week, today, flash, act, days);
+	return counted === null ? null : { met: counted.met, of: counted.of };
+}
+
+/** countGoalDays: met and counted days of one goal history in the week; null when it had no goal there. */
+function countGoalDays(
+	row: GoalsRow,
+	input: WeekInputs,
+	week: string[],
+	today: string,
+	flash: Map<string, FlashcardDay>,
+	act: Map<string, Record<string, number>> | null,
+	days: WeekDay[]
+): { met: number; of: number; last: { metric: GoalMetric; target: number } } | null {
+	if (week.length === 0) return null;
 	const sources = input.activity?.sources ?? [];
 	const unitOf: UnitOf = (type) => sources.find((s) => s.type === type)?.unit ?? null;
 	// Offline an activity goal's days are unavailable (no source units) and left out.
 	const of = amountsOf(flash, act ?? new Map());
 	const list = goalDays(row, week[0], week[week.length - 1], today, of, input.vacation, unitOf);
-	if (list.every((g) => g.metric === null)) return null;
+	const withGoal = list.filter((g) => g.metric !== null && g.target !== null);
+	if (withGoal.length === 0) return null;
 	const skipped = new Set(days.filter((d) => d.state === 'skipped').map((d) => d.date));
 	const kept = list.filter((g) => !skipped.has(g.day));
 	const met = kept.filter((g) => g.status === 'met').length;
-	return { met, of: met + kept.filter((g) => g.status === 'missed').length };
+	const lastDay = withGoal[withGoal.length - 1];
+	return {
+		met,
+		of: met + kept.filter((g) => g.status === 'missed').length,
+		last: { metric: lastDay.metric!, target: lastDay.target! }
+	};
+}
+
+export interface OtherGoalWeek {
+	id: string;
+	/** The goal on its last day in the week with a goal. */
+	metric: GoalMetric;
+	target: number;
+	met: number;
+	of: number;
+}
+
+/** otherGoalLines (#162): each other goal with a goal on some day of the week, counted as the primary's line. */
+function otherGoalLines(
+	input: WeekInputs,
+	week: string[],
+	today: string,
+	flash: Map<string, FlashcardDay>,
+	act: Map<string, Record<string, number>> | null,
+	days: WeekDay[]
+): OtherGoalWeek[] {
+	if (input.goals === null) return [];
+	return otherSlots(input.goals).flatMap((slot) => {
+		const counted = countGoalDays(slotRow(slot), input, week, today, flash, act, days);
+		return counted === null ? [] : [{ id: slot.id, ...counted.last, met: counted.met, of: counted.of }];
+	});
 }

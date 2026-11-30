@@ -97,6 +97,40 @@ describe('loadGoalStatus', () => {
 		expect(view.activityError).toBeNull();
 	});
 
+	it("computes today's other goals in the row's order, skipping retired ones (#162)", async () => {
+		const reviews = [build.review({ id: 'r1', ts: '2026-11-16T09:00:00Z', cardId: 'c1', workspaceId: 3 })];
+		const row = {
+			...goalRow(false),
+			history: [{ from: '2026-11-01', metric: 'flashcards:new' as const, target: 5 }],
+			others: [
+				{ id: 'gone', history: [{ from: '2026-11-01', metric: 'flashcards:studyTime', target: 5 }, { from: '2026-11-10', metric: null, target: null }] },
+				{ id: 'b', history: [{ from: '2026-11-02', metric: 'activity:review', target: 2 }] },
+				{ id: 'c', history: [{ from: '2026-11-16', metric: 'flashcards:studyTime', target: 10 }] }
+			]
+		};
+		vi.mocked(loadStudyHistory).mockResolvedValue(history({ goals: row, reviews }));
+		const view = await loadGoalStatus(ctx.session, 3, { now: NOW });
+		// A flashcards primary without a streak needs the activity only for the other goal of today.
+		expect(fetchActivity).toHaveBeenCalledWith('2026-11-16', '2026-11-16', 3);
+		expect(view.today).toMatchObject({ metric: 'flashcards:new', amount: 1, status: 'open' });
+		expect(view.others.map((o) => [o.id, o.day.metric, o.day.status, o.day.amount])).toEqual([
+			['b', 'activity:review', 'met', 2],
+			['c', 'flashcards:studyTime', 'open', 0]
+		]);
+	});
+
+	it('does not fetch the activity when no goal of today needs it', async () => {
+		const row = {
+			...goalRow(false),
+			history: [{ from: '2026-11-01', metric: 'flashcards:new' as const, target: 5 }],
+			others: [{ id: 'c', history: [{ from: '2026-11-16', metric: 'flashcards:studyTime', target: 10 }] }]
+		};
+		vi.mocked(loadStudyHistory).mockResolvedValue(history({ goals: row }));
+		const view = await loadGoalStatus(ctx.session, 3, { now: NOW });
+		expect(fetchActivity).not.toHaveBeenCalled();
+		expect(view.others).toHaveLength(1);
+	});
+
 	it('asks only for today without the streak', async () => {
 		vi.mocked(loadStudyHistory).mockResolvedValue(history({ goals: goalRow(false) }));
 		const view = await loadGoalStatus(ctx.session, 3, { now: NOW });

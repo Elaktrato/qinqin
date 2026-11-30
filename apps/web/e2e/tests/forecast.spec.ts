@@ -39,6 +39,17 @@ test('the forecast counts due, overdue and new cards, narrows to 7 days, and lea
 	await page.goto(`/entry/${entry}`);
 	await page.getByRole('button', { name: msg('entry.study.suspendLabel') }).click();
 	await expect(page.getByRole('button', { name: msg('entry.study.unsuspend') })).toBeVisible();
+	// The button shows as the write is made; its push lands a moment later, and the full page load below would cut it
+	// short under load (the forecast then still counts the card): wait until the server has the suspension.
+	const ws = learner.workspaces.ja;
+	await expect
+		.poll(async () => {
+			const pulled = await learner.api.get<{ collections: { cards: { id: string; extra: { suspended?: unknown } }[] } }>(
+				`/api/sync/pull?v=2&collections=cards&limit=2000&workspace=${ws}`
+			);
+			return pulled.collections.cards.some((card) => card.extra.suspended !== undefined);
+		})
+		.toBe(true);
 	await page.goto('/stats');
 	await expect(summary).toContainText(msg('stats.forecast.summary', { count: 1, days: 30, today: 0 }));
 	await expect(widget.getByText(msg('stats.forecast.overdue', { count: 1 }))).toHaveCount(0);

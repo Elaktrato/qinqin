@@ -38,6 +38,7 @@ function summary(over: Partial<Summary> = {}): Summary {
 		mature: { value: 2, previous: 0 },
 		characters: null,
 		goal: null,
+		otherGoals: [],
 		allVacation: false,
 		nothingToCompare: false,
 		...over
