@@ -71,7 +71,7 @@ beforeEach(() => vi.clearAllMocks());
 afterEach(() => cleanup());
 
 async function form() {
-	await screen.findByRole('heading', { name: 'Daily goal' });
+	await screen.findByRole('heading', { name: 'Daily goals' });
 	await waitFor(() => expect((screen.getByLabelText('Count') as HTMLSelectElement).disabled).toBe(false));
 	return {
 		metric: screen.getByLabelText('Count') as HTMLSelectElement,
@@ -313,7 +313,7 @@ describe('GoalSettings: the other goals (#162)', () => {
 	it('removing the main goal promotes the first other goal and says so', async () => {
 		setup({ goals: multi([{ id: 'b', metric: 'flashcards:new', target: 10 }]) });
 		await ready();
-		await fireEvent.click(within(screen.getByRole('form', { name: 'Daily goal of this workspace' })).getByRole('button', { name: 'Remove goal' }));
+		await fireEvent.click(within(screen.getByRole('form', { name: 'Main goal of this workspace' })).getByRole('button', { name: 'Remove goal' }));
 		await waitFor(() => expect(saveGoals).toHaveBeenCalledTimes(1));
 		expect(await screen.findByText('Main goal removed. New main goal: 10 new cards.')).toBeTruthy();
 	});

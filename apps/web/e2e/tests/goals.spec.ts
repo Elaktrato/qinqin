@@ -34,7 +34,7 @@ test('a learner adds a second daily goal, sees it on Home, makes it the main goa
 	await page.goto('/');
 	const list = page.getByRole('list', { name: 'More goals' });
 	await expect(list.getByText('0 of 15 minutes of flashcard study today')).toBeVisible();
-	await expect(page.getByRole('region', { name: 'Daily goal' }).getByRole('progressbar', { name: 'Daily goal' })).toHaveAttribute('aria-valuetext', '0 of 5 new cards today');
+	await expect(page.getByRole('region', { name: 'Daily goals' }).getByRole('progressbar', { name: 'Daily goal' })).toHaveAttribute('aria-valuetext', '0 of 5 new cards today');
 	await expectNoSidewaysScroll(page, 'Home with two goals');
 
 	await page.goto('/settings?tab=study');
@@ -47,6 +47,6 @@ test('a learner adds a second daily goal, sees it on Home, makes it the main goa
 	await expect.poll(async () => (await stored()).others ?? []).toEqual([]);
 
 	await page.goto('/');
-	await expect(page.getByRole('region', { name: 'Daily goal' }).getByRole('progressbar', { name: 'Daily goal' })).toHaveAttribute('aria-valuetext', '0 of 15 minutes of flashcard study today');
+	await expect(page.getByRole('region', { name: 'Daily goals' }).getByRole('progressbar', { name: 'Daily goal' })).toHaveAttribute('aria-valuetext', '0 of 15 minutes of flashcard study today');
 	await expect(page.getByRole('list', { name: 'More goals' })).toHaveCount(0);
 });

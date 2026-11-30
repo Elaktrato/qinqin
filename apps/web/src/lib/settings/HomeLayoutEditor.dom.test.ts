@@ -154,7 +154,7 @@ describe('Settings -> Home with Stats switched off (#295)', () => {
 		render(HomeLayoutEditor, { context: ctx.context });
 		await screen.findByRole('heading', { name: 'On the home page' });
 		const rows = [...document.querySelectorAll('.items strong')].map((el) => el.textContent);
-		expect(rows).toEqual(expect.arrayContaining(['Flashcards', 'Daily goal']));
+		expect(rows).toEqual(expect.arrayContaining(['Flashcards', 'Daily goals']));
 		for (const title of ['Activity', 'Words', 'Summary', 'Reviews per day', 'Characters']) expect(rows).not.toContain(title);
 		expect(screen.queryByRole('group', { name: 'Heatmap layout' })).toBeNull();
 		const parked = document.querySelector('.parked')?.textContent ?? '';
