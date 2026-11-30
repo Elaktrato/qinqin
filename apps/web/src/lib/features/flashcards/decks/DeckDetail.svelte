@@ -31,6 +31,7 @@
 		deckRows,
 		filterRows,
 		visibleCount,
+		wordSuspended,
 		type DeckRow,
 		type RowQuery
 	} from './deckRows';
@@ -504,7 +505,7 @@
 							>
 							<span class="state">{WORD_STATES.find((s) => s.state === row.state)?.label}</span>
 							<span class="chips">
-								{#if row.suspended > 0}<Chip>{t('entry.cards.suspended')}</Chip>{/if}
+								{#if wordSuspended(row)}<Chip>{t('entry.cards.suspended')}</Chip>{/if}
 								{#each chips(row) as chip (chip.kind)}
 									<span class="chip" class:off={chip.off}
 										><Chip

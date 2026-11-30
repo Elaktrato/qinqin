@@ -91,6 +91,16 @@ export function deckRows(
 	return rows.sort((a, b) => a.entryId - b.entryId);
 }
 
+/**
+ * wordSuspended: every card of the word is suspended (#302), its Read the
+ * sentence cards aside (they are the learner's own and a word's suspend
+ * leaves them). The deck page's "Suspended" chip shows only then.
+ */
+export function wordSuspended(row: Pick<DeckRow, 'vocab' | 'siblings'>): boolean {
+	const cards = [row.vocab, ...row.siblings].filter((card): card is StudyCard => card !== null && card.kind !== 'read');
+	return cards.length > 0 && cards.every(isSuspended);
+}
+
 export interface RowQuery {
 	text: string;
 	state: WordState | 'all';
