@@ -212,3 +212,27 @@ agents ("Becker", "Wolf"). Both approved after the should-fixes. Applied (orches
 - `app.shortcuts.scope.choice` (both, nit): Wolf's „Antwortmöglichkeiten“; not Becker's „Antwortauswahl“.
 - `app.shortcuts.noKey`: kept „Keine Taste“ (fine alone, Wolf; it is no longer composed after „Taste“).
 - Glossary: „Tastatur“ added to the Settings tabs row.
+
+## Review forecast (2026-11-30, #304)
+
+The 21 new keys of the forecast widget (`widgets.forecast.*`, `stats.forecast.*`), read by two native-German teacher
+agents ("Becker", "Wolf"). Two must-fixes (both teachers found both), the rest should-fixes and nits. Applied
+(orchestrator's decisions):
+
+- `stats.forecast.summary` (must-fix, both): it had no full stop, and the widget put `newCards` straight after it in
+  the same paragraph („… 4 heute Dazu kommen …“; English and Japanese the same). Now a full sentence in every language
+  with Wolf's „davon“: „… in den nächsten {days} Tagen, davon {today} heute.“ The widget joins the two sentences per
+  language (code: `joinSentences`, no space after 。).
+- `stats.forecast.overdueAfter` (must-fix, both): „für 3. Dez.“ lacks the article and breaks the glossary's „am“ before
+  a date. Now „Darunter ist/sind # überfällige Karte(n), sie wird/werden nach deinem Urlaub am {day} mitgezählt.“
+  (Becker's „Darunter“, Wolf's „am … mitgezählt“; not Wolf's longer „Unter den Wiederholungen“).
+- `stats.forecast.overdue` (both): parallel: „Darunter ist/sind …, sie wird/werden heute mitgezählt.“
+- `stats.forecast.newCards` (both: „nach deinen Tageslimits“ reads as temporal): Becker's „im Rahmen deiner
+  Tageslimits“; not Wolf's „laut deinen Tageslimits“.
+- `stats.forecast.note` (both: „Plan“ collides with the Lernplan; „stehen“ is loose): Wolf's „Berechnet nach dem
+  heutigen Stand deiner Karten. Jede Wiederholung plant spätere ein, die hier noch nicht zu sehen sind.“
+- `stats.forecast.allVacation` (Wolf, nit: „im … im“): „Du hast den ganzen Zeitraum Urlaub.“ (orchestrator's wording).
+- `study.session.unsuspendedNote` (Wolf, nit, a #302 leftover: the capital „Sie“ after the colon reads like the formal
+  Sie): „Karte wieder aufgenommen – sie erscheint nach der aktuellen Karte noch einmal.“
+- Not applied: `widgets.forecast.title` „Wiederholungsprognose“ (Becker, nit, optional); „Wiederholungsvorschau“ fits
+  360 px and stays.

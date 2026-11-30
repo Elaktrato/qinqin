@@ -27,8 +27,9 @@ Stats is a feature like the others: switched off, the client hides
 - the Stats section (top bar, phone drawer, bottom bar and its More sheet) and the pages `/stats`, `/stats/week` and
   `/stats/characters` (a direct link shows the switched-off notice with a link to Settings → Features);
 - the Stats widgets on Home and in the widget editor: `activity-heatmap`, `reviews-per-day`,
-  `character-map-summary`, `summary-numbers` (owned by `stats`) and `word-states` (owned by `flashcards`, needs
-  `stats` too: a widget is shown only while its owner and every feature it needs are on);
+  `character-map-summary`, `summary-numbers` (owned by `stats`), `review-forecast` (owned by `stats`, needs
+  `flashcards` too, #304) and `word-states` (owned by `flashcards`, needs `stats` too: a widget is shown only while its
+  owner and every feature it needs are on);
 - the links into the Stats pages from other screens (the weekly-summary widget, the milestone card, the reader's
   display settings, the advanced study settings).
 

@@ -8,7 +8,7 @@ Create, rename and delete workspaces ([Workspaces and languages](Workspaces-and-
 
 ## Home
 
-Chooses and orders the home-page widgets. Each widget has an "On the home page" switch and **Move up** / **Move down** buttons (or drag a row by its handle). A preview shows the result and **Reset to default** restores the default layout (continue course, activity, flashcards, the daily goal, then this week; **Continue course** shows only for a language with a [course](Courses)). The Stats summary widgets **Summary** and **Reviews per day** can be added to the home page too. So can the Reader's **Read next** (texts at your level, Chinese and Japanese). Changes save immediately to your account, so every device and workspace gets them. A widget whose plugin is disabled keeps its place and returns when the plugin is enabled again; one that does not fit the active workspace's language is marked "Not available for <language>".
+Chooses and orders the home-page widgets. Each widget has an "On the home page" switch and **Move up** / **Move down** buttons (or drag a row by its handle). A preview shows the result and **Reset to default** restores the default layout (continue course, activity, flashcards, the daily goal, then this week; **Continue course** shows only for a language with a [course](Courses)). The Stats widgets **Summary**, **Reviews per day** and **Review forecast** (the next 7 days as a strip) can be added to the home page too. So can the Reader's **Read next** (texts at your level, Chinese and Japanese). Changes save immediately to your account, so every device and workspace gets them. A widget whose plugin is disabled keeps its place and returns when the plugin is enabled again; one that does not fit the active workspace's language is marked "Not available for <language>".
 
 While the Activity widget is on the home page its row also offers **Heatmap layout**: Garden grid (52 weeks), Month calendar or This week ([Stats and the heatmap](Stats-and-heatmap)). It saves at once to your account; Stats keeps the garden grid.
 
@@ -39,7 +39,7 @@ Your colour theme and adjustments (`/settings?tab=appearance`), saved to your ac
 
 Switch **Decks** (flashcards), the **Reader**, the **Journal**, **Grammar**, **Scripts**, **Practice** (the drills), **Courses** or **Stats** off for yourself. A switched-off feature's page, navigation link and widgets are hidden for you only; nothing is deleted, and reviews and reading time from another device still count in your stats and goals. Switch it back on at any time.
 
-**Stats** off hides the Stats pages (Overview, Week, Characters), the Stats section in the bars and the menu, and the Stats widgets on the home page and in Settings → Home: Activity, Characters, Summary, Reviews per day and Words. Your streak, XP and daily goal stay where you study (the Flashcards widget, the study session, the Daily goal widget), and so do the **This week** widget, the weekly summary notification and the milestone cards.
+**Stats** off hides the Stats pages (Overview, Week, Characters), the Stats section in the bars and the menu, and the Stats widgets on the home page and in Settings → Home: Activity, Characters, Summary, Reviews per day, Review forecast and Words. Your streak, XP and daily goal stay where you study (the Flashcards widget, the study session, the Daily goal widget), and so do the **This week** widget, the weekly summary notification and the milestone cards.
 
 ## Notifications
 
