@@ -85,6 +85,8 @@ func DefaultAuthPolicy() AuthPolicy {
 			// Personal exports per user: 6 per hour. Restore uploads per user:
 			// 5 per hour. Server backups (admin): 1 per minute.
 			"export": {Burst: 6, Every: 10 * time.Minute, MaxKeys: authTableCap},
+			// Card exports (#141) per user: 10 at once, then 30 per hour.
+			"card-export": {Burst: 10, Every: 2 * time.Minute, MaxKeys: authTableCap},
 			// The public lookup routes (GET /api/lookup, /api/segment/at),
 			// per client address: the reader calls them on taps and
 			// hovers, through a client cache. 300 at once, then 20 a

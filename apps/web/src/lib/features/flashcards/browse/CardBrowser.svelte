@@ -31,6 +31,7 @@
 	import { buriedNow } from '../session/siblings';
 	import BrowseList from './BrowseList.svelte';
 	import CardPanel from './CardPanel.svelte';
+	import ExportDialog from './ExportDialog.svelte';
 	import FilterPanel from './FilterPanel.svelte';
 	import { buildRows, cardFacts, rowBaseOf, type BrowseRow, type RowBase } from './browseRows';
 	import { cardHistory } from './cardHistory';
@@ -327,6 +328,16 @@
 		void goto('/study/session');
 	}
 
+	// ---- export (#141) ------------------------------------------------------------------------------
+	// The selection, or every card the filters show; the server builds the file.
+	let exportOpen = $state(false);
+	let exportStarted = $state(false);
+	const exportRows = $derived(chosen.length > 0 ? filtered.filter((row) => selected.has(row.card.id)) : filtered);
+	function openExport(): void {
+		exportStarted = false;
+		exportOpen = true;
+	}
+
 	// The dialogs of the bulk bar.
 	let dialog = $state<DialogKind | null>(null);
 	let dialogOpen = $state(false);
@@ -582,6 +593,7 @@
 				{:else if !wide}
 					<Button onclick={() => (selecting = true)}>{t('flashcards.browse.select')}</Button>
 				{/if}
+				<Button disabled={busy || exportRows.length === 0} onclick={openExport} data-export-open>{t('flashcards.browse.export.open')}</Button>
 			</div>
 			{#if !wide && !selecting}
 				<p class="hint">{t('flashcards.browse.longPressHint')}</p>
@@ -604,6 +616,9 @@
 			{/if}
 			{#if error}
 				<p class="error" role="alert">{error}</p>
+			{/if}
+			{#if exportStarted}
+				<p class="hint" role="status">{t('flashcards.browse.export.started')}</p>
 			{/if}
 
 			{#if filtered.length === 0}
@@ -650,6 +665,16 @@
 					<Button onclick={closeCard}>{t('common.action.close')}</Button>
 				{/snippet}
 			</Dialog>
+		{/if}
+
+		{#if exportOpen && data !== null}
+			<ExportDialog
+				bind:open={exportOpen}
+				rows={exportRows}
+				workspaceId={data.workspaceId}
+				generalDeck={t('flashcards.deck.general')}
+				onstarted={() => (exportStarted = true)}
+			/>
 		{/if}
 
 		{#if dialog !== null}

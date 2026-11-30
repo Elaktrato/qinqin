@@ -427,3 +427,26 @@ and the neighbours it made stale, read by two native-Japanese teacher agents ("S
 - Code (Tanaka): an import over 20 MB shows the limit: `reader.error.fileTooLarge` for a file, new `reader.error.textTooLarge` 「テキストが長すぎます（最大20 MB）。いくつかに分けてから、もう一度お試しください。」 for a paste or page.
 - Not applied: Sato's importEmpty and emptyHint wording, Tanaka's hint and urlBlocked wording, 「保存します」 in urlHint.
 - Follow-up (second review of the two late strings): `reader.error.textTooLarge` 「テキストが大きすぎてインポートできません（最大20 MB）。貼り付けたテキストは、いくつかに分けてインポートしてください。」 (splitting only helps a pasted text); `reader.library.emptyHintImport` 「上の「自分のテキストを追加」でテキストを追加するか、ソースからテキストをインポートしてください。」. Code: the empty-library line is joined with `joinSentences` (no space after 。, a space in en and de; tested).
+
+## Card export (2026-11-30, #141)
+
+The 21 new keys of the card export (`flashcards.browse.export.*` and three `apiError.export*`), read by two
+native-Japanese teacher agents ("Sato", "Tanaka"). Applied (orchestrator's decisions):
+
+- Every language: `failed` 「…もう一度お試しください。」 (both); `apiError.exportTooLarge` names the one switch:
+  「…カードを減らすか、「復習スケジュールと復習履歴を含める」をオフにしてください。」 (Sato); `schedulingHint`
+  「含めない場合、書き出したファイルではすべてのカードが新規カードとして扱われます。」 (Sato: it read as a reset of the
+  learner's own cards).
+- `working` (both): 「ファイルを準備中…」, the catalogue's 〜中… status style.
+- `tooMany` (both): 「一度にエクスポートできるカードは#枚までです。フィルターで絞り込むか、選択するカードを減らしてください。」
+  (Tanaka's 「カードは」; 選択を絞り込む is not natural).
+- `apiError.exportNoCards` (both): 「これらのカードはもうありません（別の端末で削除された可能性があります）。
+  ページを再読み込みしてから、もう一度お試しください。」 (Tanaka).
+- 「Ankiパッケージ」 everywhere, never 「Ankiファイル」 (both): `csvOnly`; `noAnki` 「どのカードもAnkiパッケージには含め
+  られません。形式でCSVを選んでください。」 and `apiError.exportNoAnkiCards` 「…CSVでエクスポートしてください。」 (Sato's
+  「どのカードも」, Tanaka's pointer to the format choice in the dialog).
+- `apkgHint` (Tanaka): 「同じ単語から作った単語カードと…」.
+- `sources` (both, nit): 「…出典が記載されます。共有するときは、この出典を残してください。」 (記載されます: the file does
+  not exist yet; ファイル only once).
+- Glossary rows: Anki file = Ankiパッケージ, ファイルを準備中…, 新規カード (in the exported file).
+- Not applied: Sato's 「Yomitan辞書から取った意味」.
