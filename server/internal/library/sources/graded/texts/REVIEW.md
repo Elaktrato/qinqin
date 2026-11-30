@@ -89,3 +89,11 @@ The estimated JLPT list was revised (#350), and two Japanese texts had to change
   is unchanged.
 
 Checked by two Japanese teacher agents (`claude -p --effort high`, no tools: a Tokyo teacher of N5–N2 adult courses and a Sendai teacher of beginner courses and graded readers), only the changed sentences: every new sentence natural and at N4; both found 「本の絵」 unclear, and teacher B's 「本に出てくる人や動物の絵」 was applied.
+
+## OpenJLPT: Waller's word levels (2026-11-30)
+
+jlpt-words now takes Jonathan Waller's levels (via OpenJLPT), which put some words of nine Japanese texts above
+their level (回 N3, 預かる N2, 神様 N2, 自信 N1). Four texts got glosses only (ja-n4-doctor 回, ja-n4-cooking 気がつく,
+ja-n3-part-time 使い方, ja-n3-convenience チケット); five were reworded minimally (ja-n4-wallet, ja-n4-trains,
+ja-n4-party, ja-n3-festival, ja-n3-letter), with glosses for 神様, つながる and おばあちゃん. Every changed sentence,
+before and after: `docs/superpowers/plans/2026-11-30-openjlpt-graded-changes.md`. Not yet reviewed by teacher agents.
