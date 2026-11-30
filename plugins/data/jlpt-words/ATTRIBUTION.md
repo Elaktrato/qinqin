@@ -109,8 +109,8 @@ sizes (see the level counts below). The checks of the estimate:
 - 86 of 86 anchor words (scripts/jlpt-words/anchors.tsv) the estimate
   places are at or under their allowed level (20 more keep their Waller level);
 - of the 809 one-kanji words, 261 (32.3%) sit at their kanji's own level;
-- of the 1,864 JLPT kanji the words use, 545 (29.2%) first appear in a word
-  at the kanji's own level, 1,308 in an easier one, 11 in a harder one;
+- of the 1,864 JLPT kanji the words use, 540 (29.0%) first appear in a word
+  at the kanji's own level, 1,314 in an easier one, 10 in a harder one;
 - no level is empty.
 
 A word can be a level off; treat a level as a rough guide. 7,685 of the

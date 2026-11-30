@@ -121,10 +121,11 @@ export const JLPT_KANJI_NOTICE =
 	'The JLPT kanji levels are approximate: the JLPT has published no official kanji lists since 2010. ' +
 	"Most come from [Jonathan Waller's JLPT Resources](https://www.tanos.co.uk/jlpt/) (CC BY), the community " +
 	'lists most learning tools use, as cleaned up by [OpenJLPT](https://github.com/evanclan/OpenJLPT) (CC BY-SA 4.0). ' +
-	"Jōyō kanji Waller's lists leave out (such as 分, 誰 and 頃) take the level of the easiest word on Waller's " +
-	'lists that uses them. qinqin gives the remaining ones a level estimated from ' +
+	"Kanji Waller's lists leave out take the level of the easiest word on his lists written with them when that " +
+	'is N3 or harder (頃 and 謎 N3; a word met at N5 or N4 is met in kana). qinqin gives the remaining ones a level estimated from ' +
 	'[KANJIDIC2](https://www.edrdg.org/wiki/index.php/KANJIDIC_Project) (CC BY-SA 4.0, EDRDG): its pre-2010 ' +
-	'JLPT level where it has one, else the school grade.';
+	'JLPT level where it has one, else the school grade. One correction is recorded after a teacher review: 暑 N4 ' +
+	"(Waller's lists have N1).";
 
 export const HSK30_NOTICE =
 	"This instance's operator also installed older, locally generated HSK 3.0 lists, superseded by the " +
@@ -283,11 +284,38 @@ export function parseOpenJlptVocab(texts) {
 	return out;
 }
 
-/** easiestWordLevel is the easiest level of a Waller word whose written form uses the kanji, or null. */
-export function easiestWordLevel(ch, vocab) {
+/** WORD_ROUTE_EASIEST is the easiest level a kanji gets from a Waller word (the teacher review of 2026-11-30). */
+export const WORD_ROUTE_EASIEST = 'N3';
+
+/** KANJI_OVERRIDES are recorded level corrections, applied last: kanji → {level, reason}. */
+export const KANJI_OVERRIDES = new Map([
+	['暑', { level: 'N4', reason: 'grade 3 and on the old 4級 list, and 暑い is an N5 word; Waller/OpenJLPT have N1 (a data gap); teacher review 2026-11-30' }]
+]);
+
+/**
+ * parseJMdictUk reads the JMdict sequence numbers of the entries with a sense
+ * usually written in kana (misc uk).
+ */
+export function parseJMdictUk(xml) {
+	const out = new Set();
+	for (const chunk of xml.split('<entry>').slice(1)) {
+		const body = chunk.slice(0, chunk.indexOf('</entry>'));
+		const seq = Number(/<ent_seq>(\d+)<\/ent_seq>/.exec(body)?.[1]);
+		if (seq && body.includes('<misc>&uk;</misc>')) out.add(seq);
+	}
+	return out;
+}
+
+/**
+ * easiestWordLevel is the easiest level of a Waller word whose written form
+ * uses the kanji, or null; a word whose JMdict entry (jmdict_id) is in `uk`
+ * (usually written in kana: 大丈夫 aside, learners meet 貼る, 無くす, 凄い as
+ * はる, なくす, すごい) does not count.
+ */
+export function easiestWordLevel(ch, vocab, uk = new Set()) {
 	let best = null;
 	for (const v of vocab) {
-		if (!v.word.includes(ch)) continue;
+		if (!v.word.includes(ch) || (v.jmdictId !== null && uk.has(v.jmdictId))) continue;
 		if (best === null || JLPT_LEVELS.indexOf(v.level.slice(1)) < JLPT_LEVELS.indexOf(best.slice(1))) best = v.level;
 	}
 	return best;
@@ -419,20 +447,26 @@ export function parseKanjidic2(xml) {
  * as OpenJLPT gives them ({levels, supplementary} of parseOpenJlptKanji and
  * the vocab of parseOpenJlptVocab) and KANJIDIC2: every Waller kanji at its
  * level, in file order; then, appended to their levels by frequency rank
- * (none last), then code point, each supplementary kanji at OpenJLPT's level
- * when that is the level of the easiest Waller word using it (so the level
- * comes from Waller, the OpenJLPT Ruling), and every other kanji gapLevel
- * places. added counts the appended kanji by rule: word (a Waller word
- * level), old (an old <jlpt> level) and grade (the grade rule).
+ * (none last), then code point, each supplementary kanji at the level of the
+ * easiest Waller word written with it (so the level comes from Waller, the
+ * OpenJLPT Ruling), skipping words usually written in kana (uk: the JMdict
+ * ids of parseJMdictUk), when that level is WORD_ROUTE_EASIEST or harder (a
+ * word met at N5/N4 is met in kana; the teacher review of 2026-11-30); every
+ * other kanji, these included when the route does not place them, as gapLevel
+ * places it. Last, each recorded override moves its kanji to the
+ * end of its level. added counts the kanji by rule: word (a Waller word
+ * level), old (an old <jlpt> level), grade (the grade rule) and override.
  */
-export function approxJlptLevels({ levels: waller, supplementary, vocab }, kanjidic) {
+export function approxJlptLevels({ levels: waller, supplementary, vocab, uk = new Set() }, kanjidic, overrides = KANJI_OVERRIDES) {
 	const levels = waller.map((level) => ({ name: level.name, entries: [...level.entries] }));
 	const listed = new Set(levels.flatMap((level) => level.entries));
 	const gap = new Map(levels.map((level) => [level.name, []]));
-	const added = { word: 0, old: 0, grade: 0 };
+	const added = { word: 0, old: 0, grade: 0, override: 0 };
 	const placed = new Set();
-	for (const [ch, level] of supplementary) {
-		if (listed.has(ch) || easiestWordLevel(ch, vocab) !== level) continue;
+	const order = levels.map((level) => level.name);
+	for (const ch of supplementary.keys()) {
+		const level = listed.has(ch) ? null : easiestWordLevel(ch, vocab, uk);
+		if (level === null || order.indexOf(level) < order.indexOf(WORD_ROUTE_EASIEST)) continue;
 		gap.get(level).push({ ch, freq: kanjidic.get(ch)?.freq ?? Infinity });
 		placed.add(ch);
 		added.word++;
@@ -447,6 +481,15 @@ export function approxJlptLevels({ levels: waller, supplementary, vocab }, kanji
 	for (const level of levels) {
 		const extra = gap.get(level.name).sort((a, b) => a.freq - b.freq || a.ch.codePointAt(0) - b.ch.codePointAt(0));
 		level.entries.push(...extra.map((e) => e.ch));
+	}
+	for (const [ch, o] of overrides) {
+		const to = levels.find((level) => level.name === (typeof o === 'string' ? o : o.level));
+		if (to === undefined) fail(`kanji override ${ch}: unknown level`);
+		// An override moves a listed kanji; one the inputs do not list stays out.
+		if (!levels.some((level) => level.entries.includes(ch))) continue;
+		for (const level of levels) level.entries = level.entries.filter((e) => e !== ch);
+		to.entries.push(ch);
+		added.override++;
 	}
 	return { levels, added };
 }
@@ -714,10 +757,19 @@ async function readJlptInputs(openjlpt, packs) {
 		fail(`KANJIDIC2: ${join(kanjidicDir, 'kanjidic2.xml.gz')} is not gzip: ${err.message}`);
 	}
 	const created = /<date_of_creation>([^<]*)<\/date_of_creation>/.exec(xml)?.[1] ?? 'unknown date';
+	const jmdictPath = join(packs, 'jmdict', 'jmdict.xml.gz');
+	let jmdictXml;
+	try {
+		files['jmdict/jmdict.xml.gz'] = await readFile(jmdictPath);
+		jmdictXml = gunzipSync(files['jmdict/jmdict.xml.gz']).toString('utf8');
+	} catch (err) {
+		fail(`read ${jmdictPath} (${err.code ?? err.message}): the JLPT kanji levels need the bundled JMdict (plugins/data/jmdict) to skip words usually written in kana`);
+	}
+	sums['jmdict/jmdict.xml.gz'] = sha256(files['jmdict/jmdict.xml.gz']);
 	return {
 		files,
 		sums,
-		waller: { ...parseOpenJlptKanji(kanjiTexts), vocab: parseOpenJlptVocab(vocabTexts) },
+		waller: { ...parseOpenJlptKanji(kanjiTexts), vocab: parseOpenJlptVocab(vocabTexts), uk: parseJMdictUk(jmdictXml) },
 		kanjidic: parseKanjidic2(xml),
 		kanjidicDate: created
 	};
@@ -751,7 +803,8 @@ async function mainJlpt(args) {
 	const joyoLeft = joyo.filter(([ch]) => !placed.has(ch)).length;
 	const nameKanji = base[base.length - 1].entries.filter((ch) => (kanjidic.get(ch)?.grade ?? 0) >= 9).length;
 	const total = levels.reduce((n, level) => n + level.entries.length, 0);
-	const byGap = [...placed].filter((ch) => !listed.has(ch) && !(waller.supplementary.has(ch) && easiestWordLevel(ch, waller.vocab) === waller.supplementary.get(ch)));
+	const viaWord = (ch) => ['N3', 'N2', 'N1'].includes(easiestWordLevel(ch, waller.vocab, waller.uk));
+	const byGap = [...placed].filter((ch) => !listed.has(ch) && !KANJI_OVERRIDES.has(ch) && !(waller.supplementary.has(ch) && viaWord(ch)));
 	const gapSupplementary = byGap.filter((ch) => waller.supplementary.has(ch)).length;
 	const gradeEight = byGap.filter((ch) => kanjidic.get(ch)?.old === null && kanjidic.get(ch)?.grade === 8).length;
 
@@ -816,11 +869,14 @@ and Waller's N1 holds ${nameKanji} jinmeiyō (name) kanji such as 伊, 智, 弘 
 \`scripts/prepare-level-packs.mjs\` places each kanji Waller's lists omit,
 in this order:
 
-w. A jōyō kanji OpenJLPT marks \`supplementary\` takes OpenJLPT's level when
-   that is the level of the easiest word on Waller's lists whose written
-   form uses it (自分 places 分 at N5, 誰 places 誰 at N5): a level that
-   comes from Waller. ${added.word} kanji. OpenJLPT puts the others at N1;
-   qinqin places those ${gapSupplementary} by the rules below instead.
+w. A kanji OpenJLPT marks \`supplementary\` (a jōyō kanji missing from
+   Waller's lists, by OpenJLPT's count; 凄 is not jōyō) takes the level of
+   the easiest word on Waller's lists written with it when that is
+   ${WORD_ROUTE_EASIEST} or harder: a word met at N5 or N4 is met in kana, so such a kanji
+   goes by the rules below (誰, 丈, 分). Words JMdict marks as usually written
+   in kana (貼る, 無くす, 凄い) do not count. ${added.word} kanji
+   (頃, 謎, 鍋 N3; 枕, 餅 N2). The other ${gapSupplementary} go by the rules below
+   (OpenJLPT puts them at N1 or at their kana word's level).
 a. A kanji with a pre-2010 four-level JLPT level in KANJIDIC2 (\`<jlpt>\`):
    4 → N5, 3 → N4, 1 → N1; 2 → N3 when its newspaper frequency rank
    (\`<freq>\`) is ${OLD2_N3_MAX_FREQ} or better, else (or with no rank) N2.
@@ -841,8 +897,10 @@ the held-out kanji the old-level mapping agrees with Waller on about
 four in five. The grade rule agrees on about three in five, but that was
 measured on kanji that have an old level; rule b places only kanji without
 one, ${gradeEight} of them grade 8 (mostly 2010 jōyō additions such as 闇
-and 鍵 that no Waller word uses), all at N1.
+and 鍵 that no Waller word is written with), all at N1.
 Treat a derived level as a rough guide. ${joyoLeft === 0 ? 'Every jōyō kanji now has a level.' : `${joyoLeft} jōyō kanji still have no level.`}
+
+Recorded overrides (applied last, ${added.override}): ${[...KANJI_OVERRIDES].map(([ch, o]) => `${ch} → ${o.level} (${o.reason})`).join('; ')}.
 
 Order: each level lists Waller's kanji in OpenJLPT's file order, then the
 added kanji by frequency rank (none last), then code point. ${total} kanji;
@@ -850,12 +908,12 @@ levels (Waller + added): ${perLevel}.
 
 Input files (SHA-256):
 
-${sumsBlock(sums, [...Object.keys(OPENJLPT_SHA256).filter((n) => n.startsWith('data/json/kanji/') || n.startsWith('data/json/vocab/')), 'LICENSE', 'kanjidic2/kanjidic2.xml.gz', 'kanjidic2/LICENSE'])}
+${sumsBlock(sums, [...Object.keys(OPENJLPT_SHA256).filter((n) => n.startsWith('data/json/kanji/') || n.startsWith('data/json/vocab/')), 'LICENSE', 'kanjidic2/kanjidic2.xml.gz', 'kanjidic2/LICENSE', 'jmdict/jmdict.xml.gz'])}
 `
 	});
 
 	console.log(`jlpt-kanji: ${total} kanji; ${countsLine(levels)}`);
-	console.log(`  Waller ${listed.size}; added ${added.word} by a Waller word level, ${added.old} by old JLPT level, ${added.grade} by grade; per level (Waller + added): ${perLevel}`);
+	console.log(`  Waller ${listed.size}; added ${added.word} by a Waller word level, ${added.old} by old JLPT level, ${added.grade} by grade, ${added.override} by override; per level (Waller + added): ${perLevel}`);
 }
 
 /**

@@ -38,19 +38,22 @@ and Waller's N1 holds 247 jinmeiyō (name) kanji such as 伊, 智, 弘 and 彦.
 `scripts/prepare-level-packs.mjs` places each kanji Waller's lists omit,
 in this order:
 
-w. A jōyō kanji OpenJLPT marks `supplementary` takes OpenJLPT's level when
-   that is the level of the easiest word on Waller's lists whose written
-   form uses it (自分 places 分 at N5, 誰 places 誰 at N5): a level that
-   comes from Waller. 87 kanji. OpenJLPT puts the others at N1;
-   qinqin places those 85 by the rules below instead.
+w. A kanji OpenJLPT marks `supplementary` (a jōyō kanji missing from
+   Waller's lists, by OpenJLPT's count; 凄 is not jōyō) takes the level of
+   the easiest word on Waller's lists written with it when that is
+   N3 or harder: a word met at N5 or N4 is met in kana, so such a kanji
+   goes by the rules below (誰, 丈, 分). Words JMdict marks as usually written
+   in kana (貼る, 無くす, 凄い) do not count. 68 kanji
+   (頃, 謎, 鍋 N3; 枕, 餅 N2). The other 104 go by the rules below
+   (OpenJLPT puts them at N1 or at their kana word's level).
 a. A kanji with a pre-2010 four-level JLPT level in KANJIDIC2 (`<jlpt>`):
    4 → N5, 3 → N4, 1 → N1; 2 → N3 when its newspaper frequency rank
    (`<freq>`) is 521 or better, else (or with no rank) N2.
-   7 kanji.
+   11 kanji.
 b. Else a jōyō kanji (`<grade>` 1–8), by school grade:
    grade ≤ 1 → N5, grade ≤ 2 → N4, grade ≤ 4 → N3, grade ≤ 5 → N2,
    higher grades (6, and 8 for the secondary-school jōyō kanji) → N1;
-   with no frequency rank → N1. 82 kanji.
+   with no frequency rank → N1. 97 kanji.
 c. Anything else (jinmeiyō name kanji, kanji with no grade) is not listed.
 
 The thresholds of a and b were calibrated against Waller's lists themselves
@@ -62,13 +65,15 @@ on kanji like the ones rule a places, not like the ones rule b places. On
 the held-out kanji the old-level mapping agrees with Waller on about
 four in five. The grade rule agrees on about three in five, but that was
 measured on kanji that have an old level; rule b places only kanji without
-one, 76 of them grade 8 (mostly 2010 jōyō additions such as 闇
-and 鍵 that no Waller word uses), all at N1.
+one, 91 of them grade 8 (mostly 2010 jōyō additions such as 闇
+and 鍵 that no Waller word is written with), all at N1.
 Treat a derived level as a rough guide. Every jōyō kanji now has a level.
+
+Recorded overrides (applied last, 1): 暑 → N4 (grade 3 and on the old 4級 list, and 暑い is an N5 word; Waller/OpenJLPT have N1 (a data gap); teacher review 2026-11-30).
 
 Order: each level lists Waller's kanji in OpenJLPT's file order, then the
 added kanji by frequency rank (none last), then code point. 2387 kanji;
-levels (Waller + added): N5 79 + 5, N4 166 + 3, N3 367 + 26, N2 367 + 31, N1 1232 + 111.
+levels (Waller + added): N5 79 + 1, N4 166 + 1, N3 367 + 24, N2 367 + 30, N1 1232 + 120.
 
 Input files (SHA-256):
 
@@ -85,3 +90,4 @@ Input files (SHA-256):
     28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5  LICENSE
     f3bfc5a832a974e452e186f3f990573dcde61ed63956db71d65fc353e4c4584d  kanjidic2/kanjidic2.xml.gz
     28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5  kanjidic2/LICENSE
+    3a77bf9af599c1264deef9780b8b1a9f53ea16e1aab30ebaf3c64a6f816ccc4f  jmdict/jmdict.xml.gz

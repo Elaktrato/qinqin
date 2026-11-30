@@ -19,6 +19,8 @@ import {
 	easiestWordLevel,
 	gapLevel,
 	hskWordLevels,
+	KANJI_OVERRIDES,
+	parseJMdictUk,
 	parseKanjidic2,
 	parseOpenJlptKanji,
 	parseOpenJlptVocab,
@@ -65,11 +67,11 @@ function kanjidic2XML(chars) {
 const KANJI_FILES = {
 	n5: [
 		{ character: '日', level: 'N5' },
-		{ character: '分', level: 'N5', supplementary: true }, // the easiest Waller word 自分 is N5: kept
-		{ character: '誰', level: 'N5', supplementary: true } // the word 誰 is N5: kept (the grade rule says N1)
+		{ character: '分', level: 'N5', supplementary: true }, // its easiest Waller word 自分 is N5, easier than the route allows: KANJIDIC2 (old 4 → N5)
+		{ character: '誰', level: 'N5', supplementary: true } // its only word 誰 is usually written in kana: KANJIDIC2 (grade 8 → N1)
 	],
 	n4: [{ character: '語', level: 'N4' }],
-	n3: [{ character: '畑', level: 'N3', supplementary: true }], // no Waller word at N3 (畑 is N4 here): KANJIDIC2
+	n3: [{ character: '畑', level: 'N3', supplementary: true }], // the word 畑 is N3 here: placed by it
 	n2: [],
 	n1: [
 		{ character: '岡', level: 'N1', supplementary: true }, // no Waller word uses it: KANJIDIC2 (grade 4 → N3)
@@ -81,8 +83,8 @@ const VOCAB_FILES = {
 		{ word: '自分', reading: 'じぶん', level: 'N5', jmdict_id: 1 },
 		{ word: '誰', reading: 'だれ', level: 'N5', jmdict_id: 2 }
 	],
-	n4: [{ word: '畑', reading: 'はたけ', level: 'N4', jmdict_id: 3 }],
-	n3: [],
+	n4: [],
+	n3: [{ word: '畑', reading: 'はたけ', level: 'N3', jmdict_id: 3 }],
 	n2: [],
 	n1: [{ word: '分', reading: 'ぶん', level: 'N1', jmdict_id: 4 }]
 };
@@ -178,28 +180,49 @@ test('parseOpenJlptVocab reads word, reading, level and the JMdict id of every l
 	);
 });
 
-test('easiestWordLevel is the easiest level of a Waller word that uses the kanji', () => {
+/** The JMdict entries of the fixture that are usually written in kana: 誰 (id 2). */
+const UK = new Set([2]);
+
+test('easiestWordLevel is the easiest level of a Waller word that uses the kanji, skipping words usually written in kana', () => {
 	const vocab = parseOpenJlptVocab(openjlptTexts(VOCAB_FILES));
 	assert.equal(easiestWordLevel('分', vocab), 'N5'); // 自分 N5 beats 分 N1
-	assert.equal(easiestWordLevel('畑', vocab), 'N4');
+	assert.equal(easiestWordLevel('畑', vocab), 'N3');
 	assert.equal(easiestWordLevel('岡', vocab), null);
+	assert.equal(easiestWordLevel('誰', vocab), 'N5');
+	assert.equal(easiestWordLevel('誰', vocab, UK), null); // 誰 is usually written だれ
 });
 
-test('approxJlptLevels keeps Waller, places supplementary kanji by their easiest word, and fills the gaps from KANJIDIC2', () => {
+test('parseJMdictUk lists the entries with a sense usually written in kana', () => {
+	const xml = '<JMdict>\n<entry>\n<ent_seq>1</ent_seq>\n<r_ele><reb>a</reb></r_ele>\n<sense><pos>&n;</pos><gloss>x</gloss></sense>\n<sense><misc>&uk;</misc><gloss>y</gloss></sense>\n</entry>\n<entry>\n<ent_seq>2</ent_seq>\n<r_ele><reb>b</reb></r_ele>\n<sense><gloss>z</gloss></sense>\n</entry>\n</JMdict>';
+	assert.deepEqual([...parseJMdictUk(xml)], [1]);
+});
+
+test('approxJlptLevels keeps Waller, places supplementary kanji by their easiest word when that is N3 or harder, and fills the gaps from KANJIDIC2', () => {
 	const kd = parseKanjidic2(kanjidic2XML(FIXTURE_KANJI));
-	const waller = { ...parseOpenJlptKanji(openjlptTexts(KANJI_FILES)), vocab: parseOpenJlptVocab(openjlptTexts(VOCAB_FILES)) };
-	const { levels, added } = approxJlptLevels(waller, kd);
+	const waller = { ...parseOpenJlptKanji(openjlptTexts(KANJI_FILES)), vocab: parseOpenJlptVocab(openjlptTexts(VOCAB_FILES)), uk: UK };
+	const { levels, added } = approxJlptLevels(waller, kd, new Map());
 	assert.deepEqual(
 		levels.map((l) => [l.name, l.entries]),
 		[
-			['N5', ['日', '分', '誰']], // Waller first, then the added by frequency rank
-			['N4', ['語', '畑']], // 畑: OpenJLPT's N3 is no Waller word level, KANJIDIC2 old level 3
-			['N3', ['岡', '的']], // by frequency rank: 463, then the cut
+			['N5', ['日', '分']], // 分: KANJIDIC2, its word is N5
+			['N4', ['語']],
+			['N3', ['岡', '的', '畑']], // 畑 by its word; by frequency rank
 			['N2', ['坊', '璽']],
-			['N1', ['吾', '闇']]
+			['N1', ['吾', '誰', '闇']] // 誰: its word is usually kana, so the grade rule
 		]
 	);
-	assert.deepEqual(added, { word: 2, old: 5, grade: 2 });
+	assert.deepEqual(added, { word: 1, old: 5, grade: 3, override: 0 });
+});
+
+test('approxJlptLevels applies the recorded kanji overrides last', () => {
+	const kd = parseKanjidic2(kanjidic2XML(FIXTURE_KANJI));
+	const waller = { ...parseOpenJlptKanji(openjlptTexts(KANJI_FILES)), vocab: parseOpenJlptVocab(openjlptTexts(VOCAB_FILES)), uk: UK };
+	const { levels, added } = approxJlptLevels(waller, kd, new Map([['語', 'N2'], ['誰', 'N4']]));
+	assert.deepEqual(levels[1].entries, ['誰']);
+	assert.deepEqual(levels[3].entries, ['坊', '璽', '語']);
+	assert.equal(added.override, 2);
+	assert.equal(KANJI_OVERRIDES.get('暑')?.level, 'N4');
+	assert.match(KANJI_OVERRIDES.get('暑').reason, /teacher review 2026-11-30/);
 });
 
 test('approxJlptLevels orders the added kanji by frequency, then code point', () => {
@@ -211,8 +234,8 @@ test('approxJlptLevels orders the added kanji by frequency, then code point', ()
 			{ literal: '宛', grade: 8 }
 		])
 	);
-	const empty = { levels: ['N5', 'N4', 'N3', 'N2', 'N1'].map((name) => ({ name, entries: [] })), supplementary: new Map(), vocab: [] };
-	const { levels } = approxJlptLevels(empty, kd);
+	const empty = { levels: ['N5', 'N4', 'N3', 'N2', 'N1'].map((name) => ({ name, entries: [] })), supplementary: new Map(), vocab: [], uk: new Set() };
+	const { levels } = approxJlptLevels(empty, kd, new Map());
 	assert.deepEqual(levels[4].entries, ['誰', '俺', '宛', '闇']);
 });
 
@@ -248,6 +271,8 @@ function jlptFixture(dir, { withKanjidic = true, withVocab = true } = {}) {
 		writeFileSync(join(packs, 'kanjidic2', 'kanjidic2.xml.gz'), gzipSync(Buffer.from(kanjidic2XML(FIXTURE_KANJI))));
 		writeFileSync(join(packs, 'kanjidic2', 'LICENSE'), 'CC BY-SA 4.0 licence text\n');
 	}
+	mkdirSync(join(packs, 'jmdict'));
+	writeFileSync(join(packs, 'jmdict', 'jmdict.xml.gz'), gzipSync(Buffer.from('<JMdict>\n<entry>\n<ent_seq>2</ent_seq>\n<k_ele><keb>誰</keb></k_ele>\n<r_ele><reb>だれ</reb></r_ele>\n<sense><misc>&uk;</misc><gloss>who</gloss></sense>\n</entry>\n</JMdict>\n')));
 	return { openjlpt, packs };
 }
 
@@ -393,7 +418,8 @@ test('the pack notices carry the Sources page caveats in the notice mini-markup'
 	assert.match(JLPT_KANJI_NOTICE, /\[OpenJLPT\]\(https:\/\/github\.com\/evanclan\/OpenJLPT\) \(CC BY-SA 4\.0\)/);
 	assert.doesNotMatch(JLPT_KANJI_NOTICE, /kanjiapi/);
 	assert.match(JLPT_KANJI_NOTICE, /\[KANJIDIC2\]\(https:\/\/www\.edrdg\.org\/wiki\/index\.php\/KANJIDIC_Project\)/);
-	assert.match(JLPT_KANJI_NOTICE, /分, 誰 and 頃/);
+	assert.match(JLPT_KANJI_NOTICE, /頃 and 謎/);
+	assert.match(JLPT_KANJI_NOTICE, /暑/);
 	assert.match(HSK30_NOTICE, /superseded by the bundled official word and character lists/);
 	assert.match(HSK30_NOTICE, /\[ivankra\/hsk30\]\(https:\/\/github\.com\/ivankra\/hsk30\)/);
 	assert.match(HSK30_NOTICE, /版权所有：中华人民共和国教育部/);
