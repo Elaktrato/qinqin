@@ -100,6 +100,10 @@
 		</label>
 	</fieldset>
 	<p class="line muted">{type === 'ahead' ? t('study.practice.aheadHint') : t('study.practice.cramHint')}</p>
+	<!-- The promise holds only while the answers are practice: never with "Count these as real reviews" on. -->
+	{#if !(type === 'ahead' && real && realAllowed)}
+		<p class="line" data-practice-unchanged>{t('study.practice.unchanged')}</p>
+	{/if}
 
 	{#if type === 'cram'}
 		<fieldset class="chips">

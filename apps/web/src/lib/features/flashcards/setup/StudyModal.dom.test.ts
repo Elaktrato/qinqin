@@ -359,7 +359,7 @@ describe('the study modal: review ahead and cram (#303)', () => {
 		const link = within(dialog).getByRole('button', { name: 'Review ahead or cram…' }) as HTMLButtonElement;
 		await waitFor(() => expect(link.disabled).toBe(false));
 		await fireEvent.click(link);
-		await within(dialog).findByRole('heading', { name: 'Practise without changing your schedule' });
+		await within(dialog).findByRole('heading', { name: 'Review ahead or cram' });
 		return dialog;
 	}
 
@@ -402,6 +402,19 @@ describe('the study modal: review ahead and cram (#303)', () => {
 		await fireEvent.click(within(dialog).getByRole('radio', { name: 'Failed recently' }));
 		await waitFor(() => expect(dialog.querySelector('[data-practice-count]')?.textContent).toContain('0 cards to practise'));
 		expect((within(dialog).getByRole('button', { name: 'Start practice' }) as HTMLButtonElement).disabled).toBe(true);
+	});
+
+	it('promises an unchanged schedule only while the answers are not counted as real reviews (teacher review)', async () => {
+		const dialog = await openPractice();
+		const promise = 'Your schedule stays as it is.';
+		expect(within(dialog).getByText(promise)).toBeTruthy();
+		await fireEvent.click(within(dialog).getByRole('checkbox', { name: 'Count these as real reviews' }));
+		expect(within(dialog).queryByText(promise)).toBeNull();
+		expect(dialog.textContent).not.toContain('stays as it is');
+		expect(dialog.textContent).not.toContain('without changing');
+		// Cram never counts as real reviews: the promise is back.
+		await fireEvent.click(within(dialog).getByRole('radio', { name: 'Cram' }));
+		expect(within(dialog).getByText(promise)).toBeTruthy();
 	});
 
 	it('Back returns to the main view', async () => {
