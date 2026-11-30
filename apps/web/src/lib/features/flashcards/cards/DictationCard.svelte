@@ -81,7 +81,9 @@
 	let check = $state<DictationCheck | null>(null);
 
 	const left = $derived(freeReplaysLeft(plays, settings.freeReplays));
-	const counting = $derived(plays > 0 && left === 0);
+	// No free replay left (also with 0 free before the first play): the hint note, never "0 left" (the message
+	// parser refuses =0 branches).
+	const counting = $derived(left === 0);
 	const marksRight = $derived(check === null ? 0 : check.answerMarks.filter((m) => m.mark === 'ok').length);
 
 	onMount(() => {

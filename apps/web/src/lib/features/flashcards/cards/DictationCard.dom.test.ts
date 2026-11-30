@@ -84,6 +84,13 @@ describe('DictationCard front', () => {
 		expect(screen.getByTestId('dictation-replays').textContent).toContain('Each further replay counts as a hint.');
 	});
 
+	it('with no free replay left (0 free, even before the first play) it never says "0 left", only that a replay is a hint', async () => {
+		setup({ settings: { slow: false, freeReplays: 0 } });
+		const status = screen.getByTestId('dictation-replays');
+		expect(status.textContent).toContain('Each further replay counts as a hint.');
+		expect(status.textContent).not.toMatch(/\b0\b/);
+	});
+
 	it('Enter checks a typed answer: right is Good', async () => {
 		const { onDone } = setup();
 		await fireEvent.input(field(), { target: { value: '公式' } });
