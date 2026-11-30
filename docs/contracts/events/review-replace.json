@@ -1,7 +1,7 @@
 {
   "version": 1,
   "rule": "events/review-replace",
-  "note": "Over the review events a client holds: a valid review E links to T when E.payload.replaces equals T.id (T.id != E.id), both are valid reviews (review-parse.json) of the same workspace and cardId, and their instants fall in the same whole second. Links join reviews into families (connected components); in each family only the greatest id (plain string comparison) counts, every other member is replaced and counts nowhere. live: the ids that count, in (instant, id) order; replaced: the replaced ids, sorted.",
+  "note": "Over the review events a client holds: a valid review E links to T when E.payload.replaces equals T.id (T.id != E.id), both are valid reviews (review-parse.json) of the same workspace and cardId, and their instants fall in the same whole second. Links join reviews into families (connected components); in each family only the greatest id (plain string comparison) counts, every other member is replaced and counts nowhere. live: the ids that count, in (instant, id) order; replaced: the replaced ids, sorted. Practice answers (`practice` events, #303, study/practice.json) follow the same rule among themselves: a link also needs both events to be of the same type, so a practice answer never replaces a review and a review never replaces a practice answer.",
   "cases": [
     {
       "name": "a misclick replaced by the intended grade",
@@ -865,6 +865,110 @@
       "replaced": [
         "01KAPZ00000000000000000001"
       ]
+    },
+    {
+      "name": "a changed practice grade replaces the practice answer",
+      "note": "Back in a cram session (#303): only the replacement counts",
+      "events": [
+        {
+          "id": "01KAPZ00000000000000000201",
+          "workspaceId": 7,
+          "device": "web",
+          "ts": "2026-11-22T09:00:00Z",
+          "type": "practice",
+          "payload": {
+            "cardId": "c1",
+            "mode": "vocab",
+            "grade": 1,
+            "session": "cram"
+          }
+        },
+        {
+          "id": "01KAPZ00000000000000000202",
+          "workspaceId": 7,
+          "device": "web",
+          "ts": "2026-11-22T09:00:00Z",
+          "type": "practice",
+          "payload": {
+            "cardId": "c1",
+            "mode": "vocab",
+            "grade": 3,
+            "session": "cram",
+            "replaces": "01KAPZ00000000000000000201"
+          }
+        }
+      ],
+      "live": [
+        "01KAPZ00000000000000000202"
+      ],
+      "replaced": [
+        "01KAPZ00000000000000000201"
+      ]
+    },
+    {
+      "name": "a practice answer never replaces a review, nor a review a practice answer",
+      "note": "links across the two types are ignored: all four count",
+      "events": [
+        {
+          "id": "01KAPZ00000000000000000211",
+          "workspaceId": 7,
+          "device": "web",
+          "ts": "2026-11-22T09:00:00Z",
+          "type": "review",
+          "payload": {
+            "cardId": "c1",
+            "mode": "vocab",
+            "grade": 1
+          }
+        },
+        {
+          "id": "01KAPZ00000000000000000212",
+          "workspaceId": 7,
+          "device": "web",
+          "ts": "2026-11-22T09:00:00Z",
+          "type": "practice",
+          "payload": {
+            "cardId": "c1",
+            "mode": "vocab",
+            "grade": 3,
+            "session": "ahead",
+            "replaces": "01KAPZ00000000000000000211"
+          }
+        },
+        {
+          "id": "01KAPZ00000000000000000213",
+          "workspaceId": 7,
+          "device": "web",
+          "ts": "2026-11-22T09:01:00Z",
+          "type": "practice",
+          "payload": {
+            "cardId": "c2",
+            "mode": "vocab",
+            "grade": 1,
+            "session": "cram"
+          }
+        },
+        {
+          "id": "01KAPZ00000000000000000214",
+          "workspaceId": 7,
+          "device": "web",
+          "ts": "2026-11-22T09:01:00Z",
+          "type": "review",
+          "payload": {
+            "cardId": "c2",
+            "mode": "vocab",
+            "grade": 3,
+            "replaces": "01KAPZ00000000000000000213"
+          }
+        }
+      ],
+      "live": [
+        "01KAPZ00000000000000000211",
+        "01KAPZ00000000000000000212",
+        "01KAPZ00000000000000000213",
+        "01KAPZ00000000000000000214"
+      ],
+      "replaced": []
     }
   ],
   "generated": {

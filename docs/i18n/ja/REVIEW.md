@@ -251,3 +251,29 @@ decisions):
   「カードの出題を停止」.
 - Not applied: `app.shortcuts.key.meta` → Win (both, nit; Meta stays, it also fits Linux), Tanaka's optional alignment
   of `study.session.suspendedNote` (キー first).
+
+## Review ahead and cram (2026-11-30, #303)
+
+The 32 new keys of review ahead and cram (`study.practice.*`, `study.session.practice*`, `activity.source.practice.*`),
+read by two native-Japanese teacher agents ("Sato", "Tanaka"). No must-fix. Applied (orchestrator's decisions):
+
+- Behaviour, all languages (Tanaka, noted for the code; German and the English source the same): with 「通常の復習とし
+  て記録する」 on, the hints still said 「復習スケジュールは変わりません」. The promise is now its own line,
+  `study.practice.unchanged` 「復習スケジュールは変わりません。」, shown only while the answers are practice; the title is
+  neutral (「先取り復習・集中練習」); the hints lost the sentence. Test in `StudyModal.dom.test.ts`.
+- `study.practice.fromSetup` (both): 「ここで」 pointed at nothing (the practice view replaces the study window):
+  Tanaka's 「選択中のデッキ（または級）とカードの種類を使います。」; not Sato's 「学習の設定で選んだ…」.
+- `study.practice.sourceSetup` (both): 「選択中のデッキ・級」.
+- `study.practice.aheadHint` (both): 「数日以内」 does not fit 30 or 365 days, 「早い順」 needs its noun: Sato's
+  「指定した日数以内に復習予定日が来るカードを、予定日の早い順に出題します。」 (without the schedule sentence).
+- `study.practice.cramHint` (Tanaka): 「好きなカード」 can read as favourites: 「どのカードでも、何度でも練習できます。」
+- `study.practice.realVacation` (both): Tanaka's reason form 「休暇中は使えません。復習スケジュールが一時停止しているため
+  です。」
+- `study.practice.realNote` (Sato): 「次の復習間隔」.
+- `study.practice.days` (Sato): 「#日間」 (a bare 「1日」 reads as ついたち).
+- `study.practice.source` (both): 「出題するカード」. `study.practice.size` (Sato): 「出題枚数」; not Tanaka's
+  「1セッションの枚数」.
+- `study.session.practiceEmptyText` (both): 「条件に合うカードがありません。別の条件を選んでください。」 (orchestrator's
+  wording; not 「日数か」, which a cram over the setup's cards does not have).
+- Not applied: `study.practice.count` 「対象：カード#枚」 (Tanaka, nit); `study.session.emptyText` final 「。」 (Sato, nit,
+  outside #303: left for a catalogue sweep).

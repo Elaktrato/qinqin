@@ -3,7 +3,7 @@
 // module, so limits.ts need not import the scheduler (#175). Rules:
 // docs/contracts/events/ (review parsing and replay order).
 
-import type { ReviewEvent } from './types';
+import type { AnswerEvent, ReviewEvent } from './types';
 
 /** An RFC 3339 instant in epoch ms; 0 for an unparsable one. */
 export function instantOf(ts: string): number {
@@ -22,7 +22,7 @@ export function compareById(a: { id: string }, b: { id: string }): number {
  * anything; ts-fsrs throws on unknown grades and would otherwise break
  * every queue build.
  */
-export function isValidReview(review: ReviewEvent): boolean {
+export function isValidReview(review: AnswerEvent): boolean {
 	if (review === null || typeof review !== 'object') return false;
 	if (typeof review.ts !== 'string' || Number.isNaN(Date.parse(review.ts))) return false;
 	const payload: unknown = review.payload;

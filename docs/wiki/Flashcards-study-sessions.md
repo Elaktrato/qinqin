@@ -183,9 +183,21 @@ The decks list, a deck's page and Stats say how many cards are suspended. Due an
 
 Tags are one word each (up to 40 characters, at most 20 per card) and are not case-sensitive. Tags, resets and suspensions sync and are in backups. A reset is ignored by an app version older than v0.10.0.
 
+## Review ahead and cram
+
+Before an exam or a trip you can practise without the extra answers changing your schedule. In the study window, **Review ahead or cram…** opens the practice choices; they use the decks (or the level) and the card types chosen there.
+
+- **Review ahead:** the cards due in the next 1, 3 or 7 days (or a number you type, up to 365), soonest first. Cards already due are left out: **Start studying** has those.
+- **Cram:** any of your cards, as often as you like: every card of the chosen decks or level (new cards included), or the cards you answered **Again** in the last days. A selection from the card browser can be crammed too.
+- **Session size:** 10, 20, 50, 100 or all; no daily limits apply.
+
+Your answers are recorded as **practice**: the schedule stays exactly as it was, new cards stay new, and nothing is buried. Practice still counts: each answer earns 5 XP plus the grade bonus, keeps your streak, and shows on the heatmap as **Flashcard practice** (a goal can count it too). Back (Z) changes a practice grade like any other. Suspended cards are never practised. Practice works offline; the answers are sent when you are back online.
+
+In review ahead you can switch on **Count these as real reviews** (off every time): the answers are then ordinary reviews, and FSRS treats them as early reviews, so the next intervals grow less than they would on the due date. It is not offered on a vacation day.
+
 ## The end of a session
 
-**Session complete** shows the reviews you made (and re-shows, which are practice and not counted), the grammar points reviewed when the session included grammar review, the XP this session by card type (and Grammar) and the daily bonus, the progress to your next level and your streak. **Done** returns to the page the session was started from. A session with nothing to study, or one that could not load, has **Back to study** instead, which returns there with the study modal open.
+**Session complete** shows the reviews you made (in review ahead and cram: the practice answers, with a line saying the schedule has not changed) (and re-shows, which are practice and not counted), the grammar points reviewed when the session included grammar review, the XP this session by card type (and Grammar) and the daily bonus, the progress to your next level and your streak. **Done** returns to the page the session was started from. A session with nothing to study, or one that could not load, has **Back to study** instead, which returns there with the study modal open.
 
 ## Scheduling, XP and streaks
 

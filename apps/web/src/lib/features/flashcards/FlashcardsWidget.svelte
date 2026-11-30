@@ -23,7 +23,7 @@
 	import { activeWeights } from '$lib/studycore/readModel';
 	import { DEFAULT_W } from '$lib/studycore/fsrsParams';
 	import { GENERAL_DECK_ID } from '$lib/studycore/types';
-	import type { Deck, ReviewEvent, ReviewGrade, StudyCard } from '$lib/studycore/types';
+	import type { Deck, PracticeEvent, ReviewEvent, ReviewGrade, StudyCard } from '$lib/studycore/types';
 	import Button from '$lib/ui/Button.svelte';
 	import WidgetCard from '$lib/widgets/WidgetCard.svelte';
 	import { WidgetLoad, heldValue, holdValue } from '$lib/widgets/widgetLoad.svelte';
@@ -41,6 +41,7 @@
 		grammarRuns: readonly GrammarRun[];
 		drillAnswers: readonly DrillAnswer[];
 		courseSteps: readonly CourseStep[];
+		practice: readonly PracticeEvent[];
 		weights: readonly number[];
 		deckSettings: Record<string, DeckSettings>;
 		ctx: StudyContext;
@@ -54,6 +55,7 @@
 	const grammarRuns = $derived(shown.value?.grammarRuns ?? []);
 	const drillAnswers = $derived(shown.value?.drillAnswers ?? []);
 	const courseSteps = $derived(shown.value?.courseSteps ?? []);
+	const practice = $derived(shown.value?.practice ?? []);
 	const weights = $derived(shown.value?.weights ?? DEFAULT_W);
 	const deckSettings = $derived(shown.value?.deckSettings ?? {});
 	const fallbackCtx = currentContext(session.zone);
@@ -108,7 +110,7 @@
 	let studyDay = $state.raw(session.zone.day());
 	$effect(() => session.zone.onChange((next) => (studyDay = next)));
 
-	const xp = $derived(xpFromReviews(reviews, studyDay.dayOf, grammarRuns, drillAnswers, courseSteps));
+	const xp = $derived(xpFromReviews(reviews, studyDay.dayOf, grammarRuns, drillAnswers, courseSteps, practice));
 	const vacationText = $derived(
 		workspaceId === null
 			? null
@@ -116,7 +118,7 @@
 	);
 	const progress = $derived(levelProgress(xp));
 	const level = $derived(progress.level);
-	const streak = $derived(dailyStreak(reviews, Date.now(), studyDay, ctx.vacation, grammarRuns, drillAnswers, courseSteps));
+	const streak = $derived(dailyStreak(reviews, Date.now(), studyDay, ctx.vacation, grammarRuns, drillAnswers, courseSteps, practice));
 	const status = $derived<WidgetStatus>(
 		noWorkspace ? 'no-workspace' : shown.loading ? 'loading' : shown.error ? 'error' : 'ready'
 	);
@@ -139,6 +141,7 @@
 					grammarRuns: data.grammarRuns,
 					drillAnswers: data.drillAnswers ?? [],
 					courseSteps: data.courseSteps ?? [],
+					practice: data.practice ?? [],
 					deckSettings: data.deckSettings ?? {},
 					weights: activeWeights(data),
 					ctx: contextForData(session.zone, data, workspace),

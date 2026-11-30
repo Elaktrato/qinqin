@@ -7,7 +7,9 @@ import (
 )
 
 // Review is a stored event as the replaced-review rule reads it
-// (docs/contracts/events/review-replace.json, #131).
+// (docs/contracts/events/review-replace.json, #131): a review, or a
+// practice answer (#303, docs/contracts/study/practice.json), which follows
+// the same rule among its own type.
 type Review struct {
 	ID          string
 	WorkspaceID int64
@@ -27,7 +29,7 @@ type reviewPayload struct {
 // parsed returns the review's card and its replaces reference ("" when
 // absent or not a non-empty string), and whether it is a valid review.
 func (r Review) parsed() (card, replaces string, ok bool) {
-	if r.Type != "review" {
+	if r.Type != "review" && r.Type != "practice" {
 		return "", "", false
 	}
 	var p reviewPayload
@@ -61,12 +63,14 @@ func (r Review) valid() (time.Time, bool) {
 
 // Replaced returns the ids of the reviews that a changed grade replaced:
 // a valid review links to the review its "replaces" names when both are
-// valid reviews of one workspace and card in the same whole second;
+// valid reviews of one type (review, or practice: #303), workspace and
+// card in the same whole second;
 // links join reviews into families, and only the greatest id of each
 // family counts. Other references are ignored. The order of reviews does
 // not matter. Callers pass one user's events only.
 func Replaced(reviews []Review) map[string]bool {
 	type node struct {
+		typ      string
 		ws       int64
 		card     string
 		replaces string
@@ -80,7 +84,7 @@ func Replaced(reviews []Review) map[string]bool {
 			continue
 		}
 		card, replaces, _ := r.parsed()
-		nodes[r.ID] = node{r.WorkspaceID, card, replaces, at.Unix()}
+		nodes[r.ID] = node{r.Type, r.WorkspaceID, card, replaces, at.Unix()}
 		if replaces != "" {
 			linking = true
 		}
@@ -105,7 +109,7 @@ func Replaced(reviews []Review) map[string]bool {
 			continue
 		}
 		t, ok := nodes[n.replaces]
-		if !ok || t.ws != n.ws || t.card != n.card || t.second != n.second {
+		if !ok || t.typ != n.typ || t.ws != n.ws || t.card != n.card || t.second != n.second {
 			continue
 		}
 		a, b := find(id), find(n.replaces)

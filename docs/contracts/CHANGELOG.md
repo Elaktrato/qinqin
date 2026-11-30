@@ -18,6 +18,21 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
 - **`POST /api/entries/bases`** (`decks/README.md`): optional `"with": ["glosses", "levels"]` adds `glosses` and
   `levels` to every row; without it nothing changes, unknown names are ignored.
 
+## #303 — review ahead and cram: practice events (contract 57)
+
+- **New event type `practice`** (`events/README.md`, Event types and Payloads): an answer in a review-ahead or cram
+  session, `{cardId, mode, grade, session: "ahead" | "cram", meta?, replaces?}`. No scheduler reads it; a client
+  that knows only `review` ignores it (its parser reads `type: "review"` only). "Count these as real reviews" (off by
+  default) writes ordinary `review` events instead.
+- **New fixture `study/practice.json`** (rule `study/practice`; `study/README.md` "Practice sessions"): parsing and
+  writing a practice answer, reviews and practice answers read apart, what review ahead and cram plan (suspended
+  cards never), EXP (5 + the grade bonus per answer, no daily bonus of its own) and the streak.
+- **`events/activity.json`**: a new core rule `practice` (count, feature `flashcards`): `GET /api/stats/activity`
+  lists one more source and scores practice answers in cells of their own; replaced practice answers count nothing.
+- **`events/review-replace.json`**: a link needs both events to be of the same type (two new cases); `practice`
+  answers follow the rule among themselves.
+- **`backup/remap.json`**: a `practice` event's `cardId` follows its card on restore like a review's.
+
 ## #304 — review forecast (contract 56)
 
 - **New fixture `stats/forecast.json`** (rule `stats/forecast`; `stats/README.md` "The review forecast"): the reviews

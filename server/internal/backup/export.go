@@ -458,7 +458,7 @@ func writeEvents(ctx context.Context, tx *sql.Tx, a *archiveWriter, userID int64
 			}
 			e.Payload = json.RawMessage(payload)
 			switch e.Type {
-			case "review":
+			case "review", practiceEvent:
 				var p struct {
 					CardID string `json:"cardId"`
 				}

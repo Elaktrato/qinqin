@@ -154,7 +154,8 @@ export function isEligible(
 	}
 }
 
-function fromCard(card: StudyCard): FlowItem {
+/** fromCard: the queue item of a stored card. */
+export function fromCard(card: StudyCard): FlowItem {
 	const item: FlowItem = {
 		cardId: card.id,
 		kind: card.kind,

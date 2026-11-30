@@ -1,7 +1,8 @@
 // Milestones of the event log alone (no replay): reviews, words studied,
 // streak, days active, reading hours, journal entries. One ordered pass over
-// the valid reviews and the `read` / `journal` / `grammar` / drill / course events (a grammar
-// lesson day, #277, a drill answer's day and a course step's day, #225, count for the streak and days active); a milestone is reached
+// the valid reviews and the `read` / `journal` / `grammar` / drill / course / practice events (a grammar
+// lesson day, #277, a drill answer's day, a course step's day, #225, and a practice answer's day, #303, count for the
+// streak and days active); a milestone is reached
 // at the first event at which its quantity reaches the threshold. Pure and
 // memoised. Rule and fixtures: docs/contracts/milestones/ (reached.json).
 
@@ -11,6 +12,7 @@ import { streakRuns } from '$lib/studycore/exp';
 import { courseStepOf } from '$lib/studycore/courseCounting';
 import { drillOfType, parseDrillAnswer } from '$lib/studycore/drills';
 import { parseGrammarRun } from '$lib/studycore/grammarRuns';
+import { PRACTICE_EVENT, parsePractice } from '$lib/studycore/practice';
 import { isValidReview } from '$lib/studycore/scheduler';
 import type { ReviewEvent, StudyCard } from '$lib/studycore/types';
 import { isVacationDay, type Run } from '$lib/studycore/vacation';
@@ -105,6 +107,9 @@ function compute(input: LogInputs): Reached[] {
 			items.push({ at, id: String(event.id), kind: 'drill' });
 		} else if (courseStepOf(event) !== null) {
 			items.push({ at, id: String(event.id), kind: 'course' });
+		} else if (parsePractice(event) !== null) {
+			// A practice answer (#303) keeps the day, like a drill answer; it is no review.
+			items.push({ at, id: String(event.id), kind: 'drill' });
 		}
 	}
 	items.sort((a, b) => a.at - b.at || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
@@ -234,7 +239,7 @@ const eventKeys = new WeakMap<object, string>();
 
 /** The event types the log pass reads besides reviews. */
 function countedType(type: unknown): boolean {
-	return type === 'read' || type === 'journal' || type === 'grammar' || type === 'course' || drillOfType(type) !== null;
+	return type === 'read' || type === 'journal' || type === 'grammar' || type === 'course' || type === PRACTICE_EVENT || drillOfType(type) !== null;
 }
 
 /**

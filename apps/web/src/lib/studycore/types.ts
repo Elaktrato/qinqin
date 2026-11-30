@@ -102,6 +102,31 @@ export interface ReviewEvent {
 	payload: ReviewPayload;
 }
 
+/** Which kind of practice session an answer came from (#303, docs/contracts/study/practice.json). */
+export type PracticeSession = 'ahead' | 'cram';
+
+/** The payload of a `practice` study event: a review's, plus the session kind. */
+export interface PracticePayload extends ReviewPayload {
+	session: PracticeSession;
+}
+
+/**
+ * One answer in a review-ahead or cram session (#303): a study event of its
+ * own type that no scheduler reads. EXP, the streak and the activity cell
+ * `practice` count it.
+ */
+export interface PracticeEvent {
+	id: string;
+	workspaceId: number;
+	device: string;
+	ts: string;
+	type: 'practice';
+	payload: PracticePayload;
+}
+
+/** A graded flashcard answer: a review, or a practice answer (#303). */
+export type AnswerEvent = ReviewEvent | PracticeEvent;
+
 /** One study card. A card may belong to several decks at once. */
 export interface StudyCard {
 	id: string;
@@ -202,6 +227,11 @@ export interface StudyHistory extends StudyData {
 	 * Practice area schedules them. `historyOf` always sets it; absent means none (test mocks).
 	 */
 	drillAnswers?: DrillAnswer[];
+	/**
+	 * The workspace's practice answers (#303, practice.ts), in replay order, replaced ones left out: EXP and the
+	 * streak count them, no scheduler reads them. `historyOf` always sets it; absent means none (test mocks).
+	 */
+	practice?: PracticeEvent[];
 	/** The workspace's course steps (#225, courseCounting.ts), in replay order: EXP and the streak count them. `historyOf` always sets it; absent means none (test mocks). */
 	courseSteps?: CourseStep[];
 	/** The workspace's `course` events (#222) as logged (queued ones included), for the course derivation. */

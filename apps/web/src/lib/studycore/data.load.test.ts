@@ -247,7 +247,7 @@ describe("loading the study state", () => {
         reviews: [],
         merged: 0,
         grammarRuns: [],
-        drillAnswers: [], courseSteps: [], courseEvents: [], notebookMarks: [],
+        drillAnswers: [], practice: [], courseSteps: [], courseEvents: [], notebookMarks: [],
       });
     });
 
@@ -263,7 +263,7 @@ describe("loading the study state", () => {
         reviews: [],
         merged: 0,
         grammarRuns: [],
-        drillAnswers: [], courseSteps: [], courseEvents: [], notebookMarks: [],
+        drillAnswers: [], practice: [], courseSteps: [], courseEvents: [], notebookMarks: [],
       });
     });
 

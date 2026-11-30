@@ -222,6 +222,8 @@ describe('GoalSettings', () => {
 			'Counter readings',
 			'Counters',
 			'Course lessons',
+			// Review ahead and cram answers (#303).
+			'Flashcard practice',
 			'Grammar lessons',
 			'Journal entries',
 			'Look-alike characters',

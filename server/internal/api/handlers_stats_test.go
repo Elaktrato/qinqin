@@ -106,6 +106,7 @@ func TestStatsActivityDefaults(t *testing.T) {
 	}
 	want := []struct{ typ, feature, unit string }{
 		{"review", "flashcards", "count"},
+		{"practice", "flashcards", "count"},
 		{"read", "reader", "seconds"},
 		{"journal", "journal", "count"},
 		{"script", "scripts", "count"},

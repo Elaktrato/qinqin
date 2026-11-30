@@ -18,7 +18,7 @@ import type { GrammarRun } from '$lib/studycore/grammarRuns';
 import { knownEntries } from '$lib/studycore/known';
 import { isValidReview, type Schedule } from '$lib/studycore/scheduler';
 import { contextFor } from '$lib/studycore/studyContext';
-import type { Deck, ReviewEvent, StudyCard, StudyCardKind } from '$lib/studycore/types';
+import type { Deck, PracticeEvent, ReviewEvent, StudyCard, StudyCardKind } from '$lib/studycore/types';
 import type { Run } from '$lib/studycore/vacation';
 import { addDays, type StudyDay } from '$lib/time/studyDay';
 
@@ -39,6 +39,8 @@ export interface SummaryInput {
 	drillAnswers?: readonly DrillAnswer[];
 	/** The course steps (#225; only the workspace's count): they keep the streak too. */
 	courseSteps?: readonly CourseStep[];
+	/** The practice answers (#303; only the workspace's count): they keep the streak too. */
+	practice?: readonly PracticeEvent[];
 	/** The live manual `known:<entryId>` marks. */
 	known?: readonly number[];
 	/** The merged vacation runs of this workspace. */
@@ -134,7 +136,8 @@ export function summaryNumbers(input: SummaryInput): SummaryNumbers {
 			vacation,
 			(input.grammarRuns ?? []).filter((run) => run.workspaceId === input.workspaceId),
 			(input.drillAnswers ?? []).filter((answer) => answer.workspaceId === input.workspaceId),
-			(input.courseSteps ?? []).filter((step) => step.workspaceId === input.workspaceId)
+			(input.courseSteps ?? []).filter((step) => step.workspaceId === input.workspaceId),
+			(input.practice ?? []).filter((answer) => answer.workspaceId === input.workspaceId)
 		).current,
 		wordsKnown: known.size,
 		recall: { share: recall.retention, base: recall.retentionBase },

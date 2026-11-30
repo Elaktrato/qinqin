@@ -1,7 +1,8 @@
 <script lang="ts">
 	// The study modal (design 2026-11-25-study-modal-design.md, 4.1): the
 	// summary, this session's size, the card-type chips, Start and Study all,
-	// and the way to Advanced settings — nothing else. It starts the
+	// the way to Advanced settings and to practice (#303: review ahead or cram,
+	// PracticeView.svelte, shown in place of the rest). It starts the
 	// workspace's saved setup (session.setups); a chip saves it at once. A
 	// dialog on the desktop frame, the bottom sheet on the phone frame
 	// (lib/frame/breakpoint.ts); both are on the dismiss stack, so the Android
@@ -23,6 +24,8 @@
 	import type { StudyCardKind } from '$lib/studycore/types';
 	import { Button, Dialog, IconButton, Sheet } from '$lib/ui';
 	import UnreadableRowsNotice from '../UnreadableRowsNotice.svelte';
+	import PracticeView from './PracticeView.svelte';
+	import type { PracticeConfig } from '../session/practiceSession';
 	import { createSetupData } from './setupData.svelte';
 	import { onContextStale } from '$lib/studycore/currentContext';
 	import { onStudyChange, touches } from '$lib/studycore/data';
@@ -206,6 +209,22 @@
 		void goto('/study/session');
 	}
 
+	// The practice choices (#303) show in place of the rest; every opening starts on the main view.
+	let practiceOpen = $state(false);
+	$effect(() => {
+		if (!modal.open) practiceOpen = false;
+	});
+	const practiceScope = $derived(
+		setup?.mode === 'levels' ? { entryIds: data.levelEntries.map((entry) => entry.id) } : { deckIds }
+	);
+
+	function startPractice(practice: PracticeConfig): void {
+		if (setup === null || workspaceId === null) return;
+		saveConfig({ ...setupSessionConfig(setup, deckIds, kinds, { seed: newSessionSeed(), from: here() }), practice });
+		modal.hide();
+		void goto('/study/session');
+	}
+
 	function close(): void {
 		modal.hide();
 	}
@@ -215,7 +234,20 @@
 	<!-- svelte-ignore a11y_no_static_element_interactions -->
 	<div class="study-modal" onkeydown={() => (touched = true)} onpointerdown={() => (touched = true)}>
 		{#if withTitle}<h2 class="title">{t('study.modal.title')}</h2>{/if}
-		{#if plan === null || setup === null}
+		{#if practiceOpen && setup !== null}
+			<PracticeView
+				cards={data.cards}
+				reviews={data.reviews}
+				practice={data.practice}
+				weights={data.weights}
+				ctx={data.ctx}
+				scope={practiceScope}
+				{kinds}
+				ready={ready && (setup.mode !== 'levels' || !data.levelLoading)}
+				onstart={startPractice}
+				onback={() => (practiceOpen = false)}
+			/>
+		{:else if plan === null || setup === null}
 			<p class="line" role="status">{t('study.guide.noWorkspace')}</p>
 		{:else}
 			{#if vacationText !== null}
@@ -272,6 +304,9 @@
 				<Button disabled={!canStudyAll} onclick={() => start(true)}>{t('study.summary.startAll')}</Button>
 			</div>
 			<p class="advanced"><a href={advancedHref} onclick={close}>{t('study.modal.advanced')}</a></p>
+			<p class="advanced">
+				<button type="button" class="link" data-practice-open disabled={!ready} onclick={() => (practiceOpen = true)}>{t('study.practice.open')}</button>
+			</p>
 		{/if}
 	</div>
 {/snippet}
@@ -367,6 +402,15 @@
 	}
 	.advanced {
 		margin: 0;
+	}
+	/* The app's link-styled button (app.css button.link): it opens the practice choices in the modal. */
+	.link {
+		min-height: var(--hit);
+		text-align: start;
+	}
+	.link:focus-visible {
+		outline: var(--focus-ring);
+		outline-offset: var(--focus-ring-offset);
 	}
 	@media (forced-colors: active) {
 		.chip {
