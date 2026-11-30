@@ -154,6 +154,62 @@ export function uploadBook(file: File, workspaceId: number, language?: string): 
 	return api<Book>('/api/library/upload', { method: 'POST', body: form });
 }
 
+/** ImportKind is how a text comes in (docs/contracts/library/import.json `kinds`). */
+export type ImportKind = 'paste' | 'file' | 'url';
+
+/** ImportInput is one text import: the pasted text, the file or the web address, for a workspace. */
+export interface ImportInput {
+	kind: ImportKind;
+	workspaceId: number;
+	text?: string;
+	file?: File;
+	url?: string;
+	/** The title the learner confirmed; empty or absent = the detected one. */
+	title?: string;
+}
+
+/** ImportPreview is what POST /api/library/import answers with preview=1 (library/README.md). */
+export interface ImportPreview {
+	title: string;
+	author: string;
+	language: string;
+	/** 'ja', 'zh' or '' (Han only: fits both). */
+	detectedLanguage: string;
+	format: 'text' | 'epub' | 'srt' | 'vtt' | 'ass' | 'html';
+	encoding: string;
+	source: string;
+	sourceUrl: string;
+	chapterCount: number;
+	characters: number;
+	chapters: { title: string; paragraphs: number }[];
+}
+
+function importForm(input: ImportInput, preview: boolean): FormData {
+	const form = new FormData();
+	form.append('workspace', String(input.workspaceId));
+	form.append('kind', input.kind);
+	// A paste travels as a file part: 20 MB never meets the form-value limit.
+	if (input.kind === 'paste') form.append('file', new File([input.text ?? ''], 'paste.txt', { type: 'text/plain' }));
+	if (input.kind === 'file' && input.file) form.append('file', input.file);
+	if (input.kind === 'url') form.append('url', input.url ?? '');
+	if (input.title) form.append('title', input.title);
+	if (preview) form.append('preview', '1');
+	return form;
+}
+
+/** previewImport reads a text without storing it: title, languages, format, encoding and chapters. */
+export function previewImport(input: ImportInput): Promise<ImportPreview> {
+	return api<ImportPreview>('/api/library/import', { method: 'POST', body: importForm(input, true) });
+}
+
+/**
+ * importText stores the text as a book of the workspace (201). A text in another language than the workspace's is
+ * 422 language_mismatch, the same text again 409 book_exists.
+ */
+export function importText(input: ImportInput): Promise<Book> {
+	return api<Book>('/api/library/import', { method: 'POST', body: importForm(input, false) });
+}
+
 export function listSources(): Promise<SourceInfo[]> {
 	return api<SourceInfo[]>('/api/library/sources');
 }
