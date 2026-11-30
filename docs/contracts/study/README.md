@@ -32,6 +32,9 @@ Fixtures:
 - `practice.json` — practice sessions (#303, review ahead and cram): the `practice` event (parse, write), reviews and
   practice answers read apart, what a practice session plans, EXP and the streak (see Practice sessions below; web:
   `apps/web/src/lib/studycore/practice.contract.test.ts`).
+- `focus.json` — focus sessions (#76): the weak characters (the map's strength) and what a focus session plans from them
+  or from the leeches (see Focus sessions below; web: `apps/web/src/lib/features/flashcards/session/focus.contract.test.ts`;
+  Go: `server/internal/study/rows/focus_contract_test.go`, the fixture's cards are valid card rows).
 
 Web: `apps/web/src/lib/studycore/rows.ts` (strict parse, the study shapes, `sameBody`) and `store.ts` (typed
 pull and push; a write is never sent when it would change nothing). The web decodes `rows.json` and
@@ -251,6 +254,27 @@ own type, **`practice`** (`events/README.md`), which no scheduler reads:
     card types do not narrow it).
 - **"Count these as real reviews"** (review ahead only, off by default, not offered on a vacation day): the answers
   are ordinary `review` events, scheduled by FSRS as early reviews; nothing in this section applies to them.
+
+## Focus sessions (`focus.json`, #76)
+
+One tap to practise what needs it most: a session of the **weakest characters** or of the **leeches** (#66). Its
+answers are ordinary **`review` events**: FSRS schedules them (an early review when the card is not due yet), the leech
+rule, burying, EXP, the streak and the map's strength follow as for any review. No daily or session limits apply; it is
+not offered on a vacation day (as "count these as real reviews", #303).
+
+- **Weak characters** (`weak`): every character (a code point of the Unicode script Han) in the written form of a
+  reviewed card of the mastery kinds, scored as the map does (`decks/char-mastery.json`: the rounded mean of the cards'
+  strength, suspended cards included). Weak are those below the learned edge (80), weakest first; on a tie, the lower
+  code point. A character without a reviewed card is not weak (it is new material).
+- **What can be planned**: stored cards that are reviewed (have a schedule), not suspended (`suspend.json`), not buried
+  now (`cards/burying.json`: a sibling answered on the learner's day), of the chosen card types, from every deck (the
+  setup's decks or level do not narrow it). No companions, no new cards.
+- **Planning** (`plan`): `weak` walks the weak characters in order and, for each, the plannable cards whose written form
+  contains it, weakest card first (lower stability, then card id), taking a card only when **no card of its word
+  (entry) is taken yet**; `leeches` takes the plannable cards that are leeches (`leeches.json` `isLeech`), weakest
+  first. The session takes the first `size` candidates (10, 20 by default, 50 or 100; leeches also all) and shuffles
+  them with the session seed. Suspended leeches are never planned; clients may say how many there are
+  (`suspendedLeeches`).
 
 ## Last-write-wins and tombstones (`lww.json`)
 

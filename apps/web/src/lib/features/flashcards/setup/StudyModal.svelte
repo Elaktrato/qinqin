@@ -2,7 +2,9 @@
 	// The study modal (design 2026-11-25-study-modal-design.md, 4.1): the
 	// summary, this session's size, the card-type chips, Start and Study all,
 	// the way to Advanced settings and to practice (#303: review ahead or cram,
-	// PracticeView.svelte, shown in place of the rest). It starts the
+	// PracticeView.svelte, shown in place of the rest; #76: focus sessions,
+	// FocusView.svelte, likewise, also opened straight from the mastery map and
+	// the home widget through show({focus})). It starts the
 	// workspace's saved setup (session.setups); a chip saves it at once. A
 	// dialog on the desktop frame, the bottom sheet on the phone frame
 	// (lib/frame/breakpoint.ts); both are on the dismiss stack, so the Android
@@ -25,6 +27,9 @@
 	import { Button, Dialog, IconButton, Sheet } from '$lib/ui';
 	import UnreadableRowsNotice from '../UnreadableRowsNotice.svelte';
 	import PracticeView from './PracticeView.svelte';
+	import FocusView from './FocusView.svelte';
+	import type { FocusSource } from '../session/focusPlan';
+	import { hasCharacterMap } from '$lib/languages/profiles';
 	import type { PracticeConfig } from '../session/practiceSession';
 	import { createSetupData } from './setupData.svelte';
 	import { onContextStale } from '$lib/studycore/currentContext';
@@ -211,8 +216,16 @@
 
 	// The practice choices (#303) show in place of the rest; every opening starts on the main view.
 	let practiceOpen = $state(false);
+	// The focus view (#76) on its source; null: closed. An opening on the focus view (the map, the home widget) shows it.
+	let focusSource = $state<FocusSource | null>(null);
 	$effect(() => {
-		if (!modal.open) practiceOpen = false;
+		const view = modal.view;
+		if (!modal.open) {
+			practiceOpen = false;
+			focusSource = null;
+		} else {
+			focusSource = view.kind === 'focus' ? view.source : null;
+		}
 	});
 	const practiceScope = $derived(
 		setup?.mode === 'levels' ? { entryIds: data.levelEntries.map((entry) => entry.id) } : { deckIds }
@@ -234,7 +247,20 @@
 	<!-- svelte-ignore a11y_no_static_element_interactions -->
 	<div class="study-modal" onkeydown={() => (touched = true)} onpointerdown={() => (touched = true)}>
 		{#if withTitle}<h2 class="title">{t('study.modal.title')}</h2>{/if}
-		{#if practiceOpen && setup !== null}
+		{#if focusSource !== null && setup !== null}
+			<FocusView
+				cards={data.cards}
+				reviews={data.reviews}
+				weights={data.weights}
+				ctx={data.ctx}
+				{kinds}
+				characters={hasCharacterMap(language)}
+				initial={focusSource}
+				{ready}
+				onstart={startPractice}
+				onback={() => (focusSource = null)}
+			/>
+		{:else if practiceOpen && setup !== null}
 			<PracticeView
 				cards={data.cards}
 				reviews={data.reviews}
@@ -306,6 +332,9 @@
 			<p class="advanced"><a href={advancedHref} onclick={close}>{t('study.modal.advanced')}</a></p>
 			<p class="advanced">
 				<button type="button" class="link" data-practice-open disabled={!ready} onclick={() => (practiceOpen = true)}>{t('study.practice.open')}</button>
+			</p>
+			<p class="advanced">
+				<button type="button" class="link" data-focus-open disabled={!ready} onclick={() => (focusSource = hasCharacterMap(language) ? 'weak' : 'leeches')}>{t('study.focus.open')}</button>
 			</p>
 		{/if}
 	</div>

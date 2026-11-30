@@ -30,6 +30,7 @@
 	import type { WidgetStatus } from '$lib/widgets/types';
 	import { useApp, useSession } from '$lib/context/context';
 	import { companionEntryIds } from './session/eligibility.svelte';
+	import { hasCharacterMap } from '$lib/languages/profiles';
 
 	const app = useApp();
 	const session = useSession();
@@ -271,9 +272,24 @@
 			{/if}
 		</div>
 	</div>
+	{#if reviews.length > 0}
+		<!-- Focus sessions (#76): the weakest characters on a character-map language, else the leeches. -->
+		<p class="focus">
+			<Button
+				variant="plain"
+				data-focus-open
+				onclick={() => session.studyModal.show({ focus: hasCharacterMap(session.workspaces.current?.language ?? '') ? 'weak' : 'leeches' })}
+				>{t('flashcards.widget.focus')}</Button
+			>
+		</p>
+	{/if}
 </WidgetCard>
 
 <style>
+	.focus {
+		margin: 0.6rem 0 0;
+	}
+
 	.buddy {
 		display: flex;
 		align-items: center;

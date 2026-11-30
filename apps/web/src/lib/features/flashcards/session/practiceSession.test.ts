@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import {
+	focusRequestOf,
 	parsePracticeConfig,
 	practiceRequestOf,
 	practiceSessionConfig,
@@ -89,6 +90,34 @@ describe('practiceRequestOf', () => {
 	});
 });
 
+describe('focus sessions (#76)', () => {
+	it('reads a focus session: its source and an offered size; leeches may take all', () => {
+		expect(parsePracticeConfig({ type: 'focus', source: 'weak', size: 20 })).toEqual({ type: 'focus', source: 'weak', size: 20 });
+		expect(parsePracticeConfig({ type: 'focus', source: 'leeches', size: null })).toEqual({ type: 'focus', source: 'leeches', size: null });
+	});
+	it('refuses an unknown source, a size not offered and weak characters without a size', () => {
+		expect(parsePracticeConfig({ type: 'focus', source: 'slow', size: 20 })).toBeNull();
+		expect(parsePracticeConfig({ type: 'focus', source: 'weak', size: 30 })).toBeNull();
+		expect(parsePracticeConfig({ type: 'focus', source: 'weak', size: null })).toBeNull();
+		expect(parsePracticeConfig({ type: 'focus', source: 'weak' })).toBeNull();
+	});
+	it('records ordinary reviews', () => {
+		expect(recordsPractice({ type: 'focus', source: 'weak', size: 20 })).toBe(false);
+		expect(recordsPractice({ type: 'focus', source: 'leeches', size: null })).toBe(false);
+	});
+	it('asks the focus planner, not the practice planner, for the setup card types from every deck', () => {
+		const practice: PracticeConfig = { type: 'focus', source: 'weak', size: 20 };
+		expect(practiceRequestOf({ ...base, practice }, [])).toBeNull();
+		expect(focusRequestOf({ ...base, cardTypes: ['sentence', 'vocab', 'nope'], practice })).toEqual({
+			source: 'weak',
+			kinds: ['vocab', 'sentence'],
+			size: 20
+		});
+		expect(focusRequestOf(base)).toBeNull();
+		expect(focusRequestOf({ ...base, practice: { type: 'cram', source: 'setup', size: 10 } })).toBeNull();
+	});
+});
+
 describe('practiceSessionConfig (the card browser, #305)', () => {
 	it('crams the given cards, all of them by default', () => {
 		const config = practiceSessionConfig(['c1', 'c2'], '/flashcards', 42);
@@ -113,6 +142,10 @@ describe('the session config keeps a practice member through sessionStorage', ()
 			const practice: PracticeConfig = { type: 'ahead', days: 7, size: 50, real: false };
 			saveConfig({ ...base, practice });
 			expect(loadConfig().practice).toEqual(practice);
+			// A focus session (#76) too.
+			const focus: PracticeConfig = { type: 'focus', source: 'leeches', size: null };
+			saveConfig({ ...base, practice: focus, seed: 9 });
+			expect(loadConfig().practice).toEqual(focus);
 			saveConfig({ ...base, practice: { type: 'nope' } as unknown as PracticeConfig });
 			expect(loadConfig().practice).toBeUndefined();
 			expect(loadConfig().deckIds).toEqual(['general']);

@@ -351,3 +351,23 @@ teacher agents ("Becker", "Wolf") after a first builder-side review. Applied (or
 - Not applied: `homophones` „Klingt gleich“ (Wolf; Becker's plural noun phrase taken), `skipNote` „Es wird keine
   Bewertung gespeichert …“ (Becker; Wolf's taken), `noClip` „Für dieses Wort ist keine Aufnahme installiert.“ (Wolf;
   Becker's taken).
+
+## Focus sessions (2026-11-30, #76)
+
+The 18 new keys of focus sessions (`study.focus.*`, `stats.map.practiseWeak`, `flashcards.widget.focus`), read by two
+native-German teacher agents ("Becker", "Wolf"). No must-fix. Applied (orchestrator's decisions):
+
+- `study.focus.weakHint` (both, should-fix): a noun phrase with the head noun first, like the leeches hint: „Die
+  schwächste Karte jedes Worts, das eines deiner schwächsten Zeichen auf der Lernlandkarte enthält.“
+- `study.focus.fromSetup` (both, should-fix): „aus allen Decks“ read as belonging to the card types; Wolf's „Es gelten
+  die zuvor gewählten Kartentypen; geübt wird mit Karten aus allen Decks.“
+- `study.focus.intro` (Becker should-fix, Wolf nit): no „Übe … Übung“; Becker's „Übe gezielt, wo es am meisten hakt.
+  Deine Antworten zählen als normale Wiederholungen – dein Wiederholungsplan und die Lernlandkarte passen sich daran
+  an.“
+- `study.focus.emptyText` (Becker nit, Wolf should-fix): Becker's „bereits wiederholte Karte … lerne erst noch etwas
+  weiter“.
+- `study.focus.start` (both, nit): „Schwächen üben“ (as practice.weakest.start and the heading); „Üben starten“ stays
+  review ahead and cram's, which leave the schedule alone.
+- `study.focus.suspended` (Becker, nit): „… wird/werden nicht abgefragt.“ instead of the colloquial „bleibt außen vor“.
+- Glossary (both, nit): rows for the start button, the Problemkarten chip and the reviewed card.
+- Not applied: the tag „Schwachstellen“ (Becker, optional; the glossary's „Schwächen“ stays).

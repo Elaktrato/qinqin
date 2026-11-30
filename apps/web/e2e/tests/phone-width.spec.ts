@@ -346,6 +346,27 @@ test('the practice choices and a cram session fit a 360 px phone (#303)', async 
 	await expectNoSidewaysScroll(page, '/study/session (cram)');
 });
 
+test('the focus choices, a focus session and the entry on Home fit a 360 px phone (#76)', async ({ page, learner }) => {
+	await addCards(learner, 'ja', [
+		{ kind: 'vocab', written: '学校', reviewedDaysAgo: 1 },
+		{ kind: 'vocab', written: '水' }
+	]);
+	await open(page, '/');
+	await expect(page.getByRole('button', { name: msg('flashcards.widget.focus') })).toBeVisible();
+	await expectNoSidewaysScroll(page, '/ (focus entry)');
+	await page.getByRole('button', { name: msg('flashcards.widget.focus') }).click();
+	const dialog = page.getByRole('dialog', { name: msg('study.modal.title') });
+	await expect(dialog.locator('[data-focus-count]')).toContainText(msg('study.focus.weakCount', { count: 2 }));
+	await expectNoSidewaysScroll(page, '/ (focus choices, weakest characters)');
+	await dialog.getByRole('radio', { name: msg('study.focus.sourceLeeches') }).check();
+	await expect(dialog.getByRole('radio', { name: msg('study.practice.sizeAll') })).toBeVisible();
+	await expectNoSidewaysScroll(page, '/ (focus choices, leeches)');
+	await dialog.getByRole('radio', { name: msg('study.focus.sourceWeak') }).check();
+	await dialog.getByRole('button', { name: msg('study.focus.start') }).click();
+	await expect(page.getByText(msg('study.focus.tag'), { exact: true })).toBeVisible();
+	await expectNoSidewaysScroll(page, '/study/session (focus)');
+});
+
 test('the review forecast fits a 360 px phone: 90 days, a long deck name and the table open (#304)', async ({ page, learner }) => {
 	// A deck whose name has no break opportunity, pushed first: the cards' pull wait below covers it too.
 	const stamp = new Date().toISOString();
