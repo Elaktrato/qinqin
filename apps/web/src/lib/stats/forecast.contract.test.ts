@@ -50,7 +50,7 @@ describe('docs/contracts/stats/forecast.json', () => {
 		expect(fixture.cases.length).toBeGreaterThanOrEqual(7);
 	});
 
-	for (const c of fixture.cases as Case[]) {
+	for (const c of fixture.cases as unknown as Case[]) {
 		it(c.name, () => {
 			const out = forecastDays({
 				cards: c.cards.map(cardOf),

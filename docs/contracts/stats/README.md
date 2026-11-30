@@ -108,9 +108,10 @@ order (core, then the features'; a feature widget is never dropped):
 2. `word-states`
 3. `flashcards-summary`
 4. `reviews-per-day`
-5. `activity-heatmap`
-6. `character-map-summary`
-7. `reading-time`
+5. `review-forecast` (#304)
+6. `activity-heatmap`
+7. `character-map-summary`
+8. `reading-time`
 
 A widget whose id is in the list but unavailable (the character map in a Spanish workspace, a switched-off
 feature) is simply absent; the rest keep their relative order. A client may place unknown widgets after the
