@@ -6,6 +6,7 @@
 //     event, so the lookup popup opens as before
 //   - keyboard: `R` (outside fields) or the panel's button shows all
 import type { KeyLike } from './bookmarkList.svelte';
+import { defaultMatcher } from '$lib/shortcuts/bindings';
 
 export const REVEAL_MS = 4000;
 export const TAP_SLOP_PX = 6;
@@ -18,13 +19,13 @@ export function tapTarget(node: EventTarget | null): HTMLElement | null {
 	return null;
 }
 
-/** revealKey: a plain `R` while nothing else owns the keys. */
-export function revealKey(e: KeyLike, ctx: { busy: boolean }): boolean {
-	if (e.key !== 'r' && e.key !== 'R') return false;
-	if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return false;
-	if (e.repeat || e.isComposing || e.defaultPrevented) return false;
+/** revealKey: the readings key (`reader.reveal`, default a plain `R`) while nothing else owns the keys. */
+export function revealKey(e: KeyLike, ctx: { busy: boolean; matches?: (e: KeyLike) => boolean }): boolean {
+	if (!(ctx.matches ?? isRevealDefault)(e)) return false;
 	return !ctx.busy;
 }
+// The registry's `reader.reveal` with its default key (#306); the reader passes the learner's.
+const isRevealDefault = defaultMatcher('reader.reveal');
 
 export interface Reveal {
 	/** Reveals one word for REVEAL_MS; tapping again restarts the timer. */

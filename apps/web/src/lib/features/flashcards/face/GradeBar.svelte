@@ -13,6 +13,8 @@
 	import { t } from '$lib/i18n';
 	import { longInterval, shortInterval } from '../session/intervalText';
 	import type { ReviewGrade } from '$lib/studycore/types';
+	import { keyLabel } from '$lib/shortcuts/labels';
+	import { useShortcuts } from '$lib/shortcuts/store.svelte';
 
 	type Source = 'click' | 'activation';
 
@@ -39,17 +41,25 @@
 		{ grade: 4, key: 'easy', label: t('study.grade.easy') }
 	];
 
+	const shortcuts = useShortcuts();
+	/** The learner's key for a grade (#306), as it reads. */
+	function keyOf(grade: ReviewGrade): string {
+		const keys = shortcuts.keysOf(`study.grade.${grade}`);
+		return keys.length > 0 ? keyLabel(keys[0]).spoken : t('app.shortcuts.noKey');
+	}
+
 	function nameOf(grade: ReviewGrade, label: string): string {
 		const isSuggested = suggested === grade;
+		const key = keyOf(grade);
 		if (intervals === null) {
 			return isSuggested
-				? t('study.session.gradePracticeSuggested', { grade: label, key: grade })
-				: t('study.session.gradePractice', { grade: label, key: grade });
+				? t('study.session.gradePracticeSuggested', { grade: label, key })
+				: t('study.session.gradePractice', { grade: label, key });
 		}
 		const when = longInterval(intervals[grade]);
 		return isSuggested
-			? t('study.session.gradeNextSuggested', { grade: label, when, key: grade })
-			: t('study.session.gradeNext', { grade: label, when, key: grade });
+			? t('study.session.gradeNextSuggested', { grade: label, when, key })
+			: t('study.session.gradeNext', { grade: label, when, key });
 	}
 </script>
 

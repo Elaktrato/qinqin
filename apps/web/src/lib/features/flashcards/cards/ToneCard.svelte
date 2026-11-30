@@ -32,7 +32,11 @@
 	import { useSession } from '$lib/context/context';
 	import { useRomanisation } from '$lib/languages/useRomanisation';
 	import { readToneSettings } from '$lib/exercises/toneSettings';
+	import { useShortcutScope } from '$lib/shortcuts/store.svelte';
 	const session = useSession();
+	// The tone card's keys come from the shortcut registry (#306, scope study.tone).
+	const shortcuts = useShortcutScope('study.tone');
+	const TONE_KEYS: readonly Tone[] = [1, 2, 3, 4, 5];
 
 	interface Props {
 		item: FlowItem;
@@ -184,34 +188,29 @@
 	 */
 	function onKeydown(event: KeyboardEvent): void {
 		if (done || event.defaultPrevented || event.repeat) return;
-		if (event.metaKey || event.ctrlKey || event.altKey) return;
 		if (isTextField(event.target)) return;
 
-		if (/^[1-5]$/.test(event.key)) {
+		const tone = TONE_KEYS.find((n) => shortcuts.matches(`study.tone.${n}`, event));
+		if (tone !== undefined) {
 			event.preventDefault();
-			setTone(active, Number(event.key) as Tone);
+			setTone(active, tone);
 			return;
 		}
-		switch (event.key) {
-			case 'ArrowLeft':
-				event.preventDefault();
-				active = Math.max(0, active - 1);
-				return;
-			case 'ArrowRight':
-				event.preventDefault();
-				active = Math.min(chosen.length - 1, active + 1);
-				return;
-			case 'Backspace':
-				event.preventDefault();
-				if (chosen[active] === null && active > 0) active -= 1;
-				chosen = chosen.map((tone, i) => (i === active ? null : tone));
-				return;
-			case 'Enter':
-				// A focused button activates natively; do not check twice.
-				if (isActivatable(event.target)) return;
-				event.preventDefault();
-				check();
-				return;
+		if (shortcuts.matches('study.tone.prev', event)) {
+			event.preventDefault();
+			active = Math.max(0, active - 1);
+		} else if (shortcuts.matches('study.tone.next', event)) {
+			event.preventDefault();
+			active = Math.min(chosen.length - 1, active + 1);
+		} else if (shortcuts.matches('study.tone.clear', event)) {
+			event.preventDefault();
+			if (chosen[active] === null && active > 0) active -= 1;
+			chosen = chosen.map((tone, i) => (i === active ? null : tone));
+		} else if (shortcuts.matches('study.tone.check', event)) {
+			// A focused button activates natively; do not check twice.
+			if (isActivatable(event.target)) return;
+			event.preventDefault();
+			check();
 		}
 	}
 

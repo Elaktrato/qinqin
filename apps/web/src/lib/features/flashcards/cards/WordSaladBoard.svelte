@@ -6,6 +6,7 @@
 	import Button from '$lib/ui/Button.svelte';
 	import Icon from '$lib/ui/Icon.svelte';
 	import { useOptionalCardFace } from '../face/cardFace.svelte';
+	import { useShortcutScope } from '$lib/shortcuts/store.svelte';
 
 	interface Props {
 		/** The order the learner must rebuild. */
@@ -28,6 +29,8 @@
 
 	// The grammar practice page renders this board outside the study face.
 	const face = useOptionalCardFace();
+	// Moving and cancelling keys from the shortcut registry (#306, scope study.tiles; fixed keys).
+	const shortcuts = useShortcutScope('study.tiles');
 
 	// Bank ids are positions in `bank`, so duplicate tokens stay distinct tiles.
 	const bank = $derived(shuffleTokens(solution, seed));
@@ -236,7 +239,7 @@
 	}
 
 	function onWindowKeydown(event: KeyboardEvent): void {
-		if (drag === null || event.key !== 'Escape') return;
+		if (drag === null || !shortcuts.matches('study.tiles.cancel', event)) return;
 		event.preventDefault();
 		cancelDrag();
 	}
@@ -248,10 +251,11 @@
 
 	/** Alt+Left / Alt+Right on a focused placed tile moves it one place on screen (#291). */
 	async function tileKeydown(event: KeyboardEvent, id: number): Promise<void> {
-		if (disabled || !event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-		if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+		if (disabled) return;
+		const left = shortcuts.matches('study.tiles.left', event);
+		if (!left && !shortcuts.matches('study.tiles.right', event)) return;
 		event.preventDefault();
-		const towardEnd = (event.key === 'ArrowRight') !== isRtl(answerList);
+		const towardEnd = !left !== isRtl(answerList);
 		const next = step(placed, id, towardEnd ? 1 : -1);
 		if (next === null) return;
 		feedback = '';

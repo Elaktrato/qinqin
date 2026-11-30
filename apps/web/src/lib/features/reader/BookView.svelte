@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { useShortcutScope } from '$lib/shortcuts/store.svelte';
 	import { hasReadings } from '$lib/languages/profiles';
 	import { profileOf } from '$lib/languages/profiles';
 	import { UserError } from '$lib/api/userError';
@@ -325,13 +326,16 @@
 	});
 	onDestroy(() => readings.stop());
 
+	// The reader's keys come from the shortcut registry (#306, scope reader): the learner's own keys.
+	const shortcuts = useShortcutScope('reader');
+
 	// `R` shows or hides every concealed reading (smart mode, outside fields).
 	$effect(() => {
 		const onKey = (e: KeyboardEvent): void => {
 			if (display.readings !== 'smart') return;
 			const target = e.target instanceof HTMLElement ? e.target : null;
 			const busy = highlightKeyBusy(target, document, inPopup(e.target));
-			if (!revealKey(e, { busy })) return;
+			if (!revealKey(e, { busy, matches: (ev) => shortcuts.matches('reader.reveal', ev, false) })) return;
 			e.preventDefault();
 			reveal.toggleAll();
 		};
@@ -618,7 +622,7 @@
 			const target = e.target instanceof HTMLElement ? e.target : null;
 			// A focused or open listbox, menu or dialog owns the keys too.
 			const busy = isTextEntry(target) || inWidget(target, document);
-			if (!bookmarkKey(e, { typing: busy, popupOpen })) return;
+			if (!bookmarkKey(e, { typing: busy, popupOpen, matches: (ev) => shortcuts.matches('reader.bookmark', ev, false) })) return;
 			e.preventDefault();
 			toggleBookmark();
 		};
@@ -926,7 +930,7 @@
 		const onKey = (e: KeyboardEvent): void => {
 			const target = e.target instanceof HTMLElement ? e.target : null;
 			const busy = highlightKeyBusy(target, document, inPopup(e.target));
-			if (!highlightKey(e, { busy })) return;
+			if (!highlightKey(e, { busy, matches: (ev) => shortcuts.matches('reader.highlight', ev, false) })) return;
 			const span =
 				lookup.currentSelection() ?? (lookup.info?.mode === 'selection' ? actionTarget() : null);
 			if (!span) return;
