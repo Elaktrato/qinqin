@@ -7,6 +7,7 @@ import { isDueNow, type StudyContext } from '$lib/studycore/studyContext';
 import { dayCountsCached, type Candidate, type DayCounts } from '$lib/studycore/limits';
 import { admitSession } from './sessionQueue';
 import { scheduleFor, type Schedule } from '$lib/studycore/scheduler';
+import { isSuspended } from '$lib/studycore/suspend';
 import type { ReviewEvent, StudyCard, StudyCardKind } from '$lib/studycore/types';
 
 const instant = instantOf;
@@ -59,7 +60,8 @@ export function buildQueue(options: BuildQueueOptions): StudyCard[] {
 /**
  * queueCandidates lists what a queue could hold before any limit: the due
  * cards (earliest due first), then the never-reviewed ones, each with its
- * decks and bucket for admit(). Empty on a vacation day.
+ * decks and bucket for admit(). Suspended cards are left out (#302).
+ * Empty on a vacation day.
  */
 export function queueCandidates({
 	cards,
@@ -76,9 +78,12 @@ export function queueCandidates({
 	const dayUsed = counts ?? dayCountsCached(cards, reviews, ctx, now);
 	if (ctx.vacationToday) return { candidates: [], byId: new Map(), counts: dayUsed };
 	const wanted = new Set(deckIds);
+	// A suspended card is never due and never new (#302, study/suspend.json).
 	const scoped = cards.filter(
 		(card) =>
-			card.deckIds.some((id) => wanted.has(id)) && (kinds === undefined || kinds.includes(card.kind))
+			!isSuspended(card) &&
+			card.deckIds.some((id) => wanted.has(id)) &&
+			(kinds === undefined || kinds.includes(card.kind))
 	);
 
 	const historyByCard = new Map<string, ReviewEvent[]>();

@@ -6,6 +6,7 @@
 import { studyDay as utcDay, type StudyDay } from '$lib/time/studyDay';
 import { enabledKinds, type DeckSettings } from '$lib/studycore/deckSettings';
 import { isValidReview, sortedReviews } from '$lib/studycore/scheduler';
+import { isSuspended } from '$lib/studycore/suspend';
 import { OPT_IN_KINDS, type OptInKind, type ReviewEvent, type StudyCard, type StudyCardKind } from '$lib/studycore/types';
 
 export const COMPANION_PREFIX = 'companion:';
@@ -45,6 +46,9 @@ function createdAtMs(card: StudyCard): number {
  * oldest vocab card first. At most `newBudget` items are returned in
  * total, taking one kind at a time in round-robin order so no kind
  * starves the others.
+ *
+ * A suspended vocab card plans nothing, and a suspended card of a kind
+ * still keeps a virtual one of that kind away (#302).
  *
  * Reverse and cloze are opt-in: they are planned only for vocab cards
  * with a deck in `deckIds` whose `deckSettings` enable the kind, never
@@ -95,11 +99,13 @@ export function planCompanions({
 	if (budget === 0 || wantedKinds.length === 0) return [];
 
 	const decks = new Set(deckIds);
+	// A suspended card still counts as the word's card of its kind (#302).
 	const have = new Set(cards.filter((c) => c.kind !== 'vocab').map((c) => `${c.kind}:${c.entryId}`));
+	// A suspended vocab card is no companion source.
 	const sources = cards
 		.filter(
 			(card) =>
-				card.kind === 'vocab' && card.deckIds.some((id) => decks.has(id))
+				card.kind === 'vocab' && !isSuspended(card) && card.deckIds.some((id) => decks.has(id))
 		)
 		.sort(
 			(a, b) =>

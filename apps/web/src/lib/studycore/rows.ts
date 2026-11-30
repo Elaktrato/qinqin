@@ -10,6 +10,7 @@ import { cleanCardTypes, type DeckSettings } from './deckSettings';
 import { validWeights, type ParamSet } from './fsrsParams';
 import type { LimitPair } from './limits';
 import { parseNewOrder, type NewOrder } from './newOrder';
+import { parseSuspension, suspendedExtra, SUSPENDED_MEMBER } from './suspend';
 import { CARD_KINDS, OPT_IN_KINDS, type Deck, type DeckSource, type OptInKind, type StudyCard, type StudyCardKind } from './types';
 
 export type StudyCollection = 'cards' | 'decks' | 'deckSettings' | 'limits' | 'fsrsSets' | 'fsrsActive';
@@ -395,12 +396,15 @@ export function cardOf(r: CardBody): StudyCard {
 	// The pinned reading (#346) is a member of extra, not a typed one.
 	const reading = r.extra.reading;
 	if (typeof reading === 'string' && reading !== '') card.reading = reading;
+	// So is the suspension (#302).
+	const suspended = parseSuspension(r.extra[SUSPENDED_MEMBER]);
+	if (suspended !== null) card.suspended = suspended;
 	// Key order as the legacy rows had it (tests compare objects).
 	return orderCard(card);
 }
 
 function orderCard(card: StudyCard): StudyCard {
-	const { id, kind, entryId, written, entryKind, sentenceId, skipKinds, deckIds, createdAt, reading } = card;
+	const { id, kind, entryId, written, entryKind, sentenceId, skipKinds, deckIds, createdAt, reading, suspended } = card;
 	return {
 		id,
 		kind,
@@ -411,11 +415,16 @@ function orderCard(card: StudyCard): StudyCard {
 		...(skipKinds === undefined ? {} : { skipKinds }),
 		deckIds,
 		createdAt,
-		...(reading === undefined ? {} : { reading })
+		...(reading === undefined ? {} : { reading }),
+		...(suspended === undefined ? {} : { suspended })
 	};
 }
 
-/** cardRow: the typed body of a study card; `extra` is the stored row's, echoed back (with the card's pinned reading). */
+/**
+ * cardRow: the typed body of a study card; `extra` is the stored row's, echoed
+ * back with the card's pinned reading and its suspension (suspend.ts
+ * suspendedExtra: a card that is not suspended drops a readable one).
+ */
 export function cardRow(c: StudyCard, extra: Extra = {}): CardBody {
 	const skipKinds = c.kind === 'vocab' ? cleanSkipKinds(c.skipKinds ?? []) : [];
 	const body: CardBody = {
@@ -430,7 +439,7 @@ export function cardRow(c: StudyCard, extra: Extra = {}): CardBody {
 		createdAt: c.createdAt,
 		extra: {}
 	};
-	const kept = c.reading === undefined ? extra : { ...extra, reading: c.reading };
+	const kept = suspendedExtra(c.reading === undefined ? extra : { ...extra, reading: c.reading }, c.suspended);
 	body.extra = withoutShadowed('cards', { ...body, extra: kept });
 	return body;
 }

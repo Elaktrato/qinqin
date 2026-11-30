@@ -128,6 +128,18 @@ export interface StudyCard {
 	 * `extra.reading`; set when the Starter words are added.
 	 */
 	reading?: string;
+	/**
+	 * Set while the card is suspended (#302): no session plans it, its reviews
+	 * and schedule stay. Stored as the row's `extra.suspended`
+	 * (docs/contracts/study/suspend.json); read and written by suspend.ts.
+	 */
+	suspended?: Suspension;
+}
+
+/** A card's suspension (#302): when, and why (`manual`, `leech` (#66), or a newer client's reason as read). */
+export interface Suspension {
+	at: string;
+	reason: string;
 }
 
 /** The parsed `limits:*` rows of one workspace. */
