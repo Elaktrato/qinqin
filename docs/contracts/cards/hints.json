@@ -1,15 +1,15 @@
 {
  "version": 1,
  "rule": "cards/hints",
- "note": "Hint kinds, their mode per card kind, the plan of one card and the grade rule (#215). Web: apps/web/src/lib/features/flashcards/face/hints.ts, decoded by hints.contract.test.ts. An entry is {hasReading, hasPicture, hasRomanisation, hasWritten} (hasRomanisation and hasWritten absent = false). written (#135) is the written form, a hint only on the listening card (whose front is the sound); an entry offers it when its written form is not blank and not one of its readings (a kana word has none; writtenEntries). romanisation (#284) is a derived kind: never stored, its mode follows `derived` (the reading kind: never stays never, always and hint become hint). entries: hintsForEntry with the hidden-romanisation setting (settings/romanisation.json).",
+ "note": "Hint kinds, their mode per card kind, the plan of one card and the grade rule (#215). Web: apps/web/src/lib/features/flashcards/face/hints.ts, decoded by hints.contract.test.ts. An entry is {hasReading, hasPicture, hasRomanisation, hasWritten} (hasRomanisation and hasWritten absent = false). written (#135) is the written form, a hint only on the listening card (whose front is the sound; on the dictation card #229 it is the answer, not applicable); an entry offers it when its written form is not blank and not one of its readings (a kana word has none; writtenEntries). romanisation (#284) is a derived kind: never stored, its mode follows `derived` (the reading kind: never stays never, always and hint become hint). entries: hintsForEntry with the hidden-romanisation setting (settings/romanisation.json).",
  "kinds": ["reading", "picture", "written", "romanisation"],
  "modes": ["always", "hint", "never"],
- "notApplicable": [{ "kind": "reading", "cardKind": "tone" }, { "kind": "romanisation", "cardKind": "tone" }, { "kind": "reading", "cardKind": "read" }, { "kind": "picture", "cardKind": "read" }, { "kind": "romanisation", "cardKind": "read" }, { "kind": "written", "cardKind": "vocab" }, { "kind": "written", "cardKind": "sentence" }, { "kind": "written", "cardKind": "writing" }, { "kind": "written", "cardKind": "tone" }, { "kind": "written", "cardKind": "reverse" }, { "kind": "written", "cardKind": "cloze" }, { "kind": "written", "cardKind": "read" }],
+ "notApplicable": [{ "kind": "reading", "cardKind": "tone" }, { "kind": "romanisation", "cardKind": "tone" }, { "kind": "reading", "cardKind": "read" }, { "kind": "picture", "cardKind": "read" }, { "kind": "romanisation", "cardKind": "read" }, { "kind": "written", "cardKind": "vocab" }, { "kind": "written", "cardKind": "sentence" }, { "kind": "written", "cardKind": "writing" }, { "kind": "written", "cardKind": "tone" }, { "kind": "written", "cardKind": "reverse" }, { "kind": "written", "cardKind": "cloze" }, { "kind": "written", "cardKind": "read" }, { "kind": "written", "cardKind": "dictation" }],
  "defaults": {
-  "reading": { "vocab": "hint", "sentence": "hint", "writing": "always", "tone": "never", "reverse": "hint", "cloze": "hint", "read": "never", "listening": "hint" },
-  "picture": { "vocab": "hint", "sentence": "never", "writing": "hint", "tone": "hint", "reverse": "hint", "cloze": "never", "read": "never", "listening": "never" },
-  "written": { "vocab": "never", "sentence": "never", "writing": "never", "tone": "never", "reverse": "never", "cloze": "never", "read": "never", "listening": "hint" },
-  "romanisation": { "vocab": "hint", "sentence": "hint", "writing": "hint", "tone": "never", "reverse": "hint", "cloze": "hint", "read": "never", "listening": "hint" }
+  "reading": { "vocab": "hint", "sentence": "hint", "writing": "always", "tone": "never", "reverse": "hint", "cloze": "hint", "read": "never", "listening": "hint", "dictation": "hint" },
+  "picture": { "vocab": "hint", "sentence": "never", "writing": "hint", "tone": "hint", "reverse": "hint", "cloze": "never", "read": "never", "listening": "never", "dictation": "never" },
+  "written": { "vocab": "never", "sentence": "never", "writing": "never", "tone": "never", "reverse": "never", "cloze": "never", "read": "never", "listening": "hint", "dictation": "never" },
+  "romanisation": { "vocab": "hint", "sentence": "hint", "writing": "hint", "tone": "never", "reverse": "hint", "cloze": "hint", "read": "never", "listening": "hint", "dictation": "hint" }
  },
  "settings": [
   { "name": "no hints member: the defaults", "settings": {}, "expect": "defaults" },
@@ -18,7 +18,7 @@
    "name": "one cell changed, the rest default",
    "settings": { "hints": { "reading": { "vocab": "always" } } },
    "expect": {
-    "reading": { "vocab": "always", "sentence": "hint", "writing": "always", "tone": "never", "reverse": "hint", "cloze": "hint", "read": "never", "listening": "hint" },
+    "reading": { "vocab": "always", "sentence": "hint", "writing": "always", "tone": "never", "reverse": "hint", "cloze": "hint", "read": "never", "listening": "hint", "dictation": "hint" },
     "picture": "defaults"
    }
   },
@@ -40,20 +40,20 @@
    "settings": { "hints": { "reading": ["always"], "picture": { "vocab": "never" } } },
    "expect": {
     "reading": "defaults",
-    "picture": { "vocab": "never", "sentence": "never", "writing": "hint", "tone": "hint", "reverse": "hint", "cloze": "never", "read": "never", "listening": "never" }
+    "picture": { "vocab": "never", "sentence": "never", "writing": "hint", "tone": "hint", "reverse": "hint", "cloze": "never", "read": "never", "listening": "never", "dictation": "never" }
    }
   },
   {
    "name": "the romanisation row follows the reading row and a stored one is ignored",
    "settings": {
     "hints": {
-     "reading": { "vocab": "never", "writing": "always", "cloze": "hint", "read": "never", "listening": "hint" },
+     "reading": { "vocab": "never", "writing": "always", "cloze": "hint", "read": "never", "listening": "hint", "dictation": "hint" },
      "romanisation": { "vocab": "always", "sentence": "never" }
     }
    },
    "expect": {
-    "reading": { "vocab": "never", "sentence": "hint", "writing": "always", "tone": "never", "reverse": "hint", "cloze": "hint", "read": "never", "listening": "hint" },
-    "romanisation": { "vocab": "never", "sentence": "hint", "writing": "hint", "tone": "never", "reverse": "hint", "cloze": "hint", "read": "never", "listening": "hint" }
+    "reading": { "vocab": "never", "sentence": "hint", "writing": "always", "tone": "never", "reverse": "hint", "cloze": "hint", "read": "never", "listening": "hint", "dictation": "hint" },
+    "romanisation": { "vocab": "never", "sentence": "hint", "writing": "hint", "tone": "never", "reverse": "hint", "cloze": "hint", "read": "never", "listening": "hint", "dictation": "hint" }
    }
   }
  ],
@@ -79,6 +79,10 @@
   {"name": "listening with pinyin hidden: the written form, then the romanisation last", "cardKind": "listening", "settings": {}, "entry": {"hasReading": false, "hasPicture": false, "hasRomanisation": true, "hasWritten": true}, "always": [], "onRequest": ["written", "romanisation"]},
   {"name": "listening: a kana word offers no separate written form", "cardKind": "listening", "settings": {}, "entry": {"hasReading": true, "hasPicture": false, "hasWritten": false}, "always": [], "onRequest": ["reading"]},
   {"name": "listening: the written form never, as the learner chose", "cardKind": "listening", "settings": {"hints": {"written": {"listening": "never"}}}, "entry": {"hasReading": true, "hasPicture": false, "hasWritten": true}, "always": [], "onRequest": ["reading"]},
+  {"name": "dictation (#229): the reading is a hint; the written form is the answer, never a hint", "cardKind": "dictation", "settings": {}, "entry": {"hasReading": true, "hasPicture": false, "hasWritten": true}, "always": [], "onRequest": ["reading"]},
+  {"name": "dictation: a picture is never offered by default (the meaning is on the front)", "cardKind": "dictation", "settings": {}, "entry": {"hasReading": true, "hasPicture": true, "hasWritten": true}, "always": [], "onRequest": ["reading"]},
+  {"name": "dictation with pinyin hidden: the romanisation is the hint", "cardKind": "dictation", "settings": {}, "entry": {"hasReading": false, "hasPicture": false, "hasRomanisation": true, "hasWritten": true}, "always": [], "onRequest": ["romanisation"]},
+  {"name": "dictation: a stored written cell is never (not applicable)", "cardKind": "dictation", "settings": {"hints": {"written": {"dictation": "hint"}}}, "entry": {"hasReading": true, "hasPicture": false, "hasWritten": true}, "always": [], "onRequest": ["reading"]},
   {"name": "the written form is no hint on any other card kind", "cardKind": "vocab", "settings": {"hints": {"written": {"vocab": "hint"}}}, "entry": {"hasReading": true, "hasPicture": false, "hasWritten": true}, "always": [], "onRequest": ["reading"]}
  ],
  "grades": [

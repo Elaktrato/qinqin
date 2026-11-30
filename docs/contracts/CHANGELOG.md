@@ -5,6 +5,22 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #229 — dictation cards, renumber on merge: #76 takes 62 (contract 63)
+
+- **New card kind `dictation`** (`cards/README.md` "Dictation"; last in kind order, opt-in per deck after `reverse`,
+  `cloze` and `listening`): the front plays the word and shows its meaning, the learner types it; EXP 10, never
+  mastery; buries and is buried as an opt-in kind. `study/rows.json`, `card-ids.json`, `burying.json`,
+  `deck-session.json`, `languages/profiles.json` (every language's `cardKinds`), `study/setup.json` (`unchecked`),
+  `scheduler/xp.json`, `decks/char-mastery.json`, `backup/study-rows.json`.
+- **`POST /api/study/eligibility`** answers `dictation` for a `word` entry with a gloss (`eligibility.json`).
+- **New fixture `cards/dictation.json`** (rule `cards/dictation`): normalising a typed answer, the verdict (right,
+  reading, wrong, empty) and its grade, the character marks, replays as hints (3 free by default), the card result,
+  the `dictation` setting, the hint entry of a kana word, the slow rates (0.75).
+- **`hints.json`**: `dictation` defaults (reading `hint`, picture `never`, romanisation `hint`); `written` is not
+  applicable on dictation (it is the answer).
+- **Workspace setting `dictation`** `{slow, freeReplays}` (`settings/README.md`, `workspace-settings.json` `keys`).
+- **`shortcuts/`**: `study.play` is a `field: "alt"` shortcut (Alt+P replays from a text field).
+
 ## #135 — listening cards; unknown card kinds are skipped, never refused (contract 61)
 
 - **New card kind `listening`** (`cards/README.md` "Listening"; last in kind order, opt-in per deck after `reverse` and

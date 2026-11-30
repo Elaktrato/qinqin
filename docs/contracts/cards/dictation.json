@@ -1,0 +1,221 @@
+{
+  "version": 1,
+  "rule": "cards/dictation",
+  "note": "Dictation cards (#229, cards/README.md 'Dictation'): hear the word, type it. Web: apps/web/src/lib/features/flashcards/cards/dictation.ts, decoded by dictation.contract.test.ts. normalise: NFKC, lower case, no white space, no punctuation or symbols (Unicode P, S) at either end. check: the typed text against the entry's written forms (written, forms, variants: right, Good 3), else its readings of the language's sound type (Japanese kana with katakana folded to hiragana; Chinese pinyin with tone marks or tone numbers, separators ignored, v = ü, 5 or 0 or nothing for the neutral tone: reading, Hard 2), else wrong (Again 1); nothing typed is empty (no suggestion). A card pinned to a reading (#346) accepts that reading only. marks: against the closest written form (most characters in common, the first on a tie), a longest-common-subsequence walk over code points of the normalised texts (a match when the characters are equal and it keeps the longest subsequence, else the typed character is dropped as extra when that keeps it, else the answer character is missing). replays: plays before the answer (the first, automatic one included) minus 1 minus freeReplays, at least 0, count as hints. result: the check's grade lowered by the hint rule (hints.json lowerForHints) for the replay hints, which are added to meta.hints; a wrong answer records mistakes 1. settings: the workspace-settings key dictation (settings/README.md). hintEntry: on a dictation card a word whose written form is one of its readings offers no reading or romanisation hint (it would be the answer). rates: slow playback is 0.75 of each source's normal rate.",
+  "normalise": [
+    { "text": " 公式。", "expect": "公式" },
+    { "text": "Gōng Shì", "expect": "gōngshì" },
+    { "text": "「食べる」！", "expect": "食べる" },
+    { "text": "ｺｰﾋｰ", "expect": "コーヒー", "note": "half-width katakana become full width (NFKC)" },
+    { "text": "ＡＢＣ", "expect": "abc" },
+    { "text": "   ", "expect": "" }
+  ],
+  "check": [
+    {
+      "name": "Chinese: the written form is right",
+      "language": "zh",
+      "entry": { "written": "公式", "readings": [{ "type": "pinyin", "value": "gōng shì" }] },
+      "typed": "公式",
+      "expect": { "verdict": "right", "grade": 3, "answer": "公式", "typedMarks": ["ok", "ok"], "answerMarks": ["ok", "ok"] }
+    },
+    {
+      "name": "Chinese: spaces and a final full stop do not count",
+      "language": "zh",
+      "entry": { "written": "公式", "readings": [{ "type": "pinyin", "value": "gōng shì" }] },
+      "typed": " 公 式。",
+      "expect": { "verdict": "right", "grade": 3, "answer": "公式", "typedMarks": ["ok", "ok"], "answerMarks": ["ok", "ok"] }
+    },
+    {
+      "name": "Chinese: a traditional variant is right",
+      "language": "zh",
+      "entry": { "written": "学习", "variants": [{ "written": "學習" }], "readings": [{ "type": "pinyin", "value": "xué xí" }] },
+      "typed": "學習",
+      "expect": { "verdict": "right", "grade": 3, "answer": "學習", "typedMarks": ["ok", "ok"], "answerMarks": ["ok", "ok"] }
+    },
+    {
+      "name": "Chinese: pinyin with tone marks is the reading (heard right, not written)",
+      "language": "zh",
+      "entry": { "written": "公式", "readings": [{ "type": "pinyin", "value": "gōng shì" }] },
+      "typed": "gōngshì",
+      "expect": { "verdict": "reading", "grade": 2, "answer": "公式", "typedMarks": ["extra", "extra", "extra", "extra", "extra", "extra", "extra"], "answerMarks": ["missing", "missing"] }
+    },
+    {
+      "name": "Chinese: pinyin with tone numbers is the reading",
+      "language": "zh",
+      "entry": { "written": "公式", "readings": [{ "type": "pinyin", "value": "gōng shì" }] },
+      "typed": "gong1 shi4",
+      "expect": { "verdict": "reading", "grade": 2 }
+    },
+    {
+      "name": "Chinese: v stands for ü in numbered pinyin",
+      "language": "zh",
+      "entry": { "written": "绿", "readings": [{ "type": "pinyin", "value": "lǜ" }] },
+      "typed": "lv4",
+      "expect": { "verdict": "reading", "grade": 2 }
+    },
+    {
+      "name": "Chinese: a neutral tone is 5, 0 or no number",
+      "language": "zh",
+      "entry": { "written": "东西", "readings": [{ "type": "pinyin", "value": "dōng xi" }] },
+      "typed": "dong1xi5",
+      "expect": { "verdict": "reading", "grade": 2 }
+    },
+    {
+      "name": "Chinese: pinyin without tones is wrong",
+      "language": "zh",
+      "entry": { "written": "公式", "readings": [{ "type": "pinyin", "value": "gōng shì" }] },
+      "typed": "gongshi",
+      "expect": { "verdict": "wrong", "grade": 1 }
+    },
+    {
+      "name": "Chinese: a wrong tone is wrong",
+      "language": "zh",
+      "entry": { "written": "公式", "readings": [{ "type": "pinyin", "value": "gōng shì" }] },
+      "typed": "gong1shi2",
+      "expect": { "verdict": "wrong", "grade": 1 }
+    },
+    {
+      "name": "Chinese: a homophone character is wrong, the other one marked",
+      "language": "zh",
+      "entry": { "written": "公式", "readings": [{ "type": "pinyin", "value": "gōng shì" }] },
+      "typed": "公事",
+      "expect": { "verdict": "wrong", "grade": 1, "answer": "公式", "typedMarks": ["ok", "extra"], "answerMarks": ["ok", "missing"] }
+    },
+    {
+      "name": "Chinese: a missing character",
+      "language": "zh",
+      "entry": { "written": "公式", "readings": [{ "type": "pinyin", "value": "gōng shì" }] },
+      "typed": "公",
+      "expect": { "verdict": "wrong", "grade": 1, "answer": "公式", "typedMarks": ["ok"], "answerMarks": ["ok", "missing"] }
+    },
+    {
+      "name": "Chinese: marks against the closest written form, the first on a tie",
+      "language": "zh",
+      "entry": { "written": "学习", "variants": [{ "written": "學習" }], "readings": [{ "type": "pinyin", "value": "xué xí" }] },
+      "typed": "學习",
+      "expect": { "verdict": "wrong", "grade": 1, "answer": "学习", "typedMarks": ["extra", "ok"], "answerMarks": ["missing", "ok"] }
+    },
+    {
+      "name": "nothing typed: no suggestion",
+      "language": "zh",
+      "entry": { "written": "公式", "readings": [{ "type": "pinyin", "value": "gōng shì" }] },
+      "typed": "  ",
+      "expect": { "verdict": "empty", "grade": null }
+    },
+    {
+      "name": "Japanese: the written form with kanji is right",
+      "language": "ja",
+      "entry": { "written": "食べる", "readings": [{ "type": "kana", "value": "たべる" }] },
+      "typed": "食べる",
+      "expect": { "verdict": "right", "grade": 3, "answer": "食べる", "typedMarks": ["ok", "ok", "ok"], "answerMarks": ["ok", "ok", "ok"] }
+    },
+    {
+      "name": "Japanese: kana only for a word with kanji is the reading",
+      "language": "ja",
+      "entry": { "written": "食べる", "readings": [{ "type": "kana", "value": "たべる" }] },
+      "typed": "たべる",
+      "expect": { "verdict": "reading", "grade": 2, "answer": "食べる", "typedMarks": ["extra", "ok", "ok"], "answerMarks": ["missing", "ok", "ok"] }
+    },
+    {
+      "name": "Japanese: the reading in katakana is the reading",
+      "language": "ja",
+      "entry": { "written": "食べる", "readings": [{ "type": "kana", "value": "たべる" }] },
+      "typed": "タベル",
+      "expect": { "verdict": "reading", "grade": 2 }
+    },
+    {
+      "name": "Japanese: a kana word's kana is right",
+      "language": "ja",
+      "entry": { "written": "する", "readings": [{ "type": "kana", "value": "する" }] },
+      "typed": "する",
+      "expect": { "verdict": "right", "grade": 3 }
+    },
+    {
+      "name": "Japanese: a katakana word typed in hiragana is the reading",
+      "language": "ja",
+      "entry": { "written": "コーヒー", "readings": [{ "type": "kana", "value": "コーヒー" }] },
+      "typed": "こーひー",
+      "expect": { "verdict": "reading", "grade": 2 }
+    },
+    {
+      "name": "Japanese: half-width katakana is the same word",
+      "language": "ja",
+      "entry": { "written": "コーヒー", "readings": [{ "type": "kana", "value": "コーヒー" }] },
+      "typed": "ｺｰﾋｰ",
+      "expect": { "verdict": "right", "grade": 3 }
+    },
+    {
+      "name": "Japanese: missing okurigana is wrong, the gap marked",
+      "language": "ja",
+      "entry": { "written": "食べる", "readings": [{ "type": "kana", "value": "たべる" }] },
+      "typed": "食る",
+      "expect": { "verdict": "wrong", "grade": 1, "answer": "食べる", "typedMarks": ["ok", "ok"], "answerMarks": ["ok", "missing", "ok"] }
+    },
+    {
+      "name": "Japanese: another written form of the word is right",
+      "language": "ja",
+      "entry": { "written": "見る", "forms": [{ "text": "観る" }], "readings": [{ "type": "kana", "value": "みる" }] },
+      "typed": "観る",
+      "expect": { "verdict": "right", "grade": 3, "answer": "観る", "typedMarks": ["ok", "ok"], "answerMarks": ["ok", "ok"] }
+    },
+    {
+      "name": "Japanese: a card pinned to a reading accepts that reading only",
+      "language": "ja",
+      "entry": { "written": "今日", "readings": [{ "type": "kana", "value": "きょう" }, { "type": "kana", "value": "こんにち" }] },
+      "pinned": "こんにち",
+      "typed": "きょう",
+      "expect": { "verdict": "wrong", "grade": 1 }
+    },
+    {
+      "name": "Japanese: the pinned reading is the reading",
+      "language": "ja",
+      "entry": { "written": "今日", "readings": [{ "type": "kana", "value": "きょう" }, { "type": "kana", "value": "こんにち" }] },
+      "pinned": "こんにち",
+      "typed": "こんにち",
+      "expect": { "verdict": "reading", "grade": 2 }
+    },
+    {
+      "name": "Japanese: a romaji reading is not a sound reading",
+      "language": "ja",
+      "entry": { "written": "食べる", "readings": [{ "type": "kana", "value": "たべる" }, { "type": "romaji", "value": "taberu" }] },
+      "typed": "taberu",
+      "expect": { "verdict": "wrong", "grade": 1 }
+    }
+  ],
+  "replays": [
+    { "plays": 0, "freeReplays": 3, "expect": 0 },
+    { "plays": 1, "freeReplays": 3, "expect": 0, "note": "the first play (when the card appears) is not a replay" },
+    { "plays": 4, "freeReplays": 3, "expect": 0, "note": "three free replays (owner, 2026-11-27)" },
+    { "plays": 5, "freeReplays": 3, "expect": 1 },
+    { "plays": 7, "freeReplays": 3, "expect": 3 },
+    { "plays": 1, "freeReplays": 0, "expect": 0 },
+    { "plays": 2, "freeReplays": 0, "expect": 1 },
+    { "plays": 11, "freeReplays": 10, "expect": 0 }
+  ],
+  "result": [
+    { "name": "right, no replay hint", "grade": 3, "replayHints": 0, "expect": { "suggested": 3, "meta": {} } },
+    { "name": "right after one replay too many: one step lower", "grade": 3, "replayHints": 1, "expect": { "suggested": 2, "meta": { "hints": 1 } } },
+    { "name": "several replay hints lower no further", "grade": 3, "replayHints": 3, "expect": { "suggested": 2, "meta": { "hints": 3 } } },
+    { "name": "the reading stays Hard", "grade": 2, "replayHints": 1, "expect": { "suggested": 2, "meta": { "hints": 1 } } },
+    { "name": "wrong records a mistake", "grade": 1, "replayHints": 0, "expect": { "suggested": 1, "meta": { "mistakes": 1 } } },
+    { "name": "wrong with replay hints", "grade": 1, "replayHints": 2, "expect": { "suggested": 1, "meta": { "mistakes": 1, "hints": 2 } } },
+    { "name": "nothing typed after a replay too many: Hard", "grade": null, "replayHints": 1, "expect": { "suggested": 2, "meta": { "hints": 1 } } },
+    { "name": "nothing typed: self-graded", "grade": null, "replayHints": 0, "expect": { "suggested": null, "meta": {} } }
+  ],
+  "settings": [
+    { "name": "no dictation member: the defaults", "settings": {}, "expect": { "slow": false, "freeReplays": 3 } },
+    { "name": "null settings", "settings": null, "expect": { "slow": false, "freeReplays": 3 } },
+    { "name": "both set", "settings": { "dictation": { "slow": true, "freeReplays": 5 } }, "expect": { "slow": true, "freeReplays": 5 } },
+    { "name": "a number is rounded half up", "settings": { "dictation": { "freeReplays": 2.5 } }, "expect": { "slow": false, "freeReplays": 3 } },
+    { "name": "and rounded down below the half", "settings": { "dictation": { "freeReplays": 2.4 } }, "expect": { "slow": false, "freeReplays": 2 } },
+    { "name": "clamped to 0", "settings": { "dictation": { "freeReplays": -1 } }, "expect": { "slow": false, "freeReplays": 0 } },
+    { "name": "clamped to 10", "settings": { "dictation": { "freeReplays": 99 } }, "expect": { "slow": false, "freeReplays": 10 } },
+    { "name": "anything but a number or a boolean is the default, member by member", "settings": { "dictation": { "slow": "yes", "freeReplays": "5" } }, "expect": { "slow": false, "freeReplays": 3 } },
+    { "name": "a dictation member that is not an object is the defaults", "settings": { "dictation": [true, 5] }, "expect": { "slow": false, "freeReplays": 3 } }
+  ],
+  "hintEntry": [
+    { "name": "a word with characters keeps its reading hints", "written": "公式", "readings": ["gōng shì"], "entry": { "hasReading": true, "hasPicture": false, "hasRomanisation": true, "hasWritten": true }, "expect": { "hasReading": true, "hasPicture": false, "hasRomanisation": true, "hasWritten": true } },
+    { "name": "a kana word offers no reading or romanisation hint", "written": "する", "readings": ["する"], "entry": { "hasReading": true, "hasPicture": true, "hasRomanisation": true, "hasWritten": false }, "expect": { "hasReading": false, "hasPicture": true, "hasRomanisation": false, "hasWritten": false } }
+  ],
+  "rates": { "slow": 0.75, "native": { "normal": 0.9, "slow": 0.675 } }
+}
