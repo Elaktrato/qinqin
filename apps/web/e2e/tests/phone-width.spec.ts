@@ -213,6 +213,26 @@ test('a suspended word fits a 360 px phone: the entry page, the decks, the card 
 	});
 });
 
+test('the practice choices and a cram session fit a 360 px phone (#303)', async ({ page, learner }) => {
+	await addCards(learner, 'ja', [
+		{ kind: 'vocab', written: '学校', reviewedDaysAgo: 1 },
+		{ kind: 'vocab', written: '水' }
+	]);
+	await open(page, '/study');
+	const dialog = page.getByRole('dialog', { name: msg('study.modal.title') });
+	await dialog.getByRole('button', { name: msg('study.practice.open') }).click();
+	await dialog.getByRole('radio', { name: msg('study.practice.otherDays') }).check();
+	await expect(dialog.getByLabel(msg('study.practice.daysInput'))).toBeVisible();
+	await expectNoSidewaysScroll(page, '/study (review ahead choices)');
+	await dialog.getByRole('radio', { name: msg('study.practice.cram') }).check();
+	await dialog.getByRole('radio', { name: msg('study.practice.sourceFailed') }).check();
+	await expectNoSidewaysScroll(page, '/study (cram choices)');
+	await dialog.getByRole('radio', { name: msg('study.practice.sourceSetup') }).check();
+	await dialog.getByRole('button', { name: msg('study.practice.start') }).click();
+	await expect(page.getByText(msg('study.practice.cram'), { exact: true })).toBeVisible();
+	await expectNoSidewaysScroll(page, '/study/session (cram)');
+});
+
 test('a reviewed journal entry and a conversation with follow-up questions fit a 360 px phone (#298)', async ({ page, learner }) => {
 	await page.addInitScript((id) => localStorage.setItem('qinqin.workspace', String(id)), learner.workspaces.ja);
 	await learner.api.call('PUT', '/api/ai/keys/anthropic', { key: 'sk-fake-good-key-e2e01' });
