@@ -145,7 +145,8 @@ describe('StudyFace (#101)', () => {
 			writing: 'Write',
 			tone: 'Tones',
 			read: 'Read the sentence',
-			listening: 'Listen'
+			listening: 'Listen',
+			dictation: 'Listen and type'
 		});
 	});
 

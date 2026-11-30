@@ -274,7 +274,8 @@ import type { Run } from '$lib/studycore/vacation';
 		reverse: t('study.cardType.reverse'),
 		cloze: t('study.cardType.cloze'),
 		read: t('study.cardType.read'),
-		listening: t('study.cardType.listening')
+		listening: t('study.cardType.listening'),
+		dictation: t('study.cardType.dictation')
 	};
 
 	const STUDY_KINDS: readonly StudyCardKind[] = CARD_KINDS;
@@ -294,7 +295,8 @@ import type { Run } from '$lib/studycore/vacation';
 		reverse: t('study.session.keys.reverse'),
 		cloze: t('study.session.keys.cloze'),
 		read: t('study.session.keys.read'),
-		listening: t('study.session.keys.listening')
+		listening: t('study.session.keys.listening'),
+		dictation: t('study.session.keys.dictation')
 	};
 
 	// The SPA has no SSR, so the tab's setup is readable during init.

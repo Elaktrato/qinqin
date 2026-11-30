@@ -52,7 +52,8 @@ const KIND_LABEL: Partial<Record<StudyCardKind, MessageKey>> = {
 	reverse: 'study.cardType.reverse',
 	cloze: 'study.cardType.cloze',
 	read: 'study.cardType.read',
-	listening: 'study.cardType.listening'
+	listening: 'study.cardType.listening',
+	dictation: 'study.cardType.dictation'
 };
 
 function label(kind: StudyCardKind): string {
