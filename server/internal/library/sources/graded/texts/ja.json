@@ -168,6 +168,11 @@
      "word": "おととい",
      "reading": "おととい",
      "meaning": "the day before yesterday"
+    },
+    {
+     "word": "回",
+     "reading": "かい",
+     "meaning": "times (counter for occurrences)"
     }
    ]
   },
@@ -280,6 +285,11 @@
      "word": "焼き始める",
      "reading": "やきはじめる",
      "meaning": "to start grilling"
+    },
+    {
+     "word": "気がつく",
+     "reading": "きがつく",
+     "meaning": "to notice"
     }
    ]
   },
@@ -333,6 +343,11 @@
      "word": "関わる",
      "reading": "かかわる",
      "meaning": "to deal with, to be involved with"
+    },
+    {
+     "word": "使い方",
+     "reading": "つかいかた",
+     "meaning": "how to use"
     }
    ]
   },
@@ -406,6 +421,11 @@
      "word": "おにぎり",
      "reading": "おにぎり",
      "meaning": "rice ball"
+    },
+    {
+     "word": "チケット",
+     "reading": "ちけっと",
+     "meaning": "ticket"
     }
    ]
   }
