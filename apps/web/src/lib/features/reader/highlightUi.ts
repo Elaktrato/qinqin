@@ -13,6 +13,7 @@ import {
 	type Seg
 } from './highlights';
 import type { PrefsStorage } from './prefs';
+import { defaultMatcher } from '$lib/shortcuts/bindings';
 
 export { segmentAt } from './paragraphText';
 
@@ -71,12 +72,12 @@ export function saveLastColor(storage: PrefsStorage | null, color: HighlightColo
  * Unlike `b`, an open lookup popup does not block it: selecting text opens
  * one, and highlighting that selection is the point.
  */
-export function highlightKey(e: KeyLike, ctx: { busy: boolean }): boolean {
-	if (e.key !== 'h' && e.key !== 'H') return false;
-	if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return false;
-	if (e.repeat || e.isComposing || e.defaultPrevented) return false;
+export function highlightKey(e: KeyLike, ctx: { busy: boolean; matches?: (e: KeyLike) => boolean }): boolean {
+	if (!(ctx.matches ?? isHighlightDefault)(e)) return false;
 	return !ctx.busy;
 }
+// The registry's `reader.highlight` with its default key (#306); the reader passes the learner's.
+const isHighlightDefault = defaultMatcher('reader.highlight');
 
 type KeyTarget = { tagName: string; type?: string; isContentEditable?: boolean; closest(selector: string): unknown };
 

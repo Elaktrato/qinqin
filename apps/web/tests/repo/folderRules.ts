@@ -56,6 +56,7 @@ export const FEATURE_FOLDERS = [
 	'reminders',
 	'search',
 	'settings',
+	'shortcuts',
 	'sources',
 	'starter',
 	'stats',

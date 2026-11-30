@@ -2,7 +2,8 @@
 	import { isImeKey } from '$lib/ui/ime';
 	import type { ClozePart } from '$lib/exercises/cloze';
 	import { t } from '$lib/i18n';
-	import { choiceForKeyEvent } from '$lib/components/clozeKeys';
+	import { choiceKey, choiceOfKey } from '$lib/shortcuts/choices';
+	import { useShortcutScope } from '$lib/shortcuts/store.svelte';
 
 	interface Props {
 		/** A plain string, or parts where `{ gap: true }` is an extra gap. */
@@ -17,6 +18,9 @@
 	}
 
 	let { before, after, choices, answer, onResult, language, gapLabel = 'blank' }: Props = $props();
+
+	// The choice keys from the shortcut registry (#306, scope choice).
+	const shortcuts = useShortcutScope('choice');
 
 	const beforeParts = $derived(typeof before === 'string' ? [before] : before);
 	const afterParts = $derived(typeof after === 'string' ? [after] : after);
@@ -37,17 +41,7 @@
 	function onKeydown(event: KeyboardEvent): void {
 		// Once answered the digits belong to whoever grades (the session runner).
 		if (finished) return;
-		const index = choiceForKeyEvent(
-			{
-				key: event.key,
-				ctrlKey: event.ctrlKey,
-				metaKey: event.metaKey,
-				altKey: event.altKey,
-				isComposing: isImeKey(event),
-				target: event.target instanceof HTMLElement ? event.target : null
-			},
-			choices.length
-		);
+		const index = isImeKey(event) ? null : choiceOfKey(shortcuts, event, choices.length);
 		if (index === null) return;
 		event.preventDefault();
 		pick(choices[index]);
@@ -81,11 +75,11 @@
 					class:right={finished && choice === answer}
 					class:wrong={choice === picked && choice !== answer}
 					disabled={finished}
-					aria-keyshortcuts={String(i + 1)}
+					aria-keyshortcuts={choiceKey(shortcuts, i)?.key}
 					lang={language}
 					onclick={() => pick(choice)}
 				>
-					<kbd aria-hidden="true">{i + 1}</kbd>
+					{#if choiceKey(shortcuts, i)}<kbd aria-hidden="true">{choiceKey(shortcuts, i)?.text}</kbd>{/if}
 					{choice}
 				</button>
 			</li>

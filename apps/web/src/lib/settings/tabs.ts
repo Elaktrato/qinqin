@@ -7,6 +7,7 @@ export const SETTINGS_TABS = [
 	'layout',
 	'appearance',
 	'study',
+	'keyboard',
 	'features',
 	'notifications',
 	'ai',
@@ -28,6 +29,9 @@ export const SETTINGS_TAB_LABELS: Readonly<Record<SettingsTab, string>> = {
 	},
 	get study() {
 		return t('settings.tabs.study');
+	},
+	get keyboard() {
+		return t('settings.tabs.keyboard');
 	},
 	get features() {
 		return t('settings.tabs.features');
