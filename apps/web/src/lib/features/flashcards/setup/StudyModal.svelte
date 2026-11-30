@@ -24,6 +24,8 @@
 	import { Button, Dialog, IconButton, Sheet } from '$lib/ui';
 	import UnreadableRowsNotice from '../UnreadableRowsNotice.svelte';
 	import { createSetupData } from './setupData.svelte';
+	import { onContextStale } from '$lib/studycore/currentContext';
+	import { onStudyChange, touches } from '$lib/studycore/data';
 	import { chipPatch, hiddenTypesText, noteText, summaryLine, todayLine, visibleChips } from './studyModalView';
 
 	const app = useApp();
@@ -51,6 +53,19 @@
 		const lang = session.workspaces.current?.language ?? null;
 		void data.load(ws, lang);
 		if (ws !== null) void session.setups.refresh(ws);
+	});
+	// While open, as on the advanced page: a new learner day (or zone) changes what is due, and a change of the
+	// workspace's study rows (a write elsewhere, or a row written in the second of the load that arrives with the
+	// next pull round, #193) reloads the counts.
+	$effect(() => {
+		if (!modal.open) return;
+		return onContextStale(session.zone, () => void data.refresh());
+	});
+	$effect(() => {
+		if (!modal.open) return;
+		return onStudyChange(session.study, (changed) => {
+			if (touches(changed, data.workspaceId)) void data.refresh();
+		});
 	});
 
 	// Grammar review (#181): a setup choice while the grammar feature is on, with the points due now.

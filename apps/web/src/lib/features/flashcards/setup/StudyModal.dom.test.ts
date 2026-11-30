@@ -1,4 +1,5 @@
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/svelte';
+import { tick } from 'svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const { goto } = vi.hoisted(() => ({ goto: vi.fn(() => Promise.resolve()) }));
@@ -276,6 +277,27 @@ describe('the study modal', () => {
 		const dialog = await open();
 		await fireEvent.keyDown(dialog, { key: 'Escape' });
 		expect(ctx.session.studyModal.open).toBe(false);
+	});
+
+	it('reloads while open when a round brings rows of the shown workspace, not of another (#193)', async () => {
+		// A deck setting written in the second of the load arrives only with the next pull round (the same-second
+		// follow-up): the open modal must show it then, as the advanced page does.
+		const dialog = await open();
+		await waitFor(() => expect(dialog.textContent).toContain('2 decks'));
+		expect(within(dialog).queryByRole('checkbox', { name: 'Reverse' })).toBeNull();
+		const calls = vi.mocked(loadStudyHistory).mock.calls.length;
+		vi.mocked(loadStudyHistory).mockResolvedValue(
+			build.history({
+				decks: [DECK],
+				cards: [vocab(1), vocab(2, ['d1'])],
+				deckSettings: { general: { deckId: 'general', cardTypes: ['reverse'], extra: {} } }
+			})
+		);
+		ctx.session.study.cache.markStale(2);
+		await tick();
+		expect(vi.mocked(loadStudyHistory).mock.calls.length).toBe(calls);
+		ctx.session.study.cache.markStale(1);
+		expect(((await within(dialog).findByRole('checkbox', { name: 'Reverse' })) as HTMLInputElement).checked).toBe(true);
 	});
 });
 
