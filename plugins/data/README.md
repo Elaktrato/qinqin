@@ -113,7 +113,8 @@ directory):
 
 Committed level lists (converted; each with an `ATTRIBUTION.md`, and the
 upstream `LICENSE` where upstream has one; `jlpt-kanji` also carries the
-KANJIDIC2 licence as `LICENSE-KANJIDIC2`):
+KANJIDIC2 licence as `LICENSE-KANJIDIC2`, and both JLPT packs carry OpenJLPT's
+CC BY-SA 4.0 legal code as `LICENSE`):
 
 | Pack | Type | Language | Scheme | Contents | Licence |
 |------|------|----------|--------|----------|---------|
@@ -121,8 +122,8 @@ KANJIDIC2 licence as `LICENSE-KANJIDIC2`):
 | `hsk-words` | levels | zh | HSK 3.0 (words) | the official HSK word list, unit `word`, each entry with its pinyin as reading: HSK 1 300, HSK 2 198, HSK 3 497, HSK 4 997, HSK 5 1,591, HSK 6 1,792, HSK 7–9 5,584 (from the syllabus's 11,000 rows: 300/200/500/1,000/1,600/1,800/5,600; 41 homographs repeating an easier row's form and pinyin, 本1/本2 běn, are kept once) | no reuse licence granted (CTI Legal Notice: source must be indicated, reasonable good-faith quoting only); included with attribution at the project owner's decision; legal status not verified (no `LICENSE` file) |
 | `joyo-grades` | levels | ja | Jōyō kanji by school grade | the 2,136 jōyō kanji by KANJIDIC2 grade, unit `character`: Grade 1 80, Grade 2 160, Grade 3 200, Grade 4 202, Grade 5 193, Grade 6 191, Secondary 1,110; jinmeiyō excluded; derived by `scripts/prepare-standard-levels.mjs` (the map's Group-by hides it, the built-in Grade covers it) | CC BY-SA 4.0, EDRDG (derived) |
 | `tgh-chars` | levels | zh | 通用规范汉字表 (2013) levels | the 8,105 characters of the State Council table by `kTGH` serial, unit `character`: Level 1 3,500, Level 2 3,000, Level 3 1,605; derived by `scripts/prepare-standard-levels.mjs` | Unicode License v3 (derived from Unihan) |
-| `jlpt-words` | levels | ja | JLPT words (approximate) | an **estimate** of the JLPT vocabulary levels (no official list since 2010), unit `word`, levels ≈ N5 572, ≈ N4 855, ≈ N3 4,233, ≈ N2 2,725, ≈ N1 1,614 (9,999 JMdict words as `{"form", "reading"}`, kana-only words as their kana). Frequency (the Jiten rank) is the primary signal; a reviewed core of 632 N5/N4 textbook words (`scripts/jlpt-words/core.tsv`, CC BY 4.0) sets its own level; reviewed lower bounds (`floor.tsv`) keep rough speech, violence, fantasy and advanced words at ≈ N3 or harder and reviewed junk entries (`junk.tsv`) are left out; JMdict's priority tags lift basic words, harder kanji raise a word by one level at most; grammar pieces, counted amounts, particles and noise are left out; Jiten ranks no JMdict entry matches are listed in `UNMATCHED.tsv`. Built by `scripts/prepare-jlpt-words.mjs` from `jiten-frequency`, `jmdict`, `jlpt-kanji`, `joyo-grades` and `scripts/jlpt-words`; see `docs/sources.md` | CC BY-SA 4.0 (adaptation of the Jiten ranks and JMdict; the core list CC BY 4.0); kanjiapi.dev's MIT notice as `LICENSE-kanjiapi.dev` |
-| `jlpt-kanji` | levels | ja | JLPT kanji (approximate) | kanji by approximate JLPT level, unit `character`: N5 80, N4 166, N3 377, N2 369, N1 1,395. Base: kanjiapi.dev `jlpt.tsv` (2,211 kanji, levels kept; provenance not stated upstream; unofficial, as every N5–N1 list is; its N1 holds 247 jinmeiyō name kanji). Gap fill: 176 kanji it omits (分 可 無 的 …) placed from KANJIDIC2's old JLPT level (19) or school grade (157), see `docs/sources.md` | MIT, © 2023 Iridium Szreter; derived levels CC BY-SA 4.0, EDRDG |
+| `jlpt-words` | levels | ja | JLPT words (approximate) | approximate JLPT vocabulary levels (no official list since 2010), unit `word`, levels ≈ N5 728, ≈ N4 680, ≈ N3 2,284, ≈ N2 2,539, ≈ N1 3,766 (9,997 JMdict words as `{"form", "reading"}`, kana-only words as their kana). Jonathan Waller's word levels (tanos.co.uk, CC BY, via OpenJLPT 0d1d341, CC BY-SA 4.0) for the 7,085 words on his lists; a reviewed core of 632 N5/N4 textbook words (`scripts/jlpt-words/core.tsv`, CC BY 4.0) sets its own level first; the other 2,280 words are qinqin's estimate: the Jiten rank (cuts fitted on Waller's levels), JMdict's priority tags, harder kanji (one level at most), reviewed lower bounds (`floor.tsv`) and junk entries (`junk.tsv`); grammar pieces, counted amounts, particles and noise are left out. Waller words and Jiten ranks no JMdict entry matches are listed in `UNMATCHED.tsv`. Built by `scripts/prepare-jlpt-words.mjs --openjlpt <dir>` from OpenJLPT, `jiten-frequency`, `jmdict`, `jlpt-kanji`, `joyo-grades` and `scripts/jlpt-words`; see `docs/sources.md` | CC BY-SA 4.0 (adapts OpenJLPT, the Jiten ranks and JMdict; Waller's levels CC BY, credit tanos.co.uk; the core list CC BY 4.0) |
+| `jlpt-kanji` | levels | ja | JLPT kanji (approximate) | kanji by approximate JLPT level, unit `character`: N5 84, N4 169, N3 393, N2 398, N1 1,343. Base: Jonathan Waller's kanji lists (tanos.co.uk, CC BY) via OpenJLPT 0d1d341 (2,211 kanji, levels kept; unofficial, as every N5–N1 list is; his N1 holds 247 jinmeiyō name kanji). The jōyō kanji he omits: 87 at the level of his easiest word that uses them (分 誰 N5, 頃 N3), 85 placed from KANJIDIC2's old JLPT level or school grade like the 4 other kanji added (89 in all), see `docs/sources.md` | CC BY-SA 4.0 (OpenJLPT; derived levels EDRDG); Waller's levels CC BY, credit tanos.co.uk |
 
 Level pack format: `levels.json` is `{"unit": "word" | "character", "levels":
 [{"name": "N5", "entries": [...]}]}`, levels easiest first. An entry is a
@@ -132,15 +133,14 @@ the reading (風 かぜ rather than the usually-kana 振り ふり, also written
 and falls back to the form alone when no word has both. Plain-string packs
 are unchanged. The `jlpt-words` pack gives a reading with every kanji word.
 
-`node scripts/prepare-jlpt-words.mjs` rebuilds `jlpt-words` from the bundled
+`node scripts/prepare-jlpt-words.mjs --openjlpt <dir>` rebuilds `jlpt-words`
+from a clone of OpenJLPT at the pinned commit (kept outside the repository;
+the clone commands are in `scripts/prepare-level-packs.mjs`), the bundled
 `jiten-frequency`, `jmdict`, `jlpt-kanji` and `joyo-grades` and the project
 lists in `scripts/jlpt-words/` (byte for byte the same on a re-run;
-`--calibrate` prints the threshold fit, the anchors and the other checks).
-It can also read an optional base list (`--base <dir>`: n5.csv … n1.csv with
-`expression` and `reading` columns and its `LICENSE`), whose words keep their
-level while the estimate fills the rest; that is not done here, because the
-licence of the only candidate (Jonathan Waller's lists, tanos.co.uk) is not
-confirmed. The former local-only JLPT vocabulary pack
+`--calibrate --openjlpt <dir>` prints the threshold fits, their agreement
+with Waller's levels, the anchors and the other checks; the committed-pack
+test runs when `QINQIN_OPENJLPT` names the clone). The former local-only JLPT vocabulary pack
 (`prepare-level-packs.mjs --jlpt-vocab`, the same id `jlpt-words`) is gone:
 delete `plugins/data-local/jlpt-words` if you generated it: both have the id
 `jlpt-words`, and a seed keeps whichever it imports last (path order).
@@ -209,10 +209,11 @@ character lists.
 `scripts/prepare-standard-levels.mjs` rebuilds `joyo-grades` and `tgh-chars` byte for byte
 from the bundled `kanjidic2` and `unihan` packs alone (no network).
 
-`scripts/prepare-level-packs.mjs <upstream-dir>` rebuilds the `jlpt-kanji`
-directory byte for byte from the pinned kanjiapi.dev files (the download
-commands are in its header) and the bundled `kanjidic2/kanjidic2.xml.gz`;
-`--calibrate <upstream-dir>` prints the evaluation of its gap-fill thresholds.
+`scripts/prepare-level-packs.mjs <openjlpt-dir>` rebuilds the `jlpt-kanji`
+directory byte for byte from a clone of OpenJLPT at the pinned commit (the
+clone commands are in its header; only its JSON lists and `LICENSE` are read)
+and the bundled `kanjidic2/kanjidic2.xml.gz`; `--calibrate <openjlpt-dir>`
+prints the evaluation of its gap-fill thresholds.
 
 The importers read the compressed files directly, so a fresh clone or the
 Docker image seeds with no network and no decompression step. Run
@@ -230,8 +231,8 @@ GB2312 and standard-list attributes for the character map (see
 `docs/sources.md`); a database seeded earlier needs a re-seed to fill them. The
 KANJIDIC2 `<jlpt>` field (the pre-2010 four-level scale) is not imported: a
 re-seed drops it from entries an older import wrote, and JLPT levels come from
-`jlpt-kanji` (whose generator uses the field only to place kanji kanjiapi.dev
-omits).
+`jlpt-kanji` (whose generator uses the field only to place kanji Waller's
+lists omit).
 
 A slow test seeds this whole directory and checks lookups against the real
 data; it is opt-in: `QINQIN_REAL_DATA_TESTS=1 go test ./cmd/qinqin -run RealPacks -v`
