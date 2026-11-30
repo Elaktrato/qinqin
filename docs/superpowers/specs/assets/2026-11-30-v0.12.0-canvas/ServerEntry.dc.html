@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>First open: choose a server</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+input::placeholder,textarea::placeholder{color:inherit;opacity:.55}
+@keyframes qq-ring{0%{transform:scale(.35);opacity:.7}100%{transform:scale(1.6);opacity:0}}
+@media (prefers-reduced-motion: reduce){.qq-ring{animation:none!important;opacity:.25}}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: {{c.page}}; color: {{c.text}}; font-family: Figtree, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+  <div aria-hidden="true" style="position: absolute; left: 195px; top: 200px; width: 0; height: 0">
+    <sc-for list="{{rings}}" as="r" hint-placeholder-count="3">
+      <span class="qq-ring" style="position: absolute; left: -150px; top: -150px; width: 300px; height: 300px; border-radius: 150px; border: 1.5px solid {{c.line}}; animation: qq-ring 4.8s ease-out infinite; animation-delay: {{r.delay}}"></span>
+    </sc-for>
+  </div>
+  <img src="{{c.logo}}" alt="qinqin" width="96" height="96" style="position: relative; display: block; margin: 152px auto 0 auto">
+  <main style="position: relative; flex-grow: 1; display: flex; flex-direction: column; padding: 26px 24px 28px 24px">
+    <span style="text-align: center; font-size: 26px; font-weight: 800">Welcome to qinqin</span>
+    <span style="text-align: center; margin-top: 6px; font-size: 15px; line-height: 1.45; color: {{c.muted}}">qinqin runs on a server that you, a friend or your school hosts.</span>
+    <label for="server" style="display: block; margin-top: 16px; font-size: 12px; font-weight: 700; color: {{c.muted}}">Server address</label>
+    <div style="display: flex; align-items: center; gap: 8px; border-bottom: 1.5px solid {{c.line}}">
+      <input id="server" type="url" value="" placeholder="qinqin.example.org" inputmode="url" autocapitalize="off" spellcheck="false" onInput="{{type}}" style="flex-grow: 1; min-width: 0; height: 44px; border: none; background: transparent; color: {{c.text}}; font: inherit; font-size: 17px; outline: none; padding: 0">
+      <button aria-label="Scan a QR code" style="width: 44px; height: 44px; border: none; background: transparent; color: {{c.accent}}; display: flex; align-items: center; justify-content: center; padding: 0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5M9 9h2v2H9zM13 13h2v2h-2z"></path></svg></button>
+    </div>
+    <sc-if value="{{found}}" hint-placeholder-val="{{ true }}">
+      <span style="display: flex; gap: 10px; align-items: flex-start; margin-top: 12px">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{c.good}}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 1px"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+        <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 700">Elak's qinqin</span><span style="font-size: 13px; color: {{c.muted}}">Version 0.12.0 · sign-up with an invite code · secure connection</span></span>
+      </span>
+    </sc-if>
+    <sc-if value="{{notFound}}" hint-placeholder-val="{{ false }}">
+      <span style="margin-top: 12px; font-size: 14px; line-height: 1.45; color: {{c.bad}}">No qinqin server answered at that address. Check the spelling, or ask whoever runs it.</span>
+    </sc-if>
+    <a href="Login.dc.html" style="margin-top: auto; display: flex; align-items: center; justify-content: center; height: 52px; border-radius: 18px; background: {{c.accent}}; color: {{c.onAccent}}; text-decoration: none; font-size: 16px; font-weight: 700; flex-shrink: 0">Continue</a>
+    <span style="margin-top: 14px; text-align: center; font-size: 14px; font-weight: 700; color: {{c.accent}}">What's a server?</span>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"result":{"editor":"enum","options":["found","missing","empty"],"default":"found"},"theme":{"editor":"enum","options":["day","night"],"default":"day"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { typed: false, state: this.props.result ?? 'found' };
+  }
+  renderVals() {
+    const theme = this.props.theme ?? 'day';
+    const night = theme === 'night';
+    const c = night
+      ? { page: '#201533', line: '#1e579c', hair: 'rgba(174,187,219,0.16)', soft: '#252446', text: '#ffffff', muted: '#aebbdb', accent: '#0ce6f2', onAccent: '#201533', good: '#7fd8b0', bad: '#f08aa0', off: '#3a3960', logo: '/_blob/c9bf423820619c7122a04bfbbde2b1e4' }
+      : { page: '#ffffff', line: '#c6e2ee', hair: '#e8f3f8', soft: '#eef9fd', text: '#201533', muted: '#4b4d73', accent: '#0077b3', onAccent: '#ffffff', good: '#2e8b6f', bad: '#c8556a', off: '#d5e3ea', logo: '/_blob/68c350af79f6217a859763b9bba89a22' };
+    const sw = (key) => { const on = !!this.state[key]; return { checked: on ? 'true' : 'false', track: on ? c.accent : c.off, knob: on ? c.onAccent : c.page, side: on ? 'flex-end' : 'flex-start', toggle: () => this.setState({ [key]: !on }) }; };
+    const typed = this.state.typed;
+    return { theme, c, rings: ['0s', '1.6s', '3.2s'].map((delay) => ({ delay })), found: this.state.state === 'found', notFound: this.state.state === 'missing',
+      type: () => this.setState({ typed: true }) };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Koi pond</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div aria-hidden="true" style="position: relative; width: {{w}}px; height: {{h}}px; overflow: hidden; pointer-events: none">
+  <sc-for list="{{ripples}}" as="r" hint-placeholder-count="3">
+    <div style="position: absolute; left: {{r.x}}px; top: {{r.y}}px; width: {{r.d}}px; height: {{r.d}}px; margin-left: {{r.m}}px; margin-top: {{r.m}}px; border-radius: 50%; border: 1.5px solid {{c.water}}; opacity: {{r.o}}"></div>
+  </sc-for>
+  <sc-for list="{{koi}}" as="k" hint-placeholder-count="5">
+    <svg width="64" height="96" viewBox="-32 -40 64 96" style="position: absolute; left: {{k.x}}px; top: {{k.y}}px; margin-left: -32px; margin-top: -48px; transform: rotate({{k.r}}deg) scale({{k.s}}); opacity: {{k.o}}">
+      <path d="{{k.tail}}" fill="{{k.body}}"></path>
+      <path d="M9 -8C18 -7 23 -1 21 3C16 1 12 -3 9 -2Z M-9 -8C-18 -7 -23 -1 -21 3C-16 1 -12 -3 -9 -2Z" fill="{{k.body}}"></path>
+      <path d="M0 -32C10 -30 13 -14 11 0C9 12 5 20 0 26C-5 20 -9 12 -11 0C-13 -14 -10 -30 0 -32Z" fill="{{k.body}}"></path>
+      <path d="{{k.spot}}" fill="{{k.spotFill}}"></path>
+    </svg>
+  </sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["day","night"],"default":"day"},"seed":{"editor":"int","default":7,"min":1,"max":999},"count":{"editor":"int","default":6,"min":0,"max":24},"w":{"editor":"int","default":390},"h":{"editor":"int","default":400},"$preview":{"width":390,"height":400}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const night = (this.props.theme ?? 'day') === 'night';
+    const w = this.props.w ?? 390;
+    const h = this.props.h ?? 400;
+    const count = this.props.count ?? 6;
+    let s = (this.props.seed ?? 7) >>> 0;
+    const rnd = () => { s = (s + 0x6D2B79F5) >>> 0; let t = s; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    const c = night
+      ? { koi: ['#ffa45c', '#ffd166', '#ffffff'], spot: ['#ff6b8b', '#ffffff', '#ffa45c'], water: '#0ce6f2', koiOpacity: 0.28 }
+      : { koi: ['#e27a3a', '#f2b64a', '#ffffff'], spot: ['#d2294f', '#e27a3a', '#e27a3a'], water: '#0077b3', koiOpacity: 0.22 };
+    const tails = [
+      'M0 22C7 28 14 36 12 46C7 42 3 37 0 33C-3 37 -7 42 -12 46C-14 36 -7 28 0 22Z',
+      'M0 22C9 28 16 34 15 44C9 41 4 37 0 32C-3 38 -6 43 -10 47C-12 37 -6 28 0 22Z',
+      'M0 22C6 29 10 38 6 48C4 42 2 38 0 34C-2 38 -5 43 -9 46C-11 36 -6 28 0 22Z'
+    ];
+    const spots = [
+      'M-6 -24C-2 -28 5 -27 7 -22C8 -17 2 -14 -3 -15C-7 -16 -8 -21 -6 -24Z',
+      'M-3 -6C2 -10 9 -6 8 0C7 6 1 8 -4 5C-8 2 -7 -3 -3 -6Z',
+      'M2 -26C6 -26 9 -22 8 -18C5 -16 1 -18 0 -22C0 -24 1 -26 2 -26Z M-8 4C-4 1 1 4 0 9C-2 13 -7 12 -9 9C-10 7 -10 5 -8 4Z'
+    ];
+    const koi = [];
+    for (let i = 0; i < count; i++) {
+      const kind = Math.floor(rnd() * 3);
+      koi.push({
+        x: Math.round(30 + rnd() * (w - 60)),
+        y: Math.round(40 + rnd() * (h - 80)),
+        r: Math.round(rnd() * 360),
+        s: (0.55 + rnd() * 0.6).toFixed(2),
+        o: (c.koiOpacity * (0.7 + rnd() * 0.6)).toFixed(2),
+        body: c.koi[kind],
+        spotFill: c.spot[kind],
+        tail: tails[Math.floor(rnd() * 3)],
+        spot: spots[Math.floor(rnd() * 3)]
+      });
+    }
+    const ripples = [];
+    const rc = Math.max(1, Math.round(count / 2));
+    for (let i = 0; i < rc; i++) {
+      const x = Math.round(rnd() * w);
+      const y = Math.round(rnd() * h);
+      [44, 80, 120].forEach((d, j) => ripples.push({ x, y, d, m: -d / 2, o: (0.16 - j * 0.045).toFixed(3) }));
+    }
+    return { c, w, h, koi, ripples };
+  }
+}
+</script>
+</body>
+</html>

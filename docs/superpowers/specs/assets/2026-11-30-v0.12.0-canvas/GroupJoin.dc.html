@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Join with an invite</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&amp;family=Noto+Sans+SC:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+input::placeholder,textarea::placeholder{color:inherit;opacity:.55}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: {{c.dim}}; color: {{c.text}}; font-family: Figtree, system-ui, sans-serif; overflow: hidden">
+  <a href="CommunityGroups.dc.html" aria-label="Close" style="position: absolute; inset: 0"></a>
+  <section role="dialog" aria-label="Join with an invite" style="position: absolute; left: 0; right: 0; bottom: 0; height: 62%; box-sizing: border-box; border-radius: 28px 28px 0 0; background: {{c.page}}; box-shadow: 0 -12px 40px rgba(32,21,51,0.18); padding: 10px 20px 22px 20px; display: flex; flex-direction: column">
+    <div style="align-self: center; width: 40px; height: 5px; border-radius: 3px; background: {{c.line}}"></div>
+    <span style="margin-top: 14px; font-size: 19px; font-weight: 800">Join with an invite</span>
+    <p style="margin: 6px 0 0 0; font-size: 14px; color: {{c.muted}}">Paste the link or type the code you were sent.</p>
+    <label for="code" style="position: absolute; width: 1px; height: 1px; overflow: hidden">Invite link or code</label>
+    <input id="code" placeholder="Link or code" value="QQ-7FK2-PL9M" style="height: 46px; border: none; border-bottom: 1.5px solid {{c.line}}; background: transparent; color: {{c.text}}; font: inherit; font-size: 17px; outline: none; padding: 0">
+    <div style="display: flex; align-items: center; gap: 14px; margin-top: 22px">
+      <span style="display: flex">
+        <sc-for list="{{faces}}" as="f" hint-placeholder-count="4">
+          <span style="width: 30px; height: 30px; margin-right: -7px; border-radius: 15px; border: 2px solid {{c.page}}; background: {{f.tint}}; color: {{f.ink}}; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800">{{f.initial}}</span>
+        </sc-for>
+      </span>
+      <span style="display: flex; flex-direction: column; gap: 2px; margin-left: 6px">
+        <span style="font-size: 16px; font-weight: 800">Book club</span>
+        <span style="font-size: 13px; color: {{c.muted}}">6 members · invited by Mei</span>
+      </span>
+    </div>
+    <p style="margin: 16px 0 0 0; font-size: 12px; line-height: 1.5; color: {{c.muted}}">The group sees your name. Your progress stays private until you share it.</p>
+    <a href="CommunityGroups.dc.html" style="margin-top: auto; display: flex; align-items: center; justify-content: center; height: 52px; border-radius: 18px; background: {{c.accent}}; color: {{c.onAccent}}; text-decoration: none; font-size: 16px; font-weight: 700">Join Book club</a>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["day","night"],"default":"day"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {};
+  }
+  renderVals() {
+    const theme = this.props.theme ?? 'day';
+    const night = theme === 'night';
+    const c = night
+      ? { page: '#201533', dim: 'rgba(10,6,20,0.55)', line: '#1e579c', hair: 'rgba(174,187,219,0.16)', soft: '#252446', text: '#ffffff', muted: '#aebbdb', accent: '#0ce6f2', onAccent: '#201533', good: '#7fd8b0', gold: '#ffd166', off: '#3a3960' }
+      : { page: '#ffffff', dim: 'rgba(32,21,51,0.35)', line: '#c6e2ee', hair: '#e8f3f8', soft: '#eef9fd', text: '#201533', muted: '#4b4d73', accent: '#0077b3', onAccent: '#ffffff', good: '#2e8b6f', gold: '#c99a10', off: '#d5e3ea' };
+    const P = night
+      ? [['#203562', '#7ab8ff'], ['#3b2a66', '#b69cff'], ['#1d4a45', '#7fd8b0'], ['#4a1d3b', '#ff7ab8']]
+      : [['#cfe9f5', '#1e579c'], ['#e6dcfb', '#6b3fd6'], ['#d7f1e3', '#0b6b47'], ['#f8dceb', '#a3195f']];
+    const face = (initial, i) => ({ initial, tint: P[i % 4][0], ink: P[i % 4][1] });
+    const radio = (key, id) => ({ checked: this.state[key] === id ? 'true' : 'false', ring: this.state[key] === id ? c.accent : c.line, dot: this.state[key] === id ? c.accent : 'transparent', weight: this.state[key] === id ? 700 : 500, pick: () => this.setState({ [key]: id }) });
+    const sw = (key) => { const on = !!this.state[key]; return { checked: on ? 'true' : 'false', track: on ? c.accent : c.off, knob: on ? c.onAccent : c.page, side: on ? 'flex-end' : 'flex-start', toggle: () => this.setState({ [key]: !on }) }; };
+    return { theme, c, faces: [face('M', 1), face('J', 2), face('A', 3), face('L', 0)] };
+  }
+}
+</script>
+</body>
+</html>

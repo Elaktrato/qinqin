@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Settings: keyboard and lookup</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+input::placeholder,textarea::placeholder{color:inherit;opacity:.55}
+@keyframes qq-ring{0%{transform:scale(.35);opacity:.7}100%{transform:scale(1.6);opacity:0}}
+@media (prefers-reduced-motion: reduce){.qq-ring{animation:none!important;opacity:.25}}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: {{c.page}}; color: {{c.text}}; font-family: Figtree, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+  <header style="display: flex; align-items: center; gap: 4px; height: 56px; padding: 0 4px; flex-shrink: 0">
+    <a href="Settings.dc.html" aria-label="Back" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: {{c.text}}">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
+    </a>
+    <span style="flex-grow: 1; font-size: 17px; font-weight: 800">Keyboard and lookup</span>
+  </header>
+  <main style="flex-grow: 1; display: flex; flex-direction: column; padding: 0 20px 18px 20px; min-height: 0">
+<h2 style="margin: 4px 0 0 0; padding-bottom: 8px; border-bottom: 1px solid {{c.line}}; font-size: 12px; font-weight: 700; color: {{c.muted}}; text-transform: uppercase; letter-spacing: 0.06em">Hover lookup on a computer</h2>
+    <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 50px; border-bottom: 1px solid {{c.hair}}">
+      <span style="font-size: 15px; font-weight: 600">Hold to look up</span>
+      <div role="radiogroup" aria-label="Hold to look up" style="display: flex; gap: 14px">
+        <sc-for list="{{key}}" as="t" hint-placeholder-count="3">
+          <button role="radio" aria-checked="{{t.selected}}" onClick="{{t.pick}}" style="height: 40px; padding: 0; border: none; border-bottom: 2.5px solid {{t.border}}; background: transparent; color: {{t.color}}; font: inherit; font-size: 14px; font-weight: {{t.weight}}">{{t.label}}</button>
+        </sc-for>
+      </div>
+    </div>
+    <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 50px; border-bottom: 1px solid {{c.hair}}">
+      <span style="font-size: 15px; font-weight: 600">Look up in</span>
+      <div role="radiogroup" aria-label="Look up in" style="display: flex; gap: 14px">
+        <sc-for list="{{lang}}" as="t" hint-placeholder-count="3">
+          <button role="radio" aria-checked="{{t.selected}}" onClick="{{t.pick}}" style="height: 40px; padding: 0; border: none; border-bottom: 2.5px solid {{t.border}}; background: transparent; color: {{t.color}}; font: inherit; font-size: 14px; font-weight: {{t.weight}}">{{t.label}}</button>
+        </sc-for>
+      </div>
+    </div>
+    <p style="margin: 6px 0 0 0; font-size: 12px; line-height: 1.5; color: {{c.muted}}">Hover any word in qinqin or the browser extension while holding the key. Lookup follows the same rules as tapping a word in the reader.</p>
+    <h2 style="margin: 20px 0 0 0; padding-bottom: 8px; border-bottom: 1px solid {{c.line}}; font-size: 12px; font-weight: 700; color: {{c.muted}}; text-transform: uppercase; letter-spacing: 0.06em">Keys while studying</h2>
+    <div style="display: flex; align-items: center; justify-content: space-between; min-height: 46px; border-bottom: 1px solid {{c.hair}}"><span style="font-size: 15px">Show the answer</span><span style="font-size: 13px; font-weight: 800; color: {{c.muted}}; letter-spacing: 0.04em">Space</span></div>
+    <div style="display: flex; align-items: center; justify-content: space-between; min-height: 46px; border-bottom: 1px solid {{c.hair}}"><span style="font-size: 15px">Again · Hard · Good · Easy</span><span style="font-size: 13px; font-weight: 800; color: {{c.muted}}; letter-spacing: 0.04em">1 · 2 · 3 · 4</span></div>
+    <div style="display: flex; align-items: center; justify-content: space-between; min-height: 46px; border-bottom: 1px solid {{c.hair}}"><span style="font-size: 15px">Undo the last grade</span><span style="font-size: 13px; font-weight: 800; color: {{c.muted}}; letter-spacing: 0.04em">Z</span></div>
+    <div style="display: flex; align-items: center; justify-content: space-between; min-height: 46px; border-bottom: 1px solid {{c.hair}}"><span style="font-size: 15px">Play the audio</span><span style="font-size: 13px; font-weight: 800; color: {{c.muted}}; letter-spacing: 0.04em">R</span></div>
+    <div style="display: flex; align-items: center; justify-content: space-between; min-height: 46px; border-bottom: 1px solid {{c.hair}}"><span style="font-size: 15px">Edit the card</span><span style="font-size: 13px; font-weight: 800; color: {{c.muted}}; letter-spacing: 0.04em">E</span></div>
+    <div style="display: flex; align-items: center; justify-content: space-between; min-height: 46px; border-bottom: 1px solid {{c.hair}}"><span style="font-size: 15px">Search the dictionary</span><span style="font-size: 13px; font-weight: 800; color: {{c.muted}}; letter-spacing: 0.04em">/</span></div>
+    <p style="margin: 10px 0 0 0; font-size: 12px; line-height: 1.5; color: {{c.muted}}">Keys can be changed in the web app.</p>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["day","night"],"default":"day"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { key: 'Shift', lang: 'Chinese' };
+  }
+  renderVals() {
+    const theme = this.props.theme ?? 'day';
+    const night = theme === 'night';
+    const c = night
+      ? { page: '#201533', line: '#1e579c', hair: 'rgba(174,187,219,0.16)', soft: '#252446', text: '#ffffff', muted: '#aebbdb', accent: '#0ce6f2', onAccent: '#201533', good: '#7fd8b0', bad: '#f08aa0', off: '#3a3960', logo: '/_blob/c9bf423820619c7122a04bfbbde2b1e4' }
+      : { page: '#ffffff', line: '#c6e2ee', hair: '#e8f3f8', soft: '#eef9fd', text: '#201533', muted: '#4b4d73', accent: '#0077b3', onAccent: '#ffffff', good: '#2e8b6f', bad: '#c8556a', off: '#d5e3ea', logo: '/_blob/68c350af79f6217a859763b9bba89a22' };
+    const sw = (key) => { const on = !!this.state[key]; return { checked: on ? 'true' : 'false', track: on ? c.accent : c.off, knob: on ? c.onAccent : c.page, side: on ? 'flex-end' : 'flex-start', toggle: () => this.setState({ [key]: !on }) }; };
+    const tabsOf = (labels, cur, key) => labels.map((label) => { const on = cur === label; return { label, selected: on ? 'true' : 'false', border: on ? c.accent : 'transparent', color: on ? c.accent : c.muted, weight: on ? 700 : 600, pick: () => this.setState({ [key]: label }) }; });
+    const radio = (on) => ({ checked: on ? 'true' : 'false', ring: on ? c.accent : c.line, dot: on ? c.accent : 'transparent', weight: on ? 700 : 500 });
+    const stepOf = (key, step, min, max, fmt) => { const v = this.state[key]; return { value: fmt ? fmt(v) : String(v), less: () => this.setState({ [key]: Math.max(min, v - step) }), more: () => this.setState({ [key]: Math.min(max, v + step) }) }; };
+    return { theme, c, key: tabsOf(['Shift', 'Alt', 'Ctrl'], this.state.key, 'key'), lang: tabsOf(['Chinese', 'Japanese'], this.state.lang, 'lang') };
+  }
+}
+</script>
+</body>
+</html>

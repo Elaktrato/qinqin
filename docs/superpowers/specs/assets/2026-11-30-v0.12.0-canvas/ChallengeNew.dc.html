@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Group: start a challenge</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+input::placeholder,textarea::placeholder{color:inherit;opacity:.55}
+@keyframes qq-ring{0%{transform:scale(.35);opacity:.7}100%{transform:scale(1.6);opacity:0}}
+@media (prefers-reduced-motion: reduce){.qq-ring{animation:none!important;opacity:.25}}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: {{c.page}}; color: {{c.text}}; font-family: Figtree, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+  <div aria-hidden="true" style="position: absolute; inset: 0"><dc-import name="GroupPage" theme="{{theme}}" hint-size="390px,844px"></dc-import></div>
+  <a href="GroupPage.dc.html" aria-label="Close" style="position: absolute; inset: 0; background: {{dim}}"></a>
+  <section role="dialog" aria-label="Start a challenge" style="position: absolute; left: 0; right: 0; bottom: 0; height: 84%; box-sizing: border-box; border-radius: 28px 28px 0 0; background: {{c.page}}; box-shadow: 0 -12px 40px rgba(32,21,51,0.18); padding: 10px 20px 22px 20px; display: flex; flex-direction: column">
+    <div style="align-self: center; width: 40px; height: 5px; border-radius: 3px; background: {{c.line}}"></div>
+    <span style="margin-top: 14px; font-size: 19px; font-weight: 800">Start a challenge</span>
+    <h2 style="margin: 14px 0 0 0; padding-bottom: 8px; border-bottom: 1px solid {{c.line}}; font-size: 12px; font-weight: 700; color: {{c.muted}}; text-transform: uppercase; letter-spacing: 0.06em">What</h2>
+    <div role="radiogroup" aria-label="Kind of challenge" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding-top: 8px">
+      <sc-for list="{{kinds}}" as="k" hint-placeholder-count="4">
+        <button role="radio" aria-checked="{{k.checked}}" onClick="{{k.pick}}" style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 0; border: none; background: transparent; color: {{k.color}}; font: inherit">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{k.icon}}"></path></svg>
+          <span style="font-size: 12px; font-weight: {{k.weight}}">{{k.label}}</span>
+          <span style="width: 18px; height: 3px; border-radius: 2px; background: {{k.bar}}"></span>
+        </button>
+      </sc-for>
+    </div>
+    <div style="display: flex; align-items: center; justify-content: center; gap: 24px; padding: 14px 0 0 0">
+      <button onClick="{{less}}" aria-label="Less" style="width: 44px; height: 44px; border-radius: 22px; border: 1.5px solid {{c.line}}; background: transparent; color: {{c.text}}; font: inherit; font-size: 20px">−</button>
+      <span style="min-width: 130px; text-align: center; display: flex; flex-direction: column"><span style="font-size: 32px; font-weight: 800; line-height: 1.1">{{amount}}</span><span style="font-size: 13px; color: {{c.muted}}">{{unit}}</span></span>
+      <button onClick="{{more}}" aria-label="More" style="width: 44px; height: 44px; border-radius: 22px; border: 1.5px solid {{c.line}}; background: transparent; color: {{c.text}}; font: inherit; font-size: 20px">+</button>
+    </div>
+    <span style="margin-top: 6px; text-align: center; font-size: 13px; color: {{c.muted}}">{{hint}}</span>
+    <h2 style="margin: 20px 0 0 0; padding-bottom: 8px; border-bottom: 1px solid {{c.line}}; font-size: 12px; font-weight: 700; color: {{c.muted}}; text-transform: uppercase; letter-spacing: 0.06em">How long</h2>
+    <div role="tablist" aria-label="How long" style="display: flex; gap: 22px; border-bottom: 1px solid {{c.line}}; ">
+      <sc-for list="{{lengths}}" as="t" hint-placeholder-count="3">
+        <button role="tab" aria-selected="{{t.selected}}" onClick="{{t.pick}}" style="height: 44px; padding: 0; margin-bottom: -1px; border: none; border-bottom: 2.5px solid {{t.border}}; background: transparent; color: {{t.color}}; font: inherit; font-size: 15px; font-weight: {{t.weight}}">{{t.label}}</button>
+      </sc-for>
+    </div>
+    <h2 style="margin: 20px 0 0 0; padding-bottom: 8px; border-bottom: 1px solid {{c.line}}; font-size: 12px; font-weight: 700; color: {{c.muted}}; text-transform: uppercase; letter-spacing: 0.06em">Who</h2>
+    <div role="radiogroup" aria-label="Who takes part">
+      <sc-for list="{{who}}" as="r" hint-placeholder-count="3">
+        <button role="radio" aria-checked="{{r.checked}}" onClick="{{r.pick}}" style="width: 100%; display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 0; border: none; border-bottom: 1px solid {{c.hair}}; background: transparent; color: {{c.text}}; font: inherit; text-align: left">
+          <span style="flex-shrink: 0; width: 20px; height: 20px; border-radius: 10px; box-sizing: border-box; border: 2px solid {{r.ring}}; display: flex; align-items: center; justify-content: center"><span style="width: 10px; height: 10px; border-radius: 5px; background: {{r.dot}}"></span></span>
+          <span style="display: flex; flex-direction: column; gap: 1px"><span style="font-size: 15px; font-weight: {{r.weight}}">{{r.label}}</span><span style="font-size: 12px; color: {{c.muted}}">{{r.sub}}</span></span>
+        </button>
+      </sc-for>
+    </div>
+    <a href="GroupPage.dc.html" style="margin-top: auto; display: flex; align-items: center; justify-content: center; height: 52px; border-radius: 18px; background: {{c.accent}}; color: {{c.onAccent}}; text-decoration: none; font-size: 16px; font-weight: 700">Start challenge</a>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["day","night"],"default":"day"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { kind: 'reviews', amounts: { reviews: 500, unit: 5, reading: 2, streak: 7 }, len: '1 week', who: 'all' };
+  }
+  renderVals() {
+    const theme = this.props.theme ?? 'day';
+    const night = theme === 'night';
+    const c = night
+      ? { page: '#201533', line: '#1e579c', hair: 'rgba(174,187,219,0.16)', soft: '#252446', text: '#ffffff', muted: '#aebbdb', accent: '#0ce6f2', onAccent: '#201533', good: '#7fd8b0', bad: '#f08aa0', off: '#3a3960', logo: '/_blob/c9bf423820619c7122a04bfbbde2b1e4' }
+      : { page: '#ffffff', line: '#c6e2ee', hair: '#e8f3f8', soft: '#eef9fd', text: '#201533', muted: '#4b4d73', accent: '#0077b3', onAccent: '#ffffff', good: '#2e8b6f', bad: '#c8556a', off: '#d5e3ea', logo: '/_blob/68c350af79f6217a859763b9bba89a22' };
+    const sw = (key) => { const on = !!this.state[key]; return { checked: on ? 'true' : 'false', track: on ? c.accent : c.off, knob: on ? c.onAccent : c.page, side: on ? 'flex-end' : 'flex-start', toggle: () => this.setState({ [key]: !on }) }; };
+    const tabsOf = (labels, cur, key) => labels.map((label) => { const on = cur === label; return { label, selected: on ? 'true' : 'false', border: on ? c.accent : 'transparent', color: on ? c.accent : c.muted, weight: on ? 700 : 600, pick: () => this.setState({ [key]: label }) }; });
+    const radio = (on) => ({ checked: on ? 'true' : 'false', ring: on ? c.accent : c.line, dot: on ? c.accent : 'transparent', weight: on ? 700 : 500 });
+    const k = this.state.kind;
+    const defs = {
+      reviews: ['Reviews', 'M3.5 9.5h13v11h-13zM8 6h10a2.5 2.5 0 0 1 2.5 2.5V17', 'reviews together', 500, 'About 15 a day each for 6 people'],
+      unit: ['Course', 'M5 20c0-6 3-9 7-9s7 3 7 9M12 11V4M12 4l5 2-5 2', 'unit to reach', 1, 'Everyone reaches the end of unit 5'],
+      reading: ['Reading', 'M3 5h6a3 3 0 0 1 3 3v12a2.5 2.5 0 0 0-2.5-2.5H3zM21 5h-6a3 3 0 0 0-3 3v12a2.5 2.5 0 0 1 2.5-2.5H21z', 'chapters of 活着', 1, 'The book the group is reading'],
+      streak: ['Streak', 'M12 3c1 3 5 5 5 10a5 5 0 0 1-10 0c0-3 2-4 2-6 1 1 2 2 3 2 0-2 0-4 0-6z', 'days in a row', 1, 'Days everyone studies at least once']
+    };
+    const base = { reviews: 500, unit: 5, reading: 2, streak: 7 };
+    const amount = this.state.amounts[k];
+    const step = { reviews: 100, unit: 1, reading: 1, streak: 1 }[k];
+    const set = (v) => this.setState({ amounts: { ...this.state.amounts, [k]: Math.max(step, v) } });
+    return {
+      theme, c, dim: night ? 'rgba(10,6,20,0.6)' : 'rgba(32,21,51,0.38)',
+      kinds: Object.entries(defs).map(([id, [label, icon]]) => ({ label, icon, checked: k === id ? 'true' : 'false', color: k === id ? c.accent : c.muted, weight: k === id ? 800 : 600, bar: k === id ? c.accent : 'transparent', pick: () => this.setState({ kind: id }) })),
+      amount: k === 'unit' ? `Unit ${amount}` : String(amount), unit: defs[k][2], hint: defs[k][4],
+      less: () => set(amount - step), more: () => set(amount + step),
+      lengths: tabsOf(['1 week', '2 weeks', '1 month'], this.state.len, 'len'),
+      who: [['all', 'Everyone in Book club', 'All 6 members are in from the start'], ['opt', 'Whoever joins', 'Members tap Join to take part']].map(([id, label, sub]) => ({ label, sub, ...radio(this.state.who === id), pick: () => this.setState({ who: id }) }))
+    };
+  }
+}
+</script>
+</body>
+</html>

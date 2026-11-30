@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Session done</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+input::placeholder,textarea::placeholder{color:inherit;opacity:.55}
+@keyframes qq-ring{0%{transform:scale(.35);opacity:.7}100%{transform:scale(1.6);opacity:0}}
+@media (prefers-reduced-motion: reduce){.qq-ring{animation:none!important;opacity:.25}}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: {{c.page}}; color: {{c.text}}; font-family: Figtree, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+  <style>@keyframes qq-pop{0%{transform:scale(.4);opacity:.8}100%{transform:scale(1.5);opacity:0}}@media (prefers-reduced-motion: reduce){.qq-pop{animation:none!important;opacity:.2}}</style>
+  <header style="display: flex; justify-content: flex-end; height: 56px; padding: 0 8px; flex-shrink: 0">
+    <a href="Main.dc.html" aria-label="Close" style="width: 44px; height: 44px; margin-top: 6px; display: flex; align-items: center; justify-content: center; color: {{c.muted}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></a>
+  </header>
+  <main style="flex-grow: 1; display: flex; flex-direction: column; padding: 0 24px 26px 24px">
+    <div style="position: relative; align-self: center; width: 84px; height: 84px; display: flex; align-items: center; justify-content: center">
+      <sc-for list="{{rings}}" as="r" hint-placeholder-count="2"><span class="qq-pop" aria-hidden="true" style="position: absolute; inset: 0; border-radius: 42px; border: 1.5px solid {{c.accent}}; animation: qq-pop 2.4s ease-out 2; animation-delay: {{r}}"></span></sc-for>
+      <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="{{c.accent}}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+    </div>
+    <span style="margin-top: 10px; text-align: center; font-size: 26px; font-weight: 800">Done for now</span>
+    <span style="margin-top: 4px; text-align: center; font-size: 15px; color: {{c.muted}}">20 cards in 14 minutes · day 24 of your streak</span>
+
+    <h2 style="margin: 24px 0 0 0; padding-bottom: 8px; border-bottom: 1px solid {{c.line}}; font-size: 12px; font-weight: 700; color: {{c.muted}}; text-transform: uppercase; letter-spacing: 0.06em">How it went</h2>
+    <div role="img" aria-label="{{splitLabel}}" style="display: flex; gap: 3px; height: 8px; margin-top: 14px">
+      <sc-for list="{{split}}" as="s" hint-placeholder-count="4"><span style="flex-grow: {{s.n}}; border-radius: 4px; background: {{s.color}}"></span></sc-for>
+    </div>
+    <div style="display: flex; justify-content: space-between; margin-top: 8px">
+      <sc-for list="{{split}}" as="s" hint-placeholder-count="4">
+        <span style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: {{c.muted}}"><span style="width: 8px; height: 8px; border-radius: 4px; background: {{s.color}}"></span>{{s.label}} <b style="color: {{c.text}}">{{s.n}}</b></span>
+      </sc-for>
+    </div>
+    <div style="display: flex; justify-content: space-between; margin-top: 16px; font-size: 14px"><span style="font-weight: 700">Today's goal</span><span style="color: {{c.muted}}">38 of 50 reviews</span></div>
+    <span style="display: block; height: 5px; margin-top: 8px; border-radius: 3px; background: {{c.hair}}"><span style="display: block; width: 76%; height: 5px; border-radius: 3px; background: {{c.accent}}"></span></span>
+
+    <h2 style="margin: 20px 0 0 0; padding-bottom: 8px; border-bottom: 1px solid {{c.line}}; font-size: 12px; font-weight: 700; color: {{c.muted}}; text-transform: uppercase; letter-spacing: 0.06em">Gave you trouble</h2>
+    <sc-for list="{{trouble}}" as="t" hint-placeholder-count="2">
+      <a href="Entry.dc.html" style="display: flex; align-items: center; gap: 12px; min-height: 52px; border-bottom: 1px solid {{c.hair}}; color: {{c.text}}; text-decoration: none">
+        <span lang="zh-Hans" style="font-family: 'Noto Sans SC', sans-serif; font-size: 22px; min-width: 64px">{{t.word}}</span>
+        <span style="flex-grow: 1; font-size: 14px; color: {{c.muted}}">{{t.gloss}}</span>
+        <span style="display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: {{t.color}}"><span style="width: 8px; height: 8px; border-radius: 4px; background: {{t.color}}"></span>{{t.grade}}</span>
+      </a>
+    </sc-for>
+    <span style="margin-top: 12px; font-size: 14px; color: {{c.muted}}">Next: 12 cards in 3 hours · 46 tomorrow</span>
+
+    <a href="Main.dc.html" style="margin-top: auto; display: flex; align-items: center; justify-content: center; height: 52px; border-radius: 18px; background: {{c.accent}}; color: {{c.onAccent}}; text-decoration: none; font-size: 16px; font-weight: 700; flex-shrink: 0">Back home</a>
+    <div style="display: flex; justify-content: center; gap: 28px; margin-top: 6px">
+      <a href="Session.dc.html" style="min-height: 44px; display: flex; align-items: center; color: {{c.accent}}; font-size: 14px; font-weight: 700; text-decoration: none">10 more cards</a>
+      <a href="Session.dc.html" style="min-height: 44px; display: flex; align-items: center; color: {{c.accent}}; font-size: 14px; font-weight: 700; text-decoration: none">Practise the hard ones</a>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["day","night"],"default":"day"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {};
+  }
+  renderVals() {
+    const theme = this.props.theme ?? 'day';
+    const night = theme === 'night';
+    const c = night
+      ? { page: '#201533', line: '#1e579c', hair: 'rgba(174,187,219,0.16)', soft: '#252446', text: '#ffffff', muted: '#aebbdb', accent: '#0ce6f2', onAccent: '#201533', good: '#7fd8b0', bad: '#f08aa0', off: '#3a3960', logo: '/_blob/c9bf423820619c7122a04bfbbde2b1e4' }
+      : { page: '#ffffff', line: '#c6e2ee', hair: '#e8f3f8', soft: '#eef9fd', text: '#201533', muted: '#4b4d73', accent: '#0077b3', onAccent: '#ffffff', good: '#2e8b6f', bad: '#c8556a', off: '#d5e3ea', logo: '/_blob/68c350af79f6217a859763b9bba89a22' };
+    const sw = (key) => { const on = !!this.state[key]; return { checked: on ? 'true' : 'false', track: on ? c.accent : c.off, knob: on ? c.onAccent : c.page, side: on ? 'flex-end' : 'flex-start', toggle: () => this.setState({ [key]: !on }) }; };
+    const G = night ? { again: '#f08aa0', hard: '#f0b878', good: '#7fd8b0', easy: '#7ab8ff' } : { again: '#c8556a', hard: '#b5762a', good: '#2e8b6f', easy: '#2a7ab8' };
+    const split = [['Again', 2, G.again], ['Hard', 3, G.hard], ['Good', 12, G.good], ['Easy', 3, G.easy]];
+    return {
+      theme, c, rings: ['0s', '0.8s'],
+      split: split.map(([label, n, color]) => ({ label, n: String(n), color })),
+      splitLabel: split.map(([l, n]) => `${l} ${n}`).join(', '),
+      trouble: [['故乡', 'hometown', 'Again twice', G.again], ['便宜', 'cheap', 'Hard', G.hard]].map(([word, gloss, grade, color]) => ({ word, gloss, grade, color }))
+    };
+  }
+}
+</script>
+</body>
+</html>

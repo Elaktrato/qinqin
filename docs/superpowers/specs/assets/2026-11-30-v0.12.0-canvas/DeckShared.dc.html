@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Shared deck: Market words</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&amp;family=Noto+Sans+SC:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: {{c.page}}; color: {{c.text}}; font-family: Figtree, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+  <header style="display: flex; align-items: center; gap: 4px; height: 56px; padding: 0 4px">
+    <a href="CommunityShared.dc.html" aria-label="Back to Shared" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: {{c.text}}">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
+    </a>
+    <span style="flex-grow: 1"></span>
+    <a href="ReportSheet.dc.html" aria-label="Report" style="width: 44px; height: 44px; border: none; background: transparent; color: {{c.muted}}; display: flex; align-items: center; justify-content: center">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"></path></svg>
+    </a>
+  </header>
+
+  <main style="flex-grow: 1; display: flex; flex-direction: column; padding: 0 20px 16px 20px">
+    <span style="font-size: 24px; font-weight: 800">Market words</span>
+    <span style="font-size: 14px; color: {{c.muted}}; margin-top: 2px">by <a href="Profile.dc.html" style="color: {{c.accent}}; font-weight: 700; text-decoration: none">Ana</a> · 84 words · HSK 2–3 · updated 3 days ago</span>
+    <span lang="zh-Hans" style="margin-top: 10px; font-family: 'Noto Sans SC', sans-serif; font-size: 18px; color: {{c.muted}}">苹果 · 便宜 · 斤 · 找钱 · 菜市场 · 讨价还价 …</span>
+    <span style="margin-top: 6px; font-size: 13px; font-weight: 700; color: {{c.good}}">Added to your decks · 61 words new to you</span>
+
+    <h2 style="margin: 22px 0 0 0; padding-bottom: 8px; border-bottom: 1px solid {{c.line}}; font-size: 12px; font-weight: 700; color: {{c.muted}}; text-transform: uppercase; letter-spacing: 0.06em">Ratings</h2>
+    <div style="display: flex; gap: 20px; align-items: center; padding-top: 12px">
+      <span style="display: flex; flex-direction: column; align-items: center">
+        <span style="font-size: 36px; font-weight: 800; line-height: 1">4.8</span>
+        <span style="font-size: 12px; color: {{c.muted}}">23 ratings</span>
+      </span>
+      <div style="flex-grow: 1; display: flex; flex-direction: column; gap: 4px">
+        <sc-for list="{{dist}}" as="d" hint-placeholder-count="5">
+          <div title="{{d.tip}}" style="display: grid; grid-template-columns: 12px 1fr 22px; align-items: center; gap: 8px; font-size: 11px; color: {{c.muted}}">
+            <span>{{d.stars}}</span>
+            <span style="height: 5px; border-radius: 3px; background: {{c.hair}}"><span style="display: block; height: 5px; border-radius: 3px; width: {{d.w}}; background: {{c.gold}}"></span></span>
+            <span style="text-align: right">{{d.n}}</span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+
+    <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 18px">
+      <span style="font-size: 15px; font-weight: 700">Your rating</span>
+      <div role="radiogroup" aria-label="Your rating" style="display: flex">
+        <sc-for list="{{mine}}" as="s" hint-placeholder-count="5">
+          <button role="radio" aria-checked="{{s.checked}}" aria-label="{{s.label}}" onClick="{{s.pick}}" style="width: 40px; height: 44px; border: none; background: transparent; color: {{s.color}}; display: flex; align-items: center; justify-content: center; padding: 0">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="{{s.fill}}" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"></path></svg>
+          </button>
+        </sc-for>
+      </div>
+    </div>
+    <div style="display: flex; align-items: center; gap: 10px; margin-top: 8px; border-bottom: 1.5px solid {{c.line}}">
+      <label for="cm" style="position: absolute; width: 1px; height: 1px; overflow: hidden">Add a comment</label>
+      <input id="cm" placeholder="Add a comment (optional)" style="flex-grow: 1; height: 44px; border: none; background: transparent; color: {{c.text}}; font: inherit; font-size: 15px; outline: none; padding: 0">
+      <span style="font-size: 14px; font-weight: 800; color: {{c.accent}}">Post</span>
+    </div>
+
+    <h2 style="margin: 22px 0 0 0; padding-bottom: 8px; border-bottom: 1px solid {{c.line}}; font-size: 12px; font-weight: 700; color: {{c.muted}}; text-transform: uppercase; letter-spacing: 0.06em">Comments</h2>
+    <sc-for list="{{comments}}" as="m" hint-placeholder-count="2">
+      <div style="display: flex; gap: 12px; padding: 12px 0">
+        <a href="Profile.dc.html" aria-label="{{m.name}}'s profile" style="text-decoration: none; flex-shrink: 0; width: 30px; height: 30px; border-radius: 15px; background: {{m.tint}}; color: {{m.ink}}; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800">{{m.initial}}</a>
+        <span style="display: flex; flex-direction: column; gap: 3px">
+          <span style="font-size: 13px"><b>{{m.name}}</b> <span style="color: {{c.gold}}">{{m.stars}}</span> <span style="color: {{c.muted}}">· {{m.when}}</span></span>
+          <span style="font-size: 14px; line-height: 1.45">{{m.text}}</span>
+          <sc-if value="{{m.hasReply}}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; color: {{c.muted}}; padding-left: 10px; border-left: 2px solid {{c.hair}}">Ana: {{m.reply}}</span></sc-if>
+        </span>
+      </div>
+    </sc-for>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["day","night"],"default":"day"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { mine: 5 };
+  }
+  renderVals() {
+    const theme = this.props.theme ?? 'day';
+    const night = theme === 'night';
+    const c = night
+      ? { page: '#201533', line: '#1e579c', hair: 'rgba(174,187,219,0.16)', text: '#ffffff', muted: '#aebbdb', accent: '#0ce6f2', good: '#7fd8b0', gold: '#ffd166' }
+      : { page: '#ffffff', line: '#c6e2ee', hair: '#e8f3f8', text: '#201533', muted: '#4b4d73', accent: '#0077b3', good: '#2e8b6f', gold: '#c99a10' };
+    const P = night ? [['#3b2a66', '#b69cff'], ['#1d4a45', '#7fd8b0']] : [['#e6dcfb', '#6b3fd6'], ['#d7f1e3', '#0b6b47']];
+    const counts = [19, 3, 1, 0, 0];
+    const mine = this.state.mine;
+    return {
+      theme, c,
+      dist: counts.map((n, i) => ({ stars: String(5 - i), n: String(n), w: `${(n / 23) * 100}%`, tip: `${5 - i} stars: ${n}` })),
+      mine: [1, 2, 3, 4, 5].map((n) => ({
+        label: `${n} star${n > 1 ? 's' : ''}`, checked: mine === n ? 'true' : 'false',
+        color: n <= mine ? c.gold : c.muted, fill: n <= mine ? c.gold : 'none', pick: () => this.setState({ mine: n })
+      })),
+      comments: [
+        { initial: 'M', tint: P[0][0], ink: P[0][1], name: 'Mei', stars: '★★★★★', when: '2 days ago', text: 'Exactly the words I needed at the market. The measure words are a nice touch.', hasReply: true, reply: 'Thanks! Fruit names are coming next.' },
+        { initial: 'J', tint: P[1][0], ink: P[1][1], name: 'Jonas', stars: '★★★★☆', when: 'last week', text: 'Good, a few words are HSK 4 rather than 3.', hasReply: false, reply: '' },
+        { initial: 'S', tint: P[0][0], ink: P[0][1], name: 'Sam', stars: '★☆☆☆☆', when: 'today', text: 'Reported by you · hidden until an admin looks at it', hasReply: false, reply: '' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

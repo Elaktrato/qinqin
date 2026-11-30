@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Settings: reading aids</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&amp;family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Sans+JP:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+input::placeholder,textarea::placeholder{color:inherit;opacity:.55}
+@keyframes qq-ring{0%{transform:scale(.35);opacity:.7}100%{transform:scale(1.6);opacity:0}}
+@media (prefers-reduced-motion: reduce){.qq-ring{animation:none!important;opacity:.25}}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: {{c.page}}; color: {{c.text}}; font-family: Figtree, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+  <header style="display: flex; align-items: center; gap: 4px; height: 56px; padding: 0 4px; flex-shrink: 0">
+    <a href="Settings.dc.html" aria-label="Back" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: {{c.text}}">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
+    </a>
+    <span style="flex-grow: 1; font-size: 17px; font-weight: 800">Reading aids</span><span aria-label="Workspace: Chinese" style="font-size: 20px; padding: 0 12px">🇨🇳</span>
+  </header>
+  <main style="flex-grow: 1; display: flex; flex-direction: column; padding: 0 20px 18px 20px; min-height: 0">
+    <div style="display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 0 14px 0; border-bottom: 1px solid {{c.line}}">
+      <span style="min-height: 18px; font-size: 14px; color: {{toneA}}">{{pyPreview}}</span>
+      <span lang="zh-Hans" style="font-family: 'Noto Sans SC', sans-serif; font-size: {{size}}px">{{sample}}</span>
+      <span style="font-size: 11px; color: {{c.muted}}">Preview</span>
+    </div>
+    <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 50px; border-bottom: 1px solid {{c.hair}}">
+      <span style="font-size: 15px; font-weight: 600">Pinyin</span>
+      <div role="radiogroup" aria-label="Pinyin" style="display: flex; gap: 14px">
+        <sc-for list="{{pinyin}}" as="t" hint-placeholder-count="3">
+          <button role="radio" aria-checked="{{t.selected}}" onClick="{{t.pick}}" style="height: 40px; padding: 0; border: none; border-bottom: 2.5px solid {{t.border}}; background: transparent; color: {{t.color}}; font: inherit; font-size: 14px; font-weight: {{t.weight}}">{{t.label}}</button>
+        </sc-for>
+      </div>
+    </div>
+    <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 50px; border-bottom: 1px solid {{c.hair}}">
+      <span style="font-size: 15px; font-weight: 600">Bopomofo</span>
+      <div role="radiogroup" aria-label="Bopomofo" style="display: flex; gap: 14px">
+        <sc-for list="{{zhuyin}}" as="t" hint-placeholder-count="3">
+          <button role="radio" aria-checked="{{t.selected}}" onClick="{{t.pick}}" style="height: 40px; padding: 0; border: none; border-bottom: 2.5px solid {{t.border}}; background: transparent; color: {{t.color}}; font: inherit; font-size: 14px; font-weight: {{t.weight}}">{{t.label}}</button>
+        </sc-for>
+      </div>
+    </div>
+    <p style="margin: 6px 0 0 0; font-size: 12px; line-height: 1.5; color: {{c.muted}}">Applies everywhere: reader, dictionary, lessons and every card kind. Hidden pinyin can still be peeked with a long press.</p>
+    <button role="switch" aria-checked="{{toneColors.checked}}" onClick="{{toneColors.toggle}}" style="display: flex; align-items: center; gap: 12px; min-height: 54px; padding: 0; border: none; border-bottom: 1px solid {{c.hair}}; background: transparent; color: {{c.text}}; font: inherit; text-align: left">
+      <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 600">Colour the tones</span><span style="font-size: 12px; color: {{c.muted}}">Pinyin and characters in four tone colours</span></span>
+      <span style="flex-shrink: 0; width: 44px; height: 26px; border-radius: 13px; background: {{toneColors.track}}; display: flex; align-items: center; padding: 3px; box-sizing: border-box; justify-content: {{toneColors.side}}"><span style="width: 20px; height: 20px; border-radius: 10px; background: {{toneColors.knob}}"></span></span>
+    </button>
+    <button role="switch" aria-checked="{{sandhi.checked}}" onClick="{{sandhi.toggle}}" style="display: flex; align-items: center; gap: 12px; min-height: 54px; padding: 0; border: none; border-bottom: 1px solid {{c.hair}}; background: transparent; color: {{c.text}}; font: inherit; text-align: left">
+      <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 600">Show tone changes</span><span style="font-size: 12px; color: {{c.muted}}">Mark where 不, 一 and 3-3 pairs change tone</span></span>
+      <span style="flex-shrink: 0; width: 44px; height: 26px; border-radius: 13px; background: {{sandhi.track}}; display: flex; align-items: center; padding: 3px; box-sizing: border-box; justify-content: {{sandhi.side}}"><span style="width: 20px; height: 20px; border-radius: 10px; background: {{sandhi.knob}}"></span></span>
+    </button>
+    <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 50px; border-bottom: 1px solid {{c.hair}}">
+      <span style="font-size: 15px; font-weight: 600">Characters</span>
+      <div role="radiogroup" aria-label="Characters" style="display: flex; gap: 14px">
+        <sc-for list="{{script}}" as="t" hint-placeholder-count="3">
+          <button role="radio" aria-checked="{{t.selected}}" onClick="{{t.pick}}" style="height: 40px; padding: 0; border: none; border-bottom: 2.5px solid {{t.border}}; background: transparent; color: {{t.color}}; font: inherit; font-size: 14px; font-weight: {{t.weight}}">{{t.label}}</button>
+        </sc-for>
+      </div>
+    </div>
+    <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 50px; border-bottom: 1px solid {{c.hair}}">
+      <span style="font-size: 15px; font-weight: 600">Font</span>
+      <div role="radiogroup" aria-label="Font" style="display: flex; gap: 14px">
+        <sc-for list="{{font}}" as="t" hint-placeholder-count="3">
+          <button role="radio" aria-checked="{{t.selected}}" onClick="{{t.pick}}" style="height: 40px; padding: 0; border: none; border-bottom: 2.5px solid {{t.border}}; background: transparent; color: {{t.color}}; font: inherit; font-size: 14px; font-weight: {{t.weight}}">{{t.label}}</button>
+        </sc-for>
+      </div>
+    </div>
+    <div style="display: flex; align-items: center; gap: 12px; min-height: 52px; border-bottom: 1px solid {{c.hair}}">
+      <span style="font-size: 15px; font-weight: 600">Text size</span>
+      <label for="sz" style="position: absolute; width: 1px; height: 1px; overflow: hidden">Text size</label>
+      <input id="sz" type="range" min="18" max="40" value="{{size}}" onInput="{{setSize}}" style="flex-grow: 1; accent-color: {{c.accent}}">
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["day","night"],"default":"day"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { pinyin: 'Always', zhuyin: 'Never', script: 'Simplified', font: 'Sans', toneColors: true, sandhi: true, size: 28 };
+  }
+  renderVals() {
+    const theme = this.props.theme ?? 'day';
+    const night = theme === 'night';
+    const c = night
+      ? { page: '#201533', line: '#1e579c', hair: 'rgba(174,187,219,0.16)', soft: '#252446', text: '#ffffff', muted: '#aebbdb', accent: '#0ce6f2', onAccent: '#201533', good: '#7fd8b0', bad: '#f08aa0', off: '#3a3960', logo: '/_blob/c9bf423820619c7122a04bfbbde2b1e4' }
+      : { page: '#ffffff', line: '#c6e2ee', hair: '#e8f3f8', soft: '#eef9fd', text: '#201533', muted: '#4b4d73', accent: '#0077b3', onAccent: '#ffffff', good: '#2e8b6f', bad: '#c8556a', off: '#d5e3ea', logo: '/_blob/68c350af79f6217a859763b9bba89a22' };
+    const sw = (key) => { const on = !!this.state[key]; return { checked: on ? 'true' : 'false', track: on ? c.accent : c.off, knob: on ? c.onAccent : c.page, side: on ? 'flex-end' : 'flex-start', toggle: () => this.setState({ [key]: !on }) }; };
+    const tabsOf = (labels, cur, key) => labels.map((label) => { const on = cur === label; return { label, selected: on ? 'true' : 'false', border: on ? c.accent : 'transparent', color: on ? c.accent : c.muted, weight: on ? 700 : 600, pick: () => this.setState({ [key]: label }) }; });
+    const radio = (on) => ({ checked: on ? 'true' : 'false', ring: on ? c.accent : c.line, dot: on ? c.accent : 'transparent', weight: on ? 700 : 500 });
+    const stepOf = (key, step, min, max, fmt) => { const v = this.state[key]; return { value: fmt ? fmt(v) : String(v), less: () => this.setState({ [key]: Math.max(min, v - step) }), more: () => this.setState({ [key]: Math.min(max, v + step) }) }; };
+    return { theme, c, pinyin: tabsOf(['Always', 'On tap', 'Never'], this.state.pinyin, 'pinyin'), zhuyin: tabsOf(['Always', 'On tap', 'Never'], this.state.zhuyin, 'zhuyin'),
+      script: tabsOf(['Simplified', 'Traditional'], this.state.script, 'script'), font: tabsOf(['Sans', 'Serif', 'Kai'], this.state.font, 'font'),
+      toneColors: sw('toneColors'), sandhi: sw('sandhi'), size: String(this.state.size), setSize: (e) => this.setState({ size: Number(e?.target?.value ?? this.state.size) }),
+      sample: this.state.script === 'Simplified' ? '不客气，我的故乡' : '不客氣，我的故鄉',
+      pyPreview: this.state.pinyin === 'Always' ? (this.state.sandhi ? 'bú kèqi, wǒ de gùxiāng' : 'bù kèqi, wǒ de gùxiāng') : '',
+      toneA: this.state.toneColors ? c.accent : c.muted };
+  }
+}
+</script>
+</body>
+</html>

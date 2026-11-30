@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Milestones</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&amp;family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Sans+JP:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+input::placeholder,textarea::placeholder{color:inherit;opacity:.55}
+@keyframes qq-ring{0%{transform:scale(.35);opacity:.7}100%{transform:scale(1.6);opacity:0}}
+@media (prefers-reduced-motion: reduce){.qq-ring{animation:none!important;opacity:.25}}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: {{c.page}}; color: {{c.text}}; font-family: Figtree, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+  <header style="display: flex; align-items: center; gap: 4px; height: 56px; padding: 0 4px; flex-shrink: 0">
+    <a href="Progress.dc.html" aria-label="Back" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: {{c.text}}">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
+    </a>
+    <span style="flex-grow: 1; font-size: 17px; font-weight: 800">Milestones</span>
+  </header>
+  <main style="flex-grow: 1; display: flex; flex-direction: column; padding: 0 20px 18px 20px; min-height: 0">
+    <span style="font-size: 14px; color: {{c.muted}}">14 reached · the next three are close</span>
+    <h2 style="margin: 20px 0 0 0; padding-bottom: 8px; border-bottom: 1px solid {{c.line}}; font-size: 12px; font-weight: 700; color: {{c.muted}}; text-transform: uppercase; letter-spacing: 0.06em">Next up</h2>
+    <sc-for list="{{next}}" as="m" hint-placeholder-count="3">
+      <div style="display: flex; flex-direction: column; gap: 6px; padding: 12px 0; border-bottom: 1px solid {{c.hair}}">
+        <span style="display: flex; justify-content: space-between; font-size: 15px"><b>{{m.name}}</b><span style="color: {{c.muted}}">{{m.left}}</span></span>
+        <span style="display: block; height: 4px; border-radius: 2px; background: {{c.hair}}"><span style="display: block; height: 4px; border-radius: 2px; width: {{m.pct}}; background: {{c.accent}}"></span></span>
+      </div>
+    </sc-for>
+    <h2 style="margin: 20px 0 0 0; padding-bottom: 8px; border-bottom: 1px solid {{c.line}}; font-size: 12px; font-weight: 700; color: {{c.muted}}; text-transform: uppercase; letter-spacing: 0.06em">Reached</h2>
+    <sc-for list="{{done}}" as="m" hint-placeholder-count="5">
+      <div style="display: flex; align-items: center; gap: 12px; min-height: 54px; border-bottom: 1px solid {{c.hair}}">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="{{c.accent}}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4c2 3 2 6 0 9-2-3-2-6 0-9zM12 13c-3-1-6-.5-8 1.5 3 1.5 6 1 8-1.5zM12 13c3-1 6-.5 8 1.5-3 1.5-6 1-8-1.5zM5 19h14"></path></svg>
+        <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 1px"><span style="font-size: 15px; font-weight: 700">{{m.name}}</span><span style="font-size: 12px; color: {{c.muted}}">{{m.when}}</span></span>
+        <span style="font-size: 12px; font-weight: 800; color: {{c.accent}}">{{m.badge}}</span>
+      </div>
+    </sc-for>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["day","night"],"default":"day"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {};
+  }
+  renderVals() {
+    const theme = this.props.theme ?? 'day';
+    const night = theme === 'night';
+    const c = night
+      ? { page: '#201533', line: '#1e579c', hair: 'rgba(174,187,219,0.16)', soft: '#252446', text: '#ffffff', muted: '#aebbdb', accent: '#0ce6f2', onAccent: '#201533', good: '#7fd8b0', bad: '#f08aa0', off: '#3a3960', logo: '/_blob/c9bf423820619c7122a04bfbbde2b1e4' }
+      : { page: '#ffffff', line: '#c6e2ee', hair: '#e8f3f8', soft: '#eef9fd', text: '#201533', muted: '#4b4d73', accent: '#0077b3', onAccent: '#ffffff', good: '#2e8b6f', bad: '#c8556a', off: '#d5e3ea', logo: '/_blob/68c350af79f6217a859763b9bba89a22' };
+    const sw = (key) => { const on = !!this.state[key]; return { checked: on ? 'true' : 'false', track: on ? c.accent : c.off, knob: on ? c.onAccent : c.page, side: on ? 'flex-end' : 'flex-start', toggle: () => this.setState({ [key]: !on }) }; };
+    const P = night
+      ? [['#203562', '#7ab8ff'], ['#3b2a66', '#b69cff'], ['#1d4a45', '#7fd8b0'], ['#4a1d3b', '#ff7ab8']]
+      : [['#cfe9f5', '#1e579c'], ['#e6dcfb', '#6b3fd6'], ['#d7f1e3', '#0b6b47'], ['#f8dceb', '#a3195f']];
+    const face = (initial, i) => ({ initial, tint: P[i % 4][0], ink: P[i % 4][1] });
+    const G = night ? { again: '#f08aa0', hard: '#f0b878', good: '#7fd8b0', easy: '#7ab8ff' } : { again: '#c8556a', hard: '#b5762a', good: '#2e8b6f', easy: '#2a7ab8' };
+    const ramp = night
+      ? ['rgba(12,230,242,0.14)', 'rgba(12,230,242,0.32)', 'rgba(12,230,242,0.55)', '#0ce6f2', '#e8fdff']
+      : ['rgba(0,119,179,0.12)', 'rgba(0,119,179,0.3)', 'rgba(0,119,179,0.55)', '#0077b3', '#203562'];
+    const mark = (s) => (s < 0 ? 'transparent' : ramp[Math.max(s, 1)]);
+    const STAGE = ['New', 'Learning', 'Young', 'Mature', 'Mastered'];
+    const tabsOf = (labels, cur, key) => labels.map((label) => { const on = cur === label; return { label, selected: on ? 'true' : 'false', border: on ? c.accent : 'transparent', color: on ? c.accent : c.muted, weight: on ? 700 : 600, pick: () => this.setState({ [key]: label }) }; });
+    const radio = (on) => ({ checked: on ? 'true' : 'false', ring: on ? c.accent : c.line, dot: on ? c.accent : 'transparent', weight: on ? 700 : 500 });
+    const stepOf = (key, step, min, max, fmt) => { const v = this.state[key]; return { value: fmt ? fmt(v) : String(v), less: () => this.setState({ [key]: Math.max(min, v - step) }), more: () => this.setState({ [key]: Math.min(max, v + step) }) }; };
+    const checksOf = (key, labels) => labels.map((label, i) => { const on = !!this.state[key][i]; return { label, checked: on ? 'true' : 'false', ring: on ? c.accent : c.line, fill: on ? c.accent : 'transparent', tick: on ? '✓' : '', toggle: () => { const n = [...this.state[key]]; n[i] = !on; this.setState({ [key]: n }); } }; });
+    const radiosOf = (key, rows) => rows.map(([id, label, sub]) => ({ label, sub: sub ?? '', ...radio(this.state[key] === id), pick: () => this.setState({ [key]: id }) }));
+    const rowsOf = (rows) => rows.map(([name, sub, value, href, tone]) => ({ name, sub, value: value ?? '', href: href ?? '#', color: tone === 'muted' ? c.muted : c.text, valueColor: tone === 'accent' ? c.accent : tone === 'bad' ? c.bad : tone === 'good' ? c.good : c.muted }));
+    const rulesFor = (pw) => [['12 characters or more', pw.length >= 12], ['A number', /\d/.test(pw)], ['An uppercase letter', /[A-Z]/.test(pw)], ['A lowercase letter', /[a-z]/.test(pw)], ['A special character', /[^A-Za-z0-9]/.test(pw)]].map(([label, ok]) => ({ label, mark: ok ? '✓' : '·', color: ok ? c.good : c.muted }));
+    return { theme, c, next: [['30-day streak', '6 days to go', '80%'], ['1,000 words', '60 to go', '94%'], ['HSK 3 words: half', '42 to go', '86%']].map(([name, left, pct]) => ({ name, left, pct })),
+      done: [['500 characters at Young or better', 'Thursday', 'New'], ['First chapter of 故乡', 'Saturday', 'New'], ['10 journal entries', '18 November', ''], ['HSK 2 words: all', '2 November', ''], ['100 days of study', '14 October', '']].map(([name, when, badge]) => ({ name, when, badge })) };
+  }
+}
+</script>
+</body>
+</html>

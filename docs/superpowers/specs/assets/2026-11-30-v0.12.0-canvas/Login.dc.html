@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sign in</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+input::placeholder,textarea::placeholder{color:inherit;opacity:.55}
+@keyframes qq-ring{0%{transform:scale(.35);opacity:.7}100%{transform:scale(1.6);opacity:0}}
+@media (prefers-reduced-motion: reduce){.qq-ring{animation:none!important;opacity:.25}}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: {{c.page}}; color: {{c.text}}; font-family: Figtree, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+  <main style="position: relative; flex-grow: 1; display: flex; flex-direction: column; padding: 40px 24px 26px 24px">
+    <img src="{{c.logo}}" alt="qinqin" width="64" height="64" style="display: block; align-self: center">
+    <span style="margin-top: 14px; text-align: center; font-size: 24px; font-weight: 800">{{heading}}</span>
+    <a href="ServerEntry.dc.html" style="align-self: center; margin-top: 6px; display: flex; align-items: center; gap: 6px; min-height: 32px; font-size: 14px; color: {{c.muted}}; text-decoration: none">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>
+      Elak's qinqin · <span style="color: {{c.accent}}; font-weight: 700">Change</span>
+    </a>
+
+    <sc-if value="{{signin}}" hint-placeholder-val="{{ true }}">
+      <label for="who" style="display: block; margin-top: 16px; font-size: 12px; font-weight: 700; color: {{c.muted}}">User name or email</label>
+    <div style="display: flex; align-items: center; gap: 8px; border-bottom: 1.5px solid {{c.line}}">
+      <input id="who" type="text" value="elak" placeholder="" autocomplete="username" autocapitalize="off" style="flex-grow: 1; min-width: 0; height: 44px; border: none; background: transparent; color: {{c.text}}; font: inherit; font-size: 17px; outline: none; padding: 0">
+    </div>
+      <label for="pw" style="display: block; margin-top: 16px; font-size: 12px; font-weight: 700; color: {{c.muted}}">Password</label>
+    <div style="display: flex; align-items: center; gap: 8px; border-bottom: 1.5px solid {{c.line}}">
+      <input id="pw" type="{{pwType}}" value="correct-horse-7!" placeholder="" autocomplete="current-password" style="flex-grow: 1; min-width: 0; height: 44px; border: none; background: transparent; color: {{c.text}}; font: inherit; font-size: 17px; outline: none; padding: 0">
+        <button onClick="{{toggleShow}}" aria-label="{{showLabel}}" aria-pressed="{{shown}}" style="width: 44px; height: 44px; border: none; background: transparent; color: {{c.muted}}; display: flex; align-items: center; justify-content: center; padding: 0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"></path><circle cx="12" cy="12" r="2.8"></circle></svg></button>
+    </div>
+      <a href="ForgotPassword.dc.html" style="align-self: flex-end; margin-top: 10px; font-size: 14px; font-weight: 700; color: {{c.accent}}; text-decoration: none">Forgot password?</a>
+      <a href="Main.dc.html" style="margin-top: 24px; display: flex; align-items: center; justify-content: center; height: 52px; border-radius: 18px; background: {{c.accent}}; color: {{c.onAccent}}; text-decoration: none; font-size: 16px; font-weight: 700; flex-shrink: 0">Sign in</a>
+      <sc-if value="{{hasLinked}}" hint-placeholder-val="{{ true }}">
+        <div style="display: flex; align-items: center; gap: 12px; margin: 22px 0 6px 0; font-size: 12px; color: {{c.muted}}"><span style="flex-grow: 1; height: 1px; background: {{c.hair}}"></span>or<span style="flex-grow: 1; height: 1px; background: {{c.hair}}"></span></div>
+        <sc-for list="{{providers}}" as="p" hint-placeholder-count="2">
+          <a href="Main.dc.html" style="margin-top: 8px; display: flex; align-items: center; justify-content: center; gap: 10px; height: 48px; border-radius: 16px; border: 1.5px solid {{c.line}}; color: {{c.text}}; text-decoration: none; font-size: 15px; font-weight: 700"><span aria-hidden="true" style="font-weight: 800">{{p.mark}}</span>Continue with {{p.name}}</a>
+        </sc-for>
+      </sc-if>
+    </sc-if>
+
+    <sc-if value="{{signup}}" hint-placeholder-val="{{ false }}">
+      <label for="code" style="display: block; margin-top: 16px; font-size: 12px; font-weight: 700; color: {{c.muted}}">Invite code</label>
+    <div style="display: flex; align-items: center; gap: 8px; border-bottom: 1.5px solid {{c.line}}">
+      <input id="code" type="text" value="QQ-7FK2-PL9M" placeholder="" autocapitalize="characters" style="flex-grow: 1; min-width: 0; height: 44px; border: none; background: transparent; color: {{c.text}}; font: inherit; font-size: 17px; outline: none; padding: 0">
+    </div>
+      <label for="uname" style="display: block; margin-top: 16px; font-size: 12px; font-weight: 700; color: {{c.muted}}">User name</label>
+    <div style="display: flex; align-items: center; gap: 8px; border-bottom: 1.5px solid {{c.line}}">
+      <input id="uname" type="text" value="elak" placeholder="" autocapitalize="off" style="flex-grow: 1; min-width: 0; height: 44px; border: none; background: transparent; color: {{c.text}}; font: inherit; font-size: 17px; outline: none; padding: 0"><span style="font-size: 13px; font-weight: 700; color: {{c.good}}">Free</span>
+    </div>
+      <label for="mail" style="display: block; margin-top: 16px; font-size: 12px; font-weight: 700; color: {{c.muted}}">Email (for password resets)</label>
+    <div style="display: flex; align-items: center; gap: 8px; border-bottom: 1.5px solid {{c.line}}">
+      <input id="mail" type="email" value="you@example.org" placeholder=""  style="flex-grow: 1; min-width: 0; height: 44px; border: none; background: transparent; color: {{c.text}}; font: inherit; font-size: 17px; outline: none; padding: 0">
+    </div>
+      <label for="npw" style="display: block; margin-top: 16px; font-size: 12px; font-weight: 700; color: {{c.muted}}">Password</label>
+    <div style="display: flex; align-items: center; gap: 8px; border-bottom: 1.5px solid {{c.line}}">
+      <input id="npw" type="password" value="correct-horse-7" placeholder="" autocomplete="new-password" style="flex-grow: 1; min-width: 0; height: 44px; border: none; background: transparent; color: {{c.text}}; font: inherit; font-size: 17px; outline: none; padding: 0">
+    </div>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; margin-top: 10px">
+        <sc-for list="{{rules}}" as="r" hint-placeholder-count="5">
+          <span style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: {{r.color}}"><span aria-hidden="true" style="width: 14px; text-align: center; font-weight: 800">{{r.mark}}</span>{{r.label}}</span>
+        </sc-for>
+      </div>
+      <a href="Setup.dc.html" style="margin-top: 22px; display: flex; align-items: center; justify-content: center; height: 52px; border-radius: 18px; background: {{c.accent}}; color: {{c.onAccent}}; text-decoration: none; font-size: 16px; font-weight: 700; flex-shrink: 0">Create account</a>
+    </sc-if>
+
+    <span style="margin-top: auto; text-align: center; font-size: 14px; color: {{c.muted}}">{{switchText}} <a href="{{switchHref}}" style="color: {{c.accent}}; font-weight: 700; text-decoration: none">{{switchLink}}</a></span>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"mode":{"editor":"enum","options":["signin","signup"],"default":"signin"},"theme":{"editor":"enum","options":["day","night"],"default":"day"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { show: false };
+  }
+  renderVals() {
+    const theme = this.props.theme ?? 'day';
+    const night = theme === 'night';
+    const c = night
+      ? { page: '#201533', line: '#1e579c', hair: 'rgba(174,187,219,0.16)', soft: '#252446', text: '#ffffff', muted: '#aebbdb', accent: '#0ce6f2', onAccent: '#201533', good: '#7fd8b0', bad: '#f08aa0', off: '#3a3960', logo: '/_blob/c9bf423820619c7122a04bfbbde2b1e4' }
+      : { page: '#ffffff', line: '#c6e2ee', hair: '#e8f3f8', soft: '#eef9fd', text: '#201533', muted: '#4b4d73', accent: '#0077b3', onAccent: '#ffffff', good: '#2e8b6f', bad: '#c8556a', off: '#d5e3ea', logo: '/_blob/68c350af79f6217a859763b9bba89a22' };
+    const sw = (key) => { const on = !!this.state[key]; return { checked: on ? 'true' : 'false', track: on ? c.accent : c.off, knob: on ? c.onAccent : c.page, side: on ? 'flex-end' : 'flex-start', toggle: () => this.setState({ [key]: !on }) }; };
+    const signin = (this.props.mode ?? 'signin') === 'signin';
+    const shown = this.state.show;
+    const pw = 'correct-horse-7';
+    const rules = [['12 characters or more', pw.length >= 12], ['A number', /\d/.test(pw)], ['An uppercase letter', /[A-Z]/.test(pw)], ['A lowercase letter', /[a-z]/.test(pw)], ['A special character', /[^A-Za-z0-9]/.test(pw)]];
+    return {
+      theme, c, signin, signup: !signin, heading: signin ? 'Sign in' : 'Create your account',
+      shown: shown ? 'true' : 'false', pwType: shown ? 'text' : 'password', showLabel: shown ? 'Hide password' : 'Show password',
+      toggleShow: () => this.setState({ show: !shown }),
+      hasLinked: true, providers: [{ name: 'Google', mark: 'G' }, { name: 'X', mark: '𝕏' }],
+      rules: rules.map(([label, ok]) => ({ label, mark: ok ? '✓' : '·', color: ok ? c.good : c.muted })),
+      switchText: signin ? 'New here?' : 'Already have an account?', switchLink: signin ? 'Create an account' : 'Sign in',
+      switchHref: signin ? 'SignUp.dc.html' : 'Login.dc.html'
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Journal entry</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&amp;family=Noto+Sans+SC:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: {{c.chrome}}; color: {{c.text}}; font-family: Figtree, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+  <header style="display: flex; align-items: center; gap: 4px; height: 60px; padding: 0 8px 0 4px">
+    <a href="JournalList.dc.html" aria-label="Back to Journal" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: {{c.text}}">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
+    </a>
+    <span style="flex-grow: 1; font-size: 17px; font-weight: 700">26 November</span>
+    <a href="JournalShare.dc.html" aria-label="Share entry" style="width: 44px; height: 44px; border: none; background: transparent; color: {{c.muted}}; display: flex; align-items: center; justify-content: center">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 8.5L12 4l4.5 4.5M5 14v6h14v-6"></path></svg>
+    </a>
+  </header>
+
+  <main style="flex-grow: 1; display: flex; flex-direction: column; gap: 14px; padding: 4px 16px 16px 16px">
+    <article lang="zh-Hans" style="padding: 18px; border-radius: 0; border-bottom: 1px solid {{c.raised}}; background: {{c.panel}}; font-family: 'Noto Sans SC', sans-serif; font-size: 19px; line-height: 2">
+      今天我<span style="text-decoration: underline wavy {{c.bad}}; text-underline-offset: 6px">去了</span>超市买了很多水果。天气很冷，<span style="text-decoration: underline {{c.suggest}}; text-decoration-thickness: 2px; text-underline-offset: 6px">所以我穿了厚衣服</span>。回家以后我做了晚饭。
+    </article>
+
+    <div style="display: flex; gap: 8px">
+      <span style="display: flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 14px; border: 1.5px solid {{c.bad}}; color: {{c.badText}}; font-size: 13px; font-weight: 700">1 mistake</span>
+      <span style="display: flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 14px; border: 1.5px solid {{c.suggest}}; color: {{c.suggestText}}; font-size: 13px; font-weight: 700">1 suggestion</span>
+    </div>
+
+    <section style="padding: 16px 4px; border-radius: 0; border-bottom: 1px solid {{c.raised}}; background: {{c.panel}}; display: flex; flex-direction: column; gap: 10px">
+      <span lang="zh-Hans" style="display: flex; align-items: center; gap: 10px; font-family: 'Noto Sans SC', sans-serif; font-size: 20px">
+        <s style="color: {{c.muted}}">去了</s>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{c.muted}}" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+        <b>去</b>
+      </span>
+      <p style="margin: 0; font-size: 16px; line-height: 1.5; color: {{c.muted}}">With two actions in a row, 了 goes after the second one: 去超市买了.</p>
+      <div style="display: flex; gap: 8px">
+        <a href="JournalAsk.dc.html" style="min-height: 44px; padding: 0 16px; border-radius: 16px; border: none; background: {{c.raised}}; color: {{c.accent}}; font: inherit; text-decoration: none; display: inline-flex; align-items: center; font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 8px">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14v10H9l-4 4z"></path></svg>
+          Ask
+        </a>
+        <button style="min-height: 44px; padding: 0 16px; border-radius: 16px; border: none; background: transparent; color: {{c.muted}}; font: inherit; font-size: 15px; font-weight: 600">Not a mistake</button>
+      </div>
+    </section>
+  </main>
+
+  <div style="padding: 0 16px 28px 16px">
+    <button style="width: 100%; height: 52px; border-radius: 18px; border: none; background: {{c.accent}}; color: {{c.onAccent}}; font: inherit; font-size: 16px; font-weight: 700">Write today's entry</button>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["day","night"],"default":"day"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const theme = this.props.theme ?? 'day';
+    const c = theme === 'night'
+      ? { chrome: '#201533', panel: '#201533', raised: '#203562', text: '#ffffff', muted: '#aebbdb', accent: '#0ce6f2', onAccent: '#201533', bad: '#ff6b8b', badText: '#ff6b8b', suggest: '#7ab8ff', suggestText: '#7ab8ff' }
+      : { chrome: '#ffffff', panel: '#ffffff', raised: '#eef6fa', text: '#201533', muted: '#4b4d73', accent: '#0077b3', onAccent: '#ffffff', bad: '#d2294f', badText: '#b0183c', suggest: '#0077b3', suggestText: '#005f8f' };
+    return { theme, c };
+  }
+}
+</script>
+</body>
+</html>

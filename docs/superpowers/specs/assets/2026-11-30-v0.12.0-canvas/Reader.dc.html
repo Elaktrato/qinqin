@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Reader</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&amp;family=Noto+Sans+SC:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: {{c.panel}}; color: {{c.text}}; font-family: Figtree, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+  <header style="display: flex; align-items: center; gap: 4px; height: 60px; padding: 0 8px 0 4px">
+    <a href="Read.dc.html" aria-label="Back to Read" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: {{c.text}}">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
+    </a>
+    <span lang="zh-Hans" style="flex-grow: 1; font-size: 17px; font-weight: 700">故乡 · 第二章</span>
+    <button aria-label="Bookmarked: remove the bookmark" aria-pressed="true" style="width: 44px; height: 44px; border: none; background: transparent; color: {{c.accent}}; display: flex; align-items: center; justify-content: center">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h12v17l-6-4.2-6 4.2z"></path></svg>
+    </button>
+    <a href="ReaderMarks.dc.html" aria-label="Contents, bookmarks and highlights" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: {{c.muted}}">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.5M4 12h.5M4 18h.5"></path></svg>
+    </a>
+    <button aria-label="Display options" style="width: 44px; height: 44px; border: none; background: transparent; color: {{c.muted}}; display: flex; align-items: center; justify-content: center; font: inherit; font-size: 15px; font-weight: 800">Aa</button>
+  </header>
+  <div style="height: 3px; margin: 0 16px; border-radius: 2px; background: {{c.raised}}"><div style="width: 38%; height: 3px; border-radius: 2px; background: {{c.accent}}"></div></div>
+
+  <article lang="zh-Hans" style="padding: 20px 22px; font-family: 'Noto Sans SC', sans-serif; font-size: 21px; line-height: 2.05; letter-spacing: 0.02em">
+    我冒了严寒，回到相隔二千余里，别了二十余年的<button onClick="{{open}}" style="font: inherit; padding: 0 2px; border: none; border-radius: 6px; background: {{c.pick}}; color: {{c.text}}; letter-spacing: inherit">故乡</button>去。时候既然是深冬；渐近<span style="border-bottom: 2.5px solid {{c.learning}}">故乡</span>时，天气又阴晦了，<a href="ReaderSelect.dc.html" style="color: inherit; text-decoration: none; background: {{c.hlYellow}}; border-radius: 4px; padding: 2px 0">冷风吹进船舱中，呜呜的响</a>，从篷隙向外一望，苍黄的天底下，远近横着几个<span style="border-bottom: 2.5px dotted {{c.newWord}}">萧索</span>的<span style="border-bottom: 2.5px dotted {{c.newWord}}">荒村</span>，没有一些活气。
+  </article>
+
+  <sc-if value="{{sheet}}" hint-placeholder-val="{{ true }}">
+    <section role="dialog" aria-label="Dictionary: 故乡" style="position: absolute; left: 0; right: 0; bottom: 0; height: 55%; box-sizing: border-box; border-radius: 28px 28px 0 0; background: {{c.sheet}}; box-shadow: 0 -12px 40px rgba(32,21,51,0.18); padding: 10px 18px 24px 18px; display: flex; flex-direction: column; gap: 12px">
+      <div style="align-self: center; width: 40px; height: 5px; border-radius: 3px; background: {{c.line}}"></div>
+      <div style="display: flex; align-items: flex-start; justify-content: space-between">
+        <span style="display: flex; flex-direction: column; gap: 2px">
+          <span lang="zh-Hans" style="font-family: 'Noto Sans SC', sans-serif; font-size: 40px; font-weight: 600; line-height: 1.1">故乡</span>
+          <span style="font-size: 18px; font-weight: 600; color: {{c.accent}}">gùxiāng</span>
+        </span>
+        <span style="display: flex; align-items: flex-start; gap: 6px">
+          <a href="CharStats.dc.html" aria-label="Mastery 74 percent, mature. Open stats" style="display: flex; flex-direction: column; align-items: center; gap: 1px; text-decoration: none">
+            <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true">
+              <circle cx="24" cy="24" r="19.5" fill="none" stroke="{{c.hair}}" stroke-width="5"></circle>
+              <circle cx="24" cy="24" r="19.5" fill="none" stroke="{{c.stage}}" stroke-width="5" stroke-linecap="round" stroke-dasharray="90.7 122.5" transform="rotate(-90 24 24)"></circle>
+              <text x="24" y="28.5" text-anchor="middle" font-family="Figtree, sans-serif" font-size="12.5" font-weight="800" fill="{{c.text}}">74%</text>
+            </svg>
+            <span style="font-size: 10px; font-weight: 700; color: {{c.muted}}">Mature</span>
+          </a>
+          <button onClick="{{close}}" aria-label="Close" style="width: 44px; height: 44px; border: none; border-radius: 22px; background: transparent; color: {{c.muted}}; display: flex; align-items: center; justify-content: center">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+          </button>
+        </span>
+      </div>
+      <div style="display: flex; gap: 6px">
+        <span style="padding: 3px 10px; border-radius: 12px; border: 1.5px solid {{c.line}}; color: {{c.muted}}; font-size: 13px; font-weight: 600">≈ HSK 3</span>
+        <span style="padding: 3px 10px; border-radius: 12px; border: 1.5px solid {{c.line}}; color: {{c.muted}}; font-size: 13px; font-weight: 600">noun</span>
+        <span style="padding: 3px 10px; border-radius: 12px; border: 1.5px solid {{c.accent}}; color: {{c.accent}}; font-size: 13px; font-weight: 700">In 2 decks</span>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 4px">
+        <p style="margin: 0; font-size: 17px; line-height: 1.5">hometown; native place; birthplace</p>
+        <span style="font-size: 12px; font-weight: 600; color: {{c.muted}}">CC-CEDICT · also in My grammar notes and Wiktionary</span>
+      </div>
+      <div role="toolbar" aria-label="Word actions" style="margin-top: auto; display: flex; justify-content: space-around; padding-top: 10px; border-top: 1px solid {{c.hair}}">
+        <sc-for list="{{actions}}" as="a" hint-placeholder-count="3">
+          <a href="{{a.href}}" aria-label="{{a.label}}" style="width: 64px; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 4px 0; color: {{a.color}}; text-decoration: none">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{a.icon}}"></path></svg>
+            <span style="font-size: 11px; font-weight: 700; color: {{c.muted}}">{{a.short}}</span>
+          </a>
+        </sc-for>
+      </div>
+    </section>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["day","night"],"default":"day"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { sheet: true };
+  }
+  renderVals() {
+    const theme = this.props.theme ?? 'day';
+    const night = theme === 'night';
+    const c = night
+      ? { hlYellow: 'rgba(255,209,102,0.30)', panel: '#201533', sheet: '#252446', raised: '#203562', hair: 'rgba(174,187,219,0.2)', stage: '#0ce6f2', line: '#1e579c', text: '#ffffff', muted: '#aebbdb', accent: '#0ce6f2', onAccent: '#201533', pick: '#203562', learning: '#ffc857', learningLine: '#ffc857', learningText: '#ffc857', newWord: '#ff7ab8' }
+      : { hlYellow: '#fff0b3', panel: '#ffffff', sheet: '#ffffff', raised: '#eef9fd', hair: '#e3eff5', stage: '#0077b3', line: '#c6e2ee', text: '#201533', muted: '#4b4d73', accent: '#0077b3', onAccent: '#ffffff', pick: '#cfe9f5', learning: '#d9a400', learningLine: '#c79300', learningText: '#7a5400', newWord: '#c4237a' };
+    return {
+      theme, c,
+      // Add to deck is muted here because the word is already in two decks; tapping it adds it to another deck.
+      actions: [
+        { label: 'Add to a deck (already in 2)', short: 'Deck', href: 'Reader.dc.html', color: c.muted, icon: 'M3.5 9.5h13v11h-13zM8 6h10a2.5 2.5 0 0 1 2.5 2.5V17M10 12.5v5M7.5 15h5' },
+        { label: 'Save this sentence', short: 'Sentence', href: 'Reader.dc.html', color: c.accent, icon: 'M5 5h14v10H9l-4 4zM9 9h6M9 12h4' },
+        { label: 'Open entry', short: 'Entry', href: 'Entry.dc.html', color: c.accent, icon: 'M5 4h10l4 4v12H5zM9 12h6M9 16h4M14 4v4h4' }
+      ],
+      sheet: this.state.sheet,
+      open: () => this.setState({ sheet: true }),
+      close: () => this.setState({ sheet: false })
+    };
+  }
+}
+</script>
+</body>
+</html>

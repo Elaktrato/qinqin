@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Admin: server</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+input::placeholder,textarea::placeholder{color:inherit;opacity:.55}
+@keyframes qq-ring{0%{transform:scale(.35);opacity:.7}100%{transform:scale(1.6);opacity:0}}
+@media (prefers-reduced-motion: reduce){.qq-ring{animation:none!important;opacity:.25}}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: {{c.page}}; color: {{c.text}}; font-family: Figtree, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+  <header style="display: flex; align-items: center; gap: 4px; height: 56px; padding: 0 4px; flex-shrink: 0">
+    <a href="Settings.dc.html" aria-label="Back" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: {{c.text}}">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
+    </a>
+    <span style="flex-grow: 1; font-size: 17px; font-weight: 800">Server admin</span>
+    <a href="AdminAudit.dc.html" style="height: 44px; padding: 0 12px; display: flex; align-items: center; color: {{c.accent}}; font-size: 14px; font-weight: 700; text-decoration: none">Log</a>
+  </header>
+  <main style="flex-grow: 1; display: flex; flex-direction: column; padding: 0 20px 18px 20px; min-height: 0">
+    <span style="font-size: 22px; font-weight: 800">Elak’s qinqin</span>
+    <span style="margin-top: 2px; font-size: 13px; color: {{c.muted}}">Version 0.12.0 · up 18 days · backed up last night</span>
+    <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 12px; padding: 10px 0; border-top: 1px solid {{c.hair}}; border-bottom: 1px solid {{c.hair}}">
+      <sc-for list="{{stats}}" as="s" hint-placeholder-count="4"><span style="display: flex; flex-direction: column; align-items: center; gap: 2px"><span style="font-size: 19px; font-weight: 800">{{s.v}}</span><span style="font-size: 11px; color: {{c.muted}}; text-align: center">{{s.l}}</span></span></sc-for>
+    </div>
+    <sc-for list="{{sections}}" as="g" hint-placeholder-count="3">
+      <h2 style="margin: 14px 0 0 0; padding-bottom: 8px; border-bottom: 1px solid {{c.line}}; font-size: 12px; font-weight: 700; color: {{c.muted}}; text-transform: uppercase; letter-spacing: 0.06em">{{g.label}}</h2>
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 4px; padding-top: 6px">
+      <sc-for list="{{g.tiles}}" as="m" hint-placeholder-count="4">
+        <a href="{{m.href}}" style="position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 2px; color: {{c.text}}; text-decoration: none; text-align: center">
+          <span style="position: relative; color: {{c.accent}}; display: flex"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{m.icon}}"></path></svg>
+            <span style="position: absolute; top: -6px; right: -16px; font-size: 11px; font-weight: 800; color: {{m.badgeColor}}">{{m.badge}}</span></span>
+          <span style="font-size: 13px; font-weight: 700; line-height: 1.2">{{m.label}}</span>
+        </a>
+      </sc-for>
+    </div>
+    </sc-for>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["day","night"],"default":"day"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {};
+  }
+  renderVals() {
+    const theme = this.props.theme ?? 'day';
+    const night = theme === 'night';
+    const c = night
+      ? { page: '#201533', line: '#1e579c', hair: 'rgba(174,187,219,0.16)', soft: '#252446', text: '#ffffff', muted: '#aebbdb', accent: '#0ce6f2', onAccent: '#201533', good: '#7fd8b0', bad: '#f08aa0', off: '#3a3960', logo: '/_blob/c9bf423820619c7122a04bfbbde2b1e4' }
+      : { page: '#ffffff', line: '#c6e2ee', hair: '#e8f3f8', soft: '#eef9fd', text: '#201533', muted: '#4b4d73', accent: '#0077b3', onAccent: '#ffffff', good: '#2e8b6f', bad: '#c8556a', off: '#d5e3ea', logo: '/_blob/68c350af79f6217a859763b9bba89a22' };
+    const sw = (key) => { const on = !!this.state[key]; return { checked: on ? 'true' : 'false', track: on ? c.accent : c.off, knob: on ? c.onAccent : c.page, side: on ? 'flex-end' : 'flex-start', toggle: () => this.setState({ [key]: !on }) }; };
+    const P = night
+      ? [['#203562', '#7ab8ff'], ['#3b2a66', '#b69cff'], ['#1d4a45', '#7fd8b0'], ['#4a1d3b', '#ff7ab8']]
+      : [['#cfe9f5', '#1e579c'], ['#e6dcfb', '#6b3fd6'], ['#d7f1e3', '#0b6b47'], ['#f8dceb', '#a3195f']];
+    const face = (initial, i) => ({ initial, tint: P[i % 4][0], ink: P[i % 4][1] });
+    const G = night ? { again: '#f08aa0', hard: '#f0b878', good: '#7fd8b0', easy: '#7ab8ff' } : { again: '#c8556a', hard: '#b5762a', good: '#2e8b6f', easy: '#2a7ab8' };
+    const ramp = night
+      ? ['rgba(12,230,242,0.14)', 'rgba(12,230,242,0.32)', 'rgba(12,230,242,0.55)', '#0ce6f2', '#e8fdff']
+      : ['rgba(0,119,179,0.12)', 'rgba(0,119,179,0.3)', 'rgba(0,119,179,0.55)', '#0077b3', '#203562'];
+    const mark = (s) => (s < 0 ? 'transparent' : ramp[Math.max(s, 1)]);
+    const STAGE = ['New', 'Learning', 'Young', 'Mature', 'Mastered'];
+    const tabsOf = (labels, cur, key) => labels.map((label) => { const on = cur === label; return { label, selected: on ? 'true' : 'false', border: on ? c.accent : 'transparent', color: on ? c.accent : c.muted, weight: on ? 700 : 600, pick: () => this.setState({ [key]: label }) }; });
+    const radio = (on) => ({ checked: on ? 'true' : 'false', ring: on ? c.accent : c.line, dot: on ? c.accent : 'transparent', weight: on ? 700 : 500 });
+    const stepOf = (key, step, min, max, fmt) => { const v = this.state[key]; return { value: fmt ? fmt(v) : String(v), less: () => this.setState({ [key]: Math.max(min, v - step) }), more: () => this.setState({ [key]: Math.min(max, v + step) }) }; };
+    const checksOf = (key, labels) => labels.map((label, i) => { const on = !!this.state[key][i]; return { label, checked: on ? 'true' : 'false', ring: on ? c.accent : c.line, fill: on ? c.accent : 'transparent', tick: on ? '✓' : '', toggle: () => { const n = [...this.state[key]]; n[i] = !on; this.setState({ [key]: n }); } }; });
+    const radiosOf = (key, rows) => rows.map(([id, label, sub]) => ({ label, sub: sub ?? '', ...radio(this.state[key] === id), pick: () => this.setState({ [key]: id }) }));
+    const rowsOf = (rows) => rows.map(([name, sub, value, href, tone]) => ({ name, sub, value: value ?? '', href: href ?? '#', color: tone === 'muted' ? c.muted : c.text, valueColor: tone === 'accent' ? c.accent : tone === 'bad' ? c.bad : tone === 'good' ? c.good : c.muted }));
+    const rulesFor = (pw) => [['12 characters or more', pw.length >= 12], ['A number', /\d/.test(pw)], ['An uppercase letter', /[A-Z]/.test(pw)], ['A lowercase letter', /[a-z]/.test(pw)], ['A special character', /[^A-Za-z0-9]/.test(pw)]].map(([label, ok]) => ({ label, mark: ok ? '✓' : '·', color: ok ? c.good : c.muted }));
+    const I = {"users": "M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M16 4.5a3.5 3.5 0 0 1 0 6.5M18 14c2 .6 3 2.8 3 6", "roles": "M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6zM9 12l2 2 4-4", "groups": "M4 7h7v6H4zM13 7h7v6h-7zM8.5 13v4h7v-4M12 17v3", "signup": "M4 6h16v12H4zM4 7l8 6 8-6", "security": "M7 11V8a5 5 0 0 1 10 0v3M6 11h12v9H6zM12 15v2", "email": "M3 6h18v12H3zM3 7l9 6 9-6", "backup": "M12 4v10M7.5 9.5 12 14l4.5-4.5M5 18h14", "updates": "M20 12a8 8 0 1 1-2.3-5.7M20 4v4h-4", "doctor": "M4 12h4l2-5 4 10 2-5h4", "defaults": "M4 6h10M4 12h16M4 18h7M17 4v4M14 16v4", "data": "M5 6c0-1.7 3-3 7-3s7 1.3 7 3-3 3-7 3-7-1.3-7-3zM5 6v12c0 1.7 3 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3 3 7 3s7-1.3 7-3", "review": "M5 21V4M5 4h11l-2 4 2 4H5", "announce": "M4 10v4h3l6 4V6L7 10zM16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"};
+    return { theme, c, stats: [['14', 'people'], ['6', 'active today'], ['21 GB', 'of 40 GB'], ['0', 'errors today']].map(([v, l]) => ({ v, l })), sections: [["People", [["Accounts", "users", "AdminUsers.dc.html", "14"], ["Roles", "roles", "AdminRoles.dc.html", ""], ["Groups", "groups", "AdminGroups.dc.html", "3"], ["Sign-up", "signup", "AdminSignup.dc.html", "2 waiting"]]], ["Server", [["Security", "security", "AdminSecurity.dc.html", ""], ["Email", "email", "AdminEmail.dc.html", ""], ["Backups", "backup", "AdminBackup.dc.html", ""], ["Updates", "updates", "AdminUpdates.dc.html", "0.12.1"], ["Health check", "doctor", "AdminDoctor.dc.html", "1 warning"]]], ["Content", [["Defaults", "defaults", "AdminDefaults.dc.html", ""], ["Dictionaries and storage", "data", "AdminData.dc.html", ""], ["Moderation", "review", "AdminReview.dc.html", "3 new"], ["Announce", "announce", "AdminAnnounce.dc.html", ""]]]].map(([label, tiles]) => ({ label, tiles: tiles.map(([l, ic, href, badge]) => ({ label: l, icon: I[ic], href, badge, badgeColor: /waiting|new|warning/.test(badge) ? c.bad : c.accent })) })) };
+  }
+}
+</script>
+</body>
+</html>

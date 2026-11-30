@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Import: check and add</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&amp;family=Noto+Sans+SC:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: {{c.page}}; color: {{c.text}}; font-family: Figtree, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+  <header style="display: flex; align-items: center; gap: 4px; height: 56px; padding: 0 4px">
+    <a href="Import.dc.html" aria-label="Back to Import" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: {{c.text}}">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
+    </a>
+    <span style="font-size: 18px; font-weight: 700">Check and add</span>
+  </header>
+
+  <main style="flex-grow: 1; display: flex; flex-direction: column; padding: 0 20px">
+    <div style="display: flex; gap: 14px; align-items: center; padding: 8px 0 16px 0; border-bottom: 1px solid {{c.hair}}">
+      <span lang="zh-Hans" style="width: 56px; height: 74px; border-radius: 10px; background: {{c.cover}}; color: {{c.coverInk}}; display: flex; align-items: center; justify-content: center; font-family: 'Noto Sans SC', sans-serif; font-size: 28px; font-weight: 700">骆</span>
+      <span style="display: flex; flex-direction: column; gap: 2px">
+        <span style="font-size: 13px; color: {{c.muted}}">luotuo_xiangzi.epub · 1.2 MB</span>
+        <span style="font-size: 15px; font-weight: 600; color: {{c.good}}">Read without problems</span>
+      </span>
+    </div>
+
+    <label for="t" style="margin-top: 16px; font-size: 12px; font-weight: 700; color: {{c.muted}}; text-transform: uppercase; letter-spacing: 0.06em">Title</label>
+    <input id="t" lang="zh-Hans" value="骆驼祥子" style="height: 44px; border: none; border-bottom: 1.5px solid {{c.line}}; background: transparent; color: {{c.text}}; font-family: 'Noto Sans SC', sans-serif; font-size: 18px; outline: none; padding: 0">
+
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 18px">
+      <div style="display: flex; flex-direction: column; gap: 4px">
+        <span style="font-size: 12px; font-weight: 700; color: {{c.muted}}; text-transform: uppercase; letter-spacing: 0.06em">Language</span>
+        <span style="font-size: 16px; font-weight: 600">Chinese (simplified)</span>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 4px">
+        <span style="font-size: 12px; font-weight: 700; color: {{c.muted}}; text-transform: uppercase; letter-spacing: 0.06em">Author</span>
+        <span lang="zh-Hans" style="font-size: 16px; font-weight: 600">老舍</span>
+      </div>
+    </div>
+
+    <h2 style="margin: 24px 0 0 0; padding-bottom: 8px; border-bottom: 1px solid {{c.line}}; display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; color: {{c.muted}}; text-transform: uppercase; letter-spacing: 0.06em">
+      <span>24 chapters</span><span style="text-transform: none; letter-spacing: 0">from the book's table of contents</span>
+    </h2>
+    <sc-for list="{{chapters}}" as="ch" hint-placeholder-count="3">
+      <div style="display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid {{c.hair}}; font-size: 15px">
+        <span lang="zh-Hans">{{ch.title}}</span><span style="color: {{c.muted}}; font-size: 13px">{{ch.size}}</span>
+      </div>
+    </sc-for>
+    <span style="padding: 8px 0; font-size: 13px; color: {{c.muted}}">and 21 more</span>
+
+    <h2 style="margin: 16px 0 0 0; padding-bottom: 8px; border-bottom: 1px solid {{c.line}}; font-size: 12px; font-weight: 700; color: {{c.muted}}; text-transform: uppercase; letter-spacing: 0.06em">For you</h2>
+    <div style="display: flex; align-items: center; gap: 14px; padding: 12px 0">
+      <svg width="48" height="48" viewBox="0 0 48 48" role="img" aria-label="83 percent of the words known">
+        <circle cx="24" cy="24" r="19.5" fill="none" stroke="{{c.hair}}" stroke-width="5"></circle>
+        <circle cx="24" cy="24" r="19.5" fill="none" stroke="{{c.accent}}" stroke-width="5" stroke-linecap="round" stroke-dasharray="101.7 122.5" transform="rotate(-90 24 24)"></circle>
+        <text x="24" y="28.5" text-anchor="middle" font-family="Figtree, sans-serif" font-size="12.5" font-weight="800" fill="{{c.text}}">83%</text>
+      </svg>
+      <span style="display: flex; flex-direction: column; gap: 2px">
+        <span style="font-size: 15px; font-weight: 700">83% of the words you know</span>
+        <span style="font-size: 13px; color: {{c.muted}}">A stretch: about 1,900 new words. Best around ≈ HSK 5.</span>
+      </span>
+    </div>
+  </main>
+
+  <div style="padding: 12px 20px 26px 20px">
+    <a href="Reader.dc.html" style="display: flex; align-items: center; justify-content: center; height: 52px; border-radius: 18px; background: {{c.accent}}; color: {{c.onAccent}}; text-decoration: none; font-size: 16px; font-weight: 700">Add to library</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["day","night"],"default":"day"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const theme = this.props.theme ?? 'day';
+    const c = theme === 'night'
+      ? { page: '#201533', line: '#1e579c', hair: 'rgba(174,187,219,0.16)', text: '#ffffff', muted: '#aebbdb', accent: '#0ce6f2', onAccent: '#201533', good: '#5fe39a', cover: '#3b2a66', coverInk: '#b69cff' }
+      : { page: '#ffffff', line: '#c6e2ee', hair: '#e8f3f8', text: '#201533', muted: '#4b4d73', accent: '#0077b3', onAccent: '#ffffff', good: '#0b6b47', cover: '#e6dcfb', coverInk: '#6b3fd6' };
+    return {
+      theme, c,
+      chapters: [
+        { title: '一', size: '6,800 characters' },
+        { title: '二', size: '7,450 characters' },
+        { title: '三', size: '9,120 characters' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>First run: setup</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+input::placeholder,textarea::placeholder{color:inherit;opacity:.55}
+@keyframes qq-ring{0%{transform:scale(.35);opacity:.7}100%{transform:scale(1.6);opacity:0}}
+@media (prefers-reduced-motion: reduce){.qq-ring{animation:none!important;opacity:.25}}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: {{c.page}}; color: {{c.text}}; font-family: Figtree, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+  <header style="display: flex; align-items: center; height: 56px; padding: 0 4px; flex-shrink: 0">
+    <a href="{{backHref}}" aria-label="Back" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: {{c.text}}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></a>
+    <div role="progressbar" aria-label="Setup" aria-valuemin="1" aria-valuemax="4" aria-valuenow="{{step}}" style="flex-grow: 1; display: flex; justify-content: center; gap: 6px">
+      <sc-for list="{{dots}}" as="d" hint-placeholder-count="4"><span style="width: {{d.w}}; height: 6px; border-radius: 3px; background: {{d.color}}"></span></sc-for>
+    </div>
+    <span style="width: 44px"></span>
+  </header>
+  <main style="flex-grow: 1; display: flex; flex-direction: column; padding: 8px 24px 26px 24px">
+    <span style="font-size: 26px; font-weight: 800">{{title}}</span>
+    <span style="margin-top: 6px; font-size: 15px; line-height: 1.45; color: {{c.muted}}">{{sub}}</span>
+
+    <sc-if value="{{s1}}" hint-placeholder-val="{{ true }}">
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px">
+        <sc-for list="{{langs}}" as="l" hint-placeholder-count="2">
+          <button role="checkbox" aria-checked="{{l.checked}}" onClick="{{l.toggle}}" style="position: relative; height: 112px; border-radius: 20px; border: 2px solid {{l.ring}}; background: {{l.bg}}; color: {{c.text}}; font: inherit; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px">
+            <span aria-hidden="true" style="font-size: 34px; line-height: 1">{{l.flag}}</span>
+            <span style="font-size: 16px; font-weight: 700">{{l.name}}</span>
+            <span style="position: absolute; top: 10px; right: 10px; width: 20px; height: 20px; border-radius: 10px; background: {{l.tick}}; color: {{c.onAccent}}; font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center">✓</span>
+          </button>
+        </sc-for>
+      </div>
+      <sc-if value="{{zh}}" hint-placeholder-val="{{ true }}">
+        <h2 style="margin: 20px 0 0 0; padding-bottom: 8px; border-bottom: 1px solid {{c.line}}; font-size: 12px; font-weight: 700; color: {{c.muted}}; text-transform: uppercase; letter-spacing: 0.06em">Chinese characters</h2>
+        <div role="tablist" aria-label="Character set" style="display: flex; gap: 22px">
+          <sc-for list="{{scripts}}" as="t" hint-placeholder-count="2">
+            <button role="tab" aria-selected="{{t.selected}}" onClick="{{t.pick}}" style="height: 44px; padding: 0; border: none; border-bottom: 2.5px solid {{t.border}}; background: transparent; color: {{t.color}}; font: inherit; font-size: 15px; font-weight: {{t.weight}}">{{t.label}}</button>
+          </sc-for>
+        </div>
+      </sc-if>
+      <h2 style="margin: 20px 0 0 0; padding-bottom: 8px; border-bottom: 1px solid {{c.line}}; font-size: 12px; font-weight: 700; color: {{c.muted}}; text-transform: uppercase; letter-spacing: 0.06em">App language</h2>
+      <div role="radiogroup" aria-label="App language" style="display: flex; gap: 22px">
+        <sc-for list="{{ui}}" as="t" hint-placeholder-count="3">
+          <button role="radio" aria-checked="{{t.selected}}" onClick="{{t.pick}}" style="height: 44px; padding: 0; border: none; border-bottom: 2.5px solid {{t.border}}; background: transparent; color: {{t.color}}; font: inherit; font-size: 15px; font-weight: {{t.weight}}">{{t.label}}</button>
+        </sc-for>
+      </div>
+      <span style="margin-top: 8px; font-size: 12px; color: {{c.muted}}">Each language becomes its own workspace. You can set a different app language per workspace later.</span>
+    </sc-if>
+
+    <sc-if value="{{s2}}" hint-placeholder-val="{{ false }}">
+      <span style="margin-top: 20px; display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 800"><span aria-hidden="true">🇨🇳</span>Chinese</span>
+      <div role="radiogroup" aria-label="Where you start in Chinese" style="margin-top: 4px">
+        <sc-for list="{{starts}}" as="r" hint-placeholder-count="3">
+          <button role="radio" aria-checked="{{r.checked}}" onClick="{{r.pick}}" style="width: 100%; display: flex; align-items: center; gap: 12px; min-height: 58px; padding: 0; border: none; border-bottom: 1px solid {{c.hair}}; background: transparent; color: {{c.text}}; font: inherit; text-align: left">
+            <span style="flex-shrink: 0; width: 20px; height: 20px; border-radius: 10px; box-sizing: border-box; border: 2px solid {{r.ring}}; display: flex; align-items: center; justify-content: center"><span style="width: 10px; height: 10px; border-radius: 5px; background: {{r.dot}}"></span></span>
+            <span style="display: flex; flex-direction: column; gap: 1px"><span style="font-size: 15px; font-weight: {{r.weight}}">{{r.label}}</span><span style="font-size: 12px; color: {{c.muted}}">{{r.sub}}</span></span>
+          </button>
+        </sc-for>
+      </div>
+      <sc-if value="{{showLevels}}" hint-placeholder-val="{{ true }}">
+        <div style="display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin-top: 12px">
+          <sc-for list="{{levels}}" as="l" hint-placeholder-count="6">
+            <button role="radio" aria-checked="{{l.checked}}" onClick="{{l.pick}}" style="height: 40px; border: none; border-radius: 12px; background: {{l.bg}}; color: {{l.fg}}; font: inherit; font-size: 14px; font-weight: 700">{{l.label}}</button>
+          </sc-for>
+        </div>
+        <span style="margin-top: 8px; font-size: 12px; color: {{c.muted}}">Words below HSK {{level}} start as known. They still come back now and then to check.</span>
+      </sc-if>
+      <span style="margin-top: 20px; display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 800"><span aria-hidden="true">🇯🇵</span>Japanese <span style="font-weight: 500; color: {{c.muted}}">· brand new</span></span>
+    </sc-if>
+
+    <sc-if value="{{s3}}" hint-placeholder-val="{{ false }}">
+      <div role="radiogroup" aria-label="Daily goal" style="margin-top: 14px">
+        <sc-for list="{{paces}}" as="r" hint-placeholder-count="3">
+          <button role="radio" aria-checked="{{r.checked}}" onClick="{{r.pick}}" style="width: 100%; display: flex; align-items: center; gap: 14px; min-height: 66px; padding: 0; border: none; border-bottom: 1px solid {{c.hair}}; background: transparent; color: {{c.text}}; font: inherit; text-align: left">
+            <span style="width: 56px; font-size: 24px; font-weight: 800; color: {{r.numColor}}">{{r.min}}</span>
+            <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 1px"><span style="font-size: 15px; font-weight: {{r.weight}}">{{r.label}}</span><span style="font-size: 12px; color: {{c.muted}}">{{r.sub}}</span></span>
+            <span style="flex-shrink: 0; width: 20px; height: 20px; border-radius: 10px; box-sizing: border-box; border: 2px solid {{r.ring}}; display: flex; align-items: center; justify-content: center"><span style="width: 10px; height: 10px; border-radius: 5px; background: {{r.dot}}"></span></span>
+          </button>
+        </sc-for>
+      </div>
+      <h2 style="margin: 20px 0 0 0; padding-bottom: 8px; border-bottom: 1px solid {{c.line}}; font-size: 12px; font-weight: 700; color: {{c.muted}}; text-transform: uppercase; letter-spacing: 0.06em">Reminder</h2>
+      <button role="switch" aria-checked="{{remind.checked}}" onClick="{{remind.toggle}}" style="display: flex; align-items: center; gap: 12px; min-height: 58px; padding: 0; border: none; border-bottom: 1px solid {{c.hair}}; background: transparent; color: {{c.text}}; font: inherit; text-align: left">
+      <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 600">Remind me at 19:30</span><span style="font-size: 12px; color: {{c.muted}}">Only if you haven't studied yet that day</span></span>
+      <span style="flex-shrink: 0; width: 44px; height: 26px; border-radius: 13px; background: {{remind.track}}; display: flex; align-items: center; padding: 3px; box-sizing: border-box; justify-content: {{remind.side}}"><span style="width: 20px; height: 20px; border-radius: 10px; background: {{remind.knob}}"></span></span>
+    </button>
+    </sc-if>
+
+    <sc-if value="{{s4}}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; flex-direction: column; margin-top: 10px">
+        <sc-for list="{{features}}" as="f" hint-placeholder-count="6">
+          <button role="switch" aria-checked="{{f.checked}}" onClick="{{f.toggle}}" style="display: flex; align-items: center; gap: 12px; min-height: 58px; padding: 0; border: none; border-bottom: 1px solid {{c.hair}}; background: transparent; color: {{c.text}}; font: inherit; text-align: left">
+            <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 600">{{f.label}}</span><span style="font-size: 12px; color: {{c.muted}}">{{f.sub}}</span></span>
+            <span style="flex-shrink: 0; width: 44px; height: 26px; border-radius: 13px; background: {{f.track}}; display: flex; align-items: center; padding: 3px; box-sizing: border-box; justify-content: {{f.side}}"><span style="width: 20px; height: 20px; border-radius: 10px; background: {{f.knob}}"></span></span>
+          </button>
+        </sc-for>
+      </div>
+      <span style="margin-top: 8px; font-size: 12px; color: {{c.muted}}">Flashcards and the dictionary are always on. Community is on for everyone on this server. Change the rest in Settings.</span>
+    </sc-if>
+
+    <a href="{{nextHref}}" style="margin-top: auto; display: flex; align-items: center; justify-content: center; height: 52px; border-radius: 18px; background: {{c.accent}}; color: {{c.onAccent}}; text-decoration: none; font-size: 16px; font-weight: 700">{{next}}</a>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"step":{"editor":"enum","options":["1","2","3","4"],"default":"1"},"theme":{"editor":"enum","options":["day","night"],"default":"day"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { langs: { zh: true, ja: true }, script: 'Simplified', ui: 'English', start: 'some', level: 2, pace: '20', remind: true, course: true, reading: true, journal: true, scripts: true, drills: true, stats: true };
+  }
+  renderVals() {
+    const theme = this.props.theme ?? 'day';
+    const night = theme === 'night';
+    const c = night
+      ? { page: '#201533', line: '#1e579c', hair: 'rgba(174,187,219,0.16)', soft: '#252446', text: '#ffffff', muted: '#aebbdb', accent: '#0ce6f2', onAccent: '#201533', good: '#7fd8b0', bad: '#f08aa0', off: '#3a3960', logo: '/_blob/c9bf423820619c7122a04bfbbde2b1e4' }
+      : { page: '#ffffff', line: '#c6e2ee', hair: '#e8f3f8', soft: '#eef9fd', text: '#201533', muted: '#4b4d73', accent: '#0077b3', onAccent: '#ffffff', good: '#2e8b6f', bad: '#c8556a', off: '#d5e3ea', logo: '/_blob/68c350af79f6217a859763b9bba89a22' };
+    const sw = (key) => { const on = !!this.state[key]; return { checked: on ? 'true' : 'false', track: on ? c.accent : c.off, knob: on ? c.onAccent : c.page, side: on ? 'flex-end' : 'flex-start', toggle: () => this.setState({ [key]: !on }) }; };
+    const step = Number(this.props.step ?? 1);
+    const st = this.state;
+    const tab = (label, on, pick) => ({ label, selected: on ? 'true' : 'false', border: on ? c.accent : 'transparent', color: on ? c.accent : c.muted, weight: on ? 700 : 600, pick });
+    const radio = (on) => ({ checked: on ? 'true' : 'false', ring: on ? c.accent : c.line, dot: on ? c.accent : 'transparent', weight: on ? 700 : 500 });
+    const T = [
+      ['What are you learning?', 'Pick one or both. You can add more later.'],
+      ['Where are you starting?', 'So the first cards aren\'t too easy or too hard.'],
+      ['How much a day?', 'A small goal you keep beats a big one you skip. You can change it any time.'],
+      ['What do you want to use?', 'Turn off what you don\'t need. It keeps the app quiet.']
+    ][step - 1];
+    const L = [['zh', '🇨🇳', 'Chinese'], ['ja', '🇯🇵', 'Japanese']];
+    return {
+      theme, c, step: String(step), s1: step === 1, s2: step === 2, s3: step === 3, s4: step === 4,
+      title: T[0], sub: T[1],
+      dots: [1, 2, 3, 4].map((n) => ({ w: n === step ? '22px' : '6px', color: n <= step ? c.accent : c.hair })),
+      backHref: step === 1 ? 'SignUp.dc.html' : step === 2 ? 'Setup.dc.html' : `Setup${step - 1}.dc.html`,
+      next: step === 4 ? 'Start studying' : 'Continue', nextHref: step === 4 ? 'Main.dc.html' : `Setup${step + 1}.dc.html`,
+      langs: L.map(([id, flag, name]) => {
+        const on = !!st.langs[id];
+        return { flag, name, checked: on ? 'true' : 'false', ring: on ? c.accent : c.line, bg: on ? c.soft : 'transparent', tick: on ? c.accent : 'transparent', toggle: () => this.setState({ langs: { ...st.langs, [id]: !on } }) };
+      }),
+      zh: !!st.langs.zh,
+      scripts: ['Simplified', 'Traditional'].map((l) => tab(l, st.script === l, () => this.setState({ script: l }))),
+      ui: ['English', 'Deutsch', '日本語'].map((l) => tab(l, st.ui === l, () => this.setState({ ui: l }))),
+      starts: [['new', 'Brand new', 'Start with the first course unit'], ['some', 'I know some already', 'Pick your HSK level'], ['check', 'Find my level', 'A 5-minute check with 30 words']].map(([id, label, sub]) => ({ label, sub, ...radio(st.start === id), pick: () => this.setState({ start: id }) })),
+      showLevels: st.start === 'some', level: String(st.level),
+      levels: [1, 2, 3, 4, 5, 6].map((n) => ({ label: String(n), checked: st.level === n ? 'true' : 'false', bg: n <= st.level ? c.accent : c.soft, fg: n <= st.level ? c.onAccent : c.muted, pick: () => this.setState({ level: n }) })),
+      paces: [['10', 'Light', 'About 25 reviews and 3 new words'], ['20', 'Steady', 'About 50 reviews and 6 new words'], ['40', 'Serious', 'About 100 reviews and 12 new words']].map(([min, label, sub]) => {
+        const on = st.pace === min;
+        return { min, label: `${label} · ${min} min`, sub, ...radio(on), numColor: on ? c.accent : c.muted, pick: () => this.setState({ pace: min }) };
+      }),
+      remind: sw('remind'),
+      features: [['course', 'Course', 'Lessons in order, unit by unit'], ['reading', 'Reading', 'Books and articles with lookup'], ['journal', 'Journal', 'Write and get corrections'], ['scripts', 'Scripts', 'Kana and bopomofo practice'], ['drills', 'Drills', 'Tone pairs, measure words, look-alikes'], ['stats', 'Progress', 'Charts, forecast and goals']].map(([id, label, sub]) => ({ label, sub, ...sw(id) }))
+    };
+  }
+}
+</script>
+</body>
+</html>

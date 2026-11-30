@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Character: 故</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&amp;family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Serif+SC:wght@500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: {{c.chrome}}; color: {{c.text}}; font-family: Figtree, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+  <header style="display: flex; align-items: center; gap: 4px; height: 60px; padding: 0 4px">
+    <a href="Entry.dc.html" aria-label="Back" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: {{c.text}}">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
+    </a>
+    <span lang="zh-Hans" style="flex-grow: 1; display: flex; align-items: baseline; gap: 8px; font-family: 'Noto Sans SC', sans-serif">
+      <span style="font-size: 22px; font-weight: 700">故</span>
+      <span style="font-size: 14px; color: {{c.muted}}">in 故乡</span>
+    </span>
+    <a href="Dictionary.dc.html" aria-label="Search" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: {{c.muted}}">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM20 20l-4.8-4.8"></path></svg>
+    </a>
+  </header>
+
+  <div role="toolbar" aria-label="Character actions" style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 0 12px 8px 12px">
+    <sc-for list="{{actions}}" as="a" hint-placeholder-count="5">
+      <a href="{{a.href}}" aria-label="{{a.label}}" style="height: 44px; border-radius: 14px; color: {{a.color}}; display: flex; align-items: center; justify-content: center">
+        <svg width="23" height="23" viewBox="0 0 24 24" fill="{{a.fill}}" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{a.icon}}"></path></svg>
+      </a>
+    </sc-for>
+  </div>
+
+  <main style="flex-grow: 1; display: flex; flex-direction: column; gap: 10px; padding: 0 16px 16px 16px">
+    <section style="display: grid; grid-template-columns: 150px 1fr; gap: 10px">
+      <button aria-label="Play stroke order" style="position: relative; height: 150px; border: none; border-radius: 0; border-bottom: 1px solid {{c.raised}}; background: {{c.panel}}; color: {{c.text}}; display: flex; align-items: center; justify-content: center; padding: 0">
+        <svg width="126" height="126" viewBox="0 0 126 126" aria-hidden="true" style="position: absolute">
+          <path d="M63 6V120M6 63H120" stroke="{{c.grid}}" stroke-width="1" stroke-dasharray="3 5"></path>
+        </svg>
+        <span lang="zh-Hans" style="position: relative; font-family: 'Noto Serif SC', serif; font-size: 104px; font-weight: 500; line-height: 1">故</span>
+        <span style="position: absolute; right: 10px; bottom: 10px; width: 30px; height: 30px; border-radius: 15px; background: {{c.raised}}; color: {{c.accent}}; display: flex; align-items: center; justify-content: center">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10-6.5z"></path></svg>
+        </span>
+      </button>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px">
+        <sc-for list="{{facts}}" as="f" hint-placeholder-count="6">
+          <div style="display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 1px; border-radius: 16px; background: {{c.panel}}">
+            <span style="font-size: 16px; font-weight: 800">{{f.value}}</span>
+            <span style="font-size: 11px; font-weight: 600; color: {{c.muted}}">{{f.label}}</span>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <section style="display: flex; flex-direction: column; border-radius: 0; border-bottom: 1px solid {{c.raised}}; background: {{c.panel}}; overflow: hidden">
+      <sc-for list="{{rows}}" as="r" hint-placeholder-count="5">
+        <div style="display: grid; grid-template-columns: 78px 1fr 36px; align-items: center; gap: 8px; min-height: 48px; padding: 0 6px 0 14px; border-bottom: 1px solid {{c.raised}}">
+          <span style="font-size: 12px; font-weight: 700; color: {{c.muted}}; text-transform: uppercase; letter-spacing: 0.04em">{{r.label}}</span>
+          <span style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 16px; font-weight: 600">
+            <sc-for list="{{r.chips}}" as="ch" hint-placeholder-count="2">
+              <span lang="{{ch.lang}}" style="padding: 2px 10px; border-radius: 12px; border: 1.5px solid {{ch.border}}; color: {{ch.color}}; font-size: 15px; font-weight: 700">{{ch.text}}</span>
+            </sc-for>
+            <span lang="{{r.lang}}">{{r.text}}</span>
+          </span>
+          <button aria-label="{{r.editLabel}}" style="width: 36px; height: 36px; border: none; border-radius: 12px; background: transparent; color: {{c.muted}}; display: flex; align-items: center; justify-content: center">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{r.icon}}"></path></svg>
+          </button>
+        </div>
+      </sc-for>
+    </section>
+
+    <section aria-label="Parts of 故" style="position: relative; height: 196px; border-radius: 0; border-bottom: 1px solid {{c.raised}}; background: {{c.panel}}">
+      <span style="position: absolute; left: 16px; top: 12px; font-size: 12px; font-weight: 700; color: {{c.muted}}; text-transform: uppercase; letter-spacing: 0.04em">Parts</span>
+      <svg width="358" height="196" viewBox="0 0 358 196" aria-hidden="true" style="position: absolute; left: 0; top: 0">
+        <sc-for list="{{edges}}" as="e" hint-placeholder-count="4">
+          <line x1="{{e.x1}}" y1="{{e.y1}}" x2="{{e.x2}}" y2="{{e.y2}}" stroke="{{c.line}}" stroke-width="2" stroke-linecap="round"></line>
+        </sc-for>
+      </svg>
+      <sc-for list="{{parts}}" as="p" hint-placeholder-count="5">
+        <a href="{{p.href}}" aria-label="{{p.aria}}" style="position: absolute; left: {{p.left}}; top: {{p.top}}; width: {{p.size}}; display: flex; flex-direction: column; align-items: center; gap: 2px; text-decoration: none">
+          <span lang="zh-Hans" style="width: {{p.size}}; height: {{p.size}}; border-radius: 50%; background: {{p.bg}}; color: {{p.fg}}; box-shadow: {{p.ring}}; display: flex; align-items: center; justify-content: center; font-family: 'Noto Sans SC', sans-serif; font-size: {{p.font}}; font-weight: 500">{{p.glyph}}</span>
+          <span style="font-size: 11px; font-weight: 700; color: {{p.roleColor}}; white-space: nowrap">{{p.role}}</span>
+        </a>
+      </sc-for>
+    </section>
+
+    <section style="display: flex; flex-direction: column; border-radius: 0; border-bottom: 1px solid {{c.raised}}; background: {{c.panel}}; overflow: hidden">
+      <button onClick="{{toggle}}" aria-expanded="{{expanded}}" style="display: flex; align-items: center; justify-content: space-between; min-height: 50px; padding: 0 16px; border: none; background: transparent; color: {{c.text}}; font: inherit">
+        <span style="font-size: 15px; font-weight: 800">Words with 故 <span style="color: {{c.muted}}; font-weight: 600">· 7</span></span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{c.muted}}" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="transform: {{chevron}}"><path d="M6 9l6 6 6-6"></path></svg>
+      </button>
+      <sc-if value="{{open}}" hint-placeholder-val="{{ true }}">
+        <sc-for list="{{words}}" as="w" hint-placeholder-count="3">
+          <a href="Entry.dc.html" style="display: flex; align-items: center; gap: 12px; padding: 10px 16px; border-top: 1px solid {{c.raised}}; color: {{c.text}}; text-decoration: none">
+            <span style="display: flex; flex-direction: column; min-width: 70px">
+              <span style="font-size: 12px; font-weight: 700; color: {{c.accent}}">{{w.reading}}</span>
+              <span lang="zh-Hans" style="font-family: 'Noto Sans SC', sans-serif; font-size: 22px; font-weight: 500">{{w.word}}</span>
+            </span>
+            <span style="flex-grow: 1; font-size: 14px; color: {{c.muted}}">{{w.gloss}}</span>
+            <span style="padding: 2px 8px; border-radius: 10px; border: 1.5px solid {{w.levelBorder}}; color: {{w.levelColor}}; font-size: 12px; font-weight: 700">{{w.level}}</span>
+          </a>
+        </sc-for>
+      </sc-if>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["day","night"],"default":"day"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { open: false };
+  }
+  renderVals() {
+    const theme = this.props.theme ?? 'day';
+    const night = theme === 'night';
+    const c = night
+      ? { chrome: '#201533', panel: '#201533', raised: '#203562', line: '#1e579c', text: '#ffffff', muted: '#aebbdb', accent: '#0ce6f2', gold: '#ffd166', grid: 'rgba(255,255,255,0.14)' }
+      : { chrome: '#ffffff', panel: '#ffffff', raised: '#eef6fa', line: '#c6e2ee', text: '#201533', muted: '#4b4d73', accent: '#0077b3', gold: '#b88700', grid: 'rgba(32,21,51,0.14)' };
+    const chip = (text, lang) => ({ text, lang: lang ?? 'zh-Hans', border: c.line, color: c.accent });
+    const open = this.state.open;
+    return {
+      theme, c, open, expanded: open ? 'true' : 'false', chevron: open ? 'rotate(180deg)' : 'none',
+      toggle: () => this.setState({ open: !open }),
+      actions: [
+        { label: 'Play', href: 'Character.dc.html', pressed: 'false', color: c.muted, fill: 'none', icon: 'M4 9.5h3.5L12 5.5v13l-4.5-4H4zM16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11' },
+        { label: 'I know this', href: 'Character.dc.html', pressed: 'false', color: c.muted, fill: 'none', icon: 'M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zM8 12.2l2.8 2.8L16.2 9.5' },
+        { label: 'Add to deck', href: 'Character.dc.html', pressed: 'false', color: c.muted, fill: 'none', icon: 'M4 6h11M4 12h11M4 18h7M18 14v6M15 17h6' },
+        { label: 'Practise writing', href: 'Character.dc.html', pressed: 'false', color: c.muted, fill: 'none', icon: 'M4 20l4-1 10-10-3-3L5 16zM14 7l3 3' },
+        { label: 'Character stats', href: 'CharStats.dc.html', pressed: 'false', color: c.muted, fill: 'none', icon: 'M5 19V11M12 19V5M19 19v-6' }
+      ],
+      facts: [
+        { value: 'HSK 3', label: 'Level' },
+        { value: '#245', label: 'Frequency' },
+        { value: '9', label: 'Strokes' },
+        { value: '攵', label: 'Radical' },
+        { value: '86%', label: 'Mastery' },
+        { value: '100%', label: 'Writing' }
+      ],
+      rows: [
+        { label: 'Meaning', text: 'old; former; reason; on purpose', lang: 'en', chips: [], editLabel: 'Edit meaning', icon: 'M4 20l4-1 10-10-3-3L5 16z' },
+        { label: 'Pinyin', text: '', lang: 'en', chips: [chip('gù', 'zh-Latn-pinyin')], editLabel: 'Edit reading', icon: 'M4 20l4-1 10-10-3-3L5 16z' },
+        { label: 'Origin', text: 'sound 古 + meaning 攵', lang: 'en', chips: [], editLabel: 'About the origin', icon: 'M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM12 11v5M12 8v.5' },
+        { label: 'Note', text: '', lang: 'en', chips: [], editLabel: 'Add a note', icon: 'M12 5v14M5 12h14' }
+      ],
+      ...(() => {
+        // The breakdown tree: 故 = 古 (sound) + 攵 (meaning); 古 = 十 + 口.
+        const nodes = [
+          { id: 'root', glyph: '故', x: 179, y: 44, role: '', size: 54 },
+          { id: 'gu', glyph: '古', x: 104, y: 112, role: 'sound', size: 44, parent: 'root' },
+          { id: 'pu', glyph: '攵', x: 254, y: 112, role: 'meaning', size: 44, parent: 'root' },
+          { id: 'shi', glyph: '十', x: 58, y: 168, role: 'ten', size: 36, parent: 'gu' },
+          { id: 'kou', glyph: '口', x: 150, y: 168, role: 'mouth', size: 36, parent: 'gu' }
+        ];
+        const by = Object.fromEntries(nodes.map((n) => [n.id, n]));
+        const roleColor = (r) => r === 'sound' ? c.accent : r === 'meaning' ? c.gold : c.muted;
+        return {
+          edges: nodes.filter((n) => n.parent).map((n) => ({ x1: by[n.parent].x, y1: by[n.parent].y, x2: n.x, y2: n.y })),
+          parts: nodes.map((n) => ({
+            glyph: n.glyph, role: n.role, roleColor: roleColor(n.role),
+            href: n.id === 'root' ? 'Character.dc.html' : 'Radical.dc.html',
+            aria: n.role ? `${n.glyph}, ${n.role}` : n.glyph,
+            size: `${n.size}px`, left: `${n.x - n.size / 2}px`, top: `${n.y - n.size / 2}px`,
+            font: `${Math.round(n.size * 0.55)}px`,
+            bg: n.id === 'root' ? c.accent : c.raised,
+            fg: n.id === 'root' ? (night ? '#201533' : '#ffffff') : c.text,
+            ring: n.id === 'root' ? `0 0 0 5px ${c.raised}` : 'none'
+          }))
+        };
+      })(),
+      words: [
+        { word: '故乡', reading: 'gùxiāng', gloss: 'hometown', level: 'HSK 3', levelBorder: c.line, levelColor: c.muted },
+        { word: '故事', reading: 'gùshi', gloss: 'story', level: 'HSK 3', levelBorder: c.line, levelColor: c.muted },
+        { word: '故意', reading: 'gùyì', gloss: 'on purpose', level: 'HSK 4', levelBorder: c.line, levelColor: c.muted }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

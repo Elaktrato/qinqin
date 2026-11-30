@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Home</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&amp;family=Noto+Sans+SC:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+@keyframes qq-ripple{from{transform:scale(0)}to{transform:scale(1)}}
+@keyframes qq-drop{0%{transform:scale(0)}60%{transform:scale(1.35)}100%{transform:scale(1)}}
+.qq-rip{transform-origin:17px 17px;animation:qq-ripple 1.6s cubic-bezier(.1,.6,.3,1) both}
+.qq-rip1{animation-delay:calc(var(--d) + .22s)}
+.qq-rip2{animation-delay:calc(var(--d) + .52s)}
+.qq-rip3{animation-delay:calc(var(--d) + .82s)}
+.qq-drop{transform-origin:17px 17px;animation:qq-drop .55s ease-out both;animation-delay:var(--d)}
+@media (prefers-reduced-motion: reduce){.qq-rip,.qq-drop{animation:none}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: {{c.page}}; color: {{c.text}}; font-family: Figtree, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+  <dc-import name="TopBar" title="qinqin" theme="{{theme}}" hint-size="390px,64px"></dc-import>
+
+  <main style="flex-grow: 1; display: flex; flex-direction: column; padding: 0 20px 12px 20px">
+    <section aria-label="Your streak" style="position: relative; display: flex; flex-direction: column; gap: 14px; padding-bottom: 16px; border-bottom: 1px solid {{c.hair}}">
+      <img src="{{c.logo}}" alt="" width="260" height="260" style="position: absolute; right: -90px; top: -60px; opacity: 0.05">
+      <div style="position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); text-align: center">
+        <sc-for list="{{stats}}" as="s" hint-placeholder-count="3">
+          <div style="display: flex; flex-direction: column; gap: 2px">
+            <span style="font-size: 26px; font-weight: 800; letter-spacing: -0.02em">{{s.value}}<span style="font-size: 15px; font-weight: 700; color: {{c.muted}}">{{s.unit}}</span></span>
+            <span style="font-size: 12px; font-weight: 600; color: {{c.muted}}">{{s.label}}</span>
+          </div>
+        </sc-for>
+      </div>
+      <div role="img" aria-label="Last 28 days: studied on 22 days; today the goal is two thirds done" style="position: relative; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px; justify-items: center">
+        <sc-for list="{{days}}" as="d" hint-placeholder-count="28">
+          <div style="width: 34px; height: 34px; display: flex; align-items: center; justify-content: center">
+            <sc-if value="{{d.today}}" hint-placeholder-val="{{ false }}">
+              <svg width="34" height="34" viewBox="0 0 34 34">
+                <circle cx="17" cy="17" r="16" fill="{{c.soft}}"></circle>
+                <path d="M17 7C20 11 21 16 17 23C13 16 14 11 17 7Z" fill="{{c.lotus}}" opacity="0.95"></path>
+                <path d="M8 13C12 13 15 17 17 23C12 23 8 19 8 13Z" fill="{{c.lotus}}" opacity="0.7"></path>
+                <path d="M26 13C22 13 19 17 17 23C22 23 26 19 26 13Z" fill="{{c.lotus}}" opacity="0.7"></path>
+                <path d="M9 25.5C14 23.5 20 23.5 25 25.5" fill="none" stroke="{{c.pad}}" stroke-width="2.2" stroke-linecap="round"></path>
+              </svg>
+            </sc-if>
+            <sc-if value="{{d.past}}" hint-placeholder-val="{{ true }}">
+              <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true" style="--d: {{d.delay}}; overflow: visible">
+                <circle class="qq-drop" cx="17" cy="17" r="{{d.dotR}}" fill="{{d.dot}}" opacity="{{d.dotO}}"></circle>
+                <circle class="qq-rip qq-rip1" cx="17" cy="17" r="7.5" fill="none" stroke="{{c.accent}}" stroke-width="1.8" opacity="{{d.r1}}" stroke-dasharray="{{d.dash}}"></circle>
+                <circle class="qq-rip qq-rip2" cx="17" cy="17" r="11.5" fill="none" stroke="{{c.accent}}" stroke-width="1.4" opacity="{{d.r2}}"></circle>
+                <circle class="qq-rip qq-rip3" cx="17" cy="17" r="15.5" fill="none" stroke="{{c.accent}}" stroke-width="1" opacity="{{d.r3}}"></circle>
+              </svg>
+            </sc-if>
+          </div>
+        </sc-for>
+      </div>
+      <div style="position: relative; display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; color: {{c.muted}}">
+        <span>Wed, 27 November</span>
+        <span>28 min today</span>
+      </div>
+    </section>
+
+    <div style="display: flex; align-items: center; gap: 8px; padding: 16px 0">
+      <a href="Session.dc.html" style="flex-grow: 1; display: flex; align-items: center; gap: 12px; height: 52px; box-sizing: border-box; padding: 0 16px; border-radius: 18px; background: {{c.accent}}; color: {{c.onAccent}}; text-decoration: none">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.9l10-6.5a1 1 0 0 0 0-1.7l-10-6.5A1 1 0 0 0 8 5.5z"></path></svg>
+        <span style="flex-grow: 1; font-size: 16px; font-weight: 700">Study all</span>
+        <span style="font-size: 14px; font-weight: 600; opacity: 0.85">64</span>
+      </a>
+      <sc-for list="{{quick}}" as="q" hint-placeholder-count="3">
+        <a href="{{q.href}}" aria-label="{{q.label}}" style="width: 48px; height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; color: {{c.accent}}; text-decoration: none">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{q.icon}}"></path></svg>
+          <span style="font-size: 10px; font-weight: 700; color: {{c.muted}}">{{q.label}}</span>
+        </a>
+      </sc-for>
+    </div>
+
+    <section aria-label="Level" style="display: flex; flex-direction: column; gap: 6px">
+      <div style="display: flex; justify-content: space-between; font-size: 14px; font-weight: 700">
+        <span>Level 10</span>
+        <span style="color: {{c.muted}}; font-weight: 600">1,328 XP to level 11</span>
+      </div>
+      <div style="height: 6px; border-radius: 3px; background: {{c.hair}}"><div style="width: 62%; height: 6px; border-radius: 3px; background: {{c.accent}}"></div></div>
+    </section>
+
+    <h2 style="margin: 22px 0 0 0; padding-bottom: 8px; border-bottom: 1px solid {{c.line}}; font-size: 12px; font-weight: 700; color: {{c.muted}}; text-transform: uppercase; letter-spacing: 0.06em">What you're studying</h2>
+    <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 12px 0 6px 0">
+      <sc-for list="{{bands}}" as="b" hint-placeholder-count="5">
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 4px">
+          <span style="width: 18px; height: 6px; border-radius: 3px; background: {{b.color}}"></span>
+          <span style="font-size: 17px; font-weight: 800">{{b.total}}</span>
+          <span style="font-size: 11px; font-weight: 700; color: {{c.muted}}">{{b.label}}</span>
+        </div>
+      </sc-for>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 9px; padding-top: 8px">
+      <sc-for list="{{areas}}" as="a" hint-placeholder-count="4">
+        <div style="display: grid; grid-template-columns: 84px 1fr 40px; align-items: center; gap: 10px">
+          <span style="font-size: 13px; font-weight: 700">{{a.label}}</span>
+          <span style="display: flex; height: 8px; border-radius: 4px; overflow: hidden; background: {{c.hair}}">
+            <sc-for list="{{a.parts}}" as="p" hint-placeholder-count="5">
+              <span style="display: block; width: {{p.w}}; background: {{p.color}}"></span>
+            </sc-for>
+          </span>
+          <span style="font-size: 13px; font-weight: 700; color: {{c.muted}}; text-align: right">{{a.total}}</span>
+        </div>
+      </sc-for>
+    </div>
+  </main>
+
+  <dc-import name="TabBar" current="none" theme="{{theme}}" hint-size="390px,84px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["day","night"],"default":"day"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const theme = this.props.theme ?? 'day';
+    const night = theme === 'night';
+    const c = night
+      ? { page: '#201533', soft: '#252446', line: '#1e579c', hair: 'rgba(174,187,219,0.16)', text: '#ffffff', muted: '#aebbdb', accent: '#0ce6f2', onAccent: '#201533', lotus: '#ff7ab8', pad: '#5fe39a', logo: '/_blob/c9bf423820619c7122a04bfbbde2b1e4' }
+      : { page: '#ffffff', soft: '#eef9fd', line: '#c6e2ee', hair: '#e8f3f8', text: '#201533', muted: '#4b4d73', accent: '#0077b3', onAccent: '#ffffff', lotus: '#c4237a', pad: '#0b8457', logo: '/_blob/68c350af79f6217a859763b9bba89a22' };
+
+    const lv = [1, .8, 0, .6, 1, 1, .3, 0, .9, 1, .5, 1, .7, 0, 1, 1, .4, .9, 1, 0, .6, 1, 1, .8, -1, 1, .9, 0.66];
+    let seed = 20261127;
+    const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+    const days = lv.map((v, i) => {
+      const today = i === lv.length - 1;
+      const studied = v > 0;
+      const vac = v === -1;
+      const ring = (min, base, gain) => studied && v >= min ? (base + v * gain).toFixed(2) : '0';
+      return {
+        today, past: !today,
+        delay: `${Math.round(rnd() * 3200)}ms`,
+        dot: vac ? c.muted : c.accent,
+        dotR: studied ? (2.4 + v * 1.6).toFixed(1) : '2.2',
+        dotO: vac ? '0' : studied ? (0.55 + v * 0.4).toFixed(2) : '0.18',
+        r1: vac ? '0.4' : ring(0.01, 0.22, 0.5),
+        dash: vac ? '2 3' : 'none',
+        r2: ring(0.5, 0.08, 0.32),
+        r3: ring(0.9, 0.04, 0.18)
+      };
+    });
+
+    const bandColors = night
+      ? ['rgba(12,230,242,0.16)', 'rgba(12,230,242,0.36)', 'rgba(12,230,242,0.62)', '#0ce6f2', '#e8fdff']
+      : ['rgba(0,119,179,0.16)', 'rgba(0,119,179,0.38)', 'rgba(0,119,179,0.65)', '#0077b3', '#203562'];
+    const bandLabels = ['New', 'Learning', 'Young', 'Mature', 'Mastered'];
+    const data = [
+      ['Flashcards', [217, 1038, 509, 352, 20]],
+      ['Drills', [40, 86, 31, 12, 0]],
+      ['Grammar', [18, 22, 9, 4, 0]],
+      ['Listening', [60, 44, 10, 2, 0]]
+    ];
+    const totals = bandLabels.map((_, i) => data.reduce((n, [, v]) => n + v[i], 0));
+    const areas = data.map(([label, v]) => {
+      const total = v.reduce((a, b) => a + b, 0);
+      return { label, total: total.toLocaleString('en'), parts: v.map((n, i) => ({ w: `${(n / total) * 100}%`, color: bandColors[i] })) };
+    });
+    return {
+      theme, c, days, areas,
+      stats: [
+        { value: '12', unit: ' d', label: 'Current streak' },
+        { value: '41', unit: ' d', label: 'Best streak' },
+        { value: 'Today', unit: '', label: 'Last studied' }
+      ],
+      bands: bandLabels.map((label, i) => ({ label, total: totals[i].toLocaleString('en'), color: bandColors[i] })),
+      quick: [
+        { label: 'Course', href: 'Course.dc.html', icon: 'M5 20c0-6 3-9 7-9s7 3 7 9M12 11V4M12 4l5 2-5 2' },
+        { label: 'Drills', href: 'Session.dc.html', icon: 'M3 12h4l2.5-6 5 12 2.5-6h4' },
+        { label: 'Cards', href: 'Session.dc.html', icon: 'M3.5 9.5h13v11h-13zM8 6h10a2.5 2.5 0 0 1 2.5 2.5V17' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

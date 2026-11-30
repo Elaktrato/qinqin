@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Progress</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&amp;family=Noto+Sans+SC:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.qq-hit:hover{opacity:1 !important}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: {{c.page}}; color: {{c.text}}; font-family: Figtree, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+  <dc-import name="TopBar" title="Progress" theme="{{theme}}" hint-size="390px,64px"></dc-import>
+
+  <div role="tablist" aria-label="Progress views" style="display: flex; margin: 0 20px; border-bottom: 1px solid {{c.line}}">
+    <sc-for list="{{tabs}}" as="t" hint-placeholder-count="4">
+      <button role="tab" aria-selected="{{t.selected}}" onClick="{{t.pick}}" style="flex-grow: 1; height: 44px; margin-bottom: -1px; border: none; border-bottom: 2.5px solid {{t.border}}; background: transparent; color: {{t.color}}; font: inherit; font-size: 14px; font-weight: {{t.weight}}">{{t.label}}</button>
+    </sc-for>
+  </div>
+
+  <main style="flex-grow: 1; display: flex; flex-direction: column; padding: 14px 20px 12px 20px; min-height: 0">
+
+    <sc-if value="{{isOverview}}" hint-placeholder-val="{{ true }}">
+      <div style="display: flex; align-items: center; gap: 18px; padding-bottom: 12px; border-bottom: 1px solid {{c.hair}}">
+        <a href="ProgressCharacters.dc.html" aria-label="Characters: 412 of 900 in HSK 1–3 at Mature or better. Open the map" style="position: relative; width: 96px; height: 96px; flex-shrink: 0; color: {{c.text}}; text-decoration: none">
+          <svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true">
+            <sc-for list="{{donut}}" as="d" hint-placeholder-count="6">
+              <circle cx="48" cy="48" r="38" fill="none" stroke="{{d.color}}" stroke-width="12" stroke-dasharray="{{d.dash}}" stroke-dashoffset="{{d.offset}}" transform="rotate(-90 48 48)"><title>{{d.tip}}</title></circle>
+            </sc-for>
+          </svg>
+          <span style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center">
+            <span style="font-size: 17px; font-weight: 800; line-height: 1.1">412</span>
+            <span style="font-size: 10px; font-weight: 600; color: {{c.muted}}">of 900</span>
+          </span>
+        </a>
+        <div style="flex-grow: 1; display: flex; flex-direction: column; gap: 6px">
+          <span style="font-size: 12px; font-weight: 700; color: {{c.muted}}">Characters · HSK 1–3 down</span>
+          <sc-for list="{{stats}}" as="s" hint-placeholder-count="3">
+            <div style="display: flex; justify-content: space-between; align-items: baseline">
+              <span style="font-size: 13px; font-weight: 600; color: {{c.muted}}">{{s.label}}</span>
+              <span style="font-size: 18px; font-weight: 800">{{s.value}}</span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+
+      <div style="display: flex; justify-content: space-between; align-items: baseline; margin-top: 14px">
+        <h2 style="margin: 0; font-size: 15px; font-weight: 800">Reviews</h2>
+        <span style="font-size: 12px; color: {{c.muted}}">last 30 days · avg 46 a day</span>
+      </div>
+      <svg width="350" height="110" viewBox="0 0 350 110" role="img" aria-label="Reviews per day over 30 days, between 0 and 81, averaging 46" style="margin-top: 6px; overflow: visible">
+        <path d="M0 20H350M0 55H350M0 90H350" stroke="{{c.hair}}" stroke-width="1"></path>
+        <text x="350" y="16" text-anchor="end" font-size="10" fill="{{c.muted}}">80</text>
+        <text x="350" y="51" text-anchor="end" font-size="10" fill="{{c.muted}}">40</text>
+        <path d="{{area}}" fill="{{c.areaFill}}"></path>
+        <path d="M0 {{avgY}}H350" stroke="{{c.muted}}" stroke-width="1" stroke-dasharray="3 4" opacity="0.6"></path>
+        <path d="{{line}}" fill="none" stroke="{{c.accent}}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"></path>
+        <circle cx="{{lastX}}" cy="{{lastY}}" r="4" fill="{{c.accent}}" stroke="{{c.page}}" stroke-width="2"></circle>
+        <sc-for list="{{points}}" as="p" hint-placeholder-count="30">
+          <circle class="qq-hit" cx="{{p.x}}" cy="{{p.y}}" r="6" fill="{{c.accent}}" opacity="0"><title>{{p.tip}}</title></circle>
+        </sc-for>
+      </svg>
+
+      <div style="display: flex; justify-content: space-between; align-items: baseline; margin-top: 16px">
+        <h2 style="margin: 0; font-size: 15px; font-weight: 800">Time this week</h2>
+        <a href="WeekReview.dc.html" style="font-size: 12px; font-weight: 700; color: {{c.accent}}; text-decoration: none">3 h 52 min · your week</a>
+      </div>
+      <div role="img" aria-label="Time this week by area" style="display: flex; gap: 2px; height: 12px; margin-top: 8px">
+        <sc-for list="{{areas}}" as="a" hint-placeholder-count="4">
+          <span title="{{a.tip}}" style="display: block; width: {{a.w}}; background: {{a.color}}; border-radius: {{a.radius}}"></span>
+        </sc-for>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 16px; margin-top: 10px">
+        <sc-for list="{{areas}}" as="a" hint-placeholder-count="4">
+          <span style="display: flex; align-items: center; gap: 8px; font-size: 13px">
+            <span style="width: 10px; height: 10px; border-radius: 3px; background: {{a.color}}"></span>
+            <span style="flex-grow: 1; font-weight: 600">{{a.label}}</span>
+            <span style="color: {{c.muted}}">{{a.time}}</span>
+          </span>
+        </sc-for>
+      </div>
+
+      <div style="display: flex; justify-content: space-between; align-items: baseline; margin-top: 16px">
+        <h2 style="margin: 0; font-size: 15px; font-weight: 800">November</h2>
+        <a href="Milestones.dc.html" style="font-size: 12px; font-weight: 700; color: {{c.accent}}; text-decoration: none">22 of 27 days · milestones</a>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; margin-top: 6px; justify-items: center">
+        <sc-for list="{{weekdays}}" as="w" hint-placeholder-count="7">
+          <span style="font-size: 10px; font-weight: 700; color: {{c.muted}}">{{w}}</span>
+        </sc-for>
+        <sc-for list="{{month}}" as="d" hint-placeholder-count="35">
+          <span title="{{d.tip}}" style="width: 26px; height: 26px; display: flex; align-items: center; justify-content: center">
+            <span style="width: {{d.size}}; height: {{d.size}}; border-radius: 50%; background: {{d.fill}}; box-shadow: {{d.ring}}"></span>
+          </span>
+        </sc-for>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{isChars}}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; justify-content: space-between; align-items: baseline">
+        <h2 style="margin: 0; font-size: 15px; font-weight: 800">HSK 1–3 · 412 of 900 down</h2>
+        <a href="ProgressGrading.dc.html" style="font-size: 13px; font-weight: 700; color: {{c.accent}}; text-decoration: none; padding: 8px 0 8px 12px">Change</a>
+      </div>
+      <div style="display: flex; gap: 12px; margin-top: 10px; flex-wrap: wrap">
+        <sc-for list="{{legend}}" as="l" hint-placeholder-count="5">
+          <span style="display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600">
+            <span style="width: 14px; height: 3px; border-radius: 2px; background: {{l.color}}; box-shadow: {{l.ring}}"></span>{{l.label}}
+          </span>
+        </sc-for>
+      </div>
+      <sc-for list="{{levelGroups}}" as="lg" hint-placeholder-count="3">
+        <section style="margin-top: 16px">
+          <div style="display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 6px">
+            <h3 style="margin: 0; font-size: 14px; font-weight: 800">{{lg.name}}</h3>
+            <span style="font-size: 12px; color: {{c.muted}}">{{lg.done}} of {{lg.total}}</span>
+          </div>
+          <div style="display: flex; gap: 2px; height: 3px">
+            <sc-for list="{{lg.bar}}" as="b" hint-placeholder-count="5">
+              <span style="display: block; width: {{b.w}}; background: {{b.color}}"></span>
+            </sc-for>
+          </div>
+          <div lang="zh-Hans" style="display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); row-gap: 2px; margin-top: 8px">
+            <sc-for list="{{lg.chars}}" as="m" hint-placeholder-count="20">
+              <a href="Character.dc.html" title="{{m.tip}}" style="height: 34px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; color: {{m.fg}}; font-family: 'Noto Sans SC', sans-serif; font-size: 19px; text-decoration: none">
+                <span style="line-height: 1">{{m.ch}}</span>
+                <span style="width: 14px; height: 3px; border-radius: 2px; background: {{m.mark}}"></span>
+              </a>
+            </sc-for>
+          </div>
+          <a href="ProgressCharacters.dc.html" style="display: inline-block; margin-top: 2px; font-size: 13px; font-weight: 700; color: {{c.accent}}; text-decoration: none">Show all {{lg.total}}</a>
+        </section>
+      </sc-for>
+    </sc-if>
+
+    <sc-if value="{{isForecast}}" hint-placeholder-val="{{ false }}">
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding-bottom: 12px; border-bottom: 1px solid {{c.hair}}">
+        <sc-for list="{{fcStats}}" as="s" hint-placeholder-count="3">
+          <div style="display: flex; flex-direction: column; gap: 1px">
+            <span style="font-size: 12px; font-weight: 600; color: {{c.muted}}">{{s.label}}</span>
+            <span style="font-size: 20px; font-weight: 800">{{s.value}}</span>
+            <span style="font-size: 12px; color: {{c.muted}}">{{s.sub}}</span>
+          </div>
+        </sc-for>
+      </div>
+
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 12px">
+        <div style="display: flex; gap: 12px">
+          <span style="display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600"><span style="width: 12px; height: 12px; border-radius: 3px; background: {{c.mature}}"></span>Mature</span>
+          <span style="display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600"><span style="width: 12px; height: 12px; border-radius: 3px; background: {{c.young}}"></span>Young</span>
+          <span style="display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600"><span style="width: 12px; height: 12px; border-radius: 3px; box-shadow: inset 0 0 0 1.5px {{c.accent}}"></span>New</span>
+        </div>
+        <div role="radiogroup" aria-label="Range" style="display: flex; gap: 2px">
+          <sc-for list="{{ranges}}" as="r" hint-placeholder-count="3">
+            <button role="radio" aria-checked="{{r.checked}}" onClick="{{r.pick}}" style="height: 32px; min-width: 40px; padding: 0 8px; border: none; border-radius: 9px; background: {{r.bg}}; color: {{r.fg}}; font: inherit; font-size: 13px; font-weight: {{r.weight}}">{{r.label}}</button>
+          </sc-for>
+        </div>
+      </div>
+      <div role="img" aria-label="{{fcAria}}" style="display: flex; align-items: flex-end; gap: {{fcGap}}; height: 150px; margin-top: 10px; border-bottom: 1px solid {{c.line}}">
+        <sc-for list="{{forecast}}" as="f" hint-placeholder-count="14">
+          <div title="{{f.tip}}" style="position: relative; flex-grow: 1; flex-basis: 0; display: flex; flex-direction: column; gap: 2px; justify-content: flex-end; height: 100%; opacity: {{f.opacity}}">
+            <sc-if value="{{f.isExam}}" hint-placeholder-val="{{ false }}">
+              <span aria-hidden="true" style="position: absolute; left: 50%; top: 0; bottom: 0; border-left: 1.5px dashed {{c.examLine}}"></span>
+              <span style="position: absolute; left: 50%; top: -2px; transform: translateX(-50%); padding: 1px 6px; border-radius: 8px; background: {{c.page}}; color: {{c.examLine}}; font-size: 10px; font-weight: 800; white-space: nowrap">Exam</span>
+            </sc-if>
+            <sc-if value="{{f.isPeak}}" hint-placeholder-val="{{ false }}"><span style="text-align: center; font-size: 11px; font-weight: 800">{{f.total}}</span></sc-if>
+            <sc-if value="{{f.isVacation}}" hint-placeholder-val="{{ false }}"><span style="text-align: center; font-size: 10px; color: {{c.muted}}">off</span></sc-if>
+            <span style="display: block; height: {{f.newH}}; border-radius: 3px 3px 0 0; box-shadow: inset 0 0 0 1.5px {{c.accent}}"></span>
+            <span style="display: block; height: {{f.youngH}}; background: {{c.young}}"></span>
+            <span style="display: block; height: {{f.matureH}}; background: {{c.mature}}"></span>
+          </div>
+        </sc-for>
+      </div>
+      <div style="display: flex; gap: {{fcGap}}; margin-top: 4px">
+        <sc-for list="{{forecast}}" as="f" hint-placeholder-count="14">
+          <span style="flex-grow: 1; flex-basis: 0; text-align: center; font-size: 10px; font-weight: {{f.labelWeight}}; color: {{f.labelColor}}">{{f.day}}</span>
+        </sc-for>
+      </div>
+
+      <h2 style="margin: 18px 0 0 0; padding-bottom: 6px; border-bottom: 1px solid {{c.line}}; font-size: 12px; font-weight: 700; color: {{c.muted}}; text-transform: uppercase; letter-spacing: 0.06em">By area</h2>
+      <sc-for list="{{fcAreas}}" as="a" hint-placeholder-count="3">
+        <div style="display: grid; grid-template-columns: 84px 1fr 84px; align-items: center; gap: 10px; padding: 7px 0">
+          <span style="font-size: 13px; font-weight: 700">{{a.label}}</span>
+          <span style="height: 6px; border-radius: 3px; background: {{c.hair}}"><span style="display: block; height: 6px; border-radius: 3px; width: {{a.w}}; background: {{c.accent}}"></span></span>
+          <span style="font-size: 12px; color: {{c.muted}}; text-align: right">{{a.n}} · {{a.time}}</span>
+        </div>
+      </sc-for>
+
+      <h2 style="margin: 14px 0 0 0; padding-bottom: 6px; border-bottom: 1px solid {{c.line}}; display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; color: {{c.muted}}; text-transform: uppercase; letter-spacing: 0.06em"><span>New cards a day</span><span style="text-transform: none; letter-spacing: 0; color: {{c.text}}">{{newPerDay}}</span></h2>
+      <div role="radiogroup" aria-label="New cards a day" style="display: flex; gap: 4px; margin-top: 8px">
+        <sc-for list="{{newOptions}}" as="o" hint-placeholder-count="4">
+          <button role="radio" aria-checked="{{o.checked}}" onClick="{{o.pick}}" style="flex-grow: 1; height: 34px; border: none; border-radius: 10px; background: {{o.bg}}; color: {{o.fg}}; font: inherit; font-size: 14px; font-weight: {{o.weight}}">{{o.label}}</button>
+        </sc-for>
+      </div>
+      <p style="margin: 8px 0 0 0; font-size: 13px; line-height: 1.45; color: {{c.muted}}">{{projection}}</p>
+
+      <a href="ProgressGoals.dc.html" style="display: flex; align-items: center; gap: 12px; margin-top: 12px; padding-top: 12px; border-top: 1px solid {{c.hair}}; color: {{c.text}}; text-decoration: none">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{{c.examLine}}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"></path></svg>
+        <span style="display: flex; flex-direction: column; gap: 1px">
+          <span style="font-size: 14px; font-weight: 700">HSK 4 exam · {{examDate}}</span>
+          <span style="font-size: 13px; color: {{examColor}}">{{examNote}}</span>
+        </span>
+      </a>
+    </sc-if>
+
+    <sc-if value="{{isGoals}}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; align-items: center; gap: 18px; padding-bottom: 14px; border-bottom: 1px solid {{c.hair}}">
+        <svg width="96" height="96" viewBox="0 0 104 104" role="img" aria-label="Main goal: 34 of 50 reviews">
+          <circle cx="52" cy="52" r="44" fill="none" stroke="{{c.hair}}" stroke-width="9"></circle>
+          <circle cx="52" cy="52" r="44" fill="none" stroke="{{c.accent}}" stroke-width="9" stroke-linecap="round" stroke-dasharray="188 276.5" transform="rotate(-90 52 52)"></circle>
+          <text x="52" y="58" text-anchor="middle" font-family="Figtree, sans-serif" font-size="20" font-weight="800" fill="{{c.text}}">68%</text>
+        </svg>
+        <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 3px">
+          <span style="font-size: 12px; font-weight: 700; color: {{c.muted}}; text-transform: uppercase; letter-spacing: 0.06em">Main goal</span>
+          <span style="font-size: 18px; font-weight: 800">50 reviews a day</span>
+          <span style="font-size: 14px; color: {{c.muted}}">34 done · 16 to go</span>
+        </span>
+        <a href="ProgressGoalEdit.dc.html" aria-label="Change the main goal" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: {{c.muted}}">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4-1 10-10-3-3L5 16z"></path></svg>
+        </a>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; padding: 12px 0; border-bottom: 1px solid {{c.hair}}; justify-items: center">
+        <sc-for list="{{week}}" as="w" hint-placeholder-count="7">
+          <span style="display: flex; flex-direction: column; align-items: center; gap: 4px">
+            <svg width="28" height="28" viewBox="0 0 30 30" aria-label="{{w.tip}}" role="img">
+              <circle cx="15" cy="15" r="11.5" fill="none" stroke="{{c.hair}}" stroke-width="3.5"></circle>
+              <circle cx="15" cy="15" r="11.5" fill="none" stroke="{{c.accent}}" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="{{w.dash}}" transform="rotate(-90 15 15)"></circle>
+            </svg>
+            <span style="font-size: 11px; font-weight: 700; color: {{c.muted}}">{{w.day}}</span>
+          </span>
+        </sc-for>
+      </div>
+      <div style="display: flex; justify-content: space-between; padding: 8px 0 0 0; font-size: 13px; color: {{c.muted}}">
+        <span>Met on 5 of 7 days · streak 12 days</span>
+        <span style="color: {{c.accent}}; font-weight: 700">Plan a break</span>
+      </div>
+
+      <h2 style="margin: 18px 0 0 0; padding-bottom: 6px; border-bottom: 1px solid {{c.line}}; display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; color: {{c.muted}}; text-transform: uppercase; letter-spacing: 0.06em"><span>Also today</span><span style="text-transform: none; letter-spacing: 0">2 of 4 more</span></h2>
+      <sc-for list="{{goals}}" as="g" hint-placeholder-count="2">
+        <a href="ProgressGoalEdit.dc.html" style="display: flex; flex-direction: column; gap: 6px; padding: 11px 0; border-bottom: 1px solid {{c.hair}}; color: {{c.text}}; text-decoration: none">
+          <div style="display: flex; justify-content: space-between; font-size: 15px"><span style="font-weight: 700">{{g.label}}</span><span style="color: {{g.valueColor}}; font-weight: {{g.valueWeight}}">{{g.value}}</span></div>
+          <span style="display: block; height: 5px; border-radius: 3px; background: {{c.hair}}"><span style="display: block; height: 5px; border-radius: 3px; width: {{g.pct}}; background: {{c.accent}}"></span></span>
+        </a>
+      </sc-for>
+      <a href="ProgressGoalEdit.dc.html" style="display: flex; align-items: center; gap: 8px; height: 44px; color: {{c.accent}}; text-decoration: none; font-size: 14px; font-weight: 700">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+        Add a goal
+      </a>
+
+      <h2 style="margin: 10px 0 0 0; padding-bottom: 6px; border-bottom: 1px solid {{c.line}}; font-size: 12px; font-weight: 700; color: {{c.muted}}; text-transform: uppercase; letter-spacing: 0.06em">Target</h2>
+      <a href="ProgressGoalEdit.dc.html" style="display: flex; flex-direction: column; gap: 6px; padding: 11px 0; color: {{c.text}}; text-decoration: none">
+        <div style="display: flex; align-items: center; gap: 10px">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{c.examLine}}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"></path></svg>
+          <span style="flex-grow: 1; font-size: 15px; font-weight: 700">HSK 4 by 21 December</span>
+          <span style="font-size: 13px; color: {{c.muted}}">24 days left</span>
+        </div>
+        <span style="display: block; height: 5px; border-radius: 3px; background: {{c.hair}}"><span style="display: block; height: 5px; border-radius: 3px; width: 81%; background: {{c.examLine}}"></span></span>
+        <span style="font-size: 13px; color: {{c.warnText}}">1,284 of 1,584 words · 13 new a day would make it</span>
+      </a>
+    </sc-if>
+  </main>
+
+  <dc-import name="TabBar" current="progress" theme="{{theme}}" hint-size="390px,84px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["day","night"],"default":"day"},"tab":{"editor":"enum","options":["Overview","Characters","Forecast","Goals"],"default":"Overview"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { tab: props.tab ?? 'Overview', range: 14, perDay: 10 };
+  }
+  renderVals() {
+    const theme = this.props.theme ?? 'day';
+    const night = theme === 'night';
+    const c = night
+      ? { page: '#201533', examLine: '#ffd166', good: '#7fd8b0', warnText: '#f0b878', soft: '#252446', line: '#1e579c', hair: 'rgba(174,187,219,0.16)', text: '#ffffff', muted: '#aebbdb', accent: '#0ce6f2', onAccent: '#201533', areaFill: 'rgba(12,230,242,0.12)', young: 'rgba(12,230,242,0.45)', mature: '#0ce6f2', newCards: 'transparent' }
+      : { page: '#ffffff', examLine: '#9a6a00', good: '#2e8b6f', warnText: '#9a5d10', soft: '#eef9fd', line: '#c6e2ee', hair: '#e8f3f8', text: '#201533', muted: '#4b4d73', accent: '#0077b3', onAccent: '#ffffff', areaFill: 'rgba(0,119,179,0.08)', young: 'rgba(0,119,179,0.42)', mature: '#0077b3', newCards: 'transparent' };
+    const tab = this.state.tab;
+    const tabs = ['Overview', 'Characters', 'Forecast', 'Goals'].map((label) => {
+      const on = tab === label;
+      return { label, selected: on ? 'true' : 'false', border: on ? c.accent : 'transparent', color: on ? c.accent : c.muted, weight: on ? 700 : 600, pick: () => this.setState({ tab: label }) };
+    });
+
+    // Overview: reviews per day (one series, so no legend: the title names it).
+    const rev = [38, 52, 0, 41, 66, 58, 30, 45, 61, 49, 0, 55, 72, 44, 39, 50, 63, 81, 47, 35, 0, 58, 66, 52, 44, 40, 61, 57, 49, 34];
+    const W = 340, H = 100, top = 20, max = 80;
+    const pts = rev.map((n, i) => [Math.round((i / (rev.length - 1)) * W), Math.round(top + (H - top) - (Math.min(n, max) / max) * (H - top - 10))]);
+    const line = pts.map(([x, y], i) => `${i ? 'L' : 'M'}${x} ${y}`).join(' ');
+    const area = `${line} L${W} ${H} L0 ${H} Z`;
+    const avg = 46;
+    const avgY = Math.round(top + (H - top) - (avg / max) * (H - top - 10));
+    const points = pts.map(([x, y], i) => ({ x, y, tip: `${30 - i} days ago: ${rev[i]} reviews` }));
+
+    // Categorical, fixed order (validated: blue, orange, aqua, yellow), direct-labelled with values.
+    const cat = night ? ['#338ced', '#e76624', '#00a888', '#d28e05'] : ['#0077b3', '#f47230', '#00b894', '#f2a600'];
+    const mins = [['Flashcards', 118], ['Reading', 64], ['Grammar', 28], ['Journal', 22]];
+    const total = mins.reduce((n, [, m]) => n + m, 0);
+    const fmt = (m) => m >= 60 ? `${Math.floor(m / 60)} h ${m % 60} min` : `${m} min`;
+    const areas = mins.map(([label, m], i) => ({
+      label, time: fmt(m), color: cat[i], w: `${(m / total) * 100}%`, tip: `${label}: ${fmt(m)}`,
+      radius: i === 0 ? '6px 0 0 6px' : i === mins.length - 1 ? '0 6px 6px 0' : '0'
+    }));
+
+    // Month: one hue, size and depth by share of the goal; a ring marks today.
+    const lv = [-2, -2, -2, -2, -2, 1, .8, 0, .6, 1, 1, .3, 0, .9, 1, .5, 1, .7, 0, 1, 1, .4, .9, 1, 0, .6, 1, 1, .8, -1, 1, .66, -3, -3, -3];
+    const month = lv.map((v, i) => {
+      if (v <= -2) return { size: '0px', fill: 'transparent', ring: 'none', tip: '' };
+      if (v === -1) return { size: '14px', fill: 'transparent', ring: `inset 0 0 0 1.5px ${c.muted}`, tip: 'Vacation' };
+      const today = i === 31;
+      return {
+        size: v === 0 ? '6px' : `${Math.round(10 + v * 12)}px`,
+        fill: v === 0 ? c.hair : (night ? `rgba(12,230,242,${0.3 + v * 0.7})` : `rgba(0,119,179,${0.25 + v * 0.75})`),
+        ring: today ? `0 0 0 2px ${c.page}, 0 0 0 3.5px ${c.accent}` : 'none',
+        tip: v === 0 ? 'No study' : `${Math.round(v * 100)}% of the goal`
+      };
+    });
+
+    // Characters: the mastery map in the water scale.
+    const ramp = night
+      ? ['rgba(12,230,242,0.14)', 'rgba(12,230,242,0.32)', 'rgba(12,230,242,0.55)', '#0ce6f2', '#e8fdff']
+      : ['rgba(0,119,179,0.12)', 'rgba(0,119,179,0.3)', 'rgba(0,119,179,0.55)', '#0077b3', '#203562'];
+    const chars = '的一是不了人我在有他这中大来上个国到说们为子和你地出道也时年得就那要下以生会自着去之过家学对可里后小么心多天而能好都然没日于起还发成事只作当想看文无开手十用主行方又如前所本见经头面公同三已老从动两长知民样现分将外但身些与高意进把法此实回二理美点月明其种声全工己话儿者向情部正名定女问力机给等几很业最间新什打便位因重被走电四第门相次东政海口使教西再平真听世气信北少关并内加化由却代军产入先山五太水万市眼体别处总才场师书比住员九笑性通目华报立马命张活难神数件安表原车白应路期叫死常提感金何更反合放做系计或司利受光王果亲界及今京务制解各任至清物台象记边共风战干接它许八特觉望直服毛林题建南度统色字请交爱让认算论百吃义科怎元社术结六功指思非流每青管夫连远资队跟带花快条院变联言权往展该领传近留红治决周保达办运武半候七必城父强步完革深区即求品士转量空甚众技轻程告江语英基派满式李息写呢识极令黄德收脸钱党倒未持取设始版双历越史商千片容研像找友孩站广改议形委早房音火际则首单据导影失拿网香似斯专石若兵弟谁校读志飞观争究包组造落视济喜离虽坐集编宝谈府拉黑且随格尽剑讲布杀微怕母调局根曾准团段终乐切级克精哪官示冷域读'.slice(0, 80).split('');
+    let seed = 7;
+    const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+    const counts = [0, 0, 0, 0, 0, 0];
+    const map = chars.map((ch, i) => {
+      const r = rnd();
+      const s = i < 40 ? (r < 0.45 ? 4 : r < 0.8 ? 3 : 2) : i < 62 ? (r < 0.3 ? 3 : r < 0.6 ? 2 : r < 0.85 ? 1 : 0) : (r < 0.25 ? 1 : r < 0.4 ? 0 : -1);
+      counts[s + 1]++;
+      const names = ['New', 'Learning', 'Young', 'Mature', 'Mastered'];
+      return {
+        ch, s, bg: s < 0 ? 'transparent' : ramp[s],
+        fg: s >= 3 ? (night ? '#201533' : '#ffffff') : s < 0 ? c.muted : c.text,
+        tip: s < 0 ? `${ch}: not studied` : `${ch}: ${names[s]}`
+      };
+    });
+    // Grouped by level: the glyph in text colour with a stage mark under it; not studied yet is a muted glyph with no mark.
+    const groupDefs = [['HSK 1', 300, 0, 30], ['HSK 2', 300, 30, 60], ['HSK 3', 300, 60, 80]];
+    const stageOf = map.map((m) => m.s);
+    const levelGroups = groupDefs.map(([name, total, from, to]) => {
+      const slice = map.slice(from, to);
+      const perStage = [0, 0, 0, 0, 0, 0];
+      slice.forEach((m) => perStage[m.s + 1]++);
+      const scaleUp = total / slice.length;
+      const done = Math.round((perStage[4] + perStage[5]) * scaleUp);
+      const order = [4, 3, 2, 1, 0, -1];
+      return {
+        name, total: String(total), done: String(done),
+        bar: order.map((st) => ({ w: `${(perStage[st + 1] / slice.length) * 100}%`, color: st < 0 ? c.hair : ramp[st] })),
+        chars: slice.map((m) => ({ ch: m.ch, tip: m.tip, fg: m.s < 0 ? c.muted : c.text, mark: m.s < 0 ? 'transparent' : ramp[Math.max(m.s, 1)] }))
+      };
+    });
+    const legend = [['Not yet', -1], ['New', 0], ['Learning', 1], ['Young', 2], ['Mature', 3], ['Mastered', 4]].map(([label, s]) => ({
+      label, n: String(counts[s + 1]), color: s < 0 ? 'transparent' : ramp[s], ring: s < 0 ? `inset 0 0 0 1.5px ${c.line}` : 'none'
+    }));
+
+    // Forecast: stacked mature/young/new, 2px gaps; the peak labelled, vacation days faded.
+    const range = this.state.range;
+    const perDay = this.state.perDay;
+    const dayNames = ['Thu', 'Fri', 'Sat', 'Sun', 'Mon', 'Tue', 'Wed'];
+    let fseed = 11;
+    const frnd = () => { fseed = (fseed * 1664525 + 1013904223) >>> 0; return fseed / 4294967296; };
+    const raw = Array.from({ length: 30 }, (_, i) => {
+      const decay = Math.max(0.35, 1 - i / 40);
+      return [Math.round((14 + frnd() * 18) * decay), Math.round((16 + frnd() * 20) * decay), perDay];
+    });
+    raw[0] = [22, 30, perDay]; raw[5] = [30, 31, perDay];
+    const vacation = new Set([9, 10]);
+    const examIdx = 24; // the target date from the study plan (#226), 24 days from today
+    const shown = raw.slice(0, range);
+    const totals = shown.map(([y, m, n], i) => vacation.has(i) ? 0 : y + m + n);
+    const peakIdx = totals.indexOf(Math.max(...totals));
+    const maxT = Math.max(...totals);
+    const scale = 130 / maxT;
+    const forecast = shown.map(([y, m, n], i) => {
+      const vac = vacation.has(i);
+      const dn = dayNames[i % 7];
+      return {
+        day: i === 0 ? (range > 14 ? 'T' : 'Today') : (range > 14 ? (i % 7 === 0 ? dn[0] : '') : dn[0]),
+        total: String(totals[i]), isPeak: i === peakIdx, isVacation: vac, opacity: vac ? 0.35 : 1,
+        tip: vac ? `${dn}: vacation, nothing due` : `${i === 0 ? 'Today' : dn}: ${m} mature, ${y} young, ${n} new (~${Math.round((y + m + n) * 0.35)} min)`,
+        youngH: vac ? '0px' : `${Math.round(y * scale)}px`, matureH: vac ? '0px' : `${Math.round(m * scale)}px`, newH: vac ? '0px' : `${Math.round(n * scale)}px`,
+        labelWeight: i === 0 ? 800 : 600, labelColor: i === 0 ? c.accent : c.muted,
+        isExam: i === examIdx
+      };
+    });
+    const sum = totals.reduce((a, b) => a + b, 0);
+    const avgDay = Math.round(sum / totals.filter((t) => t > 0).length);
+    const fmtMin = (n) => n >= 60 ? `${Math.floor(n / 60)} h ${n % 60} min` : `${n} min`;
+    const fcStats = [
+      { label: 'Today', value: String(totals[0]), sub: `~${Math.round(totals[0] * 0.35)} min` },
+      { label: 'Average', value: `${avgDay} a day`, sub: `↑ 12% on last week` },
+      { label: 'Busiest', value: String(maxT), sub: peakIdx === 0 ? 'today' : `${dayNames[peakIdx % 7]}${peakIdx > 6 ? ', next week' : ''}` }
+    ];
+    const ranges = [7, 14, 30].map((r) => ({
+      label: `${r} d`, checked: range === r ? 'true' : 'false', bg: range === r ? c.soft : 'transparent', fg: range === r ? c.accent : c.muted, weight: range === r ? 800 : 600,
+      pick: () => this.setState({ range: r })
+    }));
+    const areaSplit = [['Flashcards', 0.74], ['Drills', 0.17], ['Grammar', 0.09]];
+    const fcAreas = areaSplit.map(([label, f]) => ({ label, n: String(Math.round(sum * f)), time: fmtMin(Math.round(sum * f * 0.35)), w: `${f * 100}%` }));
+    const newOptions = [5, 10, 20, 30].map((n) => ({
+      label: String(n), checked: perDay === n ? 'true' : 'false', bg: perDay === n ? c.accent : c.soft, fg: perDay === n ? c.onAccent : c.muted, weight: perDay === n ? 800 : 600,
+      pick: () => this.setState({ perDay: n })
+    }));
+    const steady = Math.round(perDay * 4.6 + 6);
+    const projection = `At ${perDay} new a day, reviews settle around ${steady} a day (~${Math.round(steady * 0.35)} min) within a month, and HSK 3 is done in about ${Math.ceil(488 / perDay)} days.`;
+    const fcAria = `Reviews due per day for the next ${range} days; busiest ${maxT}` + (range > examIdx ? '; the HSK 4 exam is on day 24' : '');
+    // At this pace: the words still unknown up to HSK 4, learned at perDay a day.
+    const left = 300;
+    const daysNeeded = Math.ceil(left / perDay);
+    const diff = examIdx - daysNeeded;
+    const examDate = '21 December';
+    const examNote = diff >= 0 ? `On track: at ${perDay} new a day you know all HSK 4 words ${diff} days before.` : `Behind: at ${perDay} new a day you'd need ${-diff} more days. ${Math.ceil(left / examIdx)} a day would make it.`;
+    const examColor = diff >= 0 ? c.good : c.warnText;
+
+    const ringLen = 2 * Math.PI * 11.5;
+    const week = [1, 1, 0.6, 1, 0, 1, 0.68].map((v, i) => ({
+      day: ['T', 'F', 'S', 'S', 'M', 'T', 'W'][i],
+      dash: `${(v * ringLen).toFixed(1)} ${ringLen.toFixed(1)}`,
+      tip: `${['Thursday', 'Friday', 'Saturday', 'Sunday', 'Monday', 'Tuesday', 'Today'][i]}: ${Math.round(v * 100)}% of the main goal`
+    }));
+
+    // The donut: share of the chosen characters per stage (one hue, deep to light), a 2px gap between segments.
+    const shares = [['Mastered', 238], ['Mature', 174], ['Young', 121], ['Learning', 96], ['New', 41], ['Not yet', 230]];
+    const donutLen = 2 * Math.PI * 38;
+    const segColors = [ramp[4], ramp[3], ramp[2], ramp[1], ramp[0], c.hair];
+    let acc = 0;
+    const donut = shares.map(([label, n], i) => {
+      const len = (n / 900) * donutLen;
+      const d = { color: segColors[i], dash: `${Math.max(0, len - 2).toFixed(1)} ${donutLen.toFixed(1)}`, offset: (-acc).toFixed(1), tip: `${label}: ${n}` };
+      acc += len;
+      return d;
+    });
+    return {
+      theme, c, tabs, donut,
+      isOverview: tab === 'Overview', isChars: tab === 'Characters', isForecast: tab === 'Forecast', isGoals: tab === 'Goals',
+      stats: [{ value: '12 d', label: 'Streak' }, { value: '1,284', label: 'Words known' }, { value: '91%', label: 'Retention' }],
+      line, area, avgY, points, lastX: pts[pts.length - 1][0], lastY: pts[pts.length - 1][1],
+      areas, weekdays: ['M', 'T', 'W', 'T', 'F', 'S', 'S'], month,
+      map, legend, levelGroups, forecast, week, fcStats, ranges, fcAreas, newOptions, projection, fcAria, examDate, examNote, examColor, newPerDay: String(perDay), fcGap: range > 14 ? '2px' : '4px',
+      goals: [
+        { label: 'Read 20 minutes', value: '12 of 20 min', pct: '60%', valueColor: c.muted, valueWeight: 500 },
+        { label: '1 journal entry', value: 'Done', pct: '100%', valueColor: c.good, valueWeight: 700 }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

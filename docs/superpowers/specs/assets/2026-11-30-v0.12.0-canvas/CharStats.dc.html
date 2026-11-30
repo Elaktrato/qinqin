@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Character stats: 故</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&amp;family=Noto+Sans+SC:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: {{c.chrome}}; color: {{c.text}}; font-family: Figtree, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+  <header style="display: flex; align-items: center; gap: 4px; height: 60px; padding: 0 4px">
+    <a href="Character.dc.html" aria-label="Back to 故" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: {{c.text}}">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
+    </a>
+    <span style="display: flex; align-items: baseline; gap: 8px">
+      <span lang="zh-Hans" style="font-family: 'Noto Sans SC', sans-serif; font-size: 22px; font-weight: 700">故</span>
+      <span style="font-size: 17px; font-weight: 700">Stats</span>
+    </span>
+  </header>
+
+  <main style="flex-grow: 1; display: flex; flex-direction: column; gap: 10px; padding: 0 16px 16px 16px">
+    <section style="display: flex; align-items: center; gap: 16px; padding: 16px 4px; border-radius: 0; border-bottom: 1px solid {{c.raised}}; background: {{c.panel}}">
+      <svg width="88" height="88" viewBox="0 0 88 88" role="img" aria-label="Mastery 86 percent, mature">
+        <circle cx="44" cy="44" r="36" fill="none" stroke="{{c.raised}}" stroke-width="9"></circle>
+        <circle cx="44" cy="44" r="36" fill="none" stroke="{{c.accent}}" stroke-width="9" stroke-linecap="round" stroke-dasharray="194.5 226.2" transform="rotate(-90 44 44)"></circle>
+        <text x="44" y="50" text-anchor="middle" font-family="Figtree, sans-serif" font-size="20" font-weight="800" fill="{{c.text}}">86%</text>
+      </svg>
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <span style="align-self: flex-start; padding: 2px 10px; border-radius: 12px; border: 1.5px solid {{c.accent}}; color: {{c.accent}}; font-size: 13px; font-weight: 800">Mature</span>
+        <span style="font-size: 15px; color: {{c.muted}}">Next review in 4 days</span>
+        <span style="font-size: 15px; color: {{c.muted}}">First seen 3 March</span>
+      </div>
+    </section>
+
+    <section style="padding: 14px 4px; border-radius: 0; border-bottom: 1px solid {{c.raised}}; background: {{c.panel}}; display: flex; flex-direction: column; gap: 8px">
+      <div style="display: flex; justify-content: space-between; align-items: baseline">
+        <h2 style="margin: 0; font-size: 15px; font-weight: 800">Memory over time</h2>
+        <span style="font-size: 13px; color: {{c.muted}}">since March</span>
+      </div>
+      <svg width="326" height="96" viewBox="0 0 326 96" role="img" aria-label="Memory strength rose from 20 to 86 percent since March, with two dips after lapses">
+        <path d="M0 24H326M0 60H326" stroke="{{c.raised}}" stroke-width="1"></path>
+        <path d="{{area}}" fill="{{c.fill}}"></path>
+        <path d="{{line}}" fill="none" stroke="{{c.accent}}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"></path>
+        <sc-for list="{{lapses}}" as="l" hint-placeholder-count="2">
+          <circle cx="{{l.x}}" cy="{{l.y}}" r="4" fill="{{c.panel}}" stroke="{{c.bad}}" stroke-width="2"></circle>
+        </sc-for>
+      </svg>
+    </section>
+
+    <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+      <sc-for list="{{tiles}}" as="t" hint-placeholder-count="4">
+        <div style="padding: 10px 4px; border-radius: 18px; background: {{c.panel}}; display: flex; flex-direction: column; align-items: center; gap: 1px">
+          <span style="font-size: 18px; font-weight: 800">{{t.value}}</span>
+          <span style="font-size: 11px; font-weight: 600; color: {{c.muted}}">{{t.label}}</span>
+        </div>
+      </sc-for>
+    </div>
+
+    <section style="padding: 14px 4px; border-radius: 0; border-bottom: 1px solid {{c.raised}}; background: {{c.panel}}; display: flex; flex-direction: column; gap: 10px">
+      <h2 style="margin: 0; font-size: 15px; font-weight: 800">By card kind</h2>
+      <sc-for list="{{kinds}}" as="k" hint-placeholder-count="3">
+        <div style="display: grid; grid-template-columns: 96px 1fr 42px; align-items: center; gap: 10px">
+          <span style="font-size: 13px; font-weight: 700">{{k.label}}</span>
+          <span style="height: 8px; border-radius: 4px; background: {{c.raised}}"><span style="display: block; height: 8px; border-radius: 4px; width: {{k.pct}}; background: {{k.color}}"></span></span>
+          <span style="font-size: 13px; font-weight: 700; color: {{c.muted}}; text-align: right">{{k.pct}}</span>
+        </div>
+      </sc-for>
+    </section>
+
+    <section style="border-radius: 0; border-bottom: 1px solid {{c.raised}}; background: {{c.panel}}; overflow: hidden">
+      <h2 style="margin: 0; padding: 14px 16px 6px 16px; font-size: 15px; font-weight: 800">Words that carry it</h2>
+      <sc-for list="{{words}}" as="w" hint-placeholder-count="3">
+        <a href="Entry.dc.html" style="display: flex; align-items: center; gap: 12px; padding: 8px 16px; color: {{c.text}}; text-decoration: none">
+          <span lang="zh-Hans" style="min-width: 52px; font-family: 'Noto Sans SC', sans-serif; font-size: 19px">{{w.word}}</span>
+          <span style="flex-grow: 1; height: 8px; border-radius: 4px; background: {{c.raised}}"><span style="display: block; height: 8px; border-radius: 4px; width: {{w.pct}}; background: {{w.color}}"></span></span>
+          <span style="min-width: 64px; text-align: right; font-size: 12px; font-weight: 700; color: {{c.muted}}">{{w.stage}}</span>
+        </a>
+      </sc-for>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["day","night"],"default":"day"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const theme = this.props.theme ?? 'day';
+    const night = theme === 'night';
+    const c = night
+      ? { chrome: '#201533', panel: '#201533', raised: '#203562', text: '#ffffff', muted: '#aebbdb', accent: '#0ce6f2', fill: 'rgba(12,230,242,0.14)', bad: '#ff6b8b' }
+      : { chrome: '#ffffff', panel: '#ffffff', raised: '#eef6fa', text: '#201533', muted: '#4b4d73', accent: '#0077b3', fill: 'rgba(0,119,179,0.10)', bad: '#d2294f' };
+    // Memory strength samples (0–1), oldest first; lapses at indices 4 and 9.
+    const v = [0.2, 0.34, 0.45, 0.52, 0.3, 0.48, 0.6, 0.68, 0.74, 0.55, 0.7, 0.79, 0.83, 0.86];
+    const W = 326, H = 96, pad = 8;
+    const pts = v.map((y, i) => [Math.round((i / (v.length - 1)) * W), Math.round(H - pad - y * (H - 2 * pad))]);
+    const line = pts.map(([x, y], i) => `${i ? 'L' : 'M'}${x} ${y}`).join(' ');
+    const area = `${line} L${W} ${H} L0 ${H} Z`;
+    const lapses = [4, 9].map((i) => ({ x: pts[i][0], y: pts[i][1] }));
+    const ramp = night
+      ? ['rgba(12,230,242,0.36)', 'rgba(12,230,242,0.62)', '#0ce6f2', '#e8fdff']
+      : ['rgba(0,119,179,0.38)', 'rgba(0,119,179,0.65)', '#0077b3', '#203562'];
+    return {
+      theme, c, line, area, lapses,
+      tiles: [
+        { value: '42', label: 'reviews' },
+        { value: '2', label: 'lapses' },
+        { value: '93%', label: 'correct' },
+        { value: '6 m', label: 'time spent' }
+      ],
+      kinds: [
+        { label: 'Reading', pct: '95%', color: ramp[2] },
+        { label: 'Writing', pct: '100%', color: ramp[3] },
+        { label: 'Tone', pct: '81%', color: ramp[1] }
+      ],
+      words: [
+        { word: '故乡', pct: '88%', stage: 'Mature', color: ramp[2] },
+        { word: '故事', pct: '96%', stage: 'Mastered', color: ramp[3] },
+        { word: '故意', pct: '41%', stage: 'Learning', color: ramp[0] }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

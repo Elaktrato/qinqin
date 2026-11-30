@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Notifications</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+input::placeholder,textarea::placeholder{color:inherit;opacity:.55}
+@keyframes qq-ring{0%{transform:scale(.35);opacity:.7}100%{transform:scale(1.6);opacity:0}}
+@media (prefers-reduced-motion: reduce){.qq-ring{animation:none!important;opacity:.25}}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: {{c.page}}; color: {{c.text}}; font-family: Figtree, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+  <header style="display: flex; align-items: center; gap: 4px; height: 56px; padding: 0 4px; flex-shrink: 0">
+    <a href="Main.dc.html" aria-label="Back" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: {{c.text}}">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
+    </a>
+    <span style="flex-grow: 1; font-size: 17px; font-weight: 800">Notifications</span>
+    <button onClick="{{readAll}}" style="height: 44px; padding: 0 12px; border: none; background: transparent; color: {{c.accent}}; font: inherit; font-size: 14px; font-weight: 700">Mark all read</button>
+  </header>
+  <main style="flex-grow: 1; display: flex; flex-direction: column; padding: 0 20px 18px 20px">
+    <sc-for list="{{groups}}" as="g" hint-placeholder-count="2">
+      <h2 style="margin: 12px 0 0 0; padding-bottom: 8px; border-bottom: 1px solid {{c.line}}; font-size: 12px; font-weight: 700; color: {{c.muted}}; text-transform: uppercase; letter-spacing: 0.06em">{{g.label}}</h2>
+      <sc-for list="{{g.items}}" as="n" hint-placeholder-count="3">
+        <a href="{{n.href}}" style="position: relative; display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid {{c.hair}}; color: {{c.text}}; text-decoration: none">
+          <span style="flex-shrink: 0; width: 34px; height: 34px; border-radius: 17px; background: {{n.tint}}; color: {{n.ink}}; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800">{{n.initial}}</span>
+          <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 3px">
+            <span style="font-size: 14px; line-height: 1.4; font-weight: {{n.weight}}">{{n.text}}</span>
+            <span style="font-size: 12px; color: {{c.muted}}">{{n.when}}</span>
+            <sc-if value="{{n.request}}" hint-placeholder-val="{{ false }}">
+              <span style="display: flex; gap: 18px; margin-top: 4px; font-size: 14px; font-weight: 800"><span style="color: {{c.accent}}">Accept</span><span style="color: {{c.muted}}">Not now</span></span>
+            </sc-if>
+          </span>
+          <span aria-label="{{n.dotLabel}}" style="flex-shrink: 0; width: 8px; height: 8px; margin-top: 6px; border-radius: 4px; background: {{n.dot}}"></span>
+        </a>
+      </sc-for>
+    </sc-for>
+    <a href="SettingsNotify.dc.html" style="margin-top: auto; text-align: center; min-height: 44px; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; color: {{c.muted}}; text-decoration: none">Choose what you're told about</a>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["day","night"],"default":"day"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { read: false };
+  }
+  renderVals() {
+    const theme = this.props.theme ?? 'day';
+    const night = theme === 'night';
+    const c = night
+      ? { page: '#201533', line: '#1e579c', hair: 'rgba(174,187,219,0.16)', soft: '#252446', text: '#ffffff', muted: '#aebbdb', accent: '#0ce6f2', onAccent: '#201533', good: '#7fd8b0', bad: '#f08aa0', off: '#3a3960', logo: '/_blob/c9bf423820619c7122a04bfbbde2b1e4' }
+      : { page: '#ffffff', line: '#c6e2ee', hair: '#e8f3f8', soft: '#eef9fd', text: '#201533', muted: '#4b4d73', accent: '#0077b3', onAccent: '#ffffff', good: '#2e8b6f', bad: '#c8556a', off: '#d5e3ea', logo: '/_blob/68c350af79f6217a859763b9bba89a22' };
+    const sw = (key) => { const on = !!this.state[key]; return { checked: on ? 'true' : 'false', track: on ? c.accent : c.off, knob: on ? c.onAccent : c.page, side: on ? 'flex-end' : 'flex-start', toggle: () => this.setState({ [key]: !on }) }; };
+    const P = night
+      ? [['#203562', '#7ab8ff'], ['#3b2a66', '#b69cff'], ['#1d4a45', '#7fd8b0'], ['#4a1d3b', '#ff7ab8']]
+      : [['#cfe9f5', '#1e579c'], ['#e6dcfb', '#6b3fd6'], ['#d7f1e3', '#0b6b47'], ['#f8dceb', '#a3195f']];
+    const face = (initial, i) => ({ initial, tint: P[i % 4][0], ink: P[i % 4][1] });
+    const read = this.state.read;
+    const mk = ([initial, pi, text, when, href, unread, request]) => ({
+      ...face(initial, pi), text, when, href, request: !!request,
+      weight: unread && !read ? 700 : 500, dot: unread && !read ? c.accent : 'transparent', dotLabel: unread && !read ? 'Unread' : ''
+    });
+    return {
+      theme, c, readAll: () => this.setState({ read: true }),
+      groups: [
+        { label: 'Today', items: [
+          ['L', 3, 'Lena wants to be friends', '10 min ago', 'Profile.dc.html', true, true],
+          ['M', 1, 'Mei cheered your streak', '1 h ago', 'Profile.dc.html', true],
+          ['4', 0, '4 people upvoted your mnemonic for 故乡', '3 h ago', 'MnemonicsShared.dc.html', true],
+          ['E', 0, 'Announcement: the server updates on Sunday at 22:00, for about ten minutes', '5 h ago', 'Notifications.dc.html', true]
+        ].map(mk) },
+        { label: 'This week', items: [
+          ['A', 3, 'Ana replied to your comment on "Market words"', 'yesterday', 'DeckShared.dc.html'],
+          ['✓', 2, 'Your correction to 斤 in Wiktionary (Chinese) was accepted for everyone', '2 days ago', 'Entry.dc.html'],
+          ['B', 2, 'Book club: the challenge ends in 4 days. You\'re second.', '2 days ago', 'GroupPage.dc.html'],
+          ['✎', 0, 'Corrections are ready for "My weekend"', '3 days ago', 'Journal.dc.html']
+        ].map(mk) }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

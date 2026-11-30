@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Group: Book club</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+input::placeholder,textarea::placeholder{color:inherit;opacity:.55}
+@keyframes qq-ring{0%{transform:scale(.35);opacity:.7}100%{transform:scale(1.6);opacity:0}}
+@media (prefers-reduced-motion: reduce){.qq-ring{animation:none!important;opacity:.25}}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: {{c.page}}; color: {{c.text}}; font-family: Figtree, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+  <header style="display: flex; align-items: center; gap: 4px; height: 56px; padding: 0 4px; flex-shrink: 0">
+    <a href="CommunityGroups.dc.html" aria-label="Back" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: {{c.text}}">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
+    </a>
+    <span style="flex-grow: 1; font-size: 17px; font-weight: 800"></span>
+    <a href="GroupManage.dc.html" style="height: 44px; padding: 0 12px; display: flex; align-items: center; color: {{c.accent}}; font-size: 14px; font-weight: 700; text-decoration: none">Manage</a>
+  </header>
+  <main style="flex-grow: 1; display: flex; flex-direction: column; padding: 0 20px 18px 20px">
+    <span style="font-size: 26px; font-weight: 800">Book club</span>
+    <span style="margin-top: 2px; font-size: 14px; color: {{c.muted}}">6 members · join with the invite link · you're an admin</span>
+    <div style="display: flex; align-items: center; gap: 12px; margin-top: 14px">
+      <div style="display: flex">
+        <sc-for list="{{faces}}" as="f" hint-placeholder-count="5"><span style="width: 32px; height: 32px; margin-right: -6px; border-radius: 16px; border: 2px solid {{c.page}}; background: {{f.tint}}; color: {{f.ink}}; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800">{{f.initial}}</span></sc-for>
+      </div>
+      <span style="flex-grow: 1"></span>
+      <button onClick="{{copy}}" style="height: 40px; padding: 0 14px; border-radius: 14px; border: 1.5px solid {{c.line}}; background: transparent; color: {{c.text}}; font: inherit; font-size: 14px; font-weight: 700">{{copyText}}</button>
+    </div>
+
+    <div role="tablist" aria-label="Book club" style="display: flex; gap: 22px; margin-top: 18px; border-bottom: 1px solid {{c.line}}">
+      <sc-for list="{{tabs}}" as="t" hint-placeholder-count="3">
+        <button role="tab" aria-selected="{{t.selected}}" onClick="{{t.pick}}" style="height: 44px; padding: 0; margin-bottom: -1px; border: none; border-bottom: 2.5px solid {{t.border}}; background: transparent; color: {{t.color}}; font: inherit; font-size: 15px; font-weight: {{t.weight}}">{{t.label}}</button>
+      </sc-for>
+    </div>
+
+    <sc-if value="{{isNow}}" hint-placeholder-val="{{ true }}">
+      <div style="display: flex; justify-content: space-between; align-items: baseline; margin-top: 16px"><span style="font-size: 16px; font-weight: 800">Reach unit 5 together</span><span style="font-size: 13px; color: {{c.muted}}">4 days left</span></div>
+      <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 12px">
+        <sc-for list="{{race}}" as="m" hint-placeholder-count="4">
+          <div style="display: flex; align-items: center; gap: 12px">
+            <span style="width: 28px; height: 28px; border-radius: 14px; background: {{m.tint}}; color: {{m.ink}}; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800">{{m.initial}}</span>
+            <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 5px">
+              <span style="display: flex; justify-content: space-between; font-size: 13px"><b>{{m.name}}</b><span style="color: {{c.muted}}">{{m.where}}</span></span>
+              <span style="display: block; height: 4px; border-radius: 2px; background: {{c.hair}}"><span style="display: block; height: 4px; border-radius: 2px; width: {{m.pct}}; background: {{c.accent}}"></span></span>
+            </span>
+          </div>
+        </sc-for>
+      </div>
+      <h2 style="margin: 20px 0 0 0; padding-bottom: 8px; border-bottom: 1px solid {{c.line}}; font-size: 12px; font-weight: 700; color: {{c.muted}}; text-transform: uppercase; letter-spacing: 0.06em">Reading together</h2>
+      <a href="Reader.dc.html" style="display: flex; align-items: center; gap: 12px; padding: 12px 0; color: {{c.text}}; text-decoration: none">
+        <span lang="zh-Hans" style="width: 40px; height: 54px; border-radius: 6px; background: {{c.soft}}; color: {{c.accent}}; display: flex; align-items: center; justify-content: center; font-family: 'Noto Sans SC', sans-serif; font-size: 18px">活</span>
+        <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px"><span lang="zh-Hans" style="font-size: 15px; font-weight: 700">活着</span><span style="font-size: 12px; color: {{c.muted}}">Chapter 3 this week · you're on page 41</span></span>
+      </a>
+      <h2 style="margin: 20px 0 0 0; padding-bottom: 8px; border-bottom: 1px solid {{c.line}}; font-size: 12px; font-weight: 700; color: {{c.muted}}; text-transform: uppercase; letter-spacing: 0.06em">Latest</h2>
+      <sc-for list="{{feed}}" as="e" hint-placeholder-count="2">
+        <span style="padding: 10px 0 0 0; font-size: 14px; line-height: 1.4"><b>{{e.who}}</b> {{e.what}} <span style="color: {{c.muted}}">· {{e.when}}</span></span>
+      </sc-for>
+    </sc-if>
+    <sc-if value="{{isShared}}" hint-placeholder-val="{{ false }}">
+      <sc-for list="{{shared}}" as="d" hint-placeholder-count="3">
+        <a href="DeckShared.dc.html" style="display: flex; flex-direction: column; gap: 2px; padding: 12px 0; border-bottom: 1px solid {{c.hair}}; color: {{c.text}}; text-decoration: none"><span style="font-size: 15px; font-weight: 700">{{d.name}}</span><span style="font-size: 12px; color: {{c.muted}}">{{d.meta}}</span></a>
+      </sc-for>
+    </sc-if>
+    <sc-if value="{{isPeople}}" hint-placeholder-val="{{ false }}">
+      <sc-for list="{{people}}" as="m" hint-placeholder-count="6">
+        <a href="Profile.dc.html" style="display: flex; align-items: center; gap: 12px; min-height: 54px; border-bottom: 1px solid {{c.hair}}; color: {{c.text}}; text-decoration: none">
+          <span style="width: 32px; height: 32px; border-radius: 16px; background: {{m.tint}}; color: {{m.ink}}; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800">{{m.initial}}</span>
+          <span style="flex-grow: 1; font-size: 15px; font-weight: 600">{{m.name}}</span>
+          <span style="font-size: 13px; color: {{c.muted}}">{{m.role}}</span>
+        </a>
+      </sc-for>
+    </sc-if>
+
+    <a href="ChallengeNew.dc.html" style="margin-top: auto; display: flex; align-items: center; justify-content: center; gap: 8px; height: 48px; border-radius: 16px; border: 1.5px solid {{c.line}}; color: {{c.text}}; text-decoration: none; font-size: 15px; font-weight: 700"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Start a challenge</a>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["day","night"],"default":"day"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { tab: 'Now', copied: false };
+  }
+  renderVals() {
+    const theme = this.props.theme ?? 'day';
+    const night = theme === 'night';
+    const c = night
+      ? { page: '#201533', line: '#1e579c', hair: 'rgba(174,187,219,0.16)', soft: '#252446', text: '#ffffff', muted: '#aebbdb', accent: '#0ce6f2', onAccent: '#201533', good: '#7fd8b0', bad: '#f08aa0', off: '#3a3960', logo: '/_blob/c9bf423820619c7122a04bfbbde2b1e4' }
+      : { page: '#ffffff', line: '#c6e2ee', hair: '#e8f3f8', soft: '#eef9fd', text: '#201533', muted: '#4b4d73', accent: '#0077b3', onAccent: '#ffffff', good: '#2e8b6f', bad: '#c8556a', off: '#d5e3ea', logo: '/_blob/68c350af79f6217a859763b9bba89a22' };
+    const sw = (key) => { const on = !!this.state[key]; return { checked: on ? 'true' : 'false', track: on ? c.accent : c.off, knob: on ? c.onAccent : c.page, side: on ? 'flex-end' : 'flex-start', toggle: () => this.setState({ [key]: !on }) }; };
+    const P = night
+      ? [['#203562', '#7ab8ff'], ['#3b2a66', '#b69cff'], ['#1d4a45', '#7fd8b0'], ['#4a1d3b', '#ff7ab8']]
+      : [['#cfe9f5', '#1e579c'], ['#e6dcfb', '#6b3fd6'], ['#d7f1e3', '#0b6b47'], ['#f8dceb', '#a3195f']];
+    const face = (initial, i) => ({ initial, tint: P[i % 4][0], ink: P[i % 4][1] });
+    const tab = this.state.tab;
+    const names = ['Elak', 'Mei', 'Jonas', 'Ana', 'Lena', 'Tomás'];
+    return {
+      theme, c, faces: names.slice(0, 5).map((n, i) => face(n[0], i)),
+      copyText: this.state.copied ? 'Link copied' : 'Invite', copy: () => this.setState({ copied: true }),
+      tabs: ['Now', 'Shared', 'Members'].map((label) => { const on = tab === label; return { label, selected: on ? 'true' : 'false', border: on ? c.accent : 'transparent', color: on ? c.accent : c.muted, weight: on ? 700 : 600, pick: () => this.setState({ tab: label }) }; }),
+      isNow: tab === 'Now', isShared: tab === 'Shared', isPeople: tab === 'Members',
+      race: [['Mei', 'unit 5 · done', '100%'], ['Elak', 'unit 4, lesson 6', '82%'], ['Jonas', 'unit 4, lesson 2', '64%'], ['Ana', 'unit 3', '40%']].map(([name, where, pct], i) => ({ ...face(name[0], [1, 0, 2, 3][i]), name, where, pct })),
+      feed: [['Ana', 'shared the deck "Market words"', 'yesterday'], ['Jonas', 'finished chapter 2 of 活着', '2 days ago']].map(([who, what, when]) => ({ who, what, when })),
+      shared: [['Market words', 'Deck · Ana · 84 words · ★ 4.8'], ['活着 vocabulary, ch. 1–3', 'Deck · Mei · 210 words · ★ 4.9'], ['活着', 'Book · Mei · 12 chapters']].map(([name, meta]) => ({ name, meta })),
+      people: names.map((name, i) => ({ ...face(name[0], i), name: i === 0 ? 'Elak (you)' : name, role: i < 3 ? 'Admin' : i === 5 ? 'Asked to join' : 'Member' }))
+    };
+  }
+}
+</script>
+</body>
+</html>

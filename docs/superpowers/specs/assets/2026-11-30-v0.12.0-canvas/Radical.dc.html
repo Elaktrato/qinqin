@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Radical: 攵</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&amp;family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Serif+SC:wght@500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: {{c.chrome}}; color: {{c.text}}; font-family: Figtree, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+  <header style="display: flex; align-items: center; gap: 4px; height: 60px; padding: 0 4px">
+    <a href="Character.dc.html" aria-label="Back to 故" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: {{c.text}}">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
+    </a>
+    <span lang="zh-Hans" style="flex-grow: 1; display: flex; align-items: baseline; gap: 8px">
+      <span style="font-family: 'Noto Sans SC', sans-serif; font-size: 22px; font-weight: 700">攵</span>
+      <span style="font-size: 14px; color: {{c.muted}}">part of 故</span>
+    </span>
+  </header>
+
+  <main style="flex-grow: 1; display: flex; flex-direction: column; gap: 10px; padding: 0 16px 16px 16px">
+    <section style="display: grid; grid-template-columns: 150px 1fr; gap: 10px">
+      <div style="position: relative; height: 150px; border-radius: 28px; background: {{c.raised}}; display: flex; align-items: center; justify-content: center">
+        <svg width="126" height="126" viewBox="0 0 126 126" aria-hidden="true" style="position: absolute"><path d="M63 6V120M6 63H120" stroke="{{c.grid}}" stroke-width="1" stroke-dasharray="3 5"></path></svg>
+        <span lang="zh-Hans" style="position: relative; font-family: 'Noto Serif SC', serif; font-size: 100px; font-weight: 500; line-height: 1">攵</span>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px">
+        <sc-for list="{{facts}}" as="f" hint-placeholder-count="4">
+          <div style="display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 1px; border-radius: 16px; background: {{c.panel}}">
+            <span lang="zh-Hans" style="font-size: 16px; font-weight: 800">{{f.value}}</span>
+            <span style="font-size: 11px; font-weight: 600; color: {{c.muted}}">{{f.label}}</span>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <section style="display: flex; flex-direction: column; border-radius: 0; border-bottom: 1px solid {{c.raised}}; background: {{c.panel}}; overflow: hidden">
+      <sc-for list="{{rows}}" as="r" hint-placeholder-count="3">
+        <div style="display: grid; grid-template-columns: 78px 1fr; align-items: center; gap: 8px; min-height: 48px; padding: 0 14px; border-bottom: 1px solid {{c.raised}}">
+          <span style="font-size: 12px; font-weight: 700; color: {{c.muted}}; text-transform: uppercase; letter-spacing: 0.04em">{{r.label}}</span>
+          <span lang="{{r.lang}}" style="font-size: 16px; font-weight: 600">{{r.text}}</span>
+        </div>
+      </sc-for>
+    </section>
+
+    <section style="padding: 14px 4px; border-radius: 0; border-bottom: 1px solid {{c.raised}}; background: {{c.panel}}; display: flex; flex-direction: column; gap: 12px">
+      <div style="display: flex; justify-content: space-between; align-items: baseline">
+        <h2 style="margin: 0; font-size: 15px; font-weight: 800">Characters with 攵</h2>
+        <span style="font-size: 13px; color: {{c.muted}}">yours first</span>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); row-gap: 6px">
+        <sc-for list="{{chars}}" as="k" hint-placeholder-count="15">
+          <a href="Character.dc.html" lang="zh-Hans" aria-label="{{k.aria}}" title="{{k.aria}}" style="height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: {{k.fg}}; text-decoration: none; font-family: 'Noto Sans SC', sans-serif; font-size: 26px; font-weight: {{k.weight}}">
+            <span style="line-height: 1">{{k.glyph}}</span>
+            <span style="width: 18px; height: 3px; border-radius: 2px; background: {{k.mark}}"></span>
+          </a>
+        </sc-for>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 6px 14px">
+        <sc-for list="{{legend}}" as="l" hint-placeholder-count="5">
+          <span style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: {{c.muted}}"><span style="width: 14px; height: 3px; border-radius: 2px; background: {{l.color}}"></span>{{l.label}}</span>
+        </sc-for>
+      </div>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["day","night"],"default":"day"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const theme = this.props.theme ?? 'day';
+    const night = theme === 'night';
+    const c = night
+      ? { chrome: '#201533', panel: '#201533', raised: '#203562', line: '#1e579c', text: '#ffffff', muted: '#aebbdb', accent: '#0ce6f2', grid: 'rgba(255,255,255,0.14)' }
+      : { chrome: '#ffffff', panel: '#ffffff', raised: '#eef6fa', line: '#c6e2ee', text: '#201533', muted: '#4b4d73', accent: '#0077b3', grid: 'rgba(32,21,51,0.14)' };
+    // Same water scale and marks as the character map on Progress.
+    const ramp = night
+      ? ['rgba(12,230,242,0.14)', 'rgba(12,230,242,0.32)', 'rgba(12,230,242,0.55)', '#0ce6f2', '#e8fdff']
+      : ['rgba(0,119,179,0.12)', 'rgba(0,119,179,0.3)', 'rgba(0,119,179,0.55)', '#0077b3', '#203562'];
+    // Stage per character: -1 not studied, else 0..4 (New..Mastered), shown in the water scale.
+    const list = [['故', 3], ['教', 4], ['数', 2], ['放', 3], ['收', 1], ['改', 2], ['政', 0], ['敢', 1], ['散', -1], ['敬', -1], ['救', -1], ['效', -1], ['敌', -1], ['败', -1], ['致', -1]];
+    return {
+      theme, c,
+      facts: [
+        { value: '#66', label: 'Kangxi radical' },
+        { value: '4', label: 'Strokes' },
+        { value: '攴', label: 'Full form' },
+        { value: '312', label: 'Characters' }
+      ],
+      rows: [
+        { label: 'Meaning', text: 'tap, strike; action', lang: 'en' },
+        { label: 'Name', text: '反文旁 fǎnwénpáng', lang: 'zh-Hans' },
+        { label: 'Position', text: 'right side', lang: 'en' }
+      ],
+      chars: list.map(([glyph, s]) => ({
+        glyph,
+        aria: (s < 0 ? `${glyph}, not studied` : `${glyph}, ${['new', 'learning', 'young', 'mature', 'mastered'][s]}`) + (glyph === '故' ? ', the character you came from' : ''),
+        fg: glyph === '故' ? c.accent : s < 0 ? c.muted : c.text,
+        weight: glyph === '故' ? 700 : 500,
+        mark: s < 0 ? 'transparent' : ramp[Math.max(s, 1)]
+      })),
+      legend: [['New or learning', 1], ['Young', 2], ['Mature', 3], ['Mastered', 4]].map(([label, s]) => ({ label, color: ramp[s] }))
+    };
+  }
+}
+</script>
+</body>
+</html>

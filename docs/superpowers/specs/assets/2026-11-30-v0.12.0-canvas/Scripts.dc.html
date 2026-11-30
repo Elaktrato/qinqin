@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Scripts: hiragana</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&amp;family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Sans+JP:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+input::placeholder,textarea::placeholder{color:inherit;opacity:.55}
+@keyframes qq-ring{0%{transform:scale(.35);opacity:.7}100%{transform:scale(1.6);opacity:0}}
+@media (prefers-reduced-motion: reduce){.qq-ring{animation:none!important;opacity:.25}}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: {{c.page}}; color: {{c.text}}; font-family: Figtree, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+  <header style="display: flex; align-items: center; gap: 4px; height: 56px; padding: 0 4px; flex-shrink: 0">
+    <a href="Study.dc.html" aria-label="Back" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: {{c.text}}">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
+    </a>
+    <span style="flex-grow: 1; font-size: 17px; font-weight: 800">Scripts</span>
+    <span aria-label="Workspace: Japanese" style="font-size: 22px; padding: 0 12px">🇯🇵</span>
+  </header>
+  <main style="flex-grow: 1; display: flex; flex-direction: column; padding: 0 20px 18px 20px">
+    <div role="tablist" aria-label="Script" style="display: flex; gap: 22px; border-bottom: 1px solid {{c.line}}; ">
+      <sc-for list="{{scripts}}" as="t" hint-placeholder-count="3">
+        <button role="tab" aria-selected="{{t.selected}}" onClick="{{t.pick}}" style="height: 44px; padding: 0; margin-bottom: -1px; border: none; border-bottom: 2.5px solid {{t.border}}; background: transparent; color: {{t.color}}; font: inherit; font-size: 15px; font-weight: {{t.weight}}">{{t.label}}</button>
+      </sc-for>
+    </div>
+    <div style="display: flex; justify-content: space-between; align-items: baseline; margin-top: 14px"><span style="font-size: 15px; font-weight: 800">{{known}} of 46 known</span><span style="font-size: 13px; color: {{c.muted}}">Tap one to hear it and see its strokes</span></div>
+    <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); row-gap: 2px; margin-top: 10px">
+      <sc-for list="{{cells}}" as="k" hint-placeholder-count="46">
+        <a href="CardWriting.dc.html" lang="ja" title="{{k.tip}}" style="height: 50px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; color: {{k.fg}}; text-decoration: none">
+          <span style="font-family: 'Noto Sans JP', sans-serif; font-size: 21px; line-height: 1">{{k.ch}}</span>
+          <span style="font-size: 10px; color: {{c.muted}}">{{k.ro}}</span>
+          <span style="width: 14px; height: 3px; border-radius: 2px; background: {{k.mark}}"></span>
+        </a>
+      </sc-for>
+    </div>
+    <div style="margin-top: auto; display: flex; gap: 12px">
+      <a href="CardWriting.dc.html" style="flex-grow: 1; display: flex; align-items: center; justify-content: center; height: 48px; border-radius: 16px; background: {{c.accent}}; color: {{c.onAccent}}; text-decoration: none; font-size: 15px; font-weight: 700">Write 8 due</a>
+      <a href="CardListening.dc.html" style="flex-grow: 1; display: flex; align-items: center; justify-content: center; height: 48px; border-radius: 16px; border: 1.5px solid {{c.line}}; color: {{c.text}}; text-decoration: none; font-size: 15px; font-weight: 700">Read and hear</a>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["day","night"],"default":"day"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { script: 'Hiragana' };
+  }
+  renderVals() {
+    const theme = this.props.theme ?? 'day';
+    const night = theme === 'night';
+    const c = night
+      ? { page: '#201533', line: '#1e579c', hair: 'rgba(174,187,219,0.16)', soft: '#252446', text: '#ffffff', muted: '#aebbdb', accent: '#0ce6f2', onAccent: '#201533', good: '#7fd8b0', bad: '#f08aa0', off: '#3a3960', logo: '/_blob/c9bf423820619c7122a04bfbbde2b1e4' }
+      : { page: '#ffffff', line: '#c6e2ee', hair: '#e8f3f8', soft: '#eef9fd', text: '#201533', muted: '#4b4d73', accent: '#0077b3', onAccent: '#ffffff', good: '#2e8b6f', bad: '#c8556a', off: '#d5e3ea', logo: '/_blob/68c350af79f6217a859763b9bba89a22' };
+    const sw = (key) => { const on = !!this.state[key]; return { checked: on ? 'true' : 'false', track: on ? c.accent : c.off, knob: on ? c.onAccent : c.page, side: on ? 'flex-end' : 'flex-start', toggle: () => this.setState({ [key]: !on }) }; };
+    const ramp = night
+      ? ['rgba(12,230,242,0.14)', 'rgba(12,230,242,0.32)', 'rgba(12,230,242,0.55)', '#0ce6f2', '#e8fdff']
+      : ['rgba(0,119,179,0.12)', 'rgba(0,119,179,0.3)', 'rgba(0,119,179,0.55)', '#0077b3', '#203562'];
+    const mark = (s) => (s < 0 ? 'transparent' : ramp[Math.max(s, 1)]);
+    const STAGE = ['New', 'Learning', 'Young', 'Mature', 'Mastered'];
+    const tabsOf = (labels, cur, key) => labels.map((label) => { const on = cur === label; return { label, selected: on ? 'true' : 'false', border: on ? c.accent : 'transparent', color: on ? c.accent : c.muted, weight: on ? 700 : 600, pick: () => this.setState({ [key]: label }) }; });
+    const radio = (on) => ({ checked: on ? 'true' : 'false', ring: on ? c.accent : c.line, dot: on ? c.accent : 'transparent', weight: on ? 700 : 500 });
+    const kana = "\u3042\u3044\u3046\u3048\u304a\u304b\u304d\u304f\u3051\u3053\u3055\u3057\u3059\u305b\u305d\u305f\u3061\u3064\u3066\u3068\u306a\u306b\u306c\u306d\u306e\u306f\u3072\u3075\u3078\u307b\u307e\u307f\u3080\u3081\u3082\u3084\u3086\u3088\u3089\u308a\u308b\u308c\u308d\u308f\u3092\u3093".split('');
+    const ro = 'a i u e o ka ki ku ke ko sa shi su se so ta chi tsu te to na ni nu ne no ha hi fu he ho ma mi mu me mo ya yu yo ra ri ru re ro wa wo n'.split(' ');
+    const stage = (i) => (i < 20 ? 4 : i < 30 ? 3 : i < 36 ? 2 : i < 40 ? 1 : -1);
+    return {
+      theme, c, scripts: tabsOf(['Hiragana', 'Katakana'], this.state.script, 'script'),
+      known: String(kana.filter((_, i) => stage(i) >= 3).length),
+      cells: kana.map((ch, i) => { const s = stage(i); return { ch, ro: ro[i], mark: mark(s), fg: s < 0 ? c.muted : c.text, tip: s < 0 ? `${ch}: not yet` : `${ch}: ${STAGE[s]}` }; })
+    };
+  }
+}
+</script>
+</body>
+</html>
