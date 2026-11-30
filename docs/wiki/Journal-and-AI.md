@@ -90,6 +90,24 @@ Only when you press an AI button, and only to the active provider: the entry tex
 
 30 provider calls per user and rolling hour across all providers (checking a key, a repeated request, every conversation turn and every generation of AI examples count), one AI call in flight per user, 5,000 characters per review, 1,000 characters per conversation message, 50 messages per conversation, 20 open conversations per workspace, 10 MiB and 25 megapixels per photo, at most 10 pending photos and 30 uploads per user and hour, 60 offline reads per user and hour, replies capped at 8 MiB and 150 seconds per call. When the hourly limit is used up the page says "You have used all AI calls for this hour. Try again in …".
 
+## AI voices
+
+An optional voice for words and sentences that have no recording, made by your own provider with your own key (**off
+by default**). Switch it on per workspace in Settings → Workspaces → Audio → **AI voice**, choose the provider (OpenAI
+or Google Gemini, when you hold a working key for one; the active provider of the journal can be another), the voice,
+the model and the speed, and **Listen** to a sample. It then speaks every play button without a recording, listening
+and dictation cards, course lessons and read aloud in the reader; a recording from an audio pack always plays first,
+and the device voice takes over when the AI voice fails, is offline or hits its limit (the page says so once).
+
+- **Sent:** only the text being spoken (with the model and the voice); nothing else about you or your study.
+- **Kept:** each clip is made once and stored on your server for your own use, up to 200 MB per account; the clips
+  played least recently are removed first. **Clear AI audio** empties it. AI audio is not in server backups or
+  exports, never shared or bundled, and is deleted with your account.
+- **Limits:** 200 new clips per rolling hour (separate from the 30 calls above; clips already stored are free), one
+  at a time, 300 characters per clip.
+- The voices are marked as AI in Settings and on the Sources page. The model ids and voices are marked
+  `UNVERIFIED 2026-11-30` in `registry.go` until the owner's real-key run (#301).
+
 ## Provider notes
 
 The code marks these as unverified against the providers' own documentation (`UNVERIFIED 2026-11-15` in `server/internal/ai/registry.go`): the REST field Gemini uses for the JSON schema, whether `mistral-small-latest` and `openrouter/auto` read photos, and whether Mistral accepts the OpenAI-style image object (its docs show a plain string). If a provider misbehaves, try another or report it. The owner's real-key checklist, with the documentation pages checked on 2026-11-15, is in `docs/superpowers/handoffs/2026-11-15-ai-providers-handoff.md`.

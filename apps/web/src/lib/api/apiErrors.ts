@@ -101,6 +101,7 @@ export const API_ERROR_KEYS: Readonly<Record<string, MessageKey>> = {
 	invalid_key: 'apiError.invalidKey',
 	no_access: 'apiError.noAccess',
 	no_vision: 'apiError.noVision',
+	no_speech: 'apiError.noSpeech',
 	unknown_provider: 'apiError.unknownProvider',
 	endpoint_blocked: 'apiError.endpointBlocked',
 	invalid_endpoint: 'apiError.invalidEndpoint',

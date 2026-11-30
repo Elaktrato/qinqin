@@ -1,0 +1,116 @@
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import type { AiStatus, ProviderInfo } from '$lib/api/ai';
+
+vi.mock('$lib/api/ai', () => ({
+	getAiStatus: vi.fn(),
+	getAiProviders: vi.fn(),
+	getSpeechUsage: vi.fn(),
+	clearSpeech: vi.fn(),
+	fetchSpeech: vi.fn()
+}));
+
+import * as ai from '$lib/api/ai';
+import { testContext, type TestContext } from '$lib/testing/context';
+import AiVoiceSettings from './AiVoiceSettings.svelte';
+
+// #301: Settings → Workspaces → Audio → AI voice.
+
+const m = vi.mocked(ai);
+
+const speech = {
+	defaultModel: 'gpt-4o-mini-tts',
+	models: [{ id: 'gpt-4o-mini-tts', label: 'GPT-4o mini TTS' }, { id: 'tts-1', label: 'TTS-1' }],
+	defaultVoice: 'coral',
+	voices: [{ id: 'coral', label: 'Coral' }, { id: 'nova', label: 'Nova' }]
+};
+const prov = (id: string, name: string, withSpeech: boolean): ProviderInfo => ({
+	id, name, kind: 'openai', custom: false, keyRequired: true, defaultModel: 'm', models: [], structured: 'json_schema', vision: true,
+	...(withSpeech ? { speech } : {})
+});
+
+function status(keys: string[]): AiStatus {
+	return {
+		secret: 'ok', provider: '', fake: false, key: null, active: null, models: [], available: true, reason: '',
+		keys: keys.map((provider) => ({ provider, hint: '…1234', model: 'm', state: 'ok' as const, createdAt: '' })),
+		usage: { callsLastHour: 0, limitPerHour: 30, inputTokens: 0, outputTokens: 0 }
+	};
+}
+
+let ctx: TestContext;
+beforeEach(() => {
+	ctx = testContext();
+	m.getAiProviders.mockResolvedValue({ providers: [prov('anthropic', 'Anthropic', false), prov('openai', 'OpenAI', true), prov('gemini', 'Google Gemini', true)], canManageCustom: false, privateAllowed: false });
+	m.getSpeechUsage.mockResolvedValue({ bytes: 3_200_000, clips: 12, capBytes: 200_000_000 });
+	m.clearSpeech.mockResolvedValue(undefined);
+});
+afterEach(() => {
+	cleanup();
+	vi.clearAllMocks();
+});
+
+function setup(settings: Record<string, unknown>, keys: string[]) {
+	m.getAiStatus.mockResolvedValue(status(keys));
+	const onChange = vi.fn(async () => undefined);
+	const view = render(AiVoiceSettings, { props: { settings, language: 'zh', onChange }, context: ctx.context });
+	return { onChange, ...view };
+}
+
+describe('AiVoiceSettings', () => {
+	it('is off by default; switching on chooses the first provider with voices the learner has a key for', async () => {
+		const { onChange } = setup({}, ['anthropic', 'gemini']);
+		const box = await screen.findByRole('checkbox', { name: 'Use an AI voice where there is no recording' });
+		await waitFor(() => expect((box as HTMLInputElement).disabled).toBe(false));
+		expect((box as HTMLInputElement).checked).toBe(false);
+		expect(screen.queryByRole('combobox', { name: 'Provider' })).toBeNull();
+		await fireEvent.click(box);
+		expect(onChange).toHaveBeenCalledWith({ aiVoice: { enabled: true, provider: 'gemini' } });
+	});
+
+	it('says what is sent and kept, and offers provider, voice, model, speed and a sample', async () => {
+		setup({ aiVoice: { enabled: true, provider: 'openai', voice: 'nova' } }, ['openai', 'gemini']);
+		const providerBox = await screen.findByRole('combobox', { name: 'Provider' });
+		expect((providerBox as HTMLSelectElement).value).toBe('openai');
+		expect((screen.getByRole('combobox', { name: 'Voice' }) as HTMLSelectElement).value).toBe('nova');
+		expect((screen.getByRole('combobox', { name: 'Model' }) as HTMLSelectElement).value).toBe('gpt-4o-mini-tts');
+		expect((screen.getByRole('combobox', { name: 'Speed' }) as HTMLSelectElement).value).toBe('1');
+		expect(screen.getByRole('button', { name: 'Listen' })).toBeTruthy();
+		expect(screen.getByText(/Only the text to be spoken is sent to OpenAI/)).toBeTruthy();
+		expect(screen.getByText(/up to 200 MB/)).toBeTruthy();
+		expect(screen.getByText(/Made by AI/)).toBeTruthy();
+		expect(await screen.findByText('AI audio stored on this server for your account: 3.2 MB of 200 MB')).toBeTruthy();
+	});
+
+	it('a new provider starts from its default model and voice', async () => {
+		const { onChange } = setup({ aiVoice: { enabled: true, provider: 'openai', voice: 'nova' } }, ['openai', 'gemini']);
+		const providerBox = await screen.findByRole('combobox', { name: 'Provider' });
+		await fireEvent.change(providerBox, { target: { value: 'gemini' } });
+		expect(onChange).toHaveBeenCalledWith({ aiVoice: { provider: 'gemini', model: '', voice: '' } });
+	});
+
+	it('without a key for a provider with voices it points to the AI settings and cannot be switched on', async () => {
+		setup({}, ['anthropic']);
+		expect(await screen.findByText(/add an API key for a provider with voices/)).toBeTruthy();
+		expect(screen.getByRole('link', { name: 'Open AI settings' }).getAttribute('href')).toBe('/settings?tab=ai');
+		expect((screen.getByRole('checkbox', { name: 'Use an AI voice where there is no recording' }) as HTMLInputElement).disabled).toBe(true);
+	});
+
+	it('clears the AI audio and says so', async () => {
+		setup({ aiVoice: { enabled: true, provider: 'openai' } }, ['openai']);
+		const button = await screen.findByRole('button', { name: 'Clear AI audio' });
+		m.getSpeechUsage.mockResolvedValue({ bytes: 0, clips: 0, capBytes: 200_000_000 });
+		await fireEvent.click(button);
+		expect(m.clearSpeech).toHaveBeenCalledOnce();
+		await waitFor(() => expect(screen.getByRole('status').textContent).toBe('AI audio cleared.'));
+		expect(screen.queryByRole('button', { name: 'Clear AI audio' })).toBeNull();
+	});
+
+	it('a failing sample shows the provider error', async () => {
+		const { ApiError } = await import('$lib/api/client');
+		m.fetchSpeech.mockRejectedValue(new ApiError(422, JSON.stringify({ error: 'key_rejected', message: 'x' })));
+		setup({ aiVoice: { enabled: true, provider: 'openai' } }, ['openai']);
+		await fireEvent.click(await screen.findByRole('button', { name: 'Listen' }));
+		expect((await screen.findByRole('alert')).textContent).toMatch(/rejected/i);
+		expect(m.fetchSpeech).toHaveBeenCalledWith({ text: '你好！很高兴认识你。', lang: 'zh', provider: 'openai', model: '', voice: '' });
+	});
+});

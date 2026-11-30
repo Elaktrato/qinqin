@@ -1,7 +1,7 @@
 // The AI routes (server: handlers_ai.go, handlers_ai_custom.go). A key is
 // only ever sent, never read back.
 
-import { api } from './client';
+import { api, apiBlob } from './client';
 
 export interface StoredKey {
 	provider: string;
@@ -37,6 +37,48 @@ export interface ProviderInfo {
 	/** Custom endpoints only: the host for everyone, the full URL for admins. */
 	host?: string;
 	baseUrl?: string;
+	/** The provider can speak (#301): its speech models and voices. */
+	speech?: SpeechInfo;
+}
+
+/** A provider's AI voices (docs/contracts/audio/README.md). */
+export interface SpeechInfo {
+	defaultModel: string;
+	models: { id: string; label: string }[];
+	defaultVoice: string;
+	voices: { id: string; label: string }[];
+}
+
+/** The learner's AI voice cache (GET /api/ai/speech). */
+export interface SpeechUsage {
+	bytes: number;
+	clips: number;
+	capBytes: number;
+}
+
+/** What POST /api/ai/speech speaks: the text and the voice; model and voice "" are the provider's defaults. */
+export interface SpeechRequest {
+	text: string;
+	lang: string;
+	provider: string;
+	model?: string;
+	voice?: string;
+}
+
+/** fetchSpeech answers the audio of a text (from the server's cache, or made with the learner's key). */
+export function fetchSpeech(req: SpeechRequest): Promise<Blob> {
+	const body: SpeechRequest = { text: req.text, lang: req.lang, provider: req.provider };
+	if (req.model) body.model = req.model;
+	if (req.voice) body.voice = req.voice;
+	return apiBlob('/api/ai/speech', { method: 'POST', body });
+}
+
+export function getSpeechUsage(): Promise<SpeechUsage> {
+	return api<SpeechUsage>('/api/ai/speech');
+}
+
+export async function clearSpeech(): Promise<void> {
+	await api<void>('/api/ai/speech', { method: 'DELETE' });
 }
 
 export interface ProvidersResponse {

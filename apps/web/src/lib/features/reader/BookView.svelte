@@ -97,7 +97,7 @@
 	import { recordLookup } from '$lib/lookups/sink';
 	import { prepareVariant, type Variant } from './variants';
 	import { useSession } from '$lib/context/context';
-	import { deviceVoice, type VoiceSource } from '$lib/audio/voice';
+	import { aiVoiceSource, deviceVoice, withFallback, type VoiceSource } from '$lib/audio/voice';
 	import { keepAwake } from '$lib/native/awake';
 	import { languageLabel } from '$lib/languages';
 	import ReadAloudBar from './ReadAloudBar.svelte';
@@ -1138,7 +1138,11 @@
 	let aloudPause = $state<HTMLElement | undefined>(undefined);
 	let aloudBar = $state<HTMLElement | undefined>(undefined);
 	const aloud = new ReadAloudPlayer({
-		voice: () => (voiceSource ??= deviceVoice()),
+		// The AI voice first when it is on (#301), the device voice behind it; asked again at each start.
+		voice: () => {
+			const device = (voiceSource ??= deviceVoice());
+			return session.aiVoice.on ? withFallback(aiVoiceSource(session.aiVoice, session.player), device) : device;
+		},
 		keepAwake,
 		onSentence: (u) => {
 			aloudMark = u;

@@ -825,6 +825,8 @@
 			<p class="notice">
 				<Msg key="sources.audio.notice">{#snippet code(text: string)}<code>{text}</code>{/snippet}</Msg>
 			</p>
+			<!-- AI voices (#301) are marked as AI, as AI-written text is. -->
+			<p class="notice">{t('sources.audio.aiVoice')}</p>
 		</section>
 	{:else if audioError}
 		<p class="error" role="alert">{audioError}</p>

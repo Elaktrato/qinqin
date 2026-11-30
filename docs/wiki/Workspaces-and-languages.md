@@ -28,7 +28,7 @@ Settings → Workspaces (`/settings`) lists your workspaces, marks the current o
 ## Per-workspace settings in Settings → Workspaces
 
 - **Dictionaries shown in this workspace**: hide some dictionaries of the language from entries and lookups. This is a filter in the app (the server still sends them).
-- **Audio for this workspace**: **Play audio on reveal** (pronunciation after a flashcard's answer) and **Use device voice when no recording exists**.
+- **Audio for this workspace**: **Play audio on reveal** (pronunciation after a flashcard's answer), **Use device voice when no recording exists** and the optional **AI voice** ([AI voices](Journal-and-AI#ai-voices)).
 
 ## Language-specific features
 

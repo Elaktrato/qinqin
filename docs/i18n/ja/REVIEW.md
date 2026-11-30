@@ -450,3 +450,23 @@ native-Japanese teacher agents ("Sato", "Tanaka"). Applied (orchestrator's decis
   not exist yet; ファイル only once).
 - Glossary rows: Anki file = Ankiパッケージ, ファイルを準備中…, 新規カード (in the exported file).
 - Not applied: Sato's 「Yomitan辞書から取った意味」.
+
+## AI voices (2026-11-30, #301)
+
+The 27 new keys of AI voices (`settings.audio.ai.*`, `common.audio.aiVoice*`, `apiError.noSpeech`,
+`admin.delete.preview.aiAudio`, `sources.audio.aiVoice`, the changed `settings.workspaces.audioHint`), read by two
+native-Japanese teacher agents ("Sato", "Tanaka"). Applied (orchestrator's decisions):
+
+- `settings.audio.ai.lede`, `privacy`, `storage` (both, must-fix): no あなた (ご自身); the cost when a clip is made
+  (Sato's lede); 送信 in the privacy text (Sato); storage as Sato wrote with 合計200 MBまで.
+- The stored clips are 「保存済みのAI音声」 (Sato): `clear`, `cleared`, `clearFailed`, `usage`
+  (「このサーバーに保存済みのAI音声（アカウント全体）：{used} MB／{cap} MB」, the account-wide scope added for all
+  languages), `admin.delete.preview.aiAudio`; the voice stays 「AIの読み上げ音声」.
+- `common.audio.aiVoiceUnavailable` (code, all languages): two variants, 「AIの読み上げ音声を現在利用できません。」 and
+  「…利用できないため、代わりに端末の音声で再生します。」 (tested).
+- `settings.audio.ai.playing` (both): 「例文を再生中…」. `madeByAi` (both): Tanaka's form, without the doubled
+  ときどき…ことがある and 「AIによる音声です。」.
+- `sources.audio.aiVoice` (both): passive with a subject, ・ in the list.
+- `apiError.noSpeech` (both): 「…に対応していません」. `voice`: 「声の種類」. `choose`: 「プロバイダーを選択…」.
+  `noKey`, `openAi` (Sato): 「設定 → AI」.
+- Not applied: Sato's 「試聴」 for Listen (「試聴する」 kept); Tanaka's lede and storage variants (Sato's chosen).

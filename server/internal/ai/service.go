@@ -137,6 +137,38 @@ func (s *Service) For(ctx context.Context, userID int64) (Provider, ProviderSpec
 	return adapter, spec, creds, nil
 }
 
+// SpeakerFor resolves a speech call (#301) to the provider the learner chose
+// for their AI voice, which need not be the active one: the spec (it must
+// carry Speech: ErrNoSpeech), the adapter (it must speak) and the decrypted
+// credentials of that provider's key (ErrNoKey without one). The model is
+// left for the caller to set to the speech model.
+func (s *Service) SpeakerFor(ctx context.Context, userID int64, providerID string) (Speaker, ProviderSpec, Credentials, error) {
+	if s == nil || s.Keys == nil {
+		return nil, ProviderSpec{}, Credentials{}, ErrNoKey
+	}
+	spec, err := s.registry().Lookup(ctx, providerID)
+	if err != nil {
+		return nil, ProviderSpec{}, Credentials{}, err
+	}
+	if spec.Speech == nil {
+		return nil, ProviderSpec{}, Credentials{}, ErrNoSpeech
+	}
+	adapter, err := s.Adapter(spec)
+	if err != nil {
+		return nil, ProviderSpec{}, Credentials{}, err
+	}
+	sp, ok := adapter.(Speaker)
+	if !ok {
+		return nil, ProviderSpec{}, Credentials{}, ErrNoSpeech
+	}
+	creds, err := s.Keys.Credentials(ctx, userID, providerID)
+	if err != nil {
+		return nil, ProviderSpec{}, Credentials{}, err
+	}
+	creds.BaseURL, creds.Provider = spec.BaseURL, spec.ID
+	return sp, spec, creds, nil
+}
+
 // ActiveSpec returns the user's active provider and the model of its stored
 // key without decrypting anything or touching the limiter. Errors are the
 // ones For returns before the decryption step.

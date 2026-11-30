@@ -17,7 +17,8 @@ const LINES: [keyof DeletionPreview, MessageKey][] = [
 	['aiKeys', 'admin.delete.preview.aiKeys'],
 	['sessions', 'admin.delete.preview.sessions'],
 	['accessTokens', 'admin.delete.preview.accessTokens'],
-	['avatar', 'admin.delete.preview.avatar']
+	['avatar', 'admin.delete.preview.avatar'],
+	['aiAudio', 'admin.delete.preview.aiAudio']
 ];
 
 /**

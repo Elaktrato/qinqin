@@ -13,6 +13,7 @@ import (
 	"time"
 
 	"qinqin/internal/ai"
+	"qinqin/internal/aispeech"
 	"qinqin/internal/auth"
 	"qinqin/internal/courses"
 	"qinqin/internal/datapkg"
@@ -30,6 +31,8 @@ import (
 // server carries the shared database handle and data directory for all
 // route handlers.
 type server struct {
+	// speech is the cache of AI voice clips (#301).
+	speech *aispeech.Store
 	// segmentHook runs inside POST /api/segment once its slot is taken
 	// (tests); segments counts each user's segmentations in flight.
 	segmentHook func()
@@ -228,6 +231,7 @@ func newServer(sqlDB *sql.DB, dataDir string, srcs []sources.Source, opts ...Opt
 		s.bg = s.sweepCtx
 	}
 	s.mfa = &auth.MFA{DB: sqlDB, Current: s.sealCur, Previous: s.sealPrev}
+	s.speech = &aispeech.Store{DB: sqlDB, DataDir: dataDir}
 	auth.Warm() // the first unknown-user login must cost one argon2 run, like the rest
 	if s.sweepCtx != nil && s.sweepEvery > 0 {
 		s.goBackground(s.runStageSweeper)
@@ -481,6 +485,9 @@ func (s *server) routes() []route {
 		{"POST /api/ai/keys/{provider}/test", s.handleTestAIKey, accUser, nil, noTok},
 		{"DELETE /api/ai/keys/{provider}", s.handleDeleteAIKey, accUser, nil, noTok},
 		{"PUT /api/ai/active", s.handleSetActiveAI, accUser, nil, noTok},
+		{"POST /api/ai/speech", s.handleAISpeak, accUser, nil, noTok},
+		{"GET /api/ai/speech", s.handleAISpeechUsage, accUser, nil, noTok},
+		{"DELETE /api/ai/speech", s.handleAISpeechClear, accUser, nil, noTok},
 		{"POST /api/ai/custom-providers", s.handleCreateCustomProvider, accAdminSignedIn, nil, noTok},
 		{"PATCH /api/ai/custom-providers/{id}", s.handlePatchCustomProvider, accAdminSignedIn, nil, noTok},
 		{"DELETE /api/ai/custom-providers/{id}", s.handleDeleteCustomProvider, accAdminSignedIn, nil, noTok},

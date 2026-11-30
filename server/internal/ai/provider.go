@@ -178,6 +178,8 @@ func Code(err error) string {
 		return "provider_disabled"
 	case errors.Is(err, ErrNoSelection):
 		return "no_selection"
+	case errors.Is(err, ErrNoSpeech):
+		return "no_speech"
 	case errors.As(err, &rl):
 		return "rate_limited"
 	case errors.Is(err, ErrInFlight):

@@ -12,11 +12,16 @@ export interface CardAudio {
 	speakText: string;
 	lang: string;
 	deviceVoice: boolean;
+	/** The AI voice is on (#301): it speaks where there is no clip, before the device voice. */
+	ai?: boolean;
 }
 
-/** cardAudio is the audio of a card's entry: its headword clips, with the device-voice fallback per the settings. */
-export function cardAudio(entry: Entry, res: AudioResolution | null | undefined, settings: AudioSettings): CardAudio {
-	return { clips: headwordClips(res ?? null), speakText: entry.written, lang: entry.language, deviceVoice: settings.deviceVoice };
+/**
+ * cardAudio is the audio of a card's entry: its headword clips, with the AI voice (`ai`, #301) and the device-voice
+ * fallback per the settings.
+ */
+export function cardAudio(entry: Entry, res: AudioResolution | null | undefined, settings: AudioSettings, ai = false): CardAudio {
+	return { clips: headwordClips(res ?? null), speakText: entry.written, lang: entry.language, deviceVoice: settings.deviceVoice, ...(ai ? { ai } : {}) };
 }
 
 /**
