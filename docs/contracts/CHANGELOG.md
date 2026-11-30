@@ -5,6 +5,20 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #69 — import your own text (contract 65)
+
+Contract 64 is #232 (read aloud) and 66 is #141 (deck export) on parallel branches: renumber on merge.
+
+- **New route `POST /api/library/import`** (`library/README.md` "Importing your own text"; never with an access token):
+  paste, a text, epub or subtitle file (SRT, VTT, ASS/SSA) or a web page fetched through the network guard, previewed
+  (`preview=1`: title, languages, format, encoding, chapters) or stored as a library book (`source` `paste`, `file`,
+  `subtitles`, `upload`, `web`; `sourceUrl` for a page).
+- **New fixture `library/import.json`** (rule `library-import`): limits, extensions, sources, chapter headings and
+  cuts, subtitles, the language rule, encoding detection, titles, the route's error codes.
+- **New error codes** (`auth/errors.json`): `import_unsupported` (415), `import_encoding` (422), `import_empty` (422),
+  `url_blocked` (422), `fetch_failed` (502); `import_busy` also covers a page fetch.
+- **New setting** `QINQIN_IMPORT_ALLOW_PRIVATE` (server environment): page fetches from private addresses.
+
 ## #229 — dictation cards (contract 63)
 
 - **New card kind `dictation`** (`cards/README.md` "Dictation"; last in kind order, opt-in per deck after `reverse`,
