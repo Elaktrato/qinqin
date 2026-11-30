@@ -46,6 +46,13 @@ test('the notebook gathers mistakes, practises them and takes one out by hand', 
 	await field.press('Enter');
 	await expect(page.getByText('Right: 2-2.')).toBeVisible();
 
+	// The verdict shows as the answer is counted; its write to the outbox and the push land a moment later. The full
+	// page load below would cut that short under load (the notebook then still counts no right answer), so wait until
+	// the right answer reached the server, as counters.spec.ts does.
+	await expect
+		.poll(async () => (await learner.api.events(ws)).some((e) => e.type === 'drill.tone-pairs' && (e.payload as { grade: number }).grade !== 1))
+		.toBe(true);
+
 	await page.goto('/notebook');
 	await expect(page.getByRole('region', { name: 'Tones' }).getByText('1 of 3 right in a row')).toBeVisible();
 	await page.getByRole('button', { name: 'Remove 你好 from the notebook' }).click();
