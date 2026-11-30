@@ -284,6 +284,10 @@
 		"access": "user"
 	},
 	{
+		"pattern": "GET /api/entries/{id}/homophones",
+		"access": "user"
+	},
+	{
 		"pattern": "GET /api/events",
 		"access": "user"
 	},
