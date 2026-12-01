@@ -609,7 +609,7 @@ func okText(s string, max int) bool {
 }
 
 func (a *Archive) checkAccount() error {
-	if !okText(a.Account.Username, 200) || len(a.Account.TimeZones) > 200 || len(a.Account.Features) > 1000 {
+	if !okText(a.Account.Username, 200) || len(a.Account.TimeZones) > 200 || len(a.Account.Features) > 1000 || len(a.Account.OwnThemes) > 1000 {
 		return invalid("account.json is malformed")
 	}
 	for _, tz := range a.Account.TimeZones {

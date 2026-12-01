@@ -126,6 +126,10 @@ var userTables = []UserTable{
 		PreviewKey: "translationExercises", Count: `SELECT COUNT(*) FROM translation_exercises WHERE user_id = ?1`, Export: ExportRows, Restore: RestoreReplace},
 	{Name: "translation_prompt_drafts", Columns: []string{"user_id", "workspace_id"}, Statements: []string{`DELETE FROM translation_prompt_drafts WHERE user_id = ?1`},
 		Export: ExportSkip, ExportReason: skipDraft, Restore: RestoreDrop},
+	// Your themes (migration 074, #311): user-global theme documents, exported
+	// in account.json (ownThemes) and replaced on restore.
+	{Name: "user_themes", Columns: []string{"user_id"}, Statements: []string{`DELETE FROM user_themes WHERE user_id = ?1`},
+		PreviewKey: "ownThemes", Count: `SELECT COUNT(*) FROM user_themes WHERE user_id = ?1`, Export: ExportRows, Restore: RestoreReplace},
 	// The profile picture (#189, migration 050): its row here, its files in
 	// <data>/avatars/<id> (UserDirs). A personal export carries the picture as
 	// account/avatar.jpg; a restore replaces it.
@@ -234,6 +238,7 @@ type Preview struct {
 	AIAudio              int `json:"aiAudio"`              // the clips of AI voices (#301)
 	TranslationExercises int `json:"translationExercises"` // #307
 	SearchIndex          int `json:"searchIndex"`          // the indexed pieces of search own content (#308)
+	OwnThemes            int `json:"ownThemes"`            // your themes (#311)
 }
 
 // DeletionPreview counts what DeleteUser would remove, from the same
@@ -249,7 +254,7 @@ func DeletionPreview(ctx context.Context, sqlDB *sql.DB, id int64) (Preview, err
 	fields := map[string]*int{"workspaces": &p.Workspaces, "studyEvents": &p.StudyEvents, "keyedRows": &p.KeyedRows, "cards": &p.Cards,
 		"books": &p.Books, "journalEntries": &p.JournalEntries, "journalConversations": &p.JournalConversations, "journalPhotos": &p.JournalPhotos, "aiKeys": &p.AIKeys, "sessions": &p.Sessions,
 		"overlays": &p.Overlays, "sentences": &p.Sentences, "exampleReports": &p.ExampleReports, "pictureReports": &p.PictureReports, "accessTokens": &p.AccessTokens, "avatar": &p.Avatar, "aiAudio": &p.AIAudio,
-		"translationExercises": &p.TranslationExercises, "searchIndex": &p.SearchIndex}
+		"translationExercises": &p.TranslationExercises, "searchIndex": &p.SearchIndex, "ownThemes": &p.OwnThemes}
 	for _, t := range userTables {
 		if t.PreviewKey == "" {
 			continue
