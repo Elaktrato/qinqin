@@ -117,3 +117,9 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 - One upload intake for every upload (#324): sizes stopped while the file arrives, the type judged by the content,
   every zip checked for bombs, unsafe names, duplicates and links before a file in it is read, file names kept only
   for display; every parser has a fuzz test.
+- **The supply chain is checked** (#327): a `security` workflow runs `govulncheck`, `npm audit` (with registry
+  signatures), a licence check of every dependency and a Trivy scan of the image on every pull request and daily;
+  the release image is scanned before it is pushed and ships with an SPDX and a CycloneDX SBOM and BuildKit
+  provenance; actions are pinned to commits and base images to digests; Dependabot proposes updates weekly. The
+  build now uses Go 1.26.11 (`toolchain` line): 1.26.0's standard library had 33 vulnerabilities reachable from
+  qinqin's code (TLS, X.509, HTTP); OpenTelemetry (pulled in by the AI client) moves to 1.47.0.

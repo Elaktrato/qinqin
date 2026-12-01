@@ -17,6 +17,15 @@ themes `server/internal/themes/builtin/qinqin` and `server/internal/themes/built
 `server/internal/themes/builtin/` (Catppuccin, Dracula, Everforest, Gruvbox, Kanagawa, Nord, Rosé Pine, Solarized, Tokyo
 Night) are third-party palettes under their own licences, each with a `LICENSE` file in its folder.
 
+### Dependencies
+
+What qinqin is built from must fit its MIT code: permissive licences (MIT, MIT-0, ISC, 0BSD, BSD-2-Clause,
+BSD-3-Clause, Apache-2.0, BlueOak-1.0.0, CC0-1.0, Unlicense, Zlib, CC-BY-4.0); MPL-2.0 and Python-2.0 only for
+development tools that are never shipped; and, by name, `hanzi-writer-data` (Arphic Public License), which becomes
+its own data pack with its licence text (`docs/sources.md`, "Stroke-order data"). `scripts/check-licences.mjs` checks every Go
+module and every npm package against this list in the `security` workflow (#327); a new dependency with another
+licence, or none, fails there.
+
 ## Content the project writes: CC BY 4.0
 
 Content written by the qinqin project is under
