@@ -27,6 +27,12 @@ interface TestFixtures {
 	learner: Learner;
 	/** false: the browser starts signed out (the sign-in tests). */
 	signedIn: boolean;
+	/**
+	 * Every content security policy and Trusted Types violation the test's pages reported (#326), one line each. A
+	 * test fails on any unless it sets `expectCspViolations` (the spec that proves the listener works).
+	 */
+	cspViolations: string[];
+	expectCspViolations: boolean;
 }
 
 export const test = base.extend<TestFixtures, WorkerFixtures>({
@@ -69,17 +75,42 @@ export const test = base.extend<TestFixtures, WorkerFixtures>({
 	storageState: async ({ signedIn, learner, baseURL }, use) => {
 		await use(signedIn ? signedInState(baseURL!, learner) : { cookies: [], origins: [] });
 	},
-	// No network but the local server: a request anywhere else is aborted and fails the test.
-	context: async ({ context }, use) => {
+	cspViolations: async ({}, use) => {
+		await use([]);
+	},
+	expectCspViolations: [false, { option: true }],
+	// No network but the local server: a request anywhere else is aborted and fails the test. Every page reports its
+	// content security policy and Trusted Types violations (#326, docs/contracts/headers/), and so does the console
+	// (a refused script, style or policy header): any of them fails the test.
+	context: async ({ context, cspViolations, expectCspViolations }, use) => {
 		const foreign: string[] = [];
 		await context.route(NOT_LOOPBACK, (route) => {
 			foreign.push(`${route.request().method()} ${route.request().url()}`);
 			return route.abort('blockedbyclient');
 		});
+		await context.exposeBinding('__qqCspViolation', (_source, line: string) => void cspViolations.push(line));
+		await context.addInitScript(() => {
+			const report = (window as unknown as { __qqCspViolation: (line: string) => Promise<void> }).__qqCspViolation;
+			window.addEventListener(
+				'securitypolicyviolation',
+				(e) => {
+					const where = e.sourceFile ? ` (${e.sourceFile}:${e.lineNumber})` : '';
+					void report(`${e.effectiveDirective} refused ${e.blockedURI || 'inline'} on ${location.pathname}${where} ${e.sample}`.trim());
+				},
+				true
+			);
+		});
+		context.on('console', (msg) => {
+			if (msg.type() === 'error' && CSP_CONSOLE.test(msg.text())) cspViolations.push(`console: ${msg.text()}`);
+		});
 		await use(context);
 		expect(foreign, 'requests to hosts other than the local server').toEqual([]);
+		if (!expectCspViolations) expect(cspViolations, 'content security policy violations').toEqual([]);
 	}
 });
+
+/** A console error about the content security policy, Trusted Types or the permissions policy. */
+const CSP_CONSOLE = /Content Security Policy|Trusted ?Type|Permissions-Policy|permissions policy/i;
 
 /** Any http(s) URL whose host is not the loopback server. */
 const NOT_LOOPBACK = /^https?:\/\/(?!(127\.0\.0\.1|localhost|\[::1\])(:\d+)?\/)/;
