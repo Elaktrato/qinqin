@@ -4,6 +4,8 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"io"
+	"log"
 	"net/http"
 	"net/http/httptest"
 	"os"
@@ -47,10 +49,12 @@ func newFakeProvider(t *testing.T, tls bool) *fakeProvider {
 		}
 		w.WriteHeader(status)
 	})
+	f.srv = httptest.NewUnstartedServer(h)
+	f.srv.Config.ErrorLog = log.New(io.Discard, "", 0) // the probe's bare handshakes
 	if tls {
-		f.srv = httptest.NewTLSServer(h)
+		f.srv.StartTLS()
 	} else {
-		f.srv = httptest.NewServer(h)
+		f.srv.Start()
 	}
 	t.Cleanup(f.srv.Close)
 	return f
