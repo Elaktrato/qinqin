@@ -325,3 +325,8 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font/licence names stay as they are. Pu
 | Anki file (in notes) | Ankiパッケージ | never Ankiファイル: one name in the dialog |
 | Preparing the file… (status) | ファイルを準備中… | status lines use 〜中…, not 〜しています… |
 | new card (a card without a schedule in the exported file) | 新規カード | as flashcards.settings.newCards; say it is the exported file, not the learner's cards |
+| translation exercise (#307) / the translation drill | 翻訳練習 / 翻訳 | |
+| model translations | 訳例 | |
+| the sentence to translate / original sentence | 出題文 / 原文 | |
+| I had it / Not yet (self-grading) | できた / まだ | deliberately not 正解／もう一度 (もう一度 is the Again button) |
+| the language you study | 学習言語 | never 学習中の言語 (学習中 is the card state) |

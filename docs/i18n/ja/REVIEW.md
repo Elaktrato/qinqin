@@ -470,3 +470,21 @@ native-Japanese teacher agents ("Sato", "Tanaka"). Applied (orchestrator's decis
 - `apiError.noSpeech` (both): 「…に対応していません」. `voice`: 「声の種類」. `choose`: 「プロバイダーを選択…」.
   `noKey`, `openAi` (Sato): 「設定 → AI」.
 - Not applied: Sato's 「試聴」 for Listen (「試聴する」 kept); Tanaka's lede and storage variants (Sato's chosen).
+
+## Translation exercises (2026-12-01, #307)
+
+The 57 new keys of translation exercises (`practice.translation.*`, `activity.source.drill.translation.*`,
+`admin.delete.preview.translationExercises`), read by two native-Japanese teacher agents (R1, R2). Applied:
+
+- Agreed by both: 学習言語 instead of 学習中の言語 (`answerHint`, `description`, `intro`; 学習中 is the card state);
+  `answerHint` 「学習言語で入力してください。登録済みのAIキーを使って添削します。」; `answerLabel` 「自分の翻訳」 (as
+  `yourAnswer`); お使いのAI for "your own AI" (`description`, `aiNote`; ご自分の is not a glossary form); 復習 dropped
+  from `description` (a drill answer is no 復習: 「ここで再び出題されます」); mistake = 間違い (`mistakes` 「間違い#か所」,
+  `noMistakes`, `intro`); `level` 難易度 and `noneAi` 「…難易度を選んで、AIに文を作ってもらいましょう。」; `noneCourse`
+  「学習を始めたユニットの本文から…」; `original` 原文; `drill.askAi` (R1: 「翻訳し直してAIに添削してもらう」; もう一度 is
+  the Again button's); `drill.hint` with an object (「…訳例と見比べてください」, R1's 訳す); `waiting` 「応答に時間がかかっ
+  ています。もうしばらくお待ちください。」 (R1).
+- One reviewer: `check` 「AIに添削してもらう」 (R1: the learner does not correct), `drill.ask` 「次の文を翻訳してください。」
+  (R1: no colon after a full sentence), `drill.gradeLabel` 「できましたか？」 (R1: pairs with できた／まだ), `privacy` with
+  出題文 (R1), `source.ai` 「AI作成の文」 (R1), `corrections` 「添削結果」 (R2).
+- Glossary: the rows R2 proposed (翻訳練習, 訳例, 出題文, 原文, できた／まだ).

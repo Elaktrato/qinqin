@@ -481,3 +481,20 @@ native-German teacher agents ("Becker", "Wolf"). Applied (orchestrator's decisio
   `settings.audio.ai.sampleFailed` (Wolf): „ließ sich … nicht abspielen“. `apiError.noSpeech` (both): „bietet keine
   KI-Stimmen an. Wähle in den KI-Einstellungen …“.
 - Not applied: Becker's „Sie springt ein…“ lede and „Kosten anfallen“ (the cost wording now names each new clip).
+
+## Translation exercises (2026-12-01, #307)
+
+The 57 new keys of translation exercises (`practice.translation.*`, `activity.source.drill.translation.*`,
+`admin.delete.preview.translationExercises`), read by two native-German teacher agents (R1, R2). Applied:
+
+- Agreed by both: `answerHint` (R2: „Schreib sie … Geprüft wird über deinen eigenen KI-Schlüssel.“: „ihn“ had no
+  referent, the glossary's KI-Schlüssel), `askAboutReview` („Rückfrage zur Korrektur insgesamt“, R2's form),
+  `checking`/`generating` (no space before the ellipsis), `description` („… und lass ihn von deiner eigenen KI
+  korrigieren. Sätze, bei denen du Fehler gemacht hast, kommen hier wieder dran.“), `drill.askAi` („… und von der KI
+  prüfen lassen“: not a Rückfrage), `drill.hadIt` („Hatte ich richtig“), `drill.hint` (R2's form with „überleg sie dir
+  nur“), `drill.notYetDone` („Wird bald noch einmal abgefragt.“: no dropped subject), `level`/`noneAi` („Stufe“; Niveau
+  is only the Niveau-Check), `noneCourse`/`noneTatoeba` (spaced en dash and lower-case „sie“: a capital „Sie“ after a
+  colon reads as formal address), `waiting` („Das dauert länger – die Antwort steht noch aus…“), `translateThis` (a
+  heading, so the imperative „Übersetze diesen Satz“).
+- R1 only: `source.courseLine` „Aus dem Kurs „{course}““ (an English title in quotes).
+- Glossary: model translation = „Musterübersetzung“; the self-grade pair „Hatte ich richtig“ / „Noch nicht“.

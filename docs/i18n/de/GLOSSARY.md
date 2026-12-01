@@ -295,3 +295,6 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font names stay as they are.
 | credits (dictionary and sentence sources in the file) | die Nachweise | as the Sources page; never „Angaben“ (= the known-word declarations): „Lass diese Nachweise drin, wenn du die Datei weitergibst.“ |
 | Anki-only kinds note (cards left out of the Anki file) | „… kommt/kommen nicht in die Anki-Datei. Nur als CSV exportieren lassen sich: {kinds}.“ | a planned omission, not „fehlt“; the types after the colon |
 | None of these cards can go to Anki | „Keine dieser Karten lässt sich als Anki-Paket exportieren.“ | not „passt in …“ (reads as a size limit) |
+| model translation (translation exercises, #307) | die Musterübersetzung | |
+| I had it / Not yet (self-grading a translation) | Hatte ich richtig / Noch nicht | the re-queue line: „Wird bald noch einmal abgefragt.“ |
+| level of AI-written sentences | die Stufe | as the conversation levels; „Niveau“ only in „Niveau-Check“ |
