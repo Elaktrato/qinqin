@@ -300,7 +300,7 @@ func serve(ctx context.Context, data string, listen func() (net.Listener, error)
 		return err
 	} else {
 		log.Printf("qinqin listening on %s (data: %s)", ln.Addr(), data)
-		srv := newHTTPServer(rootHandler(webdist.Dist, api.New(sqlDB, data, librarySources(data, sqlDB), api.WithAI(aiSvc), api.WithMail(mailSvc), api.WithPush(pushSubject, netguard.GuardPolicy{}), api.WithImportPolicy(importPolicyFromEnv(os.Getenv, log.Printf)), api.WithSecrets(sec.Current, sec.Previous), api.WithOCR(tess), api.WithStageSweeper(bg, 5*time.Minute), api.WithBackgroundGroup(&apiJobs), api.WithTrustedProxies(trusted), api.WithExtensionOrigins(extOrigins), api.WithPackages(pkgs), api.WithBuild(buildInfo()), api.WithUpdateChecker(update.NewChecker(update.Config{Token: os.Getenv("QINQIN_UPDATE_TOKEN")})))))
+		srv := newHTTPServer(rootHandler(webdist.Dist, api.New(sqlDB, data, librarySources(data, sqlDB), api.WithAI(aiSvc), api.WithMail(mailSvc), api.WithPush(pushSubject, netguard.GuardPolicy{}), api.WithImportPolicy(importPolicyFromEnv(os.Getenv, log.Printf)), api.WithSecrets(sec.Current, sec.Previous), api.WithOCR(tess), api.WithStageSweeper(bg, 5*time.Minute), api.WithBackgroundGroup(&apiJobs), api.WithTrustedProxies(trusted), api.WithExtensionOrigins(extOrigins), api.WithPackages(pkgs), api.WithPackRoots(defaultPacks()), api.WithBuild(buildInfo()), api.WithUpdateChecker(update.NewChecker(update.Config{Token: os.Getenv("QINQIN_UPDATE_TOKEN")})))))
 		if err := runHTTP(ctx, srv, ln, httpGrace, log.Printf); err != nil {
 			log.Printf("%v", err)
 		}

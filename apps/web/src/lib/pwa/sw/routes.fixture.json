@@ -172,6 +172,10 @@
 		"access": "public"
 	},
 	{
+		"pattern": "GET /api/admin/health",
+		"access": "admin-signed-in"
+	},
+	{
 		"pattern": "GET /api/admin/invites",
 		"access": "admin"
 	},
@@ -662,6 +666,10 @@
 	{
 		"pattern": "POST /api/admin/dictionaries",
 		"access": "admin"
+	},
+	{
+		"pattern": "POST /api/admin/health/repair",
+		"access": "admin-signed-in"
 	},
 	{
 		"pattern": "POST /api/admin/invites",

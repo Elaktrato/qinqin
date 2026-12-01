@@ -52,6 +52,7 @@
   "export_too_large": {"status": 422, "meaning": "Card export (#141): past a limit of the export contract (the reviews of a history, the size of the Anki collection); export fewer cards, or without the history."},
   "restore_running": {"status": 409, "meaning": "A restore of the user's data is running (or an export is refused because one is). Poll the stage; nothing can be started beside it."},
   "backup_running": {"status": 409, "meaning": "An administrator's whole-server backup is already running; one at a time."},
+  "repair_running": {"status": 409, "meaning": "Health (#309): the same repair (package rebuild or search reindex) is already running in the background; wait until it has finished."},
   "stage_not_ready": {"status": 409, "meaning": "The uploaded backup is still being checked, was refused or was already used; apply only when the status is ready."},
   "unresolved_entries": {"status": 409, "meaning": "The backup refers to words this server does not have; send \"unresolved\": \"drop\" to restore without them (the report lists them first)."},
   "unsupported_media_type": {"status": 415, "meaning": "The restore upload must be sent as application/zip."},

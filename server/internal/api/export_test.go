@@ -105,3 +105,6 @@ func WithPushSender(sender reminders.PushSender) Option {
 		s.push.sender = sender
 	}
 }
+
+// WithHealthDone receives a repair's name once per finished background repair.
+func WithHealthDone(ch chan string) Option { return func(s *server) { s.health.done = ch } }

@@ -58,6 +58,7 @@ Every error body is JSON `{"error": code, "message": "English sentence"}`. Branc
 | `export_too_large` | 422 | Card export (#141): past a limit of the export contract (the reviews of a history, the size of the Anki collection); export fewer cards, or without the history. |
 | `restore_running` | 409 | A restore of the user's data is running (or an export is refused because one is). Poll the stage; nothing can be started beside it. |
 | `backup_running` | 409 | An administrator's whole-server backup is already running; one at a time. |
+| `repair_running` | 409 | Health (#309): the same repair (package rebuild or search reindex) is already running in the background; wait until it has finished. |
 | `stage_not_ready` | 409 | The uploaded backup is still being checked, was refused or was already used; apply only when the status is ready. |
 | `unresolved_entries` | 409 | The backup refers to words this server does not have; send "unresolved": "drop" to restore without them (the report lists them first). |
 | `unsupported_media_type` | 415 | The restore upload must be sent as application/zip. |

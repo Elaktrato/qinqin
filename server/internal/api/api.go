@@ -119,6 +119,8 @@ type server struct {
 	push       *pushSetup       // nil: the defaults (WithPush)
 	testGate   reminderTestGate // one reminder test a minute per account
 	storage    storageState     // the last storage report and the running scan (#310)
+	health     healthState      // the health checks and the repairs running (#309)
+	packRoots  []string         // the seed roots the health checks read (WithPackRoots)
 }
 
 // Jobs is the group of a server's background goroutines (the stage
@@ -364,6 +366,11 @@ func (s *server) routes() []route {
 		{"GET /api/admin/storage/users", s.handleAdminStorageUsers, accAdminSignedIn, nil, noTok},
 		{"DELETE /api/admin/storage/users/{id}/ai-audio", s.handleAdminClearAIAudio, accAdminSignedIn, nil, noTok},
 		{"POST /api/admin/storage/backups/prune", s.handleAdminPruneBackups, accAdminSignedIn, nil, noTok},
+		// Health checks (#309, docs/contracts/health/): qinqin doctor's quick
+		// checks and its safe repairs; admin (anonymous 401, signed-in
+		// non-admin 403), no access tokens.
+		{"GET /api/admin/health", s.handleAdminHealth, accAdminSignedIn, nil, noTok},
+		{"POST /api/admin/health/repair", s.handleAdminHealthRepair, accAdminSignedIn, nil, noTok},
 		{"POST /api/admin/backup", s.handleAdminBackupStart, accAdmin, nil, noTok},
 		{"GET /api/admin/backup/{ticket}", s.handleAdminBackupDownload, accPublic, nil, noTok},
 		{"PUT /api/reminders/facts", s.handlePutFacts, accUser, nil, noTok},
