@@ -157,6 +157,7 @@
 	"admin.users.resetLink.text": "{until} is a formatted date and time.",
 	"apiError.backupRequired": "API error.",
 	"apiError.confirmRequired": "API error.",
+	"apiError.emailTaken": "Error email_taken (#325): shown when the code for a new address is entered and another account has already verified that address, and to an administrator who types an address another account has. Never suggests signing in to the other account.",
 	"apiError.exportNoAnkiCards": "Error export_no_anki_cards (#141): an Anki export of cards that are all of CSV-only types.",
 	"apiError.exportNoCards": "Error export_no_cards (#141): none of the cards of a card export exists any more (deleted on another device).",
 	"apiError.exportTooLarge": "Error export_too_large (#141): past a limit of the card export (500,000 reviews, a 256 MiB Anki file). Names the dialog's one switch for schedule and history (flashcards.browse.export.scheduling).",
