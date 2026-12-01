@@ -230,3 +230,12 @@ not jump from 100 % on every start.
   `vertical-rl` on the column in the e2e spec), the reader's line height and study size live on `.chapter-text`, which
   #150 keeps; a merge conflict is likely only in `BookView.svelte` around the `<article>` (one added line and a style
   rule).
+- **Merge of `feature/v0.10.0` at `2805a51c`** (#323, the permission table; `e7a66ae9`): the only conflict was the CHANGELOG,
+  and both entries were kept. #234 adds no routes, so there is no `route{}` owner and no `authzProbes` entry.
+  `TestContractVersionMatchesTheChangelog` wants the top entry to match `ContractVersion` (77 from #323), so #323's
+  entry heads the changelog and #234 stays 76 below it (`18b9a4c0`). The orchestrator renumbers.
+- **Gates after both merges** (2026-12-01):
+  - Go: `gofmt -l` empty and `go vet` clean. In `go test ./...`, 76 packages passed, plus the known `internal/ai` failure. The only other failure was `internal/api` `TestContractVersionMatchesTheChangelog` (fixed in `18b9a4c0`; re-run ok). `internal/api` was not re-run in full after that fix.
+  - Web: `npm run check` 0 errors; `npm run build` ok; `vitest` 929 files / 18,421 tests passed, 3 skipped.
+  - Full e2e (all three projects): 215 passed, 1 skipped.
+  - Repo root: `node --test scripts/*.test.mjs` 290 passed, 2 skipped. `gen-api-docs --check`, `check-sources` and the conflict-marker grep are clean.
