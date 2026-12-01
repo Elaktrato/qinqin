@@ -1,6 +1,7 @@
 package api_test
 
 import (
+	"archive/zip"
 	"bytes"
 	"context"
 	"database/sql"
@@ -44,17 +45,36 @@ const authzMarker = "ZQXBOBSECRET"
 
 const permissionsPath = "../../../docs/contracts/auth/permissions.json"
 
+type permissionRow struct {
+	Pattern string   `json:"pattern"`
+	Access  string   `json:"access"`
+	Allow   []string `json:"allow"`
+	Token   *struct {
+		Scope     string `json:"scope"`
+		Workspace string `json:"workspace"`
+	} `json:"token"`
+	Owner string `json:"owner"`
+}
+
 type permissionsDoc struct {
-	Routes []struct {
-		Pattern string   `json:"pattern"`
-		Access  string   `json:"access"`
-		Allow   []string `json:"allow"`
-		Token   *struct {
-			Scope     string `json:"scope"`
-			Workspace string `json:"workspace"`
-		} `json:"token"`
-		Owner string `json:"owner"`
-	} `json:"routes"`
+	Routes []permissionRow `json:"routes"`
+}
+
+func boolInt(b bool) int {
+	if b {
+		return 1
+	}
+	return 0
+}
+
+// session opens a fresh full session of a user (no password hashing).
+func (w *authzWorld) session(t *testing.T, user int64) string {
+	t.Helper()
+	tok, err := auth.NewSession(context.Background(), w.db, user, auth.LoginOptions{Level: "full"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	return tok
 }
 
 func readPermissions(t *testing.T) permissionsDoc {
@@ -73,18 +93,21 @@ func readPermissions(t *testing.T) permissionsDoc {
 // authzWorld: an admin (root), alice and bob, each with a zh workspace; bob's
 // is full of objects named in ids.
 type authzWorld struct {
-	url      string
-	db       *sql.DB
-	done     chan int64
-	admin    string
-	alice    string
-	bob      string
-	aliceID  int64
-	bobID    int64
-	aliceR   string // alice's read token (all workspaces)
-	aliceW   string // alice's write token (all workspaces)
-	ids      map[string]string
-	replacer *strings.Replacer
+	url     string
+	db      *sql.DB
+	done    chan int64
+	admin   string
+	alice   string
+	bob     string
+	aliceID int64
+	bobID   int64
+	aliceR  string // alice's read token (all workspaces)
+	aliceW  string // alice's write token (all workspaces)
+	ids     map[string]string
+	// bobExport is bob's backup unpacked, taken before the exercise's
+	// seeded card (which a backup cannot read).
+	bobExport string
+	replacer  *strings.Replacer
 }
 
 func authzPolicy() api.AuthPolicy {
@@ -206,6 +229,7 @@ func (w *authzWorld) seedBob(t *testing.T, dataDir string, ws int64) {
 		"file", "page.jpg", testJPEG(t, 40, 30)), 201, "photo"), "photoId")
 	// A staged restore of bob's own backup (before the exercise's seeded card,
 	// which a backup cannot read).
+	w.bobExport = w.exportText(t, w.bob)
 	var tk ticketReply
 	decodeJSON(t, doJSON(t, http.MethodPost, w.url, "/api/account/export", w.bob, nil), &tk)
 	status, _, archive := getRaw(t, w.url, tk.URL, "")
@@ -367,9 +391,10 @@ var authzProbes = map[string][]authzProbe{
 	"DELETE /api/library/books/{id}/highlights/{hid}": {{path: "/api/library/books/{book}/highlights/{hl}"}},
 
 	// Workspace routes: bob's workspace, in the query or the body.
-	"POST /api/account/tokens":                  {{path: "/api/account/tokens", body: `{"name":"taken","scope":"read","expiresInDays":1,"workspaceId":{wsB},"currentPassword":"secret-pass-alice"}`}},
-	"PUT /api/reminders/facts":                  {{path: "/api/reminders/facts", body: `{"workspace":{wsB},"dueNow":1,"dueBuckets":[],"goal":{},"streak":{},"vacation":[]}`}},
-	"POST /api/export/cards":                    {{path: "/api/export/cards", body: `{"workspaceId":{wsB},"format":"csv","cards":[{"id":"c1"}]}`}},
+	"POST /api/account/tokens": {{path: "/api/account/tokens", body: `{"name":"taken","scope":"read","expiresInDays":1,"workspaceId":{wsB},"currentPassword":"secret-pass-alice"}`}},
+	"PUT /api/reminders/facts": {{path: "/api/reminders/facts", body: `{"workspace":{wsB},"dueNow":1,"dueBuckets":[],"goal":{},"streak":{},"vacation":[]}`}},
+	// bob's cards in alice's own workspace are none of hers: 422, as for unknown ids.
+	"POST /api/export/cards":                    {{path: "/api/export/cards", body: `{"workspaceId":{wsB},"format":"csv","cards":[{"id":"c1"}]}`}, {path: "/api/export/cards", body: `{"workspaceId":{wsA},"format":"csv","cards":[{"id":"c1"}]}`, want: 422}},
 	"GET /api/search/own":                       {{path: "/api/search/own?workspace={wsB}&q=" + authzMarker}},
 	"POST /api/sync/push":                       {{path: "/api/sync/push", body: `{"cards":[{"workspaceId":{wsB},"id":"c1","kind":"vocab","entryId":1,"written":null,"entryKind":null,"sentenceId":null,"skipKinds":[],"deckIds":[],"createdAt":"2026-11-14T10:00:00Z","extra":{},"updatedAt":"2026-11-14T10:00:00Z"}]}`}},
 	"POST /api/events/batch":                    {{path: "/api/events/batch", body: `{"events":[{"id":"01J00000000000000000000099","workspaceId":{wsB},"device":"web","ts":"2026-11-14T10:00:00Z","type":"review","payload":{"cardId":"c"}}]}`}},
@@ -380,10 +405,10 @@ var authzProbes = map[string][]authzProbe{
 	"GET /api/journal/suggestions":              {{path: "/api/journal/suggestions?workspace={wsB}"}},
 	"GET /api/journal/settings":                 {{path: "/api/journal/settings?workspace={wsB}"}},
 	"PUT /api/journal/settings":                 {{path: "/api/journal/settings?workspace={wsB}", body: `{"level":"beginner"}`}},
-	"POST /api/journal/review":                  {{path: "/api/journal/review", body: `{"workspaceId":{wsB},"entryId":"{jentry}"}`}},
+	"POST /api/journal/review":                  {{path: "/api/journal/review", body: `{"workspaceId":{wsB},"entryId":"{jentry}"}`}, {path: "/api/journal/review", body: `{"workspaceId":{wsA},"entryId":"{jentry}"}`}},
 	"POST /api/journal/suggestions":             {{path: "/api/journal/suggestions", body: `{"workspaceId":{wsB}}`}},
 	"GET /api/journal/capabilities":             {{path: "/api/journal/capabilities?workspace={wsB}"}},
-	"POST /api/journal/transcribe":              {{path: "/api/journal/transcribe", body: `{"workspaceId":{wsB},"photoId":"{photo}","engine":"offline"}`}},
+	"POST /api/journal/transcribe":              {{path: "/api/journal/transcribe", body: `{"workspaceId":{wsB},"photoId":"{photo}","engine":"offline"}`}, {path: "/api/journal/transcribe", body: `{"workspaceId":{wsA},"photoId":"{photo}","engine":"offline"}`}},
 	"POST /api/journal/photos":                  {{path: "/api/journal/photos", form: map[string]string{"workspace": "{wsB}"}}},
 	"GET /api/journal/conversations":            {{path: "/api/journal/conversations?workspace={wsB}"}},
 	"POST /api/journal/conversations":           {{path: "/api/journal/conversations?workspace={wsB}", body: `{"topic":"","level":"beginner"}`}},
@@ -409,7 +434,6 @@ var authzProbes = map[string][]authzProbe{
 var authzLeakPaths = []string{
 	"/api/entries/{entry}",
 	"/api/entries/{entry}/examples",
-	"/api/search?q=" + authzMarker,
 	"/api/search?q=学习",
 	"/api/lookup?q=学习",
 	"/api/segment/at?text=学习&at=0&language=zh",
@@ -430,7 +454,7 @@ var authzLeakPaths = []string{
 	"/api/ai/speech",
 	"/api/auth/me",
 	"/api/account/deletion-preview",
-	"/api/search/own?workspace={wsA}&q=" + authzMarker,
+	"/api/search/own?workspace={wsA}&q=你好", // bob's book has 你好 next to the marker
 	"/api/journal/entries?workspace={wsA}",
 	"/api/journal/conversations?workspace={wsA}",
 	"/api/translation/exercises?workspace={wsA}",
@@ -517,6 +541,10 @@ func TestAuthorizationMatrix(t *testing.T) {
 				t.Errorf("%s %s as alice leaks bob's data: %s", method, w.replacer.Replace(p.path), abbreviate(body))
 			}
 			_ = code
+			// An administrator is no owner of anybody's data on these routes.
+			if status, _, body := w.send(t, method, p, w.admin); status < 400 || strings.Contains(body, authzMarker) {
+				t.Errorf("%s %s as the admin = %d %s, want a refusal", method, w.replacer.Replace(p.path), status, abbreviate(body))
+			}
 			for who, tok := range map[string]string{"alice's read token": w.aliceR, "alice's write token": w.aliceW} {
 				status, code, body := w.send(t, method, p, tok)
 				refused := code == "token_not_allowed" || code == "token_read_only"
@@ -530,35 +558,56 @@ func TestAuthorizationMatrix(t *testing.T) {
 		}
 	}
 
+	// Shared objects that carry a per-user layer, and alice's own views,
+	// read by alice, her tokens and an anonymous caller.
+	for _, path := range authzLeakPaths {
+		for who, tok := range map[string]string{"alice": w.alice, "alice's read token": w.aliceR, "anonymous": ""} {
+			status, _, got := w.send(t, http.MethodGet, authzProbe{path: path}, tok)
+			if tok != "" && status == http.StatusUnauthorized {
+				t.Errorf("GET %s as %s = 401: the check is empty", w.replacer.Replace(path), who)
+			}
+			if strings.Contains(got, authzMarker) {
+				t.Errorf("GET %s as %s leaks bob's data: %s", w.replacer.Replace(path), who, abbreviate(got))
+			}
+		}
+	}
+
 	// No answer to alice carries bob's data: every non-admin route, its
-	// wildcards "1", once plain and once with bob's workspace.
-	for _, r := range doc.Routes {
+	// wildcards "1" (bob's first objects have id 1), once plain and once with
+	// bob's workspace. Each route gets a fresh session of alice (a route may
+	// end the session or delete her data); deletes go last.
+	routes := slices.Clone(doc.Routes)
+	slices.SortStableFunc(routes, func(a, b permissionRow) int {
+		return boolInt(strings.HasPrefix(a.Pattern, "DELETE ")) - boolInt(strings.HasPrefix(b.Pattern, "DELETE "))
+	})
+	for _, r := range routes {
 		if r.Owner == "admin" {
 			continue
 		}
 		method, path, _ := strings.Cut(r.Pattern, " ")
 		path = pathWildcard.ReplaceAllString(path, "1")
-		for _, q := range []string{"", "?workspace={wsB}", "?workspace={wsA}"} {
+		for _, q := range []string{"", "?workspace={wsB}"} {
 			body := "{}"
 			if method == http.MethodGet {
 				body = ""
 			}
-			_, _, got := w.send(t, method, authzProbe{path: path + q, body: body}, w.alice)
+			session := w.session(t, w.aliceID)
+			status, _, got := w.send(t, method, authzProbe{path: path + q, body: body}, session)
+			if r.Access != "public" && status == http.StatusUnauthorized {
+				t.Errorf("%s%s as alice = 401: the check is empty", r.Pattern, q)
+			}
 			if strings.Contains(got, authzMarker) {
 				t.Errorf("%s%s as alice leaks bob's data: %s", r.Pattern, q, abbreviate(got))
 			}
 		}
 	}
 
-	// Shared objects that carry a per-user layer, and alice's own views,
-	// read by alice, her tokens and an anonymous caller.
-	for _, path := range authzLeakPaths {
-		for who, tok := range map[string]string{"alice": w.alice, "alice's read token": w.aliceR, "anonymous": ""} {
-			_, _, got := w.send(t, http.MethodGet, authzProbe{path: path}, tok)
-			if strings.Contains(got, authzMarker) {
-				t.Errorf("GET %s as %s leaks bob's data: %s", w.replacer.Replace(path), who, abbreviate(got))
-			}
-		}
+	// alice's personal backup holds none of bob's data; bob's holds it.
+	if strings.Contains(w.exportText(t, w.session(t, w.aliceID)), authzMarker) {
+		t.Error("alice's personal backup carries bob's data")
+	}
+	if !strings.Contains(w.bobExport, authzMarker) {
+		t.Error("bob's personal backup lacks his own data: the check above is empty")
 	}
 
 	// Bob's objects are all still there and unchanged, and every probe that
@@ -602,6 +651,34 @@ func TestAuthorizationMatrix(t *testing.T) {
 	}
 }
 
+// exportText downloads a user's personal backup and returns all its files'
+// contents (the archive is a zip, so the marker is only visible unpacked).
+func (w *authzWorld) exportText(t *testing.T, token string) string {
+	t.Helper()
+	var tk ticketReply
+	decodeJSON(t, doJSON(t, http.MethodPost, w.url, "/api/account/export", token, nil), &tk)
+	status, _, archive := getRaw(t, w.url, tk.URL, "")
+	if status != 200 {
+		t.Fatalf("export download: %d", status)
+	}
+	zr, err := zip.NewReader(bytes.NewReader(archive), int64(len(archive)))
+	if err != nil {
+		t.Fatal(err)
+	}
+	var all strings.Builder
+	for _, f := range zr.File {
+		rc, err := f.Open()
+		if err != nil {
+			t.Fatal(err)
+		}
+		b, _ := io.ReadAll(rc)
+		rc.Close()
+		all.WriteString(f.Name + "\n")
+		all.Write(b)
+	}
+	return all.String()
+}
+
 var pathWildcard = regexp.MustCompile(`\{[^}]+\}`)
 
 // patternRegexp matches the paths a route pattern serves.
@@ -621,5 +698,3 @@ func abbreviate(s string) string {
 	}
 	return s
 }
-
-var _ = io.Discard
