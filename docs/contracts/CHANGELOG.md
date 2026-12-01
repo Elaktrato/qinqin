@@ -5,6 +5,17 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #323 — the permission table and the authorization matrix (contract 78)
+
+- **New fixture `auth/permissions.json`** (rule `auth/permissions`, `auth/README.md` "The permission table"):
+  GENERATED from the route table; every route with `access`, `allow`, `token` and the new `owner` (server, self,
+  object, workspace, ticket, shared, admin). Decoded by Go (`permissions_test.go`, `authz_matrix_test.go`) and by
+  `scripts/gen-api-docs.mjs` (the Owner column of `docs/wiki/API-Routes.md`).
+- **Rule written down:** another user's object or workspace answers 404, never 403.
+- **Changed answer:** `POST /api/events/batch` counts an event whose id belongs to another user's event as
+  `accepted`, not as a duplicate (the answer no longer confirms the id); the other user's event is untouched.
+- Reserved values for groups (#313): `owner` `group`, `access` `group-admin`.
+
 ## #202 — Wiktionary converter and the character-origin record (contract 71)
 
 - **New contract folder `origins/`** with the fixtures `origins.json` (rule `origins/record`: one line of an origins

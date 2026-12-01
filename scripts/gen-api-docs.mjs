@@ -4,6 +4,8 @@
 //                               (kept equal to the Go route table by TestRoutesFixture)
 //                               and docs/contracts/auth/tokens-routes.json (the Token
 //                               column; kept equal by TestTokenRoutesFixture)
+//                               and docs/contracts/auth/permissions.json (the Owner
+//                               column; kept equal by TestPermissionsFixture)
 //   docs/wiki/API-Errors.md  <- docs/contracts/auth/errors.json
 // Usage: node scripts/gen-api-docs.mjs [--check] [repo-root]
 //   --check  write nothing; exit 1 when a committed page differs.
@@ -29,13 +31,39 @@ function tokenLabel(rule) {
 	return rule.scope + ws;
 }
 
-export function renderRoutes(routes, tokens = []) {
+// OWNERS words a route's ownership (docs/contracts/auth/README.md, "The permission table").
+const OWNERS = {
+	server: 'server',
+	self: 'self',
+	object: 'own object',
+	workspace: 'own workspace',
+	ticket: 'ticket',
+	shared: 'shared',
+	admin: 'any (admin)'
+};
+
+function ownerLabel(row) {
+	const label = OWNERS[row.owner];
+	if (label === undefined) throw new Error(`unknown owner for ${row.pattern}: ${row.owner}`);
+	return label;
+}
+
+export function renderRoutes(routes, tokens = [], permissions = []) {
 	const patterns = new Set(routes.map((r) => r.pattern));
 	const byPattern = new Map();
 	for (const t of tokens) {
 		if (!patterns.has(t.pattern)) throw new Error(`token rule for ${t.pattern}, which is not a route`);
 		tokenLabel(t);
 		byPattern.set(t.pattern, t);
+	}
+	const owners = new Map();
+	for (const p of permissions) {
+		if (!patterns.has(p.pattern)) throw new Error(`permission row for ${p.pattern}, which is not a route`);
+		owners.set(p.pattern, ownerLabel(p));
+	}
+	if (permissions.length) {
+		const missing = routes.filter((r) => !owners.has(r.pattern)).map((r) => r.pattern);
+		if (missing.length) throw new Error(`no permission row for ${missing.join(', ')}`);
 	}
 	const out = [
 		'# API routes',
@@ -45,15 +73,17 @@ export function renderRoutes(routes, tokens = []) {
 		`Every route the server registers (${routes.length} in total), grouped by who may call it. The list is generated from the route table, so it is complete but terse: for request and response shapes see [API reference](API-Reference), [API overview](API-Overview) and the fixtures under [docs/contracts](https://github.com/Elaktrato/qinqin/tree/develop/docs/contracts). Authentication and error codes: [API overview](API-Overview) and [API errors](API-Errors).`,
 		'',
 		'The **Token** column says whether a [personal access token](API-Access-tokens) may call the route: `read` (a read or write token), `write` (a write token only), with `(workspace)` when a token limited to one workspace must send `?workspace=<its id>`, and `(all)` when only a token for all workspaces may (a limited one gets 403 `token_workspace`). `—`: never with a token (403 `token_not_allowed`).',
+		'',
+		'The **Owner** column says whose data the route reaches ([permission table](https://github.com/Elaktrato/qinqin/blob/develop/docs/contracts/auth/README.md), `docs/contracts/auth/permissions.json`): `server` (shared server data or sign-in, no user\'s own data), `self` (the caller\'s own data, found from the session), `own object` (an id in the path that must be the caller\'s), `own workspace` (a workspace in the query or body that must be the caller\'s), `ticket` (the request carries its own single-use credential), `shared` (another user\'s object any signed-in user may see: profile pictures), `any (admin)` (server settings or any account). Another user\'s object or workspace answers 404, never 403.',
 		''
 	];
 	for (const [key, title, note] of ACCESS) {
 		const rows = routes.filter((r) => r.access === key).map((r) => r.pattern).sort();
 		if (rows.length === 0) continue;
-		out.push(`## ${title} (${rows.length})`, '', note, '', '| Method | Path | Token |', '|---|---|---|');
+		out.push(`## ${title} (${rows.length})`, '', note, '', '| Method | Path | Token | Owner |', '|---|---|---|---|');
 		for (const p of rows) {
 			const i = p.indexOf(' ');
-			out.push(`| \`${p.slice(0, i)}\` | \`${p.slice(i + 1)}\` | ${tokenLabel(byPattern.get(p))} |`);
+			out.push(`| \`${p.slice(0, i)}\` | \`${p.slice(i + 1)}\` | ${tokenLabel(byPattern.get(p))} | ${owners.get(p) ?? '—'} |`);
 		}
 		out.push('');
 	}
@@ -86,8 +116,9 @@ export function generate(root) {
 	const routes = JSON.parse(readFileSync(resolve(root, 'apps/web/src/lib/pwa/sw/routes.fixture.json'), 'utf8'));
 	const errors = JSON.parse(readFileSync(resolve(root, 'docs/contracts/auth/errors.json'), 'utf8'));
 	const tokens = JSON.parse(readFileSync(resolve(root, 'docs/contracts/auth/tokens-routes.json'), 'utf8')).routes;
+	const permissions = JSON.parse(readFileSync(resolve(root, 'docs/contracts/auth/permissions.json'), 'utf8')).routes;
 	return {
-		'docs/wiki/API-Routes.md': renderRoutes(routes, tokens),
+		'docs/wiki/API-Routes.md': renderRoutes(routes, tokens, permissions),
 		'docs/wiki/API-Errors.md': renderErrors(errors)
 	};
 }
