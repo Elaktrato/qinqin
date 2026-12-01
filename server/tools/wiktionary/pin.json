@@ -1,0 +1,17 @@
+{
+  "source": "https://kaikki.org/dictionary/",
+  "licence": {
+    "checked": "",
+    "statement": "To fill at pin time: what kaikki.org's pages (https://kaikki.org/dictionary/ and https://kaikki.org/dictionary/rawdata.html) state about the extracted data's licence and the attribution asked for, and what Wiktionary's licensing page (https://en.wiktionary.org/wiki/Wiktionary:Copyrights) states (CC BY-SA 4.0 and GFDL). Not checked when the tool was written (2026-12-01, no network to kaikki.org); wiktextract's own LICENSE (MIT for the code; files under tests/ CC BY-SA or GFDL) was read at commit 71325e50b288a8d60fe1f67ff88fc857d65ff98e."
+  },
+  "extracts": [
+    {
+      "name": "Chinese",
+      "language": "zh",
+      "url": "https://kaikki.org/dictionary/Chinese/kaikki.org-dictionary-Chinese.jsonl",
+      "extractDate": "",
+      "sha256": "",
+      "packs": ["han-origins-wiktionary"]
+    }
+  ]
+}

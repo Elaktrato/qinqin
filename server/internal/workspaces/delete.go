@@ -42,7 +42,10 @@ func byWorkspace(table string) rule {
 // to the workspace, the library books with their bookmarks and highlights,
 // the journal photos.
 func rules() []rule {
-	out := []rule{byWorkspace("study_events"), byWorkspace("keyed_rows"), byWorkspace("reminder_facts")}
+	// The search index (#308) and its queue: the content's triggers already
+	// remove what its deletes remove; these catch the rest of the workspace.
+	out := []rule{byWorkspace("study_events"), byWorkspace("keyed_rows"), byWorkspace("reminder_facts"),
+		byWorkspace("search_docs"), byWorkspace("search_dirty")}
 	for _, table := range study.Tables() {
 		out = append(out, byWorkspace(table))
 	}

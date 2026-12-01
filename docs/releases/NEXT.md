@@ -4,10 +4,15 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Upgrading
 
-(nothing yet)
+- Migration 065 adds the search index of the learners' own texts (#308). The first start after the upgrade indexes
+  every journal entry, library book, note and own sentence in the background; the database grows by about three to
+  five times the indexed text.
 
 ## New
 
+- **Wiktionary converter** (#202, maintainers): `server/tools/wiktionary` turns kaikki.org extracts of English
+  Wiktionary into packs: the character origins for #230 (`han-origins-wiktionary`, CC BY-SA 4.0, generated once the
+  owner pins the Chinese extract) and, for local use, a dictionary from any language. The origin record is contract 74.
 - **Find a character by drawing it** (#70): Search → Draw a character, in any stroke order; results follow every stroke
   and open the entry. Dictation cards can be answered by hand (**Write by hand**). New public route
   `GET /api/stroke-shapes?language=` (contract 68).
@@ -24,3 +29,6 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   each pack, the largest items and files of deleted accounts. Sizes and counts only, never a file's content or name.
   Measured on request in the background and kept for 10 minutes. Actions: clear one person's AI audio, remove older
   pre-restore copies (each person's newest stays). New admin routes under `/api/admin/storage` (contract 75).
+- **Search your own texts** (#308): the search page also finds the query in your journal, books and imported texts,
+  notes and own sentences, inside words too, by kana, romaji or pinyin and in every form of a Japanese verb; results
+  open at their place (the reader at the paragraph). Contract 70.

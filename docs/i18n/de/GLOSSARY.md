@@ -323,3 +323,11 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font names stay as they are.
 | table / row (database) / write-ahead log | die Tabelle / die Zeile / das Write-Ahead-Log | |
 | estimate (admin sizes) | geschätzt | „Datenbank (geschätzt)“ |
 | files of deleted accounts / Imported / Not installed (pack tags) | Dateien gelöschter Konten / Importiert / Nicht installiert | |
+
+## Search your own texts (#308)
+
+| English | German | Note |
+|---|---|---|
+| your own texts (journal, books, notes, own sentences) | deine eigenen Texte | one phrase in every string; the deletion line „der eigenen Texte“ (no possessive: it also shows in the admin dialog) |
+| result (one piece in the list) / match (one occurrence in it) | das Ergebnis / der Treffer | „3 Treffer“ for occurrences, „Ergebnisse“ for the list |
+| Also searched for {words}. | „Es wurde auch nach {words} gesucht.“ | a whole sentence, not „Auch gesucht nach …“ |

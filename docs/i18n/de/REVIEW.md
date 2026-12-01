@@ -529,3 +529,19 @@ native-German teacher agents (R1, R2). Applied:
   plurals over the raw count (`{count}`), German with R2's „bisher # Dateien mit {size}“.
 - Glossary: a section „Storage overview (#310)“.
 - Not applied: none.
+
+## Search your own texts (2026-12-01, #308)
+
+The 18 new keys of the own-content search (`search.own.*`, `admin.delete.preview.searchIndex`), read by two
+native-German teacher agents ("Becker", "Wolf"). Applied (builder's decisions):
+
+- `search.own.also` (both, should-fix): „Es wurde auch nach {words} gesucht.“ — a whole sentence instead of the
+  clipped participle. The list inside is built with the interface locale (`formatList`, „… und …“).
+- `search.own.searching` (both, should-fix): no space before the ellipsis („…durchsucht…“), as the other status lines.
+- `search.own.none` (both, nit): „„{query}“ kommt in deinem Tagebuch, deinen Büchern, Notizen und Sätzen nicht vor.“
+  (Becker's word order).
+- `search.own.more`: „Mehr zeigen“, the wording of the reader's read-next list (both had passed „Mehr anzeigen“).
+- `search.own.untitled` dropped: the journal's own „Eintrag ohne Titel“ (`journal.untitled`) is used.
+- Glossary: „deine eigenen Texte“, Ergebnis / Treffer, the also-searched sentence.
+- Checked, nothing to change: the retry button is the shared „Noch einmal versuchen“; „Notizen“ matches the entry
+  page; the deletion line has no possessive.

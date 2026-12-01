@@ -328,13 +328,14 @@ func TestDatabaseGroups(t *testing.T) {
 
 func TestSearchTablesAreTheSearchIndex(t *testing.T) {
 	f := newFixture(t)
-	exec(t, f.db, `CREATE TABLE search_docs (user_id INTEGER NOT NULL, body TEXT NOT NULL)`)
-	exec(t, f.db, `CREATE VIRTUAL TABLE search_fts USING fts5(body)`)
+	// The search index of #308 (migration 065): its docs name a user; the FTS
+	// table and its shadow tables are filled by the triggers.
 	for i := 0; i < 30; i++ {
-		exec(t, f.db, `INSERT INTO search_docs (user_id, body) VALUES (?, ?)`, f.alice, strings.Repeat("字", 400))
-		exec(t, f.db, `INSERT INTO search_fts (body) VALUES (?)`, strings.Repeat("字 ", 400))
+		exec(t, f.db, `INSERT INTO search_docs (user_id, language, source, ref, title, body, updated_at)
+			VALUES (?, 'zh', 'note', ?, '', ?, ?)`, f.alice, strconv.Itoa(i), strings.Repeat("字", 400), ts)
 	}
-	exec(t, f.db, `INSERT INTO search_docs (user_id, body) VALUES (?, 'b')`, f.bob)
+	exec(t, f.db, `INSERT INTO search_docs (user_id, language, source, ref, title, body, updated_at)
+		VALUES (?, 'zh', 'note', 'b', '', 'b', ?)`, f.bob, ts)
 	r := scan(t, f)
 	var search int64
 	for _, g := range r.Database.Groups {

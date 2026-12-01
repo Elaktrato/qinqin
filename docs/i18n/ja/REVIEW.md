@@ -520,3 +520,22 @@ native-Japanese teacher agents (R1, R2). Applied:
 - Not applied: R1's ダウンロード用パッケージ (R2 keeps the glossary's ダウンロードパッケージ); R2's アンインストール済み for
   `pack.notInstalled` (a folder can also be left by a failed install; 未インストール says what is true either way).
 - Glossary: a section 「Storage overview (#310)」.
+
+## Search your own texts (2026-12-01, #308)
+
+The 18 new keys of the own-content search (`search.own.*`, `admin.delete.preview.searchIndex`), read by two
+native-Japanese teacher agents ("Sato", "Nakamura"). Applied (builder's decisions):
+
+- `admin.delete.preview.searchIndex` (Sato must-fix, Nakamura should-fix): 「日記・本・メモ・例文の検索用データ#件」 —
+  自分の read as the administrator's own texts in the admin dialog.
+- `search.own.searching` (both, should-fix): 「自分のテキストを検索中…」 (status lines use 〜中…).
+- `search.own.announce` (both, nit; Sato's form): 「自分のテキストで「{query}」の検索結果が#件見つかりました。」 — the
+  count is results, not occurrences; a full sentence with 。.
+- `search.own.filter` (both, nit; Nakamura's form): 「自分のテキストを種類で絞り込む」.
+- `search.own.hits` (Sato, nit): 「#か所で一致」.
+- `search.own.more`: 「もっと見る」, the wording of the reader's read-next list (both had passed 「さらに表示」).
+- `search.own.untitled` dropped: the journal's own 「無題の日記」 (`journal.untitled`) is used.
+- Glossary: 自分のテキスト, 件 / か所, 例文 for the filter, 〜を検索中….
+- Not applied: Sato's idea of 「自分の日記・本・メモ」 as the heading. テキスト is also the library's word for an
+  imported text, but the section's filters and group headings (日記・本・メモ・例文) say at once what it covers, and one
+  phrase is kept in every string (Nakamura).

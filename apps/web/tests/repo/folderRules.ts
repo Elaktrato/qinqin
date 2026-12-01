@@ -26,6 +26,7 @@ export const LOGIC_FOLDERS = [
 	'i18n',
 	'languages',
 	'native',
+	'origins',
 	'packages',
 	'radicals',
 	'routing',

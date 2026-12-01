@@ -357,3 +357,12 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font/licence names stay as they are. Pu
 | write-ahead log | 先行書き込みログ（WAL） | label and size with ： |
 | person (accounts in admin lists) | ユーザー | ユーザー別; usernames in admin text without さん |
 | Download packages (storage category) | ダウンロードパッケージ | never パック |
+
+## Search your own texts (#308)
+
+| English | Japanese | Note |
+|---|---|---|
+| your own texts (journal, books, notes, own sentences) | 自分のテキスト | one phrase in every string; the deletion line names the sources (日記・本・メモ・例文) instead, as it also shows in the admin dialog |
+| result / match (occurrence) | 件 / か所 | 「検索結果が#件」 for results, 「#か所で一致」 for occurrences in one result |
+| sentences (filter) | 例文 | not 自作の例文: the group holds saved and kept AI sentences too |
+| Searching… (status) | 〜を検索中… | status lines use 〜中… |
