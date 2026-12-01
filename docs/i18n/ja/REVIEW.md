@@ -603,3 +603,21 @@ The 3 new keys `journal.photo.vertical`, `journal.photo.verticalNote`, `journal.
   (B's form; A suggested 使います). Kept 「上から下へ、右から左へ」 (B: fine; A would drop the first へ).
 - `journal.photo.verticalMissing` (both: 「縦書きの日本語のモデル」 stacks の): 「縦書き日本語用のモデルがありません。」 (B's form;
   A suggested 縦書き日本語のモデル).
+
+## Theme editor (2026-12-01, #311)
+
+The 101 new keys `settings.themeEditor.*`, `settings.appearance.makeTheme`, `settings.appearance.ownThemes`,
+`apiError.themeContrast`, `apiError.themeInvalid`, `apiError.themeLimit` and `admin.delete.preview.ownThemes`, read by
+two native-Japanese teacher agents (R1, R2) with the screen described and the glossary (theme = テーマ, accent =
+アクセントカラー). Applied (builder's decisions):
+
+- Agreed by both: `deleteHint` 「このテーマを使用中の場合は、代わりにqinqinの標準テーマが使われます。」 (戻ります implied it was used
+  before); `hint` without the repeated 保存 (「保存したテーマはアカウントに保管され、ほかの人には見えません。」, between R1's
+  ご自身の and R2's のみ); `needs` 「{ratio}以上が必要」 (no colon before the ratio's colon); `pair` 「{bg}上の{fg}」;
+  `token.accentNamed` 「アクセントカラー（{name}）」 (no space before a placeholder, the glossary term); `token.chrome` 「外枠」
+  (beside フォーカス枠 and 線); `scheme` 「テーマの種類」 (R2; a legend is a noun, R1 suggested ライトまたはダーク).
+- R1 only: `apiError.themeContrast` quotes the list's label exactly (「不足：保存できません」); `accentsHint`
+  「…に使われます」 (a button is coloured, not indicated); `blocked` counts colours with 色 (「…文字色が#色あります」);
+  `filesHint` names the administrator as the one who installs.
+- R2 only: `derived.readableMuted` 「補助テキスト（実際の表示）」 (short inside the pair row); `preview.level` 「HSK 1級」
+  (glossary: HSK levels as 級).

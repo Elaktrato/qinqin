@@ -607,3 +607,23 @@ decisions):
   „die Seite“).
 - `journal.credit.tesseract` (both; B optional): „…; es wird nichts weitergegeben.“ instead of the word-for-word
   „nichts wird irgendwohin gesendet“.
+
+## Theme editor (2026-12-01, #311)
+
+The 101 new keys `settings.themeEditor.*`, `settings.appearance.makeTheme`, `settings.appearance.ownThemes`,
+`apiError.themeContrast`, `apiError.themeInvalid`, `apiError.themeLimit` and `admin.delete.preview.ownThemes`, read by
+two native-German teacher agents (R1, R2) with the screen described and the glossary (theme = das Design). Applied
+(builder's decisions):
+
+- Agreed by both: `check.warns` „Zu niedrig, nur eine Warnung“ („Hinweis“ is the glossary's hint); `derived.hint`
+  „Diese Farben werden aus den Farben oben abgeleitet, damit sie lesbar bleiben. Um sie anzupassen, ändere die Farben
+  oben.“; `filesHint` without the capitalised „Sie“ after a colon (R2's „Ein Design-Paket kann ein Admin für alle auf
+  diesem Server installieren.“); `full` with the glossary formula „bereits die Höchstzahl von {count} Designs“;
+  `startHint` „von jedem anderen Design entsteht eine neue Kopie“ (R2; the original stays); `apiError.themeContrast`
+  „zu blass zum Lesen“ (R2, as `blocked`); `deleteHint` „Überall, wo du es verwendest, gilt stattdessen das
+  Standarddesign von qinqin.“ (R2's „Überall, wo“, R1's „gilt stattdessen“).
+- R1 only: `check.blocks` „Zu niedrig, Speichern nicht möglich“ (the comma kept, as `check.warns`); `accentsHint`
+  „heben … hervor“ (the glossary keeps „markieren“ for reader marks); `token.panel` „Hintergrund“ („Nebentext auf
+  Seite“ read like a page reference); `token.raised` „Nebenflächen“ („Text auf Abgehobene Flächen“ did not decline).
+- R2 only: `started` „Ausgangsdesign: „{name}“.“ (the term of `startFrom`); `token.accentNamed` „Akzentfarbe {name}“
+  (as the group and the hints).
