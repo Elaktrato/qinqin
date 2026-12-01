@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import fixture from '../../../../../docs/contracts/handwriting/route.json';
-import { decodeStrokeShapes, fetchStrokeShapes } from './strokeShapes';
+import { decodeStrokeShapes, fetchStrokeShapes, type StrokeShapesBody } from './strokeShapes';
 import { StrokeShapesCache } from '../context/caches';
 
 const { api } = vi.hoisted(() => ({ api: vi.fn() }));
@@ -10,7 +10,7 @@ vi.mock('./client', () => ({ api }));
 describe('decodeStrokeShapes', () => {
 	for (const c of fixture.cases) {
 		it(`decodes the ${c.language} body`, () => {
-			const decoded = decodeStrokeShapes(c.body);
+			const decoded = decodeStrokeShapes(c.body as StrokeShapesBody);
 			expect(decoded.language).toBe(c.language);
 			expect(decoded.candidates.chars).toEqual(Object.keys(c.body.chars));
 		});

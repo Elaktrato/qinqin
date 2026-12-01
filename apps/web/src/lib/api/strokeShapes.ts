@@ -38,7 +38,13 @@ export function fetchStrokeShapes(cache: StrokeShapesCache, code: string): Promi
 	const params = new URLSearchParams({ language });
 	const promise = api<Partial<StrokeShapesBody> | null>(`/api/stroke-shapes?${params}`, { auth: false }).then(
 		(body) => {
+			const started = performance.now();
 			const shapes = decodeStrokeShapes(body);
+			try {
+				performance.measure('handwriting:build', { start: started });
+			} catch {
+				// No User Timing (an old WebView): nothing to record.
+			}
 			if (cache.inFlight.get(language) === promise) {
 				cache.inFlight.delete(language);
 				cache.loaded.set(language, shapes);

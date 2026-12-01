@@ -85,13 +85,15 @@ candidates. Output: at most `results` characters, cost ascending, ties in code p
 4. **Search.** Only candidates with `n − below ≤ m ≤ n + above` strokes are scored. A cheap bound first: the stroke cost
    over `coarsePoints` only; for each drawn stroke its cheapest candidate stroke and for each candidate stroke its
    cheapest drawn stroke, the larger of the two sums plus `unmatched × |n − m|`, divided by `max(n, m)`, plus
-   `countWeight × |n − m|`. The `shortlist` best by that bound get the exact character cost. No ink, no results.
+   `countWeight × |n − m|`. The `shortlist` best by that bound (ties: code point order) get the exact character cost.
+   An implementation may drop a candidate as soon as its partial bound is above the worst of the best `shortlist`
+   bounds so far: the shortlist does not change. No ink, no results.
 
 The constants were tuned against the hand model (`apps/web/scripts/handwriting-ink-model.mjs`); the measured accuracy
 and speed are in `docs/superpowers/plans/2026-12-01-70-handwriting.md`.
 
 ## Where the web offers it
 
-`/search/draw` (an icon button in the search field when the study language's profile has stroke data) and the
-dictation card's **Write** button (a chosen candidate is typed into the answer field). A result opens the character's
+`/search/draw` (an icon button in the search field beside the parts search, for a Han-script study language: `script: han` in `languages/`, Chinese and Japanese) and the
+dictation card's **Write by hand** button (Han-script languages) (a chosen candidate is typed into the answer field). A result opens the character's
 entry (its id from `GET /api/characters`), else a search for the character.

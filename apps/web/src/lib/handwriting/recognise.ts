@@ -159,6 +159,47 @@ function assignment(size: number): (cost: Float64Array, n: number) => number {
 	};
 }
 
+/** The largest of the best (smallest) `size` values offered so far; Infinity until `size` were offered. */
+class MaxHeap {
+	private readonly items: Float64Array;
+	private length = 0;
+	constructor(private readonly size: number) {
+		this.items = new Float64Array(Math.max(1, size));
+	}
+
+	worst(): number {
+		return this.length < this.size ? Infinity : this.items[0];
+	}
+
+	offer(value: number): void {
+		const h = this.items;
+		if (this.length < this.size) {
+			let i = this.length++;
+			h[i] = value;
+			while (i > 0) {
+				const parent = (i - 1) >> 1;
+				if (h[parent] >= h[i]) break;
+				[h[parent], h[i]] = [h[i], h[parent]];
+				i = parent;
+			}
+			return;
+		}
+		if (value >= h[0]) return;
+		h[0] = value;
+		let i = 0;
+		for (;;) {
+			const l = 2 * i + 1;
+			const r = l + 1;
+			let top = i;
+			if (l < this.length && h[l] > h[top]) top = l;
+			if (r < this.length && h[r] > h[top]) top = r;
+			if (top === i) break;
+			[h[top], h[i]] = [h[i], h[top]];
+			i = top;
+		}
+	}
+}
+
 /** recognise ranks `candidates` against `ink` (strokes of pad-unit points, in any order): at most params.results. */
 export function recognise(ink: readonly (readonly Pt[])[], candidates: Candidates, params: Params = HANDWRITING): Hit[] {
 	const P = params.points;
@@ -177,35 +218,66 @@ export function recognise(ink: readonly (readonly Pt[])[], candidates: Candidate
 		})
 	);
 	const all = Array.from({ length: P }, (_, k) => k);
-	const coarse = params.coarsePoints;
+	const coarse = Int32Array.from(params.coarsePoints);
+	const nc = coarse.length;
 	const { start, xy, chars } = candidates;
 	const rev = params.reversePenalty;
+	// min(fwd / nc, back / nc + rev) = min(fwd, back + rev * nc) / nc
+	const revC = rev * nc;
 	const lo = n - params.below;
 	const hi = n + params.above;
 
-	// The cheap bound over every candidate in the stroke window.
+	// The cheap bound over every candidate in the stroke window. A candidate is dropped as soon as its partial bound
+	// (the rows so far only grow) is above the worst of the best `shortlist` bounds seen: it could not make the
+	// shortlist, so the shortlist is the same as without the shortcut.
 	const bound = new Float64Array(chars.length);
 	const order: number[] = [];
 	const colMin = new Float64Array(candidates.maxStrokes);
-	for (let c = 0; c < chars.length; c++) {
+	const best = new MaxHeap(params.shortlist);
+	candidates: for (let c = 0; c < chars.length; c++) {
 		const s0 = start[c];
 		const m = start[c + 1] - s0;
 		if (m < lo || m > hi) continue;
+		const diff = Math.abs(n - m);
+		const N = Math.max(n, m);
+		const extra = params.unmatched * diff;
+		const count = params.countWeight * diff;
+		const worst = best.worst();
 		colMin.fill(Infinity, 0, m);
 		let rows = 0;
 		for (let i = 0; i < n; i++) {
-			let best = Infinity;
+			let rowBest = Infinity;
+			const a = i * P * 2;
 			for (let j = 0; j < m; j++) {
-				const cost = strokeCost(inkXy, i, xy, s0 + j, P, coarse, rev);
-				if (cost < best) best = cost;
+				// strokeCost over the coarse points, unrolled: this loop is most of the time of a lookup.
+				const b = (s0 + j) * P * 2;
+				let fwd = 0;
+				let back = 0;
+				for (let q = 0; q < nc; q++) {
+					const ka = a + 2 * coarse[q];
+					const ax = inkXy[ka];
+					const ay = inkXy[ka + 1];
+					const kf = b + 2 * coarse[q];
+					const kb = b + 2 * (P - 1 - coarse[q]);
+					let dx = ax - xy[kf];
+					let dy = ay - xy[kf + 1];
+					fwd += Math.sqrt(dx * dx + dy * dy);
+					dx = ax - xy[kb];
+					dy = ay - xy[kb + 1];
+					back += Math.sqrt(dx * dx + dy * dy);
+				}
+				const cost = Math.min(fwd, back + revC) / nc;
+				if (cost < rowBest) rowBest = cost;
 				if (cost < colMin[j]) colMin[j] = cost;
 			}
-			rows += best;
+			rows += rowBest;
+			if ((rows + extra) / N + count > worst) continue candidates;
 		}
 		let cols = 0;
 		for (let j = 0; j < m; j++) cols += colMin[j];
-		const diff = Math.abs(n - m);
-		bound[c] = (Math.max(rows, cols) + params.unmatched * diff) / Math.max(n, m) + params.countWeight * diff;
+		bound[c] = (Math.max(rows, cols) + extra) / N + count;
+		if (bound[c] > worst) continue;
+		best.offer(bound[c]);
 		order.push(c);
 	}
 	order.sort((a, b) => bound[a] - bound[b] || a - b);
