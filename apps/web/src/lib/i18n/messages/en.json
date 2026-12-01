@@ -397,7 +397,7 @@
 	"admin.offsite.frequency.weekly": "Weekly",
 	"admin.offsite.intro": "Back up the whole server on a schedule to storage outside this machine. Every backup is encrypted on the server with your passphrase before it leaves.",
 	"admin.offsite.keep": "Backups to keep",
-	"admin.offsite.keepHint": "Older ones are deleted from the target after each successful backup.",
+	"admin.offsite.keepHint": "After each successful backup, older ones beyond this number are deleted from the target.",
 	"admin.offsite.loadError": "The off-site backup settings could not be loaded.",
 	"admin.offsite.local.off": "QINQIN_BACKUP_LOCAL_DIR does not name an existing directory outside the data directory, so this target is not available.",
 	"admin.offsite.local.on": "Backups go to the directory set in QINQIN_BACKUP_LOCAL_DIR.",

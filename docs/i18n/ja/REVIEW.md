@@ -550,3 +550,22 @@ The 4 new keys of the reader's writing direction (`reader.display.writing`, `.ho
 - `horizontal`, `vertical`, `declaredVertical` (both): fine; 縦書き without 「（上から下）」.
 - Glossary: a section 「Vertical text (#150)」.
 - Not applied: Sato's nit 「この本は縦書き用に作られています。」 (Tanaka: 組まれています is the natural publishing phrase).
+
+## Off-site backups (2026-12-01, #233)
+
+The 120 new keys of the off-site backups (109 `admin.offsite.*`, four audit actions, seven `apiError.*`) and the failure
+mail (`mail.offsiteFailed.*`, server catalogue), read by two native-Japanese teacher agents (R1, R2,
+`claude -p --effort high`, no tools). Applied (builder's decisions):
+
+- Agreed by both (must-fix): `ownPassword` 「ご自身のパスワード（保存に必要）」 and `ownPasswordKey`
+  「ご自身のパスワード（パスフレーズの設定に必要）」 (no あなた); `actionError` 「操作に失敗しました。もう一度お試しください。」 (the
+  glossary's wording).
+- Agreed by both (should-fix): `keepHint` (only the backups beyond the number are deleted; the English was rewritten
+  too), `passphrase.warning` (取り戻す, not 再発行; R2's form), the failure mail says 保存先 like the page (R2 kept
+  送信しています, as the other mails).
+- `secret.replace`: R1 置き換え, R2 変更; 変更 chosen (the usual label for a stored credential).
+- One reviewer, applied: `error.wrongPassphrase` 復号 (R1), `s3.pathStyle` 「MinIOなど、AWS以外の大半のプロバイダー」 (R1:
+  the old form read as "other than MinIO and AWS"), `restoreHelp` 別のマシンでも・上記 (R1), `field.bucket` 英小文字 (R1),
+  `passphrase.mismatch` short form (R1), `intro` keeps "on the server" (R2), `status.next` 「次回のバックアップ予定」 (R2).
+- Not applied: R1's お送りしています in the mail (the other mails say 送信).
+- Glossary: a section 「Off-site backups (#233)」.

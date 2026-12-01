@@ -374,3 +374,16 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font/licence names stay as they are. Pu
 | Writing direction (reader Display) | 文字列の方向 | as Word; not 文字の向き (rotating single characters), 書字方向 or 組方向 (jargon) |
 | Horizontal / Vertical | 横書き / 縦書き | never 横方向 / 縦方向; no 「（上から下）」 after 縦書き |
 | This book is set vertically | この本は縦書きで組まれています。 | 組む is the publishing word |
+
+## Off-site backups (#233)
+
+| English | Japanese | Note |
+|---|---|---|
+| off-site backup | 外部バックアップ | 定期外部バックアップ for a scheduled one |
+| passphrase (backup) | パスフレーズ | not パスワード (that is the account's) |
+| target (where backups go) | 保存先 | also in the failure mail; never バックアップ先 |
+| restore test | 復元テスト | |
+| Your password, to save | ご自身のパスワード（保存に必要） | the pattern for every re-authentication label of the section |
+| decrypt the key | 鍵を復号する | not 鍵を開ける |
+| Replace (stored secret, button) | 変更 | button labels are nouns or verb stems |
+| scheduled / by hand (run trigger) | 定期 / 手動 | |
