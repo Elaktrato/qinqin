@@ -13,6 +13,10 @@ import (
 	"qinqin/internal/yomitan"
 )
 
+// fileCSP is the policy of every stored-file response (#324): a file is
+// never a page.
+const fileCSP = "default-src 'none'; sandbox"
+
 // The domain packages' own caps are the upload contract's
 // (docs/contracts/uploads/intake.json): a cap changed in one place only
 // fails here.

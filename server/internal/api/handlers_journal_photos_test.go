@@ -74,7 +74,8 @@ func TestPhotoRoutes(t *testing.T) {
 
 	get := doJSON(t, http.MethodGet, env.url, path, env.token, nil)
 	if get.StatusCode != 200 || get.Header.Get("Content-Type") != "image/jpeg" ||
-		get.Header.Get("Cache-Control") != "no-store" || get.Header.Get("X-Content-Type-Options") != "nosniff" {
+		get.Header.Get("Cache-Control") != "no-store" || get.Header.Get("X-Content-Type-Options") != "nosniff" ||
+		get.Header.Get("Content-Security-Policy") != fileCSP {
 		t.Fatalf("GET: %d %v", get.StatusCode, get.Header)
 	}
 	if b, _ := io.ReadAll(get.Body); len(b) < 10 {

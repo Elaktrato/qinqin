@@ -114,9 +114,8 @@ func (s *server) handleGetPhoto(w http.ResponseWriter, r *http.Request) {
 		photoNotFound(w, err)
 		return
 	}
-	w.Header().Set("Content-Type", "image/jpeg")
+	setFileHeaders(w.Header(), "image/jpeg")
 	w.Header().Set("Cache-Control", "no-store")
-	w.Header().Set("X-Content-Type-Options", "nosniff")
 	w.Write(data)
 }
 

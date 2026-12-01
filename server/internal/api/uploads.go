@@ -33,3 +33,12 @@ func formField(up *intake.Upload, r *http.Request, name string) string {
 	}
 	return r.URL.Query().Get(name)
 }
+
+// setFileHeaders marks a stored-file response (#324): the type the server
+// recorded, never sniffed by the browser, and never rendered as a page
+// (no script, no plugin, no framing of its own) even when opened directly.
+func setFileHeaders(h http.Header, contentType string) {
+	h.Set("Content-Type", contentType)
+	h.Set("X-Content-Type-Options", "nosniff")
+	h.Set("Content-Security-Policy", "default-src 'none'; sandbox")
+}

@@ -142,9 +142,8 @@ func (s *server) handleGetAvatar(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	h := w.Header()
-	h.Set("Content-Type", "image/jpeg")
+	setFileHeaders(h, "image/jpeg")
 	h.Set("Cache-Control", "private, no-cache")
-	h.Set("X-Content-Type-Options", "nosniff")
 	h.Set("ETag", `"`+hash+"-"+strconv.Itoa(size)+`"`)
 	serveContent(w, r, time.Time{}, bytes.NewReader(data))
 }
