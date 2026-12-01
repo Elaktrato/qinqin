@@ -144,8 +144,9 @@ export function zoneList(supported: readonly string[] | undefined, current: stri
 
 /** The weekdays 0 (Sunday) to 6 with their names in the interface language. */
 export function weekdayOptions(): { value: number; label: string }[] {
-	// 2026-11-29 is a Sunday.
-	return [0, 1, 2, 3, 4, 5, 6].map((i) => ({ value: i, label: formatWeekday(new Date(Date.UTC(2026, 10, 29 + i)).toISOString().slice(0, 10)) }));
+	// A week of learner days from Sunday 2026-11-29: formatWeekday names a day without any zone shift.
+	const days = ['2026-11-29', '2026-11-30', '2026-12-01', '2026-12-02', '2026-12-03', '2026-12-04', '2026-12-05'];
+	return days.map((day, i) => ({ value: i, label: formatWeekday(day) }));
 }
 
 function runError(code: string): string {

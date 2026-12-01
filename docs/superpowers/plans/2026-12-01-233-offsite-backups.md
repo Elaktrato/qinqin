@@ -267,3 +267,9 @@ and removed after the upload; the local target must be outside the data director
   `TestDocumentedEnvReachesTheStack` caught the two server variables missing from `docker-compose.yml`, and the
   passphrase variable moved to the command-line table; the end-to-end restore test opens the restored database
   read-only (the dbtest convention).
+- Gates (2026-12-01): Go `gofmt` clean, `go vet` clean, 77 packages ok, only the known environment failure
+  `internal/ai TestHostnameResolvingToEmbeddedFormIsRefused` (no IPv6). Web `npm run check` 0 errors, build ok, vitest
+  18,183 passed with 1 failure, the UTC-day guard (`Date.UTC` in `weekdayOptions`), fixed with a fixed week of learner
+  days; then `src/lib/time` and `src/lib/admin` 323 passed and the check 0 errors. e2e 204 passed and 1 skipped (en, de,
+  ja), the off-site spec included. Repo root: scripts 280 passed and 3 skipped, API docs `--check` ok, check-sources ok,
+  no conflict markers.
