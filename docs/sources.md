@@ -1083,6 +1083,27 @@ licence texts are committed at `apps/web/static/OPENCC-JS-LICENSE.TXT` and
 package; a web test keeps them identical) and served by the running app at
 `/OPENCC-JS-LICENSE.TXT` and `/OPENCC-APACHE-2.0.TXT`.
 
+## Offline OCR models (journal photos)
+
+The Docker image's offline photo reading is [Tesseract](https://github.com/tesseract-ocr/tesseract) 5
+(Apache-2.0; it links Leptonica, BSD-2-Clause) with models from
+[tesseract-ocr/tessdata](https://github.com/tesseract-ocr/tessdata) tag 4.1.0, Apache-2.0. None of it is
+committed or compiled into the binary; `--build-arg WITH_OCR=0` leaves all of it out.
+
+- **Alpine packages** `tesseract-ocr` and `tesseract-ocr-data-{eng,chi_sim,chi_tra,jpn}` (Alpine 3.22's APKBUILD
+  builds the models from tessdata 4.1.0; unpinned, like every apk in the image).
+- **`jpn_vert`** (vertical Japanese, #152): Alpine packages no `_vert` model, so `scripts/fetch-tessdata-vert.sh`
+  (the Dockerfile's `tessdata` stage) downloads `jpn_vert.traineddata` (3,039,939 bytes, SHA-256
+  `36879c1aa07634302c9dcb2c1ed4f8fb347c705ad7522dd693ee2e9d68028a79`) and `LICENSE` (SHA-256
+  `cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30`, Apache-2.0) from tessdata commit
+  `4767ea922bcc460e70b87b1d303ebdfed0897da8` (tag 4.1.0) and refuses on any mismatch. The licence is byte-identical to
+  `apps/web/static/TESSERACT-APACHE-2.0.TXT`; the image also keeps it in `/usr/share/licenses/tessdata-jpn_vert/`.
+  Under the owner's 20 MB line for a build argument of its own, so it follows `WITH_OCR`.
+
+The Sources page credits Tesseract (with the models it ships) and Leptonica through the journal feature. The vertical
+test photo `server/internal/journal/testdata/vertical-ja.jpg` is the project's own text (CC BY 4.0) set in Noto Sans
+JP (SIL OFL 1.1, which puts no terms on documents made with the font).
+
 ## Interface font
 
 The interface is set in [Figtree](https://github.com/erikdkennedy/figtree) 2.001
