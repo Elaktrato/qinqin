@@ -6,289 +6,291 @@ Every route the server registers (252 in total), grouped by who may call it. The
 
 The **Token** column says whether a [personal access token](API-Access-tokens) may call the route: `read` (a read or write token), `write` (a write token only), with `(workspace)` when a token limited to one workspace must send `?workspace=<its id>`, and `(all)` when only a token for all workspaces may (a limited one gets 403 `token_workspace`). `—`: never with a token (403 `token_not_allowed`).
 
+The **Owner** column says whose data the route reaches ([permission table](https://github.com/Elaktrato/qinqin/blob/develop/docs/contracts/auth/README.md), `docs/contracts/auth/permissions.json`): `server` (shared server data or sign-in, no user's own data), `self` (the caller's own data, found from the session), `own object` (an id in the path that must be the caller's), `own workspace` (a workspace in the query or body that must be the caller's), `ticket` (the request carries its own single-use credential), `shared` (another user's object any signed-in user may see: profile pictures), `any (admin)` (server settings or any account). Another user's object or workspace answers 404, never 403.
+
 ## Public (47)
 
 No session needed. A restricted session is treated as anonymous.
 
-| Method | Path | Token |
-|---|---|---|
-| `GET` | `/api/account/export/{ticket}` | — |
-| `GET` | `/api/account/restore/safety-export/{ticket}` | — |
-| `GET` | `/api/admin/backup/{ticket}` | — |
-| `GET` | `/api/audio-packs` | read |
-| `GET` | `/api/audio-packs/{id}/credits` | read |
-| `GET` | `/api/auth/options` | — |
-| `GET` | `/api/characters` | read |
-| `GET` | `/api/component-packs` | read |
-| `GET` | `/api/components` | read |
-| `GET` | `/api/dictionaries` | read |
-| `GET` | `/api/entries/{id}` | read |
-| `GET` | `/api/entries/{id}/chars` | read |
-| `GET` | `/api/export/cards/{ticket}` | — |
-| `GET` | `/api/frequency-packs` | read |
-| `GET` | `/api/grammar` | read |
-| `GET` | `/api/grammar/{pack}/{lesson}` | read |
-| `GET` | `/api/image-packs` | — |
-| `GET` | `/api/languages` | read |
-| `GET` | `/api/lemma-packs` | read |
-| `GET` | `/api/lookup` | read |
-| `GET` | `/api/origin-packs` | — |
-| `GET` | `/api/reminders/unsubscribe` | — |
-| `GET` | `/api/schemes` | read |
-| `GET` | `/api/schemes/{id}/characters` | read |
-| `GET` | `/api/schemes/{id}/entries` | read |
-| `GET` | `/api/search` | read |
-| `GET` | `/api/segment/at` | read |
-| `GET` | `/api/sentence-packs` | read |
-| `GET` | `/api/starter-sets` | — |
-| `GET` | `/api/stroke-packs` | read |
-| `GET` | `/api/stroke-shapes` | — |
-| `GET` | `/api/themes` | read |
-| `GET` | `/api/version` | — |
-| `GET` | `/fonts/{file}` | — |
-| `GET` | `/hanzi/{file}` | — |
-| `GET` | `/healthz` | — |
-| `POST` | `/api/auth/email-login/start` | — |
-| `POST` | `/api/auth/email-login/verify` | — |
-| `POST` | `/api/auth/invite/check` | — |
-| `POST` | `/api/auth/login` | — |
-| `POST` | `/api/auth/login/mfa` | — |
-| `POST` | `/api/auth/login/mfa/email` | — |
-| `POST` | `/api/auth/register` | — |
-| `POST` | `/api/auth/reset` | — |
-| `POST` | `/api/auth/reset-request` | — |
-| `POST` | `/api/auth/reset/check` | — |
-| `POST` | `/api/reminders/unsubscribe` | — |
+| Method | Path | Token | Owner |
+|---|---|---|---|
+| `GET` | `/api/account/export/{ticket}` | — | ticket |
+| `GET` | `/api/account/restore/safety-export/{ticket}` | — | ticket |
+| `GET` | `/api/admin/backup/{ticket}` | — | ticket |
+| `GET` | `/api/audio-packs` | read | server |
+| `GET` | `/api/audio-packs/{id}/credits` | read | server |
+| `GET` | `/api/auth/options` | — | server |
+| `GET` | `/api/characters` | read | server |
+| `GET` | `/api/component-packs` | read | server |
+| `GET` | `/api/components` | read | server |
+| `GET` | `/api/dictionaries` | read | server |
+| `GET` | `/api/entries/{id}` | read | server |
+| `GET` | `/api/entries/{id}/chars` | read | server |
+| `GET` | `/api/export/cards/{ticket}` | — | ticket |
+| `GET` | `/api/frequency-packs` | read | server |
+| `GET` | `/api/grammar` | read | server |
+| `GET` | `/api/grammar/{pack}/{lesson}` | read | server |
+| `GET` | `/api/image-packs` | — | server |
+| `GET` | `/api/languages` | read | server |
+| `GET` | `/api/lemma-packs` | read | server |
+| `GET` | `/api/lookup` | read | server |
+| `GET` | `/api/origin-packs` | — | server |
+| `GET` | `/api/reminders/unsubscribe` | — | ticket |
+| `GET` | `/api/schemes` | read | server |
+| `GET` | `/api/schemes/{id}/characters` | read | server |
+| `GET` | `/api/schemes/{id}/entries` | read | server |
+| `GET` | `/api/search` | read | server |
+| `GET` | `/api/segment/at` | read | server |
+| `GET` | `/api/sentence-packs` | read | server |
+| `GET` | `/api/starter-sets` | — | server |
+| `GET` | `/api/stroke-packs` | read | server |
+| `GET` | `/api/stroke-shapes` | — | server |
+| `GET` | `/api/themes` | read | server |
+| `GET` | `/api/version` | — | server |
+| `GET` | `/fonts/{file}` | — | server |
+| `GET` | `/hanzi/{file}` | — | server |
+| `GET` | `/healthz` | — | server |
+| `POST` | `/api/auth/email-login/start` | — | server |
+| `POST` | `/api/auth/email-login/verify` | — | server |
+| `POST` | `/api/auth/invite/check` | — | ticket |
+| `POST` | `/api/auth/login` | — | server |
+| `POST` | `/api/auth/login/mfa` | — | server |
+| `POST` | `/api/auth/login/mfa/email` | — | server |
+| `POST` | `/api/auth/register` | — | server |
+| `POST` | `/api/auth/reset` | — | ticket |
+| `POST` | `/api/auth/reset-request` | — | server |
+| `POST` | `/api/auth/reset/check` | — | ticket |
+| `POST` | `/api/reminders/unsubscribe` | — | ticket |
 
 ## Signed-in user (149)
 
 A full session (`Authorization: Bearer <token>`).
 
-| Method | Path | Token |
-|---|---|---|
-| `DELETE` | `/api/account` | — |
-| `DELETE` | `/api/account/avatar` | — |
-| `DELETE` | `/api/account/mfa/totp` | — |
-| `DELETE` | `/api/account/restore/{token}` | — |
-| `DELETE` | `/api/account/sessions/{id}` | — |
-| `DELETE` | `/api/account/tokens` | — |
-| `DELETE` | `/api/account/tokens/{id}` | — |
-| `DELETE` | `/api/ai/keys/{provider}` | — |
-| `DELETE` | `/api/ai/speech` | — |
-| `DELETE` | `/api/entries/{id}/examples/{draftId}` | — |
-| `DELETE` | `/api/entries/{id}/sentences/{sentenceId}` | — |
-| `DELETE` | `/api/events/lookups` | — |
-| `DELETE` | `/api/journal/conversations/{id}` | — |
-| `DELETE` | `/api/journal/entries/{id}` | — |
-| `DELETE` | `/api/journal/photos/{id}` | — |
-| `DELETE` | `/api/library/books/{id}` | write (all) |
-| `DELETE` | `/api/library/books/{id}/bookmarks/{bid}` | write (all) |
-| `DELETE` | `/api/library/books/{id}/highlights/{hid}` | write (all) |
-| `DELETE` | `/api/push/subscriptions/{id}` | — |
-| `DELETE` | `/api/rows/{key}` | write (workspace) |
-| `DELETE` | `/api/translation/exercises/{id}` | — |
-| `DELETE` | `/api/workspaces/{id}` | — |
-| `GET` | `/api/account/deletion-preview` | — |
-| `GET` | `/api/account/restore/{token}` | — |
-| `GET` | `/api/account/sessions` | — |
-| `GET` | `/api/account/tokens` | — |
-| `GET` | `/api/ai/providers` | — |
-| `GET` | `/api/ai/speech` | — |
-| `GET` | `/api/ai/status` | — |
-| `GET` | `/api/audio/clips/{file}` | read (all) |
-| `GET` | `/api/audio/entries/{id}` | read (all) |
-| `GET` | `/api/avatars/{user}/{hash}` | — |
-| `GET` | `/api/courses` | — |
-| `GET` | `/api/courses/{id}` | — |
-| `GET` | `/api/dictionaries/{id}/media` | — |
-| `GET` | `/api/drills/counters` | — |
-| `GET` | `/api/entries/{id}/compounds` | — |
-| `GET` | `/api/entries/{id}/examples` | — |
-| `GET` | `/api/entries/{id}/homophones` | — |
-| `GET` | `/api/entries/{id}/origin` | — |
-| `GET` | `/api/events` | read (workspace) |
-| `GET` | `/api/features` | read (all) |
-| `GET` | `/api/fonts` | read |
-| `GET` | `/api/frequency-packs/{id}/top` | — |
-| `GET` | `/api/images/entries/{id}` | — |
-| `GET` | `/api/images/reports` | — |
-| `GET` | `/api/journal/capabilities` | — |
-| `GET` | `/api/journal/conversations` | — |
-| `GET` | `/api/journal/conversations/{id}` | — |
-| `GET` | `/api/journal/conversations/{id}/followups` | — |
-| `GET` | `/api/journal/entries` | — |
-| `GET` | `/api/journal/entries/{id}` | — |
-| `GET` | `/api/journal/entries/{id}/followups` | — |
-| `GET` | `/api/journal/entries/{id}/review` | — |
-| `GET` | `/api/journal/photos/{id}` | — |
-| `GET` | `/api/journal/settings` | — |
-| `GET` | `/api/journal/suggestions` | — |
-| `GET` | `/api/library/books` | read (workspace) |
-| `GET` | `/api/library/books/{id}` | read (all) |
-| `GET` | `/api/library/books/{id}/bookmarks` | read (all) |
-| `GET` | `/api/library/books/{id}/chapters/{n}` | read (all) |
-| `GET` | `/api/library/books/{id}/highlights` | read (all) |
-| `GET` | `/api/library/graded` | — |
-| `GET` | `/api/library/sources` | — |
-| `GET` | `/api/library/sources/{source}/browse` | — |
-| `GET` | `/api/library/sources/{source}/search` | — |
-| `GET` | `/api/me/time-zone` | read (all) |
-| `GET` | `/api/packages` | read |
-| `GET` | `/api/packages/{id}/{revision}` | read |
-| `GET` | `/api/push/subscriptions` | — |
-| `GET` | `/api/push/vapid-key` | — |
-| `GET` | `/api/reminders/plan` | — |
-| `GET` | `/api/rows` | read (workspace) |
-| `GET` | `/api/rows/{key}` | read (workspace) |
-| `GET` | `/api/search/own` | — |
-| `GET` | `/api/starter-sets/{id}` | — |
-| `GET` | `/api/stats/activity` | read (workspace) |
-| `GET` | `/api/sync/pull` | read (all) |
-| `GET` | `/api/translation/exercises` | — |
-| `GET` | `/api/translation/exercises/{id}` | — |
-| `GET` | `/api/translation/exercises/{id}/followups` | — |
-| `GET` | `/api/translation/prompts` | — |
-| `GET` | `/api/translation/prompts/ai` | — |
-| `GET` | `/api/workspaces` | read (all) |
-| `POST` | `/api/account/avatar` | — |
-| `POST` | `/api/account/export` | — |
-| `POST` | `/api/account/mfa/recovery-codes` | — |
-| `POST` | `/api/account/restore` | — |
-| `POST` | `/api/account/restore/safety-export` | — |
-| `POST` | `/api/account/restore/{token}` | — |
-| `POST` | `/api/account/sessions/revoke` | — |
-| `POST` | `/api/account/tokens` | — |
-| `POST` | `/api/ai/keys/{provider}/test` | — |
-| `POST` | `/api/ai/speech` | — |
-| `POST` | `/api/audio/resolve` | — |
-| `POST` | `/api/drills/conjugation/words` | — |
-| `POST` | `/api/drills/measure-words/words` | — |
-| `POST` | `/api/entries/bases` | read |
-| `POST` | `/api/entries/frequency-ranks` | — |
-| `POST` | `/api/entries/{id}/examples` | — |
-| `POST` | `/api/entries/{id}/examples/{draftId}/keep` | — |
-| `POST` | `/api/entries/{id}/sentences` | write (all) |
-| `POST` | `/api/entries/{id}/sentences/{sentenceId}/translation/ai` | — |
-| `POST` | `/api/events/batch` | write (all) |
-| `POST` | `/api/export/cards` | — |
-| `POST` | `/api/images/reports` | — |
-| `POST` | `/api/journal/conversations` | — |
-| `POST` | `/api/journal/conversations/{id}/followups/ask` | — |
-| `POST` | `/api/journal/conversations/{id}/save` | — |
-| `POST` | `/api/journal/conversations/{id}/turn` | — |
-| `POST` | `/api/journal/entries/{id}/followups/ask` | — |
-| `POST` | `/api/journal/photos` | — |
-| `POST` | `/api/journal/review` | — |
-| `POST` | `/api/journal/suggestions` | — |
-| `POST` | `/api/journal/transcribe` | — |
-| `POST` | `/api/library/books/{id}/bookmarks` | write (all) |
-| `POST` | `/api/library/books/{id}/highlights` | write (all) |
-| `POST` | `/api/library/import` | — |
-| `POST` | `/api/library/read-next` | — |
-| `POST` | `/api/library/sources/{source}/import` | — |
-| `POST` | `/api/library/upload` | write (all) |
-| `POST` | `/api/push/subscriptions` | — |
-| `POST` | `/api/reminders/test` | — |
-| `POST` | `/api/segment` | read |
-| `POST` | `/api/study/eligibility` | — |
-| `POST` | `/api/sync/push` | write (all) |
-| `POST` | `/api/translation/exercises` | — |
-| `POST` | `/api/translation/exercises/{id}/followups/ask` | — |
-| `POST` | `/api/translation/prompts/ai` | — |
-| `POST` | `/api/workspaces` | — |
-| `PUT` | `/api/ai/active` | — |
-| `PUT` | `/api/ai/keys/{provider}` | — |
-| `PUT` | `/api/entries/{id}` | write (all) |
-| `PUT` | `/api/entries/{id}/sentences/{sentenceId}/translation` | — |
-| `PUT` | `/api/features/{id}` | write (all) |
-| `PUT` | `/api/journal/conversations/{id}/followups/marks` | — |
-| `PUT` | `/api/journal/entries/{id}` | — |
-| `PUT` | `/api/journal/entries/{id}/followups/marks` | — |
-| `PUT` | `/api/journal/photos/{id}/keepalive` | — |
-| `PUT` | `/api/journal/settings` | — |
-| `PUT` | `/api/library/books/{id}/bookmarks/{bid}` | write (all) |
-| `PUT` | `/api/library/books/{id}/highlights/{hid}` | write (all) |
-| `PUT` | `/api/library/books/{id}/position` | write (all) |
-| `PUT` | `/api/me/interface-language` | — |
-| `PUT` | `/api/me/time-zone` | — |
-| `PUT` | `/api/reminders/facts` | — |
-| `PUT` | `/api/rows/{key}` | write (workspace) |
-| `PUT` | `/api/translation/exercises/{id}/followups/marks` | — |
-| `PUT` | `/api/workspaces/{id}` | — |
+| Method | Path | Token | Owner |
+|---|---|---|---|
+| `DELETE` | `/api/account` | — | self |
+| `DELETE` | `/api/account/avatar` | — | self |
+| `DELETE` | `/api/account/mfa/totp` | — | self |
+| `DELETE` | `/api/account/restore/{token}` | — | own object |
+| `DELETE` | `/api/account/sessions/{id}` | — | own object |
+| `DELETE` | `/api/account/tokens` | — | self |
+| `DELETE` | `/api/account/tokens/{id}` | — | own object |
+| `DELETE` | `/api/ai/keys/{provider}` | — | self |
+| `DELETE` | `/api/ai/speech` | — | self |
+| `DELETE` | `/api/entries/{id}/examples/{draftId}` | — | own object |
+| `DELETE` | `/api/entries/{id}/sentences/{sentenceId}` | — | own object |
+| `DELETE` | `/api/events/lookups` | — | own workspace |
+| `DELETE` | `/api/journal/conversations/{id}` | — | own object |
+| `DELETE` | `/api/journal/entries/{id}` | — | own object |
+| `DELETE` | `/api/journal/photos/{id}` | — | own object |
+| `DELETE` | `/api/library/books/{id}` | write (all) | own object |
+| `DELETE` | `/api/library/books/{id}/bookmarks/{bid}` | write (all) | own object |
+| `DELETE` | `/api/library/books/{id}/highlights/{hid}` | write (all) | own object |
+| `DELETE` | `/api/push/subscriptions/{id}` | — | own object |
+| `DELETE` | `/api/rows/{key}` | write (workspace) | own workspace |
+| `DELETE` | `/api/translation/exercises/{id}` | — | own object |
+| `DELETE` | `/api/workspaces/{id}` | — | own object |
+| `GET` | `/api/account/deletion-preview` | — | self |
+| `GET` | `/api/account/restore/{token}` | — | own object |
+| `GET` | `/api/account/sessions` | — | self |
+| `GET` | `/api/account/tokens` | — | self |
+| `GET` | `/api/ai/providers` | — | server |
+| `GET` | `/api/ai/speech` | — | self |
+| `GET` | `/api/ai/status` | — | self |
+| `GET` | `/api/audio/clips/{file}` | read (all) | server |
+| `GET` | `/api/audio/entries/{id}` | read (all) | server |
+| `GET` | `/api/avatars/{user}/{hash}` | — | shared |
+| `GET` | `/api/courses` | — | self |
+| `GET` | `/api/courses/{id}` | — | self |
+| `GET` | `/api/dictionaries/{id}/media` | — | server |
+| `GET` | `/api/drills/counters` | — | server |
+| `GET` | `/api/entries/{id}/compounds` | — | server |
+| `GET` | `/api/entries/{id}/examples` | — | self |
+| `GET` | `/api/entries/{id}/homophones` | — | server |
+| `GET` | `/api/entries/{id}/origin` | — | server |
+| `GET` | `/api/events` | read (workspace) | own workspace |
+| `GET` | `/api/features` | read (all) | self |
+| `GET` | `/api/fonts` | read | server |
+| `GET` | `/api/frequency-packs/{id}/top` | — | server |
+| `GET` | `/api/images/entries/{id}` | — | server |
+| `GET` | `/api/images/reports` | — | self |
+| `GET` | `/api/journal/capabilities` | — | own workspace |
+| `GET` | `/api/journal/conversations` | — | own workspace |
+| `GET` | `/api/journal/conversations/{id}` | — | own object |
+| `GET` | `/api/journal/conversations/{id}/followups` | — | own object |
+| `GET` | `/api/journal/entries` | — | own workspace |
+| `GET` | `/api/journal/entries/{id}` | — | own object |
+| `GET` | `/api/journal/entries/{id}/followups` | — | own object |
+| `GET` | `/api/journal/entries/{id}/review` | — | own object |
+| `GET` | `/api/journal/photos/{id}` | — | own object |
+| `GET` | `/api/journal/settings` | — | own workspace |
+| `GET` | `/api/journal/suggestions` | — | own workspace |
+| `GET` | `/api/library/books` | read (workspace) | own workspace |
+| `GET` | `/api/library/books/{id}` | read (all) | own object |
+| `GET` | `/api/library/books/{id}/bookmarks` | read (all) | own object |
+| `GET` | `/api/library/books/{id}/chapters/{n}` | read (all) | own object |
+| `GET` | `/api/library/books/{id}/highlights` | read (all) | own object |
+| `GET` | `/api/library/graded` | — | server |
+| `GET` | `/api/library/sources` | — | server |
+| `GET` | `/api/library/sources/{source}/browse` | — | server |
+| `GET` | `/api/library/sources/{source}/search` | — | server |
+| `GET` | `/api/me/time-zone` | read (all) | self |
+| `GET` | `/api/packages` | read | server |
+| `GET` | `/api/packages/{id}/{revision}` | read | server |
+| `GET` | `/api/push/subscriptions` | — | self |
+| `GET` | `/api/push/vapid-key` | — | server |
+| `GET` | `/api/reminders/plan` | — | self |
+| `GET` | `/api/rows` | read (workspace) | own workspace |
+| `GET` | `/api/rows/{key}` | read (workspace) | own workspace |
+| `GET` | `/api/search/own` | — | own workspace |
+| `GET` | `/api/starter-sets/{id}` | — | server |
+| `GET` | `/api/stats/activity` | read (workspace) | own workspace |
+| `GET` | `/api/sync/pull` | read (all) | self |
+| `GET` | `/api/translation/exercises` | — | own workspace |
+| `GET` | `/api/translation/exercises/{id}` | — | own object |
+| `GET` | `/api/translation/exercises/{id}/followups` | — | own object |
+| `GET` | `/api/translation/prompts` | — | own workspace |
+| `GET` | `/api/translation/prompts/ai` | — | own workspace |
+| `GET` | `/api/workspaces` | read (all) | self |
+| `POST` | `/api/account/avatar` | — | self |
+| `POST` | `/api/account/export` | — | self |
+| `POST` | `/api/account/mfa/recovery-codes` | — | self |
+| `POST` | `/api/account/restore` | — | self |
+| `POST` | `/api/account/restore/safety-export` | — | self |
+| `POST` | `/api/account/restore/{token}` | — | own object |
+| `POST` | `/api/account/sessions/revoke` | — | self |
+| `POST` | `/api/account/tokens` | — | own workspace |
+| `POST` | `/api/ai/keys/{provider}/test` | — | self |
+| `POST` | `/api/ai/speech` | — | self |
+| `POST` | `/api/audio/resolve` | — | server |
+| `POST` | `/api/drills/conjugation/words` | — | server |
+| `POST` | `/api/drills/measure-words/words` | — | server |
+| `POST` | `/api/entries/bases` | read | server |
+| `POST` | `/api/entries/frequency-ranks` | — | server |
+| `POST` | `/api/entries/{id}/examples` | — | self |
+| `POST` | `/api/entries/{id}/examples/{draftId}/keep` | — | own object |
+| `POST` | `/api/entries/{id}/sentences` | write (all) | self |
+| `POST` | `/api/entries/{id}/sentences/{sentenceId}/translation/ai` | — | own object |
+| `POST` | `/api/events/batch` | write (all) | own workspace |
+| `POST` | `/api/export/cards` | — | own workspace |
+| `POST` | `/api/images/reports` | — | self |
+| `POST` | `/api/journal/conversations` | — | own workspace |
+| `POST` | `/api/journal/conversations/{id}/followups/ask` | — | own object |
+| `POST` | `/api/journal/conversations/{id}/save` | — | own object |
+| `POST` | `/api/journal/conversations/{id}/turn` | — | own object |
+| `POST` | `/api/journal/entries/{id}/followups/ask` | — | own object |
+| `POST` | `/api/journal/photos` | — | own workspace |
+| `POST` | `/api/journal/review` | — | own workspace |
+| `POST` | `/api/journal/suggestions` | — | own workspace |
+| `POST` | `/api/journal/transcribe` | — | own workspace |
+| `POST` | `/api/library/books/{id}/bookmarks` | write (all) | own object |
+| `POST` | `/api/library/books/{id}/highlights` | write (all) | own object |
+| `POST` | `/api/library/import` | — | own workspace |
+| `POST` | `/api/library/read-next` | — | own workspace |
+| `POST` | `/api/library/sources/{source}/import` | — | own workspace |
+| `POST` | `/api/library/upload` | write (all) | own workspace |
+| `POST` | `/api/push/subscriptions` | — | self |
+| `POST` | `/api/reminders/test` | — | self |
+| `POST` | `/api/segment` | read | server |
+| `POST` | `/api/study/eligibility` | — | self |
+| `POST` | `/api/sync/push` | write (all) | own workspace |
+| `POST` | `/api/translation/exercises` | — | own workspace |
+| `POST` | `/api/translation/exercises/{id}/followups/ask` | — | own object |
+| `POST` | `/api/translation/prompts/ai` | — | own workspace |
+| `POST` | `/api/workspaces` | — | self |
+| `PUT` | `/api/ai/active` | — | self |
+| `PUT` | `/api/ai/keys/{provider}` | — | self |
+| `PUT` | `/api/entries/{id}` | write (all) | self |
+| `PUT` | `/api/entries/{id}/sentences/{sentenceId}/translation` | — | own object |
+| `PUT` | `/api/features/{id}` | write (all) | self |
+| `PUT` | `/api/journal/conversations/{id}/followups/marks` | — | own object |
+| `PUT` | `/api/journal/entries/{id}` | — | own object |
+| `PUT` | `/api/journal/entries/{id}/followups/marks` | — | own object |
+| `PUT` | `/api/journal/photos/{id}/keepalive` | — | own object |
+| `PUT` | `/api/journal/settings` | — | own workspace |
+| `PUT` | `/api/library/books/{id}/bookmarks/{bid}` | write (all) | own object |
+| `PUT` | `/api/library/books/{id}/highlights/{hid}` | write (all) | own object |
+| `PUT` | `/api/library/books/{id}/position` | write (all) | own object |
+| `PUT` | `/api/me/interface-language` | — | self |
+| `PUT` | `/api/me/time-zone` | — | self |
+| `PUT` | `/api/reminders/facts` | — | own workspace |
+| `PUT` | `/api/rows/{key}` | write (workspace) | own workspace |
+| `PUT` | `/api/translation/exercises/{id}/followups/marks` | — | own object |
+| `PUT` | `/api/workspaces/{id}` | — | own object |
 
 ## Any session (10)
 
 Also open to a restricted session (forced password change, required two-step enrolment) where the route allows it.
 
-| Method | Path | Token |
-|---|---|---|
-| `GET` | `/api/auth/me` | — |
-| `POST` | `/api/account/email/resend` | — |
-| `POST` | `/api/account/email/verify` | — |
-| `POST` | `/api/account/mfa/email` | — |
-| `POST` | `/api/account/mfa/email/confirm` | — |
-| `POST` | `/api/account/mfa/totp/confirm` | — |
-| `POST` | `/api/account/mfa/totp/setup` | — |
-| `POST` | `/api/account/password` | — |
-| `POST` | `/api/auth/logout` | — |
-| `PUT` | `/api/account/email` | — |
+| Method | Path | Token | Owner |
+|---|---|---|---|
+| `GET` | `/api/auth/me` | — | self |
+| `POST` | `/api/account/email/resend` | — | self |
+| `POST` | `/api/account/email/verify` | — | self |
+| `POST` | `/api/account/mfa/email` | — | self |
+| `POST` | `/api/account/mfa/email/confirm` | — | self |
+| `POST` | `/api/account/mfa/totp/confirm` | — | self |
+| `POST` | `/api/account/mfa/totp/setup` | — | self |
+| `POST` | `/api/account/password` | — | self |
+| `POST` | `/api/auth/logout` | — | self |
+| `PUT` | `/api/account/email` | — | self |
 
 ## Administrator (38)
 
 A full administrator session.
 
-| Method | Path | Token |
-|---|---|---|
-| `DELETE` | `/api/admin/dictionaries/{id}` | — |
-| `DELETE` | `/api/admin/invites/{id}` | — |
-| `DELETE` | `/api/admin/languages/{code}` | — |
-| `DELETE` | `/api/admin/packs/staged/{token}` | — |
-| `DELETE` | `/api/admin/packs/{type}/{packId}` | — |
-| `DELETE` | `/api/admin/schemes/{id}` | — |
-| `DELETE` | `/api/admin/sentences/{pack}` | — |
-| `DELETE` | `/api/admin/settings/smtp` | — |
-| `DELETE` | `/api/admin/users/{id}` | — |
-| `DELETE` | `/api/admin/users/{id}/avatar` | — |
-| `DELETE` | `/api/admin/users/{id}/reset-link` | — |
-| `GET` | `/api/admin/audit` | — |
-| `GET` | `/api/admin/invites` | — |
-| `GET` | `/api/admin/languages/usage` | — |
-| `GET` | `/api/admin/packs` | — |
-| `GET` | `/api/admin/packs/staged/{token}` | — |
-| `GET` | `/api/admin/settings/auth` | — |
-| `GET` | `/api/admin/settings/smtp` | — |
-| `GET` | `/api/admin/update` | — |
-| `GET` | `/api/admin/users` | — |
-| `GET` | `/api/admin/users/{id}` | — |
-| `GET` | `/api/admin/users/{id}/deletion-preview` | — |
-| `PATCH` | `/api/admin/settings/auth` | — |
-| `PATCH` | `/api/admin/update/settings` | — |
-| `PATCH` | `/api/admin/users/{id}` | — |
-| `POST` | `/api/admin/backup` | — |
-| `POST` | `/api/admin/dictionaries` | — |
-| `POST` | `/api/admin/invites` | — |
-| `POST` | `/api/admin/languages` | — |
-| `POST` | `/api/admin/packs` | — |
-| `POST` | `/api/admin/packs/staged/{token}` | — |
-| `POST` | `/api/admin/settings/smtp/test` | — |
-| `POST` | `/api/admin/update/check` | — |
-| `POST` | `/api/admin/users` | — |
-| `POST` | `/api/admin/users/{id}/mfa/reset` | — |
-| `POST` | `/api/admin/users/{id}/reset-link` | — |
-| `POST` | `/api/admin/users/{id}/sessions/revoke` | — |
-| `PUT` | `/api/admin/settings/smtp` | — |
+| Method | Path | Token | Owner |
+|---|---|---|---|
+| `DELETE` | `/api/admin/dictionaries/{id}` | — | any (admin) |
+| `DELETE` | `/api/admin/invites/{id}` | — | any (admin) |
+| `DELETE` | `/api/admin/languages/{code}` | — | any (admin) |
+| `DELETE` | `/api/admin/packs/staged/{token}` | — | any (admin) |
+| `DELETE` | `/api/admin/packs/{type}/{packId}` | — | any (admin) |
+| `DELETE` | `/api/admin/schemes/{id}` | — | any (admin) |
+| `DELETE` | `/api/admin/sentences/{pack}` | — | any (admin) |
+| `DELETE` | `/api/admin/settings/smtp` | — | any (admin) |
+| `DELETE` | `/api/admin/users/{id}` | — | any (admin) |
+| `DELETE` | `/api/admin/users/{id}/avatar` | — | any (admin) |
+| `DELETE` | `/api/admin/users/{id}/reset-link` | — | any (admin) |
+| `GET` | `/api/admin/audit` | — | any (admin) |
+| `GET` | `/api/admin/invites` | — | any (admin) |
+| `GET` | `/api/admin/languages/usage` | — | any (admin) |
+| `GET` | `/api/admin/packs` | — | any (admin) |
+| `GET` | `/api/admin/packs/staged/{token}` | — | any (admin) |
+| `GET` | `/api/admin/settings/auth` | — | any (admin) |
+| `GET` | `/api/admin/settings/smtp` | — | any (admin) |
+| `GET` | `/api/admin/update` | — | any (admin) |
+| `GET` | `/api/admin/users` | — | any (admin) |
+| `GET` | `/api/admin/users/{id}` | — | any (admin) |
+| `GET` | `/api/admin/users/{id}/deletion-preview` | — | any (admin) |
+| `PATCH` | `/api/admin/settings/auth` | — | any (admin) |
+| `PATCH` | `/api/admin/update/settings` | — | any (admin) |
+| `PATCH` | `/api/admin/users/{id}` | — | any (admin) |
+| `POST` | `/api/admin/backup` | — | any (admin) |
+| `POST` | `/api/admin/dictionaries` | — | any (admin) |
+| `POST` | `/api/admin/invites` | — | any (admin) |
+| `POST` | `/api/admin/languages` | — | any (admin) |
+| `POST` | `/api/admin/packs` | — | any (admin) |
+| `POST` | `/api/admin/packs/staged/{token}` | — | any (admin) |
+| `POST` | `/api/admin/settings/smtp/test` | — | any (admin) |
+| `POST` | `/api/admin/update/check` | — | any (admin) |
+| `POST` | `/api/admin/users` | — | any (admin) |
+| `POST` | `/api/admin/users/{id}/mfa/reset` | — | any (admin) |
+| `POST` | `/api/admin/users/{id}/reset-link` | — | any (admin) |
+| `POST` | `/api/admin/users/{id}/sessions/revoke` | — | any (admin) |
+| `PUT` | `/api/admin/settings/smtp` | — | any (admin) |
 
 ## Administrator (signed-in check) (8)
 
 Custom AI endpoint management and the storage overview: a signed-in user is required first, then the handler answers 403 `forbidden` to non-administrators.
 
-| Method | Path | Token |
-|---|---|---|
-| `DELETE` | `/api/admin/storage/users/{id}/ai-audio` | — |
-| `DELETE` | `/api/ai/custom-providers/{id}` | — |
-| `GET` | `/api/admin/storage` | — |
-| `GET` | `/api/admin/storage/users` | — |
-| `PATCH` | `/api/ai/custom-providers/{id}` | — |
-| `POST` | `/api/admin/storage/backups/prune` | — |
-| `POST` | `/api/admin/storage/refresh` | — |
-| `POST` | `/api/ai/custom-providers` | — |
+| Method | Path | Token | Owner |
+|---|---|---|---|
+| `DELETE` | `/api/admin/storage/users/{id}/ai-audio` | — | any (admin) |
+| `DELETE` | `/api/ai/custom-providers/{id}` | — | any (admin) |
+| `GET` | `/api/admin/storage` | — | any (admin) |
+| `GET` | `/api/admin/storage/users` | — | any (admin) |
+| `PATCH` | `/api/ai/custom-providers/{id}` | — | any (admin) |
+| `POST` | `/api/admin/storage/backups/prune` | — | any (admin) |
+| `POST` | `/api/admin/storage/refresh` | — | any (admin) |
+| `POST` | `/api/ai/custom-providers` | — | any (admin) |
