@@ -35,8 +35,8 @@ types. #179 decided against a pack type (its plan's Ruling): the Chinese measure
   terms. `pack` cannot hold the behaviour: the type packages import `pack`.
 - **Every generic place loops over the table**: the manifest validation, `List`, `Find`, `Supported`,
   `Installable`, `RegistryTerms`, `Import`, `Uninstall` (one `pack.ErrNotFound` check), the seed order
-  (`importRank` in `server/cmd/qinqin/seed.go`), the startup licence check (`staleCheckTables` in
-  `server/cmd/qinqin/packcheck.go`), the data package plan (`registries` and `Plan` in
+  (`importRank` in `server/cmd/qinqin/seed.go`), the startup licence check and `qinqin doctor` (`FindStaleTerms` in
+  `server/internal/doctor/packs.go`), the data package plan (`registries` and `Plan` in
   `server/internal/datapkg/spec.go`) and `AffectedIDs`.
 - **One way to write a registry row**: `UpsertRegistry`, the `IS NOT excluded` upsert. An unchanged pack is
   not written, and its data rows are skipped (by a `content_hash` column, or by comparing the stored rows and
@@ -135,7 +135,7 @@ Not allowed:
 - `server/internal/pack/manifest_messages_test.go`: `TestManifestMessagesArePinned`;
   `server/internal/pack/upsert_test.go`: `TestUpsertRegistry`.
 - `server/cmd/qinqin/seed_order_test.go`: `TestSeedOrderIsPinned`, `TestSeedOrderAcrossRootsIsByPath`; `server/cmd/qinqin/packtype_test.go`:
-  `TestLicenceCheckAndSeedCoverEveryPackType`; `server/internal/datapkg/packtype_test.go`:
+  `TestSeedCoversEveryPackType` (the licence check reads every registry of `pack.All` itself: `doctor.FindStaleTerms`, #309); `server/internal/datapkg/packtype_test.go`:
   `TestPackageTypesFollowThePackTypeTable`.
 - Review: a new hand-written list of types, a stage check that belongs to every type, a transaction that
   bypasses `BeginWrite` (the concurrency test catches it only for the transactions an import or uninstall of

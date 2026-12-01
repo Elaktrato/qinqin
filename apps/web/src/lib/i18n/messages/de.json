@@ -763,6 +763,7 @@
 	"apiError.recipientRequired": "Gib einen Empfänger an: Dein Konto hat keine E-Mail-Adresse.",
 	"apiError.refused": "Die KI hat es abgelehnt, auf diese Anfrage zu antworten.",
 	"apiError.registrationClosed": "Die Registrierung ist geschlossen. Bitte die Administration um einen Einladungslink oder ein Konto.",
+	"apiError.repairRunning": "Diese Reparatur läuft bereits; warte, bis sie fertig ist.",
 	"apiError.restoreBusy": "Auf diesem Server läuft gerade eine andere Wiederherstellung. Versuch es in einer Minute noch einmal.",
 	"apiError.restoreRunning": "Eine Wiederherstellung deiner Daten läuft bereits.",
 	"apiError.reviewChanged": "Der Eintrag wurde inzwischen neu durchgesehen. Stell deine Frage zur neuen Durchsicht.",

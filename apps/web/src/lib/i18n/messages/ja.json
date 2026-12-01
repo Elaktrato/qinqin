@@ -763,6 +763,7 @@
 	"apiError.recipientRequired": "アカウントにメールアドレスがないため、宛先を入力してください。",
 	"apiError.refused": "AIがこのリクエストへの回答を断りました。",
 	"apiError.registrationClosed": "登録の受け付けは停止しています。管理者に招待リンクかアカウントを依頼してください。",
+	"apiError.repairRunning": "この修復はすでに実行中です。終わるまでお待ちください。",
 	"apiError.restoreBusy": "このサーバーで別の復元が実行中です。1分ほどしてからもう一度お試しください。",
 	"apiError.restoreRunning": "すでにデータの復元を実行中です。",
 	"apiError.reviewChanged": "その間にこの日記が再度添削されました。新しい添削について質問してください。",

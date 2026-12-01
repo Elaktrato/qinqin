@@ -133,7 +133,7 @@
 	}
 	.finding {
 		padding: var(--space-2) 0 var(--space-2) var(--space-3);
-		border-left: 3px solid var(--line);
+		border-left: 1px solid var(--line);
 		margin-bottom: var(--space-2);
 		overflow-wrap: anywhere;
 	}
