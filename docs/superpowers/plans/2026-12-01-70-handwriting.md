@@ -57,24 +57,42 @@ copy per language for the session.
 
 ### Where it is offered
 
-- **Search**: a new page `/search/draw` (an icon button "Draw a character" beside "Search by parts" when the study
-  language has stroke data in its profile); results update after every stroke; a result opens the character's entry
+- **Search**: a new page `/search/draw` (an icon button "Draw a character" beside "By parts" for a Han-script study
+  language, as the parts search: the language profile's `strokes` flag is the entry page's stroke player and is off for
+  Japanese); results update after every stroke; a result opens the character's entry
   (`/entry/{id}` from `/api/characters`), or a search for it when the dictionary has no entry.
-- **Dictation**: a "Write" button under the answer field opens the same pad; tapping a candidate types it into the
-  field and clears the pad (the progress handoff's follow-up). Not offered for languages without stroke data.
+- **Dictation**: a "Write by hand" button under the answer field opens the same pad; tapping a candidate types it into
+  the field and clears the pad (the progress handoff's follow-up). Offered for Han-script languages, as the search.
 
-### Measured (filled in by the execution record)
+### Measured
 
-Accuracy: N characters drawn from the Chinese stroke data with the project's hand model (per-stroke wobble,
-over/undershoot, rotation), per-stroke displacement and scaling, a random affine distortion of the whole character,
-**shuffled stroke order** and 10 % reversed strokes; also with two strokes joined and with one stroke missing. Speed:
-the lookup in headless Chromium with a **4× CPU throttle** (DevTools `Emulation.setCPUThrottlingRate`).
+**Accuracy** (`lib/handwriting/accuracy.test.ts` with `HANDWRITING_ACCURACY_N=1000`): all 9,574 characters of the
+Hanzi Writer data are candidates; 1,000 characters drawn per row with the project's hand model (per-stroke wobble,
+over/undershoot, rotation; `scripts/writing-ink-model.mjs`), per-stroke displacement and scaling, a random affine
+distortion of the whole character (size, position, rotation ±6°, shear, aspect), **stroke order shuffled** and 10 % of
+strokes drawn backwards (`scripts/handwriting-ink-model.mjs`):
 
+| Drawing | top-1 | top-5 | top-10 |
+|---|---|---|---|
+| a hand | 97.6 % | 100.0 % | 100.0 % |
+| a sloppy hand (1.5× every distortion) | 91.0 % | 97.3 % | 98.6 % |
+| two consecutive strokes joined in one motion | 78.5 % | 96.8 % | 98.1 % |
+| one stroke missing (4+ strokes) | 83.9 % | 96.2 % | 98.1 % |
+
+The unit run (N = 60 per row) gates floors a little under these (top-1 ≥ 90/75/65/65 %, top-5 ≥ 95/90/85/85 %).
+
+**Speed** (`e2e/tests/handwriting.spec.ts`, `QINQIN_E2E_HANDWRITING_SPEED=1`): headless Chromium at 360 px with
+DevTools `Emulation.setCPUThrottlingRate` **4×**, the whole Hanzi Writer set served, ten characters (好 我 看 学 水 永 鸡 喝
+国 藏, 2 to 17 strokes) drawn stroke by stroke in reverse order, each ranked first: **83 lookups, median 18 ms, p90
+112 ms, max 160 ms** (an earlier run before the early-out: median 19, p90 121, max 204 ms). Decoding and normalising the
+9,574 shapes once per session: 1.2 s at 4× (0.8 s in another run; the JSON parse before it is not included). On this
+container's CPU unthrottled, a lookup averages 23–27 ms over whole drawings; drawings of 10–16 strokes cost most
+(the stroke-count window then holds the most characters).
 ## Rulings
 
 - Ruling: **the matcher runs in the browser on a shape index the server builds from the installed packs** — results
-  must follow every stroke without a round trip, a phone-class CPU ranks 9,600 characters in well under a frame budget
-  of a stroke lift (measured below), the data is public pack data, and one implementation (TypeScript) of the matcher
+  must follow every stroke without a round trip, a phone-class CPU ranks 9,600 characters within about a tenth of a second
+  of a stroke lift (measured below: median 18 ms, p90 112 ms at a 4× throttle), the data is public pack data, and one implementation (TypeScript) of the matcher
   is enough; Go only builds and encodes the index (tested against the same fixture) — cost if wrong: a server-side
   ranker later reuses the contract's rules; the index route stays.
 - Ruling: **a new compact route instead of thousands of `/hanzi/` fetches** — one 0.9 MB gzipped answer instead of
@@ -132,8 +150,52 @@ the lookup in headless Chromium with a **4× CPU throttle** (DevTools `Emulation
 - Draw on a real phone (finger) and with a pen on a tablet: is the result list useful as you draw, is the pad big
   enough at 360 px, and the speed on a real mid-range phone (the 4× throttle is an approximation).
 - Japanese with the KanjiVG pack installed (the container has no KanjiVG data; measured on Hanzi Writer data only).
-- The Android WebView shell: drawing on the pad (touch-action) and the dictation Write button with the keyboard closed.
+- The Android WebView shell: drawing on the pad (touch-action) and the dictation Write by hand button with the
+  keyboard closed.
+- If a real phone feels slow after a stroke (long drawings of 10–16 strokes cost most), move `recognise` into a Web
+  Worker; the component's interface stays.
 
 ## Execution record
 
-(filled in as the tasks land)
+- **Plan first** (`04422127`).
+- **Prototype** (scratchpad, not committed): the exact assignment for every one of the 9,574 characters was 400 ms+ a lookup in
+  Node; the cheap bound plus a 100-candidate shortlist brought it to ~40 ms with the same accuracy. Sweeps over points
+  (5/6/8), `reversePenalty`, `unmatched` and `countWeight` against the hand model chose 6 points, 0.06, 0.15 and 0.015
+  (a lower `unmatched` and `countWeight` lifted joined/missing-stroke top-1 from ~67 % to ~85 % without hurting clean
+  drawings; `countWeight` 0 cost 5 points of top-5).
+- **Contract 69** (`bfadbba7`): `handwriting/` README, `shapes.json`, `route.json`, `match.json` made by
+  `apps/web/scripts/make-handwriting-fixtures.mjs` (reference encoder later moved to `handwriting-shapes.mjs` so the
+  e2e support can use it; the fixtures are byte-identical after the move), CHANGELOG, ContractVersion and
+  `version.json` 69, README and overview rows.
+- **Web matcher, test first** (`c45eaa8c`): `shapes.test.ts`, `recognise.test.ts` and `strokeShapes.test.ts` written
+  first and seen red (missing modules), then `shapes.ts`, `params.ts`, `recognise.ts`, `api/strokeShapes.ts` and the
+  session cache; all 45 drawn cases (shuffled, reversed, noisy, joined) passed at the first green run. The accuracy
+  test was written after the matcher (a measurement with floors, not test-first). `handwriting` joined the logic
+  folders of record 0004.
+- **Server, test first** (`393b896a`): `strokes/shapes_test.go` (fixture encoding, match.json decode, language choice
+  and version) and `api/handlers_stroke_shapes_test.go` (route.json bodies, 400s, regional code, gzip/ETag/304 and a
+  re-import moving the ETag, the same body for anyone and two users, POST 405) written first and seen red (undefined
+  symbols), then `strokes/shapes.go`, the handler and the route row (public, `noTok`); the routes fixture regenerated
+  (the worker classifies it `bypass`: not cached offline), `API-Routes.md` regenerated, `API-Reference.md` by hand.
+  Two-user isolation is "the same body for everyone": the route has no per-user data. No 401 test: the route is
+  public.
+- **Web UI** (`128bd2d5`): `lib/components/HandwritingInput.svelte` (two features use it), `/search/draw`, the icon
+  button beside **By parts**, the dictation card's **Write by hand**; the speed measures (`handwriting:build`,
+  `handwriting:recognise`, User Timing). The first e2e run failed: the dictation button never appeared because the
+  Japanese profile's `strokes` flag is off (it is the entry page's stroke player); the gate became `usesHan`, as the
+  parts search. The coarse pass then got an early-out (a candidate whose partial bound is above the shortlist's worst
+  is dropped; the shortlist is unchanged, the same tests pass): ~25 % faster in Node. No component unit test: the e2e
+  spec drives the pad (draw, results, Undo, open the entry; dictation pick, field value, Correct).
+- **i18n** (`ae80f3fc`, strings in `128bd2d5`): 15 keys in en/de/ja with notes; two teacher agents per language (see
+  `docs/i18n/{de,ja}/REVIEW.md` "Handwriting lookup"). German: `unsupported` and `noData` name what the learner can do
+  („kannst du … durch Schreiben finden“), Clear = „Alles löschen“. Japanese: `noMatch` 「候補がありません。一画も省かずに…」,
+  `noData` uses 手書き検索, the pad label 「…またはマウス…」, `intro` 「調べたい文字を…」. Glossary sections in both.
+- **Docs**: wiki `Searching-and-entries.md` ("Find a character by drawing it"), `NEXT.md`, record 0004.
+
+## Not verified / not test-first
+
+- The accuracy is measured on synthetic drawings (a hand model on the Hanzi Writer medians), not on real learners'
+  ink; Japanese is not measured (no KanjiVG data in the container).
+- The 4× CPU throttle approximates a mid-range phone; no real phone was used.
+- `ClozeCard.dom.test.ts` "the answer shows no sentence pinyin while pinyin is hidden" times out (5 s) in this
+  container with and without this branch's changes; it is not touched here.
