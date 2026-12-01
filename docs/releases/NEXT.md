@@ -4,12 +4,23 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Upgrading
 
+- Migration 072 adds the update log (#153, #155) and **switches the release check off** unless an administrator had
+  switched it on themselves: tick Settings → Admin → Updates → **Check for new releases** again if you want it. Fresh
+  instances start with it off. The compose file now passes `QINQIN_IMAGE` into the container; redeploy with the new
+  `docker-compose.yml` so the Updates page knows your tag.
 - Migration 065 adds the search index of the learners' own texts (#308). The first start after the upgrade indexes
   every journal entry, library book, note and own sentence in the background; the database grows by about three to
   five times the indexed text.
 
 ## New
 
+- **Apply an update from Settings** (#153, #155): Settings → Admin → Updates can install a new release through a
+  deployment provider that you set in the server's environment (off by default; qinqin never gets the Docker socket):
+  a Portainer stack webhook, a Watchtower sidecar or a host agent (a systemd path unit, `deploy/host-agent/`). It asks
+  for a confirmation, your password (and code), and a server backup from the last hour (or an explicit skip), waits
+  up to 10 minutes for the new version, logs every attempt, shows the way back when it fails, and offers **Run seed**
+  for bundled packs the new image changed. Without a provider the page shows the exact manual steps. New admin routes
+  under `/api/admin/update/` (contract 79).
 - **Japanese vertical text (縦書き)** (#150): a Japanese book can be read top to bottom, right to left, as one column
   that scrolls sideways; Display → **Writing direction**, remembered per book. An epub that declares vertical opens
   that way. Up to two digits stand upright (縦中横); lookup, ruby, highlights, bookmarks, the reading position and read
