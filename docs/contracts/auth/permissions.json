@@ -1,0 +1,1753 @@
+{
+	"_doc": "GENERATED from the route table by server/internal/api/permissions_test.go (UPDATE_PERMISSIONS_FIXTURE=1). The permission table (rule auth/permissions, README.md): every route, who may call it and whose data it reaches. access: public, user, session (with allow: the restrictions it accepts), admin, admin-signed-in. token: null (403 token_not_allowed) or {scope: read|write, workspace: any|query|refused}. owner: server, self, object, workspace, ticket, shared, admin. Another user's object or workspace answers 404, never 403. Walked by server/internal/api/authz_matrix_test.go.",
+	"routes": [
+		{
+			"pattern": "DELETE /api/account",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
+			"pattern": "DELETE /api/account/avatar",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
+			"pattern": "DELETE /api/account/mfa/totp",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
+			"pattern": "DELETE /api/account/restore/{token}",
+			"access": "user",
+			"token": null,
+			"owner": "object"
+		},
+		{
+			"pattern": "DELETE /api/account/sessions/{id}",
+			"access": "user",
+			"token": null,
+			"owner": "object"
+		},
+		{
+			"pattern": "DELETE /api/account/tokens",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
+			"pattern": "DELETE /api/account/tokens/{id}",
+			"access": "user",
+			"token": null,
+			"owner": "object"
+		},
+		{
+			"pattern": "DELETE /api/admin/dictionaries/{id}",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "DELETE /api/admin/invites/{id}",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "DELETE /api/admin/languages/{code}",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "DELETE /api/admin/packs/staged/{token}",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "DELETE /api/admin/packs/{type}/{packId}",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "DELETE /api/admin/schemes/{id}",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "DELETE /api/admin/sentences/{pack}",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "DELETE /api/admin/settings/smtp",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "DELETE /api/admin/storage/users/{id}/ai-audio",
+			"access": "admin-signed-in",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "DELETE /api/admin/users/{id}",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "DELETE /api/admin/users/{id}/avatar",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "DELETE /api/admin/users/{id}/reset-link",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "DELETE /api/ai/custom-providers/{id}",
+			"access": "admin-signed-in",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "DELETE /api/ai/keys/{provider}",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
+			"pattern": "DELETE /api/ai/speech",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
+			"pattern": "DELETE /api/entries/{id}/examples/{draftId}",
+			"access": "user",
+			"token": null,
+			"owner": "object"
+		},
+		{
+			"pattern": "DELETE /api/entries/{id}/sentences/{sentenceId}",
+			"access": "user",
+			"token": null,
+			"owner": "object"
+		},
+		{
+			"pattern": "DELETE /api/events/lookups",
+			"access": "user",
+			"token": null,
+			"owner": "workspace"
+		},
+		{
+			"pattern": "DELETE /api/journal/conversations/{id}",
+			"access": "user",
+			"token": null,
+			"owner": "object"
+		},
+		{
+			"pattern": "DELETE /api/journal/entries/{id}",
+			"access": "user",
+			"token": null,
+			"owner": "object"
+		},
+		{
+			"pattern": "DELETE /api/journal/photos/{id}",
+			"access": "user",
+			"token": null,
+			"owner": "object"
+		},
+		{
+			"pattern": "DELETE /api/library/books/{id}",
+			"access": "user",
+			"token": {
+				"scope": "write",
+				"workspace": "refused"
+			},
+			"owner": "object"
+		},
+		{
+			"pattern": "DELETE /api/library/books/{id}/bookmarks/{bid}",
+			"access": "user",
+			"token": {
+				"scope": "write",
+				"workspace": "refused"
+			},
+			"owner": "object"
+		},
+		{
+			"pattern": "DELETE /api/library/books/{id}/highlights/{hid}",
+			"access": "user",
+			"token": {
+				"scope": "write",
+				"workspace": "refused"
+			},
+			"owner": "object"
+		},
+		{
+			"pattern": "DELETE /api/push/subscriptions/{id}",
+			"access": "user",
+			"token": null,
+			"owner": "object"
+		},
+		{
+			"pattern": "DELETE /api/rows/{key}",
+			"access": "user",
+			"token": {
+				"scope": "write",
+				"workspace": "query"
+			},
+			"owner": "workspace"
+		},
+		{
+			"pattern": "DELETE /api/translation/exercises/{id}",
+			"access": "user",
+			"token": null,
+			"owner": "object"
+		},
+		{
+			"pattern": "DELETE /api/workspaces/{id}",
+			"access": "user",
+			"token": null,
+			"owner": "object"
+		},
+		{
+			"pattern": "GET /api/account/deletion-preview",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
+			"pattern": "GET /api/account/export/{ticket}",
+			"access": "public",
+			"token": null,
+			"owner": "ticket"
+		},
+		{
+			"pattern": "GET /api/account/restore/safety-export/{ticket}",
+			"access": "public",
+			"token": null,
+			"owner": "ticket"
+		},
+		{
+			"pattern": "GET /api/account/restore/{token}",
+			"access": "user",
+			"token": null,
+			"owner": "object"
+		},
+		{
+			"pattern": "GET /api/account/sessions",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
+			"pattern": "GET /api/account/tokens",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
+			"pattern": "GET /api/admin/audit",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "GET /api/admin/backup/{ticket}",
+			"access": "public",
+			"token": null,
+			"owner": "ticket"
+		},
+		{
+			"pattern": "GET /api/admin/invites",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "GET /api/admin/languages/usage",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "GET /api/admin/offsite-backup",
+			"access": "admin-signed-in",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "GET /api/admin/packs",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "GET /api/admin/packs/staged/{token}",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "GET /api/admin/settings/auth",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "GET /api/admin/settings/smtp",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "GET /api/admin/storage",
+			"access": "admin-signed-in",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "GET /api/admin/storage/users",
+			"access": "admin-signed-in",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "GET /api/admin/update",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "GET /api/admin/users",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "GET /api/admin/users/{id}",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "GET /api/admin/users/{id}/deletion-preview",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "GET /api/ai/providers",
+			"access": "user",
+			"token": null,
+			"owner": "server"
+		},
+		{
+			"pattern": "GET /api/ai/speech",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
+			"pattern": "GET /api/ai/status",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
+			"pattern": "GET /api/audio-packs",
+			"access": "public",
+			"token": {
+				"scope": "read",
+				"workspace": "any"
+			},
+			"owner": "server"
+		},
+		{
+			"pattern": "GET /api/audio-packs/{id}/credits",
+			"access": "public",
+			"token": {
+				"scope": "read",
+				"workspace": "any"
+			},
+			"owner": "server"
+		},
+		{
+			"pattern": "GET /api/audio/clips/{file}",
+			"access": "user",
+			"token": {
+				"scope": "read",
+				"workspace": "refused"
+			},
+			"owner": "server"
+		},
+		{
+			"pattern": "GET /api/audio/entries/{id}",
+			"access": "user",
+			"token": {
+				"scope": "read",
+				"workspace": "refused"
+			},
+			"owner": "server"
+		},
+		{
+			"pattern": "GET /api/auth/me",
+			"access": "session",
+			"allow": [
+				"mfa_enrollment",
+				"password_change"
+			],
+			"token": null,
+			"owner": "self"
+		},
+		{
+			"pattern": "GET /api/auth/options",
+			"access": "public",
+			"token": null,
+			"owner": "server"
+		},
+		{
+			"pattern": "GET /api/avatars/{user}/{hash}",
+			"access": "user",
+			"token": null,
+			"owner": "shared"
+		},
+		{
+			"pattern": "GET /api/characters",
+			"access": "public",
+			"token": {
+				"scope": "read",
+				"workspace": "any"
+			},
+			"owner": "server"
+		},
+		{
+			"pattern": "GET /api/component-packs",
+			"access": "public",
+			"token": {
+				"scope": "read",
+				"workspace": "any"
+			},
+			"owner": "server"
+		},
+		{
+			"pattern": "GET /api/components",
+			"access": "public",
+			"token": {
+				"scope": "read",
+				"workspace": "any"
+			},
+			"owner": "server"
+		},
+		{
+			"pattern": "GET /api/courses",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
+			"pattern": "GET /api/courses/{id}",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
+			"pattern": "GET /api/dictionaries",
+			"access": "public",
+			"token": {
+				"scope": "read",
+				"workspace": "any"
+			},
+			"owner": "server"
+		},
+		{
+			"pattern": "GET /api/dictionaries/{id}/media",
+			"access": "user",
+			"token": null,
+			"owner": "server"
+		},
+		{
+			"pattern": "GET /api/drills/counters",
+			"access": "user",
+			"token": null,
+			"owner": "server"
+		},
+		{
+			"pattern": "GET /api/entries/{id}",
+			"access": "public",
+			"token": {
+				"scope": "read",
+				"workspace": "any"
+			},
+			"owner": "server"
+		},
+		{
+			"pattern": "GET /api/entries/{id}/chars",
+			"access": "public",
+			"token": {
+				"scope": "read",
+				"workspace": "any"
+			},
+			"owner": "server"
+		},
+		{
+			"pattern": "GET /api/entries/{id}/compounds",
+			"access": "user",
+			"token": null,
+			"owner": "server"
+		},
+		{
+			"pattern": "GET /api/entries/{id}/examples",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
+			"pattern": "GET /api/entries/{id}/homophones",
+			"access": "user",
+			"token": null,
+			"owner": "server"
+		},
+		{
+			"pattern": "GET /api/entries/{id}/origin",
+			"access": "user",
+			"token": null,
+			"owner": "server"
+		},
+		{
+			"pattern": "GET /api/events",
+			"access": "user",
+			"token": {
+				"scope": "read",
+				"workspace": "query"
+			},
+			"owner": "workspace"
+		},
+		{
+			"pattern": "GET /api/export/cards/{ticket}",
+			"access": "public",
+			"token": null,
+			"owner": "ticket"
+		},
+		{
+			"pattern": "GET /api/features",
+			"access": "user",
+			"token": {
+				"scope": "read",
+				"workspace": "refused"
+			},
+			"owner": "self"
+		},
+		{
+			"pattern": "GET /api/fonts",
+			"access": "user",
+			"token": {
+				"scope": "read",
+				"workspace": "any"
+			},
+			"owner": "server"
+		},
+		{
+			"pattern": "GET /api/frequency-packs",
+			"access": "public",
+			"token": {
+				"scope": "read",
+				"workspace": "any"
+			},
+			"owner": "server"
+		},
+		{
+			"pattern": "GET /api/frequency-packs/{id}/top",
+			"access": "user",
+			"token": null,
+			"owner": "server"
+		},
+		{
+			"pattern": "GET /api/grammar",
+			"access": "public",
+			"token": {
+				"scope": "read",
+				"workspace": "any"
+			},
+			"owner": "server"
+		},
+		{
+			"pattern": "GET /api/grammar/{pack}/{lesson}",
+			"access": "public",
+			"token": {
+				"scope": "read",
+				"workspace": "any"
+			},
+			"owner": "server"
+		},
+		{
+			"pattern": "GET /api/image-packs",
+			"access": "public",
+			"token": null,
+			"owner": "server"
+		},
+		{
+			"pattern": "GET /api/images/entries/{id}",
+			"access": "user",
+			"token": null,
+			"owner": "server"
+		},
+		{
+			"pattern": "GET /api/images/reports",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
+			"pattern": "GET /api/journal/capabilities",
+			"access": "user",
+			"token": null,
+			"owner": "workspace"
+		},
+		{
+			"pattern": "GET /api/journal/conversations",
+			"access": "user",
+			"token": null,
+			"owner": "workspace"
+		},
+		{
+			"pattern": "GET /api/journal/conversations/{id}",
+			"access": "user",
+			"token": null,
+			"owner": "object"
+		},
+		{
+			"pattern": "GET /api/journal/conversations/{id}/followups",
+			"access": "user",
+			"token": null,
+			"owner": "object"
+		},
+		{
+			"pattern": "GET /api/journal/entries",
+			"access": "user",
+			"token": null,
+			"owner": "workspace"
+		},
+		{
+			"pattern": "GET /api/journal/entries/{id}",
+			"access": "user",
+			"token": null,
+			"owner": "object"
+		},
+		{
+			"pattern": "GET /api/journal/entries/{id}/followups",
+			"access": "user",
+			"token": null,
+			"owner": "object"
+		},
+		{
+			"pattern": "GET /api/journal/entries/{id}/review",
+			"access": "user",
+			"token": null,
+			"owner": "object"
+		},
+		{
+			"pattern": "GET /api/journal/photos/{id}",
+			"access": "user",
+			"token": null,
+			"owner": "object"
+		},
+		{
+			"pattern": "GET /api/journal/settings",
+			"access": "user",
+			"token": null,
+			"owner": "workspace"
+		},
+		{
+			"pattern": "GET /api/journal/suggestions",
+			"access": "user",
+			"token": null,
+			"owner": "workspace"
+		},
+		{
+			"pattern": "GET /api/languages",
+			"access": "public",
+			"token": {
+				"scope": "read",
+				"workspace": "any"
+			},
+			"owner": "server"
+		},
+		{
+			"pattern": "GET /api/lemma-packs",
+			"access": "public",
+			"token": {
+				"scope": "read",
+				"workspace": "any"
+			},
+			"owner": "server"
+		},
+		{
+			"pattern": "GET /api/library/books",
+			"access": "user",
+			"token": {
+				"scope": "read",
+				"workspace": "query"
+			},
+			"owner": "workspace"
+		},
+		{
+			"pattern": "GET /api/library/books/{id}",
+			"access": "user",
+			"token": {
+				"scope": "read",
+				"workspace": "refused"
+			},
+			"owner": "object"
+		},
+		{
+			"pattern": "GET /api/library/books/{id}/bookmarks",
+			"access": "user",
+			"token": {
+				"scope": "read",
+				"workspace": "refused"
+			},
+			"owner": "object"
+		},
+		{
+			"pattern": "GET /api/library/books/{id}/chapters/{n}",
+			"access": "user",
+			"token": {
+				"scope": "read",
+				"workspace": "refused"
+			},
+			"owner": "object"
+		},
+		{
+			"pattern": "GET /api/library/books/{id}/highlights",
+			"access": "user",
+			"token": {
+				"scope": "read",
+				"workspace": "refused"
+			},
+			"owner": "object"
+		},
+		{
+			"pattern": "GET /api/library/graded",
+			"access": "user",
+			"token": null,
+			"owner": "server"
+		},
+		{
+			"pattern": "GET /api/library/sources",
+			"access": "user",
+			"token": null,
+			"owner": "server"
+		},
+		{
+			"pattern": "GET /api/library/sources/{source}/browse",
+			"access": "user",
+			"token": null,
+			"owner": "server"
+		},
+		{
+			"pattern": "GET /api/library/sources/{source}/search",
+			"access": "user",
+			"token": null,
+			"owner": "server"
+		},
+		{
+			"pattern": "GET /api/lookup",
+			"access": "public",
+			"token": {
+				"scope": "read",
+				"workspace": "any"
+			},
+			"owner": "server"
+		},
+		{
+			"pattern": "GET /api/me/time-zone",
+			"access": "user",
+			"token": {
+				"scope": "read",
+				"workspace": "refused"
+			},
+			"owner": "self"
+		},
+		{
+			"pattern": "GET /api/origin-packs",
+			"access": "public",
+			"token": null,
+			"owner": "server"
+		},
+		{
+			"pattern": "GET /api/packages",
+			"access": "user",
+			"token": {
+				"scope": "read",
+				"workspace": "any"
+			},
+			"owner": "server"
+		},
+		{
+			"pattern": "GET /api/packages/{id}/{revision}",
+			"access": "user",
+			"token": {
+				"scope": "read",
+				"workspace": "any"
+			},
+			"owner": "server"
+		},
+		{
+			"pattern": "GET /api/push/subscriptions",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
+			"pattern": "GET /api/push/vapid-key",
+			"access": "user",
+			"token": null,
+			"owner": "server"
+		},
+		{
+			"pattern": "GET /api/reminders/plan",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
+			"pattern": "GET /api/reminders/unsubscribe",
+			"access": "public",
+			"token": null,
+			"owner": "ticket"
+		},
+		{
+			"pattern": "GET /api/rows",
+			"access": "user",
+			"token": {
+				"scope": "read",
+				"workspace": "query"
+			},
+			"owner": "workspace"
+		},
+		{
+			"pattern": "GET /api/rows/{key}",
+			"access": "user",
+			"token": {
+				"scope": "read",
+				"workspace": "query"
+			},
+			"owner": "workspace"
+		},
+		{
+			"pattern": "GET /api/schemes",
+			"access": "public",
+			"token": {
+				"scope": "read",
+				"workspace": "any"
+			},
+			"owner": "server"
+		},
+		{
+			"pattern": "GET /api/schemes/{id}/characters",
+			"access": "public",
+			"token": {
+				"scope": "read",
+				"workspace": "any"
+			},
+			"owner": "server"
+		},
+		{
+			"pattern": "GET /api/schemes/{id}/entries",
+			"access": "public",
+			"token": {
+				"scope": "read",
+				"workspace": "any"
+			},
+			"owner": "server"
+		},
+		{
+			"pattern": "GET /api/search",
+			"access": "public",
+			"token": {
+				"scope": "read",
+				"workspace": "any"
+			},
+			"owner": "server"
+		},
+		{
+			"pattern": "GET /api/search/own",
+			"access": "user",
+			"token": null,
+			"owner": "workspace"
+		},
+		{
+			"pattern": "GET /api/segment/at",
+			"access": "public",
+			"token": {
+				"scope": "read",
+				"workspace": "any"
+			},
+			"owner": "server"
+		},
+		{
+			"pattern": "GET /api/sentence-packs",
+			"access": "public",
+			"token": {
+				"scope": "read",
+				"workspace": "any"
+			},
+			"owner": "server"
+		},
+		{
+			"pattern": "GET /api/starter-sets",
+			"access": "public",
+			"token": null,
+			"owner": "server"
+		},
+		{
+			"pattern": "GET /api/starter-sets/{id}",
+			"access": "user",
+			"token": null,
+			"owner": "server"
+		},
+		{
+			"pattern": "GET /api/stats/activity",
+			"access": "user",
+			"token": {
+				"scope": "read",
+				"workspace": "query"
+			},
+			"owner": "workspace"
+		},
+		{
+			"pattern": "GET /api/stroke-packs",
+			"access": "public",
+			"token": {
+				"scope": "read",
+				"workspace": "any"
+			},
+			"owner": "server"
+		},
+		{
+			"pattern": "GET /api/stroke-shapes",
+			"access": "public",
+			"token": null,
+			"owner": "server"
+		},
+		{
+			"pattern": "GET /api/sync/pull",
+			"access": "user",
+			"token": {
+				"scope": "read",
+				"workspace": "refused"
+			},
+			"owner": "self"
+		},
+		{
+			"pattern": "GET /api/themes",
+			"access": "public",
+			"token": {
+				"scope": "read",
+				"workspace": "any"
+			},
+			"owner": "server"
+		},
+		{
+			"pattern": "GET /api/translation/exercises",
+			"access": "user",
+			"token": null,
+			"owner": "workspace"
+		},
+		{
+			"pattern": "GET /api/translation/exercises/{id}",
+			"access": "user",
+			"token": null,
+			"owner": "object"
+		},
+		{
+			"pattern": "GET /api/translation/exercises/{id}/followups",
+			"access": "user",
+			"token": null,
+			"owner": "object"
+		},
+		{
+			"pattern": "GET /api/translation/prompts",
+			"access": "user",
+			"token": null,
+			"owner": "workspace"
+		},
+		{
+			"pattern": "GET /api/translation/prompts/ai",
+			"access": "user",
+			"token": null,
+			"owner": "workspace"
+		},
+		{
+			"pattern": "GET /api/version",
+			"access": "public",
+			"token": null,
+			"owner": "server"
+		},
+		{
+			"pattern": "GET /api/workspaces",
+			"access": "user",
+			"token": {
+				"scope": "read",
+				"workspace": "refused"
+			},
+			"owner": "self"
+		},
+		{
+			"pattern": "GET /fonts/{file}",
+			"access": "public",
+			"token": null,
+			"owner": "server"
+		},
+		{
+			"pattern": "GET /hanzi/{file}",
+			"access": "public",
+			"token": null,
+			"owner": "server"
+		},
+		{
+			"pattern": "GET /healthz",
+			"access": "public",
+			"token": null,
+			"owner": "server"
+		},
+		{
+			"pattern": "PATCH /api/admin/settings/auth",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "PATCH /api/admin/update/settings",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "PATCH /api/admin/users/{id}",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "PATCH /api/ai/custom-providers/{id}",
+			"access": "admin-signed-in",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "POST /api/account/avatar",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
+			"pattern": "POST /api/account/email/resend",
+			"access": "session",
+			"allow": [
+				"mfa_enrollment"
+			],
+			"token": null,
+			"owner": "self"
+		},
+		{
+			"pattern": "POST /api/account/email/verify",
+			"access": "session",
+			"allow": [
+				"mfa_enrollment"
+			],
+			"token": null,
+			"owner": "self"
+		},
+		{
+			"pattern": "POST /api/account/export",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
+			"pattern": "POST /api/account/mfa/email",
+			"access": "session",
+			"allow": [
+				"mfa_enrollment"
+			],
+			"token": null,
+			"owner": "self"
+		},
+		{
+			"pattern": "POST /api/account/mfa/email/confirm",
+			"access": "session",
+			"allow": [
+				"mfa_enrollment"
+			],
+			"token": null,
+			"owner": "self"
+		},
+		{
+			"pattern": "POST /api/account/mfa/recovery-codes",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
+			"pattern": "POST /api/account/mfa/totp/confirm",
+			"access": "session",
+			"allow": [
+				"mfa_enrollment"
+			],
+			"token": null,
+			"owner": "self"
+		},
+		{
+			"pattern": "POST /api/account/mfa/totp/setup",
+			"access": "session",
+			"allow": [
+				"mfa_enrollment"
+			],
+			"token": null,
+			"owner": "self"
+		},
+		{
+			"pattern": "POST /api/account/password",
+			"access": "session",
+			"allow": [
+				"password_change"
+			],
+			"token": null,
+			"owner": "self"
+		},
+		{
+			"pattern": "POST /api/account/restore",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
+			"pattern": "POST /api/account/restore/safety-export",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
+			"pattern": "POST /api/account/restore/{token}",
+			"access": "user",
+			"token": null,
+			"owner": "object"
+		},
+		{
+			"pattern": "POST /api/account/sessions/revoke",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
+			"pattern": "POST /api/account/tokens",
+			"access": "user",
+			"token": null,
+			"owner": "workspace"
+		},
+		{
+			"pattern": "POST /api/admin/backup",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "POST /api/admin/dictionaries",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "POST /api/admin/invites",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "POST /api/admin/languages",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "POST /api/admin/offsite-backup/key",
+			"access": "admin-signed-in",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "POST /api/admin/offsite-backup/restore-test",
+			"access": "admin-signed-in",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "POST /api/admin/offsite-backup/run",
+			"access": "admin-signed-in",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "POST /api/admin/packs",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "POST /api/admin/packs/staged/{token}",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "POST /api/admin/settings/smtp/test",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "POST /api/admin/storage/backups/prune",
+			"access": "admin-signed-in",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "POST /api/admin/storage/refresh",
+			"access": "admin-signed-in",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "POST /api/admin/update/check",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "POST /api/admin/users",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "POST /api/admin/users/{id}/mfa/reset",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "POST /api/admin/users/{id}/reset-link",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "POST /api/admin/users/{id}/sessions/revoke",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "POST /api/ai/custom-providers",
+			"access": "admin-signed-in",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "POST /api/ai/keys/{provider}/test",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
+			"pattern": "POST /api/ai/speech",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
+			"pattern": "POST /api/audio/resolve",
+			"access": "user",
+			"token": null,
+			"owner": "server"
+		},
+		{
+			"pattern": "POST /api/auth/email-login/start",
+			"access": "public",
+			"token": null,
+			"owner": "server"
+		},
+		{
+			"pattern": "POST /api/auth/email-login/verify",
+			"access": "public",
+			"token": null,
+			"owner": "server"
+		},
+		{
+			"pattern": "POST /api/auth/invite/check",
+			"access": "public",
+			"token": null,
+			"owner": "ticket"
+		},
+		{
+			"pattern": "POST /api/auth/login",
+			"access": "public",
+			"token": null,
+			"owner": "server"
+		},
+		{
+			"pattern": "POST /api/auth/login/mfa",
+			"access": "public",
+			"token": null,
+			"owner": "server"
+		},
+		{
+			"pattern": "POST /api/auth/login/mfa/email",
+			"access": "public",
+			"token": null,
+			"owner": "server"
+		},
+		{
+			"pattern": "POST /api/auth/logout",
+			"access": "session",
+			"allow": [
+				"mfa_enrollment",
+				"password_change"
+			],
+			"token": null,
+			"owner": "self"
+		},
+		{
+			"pattern": "POST /api/auth/register",
+			"access": "public",
+			"token": null,
+			"owner": "server"
+		},
+		{
+			"pattern": "POST /api/auth/reset",
+			"access": "public",
+			"token": null,
+			"owner": "ticket"
+		},
+		{
+			"pattern": "POST /api/auth/reset-request",
+			"access": "public",
+			"token": null,
+			"owner": "server"
+		},
+		{
+			"pattern": "POST /api/auth/reset/check",
+			"access": "public",
+			"token": null,
+			"owner": "ticket"
+		},
+		{
+			"pattern": "POST /api/drills/conjugation/words",
+			"access": "user",
+			"token": null,
+			"owner": "server"
+		},
+		{
+			"pattern": "POST /api/drills/measure-words/words",
+			"access": "user",
+			"token": null,
+			"owner": "server"
+		},
+		{
+			"pattern": "POST /api/entries/bases",
+			"access": "user",
+			"token": {
+				"scope": "read",
+				"workspace": "any"
+			},
+			"owner": "server"
+		},
+		{
+			"pattern": "POST /api/entries/frequency-ranks",
+			"access": "user",
+			"token": null,
+			"owner": "server"
+		},
+		{
+			"pattern": "POST /api/entries/{id}/examples",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
+			"pattern": "POST /api/entries/{id}/examples/{draftId}/keep",
+			"access": "user",
+			"token": null,
+			"owner": "object"
+		},
+		{
+			"pattern": "POST /api/entries/{id}/sentences",
+			"access": "user",
+			"token": {
+				"scope": "write",
+				"workspace": "refused"
+			},
+			"owner": "self"
+		},
+		{
+			"pattern": "POST /api/entries/{id}/sentences/{sentenceId}/translation/ai",
+			"access": "user",
+			"token": null,
+			"owner": "object"
+		},
+		{
+			"pattern": "POST /api/events/batch",
+			"access": "user",
+			"token": {
+				"scope": "write",
+				"workspace": "refused"
+			},
+			"owner": "workspace"
+		},
+		{
+			"pattern": "POST /api/export/cards",
+			"access": "user",
+			"token": null,
+			"owner": "workspace"
+		},
+		{
+			"pattern": "POST /api/images/reports",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
+			"pattern": "POST /api/journal/conversations",
+			"access": "user",
+			"token": null,
+			"owner": "workspace"
+		},
+		{
+			"pattern": "POST /api/journal/conversations/{id}/followups/ask",
+			"access": "user",
+			"token": null,
+			"owner": "object"
+		},
+		{
+			"pattern": "POST /api/journal/conversations/{id}/save",
+			"access": "user",
+			"token": null,
+			"owner": "object"
+		},
+		{
+			"pattern": "POST /api/journal/conversations/{id}/turn",
+			"access": "user",
+			"token": null,
+			"owner": "object"
+		},
+		{
+			"pattern": "POST /api/journal/entries/{id}/followups/ask",
+			"access": "user",
+			"token": null,
+			"owner": "object"
+		},
+		{
+			"pattern": "POST /api/journal/photos",
+			"access": "user",
+			"token": null,
+			"owner": "workspace"
+		},
+		{
+			"pattern": "POST /api/journal/review",
+			"access": "user",
+			"token": null,
+			"owner": "workspace"
+		},
+		{
+			"pattern": "POST /api/journal/suggestions",
+			"access": "user",
+			"token": null,
+			"owner": "workspace"
+		},
+		{
+			"pattern": "POST /api/journal/transcribe",
+			"access": "user",
+			"token": null,
+			"owner": "workspace"
+		},
+		{
+			"pattern": "POST /api/library/books/{id}/bookmarks",
+			"access": "user",
+			"token": {
+				"scope": "write",
+				"workspace": "refused"
+			},
+			"owner": "object"
+		},
+		{
+			"pattern": "POST /api/library/books/{id}/highlights",
+			"access": "user",
+			"token": {
+				"scope": "write",
+				"workspace": "refused"
+			},
+			"owner": "object"
+		},
+		{
+			"pattern": "POST /api/library/import",
+			"access": "user",
+			"token": null,
+			"owner": "workspace"
+		},
+		{
+			"pattern": "POST /api/library/read-next",
+			"access": "user",
+			"token": null,
+			"owner": "workspace"
+		},
+		{
+			"pattern": "POST /api/library/sources/{source}/import",
+			"access": "user",
+			"token": null,
+			"owner": "workspace"
+		},
+		{
+			"pattern": "POST /api/library/upload",
+			"access": "user",
+			"token": {
+				"scope": "write",
+				"workspace": "refused"
+			},
+			"owner": "workspace"
+		},
+		{
+			"pattern": "POST /api/push/subscriptions",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
+			"pattern": "POST /api/reminders/test",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
+			"pattern": "POST /api/reminders/unsubscribe",
+			"access": "public",
+			"token": null,
+			"owner": "ticket"
+		},
+		{
+			"pattern": "POST /api/segment",
+			"access": "user",
+			"token": {
+				"scope": "read",
+				"workspace": "any"
+			},
+			"owner": "server"
+		},
+		{
+			"pattern": "POST /api/study/eligibility",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
+			"pattern": "POST /api/sync/push",
+			"access": "user",
+			"token": {
+				"scope": "write",
+				"workspace": "refused"
+			},
+			"owner": "workspace"
+		},
+		{
+			"pattern": "POST /api/translation/exercises",
+			"access": "user",
+			"token": null,
+			"owner": "workspace"
+		},
+		{
+			"pattern": "POST /api/translation/exercises/{id}/followups/ask",
+			"access": "user",
+			"token": null,
+			"owner": "object"
+		},
+		{
+			"pattern": "POST /api/translation/prompts/ai",
+			"access": "user",
+			"token": null,
+			"owner": "workspace"
+		},
+		{
+			"pattern": "POST /api/workspaces",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
+			"pattern": "PUT /api/account/email",
+			"access": "session",
+			"allow": [
+				"mfa_enrollment"
+			],
+			"token": null,
+			"owner": "self"
+		},
+		{
+			"pattern": "PUT /api/admin/offsite-backup",
+			"access": "admin-signed-in",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "PUT /api/admin/settings/smtp",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "PUT /api/ai/active",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
+			"pattern": "PUT /api/ai/keys/{provider}",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
+			"pattern": "PUT /api/entries/{id}",
+			"access": "user",
+			"token": {
+				"scope": "write",
+				"workspace": "refused"
+			},
+			"owner": "self"
+		},
+		{
+			"pattern": "PUT /api/entries/{id}/sentences/{sentenceId}/translation",
+			"access": "user",
+			"token": null,
+			"owner": "object"
+		},
+		{
+			"pattern": "PUT /api/features/{id}",
+			"access": "user",
+			"token": {
+				"scope": "write",
+				"workspace": "refused"
+			},
+			"owner": "self"
+		},
+		{
+			"pattern": "PUT /api/journal/conversations/{id}/followups/marks",
+			"access": "user",
+			"token": null,
+			"owner": "object"
+		},
+		{
+			"pattern": "PUT /api/journal/entries/{id}",
+			"access": "user",
+			"token": null,
+			"owner": "object"
+		},
+		{
+			"pattern": "PUT /api/journal/entries/{id}/followups/marks",
+			"access": "user",
+			"token": null,
+			"owner": "object"
+		},
+		{
+			"pattern": "PUT /api/journal/photos/{id}/keepalive",
+			"access": "user",
+			"token": null,
+			"owner": "object"
+		},
+		{
+			"pattern": "PUT /api/journal/settings",
+			"access": "user",
+			"token": null,
+			"owner": "workspace"
+		},
+		{
+			"pattern": "PUT /api/library/books/{id}/bookmarks/{bid}",
+			"access": "user",
+			"token": {
+				"scope": "write",
+				"workspace": "refused"
+			},
+			"owner": "object"
+		},
+		{
+			"pattern": "PUT /api/library/books/{id}/highlights/{hid}",
+			"access": "user",
+			"token": {
+				"scope": "write",
+				"workspace": "refused"
+			},
+			"owner": "object"
+		},
+		{
+			"pattern": "PUT /api/library/books/{id}/position",
+			"access": "user",
+			"token": {
+				"scope": "write",
+				"workspace": "refused"
+			},
+			"owner": "object"
+		},
+		{
+			"pattern": "PUT /api/me/interface-language",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
+			"pattern": "PUT /api/me/time-zone",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
+			"pattern": "PUT /api/reminders/facts",
+			"access": "user",
+			"token": null,
+			"owner": "workspace"
+		},
+		{
+			"pattern": "PUT /api/rows/{key}",
+			"access": "user",
+			"token": {
+				"scope": "write",
+				"workspace": "query"
+			},
+			"owner": "workspace"
+		},
+		{
+			"pattern": "PUT /api/translation/exercises/{id}/followups/marks",
+			"access": "user",
+			"token": null,
+			"owner": "object"
+		},
+		{
+			"pattern": "PUT /api/workspaces/{id}",
+			"access": "user",
+			"token": null,
+			"owner": "object"
+		}
+	]
+}

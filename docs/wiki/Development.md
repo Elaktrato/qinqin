@@ -151,8 +151,8 @@ the record before changing the structure it covers; an issue that changes a rule
 
 ## When you add a route
 
-1. Register it in the route table in `server/internal/api/api.go` with its access class and token rule.
-2. Regenerate the route fixture: `UPDATE_ROUTES_FIXTURE=1 go test -run RoutesFixture ./internal/api/` (from `server/`); for token rules `UPDATE_TOKEN_ROUTES_FIXTURE=1 go test -run TokenRoutesFixture ./internal/api/` (it writes `docs/contracts/auth/tokens-routes.json`).
+1. Register it in the route table in `server/internal/api/api.go` with its access class, token rule (`noTok` by default) and ownership (`ownSelf`, `ownObject`, `ownWorkspace`, …; the permission table, `docs/contracts/auth/README.md`). Another user's object or workspace answers 404, never 403.
+2. Regenerate the fixtures: `UPDATE_ROUTES_FIXTURE=1 go test -run 'RoutesFixture|PermissionsFixture' ./internal/api/` (from `server/`; it writes the service worker's route list and `docs/contracts/auth/permissions.json`); for token rules `UPDATE_TOKEN_ROUTES_FIXTURE=1 go test -run TokenRoutesFixture ./internal/api/` (it writes `docs/contracts/auth/tokens-routes.json`). A route that names an object or a workspace also needs a probe in `authzProbes` (`server/internal/api/authz_matrix_test.go`): a request that names another user's object, which must answer 404.
 3. Decide in `apps/web/src/lib/pwa/sw/classify.ts` whether the service worker may cache it offline (default: no).
 4. Run `node scripts/gen-api-docs.mjs` to refresh [API routes](API-Routes) and [API errors](API-Errors), and describe the route on [API reference](API-Reference). A new error code goes into `docs/contracts/auth/errors.json` and gets an `apiError.<code>` key in the catalogue.
 

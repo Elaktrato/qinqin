@@ -77,7 +77,7 @@ data is never touched.
 
 ## Routes
 
-Every route is **admin-signed-in**: anonymous 401, a signed-in non-administrator 403 `forbidden`, an access token 403
+Every route is **admin-signed-in** with owner `admin` (`auth/permissions.json`, #323): anonymous 401, a signed-in non-administrator 403 `forbidden`, an access token 403
 `token_not_allowed`. Never cached offline.
 
 | Route | Re-authentication | Answer |
