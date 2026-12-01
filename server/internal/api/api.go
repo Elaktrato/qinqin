@@ -236,6 +236,9 @@ func newServer(sqlDB *sql.DB, dataDir string, srcs []sources.Source, opts ...Opt
 	if s.sweepCtx != nil && s.sweepEvery > 0 {
 		s.goBackground(s.runStageSweeper)
 	}
+	if s.sweepCtx != nil {
+		s.goBackground(s.drainSearchIndex)
+	}
 	return s
 }
 
@@ -410,6 +413,7 @@ func (s *server) routes() []route {
 		{"PUT /api/entries/{id}/sentences/{sentenceId}/translation", s.handlePutSentenceTranslation, accUser, nil, noTok},
 		{"POST /api/entries/{id}/sentences/{sentenceId}/translation/ai", s.handleAITranslateSentence, accUser, nil, noTok},
 		{"GET /api/search", s.handleSearch, accPublic, nil, tokReadGlobal},
+		{"GET /api/search/own", s.handleSearchOwn, accUser, nil, noTok},
 		{"GET /api/segment/at", s.handleSegmentAt, accPublic, nil, tokReadGlobal},
 		{"POST /api/segment", s.handleSegment, accUser, nil, tokReadGlobal},
 		{"GET /api/lookup", s.handleLookup, accPublic, nil, tokReadGlobal},

@@ -258,6 +258,13 @@ func TestNotesFollowTheNotesContract(t *testing.T) {
 	if got := f.find(t, alice, ws, "zh", "不对"); !slices.Equal(got, []string{"note:8:0"}) {
 		t.Errorf("found %v, want only the note whose data is a JSON string of a valid note", got)
 	}
+	// An upsert of a queued piece (two saves before a search): the outer
+	// statement's conflict clause must not trip over the queue.
+	f.note(t, alice, ws, 9, "第一次")
+	f.note(t, alice, ws, 9, "第二次")
+	if got := f.find(t, alice, ws, "zh", "第二次"); !slices.Equal(got, []string{"note:9:0"}) {
+		t.Errorf("after two saves: %v", got)
+	}
 }
 
 func TestMigrationQueuesExistingContentAndRebuildStartsOver(t *testing.T) {

@@ -484,6 +484,10 @@
 		"access": "public"
 	},
 	{
+		"pattern": "GET /api/search/own",
+		"access": "user"
+	},
+	{
 		"pattern": "GET /api/segment/at",
 		"access": "public"
 	},

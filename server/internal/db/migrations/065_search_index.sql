@@ -56,12 +56,16 @@ CREATE UNIQUE INDEX idx_search_dirty_piece ON search_dirty (user_id, IFNULL(work
 
 -- Journal entries: one piece per entry (title and text).
 CREATE TRIGGER search_journal_ai AFTER INSERT ON journal_entries BEGIN
-    INSERT OR IGNORE INTO search_dirty (user_id, workspace_id, source, ref)
-    VALUES (NEW.user_id, NEW.workspace_id, 'journal', NEW.id);
+    INSERT INTO search_dirty (user_id, workspace_id, source, ref)
+    SELECT NEW.user_id, NEW.workspace_id, 'journal', NEW.id
+    WHERE NOT EXISTS (SELECT 1 FROM search_dirty WHERE user_id = NEW.user_id AND workspace_id = NEW.workspace_id
+        AND source = 'journal' AND ref = NEW.id);
 END;
 CREATE TRIGGER search_journal_au AFTER UPDATE OF title, text ON journal_entries BEGIN
-    INSERT OR IGNORE INTO search_dirty (user_id, workspace_id, source, ref)
-    VALUES (NEW.user_id, NEW.workspace_id, 'journal', NEW.id);
+    INSERT INTO search_dirty (user_id, workspace_id, source, ref)
+    SELECT NEW.user_id, NEW.workspace_id, 'journal', NEW.id
+    WHERE NOT EXISTS (SELECT 1 FROM search_dirty WHERE user_id = NEW.user_id AND workspace_id = NEW.workspace_id
+        AND source = 'journal' AND ref = NEW.id);
 END;
 CREATE TRIGGER search_journal_ad AFTER DELETE ON journal_entries BEGIN
     DELETE FROM search_docs WHERE user_id = OLD.user_id AND source = 'journal' AND ref = OLD.id
@@ -72,12 +76,16 @@ END;
 
 -- Library books: one piece per book (its chapters from the content file).
 CREATE TRIGGER search_book_ai AFTER INSERT ON library_books BEGIN
-    INSERT OR IGNORE INTO search_dirty (user_id, workspace_id, source, ref)
-    VALUES (NEW.user_id, NEW.workspace_id, 'book', CAST(NEW.id AS TEXT));
+    INSERT INTO search_dirty (user_id, workspace_id, source, ref)
+    SELECT NEW.user_id, NEW.workspace_id, 'book', CAST(NEW.id AS TEXT)
+    WHERE NOT EXISTS (SELECT 1 FROM search_dirty WHERE user_id = NEW.user_id AND workspace_id = NEW.workspace_id
+        AND source = 'book' AND ref = CAST(NEW.id AS TEXT));
 END;
 CREATE TRIGGER search_book_au AFTER UPDATE OF title ON library_books BEGIN
-    INSERT OR IGNORE INTO search_dirty (user_id, workspace_id, source, ref)
-    VALUES (NEW.user_id, NEW.workspace_id, 'book', CAST(NEW.id AS TEXT));
+    INSERT INTO search_dirty (user_id, workspace_id, source, ref)
+    SELECT NEW.user_id, NEW.workspace_id, 'book', CAST(NEW.id AS TEXT)
+    WHERE NOT EXISTS (SELECT 1 FROM search_dirty WHERE user_id = NEW.user_id AND workspace_id = NEW.workspace_id
+        AND source = 'book' AND ref = CAST(NEW.id AS TEXT));
 END;
 CREATE TRIGGER search_book_ad AFTER DELETE ON library_books BEGIN
     DELETE FROM search_docs WHERE user_id = OLD.user_id AND source = 'book' AND ref = CAST(OLD.id AS TEXT);
@@ -87,15 +95,19 @@ END;
 -- Notes: keyed rows note:<entryId> of a workspace (docs/contracts/notes/).
 CREATE TRIGGER search_note_ai AFTER INSERT ON keyed_rows
 WHEN substr(NEW.key, 1, 5) = 'note:' AND NEW.workspace_id IS NOT NULL BEGIN
-    INSERT OR IGNORE INTO search_dirty (user_id, workspace_id, source, ref)
-    VALUES (NEW.user_id, NEW.workspace_id, 'note', substr(NEW.key, 6));
+    INSERT INTO search_dirty (user_id, workspace_id, source, ref)
+    SELECT NEW.user_id, NEW.workspace_id, 'note', substr(NEW.key, 6)
+    WHERE NOT EXISTS (SELECT 1 FROM search_dirty WHERE user_id = NEW.user_id AND workspace_id = NEW.workspace_id
+        AND source = 'note' AND ref = substr(NEW.key, 6));
 END;
 CREATE TRIGGER search_note_au AFTER UPDATE ON keyed_rows
 WHEN substr(NEW.key, 1, 5) = 'note:' AND NEW.workspace_id IS NOT NULL BEGIN
     DELETE FROM search_docs WHERE NEW.deleted_at IS NOT NULL AND user_id = NEW.user_id AND source = 'note'
         AND ref = substr(NEW.key, 6) AND workspace_id = NEW.workspace_id;
-    INSERT OR IGNORE INTO search_dirty (user_id, workspace_id, source, ref)
-    VALUES (NEW.user_id, NEW.workspace_id, 'note', substr(NEW.key, 6));
+    INSERT INTO search_dirty (user_id, workspace_id, source, ref)
+    SELECT NEW.user_id, NEW.workspace_id, 'note', substr(NEW.key, 6)
+    WHERE NOT EXISTS (SELECT 1 FROM search_dirty WHERE user_id = NEW.user_id AND workspace_id = NEW.workspace_id
+        AND source = 'note' AND ref = substr(NEW.key, 6));
 END;
 CREATE TRIGGER search_note_ad AFTER DELETE ON keyed_rows
 WHEN substr(OLD.key, 1, 5) = 'note:' AND OLD.workspace_id IS NOT NULL BEGIN
@@ -108,15 +120,19 @@ END;
 -- Own sentences: rows of sentences with a user_id (saved, typed or kept AI examples).
 CREATE TRIGGER search_sentence_ai AFTER INSERT ON sentences
 WHEN NEW.user_id IS NOT NULL BEGIN
-    INSERT OR IGNORE INTO search_dirty (user_id, workspace_id, source, ref)
-    VALUES (NEW.user_id, NULL, 'sentence', CAST(NEW.id AS TEXT));
+    INSERT INTO search_dirty (user_id, workspace_id, source, ref)
+    SELECT NEW.user_id, NULL, 'sentence', CAST(NEW.id AS TEXT)
+    WHERE NOT EXISTS (SELECT 1 FROM search_dirty WHERE user_id = NEW.user_id AND workspace_id IS NULL
+        AND source = 'sentence' AND ref = CAST(NEW.id AS TEXT));
 END;
 CREATE TRIGGER search_sentence_au AFTER UPDATE ON sentences
 WHEN NEW.user_id IS NOT NULL BEGIN
     DELETE FROM search_docs WHERE NEW.deleted_at IS NOT NULL AND user_id = NEW.user_id AND source = 'sentence'
         AND ref = CAST(NEW.id AS TEXT);
-    INSERT OR IGNORE INTO search_dirty (user_id, workspace_id, source, ref)
-    VALUES (NEW.user_id, NULL, 'sentence', CAST(NEW.id AS TEXT));
+    INSERT INTO search_dirty (user_id, workspace_id, source, ref)
+    SELECT NEW.user_id, NULL, 'sentence', CAST(NEW.id AS TEXT)
+    WHERE NOT EXISTS (SELECT 1 FROM search_dirty WHERE user_id = NEW.user_id AND workspace_id IS NULL
+        AND source = 'sentence' AND ref = CAST(NEW.id AS TEXT));
 END;
 CREATE TRIGGER search_sentence_ad AFTER DELETE ON sentences
 WHEN OLD.user_id IS NOT NULL BEGIN
@@ -124,7 +140,9 @@ WHEN OLD.user_id IS NOT NULL BEGIN
     DELETE FROM search_dirty WHERE user_id = OLD.user_id AND source = 'sentence' AND ref = CAST(OLD.id AS TEXT);
 END;
 
--- Everything that exists now is indexed once.
+-- Everything that exists now is indexed once. (The triggers above test for a
+-- queued row instead of INSERT OR IGNORE: an outer statement's conflict clause,
+-- such as an upsert's, overrides a trigger's.)
 INSERT OR IGNORE INTO search_dirty (user_id, workspace_id, source, ref)
 SELECT user_id, workspace_id, 'journal', id FROM journal_entries;
 INSERT OR IGNORE INTO search_dirty (user_id, workspace_id, source, ref)
