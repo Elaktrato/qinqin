@@ -6,8 +6,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 (nothing yet)
 
-## What's new
+## New
 
+- **Find a character by drawing it** (#70): Search → Draw a character, in any stroke order; results follow every stroke
+  and open the entry. Dictation cards can be answered by hand (**Write by hand**). New public route
+  `GET /api/stroke-shapes?language=` (contract 68).
 - **Translation exercises** (Practice → Translation, Chinese and Japanese workspaces, #307): pick a sentence (a Tatoeba
   example sentence of a word in your cards, credited; a line of a course unit you started; or a sentence your own AI
   writes at a level, marked as AI), translate it into the language you study, and your AI (your own key, Settings → AI)

@@ -69,6 +69,8 @@ test('every main page fits a 360 px phone', async ({ page, learner }) => {
 		'/reader/sources',
 		'/search',
 		`/search?q=${encodeURIComponent('学校')}`,
+		// The handwriting lookup (#70): the pad and, without a strokes pack on the e2e server, the no-data note.
+		'/search/draw',
 		`/entry/${entry}`,
 		'/lookups',
 		'/journal',

@@ -512,6 +512,10 @@
 		"access": "public"
 	},
 	{
+		"pattern": "GET /api/stroke-shapes",
+		"access": "public"
+	},
+	{
 		"pattern": "GET /api/sync/pull",
 		"access": "user"
 	},
