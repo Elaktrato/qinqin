@@ -175,4 +175,8 @@ OpenJLPT at the commit qinqin already pins (`0d1d3410bec90bd4098a7c72de820543cb4
   applied: ja 分類 for トピック and the 希望/願望 swap, de Demonstrativa and the Anschein hint); two native-Japanese
   teacher agents on a 30-word sample of the sentences, readings and short meanings: readings without error, both "fit
   to ship", four sentences left out (Ruling 16), the rest in Local follow-up 4–6.
-- **Gates**: see the report below.
+- **Gates** (final state): Go `gofmt` clean, `go vet` clean, `go test -p 2 ./...` 77 packages ok, the one failure the
+  known environment-only `internal/ai` `TestHostnameResolvingToEmbeddedFormIsRefused` (no IPv6); web `npm run check`
+  0 errors, `npm run build` ok, vitest 928 files / 18,250 tests passed (3 skipped), e2e 209 passed, 1 skipped (the
+  phone-width topic test in en, de, ja); repo root `node --test scripts/*.test.mjs` 293 passed,
+  `gen-api-docs --check` and `check-sources` ok, no conflict markers.
