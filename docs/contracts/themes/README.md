@@ -346,7 +346,9 @@ A signed-in learner keeps up to **32** themes of their own (#311), made in the t
 | `POST /api/themes/own/import` (multipart `file`, the shared intake's rule `theme`: 256 KiB, JSON text) | `{themes: [{theme, checks, blocking}]}`: the file validated as a `themes.json` (strict; 400 `theme_invalid` with `code` and `path`), each id made personal (`importIds`: the prefix added unless present, cut to 64 bytes, a trailing hyphen dropped). **Nothing is stored**: the learner saves through `PUT` |
 | `GET /api/themes/own/{id}/export?as=file\|pack` | a download (`Content-Disposition: attachment`, `nosniff`, `no-store`): `file` is `<id>.json`, a `themes.json` with the theme under its export id (`exportIds`: the prefix dropped, `-custom` added when a built-in theme has that id), which imports back to the same theme; `pack` is `theme-<id>.zip` (`manifest.json` with `id: theme-<id>`, `license: CC0-1.0`, an attribution naming the theme and the editor, never the user; and `themes.json`), which an administrator installs through the staged upload with its review |
 
-Every route needs a signed-in user (401 without one) and refuses access tokens (`noTok`). The service worker keeps
+Every route needs a signed-in user (401 without one) and refuses access tokens (`noTok`). In the permission table (`auth/permissions.json`, #323) `GET /api/themes/own`, `PUT …/{id}` and `POST …/import` are
+`self` (a `PUT` id is a key among the caller's own themes: another user's id makes a theme of the caller's), `DELETE …/{id}`
+and `GET …/{id}/export` are `object` (another user's id answers 404). The service worker keeps
 `GET /api/themes/own` per credential (`pwa/`).
 
 Ruling: your themes are a validated server table, not a keyed row — keyed rows are stored unvalidated and a theme
