@@ -51,20 +51,34 @@ export function readSettings(raw: unknown): AddonSettings {
 }
 
 /**
- * What the content script knows of the settings: whether the add-on is set up (a server, a token and a workspace) and
- * the trigger key. It gets them from the background (worker.ts), never the stored settings, so the token stays out
- * of the web page's process.
+ * readEnabled: the toolbar panel's on/off switch (#372), stored apart from the settings as `enabled` in
+ * `storage.local`. Only a stored `false` is off: nothing stored (an add-on set up before the switch existed) is on.
+ */
+export function readEnabled(raw: unknown): boolean {
+	return raw !== false;
+}
+
+/**
+ * What the content script knows of the settings: whether the add-on is set up (a server, a token and a workspace),
+ * whether lookups are switched on (#372) and the trigger key. It gets them from the background (worker.ts), never the
+ * stored settings, so the token stays out of the web page's process.
  */
 export interface PageSettings {
 	configured: boolean;
+	enabled: boolean;
 	trigger: TriggerKey;
 }
 
-export const UNCONFIGURED: Readonly<PageSettings> = Object.freeze({ configured: false, trigger: DEFAULT_SETTINGS.trigger });
+export const UNCONFIGURED: Readonly<PageSettings> = Object.freeze({ configured: false, enabled: true, trigger: DEFAULT_SETTINGS.trigger });
 
-/** pageSettingsOf: the page's part of the settings. */
-export function pageSettingsOf(s: AddonSettings): PageSettings {
-	return { configured: s.server !== '' && s.token !== '' && s.workspaceId !== null, trigger: s.trigger };
+/** pageSettingsOf: the page's part of the settings and the on/off switch. */
+export function pageSettingsOf(s: AddonSettings, enabled: boolean): PageSettings {
+	return { configured: s.server !== '' && s.token !== '' && s.workspaceId !== null, enabled, trigger: s.trigger };
+}
+
+/** lookupsActive: whether the content script looks up at all (set up and switched on). */
+export function lookupsActive(p: PageSettings): boolean {
+	return p.configured && p.enabled;
 }
 
 /** The modifier state of a pointer or key event. */

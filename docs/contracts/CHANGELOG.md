@@ -5,6 +5,15 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #372 — the browser add-on's toolbar panel (contract 77)
+
+- **`addon/README.md`**: a section "The stored state and the toolbar panel": the `enabled` item in the add-on's
+  `storage.local` (only `false` is off), the panel's reads and writes, the dimmed toolbar icon, and the content
+  script's rule (it looks up only while set up **and** switched on; switching off closes an open popup).
+- **`addon/messages.json`** `pageSettings`: the background's message gains `enabled` (boolean). A message without it
+  reads as on (an older background); a non-boolean `enabled` is invalid. New valid and invalid cases.
+- No route, no stored server data, no migration.
+
 ## #307 — translation exercises (contract 69)
 
 - **New folder `translation/`** (README, fixture `translation.json`, rule `translation/translation`): prompt keys
