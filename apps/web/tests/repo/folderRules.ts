@@ -30,6 +30,7 @@ export const LOGIC_FOLDERS = [
 	'packages',
 	'radicals',
 	'routing',
+	'security',
 	'session',
 	'studycore',
 	'sync',

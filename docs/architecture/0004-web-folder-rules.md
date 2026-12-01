@@ -33,6 +33,7 @@ Under `apps/web/src/lib/`:
   home and Stats overview board) and `workspace`.
 - **Logic-only folders**: the shared layers below the features, with no component: `api`, `audio`, `auth`,
   `context`, `events`, `exercises`, `fonts`, `handwriting` (the handwriting lookup's matcher, #70), `i18n`, `languages`, `native`, `packages`, `radicals`, `routing`,
+  `security` (the Trusted Types policy, #326),
   `session`, `studycore`, `sync`, `theme`, `time`, `writing`.
 - **The study core** (`lib/studycore`, with `lib/exercises`): what every feature reads of studying. The study
   cache and its read model (`data`, `cache`, `readModel`, `rows`, `plan`, the shapes and parsers of the card,
