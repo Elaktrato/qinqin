@@ -191,6 +191,13 @@ container's CPU unthrottled, a lookup averages 23–27 ms over whole drawings; d
   („kannst du … durch Schreiben finden“), Clear = „Alles löschen“. Japanese: `noMatch` 「候補がありません。一画も省かずに…」,
   `noData` uses 手書き検索, the pad label 「…またはマウス…」, `intro` 「調べたい文字を…」. Glossary sections in both.
 - **Docs**: wiki `Searching-and-entries.md` ("Find a character by drawing it"), `NEXT.md`, record 0004.
+- **Gate fixes** (`a649bd3b`): the full vitest run caught `/search/draw` missing from the page manifest
+  (`ui/lint/pages.ts`) and the accuracy test timing lookups (the wall-clock rule): the timing is gone (speed is the e2e's).
+- **Gates** (2026-12-01): Go `gofmt -l` empty, `go vet` clean, `go test ./...` 72 packages ok, only the known
+  `internal/ai` `TestHostnameResolvingToEmbeddedFormIsRefused` (no IPv6); web `npm run check` 0 errors, `npm run build`
+  ok, `vitest` 909 files / 17,959 tests passed (3 skipped), e2e 191 passed, 1 skipped (the opt-in speed test; run on
+  its own with `QINQIN_E2E_HANDWRITING_SPEED=1`: passed); root `node --test scripts/*.test.mjs` 279 passed (3
+  skipped), `gen-api-docs --check`, `check-sources` and the conflict-marker grep clean.
 
 ## Not verified / not test-first
 
