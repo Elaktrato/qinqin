@@ -201,19 +201,31 @@
 	.fix b {
 		color: var(--readable-good);
 	}
+	/* The kind as a shape, as the journal's notes (CorrectionNote): filled, ring, dashed. */
 	.dot {
 		display: inline-block;
-		width: 0.6em;
-		height: 0.6em;
+		width: 0.45rem;
+		height: 0.45rem;
 		border-radius: 50%;
-		border: 2px solid currentColor;
 		margin-inline-end: var(--space-1);
 	}
 	.dot[data-shape='filled'] {
-		background: currentColor;
+		background: var(--grade-again);
+	}
+	.dot[data-shape='ring'] {
+		border: 1px solid var(--grade-easy);
 	}
 	.dot[data-shape='dashed'] {
-		border-style: dashed;
+		border: 1px dashed var(--readable-muted);
+	}
+	@media (forced-colors: active) {
+		.dot[data-shape='filled'] {
+			background: CanvasText;
+		}
+		.dot[data-shape='ring'],
+		.dot[data-shape='dashed'] {
+			border-color: CanvasText;
+		}
 	}
 	.actions {
 		display: flex;
