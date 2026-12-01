@@ -1,6 +1,7 @@
 package api
 
 import (
+	"encoding/json"
 	"errors"
 	"log"
 	"net/http"
@@ -25,12 +26,13 @@ type ownThemesBody struct {
 	Limit  int            `json:"limit"`
 }
 
-// importedTheme is one theme of an imported file: the draft with its
-// personal id, its review checks and the failing text checks.
+// importedTheme is one theme of an imported file: the draft in the theme
+// file's form with its personal id (no packId or builtin: it is no listed
+// theme), its review checks and the failing text checks.
 type importedTheme struct {
-	Theme    themeBody      `json:"theme"`
-	Checks   []themes.Check `json:"checks"`
-	Blocking []themes.Check `json:"blocking"`
+	Theme    json.RawMessage `json:"theme"`
+	Checks   []themes.Check  `json:"checks"`
+	Blocking []themes.Check  `json:"blocking"`
 }
 
 func emptyChecks(c []themes.Check) []themes.Check {
@@ -153,7 +155,12 @@ func (s *server) handleImportOwnThemes(w http.ResponseWriter, r *http.Request) {
 	}{Themes: make([]importedTheme, 0, len(list))}
 	for _, t := range list {
 		checks := themes.Review(t)
-		out.Themes = append(out.Themes, importedTheme{Theme: newThemeBody(t, "", false), Checks: checks, Blocking: emptyChecks(themes.Blocking(checks))})
+		raw, err := t.MarshalJSON()
+		if err != nil {
+			writeInternal(w, r)
+			return
+		}
+		out.Themes = append(out.Themes, importedTheme{Theme: raw, Checks: checks, Blocking: emptyChecks(themes.Blocking(checks))})
 	}
 	writeJSON(w, http.StatusOK, out)
 }

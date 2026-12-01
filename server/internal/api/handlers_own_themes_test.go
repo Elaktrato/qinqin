@@ -230,6 +230,12 @@ func TestOwnThemesImport(t *testing.T) {
 		len(got.Themes[0].Checks) != 12 || len(got.Themes[0].Blocking) != 0 {
 		t.Fatalf("import: %+v", got)
 	}
+	// A draft is in the theme file's form: exactly what PUT takes back.
+	for _, k := range []string{"packId", "builtin", "own"} {
+		if _, ok := got.Themes[0].Theme[k]; ok {
+			t.Errorf("an imported draft carries %s", k)
+		}
+	}
 	// Nothing is stored.
 	if l := listOwn(t, e, e.alice); len(l.Themes) != 0 {
 		t.Errorf("import stored %+v", l)

@@ -31,13 +31,13 @@ test('a faint text colour blocks saving; a saved theme is yours, paints, exports
 	const put = page.waitForResponse((r) => r.request().method() === 'PUT' && r.url().includes('/api/themes/own/'));
 	await save.click();
 	expect((await put).status()).toBe(201);
-	await expect(page.getByRole('status')).toContainText('“Sunset” is saved');
+	await expect(page.locator('#main-content').getByRole('status')).toContainText('“Sunset” is saved');
 
 	const mine = await learner.api.get<{ themes: { id: string; colors: { text: string } }[] }>('/api/themes/own');
 	expect(mine.themes.map((t) => [t.id, t.colors.text])).toEqual([['own-sunset', '#000000']]);
 
 	await page.getByRole('button', { name: 'Use this theme' }).click();
-	await expect(page.getByRole('status')).toContainText('is now your light theme');
+	await expect(page.locator('#main-content').getByRole('status')).toContainText('is now your light theme');
 	await expect.poll(() => page.evaluate(() => document.documentElement.style.getPropertyValue('--text'))).toBe('#000000');
 
 	const download = page.waitForEvent('download');
@@ -47,7 +47,7 @@ test('a faint text colour blocks saving; a saved theme is yours, paints, exports
 	const path = await file.path();
 
 	await page.getByLabel('Import a theme file (.json)').setInputFiles(path);
-	await expect(page.getByRole('status')).toContainText('Imported “Sunset”');
+	await expect(page.locator('#main-content').getByRole('status')).toContainText('Imported “Sunset”');
 	await expect(page.getByRole('button', { name: 'Save theme' })).toBeVisible();
 	// The import stored nothing.
 	expect((await learner.api.get<{ themes: unknown[] }>('/api/themes/own')).themes).toHaveLength(1);
@@ -60,7 +60,7 @@ test.describe('on a phone', () => {
 		await page.goto('/settings/themes');
 		await nameField(page).fill('x'.repeat(64));
 		await page.getByRole('button', { name: 'Save theme' }).click();
-		await expect(page.getByRole('status')).toContainText('is saved');
+		await expect(page.locator('#main-content').getByRole('status')).toContainText('is saved');
 		await page.reload();
 		await expect(page.getByRole('heading', { level: 1, name: 'Theme editor' })).toBeVisible();
 		const preview = await page.getByRole('figure', { name: 'Preview of the theme' }).boundingBox();

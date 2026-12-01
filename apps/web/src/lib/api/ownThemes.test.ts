@@ -31,6 +31,11 @@ describe('parseOwnThemes', () => {
 });
 
 describe('parseImported', () => {
+	it('reads a draft in the theme file form, as the server answers it', () => {
+		const out = parseImported({ themes: [{ theme: { ...valid }, checks: [], blocking: [] }] });
+		expect(out.map((d) => d.theme.id)).toEqual(['own-sunset']);
+	});
+
 	it('measures each draft and drops what is not a personal theme', () => {
 		const security = fixture.security.map((c) => ({ theme: c.in }));
 		const weak = { ...valid, id: 'own-weak', colors: { ...valid.colors, text: valid.colors.panel } };
