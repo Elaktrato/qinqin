@@ -331,7 +331,6 @@ const (
 	// and its group admins (with an access class "group-admin").
 )
 
-
 // routes is the whole route table.
 func (s *server) routes() []route {
 	return []route{

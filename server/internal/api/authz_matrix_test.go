@@ -326,6 +326,7 @@ func (w *authzWorld) multipart(t *testing.T, path, token string, fields map[stri
 type authzProbe struct {
 	method, path, body string
 	form               map[string]string
+	file               string // with form: "jpeg" or "epub" sends a valid file of that kind (the intake checks it first)
 	want               int
 }
 
@@ -409,7 +410,7 @@ var authzProbes = map[string][]authzProbe{
 	"POST /api/journal/suggestions":             {{path: "/api/journal/suggestions", body: `{"workspaceId":{wsB}}`}},
 	"GET /api/journal/capabilities":             {{path: "/api/journal/capabilities?workspace={wsB}"}},
 	"POST /api/journal/transcribe":              {{path: "/api/journal/transcribe", body: `{"workspaceId":{wsB},"photoId":"{photo}","engine":"offline"}`}, {path: "/api/journal/transcribe", body: `{"workspaceId":{wsA},"photoId":"{photo}","engine":"offline"}`}},
-	"POST /api/journal/photos":                  {{path: "/api/journal/photos", form: map[string]string{"workspace": "{wsB}"}}},
+	"POST /api/journal/photos":                  {{path: "/api/journal/photos", form: map[string]string{"workspace": "{wsB}"}, file: "jpeg"}},
 	"GET /api/journal/conversations":            {{path: "/api/journal/conversations?workspace={wsB}"}},
 	"POST /api/journal/conversations":           {{path: "/api/journal/conversations?workspace={wsB}", body: `{"topic":"","level":"beginner"}`}},
 	"GET /api/translation/prompts":              {{path: "/api/translation/prompts?source=tatoeba&workspace={wsB}"}},
@@ -417,7 +418,7 @@ var authzProbes = map[string][]authzProbe{
 	"POST /api/translation/prompts/ai":          {{path: "/api/translation/prompts/ai?workspace={wsB}", body: `{"level":"beginner"}`}},
 	"GET /api/translation/exercises":            {{path: "/api/translation/exercises?workspace={wsB}"}},
 	"POST /api/translation/exercises":           {{path: "/api/translation/exercises?workspace={wsB}", body: `{"id":"{ex}","promptKey":"tatoeba:101","answer":"好"}`}},
-	"POST /api/library/upload":                  {{path: "/api/library/upload", form: map[string]string{"workspace": "{wsB}"}}},
+	"POST /api/library/upload":                  {{path: "/api/library/upload", form: map[string]string{"workspace": "{wsB}"}, file: "epub"}},
 	"POST /api/library/import":                  {{path: "/api/library/import", form: map[string]string{"workspace": "{wsB}", "kind": "paste", "text": "你好。", "title": "taken"}}},
 	"GET /api/library/books":                    {{path: "/api/library/books?workspace={wsB}"}},
 	"POST /api/library/sources/{source}/import": {{path: "/api/library/sources/stub/import", body: `{"sourceId":"x1","workspaceId":{wsB}}`}},
@@ -475,7 +476,14 @@ func (w *authzWorld) send(t *testing.T, method string, p authzProbe, token strin
 		for k, v := range p.form {
 			fields[k] = w.replacer.Replace(v)
 		}
-		resp = w.multipart(t, path, token, fields, "file", "x.txt", []byte("你好。"))
+		name, data := "x.txt", []byte("你好。")
+		switch p.file {
+		case "jpeg":
+			name, data = "page.jpg", testJPEG(t, 40, 30)
+		case "epub":
+			name, data = "book.epub", tinyEpub(t, "zh")
+		}
+		resp = w.multipart(t, path, token, fields, "file", name, data)
 	} else {
 		resp = doRaw(t, method, w.url, path, token, w.replacer.Replace(p.body))
 	}
