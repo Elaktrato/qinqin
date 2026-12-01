@@ -834,6 +834,7 @@
 			<p class="notice">
 				{t('sources.fonts.notice')}
 			</p>
+			{#if fonts.latinPacks}<p class="notice">{t('sources.fonts.readingNotice')}</p>{/if}
 		</section>
 	{/if}
 
@@ -1159,7 +1160,10 @@
 	}
 
 	.licence-text pre {
-		white-space: pre-wrap;
+		box-sizing: border-box;
+		max-width: 100%;
+		/* break-spaces: a run of spaces may wrap too, also with the widest word spacing (#234). */
+		white-space: break-spaces;
 		overflow-wrap: anywhere;
 		font-size: 0.8rem;
 	}

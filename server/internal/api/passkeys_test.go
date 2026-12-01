@@ -515,3 +515,39 @@ func TestAddingAnAuthenticatorToAPasskeyAccountNeedsItsSecondStep(t *testing.T) 
 		t.Fatalf("with a passkey = %d", r.StatusCode)
 	}
 }
+
+// Containment (#325's revokeCredentials) also drops passkey ceremonies and
+// confirmations: after "sign out everywhere else", a confirmation made in
+// another session is gone, while one of the spared session survives.
+func TestRevokingCredentialsDropsPasskeyCeremonies(t *testing.T) {
+	sqlDB := dbtest.Open(t)
+	pol := api.DefaultAuthPolicy()
+	pol.Client.Burst = 5000
+	h, has := api.NewWithCeremoniesForTest(sqlDB, t.TempDir(), api.WithPublicURL(pkOrigin), api.WithAuthPolicy(pol))
+	ts := newTestServer(sqlDB, h)
+	defer ts.Close()
+	url := ts.URL
+	owner := registerUser(t, url, "owner", "")
+	alice := registerUser(t, url, "alice", owner)
+	k := newSoftKey(t, pkRPID, pkOrigin)
+	registerPasskey(t, url, alice, "alice", k, nil)
+	_, out := passkeyLogin(t, url, k)
+	other := out["token"].(string)
+	stale := confirmWith(t, url, other, k)
+	pending := begin(t, url, "/api/account/passkeys/confirm/begin", other, nil)
+	kept := confirmWith(t, url, alice, k)
+	if r := doJSON(t, "POST", url, "/api/account/sessions/revoke", alice, map[string]any{"scope": "others"}); r.StatusCode >= 300 {
+		t.Fatalf("revoke others = %d %s", r.StatusCode, readBody(t, r.Body))
+	}
+	// The other session is gone, and so are its confirmation and ceremony:
+	// a new session of the same user cannot find them either.
+	if code, _ := pkStatus(t, doJSON(t, "GET", url, "/api/account/passkeys", other, nil)); code != 401 {
+		t.Fatalf("revoked session still works: %d", code)
+	}
+	if has(stale) || has(pending.Ceremony) {
+		t.Fatal("a revoked session's passkey confirmation or ceremony survived")
+	}
+	if !has(kept) {
+		t.Fatal("the spared session's confirmation was dropped")
+	}
+}

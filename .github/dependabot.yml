@@ -1,0 +1,93 @@
+# Update pull requests (#327, owner decision: Dependabot). Weekly, against develop (git-flow), grouped so one
+# ecosystem and directory opens one pull request for its minor and patch updates; a major update comes on its own.
+# The cooldown keeps a release out of version updates for a few days (a hijacked release is usually yanked by
+# then); security updates, once the owner enables them in the repository settings, are not delayed by it.
+# scripts/workflows.test.mjs checks that every lockfile directory, the Gradle build, the Dockerfile and the
+# actions stay covered here.
+version: 2
+updates:
+  - package-ecosystem: "gomod"
+    directory: "/server"
+    target-branch: "develop"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    cooldown:
+      default-days: 7
+      semver-patch-days: 3
+    groups:
+      go:
+        update-types: ["minor", "patch"]
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "build(deps)"
+
+  # The web app (its lockfile also builds the browser add-on, which has no dependencies of its own), the Android
+  # shell's npm side (Capacitor) and the font pack tools (build-time only).
+  - package-ecosystem: "npm"
+    directories:
+      - "/apps/web"
+      - "/apps/android"
+      - "/scripts/fonts"
+    target-branch: "develop"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    cooldown:
+      default-days: 7
+      semver-patch-days: 3
+    groups:
+      npm:
+        update-types: ["minor", "patch"]
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "build(deps)"
+
+  # The Android shell's Gradle build (the Android Gradle plugin, AndroidX libraries in variables.gradle, the wrapper).
+  - package-ecosystem: "gradle"
+    directory: "/apps/android/android"
+    target-branch: "develop"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    cooldown:
+      default-days: 7
+      semver-patch-days: 3
+    groups:
+      gradle:
+        update-types: ["minor", "patch"]
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "build(deps)"
+
+  # The Dockerfile's base images, pinned by digest: the digest moves with its tag.
+  - package-ecosystem: "docker"
+    directory: "/"
+    target-branch: "develop"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    cooldown:
+      default-days: 3
+    groups:
+      docker:
+        patterns: ["*"]
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "build(docker)"
+
+  # The workflows' actions, pinned to commit SHAs with the version in a comment: Dependabot moves both.
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    target-branch: "develop"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        update-types: ["minor", "patch"]
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "ci(deps)"

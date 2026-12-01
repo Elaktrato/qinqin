@@ -367,6 +367,8 @@
 
 	.actions {
 		display: flex;
+		/* A long label (German) at the largest reading settings (#234) moves the next button to a new line. */
+		flex-wrap: wrap;
 		gap: var(--space-2);
 		align-items: center;
 		margin-top: var(--space-2);

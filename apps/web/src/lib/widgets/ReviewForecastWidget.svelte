@@ -372,6 +372,7 @@
 
 	.range {
 		display: inline-flex;
+		max-width: 100%;
 		margin: 0;
 		padding: 0;
 		border: 1px solid var(--line);
@@ -387,7 +388,9 @@
 		padding: 0 var(--space-3);
 		font-size: var(--font-size-s);
 		cursor: pointer;
-		white-space: nowrap;
+		/* At the largest reading settings (#234) a segment's label wraps at its space instead of widening the page. */
+		min-width: 0;
+		text-align: center;
 	}
 
 	.seg + .seg {

@@ -69,7 +69,7 @@
 	const forms = $derived(otherForms(result));
 	const sources = $derived(dictionaryNames(result));
 	const levels = $derived(levelChips(result));
-	const allSenses = $derived(shownSenses(result));
+	const allSenses = $derived(shownSenses(result, hidden));
 	const partition = $derived(partitionSenses(allSenses, hidden));
 	let revealed = $state(false);
 	let sensesList = $state<HTMLOListElement | null>(null);
@@ -202,7 +202,8 @@
 
 	.term {
 		font-family: var(--font-hanzi);
-		font-size: var(--font-size-xl);
+		/* The study text size (#234). */
+		font-size: calc(var(--font-size-xl) * var(--study-scale, 1));
 		font-weight: var(--weight-regular);
 		line-height: 1.5;
 	}

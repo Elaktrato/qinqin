@@ -1,0 +1,11 @@
+# qinqin host agent (#155): starts qinqin-update.service when the server
+# writes an update request. Install: see README.md in this directory.
+[Unit]
+Description=Watch for qinqin update requests
+
+[Path]
+PathExists=/srv/qinqin/updates/request.json
+Unit=qinqin-update.service
+
+[Install]
+WantedBy=multi-user.target

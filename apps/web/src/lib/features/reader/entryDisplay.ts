@@ -6,7 +6,7 @@ import { formatNumber } from '$lib/i18n/format';
 import type { LookupResult } from '$lib/api/types';
 import { formatReading } from '$lib/languages/format';
 import { MARK_TAGS, unitsOf } from '$lib/entry/entrySenses';
-import { TAG_ANTONYM, TAG_READING, type SenseMark } from '$lib/entry/senseDisplay';
+import { TAG_ANTONYM, TAG_READING, TAG_SHORT, type SenseMark } from '$lib/entry/senseDisplay';
 import { SENSES_VISIBLE } from './showMore';
 
 type Sense = LookupResult['senses'][number];
@@ -95,9 +95,16 @@ export interface PopupSense extends Sense {
 	info: RichInfo[];
 }
 
-/** shownSenses are the senses with something to show, in display order: slang and vulgar units last. */
-export function shownSenses(r: LookupResult): PopupSense[] {
-	return unitsOf(r.senses).map((u) => ({
+/**
+ * shownSenses are the senses with something to show, in display order: a short meaning first with the rest folded
+ * behind it (#373), slang and vulgar units last. A dictionary the workspace hides (`hidden`) gives no short meaning:
+ * its short sense counts as an ordinary one, so hiding it brings the full popup back.
+ */
+export function shownSenses(r: LookupResult, hidden: ReadonlySet<number> = new Set()): PopupSense[] {
+	const senses = r.senses.map((s) =>
+		hidden.has(s.dictionaryId) && s.tags.includes(TAG_SHORT) ? { ...s, tags: s.tags.filter((t) => t !== TAG_SHORT) } : s
+	);
+	return unitsOf(senses).map((u) => ({
 		...u.of,
 		glosses: u.glosses,
 		xrefs: u.firstOfSense ? u.of.xrefs : [],
@@ -121,12 +128,14 @@ export function firstVisible(senses: readonly PopupSense[]): number {
 /**
  * senseChips are a sense's part-of-speech and other tags; "usually kana"
  * shows per entry, the slang, vulgar and derogatory tags as the unit's
- * mark chip, and reading tags (`reading:hē`) and antonym tags (`ant:暑い`, the word map's) not at all.
+ * mark chip, and reading tags (`reading:hē`), antonym tags (`ant:暑い`, the word map's) and the short tag (#373) not at all.
  */
 export function senseChips(s: Sense): string[] {
 	return [
 		...s.pos,
-		...s.tags.filter((t) => t !== 'uk' && !MARK_TAGS.includes(t) && !t.startsWith(TAG_READING) && !t.startsWith(TAG_ANTONYM))
+		...s.tags.filter(
+			(t) => t !== 'uk' && t !== TAG_SHORT && !MARK_TAGS.includes(t) && !t.startsWith(TAG_READING) && !t.startsWith(TAG_ANTONYM)
+		)
 	];
 }
 

@@ -147,12 +147,16 @@ test('toLesson maps a point onto the grammar pack format', () => {
 			},
 			{ id: 'te-mo-ii-2', text: 'ここに座ってもいいよ。', reading: '', translation: 'You can sit here.', focus: 'てもいい', distractors: [] }
 		],
-		sameAs: ['ja-grammar:n5-temoii']
+		sameAs: ['ja-grammar:n5-temoii'],
+		tags: ['permission']
 	});
-	// No notes: the meaning is the body; no overlap: no sameAs.
-	const bare = toLesson(point({ notes: undefined }), undefined);
+	// No notes: the meaning is the body; no overlap: no sameAs; no tags: none.
+	const bare = toLesson(point({ notes: undefined, tags: undefined }), undefined);
 	assert.deepEqual(bare.body, ['may; it is okay to']);
 	assert.equal('sameAs' in bare, false);
+	assert.equal('tags' in bare, false);
+	// #373: OpenJLPT's tags keep their order.
+	assert.deepEqual(toLesson(point({ tags: ['written', 'formal', 'emphasis'] })).tags, ['written', 'formal', 'emphasis']);
 });
 
 test('toLesson refuses data the server would refuse', () => {
@@ -163,6 +167,11 @@ test('toLesson refuses data the server would refuse', () => {
 	assert.throws(() => toLesson(point({ examples: [] })), /examples/);
 	assert.throws(() => toLesson(point({ examples: [{ ja: 'a', en: '' }] })), /en/);
 	assert.throws(() => toLesson(point({ notes: 'bad\u0000' })), /control/);
+	// #373: a tag is a lowercase id, at most 10 of them, none twice.
+	assert.throws(() => toLesson(point({ tags: ['Giving Receiving'] })), /tags/);
+	assert.throws(() => toLesson(point({ tags: ['time', 'time'] })), /tags/);
+	assert.throws(() => toLesson(point({ tags: Array.from({ length: 11 }, (_, i) => `t${'a'.repeat(i + 1)}`) })), /tags/);
+	assert.throws(() => toLesson(point({ tags: 'time' })), /tags/);
 });
 
 async function fixture({ n5 = [point()], overlaps = 'te-mo-ii\tn5-temoii\thigh\twhy\n', lessons = ['n5-temoii'], corrections = '[]' } = {}) {
@@ -198,7 +207,7 @@ test('buildPack writes the pack and --check finds it current, then stale', async
 	assert.equal(manifest.version, 'openjlpt@0d1d341');
 	assert.equal(manifest.license, 'CC-BY-SA-4.0');
 	assert.match(manifest.notice, /\[OpenJLPT\]\(https:\/\/github\.com\/evanclan\/OpenJLPT\)/);
-	assert.match(await readFile(join(f.out, 'COVERAGE.md'), 'utf8'), /\| 1 \| 〜てもいい \| te-mo-ii \| n5-temoii \|/);
+	assert.match(await readFile(join(f.out, 'COVERAGE.md'), 'utf8'), /\| 1 \| 〜てもいい \| te-mo-ii \| n5-temoii \| permission \|/);
 
 	await buildPack({ ...opts, check: true });
 	await writeFile(join(f.out, 'lessons.json'), '{}\n');

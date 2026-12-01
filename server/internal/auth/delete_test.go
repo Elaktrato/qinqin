@@ -127,7 +127,7 @@ func TestSchemaGuardEveryUserTableIsListed(t *testing.T) {
 		}
 	}
 	for _, tb := range auth.UserTables() {
-		if _, ok := seedSQL[tb.Name]; !ok && len(tb.Statements) > 0 && !slices.Contains([]string{"ai_custom_providers", "auth_settings", "smtp_settings"}, tb.Name) {
+		if _, ok := seedSQL[tb.Name]; !ok && len(tb.Statements) > 0 && !slices.Contains([]string{"ai_custom_providers", "auth_settings", "smtp_settings", "update_attempts", "offsite_backup_settings", "offsite_backup_runs"}, tb.Name) {
 			t.Errorf("no seed row for %s: extend seedSQL so the deletion test covers it", tb.Name)
 		}
 	}
@@ -150,6 +150,7 @@ func seedUser(t *testing.T, sqlDB *sql.DB, id int64) {
 		}
 	}
 	sqlDB.Exec(`INSERT INTO ai_custom_providers (id, name, base_url, default_model, vision, structured, key_required, created_by, created_at) VALUES ('custom-'||?1, 'n', 'u', 'm', 0, 'none', 0, ?1, 't')`, id)
+	sqlDB.Exec(`INSERT INTO update_attempts (requested_at, actor_id, provider, from_version, target_version, state) VALUES ('t', ?1, 'agent', '0.9.0', '0.10.0', 'completed')`, id)
 }
 
 func countFor(t *testing.T, sqlDB *sql.DB, table string, id int64) int {
@@ -220,6 +221,12 @@ func TestDeleteUserRemovesEverythingPersonal(t *testing.T) {
 	sqlDB.QueryRow(`SELECT created_by FROM ai_custom_providers WHERE id = 'custom-' || ?`, a).Scan(&by)
 	if by != 0 {
 		t.Errorf("custom provider created_by = %d, want 0 (kept, shared)", by)
+	}
+	var kept, keptOther int
+	sqlDB.QueryRow(`SELECT COUNT(*) FROM update_attempts WHERE actor_id IS NULL`).Scan(&kept)
+	sqlDB.QueryRow(`SELECT COUNT(*) FROM update_attempts WHERE actor_id = ?`, b).Scan(&keptOther)
+	if kept != 1 || keptOther != 1 {
+		t.Errorf("update attempts: %d anonymised, %d of the other user; want 1 and 1 (kept, the log of the server)", kept, keptOther)
 	}
 	var upd sql.NullInt64
 	sqlDB.QueryRow(`SELECT updated_by FROM auth_settings`).Scan(&upd)

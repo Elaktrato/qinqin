@@ -10,7 +10,9 @@ export interface CreateTokenBody {
 	workspaceId: number | null;
 	expiresInDays: number;
 	currentPassword?: string;
-	/** Replaces the password (#156). */
+	/** A current authenticator or recovery code; required from a user with an authenticator (#325). */
+	code?: string;
+	/** Replaces the password and the code (#156). */
 	passkeyConfirmation?: string;
 }
 

@@ -1,0 +1,14 @@
+# /etc/qinqin-update.conf: the qinqin host agent's configuration (#155),
+# owned by root, mode 0600. Shell assignments.
+
+# The directory with qinqin's docker-compose.yml and .env.
+COMPOSE_DIR=/srv/qinqin
+# The host directory mounted into the container as QINQIN_UPDATE_AGENT_DIR
+# (the compose snippet mounts it at /updates).
+UPDATES_DIR=/srv/qinqin/updates
+# The image repository; the request only chooses the tag.
+IMAGE_REPO=ghcr.io/elaktrato/qinqin
+# The compose service (default qinqin).
+#SERVICE=qinqin
+# Where the agent remembers the requests it applied (outside the shared directory).
+#STATE_DIR=/var/lib/qinqin-update

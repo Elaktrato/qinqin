@@ -23,9 +23,13 @@ permissions:
 jobs:
   tessdata-stage:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - name: Build the tessdata stage
         run: docker build --target tessdata -t qinqin-tessdata-stage .
       - name: Read the vertical fixture with Alpine's Tesseract
@@ -34,7 +38,7 @@ jobs:
           docker cp "$id:/out" "$RUNNER_TEMP/tessdata"
           docker rm "$id"
           cp server/internal/journal/testdata/vertical-ja.jpg "$RUNNER_TEMP/tessdata/"
-          docker run --rm -v "$RUNNER_TEMP/tessdata:/t:ro" alpine:3.22 sh -c \
+          docker run --rm -v "$RUNNER_TEMP/tessdata:/t:ro" alpine:3.22@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f sh -c \
             'apk add --no-cache tesseract-ocr >/dev/null && tesseract /t/vertical-ja.jpg stdout --tessdata-dir /t -l jpn_vert --psm 3' \
             | tee "$RUNNER_TEMP/read.txt"
           tr -d ' ' < "$RUNNER_TEMP/read.txt" | grep -q 'きょうは雨でした。'

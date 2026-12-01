@@ -122,7 +122,8 @@ Japanese teachers, not yet by a person.
 under the drill opens the exercise page:
 
 - **Choose a sentence** from three sources: **Tatoeba sentences** (English translations of the Tatoeba example
-  sentences filed under the words in your cards, credited "Tatoeba · owner" with a link, CC BY 2.0 FR), **Course
+  sentences filed under the words in your cards, credited "Tatoeba · owner" with a link, or "Tatoeba #id" when
+  the pack names no owner, CC BY 2.0 FR), **Course
   texts** (the English lines of the reading texts of the course units you have started), or **AI sentences**: choose a
   level and **Write new sentences** asks your AI for five sentences in your explanation language, using some of the
   words you study recently; they are marked as written by AI.

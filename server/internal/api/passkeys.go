@@ -114,11 +114,16 @@ func (c *ceremonyStore) take(at time.Time, token, kind string) (passkeyCeremony,
 
 // dropUser forgets every ceremony and confirmation of a user (an
 // administrator's reset, the account's deletion).
-func (c *ceremonyStore) dropUser(userID int64) {
+func (c *ceremonyStore) dropUser(userID int64) { c.dropUserExcept(userID, 0) }
+
+// dropUserExcept forgets the user's ceremonies and confirmations but those
+// of the session a revocation spares (0: none); it is the credential
+// revocation hook (auth.WithRevokeHook).
+func (c *ceremonyStore) dropUserExcept(userID, exceptSessionID int64) {
 	c.mu.Lock()
 	defer c.mu.Unlock()
 	for k, v := range c.m {
-		if v.userID == userID {
+		if v.userID == userID && (exceptSessionID == 0 || v.sessionID != exceptSessionID) {
 			delete(c.m, k)
 		}
 	}

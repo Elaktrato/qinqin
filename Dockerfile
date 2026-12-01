@@ -1,8 +1,11 @@
-# syntax=docker/dockerfile:1
+# syntax=docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+
+# Every base image (and the frontend above) is pinned by digest, with its tag kept for reading (#327). Dependabot
+# proposes the new digests weekly (.github/dependabot.yml); scripts/workflows.test.mjs keeps them pinned.
 
 # Web: the SvelteKit SPA. adapter-static emits build/index.html plus hashed
 # assets; the Go builder embeds that directory into the binary.
-FROM node:26-alpine AS web
+FROM node:26-alpine@sha256:0b8e30cad39525bc7475b098af04fae90f37a981945a51bc129288087ec9129f AS web
 WORKDIR /src/apps/web
 COPY apps/web/package.json apps/web/package-lock.json ./
 RUN npm ci
@@ -19,7 +22,7 @@ RUN npm run build
 
 # Builder: Go >= 1.26 is required (modernc.org/sqlite floor). Pure Go, no CGO,
 # so the binary is static.
-FROM golang:1.26-alpine AS build
+FROM golang:1.26-alpine@sha256:ecb67f987aa1a57794c91d19ade7ae0209f2f0f5496aaef9e6ae85ddf92d02ab AS build
 WORKDIR /src
 COPY server/go.mod server/go.sum ./
 RUN go mod download
@@ -41,7 +44,7 @@ RUN CGO_ENABLED=0 go build -trimpath \
 # and built here rather than committed (see docs/sources.md, "Audio").
 # --build-arg WITH_AUDIO=0 skips the download; /out then stays empty, so the
 # runtime stage always has an /opt/qinqin/audio root for `qinqin seed`.
-FROM alpine:3.22 AS audio
+FROM alpine:3.22@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f AS audio
 ARG WITH_AUDIO=1
 # Optional overrides of the pins in scripts/fetch-audio-kanjialive.sh (empty =
 # the script's own value); a new upstream snapshot needs them, or a mirror.
@@ -64,7 +67,7 @@ RUN mkdir -p /out && if [ "$WITH_AUDIO" = "1" ]; then sh /src/scripts/fetch-audi
 # are kept. They are shipped as separate packs next to the binary, never compiled
 # into it or into the web build (docs/sources.md, "Pictures"). --build-arg
 # WITH_IMAGES=0 skips the download; /out then stays empty.
-FROM alpine:3.22 AS images
+FROM alpine:3.22@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f AS images
 ARG WITH_IMAGES=1
 RUN apk add --no-cache unzip nodejs ca-certificates
 COPY scripts/images-lib.mjs scripts/images-io.mjs scripts/prepare-images-pack.mjs /src/scripts/
@@ -79,7 +82,7 @@ RUN mkdir -p /out && if [ "$WITH_IMAGES" = "1" ]; then \
 # is shipped as a separate data pack next to the binary, never compiled into it or into
 # the web build (docs/sources.md, "Stroke-order data"). --build-arg WITH_KANJIVG=0 skips
 # the download; /out then stays empty.
-FROM alpine:3.22 AS kanjivg
+FROM alpine:3.22@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f AS kanjivg
 ARG WITH_KANJIVG=1
 RUN apk add --no-cache bash git nodejs ca-certificates
 COPY scripts/fetch-kanjivg-strokes.sh scripts/prepare-kanjivg-strokes.mjs /src/scripts/
@@ -90,14 +93,17 @@ RUN mkdir -p /out && if [ "$WITH_KANJIVG" = "1" ]; then bash /src/scripts/fetch-
 # fetches it (3.0 MB, Apache-2.0) from tessdata at the tag Alpine builds its
 # other models from, pinned by commit and SHA-256 (scripts/fetch-tessdata-vert.sh).
 # It follows WITH_OCR: with WITH_OCR=0 nothing is downloaded and /out stays empty.
-FROM alpine:3.22 AS tessdata
+FROM alpine:3.22@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f AS tessdata
 ARG WITH_OCR=1
 RUN apk add --no-cache curl ca-certificates
 COPY scripts/fetch-tessdata-vert.sh /src/scripts/
 RUN mkdir -p /out && if [ "$WITH_OCR" = "1" ]; then sh /src/scripts/fetch-tessdata-vert.sh /out; fi
 
 # Runtime: alpine, not scratch — the compose healthcheck needs busybox wget.
-FROM alpine:3.22
+FROM alpine:3.22@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f
+# The runtime takes the Alpine security fixes released since the pinned base digest was built (#327); the
+# digest itself moves through Dependabot.
+RUN apk upgrade --no-cache
 # Offline OCR for the journal's photo import: Tesseract 5 and the models for
 # Chinese (simplified and traditional), Japanese and English. The tesseract
 # package does not pull `eng`, so it is listed for Latin-script workspaces.
@@ -126,6 +132,7 @@ COPY --from=build /out/qinqin /usr/local/bin/qinqin
 # approximate JLPT kanji level list, the KanjiVG component index
 # (kanjivg-components, CC BY-SA 3.0, about 190 KB), the Chinese and
 # Japanese grammar packs zh-grammar and ja-grammar, the Chinese and Japanese courses zh-course and ja-course,
+# the Latin reading fonts atkinson-hyperlegible and opendyslexic (about 540 KB; serve installs them when absent),
 # and the demo pack es-demo), so a fresh stack installs them
 # offline: the first `serve` seeds everything but the demo
 # (QINQIN_AUTO_SEED=0 turns that off); the demo, and a refresh after an image update, come from

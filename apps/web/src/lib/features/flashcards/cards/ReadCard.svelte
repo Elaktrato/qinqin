@@ -140,8 +140,8 @@
 	.fp-sentence {
 		margin: 0;
 		font-family: var(--font-hanzi);
-		font-size: 1.5rem;
-		line-height: 1.6;
+		font-size: calc(1.5rem * var(--study-scale, 1));
+		line-height: calc(1.6 * var(--line-scale, 1));
 		text-align: center;
 		overflow-wrap: anywhere;
 	}

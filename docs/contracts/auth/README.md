@@ -32,13 +32,15 @@ examples of its throttling subset and a test checks that both agree on every cod
 ## Tokens
 - A bearer token is 64 hex characters, returned once by login. Treat it as opaque; never log it,
   never show it, keep it in secure storage (the web app: `localStorage` key `qinqin.token`).
-- The server stores only its SHA-256. A session unused for 90 days stops working (there is no
-  absolute lifetime); each use refreshes it (at most one write per 5 minutes).
+- The server stores only its SHA-256. A session unused for 90 days stops working; each use refreshes
+  it (at most one write per 5 minutes). A session ends 365 days after sign-in however often it is
+  used (#325): the client then answers the 401 like any other and shows sign-in.
 - Send `Authorization: Bearer <token>`. `POST /api/auth/logout` ends exactly that session (204).
 
 ## Personal access tokens
 - For scripts. Created in Settings (`POST /api/account/tokens`, full session plus the current
-  password); the string `qq_pat_` + 64 lowercase hex is shown once, in the create answer only
+  password, and `code` from a user with an authenticator: a current or recovery code, `403
+  code_invalid`, #325); the string `qq_pat_` + 64 lowercase hex is shown once, in the create answer only
   (`Cache-Control: no-store`). The server keeps only its SHA-256 and a 6-character hint; the list
   (`GET /api/account/tokens`) never carries the token. Scanner regex: `qq_pat_[0-9a-f]{64}`.
 - Send it like a session: `Authorization: Bearer qq_pat_...`. A bearer starting with `qq_pat_` is
@@ -143,8 +145,9 @@ Read `GET /api/auth/options` first (public, uncached): `registration` (`closed` 
 are false while the server has no mail), `passwordMinLength`. Body `{username, password, email?, invite?}`
 answers `201` with the user; then sign in as usual. `403 registration_closed` (mode closed),
 `403 invite_invalid` (one code and one body for an unknown, expired, used up or revoked invite, and for a
-missing one in invite mode), `422 email_required | email_disabled | invalid_email`, `409 email_taken |
-username_taken`, `422 weak_password | invalid_username`. An invite supplied in `open` mode is spent too and
+missing one in invite mode), `422 email_required | email_disabled | invalid_email`, `409 username_taken`,
+`422 weak_password | invalid_username`. Whether an address is in use is never answered here (#325): the
+address is stored unverified (see "Email addresses belong to whoever proves them"). An invite supplied in `open` mode is spent too and
 must be valid. Registering never makes an administrator: the server creates the first one before it listens
 (`QINQIN_BOOTSTRAP_ADMIN`, default `admin`), or the operator does with `qinqin adduser --admin`; an instance
 with no users answers `403 registration_closed` whatever its mode, invite or not.
@@ -216,7 +219,16 @@ credentials -> [mfa] -> [password change] -> [enrolment] -> full.
 - `options.passwordReset` is true exactly when the server can send mail; `totpAvailable` is false
   without a usable `QINQIN_SECRET`; `mfaEnforced` is the effective switch.
 - Email verification: `PUT /api/account/email` answers `verification`: `sent`, `unavailable` or
-  `none`; `POST /api/account/email/verify {code}` (403 `code_invalid` / `challenge_expired`).
+  `none`; `POST /api/account/email/verify {code}` (403 `code_invalid` / `challenge_expired`, `409
+  email_taken` when another account proved the address first).
+- **Email addresses belong to whoever proves them (#325).** Only verified addresses are unique (migration
+  076). Registration and `PUT /api/account/email` never answer `email_taken`: an address another account
+  uses is stored unverified on this one, exactly like a free address, so neither tells anyone whether an
+  address has an account. The code goes to the mailbox; entering it is the moment the conflict is told
+  (`409 email_taken`), to the owner of the mailbox. Reset links, sign-in codes and second-step codes only
+  ever go to the account that verified the address. Administrators still see `409 email_taken` (an address
+  they enter counts as verified). A client shows `email_taken` on the verify step as "this address is
+  already in use on another account: use another address".
 - The client never computes TOTP and never stores a challenge beyond its screen.
 
 ## Passkeys (WebAuthn, #156; `passkeys.json`)

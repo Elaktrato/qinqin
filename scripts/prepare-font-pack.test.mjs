@@ -11,7 +11,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { FacesError, checkPackDir, parseFaces, unicodeRange } from './fonts/faces.mjs';
+import { FacesError, checkPackDir, oflCopyright, parseFaces, unicodeRange } from './fonts/faces.mjs';
 import { buildSfnt, parseSfnt, readCmap, readNames, weightOf } from './fonts/sfnt.mjs';
 import {
 	FORBIDDEN_NAMES,
@@ -223,13 +223,24 @@ test('the faces.json rules pass the contract fixtures (docs/contracts/fonts)', (
 test('SOURCES: every face pinned to a commit or release, with hashes, in the enums, renamed without reserved names', () => {
 	for (const [id, s] of Object.entries(SOURCES)) {
 		assert.match(id, /^[a-z0-9]+(-[a-z0-9]+)*$/);
-		assert.ok(['sans', 'serif', 'kai'].includes(s.face) && ['Hans', 'Hant', 'Jpan'].includes(s.script), id);
+		const latin = s.whole === true;
+		assert.ok(
+			latin
+				? ['legible', 'dyslexic'].includes(s.face) && s.script === 'Latn' && s.fonts.every((f) => f.file.endsWith('.woff2') && ['normal', 'italic'].includes(f.style))
+				: ['sans', 'serif', 'kai'].includes(s.face) && ['Hans', 'Hant', 'Jpan'].includes(s.script),
+			id
+		);
 		for (const f of [...s.fonts, s.license]) {
 			assert.match(f.sha256, /^[0-9a-f]{64}$/, id);
 			assert.match(f.url, /^https:\/\/(raw\.githubusercontent\.com\/[^/]+\/[^/]+\/([0-9a-f]{40}|v[0-9.]+)\/|github\.com\/[^/]+\/[^/]+\/releases\/download\/v[0-9.]+\/)/, `${id}: ${f.url} is not pinned`);
 		}
 		for (const w of FORBIDDEN_NAMES) assert.ok(!familyName(s.face, s.script).includes(w));
 	}
+	assert.deepEqual(
+		Object.entries(SOURCES).filter(([, s]) => s.whole).map(([id, s]) => [id, s.face, s.fonts.length]),
+		[['atkinson-hyperlegible', 'legible', 4], ['opendyslexic', 'dyslexic', 4]],
+		'the two Latin reading faces of #234, four styles each'
+	);
 	assert.equal(familyName('kai', 'Hans'), 'qinqin Kai SC');
 	assert.equal(familyName('sans', 'Jpan'), 'qinqin Sans JP');
 });
@@ -279,7 +290,84 @@ test('the CLI refuses a face or script that does not match the source', () => {
 	assert.equal(u.status, 2);
 });
 
+test('oflCopyright: the copyright notice of an OFL.txt, lines joined, up to the licence sentence', () => {
+	assert.equal(oflCopyright(OFL.toString('utf8')), COPYRIGHT);
+	const od = 'Copyright (c) 2019-07-29, Abbie Gonzalez (https://abbiecod.es|support@abbiecod.es),\nwith Reserved Font Name OpenDyslexic.\nCopyright (c) 12/2012 - 2019\nThis Font Software is licensed under the SIL Open Font License, Version 1.1.\n';
+	assert.equal(
+		oflCopyright(od),
+		'Copyright (c) 2019-07-29, Abbie Gonzalez (https://abbiecod.es|support@abbiecod.es), with Reserved Font Name OpenDyslexic. Copyright (c) 12/2012 - 2019'
+	);
+	assert.equal(oflCopyright('SIL OPEN FONT LICENSE Version 1.1\n'), '');
+});
+
 // --- building a pack ---------------------------------------------------------------
+
+test('buildPack, whole-file source: the upstream WOFF2 files byte for byte, one slice each covering the cmap', needTools, async () => {
+	const regular = Buffer.from(await tools.fontverter.convert(makeFont({ points: TEST_POINTS.slice(0, 95), weight: 400 }), 'woff2'));
+	const bold = Buffer.from(await tools.fontverter.convert(makeFont({ points: TEST_POINTS.slice(0, 90), weight: 700, subfamily: 'Bold' }), 'woff2'));
+	const pins = [
+		{ url: 'https://example.invalid/R.woff2', file: 'R.woff2', sha256: sha256(regular), bytes: regular.length, style: 'normal' },
+		{ url: 'https://example.invalid/BI.woff2', file: 'BI.woff2', sha256: sha256(bold), bytes: bold.length, style: 'italic' }
+	];
+	const source = testSource(regular, { face: 'dyslexic', script: 'Latn', original: 'Test Dyslexic', whole: true, fonts: pins });
+	const out = mkdtempSync(join(tmpdir(), 'font-pack-'));
+	try {
+		const res = await buildPack({ id: 'test-dyslexic', source, fonts: [regular, bold], license: OFL, tools, out });
+		const m = checkPackDir(out).manifest;
+		assert.deepEqual(m, res.manifest);
+		assert.equal(m.name, 'Test Dyslexic');
+		assert.equal(m.version, '1.000');
+		assert.match(m.attribution, /^Test Dyslexic by The Test Authors \(SIL OFL 1\.1\)/);
+		assert.ok(m.attribution.includes(COPYRIGHT), 'the copyright notice is in the attribution');
+		assert.match(m.notice, /unmodified/);
+		assert.doesNotMatch(m.notice, /modified version/);
+		assert.deepEqual(readFileSync(join(out, 'LICENSE')), OFL);
+		assert.match(readFileSync(join(out, 'ATTRIBUTION.md'), 'utf8'), /byte for byte/);
+		const faces = parseFaces(readFileSync(join(out, 'faces.json'), 'utf8'));
+		assert.deepEqual(faces.map((f) => [f.face, f.script, f.weight, f.style, f.slices.length]), [
+			['dyslexic', 'Latn', '400', 'normal', 1],
+			['dyslexic', 'Latn', '700', 'italic', 1]
+		]);
+		assert.deepEqual(readFileSync(join(out, faces[0].slices[0].file)), regular, 'the slice is the upstream file');
+		assert.deepEqual(readFileSync(join(out, faces[1].slices[0].file)), bold);
+		assert.equal(faces[0].slices[0].unicodeRange, 'U+20-7E');
+		assert.equal(faces[1].slices[0].unicodeRange, 'U+20-79');
+		await assert.rejects(
+			buildPack({ id: 'x', source, fonts: [regular, Buffer.concat([bold, Buffer.alloc(1)])], license: OFL, tools, out }),
+			/does not match the pinned/
+		);
+		const notWoff2 = makeFont({ points: [0x41] });
+		await assert.rejects(
+			buildPack({
+				id: 'x',
+				source: { ...source, fonts: [{ ...pins[0], sha256: sha256(notWoff2), bytes: notWoff2.length }] },
+				fonts: [notWoff2],
+				license: OFL,
+				tools,
+				out
+			}),
+			/not a WOFF2 file/
+		);
+	} finally {
+		rmSync(out, { recursive: true, force: true });
+	}
+});
+
+test('the committed Latin reading font packs are what the script builds from their pins', () => {
+	for (const id of ['atkinson-hyperlegible', 'opendyslexic']) {
+		const dir = join(root, 'plugins/data', id);
+		const { manifest, faces } = checkPackDir(dir);
+		const source = SOURCES[id];
+		assert.equal(manifest.id, id);
+		assert.equal(sha256(readFileSync(join(dir, 'LICENSE'))), source.license.sha256, `${id}: LICENSE is the pinned OFL.txt`);
+		assert.deepEqual(
+			faces.map((f) => f.slices.map((s) => s.sha)).flat().sort(),
+			source.fonts.map((f) => f.sha256).sort(),
+			`${id}: the slices are the pinned upstream files`
+		);
+		assert.ok(manifest.attribution.includes(oflCopyright(readFileSync(join(dir, 'LICENSE'), 'utf8'))), id);
+	}
+});
 
 test('buildPack: a valid, renamed pack whose slices cover the font exactly', needTools, async () => {
 	const regular = makeFont({ points: TEST_POINTS, weight: 400 });

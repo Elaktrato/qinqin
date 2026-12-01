@@ -63,8 +63,8 @@ var lexiconTables = []string{"entries", "forms", "readings", "entry_links"}
 // serverTables belong to the server: settings, the audit log, the package
 // registry, the schema's bookkeeping and the tables of no one user.
 var serverTables = []string{
-	"ai_custom_providers", "auth_audit", "auth_settings", "invites", "languages", "package_files", "packages",
-	"push_vapid", "schema_migrations", "server_meta", "smtp_settings", "update_settings",
+	"ai_custom_providers", "auth_audit", "auth_settings", "invites", "languages", "offsite_backup_runs", "offsite_backup_settings", "package_files", "packages",
+	"push_vapid", "schema_migrations", "server_meta", "smtp_settings", "update_settings", "update_attempts",
 	"sqlite_schema", "sqlite_master", "sqlite_sequence", "sqlite_stat1", "sqlite_stat4",
 }
 

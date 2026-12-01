@@ -6,8 +6,9 @@
 	import { tokenRows, type TokenDto } from '$lib/account/tokensView';
 	import CreateTokenDialog from './CreateTokenDialog.svelte';
 	import { Button, Section } from '$lib/ui';
-	import { useSession } from '$lib/context/context';
+	import { useApp, useSession } from '$lib/context/context';
 	const session = useSession();
+	const app = useApp();
 
 	// Settings → Account → Access tokens: the list, revoke (one or all, each
 	// confirmed) and "New token". oncount tells the page how many exist, for
@@ -133,6 +134,7 @@
 {#if creating}
 	<CreateTokenDialog
 		workspaces={wsList}
+		needsCode={app.auth.user?.mfa?.totp === true || (app.auth.user?.mfa?.passkeys ?? 0) > 0}
 		oncreated={(tok) => set([tok, ...tokens])}
 		onclose={() => {
 			creating = false;

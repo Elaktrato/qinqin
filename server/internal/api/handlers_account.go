@@ -344,8 +344,9 @@ func (s *server) handlePutEmail(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	var nu auth.NewUser
-	// Format and policy only: whether an address is taken is told after the
-	// password, so nobody can probe addresses without proving who they are.
+	// Format and policy only: whether an address is in use is never told here
+	// (#325). The address is stored unverified, and whoever proves it from the
+	// mailbox owns it (POST /api/account/email/verify answers email_taken then).
 	if !s.applyEmailFormat(w, r, set.EmailPolicy, req.Email, &nu) {
 		return
 	}
@@ -509,7 +510,11 @@ func (s *server) handleEmailVerify(w http.ResponseWriter, r *http.Request) {
 		}
 		return
 	}
-	if err := auth.MarkEmailVerified(r.Context(), s.db, p.User.ID, ch.EmailNorm); err != nil {
+	if err := auth.MarkEmailVerified(r.Context(), s.db, p.User.ID, ch.EmailNorm); errors.Is(err, auth.ErrEmailTaken) {
+		// Told only now, to whoever holds the mailbox (#325).
+		writeError(w, http.StatusConflict, "email_taken", "That email address is already in use.")
+		return
+	} else if err != nil {
 		writeInternal(w, r)
 		return
 	}

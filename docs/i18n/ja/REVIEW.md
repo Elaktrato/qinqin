@@ -505,6 +505,26 @@ The 57 new keys of translation exercises (`practice.translation.*`, `activity.so
   出題文 (R1), `source.ai` 「AI作成の文」 (R1), `corrections` 「添削結果」 (R2).
 - Glossary: the rows R2 proposed (翻訳練習, 訳例, 出題文, 原文, できた／まだ).
 
+## Reading settings (2026-12-01, #234)
+
+The 31 new keys of Settings → Appearance → Reading (see the German section), read by two native-Japanese teacher
+agents (R1, R2). Applied:
+
+- Agreed by both: low vision = ロービジョン (弱視 reads as amblyopia; `reading.hint`, with R2's 「〜の方などに」);
+  card = カード (`studySize.hint`, R2's 「…項目ページに表示される…」); `latinFont.system`
+  「…端末にある同じフォントか、似たフォントで表示します。」 (the device's copy, not any device font); `textSpacing.hint`
+  (the spacing stays, not the text; R2's form); `contrast.high` 「ハイコントラスト」 (a lone 高 is no label);
+  `contrast.hint` 「…上で選んだテーマの代わりに…」 (R2's form).
+- Disagreed: `studySize.legend` R1 学習言語の文字の大きさ, R2 学習テキストの文字の大きさ — chose R1 (学習言語 is the glossary
+  term; 学習テキスト reads as a textbook). `readingRuler.label` R1 「リーダーの行ガイド」, R2 「リーダーにリーディングルーラーを
+  表示」 — chose 「リーダーに行ガイドを表示」 (R1's familiar word in R2's action form for a checkbox).
+- One reviewer: `latinFont.hint` 「…テキストのフォントは変わりません。」 (R2: 専用のフォント is vague), `readingRuler.hint`
+  マウスポインター (R1: マウス reads as the device).
+- Glossary: a section „Reading settings (#234)“.
+- Sources page (second round, two more agents): `sources.fonts.notice` 「この表の漢字フォントパック」「これらのフォントパックは
+  いずれも」 (both: 「どれも」 would include the unmodified Latin fonts now in the table), R2's 「分割したうえで、ライセンスの定め
+  に従って名前を変えています」 (the licence asks for the renaming, not the slicing). `sources.fonts.readingNotice`: OK by both.
+
 ## Storage overview (2026-12-01, #310)
 
 The 67 new keys of the storage overview (`admin.storage.*`, `settings.admin.storage`, two audit actions), read by two
@@ -550,6 +570,27 @@ The 4 new keys of the reader's writing direction (`reader.display.writing`, `.ho
 - `horizontal`, `vertical`, `declaredVertical` (both): fine; 縦書き without 「（上から下）」.
 - Glossary: a section 「Vertical text (#150)」.
 - Not applied: Sato's nit 「この本は縦書き用に作られています。」 (Tanaka: 組まれています is the natural publishing phrase).
+
+## Updates from Settings (2026-12-01, #153, #155)
+
+The 94 new keys of applying an update (`admin.update.apply.*`, four audit actions, seven `apiError.*`), read by two
+native-Japanese teacher agents (R1, R2). Applied (builder's decisions):
+
+- Agreed by both: the `problem.*` fragments inside （{reason}） in plain or noun form (アドレスが未設定, 無効なアドレス,
+  トークンが未設定, 値とファイルの両方が設定済み, …絶対パスではない, 公開アドレスへの暗号化なしのhttp接続); `state.sent`
+  without an inner 、 (送信済み（新しいバージョンの起動待ち）); `back` and `seed.running` as 〜中… status lines;
+  `blocked.targetChanged` (R2's form) and `blocked.imagePinned` (causal ため, や); `rollback.log` (「Containers」の
+  「qinqin」の「Logs」, no stray space; します as the other steps); `log.title` アップデート履歴;
+  `error.confirmRequired` (R1: 確認欄にチェックを入れてください); `apiError.confirmRequired` (R2's form);
+  `apiError.nothingToSeed` (シードし直す); the audit lines `updateFailed`/`updateCompleted` (要求したアップデートが…,
+  which reads after both 「alice：」 and 「aliceが」).
+- One reviewer, applied: `state.rejected` 失敗：{reason} (R1: the reason can be "unreachable", so 拒否 was wrong);
+  `state.completed` {version}に更新完了 (R2: 現在 turns false later); `state.timedOut` terse (R2); `oneWay` and the
+  `rollback.restore*` lines with マイグレーション (R1); `rollback.restoreAny` without the chain of の (R1);
+  `backup.age` 最新の (R2, matching restoreAny); `seed.due` 同梱されている版 (R2); the provider lines 〜経由で適用されます
+  (R1); `testOk` past tense (R2); `apiError.updateUnavailable` 現在 (R2).
+- Checked: `blocked.checkDisabled` quotes 「新しいリリースを確認」, which is `admin.update.enabled` in ja.json.
+- Glossary: a section „Updates from Settings (#153, #155)“.
 
 ## Upload intake (2026-12-01, #324)
 
@@ -603,6 +644,47 @@ The 3 new keys `journal.photo.vertical`, `journal.photo.verticalNote`, `journal.
   (B's form; A suggested 使います). Kept 「上から下へ、右から左へ」 (B: fine; A would drop the first へ).
 - `journal.photo.verticalMissing` (both: 「縦書きの日本語のモデル」 stacks の): 「縦書き日本語用のモデルがありません。」 (B's form;
   A suggested 縦書き日本語のモデル).
+
+## Off-site backups (2026-12-01, #233)
+
+The 120 new keys of the off-site backups (109 `admin.offsite.*`, four audit actions, seven `apiError.*`) and the failure
+mail (`mail.offsiteFailed.*`, server catalogue), read by two native-Japanese teacher agents (R1, R2,
+`claude -p --effort high`, no tools). Applied (builder's decisions):
+
+- Agreed by both (must-fix): `ownPassword` 「ご自身のパスワード（保存に必要）」 and `ownPasswordKey`
+  「ご自身のパスワード（パスフレーズの設定に必要）」 (no あなた); `actionError` 「操作に失敗しました。もう一度お試しください。」 (the
+  glossary's wording).
+- Agreed by both (should-fix): `keepHint` (only the backups beyond the number are deleted; the English was rewritten
+  too), `passphrase.warning` (取り戻す, not 再発行; R2's form), the failure mail says 保存先 like the page (R2 kept
+  送信しています, as the other mails).
+- `secret.replace`: R1 置き換え, R2 変更; 変更 chosen (the usual label for a stored credential).
+- One reviewer, applied: `error.wrongPassphrase` 復号 (R1), `s3.pathStyle` 「MinIOなど、AWS以外の大半のプロバイダー」 (R1:
+  the old form read as "other than MinIO and AWS"), `restoreHelp` 別のマシンでも・上記 (R1), `field.bucket` 英小文字 (R1),
+  `passphrase.mismatch` short form (R1), `intro` keeps "on the server" (R2), `status.next` 「次回のバックアップ予定」 (R2).
+- Not applied: R1's お送りしています in the mail (the other mails say 送信).
+- Glossary: a section 「Off-site backups (#233)」.
+
+## Grammar topics (2026-12-01, #373)
+
+The 73 new keys (`grammar.browse.topic`, `grammar.browse.allTopics`, `grammar.lesson.topics` and the 70 labels
+`grammar.tag.*` of OpenJLPT's topic tags), read by two native-Japanese teacher agents (A, B) with the screens described
+and the glossary. Applied (builder's decisions):
+
+- Agreed by both: `ability` 「可能」 (the textbook term, 可能形), `completion` 「動作の完了」 (a bare 完了 reads as the
+  lesson state "Done"), `time` 「時間」 (a bare 時 is ambiguous as a chip), `manner` (both: 様子 is too close to 様態):
+  「やり方」 (B; the tag covers 〜方, 〜とおりに and 〜ずに, not only 付帯状況, A's proposal), `politeness` (both nits):
+  「丁寧な表現」 (B's form, matching くだけた表現 and 改まった表現; A proposed 丁寧語).
+- B only: `addition` 「付加」 (添加 first suggests food additives).
+- Not applied: B's 「分類」 for `grammar.browse.topic`, `allTopics` and `lesson.topics` — A accepted トピック and the glossary
+  uses トピック (topic labels); B's swap of `desire` 希望 and `wish` 願望 — A advised against it (both terms are in use).
+
+## An address in use on another account (2026-12-01, #325)
+
+The changed `apiError.emailTaken` ("That email address is already in use on another account. Use a different
+address."; it now shows when the code for a new address is entered, and to administrators), read by two native-Japanese
+teacher agents (R1, R2) with both screens described and the glossary. Both: the draft is OK as it is, natural
+です/ます, アカウント per the glossary, no あなた. Applied unchanged:
+「そのメールアドレスはすでにほかのアカウントで使われています。別のアドレスを使ってください。」
 
 ## Passkeys (2026-12-01, #156)
 

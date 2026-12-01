@@ -115,3 +115,20 @@ describe('grammar diagrams on a lesson (#276)', () => {
 		]);
 	});
 });
+
+describe('the topics of a lesson (#373)', () => {
+	it('shows the point\'s topics as chips, by label', async () => {
+		const base = await vi.mocked(loadDisplayLesson).getMockImplementation()!('basics', 'l1');
+		vi.mocked(loadDisplayLesson).mockResolvedValue({ ...base!, view: { ...base!.view, tags: ['topic', 'giving-receiving'] } });
+		render(LessonView, { props: { pack: 'basics', lessonId: 'l1' }, context: ctx.context });
+		expect(await screen.findByText('Topics')).toBeTruthy();
+		expect(screen.getByText('Topic (は)')).toBeTruthy();
+		expect(screen.getByText('Giving and receiving')).toBeTruthy();
+	});
+
+	it('shows no topics line without tags', async () => {
+		render(LessonView, { props: { pack: 'basics', lessonId: 'l1' }, context: ctx.context });
+		await screen.findByRole('heading', { name: 'The は particle' });
+		expect(screen.queryByText('Topics')).toBeNull();
+	});
+});

@@ -45,6 +45,7 @@ describe('tokens.json', () => {
 				'invalid_name',
 				'invalid_days',
 				'wrong_password',
+				'code_invalid',
 				'unauthorized_expired',
 				'foreign_revoke'
 			].sort()
