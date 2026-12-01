@@ -24,6 +24,11 @@ function browser(): AddonBrowser {
 			return {};
 		},
 		saveSettings: async () => undefined,
+		loadEnabled: async () => undefined,
+		saveEnabled: async () => undefined,
+		onEnabledChange: () => () => undefined,
+		openOptions: async () => undefined,
+		openTab: async () => undefined,
 		onSettingsChange: () => {
 			settingsRead = true;
 			return () => undefined;
@@ -39,7 +44,7 @@ function browser(): AddonBrowser {
 			pushSettings = fn;
 			return () => undefined;
 		}
-	} as AddonBrowser;
+	};
 }
 
 function move(opts: { shift?: boolean; alt?: boolean; ctrl?: boolean; type?: string; x?: number; y?: number } = {}): void {
