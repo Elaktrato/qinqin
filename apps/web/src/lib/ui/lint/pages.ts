@@ -47,7 +47,7 @@ export const PAGES: PageEntry[] = [
 	{ route: '/p/[plugin]/[...rest]', files: ['routes/p/[plugin]/[...rest]/+page.ts'], owner: 'none', views: ['redirect'] },
 	{ route: '/search', files: ['routes/search/+page.svelte'], owner: '#104', views: ['results', 'selected entry'] },
 	{ route: '/search/parts', files: ['routes/search/parts/+page.svelte'], owner: '#106', views: ['radical and parts'] },
-	{ route: '/search/draw', files: ['routes/search/draw/+page.svelte'], owner: '#70', views: ['handwriting pad and matches'] },
+	{ route: '/search/draw', files: ['routes/search/draw/+page.svelte'], owner: '#104', views: ['handwriting pad and matches'] },
 	{ route: '/entry/[id]', files: ['routes/entry/[id]/+page.svelte'], owner: '#104', views: ['entry'] },
 	{ route: '/stats', files: ['routes/stats/+page.svelte', 'routes/stats/+layout.svelte'], owner: '#105', views: ['overview'] },
 	{ route: '/stats/characters', files: ['routes/stats/characters/+page.svelte'], owner: '#105', views: ['characters'] },
