@@ -5,6 +5,26 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #307 — translation exercises (contract 69)
+
+- **New folder `translation/`** (README, fixture `translation.json`, rule `translation/translation`): prompt keys
+  (`tatoeba:<id>`, `course:<pack>:<unit>:<line>`, `ai:d<16 hex>`), what an answer accepts (one line, 1 to 500 code
+  points), how the server stores the model's translations (one line, at most 400 code points, mostly in the studied
+  language's script, at most 3) and AI prompts (at most 5 of 200), the grade of an exercise (1 with a mistake, else
+  3), its drill event, the translation drill's candidates and a client's lenient read of an exercise.
+- **New routes** under `/api/translation/` (signed-in users, `?workspace=`, never a token, never cached offline):
+  `GET prompts?source=tatoeba|course`, `GET`/`POST prompts/ai`, `GET`/`POST exercises`, `GET`/`DELETE
+  exercises/{id}`, and the follow-up routes of #298 on `exercises/{id}` (`GET followups`, `POST followups/ask`, `PUT
+  followups/marks`).
+- **`drills/drills.json`**: `translation` joins the `registry` (Go `drills.IDs`, web `DRILL_IDS`);
+  **`events/activity.json`**: the `drill.translation` count rule (feature `practice`).
+- **`journal/followups.json`**: the source `exercise` (a whole-review thread is allowed), an `ask` and a `reads` case.
+- `FollowUpRequest` sends an exercise's prompt; nothing else of the learner leaves the server.
+- **Deletion preview**: the field `translationExercises` (`auth/admin-users.json`).
+- Stored data: migration 067 `translation_exercises`, `translation_prompt_drafts`, and `journal_followups` accepts
+  the source `exercise`. A personal backup carries `journal:exercise:<id>` and `journal:followups:exercise:<id>`;
+  drafts are never backed up. Deleted with the workspace and the account.
+
 ## #70 — handwriting lookup (contract 68)
 
 - **New contract folder `handwriting/`** with the fixtures `shapes.json` (rule `handwriting/shapes`: a character's

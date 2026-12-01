@@ -26,6 +26,9 @@ func followupSource(r *http.Request) string {
 	if strings.HasPrefix(r.URL.Path, "/api/journal/conversations/") {
 		return journal.SourceConversation
 	}
+	if strings.HasPrefix(r.URL.Path, "/api/translation/exercises/") {
+		return journal.SourceExercise
+	}
 	return journal.SourceEntry
 }
 
@@ -34,7 +37,7 @@ func answerFollowupError(w http.ResponseWriter, r *http.Request, err error) {
 	var inv *journal.InvalidError
 	switch journal.FollowupCode(err) {
 	case "not_found":
-		writeError(w, http.StatusNotFound, "not_found", "Entry or conversation not found.")
+		writeError(w, http.StatusNotFound, "not_found", "Entry, conversation or exercise not found.")
 	case "annotation_not_found":
 		writeError(w, http.StatusNotFound, "annotation_not_found", "That correction is not in the review.")
 	case "no_review":
@@ -169,7 +172,7 @@ func (s *server) handleAskFollowup(w http.ResponseWriter, r *http.Request) {
 		}
 		req := ai.FollowUpRequest{
 			Language: t.language, ExplanationLanguage: t.settings.ExplanationLanguage, Guidance: t.settings.Guidance,
-			Text: now.Text, Summary: now.Overall.Summary, Question: question, HideRomanisation: in.HideRomanisation,
+			Text: now.Text, Prompt: now.Prompt, Summary: now.Overall.Summary, Question: question, HideRomanisation: in.HideRomanisation,
 		}
 		if now.Annotation != nil {
 			a := followupAnnotation(*now.Annotation)

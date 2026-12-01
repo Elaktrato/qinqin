@@ -28,6 +28,8 @@ export interface DeletionPreview {
 	journalEntries?: number;
 	/** Open conversations of the partner (#185). */
 	journalConversations?: number;
+	/** Translation exercises (#307). */
+	translationExercises?: number;
 	journalPhotos: number;
 	aiKeys: number;
 	sessions: number;

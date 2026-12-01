@@ -337,3 +337,8 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font/licence names stay as they are. Pu
 | Clear / Undo stroke (writing pad) | 消去 / 一画戻す | as the Microsoft IME 手書きパッド |
 | Write by hand (dictation card) | 手書きで入力 | the card's action is 入力; not 手書きカード |
 | write every stroke | 一画も省かずに | not すべての画 (reads as 画（え）); not 最後の画まで (implies an order) |
+| translation exercise (#307) / the translation drill | 翻訳練習 / 翻訳 | |
+| model translations | 訳例 | |
+| the sentence to translate / original sentence | 出題文 / 原文 | |
+| I had it / Not yet (self-grading) | できた / まだ | deliberately not 正解／もう一度 (もう一度 is the Again button) |
+| the language you study | 学習言語 | never 学習中の言語 (学習中 is the card state) |

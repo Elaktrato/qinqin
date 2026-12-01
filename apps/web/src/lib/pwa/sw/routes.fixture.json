@@ -128,6 +128,10 @@
 		"access": "user"
 	},
 	{
+		"pattern": "DELETE /api/translation/exercises/{id}",
+		"access": "user"
+	},
+	{
 		"pattern": "DELETE /api/workspaces/{id}",
 		"access": "user"
 	},
@@ -520,6 +524,26 @@
 		"access": "public"
 	},
 	{
+		"pattern": "GET /api/translation/exercises",
+		"access": "user"
+	},
+	{
+		"pattern": "GET /api/translation/exercises/{id}",
+		"access": "user"
+	},
+	{
+		"pattern": "GET /api/translation/exercises/{id}/followups",
+		"access": "user"
+	},
+	{
+		"pattern": "GET /api/translation/prompts",
+		"access": "user"
+	},
+	{
+		"pattern": "GET /api/translation/prompts/ai",
+		"access": "user"
+	},
+	{
 		"pattern": "GET /api/version",
 		"access": "public"
 	},
@@ -852,6 +876,18 @@
 		"access": "user"
 	},
 	{
+		"pattern": "POST /api/translation/exercises",
+		"access": "user"
+	},
+	{
+		"pattern": "POST /api/translation/exercises/{id}/followups/ask",
+		"access": "user"
+	},
+	{
+		"pattern": "POST /api/translation/prompts/ai",
+		"access": "user"
+	},
+	{
 		"pattern": "POST /api/workspaces",
 		"access": "user"
 	},
@@ -929,6 +965,10 @@
 	},
 	{
 		"pattern": "PUT /api/rows/{key}",
+		"access": "user"
+	},
+	{
+		"pattern": "PUT /api/translation/exercises/{id}/followups/marks",
 		"access": "user"
 	},
 	{

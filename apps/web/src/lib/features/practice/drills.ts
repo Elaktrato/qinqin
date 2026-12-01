@@ -10,6 +10,7 @@ import { counterReadingsDrill, countersDrill, measureWordsDrill } from './counte
 import { lookAlikeDrill } from './lookAlikes/lookAlikeDrill';
 import { sampleDrill } from './sample/sampleDrill';
 import { tonePairDrill } from './tonePairs/tonePairDrill';
+import { translationDrill } from './translation/translationDrill';
 
 /** The registered drills, in the order the list shows them. */
 export const DRILLS: readonly DrillDef[] = Object.freeze<DrillDef[]>([
@@ -18,7 +19,8 @@ export const DRILLS: readonly DrillDef[] = Object.freeze<DrillDef[]>([
 	measureWordsDrill, // #179
 	countersDrill, // #179
 	counterReadingsDrill, // #179
-	lookAlikeDrill // #228
+	lookAlikeDrill, // #228
+	translationDrill // #307
 ]);
 
 /** The developer flag: `localStorage["qinqin.dev.drills"] = "sample"` offers the sample drill on this device. */

@@ -75,7 +75,9 @@ is dropped and an unknown `kind` is a mistake.
 ## Follow-up questions
 
 Issue #298: the learner asks about a correction. Every correction of a review and of a conversation's learner
-message has a thread; an entry's review also has one thread about the whole review. Typed storage (table
+message has a thread; an entry's review also has one thread about the whole review. A translation exercise (#307,
+`translation/README.md`) is a third source, `exercise`: its corrections and its whole review have threads like an
+entry's (routes `/api/translation/exercises/{id}/followups…`; the question also sends the exercise's prompt). Typed storage (table
 `journal_followups`, migration 062): one **follow-ups document** per entry or conversation. Rules and cases:
 [`followups.json`](followups.json). Every route takes `?workspace=` as above, `{source}` is `entries/{id}` or
 `conversations/{id}`; none takes an access token, none is cached offline:
