@@ -67,7 +67,9 @@ const ACTION_TEXT: Record<string, MessageKey> = {
 	avatar_removed: 'admin.audit.action.avatarRemoved',
 	data_exported: 'admin.audit.action.dataExported',
 	data_restored: 'admin.audit.action.dataRestored',
-	server_backup_created: 'admin.audit.action.serverBackupCreated'
+	server_backup_created: 'admin.audit.action.serverBackupCreated',
+	ai_audio_cleared: 'admin.audit.action.aiAudioCleared',
+	safety_exports_pruned: 'admin.audit.action.safetyExportsPruned'
 };
 
 /** One sentence per audit event: "alice: created the account bobby". */
