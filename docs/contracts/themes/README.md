@@ -229,7 +229,9 @@ server stores it like any keyed row and never validates it.
 { "version": 1, "mode": "system",
   "light": { "theme": "qinqin-day", "accent": "azure" },
   "dark":  { "theme": "qinqin-night", "accent": "cyan" },
-  "corners": "soft", "spacing": "comfortable", "hanziFont": "sans" }
+  "corners": "soft", "spacing": "comfortable", "hanziFont": "sans",
+  "latinFont": "default", "uiSize": 100, "studySize": 100, "lineSpacing": "normal",
+  "letterSpacing": "normal", "wordSpacing": "normal", "contrast": "system", "readingRuler": false }
 ```
 
 - **Defaults** (no row, a deleted row, or anything that is not a row): the object above.
@@ -238,11 +240,19 @@ server stores it like any keyed row and never validates it.
   (`light`, `dark`) that is not an object is the slot's default; in a slot, `theme` must be a theme id (the id
   grammar of the theme file) else the slot's default theme, and `accent` an accent key else `null` (= the theme's
   `defaultAccent`); `corners` `sharp` | `soft` | `round` else `soft`; `spacing` `compact` | `comfortable` else
-  `comfortable`; `hanziFont` `sans` | `serif` | `kai` else `sans`.
+  `comfortable`; `hanziFont` `sans` | `serif` | `kai` else `sans`. The reading settings (#234): `latinFont`
+  `default` | `legible` | `dyslexic` else `default`; `uiSize` and `studySize` a number snapped to the nearest of
+  their sizes (below; a tie goes to the smaller, beyond the ends the end), anything else 100; `lineSpacing`
+  `normal` | `relaxed` | `loose` else `normal`; `letterSpacing` and `wordSpacing` `normal` | `wide` | `wider` else
+  `normal`; `contrast` `system` | `standard` | `high` else `system`; `readingRuler` a boolean else `false`.
 - **Resolve**: the slot is `mode`, or for `system` the device's dark preference (`prefers-color-scheme`, Android's
   night mode); the theme is the slot's theme when it is installed (`GET /api/themes`), else the slot's default
   theme (a removed pack: the row is not rewritten, so the choice comes back when the pack does); the accent is
-  chosen by the derive rule (`accentKey`) on that theme. A slot may hold a theme of either scheme.
+  chosen by the derive rule (`accentKey`) on that theme. A slot may hold a theme of either scheme. **High
+  contrast** (#234): when `contrast` is `high`, or `system` on a device that prefers more contrast
+  (`prefers-contrast: more`; Android's high-contrast text setting), the slot paints the high-contrast theme of its
+  own scheme (`light` → `qinqin-contrast-light`, `dark` → `qinqin-contrast-dark`) instead of its theme, when that
+  theme is installed; the slot's accent is tried on it, else its default accent.
 - **Write**: start from the stored object (the defaults when there is none or it is not an object), set the
   changed members — a slot change is merged into the stored slot — keep every unknown member (top level and in a
   slot), and write `version: 1`.
@@ -250,9 +260,25 @@ server stores it like any keyed row and never validates it.
   `compact` 0.75, `comfortable` 1; hanzi/kanji font `sans`, `serif`, `kai` for all study text (how a client picks the
   face: docs/contracts/fonts/README.md, "Choosing a face"; the reader's own `reader.font` overrides it when not
   `default`).
+- **Reading settings** (#234; how a client applies them, the web's `lib/theme/reading.ts`):
+  - `latinFont`: the Latin reading face (`docs/contracts/fonts/README.md`, "The Latin reading faces") first in the
+    interface font, so everything but Chinese and Japanese study text is set in it; `default` is the interface font.
+  - `uiSize`: 100, 115, 130, 150 — the interface's text, as a percentage of the platform's own text size (the web:
+    the root font size; everything sized in `rem` follows).
+  - `studySize`: 100, 125, 150, 175, 200 — study text on the reading surfaces (the reader column, the study card's
+    prompt and answer, the lookup popup's headword, the entry page's headword); lists and chips follow `uiSize`.
+  - `lineSpacing`: `normal` 1, `relaxed` 1.2, `loose` 1.4 — a factor on every line height (running text 1.5, the
+    reader's 2.2 that leaves room for ruby), in horizontal and vertical text alike.
+  - `letterSpacing` (`0em`, `0.06em`, `0.12em`) and `wordSpacing` (`0em`, `0.08em`, `0.16em`) — Latin text only:
+    Chinese and Japanese study text keeps normal spacing, its romanisations take it again. The largest values
+    together are WCAG 1.4.12's text spacing.
+  - `contrast`: see Resolve. `readingRuler`: the reader's reading ruler (a band behind the line being read).
 
 Fixture: `appearance.json` (`defaults`, `adjustments`, the example `row`, `parse`, `resolve` — with stand-in
-`themes` listing each theme's `accentChoices` — and `write` cases).
+`themes` listing each theme's `accentChoices`, and `prefersMore` — and `write` cases).
+
+Ruling: the reading settings are per account, in this row (#234) — a reading need is the person's on every device and
+language, as the issue asks — cost: a person who wants larger text on one device only uses the browser's zoom there.
 
 Ruling: the appearance is per account, not per device — the design's call (§10), and it is what lets Android
 match the web — cost: a person who wants a different theme on one device switches `mode` there by hand.
