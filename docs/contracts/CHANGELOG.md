@@ -5,6 +5,17 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #70 — handwriting lookup (contract 69)
+
+- **New contract folder `handwriting/`** with the fixtures `shapes.json` (rule `handwriting/shapes`: a character's
+  medians as a shape string, 6 points per stroke, 64 steps, base64url), `route.json` (rule `handwriting/route`: which
+  characters and shapes a language gets) and `match.json` (rule `handwriting/match`: the order-free matcher's
+  constants and drawn cases).
+- **New route** `GET /api/stroke-shapes?language=` (public, no tokens): the shapes of every character of the
+  installed strokes packs that list the language, the shape `GET /hanzi/` would serve for it; gzip, weak ETag,
+  revalidated each visit; not cached by the service worker.
+- Web: `/search/draw` (draw a character to find it) and the dictation card's **Write** button.
+
 ## #301 — AI voices (contract 67)
 
 - **New contract folder `audio/`** with the fixture `audio/ai-voice.json` (rule `audio/ai-voice`): the voice order of a

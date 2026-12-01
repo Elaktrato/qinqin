@@ -481,3 +481,19 @@ native-German teacher agents ("Becker", "Wolf"). Applied (orchestrator's decisio
   `settings.audio.ai.sampleFailed` (Wolf): „ließ sich … nicht abspielen“. `apiError.noSpeech` (both): „bietet keine
   KI-Stimmen an. Wähle in den KI-Einstellungen …“.
 - Not applied: Becker's „Sie springt ein…“ lede and „Kosten anfallen“ (the cost wording now names each new clip).
+
+## Handwriting lookup (2026-12-01, #70)
+
+The 15 new keys of the handwriting lookup (`search.byDrawing`, `search.draw.*`, `search.handwriting.*`,
+`flashcards.dictation.write`), read by two native-German teacher agents ("Becker", "Wolf"). Applied (builder's
+decisions):
+
+- `search.draw.unsupported` (both, should-fix): „Zeichen durch Schreiben finden kannst du nur in einer Lernsprache mit
+  Strichdaten, etwa Chinesisch oder Japanisch.“ — no spoken „geht nur“, and it names the study language.
+- `search.handwriting.clear` (both, should-fix): „Alles löschen“ (not „Leeren“, a container's word).
+- `search.handwriting.noData` (both, should-fix): „…, deshalb kannst du keine Zeichen durch Schreiben finden.“ (Becker's
+  form; „das Schreiben findet“ was a calque).
+- Glossary: a section „Handwriting lookup (#70)“; the writing pad row's example now uses the short imperative
+  („Schreib das Zeichen …“, Becker).
+- Not applied: Becker's nits on `search.draw.intro` („spielt keine Rolle“; Wolf: „egal“ suits du) and
+  `search.handwriting.noMatch` („Versuch, …“; Wolf: OK as is).

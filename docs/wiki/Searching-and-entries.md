@@ -21,6 +21,17 @@ In a Chinese or Japanese workspace, **By parts** next to the search field opens 
 
 Results are grouped by total stroke count, at most 300 at first (**Show all** shows the rest), and each links to its entry. The address keeps the selection (`/search/parts?r=85&p=口`), so a reload or a shared link shows the same list. A character entry links **All characters with this radical**, and a radical's own entry **Browse by stroke count**. The lookup needs no network beyond loading the character list once; it does not work offline.
 
+## Find a character by drawing it
+
+In a Chinese or Japanese workspace, **Draw a character** (the icon next to **By parts** in the search field) opens `/search/draw`. Write the character on the pad with a finger, a pen or the mouse; after every stroke the pad lists up to ten matching characters, and tapping one opens its entry (a character the dictionary does not have opens a search for it). **Undo stroke** takes the last stroke back, **Clear** starts over.
+
+- **Stroke order and direction don't matter**: the strokes are compared as a set (a stroke drawn backwards costs a little), and characters with about as many strokes as you drew rank first. Two strokes run together or a missing stroke usually still find the character among the first five.
+- **The candidates** are the characters of the stroke-order packs installed for the workspace's language (Chinese: the Hanzi Writer data, about 9,600 characters; Japanese: KanjiVG, kana included, where it is installed, else the shared Hanzi Writer data). Without a stroke pack the page says so.
+- The stroke shapes are loaded once per session (about 0.9 MB); the lookup itself runs on your device. It does not work offline.
+- **Dictation cards** have the same pad: **Write by hand** under the answer field opens it, and a tapped character is typed into the answer.
+
+For the rules (the shape encoding, the matcher and its constants) see the [handwriting contract](https://github.com/Elaktrato/qinqin/tree/develop/docs/contracts/handwriting).
+
 ## Entries
 
 An entry is one dictionary headword, either a **word** or a **character** (kanji or hanzi).

@@ -1,0 +1,134 @@
+{
+	"rule": "handwriting/route",
+	"doc": "Contract 69 (#70): GET /api/stroke-shapes?language= over the installed strokes packs `packs` (registered in this order; `chars` maps a character to its medians). The candidates of a language are the characters of the packs whose manifest lists it; a character several of them carry takes the shape of the pack with the fewest languages, then the one registered first (as GET /hanzi/ with ?lang=). `chars` is in code point order. A language no pack lists answers count 0. Go: server/internal/api/handlers_stroke_shapes_test.go; web: apps/web/src/lib/api/strokeShapes.test.ts (decodes every body).",
+	"packs": [
+		{
+			"id": "shared-strokes",
+			"languages": [
+				"zh",
+				"ja"
+			],
+			"chars": {
+				"一": [
+					[
+						[
+							100,
+							400
+						],
+						[
+							900,
+							400
+						]
+					]
+				],
+				"人": [
+					[
+						[
+							500,
+							800
+						],
+						[
+							150,
+							50
+						]
+					],
+					[
+						[
+							500,
+							500
+						],
+						[
+							900,
+							50
+						]
+					]
+				],
+				"口": [
+					[
+						[
+							200,
+							700
+						],
+						[
+							200,
+							100
+						]
+					]
+				]
+			}
+		},
+		{
+			"id": "ja-strokes",
+			"languages": [
+				"ja"
+			],
+			"chars": {
+				"一": [
+					[
+						[
+							80,
+							420
+						],
+						[
+							940,
+							380
+						]
+					]
+				],
+				"あ": [
+					[
+						[
+							300,
+							700
+						],
+						[
+							700,
+							700
+						]
+					]
+				]
+			}
+		}
+	],
+	"cases": [
+		{
+			"language": "zh",
+			"body": {
+				"language": "zh",
+				"format": 1,
+				"points": 6,
+				"count": 3,
+				"chars": {
+					"一": "GfQfafkfuf3f",
+					"人": "fGaPWZSiOrJ0fZkepkupyv30",
+					"口": "MMMUMbMiMqMx"
+				}
+			}
+		},
+		{
+			"language": "ja",
+			"body": {
+				"language": "ja",
+				"format": 1,
+				"points": 6,
+				"count": 4,
+				"chars": {
+					"あ": "SMXMcMhMmMrM",
+					"一": "FeQeaflfvg6g",
+					"人": "fGaPWZSiOrJ0fZkepkupyv30",
+					"口": "MMMUMbMiMqMx"
+				}
+			}
+		},
+		{
+			"language": "ko",
+			"body": {
+				"language": "ko",
+				"format": 1,
+				"points": 6,
+				"count": 0,
+				"chars": {}
+			}
+		}
+	]
+}

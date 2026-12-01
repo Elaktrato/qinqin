@@ -22,6 +22,7 @@ export const LOGIC_FOLDERS = [
 	'events',
 	'exercises',
 	'fonts',
+	'handwriting',
 	'i18n',
 	'languages',
 	'native',
