@@ -100,6 +100,23 @@ test('every main page fits a 360 px phone', async ({ page, learner }) => {
 	for (const path of paths) await check(page, path);
 });
 
+test('the search in your own texts fits a 360 px phone: a long title, a long snippet, the filter (#308)', async ({ page, learner }) => {
+	const ws = learner.workspaces.ja;
+	await page.addInitScript((id) => localStorage.setItem('qinqin.workspace', String(id)), ws);
+	const long = '長い長い長い文章'.repeat(20);
+	await learner.api.call('PUT', `/api/journal/entries/p1?workspace=${ws}`, {
+		date: '2026-11-30',
+		title: `${LONG}題名`,
+		text: `${long}学校に行きます。${long}`,
+		source: 'typed'
+	});
+	await addBook(learner, 'ja', `${LONG}の本`, [`${long}学校${long}`]);
+	const path = `/search?q=${encodeURIComponent('学校')}`;
+	await check(page, path);
+	await expect(page.getByTestId('own-results').locator('mark').first()).toBeVisible();
+	await expectNoSidewaysScroll(page, `${path} own results`);
+});
+
 test('the tone-pair drill fits a 360 px phone (#180)', async ({ page, learner }) => {
 	await page.addInitScript((id) => localStorage.setItem('qinqin.workspace', String(id)), learner.workspaces.zh);
 	// One answer, so the grid shows a weak pair and the weakest round has an item.
