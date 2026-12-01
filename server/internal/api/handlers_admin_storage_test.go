@@ -4,9 +4,11 @@ import (
 	"database/sql"
 	"encoding/json"
 	"io"
+	"net/http"
 	"net/http/httptest"
 	"os"
 	"path/filepath"
+	"sort"
 	"strings"
 	"testing"
 	"time"
@@ -337,4 +339,79 @@ func TestPruneKeepsEachUsersNewestSafetyExport(t *testing.T) {
 	if r := doJSON(t, "GET", e.ts.URL, ticket.URL, "", nil); r.StatusCode != 200 {
 		t.Errorf("download of the newest = %d", r.StatusCode)
 	}
+}
+
+// shape is a JSON value's key structure: objects by their sorted keys,
+// arrays by their first element, every scalar (and null) alike.
+func shape(v any) string {
+	switch x := v.(type) {
+	case map[string]any:
+		keys := make([]string, 0, len(x))
+		for k := range x {
+			keys = append(keys, k)
+		}
+		sort.Strings(keys)
+		out := "{"
+		for _, k := range keys {
+			out += k + ":" + shape(x[k]) + ","
+		}
+		return out + "}"
+	case []any:
+		if len(x) == 0 {
+			return "[]"
+		}
+		return "[" + shape(x[0]) + "]"
+	}
+	return "_"
+}
+
+// The live answers have exactly the keys of docs/contracts/storage/storage.json.
+func TestStorageAnswersMatchTheContract(t *testing.T) {
+	raw, err := os.ReadFile("../../../docs/contracts/storage/storage.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var c map[string]any
+	if err := json.Unmarshal(raw, &c); err != nil {
+		t.Fatal(err)
+	}
+	fixture := func(path ...string) any {
+		var v any = c
+		for _, p := range path {
+			v = v.(map[string]any)[p]
+		}
+		return v
+	}
+	live := func(resp *http.Response) any {
+		var v any
+		decodeJSON(t, resp, &v)
+		return v
+	}
+	same := func(name string, got, want any) {
+		t.Helper()
+		if shape(got) != shape(want) {
+			t.Errorf("%s:\n live    %s\n fixture %s", name, shape(got), shape(want))
+		}
+	}
+	e := newStorageEnv(t)
+	e.file(t, "books/"+itoa(e.aliceID)+"/1.json", 300)
+	e.file(t, "journal/999/01X.jpg", 60)
+	e.file(t, "packs/levels/old-levels/1/levels.json", 30)
+	e.clip(t, e.bobID, strings.Repeat("f", 64), 50)
+	if _, err := e.db.Exec(`INSERT INTO dictionaries (pack_id, name, version, license, attribution, updated_at, language) VALUES ('d', 'D', '1', 'x', 'x', 't', 'zh')`); err != nil {
+		t.Fatal(err)
+	}
+	same("running", live(doJSON(t, "GET", e.ts.URL, "/api/admin/storage", e.owner, nil)), fixture("running"))
+	same("usersPage.beforeAScan", live(doJSON(t, "GET", e.ts.URL, "/api/admin/storage/users", e.owner, nil)), fixture("usersPage", "beforeAScan"))
+	e.waitScan(t)
+	same("answer", live(doJSON(t, "GET", e.ts.URL, "/api/admin/storage", e.owner, nil)), fixture("answer"))
+	same("usersPage.answer", live(doJSON(t, "GET", e.ts.URL, "/api/admin/storage/users?offset=0&limit=50", e.owner, nil)), fixture("usersPage", "answer"))
+	resp := doJSON(t, "POST", e.ts.URL, "/api/admin/storage/refresh", e.owner, nil)
+	if resp.StatusCode != int(fixture("refresh", "status").(float64)) {
+		t.Errorf("refresh = %d", resp.StatusCode)
+	}
+	same("refresh", live(resp), fixture("refresh", "answer"))
+	e.waitScan(t)
+	same("clearAIAudio", live(doJSON(t, "DELETE", e.ts.URL, "/api/admin/storage/users/"+itoa(e.bobID)+"/ai-audio", e.owner, nil)), fixture("clearAIAudio", "answer"))
+	same("pruneBackups", live(doJSON(t, "POST", e.ts.URL, "/api/admin/storage/backups/prune", e.owner, nil)), fixture("pruneBackups", "answer"))
 }

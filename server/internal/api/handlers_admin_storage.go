@@ -24,8 +24,14 @@ import (
 // (docs/contracts/storage/).
 const storageFresh = 10 * time.Minute
 
-// storageTopUsers is how many users GET /api/admin/storage lists.
-const storageTopUsers = 20
+// storageTopUsers is how many users GET /api/admin/storage lists;
+// storageUsersPage and storageUsersMax the default and largest page of
+// GET /api/admin/storage/users.
+const (
+	storageTopUsers  = 20
+	storageUsersPage = 50
+	storageUsersMax  = 200
+)
 
 // storageState is the last storage report (kept in memory: a cache of what
 // the disk says) and the scan running, if any. One scan at a time.
@@ -225,7 +231,7 @@ func (s *server) handleAdminStorageUsers(w http.ResponseWriter, r *http.Request)
 	if s.requireStorageAdmin(w, r) == nil {
 		return
 	}
-	offset, limit := 0, 50
+	offset, limit := 0, storageUsersPage
 	q := r.URL.Query()
 	if v := q.Get("offset"); v != "" {
 		n, err := strconv.Atoi(v)
@@ -237,7 +243,7 @@ func (s *server) handleAdminStorageUsers(w http.ResponseWriter, r *http.Request)
 	}
 	if v := q.Get("limit"); v != "" {
 		n, err := strconv.Atoi(v)
-		if err != nil || n < 1 || n > 200 {
+		if err != nil || n < 1 || n > storageUsersMax {
 			writeError(w, http.StatusBadRequest, "bad_request", "limit must be between 1 and 200.")
 			return
 		}

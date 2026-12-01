@@ -5,6 +5,19 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #310 — storage overview (contract 75)
+
+- **New folder `storage/`** (README, fixture `storage.json`): the twelve categories of the data directory, the
+  database's table groups (`userData`, `packContent`, `searchIndex`, `server`, `free`, `other`), what a user's and a
+  pack's numbers hold (database shares are estimates by row share), the largest items (category, owner and size only),
+  orphans, the scan's phases and the 10-minute freshness.
+- **New routes** (administrators; anonymous 401, non-admin 403; never a token; never cached offline):
+  `GET /api/admin/storage`, `POST /api/admin/storage/refresh`, `GET /api/admin/storage/users?offset=&limit=`,
+  `DELETE /api/admin/storage/users/{id}/ai-audio` (audited `ai_audio_cleared`), `POST
+  /api/admin/storage/backups/prune` (audited `safety_exports_pruned`: every safety export but each user's newest).
+- The audit detail vocabulary gains `bytes`.
+- Nothing stored: the report is kept in the server's memory.
+
 ## #307 — translation exercises (contract 69)
 
 - **New folder `translation/`** (README, fixture `translation.json`, rule `translation/translation`): prompt keys
