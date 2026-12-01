@@ -32,6 +32,17 @@ describe('slotThemeGroups', () => {
 		expect(slotThemeGroups(themes, 'light', 'catppuccin-latte').map((g) => g.family)).toEqual(['Catppuccin', 'Rosé Pine']);
 	});
 
+	it('puts your themes in a group of their own, whatever family they name (#311)', () => {
+		const mine = { ...t('own-sunset', 'dark', 'Catppuccin', 'Sunset'), packId: '', builtin: false, own: true };
+		const groups = slotThemeGroups([...themes, mine], 'dark', 'nord');
+		expect(groups.map((g) => [g.family, g.own === true, g.themes.map((x) => x.id)])).toEqual([
+			['Catppuccin', false, ['catppuccin-mocha']],
+			['', false, ['nord']],
+			['Rosé Pine', false, ['rose-pine']],
+			['', true, ['own-sunset']]
+		]);
+	});
+
 	it('keeps a chosen theme of the other scheme so the choice stays visible', () => {
 		const groups = slotThemeGroups(themes, 'light', 'nord');
 		expect(groups.flatMap((g) => g.themes.map((x) => x.id))).toEqual(['catppuccin-latte', 'nord', 'rose-pine-dawn']);
