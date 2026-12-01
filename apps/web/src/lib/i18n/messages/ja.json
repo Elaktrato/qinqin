@@ -785,7 +785,7 @@
 	"apiError.emailDisabled": "このインスタンスではメールアドレスを使いません。",
 	"apiError.emailLoginUnavailable": "ここではメールで届くコードでのログインは有効になっていません。",
 	"apiError.emailRequired": "メールアドレスが必要です。",
-	"apiError.emailTaken": "そのメールアドレスはすでに使われています。",
+	"apiError.emailTaken": "そのメールアドレスはすでにほかのアカウントで使われています。別のアドレスを使ってください。",
 	"apiError.emailUnverified": "先にメールアドレスを確認してください。また、このサーバーでメールアドレスの利用が有効になっている必要があります。",
 	"apiError.empty": "処理するテキストがまだありません。",
 	"apiError.endpointBlocked": "そのアドレスは許可されていません。",

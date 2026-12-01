@@ -4,6 +4,9 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Upgrading
 
+- Sessions now end 365 days after sign-in (#325): anyone who signed in more than a year ago signs in again once after
+  the upgrade. Migration 076 changes the address index only (every stored address is kept).
+
 - The two reading fonts (Atkinson Hyperlegible and OpenDyslexic, about 540 KB) ship as font packs in the image;
   `qinqin serve` installs them at start when they are not installed yet (an administrator's uninstall is kept), so no
   re-seed is needed (#234).
@@ -98,7 +101,7 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   notes and own sentences, inside words too, by kana, romaji or pinyin and in every form of a Japanese verb; results
   open at their place (the reader at the paragraph). Contract 70.
 
-- **Your own themes** (#311, contract 83): Settings → Appearance → Make your own theme. Start from any theme, change its
+- **Your own themes** (#311, contract 84): Settings → Appearance → Make your own theme. Start from any theme, change its
   colours with pickers or hex, see them on a live preview of a card, the reader and its popup, buttons and tags, and
   watch the contrast check: a text colour below 4.5:1 cannot be saved. Your themes stay private to your account (up to
   32), appear under "Your themes" in the theme lists, download as a theme file (import it back) or as a theme pack an
@@ -113,6 +116,12 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Security
 
+- **Accounts and sessions review** (#325, contract 82): trying addresses on the registration form or in Settings no
+  longer tells anyone whether an address has an account: an address belongs to the account that confirms it with the
+  mailed code (migration 076), and only then is a conflict shown. Creating an access token asks for the authenticator
+  code too; a session ends a year after sign-in; changing the password, a reset or signing out everywhere also ends a
+  sign-in that was waiting for its second step; new recovery codes are written to the audit log.
+
 - **The permission table** (#323, contract 77): every API route now declares whose data it reaches (server data,
   your own, one of your objects by id, one of your workspaces, a single-use ticket, shared, admin), next to who may
   call it and the access token rule. `docs/contracts/auth/permissions.json` lists them all and the wiki's API routes
@@ -123,3 +132,9 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 - One upload intake for every upload (#324): sizes stopped while the file arrives, the type judged by the content,
   every zip checked for bombs, unsafe names, duplicates and links before a file in it is read, file names kept only
   for display; every parser has a fuzz test.
+- **The supply chain is checked** (#327): a `security` workflow runs `govulncheck`, `npm audit` (with registry
+  signatures), a licence check of every dependency and a Trivy scan of the image on every pull request and daily;
+  the release image is scanned before it is pushed and ships with an SPDX and a CycloneDX SBOM and BuildKit
+  provenance; actions are pinned to commits and base images to digests; Dependabot proposes updates weekly. The
+  build now uses Go 1.26.11 (`toolchain` line): 1.26.0's standard library had 33 vulnerabilities reachable from
+  qinqin's code (TLS, X.509, HTTP); OpenTelemetry (pulled in by the AI client) moves to 1.47.0.

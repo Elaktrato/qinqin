@@ -50,6 +50,11 @@ describe('otpInput', () => {
 		expect(gone.text).toContain('Enter your details again');
 		expect(codeFailure({ error: 'rate_limited' }, 'f').text).toBe(apiErrorText('rate_limited'));
 		expect(codeFailure({ error: 'brand_new' }, 'f').text).toBe('f');
+		// #325: the address check happens only when the code is entered, and says what to do.
+		expect(codeFailure({ error: 'email_taken' }, 'f')).toEqual({
+			text: 'That email address is already in use on another account. Use a different address.',
+			restart: false
+		});
 		expect(codeFailure(null, 'Could not check the code.').text).toBe('Could not check the code.');
 	});
 });

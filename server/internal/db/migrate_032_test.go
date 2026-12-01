@@ -115,7 +115,9 @@ func TestMigrate032UserIDsNeverReused(t *testing.T) {
 
 func TestMigrate032EmailUniqueCaseFolded(t *testing.T) {
 	sqlDB := seed031(t)
-	if err := db.Migrate(sqlDB); err != nil {
+	// Through 032 only: migration 076 (#325) narrows the rule to verified
+	// addresses (migrate_076_test.go).
+	if err := db.MigrateThrough(sqlDB, "032_accounts"); err != nil {
 		t.Fatal(err)
 	}
 	if _, err := sqlDB.Exec(`UPDATE users SET email_norm = 'a@x.example' WHERE id = 1`); err != nil {

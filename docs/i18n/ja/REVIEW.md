@@ -695,3 +695,11 @@ and the glossary. Applied (builder's decisions):
 - B only: `addition` 「付加」 (添加 first suggests food additives).
 - Not applied: B's 「分類」 for `grammar.browse.topic`, `allTopics` and `lesson.topics` — A accepted トピック and the glossary
   uses トピック (topic labels); B's swap of `desire` 希望 and `wish` 願望 — A advised against it (both terms are in use).
+
+## An address in use on another account (2026-12-01, #325)
+
+The changed `apiError.emailTaken` ("That email address is already in use on another account. Use a different
+address."; it now shows when the code for a new address is entered, and to administrators), read by two native-Japanese
+teacher agents (R1, R2) with both screens described and the glossary. Both: the draft is OK as it is, natural
+です/ます, アカウント per the glossary, no あなた. Applied unchanged:
+「そのメールアドレスはすでにほかのアカウントで使われています。別のアドレスを使ってください。」
