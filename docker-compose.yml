@@ -85,6 +85,13 @@
 #                    qinqin, Logs). Remove it from the stack after the first
 #                    sign-in. There is no fixed default password. An invalid
 #                    name or password stops the server from starting.
+#   QINQIN_METRICS_ADDR  host:port of a separate Prometheus metrics listener,
+#                    e.g. :9090 with a token for a Prometheus container on a
+#                    private network. Empty = off (the default). Never on port
+#                    8080, and this file never publishes it. Any address but
+#                    loopback needs QINQIN_METRICS_TOKEN (32+ characters) or
+#                    QINQIN_METRICS_TOKEN_FILE. Wiki page Admin-metrics has a
+#                    compose override with Prometheus.
 #   QINQIN_TESSERACT        path of the tesseract binary; empty = the image's.
 #   QINQIN_AI_PROVIDER      "fake" for testing only; never contacts an AI service.
 #                    "anthropic" (legacy) means QINQIN_AI_PROVIDERS=anthropic.
@@ -118,6 +125,9 @@ services:
       QINQIN_BOOTSTRAP_PASSWORD: ${QINQIN_BOOTSTRAP_PASSWORD:-}
       QINQIN_TESSERACT: ${QINQIN_TESSERACT:-}
       QINQIN_AUTO_SEED: ${QINQIN_AUTO_SEED:-}
+      QINQIN_METRICS_ADDR: ${QINQIN_METRICS_ADDR:-}
+      QINQIN_METRICS_TOKEN: ${QINQIN_METRICS_TOKEN:-}
+      QINQIN_METRICS_TOKEN_FILE: ${QINQIN_METRICS_TOKEN_FILE:-}
     healthcheck:
       test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/healthz"]
       interval: 30s

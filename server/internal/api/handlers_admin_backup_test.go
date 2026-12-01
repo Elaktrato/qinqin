@@ -12,6 +12,7 @@ import (
 	"time"
 
 	"qinqin/internal/backup"
+	"qinqin/internal/metrics"
 )
 
 func untarBody(t *testing.T, data []byte) map[string][]byte {
@@ -82,9 +83,16 @@ func TestAdminServerBackup(t *testing.T) {
 	if r := doJSON(t, "POST", e.ts.URL, "/api/admin/backup", owner, map[string]any{"currentPassword": "secret-pass-owner"}); r.StatusCode != 429 || r.Header.Get("Retry-After") == "" {
 		t.Errorf("second request = %d", r.StatusCode)
 	}
+	backups := metrics.Value("qinqin_backup_runs_total", map[string]string{"kind": "server", "result": "ok"})
 	status, hdr, body := getRaw(t, e.ts.URL, tk.URL, "")
 	if status != 200 || hdr.Get("Content-Type") != "application/gzip" || !strings.Contains(hdr.Get("Content-Disposition"), "qinqin-server-") {
 		t.Fatalf("download = %d %v", status, hdr)
+	}
+	if got := metrics.Value("qinqin_backup_runs_total", map[string]string{"kind": "server", "result": "ok"}); got < backups+1 {
+		t.Errorf("server backups in the metrics = %v, want at least %v", got, backups+1)
+	}
+	if metrics.Value("qinqin_backup_last_success_timestamp_seconds", map[string]string{"kind": "server"}) == 0 {
+		t.Error("no last-success time for server backups")
 	}
 	files := untarBody(t, body)
 	if files["qinqin.db"] == nil || files["books/1/1.json"] == nil || files["BACKUP-INFO.json"] == nil {

@@ -13,6 +13,13 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## New
 
+- **Prometheus metrics** (#158), off by default: `QINQIN_METRICS_ADDR` opens a separate listener (never the app's
+  port) that serves `/metrics` with request rates, latency and errors by route pattern, requests in flight, sync
+  rounds, sign-in failures and throttles, pack imports, server backups, the mail queue, AI calls, release checks, the
+  database and WAL size and the Go runtime. Any address but loopback needs a bearer token
+  (`QINQIN_METRICS_TOKEN` or `_FILE`). No personal data in any label. Scrape config, a compose override and Grafana
+  queries: [Metrics](../wiki/Admin-metrics.md). New Go dependency `prometheus/client_golang` (Apache-2.0).
+
 - **Japanese vertical text (縦書き)** (#150): a Japanese book can be read top to bottom, right to left, as one column
   that scrolls sideways; Display → **Writing direction**, remembered per book. An epub that declares vertical opens
   that way. Up to two digits stand upright (縦中横); lookup, ruby, highlights, bookmarks, the reading position and read
