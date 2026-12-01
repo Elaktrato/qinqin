@@ -168,5 +168,15 @@
 		"file": "lib/pwa/sw/pushTexts.ts",
 		"text": "Open qinqin to see what is waiting.",
 		"reason": "The service worker's English fallback for a push notification when the page has stored no texts (docs/contracts/pwa/README.md, Push notifications); pushTexts.test.ts pins it to messages/en.json."
+	},
+	{
+		"file": "lib/theme/reading.ts",
+		"text": "OpenDyslexic, \"Comic Sans MS\"",
+		"reason": "A CSS font-family stack (font names), never shown as text (#234)."
+	},
+	{
+		"file": "lib/fonts/hanzi.ts",
+		"text": "Wǒ zài xuéxiào kàn shū.",
+		"reason": "Study text: the pinyin of the reading settings preview's Chinese sample sentence (#234), not interface text."
 	}
 ]

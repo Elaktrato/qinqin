@@ -17,8 +17,8 @@ export function installedFaces(faces: readonly { face: string; script: string }[
 	return new Set(faces.map((f) => `${f.face}-${f.script}`));
 }
 
-/** packFamily: the FontFace family of an installed face. */
-export function packFamily(face: HanziFace, script: HanziScript): string {
+/** packFamily: the FontFace family of an installed face (also the Latin reading faces, `qq-legible-Latn`). */
+export function packFamily(face: string, script: string): string {
 	return `qq-${face}-${script}`;
 }
 
@@ -28,6 +28,9 @@ export const HANZI_SAMPLES: readonly { script: HanziScript; text: string }[] = [
 	{ script: 'Hant', text: '漢字' },
 	{ script: 'Jpan', text: 'かな漢字' }
 ];
+
+/** The reading settings preview (#234): a Chinese sentence and its pinyin (study text; the translation is a message). */
+export const READING_SAMPLE = { lang: 'zh', text: '我在学校看书。', pinyin: 'Wǒ zài xuéxiào kàn shū.' } as const;
 
 /** hasPackFace: an installed pack provides `face` for at least one script. */
 export function hasPackFace(face: HanziFace, installed: InstalledFaces): boolean {

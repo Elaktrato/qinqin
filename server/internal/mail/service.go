@@ -11,6 +11,7 @@ import (
 	"time"
 
 	"qinqin/internal/i18n"
+	"qinqin/internal/metrics"
 	"qinqin/internal/netguard"
 	"qinqin/internal/secretbox"
 )
@@ -207,11 +208,13 @@ func (s *Service) Run(ctx context.Context) {
 func (s *Service) deliver(ctx context.Context, j Job) {
 	if !s.underCap(j.Kind) {
 		s.logf("mail: dropped kind=%s user=%d reason=hourly_cap", j.Kind, j.UserID)
+		metrics.MailDelivered("dropped")
 		return
 	}
 	t, cfg, err := s.Store.Stored(ctx)
 	if err != nil || cfg == nil {
 		s.logf("mail: failed kind=%s user=%d category=unconfigured", j.Kind, j.UserID)
+		metrics.MailDelivered("failed")
 		return
 	}
 	data := j.Data
@@ -231,12 +234,14 @@ func (s *Service) deliver(ctx context.Context, j Job) {
 	msg, err := Render(j.Kind, s.language(ctx, j), data)
 	if err != nil {
 		s.logf("mail: failed kind=%s user=%d category=template", j.Kind, j.UserID)
+		metrics.MailDelivered("failed")
 		return
 	}
 	msg.To = j.To
 	raw, err := Compose(Sender{Address: cfg.FromAddress, Name: cfg.FromName}, msg, s.clock(), rand.Reader)
 	if err != nil {
 		s.logf("mail: failed kind=%s user=%d category=compose", j.Kind, j.UserID)
+		metrics.MailDelivered("failed")
 		return
 	}
 	if err := s.tune(t).Send(ctx, cfg.FromAddress, j.To, raw); err != nil {
@@ -246,7 +251,9 @@ func (s *Service) deliver(ctx context.Context, j Job) {
 			cat = se.Category
 		}
 		s.logf("mail: failed kind=%s user=%d category=%s", j.Kind, j.UserID, cat)
+		metrics.MailDelivered("failed")
 		return
 	}
 	s.logf("mail: sent kind=%s user=%d", j.Kind, j.UserID)
+	metrics.MailDelivered("sent")
 }

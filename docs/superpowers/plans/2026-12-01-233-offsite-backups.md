@@ -3,7 +3,7 @@
 Issue #233 (milestone v0.10.0). Owner decisions (2026-11-27): S3-compatible storage first, then WebDAV and a local path;
 keep the last 7 daily backups by default; every backup encrypted with a passphrase the admin keeps (a well-known,
 licensed library such as age). The milestone now carries the former v0.11.0 security issues: where in doubt, the more
-secure option. Branch `feature/v0100-233-offsite-backups` from `feature/v0.10.0` at 87b82c27. **Contract 75, migration
+secure option. Branch `feature/v0100-233-offsite-backups` from `feature/v0.10.0` at 87b82c27. **Contract 80 (built as 75), migration
 071** (the orchestrator renumbers on merge).
 
 ## Inputs read
@@ -216,7 +216,7 @@ and removed after the upload; the local target must be outside the data director
 4. Migration 071, the settings store (sealing, re-entry, rotation), the run log; the runner and the restore test; the
    scheduler; the failure mail; the CLI `backup-decrypt`; the end-to-end restore test.
 5. API: five routes, access, re-auth, audit, rate limits; 401/403 tests; routes fixture; API docs; serve wiring.
-6. Contract 75 `docs/contracts/offsite-backup/` (README, fixture), ContractVersion, CHANGELOG; Go and web decode it.
+6. Contract 80 (built as 75) `docs/contracts/offsite-backup/` (README, fixture), ContractVersion, CHANGELOG; Go and web decode it.
 7. Web: `lib/api/adminOffsite.ts`, `lib/admin/offsiteView.ts` (tests first), `OffsiteBackup.svelte` in the Backup
    section, audit labels.
 8. Strings (en, de, ja, notes; the failure mail) and two teacher reviews per language.

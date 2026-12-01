@@ -39,3 +39,85 @@ export function patchUpdateSettings(patch: Partial<UpdateStatus['settings']>): P
 export function checkUpdateNow(): Promise<UpdateStatus> {
 	return api('/api/admin/update/check', { method: 'POST' });
 }
+
+// Applying an update through the deployment provider (#153, #155, docs/contracts/updates/apply.json).
+
+export type ProviderKind = 'manual' | 'portainer' | 'watchtower' | 'agent';
+export type ProviderProblem =
+	| 'unknown_provider'
+	| 'missing_url'
+	| 'bad_url'
+	| 'insecure_url'
+	| 'blocked_url'
+	| 'missing_token'
+	| 'ambiguous_secret'
+	| 'bad_dir';
+export type ApplyBlocked =
+	| ''
+	| 'no_provider'
+	| 'provider_misconfigured'
+	| 'check_disabled'
+	| 'no_update'
+	| 'target_changed'
+	| 'image_pinned'
+	| 'update_running';
+export type ProviderFailure = 'unreachable' | 'blocked' | 'timeout' | 'unauthorized' | 'rejected' | 'not_writable';
+export type AttemptState = 'requested' | 'sent' | 'rejected' | 'completed' | 'older' | 'timed_out';
+export type ImagePinning = 'unknown' | 'moving' | 'release' | 'other';
+
+export interface UpdateAttempt {
+	id: number;
+	requestedAt: string;
+	/** The administrator's username; '' once that administrator was deleted. */
+	actor: string;
+	provider: Exclude<ProviderKind, 'manual'>;
+	from: string;
+	target: string;
+	image: string;
+	backupAt: string | null;
+	backupSkipped: boolean;
+	state: AttemptState;
+	/** A failure kind, or 'older' / 'timed_out'. */
+	error?: string;
+	finishedAt: string | null;
+	resultVersion?: string;
+}
+
+export interface ApplyStatus {
+	/** Never the provider's address or token: only whether it can be used. */
+	provider: { kind: ProviderKind; configured: boolean; problem?: ProviderProblem; allowPrivate: boolean };
+	image: { ref: string; repo: string; tag: string; pinning: ImagePinning };
+	installed: string;
+	target: { version: string; tag: string } | null;
+	blocked: ApplyBlocked;
+	backup: { lastAt: string | null; ageSeconds: number | null; fresh: boolean; maxAgeSeconds: number };
+	running: UpdateAttempt | null;
+	agent: { nonce: string; state: 'running' | 'done' | 'failed'; at: string; message?: string } | null;
+	attempts: UpdateAttempt[];
+	seed: { available: boolean; due: string[]; running: boolean; lastRunAt: string | null; lastCount: number; failed: boolean };
+	waitSeconds: number;
+}
+
+export interface ApplyRequest {
+	target: string;
+	confirm: boolean;
+	currentPassword: string;
+	code?: string;
+	skipBackup?: boolean;
+}
+
+export function getApplyStatus(): Promise<ApplyStatus> {
+	return api('/api/admin/update/apply');
+}
+
+export function applyUpdate(body: ApplyRequest): Promise<{ attempt: UpdateAttempt; waitSeconds: number }> {
+	return api('/api/admin/update/apply', { method: 'POST', body });
+}
+
+export function testUpdateProvider(): Promise<{ ok: boolean; reason?: ProviderFailure }> {
+	return api('/api/admin/update/provider/test', { method: 'POST' });
+}
+
+export function runSeed(): Promise<{ seed: ApplyStatus['seed'] }> {
+	return api('/api/admin/update/seed', { method: 'POST' });
+}

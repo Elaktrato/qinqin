@@ -1,0 +1,14 @@
+# qinqin host agent (#155): applies one update request. Runs as root because
+# it drives Docker; the container never gets the Docker socket.
+[Unit]
+Description=Apply a qinqin update request
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+Environment=QINQIN_AGENT_CONF=/etc/qinqin-update.conf
+ExecStart=/usr/local/sbin/qinqin-update.sh
+TimeoutStartSec=15min
+PrivateTmp=true
+NoNewPrivileges=true

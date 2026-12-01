@@ -13,6 +13,7 @@ import (
 	"time"
 
 	"qinqin/internal/auth"
+	"qinqin/internal/metrics"
 	"qinqin/internal/model"
 	"qinqin/internal/ratelimit"
 )
@@ -94,6 +95,10 @@ func DefaultAuthPolicy() AuthPolicy {
 			"lookup":        {Burst: 300, Every: 50 * time.Millisecond, MaxKeys: authTableCap},
 			"restore":       {Burst: 5, Every: 12 * time.Minute, MaxKeys: authTableCap},
 			"server-backup": {Burst: 1, Every: time.Minute, MaxKeys: authTableCap},
+			// Updates applied from Settings (#155): 3 an hour for the
+			// server; provider tests per admin: 3, then one per 20 s.
+			"update-apply": {Burst: 3, Every: 20 * time.Minute, MaxKeys: authTableCap},
+			"update-test":  {Burst: 3, Every: 20 * time.Second, MaxKeys: authTableCap},
 			// Off-site backups started by hand and restore tests (#233),
 			// per server: one a minute each (a restore test also spends a
 			// passphrase guess).
@@ -259,6 +264,7 @@ func writeBusy(w http.ResponseWriter) {
 // address, username or token, and at most one line is written per 10 s
 // (the rest are counted into the next line).
 func (s *server) logThrottled(layer string) {
+	metrics.Throttled(layer)
 	l := s.limits
 	l.logMu.Lock()
 	defer l.logMu.Unlock()

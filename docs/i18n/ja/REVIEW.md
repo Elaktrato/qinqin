@@ -505,6 +505,26 @@ The 57 new keys of translation exercises (`practice.translation.*`, `activity.so
   出題文 (R1), `source.ai` 「AI作成の文」 (R1), `corrections` 「添削結果」 (R2).
 - Glossary: the rows R2 proposed (翻訳練習, 訳例, 出題文, 原文, できた／まだ).
 
+## Reading settings (2026-12-01, #234)
+
+The 31 new keys of Settings → Appearance → Reading (see the German section), read by two native-Japanese teacher
+agents (R1, R2). Applied:
+
+- Agreed by both: low vision = ロービジョン (弱視 reads as amblyopia; `reading.hint`, with R2's 「〜の方などに」);
+  card = カード (`studySize.hint`, R2's 「…項目ページに表示される…」); `latinFont.system`
+  「…端末にある同じフォントか、似たフォントで表示します。」 (the device's copy, not any device font); `textSpacing.hint`
+  (the spacing stays, not the text; R2's form); `contrast.high` 「ハイコントラスト」 (a lone 高 is no label);
+  `contrast.hint` 「…上で選んだテーマの代わりに…」 (R2's form).
+- Disagreed: `studySize.legend` R1 学習言語の文字の大きさ, R2 学習テキストの文字の大きさ — chose R1 (学習言語 is the glossary
+  term; 学習テキスト reads as a textbook). `readingRuler.label` R1 「リーダーの行ガイド」, R2 「リーダーにリーディングルーラーを
+  表示」 — chose 「リーダーに行ガイドを表示」 (R1's familiar word in R2's action form for a checkbox).
+- One reviewer: `latinFont.hint` 「…テキストのフォントは変わりません。」 (R2: 専用のフォント is vague), `readingRuler.hint`
+  マウスポインター (R1: マウス reads as the device).
+- Glossary: a section „Reading settings (#234)“.
+- Sources page (second round, two more agents): `sources.fonts.notice` 「この表の漢字フォントパック」「これらのフォントパックは
+  いずれも」 (both: 「どれも」 would include the unmodified Latin fonts now in the table), R2's 「分割したうえで、ライセンスの定め
+  に従って名前を変えています」 (the licence asks for the renaming, not the slicing). `sources.fonts.readingNotice`: OK by both.
+
 ## Storage overview (2026-12-01, #310)
 
 The 67 new keys of the storage overview (`admin.storage.*`, `settings.admin.storage`, two audit actions), read by two
@@ -550,6 +570,27 @@ The 4 new keys of the reader's writing direction (`reader.display.writing`, `.ho
 - `horizontal`, `vertical`, `declaredVertical` (both): fine; 縦書き without 「（上から下）」.
 - Glossary: a section 「Vertical text (#150)」.
 - Not applied: Sato's nit 「この本は縦書き用に作られています。」 (Tanaka: 組まれています is the natural publishing phrase).
+
+## Updates from Settings (2026-12-01, #153, #155)
+
+The 94 new keys of applying an update (`admin.update.apply.*`, four audit actions, seven `apiError.*`), read by two
+native-Japanese teacher agents (R1, R2). Applied (builder's decisions):
+
+- Agreed by both: the `problem.*` fragments inside （{reason}） in plain or noun form (アドレスが未設定, 無効なアドレス,
+  トークンが未設定, 値とファイルの両方が設定済み, …絶対パスではない, 公開アドレスへの暗号化なしのhttp接続); `state.sent`
+  without an inner 、 (送信済み（新しいバージョンの起動待ち）); `back` and `seed.running` as 〜中… status lines;
+  `blocked.targetChanged` (R2's form) and `blocked.imagePinned` (causal ため, や); `rollback.log` (「Containers」の
+  「qinqin」の「Logs」, no stray space; します as the other steps); `log.title` アップデート履歴;
+  `error.confirmRequired` (R1: 確認欄にチェックを入れてください); `apiError.confirmRequired` (R2's form);
+  `apiError.nothingToSeed` (シードし直す); the audit lines `updateFailed`/`updateCompleted` (要求したアップデートが…,
+  which reads after both 「alice：」 and 「aliceが」).
+- One reviewer, applied: `state.rejected` 失敗：{reason} (R1: the reason can be "unreachable", so 拒否 was wrong);
+  `state.completed` {version}に更新完了 (R2: 現在 turns false later); `state.timedOut` terse (R2); `oneWay` and the
+  `rollback.restore*` lines with マイグレーション (R1); `rollback.restoreAny` without the chain of の (R1);
+  `backup.age` 最新の (R2, matching restoreAny); `seed.due` 同梱されている版 (R2); the provider lines 〜経由で適用されます
+  (R1); `testOk` past tense (R2); `apiError.updateUnavailable` 現在 (R2).
+- Checked: `blocked.checkDisabled` quotes 「新しいリリースを確認」, which is `admin.update.enabled` in ja.json.
+- Glossary: a section „Updates from Settings (#153, #155)“.
 
 ## Upload intake (2026-12-01, #324)
 

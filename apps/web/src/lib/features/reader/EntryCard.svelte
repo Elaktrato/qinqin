@@ -202,7 +202,8 @@
 
 	.term {
 		font-family: var(--font-hanzi);
-		font-size: var(--font-size-xl);
+		/* The study text size (#234). */
+		font-size: calc(var(--font-size-xl) * var(--study-scale, 1));
 		font-weight: var(--weight-regular);
 		line-height: 1.5;
 	}

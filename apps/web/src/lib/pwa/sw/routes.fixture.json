@@ -212,6 +212,10 @@
 		"access": "admin"
 	},
 	{
+		"pattern": "GET /api/admin/update/apply",
+		"access": "admin-signed-in"
+	},
+	{
 		"pattern": "GET /api/admin/users",
 		"access": "admin"
 	},
@@ -716,8 +720,20 @@
 		"access": "admin-signed-in"
 	},
 	{
+		"pattern": "POST /api/admin/update/apply",
+		"access": "admin-signed-in"
+	},
+	{
 		"pattern": "POST /api/admin/update/check",
 		"access": "admin"
+	},
+	{
+		"pattern": "POST /api/admin/update/provider/test",
+		"access": "admin-signed-in"
+	},
+	{
+		"pattern": "POST /api/admin/update/seed",
+		"access": "admin-signed-in"
 	},
 	{
 		"pattern": "POST /api/admin/users",

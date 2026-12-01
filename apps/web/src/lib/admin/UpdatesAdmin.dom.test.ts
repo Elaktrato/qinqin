@@ -3,7 +3,15 @@ import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/sv
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { UpdateStatus } from '$lib/api/adminUpdate';
 
-vi.mock('$lib/api/adminUpdate', () => ({ getUpdateStatus: vi.fn(), patchUpdateSettings: vi.fn(), checkUpdateNow: vi.fn() }));
+vi.mock('$lib/api/adminUpdate', () => ({
+	getUpdateStatus: vi.fn(),
+	patchUpdateSettings: vi.fn(),
+	checkUpdateNow: vi.fn(),
+	getApplyStatus: vi.fn(() => new Promise(() => {})),
+	applyUpdate: vi.fn(),
+	testUpdateProvider: vi.fn(),
+	runSeed: vi.fn()
+}));
 import * as api from '$lib/api/adminUpdate';
 import UpdatesAdmin from './UpdatesAdmin.svelte';
 

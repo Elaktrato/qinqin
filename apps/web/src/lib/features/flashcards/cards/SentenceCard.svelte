@@ -171,7 +171,7 @@
 
 	.sentence {
 		font-family: var(--font-hanzi);
-		font-size: var(--font-size-xl);
-		line-height: 1.6;
+		font-size: calc(var(--font-size-xl) * var(--study-scale, 1));
+		line-height: calc(1.6 * var(--line-scale, 1));
 	}
 </style>

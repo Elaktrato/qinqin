@@ -6,6 +6,7 @@
 	import { formatDateTime } from '$lib/i18n/format';
 	import { Button, Section } from '$lib/ui';
 	import { canCheck, errorNote, safeReleaseUrl, statusLine } from './updateView';
+	import UpdateApply from './UpdateApply.svelte';
 
 	let status = $state<UpdateStatus | null>(null);
 	let error = $state('');
@@ -87,6 +88,8 @@
 		</fieldset>
 		{#if saved}<p class="hint" role="status">{t('admin.update.saved')}</p>{/if}
 		<p class="hint">{t('admin.update.howTo')}</p>
+		<!-- Re-read after the release check changed: the target and what blocks it follow it. -->
+		{#key `${status.settings.enabled}|${status.check.checkedAt}|${status.check.latest?.version}`}<UpdateApply />{/key}
 	{/if}
 </Section>
 

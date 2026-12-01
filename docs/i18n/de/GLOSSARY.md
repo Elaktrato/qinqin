@@ -310,6 +310,19 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font names stay as they are.
 | I had it / Not yet (self-grading a translation) | Hatte ich richtig / Noch nicht | the re-queue line: „Wird bald noch einmal abgefragt.“ |
 | level of AI-written sentences | die Stufe | as the conversation levels; „Niveau“ only in „Niveau-Check“ |
 
+## Reading settings (#234)
+
+| English | German | Note |
+|---|---|---|
+| reading ruler / the band | das Leselineal / der Streifen | it „hebt die Zeile hervor“, never „markiert“ (the reader's highlights) |
+| line / letter / word spacing | Zeilenabstand / Buchstabenabstand / Wortabstand | „Zeichen“ stays for hanzi and kana; in prose „Abstände im Text“ (bare „Abstände“ = the layout setting) |
+| spacing steps | Normal / Groß / Größer (lines: Normal / Größer / Am größten) | never a lone „Weiter“ (reads as Continue) |
+| study text size / interface text size | Textgröße der Lernsprache / Textgröße der Oberfläche | |
+| Latin text | lateinische Schrift / lateinische Buchstaben | |
+| high contrast (setting, theme) | hoher Kontrast / Design mit hohem Kontrast | option „Wie auf dem Gerät“ |
+| dyslexia / low vision | Legasthenie / Sehschwäche | |
+| percent | {percent} % with a non-breaking space | |
+
 ## Storage overview (#310)
 
 | English | German | Note |
@@ -339,6 +352,19 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font names stay as they are.
 | Writing direction (reader Display) | Schreibrichtung | |
 | Horizontal / Vertical (top to bottom) | Waagerecht / Senkrecht (von oben nach unten) | keep the pair; if ever changed, both to „Horizontal / Vertikal“ |
 | This book is set vertically | „Dieses Buch ist im Original senkrecht gesetzt.“ | „gesetzt“ (typesetting); „im Original“ keeps it true after switching to Waagerecht |
+
+## Updates from Settings (#153, #155)
+
+| English | German | Note |
+|---|---|---|
+| update provider (Portainer, Watchtower, host agent) | der Update-Dienst / der Dienst | not „Anbieter“: that is the AI provider on the same Admin pages |
+| apply an update / update by hand | ein Update einspielen / von Hand aktualisieren | |
+| host agent | der Host-Agent; das Agentenverzeichnis | |
+| redeploy (the stack) | den Stack neu bereitstellen | always with its object |
+| release notes | die Versionshinweise | |
+| update log | das Update-Protokoll | |
+| run seed | Seed ausführen | the `qinqin seed` import; der Seed |
+| a deleted administrator (log) | ein gelöschtes Admin-Konto | gender-neutral |
 
 ## Character origins (#230)
 

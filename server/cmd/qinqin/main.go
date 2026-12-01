@@ -167,6 +167,12 @@ func serve(ctx context.Context, data string, listen func() (net.Listener, error)
 	if err != nil {
 		return fmt.Errorf("QINQIN_EXTENSION_ORIGINS: %w", err)
 	}
+	// Prometheus metrics (#158): off unless QINQIN_METRICS_ADDR names a
+	// separate listener; never on the main port.
+	metricsCfg, err := metricsFromEnv(os.Getenv, os.ReadFile)
+	if err != nil {
+		return err
+	}
 	registerLanguages()
 	sqlDB, err := openData(data)
 	if err != nil {
@@ -267,6 +273,12 @@ func serve(ctx context.Context, data string, listen func() (net.Listener, error)
 		log.Printf("%v", err)
 	}
 
+	// The Latin reading fonts (#234): installed when absent, so an upgraded
+	// server offers them without a re-seed; an uninstall is respected.
+	if err := autoInstallReadingFonts(ctx, sqlDB, filepath.Join(data, "fonts"), defaultPacks(), log.Printf); err != nil {
+		log.Printf("%v", err)
+	}
+
 	// Data packages: one builder goroutine; the startup reconcile builds what
 	// is missing or stale in the background (the catalogue says building).
 	// Lemmatizer rule tables first: sync the bundled lemma-rules packs (a
@@ -278,7 +290,29 @@ func serve(ctx context.Context, data string, listen func() (net.Listener, error)
 		loadLemmaTables(ctx, sqlDB, defaultPacks(), log.Printf, packs.WithOnChange(b.PackChanged))
 	})
 
+	// Updates applied from Settings (#153, #155): the deployment provider
+	// comes from the environment (manual unless set; never the Docker
+	// socket), and an update asked for before this start is settled against
+	// the version that runs now.
+	build := buildInfo()
+	updCfg := update.ProviderFromEnv(os.Getenv, os.ReadFile, data)
+	log.Print(updCfg.LogLine())
+	if err := update.SettleAttempts(ctx, sqlDB, build.Version, time.Now()); err != nil {
+		log.Printf("update: settle the update log: %v", err)
+	}
+
 	var apiJobs api.Jobs
+	var metricsLn net.Listener
+	if metricsCfg.on() && ctx.Err() == nil {
+		if metricsLn, err = net.Listen("tcp", metricsCfg.Addr); err != nil {
+			log.Printf("metrics listen: %v", err)
+			cancelBg()
+			<-mailDone
+			<-pkgsDone
+			return fmt.Errorf("QINQIN_METRICS_ADDR: %w", err)
+		}
+		defer metricsLn.Close()
+	}
 	if ctx.Err() != nil {
 		log.Printf("shutting down: stopped during startup, before listening")
 	} else if ln, err := listen(); err != nil {
@@ -289,13 +323,24 @@ func serve(ctx context.Context, data string, listen func() (net.Listener, error)
 		return err
 	} else {
 		log.Printf("qinqin listening on %s (data: %s)", ln.Addr(), data)
-		handler := api.New(sqlDB, data, librarySources(data, sqlDB), api.WithAI(aiSvc), api.WithMail(mailSvc), api.WithPush(pushSubject, netguard.GuardPolicy{}), api.WithImportPolicy(importPolicyFromEnv(os.Getenv, log.Printf)), api.WithSecrets(sec.Current, sec.Previous), api.WithOCR(tess), api.WithStageSweeper(bg, 5*time.Minute), api.WithBackgroundGroup(&apiJobs), api.WithTrustedProxies(trusted), api.WithExtensionOrigins(extOrigins), api.WithPackages(pkgs), api.WithBuild(buildInfo()), api.WithUpdateChecker(update.NewChecker(update.Config{Token: os.Getenv("QINQIN_UPDATE_TOKEN")})), api.WithOffsite(offsiteJob))
+		var instrument func(http.Handler) http.Handler
+		var stopMetrics func()
+		if metricsLn != nil {
+			reg := newMetricsRegistry(sqlDB, data, mailSvc)
+			instrument = reg.Instrument
+			msrv := newMetricsServer(reg.Handler(metricsCfg.Token))
+			stopMetrics = serveMetrics(msrv, metricsLn, metricsCfg.Token != "", log.Printf)
+		}
+		handler := api.New(sqlDB, data, librarySources(data, sqlDB), api.WithAI(aiSvc), api.WithMail(mailSvc), api.WithPush(pushSubject, netguard.GuardPolicy{}), api.WithImportPolicy(importPolicyFromEnv(os.Getenv, log.Printf)), api.WithSecrets(sec.Current, sec.Previous), api.WithOCR(tess), api.WithStageSweeper(bg, 5*time.Minute), api.WithBackgroundGroup(&apiJobs), api.WithTrustedProxies(trusted), api.WithExtensionOrigins(extOrigins), api.WithPackages(pkgs), api.WithBuild(build), api.WithUpdateChecker(update.NewChecker(update.Config{Token: os.Getenv("QINQIN_UPDATE_TOKEN")})), api.WithUpdateProvider(update.NewProvider(updCfg), update.ParseImage(os.Getenv("QINQIN_IMAGE"))), api.WithReseeder(&bundledReseeder{db: sqlDB, dataDir: data, roots: defaultPacks(), onChange: pkgs.PackChanged}), api.WithOffsite(offsiteJob))
 		// Scheduled off-site backups (#233): checked every minute once the
 		// API has given the runner its backup slot; they stop with bg.
 		runJanitor(func() { offsiteJob.Run(bg, time.Minute) })
-		srv := newHTTPServer(rootHandler(webdist.Dist, handler))
+		srv := newHTTPServer(instrumented(instrument, rootHandler(webdist.Dist, handler)))
 		if err := runHTTP(ctx, srv, ln, httpGrace, log.Printf); err != nil {
 			log.Printf("%v", err)
+		}
+		if stopMetrics != nil {
+			stopMetrics()
 		}
 	}
 	if shutdownHooks.afterHTTP != nil {
@@ -380,6 +425,45 @@ func waitStep(name string, done <-chan struct{}, deadline time.Time, logf func(s
 		logf("%s stopped", name)
 	case <-t.C:
 		logf("%s did not stop before the shutdown deadline; exiting anyway", name)
+	}
+}
+
+// instrumented wraps h in the metrics middleware when metrics are on; off,
+// h is served as is (no cost).
+func instrumented(instrument func(http.Handler) http.Handler, h http.Handler) http.Handler {
+	if instrument == nil {
+		return h
+	}
+	return instrument(h)
+}
+
+// serveMetrics serves the metrics listener in the background and returns
+// the function that stops it (the main server has stopped by then; a scrape
+// in flight gets a moment to finish).
+func serveMetrics(srv *http.Server, ln net.Listener, withToken bool, logf func(string, ...any)) func() {
+	auth := "no token (loopback only)"
+	if withToken {
+		auth = "bearer token required"
+	}
+	logf("metrics listening on %s (/metrics, %s)", ln.Addr(), auth)
+	if metricsListening != nil {
+		metricsListening(ln.Addr())
+	}
+	served := make(chan struct{})
+	go func() {
+		defer close(served)
+		if err := srv.Serve(ln); err != nil && !errors.Is(err, http.ErrServerClosed) {
+			logf("metrics server: %v", err)
+		}
+	}()
+	return func() {
+		ctx, cancel := context.WithTimeout(context.Background(), 2*time.Second)
+		defer cancel()
+		if err := srv.Shutdown(ctx); err != nil {
+			srv.Close()
+		}
+		<-served
+		logf("metrics server stopped")
 	}
 }
 

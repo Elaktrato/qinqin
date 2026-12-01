@@ -24,6 +24,7 @@ import (
 
 	"qinqin/internal/backup"
 	"qinqin/internal/db"
+	"qinqin/internal/metrics"
 )
 
 // Runner makes off-site backups and restore tests, one job at a time.
@@ -77,6 +78,7 @@ type Job struct {
 	ready   *Ready
 	release func()
 	once    sync.Once
+	started time.Time
 }
 
 // Running reports whether a job is running.
@@ -136,7 +138,7 @@ func (r *Runner) Begin(ctx context.Context, kind, trigger string, by int64) (*Jo
 		unlock()
 		return nil, err
 	}
-	return &Job{r: r, ID: id, kind: kind, trigger: trigger, ready: ready, release: func() { release(); unlock() }}, nil
+	return &Job{r: r, ID: id, kind: kind, trigger: trigger, ready: ready, release: func() { release(); unlock() }, started: time.Now()}, nil
 }
 
 // Abandon ends a job that will not run (its goroutine was refused).
@@ -147,6 +149,9 @@ func (j *Job) finish(err error, object string, bytes int64) {
 		status, code := StatusOK, ""
 		if err != nil {
 			status, code = StatusFailed, CodeOf(err)
+		}
+		if j.kind == KindBackup {
+			metrics.BackupFinished("offsite", err == nil, time.Since(j.started))
 		}
 		if ferr := j.r.Store.finishRun(j.ID, status, code, object, bytes); ferr != nil {
 			j.r.logf("off-site backup: %v", ferr)

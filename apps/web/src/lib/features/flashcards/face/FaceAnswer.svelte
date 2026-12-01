@@ -45,7 +45,7 @@
 	}
 	.face-answer :global(.fa-word) {
 		font-family: var(--font-hanzi);
-		font-size: 2.5rem;
+		font-size: calc(2.5rem * min(var(--study-scale, 1), 1.5));
 		font-weight: var(--weight-regular);
 		line-height: var(--line-tight);
 	}

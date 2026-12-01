@@ -6,6 +6,8 @@ import (
 	"errors"
 	"sync"
 	"time"
+
+	"qinqin/internal/metrics"
 )
 
 // HourlyLimit is the number of provider calls a user may make per rolling
@@ -142,6 +144,7 @@ func (l *Limiter) Record(ctx context.Context, c Call) error {
 	if c.Provider == "" {
 		c.Provider = "anthropic"
 	}
+	metrics.AICall(c.Provider, c.OK)
 	_, err := l.DB.ExecContext(ctx, `INSERT INTO ai_calls (user_id, kind, model, provider, ok, input_tokens, output_tokens, at)
 		VALUES (?, ?, ?, ?, ?, ?, ?, ?)`, c.UserID, c.Kind, c.Model, c.Provider, ok, c.Usage.InputTokens, c.Usage.OutputTokens, stamp(l.now()))
 	return err

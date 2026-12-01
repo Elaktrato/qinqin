@@ -515,6 +515,31 @@ The 57 new keys of translation exercises (`practice.translation.*`, `activity.so
 - R1 only: `source.courseLine` „Aus dem Kurs „{course}““ (an English title in quotes).
 - Glossary: model translation = „Musterübersetzung“; the self-grade pair „Hatte ich richtig“ / „Noch nicht“.
 
+## Reading settings (2026-12-01, #234)
+
+The 31 new keys of Settings → Appearance → Reading (`settings.appearance.reading.*`, `uiSize`, `studySize`, `size`,
+`latinFont`, `lineSpacing`, `letterSpacing`, `wordSpacing`, `textSpacing`, `contrast`, `readingRuler`,
+`preview.translation`), read by two native-German teacher agents (R1, R2). Applied:
+
+- Agreed by both: `reading.hint` „Abstände im Text“ (bare „Abstände“ is the layout setting on the same tab);
+  `size.percent` „{percent} %“ with a non-breaking space; `latinFont.legend` „Schriftart für lateinische Buchstaben“
+  (parallel to the hanzi font, no „Schriftart … Schrift“); `latinFont.system` names the device's installed copy;
+  spacing options „Normal / Groß / Größer“ and line spacing „Normal / Größer / Am größten“ (a lone „Weiter“ reads as
+  Continue); `letterSpacing.legend` „Buchstabenabstand“ („Zeichen“ means hanzi and kana here); `textSpacing.hint`
+  („… behält seine Abstände“); `contrast.system` „Wie auf dem Gerät“; `readingRuler.hint` „hebt … hervor“ (never
+  „markiert“: that is the reader's highlight) and „an der angetippten Stelle“.
+- Both changed `studySize.legend` to the glossary's Lernsprache: R2's „Textgröße der Lernsprache“ (R1: „in der“).
+  `latinFont.system`: R2's „Auf diesem Server ist die Schriftart nicht installiert, …“. `readingRuler.hint`: R2's
+  „Streifen“ (a „Band“ is also a volume), R1's „unter dem Mauszeiger“.
+- R1 only: `contrast.hint` („Bei hohem Kontrast wird … verwendet“, not a setting as the subject of „zeigt“),
+  `contrast.active` („ist aktiv“, „dein gewähltes Design“).
+- Glossary: a section „Reading settings (#234)“.
+- Sources page (second round, two more agents): `sources.fonts.notice` reworded in English for the Latin packs („the
+  hanzi and kanji packs here“); German „die hier aufgeführten Hanzi- und Kanji-Pakete, sofern eines installiert ist“
+  and „Jedes dieser Pakete“ (both: „hier, wo“ read as a place; the reading fonts must not be included), R2's
+  „jeweils“ and „ihre Lizenz“. New `sources.fonts.readingNotice`: „Leseschriften für lateinischen Text“ (both: no
+  „Schriften … Schrift“), R2's „Originaldateien“.
+
 ## Storage overview (2026-12-01, #310)
 
 The 67 new keys of the storage overview (`admin.storage.*`, `settings.admin.storage`, two audit actions), read by two
@@ -555,6 +580,24 @@ The 4 new keys of the reader's writing direction (`reader.display.writing`, `.ho
   visible after switching to Waagerecht; „im Original“ keeps it true and says why vertical was chosen.
 - `writing`, `horizontal`, `vertical` (both): fine as they are; the pair Waagerecht/Senkrecht kept.
 - Glossary: a section „Vertical text (#150)“.
+
+## Updates from Settings (2026-12-01, #153, #155)
+
+The 94 new keys of applying an update (`admin.update.apply.*`, four audit actions, seven `apiError.*`), read by two
+native-German teacher agents (R1, R2). Applied (builder's decisions):
+
+- Agreed by both: `waiting` as a status line („Version {version} wird gestartet. …“, not the order „Warte, bis …“);
+  „Anbieter“ → „Update-Dienst“ / „der Dienst“ in every provider string (Anbieter is the AI provider); `manual.image`
+  and `rollback.image` with the object „den Stack neu bereitstellen“ and „die Option „Re-pull image““;
+  `manual.check` without a sentence-initial „Sie“ after the colon (R2's form); `backup.needed` („muss … vorliegen“,
+  R1); `rollback.restoreAny` (R2's relative clause, no „deine“); `oneWay` (R1's form); `blocked.imagePinned`
+  („an einen festen Tag gebunden“); `problem.insecureUrl` („unverschlüsseltes HTTP an eine öffentliche Adresse“).
+- One reviewer, applied: `state.sent` („die neue Version steht noch aus“, R2), `log.deletedUser` („ein gelöschtes
+  Admin-Konto“, R2), `back`, `backup.none`, `composeNote` („Das Update tauscht nur das Image aus“), `notWritable`
+  and `badDir` („Agentenverzeichnis“), `blockedUrl` („nicht erlaubte Adresse“) (R1/R2 nits).
+- Fixed before the review: `error.backupRequired` said „ohne zu aktualisieren“ (not to update at all); now „ohne
+  Sicherung zu aktualisieren“.
+- Glossary: a section „Updates from Settings (#153, #155)“.
 
 ## Upload intake (2026-12-01, #324)
 

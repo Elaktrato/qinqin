@@ -5,7 +5,7 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## #233 — off-site backups (contract 75)
+## #233 — off-site backups (contract 80)
 
 - **New folder `offsite-backup/`** (README, fixture `offsite-backup.json`): scheduled whole-server backups encrypted with
   age to a key only the administrator's passphrase opens, stored on S3-compatible storage, a WebDAV folder or
@@ -21,6 +21,38 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   `offsite_backup_restore_tested`. **Mail kind** `offsite_failed`.
 - Stored data: migration 071 (`offsite_backup_settings`, `offsite_backup_runs`); server tables, in the server backup,
   never in a personal export.
+
+## #153 + #155 — apply an update from Settings (contract 79)
+
+- **New folder `updates/`** (README, fixture `apply.json`): the deployment providers (`manual` by default,
+  `portainer`, `watchtower`, `agent`), configured only through the environment or files, never shown (an
+  administrator sees `{kind, configured, problem?, allowPrivate}`); the outbound rules; the image tag
+  (`QINQIN_IMAGE`) and its pinning; the apply sequence; the attempt log (migration 072, newest 50 kept); the host
+  agent's `request.json` and `status.json`; the reseed after an update.
+- **New routes** (administrators; anonymous 401, non-admin 403; never a token; never cached offline):
+  `GET /api/admin/update/apply`, `POST /api/admin/update/apply` (re-authentication; 202), `POST
+  /api/admin/update/provider/test` (asks the provider for nothing), `POST /api/admin/update/seed` (202).
+- **New error codes**: `confirm_required` (422), `update_unavailable` (409, `reason`), `update_running` (409),
+  `backup_required` (409, `backup`), `provider_failed` (502, `reason`, `attemptId`), `nothing_to_seed` (409),
+  `seed_running` (409).
+- **Audit**: new actions `update_requested`, `update_failed`, `update_completed`, `packs_reseeded`; the detail
+  vocabulary gains `provider`, `backupSkipped`, `reason` and `db`; `server_backup_created` now carries `db`.
+- **The release check is off** on a fresh instance and after the upgrade, unless an administrator had switched it
+  on themselves (`GET /api/admin/update` answers `check.state: "disabled"` until then).
+
+## #234 — reading settings (contract 78)
+
+- **`themes/appearance.json`**: the `appearance` row gains the reading settings `latinFont` (`default`, `legible`,
+  `dyslexic`), `uiSize` (100, 115, 130, 150) and `studySize` (100–200), snapped to the nearest; `lineSpacing`,
+  `letterSpacing`, `wordSpacing`, `contrast` (`system`, `standard`, `high`) and `readingRuler`, each parsed on its own
+  (defaults, adjustments, parse, write cases). **Resolve** takes the device's contrast preference (`prefersMore`):
+  `high`, or `system` on a device that prefers more contrast, paints the high-contrast theme of the slot's scheme.
+- **`themes/themes-api.json`**: the built-in `qinqin` pack gains `qinqin-contrast-light` and `qinqin-contrast-dark`
+  (every text colour and accent at 7:1).
+- **`fonts/`**: `faces.json` takes the faces `legible` and `dyslexic` with the new script `Latn` (only together;
+  otherwise `bad-script`; `faces-valid.json`, `faces-invalid.json`); `GET /api/fonts` orders them after `kai` and `Latn`
+  after `Jpan`. Whole-file packs: each slice one upstream WOFF2 unchanged. The packs `atkinson-hyperlegible` and
+  `opendyslexic` are committed and installed by `qinqin serve` when absent.
 
 ## #323 — the permission table and the authorization matrix (contract 77)
 

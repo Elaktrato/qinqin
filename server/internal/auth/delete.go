@@ -204,6 +204,9 @@ var keptTables = []UserTable{
 	// The audit log keeps its rows; the user's name in them is replaced
 	// (see DeleteUser).
 	{Name: "auth_audit", Columns: []string{"actor_id", "target_id"}, Export: ExportSkip, ExportReason: skipSecurity, Restore: RestoreKeep},
+	// The update log (#153, #155) keeps its rows; who asked becomes nobody.
+	{Name: "update_attempts", Columns: []string{"actor_id"}, Statements: []string{`UPDATE update_attempts SET actor_id = NULL WHERE actor_id = ?1`},
+		Export: ExportSkip, ExportReason: "server log", Restore: RestoreKeep},
 }
 
 // UserDirs are the per-user directories under the data directory that the
