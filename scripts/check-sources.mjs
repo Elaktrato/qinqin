@@ -38,6 +38,11 @@
 //      under apps/web/src/lib/features/practice/lookAlikes/data and the JLPT word lists
 //      under scripts/jlpt-words) state license "CC-BY-4.0" (Starter lists also carry
 //      the credit) and have a NOTICE beside them; there is no CC0 exception (LICENSING.md).
+//   j. every font pack under plugins/data (type font; #234's Latin reading faces)
+//      ships LICENSE, the SIL Open Font License 1.1, and the copyright notice at its
+//      head (oflCopyright: the text before "This Font Software is licensed", white
+//      space collapsed) is quoted verbatim in docs/sources.md and in the manifest's
+//      attribution.
 //   h. the images packs (#216; only when scripts/images/pins.json exists): each has its committed
 //      mapping, and docs/sources.md names the pack, its pinned version and its licence.
 //
@@ -45,6 +50,7 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { oflCopyright } from './fonts/faces.mjs';
 
 /** Packs whose content the qinqin project writes: CC BY 4.0, credited "qinqin contributors, CC BY 4.0". */
 export const PROJECT_PACKS = ['zh-grammar', 'ja-grammar', 'ja-lemma', 'zh-course', 'ja-course', 'qinqin', 'qinqin-extras'];
@@ -415,11 +421,37 @@ function namedWithLicence(root, doc, files, what) {
 /** fontProblems checks rule e for every bundled font file. */
 const fontProblems = (root, doc) => namedWithLicence(root, doc, fontFiles(root), 'bundled font');
 
+/** fontPackProblems checks rule j: fonts maps a committed font pack's id to [dir, manifest]. */
+function fontPackProblems(root, doc, fonts) {
+	const problems = [];
+	// A quote inside a Markdown table escapes its pipes (\|).
+	const flat = doc.replace(/\\\|/g, '|').replace(/\s+/g, ' ');
+	for (const [id, [rel, m]] of fonts) {
+		const lic = join(root, rel, 'LICENSE');
+		const text = existsSync(lic) ? readFileSync(lic, 'utf8') : '';
+		if (!/SIL OPEN FONT LICENSE Version 1\.1/.test(text)) {
+			problems.push(`${rel}: LICENSE must be the SIL Open Font License 1.1 (the upstream OFL.txt byte for byte) for font pack ${id}`);
+			continue;
+		}
+		const copyright = oflCopyright(text);
+		if (copyright === '') {
+			problems.push(`${rel}: LICENSE has no copyright notice before "This Font Software is licensed"`);
+			continue;
+		}
+		if (!flat.includes(copyright)) problems.push(`${rel}: docs/sources.md does not quote its copyright notice "${copyright}"`);
+		if (typeof m.attribution !== 'string' || !m.attribution.includes(copyright)) {
+			problems.push(`${rel}/manifest.json: the attribution does not carry its copyright notice "${copyright}"`);
+		}
+	}
+	return problems;
+}
+
 /** checkSources returns the list of problems under repo root `root`. */
 export function checkSources(root) {
 	const problems = [];
 	const bundled = new Map(); // manifest id -> dir (plugins/data)
 	const versions = new Map(); // manifest id -> version (plugins/data)
+	const fonts = new Map(); // manifest id -> [dir, manifest] of a font pack (plugins/data)
 	const known = new Set([...LOCAL_ONLY_PACKS, ...FETCHED_PACKS, ...GENERATED_PACKS]);
 
 	for (const base of ['plugins/data', 'plugins/samples', BUILTIN_THEMES]) {
@@ -443,6 +475,7 @@ export function checkSources(root) {
 				known.add(id);
 				if (base !== 'plugins/samples') bundled.set(id, rel);
 				if (base === 'plugins/data') versions.set(id, m.version);
+				if (base === 'plugins/data' && m.type === 'font') fonts.set(id, [rel, m]);
 			}
 			if (base === BUILTIN_THEMES) {
 				const lic = join(root, rel, 'LICENSE');
@@ -497,6 +530,7 @@ export function checkSources(root) {
 	problems.push(...embeddedDataProblems(root));
 	problems.push(...imagesProblems(root, doc));
 	problems.push(...fontProblems(root, doc));
+	problems.push(...fontPackProblems(root, doc, fonts));
 	problems.push(...namedWithLicence(root, doc, iconFiles(root), 'vendored icon set'));
 	for (const id of docPackIds(doc)) {
 		if (!known.has(id)) {
