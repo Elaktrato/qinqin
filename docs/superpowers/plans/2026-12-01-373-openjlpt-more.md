@@ -23,7 +23,7 @@ OpenJLPT at the commit qinqin already pins (`0d1d3410bec90bd4098a7c72de820543cb4
 ## What
 
 1. **Word example sentences**: a new sentences pack `ja-sentences-openjlpt` (OpenJLPT's Tatoeba examples, up to two
-   per word, 13,718 sentences), each with its Tatoeba id as its credit, the kana reading from OpenJLPT's furigana only
+   per word, 13,718 sentences, 13,714 kept), each with its Tatoeba id as its credit, the kana reading from OpenJLPT's furigana only
    where OpenJLPT gives it, filed under the word by form **and reading**. Being a sentences pack, the sentences reach
    the entry page and the card kinds that read an entry's sentences: the sentence card (build the sentence: the word
    salad), the cloze card (fill the gap) and Read the sentence.
@@ -51,7 +51,11 @@ OpenJLPT at the commit qinqin already pins (`0d1d3410bec90bd4098a7c72de820543cb4
    pack's `tid` becomes optional (a credit may name the sentence alone).
 3. Ruling: a word group may carry a `reading`, and the import then resolves by form and reading
    (`BestWordReading`, as the level packs do) — OpenJLPT gives both; form alone would file 風 かぜ's sentences under
-   the usually-kana 振り — cost if wrong: a group without `reading` behaves as before.
+   the usually-kana 振り — cost if wrong: a group without `reading` behaves as before. Amended during execution:
+   the build names the JMdict word OpenJLPT means (its `jmdict_id`, else form and reading, `prepare-jlpt-words.mjs`'s
+   matching) as `jlpt-words` writes it (`listEntry`), with the bundled JMdict as a third input — OpenJLPT writes some
+   words in kana that JMdict writes in kanji (あびる → 浴びる); on a full seed the words with no entry fell from 165 to
+   11 meanings and from 148 to 7 sentence groups.
 4. Ruling: the reading is OpenJLPT's furigana only where OpenJLPT gives it, parsed by the grammar build's
    `readingFromFurigana` (`{漢字|かな}` → kana; refused when the base text is not the sentence or kanji stay
    unread); without it the reading is empty and qinqin's own furigana applies where it does today — never romaji
@@ -85,10 +89,10 @@ OpenJLPT at the commit qinqin already pins (`0d1d3410bec90bd4098a7c72de820543cb4
     the server serves on each summary `tags` = its own, then those of the installed lessons teaching the same point —
     this is how the tags "strengthen" the links without copying them into the CC BY pack — cost if wrong: a summary
     field whose meaning changes.
-11. Ruling: `sameAs` links are not changed by the tags — `overlaps.tsv` stays the curated source; the build reports
-    the linked pairs whose OpenJLPT point and partner share no tag only as a review aid (ja-grammar has no tags, so
-    there is nothing to compare automatically); a test checks the built pack differs from the committed one only by
-    `tags` — cost if wrong: none (no link moves).
+11. Ruling: `sameAs` links are not changed by the tags — `overlaps.tsv` stays the curated source (ja-grammar has no
+    tags, so nothing compares automatically; the tags reach ja-grammar's lessons through the links instead); the
+    rebuilt pack was checked to differ from the committed one only by `tags` (526 lessons, 328 links as before) —
+    cost if wrong: none (no link moves).
 12. Ruling: tag labels are qinqin's own words in the catalogues (`grammar.tag.<id>`, en/de/ja, reviewed), an unknown
     tag shows its id with spaces — the 70 ids are single English words, the labels are translations — cost if wrong:
     70 strings to re-review.
@@ -101,6 +105,16 @@ OpenJLPT at the commit qinqin already pins (`0d1d3410bec90bd4098a7c72de820543cb4
     `scripts/prepare-level-packs.mjs` already pins (`OPENJLPT_SHA256`), refuses other input, never runs anything from
     the checkout, and `--check` compares byte for byte; the grammar build adds `tags` from the pinned grammar files —
     cost if wrong: a re-pin edits the pins by hand.
+16. Ruling: sentences the teacher review finds wrong or unsuitable are left out by Tatoeba id
+    (`scripts/openjlpt-words/skip.tsv`, CC BY 4.0, ids and reasons only), never edited — both teacher agents flagged
+    the four (a translation that teaches a wrong meaning of しょうがない, an aphorism, a slangy long sentence, a rare
+    sense of 通り); the build refuses a stale line — cost if wrong: four sentences fewer.
+17. Ruling: a translation prompt takes one row per Tatoeba id whole, the credited copy first — `MIN()` per column could
+    pair OpenJLPT's English (another translation) with the Tatoeba pack's translator — cost if wrong: none (a query).
+18. Ruling: Waller's short meanings ship as the issue asks, although the teacher sample found about 7 of 30 incomplete
+    or dated ("うまい: delicious" with a 上手い example) — both reviewers: fit to ship with JMdict one tap away; the
+    readings had no error in about 95 checked — cost if wrong: the rule's folding is one place (`DisplaySenses`, both
+    clients) and a learner can hide the dictionary; a larger review is Local follow-up 5.
 
 ## Tasks
 
@@ -122,8 +136,43 @@ OpenJLPT at the commit qinqin already pins (`0d1d3410bec90bd4098a7c72de820543cb4
 2. A phone (and the Android shell): a Japanese card's back and the reader popup with the short meaning and "more";
    the Grammar topic filter at 360 px.
 3. Optional: owners for the OpenJLPT sentences from a Tatoeba export (downloads.tatoeba.org is not reachable here).
-4. Report upstream if the teacher review finds wrong furigana or meanings (none of OpenJLPT's text is changed).
+4. Report upstream (OpenJLPT, Tatoeba): the sample's glosses うまい, 通り, 自身, 還元, 担う, 改札, 揃い (incomplete,
+   dated or not the examples' sense) and translations 今年 #171289, サボる #98198, しょうがない #172502 (left out), 日時
+   #185314; the sentences left out (`skip.tsv`).
+5. A larger teacher or owner review of the short meanings (the sample of 30 found about one in four weak); if the rate
+   holds, consider not folding JMdict behind them on cards.
+6. qinqin's own furigana on sentences without OpenJLPT's reading (the sample: 金色 きんいろ, 奴等 やつら, 行われた
+   おこなわれた, １足 いっそく, 考えだした) — a check of the reader's furigana, outside this issue.
 
 ## Execution record
 
-(filled in as the tasks land)
+- **Input**: OpenJLPT fetched from GitHub at `0d1d3410bec90bd4098a7c72de820543cb4f707c` into the scratchpad (never
+  committed); the existing grammar build reproduced its pack byte for byte from it before any change; the vocabulary
+  files match `OPENJLPT_SHA256`.
+- **Build** (`node scripts/build-openjlpt-words.mjs --openjlpt <dir>`, then `--check`: current): 7,811 words (N5 674,
+  N4 630, N3 1,659, N2 1,778, N1 3,070 = OpenJLPT's `meta.json`), 7,245 with examples; `ja-sentences-openjlpt` 13,714
+  sentences under 7,244 words (4 left out), 10,514 with OpenJLPT's furigana as the reading (every furigana given
+  parsed); `ja-glosses-openjlpt` 7,811 lines; filed under JMdict words 7,797 by `jmdict_id`, 1 by form and reading, 13
+  as OpenJLPT writes them. Grammar: 526 lessons tagged (1–3 tags, all 70 of OpenJLPT's vocabulary), the rebuilt pack
+  differs from the committed one only by `tags` (sameAs 328 unchanged). Byte-identical on a re-run.
+- **Seed** (the built binary in the scratchpad, `--packs` with jmdict, both new packs, ja-sentences-tatoeba and the two
+  Japanese grammar packs): `ja-glosses-openjlpt dictionary 7687 entries, 7763 senses (11 words with no dictionary
+  entry skipped)`; `ja-sentences-openjlpt sentences 7 unknown words skipped`; the glosses import after JMdict
+  although they sort before it. A third seed wrote nothing (row counts and `max(updated_at)` of senses, sentences and
+  entries unchanged). 1,874 (entry, Tatoeba id) pairs are given by both sentence packs; the API lists each once.
+- **Test first**: the build tests (`build-openjlpt-words.test.mjs`, the grammar build's tag cases, the skip list and
+  the JMdict filing) failed before the code; Go `TestGroupReadingPicksTheWordWithThatReading`,
+  `TestSentenceIDAloneIsACredit`, `TestSameTatoebaSentenceShowsOnce`, `TestGlosses*`, `TestSeedOrderIsPinned` (the
+  glosses pack), the four `senses/display.json` cases (Go and web), `TestListGlossesWithAShortSense`,
+  `TestExampleRequestKeepsGlossesFoldedBehindAShortSense`, `TestTags`, `TestTagsFollowTheSamePoint`,
+  `TestTatoebaPromptPrefersTheCreditedCopy`, web `browse.test.ts` (topic filter), `entryDisplay.test.ts` (short
+  sense, hidden dictionary, chip) and `SentenceCredit.dom.test.ts` failed first. Written after the code: the bundled
+  pack tests (counts of the committed packs), `cardView.test.ts`'s short-meaning case (it passed at once: the card
+  uses the shared rule), `topics.test.ts`, the `GrammarBrowse`/`LessonView` DOM tests and the phone-width spec.
+- **Reviews**: two native-German and two native-Japanese teacher agents (`claude -p --effort high --tools ""`) on the
+  73 new strings — applied as recorded in `docs/i18n/{de,ja}/REVIEW.md` (de: Satzthema, Hervorhebung, Ausmaß,
+  Hinzufügung, Bereich, Einschränkung (nur), Tendenz, Erinnern; ja: 可能, 動作の完了, やり方, 時間, 丁寧な表現, 付加; not
+  applied: ja 分類 for トピック and the 希望/願望 swap, de Demonstrativa and the Anschein hint); two native-Japanese
+  teacher agents on a 30-word sample of the sentences, readings and short meanings: readings without error, both "fit
+  to ship", four sentences left out (Ruling 16), the rest in Local follow-up 4–6.
+- **Gates**: see the report below.
