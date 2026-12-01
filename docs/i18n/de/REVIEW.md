@@ -562,3 +562,19 @@ One new key, `apiError.uploadTimeout` (an upload stopped for taking too long), r
 agents. Both kept „Der Upload hat zu lange gedauert und wurde abgebrochen. Versuch es mit einer schnelleren
 Verbindung noch einmal.“ (glossary „der Upload“, the catalogue's „Versuch es … noch einmal“; plain „Verbindung“
 reads as the device's network link). Nothing changed.
+
+## Character origins (2026-12-01, #230)
+
+The 21 new keys of the character origin (`entry.origin.*`, `sources.origins.*`, `sources.error.origins`,
+`packs.type.origins`, `packs.uninstall.origins`), read by two native-German teacher agents (R1, R2). Applied:
+
+- Both, should-fix: `kind.ideogrammicCompound` „Zusammengesetztes Ideogramm“ and `kind.phonoSemanticCompound`
+  „Laut-Bedeutungs-Zeichen“ (the German terms name a kind of Zeichen, not a „Zusammensetzung“; the latter mirrors the
+  role labels Laut / Bedeutung); `packs.uninstall.origins` (no plural „Zeichenherkünfte“, „bleiben erhalten“, „die
+  mitgelieferten Pakete neu“); `sources.origins.notice` („Jede Erklärung … verlinkt auf …“, R1's form).
+- Both, nit: `otherLanguage` „Aus dem Wiktionary-Eintrag, Abschnitt {language}.“ (not readable as the entry for the
+  word „Chinesisch“, and no declension of the placeholder).
+- Decided: `kind.phoneticLoan` „Lehnzeichen“ (R1; R2 offered „Lautentlehnung“ as a nit): it names a kind of character
+  like the others. `shownFor` „Gezeigt wird die Herkunft der Form {char}.“ (R1's clearer form over R2's „Bezieht sich
+  auf …“). `role.part` stays „Teil“ (R2: „Bestandteil“ is too long for the small label; R1's nit not applied).
+- Glossary: the six categories, the roles, Zeichenherkunft without a plural.

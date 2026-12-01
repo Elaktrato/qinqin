@@ -374,3 +374,13 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font/licence names stay as they are. Pu
 | Writing direction (reader Display) | 文字列の方向 | as Word; not 文字の向き (rotating single characters), 書字方向 or 組方向 (jargon) |
 | Horizontal / Vertical | 横書き / 縦書き | never 横方向 / 縦方向; no 「（上から下）」 after 縦書き |
 | This book is set vertically | この本は縦書きで組まれています。 | 組む is the publishing word |
+
+## Character origins (#230)
+
+| English | Japanese | Note |
+|---|---|---|
+| character origin (glyph origin) | 字源 | |
+| the six categories (六書) | 象形 / 指事 / 会意 / 形声 / 仮借 / 転注 | bare terms, as kanji dictionaries use them |
+| simplified form / other origin | 簡略化された字形 / その他の成り立ち | not 簡体字: the label also shows on Japanese kanji |
+| component roles (meaning, sound, part) | 意符 / 音符 / 部品 | always as a set; the list is 部品 |
+| another form (traditional/simplified) | 別の字体 | |

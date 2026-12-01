@@ -79,23 +79,7 @@ func entryCharacters(ctx context.Context, sqlDB *sql.DB, e *lexicon.Entry) ([]en
 	resolved := make([]resolvedCharacter, 0, len(forms))
 	seenEntries := map[int64]bool{}
 	for _, form := range forms {
-		// ByForm orders candidates by id; the first is the fallback, but a
-		// candidate whose own first form is the rune wins (Best's rule).
-		var picked *lexicon.Entry
-		for i := range byForm[form] {
-			candidate := &byForm[form][i]
-			if candidate.Kind != "character" {
-				continue
-			}
-			if picked == nil {
-				picked = candidate
-			}
-			if candidate.Headword() == form ||
-				(len(candidate.Forms) > 0 && candidate.Forms[0].Text == form) {
-				picked = candidate
-				break
-			}
-		}
+		picked := pickCharacter(byForm[form], form)
 		if picked == nil || seenEntries[picked.ID] {
 			continue
 		}
@@ -167,4 +151,25 @@ func firstEntryGloss(e lexicon.Entry) string {
 func strokesOf(e lexicon.Entry) int {
 	n, _ := strconv.Atoi(strings.TrimSpace(e.Attrs["strokes"]))
 	return n
+}
+
+// pickCharacter is the character entry among candidates (ByForm's, ordered
+// by id) that writes form: the first character entry is the fallback, but a
+// candidate whose own first form is form wins (lexicon.Best's own-character
+// rule). nil when no candidate is a character entry.
+func pickCharacter(candidates []lexicon.Entry, form string) *lexicon.Entry {
+	var picked *lexicon.Entry
+	for i := range candidates {
+		candidate := &candidates[i]
+		if candidate.Kind != "character" {
+			continue
+		}
+		if picked == nil {
+			picked = candidate
+		}
+		if candidate.Headword() == form || (len(candidate.Forms) > 0 && candidate.Forms[0].Text == form) {
+			return candidate
+		}
+	}
+	return picked
 }

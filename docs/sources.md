@@ -377,7 +377,8 @@ Chinese extract is unpinned, present at the extract date once it is pinned.
   kaikki.org from the build container): `pin.json` ships a placeholder `licence.statement` that every command
   refuses until the owner records what kaikki.org's pages and Wiktionary's licensing page state.
 - **Attribution.** Wikimedia's terms of use accept a link to the page, whose history lists its authors. Every origin
-  is shown with "Wiktionary" linked to `https://en.wiktionary.org/wiki/<character>#Chinese` (contract rule); the
+  is shown (entry page and course card, #230) with "Wiktionary" linked to
+  `https://en.wiktionary.org/wiki/<character>#Chinese` and its licence (contract rule); the
   Sources page shows the manifest notice (Wiktionary, kaikki.org, wiktextract, the extract date, CC BY-SA 4.0, "may
   contain errors"); `ATTRIBUTION.md` records the extract, its SHA-256, the licence check and the changes. wiktextract's
   README asks that kaikki.org be linked and the LREC 2022 paper cited in academic work: the notice links both
