@@ -69,14 +69,15 @@ func TestPackSentenceCarriesItsCredit(t *testing.T) {
 	}
 }
 
-// A sentence id without its translation's id is a malformed pack, and so is
-// the old shape (credits in a separate map, none on the sentence).
+// A translation's owner without the translation's id is a malformed pack, and
+// so is the old shape (credits in a separate map, none on the sentence). A
+// sentence id alone is a credit (#373: OpenJLPT gives no translation id).
 func TestPackCreditsMustBeOnTheSentence(t *testing.T) {
 	lang.Register(lang.Zh{})
 	sqlDB := dbtest.Open(t)
 	seedWords(t, sqlDB)
 	for name, bad := range map[string]string{
-		"no translation id": `{"entries":[{"word":"你好","sentences":[{"id":7,"hanzi":"你好。","translation":"Hi.","by":"x"}]}]}`,
+		"translation owner without its id": `{"entries":[{"word":"你好","sentences":[{"id":7,"hanzi":"你好。","translation":"Hi.","by":"x","tby":"y"}]}]}`,
 		"old credits map":   `{"entries":[{"word":"你好","sentences":[{"id":7,"hanzi":"你好。","translation":"Hi."}]}],"credits":{"7":{"by":"x","tid":8,"tby":"y"}}}`,
 	} {
 		if _, err := sentences.ImportPack(context.Background(), sqlDB, buildPack(t, "mini", bad)); err == nil {
