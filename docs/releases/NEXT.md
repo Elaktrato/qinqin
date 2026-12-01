@@ -27,6 +27,12 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 - **Wiktionary converter** (#202, maintainers): `server/tools/wiktionary` turns kaikki.org extracts of English
   Wiktionary into packs: the character origins for #230 (`han-origins-wiktionary`, CC BY-SA 4.0, generated once the
   owner pins the Chinese extract) and, for local use, a dictionary from any language. The origin record is contract 71.
+
+  owner pins the Chinese extract) and, for local use, a dictionary from any language. The origin record is contract 74.
+- **A toolbar panel for the browser add-on** (#372): click the add-on's button for the lookup workspace, a big
+  **Look up words** On/Off switch for every page (remembered after a restart; the button is dimmed while off), the
+  trigger key, and Settings, Search (on your server, in a new tab) and Help. It says when the add-on is not set up.
+  The add-on's pages now use the browser's language (English, German, Japanese). Contract 77 (`addon/`).
 - **Find a character by drawing it** (#70): Search → Draw a character, in any stroke order; results follow every stroke
   and open the entry. Dictation cards can be answered by hand (**Write by hand**). New public route
   `GET /api/stroke-shapes?language=` (contract 68).

@@ -31,8 +31,29 @@ the add-on**: a hover is not an action. A sentence saved from a page has **no so
 book place); the page's address, title and other text are never sent.
 
 The content script never reads the stored settings (they hold the token): it asks the add-on's background whether
-the add-on is set up and for the trigger key (`pageSettings`, below), and the background sends every tab that much,
-and only that, when the settings change. The token lives in the add-on's storage and its frame page only.
+the add-on is set up, whether lookups are switched on and for the trigger key (`pageSettings`, below), and the
+background sends every tab that much, and only that, when the settings or the switch change. The token lives in the
+add-on's storage and its frame, options and toolbar panel pages only; no page shows it except the options page's
+token field.
+
+## The stored state and the toolbar panel (#372)
+
+The add-on keeps two items in `storage.local`:
+
+- `settings`: `{server, token, workspaceId, trigger}` (read leniently, member by member, `readSettings`), written
+  whole by the options page and merged (`workspaceId` only) by the toolbar panel.
+- `enabled`: the toolbar panel's on/off switch. Only `false` is off; anything else, or nothing stored, is on. It is
+  apart from `settings` so the options page's save keeps it and a pause reloads no frame. It survives restarts.
+
+The **toolbar panel** (`popup.html`, the manifest's `action.default_popup`, Chromium and Firefox) reads both items,
+checks the token with `GET /api/workspaces` (the options page's check), and writes the switch and the workspace. It
+sends no runtime message: the background sees both changes in storage, pushes `pageSettings` to every tab, and paints
+the toolbar icon (the add-on's icon when on, a dimmed copy when off) at every start of the background and on every
+change of `enabled`. The panel shows "not set up" while the server or the token is missing, the server refuses the
+token (401) or the token is limited to one workspace, or the token has no workspace; it never renders the token.
+
+The content script looks up only while `configured` **and** `enabled`. When a push turns either off, it closes an open
+popup (`close`) and stops; when a push turns them on, it looks up again without a reload.
 
 ## The origins (`origins.json`)
 
@@ -88,8 +109,9 @@ over `runtime.sendMessage`, which no web page can call:
   browser names one, in the tab that registered it. On `false` the frame closes the port and does nothing more: no
   settings read, no token, no session, no answer.
 - `{"qinqin": 1, "type": "pageSettings"}`, from the content script: `{"qinqin": 1, "type": "pageSettings",
-  "configured": <bool>, "trigger": "shift"|"alt"|"ctrl"|"none"}`. The background sends the same message to every
-  tab when the settings change.
+  "configured": <bool>, "enabled": <bool>, "trigger": "shift"|"alt"|"ctrl"|"none"}`. The background sends the same
+  message to every tab when the settings or the `enabled` switch change. A message without `enabled` (a background
+  older than #372) reads as on; an `enabled` that is not a boolean makes the message invalid.
 
 A key is `^[0-9a-f]{32}$`; any other message is not the background's and gets no answer. Chromium also marks the
 web-accessible resources `use_dynamic_url`, so a page cannot load `frame.html` by the add-on's published id at all
