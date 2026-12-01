@@ -220,6 +220,7 @@ func (s *server) handleJournalTranscribe(w http.ResponseWriter, r *http.Request)
 		WorkspaceID int64  `json:"workspaceId"`
 		PhotoID     string `json:"photoId"`
 		Engine      string `json:"engine"`
+		Layout      string `json:"layout"` // "", "horizontal" or "vertical" (#152)
 	}
 	if json.Unmarshal(body, &req) != nil || req.PhotoID == "" || len(req.PhotoID) > 64 || (req.Engine != "ai" && req.Engine != "offline") {
 		writeError(w, http.StatusBadRequest, "bad_request", "Malformed request body.")
@@ -227,6 +228,11 @@ func (s *server) handleJournalTranscribe(w http.ResponseWriter, r *http.Request)
 	}
 	t, ok := s.journalTarget(w, r, u.ID, req.WorkspaceID)
 	if !ok {
+		return
+	}
+	// Vertical Japanese is an offline model; the AI reads either direction.
+	if !journal.ValidLayout(t.language, req.Layout) || (req.Layout == journal.LayoutVertical && req.Engine != "offline") {
+		writeError(w, http.StatusBadRequest, "bad_request", "layout must be \"horizontal\", or \"vertical\" for offline reading in a Japanese workspace.")
 		return
 	}
 	ph, jpegData, err := s.photos().Get(r.Context(), u.ID, req.PhotoID)
@@ -263,9 +269,16 @@ func (s *server) handleJournalTranscribe(w http.ResponseWriter, r *http.Request)
 		writeError(w, http.StatusConflict, "ocr_unavailable", "Offline reading is not installed on this server.")
 		return
 	}
-	langs := journal.OCRLanguages(t.language)
+	langs := journal.OCRModels(t.language, req.Layout)
+	modelFor := ai.LanguageName(t.language)
+	if req.Layout == journal.LayoutVertical {
+		modelFor = "vertical " + modelFor
+	}
+	languageMissing := func() {
+		writeError(w, http.StatusConflict, "ocr_language_missing", "Offline reading has no model for "+modelFor+".")
+	}
 	if !s.ocr.HasLanguages(langs) {
-		writeError(w, http.StatusConflict, "ocr_language_missing", "Offline reading has no model for "+ai.LanguageName(t.language)+".")
+		languageMissing()
 		return
 	}
 	usedAt := time.Now()
@@ -285,7 +298,7 @@ func (s *server) handleJournalTranscribe(w http.ResponseWriter, r *http.Request)
 		writeError(w, http.StatusConflict, "ocr_unavailable", "Offline reading is not installed on this server.")
 		return
 	case errors.Is(err, journal.ErrOCRLanguageMissing):
-		writeError(w, http.StatusConflict, "ocr_language_missing", "Offline reading has no model for "+ai.LanguageName(t.language)+".")
+		languageMissing()
 		return
 	case err != nil:
 		if r.Context().Err() == nil {

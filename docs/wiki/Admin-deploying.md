@@ -75,7 +75,7 @@ Every `v*` tag also gets a **GitHub Release** on the repository's Releases page,
 
 The published image is the full build:
 
-- Tesseract OCR with the Chinese, Japanese and English models (about +193 MB), for reading journal photos offline.
+- Tesseract OCR with the Chinese, Japanese (horizontal and vertical) and English models (about +196 MB), for reading journal photos offline.
 - The Kanji alive example-word audio (about +70 MB, 10,156 Japanese clips, CC BY 4.0).
 - The stroke-order data pack (`/opt/qinqin/strokes`, about 13 MB). It is a pack, not part of the web app, whose build shrank from about 50 MB to about 3 MB.
 - The Japanese stroke-order pack (`/opt/qinqin/kanjivg`, about 7 MB, KanjiVG, CC BY-SA 3.0), cloned at image build from a pinned commit; `--build-arg WITH_KANJIVG=0` leaves it out (the kana Write mode then stays hidden).

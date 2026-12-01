@@ -54,7 +54,8 @@ export async function keepPhotoAlive(photoId: string): Promise<void> {
 export function transcribe(
 	workspaceId: number,
 	photoId: string,
-	engine: 'ai' | 'offline'
+	engine: 'ai' | 'offline',
+	layout?: 'vertical'
 ): Promise<{ text: string; engine: string; unreadable: boolean }> {
-	return api('/api/journal/transcribe', { body: { workspaceId, photoId, engine } });
+	return api('/api/journal/transcribe', { body: { workspaceId, photoId, engine, ...(layout ? { layout } : {}) } });
 }

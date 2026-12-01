@@ -592,3 +592,14 @@ The 21 new keys of the add-on's toolbar panel (`reader.addon.popup.*`), read by 
 - Not applied: R2's question whether `notSetUp.missing` should ask to choose a workspace (it stays: the panel shows
   this state also when the token has no workspace, and the options page saves only with a workspace).
 - Glossary: a section 「Browser add-on toolbar panel (#372)」.
+
+## Vertical Japanese in the photo import (2026-12-01, #152)
+
+The 3 new keys `journal.photo.vertical`, `journal.photo.verticalNote`, `journal.photo.verticalMissing` and the changed
+`journal.credit.tesseract` (adds `jpn_vert`), read by two native-Japanese teacher agents (A, B). Both: OK for
+`journal.photo.vertical` (縦書きの日本語) and the credit. Applied (builder's decisions):
+
+- `journal.photo.verticalNote` (both: 選びます fits picking an option, not a checkbox): 「…読み取るときにチェックを入れます。」
+  (B's form; A suggested 使います). Kept 「上から下へ、右から左へ」 (B: fine; A would drop the first へ).
+- `journal.photo.verticalMissing` (both: 「縦書きの日本語のモデル」 stacks の): 「縦書き日本語用のモデルがありません。」 (B's form;
+  A suggested 縦書き日本語のモデル).

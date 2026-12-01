@@ -24,6 +24,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   simplified character without its own origin shows its traditional form's. New pack type `origins` (uploadable),
   routes `GET /api/entries/{id}/origin` and `GET /api/origin-packs` (contract 75). The data pack is generated from
   Wiktionary on a maintainer's machine; until it is installed nothing is shown.
+
+- **Vertical Japanese in the journal's photo import** (#152): in a Japanese workspace, tick **Vertical Japanese**
+  before **Read offline** to read a page written top to bottom with Tesseract's `jpn_vert` model, which the image now
+  ships (3 MB, Apache-2.0, fetched and checksum-checked at build time). `POST /api/journal/transcribe` takes
+  `layout: "vertical"`; the capabilities answer gains `ocr.verticalReady`.
 - **Wiktionary converter** (#202, maintainers): `server/tools/wiktionary` turns kaikki.org extracts of English
   Wiktionary into packs: the character origins for #230 (`han-origins-wiktionary`, CC BY-SA 4.0, generated once the
   owner pins the Chinese extract) and, for local use, a dictionary from any language. The origin record is contract 71.
