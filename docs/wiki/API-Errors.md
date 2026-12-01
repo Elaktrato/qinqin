@@ -64,7 +64,7 @@ Every error body is JSON `{"error": code, "message": "English sentence"}`. Branc
 | `backup_too_large` | 413 | A backup upload above 128 MiB, or an archive beyond the entry, line or expanded-size caps (also a stage error code). |
 | `restore_busy` | 409 | Another restore is being applied on this server (only one at a time; a restore holds the database write lock about 30 s per million events). Retry-After is 30; try again later. |
 | `backup_too_many_events` | 422 | Stage error code: the backup holds more than 2,000,000 study events, which a restore refuses. |
-| `backup_invalid` | 422 | Stage error code, not an HTTP status: the uploaded file is not a valid qinqin backup (hostile or damaged zip, bad checksum, unknown field) or cannot be restored here (language not set up). status carries the stage, the HTTP answer of the status route is 200. |
+| `backup_invalid` | 422 | POST /api/account/restore answers it at once (422) for a body that is not a zip by its first bytes (#324). Otherwise a stage error code, not an HTTP status: the uploaded file is not a valid qinqin backup (hostile or damaged zip, bad checksum, unknown field) or cannot be restored here (language not set up). status carries the stage, the HTTP answer of the status route is 200. |
 | `backup_version_unsupported` | 422 | Stage error code: the archive's formatVersion is not one this server reads (formats are never guessed). |
 | `backup_too_large_to_restore` | 422 | Export refused: the archive would exceed what a restore accepts (128 MiB compressed, 2 GiB expanded, 64 MiB per book), so no download link is issued. |
 | `insufficient_storage` | 507 | Admin server backup: the data volume lacks room for a snapshot of the database (database + WAL + 64 MiB). |
@@ -139,7 +139,7 @@ Every error body is JSON `{"error": code, "message": "English sentence"}`. Branc
 | `language_unknown` | 422 | The workspace language is not registered on this server; an administrator adds it under Admin, Languages. |
 | `language_built_in` | 409 | Admin languages: a built-in language cannot be removed. |
 | `language_in_use` | 409 | Admin languages: workspaces or installed packs still use the language. The body carries usage, counts only (never who): {workspaces, dictionaries, levelLists, frequencyPacks, sentencePacks, grammarPacks, audioPacks, legacySentences}, each an integer (dictionaries and legacySentences 0 or 1). legacySentences: shared sentences without a registry row (imported before v0.2.0; GET /api/admin/packs does not list them); the message names each such pack with its removal route DELETE /api/admin/sentences/{pack}. |
-| `pack_invalid` | 400 | The uploaded pack is not a valid pack; the message names the rule it breaks (never a server path). |
+| `pack_invalid` | 400 | The uploaded pack is not a valid pack (not a zip by its first bytes, an archive the upload rules refuse, docs/contracts/uploads/); the message names the rule it breaks (never a server path). |
 | `pack_type_unsupported` | 422 | The pack's type is unknown or cannot be installed through this route (audio packs are installed on the host). |
 | `pack_language_required` | 422 | A plain Yomitan dictionary names no study language (index.json sourceLanguage): upload it again with the multipart field language (docs/contracts/yomitan/). |
 | `pack_staged` | 429 | A pack is already staged for review: install or discard it first. |
@@ -172,3 +172,4 @@ Every error body is JSON `{"error": code, "message": "English sentence"}`. Branc
 | `key_required` | 409 | PUT /api/admin/offsite-backup: scheduled backups cannot be turned on before a backup passphrase is set. |
 | `passphrase_invalid` | 422 | Off-site backups: a new passphrase is not 12 to 1024 characters, or a restore test was sent without one. |
 | `offsite_not_ready` | 409 | POST /api/admin/offsite-backup/run or /restore-test: the setup is incomplete; reason is the run error code (not_configured, no_key, secret_unavailable, local_dir_unavailable). offsite-backup/. |
+| `upload_timeout` | 408 | Every upload route (#324, docs/contracts/uploads/): the upload sent nothing for 60 s, or took longer than its route's total (2, 5 or 30 minutes). Try again on a faster connection; nothing was stored. |

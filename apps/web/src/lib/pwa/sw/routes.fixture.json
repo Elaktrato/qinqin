@@ -316,6 +316,10 @@
 		"access": "user"
 	},
 	{
+		"pattern": "GET /api/entries/{id}/origin",
+		"access": "user"
+	},
+	{
 		"pattern": "GET /api/events",
 		"access": "user"
 	},
@@ -454,6 +458,10 @@
 	{
 		"pattern": "GET /api/me/time-zone",
 		"access": "user"
+	},
+	{
+		"pattern": "GET /api/origin-packs",
+		"access": "public"
 	},
 	{
 		"pattern": "GET /api/packages",

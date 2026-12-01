@@ -48,6 +48,7 @@ var packTables = []packTable{
 	{pack.TypeComponents, "components", `SELECT pack_id, COUNT(*) FROM components GROUP BY 1`, false},
 	{pack.TypeComponents, "component_parts", `SELECT pack_id, COUNT(*) FROM component_parts GROUP BY 1`, false},
 	{pack.TypeStrokes, "strokes", `SELECT pack_id, COUNT(*) FROM strokes GROUP BY 1`, false},
+	{pack.TypeOrigins, "origins", `SELECT pack_id, COUNT(*) FROM origins GROUP BY 1`, false},
 	{pack.TypeImages, "image_map", `SELECT pack_id, COUNT(*) FROM image_map GROUP BY 1`, false},
 	{pack.TypeImages, "image_pictures", `SELECT pack_id, COUNT(*) FROM image_pictures GROUP BY 1`, false},
 	{pack.TypeTheme, "themes", `SELECT pack_id, COUNT(*) FROM themes GROUP BY 1`, false},

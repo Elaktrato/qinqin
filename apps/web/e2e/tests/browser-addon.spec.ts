@@ -41,8 +41,7 @@ test.afterAll(() => {
 	rmSync(work, { recursive: true, force: true });
 });
 
-async function launch(): Promise<BrowserContext> {
-	const profile = mkdtempSync(join(work, 'profile-'));
+async function launch(profile = mkdtempSync(join(work, 'profile-'))): Promise<BrowserContext> {
 	return chromium.launchPersistentContext(profile, {
 		channel: 'chromium',
 		headless: true,
@@ -256,6 +255,85 @@ test('the popup follows the workspace’s hidden romanisation', async ({ server,
 		const text = await (await lookUp()).innerText();
 		expect(text).not.toMatch(/[āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]/);
 		expect(text).not.toMatch(/[\u3100-\u312f]/);
+	} finally {
+		await ctx.close();
+	}
+});
+
+test('the toolbar panel: not set up, then its switch stops lookups on open pages and stays off after a restart (#372)', async ({ server, learner }) => {
+	const token = await makeToken(learner);
+	const profile = mkdtempSync(join(work, 'profile-'));
+	let ctx = await launch(profile);
+	const lookups: string[] = [];
+	const watch = (c: BrowserContext) =>
+		c.on('request', (r) => {
+			if (r.url().startsWith(`${server.url}/api/lookup?`)) lookups.push(new URL(r.url()).searchParams.get('text') ?? '');
+		});
+	watch(ctx);
+	const panelUrl = `chrome-extension://${ADDON_ID}/popup.html`;
+	try {
+		// Before set-up: the panel says so and offers the settings (the browser opens the options page in a tab).
+		let panel = await ctx.newPage();
+		await panel.goto(panelUrl);
+		await expect(panel.getByRole('heading', { name: 'Not set up yet' })).toBeVisible();
+		const opened = ctx.waitForEvent('page');
+		await panel.getByRole('button', { name: 'Open settings' }).click();
+		expect((await opened).url()).toBe(`chrome-extension://${ADDON_ID}/options.html`);
+
+		await signIn(ctx, server.url, token);
+		await panel.reload();
+		await expect(panel.getByLabel('Workspace')).toHaveValue(String(learner.workspaces.ja));
+		const toggle = panel.getByRole('switch', { name: 'Look up words' });
+		await expect(toggle).toBeChecked();
+		await expect(panel.getByText('Hold Shift and point at a word to look it up.')).toBeVisible();
+		expect(await panel.content()).not.toContain(token);
+
+		// On: a lookup opens on the page.
+		const page = await openSite(ctx);
+		await page.keyboard.down('Shift');
+		await hover(page, '#b', '水');
+		const popup = (await addonFrame(page)).getByRole('dialog', { name: /水/ });
+		await expect(popup).toBeVisible();
+		await page.keyboard.up('Shift');
+
+		// Off in the panel: the open popup closes (the page heard the switch) and nothing more is looked up.
+		await toggle.click();
+		await expect(toggle).not.toBeChecked();
+		await expect(panel.getByText('Lookups are off on every page.')).toBeVisible();
+		await expect(popup).toBeHidden();
+		const whileOff = lookups.length;
+		await page.keyboard.down('Shift');
+		await hover(page, '#a', '学');
+		await page.keyboard.up('Shift');
+
+		// Still off after a browser restart.
+		await ctx.close();
+		ctx = await launch(profile);
+		watch(ctx);
+		panel = await ctx.newPage();
+		await panel.goto(panelUrl);
+		const again = panel.getByRole('switch', { name: 'Look up words' });
+		await expect(again).not.toBeChecked();
+
+		// On again: a page looks up. Its lookup reaching the server is the control: the hover while off sent none.
+		await again.click();
+		await expect(again).toBeChecked();
+		const later = await openSite(ctx);
+		await later.keyboard.down('Shift');
+		await hover(later, '#b', '飲');
+		await expect.poll(() => lookups.some((w) => w.startsWith('飲'))).toBe(true);
+		// The hover while off went over は and 学 (#a); the control's only over #b.
+		expect(lookups.slice(whileOff).filter((w) => /^[私は学]/.test(w))).toEqual([]);
+
+		// Search opens the word on the server in a new tab.
+		await panel.getByRole('button', { name: 'Search' }).click();
+		await panel.getByLabel('Word to look up').fill('水');
+		const results = ctx.waitForEvent('page');
+		await panel.getByLabel('Word to look up').press('Enter');
+		const tab = await results;
+		await tab.waitForURL((u) => u.pathname === '/search');
+		expect(new URL(tab.url()).searchParams.get('q')).toBe('水');
+		expect(tab.url().startsWith(server.url)).toBe(true);
 	} finally {
 		await ctx.close();
 	}

@@ -2,7 +2,6 @@ package api
 
 import (
 	"errors"
-	"io"
 	"log"
 	"net/http"
 	"os"
@@ -11,6 +10,7 @@ import (
 
 	"qinqin/internal/auth"
 	"qinqin/internal/backup"
+	"qinqin/internal/intake"
 )
 
 type stageView struct {
@@ -72,30 +72,13 @@ func (s *server) handleRestoreUpload(w http.ResponseWriter, r *http.Request) {
 		s.restores.mu.Unlock()
 		os.Remove(path)
 	}
-	f, err := os.OpenFile(path, os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0o600)
-	if err != nil {
+	rule := intake.Backup
+	if s.restoreCap != 0 {
+		rule.MaxBytes = s.restoreCap
+	}
+	if _, err := intake.Receive(w, r, rule, path); err != nil {
 		abandon()
-		writeInternal(w, r)
-		return
-	}
-	limit := s.restoreCap
-	if limit == 0 {
-		limit = backup.MaxUpload
-	}
-	_, cerr := io.Copy(f, http.MaxBytesReader(w, r.Body, limit))
-	if err := f.Close(); cerr == nil {
-		cerr = err
-	}
-	if cerr != nil {
-		abandon()
-		var tooBig *http.MaxBytesError
-		if errors.As(cerr, &tooBig) {
-			writeError(w, http.StatusRequestEntityTooLarge, backup.CodeTooLarge, "This file is larger than 128 MiB, the most a backup upload may be.")
-		} else if r.Context().Err() != nil {
-			writeClientGone(w)
-		} else {
-			writeError(w, http.StatusBadRequest, "bad_request", "The upload did not arrive completely.")
-		}
+		writeUploadError(w, r, err)
 		return
 	}
 	s.restores.mu.Lock()

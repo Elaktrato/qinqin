@@ -132,7 +132,7 @@ func (s *server) handleAISpeak(w http.ResponseWriter, r *http.Request) {
 
 func writeSpeech(w http.ResponseWriter, mediaType string, audio []byte, cache string) {
 	h := w.Header()
-	h.Set("Content-Type", mediaType)
+	setFileHeaders(h, mediaType)
 	h.Set("Content-Length", strconv.Itoa(len(audio)))
 	h.Set("Cache-Control", "private, no-store")
 	h.Set("X-Qinqin-Speech", cache)

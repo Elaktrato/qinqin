@@ -172,7 +172,8 @@ export const API_ERROR_KEYS: Readonly<Record<string, MessageKey>> = {
 	local_dir_unavailable: 'apiError.localDirUnavailable',
 	key_required: 'apiError.keyRequired',
 	passphrase_invalid: 'apiError.passphraseInvalid',
-	offsite_not_ready: 'apiError.offsiteNotReady'
+	offsite_not_ready: 'apiError.offsiteNotReady',
+	upload_timeout: 'apiError.uploadTimeout'
 };
 
 /** The interface text of an API error code; an unknown code gives "Something went wrong (<code>)." */
