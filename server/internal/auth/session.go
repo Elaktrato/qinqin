@@ -152,12 +152,12 @@ type execer interface {
 }
 
 // revokeCredentials is the one containment helper: it deletes every
-// session of userID except exceptSessionID (0: all) AND every access token
-// of the user, in the caller's transaction, and returns both counts. Every
-// action that signs a user out (password change or reset, recovery, MFA
-// reset, disable, session revocation) goes through here, so none can
-// forget the tokens; a static test refuses per-user session deletes
-// elsewhere.
+// session of userID except exceptSessionID (0: all), every access token and
+// every pending sign-in challenge of the user, in the caller's transaction,
+// and returns the session and token counts. Every action that signs a user
+// out (password change or reset, recovery, MFA reset, disable, session
+// revocation) goes through here, so none can forget the tokens; a static
+// test refuses per-user session deletes elsewhere.
 func revokeCredentials(ctx context.Context, ex execer, userID, exceptSessionID int64) (sessions, tokens int64, err error) {
 	res, err := ex.ExecContext(ctx, `DELETE FROM sessions WHERE user_id = ? AND id <> ?`, userID, exceptSessionID)
 	if err != nil {
@@ -168,7 +168,21 @@ func revokeCredentials(ctx context.Context, ex execer, userID, exceptSessionID i
 	if err != nil {
 		return 0, 0, err
 	}
+	if err := dropSignInChallenges(ctx, ex, userID); err != nil {
+		return 0, 0, err
+	}
 	return sessions, tokens, nil
+}
+
+// dropSignInChallenges deletes the user's sign-ins under way (a second step
+// whose password was already proven, an emailed sign-in code), so none can
+// finish after a containment or a password change (#325).
+func dropSignInChallenges(ctx context.Context, ex execer, userID int64) error {
+	if _, err := ex.ExecContext(ctx, `DELETE FROM auth_challenges WHERE user_id = ? AND kind IN (?, ?)`,
+		userID, ChallengeMFA, ChallengeEmailLogin); err != nil {
+		return fmt.Errorf("drop sign-in challenges: %w", err)
+	}
+	return nil
 }
 
 // ListSessions returns the sessions of userID, most recently used first.

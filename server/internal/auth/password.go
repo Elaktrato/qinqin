@@ -52,6 +52,8 @@ func ChangePassword(ctx context.Context, sqlDB *sql.DB, userID int64, newHash st
 		}
 	} else if tokens, err = revokeTokens(ctx, tx, userID); err != nil {
 		return err
+	} else if err := dropSignInChallenges(ctx, tx, userID); err != nil {
+		return err
 	}
 	if err := dropPendingResets(ctx, tx, userID); err != nil {
 		return err
