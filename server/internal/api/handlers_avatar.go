@@ -4,77 +4,22 @@ import (
 	"bytes"
 	"context"
 	"errors"
-	"io"
 	"log"
-	"mime"
 	"net/http"
 	"strconv"
 	"time"
 
 	"qinqin/internal/auth"
 	"qinqin/internal/avatar"
+	"qinqin/internal/intake"
 )
 
 // Profile pictures (#189, docs/contracts/auth/avatar.json).
 
-const (
-	avatarUploadsHour = 10
-	// maxAvatarBody is the multipart body around one picture: the picture's
-	// cap plus room for the part headers and the boundary.
-	maxAvatarBody = avatar.MaxBytes + 16<<10
-)
+const avatarUploadsHour = 10
 
 func (s *server) avatars() avatar.Store {
 	return avatar.Store{DB: s.db, Dir: avatar.Dir(s.dataDir)}
-}
-
-func avatarTooLarge(w http.ResponseWriter) {
-	writeError(w, http.StatusRequestEntityTooLarge, "photo_too_large", "That picture is larger than 5 MB.")
-}
-
-// readAvatarPart reads the multipart field "file" as it streams, at most
-// avatar.MaxBytes; nothing is parsed to disk. ok false: an answer was written.
-func readAvatarPart(w http.ResponseWriter, r *http.Request) ([]byte, bool) {
-	if ct, _, err := mime.ParseMediaType(r.Header.Get("Content-Type")); err != nil || ct != "multipart/form-data" {
-		writeError(w, http.StatusBadRequest, "bad_request", "A multipart/form-data body with the field \"file\" required.")
-		return nil, false
-	}
-	r.Body = http.MaxBytesReader(w, r.Body, maxAvatarBody)
-	mr, err := r.MultipartReader()
-	if err != nil {
-		writeError(w, http.StatusBadRequest, "bad_request", "A multipart/form-data body with the field \"file\" required.")
-		return nil, false
-	}
-	for {
-		part, err := mr.NextPart()
-		var big *http.MaxBytesError
-		switch {
-		case errors.As(err, &big):
-			avatarTooLarge(w)
-			return nil, false
-		case err == io.EOF:
-			writeError(w, http.StatusBadRequest, "bad_request", "Multipart field \"file\" with the picture required.")
-			return nil, false
-		case err != nil:
-			writeError(w, http.StatusBadRequest, "bad_request", "Malformed request body.")
-			return nil, false
-		}
-		if part.FormName() != "file" {
-			part.Close()
-			continue
-		}
-		data, err := io.ReadAll(io.LimitReader(part, avatar.MaxBytes+1))
-		part.Close()
-		switch {
-		case errors.As(err, &big) || (err == nil && len(data) > avatar.MaxBytes):
-			avatarTooLarge(w)
-			return nil, false
-		case err != nil:
-			writeError(w, http.StatusBadRequest, "bad_request", "Malformed request body.")
-			return nil, false
-		}
-		return data, true
-	}
 }
 
 // handleUploadAvatar serves POST /api/account/avatar: the multipart field
@@ -85,10 +30,12 @@ func (s *server) handleUploadAvatar(w http.ResponseWriter, r *http.Request) {
 	if u == nil {
 		return
 	}
-	data, ok := readAvatarPart(w, r)
-	if !ok {
+	up, err := intake.Receive(w, r, intake.Avatar, "")
+	if err != nil {
+		writeUploadError(w, r, err)
 		return
 	}
+	data := up.Data
 	// The hourly limit counts every picture that reaches the decoder.
 	if ok, wait := s.avatarUse.take(u.ID, time.Now(), avatarUploadsHour); !ok {
 		w.Header().Set("Retry-After", strconv.Itoa(secondsCeil(wait)))
