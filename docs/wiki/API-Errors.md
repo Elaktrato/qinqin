@@ -26,7 +26,7 @@ Every error body is JSON `{"error": code, "message": "English sentence"}`. Branc
 | `invalid_public_url` | 422 | The public URL is not an absolute http(s) address without path, query, fragment or login. |
 | `password_reentry_required` | 422 | The server, port, security, user name or public URL changed (or the stored password cannot be read): the mail password must be sent again. |
 | `recipient_required` | 422 | A test mail needs a recipient and the account has no email address. |
-| `secret_unavailable` | 409 | QINQIN_SECRET is missing or invalid, so a secret (mail password, two-factor secret) cannot be stored. |
+| `secret_unavailable` | 409 | QINQIN_SECRET is missing or invalid, so a secret (mail password, two-factor secret, off-site backup credential) cannot be stored. |
 | `smtp_test_failed` | 502 | The test mail failed. The body carries category (connect, blocked, tls, auth, sender, recipient, timeout, protocol) and smtpCode when the server gave a reply code; never the server's text. |
 | `code_invalid` | 403 | A one-time code (email code, authenticator code, recovery code) is wrong. The emailed-code and sign-in second steps carry attemptsLeft; the re-authentication checks before an account or administrator action do not (their budget is per user). 403 on routes with a session, 401 on the anonymous sign-in steps (login/mfa, email-login/verify), so the client never mistakes it for a lost session. |
 | `challenge_expired` | 403 | The code challenge is gone: expired (10 minutes), spent, or tried 5 times. Start again (401 on the anonymous sign-in steps, 403 with a session). |
@@ -57,7 +57,7 @@ Every error body is JSON `{"error": code, "message": "English sentence"}`. Branc
 | `export_no_anki_cards` | 422 | Card export (#141): an Anki package was asked for, but none of the cards is of a kind Anki takes (vocab, reverse, cloze); export them as CSV. |
 | `export_too_large` | 422 | Card export (#141): past a limit of the export contract (the reviews of a history, the size of the Anki collection); export fewer cards, or without the history. |
 | `restore_running` | 409 | A restore of the user's data is running (or an export is refused because one is). Poll the stage; nothing can be started beside it. |
-| `backup_running` | 409 | An administrator's whole-server backup is already running; one at a time. |
+| `backup_running` | 409 | An administrator's whole-server backup, an off-site backup or a restore test is already running; one at a time (offsite-backup/). |
 | `stage_not_ready` | 409 | The uploaded backup is still being checked, was refused or was already used; apply only when the status is ready. |
 | `unresolved_entries` | 409 | The backup refers to words this server does not have; send "unresolved": "drop" to restore without them (the report lists them first). |
 | `unsupported_media_type` | 415 | The restore upload must be sent as application/zip. |
@@ -165,3 +165,10 @@ Every error body is JSON `{"error": code, "message": "English sentence"}`. Branc
 | `unknown_time_zone` | 400 | PUT /api/me/time-zone: the zone is not an IANA name this server knows (study-day/time-zone-api.json). |
 | `too_many_changes` | 409 | PUT /api/me/time-zone: the account has the most zone changes the history keeps (study-day/). |
 | `licence_mismatch` | 409 | POST /api/admin/packs/staged/{token}: the licence sent is not exactly the staged pack's (the administrator confirms the licence the review showed). |
+| `invalid_offsite_setting` | 422 | PUT /api/admin/offsite-backup: a setting is not valid; field names it (target, endpoint, region, bucket, prefix, accessKeyId, url, username, schedule, keep). offsite-backup/. |
+| `secret_required` | 422 | PUT /api/admin/offsite-backup: S3 and WebDAV need the secret access key or the password, and none is stored or sent. |
+| `secret_reentry_required` | 422 | PUT /api/admin/offsite-backup: the target changed (or the stored credential cannot be read): send the secret access key or the password again. |
+| `local_dir_unavailable` | 409 | PUT /api/admin/offsite-backup: the local target was chosen but QINQIN_BACKUP_LOCAL_DIR does not name an existing directory outside the data directory. |
+| `key_required` | 409 | PUT /api/admin/offsite-backup: scheduled backups cannot be turned on before a backup passphrase is set. |
+| `passphrase_invalid` | 422 | Off-site backups: a new passphrase is not 12 to 1024 characters, or a restore test was sent without one. |
+| `offsite_not_ready` | 409 | POST /api/admin/offsite-backup/run or /restore-test: the setup is incomplete; reason is the run error code (not_configured, no_key, secret_unavailable, local_dir_unavailable). offsite-backup/. |

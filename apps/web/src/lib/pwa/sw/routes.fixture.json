@@ -180,6 +180,10 @@
 		"access": "admin"
 	},
 	{
+		"pattern": "GET /api/admin/offsite-backup",
+		"access": "admin-signed-in"
+	},
+	{
 		"pattern": "GET /api/admin/packs",
 		"access": "admin"
 	},
@@ -672,6 +676,18 @@
 		"access": "admin"
 	},
 	{
+		"pattern": "POST /api/admin/offsite-backup/key",
+		"access": "admin-signed-in"
+	},
+	{
+		"pattern": "POST /api/admin/offsite-backup/restore-test",
+		"access": "admin-signed-in"
+	},
+	{
+		"pattern": "POST /api/admin/offsite-backup/run",
+		"access": "admin-signed-in"
+	},
+	{
 		"pattern": "POST /api/admin/packs",
 		"access": "admin"
 	},
@@ -918,6 +934,10 @@
 	{
 		"pattern": "PUT /api/account/email",
 		"access": "session"
+	},
+	{
+		"pattern": "PUT /api/admin/offsite-backup",
+		"access": "admin-signed-in"
 	},
 	{
 		"pattern": "PUT /api/admin/settings/smtp",

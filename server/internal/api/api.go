@@ -22,6 +22,7 @@ import (
 	"qinqin/internal/library/sources"
 	"qinqin/internal/mail"
 	"qinqin/internal/netguard"
+	"qinqin/internal/offsite"
 	"qinqin/internal/pack"
 	"qinqin/internal/readnext"
 	"qinqin/internal/secretbox"
@@ -119,6 +120,7 @@ type server struct {
 	push       *pushSetup       // nil: the defaults (WithPush)
 	testGate   reminderTestGate // one reminder test a minute per account
 	storage    storageState     // the last storage report and the running scan (#310)
+	offsite    *offsite.Runner  // off-site backups and restore tests (#233); set by newServer
 }
 
 // Jobs is the group of a server's background goroutines (the stage
@@ -159,15 +161,17 @@ func (j *Jobs) Wait() {
 func WithBackgroundGroup(jobs *Jobs) Option { return func(s *server) { s.bgGroup = jobs } }
 
 // goBackground runs fn in its own goroutine, in the background group when
-// there is one; a closed group (shutdown) refuses it.
-func (s *server) goBackground(fn func()) {
+// there is one; a closed group (shutdown) refuses it (false).
+func (s *server) goBackground(fn func()) bool {
 	if s.bgGroup == nil {
 		go fn()
-		return
+		return true
 	}
 	if !s.bgGroup.start(fn) {
 		log.Printf("background job refused: the server is shutting down")
+		return false
 	}
+	return true
 }
 
 // Option configures optional parts of the server.
@@ -234,6 +238,7 @@ func newServer(sqlDB *sql.DB, dataDir string, srcs []sources.Source, opts ...Opt
 	}
 	s.mfa = &auth.MFA{DB: sqlDB, Current: s.sealCur, Previous: s.sealPrev}
 	s.speech = &aispeech.Store{DB: sqlDB, DataDir: dataDir}
+	s.initOffsite()
 	auth.Warm() // the first unknown-user login must cost one argon2 run, like the rest
 	if s.sweepCtx != nil && s.sweepEvery > 0 {
 		s.goBackground(s.runStageSweeper)
@@ -364,6 +369,11 @@ func (s *server) routes() []route {
 		{"GET /api/admin/storage/users", s.handleAdminStorageUsers, accAdminSignedIn, nil, noTok},
 		{"DELETE /api/admin/storage/users/{id}/ai-audio", s.handleAdminClearAIAudio, accAdminSignedIn, nil, noTok},
 		{"POST /api/admin/storage/backups/prune", s.handleAdminPruneBackups, accAdminSignedIn, nil, noTok},
+		{"GET /api/admin/offsite-backup", s.handleGetOffsite, accAdminSignedIn, nil, noTok},
+		{"PUT /api/admin/offsite-backup", s.handlePutOffsite, accAdminSignedIn, nil, noTok},
+		{"POST /api/admin/offsite-backup/key", s.handleOffsiteKey, accAdminSignedIn, nil, noTok},
+		{"POST /api/admin/offsite-backup/run", s.handleOffsiteRun, accAdminSignedIn, nil, noTok},
+		{"POST /api/admin/offsite-backup/restore-test", s.handleOffsiteRestoreTest, accAdminSignedIn, nil, noTok},
 		{"POST /api/admin/backup", s.handleAdminBackupStart, accAdmin, nil, noTok},
 		{"GET /api/admin/backup/{ticket}", s.handleAdminBackupDownload, accPublic, nil, noTok},
 		{"PUT /api/reminders/facts", s.handlePutFacts, accUser, nil, noTok},

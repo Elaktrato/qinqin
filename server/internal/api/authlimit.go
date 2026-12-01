@@ -94,6 +94,11 @@ func DefaultAuthPolicy() AuthPolicy {
 			"lookup":        {Burst: 300, Every: 50 * time.Millisecond, MaxKeys: authTableCap},
 			"restore":       {Burst: 5, Every: 12 * time.Minute, MaxKeys: authTableCap},
 			"server-backup": {Burst: 1, Every: time.Minute, MaxKeys: authTableCap},
+			// Off-site backups started by hand and restore tests (#233),
+			// per server: one a minute each (a restore test also spends a
+			// passphrase guess).
+			"offsite-run":          {Burst: 1, Every: time.Minute, MaxKeys: authTableCap},
+			"offsite-restore-test": {Burst: 1, Every: time.Minute, MaxKeys: authTableCap},
 			// Personal access token requests per user, shared by all of the
 			// user's tokens (minting more buys no throughput): 120 burst, one
 			// more per 500 ms. Token creation per user: 10 burst, one per 6

@@ -463,3 +463,10 @@ func checkDatabase(ctx context.Context, p string) error {
 	}
 	return nil
 }
+
+// Ready reports, without starting anything, whether a job could start: a
+// coded error names what the setup lacks.
+func (r *Runner) Ready(ctx context.Context) error {
+	_, err := r.Store.Prepare(ctx, r.Net)
+	return err
+}

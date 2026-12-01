@@ -285,19 +285,19 @@ func moved(a, b Settings) bool {
 	return false
 }
 
-// Save validates and writes the settings (the key columns are kept) and
-// returns what was stored.
-func (s *Store) Save(ctx context.Context, in Input, by int64) (Settings, error) {
+// validate checks in against the stored row and returns the settings and
+// the credential to store. It writes nothing.
+func (s *Store) validate(ctx context.Context, in Input) (Settings, string, error) {
 	cfg, err := s.normalise(in.Settings)
 	if err != nil {
-		return Settings{}, err
+		return Settings{}, "", err
 	}
 	stored, err := s.load(ctx)
 	if err != nil {
-		return Settings{}, err
+		return Settings{}, "", err
 	}
 	if cfg.Enabled && (stored == nil || stored.cfg.Key == nil) {
-		return Settings{}, field(ErrCodeKeyRequired)
+		return Settings{}, "", field(ErrCodeKeyRequired)
 	}
 	var secret string
 	switch {
@@ -306,26 +306,43 @@ func (s *Store) Save(ctx context.Context, in Input, by int64) (Settings, error) 
 	case in.SecretValue != nil && *in.SecretValue != "":
 		secret = *in.SecretValue
 		if len(secret) > 1024 || strings.ContainsAny(secret, "\r\n\x00") {
-			return Settings{}, field(ErrCodeSecretRequired)
+			return Settings{}, "", field(ErrCodeSecretRequired)
 		}
 	case in.SecretValue != nil: // cleared
-		return Settings{}, field(ErrCodeSecretRequired)
+		return Settings{}, "", field(ErrCodeSecretRequired)
 	case stored != nil && stored.cfg.Secret != SecretNone:
 		if moved(stored.cfg, cfg) || stored.cfg.Secret == SecretUndecryptable {
-			return Settings{}, field(ErrCodeReentry)
+			return Settings{}, "", field(ErrCodeReentry)
 		}
 		if secret, err = s.open(stored); err != nil {
-			return Settings{}, field(ErrCodeReentry)
+			return Settings{}, "", field(ErrCodeReentry)
 		}
 	default:
-		return Settings{}, field(ErrCodeSecretRequired)
+		return Settings{}, "", field(ErrCodeSecretRequired)
+	}
+	if secret != "" && s.Current == nil {
+		return Settings{}, "", field(ErrCodeSecretUnavailable)
+	}
+	return cfg, secret, nil
+}
+
+// Validate runs Save's checks without writing (a typo costs the admin no
+// re-authentication attempt).
+func (s *Store) Validate(ctx context.Context, in Input) error {
+	_, _, err := s.validate(ctx, in)
+	return err
+}
+
+// Save validates and writes the settings (the key columns are kept) and
+// returns what was stored.
+func (s *Store) Save(ctx context.Context, in Input, by int64) (Settings, error) {
+	cfg, secret, err := s.validate(ctx, in)
+	if err != nil {
+		return Settings{}, err
 	}
 	var ct, nc []byte
 	var fp any
 	if secret != "" {
-		if s.Current == nil {
-			return Settings{}, field(ErrCodeSecretUnavailable)
-		}
 		if ct, nc, err = s.Current.Seal([]byte(secret), secretAAD(cfg.Target)); err != nil {
 			return Settings{}, err
 		}
