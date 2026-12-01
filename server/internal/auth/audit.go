@@ -32,6 +32,8 @@ var auditKeys = map[string]bool{
 	// token is limited to a workspace, and how many tokens a containment
 	// action revoked. Never the name (user text) or the hint.
 	"tokenId": true, "days": true, "limited": true, "tokens": true,
+	// Storage actions (#310): how many bytes a removal freed.
+	"bytes": true,
 }
 
 // maxAuditValue caps a string detail value (in bytes).

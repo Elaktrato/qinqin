@@ -118,6 +118,7 @@ type server struct {
 	updates    *update.Checker  // nil: no release check (WithUpdateChecker)
 	push       *pushSetup       // nil: the defaults (WithPush)
 	testGate   reminderTestGate // one reminder test a minute per account
+	storage    storageState     // the last storage report and the running scan (#310)
 }
 
 // Jobs is the group of a server's background goroutines (the stage
@@ -278,7 +279,8 @@ const (
 	accUser   access = "user"   // requireUser: a full session
 	accAdmin  access = "admin"  // requireAdmin: a full admin session
 	// accAdminSignedIn is accAdmin for routes that tell an anonymous caller 401
-	// (sign in) and a signed-in non-admin 403 forbidden: the AI custom endpoints.
+	// (sign in) and a signed-in non-admin 403 forbidden: the AI custom endpoints
+	// and the storage overview (#310).
 	accAdminSignedIn access = "admin-signed-in"
 	accSession       access = "session" // requirePrincipal with the restrictions listed in route.allow
 )
@@ -351,6 +353,14 @@ func (s *server) routes() []route {
 		{"GET /api/avatars/{user}/{hash}", s.handleGetAvatar, accUser, nil, noTok},
 		{"DELETE /api/admin/users/{id}/avatar", s.handleAdminRemoveAvatar, accAdmin, nil, noTok},
 		{"GET /api/admin/audit", s.handleAdminAudit, accAdmin, nil, noTok},
+		// Storage overview (#310, docs/contracts/storage/): sizes and counts
+		// only, never a file's content or name; admin (anonymous 401,
+		// signed-in non-admin 403), no access tokens.
+		{"GET /api/admin/storage", s.handleAdminStorage, accAdminSignedIn, nil, noTok},
+		{"POST /api/admin/storage/refresh", s.handleAdminStorageRefresh, accAdminSignedIn, nil, noTok},
+		{"GET /api/admin/storage/users", s.handleAdminStorageUsers, accAdminSignedIn, nil, noTok},
+		{"DELETE /api/admin/storage/users/{id}/ai-audio", s.handleAdminClearAIAudio, accAdminSignedIn, nil, noTok},
+		{"POST /api/admin/storage/backups/prune", s.handleAdminPruneBackups, accAdminSignedIn, nil, noTok},
 		{"POST /api/admin/backup", s.handleAdminBackupStart, accAdmin, nil, noTok},
 		{"GET /api/admin/backup/{ticket}", s.handleAdminBackupDownload, accPublic, nil, noTok},
 		{"PUT /api/reminders/facts", s.handlePutFacts, accUser, nil, noTok},

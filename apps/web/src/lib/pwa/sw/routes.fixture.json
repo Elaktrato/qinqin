@@ -60,6 +60,10 @@
 		"access": "admin"
 	},
 	{
+		"pattern": "DELETE /api/admin/storage/users/{id}/ai-audio",
+		"access": "admin-signed-in"
+	},
+	{
 		"pattern": "DELETE /api/admin/users/{id}",
 		"access": "admin"
 	},
@@ -190,6 +194,14 @@
 	{
 		"pattern": "GET /api/admin/settings/smtp",
 		"access": "admin"
+	},
+	{
+		"pattern": "GET /api/admin/storage",
+		"access": "admin-signed-in"
+	},
+	{
+		"pattern": "GET /api/admin/storage/users",
+		"access": "admin-signed-in"
 	},
 	{
 		"pattern": "GET /api/admin/update",
@@ -666,6 +678,14 @@
 	{
 		"pattern": "POST /api/admin/settings/smtp/test",
 		"access": "admin"
+	},
+	{
+		"pattern": "POST /api/admin/storage/backups/prune",
+		"access": "admin-signed-in"
+	},
+	{
+		"pattern": "POST /api/admin/storage/refresh",
+		"access": "admin-signed-in"
 	},
 	{
 		"pattern": "POST /api/admin/update/check",
