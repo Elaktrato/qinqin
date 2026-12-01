@@ -45,6 +45,14 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   up to 10 minutes for the new version, logs every attempt, shows the way back when it fails, and offers **Run seed**
   for bundled packs the new image changed. Without a provider the page shows the exact manual steps. New admin routes
   under `/api/admin/update/` (contract 79).
+- **More from OpenJLPT** (#373): Japanese words get up to two example sentences each from OpenJLPT's Tatoeba
+  picks (13,714, pack `ja-sentences-openjlpt`), with their Tatoeba id and, where OpenJLPT gives one, a furigana
+  reading; they feed the sentence, cloze and Read the sentence cards. Japanese cards and the reader popup show
+  Waller's short meaning first (pack `ja-glosses-openjlpt`) with the full JMdict meanings behind "more"; the entry
+  page keeps JMdict in full, and hiding the dictionary in a workspace brings the full popup back. The Grammar list
+  filters by topic (OpenJLPT's tags, shared with qinqin's own lessons through the same point) and a lesson shows its
+  topics (contract 81). Run `qinqin seed` to install the new packs on an existing server.
+
 - **Japanese vertical text (縦書き)** (#150): a Japanese book can be read top to bottom, right to left, as one column
   that scrolls sideways; Display → **Writing direction**, remembered per book. An epub that declares vertical opens
   that way. Up to two digits stand upright (縦中横); lookup, ruby, highlights, bookmarks, the reading position and read

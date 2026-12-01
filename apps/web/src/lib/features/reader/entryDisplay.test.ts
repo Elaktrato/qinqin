@@ -182,6 +182,40 @@ describe('shownSenses', () => {
 	});
 });
 
+describe('shownSenses with a short sense (#373)', () => {
+	const r = result({
+		senses: [
+			sense({ glosses: ['to meet', 'to encounter'] }),
+			sense({ glosses: ['to have (an accident)'] }),
+			sense({ dictionaryId: 2, dictionaryName: 'Short meanings', tags: ['short', 'reading:あう'], glosses: ['to meet'] })
+		]
+	});
+
+	it('shows the short meaning first and the other dictionaries behind "more"', () => {
+		const senses = shownSenses(r);
+		expect(senses.map((s) => [s.dictionaryName, s.glosses, s.folded])).toEqual([
+			['Short meanings', ['to meet'], false],
+			['JMdict', ['to meet', 'to encounter'], true],
+			['JMdict', ['to have (an accident)'], true]
+		]);
+		expect(firstVisible(senses)).toBe(1);
+	});
+
+	it('ignores the short sense of a dictionary the workspace hides', () => {
+		const senses = shownSenses(r, new Set([2]));
+		expect(senses.map((s) => [s.dictionaryName, s.folded])).toEqual([
+			['JMdict', false],
+			['JMdict', false],
+			['Short meanings', false]
+		]);
+		expect(firstVisible(senses)).toBe(3);
+	});
+
+	it('shows no chip for the short tag', () => {
+		expect(senseChips(sense({ tags: ['short', 'reading:あう'] }))).toEqual([]);
+	});
+});
+
 describe('firstVisible', () => {
 	it('never shows a folded sense before "more"', () => {
 		const ji = result({ senses: [sense({ glosses: ['fowl', '(slang) prostitute'] })] });

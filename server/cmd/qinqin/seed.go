@@ -110,6 +110,13 @@ type seedPack struct {
 // last.
 func importRank(typ string) int { return pack.Index(typ) }
 
+// attaches reports a pack that adds to the entries of other packs of its own
+// type and so imports after them: a glosses-json dictionary (#373) gives
+// short senses to the words JMdict made.
+func attaches(m pack.Manifest) bool {
+	return m.Type == pack.TypeDictionary && m.Format == pack.FormatGlossesJSON
+}
+
 // seed imports every pack under the roots into sqlDB through
 // packs.Import, which dispatches on each manifest's type (audio clips go to
 // <dataDir>/audio). A pack is
@@ -140,6 +147,9 @@ func seedPacks(ctx context.Context, sqlDB *sql.DB, dataDir string, found []seedP
 		ri, rj := importRank(found[i].pack.Type), importRank(found[j].pack.Type)
 		if ri != rj {
 			return ri < rj
+		}
+		if ai, aj := attaches(found[i].pack.Manifest), attaches(found[j].pack.Manifest); ai != aj {
+			return aj
 		}
 		return found[i].dir < found[j].dir
 	})

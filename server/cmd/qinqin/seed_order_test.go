@@ -108,9 +108,19 @@ func TestSeedOrderIsPinned(t *testing.T) {
 		"dictionary.json": `{"entries":[{"written":"agua","kind":"word","readings":[{"type":"latin","value":"agua"}],"glosses":["water"]}]}`,
 	})
 
+	// #373: a glosses-json dictionary attaches to the other dictionaries'
+	// words, so it imports after them, whatever its path.
+	writeOrderPack(t, root, "0-glosses", map[string]string{
+		"manifest.json": manifest("order-glosses", "dictionary", "ja", "glosses-json"),
+		"glosses.json":  `{"entries":[{"word":"学校","reading":"がっこう","glosses":["school"]}]}`,
+	})
+
 	var out strings.Builder
 	if err := seed(context.Background(), sqlDB, t.TempDir(), []string{root}, &out); err != nil {
 		t.Fatalf("seed: %v\n%s", err, out.String())
+	}
+	if !strings.Contains(out.String(), "order-glosses  dictionary 1 entries, 1 senses\n") {
+		t.Errorf("the glosses dictionary did not attach to 学校:\n%s", out.String())
 	}
 	var got []string
 	for _, line := range strings.Split(strings.TrimSpace(out.String()), "\n") {
@@ -120,7 +130,7 @@ func TestSeedOrderIsPinned(t *testing.T) {
 		}
 	}
 	want := []string{
-		"order-dictionary dictionary", "es-demo dictionary", "ja-mini dictionary", "zh-mini dictionary",
+		"order-dictionary dictionary", "es-demo dictionary", "ja-mini dictionary", "zh-mini dictionary", "order-glosses dictionary",
 		"i-frequency frequency",
 		"hsk-mini levels", "jlpt-mini levels",
 		"zh-mini sentences",

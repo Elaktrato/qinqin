@@ -454,12 +454,18 @@ func exercisedKeys(ctx context.Context, q Querier, userID, workspaceID int64) (m
 
 // tatoebaPrompts are the Tatoeba sentences filed under the words of the
 // workspace's live cards (one row per Tatoeba id), with a text of at most
-// maxTatoebaTextRunes.
+// maxTatoebaTextRunes. Of the rows of one id (filed under several words, or
+// given by two packs, #373), one row is taken whole — the one naming its
+// owner and its translation's id first, then the smallest text — so a
+// prompt's English text always comes with its own translator's credit.
 func tatoebaPrompts(ctx context.Context, q Querier, userID, workspaceID int64, language string, where string, args ...any) ([]Prompt, error) {
-	query := `SELECT s.credit_id, MIN(s.hanzi), MIN(s.translation), MIN(s.credit_owner), MIN(s.credit_tr_id), MIN(s.credit_tr_owner)
+	query := `SELECT credit_id, hanzi, translation, credit_owner, credit_tr_id, credit_tr_owner FROM (
+		SELECT s.credit_id, s.hanzi, s.translation, s.credit_owner, s.credit_tr_id, s.credit_tr_owner,
+			ROW_NUMBER() OVER (PARTITION BY s.credit_id
+				ORDER BY s.credit_owner <> '' DESC, s.credit_tr_id > 0 DESC, s.hanzi, s.translation) AS pick
 		FROM sentences s JOIN entries e ON e.id = s.entry_id
 		WHERE s.user_id IS NULL AND s.deleted_at IS NULL AND s.credit_id > 0 AND s.translation <> '' AND e.language = ? ` + where + `
-		GROUP BY s.credit_id ORDER BY s.credit_id LIMIT ?`
+		) WHERE pick = 1 ORDER BY credit_id LIMIT ?`
 	all := append([]any{language}, args...)
 	all = append(all, maxTatoebaCandidates)
 	rows, err := q.QueryContext(ctx, query, all...)

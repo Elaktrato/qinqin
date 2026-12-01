@@ -38,6 +38,8 @@ export interface Lesson {
 	examples: Example[];
 	/** The same grammar point in other packs, "<packId>:<lessonId>"; absent when none. */
 	sameAs?: string[];
+	/** The lesson's own topic tags (#373); absent when none. */
+	tags?: string[];
 }
 
 export interface LessonSummary {
@@ -48,6 +50,8 @@ export interface LessonSummary {
 	examples: number;
 	/** The same grammar point in other packs, "<packId>:<lessonId>"; absent when none. */
 	sameAs?: string[];
+	/** The point's topic tags (#373): its own, then those of the installed points it shares; absent when none. */
+	tags?: string[];
 }
 
 export interface PackInfo {
@@ -79,6 +83,8 @@ export interface LessonView {
 	next: string;
 	/** Always an array from the server; older servers omit it. */
 	related?: RelatedLesson[];
+	/** The point's topic tags as the summaries give them (#373); older servers omit it. */
+	tags?: string[];
 }
 
 /** A learner's result for one lesson, replayed from its runs (lib/studycore/grammarRuns.ts). */

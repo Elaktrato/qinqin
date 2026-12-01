@@ -668,7 +668,7 @@ test('a grammar diagram and a word map fit a 360 px phone, light and dark (#276)
 	}
 });
 
-test('two grammar packs as one list per level fit a 360 px phone (OpenJLPT plan, Task B)', async ({ page, learner }) => {
+test('two grammar packs as one list per level, the topic filter and a lesson\'s topics fit a 360 px phone (OpenJLPT plan, Task B; #373)', async ({ page, learner }) => {
 	await page.addInitScript((id) => localStorage.setItem('qinqin.workspace', String(id)), learner.workspaces.ja);
 	// The suite installs no grammar pack: qinqin's own lessons and a second pack whose points name them (sameAs).
 	const credits = { version: '1', language: 'ja', notice: '' };
@@ -677,8 +677,8 @@ test('two grammar packs as one list per level fit a 360 px phone (OpenJLPT plan,
 		{ id: 'n4', name: 'Level N4 · Everyday Japanese', schemeLevels: [] }
 	];
 	const ownLessons = [
-		{ id: 'n5-mashou', level: 'n5', title: 'ませんか, ましょう, ましょうか: inviting and offering', summary: 'V-ます stem + ましょう', examples: 6 },
-		{ id: 'n4-deshou', level: 'n4', title: 'でしょう / だろう: probably, right?', summary: 'plain form + でしょう', examples: 6 }
+		{ id: 'n5-mashou', level: 'n5', title: 'ませんか, ましょう, ましょうか: inviting and offering', summary: 'V-ます stem + ましょう', examples: 6, tags: ['suggestion', 'invitation', 'politeness'] },
+		{ id: 'n4-deshou', level: 'n4', title: 'でしょう / だろう: probably, right?', summary: 'plain form + でしょう', examples: 6, tags: ['conjecture'] }
 	];
 	const ownPack = { ...credits, packId: 'e2e-own', name: 'Japanese grammar (≈ JLPT levels)', license: 'CC-BY-4.0', attribution: 'qinqin tests', levels };
 	const points = {
@@ -693,7 +693,7 @@ test('two grammar packs as one list per level fit a 360 px phone (OpenJLPT plan,
 			{ id: 'mashou-ka', level: 'n5', title: '〜ましょうか', summary: 'shall I ...?', examples: 3, sameAs: ['e2e-own:n5-mashou'] },
 			{ id: 'masen-ka', level: 'n5', title: '〜ませんか', summary: "won't you ...?", examples: 3, sameAs: ['e2e-own:n5-mashou'] },
 			{ id: 'deshou', level: 'n5', title: '〜でしょう', summary: 'probably; I think; ..., right?', examples: 3, sameAs: ['e2e-own:n4-deshou'] },
-			{ id: 'nakereba-naranai-nakute-wa-ikenai', level: 'n5', title: '〜なければならない / 〜なくてはいけない', summary: 'must; have to', examples: 3 }
+			{ id: 'nakereba-naranai-nakute-wa-ikenai', level: 'n5', title: '〜なければならない / 〜なくてはいけない', summary: 'must; have to', examples: 3, tags: ['obligation', 'necessity'] }
 		]
 	};
 	await page.route(/\/api\/grammar(\?.*)?$/, (route) => route.fulfill({ json: [{ ...ownPack, lessons: ownLessons }, points] }));
@@ -708,7 +708,7 @@ test('two grammar packs as one list per level fit a 360 px phone (OpenJLPT plan,
 	};
 	const related = points.lessons.slice(0, 3).map((l) => ({ pack: points.packId, packName: points.name, lesson: l.id, level: 'n5', title: l.title }));
 	await page.route(/\/api\/grammar\/e2e-own\/n5-mashou$/, (route) =>
-		route.fulfill({ json: { pack: ownPack, lesson, prev: '', next: 'n4-deshou', related } })
+		route.fulfill({ json: { pack: ownPack, lesson, prev: '', next: 'n4-deshou', related, tags: ownLessons[0].tags } })
 	);
 
 	await check(page, '/grammar');
@@ -718,9 +718,16 @@ test('two grammar packs as one list per level fit a 360 px phone (OpenJLPT plan,
 	await expect(page.getByRole('link', { name: '〜ませんか' })).toBeVisible();
 	await expect(page.getByText(msg('grammar.browse.sameAs', { title: ownLessons[1].title, level: levels[1].name }))).toBeVisible();
 
+	// The topic filter (#373): one topic keeps its rows and fits the phone.
+	await page.getByRole('combobox', { name: msg('grammar.browse.topic') }).selectOption('obligation');
+	await expect(page.getByRole('link', { name: /〜なければならない/ })).toBeVisible();
+	await expect(page.getByRole('link', { name: '〜ませんか' })).toHaveCount(0);
+	await expectNoSidewaysScroll(page, '/grammar (topic filter)');
+
 	await check(page, '/grammar/e2e-own/n5-mashou');
 	await expect(page.getByRole('heading', { name: msg('grammar.lesson.related') })).toBeVisible();
 	await expect(page.getByRole('link', { name: '〜ましょうか' })).toBeVisible();
+	await expect(page.getByText(msg('grammar.tag.invitation'))).toBeVisible();
 });
 
 test('five daily goals fit a 360 px phone: the list on Home, the forms in Settings → Study, the lines in Stats → Week (#162)', async ({ page, learner }) => {

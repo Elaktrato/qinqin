@@ -124,6 +124,25 @@ CC BY 4.0, `scripts/openjlpt-grammar/NOTICE`); the Grammar page shows the two pa
 credit, as it shows any two packs. Like the other BY-SA packs it is served by the running server, never compiled into
 the binary or the web build. See `docs/sources.md`, "Japanese grammar points (OpenJLPT)".
 
+Its points also carry OpenJLPT's topic tags (#373, ids only, CC BY-SA 4.0 like the pack). They stay in this pack: the
+server gives a `ja-grammar` lesson the tags of the points it shares only in its answers, at runtime, so `ja-grammar`
+never contains them and stays CC BY 4.0. The labels the app shows for the tags are the project's own words (CC BY 4.0).
+
+### OpenJLPT's word sentences and short meanings (`ja-sentences-openjlpt`, `ja-glosses-openjlpt`): CC BY-SA 4.0
+
+Both are built from OpenJLPT's vocabulary files (the pin `jlpt-words` uses) by `scripts/build-openjlpt-words.mjs` and
+are shared under **CC BY-SA 4.0** (ShareAlike from OpenJLPT, its legal code as `LICENSE`):
+
+- `plugins/data/ja-sentences-openjlpt`: the sentences and their translations are **Tatoeba's, CC BY 2.0 FR**, each
+  credited with its Tatoeba id and page ("Tatoeba #<id>"; `LICENSE-TATOEBA`); OpenJLPT's choice of sentences and its
+  furigana readings are CC BY-SA 4.0. CC BY material may be part of a CC BY-SA 4.0 work; the sentences themselves keep
+  CC BY 2.0 FR.
+- `plugins/data/ja-glosses-openjlpt`: **Jonathan Waller's English glosses (CC BY, credit tanos.co.uk)**, as OpenJLPT
+  gives them (some repaired from JMdict, EDRDG, CC BY-SA 4.0). It is a dictionary of its own; it adds senses to JMdict's
+  words at import time, in the database, never in another pack's files.
+
+See `docs/sources.md`, "OpenJLPT word sentences and short meanings".
+
 ### Pictures (OpenMoji and Mulberry Symbols)
 
 The bundled word pictures are [OpenMoji](https://openmoji.org) 17.0.0 (CC BY-SA 4.0) and

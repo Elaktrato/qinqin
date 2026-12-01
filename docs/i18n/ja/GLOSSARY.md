@@ -432,3 +432,11 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font/licence names stay as they are. Pu
 | decrypt the key | 鍵を復号する | not 鍵を開ける |
 | Replace (stored secret, button) | 変更 | button labels are nouns or verb stems |
 | scheduled / by hand (run trigger) | 定期 / 手動 | |
+
+## Grammar topics (#373)
+
+| English | Japanese | Note |
+|---|---|---|
+| Topic (the Grammar list's filter) / Topics (a lesson's chips) | トピック | as "topic labels"; not テーマ (UI theme) |
+| topic (は) as a grammar tag | 主題（は） | |
+| ability / completion / manner / time | 可能 / 動作の完了 / やり方 / 時間 | 完了 alone is the lesson state "Done" |

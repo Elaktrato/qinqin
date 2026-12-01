@@ -398,3 +398,11 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font names stay as they are.
 | Your password, to save | „Dein Passwort zum Speichern“ | the noun pattern for every re-authentication label of the section |
 | data volume | der Datenträger des Datenverzeichnisses | not „Datenvolume“ in new strings |
 | HTTPS (in running text) | HTTPS | capitals |
+
+## Grammar topics (#373)
+
+| English | German | Note |
+|---|---|---|
+| Topic (the Grammar list's filter) / Topics (a lesson's chips) | Thema / Themen | |
+| topic (は) as a grammar tag | Satzthema (は) | not „Thema (は)“ next to the filter |
+| emphasis / degree / addition / range | Hervorhebung / Ausmaß / Hinzufügung / Bereich | not Betonung (stress), Grad, Ergänzung (valency) |

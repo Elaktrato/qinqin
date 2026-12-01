@@ -455,6 +455,62 @@
       "gloss": "water"
     },
     {
+      "name": "会う: a short sense comes first and folds every other unit (#373)",
+      "note": "ja-glosses-openjlpt tags its line short and with its reading; JMdict's senses fold behind it on cards and in the popup, the entry page shows them all.",
+      "senses": [
+        {"tags": [], "glosses": ["to meet", "to encounter", "to see"]},
+        {"tags": [], "glosses": ["to have (an accident)"]},
+        {"tags": ["short", "reading:あう"], "glosses": ["to meet"]}
+      ],
+      "units": [
+        {"sense": 2, "class": "short", "mark": null, "folded": false, "glosses": ["to meet"]},
+        {"sense": 0, "class": "everyday", "mark": null, "folded": true, "glosses": ["to meet", "to encounter", "to see"]},
+        {"sense": 1, "class": "everyday", "mark": null, "folded": true, "glosses": ["to have (an accident)"]}
+      ],
+      "gloss": "to meet"
+    },
+    {
+      "name": "a short sense's marked gloss is sensitive; minor and sensitive units fold behind the short unit too (#373)",
+      "senses": [
+        {"tags": ["arch"], "glosses": ["old meaning"]},
+        {"tags": [], "glosses": ["first", "(slang) second"]},
+        {"tags": ["short"], "glosses": ["cool", "(slang) awesome"]}
+      ],
+      "units": [
+        {"sense": 2, "class": "short", "mark": null, "folded": false, "glosses": ["cool"]},
+        {"sense": 1, "class": "everyday", "mark": null, "folded": true, "glosses": ["first"]},
+        {"sense": 0, "class": "minor", "mark": null, "folded": true, "glosses": ["old meaning"]},
+        {"sense": 1, "class": "sensitive", "mark": "sl", "folded": true, "glosses": ["(slang) second"]},
+        {"sense": 2, "class": "sensitive", "mark": "sl", "folded": true, "glosses": ["(slang) awesome"]}
+      ],
+      "gloss": "cool"
+    },
+    {
+      "name": "a pinned reading drops a short sense of another reading: nothing folds (#373)",
+      "senses": [
+        {"tags": ["reading:なま"], "glosses": ["raw"]},
+        {"tags": ["reading:せい"], "glosses": ["life"]},
+        {"tags": ["short", "reading:なま"], "glosses": ["raw", "uncooked"]}
+      ],
+      "pinned": "せい",
+      "units": [
+        {"sense": 1, "class": "everyday", "mark": null, "folded": false, "glosses": ["life"]}
+      ],
+      "gloss": "life"
+    },
+    {
+      "name": "a short sense with only marked glosses gives no short unit: the usual rule (#373)",
+      "senses": [
+        {"tags": [], "glosses": ["water"]},
+        {"tags": ["short"], "glosses": ["(slang) booze"]}
+      ],
+      "units": [
+        {"sense": 0, "class": "everyday", "mark": null, "folded": false, "glosses": ["water"]},
+        {"sense": 1, "class": "sensitive", "mark": "sl", "folded": true, "glosses": ["(slang) booze"]}
+      ],
+      "gloss": "water"
+    },
+    {
       "name": "no senses",
       "senses": [
       ],

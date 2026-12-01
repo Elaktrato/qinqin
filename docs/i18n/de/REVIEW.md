@@ -671,3 +671,18 @@ mail (`mail.offsiteFailed.*`, server catalogue), read by two native-German teach
 - `keepHint` was rewritten in all three languages after the Japanese review (it read as "every older backup").
 - The failure mail: both passed it as it is.
 - Glossary: a section „Off-site backups (#233)“.
+
+## Grammar topics (2026-12-01, #373)
+
+The 73 new keys (`grammar.browse.topic`, `grammar.browse.allTopics`, `grammar.lesson.topics` and the 70 labels
+`grammar.tag.*` of OpenJLPT's topic tags), read by two native-German teacher agents (R1, R2) with the screens described
+and the glossary. Applied (builder's decisions):
+
+- Agreed by both: `topic` „Satzthema (は)“ (not „Thema (は)“ next to the filter „Thema“), `emphasis` „Hervorhebung“
+  („Betonung“ reads as stress or pitch accent), `degree` „Ausmaß“, `addition` „Hinzufügung“ („Ergänzung“ is the
+  valency term), `limitation` „Einschränkung (nur)“, `tendency` „Tendenz“ (R1 nit, R2 should-fix).
+- `range` (both: „Umfang“ is size): „Bereich“ instead of the proposed „Spanne (von … bis)“ — the tag also covers
+  scope (〜に限らず, 〜を問わず, 〜の中で一番), not only spans.
+- R1 only (nit): `recollection` „Erinnern“ („Erinnerung“ reads as a reminder; R2 agreed with a caveat).
+- Not applied: `appearance` „Anschein (wirkt, sieht aus)“ (R1 nit, optional; R2: unambiguous); `demonstrative`
+  „Demonstrativa“ (R2 nit; R1 accepted „Zeigewörter“).
