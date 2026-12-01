@@ -22,6 +22,8 @@
 	let error = $state('');
 	let seq = 0;
 	const now = Date.now();
+	// The chosen topic (#373); another workspace starts with every lesson.
+	let topic = $state('');
 
 	$effect(() => {
 		const ws = workspace;
@@ -29,6 +31,7 @@
 		const mine = ++seq;
 		data = null;
 		error = '';
+		topic = '';
 		void Promise.all([loadReview(session, ws, now), getSchemes().catch(() => [] as Scheme[])]).then(
 			([d, s]) => {
 				if (mine !== seq) return;
@@ -42,7 +45,6 @@
 	});
 
 	// The topic filter (#373): the tags the installed lessons carry, by label; '' shows every lesson.
-	let topic = $state('');
 	const topicOptions = $derived.by(() => {
 		const tags = data === null ? [] : topicsOf(data.packs);
 		const options = tags.map((tag) => ({ value: tag, label: topicLabel(tag) }));
