@@ -5,11 +5,12 @@
 	import { getSchemes } from '$lib/api/schemes';
 	import { languageLabel } from '$lib/languages';
 	import { formatDate } from '$lib/i18n/format';
-	import { browseView, shortLevelName } from './browse';
+	import { browseView, shortLevelName, topicsOf } from './browse';
+	import { topicLabel } from './topics';
 	import { grammarHref } from './route';
 	import { loadReview, type ReviewData } from './review/review';
 	import type { Scheme } from '$lib/api/types';
-	import { Button, Chip, Section } from '$lib/ui';
+	import { Button, Chip, Section, Select } from '$lib/ui';
 	import { useSession } from '$lib/context/context';
 	const session = useSession();
 
@@ -40,7 +41,15 @@
 		);
 	});
 
-	const view = $derived(data === null ? null : browseView(data.packs, schemes, data.progress, data.states, now));
+	// The topic filter (#373): the tags the installed lessons carry, by label; '' shows every lesson.
+	let topic = $state('');
+	const topicOptions = $derived.by(() => {
+		const tags = data === null ? [] : topicsOf(data.packs);
+		const options = tags.map((tag) => ({ value: tag, label: topicLabel(tag) }));
+		options.sort((a, b) => a.label.localeCompare(b.label));
+		return [{ value: '', label: t('grammar.browse.allTopics') }, ...options];
+	});
+	const view = $derived(data === null ? null : browseView(data.packs, schemes, data.progress, data.states, now, topic));
 	const levels = $derived(view?.levels ?? []);
 	const anchor = (id: string) => `grammar-level-${id}`;
 	const toReview = $derived(data === null ? 0 : data.round.due + data.round.new);
@@ -68,7 +77,7 @@
 		<p class="error" role="alert">{error}</p>
 	{:else if data === null}
 		<p role="status">{t('common.loading')}</p>
-	{:else if levels.length === 0}
+	{:else if levels.length === 0 && topic === ''}
 		<p>
 			<Msg key="grammar.none">{#snippet link(text: string)}<a href="/sources">{text}</a>{/snippet}</Msg>
 		</p>
@@ -83,6 +92,9 @@
 					<p class="due-line">{t('grammar.review.nextDue', { when: formatDate(nextReview!) })}</p>
 				{/if}
 			</Section>
+		{/if}
+		{#if topicOptions.length > 1}
+			<div class="topic"><Select label={t('grammar.browse.topic')} bind:value={topic} options={topicOptions} /></div>
 		{/if}
 		{#if levels.length > 1}
 			<nav class="jump" aria-label={t('grammar.browse.levels')}>
@@ -167,6 +179,11 @@
 		margin-block: 0 var(--space-1);
 		font-size: var(--font-size-l);
 		scroll-margin-top: var(--space-6);
+	}
+
+	/* The topic filter (#373): one field, never wider than the column. */
+	.topic {
+		max-width: 20rem;
 	}
 
 	/* The jump links to each level: a long list on a phone (OpenJLPT plan, Task B). */

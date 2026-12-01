@@ -168,3 +168,30 @@ describe('two packs as one list per level (OpenJLPT plan, Task B)', () => {
 		expect(screen.getByText('More points: CC-BY-SA-4.0 · OpenJLPT')).toBeTruthy();
 	});
 });
+
+describe('the topic filter (#373)', () => {
+	const packs = [
+		{ packId: 'p', name: 'P', levels: [], lessons: [{ id: 'a', level: 'n5', title: 'A', summary: '', examples: 1, tags: ['time', 'particle'] }] }
+	];
+
+	it('lists the topics by label and passes the chosen one to the list', async () => {
+		vi.mocked(loadReview).mockResolvedValue({ ...nothingLearned, packs } as never);
+		render(GrammarBrowse, { context: ctx.context });
+		const select = (await screen.findByRole('combobox', { name: 'Topic' })) as HTMLSelectElement;
+		expect([...select.options].map((o) => [o.value, o.textContent])).toEqual([
+			['', 'All topics'],
+			['particle', 'Particles'],
+			['time', 'Time']
+		]);
+		expect(vi.mocked(browseView).mock.lastCall?.[5]).toBe('');
+		select.value = 'time';
+		select.dispatchEvent(new Event('change'));
+		await vi.waitFor(() => expect(vi.mocked(browseView).mock.lastCall?.[5]).toBe('time'));
+	});
+
+	it('shows no filter when no lesson has a topic', async () => {
+		render(GrammarBrowse, { context: ctx.context });
+		await screen.findByRole('heading', { name: /^N5/ });
+		expect(screen.queryByRole('combobox', { name: 'Topic' })).toBeNull();
+	});
+});

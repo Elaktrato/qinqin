@@ -86,14 +86,17 @@ export function orderPacks(packs: readonly PackInfo[]): PackInfo[] {
  * A lesson whose sameAs names a row of an earlier pack in the same level is shown inside that row (`also`), not as a
  * row of its own; one that names a lesson elsewhere keeps its row and says so (`samePoint`). Progress rows of lessons
  * that no longer exist are ignored; empty levels are omitted; a scheme badge appears only when that scheme's level
- * is installed. Each lesson carries its review status at `now` (#181).
+ * is installed. Each lesson carries its review status at `now` (#181). With a `topic` (#373), only the rows whose
+ * tags hold it stay (a row's points nested in it stay with it; the server gives a lesson the tags of the points it
+ * shares), and levels left empty are omitted.
  */
 export function browseView(
 	packs: readonly PackInfo[],
 	schemes: SchemeRef[],
 	progress: Map<string, Progress>,
 	reviews: ReadonlyMap<string, GrammarPointState> = new Map(),
-	now: number = Date.now()
+	now: number = Date.now(),
+	topic: string = ''
 ): BrowseView {
 	const ordered = orderPacks(packs);
 	const levelNames = new Map<string, Map<string, string>>(); // packId -> level id -> name
@@ -148,6 +151,13 @@ export function browseView(
 		}
 	}
 
+	if (topic !== '') {
+		for (const level of levels) {
+			for (const group of level.groups) group.lessons = group.lessons.filter((r) => (r.tags ?? []).includes(topic));
+			level.groups = level.groups.filter((g) => g.lessons.length > 0);
+		}
+	}
+
 	return {
 		levels: levels.filter((l) => l.groups.length > 0),
 		credits: ordered.map((p) => ({ packId: p.packId, packName: p.name, license: p.license, attribution: p.attribution, version: p.version }))
@@ -158,4 +168,11 @@ export function browseView(
 export function shortLevelName(name: string): string {
 	const at = name.indexOf(' · ');
 	return at > 0 ? name.slice(0, at) : name;
+}
+
+/** topicsOf: the topic tags the packs' lessons carry (#373), each once, in id order (the page sorts by label). */
+export function topicsOf(packs: readonly PackInfo[]): string[] {
+	const out = new Set<string>();
+	for (const p of packs) for (const l of p.lessons ?? []) for (const tag of l.tags ?? []) out.add(tag);
+	return [...out].sort();
 }
