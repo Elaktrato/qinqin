@@ -41,7 +41,7 @@ const NEW_TOKENS: Record<string, string> = {
 	'--weight-medium': '500',
 	'--weight-strong': '600',
 	'--line-tight': '1.15',
-	'--line-body': '1.5',
+	'--line-body': 'calc(1.5 * var(--line-scale, 1))',
 	'--tracking-tight': '-0.01em',
 	'--motion-fast': '120ms',
 	'--motion-medium': '200ms',

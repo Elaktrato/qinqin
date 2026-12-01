@@ -142,7 +142,7 @@ values. The person's adjustments scale two of them: `--radius` (corners: 4 / 10 
 | `--weight-medium` | `500` — emphasis inside text, big numbers that need a little weight |
 | `--weight-strong` | `600` — headings, the selected tab, the primary action; type never goes above it |
 | `--line-tight` | `1.15` — big numbers, headings |
-| `--line-body` | `1.5` — running text (the reader sets its own ~2.2 for ruby) |
+| `--line-body` | `calc(1.5 * var(--line-scale, 1))` — running text, 1.5 times the person's line spacing (#234; the reader sets its own ~2.2 for ruby, scaled the same way) |
 | `--tracking-tight` | `-0.01em` — big numbers |
 | `--motion-fast` | `120ms` — fades (menus, tooltips); `0ms` under `prefers-reduced-motion: reduce` |
 | `--motion-medium` | `200ms` — slides (sheets, drawers); `0ms` under `prefers-reduced-motion: reduce` |
