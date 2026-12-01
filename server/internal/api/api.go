@@ -237,6 +237,9 @@ func newServer(sqlDB *sql.DB, dataDir string, srcs []sources.Source, opts ...Opt
 	if s.sweepCtx != nil && s.sweepEvery > 0 {
 		s.goBackground(s.runStageSweeper)
 	}
+	if s.sweepCtx != nil {
+		s.goBackground(s.drainSearchIndex)
+	}
 	return s
 }
 
@@ -411,6 +414,7 @@ func (s *server) routes() []route {
 		{"PUT /api/entries/{id}/sentences/{sentenceId}/translation", s.handlePutSentenceTranslation, accUser, nil, noTok},
 		{"POST /api/entries/{id}/sentences/{sentenceId}/translation/ai", s.handleAITranslateSentence, accUser, nil, noTok},
 		{"GET /api/search", s.handleSearch, accPublic, nil, tokReadGlobal},
+		{"GET /api/search/own", s.handleSearchOwn, accUser, nil, noTok},
 		{"GET /api/segment/at", s.handleSegmentAt, accPublic, nil, tokReadGlobal},
 		{"POST /api/segment", s.handleSegment, accUser, nil, tokReadGlobal},
 		{"GET /api/lookup", s.handleLookup, accPublic, nil, tokReadGlobal},
@@ -522,6 +526,17 @@ func (s *server) routes() []route {
 		{"GET /api/journal/conversations/{id}/followups", s.handleGetFollowups, accUser, nil, noTok},
 		{"POST /api/journal/conversations/{id}/followups/ask", s.handleAskFollowup, accUser, nil, noTok},
 		{"PUT /api/journal/conversations/{id}/followups/marks", s.handleMarkFollowup, accUser, nil, noTok},
+		// Translation exercises (#307): prompts, the AI review with the caller's own key, follow-ups; no tokens.
+		{"GET /api/translation/prompts", s.handleTranslationPrompts, accUser, nil, noTok},
+		{"GET /api/translation/prompts/ai", s.handleTranslationDrafts, accUser, nil, noTok},
+		{"POST /api/translation/prompts/ai", s.handleTranslationDraftsAI, accUser, nil, noTok},
+		{"GET /api/translation/exercises", s.handleListExercises, accUser, nil, noTok},
+		{"POST /api/translation/exercises", s.handleCreateExercise, accUser, nil, noTok},
+		{"GET /api/translation/exercises/{id}", s.handleGetExercise, accUser, nil, noTok},
+		{"DELETE /api/translation/exercises/{id}", s.handleDeleteExercise, accUser, nil, noTok},
+		{"GET /api/translation/exercises/{id}/followups", s.handleGetFollowups, accUser, nil, noTok},
+		{"POST /api/translation/exercises/{id}/followups/ask", s.handleAskFollowup, accUser, nil, noTok},
+		{"PUT /api/translation/exercises/{id}/followups/marks", s.handleMarkFollowup, accUser, nil, noTok},
 		{"GET /api/features", s.handleListFeatures, accUser, nil, tokReadAny},
 		{"POST /api/library/upload", s.handleUploadBook, accUser, nil, tokWriteAny},
 		{"POST /api/library/import", s.handleImportText, accUser, nil, noTok},

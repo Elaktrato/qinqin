@@ -13,6 +13,10 @@ type ReadingText struct {
 	UnitTitle Title
 	Title     string
 	Body      string
+	// Translation is the text's translations by language code (#307 reads its lines).
+	Translation Title
+	// CourseTitle is the course's own title.
+	CourseTitle Title
 }
 
 // ReadingTexts lists the unit texts of the live courses of language, by course pack id, then in path order
@@ -39,7 +43,8 @@ func ReadingTexts(ctx context.Context, q Querier, language string) ([]ReadingTex
 				if u.Text == nil || u.Text.Body == "" {
 					continue
 				}
-				out = append(out, ReadingText{Course: id, Hash: hash, Unit: u.ID, UnitTitle: u.Title, Title: u.Text.Title, Body: u.Text.Body})
+				out = append(out, ReadingText{Course: id, Hash: hash, Unit: u.ID, UnitTitle: u.Title, Title: u.Text.Title, Body: u.Text.Body,
+					Translation: u.Text.Translation, CourseTitle: c.Title})
 			}
 		}
 	}

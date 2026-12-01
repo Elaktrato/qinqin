@@ -498,6 +498,39 @@ decisions):
 - Not applied: Becker's nits on `search.draw.intro` („spielt keine Rolle“; Wolf: „egal“ suits du) and
   `search.handwriting.noMatch` („Versuch, …“; Wolf: OK as is).
 
+## Translation exercises (2026-12-01, #307)
+
+The 57 new keys of translation exercises (`practice.translation.*`, `activity.source.drill.translation.*`,
+`admin.delete.preview.translationExercises`), read by two native-German teacher agents (R1, R2). Applied:
+
+- Agreed by both: `answerHint` (R2: „Schreib sie … Geprüft wird über deinen eigenen KI-Schlüssel.“: „ihn“ had no
+  referent, the glossary's KI-Schlüssel), `askAboutReview` („Rückfrage zur Korrektur insgesamt“, R2's form),
+  `checking`/`generating` (no space before the ellipsis), `description` („… und lass ihn von deiner eigenen KI
+  korrigieren. Sätze, bei denen du Fehler gemacht hast, kommen hier wieder dran.“), `drill.askAi` („… und von der KI
+  prüfen lassen“: not a Rückfrage), `drill.hadIt` („Hatte ich richtig“), `drill.hint` (R2's form with „überleg sie dir
+  nur“), `drill.notYetDone` („Wird bald noch einmal abgefragt.“: no dropped subject), `level`/`noneAi` („Stufe“; Niveau
+  is only the Niveau-Check), `noneCourse`/`noneTatoeba` (spaced en dash and lower-case „sie“: a capital „Sie“ after a
+  colon reads as formal address), `waiting` („Das dauert länger – die Antwort steht noch aus…“), `translateThis` (a
+  heading, so the imperative „Übersetze diesen Satz“).
+- R1 only: `source.courseLine` „Aus dem Kurs „{course}““ (an English title in quotes).
+- Glossary: model translation = „Musterübersetzung“; the self-grade pair „Hatte ich richtig“ / „Noch nicht“.
+
+## Search your own texts (2026-12-01, #308)
+
+The 18 new keys of the own-content search (`search.own.*`, `admin.delete.preview.searchIndex`), read by two
+native-German teacher agents ("Becker", "Wolf"). Applied (builder's decisions):
+
+- `search.own.also` (both, should-fix): „Es wurde auch nach {words} gesucht.“ — a whole sentence instead of the
+  clipped participle. The list inside is built with the interface locale (`formatList`, „… und …“).
+- `search.own.searching` (both, should-fix): no space before the ellipsis („…durchsucht…“), as the other status lines.
+- `search.own.none` (both, nit): „„{query}“ kommt in deinem Tagebuch, deinen Büchern, Notizen und Sätzen nicht vor.“
+  (Becker's word order).
+- `search.own.more`: „Mehr zeigen“, the wording of the reader's read-next list (both had passed „Mehr anzeigen“).
+- `search.own.untitled` dropped: the journal's own „Eintrag ohne Titel“ (`journal.untitled`) is used.
+- Glossary: „deine eigenen Texte“, Ergebnis / Treffer, the also-searched sentence.
+- Checked, nothing to change: the retry button is the shared „Noch einmal versuchen“; „Notizen“ matches the entry
+  page; the deletion line has no possessive.
+
 ## Vertical text (2026-12-01, #150)
 
 The 4 new keys of the reader's writing direction (`reader.display.writing`, `.horizontal`, `.vertical`,

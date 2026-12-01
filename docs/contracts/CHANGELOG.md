@@ -15,6 +15,52 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
 - **Workspace settings**: the `reader` object gains `writingModes` (`{ "<bookId>": "horizontal" | "vertical" }`,
   at most 500, written one key at a time by merge patch).
 
+## #202 — Wiktionary converter and the character-origin record (contract 71)
+
+- **New contract folder `origins/`** with the fixtures `origins.json` (rule `origins/record`: one line of an origins
+  pack's `origins.jsonl` — `char`, `kind` of eight, optional `components [{char, role, gloss?}]`, `text`; limits;
+  the Wiktionary page link a client shows with every origin) and `convert.json` (rule `origins/convert`: how
+  `server/tools/wiktionary` turns a kaikki.org extract line into a record).
+- **Pack type `origins`, format `origins-jsonl`** are named by the contract; #230 registers them. The generated pack
+  `han-origins-wiktionary` is absent until the owner pins the kaikki.org Chinese extract and runs the tool.
+- The tool also converts any pinned extract to a dictionary pack in the existing `json` format (not bundled).
+- No route, no stored data, no client behaviour yet: Go `internal/origins` reads and writes the record, web
+  `lib/origins/origin.ts` decodes it.
+
+## #308 — search own content (contract 70)
+
+- Renumbered on merge: built as 68; #70 took 68 and #307 69.
+- **New contract folder `search/`** with the fixtures `search/passages.json` (rule `search/passages`: the query rule,
+  the term rule, the snippet, highlights, hits and place of a piece, the limits) and `search/results.json` (rule
+  `search/results`: answers, the links a client makes of them, a snippet cut at its highlights).
+- **New route** `GET /api/search/own?workspace=&q=&source=&limit=&offset=`: the caller's own journal entries, books,
+  notes and own sentences matching the query and its dictionary expansion (kana, pinyin, inflected Japanese);
+  signed-in users, never a token; 404 `workspace_not_found`, 400 `bad_request`. Never cached.
+- **Deletion preview**: the field `searchIndex` (the indexed pieces of the account).
+- Stored data: migration 065 (`search_docs`, the FTS5 table `search_fts`, the queue `search_dirty`, triggers on
+  `journal_entries`, `library_books`, `keyed_rows` and `sentences`); derived, never in a personal export, deleted with
+  the account and the workspace.
+
+## #307 — translation exercises (contract 69)
+
+- **New folder `translation/`** (README, fixture `translation.json`, rule `translation/translation`): prompt keys
+  (`tatoeba:<id>`, `course:<pack>:<unit>:<line>`, `ai:d<16 hex>`), what an answer accepts (one line, 1 to 500 code
+  points), how the server stores the model's translations (one line, at most 400 code points, mostly in the studied
+  language's script, at most 3) and AI prompts (at most 5 of 200), the grade of an exercise (1 with a mistake, else
+  3), its drill event, the translation drill's candidates and a client's lenient read of an exercise.
+- **New routes** under `/api/translation/` (signed-in users, `?workspace=`, never a token, never cached offline):
+  `GET prompts?source=tatoeba|course`, `GET`/`POST prompts/ai`, `GET`/`POST exercises`, `GET`/`DELETE
+  exercises/{id}`, and the follow-up routes of #298 on `exercises/{id}` (`GET followups`, `POST followups/ask`, `PUT
+  followups/marks`).
+- **`drills/drills.json`**: `translation` joins the `registry` (Go `drills.IDs`, web `DRILL_IDS`);
+  **`events/activity.json`**: the `drill.translation` count rule (feature `practice`).
+- **`journal/followups.json`**: the source `exercise` (a whole-review thread is allowed), an `ask` and a `reads` case.
+- `FollowUpRequest` sends an exercise's prompt; nothing else of the learner leaves the server.
+- **Deletion preview**: the field `translationExercises` (`auth/admin-users.json`).
+- Stored data: migration 067 `translation_exercises`, `translation_prompt_drafts`, and `journal_followups` accepts
+  the source `exercise`. A personal backup carries `journal:exercise:<id>` and `journal:followups:exercise:<id>`;
+  drafts are never backed up. Deleted with the workspace and the account.
+
 ## #70 — handwriting lookup (contract 68)
 
 - **New contract folder `handwriting/`** with the fixtures `shapes.json` (rule `handwriting/shapes`: a character's

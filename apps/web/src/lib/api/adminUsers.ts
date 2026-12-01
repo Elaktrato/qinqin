@@ -28,6 +28,8 @@ export interface DeletionPreview {
 	journalEntries?: number;
 	/** Open conversations of the partner (#185). */
 	journalConversations?: number;
+	/** Translation exercises (#307). */
+	translationExercises?: number;
 	journalPhotos: number;
 	aiKeys: number;
 	sessions: number;
@@ -43,6 +45,8 @@ export interface DeletionPreview {
 	avatar?: number;
 	/** Clips of AI voices (#301). */
 	aiAudio?: number;
+	/** Indexed pieces of the own-content search (#308). */
+	searchIndex?: number;
 }
 
 export async function listUsers(): Promise<AdminUserDto[]> {

@@ -1,6 +1,6 @@
 // Mirrors the follow-ups document of the server (journal/followups.go).
 
-export type FollowupSource = 'entry' | 'conversation';
+export type FollowupSource = 'entry' | 'conversation' | 'exercise';
 
 export interface FollowupMessage {
 	seq: number;
