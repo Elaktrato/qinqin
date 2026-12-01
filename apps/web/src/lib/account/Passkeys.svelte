@@ -156,10 +156,7 @@
 				{#if action.kind !== 'rename'}
 					<Field label={t('account.field.yourPassword')} type="password" autocomplete="current-password" bind:value={password} />
 					{#if askCode}
-						<label>
-							{t('account.mfa.codeOrRecovery')}
-							<input name="code" autocomplete="one-time-code" bind:value={code} />
-						</label>
+						<Field label={t('account.mfa.codeOrRecovery')} name="code" autocomplete="one-time-code" bind:value={code} />
 					{/if}
 					<PasskeyConfirm
 						disabled={busy}

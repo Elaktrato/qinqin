@@ -233,7 +233,7 @@ credentials -> [mfa] -> [password change] -> [enrolment] -> full.
   the session that began them, the second-step ceremony to its challenge.
 - **Always user verification** (`userVerification: "required"`), discoverable credentials
   (`residentKey: "required"`), attestation `none`. A passkey therefore proves two factors.
-- **Sign-in:** `POST /api/auth/passkey/begin {}` and `/finish {ceremony, credential, deviceName?}` answer like a
+- **Sign-in:** `POST /api/auth/passkey/begin {}` (its own per-client limit: 30, then one per 2 s; 429 `rate_limited`) and `/finish {ceremony, credential, deviceName?}` answer like a
   password sign-in that needed no second step (`ok` or `password_change_required` with a token); 401
   `passkey_invalid` for any refused assertion (signature, origin, RP ID, challenge, no UV, unknown or removed
   passkey, a counter that went back — the last is audited `passkey_clone_warning`), 403 `account_disabled`. The

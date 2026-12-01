@@ -314,9 +314,15 @@ var errPasskeyRejected = errors.New("passkey rejected")
 
 // handlePasskeyLoginBegin serves POST /api/auth/passkey/begin {}: the
 // options of a username-less sign-in (also used for the browser's autofill
-// of passkeys, the conditional UI). Public; the client bucket.
+// of passkeys, the conditional UI). Public; the passkey-begin bucket.
 func (s *server) handlePasskeyLoginBegin(w http.ResponseWriter, r *http.Request) {
-	if _, ok := s.clientTake(w, r, "sign-in attempts"); !ok {
+	// Its own per-client bucket: the sign-in page asks for options on every
+	// visit (the browser's autofill), which must not use up the password
+	// sign-in's client bucket. Nothing is verified here; finish spends the
+	// sign-in buckets.
+	if ok, retry := s.authLimiter("passkey-begin").Allow(clientKeyString(s.clientIP(r))); !ok {
+		s.logThrottled("passkey-begin")
+		writeRateLimited(w, retry)
 		return
 	}
 	rp, ok := s.rp(w, r)

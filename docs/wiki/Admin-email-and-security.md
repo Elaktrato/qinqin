@@ -48,7 +48,8 @@ fingerprint, face or PIN, so it is a complete sign-in and also the second step a
 - **Admin → Users** shows how many passkeys someone has; **Reset two-step sign-in** removes all of them (audited
   `mfa_reset` with the count). The audit log records `passkey_added`, `passkey_renamed`, `passkey_removed` and
   `passkey_clone_warning` (a passkey whose signature counter went backwards, refused: a sign of a copied key).
-- Passkey sign-ins are throttled like password sign-ins (per client and per account).
+- Passkey sign-ins are throttled like password sign-ins (per client and per account); asking for the sign-in options
+  (once per visit of the sign-in page) has its own per-client limit of 30, then one every 2 seconds.
 - Stored: public keys and their metadata only; deleted with the account, never in a personal export, kept in the
   server backup.
 

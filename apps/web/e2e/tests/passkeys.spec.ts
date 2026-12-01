@@ -20,8 +20,17 @@ const test = base.extend<object, { server: RunningServer }>({
 	]
 });
 
-/** A platform authenticator with user verification, answering without a prompt. */
+/**
+ * A platform authenticator with user verification, answering without a prompt. It would answer the sign-in page's
+ * autofill request (conditional UI) at once, so the page reports autofill as unavailable unless the spec turns it on.
+ */
 async function virtualAuthenticator(page: Page): Promise<void> {
+	await page.addInitScript(() => {
+		if (localStorage.getItem('e2e.passkeyAutofill') !== '1') {
+			(PublicKeyCredential as unknown as { isConditionalMediationAvailable: () => Promise<boolean> }).isConditionalMediationAvailable =
+				async () => false;
+		}
+	});
 	const cdp = await page.context().newCDPSession(page);
 	await cdp.send('WebAuthn.enable');
 	await cdp.send('WebAuthn.addVirtualAuthenticator', {
@@ -59,11 +68,22 @@ test('a learner adds a passkey, signs in with it, confirms with it and removes i
 	await expect(section.getByText('Laptop')).toBeVisible();
 	await expect(section.getByText(/only at http:\/\/localhost:\d+/)).toBeVisible();
 
-	// The passkey alone signs in.
+	// The passkey alone signs in (the button).
 	await signOut(page);
 	await page.getByRole('button', { name: 'Sign in with a passkey' }).click();
 	await expect(page).toHaveURL(/\/$/);
 	await expect(page.getByRole('navigation', { name: 'Main' })).toBeVisible();
+
+	// The browser's autofill (conditional UI): the sign-in page's pending request, which the virtual authenticator
+	// answers at once, signs in with the passkey.
+	await signOut(page);
+	await page.evaluate(() => localStorage.setItem('e2e.passkeyAutofill', '1'));
+	await page.reload();
+	await expect(page).toHaveURL(/\/$/);
+	await expect(page.getByRole('navigation', { name: 'Main' })).toBeVisible();
+	await page.evaluate(() => localStorage.removeItem('e2e.passkeyAutofill'));
+	// A fresh document, so the init script hides the autofill again (signing out does not reload the page).
+	await page.reload();
 
 	// The password now asks for the second step, which the passkey answers.
 	await signOut(page);

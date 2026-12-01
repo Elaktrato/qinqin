@@ -2,8 +2,11 @@ package api_test
 
 import (
 	"bytes"
+	"time"
+
 	"encoding/json"
 	"net/http"
+	"qinqin/internal/ratelimit"
 	"strconv"
 	"strings"
 	"testing"
@@ -434,6 +437,7 @@ func TestPasskeyConfirmationIsSingleUseAndSessionBound(t *testing.T) {
 
 func TestPasskeySignInIsRateLimited(t *testing.T) {
 	pol := api.DefaultAuthPolicy()
+	pol.Named["passkey-begin"] = ratelimit.BucketPolicy{Burst: 3, Every: time.Hour, MaxKeys: 100}
 	pol.Client.Burst = 3
 	sqlDB := dbtest.Open(t)
 	ts := newTestServer(sqlDB, api.New(sqlDB, t.TempDir(), nil, api.WithPublicURL(pkOrigin), api.WithAuthPolicy(pol)))
@@ -441,6 +445,16 @@ func TestPasskeySignInIsRateLimited(t *testing.T) {
 	got := 0
 	for i := 0; i < 6; i++ {
 		if r := doJSON(t, "POST", ts.URL, "/api/auth/passkey/begin", "", map[string]any{}); r.StatusCode == 429 {
+			got++
+		}
+	}
+	if got == 0 {
+		t.Fatal("the passkey options never hit their bucket")
+	}
+	// finish spends the sign-in client bucket.
+	got = 0
+	for i := 0; i < 6; i++ {
+		if r := doJSON(t, "POST", ts.URL, "/api/auth/passkey/finish", "", map[string]any{"ceremony": "x"}); r.StatusCode == 429 {
 			got++
 		}
 	}

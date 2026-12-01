@@ -186,10 +186,7 @@
 				required
 			/>
 			{#if askRecovery}
-				<label>
-					{t('account.otp.recoveryCode')}
-					<input name="code" autocomplete="off" bind:value={recoveryCode} />
-				</label>
+				<Field label={t('account.otp.recoveryCode')} name="code" autocomplete="off" bind:value={recoveryCode} />
 				<PasskeyConfirm disabled={busy} onconfirmed={(c) => startTotp(null, c)} />
 			{/if}
 			{#if error}<p class="error" role="alert">{error}</p>{/if}

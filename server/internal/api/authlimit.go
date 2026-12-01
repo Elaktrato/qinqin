@@ -98,8 +98,12 @@ func DefaultAuthPolicy() AuthPolicy {
 			// user's tokens (minting more buys no throughput): 120 burst, one
 			// more per 500 ms. Token creation per user: 10 burst, one per 6
 			// minutes. Session traffic is not throttled.
-			"pat":        {Burst: 120, Every: 500 * time.Millisecond, MaxKeys: authTableCap},
-			"pat-create": {Burst: 10, Every: 6 * time.Minute, MaxKeys: authTableCap},
+			// Passkey sign-in options per client (#156): the sign-in page asks
+			// once per visit for the browser's autofill; 30 at once, then one
+			// every 2 s. The ceremony store holds at most 10 000.
+			"passkey-begin": {Burst: 30, Every: 2 * time.Second, MaxKeys: authTableCap},
+			"pat":           {Burst: 120, Every: 500 * time.Millisecond, MaxKeys: authTableCap},
+			"pat-create":    {Burst: 10, Every: 6 * time.Minute, MaxKeys: authTableCap},
 		},
 	}
 }
