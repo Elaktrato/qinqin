@@ -4,9 +4,17 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Upgrading
 
-(nothing yet)
+- The two reading fonts (Atkinson Hyperlegible and OpenDyslexic, about 540 KB) ship as font packs in the image;
+  `qinqin serve` installs them at start when they are not installed yet (an administrator's uninstall is kept), so no
+  re-seed is needed (#234).
 
 ## New
+
+- **Reading settings** (Settings → Appearance → Reading, #234): interface text size (up to 150 %) and study text size
+  (up to 200 %) set separately, line, letter and word spacing (letter and word spacing for Latin text only), a font for
+  Latin text (**Atkinson Hyperlegible** or **OpenDyslexic**, both SIL OFL, bundled unmodified), high-contrast light and
+  dark themes at 7:1 that follow the device's contrast setting, and a **reading ruler** in the reader that marks the line
+  you are reading (also in vertical text). Per account, with a live preview (contract 76).
 
 - **Find a character by drawing it** (#70): Search → Draw a character, in any stroke order; results follow every stroke
   and open the entry. Dictation cards can be answered by hand (**Write by hand**). New public route

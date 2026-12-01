@@ -5,6 +5,20 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #234 — reading settings (contract 76)
+
+- **`themes/appearance.json`**: the `appearance` row gains the reading settings `latinFont` (`default`, `legible`,
+  `dyslexic`), `uiSize` (100, 115, 130, 150) and `studySize` (100–200), snapped to the nearest; `lineSpacing`,
+  `letterSpacing`, `wordSpacing`, `contrast` (`system`, `standard`, `high`) and `readingRuler`, each parsed on its own
+  (defaults, adjustments, parse, write cases). **Resolve** takes the device's contrast preference (`prefersMore`):
+  `high`, or `system` on a device that prefers more contrast, paints the high-contrast theme of the slot's scheme.
+- **`themes/themes-api.json`**: the built-in `qinqin` pack gains `qinqin-contrast-light` and `qinqin-contrast-dark`
+  (every text colour and accent at 7:1).
+- **`fonts/`**: `faces.json` takes the faces `legible` and `dyslexic` with the new script `Latn` (only together;
+  otherwise `bad-script`; `faces-valid.json`, `faces-invalid.json`); `GET /api/fonts` orders them after `kai` and `Latn`
+  after `Jpan`. Whole-file packs: each slice one upstream WOFF2 unchanged. The packs `atkinson-hyperlegible` and
+  `opendyslexic` are committed and installed by `qinqin serve` when absent.
+
 ## #307 — translation exercises (contract 69)
 
 - **New folder `translation/`** (README, fixture `translation.json`, rule `translation/translation`): prompt keys
