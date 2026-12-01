@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('$app/state', () => import('$lib/testing/appState.svelte'));
 vi.mock('./lessonData', () => ({ loadDisplayLesson: vi.fn() }));
+vi.mock('./watchOut', () => ({ loadWatchOut: vi.fn() }));
 vi.mock('$lib/features/reader/useLookup.svelte', () => ({
 	LookupController: class {
 		attach(): () => void {
@@ -20,6 +21,7 @@ vi.mock('$lib/features/reader/PopupStackView.svelte', async () => ({
 }));
 
 import { loadDisplayLesson } from './lessonData';
+import { loadWatchOut } from './watchOut';
 import { primaryActions } from '$lib/ui/testing/primary';
 import LessonView from './LessonView.svelte';
 
@@ -32,6 +34,7 @@ const ws = { id: 1, language: 'ja', name: '', settings: {}, updatedAt: '' } as n
 
 beforeEach(() => {
 	ctx.session.workspaces.set({ list: [ws], current: ws });
+	vi.mocked(loadWatchOut).mockResolvedValue({ point: 'basics:l1', items: [], more: 0 });
 	vi.mocked(loadDisplayLesson).mockResolvedValue({
 		textLang: 'ja',
 		view: {
@@ -130,5 +133,66 @@ describe('the topics of a lesson (#373)', () => {
 		render(LessonView, { props: { pack: 'basics', lessonId: 'l1' }, context: ctx.context });
 		await screen.findByRole('heading', { name: 'The は particle' });
 		expect(screen.queryByText('Topics')).toBeNull();
+	});
+});
+
+describe('the watch-out line from your own journal corrections (#375)', () => {
+	const item = (entryId: string, title: string) => ({
+		entryId,
+		date: '2026-11-30',
+		title,
+		annotationId: 'a1',
+		quote: '私が学生',
+		correction: '私は学生'
+	});
+	beforeEach(() => {
+		ctx.session.features.set({ list: [], status: 'ready' });
+	});
+
+	it('shows the matching corrections, each linked to its entry, and how many more', async () => {
+		vi.mocked(loadWatchOut).mockResolvedValue({ point: 'basics:l1', items: [item('E1', 'Ferien'), item('E2', '')], more: 2 });
+		render(LessonView, { props: { pack: 'basics', lessonId: 'l1' }, context: ctx.context });
+		const box = await screen.findByRole('complementary', { name: 'Watch out' });
+		expect(vi.mocked(loadWatchOut)).toHaveBeenCalledWith(1, 'basics', 'l1');
+		expect(box.querySelector('.quote')?.textContent).toBe('私が学生');
+		expect(box.querySelector('.quote')?.getAttribute('lang')).toBe('ja');
+		expect(box.querySelector('.correction')?.textContent).toBe('私は学生');
+		expect(box.querySelector('.fix')?.textContent?.replace(/\s+/g, ' ').trim()).toBe('You wrote 私が学生, corrected to 私は学生.');
+		const links = [...box.querySelectorAll('a')];
+		expect(links.map((a) => a.getAttribute('href'))).toEqual(['/journal/e/E1', '/journal/e/E2']);
+		expect(links[0].textContent).toMatch(/^Ferien, /);
+		expect(links[1].textContent).toMatch(/^Untitled entry, /);
+		expect(box.textContent).toContain('And 2 more in your journal.');
+	});
+
+	it('shows nothing when no correction matches', async () => {
+		render(LessonView, { props: { pack: 'basics', lessonId: 'l1' }, context: ctx.context });
+		await screen.findByRole('heading', { name: 'The は particle' });
+		await vi.waitFor(() => expect(vi.mocked(loadWatchOut)).toHaveBeenCalled());
+		expect(screen.queryByRole('complementary', { name: 'Watch out' })).toBeNull();
+	});
+
+	it('does not ask in a workspace of another language, nor with the journal switched off', async () => {
+		vi.mocked(loadWatchOut).mockResolvedValue({ point: 'basics:l1', items: [item('E1', 'Ferien')], more: 0 });
+		const zh = { id: 2, language: 'zh', name: '', settings: {}, updatedAt: '' } as never;
+		ctx.session.workspaces.set({ list: [zh], current: zh });
+		render(LessonView, { props: { pack: 'basics', lessonId: 'l1' }, context: ctx.context });
+		await screen.findByRole('heading', { name: 'The は particle' });
+		cleanup();
+		ctx.session.workspaces.set({ list: [ws], current: ws });
+		ctx.session.features.set({ list: [{ id: 'journal', enabled: false, updatedAt: null }], status: 'ready' } as never);
+		render(LessonView, { props: { pack: 'basics', lessonId: 'l1' }, context: ctx.context });
+		await screen.findByRole('heading', { name: 'The は particle' });
+		expect(vi.mocked(loadWatchOut)).not.toHaveBeenCalled();
+		expect(screen.queryByRole('complementary', { name: 'Watch out' })).toBeNull();
+	});
+
+	it('shows the lesson without the line when the request fails', async () => {
+		vi.mocked(loadWatchOut).mockRejectedValue(new Error('offline'));
+		render(LessonView, { props: { pack: 'basics', lessonId: 'l1' }, context: ctx.context });
+		await screen.findByRole('heading', { name: 'The は particle' });
+		await vi.waitFor(() => expect(vi.mocked(loadWatchOut)).toHaveBeenCalled());
+		expect(screen.queryByRole('complementary', { name: 'Watch out' })).toBeNull();
+		expect(screen.queryByRole('alert')).toBeNull();
 	});
 });
