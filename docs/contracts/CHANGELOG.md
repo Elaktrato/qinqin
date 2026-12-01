@@ -5,6 +5,20 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #325 — accounts and sessions review (contract 85)
+
+- **Email addresses belong to whoever proves them** (`auth/README.md`, migration 076): only verified addresses are
+  unique. `POST /api/auth/register` and `PUT /api/account/email` no longer answer `409 email_taken`; an address
+  another account uses is stored unverified, like a free one. `POST /api/account/email/verify` answers `409
+  email_taken` when another account verified the address first. Reset links and sign-in codes go to the verified
+  holder only. Administrators still get `email_taken` (`errors.json` meaning updated).
+- **`POST /api/account/tokens` takes `code`**: a user with an authenticator also sends a current or recovery code
+  (`403 code_invalid`); `tokens.json` gains the case `code_invalid`.
+- **Sessions end 365 days after sign-in** however often they are used (a 401 `unauthorized` like an idle session).
+- **Containment also ends sign-ins under way**: a password change or reset, an MFA reset, disabling and every sign-out
+  of all sessions delete the user's pending second-step and emailed sign-in challenges (`401 challenge_expired`).
+- **Audit**: new action `recovery_codes_regenerated` (no detail).
+
 ## #153 + #155 — apply an update from Settings (contract 79)
 
 - **New folder `updates/`** (README, fixture `apply.json`): the deployment providers (`manual` by default,

@@ -4,6 +4,9 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Upgrading
 
+- Sessions now end 365 days after sign-in (#325): anyone who signed in more than a year ago signs in again once after
+  the upgrade. Migration 076 changes the address index only (every stored address is kept).
+
 - The two reading fonts (Atkinson Hyperlegible and OpenDyslexic, about 540 KB) ship as font packs in the image;
   `qinqin serve` installs them at start when they are not installed yet (an administrator's uninstall is kept), so no
   re-seed is needed (#234).
@@ -84,6 +87,12 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   open at their place (the reader at the paragraph). Contract 70.
 
 ## Security
+
+- **Accounts and sessions review** (#325, contract 85): trying addresses on the registration form or in Settings no
+  longer tells anyone whether an address has an account: an address belongs to the account that confirms it with the
+  mailed code (migration 076), and only then is a conflict shown. Creating an access token asks for the authenticator
+  code too; a session ends a year after sign-in; changing the password, a reset or signing out everywhere also ends a
+  sign-in that was waiting for its second step; new recovery codes are written to the audit log.
 
 - **The permission table** (#323, contract 77): every API route now declares whose data it reaches (server data,
   your own, one of your objects by id, one of your workspaces, a single-use ticket, shared, admin), next to who may
