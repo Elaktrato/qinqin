@@ -1,0 +1,285 @@
+{
+ "version": 1,
+ "rule": "search/results",
+ "_doc": "Search own content (#308): answers of GET /api/search/own and what a client makes of them. answers[].hrefs are the links of the results in order: journal /journal/e/{encoded entryId}; book /reader/book/{bookId}/{chapter}?at={paragraph}:{start}-{end}, without ?at when paragraph is null; entry /entry/{entryId}. segments cut a snippet at its highlights: marked and unmarked runs in order, empty runs left out; highlights are [start, end) code points and are ignored, all of them, when one is out of order, empty, overlapping an earlier one or past the snippet's end. Go: server/internal/api/contract_search_test.go (the answer's shape). Web: lib/search/own/own.test.ts.",
+ "answers": [
+  {
+   "answer": {
+    "query": "学习",
+    "expanded": [
+     {
+      "entryId": 7,
+      "written": "学习",
+      "reading": {
+       "type": "pinyin",
+       "value": "xuéxí"
+      }
+     }
+    ],
+    "counts": {
+     "journal": 1,
+     "book": 1,
+     "note": 1,
+     "sentence": 2
+    },
+    "total": 5,
+    "results": [
+     {
+      "source": "journal",
+      "ref": "j-1/x",
+      "title": "学习日记",
+      "subtitle": "2026-11-30",
+      "snippet": "今天我和朋友一起学习中文。",
+      "highlights": [
+       [
+        8,
+        10
+       ]
+      ],
+      "hits": 3,
+      "link": {
+       "kind": "journal",
+       "entryId": "j-1/x"
+      }
+     },
+     {
+      "source": "book",
+      "ref": "5",
+      "title": "新朋友",
+      "subtitle": "第二章",
+      "snippet": "…我们一起学习吧",
+      "highlights": [
+       [
+        5,
+        7
+       ]
+      ],
+      "hits": 1,
+      "link": {
+       "kind": "book",
+       "bookId": 5,
+       "chapter": 2,
+       "paragraph": 10,
+       "start": 34,
+       "end": 36
+      }
+     },
+     {
+      "source": "note",
+      "ref": "7",
+      "title": "学习",
+      "subtitle": "",
+      "snippet": "学习 = to study",
+      "highlights": [
+       [
+        0,
+        2
+       ]
+      ],
+      "hits": 1,
+      "link": {
+       "kind": "entry",
+       "entryId": 7
+      }
+     },
+     {
+      "source": "sentence",
+      "ref": "42",
+      "title": "学习",
+      "subtitle": "",
+      "snippet": "我们学习了。",
+      "highlights": [
+       [
+        2,
+        4
+       ]
+      ],
+      "hits": 1,
+      "link": {
+       "kind": "book",
+       "bookId": 5,
+       "chapter": 1,
+       "paragraph": 0,
+       "start": 2,
+       "end": 4
+      }
+     },
+     {
+      "source": "book",
+      "ref": "6",
+      "title": "学习的故事",
+      "subtitle": "学习",
+      "snippet": "学习",
+      "highlights": [
+       [
+        0,
+        2
+       ]
+      ],
+      "hits": 1,
+      "link": {
+       "kind": "book",
+       "bookId": 6,
+       "chapter": 3,
+       "paragraph": null,
+       "start": 0,
+       "end": 0
+      }
+     }
+    ]
+   },
+   "hrefs": [
+    "/journal/e/j-1%2Fx",
+    "/reader/book/5/2?at=10:34-36",
+    "/entry/7",
+    "/reader/book/5/1?at=0:2-4",
+    "/reader/book/6/3"
+   ]
+  }
+ ],
+ "segments": [
+  {
+   "name": "one hit",
+   "snippet": "今天我和朋友一起学习中文。",
+   "highlights": [
+    [
+     8,
+     10
+    ]
+   ],
+   "want": [
+    {
+     "text": "今天我和朋友一起",
+     "mark": false
+    },
+    {
+     "text": "学习",
+     "mark": true
+    },
+    {
+     "text": "中文。",
+     "mark": false
+    }
+   ]
+  },
+  {
+   "name": "code points",
+   "snippet": "𠮷野家の𠮷",
+   "highlights": [
+    [
+     0,
+     1
+    ],
+    [
+     4,
+     5
+    ]
+   ],
+   "want": [
+    {
+     "text": "𠮷",
+     "mark": true
+    },
+    {
+     "text": "野家の",
+     "mark": false
+    },
+    {
+     "text": "𠮷",
+     "mark": true
+    }
+   ]
+  },
+  {
+   "name": "after an ellipsis",
+   "snippet": "…我们一起学习吧",
+   "highlights": [
+    [
+     5,
+     7
+    ]
+   ],
+   "want": [
+    {
+     "text": "…我们一起",
+     "mark": false
+    },
+    {
+     "text": "学习",
+     "mark": true
+    },
+    {
+     "text": "吧",
+     "mark": false
+    }
+   ]
+  },
+  {
+   "name": "no highlights",
+   "snippet": "正文",
+   "highlights": [],
+   "want": [
+    {
+     "text": "正文",
+     "mark": false
+    }
+   ]
+  },
+  {
+   "name": "overlapping highlights are all ignored",
+   "snippet": "学习中文",
+   "highlights": [
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     3
+    ]
+   ],
+   "want": [
+    {
+     "text": "学习中文",
+     "mark": false
+    }
+   ]
+  },
+  {
+   "name": "a highlight past the end is ignored with the rest",
+   "snippet": "学习",
+   "highlights": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     3
+    ]
+   ],
+   "want": [
+    {
+     "text": "学习",
+     "mark": false
+    }
+   ]
+  },
+  {
+   "name": "an empty highlight is ignored with the rest",
+   "snippet": "学习",
+   "highlights": [
+    [
+     1,
+     1
+    ]
+   ],
+   "want": [
+    {
+     "text": "学习",
+     "mark": false
+    }
+   ]
+  }
+ ]
+}
