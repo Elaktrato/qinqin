@@ -285,8 +285,9 @@ func TestReceiveDeadlines(t *testing.T) {
 	if reply, took := send(true, "hello"); !strings.Contains(reply, "upload_timeout") || took < rule.Total-200*time.Millisecond || took > 5*time.Second {
 		t.Fatalf("dripping client: %q after %v", reply, took)
 	}
-	// A refused type is answered at once, the rest of the body not waited for.
-	if reply, took := send(false, string(pngHead)+strings.Repeat("\x00", 600)); !strings.Contains(reply, "import_unsupported") || took > rule.Idle {
+	// A refused type is answered within the grace, the rest of the body not
+	// waited for (net/http reads at most 256 KiB of it).
+	if reply, took := send(false, string(pngHead)+strings.Repeat("\x00", 600)); !strings.Contains(reply, "import_unsupported") || took > refusalGrace+500*time.Millisecond {
 		t.Fatalf("refused type: %q after %v", reply, took)
 	}
 }

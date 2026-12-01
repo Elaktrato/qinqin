@@ -124,7 +124,7 @@ func CheckZip(zr *zip.Reader, size int64, lim ZipLimits) error {
 			implied[parent] = true
 		}
 		if f.UncompressedSize64 > uint64(lim.MaxEntry) {
-			return refuse(ReasonSize, f.Name, "a member is larger than %d bytes", lim.MaxEntry)
+			return refuse(ReasonSize, f.Name, "a member expands to more than %d bytes", lim.MaxEntry)
 		}
 		total += f.UncompressedSize64
 		if total > uint64(lim.MaxTotal) {

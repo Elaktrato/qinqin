@@ -16,6 +16,7 @@ import (
 	"strconv"
 	"strings"
 
+	"qinqin/internal/intake"
 	"qinqin/internal/pack"
 )
 
@@ -71,7 +72,12 @@ func OpenZip(path string) (*Source, error) {
 	if err != nil {
 		return nil, fmt.Errorf("%w: open the zip: %v", pack.ErrInvalidPack, err)
 	}
-	names, err := CheckZip(&zr.Reader)
+	info, err := os.Stat(path)
+	if err != nil {
+		zr.Close()
+		return nil, fmt.Errorf("%w: open the zip: %v", pack.ErrInvalidPack, err)
+	}
+	names, err := CheckZip(&zr.Reader, info.Size())
 	if err != nil {
 		zr.Close()
 		return nil, err
@@ -79,9 +85,11 @@ func OpenZip(path string) (*Source, error) {
 	return &Source{fsys: &zr.Reader, closer: zr, names: names}, nil
 }
 
-// CheckZip checks the members of a Yomitan zip (count, clean names,
-// regular files) and returns the names of its files.
-func CheckZip(zr *zip.Reader) ([]string, error) {
+// CheckZip checks the members of a Yomitan zip of size bytes (count,
+// clean names, regular files, then the intake's archive rules: no
+// duplicates, links or zip bombs, #324) and returns the names of its
+// files. The per-bank and per-image caps apply when a member is read.
+func CheckZip(zr *zip.Reader, size int64) ([]string, error) {
 	if len(zr.File) > MaxMembers {
 		return nil, fmt.Errorf("%w: the zip has more than %d members", pack.ErrInvalidPack, MaxMembers)
 	}
@@ -98,6 +106,11 @@ func CheckZip(zr *zip.Reader) ([]string, error) {
 			return nil, fmt.Errorf("%w: zip member %q is not a regular file", pack.ErrInvalidPack, f.Name)
 		}
 		names = append(names, name)
+	}
+	lim := intake.YomitanZip
+	lim.MaxEntries, lim.MaxEntry, lim.MaxTotal = MaxMembers, MaxTotalBytes, MaxTotalBytes
+	if err := intake.CheckZip(zr, size, lim); err != nil {
+		return nil, fmt.Errorf("%w: %w", pack.ErrInvalidPack, err)
 	}
 	return names, nil
 }

@@ -100,6 +100,10 @@ func (u *Upload) Remove() {
 // rule.Idle and rule.Total.
 func Receive(w http.ResponseWriter, r *http.Request, rule Rule, dst string) (*Upload, error) {
 	dl := startDeadline(w, rule, time.Now)
+	// net/http decides after the handler what to do with an unread body by
+	// the request's own body type: it is given back when Receive returns.
+	orig := r.Body
+	defer func() { r.Body = orig }()
 	overhead := int64(Overhead)
 	if rule.Field == "" {
 		overhead = 0
@@ -118,9 +122,11 @@ func Receive(w http.ResponseWriter, r *http.Request, rule Rule, dst string) (*Up
 		up, err = receiveMultipart(r, src, rule, dst)
 	}
 	if err != nil {
-		// What is left of the body is not waited for: net/http would read
-		// it (up to 256 KiB) before answering, so the connection is cut.
-		dl.expire()
+		// What is left of the body is not waited for: net/http reads at
+		// most 256 KiB of it before answering, within this grace, and
+		// closes a connection with more unread (after letting the client
+		// read the answer).
+		dl.grace(refusalGrace)
 		if dst != "" && !rule.Memory {
 			os.Remove(dst)
 		}
@@ -356,9 +362,12 @@ func (d *deadline) stop() {
 	}
 }
 
-// expire ends reading at once: an abandoned body is not waited for.
-func (d *deadline) expire() {
-	d.rc.SetReadDeadline(time.Unix(1, 0))
+// refusalGrace bounds the reads after a refusal.
+const refusalGrace = time.Second
+
+// grace ends reading soon: an abandoned body is not waited for.
+func (d *deadline) grace(g time.Duration) {
+	d.rc.SetReadDeadline(time.Now().Add(g))
 }
 
 // progressReader moves the deadline as bytes arrive.

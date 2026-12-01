@@ -170,7 +170,8 @@ func TestStageUploadTooLarge(t *testing.T) {
 	var prefix bytes.Buffer
 	mw := multipart.NewWriter(&prefix)
 	mw.CreateFormFile("pack", "big.zip")
-	body := io.MultiReader(&prefix, io.LimitReader(zeroReader{}, 129<<20))
+	// A zip's first bytes: the type is accepted, the size is not.
+	body := io.MultiReader(&prefix, strings.NewReader("PK\x03\x04"), io.LimitReader(zeroReader{}, 129<<20))
 	resp := uploadPack(t, e, e.admin, body, mw.FormDataContentType())
 	text := bodyText(resp)
 	if resp.StatusCode != http.StatusRequestEntityTooLarge || !strings.HasPrefix(text, "too_large: ") || !strings.Contains(text, "128 MiB — use qinqin seed for larger packs") {
@@ -180,6 +181,25 @@ func TestStageUploadTooLarge(t *testing.T) {
 		t.Errorf("stage dirs left: %v", d)
 	}
 }
+
+// #324: the type is decided by the first bytes, before the rest is read:
+// 129 MiB of zeros are refused as not a zip, not read to the cap first.
+func TestStageUploadRefusesANonZipAtOnce(t *testing.T) {
+	e := newPackEnv(t)
+	var prefix bytes.Buffer
+	mw := multipart.NewWriter(&prefix)
+	mw.CreateFormFile("pack", "big.zip")
+	resp := uploadPack(t, e, e.admin, io.MultiReader(&prefix, io.LimitReader(zeroReader{}, 129<<20)), mw.FormDataContentType())
+	text := bodyText(resp)
+	if resp.StatusCode != http.StatusBadRequest || text != "pack_invalid: invalid pack: the upload is not a zip file" {
+		t.Errorf("status = %d %q", resp.StatusCode, text)
+	}
+	if d := stageDirs(t, e.dataDir); len(d) != 0 {
+		t.Errorf("stage dirs left: %v", d)
+	}
+}
+
+
 
 type zeroReader struct{}
 
