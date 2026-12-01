@@ -94,6 +94,10 @@ func DefaultAuthPolicy() AuthPolicy {
 			"lookup":        {Burst: 300, Every: 50 * time.Millisecond, MaxKeys: authTableCap},
 			"restore":       {Burst: 5, Every: 12 * time.Minute, MaxKeys: authTableCap},
 			"server-backup": {Burst: 1, Every: time.Minute, MaxKeys: authTableCap},
+			// Updates applied from Settings (#155): 3 an hour for the
+			// server; provider tests per admin: 3, then one per 20 s.
+			"update-apply": {Burst: 3, Every: 20 * time.Minute, MaxKeys: authTableCap},
+			"update-test":  {Burst: 3, Every: 20 * time.Second, MaxKeys: authTableCap},
 			// Personal access token requests per user, shared by all of the
 			// user's tokens (minting more buys no throughput): 120 burst, one
 			// more per 500 ms. Token creation per user: 10 burst, one per 6

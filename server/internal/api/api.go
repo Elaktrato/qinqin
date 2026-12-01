@@ -119,6 +119,7 @@ type server struct {
 	push       *pushSetup       // nil: the defaults (WithPush)
 	testGate   reminderTestGate // one reminder test a minute per account
 	storage    storageState     // the last storage report and the running scan (#310)
+	apply      applyState       // the deployment provider, the image and the reseed (#153, #155)
 }
 
 // Jobs is the group of a server's background goroutines (the stage
@@ -305,6 +306,13 @@ func (s *server) routes() []route {
 		{"GET /api/admin/update", s.handleGetUpdate, accAdmin, nil, noTok},
 		{"PATCH /api/admin/update/settings", s.handlePatchUpdateSettings, accAdmin, nil, noTok},
 		{"POST /api/admin/update/check", s.handleCheckUpdate, accAdmin, nil, noTok},
+		// Applying an update through the configured deployment provider
+		// (#153, #155): admin (anonymous 401, signed-in non-admin 403), no
+		// access tokens; the apply also re-authenticates.
+		{"GET /api/admin/update/apply", s.handleGetUpdateApply, accAdminSignedIn, nil, noTok},
+		{"POST /api/admin/update/apply", s.handleApplyUpdate, accAdminSignedIn, nil, noTok},
+		{"POST /api/admin/update/provider/test", s.handleTestUpdateProvider, accAdminSignedIn, nil, noTok},
+		{"POST /api/admin/update/seed", s.handleRunSeed, accAdminSignedIn, nil, noTok},
 		{"POST /api/auth/register", s.handleRegister, accPublic, nil, noTok},
 		{"POST /api/auth/login", s.handleLogin, accPublic, nil, noTok},
 		{"POST /api/auth/login/mfa", s.handleLoginMFA, accPublic, nil, noTok},
