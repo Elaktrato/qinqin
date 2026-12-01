@@ -38,7 +38,8 @@ examples of its throttling subset and a test checks that both agree on every cod
 
 ## Personal access tokens
 - For scripts. Created in Settings (`POST /api/account/tokens`, full session plus the current
-  password); the string `qq_pat_` + 64 lowercase hex is shown once, in the create answer only
+  password, and `code` from a user with an authenticator: a current or recovery code, `403
+  code_invalid`, #325); the string `qq_pat_` + 64 lowercase hex is shown once, in the create answer only
   (`Cache-Control: no-store`). The server keeps only its SHA-256 and a 6-character hint; the list
   (`GET /api/account/tokens`) never carries the token. Scanner regex: `qq_pat_[0-9a-f]{64}`.
 - Send it like a session: `Authorization: Bearer qq_pat_...`. A bearer starting with `qq_pat_` is

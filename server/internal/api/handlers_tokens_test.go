@@ -261,3 +261,47 @@ func TestCaptureLogSeesTheLog(t *testing.T) {
 		t.Error("log capture does not see log.Print")
 	}
 }
+
+// #325 finding 3: a user with an authenticator gives a current code (or a
+// recovery code) to create an access token, like an email change; the
+// password alone, or a wrong code, creates nothing.
+func TestTokenCreateAsksTheSecondFactor(t *testing.T) {
+	captureLog(t)
+	e := newMailEnv(t, mailOpts{configure: true})
+	bob := registerUser(t, e.ts.URL, "bobby", e.owner)
+	secret, recovery := e.enrolTOTP(t, bob, "secret-pass-bobby")
+	e.clk.advance(30 * time.Second)
+	count := func() int {
+		var n int
+		e.db.QueryRow(`SELECT COUNT(*) FROM access_tokens`).Scan(&n)
+		return n
+	}
+	body := func(code string) map[string]any {
+		b := tokenBody("n", "read", 30, nil, "secret-pass-bobby")
+		if code != "" {
+			b["code"] = code
+		}
+		return b
+	}
+	for _, c := range []struct{ name, code string }{{"no code", ""}, {"wrong code", "000000"}} {
+		st, _, er, _ := createTok(t, e.ts.URL, bob, body(c.code))
+		if st != 403 || er.Error != "code_invalid" {
+			t.Errorf("%s: %d %s, want 403 code_invalid", c.name, st, er.Error)
+		}
+	}
+	if n := count(); n != 0 {
+		t.Fatalf("%d tokens were created without the second factor", n)
+	}
+	if st, c, er, _ := createTok(t, e.ts.URL, bob, body(e.code(secret, 0))); st != 201 || !patShape.MatchString(c.Token) {
+		t.Fatalf("with the code: %d %s", st, er.Error)
+	}
+	if st, _, er, _ := createTok(t, e.ts.URL, bob, body(recovery[0])); st != 201 {
+		t.Fatalf("with a recovery code: %d %s", st, er.Error)
+	}
+	// a wrong password is still refused first
+	b := body(e.code(secret, 30*time.Second))
+	b["currentPassword"] = "wrong-password-bobby"
+	if st, _, er, _ := createTok(t, e.ts.URL, bob, b); st != 403 || er.Error != "wrong_password" {
+		t.Errorf("wrong password: %d %s", st, er.Error)
+	}
+}

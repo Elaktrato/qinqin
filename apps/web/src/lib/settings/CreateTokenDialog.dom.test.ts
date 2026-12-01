@@ -11,10 +11,10 @@ import CreateTokenDialog from './CreateTokenDialog.svelte';
 
 const created = { token: 'qq_secret', accessToken: { id: 3 } };
 
-function setup() {
+function setup(needsCode = false) {
 	const oncreated = vi.fn();
 	const onclose = vi.fn();
-	render(CreateTokenDialog, { workspaces: [{ id: 1, name: 'Work' }], oncreated, onclose });
+	render(CreateTokenDialog, { workspaces: [{ id: 1, name: 'Work' }], needsCode, oncreated, onclose });
 	const dialog = screen.getByRole('dialog', { name: 'New access token' });
 	const name = screen.getByLabelText('Name') as HTMLInputElement;
 	const password = screen.getByLabelText('Your password') as HTMLInputElement;
@@ -119,6 +119,38 @@ describe('CreateTokenDialog', () => {
 		expect(f.submit.disabled).toBe(false);
 		expect(f.oncreated).not.toHaveBeenCalled();
 		expect(screen.getByRole('dialog')).toBe(f.dialog);
+	});
+
+	it('without an authenticator there is no code field and no code is sent', () => {
+		setup();
+		expect(screen.queryByLabelText('Code from your authenticator app (or a recovery code)')).toBeNull();
+	});
+
+	it('with an authenticator it asks for a code and sends it (#325)', async () => {
+		vi.mocked(createToken).mockResolvedValue(created as never);
+		const f = setup(true);
+		const code = screen.getByLabelText('Code from your authenticator app (or a recovery code)') as HTMLInputElement;
+		expect(code.autocomplete).toBe('one-time-code');
+		await fireEvent.input(f.name, { target: { value: 'ci' } });
+		await fireEvent.input(f.password, { target: { value: 'pw' } });
+		await fireEvent.input(code, { target: { value: ' 123456 ' } });
+		await fireEvent.click(f.submit);
+		await screen.findByRole('dialog', { name: 'Your new access token' });
+		expect(createToken).toHaveBeenCalledWith(expect.objectContaining({ currentPassword: 'pw', code: '123456' }));
+	});
+
+	it('a wrong code clears the code field and puts focus there', async () => {
+		vi.mocked(createToken).mockRejectedValue(new ApiError(403, JSON.stringify({ error: 'code_invalid', message: 'x' })));
+		const f = setup(true);
+		const code = screen.getByLabelText('Code from your authenticator app (or a recovery code)') as HTMLInputElement;
+		await fireEvent.input(f.name, { target: { value: 'ci' } });
+		await fireEvent.input(f.password, { target: { value: 'pw' } });
+		await fireEvent.input(code, { target: { value: '000000' } });
+		await fireEvent.click(f.submit);
+		await screen.findByRole('alert');
+		await waitFor(() => expect(document.activeElement).toBe(code));
+		expect(code.value).toBe('');
+		expect(f.password.value).toBe('pw');
 	});
 
 	it('Cancel and Escape close it once', async () => {
