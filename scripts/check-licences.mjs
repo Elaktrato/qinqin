@@ -77,7 +77,8 @@ const nameOf = (path) => path.replace(/^.*node_modules\//, '');
 /** checkLockfile returns one problem per package whose licence the rule does not allow. */
 export function checkLockfile(lock) {
 	const out = [];
-	for (const [path, p] of Object.entries(lock.packages ?? {})) {
+	if (!lock.packages || Object.keys(lock.packages).length < 2) return ['the lockfile lists no packages (lockfile v2 or v3 needed)'];
+	for (const [path, p] of Object.entries(lock.packages)) {
 		if (path === '' || p.link) continue;
 		const name = nameOf(path);
 		if (PACKAGE_EXCEPTIONS.has(name)) continue;
@@ -97,14 +98,18 @@ export function checkLockfile(lock) {
 /** checkGoReport checks go-licenses' CSV (package,url,licence); the project's own packages are skipped. */
 export function checkGoReport(csv, ownModule) {
 	const out = [];
+	let deps = 0;
 	for (const line of csv.split('\n')) {
 		if (!line.trim()) continue;
 		const cells = line.split(',');
 		const pkg = cells[0];
 		const lic = cells[cells.length - 1].trim();
 		if (pkg === ownModule || pkg.startsWith(`${ownModule}/`)) continue;
+		deps++;
 		if (!spdxAllowed(lic, (id) => ALLOWED.has(id))) out.push(`${pkg}: ${lic} is not allowed`);
 	}
+	// An empty report means go-licenses failed quietly (it exits 0), not that there is nothing to check.
+	if (deps === 0) out.push('the report lists no dependencies');
 	return out;
 }
 

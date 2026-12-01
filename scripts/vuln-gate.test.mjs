@@ -79,6 +79,11 @@ test('npmFindings lists each advisory once, with its id from the advisory URL', 
 	);
 });
 
+test('npmFindings refuses a failed audit instead of reading it as clean', () => {
+	assert.throws(() => npmFindings({ error: { code: 'ENOTFOUND', summary: 'request failed' } }), /did not produce a report/);
+	assert.throws(() => npmFindings({}), /did not produce a report/);
+});
+
 const exceptions = [
 	{ id: 'GHSA-3r8g-jcqq-3p5j', scope: 'npm:apps/web', package: '@sveltejs/kit', severity: 'high', reason: 'no SvelteKit server at run time', added: '2026-12-01', review_by: '2027-03-01' },
 	{ id: 'CVE-2026-0001', scope: 'image', package: 'busybox', severity: 'high', reason: 'applet not used', added: '2026-12-01', review_by: '2027-01-15' },

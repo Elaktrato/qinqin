@@ -56,6 +56,13 @@ test('checkGoReport: the project itself is skipped, anything outside the allow l
 	]);
 });
 
+test('an empty report or lockfile fails instead of passing quietly', () => {
+	assert.deepEqual(checkGoReport('qinqin/internal/api,Unknown,Unknown\n', 'qinqin'), ['the report lists no dependencies']);
+	assert.deepEqual(checkLockfile({ lockfileVersion: 1, dependencies: {} }), [
+		'the lockfile lists no packages (lockfile v2 or v3 needed)'
+	]);
+});
+
 test('the committed npm lockfiles pass', () => {
 	for (const f of ['apps/web/package-lock.json', 'apps/android/package-lock.json', 'scripts/fonts/package-lock.json']) {
 		assert.deepEqual(checkLockfile(JSON.parse(readFileSync(join(root, f), 'utf8'))), [], f);

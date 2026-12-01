@@ -83,6 +83,8 @@ export function goFindings(objects) {
 
 /** npmFindings lists npm audit's (v2 report) advisories once each: id from the advisory URL, package, severity. */
 export function npmFindings(report) {
+	// npm audit exits non-zero both on findings and on failures; a failed audit must not read as a clean one.
+	if (report.error || report.auditReportVersion !== 2) throw new Error(`npm audit did not produce a report: ${JSON.stringify(report.error ?? report).slice(0, 300)}`);
 	const seen = new Map();
 	for (const v of Object.values(report.vulnerabilities ?? {})) {
 		for (const via of v.via ?? []) {
