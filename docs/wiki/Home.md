@@ -34,6 +34,7 @@ This wiki has five parts. Pick the one that matches why you are here.
 - [Reverse proxy, rate limiting and trusted proxies](Admin-proxy-and-rate-limiting)
 - [Backup, recovery and the command line](Admin-backup-and-recovery)
 - [Data packs on the server](Admin-data-packs): installing and removing packs, data packages, languages.
+- [Upload limits](Admin-upload-limits): the largest file of each upload, what content is accepted, the time allowed, the zip rules.
 - [AI providers and offline OCR](Admin-AI-and-OCR): `QINQIN_SECRET`, allowed providers, custom endpoints, Tesseract.
 
 ## Building a client

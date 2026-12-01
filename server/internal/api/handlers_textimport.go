@@ -3,11 +3,11 @@ package api
 import (
 	"context"
 	"errors"
-	"io"
 	"net/http"
 	"time"
 	"unicode/utf8"
 
+	"qinqin/internal/intake"
 	"qinqin/internal/library"
 	"qinqin/internal/library/epub"
 	"qinqin/internal/library/textimport"
@@ -76,13 +76,12 @@ func (s *server) handleImportText(w http.ResponseWriter, r *http.Request) {
 	if u == nil {
 		return
 	}
-	r.Body = http.MaxBytesReader(w, r.Body, textimport.MaxBytes+multipartOverhead)
-	if err := r.ParseMultipartForm(maxUploadMemory); err != nil {
-		badBody(w, err)
+	up, err := intake.Receive(w, r, intake.TextImport, "")
+	if err != nil {
+		writeUploadError(w, r, err)
 		return
 	}
-	defer r.MultipartForm.RemoveAll()
-	workspaceID, ok := parseWorkspaceID(r.FormValue("workspace"))
+	workspaceID, ok := parseWorkspaceID(formField(up, r, "workspace"))
 	if !ok {
 		writeError(w, http.StatusBadRequest, "bad_request", "Form field \"workspace\" with a workspace id required.")
 		return
@@ -96,29 +95,18 @@ func (s *server) handleImportText(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	in := textimport.Input{
-		Kind:              r.FormValue("kind"),
-		URL:               r.FormValue("url"),
-		Title:             r.FormValue("title"),
+		Kind:              formField(up, r, "kind"),
+		URL:               formField(up, r, "url"),
+		Title:             formField(up, r, "title"),
 		WorkspaceLanguage: wsLang,
 	}
 	switch in.Kind {
 	case textimport.KindPaste, textimport.KindFile:
-		file, header, err := r.FormFile("file")
-		if err != nil {
+		if !up.Present {
 			writeError(w, http.StatusBadRequest, "bad_request", "Multipart field \"file\" with the text required.")
 			return
 		}
-		defer file.Close()
-		data, err := io.ReadAll(io.LimitReader(file, textimport.MaxBytes+1))
-		if err != nil {
-			badBody(w, err)
-			return
-		}
-		if len(data) > textimport.MaxBytes {
-			writeError(w, http.StatusRequestEntityTooLarge, "too_large", "Text too large.")
-			return
-		}
-		in.Data, in.Filename = data, header.Filename
+		in.Data, in.Filename = up.Data, up.Name
 	case textimport.KindURL:
 		if in.URL == "" {
 			writeError(w, http.StatusBadRequest, "bad_request", "Form field \"url\" required.")
@@ -145,7 +133,7 @@ func (s *server) handleImportText(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	if r.FormValue("preview") == "1" {
+	if formField(up, r, "preview") == "1" {
 		p := importPreview{
 			Title: res.Title, Author: res.Author, Language: res.Language, DetectedLanguage: res.Detected,
 			Format: string(res.Format), Encoding: res.Encoding, Source: res.Source, SourceURL: res.SourceURL,

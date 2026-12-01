@@ -161,7 +161,7 @@ The rules are `docs/contracts/auth/` (start with its README); [API overview](API
 | `GET`/`POST`/`DELETE /api/account/tokens`, `DELETE /api/account/tokens/{id}` | Personal access tokens: list, create (re-asks the password; the token is answered once, `no-store`), revoke all, revoke one ([API access tokens](API-Access-tokens)) |
 | `POST /api/account/export`, `GET /api/account/export/{ticket}` | Your own data as a zip: the POST answers `{url, expiresInSeconds: 60}`, the unauthenticated GET of that single-use URL streams the file. 6 an hour, 409 `export_running` |
 | `POST /api/export/cards` `{workspaceId, format: "csv" \| "apkg", scheduling, generalDeck, cards: [{id, schedule}]}`, `GET /api/export/cards/{ticket}` | Your cards as a CSV (one row per card) or an Anki `.apkg` (vocab and reverse as one note, cloze notes; other kinds CSV only): the POST answers `{url, expiresInSeconds: 60, cards, csvOnly}`, the unauthenticated GET of that single-use URL streams the file. Only your own live cards; 1 to 50,000, body up to 8 MiB; 422 `export_no_cards` / `export_no_anki_cards` / `export_too_large`, 409 `export_running`. Contract `docs/contracts/export/` |
-| `POST /api/account/restore` (the zip, `application/zip`, up to 128 MiB) → 202 `{token}`; `GET`, `DELETE /api/account/restore/{token}`; `POST /api/account/restore/{token}` `{confirm, password, code?, unresolved?: "drop"}` | Staged restore that replaces all of your data. GET answers `{status: validating \| ready \| invalid \| running \| done \| failed, report, error, result}`. The POST needs your username, password and, with an authenticator, a code (403 `wrong_password` / `code_invalid`); 409 `unresolved_entries` until missing words are acknowledged. 5 uploads an hour. Contract `docs/contracts/backup/` |
+| `POST /api/account/restore` (the zip, `application/zip`, up to 128 MiB; a body that is not a zip is 422 `backup_invalid` at once) → 202 `{token}`; `GET`, `DELETE /api/account/restore/{token}`; `POST /api/account/restore/{token}` `{confirm, password, code?, unresolved?: "drop"}` | Staged restore that replaces all of your data. GET answers `{status: validating \| ready \| invalid \| running \| done \| failed, report, error, result}`. The POST needs your username, password and, with an authenticator, a code (403 `wrong_password` / `code_invalid`); 409 `unresolved_entries` until missing words are acknowledged. 5 uploads an hour. Contract `docs/contracts/backup/` |
 | `POST /api/account/restore/safety-export`, `GET /api/account/restore/safety-export/{ticket}` | A fresh ticket for the data you had before your last restore |
 | `POST /api/account/avatar` (multipart `file`), `DELETE /api/account/avatar`, `GET /api/avatars/{user}/{hash}[?size=64]` | The profile picture: upload a JPEG, PNG or WebP (5 MB, 25 megapixels, 8192 px a side, 100 MiB decoded, not animated; 200 `{avatarUrl}`; 415 `unsupported_image` / `animated_image`, 413 `photo_too_large`, 422 `image_too_large`, 10 an hour); remove it (204); the stored 256 px (or 64 px) JPEG for any signed-in user, `private, no-cache`. `me` and the admin user objects carry `avatarUrl`. Contract `auth/avatar.json` |
 | `GET /api/account/deletion-preview`, `DELETE /api/account` `{password, confirm}` | What deleting your account removes; delete it (409 `last_admin` for the last active administrator) |
@@ -185,11 +185,11 @@ Administrator sessions only, never an access token. Re-authentication rules: [Us
 | `GET`/`DELETE /api/admin/packs/staged/{token}`, `POST /api/admin/packs/staged/{token}` `{license}` | A stage's status; discard it; install it (the licence string must match exactly, else 409; 202 while the import runs). Audio packs cannot be staged |
 | `DELETE /api/admin/packs/{type}/{packId}` | Uninstall one pack of any type (204, 404 for an unknown type or pack) |
 | `POST /api/admin/languages` `{code}`, `DELETE /api/admin/languages/{code}`, `GET /api/admin/languages/usage` | Add a data-only language (201, 200 when it exists, 409 for a built-in); remove an unused one (409 "still used by: …" or for a built-in); the number of workspaces per language |
-| `POST /api/admin/dictionaries`, `DELETE /api/admin/dictionaries/{id}`, `DELETE /api/admin/schemes/{id}`, `DELETE /api/admin/sentences/{pack}` | Older pack routes: install a dictionary pack (multipart zip in `pack`, no total cap; beyond 32 MiB it spills to a temporary file) and soft-delete a dictionary, a level scheme or a sentence pack (entries survive) |
+| `POST /api/admin/dictionaries`, `DELETE /api/admin/dictionaries/{id}`, `DELETE /api/admin/schemes/{id}`, `DELETE /api/admin/sentences/{pack}` | Older pack routes: install a dictionary pack (multipart zip in `pack`, up to 128 MiB, streamed to a file in the data directory) and soft-delete a dictionary, a level scheme or a sentence pack (entries survive) |
 
 ## Request body limits
 
-A body over its limit is a 413 with the JSON body `{"error": "too_large", "message": ...}` (a backup upload: `backup_too_large`, a journal photo or a profile picture: `photo_too_large`).
+A body over its limit is a 413 with the JSON body `{"error": "too_large", "message": ...}` (a backup upload: `backup_too_large`, a journal photo or a profile picture: `photo_too_large`). File uploads go through the shared intake ([Upload limits](Admin-upload-limits), `docs/contracts/uploads/`): the type is judged by the first bytes before the rest is read, an upload that sends nothing for 60 s or runs past its total time is 408 `upload_timeout`.
 
 | Route | Limit |
 |---|---|
@@ -207,8 +207,7 @@ A body over its limit is a 413 with the JSON body `{"error": "too_large", "messa
 | `POST /api/sync/push` | Push offline events, keyed rows and the typed study rows (events idempotent by id, rows last write wins); an unknown or foreign workspace is 404 and nothing is applied. Body up to 8 MiB. A keyed row of an unknown family or in the wrong scope is skipped and counted in `dataRefused` ([Core data API](Core-data-api)) |
 | `POST /api/segment` | 256 KiB |
 | `POST /api/library/read-next` | 2 MiB (`known` at most 200,000 ids) |
-| `POST /api/library/upload` | the epub up to 20 MiB (plus 1 MiB multipart overhead) |
-| `POST /api/journal/photos` | 10 MiB |
-| `POST /api/account/avatar` | the picture up to 5 MB (counted while the body is read; plus 16 KiB multipart overhead) |
-| `POST /api/admin/packs`, `POST /api/account/restore` | 128 MiB |
-| `POST /api/admin/dictionaries` | no total cap |
+| `POST /api/library/upload`, `POST /api/library/import` | the file up to 20 MiB (plus 1 MiB multipart framing) |
+| `POST /api/journal/photos` | the photo up to 10 MiB (plus 1 MiB multipart framing) |
+| `POST /api/account/avatar` | the picture up to 5 MiB (plus 1 MiB multipart framing) |
+| `POST /api/admin/packs`, `POST /api/admin/dictionaries`, `POST /api/account/restore` | 128 MiB (the packs plus 1 MiB multipart framing) |

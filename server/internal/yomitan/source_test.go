@@ -212,6 +212,8 @@ func TestRichRoundTrips(t *testing.T) {
 // Fingerprint's reads count against MaxTotalBytes (a zip bomb of picture
 // candidates, which nothing else opens, never inflates past it), and a
 // picture candidate is read at most MaxImageBytes (+1) like Image reads it.
+// Since #324 a zip that declares more than MaxTotalBytes is refused when it
+// is opened, before any read.
 func TestFingerprintKeepsTheTotalReadCap(t *testing.T) {
 	oldTotal, oldImage := yomitan.MaxTotalBytes, yomitan.MaxImageBytes
 	defer func() { yomitan.MaxTotalBytes, yomitan.MaxImageBytes = oldTotal, oldImage }()
@@ -223,7 +225,7 @@ func TestFingerprintKeepsTheTotalReadCap(t *testing.T) {
 	fingerprint := func() error {
 		s, err := yomitan.OpenZip(path)
 		if err != nil {
-			t.Fatal(err)
+			return err
 		}
 		defer s.Close()
 		_, err = s.Fingerprint("x")
@@ -233,6 +235,7 @@ func TestFingerprintKeepsTheTotalReadCap(t *testing.T) {
 	if err := fingerprint(); !errors.Is(err, pack.ErrInvalidPack) {
 		t.Fatalf("2000 bytes of pictures under a 1000-byte budget: %v, want an invalid pack", err)
 	}
+	yomitan.MaxTotalBytes = 2100
 	yomitan.MaxImageBytes = 10
 	if err := fingerprint(); err != nil {
 		t.Fatalf("pictures read at most 11 bytes each: %v", err)

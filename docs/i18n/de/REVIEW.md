@@ -555,3 +555,10 @@ The 4 new keys of the reader's writing direction (`reader.display.writing`, `.ho
   visible after switching to Waagerecht; „im Original“ keeps it true and says why vertical was chosen.
 - `writing`, `horizontal`, `vertical` (both): fine as they are; the pair Waagerecht/Senkrecht kept.
 - Glossary: a section „Vertical text (#150)“.
+
+## Upload intake (2026-12-01, #324)
+
+One new key, `apiError.uploadTimeout` (an upload stopped for taking too long), read by two native-German teacher
+agents. Both kept „Der Upload hat zu lange gedauert und wurde abgebrochen. Versuch es mit einer schnelleren
+Verbindung noch einmal.“ (glossary „der Upload“, the catalogue's „Versuch es … noch einmal“; plain „Verbindung“
+reads as the device's network link). Nothing changed.

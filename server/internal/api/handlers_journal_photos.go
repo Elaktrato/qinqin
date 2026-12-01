@@ -4,7 +4,6 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
-	"io"
 	"log"
 	"net/http"
 	"path/filepath"
@@ -15,13 +14,8 @@ import (
 
 	"qinqin/internal/ai"
 	"qinqin/internal/imaging"
+	"qinqin/internal/intake"
 	"qinqin/internal/journal"
-)
-
-const (
-	maxPhotoBytes      = 10 << 20 // an uploaded photo
-	maxPhotoFormBody   = maxPhotoBytes + 1<<20
-	maxPhotoFormMemory = 1 << 20
 )
 
 // normalizeBounded waits for one of the server's decode slots
@@ -46,21 +40,12 @@ func (s *server) handleUploadPhoto(w http.ResponseWriter, r *http.Request) {
 	if u == nil {
 		return
 	}
-	tooBig := func() {
-		writeError(w, http.StatusRequestEntityTooLarge, "photo_too_large", "That photo is larger than 10 MB.")
-	}
-	r.Body = http.MaxBytesReader(w, r.Body, maxPhotoFormBody)
-	if err := r.ParseMultipartForm(maxPhotoFormMemory); err != nil {
-		var big *http.MaxBytesError
-		if errors.As(err, &big) {
-			tooBig()
-		} else {
-			writeError(w, http.StatusBadRequest, "bad_request", "Malformed request body.")
-		}
+	up, err := intake.Receive(w, r, intake.Photo, "")
+	if err != nil {
+		writeUploadError(w, r, err)
 		return
 	}
-	defer r.MultipartForm.RemoveAll()
-	wsID, ok := parseWorkspaceID(r.FormValue("workspace"))
+	wsID, ok := parseWorkspaceID(formField(up, r, "workspace"))
 	if !ok {
 		writeError(w, http.StatusBadRequest, "bad_request", "Form field \"workspace\" with a workspace id required.")
 		return
@@ -79,21 +64,7 @@ func (s *server) handleUploadPhoto(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusTooManyRequests, "rate_limited", "You have uploaded "+strconv.Itoa(photoUploadsHour)+" photos this hour. Try again later.")
 		return
 	}
-	file, _, err := r.FormFile("file")
-	if err != nil {
-		writeError(w, http.StatusBadRequest, "bad_request", "Multipart field \"file\" with the photo required.")
-		return
-	}
-	defer file.Close()
-	data, err := io.ReadAll(io.LimitReader(file, maxPhotoBytes+1))
-	if err != nil {
-		writeError(w, http.StatusBadRequest, "bad_request", "Malformed request body.")
-		return
-	}
-	if len(data) > maxPhotoBytes {
-		tooBig()
-		return
-	}
+	data := up.Data
 	jpegData, err := normalizeBounded(r.Context(), data)
 	switch {
 	case errors.Is(err, context.Canceled), errors.Is(err, context.DeadlineExceeded):
@@ -143,9 +114,8 @@ func (s *server) handleGetPhoto(w http.ResponseWriter, r *http.Request) {
 		photoNotFound(w, err)
 		return
 	}
-	w.Header().Set("Content-Type", "image/jpeg")
+	setFileHeaders(w.Header(), "image/jpeg")
 	w.Header().Set("Cache-Control", "no-store")
-	w.Header().Set("X-Content-Type-Options", "nosniff")
 	w.Write(data)
 }
 

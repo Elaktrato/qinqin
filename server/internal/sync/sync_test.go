@@ -31,7 +31,7 @@ func init() {
 }
 
 // newUser creates a user and returns its id.
-func newUser(t *testing.T, sqlDB *sql.DB, username string) int64 {
+func newUser(t testing.TB, sqlDB *sql.DB, username string) int64 {
 	t.Helper()
 	u, err := auth.CreateUser(context.Background(), sqlDB, username, "secret-pass-"+username, false)
 	if err != nil {
@@ -41,7 +41,7 @@ func newUser(t *testing.T, sqlDB *sql.DB, username string) int64 {
 }
 
 // newWorkspace creates a zh workspace for the user and returns its id.
-func newWorkspace(t *testing.T, sqlDB *sql.DB, userID int64) int64 {
+func newWorkspace(t testing.TB, sqlDB *sql.DB, userID int64) int64 {
 	t.Helper()
 	res, err := sqlDB.Exec(`
 		INSERT INTO workspaces (user_id, language, settings, updated_at)

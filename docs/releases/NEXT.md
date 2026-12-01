@@ -4,6 +4,9 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Upgrading
 
+- Uploads now have deadlines (#324): an upload that sends nothing for 60 s, or runs past 2 to 30 minutes depending on
+  its kind, is stopped with 408 `upload_timeout`. Install very large packs over a slow link with `qinqin seed`
+  ([Upload limits](../wiki/Admin-upload-limits.md)).
 - Migration 065 adds the search index of the learners' own texts (#308). The first start after the upgrade indexes
   every journal entry, library book, note and own sentence in the background; the database grows by about three to
   five times the indexed text.
@@ -37,3 +40,9 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 - **Search your own texts** (#308): the search page also finds the query in your journal, books and imported texts,
   notes and own sentences, inside words too, by kana, romaji or pinyin and in every form of a Japanese verb; results
   open at their place (the reader at the paragraph). Contract 70.
+
+## Security
+
+- One upload intake for every upload (#324): sizes stopped while the file arrives, the type judged by the content,
+  every zip checked for bombs, unsafe names, duplicates and links before a file in it is read, file names kept only
+  for display; every parser has a fuzz test.

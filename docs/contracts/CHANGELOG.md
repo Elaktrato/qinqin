@@ -5,6 +5,24 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #324 — the shared upload intake (contract 74)
+
+- **New contract folder `uploads/`** with the fixture `uploads/intake.json` (rule `uploads/intake`): one intake for
+  every upload route (`POST /api/admin/packs`, `/api/admin/dictionaries`, `/api/library/upload`,
+  `/api/library/import`, `/api/account/avatar`, `/api/journal/photos`, `/api/account/restore`): the caps enforced
+  while reading, the content types sniffed from the first 512 bytes (never the name or the client's `Content-Type`),
+  the form fields (at most 16 parts, 8 KiB each), the deadlines (60 s without a byte; 2, 5 or 30 minutes in total),
+  and the archive rules every zip passes (entries, sizes, a 200:1 ratio, overlapping members, unsafe names,
+  duplicates ignoring case and file/folder clashes, links and special files, encryption, methods).
+- **New error code** `upload_timeout` (408, `auth/errors.json`).
+- **Changed answers**: a file whose first bytes are not a type the route accepts is refused before the rest is read,
+  so it gets the route's type code instead of its size code (a 21 MiB text sent as an epub is 422
+  `epub_unreadable`, not 413); `POST /api/account/restore` answers a body that is not a zip at once with 422
+  `backup_invalid` (it was a token whose stage then turned invalid); the text import refuses a name and a content
+  that disagree (a `.epub` that is not a zip, a zip named `.txt`, a PDF, a pasted zip) with 415
+  `import_unsupported`; zips that break an archive rule are `pack_invalid`, `epub_unreadable`, `backup_invalid` or
+  `backup_too_large` with `archive refused (<reason>)` in the message.
+- Book titles and authors never keep bidi marks, overrides or isolates, and a file name is display metadata only.
 ## #310 — storage overview (contract 73)
 
 - **New folder `storage/`** (README, fixture `storage.json`): the twelve categories of the data directory, the

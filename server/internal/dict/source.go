@@ -9,6 +9,8 @@ import (
 	"io/fs"
 	"os"
 	"slices"
+
+	"qinqin/internal/intake"
 )
 
 // openMaybeGz opens path. When path is absent and path+".gz" exists, it
@@ -47,6 +49,15 @@ func openZipMembers(path string, required, optional []string) (io.ReadCloser, er
 	zr, err := zip.OpenReader(path)
 	if err != nil {
 		return nil, fmt.Errorf("open %s: %w", path, err)
+	}
+	// The intake's archive rules (#324), generous limits: these are the
+	// big upstream files an administrator builds packs from.
+	if info, err := os.Stat(path); err != nil {
+		zr.Close()
+		return nil, err
+	} else if err := intake.CheckZip(&zr.Reader, info.Size(), intake.YomitanZip); err != nil {
+		zr.Close()
+		return nil, fmt.Errorf("%s: %w", path, err)
 	}
 	readers := make([]io.Reader, 0, len(required)+len(optional))
 	closers := []io.Closer{zr}

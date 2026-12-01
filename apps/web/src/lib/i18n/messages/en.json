@@ -706,6 +706,7 @@
 	"apiError.unresolvedEntries": "The backup refers to words this server does not have. Confirm that they are dropped to continue.",
 	"apiError.unsupportedImage": "Choose a JPEG, PNG or WebP photo.",
 	"apiError.unsupportedMediaType": "Send the backup file as application/zip.",
+	"apiError.uploadTimeout": "The upload took too long and was stopped. Try again on a faster connection.",
 	"apiError.urlBlocked": "This web address cannot be fetched. Use a public address that starts with http:// or https://.",
 	"apiError.usernameTaken": "That username is already taken.",
 	"apiError.weakPassword": "This password is not allowed: use 10 to 256 characters, and not your username.",
