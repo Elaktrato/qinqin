@@ -351,3 +351,13 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font/licence names stay as they are. Pu
 | result / match (occurrence) | 件 / か所 | 「検索結果が#件」 for results, 「#か所で一致」 for occurrences in one result |
 | sentences (filter) | 例文 | not 自作の例文: the group holds saved and kept AI sentences too |
 | Searching… (status) | 〜を検索中… | status lines use 〜中… |
+
+## Character origins (#230)
+
+| English | Japanese | Note |
+|---|---|---|
+| character origin (glyph origin) | 字源 | |
+| the six categories (六書) | 象形 / 指事 / 会意 / 形声 / 仮借 / 転注 | bare terms, as kanji dictionaries use them |
+| simplified form / other origin | 簡略化された字形 / その他の成り立ち | not 簡体字: the label also shows on Japanese kanji |
+| component roles (meaning, sound, part) | 意符 / 音符 / 部品 | always as a set; the list is 部品 |
+| another form (traditional/simplified) | 別の字体 | |

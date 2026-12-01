@@ -523,3 +523,20 @@ native-Japanese teacher agents ("Sato", "Nakamura"). Applied (builder's decision
 - Not applied: Sato's idea of 「自分の日記・本・メモ」 as the heading. テキスト is also the library's word for an
   imported text, but the section's filters and group headings (日記・本・メモ・例文) say at once what it covers, and one
   phrase is kept in every string (Nakamura).
+
+## Character origins (2026-12-01, #230)
+
+The 21 new keys of the character origin (`entry.origin.*`, `sources.origins.*`, `sources.error.origins`,
+`packs.type.origins`, `packs.uninstall.origins`), read by two native-Japanese teacher agents (R1, R2). Applied:
+
+- Both: the role labels as the dictionary set 意符 / 音符 / 部品 (R2 should-fix for all three, R1 should-fix for 部品 and
+  nits for the others: a bare 音 reads as 音読み, 部分 is vague); `shownFor` 「別の字体である{char}の字源を表示しています。」
+  (R2's form: the learner must see why another character's origin is shown); `packs.uninstall.origins` starts with
+  このパックの.
+- R1, nit: `parts` 部品, the same word as the role label and the anatomy aid.
+- Decided: `kind.simplified` 「簡略化された字形」 (R1) over 簡体字 (R2's nit, which R2 itself limited to Chinese-only
+  labels): the record is also shown on Japanese kanji. `otherLanguage` 「Wiktionaryの{language}の項目による説明です。」
+  (R2's nit; {language} is the localised language name, 中国語).
+- Kept: the bare category names 象形 / 指事 / 会意 / 形声 / 仮借 / 転注 (both ok; R1 notes school uses 〜文字, but the
+  bare forms read well under 字源).
+- Glossary: the categories, the role set, 別の字体.

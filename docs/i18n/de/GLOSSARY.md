@@ -317,3 +317,13 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font names stay as they are.
 | your own texts (journal, books, notes, own sentences) | deine eigenen Texte | one phrase in every string; the deletion line „der eigenen Texte“ (no possessive: it also shows in the admin dialog) |
 | result (one piece in the list) / match (one occurrence in it) | das Ergebnis / der Treffer | „3 Treffer“ for occurrences, „Ergebnisse“ for the list |
 | Also searched for {words}. | „Es wurde auch nach {words} gesucht.“ | a whole sentence, not „Auch gesucht nach …“ |
+
+## Character origins (#230)
+
+| English | German | Note |
+|---|---|---|
+| character origin (glyph origin) | die Zeichenherkunft | collective; no plural „Herkünfte“ |
+| the six categories (六書) | Piktogramm / Ideogramm / Zusammengesetztes Ideogramm / Laut-Bedeutungs-Zeichen / Lehnzeichen / Abgeleitetes Zeichen | 象形 / 指事 / 會意 / 形聲 / 假借 / 轉注; a kind of character, never „… Zusammensetzung“ |
+| simplified form / other origin | Vereinfachte Form / Sonstige Herkunft | |
+| component roles (meaning, sound, part) | Bedeutung / Laut / Teil | short labels after the component; the list is „Bestandteile“ |
+| Wiktionary's {language} entry | der Wiktionary-Eintrag, Abschnitt {language} | Wiktionary pages have language sections |
