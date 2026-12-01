@@ -35,3 +35,17 @@ func TestImportRefusesContentTheNameDoesNotMatch(t *testing.T) {
 		t.Fatalf("nameless epub: %+v %v", r, err)
 	}
 }
+
+// #324: a title never carries bidi overrides or isolates, whichever source
+// it comes from (the confirmed title, the file's own metadata, the text).
+func TestTitlesDropBidiControls(t *testing.T) {
+	r, err := (Importer{}).Import(context.Background(), Input{Kind: KindPaste, Data: []byte("你好"),
+		Title: "a‮b⁦c⁩‏d", WorkspaceLanguage: "zh"})
+	if err != nil || r.Title != "abcd" {
+		t.Fatalf("title %q (%v), want abcd", r.Title, err)
+	}
+	r, err = (Importer{}).Import(context.Background(), Input{Kind: KindPaste, Data: []byte("‮你好世界"), WorkspaceLanguage: "zh"})
+	if err != nil || r.Title != "你好世界" {
+		t.Fatalf("title %q (%v), want 你好世界", r.Title, err)
+	}
+}

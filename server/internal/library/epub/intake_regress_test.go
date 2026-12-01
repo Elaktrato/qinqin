@@ -51,3 +51,13 @@ func TestParseRefusesDuplicatesAndBombs(t *testing.T) {
 		}
 	}
 }
+
+// The epub caps are the contract's epub archive kind
+// (docs/contracts/uploads/intake.json).
+func TestLimitsAreTheContractsEpubKind(t *testing.T) {
+	l := epub.DefaultLimits()
+	k := intake.EpubZip
+	if l.Entries != k.MaxEntries || l.Entry != k.MaxEntry || l.Total != k.MaxTotal {
+		t.Fatalf("epub limits %+v, contract %+v", l, k)
+	}
+}

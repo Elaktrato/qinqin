@@ -29,7 +29,7 @@ func wantInvalid(t *testing.T, what string, data []byte) {
 	}
 }
 
-func simple(t *testing.T, bodies ...string) []byte {
+func simple(t testing.TB, bodies ...string) []byte {
 	t.Helper()
 	chs := map[string]string{}
 	var ids []string

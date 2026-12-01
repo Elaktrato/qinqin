@@ -360,11 +360,12 @@ func allText(chs []library.Chapter) string {
 // the length.
 func cleanTitle(s string) string {
 	s = strings.Join(strings.Fields(strings.Map(func(r rune) rune {
-		if unicode.IsControl(r) {
+		switch {
+		case unicode.IsControl(r):
 			return ' '
 		}
 		return r
-	}, s)), " ")
+	}, library.StripBidi(s))), " ") // #324: a title never reorders the text around it
 	if utf8.RuneCountInString(s) > titleMaxChars {
 		s = string([]rune(s)[:titleMaxChars])
 	}
