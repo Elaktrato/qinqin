@@ -12,7 +12,8 @@ implementation runs.
 manifest.json            written LAST: format, formatVersion (2), appVersion, schemaVersion, createdAt,
                          user {id, username}, counts, files [{name, bytes, sha256}]
 account.json             {username, timeZones [{zone, from, createdAt}], features [{id, enabled}],
-                         interfaceLanguage?}  optional (#73): '' or a language tag (i18n/language-tags.json)
+                         interfaceLanguage?, ownThemes?}  interfaceLanguage optional (#73): '' or a language tag
+                         (i18n/language-tags.json); ownThemes optional (#311): your themes, each in the theme file's form
 account/avatar.jpg       optional (#189): the profile picture, its 256 px JPEG (manifest count `avatar`, 0 or 1)
 refs/entries.json        [{id, language, kind, extKey, written}]   entries any exported row refers to (cards, notes, edits, events)
 refs/dictionaries.json   [{id, packId}]                              dictionaries named by hiddenDictionaries
@@ -116,6 +117,11 @@ then; a restore sets it when present and valid (`i18n/language-tags.json`), leav
 key is absent or null (older archives), and ignores an invalid tag without failing (a preference is not worth a
 refused restore). A server from before #73 decodes `account.json` strictly and refuses such an archive as malformed: restoring
 into an older server is not supported.
+
+`account.json` `ownThemes` (#311, `themes/README.md` "Your themes") is written when the user has themes (left out
+when none). A restore **replaces** the user's themes with the archive's (none when the key is absent), each validated
+as `PUT /api/themes/own/{id}` does (the theme-file rules, the `own-` id, no failing text check); a theme that fails, an
+id given twice or one past the 32 is dropped (counted in `droppedRows`), never a refused restore.
 
 ### Profile picture (#189)
 

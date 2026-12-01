@@ -5,6 +5,21 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #311 — your themes: the theme editor (contract 82)
+
+- **`themes/README.md`** "Your themes": up to 32 personal themes per account, each a theme of the theme file whose id
+  starts with `own-`; a failing text check (4.5:1) blocks a save, 3:1 checks warn. New fixture **`themes/own-themes.json`**
+  (rule `themes/own-themes`): limits, validation, blocking and warnings, import and export ids, CSS-injection cases.
+- **New routes** (signed in, own rows only, no access tokens): `GET /api/themes/own`, `PUT` and `DELETE
+  /api/themes/own/{id}`, `POST /api/themes/own/import` (nothing stored), `GET /api/themes/own/{id}/export?as=file|pack`.
+  New error codes `theme_invalid` (400), `theme_contrast` (422), `theme_limit` (409) (`auth/errors.json`).
+- **Theme packs:** an uploaded pack may not use a theme id starting with `own-` (400 `pack_invalid`).
+- **`uploads/intake.json`**: the rule `theme` (field `file`, 256 KiB, text, memory, 2 min; `too_large`, `theme_invalid`).
+- **Deletion preview**: the field `ownThemes` (`auth/admin-users.json`). **Backup**: `account.json` `ownThemes`
+  (optional; a restore replaces your themes, each validated again).
+- **Service worker** (`pwa/`): `GET /api/themes/own` is kept per credential.
+- Stored data: migration 074 `user_themes` (user data).
+
 ## #372 — the browser add-on's toolbar panel (contract 76)
 
 - **`addon/README.md`**: a section "The stored state and the toolbar panel": the `enabled` item in the add-on's
