@@ -27,7 +27,10 @@ A prompt's **key** is the drill item: whitespace-free, at most 200 code points (
 | `ai` | `ai:d<16 lower-case hex>` | a sentence in the journal's explanation language | none | `ai {provider, model, level}`: shown as AI-written |
 
 - **Tatoeba**: sentences of the bundled packs (`credit_id > 0`) filed under a word of the workspace's live cards, in the
-  workspace language, with a translation and at most 40 code points, one per Tatoeba id; a random choice.
+  workspace language, with a translation and at most 40 code points, one per Tatoeba id; a random choice. Of the
+  rows of one id (filed under several words, or given by two packs, #373), one is taken whole: the one naming its owner
+  and its translation's id first, so the English text always comes with its own translator. An id-only credit
+  (`ja-sentences-openjlpt`) shows "Tatoeba #<id>".
 - **Course**: the unit texts of the language's live courses whose English translation has as many lines as the body,
   line by line, for the units the workspace has a `course` event of (`courses/README.md`, a lesson started or
   finished or a unit test); in course order.

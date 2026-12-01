@@ -5,6 +5,31 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #373 — more from OpenJLPT: word sentences, grammar tags, short meanings (contract 84)
+
+- **Sense display (`senses/`)**: a new class **`short`**. A sense tagged `short` (a `glosses-json` dictionary's line)
+  gives a short unit, shown before every other unit; when an entry has one, every other unit is `folded` (cards and
+  the lookup popup show the short meaning with the rest behind "more"; the entry page shows all). The one gloss of
+  server lists is the short one; `GET /api/search` hits and AI example requests skip only folded sensitive units. The
+  `short` tag is never a chip; the popup ignores it on a dictionary the workspace hides. New cases in
+  `senses/display.json`.
+- **New dictionary format `glosses-json`** (`glosses.json` `{"entries": [{"word", "reading", "glosses"}]}`): each line
+  is one sense tagged `short` and `reading:<reading>` on the word entry with that form and reading; it never makes an
+  entry (unknown words are skipped and counted); seeding imports it after the other dictionaries. Pack
+  `ja-glosses-openjlpt` (Waller's glosses via OpenJLPT, CC BY-SA 4.0).
+- **Sentences packs**: a word group may carry `reading` (resolved by form and reading); a sentence's credit may be
+  its `id` alone (`tid` optional; a `tby` still needs its `tid`), shown "Tatoeba #<id>". A Tatoeba sentence two packs
+  give one entry is listed once by `GET /api/entries/{id}` and the eligibility rule (the copy with an owner, else the
+  first, in the first copy's place). Pack `ja-sentences-openjlpt` (13,718 Tatoeba sentences via OpenJLPT).
+- **Grammar**: a lesson may carry `tags` (0–10 ids `^[a-z]+(-[a-z]+)*$`, at most 40 characters). `GET /api/grammar`
+  summaries carry `tags` when the point has any: the lesson's own, then those of the installed lessons of other packs
+  teaching the same point (`sameAs`, either direction); `GET /api/grammar/{pack}/{lesson}` adds `tags` (always an
+  array, the same rule; the lesson's own stay in `lesson.tags`). Go: `grammar.PointTags` (for #375).
+- **Translation prompts (`translation/`)**: of the rows of one Tatoeba id, the prompt takes one row whole, the one
+  naming its owner and its translation's id first (it took the smallest value of each column, which could pair one
+  copy's English text with the other copy's credit).
+- No new route, no stored-data change, no migration.
+
 ## #323 — the permission table and the authorization matrix (contract 77)
 
 - **New fixture `auth/permissions.json`** (rule `auth/permissions`, `auth/README.md` "The permission table"):
