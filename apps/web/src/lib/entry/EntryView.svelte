@@ -12,6 +12,7 @@
 	import { getCharsUnderRadical, getEntry } from '$lib/api/entries';
 	import type { Entry, EntryBase, EntryDetail } from '$lib/api/types';
 	import Anatomy from '$lib/aids/Anatomy.svelte';
+	import CharacterOrigin from '$lib/aids/CharacterOrigin.svelte';
 	import EntryPicture from '$lib/aids/EntryPicture.svelte';
 	import WordMap from '$lib/aids/WordMap.svelte';
 	import { chineseScript } from '$lib/features/practice/lookAlikes/sets';
@@ -532,6 +533,7 @@
 				{#if readNote}<p class="read-note" role="status">{readNote}</p>{/if}
 				{#if exampleError}<p class="example-error" role="alert">{exampleError}</p>{/if}
 				{#key entry.id}<AiExamples entry={entry} onkept={addSentence} />{/key}
+				{#key entry.id}<CharacterOrigin entryId={entry.id} written={entry.written} language={entry.language} />{/key}
 				{#key entry.id}<WordMap
 						entryId={entry.id}
 						{entry}

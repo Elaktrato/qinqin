@@ -120,6 +120,16 @@ test('the search in your own texts fits a 360 px phone: a long title, a long sni
 	await expectNoSidewaysScroll(page, `${path} own results`);
 });
 
+test('a character origin fits a 360 px phone: a long gloss and a long word in its text (#230)', async ({ page, learner }) => {
+	const id = await learner.entryId('zh', '好');
+	const path = `/entry/${id}`;
+	await check(page, path);
+	const origin = page.getByTestId('origin');
+	await expect(origin).toBeVisible();
+	await expect(origin.getByRole('link', { name: 'Wiktionary' })).toHaveAttribute('href', 'https://en.wiktionary.org/wiki/%E5%A5%BD#Chinese');
+	await expectNoSidewaysScroll(page, `${path} origin`);
+});
+
 test('the tone-pair drill fits a 360 px phone (#180)', async ({ page, learner }) => {
 	await page.addInitScript((id) => localStorage.setItem('qinqin.workspace', String(id)), learner.workspaces.zh);
 	// One answer, so the grid shows a weak pair and the weakest round has an item.
