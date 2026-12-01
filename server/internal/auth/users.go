@@ -132,12 +132,15 @@ type AdminUser struct {
 type AdminMFA struct {
 	TOTP  bool `json:"totp"`
 	Email bool `json:"email"`
+	// Passkeys counts the user's passkeys (#156); the two-step reset removes them all.
+	Passkeys int `json:"passkeys"`
 }
 
 const adminUserSelect = `
 	SELECT u.id, u.username, u.email, u.email_verified_at, u.admin, u.disabled_at, u.must_change_password, u.created_at,
 	       (SELECT MAX(s.last_used_at) FROM sessions s WHERE s.user_id = u.id),
 	       EXISTS (SELECT 1 FROM mfa_totp t WHERE t.user_id = u.id AND t.confirmed_at IS NOT NULL), u.mfa_email,
+	       (SELECT COUNT(*) FROM passkeys p WHERE p.user_id = u.id),
 	       COALESCE((SELECT a.hash FROM user_avatars a WHERE a.user_id = u.id), '')
 	FROM users u`
 
@@ -146,13 +149,13 @@ type rowScanner interface{ Scan(dest ...any) error }
 func scanAdminUser(r rowScanner) (AdminUser, error) {
 	var a AdminUser
 	var email, verified, disabled, seen sql.NullString
-	var admin, must, totp, mfaEmail int
+	var admin, must, totp, mfaEmail, passkeys int
 	var avatarHash string
-	if err := r.Scan(&a.ID, &a.Username, &email, &verified, &admin, &disabled, &must, &a.CreatedAt, &seen, &totp, &mfaEmail, &avatarHash); err != nil {
+	if err := r.Scan(&a.ID, &a.Username, &email, &verified, &admin, &disabled, &must, &a.CreatedAt, &seen, &totp, &mfaEmail, &passkeys, &avatarHash); err != nil {
 		return AdminUser{}, err
 	}
 	a.AvatarURL = avatar.URLOf(a.ID, avatarHash)
-	a.MFA = AdminMFA{TOTP: totp != 0, Email: mfaEmail != 0}
+	a.MFA = AdminMFA{TOTP: totp != 0, Email: mfaEmail != 0, Passkeys: passkeys}
 	a.Admin, a.MustChangePassword = admin != 0, must != 0
 	a.Disabled, a.EmailVerified = disabled.Valid, verified.Valid
 	if email.Valid {
@@ -599,12 +602,16 @@ func (u *Users) ResetUserMFA(ctx context.Context, actorID, id int64) error {
 	} else if err != nil {
 		return fmt.Errorf("read user: %w", err)
 	}
+	passkeys, err := CountPasskeys(ctx, tx, id)
+	if err != nil {
+		return fmt.Errorf("count passkeys: %w", err)
+	}
 	sessions, tokens, err := ResetMFA(ctx, tx, id)
 	if err != nil {
 		return err
 	}
 	if err := Audit(ctx, tx, AuditEvent{Action: "mfa_reset", ActorID: actorID, TargetID: &id,
-		Detail: map[string]any{"revoked": sessions, "tokens": tokens}}); err != nil {
+		Detail: map[string]any{"revoked": sessions, "tokens": tokens, "passkeys": passkeys}}); err != nil {
 		return err
 	}
 	return tx.Commit()

@@ -34,6 +34,9 @@ var auditKeys = map[string]bool{
 	"tokenId": true, "days": true, "limited": true, "tokens": true,
 	// Storage actions (#310): how many bytes a removal freed.
 	"bytes": true,
+	// Passkeys (#156): the row id of a passkey and how many a reset removed.
+	// Never the label, the credential id or the key.
+	"passkeyId": true, "passkeys": true,
 }
 
 // maxAuditValue caps a string detail value (in bytes).
