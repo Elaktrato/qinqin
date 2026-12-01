@@ -108,3 +108,13 @@ func WithPushSender(sender reminders.PushSender) Option {
 
 // WithHealthDone receives a repair's name once per finished background repair.
 func WithHealthDone(ch chan string) Option { return func(s *server) { s.health.done = ch } }
+
+// RoutePatterns lists the patterns of routes(), so the authorization walk
+// (authz_matrix_test.go) can check that the permission table has them all.
+func RoutePatterns(sqlDB *sql.DB) []string {
+	var out []string
+	for _, rt := range newServer(sqlDB, "", nil).routes() {
+		out = append(out, rt.pattern)
+	}
+	return out
+}
