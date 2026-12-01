@@ -682,3 +682,42 @@ test('five daily goals fit a 360 px phone: the list on Home, the forms in Settin
 	await expect(page.getByText(msg('settings.goal.full', { max: 5 }))).toBeVisible();
 	await check(page, '/stats/week');
 });
+
+test('the largest reading settings fit a 360 px phone: 150 % interface, 200 % study text, the widest spacing (#234)', async ({ page, learner }) => {
+	// The account's appearance row (user-global) with every reading setting at its largest, the dyslexic font (from the
+	// device or the fallback: this server has no font pack), high contrast and the reading ruler.
+	await learner.api.call('PUT', '/api/rows/appearance', {
+		version: 1,
+		uiSize: 150,
+		studySize: 200,
+		lineSpacing: 'loose',
+		letterSpacing: 'wider',
+		wordSpacing: 'wider',
+		latinFont: 'dyslexic',
+		contrast: 'high',
+		readingRuler: true
+	});
+	await page.addInitScript((id) => localStorage.setItem('qinqin.workspace', String(id)), learner.workspaces.ja);
+	// A new card, so the session has one to show.
+	await addCards(learner, 'ja', [{ kind: 'vocab', written: '学校' }]);
+	const bookId = await addBook(learner, 'ja', '学校の本', ['私は学校に行きます。', '水を飲みます。']);
+	const entry = await learner.entryId('ja', '学校');
+	await page.goto('/');
+	await expect.poll(() => page.evaluate(() => getComputedStyle(document.documentElement).fontSize)).toBe('24px');
+	// Every path is measured before the test fails, so one run names every screen that does not fit.
+	for (const path of ['/', '/settings?tab=appearance', `/reader/book/${bookId}/0`, `/entry/${entry}`, '/flashcards', '/search', '/stats', '/practice', '/sources']) {
+		await open(page, path);
+		const report = await sidewaysOverflow(page);
+		expect.soft(report.offenders, `${path}: elements sticking out of the screen`).toEqual([]);
+		expect.soft(report.scrollWidth, `${path}: the page scrolls sideways`).toBeLessThanOrEqual(report.screenWidth);
+	}
+	expect(test.info().errors).toEqual([]);
+	await test.step('/study/session at the largest sizes', async () => {
+		await page.goto('/study');
+		await page.getByRole('dialog', { name: msg('study.modal.title') }).getByRole('button', { name: msg('study.summary.start') }).click();
+		await expect(page.getByRole('button', { name: msg('flashcards.card.showAnswer') })).toBeVisible();
+		await expectNoSidewaysScroll(page, '/study/session (largest reading settings)');
+		await page.getByRole('button', { name: msg('flashcards.card.showAnswer') }).click();
+		await expectNoSidewaysScroll(page, '/study/session answer (largest reading settings)');
+	});
+});
