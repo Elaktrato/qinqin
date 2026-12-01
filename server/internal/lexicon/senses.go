@@ -29,6 +29,12 @@ const TagReading = "reading:"
 // the word map). A client shows it nowhere as a chip.
 const TagAntonym = "ant:"
 
+// TagShort marks a short sense (#373): one line of short meanings, most
+// important first, from a glosses-json dictionary. The display rule shows it
+// first and folds the other units behind it (DisplaySenses); a client shows
+// it nowhere as a chip.
+const TagShort = "short"
+
 // Marks of a sensitive unit, strongest first.
 const (
 	MarkVulgar     = "vulg"

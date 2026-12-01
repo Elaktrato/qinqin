@@ -78,7 +78,7 @@ func TestPackCreditsMustBeOnTheSentence(t *testing.T) {
 	seedWords(t, sqlDB)
 	for name, bad := range map[string]string{
 		"translation owner without its id": `{"entries":[{"word":"你好","sentences":[{"id":7,"hanzi":"你好。","translation":"Hi.","by":"x","tby":"y"}]}]}`,
-		"old credits map":   `{"entries":[{"word":"你好","sentences":[{"id":7,"hanzi":"你好。","translation":"Hi."}]}],"credits":{"7":{"by":"x","tid":8,"tby":"y"}}}`,
+		"old credits map":                  `{"entries":[{"word":"你好","sentences":[{"id":7,"hanzi":"你好。","translation":"Hi."}]}],"credits":{"7":{"by":"x","tid":8,"tby":"y"}}}`,
 	} {
 		if _, err := sentences.ImportPack(context.Background(), sqlDB, buildPack(t, "mini", bad)); err == nil {
 			t.Errorf("%s: a pack without the credit on the sentence was accepted", name)
