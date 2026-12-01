@@ -18,13 +18,15 @@ type SealedColumn struct {
 
 // SealedColumns is every fingerprint column of the schema (a test guards
 // that no `*_fp` column is missing): the AI keys, the SMTP password, the
-// two-factor secrets (current and pending) and the web push key.
+// two-factor secrets (current and pending), the web push key and the
+// off-site backup's storage secret (#233).
 var SealedColumns = []SealedColumn{
 	{"ai_keys", "secret_fp", ""},
 	{"smtp_settings", "secret_fp", "password_ct IS NOT NULL AND length(password_ct) > 0"},
 	{"mfa_totp", "secret_fp", "secret_ct IS NOT NULL"},
 	{"mfa_totp", "pending_fp", "pending_ct IS NOT NULL"},
 	{"push_vapid", "secret_fp", ""},
+	{"offsite_backup_settings", "secret_fp", "secret_ct IS NOT NULL"},
 }
 
 // secrets is QINQIN_SECRET and QINQIN_SECRET_PREVIOUS as parsed.

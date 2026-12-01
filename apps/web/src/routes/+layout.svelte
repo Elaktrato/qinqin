@@ -38,6 +38,7 @@
 	import StudyModal from '$lib/features/flashcards/setup/StudyModal.svelte';
 	import ShortcutsOverlay from '$lib/shortcuts/ShortcutsOverlay.svelte';
 	import { applyHanziVars, hanziVars } from '$lib/fonts/hanziVars';
+	import { applyReading, readingVars, saveLastReading } from '$lib/theme/reading';
 	import '../app.css';
 	import '$lib/fonts/hanzi.css';
 	import { existingApp, provideApp } from '$lib/context/context';
@@ -318,9 +319,22 @@
 	// preview) sets one stack per script on :root, an installed pack face
 	// first; only that face's slices are registered.
 	const hanziFont = $derived((app.theme.preview ?? app.theme.appearance).hanziFont);
+	const latinFont = $derived((app.theme.preview ?? app.theme.appearance).latinFont);
 	$effect(() => {
 		applyHanziVars(hanziVars(hanziFont, app.fonts.installed), document.documentElement);
-		app.fonts.need('app', [hanziFont]);
+		app.fonts.need('app', latinFont === 'default' ? [hanziFont] : [hanziFont, latinFont]);
+	});
+
+	// The reading settings (#234): sizes, spacing and the Latin face on :root,
+	// the saved row (or the Appearance preview); a saved state is kept on the
+	// device for the next start's first paint (app.html). Only once the row is
+	// known, so the first paint is never overwritten by the defaults.
+	$effect(() => {
+		const preview = app.theme.preview;
+		if (preview === null && !app.theme.rowLoaded) return;
+		const vars = readingVars(preview ?? app.theme.appearance, app.fonts.installed);
+		applyReading(vars, document.documentElement);
+		if (preview === null) saveLastReading(vars);
 	});
 
 	// The learner's time zone history (and, once per account, the browser

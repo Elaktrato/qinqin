@@ -668,7 +668,7 @@ test('a grammar diagram and a word map fit a 360 px phone, light and dark (#276)
 	}
 });
 
-test('two grammar packs as one list per level fit a 360 px phone (OpenJLPT plan, Task B)', async ({ page, learner }) => {
+test('two grammar packs as one list per level, the topic filter and a lesson\'s topics fit a 360 px phone (OpenJLPT plan, Task B; #373)', async ({ page, learner }) => {
 	await page.addInitScript((id) => localStorage.setItem('qinqin.workspace', String(id)), learner.workspaces.ja);
 	// The suite installs no grammar pack: qinqin's own lessons and a second pack whose points name them (sameAs).
 	const credits = { version: '1', language: 'ja', notice: '' };
@@ -677,8 +677,8 @@ test('two grammar packs as one list per level fit a 360 px phone (OpenJLPT plan,
 		{ id: 'n4', name: 'Level N4 · Everyday Japanese', schemeLevels: [] }
 	];
 	const ownLessons = [
-		{ id: 'n5-mashou', level: 'n5', title: 'ませんか, ましょう, ましょうか: inviting and offering', summary: 'V-ます stem + ましょう', examples: 6 },
-		{ id: 'n4-deshou', level: 'n4', title: 'でしょう / だろう: probably, right?', summary: 'plain form + でしょう', examples: 6 }
+		{ id: 'n5-mashou', level: 'n5', title: 'ませんか, ましょう, ましょうか: inviting and offering', summary: 'V-ます stem + ましょう', examples: 6, tags: ['suggestion', 'invitation', 'politeness'] },
+		{ id: 'n4-deshou', level: 'n4', title: 'でしょう / だろう: probably, right?', summary: 'plain form + でしょう', examples: 6, tags: ['conjecture'] }
 	];
 	const ownPack = { ...credits, packId: 'e2e-own', name: 'Japanese grammar (≈ JLPT levels)', license: 'CC-BY-4.0', attribution: 'qinqin tests', levels };
 	const points = {
@@ -693,7 +693,7 @@ test('two grammar packs as one list per level fit a 360 px phone (OpenJLPT plan,
 			{ id: 'mashou-ka', level: 'n5', title: '〜ましょうか', summary: 'shall I ...?', examples: 3, sameAs: ['e2e-own:n5-mashou'] },
 			{ id: 'masen-ka', level: 'n5', title: '〜ませんか', summary: "won't you ...?", examples: 3, sameAs: ['e2e-own:n5-mashou'] },
 			{ id: 'deshou', level: 'n5', title: '〜でしょう', summary: 'probably; I think; ..., right?', examples: 3, sameAs: ['e2e-own:n4-deshou'] },
-			{ id: 'nakereba-naranai-nakute-wa-ikenai', level: 'n5', title: '〜なければならない / 〜なくてはいけない', summary: 'must; have to', examples: 3 }
+			{ id: 'nakereba-naranai-nakute-wa-ikenai', level: 'n5', title: '〜なければならない / 〜なくてはいけない', summary: 'must; have to', examples: 3, tags: ['obligation', 'necessity'] }
 		]
 	};
 	await page.route(/\/api\/grammar(\?.*)?$/, (route) => route.fulfill({ json: [{ ...ownPack, lessons: ownLessons }, points] }));
@@ -708,7 +708,7 @@ test('two grammar packs as one list per level fit a 360 px phone (OpenJLPT plan,
 	};
 	const related = points.lessons.slice(0, 3).map((l) => ({ pack: points.packId, packName: points.name, lesson: l.id, level: 'n5', title: l.title }));
 	await page.route(/\/api\/grammar\/e2e-own\/n5-mashou$/, (route) =>
-		route.fulfill({ json: { pack: ownPack, lesson, prev: '', next: 'n4-deshou', related } })
+		route.fulfill({ json: { pack: ownPack, lesson, prev: '', next: 'n4-deshou', related, tags: ownLessons[0].tags } })
 	);
 
 	await check(page, '/grammar');
@@ -718,9 +718,16 @@ test('two grammar packs as one list per level fit a 360 px phone (OpenJLPT plan,
 	await expect(page.getByRole('link', { name: '〜ませんか' })).toBeVisible();
 	await expect(page.getByText(msg('grammar.browse.sameAs', { title: ownLessons[1].title, level: levels[1].name }))).toBeVisible();
 
+	// The topic filter (#373): one topic keeps its rows and fits the phone.
+	await page.getByRole('combobox', { name: msg('grammar.browse.topic') }).selectOption('obligation');
+	await expect(page.getByRole('link', { name: /〜なければならない/ })).toBeVisible();
+	await expect(page.getByRole('link', { name: '〜ませんか' })).toHaveCount(0);
+	await expectNoSidewaysScroll(page, '/grammar (topic filter)');
+
 	await check(page, '/grammar/e2e-own/n5-mashou');
 	await expect(page.getByRole('heading', { name: msg('grammar.lesson.related') })).toBeVisible();
 	await expect(page.getByRole('link', { name: '〜ましょうか' })).toBeVisible();
+	await expect(page.getByText(msg('grammar.tag.invitation'))).toBeVisible();
 });
 
 test('five daily goals fit a 360 px phone: the list on Home, the forms in Settings → Study, the lines in Stats → Week (#162)', async ({ page, learner }) => {
@@ -738,4 +745,43 @@ test('five daily goals fit a 360 px phone: the list on Home, the forms in Settin
 	await check(page, '/settings?tab=study');
 	await expect(page.getByText(msg('settings.goal.full', { max: 5 }))).toBeVisible();
 	await check(page, '/stats/week');
+});
+
+test('the largest reading settings fit a 360 px phone: 150 % interface, 200 % study text, the widest spacing (#234)', async ({ page, learner }) => {
+	// The account's appearance row (user-global) with every reading setting at its largest, the dyslexic font (from the
+	// device or the fallback: this server has no font pack), high contrast and the reading ruler.
+	await learner.api.call('PUT', '/api/rows/appearance', {
+		version: 1,
+		uiSize: 150,
+		studySize: 200,
+		lineSpacing: 'loose',
+		letterSpacing: 'wider',
+		wordSpacing: 'wider',
+		latinFont: 'dyslexic',
+		contrast: 'high',
+		readingRuler: true
+	});
+	await page.addInitScript((id) => localStorage.setItem('qinqin.workspace', String(id)), learner.workspaces.ja);
+	// A new card, so the session has one to show.
+	await addCards(learner, 'ja', [{ kind: 'vocab', written: '学校' }]);
+	const bookId = await addBook(learner, 'ja', '学校の本', ['私は学校に行きます。', '水を飲みます。']);
+	const entry = await learner.entryId('ja', '学校');
+	await page.goto('/');
+	await expect.poll(() => page.evaluate(() => getComputedStyle(document.documentElement).fontSize)).toBe('24px');
+	// Every path is measured before the test fails, so one run names every screen that does not fit.
+	for (const path of ['/', '/settings?tab=appearance', `/reader/book/${bookId}/0`, `/entry/${entry}`, '/flashcards', '/search', '/stats', '/practice', '/sources']) {
+		await open(page, path);
+		const report = await sidewaysOverflow(page);
+		expect.soft(report.offenders, `${path}: elements sticking out of the screen`).toEqual([]);
+		expect.soft(report.scrollWidth, `${path}: the page scrolls sideways`).toBeLessThanOrEqual(report.screenWidth);
+	}
+	expect(test.info().errors).toEqual([]);
+	await test.step('/study/session at the largest sizes', async () => {
+		await page.goto('/study');
+		await page.getByRole('dialog', { name: msg('study.modal.title') }).getByRole('button', { name: msg('study.summary.start') }).click();
+		await expect(page.getByRole('button', { name: msg('flashcards.card.showAnswer') })).toBeVisible();
+		await expectNoSidewaysScroll(page, '/study/session (largest reading settings)');
+		await page.getByRole('button', { name: msg('flashcards.card.showAnswer') }).click();
+		await expectNoSidewaysScroll(page, '/study/session answer (largest reading settings)');
+	});
 });

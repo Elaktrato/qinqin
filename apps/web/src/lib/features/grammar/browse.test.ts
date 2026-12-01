@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { browseView, orderPacks, shortLevelName } from './browse';
+import { browseView, orderPacks, shortLevelName, topicsOf } from './browse';
 import type { PackInfo, Progress } from './types';
 
 const pack: PackInfo = {
@@ -160,6 +160,54 @@ describe('browseView with a second pack that names the first (sameAs)', () => {
 		const v = browseView([other], [], new Map());
 		expect(rowsOf(v).map((r) => r.id)).toEqual(['mashou', 'masen-ka', 'deshou', 'ya', 'gone', 'n3-only']);
 		expect(rowsOf(v).every((r) => r.also.length === 0 && r.samePoint === null)).toBe(true);
+	});
+});
+
+describe('the topic filter (#373)', () => {
+	// The server serves a point's tags with those of the points it shares (sameAs), so qinqin's own lesson carries
+	// the tags of the OpenJLPT points nested in it.
+	const own: PackInfo = {
+		...pack,
+		packId: 'ja-grammar',
+		name: 'Own lessons',
+		language: 'ja',
+		levels: [{ id: 'n5', name: 'Level N5', schemeLevels: [] }],
+		lessons: [
+			{ id: 'n5-mashou', level: 'n5', title: 'ましょう', summary: '', examples: 6, tags: ['suggestion', 'invitation'] },
+			{ id: 'n5-wa-ga', level: 'n5', title: 'は and が', summary: '', examples: 6 }
+		]
+	};
+	const other: PackInfo = {
+		...pack,
+		packId: 'ja-grammar-openjlpt',
+		name: 'OpenJLPT',
+		language: 'ja',
+		levels: [
+			{ id: 'n5', name: 'N5', schemeLevels: [] },
+			{ id: 'n3', name: 'N3', schemeLevels: [] }
+		],
+		lessons: [
+			{ id: 'mashou', level: 'n5', title: '〜ましょう', summary: '', examples: 3, sameAs: ['ja-grammar:n5-mashou'], tags: ['suggestion', 'invitation'] },
+			{ id: 'ya', level: 'n5', title: '〜や', summary: '', examples: 3, tags: ['example', 'particle'] },
+			{ id: 'wake', level: 'n3', title: '〜わけ', summary: '', examples: 3, tags: ['reason'] }
+		]
+	};
+
+	it('lists the topics the installed lessons carry, each once', () => {
+		expect(topicsOf([other, own])).toEqual(['example', 'invitation', 'particle', 'reason', 'suggestion']);
+		expect(topicsOf([pack])).toEqual([]);
+	});
+
+	it('keeps only the rows of the topic, nested points with their row, and drops empty levels', () => {
+		const v = browseView([other, own], [], new Map(), new Map(), 0, 'invitation');
+		expect(v.levels.map((l) => l.id)).toEqual(['n5']);
+		expect(rowsOf(v).map((r) => r.id)).toEqual(['n5-mashou']);
+		expect(rowsOf(v)[0].also.map((a) => a.id)).toEqual(['mashou']);
+		const reason = browseView([other, own], [], new Map(), new Map(), 0, 'reason');
+		expect(reason.levels.map((l) => [l.id, l.groups.map((g) => g.packId)])).toEqual([['n3', ['ja-grammar-openjlpt']]]);
+		// No topic: every row; the credits never change.
+		expect(rowsOf(browseView([other, own], [], new Map(), new Map(), 0, '')).map((r) => r.id)).toEqual(['n5-mashou', 'n5-wa-ga', 'ya', 'wake']);
+		expect(reason.credits.map((c) => c.packId)).toEqual(['ja-grammar', 'ja-grammar-openjlpt']);
 	});
 });
 

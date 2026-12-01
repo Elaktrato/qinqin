@@ -23,7 +23,7 @@ type Pack struct {
 }
 
 // Faces returns every face of every installed font pack, ordered by face
-// (sans, serif, kai), script (Hans, Hant, Jpan), style, the lower weight
+// (sans, serif, kai, legible, dyslexic), script (Hans, Hant, Jpan, Latn), style, the lower weight
 // bound, then pack id; each face's slices in faces.json order.
 func Faces(ctx context.Context, q Querier) ([]InstalledFace, error) {
 	rows, err := q.QueryContext(ctx, `
@@ -103,4 +103,14 @@ func Installed(ctx context.Context, q Querier, sha string) (bool, error) {
 		return false, nil
 	}
 	return err == nil, err
+}
+
+// Known reports whether font_packs has a row for packID, installed or
+// uninstalled (an uninstall keeps the row with deleted_at set).
+func Known(ctx context.Context, q Querier, packID string) (bool, error) {
+	var n int
+	if err := q.QueryRowContext(ctx, `SELECT COUNT(*) FROM font_packs WHERE pack_id = ?`, packID).Scan(&n); err != nil {
+		return false, fmt.Errorf("fonts: known %s: %w", packID, err)
+	}
+	return n > 0, nil
 }

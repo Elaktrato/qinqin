@@ -1,0 +1,11 @@
+{
+  "id": "ja-sentences-openjlpt",
+  "name": "Word example sentences (OpenJLPT, Tatoeba)",
+  "version": "openjlpt@0d1d341",
+  "type": "sentences",
+  "language": "ja",
+  "format": "json",
+  "license": "CC BY-SA 4.0 (OpenJLPT: the choice of sentences and the furigana readings); sentences CC BY 2.0 FR (Tatoeba)",
+  "attribution": "Example sentences from Tatoeba (https://tatoeba.org) and its contributors, CC BY 2.0 FR, each credited with its Tatoeba id and page; chosen for each JLPT word, with furigana readings, by OpenJLPT (https://github.com/evanclan/OpenJLPT), OpenJLPT contributors, CC BY-SA 4.0, release 0.3.0 (commit 0d1d341). Converted for qinqin.",
+  "notice": "Example sentences for JLPT words from [OpenJLPT](https://github.com/evanclan/OpenJLPT) (release 0.3.0, commit 0d1d341), released under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); this pack is shared under the same licence. The sentences and their English translations come from [Tatoeba](https://tatoeba.org) (the Tanaka Corpus) and are written by Tatoeba's contributors under [CC BY 2.0 FR](https://creativecommons.org/licenses/by/2.0/fr/). Each sentence shows its Tatoeba id, linked to its page on Tatoeba, which names its contributor.\n\nOpenJLPT chose up to two sentences per word and gave furigana where every reading was certain; qinqin shows that reading and leaves the others to its own readings. qinqin files each sentence under the dictionary word with the same form and reading. Not reviewed by a native speaker for qinqin."
+}

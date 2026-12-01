@@ -22,6 +22,7 @@ import (
 	"qinqin/internal/library/sources"
 	"qinqin/internal/mail"
 	"qinqin/internal/netguard"
+	"qinqin/internal/offsite"
 	"qinqin/internal/pack"
 	"qinqin/internal/readnext"
 	"qinqin/internal/secretbox"
@@ -121,6 +122,8 @@ type server struct {
 	storage    storageState     // the last storage report and the running scan (#310)
 	health     healthState      // the health checks and the repairs running (#309)
 	packRoots  []string         // the seed roots the health checks read (WithPackRoots)
+	apply      applyState       // the deployment provider, the image and the reseed (#153, #155)
+	offsite    *offsite.Runner  // off-site backups and restore tests (#233); set by newServer
 }
 
 // Jobs is the group of a server's background goroutines (the stage
@@ -161,15 +164,17 @@ func (j *Jobs) Wait() {
 func WithBackgroundGroup(jobs *Jobs) Option { return func(s *server) { s.bgGroup = jobs } }
 
 // goBackground runs fn in its own goroutine, in the background group when
-// there is one; a closed group (shutdown) refuses it.
-func (s *server) goBackground(fn func()) {
+// there is one; a closed group (shutdown) refuses it (false).
+func (s *server) goBackground(fn func()) bool {
 	if s.bgGroup == nil {
 		go fn()
-		return
+		return true
 	}
 	if !s.bgGroup.start(fn) {
 		log.Printf("background job refused: the server is shutting down")
+		return false
 	}
+	return true
 }
 
 // Option configures optional parts of the server.
@@ -236,6 +241,7 @@ func newServer(sqlDB *sql.DB, dataDir string, srcs []sources.Source, opts ...Opt
 	}
 	s.mfa = &auth.MFA{DB: sqlDB, Current: s.sealCur, Previous: s.sealPrev}
 	s.speech = &aispeech.Store{DB: sqlDB, DataDir: dataDir}
+	s.initOffsite()
 	auth.Warm() // the first unknown-user login must cost one argon2 run, like the rest
 	if s.sweepCtx != nil && s.sweepEvery > 0 {
 		s.goBackground(s.runStageSweeper)
@@ -341,6 +347,13 @@ func (s *server) routes() []route {
 		{"GET /api/admin/update", s.handleGetUpdate, accAdmin, nil, noTok, ownAdmin},
 		{"PATCH /api/admin/update/settings", s.handlePatchUpdateSettings, accAdmin, nil, noTok, ownAdmin},
 		{"POST /api/admin/update/check", s.handleCheckUpdate, accAdmin, nil, noTok, ownAdmin},
+		// Applying an update through the configured deployment provider
+		// (#153, #155): admin (anonymous 401, signed-in non-admin 403), no
+		// access tokens; the apply also re-authenticates.
+		{"GET /api/admin/update/apply", s.handleGetUpdateApply, accAdminSignedIn, nil, noTok, ownAdmin},
+		{"POST /api/admin/update/apply", s.handleApplyUpdate, accAdminSignedIn, nil, noTok, ownAdmin},
+		{"POST /api/admin/update/provider/test", s.handleTestUpdateProvider, accAdminSignedIn, nil, noTok, ownAdmin},
+		{"POST /api/admin/update/seed", s.handleRunSeed, accAdminSignedIn, nil, noTok, ownAdmin},
 		{"POST /api/auth/register", s.handleRegister, accPublic, nil, noTok, ownServer},
 		{"POST /api/auth/login", s.handleLogin, accPublic, nil, noTok, ownServer},
 		{"POST /api/auth/login/mfa", s.handleLoginMFA, accPublic, nil, noTok, ownServer},
@@ -405,6 +418,11 @@ func (s *server) routes() []route {
 		// non-admin 403), no access tokens.
 		{"GET /api/admin/health", s.handleAdminHealth, accAdminSignedIn, nil, noTok, ownAdmin},
 		{"POST /api/admin/health/repair", s.handleAdminHealthRepair, accAdminSignedIn, nil, noTok, ownAdmin},
+		{"GET /api/admin/offsite-backup", s.handleGetOffsite, accAdminSignedIn, nil, noTok, ownAdmin},
+		{"PUT /api/admin/offsite-backup", s.handlePutOffsite, accAdminSignedIn, nil, noTok, ownAdmin},
+		{"POST /api/admin/offsite-backup/key", s.handleOffsiteKey, accAdminSignedIn, nil, noTok, ownAdmin},
+		{"POST /api/admin/offsite-backup/run", s.handleOffsiteRun, accAdminSignedIn, nil, noTok, ownAdmin},
+		{"POST /api/admin/offsite-backup/restore-test", s.handleOffsiteRestoreTest, accAdminSignedIn, nil, noTok, ownAdmin},
 		{"POST /api/admin/backup", s.handleAdminBackupStart, accAdmin, nil, noTok, ownAdmin},
 		{"GET /api/admin/backup/{ticket}", s.handleAdminBackupDownload, accPublic, nil, noTok, ownTicket},
 		{"PUT /api/reminders/facts", s.handlePutFacts, accUser, nil, noTok, ownWorkspace},

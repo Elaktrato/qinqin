@@ -6,6 +6,7 @@ import (
 	"time"
 
 	"qinqin/internal/auth"
+	"qinqin/internal/offsite"
 	"qinqin/internal/storage"
 )
 
@@ -58,26 +59,38 @@ func checkStorage(ctx context.Context, env Env, r *Report) {
 	})
 
 	check(r, CheckBackup, "", nil, func(c *collector) error {
+		// The newer of the last server backup made in Settings and the last
+		// successful off-site backup (#233).
 		var at sql.NullString
 		if err := env.DB.QueryRowContext(ctx, `SELECT MAX(at) FROM auth_audit WHERE action = 'server_backup_created'`).Scan(&at); err != nil {
 			return err
 		}
-		if !at.Valid {
-			c.add("none", Warning, nil, &Fix{Settings: "backup"},
-				"No server backup made in Settings is recorded (in the last 180 days). Backups written by qinqin backup are not recorded; if you run it on a schedule, you can ignore this.")
-			return nil
+		var t time.Time
+		if at.Valid {
+			var err error
+			if t, err = time.Parse(time.RFC3339, at.String); err != nil {
+				return err
+			}
 		}
-		t, err := time.Parse(time.RFC3339, at.String)
+		off, err := offsite.LastSuccess(ctx, env.DB)
 		if err != nil {
 			return err
+		}
+		if off.After(t) {
+			t = off
+		}
+		if t.IsZero() {
+			c.add("none", Warning, nil, &Fix{Settings: "backup"},
+				"No server backup made in Settings or off-site backup is recorded (in the last 180 days). Backups written by qinqin backup are not recorded; if you run it on a schedule, you can ignore this.")
+			return nil
 		}
 		days := int(env.now().Sub(t) / (24 * time.Hour))
 		if env.now().Sub(t) > backupMaxAge {
 			c.add("old", Warning, map[string]any{"days": days}, &Fix{Settings: "backup"},
-				"The last server backup made in Settings is %d days old.", days)
+				"The last server backup (made in Settings or off-site) is %d days old.", days)
 			return nil
 		}
-		c.add("ok", OK, map[string]any{"days": days}, nil, "The last server backup made in Settings is %d day(s) old.", days)
+		c.add("ok", OK, map[string]any{"days": days}, nil, "The last server backup (made in Settings or off-site) is %d day(s) old.", days)
 		return nil
 	})
 }

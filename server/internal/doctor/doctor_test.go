@@ -462,7 +462,8 @@ func TestDiskOrphanFoldersAndBackupAge(t *testing.T) {
 
 	in.exec(`INSERT INTO auth_audit (at, action, actor_name, detail) VALUES (?, 'server_backup_created', 'x', '{}')`, "2026-11-20T10:00:00Z")
 	expect(t, in.run(), doctor.CheckBackup, "old:warning")
-	in.exec(`INSERT INTO auth_audit (at, action, actor_name, detail) VALUES (?, 'server_backup_created', 'x', '{}')`, "2026-11-30T10:00:00Z")
+	// A newer off-site backup (#233) counts too.
+	in.exec(`INSERT INTO offsite_backup_runs (kind, trigger, target, status, started_at, finished_at) VALUES ('backup', 'schedule', 'local', 'ok', ?, ?)`, "2026-11-30T10:00:00Z", "2026-11-30T10:05:00Z")
 	expect(t, in.run(), doctor.CheckBackup, "ok:ok")
 }
 

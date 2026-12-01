@@ -184,6 +184,10 @@
 		"access": "admin"
 	},
 	{
+		"pattern": "GET /api/admin/offsite-backup",
+		"access": "admin-signed-in"
+	},
+	{
 		"pattern": "GET /api/admin/packs",
 		"access": "admin"
 	},
@@ -210,6 +214,10 @@
 	{
 		"pattern": "GET /api/admin/update",
 		"access": "admin"
+	},
+	{
+		"pattern": "GET /api/admin/update/apply",
+		"access": "admin-signed-in"
 	},
 	{
 		"pattern": "GET /api/admin/users",
@@ -688,6 +696,18 @@
 		"access": "admin"
 	},
 	{
+		"pattern": "POST /api/admin/offsite-backup/key",
+		"access": "admin-signed-in"
+	},
+	{
+		"pattern": "POST /api/admin/offsite-backup/restore-test",
+		"access": "admin-signed-in"
+	},
+	{
+		"pattern": "POST /api/admin/offsite-backup/run",
+		"access": "admin-signed-in"
+	},
+	{
 		"pattern": "POST /api/admin/packs",
 		"access": "admin"
 	},
@@ -708,8 +728,20 @@
 		"access": "admin-signed-in"
 	},
 	{
+		"pattern": "POST /api/admin/update/apply",
+		"access": "admin-signed-in"
+	},
+	{
 		"pattern": "POST /api/admin/update/check",
 		"access": "admin"
+	},
+	{
+		"pattern": "POST /api/admin/update/provider/test",
+		"access": "admin-signed-in"
+	},
+	{
+		"pattern": "POST /api/admin/update/seed",
+		"access": "admin-signed-in"
 	},
 	{
 		"pattern": "POST /api/admin/users",
@@ -934,6 +966,10 @@
 	{
 		"pattern": "PUT /api/account/email",
 		"access": "session"
+	},
+	{
+		"pattern": "PUT /api/admin/offsite-backup",
+		"access": "admin-signed-in"
 	},
 	{
 		"pattern": "PUT /api/admin/settings/smtp",

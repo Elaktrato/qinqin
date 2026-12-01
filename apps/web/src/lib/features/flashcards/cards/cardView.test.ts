@@ -177,6 +177,28 @@ describe('buildVocabFaces', () => {
 		expect(faces.back.folded).toEqual([]);
 	});
 
+	it('shows the short meaning of a Japanese word and folds the full dictionary behind "more" (#373)', () => {
+		const short = { ...group('Short meanings (JLPT words, Waller via OpenJLPT)', ['to meet'], 2), tags: ['short', 'reading:あう'] };
+		const faces = buildVocabFaces(
+			entry({ language: 'ja', written: '会う', senseGroups: [group('JMdict', ['to meet', 'to encounter']), group('JMdict', ['to have (an accident)']), short] }),
+			null,
+			'ja'
+		);
+		expect(faces.back.glosses).toEqual([{ dictionaryName: 'Short meanings (JLPT words, Waller via OpenJLPT)', glosses: [plain('to meet')] }]);
+		expect(faces.back.folded).toEqual([
+			{ dictionaryName: 'JMdict', glosses: [plain('to meet'), plain('to encounter'), plain('to have (an accident)')] }
+		]);
+		// A card pinned to another reading falls back to the full dictionary.
+		const pinned = buildVocabFaces(
+			entry({ language: 'ja', written: '会う', senseGroups: [{ ...group('JMdict', ['to meet']), tags: ['reading:あう'] }, { ...group('JMdict', ['x']), tags: ['reading:おう'] }, short] }),
+			null,
+			'ja',
+			'おう'
+		);
+		expect(pinned.back.glosses).toEqual([{ dictionaryName: 'JMdict', glosses: [plain('x')] }]);
+		expect(pinned.back.folded).toEqual([]);
+	});
+
 	it('produces the same card for different languages', () => {
 		const japanese = entry({
 			language: 'ja',

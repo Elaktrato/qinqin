@@ -38,10 +38,19 @@ describe('Tatoeba credit of a pack sentence', () => {
 		expect(t.href).toBe('https://tatoeba.org/sentences/show/355041');
 	});
 
-	it('shows just the source when no owner is listed', () => {
+	it('shows the source and the sentence id when no owner is listed', () => {
 		render(SentenceCreditView, { credit: { ...credit, owner: '', translationOwner: '' } });
-		expect(screen.getByRole('link', { name: 'Tatoeba' })).toBeTruthy();
+		expect(screen.getByRole('link', { name: 'Tatoeba #4706' })).toBeTruthy();
 		expect(screen.getByRole('link', { name: 'translation' })).toBeTruthy();
+	});
+
+	it('credits an OpenJLPT sentence by its Tatoeba id alone (#373)', () => {
+		const idOnly = { ...credit, id: 194412, owner: '', url: 'https://tatoeba.org/sentences/show/194412', translationId: 0, translationOwner: '', translationUrl: '' };
+		render(SentenceCreditView, { credit: idOnly });
+		const a = screen.getByRole('link', { name: 'Tatoeba #194412' }) as HTMLAnchorElement;
+		expect(a.href).toBe('https://tatoeba.org/sentences/show/194412');
+		expect(screen.getAllByRole('link')).toHaveLength(1);
+		expect(creditText(idOnly)).toBe('Tatoeba #194412 https://tatoeba.org/sentences/show/194412');
 	});
 
 	it('replaces the bare pack label in the examples list', () => {

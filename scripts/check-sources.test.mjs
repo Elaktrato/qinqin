@@ -171,8 +171,11 @@ test('the fetched strokes pack the docs name is accepted', () => {
 
 test('the fetched font packs are exactly the sources of prepare-font-pack.mjs, and the docs may name them', async () => {
 	const { SOURCES } = await import('./prepare-font-pack.mjs');
-	for (const id of Object.keys(SOURCES)) assert.ok(FETCHED_PACKS.includes(id), `${id} is not in FETCHED_PACKS`);
-	const doc = DOC + '| Pack | Provides |\n|---|---|\n' + Object.keys(SOURCES).map((id) => `| **F** (\`${id}\`) | x |`).join('\n') + '\n';
+	// Whole-file sources (the Latin reading faces, #234) are committed under plugins/data instead.
+	const fetched = Object.keys(SOURCES).filter((id) => !SOURCES[id].whole);
+	for (const id of fetched) assert.ok(FETCHED_PACKS.includes(id), `${id} is not in FETCHED_PACKS`);
+	for (const id of Object.keys(SOURCES).filter((id) => SOURCES[id].whole)) assert.ok(!FETCHED_PACKS.includes(id), `${id} is committed`);
+	const doc = DOC + '| Pack | Provides |\n|---|---|\n' + fetched.map((id) => `| **F** (\`${id}\`) | x |`).join('\n') + '\n';
 	assert.deepEqual(checkSources(repo(okPacks(), doc)), []);
 });
 
@@ -422,4 +425,40 @@ test('rule i: the embedded project data (script charts, Starter lists) is CC BY 
 	assert.match(bad, /scripts\/data\/NOTICE: missing or not the CC BY 4\.0 notice/);
 	assert.match(bad, /starter\/sets\/NOTICE: missing or not the CC BY 4\.0 notice/);
 	assert.deepEqual(checkSources(repo(okPacks())), [], 'without the directories the rule does not apply');
+});
+
+// Rule j (#234): a committed font pack carries the SIL OFL 1.1 as LICENSE, and its copyright notice (the OFL.txt
+// head) is quoted in docs/sources.md and in the pack's attribution.
+const OFL_HEAD = 'Copyright 2020 Some Foundry, Inc.,\nwith Reserved Font Name Some Face.';
+const OFL_TEXT = `${OFL_HEAD}\nThis Font Software is licensed under the SIL Open Font License, Version 1.1.\n\nSIL OPEN FONT LICENSE Version 1.1 - 26 February 2007\n`;
+const FACE_COPYRIGHT = 'Copyright 2020 Some Foundry, Inc., with Reserved Font Name Some Face.';
+
+function fontPackRepo({ license = OFL_TEXT, attribution = `Some Face by Some Foundry. ${FACE_COPYRIGHT}`, doc = DOC + `\n- **Some Face** (\`some-face\`): ${FACE_COPYRIGHT}\n` } = {}) {
+	const root = repo({ ...okPacks(), 'plugins/data/some-face': { id: 'some-face', type: 'font', license: 'OFL-1.1', attribution } }, doc);
+	if (license !== null) writeFileSync(join(root, 'plugins/data/some-face/LICENSE'), license);
+	return root;
+}
+
+test('rule j: a committed font pack with the OFL and its copyright notice in the docs and attribution passes', () => {
+	assert.deepEqual(checkSources(fontPackRepo()), []);
+});
+
+test('rule j: a committed font pack without the OFL, or whose copyright notice is missing, is reported', () => {
+	assert.match(checkSources(fontPackRepo({ license: null })).join('\n'), /some-face: LICENSE must be the SIL Open Font License 1\.1/);
+	assert.match(
+		checkSources(fontPackRepo({ license: 'MIT License\n' })).join('\n'),
+		/some-face: LICENSE must be the SIL Open Font License 1\.1/
+	);
+	assert.match(
+		checkSources(fontPackRepo({ doc: DOC + '\n- **Some Face** (`some-face`): no copyright here\n' })).join('\n'),
+		/some-face: docs\/sources\.md does not quote its copyright notice "Copyright 2020 Some Foundry/
+	);
+	assert.match(
+		checkSources(fontPackRepo({ attribution: 'Some Face by Some Foundry' })).join('\n'),
+		/some-face\/manifest\.json: the attribution does not carry its copyright notice/
+	);
+	assert.match(
+		checkSources(fontPackRepo({ license: 'SIL OPEN FONT LICENSE Version 1.1\n' })).join('\n'),
+		/some-face: LICENSE has no copyright notice/
+	);
 });

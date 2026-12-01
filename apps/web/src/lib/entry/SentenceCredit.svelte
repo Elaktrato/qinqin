@@ -1,11 +1,12 @@
 <script lang="ts">
 	import { t } from '$lib/i18n';
 	import type { SentenceCredit } from '$lib/api/types';
+	import { creditWho } from './shareText';
 
 	/** The credit of a pack sentence (Tatoeba: CC BY 2.0 FR needs the author named). */
 	let { credit }: { credit: SentenceCredit } = $props();
 
-	const who = $derived(credit.owner ? `${credit.source} · ${credit.owner}` : credit.source);
+	const who = $derived(creditWho(credit));
 	const translation = $derived(
 		credit.translationUrl
 			? credit.translationOwner

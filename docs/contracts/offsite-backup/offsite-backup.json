@@ -1,0 +1,56 @@
+{
+  "_doc": "Off-site backups (#233, README.md). The vocabularies and limits the server applies, the object names on a target, schedule cases, the fields of invalid_offsite_setting, the run error codes, and an answer of GET /api/admin/offsite-backup. No answer carries a credential, the passphrase, the private key or the local directory's path. Go: server/internal/offsite/contract_test.go (names, schedule, codes, limits) and server/internal/api/offsite_contract_test.go (the live answer has exactly these keys). Web: apps/web/src/lib/admin/offsiteView.test.ts.",
+  "targets": ["s3", "webdav", "local"],
+  "frequencies": ["daily", "weekly"],
+  "kinds": ["backup", "restore_test"],
+  "triggers": ["schedule", "manual"],
+  "statuses": ["running", "ok", "failed"],
+  "secretStates": ["set", "none", "undecryptable"],
+  "limits": { "passphraseMin": 12, "passphraseMax": 1024, "keepMin": 1, "keepMax": 90, "keepDefault": 7, "runsAnswered": 10, "runsKept": 50, "maxObjectBytes": 5368709120 },
+  "settingFields": ["target", "endpoint", "region", "bucket", "prefix", "accessKeyId", "url", "username", "schedule", "keep"],
+  "runErrors": ["not_configured", "secret_unavailable", "no_key", "local_dir_unavailable", "insufficient_storage", "too_large", "target_blocked", "target_unreachable", "target_tls", "target_denied", "target_not_found", "target_error", "backup_failed", "interrupted", "wrong_passphrase", "no_backup", "key_missing", "corrupt"],
+  "names": {
+    "backup": { "at": "2026-12-01T02:15:09Z", "keyId": "0123456789abcdef", "name": "qinqin-backup-20261201T021509Z-0123456789abcdef.tar.gz.age" },
+    "key": { "keyId": "0123456789abcdef", "name": "qinqin-backup-key-0123456789abcdef.age" },
+    "pattern": "^qinqin-backup-(\\d{8}T\\d{6}Z)-([0-9a-f]{16})\\.tar\\.gz\\.age$",
+    "notBackups": ["qinqin-backup-key-0123456789abcdef.age", "qinqin-backup-20261201T021509Z-0123456789ABCDEF.tar.gz.age", "qinqin-backup-20261201T021509Z-0123456789abcdef.tar.gz", "notes.txt", "sub/qinqin-backup-20261201T021509Z-0123456789abcdef.tar.gz.age"]
+  },
+  "schedule": [
+    { "name": "daily, later today", "frequency": "daily", "weekday": 0, "time": "03:15", "timeZone": "UTC", "after": "2026-12-01T01:00:00Z", "next": "2026-12-01T03:15:00Z" },
+    { "name": "daily, at the time is not after it", "frequency": "daily", "weekday": 0, "time": "03:15", "timeZone": "UTC", "after": "2026-12-01T03:15:00Z", "next": "2026-12-02T03:15:00Z" },
+    { "name": "weekly on Monday", "frequency": "weekly", "weekday": 1, "time": "01:00", "timeZone": "UTC", "after": "2026-12-01T00:00:00Z", "next": "2026-12-07T01:00:00Z" },
+    { "name": "a time zone in winter", "frequency": "daily", "weekday": 0, "time": "03:00", "timeZone": "Europe/Berlin", "after": "2026-12-01T00:00:00Z", "next": "2026-12-01T02:00:00Z" },
+    { "name": "a time zone in summer", "frequency": "daily", "weekday": 0, "time": "03:00", "timeZone": "Europe/Berlin", "after": "2026-07-01T00:00:00Z", "next": "2026-07-01T01:00:00Z" },
+    { "name": "a wall time in the spring gap moves forward", "frequency": "daily", "weekday": 0, "time": "02:30", "timeZone": "Europe/Berlin", "after": "2027-03-27T02:00:00Z", "next": "2027-03-28T01:30:00Z" }
+  ],
+  "answer": {
+    "settings": {
+      "enabled": true,
+      "target": "s3",
+      "s3": { "endpoint": "https://s3.eu-central-1.example.com", "region": "eu-central-1", "bucket": "qinqin-backups", "prefix": "daily/", "pathStyle": true, "accessKeyId": "AKIDEXAMPLE" },
+      "webdav": { "url": "", "username": "" },
+      "secret": "set",
+      "frequency": "daily",
+      "weekday": 0,
+      "time": "03:00",
+      "timeZone": "Europe/Berlin",
+      "keep": 7,
+      "key": { "id": "0123456789abcdef", "createdAt": "2026-11-30T20:00:00Z" },
+      "updatedAt": "2026-11-30T20:01:00Z"
+    },
+    "environment": { "secretAvailable": true, "localDir": false, "allowPrivate": false },
+    "status": {
+      "running": null,
+      "lastSuccess": { "id": 3, "kind": "backup", "trigger": "schedule", "target": "s3", "status": "ok", "error": "", "object": "qinqin-backup-20261201T020000Z-0123456789abcdef.tar.gz.age", "bytes": 52428800, "startedAt": "2026-12-01T02:00:00Z", "finishedAt": "2026-12-01T02:03:10Z" },
+      "lastFailure": { "id": 2, "kind": "backup", "trigger": "manual", "target": "s3", "status": "failed", "error": "target_denied", "object": "", "bytes": 52400000, "startedAt": "2026-11-30T20:05:00Z", "finishedAt": "2026-11-30T20:06:00Z" },
+      "lastRestoreTest": { "id": 4, "kind": "restore_test", "trigger": "manual", "target": "s3", "status": "ok", "error": "", "object": "qinqin-backup-20261201T020000Z-0123456789abcdef.tar.gz.age", "bytes": 52428800, "startedAt": "2026-12-01T09:00:00Z", "finishedAt": "2026-12-01T09:01:30Z" },
+      "nextRunAt": "2026-12-02T02:00:00Z"
+    },
+    "runs": [
+      { "id": 4, "kind": "restore_test", "trigger": "manual", "target": "s3", "status": "ok", "error": "", "object": "qinqin-backup-20261201T020000Z-0123456789abcdef.tar.gz.age", "bytes": 52428800, "startedAt": "2026-12-01T09:00:00Z", "finishedAt": "2026-12-01T09:01:30Z" },
+      { "id": 3, "kind": "backup", "trigger": "schedule", "target": "s3", "status": "ok", "error": "", "object": "qinqin-backup-20261201T020000Z-0123456789abcdef.tar.gz.age", "bytes": 52428800, "startedAt": "2026-12-01T02:00:00Z", "finishedAt": "2026-12-01T02:03:10Z" },
+      { "id": 2, "kind": "backup", "trigger": "manual", "target": "s3", "status": "failed", "error": "target_denied", "object": "", "bytes": 52400000, "startedAt": "2026-11-30T20:05:00Z", "finishedAt": "2026-11-30T20:06:00Z" },
+      { "id": 1, "kind": "backup", "trigger": "manual", "target": "s3", "status": "failed", "error": "interrupted", "object": "", "bytes": 0, "startedAt": "2026-11-30T20:00:00Z", "finishedAt": "2026-11-30T20:04:00Z" }
+    ]
+  }
+}

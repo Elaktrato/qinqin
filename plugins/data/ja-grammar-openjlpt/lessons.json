@@ -91,6 +91,10 @@
       ],
       "sameAs": [
         "ja-grammar:n5-wa-ga"
+      ],
+      "tags": [
+        "particle",
+        "topic"
       ]
     },
     {
@@ -132,6 +136,9 @@
       ],
       "sameAs": [
         "ja-grammar:n5-wa-ga"
+      ],
+      "tags": [
+        "particle"
       ]
     },
     {
@@ -173,6 +180,9 @@
       ],
       "sameAs": [
         "ja-grammar:n5-wo"
+      ],
+      "tags": [
+        "particle"
       ]
     },
     {
@@ -215,6 +225,10 @@
       "sameAs": [
         "ja-grammar:n5-ni-he",
         "ja-grammar:n5-time"
+      ],
+      "tags": [
+        "particle",
+        "time"
       ]
     },
     {
@@ -256,6 +270,9 @@
       ],
       "sameAs": [
         "ja-grammar:n5-ni-he"
+      ],
+      "tags": [
+        "particle"
       ]
     },
     {
@@ -297,6 +314,9 @@
       ],
       "sameAs": [
         "ja-grammar:n5-ni-arimasu-position"
+      ],
+      "tags": [
+        "particle"
       ]
     },
     {
@@ -335,6 +355,9 @@
           "focus": "",
           "distractors": []
         }
+      ],
+      "tags": [
+        "particle"
       ]
     },
     {
@@ -373,6 +396,10 @@
           "focus": "",
           "distractors": []
         }
+      ],
+      "tags": [
+        "particle",
+        "quantity"
       ]
     },
     {
@@ -414,6 +441,9 @@
       ],
       "sameAs": [
         "ja-grammar:n5-ni-he"
+      ],
+      "tags": [
+        "particle"
       ]
     },
     {
@@ -455,6 +485,9 @@
       ],
       "sameAs": [
         "ja-grammar:n5-de"
+      ],
+      "tags": [
+        "particle"
       ]
     },
     {
@@ -496,6 +529,10 @@
       ],
       "sameAs": [
         "ja-grammar:n5-de"
+      ],
+      "tags": [
+        "particle",
+        "means"
       ]
     },
     {
@@ -537,6 +574,10 @@
       ],
       "sameAs": [
         "ja-grammar:n5-to"
+      ],
+      "tags": [
+        "particle",
+        "addition"
       ]
     },
     {
@@ -578,6 +619,9 @@
       ],
       "sameAs": [
         "ja-grammar:n5-to"
+      ],
+      "tags": [
+        "particle"
       ]
     },
     {
@@ -608,6 +652,10 @@
           "focus": "",
           "distractors": []
         }
+      ],
+      "tags": [
+        "particle",
+        "example"
       ]
     },
     {
@@ -646,6 +694,9 @@
           "focus": "",
           "distractors": []
         }
+      ],
+      "tags": [
+        "particle"
       ]
     },
     {
@@ -687,6 +738,10 @@
       ],
       "sameAs": [
         "ja-grammar:n5-mo"
+      ],
+      "tags": [
+        "particle",
+        "addition"
       ]
     },
     {
@@ -728,6 +783,9 @@
       ],
       "sameAs": [
         "ja-grammar:n5-no"
+      ],
+      "tags": [
+        "particle"
       ]
     },
     {
@@ -769,6 +827,11 @@
       ],
       "sameAs": [
         "ja-grammar:n5-kara-made"
+      ],
+      "tags": [
+        "particle",
+        "time",
+        "range"
       ]
     },
     {
@@ -811,6 +874,11 @@
       "sameAs": [
         "ja-grammar:n5-kara-made",
         "ja-grammar:n4-madeni-made"
+      ],
+      "tags": [
+        "particle",
+        "time",
+        "range"
       ]
     },
     {
@@ -852,6 +920,10 @@
       ],
       "sameAs": [
         "ja-grammar:n5-ka-question-words"
+      ],
+      "tags": [
+        "particle",
+        "question"
       ]
     },
     {
@@ -893,6 +965,9 @@
       ],
       "sameAs": [
         "ja-grammar:n5-ne-yo"
+      ],
+      "tags": [
+        "particle"
       ]
     },
     {
@@ -934,6 +1009,10 @@
       ],
       "sameAs": [
         "ja-grammar:n5-ne-yo"
+      ],
+      "tags": [
+        "particle",
+        "emphasis"
       ]
     },
     {
@@ -975,6 +1054,10 @@
       ],
       "sameAs": [
         "ja-grammar:n5-yori-nohouga"
+      ],
+      "tags": [
+        "particle",
+        "comparison"
       ]
     },
     {
@@ -1017,6 +1100,9 @@
       ],
       "sameAs": [
         "ja-grammar:n5-yori-nohouga"
+      ],
+      "tags": [
+        "comparison"
       ]
     },
     {
@@ -1058,6 +1144,10 @@
       ],
       "sameAs": [
         "ja-grammar:n5-yori-nohouga"
+      ],
+      "tags": [
+        "comparison",
+        "question"
       ]
     },
     {
@@ -1100,6 +1190,10 @@
       ],
       "sameAs": [
         "ja-grammar:n5-ichiban"
+      ],
+      "tags": [
+        "comparison",
+        "range"
       ]
     },
     {
@@ -1143,6 +1237,10 @@
       ],
       "sameAs": [
         "ja-grammar:n5-desu"
+      ],
+      "tags": [
+        "copula",
+        "politeness"
       ]
     },
     {
@@ -1185,6 +1283,10 @@
       ],
       "sameAs": [
         "ja-grammar:n5-desu"
+      ],
+      "tags": [
+        "copula",
+        "casual"
       ]
     },
     {
@@ -1229,6 +1331,10 @@
       ],
       "sameAs": [
         "ja-grammar:n5-dewa-arimasen"
+      ],
+      "tags": [
+        "copula",
+        "negation"
       ]
     },
     {
@@ -1271,6 +1377,11 @@
       ],
       "sameAs": [
         "ja-grammar:n5-dewa-arimasen"
+      ],
+      "tags": [
+        "copula",
+        "tense",
+        "politeness"
       ]
     },
     {
@@ -1312,6 +1423,10 @@
       ],
       "sameAs": [
         "ja-grammar:n5-masu"
+      ],
+      "tags": [
+        "conjugation",
+        "politeness"
       ]
     },
     {
@@ -1353,6 +1468,11 @@
       ],
       "sameAs": [
         "ja-grammar:n5-masu"
+      ],
+      "tags": [
+        "conjugation",
+        "negation",
+        "politeness"
       ]
     },
     {
@@ -1394,6 +1514,11 @@
       ],
       "sameAs": [
         "ja-grammar:n5-mashita"
+      ],
+      "tags": [
+        "conjugation",
+        "tense",
+        "politeness"
       ]
     },
     {
@@ -1435,6 +1560,11 @@
       ],
       "sameAs": [
         "ja-grammar:n5-mashita"
+      ],
+      "tags": [
+        "conjugation",
+        "tense",
+        "negation"
       ]
     },
     {
@@ -1477,6 +1607,11 @@
       "sameAs": [
         "ja-grammar:n5-naide",
         "ja-grammar:n4-plain-forms"
+      ],
+      "tags": [
+        "conjugation",
+        "negation",
+        "casual"
       ]
     },
     {
@@ -1518,6 +1653,11 @@
       ],
       "sameAs": [
         "ja-grammar:n4-plain-forms"
+      ],
+      "tags": [
+        "conjugation",
+        "tense",
+        "casual"
       ]
     },
     {
@@ -1559,6 +1699,10 @@
       ],
       "sameAs": [
         "ja-grammar:n5-mashou"
+      ],
+      "tags": [
+        "invitation",
+        "suggestion"
       ]
     },
     {
@@ -1600,6 +1744,10 @@
       ],
       "sameAs": [
         "ja-grammar:n5-mashou"
+      ],
+      "tags": [
+        "suggestion",
+        "invitation"
       ]
     },
     {
@@ -1641,6 +1789,9 @@
       ],
       "sameAs": [
         "ja-grammar:n5-mashou"
+      ],
+      "tags": [
+        "invitation"
       ]
     },
     {
@@ -1682,6 +1833,9 @@
       ],
       "sameAs": [
         "ja-grammar:n5-tai"
+      ],
+      "tags": [
+        "desire"
       ]
     },
     {
@@ -1720,6 +1874,9 @@
           "focus": "",
           "distractors": []
         }
+      ],
+      "tags": [
+        "desire"
       ]
     },
     {
@@ -1761,6 +1918,9 @@
       ],
       "sameAs": [
         "ja-grammar:n5-tekudasai"
+      ],
+      "tags": [
+        "request"
       ]
     },
     {
@@ -1802,6 +1962,10 @@
       ],
       "sameAs": [
         "ja-grammar:n5-tekudasai"
+      ],
+      "tags": [
+        "request",
+        "politeness"
       ]
     },
     {
@@ -1843,6 +2007,10 @@
       ],
       "sameAs": [
         "ja-grammar:n5-naide"
+      ],
+      "tags": [
+        "request",
+        "prohibition"
       ]
     },
     {
@@ -1884,6 +2052,9 @@
       ],
       "sameAs": [
         "ja-grammar:n5-temoii"
+      ],
+      "tags": [
+        "permission"
       ]
     },
     {
@@ -1925,6 +2096,9 @@
       ],
       "sameAs": [
         "ja-grammar:n5-temoii"
+      ],
+      "tags": [
+        "prohibition"
       ]
     },
     {
@@ -1967,6 +2141,9 @@
       ],
       "sameAs": [
         "ja-grammar:n4-nakereba-naranai"
+      ],
+      "tags": [
+        "obligation"
       ]
     },
     {
@@ -2008,6 +2185,10 @@
       ],
       "sameAs": [
         "ja-grammar:n4-nakutemoii"
+      ],
+      "tags": [
+        "necessity",
+        "permission"
       ]
     },
     {
@@ -2049,6 +2230,9 @@
       ],
       "sameAs": [
         "ja-grammar:n5-teiru"
+      ],
+      "tags": [
+        "state"
       ]
     },
     {
@@ -2090,6 +2274,9 @@
       ],
       "sameAs": [
         "ja-grammar:n5-te-linking"
+      ],
+      "tags": [
+        "sequence"
       ]
     },
     {
@@ -2131,6 +2318,10 @@
       ],
       "sameAs": [
         "ja-grammar:n5-mae-ato"
+      ],
+      "tags": [
+        "sequence",
+        "time"
       ]
     },
     {
@@ -2172,6 +2363,9 @@
       ],
       "sameAs": [
         "ja-grammar:n5-tari"
+      ],
+      "tags": [
+        "example"
       ]
     },
     {
@@ -2213,6 +2407,9 @@
       ],
       "sameAs": [
         "ja-grammar:n5-takotogaaru"
+      ],
+      "tags": [
+        "experience"
       ]
     },
     {
@@ -2256,6 +2453,10 @@
       ],
       "sameAs": [
         "ja-grammar:n5-mae-ato"
+      ],
+      "tags": [
+        "time",
+        "sequence"
       ]
     },
     {
@@ -2299,6 +2500,10 @@
       ],
       "sameAs": [
         "ja-grammar:n5-mae-ato"
+      ],
+      "tags": [
+        "time",
+        "sequence"
       ]
     },
     {
@@ -2340,6 +2545,9 @@
       ],
       "sameAs": [
         "ja-grammar:n4-nagara"
+      ],
+      "tags": [
+        "simultaneity"
       ]
     },
     {
@@ -2380,6 +2588,9 @@
           "focus": "",
           "distractors": []
         }
+      ],
+      "tags": [
+        "purpose"
       ]
     },
     {
@@ -2424,6 +2635,9 @@
       ],
       "sameAs": [
         "ja-grammar:n5-ga-suki"
+      ],
+      "tags": [
+        "emotion"
       ]
     },
     {
@@ -2467,6 +2681,9 @@
       ],
       "sameAs": [
         "ja-grammar:n5-ga-suki"
+      ],
+      "tags": [
+        "ability"
       ]
     },
     {
@@ -2509,6 +2726,9 @@
       ],
       "sameAs": [
         "ja-grammar:n5-arimasu-imasu"
+      ],
+      "tags": [
+        "state"
       ]
     },
     {
@@ -2550,6 +2770,9 @@
       ],
       "sameAs": [
         "ja-grammar:n5-kara-because"
+      ],
+      "tags": [
+        "reason"
       ]
     },
     {
@@ -2591,6 +2814,10 @@
       ],
       "sameAs": [
         "ja-grammar:n5-ga-kedo"
+      ],
+      "tags": [
+        "contrast",
+        "particle"
       ]
     },
     {
@@ -2632,6 +2859,9 @@
       ],
       "sameAs": [
         "ja-grammar:n4-deshou-darou"
+      ],
+      "tags": [
+        "conjecture"
       ]
     },
     {
@@ -2673,6 +2903,9 @@
       ],
       "sameAs": [
         "ja-grammar:n5-naru"
+      ],
+      "tags": [
+        "change"
       ]
     },
     {
@@ -2711,6 +2944,9 @@
           "focus": "",
           "distractors": []
         }
+      ],
+      "tags": [
+        "decision"
       ]
     },
     {
@@ -2753,6 +2989,10 @@
       ],
       "sameAs": [
         "ja-grammar:n5-mou-mada"
+      ],
+      "tags": [
+        "negation",
+        "completion"
       ]
     },
     {
@@ -2795,6 +3035,10 @@
       ],
       "sameAs": [
         "ja-grammar:n5-mou-mada"
+      ],
+      "tags": [
+        "completion",
+        "time"
       ]
     },
     {
@@ -2835,6 +3079,10 @@
           "focus": "",
           "distractors": []
         }
+      ],
+      "tags": [
+        "negation",
+        "degree"
       ]
     },
     {
@@ -2876,6 +3124,10 @@
           "focus": "",
           "distractors": []
         }
+      ],
+      "tags": [
+        "negation",
+        "degree"
       ]
     },
     {
@@ -2915,6 +3167,9 @@
           "focus": "だけ",
           "distractors": []
         }
+      ],
+      "tags": [
+        "limitation"
       ]
     },
     {
@@ -2957,6 +3212,10 @@
       ],
       "sameAs": [
         "ja-grammar:n3-hodo-kurai"
+      ],
+      "tags": [
+        "quantity",
+        "degree"
       ]
     },
     {
@@ -2995,6 +3254,9 @@
           "focus": "ごろ",
           "distractors": []
         }
+      ],
+      "tags": [
+        "time"
       ]
     },
     {
@@ -3035,6 +3297,9 @@
           "focus": "",
           "distractors": []
         }
+      ],
+      "tags": [
+        "negation"
       ]
     },
     {
@@ -3074,6 +3339,9 @@
           "focus": "どこか",
           "distractors": []
         }
+      ],
+      "tags": [
+        "question"
       ]
     },
     {
@@ -3118,6 +3386,9 @@
       ],
       "sameAs": [
         "ja-grammar:n5-kore-kono"
+      ],
+      "tags": [
+        "demonstrative"
       ]
     },
     {
@@ -3162,6 +3433,9 @@
       ],
       "sameAs": [
         "ja-grammar:n5-kore-kono"
+      ],
+      "tags": [
+        "demonstrative"
       ]
     },
     {
@@ -3206,6 +3480,9 @@
       ],
       "sameAs": [
         "ja-grammar:n5-koko-kochira"
+      ],
+      "tags": [
+        "demonstrative"
       ]
     },
     {
@@ -3249,6 +3526,11 @@
       ],
       "sameAs": [
         "ja-grammar:n5-i-adjectives"
+      ],
+      "tags": [
+        "conjugation",
+        "negation",
+        "tense"
       ]
     },
     {
@@ -3290,6 +3572,9 @@
       ],
       "sameAs": [
         "ja-grammar:n5-na-adjectives"
+      ],
+      "tags": [
+        "conjugation"
       ]
     },
     {
@@ -3331,6 +3616,10 @@
       ],
       "sameAs": [
         "ja-grammar:n5-te-linking"
+      ],
+      "tags": [
+        "addition",
+        "conjugation"
       ]
     },
     {
@@ -3369,6 +3658,9 @@
           "focus": "という",
           "distractors": []
         }
+      ],
+      "tags": [
+        "quotation"
       ]
     },
     {
@@ -3412,6 +3704,9 @@
       ],
       "sameAs": [
         "ja-grammar:n4-ageru-kureru-morau"
+      ],
+      "tags": [
+        "giving-receiving"
       ]
     },
     {
@@ -3453,6 +3748,9 @@
       ],
       "sameAs": [
         "ja-grammar:n4-te-ageru-kureru-morau"
+      ],
+      "tags": [
+        "giving-receiving"
       ]
     },
     {
@@ -3494,6 +3792,9 @@
       ],
       "sameAs": [
         "ja-grammar:n4-te-ageru-kureru-morau"
+      ],
+      "tags": [
+        "giving-receiving"
       ]
     },
     {
@@ -3535,6 +3836,9 @@
       ],
       "sameAs": [
         "ja-grammar:n4-te-ageru-kureru-morau"
+      ],
+      "tags": [
+        "giving-receiving"
       ]
     },
     {
@@ -3574,6 +3878,11 @@
           "focus": "",
           "distractors": []
         }
+      ],
+      "tags": [
+        "giving-receiving",
+        "honorific",
+        "humble"
       ]
     },
     {
@@ -3615,6 +3924,10 @@
       ],
       "sameAs": [
         "ja-grammar:n4-te-iku-kuru"
+      ],
+      "tags": [
+        "change",
+        "sequence"
       ]
     },
     {
@@ -3656,6 +3969,10 @@
       ],
       "sameAs": [
         "ja-grammar:n4-te-iku-kuru"
+      ],
+      "tags": [
+        "change",
+        "sequence"
       ]
     },
     {
@@ -3697,6 +4014,11 @@
       ],
       "sameAs": [
         "ja-grammar:n4-te-shimau"
+      ],
+      "tags": [
+        "completion",
+        "regret",
+        "casual"
       ]
     },
     {
@@ -3738,6 +4060,10 @@
       ],
       "sameAs": [
         "ja-grammar:n4-te-oku"
+      ],
+      "tags": [
+        "purpose",
+        "state"
       ]
     },
     {
@@ -3779,6 +4105,9 @@
       ],
       "sameAs": [
         "ja-grammar:n4-te-miru"
+      ],
+      "tags": [
+        "attempt"
       ]
     },
     {
@@ -3820,6 +4149,10 @@
       ],
       "sameAs": [
         "ja-grammar:n4-te-aru"
+      ],
+      "tags": [
+        "state",
+        "result"
       ]
     },
     {
@@ -3858,6 +4191,10 @@
           "focus": "とき",
           "distractors": []
         }
+      ],
+      "tags": [
+        "time",
+        "sequence"
       ]
     },
     {
@@ -3900,6 +4237,10 @@
       ],
       "sameAs": [
         "ja-grammar:n4-aida-ni"
+      ],
+      "tags": [
+        "time",
+        "simultaneity"
       ]
     },
     {
@@ -3941,6 +4282,10 @@
       ],
       "sameAs": [
         "ja-grammar:n4-sou-appearance"
+      ],
+      "tags": [
+        "appearance",
+        "conjecture"
       ]
     },
     {
@@ -3982,6 +4327,9 @@
       ],
       "sameAs": [
         "ja-grammar:n4-sou-hearsay"
+      ],
+      "tags": [
+        "hearsay"
       ]
     },
     {
@@ -4023,6 +4371,10 @@
       ],
       "sameAs": [
         "ja-grammar:n4-rashii"
+      ],
+      "tags": [
+        "hearsay",
+        "conjecture"
       ]
     },
     {
@@ -4064,6 +4416,10 @@
       ],
       "sameAs": [
         "ja-grammar:n4-you-mitai"
+      ],
+      "tags": [
+        "conjecture",
+        "appearance"
       ]
     },
     {
@@ -4105,6 +4461,11 @@
       ],
       "sameAs": [
         "ja-grammar:n4-you-mitai"
+      ],
+      "tags": [
+        "conjecture",
+        "appearance",
+        "casual"
       ]
     },
     {
@@ -4146,6 +4507,9 @@
       ],
       "sameAs": [
         "ja-grammar:n4-sugiru"
+      ],
+      "tags": [
+        "degree"
       ]
     },
     {
@@ -4185,6 +4549,10 @@
           "focus": "",
           "distractors": []
         }
+      ],
+      "tags": [
+        "manner",
+        "nominalization"
       ]
     },
     {
@@ -4224,6 +4592,10 @@
           "focus": "",
           "distractors": []
         }
+      ],
+      "tags": [
+        "time",
+        "range"
       ]
     },
     {
@@ -4265,6 +4637,9 @@
       ],
       "sameAs": [
         "ja-grammar:n4-tsumori-yotei"
+      ],
+      "tags": [
+        "intention"
       ]
     },
     {
@@ -4308,6 +4683,10 @@
       ],
       "sameAs": [
         "ja-grammar:n4-tsumori-yotei"
+      ],
+      "tags": [
+        "intention",
+        "time"
       ]
     },
     {
@@ -4349,6 +4728,9 @@
       ],
       "sameAs": [
         "ja-grammar:n4-koto-ni-suru-naru"
+      ],
+      "tags": [
+        "decision"
       ]
     },
     {
@@ -4390,6 +4772,10 @@
       ],
       "sameAs": [
         "ja-grammar:n4-koto-ni-suru-naru"
+      ],
+      "tags": [
+        "decision",
+        "result"
       ]
     },
     {
@@ -4432,6 +4818,10 @@
       "sameAs": [
         "ja-grammar:n5-kotogadekiru",
         "ja-grammar:n4-potential"
+      ],
+      "tags": [
+        "ability",
+        "possibility"
       ]
     },
     {
@@ -4473,6 +4863,10 @@
       ],
       "sameAs": [
         "ja-grammar:n4-potential"
+      ],
+      "tags": [
+        "ability",
+        "conjugation"
       ]
     },
     {
@@ -4515,6 +4909,10 @@
       ],
       "sameAs": [
         "ja-grammar:n4-passive"
+      ],
+      "tags": [
+        "voice",
+        "conjugation"
       ]
     },
     {
@@ -4557,6 +4955,10 @@
       ],
       "sameAs": [
         "ja-grammar:n4-causative"
+      ],
+      "tags": [
+        "voice",
+        "conjugation"
       ]
     },
     {
@@ -4599,6 +5001,10 @@
       ],
       "sameAs": [
         "ja-grammar:n3-saserareru"
+      ],
+      "tags": [
+        "voice",
+        "conjugation"
       ]
     },
     {
@@ -4640,6 +5046,11 @@
       ],
       "sameAs": [
         "ja-grammar:n4-volitional"
+      ],
+      "tags": [
+        "conjugation",
+        "invitation",
+        "intention"
       ]
     },
     {
@@ -4682,6 +5093,9 @@
       ],
       "sameAs": [
         "ja-grammar:n4-volitional"
+      ],
+      "tags": [
+        "intention"
       ]
     },
     {
@@ -4720,6 +5134,10 @@
           "focus": "",
           "distractors": []
         }
+      ],
+      "tags": [
+        "command",
+        "conjugation"
       ]
     },
     {
@@ -4758,6 +5176,10 @@
           "focus": "",
           "distractors": []
         }
+      ],
+      "tags": [
+        "prohibition",
+        "command"
       ]
     },
     {
@@ -4796,6 +5218,9 @@
           "focus": "なさい",
           "distractors": []
         }
+      ],
+      "tags": [
+        "command"
       ]
     },
     {
@@ -4837,6 +5262,9 @@
       ],
       "sameAs": [
         "ja-grammar:n4-ba-conditional"
+      ],
+      "tags": [
+        "condition"
       ]
     },
     {
@@ -4878,6 +5306,10 @@
       ],
       "sameAs": [
         "ja-grammar:n4-tara"
+      ],
+      "tags": [
+        "condition",
+        "time"
       ]
     },
     {
@@ -4919,6 +5351,10 @@
       ],
       "sameAs": [
         "ja-grammar:n4-nara"
+      ],
+      "tags": [
+        "condition",
+        "topic"
       ]
     },
     {
@@ -4960,6 +5396,9 @@
       ],
       "sameAs": [
         "ja-grammar:n4-to-conditional"
+      ],
+      "tags": [
+        "condition"
       ]
     },
     {
@@ -5001,6 +5440,10 @@
       ],
       "sameAs": [
         "ja-grammar:n4-temo"
+      ],
+      "tags": [
+        "concession",
+        "condition"
       ]
     },
     {
@@ -5042,6 +5485,10 @@
       ],
       "sameAs": [
         "ja-grammar:n4-noni"
+      ],
+      "tags": [
+        "concession",
+        "criticism"
       ]
     },
     {
@@ -5080,6 +5527,9 @@
           "focus": "のに",
           "distractors": []
         }
+      ],
+      "tags": [
+        "purpose"
       ]
     },
     {
@@ -5121,6 +5571,9 @@
       ],
       "sameAs": [
         "ja-grammar:n4-node"
+      ],
+      "tags": [
+        "reason"
       ]
     },
     {
@@ -5159,6 +5612,9 @@
           "focus": "",
           "distractors": []
         }
+      ],
+      "tags": [
+        "reason"
       ]
     },
     {
@@ -5200,6 +5656,10 @@
       ],
       "sameAs": [
         "ja-grammar:n4-shi"
+      ],
+      "tags": [
+        "reason",
+        "addition"
       ]
     },
     {
@@ -5242,6 +5702,10 @@
       ],
       "sameAs": [
         "ja-grammar:n5-ga-kedo"
+      ],
+      "tags": [
+        "contrast",
+        "casual"
       ]
     },
     {
@@ -5284,6 +5748,10 @@
       "sameAs": [
         "ja-grammar:n4-tame-ni",
         "ja-grammar:n3-tame-ni-cause"
+      ],
+      "tags": [
+        "purpose",
+        "reason"
       ]
     },
     {
@@ -5325,6 +5793,9 @@
       ],
       "sameAs": [
         "ja-grammar:n4-you-ni-purpose"
+      ],
+      "tags": [
+        "purpose"
       ]
     },
     {
@@ -5366,6 +5837,10 @@
       ],
       "sameAs": [
         "ja-grammar:n4-you-ni-suru"
+      ],
+      "tags": [
+        "attempt",
+        "intention"
       ]
     },
     {
@@ -5407,6 +5882,10 @@
       ],
       "sameAs": [
         "ja-grammar:n4-you-ni-naru"
+      ],
+      "tags": [
+        "change",
+        "ability"
       ]
     },
     {
@@ -5446,6 +5925,10 @@
           "focus": "てほしい",
           "distractors": []
         }
+      ],
+      "tags": [
+        "desire",
+        "request"
       ]
     },
     {
@@ -5484,6 +5967,9 @@
           "focus": "",
           "distractors": []
         }
+      ],
+      "tags": [
+        "desire"
       ]
     },
     {
@@ -5522,6 +6008,10 @@
           "focus": "",
           "distractors": []
         }
+      ],
+      "tags": [
+        "emotion",
+        "appearance"
       ]
     },
     {
@@ -5563,6 +6053,10 @@
       ],
       "sameAs": [
         "ja-grammar:n4-kamoshirenai"
+      ],
+      "tags": [
+        "possibility",
+        "conjecture"
       ]
     },
     {
@@ -5604,6 +6098,9 @@
       ],
       "sameAs": [
         "ja-grammar:n4-deshou-darou"
+      ],
+      "tags": [
+        "conjecture"
       ]
     },
     {
@@ -5645,6 +6142,9 @@
       ],
       "sameAs": [
         "ja-grammar:n4-hazu"
+      ],
+      "tags": [
+        "conjecture"
       ]
     },
     {
@@ -5686,6 +6186,10 @@
       ],
       "sameAs": [
         "ja-grammar:n3-wake-ga-nai"
+      ],
+      "tags": [
+        "conjecture",
+        "negation"
       ]
     },
     {
@@ -5724,6 +6228,10 @@
           "focus": "んです",
           "distractors": []
         }
+      ],
+      "tags": [
+        "reason",
+        "emphasis"
       ]
     },
     {
@@ -5765,6 +6273,9 @@
       ],
       "sameAs": [
         "ja-grammar:n4-ka-douka"
+      ],
+      "tags": [
+        "question"
       ]
     },
     {
@@ -5806,6 +6317,9 @@
       ],
       "sameAs": [
         "ja-grammar:n4-ka-douka"
+      ],
+      "tags": [
+        "question"
       ]
     },
     {
@@ -5848,6 +6362,10 @@
       ],
       "sameAs": [
         "ja-grammar:n4-to-omou"
+      ],
+      "tags": [
+        "quotation",
+        "conjecture"
       ]
     },
     {
@@ -5891,6 +6409,9 @@
       ],
       "sameAs": [
         "ja-grammar:n4-to-iu"
+      ],
+      "tags": [
+        "quotation"
       ]
     },
     {
@@ -5929,6 +6450,10 @@
           "focus": "",
           "distractors": []
         }
+      ],
+      "tags": [
+        "limitation",
+        "negation"
       ]
     },
     {
@@ -5970,6 +6495,10 @@
       ],
       "sameAs": [
         "ja-grammar:n3-bakari"
+      ],
+      "tags": [
+        "limitation",
+        "criticism"
       ]
     },
     {
@@ -6011,6 +6540,10 @@
       ],
       "sameAs": [
         "ja-grammar:n4-ta-bakari"
+      ],
+      "tags": [
+        "time",
+        "completion"
       ]
     },
     {
@@ -6052,6 +6585,10 @@
       ],
       "sameAs": [
         "ja-grammar:n4-tokoro-da"
+      ],
+      "tags": [
+        "time",
+        "state"
       ]
     },
     {
@@ -6094,6 +6631,10 @@
       ],
       "sameAs": [
         "ja-grammar:n4-yasui-nikui"
+      ],
+      "tags": [
+        "degree",
+        "tendency"
       ]
     },
     {
@@ -6138,6 +6679,10 @@
       ],
       "sameAs": [
         "ja-grammar:n3-phase-verbs"
+      ],
+      "tags": [
+        "time",
+        "sequence"
       ]
     },
     {
@@ -6172,6 +6717,10 @@
       ],
       "sameAs": [
         "ja-grammar:n3-phase-verbs"
+      ],
+      "tags": [
+        "time",
+        "surprise"
       ]
     },
     {
@@ -6213,6 +6762,10 @@
       ],
       "sameAs": [
         "ja-grammar:n3-hodo-nai"
+      ],
+      "tags": [
+        "comparison",
+        "negation"
       ]
     },
     {
@@ -6251,6 +6804,10 @@
           "focus": "",
           "distractors": []
         }
+      ],
+      "tags": [
+        "negation",
+        "degree"
       ]
     },
     {
@@ -6289,6 +6846,9 @@
           "focus": "ずつ",
           "distractors": []
         }
+      ],
+      "tags": [
+        "quantity"
       ]
     },
     {
@@ -6327,6 +6887,10 @@
           "focus": "",
           "distractors": []
         }
+      ],
+      "tags": [
+        "emphasis",
+        "quantity"
       ]
     },
     {
@@ -6368,6 +6932,9 @@
       ],
       "sameAs": [
         "ja-grammar:n4-madeni-made"
+      ],
+      "tags": [
+        "time"
       ]
     },
     {
@@ -6406,6 +6973,10 @@
           "focus": "ことがある",
           "distractors": []
         }
+      ],
+      "tags": [
+        "tendency",
+        "time"
       ]
     },
     {
@@ -6444,6 +7015,10 @@
           "focus": "",
           "distractors": []
         }
+      ],
+      "tags": [
+        "obligation",
+        "casual"
       ]
     },
     {
@@ -6485,6 +7060,10 @@
       ],
       "sameAs": [
         "ja-grammar:n3-sasete-kudasai"
+      ],
+      "tags": [
+        "request",
+        "permission"
       ]
     },
     {
@@ -6527,6 +7106,10 @@
       ],
       "sameAs": [
         "ja-grammar:n3-sonkeigo"
+      ],
+      "tags": [
+        "honorific",
+        "politeness"
       ]
     },
     {
@@ -6569,6 +7152,10 @@
       ],
       "sameAs": [
         "ja-grammar:n3-kenjougo"
+      ],
+      "tags": [
+        "humble",
+        "politeness"
       ]
     },
     {
@@ -6610,6 +7197,9 @@
       ],
       "sameAs": [
         "ja-grammar:n4-o-ninaru-o-suru"
+      ],
+      "tags": [
+        "honorific"
       ]
     },
     {
@@ -6652,6 +7242,9 @@
       ],
       "sameAs": [
         "ja-grammar:n4-o-ninaru-o-suru"
+      ],
+      "tags": [
+        "humble"
       ]
     },
     {
@@ -6690,6 +7283,10 @@
           "focus": "でございます",
           "distractors": []
         }
+      ],
+      "tags": [
+        "politeness",
+        "formal"
       ]
     },
     {
@@ -6732,6 +7329,9 @@
           "focus": "",
           "distractors": []
         }
+      ],
+      "tags": [
+        "permission"
       ]
     },
     {
@@ -6774,6 +7374,9 @@
       ],
       "sameAs": [
         "ja-grammar:n4-no-koto"
+      ],
+      "tags": [
+        "nominalization"
       ]
     },
     {
@@ -6812,6 +7415,9 @@
           "focus": "ばよかった",
           "distractors": []
         }
+      ],
+      "tags": [
+        "regret"
       ]
     },
     {
@@ -6842,6 +7448,10 @@
           "focus": "たらどう",
           "distractors": []
         }
+      ],
+      "tags": [
+        "suggestion",
+        "advice"
       ]
     },
     {
@@ -6883,6 +7493,9 @@
       ],
       "sameAs": [
         "ja-grammar:n4-hougaii"
+      ],
+      "tags": [
+        "advice"
       ]
     },
     {
@@ -6925,6 +7538,10 @@
       ],
       "sameAs": [
         "ja-grammar:n3-toka"
+      ],
+      "tags": [
+        "example",
+        "casual"
       ]
     },
     {
@@ -6963,6 +7580,9 @@
           "focus": "など",
           "distractors": []
         }
+      ],
+      "tags": [
+        "example"
       ]
     },
     {
@@ -7001,6 +7621,10 @@
           "focus": "でも",
           "distractors": []
         }
+      ],
+      "tags": [
+        "suggestion",
+        "example"
       ]
     },
     {
@@ -7040,6 +7664,10 @@
           "focus": "",
           "distractors": []
         }
+      ],
+      "tags": [
+        "nominalization",
+        "degree"
       ]
     },
     {
@@ -7079,6 +7707,9 @@
           "focus": "",
           "distractors": []
         }
+      ],
+      "tags": [
+        "quantity"
       ]
     },
     {
@@ -7117,6 +7748,10 @@
           "focus": "おきに",
           "distractors": []
         }
+      ],
+      "tags": [
+        "time",
+        "quantity"
       ]
     },
     {
@@ -7155,6 +7790,9 @@
           "focus": "",
           "distractors": []
         }
+      ],
+      "tags": [
+        "change"
       ]
     },
     {
@@ -7193,6 +7831,10 @@
           "focus": "がする",
           "distractors": []
         }
+      ],
+      "tags": [
+        "state",
+        "emotion"
       ]
     },
     {
@@ -7231,6 +7873,10 @@
           "focus": "かしら",
           "distractors": []
         }
+      ],
+      "tags": [
+        "question",
+        "casual"
       ]
     },
     {
@@ -7270,6 +7916,10 @@
           "focus": "ていただけませんか",
           "distractors": []
         }
+      ],
+      "tags": [
+        "request",
+        "politeness"
       ]
     },
     {
@@ -7311,6 +7961,10 @@
       ],
       "sameAs": [
         "ja-grammar:n3-zuni-naide"
+      ],
+      "tags": [
+        "negation",
+        "manner"
       ]
     },
     {
@@ -7352,6 +8006,10 @@
       ],
       "sameAs": [
         "ja-grammar:n3-wake-da"
+      ],
+      "tags": [
+        "reason",
+        "result"
       ]
     },
     {
@@ -7393,6 +8051,10 @@
       ],
       "sameAs": [
         "ja-grammar:n3-wake-dewa-nai"
+      ],
+      "tags": [
+        "negation",
+        "concession"
       ]
     },
     {
@@ -7434,6 +8096,11 @@
       ],
       "sameAs": [
         "ja-grammar:n3-wake-ga-nai"
+      ],
+      "tags": [
+        "negation",
+        "conjecture",
+        "emphasis"
       ]
     },
     {
@@ -7475,6 +8142,10 @@
       ],
       "sameAs": [
         "ja-grammar:n2-wake-ni-wa-ikanai"
+      ],
+      "tags": [
+        "prohibition",
+        "obligation"
       ]
     },
     {
@@ -7516,6 +8187,11 @@
       ],
       "sameAs": [
         "ja-grammar:n2-mono-da"
+      ],
+      "tags": [
+        "recollection",
+        "advice",
+        "tendency"
       ]
     },
     {
@@ -7554,6 +8230,10 @@
           "focus": "",
           "distractors": []
         }
+      ],
+      "tags": [
+        "advice",
+        "prohibition"
       ]
     },
     {
@@ -7593,6 +8273,10 @@
           "focus": "もん",
           "distractors": []
         }
+      ],
+      "tags": [
+        "reason",
+        "casual"
       ]
     },
     {
@@ -7631,6 +8315,9 @@
           "focus": "ものだから",
           "distractors": []
         }
+      ],
+      "tags": [
+        "reason"
       ]
     },
     {
@@ -7672,6 +8359,9 @@
       ],
       "sameAs": [
         "ja-grammar:n2-kotoda"
+      ],
+      "tags": [
+        "advice"
       ]
     },
     {
@@ -7713,6 +8403,11 @@
       ],
       "sameAs": [
         "ja-grammar:n3-koto-wa-nai"
+      ],
+      "tags": [
+        "necessity",
+        "negation",
+        "advice"
       ]
     },
     {
@@ -7754,6 +8449,10 @@
       ],
       "sameAs": [
         "ja-grammar:n3-koto-ni-natteiru"
+      ],
+      "tags": [
+        "decision",
+        "tendency"
       ]
     },
     {
@@ -7795,6 +8494,10 @@
       ],
       "sameAs": [
         "ja-grammar:n3-koto-ni-natteiru"
+      ],
+      "tags": [
+        "decision",
+        "obligation"
       ]
     },
     {
@@ -7833,6 +8536,11 @@
           "focus": "こと",
           "distractors": []
         }
+      ],
+      "tags": [
+        "command",
+        "written",
+        "obligation"
       ]
     },
     {
@@ -7875,6 +8583,11 @@
       ],
       "sameAs": [
         "ja-grammar:n3-you-ni-iu"
+      ],
+      "tags": [
+        "request",
+        "command",
+        "quotation"
       ]
     },
     {
@@ -7916,6 +8629,10 @@
       ],
       "sameAs": [
         "ja-grammar:n3-you-to-suru"
+      ],
+      "tags": [
+        "attempt",
+        "intention"
       ]
     },
     {
@@ -7955,6 +8672,11 @@
           "focus": "そうにない",
           "distractors": []
         }
+      ],
+      "tags": [
+        "conjecture",
+        "negation",
+        "possibility"
       ]
     },
     {
@@ -7997,6 +8719,10 @@
       ],
       "sameAs": [
         "ja-grammar:n3-ippou-da"
+      ],
+      "tags": [
+        "change",
+        "tendency"
       ]
     },
     {
@@ -8036,6 +8762,10 @@
           "focus": "一方で",
           "distractors": []
         }
+      ],
+      "tags": [
+        "contrast",
+        "simultaneity"
       ]
     },
     {
@@ -8078,6 +8808,10 @@
       ],
       "sameAs": [
         "ja-grammar:n3-ni-taishite"
+      ],
+      "tags": [
+        "relation",
+        "contrast"
       ]
     },
     {
@@ -8120,6 +8854,10 @@
       ],
       "sameAs": [
         "ja-grammar:n3-ni-tsuite"
+      ],
+      "tags": [
+        "topic",
+        "relation"
       ]
     },
     {
@@ -8162,6 +8900,11 @@
       ],
       "sameAs": [
         "ja-grammar:n3-ni-yotte"
+      ],
+      "tags": [
+        "means",
+        "reason",
+        "voice"
       ]
     },
     {
@@ -8204,6 +8947,9 @@
       ],
       "sameAs": [
         "ja-grammar:n3-ni-yoru-to"
+      ],
+      "tags": [
+        "hearsay"
       ]
     },
     {
@@ -8242,6 +8988,9 @@
           "focus": "ばかりでなく",
           "distractors": []
         }
+      ],
+      "tags": [
+        "addition"
       ]
     },
     {
@@ -8280,6 +9029,9 @@
           "focus": "だけでなく",
           "distractors": []
         }
+      ],
+      "tags": [
+        "addition"
       ]
     },
     {
@@ -8319,6 +9071,9 @@
           "focus": "",
           "distractors": []
         }
+      ],
+      "tags": [
+        "addition"
       ]
     },
     {
@@ -8360,6 +9115,10 @@
       ],
       "sameAs": [
         "ja-grammar:n3-ppoi-rashii"
+      ],
+      "tags": [
+        "appearance",
+        "manner"
       ]
     },
     {
@@ -8401,6 +9160,11 @@
       ],
       "sameAs": [
         "ja-grammar:n3-ppoi-rashii"
+      ],
+      "tags": [
+        "appearance",
+        "tendency",
+        "casual"
       ]
     },
     {
@@ -8441,6 +9205,10 @@
           "focus": "",
           "distractors": []
         }
+      ],
+      "tags": [
+        "manner",
+        "standpoint"
       ]
     },
     {
@@ -8482,6 +9250,11 @@
       ],
       "sameAs": [
         "ja-grammar:n4-you-mitai"
+      ],
+      "tags": [
+        "comparison",
+        "example",
+        "manner"
       ]
     },
     {
@@ -8524,6 +9297,10 @@
       ],
       "sameAs": [
         "ja-grammar:n3-marude-you-da"
+      ],
+      "tags": [
+        "comparison",
+        "appearance"
       ]
     },
     {
@@ -8566,6 +9343,10 @@
       ],
       "sameAs": [
         "ja-grammar:n3-ni-chigai-nai"
+      ],
+      "tags": [
+        "conjecture",
+        "emphasis"
       ]
     },
     {
@@ -8605,6 +9386,11 @@
           "focus": "に決まっている",
           "distractors": []
         }
+      ],
+      "tags": [
+        "conjecture",
+        "emphasis",
+        "casual"
       ]
     },
     {
@@ -8647,6 +9433,10 @@
       ],
       "sameAs": [
         "ja-grammar:n3-ki-ga-suru"
+      ],
+      "tags": [
+        "conjecture",
+        "emotion"
       ]
     },
     {
@@ -8688,6 +9478,11 @@
       ],
       "sameAs": [
         "ja-grammar:n3-zuni-naide"
+      ],
+      "tags": [
+        "negation",
+        "manner",
+        "written"
       ]
     },
     {
@@ -8729,6 +9524,10 @@
       ],
       "sameAs": [
         "ja-grammar:n3-mama"
+      ],
+      "tags": [
+        "state",
+        "manner"
       ]
     },
     {
@@ -8770,6 +9569,10 @@
       ],
       "sameAs": [
         "ja-grammar:n3-uchi-ni"
+      ],
+      "tags": [
+        "time",
+        "simultaneity"
       ]
     },
     {
@@ -8811,6 +9614,9 @@
       ],
       "sameAs": [
         "ja-grammar:n1-tokoro-wo"
+      ],
+      "tags": [
+        "time"
       ]
     },
     {
@@ -8854,6 +9660,11 @@
       ],
       "sameAs": [
         "ja-grammar:n3-ba-hodo"
+      ],
+      "tags": [
+        "condition",
+        "degree",
+        "change"
       ]
     },
     {
@@ -8895,6 +9706,9 @@
       ],
       "sameAs": [
         "ja-grammar:n3-hodo-kurai"
+      ],
+      "tags": [
+        "degree"
       ]
     },
     {
@@ -8936,6 +9750,10 @@
       ],
       "sameAs": [
         "ja-grammar:n3-hodo-kurai"
+      ],
+      "tags": [
+        "degree",
+        "emphasis"
       ]
     },
     {
@@ -8979,6 +9797,9 @@
       ],
       "sameAs": [
         "ja-grammar:n3-sae"
+      ],
+      "tags": [
+        "emphasis"
       ]
     },
     {
@@ -9022,6 +9843,10 @@
       ],
       "sameAs": [
         "ja-grammar:n3-sae"
+      ],
+      "tags": [
+        "condition",
+        "emphasis"
       ]
     },
     {
@@ -9063,6 +9888,9 @@
       ],
       "sameAs": [
         "ja-grammar:n3-koso"
+      ],
+      "tags": [
+        "emphasis"
       ]
     },
     {
@@ -9105,6 +9933,10 @@
       ],
       "sameAs": [
         "ja-grammar:n3-toshite"
+      ],
+      "tags": [
+        "standpoint",
+        "relation"
       ]
     },
     {
@@ -9147,6 +9979,9 @@
       ],
       "sameAs": [
         "ja-grammar:n3-ni-totte"
+      ],
+      "tags": [
+        "standpoint"
       ]
     },
     {
@@ -9185,6 +10020,10 @@
           "focus": "にしては",
           "distractors": []
         }
+      ],
+      "tags": [
+        "contrast",
+        "concession"
       ]
     },
     {
@@ -9223,6 +10062,9 @@
           "focus": "にしても",
           "distractors": []
         }
+      ],
+      "tags": [
+        "concession"
       ]
     },
     {
@@ -9266,6 +10108,10 @@
       ],
       "sameAs": [
         "ja-grammar:n3-ni-tsuite"
+      ],
+      "tags": [
+        "topic",
+        "formal"
       ]
     },
     {
@@ -9306,6 +10152,9 @@
           "focus": "に比べて",
           "distractors": []
         }
+      ],
+      "tags": [
+        "comparison"
       ]
     },
     {
@@ -9345,6 +10194,10 @@
           "focus": "に代わって",
           "distractors": []
         }
+      ],
+      "tags": [
+        "relation",
+        "change"
       ]
     },
     {
@@ -9387,6 +10240,10 @@
       ],
       "sameAs": [
         "ja-grammar:n3-kawari-ni"
+      ],
+      "tags": [
+        "contrast",
+        "relation"
       ]
     },
     {
@@ -9427,6 +10284,10 @@
           "focus": "に従って",
           "distractors": []
         }
+      ],
+      "tags": [
+        "relation",
+        "change"
       ]
     },
     {
@@ -9465,6 +10326,10 @@
           "focus": "につれて",
           "distractors": []
         }
+      ],
+      "tags": [
+        "change",
+        "relation"
       ]
     },
     {
@@ -9504,6 +10369,11 @@
           "focus": "とともに",
           "distractors": []
         }
+      ],
+      "tags": [
+        "simultaneity",
+        "change",
+        "formal"
       ]
     },
     {
@@ -9545,6 +10415,10 @@
       ],
       "sameAs": [
         "ja-grammar:n3-tabi-ni"
+      ],
+      "tags": [
+        "time",
+        "tendency"
       ]
     },
     {
@@ -9584,6 +10458,10 @@
           "focus": "ごとに",
           "distractors": []
         }
+      ],
+      "tags": [
+        "time",
+        "quantity"
       ]
     },
     {
@@ -9626,6 +10504,10 @@
       ],
       "sameAs": [
         "ja-grammar:n3-saichuu-ni"
+      ],
+      "tags": [
+        "time",
+        "simultaneity"
       ]
     },
     {
@@ -9667,6 +10549,10 @@
       ],
       "sameAs": [
         "ja-grammar:n3-tsuideni"
+      ],
+      "tags": [
+        "simultaneity",
+        "addition"
       ]
     },
     {
@@ -9708,6 +10594,11 @@
       ],
       "sameAs": [
         "ja-grammar:n3-okage-de"
+      ],
+      "tags": [
+        "reason",
+        "result",
+        "emotion"
       ]
     },
     {
@@ -9749,6 +10640,11 @@
       ],
       "sameAs": [
         "ja-grammar:n3-okage-de"
+      ],
+      "tags": [
+        "reason",
+        "result",
+        "criticism"
       ]
     },
     {
@@ -9791,6 +10687,11 @@
       ],
       "sameAs": [
         "ja-grammar:n3-totan-ni"
+      ],
+      "tags": [
+        "time",
+        "sequence",
+        "surprise"
       ]
     },
     {
@@ -9832,6 +10733,11 @@
       ],
       "sameAs": [
         "ja-grammar:n4-tara"
+      ],
+      "tags": [
+        "condition",
+        "surprise",
+        "sequence"
       ]
     },
     {
@@ -9870,6 +10776,10 @@
           "focus": "だって",
           "distractors": []
         }
+      ],
+      "tags": [
+        "concession",
+        "casual"
       ]
     },
     {
@@ -9911,6 +10821,10 @@
       ],
       "sameAs": [
         "ja-grammar:n2-nai-koto-wa-nai"
+      ],
+      "tags": [
+        "negation",
+        "possibility"
       ]
     },
     {
@@ -9952,6 +10866,10 @@
       ],
       "sameAs": [
         "ja-grammar:n2-te-tamaranai"
+      ],
+      "tags": [
+        "emotion",
+        "degree"
       ]
     },
     {
@@ -9993,6 +10911,10 @@
       ],
       "sameAs": [
         "ja-grammar:n2-te-tamaranai"
+      ],
+      "tags": [
+        "emotion",
+        "degree"
       ]
     },
     {
@@ -10031,6 +10953,10 @@
           "focus": "てはじめて",
           "distractors": []
         }
+      ],
+      "tags": [
+        "time",
+        "sequence"
       ]
     },
     {
@@ -10072,6 +10998,11 @@
       ],
       "sameAs": [
         "ja-grammar:n3-te-bakari-iru"
+      ],
+      "tags": [
+        "tendency",
+        "criticism",
+        "limitation"
       ]
     },
     {
@@ -10113,6 +11044,11 @@
       ],
       "sameAs": [
         "ja-grammar:n3-ba-ii"
+      ],
+      "tags": [
+        "advice",
+        "suggestion",
+        "wish"
       ]
     },
     {
@@ -10152,6 +11088,10 @@
           "focus": "場合",
           "distractors": []
         }
+      ],
+      "tags": [
+        "condition",
+        "formal"
       ]
     },
     {
@@ -10190,6 +11130,10 @@
           "focus": "としたら",
           "distractors": []
         }
+      ],
+      "tags": [
+        "condition",
+        "conjecture"
       ]
     },
     {
@@ -10228,6 +11172,10 @@
           "focus": "としても",
           "distractors": []
         }
+      ],
+      "tags": [
+        "concession",
+        "condition"
       ]
     },
     {
@@ -10269,6 +11217,10 @@
       ],
       "sameAs": [
         "ja-grammar:n3-toka"
+      ],
+      "tags": [
+        "hearsay",
+        "casual"
       ]
     },
     {
@@ -10311,6 +11263,11 @@
       ],
       "sameAs": [
         "ja-grammar:n3-tte"
+      ],
+      "tags": [
+        "quotation",
+        "hearsay",
+        "casual"
       ]
     },
     {
@@ -10349,6 +11306,10 @@
           "focus": "ということだ",
           "distractors": []
         }
+      ],
+      "tags": [
+        "hearsay",
+        "result"
       ]
     },
     {
@@ -10387,6 +11348,10 @@
           "focus": "というのは",
           "distractors": []
         }
+      ],
+      "tags": [
+        "topic",
+        "quotation"
       ]
     },
     {
@@ -10428,6 +11393,9 @@
       ],
       "sameAs": [
         "ja-grammar:n2-to-iu-yori"
+      ],
+      "tags": [
+        "comparison"
       ]
     },
     {
@@ -10469,6 +11437,10 @@
       ],
       "sameAs": [
         "ja-grammar:n3-wari-ni"
+      ],
+      "tags": [
+        "contrast",
+        "degree"
       ]
     },
     {
@@ -10510,6 +11482,10 @@
       ],
       "sameAs": [
         "ja-grammar:n3-kuse-ni"
+      ],
+      "tags": [
+        "concession",
+        "criticism"
       ]
     },
     {
@@ -10548,6 +11524,10 @@
           "focus": "",
           "distractors": []
         }
+      ],
+      "tags": [
+        "range",
+        "time"
       ]
     },
     {
@@ -10587,6 +11567,10 @@
           "focus": "ぶり",
           "distractors": []
         }
+      ],
+      "tags": [
+        "time",
+        "manner"
       ]
     },
     {
@@ -10628,6 +11612,11 @@
       ],
       "sameAs": [
         "ja-grammar:n3-kke"
+      ],
+      "tags": [
+        "question",
+        "recollection",
+        "casual"
       ]
     },
     {
@@ -10666,6 +11655,9 @@
           "focus": "ますように",
           "distractors": []
         }
+      ],
+      "tags": [
+        "wish"
       ]
     },
     {
@@ -10704,6 +11696,10 @@
           "focus": "",
           "distractors": []
         }
+      ],
+      "tags": [
+        "appearance",
+        "manner"
       ]
     },
     {
@@ -10747,6 +11743,10 @@
       ],
       "sameAs": [
         "ja-grammar:n2-muke"
+      ],
+      "tags": [
+        "purpose",
+        "relation"
       ]
     },
     {
@@ -10788,6 +11788,9 @@
       ],
       "sameAs": [
         "ja-grammar:n2-gimi-gachi"
+      ],
+      "tags": [
+        "tendency"
       ]
     },
     {
@@ -10830,6 +11833,11 @@
       ],
       "sameAs": [
         "ja-grammar:n2-gimi-gachi"
+      ],
+      "tags": [
+        "tendency",
+        "degree",
+        "state"
       ]
     },
     {
@@ -10868,6 +11876,10 @@
           "focus": "だらけ",
           "distractors": []
         }
+      ],
+      "tags": [
+        "quantity",
+        "state"
       ]
     },
     {
@@ -10911,6 +11923,10 @@
       ],
       "sameAs": [
         "ja-grammar:n3-kiru"
+      ],
+      "tags": [
+        "completion",
+        "ability"
       ]
     },
     {
@@ -10952,6 +11968,10 @@
       ],
       "sameAs": [
         "ja-grammar:n3-kakeru"
+      ],
+      "tags": [
+        "completion",
+        "state"
       ]
     },
     {
@@ -10991,6 +12011,10 @@
           "focus": "",
           "distractors": []
         }
+      ],
+      "tags": [
+        "manner",
+        "relation"
       ]
     },
     {
@@ -11030,6 +12054,10 @@
           "focus": "",
           "distractors": []
         }
+      ],
+      "tags": [
+        "change",
+        "attempt"
       ]
     },
     {
@@ -11068,6 +12096,10 @@
           "focus": "づらい",
           "distractors": []
         }
+      ],
+      "tags": [
+        "degree",
+        "emotion"
       ]
     },
     {
@@ -11110,6 +12142,10 @@
       ],
       "sameAs": [
         "ja-grammar:n3-beki-da"
+      ],
+      "tags": [
+        "obligation",
+        "advice"
       ]
     },
     {
@@ -11149,6 +12185,10 @@
           "focus": "",
           "distractors": []
         }
+      ],
+      "tags": [
+        "comparison",
+        "emphasis"
       ]
     },
     {
@@ -11190,6 +12230,10 @@
       ],
       "sameAs": [
         "ja-grammar:n3-shika-nai"
+      ],
+      "tags": [
+        "necessity",
+        "limitation"
       ]
     },
     {
@@ -11229,6 +12273,10 @@
           "focus": "まで",
           "distractors": []
         }
+      ],
+      "tags": [
+        "emphasis",
+        "addition"
       ]
     },
     {
@@ -11270,6 +12318,10 @@
       ],
       "sameAs": [
         "ja-grammar:n3-tokoro-datta"
+      ],
+      "tags": [
+        "result",
+        "possibility"
       ]
     },
     {
@@ -11311,6 +12363,10 @@
       ],
       "sameAs": [
         "ja-grammar:n2-karatoitte"
+      ],
+      "tags": [
+        "concession",
+        "reason"
       ]
     },
     {
@@ -11352,6 +12408,9 @@
       ],
       "sameAs": [
         "ja-grammar:n3-toori-ni"
+      ],
+      "tags": [
+        "manner"
       ]
     },
     {
@@ -11395,6 +12454,11 @@
       ],
       "sameAs": [
         "ja-grammar:n3-nanka-nante"
+      ],
+      "tags": [
+        "emphasis",
+        "surprise",
+        "casual"
       ]
     },
     {
@@ -11439,6 +12503,10 @@
       ],
       "sameAs": [
         "ja-grammar:n2-sai-nisaishite"
+      ],
+      "tags": [
+        "time",
+        "formal"
       ]
     },
     {
@@ -11478,6 +12546,11 @@
           "focus": "",
           "distractors": []
         }
+      ],
+      "tags": [
+        "change",
+        "simultaneity",
+        "formal"
       ]
     },
     {
@@ -11520,6 +12593,10 @@
       ],
       "sameAs": [
         "ja-grammar:n2-ni-ojite"
+      ],
+      "tags": [
+        "relation",
+        "condition"
       ]
     },
     {
@@ -11562,6 +12639,10 @@
       ],
       "sameAs": [
         "ja-grammar:n2-ni-hanshite"
+      ],
+      "tags": [
+        "contrast",
+        "formal"
       ]
     },
     {
@@ -11604,6 +12685,10 @@
       ],
       "sameAs": [
         "ja-grammar:n2-ni-sotte"
+      ],
+      "tags": [
+        "relation",
+        "formal"
       ]
     },
     {
@@ -11645,6 +12730,11 @@
       ],
       "sameAs": [
         "ja-grammar:n2-ni-watatte"
+      ],
+      "tags": [
+        "time",
+        "range",
+        "formal"
       ]
     },
     {
@@ -11687,6 +12777,10 @@
       ],
       "sameAs": [
         "ja-grammar:n2-ni-sotte"
+      ],
+      "tags": [
+        "relation",
+        "manner"
       ]
     },
     {
@@ -11718,6 +12812,10 @@
           "focus": "に加えて",
           "distractors": []
         }
+      ],
+      "tags": [
+        "addition",
+        "formal"
       ]
     },
     {
@@ -11759,6 +12857,10 @@
       ],
       "sameAs": [
         "ja-grammar:n2-o-megutte"
+      ],
+      "tags": [
+        "topic",
+        "relation"
       ]
     },
     {
@@ -11799,6 +12901,10 @@
           "focus": "を通じて",
           "distractors": []
         }
+      ],
+      "tags": [
+        "means",
+        "time"
       ]
     },
     {
@@ -11832,6 +12938,10 @@
       ],
       "sameAs": [
         "ja-grammar:n2-o-kikkake-ni"
+      ],
+      "tags": [
+        "reason",
+        "change"
       ]
     },
     {
@@ -11871,6 +12981,10 @@
           "focus": "を除いて",
           "distractors": []
         }
+      ],
+      "tags": [
+        "exclusion",
+        "formal"
       ]
     },
     {
@@ -11909,6 +13023,10 @@
           "focus": "",
           "distractors": []
         }
+      ],
+      "tags": [
+        "appearance",
+        "written"
       ]
     },
     {
@@ -11950,6 +13068,10 @@
       ],
       "sameAs": [
         "ja-grammar:n2-kanenai"
+      ],
+      "tags": [
+        "possibility",
+        "conjecture"
       ]
     },
     {
@@ -11991,6 +13113,11 @@
       ],
       "sameAs": [
         "ja-grammar:n2-kaneru"
+      ],
+      "tags": [
+        "ability",
+        "politeness",
+        "formal"
       ]
     },
     {
@@ -12032,6 +13159,10 @@
       ],
       "sameAs": [
         "ja-grammar:n2-zunihairarenai"
+      ],
+      "tags": [
+        "emotion",
+        "emphasis"
       ]
     },
     {
@@ -12071,6 +13202,10 @@
           "focus": "ざるを得ない",
           "distractors": []
         }
+      ],
+      "tags": [
+        "obligation",
+        "formal"
       ]
     },
     {
@@ -12101,6 +13236,10 @@
           "focus": "てはいられない",
           "distractors": []
         }
+      ],
+      "tags": [
+        "negation",
+        "necessity"
       ]
     },
     {
@@ -12142,6 +13281,11 @@
       ],
       "sameAs": [
         "ja-grammar:n3-mono-ka"
+      ],
+      "tags": [
+        "negation",
+        "emphasis",
+        "emotion"
       ]
     },
     {
@@ -12183,6 +13327,10 @@
       ],
       "sameAs": [
         "ja-grammar:n2-monono"
+      ],
+      "tags": [
+        "concession",
+        "written"
       ]
     },
     {
@@ -12224,6 +13372,10 @@
       ],
       "sameAs": [
         "ja-grammar:n2-mono-nara"
+      ],
+      "tags": [
+        "condition",
+        "wish"
       ]
     },
     {
@@ -12255,6 +13407,10 @@
           "focus": "ぐらいなら",
           "distractors": []
         }
+      ],
+      "tags": [
+        "comparison",
+        "condition"
       ]
     },
     {
@@ -12293,6 +13449,10 @@
           "focus": "ものがある",
           "distractors": []
         }
+      ],
+      "tags": [
+        "emotion",
+        "emphasis"
       ]
     },
     {
@@ -12334,6 +13494,11 @@
       ],
       "sameAs": [
         "ja-grammar:n3-koto-ka"
+      ],
+      "tags": [
+        "exclamation",
+        "emotion",
+        "emphasis"
       ]
     },
     {
@@ -12375,6 +13540,10 @@
       ],
       "sameAs": [
         "ja-grammar:n2-kotoni"
+      ],
+      "tags": [
+        "emotion",
+        "written"
       ]
     },
     {
@@ -12405,6 +13574,10 @@
           "focus": "ことだから",
           "distractors": []
         }
+      ],
+      "tags": [
+        "reason",
+        "conjecture"
       ]
     },
     {
@@ -12438,6 +13611,11 @@
       ],
       "sameAs": [
         "ja-grammar:n2-kotonaku"
+      ],
+      "tags": [
+        "negation",
+        "manner",
+        "written"
       ]
     },
     {
@@ -12471,6 +13649,10 @@
       ],
       "sameAs": [
         "ja-grammar:n2-kotokara"
+      ],
+      "tags": [
+        "reason",
+        "written"
       ]
     },
     {
@@ -12504,6 +13686,10 @@
       ],
       "sameAs": [
         "ja-grammar:n2-nai-koto-ni-wa"
+      ],
+      "tags": [
+        "condition",
+        "negation"
       ]
     },
     {
@@ -12544,6 +13730,10 @@
           "focus": "",
           "distractors": []
         }
+      ],
+      "tags": [
+        "concession",
+        "emphasis"
       ]
     },
     {
@@ -12586,6 +13776,10 @@
       ],
       "sameAs": [
         "ja-grammar:n2-ageku"
+      ],
+      "tags": [
+        "result",
+        "sequence"
       ]
     },
     {
@@ -12624,6 +13818,11 @@
           "focus": "あまり",
           "distractors": []
         }
+      ],
+      "tags": [
+        "degree",
+        "result",
+        "emotion"
       ]
     },
     {
@@ -12666,6 +13865,9 @@
       ],
       "sameAs": [
         "ja-grammar:n2-ueni"
+      ],
+      "tags": [
+        "addition"
       ]
     },
     {
@@ -12710,6 +13912,10 @@
       ],
       "sameAs": [
         "ja-grammar:n2-uede"
+      ],
+      "tags": [
+        "sequence",
+        "standpoint"
       ]
     },
     {
@@ -12752,6 +13958,10 @@
       ],
       "sameAs": [
         "ja-grammar:n2-ijou-karaniwa"
+      ],
+      "tags": [
+        "reason",
+        "obligation"
       ]
     },
     {
@@ -12785,6 +13995,10 @@
       ],
       "sameAs": [
         "ja-grammar:n2-ijou-karaniwa"
+      ],
+      "tags": [
+        "reason",
+        "intention"
       ]
     },
     {
@@ -12826,6 +14040,10 @@
       ],
       "sameAs": [
         "ja-grammar:n2-karakoso"
+      ],
+      "tags": [
+        "reason",
+        "emphasis"
       ]
     },
     {
@@ -12864,6 +14082,10 @@
           "focus": "からして",
           "distractors": []
         }
+      ],
+      "tags": [
+        "standpoint",
+        "emphasis"
       ]
     },
     {
@@ -12895,6 +14117,10 @@
           "focus": "からすれば",
           "distractors": []
         }
+      ],
+      "tags": [
+        "standpoint",
+        "conjecture"
       ]
     },
     {
@@ -12927,6 +14153,9 @@
           "focus": "から見れば",
           "distractors": []
         }
+      ],
+      "tags": [
+        "standpoint"
       ]
     },
     {
@@ -12958,6 +14187,9 @@
           "focus": "からいって",
           "distractors": []
         }
+      ],
+      "tags": [
+        "standpoint"
       ]
     },
     {
@@ -13000,6 +14232,10 @@
       ],
       "sameAs": [
         "ja-grammar:n2-sai-nisaishite"
+      ],
+      "tags": [
+        "time",
+        "formal"
       ]
     },
     {
@@ -13043,6 +14279,11 @@
       ],
       "sameAs": [
         "ja-grammar:n2-shidai-assoonas"
+      ],
+      "tags": [
+        "time",
+        "sequence",
+        "formal"
       ]
     },
     {
@@ -13087,6 +14328,10 @@
       ],
       "sameAs": [
         "ja-grammar:n2-shidaida"
+      ],
+      "tags": [
+        "condition",
+        "relation"
       ]
     },
     {
@@ -13130,6 +14375,11 @@
       ],
       "sameAs": [
         "ja-grammar:n2-sueni"
+      ],
+      "tags": [
+        "result",
+        "sequence",
+        "written"
       ]
     },
     {
@@ -13171,6 +14421,10 @@
       ],
       "sameAs": [
         "ja-grammar:n1-tatokorode"
+      ],
+      "tags": [
+        "concession",
+        "condition"
       ]
     },
     {
@@ -13204,6 +14458,10 @@
       ],
       "sameAs": [
         "ja-grammar:n2-tatokoro"
+      ],
+      "tags": [
+        "sequence",
+        "result"
       ]
     },
     {
@@ -13245,6 +14503,10 @@
       ],
       "sameAs": [
         "ja-grammar:n2-bakarika"
+      ],
+      "tags": [
+        "addition",
+        "emphasis"
       ]
     },
     {
@@ -13283,6 +14545,11 @@
           "focus": "ばかりに",
           "distractors": []
         }
+      ],
+      "tags": [
+        "reason",
+        "regret",
+        "result"
       ]
     },
     {
@@ -13313,6 +14580,10 @@
           "focus": "ばかりだ",
           "distractors": []
         }
+      ],
+      "tags": [
+        "change",
+        "tendency"
       ]
     },
     {
@@ -13352,6 +14623,10 @@
           "focus": "はもちろん",
           "distractors": []
         }
+      ],
+      "tags": [
+        "addition",
+        "emphasis"
       ]
     },
     {
@@ -13386,6 +14661,10 @@
       ],
       "sameAs": [
         "ja-grammar:n2-wa-tomokaku"
+      ],
+      "tags": [
+        "contrast",
+        "topic"
       ]
     },
     {
@@ -13416,6 +14695,10 @@
           "focus": "はさておき",
           "distractors": []
         }
+      ],
+      "tags": [
+        "topic",
+        "contrast"
       ]
     },
     {
@@ -13458,6 +14741,9 @@
       ],
       "sameAs": [
         "ja-grammar:n2-hanmen"
+      ],
+      "tags": [
+        "contrast"
       ]
     },
     {
@@ -13499,6 +14785,10 @@
       ],
       "sameAs": [
         "ja-grammar:n1-nagaramo"
+      ],
+      "tags": [
+        "concession",
+        "written"
       ]
     },
     {
@@ -13541,6 +14831,11 @@
       ],
       "sameAs": [
         "ja-grammar:n2-tsutsu"
+      ],
+      "tags": [
+        "simultaneity",
+        "concession",
+        "written"
       ]
     },
     {
@@ -13574,6 +14869,10 @@
       ],
       "sameAs": [
         "ja-grammar:n2-tsutsu"
+      ],
+      "tags": [
+        "change",
+        "written"
       ]
     },
     {
@@ -13612,6 +14911,11 @@
           "focus": "っぱなし",
           "distractors": []
         }
+      ],
+      "tags": [
+        "state",
+        "criticism",
+        "casual"
       ]
     },
     {
@@ -13651,6 +14955,10 @@
           "focus": "",
           "distractors": []
         }
+      ],
+      "tags": [
+        "completion",
+        "emphasis"
       ]
     },
     {
@@ -13694,6 +15002,10 @@
       ],
       "sameAs": [
         "ja-grammar:n2-uru"
+      ],
+      "tags": [
+        "possibility",
+        "written"
       ]
     },
     {
@@ -13732,6 +15044,11 @@
           "focus": "がたい",
           "distractors": []
         }
+      ],
+      "tags": [
+        "possibility",
+        "emotion",
+        "written"
       ]
     },
     {
@@ -13771,6 +15088,11 @@
           "focus": "ようがない",
           "distractors": []
         }
+      ],
+      "tags": [
+        "possibility",
+        "negation",
+        "means"
       ]
     },
     {
@@ -13801,6 +15123,10 @@
           "focus": "ようでは",
           "distractors": []
         }
+      ],
+      "tags": [
+        "condition",
+        "criticism"
       ]
     },
     {
@@ -13844,6 +15170,10 @@
       ],
       "sameAs": [
         "ja-grammar:n2-te-tamaranai"
+      ],
+      "tags": [
+        "emotion",
+        "degree"
       ]
     },
     {
@@ -13874,6 +15204,10 @@
           "focus": "てこそ",
           "distractors": []
         }
+      ],
+      "tags": [
+        "condition",
+        "emphasis"
       ]
     },
     {
@@ -13907,6 +15241,10 @@
       ],
       "sameAs": [
         "ja-grammar:n3-te-kara-de-nai-to"
+      ],
+      "tags": [
+        "condition",
+        "sequence"
       ]
     },
     {
@@ -13950,6 +15288,9 @@
       ],
       "sameAs": [
         "ja-grammar:n2-teirai"
+      ],
+      "tags": [
+        "time"
       ]
     },
     {
@@ -13989,6 +15330,11 @@
           "focus": "に過ぎない",
           "distractors": []
         }
+      ],
+      "tags": [
+        "limitation",
+        "emphasis",
+        "formal"
       ]
     },
     {
@@ -14028,6 +15374,10 @@
           "focus": "に限る",
           "distractors": []
         }
+      ],
+      "tags": [
+        "advice",
+        "suggestion"
       ]
     },
     {
@@ -14059,6 +15409,10 @@
           "focus": "に限らず",
           "distractors": []
         }
+      ],
+      "tags": [
+        "range",
+        "addition"
       ]
     },
     {
@@ -14098,6 +15452,10 @@
           "focus": "に限って",
           "distractors": []
         }
+      ],
+      "tags": [
+        "limitation",
+        "emphasis"
       ]
     },
     {
@@ -14137,6 +15495,10 @@
           "focus": "に限り",
           "distractors": []
         }
+      ],
+      "tags": [
+        "limitation",
+        "formal"
       ]
     },
     {
@@ -14178,6 +15540,11 @@
       ],
       "sameAs": [
         "ja-grammar:n2-kagiri"
+      ],
+      "tags": [
+        "condition",
+        "limitation",
+        "range"
       ]
     },
     {
@@ -14211,6 +15578,10 @@
       ],
       "sameAs": [
         "ja-grammar:n2-kagiri"
+      ],
+      "tags": [
+        "condition",
+        "negation"
       ]
     },
     {
@@ -14244,6 +15615,10 @@
       ],
       "sameAs": [
         "ja-grammar:n2-ni-kakete-wa"
+      ],
+      "tags": [
+        "topic",
+        "ability"
       ]
     },
     {
@@ -14282,6 +15657,10 @@
           "focus": "",
           "distractors": []
         }
+      ],
+      "tags": [
+        "relation",
+        "formal"
       ]
     },
     {
@@ -14313,6 +15692,11 @@
           "focus": "",
           "distractors": []
         }
+      ],
+      "tags": [
+        "time",
+        "sequence",
+        "formal"
       ]
     },
     {
@@ -14351,6 +15735,10 @@
           "focus": "にせよ",
           "distractors": []
         }
+      ],
+      "tags": [
+        "concession",
+        "formal"
       ]
     },
     {
@@ -14382,6 +15770,9 @@
           "focus": "にしたら",
           "distractors": []
         }
+      ],
+      "tags": [
+        "standpoint"
       ]
     },
     {
@@ -14413,6 +15804,11 @@
           "focus": "に相違ない",
           "distractors": []
         }
+      ],
+      "tags": [
+        "conjecture",
+        "formal",
+        "written"
       ]
     },
     {
@@ -14452,6 +15848,10 @@
           "focus": "に越したことはない",
           "distractors": []
         }
+      ],
+      "tags": [
+        "advice",
+        "suggestion"
       ]
     },
     {
@@ -14486,6 +15886,10 @@
       ],
       "sameAs": [
         "ja-grammar:n2-ni-hoka-naranai"
+      ],
+      "tags": [
+        "emphasis",
+        "written"
       ]
     },
     {
@@ -14516,6 +15920,10 @@
           "focus": "にもかかわらず",
           "distractors": []
         }
+      ],
+      "tags": [
+        "concession",
+        "formal"
       ]
     },
     {
@@ -14559,6 +15967,10 @@
       ],
       "sameAs": [
         "ja-grammar:n2-ni-atatte"
+      ],
+      "tags": [
+        "time",
+        "formal"
       ]
     },
     {
@@ -14598,6 +16010,11 @@
           "focus": "において",
           "distractors": []
         }
+      ],
+      "tags": [
+        "range",
+        "formal",
+        "written"
       ]
     },
     {
@@ -14640,6 +16057,11 @@
       ],
       "sameAs": [
         "ja-grammar:n2-ni-kakawarazu"
+      ],
+      "tags": [
+        "concession",
+        "range",
+        "formal"
       ]
     },
     {
@@ -14670,6 +16092,9 @@
           "focus": "にかかわる",
           "distractors": []
         }
+      ],
+      "tags": [
+        "relation"
       ]
     },
     {
@@ -14708,6 +16133,11 @@
           "focus": "につき",
           "distractors": []
         }
+      ],
+      "tags": [
+        "reason",
+        "quantity",
+        "formal"
       ]
     },
     {
@@ -14747,6 +16177,10 @@
           "focus": "に向けて",
           "distractors": []
         }
+      ],
+      "tags": [
+        "purpose",
+        "relation"
       ]
     },
     {
@@ -14789,6 +16223,11 @@
       ],
       "sameAs": [
         "ja-grammar:n2-no-moto-de"
+      ],
+      "tags": [
+        "relation",
+        "state",
+        "formal"
       ]
     },
     {
@@ -14828,6 +16267,10 @@
           "focus": "抜きで",
           "distractors": []
         }
+      ],
+      "tags": [
+        "exclusion",
+        "manner"
       ]
     },
     {
@@ -14858,6 +16301,10 @@
           "focus": "をこめて",
           "distractors": []
         }
+      ],
+      "tags": [
+        "emotion",
+        "manner"
       ]
     },
     {
@@ -14900,6 +16347,10 @@
       ],
       "sameAs": [
         "ja-grammar:n2-o-hajime"
+      ],
+      "tags": [
+        "range",
+        "relation"
       ]
     },
     {
@@ -14932,6 +16383,10 @@
           "focus": "をもとに",
           "distractors": []
         }
+      ],
+      "tags": [
+        "relation",
+        "means"
       ]
     },
     {
@@ -14974,6 +16429,10 @@
       ],
       "sameAs": [
         "ja-grammar:n2-ni-kakawarazu"
+      ],
+      "tags": [
+        "range",
+        "formal"
       ]
     },
     {
@@ -15017,6 +16476,10 @@
       ],
       "sameAs": [
         "ja-grammar:n2-o-hajime"
+      ],
+      "tags": [
+        "example",
+        "addition"
       ]
     },
     {
@@ -15048,6 +16511,10 @@
           "focus": "",
           "distractors": []
         }
+      ],
+      "tags": [
+        "standpoint",
+        "manner"
       ]
     },
     {
@@ -15086,6 +16553,10 @@
           "focus": "かというと",
           "distractors": []
         }
+      ],
+      "tags": [
+        "question",
+        "topic"
       ]
     },
     {
@@ -15126,6 +16597,11 @@
           "focus": "かと思ったら",
           "distractors": []
         }
+      ],
+      "tags": [
+        "time",
+        "sequence",
+        "surprise"
       ]
     },
     {
@@ -15157,6 +16633,10 @@
           "focus": "",
           "distractors": []
         }
+      ],
+      "tags": [
+        "time",
+        "simultaneity"
       ]
     },
     {
@@ -15199,6 +16679,10 @@
       ],
       "sameAs": [
         "ja-grammar:n2-kiri"
+      ],
+      "tags": [
+        "limitation",
+        "time"
       ]
     },
     {
@@ -15239,6 +16723,11 @@
           "focus": "",
           "distractors": []
         }
+      ],
+      "tags": [
+        "appearance",
+        "emotion",
+        "written"
       ]
     },
     {
@@ -15272,6 +16761,11 @@
       ],
       "sameAs": [
         "ja-grammar:n2-kkonai"
+      ],
+      "tags": [
+        "possibility",
+        "negation",
+        "casual"
       ]
     },
     {
@@ -15313,6 +16807,10 @@
       ],
       "sameAs": [
         "ja-grammar:n2-dokoroka"
+      ],
+      "tags": [
+        "contrast",
+        "emphasis"
       ]
     },
     {
@@ -15346,6 +16844,10 @@
       ],
       "sameAs": [
         "ja-grammar:n2-dokoro-dewanai"
+      ],
+      "tags": [
+        "negation",
+        "emphasis"
       ]
     },
     {
@@ -15380,6 +16882,10 @@
       ],
       "sameAs": [
         "ja-grammar:n3-towa-kagiranai"
+      ],
+      "tags": [
+        "negation",
+        "possibility"
       ]
     },
     {
@@ -15418,6 +16924,10 @@
           "focus": "というものだ",
           "distractors": []
         }
+      ],
+      "tags": [
+        "emphasis",
+        "criticism"
       ]
     },
     {
@@ -15448,6 +16958,10 @@
           "focus": "というものではない",
           "distractors": []
         }
+      ],
+      "tags": [
+        "negation",
+        "criticism"
       ]
     },
     {
@@ -15481,6 +16995,10 @@
       ],
       "sameAs": [
         "ja-grammar:n2-to-ittemo"
+      ],
+      "tags": [
+        "concession",
+        "limitation"
       ]
     },
     {
@@ -15520,6 +17038,10 @@
           "focus": "といえば",
           "distractors": []
         }
+      ],
+      "tags": [
+        "topic",
+        "example"
       ]
     },
     {
@@ -15551,6 +17073,10 @@
           "focus": "ほかない",
           "distractors": []
         }
+      ],
+      "tags": [
+        "obligation",
+        "decision"
       ]
     },
     {
@@ -15582,6 +17108,11 @@
           "focus": "まい",
           "distractors": []
         }
+      ],
+      "tags": [
+        "negation",
+        "intention",
+        "conjecture"
       ]
     },
     {
@@ -15612,6 +17143,10 @@
           "focus": "",
           "distractors": []
         }
+      ],
+      "tags": [
+        "invitation",
+        "formal"
       ]
     },
     {
@@ -15643,6 +17178,10 @@
           "focus": "もかまわず",
           "distractors": []
         }
+      ],
+      "tags": [
+        "manner",
+        "criticism"
       ]
     },
     {
@@ -15683,6 +17222,11 @@
           "focus": "",
           "distractors": []
         }
+      ],
+      "tags": [
+        "standpoint",
+        "formal",
+        "written"
       ]
     },
     {
@@ -15725,6 +17269,10 @@
       ],
       "sameAs": [
         "ja-grammar:n2-osoregaaru"
+      ],
+      "tags": [
+        "possibility",
+        "formal"
       ]
     },
     {
@@ -15766,6 +17314,10 @@
       ],
       "sameAs": [
         "ja-grammar:n2-seika"
+      ],
+      "tags": [
+        "reason",
+        "conjecture"
       ]
     },
     {
@@ -15807,6 +17359,10 @@
       ],
       "sameAs": [
         "ja-grammar:n2-dakeatte-dakeni"
+      ],
+      "tags": [
+        "reason",
+        "emphasis"
       ]
     },
     {
@@ -15837,6 +17393,10 @@
           "focus": "だけのことはある",
           "distractors": []
         }
+      ],
+      "tags": [
+        "reason",
+        "emphasis"
       ]
     },
     {
@@ -15878,6 +17438,11 @@
           "focus": "",
           "distractors": []
         }
+      ],
+      "tags": [
+        "concession",
+        "condition",
+        "emphasis"
       ]
     },
     {
@@ -15910,6 +17475,10 @@
           "focus": "",
           "distractors": []
         }
+      ],
+      "tags": [
+        "example",
+        "emotion"
       ]
     },
     {
@@ -15941,6 +17510,10 @@
           "focus": "",
           "distractors": []
         }
+      ],
+      "tags": [
+        "necessity",
+        "negation"
       ]
     },
     {
@@ -15971,6 +17544,10 @@
           "focus": "ようによっては",
           "distractors": []
         }
+      ],
+      "tags": [
+        "condition",
+        "manner"
       ]
     },
     {
@@ -16004,6 +17581,10 @@
       ],
       "sameAs": [
         "ja-grammar:n1-katagata-gatera"
+      ],
+      "tags": [
+        "simultaneity",
+        "purpose"
       ]
     },
     {
@@ -16037,6 +17618,10 @@
       ],
       "sameAs": [
         "ja-grammar:n1-katawara"
+      ],
+      "tags": [
+        "simultaneity",
+        "written"
       ]
     },
     {
@@ -16079,6 +17664,11 @@
       ],
       "sameAs": [
         "ja-grammar:n1-gahayaika-yainaya"
+      ],
+      "tags": [
+        "time",
+        "sequence",
+        "written"
       ]
     },
     {
@@ -16120,6 +17710,10 @@
       ],
       "sameAs": [
         "ja-grammar:n1-sura-dani"
+      ],
+      "tags": [
+        "emphasis",
+        "written"
       ]
     },
     {
@@ -16161,6 +17755,10 @@
       ],
       "sameAs": [
         "ja-grammar:n1-zukume"
+      ],
+      "tags": [
+        "degree",
+        "state"
       ]
     },
     {
@@ -16204,6 +17802,11 @@
       ],
       "sameAs": [
         "ja-grammar:n1-taga-saigo"
+      ],
+      "tags": [
+        "condition",
+        "result",
+        "emphasis"
       ]
     },
     {
@@ -16242,6 +17845,10 @@
           "focus": "てからというもの",
           "distractors": []
         }
+      ],
+      "tags": [
+        "time",
+        "change"
       ]
     },
     {
@@ -16283,6 +17890,11 @@
       ],
       "sameAs": [
         "ja-grammar:n1-teyamanai"
+      ],
+      "tags": [
+        "emotion",
+        "formal",
+        "written"
       ]
     },
     {
@@ -16325,6 +17937,11 @@
       ],
       "sameAs": [
         "ja-grammar:n1-to-aimatte"
+      ],
+      "tags": [
+        "addition",
+        "result",
+        "written"
       ]
     },
     {
@@ -16366,6 +17983,10 @@
       ],
       "sameAs": [
         "ja-grammar:n1-tomonaruto"
+      ],
+      "tags": [
+        "condition",
+        "standpoint"
       ]
     },
     {
@@ -16408,6 +18029,10 @@
       ],
       "sameAs": [
         "ja-grammar:n1-naradewa"
+      ],
+      "tags": [
+        "limitation",
+        "emphasis"
       ]
     },
     {
@@ -16449,6 +18074,11 @@
       ],
       "sameAs": [
         "ja-grammar:n1-beku"
+      ],
+      "tags": [
+        "purpose",
+        "formal",
+        "written"
       ]
     },
     {
@@ -16490,6 +18120,10 @@
       ],
       "sameAs": [
         "ja-grammar:n2-mono-nara"
+      ],
+      "tags": [
+        "condition",
+        "result"
       ]
     },
     {
@@ -16532,6 +18166,11 @@
       ],
       "sameAs": [
         "ja-grammar:n1-niitatte"
+      ],
+      "tags": [
+        "result",
+        "time",
+        "emphasis"
       ]
     },
     {
@@ -16574,6 +18213,11 @@
       ],
       "sameAs": [
         "ja-grammar:n1-wokinjienai"
+      ],
+      "tags": [
+        "emotion",
+        "formal",
+        "written"
       ]
     },
     {
@@ -16616,6 +18260,11 @@
       ],
       "sameAs": [
         "ja-grammar:n1-woyoginakusareru"
+      ],
+      "tags": [
+        "voice",
+        "obligation",
+        "formal"
       ]
     },
     {
@@ -16658,6 +18307,10 @@
       ],
       "sameAs": [
         "ja-grammar:n1-atteno"
+      ],
+      "tags": [
+        "reason",
+        "condition"
       ]
     },
     {
@@ -16700,6 +18353,11 @@
       ],
       "sameAs": [
         "ja-grammar:n1-ikan"
+      ],
+      "tags": [
+        "condition",
+        "formal",
+        "written"
       ]
     },
     {
@@ -16741,6 +18399,10 @@
       ],
       "sameAs": [
         "ja-grammar:n1-ouga-maiga"
+      ],
+      "tags": [
+        "concession",
+        "emphasis"
       ]
     },
     {
@@ -16783,6 +18445,10 @@
       ],
       "sameAs": [
         "ja-grammar:n1-ouga-maiga"
+      ],
+      "tags": [
+        "concession",
+        "condition"
       ]
     },
     {
@@ -16824,6 +18490,10 @@
       ],
       "sameAs": [
         "ja-grammar:n1-ounimo-nai"
+      ],
+      "tags": [
+        "ability",
+        "intention"
       ]
     },
     {
@@ -16862,6 +18532,10 @@
           "focus": "かぎりだ",
           "distractors": []
         }
+      ],
+      "tags": [
+        "emotion",
+        "degree"
       ]
     },
     {
@@ -16903,6 +18577,10 @@
       ],
       "sameAs": [
         "ja-grammar:n1-katagata-gatera"
+      ],
+      "tags": [
+        "purpose",
+        "formal"
       ]
     },
     {
@@ -16945,6 +18623,10 @@
       ],
       "sameAs": [
         "ja-grammar:n1-toomoikiya"
+      ],
+      "tags": [
+        "surprise",
+        "contrast"
       ]
     },
     {
@@ -16986,6 +18668,11 @@
       ],
       "sameAs": [
         "ja-grammar:n1-kirai-ga-aru"
+      ],
+      "tags": [
+        "tendency",
+        "criticism",
+        "written"
       ]
     },
     {
@@ -17029,6 +18716,11 @@
       ],
       "sameAs": [
         "ja-grammar:n1-kiwamaru"
+      ],
+      "tags": [
+        "degree",
+        "criticism",
+        "written"
       ]
     },
     {
@@ -17071,6 +18763,11 @@
       ],
       "sameAs": [
         "ja-grammar:n1-no-itari"
+      ],
+      "tags": [
+        "degree",
+        "emphasis",
+        "formal"
       ]
     },
     {
@@ -17114,6 +18811,10 @@
       ],
       "sameAs": [
         "ja-grammar:n1-gotoki-gotoku"
+      ],
+      "tags": [
+        "comparison",
+        "written"
       ]
     },
     {
@@ -17155,6 +18856,11 @@
       ],
       "sameAs": [
         "ja-grammar:n1-kototote"
+      ],
+      "tags": [
+        "reason",
+        "formal",
+        "written"
       ]
     },
     {
@@ -17196,6 +18902,11 @@
       ],
       "sameAs": [
         "ja-grammar:n1-kotonashini"
+      ],
+      "tags": [
+        "condition",
+        "negation",
+        "written"
       ]
     },
     {
@@ -17239,6 +18950,10 @@
       ],
       "sameAs": [
         "ja-grammar:n1-shimatsuda"
+      ],
+      "tags": [
+        "result",
+        "criticism"
       ]
     },
     {
@@ -17277,6 +18992,11 @@
           "focus": "ずじまい",
           "distractors": []
         }
+      ],
+      "tags": [
+        "regret",
+        "result",
+        "negation"
       ]
     },
     {
@@ -17318,6 +19038,11 @@
       ],
       "sameAs": [
         "ja-grammar:n1-zuniha-okanai"
+      ],
+      "tags": [
+        "emphasis",
+        "intention",
+        "result"
       ]
     },
     {
@@ -17359,6 +19084,10 @@
       ],
       "sameAs": [
         "ja-grammar:n1-zuniha-okanai"
+      ],
+      "tags": [
+        "obligation",
+        "necessity"
       ]
     },
     {
@@ -17400,6 +19129,10 @@
       ],
       "sameAs": [
         "ja-grammar:n1-sobakara"
+      ],
+      "tags": [
+        "time",
+        "tendency"
       ]
     },
     {
@@ -17441,6 +19174,11 @@
       ],
       "sameAs": [
         "ja-grammar:n1-taritomo"
+      ],
+      "tags": [
+        "emphasis",
+        "negation",
+        "quantity"
       ]
     },
     {
@@ -17483,6 +19221,10 @@
       ],
       "sameAs": [
         "ja-grammar:n1-sura-dani"
+      ],
+      "tags": [
+        "emphasis",
+        "written"
       ]
     },
     {
@@ -17525,6 +19267,11 @@
       ],
       "sameAs": [
         "ja-grammar:n1-taru"
+      ],
+      "tags": [
+        "standpoint",
+        "formal",
+        "written"
       ]
     },
     {
@@ -17566,6 +19313,10 @@
       ],
       "sameAs": [
         "ja-grammar:n1-tsu-tsu"
+      ],
+      "tags": [
+        "manner",
+        "simultaneity"
       ]
     },
     {
@@ -17609,6 +19360,10 @@
       ],
       "sameAs": [
         "ja-grammar:n1-deare"
+      ],
+      "tags": [
+        "concession",
+        "written"
       ]
     },
     {
@@ -17649,6 +19404,11 @@
           "focus": "てしかるべきだ",
           "distractors": []
         }
+      ],
+      "tags": [
+        "obligation",
+        "advice",
+        "formal"
       ]
     },
     {
@@ -17688,6 +19448,10 @@
           "focus": "",
           "distractors": []
         }
+      ],
+      "tags": [
+        "reason",
+        "criticism"
       ]
     },
     {
@@ -17727,6 +19491,10 @@
           "focus": "手前",
           "distractors": []
         }
+      ],
+      "tags": [
+        "reason",
+        "standpoint"
       ]
     },
     {
@@ -17768,6 +19536,10 @@
           "focus": "",
           "distractors": []
         }
+      ],
+      "tags": [
+        "permission",
+        "formal"
       ]
     },
     {
@@ -17809,6 +19581,10 @@
       ],
       "sameAs": [
         "ja-grammar:n1-toatte"
+      ],
+      "tags": [
+        "reason",
+        "written"
       ]
     },
     {
@@ -17850,6 +19626,10 @@
       ],
       "sameAs": [
         "ja-grammar:n1-toareba"
+      ],
+      "tags": [
+        "condition",
+        "emphasis"
       ]
     },
     {
@@ -17888,6 +19668,10 @@
           "focus": "",
           "distractors": []
         }
+      ],
+      "tags": [
+        "example",
+        "addition"
       ]
     },
     {
@@ -17926,6 +19710,10 @@
           "focus": "といったところだ",
           "distractors": []
         }
+      ],
+      "tags": [
+        "degree",
+        "quantity"
       ]
     },
     {
@@ -17967,6 +19755,11 @@
       ],
       "sameAs": [
         "ja-grammar:n1-toiedomo"
+      ],
+      "tags": [
+        "concession",
+        "formal",
+        "written"
       ]
     },
     {
@@ -18008,6 +19801,11 @@
       ],
       "sameAs": [
         "ja-grammar:n1-toittaranai"
+      ],
+      "tags": [
+        "degree",
+        "emotion",
+        "emphasis"
       ]
     },
     {
@@ -18049,6 +19847,11 @@
       ],
       "sameAs": [
         "ja-grammar:n1-tokitara"
+      ],
+      "tags": [
+        "topic",
+        "criticism",
+        "casual"
       ]
     },
     {
@@ -18087,6 +19890,10 @@
           "focus": "としたところで",
           "distractors": []
         }
+      ],
+      "tags": [
+        "concession",
+        "condition"
       ]
     },
     {
@@ -18125,6 +19932,10 @@
           "focus": "とは",
           "distractors": []
         }
+      ],
+      "tags": [
+        "surprise",
+        "exclamation"
       ]
     },
     {
@@ -18166,6 +19977,11 @@
       ],
       "sameAs": [
         "ja-grammar:n1-tobakarini"
+      ],
+      "tags": [
+        "manner",
+        "appearance",
+        "quotation"
       ]
     },
     {
@@ -18206,6 +20022,10 @@
           "focus": "ともなく",
           "distractors": []
         }
+      ],
+      "tags": [
+        "manner",
+        "intention"
       ]
     },
     {
@@ -18247,6 +20067,10 @@
       ],
       "sameAs": [
         "ja-grammar:n1-naimademo"
+      ],
+      "tags": [
+        "concession",
+        "degree"
       ]
     },
     {
@@ -18285,6 +20109,10 @@
           "focus": "ないものでもない",
           "distractors": []
         }
+      ],
+      "tags": [
+        "possibility",
+        "negation"
       ]
     },
     {
@@ -18325,6 +20153,10 @@
           "focus": "ながらに",
           "distractors": []
         }
+      ],
+      "tags": [
+        "state",
+        "manner"
       ]
     },
     {
@@ -18366,6 +20198,11 @@
       ],
       "sameAs": [
         "ja-grammar:n1-kotonashini"
+      ],
+      "tags": [
+        "condition",
+        "necessity",
+        "written"
       ]
     },
     {
@@ -18404,6 +20241,10 @@
           "focus": "",
           "distractors": []
         }
+      ],
+      "tags": [
+        "condition",
+        "negation"
       ]
     },
     {
@@ -18444,6 +20285,10 @@
           "focus": "ならいざしらず",
           "distractors": []
         }
+      ],
+      "tags": [
+        "contrast",
+        "criticism"
       ]
     },
     {
@@ -18483,6 +20328,11 @@
           "focus": "ならまだしも",
           "distractors": []
         }
+      ],
+      "tags": [
+        "contrast",
+        "criticism",
+        "concession"
       ]
     },
     {
@@ -18524,6 +20374,10 @@
       ],
       "sameAs": [
         "ja-grammar:n1-nari"
+      ],
+      "tags": [
+        "time",
+        "sequence"
       ]
     },
     {
@@ -18563,6 +20417,10 @@
           "focus": "",
           "distractors": []
         }
+      ],
+      "tags": [
+        "example",
+        "suggestion"
       ]
     },
     {
@@ -18607,6 +20465,11 @@
       ],
       "sameAs": [
         "ja-grammar:n1-narini"
+      ],
+      "tags": [
+        "manner",
+        "standpoint",
+        "limitation"
       ]
     },
     {
@@ -18647,6 +20510,10 @@
           "focus": "には当たらない",
           "distractors": []
         }
+      ],
+      "tags": [
+        "advice",
+        "negation"
       ]
     },
     {
@@ -18688,6 +20555,11 @@
       ],
       "sameAs": [
         "ja-grammar:n1-niatte"
+      ],
+      "tags": [
+        "standpoint",
+        "formal",
+        "written"
       ]
     },
     {
@@ -18728,6 +20600,10 @@
           "focus": "に難くない",
           "distractors": []
         }
+      ],
+      "tags": [
+        "possibility",
+        "written"
       ]
     },
     {
@@ -18766,6 +20642,11 @@
           "focus": "にして",
           "distractors": []
         }
+      ],
+      "tags": [
+        "time",
+        "emphasis",
+        "written"
       ]
     },
     {
@@ -18808,6 +20689,11 @@
       ],
       "sameAs": [
         "ja-grammar:n1-nisokushite"
+      ],
+      "tags": [
+        "relation",
+        "formal",
+        "written"
       ]
     },
     {
@@ -18853,6 +20739,11 @@
       ],
       "sameAs": [
         "ja-grammar:n1-nitaenai"
+      ],
+      "tags": [
+        "degree",
+        "emotion",
+        "written"
       ]
     },
     {
@@ -18896,6 +20787,10 @@
       ],
       "sameAs": [
         "ja-grammar:n1-nitaru"
+      ],
+      "tags": [
+        "degree",
+        "written"
       ]
     },
     {
@@ -18934,6 +20829,11 @@
           "focus": "にとどまらず",
           "distractors": []
         }
+      ],
+      "tags": [
+        "range",
+        "addition",
+        "written"
       ]
     },
     {
@@ -18976,6 +20876,10 @@
       ],
       "sameAs": [
         "ja-grammar:n1-nihikikae"
+      ],
+      "tags": [
+        "contrast",
+        "comparison"
       ]
     },
     {
@@ -19018,6 +20922,10 @@
       ],
       "sameAs": [
         "ja-grammar:n1-nimomashite"
+      ],
+      "tags": [
+        "comparison",
+        "degree"
       ]
     },
     {
@@ -19060,6 +20968,11 @@
       ],
       "sameAs": [
         "ja-grammar:n1-no-itari"
+      ],
+      "tags": [
+        "degree",
+        "emotion",
+        "formal"
       ]
     },
     {
@@ -19098,6 +21011,11 @@
           "focus": "のみならず",
           "distractors": []
         }
+      ],
+      "tags": [
+        "addition",
+        "formal",
+        "written"
       ]
     },
     {
@@ -19139,6 +21057,10 @@
       ],
       "sameAs": [
         "ja-grammar:n1-waoroka"
+      ],
+      "tags": [
+        "emphasis",
+        "addition"
       ]
     },
     {
@@ -19177,6 +21099,11 @@
           "focus": "ばこそ",
           "distractors": []
         }
+      ],
+      "tags": [
+        "reason",
+        "emphasis",
+        "written"
       ]
     },
     {
@@ -19215,6 +21142,10 @@
           "focus": "ばそれまでだ",
           "distractors": []
         }
+      ],
+      "tags": [
+        "condition",
+        "result"
       ]
     },
     {
@@ -19257,6 +21188,10 @@
       ],
       "sameAs": [
         "ja-grammar:n1-bekarazu"
+      ],
+      "tags": [
+        "prohibition",
+        "written"
       ]
     },
     {
@@ -19295,6 +21230,11 @@
           "focus": "べくもない",
           "distractors": []
         }
+      ],
+      "tags": [
+        "possibility",
+        "negation",
+        "written"
       ]
     },
     {
@@ -19329,6 +21269,11 @@
       ],
       "sameAs": [
         "ja-grammar:n1-majiki"
+      ],
+      "tags": [
+        "criticism",
+        "prohibition",
+        "written"
       ]
     },
     {
@@ -19370,6 +21315,10 @@
       ],
       "sameAs": [
         "ja-grammar:n1-mademonai"
+      ],
+      "tags": [
+        "necessity",
+        "negation"
       ]
     },
     {
@@ -19413,6 +21362,10 @@
       ],
       "sameAs": [
         "ja-grammar:n1-mademonai"
+      ],
+      "tags": [
+        "decision",
+        "limitation"
       ]
     },
     {
@@ -19451,6 +21404,10 @@
           "focus": "まみれ",
           "distractors": []
         }
+      ],
+      "tags": [
+        "state",
+        "degree"
       ]
     },
     {
@@ -19489,6 +21446,10 @@
           "focus": "",
           "distractors": []
         }
+      ],
+      "tags": [
+        "appearance",
+        "change"
       ]
     },
     {
@@ -19530,6 +21491,11 @@
       ],
       "sameAs": [
         "ja-grammar:n1-mosarukotonagara"
+      ],
+      "tags": [
+        "addition",
+        "emphasis",
+        "formal"
       ]
     },
     {
@@ -19571,6 +21537,10 @@
       ],
       "sameAs": [
         "ja-grammar:n1-monowo"
+      ],
+      "tags": [
+        "regret",
+        "criticism"
       ]
     },
     {
@@ -19613,6 +21583,11 @@
       ],
       "sameAs": [
         "ja-grammar:n1-gahayaika-yainaya"
+      ],
+      "tags": [
+        "time",
+        "sequence",
+        "written"
       ]
     },
     {
@@ -19654,6 +21629,11 @@
       ],
       "sameAs": [
         "ja-grammar:n1-yueni"
+      ],
+      "tags": [
+        "reason",
+        "formal",
+        "written"
       ]
     },
     {
@@ -19695,6 +21675,10 @@
       ],
       "sameAs": [
         "ja-grammar:n1-wooite"
+      ],
+      "tags": [
+        "exclusion",
+        "emphasis"
       ]
     },
     {
@@ -19738,6 +21722,10 @@
       ],
       "sameAs": [
         "ja-grammar:n1-wokawakirini"
+      ],
+      "tags": [
+        "time",
+        "sequence"
       ]
     },
     {
@@ -19778,6 +21766,11 @@
           "focus": "を機に",
           "distractors": []
         }
+      ],
+      "tags": [
+        "time",
+        "change",
+        "formal"
       ]
     },
     {
@@ -19817,6 +21810,10 @@
           "focus": "を限りに",
           "distractors": []
         }
+      ],
+      "tags": [
+        "time",
+        "limitation"
       ]
     },
     {
@@ -19855,6 +21852,11 @@
           "focus": "をもって",
           "distractors": []
         }
+      ],
+      "tags": [
+        "means",
+        "time",
+        "formal"
       ]
     },
     {
@@ -19896,6 +21898,11 @@
       ],
       "sameAs": [
         "ja-grammar:n1-womonotomosezu"
+      ],
+      "tags": [
+        "concession",
+        "manner",
+        "written"
       ]
     },
     {
@@ -19934,6 +21941,10 @@
           "focus": "をよそに",
           "distractors": []
         }
+      ],
+      "tags": [
+        "concession",
+        "criticism"
       ]
     },
     {
@@ -19975,6 +21986,10 @@
       ],
       "sameAs": [
         "ja-grammar:n1-ngatame"
+      ],
+      "tags": [
+        "purpose",
+        "written"
       ]
     },
     {
@@ -20016,6 +22031,10 @@
       ],
       "sameAs": [
         "ja-grammar:n1-tobakarini"
+      ],
+      "tags": [
+        "degree",
+        "appearance"
       ]
     },
     {
@@ -20054,6 +22073,11 @@
           "focus": "うえは",
           "distractors": []
         }
+      ],
+      "tags": [
+        "reason",
+        "decision",
+        "formal"
       ]
     },
     {
@@ -20093,6 +22117,10 @@
           "focus": "",
           "distractors": []
         }
+      ],
+      "tags": [
+        "limitation",
+        "written"
       ]
     },
     {
@@ -20131,6 +22159,11 @@
           "focus": "",
           "distractors": []
         }
+      ],
+      "tags": [
+        "example",
+        "criticism",
+        "casual"
       ]
     },
     {
@@ -20169,6 +22202,11 @@
           "focus": "",
           "distractors": []
         }
+      ],
+      "tags": [
+        "manner",
+        "emphasis",
+        "criticism"
       ]
     },
     {
@@ -20207,6 +22245,11 @@
           "focus": "ともあろう",
           "distractors": []
         }
+      ],
+      "tags": [
+        "criticism",
+        "standpoint",
+        "surprise"
       ]
     },
     {
@@ -20248,6 +22291,10 @@
       ],
       "sameAs": [
         "ja-grammar:n1-nikakotsukete"
+      ],
+      "tags": [
+        "reason",
+        "means"
       ]
     },
     {
@@ -20287,6 +22334,10 @@
           "focus": "に言わせれば",
           "distractors": []
         }
+      ],
+      "tags": [
+        "standpoint",
+        "quotation"
       ]
     },
     {
@@ -20325,6 +22376,10 @@
           "focus": "にかまけて",
           "distractors": []
         }
+      ],
+      "tags": [
+        "reason",
+        "criticism"
       ]
     },
     {
@@ -20364,6 +22419,11 @@
           "focus": "かいもなく",
           "distractors": []
         }
+      ],
+      "tags": [
+        "concession",
+        "regret",
+        "result"
       ]
     },
     {
@@ -20402,6 +22462,10 @@
           "focus": "きっての",
           "distractors": []
         }
+      ],
+      "tags": [
+        "comparison",
+        "degree"
       ]
     },
     {
@@ -20440,6 +22504,11 @@
           "focus": "ずとも",
           "distractors": []
         }
+      ],
+      "tags": [
+        "condition",
+        "negation",
+        "written"
       ]
     },
     {
@@ -20481,6 +22550,11 @@
       ],
       "sameAs": [
         "ja-grammar:n1-towaie"
+      ],
+      "tags": [
+        "concession",
+        "contrast",
+        "written"
       ]
     },
     {
@@ -20519,6 +22593,11 @@
           "focus": "べくして",
           "distractors": []
         }
+      ],
+      "tags": [
+        "result",
+        "emphasis",
+        "written"
       ]
     },
     {
@@ -20558,6 +22637,10 @@
           "focus": "じみた",
           "distractors": []
         }
+      ],
+      "tags": [
+        "appearance",
+        "criticism"
       ]
     },
     {
@@ -20596,6 +22679,10 @@
           "focus": "ぐるみ",
           "distractors": []
         }
+      ],
+      "tags": [
+        "range",
+        "addition"
       ]
     },
     {
@@ -20634,6 +22721,11 @@
           "focus": "にもほどがある",
           "distractors": []
         }
+      ],
+      "tags": [
+        "criticism",
+        "degree",
+        "emotion"
       ]
     },
     {
@@ -20673,6 +22765,10 @@
           "focus": "をいいことに",
           "distractors": []
         }
+      ],
+      "tags": [
+        "reason",
+        "criticism"
       ]
     },
     {
@@ -20712,6 +22808,11 @@
           "focus": "",
           "distractors": []
         }
+      ],
+      "tags": [
+        "relation",
+        "formal",
+        "written"
       ]
     },
     {
@@ -20750,6 +22851,10 @@
           "focus": "",
           "distractors": []
         }
+      ],
+      "tags": [
+        "concession",
+        "written"
       ]
     },
     {
@@ -20790,6 +22895,11 @@
           "focus": "",
           "distractors": []
         }
+      ],
+      "tags": [
+        "degree",
+        "emphasis",
+        "written"
       ]
     },
     {
@@ -20828,6 +22938,10 @@
           "focus": "とみえる",
           "distractors": []
         }
+      ],
+      "tags": [
+        "conjecture",
+        "appearance"
       ]
     },
     {
@@ -20867,6 +22981,10 @@
           "focus": "",
           "distractors": []
         }
+      ],
+      "tags": [
+        "relation",
+        "formal"
       ]
     },
     {
@@ -20906,6 +23024,10 @@
           "focus": "ないとも限らない",
           "distractors": []
         }
+      ],
+      "tags": [
+        "possibility",
+        "negation"
       ]
     }
   ]

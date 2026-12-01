@@ -60,6 +60,13 @@ export const API_ERROR_KEYS: Readonly<Record<string, MessageKey>> = {
 	restore_running: 'apiError.restoreRunning',
 	backup_running: 'apiError.backupRunning',
 	repair_running: 'apiError.repairRunning',
+	confirm_required: 'apiError.confirmRequired',
+	update_unavailable: 'apiError.updateUnavailable',
+	update_running: 'apiError.updateRunning',
+	backup_required: 'apiError.backupRequired',
+	provider_failed: 'apiError.providerFailed',
+	nothing_to_seed: 'apiError.nothingToSeed',
+	seed_running: 'apiError.seedRunning',
 	stage_not_ready: 'apiError.stageNotReady',
 	unresolved_entries: 'apiError.unresolvedEntries',
 	unsupported_media_type: 'apiError.unsupportedMediaType',
@@ -167,6 +174,13 @@ export const API_ERROR_KEYS: Readonly<Record<string, MessageKey>> = {
 	unknown_time_zone: 'apiError.unknownTimeZone',
 	too_many_changes: 'apiError.tooManyChanges',
 	licence_mismatch: 'apiError.licenceMismatch',
+	invalid_offsite_setting: 'apiError.invalidOffsiteSetting',
+	secret_required: 'apiError.secretRequired',
+	secret_reentry_required: 'apiError.secretReentryRequired',
+	local_dir_unavailable: 'apiError.localDirUnavailable',
+	key_required: 'apiError.keyRequired',
+	passphrase_invalid: 'apiError.passphraseInvalid',
+	offsite_not_ready: 'apiError.offsiteNotReady',
 	upload_timeout: 'apiError.uploadTimeout'
 };
 

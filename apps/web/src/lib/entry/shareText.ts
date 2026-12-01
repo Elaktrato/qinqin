@@ -8,9 +8,17 @@ export function entryShareText(entry: Pick<Entry, 'written' | 'readings'>): stri
 	return reading ? `${entry.written} (${reading})` : entry.written;
 }
 
+/**
+ * creditWho is how a pack sentence's credit names it: "Tatoeba · owner", or "Tatoeba #4706" when no owner is listed
+ * (#373: an OpenJLPT sentence is credited by its Tatoeba id; the page it links names the contributor).
+ */
+export function creditWho(credit: SentenceCredit): string {
+	return credit.owner ? `${credit.source} · ${credit.owner}` : `${credit.source} #${credit.id}`;
+}
+
 /** The credit of a pack sentence as plain text, with the pages to follow: "Tatoeba · owner <url>, translation owner <url>". */
 export function creditText(credit: SentenceCredit): string {
-	const who = credit.owner ? `${credit.source} · ${credit.owner}` : credit.source;
+	const who = creditWho(credit);
 	let text = `${who} ${credit.url}`;
 	if (credit.translationUrl) {
 		text += `, translation${credit.translationOwner ? ` ${credit.translationOwner}` : ''} ${credit.translationUrl}`;

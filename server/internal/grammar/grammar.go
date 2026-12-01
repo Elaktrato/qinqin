@@ -36,6 +36,12 @@ type LessonSummary struct {
 	Examples int    `json:"examples"`
 	// SameAs: the lesson's sameAs points (schema.go); absent when none.
 	SameAs []string `json:"sameAs,omitempty"`
+	// Tags (#373) are the point's topic tags: the lesson's own, then those
+	// of the installed lessons of other packs of the language that teach the
+	// same point (sameAs, either direction), each once; absent when none.
+	Tags []string `json:"tags,omitempty"`
+	// own are the lesson's own tags (schema.go).
+	own []string
 }
 
 // PackInfo is an installed grammar pack: its credits, ordered levels and
@@ -72,6 +78,9 @@ type LessonView struct {
 	Prev    string    `json:"prev"`
 	Next    string    `json:"next"`
 	Related []Related `json:"related"`
+	// Tags (#373) are the point's topic tags as LessonSummary.Tags gives
+	// them (the lesson's own in Lesson.Tags); never nil.
+	Tags []string `json:"tags"`
 }
 
 // Import installs the grammar pack: the pack row is upserted and its
@@ -281,6 +290,83 @@ func loadPacks(ctx context.Context, sqlDB *sql.DB, language, packID string, with
 		}
 		out = append(out, p.PackInfo)
 	}
+	if withLessons {
+		mergeTags(out)
+	}
+	return out, nil
+}
+
+// mergeTags sets each summary's Tags (#373): its own tags, then those of the
+// lessons of the other packs of its language in packs that teach the same
+// point — the lessons its sameAs names and those whose sameAs names it — in
+// pack, then lesson order, each tag once. Only the packs given count, so a
+// caller passes every installed pack of the language for the full answer.
+func mergeTags(packs []PackInfo) {
+	type ref struct{ pack, lesson int }
+	at := map[string]ref{}
+	for i, p := range packs {
+		for j, l := range p.Lessons {
+			at[p.PackID+":"+l.ID] = ref{i, j}
+		}
+	}
+	partners := map[ref][]ref{}
+	link := func(a, b ref) {
+		if a.pack != b.pack && packs[a.pack].Language == packs[b.pack].Language && !slices.Contains(partners[a], b) {
+			partners[a] = append(partners[a], b)
+		}
+	}
+	for i, p := range packs {
+		for j, l := range p.Lessons {
+			for _, point := range l.SameAs {
+				if r, ok := at[point]; ok {
+					link(ref{i, j}, r)
+					link(r, ref{i, j})
+				}
+			}
+		}
+	}
+	for i := range packs {
+		for j := range packs[i].Lessons {
+			l := &packs[i].Lessons[j]
+			tags := slices.Clone(l.own)
+			ps := partners[ref{i, j}]
+			slices.SortFunc(ps, func(a, b ref) int {
+				if a.pack != b.pack {
+					return a.pack - b.pack
+				}
+				return a.lesson - b.lesson
+			})
+			for _, r := range ps {
+				for _, t := range packs[r.pack].Lessons[r.lesson].own {
+					if !slices.Contains(tags, t) {
+						tags = append(tags, t)
+					}
+				}
+			}
+			if len(tags) > 0 {
+				l.Tags = tags
+			}
+		}
+	}
+}
+
+// PointTags returns the topic tags of every installed grammar point of
+// language that has any, keyed "<packId>:<lessonId>", as the summaries give
+// them (mergeTags: a point's own tags and those of the points it shares).
+// #375 matches a journal correction to a point through them.
+func PointTags(ctx context.Context, sqlDB *sql.DB, language string) (map[string][]string, error) {
+	packs, err := ListPacks(ctx, sqlDB, language)
+	if err != nil {
+		return nil, err
+	}
+	out := map[string][]string{}
+	for _, p := range packs {
+		for _, l := range p.Lessons {
+			if len(l.Tags) > 0 {
+				out[p.PackID+":"+l.ID] = l.Tags
+			}
+		}
+	}
 	return out, nil
 }
 
@@ -302,6 +388,7 @@ func loadSummaries(ctx context.Context, sqlDB *sql.DB, packRowID int64, levels [
 			l       struct {
 				Examples []json.RawMessage `json:"examples"`
 				SameAs   []string          `json:"sameAs"`
+				Tags     []string          `json:"tags"`
 			}
 		)
 		if err := rows.Scan(&s.ID, &s.Level, &s.Title, &s.Summary, &content); err != nil {
@@ -312,6 +399,7 @@ func loadSummaries(ctx context.Context, sqlDB *sql.DB, packRowID int64, levels [
 		}
 		s.Examples = len(l.Examples)
 		s.SameAs = l.SameAs
+		s.own = l.Tags
 		list = append(list, s)
 	}
 	if err := rows.Err(); err != nil {
@@ -375,7 +463,7 @@ func LessonByID(ctx context.Context, sqlDB *sql.DB, packID, lessonID string) (Le
 	if idx < len(pk.Lessons)-1 {
 		v.Next = pk.Lessons[idx+1].ID
 	}
-	if v.Related, err = related(ctx, sqlDB, pk, v.Lesson); err != nil {
+	if v.Related, v.Tags, err = related(ctx, sqlDB, pk, v.Lesson); err != nil {
 		return LessonView{}, err
 	}
 	pk.Lessons = nil
@@ -385,16 +473,22 @@ func LessonByID(ctx context.Context, sqlDB *sql.DB, packID, lessonID string) (Le
 
 // related lists the installed lessons of the other packs of pk's language
 // that teach lesson's point (sameAs, either direction), in pack, then
-// lesson order; never nil.
-func related(ctx context.Context, sqlDB *sql.DB, pk PackInfo, lesson Lesson) ([]Related, error) {
+// lesson order, and the point's tags (mergeTags); both never nil.
+func related(ctx context.Context, sqlDB *sql.DB, pk PackInfo, lesson Lesson) ([]Related, []string, error) {
 	out := []Related{}
+	tags := []string{}
 	packs, err := loadPacks(ctx, sqlDB, pk.Language, "", true)
 	if err != nil {
-		return nil, err
+		return nil, nil, err
 	}
 	self := pk.PackID + ":" + lesson.ID
 	for _, other := range packs {
 		if other.PackID == pk.PackID {
+			for _, s := range other.Lessons {
+				if s.ID == lesson.ID && s.Tags != nil {
+					tags = s.Tags
+				}
+			}
 			continue
 		}
 		for _, s := range other.Lessons {
@@ -403,5 +497,5 @@ func related(ctx context.Context, sqlDB *sql.DB, pk PackInfo, lesson Lesson) ([]
 			}
 		}
 	}
-	return out, nil
+	return out, tags, nil
 }

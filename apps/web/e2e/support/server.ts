@@ -55,6 +55,9 @@ export async function startServer(logDir: string, name: string, opts: { seed?: s
 	const dataDir = join(root, 'data');
 	const packs = join(root, 'no-packs');
 	mkdirSync(packs, { recursive: true });
+	// The off-site backups' local target (#233): outside the data directory, deleted with the run.
+	const offsite = join(root, 'offsite');
+	mkdirSync(offsite, { recursive: true });
 	cpSync(template, dataDir, { recursive: true });
 	if (opts.seed !== undefined) execFileSync(bin, ['seed', '--data', dataDir, '--packs', opts.seed], { env: serverEnv(packs), stdio: 'pipe' });
 	mkdirSync(logDir, { recursive: true });
@@ -73,7 +76,7 @@ export async function startServer(logDir: string, name: string, opts: { seed?: s
 		// Its own process group: teardown signals the whole group, so nothing
 		// serve starts outlives it.
 		const proc = spawn(bin, ['serve', '--addr', `127.0.0.1:${port}`, '--data', dataDir], {
-			env: serverEnv(packs),
+			env: { ...serverEnv(packs), QINQIN_BACKUP_LOCAL_DIR: offsite },
 			stdio: ['ignore', 'pipe', 'pipe'],
 			detached: true
 		});

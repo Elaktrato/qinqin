@@ -78,8 +78,9 @@ func (s *server) handleSearch(w http.ResponseWriter, r *http.Request) {
 
 // firstGlosses is the first gloss of each dictionary in the display order
 // of the entry's senses (docs/contracts/senses), at most three; a folded
-// unit is never one, so a dictionary that only has folded glosses is left
-// out. The arrays are never nil.
+// sensitive unit is never one, so a dictionary that only has slang or
+// vulgar glosses is left out (the units a short sense folds count, #373).
+// The arrays are never nil.
 func firstGlosses(e lexicon.Entry) []searchGloss {
 	out := make([]searchGloss, 0, 3)
 	seen := map[int64]bool{}
@@ -88,7 +89,7 @@ func firstGlosses(e lexicon.Entry) []searchGloss {
 		if len(out) == 3 {
 			break
 		}
-		if seen[id] || u.Folded {
+		if seen[id] || (u.Folded && u.Class == lexicon.ClassSensitive) {
 			continue
 		}
 		seen[id] = true

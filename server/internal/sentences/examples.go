@@ -105,10 +105,10 @@ func RequestFor(e lexicon.Entry, existing []model.Sentence, level string, exact 
 		}
 	}
 	// The glosses in display order, folded slang and vulgar lines left out
-	// (docs/contracts/senses).
+	// (docs/contracts/senses; the units a short sense folds stay, #373).
 	for _, u := range lexicon.DisplaySenses(e.Senses, "") {
 		for _, g := range u.Glosses {
-			if !u.Folded && len(r.Glosses) < ai.MaxExampleGlosses {
+			if !(u.Folded && u.Class == lexicon.ClassSensitive) && len(r.Glosses) < ai.MaxExampleGlosses {
 				r.Glosses = append(r.Glosses, g)
 			}
 		}

@@ -47,6 +47,10 @@ type Result struct {
 	Unchanged             bool
 	FreqRows, Pitch, Meta int
 	Media                 int
+
+	// A glosses-json import (#373): the lines whose word no entry has,
+	// skipped (no entry is made for them).
+	Unknown int
 }
 
 // registerLanguage auto-registers the manifest's language as a data-only

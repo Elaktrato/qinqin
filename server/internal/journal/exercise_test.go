@@ -322,3 +322,21 @@ func TestExerciseBackupRoundTrip(t *testing.T) {
 		}
 	}
 }
+
+// #373: a Tatoeba sentence an id-only pack (OpenJLPT's) also gives, with
+// another English translation, resolves to the credited copy as a whole: its
+// translation and its translator, never the uncredited copy's text with the
+// other copy's credit.
+func TestTatoebaPromptPrefersTheCreditedCopy(t *testing.T) {
+	w := newExWorld(t)
+	for _, pk := range []string{"ja-sentences-openjlpt", "zz-sentences-openjlpt"} {
+		if _, err := w.db.Exec(`INSERT INTO sentences (entry_id, source_pack, hanzi, pinyin, translation, updated_at, credit_id, credit_owner, credit_tr_id, credit_tr_owner)
+			VALUES (1, ?, '我很好。', '', 'A fine me.', 't', 101, '', 0, '')`, pk); err != nil {
+			t.Fatal(err)
+		}
+	}
+	p, err := ResolvePrompt(w.ctx, w.db, w.alice, w.ws, "zh", "tatoeba:101")
+	if err != nil || p.Text != "I am fine." || p.Credit.Owner != "ann" || p.Credit.TranslationID != 201 || p.Credit.TranslationOwner != "ben" {
+		t.Fatalf("resolve = %+v (credit %+v), %v", p, p.Credit, err)
+	}
+}

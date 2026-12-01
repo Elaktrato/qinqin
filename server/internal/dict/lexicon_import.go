@@ -121,6 +121,14 @@ func ImportLexicon(ctx context.Context, sqlDB *sql.DB, p *pack.Pack) (Result, er
 		src.write = func(ctx context.Context, tx *sql.Tx, store lexicon.Store, dictID int64) (Result, error) {
 			return importUnihanLexicon(ctx, tx, store, dictID, m, data)
 		}
+	case pack.FormatGlossesJSON:
+		lines, err := readGlossesPack(p.Dir)
+		if err != nil {
+			return Result{}, err
+		}
+		src.write = func(ctx context.Context, tx *sql.Tx, store lexicon.Store, dictID int64) (Result, error) {
+			return importGlosses(ctx, tx, store, dictID, m, lines)
+		}
 	case pack.FormatJSON:
 		es, err := readJSONPack(p.Dir)
 		if err != nil {
