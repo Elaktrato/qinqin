@@ -1,0 +1,192 @@
+{
+  "rule": "origins/record",
+  "doc": "One record per line of an origins pack's origins.jsonl (docs/contracts/origins/README.md). records: valid records, in code point order, each written as one line exactly as Go's origins.Marshal writes it (keys in this order, no HTML escaping, components left out when empty). invalid: lines a reader refuses, with the reason; strictOnly lines are refused by the pack reader (Go) but tolerated by the web decoder, which ignores unknown keys. The texts are hand-written examples in Wiktionary's style, not copied from Wiktionary. Go: server/internal/origins/origins_test.go. Web: apps/web/src/lib/origins/origin.test.ts.",
+  "pageBase": "https://en.wiktionary.org/wiki/",
+  "pages": [
+    {
+      "char": "好",
+      "section": "Chinese",
+      "url": "https://en.wiktionary.org/wiki/%E5%A5%BD#Chinese"
+    },
+    {
+      "char": "𠂇",
+      "section": "Chinese",
+      "url": "https://en.wiktionary.org/wiki/%F0%A0%82%87#Chinese"
+    }
+  ],
+  "records": [
+    {
+      "char": "上",
+      "kind": "ideogram",
+      "text": "Ideogram (指事): a short stroke above a long one, marking the place above."
+    },
+    {
+      "char": "好",
+      "kind": "ideogrammic-compound",
+      "components": [
+        {
+          "char": "女",
+          "role": "part",
+          "gloss": "woman"
+        },
+        {
+          "char": "子",
+          "role": "part",
+          "gloss": "child"
+        }
+      ],
+      "text": "Ideogrammic compound (會意 / 会意): 女 (“woman”) + 子 (“child”) – a woman with her child."
+    },
+    {
+      "char": "媽",
+      "kind": "phono-semantic-compound",
+      "components": [
+        {
+          "char": "女",
+          "role": "semantic",
+          "gloss": "woman"
+        },
+        {
+          "char": "馬",
+          "role": "phonetic"
+        }
+      ],
+      "text": "Phono-semantic compound (形聲 / 形声, OC *maːʔ): semantic 女 (“woman”) + phonetic 馬 (OC *mraːʔ)."
+    },
+    {
+      "char": "日",
+      "kind": "pictogram",
+      "text": "Pictogram (象形) – the sun."
+    },
+    {
+      "char": "林",
+      "kind": "ideogrammic-compound",
+      "components": [
+        {
+          "char": "木",
+          "role": "part",
+          "gloss": "tree"
+        },
+        {
+          "char": "木",
+          "role": "part",
+          "gloss": "tree"
+        }
+      ],
+      "text": "Ideogrammic compound (會意 / 会意): 木 (“tree”) + 木 (“tree”) – trees, a grove."
+    },
+    {
+      "char": "车",
+      "kind": "simplified",
+      "components": [
+        {
+          "char": "車",
+          "role": "part"
+        }
+      ],
+      "text": "Simplified from 車, after its cursive form."
+    },
+    {
+      "char": "𠮷",
+      "kind": "other",
+      "text": "A variant form of 吉 with 土 on top."
+    }
+  ],
+  "invalid": [
+    {
+      "line": "{\"char\":\"好好\",\"kind\":\"pictogram\",\"text\":\"x\"}",
+      "why": "char is not one code point"
+    },
+    {
+      "line": "{\"char\":\"a\",\"kind\":\"pictogram\",\"text\":\"x\"}",
+      "why": "char is not a Han character"
+    },
+    {
+      "line": "{\"char\":\"⺮\",\"kind\":\"pictogram\",\"text\":\"x\"}",
+      "why": "char is a radical form, not a character"
+    },
+    {
+      "line": "{\"char\":\"日\",\"kind\":\"picture\",\"text\":\"x\"}",
+      "why": "unknown kind"
+    },
+    {
+      "line": "{\"char\":\"日\",\"text\":\"x\"}",
+      "why": "no kind"
+    },
+    {
+      "line": "{\"char\":\"日\",\"kind\":\"pictogram\"}",
+      "why": "no text"
+    },
+    {
+      "line": "{\"char\":\"日\",\"kind\":\"pictogram\",\"text\":\"  \"}",
+      "why": "blank text"
+    },
+    {
+      "line": "{\"char\":\"日\",\"kind\":\"pictogram\",\"text\":\" sun\"}",
+      "why": "text not trimmed"
+    },
+    {
+      "line": "{\"char\":\"日\",\"kind\":\"pictogram\",\"text\":\"sun\\nmoon\"}",
+      "why": "a line break in text"
+    },
+    {
+      "line": "{\"char\":\"日\",\"kind\":\"pictogram\",\"text\":\"sun \\u202e moon\"}",
+      "why": "a bidi override in text"
+    },
+    {
+      "line": "{\"char\":\"好\",\"kind\":\"ideogrammic-compound\",\"components\":[{\"char\":\"女子\",\"role\":\"part\"}],\"text\":\"x\"}",
+      "why": "component is not one code point"
+    },
+    {
+      "line": "{\"char\":\"好\",\"kind\":\"ideogrammic-compound\",\"components\":[{\"char\":\"A\",\"role\":\"part\"}],\"text\":\"x\"}",
+      "why": "component is not Han, a radical or a stroke"
+    },
+    {
+      "line": "{\"char\":\"好\",\"kind\":\"ideogrammic-compound\",\"components\":[{\"char\":\"女\",\"role\":\"meaning\"}],\"text\":\"x\"}",
+      "why": "unknown role"
+    },
+    {
+      "line": "{\"char\":\"好\",\"kind\":\"ideogrammic-compound\",\"components\":[{\"char\":\"女\",\"role\":\"part\",\"gloss\":\"\"}],\"text\":\"x\"}",
+      "why": "empty gloss (leave it out)"
+    },
+    {
+      "line": "{\"char\":\"好\",\"kind\":\"ideogrammic-compound\",\"components\":[],\"text\":\"x\"}",
+      "why": "empty components (leave it out)"
+    },
+    {
+      "line": "{\"char\":\"日\",\"kind\":\"pictogram\",\"text\":\"x\",\"image\":\"sun.svg\"}",
+      "why": "unknown key",
+      "strictOnly": true
+    },
+    {
+      "line": "[\"日\",\"pictogram\",\"x\"]",
+      "why": "not an object"
+    },
+    {
+      "line": "{\"char\":\"日\",\"kind\":\"pictogram\",\"text\":\"x\"",
+      "why": "not JSON"
+    }
+  ],
+  "limits": {
+    "textBytes": 1000,
+    "glossBytes": 200,
+    "components": 16,
+    "lineBytes": 8192,
+    "fileBytes": 25165824
+  },
+  "kinds": [
+    "pictogram",
+    "ideogram",
+    "ideogrammic-compound",
+    "phono-semantic-compound",
+    "phonetic-loan",
+    "derivative-cognate",
+    "simplified",
+    "other"
+  ],
+  "roles": [
+    "semantic",
+    "phonetic",
+    "part"
+  ]
+}

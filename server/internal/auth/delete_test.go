@@ -56,13 +56,16 @@ var seedSQL = map[string][]string{
 	"ai_selection":              {`INSERT INTO ai_selection (user_id, provider, updated_at) VALUES (?1, 'anthropic', 't')`},
 	"ai_calls":                  {`INSERT INTO ai_calls (user_id, kind, model, ok, at) VALUES (?1, 'k', 'm', 1, 't')`},
 	"ai_speech_clips":           {`INSERT INTO ai_speech_clips (user_id, key, provider, model, voice, lang, media_type, ext, bytes, created_at, used_at) VALUES (?1, printf('%064d', ?1), 'openai', 'tts-1', 'nova', 'zh', 'audio/mpeg', 'mp3', 10, 't', 't')`},
-	"sessions":                  {`INSERT INTO sessions (token_hash, user_id, created_at, last_used_at) VALUES ('th' || ?1, ?1, 't', 't')`},
-	"access_tokens":             {`INSERT INTO access_tokens (user_id, name, token_hash, hint, scope, created_at, expires_at) VALUES (?1, 'n', 'ah' || ?1, 'abcdef', 'read', 't', '9999')`},
-	"password_resets":           {`INSERT INTO password_resets (token_hash, user_id, created_at, expires_at) VALUES ('rh' || ?1, ?1, 't', 't')`},
-	"mfa_totp":                  {`INSERT INTO mfa_totp (user_id, secret_ct, secret_nonce, secret_fp, confirmed_at, created_at) VALUES (?1, x'00', x'00', 'fp', 't', 't')`},
-	"mfa_recovery_codes":        {`INSERT INTO mfa_recovery_codes (user_id, code_hash) VALUES (?1, 'rc' || ?1)`},
-	"auth_challenges":           {`INSERT INTO auth_challenges (token_hash, kind, user_id, expires_at, created_at) VALUES ('ch' || ?1, 'mfa', ?1, 't', 't')`},
-	"invites":                   {`INSERT INTO invites (token_hash, max_uses, created_by, created_at) VALUES ('ih' || ?1, 1, ?1, 't')`},
+	"search_docs":               {`INSERT INTO search_docs (user_id, workspace_id, language, source, ref, title, body, updated_at) VALUES (?1, (SELECT id FROM workspaces WHERE user_id = ?1), 'zh', 'journal', 'e', '', 'x', 't')`},
+	// The seeded content queued its pieces (triggers); the queue keeps one row.
+	"search_dirty":       {`DELETE FROM search_dirty WHERE user_id = ?1`, `INSERT INTO search_dirty (user_id, workspace_id, source, ref) VALUES (?1, (SELECT id FROM workspaces WHERE user_id = ?1), 'journal', 'e')`},
+	"sessions":           {`INSERT INTO sessions (token_hash, user_id, created_at, last_used_at) VALUES ('th' || ?1, ?1, 't', 't')`},
+	"access_tokens":      {`INSERT INTO access_tokens (user_id, name, token_hash, hint, scope, created_at, expires_at) VALUES (?1, 'n', 'ah' || ?1, 'abcdef', 'read', 't', '9999')`},
+	"password_resets":    {`INSERT INTO password_resets (token_hash, user_id, created_at, expires_at) VALUES ('rh' || ?1, ?1, 't', 't')`},
+	"mfa_totp":           {`INSERT INTO mfa_totp (user_id, secret_ct, secret_nonce, secret_fp, confirmed_at, created_at) VALUES (?1, x'00', x'00', 'fp', 't', 't')`},
+	"mfa_recovery_codes": {`INSERT INTO mfa_recovery_codes (user_id, code_hash) VALUES (?1, 'rc' || ?1)`},
+	"auth_challenges":    {`INSERT INTO auth_challenges (token_hash, kind, user_id, expires_at, created_at) VALUES ('ch' || ?1, 'mfa', ?1, 't', 't')`},
+	"invites":            {`INSERT INTO invites (token_hash, max_uses, created_by, created_at) VALUES ('ih' || ?1, 1, ?1, 't')`},
 }
 
 // refColumns are the columns that point at a user; a table with one of
@@ -181,7 +184,7 @@ func TestDeleteUserRemovesEverythingPersonal(t *testing.T) {
 	sqlDB.Exec(`UPDATE auth_settings SET updated_by = ?`, a)
 
 	prev, err := auth.DeletionPreview(ctx, sqlDB, a)
-	want := auth.Preview{Workspaces: 1, StudyEvents: 1, KeyedRows: 1, Cards: 1, Books: 1, JournalEntries: 1, JournalConversations: 1, JournalPhotos: 1, AIKeys: 1, Sessions: 1, Overlays: 1, Sentences: 1, ExampleReports: 1, PictureReports: 1, AccessTokens: 1, Avatar: 1, AIAudio: 1, TranslationExercises: 1}
+	want := auth.Preview{Workspaces: 1, StudyEvents: 1, KeyedRows: 1, Cards: 1, Books: 1, JournalEntries: 1, JournalConversations: 1, JournalPhotos: 1, AIKeys: 1, Sessions: 1, Overlays: 1, Sentences: 1, ExampleReports: 1, PictureReports: 1, AccessTokens: 1, Avatar: 1, AIAudio: 1, TranslationExercises: 1, SearchIndex: 1}
 	if err != nil || prev != want {
 		t.Fatalf("preview = %+v (%v), want %+v", prev, err, want)
 	}
@@ -348,6 +351,10 @@ func TestExportAndRestoreDecisionsPerTable(t *testing.T) {
 		case tb.Name == "journal_photos":
 			if tb.Export != auth.ExportSkip || tb.Restore != auth.RestoreDrop {
 				t.Errorf("journal_photos: skip export, drop on restore")
+			}
+		case tb.Name == "search_docs" || tb.Name == "search_dirty":
+			if tb.Export != auth.ExportSkip || tb.Restore != auth.RestoreDrop {
+				t.Errorf("%s: skip export (a derived index), drop on restore (the restored rows queue it again)", tb.Name)
 			}
 		case tb.Name == "example_drafts" || tb.Name == "example_generations" || tb.Name == "translation_prompt_drafts":
 			if tb.Export != auth.ExportSkip || tb.Restore != auth.RestoreDrop {

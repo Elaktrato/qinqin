@@ -95,6 +95,8 @@ export interface SelfDeletionPreview {
 	avatar?: number;
 	/** Clips of AI voices (#301). */
 	aiAudio?: number;
+	/** Indexed pieces of the own-content search (#308). */
+	searchIndex?: number;
 }
 
 export function accountDeletionPreview(): Promise<SelfDeletionPreview> {
