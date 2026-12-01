@@ -1,0 +1,577 @@
+{
+ "version": 1,
+ "rule": "translation/translation",
+ "note": "Translation exercises (#307): prompt keys, what an exercise request accepts, how the server cleans the model's translations and AI prompts, the grade and drill event of an exercise, the translation drill's candidates and how a client reads a stored exercise. README.md has the routes and the stored data.",
+ "constants": {
+  "drill": "translation",
+  "modes": [
+   "exercise",
+   "recall"
+  ],
+  "promptCandidates": 10,
+  "maxExercises": 2000,
+  "promptLanguage": "en"
+ },
+ "limits": {
+  "answerRunes": 500,
+  "promptRunes": 400,
+  "originalRunes": 400,
+  "translationRunes": 400,
+  "translations": 3,
+  "summaryRunes": 1000,
+  "draftRunes": 200,
+  "drafts": 5
+ },
+ "keys": [
+  {
+   "key": "tatoeba:101",
+   "source": "tatoeba"
+  },
+  {
+   "key": "tatoeba:123456789012",
+   "source": "tatoeba"
+  },
+  {
+   "key": "tatoeba:1234567890123",
+   "source": "",
+   "why": "at most 12 digits"
+  },
+  {
+   "key": "tatoeba:0",
+   "source": ""
+  },
+  {
+   "key": "tatoeba:01",
+   "source": "",
+   "why": "no leading zero"
+  },
+  {
+   "key": "course:zh-course:hello:1",
+   "source": "course"
+  },
+  {
+   "key": "course:zh-course:greet-2:12",
+   "source": "course"
+  },
+  {
+   "key": "course:zh-course:hello:0",
+   "source": "",
+   "why": "lines count from 1"
+  },
+  {
+   "key": "course:zh-course:Hello:1",
+   "source": "",
+   "why": "unit ids are lower case"
+  },
+  {
+   "key": "course:zh-course:hello",
+   "source": ""
+  },
+  {
+   "key": "ai:d0123456789abcdef",
+   "source": "ai"
+  },
+  {
+   "key": "ai:d0123456789ABCDEF",
+   "source": "",
+   "why": "lower-case hex"
+  },
+  {
+   "key": "ai:01J0000000000000000000000A",
+   "source": ""
+  },
+  {
+   "key": "tatoeba:1 ",
+   "source": ""
+  },
+  {
+   "key": "",
+   "source": ""
+  },
+  {
+   "key": 7,
+   "source": ""
+  }
+ ],
+ "answers": [
+  {
+   "why": "a sentence",
+   "answer": "我很好。",
+   "code": ""
+  },
+  {
+   "why": "spaces at the ends are trimmed",
+   "answer": "  我很好。 ",
+   "code": ""
+  },
+  {
+   "why": "white space is no answer",
+   "answer": " 　 ",
+   "code": "empty"
+  },
+  {
+   "why": "the longest answer",
+   "answer": {
+    "repeat": "好",
+    "times": 500
+   },
+   "code": ""
+  },
+  {
+   "why": "one code point too long",
+   "answer": {
+    "repeat": "好",
+    "times": 501
+   },
+   "code": "too_long"
+  },
+  {
+   "why": "an answer is one line",
+   "answer": "我很好。\n你呢？",
+   "code": "bad_request"
+  },
+  {
+   "why": "a control character",
+   "answer": "我\u0007好",
+   "code": "bad_request"
+  }
+ ],
+ "translations": [
+  {
+   "why": "one line each, trimmed, duplicates dropped",
+   "language": "zh",
+   "raw": [
+    " 我很好。 ",
+    "我很好。",
+    "我\n  挺好的。"
+   ],
+   "expect": [
+    "我很好。",
+    "我 挺好的。"
+   ]
+  },
+  {
+   "why": "empty, too long and wrong-script ones dropped",
+   "language": "zh",
+   "raw": [
+    "",
+    "I am fine.",
+    {
+     "repeat": "好",
+     "times": 401
+    },
+    "还行。"
+   ],
+   "expect": [
+    "还行。"
+   ]
+  },
+  {
+   "why": "at most three",
+   "language": "ja",
+   "raw": [
+    "元気です。",
+    "元気だ。",
+    "元気だよ。",
+    "元気。"
+   ],
+   "expect": [
+    "元気です。",
+    "元気だ。",
+    "元気だよ。"
+   ]
+  },
+  {
+   "why": "none left (the server answers bad_reply)",
+   "language": "zh",
+   "raw": [
+    "Fine."
+   ],
+   "expect": []
+  }
+ ],
+ "drafts": [
+  {
+   "why": "one line each, duplicates and empty ones dropped, at most five",
+   "raw": [
+    "I like tea.",
+    "I like tea.",
+    " ",
+    "It\train s.",
+    {
+     "repeat": "x",
+     "times": 201
+    },
+    "C.",
+    "D.",
+    "E.",
+    "F."
+   ],
+   "expect": [
+    "I like tea.",
+    "It rain s.",
+    "C.",
+    "D.",
+    "E."
+   ]
+  }
+ ],
+ "grade": [
+  {
+   "why": "no annotation: right",
+   "kinds": [],
+   "grade": 3
+  },
+  {
+   "why": "only suggestions: right",
+   "kinds": [
+    "suggestion",
+    "suggestion"
+   ],
+   "grade": 3
+  },
+  {
+   "why": "a mistake: wrong (it goes into the mistake notebook)",
+   "kinds": [
+    "suggestion",
+    "mistake"
+   ],
+   "grade": 1
+  },
+  {
+   "why": "an unknown kind reads as a mistake",
+   "kinds": [
+    "nit"
+   ],
+   "grade": 1
+  }
+ ],
+ "event": {
+  "exercise": {
+   "id": "01J0000000000000000000000A",
+   "promptKey": "tatoeba:101",
+   "prompt": {
+    "source": "tatoeba",
+    "text": "I am fine.",
+    "language": "en",
+    "original": "我很好。",
+    "credit": {
+     "id": 101,
+     "owner": "ann",
+     "translationId": 201,
+     "translationOwner": "ben"
+    }
+   },
+   "answer": "我是很好。",
+   "annotations": [
+    {
+     "id": "a1",
+     "quote": "是很",
+     "prefix": "我",
+     "suffix": "好。",
+     "correction": "很",
+     "explanation": "No 是 before an adjective.",
+     "category": "grammar",
+     "kind": "mistake"
+    }
+   ],
+   "summary": "Almost right.",
+   "translations": [
+    "我很好。",
+    "我挺好的。"
+   ],
+   "model": "claude-opus-5-5",
+   "provider": "anthropic",
+   "createdAt": "2026-12-01T10:00:00Z"
+  },
+  "expect": {
+   "id": "01J0000000000000000000000A",
+   "type": "drill.translation",
+   "payload": {
+    "item": "tatoeba:101",
+    "mode": "exercise",
+    "grade": 1,
+    "exercise": "01J0000000000000000000000A"
+   }
+  }
+ },
+ "candidates": [
+  {
+   "why": "the prompts of exercises with a mistake, by their first such exercise, once each",
+   "exercises": [
+    {
+     "id": "01J0000000000000000000000D",
+     "promptKey": "ai:d0123456789abcdef",
+     "createdAt": "2026-12-01T12:00:00Z",
+     "annotations": [
+      {
+       "id": "a1",
+       "quote": "x",
+       "kind": "mistake"
+      }
+     ]
+    },
+    {
+     "id": "01J0000000000000000000000C",
+     "promptKey": "tatoeba:101",
+     "createdAt": "2026-12-01T11:00:00Z",
+     "annotations": [
+      {
+       "id": "a1",
+       "quote": "x",
+       "kind": "mistake"
+      }
+     ]
+    },
+    {
+     "id": "01J0000000000000000000000B",
+     "promptKey": "course:zh-course:hello:1",
+     "createdAt": "2026-12-01T10:30:00Z",
+     "annotations": [
+      {
+       "id": "a1",
+       "quote": "x",
+       "kind": "suggestion"
+      }
+     ]
+    },
+    {
+     "id": "01J0000000000000000000000A",
+     "promptKey": "tatoeba:101",
+     "createdAt": "2026-12-01T10:00:00Z",
+     "annotations": [
+      {
+       "id": "a1",
+       "quote": "x",
+       "kind": "mistake"
+      },
+      {
+       "id": "a2",
+       "quote": "x",
+       "kind": "mistake"
+      }
+     ]
+    }
+   ],
+   "expect": [
+    "tatoeba:101",
+    "ai:d0123456789abcdef"
+   ]
+  },
+  {
+   "why": "the same instant: by exercise id",
+   "exercises": [
+    {
+     "id": "01J0000000000000000000000B",
+     "promptKey": "tatoeba:2",
+     "createdAt": "2026-12-01T10:00:00Z",
+     "annotations": [
+      {
+       "id": "a1",
+       "quote": "x",
+       "kind": "mistake"
+      }
+     ]
+    },
+    {
+     "id": "01J0000000000000000000000A",
+     "promptKey": "tatoeba:3",
+     "createdAt": "2026-12-01T10:00:00Z",
+     "annotations": [
+      {
+       "id": "a1",
+       "quote": "x",
+       "kind": "mistake"
+      }
+     ]
+    }
+   ],
+   "expect": [
+    "tatoeba:3",
+    "tatoeba:2"
+   ]
+  },
+  {
+   "why": "a key that is no prompt key is no candidate",
+   "exercises": [
+    {
+     "id": "01J0000000000000000000000A",
+     "promptKey": "tatoeba:x",
+     "createdAt": "2026-12-01T10:00:00Z",
+     "annotations": [
+      {
+       "id": "a1",
+       "quote": "x",
+       "kind": "mistake"
+      }
+     ]
+    }
+   ],
+   "expect": []
+  }
+ ],
+ "reads": [
+  {
+   "why": "a stored exercise reads as written",
+   "doc": {
+    "id": "01J0000000000000000000000A",
+    "promptKey": "tatoeba:101",
+    "prompt": {
+     "source": "tatoeba",
+     "text": "I am fine.",
+     "language": "en",
+     "original": "我很好。",
+     "credit": {
+      "id": 101,
+      "owner": "ann",
+      "translationId": 201,
+      "translationOwner": "ben"
+     }
+    },
+    "answer": "我是很好。",
+    "annotations": [
+     {
+      "id": "a1",
+      "quote": "是很",
+      "prefix": "我",
+      "suffix": "好。",
+      "correction": "很",
+      "explanation": "No 是 before an adjective.",
+      "category": "grammar",
+      "kind": "mistake"
+     }
+    ],
+    "summary": "Almost right.",
+    "translations": [
+     "我很好。",
+     "我挺好的。"
+    ],
+    "model": "claude-opus-5-5",
+    "provider": "anthropic",
+    "createdAt": "2026-12-01T10:00:00Z"
+   },
+   "expect": {
+    "id": "01J0000000000000000000000A",
+    "promptKey": "tatoeba:101",
+    "prompt": {
+     "source": "tatoeba",
+     "text": "I am fine.",
+     "language": "en",
+     "original": "我很好。",
+     "credit": {
+      "id": 101,
+      "owner": "ann",
+      "translationId": 201,
+      "translationOwner": "ben"
+     }
+    },
+    "answer": "我是很好。",
+    "annotations": [
+     {
+      "id": "a1",
+      "quote": "是很",
+      "prefix": "我",
+      "suffix": "好。",
+      "correction": "很",
+      "explanation": "No 是 before an adjective.",
+      "category": "grammar",
+      "kind": "mistake"
+     }
+    ],
+    "summary": "Almost right.",
+    "translations": [
+     "我很好。",
+     "我挺好的。"
+    ],
+    "model": "claude-opus-5-5",
+    "provider": "anthropic",
+    "createdAt": "2026-12-01T10:00:00Z"
+   }
+  },
+  {
+   "why": "the key decides the source; malformed parts read as absent or empty; an unknown kind is a mistake; an annotation without a string quote and a translation that is no string are dropped",
+   "doc": {
+    "id": "01J0000000000000000000000A",
+    "promptKey": "ai:d0123456789abcdef",
+    "prompt": {
+     "source": "tatoeba",
+     "text": 5,
+     "language": "de",
+     "credit": "ann",
+     "ai": {
+      "provider": "anthropic",
+      "model": "m",
+      "level": "beginner"
+     }
+    },
+    "answer": "我是很好。",
+    "annotations": [
+     {
+      "id": "a1",
+      "quote": "是很",
+      "correction": "很",
+      "kind": "nit"
+     },
+     {
+      "id": "a2",
+      "quote": 3
+     }
+    ],
+    "summary": null,
+    "translations": [
+     "我很好。",
+     7
+    ],
+    "createdAt": "2026-12-01T10:00:00Z",
+    "extra": true
+   },
+   "expect": {
+    "id": "01J0000000000000000000000A",
+    "promptKey": "ai:d0123456789abcdef",
+    "prompt": {
+     "source": "ai",
+     "text": "",
+     "language": "de",
+     "ai": {
+      "provider": "anthropic",
+      "model": "m",
+      "level": "beginner"
+     }
+    },
+    "answer": "我是很好。",
+    "annotations": [
+     {
+      "id": "a1",
+      "quote": "是很",
+      "prefix": "",
+      "suffix": "",
+      "correction": "很",
+      "explanation": "",
+      "category": "",
+      "kind": "mistake"
+     }
+    ],
+    "summary": "",
+    "translations": [
+     "我很好。"
+    ],
+    "model": "",
+    "provider": "",
+    "createdAt": "2026-12-01T10:00:00Z"
+   }
+  },
+  {
+   "why": "without a string id or a prompt key it is no exercise",
+   "doc": {
+    "id": 3,
+    "promptKey": "tatoeba:1"
+   },
+   "expect": null
+  },
+  {
+   "why": "not an object is no exercise",
+   "doc": [],
+   "expect": null
+  }
+ ]
+}
