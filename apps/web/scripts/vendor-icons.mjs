@@ -64,6 +64,7 @@ export const WANTED = {
 	flag: 'flag',
 	forward: 'chevron-right',
 	grammar: 'spell-check',
+	help: 'circle-question-mark',
 	highlight: 'highlighter',
 	home: 'house',
 	info: 'info',
