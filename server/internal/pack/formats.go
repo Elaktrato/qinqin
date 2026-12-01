@@ -39,6 +39,9 @@ const (
 	// FormatCourseJSON is a course pack: course.json, one course's skeleton
 	// (docs/contracts/courses/).
 	FormatCourseJSON = "course-json"
+	// FormatOriginsJSONL is an origins pack: origins.jsonl, one character
+	// origin record per line (docs/contracts/origins/).
+	FormatOriginsJSONL = "origins-jsonl"
 )
 
 // Formats is every valid manifest format, in the order the validation
@@ -46,5 +49,5 @@ const (
 var Formats = []string{
 	FormatJSON, FormatCedict, FormatUnihan, FormatJMdict, FormatKanjidic2, FormatYomitan,
 	FormatYomitanFreq, FormatFreqCSV,
-	FormatAudioIndex, FormatComponentsTSV, FormatStrokesJSONLGz, FormatThemesJSON, FormatFontSlices, FormatRulesJSON, FormatImagesSVG, FormatCourseJSON,
+	FormatAudioIndex, FormatComponentsTSV, FormatStrokesJSONLGz, FormatThemesJSON, FormatFontSlices, FormatRulesJSON, FormatImagesSVG, FormatCourseJSON, FormatOriginsJSONL,
 }
