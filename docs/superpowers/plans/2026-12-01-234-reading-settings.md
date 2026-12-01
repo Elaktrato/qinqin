@@ -219,7 +219,14 @@ not jump from 100 % on every start.
   failed (German deck list, fixed in `0106dbd3`; the largest-settings test then passed in chromium, chromium-de and
   chromium-ja); root `node --test scripts/*.test.mjs` 285 passed (2 skipped), `gen-api-docs --check`,
   `check-sources` and the conflict-marker grep clean.
-- **#150**: not merged into this branch. The ruler reads the column's computed `writing-mode` (tested by setting
+- **Merge of `feature/v0.10.0` at `39b832e4`** (with #150, #310, #324, #230, #372, #152; `d7a20609`): conflicts only in
+  the CHANGELOG, `NEXT.md`, `notes.json` and the i18n review and glossary files, all kept from both sides; `BookView.svelte`
+  merged by itself. In #150 the chapter's `<article>` is the sideways-scrolling vertical column and the ruler's host, so
+  the band's position now adds the host's scroll offset and follows the host's scroll. The e2e spec now opens a real
+  declared-vertical book (instead of setting `vertical-rl` by hand): the band is a column one line wide over the pointed
+  glyph, also after scrolling to the last lines and after a scroll alone. Not seen failing first: the offset fix was
+  written from #150's layout before the test ran.
+- **#150 (before the merge)**: not merged into this branch. The ruler reads the column's computed `writing-mode` (tested by setting
   `vertical-rl` on the column in the e2e spec), the reader's line height and study size live on `.chapter-text`, which
   #150 keeps; a merge conflict is likely only in `BookView.svelte` around the `<article>` (one added line and a style
   rule).

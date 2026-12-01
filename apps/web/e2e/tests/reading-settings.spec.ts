@@ -10,7 +10,7 @@ import type { Page } from '@playwright/test';
 import { test as base, expect } from '../support/fixtures';
 import { repoRoot, scratchDir } from '../support/build';
 import { startServer, type RunningServer } from '../support/server';
-import { addBook } from '../support/study';
+import { addBook, addBookChapters } from '../support/study';
 import { boxOf, pointAt } from '../support/pointer';
 
 const test = base.extend<object, { server: RunningServer }>({
@@ -74,7 +74,7 @@ test('the reading settings apply everywhere, follow the account and the next sta
 	await expect.poll(() => computed(page, 'html', 'font-size')).toBe('24px');
 });
 
-test('the reading ruler follows the line under the pointer, in horizontal and vertical text', async ({ page, learner }) => {
+test('the reading ruler follows the line under the pointer in horizontal text', async ({ page, learner }) => {
 	await learner.api.call('PUT', '/api/rows/appearance', { version: 1, readingRuler: true, studySize: 150, lineSpacing: 'relaxed' });
 	const bookId = await addBook(learner, 'ja', '定規の本', ['私は学校に行きます。', '水を飲みます。', '学生は本を読みます。']);
 	await page.goto(`/reader/book/${bookId}/0`);
@@ -99,24 +99,50 @@ test('the reading ruler follows the line under the pointer, in horizontal and ve
 	await pointAt(page, column, '読');
 	await expect.poll(async () => (await ruler.boundingBox())!.y).toBeGreaterThan(band.y);
 
-	// Vertical text (#150 sets the column vertical-rl): the band is a column one line wide, the column's height.
-	await column.evaluate((el) => {
-		el.style.writingMode = 'vertical-rl';
-		el.style.height = '20rem';
-	});
-	await pointAt(page, column, '飲');
-	await expect
-		.poll(async () => {
-			const b = (await ruler.boundingBox())!;
-			const c = (await column.boundingBox())!;
-			return Math.abs(b.height - c.height) <= 1 && Math.abs(b.width - 30 * 2.2 * 1.2) <= 1;
-		})
-		.toBe(true);
-
 	// Off: no band.
 	await learner.api.call('PUT', '/api/rows/appearance', { version: 1, readingRuler: false });
 	await page.reload();
 	await expect(column.getByText('水を飲みます。')).toBeVisible();
 	await pointAt(page, column, '飲');
 	await expect(ruler).toHaveCount(0);
+});
+
+test('in vertical text (#150) the ruler is a column one line wide, and it stays on its line when the column scrolls', async ({ page, learner }) => {
+	await learner.api.call('PUT', '/api/rows/appearance', { version: 1, readingRuler: true });
+	const filler = Array.from({ length: 30 }, (_, i) => `${i + 1}番目の段落です。私は学校に行きます。`);
+	// A book that declares vertical text (spine page-progression-direction="rtl").
+	const bookId = await addBookChapters(learner, 'ja', '縦の定規', [['水を飲みます。', ...filler, '最後に本を読みます。']], { rtl: true });
+	await page.goto(`/reader/book/${bookId}/0`);
+	const article = page.locator('article.vertical');
+	const column = page.locator('.chapter-text');
+	await expect(column.getByText('水を飲みます。')).toBeVisible();
+	await expect.poll(() => computed(page, '.chapter-text', 'writing-mode')).toBe('vertical-rl');
+	const lineHeight = parseFloat(await computed(page, '.chapter-text', 'line-height'));
+	const ruler = page.getByTestId('reading-ruler');
+
+	async function expectBandOn(text: string): Promise<void> {
+		await expect
+			.poll(async () => {
+				const b = await ruler.boundingBox();
+				const g = await boxOf(column, text);
+				const c = (await column.boundingBox())!;
+				if (b === null) return 'no band';
+				const around = b.x <= g.x + 1 && b.x + b.width >= g.x + g.width - 1;
+				const sized = Math.abs(b.width - lineHeight) <= 1 && Math.abs(b.height - c.height) <= 1;
+				return around && sized ? 'ok' : JSON.stringify({ b, g, lineHeight });
+			})
+			.toBe('ok');
+	}
+
+	await pointAt(page, column, '飲');
+	await expectBandOn('飲');
+
+	// Scroll the column sideways to its last lines and point there: the band is drawn in the scrolled column.
+	await article.evaluate((el) => el.scrollBy({ left: -el.scrollWidth }));
+	await expect(column.getByText('最後に本を読みます。')).toBeInViewport();
+	await pointAt(page, column, '最後');
+	await expectBandOn('最後');
+	// A scroll alone keeps the band on the same line.
+	await article.evaluate((el) => el.scrollBy({ left: 40 }));
+	await expectBandOn('最後');
 });

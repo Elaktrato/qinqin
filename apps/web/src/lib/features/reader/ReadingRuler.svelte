@@ -53,7 +53,16 @@
 		vertical = isVertical(style.writingMode);
 		const parsed = parseFloat(style.lineHeight);
 		const lineHeight = Number.isFinite(parsed) ? parsed : 0;
-		band = rulerBand(glyphs, column.getBoundingClientRect(), host.getBoundingClientRect(), lineHeight, vertical);
+		// The band's containing block is the host's padding box, which scrolls with the host's content (#150: in
+		// vertical text the host, the chapter's <article>, is the sideways-scrolling column).
+		const r = host.getBoundingClientRect();
+		const origin = {
+			left: r.left + host.clientLeft - host.scrollLeft,
+			top: r.top + host.clientTop - host.scrollTop,
+			right: r.right,
+			bottom: r.bottom
+		};
+		band = rulerBand(glyphs, column.getBoundingClientRect(), origin, lineHeight, vertical);
 	}
 
 	function at(x: number, y: number): void {
@@ -84,13 +93,17 @@
 		el.addEventListener('pointermove', onMove, { passive: true });
 		el.addEventListener('pointerdown', onDown, { passive: true });
 		el.addEventListener('focusin', onFocus);
+		// The column or its host (the vertical column, #150) scrolls: the band follows its line.
+		const host = el.parentElement;
 		el.addEventListener('scroll', onScroll, { passive: true });
+		host?.addEventListener('scroll', onScroll, { passive: true });
 		window.addEventListener('resize', onScroll, { passive: true });
 		return () => {
 			el.removeEventListener('pointermove', onMove);
 			el.removeEventListener('pointerdown', onDown);
 			el.removeEventListener('focusin', onFocus);
 			el.removeEventListener('scroll', onScroll);
+			host?.removeEventListener('scroll', onScroll);
 			window.removeEventListener('resize', onScroll);
 			band = null;
 			follow = null;
