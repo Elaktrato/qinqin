@@ -1,0 +1,40 @@
+{
+  "_doc": "The browser headers of every response (#326, contract 86). app: the Content-Security-Policy of every web-app response (index.html, the SPA fallback, every static file and the service worker script); each entry is a directive and its sources, joined with spaces, entries joined with '; '. {inline-script-hashes} stands for one 'sha256-<base64>' per inline <script> of the built index.html (SvelteKit's bootstrap), in document order. api: the policy of /api/, /healthz, /hanzi/ and /fonts/ responses unless a handler sets its own (uploads, the unsubscribe page). every: headers on every response. hsts: added to every response when QINQIN_PUBLIC_URL is an https address. trustedTypesPolicies: the only Trusted Types policies the page may create. report: where browsers send violation reports. Go: server/internal/secheaders/secheaders_test.go and server/cmd/qinqin/main_test.go. Web: apps/web/src/lib/security/*.test.ts and apps/web/e2e/tests/csp.spec.ts.",
+  "app": [
+    ["default-src", "'self'"],
+    ["script-src", "'self'", "{inline-script-hashes}"],
+    ["style-src", "'self'"],
+    ["img-src", "'self'", "blob:"],
+    ["media-src", "'self'", "blob:"],
+    ["font-src", "'self'"],
+    ["connect-src", "'self'"],
+    ["worker-src", "'self'"],
+    ["manifest-src", "'self'"],
+    ["frame-src", "'none'"],
+    ["object-src", "'none'"],
+    ["base-uri", "'none'"],
+    ["form-action", "'self'"],
+    ["frame-ancestors", "'none'"],
+    ["require-trusted-types-for", "'script'"],
+    ["trusted-types", "svelte-trusted-html", "default"],
+    ["report-uri", "/api/csp-report"]
+  ],
+  "api": [
+    ["default-src", "'none'"],
+    ["frame-ancestors", "'none'"],
+    ["base-uri", "'none'"],
+    ["form-action", "'none'"],
+    ["sandbox"]
+  ],
+  "every": {
+    "X-Content-Type-Options": "nosniff",
+    "Referrer-Policy": "no-referrer",
+    "X-Frame-Options": "DENY",
+    "Cross-Origin-Opener-Policy": "same-origin",
+    "Cross-Origin-Resource-Policy": "same-origin",
+    "Permissions-Policy": "camera=(self), microphone=(), geolocation=(), payment=(), usb=(), serial=(), hid=(), midi=(), accelerometer=(), gyroscope=(), magnetometer=(), display-capture=(), screen-wake-lock=(self), clipboard-write=(self), web-share=(self), fullscreen=(self), publickey-credentials-get=(self), publickey-credentials-create=(self)"
+  },
+  "hsts": { "header": "Strict-Transport-Security", "value": "max-age=31536000" },
+  "trustedTypesPolicies": ["svelte-trusted-html", "default"],
+  "report": { "route": "POST /api/csp-report", "status": 204, "maxBytes": 16384, "logLinesPerMinute": 30 }
+}

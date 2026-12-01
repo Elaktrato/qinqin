@@ -5,7 +5,7 @@
 // --reading-letter-spacing / --reading-word-spacing (never Chinese or Japanese
 // study text), and --font-ui puts the Latin reading face first. The values of
 // the last paint are kept on this device (`qinqin.reading.last.v1`) and
-// app.html's second script applies them before the app loads (it mirrors
+// static/boot/reading.js applies them before the app loads (it mirrors
 // applyReading; a test runs both and compares).
 
 import { ADJUSTMENTS, type Appearance, type LatinFont } from './appearance';
@@ -63,7 +63,7 @@ export function applyReading(v: ReadingVars, root: HTMLElement): void {
 	}
 }
 
-// What loadLastReading accepts (and app.html's script): exactly the values readingVars makes.
+// What loadLastReading accepts (and static/boot/reading.js): exactly the values readingVars makes.
 const PATTERNS: Record<keyof ReadingVars, RegExp> = {
 	'--ui-scale': /^(1|1\.15|1\.3|1\.5)$/,
 	'--study-scale': /^(1|1\.25|1\.5|1\.75|2)$/,
