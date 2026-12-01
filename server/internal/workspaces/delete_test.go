@@ -85,8 +85,12 @@ var seedSQL = map[string][]string{
 	"journal_messages":      {`INSERT INTO journal_messages (user_id, workspace_id, conversation_id, seq, role, text, annotations, turn_id, created_at) VALUES (?1, ?2, 'c' || ?3, 1, 'partner', 'x', '[]', 't1', 't')`},
 	"journal_followups":     {`INSERT INTO journal_followups (user_id, workspace_id, source, source_id, threads, not_mistakes, updated_at) VALUES (?1, ?2, 'entry', 'e' || ?3, '[]', '[]', 't')`},
 	"journal_photos":        {`INSERT INTO journal_photos (id, user_id, workspace_id, created_at, last_seen_at) VALUES ('ph' || ?3, ?1, ?2, 't', 't')`},
-	"reminder_facts":        {`INSERT INTO reminder_facts (user_id, workspace_id, as_of, data, updated_at) VALUES (?1, ?2, 't', '{}', 't')`},
-	"access_tokens":         {`INSERT INTO access_tokens (user_id, workspace_id, name, token_hash, hint, scope, created_at, expires_at) VALUES (?1, ?2, 'n', 'ah' || ?3, 'abcdef', 'read', 't', '9999')`},
+	"search_docs":           {`INSERT INTO search_docs (user_id, workspace_id, language, source, ref, title, body, updated_at) VALUES (?1, ?2, 'zh', 'journal', 'e' || ?3, '', 'x', 't')`},
+	// The seeded content queued its pieces (triggers); the queue keeps one row
+	// (one statement, as the count expects one row per statement).
+	"search_dirty":   {`DELETE FROM search_dirty WHERE workspace_id = ?2; INSERT INTO search_dirty (user_id, workspace_id, source, ref) VALUES (?1, ?2, 'journal', 'q' || ?3)`},
+	"reminder_facts": {`INSERT INTO reminder_facts (user_id, workspace_id, as_of, data, updated_at) VALUES (?1, ?2, 't', '{}', 't')`},
+	"access_tokens":  {`INSERT INTO access_tokens (user_id, workspace_id, name, token_hash, hint, scope, created_at, expires_at) VALUES (?1, ?2, 'n', 'ah' || ?3, 'abcdef', 'read', 't', '9999')`},
 }
 
 // childSeeds seed, for workspace ?2 of user ?1, one row of every child
