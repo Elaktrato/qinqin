@@ -26,7 +26,6 @@ Set them in a `.env` file next to `docker-compose.yml`, in the shell, or (Portai
 | `QINQIN_IMPORT_ALLOW_PRIVATE` | `1` or `true`: the reader's text import may fetch web pages from loopback or a private network (an intranet wiki). Off by default; cloud-metadata and link-local addresses are never allowed |
 | `QINQIN_BACKUP_LOCAL_DIR` | The directory the off-site backups' **local** target writes to (#233): an absolute path to an existing directory **outside** the data directory, typically a mounted NAS share or a second disk (`- /mnt/nas/qinqin:/backups` in compose and `QINQIN_BACKUP_LOCAL_DIR=/backups`). Unset: the local target is not offered. Only the operator sets it, never the web form ([Backup and recovery](Admin-backup-and-recovery#off-site-backups)) |
 | `QINQIN_BACKUP_ALLOW_PRIVATE` | `1` or `true`: the off-site backup target (S3 endpoint, WebDAV folder) may be on loopback or a private network (a LAN MinIO or Nextcloud). Off by default; cloud-metadata and link-local addresses are never allowed. HTTPS is required either way |
-| `QINQIN_BACKUP_PASSPHRASE` | Read only by `qinqin backup-decrypt` (never by the server): the backup passphrase, so a restore script need not type it. Prefer standard input on a shared machine |
 | `QINQIN_AI_PROVIDERS` | Comma list of the AI providers users may choose: `anthropic`, `openai`, `gemini`, `deepseek`, `mistral`, `xai`, `groq`, `openrouter` and `custom` (admin-registered endpoints). Empty: all. An unknown id is ignored with a log line. A provider left out keeps its users' stored keys, shown "Turned off by the server" with only Remove, and a selection on it reads as unavailable |
 | `QINQIN_AI_ALLOW_PRIVATE` | `1` or `true`: administrators may register custom AI endpoints on loopback and private addresses (Ollama on your LAN). Off by default; enable it only if you trust every administrator, since their endpoints can then reach your network |
 | `QINQIN_AI_PROVIDER` | Legacy. Unset: real providers, all allowed (subject to `QINQIN_AI_PROVIDERS`). `anthropic` means `QINQIN_AI_PROVIDERS=anthropic` (a log line says so), so an upgrade never sends text to a provider you did not allow. `fake` is for testing only: a deterministic provider that replaces every adapter, never contacts an AI service, and shows "Test provider — no real AI" in the app. Anything else disables AI |
@@ -47,6 +46,7 @@ You normally leave these alone.
 | Variable | Meaning |
 |---|---|
 | `QINQIN_PASSWORD` | Read by `qinqin adduser` and `qinqin recover` as the password; when it is empty they read one line of standard input |
+| `QINQIN_BACKUP_PASSPHRASE` | Read by `qinqin backup-decrypt` (never by the server): the backup passphrase, so a restore script need not type it; when it is empty it reads one line of standard input |
 
 `qinqin serve` also takes `--addr` (listen address, default `:8080`) and `--data`. The commands are listed in [Backup, recovery and the command line](Admin-backup-and-recovery#the-command-line).
 

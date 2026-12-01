@@ -19,6 +19,7 @@ import (
 	"slices"
 	"strings"
 	"sync"
+	"syscall"
 	"time"
 
 	"qinqin/internal/backup"
@@ -321,10 +322,16 @@ func (j *Job) RestoreTest(ctx context.Context, passphrase string) (err error) {
 	if err != nil {
 		return fail(CodeCorrupt, err)
 	}
-	if err := backup.CheckSpace(r.DataDir, liveDBSize(r.DataDir)); err != nil {
-		return fail(CodeInsufficient, err)
+	// Only the database is written to disk; the archive is untrusted input,
+	// so its database may take the free space less a margin, no more.
+	free, err := freeBytes(r.DataDir)
+	if err != nil {
+		return fail(CodeBackup, err)
 	}
-	dbPath, err := VerifyArchive(ctx, plain, filepath.Join(r.DataDir, "tmp"))
+	if free <= checkMargin {
+		return fail(CodeInsufficient, errors.New("offsite: no free space for the restore test"))
+	}
+	dbPath, err := VerifyArchive(ctx, plain, filepath.Join(r.DataDir, "tmp"), int64(free-checkMargin))
 	if dbPath != "" {
 		defer os.Remove(dbPath)
 	}
@@ -339,11 +346,17 @@ func (j *Job) RestoreTest(ctx context.Context, passphrase string) (err error) {
 	return nil
 }
 
-func liveDBSize(dataDir string) int64 {
-	if st, err := os.Stat(backup.DBPath(dataDir)); err == nil {
-		return st.Size()
-	}
-	return 0
+// checkMargin is the free space a restore test leaves on the data volume.
+const checkMargin = 64 << 20
+
+// maxEntries bounds the entries of an archive a restore test reads.
+const maxEntries = 5_000_000
+
+// freeBytes is the free space of the data volume (a seam for tests).
+var freeBytes = func(dir string) (uint64, error) {
+	var st syscall.Statfs_t
+	err := syscall.Statfs(dir, &st)
+	return st.Bavail * uint64(st.Bsize), err
 }
 
 type countReader struct {
@@ -364,8 +377,9 @@ const maxInfo = 16 << 20
 // SHA-256 and size must match BACKUP-INFO.json, which must name exactly the
 // entries there are. qinqin.db is written to a new file in tmpDir and its
 // path returned ("" when the archive has no database); the caller removes
-// it. A failure is coded corrupt.
-func VerifyArchive(ctx context.Context, plain io.Reader, tmpDir string) (dbPath string, err error) {
+// it. A database larger than maxDB bytes is insufficient_storage, any other
+// failure corrupt: the archive is read as untrusted input.
+func VerifyArchive(ctx context.Context, plain io.Reader, tmpDir string, maxDB int64) (dbPath string, err error) {
 	gz, err := gzip.NewReader(plain)
 	if err != nil {
 		return "", fail(CodeCorrupt, err)
@@ -392,6 +406,9 @@ func VerifyArchive(ctx context.Context, plain io.Reader, tmpDir string) (dbPath 
 		if hdr.Typeflag != tar.TypeReg || name == "" || strings.HasPrefix(name, "/") || path.Clean(name) != name || strings.HasPrefix(name, "../") || name == ".." {
 			return dbPath, fail(CodeCorrupt, fmt.Errorf("offsite: unexpected entry %q", name))
 		}
+		if len(got) >= maxEntries {
+			return dbPath, fail(CodeCorrupt, errors.New("offsite: too many entries"))
+		}
 		if _, dup := got[name]; dup {
 			return dbPath, fail(CodeCorrupt, fmt.Errorf("offsite: entry %q twice", name))
 		}
@@ -411,6 +428,9 @@ func VerifyArchive(ctx context.Context, plain io.Reader, tmpDir string) (dbPath 
 		var w io.Writer = h
 		var f *os.File
 		if name == "qinqin.db" {
+			if hdr.Size > maxDB {
+				return dbPath, fail(CodeInsufficient, fmt.Errorf("offsite: the database of %d bytes does not fit", hdr.Size))
+			}
 			if err := os.MkdirAll(tmpDir, 0o700); err != nil {
 				return dbPath, fail(CodeBackup, err)
 			}

@@ -173,7 +173,7 @@ func TestS3BackupRestoresEndToEnd(t *testing.T) {
 	// same users and files.
 	dest := t.TempDir()
 	restoreOffline(t, f.objects["qq/"+KeyName(k.ID)], enc, testPass, dest)
-	restored, err := db.Open(filepath.Join(dest, "qinqin.db"))
+	restored, err := db.OpenReadOnly(filepath.Join(dest, "qinqin.db"))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -319,8 +319,18 @@ func TestVerifyArchiveRefusesAnArchiveThatDoesNotMatchItsInfo(t *testing.T) {
 	}
 	sumA := sum([]byte("a"))
 	ok := `{"format":"qinqin-server-backup","formatVersion":1,"files":[{"name":"books/a","bytes":1,"sha256":"` + sumA + `"}]}`
-	if _, err := VerifyArchive(context.Background(), bytes.NewReader(mk(map[string]string{"books/a": "a"}, ok)), t.TempDir()); err != nil {
+	if _, err := VerifyArchive(context.Background(), bytes.NewReader(mk(map[string]string{"books/a": "a"}, ok)), t.TempDir(), 1<<20); err != nil {
 		t.Fatalf("a good archive: %v", err)
+	}
+	// A database larger than the free space is refused before it is written.
+	sumDB := sum([]byte("SQLITE"))
+	withDB := `{"format":"qinqin-server-backup","formatVersion":1,"files":[{"name":"qinqin.db","bytes":6,"sha256":"` + sumDB + `"}]}`
+	tmp := t.TempDir()
+	if _, err := VerifyArchive(context.Background(), bytes.NewReader(mk(map[string]string{"qinqin.db": "SQLITE"}, withDB)), tmp, 5); CodeOf(err) != CodeInsufficient {
+		t.Fatalf("a database over the limit: %v", err)
+	}
+	if left, _ := os.ReadDir(tmp); len(left) != 0 {
+		t.Fatalf("written although too large: %v", left)
 	}
 	for name, c := range map[string]struct {
 		entries map[string]string
@@ -332,7 +342,7 @@ func TestVerifyArchiveRefusesAnArchiveThatDoesNotMatchItsInfo(t *testing.T) {
 		"path traversal": {map[string]string{"../a": "a"}, strings.Replace(ok, "books/a", "../a", 1)},
 		"not a backup":   {map[string]string{"books/a": "a"}, strings.Replace(ok, "qinqin-server-backup", "qinqin-backup", 1)},
 	} {
-		if _, err := VerifyArchive(context.Background(), bytes.NewReader(mk(c.entries, c.info)), t.TempDir()); CodeOf(err) != CodeCorrupt {
+		if _, err := VerifyArchive(context.Background(), bytes.NewReader(mk(c.entries, c.info)), t.TempDir(), 1<<20); CodeOf(err) != CodeCorrupt {
 			t.Errorf("%s: %v", name, err)
 		}
 	}
