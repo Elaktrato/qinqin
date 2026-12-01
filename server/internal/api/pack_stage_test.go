@@ -199,8 +199,6 @@ func TestStageUploadRefusesANonZipAtOnce(t *testing.T) {
 	}
 }
 
-
-
 type zeroReader struct{}
 
 func (zeroReader) Read(p []byte) (int, error) { clear(p); return len(p), nil }
