@@ -5,6 +5,23 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #233 — off-site backups (contract 75)
+
+- **New folder `offsite-backup/`** (README, fixture `offsite-backup.json`): scheduled whole-server backups encrypted with
+  age to a key only the administrator's passphrase opens, stored on S3-compatible storage, a WebDAV folder or
+  `QINQIN_BACKUP_LOCAL_DIR`; object names and retention (the newest `keep`, default 7); the schedule; the run log and its
+  error codes; the restore test; `qinqin backup-decrypt`.
+- **New routes** (administrators; anonymous 401, non-admin 403; never a token; never cached offline):
+  `GET`/`PUT /api/admin/offsite-backup` (PUT re-authenticates), `POST /api/admin/offsite-backup/key` (re-authenticates),
+  `POST /api/admin/offsite-backup/run`, `POST /api/admin/offsite-backup/restore-test` (202 each, one a minute).
+- **New error codes**: `invalid_offsite_setting` (with `field`), `secret_required`, `secret_reentry_required`,
+  `local_dir_unavailable`, `key_required`, `passphrase_invalid`, `offsite_not_ready` (with `reason`); `backup_running` and
+  `secret_unavailable` cover off-site backups too. `auth/admin-reauth.json` lists the two re-authenticated actions.
+- **Audit actions** `offsite_backup_configured`, `offsite_backup_key_created`, `offsite_backup_started`,
+  `offsite_backup_restore_tested`. **Mail kind** `offsite_failed`.
+- Stored data: migration 071 (`offsite_backup_settings`, `offsite_backup_runs`); server tables, in the server backup,
+  never in a personal export.
+
 ## #310 — storage overview (contract 73)
 
 - **New folder `storage/`** (README, fixture `storage.json`): the twelve categories of the data directory, the
