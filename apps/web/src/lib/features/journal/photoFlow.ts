@@ -3,7 +3,8 @@ import type { AiStatus } from '$lib/api/ai';
 // The photo import flow as a pure state machine. The component performs
 // the side effects (upload, read, delete) and feeds results back as events.
 
-import type { AiErrorView } from './aiErrors';
+import { ApiError } from '$lib/api/client';
+import { aiErrorView, type AiErrorView } from './aiErrors';
 
 export type Engine = 'ai' | 'offline';
 
@@ -135,4 +136,29 @@ export function offlineButtonLabel(input: {
 	offlineInstead: boolean;
 }): string {
 	return input.failedEngine === 'ai' && input.offlineInstead ? t('journal.photo.offlineInstead') : t('journal.photo.offline');
+}
+
+/** The workspace language whose offline reading has a vertical model (#152). */
+export const VERTICAL_LANGUAGE = 'ja';
+
+/**
+ * The "Vertical Japanese" checkbox of the photo import (#152): shown in a Japanese workspace when the server
+ * reads offline, disabled with the fallback when it has no vertical model (an older server says nothing: no model).
+ */
+export function verticalChoice(
+	language: string,
+	ocr: { available: boolean; languageReady?: boolean; verticalReady?: boolean } | null
+): { shown: boolean; disabled: boolean; note: string } {
+	if (language !== VERTICAL_LANGUAGE || !ocr?.available) return { shown: false, disabled: true, note: '' };
+	if (ocr.verticalReady !== true) return { shown: true, disabled: true, note: t('journal.photo.verticalMissing') };
+	return { shown: true, disabled: false, note: t('journal.photo.verticalNote') };
+}
+
+/** What a failed read shows; a vertical read the server has no model for names the vertical model. */
+export function transcribeErrorView(err: unknown, vertical: boolean): AiErrorView {
+	const view = aiErrorView(err, 'transcribe');
+	if (vertical && err instanceof ApiError && err.code === 'ocr_language_missing') {
+		return { ...view, text: t('journal.photo.verticalMissing') };
+	}
+	return view;
 }

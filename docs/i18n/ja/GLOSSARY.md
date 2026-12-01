@@ -388,3 +388,23 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font/licence names stay as they are. Pu
 | update-log fragments in {rest} | terse noun style: 送信中, 送信済み（…）, 失敗：{reason}, {version}に更新完了 | no 、 inside a fragment: 、 is the separator |
 | Portainer paths | 「Containers」の「qinqin」の「Logs」 | the menu names stay English |
 | audit: the update the admin asked for failed/finished | 要求したアップデートが失敗しました / 完了しました | reads after both 「alice：」 and 「aliceが」 |
+
+## Character origins (#230)
+
+| English | Japanese | Note |
+|---|---|---|
+| character origin (glyph origin) | 字源 | |
+| the six categories (六書) | 象形 / 指事 / 会意 / 形声 / 仮借 / 転注 | bare terms, as kanji dictionaries use them |
+| simplified form / other origin | 簡略化された字形 / その他の成り立ち | not 簡体字: the label also shows on Japanese kanji |
+| component roles (meaning, sound, part) | 意符 / 音符 / 部品 | always as a set; the list is 部品 |
+| another form (traditional/simplified) | 別の字体 | |
+
+## Browser add-on toolbar panel (#372)
+
+| English | Japanese | Note |
+|---|---|---|
+| Look up words (the panel's on/off switch) / On / Off | 辞書引き / オン / オフ | a toggle's name is a noun, not 単語を調べる (an action) |
+| Hold Shift and point at a word to look it up. | Shiftキーを押しながら単語にポインターを合わせると調べられます。 | no その単語を (the panel is narrow) |
+| In the settings (the add-on's options page) | 「設定」で | the panel's Settings button |
+| Checking your server… | お使いのサーバーを確認中… | |
+| the search page on your server | お使いのqinqinサーバーの検索ページ | |

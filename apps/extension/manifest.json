@@ -7,6 +7,7 @@
 	"permissions": ["storage"],
 	"content_scripts": [{ "matches": ["<all_urls>"], "js": ["content.js"], "run_at": "document_idle", "all_frames": false }],
 	"options_ui": { "page": "options.html", "open_in_tab": true },
+	"action": { "default_popup": "popup.html", "default_title": "qinqin lookup", "default_icon": { "16": "icon-192.png", "32": "icon-192.png", "48": "icon-192.png" } },
 	"chromium": {
 		"background": { "service_worker": "background.js" },
 		"web_accessible_resources": [{ "resources": ["frame.html", "assets/*"], "matches": ["<all_urls>"], "use_dynamic_url": true }],

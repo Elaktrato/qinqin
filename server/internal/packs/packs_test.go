@@ -51,6 +51,15 @@ func coursePack(t *testing.T) pack.Pack {
 	return buildPack(t, "course", "es-course", "Spanish course", "CC-BY-4.0", "course-json", map[string]string{"course.json": esCourse})
 }
 
+// esOrigins is a small origins.jsonl in the format of docs/contracts/origins/ (#230).
+const esOrigins = `{"char":"日","kind":"pictogram","text":"Pictogram (象形) – the sun."}
+{"char":"林","kind":"ideogrammic-compound","components":[{"char":"木","role":"part","gloss":"tree"},{"char":"木","role":"part","gloss":"tree"}],"text":"Ideogrammic compound: 木 + 木."}
+`
+
+func originsPack(t *testing.T) pack.Pack {
+	return buildPack(t, "origins", "es-origins", "Character origins", "CC BY-SA 4.0", "origins-jsonl", map[string]string{"origins.jsonl": esOrigins})
+}
+
 func dictPack(t *testing.T) pack.Pack {
 	return buildPack(t, "dictionary", "es-test", "Zeta dictionary", "CC0-1.0", "json", map[string]string{"dictionary.json": esDict})
 }

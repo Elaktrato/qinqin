@@ -5,6 +5,7 @@
 import type { SentencePack } from '$lib/api/packs';
 import type { ThemePack } from '$lib/api/themes';
 import type { ComponentPack, LemmaPack, StrokePack } from '$lib/api/types';
+import type { OriginPack } from '$lib/api/origins';
 import type { FontList } from '$lib/api/fonts';
 import { t } from '$lib/i18n';
 import { licenseUrl } from '$lib/sources/licenses';
@@ -64,6 +65,26 @@ export function componentsSection(list: ComponentPack[], error: string): { show:
 export function lemmaSection(list: LemmaPack[], error: string): { show: boolean; table: PackTable } {
 	const table = packTable(
 		'lemma',
+		list.map((p, i) => ({
+			id: i,
+			name: p.name,
+			language: p.language,
+			version: p.version,
+			license: p.license,
+			attribution: p.attribution,
+			notice: p.notice
+		}))
+	);
+	return { show: error !== '' || list.length > 0, table };
+}
+
+/**
+ * originsSection is the Sources page's "Character origins" block (#230): the table of GET /api/origin-packs with
+ * each pack's notice. It shows only while a pack is installed, or on a load error (so the retry is reachable).
+ */
+export function originsSection(list: OriginPack[], error: string): { show: boolean; table: PackTable } {
+	const table = packTable(
+		'origins',
 		list.map((p, i) => ({
 			id: i,
 			name: p.name,

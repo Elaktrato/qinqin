@@ -573,3 +573,55 @@ native-German teacher agents (R1, R2). Applied (builder's decisions):
 - Fixed before the review: `error.backupRequired` said „ohne zu aktualisieren“ (not to update at all); now „ohne
   Sicherung zu aktualisieren“.
 - Glossary: a section „Updates from Settings (#153, #155)“.
+
+## Upload intake (2026-12-01, #324)
+
+One new key, `apiError.uploadTimeout` (an upload stopped for taking too long), read by two native-German teacher
+agents. Both kept „Der Upload hat zu lange gedauert und wurde abgebrochen. Versuch es mit einer schnelleren
+Verbindung noch einmal.“ (glossary „der Upload“, the catalogue's „Versuch es … noch einmal“; plain „Verbindung“
+reads as the device's network link). Nothing changed.
+
+## Character origins (2026-12-01, #230)
+
+The 21 new keys of the character origin (`entry.origin.*`, `sources.origins.*`, `sources.error.origins`,
+`packs.type.origins`, `packs.uninstall.origins`), read by two native-German teacher agents (R1, R2). Applied:
+
+- Both, should-fix: `kind.ideogrammicCompound` „Zusammengesetztes Ideogramm“ and `kind.phonoSemanticCompound`
+  „Laut-Bedeutungs-Zeichen“ (the German terms name a kind of Zeichen, not a „Zusammensetzung“; the latter mirrors the
+  role labels Laut / Bedeutung); `packs.uninstall.origins` (no plural „Zeichenherkünfte“, „bleiben erhalten“, „die
+  mitgelieferten Pakete neu“); `sources.origins.notice` („Jede Erklärung … verlinkt auf …“, R1's form).
+- Both, nit: `otherLanguage` „Aus dem Wiktionary-Eintrag, Abschnitt {language}.“ (not readable as the entry for the
+  word „Chinesisch“, and no declension of the placeholder).
+- Decided: `kind.phoneticLoan` „Lehnzeichen“ (R1; R2 offered „Lautentlehnung“ as a nit): it names a kind of character
+  like the others. `shownFor` „Gezeigt wird die Herkunft der Form {char}.“ (R1's clearer form over R2's „Bezieht sich
+  auf …“). `role.part` stays „Teil“ (R2: „Bestandteil“ is too long for the small label; R1's nit not applied).
+- Glossary: the six categories, the roles, Zeichenherkunft without a plural.
+
+## Browser add-on toolbar panel (2026-12-01, #372)
+
+The 21 new keys of the add-on's toolbar panel (`reader.addon.popup.*`), read by two native-German teacher agents (R1,
+R2) with the screen described and the glossary. Applied:
+
+- Agreed by both: `notSetUp.missing` with the full imperative „wähle einen Arbeitsbereich aus“ (glossary „Wähle …“;
+  R2's „auswählen“ for a select); `unreachable`: no trailing „ebenfalls“.
+- Both R1 and the Japanese reviewers found the English of `unreachable` indirect ("Lookups need the server too"): the
+  English is now "Lookups won't work until it can be reached.", and the German takes R1's matching sentence
+  („Nachschlagen funktioniert erst wieder, wenn der Server erreichbar ist.“).
+- R1 only: `notSetUp.token` „ein neues Token ein“ (the bare „ein neues ein“ stalls the reader).
+- Not applied: R1's optional „am Mac“ for `hint.alt` (R2: OK as „auf dem Mac“).
+- Glossary: a section „Browser add-on toolbar panel (#372)“.
+
+## Vertical Japanese in the photo import (2026-12-01, #152)
+
+The 3 new keys `journal.photo.vertical`, `journal.photo.verticalNote`, `journal.photo.verticalMissing` and the changed
+`journal.credit.tesseract` (adds `jpn_vert`), read by two native-German teacher agents (A, B). Applied (builder's
+decisions):
+
+- `journal.photo.vertical` (B; A: OK): „Senkrecht geschriebenes Japanisch“ — the writing is vertical, not the language.
+- `journal.photo.verticalNote` (B; A: OK): „… kommt mit beiden Schreibrichtungen zurecht.“ — bare „Richtungen“ could
+  read as top-down and right-left.
+- `journal.photo.verticalMissing` (both: „Lies das Foto mit KI“ is off): „Dieser Server hat kein Modell für senkrecht
+  geschriebenes Japanisch. Lass die Seite mit KI lesen oder tippe den Eintrag selbst ab.“ (A's „Lass … lesen“, B's
+  „die Seite“).
+- `journal.credit.tesseract` (both; B optional): „…; es wird nichts weitergegeben.“ instead of the word-for-word
+  „nichts wird irgendwohin gesendet“.

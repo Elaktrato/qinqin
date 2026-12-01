@@ -571,3 +571,56 @@ native-Japanese teacher agents (R1, R2). Applied (builder's decisions):
   (R1); `testOk` past tense (R2); `apiError.updateUnavailable` 現在 (R2).
 - Checked: `blocked.checkDisabled` quotes 「新しいリリースを確認」, which is `admin.update.enabled` in ja.json.
 - Glossary: a section „Updates from Settings (#153, #155)“.
+
+## Upload intake (2026-12-01, #324)
+
+One new key, `apiError.uploadTimeout` (an upload stopped for taking too long), read by two native-Japanese teacher
+agents. Both kept 「アップロードに時間がかかりすぎたため、中止しました。」 (中止, not 中断: nothing resumes). For the
+second sentence one proposed 「通信環境のよい場所でもう一度お試しください。」, the other kept 「より速い回線で…」
+because 「場所」 suggests moving when switching from mobile data to Wi‑Fi is enough. Kept 「より速い回線でもう一度
+お試しください。」 (the builder's decision, for that reason).
+
+## Character origins (2026-12-01, #230)
+
+The 21 new keys of the character origin (`entry.origin.*`, `sources.origins.*`, `sources.error.origins`,
+`packs.type.origins`, `packs.uninstall.origins`), read by two native-Japanese teacher agents (R1, R2). Applied:
+
+- Both: the role labels as the dictionary set 意符 / 音符 / 部品 (R2 should-fix for all three, R1 should-fix for 部品 and
+  nits for the others: a bare 音 reads as 音読み, 部分 is vague); `shownFor` 「別の字体である{char}の字源を表示しています。」
+  (R2's form: the learner must see why another character's origin is shown); `packs.uninstall.origins` starts with
+  このパックの.
+- R1, nit: `parts` 部品, the same word as the role label and the anatomy aid.
+- Decided: `kind.simplified` 「簡略化された字形」 (R1) over 簡体字 (R2's nit, which R2 itself limited to Chinese-only
+  labels): the record is also shown on Japanese kanji. `otherLanguage` 「Wiktionaryの{language}の項目による説明です。」
+  (R2's nit; {language} is the localised language name, 中国語).
+- Kept: the bare category names 象形 / 指事 / 会意 / 形声 / 仮借 / 転注 (both ok; R1 notes school uses 〜文字, but the
+  bare forms read well under 字源).
+- Glossary: the categories, the role set, 別の字体.
+
+## Browser add-on toolbar panel (2026-12-01, #372)
+
+The 21 new keys of the add-on's toolbar panel (`reader.addon.popup.*`), read by two native-Japanese teacher agents
+(R1, R2) with the screen described and the glossary. Applied:
+
+- Agreed by both: `switch` 「辞書引き」 (単語を調べる reads as an action button, not a toggle's name; it pairs with
+  オン／オフ and `hint.off`); `checking` 〜中… (「確認中…」, the glossary's status-line rule); the four hints without
+  「その単語を」 (redundant, and the panel is narrow); `search.hint` names the page that opens (検索ページ, R1's word;
+  R2 検索画面); `unreachable` 「辞書引きにもサーバーへの接続が必要です。」 (the connection is what is missing).
+- R2 only, both backed by the glossary: お使いのサーバー for "your server" (`checking`, `notSetUp.*`, `search.hint`,
+  `unreachable`) and 「設定」で for "in the settings" (the panel's Settings button); `unreachable` 一覧 for "listed".
+- Both flagged the English of `unreachable` as indirect: it now says lookups won't work until the server can be
+  reached; the Japanese they proposed already says so.
+- Not applied: R2's question whether `notSetUp.missing` should ask to choose a workspace (it stays: the panel shows
+  this state also when the token has no workspace, and the options page saves only with a workspace).
+- Glossary: a section 「Browser add-on toolbar panel (#372)」.
+
+## Vertical Japanese in the photo import (2026-12-01, #152)
+
+The 3 new keys `journal.photo.vertical`, `journal.photo.verticalNote`, `journal.photo.verticalMissing` and the changed
+`journal.credit.tesseract` (adds `jpn_vert`), read by two native-Japanese teacher agents (A, B). Both: OK for
+`journal.photo.vertical` (縦書きの日本語) and the credit. Applied (builder's decisions):
+
+- `journal.photo.verticalNote` (both: 選びます fits picking an option, not a checkbox): 「…読み取るときにチェックを入れます。」
+  (B's form; A suggested 使います). Kept 「上から下へ、右から左へ」 (B: fine; A would drop the first へ).
+- `journal.photo.verticalMissing` (both: 「縦書きの日本語のモデル」 stacks の): 「縦書き日本語用のモデルがありません。」 (B's form;
+  A suggested 縦書き日本語のモデル).

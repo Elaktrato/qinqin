@@ -183,9 +183,8 @@ func (s *server) handleAudioClip(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	h := w.Header()
-	h.Set("Content-Type", audio.ContentType(ext))
+	setFileHeaders(h, audio.ContentType(ext))
 	h.Set("Cache-Control", "private, max-age=31536000, immutable")
-	h.Set("X-Content-Type-Options", "nosniff")
 	h.Set("ETag", `"`+sha+`"`)
 	serveContent(w, r, info.ModTime(), f)
 }

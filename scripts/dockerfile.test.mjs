@@ -103,3 +103,23 @@ test('the pictures stay out of the binary and the web build (#216)', () => {
 	);
 	assert.deepEqual(embeds, [], 'no go:embed of a picture');
 });
+
+// Vertical Japanese OCR (#152): jpn_vert is fetched in its own stage, pinned, follows WITH_OCR
+// (3.0 MB, under the owner's 20 MB line for a build argument of its own) and must be listed by
+// tesseract in the runtime image.
+test('the image installs the vertical Japanese model with the OCR (#152)', () => {
+	const df = readFileSync(join(root, 'Dockerfile'), 'utf8');
+	const parts = df.split(/^FROM /m).filter((p) => /^\S+ AS tessdata\b/.test(p));
+	assert.equal(parts.length, 1, 'stage tessdata exists');
+	assert.match(parts[0], /^ARG WITH_OCR=1$/m);
+	assert.match(parts[0], /if \[ "\$WITH_OCR" = "1" \]; then sh \/src\/scripts\/fetch-tessdata-vert\.sh \/out; fi/);
+	assert.match(df, /--mount=type=bind,from=tessdata,source=\/out,target=\/tmp\/tessdata-vert/);
+	assert.match(df, /tesseract --list-langs 2>&1 \| grep -qx jpn_vert/);
+	assert.doesNotMatch(df, /ARG WITH_OCR_VERT/, 'no build argument of its own under 20 MB');
+	const script = readFileSync(join(root, 'scripts/fetch-tessdata-vert.sh'), 'utf8');
+	assert.match(script, /COMMIT=\$\{TESSDATA_COMMIT:-[0-9a-f]{40}\}/);
+	assert.match(script, /VERT_SHA256=\$\{TESSDATA_VERT_SHA256:-[0-9a-f]{64}\}/);
+	assert.match(script, /LICENSE_SHA256=\$\{TESSDATA_LICENSE_SHA256:-[0-9a-f]{64}\}/);
+	const wf = readFileSync(join(root, '.github/workflows/build.yml'), 'utf8');
+	assert.match(wf, /apt-get install -y tesseract-ocr tesseract-ocr-jpn-vert/);
+});

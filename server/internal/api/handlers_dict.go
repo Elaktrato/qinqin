@@ -3,7 +3,6 @@ package api
 import (
 	"errors"
 	"fmt"
-	"io"
 	"log"
 	"net/http"
 	"os"
@@ -13,13 +12,10 @@ import (
 	"strings"
 
 	"qinqin/internal/dict"
+	"qinqin/internal/intake"
 	"qinqin/internal/pack"
 	"qinqin/internal/packs"
 )
-
-// maxPackMemory bounds the bytes of an uploaded pack held in memory
-// before the rest spills to a temp file.
-const maxPackMemory = 32 << 20
 
 // packSlug matches the manifest ids and versions usable as directory
 // names under <data>/packs/: one path component, no separators, no
@@ -73,48 +69,39 @@ func (s *server) handleInstallDictionary(w http.ResponseWriter, r *http.Request)
 	if u == nil {
 		return
 	}
-	r.Body = http.MaxBytesReader(w, r.Body, maxPackUpload+1<<20)
-	if err := r.ParseMultipartForm(maxPackMemory); err != nil {
-		var tooBig *http.MaxBytesError
-		if errors.As(err, &tooBig) {
-			writeError(w, http.StatusRequestEntityTooLarge, "too_large", tooLargeMessage)
-			return
-		}
-		writeError(w, http.StatusBadRequest, "bad_request", "Multipart form with a pack zip required.")
-		return
-	}
-	defer r.MultipartForm.RemoveAll()
-	file, header, err := r.FormFile("pack")
-	if err != nil {
-		writeError(w, http.StatusBadRequest, "bad_request", "Multipart field \"pack\" with the pack zip required.")
-		return
-	}
-	defer file.Close()
-
 	packsDir := filepath.Join(s.dataDir, "packs")
 	if err := os.MkdirAll(packsDir, 0o755); err != nil {
 		writeInternal(w, r)
 		return
 	}
 	// The extraction stages inside packsDir, so moving the pack into its
-	// installed place is a same-directory rename.
+	// installed place is a same-directory rename; the zip waits beside it
+	// (both swept as .stage-* when a crash leaves them).
 	stage, err := os.MkdirTemp(packsDir, ".stage-")
 	if err != nil {
 		writeInternal(w, r)
 		return
 	}
+	zipPath := stage + ".zip"
 	defer func() {
+		os.Remove(zipPath)
 		if stage != "" {
 			os.RemoveAll(stage)
 		}
 	}()
-	ra, ok := file.(io.ReaderAt)
-	if !ok || header.Size > maxPackUpload {
-		writeError(w, http.StatusRequestEntityTooLarge, "too_large", tooLargeMessage)
+	up, err := intake.Receive(w, r, intake.Dictionary, zipPath)
+	if err != nil {
+		writeUploadError(w, r, err)
 		return
 	}
+	zf, err := os.Open(up.Path)
+	if err != nil {
+		writeInternal(w, r)
+		return
+	}
+	defer zf.Close()
 	// A failure that is not the pack's (a full disk) is 500 internal.
-	if err := pack.ExtractZipAt(ra, header.Size, stage, pack.DefaultZipLimits); err != nil {
+	if err := pack.ExtractZipAt(zf, up.Size, stage, pack.DefaultZipLimits); err != nil {
 		writePackError(w, r, err, stage, s.dataDir)
 		return
 	}
