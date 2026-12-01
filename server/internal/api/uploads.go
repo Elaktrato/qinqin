@@ -24,3 +24,12 @@ func writeUploadError(w http.ResponseWriter, r *http.Request, err error) {
 		writeInternal(w, r)
 	}
 }
+
+// formField is a small form field of an upload, or the URL query
+// parameter of that name (r.FormValue read both before #324).
+func formField(up *intake.Upload, r *http.Request, name string) string {
+	if v, ok := up.Fields[name]; ok {
+		return v
+	}
+	return r.URL.Query().Get(name)
+}

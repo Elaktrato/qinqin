@@ -19,6 +19,7 @@ import (
 	"unicode"
 	"unicode/utf8"
 
+	"qinqin/internal/intake"
 	"qinqin/internal/library"
 	"qinqin/internal/library/epub"
 )
@@ -151,6 +152,9 @@ func (im Importer) Import(ctx context.Context, in Input) (Result, error) {
 	if format == "" {
 		format = sniff(data)
 	}
+	if err := contentAgrees(in.Kind, format, data); err != nil {
+		return Result{}, err
+	}
 	res.Format = format
 	res.Source = sourceFor(in.Kind, format)
 	sum := sha256.Sum256(data)
@@ -205,6 +209,22 @@ func (im Importer) Import(ctx context.Context, in Input) (Result, error) {
 	}
 	res.Title = chooseTitle(in.Title, in.Kind, in.Filename, metaTitle, res.Chapters, isSubtitles(format))
 	return res, nil
+}
+
+// contentAgrees refuses content the format does not match (#324): the
+// content decides binary or text (intake.Sniff), the name or the page's
+// type only picks among the text formats. An epub must be a zip and a zip
+// must be an epub; any other binary content is refused; a paste is text.
+func contentAgrees(kind string, f Format, data []byte) error {
+	switch t := intake.Sniff(data); {
+	case t != intake.TypeText && t != intake.TypeZip:
+		return ErrUnsupported
+	case kind == KindPaste && t != intake.TypeText:
+		return ErrUnsupported
+	case (f == FormatEpub) != (t == intake.TypeZip):
+		return ErrUnsupported
+	}
+	return nil
 }
 
 func isSubtitles(f Format) bool { return f == FormatSRT || f == FormatVTT || f == FormatASS }

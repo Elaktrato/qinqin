@@ -9,6 +9,7 @@ import (
 	"testing"
 	"time"
 
+	"qinqin/internal/intake"
 	"qinqin/internal/library"
 	"qinqin/internal/library/epub"
 )
@@ -137,6 +138,12 @@ func TestParseDedupesSpine(t *testing.T) {
 }
 
 func TestParseManyTextTokensIsLinear(t *testing.T) {
+	// The chapter is far more repetitive than any text, over the archive
+	// ratio rule (#324): this test is about the parser, so the rule is
+	// lifted for it.
+	oldRatio := intake.EpubZip.MaxRatio
+	intake.EpubZip.MaxRatio = 1 << 20
+	t.Cleanup(func() { intake.EpubZip.MaxRatio = oldRatio })
 	const n = 200000
 	data := simple(t, "<p>"+strings.Repeat("x<b></b>", n)+"</p>")
 	type result struct {
