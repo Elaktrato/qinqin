@@ -2,8 +2,8 @@
 
 A personal access token lets your own scripts call the qinqin API without your password and without copying a
 web session into a file: a cron job that pushes study events, a reader export, a quick `curl` lookup. Create one
-in **Settings → Account → Access tokens**; creating one asks for your password again, and for a code from your authenticator app (or a recovery code) if you
-use one.
+in **Settings → Account → Access tokens**; creating one asks for your password again, and for a code from your
+authenticator app (or a recovery code) if you use one.
 
 **Treat a token like a password.** It acts as you, on your data, until it expires or you revoke it. Never paste
 it into a chat, a public repository or a shared script.
