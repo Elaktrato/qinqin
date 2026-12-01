@@ -33,6 +33,7 @@ The image ships these under `/opt/qinqin/packs` (source: `plugins/data/`):
 | 通用规范汉字表 (`tgh-chars`) | The 2013 standard characters list in three levels (3,500 / 3,000 / 1,605), derived from Unihan's `kTGH` | Unicode License v3 |
 | JLPT words (`jlpt-words`) | Approximate JLPT vocabulary levels ≈ N5 to ≈ N1 (9,989 words): Jonathan Waller's levels (tanos.co.uk, via OpenJLPT) for the words on his lists, a reviewed core list of N5/N4 textbook words, and qinqin's estimate for the rest | CC BY-SA 4.0 (Waller's levels CC BY, credit tanos.co.uk; the core list CC BY 4.0) |
 | JLPT kanji (`jlpt-kanji`) | Approximate N5–N1 kanji levels: Jonathan Waller's lists (tanos.co.uk, via OpenJLPT), the kanji he omits at the level of his easiest word written with them when that is N3 or harder (頃, 謎 …), the rest placed from KANJIDIC2 (one reviewed correction: 暑 N4) | CC BY-SA 4.0 (OpenJLPT, EDRDG; Waller's levels CC BY, credit tanos.co.uk) |
+| Short meanings (JLPT words, Waller via OpenJLPT) (`ja-glosses-openjlpt`) | Jonathan Waller's short English meaning of 7,811 JLPT words, shown first on Japanese cards and in the lookup popup, JMdict in full on the word page (#373) | CC BY-SA 4.0 (OpenJLPT); Waller's glosses CC BY, credit tanos.co.uk |
 | Spanish–English demo dictionary (`es-demo`) | A hand-written sample | CC0 1.0 |
 | Chinese grammar (HSK-aligned) (`zh-grammar`) | Grammar lessons ≈ HSK 1 to 7–9, written for qinqin; the HSK 3.0 syllabus grammar outline is used as a topic index only, no syllabus text is reproduced | CC BY 4.0 (the lessons) |
 | Japanese grammar (≈ JLPT levels) (`ja-grammar`) | Grammar lessons ≈ N5 to N1, written for qinqin; the choice and order of points are qinqin's own | CC BY 4.0 |
@@ -44,6 +45,7 @@ The dictionary files are redistributed **unmodified**; the Jiten list is a conve
 | Pack | Provides | Licence |
 |---|---|---|
 | Tatoeba example sentences, Mandarin (`zh-sentences-tatoeba`) | Sentences with an English translation and generated pinyin, filed under CC-CEDICT words | CC BY 2.0 FR; some sentences CC0 1.0; readings CC BY-SA 4.0 (CC-CEDICT) |
+| Word example sentences (OpenJLPT, Tatoeba) (`ja-sentences-openjlpt`) | 13,718 Tatoeba sentences, up to two per JLPT word as OpenJLPT picked them, each credited "Tatoeba #<id>" with a link to its page; OpenJLPT's furigana as the reading where it gives one (#373) | CC BY-SA 4.0 (OpenJLPT); the sentences CC BY 2.0 FR |
 | Tatoeba example sentences, Japanese (`ja-sentences-tatoeba`) | Sentences (including the Tanaka corpus) with an English translation and, where certain, generated kana, filed under JMdict words | CC BY 2.0 FR; some sentences CC0 1.0; readings CC BY-SA 4.0 (JMdict, EDRDG) |
 
 **Built into the image, not committed:**

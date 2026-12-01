@@ -51,6 +51,12 @@ An entry is one dictionary headword, either a **word** or a **character** (kanji
   are folded behind **Show n more meanings**, in the Reader's lookup they come after **Show more senses**, and lists
   that show one meaning (search results, Starter words, a word's characters) never pick them; the word page shows
   them all. A word whose only meaning is vulgar shows it, marked (docs/contracts/senses).
+- **A short meaning first for Japanese words** (#373). Words on the JLPT lists carry Jonathan Waller's short
+  English meaning (the *Short meanings (JLPT words, Waller via OpenJLPT)* dictionary): cards and the Reader's lookup
+  show it first, with JMdict's meanings behind **Show n more meanings** / **Show more senses**; the word page shows
+  every dictionary in full, JMdict included. A card that keeps another reading of the word shows JMdict as before.
+  Hiding the dictionary in a workspace ([Workspaces and languages](Workspaces-and-languages)) brings the full lookup
+  popup back.
 - **Surname, abbreviation and variant lines after the everyday meaning.** A CC-CEDICT line that starts "surname",
   "abbr. for", "variant of", "see", "used in", "(archaic)" or "(classical)", and a JMdict sense marked archaic,
   obsolete, rare, dated or a surname, comes after the everyday meanings everywhere: 书 is "book" before "abbr. for
