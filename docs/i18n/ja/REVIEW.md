@@ -471,6 +471,58 @@ native-Japanese teacher agents ("Sato", "Tanaka"). Applied (orchestrator's decis
   `noKey`, `openAi` (Sato): 「設定 → AI」.
 - Not applied: Sato's 「試聴」 for Listen (「試聴する」 kept); Tanaka's lede and storage variants (Sato's chosen).
 
+## Handwriting lookup (2026-12-01, #70)
+
+The 15 new keys of the handwriting lookup (`search.byDrawing`, `search.draw.*`, `search.handwriting.*`,
+`flashcards.dictation.write`), read by two native-Japanese teacher agents ("Sato", "Tanaka"). Applied (builder's
+decisions):
+
+- `search.handwriting.noMatch` (both, should-fix): 「候補がありません。一画も省かずに書いてみてください。」 — 候補 as
+  everywhere on the pad (Sato), 一画も省かずに (Tanaka; すべての画 can read as 画（え）, 最後の画まで would imply an order).
+- `search.handwriting.noData` (both, nit): 「…ため、手書き検索は使えません。」 (the feature noun of `unsupported`).
+- `search.handwriting.pad` (both, nit): 「手書きパッド：指、ペン、またはマウスで文字を書いてください」 (Tanaka's form).
+- `search.draw.intro` (Sato, nit): 「調べたい文字を手書きパッドに書いてください。…」.
+- Glossary: a section 「Handwriting lookup (#70)」 (手書き検索, 筆順データ, 候補, 消去／一画戻す, 手書きで入力, 一画も省かずに); the
+  dictation row now says the pad's own text uses 書く and only the card's action stays 入力 (Tanaka).
+- Not applied: nothing else was raised; the reviewers' prompts listed the strings by context without their key names
+  (a quoting slip), which the answers map back unambiguously.
+
+## Translation exercises (2026-12-01, #307)
+
+The 57 new keys of translation exercises (`practice.translation.*`, `activity.source.drill.translation.*`,
+`admin.delete.preview.translationExercises`), read by two native-Japanese teacher agents (R1, R2). Applied:
+
+- Agreed by both: 学習言語 instead of 学習中の言語 (`answerHint`, `description`, `intro`; 学習中 is the card state);
+  `answerHint` 「学習言語で入力してください。登録済みのAIキーを使って添削します。」; `answerLabel` 「自分の翻訳」 (as
+  `yourAnswer`); お使いのAI for "your own AI" (`description`, `aiNote`; ご自分の is not a glossary form); 復習 dropped
+  from `description` (a drill answer is no 復習: 「ここで再び出題されます」); mistake = 間違い (`mistakes` 「間違い#か所」,
+  `noMistakes`, `intro`); `level` 難易度 and `noneAi` 「…難易度を選んで、AIに文を作ってもらいましょう。」; `noneCourse`
+  「学習を始めたユニットの本文から…」; `original` 原文; `drill.askAi` (R1: 「翻訳し直してAIに添削してもらう」; もう一度 is
+  the Again button's); `drill.hint` with an object (「…訳例と見比べてください」, R1's 訳す); `waiting` 「応答に時間がかかっ
+  ています。もうしばらくお待ちください。」 (R1).
+- One reviewer: `check` 「AIに添削してもらう」 (R1: the learner does not correct), `drill.ask` 「次の文を翻訳してください。」
+  (R1: no colon after a full sentence), `drill.gradeLabel` 「できましたか？」 (R1: pairs with できた／まだ), `privacy` with
+  出題文 (R1), `source.ai` 「AI作成の文」 (R1), `corrections` 「添削結果」 (R2).
+- Glossary: the rows R2 proposed (翻訳練習, 訳例, 出題文, 原文, できた／まだ).
+
+## Search your own texts (2026-12-01, #308)
+
+The 18 new keys of the own-content search (`search.own.*`, `admin.delete.preview.searchIndex`), read by two
+native-Japanese teacher agents ("Sato", "Nakamura"). Applied (builder's decisions):
+
+- `admin.delete.preview.searchIndex` (Sato must-fix, Nakamura should-fix): 「日記・本・メモ・例文の検索用データ#件」 —
+  自分の read as the administrator's own texts in the admin dialog.
+- `search.own.searching` (both, should-fix): 「自分のテキストを検索中…」 (status lines use 〜中…).
+- `search.own.announce` (both, nit; Sato's form): 「自分のテキストで「{query}」の検索結果が#件見つかりました。」 — the
+  count is results, not occurrences; a full sentence with 。.
+- `search.own.filter` (both, nit; Nakamura's form): 「自分のテキストを種類で絞り込む」.
+- `search.own.hits` (Sato, nit): 「#か所で一致」.
+- `search.own.more`: 「もっと見る」, the wording of the reader's read-next list (both had passed 「さらに表示」).
+- `search.own.untitled` dropped: the journal's own 「無題の日記」 (`journal.untitled`) is used.
+- Glossary: 自分のテキスト, 件 / か所, 例文 for the filter, 〜を検索中….
+- Not applied: Sato's idea of 「自分の日記・本・メモ」 as the heading. テキスト is also the library's word for an
+  imported text, but the section's filters and group headings (日記・本・メモ・例文) say at once what it covers, and one
+  phrase is kept in every string (Nakamura).
 ## Upload intake (2026-12-01, #324)
 
 One new key, `apiError.uploadTimeout` (an upload stopped for taking too long), read by two native-Japanese teacher

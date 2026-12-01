@@ -10,6 +10,15 @@ On a wide screen the results stay on the left and the selected entry opens besid
 
 The filters are text options: **All**, **Words** and **Characters**, and **Level: any**, which opens a menu of **Any level** and each installed level scheme's levels. **Clear filters** appears only while a filter is set. When the list is cut at the cap the page says "Showing the first 50 results. Add more of the word or a filter to narrow them." If the workspace's language has no dictionary installed, or no level lists, a line above the results says so (administrators get a pointer to Settings → Data). You can also start a search from the box on the home page.
 
+## Search your own texts
+
+Under the dictionary's results the search page also looks through **your own texts** in the current workspace: your journal entries (title and text), the books and imported texts of your library (chapter titles and paragraphs), your notes on words, and your own sentences (the ones you added, saved from the reader or kept from the AI) of the workspace's language. Only your own texts are searched; nobody else's are ever shown.
+
+- **Matching** finds the query anywhere in a text, also inside a word (`习` finds `学习`). A kana or romaji query also searches the Japanese words it is the reading of (`たべる` finds `食べる`), and every form of a Japanese verb or adjective (`たべる` and `食べた` both find `食べます`, `食べない`, …); a pinyin query (with or without tones) also searches the Chinese words it spells (`xuexi` finds `学习`), and a word in characters finds its other script (`学习` finds `學習`). "Also searched for …" names the dictionary words that were added.
+- **Results** are grouped under Journal, Books, Notes and Sentences, with the count of each as a filter (**All** first). A result shows its title (the entry's, the book's, the word's), the line around the first match with every match marked, and "n matches" when there are more. It opens at its place: the journal entry, the reader at the paragraph (the match is marked there, as a saved sentence's place is), or the word's page; a sentence saved from a book opens at the place it was saved from. **Show more** loads the next 20.
+- **Freshness:** whatever you write, import or delete is searchable (or gone) with your next search. A note written on this device reaches the server with its next sync. Deleting a journal entry, book, note or sentence removes it from the index at once.
+- The search index is derived from your texts: it is not in the [download of your data](Your-data) and is built again after a restore. It costs the server about three to five times the indexed text on disk. The first start after the upgrade to v0.10.0 indexes everything that exists in the background.
+
 ## Find a character by radical or part
 
 In a Chinese or Japanese workspace, **By parts** next to the search field opens `/search/parts`, for a character you can see but cannot read or type (鯖, 锈).
@@ -20,6 +29,17 @@ In a Chinese or Japanese workspace, **By parts** next to the search field opens 
 - **Type a radical or part**: a typed 氵 picks radical 85; any other character is added as a part.
 
 Results are grouped by total stroke count, at most 300 at first (**Show all** shows the rest), and each links to its entry. The address keeps the selection (`/search/parts?r=85&p=口`), so a reload or a shared link shows the same list. A character entry links **All characters with this radical**, and a radical's own entry **Browse by stroke count**. The lookup needs no network beyond loading the character list once; it does not work offline.
+
+## Find a character by drawing it
+
+In a Chinese or Japanese workspace, **Draw a character** (the icon next to **By parts** in the search field) opens `/search/draw`. Write the character on the pad with a finger, a pen or the mouse; after every stroke the pad lists up to ten matching characters, and tapping one opens its entry (a character the dictionary does not have opens a search for it). **Undo stroke** takes the last stroke back, **Clear** starts over.
+
+- **Stroke order and direction don't matter**: the strokes are compared as a set (a stroke drawn backwards costs a little), and characters with about as many strokes as you drew rank first. Two strokes run together or a missing stroke usually still find the character among the first five.
+- **The candidates** are the characters of the stroke-order packs installed for the workspace's language (Chinese: the Hanzi Writer data, about 9,600 characters; Japanese: KanjiVG, kana included, where it is installed, else the shared Hanzi Writer data). Without a stroke pack the page says so.
+- The stroke shapes are loaded once per session (about 0.9 MB); the lookup itself runs on your device. It does not work offline.
+- **Dictation cards** have the same pad: **Write by hand** under the answer field opens it, and a tapped character is typed into the answer.
+
+For the rules (the shape encoding, the matcher and its constants) see the [handwriting contract](https://github.com/Elaktrato/qinqin/tree/develop/docs/contracts/handwriting).
 
 ## Entries
 

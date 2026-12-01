@@ -74,6 +74,7 @@ func canned(w http.ResponseWriter, auth, body string) bool {
 var (
 	entryRe   = regexp.MustCompile(`(?s)<entry_[0-9a-f]+>\n(.*?)\n</entry_[0-9a-f]+>`)
 	messageRe = regexp.MustCompile(`(?s)<message_[0-9a-f]+>\n(.*?)\n</message_[0-9a-f]+>`)
+	answerRe  = regexp.MustCompile(`(?s)<answer_[0-9a-f]+>\n(.*?)\n</answer_[0-9a-f]+>`)
 	wordRe    = regexp.MustCompile(`<word_[0-9a-f]+>\n([^\n]*)\n`)
 )
 
@@ -104,6 +105,17 @@ func CannedText(system, user string) string {
 			map[string]any{"text": "我每天" + word + "。", "reading": "wǒ měitiān …", "translation": "Every day (fake)."},
 			map[string]any{"text": word + "很好。", "reading": "… hěn hǎo", "translation": "It is good (fake)."},
 		}})
+		return string(b)
+	case strings.Contains(system, "You check a language learner's translation"):
+		quote := firstRunes(answerRe, user)
+		anns := []any{}
+		if quote != "" {
+			anns = append(anns, map[string]any{"quote": quote, "context_before": "", "correction": quote + "X", "explanation": "Fake explanation", "category": "grammar", "kind": "mistake"})
+		}
+		b, _ := json.Marshal(map[string]any{"annotations": anns, "summary": "Fake summary", "translations": []string{"我很好。"}})
+		return string(b)
+	case strings.Contains(system, "You write sentences for a language learner to translate"):
+		b, _ := json.Marshal(map[string]any{"sentences": []string{"I am well (fake).", "It is raining (fake)."}})
 		return string(b)
 	case strings.Contains(system, "follow-up question about a correction"):
 		b, _ := json.Marshal(map[string]any{"answer": "A follow-up answer (fake).", "original_ok": false})

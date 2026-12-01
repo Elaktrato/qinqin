@@ -7,6 +7,8 @@
 	import { onMount } from 'svelte';
 	import ReadingTable from '$lib/features/flashcards/cards/ReadingTable.svelte';
 	import PlayButton from '$lib/components/PlayButton.svelte';
+	import HandwritingInput from '$lib/components/HandwritingInput.svelte';
+	import { usesHan } from '$lib/languages';
 	import Button from '$lib/ui/Button.svelte';
 	import Field from '$lib/ui/Field.svelte';
 	import Icon from '$lib/ui/Icon.svelte';
@@ -75,6 +77,19 @@
 	const otherRate = $derived(settings.slow ? 1 : DICTATION_SLOW);
 
 	let typed = $state('');
+	// Write instead of type (#70): the handwriting pad; a chosen character is typed into the field.
+	let writing = $state(false);
+	const canWrite = $derived(usesHan(language));
+
+	function toggleWriting(): void {
+		writing = !writing;
+		// The pad replaces the on-screen keyboard on a phone.
+		if (writing) field?.blur();
+	}
+
+	function written(char: string): void {
+		typed += char;
+	}
 	let field = $state<HTMLInputElement | HTMLTextAreaElement>();
 	/** Plays before the answer, the automatic first one included (dictation.json `replays`). */
 	let plays = $state(0);
@@ -217,6 +232,14 @@
 				onfocus={keepInView}
 			/>
 		</div>
+		{#if !revealed && canWrite}
+			<div class="write">
+				<Button aria-pressed={writing} onclick={toggleWriting} data-testid="dictation-write">{t('flashcards.dictation.write')}</Button>
+				{#if writing}
+					<HandwritingInput {language} onpick={written} limit={8} />
+				{/if}
+			</div>
+		{/if}
 	{/if}
 	{#if !revealed}
 		<HintControl />
@@ -280,6 +303,12 @@
 {/if}
 
 <style>
+	.write {
+		display: grid;
+		gap: var(--space-2);
+		justify-items: center;
+		width: 100%;
+	}
 	.front {
 		display: grid;
 		gap: var(--space-2);

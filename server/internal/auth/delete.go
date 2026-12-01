@@ -58,6 +58,7 @@ type UserTable struct {
 const (
 	skipSecurity = "security or account data: never part of a personal export"
 	skipDraft    = "temporary drafts"
+	skipIndex    = "a derived search index, rebuilt from the content"
 )
 
 // userTables lists every table whose rows are REMOVED with the user.
@@ -119,6 +120,12 @@ var userTables = []UserTable{
 	{Name: "journal_messages", Columns: []string{"user_id", "workspace_id"}, Statements: []string{`DELETE FROM journal_messages WHERE user_id = ?1`}, Export: ExportRows, Restore: RestoreReplace},
 	// The follow-up questions about corrections (migration 062, #298): one keyed document per entry or conversation.
 	{Name: "journal_followups", Columns: []string{"user_id", "workspace_id"}, Statements: []string{`DELETE FROM journal_followups WHERE user_id = ?1`}, Export: ExportRows, Restore: RestoreReplace},
+	// Translation exercises (migration 067, #307): one keyed document per exercise
+	// (journal:exercise:<id>); the AI prompt drafts are temporary.
+	{Name: "translation_exercises", Columns: []string{"user_id", "workspace_id"}, Statements: []string{`DELETE FROM translation_exercises WHERE user_id = ?1`},
+		PreviewKey: "translationExercises", Count: `SELECT COUNT(*) FROM translation_exercises WHERE user_id = ?1`, Export: ExportRows, Restore: RestoreReplace},
+	{Name: "translation_prompt_drafts", Columns: []string{"user_id", "workspace_id"}, Statements: []string{`DELETE FROM translation_prompt_drafts WHERE user_id = ?1`},
+		Export: ExportSkip, ExportReason: skipDraft, Restore: RestoreDrop},
 	// The profile picture (#189, migration 050): its row here, its files in
 	// <data>/avatars/<id> (UserDirs). A personal export carries the picture as
 	// account/avatar.jpg; a restore replaces it.
@@ -145,6 +152,15 @@ var userTables = []UserTable{
 	{Name: "ai_speech_clips", Columns: []string{"user_id"}, Statements: []string{`DELETE FROM ai_speech_clips WHERE user_id = ?1`},
 		PreviewKey: "aiAudio", Count: `SELECT COUNT(*) FROM ai_speech_clips WHERE user_id = ?1`,
 		Export: ExportSkip, ExportReason: "a cache of generated audio, made again on demand", Restore: RestoreKeep},
+	// Search own content (#308, migration 065): a derived index of the journal,
+	// the books, the notes and the own sentences, and its queue. Never exported
+	// (rebuilt from the content); a restore drops it before the archive's rows
+	// go in, whose triggers queue them again.
+	{Name: "search_docs", Columns: []string{"user_id", "workspace_id"}, Statements: []string{`DELETE FROM search_docs WHERE user_id = ?1`},
+		PreviewKey: "searchIndex", Count: `SELECT COUNT(*) FROM search_docs WHERE user_id = ?1`,
+		Export: ExportSkip, ExportReason: skipIndex, Restore: RestoreDrop},
+	{Name: "search_dirty", Columns: []string{"user_id", "workspace_id"}, Statements: []string{`DELETE FROM search_dirty WHERE user_id = ?1`},
+		Export: ExportSkip, ExportReason: skipIndex, Restore: RestoreDrop},
 	{Name: "sessions", Columns: []string{"user_id"}, Statements: []string{`DELETE FROM sessions WHERE user_id = ?1`},
 		PreviewKey: "sessions", Count: `SELECT COUNT(*) FROM sessions WHERE user_id = ?1`, Export: ExportSkip, ExportReason: skipSecurity, Restore: RestoreKeep},
 	// Personal access tokens (only their hashes are stored): never exported,
@@ -214,8 +230,10 @@ type Preview struct {
 	ExampleReports       int `json:"exampleReports"`
 	PictureReports       int `json:"pictureReports"`
 	AccessTokens         int `json:"accessTokens"`
-	Avatar               int `json:"avatar"`  // 1 when the user has a profile picture
-	AIAudio              int `json:"aiAudio"` // the clips of AI voices (#301)
+	Avatar               int `json:"avatar"`               // 1 when the user has a profile picture
+	AIAudio              int `json:"aiAudio"`              // the clips of AI voices (#301)
+	TranslationExercises int `json:"translationExercises"` // #307
+	SearchIndex          int `json:"searchIndex"`          // the indexed pieces of search own content (#308)
 }
 
 // DeletionPreview counts what DeleteUser would remove, from the same
@@ -230,7 +248,8 @@ func DeletionPreview(ctx context.Context, sqlDB *sql.DB, id int64) (Preview, err
 	var p Preview
 	fields := map[string]*int{"workspaces": &p.Workspaces, "studyEvents": &p.StudyEvents, "keyedRows": &p.KeyedRows, "cards": &p.Cards,
 		"books": &p.Books, "journalEntries": &p.JournalEntries, "journalConversations": &p.JournalConversations, "journalPhotos": &p.JournalPhotos, "aiKeys": &p.AIKeys, "sessions": &p.Sessions,
-		"overlays": &p.Overlays, "sentences": &p.Sentences, "exampleReports": &p.ExampleReports, "pictureReports": &p.PictureReports, "accessTokens": &p.AccessTokens, "avatar": &p.Avatar, "aiAudio": &p.AIAudio}
+		"overlays": &p.Overlays, "sentences": &p.Sentences, "exampleReports": &p.ExampleReports, "pictureReports": &p.PictureReports, "accessTokens": &p.AccessTokens, "avatar": &p.Avatar, "aiAudio": &p.AIAudio,
+		"translationExercises": &p.TranslationExercises, "searchIndex": &p.SearchIndex}
 	for _, t := range userTables {
 		if t.PreviewKey == "" {
 			continue

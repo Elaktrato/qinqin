@@ -12,6 +12,7 @@
 	import { drillSummary, roundOf, weakestRound } from './overview';
 	import PracticeList from './PracticeList.svelte';
 	import RoundView from './RoundView.svelte';
+	import TranslationArea from './translation/TranslationArea.svelte';
 	import { parsePracticeRoute, practiceHref } from './route';
 	import type { DrillAnswerInput, RoundEntry } from './types';
 
@@ -29,12 +30,15 @@
 	let generation = $state(0);
 	let seq = 0;
 
+	// The translation pages (#307) load their own data.
+	const translationView = $derived(route.view === 'translate' || route.view === 'exercise');
+
 	$effect(() => {
 		const ws = workspace;
 		const list = drills;
 		void rest;
 		void generation;
-		if (ws === null) return;
+		if (ws === null || translationView) return;
 		const mine = ++seq;
 		data = null;
 		error = '';
@@ -86,7 +90,9 @@
 				: (drill?.title ?? '')
 	);
 
-	setFrameTitle(() => (route.view === 'list' ? t('practice.title') : roundTitle || t('practice.title')));
+	setFrameTitle(() =>
+		translationView ? t('practice.translation.pageTitle') : route.view === 'list' ? t('practice.title') : roundTitle || t('practice.title')
+	);
 
 	async function record(entry: RoundEntry, answer: DrillAnswerInput): Promise<boolean> {
 		const ws = workspace;
@@ -98,13 +104,15 @@
 </script>
 
 <svelte:head>
-	<title>{pageTitle(route.view === 'list' ? '' : roundTitle, t('practice.title'))}</title>
+	<title>{pageTitle(translationView ? t('practice.translation.pageTitle') : route.view === 'list' ? '' : roundTitle, t('practice.title'))}</title>
 </svelte:head>
 
 <div class="page-body practice">
 	{#if workspace === null}
 		<h1>{t('practice.title')}</h1>
 		<p>{t('practice.chooseWorkspace')}</p>
+	{:else if route.view === 'translate' || route.view === 'exercise'}
+		<TranslationArea {workspace} exerciseId={route.view === 'exercise' ? route.id : null} />
 	{:else if error}
 		<h1>{t('practice.title')}</h1>
 		<p class="error" role="alert">{error}</p>
