@@ -337,3 +337,17 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font/licence names stay as they are. Pu
 | Clear / Undo stroke (writing pad) | 消去 / 一画戻す | as the Microsoft IME 手書きパッド |
 | Write by hand (dictation card) | 手書きで入力 | the card's action is 入力; not 手書きカード |
 | write every stroke | 一画も省かずに | not すべての画 (reads as 画（え）); not 最後の画まで (implies an order) |
+| translation exercise (#307) / the translation drill | 翻訳練習 / 翻訳 | |
+| model translations | 訳例 | |
+| the sentence to translate / original sentence | 出題文 / 原文 | |
+| I had it / Not yet (self-grading) | できた / まだ | deliberately not 正解／もう一度 (もう一度 is the Again button) |
+| the language you study | 学習言語 | never 学習中の言語 (学習中 is the card state) |
+
+## Search your own texts (#308)
+
+| English | Japanese | Note |
+|---|---|---|
+| your own texts (journal, books, notes, own sentences) | 自分のテキスト | one phrase in every string; the deletion line names the sources (日記・本・メモ・例文) instead, as it also shows in the admin dialog |
+| result / match (occurrence) | 件 / か所 | 「検索結果が#件」 for results, 「#か所で一致」 for occurrences in one result |
+| sentences (filter) | 例文 | not 自作の例文: the group holds saved and kept AI sentences too |
+| Searching… (status) | 〜を検索中… | status lines use 〜中… |

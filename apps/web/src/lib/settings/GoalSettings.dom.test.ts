@@ -232,7 +232,9 @@ describe('GoalSettings', () => {
 			'Reading',
 			'Script practice',
 			// The registered drills (#180).
-			'Tone pairs'
+			'Tone pairs',
+			// Translation exercises (#307).
+			'Translation'
 		]);
 		expect(screen.getByText(/Could not load the activity list/)).toBeTruthy();
 		vi.mocked(fetchActivity).mockResolvedValue({ from: today, to: today, timeZone: 'UTC', sources: SOURCES, cells: [] });

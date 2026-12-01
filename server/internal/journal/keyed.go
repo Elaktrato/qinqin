@@ -20,6 +20,8 @@ import (
 //	journal:conversation:<id>  a conversation with its messages
 //	journal:followups:entry:<entryId>        the follow-ups of an entry's review
 //	journal:followups:conversation:<id>      the follow-ups of a conversation
+//	journal:exercise:<id>      a translation exercise (#307)
+//	journal:followups:exercise:<id>          the follow-ups of an exercise
 const KeyPrefix = "journal:"
 
 const (
@@ -29,6 +31,7 @@ const (
 	settingsKey     = KeyPrefix + "settings"
 	conversationKey = KeyPrefix + "conversation:"
 	followupsKey    = KeyPrefix + "followups:"
+	exerciseKey     = KeyPrefix + "exercise:"
 )
 
 // IsKeyed reports whether a backup row key is a journal document.
@@ -44,14 +47,16 @@ type KeyedDoc struct {
 
 // EachKeyed streams every journal document of the user in its keyed form:
 // per workspace the entries, then their reviews, the topic ideas, the
-// settings, the conversations and the follow-ups (a restore needs an entry
-// before its review, and both before their follow-ups).
+// settings, the conversations, the translation exercises and the follow-ups
+// (a restore needs an entry before its review, and both before their
+// follow-ups).
 func EachKeyed(ctx context.Context, q Querier, userID int64, fn func(KeyedDoc) error) error {
 	rows, err := q.QueryContext(ctx, `SELECT DISTINCT workspace_id FROM (
 		SELECT workspace_id FROM journal_entries WHERE user_id = ?1
 		UNION SELECT workspace_id FROM journal_suggestions WHERE user_id = ?1
 		UNION SELECT workspace_id FROM journal_settings WHERE user_id = ?1
-		UNION SELECT workspace_id FROM journal_conversations WHERE user_id = ?1) ORDER BY workspace_id`, userID)
+		UNION SELECT workspace_id FROM journal_conversations WHERE user_id = ?1
+		UNION SELECT workspace_id FROM translation_exercises WHERE user_id = ?1) ORDER BY workspace_id`, userID)
 	if err != nil {
 		return fmt.Errorf("journal: keyed workspaces: %w", err)
 	}
@@ -136,6 +141,17 @@ func EachKeyed(ctx context.Context, q Querier, userID int64, fn func(KeyedDoc) e
 				return err
 			}
 		}
+		exercises, err := ListExercises(ctx, q, userID, ws)
+		if err != nil {
+			return err
+		}
+		for i := len(exercises) - 1; i >= 0; i-- { // oldest first
+			e := exercises[i]
+			e.CreatedAt = stampOr(e.CreatedAt, stampNow())
+			if err := emit(ws, exerciseKey+e.ID, e, e.CreatedAt); err != nil {
+				return err
+			}
+		}
 		sources, err := eachStoredFollowups(ctx, q, userID, ws)
 		if err != nil {
 			return err
@@ -203,6 +219,12 @@ func RestoreKeyed(ctx context.Context, q Querier, userID, ws int64, key string, 
 			return false, nil
 		}
 		return restoreConversation(ctx, q, userID, ws, c)
+	case strings.HasPrefix(key, exerciseKey):
+		var e Exercise
+		if json.Unmarshal(data, &e) != nil || e.ID != strings.TrimPrefix(key, exerciseKey) {
+			return false, nil
+		}
+		return restoreExercise(ctx, q, userID, ws, e)
 	case strings.HasPrefix(key, followupsKey):
 		source, id, ok := strings.Cut(strings.TrimPrefix(key, followupsKey), ":")
 		var doc Followups

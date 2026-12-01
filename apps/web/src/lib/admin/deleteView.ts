@@ -14,11 +14,13 @@ const LINES: [keyof DeletionPreview, MessageKey][] = [
 	['journalEntries', 'admin.delete.preview.journalEntries'],
 	['journalConversations', 'admin.delete.preview.journalConversations'],
 	['journalPhotos', 'admin.delete.preview.journalPhotos'],
+	['translationExercises', 'admin.delete.preview.translationExercises'],
 	['aiKeys', 'admin.delete.preview.aiKeys'],
 	['sessions', 'admin.delete.preview.sessions'],
 	['accessTokens', 'admin.delete.preview.accessTokens'],
 	['avatar', 'admin.delete.preview.avatar'],
-	['aiAudio', 'admin.delete.preview.aiAudio']
+	['aiAudio', 'admin.delete.preview.aiAudio'],
+	['searchIndex', 'admin.delete.preview.searchIndex']
 ];
 
 /**

@@ -487,6 +487,43 @@ decisions):
 - Not applied: nothing else was raised; the reviewers' prompts listed the strings by context without their key names
   (a quoting slip), which the answers map back unambiguously.
 
+## Translation exercises (2026-12-01, #307)
+
+The 57 new keys of translation exercises (`practice.translation.*`, `activity.source.drill.translation.*`,
+`admin.delete.preview.translationExercises`), read by two native-Japanese teacher agents (R1, R2). Applied:
+
+- Agreed by both: 学習言語 instead of 学習中の言語 (`answerHint`, `description`, `intro`; 学習中 is the card state);
+  `answerHint` 「学習言語で入力してください。登録済みのAIキーを使って添削します。」; `answerLabel` 「自分の翻訳」 (as
+  `yourAnswer`); お使いのAI for "your own AI" (`description`, `aiNote`; ご自分の is not a glossary form); 復習 dropped
+  from `description` (a drill answer is no 復習: 「ここで再び出題されます」); mistake = 間違い (`mistakes` 「間違い#か所」,
+  `noMistakes`, `intro`); `level` 難易度 and `noneAi` 「…難易度を選んで、AIに文を作ってもらいましょう。」; `noneCourse`
+  「学習を始めたユニットの本文から…」; `original` 原文; `drill.askAi` (R1: 「翻訳し直してAIに添削してもらう」; もう一度 is
+  the Again button's); `drill.hint` with an object (「…訳例と見比べてください」, R1's 訳す); `waiting` 「応答に時間がかかっ
+  ています。もうしばらくお待ちください。」 (R1).
+- One reviewer: `check` 「AIに添削してもらう」 (R1: the learner does not correct), `drill.ask` 「次の文を翻訳してください。」
+  (R1: no colon after a full sentence), `drill.gradeLabel` 「できましたか？」 (R1: pairs with できた／まだ), `privacy` with
+  出題文 (R1), `source.ai` 「AI作成の文」 (R1), `corrections` 「添削結果」 (R2).
+- Glossary: the rows R2 proposed (翻訳練習, 訳例, 出題文, 原文, できた／まだ).
+
+## Search your own texts (2026-12-01, #308)
+
+The 18 new keys of the own-content search (`search.own.*`, `admin.delete.preview.searchIndex`), read by two
+native-Japanese teacher agents ("Sato", "Nakamura"). Applied (builder's decisions):
+
+- `admin.delete.preview.searchIndex` (Sato must-fix, Nakamura should-fix): 「日記・本・メモ・例文の検索用データ#件」 —
+  自分の read as the administrator's own texts in the admin dialog.
+- `search.own.searching` (both, should-fix): 「自分のテキストを検索中…」 (status lines use 〜中…).
+- `search.own.announce` (both, nit; Sato's form): 「自分のテキストで「{query}」の検索結果が#件見つかりました。」 — the
+  count is results, not occurrences; a full sentence with 。.
+- `search.own.filter` (both, nit; Nakamura's form): 「自分のテキストを種類で絞り込む」.
+- `search.own.hits` (Sato, nit): 「#か所で一致」.
+- `search.own.more`: 「もっと見る」, the wording of the reader's read-next list (both had passed 「さらに表示」).
+- `search.own.untitled` dropped: the journal's own 「無題の日記」 (`journal.untitled`) is used.
+- Glossary: 自分のテキスト, 件 / か所, 例文 for the filter, 〜を検索中….
+- Not applied: Sato's idea of 「自分の日記・本・メモ」 as the heading. テキスト is also the library's word for an
+  imported text, but the section's filters and group headings (日記・本・メモ・例文) say at once what it covers, and one
+  phrase is kept in every string (Nakamura).
+
 ## Vertical Japanese in the photo import (2026-12-01, #152)
 
 The 3 new keys `journal.photo.vertical`, `journal.photo.verticalNote`, `journal.photo.verticalMissing` and the changed

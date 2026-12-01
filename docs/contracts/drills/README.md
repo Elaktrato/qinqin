@@ -23,6 +23,7 @@ across them. Drill work counts in the heatmap, the weekly summary, goals, EXP an
   | counter readings (#179, `counters/`): `counter-readings` | counter × number: `<counterId>:<number>` | `hon:3` |
   | tone pairs (#180) | the pair of citation tones: `<t1>-<t2>` (`5` neutral) | `3-4` |
   | look-alike characters (#228, `lookalikes/`; modes `recognise`, `choose`): `look-alikes` | the set: its characters in the set's order | `未末` |
+  | translation (#307, `translation/`; modes `exercise`, `recall`): `translation` | the prompt key | `tatoeba:101` |
 
 - The **schedule key is the item**, whatever the mode: a drill that wants separate schedules per direction puts the
   direction into its item keys.
@@ -53,8 +54,8 @@ answer and counts nowhere.
 
 `registry` in `drills.json` lists the drills a **server counts as activity** and a client offers as an activity
 source (goals, the weekly summary): `tone-pairs` (#180, items and rules in `tones/pairs.json`), `conjugation`
-(#178, `conjugation/`), `measure-words`, `counters`, `counter-readings` (#179, `counters/`) and `look-alikes` (#228,
-`lookalikes/`). Go `drills.IDs` and the web's `DRILL_IDS`
+(#178, `conjugation/`), `measure-words`, `counters`, `counter-readings` (#179, `counters/`), `look-alikes` (#228,
+`lookalikes/`) and `translation` (#307, `translation/`). Go `drills.IDs` and the web's `DRILL_IDS`
 (`lib/studycore/drills.ts`) must equal it (both decode the fixture).
 
 ### Adding a drill

@@ -89,6 +89,12 @@
    "rule": {
     "feature": "practice"
    }
+  },
+  {
+   "type": "drill.translation",
+   "rule": {
+    "feature": "practice"
+   }
   }
  ],
  "cases": [

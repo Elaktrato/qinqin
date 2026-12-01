@@ -306,3 +306,14 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font names stay as they are.
 | Clear / Undo stroke (writing pad) | Alles löschen / Strich zurücknehmen | not „Leeren“ |
 | Write by hand (dictation card toggle) | Von Hand schreiben | opens the pad; typed input stays „eintippen“ |
 | with your finger, a pen or the mouse | mit dem Finger, einem Stift oder der Maus | |
+| model translation (translation exercises, #307) | die Musterübersetzung | |
+| I had it / Not yet (self-grading a translation) | Hatte ich richtig / Noch nicht | the re-queue line: „Wird bald noch einmal abgefragt.“ |
+| level of AI-written sentences | die Stufe | as the conversation levels; „Niveau“ only in „Niveau-Check“ |
+
+## Search your own texts (#308)
+
+| English | German | Note |
+|---|---|---|
+| your own texts (journal, books, notes, own sentences) | deine eigenen Texte | one phrase in every string; the deletion line „der eigenen Texte“ (no possessive: it also shows in the admin dialog) |
+| result (one piece in the list) / match (one occurrence in it) | das Ergebnis / der Treffer | „3 Treffer“ for occurrences, „Ergebnisse“ for the list |
+| Also searched for {words}. | „Es wurde auch nach {words} gesucht.“ | a whole sentence, not „Auch gesucht nach …“ |

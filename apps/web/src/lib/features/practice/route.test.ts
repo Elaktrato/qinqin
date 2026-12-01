@@ -26,6 +26,17 @@ describe('parsePracticeRoute', () => {
 		expect(parsePracticeRoute('weakest/x', [])).toEqual({ view: 'list' });
 	});
 
+	it('is the translation exercise page and a past exercise (#307) while the translation drill applies', () => {
+		const id = '01J0000000000000000000000A';
+		expect(parsePracticeRoute('translation/new', ['translation'])).toEqual({ view: 'translate' });
+		expect(parsePracticeRoute(`/translation/${id}/`, ['translation'])).toEqual({ view: 'exercise', id });
+		expect(parsePracticeRoute('translation/new', ['tone-pairs'])).toEqual({ view: 'list' });
+		expect(parsePracticeRoute('translation/01j0000000000000000000000a', ['translation'])).toEqual({ view: 'list' });
+		expect(parsePracticeRoute('translation/weakest', ['translation'])).toEqual({ view: 'drillWeakest', drill: 'translation' });
+		expect(practiceHref({ view: 'translate' })).toBe('/practice/translation/new');
+		expect(practiceHref({ view: 'exercise', id })).toBe(`/practice/translation/${id}`);
+	});
+
 	it('builds the hrefs it parses', () => {
 		expect(practiceHref({ view: 'list' })).toBe('/practice');
 		expect(practiceHref({ view: 'weakest' })).toBe('/practice/weakest');
