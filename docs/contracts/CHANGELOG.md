@@ -5,6 +5,18 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #230 — character origins on entries (contract 74)
+
+- **New pack type `origins`** (format `origins-jsonl`, registry `origin_packs`, one language, uploadable, no data
+  package): `packages/pack-types.json` gains its row (last, so no type moved). Migration 069.
+- **New route** `GET /api/entries/{id}/origin` (signed in, no tokens): `{"origin": null}` or the origin of a
+  one-character entry — the headword's record, else a variant's (`char` names it), the entry language's packs first;
+  components with the `entryId` of their character entry; `source {packId, name, language, license, section}`.
+  New fixture `origins/answer.json` (rule `origins/answer`): answers, the lenient decode, and the Wiktionary section of
+  a pack language (`zh` Chinese, `ja` Japanese, `ko` Korean, `vi` Vietnamese, else Translingual).
+- **New route** `GET /api/origin-packs` (public, no tokens): the installed packs with their notice (Sources page).
+- Not kept by the service worker (offline: no origin shown). No user data.
+
 ## #202 — Wiktionary converter and the character-origin record (contract 71)
 
 - **New contract folder `origins/`** with the fixtures `origins.json` (rule `origins/record`: one line of an origins

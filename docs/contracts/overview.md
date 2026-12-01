@@ -39,7 +39,7 @@ where the rule is implemented today.
 | Visual aids | `aids/` (the `visualAids` workspace setting; pictures on entries and cards, tone colours and contours, character anatomy, grammar diagrams on lessons, word maps on entry pages and their compounds route) |
 | Stroke order | `strokes/` (`GET /hanzi/U<HEX>.json`, the optional `?lang=` and which strokes pack answers for it) |
 | Handwriting lookup | `handwriting/` (`GET /api/stroke-shapes`, the shape strings, the order-free matcher) |
-| Character origins | `origins/` (the origins pack and its record: kind, components, explanation; the Wiktionary link shown with it; how `server/tools/wiktionary` converts kaikki.org extracts) |
+| Character origins | `origins/` (the origins pack and its record: kind, components, explanation; an entry's origin and the packs' credits; the Wiktionary link shown with it; how `server/tools/wiktionary` converts kaikki.org extracts) |
 | Look | `themes/` (theme files and packs, contrast, derived tokens, the `appearance` row, `GET /api/themes`), `fonts/` (font packs, `faces.json`, `GET /api/fonts`, the slice files) |
 | Interface text | `i18n/` (catalogue format, key scheme, message syntax, Android conversion, interface-language negotiation, formatting locale) |
 
