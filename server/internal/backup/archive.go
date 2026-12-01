@@ -173,7 +173,8 @@ func (a *Archive) validate() error {
 	// overlapping members, no member compressed like a bomb. The caps on
 	// the bytes read still apply to every member.
 	lim := intake.BackupZip
-	lim.MaxEntries, lim.MaxEntry, lim.MaxTotal = capEntries, capTotal, capTotal
+	lim.MaxEntries, lim.MaxTotal = capEntries, capTotal
+	lim.MaxEntry = min(lim.MaxEntry, capTotal)
 	if err := intake.CheckZip(&a.zr.Reader, a.size, lim); err != nil {
 		var ae *intake.ArchiveError
 		if errors.As(err, &ae) && (ae.Reason == intake.ReasonSize || ae.Reason == intake.ReasonEntries) {

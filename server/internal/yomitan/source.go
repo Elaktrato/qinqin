@@ -108,7 +108,8 @@ func CheckZip(zr *zip.Reader, size int64) ([]string, error) {
 		names = append(names, name)
 	}
 	lim := intake.YomitanZip
-	lim.MaxEntries, lim.MaxEntry, lim.MaxTotal = MaxMembers, MaxTotalBytes, MaxTotalBytes
+	lim.MaxEntries, lim.MaxTotal = MaxMembers, MaxTotalBytes
+	lim.MaxEntry = min(lim.MaxEntry, MaxTotalBytes)
 	if err := intake.CheckZip(zr, size, lim); err != nil {
 		return nil, fmt.Errorf("%w: %w", pack.ErrInvalidPack, err)
 	}

@@ -75,7 +75,10 @@ first `previewChapters`: `{title, paragraphs}` with the paragraph count). A clie
   ass, a numbered SRT timing block → srt, otherwise text). A page by its content type (`text/html`,
   `application/xhtml+xml` → html; `text/plain`, `application/octet-stream` → by the address's extension, `text/plain`
   else text; `text/vtt`, `application/x-subrip`, `text/x-ass`, `application/epub+zip`); another type, or NUL bytes in
-  a text, is 415 `import_unsupported`.
+  a text, is 415 `import_unsupported`. The content decides binary or text (#324, `uploads/README.md`): a zip must be
+  an epub and an epub a zip, any other binary content (a picture, a PDF) is refused, and a paste is text; a name and
+  a content that disagree are 415 `import_unsupported`. The file name is display metadata only (control and bidi
+  characters dropped).
 - **Encoding**: a byte order mark decides; valid UTF-8 is UTF-8; otherwise Shift_JIS, EUC-JP, GB18030 and Big5 are
   scored by the share of their multi-byte characters in the encoding's common rows and the best at or above
   `encodings.threshold` wins (a tie: the workspace language's encodings first). Nothing → 422 `import_encoding`. A
