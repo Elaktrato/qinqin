@@ -4,7 +4,7 @@
 // of starter sets, frequency lists and search hits). Stored senses are never
 // reordered: picture mappings and cross-references count them as stored.
 
-export type SenseClass = 'everyday' | 'minor' | 'sensitive';
+export type SenseClass = 'short' | 'everyday' | 'minor' | 'sensitive';
 export type SenseMark = 'vulg' | 'derog' | 'sl';
 
 /** One sense as a dictionary gives it; only tags and glosses matter here. */
@@ -84,6 +84,9 @@ export const MINOR_TAGS = ['arch', 'obs', 'rare', 'dated', 'surname'] as const;
 /** The sense tag prefix naming a reading a sense belongs to ("reading:hē"); untagged senses fit every reading. */
 export const TAG_READING = 'reading:';
 
+/** The sense tag of a short sense (#373, a glosses-json dictionary's line): shown first, the rest folded; never a chip. */
+export const TAG_SHORT = 'short';
+
 /** The sense tag prefix naming an opposite of the sense ("ant:暑い", a JMdict <ant>; #276): shown in the word map, never as a chip. */
 export const TAG_ANTONYM = 'ant:';
 
@@ -140,14 +143,16 @@ function glossMark(gloss: string, tagMark: SenseMark | null): SenseMark | null {
 /**
  * displaySenses: with a pinned reading, only the senses of that reading (and
  * those of every reading) count, unless none of them has a gloss. Each
- * sense's unmarked glosses are an everyday unit (minor for a minor sense),
- * then its marked glosses a sensitive unit (their strongest mark); every
- * everyday unit in sense order, then every minor one, then every sensitive
- * one. Sensitive units are folded unless they are all there is.
+ * sense's unmarked glosses are an everyday unit (short for a sense tagged
+ * `short`, #373; minor for a minor sense), then its marked glosses a sensitive
+ * unit (their strongest mark); every short unit in sense order, then every
+ * everyday, minor and sensitive one. Sensitive units are folded unless they
+ * are all there is; with a short unit, every other unit is folded.
  */
 export function displaySenses(senses: readonly SenseLike[], pinned?: string): SenseUnit[] {
 	const key = readingKey(pinned ?? '');
 	const pin = key !== '' && senses.some((s) => s.glosses.length > 0 && ofReading(s, key));
+	const short: SenseUnit[] = [];
 	const everyday: SenseUnit[] = [];
 	const minor: SenseUnit[] = [];
 	const sensitive: SenseUnit[] = [];
@@ -155,7 +160,8 @@ export function displaySenses(senses: readonly SenseLike[], pinned?: string): Se
 		if (pin && !ofReading(sense, key)) return;
 		let tagMark: SenseMark | null = null;
 		for (const tag of sense.tags ?? []) tagMark = stronger(tagMark, TAG_MARKS[tag] ?? null);
-		const plain: SenseUnit = { sense: i, class: minorSense(sense) ? 'minor' : 'everyday', mark: null, folded: false, glosses: [] };
+		const cls: SenseClass = (sense.tags ?? []).includes(TAG_SHORT) ? 'short' : minorSense(sense) ? 'minor' : 'everyday';
+		const plain: SenseUnit = { sense: i, class: cls, mark: null, folded: false, glosses: [] };
 		const marked: SenseUnit = { sense: i, class: 'sensitive', mark: null, folded: false, glosses: [] };
 		for (const gloss of sense.glosses) {
 			const mark = glossMark(gloss, tagMark);
@@ -166,11 +172,13 @@ export function displaySenses(senses: readonly SenseLike[], pinned?: string): Se
 				marked.glosses.push(gloss);
 			}
 		}
-		if (plain.glosses.length > 0) (plain.class === 'minor' ? minor : everyday).push(plain);
+		if (plain.glosses.length > 0) (plain.class === 'short' ? short : plain.class === 'minor' ? minor : everyday).push(plain);
 		if (marked.glosses.length > 0) sensitive.push(marked);
 	});
-	if (everyday.length + minor.length > 0) for (const unit of sensitive) unit.folded = true;
-	return [...everyday, ...minor, ...sensitive];
+	if (short.length + everyday.length + minor.length > 0) for (const unit of sensitive) unit.folded = true;
+	// A short unit (#373) folds every other unit behind it.
+	if (short.length > 0) for (const unit of [...everyday, ...minor]) unit.folded = true;
+	return [...short, ...everyday, ...minor, ...sensitive];
 }
 
 /** displayGloss: the first gloss of the first display unit (pinned as in displaySenses), '' without one. */

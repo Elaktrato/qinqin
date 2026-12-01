@@ -69,7 +69,7 @@
 	const forms = $derived(otherForms(result));
 	const sources = $derived(dictionaryNames(result));
 	const levels = $derived(levelChips(result));
-	const allSenses = $derived(shownSenses(result));
+	const allSenses = $derived(shownSenses(result, hidden));
 	const partition = $derived(partitionSenses(allSenses, hidden));
 	let revealed = $state(false);
 	let sensesList = $state<HTMLOListElement | null>(null);

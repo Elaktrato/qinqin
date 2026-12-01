@@ -14,6 +14,7 @@ import (
 
 // Unit classes, in display order.
 const (
+	ClassShort     = "short"
 	ClassEveryday  = "everyday"
 	ClassMinor     = "minor"
 	ClassSensitive = "sensitive"
@@ -203,11 +204,12 @@ func glossMark(g, tagMark string) string {
 // DisplaySenses returns the display units of senses (stored order). With a
 // pinned reading, only the senses of that reading count (and those of
 // every reading); a pin no sense with glosses has is ignored. Each sense's
-// unmarked glosses are an everyday unit (a minor one for a minor sense),
-// then its marked glosses a sensitive unit with their strongest mark;
-// every everyday unit in sense order, then every minor one, then every
-// sensitive one. Sensitive units are folded unless they are all there is.
-// Never nil.
+// unmarked glosses are an everyday unit (a short one for a sense tagged
+// TagShort, #373; a minor one for a minor sense), then its marked glosses a
+// sensitive unit with their strongest mark; every short unit in sense order,
+// then every everyday one, every minor one and every sensitive one.
+// Sensitive units are folded unless they are all there is; with a short
+// unit, every other unit is folded. Never nil.
 func DisplaySenses(senses []Sense, pinned string) []SenseUnit {
 	keep := func(Sense) bool { return true }
 	if key := readingKey(pinned); key != "" && slices.ContainsFunc(senses, func(s Sense) bool {
@@ -215,7 +217,7 @@ func DisplaySenses(senses []Sense, pinned string) []SenseUnit {
 	}) {
 		keep = func(s Sense) bool { return ofReading(s, key) }
 	}
-	everyday, minor, sensitive := []SenseUnit{}, []SenseUnit{}, []SenseUnit{}
+	short, everyday, minor, sensitive := []SenseUnit{}, []SenseUnit{}, []SenseUnit{}, []SenseUnit{}
 	for i, s := range senses {
 		if !keep(s) {
 			continue
@@ -225,7 +227,10 @@ func DisplaySenses(senses []Sense, pinned string) []SenseUnit {
 			tagMark = stronger(tagMark, tagMarks[t])
 		}
 		class := ClassEveryday
-		if minorSense(s) {
+		switch {
+		case slices.Contains(s.Tags, TagShort):
+			class = ClassShort
+		case minorSense(s):
 			class = ClassMinor
 		}
 		plain := SenseUnit{Sense: i, Class: class}
@@ -240,6 +245,8 @@ func DisplaySenses(senses []Sense, pinned string) []SenseUnit {
 		}
 		switch {
 		case len(plain.Glosses) == 0:
+		case class == ClassShort:
+			short = append(short, plain)
 		case class == ClassMinor:
 			minor = append(minor, plain)
 		default:
@@ -249,12 +256,20 @@ func DisplaySenses(senses []Sense, pinned string) []SenseUnit {
 			sensitive = append(sensitive, marked)
 		}
 	}
-	if len(everyday)+len(minor) > 0 {
+	if len(short)+len(everyday)+len(minor) > 0 {
 		for i := range sensitive {
 			sensitive[i].Folded = true
 		}
 	}
-	return append(append(everyday, minor...), sensitive...)
+	// A short unit (#373) folds every other unit behind it.
+	if len(short) > 0 {
+		for _, l := range [][]SenseUnit{everyday, minor} {
+			for i := range l {
+				l[i].Folded = true
+			}
+		}
+	}
+	return append(append(append(short, everyday...), minor...), sensitive...)
 }
 
 // DisplayGloss is the one gloss a list shows for senses (pinned as in
