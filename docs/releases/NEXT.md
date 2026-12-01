@@ -4,6 +4,9 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Upgrading
 
+- The two reading fonts (Atkinson Hyperlegible and OpenDyslexic, about 540 KB) ship as font packs in the image;
+  `qinqin serve` installs them at start when they are not installed yet (an administrator's uninstall is kept), so no
+  re-seed is needed (#234).
 - Uploads now have deadlines (#324): an upload that sends nothing for 60 s, or runs past 2 to 30 minutes depending on
   its kind, is stopped with 408 `upload_timeout`. Install very large packs over a slow link with `qinqin seed`
   ([Upload limits](../wiki/Admin-upload-limits.md)).
@@ -19,6 +22,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   database and WAL size and the Go runtime. Any address but loopback needs a bearer token
   (`QINQIN_METRICS_TOKEN` or `_FILE`). No personal data in any label. Scrape config, a compose override and Grafana
   queries: [Metrics](../wiki/Admin-metrics.md). New Go dependency `prometheus/client_golang` (Apache-2.0).
+- **Reading settings** (Settings → Appearance → Reading, #234): interface text size (up to 150 %) and study text size
+  (up to 200 %) set separately, line, letter and word spacing (letter and word spacing for Latin text only), a font for
+  Latin text (**Atkinson Hyperlegible** or **OpenDyslexic**, both SIL OFL, bundled unmodified), high-contrast light and
+  dark themes at 7:1 that follow the device's contrast setting, and a **reading ruler** in the reader that marks the line
+  you are reading (also in vertical text). Per account, with a live preview (contract 78).
 
 - **Japanese vertical text (縦書き)** (#150): a Japanese book can be read top to bottom, right to left, as one column
   that scrolls sideways; Display → **Writing direction**, remembered per book. An epub that declares vertical opens

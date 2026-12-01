@@ -396,6 +396,23 @@ describe('fontsSection', () => {
 		expect(s.table.notes).toHaveLength(1);
 		expect(s.licenseHref[0]).toBe('https://openfontlicense.org/');
 		expect(s.modified).toEqual(['qinqin Kai JP (Klee One, subset): a modified (subset, renamed) version of Klee One']);
+		expect(s.latinPacks).toBe(false);
+	});
+	it('a Latin reading font pack (#234) is unmodified: no "modified" line, no study language, the reading note', () => {
+		const legible = { ...kai('400'), packId: 'atkinson-hyperlegible', face: 'legible' as const, script: 'Latn' as const, original: 'Atkinson Hyperlegible' };
+		const s = fontsSection(
+			{
+				faces: [...list.faces, legible],
+				packs: [...list.packs, { packId: 'atkinson-hyperlegible', name: 'Atkinson Hyperlegible', version: '1.006', license: 'OFL-1.1', attribution: 'Braille Institute', notice: '' }]
+			},
+			''
+		);
+		expect(s.table.rows.map((r) => [r.name, r.language])).toEqual([
+			['qinqin Kai JP (Klee One, subset)', 'ja'],
+			['Atkinson Hyperlegible', '']
+		]);
+		expect(s.modified).toHaveLength(1);
+		expect(s.latinPacks).toBe(true);
 	});
 });
 

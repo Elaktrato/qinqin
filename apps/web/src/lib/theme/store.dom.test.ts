@@ -20,7 +20,15 @@ const nord: ListedTheme = {
 	accents: { frost: '#88c0d0', glacier: '#81a1c1' },
 	defaultAccent: 'frost'
 };
-const answer: ThemesAnswer = { themes: [latte, mocha, nord], packs: [] };
+const contrastDark: ListedTheme = {
+	...listed(FALLBACK_THEMES[1], 'qinqin'),
+	id: 'qinqin-contrast-dark',
+	name: 'qinqin High contrast dark',
+	colors: { ...FALLBACK_THEMES[1].colors, panel: '#000000', chrome: '#0a0a0a' },
+	accents: { yellow: '#ffd84d', sky: '#8cc8ff' },
+	defaultAccent: 'yellow'
+};
+const answer: ThemesAnswer = { themes: [latte, mocha, nord, contrastDark], packs: [] };
 
 function memoryStorage(): Storage {
 	const m = new Map<string, string>();
@@ -58,18 +66,21 @@ const accent = () => root.style.getPropertyValue('--accent');
 
 let storage: Storage;
 let media: ReturnType<typeof fakeMedia>;
+let contrast: ReturnType<typeof fakeMedia>;
 let deps: ThemeStoreDeps;
 
 beforeEach(() => {
 	root.removeAttribute('style');
 	storage = memoryStorage();
 	media = fakeMedia(false);
+	contrast = fakeMedia(false);
 	deps = {
 		fetchThemes: vi.fn(async () => answer),
 		loadRow: vi.fn(async () => null),
 		saveRow: vi.fn(async () => {}),
 		storage: () => storage,
 		media: () => media.mq,
+		contrastMedia: () => contrast.mq,
 		root: () => root
 	};
 });
@@ -79,6 +90,24 @@ afterEach(() => {
 });
 
 describe('theme store', () => {
+	it('contrast system follows the device: more contrast paints the high-contrast theme of the slot (#234)', async () => {
+		deps.loadRow = vi.fn(async () => ({ version: 1, mode: 'dark', dark: { theme: 'nord', accent: 'glacier' } }));
+		const store = createThemeStore(deps);
+		await store.start();
+		await store.setUser(1);
+		expect(panel()).toBe('#2e3440');
+		contrast.flip(true);
+		expect(store.prefersMore).toBe(true);
+		expect(panel()).toBe('#000000');
+		expect(store.current).toEqual({ slot: 'dark', theme: 'qinqin-contrast-dark', accent: 'yellow' });
+		await store.save({ contrast: 'standard' });
+		expect(panel()).toBe('#2e3440');
+		await store.save({ contrast: 'high' });
+		contrast.flip(false);
+		expect(panel()).toBe('#000000');
+		store.stop();
+	});
+
 	it('paints nothing over the first paint until both the themes and the row are known', async () => {
 		root.style.setProperty('--panel', '#123456');
 		const store = createThemeStore(deps);

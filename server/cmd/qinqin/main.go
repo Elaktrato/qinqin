@@ -270,6 +270,12 @@ func serve(ctx context.Context, data string, listen func() (net.Listener, error)
 		log.Printf("%v", err)
 	}
 
+	// The Latin reading fonts (#234): installed when absent, so an upgraded
+	// server offers them without a re-seed; an uninstall is respected.
+	if err := autoInstallReadingFonts(ctx, sqlDB, filepath.Join(data, "fonts"), defaultPacks(), log.Printf); err != nil {
+		log.Printf("%v", err)
+	}
+
 	// Data packages: one builder goroutine; the startup reconcile builds what
 	// is missing or stale in the background (the catalogue says building).
 	// Lemmatizer rule tables first: sync the bundled lemma-rules packs (a

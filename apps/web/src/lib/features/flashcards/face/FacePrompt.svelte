@@ -2,6 +2,7 @@
 	// The card's prompt (#101): centred. Cards mark their parts with the
 	// shared classes so every kind looks alike: .fp-word (CJK 4rem, regular),
 	// .fp-sentence (CJK 1.5rem), .fp-meaning (1.375rem, 500), .fp-sub (muted).
+	// Study text follows the study text size (#234; a headword, already large, grows at most 1.5×).
 	import type { Snippet } from 'svelte';
 
 	let { children }: { children: Snippet } = $props();
@@ -23,14 +24,14 @@
 	}
 	.face-prompt :global(.fp-word) {
 		font-family: var(--font-hanzi);
-		font-size: 4rem;
+		font-size: calc(4rem * min(var(--study-scale, 1), 1.5));
 		font-weight: var(--weight-regular);
 		line-height: var(--line-tight);
 	}
 	.face-prompt :global(.fp-sentence) {
 		font-family: var(--font-hanzi);
-		font-size: var(--font-size-xl);
-		line-height: 1.6;
+		font-size: calc(var(--font-size-xl) * var(--study-scale, 1));
+		line-height: calc(1.6 * var(--line-scale, 1));
 	}
 	.face-prompt :global(.fp-meaning) {
 		font-size: 1.375rem;
@@ -43,10 +44,10 @@
 	}
 	@media (max-width: 30rem) {
 		.face-prompt :global(.fp-word) {
-			font-size: 3.25rem;
+			font-size: calc(3.25rem * min(var(--study-scale, 1), 1.5));
 		}
 		.face-prompt :global(.fp-sentence) {
-			font-size: var(--font-size-l);
+			font-size: calc(var(--font-size-l) * var(--study-scale, 1));
 		}
 	}
 </style>

@@ -505,6 +505,26 @@ The 57 new keys of translation exercises (`practice.translation.*`, `activity.so
   出題文 (R1), `source.ai` 「AI作成の文」 (R1), `corrections` 「添削結果」 (R2).
 - Glossary: the rows R2 proposed (翻訳練習, 訳例, 出題文, 原文, できた／まだ).
 
+## Reading settings (2026-12-01, #234)
+
+The 31 new keys of Settings → Appearance → Reading (see the German section), read by two native-Japanese teacher
+agents (R1, R2). Applied:
+
+- Agreed by both: low vision = ロービジョン (弱視 reads as amblyopia; `reading.hint`, with R2's 「〜の方などに」);
+  card = カード (`studySize.hint`, R2's 「…項目ページに表示される…」); `latinFont.system`
+  「…端末にある同じフォントか、似たフォントで表示します。」 (the device's copy, not any device font); `textSpacing.hint`
+  (the spacing stays, not the text; R2's form); `contrast.high` 「ハイコントラスト」 (a lone 高 is no label);
+  `contrast.hint` 「…上で選んだテーマの代わりに…」 (R2's form).
+- Disagreed: `studySize.legend` R1 学習言語の文字の大きさ, R2 学習テキストの文字の大きさ — chose R1 (学習言語 is the glossary
+  term; 学習テキスト reads as a textbook). `readingRuler.label` R1 「リーダーの行ガイド」, R2 「リーダーにリーディングルーラーを
+  表示」 — chose 「リーダーに行ガイドを表示」 (R1's familiar word in R2's action form for a checkbox).
+- One reviewer: `latinFont.hint` 「…テキストのフォントは変わりません。」 (R2: 専用のフォント is vague), `readingRuler.hint`
+  マウスポインター (R1: マウス reads as the device).
+- Glossary: a section „Reading settings (#234)“.
+- Sources page (second round, two more agents): `sources.fonts.notice` 「この表の漢字フォントパック」「これらのフォントパックは
+  いずれも」 (both: 「どれも」 would include the unmodified Latin fonts now in the table), R2's 「分割したうえで、ライセンスの定め
+  に従って名前を変えています」 (the licence asks for the renaming, not the slicing). `sources.fonts.readingNotice`: OK by both.
+
 ## Storage overview (2026-12-01, #310)
 
 The 67 new keys of the storage overview (`admin.storage.*`, `settings.admin.storage`, two audit actions), read by two
