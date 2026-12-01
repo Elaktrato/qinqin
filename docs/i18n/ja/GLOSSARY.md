@@ -343,6 +343,21 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font/licence names stay as they are. Pu
 | I had it / Not yet (self-grading) | できた / まだ | deliberately not 正解／もう一度 (もう一度 is the Again button) |
 | the language you study | 学習言語 | never 学習中の言語 (学習中 is the card state) |
 
+## Storage overview (#310)
+
+| English | Japanese | Note |
+|---|---|---|
+| Storage (admin page and section) | ストレージ | |
+| measure / Measure again / measuring | 計測 / 再計測 / 計測中… | Measured {when} = {when}に計測しました。 |
+| AI audio (clips kept on the server) | 保存済みのAI音声 | Clear AI audio = 保存済みのAI音声を削除; the learner's key = AIキー |
+| backups before a restore / older copies | 復元前のバックアップ / 古いコピー | Remove older copies = 古いコピーを削除 |
+| Imported / Not installed (pack tags) | インポート済み / 未インストール | a state, not the action |
+| files / rows (counts) | ファイル#件 / #行 | |
+| estimate (per-user share) | 推定 / 推定値 | データベース（推定） |
+| write-ahead log | 先行書き込みログ（WAL） | label and size with ： |
+| person (accounts in admin lists) | ユーザー | ユーザー別; usernames in admin text without さん |
+| Download packages (storage category) | ダウンロードパッケージ | never パック |
+
 ## Search your own texts (#308)
 
 | English | Japanese | Note |

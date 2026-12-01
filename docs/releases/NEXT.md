@@ -28,6 +28,12 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   translations; ask follow-up questions about each correction. Every exercise counts like a drill answer (heatmap,
   goals, XP, streak); a mistake puts the sentence into the mistake notebook and the **Translation** drill brings it
   back, self-graded against the model translations. Only the sentence, its original and your translation are sent.
+- **Storage overview** (#310): Settings → Admin → Storage shows where the disk space goes: the total and free space,
+  each category (database, packs, imported dictionaries, download packages, books and texts, journal photos, profile
+  pictures, AI audio, backups before a restore, cache, temporary files), the database by table group, each person and
+  each pack, the largest items and files of deleted accounts. Sizes and counts only, never a file's content or name.
+  Measured on request in the background and kept for 10 minutes. Actions: clear one person's AI audio, remove older
+  pre-restore copies (each person's newest stays). New admin routes under `/api/admin/storage` (contract 75).
 - **Search your own texts** (#308): the search page also finds the query in your journal, books and imported texts,
   notes and own sentences, inside words too, by kana, romaji or pinyin and in every form of a Japanese verb; results
   open at their place (the reader at the paragraph). Contract 70.

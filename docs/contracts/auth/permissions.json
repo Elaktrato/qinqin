@@ -92,6 +92,12 @@
 			"owner": "admin"
 		},
 		{
+			"pattern": "DELETE /api/admin/storage/users/{id}/ai-audio",
+			"access": "admin-signed-in",
+			"token": null,
+			"owner": "admin"
+		},
+		{
 			"pattern": "DELETE /api/admin/users/{id}",
 			"access": "admin",
 			"token": null,
@@ -298,6 +304,18 @@
 		{
 			"pattern": "GET /api/admin/settings/smtp",
 			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "GET /api/admin/storage",
+			"access": "admin-signed-in",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "GET /api/admin/storage/users",
+			"access": "admin-signed-in",
 			"token": null,
 			"owner": "admin"
 		},
@@ -1163,6 +1181,18 @@
 		{
 			"pattern": "POST /api/admin/settings/smtp/test",
 			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "POST /api/admin/storage/backups/prune",
+			"access": "admin-signed-in",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "POST /api/admin/storage/refresh",
+			"access": "admin-signed-in",
 			"token": null,
 			"owner": "admin"
 		},

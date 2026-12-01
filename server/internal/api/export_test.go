@@ -20,6 +20,9 @@ func WithClock(c func() time.Time) Option { return func(s *server) { s.clock = c
 
 func WithImportDone(ch chan string) Option { return func(s *server) { s.importDone = ch } }
 
+// WithStorageDone receives once per finished storage scan.
+func WithStorageDone(ch chan struct{}) Option { return func(s *server) { s.storage.done = ch } }
+
 func WithPackLock(lock, unlock *func()) Option {
 	return func(s *server) {
 		*lock = s.packMu.Lock
