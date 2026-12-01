@@ -143,3 +143,43 @@ func TestSearchOwnNotesPushedBySync(t *testing.T) {
 		t.Errorf("a note pushed by sync: %+v", a)
 	}
 }
+
+// A restore drops the index and queues the restored content again: after it,
+// the restored journal entry and book are found and what was written after
+// the backup is not; the book is found at its paragraph.
+func TestSearchOwnAfterARestore(t *testing.T) {
+	e := newBackupEnv(t)
+	alice := registerUser(t, e.ts.URL, "alice", "")
+	wsA := createWorkspace(t, e.ts.URL, alice, "zh", "")
+	o := ownEnv{url: e.ts.URL}
+	o.putEntry(t, alice, wsA, "kept", "", "备份以前的日记")
+	if r := importText(t, e.ts.URL, alice, map[string]string{"workspace": ws(wsA), "kind": "paste"}, "paste.txt",
+		[]byte("第一章 出发\n他走了。\n我们一起去书店。")); r.StatusCode != 201 {
+		t.Fatalf("import: %d", r.StatusCode)
+	}
+	if _, a := o.search(t, alice, wsA, "书店", ""); a.Counts.Book != 1 {
+		t.Fatalf("before the backup: %+v", a)
+	}
+	archive := e.export(t, alice)
+	o.putEntry(t, alice, wsA, "later", "", "备份以后的日记")
+	code, rt, eb := e.upload(t, alice, archive)
+	if code != 202 {
+		t.Fatalf("upload = %d %+v", code, eb)
+	}
+	e.wait(t)
+	if c, eb := e.apply(t, alice, rt, map[string]any{"confirm": "alice", "password": "secret-pass-alice"}); c != 202 {
+		t.Fatalf("apply = %d %+v", c, eb)
+	}
+	e.wait(t)
+	var newWS int64
+	e.db.QueryRow(`SELECT w.id FROM workspaces w JOIN users u ON u.id = w.user_id WHERE u.username = 'alice'`).Scan(&newWS)
+	_, a := o.search(t, alice, newWS, "日记", "")
+	if a.Counts.Journal != 1 || len(a.Results) != 1 || a.Results[0].Ref != "kept" {
+		t.Errorf("journal after the restore: %+v", a)
+	}
+	_, a = o.search(t, alice, newWS, "书店", "")
+	if a.Counts.Book != 1 || len(a.Results) != 1 || a.Results[0].Link.Kind != "book" || a.Results[0].Link.Paragraph == nil ||
+		*a.Results[0].Link.Paragraph != 1 || a.Results[0].Link.Start != 5 {
+		t.Errorf("book after the restore: %+v", a)
+	}
+}
