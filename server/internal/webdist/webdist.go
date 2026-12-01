@@ -76,7 +76,8 @@ func absent(err error) bool {
 // embedded API remains reachable from a bare build. An I/O error is a 500,
 // never a silent SPA fallback. Every response carries nosniff; index.html
 // is no-store, content-hashed _app/immutable files are cached for a year,
-// the service worker and manifest are no-cache and icons are cached a day.
+// the service worker, manifest and boot/ scripts are no-cache and icons are
+// cached a day.
 func Handler(fsys fs.FS) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if r.Method != http.MethodGet && r.Method != http.MethodHead {
@@ -144,7 +145,9 @@ func serveFile(w http.ResponseWriter, r *http.Request, fsys fs.FS, name string) 
 	// The worker and the manifest are revalidated on every load so an update
 	// is seen at once; icons change rarely and may be reused for a day. The
 	// worker lives at the root, so its scope is "/" without extra headers.
-	case name == "service-worker.js" || name == "manifest.webmanifest":
+	// The first-paint scripts (boot/, #326: the policy allows no inline
+	// script) change with the app, so they are revalidated too.
+	case name == "service-worker.js" || name == "manifest.webmanifest" || strings.HasPrefix(name, "boot/"):
 		w.Header().Set("Cache-Control", cacheNoCache)
 	case name == "favicon.svg" || strings.HasPrefix(name, "icons/"):
 		w.Header().Set("Cache-Control", cacheDay)
