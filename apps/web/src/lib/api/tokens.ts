@@ -9,7 +9,9 @@ export interface CreateTokenBody {
 	scope: 'read' | 'write';
 	workspaceId: number | null;
 	expiresInDays: number;
-	currentPassword: string;
+	currentPassword?: string;
+	/** Replaces the password (#156). */
+	passkeyConfirmation?: string;
 }
 
 export function createToken(body: CreateTokenBody): Promise<{ token: string; accessToken: TokenDto }> {

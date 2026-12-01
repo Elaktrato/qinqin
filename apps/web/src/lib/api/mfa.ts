@@ -2,6 +2,7 @@
 // Every route here answers {error, message} on failure (docs/contracts/auth).
 
 import { api } from './client';
+import type { OwnProof } from './passkeys';
 
 /** A login-shaped answer: a session (`token`), or `mfa_required` with a challenge. */
 export interface LoginBody {
@@ -54,12 +55,13 @@ export function totpConfirm(code: string): Promise<{ recoveryCodes: string[] }> 
 	return api('/api/account/mfa/totp/confirm', { method: 'POST', body: { code } });
 }
 
-export function totpDisable(password: string, code: string): Promise<void> {
-	return api('/api/account/mfa/totp', { method: 'DELETE', body: { password, code } });
+/** The proof is the password and code, or a passkey confirmation (#156). */
+export function totpDisable(proof: OwnProof): Promise<void> {
+	return api('/api/account/mfa/totp', { method: 'DELETE', body: proof });
 }
 
-export function newRecoveryCodes(password: string, code: string): Promise<{ recoveryCodes: string[] }> {
-	return api('/api/account/mfa/recovery-codes', { method: 'POST', body: { password, code } });
+export function newRecoveryCodes(proof: OwnProof): Promise<{ recoveryCodes: string[] }> {
+	return api('/api/account/mfa/recovery-codes', { method: 'POST', body: proof });
 }
 
 /** Enabling in an enrolment session answers 202 {confirm: true}: a code was mailed, confirm it next. */

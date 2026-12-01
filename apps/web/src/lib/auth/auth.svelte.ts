@@ -31,7 +31,7 @@ export interface User {
 	/** Only `me`: whether the change-password form must ask for the current password. */
 	needsCurrentPassword?: boolean;
 	/** Only `me`: which second factors the account has. */
-	mfa?: { totp: boolean; email: boolean; recoveryCodesLeft: number };
+	mfa?: { totp: boolean; email: boolean; recoveryCodesLeft: number; passkeys?: number };
 	/** Only `me`: the interface language setting ('' = follow the browser; absent on older servers). */
 	interfaceLanguage?: string;
 	/** Only `me`: the profile picture's path, or null (docs/contracts/auth/avatar.json). */
@@ -186,6 +186,11 @@ export class Auth {
 	/** completeMfa answers the second step; the result may itself be a session only. */
 	async completeMfa(challenge: string, method: string, code: string): Promise<SignInResult> {
 		return this.#settle(await mfaStep(challenge, method, code));
+	}
+
+	/** completeLogin settles a login-shaped answer from elsewhere (a passkey ceremony, #156). */
+	async completeLogin(response: LoginBody): Promise<SignInResult> {
+		return this.#settle(response);
 	}
 
 	/** completeEmailLogin answers an emailed sign-in code (may lead to a second step). */
