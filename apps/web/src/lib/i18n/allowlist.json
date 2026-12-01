@@ -30,6 +30,16 @@
 		"reason": "An example URL as the placeholder of the site-address field: the same in every language."
 	},
 	{
+		"file": "lib/admin/OffsiteBackup.svelte",
+		"text": "https://s3.example.com",
+		"reason": "An example URL as the placeholder of the S3 endpoint field: the same in every language."
+	},
+	{
+		"file": "lib/admin/OffsiteBackup.svelte",
+		"text": "https://cloud.example.org/remote.php/dav/files/you/qinqin/",
+		"reason": "An example Nextcloud WebDAV URL as the placeholder of the folder field: the same in every language."
+	},
+	{
 		"file": "lib/features/journal/manifest.ts",
 		"text": "Tesseract OCR",
 		"reason": "A credited product's name on the Sources page (data, like pack names), not interface text."

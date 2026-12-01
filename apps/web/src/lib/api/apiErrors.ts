@@ -165,7 +165,14 @@ export const API_ERROR_KEYS: Readonly<Record<string, MessageKey>> = {
 	source_language_unavailable: 'apiError.sourceLanguageUnavailable',
 	unknown_time_zone: 'apiError.unknownTimeZone',
 	too_many_changes: 'apiError.tooManyChanges',
-	licence_mismatch: 'apiError.licenceMismatch'
+	licence_mismatch: 'apiError.licenceMismatch',
+	invalid_offsite_setting: 'apiError.invalidOffsiteSetting',
+	secret_required: 'apiError.secretRequired',
+	secret_reentry_required: 'apiError.secretReentryRequired',
+	local_dir_unavailable: 'apiError.localDirUnavailable',
+	key_required: 'apiError.keyRequired',
+	passphrase_invalid: 'apiError.passphraseInvalid',
+	offsite_not_ready: 'apiError.offsiteNotReady'
 };
 
 /** The interface text of an API error code; an unknown code gives "Something went wrong (<code>)." */
