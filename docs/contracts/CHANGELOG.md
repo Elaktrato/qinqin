@@ -5,6 +5,18 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #202 — Wiktionary converter and the character-origin record (contract 71)
+
+- **New contract folder `origins/`** with the fixtures `origins.json` (rule `origins/record`: one line of an origins
+  pack's `origins.jsonl` — `char`, `kind` of eight, optional `components [{char, role, gloss?}]`, `text`; limits;
+  the Wiktionary page link a client shows with every origin) and `convert.json` (rule `origins/convert`: how
+  `server/tools/wiktionary` turns a kaikki.org extract line into a record).
+- **Pack type `origins`, format `origins-jsonl`** are named by the contract; #230 registers them. The generated pack
+  `han-origins-wiktionary` is absent until the owner pins the kaikki.org Chinese extract and runs the tool.
+- The tool also converts any pinned extract to a dictionary pack in the existing `json` format (not bundled).
+- No route, no stored data, no client behaviour yet: Go `internal/origins` reads and writes the record, web
+  `lib/origins/origin.ts` decodes it.
+
 ## #308 — search own content (contract 70)
 
 - Renumbered on merge: built as 68; #70 took 68 and #307 69.
