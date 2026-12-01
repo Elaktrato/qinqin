@@ -220,7 +220,8 @@ credentials -> [mfa] -> [password change] -> [enrolment] -> full.
   The password always stays: passkeys never replace it (v0.10.0).
 - **Confirmation:** `POST /api/account/passkeys/confirm/begin {}` and `/finish {ceremony, credential}` answer
   `{confirmation, expiresAt}`: single use, five minutes, this session only. It replaces the password (and code) as
-  `passkeyConfirmation` on: passkey register/remove, `POST /api/account/tokens`, `DELETE /api/account/mfa/totp`,
+  `passkeyConfirmation` on: passkey register/remove, `POST /api/account/tokens`, `POST /api/account/mfa/totp/setup` (a
+  full session), `DELETE /api/account/mfa/totp`,
   `POST /api/account/mfa/recovery-codes` and `DELETE /api/account`. A spent, expired or foreign one is 403
   `confirmation_invalid`. Refused assertions here are 403 `passkey_rejected` and spend the re-authentication budget.
 - **me and admin:** `me.mfa.passkeys` and `AdminUser.mfa.passkeys` count them; `recoveryCodesLeft` counts while the

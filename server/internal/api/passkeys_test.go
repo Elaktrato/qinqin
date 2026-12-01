@@ -483,3 +483,21 @@ func TestAdminResetRemovesPasskeys(t *testing.T) {
 		t.Fatalf("preview = %s", prev)
 	}
 }
+
+func TestAddingAnAuthenticatorToAPasskeyAccountNeedsItsSecondStep(t *testing.T) {
+	url, owner := newPasskeyEnv(t, api.WithSecrets(testSealer(), nil))
+	alice := registerUser(t, url, "alice", owner)
+	k := newSoftKey(t, pkRPID, pkOrigin)
+	reg := registerPasskey(t, url, alice, "alice", k, nil)
+	codes := reg["recoveryCodes"].([]any)
+	r := doJSON(t, "POST", url, "/api/account/mfa/totp/setup", alice, map[string]any{"password": "secret-pass-alice"})
+	if code, e := pkStatus(t, r); code != 403 || e != "code_invalid" {
+		t.Fatalf("password alone = %d %s", code, e)
+	}
+	if r := doJSON(t, "POST", url, "/api/account/mfa/totp/setup", alice, map[string]any{"password": "secret-pass-alice", "code": codes[0]}); r.StatusCode != 200 {
+		t.Fatalf("with a recovery code = %d", r.StatusCode)
+	}
+	if r := doJSON(t, "POST", url, "/api/account/mfa/totp/setup", alice, map[string]any{"passkeyConfirmation": confirmWith(t, url, alice, k)}); r.StatusCode != 200 {
+		t.Fatalf("with a passkey = %d", r.StatusCode)
+	}
+}

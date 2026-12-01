@@ -17,7 +17,8 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
 - **Changed answers:** `GET /api/auth/options` gains `passkeys`; `me.mfa` and `AdminUser.mfa` gain `passkeys`; the
   deletion preview gains `passkeys`; `mfa_required.methods` may contain `passkey`; `recoveryCodesLeft` also counts
   for an account with only passkeys. `POST /api/account/tokens`, `DELETE /api/account/mfa/totp`,
-  `POST /api/account/mfa/recovery-codes` and `DELETE /api/account` accept `passkeyConfirmation`. An account whose
+  `POST /api/account/mfa/recovery-codes`, `POST /api/account/mfa/totp/setup` and `DELETE /api/account` accept
+  `passkeyConfirmation`. An account whose
   second step is a passkey must give a recovery code (or a confirmation) where an authenticator code was asked.
 - **New error codes:** `passkeys_unavailable`, `passkey_origin_mismatch`, `passkey_expired` (409), `passkey_invalid`
   (401), `passkey_rejected`, `confirmation_invalid` (403), `passkey_exists`, `passkey_limit` (409),

@@ -7,6 +7,7 @@
 	import { t } from '$lib/i18n';
 	import Msg from '$lib/ui/Msg.svelte';
 	import { Button, Field } from '$lib/ui';
+	import PasskeyConfirm from './PasskeyConfirm.svelte';
 	import { codeFailure, otpAttrs, otpComplete, reconcileOtp } from './otpInput';
 	import { groupSecret, twoFactorChoices } from './mfaView';
 	import EmailVerify from './EmailVerify.svelte';
@@ -29,6 +30,8 @@
 	let step = $state<Step>('choose');
 	let heading: HTMLElement | undefined = $state();
 	let password = $state('');
+	// An account whose second step is a passkey also gives a recovery code (or confirms with the passkey, #156).
+	let recoveryCode = $state('');
 	let setup = $state<TotpSetup | null>(null);
 	let code = $state('');
 	let recovery = $state<string[]>([]);
@@ -45,6 +48,7 @@
 	const choices = $derived(twoFactorChoices(options));
 	const attrs = otpAttrs('totp');
 	const emailReady = $derived(app.auth.user?.email && app.auth.user.emailVerified);
+	const askRecovery = $derived((app.auth.user?.mfa?.passkeys ?? 0) > 0 && !app.auth.user?.mfa?.totp);
 
 	async function go(next: Step) {
 		step = next;
@@ -60,14 +64,15 @@
 		return errorText(err, fallback);
 	}
 
-	async function startTotp(event?: SubmitEvent) {
+	async function startTotp(event?: SubmitEvent | null, passkeyConfirmation?: string) {
 		event?.preventDefault();
 		if (busy) return;
 		busy = true;
 		error = '';
+		const proof = passkeyConfirmation ? { passkeyConfirmation } : { password, ...(askRecovery ? { code: recoveryCode.trim() } : {}) };
 		try {
-			setup = await totpSetup(forced ? {} : { password });
-			password = '';
+			setup = await totpSetup(forced ? {} : proof);
+			password = recoveryCode = '';
 			code = '';
 			await go('scan');
 		} catch (err) {
@@ -180,6 +185,13 @@
 				bind:value={password}
 				required
 			/>
+			{#if askRecovery}
+				<label>
+					{t('account.otp.recoveryCode')}
+					<input name="code" autocomplete="off" bind:value={recoveryCode} />
+				</label>
+				<PasskeyConfirm disabled={busy} onconfirmed={(c) => startTotp(null, c)} />
+			{/if}
 			{#if error}<p class="error" role="alert">{error}</p>{/if}
 			<Button type="submit" variant="primary" busy={busy} disabled={!password}
 				>{t('common.action.continue')}</Button

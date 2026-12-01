@@ -47,7 +47,7 @@ export interface TotpSetup {
 	expiresAt: string;
 }
 
-export function totpSetup(body: { password?: string; code?: string }): Promise<TotpSetup> {
+export function totpSetup(body: OwnProof): Promise<TotpSetup> {
 	return api('/api/account/mfa/totp/setup', { method: 'POST', body });
 }
 

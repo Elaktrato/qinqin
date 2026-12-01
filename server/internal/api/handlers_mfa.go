@@ -135,7 +135,8 @@ func (s *server) checkSecondFactor(w http.ResponseWriter, r *http.Request, userI
 	return false
 }
 
-// handleTOTPSetup serves POST /api/account/mfa/totp/setup {password, code?}:
+// handleTOTPSetup serves POST /api/account/mfa/totp/setup {password, code?} or
+// {passkeyConfirmation}:
 // a full session re-asks the password (an enrolment session does not), and a
 // user who already has an authenticator must also give a current code before
 // a replacement may start. The secret is returned once.
@@ -144,10 +145,7 @@ func (s *server) handleTOTPSetup(w http.ResponseWriter, r *http.Request) {
 	if p == nil {
 		return
 	}
-	var req struct {
-		Password string `json:"password"`
-		Code     string `json:"code"`
-	}
+	var req ownProof
 	if !readAccountBody(w, r, &req) {
 		return
 	}
@@ -155,16 +153,22 @@ func (s *server) handleTOTPSetup(w http.ResponseWriter, r *http.Request) {
 		s.writeMFAError(w, r, auth.ErrMFAUnavailable)
 		return
 	}
-	if p.Restriction() == "" && !s.verifyOwnPassword(w, r, p.User.ID, req.Password) {
-		return
-	}
-	has, err := auth.HasTOTP(r.Context(), s.db, p.User.ID)
-	if err != nil {
-		writeInternal(w, r)
-		return
-	}
-	if has && !s.secondFactorOK(w, r, p.User.ID, req.Code) {
-		return
+	if p.Restriction() == "" {
+		// A full session proves the password and the account's existing
+		// second step (an authenticator code, or a recovery code when it has
+		// only passkeys, #156), or a passkey confirmation instead.
+		if !s.confirmOwn(w, r, p, req, true) {
+			return
+		}
+	} else {
+		has, err := auth.HasTOTP(r.Context(), s.db, p.User.ID)
+		if err != nil {
+			writeInternal(w, r)
+			return
+		}
+		if has && !s.secondFactorOK(w, r, p.User.ID, req.Code) {
+			return
+		}
 	}
 	secret, expires, err := s.mfa.BeginTOTP(r.Context(), p.User.ID, s.now())
 	if err != nil {
