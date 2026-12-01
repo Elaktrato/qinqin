@@ -1,0 +1,350 @@
+{
+ "version": 1,
+ "rule": "search/passages",
+ "_doc": "Search own content (#308): the query rule, the term rule and the passage of a piece (snippet, highlights, hits, place) for a body and terms. Go: server/internal/search/contract_test.go. Offsets count Unicode code points, never bytes or UTF-16 units.",
+ "limits": {
+  "_doc": "queryMax: code points of a normalised query. context: code points kept on each side of the first hit. maxTerms: terms searched after the term rule. maxExpanded: dictionary entries a query adds. pageDefault, pageMax: results per page. readerOffsetMax: the reader's largest paragraph and offset in a book link (reader/sentence-sources.json limits).",
+  "queryMax": 100,
+  "context": 30,
+  "maxTerms": 24,
+  "maxExpanded": 5,
+  "pageDefault": 20,
+  "pageMax": 50,
+  "readerOffsetMax": 100000
+ },
+ "query": {
+  "_doc": "The query: white space (Unicode White_Space, U+3000 included) trimmed off both ends, every run of it inside becomes one ASCII space; then 1 to queryMax code points, else the request is refused (want null). rawRepeat [s, n] stands for s repeated n times.",
+  "cases": [
+   {
+    "raw": "  学习　 中文  ",
+    "want": "学习 中文"
+   },
+   {
+    "raw": "食べる",
+    "want": "食べる"
+   },
+   {
+    "raw": "xue\txi",
+    "want": "xue xi"
+   },
+   {
+    "raw": "",
+    "want": null
+   },
+   {
+    "raw": " 　 ",
+    "want": null
+   },
+   {
+    "rawRepeat": [
+     "字",
+     100
+    ],
+    "want": "字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字"
+   },
+   {
+    "rawRepeat": [
+     "字",
+     101
+    ],
+    "want": null
+   },
+   {
+    "rawRepeat": [
+     "𠮷",
+     100
+    ],
+    "want": "𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷"
+   }
+  ]
+ },
+ "terms": {
+  "_doc": "The term rule, applied to the query followed by its expansions: duplicates go, a term that contains another term goes (the shorter one finds it), the order of first appearance stays, then at most maxTerms are kept.",
+  "cases": [
+   {
+    "name": "an inflected form and its stem",
+    "in": [
+     "食べた",
+     "食べ",
+     "食べる",
+     "食べ"
+    ],
+    "want": [
+     "食べ"
+    ]
+   },
+   {
+    "name": "simplified and traditional",
+    "in": [
+     "学习",
+     "學習",
+     "学"
+    ],
+    "want": [
+     "學習",
+     "学"
+    ]
+   },
+   {
+    "name": "nothing contains another",
+    "in": [
+     "かく",
+     "書く",
+     "書き",
+     "書か"
+    ],
+    "want": [
+     "かく",
+     "書く",
+     "書き",
+     "書か"
+    ]
+   },
+   {
+    "name": "the cap",
+    "in": [
+     "t00",
+     "t01",
+     "t02",
+     "t03",
+     "t04",
+     "t05",
+     "t06",
+     "t07",
+     "t08",
+     "t09",
+     "t10",
+     "t11",
+     "t12",
+     "t13",
+     "t14",
+     "t15",
+     "t16",
+     "t17",
+     "t18",
+     "t19",
+     "t20",
+     "t21",
+     "t22",
+     "t23",
+     "t24",
+     "t25",
+     "t26",
+     "t27",
+     "t28",
+     "t29"
+    ],
+    "want": [
+     "t00",
+     "t01",
+     "t02",
+     "t03",
+     "t04",
+     "t05",
+     "t06",
+     "t07",
+     "t08",
+     "t09",
+     "t10",
+     "t11",
+     "t12",
+     "t13",
+     "t14",
+     "t15",
+     "t16",
+     "t17",
+     "t18",
+     "t19",
+     "t20",
+     "t21",
+     "t22",
+     "t23"
+    ]
+   }
+  ]
+ },
+ "passages": {
+  "_doc": "A piece is its title and its body; the body's lines (split at \\n) are its paragraphs. Matches: from the start of a text, at each position the longest term that occurs there is a match and the scan goes on after it; otherwise it moves one code point. hits counts the matches of the title and every line. The passage is taken from the first line with a match, else from the title (place null). The snippet is that text from context code points before its first match to context code points after its end (clipped to the text), with … in front when cut there and … at the end when cut there. highlights are the matches lying wholly inside the snippet, as [start, end) code points of the snippet (… counted). place is {line, start, end}: the line and the first match's range in it, for a book the reader's paragraph and range. No match anywhere: want null.",
+  "cases": [
+   {
+    "name": "CJK substring, the body first",
+    "title": "学习日记",
+    "body": "今天我和朋友一起学习中文。\n我们学习了很多新词。",
+    "terms": [
+     "学习"
+    ],
+    "want": {
+     "snippet": "今天我和朋友一起学习中文。",
+     "highlights": [
+      [
+       8,
+       10
+      ]
+     ],
+     "hits": 3,
+     "place": {
+      "line": 0,
+      "start": 8,
+      "end": 10
+     }
+    }
+   },
+   {
+    "name": "a long line is cut on both sides",
+    "title": "",
+    "body": "天天天天天天天天天天天天天天天天天天天天天天天天天天天天天天天天天天天天天天天天天天天天天天天天天天学习地地地地地地地地地地地地地地地地地地地地地地地地地地地地地地地地地地地地地地地地地地地地地地地地",
+    "terms": [
+     "学习"
+    ],
+    "want": {
+     "snippet": "…天天天天天天天天天天天天天天天天天天天天天天天天天天天天天天学习地地地地地地地地地地地地地地地地地地地地地地地地地地地地地地…",
+     "highlights": [
+      [
+       31,
+       33
+      ]
+     ],
+     "hits": 1,
+     "place": {
+      "line": 0,
+      "start": 50,
+      "end": 52
+     }
+    }
+   },
+   {
+    "name": "the longest term at a position, no overlaps",
+    "title": "",
+    "body": "食べた後で食べ物を食べる。",
+    "terms": [
+     "食べ",
+     "食べる"
+    ],
+    "want": {
+     "snippet": "食べた後で食べ物を食べる。",
+     "highlights": [
+      [
+       0,
+       2
+      ],
+      [
+       5,
+       7
+      ],
+      [
+       9,
+       12
+      ]
+     ],
+     "hits": 3,
+     "place": {
+      "line": 0,
+      "start": 0,
+      "end": 2
+     }
+    }
+   },
+   {
+    "name": "a hit in the title only",
+    "title": "東京の夏",
+    "body": "暑い日が続きます。",
+    "terms": [
+     "東京"
+    ],
+    "want": {
+     "snippet": "東京の夏",
+     "highlights": [
+      [
+       0,
+       2
+      ]
+     ],
+     "hits": 1,
+     "place": null
+    }
+   },
+   {
+    "name": "the first line with a hit is the place",
+    "title": "",
+    "body": "第一段。\n第二段有猫。\n猫在睡觉。",
+    "terms": [
+     "猫"
+    ],
+    "want": {
+     "snippet": "第二段有猫。",
+     "highlights": [
+      [
+       4,
+       5
+      ]
+     ],
+     "hits": 2,
+     "place": {
+      "line": 1,
+      "start": 4,
+      "end": 5
+     }
+    }
+   },
+   {
+    "name": "matches outside the snippet are not marked",
+    "title": "",
+    "body": "猫一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一猫猫",
+    "terms": [
+     "猫"
+    ],
+    "want": {
+     "snippet": "猫一一一一一一一一一一一一一一一一一一一一一一一一一一一一一一…",
+     "highlights": [
+      [
+       0,
+       1
+      ]
+     ],
+     "hits": 3,
+     "place": {
+      "line": 0,
+      "start": 0,
+      "end": 1
+     }
+    }
+   },
+   {
+    "name": "code points, not UTF-16",
+    "title": "",
+    "body": "𠮷野家の𠮷",
+    "terms": [
+     "𠮷"
+    ],
+    "want": {
+     "snippet": "𠮷野家の𠮷",
+     "highlights": [
+      [
+       0,
+       1
+      ],
+      [
+       4,
+       5
+      ]
+     ],
+     "hits": 2,
+     "place": {
+      "line": 0,
+      "start": 0,
+      "end": 1
+     }
+    }
+   },
+   {
+    "name": "no match",
+    "title": "标题",
+    "body": "正文",
+    "terms": [
+     "猫"
+    ],
+    "want": null
+   }
+  ]
+ }
+}

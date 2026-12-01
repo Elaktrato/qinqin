@@ -5,6 +5,19 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #308 — search own content (contract 68)
+
+- **New contract folder `search/`** with the fixtures `search/passages.json` (rule `search/passages`: the query rule,
+  the term rule, the snippet, highlights, hits and place of a piece, the limits) and `search/results.json` (rule
+  `search/results`: answers, the links a client makes of them, a snippet cut at its highlights).
+- **New route** `GET /api/search/own?workspace=&q=&source=&limit=&offset=`: the caller's own journal entries, books,
+  notes and own sentences matching the query and its dictionary expansion (kana, pinyin, inflected Japanese);
+  signed-in users, never a token; 404 `workspace_not_found`, 400 `bad_request`. Never cached.
+- **Deletion preview**: the field `searchIndex` (the indexed pieces of the account).
+- Stored data: migration 065 (`search_docs`, the FTS5 table `search_fts`, the queue `search_dirty`, triggers on
+  `journal_entries`, `library_books`, `keyed_rows` and `sentences`); derived, never in a personal export, deleted with
+  the account and the workspace.
+
 ## #301 — AI voices (contract 67)
 
 - **New contract folder `audio/`** with the fixture `audio/ai-voice.json` (rule `audio/ai-voice`): the voice order of a
