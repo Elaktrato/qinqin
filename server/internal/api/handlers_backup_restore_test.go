@@ -490,7 +490,9 @@ func TestTwoUploadsOfOneUserNeverBothSurvive(t *testing.T) {
 		resp.Body.Close()
 		first <- resp.StatusCode
 	}()
-	pw.Write([]byte("PK")) // the first upload has taken its slot and holds its file open
+	// The first upload has taken its slot and holds its file open: a zip's
+	// first bytes, past the 512 the intake sniffs before it creates the file.
+	pw.Write(append([]byte("PK\x03\x04"), make([]byte, 600)...))
 	deadline := time.Now().Add(5 * time.Second)
 	for time.Now().Before(deadline) {
 		if ents, _ := os.ReadDir(filepath.Join(e.data, "tmp", "restore")); len(ents) == 1 {
