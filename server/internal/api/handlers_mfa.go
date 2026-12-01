@@ -226,19 +226,21 @@ func (s *server) otherMethodLeft(ctx context.Context, u model.User, st auth.MFAS
 	if without != "totp" && st.TOTP {
 		return true
 	}
+	if without != "passkey" && st.Passkeys > 0 {
+		return true
+	}
 	return without != "email" && st.Email && u.EmailVerified && s.mailConfigured(ctx)
 }
 
-// handleTOTPDisable serves DELETE /api/account/mfa/totp {password, code}.
+// handleTOTPDisable serves DELETE /api/account/mfa/totp {password, code} or
+// {passkeyConfirmation} (#156).
 func (s *server) handleTOTPDisable(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
+	p := s.requirePrincipal(w, r)
+	if p == nil {
 		return
 	}
-	var req struct {
-		Password string `json:"password"`
-		Code     string `json:"code"`
-	}
+	u := &p.User
+	var req ownProof
 	if !readAccountBody(w, r, &req) {
 		return
 	}
@@ -256,7 +258,7 @@ func (s *server) handleTOTPDisable(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusConflict, "mfa_required", "Two-step sign-in is required here: turn on email codes before you remove the authenticator.")
 		return
 	}
-	if !s.verifyOwnPassword(w, r, u.ID, req.Password) || !s.secondFactorOK(w, r, u.ID, req.Code) {
+	if !s.confirmOwn(w, r, p, req, true) {
 		return
 	}
 	if err := auth.DisableTOTP(r.Context(), s.db, u.ID); err != nil {
@@ -267,29 +269,29 @@ func (s *server) handleTOTPDisable(w http.ResponseWriter, r *http.Request) {
 }
 
 // handleRecoveryCodes serves POST /api/account/mfa/recovery-codes
-// {password, code}: a new set replaces the old one (shown once).
+// {password, code} or {passkeyConfirmation}: a new set replaces the old one
+// (shown once). Recovery codes belong to a second step: an authenticator or
+// a passkey (#156).
 func (s *server) handleRecoveryCodes(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
+	p := s.requirePrincipal(w, r)
+	if p == nil {
 		return
 	}
-	var req struct {
-		Password string `json:"password"`
-		Code     string `json:"code"`
-	}
+	u := &p.User
+	var req ownProof
 	if !readAccountBody(w, r, &req) {
 		return
 	}
-	has, err := auth.HasTOTP(r.Context(), s.db, u.ID)
+	st, err := auth.LoadMFAState(r.Context(), s.db, u.ID)
 	if err != nil {
 		writeInternal(w, r)
 		return
 	}
-	if !has {
-		writeError(w, http.StatusConflict, "not_enabled", "Recovery codes belong to an authenticator: set one up first.")
+	if !st.SecondStep() {
+		writeError(w, http.StatusConflict, "not_enabled", "Recovery codes belong to an authenticator or a passkey: set one up first.")
 		return
 	}
-	if !s.verifyOwnPassword(w, r, u.ID, req.Password) || !s.secondFactorOK(w, r, u.ID, req.Code) {
+	if !s.confirmOwn(w, r, p, req, true) {
 		return
 	}
 	codes, err := auth.NewRecoveryCodes(r.Context(), s.db, u.ID)

@@ -5,6 +5,26 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #156 — passkeys (contract 80)
+
+- **New fixture `auth/passkeys.json`** (README "Passkeys"): WebAuthn sign-in, the second step with a passkey,
+  register, list, rename, remove, confirmation of sensitive actions and every refusal. One relying party: the host of
+  `QINQIN_PUBLIC_URL` (new variable) or of the email settings' public address; user verification always required.
+- **New routes:** `POST /api/auth/passkey/{begin,finish}`, `POST /api/auth/login/mfa/passkey/{begin,finish}`
+  (public, sign-in throttling); `GET /api/account/passkeys`, `POST /api/account/passkeys/register/{begin,finish}`,
+  `PATCH|DELETE /api/account/passkeys/{id}`, `POST /api/account/passkeys/confirm/{begin,finish}` (full session, never
+  a token, own rows only). None is cached offline.
+- **Changed answers:** `GET /api/auth/options` gains `passkeys`; `me.mfa` and `AdminUser.mfa` gain `passkeys`; the
+  deletion preview gains `passkeys`; `mfa_required.methods` may contain `passkey`; `recoveryCodesLeft` also counts
+  for an account with only passkeys. `POST /api/account/tokens`, `DELETE /api/account/mfa/totp`,
+  `POST /api/account/mfa/recovery-codes` and `DELETE /api/account` accept `passkeyConfirmation`. An account whose
+  second step is a passkey must give a recovery code (or a confirmation) where an authenticator code was asked.
+- **New error codes:** `passkeys_unavailable`, `passkey_origin_mismatch`, `passkey_expired` (409), `passkey_invalid`
+  (401), `passkey_rejected`, `confirmation_invalid` (403), `passkey_exists`, `passkey_limit` (409),
+  `invalid_passkey_name` (422). Audit actions `passkey_added`, `passkey_renamed`, `passkey_removed`,
+  `passkey_clone_warning`; detail keys `passkeyId`, `passkeys`.
+- **Stored:** migration 073 (`passkeys`, `passkey_handles`): deleted with the account, never exported.
+
 ## #310 — storage overview (contract 73)
 
 - **New folder `storage/`** (README, fixture `storage.json`): the twelve categories of the data directory, the

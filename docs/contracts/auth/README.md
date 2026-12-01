@@ -22,6 +22,7 @@ examples of its throttling subset and a test checks that both agree on every cod
 | `admin-reauth.json` | The rule for when PATCH users/{id} and PATCH settings/auth need re-authentication, as cases (decoded by Go and web tests) |
 | `mfa-login.json` | `mfa_required`, the second step, `mfa_enrollment_required`, sign-in by emailed code |
 | `mfa-setup.json` | Authenticator setup and confirm (secret and recovery codes shown once) |
+| `passkeys.json` | Passkeys (WebAuthn, #156): sign-in, the second step, register, list, rename, remove, confirmation of sensitive actions and every refusal (decoded by Go and web tests) |
 | `reset.json` | Reset link check and use (a login-shaped answer) |
 | `tokens.json` | Personal access tokens: create (the token is shown once), list, revoke one / all, and every refusal of the token gate |
 | `tokens-routes.json` | GENERATED from the route table: every route an access token may use, its scope and how a workspace-limited token fares (`any`, `query`, `refused`) |
@@ -181,6 +182,55 @@ credentials -> [mfa] -> [password change] -> [enrolment] -> full.
 - Email verification: `PUT /api/account/email` answers `verification`: `sent`, `unavailable` or
   `none`; `POST /api/account/email/verify {code}` (403 `code_invalid` / `challenge_expired`).
 - The client never computes TOTP and never stores a challenge beyond its screen.
+
+## Passkeys (WebAuthn, #156; `passkeys.json`)
+
+- **One relying party.** The RP ID is the host of the server's public address (`QINQIN_PUBLIC_URL`, else the public
+  address of Admin → Email) and that address is the only accepted origin. It must be `https://` with a domain name,
+  or `http://localhost[:port]`; otherwise `options.passkeys` is false and every ceremony answers 409
+  `passkeys_unavailable` with `reason` (`no_public_url`, `not_https`, `ip_address`, `not_a_domain`). A ceremony
+  started from another origin answers 409 `passkey_origin_mismatch` with the `origin` to open. No second origin, no
+  `android:apk-key-hash:` origin, no related origins.
+- **Ceremonies** are two calls: `begin` answers `{ceremony, publicKey, expiresAt}` (WebAuthn options JSON, binary
+  values base64url without padding), `finish` takes `{ceremony, credential}` (the `PublicKeyCredential` as JSON,
+  base64url). Five minutes, single use (409 `passkey_expired` otherwise). Register and confirm ceremonies belong to
+  the session that began them, the second-step ceremony to its challenge.
+- **Always user verification** (`userVerification: "required"`), discoverable credentials
+  (`residentKey: "required"`), attestation `none`. A passkey therefore proves two factors.
+- **Sign-in:** `POST /api/auth/passkey/begin {}` and `/finish {ceremony, credential, deviceName?}` answer like a
+  password sign-in that needed no second step (`ok` or `password_change_required` with a token); 401
+  `passkey_invalid` for any refused assertion (signature, origin, RP ID, challenge, no UV, unknown or removed
+  passkey, a counter that went back — the last is audited `passkey_clone_warning`), 403 `account_disabled`. The
+  same options serve the browser's passkey autofill (`mediation: "conditional"`, a client choice).
+- **Second step:** an account with a passkey is asked for a second step after its password: `mfa_required.methods`
+  gains `passkey` (`["passkey", "recovery"]`, or `["totp", "passkey", "recovery"]` with an authenticator, plus
+  `email` as before). Answer with `POST /api/auth/login/mfa/passkey/begin {challenge}` and
+  `/finish {challenge, ceremony, credential}`; a refused assertion spends one of the challenge's five attempts (401
+  `passkey_invalid` with `attemptsLeft`).
+- **Own passkeys** (full session of a person; never an access token; own rows only, 404 otherwise):
+  `GET /api/account/passkeys` → `{passkeys: [{id, name, createdAt, lastUsedAt, transports, backedUp}], available,
+  max, rpId?, origin?, reason?}`. `POST /api/account/passkeys/register/begin {name, password, code?}` or
+  `{name, passkeyConfirmation}` re-authenticates: the password plus the account's second step (an authenticator or
+  recovery code; a recovery code when the account has only passkeys). `register/finish` answers 201
+  `{passkey, recoveryCodes?}`: the account's FIRST second step issues ten recovery codes (shown once); 403
+  `passkey_rejected`, 409 `passkey_exists`, `passkey_limit` (20), 422 `invalid_passkey_name` (1–64 characters).
+  `PATCH /api/account/passkeys/{id} {name}` (204), `DELETE /api/account/passkeys/{id}` with the same
+  re-authentication as registering (204; 409 `mfa_required` when two-step sign-in is required and it is the last
+  second step). Removing the last passkey of an account without an authenticator also removes its recovery codes.
+  The password always stays: passkeys never replace it (v0.10.0).
+- **Confirmation:** `POST /api/account/passkeys/confirm/begin {}` and `/finish {ceremony, credential}` answer
+  `{confirmation, expiresAt}`: single use, five minutes, this session only. It replaces the password (and code) as
+  `passkeyConfirmation` on: passkey register/remove, `POST /api/account/tokens`, `DELETE /api/account/mfa/totp`,
+  `POST /api/account/mfa/recovery-codes` and `DELETE /api/account`. A spent, expired or foreign one is 403
+  `confirmation_invalid`. Refused assertions here are 403 `passkey_rejected` and spend the re-authentication budget.
+- **me and admin:** `me.mfa.passkeys` and `AdminUser.mfa.passkeys` count them; `recoveryCodesLeft` counts while the
+  account has an authenticator or a passkey. The administrator's two-step reset removes every passkey (audit
+  `mfa_reset` gains `passkeys`); the deletion preview counts `passkeys`.
+- **Audit:** `passkey_added`, `passkey_renamed`, `passkey_removed` (detail `passkeyId`), `passkey_clone_warning`.
+  Never a label, credential id, key or challenge.
+- **Stored:** credential id, COSE public key, sign counter, transports, AAGUID, backup flags, attestation format, the
+  label and dates, and a random 32-byte user handle per user. Deleted with the account; never in a personal export
+  (security data, kept on a personal restore); in the server backup's database.
 
 ## Second-wave rules
 - `mfa_required.methods` lists exactly what may be answered; `email` appears only after a password sign-in. After a

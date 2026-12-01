@@ -1,0 +1,108 @@
+{
+  "_doc": "Passkeys (WebAuthn, #156; README 'Passkeys'). Every ceremony is two calls: begin answers {ceremony, publicKey, expiresAt}; publicKey is the WebAuthn options JSON (binary values base64url without padding) for navigator.credentials.create / get; finish sends {ceremony, credential} where credential is the PublicKeyCredential as JSON (PublicKeyCredential.toJSON(): id, rawId, type, response with base64url clientDataJSON and attestationObject or authenticatorData, signature, userHandle; clientExtensionResults). A ceremony lives 5 minutes and is used once; register and confirm ceremonies belong to the session that began them, a second-step ceremony to its challenge. User verification is required everywhere, so a passkey is a complete sign-in and also the second step. All values here are fake.",
+  "login_begin": {
+    "request": {"method": "POST", "path": "/api/auth/passkey/begin", "body": {}},
+    "status": 200,
+    "body": {"ceremony": "cer_example", "expiresAt": "2026-12-01T12:05:00Z", "publicKey": {"challenge": "Y2hhbGxlbmdl", "timeout": 300000, "rpId": "qinqin.example.org", "userVerification": "required"}}
+  },
+  "login_finish": {
+    "request": {"method": "POST", "path": "/api/auth/passkey/finish", "body": {"ceremony": "cer_example", "credential": {"id": "Y3JlZA", "rawId": "Y3JlZA", "type": "public-key", "response": {"clientDataJSON": "e30", "authenticatorData": "YXV0aA", "signature": "c2ln", "userHandle": "aGFuZGxl"}, "clientExtensionResults": {}}, "deviceName": "Firefox on Linux"}},
+    "status": 200,
+    "body": {"status": "ok", "token": "tok_example", "user": {"id": 2, "username": "bobby", "admin": false, "email": null, "emailVerified": false, "mustChangePassword": false, "createdAt": "2026-11-15T12:00:00Z"}}
+  },
+  "login_invalid": {
+    "request": {"method": "POST", "path": "/api/auth/passkey/finish", "body": {"ceremony": "cer_example", "credential": {"id": "Y3JlZA"}}},
+    "status": 401,
+    "body": {"error": "passkey_invalid", "message": "That passkey was not accepted. Try again or sign in with your password."}
+  },
+  "expired": {
+    "request": {"method": "POST", "path": "/api/auth/passkey/finish", "body": {"ceremony": "cer_gone", "credential": {}}},
+    "status": 409,
+    "body": {"error": "passkey_expired", "message": "This passkey request has expired. Start again."}
+  },
+  "unavailable": {
+    "request": {"method": "POST", "path": "/api/auth/passkey/begin", "body": {}},
+    "status": 409,
+    "body": {"error": "passkeys_unavailable", "message": "Passkeys need the server's public HTTPS address (QINQIN_PUBLIC_URL or the public address in the email settings).", "reason": "no_public_url"}
+  },
+  "origin_mismatch": {
+    "request": {"method": "POST", "path": "/api/auth/passkey/begin", "headers": {"Origin": "https://other.example.org"}, "body": {}},
+    "status": 409,
+    "body": {"error": "passkey_origin_mismatch", "message": "Passkeys work only at https://qinqin.example.org. Open qinqin at that address to use them.", "origin": "https://qinqin.example.org"}
+  },
+  "mfa_required": {
+    "request": {"method": "POST", "path": "/api/auth/login", "body": {"username": "bobby", "password": "<password>"}},
+    "status": 200,
+    "body": {"status": "mfa_required", "challenge": "chal_example", "methods": ["passkey", "recovery"], "emailHint": null, "expiresAt": "2026-12-01T12:10:00Z"}
+  },
+  "mfa_begin": {
+    "request": {"method": "POST", "path": "/api/auth/login/mfa/passkey/begin", "body": {"challenge": "chal_example"}},
+    "status": 200,
+    "body": {"ceremony": "cer_example", "expiresAt": "2026-12-01T12:05:00Z", "publicKey": {"challenge": "Y2hhbGxlbmdl", "timeout": 300000, "rpId": "qinqin.example.org", "allowCredentials": [{"type": "public-key", "id": "Y3JlZA", "transports": ["internal", "hybrid"]}], "userVerification": "required"}}
+  },
+  "mfa_finish": {
+    "request": {"method": "POST", "path": "/api/auth/login/mfa/passkey/finish", "body": {"challenge": "chal_example", "ceremony": "cer_example", "credential": {"id": "Y3JlZA", "rawId": "Y3JlZA", "type": "public-key", "response": {"clientDataJSON": "e30", "authenticatorData": "YXV0aA", "signature": "c2ln", "userHandle": "aGFuZGxl"}, "clientExtensionResults": {}}}},
+    "status": 200,
+    "body": {"status": "ok", "token": "tok_example", "user": {"id": 2, "username": "bobby", "admin": false, "email": null, "emailVerified": false, "mustChangePassword": false, "createdAt": "2026-11-15T12:00:00Z"}}
+  },
+  "mfa_invalid": {
+    "request": {"method": "POST", "path": "/api/auth/login/mfa/passkey/finish", "body": {"challenge": "chal_example", "ceremony": "cer_example", "credential": {"id": "Y3JlZA"}}},
+    "status": 401,
+    "body": {"error": "passkey_invalid", "message": "That passkey was not accepted. Try again or use another method.", "attemptsLeft": 4}
+  },
+  "list": {
+    "request": {"method": "GET", "path": "/api/account/passkeys"},
+    "status": 200,
+    "body": {"passkeys": [{"id": 1, "name": "Laptop", "createdAt": "2026-12-01T12:00:00Z", "lastUsedAt": "2026-12-01T12:30:00Z", "transports": ["internal", "hybrid"], "backedUp": true}], "available": true, "max": 20, "rpId": "qinqin.example.org", "origin": "https://qinqin.example.org"}
+  },
+  "list_unavailable": {
+    "request": {"method": "GET", "path": "/api/account/passkeys"},
+    "status": 200,
+    "body": {"passkeys": [], "available": false, "max": 20, "reason": "no_public_url"}
+  },
+  "register_begin": {
+    "request": {"method": "POST", "path": "/api/account/passkeys/register/begin", "body": {"name": "Laptop", "password": "<password>", "code": "<code when the account has a second step>"}},
+    "status": 200,
+    "body": {"ceremony": "cer_example", "expiresAt": "2026-12-01T12:05:00Z", "publicKey": {"rp": {"name": "qinqin", "id": "qinqin.example.org"}, "user": {"name": "bobby", "displayName": "bobby", "id": "aGFuZGxl"}, "challenge": "Y2hhbGxlbmdl", "pubKeyCredParams": [{"type": "public-key", "alg": -7}], "timeout": 300000, "authenticatorSelection": {"requireResidentKey": true, "residentKey": "required", "userVerification": "required"}, "attestation": "none"}}
+  },
+  "register_finish": {
+    "request": {"method": "POST", "path": "/api/account/passkeys/register/finish", "body": {"ceremony": "cer_example", "credential": {"id": "Y3JlZA", "rawId": "Y3JlZA", "type": "public-key", "response": {"clientDataJSON": "e30", "attestationObject": "YXR0", "transports": ["internal", "hybrid"]}, "clientExtensionResults": {}}}},
+    "status": 201,
+    "body": {"passkey": {"id": 1, "name": "Laptop", "createdAt": "2026-12-01T12:00:00Z", "lastUsedAt": null, "transports": ["internal", "hybrid"], "backedUp": true}, "recoveryCodes": ["ABCD-EFGH-IJKL-MNOP"]}
+  },
+  "register_rejected": {
+    "request": {"method": "POST", "path": "/api/account/passkeys/register/finish", "body": {"ceremony": "cer_example", "credential": {"id": "Y3JlZA"}}},
+    "status": 403,
+    "body": {"error": "passkey_rejected", "message": "The passkey could not be verified. Try again; your device must ask for your PIN, fingerprint or face."}
+  },
+  "rename": {
+    "request": {"method": "PATCH", "path": "/api/account/passkeys/1", "body": {"name": "Work key"}},
+    "status": 204,
+    "body": null
+  },
+  "remove": {
+    "request": {"method": "DELETE", "path": "/api/account/passkeys/1", "body": {"passkeyConfirmation": "conf_example"}},
+    "status": 204,
+    "body": null
+  },
+  "confirm_begin": {
+    "request": {"method": "POST", "path": "/api/account/passkeys/confirm/begin", "body": {}},
+    "status": 200,
+    "body": {"ceremony": "cer_example", "expiresAt": "2026-12-01T12:05:00Z", "publicKey": {"challenge": "Y2hhbGxlbmdl", "timeout": 300000, "rpId": "qinqin.example.org", "allowCredentials": [{"type": "public-key", "id": "Y3JlZA", "transports": ["internal", "hybrid"]}], "userVerification": "required"}}
+  },
+  "confirm_finish": {
+    "request": {"method": "POST", "path": "/api/account/passkeys/confirm/finish", "body": {"ceremony": "cer_example", "credential": {"id": "Y3JlZA", "rawId": "Y3JlZA", "type": "public-key", "response": {"clientDataJSON": "e30", "authenticatorData": "YXV0aA", "signature": "c2ln", "userHandle": "aGFuZGxl"}, "clientExtensionResults": {}}}},
+    "status": 200,
+    "body": {"confirmation": "conf_example", "expiresAt": "2026-12-01T12:05:00Z"}
+  },
+  "confirmation_invalid": {
+    "request": {"method": "POST", "path": "/api/account/tokens", "body": {"name": "sync", "scope": "read", "expiresInDays": 30, "passkeyConfirmation": "conf_used"}},
+    "status": 403,
+    "body": {"error": "confirmation_invalid", "message": "The passkey confirmation has expired or was already used. Confirm again."}
+  },
+  "remove_last_enforced": {
+    "request": {"method": "DELETE", "path": "/api/account/passkeys/1", "body": {"passkeyConfirmation": "conf_example"}},
+    "status": 409,
+    "body": {"error": "mfa_required", "message": "Two-step sign-in is required here: set up an authenticator or email codes before you remove your last passkey."}
+  }
+}

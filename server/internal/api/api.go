@@ -31,6 +31,11 @@ import (
 // server carries the shared database handle and data directory for all
 // route handlers.
 type server struct {
+	// publicURL is QINQIN_PUBLIC_URL (normalised; "" when unset): the
+	// passkeys' relying party before the mail settings' address (#156).
+	publicURL string
+	// ceremonies holds the passkey ceremonies in flight (#156).
+	ceremonies ceremonyStore
 	// speech is the cache of AI voice clips (#301).
 	speech *aispeech.Store
 	// segmentHook runs inside POST /api/segment once its slot is taken
@@ -184,6 +189,10 @@ func WithSecrets(current, previous *secretbox.Sealer) Option {
 	return func(s *server) { s.sealCur, s.sealPrev = current, previous }
 }
 
+// WithPublicURL sets the canonical public address (QINQIN_PUBLIC_URL,
+// already normalised by mail.NormalisePublicURL); passkeys bind to it.
+func WithPublicURL(u string) Option { return func(s *server) { s.publicURL = u } }
+
 // WithMail mounts the mail service (SMTP settings, queue); without it every
 // mail-dependent feature is hidden.
 func WithMail(svc *mail.Service) Option { return func(s *server) { s.mail = svc } }
@@ -309,6 +318,21 @@ func (s *server) routes() []route {
 		{"POST /api/auth/login", s.handleLogin, accPublic, nil, noTok},
 		{"POST /api/auth/login/mfa", s.handleLoginMFA, accPublic, nil, noTok},
 		{"POST /api/auth/login/mfa/email", s.handleLoginMFAEmail, accPublic, nil, noTok},
+		// Passkeys (#156, docs/contracts/auth/passkeys.json): sign-in and the
+		// second step are public (client bucket; the finish also spends the
+		// account bucket or the challenge's attempts); the account routes need
+		// a full session of a person, never a token; own rows only.
+		{"POST /api/auth/passkey/begin", s.handlePasskeyLoginBegin, accPublic, nil, noTok},
+		{"POST /api/auth/passkey/finish", s.handlePasskeyLoginFinish, accPublic, nil, noTok},
+		{"POST /api/auth/login/mfa/passkey/begin", s.handleLoginMFAPasskeyBegin, accPublic, nil, noTok},
+		{"POST /api/auth/login/mfa/passkey/finish", s.handleLoginMFAPasskeyFinish, accPublic, nil, noTok},
+		{"GET /api/account/passkeys", s.handleListPasskeys, accUser, nil, noTok},
+		{"POST /api/account/passkeys/register/begin", s.handlePasskeyRegisterBegin, accUser, nil, noTok},
+		{"POST /api/account/passkeys/register/finish", s.handlePasskeyRegisterFinish, accUser, nil, noTok},
+		{"PATCH /api/account/passkeys/{id}", s.handleRenamePasskey, accUser, nil, noTok},
+		{"DELETE /api/account/passkeys/{id}", s.handleRemovePasskey, accUser, nil, noTok},
+		{"POST /api/account/passkeys/confirm/begin", s.handlePasskeyConfirmBegin, accUser, nil, noTok},
+		{"POST /api/account/passkeys/confirm/finish", s.handlePasskeyConfirmFinish, accUser, nil, noTok},
 		{"POST /api/auth/email-login/start", s.handleEmailLoginStart, accPublic, nil, noTok},
 		{"POST /api/auth/email-login/verify", s.handleEmailLoginVerify, accPublic, nil, noTok},
 		{"POST /api/auth/logout", s.handleLogout, accSession, []string{restrictionPasswordChange, restrictionMFAEnrollment}, noTok},

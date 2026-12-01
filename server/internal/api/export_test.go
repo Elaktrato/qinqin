@@ -105,3 +105,8 @@ func WithPushSender(sender reminders.PushSender) Option {
 		s.push.sender = sender
 	}
 }
+
+// PasskeyOriginForTest exposes the public-address check of passkeys (#156).
+func PasskeyOriginForTest(address string) (origin, rpID, reason string) {
+	return passkeyOrigin(address)
+}
