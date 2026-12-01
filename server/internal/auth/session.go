@@ -15,8 +15,12 @@ import (
 )
 
 // SessionIdle is how long a session may go unused before it stops
-// authenticating (and the janitor prunes it). There is no absolute limit.
+// authenticating (and the janitor prunes it).
 const SessionIdle = 90 * 24 * time.Hour
+
+// SessionMaxAge is how long a session lives at most, however often it is
+// used (#325): a copied token does not live forever.
+const SessionMaxAge = 365 * 24 * time.Hour
 
 // lastUsedEvery bounds how often a session's last_used_at is written, so
 // reads do not become writes.
@@ -75,8 +79,8 @@ func NewSession(ctx context.Context, sqlDB *sql.DB, userID int64, o LoginOptions
 }
 
 // Authenticate resolves the bearer token of r. nil, nil means the request
-// is not authenticated (no token, unknown, idle too long, or the user is
-// disabled); an error means the lookup failed.
+// is not authenticated (no token, unknown, idle too long, older than
+// SessionMaxAge, or the user is disabled); an error means the lookup failed.
 func Authenticate(r *http.Request, sqlDB *sql.DB) (*Principal, error) {
 	token := bearerToken(r)
 	// An access token is never looked up as a session (and the reverse:
@@ -95,8 +99,9 @@ func Authenticate(r *http.Request, sqlDB *sql.DB) (*Principal, error) {
 		       users.must_change_password, users.must_change_after, users.created_at,
 		       sessions.id, sessions.level, sessions.last_used_at
 		FROM sessions JOIN users ON users.id = sessions.user_id
-		WHERE sessions.token_hash = ? AND users.disabled_at IS NULL AND sessions.last_used_at > ?`,
-		hashToken(token), at.Add(-SessionIdle).Format(time.RFC3339)).Scan(
+		WHERE sessions.token_hash = ? AND users.disabled_at IS NULL AND sessions.last_used_at > ?
+		  AND sessions.created_at > ?`,
+		hashToken(token), at.Add(-SessionIdle).Format(time.RFC3339), at.Add(-SessionMaxAge).Format(time.RFC3339)).Scan(
 		&p.User.ID, &p.User.Username, &admin, &email, &verified, &must, &mustAfter, &p.User.CreatedAt,
 		&p.SessionID, &p.Level, &lastUsed)
 	if errors.Is(err, sql.ErrNoRows) {

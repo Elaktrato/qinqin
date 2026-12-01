@@ -1,7 +1,7 @@
 {
   "_doc": "The one catalogue of API error codes (every route, not only auth). Every error body is {\"error\": code, \"message\": English sentence}. throttle-responses.json holds worked examples of the sign-in throttling subset; each of its codes and statuses must appear here with the same status.",
   "bad_request": {"status": 400, "meaning": "Malformed or incomplete request: a body that is not the JSON the route reads, or a query parameter or form field that is missing or not in its format; the message names it. The AI routes answer it with 422 when the provider refused the request."},
-  "unauthorized": {"status": 401, "meaning": "No session, or the token is unknown, idle for 90 days or revoked, or the access token is unknown, expired or revoked. The client drops its token and shows sign-in."},
+  "unauthorized": {"status": 401, "meaning": "No session, or the token is unknown, idle for 90 days, older than 365 days or revoked, or the access token is unknown, expired or revoked. The client drops its token and shows sign-in."},
   "bad_credentials": {"status": 401, "meaning": "Wrong username or password at sign-in (anonymous step, not a lost session)."},
   "forbidden": {"status": 403, "meaning": "The route needs an administrator."},
   "registration_closed": {"status": 403, "meaning": "Registration is closed: only an administrator creates accounts (the instance already has users and the mode is closed)."},

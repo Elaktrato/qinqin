@@ -7,7 +7,7 @@ Every error body is JSON `{"error": code, "message": "English sentence"}`. Branc
 | Code | Status | Meaning |
 |---|---|---|
 | `bad_request` | 400 | Malformed or incomplete request: a body that is not the JSON the route reads, or a query parameter or form field that is missing or not in its format; the message names it. The AI routes answer it with 422 when the provider refused the request. |
-| `unauthorized` | 401 | No session, or the token is unknown, idle for 90 days or revoked, or the access token is unknown, expired or revoked. The client drops its token and shows sign-in. |
+| `unauthorized` | 401 | No session, or the token is unknown, idle for 90 days, older than 365 days or revoked, or the access token is unknown, expired or revoked. The client drops its token and shows sign-in. |
 | `bad_credentials` | 401 | Wrong username or password at sign-in (anonymous step, not a lost session). |
 | `forbidden` | 403 | The route needs an administrator. |
 | `registration_closed` | 403 | Registration is closed: only an administrator creates accounts (the instance already has users and the mode is closed). |

@@ -31,8 +31,9 @@ examples of its throttling subset and a test checks that both agree on every cod
 ## Tokens
 - A bearer token is 64 hex characters, returned once by login. Treat it as opaque; never log it,
   never show it, keep it in secure storage (the web app: `localStorage` key `qinqin.token`).
-- The server stores only its SHA-256. A session unused for 90 days stops working (there is no
-  absolute lifetime); each use refreshes it (at most one write per 5 minutes).
+- The server stores only its SHA-256. A session unused for 90 days stops working; each use refreshes
+  it (at most one write per 5 minutes). A session ends 365 days after sign-in however often it is
+  used (#325): the client then answers the 401 like any other and shows sign-in.
 - Send `Authorization: Bearer <token>`. `POST /api/auth/logout` ends exactly that session (204).
 
 ## Personal access tokens
