@@ -5,6 +5,8 @@
 	"mail.loginCode.subject": "Dein qinqin-Anmeldecode",
 	"mail.mfaCode.body": "Dein Bestätigungscode für die Zwei-Faktor-Anmeldung bei {site} lautet:\n\n{code}\n\nEr ist {minutes} Minuten gültig und lässt sich nur einmal verwenden.\n\nWarst du das nicht, kennt jemand dein Passwort: Ändere es und ignoriere diesen Code.\n",
 	"mail.mfaCode.subject": "Dein qinqin-Bestätigungscode",
+	"mail.offsiteFailed.body": "Die geplante externe Sicherung von {site} ist fehlgeschlagen.\n\nUnter Einstellungen, Admin, Sicherung siehst du den Grund und kannst sie erneut starten. Bis eine Sicherung gelingt, ist die neueste Kopie im Sicherungsspeicher älter als geplant.\n\nDu bekommst diese E-Mail, weil du Admin von {site} bist.\n",
+	"mail.offsiteFailed.subject": "qinqin: Externe Sicherung fehlgeschlagen",
 	"mail.reminder.body": "Hallo, hier ist {site}.\n\n{lines}\n\nqinqin öffnen: {link}\n\nDu bekommst diese E-Mail, weil du Lernerinnerungen eingeschaltet hast. Mit einem Klick bestellst du diese E-Mails ab: {unsubscribe}\n\nDu kannst sie auch unter Einstellungen, Mitteilungen ändern.\n",
 	"mail.reminder.subject": "Deine qinqin-Lernerinnerung",
 	"mail.reminderDue.body": "{count, plural, one {# Karte ist zur Wiederholung fällig.} other {# Karten sind zur Wiederholung fällig.}}",

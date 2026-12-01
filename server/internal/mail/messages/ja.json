@@ -5,6 +5,8 @@
 	"mail.loginCode.subject": "qinqinのログイン用コード",
 	"mail.mfaCode.body": "{site}の2段階認証の確認コードは次のとおりです。\n\n{code}\n\n有効期間は{minutes}分で、1回だけ使えます。\n\nお心当たりがない場合は、第三者にパスワードを知られています。パスワードを変更し、このコードは無視してください。\n",
 	"mail.mfaCode.subject": "qinqinの2段階認証コード",
+	"mail.offsiteFailed.body": "{site}の定期外部バックアップに失敗しました。\n\n「設定」の「管理」にある「バックアップ」で原因を確認し、もう一度実行してください。バックアップが成功するまで、バックアップ先にある最新のコピーは予定より古いままです。\n\nこのメールは、{site}の管理者に送信しています。\n",
+	"mail.offsiteFailed.subject": "qinqinの外部バックアップに失敗しました",
 	"mail.reminder.body": "{site}から学習のリマインダーをお送りします。\n\n{lines}\n\nqinqinを開く：{link}\n\n学習リマインダーをオンにしているため、このメールをお送りしています。次のリンクから、ワンクリックで配信を停止できます：{unsubscribe}\n\n「設定」の「通知」でも変更できます。\n",
 	"mail.reminder.subject": "qinqinの学習リマインダー",
 	"mail.reminderDue.body": "{count, plural, other {復習予定のカードが#枚あります。}}",
