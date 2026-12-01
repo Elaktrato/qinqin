@@ -36,7 +36,6 @@ export interface CharacterOrigin {
 
 const HAN = /^\p{Script=Han}$/u;
 const BIDI_OR_CONTROL = /[\p{Cc}‪-‮⁦-⁩]/u;
-const encoder = new TextEncoder();
 
 function oneCodePoint(s: string): number | null {
 	const cps = [...s];
@@ -63,7 +62,7 @@ function isText(s: unknown, maxBytes: number): s is string {
 		typeof s === 'string' &&
 		s.trim() !== '' &&
 		s.trim() === s &&
-		encoder.encode(s).length <= maxBytes &&
+		new TextEncoder().encode(s).length <= maxBytes &&
 		!BIDI_OR_CONTROL.test(s)
 	);
 }
