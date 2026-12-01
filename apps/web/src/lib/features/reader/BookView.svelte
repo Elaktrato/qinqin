@@ -1889,7 +1889,9 @@
 	   the reader text), its lines right to left, scrolling sideways inside the page. */
 	article.vertical {
 		writing-mode: vertical-rl;
-		block-size: auto;
+		/* An orthogonal flow sizes its block axis (the width) to its content: hold it to the reading column. */
+		width: 100%;
+		max-width: 100%;
 		inline-size: clamp(20rem, calc(100svh - 11rem - var(--bottom-bar-space, 0px)), 50rem);
 		max-inline-size: none;
 		overflow-x: auto;
