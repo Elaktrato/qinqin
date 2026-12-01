@@ -120,3 +120,33 @@ describe('planParagraph word states at scale', () => {
 		});
 	});
 });
+
+describe('planParagraph: upright digits (#150)', () => {
+	const up = (plan: ReturnType<typeof planParagraph>) =>
+		plan.map((g) => g.segs.map((s) => [s.text, s.startInRun, s.upright ?? false, s.highlight?.id ?? null]));
+
+	it('cuts an upright run into its own piece', () => {
+		const plan = planParagraph([{ text: '第12章' }], [], [], true, [], [{ start: 1, end: 3 }]);
+		expect(up(plan)).toEqual([[['第', 0, false, null], ['12', 1, true, null], ['章', 3, false, null]]]);
+	});
+
+	it('keeps the highlight over an upright run, cut at its edges', () => {
+		const plan = planParagraph([{ text: '第12章' }], [hl(7, 0, 4)], [], true, [], [{ start: 1, end: 3 }]);
+		expect(up(plan)).toEqual([[['第', 0, false, 7], ['12', 1, true, 7], ['章', 3, false, 7]]]);
+	});
+
+	it('offsets stay in UTF-16 per run and a run edge inside a range drops it', () => {
+		const plan = planParagraph([{ text: '𠮷1' }, { text: '2日' }], [], [], true, [], [{ start: 1, end: 3 }]);
+		expect(up(plan)).toEqual([[['𠮷1', 0, false, null]], [['2日', 0, false, null]]]);
+		const plan2 = planParagraph([{ text: '𠮷3人' }], [], [], true, [], [{ start: 1, end: 2 }]);
+		expect(up(plan2)).toEqual([[['𠮷', 0, false, null], ['3', 2, true, null], ['人', 3, false, null]]]);
+	});
+
+	it('marks the upright piece inside a word state', () => {
+		const plan = planParagraph([{ text: '3人' }], [], [], true, [{ start: 0, end: 2, state: 'new' }], [{ start: 0, end: 1 }]);
+		expect(plan[0].segs.map((s) => [s.text, s.upright ?? false, s.word, s.wordEnd ?? false])).toEqual([
+			['3', true, 'new', false],
+			['人', false, 'new', true]
+		]);
+	});
+});
