@@ -1,0 +1,625 @@
+package api_test
+
+import (
+	"bytes"
+	"context"
+	"database/sql"
+	"encoding/json"
+	"fmt"
+	"io"
+	"mime/multipart"
+	"net/http"
+	"os"
+	"path/filepath"
+	"regexp"
+	"slices"
+	"strconv"
+	"strings"
+	"testing"
+	"time"
+
+	"qinqin/internal/ai"
+	"qinqin/internal/api"
+	"qinqin/internal/auth"
+	"qinqin/internal/dbtest"
+	"qinqin/internal/lang"
+	"qinqin/internal/library"
+	"qinqin/internal/library/sources"
+	"qinqin/internal/pack"
+	"qinqin/internal/ratelimit"
+)
+
+// The authorization matrix (#323, docs/contracts/auth/permissions.json).
+//
+// The access column (anonymous, user, admin, the restricted sessions) is
+// walked by TestRouteWalkMatchesDeclaredAccess (gate_test.go) and the token
+// column (read, write, workspace-limited, expired, malformed tokens) by
+// TestRouteWalkTokens (tokengate_test.go); both call every route of the
+// table with every one of those identities. This walk adds the owner column:
+// a second user (bob) whose objects are real, and alice, who tries to reach
+// them by id and by workspace with her session and her tokens.
+
+// authzMarker is in every text bob stores: no answer alice gets may hold it.
+const authzMarker = "ZQXBOBSECRET"
+
+const permissionsPath = "../../../docs/contracts/auth/permissions.json"
+
+type permissionsDoc struct {
+	Routes []struct {
+		Pattern string   `json:"pattern"`
+		Access  string   `json:"access"`
+		Allow   []string `json:"allow"`
+		Token   *struct {
+			Scope     string `json:"scope"`
+			Workspace string `json:"workspace"`
+		} `json:"token"`
+		Owner string `json:"owner"`
+	} `json:"routes"`
+}
+
+func readPermissions(t *testing.T) permissionsDoc {
+	t.Helper()
+	raw, err := os.ReadFile(permissionsPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var doc permissionsDoc
+	if err := json.Unmarshal(raw, &doc); err != nil {
+		t.Fatal(err)
+	}
+	return doc
+}
+
+// authzWorld: an admin (root), alice and bob, each with a zh workspace; bob's
+// is full of objects named in ids.
+type authzWorld struct {
+	url      string
+	db       *sql.DB
+	done     chan int64
+	admin    string
+	alice    string
+	bob      string
+	aliceID  int64
+	bobID    int64
+	aliceR   string // alice's read token (all workspaces)
+	aliceW   string // alice's write token (all workspaces)
+	ids      map[string]string
+	replacer *strings.Replacer
+}
+
+func authzPolicy() api.AuthPolicy {
+	p := api.DefaultAuthPolicy()
+	p.Client.Burst, p.Account.Burst, p.Pair.Free = 1<<20, 1<<20, 1<<20
+	named := map[string]ratelimit.BucketPolicy{}
+	for k, b := range p.Named {
+		b.Burst = 1 << 20
+		named[k] = b
+	}
+	p.Named = named
+	return p
+}
+
+func newAuthzWorld(t *testing.T) *authzWorld {
+	t.Helper()
+	lang.Register(lang.Zh{})
+	lang.Register(lang.Ja{})
+	sqlDB := dbtest.Open(t)
+	svc := testAIService(sqlDB, ai.Fake{}, ai.SecretOK, 7)
+	dataDir := t.TempDir()
+	w := &authzWorld{db: sqlDB, done: make(chan int64, 16), ids: map[string]string{}}
+	srcs := []sources.Source{&fakeSource{id: "stub"}}
+	ts := newTestServer(sqlDB, api.New(sqlDB, dataDir, srcs, api.WithAI(svc), api.WithAuthPolicy(authzPolicy()),
+		api.WithStageDone(w.done), api.WithOCR(newOCR())))
+	t.Cleanup(ts.Close)
+	w.url = ts.URL
+	lookupImport(t, sqlDB, pack.Manifest{ID: "cedict-authz", Name: "CC-CEDICT test", Version: "1", Type: "dictionary", Language: "zh",
+		License: "CC BY-SA 4.0", Attribution: "CC-CEDICT", Format: "cedict"}, "dictionary.txt",
+		"學習 学习 [xue2 xi2] /to learn/to study/\n你好 你好 [ni3 hao3] /hello/\n")
+	w.admin = registerUser(t, w.url, "root", "")
+	w.alice = registerUser(t, w.url, "alice", w.admin)
+	w.bob = registerUser(t, w.url, "bob", w.admin)
+	w.aliceID, w.bobID = userID(t, sqlDB, "alice"), userID(t, sqlDB, "bob")
+	for _, tok := range []string{w.alice, w.bob} {
+		if r := doJSON(t, http.MethodPut, w.url, "/api/ai/keys/anthropic", tok, map[string]string{"key": aiGoodKey}); r.StatusCode != 200 {
+			t.Fatalf("PUT key: %d", r.StatusCode)
+		}
+	}
+	wsA := createWorkspace(t, w.url, w.alice, "zh", "alice")
+	wsB := createWorkspace(t, w.url, w.bob, "zh", authzMarker)
+	w.set("wsA", wsA)
+	w.set("wsB", wsB)
+	w.set("entry", entryIDOf(t, sqlDB, "zh", "学习"))
+	w.seedBob(t, dataDir, wsB)
+	mint := func(user int64, scope string) string {
+		tok, _, err := auth.CreateToken(context.Background(), sqlDB, user, auth.TokenRequest{Name: "walk", Scope: scope, ExpiresInDays: 30})
+		if err != nil {
+			t.Fatal(err)
+		}
+		return tok
+	}
+	w.aliceR, w.aliceW = mint(w.aliceID, "read"), mint(w.aliceID, "write")
+	var pairs []string
+	for k, v := range w.ids {
+		pairs = append(pairs, "{"+k+"}", v)
+	}
+	w.replacer = strings.NewReplacer(pairs...)
+	return w
+}
+
+func (w *authzWorld) set(name string, id any) { w.ids[name] = fmt.Sprint(id) }
+
+// seedBob gives bob one of every object a route names by id or workspace.
+func (w *authzWorld) seedBob(t *testing.T, dataDir string, ws int64) {
+	t.Helper()
+	wsQ := "?workspace=" + strconv.FormatInt(ws, 10)
+	ok := func(r *http.Response, want int, what string) string {
+		t.Helper()
+		b := readAll(t, r)
+		if r.StatusCode != want {
+			t.Fatalf("seed %s: %d %s", what, r.StatusCode, b)
+		}
+		return b
+	}
+	id := func(body, member string) string {
+		t.Helper()
+		var m map[string]any
+		if err := json.Unmarshal([]byte(body), &m); err != nil {
+			t.Fatalf("decode %s: %v", body, err)
+		}
+		v, found := m[member]
+		if !found {
+			t.Fatalf("no %s in %s", member, body)
+		}
+		if f, isNum := v.(float64); isNum {
+			return strconv.FormatInt(int64(f), 10)
+		}
+		return fmt.Sprint(v)
+	}
+	// A study event, a keyed row, the typed study rows.
+	batch := map[string]any{"events": []map[string]any{{"id": eventID(77), "workspaceId": ws, "device": "web",
+		"ts": "2026-11-14T10:00:00Z", "type": "review", "payload": map[string]any{"cardId": authzMarker}}}}
+	ok(doJSON(t, http.MethodPost, w.url, "/api/events/batch", w.bob, batch), 200, "events")
+	ok(doRaw(t, http.MethodPut, w.url, "/api/rows/known:1"+wsQ, w.bob, `{"id":"`+authzMarker+`"}`), 200, "row")
+	ok(doRaw(t, http.MethodPost, w.url, "/api/sync/push", w.bob, studyPush(ws)), 200, "push")
+	// A book with a bookmark and a highlight.
+	store := library.Store{DB: w.db, Dir: filepath.Join(dataDir, "books")}
+	b, err := store.Create(context.Background(), library.Book{UserID: w.bobID, WorkspaceID: ws, Language: "zh",
+		Title: authzMarker + " book", Source: "upload", SourceID: "authz"},
+		[]library.Chapter{{Title: authzMarker, Paragraphs: []library.Paragraph{{{Text: "你好" + authzMarker}}}}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	w.set("book", b.ID)
+	book := "/api/library/books/" + strconv.FormatInt(b.ID, 10)
+	w.ids["bm"] = id(ok(doJSON(t, http.MethodPost, w.url, book+"/bookmarks", w.bob, map[string]string{"position": "0:0", "label": authzMarker}), 201, "bookmark"), "id")
+	w.ids["hl"] = id(ok(doJSON(t, http.MethodPost, w.url, book+"/highlights", w.bob,
+		map[string]any{"chapter": 0, "paragraph": 0, "start": 0, "end": 2, "text": "你好", "note": authzMarker}), 201, "highlight"), "id")
+	// A journal entry with its review, and a conversation.
+	jb, _ := json.Marshal(map[string]any{"date": "2026-11-15", "title": authzMarker, "text": "我昨天去学校。", "source": "typed"})
+	ok(doRaw(t, http.MethodPut, w.url, "/api/journal/entries/jb1"+wsQ, w.bob, string(jb)), 200, "journal entry")
+	w.ids["jentry"] = "jb1"
+	ok(doJSON(t, http.MethodPost, w.url, "/api/journal/review", w.bob, map[string]any{"workspaceId": ws, "entryId": "jb1"}), 200, "review")
+	w.ids["conv"] = id(ok(doJSON(t, http.MethodPost, w.url, "/api/journal/conversations"+wsQ, w.bob,
+		map[string]any{"topic": authzMarker, "level": "beginner"}), 201, "conversation"), "id")
+	// A journal photo.
+	w.ids["photo"] = id(ok(w.multipart(t, "/api/journal/photos", w.bob, map[string]string{"workspace": strconv.FormatInt(ws, 10)},
+		"file", "page.jpg", testJPEG(t, 40, 30)), 201, "photo"), "photoId")
+	// A staged restore of bob's own backup (before the exercise's seeded card,
+	// which a backup cannot read).
+	var tk ticketReply
+	decodeJSON(t, doJSON(t, http.MethodPost, w.url, "/api/account/export", w.bob, nil), &tk)
+	status, _, archive := getRaw(t, w.url, tk.URL, "")
+	if status != 200 {
+		t.Fatalf("seed export download: %d", status)
+	}
+	req, _ := http.NewRequest(http.MethodPost, w.url+"/api/account/restore", bytes.NewReader(archive))
+	req.Header.Set("Content-Type", "application/zip")
+	req.Header.Set("Authorization", "Bearer "+w.bob)
+	resp, err := http.DefaultClient.Do(req)
+	if err != nil {
+		t.Fatal(err)
+	}
+	w.ids["restore"] = id(ok(resp, 202, "restore upload"), "token")
+	select {
+	case <-w.done:
+	case <-time.After(20 * time.Second):
+		t.Fatal("the restore stage did not finish")
+	}
+	// A translation exercise.
+	be := journalEnv{url: w.url, token: w.bob, ws: ws, db: w.db}
+	be.seedTatoeba(t, ws)
+	if r, _ := be.exercise(t, exA, "tatoeba:101", "我是很好。"); r.StatusCode != 200 {
+		t.Fatalf("seed exercise: %d %s", r.StatusCode, aiBodyOf(t, r))
+	}
+	w.ids["ex"] = exA
+	// An own sentence with a translation, and an AI example draft.
+	entry := "/api/entries/" + w.ids["entry"]
+	w.ids["sent"] = id(ok(doJSON(t, http.MethodPost, w.url, entry+"/sentences", w.bob,
+		map[string]any{"hanzi": "我学习" + authzMarker + "。", "translation": authzMarker}), 201, "sentence"), "id")
+	gen := ok(doJSON(t, http.MethodPost, w.url, entry+"/examples", w.bob, map[string]any{"level": "elementary", "requestId": "authz1"}), 200, "examples")
+	var g struct {
+		Drafts []struct {
+			ID int64 `json:"id"`
+		} `json:"drafts"`
+	}
+	json.Unmarshal([]byte(gen), &g)
+	if len(g.Drafts) == 0 {
+		t.Fatalf("seed examples: no drafts in %s", gen)
+	}
+	w.set("draft", g.Drafts[0].ID)
+	// bob's own patch of a shared dictionary entry, and a user-global row.
+	ok(doJSON(t, http.MethodPut, w.url, entry, w.bob, map[string]any{"written": "学习" + authzMarker}), 200, "entry patch")
+	ok(doRaw(t, http.MethodPut, w.url, "/api/rows/home-layout", w.bob, `{"id":"`+authzMarker+`"}`), 200, "user-global row")
+	// A push subscription, a session, an access token.
+	sub := map[string]any{"endpoint": "https://push.example.com/" + authzMarker,
+		"keys": map[string]any{"p256dh": b64u(65, 4), "auth": b64u(16, 1)}, "label": authzMarker}
+	w.ids["sub"] = id(ok(doJSON(t, http.MethodPost, w.url, "/api/push/subscriptions", w.bob, sub), 201, "push subscription"), "id")
+	var sess struct {
+		Sessions []struct {
+			ID int64 `json:"id"`
+		} `json:"sessions"`
+	}
+	json.Unmarshal([]byte(ok(doJSON(t, http.MethodGet, w.url, "/api/account/sessions", w.bob, nil), 200, "sessions")), &sess)
+	if len(sess.Sessions) == 0 {
+		t.Fatal("seed: bob has no session")
+	}
+	w.set("sess", sess.Sessions[0].ID)
+	_, info, err := auth.CreateToken(context.Background(), w.db, w.bobID, auth.TokenRequest{Name: authzMarker, Scope: "write", ExpiresInDays: 30})
+	if err != nil {
+		t.Fatal(err)
+	}
+	w.set("tok", info.ID)
+}
+
+func (w *authzWorld) multipart(t *testing.T, path, token string, fields map[string]string, file, name string, data []byte) *http.Response {
+	t.Helper()
+	var body bytes.Buffer
+	mw := multipart.NewWriter(&body)
+	for k, v := range fields {
+		mw.WriteField(k, v)
+	}
+	if file != "" {
+		fw, _ := mw.CreateFormFile(file, name)
+		fw.Write(data)
+	}
+	mw.Close()
+	req, _ := http.NewRequest(http.MethodPost, w.url+path, &body)
+	req.Header.Set("Content-Type", mw.FormDataContentType())
+	if token != "" {
+		req.Header.Set("Authorization", "Bearer "+token)
+	}
+	resp, err := http.DefaultClient.Do(req)
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { resp.Body.Close() })
+	return resp
+}
+
+// authzProbe is one request alice sends at bob's data. Paths and bodies name
+// bob's objects as {name} (authzWorld.ids). form sends the body's fields as
+// multipart form fields instead of JSON. want is the answer (0: 404).
+type authzProbe struct {
+	method, path, body string
+	form               map[string]string
+	want               int
+}
+
+// authzProbes are the requests that name another user's object or workspace,
+// per route. Every "object" and "workspace" route of the table needs at least
+// one; a route added without a probe fails the walk.
+var authzProbes = map[string][]authzProbe{
+	"DELETE /api/account/sessions/{id}":                            {{path: "/api/account/sessions/{sess}"}},
+	"DELETE /api/account/tokens/{id}":                              {{path: "/api/account/tokens/{tok}"}},
+	"GET /api/account/restore/{token}":                             {{path: "/api/account/restore/{restore}"}},
+	"DELETE /api/account/restore/{token}":                          {{path: "/api/account/restore/{restore}"}},
+	"POST /api/account/restore/{token}":                            {{path: "/api/account/restore/{restore}", body: `{"confirm":"alice","password":"secret-pass-alice","unresolved":"drop"}`}},
+	"DELETE /api/push/subscriptions/{id}":                          {{path: "/api/push/subscriptions/{sub}"}},
+	"PUT /api/workspaces/{id}":                                     {{path: "/api/workspaces/{wsB}", body: `{"name":"taken"}`}},
+	"DELETE /api/workspaces/{id}":                                  {{path: "/api/workspaces/{wsB}"}},
+	"POST /api/entries/{id}/examples/{draftId}/keep":               {{path: "/api/entries/{entry}/examples/{draft}/keep"}},
+	"DELETE /api/entries/{id}/examples/{draftId}":                  {{path: "/api/entries/{entry}/examples/{draft}"}},
+	"DELETE /api/entries/{id}/sentences/{sentenceId}":              {{path: "/api/entries/{entry}/sentences/{sent}"}},
+	"PUT /api/entries/{id}/sentences/{sentenceId}/translation":     {{path: "/api/entries/{entry}/sentences/{sent}/translation", body: `{"translation":"taken"}`}},
+	"POST /api/entries/{id}/sentences/{sentenceId}/translation/ai": {{path: "/api/entries/{entry}/sentences/{sent}/translation/ai", body: `{"requestId":"authz-a"}`}},
+	// The source of an own sentence must be one of the caller's books: 422,
+	// as for a place outside a book, so the answer confirms nothing.
+	"POST /api/entries/{id}/sentences": {{path: "/api/entries/{entry}/sentences",
+		body: `{"hanzi":"我学习。","source":{"bookId":{book},"chapter":0,"paragraph":0,"start":0,"end":2}}`, want: 422}},
+
+	"GET /api/journal/entries/{id}": {{path: "/api/journal/entries/{jentry}?workspace={wsB}"}, {path: "/api/journal/entries/{jentry}?workspace={wsA}"}},
+	"PUT /api/journal/entries/{id}": {{path: "/api/journal/entries/{jentry}?workspace={wsB}",
+		body: `{"date":"2026-11-15","title":"taken","text":"我","source":"typed"}`}},
+	"DELETE /api/journal/entries/{id}": {{path: "/api/journal/entries/{jentry}?workspace={wsB}"}, {path: "/api/journal/entries/{jentry}?workspace={wsA}"}},
+	// In alice's own workspace the id names no entry of hers: an empty review, the
+	// same for any id.
+	"GET /api/journal/entries/{id}/review":                {{path: "/api/journal/entries/{jentry}/review?workspace={wsB}"}, {path: "/api/journal/entries/{jentry}/review?workspace={wsA}", want: 200}},
+	"GET /api/journal/entries/{id}/followups":             {{path: "/api/journal/entries/{jentry}/followups?workspace={wsB}"}, {path: "/api/journal/entries/{jentry}/followups?workspace={wsA}"}},
+	"POST /api/journal/entries/{id}/followups/ask":        {{path: "/api/journal/entries/{jentry}/followups/ask?workspace={wsB}", body: followAsk}, {path: "/api/journal/entries/{jentry}/followups/ask?workspace={wsA}", body: followAsk}},
+	"PUT /api/journal/entries/{id}/followups/marks":       {{path: "/api/journal/entries/{jentry}/followups/marks?workspace={wsB}", body: followMark}, {path: "/api/journal/entries/{jentry}/followups/marks?workspace={wsA}", body: followMark}},
+	"GET /api/journal/photos/{id}":                        {{path: "/api/journal/photos/{photo}"}},
+	"PUT /api/journal/photos/{id}/keepalive":              {{path: "/api/journal/photos/{photo}/keepalive"}},
+	"DELETE /api/journal/photos/{id}":                     {{path: "/api/journal/photos/{photo}"}},
+	"GET /api/journal/conversations/{id}":                 {{path: "/api/journal/conversations/{conv}?workspace={wsB}"}, {path: "/api/journal/conversations/{conv}?workspace={wsA}"}},
+	"DELETE /api/journal/conversations/{id}":              {{path: "/api/journal/conversations/{conv}?workspace={wsB}"}, {path: "/api/journal/conversations/{conv}?workspace={wsA}"}},
+	"POST /api/journal/conversations/{id}/turn":           {{path: "/api/journal/conversations/{conv}/turn?workspace={wsB}", body: `{"text":"你好","turnId":"authz-t"}`}, {path: "/api/journal/conversations/{conv}/turn?workspace={wsA}", body: `{"text":"你好","turnId":"authz-t"}`}},
+	"POST /api/journal/conversations/{id}/save":           {{path: "/api/journal/conversations/{conv}/save?workspace={wsB}", body: `{}`}, {path: "/api/journal/conversations/{conv}/save?workspace={wsA}", body: `{}`}},
+	"GET /api/journal/conversations/{id}/followups":       {{path: "/api/journal/conversations/{conv}/followups?workspace={wsB}"}, {path: "/api/journal/conversations/{conv}/followups?workspace={wsA}"}},
+	"POST /api/journal/conversations/{id}/followups/ask":  {{path: "/api/journal/conversations/{conv}/followups/ask?workspace={wsB}", body: followAsk}, {path: "/api/journal/conversations/{conv}/followups/ask?workspace={wsA}", body: followAsk}},
+	"PUT /api/journal/conversations/{id}/followups/marks": {{path: "/api/journal/conversations/{conv}/followups/marks?workspace={wsB}", body: followMark}, {path: "/api/journal/conversations/{conv}/followups/marks?workspace={wsA}", body: followMark}},
+	"GET /api/translation/exercises/{id}":                 {{path: "/api/translation/exercises/{ex}?workspace={wsB}"}, {path: "/api/translation/exercises/{ex}?workspace={wsA}"}},
+	"DELETE /api/translation/exercises/{id}":              {{path: "/api/translation/exercises/{ex}?workspace={wsB}"}, {path: "/api/translation/exercises/{ex}?workspace={wsA}"}},
+	"GET /api/translation/exercises/{id}/followups":       {{path: "/api/translation/exercises/{ex}/followups?workspace={wsB}"}, {path: "/api/translation/exercises/{ex}/followups?workspace={wsA}"}},
+	"POST /api/translation/exercises/{id}/followups/ask":  {{path: "/api/translation/exercises/{ex}/followups/ask?workspace={wsB}", body: followAsk}, {path: "/api/translation/exercises/{ex}/followups/ask?workspace={wsA}", body: followAsk}},
+	"PUT /api/translation/exercises/{id}/followups/marks": {{path: "/api/translation/exercises/{ex}/followups/marks?workspace={wsB}", body: followMark}, {path: "/api/translation/exercises/{ex}/followups/marks?workspace={wsA}", body: followMark}},
+
+	"GET /api/library/books/{id}":                     {{path: "/api/library/books/{book}"}},
+	"GET /api/library/books/{id}/chapters/{n}":        {{path: "/api/library/books/{book}/chapters/0"}},
+	"PUT /api/library/books/{id}/position":            {{path: "/api/library/books/{book}/position", body: `{"position":"0:0"}`}},
+	"DELETE /api/library/books/{id}":                  {{path: "/api/library/books/{book}"}},
+	"GET /api/library/books/{id}/bookmarks":           {{path: "/api/library/books/{book}/bookmarks"}},
+	"POST /api/library/books/{id}/bookmarks":          {{path: "/api/library/books/{book}/bookmarks", body: `{"position":"0:0","label":"taken"}`}},
+	"PUT /api/library/books/{id}/bookmarks/{bid}":     {{path: "/api/library/books/{book}/bookmarks/{bm}", body: `{"label":"taken"}`}},
+	"DELETE /api/library/books/{id}/bookmarks/{bid}":  {{path: "/api/library/books/{book}/bookmarks/{bm}"}},
+	"GET /api/library/books/{id}/highlights":          {{path: "/api/library/books/{book}/highlights"}},
+	"POST /api/library/books/{id}/highlights":         {{path: "/api/library/books/{book}/highlights", body: `{"chapter":0,"paragraph":0,"start":0,"end":2,"text":"你好"}`}},
+	"PUT /api/library/books/{id}/highlights/{hid}":    {{path: "/api/library/books/{book}/highlights/{hl}", body: `{"note":"taken"}`}},
+	"DELETE /api/library/books/{id}/highlights/{hid}": {{path: "/api/library/books/{book}/highlights/{hl}"}},
+
+	// Workspace routes: bob's workspace, in the query or the body.
+	"POST /api/account/tokens":                  {{path: "/api/account/tokens", body: `{"name":"taken","scope":"read","expiresInDays":1,"workspaceId":{wsB},"currentPassword":"secret-pass-alice"}`}},
+	"PUT /api/reminders/facts":                  {{path: "/api/reminders/facts", body: `{"workspace":{wsB},"dueNow":1,"dueBuckets":[],"goal":{},"streak":{},"vacation":[]}`}},
+	"POST /api/export/cards":                    {{path: "/api/export/cards", body: `{"workspaceId":{wsB},"format":"csv","cards":[{"id":"c1"}]}`}},
+	"GET /api/search/own":                       {{path: "/api/search/own?workspace={wsB}&q=" + authzMarker}},
+	"POST /api/sync/push":                       {{path: "/api/sync/push", body: `{"cards":[{"workspaceId":{wsB},"id":"c1","kind":"vocab","entryId":1,"written":null,"entryKind":null,"sentenceId":null,"skipKinds":[],"deckIds":[],"createdAt":"2026-11-14T10:00:00Z","extra":{},"updatedAt":"2026-11-14T10:00:00Z"}]}`}},
+	"POST /api/events/batch":                    {{path: "/api/events/batch", body: `{"events":[{"id":"01J00000000000000000000099","workspaceId":{wsB},"device":"web","ts":"2026-11-14T10:00:00Z","type":"review","payload":{"cardId":"c"}}]}`}},
+	"GET /api/events":                           {{path: "/api/events?workspace={wsB}"}},
+	"DELETE /api/events/lookups":                {{path: "/api/events/lookups?workspace={wsB}"}},
+	"GET /api/stats/activity":                   {{path: "/api/stats/activity?from=2026-11-01&to=2026-11-30&workspace={wsB}"}},
+	"GET /api/journal/entries":                  {{path: "/api/journal/entries?workspace={wsB}"}},
+	"GET /api/journal/suggestions":              {{path: "/api/journal/suggestions?workspace={wsB}"}},
+	"GET /api/journal/settings":                 {{path: "/api/journal/settings?workspace={wsB}"}},
+	"PUT /api/journal/settings":                 {{path: "/api/journal/settings?workspace={wsB}", body: `{"level":"beginner"}`}},
+	"POST /api/journal/review":                  {{path: "/api/journal/review", body: `{"workspaceId":{wsB},"entryId":"{jentry}"}`}},
+	"POST /api/journal/suggestions":             {{path: "/api/journal/suggestions", body: `{"workspaceId":{wsB}}`}},
+	"GET /api/journal/capabilities":             {{path: "/api/journal/capabilities?workspace={wsB}"}},
+	"POST /api/journal/transcribe":              {{path: "/api/journal/transcribe", body: `{"workspaceId":{wsB},"photoId":"{photo}","engine":"offline"}`}},
+	"POST /api/journal/photos":                  {{path: "/api/journal/photos", form: map[string]string{"workspace": "{wsB}"}}},
+	"GET /api/journal/conversations":            {{path: "/api/journal/conversations?workspace={wsB}"}},
+	"POST /api/journal/conversations":           {{path: "/api/journal/conversations?workspace={wsB}", body: `{"topic":"","level":"beginner"}`}},
+	"GET /api/translation/prompts":              {{path: "/api/translation/prompts?source=tatoeba&workspace={wsB}"}},
+	"GET /api/translation/prompts/ai":           {{path: "/api/translation/prompts/ai?workspace={wsB}"}},
+	"POST /api/translation/prompts/ai":          {{path: "/api/translation/prompts/ai?workspace={wsB}", body: `{"level":"beginner"}`}},
+	"GET /api/translation/exercises":            {{path: "/api/translation/exercises?workspace={wsB}"}},
+	"POST /api/translation/exercises":           {{path: "/api/translation/exercises?workspace={wsB}", body: `{"id":"{ex}","promptKey":"tatoeba:101","answer":"好"}`}},
+	"POST /api/library/upload":                  {{path: "/api/library/upload", form: map[string]string{"workspace": "{wsB}"}}},
+	"POST /api/library/import":                  {{path: "/api/library/import", form: map[string]string{"workspace": "{wsB}", "kind": "paste", "text": "你好。", "title": "taken"}}},
+	"GET /api/library/books":                    {{path: "/api/library/books?workspace={wsB}"}},
+	"POST /api/library/sources/{source}/import": {{path: "/api/library/sources/stub/import", body: `{"sourceId":"x1","workspaceId":{wsB}}`}},
+	"POST /api/library/read-next":               {{path: "/api/library/read-next", body: `{"workspace":{wsB},"known":[]}`}},
+	"GET /api/rows":                             {{path: "/api/rows?workspace={wsB}"}},
+	"GET /api/rows/{key}":                       {{path: "/api/rows/known:1?workspace={wsB}"}},
+	"PUT /api/rows/{key}":                       {{path: "/api/rows/known:1?workspace={wsB}", body: `{"id":"taken"}`}},
+	"DELETE /api/rows/{key}":                    {{path: "/api/rows/known:1?workspace={wsB}"}},
+}
+
+// authzLeakPaths are reads whose answer would show bob's data if a per-user
+// layer were not kept apart: shared entries with bob's patch and sentences,
+// the dictionary search, and alice's own lists.
+var authzLeakPaths = []string{
+	"/api/entries/{entry}",
+	"/api/entries/{entry}/examples",
+	"/api/search?q=" + authzMarker,
+	"/api/search?q=学习",
+	"/api/lookup?q=学习",
+	"/api/segment/at?text=学习&at=0&language=zh",
+	"/api/rows/home-layout",
+	"/api/rows",
+	"/api/rows?workspace={wsA}",
+	"/api/sync/pull",
+	"/api/sync/pull?v=2&tombstones=1",
+	"/api/workspaces",
+	"/api/library/books",
+	"/api/events",
+	"/api/features",
+	"/api/account/sessions",
+	"/api/account/tokens",
+	"/api/push/subscriptions",
+	"/api/images/reports",
+	"/api/reminders/plan",
+	"/api/ai/speech",
+	"/api/auth/me",
+	"/api/account/deletion-preview",
+	"/api/search/own?workspace={wsA}&q=" + authzMarker,
+	"/api/journal/entries?workspace={wsA}",
+	"/api/journal/conversations?workspace={wsA}",
+	"/api/translation/exercises?workspace={wsA}",
+}
+
+const (
+	followAsk  = `{"annotationId":"a1","text":"?","turnId":"authz-f"}`
+	followMark = `{"annotationId":"a1","notMistake":true}`
+)
+
+// send performs one probe as token and returns the status, error code and body.
+func (w *authzWorld) send(t *testing.T, method string, p authzProbe, token string) (int, string, string) {
+	t.Helper()
+	path := w.replacer.Replace(p.path)
+	var resp *http.Response
+	if p.form != nil {
+		fields := map[string]string{}
+		for k, v := range p.form {
+			fields[k] = w.replacer.Replace(v)
+		}
+		resp = w.multipart(t, path, token, fields, "file", "x.txt", []byte("你好。"))
+	} else {
+		resp = doRaw(t, method, w.url, path, token, w.replacer.Replace(p.body))
+	}
+	b := readAll(t, resp)
+	var e struct {
+		Error string `json:"error"`
+	}
+	json.Unmarshal([]byte(b), &e)
+	return resp.StatusCode, e.Error, b
+}
+
+func TestAuthorizationMatrix(t *testing.T) {
+	doc := readPermissions(t)
+	w := newAuthzWorld(t)
+
+	// The table and the server agree on the routes.
+	table := map[string]string{}
+	for _, r := range doc.Routes {
+		table[r.Pattern] = r.Owner
+	}
+	served := api.RoutePatterns(w.db)
+	for _, p := range served {
+		if _, ok := table[p]; !ok {
+			t.Errorf("%s is served but missing from %s (UPDATE_PERMISSIONS_FIXTURE=1)", p, permissionsPath)
+		}
+	}
+	for p := range table {
+		if !slices.Contains(served, p) {
+			t.Errorf("%s is in %s but not served", p, permissionsPath)
+		}
+	}
+	for p := range authzProbes {
+		if _, ok := table[p]; !ok {
+			t.Errorf("a probe for %s, which is not a route", p)
+		}
+	}
+
+	// Ownership: alice reaches none of bob's objects, by id or by workspace,
+	// with her session or her tokens.
+	for _, r := range doc.Routes {
+		probes := authzProbes[r.Pattern]
+		if (r.Owner == "object" || r.Owner == "workspace") && len(probes) == 0 {
+			t.Errorf("%s is %s-scoped and has no probe in authzProbes: add a request that names another user's %s", r.Pattern, r.Owner, r.Owner)
+			continue
+		}
+		method, _, _ := strings.Cut(r.Pattern, " ")
+		for _, p := range probes {
+			want := p.want
+			if want == 0 {
+				want = http.StatusNotFound
+			}
+			if !patternRegexp(r.Pattern).MatchString(strings.SplitN(w.replacer.Replace(p.path), "?", 2)[0]) {
+				t.Errorf("the probe %s does not match its route %s", p.path, r.Pattern)
+			}
+			status, code, body := w.send(t, method, p, w.alice)
+			if os.Getenv("AUTHZ_TRACE") != "" {
+				t.Logf("TRACE %s %s = %d %s", method, w.replacer.Replace(p.path), status, abbreviate(body))
+			}
+			if status != want {
+				t.Errorf("%s %s as alice = %d %s, want %d", method, w.replacer.Replace(p.path), status, abbreviate(body), want)
+			}
+			if strings.Contains(body, authzMarker) {
+				t.Errorf("%s %s as alice leaks bob's data: %s", method, w.replacer.Replace(p.path), abbreviate(body))
+			}
+			_ = code
+			for who, tok := range map[string]string{"alice's read token": w.aliceR, "alice's write token": w.aliceW} {
+				status, code, body := w.send(t, method, p, tok)
+				refused := code == "token_not_allowed" || code == "token_read_only"
+				if status != want && !refused {
+					t.Errorf("%s %s with %s = %d %s, want %d or a token refusal", method, w.replacer.Replace(p.path), who, status, abbreviate(body), want)
+				}
+				if strings.Contains(body, authzMarker) {
+					t.Errorf("%s %s with %s leaks bob's data: %s", method, w.replacer.Replace(p.path), who, abbreviate(body))
+				}
+			}
+		}
+	}
+
+	// No answer to alice carries bob's data: every non-admin route, its
+	// wildcards "1", once plain and once with bob's workspace.
+	for _, r := range doc.Routes {
+		if r.Owner == "admin" {
+			continue
+		}
+		method, path, _ := strings.Cut(r.Pattern, " ")
+		path = pathWildcard.ReplaceAllString(path, "1")
+		for _, q := range []string{"", "?workspace={wsB}", "?workspace={wsA}"} {
+			body := "{}"
+			if method == http.MethodGet {
+				body = ""
+			}
+			_, _, got := w.send(t, method, authzProbe{path: path + q, body: body}, w.alice)
+			if strings.Contains(got, authzMarker) {
+				t.Errorf("%s%s as alice leaks bob's data: %s", r.Pattern, q, abbreviate(got))
+			}
+		}
+	}
+
+	// Shared objects that carry a per-user layer, and alice's own views,
+	// read by alice, her tokens and an anonymous caller.
+	for _, path := range authzLeakPaths {
+		for who, tok := range map[string]string{"alice": w.alice, "alice's read token": w.aliceR, "anonymous": ""} {
+			_, _, got := w.send(t, http.MethodGet, authzProbe{path: path}, tok)
+			if strings.Contains(got, authzMarker) {
+				t.Errorf("GET %s as %s leaks bob's data: %s", w.replacer.Replace(path), who, abbreviate(got))
+			}
+		}
+	}
+
+	// Bob's objects are all still there and unchanged, and every probe that
+	// only reads succeeds for bob: the seed is real, so the 404s above are
+	// about ownership.
+	for _, r := range doc.Routes {
+		method, _, _ := strings.Cut(r.Pattern, " ")
+		if method != http.MethodGet {
+			continue
+		}
+		for _, p := range authzProbes[r.Pattern] {
+			if p.want != 0 || strings.Contains(p.path, "{wsA}") {
+				continue
+			}
+			if status, _, body := w.send(t, method, p, w.bob); status != 200 {
+				t.Errorf("%s %s as bob = %d %s, want 200 (the seed is not real)", method, w.replacer.Replace(p.path), status, abbreviate(body))
+			}
+		}
+	}
+	for _, c := range []struct{ path, has string }{
+		{"/api/library/books/{book}", authzMarker},
+		{"/api/library/books/{book}/bookmarks", authzMarker},
+		{"/api/library/books/{book}/highlights", authzMarker},
+		{"/api/rows/known:1?workspace={wsB}", authzMarker},
+		{"/api/journal/entries/{jentry}?workspace={wsB}", authzMarker},
+		{"/api/journal/conversations/{conv}?workspace={wsB}", authzMarker},
+		{"/api/translation/exercises/{ex}?workspace={wsB}", "{ex}"},
+		{"/api/workspaces", authzMarker},
+		{"/api/account/sessions", `"id":{sess}`},
+		{"/api/account/tokens", authzMarker},
+		{"/api/push/subscriptions", authzMarker},
+		{"/api/account/restore/{restore}", `"status"`},
+		{"/api/entries/{entry}", authzMarker},
+		{"/api/entries/{entry}/examples", `"id":{draft}`},
+		{"/api/journal/photos/{photo}", ""},
+	} {
+		status, _, body := w.send(t, http.MethodGet, authzProbe{path: c.path}, w.bob)
+		if status != 200 || !strings.Contains(body, w.replacer.Replace(c.has)) {
+			t.Errorf("bob's %s after the walk = %d %s, want 200 with %s", w.replacer.Replace(c.path), status, abbreviate(body), w.replacer.Replace(c.has))
+		}
+	}
+}
+
+var pathWildcard = regexp.MustCompile(`\{[^}]+\}`)
+
+// patternRegexp matches the paths a route pattern serves.
+func patternRegexp(pattern string) *regexp.Regexp {
+	_, path, _ := strings.Cut(pattern, " ")
+	parts := pathWildcard.Split(path, -1)
+	for i, p := range parts {
+		parts[i] = regexp.QuoteMeta(p)
+	}
+	return regexp.MustCompile("^" + strings.Join(parts, "[^/]+") + "$")
+}
+
+// abbreviate (errors_walk_test.go) is internal; this is the external copy.
+func abbreviate(s string) string {
+	if len(s) > 200 {
+		return s[:200] + "…"
+	}
+	return s
+}
+
+var _ = io.Discard

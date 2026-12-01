@@ -102,3 +102,13 @@ func WithPushSender(sender reminders.PushSender) Option {
 		s.push.sender = sender
 	}
 }
+
+// RoutePatterns lists the patterns of routes(), so the authorization walk
+// (authz_matrix_test.go) can check that the permission table has them all.
+func RoutePatterns(sqlDB *sql.DB) []string {
+	var out []string
+	for _, rt := range newServer(sqlDB, "", nil).routes() {
+		out = append(out, rt.pattern)
+	}
+	return out
+}
