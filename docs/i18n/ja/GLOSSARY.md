@@ -53,7 +53,7 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font/licence names stay as they are. Pu
 | listening (card type / session task, #135) | 聞き取り | card: 聞き取りカード; both the card type and the task name, like 穴埋め and 声調 |
 | homophones / Sounds the same (listening answer) | 同じ発音の単語 | heading; avoid technical 同音異義語 in the UI |
 | written form (hint on listening cards) | 表記 | hint kind; row label 「聞き取りカードの表記」 |
-| dictation (card type / session task, #229) | 書き取り | card: 書き取りカード; both the card type and the task name, like 聞き取り; the learner types, so the action is 入力 (never 書く); not the Writing card (手書きカード) |
+| dictation (card type / session task, #229) | 書き取り | card: 書き取りカード; both the card type and the task name, like 聞き取り; the learner types, so the action is 入力 (never 書く); not the Writing card (手書きカード); the writing pad's own text (pad label, hints, #70) uses 書く, only the card's action stays 入力 |
 | replay (play the word again, dictation) | もう一度再生 / 再生 | "counts as a hint" = ヒント1回として数えます |
 | slow playback / normal speed | ゆっくり再生 / 普通の速さで再生 | 0.75倍 |
 | text-to-speech voice (next to 録音・音声パック) | 読み上げ音声 | elsewhere 端末の音声 |
@@ -325,3 +325,15 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font/licence names stay as they are. Pu
 | Anki file (in notes) | Ankiパッケージ | never Ankiファイル: one name in the dialog |
 | Preparing the file… (status) | ファイルを準備中… | status lines use 〜中…, not 〜しています… |
 | new card (a card without a schedule in the exported file) | 新規カード | as flashcards.settings.newCards; say it is the exported file, not the learner's cards |
+
+## Handwriting lookup (#70)
+
+| English | Japanese | Note |
+|---|---|---|
+| handwriting lookup (feature) / Draw a character (button, tab) / Find a character by drawing it (H1) | 手書き検索 / 手書きで検索 / 手書きで文字を探す | 手書き検索 is the feature noun in messages |
+| stroke data | 筆順データ | keep it although the lookup ignores the order; never 画データ or 筆画データ |
+| match / matching characters (handwriting) | 候補 / 候補の文字 | count: 候補#件; none: 候補がありません |
+| in any stroke order | 筆順は問いません | |
+| Clear / Undo stroke (writing pad) | 消去 / 一画戻す | as the Microsoft IME 手書きパッド |
+| Write by hand (dictation card) | 手書きで入力 | the card's action is 入力; not 手書きカード |
+| write every stroke | 一画も省かずに | not すべての画 (reads as 画（え）); not 最後の画まで (implies an order) |
