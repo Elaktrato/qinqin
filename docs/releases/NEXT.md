@@ -26,3 +26,13 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 - **Search your own texts** (#308): the search page also finds the query in your journal, books and imported texts,
   notes and own sentences, inside words too, by kana, romaji or pinyin and in every form of a Japanese verb; results
   open at their place (the reader at the paragraph). Contract 70.
+
+## Security
+
+- **The permission table** (#323, contract 78): every API route now declares whose data it reaches (server data,
+  your own, one of your objects by id, one of your workspaces, a single-use ticket, shared, admin), next to who may
+  call it and the access token rule. `docs/contracts/auth/permissions.json` lists them all and the wiki's API routes
+  page has an Owner column. A test signs in as a second user with real objects and checks that every route that
+  names an object or a workspace answers 404 to anyone else (sessions, access tokens and administrators alike), that
+  no answer carries the other user's data, and that a personal backup holds only its owner's data.
+- `POST /api/events/batch` no longer confirms that another account's event id exists (it answered `duplicates: 1`).
