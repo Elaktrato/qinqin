@@ -10,6 +10,12 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## New
 
+- **Character origins** (#230): the entry page of a hanzi or kanji, and a course lesson's character card, show how
+  the character's shape came about — its kind (pictogram, phono-semantic compound, …), its parts with their roles
+  (meaning, sound) linked to their own entries, and Wiktionary's explanation, credited and linked (CC BY-SA 4.0); a
+  simplified character without its own origin shows its traditional form's. New pack type `origins` (uploadable),
+  routes `GET /api/entries/{id}/origin` and `GET /api/origin-packs` (contract 74). The data pack is generated from
+  Wiktionary on a maintainer's machine; until it is installed nothing is shown.
 - **Wiktionary converter** (#202, maintainers): `server/tools/wiktionary` turns kaikki.org extracts of English
   Wiktionary into packs: the character origins for #230 (`han-origins-wiktionary`, CC BY-SA 4.0, generated once the
   owner pins the Chinese extract) and, for local use, a dictionary from any language. The origin record is contract 74.
