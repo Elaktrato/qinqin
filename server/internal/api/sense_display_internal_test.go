@@ -41,3 +41,20 @@ func TestListGlossesFollowTheSenseDisplayRule(t *testing.T) {
 		t.Errorf("firstGlosses of no senses = %#v", got)
 	}
 }
+
+// #373: a short sense is the one gloss of a list; search hits keep the first
+// gloss of every dictionary (the units a short sense folds are not slang).
+func TestListGlossesWithAShortSense(t *testing.T) {
+	e := lexicon.Entry{Senses: []lexicon.Sense{
+		{DictionaryID: 1, Glosses: []string{"to encounter", "to meet"}},
+		{DictionaryID: 1, Glosses: []string{"(slang) to date"}},
+		{DictionaryID: 2, Tags: []string{lexicon.TagShort}, Glosses: []string{"to meet"}},
+	}}
+	if g := firstGloss(e); g != "to meet" {
+		t.Errorf("firstGloss = %q, want the short one", g)
+	}
+	want := []searchGloss{{DictionaryID: 2, Gloss: "to meet"}, {DictionaryID: 1, Gloss: "to encounter"}}
+	if got := firstGlosses(e); !reflect.DeepEqual(got, want) {
+		t.Errorf("firstGlosses = %+v, want %+v", got, want)
+	}
+}

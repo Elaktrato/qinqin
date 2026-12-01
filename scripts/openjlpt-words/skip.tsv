@@ -1,0 +1,6 @@
+# Sentences of ja-sentences-openjlpt left out after the teacher review (2026-12-01, two native-Japanese teacher agents,
+# both flagging each): <Tatoeba id>\t<the word it is filed under>\t<why>. The build refuses a line whose sentence is gone.
+172502	しょうがない	the translation "You're wasting your time" teaches a wrong meaning of しょうがない ("it can't be helped"); あきらめな reads as a prohibition
+80936	記録	an obscure aphorism with N1 grammar (ためしはない), unsuitable for learners
+170644	改札	long, slangy male speech (奴等, イチャイチャ) with an over-free translation; a poor model sentence
+222897	通り	a rare sense (a chimney's draught), unsuitable for learners of 通り

@@ -31,8 +31,9 @@ describe('docs/contracts/themes/appearance.json', () => {
 		expect(parseAppearance(value)).toEqual(want);
 	});
 
-	it.each(fixture.resolve)('resolve: $name', ({ value, prefersDark, expect: want }) => {
-		expect(resolveAppearance(parseAppearance(value), fixture.themes, prefersDark)).toEqual(want);
+	it.each(fixture.resolve)('resolve: $name', (c) => {
+		const prefersMore = 'prefersMore' in c ? c.prefersMore === true : false;
+		expect(resolveAppearance(parseAppearance(c.value), fixture.themes, c.prefersDark, prefersMore)).toEqual(c.expect);
 	});
 
 	it.each(fixture.write)('write: $name', ({ stored, change, expect: want }) => {

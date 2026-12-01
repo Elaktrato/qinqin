@@ -35,12 +35,21 @@
 //
 // Packs are large and are never committed (plugins/data-fonts/ is
 // gitignored); install one with the admin upload or `qinqin seed`.
+//
+// Whole-file sources (`whole: true`, the Latin reading faces of #234) are
+// different: their upstream publishes its own WOFF2 files, and the pack
+// carries them byte for byte, one file = one slice whose unicodeRange is the
+// font's cmap. Nothing is subset or renamed, so the pack distributes the
+// Original Version (OFL-FAQ 2.2) and keeps its name. These small packs are
+// committed under plugins/data:
+//
+//   node scripts/prepare-font-pack.mjs --source atkinson-hyperlegible --out plugins/data/atkinson-hyperlegible
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { checkPackDir, unicodeRange } from './fonts/faces.mjs';
+import { checkPackDir, oflCopyright, unicodeRange } from './fonts/faces.mjs';
 import { buildNames, buildSfnt, parseSfnt, readCmap, readNames, weightOf } from './fonts/sfnt.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
@@ -130,6 +139,49 @@ export const SOURCES = {
 		}
 	}
 };
+
+const ATKINSON = 'https://raw.githubusercontent.com/googlefonts/atkinson-hyperlegible/1cb311624b2ddf88e9e37873999d165a8cd28b46';
+const OPENDYSLEXIC = 'https://raw.githubusercontent.com/antijingoist/opendyslexic/1824da5c0e41dc3e13ffc7f3a636dcaf695d61b7';
+const whole = (base, dir, file, style, sha256, bytes) => ({ url: `${base}/${dir}/${file}`, file, style, sha256, bytes });
+
+/**
+ * The Latin reading faces (#234), fetched 2026-12-01: the authors' own
+ * WOFF2 files at a fixed commit, each OFL.txt checked as SIL OFL 1.1.
+ */
+Object.assign(SOURCES, {
+	'atkinson-hyperlegible': {
+		face: 'legible',
+		script: 'Latn',
+		original: 'Atkinson Hyperlegible',
+		upstream: 'https://github.com/googlefonts/atkinson-hyperlegible',
+		authors: 'the Braille Institute of America (designed by Applied Design Works)',
+		ref: '1cb311624b2d',
+		whole: true,
+		fonts: [
+			whole(ATKINSON, 'fonts/webfonts', 'AtkinsonHyperlegible-Regular.woff2', 'normal', '2df4ba17804bc7a36f123127966075d8427bff2df58d0d76820c1130bb1a4150', 23196),
+			whole(ATKINSON, 'fonts/webfonts', 'AtkinsonHyperlegible-Italic.woff2', 'italic', '60bedf0954ffa7e7800eddd529b06c7558d09283667c74fef60170d8d241089e', 24908),
+			whole(ATKINSON, 'fonts/webfonts', 'AtkinsonHyperlegible-Bold.woff2', 'normal', 'da8fce41a04f8498fbf79076f92d304b12e70c76f71b143c5dcfb6536c93c075', 23776),
+			whole(ATKINSON, 'fonts/webfonts', 'AtkinsonHyperlegible-BoldItalic.woff2', 'italic', 'f27e95143bc12e8f40f955cf86c74e6afef4441abb89d271282ea0f9e93c1fd5', 25160)
+		],
+		license: { url: `${ATKINSON}/OFL.txt`, sha256: 'f32d22b3908fcad2c86a74000614ec22e6a7f66ea7e867e616026a27aebdc143' }
+	},
+	opendyslexic: {
+		face: 'dyslexic',
+		script: 'Latn',
+		original: 'OpenDyslexic',
+		upstream: 'https://github.com/antijingoist/opendyslexic',
+		authors: 'Abbie Gonzalez',
+		ref: '1824da5c0e41',
+		whole: true,
+		fonts: [
+			whole(OPENDYSLEXIC, 'compiled', 'OpenDyslexic-Regular.woff2', 'normal', '0441bc21071e42db57c217f93fbc48d3b55a2987c02814c94dc93621c42e8695', 103336),
+			whole(OPENDYSLEXIC, 'compiled', 'OpenDyslexic-Italic.woff2', 'italic', 'b18685dcb99b4ba903549d215c0ae2ab39a5087097614fd4100ae6d387332b47', 107968),
+			whole(OPENDYSLEXIC, 'compiled', 'OpenDyslexic-Bold.woff2', 'normal', 'b534a0b84ef3cca941ebdb506ce3f4e0010aa4ef881271bac8b6959dbf694fbf', 108068),
+			whole(OPENDYSLEXIC, 'compiled', 'OpenDyslexic-BoldItalic.woff2', 'italic', 'd055755690b99774a69e90600d1efc60b99ce05b3092155165609453b4b81c34', 117844)
+		],
+		license: { url: `${OPENDYSLEXIC}/OFL.txt`, sha256: 'caafcccfb70fc72458fcbda812ec8f0a06cb300cbabb87eabbb30b946124394b' }
+	}
+});
 
 /** Names a slice may not carry outside its copyright and licence entries (Reserved Font Names, trademarks, originals). */
 export const FORBIDDEN_NAMES = ['Noto', 'Source', 'LXGW', '霞鹜', '霞鶩', '落霞孤鹜', '落霞孤鶩', 'Klee'];
@@ -347,6 +399,7 @@ export async function buildPack({ id, source, fonts, license, table, tools, out,
 	source.fonts.forEach((pin, i) => checkPin(pin.file, fonts[i], pin));
 	checkPin('OFL.txt', license, source.license);
 	if (!/SIL OPEN FONT LICENSE Version 1\.1/.test(license.toString('utf8'))) throw new Error('OFL.txt is not the SIL Open Font License 1.1');
+	if (source.whole) return buildWholePack({ id, source, fonts, license, tools, out, log });
 
 	const family = familyName(source.face, source.script);
 	rmSync(out, { recursive: true, force: true });
@@ -402,13 +455,69 @@ export async function buildPack({ id, source, fonts, license, table, tools, out,
 	return { manifest, faces, bytes };
 }
 
+/**
+ * buildWholePack writes a whole-file pack: each pinned WOFF2 file unchanged
+ * as one slice (its name the sha256 of its bytes), the unicodeRange its
+ * cmap, the weight from OS/2 and the style from the pin.
+ */
+async function buildWholePack({ id, source, fonts, license, tools, out, log }) {
+	rmSync(out, { recursive: true, force: true });
+	mkdirSync(join(out, 'slices'), { recursive: true });
+	const faces = [];
+	let bytes = 0;
+	let version = '';
+	for (const [i, woff2] of fonts.entries()) {
+		const pin = source.fonts[i];
+		if (woff2.subarray(0, 4).toString('latin1') !== 'wOF2') throw new Error(`${pin.file}: not a WOFF2 file`);
+		const font = parseSfnt(Buffer.from(await tools.fontverter.convert(woff2, 'sfnt')));
+		const names = readNames(font.tables.get('name'));
+		version ||= (names.find((r) => r.nameID === 5 && r.platformID === 3)?.value ?? '').match(/\d+(\.\d+)*/)?.[0] ?? '0';
+		const sha = sha256(woff2);
+		writeFileSync(join(out, 'slices', `${sha}.woff2`), woff2);
+		const range = unicodeRange(readCmap(font.tables.get('cmap')));
+		faces.push({
+			face: source.face,
+			script: source.script,
+			original: source.original,
+			weight: weightOf(font.tables),
+			style: pin.style,
+			slices: [{ file: `slices/${sha}.woff2`, unicodeRange: range }]
+		});
+		bytes += woff2.length;
+		log(`${source.original} ${pin.file}: ${woff2.length} bytes, unchanged`);
+	}
+	const copyright = oflCopyright(license.toString('utf8'));
+	const manifest = {
+		id,
+		name: source.original,
+		version,
+		type: 'font',
+		license: LICENSE,
+		attribution: `${source.original} by ${source.authors} (SIL OFL 1.1), ${source.upstream} at ${source.ref}. ${copyright}`,
+		notice: `${source.original} by ${source.authors}, under the SIL Open Font License 1.1: the authors' own WOFF2 files, unmodified (no subsetting, no renaming), from [${source.upstream.replace('https://', '')}](${source.upstream}) at commit ${source.ref}. qinqin offers it as a reading font for Latin text (Settings → Appearance).`,
+		format: 'font-slices'
+	};
+	writeFileSync(join(out, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n');
+	writeFileSync(join(out, 'faces.json'), JSON.stringify({ version: 1, faces }, null, 1) + '\n');
+	writeFileSync(join(out, 'LICENSE'), license);
+	writeFileSync(
+		join(out, 'ATTRIBUTION.md'),
+		`# ${source.original}\n\n**${source.original}** by ${source.authors} (${source.upstream}), licensed under the SIL Open ` +
+			`Font License, Version 1.1 (LICENSE, the original's OFL.txt byte for byte).\n\n${copyright}\n\n` +
+			`The slices are the upstream WOFF2 files byte for byte, one file per slice; nothing is subset or renamed. ` +
+			`Source: ${source.fonts.map((f) => f.url).join(', ')} (${source.ref}).\n`
+	);
+	checkPackDir(out);
+	return { manifest, faces, bytes };
+}
+
 // --- command line --------------------------------------------------------------
 
 function usage(msg) {
 	if (msg) console.error(msg);
 	console.error(
 		'usage: node scripts/prepare-font-pack.mjs --source <' + Object.keys(SOURCES).join('|') + '> --out <dir>\n' +
-			'         [--face sans|serif|kai] [--script Hans|Hant|Jpan] [--cache <dir>] [--font <file>]... [--license <file>]\n' +
+			'         [--face sans|serif|kai|legible|dyslexic] [--script Hans|Hant|Jpan|Latn] [--cache <dir>] [--font <file>]... [--license <file>]\n' +
 			'       node scripts/prepare-font-pack.mjs --slices [--check]'
 	);
 	process.exit(2);
@@ -454,7 +563,7 @@ async function main(argv) {
 		fonts.push(o.fonts[i] ? readFileSync(o.fonts[i]) : await fetchPinned(pin.url, pin, o.cache, pin.file));
 	}
 	const license = o.license ? readFileSync(o.license) : await fetchPinned(source.license.url, source.license, o.cache, `${o.source}-OFL.txt`);
-	const table = JSON.parse(readFileSync(SLICES_FILE, 'utf8'));
+	const table = source.whole ? null : JSON.parse(readFileSync(SLICES_FILE, 'utf8'));
 	const res = await buildPack({ id: o.source, source, fonts, license, table, tools, out: o.out, log: (l) => console.error(l) });
 	const slices = res.faces.reduce((n, f) => n + f.slices.length, 0);
 	console.log(`${o.source}: ${res.faces.length} face(s), ${slices} slices, ${res.bytes} bytes of WOFF2 in ${o.out}`);

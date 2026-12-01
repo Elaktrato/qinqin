@@ -1,0 +1,8 @@
+skip.tsv (the Tatoeba sentences of ja-sentences-openjlpt that qinqin's teacher review leaves out, by id, with the word
+and the reason) was written for qinqin and is released under the Creative Commons Attribution 4.0 International
+licence (CC BY 4.0): credit "qinqin contributors, CC BY 4.0 — https://github.com/Elaktrato/qinqin". The full legal
+code is plugins/data/ja-lemma/LICENSE. It holds ids, words and qinqin's own notes, no sentence text.
+
+scripts/build-openjlpt-words.mjs reads it with an OpenJLPT checkout (--openjlpt <dir>, never committed) to build
+plugins/data/ja-sentences-openjlpt and plugins/data/ja-glosses-openjlpt, which are CC BY-SA 4.0 (OpenJLPT's licence).
+Review state: two native-Japanese teacher agents read a sample of 30 words (2026-12-01); not yet reviewed by a person.

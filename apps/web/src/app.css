@@ -11,6 +11,9 @@
 
 :root {
 	color-scheme: light dark;
+	/* The reading settings (#234, lib/theme/reading.ts): the interface size scales the root font size, so everything
+	   in rem follows; --line-scale multiplies the line heights. */
+	font-size: calc(var(--ui-scale, 1) * 100%);
 	--font-ui: 'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif;
 	font-family: var(--font-ui);
 	--font-hanzi: var(--font-hanzi-hans, var(--font-ui));
@@ -53,7 +56,7 @@
 	--weight-medium: 500;
 	--weight-strong: 600;
 	--line-tight: 1.15;
-	--line-body: 1.5;
+	--line-body: calc(1.5 * var(--line-scale, 1));
 	--tracking-tight: -0.01em;
 	/* Motion: small and purposeful; zero under reduced motion (below). */
 	--motion-fast: 120ms;
@@ -113,6 +116,8 @@ body {
 	margin: 0;
 	background: var(--panel);
 	color: var(--text);
+	/* Line spacing (#234): the browser's normal unless the person chose more. */
+	line-height: var(--body-line, normal);
 	/* A word longer than its box breaks instead of pushing the page sideways (#296): German compounds
 	   ("Grammatikwiederholung") are wider than a 360 px heading (#144). */
 	overflow-wrap: break-word;

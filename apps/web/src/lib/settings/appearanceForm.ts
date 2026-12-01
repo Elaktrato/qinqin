@@ -3,7 +3,7 @@
 // change, and what the live preview paints.
 
 import type { ListedTheme } from '$lib/api/themes';
-import type { Appearance, AppearanceChange, Slot } from '$lib/theme/appearance';
+import { PLAIN_MEMBERS, type Appearance, type AppearanceChange, type Slot } from '$lib/theme/appearance';
 import { accentChoices } from '$lib/theme/derive';
 import type { Theme } from '$lib/theme/types';
 
@@ -58,14 +58,12 @@ export function changeFrom(a: Appearance, saved?: Appearance): AppearanceChange 
 		}
 		return out as AppearanceChange;
 	}
-	return {
-		mode: a.mode,
+	const out: Record<string, unknown> = {
 		light: { theme: a.light.theme, accent: a.light.accent },
-		dark: { theme: a.dark.theme, accent: a.dark.accent },
-		corners: a.corners,
-		spacing: a.spacing,
-		hanziFont: a.hanziFont
+		dark: { theme: a.dark.theme, accent: a.dark.accent }
 	};
+	for (const key of PLAIN_MEMBERS) out[key] = a[key];
+	return out as AppearanceChange;
 }
 
 export function isDirty(draft: Appearance, saved: Appearance): boolean {

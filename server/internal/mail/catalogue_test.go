@@ -14,7 +14,7 @@ import (
 	"qinqin/internal/mail/mailtest"
 )
 
-var allKinds = []Kind{KindReset, KindLoginCode, KindMFACode, KindVerifyEmail, KindTest, KindEmailChanged, KindReminder}
+var allKinds = []Kind{KindReset, KindLoginCode, KindMFACode, KindVerifyEmail, KindTest, KindEmailChanged, KindReminder, KindOffsiteFailed}
 
 // lineKinds are the body-only lines the reminder mail is built from.
 var lineKinds = []Kind{"reminder_due", "reminder_goal", "reminder_streak", "reminder_test", "reminder_page_ask", "reminder_page_button", "reminder_page_done"}
@@ -24,13 +24,14 @@ var lineKinds = []Kind{"reminder_due", "reminder_goal", "reminder_streak", "remi
 func TestEnglishMailsKeepTheirText(t *testing.T) {
 	d := TemplateData{Site: "words.example.org", Link: "https://words.example.org/reset#t=abc", Code: "123456", Minutes: 10, Hours: 1, Lines: "3 cards are due.", Unsubscribe: "https://words.example.org/u?t=T"}
 	want := map[Kind][2]string{
-		KindReset:        {"Reset your qinqin password", "Someone asked to reset the password of your words.example.org account.\n\nOpen this link within 1 hour to choose a new password:\n\nhttps://words.example.org/reset#t=abc\n\nIf this was not you, ignore this message: nothing changes until the link is used.\n"},
-		KindLoginCode:    {"Your qinqin sign-in code", "Your sign-in code for words.example.org is:\n\n123456\n\nIt is valid for 10 minutes and works once.\n\nIf this was not you, ignore this message and do not share the code with anyone.\n"},
-		KindMFACode:      {"Your qinqin two-step code", "Your two-step check code for words.example.org is:\n\n123456\n\nIt is valid for 10 minutes and works once.\n\nIf this was not you, someone knows your password: change it and ignore this code.\n"},
-		KindVerifyEmail:  {"Confirm your email address for qinqin", "Confirm this email address for your words.example.org account with this code:\n\n123456\n\nIt is valid for 10 minutes.\n\nIf this was not you, ignore this message: the address stays unconfirmed.\n"},
-		KindTest:         {"qinqin test message", "This is a test message from words.example.org. Email delivery works.\n\nIf this was not you, ignore this message: it was sent by an administrator of the site.\n"},
-		KindReminder:     {"Your qinqin study reminder", "Hello from words.example.org.\n\n3 cards are due.\n\nOpen qinqin: https://words.example.org/reset#t=abc\n\nYou get this email because you turned on study reminders. Stop these emails with one click: https://words.example.org/u?t=T\n\nYou can also change them in Settings, Notifications.\n"},
-		KindEmailChanged: {"Your qinqin email address was changed", "The email address of your words.example.org account was changed.\n\nFrom now on, password reset links and sign-in codes go to the new address. Reset links that were still open were cancelled.\n\nIf this was not you, someone with access to your session changed it: sign in, review Settings, Account, and ask your administrator for help if you cannot.\n"},
+		KindReset:         {"Reset your qinqin password", "Someone asked to reset the password of your words.example.org account.\n\nOpen this link within 1 hour to choose a new password:\n\nhttps://words.example.org/reset#t=abc\n\nIf this was not you, ignore this message: nothing changes until the link is used.\n"},
+		KindLoginCode:     {"Your qinqin sign-in code", "Your sign-in code for words.example.org is:\n\n123456\n\nIt is valid for 10 minutes and works once.\n\nIf this was not you, ignore this message and do not share the code with anyone.\n"},
+		KindMFACode:       {"Your qinqin two-step code", "Your two-step check code for words.example.org is:\n\n123456\n\nIt is valid for 10 minutes and works once.\n\nIf this was not you, someone knows your password: change it and ignore this code.\n"},
+		KindVerifyEmail:   {"Confirm your email address for qinqin", "Confirm this email address for your words.example.org account with this code:\n\n123456\n\nIt is valid for 10 minutes.\n\nIf this was not you, ignore this message: the address stays unconfirmed.\n"},
+		KindTest:          {"qinqin test message", "This is a test message from words.example.org. Email delivery works.\n\nIf this was not you, ignore this message: it was sent by an administrator of the site.\n"},
+		KindReminder:      {"Your qinqin study reminder", "Hello from words.example.org.\n\n3 cards are due.\n\nOpen qinqin: https://words.example.org/reset#t=abc\n\nYou get this email because you turned on study reminders. Stop these emails with one click: https://words.example.org/u?t=T\n\nYou can also change them in Settings, Notifications.\n"},
+		KindOffsiteFailed: {"qinqin off-site backup failed", "The scheduled off-site backup of words.example.org failed.\n\nOpen Settings, Admin, Backup to see why and to start it again. Until a backup succeeds, the newest copy on the backup storage is older than planned.\n\nYou get this email because you are an administrator of words.example.org.\n"},
+		KindEmailChanged:  {"Your qinqin email address was changed", "The email address of your words.example.org account was changed.\n\nFrom now on, password reset links and sign-in codes go to the new address. Reset links that were still open were cancelled.\n\nIf this was not you, someone with access to your session changed it: sign in, review Settings, Account, and ask your administrator for help if you cannot.\n"},
 	}
 	for _, k := range allKinds {
 		m, err := Render(k, "en", d)

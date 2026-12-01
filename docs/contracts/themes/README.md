@@ -142,7 +142,7 @@ values. The person's adjustments scale two of them: `--radius` (corners: 4 / 10 
 | `--weight-medium` | `500` — emphasis inside text, big numbers that need a little weight |
 | `--weight-strong` | `600` — headings, the selected tab, the primary action; type never goes above it |
 | `--line-tight` | `1.15` — big numbers, headings |
-| `--line-body` | `1.5` — running text (the reader sets its own ~2.2 for ruby) |
+| `--line-body` | `calc(1.5 * var(--line-scale, 1))` — running text, 1.5 times the person's line spacing (#234; the reader sets its own ~2.2 for ruby, scaled the same way) |
 | `--tracking-tight` | `-0.01em` — big numbers |
 | `--motion-fast` | `120ms` — fades (menus, tooltips); `0ms` under `prefers-reduced-motion: reduce` |
 | `--motion-medium` | `200ms` — slides (sheets, drawers); `0ms` under `prefers-reduced-motion: reduce` |
@@ -229,7 +229,9 @@ server stores it like any keyed row and never validates it.
 { "version": 1, "mode": "system",
   "light": { "theme": "qinqin-day", "accent": "azure" },
   "dark":  { "theme": "qinqin-night", "accent": "cyan" },
-  "corners": "soft", "spacing": "comfortable", "hanziFont": "sans" }
+  "corners": "soft", "spacing": "comfortable", "hanziFont": "sans",
+  "latinFont": "default", "uiSize": 100, "studySize": 100, "lineSpacing": "normal",
+  "letterSpacing": "normal", "wordSpacing": "normal", "contrast": "system", "readingRuler": false }
 ```
 
 - **Defaults** (no row, a deleted row, or anything that is not a row): the object above.
@@ -238,11 +240,19 @@ server stores it like any keyed row and never validates it.
   (`light`, `dark`) that is not an object is the slot's default; in a slot, `theme` must be a theme id (the id
   grammar of the theme file) else the slot's default theme, and `accent` an accent key else `null` (= the theme's
   `defaultAccent`); `corners` `sharp` | `soft` | `round` else `soft`; `spacing` `compact` | `comfortable` else
-  `comfortable`; `hanziFont` `sans` | `serif` | `kai` else `sans`.
+  `comfortable`; `hanziFont` `sans` | `serif` | `kai` else `sans`. The reading settings (#234): `latinFont`
+  `default` | `legible` | `dyslexic` else `default`; `uiSize` and `studySize` a number snapped to the nearest of
+  their sizes (below; a tie goes to the smaller, beyond the ends the end), anything else 100; `lineSpacing`
+  `normal` | `relaxed` | `loose` else `normal`; `letterSpacing` and `wordSpacing` `normal` | `wide` | `wider` else
+  `normal`; `contrast` `system` | `standard` | `high` else `system`; `readingRuler` a boolean else `false`.
 - **Resolve**: the slot is `mode`, or for `system` the device's dark preference (`prefers-color-scheme`, Android's
   night mode); the theme is the slot's theme when it is installed (`GET /api/themes`), else the slot's default
   theme (a removed pack: the row is not rewritten, so the choice comes back when the pack does); the accent is
-  chosen by the derive rule (`accentKey`) on that theme. A slot may hold a theme of either scheme.
+  chosen by the derive rule (`accentKey`) on that theme. A slot may hold a theme of either scheme. **High
+  contrast** (#234): when `contrast` is `high`, or `system` on a device that prefers more contrast
+  (`prefers-contrast: more`; Android's high-contrast text setting), the slot paints the high-contrast theme of its
+  own scheme (`light` → `qinqin-contrast-light`, `dark` → `qinqin-contrast-dark`) instead of its theme, when that
+  theme is installed; the slot's accent is tried on it, else its default accent.
 - **Write**: start from the stored object (the defaults when there is none or it is not an object), set the
   changed members — a slot change is merged into the stored slot — keep every unknown member (top level and in a
   slot), and write `version: 1`.
@@ -250,9 +260,25 @@ server stores it like any keyed row and never validates it.
   `compact` 0.75, `comfortable` 1; hanzi/kanji font `sans`, `serif`, `kai` for all study text (how a client picks the
   face: docs/contracts/fonts/README.md, "Choosing a face"; the reader's own `reader.font` overrides it when not
   `default`).
+- **Reading settings** (#234; how a client applies them, the web's `lib/theme/reading.ts`):
+  - `latinFont`: the Latin reading face (`docs/contracts/fonts/README.md`, "The Latin reading faces") first in the
+    interface font, so everything but Chinese and Japanese study text is set in it; `default` is the interface font.
+  - `uiSize`: 100, 115, 130, 150 — the interface's text, as a percentage of the platform's own text size (the web:
+    the root font size; everything sized in `rem` follows).
+  - `studySize`: 100, 125, 150, 175, 200 — study text on the reading surfaces (the reader column, the study card's
+    prompt and answer, the lookup popup's headword, the entry page's headword); lists and chips follow `uiSize`.
+  - `lineSpacing`: `normal` 1, `relaxed` 1.2, `loose` 1.4 — a factor on every line height (running text 1.5, the
+    reader's 2.2 that leaves room for ruby), in horizontal and vertical text alike.
+  - `letterSpacing` (`0em`, `0.06em`, `0.12em`) and `wordSpacing` (`0em`, `0.08em`, `0.16em`) — Latin text only:
+    Chinese and Japanese study text keeps normal spacing, its romanisations take it again. The largest values
+    together are WCAG 1.4.12's text spacing.
+  - `contrast`: see Resolve. `readingRuler`: the reader's reading ruler (a band behind the line being read).
 
 Fixture: `appearance.json` (`defaults`, `adjustments`, the example `row`, `parse`, `resolve` — with stand-in
-`themes` listing each theme's `accentChoices` — and `write` cases).
+`themes` listing each theme's `accentChoices`, and `prefersMore` — and `write` cases).
+
+Ruling: the reading settings are per account, in this row (#234) — a reading need is the person's on every device and
+language, as the issue asks — cost: a person who wants larger text on one device only uses the browser's zoom there.
 
 Ruling: the appearance is per account, not per device — the design's call (§10), and it is what lets Android
 match the web — cost: a person who wants a different theme on one device switches `mode` there by hand.
@@ -295,7 +321,8 @@ which theme packs an administrator installed.
 Embedded in the server binary (`server/internal/themes/builtin/<pack>/`), always present, never stored, never
 uninstalled; an uploaded pack may not use a built-in pack id or theme id, nor a theme id starting with `own-` (Your
 themes) (400 `pack_invalid`). Order (pinned by
-`themes-api.json` `builtinPacks`): `qinqin` (`qinqin-day`, `qinqin-night`, `qinqin-deep`), `qinqin-extras`
+`themes-api.json` `builtinPacks`): `qinqin` (`qinqin-day`, `qinqin-night`, `qinqin-deep`, `qinqin-contrast-light`,
+`qinqin-contrast-dark`), `qinqin-extras`
 (`qinqin-neon-light`, `qinqin-neon-dark`, `qinqin-pigment-light`, `qinqin-pigment-dark`, `qinqin-pop-light`,
 `qinqin-pop-dark`), `catppuccin` (`catppuccin-latte`, `catppuccin-frappe`, `catppuccin-macchiato`,
 `catppuccin-mocha`), `rose-pine` (`rose-pine`, `rose-pine-moon`, `rose-pine-dawn`), `nord`, `gruvbox`, `dracula`,
@@ -308,8 +335,13 @@ accents), Rosé Pine Moon (muted on panel 4.46, on raised 3.61), Rosé Pine Dawn
 accents), Dracula (muted 3.03 / 3.36, on raised 1.94), Nord (`bad` 3.05, muted on raised 4.46), Gruvbox (`bad` 4.29,
 muted on raised 4.17), Solarized Light (text on chrome 4.39, muted, `bad` 4.29, a grade, three accents), Solarized
 Dark (muted on chrome and raised 4.11, `bad` 3.25), Catppuccin Frappé, Everforest and Kanagawa (muted on raised
-4.26, 4.44, 4.34). All nine house themes (`qinqin` and `qinqin-extras`) pass every check of the review, with no
-pair below its minimum (measured 2026-11-18).
+4.26, 4.44, 4.34). All eleven house themes (`qinqin` and `qinqin-extras`) pass every check of the review, with no
+pair below its minimum (measured 2026-11-18; the high-contrast pair 2026-12-01).
+
+**High contrast** (#234): `qinqin-contrast-light` (accent `blue`) and `qinqin-contrast-dark` (accent `yellow`) reach
+**7:1** (WCAG AAA) for `text`, `muted`, `good`, `warn`, `bad`, the four grades and every accent on `panel`, `chrome`
+and `raised`, and for `onAccent` on every accent (`builtin_test.go`). The `appearance` row's `contrast` paints them
+(below); the picker also offers them like any theme.
 
 The default pair is `qinqin-day` (light, accent `azure`) and `qinqin-night` (dark, accent `cyan`); a fresh account
 and the offline first paint use it (design §7a, issue #108). An account that stored an explicit theme keeps it.
@@ -334,6 +366,9 @@ A signed-in learner keeps up to **32** themes of their own (#311), made in the t
   access token. They are not in `GET /api/themes` (public). The web's theme store lists them after the installed
   themes while their owner is signed in, so the `appearance` row can name one; a row that names one paints only once
   they are known (offline: the device's last tokens stay), and a deleted one paints the slot default (Resolve).
+  **High contrast** (#234) replaces a personal theme like any other slot theme: with `contrast: high`, or `system` on a
+  device that prefers more contrast, the slot paints its high-contrast theme, without waiting for your themes; the row
+  keeps the personal theme, which comes back when the device stops asking for more contrast.
 - **Stored data:** `user_themes` (migration 074), user data in the storage report; deleted with the account (deletion
   preview `ownThemes`); in the personal backup as `account.json` `ownThemes` (`backup/README.md`), replaced on a
   restore with every theme validated again.

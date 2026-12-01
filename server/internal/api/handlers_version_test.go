@@ -36,6 +36,10 @@ func versionEnv(t *testing.T, hits *int) (*httptest.Server, string, string) {
 	t.Cleanup(ts.Close)
 	admin := registerUser(t, ts.URL, "admin", "")
 	bob := registerUser(t, ts.URL, "bob", admin)
+	// The check is off until an administrator turns it on (migration 072).
+	if _, err := sqlDB.Exec(`UPDATE update_settings SET enabled = 1`); err != nil {
+		t.Fatal(err)
+	}
 	return ts, admin, bob
 }
 
@@ -153,6 +157,11 @@ func TestAdminUpdateWithoutAChecker(t *testing.T) {
 	ts, _ := newServer(t)
 	admin := registerUser(t, ts.URL, "admin", "")
 	_, m := getMap(t, ts, "GET", "/api/admin/update", admin, nil)
+	if c, _ := m["check"].(map[string]any); c["state"] != "disabled" {
+		t.Errorf("a fresh instance's check = %v, want disabled", m)
+	}
+	getMap(t, ts, "PATCH", "/api/admin/update/settings", admin, map[string]any{"enabled": true})
+	_, m = getMap(t, ts, "GET", "/api/admin/update", admin, nil)
 	if c, _ := m["check"].(map[string]any); c["state"] != "unchecked" || m["installed"].(map[string]any)["version"] != "dev" {
 		t.Errorf("no checker = %v", m)
 	}

@@ -22,6 +22,9 @@ const (
 	KindTest         Kind = "test"
 	KindEmailChanged Kind = "email_changed"
 	KindReminder     Kind = "reminder"
+	// KindOffsiteFailed tells the administrators a scheduled off-site
+	// backup failed (#233).
+	KindOffsiteFailed Kind = "offsite_failed"
 )
 
 // The mail catalogue (docs/contracts/i18n/): one flat JSON file per

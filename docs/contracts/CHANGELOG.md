@@ -5,7 +5,7 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## #311 — your themes: the theme editor (contract 82)
+## #311 — your themes: the theme editor (contract 83)
 
 - **`themes/README.md`** "Your themes": up to 32 personal themes per account, each a theme of the theme file whose id
   starts with `own-`; a failing text check (4.5:1) blocks a save, 3:1 checks warn. New fixture **`themes/own-themes.json`**
@@ -19,6 +19,81 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   (optional; a restore replaces your themes, each validated again).
 - **Service worker** (`pwa/`): `GET /api/themes/own` is kept per credential.
 - Stored data: migration 074 `user_themes` (user data).
+
+## #373 — more from OpenJLPT: word sentences, grammar tags, short meanings (contract 81)
+
+- **Sense display (`senses/`)**: a new class **`short`**. A sense tagged `short` (a `glosses-json` dictionary's line)
+  gives a short unit, shown before every other unit; when an entry has one, every other unit is `folded` (cards and
+  the lookup popup show the short meaning with the rest behind "more"; the entry page shows all). The one gloss of
+  server lists is the short one; `GET /api/search` hits and AI example requests skip only folded sensitive units. The
+  `short` tag is never a chip; the popup ignores it on a dictionary the workspace hides. New cases in
+  `senses/display.json`.
+- **New dictionary format `glosses-json`** (`glosses.json` `{"entries": [{"word", "reading", "glosses"}]}`): each line
+  is one sense tagged `short` and `reading:<reading>` on the word entry with that form and reading; it never makes an
+  entry (unknown words are skipped and counted); seeding imports it after the other dictionaries. Pack
+  `ja-glosses-openjlpt` (Waller's glosses via OpenJLPT, CC BY-SA 4.0).
+- **Sentences packs**: a word group may carry `reading` (resolved by form and reading); a sentence's credit may be
+  its `id` alone (`tid` optional; a `tby` still needs its `tid`), shown "Tatoeba #<id>". A Tatoeba sentence two packs
+  give one entry is listed once by `GET /api/entries/{id}` and the eligibility rule (the copy with an owner, else the
+  first, in the first copy's place). Pack `ja-sentences-openjlpt` (13,714 Tatoeba sentences via OpenJLPT).
+- **Grammar**: a lesson may carry `tags` (0–10 ids `^[a-z]+(-[a-z]+)*$`, at most 40 characters). `GET /api/grammar`
+  summaries carry `tags` when the point has any: the lesson's own, then those of the installed lessons of other packs
+  teaching the same point (`sameAs`, either direction); `GET /api/grammar/{pack}/{lesson}` adds `tags` (always an
+  array, the same rule; the lesson's own stay in `lesson.tags`). Go: `grammar.PointTags` (for #375).
+- **Translation prompts (`translation/`)**: of the rows of one Tatoeba id, the prompt takes one row whole, the one
+  naming its owner and its translation's id first (it took the smallest value of each column, which could pair one
+  copy's English text with the other copy's credit).
+- No new route, no stored-data change, no migration.
+
+## #233 — off-site backups (contract 80)
+
+- **New folder `offsite-backup/`** (README, fixture `offsite-backup.json`): scheduled whole-server backups encrypted with
+  age to a key only the administrator's passphrase opens, stored on S3-compatible storage, a WebDAV folder or
+  `QINQIN_BACKUP_LOCAL_DIR`; object names and retention (the newest `keep`, default 7); the schedule; the run log and its
+  error codes; the restore test; `qinqin backup-decrypt`.
+- **New routes** (administrators; anonymous 401, non-admin 403; never a token; never cached offline):
+  `GET`/`PUT /api/admin/offsite-backup` (PUT re-authenticates), `POST /api/admin/offsite-backup/key` (re-authenticates),
+  `POST /api/admin/offsite-backup/run`, `POST /api/admin/offsite-backup/restore-test` (202 each, one a minute).
+- **New error codes**: `invalid_offsite_setting` (with `field`), `secret_required`, `secret_reentry_required`,
+  `local_dir_unavailable`, `key_required`, `passphrase_invalid`, `offsite_not_ready` (with `reason`); `backup_running` and
+  `secret_unavailable` cover off-site backups too. `auth/admin-reauth.json` lists the two re-authenticated actions.
+- **Audit actions** `offsite_backup_configured`, `offsite_backup_key_created`, `offsite_backup_started`,
+  `offsite_backup_restore_tested`. **Mail kind** `offsite_failed`.
+- Stored data: migration 071 (`offsite_backup_settings`, `offsite_backup_runs`); server tables, in the server backup,
+  never in a personal export.
+
+## #153 + #155 — apply an update from Settings (contract 79)
+
+- **New folder `updates/`** (README, fixture `apply.json`): the deployment providers (`manual` by default,
+  `portainer`, `watchtower`, `agent`), configured only through the environment or files, never shown (an
+  administrator sees `{kind, configured, problem?, allowPrivate}`); the outbound rules; the image tag
+  (`QINQIN_IMAGE`) and its pinning; the apply sequence; the attempt log (migration 072, newest 50 kept); the host
+  agent's `request.json` and `status.json`; the reseed after an update.
+- **New routes** (administrators; anonymous 401, non-admin 403; never a token; never cached offline):
+  `GET /api/admin/update/apply`, `POST /api/admin/update/apply` (re-authentication; 202), `POST
+  /api/admin/update/provider/test` (asks the provider for nothing), `POST /api/admin/update/seed` (202).
+- **New error codes**: `confirm_required` (422), `update_unavailable` (409, `reason`), `update_running` (409),
+  `backup_required` (409, `backup`), `provider_failed` (502, `reason`, `attemptId`), `nothing_to_seed` (409),
+  `seed_running` (409).
+- **Audit**: new actions `update_requested`, `update_failed`, `update_completed`, `packs_reseeded`; the detail
+  vocabulary gains `provider`, `backupSkipped`, `reason` and `db`; `server_backup_created` now carries `db`.
+- **The release check is off** on a fresh instance and after the upgrade, unless an administrator had switched it
+  on themselves (`GET /api/admin/update` answers `check.state: "disabled"` until then).
+
+## #234 — reading settings (contract 78)
+
+- **`themes/appearance.json`**: the `appearance` row gains the reading settings `latinFont` (`default`, `legible`,
+  `dyslexic`), `uiSize` (100, 115, 130, 150) and `studySize` (100–200), snapped to the nearest; `lineSpacing`,
+  `letterSpacing`, `wordSpacing`, `contrast` (`system`, `standard`, `high`) and `readingRuler`, each parsed on its own
+  (defaults, adjustments, parse, write cases). **Resolve** takes the device's contrast preference (`prefersMore`):
+  `high`, or `system` on a device that prefers more contrast, paints the high-contrast theme of the slot's scheme.
+- **`themes/themes-api.json`**: the built-in `qinqin` pack gains `qinqin-contrast-light` and `qinqin-contrast-dark`
+  (every text colour and accent at 7:1).
+- **`fonts/`**: `faces.json` takes the faces `legible` and `dyslexic` with the new script `Latn` (only together;
+  otherwise `bad-script`; `faces-valid.json`, `faces-invalid.json`); `GET /api/fonts` orders them after `kai` and `Latn`
+  after `Jpan`. Whole-file packs: each slice one upstream WOFF2 unchanged. The packs `atkinson-hyperlegible` and
+  `opendyslexic` are committed and installed by `qinqin serve` when absent.
+
 ## #323 — the permission table and the authorization matrix (contract 77)
 
 - **New fixture `auth/permissions.json`** (rule `auth/permissions`, `auth/README.md` "The permission table"):

@@ -47,6 +47,7 @@ const RENDERERS: readonly string[] = [
 	'lib/features/reader/WordsPanel.svelte',
 	'lib/features/scripts/ScriptsOverview.svelte',
 	'lib/features/scripts/ScriptsPracticeRun.svelte',
+	'lib/settings/AppearanceSettings.svelte',
 	'lib/stats/map/CellTip.svelte',
 	'routes/lookups/+page.svelte',
 	'routes/search/ResultRow.svelte'

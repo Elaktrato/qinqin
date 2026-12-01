@@ -29,10 +29,24 @@
 	// The stroke being drawn and the character's total, for "勤 · 3 of 13".
 	let progress = $state(0);
 	let total = $state(0);
+	// The progress line has text only while it counts: not while loading, not while looping.
+	const counting = $derived(ready && !looping && total > 0);
 	// Bumped to stop a running per-stroke animation (Pause, a new character).
 	let run = 0;
 
 	let writer: HanziWriter | null = null;
+
+	// Hanzi Writer reads only #rgb, #rrggbb, rgb() and rgba() and throws on anything else (currentColor
+	// included), which would show "could not be loaded" for a character that has data.
+	const WRITER_COLOUR = /^(#([0-9a-f]{3}){1,2}|rgba?\(\d+\s*,\s*\d+\s*,\s*\d+(\s*,\s*\d*\.?\d+)?\))$/i;
+
+	/** The theme token if Hanzi Writer can read it, else the text colour, else a neutral grey. */
+	function writerColour(style: CSSStyleDeclaration, token: string): string {
+		for (const value of [style.getPropertyValue(token).trim(), style.color.trim()]) {
+			if (WRITER_COLOUR.test(value)) return value;
+		}
+		return '#808080';
+	}
 
 	$effect(() => {
 		const symbol = char;
@@ -83,8 +97,8 @@
 					height: dimension,
 					padding: 8,
 					showOutline: true,
-					strokeColor: style.getPropertyValue('--accent').trim() || 'currentColor',
-					outlineColor: style.getPropertyValue('--line').trim() || 'currentColor',
+					strokeColor: writerColour(style, '--accent'),
+					outlineColor: writerColour(style, '--line'),
 					// Feed the self-hosted data; never hit the CDN.
 					charDataLoader: (_char, onLoad) => {
 						onLoad(data);
@@ -125,6 +139,9 @@
 		playing = true;
 		const mine = ++run;
 		progress = 0;
+		// Clear the drawn character first: animateStroke draws one stroke and leaves the others as they are, so
+		// without this every stroke stays visible and only one flickers (seen in the browser, #18). The outline stays.
+		await writer.hideCharacter({ duration: 150 }).catch(() => {});
 		for (let i = 0; i < total; i++) {
 			if (mine !== run || !playing) return;
 			progress = i + 1;
@@ -132,7 +149,10 @@
 			await writer.animateStroke(i).catch(() => {
 				failed = true;
 			});
-			if (failed || mine !== run) {
+			// A newer run (Play after Pause, a new character) owns `playing`: a stroke of this run that settles
+			// late (Hanzi Writer resolves a paused stroke when the next animation cancels it) leaves it alone.
+			if (mine !== run) return;
+			if (failed) {
 				playing = false;
 				return;
 			}
@@ -187,25 +207,26 @@
 			role="img"
 			aria-label={t('entry.strokes.label', { char })}
 		></div>
-		{#if !ready}
-			<!-- Holds the space and says what is happening, so the page does not jump. -->
-			<p class="note" style:width={`${size}px`}>
-				{t('entry.strokes.loading')}
-			</p>
-		{/if}
-		{#if ready}
-			<div class="controls">
+		<!--
+			The controls row and the progress line are there from the start, so nothing below the player moves when
+			the data arrives (#18): while loading, the quiet note sits over the hidden, inert buttons in the same cell
+			(the row is as tall as the buttons on any pointer), and the progress line is held empty.
+		-->
+		<div class="row">
+			{#if !ready}
+				<p class="note">{t('entry.strokes.loading')}</p>
+			{/if}
+			<div class="controls" class:waiting={!ready} inert={!ready} aria-hidden={ready ? undefined : 'true'}>
 				<Button icon={playing ? 'pause' : 'play'} onclick={() => void play()}
 					>{playing ? t('entry.strokes.pause') : t('entry.strokes.play')}</Button
 				>
 				<Button icon="repeat" aria-pressed={looping} onclick={toggleLoop}>{t('entry.strokes.loop')}</Button>
 			</div>
-			{#if total > 0}
-				<p class="progress" data-progress aria-live="off">
-					{t('entry.strokes.progress', { char, n: progress, total })}
-				</p>
-			{/if}
-		{/if}
+		</div>
+		<!-- Held empty while loading and while looping (the loop does not count strokes). -->
+		<p class="progress" data-progress aria-live="off" aria-hidden={counting ? undefined : 'true'}>
+			{#if counting}{t('entry.strokes.progress', { char, n: progress, total })}{/if}
+		</p>
 	</div>
 {/if}
 
@@ -223,9 +244,20 @@
 		background: transparent;
 	}
 
+	/* One cell: the loading note over the hidden controls, so the row keeps the buttons' height. */
+	.row {
+		display: grid;
+	}
+
+	.row > * {
+		grid-area: 1 / 1;
+	}
+
+	.waiting {
+		visibility: hidden;
+	}
+
 	.note {
-		/* The height of the controls row that replaces it, so nothing jumps. */
-		min-height: 2rem;
 		display: flex;
 		align-items: center;
 		margin: 0;
@@ -236,7 +268,6 @@
 	.controls {
 		display: flex;
 		align-items: center;
-		min-height: 2rem;
 		gap: 0.5rem;
 	}
 
@@ -258,6 +289,9 @@
 
 	.progress {
 		margin: 0;
+		/* Held empty while loading and looping: one line, the same height as with the text. */
+		line-height: 1.25;
+		min-height: 1.25em;
 		font-size: 0.8rem;
 		color: var(--readable-muted);
 		font-variant-numeric: tabular-nums;

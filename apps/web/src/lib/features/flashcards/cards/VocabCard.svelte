@@ -169,7 +169,7 @@
 	}
 	.sentence {
 		font-family: var(--font-hanzi);
-		font-size: var(--font-size-l);
+		font-size: calc(var(--font-size-l) * var(--study-scale, 1));
 	}
 	.hint {
 		color: var(--readable-muted);

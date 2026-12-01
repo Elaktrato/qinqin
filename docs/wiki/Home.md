@@ -27,6 +27,7 @@ This wiki has five parts. Pick the one that matches why you are here.
 - [Deploying with Docker or Portainer](Admin-deploying)
 - [Upgrading](Admin-upgrading): the routine, log lines after an upgrade, notes per release.
 - [Storage overview](Admin-storage): where the disk space goes, per category, person and pack; sizes and counts only.
+- [Metrics (Prometheus)](Admin-metrics): opt-in request, sync, database and runtime metrics on a separate listener; no personal data.
 - [Updates and the release check](Admin-updates): installed against latest version, release notes, the offline state, what is sent to GitHub and how to switch it off.
 - [Environment variables](Admin-environment-variables)
 - [Users, registration and invites](Admin-users-and-registration)

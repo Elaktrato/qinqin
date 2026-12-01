@@ -194,6 +194,7 @@ func TestBundledOpenJLPTGrammarPack(t *testing.T) {
 	}
 	perLevel := map[string]int{}
 	linked := 0
+	tags := map[string]int{}
 	for _, l := range data.Lessons {
 		perLevel[l.Level]++
 		// Teacher review: a pattern line never breaks a bracket and never repeats.
@@ -219,6 +220,13 @@ func TestBundledOpenJLPTGrammarPack(t *testing.T) {
 		if len(l.SameAs) > 0 {
 			linked++
 		}
+		// #373: every point carries OpenJLPT's topic tags (1 to 3).
+		if n := len(l.Tags); n < 1 || n > 3 {
+			t.Errorf("%s: %d tags, want 1 to 3", l.ID, n)
+		}
+		for _, tag := range l.Tags {
+			tags[tag]++
+		}
 		for _, point := range l.SameAs {
 			packID, lessonID, ok := grammar.SplitPoint(point)
 			if !ok || packID != "ja-grammar" || !jaIDs[lessonID] {
@@ -234,6 +242,15 @@ func TestBundledOpenJLPTGrammarPack(t *testing.T) {
 	}
 	if linked != 328 {
 		t.Errorf("%d points linked to ja-grammar, want 328", linked)
+	}
+	// OpenJLPT 0d1d341 uses all 70 tags of its vocabulary; ja-grammar (CC BY 4.0) carries none.
+	if len(tags) != 70 {
+		t.Errorf("%d distinct tags, want 70", len(tags))
+	}
+	for _, l := range ja.Lessons {
+		if l.Tags != nil {
+			t.Errorf("ja-grammar %s carries tags %v: tags stay in the OpenJLPT pack", l.ID, l.Tags)
+		}
 	}
 
 	sqlDB := dbtest.Open(t)

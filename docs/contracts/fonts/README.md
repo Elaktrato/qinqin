@@ -1,6 +1,7 @@
 # Fonts: font packs, `faces.json`, `GET /api/fonts`, `GET /fonts/{file}`
 
-Hanzi and kanji faces (Sans, Serif, Kai) arrive as installable **font packs** (#97). A font pack holds one or more
+Hanzi and kanji faces (Sans, Serif, Kai) arrive as installable **font packs** (#97), and so do the two Latin
+reading faces (Legible, Dyslexic; #234, below). A font pack holds one or more
 faces cut into WOFF2 **slices** by Unicode range when the pack is prepared (`scripts/prepare-font-pack.mjs`); the
 server stores the slices as content-addressed files and serves them unchanged, so a page downloads only the slices
 whose characters it shows. Until a pack is installed every choice maps to the system font stacks. Design:
@@ -35,8 +36,8 @@ seed`; a face sliced for the web is a few MB, well inside the upload limits (128
 | --- | --- |
 | `version` | `1` |
 | `faces` | 1–16 faces |
-| `face` | `sans`, `serif` or `kai` |
-| `script` | `Hans`, `Hant` or `Jpan` (ISO 15924; the web maps `zh`/`zh-Hans`/`zh-CN` → `Hans`, `zh-Hant`/`zh-TW`/`zh-HK` → `Hant`, `ja` → `Jpan`) |
+| `face` | `sans`, `serif` or `kai` (hanzi and kanji), `legible` or `dyslexic` (the Latin reading faces, #234) |
+| `script` | `Hans`, `Hant` or `Jpan` (ISO 15924; the web maps `zh`/`zh-Hans`/`zh-CN` → `Hans`, `zh-Hant`/`zh-TW`/`zh-HK` → `Hant`, `ja` → `Jpan`) for `sans`, `serif` and `kai`; `Latn` for `legible` and `dyslexic`, and only for them |
 | `original` | the face the slices were cut from, as its authors name it (credited on the Sources page); 1–128 code points, no control character, no leading or trailing white space |
 | `weight` | a CSS weight `N` or range `N M`, integers 1–1000, `N <= M`, no leading zero |
 | `style` | `normal` or `italic` |
@@ -51,7 +52,8 @@ file is at most 4 MiB. The **first** problem is reported as a stable `code` and 
 order: the file (`too-large`, `bad-json`, `not-an-object`, `duplicate-member`, `unknown-member`, `missing-member`
 in the order `version`, `faces`; `bad-version`; `no-faces`, `too-many-faces`), then face by face in file order: an
 object (`not-an-object`), `duplicate-member`, `unknown-member`, `missing-member` in the order `face`, `script`,
-`original`, `weight`, `style`, `slices`; `bad-face`, `bad-script`, `bad-original`, `bad-weight`, `bad-style`,
+`original`, `weight`, `style`, `slices`; `bad-face`, `bad-script` (also a Latin face with a CJK script or a CJK face
+with `Latn`), `bad-original`, `bad-weight`, `bad-style`,
 `duplicate-face` (an earlier face of the same key with an overlapping weight); `no-slices`, `too-many-slices` (the
 running total passes 1,500); then slice by slice: `not-an-object`, `duplicate-member`, `unknown-member`,
 `missing-member` (`file`, `unicodeRange`), `bad-file`, `duplicate-file`, `bad-range`, `overlapping-range` (a code
@@ -87,7 +89,8 @@ Signed in (any session; a read token of any workspace). Fonts are instance-wide:
                "attribution": "…", "notice": "…" } ] }
 ```
 
-- `faces` ordered by `face` (`sans`, `serif`, `kai`), `script` (`Hans`, `Hant`, `Jpan`), `style`, the lower bound of
+- `faces` ordered by `face` (`sans`, `serif`, `kai`, `legible`, `dyslexic`), `script` (`Hans`, `Hant`, `Jpan`,
+  `Latn`), `style`, the lower bound of
   `weight`, then `packId`; slices in `faces.json` order. `packs` (the credits the Sources page shows) by name, then
   id. Both are `[]` when no font pack is installed.
 - `ETag` from the installed set, `Cache-Control: no-cache`; `If-None-Match` → 304.
@@ -114,6 +117,21 @@ fonts). The reader's `reader.font` overrides the choice when it is not `default`
 to the system fonts silently. The web registers only the faces the person's choices need, and its service worker keeps
 fetched slices in a shared cache (`qinqin-fonts-v1`, at most 4,000, oldest out first; kept on sign-out) and the faces
 list with the other per-session reads.
+
+## The Latin reading faces (#234)
+
+`legible` (Atkinson Hyperlegible) and `dyslexic` (OpenDyslexic) are Latin faces for reading: the person's
+`appearance.latinFont` (`docs/contracts/themes/README.md`) puts `qq-legible-Latn` or `qq-dyslexic-Latn` first in the
+interface font, so the interface, glosses, translations and romanisations are set in it; Chinese and Japanese study
+text keeps its hanzi face (above), Latin letters inside it included. Without the pack, a copy of the face on the
+device, then Verdana (legible) or Comic Sans MS (dyslexic), then the interface font.
+
+Their packs are **whole-file** packs: each slice is one of the authors' own WOFF2 files byte for byte (its
+`unicodeRange` is the font's cmap), nothing subset or renamed, so a Reserved Font Name stays usable (OFL-FAQ 2.2).
+Both are committed under `plugins/data` (`atkinson-hyperlegible`, `opendyslexic`; licences and copyright notices in
+`docs/sources.md`, "Reading fonts"). A fresh server seeds them; `qinqin serve` installs a bundled pack whose faces are
+all Latin reading faces when `font_packs` has no row of its id (an administrator's uninstall keeps the row, so it
+stays uninstalled; CJK font packs in a root are never installed this way).
 
 ## Android
 

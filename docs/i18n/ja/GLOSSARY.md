@@ -343,6 +343,17 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font/licence names stay as they are. Pu
 | I had it / Not yet (self-grading) | できた / まだ | deliberately not 正解／もう一度 (もう一度 is the Again button) |
 | the language you study | 学習言語 | never 学習中の言語 (学習中 is the card state) |
 
+## Reading settings (#234)
+
+| English | Japanese | Note |
+|---|---|---|
+| reading ruler | 行ガイド | checkbox 「リーダーに行ガイドを表示」; not リーディングルーラー |
+| line / letter / word spacing | 行間 / 文字の間隔 / 単語の間隔 | kept apart from the layout 余白; steps 標準 / 広め / かなり広め |
+| study text size / interface text size | 学習言語の文字の大きさ / 画面の文字の大きさ | not 学習テキスト, not サイズ |
+| Latin text | ラテン文字 | |
+| high contrast | ハイコントラスト | option 「端末の設定に合わせる」 |
+| dyslexia / low vision | ディスレクシア / ロービジョン | not 弱視 (amblyopia) |
+
 ## Storage overview (#310)
 
 | English | Japanese | Note |
@@ -375,6 +386,20 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font/licence names stay as they are. Pu
 | Horizontal / Vertical | 横書き / 縦書き | never 横方向 / 縦方向; no 「（上から下）」 after 縦書き |
 | This book is set vertically | この本は縦書きで組まれています。 | 組む is the publishing word |
 
+## Updates from Settings (#153, #155)
+
+| English | Japanese | Note |
+|---|---|---|
+| update provider | アップデートのプロバイダー | |
+| updates go through X | アップデートはX経由で適用されます | the server hands it off; not 「Xで適用します」 |
+| database migration | データベースのマイグレーション | not 移行 (reads as moving the database) |
+| update log (heading) | アップデート履歴 | the 〜履歴 pattern |
+| run seed / reseed | シードを実行 / シードし直す | |
+| fragments inside （{reason}） | plain or noun forms: アドレスが未設定, 無効なアドレス | never です/ます inside the parentheses |
+| update-log fragments in {rest} | terse noun style: 送信中, 送信済み（…）, 失敗：{reason}, {version}に更新完了 | no 、 inside a fragment: 、 is the separator |
+| Portainer paths | 「Containers」の「qinqin」の「Logs」 | the menu names stay English |
+| audit: the update the admin asked for failed/finished | 要求したアップデートが失敗しました / 完了しました | reads after both 「alice：」 and 「aliceが」 |
+
 ## Character origins (#230)
 
 | English | Japanese | Note |
@@ -405,3 +430,24 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font/licence names stay as they are. Pu
 | derived colours | 自動で決まる色 | |
 | {fg} on {bg} | {bg}上の{fg} | as アクセントカラー上の文字 |
 | panel / raised / chrome (colour names) | ページ / 一段上の面 / 外枠 | 外枠, not 枠 (next to フォーカス枠) |
+
+## Off-site backups (#233)
+
+| English | Japanese | Note |
+|---|---|---|
+| off-site backup | 外部バックアップ | 定期外部バックアップ for a scheduled one |
+| passphrase (backup) | パスフレーズ | not パスワード (that is the account's) |
+| target (where backups go) | 保存先 | also in the failure mail; never バックアップ先 |
+| restore test | 復元テスト | |
+| Your password, to save | ご自身のパスワード（保存に必要） | the pattern for every re-authentication label of the section |
+| decrypt the key | 鍵を復号する | not 鍵を開ける |
+| Replace (stored secret, button) | 変更 | button labels are nouns or verb stems |
+| scheduled / by hand (run trigger) | 定期 / 手動 | |
+
+## Grammar topics (#373)
+
+| English | Japanese | Note |
+|---|---|---|
+| Topic (the Grammar list's filter) / Topics (a lesson's chips) | トピック | as "topic labels"; not テーマ (UI theme) |
+| topic (は) as a grammar tag | 主題（は） | |
+| ability / completion / manner / time | 可能 / 動作の完了 / やり方 / 時間 | 完了 alone is the lesson state "Done" |

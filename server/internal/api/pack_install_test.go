@@ -11,6 +11,8 @@ import (
 	"testing"
 	"time"
 
+	"qinqin/internal/metrics"
+	"qinqin/internal/pack"
 	"qinqin/internal/packs"
 )
 
@@ -191,12 +193,17 @@ func TestStagedInstallsSerialize(t *testing.T) {
 
 func TestStagedInstallFailureReportsAndCleans(t *testing.T) {
 	e := newPackEnv(t)
+	metrics.SetPackTypes(pack.Types())
+	failedImports := metrics.Value("qinqin_pack_import_duration_seconds", map[string]string{"type": "dictionary", "result": "error"})
 	dir := buildPackDir(t, packTestDictManifest, `{not json`)
 	s := stageZip(t, e, zipDirToBytes(t, dir))
 	if code, _ := e.install(t, s.Token, "CC0-1.0"); code != http.StatusAccepted {
 		t.Fatal(code)
 	}
 	e.waitDone(t, 1)
+	if got := metrics.Value("qinqin_pack_import_duration_seconds", map[string]string{"type": "dictionary", "result": "error"}); got < failedImports+1 {
+		t.Errorf("failed dictionary imports in the metrics = %v, want at least %v", got, failedImports+1)
+	}
 	_, b := e.status(t, s.Token)
 	if b.Status != "failed" || !strings.HasPrefix(b.Error, "invalid pack") || strings.Contains(b.Error, e.dataDir) {
 		t.Errorf("status = %+v", b)

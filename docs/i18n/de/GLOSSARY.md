@@ -310,6 +310,19 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font names stay as they are.
 | I had it / Not yet (self-grading a translation) | Hatte ich richtig / Noch nicht | the re-queue line: „Wird bald noch einmal abgefragt.“ |
 | level of AI-written sentences | die Stufe | as the conversation levels; „Niveau“ only in „Niveau-Check“ |
 
+## Reading settings (#234)
+
+| English | German | Note |
+|---|---|---|
+| reading ruler / the band | das Leselineal / der Streifen | it „hebt die Zeile hervor“, never „markiert“ (the reader's highlights) |
+| line / letter / word spacing | Zeilenabstand / Buchstabenabstand / Wortabstand | „Zeichen“ stays for hanzi and kana; in prose „Abstände im Text“ (bare „Abstände“ = the layout setting) |
+| spacing steps | Normal / Groß / Größer (lines: Normal / Größer / Am größten) | never a lone „Weiter“ (reads as Continue) |
+| study text size / interface text size | Textgröße der Lernsprache / Textgröße der Oberfläche | |
+| Latin text | lateinische Schrift / lateinische Buchstaben | |
+| high contrast (setting, theme) | hoher Kontrast / Design mit hohem Kontrast | option „Wie auf dem Gerät“ |
+| dyslexia / low vision | Legasthenie / Sehschwäche | |
+| percent | {percent} % with a non-breaking space | |
+
 ## Storage overview (#310)
 
 | English | German | Note |
@@ -340,6 +353,19 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font names stay as they are.
 | Horizontal / Vertical (top to bottom) | Waagerecht / Senkrecht (von oben nach unten) | keep the pair; if ever changed, both to „Horizontal / Vertikal“ |
 | This book is set vertically | „Dieses Buch ist im Original senkrecht gesetzt.“ | „gesetzt“ (typesetting); „im Original“ keeps it true after switching to Waagerecht |
 
+## Updates from Settings (#153, #155)
+
+| English | German | Note |
+|---|---|---|
+| update provider (Portainer, Watchtower, host agent) | der Update-Dienst / der Dienst | not „Anbieter“: that is the AI provider on the same Admin pages |
+| apply an update / update by hand | ein Update einspielen / von Hand aktualisieren | |
+| host agent | der Host-Agent; das Agentenverzeichnis | |
+| redeploy (the stack) | den Stack neu bereitstellen | always with its object |
+| release notes | die Versionshinweise | |
+| update log | das Update-Protokoll | |
+| run seed | Seed ausführen | the `qinqin seed` import; der Seed |
+| a deleted administrator (log) | ein gelöschtes Admin-Konto | gender-neutral |
+
 ## Character origins (#230)
 
 | English | German | Note |
@@ -368,3 +394,25 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font names stay as they are.
 | contrast check / blocks saving / a warning | Kontrastprüfung / Speichern nicht möglich / nur eine Warnung | not „Hinweis“ (the hint) |
 | derived colours | Abgeleitete Farben | |
 | panel / raised / chrome (colour names) | Hintergrund / Nebenflächen / Rahmen | they read in „{fg} auf {bg}“ |
+
+## Off-site backups (#233)
+
+| English | German | Note |
+|---|---|---|
+| off-site backup | die externe Sicherung | „Externe Sicherungen“ (heading); the mail subject „Externe Sicherung fehlgeschlagen“ |
+| passphrase (backup) | die Passphrase | not „Passwort“ (that is the account's); „Sicherungs-Passphrase“ |
+| target (where backups go) | das Ziel | „Ziel der Sicherungen“; never „wohin … gehen“ |
+| credentials (S3 key, WebDAV password) | die Zugangsdaten | „Gespeicherte Zugangsdaten behalten“ |
+| restore test | der Wiederherstellungstest | |
+| by hand / scheduled (run trigger) | manuell / geplant | „von Hand“ is reserved for handwriting |
+| Your password, to save | „Dein Passwort zum Speichern“ | the noun pattern for every re-authentication label of the section |
+| data volume | der Datenträger des Datenverzeichnisses | not „Datenvolume“ in new strings |
+| HTTPS (in running text) | HTTPS | capitals |
+
+## Grammar topics (#373)
+
+| English | German | Note |
+|---|---|---|
+| Topic (the Grammar list's filter) / Topics (a lesson's chips) | Thema / Themen | |
+| topic (は) as a grammar tag | Satzthema (は) | not „Thema (は)“ next to the filter |
+| emphasis / degree / addition / range | Hervorhebung / Ausmaß / Hinzufügung / Bereich | not Betonung (stress), Grad, Ergänzung (valency) |

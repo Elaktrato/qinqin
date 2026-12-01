@@ -81,6 +81,9 @@ var handlers = []handler{
 			if r.Skipped > 0 || r.Unconverted > 0 {
 				line += fmt.Sprintf(" (skipped %d malformed lines, %d pinyin unconverted)", r.Skipped, r.Unconverted)
 			}
+			if pk.Format == pack.FormatGlossesJSON && r.Unknown > 0 {
+				line += fmt.Sprintf(" (%d words with no dictionary entry skipped)", r.Unknown)
+			}
 			if pk.Format == pack.FormatYomitan {
 				line += fmt.Sprintf(", %d pictures, %d frequency rows; skipped %d pitch and %d other meta rows", r.Media, r.FreqRows, r.Pitch, r.Meta)
 			}

@@ -18,6 +18,7 @@ import { OWN_PREFIX } from './editor';
 import { keyedData } from '$lib/sync/keyed';
 import {
 	APPEARANCE_KEY,
+	highContrast,
 	parseAppearance,
 	resolveAppearance,
 	slotFor,
@@ -50,6 +51,8 @@ export interface ThemeStoreDeps {
 	fetchOwnThemes?(): Promise<OwnThemes>;
 	storage(): Storage | null;
 	media(): MediaQueryList | null;
+	/** The device's contrast preference (`prefers-contrast: more`, #234). */
+	contrastMedia(): MediaQueryList | null;
 	root(): HTMLElement | null;
 }
 
@@ -83,6 +86,13 @@ const defaultDeps: ThemeStoreDeps = {
 			return null;
 		}
 	},
+	contrastMedia: () => {
+		try {
+			return typeof matchMedia === 'function' ? matchMedia('(prefers-contrast: more)') : null;
+		} catch {
+			return null;
+		}
+	},
 	root: () => (typeof document === 'undefined' ? null : document.documentElement)
 };
 
@@ -112,6 +122,7 @@ export function createThemeStore(overrides: Partial<ThemeStoreDeps> = {}) {
 		return own.length === 0 ? themes : [...themes, ...own.filter((t) => !ids.has(t.id))];
 	});
 	let prefersDark = $state(false);
+	let prefersMore = $state(false);
 	const appearance = $derived(parseAppearance(row));
 
 	let media: MediaQueryList | null = null;
@@ -122,6 +133,12 @@ export function createThemeStore(overrides: Partial<ThemeStoreDeps> = {}) {
 			const root = deps.root();
 			if (last !== null && root !== null) applyLastTokens(last, prefersDark, root);
 		}
+	};
+
+	let contrastMedia: MediaQueryList | null = null;
+	const onContrast = (e: { matches: boolean }) => {
+		prefersMore = e.matches;
+		paint(true);
 	};
 
 	function themeOf(id: string): ListedTheme | undefined {
@@ -141,8 +158,8 @@ export function createThemeStore(overrides: Partial<ThemeStoreDeps> = {}) {
 		const list = resolvable();
 		return {
 			slot: slotFor(a.mode, prefersDark),
-			light: resolveAppearance({ ...a, mode: 'light' }, list, prefersDark),
-			dark: resolveAppearance({ ...a, mode: 'dark' }, list, prefersDark)
+			light: resolveAppearance({ ...a, mode: 'light' }, list, prefersDark, prefersMore),
+			dark: resolveAppearance({ ...a, mode: 'dark' }, list, prefersDark, prefersMore)
 		};
 	}
 
@@ -159,8 +176,10 @@ export function createThemeStore(overrides: Partial<ThemeStoreDeps> = {}) {
 		const root = deps.root();
 		if (root === null || !themesLoaded || (!rowLoaded && preview === null)) return false;
 		const a = preview ?? appearance;
-		// A personal theme is painted only once your themes are known.
-		if (!ownLoaded && (a.light.theme.startsWith(OWN_PREFIX) || a.dark.theme.startsWith(OWN_PREFIX))) return false;
+		// A personal theme is painted only once your themes are known; high
+		// contrast (#234) replaces every slot theme, so it never waits for them.
+		const namesOwn = a.light.theme.startsWith(OWN_PREFIX) || a.dark.theme.startsWith(OWN_PREFIX);
+		if (!ownLoaded && namesOwn && !highContrast(a, prefersMore)) return false;
 		const pair = resolveFor(a);
 		const current = pair[pair.slot];
 		if (animate) animateThemeChange(root);
@@ -242,6 +261,10 @@ export function createThemeStore(overrides: Partial<ThemeStoreDeps> = {}) {
 		get prefersDark() {
 			return prefersDark;
 		},
+		/** The device prefers more contrast (`contrast: system` then paints the high-contrast theme). */
+		get prefersMore() {
+			return prefersMore;
+		},
 		/** The slot, theme and accent painted now (the preview's while there is one). */
 		get current(): Resolved {
 			const pair = resolveFor(preview ?? appearance);
@@ -260,11 +283,16 @@ export function createThemeStore(overrides: Partial<ThemeStoreDeps> = {}) {
 			media = deps.media();
 			prefersDark = media?.matches ?? false;
 			media?.addEventListener('change', onMedia);
+			contrastMedia = deps.contrastMedia();
+			prefersMore = contrastMedia?.matches ?? false;
+			contrastMedia?.addEventListener('change', onContrast);
 			await refreshThemes();
 		},
 		stop(): void {
 			media?.removeEventListener('change', onMedia);
 			media = null;
+			contrastMedia?.removeEventListener('change', onContrast);
+			contrastMedia = null;
 		},
 
 		/** setUser: load the person's row (null: signed out — forget it, keep what is painted). */

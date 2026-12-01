@@ -1,0 +1,10 @@
+{
+  "id": "opendyslexic",
+  "name": "OpenDyslexic",
+  "version": "0.990",
+  "type": "font",
+  "license": "OFL-1.1",
+  "attribution": "OpenDyslexic by Abbie Gonzalez (SIL OFL 1.1), https://github.com/antijingoist/opendyslexic at 1824da5c0e41. Copyright (c) 2019-07-29, Abbie Gonzalez (https://abbiecod.es|support@abbiecod.es), with Reserved Font Name OpenDyslexic. Copyright (c) 12/2012 - 2019",
+  "notice": "OpenDyslexic by Abbie Gonzalez, under the SIL Open Font License 1.1: the authors' own WOFF2 files, unmodified (no subsetting, no renaming), from [github.com/antijingoist/opendyslexic](https://github.com/antijingoist/opendyslexic) at commit 1824da5c0e41. qinqin offers it as a reading font for Latin text (Settings → Appearance).",
+  "format": "font-slices"
+}

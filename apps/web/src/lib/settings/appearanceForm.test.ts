@@ -79,8 +79,23 @@ describe('changeFrom / isDirty / previewOf', () => {
 			dark: { theme: 'nord', accent: null },
 			corners: 'round',
 			spacing: 'comfortable',
-			hanziFont: 'sans'
+			hanziFont: 'sans',
+			latinFont: 'default',
+			uiSize: 100,
+			studySize: 100,
+			lineSpacing: 'normal',
+			letterSpacing: 'normal',
+			wordSpacing: 'normal',
+			contrast: 'system',
+			readingRuler: false
 		});
+	});
+
+	it('a reading setting is a change of its own (#234)', () => {
+		const saved = parseAppearance(null);
+		const draft = { ...saved, uiSize: 130, readingRuler: true, latinFont: 'dyslexic' as const };
+		expect(changeFrom(draft, saved)).toEqual({ uiSize: 130, readingRuler: true, latinFont: 'dyslexic' });
+		expect(isDirty(draft, saved)).toBe(true);
 	});
 
 	it('writes only the members that differ from the saved row (a whole slot when its theme or accent changed)', () => {
