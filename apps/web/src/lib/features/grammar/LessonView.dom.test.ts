@@ -157,12 +157,12 @@ describe('the watch-out line from your own journal corrections (#375)', () => {
 		expect(box.querySelector('.quote')?.textContent).toBe('私が学生');
 		expect(box.querySelector('.quote')?.getAttribute('lang')).toBe('ja');
 		expect(box.querySelector('.correction')?.textContent).toBe('私は学生');
-		expect(box.querySelector('.fix')?.textContent?.replace(/\s+/g, ' ').trim()).toBe('You wrote 私が学生, corrected to 私は学生.');
+		expect(box.querySelector('.fix')?.textContent?.replace(/\s+/g, ' ').trim()).toBe('You wrote 私が学生, corrected to 私は学生');
 		const links = [...box.querySelectorAll('a')];
 		expect(links.map((a) => a.getAttribute('href'))).toEqual(['/journal/e/E1', '/journal/e/E2']);
 		expect(links[0].textContent).toMatch(/^Ferien, /);
 		expect(links[1].textContent).toMatch(/^Untitled entry, /);
-		expect(box.textContent).toContain('And 2 more in your journal.');
+		expect(box.textContent).toContain('And 2 more corrections in your journal.');
 	});
 
 	it('shows nothing when no correction matches', async () => {

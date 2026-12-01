@@ -617,3 +617,19 @@ and the glossary. Applied (builder's decisions):
 - B only: `addition` 「付加」 (添加 first suggests food additives).
 - Not applied: B's 「分類」 for `grammar.browse.topic`, `allTopics` and `lesson.topics` — A accepted トピック and the glossary
   uses トピック (topic labels); B's swap of `desire` 希望 and `wish` 願望 — A advised against it (both terms are in use).
+
+## Watch out on grammar lessons (2026-12-01, #375)
+
+The 5 new keys `grammar.watchOut.*` (the box on a grammar lesson with the learner's own journal corrections on the
+point), read by two native-Japanese teacher agents (A, B) with the screen described and the glossary. Applied (builder's
+decisions):
+
+- `title` (both): 「ここに注意」 — 注意 alone reads like a warning sign.
+- `intro` (both drop 文法項目, which is stiff and uses 項目 of dictionary entries): 「日記の添削で、この文法について次の訂正がありました。」
+  (B's sentence; A proposed 「日記に、この文法に関する訂正があります：」).
+- `fix` (both: 「」 around the learner's text, outside the tags, so it does not run into と/に): 「「{quote}」と書いた箇所が
+  「{correction}」に訂正されました。」 — A's 箇所 instead of ところ (which can read as a conjunction).
+- `more` (both: ほかにも; A: name 訂正, since #件 next to 日記 reads as entries): 「日記には、ほかにも訂正が#件あります。」
+- `entry` (both OK): 「{title}（{date}）」.
+- Glossary gap noted by B: no term for "grammar point"; この文法 in prose here (not added to the glossary in this
+  issue).

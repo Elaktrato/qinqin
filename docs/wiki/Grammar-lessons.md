@@ -29,8 +29,8 @@ Opening a lesson (`/p/grammar/<pack>/<lesson>`) shows:
 
 - the title and summary, and the point's **Topics** (#373) when it has any,
 - **Watch out** (#375), only when your own [journal](Journal-and-AI#review) has a correction on this point: what you
-  wrote (struck through), what the review corrected it to, and a link to the entry; up to three, then "And 2 more in
-  your journal." Only your own corrections in the current workspace, and only when it has the lesson's language and
+  wrote (struck through), what the review corrected it to, and a link to the entry; up to three, then "And 2 more
+  corrections in your journal." Only your own corrections in the current workspace, and only when it has the lesson's language and
   the journal is switched on. See [Journal and AI](Journal-and-AI#watch-out-on-grammar-lessons) for how a correction
   is matched.
 - the **pattern** (such as `A + 是 + B`), marked by an accent line,
