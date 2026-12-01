@@ -23,7 +23,7 @@ Send `Authorization: Bearer <token>`.
 3. If two-step sign-in applies, login answers `mfa_required` instead and the client completes the second step (contract `auth/mfa-login.json`).
 4. `POST /api/auth/logout` ends exactly that session (204).
 
-A session unused for 90 days stops working; each use refreshes it.
+A session unused for 90 days stops working; each use refreshes it. A session ends 365 days after sign-in however often it is used.
 
 ### Access tokens for scripts
 

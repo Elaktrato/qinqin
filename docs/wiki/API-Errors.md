@@ -7,7 +7,7 @@ Every error body is JSON `{"error": code, "message": "English sentence"}`. Branc
 | Code | Status | Meaning |
 |---|---|---|
 | `bad_request` | 400 | Malformed or incomplete request: a body that is not the JSON the route reads, or a query parameter or form field that is missing or not in its format; the message names it. The AI routes answer it with 422 when the provider refused the request. |
-| `unauthorized` | 401 | No session, or the token is unknown, idle for 90 days or revoked, or the access token is unknown, expired or revoked. The client drops its token and shows sign-in. |
+| `unauthorized` | 401 | No session, or the token is unknown, idle for 90 days, older than 365 days or revoked, or the access token is unknown, expired or revoked. The client drops its token and shows sign-in. |
 | `bad_credentials` | 401 | Wrong username or password at sign-in (anonymous step, not a lost session). |
 | `forbidden` | 403 | The route needs an administrator. |
 | `registration_closed` | 403 | Registration is closed: only an administrator creates accounts (the instance already has users and the mode is closed). |
@@ -15,7 +15,7 @@ Every error body is JSON `{"error": code, "message": "English sentence"}`. Branc
 | `email_required` | 422 | The email policy is required and no address was sent. |
 | `email_disabled` | 422 | The email policy is off and an address was sent. |
 | `invalid_email` | 422 | Not a usable email address (one @, a dotted domain, at most 254 bytes). |
-| `email_taken` | 409 | Another account already uses that email address (compared case-insensitively). |
+| `email_taken` | 409 | Another account has already verified that email address (compared case-insensitively). Answered when the code is entered (POST /api/account/email/verify) and to administrators; registration and an email change never tell it (#325). |
 | `mail_unavailable` | 409 | The setting needs a working mail server and none is configured. |
 | `invalid_language` | 422 | A language code that is not well formed: a workspace or admin language that is not like es or pt-br, or an interface language that is neither empty (follow the browser) nor a language tag in canonical case (language, optional script, optional region: en, zh-Hant, pt-BR; see i18n/language-tags.json). Syntax only: an unsupported but well-formed tag is stored. |
 | `invalid_host` | 422 | The mail server host name is empty, too long, or has a scheme, path or space. |

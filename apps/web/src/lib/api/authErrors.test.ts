@@ -122,7 +122,7 @@ describe('registration errors', () => {
 		expect(sentence('registration_closed')).toContain('Registration is closed');
 		expect(sentence('invite_invalid')).toBe('This invite link is no longer valid.');
 		expect(sentence('email_required')).toBe('An email address is required.');
-		expect(sentence('email_taken')).toBe('That email address is already in use.');
+		expect(sentence('email_taken')).toBe('That email address is already in use on another account. Use a different address.');
 		expect(sentence('token_invalid')).toContain('not valid any more');
 	});
 });

@@ -13,12 +13,13 @@ const AuditRetention = 180 * 24 * time.Hour
 // ResetRetention is how long spent or expired reset links stay in the table.
 const ResetRetention = 7 * 24 * time.Hour
 
-// Prune deletes sessions idle for longer than SessionIdle and audit rows
-// older than AuditRetention, long-spent reset links, access tokens expired
-// for longer than TokenExpiredKeep and expired challenges, as of now.
+// Prune deletes sessions idle for longer than SessionIdle or older than
+// SessionMaxAge, audit rows older than AuditRetention, long-spent reset
+// links, access tokens expired for longer than TokenExpiredKeep and expired
+// challenges, as of now.
 func Prune(ctx context.Context, sqlDB *sql.DB, now time.Time) (sessions, audit int64, err error) {
-	res, err := sqlDB.ExecContext(ctx, `DELETE FROM sessions WHERE last_used_at <= ?`,
-		now.UTC().Add(-SessionIdle).Format(time.RFC3339))
+	res, err := sqlDB.ExecContext(ctx, `DELETE FROM sessions WHERE last_used_at <= ? OR created_at <= ?`,
+		now.UTC().Add(-SessionIdle).Format(time.RFC3339), now.UTC().Add(-SessionMaxAge).Format(time.RFC3339))
 	if err != nil {
 		return 0, 0, fmt.Errorf("prune sessions: %w", err)
 	}

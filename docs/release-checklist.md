@@ -12,7 +12,10 @@ password or a secret value in the repository, an issue or a pull request.
 1. Bump and changelog on the `release/<version>` branch (below), merge to `main`, tag `vX.Y.Z` and push the tag.
 2. Wait for the `build` workflow: the image is pushed and the **draft** GitHub Release exists (the `release` job),
    with the browser add-on's `qinqin-addon-chromium-<version>.zip`, `qinqin-addon-firefox-<version>.zip` and their
-   `SHA256SUMS` attached ([Browser add-on](wiki/Browser-Add-on.md)).
+   `SHA256SUMS` attached ([Browser add-on](wiki/Browser-Add-on.md)), and the image's SBOMs
+   `qinqin-<tag>-image.spdx.json` and `qinqin-<tag>-image.cdx.json` (#327). The image job scans the image with Trivy
+   before it pushes; a red scan means a HIGH or CRITICAL finding with a fix: update, or accept it in
+   `.github/vulnerability-exceptions.json` with a reason and a review date, then re-run.
    (No draft, for example on a fork? Create it by hand: `gh release create <tag> --draft --verify-tag --title
    "qinqin <tag>" --notes-file docs/releases/<tag>.md`.)
 3. Locally: `git fetch --tags && git checkout <tag>`, then
@@ -151,8 +154,10 @@ aapt2 dump badging qinqin-<version>.apk | grep '^package:'      # versionCode / 
   must not be "Android Debug", and it must be the same on every release.
 - [ ] `package` shows the owner's package id, `versionName` is the tag without `v`, `versionCode` is the
   `version-code.mjs` value. (The script already fails a build where these differ.)
-- [ ] The release lists the image tag, the APK and the `.sha256`, the two add-on zips and `SHA256SUMS`; a tag with a
-  hyphen is a pre-release.
+- [ ] The release lists the image tag, the APK and the `.sha256`, the two add-on zips and `SHA256SUMS`, and the two
+  image SBOMs; a tag with a hyphen is a pre-release.
+- [ ] The `security` workflow is green on the tagged commit, and no entry in `.github/vulnerability-exceptions.json`
+  is close to its review date.
 - [ ] **The signing fingerprint is in the release notes** (the first Android release: from the script's output;
   later ones: `release-fingerprint.txt`) and **the DRAFT banner is removed** from `docs/releases/<tag>.md` before the
   tag is pushed.

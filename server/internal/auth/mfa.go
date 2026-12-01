@@ -251,7 +251,8 @@ func replaceRecoveryCodes(ctx context.Context, ex execer, userID int64, hashes [
 }
 
 // NewRecoveryCodes replaces the user's recovery codes with a fresh set and
-// returns it (shown once).
+// returns it (shown once), audited (recovery_codes_regenerated) in the same
+// transaction.
 func NewRecoveryCodes(ctx context.Context, sqlDB *sql.DB, userID int64) ([]string, error) {
 	codes, hashes := newRecoverySet()
 	tx, err := sqlDB.BeginTx(ctx, nil)
@@ -260,6 +261,9 @@ func NewRecoveryCodes(ctx context.Context, sqlDB *sql.DB, userID int64) ([]strin
 	}
 	defer tx.Rollback()
 	if err := replaceRecoveryCodes(ctx, tx, userID, hashes); err != nil {
+		return nil, err
+	}
+	if err := Audit(ctx, tx, AuditEvent{Action: "recovery_codes_regenerated", ActorID: userID, TargetID: &userID}); err != nil {
 		return nil, err
 	}
 	return codes, tx.Commit()

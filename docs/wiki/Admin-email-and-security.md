@@ -34,7 +34,7 @@ Locked-out users: a recovery code, an administrator's **Reset two-step sign-in**
 
 ## Passwords, sessions and tokens
 
-- Passwords are hashed with argon2id. Session tokens are 64 random hex characters; the database keeps only their SHA-256, so a stolen database or backup (taken after migration 032) hands out no live session. A session unused for 90 days stops working and is pruned.
+- Passwords are hashed with argon2id. Session tokens are 64 random hex characters; the database keeps only their SHA-256, so a stolen database or backup (taken after migration 032) hands out no live session. A session unused for 90 days, or signed in more than 365 days ago, stops working and is pruned.
 - Personal access tokens (`qq_pat_…`) are stored the same way and never reach account, admin, backup or AI routes ([API access tokens](API-Access-tokens)).
 - Every response carries `Referrer-Policy: no-referrer` and `X-Frame-Options: DENY`. There is no Content-Security-Policy yet.
 - Secrets (AI keys, the SMTP password, authenticator secrets) are sealed with `QINQIN_SECRET`; keep it safe, and see [Backup, recovery and the command line](Admin-backup-and-recovery#rotating-qinqin_secret) for rotation.

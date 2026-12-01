@@ -277,3 +277,25 @@ func TestRecoveryCodes(t *testing.T) {
 		t.Errorf("%d parallel uses won", won)
 	}
 }
+
+// #325 finding 7: a new set of recovery codes is audited (no code in it).
+func TestNewRecoveryCodesIsAudited(t *testing.T) {
+	m, uid := mfaFixture(t)
+	ctx := context.Background()
+	enrol(t, m, uid, time.Date(2026, 11, 15, 10, 0, 10, 0, time.UTC))
+	codes, err := auth.NewRecoveryCodes(ctx, m.DB, uid)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var n int
+	var detail string
+	m.DB.QueryRow(`SELECT COUNT(*), COALESCE(MAX(detail), '') FROM auth_audit WHERE action = 'recovery_codes_regenerated' AND actor_id = ? AND target_id = ?`, uid, uid).Scan(&n, &detail)
+	if n != 1 {
+		t.Fatalf("%d recovery_codes_regenerated rows, want 1", n)
+	}
+	for _, c := range codes {
+		if strings.Contains(detail, c) {
+			t.Fatal("the audit row names a recovery code")
+		}
+	}
+}

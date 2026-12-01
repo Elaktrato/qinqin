@@ -4,6 +4,9 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Upgrading
 
+- Sessions now end 365 days after sign-in (#325): anyone who signed in more than a year ago signs in again once after
+  the upgrade. Migration 076 changes the address index only (every stored address is kept).
+
 - The two reading fonts (Atkinson Hyperlegible and OpenDyslexic, about 540 KB) ship as font packs in the image;
   `qinqin serve` installs them at start when they are not installed yet (an administrator's uninstall is kept), so no
   re-seed is needed (#234).
@@ -95,7 +98,7 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   the bundled packs (missing ones, with the `qinqin seed` hint, and their pinned checksums). Each finding has a level,
   one line and its fix; `--fix` and the page's buttons apply the safe repairs (checkpoint, rebuild download packages,
   rebuild the search index), never deleting user data. `--json` for scripts; exit code 1 on a problem. New admin
-  routes `GET /api/admin/health`, `POST /api/admin/health/repair` (contract 82).
+  routes `GET /api/admin/health`, `POST /api/admin/health/repair` (contract 83).
 - **Storage overview** (#310): Settings → Admin → Storage shows where the disk space goes: the total and free space,
   each category (database, packs, imported dictionaries, download packages, books and texts, journal photos, profile
   pictures, AI audio, backups before a restore, cache, temporary files), the database by table group, each person and
@@ -115,6 +118,12 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Security
 
+- **Accounts and sessions review** (#325, contract 82): trying addresses on the registration form or in Settings no
+  longer tells anyone whether an address has an account: an address belongs to the account that confirms it with the
+  mailed code (migration 076), and only then is a conflict shown. Creating an access token asks for the authenticator
+  code too; a session ends a year after sign-in; changing the password, a reset or signing out everywhere also ends a
+  sign-in that was waiting for its second step; new recovery codes are written to the audit log.
+
 - **The permission table** (#323, contract 77): every API route now declares whose data it reaches (server data,
   your own, one of your objects by id, one of your workspaces, a single-use ticket, shared, admin), next to who may
   call it and the access token rule. `docs/contracts/auth/permissions.json` lists them all and the wiki's API routes
@@ -125,3 +134,9 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 - One upload intake for every upload (#324): sizes stopped while the file arrives, the type judged by the content,
   every zip checked for bombs, unsafe names, duplicates and links before a file in it is read, file names kept only
   for display; every parser has a fuzz test.
+- **The supply chain is checked** (#327): a `security` workflow runs `govulncheck`, `npm audit` (with registry
+  signatures), a licence check of every dependency and a Trivy scan of the image on every pull request and daily;
+  the release image is scanned before it is pushed and ships with an SPDX and a CycloneDX SBOM and BuildKit
+  provenance; actions are pinned to commits and base images to digests; Dependabot proposes updates weekly. The
+  build now uses Go 1.26.11 (`toolchain` line): 1.26.0's standard library had 33 vulnerabilities reachable from
+  qinqin's code (TLS, X.509, HTTP); OpenTelemetry (pulled in by the AI client) moves to 1.47.0.

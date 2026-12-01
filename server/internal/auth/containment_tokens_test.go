@@ -20,10 +20,42 @@ import (
 // tokens in its own transaction; another user's tokens stay.
 func TestEveryContainmentActionRevokesTokens(t *testing.T) {
 	ctx := context.Background()
-	paths := []struct {
-		name string
-		run  func(t *testing.T, users *auth.Users, admin, target int64)
-	}{
+	for _, p := range containmentPaths() {
+		t.Run(p.name, func(t *testing.T) {
+			sqlDB, users := usersFixture(t)
+			admin := mkUser(t, sqlDB, "admin", true)
+			u1 := mkUser(t, sqlDB, "user-one", false)
+			u2 := mkUser(t, sqlDB, "user-two", false)
+			for _, u := range []int64{u1, u1, u2, admin} {
+				if _, _, err := auth.CreateToken(ctx, sqlDB, u, req("n", "write", 30, nil)); err != nil {
+					t.Fatal(err)
+				}
+			}
+			p.run(t, users, admin, u1)
+			if n := tokenCount(t, users, u1); n != 0 {
+				t.Errorf("user 1 keeps %d tokens", n)
+			}
+			if n := tokenCount(t, users, u2); n != 1 {
+				t.Errorf("user 2 has %d tokens, want 1", n)
+			}
+			if n := tokenCount(t, users, admin); n != 1 {
+				t.Errorf("admin has %d tokens, want 1", n)
+			}
+		})
+	}
+}
+
+// containmentPath is one action that contains an account.
+type containmentPath struct {
+	name string
+	run  func(t *testing.T, users *auth.Users, admin, target int64)
+}
+
+// containmentPaths lists every action that contains an account (signs it
+// out everywhere).
+func containmentPaths() []containmentPath {
+	ctx := context.Background()
+	return []containmentPath{
 		{"own password change, sign out others", func(t *testing.T, users *auth.Users, _, u int64) {
 			must(t, auth.ChangePassword(ctx, users.DB, u, auth.Hash("another-long-pass"), 0, true))
 		}},
@@ -69,26 +101,38 @@ func TestEveryContainmentActionRevokesTokens(t *testing.T) {
 			must(t, users.DeleteUser(ctx, admin, u, t.TempDir()))
 		}},
 	}
-	for _, p := range paths {
+}
+
+// #325 finding 4: every containment action also ends the user's pending
+// sign-in challenges (a second step whose password was already proven, an
+// emailed sign-in code), so neither can finish a sign-in afterwards; another
+// user's challenges and the user's own setup challenges stay.
+func TestEveryContainmentActionDropsSignInChallenges(t *testing.T) {
+	ctx := context.Background()
+	for _, p := range containmentPaths() {
 		t.Run(p.name, func(t *testing.T) {
 			sqlDB, users := usersFixture(t)
 			admin := mkUser(t, sqlDB, "admin", true)
 			u1 := mkUser(t, sqlDB, "user-one", false)
 			u2 := mkUser(t, sqlDB, "user-two", false)
-			for _, u := range []int64{u1, u1, u2, admin} {
-				if _, _, err := auth.CreateToken(ctx, sqlDB, u, req("n", "write", 30, nil)); err != nil {
-					t.Fatal(err)
-				}
+			var mine []string
+			for _, kind := range []string{auth.ChallengeMFA, auth.ChallengeEmailLogin} {
+				tok, _, err := auth.NewChallenge(ctx, sqlDB, kind, &u1, "", "phone")
+				must(t, err)
+				mine = append(mine, tok)
+				_, _, err = auth.NewChallenge(ctx, sqlDB, kind, &u2, "", "phone")
+				must(t, err)
 			}
 			p.run(t, users, admin, u1)
-			if n := tokenCount(t, users, u1); n != 0 {
-				t.Errorf("user 1 keeps %d tokens", n)
+			for _, tok := range mine {
+				if _, err := auth.LoadChallenge(ctx, sqlDB, tok); err == nil {
+					t.Errorf("a sign-in challenge of user 1 survives")
+				}
 			}
-			if n := tokenCount(t, users, u2); n != 1 {
-				t.Errorf("user 2 has %d tokens, want 1", n)
-			}
-			if n := tokenCount(t, users, admin); n != 1 {
-				t.Errorf("admin has %d tokens, want 1", n)
+			var n int
+			sqlDB.QueryRow(`SELECT COUNT(*) FROM auth_challenges WHERE user_id = ?`, u2).Scan(&n)
+			if n != 2 {
+				t.Errorf("user 2 has %d challenges, want 2", n)
 			}
 		})
 	}

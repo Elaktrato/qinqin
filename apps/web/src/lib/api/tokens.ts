@@ -10,6 +10,8 @@ export interface CreateTokenBody {
 	workspaceId: number | null;
 	expiresInDays: number;
 	currentPassword: string;
+	/** A current authenticator or recovery code; required from a user with an authenticator (#325). */
+	code?: string;
 }
 
 export function createToken(body: CreateTokenBody): Promise<{ token: string; accessToken: TokenDto }> {

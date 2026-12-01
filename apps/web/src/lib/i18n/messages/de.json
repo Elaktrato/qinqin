@@ -875,7 +875,7 @@
 	"apiError.emailDisabled": "Diese Instanz verwendet keine E-Mail-Adressen.",
 	"apiError.emailLoginUnavailable": "Die Anmeldung mit Code per E-Mail ist hier nicht eingeschaltet.",
 	"apiError.emailRequired": "Eine E-Mail-Adresse ist erforderlich.",
-	"apiError.emailTaken": "Diese E-Mail-Adresse wird bereits verwendet.",
+	"apiError.emailTaken": "Diese E-Mail-Adresse wird bereits von einem anderen Konto verwendet. Gib eine andere Adresse ein.",
 	"apiError.emailUnverified": "Bestätige zuerst deine E-Mail-Adresse. Adressen müssen außerdem auf diesem Server in Gebrauch sein.",
 	"apiError.empty": "Es gibt noch keinen Text, mit dem du arbeiten kannst.",
 	"apiError.endpointBlocked": "Diese Adresse ist nicht erlaubt.",
