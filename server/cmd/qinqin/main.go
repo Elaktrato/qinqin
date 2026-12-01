@@ -6,6 +6,7 @@
 //	qinqin adduser --data <dir> --username <name> [--admin]
 //	qinqin recover --data <dir> --username <name> [--enable] [--admin] [--reset-mfa]
 //	qinqin backup  --out <file|-> [--data <dir>] [--only db,books,packs,audio]
+//	qinqin secret  status|rotate|forget-unreadable [--data <dir>]
 package main
 
 import (
@@ -69,8 +70,10 @@ func main() {
 		err = backupCmd(args, os.Stdout, os.Stderr)
 	case "backup-decrypt":
 		err = backupDecryptCmd(args, os.Stdin, os.Stdout, os.Stderr, os.Getenv)
+	case "secret":
+		err = secretCmd(args, os.Stdout, os.Stderr, os.Getenv)
 	default:
-		err = fmt.Errorf("%w: unknown command %q (want serve, seed, adduser, recover, backup or backup-decrypt)", errUsage, cmd)
+		err = fmt.Errorf("%w: unknown command %q (want serve, seed, adduser, recover, backup, backup-decrypt or secret)", errUsage, cmd)
 	}
 	if errors.Is(err, flag.ErrHelp) {
 		return
@@ -232,6 +235,8 @@ func serve(ctx context.Context, data string, listen func() (net.Listener, error)
 	reminderJob := &reminders.Scheduler{DB: sqlDB, Mail: mailSvc, PublicURL: mailSvc.PublicURL, Push: pushProvider.SenderFor, Seal: sec.Current, Prev: sec.Previous, Logf: log.Printf}
 	runJanitor(func() { reminderJob.Run(bg) })
 	offsiteJob := offsiteFromEnv(ctx, sqlDB, data, sec, mailSvc, os.Getenv, log.Printf)
+	// After every start-up rotation: values no secret opens (#328).
+	warnUnreadableSecrets(ctx, sqlDB, sec, log.Printf)
 	// Rule tables changed by another process (`qinqin seed` while serving)
 	// take effect within half a minute (#176).
 	runJanitor(func() { lemmapack.Watch(bg, sqlDB, lemmaWatchEvery, nil) })
