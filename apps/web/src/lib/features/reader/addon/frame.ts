@@ -17,6 +17,7 @@ import { cachedLookup } from '../lookupCache';
 import AddonFrame from './AddonFrame.svelte';
 import type { AddonBrowser } from './browserApi';
 import { FrameHost } from './frameHost.svelte';
+import { useBrowserLanguage } from './language';
 import { CONNECT, pageMessage, parseFrameMessage, type FrameMessage, type PageMessage, type Rect } from './protocol';
 import { readSettings } from './settings';
 import { addonFetch } from './transport';
@@ -52,7 +53,10 @@ export function popupRects(root: ParentNode): Rect[] {
 export async function startFrame(browser: AddonBrowser, target: HTMLElement, win: Window): Promise<void> {
 	applyStartupTheme(null);
 	const key = frameKey(win.location);
-	const port = await new Promise<MessagePort>((resolve) => acceptPort(win, key, resolve));
+	// The port listener first: the connect message may arrive while the catalogue loads.
+	const portReady = new Promise<MessagePort>((resolve) => acceptPort(win, key, resolve));
+	const language = useBrowserLanguage(win);
+	const port = await portReady;
 	// The parent knowing the key proves nothing (a page that embeds frame.html chose it): the background must know it.
 	if (!(await browser.claimFrame(key).catch(() => false))) {
 		port.close();
@@ -67,6 +71,7 @@ export async function startFrame(browser: AddonBrowser, target: HTMLElement, win
 	};
 	post({ type: 'ready' });
 
+	await language;
 	const settings = readSettings(await browser.loadSettings());
 	browser.onSettingsChange(() => win.location.reload());
 	if (settings.server === '' || settings.token === '') return;

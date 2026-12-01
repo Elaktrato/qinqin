@@ -284,9 +284,13 @@ func TestLibraryUploadRejects(t *testing.T) {
 	if resp := uploadBook(t, ts.URL, alice, []byte("garbage, not an epub"), "zh", zh); resp.StatusCode != http.StatusUnprocessableEntity {
 		t.Errorf("garbage: status = %d, want 422", resp.StatusCode)
 	}
-	big := bytes.Repeat([]byte("x"), 21<<20)
+	// A zip's first bytes then too many (#324: the type is judged first).
+	big := append([]byte("PK\x03\x04"), bytes.Repeat([]byte("x"), 21<<20)...)
 	if resp := uploadBook(t, ts.URL, alice, big, "zh", zh); resp.StatusCode != http.StatusRequestEntityTooLarge {
 		t.Errorf("oversize: status = %d, want 413", resp.StatusCode)
+	}
+	if resp := uploadBook(t, ts.URL, alice, bytes.Repeat([]byte("x"), 21<<20), "zh", zh); resp.StatusCode != http.StatusUnprocessableEntity {
+		t.Errorf("oversize garbage: status = %d, want 422 (not an epub, refused before the size)", resp.StatusCode)
 	}
 	if n := len(listBooks(t, ts.URL, alice, 0)); n != 0 {
 		t.Errorf("books after rejects = %d, want 0", n)

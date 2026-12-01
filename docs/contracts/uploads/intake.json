@@ -1,0 +1,411 @@
+{
+ "version": 1,
+ "rule": "uploads/intake",
+ "_doc": "The shared upload intake (#324, docs/contracts/uploads/README.md). Go: server/internal/intake/contract_test.go (rules, limits, sniff, member names, display names); web: apps/web/src/lib/api/uploads.test.ts (the client-side caps and the error codes). Sizes in bytes, times in seconds; sniff heads in hex.",
+ "shared": {
+  "sniffBytes": 512,
+  "overheadBytes": 1048576,
+  "maxFieldBytes": 8192,
+  "maxParts": 16,
+  "idleSeconds": 60,
+  "refusalGraceSeconds": 1,
+  "displayNameMaxBytes": 255,
+  "timeout": {
+   "status": 408,
+   "code": "upload_timeout"
+  },
+  "malformed": {
+   "status": 400,
+   "code": "bad_request"
+  }
+ },
+ "rules": [
+  {
+   "name": "pack",
+   "route": "POST /api/admin/packs",
+   "field": "pack",
+   "optional": false,
+   "maxBytes": 134217728,
+   "types": [
+    "zip"
+   ],
+   "fields": [
+    "language"
+   ],
+   "storage": "disk",
+   "totalSeconds": 1800,
+   "tooLarge": {
+    "status": 413,
+    "code": "too_large"
+   },
+   "badType": {
+    "status": 400,
+    "code": "pack_invalid"
+   }
+  },
+  {
+   "name": "dictionary",
+   "route": "POST /api/admin/dictionaries",
+   "field": "pack",
+   "optional": false,
+   "maxBytes": 134217728,
+   "types": [
+    "zip"
+   ],
+   "fields": [],
+   "storage": "disk",
+   "totalSeconds": 1800,
+   "tooLarge": {
+    "status": 413,
+    "code": "too_large"
+   },
+   "badType": {
+    "status": 400,
+    "code": "pack_invalid"
+   }
+  },
+  {
+   "name": "epub",
+   "route": "POST /api/library/upload",
+   "field": "file",
+   "optional": false,
+   "maxBytes": 20971520,
+   "types": [
+    "zip"
+   ],
+   "fields": [
+    "workspace",
+    "language"
+   ],
+   "storage": "memory",
+   "totalSeconds": 300,
+   "tooLarge": {
+    "status": 413,
+    "code": "too_large"
+   },
+   "badType": {
+    "status": 422,
+    "code": "epub_unreadable"
+   }
+  },
+  {
+   "name": "text",
+   "route": "POST /api/library/import",
+   "field": "file",
+   "optional": true,
+   "maxBytes": 20971520,
+   "types": [
+    "text",
+    "zip"
+   ],
+   "fields": [
+    "workspace",
+    "kind",
+    "url",
+    "title",
+    "preview"
+   ],
+   "storage": "memory",
+   "totalSeconds": 300,
+   "tooLarge": {
+    "status": 413,
+    "code": "too_large"
+   },
+   "badType": {
+    "status": 415,
+    "code": "import_unsupported"
+   }
+  },
+  {
+   "name": "avatar",
+   "route": "POST /api/account/avatar",
+   "field": "file",
+   "optional": false,
+   "maxBytes": 5242880,
+   "types": [
+    "jpeg",
+    "png",
+    "webp"
+   ],
+   "fields": [],
+   "storage": "memory",
+   "totalSeconds": 120,
+   "tooLarge": {
+    "status": 413,
+    "code": "photo_too_large"
+   },
+   "badType": {
+    "status": 415,
+    "code": "unsupported_image"
+   }
+  },
+  {
+   "name": "photo",
+   "route": "POST /api/journal/photos",
+   "field": "file",
+   "optional": false,
+   "maxBytes": 10485760,
+   "types": [
+    "jpeg",
+    "png",
+    "webp"
+   ],
+   "fields": [
+    "workspace"
+   ],
+   "storage": "memory",
+   "totalSeconds": 120,
+   "tooLarge": {
+    "status": 413,
+    "code": "photo_too_large"
+   },
+   "badType": {
+    "status": 415,
+    "code": "unsupported_image"
+   }
+  },
+  {
+   "name": "backup",
+   "route": "POST /api/account/restore",
+   "field": "",
+   "optional": false,
+   "maxBytes": 134217728,
+   "types": [
+    "zip"
+   ],
+   "fields": [],
+   "storage": "disk",
+   "totalSeconds": 1800,
+   "tooLarge": {
+    "status": 413,
+    "code": "backup_too_large"
+   },
+   "badType": {
+    "status": 422,
+    "code": "backup_invalid"
+   }
+  }
+ ],
+ "archives": {
+  "ratioFloor": 1048576,
+  "maxMemberNameBytes": 1024,
+  "maxMemberDepth": 32,
+  "kinds": {
+   "pack": {
+    "maxEntries": 2000,
+    "maxEntry": 536870912,
+    "maxTotal": 536870912,
+    "maxRatio": 200
+   },
+   "yomitan": {
+    "maxEntries": 50000,
+    "maxEntry": 268435456,
+    "maxTotal": 2147483648,
+    "maxRatio": 200
+   },
+   "epub": {
+    "maxEntries": 2000,
+    "maxEntry": 52428800,
+    "maxTotal": 209715200,
+    "maxRatio": 200
+   },
+   "backup": {
+    "maxEntries": 10000,
+    "maxEntry": 67108864,
+    "maxTotal": 2147483648,
+    "maxRatio": 200
+   }
+  }
+ },
+ "archiveReasons": [
+  "damaged",
+  "entries",
+  "size",
+  "ratio",
+  "overlap",
+  "name",
+  "duplicate",
+  "link",
+  "special",
+  "encrypted",
+  "method"
+ ],
+ "sniff": [
+  {
+   "head": "504b0304",
+   "type": "zip"
+  },
+  {
+   "head": "504b0506",
+   "type": "zip"
+  },
+  {
+   "head": "1f8b0800",
+   "type": "gzip"
+  },
+  {
+   "head": "89504e470d0a1a0a",
+   "type": "png"
+  },
+  {
+   "head": "ffd8ffe0",
+   "type": "jpeg"
+  },
+  {
+   "head": "474946383961",
+   "type": "gif"
+  },
+  {
+   "head": "52494646100000005745425056503820",
+   "type": "webp"
+  },
+  {
+   "head": "52494646100000005741564566",
+   "type": "binary"
+  },
+  {
+   "head": "255044462d312e37",
+   "type": "binary"
+  },
+  {
+   "head": "7f454c46",
+   "type": "binary"
+  },
+  {
+   "head": "4d5a9000",
+   "type": "binary"
+  },
+  {
+   "head": "e4bda0e5a5bd0a",
+   "type": "text"
+  },
+  {
+   "head": "",
+   "type": "text"
+  },
+  {
+   "head": "82b182f1",
+   "type": "text"
+  },
+  {
+   "head": "6162630064",
+   "type": "binary"
+  },
+  {
+   "head": "fffe6100",
+   "type": "text"
+  },
+  {
+   "head": "feff0061",
+   "type": "text"
+  },
+  {
+   "head": "3c7376672f3e",
+   "type": "text"
+  },
+  {
+   "head": "424d4f4b",
+   "type": "text"
+  }
+ ],
+ "memberNames": [
+  {
+   "name": "manifest.json",
+   "ok": true
+  },
+  {
+   "name": "pack/data/a.json",
+   "ok": true
+  },
+  {
+   "name": "dir/",
+   "ok": true
+  },
+  {
+   "name": "長い名前.png",
+   "ok": true
+  },
+  {
+   "name": "/etc/passwd",
+   "ok": false
+  },
+  {
+   "name": "a/../../x",
+   "ok": false
+  },
+  {
+   "name": "..",
+   "ok": false
+  },
+  {
+   "name": "./a",
+   "ok": false
+  },
+  {
+   "name": "a//b",
+   "ok": false
+  },
+  {
+   "name": "a\\..\\b",
+   "ok": false
+  },
+  {
+   "name": "C:/x",
+   "ok": false
+  },
+  {
+   "name": "a\u0000b",
+   "ok": false
+  },
+  {
+   "name": "a\nb",
+   "ok": false
+  },
+  {
+   "name": "",
+   "ok": false
+  },
+  {
+   "name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "ok": false
+  },
+  {
+   "name": "a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/b",
+   "ok": false
+  }
+ ],
+ "displayNames": [
+  {
+   "in": "book.txt",
+   "out": "book.txt"
+  },
+  {
+   "in": "C:\\Users\\me\\book.txt",
+   "out": "book.txt"
+  },
+  {
+   "in": "../../etc/passwd",
+   "out": "passwd"
+  },
+  {
+   "in": "evil‮txt.exe",
+   "out": "eviltxt.exe"
+  },
+  {
+   "in": "iso⁦late⁩.txt",
+   "out": "isolate.txt"
+  },
+  {
+   "in": "  spaced.srt  ",
+   "out": "spaced.srt"
+  },
+  {
+   "in": "ctl\u0001.txt",
+   "out": "ctl.txt"
+  },
+  {
+   "in": "",
+   "out": ""
+  }
+ ]
+}

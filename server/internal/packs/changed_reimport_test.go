@@ -175,6 +175,11 @@ var typeChanges = map[string][]change{
 		{"language", both(setManifest("language", "pt"), replaceIn("course.json", `"language":"es"`, `"language":"pt"`)), registryColumn(pack.TypeCourse, "language"), "pt", false},
 		{"the course", replaceIn("course.json", `"en":"Hello"`, `"en":"Hi"`), registryColumn(pack.TypeCourse, "course_json"), `"en":"Hi"`, true},
 	},
+	pack.TypeOrigins: {
+		{"language", setManifest("language", "pt"), registryColumn(pack.TypeOrigins, "language"), "pt", false},
+		{"a record", replaceIn("origins.jsonl", "– the sun.", "of the sun."),
+			`SELECT group_concat(record, '|') FROM origins WHERE pack_id = ?`, "of the sun.", true},
+	},
 	pack.TypeTheme: {
 		{"a colour", replaceIn("themes.json", `"panel":"#1e1e2e"`, `"panel":"#1f1f2f"`),
 			`SELECT group_concat(data, '|') FROM themes WHERE pack_id = ?`, "#1f1f2f", true},

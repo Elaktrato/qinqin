@@ -16,6 +16,7 @@ import (
 	"qinqin/internal/images"
 	"qinqin/internal/lemmapack"
 	"qinqin/internal/levels"
+	"qinqin/internal/origins"
 	"qinqin/internal/pack"
 	"qinqin/internal/sentences"
 	"qinqin/internal/strokes"
@@ -268,6 +269,19 @@ var handlers = []handler{
 		},
 		uninstall: func(ctx context.Context, sqlDB *sql.DB, packID string, _ options) error {
 			return courses.Uninstall(ctx, sqlDB, packID)
+		},
+	},
+	{
+		typ: pack.TypeOrigins,
+		importPack: func(ctx context.Context, sqlDB *sql.DB, pk pack.Pack, _ options) (string, error) {
+			r, err := origins.Import(ctx, sqlDB, pk)
+			if err != nil {
+				return "", err
+			}
+			return fmt.Sprintf("%d character origins", r.Records), nil
+		},
+		uninstall: func(ctx context.Context, sqlDB *sql.DB, packID string, _ options) error {
+			return origins.Uninstall(ctx, sqlDB, packID)
 		},
 	},
 }

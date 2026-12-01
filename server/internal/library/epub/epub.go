@@ -18,6 +18,7 @@ import (
 
 	"golang.org/x/net/html"
 
+	"qinqin/internal/intake"
 	"qinqin/internal/library"
 )
 
@@ -125,6 +126,12 @@ func Parse(r io.ReaderAt, size int64) (Meta, []library.Chapter, error) {
 	}
 	if len(zr.File) > lim.Entries {
 		return Meta{}, nil, invalid("too many entries")
+	}
+	// The intake's archive rules (#324): no duplicates, unsafe names,
+	// links or zip bombs.
+	if err := intake.CheckZip(zr, size, intake.ZipLimits{MaxEntries: lim.Entries, MaxEntry: lim.Entry,
+		MaxTotal: lim.Total, MaxRatio: intake.EpubZip.MaxRatio}); err != nil {
+		return Meta{}, nil, fmt.Errorf("%w: %w", ErrInvalid, err)
 	}
 	a := &archive{files: make(map[string]*zip.File, len(zr.File))}
 	var declared uint64

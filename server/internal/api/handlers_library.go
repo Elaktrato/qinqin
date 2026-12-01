@@ -6,25 +6,14 @@ import (
 	"encoding/hex"
 	"encoding/json"
 	"errors"
-	"io"
 	"net/http"
 	"path/filepath"
 	"strconv"
 	"strings"
 
+	"qinqin/internal/intake"
 	"qinqin/internal/library"
 	"qinqin/internal/library/epub"
-)
-
-const (
-	// maxEpubBody caps an uploaded epub file.
-	maxEpubBody = 20 << 20
-	// multipartOverhead is slack for the multipart framing and the
-	// small non-file fields around the epub.
-	multipartOverhead = 1 << 20
-	// maxUploadMemory is how much of the form is held in memory before
-	// the multipart reader spills to temp files.
-	maxUploadMemory = 1 << 20
 )
 
 func (s *server) library() library.Store {
@@ -98,13 +87,12 @@ func (s *server) handleUploadBook(w http.ResponseWriter, r *http.Request) {
 	if u == nil {
 		return
 	}
-	r.Body = http.MaxBytesReader(w, r.Body, maxEpubBody+multipartOverhead)
-	if err := r.ParseMultipartForm(maxUploadMemory); err != nil {
-		badBody(w, err)
+	up, err := intake.Receive(w, r, intake.Epub, "")
+	if err != nil {
+		writeUploadError(w, r, err)
 		return
 	}
-	defer r.MultipartForm.RemoveAll()
-	workspaceID, ok := parseWorkspaceID(r.FormValue("workspace"))
+	workspaceID, ok := parseWorkspaceID(formField(up, r, "workspace"))
 	if !ok {
 		writeError(w, http.StatusBadRequest, "bad_request", "Form field \"workspace\" with a workspace id required.")
 		return
@@ -115,21 +103,7 @@ func (s *server) handleUploadBook(w http.ResponseWriter, r *http.Request) {
 		libraryError(w, err)
 		return
 	}
-	file, _, err := r.FormFile("file")
-	if err != nil {
-		writeError(w, http.StatusBadRequest, "bad_request", "Multipart field \"file\" with the epub required.")
-		return
-	}
-	defer file.Close()
-	data, err := io.ReadAll(io.LimitReader(file, maxEpubBody+1))
-	if err != nil {
-		badBody(w, err)
-		return
-	}
-	if len(data) > maxEpubBody {
-		writeError(w, http.StatusRequestEntityTooLarge, "too_large", "Epub too large.")
-		return
-	}
+	data := up.Data
 
 	meta, chapters, err := epub.Parse(bytes.NewReader(data), int64(len(data)))
 	if err != nil {
@@ -146,7 +120,7 @@ func (s *server) handleUploadBook(w http.ResponseWriter, r *http.Request) {
 	declared := strings.TrimSpace(meta.Language) != ""
 	language := epubLanguage(meta.Language)
 	if !declared {
-		language = epubLanguage(r.FormValue("language"))
+		language = epubLanguage(formField(up, r, "language"))
 	}
 	if language == "" {
 		msg := "language must be zh or ja"

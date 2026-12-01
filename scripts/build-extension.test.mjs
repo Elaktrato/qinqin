@@ -83,6 +83,16 @@ test('the frame is web-accessible in both, behind a per-session URL in Chromium;
 	assert.deepEqual(firefox.web_accessible_resources, [{ resources: ['frame.html', 'assets/*'], matches: ['<all_urls>'] }], 'Firefox knows no use_dynamic_url (its origin is per installation)');
 });
 
+test('both browsers open the toolbar panel from the add-on’s button (#372)', () => {
+	for (const browser of BROWSERS) {
+		const m = manifestFor(template, browser, '0.9.0');
+		assert.equal(m.action.default_popup, 'popup.html', `${browser}: the panel`);
+		assert.equal(m.action.default_title, 'qinqin lookup', `${browser}: the button's name`);
+		assert.deepEqual(Object.values(m.action.default_icon), Object.values(m.action.default_icon).map(() => 'icon-192.png'));
+		assert.equal(m.browser_action, undefined, `${browser}: Manifest V3's action, not browser_action`);
+	}
+});
+
 test('clearOutputs removes only what a build writes, and refuses the repository or a folder above it', () => {
 	const work = mkdtempSync(join(tmpdir(), 'qinqin-addon-out-'));
 	try {
@@ -161,7 +171,7 @@ test('two builds of one tree are byte-identical, with checksums of both zips', {
 			assert.ok(lines.includes(`${createHash('sha256').update(zip).digest('hex')}  ${name}`), `${browser}: its checksum line`);
 			const entries = readZip(zip);
 			const names = entries.map((e) => e.name);
-			for (const f of ['manifest.json', 'content.js', 'background.js', 'frame.html', 'options.html', 'LICENSE.txt', 'licenses/FIGTREE-OFL.TXT', 'icon-192.png']) {
+			for (const f of ['manifest.json', 'content.js', 'background.js', 'frame.html', 'options.html', 'popup.html', 'LICENSE.txt', 'licenses/FIGTREE-OFL.TXT', 'icon-192.png']) {
 				assert.ok(names.includes(f), `${browser}: ${f}`);
 			}
 			assert.ok(!names.some((n) => n.includes('node_modules') || n.endsWith('.map')), `${browser}: no node_modules, no source maps`);
@@ -169,6 +179,8 @@ test('two builds of one tree are byte-identical, with checksums of both zips', {
 			assert.deepEqual(manifest, manifestFor(template, browser, '0.9.0'));
 			const frame = entries.find((e) => e.name === 'frame.html').data.toString();
 			assert.doesNotMatch(frame, /src\/frame\.ts/, 'the frame page loads the built bundle');
+			const popup = entries.find((e) => e.name === 'popup.html').data.toString();
+			assert.doesNotMatch(popup, /src\/popup\.ts/, 'the panel loads the built bundle');
 		}
 	} finally {
 		rmSync(work, { recursive: true, force: true });

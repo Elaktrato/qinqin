@@ -26,6 +26,8 @@ func TestOrphanPackRows(t *testing.T) {
 	exec(t, f.db, `INSERT INTO senses (entry_id, dictionary_id, ord, glosses, updated_at) VALUES (?, 4242, 0, '["x"]', ?)`, entry, ts)
 	exec(t, f.db, `INSERT INTO components (pack_id, char, parts) VALUES ('gone', '好', '[]')`)
 	exec(t, f.db, `INSERT INTO pack_texts (pack_type, pack_id, name, text) VALUES ('frequency', 'gone', 'LICENSE', 'x')`)
+	// #230's origins table, keyed by pack id like the other content tables.
+	exec(t, f.db, `INSERT INTO origins (pack_id, char, record) VALUES ('gone', '好', '{}')`)
 	exec(t, f.db, `INSERT INTO sentence_packs (pack_id, language, name, version, license, attribution, updated_at, deleted_at)
 		VALUES ('old', 'zh', 'Old', '1', 'CC0', 'x', ?, ?)`, ts, ts)
 	exec(t, f.db, `INSERT INTO sentences (entry_id, source_pack, hanzi, pinyin, translation, updated_at, deleted_at)
@@ -35,7 +37,7 @@ func TestOrphanPackRows(t *testing.T) {
 		t.Fatal(err)
 	}
 	want := map[string]int64{"senses dictionary dict-a": 3, "senses dictionary #4242": 1, "components components gone": 1,
-		"pack_texts frequency gone": 1}
+		"pack_texts frequency gone": 1, "origins origins gone": 1}
 	if len(got) != len(want) {
 		t.Fatalf("orphans %+v, want %v", got, want)
 	}
