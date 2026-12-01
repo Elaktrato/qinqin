@@ -44,7 +44,7 @@ collection). Keys in use:
 
 | Key | Shape | Default (absent or malformed) | Owner (web) | Written by |
 | --- | --- | --- | --- | --- |
-| `reader` | object | `reader/display-settings.json` (its own parse rules; not repeated here) | `features/reader/displaySettings.ts` | reader display options |
+| `reader` | object | `reader/display-settings.json` (its own parse rules; not repeated here); `writingModes` per book: `reader/vertical.json` | `features/reader/displaySettings.ts` | reader display options |
 | `hiddenDictionaries` | array of dictionary ids | none hidden; only positive integers count, others are ignored, duplicates collapse; anything but an array hides nothing | `dictionaryVisibility.ts` | the dictionary visibility switches |
 | `audioAutoplay` | boolean | `false` (anything but a boolean) | `audio/settings.ts` | audio settings |
 | `audioDeviceVoice` | boolean | `true` (anything but a boolean) | `audio/settings.ts` | audio settings |

@@ -55,10 +55,14 @@ type Run struct {
 // Paragraph is a sequence of runs.
 type Paragraph []Run
 
-// Chapter is a titled sequence of paragraphs.
+// Chapter is a titled sequence of paragraphs. Vertical is set on every
+// chapter of a book that declares Japanese vertical text (#150,
+// docs/contracts/reader/vertical.json); it is left out of the JSON when
+// false, as in every content file written before it.
 type Chapter struct {
 	Title      string      `json:"title"`
 	Paragraphs []Paragraph `json:"paragraphs"`
+	Vertical   bool        `json:"vertical,omitempty"`
 }
 
 // Book is a library book's metadata.
