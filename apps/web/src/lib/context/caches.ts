@@ -10,6 +10,7 @@ import type { AudioResolution } from '../api/audio';
 import type { CharacterList, Pending } from '../api/characters';
 import type { Course, CourseInfo } from '../api/courses';
 import type { ComponentIndex } from '../api/components';
+import type { StrokeShapes } from '../api/strokeShapes';
 import type { StarterEntry } from '../api/frequency';
 import type { EntryBase } from '../api/types';
 import type { Slot } from '../audio/source';
@@ -79,6 +80,18 @@ export class ComponentsCache {
 	}
 }
 
+
+/** StrokeShapesCache: the handwriting lookup's candidates per language (api/strokeShapes.ts), per session (record 0009). */
+export class StrokeShapesCache {
+	readonly loaded = new Map<string, StrokeShapes>();
+	readonly inFlight = new Map<string, Promise<StrokeShapes>>();
+
+	/** clear forgets everything (the session end). */
+	clear(): void {
+		this.loaded.clear();
+		this.inFlight.clear();
+	}
+}
 
 /** EntryBasesCache: a per-session cache (record 0009). */
 export class EntryBasesCache {
@@ -262,6 +275,7 @@ export class SessionCaches {
 	readonly audio = new AudioCache();
 	readonly characters = new CharacterCache();
 	readonly components = new ComponentsCache();
+	readonly strokeShapes = new StrokeShapesCache();
 	readonly entryBases = new EntryBasesCache();
 	readonly schemes = new SchemeCache();
 	readonly clips = new ClipCache();
@@ -296,6 +310,7 @@ export class SessionCaches {
 			this.audio,
 			this.characters,
 			this.components,
+			this.strokeShapes,
 			this.entryBases,
 			this.schemes,
 			this.clips,
