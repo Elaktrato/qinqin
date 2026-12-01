@@ -523,3 +523,14 @@ native-Japanese teacher agents ("Sato", "Nakamura"). Applied (builder's decision
 - Not applied: Sato's idea of 「自分の日記・本・メモ」 as the heading. テキスト is also the library's word for an
   imported text, but the section's filters and group headings (日記・本・メモ・例文) say at once what it covers, and one
   phrase is kept in every string (Nakamura).
+
+## Vertical text (2026-12-01, #150)
+
+The 4 new keys of the reader's writing direction (`reader.display.writing`, `.horizontal`, `.vertical`,
+`.declaredVertical`), read by two native-Japanese teacher agents ("Sato", "Tanaka"). Applied (builder's decisions):
+
+- `reader.display.writing` (both, should-fix): 「文字列の方向」 (Word's term for 横書き／縦書き); 「文字の向き」 reads as rotating
+  single characters (縦中横, sideways Latin).
+- `horizontal`, `vertical`, `declaredVertical` (both): fine; 縦書き without 「（上から下）」.
+- Glossary: a section 「Vertical text (#150)」.
+- Not applied: Sato's nit 「この本は縦書き用に作られています。」 (Tanaka: 組まれています is the natural publishing phrase).

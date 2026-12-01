@@ -224,3 +224,32 @@ Not shared (client behaviour, see `docs/superpowers/plans/2026-11-30-232-read-al
 resume speaks the sentence again from its start; the page being hidden pauses; the screen is kept on while reading;
 the keys `reader.aloud` (P), `reader.aloud.stop` (S), `reader.aloud.previous` (`,`) and `reader.aloud.next` (`.`) are
 in the shortcut registry (`shortcuts/`).
+
+## Vertical text (`vertical.json`, #150)
+
+Japanese books can be shown in vertical text (縦書き): one column scrolling sideways, lines right to left, the same
+markup (`p[data-p]`, `[data-r]`, `[data-o]`, `<ruby>`), so offsets, highlights, bookmarks and positions are the same
+in both directions. Plan: `docs/superpowers/plans/2026-12-01-150-vertical.md`.
+
+- **Declared** (`declared`, Go `library/epub/vertical_test.go`): an epub declares vertical when its spine has
+  `page-progression-direction="rtl"`, or a spine document sets `writing-mode: vertical-rl` (also `-epub-` and
+  `-webkit-` prefixed, `!important` allowed) on its root: the `style` attribute of `<html>` or `<body>`, or a rule
+  whose selector list holds `html`, `body` or `:root` (also inside `@media`/`@supports`) in a `<style>` of its head or
+  a stylesheet it links. Class rules, paragraph styles, comments and `vertical-lr` do not count. A declaring book
+  stores `"vertical": true` on **every** chapter; `GET /api/library/books/{id}/chapters/{n}` carries it, and it is
+  left out (false) for every other book (`library/README.md`).
+- **Mode** (`mode`, web `vertical.ts` `writingModeOf`): a book whose language's primary subtag is not `ja` is
+  horizontal, always. Otherwise the stored per-book choice wins, else the declaration (`vertical` when declared,
+  else `horizontal`).
+- **The choice** (`settings`): the `reader` object's `writingModes`, `{ "<bookId>": "horizontal" | "vertical" }`.
+  Keys are positive decimal integers without a leading zero, values one of the two words; anything else is dropped
+  when read. Written as a merge patch of one key (other books' choices stay); at most `maxEntries` (500) are kept:
+  a write that would exceed it removes the smallest ids (patched to `null`). Book ids are never reused, so an entry
+  left by a deleted book does nothing.
+- **Upright digits** (`upright`, 縦中横): a maximal run of ASCII letters and digits that is 1 or 2 ASCII digits, and
+  is not joined to another digit run by one of `.` `,` `:` `/`, is set upright (`text-combine-upright: all`) as its
+  own piece (`<span data-o class="tcy">`), the offsets in code points of the paragraph. Longer numbers and Latin
+  words run sideways; full-width digits are upright glyphs.
+
+Not shared (client behaviour): the column's height, the wheel and keys that scroll it, where popups and the phone
+sheet go (as in horizontal text: against the word's rectangle), the Display panel's "Writing direction".

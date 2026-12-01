@@ -97,9 +97,14 @@ type opfDoc struct {
 		Href      string `xml:"href,attr"`
 		MediaType string `xml:"media-type,attr"`
 	} `xml:"manifest>item"`
-	Spine []struct {
-		IDRef string `xml:"idref,attr"`
-	} `xml:"spine>itemref"`
+	Spine struct {
+		// Direction is page-progression-direction: "rtl" declares a
+		// vertical book (#150).
+		Direction string `xml:"page-progression-direction,attr"`
+		Items     []struct {
+			IDRef string `xml:"idref,attr"`
+		} `xml:"itemref"`
+	} `xml:"spine"`
 }
 
 func firstNonEmpty(ss []string) string {
@@ -149,7 +154,7 @@ func Parse(r io.ReaderAt, size int64) (Meta, []library.Chapter, error) {
 	if err := xml.Unmarshal(data, &pkg); err != nil {
 		return Meta{}, nil, invalid("package document: %v", err)
 	}
-	if len(pkg.Spine) == 0 {
+	if len(pkg.Spine.Items) == 0 {
 		return Meta{}, nil, invalid("empty spine")
 	}
 	hrefs := make(map[string]string, len(pkg.Manifest))
@@ -168,8 +173,10 @@ func Parse(r io.ReaderAt, size int64) (Meta, []library.Chapter, error) {
 		chapters []library.Chapter
 		seen     = map[string]bool{}
 		b        = &budget{text: lim.Text, runs: lim.Runs, paras: lim.Paragraphs}
+		vertical = strings.EqualFold(strings.TrimSpace(pkg.Spine.Direction), "rtl")
+		styles   = map[string]bool{} // stylesheet entry → it declares vertical
 	)
-	for _, ref := range pkg.Spine {
+	for _, ref := range pkg.Spine.Items {
 		href, ok := hrefs[ref.IDRef]
 		if !ok || seen[ref.IDRef] {
 			continue
@@ -190,6 +197,11 @@ func Parse(r io.ReaderAt, size int64) (Meta, []library.Chapter, error) {
 		if len(paras) == 0 {
 			continue
 		}
+		if !vertical {
+			if vertical, err = a.declaresVertical(name, content, styles); err != nil {
+				return Meta{}, nil, err
+			}
+		}
 		if len(chapters) >= lim.Chapters {
 			return Meta{}, nil, invalid("too many chapters")
 		}
@@ -199,6 +211,11 @@ func Parse(r io.ReaderAt, size int64) (Meta, []library.Chapter, error) {
 	}
 	if len(chapters) == 0 {
 		return Meta{}, nil, invalid("no readable text")
+	}
+	if vertical {
+		for i := range chapters {
+			chapters[i].Vertical = true
+		}
 	}
 	return meta, chapters, nil
 }

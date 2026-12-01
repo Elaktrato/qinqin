@@ -11,6 +11,7 @@
 	import { useRomanisation } from '$lib/languages/useRomanisation';
 	import type { LookupController } from './useLookup.svelte';
 	import type { WordRange } from './wordRanges';
+	import { uprightRanges } from './vertical';
 	import { useApp } from '$lib/context/context';
 	const app = useApp();
 
@@ -25,7 +26,9 @@
 	// without whitespace between them so no stray spaces enter CJK text.
 	// Word states (#68) only add a class (w-new / w-learning, w-end on a
 	// word's last piece) to existing <span data-o> / <ruby> pieces, so the
-	// offsets stay the same; their styles are global (app.css).
+	// offsets stay the same; their styles are global (app.css). Vertical text
+	// (#150) only adds a class: writing-mode on the container, and 縦中横 digits
+	// as their own <span data-o class="tcy"> piece (or a cut <mark>).
 	let {
 		paragraphs,
 		display = DEFAULT_DISPLAY,
@@ -38,6 +41,7 @@
 		marked = new Set<number>(),
 		highlights = new Map<number, Highlight[]>(),
 		onhighlight,
+		vertical = false,
 		container = $bindable(null)
 	}: {
 		paragraphs: Run[][];
@@ -59,11 +63,19 @@
 		highlights?: ReadonlyMap<number, Highlight[]>;
 		/** A highlight was clicked (or Enter pressed on a focused one). */
 		onhighlight?: (id: number, mark: HTMLElement) => void;
+		/** Japanese vertical text (vertical.ts): vertical-rl, up to two digits upright. */
+		vertical?: boolean;
 		container?: HTMLElement | null;
 	} = $props();
 
-	function planOf(runs: Run[], drawn: Highlight[], list: readonly Piece[], ranges: readonly WordRange[]) {
-		return planParagraph(runs, drawn, list, display.bookRuby, ranges);
+	type Span = { start: number; end: number };
+	function planOf(runs: Run[], drawn: Highlight[], list: readonly Piece[], ranges: readonly WordRange[], upright: readonly Span[]) {
+		return planParagraph(runs, drawn, list, display.bookRuby, ranges, upright);
+	}
+
+	/** The 縦中横 runs of a paragraph's displayed text; none in horizontal text. */
+	function uprightOf(runs: Run[]): Span[] {
+		return vertical ? uprightRanges(runs.map((r) => r.text).join('')) : [];
 	}
 
 	/** Paragraph code-point start of run r. */
@@ -140,11 +152,12 @@
 	});
 </script>
 
-{#snippet piece(s: PlanSeg)}{#if s.highlight}<mark data-o={s.startInRun} data-h={s.highlight.id} class="hl {s.highlight.color}" class:noted={s.noteMark}>{s.text}</mark>{:else if s.rt !== undefined}<ruby data-o={s.startInRun} class="gen" class:w-new={s.word === 'new'} class:w-learning={s.word === 'learning'} class:w-end={s.wordEnd}>{s.text}<rt class:concealed={s.concealed}>{s.rt}</rt></ruby>{:else}<span data-o={s.startInRun} class:w-new={s.word === 'new'} class:w-learning={s.word === 'learning'} class:w-end={s.wordEnd}>{s.text}</span>{/if}{/snippet}
+{#snippet piece(s: PlanSeg)}{#if s.highlight}<mark data-o={s.startInRun} data-h={s.highlight.id} class="hl {s.highlight.color}" class:noted={s.noteMark} class:tcy={s.upright}>{s.text}</mark>{:else if s.rt !== undefined}<ruby data-o={s.startInRun} class="gen" class:w-new={s.word === 'new'} class:w-learning={s.word === 'learning'} class:w-end={s.wordEnd}>{s.text}<rt class:concealed={s.concealed}>{s.rt}</rt></ruby>{:else}<span data-o={s.startInRun} class:w-new={s.word === 'new'} class:w-learning={s.word === 'learning'} class:w-end={s.wordEnd} class:tcy={s.upright}>{s.text}</span>{/if}{/snippet}
 
 <div
 	class="chapter-text"
 	class:show-all={showAll}
+	class:vertical
 	{lang}
 	bind:this={container}
 	style:--reader-rt-size="{display.rubyScale}em"
@@ -155,8 +168,9 @@
 		{@const runs = shownRuns(allRuns, keepRuby)}
 		{@const list = shownPieces(pieces.get(p) ?? [], keepRuby)}
 		{@const ranges = words.get(p) ?? []}
+		{@const upright = uprightOf(runs)}
 		<!-- One <p> per paragraph whatever its content: the position observers watch these elements. -->
-		<p data-p={p} class:bookmarked={marked.has(p)}>{#if drawn.length > 0 || ranges.length > 0 || list.some((x) => x.source === 'dict')}{#each planOf(runs, drawn, list, ranges) as g (g.run)}{#if g.ruby}<ruby data-r={g.run}>{#each g.segs as s (s.startInRun)}{@render piece(s)}{/each}<rt class:concealed={g.bookConcealed}>{g.ruby}</rt></ruby>{:else}<span data-r={g.run}>{#each g.segs as s (s.startInRun)}{@render piece(s)}{/each}</span>{/if}{/each}{:else}{#each runs as run, r (r)}{#if run.ruby && display.bookRuby}<ruby data-r={r}>{run.text}<rt class:concealed={list.find((x) => x.source === 'book' && x.start === bookStart(runs, r))?.concealed}>{run.ruby}</rt></ruby>{:else}<span data-r={r}>{run.text}</span>{/if}{/each}{/if}</p>
+		<p data-p={p} class:bookmarked={marked.has(p)}>{#if drawn.length > 0 || ranges.length > 0 || upright.length > 0 || list.some((x) => x.source === 'dict')}{#each planOf(runs, drawn, list, ranges, upright) as g (g.run)}{#if g.ruby}<ruby data-r={g.run}>{#each g.segs as s (s.startInRun)}{@render piece(s)}{/each}<rt class:concealed={g.bookConcealed}>{g.ruby}</rt></ruby>{:else}<span data-r={g.run}>{#each g.segs as s (s.startInRun)}{@render piece(s)}{/each}</span>{/if}{/each}{:else}{#each runs as run, r (r)}{#if run.ruby && display.bookRuby}<ruby data-r={r}>{run.text}<rt class:concealed={list.find((x) => x.source === 'book' && x.start === bookStart(runs, r))?.concealed}>{run.ruby}</rt></ruby>{:else}<span data-r={r}>{run.text}</span>{/if}{/each}{/if}</p>
 	{/each}
 </div>
 
@@ -173,7 +187,23 @@
 
 	.chapter-text p {
 		position: relative;
-		margin: 0 0 1em;
+		margin-block: 0 1em;
+		margin-inline: 0;
+	}
+
+	/* Vertical text (#150): columns top to bottom, lines right to left; the
+	   page (BookView) gives the column its height and scrolls it sideways.
+	   Latin runs sideways (text-orientation: mixed, the default); ruby keeps
+	   ruby-position: over, the right-hand side in vertical text. */
+	.chapter-text.vertical {
+		writing-mode: vertical-rl;
+		max-width: none;
+		margin-inline: 0;
+	}
+
+	/* 縦中横: one or two digits set upright across the line. */
+	.tcy {
+		text-combine-upright: all;
 	}
 
 	/* A bookmarked paragraph's margin marker. Decoration only: a
@@ -183,10 +213,11 @@
 	.chapter-text p.bookmarked::before {
 		content: '';
 		position: absolute;
+		/* Logical, so it sits before the first line's start in vertical text too. */
 		inset-inline-start: -0.7rem;
-		top: 0.5em;
-		width: 0.25rem;
-		height: 1em;
+		inset-block-start: 0.5em;
+		inline-size: 0.25rem;
+		block-size: 1em;
 		border-radius: 0.125rem;
 		background: var(--accent);
 		pointer-events: none;

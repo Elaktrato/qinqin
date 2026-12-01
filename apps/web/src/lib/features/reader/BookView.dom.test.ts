@@ -700,3 +700,57 @@ describe('BookView shortcuts and focus across the new layout (#102)', () => {
 		await waitFor(() => expect(document.activeElement).toBe(screen.getByRole('tab', { selected: true })));
 	});
 });
+
+describe('BookView vertical text (#150)', () => {
+	function jaBook(reader: Record<string, unknown>, vertical: boolean | undefined): void {
+		vi.mocked(getBook).mockResolvedValue({
+			id: 5, workspaceId: 7, language: 'ja', title: '縦', author: '', source: '', sourceId: '', sourceUrl: '',
+			attribution: '', licenseNote: '', chapterCount: 1, position: '', createdAt: ''
+		});
+		vi.mocked(getChapter).mockResolvedValue({ title: '一', paragraphs: [[{ text: '第12章' }]], ...(vertical === undefined ? {} : { vertical }) });
+		ctx.session.workspaces.set({
+			list: [{ id: 7, language: 'ja', name: '', settings: { reader }, updatedAt: '' }],
+			current: null
+		} as never);
+	}
+	const article = () => document.querySelector('article');
+
+	it('a Japanese book that declares vertical opens vertically, as a labelled scrolling region', async () => {
+		jaBook({}, true);
+		render(BookView, { props: { id: 5, chapter: 0 }, context: ctx.context });
+		await waitFor(() => expect(article()?.classList.contains('vertical')).toBe(true));
+		expect(document.querySelector('.chapter-text')?.classList.contains('vertical')).toBe(true);
+		expect(article()?.getAttribute('role')).toBe('region');
+		expect(article()?.tabIndex).toBe(0);
+		const label = document.getElementById(article()!.getAttribute('aria-labelledby')!);
+		expect(label?.textContent?.trim()).toBe('一');
+		expect(document.querySelector('.tcy')?.textContent).toBe('12');
+	});
+
+	it('the stored choice wins over the declaration', async () => {
+		jaBook({ writingModes: { '5': 'horizontal' } }, true);
+		render(BookView, { props: { id: 5, chapter: 0 }, context: ctx.context });
+		await waitFor(() => expect(document.querySelector('.chapter-text')).not.toBeNull());
+		expect(article()?.classList.contains('vertical')).toBe(false);
+		expect(article()?.hasAttribute('role')).toBe(false);
+	});
+
+	it('a Chinese book stays horizontal whatever it declares', async () => {
+		vi.mocked(getChapter).mockResolvedValue({ title: 'One', paragraphs: [[{ text: '你好世界' }]], vertical: true });
+		render(BookView, { props: { id: 1, chapter: 0 }, context: ctx.context });
+		await waitFor(() => expect(document.querySelector('.chapter-text')).not.toBeNull());
+		expect(article()?.classList.contains('vertical')).toBe(false);
+	});
+
+	it('the Display panel switch turns the book vertical and saves the one key', async () => {
+		jaBook({ writingModes: { '3': 'vertical' } }, undefined);
+		render(BookView, { props: { id: 5, chapter: 0 }, context: ctx.context });
+		await waitFor(() => expect(document.querySelector('.chapter-text')).not.toBeNull());
+		expect(article()?.classList.contains('vertical')).toBe(false);
+		await fireEvent.click(screen.getByRole('tab', { name: 'Display' }));
+		const radio = await screen.findByRole('radio', { name: 'Vertical (top to bottom)' });
+		await fireEvent.click(radio);
+		await waitFor(() => expect(article()?.classList.contains('vertical')).toBe(true));
+		expect(ctx.session.workspaces.setSettings).toHaveBeenCalledWith(7, { reader: { writingModes: { '5': 'vertical' } } });
+	});
+});

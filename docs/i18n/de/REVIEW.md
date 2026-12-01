@@ -530,3 +530,13 @@ native-German teacher agents ("Becker", "Wolf"). Applied (builder's decisions):
 - Glossary: „deine eigenen Texte“, Ergebnis / Treffer, the also-searched sentence.
 - Checked, nothing to change: the retry button is the shared „Noch einmal versuchen“; „Notizen“ matches the entry
   page; the deletion line has no possessive.
+
+## Vertical text (2026-12-01, #150)
+
+The 4 new keys of the reader's writing direction (`reader.display.writing`, `.horizontal`, `.vertical`,
+`.declaredVertical`), read by two native-German teacher agents ("Becker", "Wolf"). Applied (builder's decisions):
+
+- `reader.display.declaredVertical` (both, nit): „Dieses Buch ist im Original senkrecht gesetzt.“ — the hint stays
+  visible after switching to Waagerecht; „im Original“ keeps it true and says why vertical was chosen.
+- `writing`, `horizontal`, `vertical` (both): fine as they are; the pair Waagerecht/Senkrecht kept.
+- Glossary: a section „Vertical text (#150)“.
