@@ -165,6 +165,12 @@ func serve(ctx context.Context, data string, listen func() (net.Listener, error)
 	if err != nil {
 		return fmt.Errorf("QINQIN_EXTENSION_ORIGINS: %w", err)
 	}
+	// Prometheus metrics (#158): off unless QINQIN_METRICS_ADDR names a
+	// separate listener; never on the main port.
+	metricsCfg, err := metricsFromEnv(os.Getenv, os.ReadFile)
+	if err != nil {
+		return err
+	}
 	registerLanguages()
 	sqlDB, err := openData(data)
 	if err != nil {
@@ -276,6 +282,17 @@ func serve(ctx context.Context, data string, listen func() (net.Listener, error)
 	})
 
 	var apiJobs api.Jobs
+	var metricsLn net.Listener
+	if metricsCfg.on() && ctx.Err() == nil {
+		if metricsLn, err = net.Listen("tcp", metricsCfg.Addr); err != nil {
+			log.Printf("metrics listen: %v", err)
+			cancelBg()
+			<-mailDone
+			<-pkgsDone
+			return fmt.Errorf("QINQIN_METRICS_ADDR: %w", err)
+		}
+		defer metricsLn.Close()
+	}
 	if ctx.Err() != nil {
 		log.Printf("shutting down: stopped during startup, before listening")
 	} else if ln, err := listen(); err != nil {
@@ -286,9 +303,20 @@ func serve(ctx context.Context, data string, listen func() (net.Listener, error)
 		return err
 	} else {
 		log.Printf("qinqin listening on %s (data: %s)", ln.Addr(), data)
-		srv := newHTTPServer(rootHandler(webdist.Dist, api.New(sqlDB, data, librarySources(data, sqlDB), api.WithAI(aiSvc), api.WithMail(mailSvc), api.WithPush(pushSubject, netguard.GuardPolicy{}), api.WithImportPolicy(importPolicyFromEnv(os.Getenv, log.Printf)), api.WithSecrets(sec.Current, sec.Previous), api.WithOCR(tess), api.WithStageSweeper(bg, 5*time.Minute), api.WithBackgroundGroup(&apiJobs), api.WithTrustedProxies(trusted), api.WithExtensionOrigins(extOrigins), api.WithPackages(pkgs), api.WithBuild(buildInfo()), api.WithUpdateChecker(update.NewChecker(update.Config{Token: os.Getenv("QINQIN_UPDATE_TOKEN")})))))
+		var instrument func(http.Handler) http.Handler
+		var stopMetrics func()
+		if metricsLn != nil {
+			reg := newMetricsRegistry(sqlDB, data, mailSvc)
+			instrument = reg.Instrument
+			msrv := newMetricsServer(reg.Handler(metricsCfg.Token))
+			stopMetrics = serveMetrics(msrv, metricsLn, metricsCfg.Token != "", log.Printf)
+		}
+		srv := newHTTPServer(instrumented(instrument, rootHandler(webdist.Dist, api.New(sqlDB, data, librarySources(data, sqlDB), api.WithAI(aiSvc), api.WithMail(mailSvc), api.WithPush(pushSubject, netguard.GuardPolicy{}), api.WithImportPolicy(importPolicyFromEnv(os.Getenv, log.Printf)), api.WithSecrets(sec.Current, sec.Previous), api.WithOCR(tess), api.WithStageSweeper(bg, 5*time.Minute), api.WithBackgroundGroup(&apiJobs), api.WithTrustedProxies(trusted), api.WithExtensionOrigins(extOrigins), api.WithPackages(pkgs), api.WithBuild(buildInfo()), api.WithUpdateChecker(update.NewChecker(update.Config{Token: os.Getenv("QINQIN_UPDATE_TOKEN")}))))))
 		if err := runHTTP(ctx, srv, ln, httpGrace, log.Printf); err != nil {
 			log.Printf("%v", err)
+		}
+		if stopMetrics != nil {
+			stopMetrics()
 		}
 	}
 	if shutdownHooks.afterHTTP != nil {
@@ -373,6 +401,45 @@ func waitStep(name string, done <-chan struct{}, deadline time.Time, logf func(s
 		logf("%s stopped", name)
 	case <-t.C:
 		logf("%s did not stop before the shutdown deadline; exiting anyway", name)
+	}
+}
+
+// instrumented wraps h in the metrics middleware when metrics are on; off,
+// h is served as is (no cost).
+func instrumented(instrument func(http.Handler) http.Handler, h http.Handler) http.Handler {
+	if instrument == nil {
+		return h
+	}
+	return instrument(h)
+}
+
+// serveMetrics serves the metrics listener in the background and returns
+// the function that stops it (the main server has stopped by then; a scrape
+// in flight gets a moment to finish).
+func serveMetrics(srv *http.Server, ln net.Listener, withToken bool, logf func(string, ...any)) func() {
+	auth := "no token (loopback only)"
+	if withToken {
+		auth = "bearer token required"
+	}
+	logf("metrics listening on %s (/metrics, %s)", ln.Addr(), auth)
+	if metricsListening != nil {
+		metricsListening(ln.Addr())
+	}
+	served := make(chan struct{})
+	go func() {
+		defer close(served)
+		if err := srv.Serve(ln); err != nil && !errors.Is(err, http.ErrServerClosed) {
+			logf("metrics server: %v", err)
+		}
+	}()
+	return func() {
+		ctx, cancel := context.WithTimeout(context.Background(), 2*time.Second)
+		defer cancel()
+		if err := srv.Shutdown(ctx); err != nil {
+			srv.Close()
+		}
+		<-served
+		logf("metrics server stopped")
 	}
 }
 
