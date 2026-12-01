@@ -325,3 +325,12 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font/licence names stay as they are. Pu
 | Anki file (in notes) | Ankiパッケージ | never Ankiファイル: one name in the dialog |
 | Preparing the file… (status) | ファイルを準備中… | status lines use 〜中…, not 〜しています… |
 | new card (a card without a schedule in the exported file) | 新規カード | as flashcards.settings.newCards; say it is the exported file, not the learner's cards |
+
+## Search your own texts (#308)
+
+| English | Japanese | Note |
+|---|---|---|
+| your own texts (journal, books, notes, own sentences) | 自分のテキスト | one phrase in every string; the deletion line names the sources (日記・本・メモ・例文) instead, as it also shows in the admin dialog |
+| result / match (occurrence) | 件 / か所 | 「検索結果が#件」 for results, 「#か所で一致」 for occurrences in one result |
+| sentences (filter) | 例文 | not 自作の例文: the group holds saved and kept AI sentences too |
+| Searching… (status) | 〜を検索中… | status lines use 〜中… |

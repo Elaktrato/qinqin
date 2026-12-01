@@ -101,7 +101,7 @@
 
 	function title(r: OwnResult): string {
 		if (r.title) return r.title;
-		return r.source === 'journal' ? t('search.own.untitled') : '';
+		return r.source === 'journal' ? t('journal.untitled') : '';
 	}
 
 	function subtitle(r: OwnResult): string {

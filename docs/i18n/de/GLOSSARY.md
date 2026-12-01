@@ -295,3 +295,11 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font names stay as they are.
 | credits (dictionary and sentence sources in the file) | die Nachweise | as the Sources page; never „Angaben“ (= the known-word declarations): „Lass diese Nachweise drin, wenn du die Datei weitergibst.“ |
 | Anki-only kinds note (cards left out of the Anki file) | „… kommt/kommen nicht in die Anki-Datei. Nur als CSV exportieren lassen sich: {kinds}.“ | a planned omission, not „fehlt“; the types after the colon |
 | None of these cards can go to Anki | „Keine dieser Karten lässt sich als Anki-Paket exportieren.“ | not „passt in …“ (reads as a size limit) |
+
+## Search your own texts (#308)
+
+| English | German | Note |
+|---|---|---|
+| your own texts (journal, books, notes, own sentences) | deine eigenen Texte | one phrase in every string; the deletion line „der eigenen Texte“ (no possessive: it also shows in the admin dialog) |
+| result (one piece in the list) / match (one occurrence in it) | das Ergebnis / der Treffer | „3 Treffer“ for occurrences, „Ergebnisse“ for the list |
+| Also searched for {words}. | „Es wurde auch nach {words} gesucht.“ | a whole sentence, not „Auch gesucht nach …“ |

@@ -347,7 +347,6 @@
 	"search.own.source.journal": "Filter button and group heading: matches in journal entries; a count follows on the button.",
 	"search.own.source.note": "Filter button and group heading: matches in the learner's personal notes on dictionary entries.",
 	"search.own.source.sentence": "Filter button and group heading: matches in the learner's own sentences (added, saved from the reader, kept AI examples).",
-	"search.own.untitled": "Title of a journal entry result that has no title.",
 	"search.parts.radicalName": "Accessible name of a chip; {char} is the radical glyph, {n} its Kangxi number.",
 	"settings.account.delete.cannotUndo": "<download> wraps a button that downloads the user's data.",
 	"settings.account.delete.typeToConfirm": "Label of a text field; {name} is the user's own username, which they must type exactly.",
