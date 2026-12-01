@@ -51,6 +51,7 @@ import (
 var errUsage = errors.New("usage error")
 
 func main() {
+	setPrivateUmask()
 	args := os.Args[1:]
 	cmd := "serve"
 	if len(args) > 0 && len(args[0]) > 0 && args[0][0] != '-' {
@@ -118,8 +119,11 @@ func openDataForSeed(dataDir string) (*sql.DB, error) {
 }
 
 func openDataWith(dataDir string, open func(string) (*sql.DB, error)) (*sql.DB, error) {
-	if err := os.MkdirAll(dataDir, 0o755); err != nil {
+	if err := os.MkdirAll(dataDir, 0o700); err != nil {
 		return nil, fmt.Errorf("create data directory %s: %w", dataDir, err)
+	}
+	if changed := tightenData(dataDir); len(changed) > 0 {
+		log.Printf("data directory: removed group and other access from %d entries (#328)", len(changed))
 	}
 	return open(filepath.Join(dataDir, "qinqin.db"))
 }
