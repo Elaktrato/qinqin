@@ -72,8 +72,11 @@ func TestAppPolicyIsTheContract(t *testing.T) {
 	if !strings.Contains(AppPolicy(nil), "trusted-types "+strings.Join(f.TrustedTypesPolicies, " ")+";") {
 		t.Errorf("trusted-types does not list %v", f.TrustedTypesPolicies)
 	}
-	if !strings.Contains(AppPolicy(nil), "report-uri "+strings.TrimPrefix(f.Report.Route, "POST ")) {
+	if !strings.Contains(AppPolicy(nil), "report-uri "+strings.TrimPrefix(f.Report.Route, "POST ")) || f.Report.Route != "POST "+ReportPath {
 		t.Errorf("report-uri is not %s", f.Report.Route)
+	}
+	if f.Report.MaxBytes != ReportMaxBytes || f.Report.LogLinesPerMinute != ReportLinesPerMinute || f.Report.Status != http.StatusNoContent {
+		t.Errorf("report = %+v, want %d bytes, %d lines, 204", f.Report, ReportMaxBytes, ReportLinesPerMinute)
 	}
 }
 
@@ -81,6 +84,11 @@ func TestAppPolicyIsTheContract(t *testing.T) {
 // style, or another origin (owner decision, 2026-11-27).
 func TestAppPolicyAllowsNoInlineOrForeignSource(t *testing.T) {
 	p := AppPolicy([]string{"'sha256-AAAA'"})
+	// 'unsafe-hashes' is allowed in style-src-attr only (the announcer).
+	if n := strings.Count(p, "'unsafe-hashes'"); n != 1 || !strings.Contains(p, "; style-src-attr 'unsafe-hashes' "+AnnouncerStyleHash+";") {
+		t.Errorf("'unsafe-hashes' outside style-src-attr: %s", p)
+	}
+	p = strings.Replace(p, "'unsafe-hashes'", "", 1)
 	for _, bad := range []string{"unsafe-inline", "unsafe-eval", "unsafe-hashes", "strict-dynamic", "data:", "*", "http:", "https:", "'nonce-"} {
 		if strings.Contains(p, bad) {
 			t.Errorf("app policy contains %q: %s", bad, p)

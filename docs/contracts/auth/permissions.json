@@ -1357,6 +1357,12 @@
 			"owner": "ticket"
 		},
 		{
+			"pattern": "POST /api/csp-report",
+			"access": "public",
+			"token": null,
+			"owner": "server"
+		},
+		{
 			"pattern": "POST /api/drills/conjugation/words",
 			"access": "user",
 			"token": null,

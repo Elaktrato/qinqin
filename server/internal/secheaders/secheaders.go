@@ -37,6 +37,13 @@ const PermissionsPolicy = "camera=(self), microphone=(), geolocation=(), payment
 // /api/csp-report).
 const ReportPath = "/api/csp-report"
 
+// AnnouncerStyleHash is the hash of the one inline style attribute the app
+// has: SvelteKit's route announcer (generated root.svelte, a visually
+// hidden live region), which Svelte inserts from its template. Only that
+// exact text is allowed as a style attribute ('unsafe-hashes' applies the
+// hash to attributes); no <style> element and no other attribute is.
+const AnnouncerStyleHash = "'sha256-S8qMpvofolR8Mpjy4kQvEm7m1q8clzU4dfDH0AmvZjo='"
+
 // APIPolicy is the policy of every API response (/api/, /healthz, /hanzi/,
 // /fonts/) whose handler sets none: a JSON answer, a picture or a stroke
 // file opened on its own as a page runs nothing and loads nothing.
@@ -56,6 +63,7 @@ func AppPolicy(scriptHashes []string) string {
 		"default-src 'self'",
 		"script-src " + strings.Join(script, " "),
 		"style-src 'self'",
+		"style-src-attr 'unsafe-hashes' " + AnnouncerStyleHash,
 		"img-src 'self' blob:",
 		"media-src 'self' blob:",
 		"font-src 'self'",

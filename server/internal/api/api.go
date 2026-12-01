@@ -24,6 +24,7 @@ import (
 	"qinqin/internal/netguard"
 	"qinqin/internal/pack"
 	"qinqin/internal/readnext"
+	"qinqin/internal/secheaders"
 	"qinqin/internal/secretbox"
 	"qinqin/internal/update"
 )
@@ -31,6 +32,8 @@ import (
 // server carries the shared database handle and data directory for all
 // route handlers.
 type server struct {
+	// cspReports logs the browsers' CSP violation reports (#326).
+	cspReports *secheaders.Reports
 	// speech is the cache of AI voice clips (#301).
 	speech *aispeech.Store
 	// segmentHook runs inside POST /api/segment once its slot is taken
@@ -217,6 +220,7 @@ func New(sqlDB *sql.DB, dataDir string, srcs []sources.Source, opts ...Option) h
 // newServer builds the server state New and the in-package tests share.
 func newServer(sqlDB *sql.DB, dataDir string, srcs []sources.Source, opts ...Option) *server {
 	s := &server{db: sqlDB, dataDir: dataDir, sources: srcs, hash: defaultHashers()}
+	s.cspReports = &secheaders.Reports{Now: time.Now, Logf: log.Printf}
 	for _, o := range opts {
 		o(s)
 	}
@@ -337,6 +341,9 @@ func (s *server) routes() []route {
 	return []route{
 		{"GET /healthz", handleHealthz, accPublic, nil, noTok, ownServer},
 		{"GET /api/version", s.handleVersion, accPublic, nil, noTok, ownServer},
+		// Content security policy violation reports (#326): browsers send
+		// them without credentials; never cached, never CORS.
+		{"POST /api/csp-report", s.handleCSPReport, accPublic, nil, noTok, ownServer},
 		{"GET /api/admin/update", s.handleGetUpdate, accAdmin, nil, noTok, ownAdmin},
 		{"PATCH /api/admin/update/settings", s.handlePatchUpdateSettings, accAdmin, nil, noTok, ownAdmin},
 		{"POST /api/admin/update/check", s.handleCheckUpdate, accAdmin, nil, noTok, ownAdmin},
