@@ -85,6 +85,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Security
 
+- **A content security policy** (#326, contract 86): the web app runs only its own scripts and styles, talks only to
+  its own server, cannot be framed and uses Trusted Types; the API's answers allow nothing. Every response also
+  carries `nosniff`, `no-referrer`, COOP and CORP `same-origin` and a narrow `Permissions-Policy`, and
+  `Strict-Transport-Security` when `QINQIN_PUBLIC_URL` is an https address. Violations are reported to the server log
+  (`csp: …`). **Remove any `Content-Security-Policy` your reverse proxy adds** for qinqin.
 - **The permission table** (#323, contract 77): every API route now declares whose data it reaches (server data,
   your own, one of your objects by id, one of your workspaces, a single-use ticket, shared, admin), next to who may
   call it and the access token rule. `docs/contracts/auth/permissions.json` lists them all and the wiki's API routes

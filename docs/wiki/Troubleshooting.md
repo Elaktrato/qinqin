@@ -45,6 +45,8 @@ Check the container log first (Portainer: Containers, `qinqin`, Logs; or `docker
 | 502 or 504 on an AI review | The proxy's read timeout is below 180 seconds |
 | No install button, "Installing needs HTTPS" in Settings | The site is opened over plain HTTP; use HTTPS (or `http://localhost`) |
 | Users do not get new versions after an update | The proxy caches `/service-worker.js`; it must pass through with `no-cache` |
+| A blank page or a missing feature, `csp: … refused …` lines in the server log | The browser refused something under the content security policy. A proxy that adds its own `Content-Security-Policy` blocks more: remove it. Otherwise report the log line as a bug ([Security headers](Admin-proxy-and-rate-limiting#security-headers)) |
+| The site stays on HTTPS after you switched back to plain HTTP | HSTS: `QINQIN_PUBLIC_URL` was an https address, and browsers keep HTTPS for a year. Clear the site's HSTS entry in the browser |
 
 ## Mail
 
