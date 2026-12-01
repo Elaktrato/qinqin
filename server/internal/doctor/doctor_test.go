@@ -21,6 +21,7 @@ import (
 	"qinqin/internal/packs"
 	"qinqin/internal/search"
 	"qinqin/internal/secretbox"
+	"qinqin/internal/storage"
 )
 
 var (
@@ -40,6 +41,7 @@ type instance struct {
 	req  *doctor.RequestView
 	mode doctor.Mode
 	now  time.Time
+	disk storage.Disk
 }
 
 func newInstance(t *testing.T) *instance {
@@ -52,9 +54,7 @@ func newInstance(t *testing.T) *instance {
 		t.Fatal(err)
 	}
 	t.Cleanup(func() { sqlDB.Close() })
-	restore := doctor.SetDiskForTest(100<<30, 50<<30)
-	t.Cleanup(restore)
-	return &instance{t: t, dir: dir, db: sqlDB, env: map[string]string{"QINQIN_SECRET": secretA}, mode: doctor.Full,
+	return &instance{disk: storage.Disk{TotalBytes: 100 << 30, FreeBytes: 50 << 30}, t: t, dir: dir, db: sqlDB, env: map[string]string{"QINQIN_SECRET": secretA}, mode: doctor.Full,
 		now: time.Date(2026, 12, 1, 12, 0, 0, 0, time.UTC)}
 }
 
@@ -68,7 +68,8 @@ func (in *instance) exec(q string, args ...any) {
 func (in *instance) run() *doctor.Report {
 	in.t.Helper()
 	return doctor.Run(context.Background(), doctor.Env{DB: in.db, DataDir: in.dir, Roots: in.root,
-		Getenv: func(k string) string { return in.env[k] }, Now: func() time.Time { return in.now }, Mode: in.mode, Request: in.req})
+		Getenv: func(k string) string { return in.env[k] }, Now: func() time.Time { return in.now }, Mode: in.mode, Request: in.req,
+		DiskOf: func(string) *storage.Disk { d := in.disk; return &d }})
 }
 
 // findings returns the codes of a check's findings with their levels.
@@ -439,9 +440,9 @@ func TestDiskOrphanFoldersAndBackupAge(t *testing.T) {
 	expect(t, r, doctor.CheckUserDirsOrphans, "ok:ok")
 	expect(t, r, doctor.CheckBackup, "none:warning")
 
-	defer doctor.SetDiskForTest(100<<30, 5<<30)()
+	in.disk.FreeBytes = 5 << 30
 	expect(t, in.run(), doctor.CheckDisk, "low:warning")
-	defer doctor.SetDiskForTest(100<<30, 100<<20)()
+	in.disk.FreeBytes = 100 << 20
 	expect(t, in.run(), doctor.CheckDisk, "critical:problem")
 
 	os.MkdirAll(filepath.Join(in.dir, "journal", "9999"), 0o755)

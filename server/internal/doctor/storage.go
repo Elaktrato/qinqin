@@ -19,11 +19,12 @@ const (
 	backupMaxAge     = 7 * 24 * time.Hour
 )
 
-// diskOf reads the data volume (tests replace it).
-var diskOf = storage.DiskOf
-
 func checkStorage(ctx context.Context, env Env, r *Report) {
 	check(r, CheckDisk, "", nil, func(c *collector) error {
+		diskOf := env.DiskOf
+		if diskOf == nil {
+			diskOf = storage.DiskOf
+		}
 		d := diskOf(env.DataDir)
 		if d == nil || d.TotalBytes <= 0 {
 			c.add("ok", OK, nil, nil, "The free space of the data volume cannot be read here.")

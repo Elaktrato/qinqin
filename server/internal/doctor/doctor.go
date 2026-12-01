@@ -11,6 +11,8 @@ import (
 	"fmt"
 	"os"
 	"time"
+
+	"qinqin/internal/storage"
 )
 
 // Level is a finding's level.
@@ -157,6 +159,8 @@ type Env struct {
 	Now     func() time.Time
 	Mode    Mode
 	Request *RequestView // nil: run from the CLI
+	// DiskOf reads the data volume; nil: storage.DiskOf (tests replace it).
+	DiskOf func(dir string) *storage.Disk
 }
 
 func (e Env) getenv(k string) string {

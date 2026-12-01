@@ -6,6 +6,7 @@
 //	qinqin adduser --data <dir> --username <name> [--admin]
 //	qinqin recover --data <dir> --username <name> [--enable] [--admin] [--reset-mfa]
 //	qinqin backup  --out <file|-> [--data <dir>] [--only db,books,packs,audio]
+//	qinqin doctor  [--data <dir>] [--packs <dirs>] [--json] [--quick] [--fix] [--remove-orphans]
 package main
 
 import (
@@ -67,8 +68,21 @@ func main() {
 		err = recoverCmd(args, os.Stdin, os.Stderr)
 	case "backup":
 		err = backupCmd(args, os.Stdout, os.Stderr)
+	case "doctor":
+		var code int
+		code, err = doctorCmd(args, os.Stdout, os.Stderr)
+		if err != nil && !errors.Is(err, flag.ErrHelp) {
+			log.Print(err)
+		}
+		if err != nil && code == 0 {
+			code = 1
+		}
+		if errors.Is(err, flag.ErrHelp) {
+			code = 0
+		}
+		os.Exit(code)
 	default:
-		err = fmt.Errorf("%w: unknown command %q (want serve, seed, adduser, recover or backup)", errUsage, cmd)
+		err = fmt.Errorf("%w: unknown command %q (want serve, seed, adduser, recover, backup or doctor)", errUsage, cmd)
 	}
 	if errors.Is(err, flag.ErrHelp) {
 		return

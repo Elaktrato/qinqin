@@ -40,7 +40,7 @@ func WriteText(w io.Writer, r *Report, title string) {
 		}
 		_, name, _ := strings.Cut(f.Check, ".")
 		fmt.Fprintf(w, "  %-8s %-12s %s\n", f.Level, name, f.Message)
-		if f.Fix == nil {
+		if f.Fix == nil || f.Level == OK {
 			continue
 		}
 		switch {
