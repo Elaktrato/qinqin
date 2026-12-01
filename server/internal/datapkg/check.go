@@ -10,6 +10,8 @@ import (
 	"io"
 	"os"
 	"slices"
+
+	"qinqin/internal/intake"
 )
 
 // The reasons Check gives for a package (qinqin doctor, #309).
@@ -23,6 +25,11 @@ const (
 	ReasonUnplanned = "unplanned" // no pack plans it any more and it is not a tombstone yet
 	ReasonDamaged   = "damaged"   // deep: the file fails the verification steps
 )
+
+// verifyZip bounds what Verify reads of a package file: generous (a
+// lexicon's data.sqlite and an audio package's clips), since the server
+// wrote the file; a file past them is damaged.
+var verifyZip = intake.ZipLimits{MaxEntries: 500_000, MaxEntry: 8 << 30, MaxTotal: 32 << 30, MaxRatio: 200}
 
 // Trouble is one package Check found wanting: Reason is one of the
 // Reason constants, Detail the verification failure of a damaged file.
@@ -136,7 +143,9 @@ func (r Registry) Verify(ctx context.Context, id string) error {
 	if got := hex.EncodeToString(h.Sum(nil)); got != fileSHA || n != p.bytes {
 		return errors.New("step 1: the file's SHA-256 or size is not the registry's")
 	}
-	zr, err := zip.NewReader(f, n)
+	// The file is the server's own build, but it is read like any zip (#324's
+	// rule): checked by the intake before a member is read.
+	zr, err := intake.NewZipReader(f, n, verifyZip)
 	if err != nil {
 		return fmt.Errorf("step 2: %w", err)
 	}
