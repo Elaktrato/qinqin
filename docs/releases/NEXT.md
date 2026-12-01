@@ -69,6 +69,13 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Security
 
+- **The permission table** (#323, contract 77): every API route now declares whose data it reaches (server data,
+  your own, one of your objects by id, one of your workspaces, a single-use ticket, shared, admin), next to who may
+  call it and the access token rule. `docs/contracts/auth/permissions.json` lists them all and the wiki's API routes
+  page has an Owner column. A test signs in as a second user with real objects and checks that every route that
+  names an object or a workspace answers 404 to anyone else (sessions, access tokens and administrators alike), that
+  no answer carries the other user's data, and that a personal backup holds only its owner's data.
+- `POST /api/events/batch` no longer confirms that another account's event id exists (it answered `duplicates: 1`).
 - One upload intake for every upload (#324): sizes stopped while the file arrives, the type judged by the content,
   every zip checked for bombs, unsafe names, duplicates and links before a file in it is read, file names kept only
   for display; every parser has a fuzz test.

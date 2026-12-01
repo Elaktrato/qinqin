@@ -63,7 +63,9 @@ Fixtures:
 ## Routes
 
 - `POST /api/events/batch` `{events: [...]}` → `200 {"accepted": n, "duplicates": m}`. Body at most 4 MiB
-  (`413` beyond); no per-event or per-payload cap. `{"events": []}` is `200 {0, 0}`.
+  (`413` beyond); no per-event or per-payload cap. `{"events": []}` is `200 {0, 0}`. `duplicates` counts ids the
+  caller already stored; an id another user's event holds stores nothing and counts as `accepted`, so the answer
+  never confirms someone else's id (#323; event ids are client-made ULIDs, so this only happens on purpose).
 - `POST /api/sync/push` `events`: the same envelope and the same storage (`events.Append`); its answer and
   errors are pinned in `sync/push-result.json`.
 - `GET /api/events[?since=<RFC 3339>][&workspace=<id>]` → the caller's events with `ts >= since`, all
