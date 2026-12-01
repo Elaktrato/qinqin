@@ -1266,6 +1266,33 @@ image): [subset-font](https://github.com/papandreou/subset-font) (BSD-3-Clause) 
 licence), [fontverter](https://github.com/papandreou/fontverter) (BSD-3-Clause) with
 [wawoff2](https://github.com/fontello/wawoff2) (MIT; Google's WOFF2 encoder).
 
+## Reading fonts (Latin)
+
+Two faces for reading Latin text (the interface, glosses, translations and romanisations;
+Settings → Appearance → Reading, #234) come as **committed** font packs of type `font`
+under `plugins/data`, so a fresh server seeds them and `qinqin serve` installs one whose id
+has no row yet (an administrator's uninstall stays). Unlike the hanzi packs they are **not
+modified**: each pack carries its authors' own WOFF2 files **byte for byte**, one file per
+slice (the slice's `unicodeRange` is the font's cmap), with no subsetting and no renaming, so
+it distributes the Original Version (OFL-FAQ 2.2) under its own name. Built by
+`node scripts/prepare-font-pack.mjs --source <id> --out plugins/data/<id>` from the pins in
+that script (URL at a commit, SHA-256 and size of each file and of its `OFL.txt`); a test
+checks that the committed slices and `LICENSE` are exactly the pinned files. Each `OFL.txt`
+was read on 2026-12-01: the SIL Open Font License 1.1 text, with the copyright notice quoted
+below (`node scripts/check-sources.mjs`, rule j, checks that it appears here and in the pack's
+attribution).
+
+| Pack | Face | Original | Licence and copyright notice |
+|---|---|---|---|
+| **Atkinson Hyperlegible** (`atkinson-hyperlegible`) | Legible, Latin: Regular, Italic, Bold, Bold Italic (version 1.006, 97,040 bytes) | [googlefonts/atkinson-hyperlegible](https://github.com/googlefonts/atkinson-hyperlegible) `fonts/webfonts/*.woff2` at `1cb311624b2d` (the commit google/fonts `ofl/atkinsonhyperlegible` was built from) | SIL OFL 1.1, no Reserved Font Name; "Copyright 2020 Braille Institute of America, Inc." |
+| **OpenDyslexic** (`opendyslexic`) | Dyslexic, Latin: Regular, Italic, Bold, Bold Italic (versions 0.950–0.990, 437,216 bytes) | [antijingoist/opendyslexic](https://github.com/antijingoist/opendyslexic) `compiled/OpenDyslexic-{Regular,Italic,Bold,BoldItalic}.woff2` at `1824da5c0e41` (main, 2025-08-11; the newest tag, v0.91.12, is from 2019) | SIL OFL 1.1 with the Reserved Font Name "OpenDyslexic" (kept: the files are unmodified); "Copyright (c) 2019-07-29, Abbie Gonzalez (https://abbiecod.es\|support@abbiecod.es), with Reserved Font Name OpenDyslexic. Copyright (c) 12/2012 - 2019" |
+
+The fonts' own name tables say "Copyright 2020 Braille Institute of America, Inc." and
+"Copyright © 2019 by Abbie Gonzalez. All rights reserved." (the latter beside the OFL
+licence entry); the packs keep them unchanged. Without an installed pack the setting falls
+back to a copy of the face on the device, then Verdana (Legible) or Comic Sans MS (Dyslexic),
+then Figtree.
+
 ## Level packs
 
 A levels pack is a directory with a `manifest.json` (`"type": "levels"`, `language`,

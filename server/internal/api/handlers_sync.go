@@ -7,6 +7,7 @@ import (
 	"net/http"
 
 	"qinqin/internal/auth"
+	"qinqin/internal/metrics"
 	chinsync "qinqin/internal/sync"
 )
 
@@ -34,6 +35,8 @@ func (s *server) handleSyncPull(w http.ResponseWriter, r *http.Request) {
 // but they may be stored: the service worker keeps its own copies for
 // offline study (a no-store answer it would never save).
 func (s *server) handleSyncPullV2(w http.ResponseWriter, r *http.Request, p *auth.Principal) {
+	outcome := "client_error"
+	defer func() { metrics.SyncRound("pull", outcome, 0) }()
 	req, err := chinsync.ParsePageRequest(r.URL.Query())
 	if err == nil {
 		var page chinsync.Page
@@ -41,6 +44,7 @@ func (s *server) handleSyncPullV2(w http.ResponseWriter, r *http.Request, p *aut
 		if err == nil {
 			w.Header().Set("Cache-Control", pageCacheControl)
 			writeJSON(w, http.StatusOK, page)
+			outcome = "ok"
 			return
 		}
 	}
@@ -54,6 +58,7 @@ func (s *server) handleSyncPullV2(w http.ResponseWriter, r *http.Request, p *aut
 	case errors.Is(err, chinsync.ErrCursorExpired):
 		writeError(w, http.StatusGone, "sync_cursor_expired", "Discard local user data and pull again without since.")
 	default:
+		outcome = "error"
 		writeInternal(w, r)
 	}
 }
@@ -87,6 +92,9 @@ func (s *server) handleSyncPush(w http.ResponseWriter, r *http.Request) {
 	if u == nil {
 		return
 	}
+	// Counted once signed in: "client_error" unless the push is applied.
+	outcome, items := "client_error", 0
+	defer func() { metrics.SyncRound("push", outcome, items) }()
 	var body chinsync.PushBody
 	r.Body = http.MaxBytesReader(w, r.Body, maxPushBody)
 	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
@@ -117,8 +125,13 @@ func (s *server) handleSyncPush(w http.ResponseWriter, r *http.Request) {
 	case errors.Is(err, chinsync.ErrStoredUnreadable):
 		writeStoredUnreadable(w)
 	case err != nil:
+		outcome = "error"
 		writeInternal(w, r)
 	default:
+		outcome, items = "ok", len(body.Events)+len(body.Rows)
+		for _, coll := range body.Typed() {
+			items += len(coll.Items)
+		}
 		writeJSON(w, http.StatusOK, res)
 	}
 }

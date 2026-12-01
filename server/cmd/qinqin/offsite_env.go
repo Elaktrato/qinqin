@@ -1,0 +1,43 @@
+package main
+
+import (
+	"context"
+	"database/sql"
+
+	"qinqin/internal/mail"
+	"qinqin/internal/netguard"
+	"qinqin/internal/offsite"
+)
+
+// offsiteFromEnv builds the off-site backup runner (#233): the settings
+// live in the database, QINQIN_SECRET seals the S3 or WebDAV credential,
+// QINQIN_BACKUP_ALLOW_PRIVATE lets it reach loopback and private networks
+// (a NAS, a LAN MinIO) and QINQIN_BACKUP_LOCAL_DIR names the local target
+// (an absolute directory outside the data directory). At start it re-seals
+// a credential sealed with QINQIN_SECRET_PREVIOUS and marks runs a stop
+// interrupted. It never fails and logs state words and counts only.
+func offsiteFromEnv(ctx context.Context, sqlDB *sql.DB, data string, sec secrets, mailSvc *mail.Service, getenv func(string) string, logf func(string, ...any)) *offsite.Runner {
+	policy := netguard.GuardPolicy{AllowPrivate: truthy(getenv("QINQIN_BACKUP_ALLOW_PRIVATE"))}
+	if policy.AllowPrivate {
+		logf("off-site backups: targets may be on private addresses")
+	}
+	store := &offsite.Store{DB: sqlDB, Current: sec.Current, Previous: sec.Previous, Policy: policy}
+	if dir := getenv("QINQIN_BACKUP_LOCAL_DIR"); dir != "" {
+		if real, err := offsite.CheckLocalDir(dir, data); err != nil {
+			logf("off-site backups: QINQIN_BACKUP_LOCAL_DIR is not used: it must be an absolute, existing directory outside the data directory")
+		} else {
+			store.LocalDir = real
+		}
+	}
+	if n, err := store.Rotate(ctx); err != nil {
+		logf("rotating the off-site backup credential to the new QINQIN_SECRET failed: %v", err)
+	} else if n > 0 {
+		logf("rotated the off-site backup credential to the new QINQIN_SECRET")
+	}
+	if n, err := store.MarkInterrupted(ctx); err != nil {
+		logf("off-site backups: %v", err)
+	} else if n > 0 {
+		logf("off-site backups: %d run(s) were interrupted by the last stop", n)
+	}
+	return &offsite.Runner{DB: sqlDB, DataDir: data, Store: store, Notify: offsite.MailNotifier(sqlDB, mailSvc, logf), Logf: logf}
+}

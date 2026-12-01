@@ -4,6 +4,13 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Upgrading
 
+- The two reading fonts (Atkinson Hyperlegible and OpenDyslexic, about 540 KB) ship as font packs in the image;
+  `qinqin serve` installs them at start when they are not installed yet (an administrator's uninstall is kept), so no
+  re-seed is needed (#234).
+- Migration 072 adds the update log (#153, #155) and **switches the release check off** unless an administrator had
+  switched it on themselves: tick Settings → Admin → Updates → **Check for new releases** again if you want it. Fresh
+  instances start with it off. The compose file now passes `QINQIN_IMAGE` into the container; redeploy with the new
+  `docker-compose.yml` so the Updates page knows your tag.
 - Uploads now have deadlines (#324): an upload that sends nothing for 60 s, or runs past 2 to 30 minutes depending on
   its kind, is stopped with 408 `upload_timeout`. Install very large packs over a slow link with `qinqin seed`
   ([Upload limits](../wiki/Admin-upload-limits.md)).
@@ -13,13 +20,38 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## New
 
+- **Scheduled off-site backups** (#233, Settings → Admin → Backup): the whole server is backed up daily or weekly at a
+  set time to S3-compatible storage (AWS, Backblaze B2, MinIO, Hetzner…), a WebDAV folder (Nextcloud, ownCloud) or a
+  directory on the server (`QINQIN_BACKUP_LOCAL_DIR`), keeping the newest 7 by default. Every backup is encrypted with
+  age before it leaves, to a key only the administrator's passphrase opens: the server never stores the passphrase.
+  Status, recent runs, **Back up now**, a **restore test** that checks the newest backup end to end without touching
+  live data, a mail to the administrators when a scheduled backup fails, and `qinqin backup-decrypt` to restore on any
+  machine (contract 80, migration 071).
+- **Prometheus metrics** (#158), off by default: `QINQIN_METRICS_ADDR` opens a separate listener (never the app's
+  port) that serves `/metrics` with request rates, latency and errors by route pattern, requests in flight, sync
+  rounds, sign-in failures and throttles, pack imports, server backups, the mail queue, AI calls, release checks, the
+  database and WAL size and the Go runtime. Any address but loopback needs a bearer token
+  (`QINQIN_METRICS_TOKEN` or `_FILE`). No personal data in any label. Scrape config, a compose override and Grafana
+  queries: [Metrics](../wiki/Admin-metrics.md). New Go dependency `prometheus/client_golang` (Apache-2.0).
+- **Reading settings** (Settings → Appearance → Reading, #234): interface text size (up to 150 %) and study text size
+  (up to 200 %) set separately, line, letter and word spacing (letter and word spacing for Latin text only), a font for
+  Latin text (**Atkinson Hyperlegible** or **OpenDyslexic**, both SIL OFL, bundled unmodified), high-contrast light and
+  dark themes at 7:1 that follow the device's contrast setting, and a **reading ruler** in the reader that marks the line
+  you are reading (also in vertical text). Per account, with a live preview (contract 78).
+- **Apply an update from Settings** (#153, #155): Settings → Admin → Updates can install a new release through a
+  deployment provider that you set in the server's environment (off by default; qinqin never gets the Docker socket):
+  a Portainer stack webhook, a Watchtower sidecar or a host agent (a systemd path unit, `deploy/host-agent/`). It asks
+  for a confirmation, your password (and code), and a server backup from the last hour (or an explicit skip), waits
+  up to 10 minutes for the new version, logs every attempt, shows the way back when it fails, and offers **Run seed**
+  for bundled packs the new image changed. Without a provider the page shows the exact manual steps. New admin routes
+  under `/api/admin/update/` (contract 79).
 - **More from OpenJLPT** (#373): Japanese words get up to two example sentences each from OpenJLPT's Tatoeba
   picks (13,714, pack `ja-sentences-openjlpt`), with their Tatoeba id and, where OpenJLPT gives one, a furigana
   reading; they feed the sentence, cloze and Read the sentence cards. Japanese cards and the reader popup show
   Waller's short meaning first (pack `ja-glosses-openjlpt`) with the full JMdict meanings behind "more"; the entry
   page keeps JMdict in full, and hiding the dictionary in a workspace brings the full popup back. The Grammar list
   filters by topic (OpenJLPT's tags, shared with qinqin's own lessons through the same point) and a lesson shows its
-  topics (contract 84). Run `qinqin seed` to install the new packs on an existing server.
+  topics (contract 81). Run `qinqin seed` to install the new packs on an existing server.
 
 - **Watch out on grammar lessons** (#375): a grammar lesson lists your own journal corrections on that point — what
   you wrote, the correction and a link to the entry — when a reviewed entry has a grammar mistake that adds the
@@ -70,6 +102,13 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 - **Search your own texts** (#308): the search page also finds the query in your journal, books and imported texts,
   notes and own sentences, inside words too, by kana, romaji or pinyin and in every form of a Japanese verb; results
   open at their place (the reader at the paragraph). Contract 70.
+
+## Fixed
+
+- **Stroke player** (#18): **Play** draws the strokes one by one over the outline (before, the whole character stayed
+  drawn and one stroke flickered); **Play** after **Pause** plays every stroke again; the page no longer jumps by
+  about 37 px when the stroke data arrives; the progress line is empty while **Loop** runs. Checked in a real browser
+  in light and dark at 360 px (`e2e/tests/stroke-player.spec.ts`).
 
 ## Security
 

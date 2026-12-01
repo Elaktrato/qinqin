@@ -28,10 +28,14 @@ const (
 
 // Faces, scripts and styles, in the order GET /api/fonts lists them.
 var (
-	FaceOrder   = []string{"sans", "serif", "kai"}
-	ScriptOrder = []string{"Hans", "Hant", "Jpan"}
+	FaceOrder   = []string{"sans", "serif", "kai", "legible", "dyslexic"}
+	ScriptOrder = []string{"Hans", "Hant", "Jpan", "Latn"}
 	StyleOrder  = []string{"normal", "italic"}
 )
+
+// IsLatinFace reports a Latin reading face (#234): legible and dyslexic
+// take only the script Latn, which no CJK face takes.
+func IsLatinFace(face string) bool { return face == "legible" || face == "dyslexic" }
 
 // Slice is one WOFF2 file of a face: its pack path, its sha256 (the hex of
 // the file name) and the code points it carries as a CSS unicode-range.
@@ -127,7 +131,7 @@ func parseFace(raw json.RawMessage, path string, earlier []Face, files map[strin
 	if f.Face, ok = jsonString(m["face"]); !ok || !oneOf(f.Face, FaceOrder) {
 		return Face{}, fail("bad-face", path+".face")
 	}
-	if f.Script, ok = jsonString(m["script"]); !ok || !oneOf(f.Script, ScriptOrder) {
+	if f.Script, ok = jsonString(m["script"]); !ok || !oneOf(f.Script, ScriptOrder) || IsLatinFace(f.Face) != (f.Script == "Latn") {
 		return Face{}, fail("bad-script", path+".script")
 	}
 	if f.Original, ok = jsonString(m["original"]); !ok || !validName(f.Original) {

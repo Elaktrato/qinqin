@@ -1,6 +1,6 @@
 # Updates and the release check
 
-Settings → Admin → **Updates** shows which qinqin you run and whether a newer release exists. It never updates anything: you update the container yourself ([Upgrading](Admin-upgrading)).
+Settings → Admin → **Updates** shows which qinqin you run and whether a newer release exists, and can apply it through a deployment provider you set up ([Applying an update](#applying-an-update)). Without one you update the container yourself ([Upgrading](Admin-upgrading)); the page shows the exact steps.
 
 ## What the page shows
 
@@ -11,7 +11,7 @@ Settings → Admin → **Updates** shows which qinqin you run and whether a newe
 
 ## When the server contacts GitHub
 
-Only when an administrator opens the Updates section or presses **Check now**, and only when the last answer is older than 6 hours (15 minutes after a failure). Never in the background: an instance nobody looks at never calls out. Check now skips the 6 hours but not a 30 second pause between requests. The answer is kept in memory; a restart forgets it.
+Only while the check is on (it is **off** until an administrator ticks **Check for new releases**; the upgrade to v0.10.0 switched it off unless an administrator had switched it on themselves), and only when an administrator opens the Updates section or presses **Check now**, and only when the last answer is older than 6 hours (15 minutes after a failure). Never in the background: an instance nobody looks at never calls out. Check now skips the 6 hours but not a 30 second pause between requests. The answer is kept in memory; a restart forgets it.
 
 The request is one HTTPS `GET https://api.github.com/repos/Elaktrato/qinqin/releases`. GitHub sees your server's IP address and the fixed user agent `qinqin-update-check`. Not sent: the version, the instance's name or address, an id, any user data or cookie. There is no telemetry and nothing else leaves the server.
 
@@ -22,6 +22,74 @@ Untick **Check for new releases**: the server then never contacts GitHub for thi
 ## A token for a shared address
 
 If many servers share one outgoing address and GitHub's limit bites, set `QINQIN_UPDATE_TOKEN` to a GitHub token without any scope (a fine-grained token for public repositories needs no permission). It is sent only to `api.github.com`, never stored in the database and never shown.
+
+## Applying an update
+
+A running container cannot replace its own image: something outside it pulls the new image and recreates the container. qinqin never gets the Docker socket (that would give it root on the host). You choose a **provider** in the server's environment; the app only shows its kind and whether it can be used, never its address or token.
+
+| `QINQIN_UPDATE_PROVIDER` | What happens on Update | You set |
+|---|---|---|
+| empty or `manual` (default) | nothing: the page shows the steps (backup, release notes, the new `QINQIN_IMAGE`, redeploy) | — |
+| `portainer` | qinqin calls the stack's webhook; Portainer pulls and redeploys | `QINQIN_UPDATE_URL` (or `QINQIN_UPDATE_URL_FILE`) |
+| `watchtower` | qinqin asks a Watchtower sidecar to update the qinqin image | `QINQIN_UPDATE_URL`, `QINQIN_UPDATE_PROVIDER_TOKEN` (or their `_FILE` forms) |
+| `agent` | qinqin writes a request file; a systemd unit on the host runs `docker compose pull` and `up -d` | `QINQIN_UPDATE_AGENT_DIR` and the unit files |
+
+**Secrets.** A Portainer webhook URL contains its token, and the Watchtower token opens its API: treat both like passwords. They are never shown in the app, written to the log, the audit log or the database, or sent anywhere but the provider. Prefer the `_FILE` forms with a Docker or Portainer secret. To change them, change the environment and redeploy; nothing in the app can.
+
+**Network rules.** `https://` always works. A provider on your own network (a Watchtower sidecar on the compose network, Portainer on the LAN) needs `QINQIN_UPDATE_ALLOW_PRIVATE=1`; then `http://` is allowed too, but only to private addresses. Cloud-metadata and link-local addresses are never reachable, redirects are not followed, and nothing goes through an HTTP proxy.
+
+**The image tag.** The compose file passes `QINQIN_IMAGE` into the container, so the page knows the tag. Portainer and Watchtower redeploy the tag the stack names: they work with a moving tag (`latest`), and refuse to run with a pinned one (`v0.9.0`), because the restart would bring back the same version. The host agent sets the new release tag itself. With a pinned tag and Portainer, update by hand (the page shows the new tag).
+
+### What happens when you press Update
+
+1. The release check must be on and know a newer release; you confirm that you read the release notes and that the server restarts. **If the notes ask for new environment variables or volumes, change the stack first**: the button only replaces the image.
+2. A **server backup from the last hour** (Settings → Admin → Backup) is required, or you tick **Update without a recent backup** (recorded). Database migrations are one-way: that backup and the previous image are the only way back. Backups made with `qinqin backup` on the command line are not seen by this check.
+3. Your password, and a code if you use an authenticator.
+4. The attempt is logged and qinqin calls the provider. One update at a time; at most three requests an hour.
+5. The page waits up to 10 minutes (a first start can seed packs) and reloads when the new version answers. Sessions survive the restart; reviews made meanwhile wait on the device and are sent afterwards.
+
+The **update log** on the page shows the last ten attempts: who, from which version to which, whether the backup was skipped, and how it ended (sent, refused with the reason, now running the new version, an older version answered, or no new version within 10 minutes). The audit log has `update_requested`, `update_completed` and `update_failed`. If an update fails, the page shows the way back: read the container log, set `QINQIN_IMAGE` to the previous tag and redeploy, then restore the pre-update server backup ([Backup, recovery and the command line](Admin-backup-and-recovery)). There is no rollback button.
+
+**Test the connection** checks the provider without updating anything: it opens a connection to the provider's host (or writes and removes a probe file for the agent). A wrong token only shows on a real update, as "refused the credentials", with nothing changed.
+
+**Run seed.** When the new image ships packs that differ from the installed ones (another version, other licence terms, licence texts never stored), the page lists them and **Run seed** reimports exactly those, in the background. Packs you uninstalled and the demo packs are never touched; `qinqin seed` remains the way to install everything.
+
+### Portainer
+
+In the stack's settings enable the webhook (Portainer: the stack, **Webhooks**; it may need the stack to come from a Git repository, depending on your edition) and enable re-pulling the image. Put the URL in a secret and set `QINQIN_UPDATE_PROVIDER=portainer`, `QINQIN_UPDATE_URL_FILE=/run/secrets/<name>`; add `QINQIN_UPDATE_ALLOW_PRIVATE=1` if Portainer is on your LAN. Keep `QINQIN_IMAGE` on `latest`. Verified only against a fake server so far.
+
+### Watchtower
+
+The original Watchtower project is no longer maintained; use a maintained fork with the same HTTP API, and check its status first. Add it as a sidecar that holds the Docker socket, not qinqin, and only updates labelled containers:
+
+```yaml
+services:
+  qinqin:
+    labels:
+      com.centurylinklabs.watchtower.enable: "true"
+    environment:
+      QINQIN_UPDATE_PROVIDER: watchtower
+      QINQIN_UPDATE_URL: http://watchtower:8080
+      QINQIN_UPDATE_PROVIDER_TOKEN_FILE: /run/secrets/watchtower_token
+      QINQIN_UPDATE_ALLOW_PRIVATE: "1"
+  watchtower:
+    image: <a maintained Watchtower fork>
+    command: --http-api-update --label-enable
+    environment:
+      WATCHTOWER_HTTP_API_TOKEN_FILE: /run/secrets/watchtower_token   # or the fork's equivalent
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+```
+
+qinqin asks it to update only its own image repository. Verified only against a fake server so far.
+
+### The host agent
+
+For plain `docker compose` on a Linux host: `deploy/host-agent/` in the repository has the script, a systemd path unit that watches for the request, its service and an example configuration, with install steps in its README. The container gets a shared directory (`QINQIN_UPDATE_AGENT_DIR`, mounted from the host); the agent runs as root on the host, takes only a release tag (or `latest`) from the request, never an image name, refuses a request it has already applied, sets `QINQIN_IMAGE` in the compose `.env`, pulls, recreates the qinqin service and writes its status back, which the page shows.
+
+### Not recommended: the Docker socket in qinqin
+
+Mounting `/var/run/docker.sock` into qinqin would let anyone who takes over an admin session, or the server process, control every container on the host. qinqin has no provider for it and the compose file never mounts it.
 
 ## For other clients
 
