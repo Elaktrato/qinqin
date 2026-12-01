@@ -265,4 +265,3 @@ func untar(t *testing.T, archive []byte) map[string][]byte {
 	}
 	return out
 }
-

@@ -19,7 +19,7 @@ var secretName = regexp.MustCompile(`(?i)(password|passwd|passphrase|secret|toke
 var logAllowed = map[string]string{
 	// The bootstrap administrator's generated password is printed once, by
 	// design: it is the only way to learn it (docs/wiki/Admin-deploying.md).
-	"cmd/qinqin/bootstrap_env.go: password": "shown once on purpose",
+	"cmd/qinqin/bootstrap_env.go: password":      "shown once on purpose",
 	"cmd/qinqin/token_env.go: auth.MaxTokenDays": "a number of days",
 }
 
