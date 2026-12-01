@@ -52,8 +52,13 @@ export function epub(title: string, language: string, paragraphs: string[]): Buf
 	return epubChapters(title, language, [paragraphs]);
 }
 
+/** Options of a test epub: `rtl` declares Japanese vertical text (spine page-progression-direction, #150). */
+export interface EpubOptions {
+	rtl?: boolean;
+}
+
 /** An epub with one chapter per list of paragraphs (plain text, no markup). */
-export function epubChapters(title: string, language: string, chapters: string[][]): Buffer {
+export function epubChapters(title: string, language: string, chapters: string[][], options: EpubOptions = {}): Buffer {
 	const text = (s: string) => Buffer.from(s, 'utf8');
 	const ids = chapters.map((_, i) => `c${i + 1}`);
 	return zip([
@@ -72,7 +77,7 @@ export function epubChapters(title: string, language: string, chapters: string[]
 					`<metadata xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:identifier id="id">e2e-${title}</dc:identifier>` +
 					`<dc:title>${title}</dc:title><dc:language>${language}</dc:language></metadata>` +
 					`<manifest>${ids.map((id) => `<item id="${id}" href="${id}.xhtml" media-type="application/xhtml+xml"/>`).join('')}</manifest>` +
-					`<spine>${ids.map((id) => `<itemref idref="${id}"/>`).join('')}</spine></package>`
+					`<spine${options.rtl ? ' page-progression-direction="rtl"' : ''}>${ids.map((id) => `<itemref idref="${id}"/>`).join('')}</spine></package>`
 			)
 		},
 		...chapters.map((paragraphs, i) => ({

@@ -317,3 +317,11 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font names stay as they are.
 | your own texts (journal, books, notes, own sentences) | deine eigenen Texte | one phrase in every string; the deletion line „der eigenen Texte“ (no possessive: it also shows in the admin dialog) |
 | result (one piece in the list) / match (one occurrence in it) | das Ergebnis / der Treffer | „3 Treffer“ for occurrences, „Ergebnisse“ for the list |
 | Also searched for {words}. | „Es wurde auch nach {words} gesucht.“ | a whole sentence, not „Auch gesucht nach …“ |
+
+## Vertical text (#150)
+
+| English | German | Note |
+|---|---|---|
+| Writing direction (reader Display) | Schreibrichtung | |
+| Horizontal / Vertical (top to bottom) | Waagerecht / Senkrecht (von oben nach unten) | keep the pair; if ever changed, both to „Horizontal / Vertikal“ |
+| This book is set vertically | „Dieses Buch ist im Original senkrecht gesetzt.“ | „gesetzt“ (typesetting); „im Original“ keeps it true after switching to Waagerecht |

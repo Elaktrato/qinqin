@@ -11,7 +11,7 @@
 import type { Page } from '@playwright/test';
 import { expect, test } from '../support/fixtures';
 import { PHONE, expectNoSidewaysScroll, sidewaysOverflow } from '../support/layout';
-import { addBook, addCards, putRow } from '../support/study';
+import { addBook, addBookChapters, addCards, putRow } from '../support/study';
 import { ulid } from '../support/api';
 import { interfaceLang, msg, msgPattern } from '../support/messages';
 import { fakeVoice } from '../support/voice';
@@ -54,6 +54,14 @@ test('every main page fits a 360 px phone', async ({ page, learner }) => {
 	await addCards(learner, 'zh', [{ kind: 'vocab', written: '你好', reviewedDaysAgo: 2 }]);
 	const bookId = await addBook(learner, 'ja', '学校の本', ['私は学校に行きます。', '水を飲みます。']);
 	const entry = await learner.entryId('ja', '学校');
+	// Japanese vertical text (#150): the column scrolls sideways inside the page, the page never does.
+	const verticalBook = await addBookChapters(
+		learner,
+		'ja',
+		'縦の本',
+		[Array.from({ length: 20 }, (_, i) => `第${i + 1}章、私は学校に行きます。ABC 2026年。`)],
+		{ rtl: true }
+	);
 
 	const paths = [
 		'/',
@@ -66,6 +74,7 @@ test('every main page fits a 360 px phone', async ({ page, learner }) => {
 		`/reader/book/${bookId}/0`,
 		// A saved sentence's link (#280): the reader opened at a word.
 		`/reader/book/${bookId}/0?at=1:0-1`,
+		`/reader/book/${verticalBook}/0`,
 		'/reader/sources',
 		'/search',
 		`/search?q=${encodeURIComponent('学校')}`,

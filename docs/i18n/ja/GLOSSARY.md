@@ -351,3 +351,11 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font/licence names stay as they are. Pu
 | result / match (occurrence) | 件 / か所 | 「検索結果が#件」 for results, 「#か所で一致」 for occurrences in one result |
 | sentences (filter) | 例文 | not 自作の例文: the group holds saved and kept AI sentences too |
 | Searching… (status) | 〜を検索中… | status lines use 〜中… |
+
+## Vertical text (#150)
+
+| English | Japanese | Note |
+|---|---|---|
+| Writing direction (reader Display) | 文字列の方向 | as Word; not 文字の向き (rotating single characters), 書字方向 or 組方向 (jargon) |
+| Horizontal / Vertical | 横書き / 縦書き | never 横方向 / 縦方向; no 「（上から下）」 after 縦書き |
+| This book is set vertically | この本は縦書きで組まれています。 | 組む is the publishing word |

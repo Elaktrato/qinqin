@@ -1,0 +1,53 @@
+{
+ "version": 1,
+ "rule": "reader/vertical",
+ "doc": "Japanese vertical text (#150). declared: when an epub declares vertical (Go: server/internal/library/epub, every chapter then carries \"vertical\": true). mode: the direction a book is shown in (web: lib/features/reader/vertical.ts writingModeOf). upright: the 縦中横 runs of a paragraph, code-point [start, end) (web: uprightRanges). settings: reader.writingModes as parsed (web: displaySettings.ts parseDisplay).",
+ "declared": [
+  { "name": "spine page-progression-direction rtl", "spine": "rtl", "html": "<html><body><p>本文</p></body></html>", "css": "", "expect": true },
+  { "name": "spine ltr", "spine": "ltr", "html": "<html><body><p>本文</p></body></html>", "css": "", "expect": false },
+  { "name": "no direction, no styles", "spine": "", "html": "<html><body><p>本文</p></body></html>", "css": "", "expect": false },
+  { "name": "style attribute on html", "spine": "", "html": "<html style=\"writing-mode: vertical-rl\"><body><p>本文</p></body></html>", "css": "", "expect": true },
+  { "name": "prefixed style attribute on body", "spine": "", "html": "<html><body style=\"-epub-writing-mode:vertical-rl;\"><p>本文</p></body></html>", "css": "", "expect": true },
+  { "name": "style element on html, important", "spine": "", "html": "<html><head><style>/* v */ html { -webkit-writing-mode: Vertical-RL !important; }</style></head><body><p>本文</p></body></html>", "css": "", "expect": true },
+  { "name": "linked stylesheet on body in a selector list", "spine": "", "html": "<html><head><link rel=\"stylesheet\" href=\"style.css\"/></head><body><p>本文</p></body></html>", "css": "@charset \"utf-8\";\nh1, body { margin: 0; writing-mode: vertical-rl }", "expect": true },
+  { "name": "linked stylesheet in @media on :root", "spine": "", "html": "<html><head><link rel=\"stylesheet\" href=\"style.css\"/></head><body><p>本文</p></body></html>", "css": "@media screen { :root { writing-mode: vertical-rl } }", "expect": true },
+  { "name": "a class rule does not count", "spine": "", "html": "<html><head><link rel=\"stylesheet\" href=\"style.css\"/></head><body class=\"vrtl\"><p>本文</p></body></html>", "css": ".vrtl { writing-mode: vertical-rl } .hltr { writing-mode: horizontal-tb }", "expect": false },
+  { "name": "a stylesheet the chapter does not link does not count", "spine": "", "html": "<html><body><p>本文</p></body></html>", "css": "html { writing-mode: vertical-rl }", "expect": false },
+  { "name": "vertical-lr is not Japanese vertical", "spine": "", "html": "<html style=\"writing-mode: vertical-lr\"><body><p>本文</p></body></html>", "css": "", "expect": false },
+  { "name": "a paragraph style does not count", "spine": "", "html": "<html><body><p style=\"writing-mode: vertical-rl\">本文</p></body></html>", "css": "", "expect": false },
+  { "name": "a commented-out rule does not count", "spine": "", "html": "<html><head><style>/* html { writing-mode: vertical-rl } */</style></head><body><p>本文</p></body></html>", "css": "", "expect": false }
+ ],
+ "mode": [
+  { "name": "Japanese, nothing declared or stored", "lang": "ja", "declared": false, "stored": null, "expect": "horizontal" },
+  { "name": "Japanese, declared", "lang": "ja", "declared": true, "stored": null, "expect": "vertical" },
+  { "name": "Japanese, stored horizontal wins over the declaration", "lang": "ja", "declared": true, "stored": "horizontal", "expect": "horizontal" },
+  { "name": "Japanese, stored vertical", "lang": "ja", "declared": false, "stored": "vertical", "expect": "vertical" },
+  { "name": "a Japanese region tag", "lang": "ja-JP", "declared": true, "stored": null, "expect": "vertical" },
+  { "name": "Chinese stays horizontal even when declared", "lang": "zh", "declared": true, "stored": null, "expect": "horizontal" },
+  { "name": "Chinese stays horizontal even when stored", "lang": "zh-Hant", "declared": true, "stored": "vertical", "expect": "horizontal" }
+ ],
+ "upright": [
+  { "name": "one digit", "text": "第1章", "expect": [[1, 2]] },
+  { "name": "two digits", "text": "12月25日", "expect": [[0, 2], [3, 5]] },
+  { "name": "three digits run sideways", "text": "西暦2026年", "expect": [] },
+  { "name": "a decimal runs sideways", "text": "3.14倍", "expect": [] },
+  { "name": "a thousands separator runs sideways", "text": "1,000円", "expect": [] },
+  { "name": "a time runs sideways", "text": "10:30に", "expect": [] },
+  { "name": "a fraction runs sideways", "text": "1/2を", "expect": [] },
+  { "name": "digits in a Latin word run sideways", "text": "A4の紙とmp3", "expect": [] },
+  { "name": "a full stop after the digits is not a decimal", "text": "第2.", "expect": [[1, 2]] },
+  { "name": "full-width digits are upright glyphs already", "text": "１２月", "expect": [] },
+  { "name": "offsets are code points", "text": "𠮷野家で3人", "expect": [[4, 5]] },
+  { "name": "separated by a space", "text": "1 2", "expect": [[0, 1], [2, 3]] },
+  { "name": "empty", "text": "", "expect": [] }
+ ],
+ "settings": {
+  "maxEntries": 500,
+  "cases": [
+   { "name": "absent", "settings": { "reader": {} }, "expect": {} },
+   { "name": "valid entries", "settings": { "reader": { "writingModes": { "12": "vertical", "7": "horizontal" } } }, "expect": { "12": "vertical", "7": "horizontal" } },
+   { "name": "invalid keys and values are dropped", "settings": { "reader": { "writingModes": { "0": "vertical", "-3": "vertical", "x": "vertical", "07": "vertical", "8": "sideways", "9": true, "10": "vertical" } } }, "expect": { "10": "vertical" } },
+   { "name": "not an object", "settings": { "reader": { "writingModes": ["vertical"] } }, "expect": {} }
+  ]
+ }
+}

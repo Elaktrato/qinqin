@@ -22,6 +22,12 @@ handlers with two users by `server/internal/api/contract_library_test.go`.
 - Every row belongs to one user; another user's ids are 404 on every route (never 403), exactly like ids
   that do not exist.
 
+## Chapters
+
+`GET /api/library/books/{id}/chapters/{n}` answers `{title, paragraphs, vertical?}`: `paragraphs` is a list of
+paragraphs, each a list of runs `{text, ruby?}`. `vertical: true` is present only on every chapter of an epub that
+declares Japanese vertical text (#150, `reader/vertical.json`); a client treats a missing key as false.
+
 ## Rules
 
 - **Position** (book `position`, bookmark `position`): `<chapter>:<paragraph>`, both zero-based decimal

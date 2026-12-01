@@ -5,6 +5,16 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #150 — vertical text (contract 72)
+
+- **New fixture `reader/vertical.json`** (rule `reader/vertical`): when an epub declares Japanese vertical text (spine
+  `page-progression-direction="rtl"`, or `writing-mode: vertical-rl` on a chapter's root), which direction a book is
+  shown in, the upright (縦中横) digit runs, and the parse of the per-book choice.
+- **Chapters** (`GET /api/library/books/{id}/chapters/{n}`) may carry `vertical: true` (every chapter of a declaring
+  epub); a missing key is false.
+- **Workspace settings**: the `reader` object gains `writingModes` (`{ "<bookId>": "horizontal" | "vertical" }`,
+  at most 500, written one key at a time by merge patch).
+
 ## #202 — Wiktionary converter and the character-origin record (contract 71)
 
 - **New contract folder `origins/`** with the fixtures `origins.json` (rule `origins/record`: one line of an origins

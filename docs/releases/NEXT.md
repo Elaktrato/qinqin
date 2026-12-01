@@ -10,6 +10,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## New
 
+- **Japanese vertical text (縦書き)** (#150): a Japanese book can be read top to bottom, right to left, as one column
+  that scrolls sideways; Display → **Writing direction**, remembered per book. An epub that declares vertical opens
+  that way. Up to two digits stand upright (縦中横); lookup, ruby, highlights, bookmarks, the reading position and read
+  aloud work as before. Chinese books are unchanged (contract 72).
+
 - **Wiktionary converter** (#202, maintainers): `server/tools/wiktionary` turns kaikki.org extracts of English
   Wiktionary into packs: the character origins for #230 (`han-origins-wiktionary`, CC BY-SA 4.0, generated once the
   owner pins the Chinese extract) and, for local use, a dictionary from any language. The origin record is contract 74.
