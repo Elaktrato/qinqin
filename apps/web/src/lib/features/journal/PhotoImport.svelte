@@ -19,6 +19,8 @@
 		photoReducer,
 		photoToDelete,
 		scaledSize,
+		transcribeErrorView,
+		verticalChoice,
 		type Engine,
 		type PhotoEvent,
 		type PhotoState
@@ -59,6 +61,9 @@
 	const offlineReason = $derived(
 		capabilities ? offlineBlockReason(capabilities.ocr, language) : t('journal.photo.checking')
 	);
+	// Vertical Japanese (#152): the learner says the page is written top to bottom; offline reading only.
+	let vertical = $state(false);
+	const verticalUi = $derived(verticalChoice(language, capabilities?.ocr ?? null));
 	let engine = $state<Engine>('ai');
 	$effect(() => {
 		engine = defaultEngine(aiAvailable);
@@ -217,12 +222,13 @@
 		engine = which;
 		lastEngine = which;
 		dispatch({ type: 'read', engine: which });
+		const asVertical = which === 'offline' && vertical && !verticalUi.disabled;
 		try {
-			const res = await transcribe(ws, id, which);
+			const res = await transcribe(ws, id, which, asVertical ? 'vertical' : undefined);
 			originalText = res.text;
 			dispatch({ type: 'readDone', text: res.text, unreadable: res.unreadable });
 		} catch (err) {
-			dispatch({ type: 'failed', view: aiErrorView(err, 'transcribe') });
+			dispatch({ type: 'failed', view: transcribeErrorView(err, asVertical) });
 		}
 	}
 
@@ -295,6 +301,18 @@
 		{/if}
 		<fieldset>
 			<legend>{t('journal.photo.readWith')}</legend>
+			{#if verticalUi.shown}
+				<label class="vertical">
+					<input
+						type="checkbox"
+						bind:checked={vertical}
+						disabled={verticalUi.disabled}
+						aria-describedby="vertical-note"
+					/>
+					<span>{t('journal.photo.vertical')}</span>
+				</label>
+				<p id="vertical-note" class="hint">{verticalUi.note}</p>
+			{/if}
 			{#if noVision}
 				<p id="ai-novision" class="hint">{noVision}</p>
 			{:else}
@@ -409,6 +427,13 @@
 		object-fit: contain;
 		border: 1px solid color-mix(in srgb, currentColor 25%, transparent);
 		border-radius: 0.4rem;
+	}
+
+	.vertical {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		min-height: 2.75rem;
 	}
 
 	.notice {
