@@ -5,7 +5,7 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## #324 — the shared upload intake (contract 71)
+## #324 — the shared upload intake (contract 72)
 
 - **New contract folder `uploads/`** with the fixture `uploads/intake.json` (rule `uploads/intake`): one intake for
   every upload route (`POST /api/admin/packs`, `/api/admin/dictionaries`, `/api/library/upload`,
@@ -23,6 +23,18 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   `import_unsupported`; zips that break an archive rule are `pack_invalid`, `epub_unreadable`, `backup_invalid` or
   `backup_too_large` with `archive refused (<reason>)` in the message.
 - Book titles and authors never keep bidi marks, overrides or isolates, and a file name is display metadata only.
+## #202 — Wiktionary converter and the character-origin record (contract 71)
+
+- **New contract folder `origins/`** with the fixtures `origins.json` (rule `origins/record`: one line of an origins
+  pack's `origins.jsonl` — `char`, `kind` of eight, optional `components [{char, role, gloss?}]`, `text`; limits;
+  the Wiktionary page link a client shows with every origin) and `convert.json` (rule `origins/convert`: how
+  `server/tools/wiktionary` turns a kaikki.org extract line into a record).
+- **Pack type `origins`, format `origins-jsonl`** are named by the contract; #230 registers them. The generated pack
+  `han-origins-wiktionary` is absent until the owner pins the kaikki.org Chinese extract and runs the tool.
+- The tool also converts any pinned extract to a dictionary pack in the existing `json` format (not bundled).
+- No route, no stored data, no client behaviour yet: Go `internal/origins` reads and writes the record, web
+  `lib/origins/origin.ts` decodes it.
+
 ## #308 — search own content (contract 70)
 
 - Renumbered on merge: built as 68; #70 took 68 and #307 69.

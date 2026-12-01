@@ -1,0 +1,11 @@
+{
+  "id": "han-origins-wiktionary",
+  "name": "Wiktionary character origins",
+  "version": "2026-11-29",
+  "type": "origins",
+  "language": "zh",
+  "format": "origins-jsonl",
+  "license": "CC BY-SA 4.0",
+  "attribution": "Wiktionary contributors (https://en.wiktionary.org), Chinese entries; extracted by kaikki.org (https://kaikki.org/dictionary/) with wiktextract, extract of 2026-11-29",
+  "notice": "Character origins from the \"Glyph origin\" sections of the Chinese entries of [Wiktionary](https://en.wiktionary.org), written by Wiktionary's contributors and shared under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). They were taken from the [kaikki.org](https://kaikki.org/dictionary/) extract of 2026-11-29, made with [wiktextract](https://github.com/tatuylonen/wiktextract). Each origin links to its Wiktionary page, where its authors are listed in the page history. This derived data is shared under the same licence.\n\nqinqin picked each explanation paragraph and its component breakdown with a program: a long explanation is shortened, the historical forms are left out, and the result may contain errors."
+}

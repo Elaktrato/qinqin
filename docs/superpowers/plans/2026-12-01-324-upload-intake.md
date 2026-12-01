@@ -2,7 +2,7 @@
 
 Issue #324 (tracker #331; formerly v0.11.0, folded into v0.10.0). The issue has no owner-decision comment; the
 folded-in plan `2026-11-27-v0.11.0-plan.md` §2 sets the rules: **new uploads use the shared intake, security fixes
-come with a regression test, and when in doubt the more private and more secure option wins.** Contract **71**
+come with a regression test, and when in doubt the more private and more secure option wins.** Contract **72**
 (the orchestrator renumbers).
 
 ## Inputs read
@@ -102,7 +102,7 @@ default-src 'none'; sandbox`, its type from the server's own record.
    CLI sources) too.
 8. Fuzz targets for every parser; run each, fix what they find, each fix with its regression test.
 9. File-response headers.
-10. Contract 71 `uploads/` (README, `intake.json`), Go and web contract tests, `upload_timeout` in the web's error
+10. Contract 72 `uploads/` (README, `intake.json`), Go and web contract tests, `upload_timeout` in the web's error
     map with en/de/ja and the reviews, ContractVersion, CHANGELOG.
 11. Wiki (admin page "Upload limits"), `docs/releases/NEXT.md`, the nightly fuzz workflow.
 
@@ -184,7 +184,7 @@ default-src 'none'; sandbox`, its type from the server's own record.
 - Bidi (`7d538c16`, found while testing display names): `library.Store.Create` and the text import's titles drop bidi
   controls; tests first. (The epub and text import fuzz targets landed in this commit by mistake.)
 - Task 8 (`60787510`): fuzz targets for every parser.
-- Task 10 (`40a781aa`, `31028c27`, later `a41f5f94`): contract 71, wiki, web test, i18n.
+- Task 10 (`40a781aa`, `31028c27`, later `a41f5f94`): contract 71, renumbered 72 on the second merge, wiki, web test, i18n.
 - Task 9 (`dbc0e299`): file headers, assertions added first and seen failing.
 - Task 11 (`532e4f03`): `scripts/fuzz.sh`, `.github/workflows/fuzz.yml`.
 
