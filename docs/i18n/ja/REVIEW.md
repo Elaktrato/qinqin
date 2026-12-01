@@ -504,3 +504,19 @@ The 57 new keys of translation exercises (`practice.translation.*`, `activity.so
   (R1: no colon after a full sentence), `drill.gradeLabel` 「できましたか？」 (R1: pairs with できた／まだ), `privacy` with
   出題文 (R1), `source.ai` 「AI作成の文」 (R1), `corrections` 「添削結果」 (R2).
 - Glossary: the rows R2 proposed (翻訳練習, 訳例, 出題文, 原文, できた／まだ).
+
+## Storage overview (2026-12-01, #310)
+
+The 67 new keys of the storage overview (`admin.storage.*`, `settings.admin.storage`, two audit actions), read by two
+native-Japanese teacher agents (R1, R2). Applied:
+
+- Agreed by both: `actionError` 「操作に失敗しました。もう一度お試しください。」 (the binding decision), `clearConfirm` with
+  AIキー, `usersHint` names each user's share (R2's 計算した), `pack.local` インポート済み, `files` and `scan.files` with
+  the noun before the counter (ファイル#件, R2; `scan.files` is now a plural over the raw count with 合計{size}),
+  `databaseFiles` 「データベースファイル：{file}、先行書き込みログ（WAL）：{wal}」, `intro` (R2's 使用量の内訳).
+- One reviewer: `backupsHint` (R1: who restores), no さん after a username in `clearConfirm`/`cleared` (R2: admin text,
+  as the audit lines), `scan.failed` (R2's polite form), `pruned` 「古いコピー#件（{size}）を削除しました。」 and `took`
+  「計測に{seconds}秒かかりました。」 (R2).
+- Not applied: R1's ダウンロード用パッケージ (R2 keeps the glossary's ダウンロードパッケージ); R2's アンインストール済み for
+  `pack.notInstalled` (a folder can also be left by a failed install; 未インストール says what is true either way).
+- Glossary: a section 「Storage overview (#310)」.

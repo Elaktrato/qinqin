@@ -42,7 +42,7 @@
 	"admin.storage.refresh": "Button: re-scan the disk now.",
 	"admin.storage.rows": "Rows of a database table.",
 	"admin.storage.scan.done": "{when} is a formatted date and time.",
-	"admin.storage.scan.files": "{files} is a formatted number, {size} a formatted size such as \"52 MB\".",
+	"admin.storage.scan.files": "{count} is the number of files seen so far, {size} a formatted size such as \"52 MB\".",
 	"admin.storage.showAll": "{count} is the number of user accounts (always more than 20).",
 	"admin.storage.title": "Heading of the admin page that shows disk usage.",
 	"admin.storage.took": "{seconds} is a formatted number.",

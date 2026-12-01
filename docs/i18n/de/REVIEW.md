@@ -514,3 +514,18 @@ The 57 new keys of translation exercises (`practice.translation.*`, `activity.so
   heading, so the imperative „Übersetze diesen Satz“).
 - R1 only: `source.courseLine` „Aus dem Kurs „{course}““ (an English title in quotes).
 - Glossary: model translation = „Musterübersetzung“; the self-grade pair „Hatte ich richtig“ / „Noch nicht“.
+
+## Storage overview (2026-12-01, #310)
+
+The 67 new keys of the storage overview (`admin.storage.*`, `settings.admin.storage`, two audit actions), read by two
+native-German teacher agents (R1, R2). Applied:
+
+- Agreed by both: `admin.audit.action.safetyExportsPruned` (R1's relative clause „…, die vor einer Wiederherstellung
+  angelegt wurden“: „vor“ attached to „entfernt“), `actionError` (not the spoken „geklappt“: „Das ist
+  fehlgeschlagen.“, R2), `backupsHint` (R1's form: „dieser Person“ had no referent), `clearConfirm` (KI-Schlüssel; R2's
+  form), `largest` „Größte Einzelposten“ („Eintrag“ is reserved), `usersHint` (one clause, R2), `group.userData`
+  „Benutzerdaten“.
+- `scan.files` (both nits): „1 Dateien“ is fixed at the source: the English, German and Japanese messages are now
+  plurals over the raw count (`{count}`), German with R2's „bisher # Dateien mit {size}“.
+- Glossary: a section „Storage overview (#310)“.
+- Not applied: none.

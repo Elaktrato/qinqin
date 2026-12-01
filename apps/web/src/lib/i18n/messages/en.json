@@ -458,7 +458,7 @@
 	"admin.storage.scan.database": "Measuring the database…",
 	"admin.storage.scan.done": "Measured {when}.",
 	"admin.storage.scan.failed": "The last measurement failed. Try again, or check the server log.",
-	"admin.storage.scan.files": "Measuring… {files} files, {size} so far.",
+	"admin.storage.scan.files": "{count, plural, one {Measuring… # file, {size} so far.} other {Measuring… # files, {size} so far.}}",
 	"admin.storage.scan.none": "Not measured yet.",
 	"admin.storage.showAll": "Show all {count} people",
 	"admin.storage.tables": "Largest tables",

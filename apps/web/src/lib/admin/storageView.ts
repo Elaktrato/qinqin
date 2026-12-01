@@ -86,7 +86,7 @@ export function scanLine(a: StorageAnswer): string {
 	const s = a.scan;
 	if (s.running) {
 		if (s.progress?.phase === 'database') return t('admin.storage.scan.database');
-		return t('admin.storage.scan.files', { files: formatNumber(s.progress?.files ?? 0), size: formatSize(s.progress?.bytes ?? 0) });
+		return t('admin.storage.scan.files', { count: s.progress?.files ?? 0, size: formatSize(s.progress?.bytes ?? 0) });
 	}
 	if (s.failed) return t('admin.storage.scan.failed');
 	if (!a.report) return t('admin.storage.scan.none');
