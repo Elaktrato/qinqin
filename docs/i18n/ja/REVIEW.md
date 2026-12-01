@@ -486,3 +486,14 @@ decisions):
   dictation row now says the pad's own text uses 書く and only the card's action stays 入力 (Tanaka).
 - Not applied: nothing else was raised; the reviewers' prompts listed the strings by context without their key names
   (a quoting slip), which the answers map back unambiguously.
+
+## Vertical Japanese in the photo import (2026-12-01, #152)
+
+The 3 new keys `journal.photo.vertical`, `journal.photo.verticalNote`, `journal.photo.verticalMissing` and the changed
+`journal.credit.tesseract` (adds `jpn_vert`), read by two native-Japanese teacher agents (A, B). Both: OK for
+`journal.photo.vertical` (縦書きの日本語) and the credit. Applied (builder's decisions):
+
+- `journal.photo.verticalNote` (both: 選びます fits picking an option, not a checkbox): 「…読み取るときにチェックを入れます。」
+  (B's form; A suggested 使います). Kept 「上から下へ、右から左へ」 (B: fine; A would drop the first へ).
+- `journal.photo.verticalMissing` (both: 「縦書きの日本語のモデル」 stacks の): 「縦書き日本語用のモデルがありません。」 (B's form;
+  A suggested 縦書き日本語のモデル).

@@ -497,3 +497,18 @@ decisions):
   („Schreib das Zeichen …“, Becker).
 - Not applied: Becker's nits on `search.draw.intro` („spielt keine Rolle“; Wolf: „egal“ suits du) and
   `search.handwriting.noMatch` („Versuch, …“; Wolf: OK as is).
+
+## Vertical Japanese in the photo import (2026-12-01, #152)
+
+The 3 new keys `journal.photo.vertical`, `journal.photo.verticalNote`, `journal.photo.verticalMissing` and the changed
+`journal.credit.tesseract` (adds `jpn_vert`), read by two native-German teacher agents (A, B). Applied (builder's
+decisions):
+
+- `journal.photo.vertical` (B; A: OK): „Senkrecht geschriebenes Japanisch“ — the writing is vertical, not the language.
+- `journal.photo.verticalNote` (B; A: OK): „… kommt mit beiden Schreibrichtungen zurecht.“ — bare „Richtungen“ could
+  read as top-down and right-left.
+- `journal.photo.verticalMissing` (both: „Lies das Foto mit KI“ is off): „Dieser Server hat kein Modell für senkrecht
+  geschriebenes Japanisch. Lass die Seite mit KI lesen oder tippe den Eintrag selbst ab.“ (A's „Lass … lesen“, B's
+  „die Seite“).
+- `journal.credit.tesseract` (both; B optional): „…; es wird nichts weitergegeben.“ instead of the word-for-word
+  „nichts wird irgendwohin gesendet“.
