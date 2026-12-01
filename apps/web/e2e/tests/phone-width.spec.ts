@@ -84,6 +84,7 @@ test('every main page fits a 360 px phone', async ({ page, learner }) => {
 		'/practice/counters',
 		'/practice/counter-readings',
 		'/practice/look-alikes',
+		'/practice/translation/new',
 		'/stats',
 		'/stats/week',
 		'/stats/characters',
