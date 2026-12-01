@@ -5,6 +5,15 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #328 — secrets at rest: token lifetime from the server (contract 88)
+
+- **Personal access tokens (`auth/tokens.json`)**: `expiresInDays` may be absent or `null` on
+  `POST /api/account/tokens`; the token then lives the server's default, 90 days unless the operator set
+  `QINQIN_TOKEN_DAYS` (owner decision). The longest lifetime is 365 days unless the operator lowered it
+  (`QINQIN_TOKEN_MAX_DAYS`); a longer request is `422 invalid_token_request` naming the limit. `GET
+  /api/account/tokens` adds `defaultDays` and `maxDays`: offer lifetimes up to `maxDays`, preselect `defaultDays`,
+  and flag a live token that expires within 7 days. New case `create_default`.
+
 ## #373 — more from OpenJLPT: word sentences, grammar tags, short meanings (contract 81)
 
 - **Sense display (`senses/`)**: a new class **`short`**. A sense tagged `short` (a `glosses-json` dictionary's line)

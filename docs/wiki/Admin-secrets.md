@@ -83,7 +83,7 @@ To change the secret:
    It opens every value with the old secret and seals it with the new one, and checks every value already sealed with
    the new one. If anything opens with neither (a wrong old secret, a value from another server), **nothing is
    changed**, and the answer names the values and how many. Run it again with the right old secret, or clear those
-   values in the app (users enter the key again, the administrator the mail password) first.
+   values first (`qinqin secret forget-unreadable`, [below](#restoring-with-a-different-qinqin_secret)).
 3. Set `QINQIN_SECRET` to the new value in your stack and restart. Remove `QINQIN_SECRET_PREVIOUS`.
 
 The older way still works: set both variables and restart once; `serve` re-seals what the previous secret sealed at
@@ -107,7 +107,11 @@ If the secret of the server that made a backup is lost, the restore still works,
 - `serve` logs `secrets: N sealed values were sealed with a secret this server does not have` and `qinqin secret
   status` lists them as unreadable.
 - Users see their AI keys as "enter it again"; the administrator enters the SMTP password and the off-site backup
-  credential again; the web push key is made new, so browsers subscribe again on their next visit.
+  credential again. Web push reminders stop: the push key cannot be read.
+- `qinqin secret forget-unreadable` clears what can be entered again, in one transaction: it deletes the unreadable AI
+  keys and push key (with every push subscription made for it: people turn push notifications on again in Settings, which
+  subscribes their browser to the new key), and empties the SMTP password and the off-site credential. It
+  never removes an authenticator: it names those users instead.
 - **Users with an authenticator cannot pass the second step with it**: they sign in with a recovery code (hashed, so
   unaffected), or an administrator resets their two-step sign-in (Settings → Admin → Users).
 - Passwords, sessions and access tokens are hashes and keep working; see

@@ -38,6 +38,7 @@
 - [Storage overview](Admin-storage)
 - [Metrics (Prometheus)](Admin-metrics)
 - [Environment variables](Admin-environment-variables)
+- [Secrets at rest](Admin-secrets)
 - [Users and registration](Admin-users-and-registration)
 - [Email and security](Admin-email-and-security)
 - [Proxy and rate limiting](Admin-proxy-and-rate-limiting)
