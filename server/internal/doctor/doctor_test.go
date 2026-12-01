@@ -67,6 +67,13 @@ func (in *instance) exec(q string, args ...any) {
 
 func (in *instance) run() *doctor.Report {
 	in.t.Helper()
+	r := in.runRaw()
+	checkAgainstContract(in.t, r)
+	return r
+}
+
+func (in *instance) runRaw() *doctor.Report {
+	in.t.Helper()
 	return doctor.Run(context.Background(), doctor.Env{DB: in.db, DataDir: in.dir, Roots: in.root,
 		Getenv: func(k string) string { return in.env[k] }, Now: func() time.Time { return in.now }, Mode: in.mode, Request: in.req,
 		DiskOf: func(string) *storage.Disk { d := in.disk; return &d }})

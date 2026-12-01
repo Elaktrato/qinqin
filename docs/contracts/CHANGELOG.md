@@ -5,6 +5,18 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #309 — health checks, `qinqin doctor` (contract 74)
+
+- **New folder `health/`** (README, fixture `report.json`): the 21 checks in report order with every code and its level,
+  the finding (`check`, `code`, `level`, `params`, `message`, `fix` with `command`, `settings`, `repair`), the modes
+  (`full` for the command line, `quick` for the web) and the three safe repairs.
+- **New routes** (administrators; anonymous 401, non-admin 403; never a token; never cached offline):
+  `GET /api/admin/health` (the quick checks with the request's view, and the repairs running) and `POST
+  /api/admin/health/repair` (`checkpoint`, `rebuildPackages`, `reindexSearch`; audited `health_repair`).
+- **New error code** `repair_running` (409).
+- **New command** `qinqin doctor` (`--json` prints a report of this contract).
+- Nothing stored: a report is computed on request.
+
 ## #310 — storage overview (contract 73)
 
 - **New folder `storage/`** (README, fixture `storage.json`): the twelve categories of the data directory, the

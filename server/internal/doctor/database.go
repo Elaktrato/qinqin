@@ -25,21 +25,13 @@ func checkDatabase(ctx context.Context, env Env, r *Report) {
 		pragma, name = "quick_check", "quick_check"
 	}
 	check(r, CheckDBIntegrity, "The database passed SQLite's "+name+".", map[string]any{"pragma": name}, func(c *collector) error {
-		rows, err := env.DB.QueryContext(ctx, `PRAGMA `+pragma+`(20)`)
+		msgs, err := pragmaLines(ctx, env, pragma)
 		if err != nil {
-			return err
-		}
-		defer rows.Close()
-		var msgs []string
-		for rows.Next() {
-			var m string
-			if err := rows.Scan(&m); err != nil {
+			// A damaged page can stop the pragma itself: that is its answer.
+			if !corrupt(err) {
 				return err
 			}
-			msgs = append(msgs, m)
-		}
-		if err := rows.Err(); err != nil {
-			return err
+			msgs = []string{err.Error()}
 		}
 		if len(msgs) == 1 && msgs[0] == "ok" {
 			return nil
@@ -138,4 +130,29 @@ func checkDatabase(ctx context.Context, env Env, r *Report) {
 		c.add("ok", OK, map[string]any{"bytes": size}, nil, "The write-ahead log is %s.", bytesText(size))
 		return nil
 	})
+}
+
+// pragmaLines reads the rows of a check pragma.
+func pragmaLines(ctx context.Context, env Env, pragma string) ([]string, error) {
+	rows, err := env.DB.QueryContext(ctx, `PRAGMA `+pragma+`(20)`)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var msgs []string
+	for rows.Next() {
+		var m string
+		if err := rows.Scan(&m); err != nil {
+			return nil, err
+		}
+		msgs = append(msgs, m)
+	}
+	return msgs, rows.Err()
+}
+
+// corrupt reports SQLite's errors for a damaged file (SQLITE_CORRUPT,
+// SQLITE_NOTADB).
+func corrupt(err error) bool {
+	m := err.Error()
+	return strings.Contains(m, "malformed") || strings.Contains(m, "corrupt") || strings.Contains(m, "not a database")
 }
