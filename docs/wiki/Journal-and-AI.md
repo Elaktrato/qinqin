@@ -56,7 +56,7 @@ The partner always answers in the workspace's language and script; a reply mostl
 Choose a photo of a handwritten or printed page (JPEG, PNG or WebP, up to 10 MiB and 25 megapixels). On the server it is stripped of metadata including GPS, rotated upright and shrunk, and kept only while the draft is open. Then:
 
 - **Read with AI** sends it to your provider ("Sends this photo to your AI provider with your own key"). A model that cannot read photos makes this unavailable ("<model> can't read photos") and the page offers **Read offline instead**.
-- **Read offline** runs Tesseract on the server and sends the photo nowhere else ("Runs on the server; the photo goes nowhere else"). It reads Chinese (simplified and traditional), Japanese and Latin-script languages; vertical Japanese is read poorly. Other languages have no offline model, and a server without Tesseract shows it as "not installed on this server".
+- **Read offline** runs Tesseract on the server and sends the photo nowhere else ("Runs on the server; the photo goes nowhere else"). It reads Chinese (simplified and traditional), Japanese and Latin-script languages. For a Japanese page written top to bottom, tick **Vertical Japanese** first ("For reading offline a page written top to bottom, right to left"): the server then reads it with its vertical model, one line per column from right to left. The direction is never guessed; Read with AI handles both directions without the box. A server without the vertical model shows the box unavailable ("This server has no model for vertical Japanese. Read it with AI, or type the entry yourself."). Other languages have no offline model, and a server without Tesseract shows it as "not installed on this server".
 
 There is no automatic fallback between the two. The transcription is a draft: check it against the photo (**Show photo**), edit it and **Save as entry**, or **Discard**. The photo is deleted when you save or discard the draft; a draft forgotten for about an hour expires (your text is kept and can still be saved).
 
@@ -149,11 +149,11 @@ Back up `QINQIN_SECRET` separately from `/data`; it is never written there, and 
 
 ### Offline OCR
 
-The published image bundles Tesseract 5 with the Chinese Simplified and Traditional, Japanese and English standard models (`chi_sim`, `chi_tra`, `jpn`, `eng`). Chinese uses `chi_sim+chi_tra`, Japanese `jpn` and the Latin-script workspace languages `eng`; other languages have no offline reading. The Alpine packages ship no vertical Japanese model (`jpn_vert`).
+The published image bundles Tesseract 5 with the Chinese Simplified and Traditional, Japanese and English standard models (`chi_sim`, `chi_tra`, `jpn`, `eng`). Chinese uses `chi_sim+chi_tra`, Japanese `jpn` and the Latin-script workspace languages `eng`; other languages have no offline reading. The image adds the vertical Japanese model `jpn_vert` from tessdata 4.1.0 (Apache-2.0, 3 MB), used when the learner ticks **Vertical Japanese** ([details](Admin-AI-and-OCR#offline-photo-reading-ocr)).
 
 - Tesseract runs with fixed arguments and no shell, 60 seconds at most per photo, at most 2 processes at once server-wide (a third request waits 5 seconds, then gets "busy"), and at most 60 offline reads per user and hour.
 - Without the `tesseract` binary the server starts and logs `offline OCR: not available (tesseract not found)`, and the page shows **Read offline** as unavailable. That is normal in local development unless you install `tesseract` and the models yourself. `QINQIN_TESSERACT` points to another binary; `TESSDATA_PREFIX` is passed through.
-- The OCR packages add about 193 MB to the image; the standard models were chosen over the smaller `tessdata_fast` ones for accuracy on handwriting and small print. Build with `docker build --build-arg WITH_OCR=0 .` to leave them out: offline reading then shows as unavailable and AI reading is unaffected. See [Deploying](Admin-deploying).
+- The OCR packages and `jpn_vert` add about 196 MB to the image; the standard models were chosen over the smaller `tessdata_fast` ones for accuracy on handwriting and small print. Build with `docker build --build-arg WITH_OCR=0 .` to leave them out: offline reading then shows as unavailable and AI reading is unaffected. See [Deploying](Admin-deploying).
 
 ### Photo routes
 
@@ -165,6 +165,6 @@ All need a bearer token; a foreign workspace or photo is a 404.
 | `GET /api/journal/photos/{id}` | the stored JPEG (`no-store`) |
 | `PUT /api/journal/photos/{id}/keepalive` | 204; keeps an open draft's photo alive |
 | `DELETE /api/journal/photos/{id}` | 204 |
-| `POST /api/journal/transcribe` | `{workspaceId, photoId, engine: "ai"\|"offline"}` → `{text, engine, unreadable}`. `ai` sends the stored photo to the provider with the user's key (it counts toward the 30 calls per hour); `offline` runs Tesseract. Neither stores anything beyond refreshing the photo's last-seen time. 409 `ocr_language_missing` or `ocr_unavailable`, 503 `busy`, 429 `rate_limited` |
+| `POST /api/journal/transcribe` | `{workspaceId, photoId, engine: "ai"\|"offline", layout?: "horizontal"\|"vertical"}` → `{text, engine, unreadable}`. `ai` sends the stored photo to the provider with the user's key (it counts toward the 30 calls per hour); `offline` runs Tesseract, with `jpn_vert` for `layout: "vertical"` (offline in a Japanese workspace only, else 400 `bad_request`; 409 `ocr_language_missing` without the model). Neither stores anything beyond refreshing the photo's last-seen time. 409 `ocr_language_missing` or `ocr_unavailable`, 503 `busy`, 429 `rate_limited` |
 
 A photo is deleted when its draft is saved or discarded, when its workspace is deleted, and by a janitor (at startup and every 15 minutes) when it was not seen for an hour or is over 24 hours old. The janitor also removes files without a row and rows without a file. Every route: [API routes](API-Routes).

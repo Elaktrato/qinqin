@@ -29,6 +29,10 @@ const (
 	// docs/contracts/courses/) for one language. It builds no data package:
 	// the server fills its units with words and serves the filled course.
 	TypeCourse = "course"
+	// TypeOrigins is a character origins pack (#230): one record per Han
+	// character, how its shape came about (docs/contracts/origins/). It
+	// builds no data package: the server serves an entry's origin.
+	TypeOrigins = "origins"
 	// TypeTheme is a colour theme pack; it states no language.
 	TypeTheme = "theme"
 	// TypeFont is a hanzi/kanji font pack; it states no language.
@@ -115,6 +119,7 @@ var All = []Descriptor{
 	{Type: TypeFont, Registry: "font_packs", Languages: None, Uploadable: true, Format: FormatFontSlices},
 	{Type: TypeImages, Registry: "image_packs", Languages: Many, Uploadable: true, Package: "images", Format: FormatImagesSVG},
 	{Type: TypeCourse, Registry: "course_packs", Languages: One, Uploadable: true, Format: FormatCourseJSON},
+	{Type: TypeOrigins, Registry: "origin_packs", Languages: One, Uploadable: true, Format: FormatOriginsJSONL},
 }
 
 // NotLocal is the condition, after a WHERE, that leaves the type's local

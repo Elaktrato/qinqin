@@ -1,0 +1,47 @@
+package textimport
+
+import (
+	"context"
+	"testing"
+)
+
+// The text import's readers (#324): encodings, plain text, srt, vtt, ass,
+// epub and HTML articles. Nothing panics; what is read has chapters.
+
+var fuzzNames = []string{"", "a.txt", "a.srt", "a.vtt", "a.ass", "a.epub", "a.md"}
+
+func FuzzImportFile(f *testing.F) {
+	f.Add([]byte("第一章 朝\n今日は雨です。\n"), uint8(1))
+	f.Add([]byte("1\n00:00:01,000 --> 00:00:02,000\n你好\n\n2\n00:00:03,000 --> 00:00:04,000\n<i>再见</i>\n"), uint8(2))
+	f.Add([]byte("WEBVTT\n\n00:01.000 --> 00:02.000 align:start\n<v Bob>你好</v>\n"), uint8(3))
+	f.Add([]byte("[Script Info]\nScriptType: v4.00+\n[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\nDialogue: 0,0:00:01.00,0:00:02.00,Default,,0,0,0,,{\\i1}你好\\N世界\n"), uint8(4))
+	f.Add([]byte("\xff\xfe\x60\x4f\x7d\x59"), uint8(1))
+	f.Add([]byte{0x82, 0xb1, 0x82, 0xf1, 0x82, 0xc9, 0x82, 0xbf, 0x82, 0xcd}, uint8(0))
+	f.Fuzz(func(t *testing.T, data []byte, which uint8) {
+		name := fuzzNames[int(which)%len(fuzzNames)]
+		for _, lang := range []string{"zh", "ja"} {
+			r, err := (Importer{}).Import(context.Background(), Input{Kind: KindFile, Filename: name, Data: data, WorkspaceLanguage: lang})
+			if err == nil && len(r.Chapters) == 0 {
+				t.Fatalf("read %q without chapters", name)
+			}
+		}
+	})
+}
+
+func FuzzArticle(f *testing.F) {
+	f.Add([]byte(`<html><head><title>T</title></head><body><nav>x</nav><article><h1>标题</h1><p>你好。</p></article></body></html>`), "text/html; charset=utf-8")
+	f.Add([]byte(`<meta charset="shift_jis"><p>`+"\x82\xb1\x82\xf1"+`</p>`), "text/html")
+	f.Fuzz(func(t *testing.T, data []byte, ctype string) {
+		article(data, ctype)
+	})
+}
+
+func FuzzDecode(f *testing.F) {
+	f.Add([]byte("你好"), "zh")
+	f.Add([]byte{0xc4, 0xe3, 0xba, 0xc3}, "zh")
+	f.Add([]byte{0xa7, 0x41, 0xa6, 0x6e}, "zh")
+	f.Add([]byte{0xa4, 0xb3, 0xa4, 0xf3}, "ja")
+	f.Fuzz(func(t *testing.T, data []byte, lang string) {
+		decode(data, lang)
+	})
+}

@@ -111,6 +111,13 @@ describe('classify: spec table', () => {
 		}
 	});
 
+	it('character origins are never cached offline (#230, decision: bypass; offline the section is absent)', () => {
+		for (const url of ['/api/entries/12/origin', '/api/origin-packs']) {
+			expect(kind(url), url).toBe('bypass');
+			expect(kind(url, { auth: false }), url).toBe('bypass');
+		}
+	});
+
 	it('stroke files are a server route now and stay hanzi; the stroke pack list is bypass', () => {
 		expect(routes.some((r) => r.pattern === 'GET /hanzi/{file}' && r.access === 'public')).toBe(true);
 		expect(kind('/hanzi/U597D.json', { auth: false })).toBe('hanzi');

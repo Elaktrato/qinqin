@@ -45,7 +45,7 @@ func xhtml(body string) string {
 }
 
 // buildZip writes the named files into an in-memory zip.
-func buildZip(t *testing.T, files map[string]string, order []string) []byte {
+func buildZip(t testing.TB, files map[string]string, order []string) []byte {
 	t.Helper()
 	var buf bytes.Buffer
 	zw := zip.NewWriter(&buf)
@@ -64,7 +64,7 @@ func buildZip(t *testing.T, files map[string]string, order []string) []byte {
 	return buf.Bytes()
 }
 
-func buildEpub(t *testing.T, lang string, chapters map[string]string, manifestOrder, spine []string) []byte {
+func buildEpub(t testing.TB, lang string, chapters map[string]string, manifestOrder, spine []string) []byte {
 	t.Helper()
 	files := map[string]string{
 		"META-INF/container.xml": containerXML,

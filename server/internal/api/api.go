@@ -331,6 +331,7 @@ const (
 	// and its group admins (with an access class "group-admin").
 )
 
+
 // routes is the whole route table.
 func (s *server) routes() []route {
 	return []route{
@@ -438,6 +439,8 @@ func (s *server) routes() []route {
 		{"GET /api/entries/{id}/compounds", s.handleEntryCompounds, accUser, nil, noTok, ownServer},
 		// The listening card's homophones (#135): signed in, like the compounds; no tokens.
 		{"GET /api/entries/{id}/homophones", s.handleEntryHomophones, accUser, nil, noTok, ownServer},
+		// The character origin (#230): signed in, like the word map's compounds; no tokens.
+		{"GET /api/entries/{id}/origin", s.handleEntryOrigin, accUser, nil, noTok, ownServer},
 		{"POST /api/entries/bases", s.handleEntryBases, accUser, nil, tokReadGlobal, ownServer},
 		// The conjugation trainer (#178): its words and their forms; no tokens.
 		{"POST /api/drills/conjugation/words", s.handleConjugationWords, accUser, nil, noTok, ownServer},
@@ -486,6 +489,7 @@ func (s *server) routes() []route {
 		{"GET /api/frequency-packs", s.handleListFrequencyPacks, accPublic, nil, tokReadGlobal, ownServer},
 		{"GET /api/component-packs", s.handleListComponentPacks, accPublic, nil, tokReadGlobal, ownServer},
 		{"GET /api/lemma-packs", s.handleListLemmaPacks, accPublic, nil, tokReadGlobal, ownServer},
+		{"GET /api/origin-packs", s.handleListOriginPacks, accPublic, nil, noTok, ownServer},
 		{"GET /api/frequency-packs/{id}/top", s.handleFrequencyTop, accUser, nil, noTok, ownServer},
 		{"GET /api/grammar", s.handleListGrammar, accPublic, nil, tokReadGlobal, ownServer},
 		{"GET /api/grammar/{pack}/{lesson}", s.handleGrammarLesson, accPublic, nil, tokReadGlobal, ownServer},

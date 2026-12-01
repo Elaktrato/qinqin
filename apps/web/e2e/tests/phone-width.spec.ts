@@ -8,6 +8,9 @@
 // Yomitan dictionary's structured content are checked in yomitan.spec.ts, on
 // its own server (#299).
 
+import { readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import type { Page } from '@playwright/test';
 import { expect, test } from '../support/fixtures';
 import { PHONE, expectNoSidewaysScroll, sidewaysOverflow } from '../support/layout';
@@ -127,6 +130,16 @@ test('the search in your own texts fits a 360 px phone: a long title, a long sni
 	await check(page, path);
 	await expect(page.getByTestId('own-results').locator('mark').first()).toBeVisible();
 	await expectNoSidewaysScroll(page, `${path} own results`);
+});
+
+test('a character origin fits a 360 px phone: a long gloss and a long word in its text (#230)', async ({ page, learner }) => {
+	const id = await learner.entryId('zh', '好');
+	const path = `/entry/${id}`;
+	await check(page, path);
+	const origin = page.getByTestId('origin');
+	await expect(origin).toBeVisible();
+	await expect(origin.getByRole('link', { name: 'Wiktionary' })).toHaveAttribute('href', 'https://en.wiktionary.org/wiki/%E5%A5%BD#Chinese');
+	await expectNoSidewaysScroll(page, `${path} origin`);
 });
 
 test('the tone-pair drill fits a 360 px phone (#180)', async ({ page, learner }) => {
@@ -467,6 +480,24 @@ test('a reviewed journal entry and a conversation with follow-up questions fit a
 		await expectNoSidewaysScroll(page, `/journal/e/${id} (correction sheet)`);
 	});
 	await check(page, `/journal/talk/${c.id}`);
+});
+
+test('the journal photo import with the vertical Japanese choice fits a 360 px phone (#152)', async ({ page, learner }) => {
+	await page.addInitScript((id) => localStorage.setItem('qinqin.workspace', String(id)), learner.workspaces.ja);
+	// The e2e server may or may not find a Tesseract with jpn_vert: the choice is stubbed as installed.
+	await page.route(/\/api\/journal\/capabilities\?/, async (route) => {
+		const response = await route.fetch();
+		const caps = (await response.json()) as { ocr: Record<string, unknown> };
+		await route.fulfill({ response, json: { ...caps, ocr: { ...caps.ocr, available: true, languageReady: true, verticalReady: true } } });
+	});
+	await open(page, '/journal/photo');
+	const photo = readFileSync(join(dirname(fileURLToPath(import.meta.url)), '../../../../server/internal/journal/testdata/vertical-ja.jpg'));
+	await page.getByLabel(msg('journal.photo.choose')).setInputFiles({ name: 'page.jpg', mimeType: 'image/jpeg', buffer: photo });
+	await expect(page.getByRole('checkbox', { name: msg('journal.photo.vertical') })).toBeVisible();
+	await expectNoSidewaysScroll(page, '/journal/photo (vertical Japanese choice)');
+	// Leave nothing behind for the next test: discard the uploaded draft.
+	page.once('dialog', (d) => void d.accept());
+	await page.getByRole('button', { name: msg('journal.photo.discardPhoto') }).click();
 });
 
 test.describe('signed out', () => {

@@ -204,7 +204,7 @@ export async function build({ out = join(extRoot, 'dist'), version } = {}) {
 	const stage = join(out, '.stage');
 	clearOutputs(out);
 	mkdirSync(stage, { recursive: true });
-	// The frame and options pages (ES modules, hashed assets under assets/).
+	// The frame, options and toolbar panel pages (ES modules, hashed assets under assets/).
 	await vite.build({
 		...common(svelte),
 		build: {
@@ -213,7 +213,7 @@ export async function build({ out = join(extRoot, 'dist'), version } = {}) {
 			target: 'es2022',
 			modulePreload: false,
 			rollupOptions: {
-				input: { frame: join(extRoot, 'frame.html'), options: join(extRoot, 'options.html') },
+				input: { frame: join(extRoot, 'frame.html'), options: join(extRoot, 'options.html'), popup: join(extRoot, 'popup.html') },
 				output: { assetFileNames: 'assets/[hash][extname]', chunkFileNames: 'assets/[hash].js', entryFileNames: 'assets/[name]-[hash].js' }
 			}
 		}

@@ -42,6 +42,39 @@ func OCRLanguages(workspaceLang string) string {
 	return ""
 }
 
+// The layouts of a photo's text the learner can name (#152). Horizontal is
+// the default (also ""); vertical is Japanese only: tategaki, top to bottom
+// and right to left.
+const (
+	LayoutHorizontal = "horizontal"
+	LayoutVertical   = "vertical"
+)
+
+// ValidLayout reports whether a transcribe request may name layout for a
+// workspace language: "" and "horizontal" always, "vertical" for Japanese.
+func ValidLayout(workspaceLang, layout string) bool {
+	switch layout {
+	case "", LayoutHorizontal:
+		return true
+	case LayoutVertical:
+		return workspaceLang == "ja"
+	}
+	return false
+}
+
+// OCRModels returns the Tesseract models for a workspace language and a
+// layout, or "" when there is no offline reading for the pair. A vertical
+// page is read with jpn_vert alone.
+func OCRModels(workspaceLang, layout string) string {
+	if !ValidLayout(workspaceLang, layout) {
+		return ""
+	}
+	if layout == LayoutVertical {
+		return "jpn_vert"
+	}
+	return OCRLanguages(workspaceLang)
+}
+
 const (
 	ocrConcurrency = 2
 	ocrTimeout     = 60 * time.Second

@@ -10,6 +10,8 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+
+	"qinqin/internal/intake"
 )
 
 // ErrInvalidPack reports a pack whose files are missing, malformed, or
@@ -112,6 +114,11 @@ type ZipLimits struct {
 	MaxBytes int64
 }
 
+// intake is lim as the intake's archive limits.
+func (lim ZipLimits) intake() intake.ZipLimits {
+	return intake.ZipLimits{MaxEntries: lim.MaxFiles, MaxEntry: lim.MaxBytes, MaxTotal: lim.MaxBytes, MaxRatio: intake.PackZip.MaxRatio}
+}
+
 // DefaultZipLimits are the limits ExtractZip applies.
 var DefaultZipLimits = ZipLimits{MaxFiles: 2000, MaxBytes: 512 << 20}
 
@@ -129,10 +136,11 @@ func ExtractZip(r io.Reader, dir string) error {
 	return ExtractZipAt(bytes.NewReader(data), int64(len(data)), dir, DefaultZipLimits)
 }
 
-// ExtractZipAt extracts the zip in r into dir. Entry names must be
-// relative and stay inside dir — absolute names and any traversal
-// outside it (zip-slip) are rejected, as are non-regular files such as
-// symlinks. Entry count and the bytes written are capped by lim.
+// ExtractZipAt extracts the zip in r into dir. The archive first passes
+// intake.CheckZip (#324): names relative and clean (no absolute names,
+// traversal, backslashes or drive letters), no duplicates or file/folder
+// clashes, only regular files and folders, no zip bomb. Entry count and
+// the bytes written are capped by lim.
 func ExtractZipAt(r io.ReaderAt, size int64, dir string, lim ZipLimits) error {
 	zr, err := zip.NewReader(r, size)
 	if err != nil {
@@ -140,6 +148,11 @@ func ExtractZipAt(r io.ReaderAt, size int64, dir string, lim ZipLimits) error {
 	}
 	if len(zr.File) > lim.MaxFiles {
 		return fmt.Errorf("%w: zip has more than %d files", ErrInvalidPack, lim.MaxFiles)
+	}
+	// The intake's archive rules (#324) before any member is written:
+	// duplicates, file/folder clashes, unsafe names, links, bombs.
+	if err := intake.CheckZip(zr, size, lim.intake()); err != nil {
+		return fmt.Errorf("%w: %w", ErrInvalidPack, err)
 	}
 	remaining := lim.MaxBytes
 	for _, f := range zr.File {

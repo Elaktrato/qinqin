@@ -516,6 +516,12 @@
 			"owner": "server"
 		},
 		{
+			"pattern": "GET /api/entries/{id}/origin",
+			"access": "user",
+			"token": null,
+			"owner": "server"
+		},
+		{
 			"pattern": "GET /api/events",
 			"access": "user",
 			"token": {
@@ -769,6 +775,12 @@
 				"workspace": "refused"
 			},
 			"owner": "self"
+		},
+		{
+			"pattern": "GET /api/origin-packs",
+			"access": "public",
+			"token": null,
+			"owner": "server"
 		},
 		{
 			"pattern": "GET /api/packages",
