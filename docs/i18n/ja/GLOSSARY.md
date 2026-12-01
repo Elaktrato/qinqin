@@ -337,3 +337,11 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font/licence names stay as they are. Pu
 | Clear / Undo stroke (writing pad) | 消去 / 一画戻す | as the Microsoft IME 手書きパッド |
 | Write by hand (dictation card) | 手書きで入力 | the card's action is 入力; not 手書きカード |
 | write every stroke | 一画も省かずに | not すべての画 (reads as 画（え）); not 最後の画まで (implies an order) |
+
+## Vertical text (#150)
+
+| English | Japanese | Note |
+|---|---|---|
+| Writing direction (reader Display) | 文字列の方向 | as Word; not 文字の向き (rotating single characters), 書字方向 or 組方向 (jargon) |
+| Horizontal / Vertical | 横書き / 縦書き | never 横方向 / 縦方向; no 「（上から下）」 after 縦書き |
+| This book is set vertically | この本は縦書きで組まれています。 | 組む is the publishing word |

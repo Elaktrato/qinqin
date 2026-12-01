@@ -2484,7 +2484,7 @@
 	"reader.display.threshold": "記憶スコア{score}以上の単語を既知語とみなす",
 	"reader.display.vertical": "縦書き",
 	"reader.display.whatScore": "スコアとは？",
-	"reader.display.writing": "文字の向き",
+	"reader.display.writing": "文字列の方向",
 	"reader.editor.close": "ハイライトの編集を閉じる",
 	"reader.editor.colour": "色",
 	"reader.editor.delete": "削除",

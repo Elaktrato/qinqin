@@ -306,3 +306,11 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font names stay as they are.
 | Clear / Undo stroke (writing pad) | Alles löschen / Strich zurücknehmen | not „Leeren“ |
 | Write by hand (dictation card toggle) | Von Hand schreiben | opens the pad; typed input stays „eintippen“ |
 | with your finger, a pen or the mouse | mit dem Finger, einem Stift oder der Maus | |
+
+## Vertical text (#150)
+
+| English | German | Note |
+|---|---|---|
+| Writing direction (reader Display) | Schreibrichtung | |
+| Horizontal / Vertical (top to bottom) | Waagerecht / Senkrecht (von oben nach unten) | keep the pair; if ever changed, both to „Horizontal / Vertikal“ |
+| This book is set vertically | „Dieses Buch ist im Original senkrecht gesetzt.“ | „gesetzt“ (typesetting); „im Original“ keeps it true after switching to Waagerecht |

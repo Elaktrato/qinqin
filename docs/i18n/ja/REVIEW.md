@@ -486,3 +486,14 @@ decisions):
   dictation row now says the pad's own text uses 書く and only the card's action stays 入力 (Tanaka).
 - Not applied: nothing else was raised; the reviewers' prompts listed the strings by context without their key names
   (a quoting slip), which the answers map back unambiguously.
+
+## Vertical text (2026-12-01, #150)
+
+The 4 new keys of the reader's writing direction (`reader.display.writing`, `.horizontal`, `.vertical`,
+`.declaredVertical`), read by two native-Japanese teacher agents ("Sato", "Tanaka"). Applied (builder's decisions):
+
+- `reader.display.writing` (both, should-fix): 「文字列の方向」 (Word's term for 横書き／縦書き); 「文字の向き」 reads as rotating
+  single characters (縦中横, sideways Latin).
+- `horizontal`, `vertical`, `declaredVertical` (both): fine; 縦書き without 「（上から下）」.
+- Glossary: a section 「Vertical text (#150)」.
+- Not applied: Sato's nit 「この本は縦書き用に作られています。」 (Tanaka: 組まれています is the natural publishing phrase).
