@@ -24,6 +24,7 @@ examples of its throttling subset and a test checks that both agree on every cod
 | `mfa-setup.json` | Authenticator setup and confirm (secret and recovery codes shown once) |
 | `reset.json` | Reset link check and use (a login-shaped answer) |
 | `tokens.json` | Personal access tokens: create (the token is shown once), list, revoke one / all, and every refusal of the token gate |
+| `permissions.json` | GENERATED from the route table: the permission table (rule `auth/permissions`, below): every route with its access, the restrictions it accepts, its access token rule and the ownership it enforces |
 | `tokens-routes.json` | GENERATED from the route table: every route an access token may use, its scope and how a workspace-limited token fares (`any`, `query`, `refused`) |
 | `tokens-format.json` | The access token string: prefix, scanner regex, valid and invalid examples, hint, the stored SHA-256 of a fixed test string |
 
@@ -59,6 +60,41 @@ examples of its throttling subset and a test checks that both agree on every cod
   anonymous sign-in step, not a lost session.
 - **403** never means "session gone". A wrong re-entered password is **403 `wrong_password`** so
   the client keeps its token. Branch on the `error` code, not on the message.
+
+## The permission table (`permissions.json`, rule `auth/permissions`, #323)
+Every route the server registers is one row, generated from the route table (`server/internal/api/api.go`,
+`UPDATE_PERMISSIONS_FIXTURE=1`); a route missing from it fails CI. Per row:
+
+- `access` — who may call it: `public` (anyone; a restricted session counts as anonymous), `user` (a full
+  session), `session` (any session, also the restricted ones listed in `allow`: `password_change`,
+  `mfa_enrollment`), `admin` (a full administrator session; anonymous and signed-in non-admins alike get 403
+  `forbidden`), `admin-signed-in` (401 for anonymous, then 403 `forbidden` for non-admins).
+- `token` — `null`: an access token gets 403 `token_not_allowed`; else `{scope, workspace}` as in
+  `tokens-routes.json` (`read` or `write`; `any`, `query` or `refused` for a token limited to one workspace).
+- `owner` — whose data the route reaches and how it is found:
+  - `server`: shared server data or a sign-in flow (dictionaries, packs, reference lists, sign-in); no
+    user's own data.
+  - `self`: the caller's own account or data, found from the session, never from an id in the request.
+  - `object`: an object named by an id in the path that must be the caller's.
+  - `workspace`: the caller's data in a workspace named in the query (`?workspace=`) or the body
+    (`workspaceId`, `workspace`).
+  - `ticket`: the request carries its own single-use credential (a download ticket in the path; a reset,
+    invite or unsubscribe token); no session.
+  - `shared`: another user's object any signed-in user may see by design (profile pictures).
+  - `admin`: server settings or any user's account; administrators only.
+
+**404, never 403, for another user's object or workspace.** An id or workspace that is not the caller's answers
+exactly like one that does not exist (404 `not_found` or `workspace_not_found`), so an answer never confirms that
+someone else's id exists. The same holds for access tokens. Where a request names another user's object inside a
+body field that is checked with others (an own sentence's `source.bookId`), the answer is the field's validation
+error (422), the same as for an id that does not exist.
+
+**Reserved for groups (#313):** `owner` `group` (a group's objects, for its members and its group admins) and
+`access` `group-admin`. A client must treat an unknown value as "not callable by me".
+
+Walked by `server/internal/api/authz_matrix_test.go` (a second user with real objects; every `object` and
+`workspace` route has a probe that names that user's object and must answer 404), together with the access walk
+(`gate_test.go`) and the token walk (`tokengate_test.go`). A new route adds its row in the same change.
 
 ## Restrictions
 `GET /api/auth/me` returns the user object plus `restriction`: `""` (full), `"password_change"`

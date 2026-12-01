@@ -401,8 +401,10 @@ func TestStorageAnswersMatchTheContract(t *testing.T) {
 	if _, err := e.db.Exec(`INSERT INTO dictionaries (pack_id, name, version, license, attribution, updated_at, language) VALUES ('d', 'D', '1', 'x', 'x', 't', 'zh')`); err != nil {
 		t.Fatal(err)
 	}
-	same("running", live(doJSON(t, "GET", e.ts.URL, "/api/admin/storage", e.owner, nil)), fixture("running"))
+	// The users page before any scan: asked first, because GET /api/admin/storage starts the scan and a fast
+	// scan would otherwise already list users.
 	same("usersPage.beforeAScan", live(doJSON(t, "GET", e.ts.URL, "/api/admin/storage/users", e.owner, nil)), fixture("usersPage", "beforeAScan"))
+	same("running", live(doJSON(t, "GET", e.ts.URL, "/api/admin/storage", e.owner, nil)), fixture("running"))
 	e.waitScan(t)
 	same("answer", live(doJSON(t, "GET", e.ts.URL, "/api/admin/storage", e.owner, nil)), fixture("answer"))
 	same("usersPage.answer", live(doJSON(t, "GET", e.ts.URL, "/api/admin/storage/users?offset=0&limit=50", e.owner, nil)), fixture("usersPage", "answer"))
