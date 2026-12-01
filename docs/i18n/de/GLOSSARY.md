@@ -339,3 +339,16 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font names stay as they are.
 | Writing direction (reader Display) | Schreibrichtung | |
 | Horizontal / Vertical (top to bottom) | Waagerecht / Senkrecht (von oben nach unten) | keep the pair; if ever changed, both to „Horizontal / Vertikal“ |
 | This book is set vertically | „Dieses Buch ist im Original senkrecht gesetzt.“ | „gesetzt“ (typesetting); „im Original“ keeps it true after switching to Waagerecht |
+
+## Updates from Settings (#153, #155)
+
+| English | German | Note |
+|---|---|---|
+| update provider (Portainer, Watchtower, host agent) | der Update-Dienst / der Dienst | not „Anbieter“: that is the AI provider on the same Admin pages |
+| apply an update / update by hand | ein Update einspielen / von Hand aktualisieren | |
+| host agent | der Host-Agent; das Agentenverzeichnis | |
+| redeploy (the stack) | den Stack neu bereitstellen | always with its object |
+| release notes | die Versionshinweise | |
+| update log | das Update-Protokoll | |
+| run seed | Seed ausführen | the `qinqin seed` import; der Seed |
+| a deleted administrator (log) | ein gelöschtes Admin-Konto | gender-neutral |

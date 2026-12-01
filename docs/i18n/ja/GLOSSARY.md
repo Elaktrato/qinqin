@@ -374,3 +374,17 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font/licence names stay as they are. Pu
 | Writing direction (reader Display) | 文字列の方向 | as Word; not 文字の向き (rotating single characters), 書字方向 or 組方向 (jargon) |
 | Horizontal / Vertical | 横書き / 縦書き | never 横方向 / 縦方向; no 「（上から下）」 after 縦書き |
 | This book is set vertically | この本は縦書きで組まれています。 | 組む is the publishing word |
+
+## Updates from Settings (#153, #155)
+
+| English | Japanese | Note |
+|---|---|---|
+| update provider | アップデートのプロバイダー | |
+| updates go through X | アップデートはX経由で適用されます | the server hands it off; not 「Xで適用します」 |
+| database migration | データベースのマイグレーション | not 移行 (reads as moving the database) |
+| update log (heading) | アップデート履歴 | the 〜履歴 pattern |
+| run seed / reseed | シードを実行 / シードし直す | |
+| fragments inside （{reason}） | plain or noun forms: アドレスが未設定, 無効なアドレス | never です/ます inside the parentheses |
+| update-log fragments in {rest} | terse noun style: 送信中, 送信済み（…）, 失敗：{reason}, {version}に更新完了 | no 、 inside a fragment: 、 is the separator |
+| Portainer paths | 「Containers」の「qinqin」の「Logs」 | the menu names stay English |
+| audit: the update the admin asked for failed/finished | 要求したアップデートが失敗しました / 完了しました | reads after both 「alice：」 and 「aliceが」 |
