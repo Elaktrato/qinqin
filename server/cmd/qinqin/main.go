@@ -241,6 +241,9 @@ func serve(ctx context.Context, data string, listen func() (net.Listener, error)
 	offsiteJob := offsiteFromEnv(ctx, sqlDB, data, sec, mailSvc, os.Getenv, log.Printf)
 	// After every start-up rotation: values no secret opens (#328).
 	warnUnreadableSecrets(ctx, sqlDB, sec, log.Printf)
+	// Personal access token lifetime; a lowered maximum applies to older tokens.
+	tokens := tokenPolicyFromEnv(os.Getenv, log.Printf)
+	clampTokens(ctx, sqlDB, tokens, log.Printf)
 	// Rule tables changed by another process (`qinqin seed` while serving)
 	// take effect within half a minute (#176).
 	runJanitor(func() { lemmapack.Watch(bg, sqlDB, lemmaWatchEvery, nil) })
@@ -340,7 +343,7 @@ func serve(ctx context.Context, data string, listen func() (net.Listener, error)
 			msrv := newMetricsServer(reg.Handler(metricsCfg.Token))
 			stopMetrics = serveMetrics(msrv, metricsLn, metricsCfg.Token != "", log.Printf)
 		}
-		handler := api.New(sqlDB, data, librarySources(data, sqlDB), api.WithAI(aiSvc), api.WithMail(mailSvc), api.WithPush(pushSubject, netguard.GuardPolicy{}), api.WithImportPolicy(importPolicyFromEnv(os.Getenv, log.Printf)), api.WithSecrets(sec.Current, sec.Previous), api.WithOCR(tess), api.WithStageSweeper(bg, 5*time.Minute), api.WithBackgroundGroup(&apiJobs), api.WithTrustedProxies(trusted), api.WithExtensionOrigins(extOrigins), api.WithPackages(pkgs), api.WithBuild(build), api.WithUpdateChecker(update.NewChecker(update.Config{Token: os.Getenv("QINQIN_UPDATE_TOKEN")})), api.WithUpdateProvider(update.NewProvider(updCfg), update.ParseImage(os.Getenv("QINQIN_IMAGE"))), api.WithReseeder(&bundledReseeder{db: sqlDB, dataDir: data, roots: defaultPacks(), onChange: pkgs.PackChanged}), api.WithOffsite(offsiteJob))
+		handler := api.New(sqlDB, data, librarySources(data, sqlDB), api.WithAI(aiSvc), api.WithMail(mailSvc), api.WithPush(pushSubject, netguard.GuardPolicy{}), api.WithImportPolicy(importPolicyFromEnv(os.Getenv, log.Printf)), api.WithSecrets(sec.Current, sec.Previous), api.WithTokenPolicy(tokens), api.WithOCR(tess), api.WithStageSweeper(bg, 5*time.Minute), api.WithBackgroundGroup(&apiJobs), api.WithTrustedProxies(trusted), api.WithExtensionOrigins(extOrigins), api.WithPackages(pkgs), api.WithBuild(build), api.WithUpdateChecker(update.NewChecker(update.Config{Token: os.Getenv("QINQIN_UPDATE_TOKEN")})), api.WithUpdateProvider(update.NewProvider(updCfg), update.ParseImage(os.Getenv("QINQIN_IMAGE"))), api.WithReseeder(&bundledReseeder{db: sqlDB, dataDir: data, roots: defaultPacks(), onChange: pkgs.PackChanged}), api.WithOffsite(offsiteJob))
 		// Scheduled off-site backups (#233): checked every minute once the
 		// API has given the runner its backup slot; they stop with bg.
 		runJanitor(func() { offsiteJob.Run(bg, time.Minute) })

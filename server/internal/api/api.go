@@ -93,10 +93,11 @@ type server struct {
 	trusted       []netip.Prefix  // proxies whose X-Forwarded-For is believed; nil: DefaultTrustedProxies
 	extOrigins    map[string]bool // add-on origins CORS allows (cors.go); nil: DefaultExtensionOrigins
 
-	authPolicy  *AuthPolicy // nil: DefaultAuthPolicy
-	limits      *authLimits // sign-in throttling state, built by New
-	hash        hashers     // password hashing entry points (tests swap them)
-	mfa         *auth.MFA   // TOTP secrets and recovery codes (always set; no sealer = unavailable)
+	authPolicy  *AuthPolicy       // nil: DefaultAuthPolicy
+	limits      *authLimits       // sign-in throttling state, built by New
+	hash        hashers           // password hashing entry points (tests swap them)
+	mfa         *auth.MFA         // TOTP secrets and recovery codes (always set; no sealer = unavailable)
+	tokenPolicy *auth.TokenPolicy // nil: auth.DefaultTokenPolicy
 	sealCur     *secretbox.Sealer
 	sealPrev    *secretbox.Sealer
 	mailDownLog sync.Once     // logs the mail-outage sign-in refusal once per start
@@ -187,6 +188,25 @@ func WithAI(svc *ai.Service) Option { return func(s *server) { s.ai = svc } }
 // sealer an authenticator cannot be enrolled or verified.
 func WithSecrets(current, previous *secretbox.Sealer) Option {
 	return func(s *server) { s.sealCur, s.sealPrev = current, previous }
+}
+
+// WithTokenPolicy sets the personal access token lifetime (#328): the
+// default of a request that names none and the longest allowed. An invalid
+// policy is ignored (the default policy applies).
+func WithTokenPolicy(p auth.TokenPolicy) Option {
+	return func(s *server) {
+		if p.Valid() == nil {
+			s.tokenPolicy = &p
+		}
+	}
+}
+
+// tokenLifetime is the server's token policy.
+func (s *server) tokenLifetime() auth.TokenPolicy {
+	if s.tokenPolicy != nil {
+		return *s.tokenPolicy
+	}
+	return auth.DefaultTokenPolicy
 }
 
 // WithMail mounts the mail service (SMTP settings, queue); without it every
