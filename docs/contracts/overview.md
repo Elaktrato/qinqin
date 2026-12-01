@@ -38,6 +38,7 @@ where the rule is implemented today.
 | Pictures | `images/` (images packs: the pack format, the word → picture mapping, the picture of an entry `GET /api/images/entries/{id}`, the images package for offline pictures, picture reports, the picture vocabulary, theming and credits) |
 | Visual aids | `aids/` (the `visualAids` workspace setting; pictures on entries and cards, tone colours and contours, character anatomy, grammar diagrams on lessons, word maps on entry pages and their compounds route) |
 | Stroke order | `strokes/` (`GET /hanzi/U<HEX>.json`, the optional `?lang=` and which strokes pack answers for it) |
+| Handwriting lookup | `handwriting/` (`GET /api/stroke-shapes`, the shape strings, the order-free matcher) |
 | Look | `themes/` (theme files and packs, contrast, derived tokens, the `appearance` row, `GET /api/themes`), `fonts/` (font packs, `faces.json`, `GET /api/fonts`, the slice files) |
 | Interface text | `i18n/` (catalogue format, key scheme, message syntax, Android conversion, interface-language negotiation, formatting locale) |
 
@@ -47,7 +48,7 @@ Every folder, in dependency order (this page's sync model and Events sections af
 
 `auth/` → `languages/` → `study-day/` → `packages/` → `yomitan/` → `sync/` → `keyed/` → `features/` → `version/` → `events/` → `study/` → `cards/` → `tones/` → `scheduler/` → `decks/` →
 `levels/` → `frequency/` → `senses/` → `goals/` → `studyplan/` → `weekly/` → `stats/` → `milestones/` → `lemma/` → `segment/` → `reader/` → `library/` → `graded/` → `notes/` → `lookups/` →
-`radicals/` → `strokes/` → `images/` → `aids/` → `starter/` → `topics/` → `journal/` → `grammar/` → `courses/` → `readnext/` → `drills/` → `conjugation/` → `counters/` → `lookalikes/` → `notebook/` → `settings/` → `audio/` → `shortcuts/` → `reminders/` → `themes/` → `fonts/` → `overlays/` → `examples/` → `backup/` → `export/` → `search/` → `pwa/` → `addon/` → `i18n/`
+`radicals/` → `strokes/` → `handwriting/` → `images/` → `aids/` → `starter/` → `topics/` → `journal/` → `grammar/` → `courses/` → `readnext/` → `drills/` → `conjugation/` → `counters/` → `lookalikes/` → `translation/` → `notebook/` → `settings/` → `audio/` → `shortcuts/` → `reminders/` → `themes/` → `fonts/` → `overlays/` → `examples/` → `backup/` → `export/` → `search/` → `pwa/` → `addon/` → `i18n/`
 
 ## Sync model
 

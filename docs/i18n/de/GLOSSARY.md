@@ -98,7 +98,7 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font names stay as they are.
 | romanisation / hide romanisation | die Umschrift / Umschrift ausblenden | |
 | tone / tone sandhi / tone pair | der Ton / das Tonsandhi / das Tonpaar | |
 | stroke order | die Strichfolge | |
-| writing pad | das Schreibfeld | draw a character / letter = schreiben („Schreibe das Zeichen …“), never „Zeichne das Zeichen“ |
+| writing pad | das Schreibfeld | draw a character / letter = schreiben („Schreib das Zeichen …“), never „Zeichne das Zeichen“ |
 | measure word / counter | das Zählwort | standard German term for 量词 / 助数詞 |
 | conjugation | die Konjugation | |
 | look-alike characters | ähnliche Zeichen | |
@@ -295,6 +295,20 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font names stay as they are.
 | credits (dictionary and sentence sources in the file) | die Nachweise | as the Sources page; never „Angaben“ (= the known-word declarations): „Lass diese Nachweise drin, wenn du die Datei weitergibst.“ |
 | Anki-only kinds note (cards left out of the Anki file) | „… kommt/kommen nicht in die Anki-Datei. Nur als CSV exportieren lassen sich: {kinds}.“ | a planned omission, not „fehlt“; the types after the colon |
 | None of these cards can go to Anki | „Keine dieser Karten lässt sich als Anki-Paket exportieren.“ | not „passt in …“ (reads as a size limit) |
+
+## Handwriting lookup (#70)
+
+| English | German | Note |
+|---|---|---|
+| Find a character by drawing it (feature, heading, prose) | Zeichen durch Schreiben finden | button and tab title: „Zeichen von Hand schreiben“; never „zeichnen“ |
+| stroke data | die Strichdaten | „Die Strichdaten konnten nicht geladen werden.“ |
+| match / matching characters (candidates under the pad) | der Treffer, die Treffer / Passende Zeichen | none: „Keine passenden Zeichen.“ |
+| Clear / Undo stroke (writing pad) | Alles löschen / Strich zurücknehmen | not „Leeren“ |
+| Write by hand (dictation card toggle) | Von Hand schreiben | opens the pad; typed input stays „eintippen“ |
+| with your finger, a pen or the mouse | mit dem Finger, einem Stift oder der Maus | |
+| model translation (translation exercises, #307) | die Musterübersetzung | |
+| I had it / Not yet (self-grading a translation) | Hatte ich richtig / Noch nicht | the re-queue line: „Wird bald noch einmal abgefragt.“ |
+| level of AI-written sentences | die Stufe | as the conversation levels; „Niveau“ only in „Niveau-Check“ |
 
 ## Search your own texts (#308)
 

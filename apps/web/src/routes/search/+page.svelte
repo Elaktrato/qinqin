@@ -360,6 +360,7 @@
 			/>
 			{#if lang !== null && usesHan(lang)}
 				<IconButton label={t('search.byParts')} icon="parts" href="/search/parts" />
+				<IconButton label={t('search.byDrawing')} icon="draw" href="/search/draw" />
 			{/if}
 		</div>
 	</form>

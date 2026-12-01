@@ -79,8 +79,9 @@ type server struct {
 	sweepCtx     context.Context
 	sweepEvery   time.Duration
 
-	chars charactersCache    // GET /api/characters payloads
-	comps componentsPayloads // GET /api/components payloads
+	chars  charactersCache      // GET /api/characters payloads
+	comps  componentsPayloads   // GET /api/components payloads
+	shapes strokeShapesPayloads // GET /api/stroke-shapes payloads
 
 	freqTop       freq.TopCache   // GET /api/frequency-packs/{id}/top: resolved starter decks per pack content
 	freqTopBodies starterBodies   // and its answers per pack, size and lexicon version
@@ -470,6 +471,7 @@ func (s *server) routes() []route {
 		{"DELETE /api/admin/packs/{type}/{packId}", s.handleUninstallPack, accAdmin, nil, noTok},
 		{"GET /api/sentence-packs", s.handleListSentencePacks, accPublic, nil, tokReadGlobal},
 		{"GET /api/stroke-packs", s.handleListStrokePacks, accPublic, nil, tokReadGlobal},
+		{"GET /api/stroke-shapes", s.handleStrokeShapes, accPublic, nil, noTok},
 		{"GET /api/themes", s.handleListThemes, accPublic, nil, tokReadGlobal},
 		// Stroke files keep the URL of v0.3's static files (rootHandler
 		// forwards /hanzi/ here): public, and fetched without credentials by
@@ -524,6 +526,17 @@ func (s *server) routes() []route {
 		{"GET /api/journal/conversations/{id}/followups", s.handleGetFollowups, accUser, nil, noTok},
 		{"POST /api/journal/conversations/{id}/followups/ask", s.handleAskFollowup, accUser, nil, noTok},
 		{"PUT /api/journal/conversations/{id}/followups/marks", s.handleMarkFollowup, accUser, nil, noTok},
+		// Translation exercises (#307): prompts, the AI review with the caller's own key, follow-ups; no tokens.
+		{"GET /api/translation/prompts", s.handleTranslationPrompts, accUser, nil, noTok},
+		{"GET /api/translation/prompts/ai", s.handleTranslationDrafts, accUser, nil, noTok},
+		{"POST /api/translation/prompts/ai", s.handleTranslationDraftsAI, accUser, nil, noTok},
+		{"GET /api/translation/exercises", s.handleListExercises, accUser, nil, noTok},
+		{"POST /api/translation/exercises", s.handleCreateExercise, accUser, nil, noTok},
+		{"GET /api/translation/exercises/{id}", s.handleGetExercise, accUser, nil, noTok},
+		{"DELETE /api/translation/exercises/{id}", s.handleDeleteExercise, accUser, nil, noTok},
+		{"GET /api/translation/exercises/{id}/followups", s.handleGetFollowups, accUser, nil, noTok},
+		{"POST /api/translation/exercises/{id}/followups/ask", s.handleAskFollowup, accUser, nil, noTok},
+		{"PUT /api/translation/exercises/{id}/followups/marks", s.handleMarkFollowup, accUser, nil, noTok},
 		{"GET /api/features", s.handleListFeatures, accUser, nil, tokReadAny},
 		{"POST /api/library/upload", s.handleUploadBook, accUser, nil, tokWriteAny},
 		{"POST /api/library/import", s.handleImportText, accUser, nil, noTok},

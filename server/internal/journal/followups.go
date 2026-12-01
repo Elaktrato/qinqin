@@ -76,7 +76,9 @@ type Followups struct {
 	UpdatedAt   string   `json:"updatedAt"`
 }
 
-func validSource(s string) bool { return s == SourceEntry || s == SourceConversation }
+func validSource(s string) bool {
+	return s == SourceEntry || s == SourceConversation || s == SourceExercise
+}
 
 func emptyFollowups(source, id, reviewAt string) Followups {
 	return Followups{Source: source, SourceID: id, ReviewAt: reviewAt, Threads: []Thread{}, NotMistakes: []string{}}
@@ -216,6 +218,8 @@ type AskTarget struct {
 	Overall     ai.Overall
 	ReviewAt    string
 	Doc         Followups
+	// Prompt is the sentence an exercise asked to translate ("" otherwise).
+	Prompt string
 }
 
 // loadSource reads what a document belongs to: the entry text, its review's
@@ -248,6 +252,12 @@ func loadSource(ctx context.Context, q Querier, userID, workspaceID int64, sourc
 			anns = append(anns, m.Annotations...)
 		}
 		return AskTarget{Annotations: anns}, c.Messages, true, nil
+	case SourceExercise:
+		e, err := GetExercise(ctx, q, userID, workspaceID, id)
+		if err != nil {
+			return AskTarget{}, nil, false, err
+		}
+		return AskTarget{Text: e.Answer, Annotations: e.Annotations, Overall: ai.Overall{Summary: e.Summary}, Prompt: e.Prompt.Text}, nil, true, nil
 	}
 	return AskTarget{}, nil, false, invalid("unknown source.")
 }
@@ -473,7 +483,7 @@ func validStoredFollowups(doc Followups, t AskTarget) bool {
 	}
 	seenThread, seenTurn := map[string]bool{}, map[string]bool{}
 	for _, th := range doc.Threads {
-		if _, ok := kinds[th.AnnotationID]; seenThread[th.AnnotationID] || !ok && (th.AnnotationID != "" || doc.Source != SourceEntry) {
+		if _, ok := kinds[th.AnnotationID]; seenThread[th.AnnotationID] || !ok && (th.AnnotationID != "" || doc.Source == SourceConversation) {
 			return false
 		}
 		seenThread[th.AnnotationID] = true

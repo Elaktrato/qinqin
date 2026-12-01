@@ -66,7 +66,7 @@ export function parseFollowups(value: unknown): Followups | null {
 		if (th) threads.push(th);
 	}
 	const marks = Array.isArray(value.notMistakes) ? value.notMistakes.filter((v): v is string => typeof v === 'string') : [];
-	const source: FollowupSource = value.source === 'conversation' ? 'conversation' : 'entry';
+	const source: FollowupSource = value.source === 'conversation' || value.source === 'exercise' ? value.source : 'entry';
 	return {
 		source,
 		sourceId: str(value.sourceId),
