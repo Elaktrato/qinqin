@@ -534,3 +534,8 @@ The 31 new keys of Settings → Appearance → Reading (`settings.appearance.rea
 - R1 only: `contrast.hint` („Bei hohem Kontrast wird … verwendet“, not a setting as the subject of „zeigt“),
   `contrast.active` („ist aktiv“, „dein gewähltes Design“).
 - Glossary: a section „Reading settings (#234)“.
+- Sources page (second round, two more agents): `sources.fonts.notice` reworded in English for the Latin packs („the
+  hanzi and kanji packs here“); German „die hier aufgeführten Hanzi- und Kanji-Pakete, sofern eines installiert ist“
+  and „Jedes dieser Pakete“ (both: „hier, wo“ read as a place; the reading fonts must not be included), R2's
+  „jeweils“ and „ihre Lizenz“. New `sources.fonts.readingNotice`: „Leseschriften für lateinischen Text“ (both: no
+  „Schriften … Schrift“), R2's „Originaldateien“.

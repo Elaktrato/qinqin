@@ -521,3 +521,6 @@ agents (R1, R2). Applied:
 - One reviewer: `latinFont.hint` 「…テキストのフォントは変わりません。」 (R2: 専用のフォント is vague), `readingRuler.hint`
   マウスポインター (R1: マウス reads as the device).
 - Glossary: a section „Reading settings (#234)“.
+- Sources page (second round, two more agents): `sources.fonts.notice` 「この表の漢字フォントパック」「これらのフォントパックは
+  いずれも」 (both: 「どれも」 would include the unmodified Latin fonts now in the table), R2's 「分割したうえで、ライセンスの定め
+  に従って名前を変えています」 (the licence asks for the renaming, not the slicing). `sources.fonts.readingNotice`: OK by both.

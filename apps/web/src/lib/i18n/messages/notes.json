@@ -448,6 +448,7 @@
 	"settings.workspaces.interfaceLanguage.hint": "{workspace} is the workspace's name as the switcher shows it (\"Japanese\", \"中文 (Novels)\").",
 	"sources.audio.aiVoice": "On the Sources page under Audio: how AI voices (#301) are made and that they are never redistributed.",
 	"sources.dictionaries.hint": "<code> wraps a command; keep it untranslated.",
+	"sources.fonts.readingNotice": "Sources page, under the Fonts table, when a Latin reading font pack (#234: Atkinson Hyperlegible, OpenDyslexic) is installed: unlike the hanzi and kanji packs it is not modified or renamed.",
 	"sources.licenseText": "A link to a licence file; {name} is a licence id (MIT, Apache-2.0) or a product name (Leptonica).",
 	"sources.noteOn": "Screen-reader text after the \"Note\" link of a table row; {name} is a pack name.",
 	"stats.duration.hours": "{minutes} is two digits (\"1 h 05 min\").",

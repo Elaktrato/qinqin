@@ -774,6 +774,7 @@
 			<p class="notice">
 				{t('sources.fonts.notice')}
 			</p>
+			{#if fonts.reading}<p class="notice">{t('sources.fonts.readingNotice')}</p>{/if}
 		</section>
 	{/if}
 

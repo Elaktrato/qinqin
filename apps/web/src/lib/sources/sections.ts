@@ -156,17 +156,23 @@ export function themesSection(
 /**
  * fontsSection is the Sources page's "Fonts" block: one row per installed
  * font pack from GET /api/fonts (licence linked when known), its notice,
- * and a line naming the face each pack modifies (the slices are renamed
- * modified versions under the OFL). Shown while a pack is installed, or on
- * a load error.
+ * and a line naming the face each hanzi or kanji pack modifies (the slices
+ * are renamed modified versions under the OFL). A Latin reading font pack
+ * (#234, script Latn) is its authors' files unmodified: no such line, and
+ * `reading` adds the page's note about them. Shown while a pack is
+ * installed, or on a load error.
  */
 export function fontsSection(
 	list: FontList,
 	error: string
-): { show: boolean; table: PackTable; licenseHref: Record<number, string>; modified: string[] } {
+): { show: boolean; table: PackTable; licenseHref: Record<number, string>; modified: string[]; reading: boolean } {
+	const latin = (packId: string) => {
+		const scripts = list.faces.filter((f) => f.packId === packId).map((f) => f.script);
+		return scripts.length > 0 && scripts.every((s) => s === 'Latn');
+	};
 	const language = (packId: string) => {
 		const scripts = list.faces.filter((f) => f.packId === packId).map((f) => f.script);
-		if (scripts.length === 0) return '';
+		if (scripts.length === 0 || latin(packId)) return '';
 		return scripts.every((s) => s === 'Jpan') ? 'ja' : scripts.every((s) => s !== 'Jpan') ? 'zh' : '';
 	};
 	const table = packTable(
@@ -187,9 +193,10 @@ export function fontsSection(
 		const href = licenseUrl(p.license);
 		if (href) licenseHref[i] = href;
 		const originals = [...new Set(list.faces.filter((f) => f.packId === p.packId).map((f) => f.original))];
-		if (originals.length > 0) modified.push(t('sources.fonts.modified', { name: p.name, original: originals.join(', ') }));
+		if (originals.length > 0 && !latin(p.packId)) modified.push(t('sources.fonts.modified', { name: p.name, original: originals.join(', ') }));
 	});
-	return { show: error !== '' || list.packs.length > 0, table, licenseHref, modified };
+	const reading = list.packs.some((p) => latin(p.packId));
+	return { show: error !== '' || list.packs.length > 0, table, licenseHref, modified, reading };
 }
 
 export interface PackRow {
