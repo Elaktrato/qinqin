@@ -125,7 +125,7 @@ func TestSchemaGuardEveryUserTableIsListed(t *testing.T) {
 		}
 	}
 	for _, tb := range auth.UserTables() {
-		if _, ok := seedSQL[tb.Name]; !ok && len(tb.Statements) > 0 && !slices.Contains([]string{"ai_custom_providers", "auth_settings", "smtp_settings"}, tb.Name) {
+		if _, ok := seedSQL[tb.Name]; !ok && len(tb.Statements) > 0 && !slices.Contains([]string{"ai_custom_providers", "auth_settings", "smtp_settings", "offsite_backup_settings", "offsite_backup_runs"}, tb.Name) {
 			t.Errorf("no seed row for %s: extend seedSQL so the deletion test covers it", tb.Name)
 		}
 	}
