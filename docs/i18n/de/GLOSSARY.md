@@ -384,3 +384,17 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font names stay as they are.
 | Hold Shift … (hint) | Halte die Umschalttaste gedrückt … | the full noun in a sentence; bare „Alt“, „Strg“ |
 | Settings (in the add-on) | Einstellungen | means the add-on's options page there |
 | Not set up yet | Noch nicht eingerichtet | |
+
+## Off-site backups (#233)
+
+| English | German | Note |
+|---|---|---|
+| off-site backup | die externe Sicherung | „Externe Sicherungen“ (heading); the mail subject „Externe Sicherung fehlgeschlagen“ |
+| passphrase (backup) | die Passphrase | not „Passwort“ (that is the account's); „Sicherungs-Passphrase“ |
+| target (where backups go) | das Ziel | „Ziel der Sicherungen“; never „wohin … gehen“ |
+| credentials (S3 key, WebDAV password) | die Zugangsdaten | „Gespeicherte Zugangsdaten behalten“ |
+| restore test | der Wiederherstellungstest | |
+| by hand / scheduled (run trigger) | manuell / geplant | „von Hand“ is reserved for handwriting |
+| Your password, to save | „Dein Passwort zum Speichern“ | the noun pattern for every re-authentication label of the section |
+| data volume | der Datenträger des Datenverzeichnisses | not „Datenvolume“ in new strings |
+| HTTPS (in running text) | HTTPS | capitals |

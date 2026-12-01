@@ -650,3 +650,24 @@ decisions):
   „die Seite“).
 - `journal.credit.tesseract` (both; B optional): „…; es wird nichts weitergegeben.“ instead of the word-for-word
   „nichts wird irgendwohin gesendet“.
+
+## Off-site backups (2026-12-01, #233)
+
+The 120 new keys of the off-site backups (109 `admin.offsite.*`, four audit actions, seven `apiError.*`) and the failure
+mail (`mail.offsiteFailed.*`, server catalogue), read by two native-German teacher agents (R1, R2,
+`claude -p --effort high`, no tools). Applied (builder's decisions):
+
+- Agreed by both: `passphrase.set` (the date in brackets tied to the key, R1's form), `ownPassword` „Dein Passwort zum
+  Speichern“ and `ownPasswordKey` „Dein Passwort zum Festlegen der Passphrase“, `target.title` „Ziel der Sicherungen“
+  and `field.target`, `local.on` („abgelegt“, not „gehen in“), `secret.set` (one sentence: „Es“ did not fit
+  „Schlüssel“), `secret.undecryptable` (R2's „Zugangsdaten … Gib sie erneut ein.“), `secret.keep` „Gespeicherte
+  Zugangsdaten behalten“ (a noun, merging both), `keep` „Anzahl aufbewahrter Sicherungen“, `status.testFailed` (a full
+  sentence), `status.off` „ausgeschaltet“, `runStarted` / `test.started` („wurde gestartet … sobald“, R2),
+  `error.insufficientStorage` (Datenträger and Speicherplatz, as #310's glossary).
+- One reviewer, applied: `actionError` „Das ist fehlgeschlagen. Versuch es noch einmal.“ (R1: „geklappt“ is spoken;
+  the wording of #310), `field.endpoint` / `field.url` HTTPS in capitals (R1), `passphrase.warning` „wiederbeschaffen“,
+  `restoreHelp` („Zum Wiederherstellen …“), `runs.manual` „manuell“ („von Hand“ is the handwriting term),
+  `error.wrongPassphrase` (no calque of „öffnet“), `field.username` (R2).
+- `keepHint` was rewritten in all three languages after the Japanese review (it read as "every older backup").
+- The failure mail: both passed it as it is.
+- Glossary: a section „Off-site backups (#233)“.

@@ -195,6 +195,12 @@ var keptTables = []UserTable{
 		Export: ExportSkip, ExportReason: "instance settings", Restore: RestoreKeep},
 	{Name: "smtp_settings", Columns: []string{"updated_by"}, Statements: []string{`UPDATE smtp_settings SET updated_by = NULL WHERE updated_by = ?1`},
 		Export: ExportSkip, ExportReason: "instance settings", Restore: RestoreKeep},
+	// Off-site backups (#233): the settings and the run log stay; who changed
+	// or started them becomes nobody.
+	{Name: "offsite_backup_settings", Columns: []string{"updated_by"}, Statements: []string{`UPDATE offsite_backup_settings SET updated_by = NULL WHERE updated_by = ?1`},
+		Export: ExportSkip, ExportReason: "instance settings", Restore: RestoreKeep},
+	{Name: "offsite_backup_runs", Columns: []string{"created_by"}, Statements: []string{`UPDATE offsite_backup_runs SET created_by = NULL WHERE created_by = ?1`},
+		Export: ExportSkip, ExportReason: "instance settings", Restore: RestoreKeep},
 	// The audit log keeps its rows; the user's name in them is replaced
 	// (see DeleteUser).
 	{Name: "auth_audit", Columns: []string{"actor_id", "target_id"}, Export: ExportSkip, ExportReason: skipSecurity, Restore: RestoreKeep},

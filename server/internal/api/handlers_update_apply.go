@@ -12,6 +12,7 @@ import (
 
 	"qinqin/internal/auth"
 	"qinqin/internal/model"
+	"qinqin/internal/offsite"
 	"qinqin/internal/update"
 )
 
@@ -95,7 +96,22 @@ func (s *server) backupClock() BackupClock {
 		return s.apply.backups
 	}
 	db := s.db
-	return func(ctx context.Context) (time.Time, error) { return update.LastServerBackup(ctx, db) }
+	// The newer of a downloaded server backup and a successful off-site
+	// backup (#233): both hold the database.
+	return func(ctx context.Context) (time.Time, error) {
+		at, err := update.LastServerBackup(ctx, db)
+		if err != nil {
+			return at, err
+		}
+		off, err := offsite.LastSuccess(ctx, db)
+		if err != nil {
+			return at, err
+		}
+		if off.After(at) {
+			at = off
+		}
+		return at, nil
+	}
 }
 
 type backupView struct {

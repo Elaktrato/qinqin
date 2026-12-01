@@ -20,6 +20,13 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## New
 
+- **Scheduled off-site backups** (#233, Settings → Admin → Backup): the whole server is backed up daily or weekly at a
+  set time to S3-compatible storage (AWS, Backblaze B2, MinIO, Hetzner…), a WebDAV folder (Nextcloud, ownCloud) or a
+  directory on the server (`QINQIN_BACKUP_LOCAL_DIR`), keeping the newest 7 by default. Every backup is encrypted with
+  age before it leaves, to a key only the administrator's passphrase opens: the server never stores the passphrase.
+  Status, recent runs, **Back up now**, a **restore test** that checks the newest backup end to end without touching
+  live data, a mail to the administrators when a scheduled backup fails, and `qinqin backup-decrypt` to restore on any
+  machine (contract 80, migration 071).
 - **Prometheus metrics** (#158), off by default: `QINQIN_METRICS_ADDR` opens a separate listener (never the app's
   port) that serves `/metrics` with request rates, latency and errors by route pattern, requests in flight, sync
   rounds, sign-in failures and throttles, pack imports, server backups, the mail queue, AI calls, release checks, the
