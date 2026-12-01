@@ -5,7 +5,7 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## #70 — handwriting lookup (contract 69)
+## #70 — handwriting lookup (contract 68)
 
 - **New contract folder `handwriting/`** with the fixtures `shapes.json` (rule `handwriting/shapes`: a character's
   medians as a shape string, 6 points per stroke, 64 steps, base64url), `route.json` (rule `handwriting/route`: which
