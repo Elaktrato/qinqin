@@ -338,7 +338,7 @@
 	.log li[data-state='rejected'],
 	.log li[data-state='older'],
 	.log li[data-state='timed_out'] {
-		color: var(--bad);
+		color: var(--readable-bad);
 	}
 	ol {
 		overflow-wrap: anywhere;
