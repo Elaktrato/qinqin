@@ -688,7 +688,8 @@
 
 	.written {
 		margin: 0;
-		font-size: 3.5rem;
+		/* The study text size (#234); a headword this large grows at most 1.5×. */
+		font-size: calc(3.5rem * min(var(--study-scale, 1), 1.5));
 		font-weight: var(--weight-regular);
 		line-height: 1.05;
 		/* Give the written form room without letting a long word overflow. */

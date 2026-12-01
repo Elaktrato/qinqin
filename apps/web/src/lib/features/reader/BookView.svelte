@@ -32,6 +32,7 @@
 	import type { Book, Chapter } from '$lib/api/types';
 	import BookmarksPanel from './BookmarksPanel.svelte';
 	import ChapterText from './ChapterText.svelte';
+	import ReadingRuler from './ReadingRuler.svelte';
 	import DisplayPanel from './DisplayPanel.svelte';
 	import { createDisplayController, type DisplayController } from './displayController';
 	import { DEFAULT_DISPLAY } from './displaySettings';
@@ -96,7 +97,7 @@
 	import { LookupController } from './useLookup.svelte';
 	import { recordLookup } from '$lib/lookups/sink';
 	import { prepareVariant, type Variant } from './variants';
-	import { useSession } from '$lib/context/context';
+	import { useApp, useSession } from '$lib/context/context';
 	import { aiVoiceSource, deviceVoice, withFallback, type VoiceSource } from '$lib/audio/voice';
 	import { keepAwake } from '$lib/native/awake';
 	import { languageLabel } from '$lib/languages';
@@ -114,6 +115,7 @@
 	} from './readAloud';
 
 	const session = useSession();
+	const app = useApp();
 
 	let { id, chapter, at = null }: { id: number; chapter: number; at?: SourcePlace | null } = $props();
 
@@ -1532,6 +1534,7 @@
 						onhighlight={editFromText}
 						bind:container
 					/>
+					<ReadingRuler column={container} enabled={(app.theme.preview ?? app.theme.appearance).readingRuler} />
 				</article>
 				{@render chapterNav()}
 			{/if}
@@ -1671,6 +1674,12 @@
 </div>
 
 <style>
+	/* The reading ruler (#234) is drawn behind the text: the article is its positioned, isolated host. */
+	article {
+		position: relative;
+		isolation: isolate;
+	}
+
 	/* The reading page (design §9 "Reader"): the text column gets the width,
 	   centred in the space left of the rail; the rail sits at the right edge. */
 	.book {

@@ -25,3 +25,24 @@ body [lang|='zh'], body [lang|='ja'] {
 body [lang|='zh-Latn'], body [lang|='ja-Latn'] {
 	font-family: var(--font-ui);
 }
+
+/* Latin letter and word spacing (#234, lib/theme/reading.ts). Every element takes the spacing of the nearest language
+   around it, carried as a custom property, so `em` stays relative to each element's own size: on for Latin text, off
+   inside Chinese and Japanese study text (spaced-out hanzi read as separate words), on again in its romanisations and
+   in other languages inside it. A Japanese interface keeps its own text unspaced. */
+body {
+	--latin-letter-spacing: var(--reading-letter-spacing, 0em);
+	--latin-word-spacing: var(--reading-word-spacing, 0em);
+}
+html[lang|='ja'] body, body [lang|='zh'], body [lang|='ja'] {
+	--latin-letter-spacing: normal;
+	--latin-word-spacing: normal;
+}
+body [lang|='zh-Latn'], body [lang|='ja-Latn'], body [lang]:not([lang|='zh'], [lang|='ja']) {
+	--latin-letter-spacing: var(--reading-letter-spacing, 0em);
+	--latin-word-spacing: var(--reading-word-spacing, 0em);
+}
+:where(body, body *) {
+	letter-spacing: var(--latin-letter-spacing);
+	word-spacing: var(--latin-word-spacing);
+}

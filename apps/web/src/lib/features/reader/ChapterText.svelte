@@ -162,10 +162,12 @@
 
 <style>
 	/* The reading column (design §9): 40em of the reader text, centred;
-	   line height 2.2 leaves room for ruby. */
+	   line height 2.2 leaves room for ruby. The reading settings (#234) scale
+	   both: the study text size and the line spacing (also in vertical text,
+	   where the line height spaces the columns). */
 	.chapter-text {
-		font-size: 1.25rem;
-		line-height: 2.2;
+		font-size: calc(1.25rem * var(--study-scale, 1));
+		line-height: calc(2.2 * var(--line-scale, 1));
 		max-width: 40em;
 		margin-inline: auto;
 		font-family: var(--reader-font, inherit);
