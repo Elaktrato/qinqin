@@ -24,7 +24,8 @@ type walk struct {
 	orphans map[string]Usage
 	users   map[int64]*User
 	packs   map[packKey]*Pack // folders under packs/ without a live registry row
-	items   map[string]*Item  // keyed by the item's path (never reported)
+	items   map[string]*Item  // items of several files (a book, a user's pictures or clips), keyed by path; never reported
+	singles []Item            // one-file items (a photo, a safety export): only the largest are kept
 
 	fontBlobs            map[string]int64 // sha -> size of fonts/<xx>/<sha>.woff2
 	dbFile, dbWAL, dbSHM int64
@@ -128,6 +129,13 @@ func (w *walk) add(s []string, size int64) {
 	}
 	f.Bytes += size
 	f.Files++
+	if item == singleItem {
+		w.singles = append(w.singles, Item{Category: cat, UserID: uid, Bytes: size})
+		if len(w.singles) > 4*LargestItems {
+			w.singles = topItems(w.singles)
+		}
+		return
+	}
 	if item != "" {
 		it := w.items[item]
 		if it == nil {
@@ -177,7 +185,7 @@ func (w *walk) classify(s []string, size int64) (cat string, uid int64, item str
 	case "journal":
 		cat, uid, _ = userCat(CatJournalPhotos)
 		if uid != 0 {
-			item = strings.Join(s, "/")
+			item = singleItem
 		}
 		return cat, uid, item
 	case "avatars":
@@ -198,7 +206,7 @@ func (w *walk) classify(s []string, size int64) (cat string, uid int64, item str
 	case "backups":
 		if len(s) >= 4 && s[1] == "pre-restore" {
 			if id, ok := owner(s[2]); ok {
-				return CatBackups, id, strings.Join(s, "/")
+				return CatBackups, id, singleItem
 			}
 		}
 		return CatBackups, 0, ""
@@ -241,12 +249,22 @@ func (w *walk) classify(s []string, size int64) (cat string, uid int64, item str
 	return CatOther, 0, ""
 }
 
+// singleItem marks a file that is an item by itself: a large server holds
+// many, so they are not kept in a map.
+const singleItem = "\x00single"
+
 // largest is the LargestItems largest user items, largest first.
 func (w *walk) largest() []Item {
-	out := make([]Item, 0, len(w.items))
+	out := append([]Item{}, w.singles...)
 	for _, it := range w.items {
 		out = append(out, *it)
 	}
+	return topItems(out)
+}
+
+// topItems sorts items largest first (ties by category order, then owner)
+// and keeps LargestItems.
+func topItems(out []Item) []Item {
 	order := map[string]int{}
 	for i, c := range Categories {
 		order[c] = i

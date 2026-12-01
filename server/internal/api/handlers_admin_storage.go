@@ -334,7 +334,8 @@ func (s *server) handleAdminPruneBackups(w http.ResponseWriter, r *http.Request)
 }
 
 // pruneOlderSafetyExports removes every safety export but each user's
-// newest and answers how many files and bytes went.
+// newest and answers how many files and bytes went. A restore writing a
+// new copy meanwhile keeps it and the one before.
 func pruneOlderSafetyExports(dataDir string) (int, int64) {
 	root := filepath.Join(dataDir, "backups", "pre-restore")
 	dirs, _ := os.ReadDir(root)
@@ -358,10 +359,12 @@ func pruneOlderSafetyExports(dataDir string) (int, int64) {
 		}
 		slices.Sort(names)
 		for _, n := range names {
-			p := filepath.Join(dir, n)
-			if p == newest {
+			// Names are timestamps: only those older than the newest seen
+			// go, so a copy a restore writes meanwhile stays.
+			if n >= filepath.Base(newest) {
 				continue
 			}
+			p := filepath.Join(dir, n)
 			info, err := os.Lstat(p)
 			if err != nil {
 				continue
