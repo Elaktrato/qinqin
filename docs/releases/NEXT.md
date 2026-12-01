@@ -90,6 +90,13 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   notes and own sentences, inside words too, by kana, romaji or pinyin and in every form of a Japanese verb; results
   open at their place (the reader at the paragraph). Contract 70.
 
+## Fixed
+
+- **Stroke player** (#18): **Play** draws the strokes one by one over the outline (before, the whole character stayed
+  drawn and one stroke flickered); **Play** after **Pause** plays every stroke again; the page no longer jumps by
+  about 37 px when the stroke data arrives; the progress line is empty while **Loop** runs. Checked in a real browser
+  in light and dark at 360 px (`e2e/tests/stroke-player.spec.ts`).
+
 ## Security
 
 - **The permission table** (#323, contract 77): every API route now declares whose data it reaches (server data,
