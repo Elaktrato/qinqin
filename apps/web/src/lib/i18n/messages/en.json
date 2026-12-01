@@ -2459,7 +2459,7 @@
 	"reader.addon.popup.search.submit": "Look up",
 	"reader.addon.popup.settings": "Settings",
 	"reader.addon.popup.switch": "Look up words",
-	"reader.addon.popup.unreachable": "Your server could not be reached, so no workspaces are listed. Lookups need the server too.",
+	"reader.addon.popup.unreachable": "Your server could not be reached, so no workspaces are listed. Lookups won't work until it can be reached.",
 	"reader.aloud.bar": "Read aloud",
 	"reader.aloud.bookEnd": "End of the book",
 	"reader.aloud.checking": "Looking for a voice…",

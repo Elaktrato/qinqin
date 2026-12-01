@@ -514,3 +514,17 @@ The 57 new keys of translation exercises (`practice.translation.*`, `activity.so
   heading, so the imperative „Übersetze diesen Satz“).
 - R1 only: `source.courseLine` „Aus dem Kurs „{course}““ (an English title in quotes).
 - Glossary: model translation = „Musterübersetzung“; the self-grade pair „Hatte ich richtig“ / „Noch nicht“.
+
+## Browser add-on toolbar panel (2026-12-01, #372)
+
+The 21 new keys of the add-on's toolbar panel (`reader.addon.popup.*`), read by two native-German teacher agents (R1,
+R2) with the screen described and the glossary. Applied:
+
+- Agreed by both: `notSetUp.missing` with the full imperative „wähle einen Arbeitsbereich aus“ (glossary „Wähle …“;
+  R2's „auswählen“ for a select); `unreachable`: no trailing „ebenfalls“.
+- Both R1 and the Japanese reviewers found the English of `unreachable` indirect ("Lookups need the server too"): the
+  English is now "Lookups won't work until it can be reached.", and the German takes R1's matching sentence
+  („Nachschlagen funktioniert erst wieder, wenn der Server erreichbar ist.“).
+- R1 only: `notSetUp.token` „ein neues Token ein“ (the bare „ein neues ein“ stalls the reader).
+- Not applied: R1's optional „am Mac“ for `hint.alt` (R2: OK as „auf dem Mac“).
+- Glossary: a section „Browser add-on toolbar panel (#372)“.

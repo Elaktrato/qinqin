@@ -504,3 +504,20 @@ The 57 new keys of translation exercises (`practice.translation.*`, `activity.so
   (R1: no colon after a full sentence), `drill.gradeLabel` 「できましたか？」 (R1: pairs with できた／まだ), `privacy` with
   出題文 (R1), `source.ai` 「AI作成の文」 (R1), `corrections` 「添削結果」 (R2).
 - Glossary: the rows R2 proposed (翻訳練習, 訳例, 出題文, 原文, できた／まだ).
+
+## Browser add-on toolbar panel (2026-12-01, #372)
+
+The 21 new keys of the add-on's toolbar panel (`reader.addon.popup.*`), read by two native-Japanese teacher agents
+(R1, R2) with the screen described and the glossary. Applied:
+
+- Agreed by both: `switch` 「辞書引き」 (単語を調べる reads as an action button, not a toggle's name; it pairs with
+  オン／オフ and `hint.off`); `checking` 〜中… (「確認中…」, the glossary's status-line rule); the four hints without
+  「その単語を」 (redundant, and the panel is narrow); `search.hint` names the page that opens (検索ページ, R1's word;
+  R2 検索画面); `unreachable` 「辞書引きにもサーバーへの接続が必要です。」 (the connection is what is missing).
+- R2 only, both backed by the glossary: お使いのサーバー for "your server" (`checking`, `notSetUp.*`, `search.hint`,
+  `unreachable`) and 「設定」で for "in the settings" (the panel's Settings button); `unreachable` 一覧 for "listed".
+- Both flagged the English of `unreachable` as indirect: it now says lookups won't work until the server can be
+  reached; the Japanese they proposed already says so.
+- Not applied: R2's question whether `notSetUp.missing` should ask to choose a workspace (it stays: the panel shows
+  this state also when the token has no workspace, and the options page saves only with a workspace).
+- Glossary: a section 「Browser add-on toolbar panel (#372)」.

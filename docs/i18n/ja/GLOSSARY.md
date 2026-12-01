@@ -342,3 +342,13 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font/licence names stay as they are. Pu
 | the sentence to translate / original sentence | 出題文 / 原文 | |
 | I had it / Not yet (self-grading) | できた / まだ | deliberately not 正解／もう一度 (もう一度 is the Again button) |
 | the language you study | 学習言語 | never 学習中の言語 (学習中 is the card state) |
+
+## Browser add-on toolbar panel (#372)
+
+| English | Japanese | Note |
+|---|---|---|
+| Look up words (the panel's on/off switch) / On / Off | 辞書引き / オン / オフ | a toggle's name is a noun, not 単語を調べる (an action) |
+| Hold Shift and point at a word to look it up. | Shiftキーを押しながら単語にポインターを合わせると調べられます。 | no その単語を (the panel is narrow) |
+| In the settings (the add-on's options page) | 「設定」で | the panel's Settings button |
+| Checking your server… | お使いのサーバーを確認中… | |
+| the search page on your server | お使いのqinqinサーバーの検索ページ | |

@@ -309,3 +309,12 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font names stay as they are.
 | model translation (translation exercises, #307) | die Musterübersetzung | |
 | I had it / Not yet (self-grading a translation) | Hatte ich richtig / Noch nicht | the re-queue line: „Wird bald noch einmal abgefragt.“ |
 | level of AI-written sentences | die Stufe | as the conversation levels; „Niveau“ only in „Niveau-Check“ |
+
+## Browser add-on toolbar panel (#372)
+
+| English | German | Note |
+|---|---|---|
+| Look up words (the on/off switch) / On / Off | Wörter nachschlagen / An / Aus | An/Aus as `admin.security.email.off` |
+| Hold Shift … (hint) | Halte die Umschalttaste gedrückt … | the full noun in a sentence; bare „Alt“, „Strg“ |
+| Settings (in the add-on) | Einstellungen | means the add-on's options page there |
+| Not set up yet | Noch nicht eingerichtet | |
