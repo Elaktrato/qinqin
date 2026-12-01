@@ -75,11 +75,11 @@
 {/if}
 
 <style>
-	/* The current design: a rule in the warning colour, like the journal's own notes; no box. */
+	/* The current design: a rule in the warning colour, as the pattern has one in the accent (#106); no box. */
 	.watch-out {
 		margin-block: 0 var(--space-4);
 		padding-inline-start: var(--space-3);
-		border-inline-start: 2px solid var(--warn);
+		box-shadow: inset 2px 0 0 var(--warn);
 	}
 
 	h2 {
