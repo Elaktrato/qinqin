@@ -6,7 +6,8 @@ name: android-emulator
 # development machine lacks, so this job is where those checks run. It is slow (build + emulator, see the run
 # time in the job summary), so it runs only for a change to the shell, to the web app's door to it, or to what
 # the offline and study checks exercise (the service worker, lib/pwa, the study logic and outbox, the back-button
-# overlay code), or by hand. It also runs the shell's Java unit tests (testDebugUnitTest).
+# overlay code), or by hand. It also runs the shell's Java unit tests (testDebugUnitTest) and (#327) scans the
+# shell's resolved Maven dependencies with Trivy.
 #
 # Two jobs of the matrix (#37), each boots its own emulator: `core` (the shell suite of #35/#36 plus the everyday
 # paths: sign in, study with Back, reader lookup, bottom bar and back button) and `extended` (every page in qinqin
@@ -61,6 +62,7 @@ on:
       - "apps/web/src/lib/features/flashcards/**"
       - "apps/web/src/lib/features/reader/**"
       - ".github/workflows/android-emulator.yml"
+      - ".github/gradle/**"
 
 permissions:
   contents: read
@@ -130,6 +132,31 @@ jobs:
             sleep $((attempt * 60))
           done
           exit 1
+      # Supply chain (#327): the Android shell's resolved Maven dependencies, written as Gradle lock state through a
+      # CI-only init script (the committed build does not lock), scanned by Trivy like the image: HIGH and CRITICAL
+      # with a fix available fail, unless accepted in .github/vulnerability-exceptions.json (scope gradle).
+      - name: Lock state of the Android dependencies
+        working-directory: apps/android/android
+        run: |
+          ./gradlew --no-daemon --init-script "$GITHUB_WORKSPACE/.github/gradle/dependency-locks.init.gradle" \
+            :app:dependencies --write-locks > "$RUNNER_TEMP/gradle-deps.txt"
+          ls -l app/gradle.lockfile
+      - name: Trivy's ignore file from the exceptions
+        run: node scripts/vuln-gate.mjs trivyignore gradle .trivyignore.yaml
+      # trivy-action is pinned by commit (its tags were force-pushed to malicious commits in March 2026), Trivy by
+      # version.
+      - name: Scan the Android dependencies
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          version: v0.70.0
+          scan-type: fs
+          scan-ref: apps/android/android
+          scanners: vuln
+          severity: HIGH,CRITICAL
+          ignore-unfixed: true
+          exit-code: "1"
+          format: table
+          trivyignores: .trivyignore.yaml
       - name: Locate the APK
         run: echo "APK=$(realpath apps/android/android/app/build/outputs/apk/debug/app-debug.apk)" >> "$GITHUB_ENV"
 

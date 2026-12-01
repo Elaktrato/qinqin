@@ -43,3 +43,6 @@ syllabus*.tsv
 
 # the owner's own Yomitan dictionary for local import tests (commercial; never committed)
 /example dictionary local/
+
+# Trivy ignore file, generated in CI from .github/vulnerability-exceptions.json (scripts/vuln-gate.mjs)
+/.trivyignore.yaml

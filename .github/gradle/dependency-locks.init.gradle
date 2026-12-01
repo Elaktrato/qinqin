@@ -1,0 +1,8 @@
+// CI only (#327, the android-emulator workflow): turns Gradle dependency locking on for every project, so that
+// `--write-locks` records the resolved versions in gradle.lockfile files, which Trivy then scans for known
+// vulnerabilities. The committed build does not lock; nothing here changes what is built.
+allprojects {
+    dependencyLocking {
+        lockAllConfigurations()
+    }
+}
