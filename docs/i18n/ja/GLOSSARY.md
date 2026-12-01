@@ -394,3 +394,11 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font/licence names stay as they are. Pu
 | In the settings (the add-on's options page) | 「設定」で | the panel's Settings button |
 | Checking your server… | お使いのサーバーを確認中… | |
 | the search page on your server | お使いのqinqinサーバーの検索ページ | |
+
+## Grammar topics (#373)
+
+| English | Japanese | Note |
+|---|---|---|
+| Topic (the Grammar list's filter) / Topics (a lesson's chips) | トピック | as "topic labels"; not テーマ (UI theme) |
+| topic (は) as a grammar tag | 主題（は） | |
+| ability / completion / manner / time | 可能 / 動作の完了 / やり方 / 時間 | 完了 alone is the lesson state "Done" |

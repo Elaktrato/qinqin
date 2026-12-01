@@ -19,7 +19,8 @@
 // --openjlpt is a checkout of OpenJLPT at OPENJLPT_COMMIT (never committed);
 // only data/json/vocab/n5..n1.json and LICENSE are read, as data, and each
 // must have its pinned SHA-256 (OPENJLPT_SHA256). Romaji is never read.
-// --out (default plugins/data) is where the two pack directories go. --check
+// scripts/openjlpt-words/skip.tsv lists the sentences the teacher review
+// leaves out. --out (default plugins/data) is where the two pack directories go. --check
 // builds in memory and fails when a committed file differs.
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
@@ -97,6 +98,26 @@ export function glossLine(v, file) {
 	return { word, reading, glosses: v.meanings.map((m, i) => text(`${file}: ${word}.meanings[${i}]`, m, MAX_GLOSS)) };
 }
 
+/**
+ * parseSkip reads scripts/openjlpt-words/skip.tsv: the sentences qinqin's
+ * teacher review leaves out (tatoeba id, the word it is filed under, why), as
+ * id -> {word, why}. Leaving a sentence out changes no text.
+ */
+export function parseSkip(tsv) {
+	const out = new Map();
+	tsv.split('\n').forEach((line, i) => {
+		if (line.trim() === '' || line.startsWith('#')) return;
+		const cols = line.split('\t');
+		const id = Number(cols[0]);
+		if (cols.length !== 3 || !Number.isInteger(id) || id < 1 || cols[1].trim() === '' || cols[2].trim() === '') {
+			fail(`skip.tsv line ${i + 1}: want <tatoeba id>\t<word>\t<why>`);
+		}
+		if (out.has(id)) fail(`skip.tsv line ${i + 1}: ${id} is listed twice`);
+		out.set(id, { word: cols[1].trim(), why: cols[2].trim() });
+	});
+	return out;
+}
+
 function sha256(buf) {
 	return createHash('sha256').update(buf).digest('hex');
 }
@@ -166,7 +187,7 @@ const lines = (key, list) => `{"${key}":[\n${list.map((x) => JSON.stringify(x)).
  * easier level already listed adds its unseen sentences to that group and no
  * second gloss line (repeats).
  */
-export async function buildPacks({ openjlptDir, outDir, pins = OPENJLPT_SHA256, commit = OPENJLPT_COMMIT, release = '0.3.0', check = false }) {
+export async function buildPacks({ openjlptDir, outDir, pins = OPENJLPT_SHA256, commit = OPENJLPT_COMMIT, release = '0.3.0', skip = new Map(), check = false }) {
 	const sums = {};
 	const read = async (rel) => {
 		const buf = await readFile(join(openjlptDir, ...rel.split('/')));
@@ -181,6 +202,7 @@ export async function buildPacks({ openjlptDir, outDir, pins = OPENJLPT_SHA256, 
 	let words = 0;
 	let withExamples = 0;
 	let repeats = 0;
+	const left = new Set();
 	for (const level of LEVELS) {
 		const rel = `data/json/vocab/${level.toLowerCase()}.json`;
 		const file = `${level.toLowerCase()}.json`;
@@ -203,6 +225,13 @@ export async function buildPacks({ openjlptDir, outDir, pins = OPENJLPT_SHA256, 
 			else glossLines.set(key, line);
 			if (g === null) continue;
 			withExamples++;
+			g.sentences = g.sentences.filter((x) => {
+				const out = skip.get(x.id);
+				if (out === undefined || out.word !== g.word) return true;
+				left.add(x.id);
+				return false;
+			});
+			if (g.sentences.length === 0) continue;
 			const have = groups.get(key);
 			if (!have) {
 				groups.set(key, g);
@@ -212,11 +241,12 @@ export async function buildPacks({ openjlptDir, outDir, pins = OPENJLPT_SHA256, 
 		}
 	}
 	const license = await read('LICENSE');
+	for (const [id, { word }] of skip) if (!left.has(id)) fail(`skip.tsv: ${id} is not a sentence of ${word} (any more)`);
 
 	const sentenceGroups = [...groups.values()];
 	const sentences = sentenceGroups.reduce((n, g) => n + g.sentences.length, 0);
 	const withReading = sentenceGroups.reduce((n, g) => n + g.sentences.filter((s) => s.pinyin !== undefined).length, 0);
-	const result = { perLevel, words, withExamples, groups: sentenceGroups.length, sentences, withReading, glosses: glossLines.size, repeats };
+	const result = { perLevel, words, withExamples, groups: sentenceGroups.length, sentences, withReading, glosses: glossLines.size, repeats, skipped: left.size };
 	const levelCounts = LEVELS.map((l) => `${l} ${perLevel[l]}`).join(', ');
 	const short = commit.slice(0, 7);
 
@@ -247,13 +277,14 @@ export async function buildPacks({ openjlptDir, outDir, pins = OPENJLPT_SHA256, 
 					'  furigana with the ruby notation removed, kept only where OpenJLPT gives furigana and its base text is the sentence;',
 					'  romaji is not used.',
 					"- Changes: converted to qinqin's sentences pack format; each group names the word's form and reading, and qinqin",
-					'  files its sentences under the dictionary word with both. Nothing of the text is changed.',
+					`  files its sentences under the dictionary word with both. Nothing of the text is changed; ${left.size} sentences a`,
+					'  teacher review found wrong or unsuitable for learners are left out (`scripts/openjlpt-words/skip.tsv`).',
 					'- Licence of this pack: CC BY-SA 4.0 (ShareAlike from OpenJLPT); the sentences themselves stay CC BY 2.0 FR.'
 				],
 				sums: { 'data/json/vocab/n5.json': sums['data/json/vocab/n5.json'], 'data/json/vocab/n4.json': sums['data/json/vocab/n4.json'], 'data/json/vocab/n3.json': sums['data/json/vocab/n3.json'], 'data/json/vocab/n2.json': sums['data/json/vocab/n2.json'], 'data/json/vocab/n1.json': sums['data/json/vocab/n1.json'], LICENSE: sums.LICENSE },
 				commit,
 				release,
-				counts: `${sentences} sentences (${withReading} with a reading) under ${sentenceGroups.length} words; OpenJLPT lists ${words} words (${levelCounts}), ${withExamples} with examples.`
+				counts: `${sentences} sentences (${withReading} with a reading) under ${sentenceGroups.length} words, ${left.size} left out; OpenJLPT lists ${words} words (${levelCounts}), ${withExamples} with examples.`
 			})
 		},
 		[GLOSSES_PACK]: {
@@ -319,10 +350,11 @@ async function main(argv) {
 	if (!openjlpt || args.some((a) => a !== '--check')) fail('usage: node scripts/build-openjlpt-words.mjs --openjlpt <dir> [--check] [--out <dir>]');
 	const root = fileURLToPath(new URL('..', import.meta.url));
 	const outDir = out ? resolve(out) : join(root, 'plugins', 'data');
-	const r = await buildPacks({ openjlptDir: resolve(openjlpt), outDir, check });
+	const skip = parseSkip(await readFile(join(root, 'scripts', 'openjlpt-words', 'skip.tsv'), 'utf8'));
+	const r = await buildPacks({ openjlptDir: resolve(openjlpt), outDir, skip, check });
 	const levels = Object.entries(r.perLevel).map(([k, v]) => `${k} ${v}`).join(', ');
 	console.log(`${r.words} words (${levels}), ${r.withExamples} with examples`);
-	console.log(`${SENTENCES_PACK}: ${r.sentences} sentences (${r.withReading} with a reading) under ${r.groups} words`);
+	console.log(`${SENTENCES_PACK}: ${r.sentences} sentences (${r.withReading} with a reading) under ${r.groups} words, ${r.skipped} left out (skip.tsv)`);
 	console.log(`${GLOSSES_PACK}: ${r.glosses} words (${r.repeats} repeats left out)`);
 	console.log(check ? `${outDir} is current` : `wrote ${outDir}`);
 }

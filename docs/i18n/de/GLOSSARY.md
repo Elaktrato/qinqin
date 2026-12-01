@@ -358,3 +358,11 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font names stay as they are.
 | Hold Shift … (hint) | Halte die Umschalttaste gedrückt … | the full noun in a sentence; bare „Alt“, „Strg“ |
 | Settings (in the add-on) | Einstellungen | means the add-on's options page there |
 | Not set up yet | Noch nicht eingerichtet | |
+
+## Grammar topics (#373)
+
+| English | German | Note |
+|---|---|---|
+| Topic (the Grammar list's filter) / Topics (a lesson's chips) | Thema / Themen | |
+| topic (は) as a grammar tag | Satzthema (は) | not „Thema (は)“ next to the filter |
+| emphasis / degree / addition / range | Hervorhebung / Ausmaß / Hinzufügung / Bereich | not Betonung (stress), Grad, Ergänzung (valency) |

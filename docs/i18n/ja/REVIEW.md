@@ -603,3 +603,17 @@ The 3 new keys `journal.photo.vertical`, `journal.photo.verticalNote`, `journal.
   (B's form; A suggested 使います). Kept 「上から下へ、右から左へ」 (B: fine; A would drop the first へ).
 - `journal.photo.verticalMissing` (both: 「縦書きの日本語のモデル」 stacks の): 「縦書き日本語用のモデルがありません。」 (B's form;
   A suggested 縦書き日本語のモデル).
+
+## Grammar topics (2026-12-01, #373)
+
+The 73 new keys (`grammar.browse.topic`, `grammar.browse.allTopics`, `grammar.lesson.topics` and the 70 labels
+`grammar.tag.*` of OpenJLPT's topic tags), read by two native-Japanese teacher agents (A, B) with the screens described
+and the glossary. Applied (builder's decisions):
+
+- Agreed by both: `ability` 「可能」 (the textbook term, 可能形), `completion` 「動作の完了」 (a bare 完了 reads as the
+  lesson state "Done"), `time` 「時間」 (a bare 時 is ambiguous as a chip), `manner` (both: 様子 is too close to 様態):
+  「やり方」 (B; the tag covers 〜方, 〜とおりに and 〜ずに, not only 付帯状況, A's proposal), `politeness` (both nits):
+  「丁寧な表現」 (B's form, matching くだけた表現 and 改まった表現; A proposed 丁寧語).
+- B only: `addition` 「付加」 (添加 first suggests food additives).
+- Not applied: B's 「分類」 for `grammar.browse.topic`, `allTopics` and `lesson.topics` — A accepted トピック and the glossary
+  uses トピック (topic labels); B's swap of `desire` 希望 and `wish` 願望 — A advised against it (both terms are in use).

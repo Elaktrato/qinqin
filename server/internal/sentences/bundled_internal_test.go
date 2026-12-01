@@ -46,7 +46,8 @@ func TestBundledTatoebaPacksParse(t *testing.T) {
 // sentences load as a sentences pack and pass the importer's checks; every
 // group names its reading, every sentence its Tatoeba id (its credit), and
 // the counts are those OpenJLPT 0d1d341 gives (7,245 words with examples,
-// 13,718 sentences, 10,517 with furigana).
+// 13,718 sentences, 10,517 with furigana) less the 4 sentences
+// scripts/openjlpt-words/skip.tsv leaves out (one word's only one).
 func TestBundledOpenJLPTSentencesPack(t *testing.T) {
 	dir := filepath.Join("..", "..", "..", "plugins", "data", "ja-sentences-openjlpt")
 	p, err := pack.LoadPack(dir)
@@ -75,8 +76,8 @@ func TestBundledOpenJLPTSentencesPack(t *testing.T) {
 			}
 		}
 	}
-	if len(groups) != 7245 || sentences != 13718 || withReading != 10517 {
-		t.Errorf("%d groups, %d sentences, %d with a reading; want 7245, 13718, 10517", len(groups), sentences, withReading)
+	if len(groups) != 7244 || sentences != 13714 || withReading != 10514 {
+		t.Errorf("%d groups, %d sentences, %d with a reading; want 7244, 13714, 10514", len(groups), sentences, withReading)
 	}
 	for _, f := range []string{"LICENSE", "LICENSE-TATOEBA", "ATTRIBUTION.md"} {
 		if _, err := os.Stat(filepath.Join(dir, f)); err != nil {

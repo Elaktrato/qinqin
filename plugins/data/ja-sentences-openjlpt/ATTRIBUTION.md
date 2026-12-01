@@ -10,7 +10,8 @@ Example sentences for the words on the JLPT lists, as OpenJLPT gives them (up to
   furigana with the ruby notation removed, kept only where OpenJLPT gives furigana and its base text is the sentence;
   romaji is not used.
 - Changes: converted to qinqin's sentences pack format; each group names the word's form and reading, and qinqin
-  files its sentences under the dictionary word with both. Nothing of the text is changed.
+  files its sentences under the dictionary word with both. Nothing of the text is changed; 4 sentences a
+  teacher review found wrong or unsuitable for learners are left out (`scripts/openjlpt-words/skip.tsv`).
 - Licence of this pack: CC BY-SA 4.0 (ShareAlike from OpenJLPT); the sentences themselves stay CC BY 2.0 FR.
 
 Source: OpenJLPT 0.3.0, https://github.com/evanclan/OpenJLPT, commit 0d1d3410bec90bd4098a7c72de820543cb4f707c, files and SHA-256:
@@ -22,7 +23,7 @@ Source: OpenJLPT 0.3.0, https://github.com/evanclan/OpenJLPT, commit 0d1d3410bec
 - `data/json/vocab/n1.json`: 09325eb676ec26044e9019afb5ddd460a394a0d8cb51b0b34d30d03124c131ff
 - `LICENSE`: 28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5
 
-Contents: 13718 sentences (10517 with a reading) under 7245 words; OpenJLPT lists 7811 words (N5 674, N4 630, N3 1659, N2 1778, N1 3070), 7245 with examples.
+Contents: 13714 sentences (10514 with a reading) under 7244 words, 4 left out; OpenJLPT lists 7811 words (N5 674, N4 630, N3 1659, N2 1778, N1 3070), 7245 with examples.
 
 Built by `node scripts/build-openjlpt-words.mjs --openjlpt <dir>` (a re-run on the same input gives the same bytes;
 `--check` compares); never edited by hand. See `docs/sources.md` and `LICENSING.md`.

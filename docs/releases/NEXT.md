@@ -14,7 +14,7 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 ## New
 
 - **More from OpenJLPT** (#373): Japanese words get up to two example sentences each from OpenJLPT's Tatoeba
-  picks (13,718, pack `ja-sentences-openjlpt`), with their Tatoeba id and, where OpenJLPT gives one, a furigana
+  picks (13,714, pack `ja-sentences-openjlpt`), with their Tatoeba id and, where OpenJLPT gives one, a furigana
   reading; they feed the sentence, cloze and Read the sentence cards. Japanese cards and the reader popup show
   Waller's short meaning first (pack `ja-glosses-openjlpt`) with the full JMdict meanings behind "more"; the entry
   page keeps JMdict in full, and hiding the dictionary in a workspace brings the full popup back. The Grammar list

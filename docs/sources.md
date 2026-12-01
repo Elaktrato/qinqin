@@ -45,7 +45,7 @@ seeds offline (`qinqin seed`):
 | **JLPT kanji (approximate)** (`jlpt-kanji`), Jonathan Waller's levels via OpenJLPT, gaps filled from KANJIDIC2 | Kanji by approximate JLPT level N5–N1 | CC BY-SA 4.0 (OpenJLPT, EDRDG); Waller's levels CC BY (credit tanos.co.uk) | https://www.tanos.co.uk/jlpt/, https://github.com/evanclan/OpenJLPT |
 | **JLPT words (approximate)** (`jlpt-words`), Jonathan Waller's levels via OpenJLPT, a reviewed core list, and qinqin's estimate (Jiten ranks, JMdict, `jlpt-kanji`) for the rest | 9,997 words by approximate JLPT level ≈ N5–≈ N1 (no official list since 2010) | CC BY-SA 4.0 (adapts OpenJLPT, the Jiten ranks and JMdict; Waller's levels CC BY, credit tanos.co.uk; the core list CC BY 4.0, qinqin contributors) | https://www.tanos.co.uk/jlpt/, https://github.com/evanclan/OpenJLPT, `scripts/prepare-jlpt-words.mjs` |
 | **Short meanings (JLPT words, Waller via OpenJLPT)** (`ja-glosses-openjlpt`), a short-meanings dictionary | Waller's short English meanings of 7,811 JLPT words, shown first on Japanese cards and in the lookup popup (JMdict in full on the entry page) | CC BY-SA 4.0 (OpenJLPT); Waller's glosses CC BY (credit tanos.co.uk), some repaired from JMdict (EDRDG, CC BY-SA 4.0) | https://www.tanos.co.uk/jlpt/, https://github.com/evanclan/OpenJLPT |
-| **Word example sentences (OpenJLPT, Tatoeba)** (`ja-sentences-openjlpt`) | 13,718 Tatoeba sentences, up to two per JLPT word, each credited with its Tatoeba id; furigana readings from OpenJLPT where it gives them | CC BY-SA 4.0 (OpenJLPT: the choice and the furigana); the sentences CC BY 2.0 FR (Tatoeba) | https://github.com/evanclan/OpenJLPT, https://tatoeba.org |
+| **Word example sentences (OpenJLPT, Tatoeba)** (`ja-sentences-openjlpt`) | 13,714 Tatoeba sentences, up to two per JLPT word, each credited with its Tatoeba id; furigana readings from OpenJLPT where it gives them | CC BY-SA 4.0 (OpenJLPT: the choice and the furigana); the sentences CC BY 2.0 FR (Tatoeba) | https://github.com/evanclan/OpenJLPT, https://tatoeba.org |
 | **KanjiVG components** (`kanjivg-components`), derived from KanjiVG r20260714 | The parts each kanji is drawn from (6,312 kanji), for the radical and part lookup | CC BY-SA 3.0 (© Ulrich Apel); the derived index under the same licence | https://kanjivg.tagaini.net |
 
 Optional, local only (not bundled): **Chinese components** (`zh-components`) for the radical and part lookup; see "Character components".
@@ -370,8 +370,8 @@ kept outside the repository (the clone commands are in `scripts/prepare-level-pa
 gives the same bytes and `--check` compares. OpenJLPT lists 7,811 words (N5 674, N4 630, N3 1,659, N2 1,778, N1
 3,070; `data/json/meta.json`), 7,245 of them with examples. Romaji is never read.
 
-- **Word example sentences (OpenJLPT, Tatoeba)** (`ja-sentences-openjlpt`, type `sentences`; bundled): the 13,718
-  example sentences OpenJLPT gives the words (up to two each), found by OpenJLPT through Tatoeba's Japanese word index
+- **Word example sentences (OpenJLPT, Tatoeba)** (`ja-sentences-openjlpt`, type `sentences`; bundled): 13,714 of the
+  13,718 example sentences OpenJLPT gives the words (up to two each), found by OpenJLPT through Tatoeba's Japanese word index
   (the Tanaka Corpus "B lines"). **Sentences and translations: Tatoeba, CC BY 2.0 FR**, written by Tatoeba's
   contributors; OpenJLPT gives each sentence's Tatoeba id (`tatoeba_id`) but no owner and no translation id, so qinqin
   credits each sentence as "Tatoeba #<id>" linked to `https://tatoeba.org/sentences/show/<id>`, the page that names
@@ -379,10 +379,13 @@ gives the same bytes and `--check` compares. OpenJLPT lists 7,811 words (N5 674,
   OpenJLPT, CC BY-SA 4.0**, so the pack is CC BY-SA 4.0 (`LICENSE`, OpenJLPT's legal code; `LICENSE-TATOEBA` gives the
   CC BY 2.0 FR URI as its section 4a allows). The kana reading is OpenJLPT's furigana (`{漢字|かな}`) with the notation
   removed, only where OpenJLPT gives it (present "only when every kanji could be read with confidence") and its base
-  text is the sentence: 10,517 sentences; the others have no reading and qinqin's own furigana applies. Each word group
+  text is the sentence: 10,514 sentences; the others have no reading and qinqin's own furigana applies. Each word group
   names the word's form and reading, and the import files the sentences under the JMdict word with both. 2,820 of the
   sentences are also in `ja-sentences-tatoeba`; an entry lists such a sentence once (the copy with an owner). The
-  sentences feed the entry page and the sentence, cloze and Read the sentence cards like every sentences pack.
+  sentences feed the entry page and the sentence, cloze and Read the sentence cards like every sentences pack. Four
+  sentences two teacher agents found wrong or unsuitable in a 30-word sample are left out by id
+  (`scripts/openjlpt-words/skip.tsv`, CC BY 4.0, ids and reasons only, `scripts/openjlpt-words/NOTICE`); no text is
+  changed.
 - **Short meanings (JLPT words, Waller via OpenJLPT)** (`ja-glosses-openjlpt`, type `dictionary`, format
   `glosses-json`; bundled): OpenJLPT's `meanings` of the 7,811 words — **Jonathan Waller's English glosses (CC BY,
   credit tanos.co.uk**, his statement is quoted under "Level lists"), most important first, which OpenJLPT cleaned up

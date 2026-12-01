@@ -5,7 +5,7 @@ import { mkdtemp, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import { buildPacks, glossLine, sentenceGroup } from './build-openjlpt-words.mjs';
+import { buildPacks, glossLine, parseSkip, sentenceGroup } from './build-openjlpt-words.mjs';
 
 const sha = (s) => createHash('sha256').update(s).digest('hex');
 
@@ -125,4 +125,21 @@ test('buildPacks refuses an input that is not the pinned one and a word filed un
 	);
 	const g = await fixture({ n5: [word({ level: 'N4' })] });
 	await assert.rejects(buildPacks({ openjlptDir: g.oj, outDir: g.out, pins: g.pins, commit: 'c'.repeat(40), release: '0' }), /n5\.json.*N4/);
+});
+
+test('parseSkip reads the reviewed list of sentences left out and refuses mistakes', () => {
+	assert.deepEqual(parseSkip('# id\tword\twhy\n172502\tしょうがない\twrong translation\n'), new Map([[172502, { word: 'しょうがない', why: 'wrong translation' }]]));
+	assert.throws(() => parseSkip('x\tw\twhy\n'), /line 1/);
+	assert.throws(() => parseSkip('1\tw\n'), /line 1/);
+	assert.throws(() => parseSkip('1\tw\twhy\n1\tw\twhy\n'), /twice/);
+});
+
+test('buildPacks leaves out a reviewed sentence and refuses a stale skip line', async () => {
+	const f = await fixture({ n5: [word()] });
+	const opts = { openjlptDir: f.oj, outDir: f.out, pins: f.pins, commit: 'c'.repeat(40), release: '0' };
+	const r = await buildPacks({ ...opts, skip: new Map([[187219, { word: '会う', why: 'unsuitable' }]]) });
+	assert.equal(r.sentences, 1);
+	assert.equal(r.skipped, 1);
+	assert.doesNotMatch(await readFile(join(f.out, 'ja-sentences-openjlpt', 'sentences.json'), 'utf8'), /187219/);
+	await assert.rejects(buildPacks({ ...opts, skip: new Map([[999, { word: '会う', why: 'x' }]]) }), /999.*not a sentence of 会う/);
 });

@@ -20,7 +20,7 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
 - **Sentences packs**: a word group may carry `reading` (resolved by form and reading); a sentence's credit may be
   its `id` alone (`tid` optional; a `tby` still needs its `tid`), shown "Tatoeba #<id>". A Tatoeba sentence two packs
   give one entry is listed once by `GET /api/entries/{id}` and the eligibility rule (the copy with an owner, else the
-  first, in the first copy's place). Pack `ja-sentences-openjlpt` (13,718 Tatoeba sentences via OpenJLPT).
+  first, in the first copy's place). Pack `ja-sentences-openjlpt` (13,714 Tatoeba sentences via OpenJLPT).
 - **Grammar**: a lesson may carry `tags` (0–10 ids `^[a-z]+(-[a-z]+)*$`, at most 40 characters). `GET /api/grammar`
   summaries carry `tags` when the point has any: the lesson's own, then those of the installed lessons of other packs
   teaching the same point (`sameAs`, either direction); `GET /api/grammar/{pack}/{lesson}` adds `tags` (always an

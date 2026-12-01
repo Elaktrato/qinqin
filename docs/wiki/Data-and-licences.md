@@ -45,7 +45,7 @@ The dictionary files are redistributed **unmodified**; the Jiten list is a conve
 | Pack | Provides | Licence |
 |---|---|---|
 | Tatoeba example sentences, Mandarin (`zh-sentences-tatoeba`) | Sentences with an English translation and generated pinyin, filed under CC-CEDICT words | CC BY 2.0 FR; some sentences CC0 1.0; readings CC BY-SA 4.0 (CC-CEDICT) |
-| Word example sentences (OpenJLPT, Tatoeba) (`ja-sentences-openjlpt`) | 13,718 Tatoeba sentences, up to two per JLPT word as OpenJLPT picked them, each credited "Tatoeba #<id>" with a link to its page; OpenJLPT's furigana as the reading where it gives one (#373) | CC BY-SA 4.0 (OpenJLPT); the sentences CC BY 2.0 FR |
+| Word example sentences (OpenJLPT, Tatoeba) (`ja-sentences-openjlpt`) | 13,714 Tatoeba sentences, up to two per JLPT word as OpenJLPT picked them (4 left out after review), each credited "Tatoeba #<id>" with a link to its page; OpenJLPT's furigana as the reading where it gives one (#373) | CC BY-SA 4.0 (OpenJLPT); the sentences CC BY 2.0 FR |
 | Tatoeba example sentences, Japanese (`ja-sentences-tatoeba`) | Sentences (including the Tanaka corpus) with an English translation and, where certain, generated kana, filed under JMdict words | CC BY 2.0 FR; some sentences CC0 1.0; readings CC BY-SA 4.0 (JMdict, EDRDG) |
 
 **Built into the image, not committed:**
