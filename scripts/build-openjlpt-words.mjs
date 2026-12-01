@@ -1,0 +1,335 @@
+#!/usr/bin/env node
+// Build plugins/data/ja-sentences-openjlpt and plugins/data/ja-glosses-openjlpt
+// from OpenJLPT's vocabulary (https://github.com/evanclan/OpenJLPT, CC BY-SA
+// 4.0) at the commit scripts/prepare-level-packs.mjs pins (#373,
+// docs/superpowers/plans/2026-12-01-373-openjlpt-more.md):
+//
+//   - ja-sentences-openjlpt (type sentences): the Tatoeba example sentences
+//     OpenJLPT gives each word (up to two; CC BY 2.0 FR), filed under the word
+//     by its form and reading, each with its Tatoeba id, and the kana reading
+//     from OpenJLPT's furigana ({漢字|かな}) only where OpenJLPT gives one;
+//   - ja-glosses-openjlpt (type dictionary, format glosses-json): Jonathan
+//     Waller's English glosses (CC BY, credit tanos.co.uk) as OpenJLPT gives
+//     them, most important first, the short meaning of the word.
+//
+// Usage:
+//
+//   node scripts/build-openjlpt-words.mjs --openjlpt <dir> [--check] [--out <dir>]
+//
+// --openjlpt is a checkout of OpenJLPT at OPENJLPT_COMMIT (never committed);
+// only data/json/vocab/n5..n1.json and LICENSE are read, as data, and each
+// must have its pinned SHA-256 (OPENJLPT_SHA256). Romaji is never read.
+// --out (default plugins/data) is where the two pack directories go. --check
+// builds in memory and fails when a committed file differs.
+import { createHash } from 'node:crypto';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { join, resolve } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+
+import { readingFromFurigana } from './build-openjlpt-grammar.mjs';
+import { OPENJLPT_COMMIT, OPENJLPT_SHA256 } from './prepare-level-packs.mjs';
+
+export class WordsError extends Error {}
+
+function fail(message) {
+	throw new WordsError(message);
+}
+
+export const SENTENCES_PACK = 'ja-sentences-openjlpt';
+export const GLOSSES_PACK = 'ja-glosses-openjlpt';
+const LEVELS = ['N5', 'N4', 'N3', 'N2', 'N1'];
+
+// The server's limits for a sentence and a gloss line (sentences.go, dict/glosses.go).
+const MAX_SENTENCE = 500;
+const MAX_GLOSS = 300;
+const MAX_GLOSSES = 20;
+const CONTROL = /[\u0000-\u001f\u007f-\u009f]/;
+
+const runes = (s) => Array.from(s).length;
+
+function text(at, s, max) {
+	if (typeof s !== 'string' || s.trim() === '') fail(`${at}: is required`);
+	if (CONTROL.test(s)) fail(`${at}: contains a control character`);
+	if (runes(s) > max) fail(`${at}: ${runes(s)} characters, at most ${max}`);
+	return s.trim();
+}
+
+function head(v, file) {
+	if (v === null || typeof v !== 'object' || Array.isArray(v)) fail(`${file}: a word must be an object`);
+	const word = text(`${file}: word ${JSON.stringify(v.id)}`, v.word, 100);
+	const reading = text(`${file}: ${word}.reading`, v.reading, 100);
+	return { word, reading };
+}
+
+/**
+ * sentenceGroup is the word's group of sentences.json: its form, its reading
+ * (the import resolves by both) and its examples in OpenJLPT's order, each
+ * with its Tatoeba id, its sentence and translation, and the kana reading of
+ * OpenJLPT's furigana where OpenJLPT gives one that fits the sentence
+ * (readingFromFurigana); null for a word without examples.
+ */
+export function sentenceGroup(v, file) {
+	const { word, reading } = head(v, file);
+	if (v.examples === undefined || v.examples === null) return null;
+	if (!Array.isArray(v.examples)) fail(`${file}: ${word}.examples: want a list`);
+	if (v.examples.length === 0) return null;
+	const sentences = v.examples.map((e, i) => {
+		const at = `${file}: ${word}.examples[${i}]`;
+		if (e === null || typeof e !== 'object') fail(`${at}: must be an object`);
+		if (!Number.isInteger(e.tatoeba_id) || e.tatoeba_id < 1) fail(`${at}: tatoeba_id is required`);
+		const hanzi = text(`${at}.ja`, e.ja, MAX_SENTENCE);
+		const translation = text(`${at}.en`, e.en, MAX_SENTENCE);
+		const s = { id: e.tatoeba_id, hanzi };
+		const pinyin = e.furigana === undefined ? '' : readingFromFurigana(e.furigana, hanzi);
+		if (pinyin !== '') s.pinyin = pinyin;
+		s.translation = translation;
+		return s;
+	});
+	return { word, reading, sentences };
+}
+
+/** glossLine is the word's line of glosses.json: Waller's meanings, most important first. */
+export function glossLine(v, file) {
+	const { word, reading } = head(v, file);
+	if (!Array.isArray(v.meanings) || v.meanings.length < 1 || v.meanings.length > MAX_GLOSSES) {
+		fail(`${file}: ${word}.meanings: want 1 to ${MAX_GLOSSES}`);
+	}
+	return { word, reading, glosses: v.meanings.map((m, i) => text(`${file}: ${word}.meanings[${i}]`, m, MAX_GLOSS)) };
+}
+
+function sha256(buf) {
+	return createHash('sha256').update(buf).digest('hex');
+}
+
+const WALLER = "Jonathan Waller's JLPT Resources (tanos.co.uk, https://www.tanos.co.uk/jlpt/), CC BY";
+const OPENJLPT = 'OpenJLPT (https://github.com/evanclan/OpenJLPT), OpenJLPT contributors, CC BY-SA 4.0';
+
+export function sentencesManifest(commit, release) {
+	const short = commit.slice(0, 7);
+	return {
+		id: SENTENCES_PACK,
+		name: 'Word example sentences (OpenJLPT, Tatoeba)',
+		version: `openjlpt@${short}`,
+		type: 'sentences',
+		language: 'ja',
+		format: 'json',
+		license: 'CC BY-SA 4.0 (OpenJLPT: the choice of sentences and the furigana readings); sentences CC BY 2.0 FR (Tatoeba)',
+		attribution: `Example sentences from Tatoeba (https://tatoeba.org) and its contributors, CC BY 2.0 FR, each credited with its Tatoeba id and page; chosen for each JLPT word, with furigana readings, by ${OPENJLPT}, release ${release} (commit ${short}). Converted for qinqin.`,
+		notice:
+			`Example sentences for JLPT words from [OpenJLPT](https://github.com/evanclan/OpenJLPT) (release ${release}, commit ${short}), released under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); this pack is shared under the same licence. The sentences and their English translations come from [Tatoeba](https://tatoeba.org) (the Tanaka Corpus) and are written by Tatoeba's contributors under [CC BY 2.0 FR](https://creativecommons.org/licenses/by/2.0/fr/). Each sentence shows its Tatoeba id, linked to its page on Tatoeba, which names its contributor.\n\n` +
+			`OpenJLPT chose up to two sentences per word and gave furigana where every reading was certain; qinqin shows that reading and leaves the others to its own readings. qinqin files each sentence under the dictionary word with the same form and reading. Not reviewed by a native speaker for qinqin.`
+	};
+}
+
+export function glossesManifest(commit, release) {
+	const short = commit.slice(0, 7);
+	return {
+		id: GLOSSES_PACK,
+		name: 'Short meanings (JLPT words, Waller via OpenJLPT)',
+		version: `openjlpt@${short}`,
+		type: 'dictionary',
+		language: 'ja',
+		format: 'glosses-json',
+		license: 'CC-BY-SA-4.0',
+		attribution: `Short English meanings of JLPT words from ${WALLER}, as read from ${OPENJLPT}, release ${release} (commit ${short}), which repaired some from JMdict (EDRDG, CC BY-SA 4.0). Converted for qinqin.`,
+		notice:
+			`Short English meanings of the words on Jonathan Waller's JLPT lists ([tanos.co.uk](https://www.tanos.co.uk/jlpt/), CC BY: "use anything here however you like … but credit my site"), as [OpenJLPT](https://github.com/evanclan/OpenJLPT) (release ${release}, commit ${short}) gives them under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), most important first; OpenJLPT repaired some from [JMdict](https://www.edrdg.org/) (EDRDG, CC BY-SA 4.0). This pack is shared under CC BY-SA 4.0.\n\n` +
+			`qinqin adds them to the dictionary word with the same form and reading and shows them first on cards and in the lookup popup, with the other dictionaries' meanings behind "more"; the entry page shows every dictionary in full. Hide this dictionary in a workspace's settings to see the full meanings in the popup again.`
+	};
+}
+
+function attribution({ title, lines, sums, commit, release, counts }) {
+	return [
+		`# ${title}`,
+		'',
+		...lines,
+		'',
+		`Source: OpenJLPT ${release}, https://github.com/evanclan/OpenJLPT, commit ${commit}, files and SHA-256:`,
+		'',
+		...Object.entries(sums).map(([name, sum]) => `- \`${name}\`: ${sum}`),
+		'',
+		`Contents: ${counts}`,
+		'',
+		'Built by `node scripts/build-openjlpt-words.mjs --openjlpt <dir>` (a re-run on the same input gives the same bytes;',
+		'`--check` compares); never edited by hand. See `docs/sources.md` and `LICENSING.md`.',
+		''
+	].join('\n');
+}
+
+const json = (v) => `${JSON.stringify(v, null, 2)}\n`;
+const lines = (key, list) => `{"${key}":[\n${list.map((x) => JSON.stringify(x)).join(',\n')}\n]}\n`;
+
+/**
+ * buildPacks reads the pinned vocabulary files, checks them, and writes (or
+ * with check compares) the two packs under outDir. Every word of OpenJLPT
+ * counts in perLevel (its meta.json counts); a word whose form and reading an
+ * easier level already listed adds its unseen sentences to that group and no
+ * second gloss line (repeats).
+ */
+export async function buildPacks({ openjlptDir, outDir, pins = OPENJLPT_SHA256, commit = OPENJLPT_COMMIT, release = '0.3.0', check = false }) {
+	const sums = {};
+	const read = async (rel) => {
+		const buf = await readFile(join(openjlptDir, ...rel.split('/')));
+		const want = pins[rel];
+		if (sha256(buf) !== want) fail(`${rel}: SHA-256 ${sha256(buf)} is not the pin's ${want} (update OPENJLPT_SHA256 deliberately)`);
+		sums[rel] = want;
+		return buf;
+	};
+	const perLevel = {};
+	const groups = new Map();
+	const glossLines = new Map();
+	let words = 0;
+	let withExamples = 0;
+	let repeats = 0;
+	for (const level of LEVELS) {
+		const rel = `data/json/vocab/${level.toLowerCase()}.json`;
+		const file = `${level.toLowerCase()}.json`;
+		let list;
+		try {
+			list = JSON.parse((await read(rel)).toString('utf8'));
+		} catch (err) {
+			if (err instanceof WordsError) throw err;
+			fail(`${rel}: not valid JSON: ${err.message}`);
+		}
+		if (!Array.isArray(list)) fail(`${rel}: want a list of words`);
+		perLevel[level] = list.length;
+		for (const v of list) {
+			if (v?.level !== level) fail(`${file}: ${JSON.stringify(v?.word)} says level ${JSON.stringify(v?.level)}`);
+			words++;
+			const g = sentenceGroup(v, file);
+			const line = glossLine(v, file);
+			const key = `${line.word}\u0000${line.reading}`;
+			if (glossLines.has(key)) repeats++;
+			else glossLines.set(key, line);
+			if (g === null) continue;
+			withExamples++;
+			const have = groups.get(key);
+			if (!have) {
+				groups.set(key, g);
+				continue;
+			}
+			for (const s of g.sentences) if (!have.sentences.some((x) => x.id === s.id)) have.sentences.push(s);
+		}
+	}
+	const license = await read('LICENSE');
+
+	const sentenceGroups = [...groups.values()];
+	const sentences = sentenceGroups.reduce((n, g) => n + g.sentences.length, 0);
+	const withReading = sentenceGroups.reduce((n, g) => n + g.sentences.filter((s) => s.pinyin !== undefined).length, 0);
+	const result = { perLevel, words, withExamples, groups: sentenceGroups.length, sentences, withReading, glosses: glossLines.size, repeats };
+	const levelCounts = LEVELS.map((l) => `${l} ${perLevel[l]}`).join(', ');
+	const short = commit.slice(0, 7);
+
+	const files = {
+		[SENTENCES_PACK]: {
+			'manifest.json': json(sentencesManifest(commit, release)),
+			'sentences.json': lines('entries', sentenceGroups),
+			LICENSE: license,
+			'LICENSE-TATOEBA':
+				'The sentences and their English translations in sentences.json come from Tatoeba (https://tatoeba.org) and are\n' +
+				"licensed by their contributors under the Creative Commons Attribution 2.0 France licence (CC BY 2.0 FR). As that\n" +
+				"licence allows (section 4a), this file gives its Uniform Resource Identifier instead of a copy:\n\n" +
+				'    https://creativecommons.org/licenses/by/2.0/fr/legalcode\n\n' +
+				'Each sentence carries its Tatoeba id ("id" in sentences.json); its page, which names its contributor, is\n' +
+				'https://tatoeba.org/sentences/show/<id>, and qinqin shows the id, linked to that page, with the sentence.\n\n' +
+				'The choice of sentences and the readings ("pinyin", from OpenJLPT\'s furigana) are OpenJLPT\'s, CC BY-SA 4.0; its\n' +
+				'legal code is LICENSE.\n',
+			'ATTRIBUTION.md': attribution({
+				title: 'Word example sentences (OpenJLPT, Tatoeba)',
+				lines: [
+					'Example sentences for the words on the JLPT lists, as OpenJLPT gives them (up to two per word).',
+					'',
+					'- Sentences and translations: Tatoeba (https://tatoeba.org), the Tanaka Corpus, by Tatoeba\'s contributors, CC BY 2.0 FR',
+					'  (https://creativecommons.org/licenses/by/2.0/fr/; `LICENSE-TATOEBA`). Each sentence keeps its Tatoeba id (`id`),',
+					'  and qinqin shows it as "Tatoeba #<id>" linked to https://tatoeba.org/sentences/show/<id>, the page that names its',
+					'  contributor. OpenJLPT gives no owner and no translation id, so none is shown.',
+					`- Choice of sentences and furigana readings: ${OPENJLPT} (\`LICENSE\`). The reading (\`pinyin\`) is OpenJLPT's`,
+					'  furigana with the ruby notation removed, kept only where OpenJLPT gives furigana and its base text is the sentence;',
+					'  romaji is not used.',
+					"- Changes: converted to qinqin's sentences pack format; each group names the word's form and reading, and qinqin",
+					'  files its sentences under the dictionary word with both. Nothing of the text is changed.',
+					'- Licence of this pack: CC BY-SA 4.0 (ShareAlike from OpenJLPT); the sentences themselves stay CC BY 2.0 FR.'
+				],
+				sums: { 'data/json/vocab/n5.json': sums['data/json/vocab/n5.json'], 'data/json/vocab/n4.json': sums['data/json/vocab/n4.json'], 'data/json/vocab/n3.json': sums['data/json/vocab/n3.json'], 'data/json/vocab/n2.json': sums['data/json/vocab/n2.json'], 'data/json/vocab/n1.json': sums['data/json/vocab/n1.json'], LICENSE: sums.LICENSE },
+				commit,
+				release,
+				counts: `${sentences} sentences (${withReading} with a reading) under ${sentenceGroups.length} words; OpenJLPT lists ${words} words (${levelCounts}), ${withExamples} with examples.`
+			})
+		},
+		[GLOSSES_PACK]: {
+			'manifest.json': json(glossesManifest(commit, release)),
+			'glosses.json': lines('entries', [...glossLines.values()]),
+			LICENSE: license,
+			'ATTRIBUTION.md': attribution({
+				title: 'Short meanings (JLPT words, Waller via OpenJLPT)',
+				lines: [
+					"Short English meanings of the words on Jonathan Waller's JLPT lists, most important first.",
+					'',
+					`- Meanings: ${WALLER}. Waller's site states (snapshot of 2025-11-14,`,
+					'  https://web.archive.org/web/20251114165345/https://www.tanos.co.uk/): "Everything on this site (that I\'m not',
+					'  selling), is licenced under Creative Commons "BY". Basically this means... use anything here however you like',
+					'  (commercial or non-commercial), but credit my site. (A link would be nice.)"',
+					`- Read from ${OPENJLPT} (\`LICENSE\`), which cleaned Waller's lists up and repaired truncated glosses from JMdict`,
+					'  (EDRDG, https://www.edrdg.org/, CC BY-SA 4.0).',
+					"- Changes: converted to qinqin's glosses-json format (word, reading, glosses); nothing of the text is changed.",
+					'  qinqin adds each line as one sense to the dictionary word with the same form and reading.',
+					'- Licence of this pack: CC BY-SA 4.0 (ShareAlike from OpenJLPT); credit tanos.co.uk and OpenJLPT.'
+				],
+				sums: { 'data/json/vocab/n5.json': sums['data/json/vocab/n5.json'], 'data/json/vocab/n4.json': sums['data/json/vocab/n4.json'], 'data/json/vocab/n3.json': sums['data/json/vocab/n3.json'], 'data/json/vocab/n2.json': sums['data/json/vocab/n2.json'], 'data/json/vocab/n1.json': sums['data/json/vocab/n1.json'], LICENSE: sums.LICENSE },
+				commit,
+				release,
+				counts: `${glossLines.size} words (${repeats} repeats of an easier level's word left out); OpenJLPT lists ${words} words (${levelCounts}).`
+			})
+		}
+	};
+	for (const [pack, packFiles] of Object.entries(files)) {
+		const dir = join(outDir, pack);
+		if (!check) await mkdir(dir, { recursive: true });
+		for (const [name, content] of Object.entries(packFiles)) {
+			const want = Buffer.isBuffer(content) ? content : Buffer.from(content, 'utf8');
+			if (check) {
+				let have = Buffer.alloc(0);
+				try {
+					have = await readFile(join(dir, name));
+				} catch {
+					// missing counts as stale
+				}
+				if (!have.equals(want)) fail(`${pack}/${name} is stale: run node scripts/build-openjlpt-words.mjs --openjlpt <dir> (openjlpt@${short})`);
+			} else {
+				await writeFile(join(dir, name), want);
+			}
+		}
+	}
+	return result;
+}
+
+async function main(argv) {
+	const args = [...argv];
+	const flag = (name) => {
+		const i = args.indexOf(name);
+		if (i < 0) return '';
+		const value = args[i + 1] ?? '';
+		if (!value || value.startsWith('--')) fail(`${name} needs a value`);
+		args.splice(i, 2);
+		return value;
+	};
+	const openjlpt = flag('--openjlpt');
+	const out = flag('--out');
+	const check = args.includes('--check');
+	if (!openjlpt || args.some((a) => a !== '--check')) fail('usage: node scripts/build-openjlpt-words.mjs --openjlpt <dir> [--check] [--out <dir>]');
+	const root = fileURLToPath(new URL('..', import.meta.url));
+	const outDir = out ? resolve(out) : join(root, 'plugins', 'data');
+	const r = await buildPacks({ openjlptDir: resolve(openjlpt), outDir, check });
+	const levels = Object.entries(r.perLevel).map(([k, v]) => `${k} ${v}`).join(', ');
+	console.log(`${r.words} words (${levels}), ${r.withExamples} with examples`);
+	console.log(`${SENTENCES_PACK}: ${r.sentences} sentences (${r.withReading} with a reading) under ${r.groups} words`);
+	console.log(`${GLOSSES_PACK}: ${r.glosses} words (${r.repeats} repeats left out)`);
+	console.log(check ? `${outDir} is current` : `wrote ${outDir}`);
+}
+
+if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
+	main(process.argv.slice(2)).catch((err) => {
+		console.error(err instanceof WordsError ? `build-openjlpt-words: ${err.message}` : err);
+		process.exit(1);
+	});
+}

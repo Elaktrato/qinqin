@@ -1,0 +1,128 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { mkdtemp, mkdir, readFile, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+
+import { buildPacks, glossLine, sentenceGroup } from './build-openjlpt-words.mjs';
+
+const sha = (s) => createHash('sha256').update(s).digest('hex');
+
+const word = (over = {}) => ({
+	id: 'ada066edfd',
+	word: '会う',
+	reading: 'あう',
+	romaji: 'au',
+	meanings: ['to meet'],
+	level: 'N5',
+	pos: ['v5u'],
+	jmdict_id: 1198180,
+	examples: [
+		{ ja: 'もうスミスさんに会われましたね。', furigana: 'もうスミスさんに{会|あ}われましたね。', en: "You've met Mr. Smith already, haven't you?", tatoeba_id: 194412 },
+		{ ja: '夏の通学服は白と青のチェックです。', en: 'My summer school dress is blue and white checkered.', tatoeba_id: 187219 }
+	],
+	...over
+});
+
+test('sentenceGroup files the sentences under word and reading with their Tatoeba id', () => {
+	const g = sentenceGroup(word(), 'n5.json');
+	assert.deepEqual(g, {
+		word: '会う',
+		reading: 'あう',
+		sentences: [
+			{ id: 194412, hanzi: 'もうスミスさんに会われましたね。', pinyin: 'もうスミスさんにあわれましたね。', translation: "You've met Mr. Smith already, haven't you?" },
+			// No furigana: no reading (qinqin's own furigana applies), never a guess.
+			{ id: 187219, hanzi: '夏の通学服は白と青のチェックです。', translation: 'My summer school dress is blue and white checkered.' }
+		]
+	});
+	// Romaji is never read: nothing of it reaches the pack.
+	assert.doesNotMatch(JSON.stringify(g), /\bau\b/);
+});
+
+test('sentenceGroup refuses a furigana whose base text is not the sentence, and drops a word without examples', () => {
+	const g = sentenceGroup(word({ examples: [{ ja: '本です。', furigana: '{本|ほん}だ。', en: 'A book.', tatoeba_id: 5 }] }), 'n5.json');
+	assert.equal(g.sentences[0].pinyin, undefined);
+	assert.equal(sentenceGroup(word({ examples: [] }), 'n5.json'), null);
+	assert.equal(sentenceGroup(word({ examples: undefined }), 'n5.json'), null);
+	assert.throws(() => sentenceGroup(word({ examples: [{ ja: '本', en: 'book' }] }), 'n5.json'), /tatoeba_id/);
+	assert.throws(() => sentenceGroup(word({ examples: [{ ja: '', en: 'book', tatoeba_id: 1 }] }), 'n5.json'), /ja/);
+});
+
+test('glossLine keeps Waller\'s meanings in order and checks them', () => {
+	assert.deepEqual(glossLine(word({ meanings: ['plate', 'dish'] }), 'n5.json'), { word: '会う', reading: 'あう', glosses: ['plate', 'dish'] });
+	assert.throws(() => glossLine(word({ meanings: [] }), 'n5.json'), /meanings/);
+	assert.throws(() => glossLine(word({ meanings: ['a\u0007'] }), 'n5.json'), /control/);
+});
+
+async function fixture(levels = {}) {
+	const oj = await mkdtemp(join(tmpdir(), 'oj-words-'));
+	await mkdir(join(oj, 'data', 'json', 'vocab'), { recursive: true });
+	const pins = {};
+	for (const n of ['n5', 'n4', 'n3', 'n2', 'n1']) {
+		const text = `${JSON.stringify(levels[n] ?? [], null, 2)}\n`;
+		await writeFile(join(oj, 'data', 'json', 'vocab', `${n}.json`), text);
+		pins[`data/json/vocab/${n}.json`] = sha(text);
+	}
+	await writeFile(join(oj, 'LICENSE'), 'Attribution-ShareAlike 4.0 International\n');
+	pins.LICENSE = sha('Attribution-ShareAlike 4.0 International\n');
+	const out = await mkdtemp(join(tmpdir(), 'oj-out-'));
+	return { oj, out, pins };
+}
+
+test('buildPacks writes both packs reproducibly, counts per level, and --check finds them current, then stale', async () => {
+	const f = await fixture({
+		n5: [word(), word({ id: 'b', word: '青', reading: 'あお', meanings: ['blue'], examples: [] })],
+		n4: [word({ id: 'c', level: 'N4' })]
+	});
+	const opts = { openjlptDir: f.oj, outDir: f.out, pins: f.pins, commit: '0d1d3410bec90bd4098a7c72de820543cb4f707c', release: '0.3.0' };
+	const r = await buildPacks(opts);
+	assert.deepEqual(r.perLevel, { N5: 2, N4: 1, N3: 0, N2: 0, N1: 0 });
+	assert.equal(r.words, 3);
+	assert.equal(r.withExamples, 2);
+	// 会う at N4 repeats N5's word: its sentences and its gloss are kept once.
+	assert.equal(r.groups, 1);
+	assert.equal(r.sentences, 2);
+	assert.equal(r.withReading, 1);
+	assert.equal(r.glosses, 2);
+	assert.equal(r.repeats, 1);
+
+	const sentences = await readFile(join(f.out, 'ja-sentences-openjlpt', 'sentences.json'), 'utf8');
+	assert.match(sentences, /^\{"entries":\[\n\{"word":"会う","reading":"あう","sentences":\[/);
+	const glosses = JSON.parse(await readFile(join(f.out, 'ja-glosses-openjlpt', 'glosses.json'), 'utf8'));
+	assert.deepEqual(glosses.entries, [
+		{ word: '会う', reading: 'あう', glosses: ['to meet'] },
+		{ word: '青', reading: 'あお', glosses: ['blue'] }
+	]);
+	const sm = JSON.parse(await readFile(join(f.out, 'ja-sentences-openjlpt', 'manifest.json'), 'utf8'));
+	assert.equal(sm.type, 'sentences');
+	assert.equal(sm.version, 'openjlpt@0d1d341');
+	assert.match(sm.license, /CC BY-SA 4\.0/);
+	assert.match(sm.license, /CC BY 2\.0 FR/);
+	const gm = JSON.parse(await readFile(join(f.out, 'ja-glosses-openjlpt', 'manifest.json'), 'utf8'));
+	assert.equal(gm.type, 'dictionary');
+	assert.equal(gm.format, 'glosses-json');
+	assert.match(gm.attribution, /tanos\.co\.uk/);
+	for (const pack of ['ja-sentences-openjlpt', 'ja-glosses-openjlpt']) {
+		assert.equal(await readFile(join(f.out, pack, 'LICENSE'), 'utf8'), 'Attribution-ShareAlike 4.0 International\n');
+		assert.match(await readFile(join(f.out, pack, 'ATTRIBUTION.md'), 'utf8'), new RegExp(f.pins['data/json/vocab/n5.json']));
+	}
+
+	// The same input gives the same bytes.
+	const first = sentences;
+	await buildPacks(opts);
+	assert.equal(await readFile(join(f.out, 'ja-sentences-openjlpt', 'sentences.json'), 'utf8'), first);
+	await buildPacks({ ...opts, check: true });
+	await writeFile(join(f.out, 'ja-glosses-openjlpt', 'glosses.json'), '{}\n');
+	await assert.rejects(buildPacks({ ...opts, check: true }), /glosses\.json is stale/);
+});
+
+test('buildPacks refuses an input that is not the pinned one and a word filed under another level', async () => {
+	const f = await fixture({ n5: [word()] });
+	await assert.rejects(
+		buildPacks({ openjlptDir: f.oj, outDir: f.out, pins: { ...f.pins, 'data/json/vocab/n5.json': '0'.repeat(64) }, commit: 'c'.repeat(40), release: '0' }),
+		/n5\.json.*pin/
+	);
+	const g = await fixture({ n5: [word({ level: 'N4' })] });
+	await assert.rejects(buildPacks({ openjlptDir: g.oj, outDir: g.out, pins: g.pins, commit: 'c'.repeat(40), release: '0' }), /n5\.json.*N4/);
+});
