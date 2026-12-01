@@ -1,0 +1,175 @@
+<script lang="ts">
+	// Settings -> Admin -> Health (#309, docs/contracts/health/): the quick checks of `qinqin doctor`, what needs
+	// attention with its fix, and the safe repairs.
+	import { onMount } from 'svelte';
+	import { errorText } from '$lib/api/apiErrors';
+	import { getHealth, runRepair, type HealthAnswer, type HealthFinding, type HealthRepair } from '$lib/api/adminHealth';
+	import { t } from '$lib/i18n';
+	import { Button, Section } from '$lib/ui';
+	import { LEVEL_LABELS, REPAIR_LABELS, areas, findingText, fixOf, summaryLine, tookLine } from './healthView';
+
+	let answer = $state<HealthAnswer | null>(null);
+	let error = $state('');
+	let loading = $state(false);
+	let busy = $state(false);
+	let notice = $state('');
+
+	const view = $derived(answer ? areas(answer.report) : []);
+	const attention = $derived(view.filter((a) => a.attention.length > 0));
+	const running = $derived((answer?.repairing ?? []).map((r) => REPAIR_LABELS[r] ?? r).join(', '));
+
+	async function load(): Promise<void> {
+		loading = true;
+		try {
+			answer = await getHealth();
+			error = '';
+		} catch (err) {
+			error = errorText(err, t('admin.health.loadError'));
+		} finally {
+			loading = false;
+		}
+	}
+
+	async function repair(name: HealthRepair): Promise<void> {
+		busy = true;
+		notice = '';
+		try {
+			const r = await runRepair(name);
+			notice = r.running ? t('admin.health.repairStarted') : t('admin.health.repairDone');
+			await load();
+		} catch (err) {
+			error = errorText(err, t('admin.health.actionError'));
+		} finally {
+			busy = false;
+		}
+	}
+
+	/** One repair button per repair, on its first finding. */
+	function firstOfRepair(f: HealthFinding, all: HealthFinding[]): boolean {
+		const r = f.fix?.repair;
+		if (!r) return false;
+		return all.find((x) => x.fix?.repair === r && x.level !== 'ok') === f;
+	}
+
+	const allFindings = $derived(answer?.report.findings ?? []);
+
+	onMount(() => void load());
+</script>
+
+<Section title={t('admin.health.title')}>
+	<p class="hint">{t('admin.health.intro')}</p>
+	{#if error}<p class="error" role="alert">{error}</p>{/if}
+	<div class="status">
+		<p aria-live="polite" data-testid="health-summary">
+			{#if loading && !answer}{t('admin.health.checking')}{:else if answer}{summaryLine(answer.report)}{/if}
+		</p>
+		<Button disabled={loading || busy} onclick={load}>{loading ? t('admin.health.checking') : t('admin.health.run')}</Button>
+	</div>
+	{#if notice}<p role="status" class="notice">{notice}</p>{/if}
+	{#if running}<p role="status" class="hint">{t('admin.health.repairRunning', { names: running })}</p>{/if}
+
+	{#if answer}
+		<div data-testid="health-attention">
+			{#each attention as area (area.id)}
+				<h3>{area.label}</h3>
+				<ul class="findings">
+					{#each area.attention as f, i (f.check + f.code + i)}
+						{@const fix = fixOf(f)}
+						<li class="finding {f.level}">
+							<span class="level">{LEVEL_LABELS[f.level]}</span>
+							<p class="line">{findingText(f)}</p>
+							{#if fix.command}
+								<p class="fix">{t('admin.health.fixCommand')} <code>{fix.command}</code></p>
+							{:else if fix.href}
+								<p class="fix"><a href={fix.href}>{t('admin.health.openSection', { section: fix.section ?? '' })}</a></p>
+							{:else if fix.repair && firstOfRepair(f, allFindings)}
+								{@const name = fix.repair}
+								<div class="fix">
+									<Button disabled={busy || (answer.repairing ?? []).includes(name)} onclick={() => repair(name)}>{REPAIR_LABELS[name]}</Button>
+								</div>
+							{/if}
+						</li>
+					{/each}
+				</ul>
+			{/each}
+		</div>
+
+		{#each view as area (area.id)}
+			{#if area.passed.length > 0}
+				<details>
+					<summary>{area.label}: {t('admin.health.passed', { count: area.passed.length })}</summary>
+					<ul class="findings">
+						{#each area.passed as f, i (f.check + f.code + i)}
+							<li class="finding ok"><p class="line">{findingText(f)}</p></li>
+						{/each}
+					</ul>
+				</details>
+			{/if}
+		{/each}
+
+		<p class="hint">{t('admin.health.cliHint')}</p>
+		<pre><code>qinqin doctor</code></pre>
+		<p class="hint">{tookLine(answer.report)}</p>
+	{/if}
+</Section>
+
+<style>
+	.status {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-2);
+		align-items: center;
+		justify-content: space-between;
+	}
+	h3 {
+		margin: var(--space-5) 0 var(--space-2);
+		font-size: var(--font-size-l);
+		font-weight: var(--weight-strong);
+	}
+	.findings {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+	.finding {
+		padding: var(--space-2) 0 var(--space-2) var(--space-3);
+		border-left: 3px solid var(--line);
+		margin-bottom: var(--space-2);
+		overflow-wrap: anywhere;
+	}
+	.finding.warning {
+		border-left-color: var(--warn);
+	}
+	.finding.problem {
+		border-left-color: var(--bad);
+	}
+	.level {
+		font-size: var(--font-size-label);
+		font-weight: var(--weight-strong);
+		color: var(--readable-muted);
+	}
+	.line,
+	.fix {
+		margin: var(--space-1) 0 0;
+	}
+	details {
+		margin-top: var(--space-3);
+	}
+	summary {
+		cursor: pointer;
+	}
+	code,
+	pre {
+		overflow-wrap: anywhere;
+		white-space: pre-wrap;
+	}
+	.hint {
+		color: var(--readable-muted);
+		font-size: var(--font-size-label);
+	}
+	@media (forced-colors: active) {
+		.finding {
+			border-left-color: CanvasText;
+		}
+	}
+</style>

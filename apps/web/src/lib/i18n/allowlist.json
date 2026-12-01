@@ -158,5 +158,10 @@
 		"file": "lib/pwa/sw/pushTexts.ts",
 		"text": "Open qinqin to see what is waiting.",
 		"reason": "The service worker's English fallback for a push notification when the page has stored no texts (docs/contracts/pwa/README.md, Push notifications); pushTexts.test.ts pins it to messages/en.json."
+	},
+	{
+		"file": "lib/admin/HealthAdmin.svelte",
+		"text": "qinqin doctor",
+		"reason": "A command an administrator runs on the server (#309); commands are never translated."
 	}
 ]

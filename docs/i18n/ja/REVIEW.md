@@ -505,6 +505,29 @@ The 57 new keys of translation exercises (`practice.translation.*`, `activity.so
   出題文 (R1), `source.ai` 「AI作成の文」 (R1), `corrections` 「添削結果」 (R2).
 - Glossary: the rows R2 proposed (翻訳練習, 訳例, 出題文, 原文, できた／まだ).
 
+## Health checks (2026-12-01, #309)
+
+The 92 new keys of Settings → Admin → Health (`admin.health.*`, `settings.admin.health`, two audit actions), read by two
+native-Japanese teacher agents (R1, R2) in two rounds (the second after the plurals were rebuilt to span whole
+messages, which the message format requires). Applied:
+
+- Agreed by both: `admin.audit.action.healthRepair` 「ヘルスチェックから修復を実行しました」, `checking` 「確認中…」
+  (glossary), `cliHint` 「〜を行うには」, the integrity finding (「問題のなかった最新のバックアップ」 after round 2),
+  `migrations.newer` 「そのバージョンで起動し直すか」, `wal.*` 先行書き込みログ（WAL）, files counted with 件,
+  `staleTerms` 帰属表示 and 「出典」 (glossary), `mail.notConfigured` ログイン用コード, `publicUrl.mismatch` 「{seen}で
+  アクセスしていますが」, `push.ok`/`secret.ok`/`secret.unsealable` 復号 (pairs with 暗号化), `secret.invalid`; round 2:
+  `passed` 「正常#件」 (合格 reads as an exam; matches the level label 正常), `packs.files.ok` and `seed.missing.ok`
+  without すべて (reads wrong for one).
+- One reviewer, applied: `foreignKeys.violations` 「支障はなく」, `packages.state.ok`, `packages.files.ok`,
+  `licence.missing` (the reason in the parenthesis), `manifest.ok` ライセンス条件, `search.index.ok` 「漏れはありません」,
+  `search.index.missing` 「登録されていません」, `seed.missing.unfinished`, `publicUrl.missing` and `push.unsealable`
+  「リマインダーのプッシュ通知」, `push.notCreated` 「通知を登録した」, `secret.missing` (認証アプリの設定, メールサーバーの
+  パスワード), `backup.*` 「設定から作成した…のうち、最新のものは#日前に作成されました」, `repair.*` button form
+  (再作成, 再構築), `run` 再チェック, `took` as a sentence.
+- Not applied: the `=1` branches both reviewers proposed in round 2 (the message format refuses exact matches); the
+  wording now reads right for one instead.
+- Glossary: a section “Health checks (#309)”.
+
 ## Storage overview (2026-12-01, #310)
 
 The 67 new keys of the storage overview (`admin.storage.*`, `settings.admin.storage`, two audit actions), read by two
