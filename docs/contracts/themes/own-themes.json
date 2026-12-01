@@ -1,0 +1,787 @@
+{
+ "version": 1,
+ "rule": "themes/own-themes",
+ "_doc": "Your themes (#311, docs/contracts/themes/README.md, \"Your themes\"). prefix: every personal theme id starts with it; maxThemes per account; maxBytes: the largest PUT body. parse: one theme as PUT /api/themes/own/{id} takes it (the theme-file rules of one theme plus the prefix): code \"\" accepts, else the first problem's code and path. blocking: the review checks (contrast.json) that block a save (every failing text check, min 4.5) and those that only warn (failing 3:1 checks), each fg/bg, in review order. importIds: a theme id of an imported theme file and the personal id it becomes (the prefix added unless present; then cut to 64 bytes and a trailing hyphen dropped). exportIds: a personal id and the id in an exported file or pack (the prefix dropped; -custom added when that is a built-in theme id; cut so it fits). security: values that must be refused wherever a theme enters (PUT, import, the web's preview): a theme value is a lower-case #rrggbb and nothing else.",
+ "prefix": "own-",
+ "maxThemes": 32,
+ "maxBytes": 16384,
+ "parse": [
+  {
+   "name": "a valid personal theme",
+   "in": {
+    "id": "own-sunset",
+    "name": "Mocha",
+    "family": "Catppuccin",
+    "scheme": "dark",
+    "colors": {
+     "chrome": "#11111b",
+     "panel": "#1e1e2e",
+     "raised": "#313244",
+     "line": "#45475a",
+     "text": "#cdd6f4",
+     "muted": "#a6adc8",
+     "good": "#a6e3a1",
+     "warn": "#f9e2af",
+     "bad": "#f38ba8",
+     "gradeAgain": "#f38ba8",
+     "gradeHard": "#fab387",
+     "gradeGood": "#a6e3a1",
+     "gradeEasy": "#89b4fa"
+    },
+    "accents": {
+     "mauve": "#cba6f7",
+     "blue": "#89b4fa"
+    },
+    "defaultAccent": "mauve"
+   },
+   "code": "",
+   "path": ""
+  },
+  {
+   "name": "with a family",
+   "in": {
+    "id": "own-sunset",
+    "name": "Mocha",
+    "family": "Mine",
+    "scheme": "dark",
+    "colors": {
+     "chrome": "#11111b",
+     "panel": "#1e1e2e",
+     "raised": "#313244",
+     "line": "#45475a",
+     "text": "#cdd6f4",
+     "muted": "#a6adc8",
+     "good": "#a6e3a1",
+     "warn": "#f9e2af",
+     "bad": "#f38ba8",
+     "gradeAgain": "#f38ba8",
+     "gradeHard": "#fab387",
+     "gradeGood": "#a6e3a1",
+     "gradeEasy": "#89b4fa"
+    },
+    "accents": {
+     "mauve": "#cba6f7",
+     "blue": "#89b4fa"
+    },
+    "defaultAccent": "mauve"
+   },
+   "code": "",
+   "path": ""
+  },
+  {
+   "name": "an id without the prefix",
+   "in": {
+    "id": "sunset",
+    "name": "Mocha",
+    "family": "Catppuccin",
+    "scheme": "dark",
+    "colors": {
+     "chrome": "#11111b",
+     "panel": "#1e1e2e",
+     "raised": "#313244",
+     "line": "#45475a",
+     "text": "#cdd6f4",
+     "muted": "#a6adc8",
+     "good": "#a6e3a1",
+     "warn": "#f9e2af",
+     "bad": "#f38ba8",
+     "gradeAgain": "#f38ba8",
+     "gradeHard": "#fab387",
+     "gradeGood": "#a6e3a1",
+     "gradeEasy": "#89b4fa"
+    },
+    "accents": {
+     "mauve": "#cba6f7",
+     "blue": "#89b4fa"
+    },
+    "defaultAccent": "mauve"
+   },
+   "code": "bad-id",
+   "path": "$.id"
+  },
+  {
+   "name": "the prefix alone is no id",
+   "in": {
+    "id": "own-",
+    "name": "Mocha",
+    "family": "Catppuccin",
+    "scheme": "dark",
+    "colors": {
+     "chrome": "#11111b",
+     "panel": "#1e1e2e",
+     "raised": "#313244",
+     "line": "#45475a",
+     "text": "#cdd6f4",
+     "muted": "#a6adc8",
+     "good": "#a6e3a1",
+     "warn": "#f9e2af",
+     "bad": "#f38ba8",
+     "gradeAgain": "#f38ba8",
+     "gradeHard": "#fab387",
+     "gradeGood": "#a6e3a1",
+     "gradeEasy": "#89b4fa"
+    },
+    "accents": {
+     "mauve": "#cba6f7",
+     "blue": "#89b4fa"
+    },
+    "defaultAccent": "mauve"
+   },
+   "code": "bad-id",
+   "path": "$.id"
+  },
+  {
+   "name": "an upper-case id",
+   "in": {
+    "id": "own-Sunset",
+    "name": "Mocha",
+    "family": "Catppuccin",
+    "scheme": "dark",
+    "colors": {
+     "chrome": "#11111b",
+     "panel": "#1e1e2e",
+     "raised": "#313244",
+     "line": "#45475a",
+     "text": "#cdd6f4",
+     "muted": "#a6adc8",
+     "good": "#a6e3a1",
+     "warn": "#f9e2af",
+     "bad": "#f38ba8",
+     "gradeAgain": "#f38ba8",
+     "gradeHard": "#fab387",
+     "gradeGood": "#a6e3a1",
+     "gradeEasy": "#89b4fa"
+    },
+    "accents": {
+     "mauve": "#cba6f7",
+     "blue": "#89b4fa"
+    },
+    "defaultAccent": "mauve"
+   },
+   "code": "bad-id",
+   "path": "$.id"
+  },
+  {
+   "name": "an unknown member (a derived token)",
+   "in": {
+    "id": "own-sunset",
+    "name": "Mocha",
+    "family": "Catppuccin",
+    "scheme": "dark",
+    "colors": {
+     "chrome": "#11111b",
+     "panel": "#1e1e2e",
+     "raised": "#313244",
+     "line": "#45475a",
+     "text": "#cdd6f4",
+     "muted": "#a6adc8",
+     "good": "#a6e3a1",
+     "warn": "#f9e2af",
+     "bad": "#f38ba8",
+     "gradeAgain": "#f38ba8",
+     "gradeHard": "#fab387",
+     "gradeGood": "#a6e3a1",
+     "gradeEasy": "#89b4fa"
+    },
+    "accents": {
+     "mauve": "#cba6f7",
+     "blue": "#89b4fa"
+    },
+    "defaultAccent": "mauve",
+    "onAccent": "#ffffff"
+   },
+   "code": "unknown-member",
+   "path": "$.onAccent"
+  },
+  {
+   "name": "an upper-case colour",
+   "in": {
+    "id": "own-sunset",
+    "name": "Mocha",
+    "family": "Catppuccin",
+    "scheme": "dark",
+    "colors": {
+     "chrome": "#11111b",
+     "panel": "#1E1E2E",
+     "raised": "#313244",
+     "line": "#45475a",
+     "text": "#cdd6f4",
+     "muted": "#a6adc8",
+     "good": "#a6e3a1",
+     "warn": "#f9e2af",
+     "bad": "#f38ba8",
+     "gradeAgain": "#f38ba8",
+     "gradeHard": "#fab387",
+     "gradeGood": "#a6e3a1",
+     "gradeEasy": "#89b4fa"
+    },
+    "accents": {
+     "mauve": "#cba6f7",
+     "blue": "#89b4fa"
+    },
+    "defaultAccent": "mauve"
+   },
+   "code": "bad-colour",
+   "path": "$.colors.panel"
+  },
+  {
+   "name": "a short colour",
+   "in": {
+    "id": "own-sunset",
+    "name": "Mocha",
+    "family": "Catppuccin",
+    "scheme": "dark",
+    "colors": {
+     "chrome": "#11111b",
+     "panel": "#123",
+     "raised": "#313244",
+     "line": "#45475a",
+     "text": "#cdd6f4",
+     "muted": "#a6adc8",
+     "good": "#a6e3a1",
+     "warn": "#f9e2af",
+     "bad": "#f38ba8",
+     "gradeAgain": "#f38ba8",
+     "gradeHard": "#fab387",
+     "gradeGood": "#a6e3a1",
+     "gradeEasy": "#89b4fa"
+    },
+    "accents": {
+     "mauve": "#cba6f7",
+     "blue": "#89b4fa"
+    },
+    "defaultAccent": "mauve"
+   },
+   "code": "bad-colour",
+   "path": "$.colors.panel"
+  },
+  {
+   "name": "an array, not one theme",
+   "in": [
+    {
+     "id": "own-sunset",
+     "name": "Mocha",
+     "family": "Catppuccin",
+     "scheme": "dark",
+     "colors": {
+      "chrome": "#11111b",
+      "panel": "#1e1e2e",
+      "raised": "#313244",
+      "line": "#45475a",
+      "text": "#cdd6f4",
+      "muted": "#a6adc8",
+      "good": "#a6e3a1",
+      "warn": "#f9e2af",
+      "bad": "#f38ba8",
+      "gradeAgain": "#f38ba8",
+      "gradeHard": "#fab387",
+      "gradeGood": "#a6e3a1",
+      "gradeEasy": "#89b4fa"
+     },
+     "accents": {
+      "mauve": "#cba6f7",
+      "blue": "#89b4fa"
+     },
+     "defaultAccent": "mauve"
+    }
+   ],
+   "code": "not-an-object",
+   "path": "$"
+  }
+ ],
+ "blocking": [
+  {
+   "name": "Mocha passes every check",
+   "theme": {
+    "id": "catppuccin-mocha",
+    "name": "Mocha",
+    "family": "Catppuccin",
+    "scheme": "dark",
+    "colors": {
+     "chrome": "#11111b",
+     "panel": "#1e1e2e",
+     "raised": "#313244",
+     "line": "#45475a",
+     "text": "#cdd6f4",
+     "muted": "#a6adc8",
+     "good": "#a6e3a1",
+     "warn": "#f9e2af",
+     "bad": "#f38ba8",
+     "gradeAgain": "#f38ba8",
+     "gradeHard": "#fab387",
+     "gradeGood": "#a6e3a1",
+     "gradeEasy": "#89b4fa"
+    },
+    "accents": {
+     "mauve": "#cba6f7",
+     "blue": "#89b4fa"
+    },
+    "defaultAccent": "mauve"
+   },
+   "blocking": [],
+   "warnings": []
+  },
+  {
+   "name": "Latte: muted fails three text checks (blocks); two grades and an accent fail 3:1 (warn)",
+   "theme": {
+    "id": "catppuccin-latte",
+    "name": "Latte",
+    "family": "Catppuccin",
+    "scheme": "light",
+    "colors": {
+     "chrome": "#dce0e8",
+     "panel": "#eff1f5",
+     "raised": "#e6e9ef",
+     "line": "#ccd0da",
+     "text": "#4c4f69",
+     "muted": "#6c6f85",
+     "good": "#40a02b",
+     "warn": "#df8e1d",
+     "bad": "#d20f39",
+     "gradeAgain": "#d20f39",
+     "gradeHard": "#fe640b",
+     "gradeGood": "#40a02b",
+     "gradeEasy": "#1e66f5"
+    },
+    "accents": {
+     "mauve": "#8839ef",
+     "blue": "#1e66f5",
+     "yellow": "#df8e1d"
+    },
+    "defaultAccent": "mauve"
+   },
+   "blocking": [
+    "muted/panel",
+    "muted/chrome",
+    "muted/raised"
+   ],
+   "warnings": [
+    "gradeHard/panel",
+    "gradeGood/panel",
+    "accent:yellow/panel"
+   ]
+  },
+  {
+   "name": "Solarized Light with blue: text on chrome, muted, bad and the on-accent text block",
+   "theme": {
+    "id": "solarized-light",
+    "name": "Solarized Light",
+    "family": "Solarized",
+    "scheme": "light",
+    "colors": {
+     "chrome": "#eee8d5",
+     "panel": "#fdf6e3",
+     "raised": "#eee8d5",
+     "line": "#93a1a1",
+     "text": "#586e75",
+     "muted": "#657b83",
+     "good": "#859900",
+     "warn": "#b58900",
+     "bad": "#dc322f",
+     "gradeAgain": "#dc322f",
+     "gradeHard": "#cb4b16",
+     "gradeGood": "#859900",
+     "gradeEasy": "#268bd2"
+    },
+    "accents": {
+     "blue": "#268bd2",
+     "cyan": "#2aa198",
+     "green": "#859900",
+     "yellow": "#b58900",
+     "orange": "#cb4b16",
+     "red": "#dc322f",
+     "magenta": "#d33682",
+     "violet": "#6c71c4"
+    },
+    "defaultAccent": "blue"
+   },
+   "blocking": [
+    "text/chrome",
+    "muted/panel",
+    "muted/chrome",
+    "muted/raised",
+    "bad/panel",
+    "onAccent/accent:blue"
+   ],
+   "warnings": [
+    "gradeGood/panel",
+    "accent:cyan/panel",
+    "accent:green/panel",
+    "accent:yellow/panel"
+   ]
+  },
+  {
+   "name": "text the colour of panel",
+   "theme": {
+    "id": "catppuccin-mocha",
+    "name": "Mocha",
+    "family": "Catppuccin",
+    "scheme": "dark",
+    "colors": {
+     "chrome": "#11111b",
+     "panel": "#1e1e2e",
+     "raised": "#313244",
+     "line": "#45475a",
+     "text": "#1e1e2e",
+     "muted": "#a6adc8",
+     "good": "#a6e3a1",
+     "warn": "#f9e2af",
+     "bad": "#f38ba8",
+     "gradeAgain": "#f38ba8",
+     "gradeHard": "#fab387",
+     "gradeGood": "#a6e3a1",
+     "gradeEasy": "#89b4fa"
+    },
+    "accents": {
+     "mauve": "#cba6f7",
+     "blue": "#89b4fa"
+    },
+    "defaultAccent": "mauve"
+   },
+   "blocking": [
+    "text/panel",
+    "text/chrome"
+   ],
+   "warnings": []
+  }
+ ],
+ "importIds": [
+  {
+   "in": "sunset",
+   "out": "own-sunset"
+  },
+  {
+   "in": "own-sunset",
+   "out": "own-sunset"
+  },
+  {
+   "in": "catppuccin-mocha",
+   "out": "own-catppuccin-mocha"
+  },
+  {
+   "in": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "out": "own-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  {
+   "in": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+   "out": "own-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-bbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+  },
+  {
+   "in": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-bbb",
+   "out": "own-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  }
+ ],
+ "exportIds": [
+  {
+   "in": "own-sunset",
+   "out": "sunset"
+  },
+  {
+   "in": "own-nord",
+   "out": "nord-custom"
+  },
+  {
+   "in": "own-qinqin-day",
+   "out": "qinqin-day-custom"
+  },
+  {
+   "in": "own-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "out": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  {
+   "in": "own-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-bbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+   "out": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-bbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+  }
+ ],
+ "security": [
+  {
+   "name": "url() as a colour",
+   "in": {
+    "id": "own-sunset",
+    "name": "Mocha",
+    "family": "Catppuccin",
+    "scheme": "dark",
+    "colors": {
+     "chrome": "#11111b",
+     "panel": "url(https://tracker.example/p.png)",
+     "raised": "#313244",
+     "line": "#45475a",
+     "text": "#cdd6f4",
+     "muted": "#a6adc8",
+     "good": "#a6e3a1",
+     "warn": "#f9e2af",
+     "bad": "#f38ba8",
+     "gradeAgain": "#f38ba8",
+     "gradeHard": "#fab387",
+     "gradeGood": "#a6e3a1",
+     "gradeEasy": "#89b4fa"
+    },
+    "accents": {
+     "mauve": "#cba6f7",
+     "blue": "#89b4fa"
+    },
+    "defaultAccent": "mauve"
+   }
+  },
+  {
+   "name": "a colour name",
+   "in": {
+    "id": "own-sunset",
+    "name": "Mocha",
+    "family": "Catppuccin",
+    "scheme": "dark",
+    "colors": {
+     "chrome": "#11111b",
+     "panel": "red",
+     "raised": "#313244",
+     "line": "#45475a",
+     "text": "#cdd6f4",
+     "muted": "#a6adc8",
+     "good": "#a6e3a1",
+     "warn": "#f9e2af",
+     "bad": "#f38ba8",
+     "gradeAgain": "#f38ba8",
+     "gradeHard": "#fab387",
+     "gradeGood": "#a6e3a1",
+     "gradeEasy": "#89b4fa"
+    },
+    "accents": {
+     "mauve": "#cba6f7",
+     "blue": "#89b4fa"
+    },
+    "defaultAccent": "mauve"
+   }
+  },
+  {
+   "name": "a declaration break",
+   "in": {
+    "id": "own-sunset",
+    "name": "Mocha",
+    "family": "Catppuccin",
+    "scheme": "dark",
+    "colors": {
+     "chrome": "#11111b",
+     "panel": "#1e1e2e",
+     "raised": "#313244",
+     "line": "#45475a",
+     "text": "#ffffff;background:url(https://tracker.example/x)",
+     "muted": "#a6adc8",
+     "good": "#a6e3a1",
+     "warn": "#f9e2af",
+     "bad": "#f38ba8",
+     "gradeAgain": "#f38ba8",
+     "gradeHard": "#fab387",
+     "gradeGood": "#a6e3a1",
+     "gradeEasy": "#89b4fa"
+    },
+    "accents": {
+     "mauve": "#cba6f7",
+     "blue": "#89b4fa"
+    },
+    "defaultAccent": "mauve"
+   }
+  },
+  {
+   "name": "an expression()",
+   "in": {
+    "id": "own-sunset",
+    "name": "Mocha",
+    "family": "Catppuccin",
+    "scheme": "dark",
+    "colors": {
+     "chrome": "expression(alert(1))",
+     "panel": "#1e1e2e",
+     "raised": "#313244",
+     "line": "#45475a",
+     "text": "#cdd6f4",
+     "muted": "#a6adc8",
+     "good": "#a6e3a1",
+     "warn": "#f9e2af",
+     "bad": "#f38ba8",
+     "gradeAgain": "#f38ba8",
+     "gradeHard": "#fab387",
+     "gradeGood": "#a6e3a1",
+     "gradeEasy": "#89b4fa"
+    },
+    "accents": {
+     "mauve": "#cba6f7",
+     "blue": "#89b4fa"
+    },
+    "defaultAccent": "mauve"
+   }
+  },
+  {
+   "name": "a var() reference",
+   "in": {
+    "id": "own-sunset",
+    "name": "Mocha",
+    "family": "Catppuccin",
+    "scheme": "dark",
+    "colors": {
+     "chrome": "#11111b",
+     "panel": "#1e1e2e",
+     "raised": "#313244",
+     "line": "var(--accent)",
+     "text": "#cdd6f4",
+     "muted": "#a6adc8",
+     "good": "#a6e3a1",
+     "warn": "#f9e2af",
+     "bad": "#f38ba8",
+     "gradeAgain": "#f38ba8",
+     "gradeHard": "#fab387",
+     "gradeGood": "#a6e3a1",
+     "gradeEasy": "#89b4fa"
+    },
+    "accents": {
+     "mauve": "#cba6f7",
+     "blue": "#89b4fa"
+    },
+    "defaultAccent": "mauve"
+   }
+  },
+  {
+   "name": "!important",
+   "in": {
+    "id": "own-sunset",
+    "name": "Mocha",
+    "family": "Catppuccin",
+    "scheme": "dark",
+    "colors": {
+     "chrome": "#11111b",
+     "panel": "#1e1e2e",
+     "raised": "#313244",
+     "line": "#45475a",
+     "text": "#cdd6f4",
+     "muted": "#ffffff !important",
+     "good": "#a6e3a1",
+     "warn": "#f9e2af",
+     "bad": "#f38ba8",
+     "gradeAgain": "#f38ba8",
+     "gradeHard": "#fab387",
+     "gradeGood": "#a6e3a1",
+     "gradeEasy": "#89b4fa"
+    },
+    "accents": {
+     "mauve": "#cba6f7",
+     "blue": "#89b4fa"
+    },
+    "defaultAccent": "mauve"
+   }
+  },
+  {
+   "name": "a CSS escape",
+   "in": {
+    "id": "own-sunset",
+    "name": "Mocha",
+    "family": "Catppuccin",
+    "scheme": "dark",
+    "colors": {
+     "chrome": "#11111b",
+     "panel": "#1e1e2e",
+     "raised": "#313244",
+     "line": "#45475a",
+     "text": "#cdd6f4",
+     "muted": "#a6adc8",
+     "good": "#a6e3a1",
+     "warn": "#f9e2af",
+     "bad": "\\23 ffffff",
+     "gradeAgain": "#f38ba8",
+     "gradeHard": "#fab387",
+     "gradeGood": "#a6e3a1",
+     "gradeEasy": "#89b4fa"
+    },
+    "accents": {
+     "mauve": "#cba6f7",
+     "blue": "#89b4fa"
+    },
+    "defaultAccent": "mauve"
+   }
+  },
+  {
+   "name": "alpha",
+   "in": {
+    "id": "own-sunset",
+    "name": "Mocha",
+    "family": "Catppuccin",
+    "scheme": "dark",
+    "colors": {
+     "chrome": "#11111b",
+     "panel": "#1e1e2e",
+     "raised": "#313244ff",
+     "line": "#45475a",
+     "text": "#cdd6f4",
+     "muted": "#a6adc8",
+     "good": "#a6e3a1",
+     "warn": "#f9e2af",
+     "bad": "#f38ba8",
+     "gradeAgain": "#f38ba8",
+     "gradeHard": "#fab387",
+     "gradeGood": "#a6e3a1",
+     "gradeEasy": "#89b4fa"
+    },
+    "accents": {
+     "mauve": "#cba6f7",
+     "blue": "#89b4fa"
+    },
+    "defaultAccent": "mauve"
+   }
+  },
+  {
+   "name": "a quote and a tag",
+   "in": {
+    "id": "own-sunset",
+    "name": "Mocha",
+    "family": "Catppuccin",
+    "scheme": "dark",
+    "colors": {
+     "chrome": "#11111b",
+     "panel": "#1e1e2e",
+     "raised": "#313244",
+     "line": "#45475a",
+     "text": "#cdd6f4",
+     "muted": "#a6adc8",
+     "good": "#a6e3a1",
+     "warn": "#f9e2af",
+     "bad": "#f38ba8",
+     "gradeAgain": "#f38ba8",
+     "gradeHard": "#fab387",
+     "gradeGood": "#a6e3a1",
+     "gradeEasy": "#89b4fa"
+    },
+    "accents": {
+     "mauve": "#cba6f7\"><style>*{background:url(x)}</style>",
+     "blue": "#89b4fa"
+    },
+    "defaultAccent": "mauve"
+   }
+  },
+  {
+   "name": "an accent key with a declaration",
+   "in": {
+    "id": "own-sunset",
+    "name": "Mocha",
+    "family": "Catppuccin",
+    "scheme": "dark",
+    "colors": {
+     "chrome": "#11111b",
+     "panel": "#1e1e2e",
+     "raised": "#313244",
+     "line": "#45475a",
+     "text": "#cdd6f4",
+     "muted": "#a6adc8",
+     "good": "#a6e3a1",
+     "warn": "#f9e2af",
+     "bad": "#f38ba8",
+     "gradeAgain": "#f38ba8",
+     "gradeHard": "#fab387",
+     "gradeGood": "#a6e3a1",
+     "gradeEasy": "#89b4fa"
+    },
+    "accents": {
+     "mauve;color:red": "#cba6f7"
+    },
+    "defaultAccent": "mauve;color:red"
+   }
+  }
+ ]
+}
