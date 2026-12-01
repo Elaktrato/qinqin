@@ -70,6 +70,7 @@ export function setPageActions(actions: Snippet): void {
 // walks the route tree, so a new page of no section must be added here.
 const ROUTE_TITLES: Record<string, () => string> = {
 	'/settings': () => t('nav.settings'),
+	'/settings/themes': () => t('settings.themeEditor.title'),
 	'/sources': () => t('nav.sources'),
 	'/account/password': () => t('auth.forced.passwordTitle'),
 	'/account/two-factor-setup': () => t('account.mfa.setUp'),
