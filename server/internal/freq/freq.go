@@ -25,6 +25,7 @@ import (
 	"strconv"
 	"strings"
 
+	"qinqin/internal/intake"
 	"qinqin/internal/pack"
 )
 
@@ -304,6 +305,15 @@ func readYomitan(dir string) ([]row, error) {
 			return nil, err
 		}
 		defer zr.Close()
+		info, err := os.Stat(zips[0])
+		if err != nil {
+			return nil, err
+		}
+		// The intake's archive rules (#324): no duplicates (the fs view
+		// would show one of them), links or zip bombs.
+		if err := intake.CheckZip(&zr.Reader, info.Size(), intake.YomitanZip); err != nil {
+			return nil, fmt.Errorf("%s: %w", filepath.Base(zips[0]), err)
+		}
 		fsys = &zr.Reader
 	}
 

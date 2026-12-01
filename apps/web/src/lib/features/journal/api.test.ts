@@ -94,4 +94,11 @@ describe('journal api', () => {
 		expect(url).toBe('/api/journal/transcribe');
 		expect(JSON.parse(init?.body as string)).toEqual({ workspaceId: 3, photoId: 'p1', engine: 'offline' });
 	});
+
+	it('sends the vertical layout only when asked (#152)', async () => {
+		vi.mocked(fetch).mockResolvedValue(json({ text: 't', engine: 'offline', unreadable: false }));
+		await transcribe(3, 'p1', 'offline', 'vertical');
+		const [, init] = vi.mocked(fetch).mock.calls[0];
+		expect(JSON.parse(init?.body as string)).toEqual({ workspaceId: 3, photoId: 'p1', engine: 'offline', layout: 'vertical' });
+	});
 });

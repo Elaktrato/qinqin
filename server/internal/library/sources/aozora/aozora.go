@@ -5,7 +5,6 @@
 package aozora
 
 import (
-	"archive/zip"
 	"bytes"
 	"context"
 	"encoding/csv"
@@ -26,6 +25,7 @@ import (
 	"golang.org/x/text/encoding/japanese"
 	"golang.org/x/text/unicode/norm"
 
+	"qinqin/internal/intake"
 	"qinqin/internal/lang"
 	"qinqin/internal/library"
 	"qinqin/internal/library/sources"
@@ -137,7 +137,9 @@ func idKey(id string) string {
 // readZipEntry returns the first entry whose name ends in suffix.
 // Entry names are lookup keys only; nothing touches the filesystem.
 func readZipEntry(data []byte, suffix string, max int64) ([]byte, error) {
-	zr, err := zip.NewReader(bytes.NewReader(data), int64(len(data)))
+	// A downloaded zip passes the intake's archive rules (#324) like an
+	// uploaded one.
+	zr, err := intake.NewZipReader(bytes.NewReader(data), int64(len(data)), intake.EpubZip)
 	if err != nil {
 		return nil, fmt.Errorf("aozora: bad zip: %w", err)
 	}

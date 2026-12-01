@@ -339,3 +339,22 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font names stay as they are.
 | Writing direction (reader Display) | Schreibrichtung | |
 | Horizontal / Vertical (top to bottom) | Waagerecht / Senkrecht (von oben nach unten) | keep the pair; if ever changed, both to „Horizontal / Vertikal“ |
 | This book is set vertically | „Dieses Buch ist im Original senkrecht gesetzt.“ | „gesetzt“ (typesetting); „im Original“ keeps it true after switching to Waagerecht |
+
+## Character origins (#230)
+
+| English | German | Note |
+|---|---|---|
+| character origin (glyph origin) | die Zeichenherkunft | collective; no plural „Herkünfte“ |
+| the six categories (六書) | Piktogramm / Ideogramm / Zusammengesetztes Ideogramm / Laut-Bedeutungs-Zeichen / Lehnzeichen / Abgeleitetes Zeichen | 象形 / 指事 / 會意 / 形聲 / 假借 / 轉注; a kind of character, never „… Zusammensetzung“ |
+| simplified form / other origin | Vereinfachte Form / Sonstige Herkunft | |
+| component roles (meaning, sound, part) | Bedeutung / Laut / Teil | short labels after the component; the list is „Bestandteile“ |
+| Wiktionary's {language} entry | der Wiktionary-Eintrag, Abschnitt {language} | Wiktionary pages have language sections |
+
+## Browser add-on toolbar panel (#372)
+
+| English | German | Note |
+|---|---|---|
+| Look up words (the on/off switch) / On / Off | Wörter nachschlagen / An / Aus | An/Aus as `admin.security.email.off` |
+| Hold Shift … (hint) | Halte die Umschalttaste gedrückt … | the full noun in a sentence; bare „Alt“, „Strg“ |
+| Settings (in the add-on) | Einstellungen | means the add-on's options page there |
+| Not set up yet | Noch nicht eingerichtet | |

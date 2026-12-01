@@ -11,6 +11,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"os"
 	"sort"
 	"strconv"
 	"strings"
@@ -20,6 +21,7 @@ import (
 	"qinqin/internal/ai"
 	"qinqin/internal/avatar"
 	"qinqin/internal/events"
+	"qinqin/internal/intake"
 	"qinqin/internal/sentences"
 )
 
@@ -71,6 +73,7 @@ var (
 // read); the iterators read an entry again when the restore applies it.
 type Archive struct {
 	zr         *zip.ReadCloser
+	size       int64
 	files      map[string]*zip.File
 	sizes      map[string]int64
 	Manifest   Manifest
@@ -134,7 +137,12 @@ func Open(path string) (*Archive, error) {
 	if err != nil {
 		return nil, invalid("this is not a readable zip archive")
 	}
-	a := &Archive{zr: zr, files: map[string]*zip.File{}, sizes: map[string]int64{}, bookFiles: map[int64]bool{}}
+	info, err := os.Stat(path)
+	if err != nil {
+		zr.Close()
+		return nil, invalid("this is not a readable zip archive")
+	}
+	a := &Archive{zr: zr, size: info.Size(), files: map[string]*zip.File{}, sizes: map[string]int64{}, bookFiles: map[int64]bool{}}
 	if err := a.validate(); err != nil {
 		zr.Close()
 		return nil, err
@@ -160,6 +168,22 @@ func (a *Archive) validate() error {
 			return invalid("an entry uses an unsupported compression method")
 		}
 		a.files[f.Name] = f
+	}
+	// The intake's archive rules (#324): no links or special files, no
+	// overlapping members, no member compressed like a bomb. The caps on
+	// the bytes read still apply to every member.
+	lim := intake.BackupZip
+	lim.MaxEntries, lim.MaxTotal = capEntries, capTotal
+	lim.MaxEntry = min(lim.MaxEntry, capTotal)
+	if err := intake.CheckZip(&a.zr.Reader, a.size, lim); err != nil {
+		var ae *intake.ArchiveError
+		if errors.As(err, &ae) && (ae.Reason == intake.ReasonSize || ae.Reason == intake.ReasonEntries) {
+			return tooLarge("%s", ae.Detail)
+		}
+		if errors.As(err, &ae) {
+			return invalid("%s", ae.Detail)
+		}
+		return invalid("the archive is damaged or truncated")
 	}
 	mf, ok := a.files[NameManifest]
 	if !ok {

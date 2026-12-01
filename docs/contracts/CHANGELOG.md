@@ -26,6 +26,56 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   `passkey_clone_warning`; detail keys `passkeyId`, `passkeys`.
 - **Stored:** migration 073 (`passkeys`, `passkey_handles`): deleted with the account, never exported.
 
+## #323 — the permission table and the authorization matrix (contract 77)
+
+- **New fixture `auth/permissions.json`** (rule `auth/permissions`, `auth/README.md` "The permission table"):
+  GENERATED from the route table; every route with `access`, `allow`, `token` and the new `owner` (server, self,
+  object, workspace, ticket, shared, admin). Decoded by Go (`permissions_test.go`, `authz_matrix_test.go`) and by
+  `scripts/gen-api-docs.mjs` (the Owner column of `docs/wiki/API-Routes.md`).
+- **Rule written down:** another user's object or workspace answers 404, never 403.
+- **Changed answer:** `POST /api/events/batch` counts an event whose id belongs to another user's event as
+  `accepted`, not as a duplicate (the answer no longer confirms the id); the other user's event is untouched.
+- Reserved values for groups (#313): `owner` `group`, `access` `group-admin`.
+
+## #372 — the browser add-on's toolbar panel (contract 76)
+
+- **`addon/README.md`**: a section "The stored state and the toolbar panel": the `enabled` item in the add-on's
+  `storage.local` (only `false` is off), the panel's reads and writes, the dimmed toolbar icon, and the content
+  script's rule (it looks up only while set up **and** switched on; switching off closes an open popup).
+- **`addon/messages.json`** `pageSettings`: the background's message gains `enabled` (boolean). A message without it
+  reads as on (an older background); a non-boolean `enabled` is invalid. New valid and invalid cases.
+- No route, no stored server data, no migration.
+
+## #230 — character origins on entries (contract 75)
+
+- **New pack type `origins`** (format `origins-jsonl`, registry `origin_packs`, one language, uploadable, no data
+  package): `packages/pack-types.json` gains its row (last, so no type moved). Migration 069.
+- **New route** `GET /api/entries/{id}/origin` (signed in, no tokens): `{"origin": null}` or the origin of a
+  one-character entry — the headword's record, else a variant's (`char` names it), the entry language's packs first;
+  components with the `entryId` of their character entry; `source {packId, name, language, license, section}`.
+  New fixture `origins/answer.json` (rule `origins/answer`): answers, the lenient decode, and the Wiktionary section of
+  a pack language (`zh` Chinese, `ja` Japanese, `ko` Korean, `vi` Vietnamese, else Translingual).
+- **New route** `GET /api/origin-packs` (public, no tokens): the installed packs with their notice (Sources page).
+- Not kept by the service worker (offline: no origin shown). No user data.
+
+## #324 — the shared upload intake (contract 74)
+
+- **New contract folder `uploads/`** with the fixture `uploads/intake.json` (rule `uploads/intake`): one intake for
+  every upload route (`POST /api/admin/packs`, `/api/admin/dictionaries`, `/api/library/upload`,
+  `/api/library/import`, `/api/account/avatar`, `/api/journal/photos`, `/api/account/restore`): the caps enforced
+  while reading, the content types sniffed from the first 512 bytes (never the name or the client's `Content-Type`),
+  the form fields (at most 16 parts, 8 KiB each), the deadlines (60 s without a byte; 2, 5 or 30 minutes in total),
+  and the archive rules every zip passes (entries, sizes, a 200:1 ratio, overlapping members, unsafe names,
+  duplicates ignoring case and file/folder clashes, links and special files, encryption, methods).
+- **New error code** `upload_timeout` (408, `auth/errors.json`).
+- **Changed answers**: a file whose first bytes are not a type the route accepts is refused before the rest is read,
+  so it gets the route's type code instead of its size code (a 21 MiB text sent as an epub is 422
+  `epub_unreadable`, not 413); `POST /api/account/restore` answers a body that is not a zip at once with 422
+  `backup_invalid` (it was a token whose stage then turned invalid); the text import refuses a name and a content
+  that disagree (a `.epub` that is not a zip, a zip named `.txt`, a PDF, a pasted zip) with 415
+  `import_unsupported`; zips that break an archive rule are `pack_invalid`, `epub_unreadable`, `backup_invalid` or
+  `backup_too_large` with `archive refused (<reason>)` in the message.
+- Book titles and authors never keep bidi marks, overrides or isolates, and a file name is display metadata only.
 ## #310 — storage overview (contract 73)
 
 - **New folder `storage/`** (README, fixture `storage.json`): the twelve categories of the data directory, the

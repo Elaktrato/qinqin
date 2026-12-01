@@ -151,8 +151,8 @@ the record before changing the structure it covers; an issue that changes a rule
 
 ## When you add a route
 
-1. Register it in the route table in `server/internal/api/api.go` with its access class and token rule.
-2. Regenerate the route fixture: `UPDATE_ROUTES_FIXTURE=1 go test -run RoutesFixture ./internal/api/` (from `server/`); for token rules `UPDATE_TOKEN_ROUTES_FIXTURE=1 go test -run TokenRoutesFixture ./internal/api/` (it writes `docs/contracts/auth/tokens-routes.json`).
+1. Register it in the route table in `server/internal/api/api.go` with its access class, token rule (`noTok` by default) and ownership (`ownSelf`, `ownObject`, `ownWorkspace`, …; the permission table, `docs/contracts/auth/README.md`). Another user's object or workspace answers 404, never 403.
+2. Regenerate the fixtures: `UPDATE_ROUTES_FIXTURE=1 go test -run 'RoutesFixture|PermissionsFixture' ./internal/api/` (from `server/`; it writes the service worker's route list and `docs/contracts/auth/permissions.json`); for token rules `UPDATE_TOKEN_ROUTES_FIXTURE=1 go test -run TokenRoutesFixture ./internal/api/` (it writes `docs/contracts/auth/tokens-routes.json`). A route that names an object or a workspace also needs a probe in `authzProbes` (`server/internal/api/authz_matrix_test.go`): a request that names another user's object, which must answer 404.
 3. Decide in `apps/web/src/lib/pwa/sw/classify.ts` whether the service worker may cache it offline (default: no).
 4. Run `node scripts/gen-api-docs.mjs` to refresh [API routes](API-Routes) and [API errors](API-Errors), and describe the route on [API reference](API-Reference). A new error code goes into `docs/contracts/auth/errors.json` and gets an `apiError.<code>` key in the catalogue.
 
@@ -240,6 +240,8 @@ switches.
 4. **release** (`v*` tags only, after the image): creates the GitHub Release `qinqin <tag>` as a **draft**, with `docs/releases/<tag>.md` as its text when that file exists and GitHub's generated notes otherwise. A tag with a hyphen becomes a pre-release. A re-run for a tag that already has a release changes nothing.
 
 The Android APK is **not built or signed in CI**. The owner builds it on their own machine with `apps/android/scripts/release-local.sh <tag>`, uploads it to the draft release and publishes it ([release checklist](https://github.com/Elaktrato/qinqin/blob/develop/docs/release-checklist.md)); the keystore never leaves that machine and GitHub holds no signing secret. Pull requests that touch the shell still run the emulator workflow (`android-emulator.yml`).
+
+`.github/workflows/tessdata-stage.yml` builds only the `tessdata` stage (the pinned `jpn_vert` model, #152) and reads `server/internal/journal/testdata/vertical-ja.jpg` with it on Alpine's Tesseract, on the same triggers. CI's Go job installs `tesseract-ocr-jpn-vert`, so the vertical reading test runs for real there (`QINQIN_REQUIRE_TESSERACT=1`).
 
 `.github/workflows/audio-stage.yml` builds only the Dockerfile's `audio` stage on pull requests that touch the Dockerfile, `.github/` or the audio scripts, weekly, and by hand, so a broken pin or an unreachable `media.kanjialive.com` shows before release day.
 

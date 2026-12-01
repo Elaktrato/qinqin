@@ -274,6 +274,7 @@ func (s *server) handleJournalCapabilities(w http.ResponseWriter, r *http.Reques
 		"ocr": map[string]any{
 			"available":     s.ocrAvailable(),
 			"languageReady": s.ocrAvailable() && s.ocr.HasLanguages(journal.OCRLanguages(t.language)),
+			"verticalReady": s.ocrAvailable() && s.ocr.HasLanguages(journal.OCRModels(t.language, journal.LayoutVertical)),
 			"language":      t.language,
 		},
 	})

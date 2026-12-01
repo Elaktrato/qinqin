@@ -89,6 +89,10 @@ func TestAISpeechCachesPerUser(t *testing.T) {
 	if cc := r.Header.Get("Cache-Control"); !strings.Contains(cc, "no-store") {
 		t.Errorf("Cache-Control %q", cc)
 	}
+	// #324: a stored file is never sniffed or rendered as a page.
+	if r.Header.Get("X-Content-Type-Options") != "nosniff" || r.Header.Get("Content-Security-Policy") != fileCSP {
+		t.Errorf("file headers %v", r.Header)
+	}
 	// The same text (trimmed alike) with the defaults spelled out is the same clip.
 	r = e.speak(t, e.admin, map[string]string{"text": "你好", "lang": "zh", "provider": "openai", "model": "gpt-4o-mini-tts", "voice": "coral"})
 	if again := aiBodyOf(t, r); r.StatusCode != 200 || r.Header.Get("X-Qinqin-Speech") != "hit" || again != audio {

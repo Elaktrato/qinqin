@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import routes from './routes.fixture.json';
+import permissions from '../../../../../../docs/contracts/auth/permissions.json';
 import { CACHEABLE_PULL_COLLECTIONS, classify, normalizeUrl, type ReqLike } from './classify';
 import { STUDY_COLLECTIONS } from '$lib/studycore/rows';
 
@@ -105,6 +106,13 @@ describe('classify: spec table', () => {
 
 	it('the radical lookup data is never cached offline (decision: bypass)', () => {
 		for (const url of ['/api/components?language=ja', '/api/component-packs', '/api/characters?language=ja']) {
+			expect(kind(url), url).toBe('bypass');
+			expect(kind(url, { auth: false }), url).toBe('bypass');
+		}
+	});
+
+	it('character origins are never cached offline (#230, decision: bypass; offline the section is absent)', () => {
+		for (const url of ['/api/entries/12/origin', '/api/origin-packs']) {
 			expect(kind(url), url).toBe('bypass');
 			expect(kind(url, { auth: false }), url).toBe('bypass');
 		}
@@ -293,6 +301,21 @@ describe('classify: the server route table', () => {
 			expect(classify(req(file ? file.path : sample(route.pattern), { method }), ctx)).toBe(expected);
 		});
 	}
+
+	// The permission table (docs/contracts/auth/permissions.json, #323) lists
+	// the same routes; an offline copy is only ever of the caller's own data or
+	// shared server data, never of an administrator's answer, a ticket download
+	// or another user's shared object.
+	it('the permission table lists exactly these routes, and only own or server data is cacheable', () => {
+		const owners = new Map(permissions.routes.map((r) => [r.pattern, r.owner]));
+		expect([...owners.keys()].sort()).toEqual(routes.map((r) => r.pattern).sort());
+		for (const r of permissions.routes) {
+			expect(routes.find((x) => x.pattern === r.pattern)?.access, r.pattern).toBe(r.access);
+		}
+		for (const pattern of CACHEABLE) {
+			expect(['server', 'self', 'workspace'], pattern).toContain(owners.get(pattern));
+		}
+	});
 
 	it('no admin, account, AI, journal-photo, audio or lookup GET is ever cacheable', () => {
 		for (const route of routes) {

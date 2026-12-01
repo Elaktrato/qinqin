@@ -74,7 +74,8 @@ func TestPhotoRoutes(t *testing.T) {
 
 	get := doJSON(t, http.MethodGet, env.url, path, env.token, nil)
 	if get.StatusCode != 200 || get.Header.Get("Content-Type") != "image/jpeg" ||
-		get.Header.Get("Cache-Control") != "no-store" || get.Header.Get("X-Content-Type-Options") != "nosniff" {
+		get.Header.Get("Cache-Control") != "no-store" || get.Header.Get("X-Content-Type-Options") != "nosniff" ||
+		get.Header.Get("Content-Security-Policy") != fileCSP {
 		t.Fatalf("GET: %d %v", get.StatusCode, get.Header)
 	}
 	if b, _ := io.ReadAll(get.Body); len(b) < 10 {
@@ -115,7 +116,7 @@ func TestPhotoUploadErrors(t *testing.T) {
 	if r := uploadPhoto(t, env, env.token, 999999, testJPEG(t, 10, 10)); r.StatusCode != 404 {
 		t.Errorf("foreign workspace: %d", r.StatusCode)
 	}
-	if r := uploadPhoto(t, env, env.token, env.ws, bytes.Repeat([]byte{'x'}, 10<<20+1)); r.StatusCode != 413 || code(r) != "photo_too_large" {
+	if r := uploadPhoto(t, env, env.token, env.ws, append([]byte("\xff\xd8\xff"), bytes.Repeat([]byte{'x'}, 10<<20-2)...)); r.StatusCode != 413 || code(r) != "photo_too_large" {
 		t.Errorf("10 MiB + 1: %d", r.StatusCode)
 	}
 	if r := uploadPhoto(t, env, env.token, env.ws, []byte("GIF89a not a photo")); r.StatusCode != 415 || code(r) != "unsupported_image" {
@@ -145,11 +146,12 @@ func TestPhotoPendingCapIsCheckedBeforeDecoding(t *testing.T) {
 			t.Fatalf("photo %d: %d", i, r.StatusCode)
 		}
 	}
-	// Garbage would be a 415 if it were decoded; at the cap it is a 409.
+	// A broken JPEG (its first bytes sniff as one, #324) would be a 415 if
+	// it were decoded; at the cap it is a 409.
 	var e struct {
 		Error string `json:"error"`
 	}
-	r := uploadPhoto(t, env, env.token, env.ws, []byte("GIF89a not a photo"))
+	r := uploadPhoto(t, env, env.token, env.ws, []byte("\xff\xd8\xff not a photo"))
 	decodeJSON(t, r, &e)
 	if r.StatusCode != 409 || e.Error != "too_many_photos" {
 		t.Fatalf("at the cap: %d %q", r.StatusCode, e.Error)

@@ -19,7 +19,6 @@ import (
 // <data>/packs/.stage-<token>/ and waits there for the admin to confirm
 // its licence; only then is it imported.
 const (
-	maxPackUpload = 128 << 20 // zip bytes accepted by POST /api/admin/packs
 	stageTTL      = 30 * time.Minute
 	maxStages     = 3
 	staleStageAge = time.Hour // unknown .stage-* directories older than this are swept
