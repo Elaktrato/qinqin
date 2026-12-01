@@ -10,16 +10,23 @@
 	import { t } from '$lib/i18n';
 	import Msg from '$lib/ui/Msg.svelte';
 	import { createToken } from '$lib/api/tokens';
-	import { DEFAULT_EXPIRY, EXPIRY_CHOICES, exampleCommand, scopeText, validateTokenForm, type TokenDto } from '$lib/account/tokensView';
+	import { DEFAULT_LIFETIME, expiryChoices, exampleCommand, scopeText, validateTokenForm, type TokenDto, type TokenLifetime } from '$lib/account/tokensView';
 
 	// "New token": the form, then a one-time view of the token. The token
 	// lives in this component's state only; closing drops it (it is never
 	// put in localStorage, the outbox or a cache).
 	let {
 		workspaces,
+		lifetime = DEFAULT_LIFETIME,
 		oncreated,
 		onclose
-	}: { workspaces: { id: number; name: string }[]; oncreated: (t: TokenDto) => void; onclose: () => void } = $props();
+	}: {
+		workspaces: { id: number; name: string }[];
+		/** The server's default and longest token lifetime (#328). */
+		lifetime?: TokenLifetime;
+		oncreated: (t: TokenDto) => void;
+		onclose: () => void;
+	} = $props();
 
 	const uid = $props.id();
 	let nameInput = $state<HTMLInputElement | undefined>(undefined);
@@ -27,7 +34,10 @@
 	let name = $state('');
 	let scope = $state<'read' | 'write'>('read');
 	let workspace = $state('');
-	let days = $state(String(DEFAULT_EXPIRY));
+	// The form starts at the server's default lifetime; it is read once.
+	// svelte-ignore state_referenced_locally
+	let days = $state(String(lifetime.defaultDays));
+	const choices = $derived(expiryChoices(lifetime));
 	let password = $state('');
 	let busy = $state(false);
 	let error = $state('');
@@ -48,7 +58,7 @@
 		if (busy) return;
 		error = '';
 		const form = { name, scope, days: Number(days), password };
-		const check = validateTokenForm(form);
+		const check = validateTokenForm(form, lifetime.maxDays);
 		if (!check.ok) {
 			error = check.message;
 			await tick();
@@ -144,7 +154,7 @@
 			<Select
 				label={t('settings.tokens.create.expiresAfter')}
 				bind:value={days}
-				options={EXPIRY_CHOICES.map((d) => ({
+				options={choices.map((d) => ({
 					value: String(d),
 					label: t('settings.tokens.create.days', { count: d })
 				}))}

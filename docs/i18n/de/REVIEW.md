@@ -686,3 +686,15 @@ and the glossary. Applied (builder's decisions):
 - R1 only (nit): `recollection` „Erinnern“ („Erinnerung“ reads as a reminder; R2 agreed with a caveat).
 - Not applied: `appearance` „Anschein (wirkt, sieht aus)“ (R1 nit, optional; R2: unambiguous); `demonstrative`
   „Demonstrativa“ (R2 nit; R1 accepted „Zeigewörter“).
+
+## Access token expiry (2026-12-01, #328)
+
+Two new keys (`settings.tokens.expiringSoon`, `settings.tokens.renewSoon`) and one changed
+(`settings.tokens.form.expiryRange`, now with `{max}`), read by two native-German teacher agents (R1, R2) with the
+screen described and the glossary. Applied (builder's decisions):
+
+- Agreed by both: `expiryRange` „Die Gültigkeitsdauer muss 1 bis {max} Tage betragen.“ (R1 should-fix, R2 nit:
+  „Gültigkeit … betragen“ pairs a non-amount with *betragen*).
+- Both OK: `expiringSoon` (Skript = program script here, not Schriften), `renewSoon` „Bald ersetzen“.
+- Not applied: a plural on `{max}` for a one-day maximum (both nits, English too) — an administrator capping tokens
+  at one day is not a realistic setting.

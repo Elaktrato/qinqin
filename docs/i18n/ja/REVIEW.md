@@ -677,3 +677,15 @@ and the glossary. Applied (builder's decisions):
 - B only: `addition` 「付加」 (添加 first suggests food additives).
 - Not applied: B's 「分類」 for `grammar.browse.topic`, `allTopics` and `lesson.topics` — A accepted トピック and the glossary
   uses トピック (topic labels); B's swap of `desire` 希望 and `wish` 願望 — A advised against it (both terms are in use).
+
+## Access token expiry (2026-12-01, #328)
+
+Two new keys (`settings.tokens.expiringSoon`, `settings.tokens.renewSoon`) and one changed
+(`settings.tokens.form.expiryRange`, now with `{max}`), read by two native-Japanese teacher agents (A, B) with the
+screen described and the glossary. Applied (builder's decisions):
+
+- Agreed by both (nits): `expiringSoon` counter 件 instead of 個 (digital items in a list) and 「スクリプト内のトークン」
+  (the token written in the script, not one belonging to it).
+- Both OK: `expiryRange` 「有効期間は1〜{max}日にしてください。」 (the pattern of `nameLength`).
+- Not applied: B's 「早めに置き換えてください」 for `renewSoon` (nit, B accepts the current one; A: OK) — a short bold
+  label under 「あと3日で期限切れ」, so the noun phrase 「まもなく置き換えが必要」 stays.
