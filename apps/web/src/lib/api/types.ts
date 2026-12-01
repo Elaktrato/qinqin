@@ -459,6 +459,8 @@ export interface Highlight {
 export interface Chapter {
 	title: string;
 	paragraphs: { text: string; ruby?: string }[][];
+	/** The book declares Japanese vertical text (#150, docs/contracts/reader/vertical.json); absent means false. */
+	vertical?: boolean;
 }
 
 export interface SourceInfo {
