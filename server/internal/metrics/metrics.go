@@ -339,3 +339,46 @@ func bearer(h string) string {
 	}
 	return h[len(scheme):]
 }
+
+// Value reads the current value of a domain counter or histogram (its sample
+// count) by family name and labels, without a registry: for tests of the
+// packages that bump them. 0 when no such sample exists yet.
+func Value(name string, labels map[string]string) float64 {
+	reg := prometheus.NewPedanticRegistry()
+	reg.MustRegister(syncRounds, syncPushedItems, loginFailures, throttled, packImports,
+		backupRuns, backupDuration, backupLastSuccess, mailDeliveries, aiCalls, updateChecks)
+	fams, err := reg.Gather()
+	if err != nil {
+		return 0
+	}
+	for _, f := range fams {
+		if f.GetName() != name {
+			continue
+		}
+	next:
+		for _, m := range f.Metric {
+			if len(m.Label) != len(labels) {
+				continue
+			}
+			for _, l := range m.Label {
+				if labels[l.GetName()] != l.GetValue() {
+					continue next
+				}
+			}
+			switch {
+			case m.Counter != nil:
+				return m.Counter.GetValue()
+			case m.Histogram != nil:
+				return float64(m.Histogram.GetSampleCount())
+			case m.Gauge != nil:
+				return m.Gauge.GetValue()
+			}
+		}
+	}
+	return 0
+}
+
+// KnownThrottle reports whether layer is one of the throttle names
+// Throttled reports by name (others are "other"); the api tests keep every
+// throttle the server names in this list.
+func KnownThrottle(layer string) bool { return throttleNames[layer] }

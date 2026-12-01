@@ -10,6 +10,7 @@ import (
 	"slices"
 
 	"qinqin/internal/auth"
+	"qinqin/internal/metrics"
 	"qinqin/internal/model"
 )
 
@@ -297,6 +298,7 @@ func (s *server) handleLogin(w http.ResponseWriter, r *http.Request) {
 		s.writeMailOutage(w)
 	case errors.Is(err, auth.ErrBadCredentials):
 		l.pair.Fail(pair, s.now()) // the account token stays spent
+		metrics.LoginFailed()
 		writeError(w, http.StatusUnauthorized, "bad_credentials", "Wrong username or password.")
 	case err != nil && r.Context().Err() != nil:
 		l.pair.Abort(pair) // the client went away: nothing to count, nothing to say

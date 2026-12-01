@@ -466,3 +466,17 @@ type discard struct{}
 func (discard) Header() http.Header         { return http.Header{} }
 func (discard) Write(b []byte) (int, error) { return len(b), nil }
 func (discard) WriteHeader(int)             {}
+
+func TestValueReadsDomainCounters(t *testing.T) {
+	before := Value("qinqin_update_checks_total", map[string]string{"result": "offline"})
+	UpdateChecked("offline")
+	if got := Value("qinqin_update_checks_total", map[string]string{"result": "offline"}); got != before+1 {
+		t.Errorf("Value = %v, want %v", got, before+1)
+	}
+	SetPackTypes([]string{"dict"})
+	n := Value("qinqin_pack_import_duration_seconds", map[string]string{"type": "dict", "result": "error"})
+	PackImported("dict", false, time.Second)
+	if got := Value("qinqin_pack_import_duration_seconds", map[string]string{"type": "dict", "result": "error"}); got != n+1 {
+		t.Errorf("histogram count = %v, want %v", got, n+1)
+	}
+}

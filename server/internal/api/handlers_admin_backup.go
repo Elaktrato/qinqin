@@ -5,9 +5,11 @@ import (
 	"log"
 	"net/http"
 	"strings"
+	"time"
 
 	"qinqin/internal/auth"
 	"qinqin/internal/backup"
+	"qinqin/internal/metrics"
 )
 
 // handleAdminBackupStart serves POST /api/admin/backup {currentPassword,
@@ -113,6 +115,7 @@ func (s *server) handleAdminBackupDownload(w http.ResponseWriter, r *http.Reques
 		}
 	}
 	now := s.now()
+	started := time.Now()
 	tw := &trackWriter{ResponseWriter: w}
 	w.Header().Set("Content-Type", "application/gzip")
 	w.Header().Set("Content-Disposition", `attachment; filename="`+downloadName("qinqin-server", "", now, "tar.gz")+`"`)
@@ -120,6 +123,7 @@ func (s *server) handleAdminBackupDownload(w http.ResponseWriter, r *http.Reques
 	err = backup.WriteServer(r.Context(), s.db, s.dataDir, inc, tw, backup.Meta{
 		AppVersion: backup.AppVersion, SchemaVersion: backup.SchemaVersion(r.Context(), s.db), Now: now,
 		Lock: s.users.WithUserLock}) // the pictures' files match the snapshot
+	metrics.BackupFinished("server", err == nil, time.Since(started))
 	if err != nil {
 		log.Printf("backup: server backup failed: %v", err)
 		if !tw.wrote {

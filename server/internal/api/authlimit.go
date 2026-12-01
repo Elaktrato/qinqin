@@ -13,6 +13,7 @@ import (
 	"time"
 
 	"qinqin/internal/auth"
+	"qinqin/internal/metrics"
 	"qinqin/internal/model"
 	"qinqin/internal/ratelimit"
 )
@@ -254,6 +255,7 @@ func writeBusy(w http.ResponseWriter) {
 // address, username or token, and at most one line is written per 10 s
 // (the rest are counted into the next line).
 func (s *server) logThrottled(layer string) {
+	metrics.Throttled(layer)
 	l := s.limits
 	l.logMu.Lock()
 	defer l.logMu.Unlock()
