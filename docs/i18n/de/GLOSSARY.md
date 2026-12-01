@@ -310,6 +310,20 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font names stay as they are.
 | I had it / Not yet (self-grading a translation) | Hatte ich richtig / Noch nicht | the re-queue line: „Wird bald noch einmal abgefragt.“ |
 | level of AI-written sentences | die Stufe | as the conversation levels; „Niveau“ only in „Niveau-Check“ |
 
+## Storage overview (#310)
+
+| English | German | Note |
+|---|---|---|
+| Storage (admin page and section) / disk / free on the disk | der Speicherplatz / der Datenträger / frei auf dem Datenträger | Einstellungen → Admin → Speicherplatz |
+| measure / measurement / Measure again | messen / die Messung / Neu messen | status line „Wird gemessen…“ |
+| backups made before a restore / the copy | die Sicherungen vor einer Wiederherstellung / die Kopie | with a verb, use a relative clause („…, die vor einer Wiederherstellung angelegt wurden“) so „vor“ does not attach to the verb |
+| AI audio (AI voice clips kept on the server) / clear | das KI-Audio / löschen | the learner's own key is the „KI-Schlüssel“, never „API-Schlüssel“ |
+| person / people (accounts in admin headings and prose) | die Person / Personen | „Nach Person“, „Alle {count} Personen anzeigen“; role and list labels stay „Benutzer“; „Benutzerdaten“ |
+| largest items | Größte Einzelposten | not „Einträge“ (dictionary, journal) and not „Elemente“ |
+| table / row (database) / write-ahead log | die Tabelle / die Zeile / das Write-Ahead-Log | |
+| estimate (admin sizes) | geschätzt | „Datenbank (geschätzt)“ |
+| files of deleted accounts / Imported / Not installed (pack tags) | Dateien gelöschter Konten / Importiert / Nicht installiert | |
+
 ## Search your own texts (#308)
 
 | English | German | Note |
