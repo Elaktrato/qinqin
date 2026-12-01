@@ -581,6 +581,24 @@ The 4 new keys of the reader's writing direction (`reader.display.writing`, `.ho
 - `writing`, `horizontal`, `vertical` (both): fine as they are; the pair Waagerecht/Senkrecht kept.
 - Glossary: a section „Vertical text (#150)“.
 
+## Updates from Settings (2026-12-01, #153, #155)
+
+The 94 new keys of applying an update (`admin.update.apply.*`, four audit actions, seven `apiError.*`), read by two
+native-German teacher agents (R1, R2). Applied (builder's decisions):
+
+- Agreed by both: `waiting` as a status line („Version {version} wird gestartet. …“, not the order „Warte, bis …“);
+  „Anbieter“ → „Update-Dienst“ / „der Dienst“ in every provider string (Anbieter is the AI provider); `manual.image`
+  and `rollback.image` with the object „den Stack neu bereitstellen“ and „die Option „Re-pull image““;
+  `manual.check` without a sentence-initial „Sie“ after the colon (R2's form); `backup.needed` („muss … vorliegen“,
+  R1); `rollback.restoreAny` (R2's relative clause, no „deine“); `oneWay` (R1's form); `blocked.imagePinned`
+  („an einen festen Tag gebunden“); `problem.insecureUrl` („unverschlüsseltes HTTP an eine öffentliche Adresse“).
+- One reviewer, applied: `state.sent` („die neue Version steht noch aus“, R2), `log.deletedUser` („ein gelöschtes
+  Admin-Konto“, R2), `back`, `backup.none`, `composeNote` („Das Update tauscht nur das Image aus“), `notWritable`
+  and `badDir` („Agentenverzeichnis“), `blockedUrl` („nicht erlaubte Adresse“) (R1/R2 nits).
+- Fixed before the review: `error.backupRequired` said „ohne zu aktualisieren“ (not to update at all); now „ohne
+  Sicherung zu aktualisieren“.
+- Glossary: a section „Updates from Settings (#153, #155)“.
+
 ## Upload intake (2026-12-01, #324)
 
 One new key, `apiError.uploadTimeout` (an upload stopped for taking too long), read by two native-German teacher

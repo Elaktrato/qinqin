@@ -57,6 +57,13 @@ Every error body is JSON `{"error": code, "message": "English sentence"}`. Branc
 | `export_no_anki_cards` | 422 | Card export (#141): an Anki package was asked for, but none of the cards is of a kind Anki takes (vocab, reverse, cloze); export them as CSV. |
 | `export_too_large` | 422 | Card export (#141): past a limit of the export contract (the reviews of a history, the size of the Anki collection); export fewer cards, or without the history. |
 | `restore_running` | 409 | A restore of the user's data is running (or an export is refused because one is). Poll the stage; nothing can be started beside it. |
+| `confirm_required` | 422 | Applying an update (#155): the body did not confirm that the server restarts and that migrations cannot be undone. |
+| `update_unavailable` | 409 | An update cannot be applied (or its provider tested) now; reason names why: no_provider, provider_misconfigured, check_disabled, no_update, target_changed (the newest release is no longer the one asked for) or image_pinned (Portainer and Watchtower cannot move a pinned tag). |
+| `update_running` | 409 | An update is already under way (within its 10-minute wait); one at a time. |
+| `backup_required` | 409 | Applying an update: the newest server backup with the database is older than an hour or missing (backup: {lastAt, ageSeconds, fresh, maxAgeSeconds}); make one, or send skipBackup: true. |
+| `provider_failed` | 502 | The deployment provider refused the update or could not be reached; reason is unreachable, blocked, timeout, unauthorized, rejected or not_writable, attemptId the logged attempt. Never the provider's address. |
+| `nothing_to_seed` | 409 | Run seed after an update: no installed bundled pack differs from the image's, or the server has no seed roots. |
+| `seed_running` | 409 | Run seed after an update: a seed is already running; one at a time. |
 | `backup_running` | 409 | An administrator's whole-server backup is already running; one at a time. |
 | `stage_not_ready` | 409 | The uploaded backup is still being checked, was refused or was already used; apply only when the status is ready. |
 | `unresolved_entries` | 409 | The backup refers to words this server does not have; send "unresolved": "drop" to restore without them (the report lists them first). |

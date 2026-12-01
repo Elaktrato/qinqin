@@ -287,6 +287,17 @@ func serve(ctx context.Context, data string, listen func() (net.Listener, error)
 		loadLemmaTables(ctx, sqlDB, defaultPacks(), log.Printf, packs.WithOnChange(b.PackChanged))
 	})
 
+	// Updates applied from Settings (#153, #155): the deployment provider
+	// comes from the environment (manual unless set; never the Docker
+	// socket), and an update asked for before this start is settled against
+	// the version that runs now.
+	build := buildInfo()
+	updCfg := update.ProviderFromEnv(os.Getenv, os.ReadFile, data)
+	log.Print(updCfg.LogLine())
+	if err := update.SettleAttempts(ctx, sqlDB, build.Version, time.Now()); err != nil {
+		log.Printf("update: settle the update log: %v", err)
+	}
+
 	var apiJobs api.Jobs
 	var metricsLn net.Listener
 	if metricsCfg.on() && ctx.Err() == nil {
@@ -317,7 +328,7 @@ func serve(ctx context.Context, data string, listen func() (net.Listener, error)
 			msrv := newMetricsServer(reg.Handler(metricsCfg.Token))
 			stopMetrics = serveMetrics(msrv, metricsLn, metricsCfg.Token != "", log.Printf)
 		}
-		srv := newHTTPServer(instrumented(instrument, rootHandler(webdist.Dist, api.New(sqlDB, data, librarySources(data, sqlDB), api.WithAI(aiSvc), api.WithMail(mailSvc), api.WithPush(pushSubject, netguard.GuardPolicy{}), api.WithImportPolicy(importPolicyFromEnv(os.Getenv, log.Printf)), api.WithSecrets(sec.Current, sec.Previous), api.WithOCR(tess), api.WithStageSweeper(bg, 5*time.Minute), api.WithBackgroundGroup(&apiJobs), api.WithTrustedProxies(trusted), api.WithExtensionOrigins(extOrigins), api.WithPackages(pkgs), api.WithBuild(buildInfo()), api.WithUpdateChecker(update.NewChecker(update.Config{Token: os.Getenv("QINQIN_UPDATE_TOKEN")}))))))
+		srv := newHTTPServer(instrumented(instrument, rootHandler(webdist.Dist, api.New(sqlDB, data, librarySources(data, sqlDB), api.WithAI(aiSvc), api.WithMail(mailSvc), api.WithPush(pushSubject, netguard.GuardPolicy{}), api.WithImportPolicy(importPolicyFromEnv(os.Getenv, log.Printf)), api.WithSecrets(sec.Current, sec.Previous), api.WithOCR(tess), api.WithStageSweeper(bg, 5*time.Minute), api.WithBackgroundGroup(&apiJobs), api.WithTrustedProxies(trusted), api.WithExtensionOrigins(extOrigins), api.WithPackages(pkgs), api.WithBuild(build), api.WithUpdateChecker(update.NewChecker(update.Config{Token: os.Getenv("QINQIN_UPDATE_TOKEN")})), api.WithUpdateProvider(update.NewProvider(updCfg), update.ParseImage(os.Getenv("QINQIN_IMAGE"))), api.WithReseeder(&bundledReseeder{db: sqlDB, dataDir: data, roots: defaultPacks(), onChange: pkgs.PackChanged})))))
 		if err := runHTTP(ctx, srv, ln, httpGrace, log.Printf); err != nil {
 			log.Printf("%v", err)
 		}

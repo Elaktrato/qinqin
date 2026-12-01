@@ -5,6 +5,24 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #153 + #155 — apply an update from Settings (contract 79)
+
+- **New folder `updates/`** (README, fixture `apply.json`): the deployment providers (`manual` by default,
+  `portainer`, `watchtower`, `agent`), configured only through the environment or files, never shown (an
+  administrator sees `{kind, configured, problem?, allowPrivate}`); the outbound rules; the image tag
+  (`QINQIN_IMAGE`) and its pinning; the apply sequence; the attempt log (migration 072, newest 50 kept); the host
+  agent's `request.json` and `status.json`; the reseed after an update.
+- **New routes** (administrators; anonymous 401, non-admin 403; never a token; never cached offline):
+  `GET /api/admin/update/apply`, `POST /api/admin/update/apply` (re-authentication; 202), `POST
+  /api/admin/update/provider/test` (asks the provider for nothing), `POST /api/admin/update/seed` (202).
+- **New error codes**: `confirm_required` (422), `update_unavailable` (409, `reason`), `update_running` (409),
+  `backup_required` (409, `backup`), `provider_failed` (502, `reason`, `attemptId`), `nothing_to_seed` (409),
+  `seed_running` (409).
+- **Audit**: new actions `update_requested`, `update_failed`, `update_completed`, `packs_reseeded`; the detail
+  vocabulary gains `provider`, `backupSkipped`, `reason` and `db`; `server_backup_created` now carries `db`.
+- **The release check is off** on a fresh instance and after the upgrade, unless an administrator had switched it
+  on themselves (`GET /api/admin/update` answers `check.state: "disabled"` until then).
+
 ## #234 — reading settings (contract 78)
 
 - **`themes/appearance.json`**: the `appearance` row gains the reading settings `latinFont` (`default`, `legible`,

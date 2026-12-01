@@ -571,6 +571,27 @@ The 4 new keys of the reader's writing direction (`reader.display.writing`, `.ho
 - Glossary: a section 「Vertical text (#150)」.
 - Not applied: Sato's nit 「この本は縦書き用に作られています。」 (Tanaka: 組まれています is the natural publishing phrase).
 
+## Updates from Settings (2026-12-01, #153, #155)
+
+The 94 new keys of applying an update (`admin.update.apply.*`, four audit actions, seven `apiError.*`), read by two
+native-Japanese teacher agents (R1, R2). Applied (builder's decisions):
+
+- Agreed by both: the `problem.*` fragments inside （{reason}） in plain or noun form (アドレスが未設定, 無効なアドレス,
+  トークンが未設定, 値とファイルの両方が設定済み, …絶対パスではない, 公開アドレスへの暗号化なしのhttp接続); `state.sent`
+  without an inner 、 (送信済み（新しいバージョンの起動待ち）); `back` and `seed.running` as 〜中… status lines;
+  `blocked.targetChanged` (R2's form) and `blocked.imagePinned` (causal ため, や); `rollback.log` (「Containers」の
+  「qinqin」の「Logs」, no stray space; します as the other steps); `log.title` アップデート履歴;
+  `error.confirmRequired` (R1: 確認欄にチェックを入れてください); `apiError.confirmRequired` (R2's form);
+  `apiError.nothingToSeed` (シードし直す); the audit lines `updateFailed`/`updateCompleted` (要求したアップデートが…,
+  which reads after both 「alice：」 and 「aliceが」).
+- One reviewer, applied: `state.rejected` 失敗：{reason} (R1: the reason can be "unreachable", so 拒否 was wrong);
+  `state.completed` {version}に更新完了 (R2: 現在 turns false later); `state.timedOut` terse (R2); `oneWay` and the
+  `rollback.restore*` lines with マイグレーション (R1); `rollback.restoreAny` without the chain of の (R1);
+  `backup.age` 最新の (R2, matching restoreAny); `seed.due` 同梱されている版 (R2); the provider lines 〜経由で適用されます
+  (R1); `testOk` past tense (R2); `apiError.updateUnavailable` 現在 (R2).
+- Checked: `blocked.checkDisabled` quotes 「新しいリリースを確認」, which is `admin.update.enabled` in ja.json.
+- Glossary: a section „Updates from Settings (#153, #155)“.
+
 ## Upload intake (2026-12-01, #324)
 
 One new key, `apiError.uploadTimeout` (an upload stopped for taking too long), read by two native-Japanese teacher

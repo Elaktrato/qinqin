@@ -7,6 +7,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 - The two reading fonts (Atkinson Hyperlegible and OpenDyslexic, about 540 KB) ship as font packs in the image;
   `qinqin serve` installs them at start when they are not installed yet (an administrator's uninstall is kept), so no
   re-seed is needed (#234).
+- Migration 072 adds the update log (#153, #155) and **switches the release check off** unless an administrator had
+  switched it on themselves: tick Settings → Admin → Updates → **Check for new releases** again if you want it. Fresh
+  instances start with it off. The compose file now passes `QINQIN_IMAGE` into the container; redeploy with the new
+  `docker-compose.yml` so the Updates page knows your tag.
 - Uploads now have deadlines (#324): an upload that sends nothing for 60 s, or runs past 2 to 30 minutes depending on
   its kind, is stopped with 408 `upload_timeout`. Install very large packs over a slow link with `qinqin seed`
   ([Upload limits](../wiki/Admin-upload-limits.md)).
@@ -27,7 +31,13 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   Latin text (**Atkinson Hyperlegible** or **OpenDyslexic**, both SIL OFL, bundled unmodified), high-contrast light and
   dark themes at 7:1 that follow the device's contrast setting, and a **reading ruler** in the reader that marks the line
   you are reading (also in vertical text). Per account, with a live preview (contract 78).
-
+- **Apply an update from Settings** (#153, #155): Settings → Admin → Updates can install a new release through a
+  deployment provider that you set in the server's environment (off by default; qinqin never gets the Docker socket):
+  a Portainer stack webhook, a Watchtower sidecar or a host agent (a systemd path unit, `deploy/host-agent/`). It asks
+  for a confirmation, your password (and code), and a server backup from the last hour (or an explicit skip), waits
+  up to 10 minutes for the new version, logs every attempt, shows the way back when it fails, and offers **Run seed**
+  for bundled packs the new image changed. Without a provider the page shows the exact manual steps. New admin routes
+  under `/api/admin/update/` (contract 79).
 - **Japanese vertical text (縦書き)** (#150): a Japanese book can be read top to bottom, right to left, as one column
   that scrolls sideways; Display → **Writing direction**, remembered per book. An epub that declares vertical opens
   that way. Up to two digits stand upright (縦中横); lookup, ruby, highlights, bookmarks, the reading position and read

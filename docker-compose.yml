@@ -57,6 +57,21 @@
 #   QINQIN_UPDATE_TOKEN  optional GitHub token (no scopes) for the release check
 #                    of Settings, Admin, Updates, when a shared address hits
 #                    GitHub's anonymous rate limit. Sent only to api.github.com.
+#   QINQIN_UPDATE_PROVIDER  how Settings, Admin, Updates applies an update:
+#                    empty/manual (default: the page shows the steps),
+#                    portainer (stack webhook), watchtower (its HTTP API) or
+#                    agent (a systemd unit on the host, deploy/host-agent/).
+#                    qinqin never gets the Docker socket. See the wiki page
+#                    Admin-updates.
+#   QINQIN_UPDATE_URL       the Portainer webhook URL or the Watchtower URL. A
+#                    SECRET (a webhook URL holds its token): prefer
+#                    QINQIN_UPDATE_URL_FILE pointing at a Docker secret.
+#   QINQIN_UPDATE_PROVIDER_TOKEN  Watchtower's API token (or ..._FILE).
+#   QINQIN_UPDATE_ALLOW_PRIVATE  "1" lets the provider be on loopback or a
+#                    private network (a Watchtower sidecar, Portainer on the
+#                    LAN); plain http is then allowed to private addresses only.
+#   QINQIN_UPDATE_AGENT_DIR  the host agent's shared directory (default
+#                    /data/updates).
 #   QINQIN_TRUSTED_PROXIES  which peers may tell the server a client's address
 #                    through X-Forwarded-For (sign-in limits are per client).
 #                    Empty = private networks (right behind a reverse proxy on
@@ -120,6 +135,15 @@ services:
       QINQIN_TRUSTED_PROXIES: ${QINQIN_TRUSTED_PROXIES:-}
       QINQIN_EXTENSION_ORIGINS: ${QINQIN_EXTENSION_ORIGINS:-}
       QINQIN_UPDATE_TOKEN: ${QINQIN_UPDATE_TOKEN:-}
+      # The image this container runs, so Settings, Admin, Updates knows its tag.
+      QINQIN_IMAGE: ${QINQIN_IMAGE:-ghcr.io/elaktrato/qinqin:latest}
+      QINQIN_UPDATE_PROVIDER: ${QINQIN_UPDATE_PROVIDER:-}
+      QINQIN_UPDATE_URL: ${QINQIN_UPDATE_URL:-}
+      QINQIN_UPDATE_URL_FILE: ${QINQIN_UPDATE_URL_FILE:-}
+      QINQIN_UPDATE_PROVIDER_TOKEN: ${QINQIN_UPDATE_PROVIDER_TOKEN:-}
+      QINQIN_UPDATE_PROVIDER_TOKEN_FILE: ${QINQIN_UPDATE_PROVIDER_TOKEN_FILE:-}
+      QINQIN_UPDATE_ALLOW_PRIVATE: ${QINQIN_UPDATE_ALLOW_PRIVATE:-}
+      QINQIN_UPDATE_AGENT_DIR: ${QINQIN_UPDATE_AGENT_DIR:-}
       QINQIN_VAPID_SUBJECT: ${QINQIN_VAPID_SUBJECT:-}
       QINQIN_BOOTSTRAP_ADMIN: ${QINQIN_BOOTSTRAP_ADMIN:-}
       QINQIN_BOOTSTRAP_PASSWORD: ${QINQIN_BOOTSTRAP_PASSWORD:-}

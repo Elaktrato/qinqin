@@ -134,7 +134,7 @@ func (s *server) handleAdminBackupDownload(w http.ResponseWriter, r *http.Reques
 		panic(http.ErrAbortHandler)
 	}
 	if err := auth.Audit(r.Context(), s.db, auth.AuditEvent{Action: "server_backup_created", ActorID: uid,
-		Detail: map[string]any{"count": len(inc.Names())}}); err != nil {
+		Detail: map[string]any{"count": len(inc.Names()), "db": inc.DB}}); err != nil {
 		log.Printf("backup: audit of the server backup: %v", err)
 	}
 }

@@ -326,6 +326,12 @@
 			"owner": "admin"
 		},
 		{
+			"pattern": "GET /api/admin/update/apply",
+			"access": "admin-signed-in",
+			"token": null,
+			"owner": "admin"
+		},
+		{
 			"pattern": "GET /api/admin/users",
 			"access": "admin",
 			"token": null,
@@ -1209,8 +1215,26 @@
 			"owner": "admin"
 		},
 		{
+			"pattern": "POST /api/admin/update/apply",
+			"access": "admin-signed-in",
+			"token": null,
+			"owner": "admin"
+		},
+		{
 			"pattern": "POST /api/admin/update/check",
 			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "POST /api/admin/update/provider/test",
+			"access": "admin-signed-in",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "POST /api/admin/update/seed",
+			"access": "admin-signed-in",
 			"token": null,
 			"owner": "admin"
 		},
