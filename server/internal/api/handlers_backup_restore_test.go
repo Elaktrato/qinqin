@@ -243,9 +243,14 @@ func TestRestoreFlowStageApplyAndIsolation(t *testing.T) {
 func TestRestoreUploadCapAndContentType(t *testing.T) {
 	e := newBackupEnv(t, api.WithRestoreCap(2000))
 	alice := registerUser(t, e.ts.URL, "alice", "")
-	code, _, eb := e.upload(t, alice, bytes.Repeat([]byte("z"), 5000))
+	code, _, eb := e.upload(t, alice, append([]byte("PK\x03\x04"), bytes.Repeat([]byte("z"), 5000)...))
 	if code != 413 || eb.Error != "backup_too_large" {
 		t.Errorf("over the cap = %d %+v", code, eb)
+	}
+	// #324: a body that is not a zip is refused at once, by its first bytes.
+	code, _, eb = e.upload(t, alice, bytes.Repeat([]byte("z"), 5000))
+	if code != 422 || eb.Error != "backup_invalid" {
+		t.Errorf("not a zip = %d %+v", code, eb)
 	}
 	if ents, _ := os.ReadDir(filepath.Join(e.data, "tmp", "restore")); len(ents) != 0 {
 		t.Errorf("%d files left after a rejected upload", len(ents))
@@ -282,8 +287,8 @@ func TestRestoreInvalidArchivesAreMarkedInvalidAndChangeNothing(t *testing.T) {
 		body []byte
 		code string
 	}{
-		"not a zip": {[]byte("hello"), "backup_invalid"},
-		"zip slip":  {build(func(m map[string][]byte) { m["../../etc/passwd"] = []byte("x") }), "backup_invalid"},
+		"truncated zip": {[]byte("PK\x03\x04hello"), "backup_invalid"},
+		"zip slip":      {build(func(m map[string][]byte) { m["../../etc/passwd"] = []byte("x") }), "backup_invalid"},
 		"version 1": {build(func(m map[string][]byte) {
 			m["manifest.json"] = bytes.Replace(m["manifest.json"], []byte(`"formatVersion": 2`), []byte(`"formatVersion": 1`), 1)
 			delete(m, "../../etc/passwd")
@@ -402,12 +407,12 @@ func TestRestoreUploadsAreRateLimited(t *testing.T) {
 	e := newBackupEnv(t)
 	alice := registerUser(t, e.ts.URL, "alice", "")
 	for i := 0; i < 5; i++ {
-		if code, _, _ := e.upload(t, alice, []byte("x")); code != 202 {
+		if code, _, _ := e.upload(t, alice, []byte("PK\x03\x04x")); code != 202 {
 			t.Fatalf("upload %d = %d", i, code)
 		}
 		e.wait(t)
 	}
-	if code, _, eb := e.upload(t, alice, []byte("x")); code != 429 || eb.Error != "rate_limited" {
+	if code, _, eb := e.upload(t, alice, []byte("PK\x03\x04x")); code != 429 || eb.Error != "rate_limited" {
 		t.Errorf("sixth upload = %d %+v", code, eb)
 	}
 }
