@@ -34,7 +34,8 @@ secure option. Branch `feature/v0100-233-offsite-backups` from `feature/v0.10.0`
 `filippo.io/nistec`, `golang.org/x/crypto`, `golang.org/x/sys`, `golang.org/x/term` are BSD-3-Clause too). Released
 2026-08-29, well past the two-week rule (v1.4.0 was released today and is not used).
 
-- Setting the passphrase makes a new **backup key**: an age X25519 identity. The server keeps the **recipient**
+- Setting the passphrase makes a new **backup key**: an age hybrid post-quantum identity (ML-KEM-768 with X25519,
+  `age1pq1…`; X25519 was the first draft). The server keeps the **recipient**
   (public) and the identity **wrapped with the passphrase** (an age scrypt file, work factor 2^18). The passphrase
   itself is never stored, sealed or logged; the server can encrypt a backup unattended but cannot decrypt one.
 - Each backup is a standard age file (`.tar.gz.age`) encrypted to the recipient. Beside the backups on the target the
@@ -99,7 +100,7 @@ steps; a Go test does exactly that end to end against a fake S3 and a WebDAV ser
 | Route | Access | Re-auth | Does |
 | --- | --- | --- | --- |
 | `GET /api/admin/offsite-backup` | admin-signed-in | no | settings (no secret, only its state), key id, local directory state, status, recent runs, next run |
-| `PUT /api/admin/offsite-backup` | admin-signed-in | password (+ code) | saves the settings; the secret: absent keeps, `""` clears, a value replaces; moving the target needs the secret again |
+| `PUT /api/admin/offsite-backup` | admin-signed-in | password (+ code) | saves the settings; the secret: absent keeps, `""` is refused for S3/WebDAV (`secret_required`), a value replaces; moving the target needs the secret again |
 | `POST /api/admin/offsite-backup/key` | admin-signed-in | password (+ code) | makes a new backup key from the passphrase |
 | `POST /api/admin/offsite-backup/run` | admin-signed-in | no | starts a backup now (202); 409 `backup_running`; 409 `offsite_not_ready` |
 | `POST /api/admin/offsite-backup/restore-test` | admin-signed-in | no (the passphrase is the check) | starts a restore test (202) |
@@ -112,8 +113,8 @@ Audited: `offsite_backup_configured` (detail `enabled`), `offsite_backup_key_cre
 - `offsite_backup_settings` (one row): the settings, the sealed secret (`secret_ct`, `secret_nonce`, `secret_fp`, AAD
   `qinqin/offsite/v1|<target>|secret`), the key (`key_id`, `key_recipient`, `key_wrapped`, `key_created_at`),
   `updated_at`, `updated_by` (set to NULL when that admin's account is deleted).
-- `offsite_backup_runs`: the last 50 runs (kind, trigger, status, error code, object name, bytes, times, `by_user` set
-  to NULL on account delete).
+- `offsite_backup_runs`: the last 50 runs (kind, trigger, status, error code, object name, bytes, times, `created_by`
+  set to NULL on account delete; named so the schema guard of `auth.UserTables()` sees it).
 - Server tables: never in a personal export; in the server backup with the database (sealed secret included, like the
   SMTP password); classified `server` in #310's storage overview. Not user data, so no deletion-preview line.
 - `QINQIN_SECRET_PREVIOUS` rotation re-seals the secret at start (with the SMTP password).
@@ -172,6 +173,38 @@ language — the issue asks for it; a run is daily at most — cost if wrong: a 
 Ruling: the off-site settings are part of the Backup section of Settings → Admin (below the download), not a new
 section — one place for backups; the section exists in the phone-width check — cost if wrong: a long section.
 
+Ruling: the backup key is age's hybrid post-quantum identity (ML-KEM-768 + X25519), not plain X25519 — backups are
+kept for years and the milestone prefers the more secure option ("harvest now, decrypt later") — cost if wrong: the
+stock `age` tool must be 1.3 or newer to restore without qinqin (`qinqin backup-decrypt` always works).
+
+Ruling: `filippo.io/age` v1.3.2 (2026-08-29), not v1.4.0 — v1.4.0 was tagged the day of this work; the brief wants
+versions at least two weeks old — cost if wrong: a fix of v1.4.0 arrives with the next dependency update.
+
+Ruling: switching the target kind forgets the other kind's fields and the stored credential; a local target drops the
+credential — the credential's AAD names its target kind, and one sealed column stays simple to rotate (#328) — cost if
+wrong: switching S3 → local → S3 needs the S3 fields and key typed again.
+
+Ruling: a WebDAV username may not contain a colon or a line break, a credential not a line break — Basic auth cannot
+carry a colon in the user part; a line break never belongs in a header — cost if wrong: an unusual account name is
+refused.
+
+Ruling: failure mails go only to administrators with a **confirmed** address and are sent for scheduled runs only (a
+run started by hand shows its result on the page) — an unconfirmed address may belong to someone else — cost if wrong:
+an admin without a confirmed address learns of a failure only on the page or from the log.
+
+Ruling: the restore test treats the downloaded archive as untrusted: its database may use the free space less 64 MiB,
+at most five million entries are read — a compromised target could otherwise fill the disk through a restore test —
+cost if wrong: a restore test of a huge database on a nearly full volume answers insufficient_storage.
+
+Ruling: the off-site section does not add a primary button (the download above keeps the section's one primary action,
+#106) — cost if wrong: Save looks less prominent.
+
+Ruling: run and restore test check the setup before spending the rate limit (one a minute each, per server) — a
+"not set up" answer must not lock the button for a minute — cost if wrong: none.
+
+Ruling: #309 (doctor) can read `offsite.LastSuccess(ctx, db)` for its backup-age check — no other coupling — cost if
+wrong: none.
+
 Ruling: #310's storage overview needs no new category — the encrypted file is written to `tmp/` (already `temporary`)
 and removed after the upload; the local target must be outside the data directory — cost if wrong: none.
 
@@ -200,4 +233,37 @@ and removed after the upload; the local target must be outside the data director
 
 ## Execution record
 
-(filled in as the tasks land)
+- Task 1: this plan (f2b3776e).
+- Task 2–4 (`internal/offsite`, migration 071; fc5d9c21): `crypt_test`, `names_test`, `schedule_test` written first and
+  seen red (no symbols), then green. The SigV4 signer and its test were written together, but the test checks AWS's
+  four published example signatures (GET object, PUT object, GET lifecycle, list objects), which are independent of the
+  code; all four matched on the first run. The targets, the store and the runner were written before their tests ran
+  (honestly not red-green): `target_test` (a fake S3 that re-signs every request and checks the payload hash,
+  `golang.org/x/net/webdav` behind Basic auth, a local directory), `store_test`, `runner_test` (the end-to-end restore:
+  back up to the fake S3, download, `DecryptBackup`, untar into an empty directory, open the database and read the
+  user and the book; the same for WebDAV and local; a flipped byte, a cut file, a missing key file; retention keeps the
+  newest and never touches foreign files; one job at a time; the schedule's catch-up). Their first run passed apart from
+  a test URL with a space (the URL rule is right; the test now encodes it). The schema guard of `auth` caught the first
+  name of the run log's user column (`by_user`), renamed to `created_by`.
+- Task 5 (API; 1c7ef008, 9e1e2770): `handlers_admin_offsite_test` red once for real — the "not set up" answer of a
+  run had spent the one-a-minute limit, so the next run was refused (429); the setup is now checked first. Static gates
+  caught a non-constant status in `writeJSON` and a bare goroutine (now `goBackground`, which reports a refusal). The
+  routes fixture regenerated (`UPDATE_ROUTES_FIXTURE=1`), `API-Routes.md` and `API-Errors.md` regenerated. Serve wiring:
+  `offsite_env_test`, `backup_decrypt_test` (written with the code).
+- Task 6 (contract 75; 9ff516cf): Go reads the fixture's names, schedule cases, vocabularies and limits
+  (`offsite/contract_test.go`) and compares the live GET answer's keys and the fields `invalid_offsite_setting` names
+  (`api/offsite_contract_test.go`).
+- Task 7 (web; 3caefe22): `offsiteView.test.ts` written before `offsiteView.ts`, but `node_modules` was not installed
+  yet, so it was not seen red; it passed once the module existed. `OffsiteBackup.dom.test.ts` red for real: the field
+  and the reason of an error answer were lost (`apiErrorBody` keeps only the code); the component now reads
+  `ApiError.body`. A dynamic message key and two placeholder URLs were caught by the catalogue and text-lint tests.
+- Task 8 (strings; 65c35cec): 120 keys plus the failure mail; two native-teacher agents per language
+  (`claude -p --effort high --tools ""`); outcomes in `docs/i18n/{de,ja}/REVIEW.md`; `keepHint` rewritten in all three
+  languages after the Japanese review.
+- Task 9 (e2e, docs; 82e1d017, 0d003947): `offsite-backup.spec.ts` (passphrase, the server's directory, back up, the
+  restore test, 401/403); every e2e server gets `QINQIN_BACKUP_LOCAL_DIR`. The Backup section is already in
+  `phone-width.spec.ts` (en, de, ja).
+- Own review of the diff (8512fe48): the restore test's archive is untrusted input (bounded database and entries);
+  `TestDocumentedEnvReachesTheStack` caught the two server variables missing from `docker-compose.yml`, and the
+  passphrase variable moved to the command-line table; the end-to-end restore test opens the restored database
+  read-only (the dbtest convention).
