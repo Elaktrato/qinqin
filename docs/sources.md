@@ -380,7 +380,10 @@ gives the same bytes and `--check` compares. OpenJLPT lists 7,811 words (N5 674,
   CC BY 2.0 FR URI as its section 4a allows). The kana reading is OpenJLPT's furigana (`{漢字|かな}`) with the notation
   removed, only where OpenJLPT gives it (present "only when every kanji could be read with confidence") and its base
   text is the sentence: 10,514 sentences; the others have no reading and qinqin's own furigana applies. Each word group
-  names the word's form and reading, and the import files the sentences under the JMdict word with both. 2,820 of the
+  names the JMdict word OpenJLPT means — by its `jmdict_id` (7,797 words), else its form and reading (1) — written as
+  `jlpt-words` writes it, so the import (form and reading) finds it: OpenJLPT's kana あびる is filed under 浴びる. The
+  bundled JMdict (`plugins/data/jmdict`, its SHA-256 in `ATTRIBUTION.md`) is the build's third input. On a full seed,
+  7 groups find no word (OpenJLPT's する verbs and set phrases such as おまちください). 2,820 of the
   sentences are also in `ja-sentences-tatoeba`; an entry lists such a sentence once (the copy with an owner). The
   sentences feed the entry page and the sentence, cloze and Read the sentence cards like every sentences pack. Four
   sentences two teacher agents found wrong or unsuitable in a 30-word sample are left out by id
@@ -392,8 +395,8 @@ gives the same bytes and `--check` compares. OpenJLPT lists 7,811 words (N5 674,
   and in part repaired from JMdict (EDRDG, CC BY-SA 4.0) — read from OpenJLPT (CC BY-SA 4.0), so the pack is **CC BY-SA
   4.0** (`LICENSE`, OpenJLPT's legal code). Credit: "Short English meanings of JLPT words from Jonathan Waller's JLPT
   Resources (tanos.co.uk), CC BY, as read from OpenJLPT (https://github.com/evanclan/OpenJLPT), OpenJLPT contributors,
-  CC BY-SA 4.0". Each line becomes one sense tagged `short` on the JMdict word with the same form and reading (never
-  a new entry); the sense display rule shows it first on cards and in the lookup popup with JMdict behind "more", and
+  CC BY-SA 4.0". Each line is filed under the JMdict word OpenJLPT means, like the sentences, and becomes one sense
+  tagged `short` on it (never a new entry; on a full seed 7,800 lines attach to 7,687 words and 11 find none); the sense display rule shows it first on cards and in the lookup popup with JMdict behind "more", and
   the entry page keeps every dictionary in full (`docs/contracts/senses/`). Hiding the dictionary in a workspace's
   settings brings the full popup back. Seeding imports it after the other dictionaries.
 

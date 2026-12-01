@@ -5,7 +5,8 @@ import { mkdtemp, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import { buildPacks, glossLine, parseSkip, sentenceGroup } from './build-openjlpt-words.mjs';
+import { buildPacks, fileUnder, glossLine, parseSkip, sentenceGroup } from './build-openjlpt-words.mjs';
+import { jmdictIndex, parseJMdict } from './prepare-jlpt-words.mjs';
 
 const sha = (s) => createHash('sha256').update(s).digest('hex');
 
@@ -142,4 +143,34 @@ test('buildPacks leaves out a reviewed sentence and refuses a stale skip line', 
 	assert.equal(r.skipped, 1);
 	assert.doesNotMatch(await readFile(join(f.out, 'ja-sentences-openjlpt', 'sentences.json'), 'utf8'), /187219/);
 	await assert.rejects(buildPacks({ ...opts, skip: new Map([[999, { word: '会う', why: 'x' }]]) }), /999.*not a sentence of 会う/);
+});
+
+const JMDICT = `<JMdict>
+<entry><ent_seq>1198180</ent_seq><k_ele><keb>会う</keb><ke_pri>ichi1</ke_pri></k_ele><k_ele><keb>逢う</keb></k_ele><r_ele><reb>あう</reb></r_ele><sense><pos>&v5u;</pos><gloss>to meet</gloss></sense></entry>
+<entry><ent_seq>1250450</ent_seq><k_ele><keb>浴びる</keb><ke_pri>ichi1</ke_pri></k_ele><r_ele><reb>あびる</reb></r_ele><sense><pos>&v1;</pos><gloss>to bathe</gloss></sense></entry>
+<entry><ent_seq>1157170</ent_seq><k_ele><keb>為る</keb><ke_inf>&rK;</ke_inf></k_ele><r_ele><reb>する</reb></r_ele><sense><misc>&uk;</misc><gloss>to do</gloss></sense></entry>
+<entry><ent_seq>1288810</ent_seq><r_ele><reb>これ</reb></r_ele><sense><gloss>this</gloss></sense></entry>
+</JMdict>`;
+
+test('fileUnder names the JMdict word by the form and reading the import resolves to it', () => {
+	const index = jmdictIndex(parseJMdict(JMDICT));
+	// By jmdict_id: OpenJLPT writes あびる in kana, JMdict's word is 浴びる (not usually kana).
+	assert.deepEqual(fileUnder(word({ word: 'あびる', reading: 'あびる', jmdict_id: 1250450 }), index), { word: '浴びる', reading: 'あびる', by: 'id' });
+	assert.deepEqual(fileUnder(word({ word: 'する', reading: 'する', jmdict_id: 1157170 }), index), { word: '為る', reading: 'する', by: 'id' });
+	// A kana-only word stays kana; an id whose entry lacks the reading falls back to form and reading.
+	assert.deepEqual(fileUnder(word({ word: 'これ', reading: 'これ', jmdict_id: 1198180 }), index), { word: 'これ', reading: 'これ', by: 'form' });
+	assert.deepEqual(fileUnder(word({ word: '会う', reading: 'あう', jmdict_id: undefined }), index), { word: '会う', reading: 'あう', by: 'form' });
+	// No match: OpenJLPT's own form and reading.
+	assert.deepEqual(fileUnder(word({ word: '無い語', reading: 'ないご', jmdict_id: 1 }), index), { word: '無い語', reading: 'ないご', by: 'none' });
+	// No index (tests, a missing JMdict): OpenJLPT's own.
+	assert.deepEqual(fileUnder(word(), null), { word: '会う', reading: 'あう', by: 'none' });
+});
+
+test('buildPacks files the sentences and meanings under the JMdict word', async () => {
+	const f = await fixture({ n5: [word({ id: 'x', word: 'あびる', reading: 'あびる', jmdict_id: 1250450, meanings: ['to bathe'] })] });
+	const r = await buildPacks({ openjlptDir: f.oj, outDir: f.out, pins: f.pins, commit: 'c'.repeat(40), release: '0', jmdict: jmdictIndex(parseJMdict(JMDICT)) });
+	assert.deepEqual(r.filed, { id: 1, form: 0, none: 0 });
+	const g = JSON.parse(await readFile(join(f.out, 'ja-glosses-openjlpt', 'glosses.json'), 'utf8'));
+	assert.deepEqual(g.entries, [{ word: '浴びる', reading: 'あびる', glosses: ['to bathe'] }]);
+	assert.match(await readFile(join(f.out, 'ja-sentences-openjlpt', 'sentences.json'), 'utf8'), /\{"word":"浴びる","reading":"あびる"/);
 });

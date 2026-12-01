@@ -18,7 +18,9 @@
 //
 // --openjlpt is a checkout of OpenJLPT at OPENJLPT_COMMIT (never committed);
 // only data/json/vocab/n5..n1.json and LICENSE are read, as data, and each
-// must have its pinned SHA-256 (OPENJLPT_SHA256). Romaji is never read.
+// must have its pinned SHA-256 (OPENJLPT_SHA256). Romaji is never read. The
+// bundled plugins/data/jmdict names the JMdict word each line is filed under
+// (fileUnder), as scripts/prepare-jlpt-words.mjs matches Waller's words.
 // scripts/openjlpt-words/skip.tsv lists the sentences the teacher review
 // leaves out. --out (default plugins/data) is where the two pack directories go. --check
 // builds in memory and fails when a committed file differs.
@@ -27,7 +29,10 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
+import { gunzipSync } from 'node:zlib';
+
 import { readingFromFurigana } from './build-openjlpt-grammar.mjs';
+import { findEntry, idReadingFits, jmdictIndex, listEntry, parseJMdict } from './prepare-jlpt-words.mjs';
 import { OPENJLPT_COMMIT, OPENJLPT_SHA256 } from './prepare-level-packs.mjs';
 
 export class WordsError extends Error {}
@@ -87,6 +92,29 @@ export function sentenceGroup(v, file) {
 		return s;
 	});
 	return { word, reading, sentences };
+}
+
+/**
+ * fileUnder is the form and reading a word's group and gloss line name, so the
+ * import (lexicon BestWordReading) resolves them to the JMdict word OpenJLPT
+ * means: the entry OpenJLPT's jmdict_id names when it has the word's reading
+ * (idReadingFits), else the one its form and reading name (findEntry, as
+ * jlpt-words matches Waller's words), written as jlpt-words writes it
+ * (listEntry: OpenJLPT's kana あびる is JMdict's 浴びる). Without a match, or
+ * without a JMdict index, OpenJLPT's own form and reading. `by` says which.
+ */
+export function fileUnder(v, index) {
+	const own = { word: v.word.trim(), reading: v.reading.trim() };
+	if (!index) return { ...own, by: 'none' };
+	let entry = Number.isInteger(v.jmdict_id) ? index.bySeq.get(v.jmdict_id) : undefined;
+	let by = 'id';
+	if (!entry || !idReadingFits(entry, own.reading)) {
+		entry = findEntry(own.word, own.word === own.reading ? '' : own.reading, index).entry ?? undefined;
+		by = 'form';
+	}
+	if (!entry) return { ...own, by: 'none' };
+	const item = listEntry(entry, index);
+	return typeof item === 'string' ? { word: item, reading: item, by } : { word: item.form, reading: item.reading, by };
 }
 
 /** glossLine is the word's line of glosses.json: Waller's meanings, most important first. */
@@ -187,7 +215,7 @@ const lines = (key, list) => `{"${key}":[\n${list.map((x) => JSON.stringify(x)).
  * easier level already listed adds its unseen sentences to that group and no
  * second gloss line (repeats).
  */
-export async function buildPacks({ openjlptDir, outDir, pins = OPENJLPT_SHA256, commit = OPENJLPT_COMMIT, release = '0.3.0', skip = new Map(), check = false }) {
+export async function buildPacks({ openjlptDir, outDir, pins = OPENJLPT_SHA256, commit = OPENJLPT_COMMIT, release = '0.3.0', skip = new Map(), jmdict = null, jmdictNote = '', check = false }) {
 	const sums = {};
 	const read = async (rel) => {
 		const buf = await readFile(join(openjlptDir, ...rel.split('/')));
@@ -203,6 +231,7 @@ export async function buildPacks({ openjlptDir, outDir, pins = OPENJLPT_SHA256, 
 	let withExamples = 0;
 	let repeats = 0;
 	const left = new Set();
+	const filed = { id: 0, form: 0, none: 0 };
 	for (const level of LEVELS) {
 		const rel = `data/json/vocab/${level.toLowerCase()}.json`;
 		const file = `${level.toLowerCase()}.json`;
@@ -221,13 +250,21 @@ export async function buildPacks({ openjlptDir, outDir, pins = OPENJLPT_SHA256, 
 			const g = sentenceGroup(v, file);
 			const line = glossLine(v, file);
 			const key = `${line.word}\u0000${line.reading}`;
+			const at = fileUnder(v, jmdict);
+			filed[at.by]++;
+			line.word = at.word;
+			line.reading = at.reading;
+			if (g !== null) {
+				g.word = at.word;
+				g.reading = at.reading;
+			}
 			if (glossLines.has(key)) repeats++;
 			else glossLines.set(key, line);
 			if (g === null) continue;
 			withExamples++;
 			g.sentences = g.sentences.filter((x) => {
 				const out = skip.get(x.id);
-				if (out === undefined || out.word !== g.word) return true;
+				if (out === undefined || out.word !== v.word.trim()) return true;
 				left.add(x.id);
 				return false;
 			});
@@ -246,7 +283,7 @@ export async function buildPacks({ openjlptDir, outDir, pins = OPENJLPT_SHA256, 
 	const sentenceGroups = [...groups.values()];
 	const sentences = sentenceGroups.reduce((n, g) => n + g.sentences.length, 0);
 	const withReading = sentenceGroups.reduce((n, g) => n + g.sentences.filter((s) => s.pinyin !== undefined).length, 0);
-	const result = { perLevel, words, withExamples, groups: sentenceGroups.length, sentences, withReading, glosses: glossLines.size, repeats, skipped: left.size };
+	const result = { perLevel, words, withExamples, groups: sentenceGroups.length, sentences, withReading, glosses: glossLines.size, repeats, skipped: left.size, filed };
 	const levelCounts = LEVELS.map((l) => `${l} ${perLevel[l]}`).join(', ');
 	const short = commit.slice(0, 7);
 
@@ -276,8 +313,9 @@ export async function buildPacks({ openjlptDir, outDir, pins = OPENJLPT_SHA256, 
 					`- Choice of sentences and furigana readings: ${OPENJLPT} (\`LICENSE\`). The reading (\`pinyin\`) is OpenJLPT's`,
 					'  furigana with the ruby notation removed, kept only where OpenJLPT gives furigana and its base text is the sentence;',
 					'  romaji is not used.',
-					"- Changes: converted to qinqin's sentences pack format; each group names the word's form and reading, and qinqin",
-					`  files its sentences under the dictionary word with both. Nothing of the text is changed; ${left.size} sentences a`,
+					"- Changes: converted to qinqin's sentences pack format; each group names the JMdict word OpenJLPT means (by its",
+					`  jmdict_id, else its form and reading) by the form and reading qinqin's import resolves to it${jmdictNote}, and qinqin`,
+					`  files its sentences under that word. Nothing of the text is changed; ${left.size} sentences a`,
 					'  teacher review found wrong or unsuitable for learners are left out (`scripts/openjlpt-words/skip.tsv`).',
 					'- Licence of this pack: CC BY-SA 4.0 (ShareAlike from OpenJLPT); the sentences themselves stay CC BY 2.0 FR.'
 				],
@@ -303,7 +341,8 @@ export async function buildPacks({ openjlptDir, outDir, pins = OPENJLPT_SHA256, 
 					`- Read from ${OPENJLPT} (\`LICENSE\`), which cleaned Waller's lists up and repaired truncated glosses from JMdict`,
 					'  (EDRDG, https://www.edrdg.org/, CC BY-SA 4.0).',
 					"- Changes: converted to qinqin's glosses-json format (word, reading, glosses); nothing of the text is changed.",
-					'  qinqin adds each line as one sense to the dictionary word with the same form and reading.',
+					`  Each line names the JMdict word OpenJLPT means (by its jmdict_id, else its form and reading)${jmdictNote};`,
+					'  qinqin adds it as one sense to that word.',
 					'- Licence of this pack: CC BY-SA 4.0 (ShareAlike from OpenJLPT); credit tanos.co.uk and OpenJLPT.'
 				],
 				sums: { 'data/json/vocab/n5.json': sums['data/json/vocab/n5.json'], 'data/json/vocab/n4.json': sums['data/json/vocab/n4.json'], 'data/json/vocab/n3.json': sums['data/json/vocab/n3.json'], 'data/json/vocab/n2.json': sums['data/json/vocab/n2.json'], 'data/json/vocab/n1.json': sums['data/json/vocab/n1.json'], LICENSE: sums.LICENSE },
@@ -351,11 +390,17 @@ async function main(argv) {
 	const root = fileURLToPath(new URL('..', import.meta.url));
 	const outDir = out ? resolve(out) : join(root, 'plugins', 'data');
 	const skip = parseSkip(await readFile(join(root, 'scripts', 'openjlpt-words', 'skip.tsv'), 'utf8'));
-	const r = await buildPacks({ openjlptDir: resolve(openjlpt), outDir, skip, check });
+	const jmdictDir = join(root, 'plugins', 'data', 'jmdict');
+	const gz = await readFile(join(jmdictDir, 'jmdict.xml.gz'));
+	const version = JSON.parse(await readFile(join(jmdictDir, 'manifest.json'), 'utf8')).version;
+	const jmdict = jmdictIndex(parseJMdict(gunzipSync(gz).toString('utf8')));
+	const jmdictNote = ` (JMdict ${version}, EDRDG, CC BY-SA 4.0, plugins/data/jmdict/jmdict.xml.gz SHA-256 ${sha256(gz)})`;
+	const r = await buildPacks({ openjlptDir: resolve(openjlpt), outDir, skip, jmdict, jmdictNote, check });
 	const levels = Object.entries(r.perLevel).map(([k, v]) => `${k} ${v}`).join(', ');
 	console.log(`${r.words} words (${levels}), ${r.withExamples} with examples`);
 	console.log(`${SENTENCES_PACK}: ${r.sentences} sentences (${r.withReading} with a reading) under ${r.groups} words, ${r.skipped} left out (skip.tsv)`);
 	console.log(`${GLOSSES_PACK}: ${r.glosses} words (${r.repeats} repeats left out)`);
+	console.log(`filed under JMdict words: ${r.filed.id} by jmdict_id, ${r.filed.form} by form and reading, ${r.filed.none} as OpenJLPT writes them`);
 	console.log(check ? `${outDir} is current` : `wrote ${outDir}`);
 }
 

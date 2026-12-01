@@ -9,7 +9,8 @@ Short English meanings of the words on Jonathan Waller's JLPT lists, most import
 - Read from OpenJLPT (https://github.com/evanclan/OpenJLPT), OpenJLPT contributors, CC BY-SA 4.0 (`LICENSE`), which cleaned Waller's lists up and repaired truncated glosses from JMdict
   (EDRDG, https://www.edrdg.org/, CC BY-SA 4.0).
 - Changes: converted to qinqin's glosses-json format (word, reading, glosses); nothing of the text is changed.
-  qinqin adds each line as one sense to the dictionary word with the same form and reading.
+  Each line names the JMdict word OpenJLPT means (by its jmdict_id, else its form and reading) (JMdict 2026-11-11, EDRDG, CC BY-SA 4.0, plugins/data/jmdict/jmdict.xml.gz SHA-256 3a77bf9af599c1264deef9780b8b1a9f53ea16e1aab30ebaf3c64a6f816ccc4f);
+  qinqin adds it as one sense to that word.
 - Licence of this pack: CC BY-SA 4.0 (ShareAlike from OpenJLPT); credit tanos.co.uk and OpenJLPT.
 
 Source: OpenJLPT 0.3.0, https://github.com/evanclan/OpenJLPT, commit 0d1d3410bec90bd4098a7c72de820543cb4f707c, files and SHA-256:

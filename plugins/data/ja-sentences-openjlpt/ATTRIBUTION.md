@@ -9,8 +9,9 @@ Example sentences for the words on the JLPT lists, as OpenJLPT gives them (up to
 - Choice of sentences and furigana readings: OpenJLPT (https://github.com/evanclan/OpenJLPT), OpenJLPT contributors, CC BY-SA 4.0 (`LICENSE`). The reading (`pinyin`) is OpenJLPT's
   furigana with the ruby notation removed, kept only where OpenJLPT gives furigana and its base text is the sentence;
   romaji is not used.
-- Changes: converted to qinqin's sentences pack format; each group names the word's form and reading, and qinqin
-  files its sentences under the dictionary word with both. Nothing of the text is changed; 4 sentences a
+- Changes: converted to qinqin's sentences pack format; each group names the JMdict word OpenJLPT means (by its
+  jmdict_id, else its form and reading) by the form and reading qinqin's import resolves to it (JMdict 2026-11-11, EDRDG, CC BY-SA 4.0, plugins/data/jmdict/jmdict.xml.gz SHA-256 3a77bf9af599c1264deef9780b8b1a9f53ea16e1aab30ebaf3c64a6f816ccc4f), and qinqin
+  files its sentences under that word. Nothing of the text is changed; 4 sentences a
   teacher review found wrong or unsuitable for learners are left out (`scripts/openjlpt-words/skip.tsv`).
 - Licence of this pack: CC BY-SA 4.0 (ShareAlike from OpenJLPT); the sentences themselves stay CC BY 2.0 FR.
 
