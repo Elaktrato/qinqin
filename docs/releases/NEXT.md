@@ -21,6 +21,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   filters by topic (OpenJLPT's tags, shared with qinqin's own lessons through the same point) and a lesson shows its
   topics (contract 84). Run `qinqin seed` to install the new packs on an existing server.
 
+- **Watch out on grammar lessons** (#375): a grammar lesson lists your own journal corrections on that point — what
+  you wrote, the correction and a link to the entry — when a reviewed entry has a grammar mistake that adds the
+  lesson's form. Only your own, computed from your current reviews (nothing new is stored); conservative by design.
+  New route `GET /api/journal/watch-out/{pack}/{lesson}` (contract 87).
+
 - **Japanese vertical text (縦書き)** (#150): a Japanese book can be read top to bottom, right to left, as one column
   that scrolls sideways; Display → **Writing direction**, remembered per book. An epub that declares vertical opens
   that way. Up to two digits stand upright (縦中横); lookup, ruby, highlights, bookmarks, the reading position and read
