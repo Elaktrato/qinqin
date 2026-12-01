@@ -60,7 +60,7 @@ New members, each parsed on its own (an invalid value takes its default), writte
 | `latinFont` | `default`, `legible`, `dyslexic` | `default` | the Latin face (below) |
 | `uiSize` | 100, 115, 130, 150 (a number snaps to the nearest) | 100 | interface text: the root font size × uiSize/100 |
 | `studySize` | 100, 125, 150, 175, 200 (snaps) | 100 | study text where one reads it at length (below) |
-| `lineSpacing` | `normal`, `relaxed`, `loose` | `normal` | line heights × 1, 1.2, 1.4 (body 1.5 → 1.8 / 2.1; the reader's 2.2 → 2.64 / 3.08) |
+| `lineSpacing` | `normal`, `relaxed`, `loose` | `normal` | line heights × 1, 1.2, 1.4 (`--line-body` 1.5 → 1.8 / 2.1; the reader's 2.2 → 2.64 / 3.08); text without a line height of its own goes from the browser's normal to 1.5 / 1.8 |
 | `letterSpacing` | `normal`, `wide`, `wider` | `normal` | 0, 0.06em, 0.12em — Latin text only |
 | `wordSpacing` | `normal`, `wide`, `wider` | `normal` | 0, 0.08em, 0.16em — Latin text only |
 | `contrast` | `system`, `standard`, `high` | `system` | `high`, or `system` on a device that prefers more contrast, paints the high-contrast theme of the slot's scheme |
@@ -85,8 +85,9 @@ inside CJK study text (spacing out hanzi breaks words), back on in romanisations
 ### Study text size
 
 `--study-scale` multiplies the font size of the surfaces where study text is read at length: the reader column,
-the study card's prompt and answer, the lookup popup's headword and the entry page's headword, the text viewer.
-Lists, chips and tags follow the interface size only.
+the study card's prompt and answer (`.fp-word`, `.fp-sentence`, `.fa-word`, the sentence, read and vocab cards' sentences),
+the lookup popup's headword and the entry page's headword; a headword already 2.5–4rem grows at most 1.5×. Lists,
+chips and tags follow the interface size only.
 
 ### The reading ruler (reader)
 
@@ -161,10 +162,64 @@ not jump from 100 % on every start.
 ## Local follow-up
 
 - Look at both faces on a real phone and in the Android WebView shell (font loading from `/fonts/`, the sizes at 150 %
-  / 200 %, the ruler following a finger).
-- macOS Increase Contrast / Windows contrast themes: `contrast: system` switches to the high-contrast theme.
+  / 200 %, the ruler following a finger; whether the WebView reports `prefers-contrast: more` for Android's
+  high-contrast text).
+- macOS / iOS Increase Contrast and Windows contrast themes: `contrast: system` switches to the high-contrast theme
+  (forced colours on Windows override the theme anyway).
+- The reader in vertical text once #150 is merged: the ruler as a column in the real vertical layout, line spacing
+  between columns, the study size.
+- An upgraded server (not a fresh one): `qinqin serve` installs the two packs at start (tested against a database,
+  not on a real upgrade).
+- Screen readers: the Reading section's radio groups and hints with VoiceOver and TalkBack.
 - A reader with dyslexia or low vision tries the settings (the values are standard ones, not tested with people).
 
 ## Execution record
 
-(filled in as the work goes)
+- **Plan first** (`3fa292f9`).
+- **Sources checked** (2026-12-01): both upstreams reachable from the container (raw.githubusercontent.com and git);
+  both `OFL.txt` read in full (SIL OFL 1.1; Atkinson: no RFN; OpenDyslexic: RFN "OpenDyslexic"); the OFL-FAQ 2.2/2.6
+  read (shipped in the OpenDyslexic repository). OpenDyslexic's fonts are CFF (`OTTO`): the existing renamer refuses
+  them, which decided the whole-file packs. Coverage measured: Atkinson has 342 code points and lacks ǎ ǐ ǒ ǔ ǖ ǘ ǚ ǜ
+  (Figtree lacks most of them too), OpenDyslexic 1,634 and covers pinyin.
+- **Font packs, test first** (`bc702461`): the `Latn` fixture cases (valid, `bad-script` both ways, an unknown face)
+  failed in Go and JS, then passed; the whole-file build test, `oflCopyright` and the committed-pack test failed (no
+  export), then passed; the packs were built by the script from the pinned URLs (every file matched its pin) and
+  committed; check-sources rule j tests failed, then passed; `TestAutoInstallReadingFonts` failed to build (no
+  function), then passed, also against the committed packs (eight faces in contract order).
+- **High contrast, test first** (`73d30df9`): `TestHighContrastThemesReachAAA` failed (undefined ids), then passed;
+  the colours were tuned in a scratch script until every pair on panel, chrome and raised reached 7:1.
+- **Appearance row, test first** (`604c64af`): the extended `appearance.json` failed 32 web cases, then passed; the
+  Go backup and core-row tests decode the new example row unchanged.
+- **Web** (`c72ec2a8`): `reading.dom.test.ts` (vars, stacks, first paint run against `applyReading`) failed (no
+  module), then passed; `ruler.test.ts` failed, then passed (one expected value was my arithmetic slip, fixed in the
+  test). **Not test-first**: the store's contrast media listener (its test was written after), `changeFrom` over all
+  members (the test updated after), the Settings UI, the CSS rules (rule-text tests; jsdom does not substitute
+  `var()`, so the computed spacing is checked in Chromium by the e2e spec), `ReadingRuler.svelte` (e2e only).
+- **i18n** (`7f160c8f`, `0bdf9a5e`): 31 keys plus the Sources notes, two teacher agents per language, twice; see
+  `docs/i18n/{de,ja}/REVIEW.md` "Reading settings". German: Lernsprache, „Buchstabenabstand“ (Zeichen are hanzi),
+  „Groß / Größer“ (a lone „Weiter“ reads as Continue), „hebt hervor“ (never „markiert“), a non-breaking space before
+  %. Japanese: ロービジョン (not 弱視), ハイコントラスト, 学習言語の文字の大きさ, 「リーダーに行ガイドを表示」.
+- **Sources page, test first** (`0bdf9a5e`): a Latin pack had been credited as "a modified (subset, renamed) version";
+  the test failed, then passed with no such line and a note that the reading fonts are unmodified.
+- **Docs** (`d5e699c7`): contracts (fonts, themes, CHANGELOG, index, version 76), wiki Appearance and themes,
+  `NEXT.md`, `docs/sources.md` "Reading fonts", the Dockerfile comment.
+- **e2e** (`cd4db843`): `reading-settings.spec.ts` (its own server seeded with the two committed packs: the settings
+  apply, the dyslexic face loads from the pack, letter spacing on Latin text only, the high-contrast theme, the row
+  saved, the first paint after a reload; the ruler under the pointer, moving with the line, in a vertical-rl column,
+  gone when off) passed at its first run. `phone-width.spec.ts` gained a test at the largest values (150 %, 200 %,
+  widest spacing, the dyslexic fallback, high contrast, the ruler) over nine paths and a study session, measuring every
+  path before failing. It found the activity scope switch on Home, the forecast range on Stats, the Sources licence
+  texts (`cd4db843`) and, in German, the deck list's buttons (`0106dbd3`); all now wrap.
+- **Gate fixes** (`82210536`): the full vitest run caught the romanisation lint (the preview's pinyin: the settings
+  component is listed as a renderer, it asks `useRomanisation()`; a Sources field named `reading` renamed) and the
+  token table (`--line-body` is now `calc(1.5 * var(--line-scale, 1))`, README and test).
+- **Gates** (2026-12-01): Go `gofmt -l` empty, `go vet` clean, `go test ./...` 72 packages ok, only the known
+  `internal/ai` `TestHostnameResolvingToEmbeddedFormIsRefused`; web `npm run check` 0 errors, `npm run build` ok,
+  `vitest` 915 files / 18,207 tests passed (3 skipped); e2e full run (all three projects) 196 passed, 1 skipped, 1
+  failed (German deck list, fixed in `0106dbd3`; the largest-settings test then passed in chromium, chromium-de and
+  chromium-ja); root `node --test scripts/*.test.mjs` 285 passed (2 skipped), `gen-api-docs --check`,
+  `check-sources` and the conflict-marker grep clean.
+- **#150**: not merged into this branch. The ruler reads the column's computed `writing-mode` (tested by setting
+  `vertical-rl` on the column in the e2e spec), the reader's line height and study size live on `.chapter-text`, which
+  #150 keeps; a merge conflict is likely only in `BookView.svelte` around the `<article>` (one added line and a style
+  rule).
