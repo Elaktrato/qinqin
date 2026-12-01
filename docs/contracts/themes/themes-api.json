@@ -8,7 +8,9 @@
    "themes": [
     "qinqin-day",
     "qinqin-night",
-    "qinqin-deep"
+    "qinqin-deep",
+    "qinqin-contrast-light",
+    "qinqin-contrast-dark"
    ]
   },
   {

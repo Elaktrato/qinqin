@@ -294,7 +294,8 @@ which theme packs an administrator installed.
 
 Embedded in the server binary (`server/internal/themes/builtin/<pack>/`), always present, never stored, never
 uninstalled; an uploaded pack may not use a built-in pack id or theme id (400 `pack_invalid`). Order (pinned by
-`themes-api.json` `builtinPacks`): `qinqin` (`qinqin-day`, `qinqin-night`, `qinqin-deep`), `qinqin-extras`
+`themes-api.json` `builtinPacks`): `qinqin` (`qinqin-day`, `qinqin-night`, `qinqin-deep`, `qinqin-contrast-light`,
+`qinqin-contrast-dark`), `qinqin-extras`
 (`qinqin-neon-light`, `qinqin-neon-dark`, `qinqin-pigment-light`, `qinqin-pigment-dark`, `qinqin-pop-light`,
 `qinqin-pop-dark`), `catppuccin` (`catppuccin-latte`, `catppuccin-frappe`, `catppuccin-macchiato`,
 `catppuccin-mocha`), `rose-pine` (`rose-pine`, `rose-pine-moon`, `rose-pine-dawn`), `nord`, `gruvbox`, `dracula`,
@@ -307,8 +308,13 @@ accents), Rosé Pine Moon (muted on panel 4.46, on raised 3.61), Rosé Pine Dawn
 accents), Dracula (muted 3.03 / 3.36, on raised 1.94), Nord (`bad` 3.05, muted on raised 4.46), Gruvbox (`bad` 4.29,
 muted on raised 4.17), Solarized Light (text on chrome 4.39, muted, `bad` 4.29, a grade, three accents), Solarized
 Dark (muted on chrome and raised 4.11, `bad` 3.25), Catppuccin Frappé, Everforest and Kanagawa (muted on raised
-4.26, 4.44, 4.34). All nine house themes (`qinqin` and `qinqin-extras`) pass every check of the review, with no
-pair below its minimum (measured 2026-11-18).
+4.26, 4.44, 4.34). All eleven house themes (`qinqin` and `qinqin-extras`) pass every check of the review, with no
+pair below its minimum (measured 2026-11-18; the high-contrast pair 2026-12-01).
+
+**High contrast** (#234): `qinqin-contrast-light` (accent `blue`) and `qinqin-contrast-dark` (accent `yellow`) reach
+**7:1** (WCAG AAA) for `text`, `muted`, `good`, `warn`, `bad`, the four grades and every accent on `panel`, `chrome`
+and `raised`, and for `onAccent` on every accent (`builtin_test.go`). The `appearance` row's `contrast` paints them
+(below); the picker also offers them like any theme.
 
 The default pair is `qinqin-day` (light, accent `azure`) and `qinqin-night` (dark, accent `cyan`); a fresh account
 and the offline first paint use it (design §7a, issue #108). An account that stored an explicit theme keeps it.
