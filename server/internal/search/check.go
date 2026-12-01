@@ -4,6 +4,7 @@ import (
 	"context"
 	"database/sql"
 	"fmt"
+	"strings"
 )
 
 // Health is what Check found: Missing journal entries and own sentences
@@ -15,6 +16,9 @@ type Health struct {
 	Missing int    `json:"missing"`
 	Queued  int    `json:"queued"`
 	Damaged string `json:"damaged,omitempty"`
+	// FTSChecked is false when the connection is read-only: FTS5's
+	// integrity-check is an INSERT command, which SQLite refuses there.
+	FTSChecked bool `json:"ftsChecked"`
 }
 
 // Check reads the index's health (qinqin doctor, #309); Rebuild repairs
@@ -38,7 +42,11 @@ func Check(ctx context.Context, db *sql.DB) (Health, error) {
 		if ctx.Err() != nil {
 			return h, ctx.Err()
 		}
+		if strings.Contains(err.Error(), "readonly") {
+			return h, nil
+		}
 		h.Damaged = err.Error()
 	}
+	h.FTSChecked = true
 	return h, nil
 }
