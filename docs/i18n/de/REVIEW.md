@@ -514,3 +514,23 @@ The 57 new keys of translation exercises (`practice.translation.*`, `activity.so
   heading, so the imperative „Übersetze diesen Satz“).
 - R1 only: `source.courseLine` „Aus dem Kurs „{course}““ (an English title in quotes).
 - Glossary: model translation = „Musterübersetzung“; the self-grade pair „Hatte ich richtig“ / „Noch nicht“.
+
+## Reading settings (2026-12-01, #234)
+
+The 31 new keys of Settings → Appearance → Reading (`settings.appearance.reading.*`, `uiSize`, `studySize`, `size`,
+`latinFont`, `lineSpacing`, `letterSpacing`, `wordSpacing`, `textSpacing`, `contrast`, `readingRuler`,
+`preview.translation`), read by two native-German teacher agents (R1, R2). Applied:
+
+- Agreed by both: `reading.hint` „Abstände im Text“ (bare „Abstände“ is the layout setting on the same tab);
+  `size.percent` „{percent} %“ with a non-breaking space; `latinFont.legend` „Schriftart für lateinische Buchstaben“
+  (parallel to the hanzi font, no „Schriftart … Schrift“); `latinFont.system` names the device's installed copy;
+  spacing options „Normal / Groß / Größer“ and line spacing „Normal / Größer / Am größten“ (a lone „Weiter“ reads as
+  Continue); `letterSpacing.legend` „Buchstabenabstand“ („Zeichen“ means hanzi and kana here); `textSpacing.hint`
+  („… behält seine Abstände“); `contrast.system` „Wie auf dem Gerät“; `readingRuler.hint` „hebt … hervor“ (never
+  „markiert“: that is the reader's highlight) and „an der angetippten Stelle“.
+- Both changed `studySize.legend` to the glossary's Lernsprache: R2's „Textgröße der Lernsprache“ (R1: „in der“).
+  `latinFont.system`: R2's „Auf diesem Server ist die Schriftart nicht installiert, …“. `readingRuler.hint`: R2's
+  „Streifen“ (a „Band“ is also a volume), R1's „unter dem Mauszeiger“.
+- R1 only: `contrast.hint` („Bei hohem Kontrast wird … verwendet“, not a setting as the subject of „zeigt“),
+  `contrast.active` („ist aktiv“, „dein gewähltes Design“).
+- Glossary: a section „Reading settings (#234)“.

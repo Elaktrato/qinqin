@@ -309,3 +309,16 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font names stay as they are.
 | model translation (translation exercises, #307) | die Musterübersetzung | |
 | I had it / Not yet (self-grading a translation) | Hatte ich richtig / Noch nicht | the re-queue line: „Wird bald noch einmal abgefragt.“ |
 | level of AI-written sentences | die Stufe | as the conversation levels; „Niveau“ only in „Niveau-Check“ |
+
+## Reading settings (#234)
+
+| English | German | Note |
+|---|---|---|
+| reading ruler / the band | das Leselineal / der Streifen | it „hebt die Zeile hervor“, never „markiert“ (the reader's highlights) |
+| line / letter / word spacing | Zeilenabstand / Buchstabenabstand / Wortabstand | „Zeichen“ stays for hanzi and kana; in prose „Abstände im Text“ (bare „Abstände“ = the layout setting) |
+| spacing steps | Normal / Groß / Größer (lines: Normal / Größer / Am größten) | never a lone „Weiter“ (reads as Continue) |
+| study text size / interface text size | Textgröße der Lernsprache / Textgröße der Oberfläche | |
+| Latin text | lateinische Schrift / lateinische Buchstaben | |
+| high contrast (setting, theme) | hoher Kontrast / Design mit hohem Kontrast | option „Wie auf dem Gerät“ |
+| dyslexia / low vision | Legasthenie / Sehschwäche | |
+| percent | {percent} % with a non-breaking space | |

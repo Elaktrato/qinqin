@@ -342,3 +342,14 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font/licence names stay as they are. Pu
 | the sentence to translate / original sentence | 出題文 / 原文 | |
 | I had it / Not yet (self-grading) | できた / まだ | deliberately not 正解／もう一度 (もう一度 is the Again button) |
 | the language you study | 学習言語 | never 学習中の言語 (学習中 is the card state) |
+
+## Reading settings (#234)
+
+| English | Japanese | Note |
+|---|---|---|
+| reading ruler | 行ガイド | checkbox 「リーダーに行ガイドを表示」; not リーディングルーラー |
+| line / letter / word spacing | 行間 / 文字の間隔 / 単語の間隔 | kept apart from the layout 余白; steps 標準 / 広め / かなり広め |
+| study text size / interface text size | 学習言語の文字の大きさ / 画面の文字の大きさ | not 学習テキスト, not サイズ |
+| Latin text | ラテン文字 | |
+| high contrast | ハイコントラスト | option 「端末の設定に合わせる」 |
+| dyslexia / low vision | ディスレクシア / ロービジョン | not 弱視 (amblyopia) |
