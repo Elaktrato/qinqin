@@ -132,6 +132,21 @@ default-src 'none'; sandbox`, its type from the server's own record.
   same as before this change.
 - Ruling: **file responses get `default-src 'none'; sandbox`** even for fonts and audio — a CSP on a non-document
   response changes nothing for its legitimate use and stops it rendering as a page — cost if wrong: none known.
+- Ruling: **the type is judged before the size**: a non-zip epub over 20 MiB is 422 `epub_unreadable`, not 413
+  (cheaper refusal, nothing more read) — cost if wrong: a client that relied on 413 for a huge wrong file shows the
+  type message instead.
+- Ruling: **after a refusal the server waits at most 1 s** for the rest of the body and hands `r.Body` back to
+  net/http, which closes the connection after letting the client read the answer (expiring the deadline at once made
+  clients see a reset instead of the answer) — cost if wrong: a slow client still loses the answer and sees a network
+  error.
+- Ruling: **a restore body that is not a zip is refused at once** (422 `backup_invalid`) instead of getting a token
+  whose stage turns invalid — clients already map the code — cost if wrong: a client that only reads stage errors
+  shows its generic error.
+- Ruling: **"briefly in CI" is the seed corpora**, which run in every `go test` of the build workflow; the nightly
+  `fuzz.yml` runs each target for 60 s — cost if wrong: a CI minute per target would add about 30 minutes to every
+  PR.
+- Ruling: **every stored-file response gets nosniff and `default-src 'none'; sandbox`** through one helper — the AI
+  speech clips had no nosniff — cost if wrong: none known.
 - Ruling: **quotas (#317) are not in this change**: #317 is "quotas off by default" and builds on this intake's
   `Upload.Size`, which is known before anything is stored — cost if wrong: #317 adds the check at the same spot.
 
@@ -144,4 +159,53 @@ default-src 'none'; sandbox`, its type from the server's own record.
 
 ## Execution record
 
-(filled in as the tasks land)
+- Task 1: plan `1b18470d`.
+- Task 2 (`107625cf`): tests first for `Sniff`, `DisplayName`, `CheckZip` (compile failure, then one helper bug: the
+  test zip builder could not write stored members); fuzz targets `FuzzSniff`, `FuzzDisplayName`, `FuzzCleanMember`,
+  `FuzzCheckZip`.
+- Task 3 (`b0f8d89d`): **not test-first** — `Receive` was written, then its tests, which found two bugs: closing a
+  part on failure read the rest of it (a refused type read the whole body), and clearing the read deadline before
+  net/http's post-handler body read made a refused idle client hang. Both fixed before the commit.
+- Task 4 (`18568e29`, `a4b901e5`): regression tests first, seen failing (duplicate and case-duplicate members, a file
+  where a folder is — was a 500 from `MkdirAll` —, backslash and drive-letter names, a deflate bomb written to disk;
+  Yomitan duplicate and bomb). `TestFingerprintKeepsTheTotalReadCap` adjusted: a zip declaring more than the budget
+  is now refused when opened.
+- Task 5 (`8337909e`): text import regression test first (a text named `.epub` reached the epub parser, a PDF named
+  `.txt` was imported); epub duplicate/bomb test first. `TestParseManyTextTokensIsLinear` lifts the ratio rule (its
+  chapter is synthetic and compresses past 200:1). `TestLibraryUploadRejects` updated: type before size.
+- Task 6 (`76abae9a`): existing photo tests updated (type before size; a broken JPEG head still shows the pending cap
+  is checked before decoding).
+- Task 7 (`0e593bdf`): backup bomb/link test first (the bomb was inflated past 1 MiB before the line cap stopped it);
+  frequency-pack duplicate test seen failing without the fix. The `two_mib_line` reject builder now uses letters that
+  do not compress like a bomb. Aozora and the dictionary source builders run `CheckZip` (no new test: the guard test
+  below covers that they do).
+- Guard (`e6b3cb7e`): `intake/coverage_test.go` fails when a non-test file reads a multipart form, or opens a zip
+  without `intake.CheckZip`/`NewZipReader` (one detection-only exception, `api/handlers_packs.go`).
+- Bidi (`7d538c16`, found while testing display names): `library.Store.Create` and the text import's titles drop bidi
+  controls; tests first. (The epub and text import fuzz targets landed in this commit by mistake.)
+- Task 8 (`60787510`): fuzz targets for every parser.
+- Task 10 (`40a781aa`, `31028c27`, later `a41f5f94`): contract 71, wiki, web test, i18n.
+- Task 9 (`dbc0e299`): file headers, assertions added first and seen failing.
+- Task 11 (`532e4f03`): `scripts/fuzz.sh`, `.github/workflows/fuzz.yml`.
+
+### Fuzzing here (30 s per target, 4 workers, `scratchpad/324-fuzz.sh 30`)
+
+No crash, panic or failing property in any of the 30 targets (29 new, plus the existing `FuzzExifOrientation`). Executions in 30 s: intake `FuzzSniff` 798k,
+`FuzzDisplayName` 812k, `FuzzCleanMember` 691k, `FuzzCheckZip` 440k; pack `FuzzManifest` 396k, `FuzzLoadExtracted` 42k;
+dict `FuzzParseCedict` 231k, `FuzzParseJMdict` 194k, `FuzzParseUnihan` 384k, `FuzzParseKanjidic2` 6; yomitan
+`FuzzParseIndex` 979k, `FuzzParseTerm` 1.07M, `FuzzParseKanji` 761k, `FuzzSanitize` 350k, `FuzzOpenZip` 13; epub
+`FuzzParse` 293, `FuzzExtractHTML` 150k; text import `FuzzImportFile` 99k, `FuzzArticle` 134k, `FuzzDecode` 177k;
+`FuzzCanonicalSVG` 99k; `FuzzParseFile` (themes) 208k; `FuzzParseFaces` 411k, `FuzzParseUnicodeRange` 298k; lemma
+`FuzzParse` 1.5k; backup `FuzzOpen` 2.2k; `FuzzNormalize` (avatar) 195k; `FuzzNormalizePhoto` 8.7k;
+`FuzzExifOrientation` 2.4M; sync `FuzzPush` 154k.
+
+**Three targets barely ran under the fuzz engine** (`FuzzParseKanjidic2`, yomitan `FuzzOpenZip`, epub `FuzzParse`):
+the worker sat at full CPU with no executions after the baseline, also when run alone. The interrupted input replays
+in milliseconds, and a direct probe of 20,000 random mutations of each seed (Kanjidic2: all in 1.1 s; epub: the
+slowest 15 ms) found no slow input, so this looks like the engine, not a slow parser. Not resolved here: a follow-up
+for the nightly run (#330's review can take it): find why these workers stall.
+
+## Gates
+
+(see the report)
+
