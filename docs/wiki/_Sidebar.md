@@ -36,6 +36,7 @@
 - [Upgrading](Admin-upgrading)
 - [Updates and the release check](Admin-updates)
 - [Storage overview](Admin-storage)
+- [Health checks](Admin-health)
 - [Environment variables](Admin-environment-variables)
 - [Users and registration](Admin-users-and-registration)
 - [Email and security](Admin-email-and-security)

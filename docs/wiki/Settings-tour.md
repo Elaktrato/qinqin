@@ -65,4 +65,4 @@ Other users do not see this tab. What it changes reaches everyone: a new diction
 
 ## Admin (administrators)
 
-Sections Users, Invites, Email, Security, Backup, Storage and Updates (`/settings?tab=admin&section=users` and so on). See [Users, registration and invites](Admin-users-and-registration), [Email, two-step sign-in and security](Admin-email-and-security), [Backup, recovery and the command line](Admin-backup-and-recovery), [Storage overview](Admin-storage) and [Updates and the release check](Admin-updates).
+Sections Users, Invites, Email, Security, Backup, Storage, Health and Updates (`/settings?tab=admin&section=users` and so on). See [Users, registration and invites](Admin-users-and-registration), [Email, two-step sign-in and security](Admin-email-and-security), [Backup, recovery and the command line](Admin-backup-and-recovery), [Storage overview](Admin-storage), [Health checks](Admin-health) and [Updates and the release check](Admin-updates).
