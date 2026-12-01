@@ -28,16 +28,19 @@ where the rule is implemented today.
 | Lookup | `radicals/` (Kangxi table, `k` in the character universe, components index, radical and part lookup) |
 | Features | `features/` (the per-user switches of the four core features) |
 | Version | `version/` (`GET /api/version`, the contract version, the native bridge level and features, the administrator's release check) |
+| Administration | `storage/` (the storage overview per category, user and pack; sizes and counts only) |
 | Settings | `settings/` (workspace settings keys and their merge; the user-global keyed rows `home-layout`, `activity-view`, `widget-options` and `nav-layout`) |
 | Keyboard | `shortcuts/` (the shortcut registry, keys and matching, the learner's own keys in the `shortcuts` row) |
 | Reminders | `reminders/` (the opt-in `reminders` row, the client's facts, the plan the shell schedules local notifications from, web push routes, the email unsubscribe link) |
 | Data safety | `backup/` (archive format 2, id remapping), `export/` (card export as CSV and Anki, #141) |
+| Search | `search/` (search your own content: journal, books, notes, own sentences; the query, term and passage rules, the route, #308) |
 | Starter mode | `starter/` (the stage of a word from its own review history, what the front shows at each stage, the `starter` workspace setting, the Starter set format and its routes; builds on `cards/` hints and `images/`) |
 | Courses (data) | `topics/` (the topic list and the topic labels of words that fill course units by theme; nothing stored per user), `courses/` (the course pack, the fill rule and `GET /api/courses/{id}`, the `course` progress events and the path-state derivation) |
 | Pictures | `images/` (images packs: the pack format, the word → picture mapping, the picture of an entry `GET /api/images/entries/{id}`, the images package for offline pictures, picture reports, the picture vocabulary, theming and credits) |
 | Visual aids | `aids/` (the `visualAids` workspace setting; pictures on entries and cards, tone colours and contours, character anatomy, grammar diagrams on lessons, word maps on entry pages and their compounds route) |
 | Stroke order | `strokes/` (`GET /hanzi/U<HEX>.json`, the optional `?lang=` and which strokes pack answers for it) |
 | Handwriting lookup | `handwriting/` (`GET /api/stroke-shapes`, the shape strings, the order-free matcher) |
+| Character origins | `origins/` (the origins pack and its record: kind, components, explanation; an entry's origin and the packs' credits; the Wiktionary link shown with it; how `server/tools/wiktionary` converts kaikki.org extracts) |
 | Look | `themes/` (theme files and packs, contrast, derived tokens, the `appearance` row, `GET /api/themes`), `fonts/` (font packs, `faces.json`, `GET /api/fonts`, the slice files) |
 | Interface text | `i18n/` (catalogue format, key scheme, message syntax, Android conversion, interface-language negotiation, formatting locale) |
 
@@ -47,7 +50,7 @@ Every folder, in dependency order (this page's sync model and Events sections af
 
 `auth/` → `languages/` → `study-day/` → `packages/` → `yomitan/` → `sync/` → `keyed/` → `features/` → `version/` → `events/` → `study/` → `cards/` → `tones/` → `scheduler/` → `decks/` →
 `levels/` → `frequency/` → `senses/` → `goals/` → `studyplan/` → `weekly/` → `stats/` → `milestones/` → `lemma/` → `segment/` → `reader/` → `library/` → `graded/` → `notes/` → `lookups/` →
-`radicals/` → `strokes/` → `handwriting/` → `images/` → `aids/` → `starter/` → `topics/` → `journal/` → `grammar/` → `courses/` → `readnext/` → `drills/` → `conjugation/` → `counters/` → `lookalikes/` → `translation/` → `notebook/` → `settings/` → `audio/` → `shortcuts/` → `reminders/` → `themes/` → `fonts/` → `overlays/` → `examples/` → `backup/` → `export/` → `pwa/` → `addon/` → `i18n/`
+`radicals/` → `strokes/` → `handwriting/` → `origins/` → `images/` → `aids/` → `starter/` → `topics/` → `journal/` → `grammar/` → `courses/` → `readnext/` → `drills/` → `conjugation/` → `counters/` → `lookalikes/` → `translation/` → `notebook/` → `settings/` → `audio/` → `shortcuts/` → `reminders/` → `themes/` → `fonts/` → `overlays/` → `examples/` → `backup/` → `uploads/` → `export/` → `search/` → `storage/` → `pwa/` → `addon/` → `i18n/`
 
 ## Sync model
 

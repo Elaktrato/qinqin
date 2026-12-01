@@ -20,6 +20,7 @@ const pack = {
 };
 
 let components: () => Response;
+let originPacks: () => Response;
 let lemmaPacks: () => Response;
 let strokes: () => Response;
 let imagePacks: () => Response;
@@ -69,6 +70,7 @@ function json(body: unknown, status = 200): Response {
 
 beforeEach(() => {
 	components = () => json([pack]);
+	originPacks = () => json([]);
 	lemmaPacks = () =>
 		json([{ packId: 'ja-lemma', name: 'Japanese lemmatizer rules', version: '2026-11-22', language: 'ja', license: 'CC0-1.0', attribution: 'Rule table written for qinqin', notice: '' }]);
 	strokes = () => json([strokePack]);
@@ -88,6 +90,7 @@ beforeEach(() => {
 		vi.fn(async (input: RequestInfo | URL) => {
 			const path = new URL(String(input), 'http://localhost').pathname;
 			if (path === '/api/component-packs') return components();
+			if (path === '/api/origin-packs') return originPacks();
 			if (path === '/api/lemma-packs') return lemmaPacks();
 			if (path === '/api/stroke-packs') return strokes();
 			if (path === '/api/image-packs') return imagePacks();
@@ -182,6 +185,36 @@ describe('sources page: character components', () => {
 		await screen.findByRole('heading', { name: 'Frequency lists' });
 		await new Promise((r) => setTimeout(r, 0));
 		expect(screen.queryByRole('heading', { name: 'Character components' })).toBeNull();
+	});
+});
+
+describe('sources page: character origins (#230)', () => {
+	const origins = {
+		packId: 'han-origins-wiktionary',
+		name: 'Wiktionary character origins',
+		version: '2026-11-29',
+		language: 'zh',
+		license: 'CC BY-SA 4.0',
+		attribution: 'Wiktionary contributors',
+		notice: 'Character origins from the Chinese entries of Wiktionary.'
+	};
+
+	it("lists the pack with its licence, attribution and the pack's notice", async () => {
+		originPacks = () => json([origins]);
+		render(Page);
+		const heading = await screen.findByRole('heading', { name: 'Character origins' });
+		const section = heading.closest('section')!;
+		await waitFor(() => expect(within(section).getAllByText('Wiktionary character origins').length).toBeGreaterThan(0));
+		expect(within(section).getByText('CC BY-SA 4.0')).toBeTruthy();
+		expect(within(section).getByText('Wiktionary contributors')).toBeTruthy();
+		expect(within(section).getByText('Character origins from the Chinese entries of Wiktionary.')).toBeTruthy();
+	});
+
+	it('is hidden when no origins pack is installed', async () => {
+		render(Page);
+		await screen.findByRole('heading', { name: 'Frequency lists' });
+		await new Promise((r) => setTimeout(r, 0));
+		expect(screen.queryByRole('heading', { name: 'Character origins' })).toBeNull();
 	});
 });
 

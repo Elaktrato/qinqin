@@ -539,3 +539,96 @@ The 31 new keys of Settings → Appearance → Reading (`settings.appearance.rea
   and „Jedes dieser Pakete“ (both: „hier, wo“ read as a place; the reading fonts must not be included), R2's
   „jeweils“ and „ihre Lizenz“. New `sources.fonts.readingNotice`: „Leseschriften für lateinischen Text“ (both: no
   „Schriften … Schrift“), R2's „Originaldateien“.
+
+## Storage overview (2026-12-01, #310)
+
+The 67 new keys of the storage overview (`admin.storage.*`, `settings.admin.storage`, two audit actions), read by two
+native-German teacher agents (R1, R2). Applied:
+
+- Agreed by both: `admin.audit.action.safetyExportsPruned` (R1's relative clause „…, die vor einer Wiederherstellung
+  angelegt wurden“: „vor“ attached to „entfernt“), `actionError` (not the spoken „geklappt“: „Das ist
+  fehlgeschlagen.“, R2), `backupsHint` (R1's form: „dieser Person“ had no referent), `clearConfirm` (KI-Schlüssel; R2's
+  form), `largest` „Größte Einzelposten“ („Eintrag“ is reserved), `usersHint` (one clause, R2), `group.userData`
+  „Benutzerdaten“.
+- `scan.files` (both nits): „1 Dateien“ is fixed at the source: the English, German and Japanese messages are now
+  plurals over the raw count (`{count}`), German with R2's „bisher # Dateien mit {size}“.
+- Glossary: a section „Storage overview (#310)“.
+- Not applied: none.
+
+## Search your own texts (2026-12-01, #308)
+
+The 18 new keys of the own-content search (`search.own.*`, `admin.delete.preview.searchIndex`), read by two
+native-German teacher agents ("Becker", "Wolf"). Applied (builder's decisions):
+
+- `search.own.also` (both, should-fix): „Es wurde auch nach {words} gesucht.“ — a whole sentence instead of the
+  clipped participle. The list inside is built with the interface locale (`formatList`, „… und …“).
+- `search.own.searching` (both, should-fix): no space before the ellipsis („…durchsucht…“), as the other status lines.
+- `search.own.none` (both, nit): „„{query}“ kommt in deinem Tagebuch, deinen Büchern, Notizen und Sätzen nicht vor.“
+  (Becker's word order).
+- `search.own.more`: „Mehr zeigen“, the wording of the reader's read-next list (both had passed „Mehr anzeigen“).
+- `search.own.untitled` dropped: the journal's own „Eintrag ohne Titel“ (`journal.untitled`) is used.
+- Glossary: „deine eigenen Texte“, Ergebnis / Treffer, the also-searched sentence.
+- Checked, nothing to change: the retry button is the shared „Noch einmal versuchen“; „Notizen“ matches the entry
+  page; the deletion line has no possessive.
+
+## Vertical text (2026-12-01, #150)
+
+The 4 new keys of the reader's writing direction (`reader.display.writing`, `.horizontal`, `.vertical`,
+`.declaredVertical`), read by two native-German teacher agents ("Becker", "Wolf"). Applied (builder's decisions):
+
+- `reader.display.declaredVertical` (both, nit): „Dieses Buch ist im Original senkrecht gesetzt.“ — the hint stays
+  visible after switching to Waagerecht; „im Original“ keeps it true and says why vertical was chosen.
+- `writing`, `horizontal`, `vertical` (both): fine as they are; the pair Waagerecht/Senkrecht kept.
+- Glossary: a section „Vertical text (#150)“.
+
+## Upload intake (2026-12-01, #324)
+
+One new key, `apiError.uploadTimeout` (an upload stopped for taking too long), read by two native-German teacher
+agents. Both kept „Der Upload hat zu lange gedauert und wurde abgebrochen. Versuch es mit einer schnelleren
+Verbindung noch einmal.“ (glossary „der Upload“, the catalogue's „Versuch es … noch einmal“; plain „Verbindung“
+reads as the device's network link). Nothing changed.
+
+## Character origins (2026-12-01, #230)
+
+The 21 new keys of the character origin (`entry.origin.*`, `sources.origins.*`, `sources.error.origins`,
+`packs.type.origins`, `packs.uninstall.origins`), read by two native-German teacher agents (R1, R2). Applied:
+
+- Both, should-fix: `kind.ideogrammicCompound` „Zusammengesetztes Ideogramm“ and `kind.phonoSemanticCompound`
+  „Laut-Bedeutungs-Zeichen“ (the German terms name a kind of Zeichen, not a „Zusammensetzung“; the latter mirrors the
+  role labels Laut / Bedeutung); `packs.uninstall.origins` (no plural „Zeichenherkünfte“, „bleiben erhalten“, „die
+  mitgelieferten Pakete neu“); `sources.origins.notice` („Jede Erklärung … verlinkt auf …“, R1's form).
+- Both, nit: `otherLanguage` „Aus dem Wiktionary-Eintrag, Abschnitt {language}.“ (not readable as the entry for the
+  word „Chinesisch“, and no declension of the placeholder).
+- Decided: `kind.phoneticLoan` „Lehnzeichen“ (R1; R2 offered „Lautentlehnung“ as a nit): it names a kind of character
+  like the others. `shownFor` „Gezeigt wird die Herkunft der Form {char}.“ (R1's clearer form over R2's „Bezieht sich
+  auf …“). `role.part` stays „Teil“ (R2: „Bestandteil“ is too long for the small label; R1's nit not applied).
+- Glossary: the six categories, the roles, Zeichenherkunft without a plural.
+
+## Browser add-on toolbar panel (2026-12-01, #372)
+
+The 21 new keys of the add-on's toolbar panel (`reader.addon.popup.*`), read by two native-German teacher agents (R1,
+R2) with the screen described and the glossary. Applied:
+
+- Agreed by both: `notSetUp.missing` with the full imperative „wähle einen Arbeitsbereich aus“ (glossary „Wähle …“;
+  R2's „auswählen“ for a select); `unreachable`: no trailing „ebenfalls“.
+- Both R1 and the Japanese reviewers found the English of `unreachable` indirect ("Lookups need the server too"): the
+  English is now "Lookups won't work until it can be reached.", and the German takes R1's matching sentence
+  („Nachschlagen funktioniert erst wieder, wenn der Server erreichbar ist.“).
+- R1 only: `notSetUp.token` „ein neues Token ein“ (the bare „ein neues ein“ stalls the reader).
+- Not applied: R1's optional „am Mac“ for `hint.alt` (R2: OK as „auf dem Mac“).
+- Glossary: a section „Browser add-on toolbar panel (#372)“.
+
+## Vertical Japanese in the photo import (2026-12-01, #152)
+
+The 3 new keys `journal.photo.vertical`, `journal.photo.verticalNote`, `journal.photo.verticalMissing` and the changed
+`journal.credit.tesseract` (adds `jpn_vert`), read by two native-German teacher agents (A, B). Applied (builder's
+decisions):
+
+- `journal.photo.vertical` (B; A: OK): „Senkrecht geschriebenes Japanisch“ — the writing is vertical, not the language.
+- `journal.photo.verticalNote` (B; A: OK): „… kommt mit beiden Schreibrichtungen zurecht.“ — bare „Richtungen“ could
+  read as top-down and right-left.
+- `journal.photo.verticalMissing` (both: „Lies das Foto mit KI“ is off): „Dieser Server hat kein Modell für senkrecht
+  geschriebenes Japanisch. Lass die Seite mit KI lesen oder tippe den Eintrag selbst ab.“ (A's „Lass … lesen“, B's
+  „die Seite“).
+- `journal.credit.tesseract` (both; B optional): „…; es wird nichts weitergegeben.“ instead of the word-for-word
+  „nichts wird irgendwohin gesendet“.

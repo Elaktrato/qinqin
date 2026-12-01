@@ -73,7 +73,7 @@ test('a doc id that matches no pack is reported unless allow-listed', () => {
 });
 
 test('generated sentence packs may be named while absent, and are checked once present', () => {
-	assert.deepEqual([...GENERATED_PACKS].sort(), ['ja-sentences-tatoeba', 'zh-sentences-tatoeba']);
+	assert.deepEqual([...GENERATED_PACKS].sort(), ['han-origins-wiktionary', 'ja-sentences-tatoeba', 'zh-sentences-tatoeba']);
 	const doc = DOC + '| Pack | Provides |\n|---|---|\n| **T** (`zh-sentences-tatoeba`) | x |\n| **U** (`ja-sentences-tatoeba`) | x |\n';
 	// Before server/tools/tatoeba ran: the docs describe them, nothing is wrong.
 	assert.deepEqual(checkSources(repo(okPacks(), doc)), []);
@@ -119,6 +119,41 @@ test('generated packs follow server/tools/tatoeba/pin.json', () => {
 	assert.match(missing, /ja-sentences-tatoeba: server\/tools\/tatoeba\/pin\.json pins/);
 	assert.deepEqual(checkSources(withPin(gen('2000-01-02'), pin(true))), []);
 	assert.match(checkSources(withPin(gen('1999-12-31'), pin(true))).join('\n'), /version "1999-12-31".*export date 2000-01-02/);
+});
+
+test('generated packs follow server/tools/wiktionary/pin.json: the packs each extract names', () => {
+	const doc = DOC + '| Pack | Provides |\n|---|---|\n| **O** (`han-origins-wiktionary`) | x |\n';
+	const extract = (pinned, date = '2000-01-03') => ({
+		name: 'Chinese',
+		language: 'zh',
+		extractDate: pinned ? date : '',
+		sha256: pinned ? 'ab'.repeat(32) : '',
+		packs: ['han-origins-wiktionary']
+	});
+	const withPin = (packs, extracts) => {
+		const root = repo(packs, doc);
+		if (extracts) {
+			mkdirSync(join(root, 'server/tools/wiktionary'), { recursive: true });
+			writeFileSync(join(root, 'server/tools/wiktionary/pin.json'), JSON.stringify({ extracts }));
+		}
+		return root;
+	};
+	const gen = (version) => ({ ...okPacks(), 'plugins/data/han-origins-wiktionary': { id: 'han-origins-wiktionary', version, ...GOOD } });
+	// No pin file, or not pinned: absence is fine, presence is not.
+	assert.deepEqual(checkSources(withPin(okPacks())), []);
+	assert.deepEqual(checkSources(withPin(okPacks(), [extract(false)])), []);
+	assert.match(checkSources(withPin(gen('2000-01-03'), [extract(false)])).join('\n'), /han-origins-wiktionary: plugins\/data\/han-origins-wiktionary exists but server\/tools\/wiktionary\/pin\.json does not pin it/);
+	// Pinned: the pack must exist at the extract date.
+	assert.match(
+		checkSources(withPin(okPacks(), [extract(true)])).join('\n'),
+		/han-origins-wiktionary: server\/tools\/wiktionary\/pin\.json pins 2000-01-03 but plugins\/data\/han-origins-wiktionary is missing; run `go run \.\/tools\/wiktionary origins`/
+	);
+	assert.deepEqual(checkSources(withPin(gen('2000-01-03'), [extract(true)])), []);
+	assert.match(checkSources(withPin(gen('2000-01-02'), [extract(true)])).join('\n'), /version "2000-01-02" is not the pinned date 2000-01-03/);
+	// An extract without packs (a local dictionary) asks for nothing; a pack no list knows is reported.
+	const local = { name: 'Spanish', language: 'es', extractDate: '2000-01-03', sha256: 'cd'.repeat(32) };
+	assert.deepEqual(checkSources(withPin(okPacks(), [extract(false), local])), []);
+	assert.match(checkSources(withPin(okPacks(), [{ ...local, packs: ['es-wiktionary'] }])).join('\n'), /es-wiktionary: .*not in GENERATED_PACKS/);
 });
 
 test('fetched and local-only audio packs the docs name are accepted', () => {

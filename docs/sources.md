@@ -354,6 +354,42 @@ gzip); Japanese 55,871 sentences under 28,100 words, about 21 MB raw. A full
      both pack folders together: once `pin.json` is pinned, `check-sources` requires
      both packs at the pinned export date. A build without a pin is refused.
 
+## Character origins (Wiktionary)
+
+How a Han character's shape came about (its kind, components and a short explanation, #230) comes from the
+**"Glyph origin" sections of English Wiktionary** (<https://en.wiktionary.org>), by way of the per-language extracts
+**kaikki.org** (<https://kaikki.org/dictionary/>) publishes, made with **wiktextract**
+(<https://github.com/tatuylonen/wiktextract>). The repository holds the tool, `server/tools/wiktionary` (#202), and
+its pin, `server/tools/wiktionary/pin.json`; the pack is **generated, not yet committed**: it needs the owner to pin
+the extract on a machine that can reach kaikki.org (the plan `docs/superpowers/plans/2026-12-01-202-wiktionary.md`,
+"Local follow-up"). `scripts/check-sources.mjs` ties it to the pin through `GENERATED_PACKS`: absent while the
+Chinese extract is unpinned, present at the extract date once it is pinned.
+
+| Pack | Provides | License | Upstream |
+|---|---|---|---|
+| **Wiktionary character origins** (`han-origins-wiktionary`) | For each Han character with a "Glyph origin" in its Chinese entry: the kind (pictogram, phono-semantic compound, …), the components with their roles and glosses, and the explanation paragraph (`docs/contracts/origins/`) | CC BY-SA 4.0 (Wiktionary's text; the derived data under the same licence) | https://kaikki.org/dictionary/Chinese/ |
+
+- **Licence.** Wiktionary's text is dual-licensed CC BY-SA 4.0 (since June 2023; older text CC BY-SA 3.0, whose section 4(b) allows an adaptation under a later version, so the derived data can be 4.0) and GFDL
+  (<https://en.wiktionary.org/wiki/Wiktionary:Copyrights>); the pack uses CC BY-SA 4.0, ships its legal code as
+  `LICENSE` and is shared under the same licence. wiktextract's code is MIT (its `LICENSE`, read at commit
+  `71325e5` on 2026-12-01; files under its `tests/` are CC BY-SA or GFDL); the tool reuses none of its code.
+  **kaikki.org's own statement about the extracted data was not read** when the tool was written (no network to
+  kaikki.org from the build container): `pin.json` ships a placeholder `licence.statement` that every command
+  refuses until the owner records what kaikki.org's pages and Wiktionary's licensing page state.
+- **Attribution.** Wikimedia's terms of use accept a link to the page, whose history lists its authors. Every origin
+  is shown (entry page and course card, #230) with "Wiktionary" linked to
+  `https://en.wiktionary.org/wiki/<character>#Chinese` and its licence (contract rule); the
+  Sources page shows the manifest notice (Wiktionary, kaikki.org, wiktextract, the extract date, CC BY-SA 4.0, "may
+  contain errors"); `ATTRIBUTION.md` records the extract, its SHA-256, the licence check and the changes. wiktextract's
+  README asks that kaikki.org be linked and the LREC 2022 paper cited in academic work: the notice links both
+  kaikki.org and wiktextract.
+- **Changes.** Only the paragraph holding the glyph origin is kept (wiktextract merges the word's etymology into the
+  same text), cut after its last full sentence within 1,000 bytes; kind and components are read from the templates and
+  the text by a program. No ancient-script images (they are per-file Commons licences, #312).
+- **Other languages.** The same tool converts any kaikki.org extract into a dictionary pack (format `json`) under the
+  git-ignored `plugins/upstream/wiktionary/packs/`, for local use; v0.10.0 bundles none (full dictionaries for new
+  languages are #201, which decides caps per language).
+
 ## Frequency data
 
 **Jiten** (<https://jiten.moe>, published by Jitensoft) builds word
@@ -1082,6 +1118,27 @@ licence texts are committed at `apps/web/static/OPENCC-JS-LICENSE.TXT` and
 `apps/web/static/OPENCC-APACHE-2.0.TXT` (copied verbatim from the `opencc-js`
 package; a web test keeps them identical) and served by the running app at
 `/OPENCC-JS-LICENSE.TXT` and `/OPENCC-APACHE-2.0.TXT`.
+
+## Offline OCR models (journal photos)
+
+The Docker image's offline photo reading is [Tesseract](https://github.com/tesseract-ocr/tesseract) 5
+(Apache-2.0; it links Leptonica, BSD-2-Clause) with models from
+[tesseract-ocr/tessdata](https://github.com/tesseract-ocr/tessdata) tag 4.1.0, Apache-2.0. None of it is
+committed or compiled into the binary; `--build-arg WITH_OCR=0` leaves all of it out.
+
+- **Alpine packages** `tesseract-ocr` and `tesseract-ocr-data-{eng,chi_sim,chi_tra,jpn}` (Alpine 3.22's APKBUILD
+  builds the models from tessdata 4.1.0; unpinned, like every apk in the image).
+- **`jpn_vert`** (vertical Japanese, #152): Alpine packages no `_vert` model, so `scripts/fetch-tessdata-vert.sh`
+  (the Dockerfile's `tessdata` stage) downloads `jpn_vert.traineddata` (3,039,939 bytes, SHA-256
+  `36879c1aa07634302c9dcb2c1ed4f8fb347c705ad7522dd693ee2e9d68028a79`) and `LICENSE` (SHA-256
+  `cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30`, Apache-2.0) from tessdata commit
+  `4767ea922bcc460e70b87b1d303ebdfed0897da8` (tag 4.1.0) and refuses on any mismatch. The licence is byte-identical to
+  `apps/web/static/TESSERACT-APACHE-2.0.TXT`; the image also keeps it in `/usr/share/licenses/tessdata-jpn_vert/`.
+  Under the owner's 20 MB line for a build argument of its own, so it follows `WITH_OCR`.
+
+The Sources page credits Tesseract (with the models it ships) and Leptonica through the journal feature. The vertical
+test photo `server/internal/journal/testdata/vertical-ja.jpg` is the project's own text (CC BY 4.0) set in Noto Sans
+JP (SIL OFL 1.1, which puts no terms on documents made with the font).
 
 ## Interface font
 

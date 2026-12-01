@@ -61,8 +61,9 @@ jobs:
           cache-dependency-path: server/go.sum
       # The journal's offline OCR test must run for real in CI: with
       # QINQIN_REQUIRE_TESSERACT=1 a missing binary fails it instead of skipping.
+      # tesseract-ocr-jpn-vert is for the vertical Japanese test (#152).
       - name: Install Tesseract
-        run: sudo apt-get update && sudo apt-get install -y tesseract-ocr
+        run: sudo apt-get update && sudo apt-get install -y tesseract-ocr tesseract-ocr-jpn-vert
       - name: Vet and test Go
         working-directory: server
         env:

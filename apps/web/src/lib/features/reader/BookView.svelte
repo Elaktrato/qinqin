@@ -92,6 +92,7 @@
 	import { chapterTitle, formatPosition, type Position } from './position';
 	import { jumpPlan, restoreDecision, restorePlan } from './restore';
 	import { PositionSaver } from './positionSaver';
+	import { columnDelta, parseWritingModes, verticalSupported, writingModeOf, writingModePatch, type WritingMode } from './vertical';
 	import { browserStorage, loadPrefs, saveFurigana, saveVariant } from './prefs';
 	import { LIBRARY_HREF, bookHref, safeHttpUrl, type SourcePlace } from './route';
 	import { LookupController } from './useLookup.svelte';
@@ -251,6 +252,96 @@
 			}
 		}
 	}
+
+	// --- writing direction (#150, vertical.ts) ---
+
+	// The book declares vertical text (every chapter of it carries the flag);
+	// the learner's choice per book lives in the workspace's reader settings.
+	const declaredVertical = $derived(content?.data.vertical === true);
+	// The choice just made, shown at once while it is saved (and kept when the save fails).
+	let chosenMode = $state<{ bookId: number; mode: WritingMode } | null>(null);
+	const storedMode = $derived.by((): WritingMode | null => {
+		if (!book) return null;
+		if (chosenMode?.bookId === book.id) return chosenMode.mode;
+		return studyWorkspaceId === null ? null : (parseWritingModes(settingsOf(studyWorkspaceId))[String(book.id)] ?? null);
+	});
+	const writingMode = $derived(writingModeOf(book?.language ?? '', declaredVertical, storedMode));
+	const vertical = $derived(writingMode === 'vertical');
+
+	function changeWritingMode(mode: WritingMode): void {
+		const current = book;
+		if (!current) return;
+		displayNotice = '';
+		chosenMode = { bookId: current.id, mode };
+		const wsId = studyWorkspaceId;
+		if (wsId === null) return;
+		session.workspaces
+			.setSettings(wsId, writingModePatch(current.id, mode, settingsOf(wsId)))
+			.catch((err: unknown) => (displayNotice = apiErrorMessage(err, 'display')));
+	}
+
+	// The column (the chapter's <article>) scrolls sideways in vertical text.
+	let column = $state<HTMLElement | null>(null);
+	const chapterTitleId = $props.id();
+
+	// Turning the direction keeps the first paragraph in view in view.
+	let shownVertical: boolean | null = null;
+	$effect(() => {
+		const now = vertical;
+		const ready = content !== null && container !== null;
+		untrack(() => {
+			if (!ready) return;
+			const before = shownVertical;
+			shownVertical = now;
+			if (before === null || before === now) return;
+			lookup.close();
+			const p = topParagraph;
+			if (p === null) return;
+			void tick().then(() => {
+				const el = container && paragraphElement(container, p);
+				el?.scrollIntoView({ block: 'start' });
+			});
+		});
+	});
+
+	// A vertical wheel turns the column's lines (towards later lines); Page
+	// Down/Up, Space, Home and End move it a screen at a time while it (or a
+	// paragraph in it, after a jump) has focus. Arrow keys scroll it natively.
+	$effect(() => {
+		const el = column;
+		if (!el || !vertical) return;
+		const onWheel = (e: WheelEvent): void => {
+			if (e.ctrlKey || Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+			const before = el.scrollLeft;
+			const unit = e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? el.clientWidth : 1;
+			el.scrollBy({ left: -e.deltaY * unit, behavior: 'instant' });
+			if (el.scrollLeft !== before) e.preventDefault();
+		};
+		const onKey = (e: KeyboardEvent): void => {
+			const target = e.target instanceof HTMLElement ? e.target : null;
+			if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || !target) return;
+			if (target !== el && !(target.matches('p[data-p]') && el.contains(target))) return;
+			const page = Math.max(40, el.clientWidth * 0.9);
+			const step =
+				e.key === 'PageDown' || (e.key === ' ' && !e.shiftKey)
+					? -page
+					: e.key === 'PageUp' || (e.key === ' ' && e.shiftKey)
+						? page
+						: null;
+			const behavior = reducedMotion() ? 'instant' : 'smooth';
+			if (step !== null) el.scrollBy({ left: step, behavior });
+			else if (e.key === 'Home') el.scrollTo({ left: 0, behavior });
+			else if (e.key === 'End') el.scrollTo({ left: -el.scrollWidth, behavior });
+			else return;
+			e.preventDefault();
+		};
+		el.addEventListener('wheel', onWheel, { passive: false });
+		el.addEventListener('keydown', onKey);
+		return () => {
+			el.removeEventListener('wheel', onWheel);
+			el.removeEventListener('keydown', onKey);
+		};
+	});
 
 	let showAll = $state(false);
 	const reveal = createReveal({ onAll: (v) => (showAll = v) });
@@ -1197,10 +1288,20 @@
 	}
 
 	// The sentence's start goes to the middle of the screen when the sentence is not wholly in view above the bar.
+	// Vertical text: a sentence outside the column's left or right edge is brought to its middle first.
 	function scrollAlong(range: Range): void {
 		if (typeof range.getBoundingClientRect !== 'function') return;
 		const rect = range.getBoundingClientRect();
 		const barTop = aloudBar?.getBoundingClientRect().top ?? window.innerHeight;
+		if (vertical && column) {
+			const sideways = columnDelta(rect, column.getBoundingClientRect());
+			if (sideways !== 0) column.scrollBy({ left: sideways, behavior: reducedMotion() ? 'instant' : 'smooth' });
+			if (rect.top >= 0 && rect.bottom <= Math.min(window.innerHeight, barTop)) return;
+			// Only the page's own (up and down) scroll is left to do.
+			const middle = (rect.top + Math.min(rect.bottom, rect.top + window.innerHeight / 2)) / 2;
+			window.scrollBy({ top: middle - window.innerHeight / 2, behavior: reducedMotion() ? 'instant' : 'smooth' });
+			return;
+		}
 		if (rect.top >= 0 && rect.bottom <= Math.min(window.innerHeight, barTop)) return;
 		const start = range.startContainer;
 		const el = start instanceof Element ? start : start.parentElement;
@@ -1516,8 +1617,17 @@
 			{:else if !content || content.n !== chapter}
 				<p aria-live="polite">{t('reader.book.loadingChapter')}</p>
 			{:else}
-				<article>
-					<h2 class="chapter-title" lang={content.data.title.trim() ? textLang : undefined}>
+				<!-- Vertical text (#150): the article is the one column, scrolling sideways; a labelled, focusable region
+				     so the keyboard can scroll it (the page itself never scrolls sideways). -->
+				<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+				<article
+					class:vertical
+					bind:this={column}
+					tabindex={vertical ? 0 : undefined}
+					role={vertical ? 'region' : undefined}
+					aria-labelledby={vertical ? chapterTitleId : undefined}
+				>
+					<h2 id={chapterTitleId} class="chapter-title" lang={content.data.title.trim() ? textLang : undefined}>
 						{chapterTitle(content.data.title, content.n)}
 					</h2>
 					<ChapterText
@@ -1532,11 +1642,16 @@
 						{marked}
 						highlights={visible.drawn}
 						onhighlight={editFromText}
+						{vertical}
 						bind:container
 					/>
 					<ReadingRuler column={container} enabled={(app.theme.preview ?? app.theme.appearance).readingRuler} />
 				</article>
 				{@render chapterNav()}
+				{#if vertical && lookup.info !== null}
+					<!-- Room under the column, so the phone sheet can lift a word at its foot (keepWordAbove). -->
+					<div class="sheet-room" aria-hidden="true"></div>
+				{/if}
 			{/if}
 			{#if aloud.open}
 				<ReadAloudBar
@@ -1615,6 +1730,9 @@
 						ontoggleAll={() => reveal.toggleAll()}
 						script={book?.language === 'zh'
 							? { value: prefs.variant, onchange: (v) => (prefs.variant = v), error: variantError || undefined }
+							: undefined}
+						writing={verticalSupported(book?.language ?? '')
+							? { mode: writingMode, declared: declaredVertical, onchange: changeWritingMode }
 							: undefined}
 						error={displayNotice}
 						notice={readings.failed > 0 ? t('reader.book.readingsFailed') : ''}
@@ -1774,6 +1892,40 @@
 		font-size: var(--font-size-m);
 		font-weight: var(--weight-medium);
 		color: var(--readable-muted);
+	}
+
+	/* Vertical text (#150): one column of the window's height less the reader's chrome (between 16em and 40em of
+	   the reader text), its lines right to left, scrolling sideways inside the page. */
+	article.vertical {
+		writing-mode: vertical-rl;
+		/* An orthogonal flow sizes its block axis (the width) to its content: hold it to the reading column. */
+		width: 100%;
+		max-width: 100%;
+		inline-size: clamp(20rem, calc(100svh - 11rem - var(--bottom-bar-space, 0px)), 50rem);
+		max-inline-size: none;
+		overflow-x: auto;
+		overflow-y: hidden;
+		overscroll-behavior-x: contain;
+	}
+
+	article.vertical:focus-visible {
+		outline: 2px solid var(--focus-colour);
+		outline-offset: 2px;
+	}
+
+	article.vertical .chapter-title {
+		margin: 0 0 0 var(--space-4);
+	}
+
+	.sheet-room {
+		display: none;
+	}
+
+	@media (max-width: 719.98px) {
+		.sheet-room {
+			display: block;
+			block-size: 70svh;
+		}
 	}
 
 	.chapters {

@@ -22,6 +22,12 @@ handlers with two users by `server/internal/api/contract_library_test.go`.
 - Every row belongs to one user; another user's ids are 404 on every route (never 403), exactly like ids
   that do not exist.
 
+## Chapters
+
+`GET /api/library/books/{id}/chapters/{n}` answers `{title, paragraphs, vertical?}`: `paragraphs` is a list of
+paragraphs, each a list of runs `{text, ruby?}`. `vertical: true` is present only on every chapter of an epub that
+declares Japanese vertical text (#150, `reader/vertical.json`); a client treats a missing key as false.
+
 ## Rules
 
 - **Position** (book `position`, bookmark `position`): `<chapter>:<paragraph>`, both zero-based decimal
@@ -75,7 +81,10 @@ first `previewChapters`: `{title, paragraphs}` with the paragraph count). A clie
   ass, a numbered SRT timing block → srt, otherwise text). A page by its content type (`text/html`,
   `application/xhtml+xml` → html; `text/plain`, `application/octet-stream` → by the address's extension, `text/plain`
   else text; `text/vtt`, `application/x-subrip`, `text/x-ass`, `application/epub+zip`); another type, or NUL bytes in
-  a text, is 415 `import_unsupported`.
+  a text, is 415 `import_unsupported`. The content decides binary or text (#324, `uploads/README.md`): a zip must be
+  an epub and an epub a zip, any other binary content (a picture, a PDF) is refused, and a paste is text; a name and
+  a content that disagree are 415 `import_unsupported`. The file name is display metadata only (control and bidi
+  characters dropped).
 - **Encoding**: a byte order mark decides; valid UTF-8 is UTF-8; otherwise Shift_JIS, EUC-JP, GB18030 and Big5 are
   scored by the share of their multi-byte characters in the encoding's common rows and the best at or above
   `encodings.threshold` wins (a tie: the workspace language's encodings first). Nothing → 422 `import_encoding`. A

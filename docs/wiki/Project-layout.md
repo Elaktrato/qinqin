@@ -33,7 +33,7 @@ Where things live in the repository ([github.com/Elaktrato/qinqin](https://githu
 | `docs/git-flow.md`, `docs/release-checklist.md`, `docs/ROADMAP.md` | Branching, the pre-release browser checklist, the roadmap |
 | `docs/superpowers/` | Design specs, plans and handoffs of past work |
 | `docker-compose.yml`, `Dockerfile` | The one compose file (plain compose and Portainer) and the image build |
-| `.github/workflows/` | `build.yml` (tests, image, release), `audio-stage.yml` (the audio build stage) and `wiki.yml` (publishes `docs/wiki/` to the wiki) |
+| `.github/workflows/` | `build.yml` (tests, image, release), `audio-stage.yml` (the audio build stage), `tessdata-stage.yml` (the vertical Japanese OCR model) and `wiki.yml` (publishes `docs/wiki/` to the wiki) |
 
 ## Scripts
 
@@ -50,6 +50,7 @@ Where things live in the repository ([github.com/Elaktrato/qinqin](https://githu
 | `scripts/fetch-kanjivg-strokes.sh`, `scripts/prepare-kanjivg-strokes.mjs` | Build the Japanese stroke pack `kanjivg-strokes` from the pinned KanjiVG checkout |
 | `scripts/prepare-font-pack.mjs` | Builds a hanzi/kanji font pack from a pinned upstream face (needs `npm --prefix scripts/fonts ci`) |
 | `server/tools/tatoeba` | Builds the example sentence packs `zh-sentences-tatoeba` and `ja-sentences-tatoeba` from a pinned Tatoeba export (`go run ./tools/tatoeba pin`, then `build`, from `server/`; rules in `rules.json`; see [Data and licences](Data-and-licences#example-sentences-tatoeba)) |
+| `server/tools/wiktionary` | Converts kaikki.org (wiktextract) extracts of English Wiktionary: the character-origin pack `han-origins-wiktionary` (`go run ./tools/wiktionary pin`, then `origins`, from `server/`) and, for local use, a dictionary pack from any language's extract (`dictionary`); rules in `docs/contracts/origins/`; see [Data and licences](Data-and-licences#character-origins-wiktionary) |
 | `scripts/fetch-audio-kanjialive.sh`, `prepare-audio-kanjialive.mjs`, `fetch-audio-commons.mjs` | The Kanji alive audio pack (used by the image build) and local-only Commons audio |
 | `scripts/check-sources.mjs` | Checks that pack manifests (`license`, `attribution`, `notice`) and `docs/sources.md` agree; run in CI |
 | `scripts/check-archives.sh` | Checks that the committed seed archives are readable and match the checksum manifest |

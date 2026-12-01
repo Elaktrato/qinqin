@@ -325,3 +325,44 @@ describe('ChapterText and hidden romanisation (#284)', () => {
 		expect(jaRoot.querySelector('rt')?.textContent).toBe('にほん');
 	});
 });
+
+describe('ChapterText vertical text (#150)', () => {
+	const ja: Run[][] = [[{ text: '第12章は' }, { text: '2026年', ruby: 'にせんにじゅうろくねん' }], [{ text: '縦書き' }]];
+
+	it('only adds a class and upright pieces; the run mapping and offsets stay', () => {
+		const result = render(ChapterText, { props: { lang: 'ja', lookup, display: display(), paragraphs: ja, vertical: true } as never, context: ctx.context });
+		const root = result.container.querySelector('.chapter-text') as HTMLElement;
+		expect(root.classList.contains('vertical')).toBe(true);
+		const tcy = root.querySelectorAll('.tcy');
+		expect(Array.from(tcy).map((el) => [el.tagName, el.textContent, (el as HTMLElement).dataset.o])).toEqual([['SPAN', '12', '1']]);
+		// Four digits stay one sideways run inside the ruby run.
+		expect(root.querySelector('ruby[data-r="1"] [data-o]')?.textContent).toBe('2026年');
+		expect(root.querySelector('ruby[data-r="1"] .tcy')).toBeNull();
+		// The paragraph without digits keeps the plain markup.
+		expect(root.querySelector('p[data-p="1"] span[data-r="0"]')?.textContent).toBe('縦書き');
+		const range = rangeForSpan(root, 0, ja[0], 1, 4)!;
+		expect(range.toString()).toBe('12章');
+	});
+
+	it('draws nothing upright in horizontal text', () => {
+		const result = render(ChapterText, { props: { lang: 'ja', lookup, display: display(), paragraphs: ja } as never, context: ctx.context });
+		const root = result.container.querySelector('.chapter-text') as HTMLElement;
+		expect(root.classList.contains('vertical')).toBe(false);
+		expect(root.querySelector('.tcy')).toBeNull();
+		expect(root.querySelector('p[data-p="0"] span[data-r="0"]')?.firstChild?.textContent).toBe('第12章は');
+	});
+
+	it('keeps a highlight over upright digits as one highlight cut at their edges', () => {
+		const h = { id: 4, chapter: 0, paragraph: 0, start: 0, end: 4, text: '第12章', color: 'yellow', note: '' } as unknown as Highlight;
+		const result = render(ChapterText, {
+			props: { lang: 'ja', lookup, display: display(), paragraphs: ja, vertical: true, highlights: new Map([[0, [h]]]) } as never,
+			context: ctx.context
+		});
+		const marks = result.container.querySelectorAll('mark[data-h="4"]');
+		expect(Array.from(marks).map((m) => [m.textContent, m.classList.contains('tcy')])).toEqual([
+			['第', false],
+			['12', true],
+			['章', false]
+		]);
+	});
+});

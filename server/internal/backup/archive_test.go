@@ -17,7 +17,7 @@ import (
 )
 
 // sampleFiles reads the sample archive (everything but the manifest).
-func sampleFiles(t *testing.T) map[string][]byte {
+func sampleFiles(t testing.TB) map[string][]byte {
 	t.Helper()
 	out := map[string][]byte{}
 	err := filepath.Walk(sampleDir, func(p string, info os.FileInfo, err error) error {
@@ -49,7 +49,7 @@ type zopts struct {
 }
 
 // writeZip writes files plus a manifest that matches them (unless edited).
-func writeZip(t *testing.T, files map[string][]byte, o zopts) string {
+func writeZip(t testing.TB, files map[string][]byte, o zopts) string {
 	t.Helper()
 	var buf bytes.Buffer
 	zw := zip.NewWriter(&buf)
@@ -241,7 +241,9 @@ var builders = map[string]func(t *testing.T) string{
 	},
 	"two_mib_line": func(t *testing.T) string {
 		return mut(t, PartName(NameOverlays, 1), func([]byte) []byte {
-			return []byte(`{"entryId":1,"written":"` + strings.Repeat("a", 2<<20) + `","readings":null,"updatedAt":"t"}` + "\n")
+			// Letters that do not compress like a bomb (#324's ratio rule
+			// would refuse 2 MiB of one letter first).
+			return []byte(`{"entryId":1,"written":"` + noisyLetters(2<<20) + `","readings":null,"updatedAt":"t"}` + "\n")
 		}, zopts{})
 	},
 	"expands_beyond_total": func(t *testing.T) string {
@@ -463,4 +465,17 @@ func TestRejectCases(t *testing.T) {
 			t.Errorf("builder %s is not in reject.json", name)
 		}
 	}
+}
+
+// noisyLetters is n pseudo-random lowercase letters (a fixed sequence).
+func noisyLetters(n int) string {
+	b := make([]byte, n)
+	x := uint32(2463534242)
+	for i := range b {
+		x ^= x << 13
+		x ^= x >> 17
+		x ^= x << 5
+		b[i] = 'a' + byte(x%26)
+	}
+	return string(b)
 }

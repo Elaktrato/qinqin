@@ -7,6 +7,12 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 - The two reading fonts (Atkinson Hyperlegible and OpenDyslexic, about 540 KB) ship as font packs in the image;
   `qinqin serve` installs them at start when they are not installed yet (an administrator's uninstall is kept), so no
   re-seed is needed (#234).
+- Uploads now have deadlines (#324): an upload that sends nothing for 60 s, or runs past 2 to 30 minutes depending on
+  its kind, is stopped with 408 `upload_timeout`. Install very large packs over a slow link with `qinqin seed`
+  ([Upload limits](../wiki/Admin-upload-limits.md)).
+- Migration 065 adds the search index of the learners' own texts (#308). The first start after the upgrade indexes
+  every journal entry, library book, note and own sentence in the background; the database grows by about three to
+  five times the indexed text.
 
 ## New
 
@@ -16,6 +22,31 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   dark themes at 7:1 that follow the device's contrast setting, and a **reading ruler** in the reader that marks the line
   you are reading (also in vertical text). Per account, with a live preview (contract 76).
 
+- **Japanese vertical text (縦書き)** (#150): a Japanese book can be read top to bottom, right to left, as one column
+  that scrolls sideways; Display → **Writing direction**, remembered per book. An epub that declares vertical opens
+  that way. Up to two digits stand upright (縦中横); lookup, ruby, highlights, bookmarks, the reading position and read
+  aloud work as before. Chinese books are unchanged (contract 72).
+
+- **Character origins** (#230): the entry page of a hanzi or kanji, and a course lesson's character card, show how
+  the character's shape came about — its kind (pictogram, phono-semantic compound, …), its parts with their roles
+  (meaning, sound) linked to their own entries, and Wiktionary's explanation, credited and linked (CC BY-SA 4.0); a
+  simplified character without its own origin shows its traditional form's. New pack type `origins` (uploadable),
+  routes `GET /api/entries/{id}/origin` and `GET /api/origin-packs` (contract 75). The data pack is generated from
+  Wiktionary on a maintainer's machine; until it is installed nothing is shown.
+
+- **Vertical Japanese in the journal's photo import** (#152): in a Japanese workspace, tick **Vertical Japanese**
+  before **Read offline** to read a page written top to bottom with Tesseract's `jpn_vert` model, which the image now
+  ships (3 MB, Apache-2.0, fetched and checksum-checked at build time). `POST /api/journal/transcribe` takes
+  `layout: "vertical"`; the capabilities answer gains `ocr.verticalReady`.
+- **Wiktionary converter** (#202, maintainers): `server/tools/wiktionary` turns kaikki.org extracts of English
+  Wiktionary into packs: the character origins for #230 (`han-origins-wiktionary`, CC BY-SA 4.0, generated once the
+  owner pins the Chinese extract) and, for local use, a dictionary from any language. The origin record is contract 71.
+
+  owner pins the Chinese extract) and, for local use, a dictionary from any language. The origin record is contract 74.
+- **A toolbar panel for the browser add-on** (#372): click the add-on's button for the lookup workspace, a big
+  **Look up words** On/Off switch for every page (remembered after a restart; the button is dimmed while off), the
+  trigger key, and Settings, Search (on your server, in a new tab) and Help. It says when the add-on is not set up.
+  The add-on's pages now use the browser's language (English, German, Japanese). Contract 77 (`addon/`).
 - **Find a character by drawing it** (#70): Search → Draw a character, in any stroke order; results follow every stroke
   and open the entry. Dictation cards can be answered by hand (**Write by hand**). New public route
   `GET /api/stroke-shapes?language=` (contract 68).
@@ -26,3 +57,18 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   translations; ask follow-up questions about each correction. Every exercise counts like a drill answer (heatmap,
   goals, XP, streak); a mistake puts the sentence into the mistake notebook and the **Translation** drill brings it
   back, self-graded against the model translations. Only the sentence, its original and your translation are sent.
+- **Storage overview** (#310): Settings → Admin → Storage shows where the disk space goes: the total and free space,
+  each category (database, packs, imported dictionaries, download packages, books and texts, journal photos, profile
+  pictures, AI audio, backups before a restore, cache, temporary files), the database by table group, each person and
+  each pack, the largest items and files of deleted accounts. Sizes and counts only, never a file's content or name.
+  Measured on request in the background and kept for 10 minutes. Actions: clear one person's AI audio, remove older
+  pre-restore copies (each person's newest stays). New admin routes under `/api/admin/storage` (contract 73).
+- **Search your own texts** (#308): the search page also finds the query in your journal, books and imported texts,
+  notes and own sentences, inside words too, by kana, romaji or pinyin and in every form of a Japanese verb; results
+  open at their place (the reader at the paragraph). Contract 70.
+
+## Security
+
+- One upload intake for every upload (#324): sizes stopped while the file arrives, the type judged by the content,
+  every zip checked for bombs, unsafe names, duplicates and links before a file in it is read, file names kept only
+  for display; every parser has a fuzz test.

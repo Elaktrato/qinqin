@@ -58,7 +58,7 @@
   "backup_too_large": {"status": 413, "meaning": "A backup upload above 128 MiB, or an archive beyond the entry, line or expanded-size caps (also a stage error code)."},
   "restore_busy": {"status": 409, "meaning": "Another restore is being applied on this server (only one at a time; a restore holds the database write lock about 30 s per million events). Retry-After is 30; try again later."},
   "backup_too_many_events": {"status": 422, "meaning": "Stage error code: the backup holds more than 2,000,000 study events, which a restore refuses."},
-  "backup_invalid": {"status": 422, "meaning": "Stage error code, not an HTTP status: the uploaded file is not a valid qinqin backup (hostile or damaged zip, bad checksum, unknown field) or cannot be restored here (language not set up). status carries the stage, the HTTP answer of the status route is 200."},
+  "backup_invalid": {"status": 422, "meaning": "POST /api/account/restore answers it at once (422) for a body that is not a zip by its first bytes (#324). Otherwise a stage error code, not an HTTP status: the uploaded file is not a valid qinqin backup (hostile or damaged zip, bad checksum, unknown field) or cannot be restored here (language not set up). status carries the stage, the HTTP answer of the status route is 200."},
   "backup_version_unsupported": {"status": 422, "meaning": "Stage error code: the archive's formatVersion is not one this server reads (formats are never guessed)."},
   "backup_too_large_to_restore": {"status": 422, "meaning": "Export refused: the archive would exceed what a restore accepts (128 MiB compressed, 2 GiB expanded, 64 MiB per book), so no download link is issued."},
   "insufficient_storage": {"status": 507, "meaning": "Admin server backup: the data volume lacks room for a snapshot of the database (database + WAL + 64 MiB)."},
@@ -133,7 +133,7 @@
   "language_unknown": {"status": 422, "meaning": "The workspace language is not registered on this server; an administrator adds it under Admin, Languages."},
   "language_built_in": {"status": 409, "meaning": "Admin languages: a built-in language cannot be removed."},
   "language_in_use": {"status": 409, "meaning": "Admin languages: workspaces or installed packs still use the language. The body carries usage, counts only (never who): {workspaces, dictionaries, levelLists, frequencyPacks, sentencePacks, grammarPacks, audioPacks, legacySentences}, each an integer (dictionaries and legacySentences 0 or 1). legacySentences: shared sentences without a registry row (imported before v0.2.0; GET /api/admin/packs does not list them); the message names each such pack with its removal route DELETE /api/admin/sentences/{pack}."},
-  "pack_invalid": {"status": 400, "meaning": "The uploaded pack is not a valid pack; the message names the rule it breaks (never a server path)."},
+  "pack_invalid": {"status": 400, "meaning": "The uploaded pack is not a valid pack (not a zip by its first bytes, an archive the upload rules refuse, docs/contracts/uploads/); the message names the rule it breaks (never a server path)."},
   "pack_type_unsupported": {"status": 422, "meaning": "The pack's type is unknown or cannot be installed through this route (audio packs are installed on the host)."},
   "pack_language_required": {"status": 422, "meaning": "A plain Yomitan dictionary names no study language (index.json sourceLanguage): upload it again with the multipart field language (docs/contracts/yomitan/)."},
   "pack_staged": {"status": 429, "meaning": "A pack is already staged for review: install or discard it first."},
@@ -158,5 +158,6 @@
   "delivery_failed": {"status": 502, "meaning": "POST /api/reminders/test: the test mail or the test notification could not be delivered (no detail is returned)."},
   "unknown_time_zone": {"status": 400, "meaning": "PUT /api/me/time-zone: the zone is not an IANA name this server knows (study-day/time-zone-api.json)."},
   "too_many_changes": {"status": 409, "meaning": "PUT /api/me/time-zone: the account has the most zone changes the history keeps (study-day/)."},
-  "licence_mismatch": {"status": 409, "meaning": "POST /api/admin/packs/staged/{token}: the licence sent is not exactly the staged pack's (the administrator confirms the licence the review showed)."}
+  "licence_mismatch": {"status": 409, "meaning": "POST /api/admin/packs/staged/{token}: the licence sent is not exactly the staged pack's (the administrator confirms the licence the review showed)."},
+  "upload_timeout": {"status": 408, "meaning": "Every upload route (#324, docs/contracts/uploads/): the upload sent nothing for 60 s, or took longer than its route's total (2, 5 or 30 minutes). Try again on a faster connection; nothing was stored."}
 }

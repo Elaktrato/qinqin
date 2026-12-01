@@ -86,6 +86,16 @@ COPY scripts/fetch-kanjivg-strokes.sh scripts/prepare-kanjivg-strokes.mjs /src/s
 COPY plugins/data/UPSTREAM.sha256 /src/plugins/data/UPSTREAM.sha256
 RUN mkdir -p /out && if [ "$WITH_KANJIVG" = "1" ]; then bash /src/scripts/fetch-kanjivg-strokes.sh /out; fi
 
+# Vertical Japanese OCR (#152): Alpine packages no jpn_vert, so this stage
+# fetches it (3.0 MB, Apache-2.0) from tessdata at the tag Alpine builds its
+# other models from, pinned by commit and SHA-256 (scripts/fetch-tessdata-vert.sh).
+# It follows WITH_OCR: with WITH_OCR=0 nothing is downloaded and /out stays empty.
+FROM alpine:3.22 AS tessdata
+ARG WITH_OCR=1
+RUN apk add --no-cache curl ca-certificates
+COPY scripts/fetch-tessdata-vert.sh /src/scripts/
+RUN mkdir -p /out && if [ "$WITH_OCR" = "1" ]; then sh /src/scripts/fetch-tessdata-vert.sh /out; fi
+
 # Runtime: alpine, not scratch — the compose healthcheck needs busybox wget.
 FROM alpine:3.22
 # Offline OCR for the journal's photo import: Tesseract 5 and the models for
@@ -95,9 +105,21 @@ FROM alpine:3.22
 # BSD-2-Clause); they are credited on the Sources page through the journal
 # plugin. Unpinned on purpose: apk pins break whenever the repository moves on.
 # The server also runs without them, offline reading is then unavailable.
-# They add about 193 MB; build with --build-arg WITH_OCR=0 to leave them out.
+# The vertical Japanese model jpn_vert comes from the tessdata stage and goes
+# into the directory tesseract reads its models from (the build fails unless
+# tesseract then lists it); its licence goes to /usr/share/licenses.
+# They add about 196 MB; build with --build-arg WITH_OCR=0 to leave them out.
+# The stage's files are bind-mounted (BuildKit), so no layer keeps a second copy.
 ARG WITH_OCR=1
-RUN if [ "$WITH_OCR" = "1" ]; then apk add --no-cache tesseract-ocr tesseract-ocr-data-eng tesseract-ocr-data-chi_sim tesseract-ocr-data-chi_tra tesseract-ocr-data-jpn; fi
+RUN --mount=type=bind,from=tessdata,source=/out,target=/tmp/tessdata-vert \
+    if [ "$WITH_OCR" = "1" ]; then \
+      apk add --no-cache tesseract-ocr tesseract-ocr-data-eng tesseract-ocr-data-chi_sim tesseract-ocr-data-chi_tra tesseract-ocr-data-jpn \
+      && dir=$(tesseract --list-langs 2>&1 | sed -n 's/^List of available languages in "\(.*\)".*/\1/p') \
+      && [ -n "$dir" ] && [ -d "$dir" ] \
+      && cp /tmp/tessdata-vert/jpn_vert.traineddata "$dir/" \
+      && mkdir -p /usr/share/licenses/tessdata-jpn_vert && cp /tmp/tessdata-vert/LICENSE /usr/share/licenses/tessdata-jpn_vert/ \
+      && tesseract --list-langs 2>&1 | grep -qx jpn_vert; \
+    fi
 COPY --from=build /out/qinqin /usr/local/bin/qinqin
 # The bundled seed packs (CC-CEDICT, Unihan, JMdict, KANJIDIC2, the Jiten
 # frequency list, the HSK 3.0 character and word level lists, the

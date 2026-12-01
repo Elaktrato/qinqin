@@ -20,6 +20,7 @@ function mount(
 		script?: { value: Variant; error?: string };
 		error?: string;
 		notice?: string;
+		writing?: { mode: 'horizontal' | 'vertical'; declared: boolean; onchange: (m: string) => void };
 	} = {}
 ) {
 	const onchange = vi.fn();
@@ -33,7 +34,8 @@ function mount(
 		ontoggleAll,
 		error: props.error,
 		notice: props.notice,
-		script: props.script ? { ...props.script, onchange: onscript } : undefined
+		script: props.script ? { ...props.script, onchange: onscript } : undefined,
+		writing: props.writing
 	} as never, context: ctx.context });
 	return { onchange, ontoggleAll, onscript };
 }
@@ -188,5 +190,31 @@ describe('DisplayPanel: saved sentences (#279)', () => {
 	it('shows the stored setting', () => {
 		mount({ saveSentences: true });
 		expect((screen.getByRole('checkbox', { name: 'Save new sentences of words in study' }) as HTMLInputElement).checked).toBe(true);
+	});
+});
+
+describe('DisplayPanel writing direction (#150)', () => {
+	it('is absent unless the book can be vertical', () => {
+		mount();
+		expect(screen.queryByRole('group', { name: 'Writing direction' })).toBeNull();
+	});
+
+	it('shows the current direction, reports a choice and says when the book declares vertical', async () => {
+		const onchange = vi.fn();
+		mount({}, { writing: { mode: 'vertical', declared: true, onchange } });
+		const group = screen.getByRole('group', { name: 'Writing direction' });
+		expect(group).toBeTruthy();
+		const vertical = screen.getByRole('radio', { name: 'Vertical (top to bottom)' }) as HTMLInputElement;
+		expect(vertical.checked).toBe(true);
+		expect(vertical.getAttribute('aria-describedby')).toBeTruthy();
+		expect(screen.getByText('This book is set vertically.')).toBeTruthy();
+		await fireEvent.click(screen.getByRole('radio', { name: 'Horizontal' }));
+		expect(onchange).toHaveBeenCalledWith('horizontal');
+	});
+
+	it('has no hint for a book that does not declare vertical', () => {
+		mount({}, { writing: { mode: 'horizontal', declared: false, onchange: vi.fn() } });
+		expect((screen.getByRole('radio', { name: 'Horizontal' }) as HTMLInputElement).checked).toBe(true);
+		expect(screen.queryByText('This book is set vertically.')).toBeNull();
 	});
 });

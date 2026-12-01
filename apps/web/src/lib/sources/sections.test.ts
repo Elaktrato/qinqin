@@ -34,7 +34,7 @@ const READER_V030_SOURCES: SourceCredit[] = [
 ];
 import { coreCredits } from './coreCredits';
 import { localLicensePath } from './credits';
-import { componentsSection, creditView, fontsSection, lemmaSection, packTable, featureCredits, sentencePackSources, strokesSection, themesSection } from './sections';
+import { componentsSection, creditView, fontsSection, lemmaSection, originsSection, packTable, featureCredits, sentencePackSources, strokesSection, themesSection } from './sections';
 
 describe('packTable', () => {
 	it('builds rows and a note per pack with a notice, with unique ids', () => {
@@ -488,5 +488,30 @@ describe('themesSection', () => {
 	it('shows on an error so the retry is reachable, and hides with nothing listed', () => {
 		expect(themesSection({ themes: [], packs: [] }, 'down').show).toBe(true);
 		expect(themesSection({ themes: [], packs: [] }, '').show).toBe(false);
+	});
+});
+
+describe('originsSection', () => {
+	const pack = {
+		packId: 'han-origins-wiktionary',
+		name: 'Wiktionary character origins',
+		version: '2026-11-29',
+		language: 'zh',
+		license: 'CC BY-SA 4.0',
+		attribution: 'Wiktionary contributors',
+		notice: 'Character origins from [Wiktionary](https://en.wiktionary.org).'
+	};
+	it('is hidden without packs and without an error, and shown on an error', () => {
+		expect(originsSection([], '').show).toBe(false);
+		expect(originsSection([], 'Could not load.').show).toBe(true);
+	});
+	it("shows each pack's credits and its notice", () => {
+		const s = originsSection([pack], '');
+		expect(s.show).toBe(true);
+		expect(s.table.rows.map((r) => [r.name, r.language, r.version, r.license, r.attribution])).toEqual([
+			['Wiktionary character origins', 'zh', '2026-11-29', 'CC BY-SA 4.0', 'Wiktionary contributors']
+		]);
+		expect(s.table.notes).toHaveLength(1);
+		expect(s.table.notes[0].id).toBe('note-origins-0');
 	});
 });

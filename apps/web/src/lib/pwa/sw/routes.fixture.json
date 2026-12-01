@@ -60,6 +60,10 @@
 		"access": "admin"
 	},
 	{
+		"pattern": "DELETE /api/admin/storage/users/{id}/ai-audio",
+		"access": "admin-signed-in"
+	},
+	{
 		"pattern": "DELETE /api/admin/users/{id}",
 		"access": "admin"
 	},
@@ -192,6 +196,14 @@
 		"access": "admin"
 	},
 	{
+		"pattern": "GET /api/admin/storage",
+		"access": "admin-signed-in"
+	},
+	{
+		"pattern": "GET /api/admin/storage/users",
+		"access": "admin-signed-in"
+	},
+	{
 		"pattern": "GET /api/admin/update",
 		"access": "admin"
 	},
@@ -297,6 +309,10 @@
 	},
 	{
 		"pattern": "GET /api/entries/{id}/homophones",
+		"access": "user"
+	},
+	{
+		"pattern": "GET /api/entries/{id}/origin",
 		"access": "user"
 	},
 	{
@@ -440,6 +456,10 @@
 		"access": "user"
 	},
 	{
+		"pattern": "GET /api/origin-packs",
+		"access": "public"
+	},
+	{
 		"pattern": "GET /api/packages",
 		"access": "user"
 	},
@@ -486,6 +506,10 @@
 	{
 		"pattern": "GET /api/search",
 		"access": "public"
+	},
+	{
+		"pattern": "GET /api/search/own",
+		"access": "user"
 	},
 	{
 		"pattern": "GET /api/segment/at",
@@ -666,6 +690,14 @@
 	{
 		"pattern": "POST /api/admin/settings/smtp/test",
 		"access": "admin"
+	},
+	{
+		"pattern": "POST /api/admin/storage/backups/prune",
+		"access": "admin-signed-in"
+	},
+	{
+		"pattern": "POST /api/admin/storage/refresh",
+		"access": "admin-signed-in"
 	},
 	{
 		"pattern": "POST /api/admin/update/check",

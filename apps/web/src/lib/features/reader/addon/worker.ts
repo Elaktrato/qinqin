@@ -3,10 +3,10 @@
 // message as the frame's parent. The content script therefore registers each frame key here
 // (`runtime.sendMessage`, which no web page can call), and the frame claims it here before it reads the settings or
 // starts a session; a key is good once, for a short while, from the frame page in the tab that registered it. The
-// content script also asks here whether the add-on is set up and for the trigger key, so the personal access token
+// content script also asks here whether the add-on is set up, switched on (#372), and for the trigger key, so the personal access token
 // never enters a web page's process (docs/contracts/addon/README.md "The frame key").
 
-import { pageSettingsOf, readSettings, type PageSettings } from './settings';
+import { pageSettingsOf, readEnabled, readSettings, type PageSettings } from './settings';
 
 /** How long a registered key waits for its frame's claim (the content script registers right before it connects). */
 export const FRAME_KEY_TTL_MS = 30_000;
@@ -43,6 +43,8 @@ export interface WorkerDeps {
 	extensionId: string;
 	store: KeyStore;
 	loadSettings: () => Promise<unknown>;
+	/** The stored on/off switch (`enabled`, #372), as stored. */
+	loadEnabled: () => Promise<unknown>;
 	now?: () => number;
 }
 
@@ -66,7 +68,9 @@ export function parsePageSettingsMessage(data: unknown): PageSettings | null {
 	if (typeof data !== 'object' || data === null) return null;
 	const m = data as Record<string, unknown>;
 	if (m.qinqin !== 1 || m.type !== 'pageSettings' || typeof m.configured !== 'boolean') return null;
-	return { configured: m.configured, trigger: readSettings({ trigger: m.trigger }).trigger };
+	// An older background sent no `enabled`: on, as before the switch existed.
+	if (m.enabled !== undefined && typeof m.enabled !== 'boolean') return null;
+	return { configured: m.configured, enabled: m.enabled !== false, trigger: readSettings({ trigger: m.trigger }).trigger };
 }
 
 /** The add-on's frame page, in either browser (and Chromium's dynamic URL), without its key. */
@@ -109,7 +113,8 @@ export class AddonWorker {
 
 	/** pageSettings: what the content script may know of the settings (never the token or the server). */
 	async pageSettings(): Promise<PageSettingsMessage> {
-		return { qinqin: 1, type: 'pageSettings', ...pageSettingsOf(readSettings(await this.#deps.loadSettings())) };
+		const [settings, enabled] = await Promise.all([this.#deps.loadSettings(), this.#deps.loadEnabled()]);
+		return { qinqin: 1, type: 'pageSettings', ...pageSettingsOf(readSettings(settings), readEnabled(enabled)) };
 	}
 
 	// Only a content script registers: it runs in a tab, on a web page (not on one of the add-on's pages).

@@ -118,6 +118,7 @@ type server struct {
 	updates    *update.Checker  // nil: no release check (WithUpdateChecker)
 	push       *pushSetup       // nil: the defaults (WithPush)
 	testGate   reminderTestGate // one reminder test a minute per account
+	storage    storageState     // the last storage report and the running scan (#310)
 }
 
 // Jobs is the group of a server's background goroutines (the stage
@@ -237,6 +238,9 @@ func newServer(sqlDB *sql.DB, dataDir string, srcs []sources.Source, opts ...Opt
 	if s.sweepCtx != nil && s.sweepEvery > 0 {
 		s.goBackground(s.runStageSweeper)
 	}
+	if s.sweepCtx != nil {
+		s.goBackground(s.drainSearchIndex)
+	}
 	return s
 }
 
@@ -278,7 +282,8 @@ const (
 	accUser   access = "user"   // requireUser: a full session
 	accAdmin  access = "admin"  // requireAdmin: a full admin session
 	// accAdminSignedIn is accAdmin for routes that tell an anonymous caller 401
-	// (sign in) and a signed-in non-admin 403 forbidden: the AI custom endpoints.
+	// (sign in) and a signed-in non-admin 403 forbidden: the AI custom endpoints
+	// and the storage overview (#310).
 	accAdminSignedIn access = "admin-signed-in"
 	accSession       access = "session" // requirePrincipal with the restrictions listed in route.allow
 )
@@ -351,6 +356,14 @@ func (s *server) routes() []route {
 		{"GET /api/avatars/{user}/{hash}", s.handleGetAvatar, accUser, nil, noTok},
 		{"DELETE /api/admin/users/{id}/avatar", s.handleAdminRemoveAvatar, accAdmin, nil, noTok},
 		{"GET /api/admin/audit", s.handleAdminAudit, accAdmin, nil, noTok},
+		// Storage overview (#310, docs/contracts/storage/): sizes and counts
+		// only, never a file's content or name; admin (anonymous 401,
+		// signed-in non-admin 403), no access tokens.
+		{"GET /api/admin/storage", s.handleAdminStorage, accAdminSignedIn, nil, noTok},
+		{"POST /api/admin/storage/refresh", s.handleAdminStorageRefresh, accAdminSignedIn, nil, noTok},
+		{"GET /api/admin/storage/users", s.handleAdminStorageUsers, accAdminSignedIn, nil, noTok},
+		{"DELETE /api/admin/storage/users/{id}/ai-audio", s.handleAdminClearAIAudio, accAdminSignedIn, nil, noTok},
+		{"POST /api/admin/storage/backups/prune", s.handleAdminPruneBackups, accAdminSignedIn, nil, noTok},
 		{"POST /api/admin/backup", s.handleAdminBackupStart, accAdmin, nil, noTok},
 		{"GET /api/admin/backup/{ticket}", s.handleAdminBackupDownload, accPublic, nil, noTok},
 		{"PUT /api/reminders/facts", s.handlePutFacts, accUser, nil, noTok},
@@ -391,6 +404,8 @@ func (s *server) routes() []route {
 		{"GET /api/entries/{id}/compounds", s.handleEntryCompounds, accUser, nil, noTok},
 		// The listening card's homophones (#135): signed in, like the compounds; no tokens.
 		{"GET /api/entries/{id}/homophones", s.handleEntryHomophones, accUser, nil, noTok},
+		// The character origin (#230): signed in, like the word map's compounds; no tokens.
+		{"GET /api/entries/{id}/origin", s.handleEntryOrigin, accUser, nil, noTok},
 		{"POST /api/entries/bases", s.handleEntryBases, accUser, nil, tokReadGlobal},
 		// The conjugation trainer (#178): its words and their forms; no tokens.
 		{"POST /api/drills/conjugation/words", s.handleConjugationWords, accUser, nil, noTok},
@@ -411,6 +426,7 @@ func (s *server) routes() []route {
 		{"PUT /api/entries/{id}/sentences/{sentenceId}/translation", s.handlePutSentenceTranslation, accUser, nil, noTok},
 		{"POST /api/entries/{id}/sentences/{sentenceId}/translation/ai", s.handleAITranslateSentence, accUser, nil, noTok},
 		{"GET /api/search", s.handleSearch, accPublic, nil, tokReadGlobal},
+		{"GET /api/search/own", s.handleSearchOwn, accUser, nil, noTok},
 		{"GET /api/segment/at", s.handleSegmentAt, accPublic, nil, tokReadGlobal},
 		{"POST /api/segment", s.handleSegment, accUser, nil, tokReadGlobal},
 		{"GET /api/lookup", s.handleLookup, accPublic, nil, tokReadGlobal},
@@ -438,6 +454,7 @@ func (s *server) routes() []route {
 		{"GET /api/frequency-packs", s.handleListFrequencyPacks, accPublic, nil, tokReadGlobal},
 		{"GET /api/component-packs", s.handleListComponentPacks, accPublic, nil, tokReadGlobal},
 		{"GET /api/lemma-packs", s.handleListLemmaPacks, accPublic, nil, tokReadGlobal},
+		{"GET /api/origin-packs", s.handleListOriginPacks, accPublic, nil, noTok},
 		{"GET /api/frequency-packs/{id}/top", s.handleFrequencyTop, accUser, nil, noTok},
 		{"GET /api/grammar", s.handleListGrammar, accPublic, nil, tokReadGlobal},
 		{"GET /api/grammar/{pack}/{lesson}", s.handleGrammarLesson, accPublic, nil, tokReadGlobal},

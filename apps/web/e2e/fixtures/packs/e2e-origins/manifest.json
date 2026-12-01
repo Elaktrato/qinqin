@@ -1,0 +1,11 @@
+{
+  "id": "e2e-origins",
+  "name": "End-to-end test character origins",
+  "version": "1",
+  "type": "origins",
+  "language": "zh",
+  "license": "CC0-1.0",
+  "attribution": "Qinqin project — hand-written test data",
+  "notice": "Hand-written character origins in the style of Wiktionary's \"Glyph origin\" sections, for the end-to-end tests.",
+  "format": "origins-jsonl"
+}

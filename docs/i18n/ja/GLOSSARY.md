@@ -353,3 +353,55 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font/licence names stay as they are. Pu
 | Latin text | ラテン文字 | |
 | high contrast | ハイコントラスト | option 「端末の設定に合わせる」 |
 | dyslexia / low vision | ディスレクシア / ロービジョン | not 弱視 (amblyopia) |
+
+## Storage overview (#310)
+
+| English | Japanese | Note |
+|---|---|---|
+| Storage (admin page and section) | ストレージ | |
+| measure / Measure again / measuring | 計測 / 再計測 / 計測中… | Measured {when} = {when}に計測しました。 |
+| AI audio (clips kept on the server) | 保存済みのAI音声 | Clear AI audio = 保存済みのAI音声を削除; the learner's key = AIキー |
+| backups before a restore / older copies | 復元前のバックアップ / 古いコピー | Remove older copies = 古いコピーを削除 |
+| Imported / Not installed (pack tags) | インポート済み / 未インストール | a state, not the action |
+| files / rows (counts) | ファイル#件 / #行 | |
+| estimate (per-user share) | 推定 / 推定値 | データベース（推定） |
+| write-ahead log | 先行書き込みログ（WAL） | label and size with ： |
+| person (accounts in admin lists) | ユーザー | ユーザー別; usernames in admin text without さん |
+| Download packages (storage category) | ダウンロードパッケージ | never パック |
+
+## Search your own texts (#308)
+
+| English | Japanese | Note |
+|---|---|---|
+| your own texts (journal, books, notes, own sentences) | 自分のテキスト | one phrase in every string; the deletion line names the sources (日記・本・メモ・例文) instead, as it also shows in the admin dialog |
+| result / match (occurrence) | 件 / か所 | 「検索結果が#件」 for results, 「#か所で一致」 for occurrences in one result |
+| sentences (filter) | 例文 | not 自作の例文: the group holds saved and kept AI sentences too |
+| Searching… (status) | 〜を検索中… | status lines use 〜中… |
+
+## Vertical text (#150)
+
+| English | Japanese | Note |
+|---|---|---|
+| Writing direction (reader Display) | 文字列の方向 | as Word; not 文字の向き (rotating single characters), 書字方向 or 組方向 (jargon) |
+| Horizontal / Vertical | 横書き / 縦書き | never 横方向 / 縦方向; no 「（上から下）」 after 縦書き |
+| This book is set vertically | この本は縦書きで組まれています。 | 組む is the publishing word |
+
+## Character origins (#230)
+
+| English | Japanese | Note |
+|---|---|---|
+| character origin (glyph origin) | 字源 | |
+| the six categories (六書) | 象形 / 指事 / 会意 / 形声 / 仮借 / 転注 | bare terms, as kanji dictionaries use them |
+| simplified form / other origin | 簡略化された字形 / その他の成り立ち | not 簡体字: the label also shows on Japanese kanji |
+| component roles (meaning, sound, part) | 意符 / 音符 / 部品 | always as a set; the list is 部品 |
+| another form (traditional/simplified) | 別の字体 | |
+
+## Browser add-on toolbar panel (#372)
+
+| English | Japanese | Note |
+|---|---|---|
+| Look up words (the panel's on/off switch) / On / Off | 辞書引き / オン / オフ | a toggle's name is a noun, not 単語を調べる (an action) |
+| Hold Shift and point at a word to look it up. | Shiftキーを押しながら単語にポインターを合わせると調べられます。 | no その単語を (the panel is narrow) |
+| In the settings (the add-on's options page) | 「設定」で | the panel's Settings button |
+| Checking your server… | お使いのサーバーを確認中… | |
+| the search page on your server | お使いのqinqinサーバーの検索ページ | |

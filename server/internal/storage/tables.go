@@ -1,0 +1,126 @@
+package storage
+
+import (
+	"slices"
+	"strings"
+
+	"qinqin/internal/auth"
+	"qinqin/internal/pack"
+)
+
+// The groups of the database's tables (docs/contracts/storage/).
+const (
+	GroupUserData    = "userData"
+	GroupPackContent = "packContent"
+	GroupSearchIndex = "searchIndex"
+	GroupServer      = "server"
+	GroupFree        = "free"
+	GroupOther       = "other"
+)
+
+// Groups is the order the report lists them in.
+var Groups = []string{GroupUserData, GroupPackContent, GroupSearchIndex, GroupServer, GroupFree, GroupOther}
+
+// searchPrefix starts every table of the search index (#308: search_docs,
+// the FTS5 table search_fts and its shadow tables).
+const searchPrefix = "search_"
+
+// packTable counts a pack type's rows in one content table: Query answers
+// (registry key, rows) per pack, the key being the registry's integer id
+// (ByID) or its pack_id. A Query of three columns answers (type, pack_id,
+// rows) and Type is "".
+type packTable struct {
+	Type, Table, Query string
+	ByID               bool
+}
+
+// packTables are the content tables of the pack types, beside their
+// registries (pack.All), which count as one row per pack.
+var packTables = []packTable{
+	{pack.TypeDictionary, "senses", `SELECT dictionary_id, COUNT(*) FROM senses GROUP BY 1`, true},
+	{pack.TypeDictionary, "dictionary_media", `SELECT dictionary_id, COUNT(*) FROM dictionary_media GROUP BY 1`, true},
+	{pack.TypeFrequency, "frequency", `SELECT pack_id, COUNT(*) FROM frequency GROUP BY 1`, true},
+	{pack.TypeLevels, "levels", `SELECT scheme_id, COUNT(*) FROM levels GROUP BY 1`, true},
+	{pack.TypeLevels, "level_members", `SELECT l.scheme_id, COUNT(*) FROM level_members m JOIN levels l ON l.id = m.level_id GROUP BY 1`, true},
+	{pack.TypeSentences, "sentences", `SELECT source_pack, COUNT(*) FROM sentences WHERE source_pack IS NOT NULL AND source_pack <> '' GROUP BY 1`, false},
+	{pack.TypeGrammar, "grammar_lessons", `SELECT pack_id, COUNT(*) FROM grammar_lessons GROUP BY 1`, true},
+	{pack.TypeAudio, "audio_clips", `SELECT pack_id, COUNT(*) FROM audio_clips GROUP BY 1`, true},
+	{pack.TypeComponents, "components", `SELECT pack_id, COUNT(*) FROM components GROUP BY 1`, false},
+	{pack.TypeComponents, "component_parts", `SELECT pack_id, COUNT(*) FROM component_parts GROUP BY 1`, false},
+	{pack.TypeStrokes, "strokes", `SELECT pack_id, COUNT(*) FROM strokes GROUP BY 1`, false},
+	{pack.TypeOrigins, "origins", `SELECT pack_id, COUNT(*) FROM origins GROUP BY 1`, false},
+	{pack.TypeImages, "image_map", `SELECT pack_id, COUNT(*) FROM image_map GROUP BY 1`, false},
+	{pack.TypeImages, "image_pictures", `SELECT pack_id, COUNT(*) FROM image_pictures GROUP BY 1`, false},
+	{pack.TypeTheme, "themes", `SELECT pack_id, COUNT(*) FROM themes GROUP BY 1`, false},
+	{pack.TypeFont, "font_slices", `SELECT pack_id, COUNT(*) FROM font_slices GROUP BY 1`, false},
+	{"", "pack_texts", `SELECT pack_type, pack_id, COUNT(*) FROM pack_texts GROUP BY 1, 2`, false},
+}
+
+// lexiconTables hold the lexicon every dictionary feeds together: pack
+// content no single pack owns.
+var lexiconTables = []string{"entries", "forms", "readings", "entry_links"}
+
+// serverTables belong to the server: settings, the audit log, the package
+// registry, the schema's bookkeeping and the tables of no one user.
+var serverTables = []string{
+	"ai_custom_providers", "auth_audit", "auth_settings", "invites", "languages", "package_files", "packages",
+	"push_vapid", "schema_migrations", "server_meta", "smtp_settings", "update_settings",
+	"sqlite_schema", "sqlite_master", "sqlite_sequence", "sqlite_stat1", "sqlite_stat4",
+}
+
+// userTable is a table whose rows carry their owner's user_id; usersTable
+// is the users table itself (the owner is the row's id).
+const usersTable = "users"
+
+// classifier decides the group of a table.
+type classifier struct {
+	pack   map[string]bool
+	user   map[string]bool
+	server map[string]bool
+}
+
+func newClassifier() classifier {
+	c := classifier{pack: map[string]bool{}, user: map[string]bool{usersTable: true}, server: map[string]bool{}}
+	for _, d := range pack.All {
+		c.pack[d.Registry] = true
+	}
+	for _, pt := range packTables {
+		c.pack[pt.Table] = true
+	}
+	for _, t := range lexiconTables {
+		c.pack[t] = true
+	}
+	for _, t := range auth.UserTables() {
+		if slices.Contains(t.Columns, "user_id") {
+			c.user[t.Name] = true
+		}
+	}
+	for _, t := range serverTables {
+		c.server[t] = true
+	}
+	return c
+}
+
+// group is the table's group: the search index by its prefix first, then
+// pack content (a table such as sentences holds pack rows and user rows; it
+// is pack content and its user rows still count for their owners), user
+// data, the server's tables, and other for a table nobody named.
+func (c classifier) group(table string) string {
+	switch {
+	case strings.HasPrefix(table, searchPrefix):
+		return GroupSearchIndex
+	case c.pack[table]:
+		return GroupPackContent
+	case c.user[table]:
+		return GroupUserData
+	case c.server[table]:
+		return GroupServer
+	}
+	return GroupOther
+}
+
+// ownedByUser reports whether the table's rows count for a user by user_id
+// (users: by id).
+func (c classifier) ownedByUser(table string) bool {
+	return c.user[table] && !strings.HasPrefix(table, searchPrefix)
+}

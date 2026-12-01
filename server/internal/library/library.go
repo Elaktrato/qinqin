@@ -15,6 +15,7 @@ import (
 	"path/filepath"
 	"slices"
 	"strconv"
+	"strings"
 	"time"
 
 	"modernc.org/sqlite"
@@ -55,10 +56,14 @@ type Run struct {
 // Paragraph is a sequence of runs.
 type Paragraph []Run
 
-// Chapter is a titled sequence of paragraphs.
+// Chapter is a titled sequence of paragraphs. Vertical is set on every
+// chapter of a book that declares Japanese vertical text (#150,
+// docs/contracts/reader/vertical.json); it is left out of the JSON when
+// false, as in every content file written before it.
 type Chapter struct {
 	Title      string      `json:"title"`
 	Paragraphs []Paragraph `json:"paragraphs"`
+	Vertical   bool        `json:"vertical,omitempty"`
 }
 
 // Book is a library book's metadata.
@@ -106,6 +111,7 @@ func (s Store) path(userID, id int64) string {
 // the transaction. A clash on the workspace's (source, source id)
 // returns ErrDuplicate.
 func (s Store) Create(ctx context.Context, b Book, chapters []Chapter) (Book, error) {
+	b.Title, b.Author = StripBidi(b.Title), StripBidi(b.Author)
 	if chapters == nil {
 		chapters = []Chapter{}
 	}
@@ -486,4 +492,16 @@ func stampOr(s string, fallback time.Time) time.Time {
 		return fallback
 	}
 	return t
+}
+
+// StripBidi drops the bidirectional formatting characters (marks,
+// embeddings, overrides, isolates) from a title or an author (#324): text
+// a parser read from an upload never reorders the interface around it.
+func StripBidi(s string) string {
+	return strings.Map(func(r rune) rune {
+		if r == '\u061C' || r == '\u200E' || r == '\u200F' || (r >= '\u202A' && r <= '\u202E') || (r >= '\u2066' && r <= '\u2069') {
+			return -1
+		}
+		return r
+	}, s)
 }

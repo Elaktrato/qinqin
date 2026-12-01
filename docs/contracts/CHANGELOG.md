@@ -19,6 +19,94 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   after `Jpan`. Whole-file packs: each slice one upstream WOFF2 unchanged. The packs `atkinson-hyperlegible` and
   `opendyslexic` are committed and installed by `qinqin serve` when absent.
 
+## #372 — the browser add-on's toolbar panel (contract 76)
+
+- **`addon/README.md`**: a section "The stored state and the toolbar panel": the `enabled` item in the add-on's
+  `storage.local` (only `false` is off), the panel's reads and writes, the dimmed toolbar icon, and the content
+  script's rule (it looks up only while set up **and** switched on; switching off closes an open popup).
+- **`addon/messages.json`** `pageSettings`: the background's message gains `enabled` (boolean). A message without it
+  reads as on (an older background); a non-boolean `enabled` is invalid. New valid and invalid cases.
+- No route, no stored server data, no migration.
+
+## #230 — character origins on entries (contract 75)
+
+- **New pack type `origins`** (format `origins-jsonl`, registry `origin_packs`, one language, uploadable, no data
+  package): `packages/pack-types.json` gains its row (last, so no type moved). Migration 069.
+- **New route** `GET /api/entries/{id}/origin` (signed in, no tokens): `{"origin": null}` or the origin of a
+  one-character entry — the headword's record, else a variant's (`char` names it), the entry language's packs first;
+  components with the `entryId` of their character entry; `source {packId, name, language, license, section}`.
+  New fixture `origins/answer.json` (rule `origins/answer`): answers, the lenient decode, and the Wiktionary section of
+  a pack language (`zh` Chinese, `ja` Japanese, `ko` Korean, `vi` Vietnamese, else Translingual).
+- **New route** `GET /api/origin-packs` (public, no tokens): the installed packs with their notice (Sources page).
+- Not kept by the service worker (offline: no origin shown). No user data.
+
+## #324 — the shared upload intake (contract 74)
+
+- **New contract folder `uploads/`** with the fixture `uploads/intake.json` (rule `uploads/intake`): one intake for
+  every upload route (`POST /api/admin/packs`, `/api/admin/dictionaries`, `/api/library/upload`,
+  `/api/library/import`, `/api/account/avatar`, `/api/journal/photos`, `/api/account/restore`): the caps enforced
+  while reading, the content types sniffed from the first 512 bytes (never the name or the client's `Content-Type`),
+  the form fields (at most 16 parts, 8 KiB each), the deadlines (60 s without a byte; 2, 5 or 30 minutes in total),
+  and the archive rules every zip passes (entries, sizes, a 200:1 ratio, overlapping members, unsafe names,
+  duplicates ignoring case and file/folder clashes, links and special files, encryption, methods).
+- **New error code** `upload_timeout` (408, `auth/errors.json`).
+- **Changed answers**: a file whose first bytes are not a type the route accepts is refused before the rest is read,
+  so it gets the route's type code instead of its size code (a 21 MiB text sent as an epub is 422
+  `epub_unreadable`, not 413); `POST /api/account/restore` answers a body that is not a zip at once with 422
+  `backup_invalid` (it was a token whose stage then turned invalid); the text import refuses a name and a content
+  that disagree (a `.epub` that is not a zip, a zip named `.txt`, a PDF, a pasted zip) with 415
+  `import_unsupported`; zips that break an archive rule are `pack_invalid`, `epub_unreadable`, `backup_invalid` or
+  `backup_too_large` with `archive refused (<reason>)` in the message.
+- Book titles and authors never keep bidi marks, overrides or isolates, and a file name is display metadata only.
+## #310 — storage overview (contract 73)
+
+- **New folder `storage/`** (README, fixture `storage.json`): the twelve categories of the data directory, the
+  database's table groups (`userData`, `packContent`, `searchIndex`, `server`, `free`, `other`), what a user's and a
+  pack's numbers hold (database shares are estimates by row share), the largest items (category, owner and size only),
+  orphans, the scan's phases and the 10-minute freshness.
+- **New routes** (administrators; anonymous 401, non-admin 403; never a token; never cached offline):
+  `GET /api/admin/storage`, `POST /api/admin/storage/refresh`, `GET /api/admin/storage/users?offset=&limit=`,
+  `DELETE /api/admin/storage/users/{id}/ai-audio` (audited `ai_audio_cleared`), `POST
+  /api/admin/storage/backups/prune` (audited `safety_exports_pruned`: every safety export but each user's newest).
+- The audit detail vocabulary gains `bytes`.
+- Nothing stored: the report is kept in the server's memory.
+
+## #150 — vertical text (contract 72)
+
+- **New fixture `reader/vertical.json`** (rule `reader/vertical`): when an epub declares Japanese vertical text (spine
+  `page-progression-direction="rtl"`, or `writing-mode: vertical-rl` on a chapter's root), which direction a book is
+  shown in, the upright (縦中横) digit runs, and the parse of the per-book choice.
+- **Chapters** (`GET /api/library/books/{id}/chapters/{n}`) may carry `vertical: true` (every chapter of a declaring
+  epub); a missing key is false.
+- **Workspace settings**: the `reader` object gains `writingModes` (`{ "<bookId>": "horizontal" | "vertical" }`,
+  at most 500, written one key at a time by merge patch).
+
+## #202 — Wiktionary converter and the character-origin record (contract 71)
+
+- **New contract folder `origins/`** with the fixtures `origins.json` (rule `origins/record`: one line of an origins
+  pack's `origins.jsonl` — `char`, `kind` of eight, optional `components [{char, role, gloss?}]`, `text`; limits;
+  the Wiktionary page link a client shows with every origin) and `convert.json` (rule `origins/convert`: how
+  `server/tools/wiktionary` turns a kaikki.org extract line into a record).
+- **Pack type `origins`, format `origins-jsonl`** are named by the contract; #230 registers them. The generated pack
+  `han-origins-wiktionary` is absent until the owner pins the kaikki.org Chinese extract and runs the tool.
+- The tool also converts any pinned extract to a dictionary pack in the existing `json` format (not bundled).
+- No route, no stored data, no client behaviour yet: Go `internal/origins` reads and writes the record, web
+  `lib/origins/origin.ts` decodes it.
+
+## #308 — search own content (contract 70)
+
+- Renumbered on merge: built as 68; #70 took 68 and #307 69.
+- **New contract folder `search/`** with the fixtures `search/passages.json` (rule `search/passages`: the query rule,
+  the term rule, the snippet, highlights, hits and place of a piece, the limits) and `search/results.json` (rule
+  `search/results`: answers, the links a client makes of them, a snippet cut at its highlights).
+- **New route** `GET /api/search/own?workspace=&q=&source=&limit=&offset=`: the caller's own journal entries, books,
+  notes and own sentences matching the query and its dictionary expansion (kana, pinyin, inflected Japanese);
+  signed-in users, never a token; 404 `workspace_not_found`, 400 `bad_request`. Never cached.
+- **Deletion preview**: the field `searchIndex` (the indexed pieces of the account).
+- Stored data: migration 065 (`search_docs`, the FTS5 table `search_fts`, the queue `search_dirty`, triggers on
+  `journal_entries`, `library_books`, `keyed_rows` and `sentences`); derived, never in a personal export, deleted with
+  the account and the workspace.
+
 ## #307 — translation exercises (contract 69)
 
 - **New folder `translation/`** (README, fixture `translation.json`, rule `translation/translation`): prompt keys

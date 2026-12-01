@@ -24,9 +24,9 @@ function memoryStore(): KeyStore & { data: Record<string, unknown> } {
 	};
 }
 
-function worker(now = { t: 1000 }) {
+function worker(now = { t: 1000 }, enabled: unknown = undefined) {
 	const store = memoryStore();
-	const w = new AddonWorker({ extensionId: ID, store, loadSettings: async () => SETTINGS, now: () => now.t });
+	const w = new AddonWorker({ extensionId: ID, store, loadSettings: async () => SETTINGS, loadEnabled: async () => enabled, now: () => now.t });
 	return { w, store, now };
 }
 
@@ -93,12 +93,23 @@ describe('AddonWorker page settings', () => {
 	it('tells the content script whether the add-on is set up and the trigger, never the token or the server', async () => {
 		const { w } = worker();
 		const answer = await w.handle({ qinqin: 1, type: 'pageSettings' }, CONTENT);
-		expect(answer).toEqual({ qinqin: 1, type: 'pageSettings', configured: true, trigger: 'alt' });
+		expect(answer).toEqual({ qinqin: 1, type: 'pageSettings', configured: true, enabled: true, trigger: 'alt' });
 		expect(JSON.stringify(answer)).not.toContain('qq_fake');
 		expect(JSON.stringify(answer)).not.toContain('qinqin.example');
-		expect(parsePageSettingsMessage(answer)).toEqual({ configured: true, trigger: 'alt' });
+		expect(parsePageSettingsMessage(answer)).toEqual({ configured: true, enabled: true, trigger: 'alt' });
 		expect(parsePageSettingsMessage({ qinqin: 1, type: 'pageSettings', configured: 'yes' })).toBeNull();
-		expect(parsePageSettingsMessage({ qinqin: 1, type: 'pageSettings', configured: false, trigger: 'meta' })).toEqual({ configured: false, trigger: 'shift' });
+		expect(parsePageSettingsMessage({ qinqin: 1, type: 'pageSettings', configured: false, trigger: 'meta' })).toEqual({ configured: false, enabled: true, trigger: 'shift' });
+	});
+
+	it('says whether lookups are switched off (#372); only a stored false is off', async () => {
+		expect(await worker({ t: 1000 }, false).w.handle({ qinqin: 1, type: 'pageSettings' }, CONTENT)).toEqual({
+			qinqin: 1,
+			type: 'pageSettings',
+			configured: true,
+			enabled: false,
+			trigger: 'alt'
+		});
+		expect(await worker({ t: 1000 }, 'junk').w.pageSettings()).toMatchObject({ enabled: true });
 	});
 });
 

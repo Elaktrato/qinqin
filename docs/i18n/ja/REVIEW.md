@@ -524,3 +524,102 @@ agents (R1, R2). Applied:
 - Sources page (second round, two more agents): `sources.fonts.notice` 「この表の漢字フォントパック」「これらのフォントパックは
   いずれも」 (both: 「どれも」 would include the unmodified Latin fonts now in the table), R2's 「分割したうえで、ライセンスの定め
   に従って名前を変えています」 (the licence asks for the renaming, not the slicing). `sources.fonts.readingNotice`: OK by both.
+
+## Storage overview (2026-12-01, #310)
+
+The 67 new keys of the storage overview (`admin.storage.*`, `settings.admin.storage`, two audit actions), read by two
+native-Japanese teacher agents (R1, R2). Applied:
+
+- Agreed by both: `actionError` 「操作に失敗しました。もう一度お試しください。」 (the binding decision), `clearConfirm` with
+  AIキー, `usersHint` names each user's share (R2's 計算した), `pack.local` インポート済み, `files` and `scan.files` with
+  the noun before the counter (ファイル#件, R2; `scan.files` is now a plural over the raw count with 合計{size}),
+  `databaseFiles` 「データベースファイル：{file}、先行書き込みログ（WAL）：{wal}」, `intro` (R2's 使用量の内訳).
+- One reviewer: `backupsHint` (R1: who restores), no さん after a username in `clearConfirm`/`cleared` (R2: admin text,
+  as the audit lines), `scan.failed` (R2's polite form), `pruned` 「古いコピー#件（{size}）を削除しました。」 and `took`
+  「計測に{seconds}秒かかりました。」 (R2).
+- Not applied: R1's ダウンロード用パッケージ (R2 keeps the glossary's ダウンロードパッケージ); R2's アンインストール済み for
+  `pack.notInstalled` (a folder can also be left by a failed install; 未インストール says what is true either way).
+- Glossary: a section 「Storage overview (#310)」.
+
+## Search your own texts (2026-12-01, #308)
+
+The 18 new keys of the own-content search (`search.own.*`, `admin.delete.preview.searchIndex`), read by two
+native-Japanese teacher agents ("Sato", "Nakamura"). Applied (builder's decisions):
+
+- `admin.delete.preview.searchIndex` (Sato must-fix, Nakamura should-fix): 「日記・本・メモ・例文の検索用データ#件」 —
+  自分の read as the administrator's own texts in the admin dialog.
+- `search.own.searching` (both, should-fix): 「自分のテキストを検索中…」 (status lines use 〜中…).
+- `search.own.announce` (both, nit; Sato's form): 「自分のテキストで「{query}」の検索結果が#件見つかりました。」 — the
+  count is results, not occurrences; a full sentence with 。.
+- `search.own.filter` (both, nit; Nakamura's form): 「自分のテキストを種類で絞り込む」.
+- `search.own.hits` (Sato, nit): 「#か所で一致」.
+- `search.own.more`: 「もっと見る」, the wording of the reader's read-next list (both had passed 「さらに表示」).
+- `search.own.untitled` dropped: the journal's own 「無題の日記」 (`journal.untitled`) is used.
+- Glossary: 自分のテキスト, 件 / か所, 例文 for the filter, 〜を検索中….
+- Not applied: Sato's idea of 「自分の日記・本・メモ」 as the heading. テキスト is also the library's word for an
+  imported text, but the section's filters and group headings (日記・本・メモ・例文) say at once what it covers, and one
+  phrase is kept in every string (Nakamura).
+
+## Vertical text (2026-12-01, #150)
+
+The 4 new keys of the reader's writing direction (`reader.display.writing`, `.horizontal`, `.vertical`,
+`.declaredVertical`), read by two native-Japanese teacher agents ("Sato", "Tanaka"). Applied (builder's decisions):
+
+- `reader.display.writing` (both, should-fix): 「文字列の方向」 (Word's term for 横書き／縦書き); 「文字の向き」 reads as rotating
+  single characters (縦中横, sideways Latin).
+- `horizontal`, `vertical`, `declaredVertical` (both): fine; 縦書き without 「（上から下）」.
+- Glossary: a section 「Vertical text (#150)」.
+- Not applied: Sato's nit 「この本は縦書き用に作られています。」 (Tanaka: 組まれています is the natural publishing phrase).
+
+## Upload intake (2026-12-01, #324)
+
+One new key, `apiError.uploadTimeout` (an upload stopped for taking too long), read by two native-Japanese teacher
+agents. Both kept 「アップロードに時間がかかりすぎたため、中止しました。」 (中止, not 中断: nothing resumes). For the
+second sentence one proposed 「通信環境のよい場所でもう一度お試しください。」, the other kept 「より速い回線で…」
+because 「場所」 suggests moving when switching from mobile data to Wi‑Fi is enough. Kept 「より速い回線でもう一度
+お試しください。」 (the builder's decision, for that reason).
+
+## Character origins (2026-12-01, #230)
+
+The 21 new keys of the character origin (`entry.origin.*`, `sources.origins.*`, `sources.error.origins`,
+`packs.type.origins`, `packs.uninstall.origins`), read by two native-Japanese teacher agents (R1, R2). Applied:
+
+- Both: the role labels as the dictionary set 意符 / 音符 / 部品 (R2 should-fix for all three, R1 should-fix for 部品 and
+  nits for the others: a bare 音 reads as 音読み, 部分 is vague); `shownFor` 「別の字体である{char}の字源を表示しています。」
+  (R2's form: the learner must see why another character's origin is shown); `packs.uninstall.origins` starts with
+  このパックの.
+- R1, nit: `parts` 部品, the same word as the role label and the anatomy aid.
+- Decided: `kind.simplified` 「簡略化された字形」 (R1) over 簡体字 (R2's nit, which R2 itself limited to Chinese-only
+  labels): the record is also shown on Japanese kanji. `otherLanguage` 「Wiktionaryの{language}の項目による説明です。」
+  (R2's nit; {language} is the localised language name, 中国語).
+- Kept: the bare category names 象形 / 指事 / 会意 / 形声 / 仮借 / 転注 (both ok; R1 notes school uses 〜文字, but the
+  bare forms read well under 字源).
+- Glossary: the categories, the role set, 別の字体.
+
+## Browser add-on toolbar panel (2026-12-01, #372)
+
+The 21 new keys of the add-on's toolbar panel (`reader.addon.popup.*`), read by two native-Japanese teacher agents
+(R1, R2) with the screen described and the glossary. Applied:
+
+- Agreed by both: `switch` 「辞書引き」 (単語を調べる reads as an action button, not a toggle's name; it pairs with
+  オン／オフ and `hint.off`); `checking` 〜中… (「確認中…」, the glossary's status-line rule); the four hints without
+  「その単語を」 (redundant, and the panel is narrow); `search.hint` names the page that opens (検索ページ, R1's word;
+  R2 検索画面); `unreachable` 「辞書引きにもサーバーへの接続が必要です。」 (the connection is what is missing).
+- R2 only, both backed by the glossary: お使いのサーバー for "your server" (`checking`, `notSetUp.*`, `search.hint`,
+  `unreachable`) and 「設定」で for "in the settings" (the panel's Settings button); `unreachable` 一覧 for "listed".
+- Both flagged the English of `unreachable` as indirect: it now says lookups won't work until the server can be
+  reached; the Japanese they proposed already says so.
+- Not applied: R2's question whether `notSetUp.missing` should ask to choose a workspace (it stays: the panel shows
+  this state also when the token has no workspace, and the options page saves only with a workspace).
+- Glossary: a section 「Browser add-on toolbar panel (#372)」.
+
+## Vertical Japanese in the photo import (2026-12-01, #152)
+
+The 3 new keys `journal.photo.vertical`, `journal.photo.verticalNote`, `journal.photo.verticalMissing` and the changed
+`journal.credit.tesseract` (adds `jpn_vert`), read by two native-Japanese teacher agents (A, B). Both: OK for
+`journal.photo.vertical` (縦書きの日本語) and the credit. Applied (builder's decisions):
+
+- `journal.photo.verticalNote` (both: 選びます fits picking an option, not a checkbox): 「…読み取るときにチェックを入れます。」
+  (B's form; A suggested 使います). Kept 「上から下へ、右から左へ」 (B: fine; A would drop the first へ).
+- `journal.photo.verticalMissing` (both: 「縦書きの日本語のモデル」 stacks の): 「縦書き日本語用のモデルがありません。」 (B's form;
+  A suggested 縦書き日本語のモデル).

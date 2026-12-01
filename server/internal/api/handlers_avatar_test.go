@@ -171,7 +171,7 @@ func TestAvatarUploadServesACleanSquare(t *testing.T) {
 		resp := doJSON(t, http.MethodGet, e.url, url+query, e.root, nil)
 		h := resp.Header
 		if resp.StatusCode != 200 || h.Get("Content-Type") != "image/jpeg" || h.Get("Cache-Control") != "private, no-cache" ||
-			h.Get("X-Content-Type-Options") != "nosniff" || h.Get("ETag") == "" {
+			h.Get("X-Content-Type-Options") != "nosniff" || h.Get("ETag") == "" || h.Get("Content-Security-Policy") != fileCSP {
 			t.Fatalf("GET %d: %d %v", size, resp.StatusCode, h)
 		}
 		b, _ := io.ReadAll(resp.Body)

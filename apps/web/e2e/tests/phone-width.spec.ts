@@ -8,10 +8,13 @@
 // Yomitan dictionary's structured content are checked in yomitan.spec.ts, on
 // its own server (#299).
 
+import { readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import type { Page } from '@playwright/test';
 import { expect, test } from '../support/fixtures';
 import { PHONE, expectNoSidewaysScroll, sidewaysOverflow } from '../support/layout';
-import { addBook, addCards, putRow } from '../support/study';
+import { addBook, addBookChapters, addCards, putRow } from '../support/study';
 import { ulid } from '../support/api';
 import { interfaceLang, msg, msgPattern } from '../support/messages';
 import { fakeVoice } from '../support/voice';
@@ -23,7 +26,7 @@ test.describe.configure({ timeout: 120_000 });
 /** The learner's Settings tabs (lib/settings/tabs.ts; Data and Admin are the administrator's). */
 const LEARNER_TABS = ['workspaces', 'layout', 'appearance', 'study', 'keyboard', 'features', 'notifications', 'ai', 'account'];
 /** The Admin tab's sections (ADMIN_SECTIONS in lib/settings/tabs.ts). */
-const ADMIN_SECTIONS = ['users', 'invites', 'email', 'security', 'backup', 'updates'];
+const ADMIN_SECTIONS = ['users', 'invites', 'email', 'security', 'backup', 'storage', 'updates'];
 
 /** A run of 120 characters with no break opportunity. */
 const LONG = 'x'.repeat(120);
@@ -54,6 +57,14 @@ test('every main page fits a 360 px phone', async ({ page, learner }) => {
 	await addCards(learner, 'zh', [{ kind: 'vocab', written: '你好', reviewedDaysAgo: 2 }]);
 	const bookId = await addBook(learner, 'ja', '学校の本', ['私は学校に行きます。', '水を飲みます。']);
 	const entry = await learner.entryId('ja', '学校');
+	// Japanese vertical text (#150): the column scrolls sideways inside the page, the page never does.
+	const verticalBook = await addBookChapters(
+		learner,
+		'ja',
+		'縦の本',
+		[Array.from({ length: 20 }, (_, i) => `第${i + 1}章、私は学校に行きます。ABC 2026年。`)],
+		{ rtl: true }
+	);
 
 	const paths = [
 		'/',
@@ -66,6 +77,7 @@ test('every main page fits a 360 px phone', async ({ page, learner }) => {
 		`/reader/book/${bookId}/0`,
 		// A saved sentence's link (#280): the reader opened at a word.
 		`/reader/book/${bookId}/0?at=1:0-1`,
+		`/reader/book/${verticalBook}/0`,
 		'/reader/sources',
 		'/search',
 		`/search?q=${encodeURIComponent('学校')}`,
@@ -101,6 +113,33 @@ test('every main page fits a 360 px phone', async ({ page, learner }) => {
 		...LEARNER_TABS.map((tab) => `/settings?tab=${tab}`)
 	];
 	for (const path of paths) await check(page, path);
+});
+
+test('the search in your own texts fits a 360 px phone: a long title, a long snippet, the filter (#308)', async ({ page, learner }) => {
+	const ws = learner.workspaces.ja;
+	await page.addInitScript((id) => localStorage.setItem('qinqin.workspace', String(id)), ws);
+	const long = '長い長い長い文章'.repeat(20);
+	await learner.api.call('PUT', `/api/journal/entries/p1?workspace=${ws}`, {
+		date: '2026-11-30',
+		title: `${LONG}題名`,
+		text: `${long}学校に行きます。${long}`,
+		source: 'typed'
+	});
+	await addBook(learner, 'ja', `${LONG}の本`, [`${long}学校${long}`]);
+	const path = `/search?q=${encodeURIComponent('学校')}`;
+	await check(page, path);
+	await expect(page.getByTestId('own-results').locator('mark').first()).toBeVisible();
+	await expectNoSidewaysScroll(page, `${path} own results`);
+});
+
+test('a character origin fits a 360 px phone: a long gloss and a long word in its text (#230)', async ({ page, learner }) => {
+	const id = await learner.entryId('zh', '好');
+	const path = `/entry/${id}`;
+	await check(page, path);
+	const origin = page.getByTestId('origin');
+	await expect(origin).toBeVisible();
+	await expect(origin.getByRole('link', { name: 'Wiktionary' })).toHaveAttribute('href', 'https://en.wiktionary.org/wiki/%E5%A5%BD#Chinese');
+	await expectNoSidewaysScroll(page, `${path} origin`);
 });
 
 test('the tone-pair drill fits a 360 px phone (#180)', async ({ page, learner }) => {
@@ -441,6 +480,24 @@ test('a reviewed journal entry and a conversation with follow-up questions fit a
 		await expectNoSidewaysScroll(page, `/journal/e/${id} (correction sheet)`);
 	});
 	await check(page, `/journal/talk/${c.id}`);
+});
+
+test('the journal photo import with the vertical Japanese choice fits a 360 px phone (#152)', async ({ page, learner }) => {
+	await page.addInitScript((id) => localStorage.setItem('qinqin.workspace', String(id)), learner.workspaces.ja);
+	// The e2e server may or may not find a Tesseract with jpn_vert: the choice is stubbed as installed.
+	await page.route(/\/api\/journal\/capabilities\?/, async (route) => {
+		const response = await route.fetch();
+		const caps = (await response.json()) as { ocr: Record<string, unknown> };
+		await route.fulfill({ response, json: { ...caps, ocr: { ...caps.ocr, available: true, languageReady: true, verticalReady: true } } });
+	});
+	await open(page, '/journal/photo');
+	const photo = readFileSync(join(dirname(fileURLToPath(import.meta.url)), '../../../../server/internal/journal/testdata/vertical-ja.jpg'));
+	await page.getByLabel(msg('journal.photo.choose')).setInputFiles({ name: 'page.jpg', mimeType: 'image/jpeg', buffer: photo });
+	await expect(page.getByRole('checkbox', { name: msg('journal.photo.vertical') })).toBeVisible();
+	await expectNoSidewaysScroll(page, '/journal/photo (vertical Japanese choice)');
+	// Leave nothing behind for the next test: discard the uploaded draft.
+	page.once('dialog', (d) => void d.accept());
+	await page.getByRole('button', { name: msg('journal.photo.discardPhoto') }).click();
 });
 
 test.describe('signed out', () => {

@@ -158,3 +158,75 @@ func TestTesseractRecognizesFixture(t *testing.T) {
 		t.Fatalf("read %q, want it to contain QINQIN", got)
 	}
 }
+
+func TestOCRModels(t *testing.T) {
+	for _, c := range []struct{ lang, layout, want string }{
+		{"ja", "", "jpn"},
+		{"ja", "horizontal", "jpn"},
+		{"ja", "vertical", "jpn_vert"},
+		{"zh", "", "chi_sim+chi_tra"},
+		{"zh", "vertical", ""},
+		{"es", "vertical", ""},
+		{"ko", "", ""},
+		{"ja", "diagonal", ""},
+	} {
+		if got := OCRModels(c.lang, c.layout); got != c.want {
+			t.Errorf("OCRModels(%q, %q) = %q, want %q", c.lang, c.layout, got, c.want)
+		}
+	}
+}
+
+func TestValidLayout(t *testing.T) {
+	for _, c := range []struct {
+		lang, layout string
+		ok           bool
+	}{
+		{"ja", "", true}, {"zh", "", true}, {"ko", "horizontal", true},
+		{"ja", "vertical", true}, {"zh", "vertical", false}, {"es", "vertical", false},
+		{"ja", "Vertical", false}, {"ja", "auto", false},
+	} {
+		if got := ValidLayout(c.lang, c.layout); got != c.ok {
+			t.Errorf("ValidLayout(%q, %q) = %v, want %v", c.lang, c.layout, got, c.ok)
+		}
+	}
+}
+
+// TestTesseractReadsVertical reads the committed vertical fixture with the
+// jpn_vert model, the way a vertical offline read runs (#152). CI installs
+// tesseract-ocr-jpn-vert; with QINQIN_REQUIRE_TESSERACT=1 a missing model fails.
+func TestTesseractReadsVertical(t *testing.T) {
+	path, err := exec.LookPath("tesseract")
+	if err != nil {
+		if os.Getenv("QINQIN_REQUIRE_TESSERACT") == "1" {
+			t.Fatal("QINQIN_REQUIRE_TESSERACT=1 but tesseract is not installed")
+		}
+		t.Skip("tesseract not installed")
+	}
+	tess := DetectTesseract(context.Background(), path)
+	models := OCRModels("ja", "vertical")
+	if !tess.HasLanguages(models) {
+		if os.Getenv("QINQIN_REQUIRE_TESSERACT") == "1" {
+			t.Fatalf("QINQIN_REQUIRE_TESSERACT=1 but tesseract has no %s model", models)
+		}
+		t.Skipf("tesseract has no %s model", models)
+	}
+	img, err := os.ReadFile(filepath.Join("testdata", "vertical-ja.jpg"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	got, err := tess.Recognize(context.Background(), img, models)
+	if err != nil {
+		t.Fatal(err)
+	}
+	// One line per column, right to left.
+	want := []string{"きょうは雨でした。", "あしたは晴れると", "いいです。"}
+	lines := strings.Split(got, "\n")
+	if len(lines) != len(want) {
+		t.Fatalf("read %q, want the lines %q", got, want)
+	}
+	for i := range want {
+		if strings.TrimSpace(lines[i]) != want[i] {
+			t.Errorf("line %d = %q, want %q (all: %q)", i+1, lines[i], want[i], got)
+		}
+	}
+}
