@@ -637,6 +637,7 @@
 	"apiError.unresolvedEntries": "Die Sicherung verweist auf Wörter, die dieser Server nicht hat. Bestätige, dass sie wegfallen, um fortzufahren.",
 	"apiError.unsupportedImage": "Wähle ein Foto im Format JPEG, PNG oder WebP.",
 	"apiError.unsupportedMediaType": "Sende die Sicherungsdatei als application/zip.",
+	"apiError.uploadTimeout": "Der Upload hat zu lange gedauert und wurde abgebrochen. Versuch es mit einer schnelleren Verbindung noch einmal.",
 	"apiError.urlBlocked": "Diese Webadresse kann nicht abgerufen werden. Gib eine öffentliche Adresse ein, die mit http:// oder https:// beginnt.",
 	"apiError.usernameTaken": "Dieser Benutzername ist bereits vergeben.",
 	"apiError.weakPassword": "Dieses Passwort ist nicht erlaubt: Verwende 10 bis 256 Zeichen und nicht deinen Benutzernamen.",

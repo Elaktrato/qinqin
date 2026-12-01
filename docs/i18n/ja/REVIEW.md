@@ -470,3 +470,11 @@ native-Japanese teacher agents ("Sato", "Tanaka"). Applied (orchestrator's decis
 - `apiError.noSpeech` (both): 「…に対応していません」. `voice`: 「声の種類」. `choose`: 「プロバイダーを選択…」.
   `noKey`, `openAi` (Sato): 「設定 → AI」.
 - Not applied: Sato's 「試聴」 for Listen (「試聴する」 kept); Tanaka's lede and storage variants (Sato's chosen).
+
+## Upload intake (2026-12-01, #324)
+
+One new key, `apiError.uploadTimeout` (an upload stopped for taking too long), read by two native-Japanese teacher
+agents. Both kept 「アップロードに時間がかかりすぎたため、中止しました。」 (中止, not 中断: nothing resumes). For the
+second sentence one proposed 「通信環境のよい場所でもう一度お試しください。」, the other kept 「より速い回線で…」
+because 「場所」 suggests moving when switching from mobile data to Wi‑Fi is enough. Kept 「より速い回線でもう一度
+お試しください。」 (the builder's decision, for that reason).

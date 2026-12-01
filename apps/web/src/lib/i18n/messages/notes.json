@@ -23,6 +23,7 @@
 	"apiError.exportTooLarge": "Error export_too_large (#141): past a limit of the card export (500,000 reviews, a 256 MiB Anki file). Names the dialog's one switch for schedule and history (flashcards.browse.export.scheduling).",
 	"apiError.importEncoding": "Encoding = the character encoding of a text file (UTF-8, Shift_JIS, GB18030…).",
 	"apiError.unknown": "Shown for an error code this app version does not know yet; {code} is the technical code (e.g. sync_page_invalid).",
+	"apiError.uploadTimeout": "Error upload_timeout (#324): an upload (a pack, a book, a text, a photo, a profile picture, a backup) sent nothing for 60 seconds or ran past its time limit (2 to 30 minutes), and the server stopped it. Nothing was stored. Connection = the network link of the device.",
 	"app.home.greeting.morning": "The home page's heading before noon (device clock); afternoon until 18:00, evening after.",
 	"app.name": "The product name, shown last in every page title (\"Stats · qinqin\"). Keep it as is unless the product has an established name in the language.",
 	"app.shortcuts.action.choice": "{n} is 1 to 5, the number of an answer choice.",

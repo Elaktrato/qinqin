@@ -637,6 +637,7 @@
 	"apiError.unresolvedEntries": "バックアップには、このサーバーにない単語が含まれています。続けるには、それらの除外に同意してください。",
 	"apiError.unsupportedImage": "JPEG、PNG、WebPのいずれかの写真を選んでください。",
 	"apiError.unsupportedMediaType": "バックアップファイルはapplication/zipとして送信してください。",
+	"apiError.uploadTimeout": "アップロードに時間がかかりすぎたため、中止しました。より速い回線でもう一度お試しください。",
 	"apiError.urlBlocked": "このWebアドレスのページは取得できません。http://またはhttps://で始まる、公開されているアドレスを入力してください。",
 	"apiError.usernameTaken": "そのユーザー名はすでに使われています。",
 	"apiError.weakPassword": "このパスワードは使えません。10〜256文字で、ユーザー名とは違うものにしてください。",
