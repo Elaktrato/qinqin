@@ -17,7 +17,7 @@ import (
 )
 
 // sampleFiles reads the sample archive (everything but the manifest).
-func sampleFiles(t *testing.T) map[string][]byte {
+func sampleFiles(t testing.TB) map[string][]byte {
 	t.Helper()
 	out := map[string][]byte{}
 	err := filepath.Walk(sampleDir, func(p string, info os.FileInfo, err error) error {
@@ -49,7 +49,7 @@ type zopts struct {
 }
 
 // writeZip writes files plus a manifest that matches them (unless edited).
-func writeZip(t *testing.T, files map[string][]byte, o zopts) string {
+func writeZip(t testing.TB, files map[string][]byte, o zopts) string {
 	t.Helper()
 	var buf bytes.Buffer
 	zw := zip.NewWriter(&buf)

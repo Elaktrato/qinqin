@@ -20,7 +20,7 @@ func strictDecode(t *testing.T, raw []byte, v any) {
 	}
 }
 
-func readSample(t *testing.T, name string) []byte {
+func readSample(t testing.TB, name string) []byte {
 	t.Helper()
 	b, err := os.ReadFile(filepath.Join(sampleDir, filepath.FromSlash(name)))
 	if err != nil {
