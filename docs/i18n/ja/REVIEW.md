@@ -644,3 +644,11 @@ The 3 new keys `journal.photo.vertical`, `journal.photo.verticalNote`, `journal.
   (B's form; A suggested 使います). Kept 「上から下へ、右から左へ」 (B: fine; A would drop the first へ).
 - `journal.photo.verticalMissing` (both: 「縦書きの日本語のモデル」 stacks の): 「縦書き日本語用のモデルがありません。」 (B's form;
   A suggested 縦書き日本語のモデル).
+
+## An address in use on another account (2026-12-01, #325)
+
+The changed `apiError.emailTaken` ("That email address is already in use on another account. Use a different
+address."; it now shows when the code for a new address is entered, and to administrators), read by two native-Japanese
+teacher agents (R1, R2) with both screens described and the glossary. Both: the draft is OK as it is, natural
+です/ます, アカウント per the glossary, no あなた. Applied unchanged:
+「そのメールアドレスはすでにほかのアカウントで使われています。別のアドレスを使ってください。」

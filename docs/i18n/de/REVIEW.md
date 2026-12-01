@@ -650,3 +650,11 @@ decisions):
   „die Seite“).
 - `journal.credit.tesseract` (both; B optional): „…; es wird nichts weitergegeben.“ instead of the word-for-word
   „nichts wird irgendwohin gesendet“.
+
+## An address in use on another account (2026-12-01, #325)
+
+The changed `apiError.emailTaken` ("That email address is already in use on another account. Use a different
+address."; it now shows when the code for a new address is entered, and to administrators), read by two native-German
+teacher agents (R1, R2) with both screens described and the glossary. Both: the draft is OK. Applied R1's polish:
+„Diese E-Mail-Adresse wird bereits von einem anderen Konto verwendet. Gib eine andere Adresse ein.“ („bereits“ as in
+the old string; „Gib … ein“ names the action in both forms, where R2 kept „Nimm“).

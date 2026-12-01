@@ -32,9 +32,9 @@ func TestAccountEmailFollowsThePolicy(t *testing.T) {
 	if me.Email == nil || *me.Email != "b@example.org" || me.EmailVerified {
 		t.Errorf("me = %+v, want the address, unverified", me)
 	}
-	// someone else's address
-	if st, e := put(owner, map[string]any{"email": "B@Example.org", "currentPassword": "secret-pass-owner"}); st != 409 || e.Error != "email_taken" {
-		t.Errorf("taken = %d %s", st, e.Error)
+	// someone else's address is not told (#325): it is stored unverified
+	if st, e := put(owner, map[string]any{"email": "B@Example.org", "currentPassword": "secret-pass-owner"}); st != 200 {
+		t.Errorf("in use elsewhere = %d %s, want 200", st, e.Error)
 	}
 	// probing: a wrong or missing password never reveals a taken address
 	if st, e := put(owner, map[string]any{"email": "b@example.org", "currentPassword": "wrong-password-x"}); st != 403 || e.Error != "wrong_password" {

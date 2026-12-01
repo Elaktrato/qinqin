@@ -208,8 +208,10 @@ func TestRegistrationEmailPolicy(t *testing.T) {
 	if st, code := reg("mailer1", "Mixed.Case@Example.org"); st != 201 {
 		t.Errorf("required with = %d %s", st, code)
 	}
-	if st, code := reg("mailer2", "mixed.case@example.ORG"); st != 409 || code != "email_taken" {
-		t.Errorf("taken (case-insensitive) = %d %s", st, code)
+	// An address another account uses is not told (#325): it is stored
+	// unverified and belongs to whoever proves it.
+	if st, code := reg("mailer2", "mixed.case@example.ORG"); st != 201 {
+		t.Errorf("in use elsewhere = %d %s, want 201", st, code)
 	}
 	setAuthSetting(t, sqlDB, "email_policy", "optional")
 	if st, code := reg("mailer3", nil); st != 201 {

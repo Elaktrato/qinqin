@@ -671,7 +671,7 @@
 	"apiError.emailDisabled": "This instance does not use email addresses.",
 	"apiError.emailLoginUnavailable": "Signing in with an emailed code is not turned on here.",
 	"apiError.emailRequired": "An email address is required.",
-	"apiError.emailTaken": "That email address is already in use.",
+	"apiError.emailTaken": "That email address is already in use on another account. Use a different address.",
 	"apiError.emailUnverified": "Confirm your email address first. Addresses must also be in use on this server.",
 	"apiError.empty": "There is no text to work with yet.",
 	"apiError.endpointBlocked": "That address is not allowed.",

@@ -54,7 +54,7 @@ The picture shows on the account button of the top bar and the phone bar, in the
 
 ## Email address
 
-If the server's email policy is `optional` or `required`, set or change your address in Settings, Account. Changing it needs your password and, if you have one, an authenticator code; it cancels open reset links and notifies the old address. With email policy `off` (the default) no address is asked for or shown.
+If the server's email policy is `optional` or `required`, set or change your address in Settings, Account. Changing it needs your password and, if you have one, an authenticator code; it cancels open reset links and notifies the old address. A new address is unconfirmed until you enter the code mailed to it. An address belongs to the account that confirms it: neither registering nor changing your address tells you whether someone else uses it, so nobody can find out who has an account by trying addresses. If another account has already confirmed the address, entering the code says so, and you choose a different one. Reset links and sign-in codes only go to a confirmed address. With email policy `off` (the default) no address is asked for or shown.
 
 ## Mails in your language
 
