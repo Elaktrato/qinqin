@@ -555,3 +555,23 @@ The 4 new keys of the reader's writing direction (`reader.display.writing`, `.ho
   visible after switching to Waagerecht; „im Original“ keeps it true and says why vertical was chosen.
 - `writing`, `horizontal`, `vertical` (both): fine as they are; the pair Waagerecht/Senkrecht kept.
 - Glossary: a section „Vertical text (#150)“.
+
+## Passkeys (2026-12-01, #156)
+
+The 51 new keys of passkeys (`account.passkeys.*`, `account.mfa.statePasskey`, `auth.signIn.passkey*`,
+`auth.mfa.*Passkey*`, `admin.*.passkeys`, `apiError.passkey*`, `apiError.confirmationInvalid`), read by two
+native-German teacher agents (A, B) with `claude -p --effort high`. Applied (builder's decisions):
+
+- Both agreed: „unterstützt keine Passkeys“ (the Chrome/Android/Windows wording); the admin hints as „Für Passkeys …
+  Wende dich an einen Admin.“ (no sentence starting with „Bitte einen Admin“); `defaultName` „{browser} ({platform})“
+  (no one preposition fits „auf dem iPhone“ / „unter Linux“); „den Passkey“ instead of „ihn“ in `removeConfirm`; the
+  glossary limit pattern „bereits die Höchstzahl von 20 Passkeys erreicht“; `confirmFailed` with „ließ sich nicht“;
+  never „nimm dein Passwort“ but „verwende dein Passwort“; one biometric trio „Fingerabdruck, Gesichtserkennung oder
+  (Geräte-)PIN“, never bare „Gesicht“.
+- One reviewer, taken: `adding` „Warten auf dein Gerät…“ (B: a status line, no imperative); `statePasskey` „per
+  Passkey“ (A); `passkeyExpired` „von vorn“ (A); `passkeyInvalid` „angenommen“ (A); `passkeyExists` „Diesen Passkey
+  hast du schon hinzugefügt.“ (A: one verb, hinzufügen); `passkeyRejected` as an instruction (B); `passkeyIntro`
+  „verlangt dazu …“ (A).
+- From the Japanese review: „On this device only“ was wrong when the list is read on another device; English is now
+  „On one device only“, German „Nur auf einem Gerät“.
+- Glossary proposal (not yet added): der Passkey / die Passkeys, synchronisiert, Passwortmanager, Gesichtserkennung.

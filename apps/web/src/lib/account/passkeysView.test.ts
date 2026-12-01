@@ -35,7 +35,7 @@ describe('passkeyRows', () => {
 		expect(rows[0]).toMatchObject({ id: 1, name: 'Laptop', kind: 'Synced passkey', lastUsed: 'Last used 1 hour ago' });
 		expect(rows[0].created).toMatch(/1 December 2026/);
 		const never = passkeyRows([{ ...list.passkeys[0], lastUsedAt: null, backedUp: false }], new Date(), 'UTC');
-		expect(never[0]).toMatchObject({ kind: 'On this device only', lastUsed: 'Not used yet' });
+		expect(never[0]).toMatchObject({ kind: 'On one device only', lastUsed: 'Not used yet' });
 	});
 });
 

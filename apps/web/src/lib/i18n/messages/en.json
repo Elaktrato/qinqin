@@ -117,7 +117,7 @@
 	"account.passkeys.defaultNameBare": "Passkey",
 	"account.passkeys.failed": "That did not work. Try again.",
 	"account.passkeys.intro": "A passkey signs you in with your fingerprint, face or device PIN instead of your password. It also counts as the second step of two-step sign-in.",
-	"account.passkeys.kind.device": "On this device only",
+	"account.passkeys.kind.device": "On one device only",
 	"account.passkeys.kind.synced": "Synced passkey",
 	"account.passkeys.lastUsed": "Last used {when}",
 	"account.passkeys.limit": "You have the most passkeys allowed (20). Remove one to add another.",
