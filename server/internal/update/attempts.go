@@ -262,3 +262,17 @@ func ListAttempts(ctx context.Context, db *sql.DB, limit int) ([]Attempt, error)
 	}
 	return out, rows.Err()
 }
+
+// LastServerBackup is when the newest server backup that held the database
+// was made, from the audit log's server_backup_created records (zero: none).
+// Records from before their db key count: those backups held the database
+// unless the administrator narrowed them, which was not recorded.
+func LastServerBackup(ctx context.Context, db *sql.DB) (time.Time, error) {
+	var at sql.NullString
+	err := db.QueryRowContext(ctx, `SELECT MAX(at) FROM auth_audit WHERE action = 'server_backup_created'
+		AND COALESCE(json_extract(detail, '$.db'), 1) = 1`).Scan(&at)
+	if err != nil || !at.Valid {
+		return time.Time{}, err
+	}
+	return time.Parse(time.RFC3339, at.String)
+}

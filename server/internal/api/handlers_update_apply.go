@@ -3,7 +3,6 @@ package api
 import (
 	"context"
 	"crypto/rand"
-	"database/sql"
 	"encoding/hex"
 	"errors"
 	"log"
@@ -91,26 +90,12 @@ func (s *server) providerConfig() update.ProviderConfig {
 	return s.apply.provider.Config()
 }
 
-// lastServerBackup is the default BackupClock: the newest
-// server_backup_created audit record that held the database (records from
-// before the db key count: those backups held it unless narrowed).
-func lastServerBackup(db *sql.DB) BackupClock {
-	return func(ctx context.Context) (time.Time, error) {
-		var at sql.NullString
-		err := db.QueryRowContext(ctx, `SELECT MAX(at) FROM auth_audit WHERE action = 'server_backup_created'
-			AND COALESCE(json_extract(detail, '$.db'), 1) = 1`).Scan(&at)
-		if err != nil || !at.Valid {
-			return time.Time{}, err
-		}
-		return time.Parse(time.RFC3339, at.String)
-	}
-}
-
 func (s *server) backupClock() BackupClock {
 	if s.apply.backups != nil {
 		return s.apply.backups
 	}
-	return lastServerBackup(s.db)
+	db := s.db
+	return func(ctx context.Context) (time.Time, error) { return update.LastServerBackup(ctx, db) }
 }
 
 type backupView struct {

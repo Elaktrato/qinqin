@@ -168,3 +168,18 @@ func TestSkippedBackupIsRecorded(t *testing.T) {
 		t.Errorf("audit %s", auditActions(t, db))
 	}
 }
+
+func TestLastServerBackupCountsOnlyDatabaseBackups(t *testing.T) {
+	ctx := context.Background()
+	db := dbtest.Open(t)
+	if at, err := LastServerBackup(ctx, db); err != nil || !at.IsZero() {
+		t.Fatalf("none: %v %v", at, err)
+	}
+	db.Exec(`INSERT INTO auth_audit (at, action, detail) VALUES ('2026-11-01T10:00:00Z', 'server_backup_created', '{"count":4}')`)
+	db.Exec(`INSERT INTO auth_audit (at, action, detail) VALUES ('2026-11-02T10:00:00Z', 'server_backup_created', '{"count":4,"db":true}')`)
+	db.Exec(`INSERT INTO auth_audit (at, action, detail) VALUES ('2026-11-03T10:00:00Z', 'server_backup_created', '{"count":1,"db":false}')`)
+	at, err := LastServerBackup(ctx, db)
+	if err != nil || !at.Equal(time.Date(2026, 11, 2, 10, 0, 0, 0, time.UTC)) {
+		t.Errorf("newest database backup = %v, %v", at, err)
+	}
+}
