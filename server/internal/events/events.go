@@ -27,8 +27,10 @@ func ValidID(id string) bool {
 }
 
 // Append inserts evts as new study_events rows inside one transaction,
-// counting rows whose id already exists as duplicates — a retried batch
-// is never an error. It returns how many events were stored and how
+// counting rows whose id already exists for the same user as duplicates — a
+// retried batch is never an error. Event ids are one key space for the whole
+// server: an id another user's event already holds stores nothing and is
+// counted as accepted, so the answer never confirms someone else's id (#323). It returns how many events were stored and how
 // many were duplicates. Events are immutable: nothing here updates them,
 // and only DeleteLookups deletes (the "lookup" type, for privacy). Callers validate that each event's WorkspaceID belongs
 // to its UserID; Append trusts its inputs.
@@ -56,11 +58,17 @@ func Append(ctx context.Context, sqlDB *sql.DB, evts []model.StudyEvent) (accept
 		if err != nil {
 			return 0, 0, fmt.Errorf("append study event %s: %w", ev.ID, err)
 		}
-		if n > 0 {
-			accepted++
-		} else {
-			duplicates++
+		if n == 0 {
+			var owner int64
+			if err := tx.QueryRowContext(ctx, `SELECT user_id FROM study_events WHERE id = ?`, ev.ID).Scan(&owner); err != nil {
+				return 0, 0, fmt.Errorf("append study event %s: %w", ev.ID, err)
+			}
+			if owner == ev.UserID {
+				duplicates++
+				continue
+			}
 		}
+		accepted++
 	}
 	if err := tx.Commit(); err != nil {
 		return 0, 0, fmt.Errorf("append study events: %w", err)
