@@ -1,9 +1,11 @@
 package api_test
 
 import (
+	"fmt"
 	"os"
 	"testing"
 
+	"qinqin/internal/api"
 	"qinqin/internal/auth"
 )
 
@@ -15,5 +17,12 @@ import (
 // the real parameters, and the auth package's own tests run on them.
 func TestMain(m *testing.M) {
 	auth.SetHashCostForTests(64, 1)
-	os.Exit(m.Run())
+	code := m.Run()
+	// #329: a social route answered without the interaction check
+	// (safety.CanInteract) anywhere in the package's tests fails the run.
+	if n := api.SocialGuardTrips(); n > 0 && code == 0 {
+		fmt.Fprintf(os.Stderr, "FAIL: %d social answers skipped the interaction check (api/safety_social.go)\n", n)
+		code = 1
+	}
+	os.Exit(code)
 }

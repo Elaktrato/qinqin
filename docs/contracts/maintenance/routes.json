@@ -162,6 +162,10 @@
 			"class": "write"
 		},
 		{
+			"pattern": "DELETE /api/safety/blocks/{userId}",
+			"class": "write"
+		},
+		{
 			"pattern": "DELETE /api/themes/own/{id}",
 			"class": "write"
 		},
@@ -259,6 +263,10 @@
 		},
 		{
 			"pattern": "GET /api/admin/permissions",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/admin/reports",
 			"class": "read"
 		},
 		{
@@ -462,6 +470,10 @@
 			"class": "read"
 		},
 		{
+			"pattern": "GET /api/groups/{id}/reports",
+			"class": "read"
+		},
+		{
 			"pattern": "GET /api/image-packs",
 			"class": "read"
 		},
@@ -611,6 +623,14 @@
 		},
 		{
 			"pattern": "GET /api/rows/{key}",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/safety/blocks",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/safety/warnings",
 			"class": "read"
 		},
 		{
@@ -878,6 +898,10 @@
 			"class": "write"
 		},
 		{
+			"pattern": "POST /api/admin/reports/{id}/actions",
+			"class": "allow"
+		},
+		{
 			"pattern": "POST /api/admin/settings/smtp/test",
 			"class": "write"
 		},
@@ -1078,6 +1102,10 @@
 			"class": "write"
 		},
 		{
+			"pattern": "POST /api/groups/{id}/reports/{reportId}/actions",
+			"class": "write"
+		},
+		{
 			"pattern": "POST /api/images/reports",
 			"class": "write"
 		},
@@ -1151,6 +1179,18 @@
 		},
 		{
 			"pattern": "POST /api/reminders/unsubscribe",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/safety/blocks",
+			"class": "allow"
+		},
+		{
+			"pattern": "POST /api/safety/reports",
+			"class": "allow"
+		},
+		{
+			"pattern": "POST /api/safety/warnings/{id}/seen",
 			"class": "write"
 		},
 		{

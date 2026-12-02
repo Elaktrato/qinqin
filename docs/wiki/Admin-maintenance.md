@@ -34,7 +34,8 @@ The expected end is information only (the banner shows it, and refused requests 
   maintenance ends; the app sends them as soon as it notices the end.
 - **Administrators** sign in (password or passkey) and use the admin pages. Other people who are signed in stay
   signed in and can read; nobody else can sign in until maintenance ends.
-- **Signing out** and revoking sessions and access tokens (a stolen credential never waits).
+- **Signing out** and revoking sessions and access tokens (a stolen credential never waits); blocking someone,
+  reporting harm and an administrator's moderation action (protection never waits).
 - **Maintenance work**: applying an update ([Updates](Admin-updates)), re-seeding the packs, server backups,
   off-site backups and their restore test, the health repairs ([Health](Admin-health)), the storage rescan.
 - Scheduled off-site backups, the mail queue and the search index.

@@ -23,6 +23,8 @@
 	import GroupInvites from './GroupInvites.svelte';
 	import AnnouncementsManager from '$lib/announcements/AnnouncementsManager.svelte';
 	import GroupPermissionsNarrow from './GroupPermissionsNarrow.svelte';
+	import PersonSafety from '$lib/safety/PersonSafety.svelte';
+	import ReportsQueue from '$lib/safety/ReportsQueue.svelte';
 	import { adminNames, groupCan, leaveOffered, removable, roleLabel, standingOf, statusLabel } from './rules';
 
 	let { id, onname }: { id: number; onname?: (name: string) => void } = $props();
@@ -142,6 +144,14 @@
 		<p class="muted">{t('groups.memberCount', { count: group.memberCount })}</p>
 		{#if group.admins.length > 0}
 			<p class="muted">{t('groups.admins', { names: adminNames(group.admins) })}</p>
+			{#if !isGroupAdmin}
+				<!-- #329: report or block a group admin of this group (the people a member can see). -->
+				<ul class="rows people" aria-label={t('safety.person.groupAdmins')}>
+					{#each group.admins.filter((a) => a.id !== app.auth.user?.id) as a (a.id)}
+						<li><span class="name">{a.name}</span><PersonSafety userId={a.id} name={a.name} groupId={standing === 'pending' ? undefined : id} /></li>
+					{/each}
+				</ul>
+			{/if}
 		{:else}
 			<p class="muted">{t('groups.noAdmins')}</p>
 		{/if}
@@ -187,6 +197,9 @@
 									onclick={() => remove(m)}>{m.status === 'pending' ? t('groups.members.withdraw') : t('groups.members.remove')}</Button
 								>
 							{/if}
+							{#if m.id !== app.auth.user?.id}
+								<PersonSafety userId={m.id} name={m.username} groupId={m.status === 'active' ? id : undefined} />
+							{/if}
 						</li>
 					{/each}
 				</ul>
@@ -196,6 +209,8 @@
 			<AnnouncementsManager scope={{ kind: 'group', groupId: id }} />
 
 			<GroupPermissionsNarrow groupId={id} />
+
+			<ReportsQueue scope={{ kind: 'group', groupId: id }} />
 		{/if}
 
 		{#if standing !== 'pending' && leaveOffered(standing, group.locked)}
@@ -276,6 +291,10 @@
 		flex-wrap: wrap;
 		gap: var(--space-2);
 		align-items: center;
+	}
+
+	.people {
+		margin-bottom: var(--space-3);
 	}
 
 	.name {

@@ -21,8 +21,9 @@ Denying `changeLanguage` or `changeTheme` keeps the person's current choice; fix
 (defaults).
 
 **Reserved** (refused until their issue adds them with a contract bump): `importDictionaries` (#318),
-`publishDecks` (#142), `shareTexts` (the shared reading library), `shareJournal` (#59), `social` (#236). #329
-(safety) and #187 (classes) add theirs the same way.
+`publishDecks` (#142), `shareTexts` (the shared reading library), `shareJournal` (#59), `social` (#236),
+`directContact` (#329's contact rule, shipped by #236 with the first social route: `safety.CanInteract` already
+applies it once the key is known; see `../safety/README.md`). #187 (classes) adds its keys the same way.
 
 ### Adding a key (for later issues)
 

@@ -31,6 +31,7 @@
 	import OfflineBanner from '$lib/pwa/OfflineBanner.svelte';
 	import MaintenanceBanner from '$lib/maintenance/MaintenanceBanner.svelte';
 	import AnnouncementBanners from '$lib/announcements/AnnouncementBanners.svelte';
+	import SafetyWarnings from '$lib/safety/SafetyWarnings.svelte';
 	import { persistOnceNow } from '$lib/pwa/install';
 	import { prepareActiveWorkspace } from '$lib/pwa/prepareRuntime';
 	import { startReminders } from '$lib/reminders/runtime';
@@ -136,6 +137,11 @@
 	$effect(() => {
 		const s = signedIn && !restricted ? session : null;
 		if (s !== null) untrack(() => s.announcements.start());
+	});
+	// A moderator's warnings (#329): a full session loads them once.
+	$effect(() => {
+		const s = signedIn && !restricted ? session : null;
+		if (s !== null) untrack(() => s.warnings.start());
 	});
 
 	// A guard redirect replaces the history entry it leaves: Back from
@@ -429,7 +435,7 @@
 			<UpdateBanner />
 			<OfflineBanner />
 			<MaintenanceBanner />
-			{#if signedIn && !restricted && session !== null}<AnnouncementBanners {session} />{/if}
+			{#if signedIn && !restricted && session !== null}<AnnouncementBanners {session} /><SafetyWarnings {session} />{/if}
 			{#if workspaceError && signedIn && !restricted}
 				<p class="workspace-error" role="alert">
 					{workspaceError}

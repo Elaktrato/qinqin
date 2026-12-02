@@ -6,6 +6,7 @@
 	import EmailAdmin from '$lib/admin/EmailAdmin.svelte';
 	import GroupsAdmin from '$lib/admin/GroupsAdmin.svelte';
 	import AnnouncementsAdmin from '$lib/admin/AnnouncementsAdmin.svelte';
+	import ReportsQueue from '$lib/safety/ReportsQueue.svelte';
 	import HealthAdmin from '$lib/admin/HealthAdmin.svelte';
 	import InvitesAdmin from '$lib/admin/InvitesAdmin.svelte';
 	import MaintenanceAdmin from '$lib/admin/MaintenanceAdmin.svelte';
@@ -32,6 +33,8 @@
 	<GroupsAdmin />
 {:else if section === 'announcements'}
 	<AnnouncementsAdmin />
+{:else if section === 'reports'}
+	<ReportsQueue scope={{ kind: 'server' }} />
 {:else if section === 'invites'}
 	<InvitesAdmin />
 {:else if section === 'email'}

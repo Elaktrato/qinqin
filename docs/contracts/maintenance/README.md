@@ -37,7 +37,7 @@ Every route has one class (`routes.json`):
 | --- | --- |
 | `read` | works: every GET, and a few POSTs that only compute an answer (segmentation, eligibility, look-ups) |
 | `write` | **503 `maintenance`** before the handler runs, for everyone, administrators included |
-| `allow` | works: ending maintenance, signing out, revoking one's sessions and access tokens (and an admin revoking a user's sessions), the passkey confirmation of an admin action, the update routes, server and off-site backups and the restore test, the health repairs, the storage rescan |
+| `allow` | works: ending maintenance, signing out, revoking one's sessions and access tokens (and an admin revoking a user's sessions), the passkey confirmation of an admin action, the update routes, server and off-site backups and the restore test, the health repairs, the storage rescan, blocking someone, reporting harm and a server administrator's moderation action (#329) |
 | `sign-in` | the password and passkey sign-in steps: an administrator gets a session; anyone else gets 503 `maintenance` once the password (or passkey) is right — no session, no second-step challenge, no mail. A wrong password stays 401 `bad_credentials` |
 
 Sign-in by emailed code, registration, password reset and invites are `write`.

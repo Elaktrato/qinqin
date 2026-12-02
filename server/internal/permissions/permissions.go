@@ -28,8 +28,15 @@ const (
 var keys = []Key{UploadTexts, AIOwnKey, ChangeLanguage, ChangeTheme}
 
 // reserved names belong to features still to come (#318, #142, #59,
-// #236); they are refused until their issue adds them.
-var reserved = []Key{"importDictionaries", "publishDecks", "shareTexts", "shareJournal", "social"}
+// #236); they are refused until their issue adds them. directContact
+// (#329) is the contact rule of safety.CanInteract; #236 ships it with the
+// first social route.
+var reserved = []Key{"importDictionaries", "publishDecks", "shareTexts", "shareJournal", "social", DirectContact}
+
+// DirectContact is the reserved key of the contact rule (#329): denied, a
+// member reaches and is reached by only the group admins of their groups
+// and server admins (safety.CanInteract).
+const DirectContact Key = "directContact"
 
 // Keys returns the shipped keys in display order.
 func Keys() []Key { return slices.Clone(keys) }

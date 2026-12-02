@@ -1,0 +1,249 @@
+package api
+
+import (
+	"context"
+	"log"
+	"net/http"
+	"slices"
+	"strings"
+	"sync/atomic"
+	"time"
+
+	"qinqin/internal/model"
+	"qinqin/internal/permissions"
+	"qinqin/internal/ratelimit"
+	"qinqin/internal/safety"
+)
+
+// The social guard (#329, docs/contracts/safety/README.md "For later
+// social features"). Every route by which one person reaches another, or
+// sees what another shared, is declared in socialRoutes and must make the
+// interaction decision (safety.CanInteract) on every successful answer:
+//
+//   - requireInteract(w, r, me, other) for a route about one other person
+//     (refused: 404 not_found, like an unknown id: blocking is silent);
+//   - blockedPeers(r, me) for a list route (a feed, shared decks), which
+//     then leaves those people out.
+//
+// handler() wraps each declared route in guardSocial: a declared route that
+// answers below 400 without either check trips the guard (a log line in
+// production; a panic, so a 500 and a failed test, in every api test
+// server). TestEverySocialRouteIsDeclared fails on an undeclared route
+// whose path names a social thing; TestEverySocialRouteHasABlockProbe fails
+// on a declared route without a probe that crosses a block.
+
+// socialRoutes maps each social route pattern to how it finds the other
+// person (documentation for the reader and the probe). Empty until the
+// first social feature (#236).
+var socialRoutes = map[string]string{}
+
+// socialSegments are the path segments that make a route social: one whose
+// pattern holds any of them must be declared in socialRoutes or exempted
+// in notSocial.
+var socialSegments = []string{
+	"friends", "friend-requests", "nudges", "nudge", "shared", "share", "shares", "comments", "ratings", "feed",
+	"challenges", "corrections", "messages", "peers", "follow", "followers", "reactions",
+}
+
+// notSocial exempts routes whose path holds a social segment but which
+// connect nobody to anybody, each with its reason.
+var notSocial = map[string]string{}
+
+// undeclaredSocialRoutes is the rule of TestEverySocialRouteIsDeclared:
+// the patterns with a social segment that are neither declared nor exempt.
+func undeclaredSocialRoutes(patterns []string, declared, exempt map[string]string) []string {
+	var out []string
+	for _, p := range patterns {
+		if _, ok := declared[p]; ok {
+			continue
+		}
+		if _, ok := exempt[p]; ok {
+			continue
+		}
+		path := p
+		if i := strings.IndexByte(p, ' '); i >= 0 {
+			path = p[i+1:]
+		}
+		for _, seg := range strings.Split(path, "/") {
+			if slices.Contains(socialSegments, strings.ToLower(seg)) {
+				out = append(out, p)
+				break
+			}
+		}
+	}
+	return out
+}
+
+type socialCheckKey struct{}
+
+// socialCheck is the marker guardSocial puts on a social request.
+type socialCheck struct{ done atomic.Bool }
+
+func markSocialChecked(r *http.Request) {
+	if c, ok := r.Context().Value(socialCheckKey{}).(*socialCheck); ok {
+		c.done.Store(true)
+	}
+}
+
+// statusRecorder keeps the status a handler answered.
+type statusRecorder struct {
+	http.ResponseWriter
+	status int
+}
+
+func (s *statusRecorder) WriteHeader(code int) {
+	if s.status == 0 {
+		s.status = code
+	}
+	s.ResponseWriter.WriteHeader(code)
+}
+
+func (s *statusRecorder) Write(b []byte) (int, error) {
+	if s.status == 0 {
+		s.status = http.StatusOK
+	}
+	return s.ResponseWriter.Write(b)
+}
+
+func (s *statusRecorder) Unwrap() http.ResponseWriter { return s.ResponseWriter }
+
+// socialGuardTest is set by the test build (export_test.go): the guard
+// then holds the answer back and, on a trip, answers 500 instead, so the
+// test sees the failure.
+var socialGuardTest func(pattern string)
+
+// heldResponse buffers an answer (test builds only).
+type heldResponse struct {
+	header http.Header
+	status int
+	body   []byte
+}
+
+func (h *heldResponse) Header() http.Header { return h.header }
+func (h *heldResponse) WriteHeader(code int) {
+	if h.status == 0 {
+		h.status = code
+	}
+}
+func (h *heldResponse) Write(b []byte) (int, error) {
+	if h.status == 0 {
+		h.status = http.StatusOK
+	}
+	h.body = append(h.body, b...)
+	return len(b), nil
+}
+
+// replayHeld sends a held answer on (its status is the handler's own).
+func (h *heldResponse) replayHeld(w http.ResponseWriter) {
+	if h.status != 0 {
+		w.WriteHeader(h.status)
+	}
+	w.Write(h.body)
+}
+
+// guardSocial wraps a declared social route (see above).
+func (s *server) guardSocial(pattern string, next http.HandlerFunc) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		c := &socialCheck{}
+		r = r.WithContext(context.WithValue(r.Context(), socialCheckKey{}, c))
+		if socialGuardTest != nil {
+			h := &heldResponse{header: w.Header()}
+			next(h, r)
+			if h.status != 0 && h.status < 400 && !c.done.Load() {
+				socialGuardTest(pattern)
+				writeError(w, http.StatusInternalServerError, "internal", "social route without an interaction check: "+pattern)
+				return
+			}
+			h.replayHeld(w)
+			return
+		}
+		rec := &statusRecorder{ResponseWriter: w}
+		next(rec, r)
+		if rec.status != 0 && rec.status < 400 && !c.done.Load() {
+			log.Printf("safety: social route %s answered %d without an interaction check (safety.CanInteract)", pattern, rec.status)
+		}
+	}
+}
+
+// safetyStore is the safety store of this server: the account disable
+// for suspensions, and the contact rule once #236 ships directContact.
+func (s *server) safetyStore() *safety.Store {
+	st := &safety.Store{DB: s.db, Now: s.clock, Suspend: func(ctx context.Context, actorID, userID int64) error {
+		return s.users.SetDisabled(ctx, actorID, userID, true)
+	}}
+	if permissions.Known(string(permissions.DirectContact)) {
+		st.Contact = func(ctx context.Context, q safety.Queryer, userID int64) (bool, error) {
+			d, err := permissions.AllowedUser(ctx, q, userID, permissions.DirectContact)
+			return d.Allowed, err
+		}
+	}
+	return st
+}
+
+// requireInteract is the interaction check of a route about one other
+// person: false means a response was written (404 not_found, exactly like
+// an unknown person or object, or 500).
+func (s *server) requireInteract(w http.ResponseWriter, r *http.Request, me *model.User, other int64) bool {
+	ok, err := s.safetyStore().CanInteract(r.Context(), me.ID, other)
+	if err != nil {
+		writeInternal(w, r)
+		return false
+	}
+	markSocialChecked(r)
+	if !ok {
+		writeError(w, http.StatusNotFound, "not_found", "Not found.")
+		return false
+	}
+	return true
+}
+
+// blockedPeers is the interaction check of a list route: the people the
+// caller has blocked or is blocked by, whom the list leaves out (a store
+// that pages in SQL uses safety.NotBlockedSQL and still calls this, or
+// markSocialChecked through it, once).
+func (s *server) blockedPeers(r *http.Request, me *model.User) (map[int64]bool, error) {
+	peers, err := safety.BlockedPeers(r.Context(), s.db, me.ID)
+	if err == nil {
+		markSocialChecked(r)
+	}
+	return peers, err
+}
+
+// The social actions with a daily budget per user (#329). Each is one
+// named throttle "social-<action>" (internal/metrics' throttleNames lists
+// them; a test keeps both in step).
+var socialActions = map[string]int{
+	"friend-request": 20,
+	"nudge":          20,
+	"comment":        100,
+	"share":          50,
+	"publish":        10,
+	"report":         20,
+}
+
+func socialThrottle(action string) string { return "social-" + action }
+
+// socialPolicies are the buckets of socialActions: the day's allowance at
+// once, refilling evenly over a day.
+func socialPolicies() map[string]ratelimit.BucketPolicy {
+	out := map[string]ratelimit.BucketPolicy{}
+	for a, perDay := range socialActions {
+		out[socialThrottle(a)] = ratelimit.BucketPolicy{Burst: perDay, Every: 24 * time.Hour / time.Duration(perDay), MaxKeys: authTableCap}
+	}
+	return out
+}
+
+// socialBudget spends one of userID's daily allowance of a social action;
+// false means 429 rate_limited was written.
+func (s *server) socialBudget(w http.ResponseWriter, userID int64, action string) bool {
+	if _, ok := socialActions[action]; !ok {
+		panic("api: unknown social action " + action)
+	}
+	name := socialThrottle(action)
+	if ok, retry := s.authLimiter(name).Allow(int64Key(userID)); !ok {
+		s.logThrottled(name)
+		writeRateLimitedAs(w, retry, "requests of this kind today")
+		return false
+	}
+	return true
+}

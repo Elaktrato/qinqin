@@ -354,4 +354,17 @@ var maintenanceClasses = map[string]maintClass{
 	// Bulk actions (#316): the preview only counts; the action waits.
 	"POST /api/admin/users/bulk/preview": mRead, // counts the accounts a bulk action would reach
 	"POST /api/admin/users/bulk":         mWrite,
+	// Safety (#329): blocking someone, reporting harm and a server
+	// administrator's moderation never wait (like revoking a credential);
+	// unblocking, marking a warning seen and group admins' actions do.
+	"GET /api/safety/blocks":                           mRead,
+	"POST /api/safety/blocks":                          mAllow, // protecting oneself never waits
+	"DELETE /api/safety/blocks/{userId}":               mWrite,
+	"POST /api/safety/reports":                         mAllow, // reporting harm never waits
+	"GET /api/safety/warnings":                         mRead,
+	"POST /api/safety/warnings/{id}/seen":              mWrite,
+	"GET /api/admin/reports":                           mRead,
+	"POST /api/admin/reports/{id}/actions":             mAllow, // removing harmful content never waits
+	"GET /api/groups/{id}/reports":                     mRead,
+	"POST /api/groups/{id}/reports/{reportId}/actions": mWrite,
 }
