@@ -17,13 +17,13 @@ and the web), `api.json` (the answers).
 | `changeLanguage` | changing one's interface language: `PUT /api/me/interface-language`, and a workspace's `interfaceLanguage` changed through `PUT /api/workspaces/{id}` (other settings still save). |
 | `changeTheme` | changing one's theme: the **theme choice** of the user-global keyed row `appearance` (`themes/README.md`: `mode` and each slot's `theme` and `accent`, compared after the appearance parse rules). `PUT /api/rows/appearance` that changes it answers 403; `DELETE` is refused; in `POST /api/sync/push` such a row (or a deletion) is refused alone and counted in `dataRefused`, the rest of the push applies. Making or importing your own themes (#311: `PUT /api/themes/own/{id}`, `POST /api/themes/own/import`) is gated too; listing, exporting and deleting them stay free. The reading and accessibility settings in the same row (sizes, spacing, fonts, contrast, the reading ruler) stay free. |
 | `importDictionaries` | importing personal dictionaries (#318, `yomitan/README.md` "Scopes"): `POST /api/account/dictionaries`. Listing and deleting one's own stay free; group dictionaries are a group admin's (not gated). |
+| `social` | friends (#236, `friends/README.md`): every friends route. Its server default is the administrator's switch for the whole feature. A person whose `social` is denied is also out of reach for others: left out of their lists, 404 to their requests, nudges and goals. |
+| `directContact` | #329's contact rule (`safety/README.md`): denied, a member reaches and is reached by only the group admins of their active groups, the members of groups they lead and server admins; every social route answers 404 across it. |
 
 Denying `changeLanguage` or `changeTheme` keeps the person's current choice; fixing it to a group's value is #314
 (defaults).
 
-**Reserved** (refused until their issue adds them with a contract bump): `publishDecks` (#142), `shareTexts` (the shared reading library), `shareJournal` (#59), `social` (#236),
-`directContact` (#329's contact rule, shipped by #236 with the first social route: `safety.CanInteract` already
-applies it once the key is known; see `../safety/README.md`). #187 (classes) adds its keys the same way.
+**Reserved** (refused until their issue adds them with a contract bump): `publishDecks` (#142), `shareTexts` (the shared reading library), `shareJournal` (#59). #187 (classes) adds its keys the same way.
 
 ### Adding a key (for later issues)
 
