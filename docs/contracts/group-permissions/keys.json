@@ -54,10 +54,15 @@
    "default": true,
    "routes": ["POST /api/account/dictionaries"],
    "parts": []
+  },
+  {
+   "key": "publishDecks",
+   "default": true,
+   "routes": ["POST /api/shared-decks"],
+   "parts": []
   }
  ],
  "reserved": [
-  {"key": "publishDecks", "issue": 142, "what": "publish shared decks"},
   {"key": "shareTexts", "issue": 142, "what": "share books and texts in the shared reading library"},
   {"key": "shareJournal", "issue": 59, "what": "share journal entries"},
   {"key": "social", "issue": 236, "what": "friends, sharing with friends, nudges"},

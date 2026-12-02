@@ -156,6 +156,7 @@ func newAuthzWorld(t *testing.T) *authzWorld {
 	w.seedGroups(t)
 	w.seedAnnouncements(t)
 	w.seedSafety(t)
+	w.seedSharedDecks(t)
 	w.seedDictionaries(t)
 	mint := func(user int64, scope string) string {
 		tok, _, err := auth.CreateToken(context.Background(), sqlDB, user, auth.TokenRequest{Name: "walk", Scope: scope, ExpiresInDays: 30})

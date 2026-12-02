@@ -100,7 +100,7 @@ func TestDefaultsAreBuiltinUntilChanged(t *testing.T) {
 	if n := auditCount(t, w.db, "permission_default_changed"); n != 1 {
 		t.Errorf("%d default audit rows, want 1 (only the change)", n)
 	}
-	if err := w.p.SetDefaults(ctx, w.root, map[permissions.Key]bool{"publishDecks": false}); !errors.Is(err, permissions.ErrUnknownKey) {
+	if err := w.p.SetDefaults(ctx, w.root, map[permissions.Key]bool{"shareTexts": false}); !errors.Is(err, permissions.ErrUnknownKey) {
 		t.Errorf("reserved key: %v, want ErrUnknownKey", err)
 	}
 }

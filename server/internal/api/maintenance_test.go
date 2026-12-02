@@ -35,6 +35,7 @@ var queryPOSTs = map[string]bool{
 	"POST /api/audio/resolve":              true,
 	"POST /api/admin/users/bulk/preview":   true,
 	"POST /api/admin/inactivity/preview":   true, // #341: the dry run reads only (inactivity.PreviewOf)
+	"POST /api/shared-decks/file":          true, // #142: reads a deck file and resolves its words; stores nothing
 }
 
 func TestEveryRouteHasAMaintenanceClass(t *testing.T) {

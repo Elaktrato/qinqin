@@ -9,7 +9,8 @@ export const PERMISSION_KEYS: readonly PermissionKey[] = [
 	'aiOwnKey',
 	'changeLanguage',
 	'changeTheme',
-	'importDictionaries'
+	'importDictionaries',
+	'publishDecks'
 ];
 
 /** Each key's label and its one-line explanation. */
@@ -21,7 +22,8 @@ export const PERMISSION_TEXT: Record<PermissionKey, { label: MessageKey; hint: M
 	importDictionaries: {
 		label: 'groups.permissions.key.importDictionaries.label',
 		hint: 'groups.permissions.key.importDictionaries.hint'
-	}
+	},
+	publishDecks: { label: 'groups.permissions.key.publishDecks.label', hint: 'groups.permissions.key.publishDecks.hint' }
 };
 
 export interface GroupValue {

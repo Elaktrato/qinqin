@@ -597,6 +597,21 @@ func (s *server) routes() []route {
 		{"POST /api/admin/reports/{id}/actions", s.handleAdminReportAction, accAdmin, nil, noTok, ownAdmin},
 		{"GET /api/groups/{id}/reports", s.handleGroupReports, accGroupAdmin, nil, noTok, ownGroup},
 		{"POST /api/groups/{id}/reports/{reportId}/actions", s.handleGroupReportAction, accGroupAdmin, nil, noTok, ownGroup},
+		// Shared decks (#142, docs/contracts/shared-decks/): what others
+		// shared is seen by design (ownShared) within #329's guard; publishing
+		// names the caller's workspace; unpublishing the caller's own deck; the
+		// admin's approval queue and takedown.
+		{"GET /api/shared-decks", s.handleListSharedDecks, accUser, nil, noTok, ownShared},
+		{"POST /api/shared-decks", s.handlePublishSharedDeck, accUser, nil, noTok, ownWorkspace},
+		{"POST /api/shared-decks/file", s.handleResolveDeckFile, accUser, nil, noTok, ownServer},
+		{"GET /api/shared-decks/{id}", s.handleGetSharedDeck, accUser, nil, noTok, ownShared},
+		{"POST /api/shared-decks/{id}/import", s.handleImportSharedDeck, accUser, nil, noTok, ownShared},
+		{"GET /api/shared-decks/{id}/file", s.handleSharedDeckFile, accUser, nil, noTok, ownShared},
+		{"DELETE /api/shared-decks/{id}", s.handleDeleteSharedDeck, accUser, nil, noTok, ownObject},
+		{"GET /api/admin/shared-decks", s.handleAdminSharedDecks, accAdmin, nil, noTok, ownAdmin},
+		{"PUT /api/admin/shared-decks/settings", s.handlePutSharedDeckSettings, accAdmin, nil, noTok, ownAdmin},
+		{"POST /api/admin/shared-decks/{id}/approve", s.handleApproveSharedDeck, accAdmin, nil, noTok, ownAdmin},
+		{"DELETE /api/admin/shared-decks/{id}", s.handleAdminDeleteSharedDeck, accAdmin, nil, noTok, ownAdmin},
 		// The inactive account policy (#341): settings, the dry run, exemptions.
 		{"GET /api/admin/inactivity", s.handleAdminInactivity, accAdmin, nil, noTok, ownAdmin},
 		{"PUT /api/admin/inactivity", s.handleAdminSaveInactivity, accAdmin, nil, noTok, ownAdmin},

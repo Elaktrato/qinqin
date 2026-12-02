@@ -25,15 +25,17 @@ const (
 	ChangeTheme    Key = "changeTheme"
 	// ImportDictionaries gates importing personal dictionaries (#318).
 	ImportDictionaries Key = "importDictionaries"
+	// PublishDecks gates publishing shared decks (#142).
+	PublishDecks Key = "publishDecks"
 )
 
-var keys = []Key{UploadTexts, AIOwnKey, ChangeLanguage, ChangeTheme, ImportDictionaries}
+var keys = []Key{UploadTexts, AIOwnKey, ChangeLanguage, ChangeTheme, ImportDictionaries, PublishDecks}
 
-// reserved names belong to features still to come (#142, #59,
-// #236); they are refused until their issue adds them. directContact
-// (#329) is the contact rule of safety.CanInteract; #236 ships it with the
-// first social route.
-var reserved = []Key{"publishDecks", "shareTexts", "shareJournal", "social", DirectContact}
+// reserved names belong to features still to come (#59, #236, the shared
+// reading library); they are refused until their issue adds them.
+// directContact (#329) is the contact rule of safety.CanInteract; #236
+// ships it with the first social route.
+var reserved = []Key{"shareTexts", "shareJournal", "social", DirectContact}
 
 // DirectContact is the reserved key of the contact rule (#329): denied, a
 // member reaches and is reached by only the group admins of their groups

@@ -415,12 +415,24 @@ var maintenanceClasses = map[string]maintClass{
 	// Safety (#329): blocking someone, reporting harm and a server
 	// administrator's moderation never wait (like revoking a credential);
 	// unblocking, marking a warning seen and group admins' actions do.
-	"GET /api/safety/blocks":                           mRead,
-	"POST /api/safety/blocks":                          mAllow, // protecting oneself never waits
-	"DELETE /api/safety/blocks/{userId}":               mWrite,
-	"POST /api/safety/reports":                         mAllow, // reporting harm never waits
-	"GET /api/safety/warnings":                         mRead,
-	"POST /api/safety/warnings/{id}/seen":              mWrite,
+	"GET /api/safety/blocks":              mRead,
+	"POST /api/safety/blocks":             mAllow, // protecting oneself never waits
+	"DELETE /api/safety/blocks/{userId}":  mWrite,
+	"POST /api/safety/reports":            mAllow, // reporting harm never waits
+	"GET /api/safety/warnings":            mRead,
+	"POST /api/safety/warnings/{id}/seen": mWrite,
+	// Shared decks (#142).
+	"GET /api/shared-decks":                            mRead,
+	"POST /api/shared-decks":                           mWrite,
+	"GET /api/shared-decks/{id}":                       mRead,
+	"POST /api/shared-decks/{id}/import":               mWrite,
+	"GET /api/shared-decks/{id}/file":                  mRead,
+	"DELETE /api/shared-decks/{id}":                    mWrite,
+	"POST /api/shared-decks/file":                      mRead,
+	"GET /api/admin/shared-decks":                      mRead,
+	"PUT /api/admin/shared-decks/settings":             mWrite,
+	"POST /api/admin/shared-decks/{id}/approve":        mWrite,
+	"DELETE /api/admin/shared-decks/{id}":              mAllow, // removing harmful content never waits
 	"GET /api/admin/reports":                           mRead,
 	"POST /api/admin/reports/{id}/actions":             mAllow, // removing harmful content never waits
 	"GET /api/groups/{id}/reports":                     mRead,
