@@ -45,6 +45,8 @@ export interface DeletionPreview {
 	avatar?: number;
 	/** Registered passkeys (#156). */
 	passkeys?: number;
+	/** Linked sign-in accounts (#337). */
+	linkedAccounts?: number;
 	/** Clips of AI voices (#301). */
 	aiAudio?: number;
 	/** Indexed pieces of the own-content search (#308). */

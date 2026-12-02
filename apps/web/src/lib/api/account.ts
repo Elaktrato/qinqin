@@ -37,6 +37,8 @@ export interface AuthOptions {
 	mfaEnforced?: boolean;
 	/** The server has a public HTTPS address to bind passkeys to (#156). */
 	passkeys?: boolean;
+	/** The enabled sign-in providers (#337), empty without QINQIN_PUBLIC_URL. */
+	providers?: { slug: string; name: string }[];
 }
 
 /** The public instance switches the sign-in pages need before anyone is signed in. */

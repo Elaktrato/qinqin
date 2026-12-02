@@ -14,6 +14,10 @@
 	import { Button, Field } from '$lib/ui';
 	import type { SignInResult } from '$lib/auth/auth.svelte';
 	import { useApp } from '$lib/context/context';
+	import ProviderButtons from '$lib/account/ProviderButtons.svelte';
+	import { completeProvider } from '$lib/api/oidc';
+	import type { LoginBody } from '$lib/api/mfa';
+	import { finishProviderFlow, flowStorage } from '$lib/account/oidcFlow';
 	const app = useApp();
 
 	type View = 'password' | 'mfa' | 'emailStart' | 'emailCode';
@@ -49,6 +53,7 @@
 	let autofill: AbortController | null = null;
 
 	onMount(() => {
+		void finishProvider();
 		// The links below follow the instance's switches; without them the page
 		// still signs in.
 		getAuthOptions().then(
@@ -80,6 +85,22 @@
 		} finally {
 			autofill = null;
 		}
+	}
+
+	/** Back from a sign-in provider (#337): #oidc=<handoff> finishes like a password sign-in. */
+	async function finishProvider() {
+		const hash = location.hash;
+		if (!hash.includes('oidc')) return;
+		history.replaceState(history.state, '', location.pathname + location.search);
+		await run(async () => {
+			const out = await finishProviderFlow(hash, flowStorage(), (h, b) => completeProvider(h, b, false));
+			if (!out) return;
+			if (out.kind === 'error') {
+				error = t(out.key);
+				return;
+			}
+			await settled(await app.auth.completeLogin(out.result as LoginBody));
+		}, t('auth.oidc.failed'));
 	}
 
 	function stopAutofill() {
@@ -272,6 +293,7 @@
 		{#if options?.emailCodeLogin}
 			<p class="hint"><Button variant="plain" onclick={() => enter('emailStart')}>{t('auth.signIn.emailCodeLink')}</Button></p>
 		{/if}
+		<ProviderButtons providers={options?.providers} disabled={busy} heading={t('auth.oidc.orSignInWith')} />
 	{:else if view === 'mfa' && mfa}
 		<h1 tabindex="-1" bind:this={heading}>{t('auth.mfa.title')}</h1>
 		{#if method === 'passkey'}

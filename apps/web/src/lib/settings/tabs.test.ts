@@ -150,7 +150,7 @@ describe('the Admin tab', () => {
 		expect(SETTINGS_TAB_LABELS.admin).toBe('Admin');
 	});
 	it('has the sections Users, Invites, Email, Security with Users as the default', () => {
-		expect([...ADMIN_SECTIONS]).toEqual(['users', 'groups', 'invites', 'email', 'security', 'backup', 'storage', 'updates']);
+		expect([...ADMIN_SECTIONS]).toEqual(['users', 'groups', 'invites', 'email', 'security', 'signin', 'backup', 'storage', 'updates']);
 		expect(parseAdminSection(null)).toBe('users');
 		expect(parseAdminSection('invites')).toBe('invites');
 		expect(parseAdminSection('storage')).toBe('storage');
