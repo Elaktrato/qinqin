@@ -21,7 +21,8 @@ var (
 // zipDetectOnly are files that open a zip only to decide which checked
 // reader handles it (they never read a member).
 var zipDetectOnly = map[string]string{
-	"api/handlers_packs.go": "yomitan.IsPlainZip picks the Yomitan stager (yomitan.OpenZip) or pack.ExtractZipAt",
+	"api/handlers_packs.go":       "yomitan.IsPlainZip picks the Yomitan stager (yomitan.OpenZip) or pack.ExtractZipAt",
+	"api/handlers_dict_scoped.go": "yomitan.IsPlainZip admits only a plain Yomitan zip, then read by the Yomitan stager (yomitan.OpenZip)",
 }
 
 func TestEveryUploadAndZipGoesThroughTheIntake(t *testing.T) {

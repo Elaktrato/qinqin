@@ -48,10 +48,15 @@
     "DELETE /api/rows/appearance answers 403 permission_denied",
     "POST /api/sync/push: an appearance row that changes the theme choice, or deletes the row, is refused alone and counted in dataRefused"
    ]
+  },
+  {
+   "key": "importDictionaries",
+   "default": true,
+   "routes": ["POST /api/account/dictionaries"],
+   "parts": []
   }
  ],
  "reserved": [
-  {"key": "importDictionaries", "issue": 318, "what": "import personal dictionaries"},
   {"key": "publishDecks", "issue": 142, "what": "publish shared decks"},
   {"key": "shareTexts", "issue": 142, "what": "share books and texts in the shared reading library"},
   {"key": "shareJournal", "issue": 59, "what": "share journal entries"},

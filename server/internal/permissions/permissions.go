@@ -23,15 +23,17 @@ const (
 	AIOwnKey       Key = "aiOwnKey"
 	ChangeLanguage Key = "changeLanguage"
 	ChangeTheme    Key = "changeTheme"
+	// ImportDictionaries gates importing personal dictionaries (#318).
+	ImportDictionaries Key = "importDictionaries"
 )
 
-var keys = []Key{UploadTexts, AIOwnKey, ChangeLanguage, ChangeTheme}
+var keys = []Key{UploadTexts, AIOwnKey, ChangeLanguage, ChangeTheme, ImportDictionaries}
 
-// reserved names belong to features still to come (#318, #142, #59,
+// reserved names belong to features still to come (#142, #59,
 // #236); they are refused until their issue adds them. directContact
 // (#329) is the contact rule of safety.CanInteract; #236 ships it with the
 // first social route.
-var reserved = []Key{"importDictionaries", "publishDecks", "shareTexts", "shareJournal", "social", DirectContact}
+var reserved = []Key{"publishDecks", "shareTexts", "shareJournal", "social", DirectContact}
 
 // DirectContact is the reserved key of the contact rule (#329): denied, a
 // member reaches and is reached by only the group admins of their groups

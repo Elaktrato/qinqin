@@ -8,6 +8,7 @@ import (
 	"log"
 	"os"
 	"path/filepath"
+	"qinqin/internal/pack"
 	"strconv"
 )
 
@@ -38,7 +39,7 @@ const (
 type UserTable struct {
 	Name string
 	// Columns are the user-reference columns of the table (user_id,
-	// created_by, updated_by, actor_id, target_id, workspace_id): the guard test requires
+	// created_by, updated_by, actor_id, target_id, workspace_id, owner_user_id, installed_by): the guard test requires
 	// every such column of every table to be named by exactly one entry.
 	Columns []string
 	// Statements run in order inside the deletion transaction; ?1 is the
@@ -211,6 +212,17 @@ var userTables = []UserTable{
 	// never exported, a restore keeps them.
 	{Name: "account_activity", Columns: []string{"user_id"}, Statements: []string{`DELETE FROM account_activity WHERE user_id = ?1`},
 		Export: ExportSkip, ExportReason: "this server's record of the account's last activity", Restore: RestoreKeep},
+	// Personal dictionaries (#318, migration 091): the user's own Yomitan
+	// files go with everything they made; a group dictionary they installed
+	// stays with the group, without its installer. Never in a personal
+	// export (a backup holds dictionary references only, as for every
+	// dictionary).
+	{Name: "dictionaries", Columns: []string{"owner_user_id", "installed_by"},
+		Statements: append(pack.PurgeScopedSQL(pack.PurgeUser), `UPDATE dictionaries SET installed_by = NULL WHERE installed_by = ?1`),
+		PreviewKey: "dictionaries", Count: `SELECT COUNT(*) FROM dictionaries WHERE scope = 'personal' AND owner_user_id = ?1 AND deleted_at IS NULL`,
+		Export: ExportSkip, ExportReason: "the user's own dictionary files: a backup holds dictionary references only", Restore: RestoreKeep},
+	{Name: "frequency_packs", Columns: []string{"owner_user_id"}, Statements: nil,
+		Export: ExportSkip, ExportReason: "made from a personal dictionary file, removed with it (dictionaries)", Restore: RestoreKeep},
 	// Storage quotas (#317, migration 090): an administrator's limit for the
 	// account, not the user's data.
 	{Name: "user_storage_quotas", Columns: []string{"user_id"}, Statements: []string{`DELETE FROM user_storage_quotas WHERE user_id = ?1`},
@@ -319,6 +331,7 @@ type Preview struct {
 	Groups               int `json:"groups"`               // group memberships and requests that end (#313)
 	Blocks               int `json:"blocks"`               // people the user blocked (#329)
 	Warnings             int `json:"warnings"`             // moderators' warnings to the user (#329)
+	Dictionaries         int `json:"dictionaries"`         // personal dictionaries (#318)
 }
 
 // DeletionPreview counts what DeleteUser would remove, from the same
@@ -335,7 +348,7 @@ func DeletionPreview(ctx context.Context, sqlDB *sql.DB, id int64) (Preview, err
 		"books": &p.Books, "journalEntries": &p.JournalEntries, "journalConversations": &p.JournalConversations, "journalPhotos": &p.JournalPhotos, "aiKeys": &p.AIKeys, "sessions": &p.Sessions,
 		"overlays": &p.Overlays, "sentences": &p.Sentences, "exampleReports": &p.ExampleReports, "pictureReports": &p.PictureReports, "accessTokens": &p.AccessTokens, "avatar": &p.Avatar, "aiAudio": &p.AIAudio,
 		"translationExercises": &p.TranslationExercises, "searchIndex": &p.SearchIndex, "passkeys": &p.Passkeys, "linkedAccounts": &p.LinkedAccounts, "ownThemes": &p.OwnThemes, "groups": &p.Groups,
-		"blocks": &p.Blocks, "warnings": &p.Warnings}
+		"blocks": &p.Blocks, "warnings": &p.Warnings, "dictionaries": &p.Dictionaries}
 	for _, t := range userTables {
 		if t.PreviewKey == "" {
 			continue

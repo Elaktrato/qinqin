@@ -156,6 +156,7 @@ func newAuthzWorld(t *testing.T) *authzWorld {
 	w.seedGroups(t)
 	w.seedAnnouncements(t)
 	w.seedSafety(t)
+	w.seedDictionaries(t)
 	mint := func(user int64, scope string) string {
 		tok, _, err := auth.CreateToken(context.Background(), sqlDB, user, auth.TokenRequest{Name: "walk", Scope: scope, ExpiresInDays: 30})
 		if err != nil {
@@ -173,6 +174,24 @@ func newAuthzWorld(t *testing.T) *authzWorld {
 }
 
 func (w *authzWorld) set(name string, id any) { w.ids[name] = fmt.Sprint(id) }
+
+// seedDictionaries (#318): dictB is bob's personal dictionary, gdictB his
+// group's dictionary.
+func (w *authzWorld) seedDictionaries(t *testing.T) {
+	t.Helper()
+	for name, row := range map[string][]any{
+		"dictB":  {"~u" + strconv.FormatInt(w.bobID, 10) + ".authz", "personal", w.bobID, nil},
+		"gdictB": {"~g" + w.ids["grpB"] + ".authz", "group", nil, w.ids["grpB"]},
+	} {
+		res, err := w.db.Exec(`INSERT INTO dictionaries (pack_id, name, version, license, attribution, updated_at, local, scope, owner_user_id, owner_group_id, installed_by)
+			VALUES (?, 'Bob dictionary', '1', 'CC0', 'bob', 't', 1, ?, ?, ?, ?)`, row[0], row[1], row[2], row[3], w.bobID)
+		if err != nil {
+			t.Fatal(err)
+		}
+		id, _ := res.LastInsertId()
+		w.set(name, id)
+	}
+}
 
 // seedBob gives bob one of every object a route names by id or workspace.
 func (w *authzWorld) seedBob(t *testing.T, dataDir string, ws int64) {
@@ -611,7 +630,14 @@ var authzProbes = map[string][]authzProbe{
 		{path: "/api/groups/{grpC}/defaults/apply", body: `{"fields":["interfaceLanguage"]}`, want: 403}},
 	"POST /api/account/default-decks/done": {{path: "/api/account/default-decks/done", body: `{"workspaceId":{wsB},"key":"starter"}`}},
 	"PUT /api/rows/{key}":                  {{path: "/api/rows/known:1?workspace={wsB}", body: `{"id":"taken"}`}},
-	"DELETE /api/rows/{key}":               {{path: "/api/rows/known:1?workspace={wsB}"}},
+	// Dictionaries (#318): bob's personal dictionary is none of alice's; the
+	// group routes like the members list.
+	"DELETE /api/account/dictionaries/{id}": {{path: "/api/account/dictionaries/{dictB}"}, {path: "/api/account/dictionaries/{gdictB}"}},
+	"GET /api/groups/{id}/dictionaries":     {{path: "/api/groups/{grpB}/dictionaries"}, {path: "/api/groups/{grpC}/dictionaries", want: 403}},
+	"POST /api/groups/{id}/dictionaries":    {{path: "/api/groups/{grpB}/dictionaries", body: `{}`}, {path: "/api/groups/{grpC}/dictionaries", body: `{}`, want: 403}},
+	"DELETE /api/groups/{id}/dictionaries/{dictId}": {{path: "/api/groups/{grpB}/dictionaries/{gdictB}"}, {path: "/api/groups/{grpC}/dictionaries/{gdictB}", want: 403},
+		{path: "/api/groups/{grpA}/dictionaries/{gdictB}"}, {path: "/api/groups/{grpA}/dictionaries/{dictB}"}},
+	"DELETE /api/rows/{key}": {{path: "/api/rows/known:1?workspace={wsB}"}},
 }
 
 // authzLeakPaths are reads whose answer would show bob's data if a per-user

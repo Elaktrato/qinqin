@@ -8,23 +8,25 @@
    "uploadTexts": {"allowed": true, "reason": "default"},
    "aiOwnKey": {"allowed": false, "reason": "denied"},
    "changeLanguage": {"allowed": true, "reason": "group"},
-   "changeTheme": {"allowed": true, "reason": "default"}
+   "changeTheme": {"allowed": true, "reason": "default"},
+   "importDictionaries": {"allowed": true, "reason": "default"}
   }}
  },
  "adminDefaults": {
   "route": "GET|PUT /api/admin/permissions",
   "put": {"defaults": {"aiOwnKey": false}},
-  "answer": {"keys": ["uploadTexts", "aiOwnKey", "changeLanguage", "changeTheme"], "defaults": {"uploadTexts": true, "aiOwnKey": false, "changeLanguage": true, "changeTheme": true}}
+  "answer": {"keys": ["uploadTexts", "aiOwnKey", "changeLanguage", "changeTheme", "importDictionaries"], "defaults": {"uploadTexts": true, "aiOwnKey": false, "changeLanguage": true, "changeTheme": true, "importDictionaries": true}}
  },
  "group": {
   "route": "GET|PUT /api/admin/groups/{id}/permissions (server admin), GET|PUT /api/groups/{id}/permissions (group admin)",
   "adminPut": {"values": {"aiOwnKey": "deny", "uploadTexts": "inherit"}, "narrowed": {"changeTheme": false}},
   "groupAdminPut": {"narrowed": {"uploadTexts": true}},
-  "answer": {"keys": ["uploadTexts", "aiOwnKey", "changeLanguage", "changeTheme"], "permissions": {
+  "answer": {"keys": ["uploadTexts", "aiOwnKey", "changeLanguage", "changeTheme", "importDictionaries"], "permissions": {
    "uploadTexts": {"value": "inherit", "narrowed": true, "default": true, "given": true, "effective": false},
    "aiOwnKey": {"value": "deny", "narrowed": false, "default": false, "given": false, "effective": false},
    "changeLanguage": {"value": "allow", "narrowed": false, "default": true, "given": true, "effective": true},
-   "changeTheme": {"value": "inherit", "narrowed": false, "default": true, "given": true, "effective": true}
+   "changeTheme": {"value": "inherit", "narrowed": false, "default": true, "given": true, "effective": true},
+   "importDictionaries": {"value": "inherit", "narrowed": false, "default": true, "given": true, "effective": true}
   }}
  },
  "denied": {

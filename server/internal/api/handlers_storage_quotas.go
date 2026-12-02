@@ -266,6 +266,12 @@ func (s *server) handleMyStorage(w http.ResponseWriter, r *http.Request) {
 	}
 	files := storage.UserFiles(s.dataDir, u.ID)
 	used := storage.QuotaUsed(files)
+	dicts, err := storage.DictionaryBytes(r.Context(), s.db, u.ID)
+	if err != nil {
+		writeInternal(w, r)
+		return
+	}
+	used[storage.QuotaTotal] += dicts
 	type cat struct {
 		ID         string `json:"id"`
 		Bytes      int64  `json:"bytes"`
@@ -278,6 +284,9 @@ func (s *server) handleMyStorage(w http.ResponseWriter, r *http.Request) {
 		cats = append(cats, cat{ID: c, Bytes: files[c].Bytes, Files: files[c].Files, LimitBytes: limits[c],
 			Counted: slices.Contains(storage.QuotaCategories, c)})
 	}
+	// #318: the group and personal dictionaries the user installed, counted
+	// in the total (their rows, not files: no file count).
+	cats = append(cats, cat{ID: storage.CatDictionaries, Bytes: dicts, Counted: true})
 	type state struct {
 		Key        string `json:"key"`
 		UsedBytes  int64  `json:"usedBytes"`

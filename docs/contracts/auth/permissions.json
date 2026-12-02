@@ -14,6 +14,12 @@
 			"owner": "self"
 		},
 		{
+			"pattern": "DELETE /api/account/dictionaries/{id}",
+			"access": "user",
+			"token": null,
+			"owner": "object"
+		},
+		{
 			"pattern": "DELETE /api/account/mfa/totp",
 			"access": "user",
 			"token": null,
@@ -194,6 +200,12 @@
 			"owner": "group"
 		},
 		{
+			"pattern": "DELETE /api/groups/{id}/dictionaries/{dictId}",
+			"access": "group-admin",
+			"token": null,
+			"owner": "group"
+		},
+		{
 			"pattern": "DELETE /api/groups/{id}/invites/{inviteId}",
 			"access": "group-admin",
 			"token": null,
@@ -302,6 +314,12 @@
 			"owner": "self"
 		},
 		{
+			"pattern": "GET /api/account/dictionaries",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
 			"pattern": "GET /api/account/export/{ticket}",
 			"access": "public",
 			"token": null,
@@ -375,6 +393,12 @@
 		},
 		{
 			"pattern": "GET /api/admin/defaults",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "GET /api/admin/dictionaries/scoped",
 			"access": "admin",
 			"token": null,
 			"owner": "admin"
@@ -847,6 +871,12 @@
 		},
 		{
 			"pattern": "GET /api/groups/{id}/defaults",
+			"access": "group-admin",
+			"token": null,
+			"owner": "group"
+		},
+		{
+			"pattern": "GET /api/groups/{id}/dictionaries",
 			"access": "group-admin",
 			"token": null,
 			"owner": "group"
@@ -1414,6 +1444,12 @@
 			"access": "user",
 			"token": null,
 			"owner": "workspace"
+		},
+		{
+			"pattern": "POST /api/account/dictionaries",
+			"access": "user",
+			"token": null,
+			"owner": "self"
 		},
 		{
 			"pattern": "POST /api/account/email/resend",
@@ -1991,6 +2027,12 @@
 		},
 		{
 			"pattern": "POST /api/groups/{id}/defaults/apply",
+			"access": "group-admin",
+			"token": null,
+			"owner": "group"
+		},
+		{
+			"pattern": "POST /api/groups/{id}/dictionaries",
 			"access": "group-admin",
 			"token": null,
 			"owner": "group"
