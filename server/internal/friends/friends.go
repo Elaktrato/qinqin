@@ -569,3 +569,13 @@ func (s *Store) FindByName(ctx context.Context, usernameKey, emailNorm string) (
 	}
 	return id, err
 }
+
+// Username is an account's user name; ErrNotFound for none.
+func (s *Store) Username(ctx context.Context, id int64) (string, error) {
+	var name string
+	err := s.DB.QueryRowContext(ctx, `SELECT username FROM users WHERE id = ?`, id).Scan(&name)
+	if errors.Is(err, sql.ErrNoRows) {
+		return "", ErrNotFound
+	}
+	return name, err
+}

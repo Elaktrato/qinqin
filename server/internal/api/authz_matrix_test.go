@@ -156,6 +156,7 @@ func newAuthzWorld(t *testing.T) *authzWorld {
 	w.seedGroups(t)
 	w.seedAnnouncements(t)
 	w.seedSafety(t)
+	w.seedFriends(t)
 	w.seedDictionaries(t)
 	mint := func(user int64, scope string) string {
 		tok, _, err := auth.CreateToken(context.Background(), sqlDB, user, auth.TokenRequest{Name: "walk", Scope: scope, ExpiresInDays: 30})
@@ -438,6 +439,28 @@ func (w *authzWorld) seedSafety(t *testing.T) {
 	w.set("warnB", warn)
 }
 
+// seedFriends (#236): frqB is dora's friend request to bob, nudgeB a nudge
+// from dora to bob (the two are friends). alice is in neither.
+func (w *authzWorld) seedFriends(t *testing.T) {
+	t.Helper()
+	dora := userID(t, w.db, "dora")
+	res, err := w.db.Exec(`INSERT INTO friend_requests (user_id, target_id, label, created_at) VALUES (?, ?, 'bob', strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))`, dora, w.bobID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	frq, _ := res.LastInsertId()
+	w.set("frqB", frq)
+	if _, err := w.db.Exec(`INSERT INTO friends (user_id, target_id, created_at) VALUES (?1, ?2, 't'), (?2, ?1, 't')`, dora, w.bobID); err != nil {
+		t.Fatal(err)
+	}
+	res, err = w.db.Exec(`INSERT INTO friend_nudges (user_id, target_id, kind, created_at) VALUES (?, ?, 'keepGoing', 't')`, dora, w.bobID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	nudge, _ := res.LastInsertId()
+	w.set("nudgeB", nudge)
+}
+
 func (w *authzWorld) multipart(t *testing.T, path, token string, fields map[string]string, file, name string, data []byte) *http.Response {
 	t.Helper()
 	var body bytes.Buffer
@@ -611,7 +634,11 @@ var authzProbes = map[string][]authzProbe{
 	// group answer her 404, the group she is a plain member of 403, and under
 	// her own group bob's group's report is none.
 	"POST /api/safety/warnings/{id}/seen": {{path: "/api/safety/warnings/{warnB}/seen"}},
-	"GET /api/groups/{id}/reports":        {{path: "/api/groups/{grpB}/reports"}, {path: "/api/groups/{grpC}/reports", want: 403}},
+	// Friends (#236): bob's request and nudge are none of alice's.
+	"POST /api/friend-requests/{id}/accept": {{path: "/api/friend-requests/{frqB}/accept"}},
+	"DELETE /api/friend-requests/{id}":      {{path: "/api/friend-requests/{frqB}"}},
+	"POST /api/friends/nudges/{id}/seen":    {{path: "/api/friends/nudges/{nudgeB}/seen"}},
+	"GET /api/groups/{id}/reports":          {{path: "/api/groups/{grpB}/reports"}, {path: "/api/groups/{grpC}/reports", want: 403}},
 	"POST /api/groups/{id}/reports/{reportId}/actions": {{path: "/api/groups/{grpB}/reports/{repB}/actions", body: `{"action":"dismiss"}`},
 		{path: "/api/groups/{grpC}/reports/{repB}/actions", body: `{"action":"dismiss"}`, want: 403},
 		{path: "/api/groups/{grpA}/reports/{repB}/actions", body: `{"action":"dismiss"}`}},
@@ -646,6 +673,8 @@ var authzProbes = map[string][]authzProbe{
 var authzLeakPaths = []string{
 	"/api/safety/blocks",
 	"/api/safety/warnings",
+	"/api/friends",
+	"/api/friends/nudges",
 	"/api/announcements",
 	"/api/announcements/public",
 	"/api/entries/{entry}",

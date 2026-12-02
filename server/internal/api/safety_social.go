@@ -33,9 +33,17 @@ import (
 // on a declared route without a probe that crosses a block.
 
 // socialRoutes maps each social route pattern to how it finds the other
-// person (documentation for the reader and the probe). Empty until the
-// first social feature (#236).
-var socialRoutes = map[string]string{}
+// person (documentation for the reader and the probe).
+var socialRoutes = map[string]string{
+	// Friends (#236): every one also checks the other person's social permission (canReach).
+	"GET /api/friends":                      "list: each friend and each requester (canReach)",
+	"GET /api/friends/candidates":           "list: each person the caller's groups show (canReach)",
+	"POST /api/friend-requests":             "the userId or the account of the exact name or email (canReach, silent: 202 either way)",
+	"POST /api/friend-requests/{id}/accept": "the request's sender",
+	"POST /api/friends/{userId}/nudges":     "the friend in the path",
+	"GET /api/friends/nudges":               "list: each nudge's sender (canReach)",
+	"PUT /api/friends/{userId}/goal":        "the friend in the path",
+}
 
 // socialSegments are the path segments that make a route social: one whose
 // pattern holds any of them must be declared in socialRoutes or exempted
@@ -47,7 +55,14 @@ var socialSegments = []string{
 
 // notSocial exempts routes whose path holds a social segment but which
 // connect nobody to anybody, each with its reason.
-var notSocial = map[string]string{}
+var notSocial = map[string]string{
+	"PUT /api/friends/sharing":           "the caller's own switches; reaches nobody",
+	"DELETE /api/friend-requests/{id}":   "declining or cancelling a request ends contact, also across a block",
+	"DELETE /api/friends/{userId}":       "ending a friendship ends contact, also across a block",
+	"PUT /api/friends/{userId}/mute":     "the caller's own setting about a friend; reaches nobody",
+	"POST /api/friends/nudges/{id}/seen": "the caller's own notice; reaches nobody",
+	"DELETE /api/friends/{userId}/goal":  "ending the shared goal ends contact, also across a block",
+}
 
 // undeclaredSocialRoutes is the rule of TestEverySocialRouteIsDeclared:
 // the patterns with a social segment that are neither declared nor exempt.

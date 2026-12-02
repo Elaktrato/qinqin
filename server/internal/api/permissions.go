@@ -51,6 +51,21 @@ var gatedRoutes = map[string]permissions.Key{
 	"POST /api/translation/exercises":                              permissions.AIOwnKey,
 	"POST /api/translation/exercises/{id}/followups/ask":           permissions.AIOwnKey,
 
+	// Friends (#236): every route; the server default is the administrator's switch.
+	"GET /api/friends":                      permissions.Social,
+	"PUT /api/friends/sharing":              permissions.Social,
+	"GET /api/friends/candidates":           permissions.Social,
+	"POST /api/friend-requests":             permissions.Social,
+	"POST /api/friend-requests/{id}/accept": permissions.Social,
+	"DELETE /api/friend-requests/{id}":      permissions.Social,
+	"DELETE /api/friends/{userId}":          permissions.Social,
+	"PUT /api/friends/{userId}/mute":        permissions.Social,
+	"POST /api/friends/{userId}/nudges":     permissions.Social,
+	"GET /api/friends/nudges":               permissions.Social,
+	"POST /api/friends/nudges/{id}/seen":    permissions.Social,
+	"PUT /api/friends/{userId}/goal":        permissions.Social,
+	"DELETE /api/friends/{userId}/goal":     permissions.Social,
+
 	"PUT /api/me/interface-language": permissions.ChangeLanguage,
 
 	// Your themes (#311): making or importing one; listing, exporting and deleting stay free.
