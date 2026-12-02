@@ -145,3 +145,6 @@ func NewWithCeremoniesForTest(sqlDB *sql.DB, dataDir string, opts ...Option) (ht
 		return ok
 	}
 }
+
+// OverviewFresh is how long the user overview's activity is cached (#315).
+const OverviewFresh = overviewFresh
