@@ -21,7 +21,7 @@ test('the administrator sees the dashboard on a phone, totals only', async ({ pa
 	await expect(board).not.toContainText(learner.username);
 	await expectNoSidewaysScroll(page, 'Admin → Dashboard');
 
-	await page.getByLabel(msg('admin.dashboard.window')).selectOption('90');
+	await page.getByLabel(msg('admin.dashboard.window'), { exact: true }).selectOption('90');
 	await expect(page.getByTestId('dashboard-chart').locator('li')).toHaveCount(90);
 	await expectNoSidewaysScroll(page, 'Admin → Dashboard, 90 days');
 
