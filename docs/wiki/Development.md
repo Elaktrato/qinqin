@@ -254,7 +254,7 @@ The Android APK is **not built or signed in CI**. The owner builds it on their o
 - **gradle-wrapper**: the committed `gradle-wrapper.jar` is an official Gradle release; the wrapper's `distributionSha256Sum` pins the Gradle download.
 - **image**: the Docker image (without the data downloads, which are data, not software) scanned by Trivy; HIGH and CRITICAL with a fix available fail.
 
-The emulator workflow also writes the Android shell's resolved Maven dependencies as Gradle lock state (a CI-only init script, `.github/gradle/`) and scans them with Trivy.
+The emulator workflow also writes the Maven dependencies the APK ships (`releaseRuntimeClasspath`) as Gradle lock state (a CI-only init script, `.github/gradle/`), checks that the lock state holds nothing else and is not empty (`vuln-gate.mjs lockfile`), and scans it with Trivy, after the emulator run so a finding never hides the test results. Gradle's own tooling (the Android Gradle plugin, lint, the unified test platform) is not scanned: it never reaches a phone, and its fixes come with plugin updates, which Dependabot proposes.
 
 **Accepting a finding.** Add it to `.github/vulnerability-exceptions.json`: the id (GHSA, CVE or GO id), the scope (`go`, `image`, `gradle` or `npm:<directory>`), the package, the severity, why it does not affect qinqin, the date added and a `review_by` date. Past that date the check fails until someone renews the entry with a fresh reason or removes it; an entry nothing needs any more is reported. `scripts/vuln-gate.mjs` applies the policy and turns the `image` and `gradle` entries into Trivy's ignore file.
 
