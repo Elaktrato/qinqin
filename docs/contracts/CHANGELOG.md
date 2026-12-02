@@ -5,6 +5,21 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #322 — the shared reading library: books shared with groups, linked copies, group highlights (contract 109)
+
+- **New folder `library-sharing/`** with `api.json` (answers, limits, the linked source): a library book shared with
+  groups; members read it through a linked copy of their own (`source: "shared"`, `sourceId` the original's id),
+  whose chapters are the original's; group highlights off by default (the sharer per group, each reader for their
+  own).
+- **New routes:** `GET|PUT|DELETE /api/library/books/{id}/share`, `GET /api/library/shared`,
+  `POST /api/library/shared/{id}/open`, `GET|PUT /api/library/books/{id}/shared-highlights`,
+  `DELETE /api/groups/{id}/shared-books/{bookId}`.
+- **Permission key `shareTexts`** shipped (was reserved): it gates every route but the group admin's removal, and
+  a denied person's copies do not read.
+- **Library answers:** a book may now have `source: "shared"`; the list and get leave out a copy that lost its book.
+- **Safety:** the content kind `book` is registered (`safety/rules.json` `kinds`). **Deletion preview:** new count
+  `libraryShares`.
+
 ## #59 — journal sharing: shared entries, comments and peer corrections (contract 108)
 
 - **New folder `journal-sharing/`** with `api.json` (answers, limits, statuses, notice kinds, the push payload): a

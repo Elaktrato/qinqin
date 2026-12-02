@@ -58,7 +58,7 @@ budget with `socialBudget(w, userID, action)`. Every sharing dialog says exactly
 ## Reports
 
 - `POST /api/safety/reports` `{target: {kind, id}, reason, note?, groupId?}`. `kind` is `user` (the id is the
-  account's) or a registered content kind (`rules.json` `kinds`: `journalShare` and `journalComment` since #59); `reason` one of `rules.json` `reasons`; `note` up to 1,000 characters of
+  account's) or a registered content kind (`rules.json` `kinds`: `journalShare` and `journalComment` since #59, `book` since #322); `reason` one of `rules.json` `reasons`; `note` up to 1,000 characters of
   plain text (line breaks allowed, no other control characters).
 - The answer is **202 `{}` whether or not the report was stored**: a report never confirms that an id exists. It is
   stored only for a person the reporter can see (as for blocking) or content the kind says the reporter sees, never
