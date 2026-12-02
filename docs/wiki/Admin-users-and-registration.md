@@ -71,6 +71,32 @@ What members of a group may do (#319). Four permissions exist today: **Upload bo
 - **The server enforces every permission**: a request for something not allowed answers `403 permission_denied`, whatever the app shows, also for access tokens. The app hides what is not allowed and says why ("Your group's settings …"). Turning off the language or the theme keeps each person's current choice.
 - Every change (a default, a group's value, a narrowing, lifting one) is in the audit log with who made it. Deleting a group deletes its permissions; the server backup holds them.
 
+### Defaults for new accounts and members
+
+What a new account, or a new member of a group, starts with (#314): the **interface language**, the **theme and
+appearance** (a copy of your own: **Use my current appearance**), **feature switches** (on, off or no default) and
+**workspaces** (a language and an optional name) with **decks** (the Starter deck, level decks) and **study
+settings** copied from one of your own workspaces of that language (study switches such as hints and romanisation,
+daily limits and card kinds, the daily goal).
+
+- **Where:** the server's defaults in Admin → Groups (below the permissions), a group's in Manage → Defaults; a group
+  admin edits their group's defaults on the group's page.
+- **A default never overwrites a choice someone made.** It fills only what a person has not set; once they change
+  something it is theirs. Resetting a setting (for example the appearance) counts as a choice too.
+- **Order:** a person's own choice, then the groups in the order they joined, then the server's defaults, then the
+  app's. A value that came from a lower default (the server's) is replaced when the person joins a group with its
+  own default for it.
+- **When:** when an account is created (also through a group's invite link, by an administrator or with
+  `qinqin adduser`) and when someone joins a group. **Apply to existing members** (or accounts) fills in what
+  existing people have not chosen and adds the decks; pick the parts, **Check how many**, then **Apply**. It never
+  removes a deck or changes what someone picked; it is in the audit log.
+- **Decks** are added by the app the next time the person opens it online (each deck once; deleting it later is
+  their choice). A deck whose pack is not installed is skipped.
+- **Your own themes are private**: a default never uses one (the built-in theme stands in).
+- Turning off **Change the theme** or **Change the interface language** does not lock the default: a member who has
+  not chosen gets the group's default and keeps it; one who chose keeps theirs.
+- Deleting a group deletes its defaults; the server backup holds them.
+
 ## Inactive accounts (Admin → Inactive accounts)
 
 Accounts that are not used for a long time can be warned by email, then disabled and/or deleted with all their data (#341). **Off by default.** The suggested timeline is a warning at 11 months and deletion at 12.

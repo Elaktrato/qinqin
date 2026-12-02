@@ -362,6 +362,18 @@ var maintenanceClasses = map[string]maintClass{
 	"GET /api/admin/registrations":               mRead,
 	"POST /api/admin/registrations/{id}/approve": mWrite,
 	"POST /api/admin/registrations/{id}/deny":    mWrite,
+	// #314: defaults for new users and groups. Applying writes other people's settings, so it waits.
+	"GET /api/admin/defaults":                    mRead,
+	"PUT /api/admin/defaults":                    mWrite,
+	"POST /api/admin/defaults/apply":             mWrite,
+	"GET /api/admin/groups/{id}/defaults":        mRead,
+	"PUT /api/admin/groups/{id}/defaults":        mWrite,
+	"POST /api/admin/groups/{id}/defaults/apply": mWrite,
+	"GET /api/groups/{id}/defaults":              mRead,
+	"PUT /api/groups/{id}/defaults":              mWrite,
+	"POST /api/groups/{id}/defaults/apply":       mWrite,
+	"GET /api/account/default-decks":             mRead,
+	"POST /api/account/default-decks/done":       mWrite,
 	// Safety (#329): blocking someone, reporting harm and a server
 	// administrator's moderation never wait (like revoking a credential);
 	// unblocking, marking a warning seen and group admins' actions do.

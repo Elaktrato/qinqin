@@ -205,6 +205,7 @@ func (s *server) handleAdminCreateUser(w http.ResponseWriter, r *http.Request) {
 	case err != nil:
 		writeInternal(w, r)
 	default:
+		s.applyNewAccountDefaults(r.Context(), created.ID) // #314
 		u, gerr := s.users.GetUser(r.Context(), created.ID, false)
 		if gerr != nil {
 			writeInternal(w, r)

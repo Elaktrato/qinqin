@@ -203,6 +203,9 @@ func (s *server) handleJoinGroup(w http.ResponseWriter, r *http.Request) {
 	case err != nil:
 		writeInternal(w, r)
 	default:
+		if joined {
+			s.applyJoinedDefaults(r.Context(), u.ID, g.GroupID) // #314
+		}
 		s.writeView(w, r, g.GroupID, u.ID, map[string]any{"joined": joined})
 	}
 }
@@ -227,6 +230,7 @@ func (s *server) handleAcceptGroup(w http.ResponseWriter, r *http.Request) {
 		s.groupFail(w, r, err)
 		return
 	}
+	s.applyJoinedDefaults(r.Context(), u.ID, id) // #314
 	s.writeView(w, r, id, u.ID, nil)
 }
 
@@ -634,6 +638,7 @@ func (s *server) handleAdminSetGroupMember(w http.ResponseWriter, r *http.Reques
 		s.groupFail(w, r, err)
 		return
 	}
+	s.applyJoinedDefaults(r.Context(), target, id) // #314: only open values, so a role change changes nothing chosen
 	status := http.StatusOK
 	if created {
 		status = http.StatusCreated

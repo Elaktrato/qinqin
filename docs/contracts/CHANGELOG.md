@@ -18,6 +18,19 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
 - **Audit:** new actions `inactive_warned`, `inactive_notified`, `inactive_cleared`, `inactive_disabled`,
   `inactive_deleted` (actor "inactivity policy"), `inactivity_policy_changed`, `inactivity_exempt_set`.
 - **Mail:** new kinds `inactive_warning` and `inactive_disabled` (subjects name only the site).
+## #314 — defaults for new users and groups (contract 98)
+
+- **New contract `defaults/`**: the default profile (`profile.json`), the precedence (`precedence.json`: the user,
+  the groups in join order, the server, the app) and what applying writes (`apply.json`: only values with no value,
+  or still the value a default wrote; a tombstone is a choice; decks are granted once).
+- **New routes:** `GET|PUT /api/admin/defaults`, `POST /api/admin/defaults/apply`, `GET|PUT
+  /api/admin/groups/{id}/defaults`, `POST /api/admin/groups/{id}/defaults/apply`, `GET|PUT
+  /api/groups/{id}/defaults` and `POST /api/groups/{id}/defaults/apply` (group admins), `GET
+  /api/account/default-decks`, `POST /api/account/default-decks/done`. No access tokens, no service-worker caching.
+- **Rows a default writes** (`appearance`, `study-setup`, `goals:workspace`) carry the edit time
+  1970-01-01T00:00:00Z, so any pushed edit beats them. A client applies the granted decks with the add-to-deck plan
+  and marks them done.
+
 ## #321 — registration approval queue (contract 97)
 
 - **New registration mode `approval`** (`auth/options.json`, `PATCH /api/admin/settings/auth`): anyone may ask

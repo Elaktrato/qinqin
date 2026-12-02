@@ -562,6 +562,20 @@ func (s *server) routes() []route {
 		{"PUT /api/admin/groups/{id}/permissions", s.handleAdminPutGroupPermissions, accAdmin, nil, noTok, ownAdmin},
 		{"GET /api/groups/{id}/permissions", s.handleGroupPermissions, accGroupAdmin, nil, noTok, ownGroup},
 		{"PUT /api/groups/{id}/permissions", s.handlePutGroupPermissions, accGroupAdmin, nil, noTok, ownGroup},
+		// Defaults for new users and groups (#314, docs/contracts/defaults/): the
+		// server profile and a group's (server admin), a group admin's own
+		// group, applying to existing members, and the caller's deck grants.
+		{"GET /api/admin/defaults", s.handleAdminGetDefaults, accAdmin, nil, noTok, ownAdmin},
+		{"PUT /api/admin/defaults", s.handleAdminPutDefaults, accAdmin, nil, noTok, ownAdmin},
+		{"POST /api/admin/defaults/apply", s.handleAdminApplyDefaults, accAdmin, nil, noTok, ownAdmin},
+		{"GET /api/admin/groups/{id}/defaults", s.handleAdminGetGroupDefaults, accAdmin, nil, noTok, ownAdmin},
+		{"PUT /api/admin/groups/{id}/defaults", s.handleAdminPutGroupDefaults, accAdmin, nil, noTok, ownAdmin},
+		{"POST /api/admin/groups/{id}/defaults/apply", s.handleAdminApplyGroupDefaults, accAdmin, nil, noTok, ownAdmin},
+		{"GET /api/groups/{id}/defaults", s.handleGroupDefaults, accGroupAdmin, nil, noTok, ownGroup},
+		{"PUT /api/groups/{id}/defaults", s.handlePutGroupDefaults, accGroupAdmin, nil, noTok, ownGroup},
+		{"POST /api/groups/{id}/defaults/apply", s.handleApplyGroupDefaults, accGroupAdmin, nil, noTok, ownGroup},
+		{"GET /api/account/default-decks", s.handleMyDefaultDecks, accUser, nil, noTok, ownSelf},
+		{"POST /api/account/default-decks/done", s.handleDefaultDeckDone, accUser, nil, noTok, ownWorkspace}, // the body names a workspace
 		{"GET /api/admin/users", s.handleAdminListUsers, accAdmin, nil, noTok, ownAdmin},
 		{"POST /api/admin/users", s.handleAdminCreateUser, accAdmin, nil, noTok, ownAdmin},
 		{"GET /api/admin/users/{id}", s.handleAdminGetUser, accAdmin, nil, noTok, ownAdmin},

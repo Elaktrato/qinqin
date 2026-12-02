@@ -84,6 +84,8 @@ var seedSQL = map[string][]string{
 	"safety_warnings": {`INSERT INTO safety_warnings (user_id, source, reason, created_at) VALUES (?1, 'server', 'spam', 't')`},
 	"group_members": {`INSERT INTO user_groups (name, name_norm, created_at, updated_at) VALUES ('g' || ?1, 'g' || ?1, 't', 't')`,
 		`INSERT INTO group_members (group_id, user_id, role, status, join_seq, joined_at, created_at) VALUES ((SELECT id FROM user_groups WHERE name_norm = 'g' || ?1), ?1, 'group_admin', 'active', ?1, 't', 't')`},
+	// #314: a mark of what a default wrote.
+	"default_marks": {`INSERT INTO default_marks (user_id, target, value, applied_at) VALUES (?1, 'interfaceLanguage', '"de"', 't')`},
 }
 
 // refColumns are the columns that point at a user; a table with one of
@@ -389,6 +391,11 @@ func TestExportAndRestoreDecisionsPerTable(t *testing.T) {
 			// #313: listed in account.json for information, never restored.
 			if tb.Export != auth.ExportRows || tb.Restore != auth.RestoreKeep {
 				t.Errorf("group_members: exported for information, kept on restore")
+			}
+		case tb.Name == "default_marks":
+			// #314: bookkeeping of what a default wrote; after a restore every value counts as the user's own.
+			if tb.Export != auth.ExportSkip || tb.Restore != auth.RestoreDrop {
+				t.Errorf("default_marks: skip export (bookkeeping), drop on restore")
 			}
 		case tb.Name == "user_blocks" || tb.Name == "safety_warnings":
 			// #329: listed in account.json for information (the ids are this

@@ -589,8 +589,16 @@ var authzProbes = map[string][]authzProbe{
 	"GET /api/groups/{id}/permissions": {{path: "/api/groups/{grpB}/permissions"}, {path: "/api/groups/{grpC}/permissions", want: 403}},
 	"PUT /api/groups/{id}/permissions": {{path: "/api/groups/{grpB}/permissions", body: `{"narrowed":{"aiOwnKey":true}}`},
 		{path: "/api/groups/{grpC}/permissions", body: `{"narrowed":{"aiOwnKey":true}}`, want: 403}},
-	"PUT /api/rows/{key}":    {{path: "/api/rows/known:1?workspace={wsB}", body: `{"id":"taken"}`}},
-	"DELETE /api/rows/{key}": {{path: "/api/rows/known:1?workspace={wsB}"}},
+	// Defaults (#314): group admins only, like the permissions; a deck grant
+	// of bob's workspace is no grant of alice's.
+	"GET /api/groups/{id}/defaults": {{path: "/api/groups/{grpB}/defaults"}, {path: "/api/groups/{grpC}/defaults", want: 403}},
+	"PUT /api/groups/{id}/defaults": {{path: "/api/groups/{grpB}/defaults", body: `{"profile":{"version":1,"interfaceLanguage":"de"}}`},
+		{path: "/api/groups/{grpC}/defaults", body: `{"profile":{"version":1,"interfaceLanguage":"de"}}`, want: 403}},
+	"POST /api/groups/{id}/defaults/apply": {{path: "/api/groups/{grpB}/defaults/apply", body: `{"fields":["interfaceLanguage"]}`},
+		{path: "/api/groups/{grpC}/defaults/apply", body: `{"fields":["interfaceLanguage"]}`, want: 403}},
+	"POST /api/account/default-decks/done": {{path: "/api/account/default-decks/done", body: `{"workspaceId":{wsB},"key":"starter"}`}},
+	"PUT /api/rows/{key}":                  {{path: "/api/rows/known:1?workspace={wsB}", body: `{"id":"taken"}`}},
+	"DELETE /api/rows/{key}":               {{path: "/api/rows/known:1?workspace={wsB}"}},
 }
 
 // authzLeakPaths are reads whose answer would show bob's data if a per-user

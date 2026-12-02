@@ -25,6 +25,7 @@
 	import GroupPermissionsNarrow from './GroupPermissionsNarrow.svelte';
 	import PersonSafety from '$lib/safety/PersonSafety.svelte';
 	import ReportsQueue from '$lib/safety/ReportsQueue.svelte';
+	import DefaultsEditor from '$lib/groups/defaults/DefaultsEditor.svelte';
 	import { adminNames, groupCan, leaveOffered, removable, roleLabel, standingOf, statusLabel } from './rules';
 
 	let { id, onname }: { id: number; onname?: (name: string) => void } = $props();
@@ -211,6 +212,7 @@
 			<GroupPermissionsNarrow groupId={id} />
 
 			<ReportsQueue scope={{ kind: 'group', groupId: id }} />
+			<DefaultsEditor scope={{ kind: 'group', groupId: id }} />
 		{/if}
 
 		{#if standing !== 'pending' && leaveOffered(standing, group.locked)}
