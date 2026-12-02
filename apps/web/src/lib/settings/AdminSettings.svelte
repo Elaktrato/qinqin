@@ -5,6 +5,7 @@
 	import { page } from '$app/state';
 	import EmailAdmin from '$lib/admin/EmailAdmin.svelte';
 	import GroupsAdmin from '$lib/admin/GroupsAdmin.svelte';
+	import AnnouncementsAdmin from '$lib/admin/AnnouncementsAdmin.svelte';
 	import HealthAdmin from '$lib/admin/HealthAdmin.svelte';
 	import InvitesAdmin from '$lib/admin/InvitesAdmin.svelte';
 	import SecurityAdmin from '$lib/admin/SecurityAdmin.svelte';
@@ -29,6 +30,8 @@
 	<UsersAdmin />
 {:else if section === 'groups'}
 	<GroupsAdmin />
+{:else if section === 'announcements'}
+	<AnnouncementsAdmin />
 {:else if section === 'invites'}
 	<InvitesAdmin />
 {:else if section === 'email'}

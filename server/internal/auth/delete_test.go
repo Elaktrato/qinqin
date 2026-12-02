@@ -72,6 +72,10 @@ var seedSQL = map[string][]string{
 	"auth_challenges": {`INSERT INTO auth_challenges (token_hash, kind, user_id, expires_at, created_at) VALUES ('ch' || ?1, 'mfa', ?1, 't', 't')`},
 	"invites":         {`INSERT INTO invites (token_hash, max_uses, created_by, created_at) VALUES ('ih' || ?1, 1, ?1, 't')`},
 	// #313: a group per seeded user (a group is server data and stays), and the membership.
+	// #320: an announcement the user wrote (kept, author cleared) and the
+	// user's dismissal of it (removed).
+	"announcement_dismissals": {`INSERT INTO announcements (audience, severity, lang, title, body, starts_at, created_by, created_at, updated_at) VALUES ('all', 'info', 'en', 'a' || ?1, 'b', 't', ?1, 't', 't')`,
+		`INSERT INTO announcement_dismissals (announcement_id, user_id, dismissed_at) VALUES ((SELECT id FROM announcements WHERE title = 'a' || ?1), ?1, 't')`},
 	"group_members": {`INSERT INTO user_groups (name, name_norm, created_at, updated_at) VALUES ('g' || ?1, 'g' || ?1, 't', 't')`,
 		`INSERT INTO group_members (group_id, user_id, role, status, join_seq, joined_at, created_at) VALUES ((SELECT id FROM user_groups WHERE name_norm = 'g' || ?1), ?1, 'group_admin', 'active', ?1, 't', 't')`},
 }
@@ -133,7 +137,7 @@ func TestSchemaGuardEveryUserTableIsListed(t *testing.T) {
 		}
 	}
 	for _, tb := range auth.UserTables() {
-		if _, ok := seedSQL[tb.Name]; !ok && len(tb.Statements) > 0 && !slices.Contains([]string{"ai_custom_providers", "auth_settings", "smtp_settings", "update_attempts", "offsite_backup_settings", "offsite_backup_runs"}, tb.Name) {
+		if _, ok := seedSQL[tb.Name]; !ok && len(tb.Statements) > 0 && !slices.Contains([]string{"ai_custom_providers", "auth_settings", "smtp_settings", "update_attempts", "offsite_backup_settings", "offsite_backup_runs", "announcements"}, tb.Name) {
 			t.Errorf("no seed row for %s: extend seedSQL so the deletion test covers it", tb.Name)
 		}
 	}
@@ -227,6 +231,12 @@ func TestDeleteUserRemovesEverythingPersonal(t *testing.T) {
 	sqlDB.QueryRow(`SELECT created_by FROM ai_custom_providers WHERE id = 'custom-' || ?`, a).Scan(&by)
 	if by != 0 {
 		t.Errorf("custom provider created_by = %d, want 0 (kept, shared)", by)
+	}
+	var ann, annOther int
+	sqlDB.QueryRow(`SELECT COUNT(*) FROM announcements WHERE created_by IS NULL AND title = 'a' || ?`, a).Scan(&ann)
+	sqlDB.QueryRow(`SELECT COUNT(*) FROM announcements WHERE created_by = ?`, b).Scan(&annOther)
+	if ann != 1 || annOther != 1 {
+		t.Errorf("announcements: %d kept without author, %d of the other user; want 1 and 1", ann, annOther)
 	}
 	var kept, keptOther int
 	sqlDB.QueryRow(`SELECT COUNT(*) FROM update_attempts WHERE actor_id IS NULL`).Scan(&kept)

@@ -27,7 +27,7 @@ test.describe.configure({ timeout: 120_000 });
 /** The learner's Settings tabs (lib/settings/tabs.ts; Data and Admin are the administrator's). */
 const LEARNER_TABS = ['workspaces', 'layout', 'appearance', 'study', 'keyboard', 'features', 'notifications', 'ai', 'account'];
 /** The Admin tab's sections (ADMIN_SECTIONS in lib/settings/tabs.ts). */
-const ADMIN_SECTIONS = ['users', 'groups', 'invites', 'email', 'security', 'signin', 'backup', 'storage', 'health', 'updates'];
+const ADMIN_SECTIONS = ['users', 'groups', 'announcements', 'invites', 'email', 'security', 'signin', 'backup', 'storage', 'health', 'updates'];
 
 /** A run of 120 characters with no break opportunity. */
 const LONG = 'x'.repeat(120);
@@ -93,6 +93,7 @@ test('every main page fits a 360 px phone', async ({ page, learner }) => {
 		'/notebook/practise',
 		'/plan',
 		'/groups',
+		'/announcements',
 		'/scripts',
 		'/practice',
 		'/practice/conjugation',
@@ -572,6 +573,23 @@ test('the group pages fit a 360 px phone: a long name and description (#313)', a
 	await admin.call('PUT', `/api/admin/groups/${group.id}/members/${me.id}`, { role: 'groupAdmin', currentPassword: ADMIN.password });
 	await check(page, '/groups');
 	await check(page, `/groups/${group.id}`);
+});
+
+test('an announcement banner with a long title and address fits a 360 px phone (#320)', async ({ page, admin }) => {
+	const { announcement } = await admin.post<{ announcement: { id: number } }>('/api/admin/announcements', {
+		audience: 'all',
+		severity: 'important',
+		lang: 'en',
+		title: 'x'.repeat(120),
+		body: `${LONG} https://example.org/${'a'.repeat(300)}`
+	});
+	try {
+		await check(page, '/');
+		await expect(page.locator('.announcement-banners section')).toHaveCount(1);
+		await check(page, '/announcements');
+	} finally {
+		await admin.call('DELETE', `/api/admin/announcements/${announcement.id}`);
+	}
 });
 
 test('a planted overflow fails the guard', async ({ page }) => {

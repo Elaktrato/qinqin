@@ -18,6 +18,7 @@
 	import { completeProvider } from '$lib/api/oidc';
 	import type { LoginBody } from '$lib/api/mfa';
 	import { finishProviderFlow, flowStorage } from '$lib/account/oidcFlow';
+	import PublicAnnouncements from '$lib/announcements/PublicAnnouncements.svelte';
 	const app = useApp();
 
 	type View = 'password' | 'mfa' | 'emailStart' | 'emailCode';
@@ -257,6 +258,7 @@
 </svelte:head>
 
 <div class="page-body auth">
+	<PublicAnnouncements />
 	{#if view === 'password'}
 		<h1 tabindex="-1" bind:this={heading}>{t('auth.signIn.title')}</h1>
 

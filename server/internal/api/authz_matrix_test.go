@@ -154,6 +154,7 @@ func newAuthzWorld(t *testing.T) *authzWorld {
 	w.set("entry", entryIDOf(t, sqlDB, "zh", "学习"))
 	w.seedBob(t, dataDir, wsB)
 	w.seedGroups(t)
+	w.seedAnnouncements(t)
 	mint := func(user int64, scope string) string {
 		tok, _, err := auth.CreateToken(context.Background(), sqlDB, user, auth.TokenRequest{Name: "walk", Scope: scope, ExpiresInDays: 30})
 		if err != nil {
@@ -378,6 +379,24 @@ func (w *authzWorld) seedGroups(t *testing.T) {
 	}
 }
 
+// seedAnnouncements (#320): annB is bob's group's own announcement (the
+// first one, so a wildcard "1" names it), written by bob as its group
+// admin; alice is not in that group.
+func (w *authzWorld) seedAnnouncements(t *testing.T) {
+	t.Helper()
+	var out struct {
+		Announcement struct {
+			ID int64 `json:"id"`
+		} `json:"announcement"`
+	}
+	decodeJSON(t, doJSON(t, http.MethodPost, w.url, "/api/groups/"+w.ids["grpB"]+"/announcements", w.bob,
+		map[string]any{"severity": "important", "lang": "en", "title": authzMarker, "body": authzMarker + " body"}), &out)
+	if out.Announcement.ID == 0 {
+		t.Fatal("seed announcement")
+	}
+	w.set("annB", out.Announcement.ID)
+}
+
 func (w *authzWorld) multipart(t *testing.T, path, token string, fields map[string]string, file, name string, data []byte) *http.Response {
 	t.Helper()
 	var body bytes.Buffer
@@ -535,6 +554,18 @@ var authzProbes = map[string][]authzProbe{
 	"DELETE /api/groups/{id}/invites/{inviteId}": {{path: "/api/groups/{grpB}/invites/{invB}"}, {path: "/api/groups/{grpC}/invites/{invB}", want: 403},
 		// alice's own group: bob's invite is not one of its invites.
 		{path: "/api/groups/{grpA}/invites/{invB}"}},
+	// Announcements (#320): a group's announcement answers 404 to anyone not
+	// in the group; under her own group, bob's group's announcement is none
+	// of hers.
+	"POST /api/announcements/{id}/dismiss": {{path: "/api/announcements/{annB}/dismiss"}},
+	"GET /api/groups/{id}/announcements":   {{path: "/api/groups/{grpB}/announcements"}, {path: "/api/groups/{grpC}/announcements", want: 403}},
+	"POST /api/groups/{id}/announcements": {{path: "/api/groups/{grpB}/announcements", body: `{"severity":"info","lang":"en","title":"t","body":"b"}`},
+		{path: "/api/groups/{grpC}/announcements", body: `{"severity":"info","lang":"en","title":"t","body":"b"}`, want: 403}},
+	"PATCH /api/groups/{id}/announcements/{announcementId}": {{path: "/api/groups/{grpB}/announcements/{annB}", body: `{"title":"taken"}`},
+		{path: "/api/groups/{grpC}/announcements/{annB}", body: `{"title":"taken"}`, want: 403},
+		{path: "/api/groups/{grpA}/announcements/{annB}", body: `{"title":"taken"}`}},
+	"DELETE /api/groups/{id}/announcements/{announcementId}": {{path: "/api/groups/{grpB}/announcements/{annB}"},
+		{path: "/api/groups/{grpC}/announcements/{annB}", want: 403}, {path: "/api/groups/{grpA}/announcements/{annB}"}},
 	// Permissions per group (#319): group admins only, like the members list.
 	"GET /api/groups/{id}/permissions": {{path: "/api/groups/{grpB}/permissions"}, {path: "/api/groups/{grpC}/permissions", want: 403}},
 	"PUT /api/groups/{id}/permissions": {{path: "/api/groups/{grpB}/permissions", body: `{"narrowed":{"aiOwnKey":true}}`},
@@ -547,6 +578,8 @@ var authzProbes = map[string][]authzProbe{
 // layer were not kept apart: shared entries with bob's patch and sentences,
 // the dictionary search, and alice's own lists.
 var authzLeakPaths = []string{
+	"/api/announcements",
+	"/api/announcements/public",
 	"/api/entries/{entry}",
 	"/api/entries/{entry}/examples",
 	"/api/search?q=学习",
@@ -786,6 +819,7 @@ func TestAuthorizationMatrix(t *testing.T) {
 		{"/api/groups/{grpB}", authzMarker},
 		{"/api/groups/{grpB}/members", `"id":{bobID}`},
 		{"/api/groups/{grpB}/invites", `"id":{invB},`},
+		{"/api/groups/{grpB}/announcements", authzMarker},
 	} {
 		status, _, body := w.send(t, http.MethodGet, authzProbe{path: c.path}, w.bob)
 		if status != 200 || !strings.Contains(body, w.replacer.Replace(c.has)) {

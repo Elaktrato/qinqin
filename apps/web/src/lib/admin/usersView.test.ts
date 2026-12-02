@@ -123,16 +123,18 @@ describe('generateTempPassword', () => {
 		});
 		expect(pw).toBe('ABABABABABABABAB');
 	});
-	it('draws again until every character class is there', () => {
-		const rounds = [[0, 1], [0, 30, 56]]; // 'AB…' lacks a digit and a lowercase letter; 'A', 'b'…, '9'
-		let call = 0;
-		const pw = generateTempPassword((b) => {
-			const r = rounds[Math.min(call++, rounds.length - 1)];
-			for (let i = 0; i < b.length; i++) b[i] = r[i % r.length];
-			return b;
-		});
-		expect(call).toBeGreaterThan(1);
-		expect(failedRules(DEFAULT_POLICY, 'someone', pw)).toEqual([]);
+	// The regression behind the OOM in UsersAdmin.dom.test.ts: a random source that keeps giving the same byte made
+	// the old "draw again until every class is there" loop run forever, allocating each round.
+	it('always ends, with every character class, even when the random source repeats one byte', () => {
+		for (const byte of [0, 3, 30, 56, 227]) {
+			const pw = generateTempPassword((b) => b.fill(byte));
+			expect(pw).toMatch(/^([A-HJ-NP-Za-km-z2-9]{4}-){3}[A-HJ-NP-Za-km-z2-9]{4}$/);
+			expect(failedRules(DEFAULT_POLICY, 'someone', pw)).toEqual([]);
+		}
+	});
+	it('refuses a random source that never gives a usable byte instead of hanging', () => {
+		expect(() => generateTempPassword((b) => b.fill(255))).toThrow(/random/);
+		expect(() => sampleChars(4, (b) => b.fill(255))).toThrow(/random/);
 	});
 });
 
