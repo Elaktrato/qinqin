@@ -33,6 +33,11 @@ const (
 	// KindAnnouncement is an administrator's announcement sent by email
 	// (#320): the subject names only the site, the body carries the text.
 	KindAnnouncement Kind = "announcement"
+	// The inactive account policy (#341): the warning before any action,
+	// naming the dates of the steps that follow, and the notice that the
+	// account was disabled. Subjects name only the site.
+	KindInactiveWarning  Kind = "inactive_warning"
+	KindInactiveDisabled Kind = "inactive_disabled"
 )
 
 // The mail catalogue (docs/contracts/i18n/): one flat JSON file per
@@ -115,10 +120,15 @@ type TemplateData struct {
 	// An announcement (#320): its title and plain text, in the body only.
 	Title string
 	Text  string
+
+	// The inactive account policy (#341): the recipient's username (body
+	// only) and, for its lines, a date (YYYY-MM-DD, UTC).
+	User string
+	Date string
 }
 
 func (d TemplateData) args() map[string]any {
-	return map[string]any{"site": d.Site, "link": d.Link, "code": d.Code, "minutes": d.Minutes, "hours": d.Hours, "lines": d.Lines, "unsubscribe": d.Unsubscribe, "title": d.Title, "text": d.Text}
+	return map[string]any{"site": d.Site, "link": d.Link, "code": d.Code, "minutes": d.Minutes, "hours": d.Hours, "lines": d.Lines, "unsubscribe": d.Unsubscribe, "title": d.Title, "text": d.Text, "user": d.User, "date": d.Date}
 }
 
 func lookup(lang, key string) (string, bool) {
