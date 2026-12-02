@@ -1,0 +1,38 @@
+{
+  "_doc": "The inactive account policy's planner (#341): an account and a policy at now give the account's stage (active, warned, disabled by the policy, exempt, skipped: disabled by an administrator), the reason of an exemption or skip, the next step (none, warn, notify: a disabled account is told its deletion date, disable, delete, clear: used again after a warning), when it is due (at, null for none) and whether it is due now. Months are calendar months. The account: lastActive (the clock start: the latest of the last activity, the creation, a re-enable, a removed exemption), the flags, warnable (mail is set up, the email policy is on and the address is verified), warnedAt and the dates the warning named (disableDue, deleteDue). The policy: enabled, warnMonths, disableMonths, deleteMonths (0 = off), exemptTokenHolders, enabledAt. Go: server/internal/inactivity/contract_test.go replays Plan.",
+  "defaults": {
+    "policy": {"enabled": true, "warnMonths": 11, "disableMonths": 0, "deleteMonths": 12, "exemptTokenHolders": true, "enabledAt": "2025-01-01T00:00:00Z"},
+    "account": {"lastActive": "2025-01-10T00:00:00Z", "admin": false, "groupAdmin": false, "exempt": false, "exemptGroup": false, "tokenHolder": false, "disabled": false, "policyDisabled": false, "warnable": true, "warnedAt": null, "disableDue": null, "deleteDue": null}
+  },
+  "cases": [
+    {"name": "active: the warning is planned at 11 months", "now": "2025-06-01T00:00:00Z", "stage": "active", "next": "warn", "at": "2025-12-10T00:00:00Z", "due": false},
+    {"name": "the warning is due", "now": "2025-12-10T00:00:00Z", "stage": "active", "next": "warn", "at": "2025-12-10T00:00:00Z", "due": true},
+    {"name": "warned: deletion on the named date", "account": {"warnedAt": "2025-12-10T00:00:00Z", "deleteDue": "2026-01-10T00:00:00Z"}, "now": "2026-01-09T00:00:00Z", "stage": "warned", "next": "delete", "at": "2026-01-10T00:00:00Z", "due": false},
+    {"name": "warned: deletion due", "account": {"warnedAt": "2025-12-10T00:00:00Z", "deleteDue": "2026-01-10T00:00:00Z"}, "now": "2026-01-10T00:00:00Z", "stage": "warned", "next": "delete", "at": "2026-01-10T00:00:00Z", "due": true},
+    {"name": "a lengthened timeline postpones the named date", "policy": {"deleteMonths": 14}, "account": {"warnedAt": "2025-12-10T00:00:00Z", "deleteDue": "2026-01-10T00:00:00Z"}, "now": "2026-01-10T00:00:00Z", "stage": "warned", "next": "delete", "at": "2026-03-10T00:00:00Z", "due": false},
+    {"name": "used after the warning: cleared", "account": {"lastActive": "2025-12-20T00:00:00Z", "warnedAt": "2025-12-10T00:00:00Z", "deleteDue": "2026-01-10T00:00:00Z"}, "now": "2026-01-10T00:00:00Z", "stage": "warned", "next": "clear", "at": "2026-01-10T00:00:00Z", "due": true},
+    {"name": "no date named for the next step: warned again", "account": {"warnedAt": "2025-12-10T00:00:00Z"}, "now": "2026-01-10T00:00:00Z", "stage": "warned", "next": "warn", "at": "2026-01-10T00:00:00Z", "due": true},
+    {"name": "cannot be warned: disabled at the first action", "account": {"warnable": false}, "now": "2026-01-10T00:00:00Z", "stage": "active", "next": "disable", "at": "2026-01-10T00:00:00Z", "due": true},
+    {"name": "cannot be warned: not sooner after switching on than a warning's notice", "policy": {"enabledAt": "2026-01-05T00:00:00Z"}, "account": {"warnable": false}, "now": "2026-01-10T00:00:00Z", "stage": "active", "next": "disable", "at": "2026-02-05T00:00:00Z", "due": false},
+    {"name": "cannot be warned, disabled by the policy: never deleted", "account": {"warnable": false, "disabled": true, "policyDisabled": true}, "now": "2027-01-10T00:00:00Z", "stage": "disabled", "next": "none", "at": null, "due": false},
+    {"name": "with a disable step: disabled on its date", "policy": {"disableMonths": 12, "deleteMonths": 13}, "account": {"warnedAt": "2025-12-10T00:00:00Z", "disableDue": "2026-01-10T00:00:00Z", "deleteDue": "2026-02-10T00:00:00Z"}, "now": "2026-01-10T00:00:00Z", "stage": "warned", "next": "disable", "at": "2026-01-10T00:00:00Z", "due": true},
+    {"name": "disabled by the policy: deleted on the named date", "policy": {"disableMonths": 12, "deleteMonths": 13}, "account": {"disabled": true, "policyDisabled": true, "warnedAt": "2025-12-10T00:00:00Z", "deleteDue": "2026-02-10T00:00:00Z"}, "now": "2026-02-10T00:00:00Z", "stage": "disabled", "next": "delete", "at": "2026-02-10T00:00:00Z", "due": true},
+    {"name": "disabled by the policy without a named deletion date: notified first", "policy": {"disableMonths": 12, "deleteMonths": 13}, "account": {"disabled": true, "policyDisabled": true, "warnedAt": "2025-12-10T00:00:00Z"}, "now": "2026-02-10T00:00:00Z", "stage": "disabled", "next": "notify", "at": "2026-02-10T00:00:00Z", "due": true},
+    {"name": "an administrator is exempt", "account": {"admin": true}, "now": "2030-01-01T00:00:00Z", "stage": "exempt", "reason": "admin", "next": "none", "at": null, "due": false},
+    {"name": "a disabled administrator is exempt", "account": {"admin": true, "disabled": true}, "now": "2030-01-01T00:00:00Z", "stage": "exempt", "reason": "admin", "next": "none", "at": null, "due": false},
+    {"name": "a group admin is exempt", "account": {"groupAdmin": true}, "now": "2030-01-01T00:00:00Z", "stage": "exempt", "reason": "groupAdmin", "next": "none", "at": null, "due": false},
+    {"name": "a marked account is exempt", "account": {"exempt": true}, "now": "2030-01-01T00:00:00Z", "stage": "exempt", "reason": "marked", "next": "none", "at": null, "due": false},
+    {"name": "an exempt group's member is exempt", "account": {"exemptGroup": true}, "now": "2030-01-01T00:00:00Z", "stage": "exempt", "reason": "group", "next": "none", "at": null, "due": false},
+    {"name": "a token holder is exempt", "account": {"tokenHolder": true}, "now": "2030-01-01T00:00:00Z", "stage": "exempt", "reason": "token", "next": "none", "at": null, "due": false},
+    {"name": "a token holder when token holders are not exempt", "policy": {"exemptTokenHolders": false}, "account": {"tokenHolder": true}, "now": "2025-12-10T00:00:00Z", "stage": "active", "next": "warn", "at": "2025-12-10T00:00:00Z", "due": true},
+    {"name": "an administrator's disable is left alone", "account": {"disabled": true}, "now": "2030-01-01T00:00:00Z", "stage": "skipped", "reason": "disabledByAdmin", "next": "none", "at": null, "due": false},
+    {"name": "the policy off plans nothing", "policy": {"enabled": false}, "now": "2030-01-01T00:00:00Z", "stage": "active", "next": "none", "at": null, "due": false}
+  ],
+  "dates": {
+    "_doc": "The dates a warning sent at sentAt names: each step on its month count after lastActive, never sooner after the warning than the step's distance from the warning (a late warning still gives the full notice); a step that is off names none (null).",
+    "cases": [
+      {"name": "on time", "policy": {"warnMonths": 11, "disableMonths": 12, "deleteMonths": 13}, "lastActive": "2025-01-10T00:00:00Z", "sentAt": "2025-12-10T00:00:00Z", "disableOn": "2026-01-10T00:00:00Z", "deleteOn": "2026-02-10T00:00:00Z"},
+      {"name": "late", "policy": {"warnMonths": 11, "disableMonths": 0, "deleteMonths": 12}, "lastActive": "2025-01-10T00:00:00Z", "sentAt": "2027-03-05T00:00:00Z", "disableOn": null, "deleteOn": "2027-04-05T00:00:00Z"}
+    ]
+  }
+}

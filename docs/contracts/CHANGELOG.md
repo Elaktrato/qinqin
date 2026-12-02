@@ -5,6 +5,19 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #341 — the inactive account policy (contract 99)
+
+- **New contract `inactivity/`**: what counts as activity, the policy and its rules (`policy.json`, replayed by Go and
+  the web form), exemptions, the warn / disable / delete timeline with the dates a warning names and accounts that
+  cannot be warned (`timeline.json`, replayed by Go), the answers (`inactivity.json`).
+- **New routes:** `GET|PUT /api/admin/inactivity`, `POST /api/admin/inactivity/preview`,
+  `PUT /api/admin/users/{id}/inactivity-exempt` (administrators; never an access token; never cached).
+- **Re-authentication:** saving the policy switched on needs the strong re-authentication of the bulk actions
+  (`auth/admin-reauth.json`).
+- **Errors:** new `invalid_inactivity_policy` (422, with `rule`).
+- **Audit:** new actions `inactive_warned`, `inactive_notified`, `inactive_cleared`, `inactive_disabled`,
+  `inactive_deleted` (actor "inactivity policy"), `inactivity_policy_changed`, `inactivity_exempt_set`.
+- **Mail:** new kinds `inactive_warning` and `inactive_disabled` (subjects name only the site).
 ## #320 — announcements to everyone or a group (contract 94)
 
 - **New contract `announcements/`**: the model, who writes and who sees what (`README.md`), the answers
