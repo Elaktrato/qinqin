@@ -39,6 +39,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   allow is enough unless another group denies; group admins can only turn things off for their group. The server
   enforces every permission (`403 permission_denied`); the app hides what is not allowed and says why. Every change
   is audited.
+- **User overview** (#315, Settings → Admin → Overview): per person, numbers only: days since they last studied,
+  reviews in the last 7 and 30 days, storage used, groups, account state and sign-in state (second factors, live
+  sessions, last sign-in, access tokens and their expiry); filter, sort, a 30-day chart per person and a CSV export.
+  Group admins see their active members' activity numbers on the group page, which members are told when they join.
+  Never decks, cards, journal, notes, books or study history (contract 98).
 - **Secrets at rest** (#328): a new page lists where every secret lives and how it is protected
   ([Secrets at rest](../wiki/Admin-secrets.md)). `qinqin secret status` counts the values sealed with
   `QINQIN_SECRET`, `qinqin secret rotate` re-seals all of them under a new secret in one transaction (a wrong old
