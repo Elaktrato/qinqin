@@ -69,6 +69,7 @@
   "nothing_to_seed": {"status": 409, "meaning": "Run seed after an update: no installed bundled pack differs from the image's, or the server has no seed roots."},
   "seed_running": {"status": 409, "meaning": "Run seed after an update: a seed is already running; one at a time."},
   "backup_running": {"status": 409, "meaning": "An administrator's whole-server backup is already running; one at a time."},
+  "repair_running": {"status": 409, "meaning": "Health (#309): the same repair (package rebuild or search reindex) is already running in the background; wait until it has finished."},
   "stage_not_ready": {"status": 409, "meaning": "The uploaded backup is still being checked, was refused or was already used; apply only when the status is ready."},
   "unresolved_entries": {"status": 409, "meaning": "The backup refers to words this server does not have; send \"unresolved\": \"drop\" to restore without them (the report lists them first)."},
   "unsupported_media_type": {"status": 415, "meaning": "The restore upload must be sent as application/zip."},

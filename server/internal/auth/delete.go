@@ -344,19 +344,19 @@ func (u *Users) DeleteUser(ctx context.Context, actorID, id int64, dataDir strin
 	return nil
 }
 
-// SweepOrphanUserDirs removes the per-user directories (UserDirs) of user
-// ids that no longer exist: a deletion whose file removal failed, or a
-// request that wrote a file just after the commit, leaves one behind. Names
-// that are not plain numbers are left alone. It returns how many it removed.
-func SweepOrphanUserDirs(ctx context.Context, sqlDB *sql.DB, dataDir string) (int, error) {
-	removed := 0
+// OrphanUserDirs lists the per-user directories (UserDirs) of user ids that
+// no longer exist, as "<dir>/<id>" with forward slashes, in UserDirs order and
+// then by name. It removes nothing (qinqin doctor, #309). Names that are not
+// plain numbers are left alone.
+func OrphanUserDirs(ctx context.Context, sqlDB *sql.DB, dataDir string) ([]string, error) {
+	var out []string
 	for _, dir := range UserDirs {
 		entries, err := os.ReadDir(filepath.Join(dataDir, dir))
 		if errors.Is(err, os.ErrNotExist) {
 			continue
 		}
 		if err != nil {
-			return removed, fmt.Errorf("list %s: %w", dir, err)
+			return out, fmt.Errorf("list %s: %w", dir, err)
 		}
 		for _, e := range entries {
 			id, perr := strconv.ParseInt(e.Name(), 10, 64)
@@ -369,14 +369,27 @@ func SweepOrphanUserDirs(ctx context.Context, sqlDB *sql.DB, dataDir string) (in
 				continue
 			}
 			if !errors.Is(err, sql.ErrNoRows) {
-				return removed, fmt.Errorf("check user %d: %w", id, err)
+				return out, fmt.Errorf("check user %d: %w", id, err)
 			}
-			if err := os.RemoveAll(filepath.Join(dataDir, dir, e.Name())); err != nil {
-				log.Printf("sweep: remove %s/%s: %v", dir, e.Name(), err)
-				continue
-			}
-			removed++
+			out = append(out, dir+"/"+e.Name())
 		}
 	}
-	return removed, nil
+	return out, nil
+}
+
+// SweepOrphanUserDirs removes the per-user directories (UserDirs) of user
+// ids that no longer exist (OrphanUserDirs): a deletion whose file removal
+// failed, or a request that wrote a file just after the commit, leaves one
+// behind. It returns how many it removed.
+func SweepOrphanUserDirs(ctx context.Context, sqlDB *sql.DB, dataDir string) (int, error) {
+	orphans, err := OrphanUserDirs(ctx, sqlDB, dataDir)
+	removed := 0
+	for _, rel := range orphans {
+		if err := os.RemoveAll(filepath.Join(dataDir, filepath.FromSlash(rel))); err != nil {
+			log.Printf("sweep: remove %s: %v", rel, err)
+			continue
+		}
+		removed++
+	}
+	return removed, err
 }

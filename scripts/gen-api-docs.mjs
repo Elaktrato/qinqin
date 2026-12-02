@@ -18,7 +18,7 @@ const ACCESS = [
 	['user', 'Signed-in user', 'A full session (`Authorization: Bearer <token>`).'],
 	['session', 'Any session', 'Also open to a restricted session (forced password change, required two-step enrolment) where the route allows it.'],
 	['admin', 'Administrator', 'A full administrator session.'],
-	['admin-signed-in', 'Administrator (signed-in check)', 'Custom AI endpoint management, the storage overview and off-site backups: a signed-in user is required first, then the handler answers 403 `forbidden` to non-administrators.']
+	['admin-signed-in', 'Administrator (signed-in check)', 'Custom AI endpoint management, the storage overview, the health checks and off-site backups: a signed-in user is required first, then the handler answers 403 `forbidden` to non-administrators.']
 ];
 
 // tokenLabel words a route's access token rule for the Token column.

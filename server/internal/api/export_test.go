@@ -107,6 +107,9 @@ func WithPushSender(sender reminders.PushSender) Option {
 	}
 }
 
+// WithHealthDone receives a repair's name once per finished background repair.
+func WithHealthDone(ch chan string) Option { return func(s *server) { s.health.done = ch } }
+
 // PasskeyOriginForTest exposes the public-address check of passkeys (#156).
 func PasskeyOriginForTest(address string) (origin, rpID, reason string) {
 	return passkeyOrigin(address)

@@ -386,6 +386,16 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font/licence names stay as they are. Pu
 | Horizontal / Vertical | 横書き / 縦書き | never 横方向 / 縦方向; no 「（上から下）」 after 縦書き |
 | This book is set vertically | この本は縦書きで組まれています。 | 組む is the publishing word |
 
+## Health checks (#309)
+
+| English | Japanese | Note |
+|---|---|---|
+| Health (admin page and section) | ヘルスチェック | |
+| passed / warning / problem (levels) | 正常 / 警告 / 問題 | summary 「正常#件、警告#件、問題#件」 |
+| repair (from the health page) | 修復 | buttons in noun/verb-stem form: 再作成, 再構築 |
+| sealed / decrypt (secrets) | 暗号化 / 復号 | never 開く |
+| write-ahead log | 先行書き込みログ（WAL） | |
+
 ## Updates from Settings (#153, #155)
 
 | English | Japanese | Note |

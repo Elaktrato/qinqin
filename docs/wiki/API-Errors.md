@@ -74,6 +74,7 @@ Every error body is JSON `{"error": code, "message": "English sentence"}`. Branc
 | `provider_failed` | 502 | The deployment provider refused the update or could not be reached; reason is unreachable, blocked, timeout, unauthorized, rejected or not_writable, attemptId the logged attempt. Never the provider's address. |
 | `nothing_to_seed` | 409 | Run seed after an update: no installed bundled pack differs from the image's, or the server has no seed roots. |
 | `seed_running` | 409 | Run seed after an update: a seed is already running; one at a time. |
+| `repair_running` | 409 | Health (#309): the same repair (package rebuild or search reindex) is already running in the background; wait until it has finished. |
 | `stage_not_ready` | 409 | The uploaded backup is still being checked, was refused or was already used; apply only when the status is ready. |
 | `unresolved_entries` | 409 | The backup refers to words this server does not have; send "unresolved": "drop" to restore without them (the report lists them first). |
 | `unsupported_media_type` | 415 | The restore upload must be sent as application/zip. |

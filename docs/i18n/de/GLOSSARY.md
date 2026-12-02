@@ -353,6 +353,17 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font names stay as they are.
 | Horizontal / Vertical (top to bottom) | Waagerecht / Senkrecht (von oben nach unten) | keep the pair; if ever changed, both to „Horizontal / Vertikal“ |
 | This book is set vertically | „Dieses Buch ist im Original senkrecht gesetzt.“ | „gesetzt“ (typesetting); „im Original“ keeps it true after switching to Waagerecht |
 
+## Health checks (#309)
+
+| English | German | Note |
+|---|---|---|
+| Health (admin page and section) | die Systemprüfung | Einstellungen → Admin → Systemprüfung |
+| check / passed / warning / problem | die Prüfung / bestanden / die Warnung / das Problem | |
+| repair (a safe fix on the health page) | die Reparatur | „hat über die Systemprüfung eine Reparatur ausgeführt“ |
+| sealed / decrypt (secrets under QINQIN_SECRET) | verschlüsselt / entschlüsseln | never „öffnen“ |
+| font file | die Schriftartdatei | „Schrift“ is the Scripts feature |
+| build (of a download package) | der Build / neu bauen | |
+
 ## Updates from Settings (#153, #155)
 
 | English | German | Note |

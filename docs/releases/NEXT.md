@@ -101,6 +101,14 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   translations; ask follow-up questions about each correction. Every exercise counts like a drill answer (heatmap,
   goals, XP, streak); a mistake puts the sentence into the mistake notebook and the **Translation** drill brings it
   back, self-graded against the model translations. Only the sentence, its original and your translation are sent.
+- **Health checks** (#309): `qinqin doctor` on the server and Settings → Admin → Health check the database (integrity,
+  dangling rows, migrations, the write-ahead log), the packs (manifests, licence files, audio and font files, leftover
+  rows), the download packages (current and intact), the search index, the settings (`QINQIN_SECRET` able to decrypt
+  what is stored, email, web push, the public URL and the reverse proxy headers), the disk, the last server backup and
+  the bundled packs (missing ones, with the `qinqin seed` hint, and their pinned checksums). Each finding has a level,
+  one line and its fix; `--fix` and the page's buttons apply the safe repairs (checkpoint, rebuild download packages,
+  rebuild the search index), never deleting user data. `--json` for scripts; exit code 1 on a problem. New admin
+  routes `GET /api/admin/health`, `POST /api/admin/health/repair` (contract 87).
 - **Storage overview** (#310): Settings → Admin → Storage shows where the disk space goes: the total and free space,
   each category (database, packs, imported dictionaries, download packages, books and texts, journal photos, profile
   pictures, AI audio, backups before a restore, cache, temporary files), the database by table group, each person and

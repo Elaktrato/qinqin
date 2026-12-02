@@ -68,6 +68,7 @@ export const API_ERROR_KEYS: Readonly<Record<string, MessageKey>> = {
 	export_too_large: 'apiError.exportTooLarge',
 	restore_running: 'apiError.restoreRunning',
 	backup_running: 'apiError.backupRunning',
+	repair_running: 'apiError.repairRunning',
 	confirm_required: 'apiError.confirmRequired',
 	update_unavailable: 'apiError.updateUnavailable',
 	update_running: 'apiError.updateRunning',

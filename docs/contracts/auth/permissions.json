@@ -284,6 +284,12 @@
 			"owner": "ticket"
 		},
 		{
+			"pattern": "GET /api/admin/health",
+			"access": "admin-signed-in",
+			"token": null,
+			"owner": "admin"
+		},
+		{
 			"pattern": "GET /api/admin/invites",
 			"access": "admin",
 			"token": null,
@@ -1223,6 +1229,12 @@
 		{
 			"pattern": "POST /api/admin/dictionaries",
 			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "POST /api/admin/health/repair",
+			"access": "admin-signed-in",
 			"token": null,
 			"owner": "admin"
 		},

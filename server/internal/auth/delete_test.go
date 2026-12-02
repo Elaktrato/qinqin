@@ -314,6 +314,16 @@ func TestSweepOrphanUserDirs(t *testing.T) {
 	}
 	keep := []string{mk("books", strconv.FormatInt(live, 10)), mk("journal", strconv.FormatInt(live, 10)), mk("books", "notanumber"), mk("books", "007")}
 	gone := []string{mk("books", "9999"), mk("journal", "9998")}
+	// qinqin doctor (#309) lists them without removing anything.
+	listed, err := auth.OrphanUserDirs(context.Background(), sqlDB, data)
+	if err != nil || !slices.Equal(listed, []string{"books/9999", "journal/9998"}) {
+		t.Fatalf("listed %v (%v)", listed, err)
+	}
+	for _, p := range gone {
+		if _, err := os.Stat(p); err != nil {
+			t.Fatalf("listing removed %s", p)
+		}
+	}
 	n, err := auth.SweepOrphanUserDirs(context.Background(), sqlDB, data)
 	if err != nil || n != 2 {
 		t.Fatalf("removed %d (%v), want 2", n, err)

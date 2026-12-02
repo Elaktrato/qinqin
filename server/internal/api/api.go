@@ -125,6 +125,8 @@ type server struct {
 	push       *pushSetup       // nil: the defaults (WithPush)
 	testGate   reminderTestGate // one reminder test a minute per account
 	storage    storageState     // the last storage report and the running scan (#310)
+	health     healthState      // the health checks and the repairs running (#309)
+	packRoots  []string         // the seed roots the health checks read (WithPackRoots)
 	apply      applyState       // the deployment provider, the image and the reseed (#153, #155)
 	offsite    *offsite.Runner  // off-site backups and restore tests (#233); set by newServer
 }
@@ -447,6 +449,11 @@ func (s *server) routes() []route {
 		{"GET /api/admin/storage/users", s.handleAdminStorageUsers, accAdminSignedIn, nil, noTok, ownAdmin},
 		{"DELETE /api/admin/storage/users/{id}/ai-audio", s.handleAdminClearAIAudio, accAdminSignedIn, nil, noTok, ownAdmin},
 		{"POST /api/admin/storage/backups/prune", s.handleAdminPruneBackups, accAdminSignedIn, nil, noTok, ownAdmin},
+		// Health checks (#309, docs/contracts/health/): qinqin doctor's quick
+		// checks and its safe repairs; admin (anonymous 401, signed-in
+		// non-admin 403), no access tokens.
+		{"GET /api/admin/health", s.handleAdminHealth, accAdminSignedIn, nil, noTok, ownAdmin},
+		{"POST /api/admin/health/repair", s.handleAdminHealthRepair, accAdminSignedIn, nil, noTok, ownAdmin},
 		{"GET /api/admin/offsite-backup", s.handleGetOffsite, accAdminSignedIn, nil, noTok, ownAdmin},
 		{"PUT /api/admin/offsite-backup", s.handlePutOffsite, accAdminSignedIn, nil, noTok, ownAdmin},
 		{"POST /api/admin/offsite-backup/key", s.handleOffsiteKey, accAdminSignedIn, nil, noTok, ownAdmin},

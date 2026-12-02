@@ -515,6 +515,30 @@ The 57 new keys of translation exercises (`practice.translation.*`, `activity.so
 - R1 only: `source.courseLine` „Aus dem Kurs „{course}““ (an English title in quotes).
 - Glossary: model translation = „Musterübersetzung“; the self-grade pair „Hatte ich richtig“ / „Noch nicht“.
 
+## Health checks (2026-12-01, #309)
+
+The 92 new keys of Settings → Admin → Health (`admin.health.*`, `settings.admin.health`, two audit actions), read by two
+native-German teacher agents (R1, R2) in two rounds (the second after the plurals were rebuilt to span whole messages,
+which the message format requires). Applied:
+
+- Agreed by both: `admin.audit.action.healthRepair` („über/in der Systemprüfung eine Reparatur“: the check itself is
+  not repaired), `cliHint` („Prüfsummen aller Dateien“), `error`/`loadError` (not the colloquial „laufen“), the
+  integrity finding („Beende den Server, leg eine Kopie … an“: „sichere“ clashed with „Sicherung“, „anhalten“ reads as
+  pausing), `migrations.newer` (the version reference and „wieder her“), `migrations.pending` (no restart as subject;
+  round 2: „steht noch aus“), the plural agreement of `packs.files.ok`, `packs.orphans.orphans`, `seed.missing.ok` and
+  `secret.unsealable` (now whole-message plurals), `seed.missing.missing` („Bei einer Neuinstallation wäre es
+  vorhanden“), `seed.missing.outdated` („Version {bundled}“), `mail.notConfigured` (Bestätigungscodes, glossary),
+  `push.notCreated` (not „anmelden“, reserved for sign-in), `push.ok`/`secret.ok`/`secret.unsealable` („entschlüsseln“,
+  the opposite of the „verschlüsselt“ used for sealed), `secret.invalid` („kein Base64-Wert von 32 Byte“),
+  `secret.missing` (Authenticator-App), `backup.none`, `disk.critical` (Download-Pakete, not Pakete), `intro`,
+  `repairStarted` („Die Reparatur läuft …“), `run` „Noch einmal prüfen“.
+- One reviewer, applied: `packages.state.failed` „Der letzte Build …“ (R2), `staleTerms` (R2, keeps „gespeichert“),
+  `publicUrl.mismatch` „unter {seen}“ (R2), `disk.low`/`disk.ok` word order (R1); round 2: `more` one branch „… und
+  noch #.“ (gender), „Schriftartdatei“ (R2: „Schrift“ is the Scripts feature), `rotationPending` „beim nächsten
+  Start“, `orphans.orphans` one branch „zu einem gelöschten Konto“ (the English follows).
+- Not applied: none.
+- Glossary: a section „Health checks (#309)“.
+
 ## Reading settings (2026-12-01, #234)
 
 The 31 new keys of Settings → Appearance → Reading (`settings.appearance.reading.*`, `uiSize`, `studySize`, `size`,
