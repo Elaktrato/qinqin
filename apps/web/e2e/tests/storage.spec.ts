@@ -11,6 +11,9 @@ test.use({ viewport: PHONE, hasTouch: true, isMobile: true });
 
 test('an administrator sees where the disk space goes', async ({ page, admin, learner }) => {
 	await addBook(learner, 'ja', '秘密の本のタイトル', ['私は学校に行きます。']);
+	// Another spec on this worker's server may have scanned already (the dashboard starts one); a report up to 10
+	// minutes old is reused, so ask for a fresh one that sees this book.
+	await admin.post('/api/admin/storage/refresh', {});
 	await page.addInitScript((token) => localStorage.setItem('qinqin.token', token), admin.token);
 	await page.goto('/settings?tab=admin&section=storage');
 	await expect(page.getByRole('heading', { name: msg('admin.storage.title'), exact: true }).first()).toBeVisible();
