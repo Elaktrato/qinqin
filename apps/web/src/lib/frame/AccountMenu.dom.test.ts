@@ -40,6 +40,7 @@ async function store(failSave = false): Promise<ThemeStore> {
 		saveRow: vi.fn(async () => {
 			if (failSave) throw new Error('offline');
 		}),
+		fetchOwnThemes: vi.fn(async () => ({ themes: [], limit: 32 })),
 		storage: () => null,
 		media: () => null,
 		root: () => root

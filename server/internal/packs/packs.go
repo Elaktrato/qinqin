@@ -39,6 +39,15 @@ type Installed struct {
 // every type package's not-found error is (errors.Is).
 var ErrNotFound = pack.ErrNotFound
 
+// DemoPacks are the example packs of plugins/data: `qinqin seed` imports
+// them, the first-start auto-seed does not, and qinqin doctor does not miss
+// them.
+var DemoPacks = map[string]bool{"es-demo": true}
+
+// AutoSeedMarker is the server_meta key of the first-start auto-seed:
+// "running" while it has not finished, "done" once it has (cmd/qinqin).
+const AutoSeedMarker = "packs_auto_seed"
+
 // ErrUnknownType reports a pack type this package does not manage.
 var ErrUnknownType = errors.New("packs: unknown type")
 
