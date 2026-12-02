@@ -89,7 +89,7 @@ target `127.0.0.1:9090`, no token needed. To check by hand: `curl -s 127.0.0.1:9
 | `qinqin_sync_rounds_total` | `direction` (`push`, `pull`), `result` (`ok`, `client_error`, `error`) | Sync requests of signed-in clients |
 | `qinqin_sync_pushed_items_total` | — | Events and rows in accepted pushes |
 | `qinqin_auth_login_failures_total` | — | Sign-ins with a wrong username or password |
-| `qinqin_auth_throttled_total` | `layer` | Requests a sign-in or abuse throttle refused, by the throttle (`pair`, `account`, `client`, `mfa`, `reset`, …) |
+| `qinqin_auth_throttled_total` | `layer` | Requests a sign-in or abuse throttle refused, by the throttle (`pair`, `account`, `client`, `mfa`, `reset`, `signup`, `signup-all`, …) |
 | `qinqin_pack_import_duration_seconds` | `type`, `result` | Uploaded pack imports (histogram) |
 | `qinqin_backup_runs_total` | `kind`, `result` | Server backups (`server`: the admin's download) |
 | `qinqin_backup_duration_seconds` | `kind`, `result` | Their duration (histogram) |

@@ -46,7 +46,7 @@ const authTableCap = 65536
 
 // DefaultAuthPolicy is the policy of the design spec.
 func DefaultAuthPolicy() AuthPolicy {
-	return AuthPolicy{
+	p := AuthPolicy{
 		Client: ratelimit.BucketPolicy{Burst: 10, Every: 6 * time.Second, MaxKeys: authTableCap},
 		Pair: ratelimit.BackoffPolicy{Free: 5, First: time.Minute, Max: 15 * time.Minute,
 			Forget: time.Hour, GoodFor: 30 * 24 * time.Hour, MaxKeys: authTableCap},
@@ -117,8 +117,19 @@ func DefaultAuthPolicy() AuthPolicy {
 			"passkey-begin": {Burst: 30, Every: 2 * time.Second, MaxKeys: authTableCap},
 			"pat":           {Burst: 120, Every: 500 * time.Millisecond, MaxKeys: authTableCap},
 			"pat-create":    {Burst: 10, Every: 6 * time.Minute, MaxKeys: authTableCap},
+			// Sign-ups queued for approval (#321): 3 an hour per client and
+			// 30 an hour for the server; the administrators' "sign-ups
+			// waiting" mail at most once an hour (not a refusal).
+			"signup":        {Burst: 3, Every: 20 * time.Minute, MaxKeys: authTableCap},
+			"signup-all":    {Burst: 30, Every: 2 * time.Minute, MaxKeys: authTableCap},
+			"signup-notify": {Burst: 1, Every: time.Hour, MaxKeys: authTableCap},
 		},
 	}
+	// The social actions' daily budgets per user (#329, safety_social.go).
+	for name, b := range socialPolicies() {
+		p.Named[name] = b
+	}
+	return p
 }
 
 // WithAuthPolicy replaces the sign-in throttling numbers (tests only).

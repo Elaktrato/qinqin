@@ -488,3 +488,18 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font/licence names stay as they are. Pu
 | turn off / turn back on | オフにする / オンに戻す | a group admin's narrowing; chip グループ管理者によりオフ |
 | permission names | noun phrases (〜のアップロード, 〜の変更, 〜の利用) | they are embedded as {name} in 「{name}」をオンに戻す |
 | your group's settings | グループの設定 | notes: グループの設定により、… / …はグループの設定で決められています |
+
+## Registration approval (#321)
+
+| English | Japanese | Note |
+|---|---|---|
+| sign-up / Sign-ups (Admin section) | 登録申請 / 「登録申請」 | also in the audit lines (登録申請を承認しました) |
+| approve / deny | 承認 / 却下 | 却下 takes the request, never the person: {username}の申請を却下 |
+| With approval (registration mode) | 承認制 | next to 受付中 / 招待制 / 停止中 |
+| an administrator's invite link | サーバー管理者の招待リンク | a bare 管理者 could include グループ管理者, whose links queue |
+| separator in a row | ／ | never a half-width ・ or · with spaces |
+| plain text (a limit) | プレーンテキスト | 500文字以内のプレーンテキスト |
+
+| default (for new accounts or members, #314) | 初期設定 | not 既定 (that is a permission's server default) |
+| apply to existing members | 今いるメンバーに反映 | button 反映 |
+| study settings (#314) | 学習設定 | |

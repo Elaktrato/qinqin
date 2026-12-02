@@ -1,7 +1,7 @@
 # #315 — admin: user overview (activity, storage, security state; numbers only) (2026-12-02)
 
 Issue #315 (milestone v0.10.0, folded in from the former v0.11.0 administration work). Branch
-`feature/v0100-315-overview` from `feature/v0.10.0` at `99e79e17`. **Contract 98, no migration** (the orchestrator
+`feature/v0100-315-overview` from `feature/v0.10.0` at `99e79e17`. **Contract 100 (first 98; set by the orchestrator), no migration** (the orchestrator
 renumbers).
 
 ## Inputs read
@@ -183,3 +183,17 @@ Full gates on `451e737b`, in sequence: Go gofmt and vet clean, 84 packages ok, o
 964 files, 18,964 passed, 3 skipped, 0 failed; full e2e 240 passed, 1 skipped, 1 failed:
 `conventions.spec.ts` "no spec waits a fixed time" matched `test.setTimeout` in `user-overview.spec.ts`. Fixed by
 `test.describe.configure({ timeout })`; `conventions.spec.ts` and `user-overview.spec.ts` rerun after the fix.
+
+## Merge of `orch-batch-5` at `bfaef742` (#329, #340, #321, #314)
+
+Both sides kept: the catalogues merged key by key (no key changed on both sides); Admin sections users, overview,
+groups, announcements, reports, invites, signups, email, security, backup, storage, health, updates, maintenance;
+`export_test.go`, the contracts index and read order, CHANGELOG, NEXT.md, the wiki. The three overview routes are
+`mRead` in `maintenance_routes.go`. **Contract 100** (orchestrator). Generated files regenerated (permissions, routes,
+maintenance routes, API-Routes.md).
+
+**Note for #341 (merging after this):** #341 adds `account_activity.last_active_at`. The overview's
+`daysSinceActive` reads the newest `study_events.ts` (`overview.Activities`, one statement for all users). When #341
+lands, decide whether "last active" should be the newer of the two (a person who signs in but does not study) or stay
+"last studied" as now; the labels say "studied", so keeping study events is consistent, and the group view must keep
+showing whole days only, never a time.

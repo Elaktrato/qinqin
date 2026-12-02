@@ -160,6 +160,10 @@
 		"access": "user"
 	},
 	{
+		"pattern": "DELETE /api/safety/blocks/{userId}",
+		"access": "user"
+	},
+	{
 		"pattern": "DELETE /api/themes/own/{id}",
 		"access": "user"
 	},
@@ -169,6 +173,10 @@
 	},
 	{
 		"pattern": "DELETE /api/workspaces/{id}",
+		"access": "user"
+	},
+	{
+		"pattern": "GET /api/account/default-decks",
 		"access": "user"
 	},
 	{
@@ -216,11 +224,19 @@
 		"access": "public"
 	},
 	{
+		"pattern": "GET /api/admin/defaults",
+		"access": "admin"
+	},
+	{
 		"pattern": "GET /api/admin/groups",
 		"access": "admin"
 	},
 	{
 		"pattern": "GET /api/admin/groups/{id}",
+		"access": "admin"
+	},
+	{
+		"pattern": "GET /api/admin/groups/{id}/defaults",
 		"access": "admin"
 	},
 	{
@@ -240,6 +256,10 @@
 		"access": "admin"
 	},
 	{
+		"pattern": "GET /api/admin/maintenance",
+		"access": "admin"
+	},
+	{
 		"pattern": "GET /api/admin/offsite-backup",
 		"access": "admin-signed-in"
 	},
@@ -253,6 +273,14 @@
 	},
 	{
 		"pattern": "GET /api/admin/permissions",
+		"access": "admin"
+	},
+	{
+		"pattern": "GET /api/admin/registrations",
+		"access": "admin"
+	},
+	{
+		"pattern": "GET /api/admin/reports",
 		"access": "admin"
 	},
 	{
@@ -452,6 +480,10 @@
 		"access": "group-admin"
 	},
 	{
+		"pattern": "GET /api/groups/{id}/defaults",
+		"access": "group-admin"
+	},
+	{
 		"pattern": "GET /api/groups/{id}/invites",
 		"access": "group-admin"
 	},
@@ -465,6 +497,10 @@
 	},
 	{
 		"pattern": "GET /api/groups/{id}/permissions",
+		"access": "group-admin"
+	},
+	{
+		"pattern": "GET /api/groups/{id}/reports",
 		"access": "group-admin"
 	},
 	{
@@ -576,6 +612,10 @@
 		"access": "public"
 	},
 	{
+		"pattern": "GET /api/maintenance",
+		"access": "public"
+	},
+	{
 		"pattern": "GET /api/me/time-zone",
 		"access": "user"
 	},
@@ -613,6 +653,14 @@
 	},
 	{
 		"pattern": "GET /api/rows/{key}",
+		"access": "user"
+	},
+	{
+		"pattern": "GET /api/safety/blocks",
+		"access": "user"
+	},
+	{
+		"pattern": "GET /api/safety/warnings",
 		"access": "user"
 	},
 	{
@@ -760,6 +808,10 @@
 		"access": "user"
 	},
 	{
+		"pattern": "POST /api/account/default-decks/done",
+		"access": "user"
+	},
+	{
 		"pattern": "POST /api/account/email/resend",
 		"access": "session"
 	},
@@ -840,11 +892,19 @@
 		"access": "admin"
 	},
 	{
+		"pattern": "POST /api/admin/defaults/apply",
+		"access": "admin"
+	},
+	{
 		"pattern": "POST /api/admin/dictionaries",
 		"access": "admin"
 	},
 	{
 		"pattern": "POST /api/admin/groups",
+		"access": "admin"
+	},
+	{
+		"pattern": "POST /api/admin/groups/{id}/defaults/apply",
 		"access": "admin"
 	},
 	{
@@ -877,6 +937,18 @@
 	},
 	{
 		"pattern": "POST /api/admin/packs/staged/{token}",
+		"access": "admin"
+	},
+	{
+		"pattern": "POST /api/admin/registrations/{id}/approve",
+		"access": "admin"
+	},
+	{
+		"pattern": "POST /api/admin/registrations/{id}/deny",
+		"access": "admin"
+	},
+	{
+		"pattern": "POST /api/admin/reports/{id}/actions",
 		"access": "admin"
 	},
 	{
@@ -1068,6 +1140,10 @@
 		"access": "group-admin"
 	},
 	{
+		"pattern": "POST /api/groups/{id}/defaults/apply",
+		"access": "group-admin"
+	},
+	{
 		"pattern": "POST /api/groups/{id}/invites",
 		"access": "group-admin"
 	},
@@ -1077,6 +1153,10 @@
 	},
 	{
 		"pattern": "POST /api/groups/{id}/members",
+		"access": "group-admin"
+	},
+	{
+		"pattern": "POST /api/groups/{id}/reports/{reportId}/actions",
 		"access": "group-admin"
 	},
 	{
@@ -1156,6 +1236,18 @@
 		"access": "public"
 	},
 	{
+		"pattern": "POST /api/safety/blocks",
+		"access": "user"
+	},
+	{
+		"pattern": "POST /api/safety/reports",
+		"access": "user"
+	},
+	{
+		"pattern": "POST /api/safety/warnings/{id}/seen",
+		"access": "user"
+	},
+	{
 		"pattern": "POST /api/segment",
 		"access": "user"
 	},
@@ -1192,11 +1284,23 @@
 		"access": "session"
 	},
 	{
+		"pattern": "PUT /api/admin/defaults",
+		"access": "admin"
+	},
+	{
+		"pattern": "PUT /api/admin/groups/{id}/defaults",
+		"access": "admin"
+	},
+	{
 		"pattern": "PUT /api/admin/groups/{id}/members/{userId}",
 		"access": "admin"
 	},
 	{
 		"pattern": "PUT /api/admin/groups/{id}/permissions",
+		"access": "admin"
+	},
+	{
+		"pattern": "PUT /api/admin/maintenance",
 		"access": "admin"
 	},
 	{
@@ -1230,6 +1334,10 @@
 	{
 		"pattern": "PUT /api/features/{id}",
 		"access": "user"
+	},
+	{
+		"pattern": "PUT /api/groups/{id}/defaults",
+		"access": "group-admin"
 	},
 	{
 		"pattern": "PUT /api/groups/{id}/permissions",

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import BlockedPeople from '$lib/safety/BlockedPeople.svelte';
 	import { isImeKey } from '$lib/ui/ime';
 	import { errorText } from '$lib/api/apiErrors';
 	import { pageTitle } from '$lib/routing/pageTitle';
@@ -373,6 +374,13 @@
 
 			<div class="group" hidden={activeTab !== 'account'}>
 				<AccountSettings />
+			</div>
+
+			<div class="group" hidden={activeTab !== 'privacy'}>
+				<h2>{t('settings.privacy.title')}</h2>
+				<p class="hint">{t('settings.privacy.hint')}</p>
+				<!-- Mounted only while open: the list loads when the person looks at it (#329). -->
+				{#if activeTab === 'privacy'}<BlockedPeople />{/if}
 			</div>
 
 			{#if admin}

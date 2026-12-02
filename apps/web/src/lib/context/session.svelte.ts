@@ -13,6 +13,7 @@ import { Permissions } from '../groups/permissions.svelte';
 import { StudyDays } from '../time/studyDays';
 import { Notices } from '$lib/frame/notices.svelte';
 import { Announcements } from '$lib/announcements/state.svelte';
+import { Warnings } from '$lib/safety/warnings.svelte';
 import type { Connectivity } from '../pwa/offlineState.svelte';
 import { createStudyState, type StudyState } from '$lib/studycore/data';
 import { ReviewOutbox } from '$lib/studycore/events';
@@ -58,6 +59,8 @@ export class Session {
 	readonly notices = new Notices();
 	/** The announcements the user sees (#320): the banner and the list. */
 	readonly announcements: Announcements;
+	/** The moderators' warnings to the user (#329), each shown once. */
+	readonly warnings: Warnings;
 	/** The caller's feature switches. */
 	readonly features: FeatureSwitches;
 	/** What the caller's groups allow (#319): pages hide the rest; the server enforces it. */
@@ -95,6 +98,7 @@ export class Session {
 		this.features = new FeatureSwitches({ api, alive: () => this.alive });
 		this.announcements = new Announcements({ api, now, alive: () => this.alive, document: deps.document });
 		this.onDispose(() => this.announcements.dispose());
+		this.warnings = new Warnings({ api, alive: () => this.alive });
 		this.permissions = new Permissions({ api, alive: () => this.alive });
 		this.zone = new StudyDays({ local });
 		this.onDispose(() => this.zone.dispose());

@@ -76,7 +76,7 @@ describe('register page', () => {
 		await fireEvent.input(screen.getByLabelText('Password'), { target: { value: 'long-enough-pw' } });
 		await fireEvent.click(screen.getByRole('button', { name: 'Create account' }));
 		await waitFor(() =>
-			expect(register).toHaveBeenCalledWith('newcomer', 'long-enough-pw', { email: 'n@example.org', invite: 'tok-123' })
+			expect(register).toHaveBeenCalledWith('newcomer', 'long-enough-pw', { email: 'n@example.org', invite: 'tok-123', website: '' })
 		);
 	});
 
@@ -89,6 +89,24 @@ describe('register page', () => {
 		render(Page, { context: ctx.context });
 		expect((await screen.findByRole('alert')).textContent).toBe('This invite link is no longer valid.');
 		expect(screen.queryByLabelText('Username')).toBeNull();
+	});
+
+	it('in the approval mode shows the form with a note, then that the sign-up waits (#321)', async () => {
+		vi.mocked(getAuthOptions).mockResolvedValue(opts({ registration: 'approval' }) as never);
+		vi.mocked(register).mockResolvedValue({ kind: 'pending' } as never);
+		render(Page, { context: ctx.context });
+		expect(await screen.findByText(/An administrator approves new accounts/)).toBeTruthy();
+		// the honeypot is out of the accessibility tree and the tab order
+		const trap = document.querySelector('input[name="website"]') as HTMLInputElement;
+		expect(trap.tabIndex).toBe(-1);
+		expect(trap.closest('[aria-hidden="true"]')).not.toBeNull();
+		await fireEvent.input(screen.getByLabelText('Username'), { target: { value: 'newbie' } });
+		await fireEvent.input(screen.getByLabelText('Password'), { target: { value: 'long-enough-pw' } });
+		await fireEvent.click(screen.getByRole('button', { name: 'Create account' }));
+		expect(await screen.findByRole('heading', { name: 'Waiting for approval' })).toBeTruthy();
+		expect(screen.getByRole('status').textContent).toMatch(/waiting for an administrator's approval/);
+		expect(screen.queryByLabelText('Password')).toBeNull();
+		expect(register).toHaveBeenCalledWith('newbie', 'long-enough-pw', { email: '', invite: '', website: '' });
 	});
 
 	it('asks for an invite link in invite mode without one', async () => {

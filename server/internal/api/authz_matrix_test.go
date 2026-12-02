@@ -155,6 +155,7 @@ func newAuthzWorld(t *testing.T) *authzWorld {
 	w.seedBob(t, dataDir, wsB)
 	w.seedGroups(t)
 	w.seedAnnouncements(t)
+	w.seedSafety(t)
 	mint := func(user int64, scope string) string {
 		tok, _, err := auth.CreateToken(context.Background(), sqlDB, user, auth.TokenRequest{Name: "walk", Scope: scope, ExpiresInDays: 30})
 		if err != nil {
@@ -387,6 +388,27 @@ func (w *authzWorld) seedAnnouncements(t *testing.T) {
 	w.set("annB", out.Announcement.ID)
 }
 
+// seedSafety (#329): repB is a report filed in bob's group (grpB) about
+// dora, who was asked to join it; warnB is a warning to bob (the first of
+// each, so a wildcard "1" names them). alice is not in grpB.
+func (w *authzWorld) seedSafety(t *testing.T) {
+	t.Helper()
+	dora := userID(t, w.db, "dora")
+	res, err := w.db.Exec(`INSERT INTO reports (target_id, content_kind, content_id, group_id, reason, note, created_at) VALUES (?, 'user', ?, ?, 'spam', ?, 't')`,
+		dora, dora, w.ids["grpB"], authzMarker)
+	if err != nil {
+		t.Fatal(err)
+	}
+	rep, _ := res.LastInsertId()
+	w.set("repB", rep)
+	res, err = w.db.Exec(`INSERT INTO safety_warnings (user_id, source, reason, message, created_at) VALUES (?, 'server', 'spam', ?, 't')`, w.bobID, authzMarker)
+	if err != nil {
+		t.Fatal(err)
+	}
+	warn, _ := res.LastInsertId()
+	w.set("warnB", warn)
+}
+
 func (w *authzWorld) multipart(t *testing.T, path, token string, fields map[string]string, file, name string, data []byte) *http.Response {
 	t.Helper()
 	var body bytes.Buffer
@@ -555,20 +577,38 @@ var authzProbes = map[string][]authzProbe{
 		{path: "/api/groups/{grpA}/announcements/{annB}", body: `{"title":"taken"}`}},
 	"DELETE /api/groups/{id}/announcements/{announcementId}": {{path: "/api/groups/{grpB}/announcements/{annB}"},
 		{path: "/api/groups/{grpC}/announcements/{annB}", want: 403}, {path: "/api/groups/{grpA}/announcements/{annB}"}},
+	// Safety (#329): bob's warning is none of alice's; the reports of bob's
+	// group answer her 404, the group she is a plain member of 403, and under
+	// her own group bob's group's report is none.
+	"POST /api/safety/warnings/{id}/seen": {{path: "/api/safety/warnings/{warnB}/seen"}},
+	"GET /api/groups/{id}/reports":        {{path: "/api/groups/{grpB}/reports"}, {path: "/api/groups/{grpC}/reports", want: 403}},
+	"POST /api/groups/{id}/reports/{reportId}/actions": {{path: "/api/groups/{grpB}/reports/{repB}/actions", body: `{"action":"dismiss"}`},
+		{path: "/api/groups/{grpC}/reports/{repB}/actions", body: `{"action":"dismiss"}`, want: 403},
+		{path: "/api/groups/{grpA}/reports/{repB}/actions", body: `{"action":"dismiss"}`}},
 	// Permissions per group (#319): group admins only, like the members list.
 	"GET /api/groups/{id}/permissions": {{path: "/api/groups/{grpB}/permissions"}, {path: "/api/groups/{grpC}/permissions", want: 403}},
 	// #315: a group admin of A gets 404 for B's members, a plain member 403.
 	"GET /api/groups/{id}/overview": {{path: "/api/groups/{grpB}/overview"}, {path: "/api/groups/{grpC}/overview", want: 403}},
 	"PUT /api/groups/{id}/permissions": {{path: "/api/groups/{grpB}/permissions", body: `{"narrowed":{"aiOwnKey":true}}`},
 		{path: "/api/groups/{grpC}/permissions", body: `{"narrowed":{"aiOwnKey":true}}`, want: 403}},
-	"PUT /api/rows/{key}":    {{path: "/api/rows/known:1?workspace={wsB}", body: `{"id":"taken"}`}},
-	"DELETE /api/rows/{key}": {{path: "/api/rows/known:1?workspace={wsB}"}},
+	// Defaults (#314): group admins only, like the permissions; a deck grant
+	// of bob's workspace is no grant of alice's.
+	"GET /api/groups/{id}/defaults": {{path: "/api/groups/{grpB}/defaults"}, {path: "/api/groups/{grpC}/defaults", want: 403}},
+	"PUT /api/groups/{id}/defaults": {{path: "/api/groups/{grpB}/defaults", body: `{"profile":{"version":1,"interfaceLanguage":"de"}}`},
+		{path: "/api/groups/{grpC}/defaults", body: `{"profile":{"version":1,"interfaceLanguage":"de"}}`, want: 403}},
+	"POST /api/groups/{id}/defaults/apply": {{path: "/api/groups/{grpB}/defaults/apply", body: `{"fields":["interfaceLanguage"]}`},
+		{path: "/api/groups/{grpC}/defaults/apply", body: `{"fields":["interfaceLanguage"]}`, want: 403}},
+	"POST /api/account/default-decks/done": {{path: "/api/account/default-decks/done", body: `{"workspaceId":{wsB},"key":"starter"}`}},
+	"PUT /api/rows/{key}":                  {{path: "/api/rows/known:1?workspace={wsB}", body: `{"id":"taken"}`}},
+	"DELETE /api/rows/{key}":               {{path: "/api/rows/known:1?workspace={wsB}"}},
 }
 
 // authzLeakPaths are reads whose answer would show bob's data if a per-user
 // layer were not kept apart: shared entries with bob's patch and sentences,
 // the dictionary search, and alice's own lists.
 var authzLeakPaths = []string{
+	"/api/safety/blocks",
+	"/api/safety/warnings",
 	"/api/announcements",
 	"/api/announcements/public",
 	"/api/entries/{entry}",
@@ -811,6 +851,8 @@ func TestAuthorizationMatrix(t *testing.T) {
 		{"/api/groups/{grpB}/members", `"id":{bobID}`},
 		{"/api/groups/{grpB}/invites", `"id":{invB},`},
 		{"/api/groups/{grpB}/announcements", authzMarker},
+		{"/api/groups/{grpB}/reports?status=open", authzMarker},
+		{"/api/safety/warnings", authzMarker},
 	} {
 		status, _, body := w.send(t, http.MethodGet, authzProbe{path: c.path}, w.bob)
 		if status != 200 || !strings.Contains(body, w.replacer.Replace(c.has)) {

@@ -1,0 +1,48 @@
+{
+  "_doc": "The registration approval queue (#321). In the approval registration mode anyone may ask for an account; it exists only once an administrator approves it. POST /api/auth/register then answers 202 {status: pending} and makes no account: no session, token or data exists for a waiting sign-up (it is not a user). The order of refusals is the register route's (registration_closed, invite_invalid, invalid_username, username_taken (a waiting sign-up holds its name too), weak_password, the email policy), then the sign-up throttles (429 rate_limited: 3 an hour per client, 30 an hour for the server) and the queue cap (503 queue_full at 200 waiting). A body with a non-empty website field (a honeypot the form hides) answers the same 202 and stores nothing. A server admin's invite makes the account at once (201, like invite mode); a group admin's invite is spent and the person waits, with the group pre-selected. The right password of a waiting sign-up at POST /api/auth/login answers 403 account_pending (no session); a wrong one 401 bad_credentials. A sign-up waits 30 days, then it is deleted. Administrators: GET /api/admin/registrations lists the waiting sign-ups oldest first (email null when none was given; group null or {id, name}; max is the queue cap). POST .../{id}/approve {groupIds?: [id], message?: text} makes the account (its password as chosen, its address unverified) and an active member of each group: 201 {user, notified}. POST .../{id}/deny {message?} deletes the sign-up: 200 {notified}. message: at most 500 characters of plain text (line breaks allowed), sent in the decision mail only, never stored. notified: a decision mail was queued (mail configured and an address given); it goes to the address as typed. Errors: 404 not_found (no such waiting sign-up, or an unknown group), 409 username_taken (an account took the name meanwhile), 422 invalid_message. No re-authentication. The administrators get a mail that sign-ups wait (naming nobody) at most once an hour, when mail is configured.",
+  "submit": {
+    "request": {"method": "POST", "path": "/api/auth/register", "body": {"username": "newbie", "password": "<the chosen password>", "email": "newbie@example.org"}},
+    "status": 202,
+    "body": {"status": "pending"}
+  },
+  "pending_login": {
+    "request": {"method": "POST", "path": "/api/auth/login", "body": {"username": "newbie", "password": "<the chosen password>"}},
+    "status": 403,
+    "body": {"error": "account_pending", "message": "Your sign-up is waiting for an administrator's approval."}
+  },
+  "username_taken": {
+    "request": {"method": "POST", "path": "/api/auth/register", "body": {"username": "NewBie", "password": "<a password>"}},
+    "status": 409,
+    "body": {"error": "username_taken", "message": "That username is taken."}
+  },
+  "list": {
+    "request": {"method": "GET", "path": "/api/admin/registrations"},
+    "status": 200,
+    "body": {"requests": [{"id": 1, "username": "newbie", "email": "newbie@example.org", "createdAt": "2026-12-02T12:00:00Z", "expiresAt": "2027-01-01T12:00:00Z", "group": null}], "max": 200}
+  },
+  "invalid_message": {
+    "request": {"method": "POST", "path": "/api/admin/registrations/{id}/deny", "body": {"message": "<more than 500 characters>"}},
+    "status": 422,
+    "body": {"error": "invalid_message", "message": "The message is limited to 500 characters of plain text."}
+  },
+  "approve": {
+    "request": {"method": "POST", "path": "/api/admin/registrations/{id}/approve", "body": {"groupIds": [], "message": "Welcome!"}},
+    "status": 201,
+    "body": {"user": {"id": 2, "username": "newbie", "admin": false, "email": "newbie@example.org", "emailVerified": false, "mustChangePassword": false, "createdAt": "2026-12-02T12:05:00Z"}, "notified": false}
+  },
+  "not_found": {
+    "request": {"method": "POST", "path": "/api/admin/registrations/{id}/approve", "body": {}},
+    "status": 404,
+    "body": {"error": "not_found", "message": "No such sign-up."}
+  },
+  "deny": {
+    "request": {"method": "POST", "path": "/api/admin/registrations/{id}/deny", "body": {"message": "Sorry, this server is for our class only."}},
+    "status": 200,
+    "body": {"notified": false}
+  },
+  "queue_full": {
+    "request": {"method": "POST", "path": "/api/auth/register", "body": {"username": "onemore", "password": "<a password>"}},
+    "status": 503,
+    "body": {"error": "queue_full", "message": "Too many sign-ups are waiting for approval. Try again later."}
+  }
+}

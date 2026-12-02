@@ -31,6 +31,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## New
 
+- **Maintenance mode** (#340, Settings → Admin → Maintenance, `qinqin maintenance on|off|status`,
+  `QINQIN_MAINTENANCE`): a read-only state with a message for everyone before an update or a restore. Reading and
+  studying go on (reviews wait on the device and are sent afterwards), administrators sign in and do the maintenance
+  work (updates, backups, repairs); every other change answers 503 `maintenance`. Migration 084.
 - **Password policy and incident tools** (#316, Settings → Admin → Security): the sign-up, reset and change forms tick
   each password rule as it is met; the administrator raises the minimum length and may set a maximum age (off by
   default). **Sign everyone out**, and **Act on selected** in the user list: require new passwords at the next
@@ -43,10 +47,25 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   group and its group admins, never the member list; group admins never see anyone's study data. Every change is in
   the audit log; deleting an account ends its memberships; a personal backup lists your groups for information.
   Groups are the base for the permissions, defaults and classes that follow.
+
+- **Registration with approval** (#321, Settings → Admin → Security and → Sign-ups): a fourth registration mode in
+  which anyone may ask for an account and an administrator approves or denies it, optionally into groups and with a
+  message sent by email. Until then no account exists (sign-in says the sign-up waits); a sign-up nobody decides is
+  deleted after 30 days. Administrators see the count on the Sign-ups tab and get at most one email an hour. Spam
+  protection without a CAPTCHA: a hidden field, 3 sign-ups an hour per address, 30 in all, 200 waiting at most.
+  **Every invite link now expires within 90 days**; links that never expired get 30 days from the upgrade.
+
 - **Announcements** (#320, Settings → Admin → Announcements, a group's page, the account menu's Announcements):
   administrators announce to everyone or to groups, group admins to their own group; a dismissible banner at the top
   of the app (important ones also on the sign-in page when they go to everyone), a start and end, optional
   translations and, with a mail server, one email per confirmed address. Migration 085 adds the tables.
+- **Safety for the social features** (#329, Settings → Privacy, Settings → Admin → Reports, a group's page): block
+  a person you can see (both ways, silently; lifted in Settings → Privacy → Blocked people), report a person (later
+  also shared content) with a reason and a note; server administrators see every report with the reporter, a group's
+  admins the group's reports without the reporter and never one about themselves; dismiss, hide content, warn (a
+  banner the person sees once, never naming the reporter) or disable the account, all in the audit log. Daily
+  limits per person for reports and the coming social actions. Every later social feature must pass the new
+  interaction check (`docs/contracts/safety/`). Migration 089 adds the tables.
 - **Permissions per group** (#319, Settings → Admin → Groups): per group, allow or deny uploading your own books and
   texts, AI features with your own key, changing the interface language and changing the theme (the reading and
   accessibility settings always stay free), with server defaults for everyone else. In several groups, any group's
@@ -57,7 +76,13 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   reviews in the last 7 and 30 days, storage used, groups, account state and sign-in state (second factors, live
   sessions, last sign-in, access tokens and their expiry); filter, sort, a 30-day chart per person and a CSV export.
   Group admins see their active members' activity numbers on the group page, which members are told when they join.
-  Never decks, cards, journal, notes, books or study history (contract 98).
+  Never decks, cards, journal, notes, books or study history (contract 100).
+- **Defaults for new accounts and members** (#314, Settings → Admin → Groups, a group's page): the server and each
+  group set what a new account or member starts with: interface language, theme and appearance, feature switches,
+  workspaces with decks (the Starter deck, level decks), study settings and a daily goal. A default never overwrites
+  a choice someone made; the order is the person's own choice, the groups in the order joined, the server, the app.
+  "Apply to existing members" fills in what nobody chose and adds decks, after showing how many people it changes;
+  it is audited.
 - **Secrets at rest** (#328): a new page lists where every secret lives and how it is protected
   ([Secrets at rest](../wiki/Admin-secrets.md)). `qinqin secret status` counts the values sealed with
   `QINQIN_SECRET`, `qinqin secret rotate` re-seals all of them under a new secret in one transaction (a wrong old

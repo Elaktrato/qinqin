@@ -221,8 +221,20 @@ func LoginWith(ctx context.Context, sqlDB *sql.DB, username, password string, o 
 		FROM users WHERE username = ?`, username).Scan(&u.ID, &hash, &admin, &email, &verified, &disabled, &must, &u.CreatedAt)
 	if errors.Is(err, sql.ErrNoRows) {
 		// Spend the same argon2 run a wrong password costs, so response
-		// time does not reveal whether the username exists.
-		verifyPassword(dummyHash(), password)
+		// time does not reveal whether the username exists. A waiting
+		// sign-up (#321) is verified against its own hash instead: the
+		// right password learns it waits, and gets no session.
+		pending, perr := pendingHash(ctx, sqlDB, username)
+		if perr != nil {
+			return LoginResult{}, fmt.Errorf("select waiting sign-up: %w", perr)
+		}
+		if pending == "" {
+			verifyPassword(dummyHash(), password)
+			return LoginResult{}, ErrBadCredentials
+		}
+		if verifyPassword(pending, password) {
+			return LoginResult{}, ErrAccountPending
+		}
 		return LoginResult{}, ErrBadCredentials
 	}
 	if err != nil {

@@ -44,8 +44,15 @@ var auditKeys = map[string]bool{
 	// Groups (#313): the group's id (never its name, which is user text);
 	// a role change's new role goes in "to", a removal's member count in "count".
 	"groupId": true,
+	// Registration approval (#321): whether a decision mail was queued.
+	// Never the administrator's message.
+	"notified": true,
 	// Announcements (#320): the announcement's id (never its text).
 	"announcementId": true,
+	// Safety (#329): the report's id and the target's kind (a fixed name,
+	// such as user or deck); the reason and the action are fixed codes in
+	// "reason" and "to". Never the note or a warning's message.
+	"reportId": true, "kind": true,
 }
 
 // maxAuditValue caps a string detail value (in bytes).

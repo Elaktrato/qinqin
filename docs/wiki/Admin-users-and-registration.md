@@ -1,6 +1,6 @@
 # Users, registration and invites
 
-All of this lives in **Settings → Admin** (`/settings?tab=admin`), which only administrators see. Its sections are Users, Overview, Groups, Invites, Email, Security, Backup, Storage, Health and Updates (`/settings?tab=admin&section=users` and so on).
+All of this lives in **Settings → Admin** (`/settings?tab=admin`), which only administrators see. Its sections are Users, Overview, Groups, Invites, Sign-ups, Email, Security, Backup, Storage and Updates (`/settings?tab=admin&section=users` and so on).
 
 ## The first administrator
 
@@ -12,17 +12,30 @@ Who may create an account:
 
 - `closed` (the default): nobody registers; administrators create accounts.
 - `invite`: only people holding an invite link.
+- `approval` (**With approval**): anyone may ask for an account, but it exists only once an administrator approves it in **Sign-ups** (below). An administrator's invite link skips the approval.
 - `open`: anyone who reaches the server.
 
 The **email policy** decides whether addresses are collected: `off` (the default: nothing personal is asked or shown), `optional`, or `required` (new accounts need one; existing accounts are only asked, never locked out).
 
-Opening registration or lowering the email policy asks for your own password again (see "Re-authentication" below); tightening does not.
+Opening registration (closed → invite → with approval → open, any step up) or lowering the email policy asks for your own password again (see "Re-authentication" below); tightening does not.
 
 Account rules the server enforces: usernames are 3 to 32 letters, digits, dots, underscores or hyphens, unique regardless of case and width (`Bob`, `bob` and a fullwidth `Ｂob` are one name; a name mixing Latin with Cyrillic or Greek letters is refused). New passwords follow the password policy: at least 12 characters (an administrator may ask for more) with a number, an uppercase and a lowercase letter and a special character, not the username and, when a list is installed, not a common password (at most 256 characters). Settings → Admin → Security → Passwords raises the minimum length (12 to 128) and sets an optional maximum age (off by default; a sign-in after it asks for a new password). The policy applies to new passwords; existing ones are checked only when you require new passwords or the maximum age passes. Email domains are stored in their ASCII (punycode) form, so `bücher.de` and `xn--bcher-kva.de` are one address; a part before the `@` with non-ASCII letters is refused.
 
 ## Invites (Admin → Invites)
 
-**Create invite link** with 1 to 100 uses, an expiry of 1, 7, 30 or 90 days or never, and an optional note. The link has the form `https://your-server/register#invite=...` and is shown **once**, when created; the server keeps only a hash, and the token sits in the URL fragment, which browsers never send to a server. **Revoke** a link at any time. While registration is `closed` invites are kept but inactive ("Invites do not work while registration is closed"). An expired, used up, revoked or unknown link all get the same answer.
+**Create invite link** with 1 to 100 uses, an expiry of 1, 7, 30 or 90 days, and an optional note. Every invite expires within 90 days (#321): a forgotten link stops working on its own. Links made before this rule that never expired got 30 days from the upgrade. The link has the form `https://your-server/register#invite=...` and is shown **once**, when created; the server keeps only a hash, and the token sits in the URL fragment, which browsers never send to a server. **Revoke** a link at any time. While registration is `closed` invites are kept but inactive ("Invites do not work while registration is closed"). An expired, used up, revoked or unknown link all get the same answer.
+
+## Sign-ups (Admin → Sign-ups)
+
+With registration set to **With approval** (#321), a person who fills in the register form gets a "Waiting for approval" page instead of an account. Until an administrator decides, **no account exists**: the person cannot sign in (signing in with the chosen password only says the sign-up is waiting), no session, access token, reset link or data can exist for them, and their username counts as taken. Nothing is checked or told about the email address they typed (it is stored unconfirmed, as for any new account).
+
+- **The list** shows each waiting sign-up's username, email address (if given), when it was made and when it will be deleted, and the group of a group admin's invite. The tab label shows how many wait, so you see it from any Admin section. When mail is set up, administrators with a confirmed address also get an email that sign-ups wait, at most one an hour, naming nobody.
+- **Approve** creates the account with the username, password and address the person chose (the address stays unconfirmed until they confirm it) and can add it to groups; a group admin's invite pre-selects its group. **Deny** deletes what they entered; they can sign up again. Both can send an optional **message** (up to 500 characters) in the decision email, when mail is set up and the person gave an address. The message is sent, never stored.
+- **Expiry:** a sign-up nobody decides is deleted after 30 days, without an email.
+- **Invites in this mode:** an administrator's invite link makes the account at once; a group admin's link (of a group that allows new accounts) puts the person in the queue with its group pre-selected.
+- **Spam protection:** the form has a hidden field that only bots fill (they get the same answer and nothing is stored); at most 3 sign-ups an hour from one address and 30 an hour in all are accepted; at most 200 may wait. There is no CAPTCHA and no third party sees your visitors.
+- **Audit log:** approvals (naming the new account), denials and expiries (naming nobody: the person never had an account). The message is never logged.
+- **Stored data:** waiting sign-ups are server data: they are in the server backup and in nobody's personal export. Their client address is never stored.
 
 ## The user overview (Admin → Overview)
 
@@ -91,6 +104,32 @@ What members of a group may do (#319). Four permissions exist today: **Upload bo
 - **The server enforces every permission**: a request for something not allowed answers `403 permission_denied`, whatever the app shows, also for access tokens. The app hides what is not allowed and says why ("Your group's settings …"). Turning off the language or the theme keeps each person's current choice.
 - Every change (a default, a group's value, a narrowing, lifting one) is in the audit log with who made it. Deleting a group deletes its permissions; the server backup holds them.
 
+### Defaults for new accounts and members
+
+What a new account, or a new member of a group, starts with (#314): the **interface language**, the **theme and
+appearance** (a copy of your own: **Use my current appearance**), **feature switches** (on, off or no default) and
+**workspaces** (a language and an optional name) with **decks** (the Starter deck, level decks) and **study
+settings** copied from one of your own workspaces of that language (study switches such as hints and romanisation,
+daily limits and card kinds, the daily goal).
+
+- **Where:** the server's defaults in Admin → Groups (below the permissions), a group's in Manage → Defaults; a group
+  admin edits their group's defaults on the group's page.
+- **A default never overwrites a choice someone made.** It fills only what a person has not set; once they change
+  something it is theirs. Resetting a setting (for example the appearance) counts as a choice too.
+- **Order:** a person's own choice, then the groups in the order they joined, then the server's defaults, then the
+  app's. A value that came from a lower default (the server's) is replaced when the person joins a group with its
+  own default for it.
+- **When:** when an account is created (also through a group's invite link, by an administrator or with
+  `qinqin adduser`) and when someone joins a group. **Apply to existing members** (or accounts) fills in what
+  existing people have not chosen and adds the decks; pick the parts, **Check how many**, then **Apply**. It never
+  removes a deck or changes what someone picked; it is in the audit log.
+- **Decks** are added by the app the next time the person opens it online (each deck once; deleting it later is
+  their choice). A deck whose pack is not installed is skipped.
+- **Your own themes are private**: a default never uses one (the built-in theme stands in).
+- Turning off **Change the theme** or **Change the interface language** does not lock the default: a member who has
+  not chosen gets the group's default and keeps it; one who chose keeps theirs.
+- Deleting a group deletes its defaults; the server backup holds them.
+
 ## Users (Admin → Users)
 
 - **Create user**: username, an optional email, a temporary password (**Generate** makes one) and the **Administrator** box. The new user must choose their own password at the first sign-in; their session can do nothing else until then. Ticking Administrator asks for your own password as well.
@@ -137,3 +176,14 @@ Run `qinqin recover` in the container ([Backup, recovery and the command line](A
 ## Related
 
 [Email, two-step sign-in and security](Admin-email-and-security), [Accounts and sign-in](Accounts-and-sign-in) (the user's side).
+
+## Reports and blocking
+
+Safety for the social features (#329). Everything starts private; these are the tools against abuse.
+
+- **Blocking**: anyone can block a person they can see (a group admin of their group; a group admin the group's members; an administrator anyone). A block works both ways and is silent: neither reaches the other (friend requests, comments, shares as those features arrive) or sees what the other shares. Each person manages their list in Settings → Privacy → Blocked people. Blocks are not in the audit log.
+- **Reporting**: Report next to a person (and later on shared content) opens a dialog with a reason (spam, harassment, hate, sexual content, violence, self-harm, personal information, impersonation, something else) and an optional note. The dialog says who reads it; the reported person is never told who reported. The app always says "sent", whether or not the report was kept (a report about someone the reporter cannot see is dropped), so a report never confirms that an account exists. 20 reports per person per day.
+- **Admin → Reports**: every report, open or closed, with who reported. **Dismiss**, **Hide** (content only: hidden from everyone but its owner, kept for review), **Show again**, **Warn** (the person sees the reason and your optional message once as a banner, from "the server's administrators") and **Disable account** (as Admin → Users → Disable: signed out everywhere; never an administrator).
+- **Group admins** see the reports filed in their group on the group's page, without who reported, and never a report about themselves (that one only reaches you). They can dismiss, hide, show again and warn; disabling accounts is yours.
+- **Audit log**: `report_created` (the reporter, the report's id) and `report_action` (who, about whom, what), never a note or a message.
+- **Delete rules**: a deleted account's blocks (either side) and warnings go; reports about it go; reports it made stay without the reporter. A deleted group leaves its reports with you. The server backup holds all of it; a personal backup lists the person's blocks and warnings for information only.
