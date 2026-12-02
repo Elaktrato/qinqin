@@ -451,3 +451,6 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font names stay as they are.
 | server default | der Serverstandard | closed compound |
 | turn off / turn back on (a group admin's narrowing) | ausschalten / wieder einschalten | |
 | your group's settings | die Einstellungen deiner Gruppe | notes start „Die Einstellungen deiner Gruppe erlauben …“ or „… ist durch die Einstellungen deiner Gruppe festgelegt“ |
+| default (for new accounts or members, #314) | die Voreinstellung, die Voreinstellungen | not „Standard“ (that is the server default of a permission) |
+| apply to existing members | für bisherige Mitglieder übernehmen | button „Übernehmen“ |
+| study settings (#314) | die Lerneinstellungen | |

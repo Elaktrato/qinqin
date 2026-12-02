@@ -488,3 +488,6 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font/licence names stay as they are. Pu
 | turn off / turn back on | オフにする / オンに戻す | a group admin's narrowing; chip グループ管理者によりオフ |
 | permission names | noun phrases (〜のアップロード, 〜の変更, 〜の利用) | they are embedded as {name} in 「{name}」をオンに戻す |
 | your group's settings | グループの設定 | notes: グループの設定により、… / …はグループの設定で決められています |
+| default (for new accounts or members, #314) | 初期設定 | not 既定 (that is a permission's server default) |
+| apply to existing members | 今いるメンバーに反映 | button 反映 |
+| study settings (#314) | 学習設定 | |
