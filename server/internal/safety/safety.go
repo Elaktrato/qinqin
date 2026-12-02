@@ -86,7 +86,7 @@ func cleanText(field, s string, max int) (string, error) {
 		return "", fmt.Errorf("%w: %s is longer than %d characters", ErrInput, field, max)
 	}
 	for _, r := range s {
-		if r != '\n' && r != '\t' && (unicode.IsControl(r) || r == ' ' || r == ' ') {
+		if r != '\n' && r != '\t' && (unicode.IsControl(r) || r == '\u2028' || r == '\u2029') {
 			return "", fmt.Errorf("%w: %s holds a control character", ErrInput, field)
 		}
 	}

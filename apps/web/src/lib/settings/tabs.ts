@@ -12,6 +12,7 @@ export const SETTINGS_TABS = [
 	'notifications',
 	'ai',
 	'account',
+	'privacy',
 	'data',
 	'admin'
 ] as const;
@@ -45,6 +46,9 @@ export const SETTINGS_TAB_LABELS: Readonly<Record<SettingsTab, string>> = {
 	get account() {
 		return t('settings.tabs.account');
 	},
+	get privacy() {
+		return t('settings.tabs.privacy');
+	},
 	get data() {
 		return t('settings.tabs.data');
 	},
@@ -61,7 +65,7 @@ export function visibleSettingsTabs(admin: boolean): SettingsTab[] {
 }
 
 /** The sections of the Admin tab (`?tab=admin&section=`). Email arrives with the mail settings. */
-export const ADMIN_SECTIONS = ['users', 'groups', 'announcements', 'invites', 'email', 'security', 'backup', 'storage', 'health', 'updates'] as const;
+export const ADMIN_SECTIONS = ['users', 'groups', 'announcements', 'reports', 'invites', 'email', 'security', 'backup', 'storage', 'health', 'updates'] as const;
 export type AdminSection = (typeof ADMIN_SECTIONS)[number];
 
 export const ADMIN_SECTION_LABELS: Readonly<Record<AdminSection, string>> = {
@@ -73,6 +77,9 @@ export const ADMIN_SECTION_LABELS: Readonly<Record<AdminSection, string>> = {
 	},
 	get announcements() {
 		return t('settings.admin.announcements');
+	},
+	get reports() {
+		return t('settings.admin.reports');
 	},
 	get invites() {
 		return t('settings.admin.invites');
