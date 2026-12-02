@@ -268,6 +268,9 @@ func (s *server) handler() http.Handler {
 	rules := map[string]tokenRule{}
 	for _, rt := range s.routes() {
 		rt.handler = s.withRevokeHook(rt.handler)
+		if k, ok := gatedRoutes[rt.pattern]; ok {
+			rt.handler = s.gatePermission(k, rt.handler) // #319: inside the token gate, so tokens are gated too
+		}
 		if rt.access == accPublic {
 			rt.handler = s.hideLocalFromAnonymous(rt.handler)
 		}
@@ -445,6 +448,16 @@ func (s *server) routes() []route {
 		{"PUT /api/admin/groups/{id}/members/{userId}", s.handleAdminSetGroupMember, accAdmin, nil, noTok, ownAdmin},
 		{"DELETE /api/admin/groups/{id}/members/{userId}", s.handleAdminRemoveGroupMember, accAdmin, nil, noTok, ownAdmin},
 		{"GET /api/admin/users/{id}/groups", s.handleAdminUserGroups, accAdmin, nil, noTok, ownAdmin},
+		// Permissions per group (#319, docs/contracts/group-permissions/): the
+		// caller's own decisions, the server defaults and a group's values
+		// (server admin), and a group admin's narrowing.
+		{"GET /api/account/permissions", s.handleMyPermissions, accUser, nil, noTok, ownSelf},
+		{"GET /api/admin/permissions", s.handleAdminGetPermissions, accAdmin, nil, noTok, ownAdmin},
+		{"PUT /api/admin/permissions", s.handleAdminPutPermissions, accAdmin, nil, noTok, ownAdmin},
+		{"GET /api/admin/groups/{id}/permissions", s.handleAdminGetGroupPermissions, accAdmin, nil, noTok, ownAdmin},
+		{"PUT /api/admin/groups/{id}/permissions", s.handleAdminPutGroupPermissions, accAdmin, nil, noTok, ownAdmin},
+		{"GET /api/groups/{id}/permissions", s.handleGroupPermissions, accGroupAdmin, nil, noTok, ownGroup},
+		{"PUT /api/groups/{id}/permissions", s.handlePutGroupPermissions, accGroupAdmin, nil, noTok, ownGroup},
 		{"GET /api/admin/users", s.handleAdminListUsers, accAdmin, nil, noTok, ownAdmin},
 		{"POST /api/admin/users", s.handleAdminCreateUser, accAdmin, nil, noTok, ownAdmin},
 		{"GET /api/admin/users/{id}", s.handleAdminGetUser, accAdmin, nil, noTok, ownAdmin},

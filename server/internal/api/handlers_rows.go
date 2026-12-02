@@ -8,6 +8,7 @@ import (
 	"time"
 
 	"qinqin/internal/keyed"
+	"qinqin/internal/permissions"
 	"qinqin/internal/workspaces"
 )
 
@@ -118,6 +119,9 @@ func (s *server) handlePutRow(w http.ResponseWriter, r *http.Request) {
 	if !rowKeyAllowed(w, key, ws) {
 		return
 	}
+	if key == appearanceKey && !s.requirePermission(w, r, u, permissions.ChangeTheme) { // #319
+		return
+	}
 	body, ok := readBody(w, r, maxRowValue)
 	if !ok {
 		return
@@ -147,6 +151,9 @@ func (s *server) handleDeleteRow(w http.ResponseWriter, r *http.Request) {
 	}
 	key := r.PathValue("key")
 	if !rowKeyAllowed(w, key, ws) {
+		return
+	}
+	if key == appearanceKey && !s.requirePermission(w, r, u, permissions.ChangeTheme) { // #319
 		return
 	}
 	err := keyed.Delete(r.Context(), s.db, u.ID, ws, key, time.Time{})

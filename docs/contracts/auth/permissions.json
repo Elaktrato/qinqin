@@ -272,6 +272,12 @@
 			"owner": "self"
 		},
 		{
+			"pattern": "GET /api/account/permissions",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
 			"pattern": "GET /api/account/restore/safety-export/{ticket}",
 			"access": "public",
 			"token": null,
@@ -320,6 +326,12 @@
 			"owner": "admin"
 		},
 		{
+			"pattern": "GET /api/admin/groups/{id}/permissions",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
 			"pattern": "GET /api/admin/invites",
 			"access": "admin",
 			"token": null,
@@ -345,6 +357,12 @@
 		},
 		{
 			"pattern": "GET /api/admin/packs/staged/{token}",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "GET /api/admin/permissions",
 			"access": "admin",
 			"token": null,
 			"owner": "admin"
@@ -673,6 +691,12 @@
 		},
 		{
 			"pattern": "GET /api/groups/{id}/members",
+			"access": "group-admin",
+			"token": null,
+			"owner": "group"
+		},
+		{
+			"pattern": "GET /api/groups/{id}/permissions",
 			"access": "group-admin",
 			"token": null,
 			"owner": "group"
@@ -1828,8 +1852,20 @@
 			"owner": "admin"
 		},
 		{
+			"pattern": "PUT /api/admin/groups/{id}/permissions",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
 			"pattern": "PUT /api/admin/offsite-backup",
 			"access": "admin-signed-in",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "PUT /api/admin/permissions",
+			"access": "admin",
 			"token": null,
 			"owner": "admin"
 		},
@@ -1874,6 +1910,12 @@
 				"workspace": "refused"
 			},
 			"owner": "self"
+		},
+		{
+			"pattern": "PUT /api/groups/{id}/permissions",
+			"access": "group-admin",
+			"token": null,
+			"owner": "group"
 		},
 		{
 			"pattern": "PUT /api/journal/conversations/{id}/followups/marks",

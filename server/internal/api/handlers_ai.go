@@ -81,8 +81,12 @@ func writeAIError(w http.ResponseWriter, err error) {
 	var ae *apiError
 	var rl *ai.RateLimitedError
 	var busy *ai.BusyError
+	var pd *errPermissionDenied
 	code, msg := "", ""
 	switch {
+	case errors.As(err, &pd):
+		writePermissionDenied(w, pd.key) // #319
+		return
 	case errors.As(err, &ae):
 		code, msg = ae.code, ae.msg
 	case errors.Is(err, ai.ErrNoKey):
