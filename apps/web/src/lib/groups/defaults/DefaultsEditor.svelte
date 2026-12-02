@@ -160,7 +160,7 @@
 		notice = '';
 		try {
 			profile = (await putDefaults(scope, checked.profile)).profile;
-			applyFields = applyFields.filter((f) => fieldsSet(profile).includes(f));
+			applyFields = fieldsSet(profile);
 			preview = null;
 			notice = t('groups.defaults.saved');
 		} catch (err) {
