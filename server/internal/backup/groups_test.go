@@ -75,3 +75,31 @@ func TestServerBackupHoldsGroups(t *testing.T) {
 		t.Errorf("server backup: groups %d, members %d, group invites %d", groups, members, invites)
 	}
 }
+
+// TestServerBackupHoldsGroupPermissions (#319): the server defaults and
+// what each group gives are server data, copied with the database; a
+// personal backup carries neither (they name no user).
+func TestServerBackupHoldsGroupPermissions(t *testing.T) {
+	w := newWorld(t)
+	exec(t, w.DB, `INSERT INTO user_groups (id, name, name_norm, created_at, updated_at) VALUES (7, 'Class 3B', 'class 3b', 't', 't')`)
+	exec(t, w.DB, `INSERT INTO group_permissions (group_id, perm_key, value, narrowed, updated_at) VALUES (7, 'aiOwnKey', 'deny', 1, 't')`)
+	exec(t, w.DB, `INSERT INTO permission_defaults (perm_key, allowed, updated_at) VALUES ('uploadTexts', 0, 't')`)
+	var buf bytes.Buffer
+	if err := WriteServer(context.Background(), w.DB, w.Data, Include{DB: true}, &buf, testMeta); err != nil {
+		t.Fatal(err)
+	}
+	files, _ := untar(t, buf.Bytes())
+	p := filepath.Join(t.TempDir(), "c.db")
+	os.WriteFile(p, files["qinqin.db"], 0o600)
+	c, err := sql.Open("sqlite", p)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer c.Close()
+	var perms, defs int
+	c.QueryRow(`SELECT COUNT(*) FROM group_permissions WHERE group_id = 7 AND narrowed = 1`).Scan(&perms)
+	c.QueryRow(`SELECT COUNT(*) FROM permission_defaults WHERE allowed = 0`).Scan(&defs)
+	if perms != 1 || defs != 1 {
+		t.Errorf("server backup: group permissions %d, defaults %d", perms, defs)
+	}
+}

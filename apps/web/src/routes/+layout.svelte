@@ -197,6 +197,7 @@
 		loadedSession = current;
 		current.outbox.start();
 		void current.features.load();
+		void current.permissions.load();
 		void loadShellWorkspaces();
 	});
 

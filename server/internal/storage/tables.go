@@ -65,7 +65,8 @@ var lexiconTables = []string{"entries", "forms", "readings", "entry_links"}
 var serverTables = []string{
 	"ai_custom_providers", "auth_audit", "auth_settings", "invites", "languages", "offsite_backup_runs", "offsite_backup_settings", "package_files", "packages",
 	"push_vapid", "schema_migrations", "server_meta", "smtp_settings", "update_settings", "update_attempts",
-	"user_groups",       // #313: the groups themselves; their memberships are user data
+	"user_groups",                              // #313: the groups themselves; their memberships are user data
+	"permission_defaults", "group_permissions", // #319: server defaults and what each group gives; no user column
 	"maintenance_state", // #340: the maintenance switch, its message and expected end
 	"sqlite_schema", "sqlite_master", "sqlite_sequence", "sqlite_stat1", "sqlite_stat4",
 }

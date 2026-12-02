@@ -56,6 +56,7 @@ export const API_ERROR_KEYS: Readonly<Record<string, MessageKey>> = {
 	group_name_taken: 'apiError.groupNameTaken',
 	group_locked: 'apiError.groupLocked',
 	last_group_admin: 'apiError.lastGroupAdmin',
+	permission_denied: 'apiError.permissionDenied',
 	invalid_request: 'apiError.invalidRequest',
 	token_invalid: 'apiError.tokenInvalid',
 	confirm_mismatch: 'apiError.confirmMismatch',

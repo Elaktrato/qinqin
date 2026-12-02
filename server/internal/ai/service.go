@@ -48,7 +48,8 @@ type Status struct {
 	Usage     StatusUsage `json:"usage"`
 	Available bool        `json:"available"`
 	// Reason: "", "no_secret", "invalid_secret", "no_provider", "no_selection",
-	// "no_key", "key_undecryptable", "provider_disabled".
+	// "no_key", "key_undecryptable", "provider_disabled"; the API adds
+	// "permission_denied" when the caller's groups do not allow AI (#319).
 	Reason string `json:"reason"`
 	// Disabled lists the stored keys' providers the server turned off.
 	Disabled []string `json:"disabledProviders,omitempty"`

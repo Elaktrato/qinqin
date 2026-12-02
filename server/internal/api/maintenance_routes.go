@@ -331,4 +331,12 @@ var maintenanceClasses = map[string]maintClass{
 	"GET /api/rows/{key}":                                          mRead,
 	"PUT /api/rows/{key}":                                          mWrite,
 	"DELETE /api/rows/{key}":                                       mWrite,
+	// Permissions per group (#319).
+	"GET /api/account/permissions":           mRead,
+	"GET /api/admin/permissions":             mRead,
+	"PUT /api/admin/permissions":             mWrite,
+	"GET /api/admin/groups/{id}/permissions": mRead,
+	"PUT /api/admin/groups/{id}/permissions": mWrite,
+	"GET /api/groups/{id}/permissions":       mRead,
+	"PUT /api/groups/{id}/permissions":       mWrite,
 }

@@ -131,10 +131,15 @@
 		<section class="upload" aria-labelledby="upload-heading">
 			<h2 id="upload-heading">{t('reader.import.heading')}</h2>
 			{#if bookLanguage && workspaceId !== null}
-				<p class="hint">
-					{t('reader.import.hint', { language: languageLabel(bookLanguage) })}
-				</p>
-				{#key workspaceId}<ImportPanel {workspaceId} language={bookLanguage} onimported={imported} />{/key}
+				{#if session.permissions.can('uploadTexts')}
+					<p class="hint">
+						{t('reader.import.hint', { language: languageLabel(bookLanguage) })}
+					</p>
+					{#key workspaceId}<ImportPanel {workspaceId} language={bookLanguage} onimported={imported} />{/key}
+				{:else}
+					<!-- #319: the server refuses uploads and imports; the curated sources stay open. -->
+					<p class="hint">{t('groups.permissions.off.uploadTexts')}</p>
+				{/if}
 				<p>
 					<Msg key="reader.library.browse">{#snippet link(text: string)}<a href={SOURCES_HREF}>{text}</a>{/snippet}</Msg>
 				</p>

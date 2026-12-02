@@ -17,6 +17,15 @@ import (
 // import job reports its token on, and the pack mutex (so a test can
 // keep a job waiting).
 
+// GatedRoutes is the route table of the permission keys (#319).
+func GatedRoutes() map[string]string {
+	out := map[string]string{}
+	for p, k := range gatedRoutes {
+		out[p] = string(k)
+	}
+	return out
+}
+
 func WithClock(c func() time.Time) Option { return func(s *server) { s.clock = c } }
 
 func WithImportDone(ch chan string) Option { return func(s *server) { s.importDone = ch } }

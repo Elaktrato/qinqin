@@ -178,6 +178,10 @@
 			"class": "read"
 		},
 		{
+			"pattern": "GET /api/account/permissions",
+			"class": "read"
+		},
+		{
 			"pattern": "GET /api/account/restore/safety-export/{ticket}",
 			"class": "read"
 		},
@@ -210,6 +214,10 @@
 			"class": "read"
 		},
 		{
+			"pattern": "GET /api/admin/groups/{id}/permissions",
+			"class": "read"
+		},
+		{
 			"pattern": "GET /api/admin/health",
 			"class": "read"
 		},
@@ -235,6 +243,10 @@
 		},
 		{
 			"pattern": "GET /api/admin/packs/staged/{token}",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/admin/permissions",
 			"class": "read"
 		},
 		{
@@ -419,6 +431,10 @@
 		},
 		{
 			"pattern": "GET /api/groups/{id}/members",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/groups/{id}/permissions",
 			"class": "read"
 		},
 		{
@@ -1126,11 +1142,19 @@
 			"class": "write"
 		},
 		{
+			"pattern": "PUT /api/admin/groups/{id}/permissions",
+			"class": "write"
+		},
+		{
 			"pattern": "PUT /api/admin/maintenance",
 			"class": "allow"
 		},
 		{
 			"pattern": "PUT /api/admin/offsite-backup",
+			"class": "write"
+		},
+		{
+			"pattern": "PUT /api/admin/permissions",
 			"class": "write"
 		},
 		{
@@ -1155,6 +1179,10 @@
 		},
 		{
 			"pattern": "PUT /api/features/{id}",
+			"class": "write"
+		},
+		{
+			"pattern": "PUT /api/groups/{id}/permissions",
 			"class": "write"
 		},
 		{
