@@ -36,6 +36,9 @@ type Mailer struct {
 	Now       func() time.Time
 	Every     time.Duration
 	Logf      func(string, ...any)
+	// Paused skips a pass while it answers true (maintenance, #340); the
+	// stored cursor picks up afterwards. nil: never paused.
+	Paused func(ctx context.Context) bool
 }
 
 func (m *Mailer) now() time.Time {
@@ -84,6 +87,9 @@ type pending struct {
 // Tick runs one pass: every started announcement whose mail is not done
 // sends to its next recipients until the hourly cap stops it.
 func (m *Mailer) Tick(ctx context.Context) error {
+	if m.Paused != nil && m.Paused(ctx) {
+		return nil
+	}
 	if m.Mail == nil || !m.Mail.Configured(ctx) {
 		return nil
 	}

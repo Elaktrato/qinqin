@@ -36,7 +36,7 @@ type Runner struct {
 	Every   time.Duration
 	Logf    func(string, ...any)
 	// Paused skips a run while it answers true (maintenance mode, #340).
-	Paused func() bool
+	Paused func(ctx context.Context) bool
 	// MaxActions bounds one run (DefaultMaxActions when 0).
 	MaxActions int
 }
@@ -88,7 +88,7 @@ var errNotDue = errors.New("inactivity: no longer due")
 // Tick runs the policy once.
 func (r *Runner) Tick(ctx context.Context) (Result, error) {
 	var res Result
-	if r.Paused != nil && r.Paused() {
+	if r.Paused != nil && r.Paused(ctx) {
 		return res, nil
 	}
 	p, err := Load(ctx, r.DB)

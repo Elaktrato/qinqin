@@ -14,10 +14,12 @@ import (
 	"qinqin/internal/mail/mailtest"
 )
 
-var allKinds = []Kind{KindReset, KindLoginCode, KindMFACode, KindVerifyEmail, KindTest, KindEmailChanged, KindReminder, KindOffsiteFailed, KindPasswordChangeRequired, KindSignedOut, KindSignedOutTokens, KindAnnouncement, KindInactiveWarning, KindInactiveDisabled}
+var allKinds = []Kind{KindReset, KindLoginCode, KindMFACode, KindVerifyEmail, KindTest, KindEmailChanged, KindReminder, KindOffsiteFailed, KindPasswordChangeRequired, KindSignedOut, KindSignedOutTokens, KindAnnouncement,
+	KindRegistrationWaiting, KindRegistrationApproved, KindRegistrationDenied,
+	KindInactiveWarning, KindInactiveDisabled}
 
 // lineKinds are the body-only lines the reminder mail is built from.
-var lineKinds = []Kind{"reminder_due", "reminder_goal", "reminder_streak", "reminder_test", "reminder_page_ask", "reminder_page_button", "reminder_page_done", "inactive_disable_on", "inactive_delete_on", "inactive_kept"}
+var lineKinds = []Kind{"reminder_due", "reminder_goal", "reminder_streak", "reminder_test", "reminder_page_ask", "reminder_page_button", "reminder_page_done", "registration_note", "inactive_disable_on", "inactive_delete_on", "inactive_kept"}
 
 // The English mails are byte-identical to the text/template versions they
 // replaced, except the reset mail's hour, which is now a real plural.
@@ -38,6 +40,9 @@ func TestEnglishMailsKeepTheirText(t *testing.T) {
 		KindPasswordChangeRequired: {"Choose a new qinqin password", "An administrator of words.example.org requires you to choose a new password.\n\nYou were signed out on every device, and your access tokens were revoked. The next time you sign in with your password, you will be asked to choose a new one. Passkeys keep working: if you sign in with a passkey, you choose the new password right after.\n\nIf you cannot sign in, use \"Forgot password?\" on the sign-in page or ask your administrator.\n"},
 		KindSignedOut:              {"You were signed out of qinqin", "An administrator of words.example.org signed you out on every device.\n\nSign in again to continue. Your password and passkeys did not change.\n\nIf you did not expect this, ask your administrator.\n"},
 		KindSignedOutTokens:        {"You were signed out of qinqin", "An administrator of words.example.org signed you out on every device.\n\nYour access tokens were revoked too: scripts and tools that used one need a new token (Settings, Account).\n\nSign in again to continue. Your password and passkeys did not change.\n\nIf you did not expect this, ask your administrator.\n"},
+		KindRegistrationWaiting:    {"A sign-up is waiting on qinqin", "Someone asked for an account on words.example.org.\n\nOpen Settings, Admin, Sign-ups to approve or deny it. A sign-up that nobody decides is deleted after 30 days.\n\nYou get this email because you are an administrator of words.example.org. You get at most one of these emails an hour.\n"},
+		KindRegistrationApproved:   {"Your qinqin account was approved", "Your sign-up on words.example.org was approved. You can sign in now with the username and password you chose.\n\nIf you did not sign up, ignore this message.\n"},
+		KindRegistrationDenied:     {"Your qinqin sign-up was not approved", "Your sign-up on words.example.org was not approved, and what you entered was deleted.\n\nIf you did not sign up, ignore this message.\n"},
 		KindEmailChanged:           {"Your qinqin email address was changed", "The email address of your words.example.org account was changed.\n\nFrom now on, password reset links and sign-in codes go to the new address. Reset links that were still open were cancelled.\n\nIf this was not you, someone with access to your session changed it: sign in, review Settings, Account, and ask your administrator for help if you cannot.\n"},
 	}
 	for _, k := range allKinds {
@@ -66,7 +71,7 @@ func TestMailCatalogue(t *testing.T) {
 	if err != nil || len(files) == 0 {
 		t.Fatalf("no catalogue files (%v)", err)
 	}
-	allowed := map[string]bool{"site": true, "link": true, "code": true, "minutes": true, "hours": true, "count": true, "lines": true, "unsubscribe": true, "title": true, "text": true, "user": true, "date": true}
+	allowed := map[string]bool{"site": true, "link": true, "code": true, "minutes": true, "hours": true, "count": true, "lines": true, "unsubscribe": true, "title": true, "text": true, "note": true, "message": true, "user": true, "date": true}
 	var en map[string]string
 	for _, f := range files {
 		raw, err := os.ReadFile(f)
@@ -107,7 +112,7 @@ func TestMailCatalogue(t *testing.T) {
 				if !allowed[a] {
 					t.Errorf("%s %s: argument %q", f, k, a)
 				}
-				if parts[2] == "subject" && (a == "code" || a == "link" || a == "unsubscribe" || a == "lines" || a == "count" || a == "title" || a == "text" || a == "user") {
+				if parts[2] == "subject" && (a == "code" || a == "link" || a == "unsubscribe" || a == "lines" || a == "count" || a == "title" || a == "text" || a == "note" || a == "message" || a == "user") {
 					t.Errorf("%s %s: %s in a subject", f, k, a)
 				}
 			}
@@ -264,5 +269,25 @@ func TestQueuedMailUsesTheStoredSettingThenTheHeader(t *testing.T) {
 		if got := strings.Contains(data, "Anmeldecode"); got != c.german {
 			t.Errorf("user %d header %q: german %v, want %v", c.uid, c.header, got, c.german)
 		}
+	}
+}
+
+// A registration decision mail carries the administrator's message only
+// when there is one (#321), as written: braces in it are not syntax.
+func TestRegistrationDecisionNote(t *testing.T) {
+	d := TemplateData{Site: "words.example.org", Message: "Welcome to the {class}!\nSee you Monday."}
+	for _, lang := range Languages() {
+		m, err := Render(KindRegistrationDenied, lang, d)
+		if err != nil {
+			t.Fatalf("%s: %v", lang, err)
+		}
+		if !strings.Contains(m.Body, "Welcome to the {class}!\nSee you Monday.") {
+			t.Errorf("%s: the message is missing: %q", lang, m.Body)
+		}
+	}
+	m, _ := Render(KindRegistrationApproved, "en", d)
+	want := "Your sign-up on words.example.org was approved. You can sign in now with the username and password you chose.\n\nA message from the administrator:\n\nWelcome to the {class}!\nSee you Monday.\n\nIf you did not sign up, ignore this message.\n"
+	if m.Body != want {
+		t.Errorf("approved with a note:\n%q\nwant\n%q", m.Body, want)
 	}
 }

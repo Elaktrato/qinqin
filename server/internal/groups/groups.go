@@ -358,8 +358,9 @@ func (s *Store) Update(ctx context.Context, actorID, id int64, p Patch) (Group, 
 	return s.Get(ctx, id)
 }
 
-// Delete removes a group, its memberships, its invites and its permissions in one
-// transaction (foreign keys do not cascade here: db.go, decision #1).
+// Delete removes a group, its memberships, its invites and its permissions, and
+// clears it from waiting sign-ups, in one transaction (foreign keys do not cascade
+// here: db.go, decision #1).
 func (s *Store) Delete(ctx context.Context, actorID, id int64) error {
 	tx, err := s.DB.BeginTx(ctx, nil)
 	if err != nil {
@@ -381,6 +382,11 @@ func (s *Store) Delete(ctx context.Context, actorID, id int64) error {
 	if _, err := tx.ExecContext(ctx, `DELETE FROM invites WHERE group_id = ?`, id); err != nil {
 		return fmt.Errorf("delete group invites: %w", err)
 	}
+	// A waiting sign-up from a group admin's invite stays in the queue
+	// without its group (#321).
+	if _, err := tx.ExecContext(ctx, `UPDATE registration_requests SET group_id = NULL WHERE group_id = ?`, id); err != nil {
+		return fmt.Errorf("clear the group of waiting sign-ups: %w", err)
+	}
 	// Its announcements (#320): the group leaves every audience; one left
 	// without groups goes, never widened to everyone.
 	if err := announcements.ForgetGroup(ctx, tx, id); err != nil {
@@ -389,6 +395,13 @@ func (s *Store) Delete(ctx context.Context, actorID, id int64) error {
 	// Its exemption from the inactive account policy (#341, migration 088).
 	if _, err := tx.ExecContext(ctx, `DELETE FROM inactivity_exempt_groups WHERE group_id = ?`, id); err != nil {
 		return fmt.Errorf("delete group inactivity exemption: %w", err)
+	}
+	// Its reports and warnings (#329) stay with the server, without the group.
+	if _, err := tx.ExecContext(ctx, `UPDATE reports SET group_id = NULL WHERE group_id = ?`, id); err != nil {
+		return fmt.Errorf("clear group reports: %w", err)
+	}
+	if _, err := tx.ExecContext(ctx, `UPDATE safety_warnings SET group_id = NULL WHERE group_id = ?`, id); err != nil {
+		return fmt.Errorf("clear group warnings: %w", err)
 	}
 	// Its permissions (#319, migration 081).
 	if _, err := tx.ExecContext(ctx, `DELETE FROM group_permissions WHERE group_id = ?`, id); err != nil {

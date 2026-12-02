@@ -845,3 +845,5 @@ Five keys (`admin.security.passwords.fixed`, `.commonOn`, `.commonOff`, `admin.b
 (「パスワード#件のリスト」, B) since 「#件のリスト」 reads as "# lists"; `commonOff` uses the glossary's サーバー管理者 and drops
 「この条件」 (no rule is shown in that state; B's wording). Not taken: B's 英大文字・英小文字 in `fixed`, because the
 checklist lines already reviewed use 大文字・小文字.
+
+## Registration approval (2026-12-02, #321)

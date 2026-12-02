@@ -160,6 +160,10 @@
 		"access": "user"
 	},
 	{
+		"pattern": "DELETE /api/safety/blocks/{userId}",
+		"access": "user"
+	},
+	{
 		"pattern": "DELETE /api/themes/own/{id}",
 		"access": "user"
 	},
@@ -244,6 +248,10 @@
 		"access": "admin"
 	},
 	{
+		"pattern": "GET /api/admin/maintenance",
+		"access": "admin"
+	},
+	{
 		"pattern": "GET /api/admin/offsite-backup",
 		"access": "admin-signed-in"
 	},
@@ -257,6 +265,14 @@
 	},
 	{
 		"pattern": "GET /api/admin/permissions",
+		"access": "admin"
+	},
+	{
+		"pattern": "GET /api/admin/registrations",
+		"access": "admin"
+	},
+	{
+		"pattern": "GET /api/admin/reports",
 		"access": "admin"
 	},
 	{
@@ -460,6 +476,10 @@
 		"access": "group-admin"
 	},
 	{
+		"pattern": "GET /api/groups/{id}/reports",
+		"access": "group-admin"
+	},
+	{
 		"pattern": "GET /api/image-packs",
 		"access": "public"
 	},
@@ -568,6 +588,10 @@
 		"access": "public"
 	},
 	{
+		"pattern": "GET /api/maintenance",
+		"access": "public"
+	},
+	{
 		"pattern": "GET /api/me/time-zone",
 		"access": "user"
 	},
@@ -605,6 +629,14 @@
 	},
 	{
 		"pattern": "GET /api/rows/{key}",
+		"access": "user"
+	},
+	{
+		"pattern": "GET /api/safety/blocks",
+		"access": "user"
+	},
+	{
+		"pattern": "GET /api/safety/warnings",
 		"access": "user"
 	},
 	{
@@ -876,6 +908,18 @@
 		"access": "admin"
 	},
 	{
+		"pattern": "POST /api/admin/registrations/{id}/approve",
+		"access": "admin"
+	},
+	{
+		"pattern": "POST /api/admin/registrations/{id}/deny",
+		"access": "admin"
+	},
+	{
+		"pattern": "POST /api/admin/reports/{id}/actions",
+		"access": "admin"
+	},
+	{
 		"pattern": "POST /api/admin/settings/smtp/test",
 		"access": "admin"
 	},
@@ -1076,6 +1120,10 @@
 		"access": "group-admin"
 	},
 	{
+		"pattern": "POST /api/groups/{id}/reports/{reportId}/actions",
+		"access": "group-admin"
+	},
+	{
 		"pattern": "POST /api/images/reports",
 		"access": "user"
 	},
@@ -1152,6 +1200,18 @@
 		"access": "public"
 	},
 	{
+		"pattern": "POST /api/safety/blocks",
+		"access": "user"
+	},
+	{
+		"pattern": "POST /api/safety/reports",
+		"access": "user"
+	},
+	{
+		"pattern": "POST /api/safety/warnings/{id}/seen",
+		"access": "user"
+	},
+	{
 		"pattern": "POST /api/segment",
 		"access": "user"
 	},
@@ -1197,6 +1257,10 @@
 	},
 	{
 		"pattern": "PUT /api/admin/inactivity",
+		"access": "admin"
+	},
+	{
+		"pattern": "PUT /api/admin/maintenance",
 		"access": "admin"
 	},
 	{

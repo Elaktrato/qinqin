@@ -64,6 +64,8 @@ export interface ApiObserver {
 	workspaceGone?(): void;
 	answered?(headers: { get(name: string): string | null }): void;
 	unreachable?(): void;
+	/** A 503 `maintenance` (#340): its `maintenance` member, the status the banner shows. */
+	maintenance?(status: unknown): void;
 }
 
 // The tab's one transport has one observer slot, set by the running app context.
@@ -215,6 +217,12 @@ export function notifyErrorAnswer(err: ApiError): void {
 	if (err.status === 401) notifyUnauthorized();
 	if (isWorkspaceGoneResponse(err.status, err.code)) observer?.workspaceGone?.();
 	if (isRestrictionResponse(err.status, err.code)) observer?.restricted?.();
+	if (isMaintenanceResponse(err.status, err.code)) observer?.maintenance?.(err.body?.maintenance);
+}
+
+/** True for the 503 `maintenance` (#340): the server refused a write while in maintenance; nothing was stored. */
+export function isMaintenanceResponse(status: number, code: string | undefined): boolean {
+	return status === 503 && code === 'maintenance';
 }
 
 export async function api<T>(path: string, options: ApiOptions = {}): Promise<T> {

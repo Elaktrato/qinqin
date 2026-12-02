@@ -80,15 +80,15 @@ func TestInviteCreateListRevokeCheck(t *testing.T) {
 			t.Errorf("create %v = %d, want 422", bad, r.StatusCode)
 		}
 	}
-	// defaults: one use, seven days; explicit null: no expiry
+	// defaults: one use, seven days; explicit null: refused, every invite
+	// expires within 90 days (#321, #325 finding 10)
 	var d inviteCreated
 	decodeJSON(t, doJSON(t, "POST", ts.URL, "/api/admin/invites", owner, map[string]any{}), &d)
 	if d.Invite["maxUses"] != float64(1) || d.Invite["expiresAt"] == nil {
 		t.Errorf("defaults = %v", d.Invite)
 	}
-	decodeJSON(t, doJSON(t, "POST", ts.URL, "/api/admin/invites", owner, map[string]any{"expiresInDays": nil}), &d)
-	if d.Invite["expiresAt"] != nil {
-		t.Errorf("explicit null expiry = %v", d.Invite["expiresAt"])
+	if r := doJSON(t, "POST", ts.URL, "/api/admin/invites", owner, map[string]any{"expiresInDays": nil}); r.StatusCode != 422 {
+		t.Errorf("explicit null expiry = %d, want 422", r.StatusCode)
 	}
 	// authorization
 	for _, call := range [][2]string{{"GET", "/api/admin/invites"}, {"POST", "/api/admin/invites"}, {"DELETE", "/api/admin/invites/1"}} {

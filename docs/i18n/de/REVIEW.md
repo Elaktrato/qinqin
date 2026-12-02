@@ -852,3 +852,5 @@ R2, `claude -p --effort high`, no tools) with the screens described and the glos
 Five keys (`admin.security.passwords.fixed`, `.commonOn`, `.commonOff`, `admin.bulk.group.open`,
 `admin.bulk.dialog.titleGroup`), two reviewers (A, B). Both: `fixed` needs „Ziffer“ (not „Zahl“) and the username rule
 in its own clause; B's wording taken („…; der Benutzername ist als Passwort nicht erlaubt.“). The rest OK from both.
+
+## Registration approval (2026-12-02, #321)

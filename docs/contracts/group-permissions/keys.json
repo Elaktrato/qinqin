@@ -55,6 +55,7 @@
   {"key": "publishDecks", "issue": 142, "what": "publish shared decks"},
   {"key": "shareTexts", "issue": 142, "what": "share books and texts in the shared reading library"},
   {"key": "shareJournal", "issue": 59, "what": "share journal entries"},
-  {"key": "social", "issue": 236, "what": "friends, sharing with friends, nudges"}
+  {"key": "social", "issue": 236, "what": "friends, sharing with friends, nudges"},
+  {"key": "directContact", "issue": 236, "what": "direct contact with other members (#329's contact rule in safety.CanInteract): denied, a member reaches only the group admins of their groups and server admins"}
  ]
 }

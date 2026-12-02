@@ -66,6 +66,7 @@ var Inventory = []Entry{
 
 	// Hashed.
 	{"users", "hash", Hashed, "argon2id of the password"},
+	{"registration_requests", "hash", Hashed, "argon2id of a waiting sign-up's password (#321), moved to users on approval"},
 	{"sessions", "token_hash", Hashed, "SHA-256 of a 256-bit session token"},
 	{"access_tokens", "token_hash", Hashed, "SHA-256 of a 256-bit personal access token"},
 	{"invites", "token_hash", Hashed, "SHA-256 of a 256-bit invite token"},
@@ -121,6 +122,7 @@ var Inventory = []Entry{
 	{"users", "must_change_password", NotSecret, "a flag"},
 	{"users", "password_changed_at", NotSecret, "a date"},
 	{"users", "username_key", NotSecret, "folded user name for uniqueness"},
+	{"registration_requests", "username_key", NotSecret, "folded user name of a waiting sign-up, for uniqueness (#321)"},
 }
 
 // secretWords are the parts (split at "_") of a column name that make it

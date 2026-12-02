@@ -31,6 +31,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## New
 
+- **Maintenance mode** (#340, Settings → Admin → Maintenance, `qinqin maintenance on|off|status`,
+  `QINQIN_MAINTENANCE`): a read-only state with a message for everyone before an update or a restore. Reading and
+  studying go on (reviews wait on the device and are sent afterwards), administrators sign in and do the maintenance
+  work (updates, backups, repairs); every other change answers 503 `maintenance`. Migration 084.
 - **Password policy and incident tools** (#316, Settings → Admin → Security): the sign-up, reset and change forms tick
   each password rule as it is met; the administrator raises the minimum length and may set a maximum age (off by
   default). **Sign everyone out**, and **Act on selected** in the user list: require new passwords at the next
@@ -49,10 +53,25 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   step waits for the date the warning named; accounts that cannot be warned are only disabled, never deleted;
   administrators, group admins and exempt accounts are never touched. Migration 088 starts keeping each account's last
   activity (taken at the upgrade from sessions, tokens and synced rows).
+
+- **Registration with approval** (#321, Settings → Admin → Security and → Sign-ups): a fourth registration mode in
+  which anyone may ask for an account and an administrator approves or denies it, optionally into groups and with a
+  message sent by email. Until then no account exists (sign-in says the sign-up waits); a sign-up nobody decides is
+  deleted after 30 days. Administrators see the count on the Sign-ups tab and get at most one email an hour. Spam
+  protection without a CAPTCHA: a hidden field, 3 sign-ups an hour per address, 30 in all, 200 waiting at most.
+  **Every invite link now expires within 90 days**; links that never expired get 30 days from the upgrade.
+
 - **Announcements** (#320, Settings → Admin → Announcements, a group's page, the account menu's Announcements):
   administrators announce to everyone or to groups, group admins to their own group; a dismissible banner at the top
   of the app (important ones also on the sign-in page when they go to everyone), a start and end, optional
   translations and, with a mail server, one email per confirmed address. Migration 085 adds the tables.
+- **Safety for the social features** (#329, Settings → Privacy, Settings → Admin → Reports, a group's page): block
+  a person you can see (both ways, silently; lifted in Settings → Privacy → Blocked people), report a person (later
+  also shared content) with a reason and a note; server administrators see every report with the reporter, a group's
+  admins the group's reports without the reporter and never one about themselves; dismiss, hide content, warn (a
+  banner the person sees once, never naming the reporter) or disable the account, all in the audit log. Daily
+  limits per person for reports and the coming social actions. Every later social feature must pass the new
+  interaction check (`docs/contracts/safety/`). Migration 089 adds the tables.
 - **Permissions per group** (#319, Settings → Admin → Groups): per group, allow or deny uploading your own books and
   texts, AI features with your own key, changing the interface language and changing the theme (the reading and
   accessibility settings always stay free), with server defaults for everyone else. In several groups, any group's

@@ -18,6 +18,58 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
 - **Audit:** new actions `inactive_warned`, `inactive_notified`, `inactive_cleared`, `inactive_disabled`,
   `inactive_deleted` (actor "inactivity policy"), `inactivity_policy_changed`, `inactivity_exempt_set`.
 - **Mail:** new kinds `inactive_warning` and `inactive_disabled` (subjects name only the site).
+## #321 — registration approval queue (contract 97)
+
+- **New registration mode `approval`** (`auth/options.json`, `PATCH /api/admin/settings/auth`): anyone may ask
+  for an account; it exists only once an administrator approves it. Re-authentication rank closed < invite <
+  approval < open (`auth/admin-reauth.json`).
+- **New fixture `auth/registrations.json`:** `POST /api/auth/register` answers `202 {"status":"pending"}` in the
+  approval mode (no account, no token; a honeypot field `website`); `POST /api/auth/login` answers `403
+  account_pending` to the right password of a waiting sign-up; `GET /api/admin/registrations`, `POST
+  /api/admin/registrations/{id}/approve {groupIds?, message?}` (201 `{user, notified}`), `POST
+  .../{id}/deny {message?}` (200 `{notified}`). None takes an access token or is cached by the service worker.
+- **Errors:** new `account_pending` (403), `queue_full` (503), `invalid_message` (422).
+- **Invites (`auth/invites.json`):** every invite expires within 90 days; `expiresInDays: null` is refused (422
+  `invalid_invite`). Existing invites without an expiry expire 30 days after the upgrade (migration 082).
+- **Throttles:** new `signup`, `signup-all` (metrics label values of `qinqin_auth_throttled_total`).
+- **Audit:** new actions `registration_approved`, `registration_denied`, `registration_expired`; new detail key
+  `notified`.
+- **Mail:** new kinds `registration_waiting` (administrators, at most once an hour, naming nobody),
+  `registration_approved`, `registration_denied` (with the administrator's message when given).
+
+## #340 — maintenance mode (contract 96)
+
+- **New contract `maintenance/`**: what every route does while the server is read-only (`routes.json`, generated;
+  classes `read`, `write`, `allow`, `sign-in`; a route without a class fails the server's tests), the public status,
+  the refusal, the admin answers, the limits and the environment values (`maintenance.json`).
+- **New routes:** `GET /api/maintenance` (public), `GET|PUT /api/admin/maintenance` (admin). None takes an access
+  token or is cached by the service worker.
+- **Every write route** may now answer **503 `maintenance`** (`Retry-After` when an end is set; body member
+  `maintenance {active, message, until}`). Clients treat it as transient: keep the queued reviews and lookups and
+  send them afterwards. A sign-in that is not an administrator's answers it too, once the password is right.
+- **Errors:** new `maintenance` (503), `maintenance_forced` (409).
+- **Audit:** new actions `maintenance_started`, `maintenance_updated`, `maintenance_ended` (actor `cli` from the
+  command line).
+- **Server:** migration 084 (`maintenance_state`, storage group server); `qinqin maintenance on|off|status`;
+  `QINQIN_MAINTENANCE`, `QINQIN_MAINTENANCE_MESSAGE`.
+
+## #329 — safety for the social features: block, report, rate limits, moderation (contract 95)
+
+- **New contract `safety/`**: blocking, the interaction rule every social feature applies (`interact.json`, replayed
+  by Go), reports and the moderation queues, warnings, hidden content, the social throttles and the steps a later
+  social route follows (`README.md`); the fixed lists (`rules.json`) and the answers (`safety.json`).
+- **New routes:** `GET|POST /api/safety/blocks`, `DELETE /api/safety/blocks/{userId}`, `POST /api/safety/reports`
+  (always 202 `{}`), `GET /api/safety/warnings`, `POST /api/safety/warnings/{id}/seen`, `GET /api/admin/reports`,
+  `POST /api/admin/reports/{id}/actions`, `GET /api/groups/{id}/reports`,
+  `POST /api/groups/{id}/reports/{reportId}/actions`. None takes an access token or is cached by the service worker.
+- **Permission table:** the warning route is `object`; the group routes `group` / `group-admin`.
+- **Group permissions:** new reserved key `directContact` (#236 ships it).
+- **Changed answers:** the deletion preview gains `blocks` and `warnings`; the personal export's `account.json` gains
+  `blocks` and `warnings` (for information, never restored).
+- **Audit:** new actions `report_created`, `report_action`; new detail keys `reportId`, `kind`.
+- **Throttles:** `social-friend-request`, `social-nudge`, `social-comment`, `social-share`, `social-publish`,
+  `social-report` (per user and day; 429 `rate_limited`).
+
 ## #320 — announcements to everyone or a group (contract 94)
 
 - **New contract `announcements/`**: the model, who writes and who sees what (`README.md`), the answers

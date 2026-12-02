@@ -11,6 +11,7 @@ import (
 	"slices"
 	"strings"
 	"testing"
+	"time"
 
 	"qinqin/internal/api"
 	"qinqin/internal/auth"
@@ -344,10 +345,12 @@ func TestThemeAndLanguageParts(t *testing.T) {
 		t.Errorf("changing a slot's theme after the deny: %d %+v", st, pe)
 	}
 	e.want("PUT", "/api/rows/appearance", e.ben, map[string]any{"version": 1, "mode": "dark", "contrast": "high", "latinFont": "dyslexic"}, 200)
+	// Pushed rows are stamped after the PUT above, so last-writer-wins never decides the outcome.
+	later := time.Now().UTC().Add(time.Hour).Format(time.RFC3339)
 	// The sync push refuses the appearance row alone.
 	push := map[string]any{"rows": []map[string]any{
-		{"key": "appearance", "data": map[string]any{"version": 1, "mode": "light"}, "updatedAt": "2026-12-02T10:00:00Z"},
-		{"key": "home-layout", "data": map[string]any{}, "updatedAt": "2026-12-02T10:00:00Z"},
+		{"key": "appearance", "data": map[string]any{"version": 1, "mode": "light"}, "updatedAt": later},
+		{"key": "home-layout", "data": map[string]any{}, "updatedAt": later},
 	}}
 	var res struct {
 		DataAccepted int `json:"dataAccepted"`
@@ -363,7 +366,7 @@ func TestThemeAndLanguageParts(t *testing.T) {
 	}
 	// A pushed row that keeps the theme choice applies.
 	push = map[string]any{"rows": []map[string]any{
-		{"key": "appearance", "data": map[string]any{"version": 1, "mode": "dark", "uiSize": 130}, "updatedAt": "2026-12-02T11:00:00Z"},
+		{"key": "appearance", "data": map[string]any{"version": 1, "mode": "dark", "uiSize": 130}, "updatedAt": later},
 	}}
 	r = doJSON(t, "POST", e.url, "/api/sync/push", e.ben, push)
 	decodeJSON(t, r, &res)

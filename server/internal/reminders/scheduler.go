@@ -57,6 +57,9 @@ type Scheduler struct {
 	// PushBudget bounds one account's push sends per tick; zero: DefaultPushBudget.
 	PushBudget time.Duration
 	Logf       func(string, ...any)
+	// Paused skips a tick while it answers true (maintenance, #340); what is
+	// still due goes out on the first tick after. nil: never paused.
+	Paused func(ctx context.Context) bool
 }
 
 func (s *Scheduler) now() time.Time {
@@ -98,6 +101,9 @@ type candidate struct {
 
 // Tick is one pass over the opted-in accounts.
 func (s *Scheduler) Tick(ctx context.Context) {
+	if s.Paused != nil && s.Paused(ctx) {
+		return
+	}
 	now := s.now()
 	if _, err := PruneDeliveries(ctx, s.DB, now); err != nil {
 		s.logf("reminders: %v", err)

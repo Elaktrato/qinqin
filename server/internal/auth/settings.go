@@ -10,7 +10,7 @@ import (
 
 // Settings is the instance-wide sign-in policy (the one auth_settings row).
 type Settings struct {
-	Registration   string // closed | invite | open
+	Registration   string // closed | invite | approval | open (#321)
 	EmailPolicy    string // off | optional | required
 	MFAEnforced    bool
 	EmailCodeLogin bool
@@ -32,7 +32,7 @@ type SettingsPatch struct {
 var ErrInvalidSetting = errors.New("invalid setting")
 
 var (
-	registrationModes = map[string]bool{"closed": true, "invite": true, "open": true}
+	registrationModes = map[string]bool{"closed": true, "invite": true, "approval": true, "open": true}
 	emailPolicies     = map[string]bool{"off": true, "optional": true, "required": true}
 )
 
@@ -73,7 +73,7 @@ type querier interface {
 // The caller decides whether mail-dependent switches may be turned on.
 func UpdateSettings(ctx context.Context, sqlDB *sql.DB, actorID int64, patch SettingsPatch) (Settings, error) {
 	if patch.Registration != nil && !registrationModes[*patch.Registration] {
-		return Settings{}, fmt.Errorf("%w: registration must be closed, invite or open", ErrInvalidSetting)
+		return Settings{}, fmt.Errorf("%w: registration must be closed, invite, approval or open", ErrInvalidSetting)
 	}
 	if patch.EmailPolicy != nil && !emailPolicies[*patch.EmailPolicy] {
 		return Settings{}, fmt.Errorf("%w: email policy must be off, optional or required", ErrInvalidSetting)

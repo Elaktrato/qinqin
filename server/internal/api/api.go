@@ -22,6 +22,7 @@ import (
 	"qinqin/internal/journal"
 	"qinqin/internal/library/sources"
 	"qinqin/internal/mail"
+	"qinqin/internal/maintenance"
 	"qinqin/internal/netguard"
 	"qinqin/internal/offsite"
 	"qinqin/internal/pack"
@@ -115,6 +116,11 @@ type server struct {
 	mail        *mail.Service // nil: mail is not configured and cannot be
 	users       *auth.Users   // admin changes of the users table (last-admin rule, deletion)
 
+	// testRoutes and testSocial are routes a test adds (export_test.go) and
+	// the ones of them to guard as social (#329); nil in production.
+	testRoutes []route
+	testSocial map[string]bool
+
 	tickets     *ticketStore // single-use download tickets (personal export, admin backup)
 	backups     backupState  // in-flight exports, restores and server backups
 	cardExports cardExports  // running card exports, one per user (#141)
@@ -136,6 +142,10 @@ type server struct {
 	packRoots  []string         // the seed roots the health checks read (WithPackRoots)
 	apply      applyState       // the deployment provider, the image and the reseed (#153, #155)
 	offsite    *offsite.Runner  // off-site backups and restore tests (#233); set by newServer
+	// maint is the maintenance switch and its writes in flight (#340); set by
+	// newServer from maintForced (WithMaintenance).
+	maint       *maintState
+	maintForced *maintenance.Forced
 }
 
 // Jobs is the group of a server's background goroutines (the stage
@@ -287,6 +297,7 @@ func newServer(sqlDB *sql.DB, dataDir string, srcs []sources.Source, opts ...Opt
 	s.mfa = &auth.MFA{DB: sqlDB, Current: s.sealCur, Previous: s.sealPrev}
 	s.speech = &aispeech.Store{DB: sqlDB, DataDir: dataDir}
 	s.initOffsite()
+	s.initMaintenance()
 	auth.Warm() // the first unknown-user login must cost one argon2 run, like the rest
 	if s.sweepCtx != nil && s.sweepEvery > 0 {
 		s.goBackground(s.runStageSweeper)
@@ -295,9 +306,9 @@ func newServer(sqlDB *sql.DB, dataDir string, srcs []sources.Source, opts ...Opt
 		s.goBackground(s.drainSearchIndex)
 	}
 	if s.sweepCtx != nil && s.inactivityEvery > 0 {
-		// Maintenance mode (#340) pauses it through Runner.Paused once that
-		// lands.
-		job := &inactivity.Runner{DB: sqlDB, Users: s.users, DataDir: dataDir, Mail: s.mail, Every: s.inactivityEvery, Logf: log.Printf}
+		// Maintenance mode (#340) pauses it, like the reminders and the
+		// announcement mails.
+		job := &inactivity.Runner{DB: sqlDB, Users: s.users, DataDir: dataDir, Mail: s.mail, Every: s.inactivityEvery, Logf: log.Printf, Paused: s.maint.sw.Active}
 		s.goBackground(func() { job.Run(s.bg) })
 	}
 	return s
@@ -315,9 +326,14 @@ func (s *server) handler() http.Handler {
 		if k, ok := gatedRoutes[rt.pattern]; ok {
 			rt.handler = s.gatePermission(k, rt.handler) // #319: inside the token gate, so tokens are gated too
 		}
+		if _, ok := socialRoutes[rt.pattern]; ok || s.testSocial[rt.pattern] {
+			rt.handler = s.guardSocial(rt.pattern, rt.handler) // #329: every social answer made the interaction check
+		}
 		if rt.access == accPublic {
 			rt.handler = s.hideLocalFromAnonymous(rt.handler)
 		}
+		// Maintenance (#340) first: a refused write runs nothing of its handler.
+		rt.handler = s.maintenanceGate(rt.pattern, rt.handler)
 		mux.HandleFunc(rt.pattern, s.tokenGate(rt))
 		rules[rt.pattern] = rt.token
 	}
@@ -414,9 +430,14 @@ const (
 
 // routes is the whole route table.
 func (s *server) routes() []route {
-	return []route{
+	return append([]route{
 		{"GET /healthz", handleHealthz, accPublic, nil, noTok, ownServer},
 		{"GET /api/version", s.handleVersion, accPublic, nil, noTok, ownServer},
+		// Maintenance mode (#340, docs/contracts/maintenance/): the public
+		// status the banner shows, and the administrator's switch.
+		{"GET /api/maintenance", s.handleGetMaintenance, accPublic, nil, noTok, ownServer},
+		{"GET /api/admin/maintenance", s.handleGetAdminMaintenance, accAdmin, nil, noTok, ownAdmin},
+		{"PUT /api/admin/maintenance", s.handlePutAdminMaintenance, accAdmin, nil, noTok, ownAdmin},
 		{"GET /api/admin/update", s.handleGetUpdate, accAdmin, nil, noTok, ownAdmin},
 		{"PATCH /api/admin/update/settings", s.handlePatchUpdateSettings, accAdmin, nil, noTok, ownAdmin},
 		{"POST /api/admin/update/check", s.handleCheckUpdate, accAdmin, nil, noTok, ownAdmin},
@@ -469,6 +490,10 @@ func (s *server) routes() []route {
 		{"POST /api/admin/invites", s.handleCreateInvite, accAdmin, nil, noTok, ownAdmin},
 		{"GET /api/admin/invites", s.handleListInvites, accAdmin, nil, noTok, ownAdmin},
 		{"DELETE /api/admin/invites/{id}", s.handleRevokeInvite, accAdmin, nil, noTok, ownAdmin},
+		// The registration approval queue (#321).
+		{"GET /api/admin/registrations", s.handleListRegistrations, accAdmin, nil, noTok, ownAdmin},
+		{"POST /api/admin/registrations/{id}/approve", s.handleApproveRegistration, accAdmin, nil, noTok, ownAdmin},
+		{"POST /api/admin/registrations/{id}/deny", s.handleDenyRegistration, accAdmin, nil, noTok, ownAdmin},
 		// User groups (#313, docs/contracts/groups/): the caller's own groups,
 		// the group admins' routes and the server admin's.
 		{"GET /api/groups", s.handleListMyGroups, accUser, nil, noTok, ownSelf},
@@ -507,6 +532,21 @@ func (s *server) routes() []route {
 		{"POST /api/admin/announcements", s.handleAdminCreateAnnouncement, accAdmin, nil, noTok, ownAdmin},
 		{"PATCH /api/admin/announcements/{id}", s.handleAdminPatchAnnouncement, accAdmin, nil, noTok, ownAdmin},
 		{"DELETE /api/admin/announcements/{id}", s.handleAdminDeleteAnnouncement, accAdmin, nil, noTok, ownAdmin},
+		// Safety (#329, docs/contracts/safety/): the caller's blocked list
+		// (only ever the caller's rows: the {userId} of an unblock names the
+		// other person, never an object of theirs), reports (202 whatever the
+		// target), the caller's warnings, and the moderation queues of server
+		// admins and of a group's group admins.
+		{"GET /api/safety/blocks", s.handleListBlocks, accUser, nil, noTok, ownSelf},
+		{"POST /api/safety/blocks", s.handleBlock, accUser, nil, noTok, ownSelf},
+		{"DELETE /api/safety/blocks/{userId}", s.handleUnblock, accUser, nil, noTok, ownSelf},
+		{"POST /api/safety/reports", s.handleReport, accUser, nil, noTok, ownSelf},
+		{"GET /api/safety/warnings", s.handleListWarnings, accUser, nil, noTok, ownSelf},
+		{"POST /api/safety/warnings/{id}/seen", s.handleSeeWarning, accUser, nil, noTok, ownObject},
+		{"GET /api/admin/reports", s.handleAdminReports, accAdmin, nil, noTok, ownAdmin},
+		{"POST /api/admin/reports/{id}/actions", s.handleAdminReportAction, accAdmin, nil, noTok, ownAdmin},
+		{"GET /api/groups/{id}/reports", s.handleGroupReports, accGroupAdmin, nil, noTok, ownGroup},
+		{"POST /api/groups/{id}/reports/{reportId}/actions", s.handleGroupReportAction, accGroupAdmin, nil, noTok, ownGroup},
 		// The inactive account policy (#341): settings, the dry run, exemptions.
 		{"GET /api/admin/inactivity", s.handleAdminInactivity, accAdmin, nil, noTok, ownAdmin},
 		{"PUT /api/admin/inactivity", s.handleAdminSaveInactivity, accAdmin, nil, noTok, ownAdmin},
@@ -788,7 +828,7 @@ func (s *server) routes() []route {
 		{"GET /api/rows/{key}", s.handleGetRow, accUser, nil, tokReadWS, ownWorkspace},
 		{"PUT /api/rows/{key}", s.handlePutRow, accUser, nil, tokWriteWS, ownWorkspace},
 		{"DELETE /api/rows/{key}", s.handleDeleteRow, accUser, nil, tokWriteWS, ownWorkspace},
-	}
+	}, s.testRoutes...)
 }
 
 // Request size limits: body caps of the bulk write routes (the largest

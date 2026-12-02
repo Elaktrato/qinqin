@@ -254,6 +254,12 @@
 			"owner": "workspace"
 		},
 		{
+			"pattern": "DELETE /api/safety/blocks/{userId}",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
 			"pattern": "DELETE /api/themes/own/{id}",
 			"access": "user",
 			"token": null,
@@ -380,6 +386,12 @@
 			"owner": "admin"
 		},
 		{
+			"pattern": "GET /api/admin/maintenance",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
 			"pattern": "GET /api/admin/offsite-backup",
 			"access": "admin-signed-in",
 			"token": null,
@@ -399,6 +411,18 @@
 		},
 		{
 			"pattern": "GET /api/admin/permissions",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "GET /api/admin/registrations",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "GET /api/admin/reports",
 			"access": "admin",
 			"token": null,
 			"owner": "admin"
@@ -756,6 +780,12 @@
 			"owner": "group"
 		},
 		{
+			"pattern": "GET /api/groups/{id}/reports",
+			"access": "group-admin",
+			"token": null,
+			"owner": "group"
+		},
+		{
 			"pattern": "GET /api/image-packs",
 			"access": "public",
 			"token": null,
@@ -942,6 +972,12 @@
 			"owner": "server"
 		},
 		{
+			"pattern": "GET /api/maintenance",
+			"access": "public",
+			"token": null,
+			"owner": "server"
+		},
+		{
 			"pattern": "GET /api/me/time-zone",
 			"access": "user",
 			"token": {
@@ -1015,6 +1051,18 @@
 				"workspace": "query"
 			},
 			"owner": "workspace"
+		},
+		{
+			"pattern": "GET /api/safety/blocks",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
+			"pattern": "GET /api/safety/warnings",
+			"access": "user",
+			"token": null,
+			"owner": "self"
 		},
 		{
 			"pattern": "GET /api/schemes",
@@ -1473,6 +1521,24 @@
 			"owner": "admin"
 		},
 		{
+			"pattern": "POST /api/admin/registrations/{id}/approve",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "POST /api/admin/registrations/{id}/deny",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "POST /api/admin/reports/{id}/actions",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
 			"pattern": "POST /api/admin/settings/smtp/test",
 			"access": "admin",
 			"token": null,
@@ -1786,6 +1852,12 @@
 			"owner": "group"
 		},
 		{
+			"pattern": "POST /api/groups/{id}/reports/{reportId}/actions",
+			"access": "group-admin",
+			"token": null,
+			"owner": "group"
+		},
+		{
 			"pattern": "POST /api/images/reports",
 			"access": "user",
 			"token": null,
@@ -1909,6 +1981,24 @@
 			"owner": "ticket"
 		},
 		{
+			"pattern": "POST /api/safety/blocks",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
+			"pattern": "POST /api/safety/reports",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
+			"pattern": "POST /api/safety/warnings/{id}/seen",
+			"access": "user",
+			"token": null,
+			"owner": "object"
+		},
+		{
 			"pattern": "POST /api/segment",
 			"access": "user",
 			"token": {
@@ -1985,6 +2075,12 @@
 		},
 		{
 			"pattern": "PUT /api/admin/inactivity",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "PUT /api/admin/maintenance",
 			"access": "admin",
 			"token": null,
 			"owner": "admin"

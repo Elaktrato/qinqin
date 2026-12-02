@@ -15,8 +15,9 @@ examples of its throttling subset and a test checks that both agree on every cod
 | `me.json` | `GET /api/auth/me`: the user plus the session's `restriction`, the stored `interfaceLanguage` (`''` = follow the browser; set by `PUT /api/me/interface-language`, see `i18n/`) and `avatarUrl` (`avatar.json`) |
 | `avatar.json` | Profile pictures (#189): upload, remove, the picture files (sizes, headers), an administrator's removal and every refusal (decoded by Go and web tests) |
 | `sessions.json` | Logout, change password, the session list and revoke routes, and the restricted answer |
-| `options.json` | `GET /api/auth/options` in the three modes (closed, invite, open) |
+| `options.json` | `GET /api/auth/options` in the four modes (closed, invite, approval, open) |
 | `invites.json` | Invite create (the token is shown once), list, revoke, check |
+| `registrations.json` | The registration approval queue (#321): a sign-up that waits, `account_pending`, the administrators' list, approve, deny and the refusals (decoded by Go and web tests) |
 | `admin-users.json` | `AdminUser` (with `avatarUrl`), create / patch, last-admin and self-target refusals, reset link, deletion preview and delete, the re-authentication refusals |
 | `admin-settings.json` | Re-authentication of the Security and Email settings routes (PATCH settings/auth, PUT and DELETE settings/smtp) |
 | `admin-reauth.json` | The rule for when PATCH users/{id} and PATCH settings/auth need re-authentication, as cases (decoded by Go and web tests) |
@@ -125,7 +126,8 @@ Unauthenticated-or-restricted callers get the same anonymous view on optional-au
 - `200 {"status":"ok"|"password_change_required","token","user"}`. Both statuses carry a usable
   token. `password_change_required` means: go to the change-password screen.
 - `401 bad_credentials` (unknown user, wrong password, and a disabled user with a wrong password),
-  `403 account_disabled` (right password, disabled account), `429 rate_limited`, `503 busy`.
+  `403 account_disabled` (right password, disabled account), `403 account_pending` (right password of a sign-up
+  that waits for approval, #321: no session), `429 rate_limited`, `503 busy`.
 - Every branch spends exactly one password hash, so timing does not tell the cases apart.
 - `deviceName` (max 64 characters, control characters dropped) names the session in the session list;
   send one such as "qinqin Android - Pixel 8". Without it the server derives a coarse label from the
@@ -159,7 +161,7 @@ first, never a token or hash. `DELETE /api/account/sessions/{id}` (204; another 
 too, so clear local state afterwards.
 
 ## Registration (`POST /api/auth/register`)
-Read `GET /api/auth/options` first (public, uncached): `registration` (`closed` | `invite` |
+Read `GET /api/auth/options` first (public, uncached): `registration` (`closed` | `invite` | `approval` |
 `open`), `emailPolicy` (`off` | `optional` | `required`), `passwordReset`, `emailCodeLogin` (the last two
 are false while the server has no mail), `passwordMinLength`, `passwordPolicy` (`password-policy.json`). Body `{username, password, email?, invite?}`
 answers `201` with the user; then sign in as usual. `403 registration_closed` (mode closed),
@@ -173,6 +175,16 @@ with no users answers `403 registration_closed` whatever its mode, invite or not
 An invite arrives as a link `https://host/register#invite=<token>`: the web app (in the Android shell too) opens
 it, calls `POST /api/auth/invite/check {invite}` (200 `{expiresAt, emailPolicy}` or 403) and registers with
 the token. The token is in the fragment so it never reaches a server log.
+Every invite expires within 1–90 days (#321; `expiresInDays: null` is `422 invalid_invite`).
+
+**Approval mode (#321, `registrations.json`).** The body may also carry `website`, a honeypot the form hides
+(filled: the same `202`, nothing stored). Without an invite, or with a group admin's invite (spent, the group
+pre-selected), the sign-up waits: `202 {"status":"pending"}` and no account, session or token exists until an
+administrator approves it in Settings → Admin → Sign-ups (`GET /api/admin/registrations`, `POST
+/api/admin/registrations/{id}/approve|deny`). A server admin's invite makes the account at once (`201`). The name
+of a waiting sign-up counts as taken; the address is never checked (#325). Throttles `signup` (3 an hour per
+client) and `signup-all` (30 an hour), `503 queue_full` at 200 waiting. A sign-up that nobody decides is deleted
+after 30 days.
 
 ## Reset links
 An administrator issues one (`POST /api/admin/users/{id}/reset-link`, link `https://host/reset#t=<token>`,

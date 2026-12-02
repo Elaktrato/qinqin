@@ -25,6 +25,12 @@ const (
 	// KindOffsiteFailed tells the administrators a scheduled off-site
 	// backup failed (#233).
 	KindOffsiteFailed Kind = "offsite_failed"
+	// The registration approval queue (#321): the administrators are told
+	// that sign-ups wait (naming nobody); the person is told the decision,
+	// with the administrator's message when there is one.
+	KindRegistrationWaiting  Kind = "registration_waiting"
+	KindRegistrationApproved Kind = "registration_approved"
+	KindRegistrationDenied   Kind = "registration_denied"
 	// An administrator required a new password at the next sign-in, or
 	// signed the person out everywhere (#316, bulk actions).
 	KindPasswordChangeRequired Kind = "password_change_required"
@@ -117,6 +123,11 @@ type TemplateData struct {
 	Lines       string
 	Unsubscribe string
 
+	// Message is an administrator's message in a registration decision
+	// mail (#321); it reaches the body through the mail.registrationNote
+	// line, and only when it is not empty.
+	Message string
+
 	// An announcement (#320): its title and plain text, in the body only.
 	Title string
 	Text  string
@@ -128,8 +139,11 @@ type TemplateData struct {
 }
 
 func (d TemplateData) args() map[string]any {
-	return map[string]any{"site": d.Site, "link": d.Link, "code": d.Code, "minutes": d.Minutes, "hours": d.Hours, "lines": d.Lines, "unsubscribe": d.Unsubscribe, "title": d.Title, "text": d.Text, "user": d.User, "date": d.Date}
+	return map[string]any{"site": d.Site, "link": d.Link, "code": d.Code, "minutes": d.Minutes, "hours": d.Hours, "lines": d.Lines, "unsubscribe": d.Unsubscribe, "title": d.Title, "text": d.Text, "user": d.User, "date": d.Date, "note": ""}
 }
+
+// noteKey is the line that carries an administrator's message (#321).
+const noteKey = "mail.registrationNote.body"
 
 func lookup(lang, key string) (string, bool) {
 	if m, ok := catalogues[lang][key]; ok {
@@ -145,13 +159,25 @@ func Render(kind Kind, lang string, d TemplateData) (Message, error) {
 	if _, ok := catalogues[lang]; !ok {
 		lang = "en"
 	}
+	args := d.args()
+	if d.Message != "" {
+		msg, ok := lookup(lang, noteKey)
+		if !ok {
+			return Message{}, fmt.Errorf("mail: no %s", noteKey)
+		}
+		note, err := i18n.Format(msg, lang, map[string]any{"message": d.Message})
+		if err != nil {
+			return Message{}, fmt.Errorf("mail: note: %w", err)
+		}
+		args["note"] = note
+	}
 	var parts [2]string
 	for i, part := range []string{"subject", "body"} {
 		msg, ok := lookup(lang, catalogueKey(kind, part))
 		if !ok {
 			return Message{}, fmt.Errorf("mail: unknown kind %q", kind)
 		}
-		s, err := i18n.Format(msg, lang, d.args())
+		s, err := i18n.Format(msg, lang, args)
 		if err != nil {
 			return Message{}, fmt.Errorf("mail: %s %s: %w", kind, part, err)
 		}

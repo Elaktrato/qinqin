@@ -391,7 +391,7 @@ func TestOffPausedAndBounded(t *testing.T) {
 	for _, n := range []string{"a1", "a2", "a3"} {
 		w.user(n, false, n+"@example.org")
 	}
-	w.r.Paused = func() bool { return true }
+	w.r.Paused = func(context.Context) bool { return true }
 	if res := w.at(11, 0); res != (Result{}) {
 		t.Fatalf("paused: %+v", res)
 	}

@@ -53,13 +53,15 @@ describe('InvitesAdmin', () => {
 		expect(screen.queryByLabelText('Invite link')).toBeNull();
 	});
 
-	it('maps No expiry to null', async () => {
+	it('sends the chosen days and offers no "never" (#321)', async () => {
 		vi.mocked(api.createInvite).mockResolvedValue({ invite: invite() as never, token: 't', path: '/register#invite=t' });
 		render(InvitesAdmin);
 		await screen.findByRole('table', { name: 'Invites' });
-		await fireEvent.change(screen.getByLabelText('Expires'), { target: { value: 'none' } });
+		const select = screen.getByLabelText('Expires') as HTMLSelectElement;
+		expect([...select.options].map((o) => o.value)).toEqual(['1', '7', '30', '90']);
+		await fireEvent.change(select, { target: { value: '90' } });
 		await fireEvent.click(screen.getByRole('button', { name: 'Create invite link' }));
-		await waitFor(() => expect(api.createInvite).toHaveBeenCalledWith({ maxUses: 1, expiresInDays: null, note: '' }));
+		await waitFor(() => expect(api.createInvite).toHaveBeenCalledWith({ maxUses: 1, expiresInDays: 90, note: '' }));
 	});
 
 	it('lists state and uses as text and revokes', async () => {

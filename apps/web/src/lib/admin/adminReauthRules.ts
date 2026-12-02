@@ -23,7 +23,7 @@ export type SettingsPatch = Partial<Pick<AuthSettings, 'registration' | 'emailPo
 	signOutOthers?: boolean;
 };
 
-const REGISTRATION: Record<string, number> = { closed: 0, invite: 1, open: 2 };
+const REGISTRATION: Record<string, number> = { closed: 0, invite: 1, approval: 2, open: 3 };
 const EMAIL_POLICY: Record<string, number> = { off: 0, optional: 1, required: 2 };
 
 function moved(rank: Record<string, number>, from: string, to: string | undefined): number {
