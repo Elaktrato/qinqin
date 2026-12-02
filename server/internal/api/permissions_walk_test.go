@@ -11,6 +11,7 @@ import (
 	"slices"
 	"strings"
 	"testing"
+	"time"
 
 	"qinqin/internal/api"
 	"qinqin/internal/auth"
@@ -363,7 +364,8 @@ func TestThemeAndLanguageParts(t *testing.T) {
 	}
 	// A pushed row that keeps the theme choice applies.
 	push = map[string]any{"rows": []map[string]any{
-		{"key": "appearance", "data": map[string]any{"version": 1, "mode": "dark", "uiSize": 130}, "updatedAt": "2026-12-02T11:00:00Z"},
+		// Stamped now: a fixed date loses to the PUT above once the wall clock passes it.
+		{"key": "appearance", "data": map[string]any{"version": 1, "mode": "dark", "uiSize": 130}, "updatedAt": time.Now().UTC().Format(time.RFC3339)},
 	}}
 	r = doJSON(t, "POST", e.url, "/api/sync/push", e.ben, push)
 	decodeJSON(t, r, &res)
