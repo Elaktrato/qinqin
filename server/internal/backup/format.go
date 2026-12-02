@@ -173,7 +173,6 @@ type Account struct {
 	// with these (none when absent), each validated like PUT
 	// /api/themes/own/{id}; a theme that fails is dropped.
 	OwnThemes []json.RawMessage `json:"ownThemes,omitempty"`
-
 	// Groups lists the user's group memberships and requests (#313) for
 	// information only: a restore never reads it (memberships are the
 	// server's to give). Absent in older archives.

@@ -40,7 +40,6 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   deleted after 30 days. Administrators see the count on the Sign-ups tab and get at most one email an hour. Spam
   protection without a CAPTCHA: a hidden field, 3 sign-ups an hour per address, 30 in all, 200 waiting at most.
   **Every invite link now expires within 90 days**; links that never expired get 30 days from the upgrade.
-
 - **Secrets at rest** (#328): a new page lists where every secret lives and how it is protected
   ([Secrets at rest](../wiki/Admin-secrets.md)). `qinqin secret status` counts the values sealed with
   `QINQIN_SECRET`, `qinqin secret rotate` re-seals all of them under a new secret in one transaction (a wrong old

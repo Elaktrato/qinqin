@@ -764,6 +764,18 @@ decisions):
 - Glossary gap noted by B: no term for "grammar point"; この文法 in prose here (not added to the glossary in this
   issue).
 
+## Access token expiry (2026-12-01, #328)
+
+Two new keys (`settings.tokens.expiringSoon`, `settings.tokens.renewSoon`) and one changed
+(`settings.tokens.form.expiryRange`, now with `{max}`), read by two native-Japanese teacher agents (A, B) with the
+screen described and the glossary. Applied (builder's decisions):
+
+- Agreed by both (nits): `expiringSoon` counter 件 instead of 個 (digital items in a list) and 「スクリプト内のトークン」
+  (the token written in the script, not one belonging to it).
+- Both OK: `expiryRange` 「有効期間は1〜{max}日にしてください。」 (the pattern of `nameLength`).
+- Not applied: B's 「早めに置き換えてください」 for `renewSoon` (nit, B accepts the current one; A: OK) — a short bold
+  label under 「あと3日で期限切れ」, so the noun phrase 「まもなく置き換えが必要」 stays.
+
 ## Groups with group admins (2026-12-02, #313)
 
 The 110 new keys (`groups.*`, `admin.groups.*`, the user list's groups dialog `admin.users.groups.*` and its action,
@@ -791,36 +803,3 @@ The 110 new keys (`groups.*`, `admin.groups.*`, the user list's groups dialog `a
 - Glossary: a section 「Groups (#313)」.
 
 ## Registration approval (2026-12-02, #321)
-
-The 45 new keys (`admin.signups.*`, `settings.admin.signups*`, `admin.security.registration.approval*`,
-`admin.security.saved.registration.approval`, `admin.audit.action.registration*`, `auth.register.approvalNote`,
-`auth.register.pending*`, `auth.register.website`, `apiError.accountPending`, `apiError.queueFull`,
-`apiError.invalidMessage`) and the four mails, read by two native-Japanese teacher agents (R1, R2, `claude -p
---effort high`, no tools) with the screens described and the glossary. Applied (builder's decisions):
-
-- Agreed by both: 「500文字以内のプレーンテキスト」; the audit lines say 登録申請 like the rest of the screens;
-  `intro` 作成されず (matches the hint); `notInApproval` with 承認待ち instead of a new 待機中 (R2's 「に設定されていない」);
-  `when` without the half-width 「 · 」 (R2's ／, as the glossary already uses); `denyWhat` names 本人は (R2);
-  `fromInvite` 「招待で指定」; `messageHint` not 「一緒に」 (R1's 「メールに記載されます。サーバーには保存されません。」);
-  `noMailServer` 「メール送信が設定されていません」 (R1); the approval mail 「申請時に入力したユーザー名とパスワード」 and
-  登録申請 (R2); the waiting mail's subject starts 「qinqinの」 as the glossary asks (R1).
-- One reviewer, applied: `denyNamed` / `denyTitle` 「{username}の申請を却下」 (R2: 却下 never takes a person);
-  `approvalHint` 「サーバー管理者の招待リンク」 (R2: group admins' links queue); `approveWhat` 「本人が入力した」 (R2);
-  `queueFull`, `pending` and the saved status in the forms R1 gave (what happened, the usual 申請を受け付けました,
-  the existing 「〜にしました」 pattern); `noEmail` 「メールアドレスなし」, `noMailAddress` 「入力されていません」,
-  `groupChip` 「{group}への招待」 (R1); the waiting mail's last line 「このお知らせは1時間に1通までです。」 (R1).
-- Not applied: R1's 「{site}の管理者のため、このメールをお送りしています」 and path wording: the off-site backup mail
-  already uses 「このメールは、{site}の管理者に送信しています。」 and 「「設定」の「管理」にある」, kept for consistency.
-- Glossary: a section 「Registration approval (#321)」.
-
-## Access token expiry (2026-12-01, #328)
-
-Two new keys (`settings.tokens.expiringSoon`, `settings.tokens.renewSoon`) and one changed
-(`settings.tokens.form.expiryRange`, now with `{max}`), read by two native-Japanese teacher agents (A, B) with the
-screen described and the glossary. Applied (builder's decisions):
-
-- Agreed by both (nits): `expiringSoon` counter 件 instead of 個 (digital items in a list) and 「スクリプト内のトークン」
-  (the token written in the script, not one belonging to it).
-- Both OK: `expiryRange` 「有効期間は1〜{max}日にしてください。」 (the pattern of `nameLength`).
-- Not applied: B's 「早めに置き換えてください」 for `renewSoon` (nit, B accepts the current one; A: OK) — a short bold
-  label under 「あと3日で期限切れ」, so the noun phrase 「まもなく置き換えが必要」 stays.

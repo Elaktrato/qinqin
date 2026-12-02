@@ -5,7 +5,7 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## #321 — registration approval queue (contract 93)
+## #321 — registration approval queue (contract 94)
 
 - **New registration mode `approval`** (`auth/options.json`, `PATCH /api/admin/settings/auth`): anyone may ask
   for an account; it exists only once an administrator approves it. Re-authentication rank closed < invite <
@@ -24,31 +24,7 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
 - **Mail:** new kinds `registration_waiting` (administrators, at most once an hour, naming nobody),
   `registration_approved`, `registration_denied` (with the administrator's message when given).
 
-## #311 — your themes: the theme editor (contract 90)
-
-- **`themes/README.md`** "Your themes": up to 32 personal themes per account, each a theme of the theme file whose id
-  starts with `own-`; a failing text check (4.5:1) blocks a save, 3:1 checks warn. New fixture **`themes/own-themes.json`**
-  (rule `themes/own-themes`): limits, validation, blocking and warnings, import and export ids, CSS-injection cases.
-- **New routes** (signed in, own rows only, no access tokens): `GET /api/themes/own`, `PUT` and `DELETE
-  /api/themes/own/{id}`, `POST /api/themes/own/import` (nothing stored), `GET /api/themes/own/{id}/export?as=file|pack`.
-  New error codes `theme_invalid` (400), `theme_contrast` (422), `theme_limit` (409) (`auth/errors.json`).
-- **Theme packs:** an uploaded pack may not use a theme id starting with `own-` (400 `pack_invalid`).
-- **`uploads/intake.json`**: the rule `theme` (field `file`, 256 KiB, text, memory, 2 min; `too_large`, `theme_invalid`).
-- **Deletion preview**: the field `ownThemes` (`auth/admin-users.json`). **Backup**: `account.json` `ownThemes`
-  (optional; a restore replaces your themes, each validated again).
-- **Service worker** (`pwa/`): `GET /api/themes/own` is kept per credential.
-- Stored data: migration 074 `user_themes` (user data).
-
-## #328 — secrets at rest: token lifetime from the server (contract 89)
-
-- **Personal access tokens (`auth/tokens.json`)**: `expiresInDays` may be absent or `null` on
-  `POST /api/account/tokens`; the token then lives the server's default, 90 days unless the operator set
-  `QINQIN_TOKEN_DAYS` (owner decision). The longest lifetime is 365 days unless the operator lowered it
-  (`QINQIN_TOKEN_MAX_DAYS`); a longer request is `422 invalid_token_request` naming the limit. `GET
-  /api/account/tokens` adds `defaultDays` and `maxDays`: offer lifetimes up to `maxDays`, preselect `defaultDays`,
-  and flag a live token that expires within 7 days. New case `create_default`.
-
-## #313 — user groups with group admins (contract 88)
+## #313 — user groups with group admins (contract 91)
 
 - **New contract `groups/`**: the group and role model (`README.md`), what each role may do (`roles.json`, replayed
   per role against the server), the answers (`groups.json`) and when the server administrator re-authenticates
@@ -72,7 +48,29 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   `group_role_changed`, `group_member_requested`, `group_member_accepted`, `group_member_declined`,
   `group_member_joined`, `group_member_left`, `group_member_removed`, `group_invite_created`,
   `group_invite_revoked`; new detail key `groupId`.
+## #311 — your themes: the theme editor (contract 90)
 
+- **`themes/README.md`** "Your themes": up to 32 personal themes per account, each a theme of the theme file whose id
+  starts with `own-`; a failing text check (4.5:1) blocks a save, 3:1 checks warn. New fixture **`themes/own-themes.json`**
+  (rule `themes/own-themes`): limits, validation, blocking and warnings, import and export ids, CSS-injection cases.
+- **New routes** (signed in, own rows only, no access tokens): `GET /api/themes/own`, `PUT` and `DELETE
+  /api/themes/own/{id}`, `POST /api/themes/own/import` (nothing stored), `GET /api/themes/own/{id}/export?as=file|pack`.
+  New error codes `theme_invalid` (400), `theme_contrast` (422), `theme_limit` (409) (`auth/errors.json`).
+- **Theme packs:** an uploaded pack may not use a theme id starting with `own-` (400 `pack_invalid`).
+- **`uploads/intake.json`**: the rule `theme` (field `file`, 256 KiB, text, memory, 2 min; `too_large`, `theme_invalid`).
+- **Deletion preview**: the field `ownThemes` (`auth/admin-users.json`). **Backup**: `account.json` `ownThemes`
+  (optional; a restore replaces your themes, each validated again).
+- **Service worker** (`pwa/`): `GET /api/themes/own` is kept per credential.
+- Stored data: migration 074 `user_themes` (user data).
+
+## #328 — secrets at rest: token lifetime from the server (contract 89)
+
+- **Personal access tokens (`auth/tokens.json`)**: `expiresInDays` may be absent or `null` on
+  `POST /api/account/tokens`; the token then lives the server's default, 90 days unless the operator set
+  `QINQIN_TOKEN_DAYS` (owner decision). The longest lifetime is 365 days unless the operator lowered it
+  (`QINQIN_TOKEN_MAX_DAYS`); a longer request is `422 invalid_token_request` naming the limit. `GET
+  /api/account/tokens` adds `defaultDays` and `maxDays`: offer lifetimes up to `maxDays`, preselect `defaultDays`,
+  and flag a live token that expires within 7 days. New case `create_default`.
 ## #309 — health checks, `qinqin doctor` (contract 87)
 
 - **New folder `health/`** (README, fixture `report.json`): the 21 checks in report order with every code and its level,
