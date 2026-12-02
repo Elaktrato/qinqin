@@ -21,6 +21,7 @@
 	import { formatDate } from '$lib/i18n/format';
 	import { Button, Chip, Field, Section } from '$lib/ui';
 	import GroupInvites from './GroupInvites.svelte';
+	import GroupPermissionsNarrow from './GroupPermissionsNarrow.svelte';
 	import { adminNames, groupCan, leaveOffered, removable, roleLabel, standingOf, statusLabel } from './rules';
 
 	let { id, onname }: { id: number; onname?: (name: string) => void } = $props();
@@ -191,6 +192,8 @@
 			</Section>
 
 			<GroupInvites groupId={id} />
+
+			<GroupPermissionsNarrow groupId={id} />
 		{/if}
 
 		{#if standing !== 'pending' && leaveOffered(standing, group.locked)}

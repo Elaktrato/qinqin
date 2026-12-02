@@ -221,6 +221,13 @@ describe('Settings → Account: access tokens and containment', () => {
 });
 
 describe('Settings → Account: interface language', () => {
+	it('a group that fixes the language hides the picker (#319)', async () => {
+		ctx.session.permissions.set({ changeLanguage: { allowed: false, reason: 'denied' } });
+		render(AccountSettings, { context: ctx.context });
+		expect(screen.queryByLabelText('Interface language')).toBeNull();
+		expect(screen.getByText(/Your group's settings set the interface language/)).toBeTruthy();
+	});
+
 	it('offers the browser default and each supported language by its own name', async () => {
 		render(AccountSettings, { context: ctx.context });
 		const select = screen.getByLabelText('Interface language') as HTMLSelectElement;

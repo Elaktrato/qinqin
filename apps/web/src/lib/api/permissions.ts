@@ -1,0 +1,67 @@
+// Permissions per group (#319, docs/contracts/group-permissions/): the caller's decisions, the server defaults and a
+// group's values (server administrator), and a group admin's narrowing. The server enforces every key; the web only
+// hides what is not granted.
+import { api } from './client';
+
+/** A shipped permission key (keys.json, in display order: lib/groups/permissionKeys.ts). */
+export type PermissionKey = 'uploadTexts' | 'aiOwnKey' | 'changeLanguage' | 'changeTheme';
+export type PermissionValue = 'inherit' | 'allow' | 'deny';
+export type PermissionReason = 'default' | 'group' | 'denied' | 'serverAdmin';
+
+export interface PermissionDecision {
+	allowed: boolean;
+	reason: PermissionReason;
+}
+
+export interface AdminPermissions {
+	keys: PermissionKey[];
+	defaults: Record<PermissionKey, boolean>;
+}
+
+/** One key of a group as the server administrator and the group admins see it. */
+export interface GroupPermission {
+	value: PermissionValue;
+	narrowed: boolean;
+	default: boolean;
+	given: boolean;
+	effective: boolean;
+}
+
+export interface GroupPermissions {
+	keys: PermissionKey[];
+	permissions: Record<PermissionKey, GroupPermission>;
+}
+
+export async function myPermissions(): Promise<Partial<Record<PermissionKey, PermissionDecision>>> {
+	const out = await api<{ permissions: Partial<Record<PermissionKey, PermissionDecision>> }>('/api/account/permissions');
+	return out?.permissions && typeof out.permissions === 'object' ? out.permissions : {};
+}
+
+export function adminPermissions(): Promise<AdminPermissions> {
+	return api('/api/admin/permissions');
+}
+
+export function setPermissionDefaults(defaults: Partial<Record<PermissionKey, boolean>>): Promise<AdminPermissions> {
+	return api('/api/admin/permissions', { method: 'PUT', body: { defaults } });
+}
+
+export function adminGroupPermissions(groupId: number): Promise<GroupPermissions> {
+	return api(`/api/admin/groups/${groupId}/permissions`);
+}
+
+/** The server administrator sets values and may lift a group admin's narrowing (false only). */
+export function setAdminGroupPermissions(
+	groupId: number,
+	change: { values?: Partial<Record<PermissionKey, PermissionValue>>; narrowed?: Partial<Record<PermissionKey, false>> }
+): Promise<GroupPermissions> {
+	return api(`/api/admin/groups/${groupId}/permissions`, { method: 'PUT', body: change });
+}
+
+export function groupPermissions(groupId: number): Promise<GroupPermissions> {
+	return api(`/api/groups/${groupId}/permissions`);
+}
+
+/** A group admin narrows (or lifts their narrowing); they never widen. */
+export function narrowGroupPermissions(groupId: number, narrowed: Partial<Record<PermissionKey, boolean>>): Promise<GroupPermissions> {
+	return api(`/api/groups/${groupId}/permissions`, { method: 'PUT', body: { narrowed } });
+}

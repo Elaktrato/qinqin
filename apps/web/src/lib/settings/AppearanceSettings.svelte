@@ -42,8 +42,12 @@
 	import { readingLang, studyLang } from '$lib/i18n/lang';
 	import { accentOptions, changeFrom, isDirty, previewOf, slotThemeGroups } from './appearanceForm';
 	import { Button, Panel, Section } from '$lib/ui';
-	import { useApp } from '$lib/context/context';
+	import { useApp, useOptionalSession } from '$lib/context/context';
 	const app = useApp();
+	// #319: the caller's groups may fix the theme choice (mode, themes, accents); the reading and accessibility
+	// settings below stay free (the server compares the theme choice only).
+	const optionalSession = useOptionalSession();
+	const themeAllowed = $derived(optionalSession?.permissions.can('changeTheme') ?? true);
 
 	let {
 		store = app.theme,
@@ -203,6 +207,9 @@
 		<p class="hint">{t('settings.appearance.themesOffline')}</p>
 	{/if}
 
+	{#if !themeAllowed}
+		<p class="hint">{t('groups.permissions.off.changeTheme')}</p>
+	{:else}
 	<fieldset class="segmented">
 		<legend>{t('settings.appearance.mode.legend')}</legend>
 		{#each MODES as mode (mode)}
@@ -261,6 +268,7 @@
 			</fieldset>
 		</div>
 	{/each}
+	{/if}
 
 	<fieldset class="segmented">
 		<legend>{t('settings.appearance.corners.legend')}</legend>
