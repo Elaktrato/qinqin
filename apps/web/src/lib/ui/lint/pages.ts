@@ -56,6 +56,8 @@ export const PAGES: PageEntry[] = [
 	{ route: '/plan', files: ['routes/plan/+page.svelte', 'lib/studyplan/PlanPage.svelte'], owner: 'none', views: ['no target', 'plan', 'target unavailable'] },
 	{ route: '/announcements', files: ['routes/announcements/+page.svelte', 'lib/announcements/AnnouncementsPage.svelte'], owner: 'none', views: ['announcements', 'none'] },
 	{ route: '/friends', files: ['routes/friends/+page.svelte', 'lib/friends/FriendsPage.svelte'], owner: 'none', views: ['friends', 'requests', 'shared goal'] },
+	{ route: '/shared-journal', files: ['routes/shared-journal/+page.svelte', 'lib/journalshare/SharedJournalPage.svelte'], owner: 'none', views: ['notices', 'shared with you', 'you share'] },
+	{ route: '/shared-journal/[id]', files: ['routes/shared-journal/[id]/+page.svelte', 'lib/journalshare/SharedEntryPage.svelte'], owner: 'none', views: ['entry', 'corrections', 'comments'] },
 	{ route: '/groups', files: ['routes/groups/+page.svelte', 'lib/groups/MyGroups.svelte'], owner: 'none', views: ['groups', 'join'] },
 	{ route: '/groups/[id]', files: ['routes/groups/[id]/+page.svelte', 'lib/groups/GroupPage.svelte', 'lib/groups/GroupInvites.svelte', 'lib/announcements/AnnouncementsManager.svelte', 'lib/announcements/AnnouncementEditor.svelte', 'lib/safety/ReportsQueue.svelte', 'lib/safety/PersonSafety.svelte'], owner: 'none', views: ['member', 'request', 'group admin', 'gone'] },
 	{ route: '/notebook/[...rest]', files: ['routes/notebook/[...rest]/+page.svelte', 'lib/notebook/NotebookPage.svelte'], owner: 'none', views: ['notebook', 'empty notebook', 'practise round'] },

@@ -11,7 +11,8 @@ export const PERMISSION_KEYS: readonly PermissionKey[] = [
 	'changeTheme',
 	'importDictionaries',
 	'social',
-	'directContact'
+	'directContact',
+	'shareJournal'
 ];
 
 /** Each key's label and its one-line explanation. */
@@ -25,7 +26,8 @@ export const PERMISSION_TEXT: Record<PermissionKey, { label: MessageKey; hint: M
 		hint: 'groups.permissions.key.importDictionaries.hint'
 	},
 	social: { label: 'groups.permissions.key.social.label', hint: 'groups.permissions.key.social.hint' },
-	directContact: { label: 'groups.permissions.key.directContact.label', hint: 'groups.permissions.key.directContact.hint' }
+	directContact: { label: 'groups.permissions.key.directContact.label', hint: 'groups.permissions.key.directContact.hint' },
+	shareJournal: { label: 'groups.permissions.key.shareJournal.label', hint: 'groups.permissions.key.shareJournal.hint' }
 };
 
 export interface GroupValue {
