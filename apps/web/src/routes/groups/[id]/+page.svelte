@@ -4,6 +4,7 @@
 	import { t } from '$lib/i18n';
 	import { pageTitle } from '$lib/routing/pageTitle';
 	import GroupPage from '$lib/groups/GroupPage.svelte';
+	import { setFrameTitle } from '$lib/frame/pageFrame.svelte';
 
 	function parseId(raw: string | undefined): number | null {
 		if (!raw || !/^\d+$/.test(raw)) return null;
@@ -14,6 +15,8 @@
 	const id = $derived(parseId(page.params.id));
 	let name = $state<{ id: number | null; name: string }>({ id: null, name: '' });
 	const title = $derived(name.id === id && name.name ? name.name : t('groups.title'));
+	// The phone bar shows the group's name once it is known (Groups before).
+	setFrameTitle(() => (name.id === id ? name.name : ''));
 </script>
 
 <svelte:head>

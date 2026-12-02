@@ -48,7 +48,7 @@ test('a group admin invites people; members see the group, not its members', asy
 	await page.getByRole('link', { name }).click();
 	await expect(page.getByRole('heading', { level: 1, name })).toBeVisible();
 	await expect(page.getByRole('heading', { name: msg('groups.members.title') })).toBeVisible();
-	await page.getByLabel(msg('groups.members.username')).fill(tom.username);
+	await page.getByRole('textbox', { name: msg('groups.members.username'), exact: true }).fill(tom.username);
 	await page.getByRole('button', { name: msg('groups.members.ask'), exact: true }).click();
 	await expect(page.getByRole('status').filter({ hasText: msg('groups.members.asked', { name: tom.username }) })).toBeVisible();
 	const members = page.getByRole('list', { name: msg('groups.members.title') });
@@ -57,7 +57,7 @@ test('a group admin invites people; members see the group, not its members', asy
 
 	// An invite link for people with an account.
 	await page.getByRole('button', { name: msg('admin.invites.create') }).click();
-	const link = await page.getByLabel(msg('groups.invites.joinLink')).inputValue();
+	const link = await page.getByRole('textbox', { name: msg('groups.invites.joinLink'), exact: true }).inputValue();
 	expect(link).toMatch(/\/groups#join=[A-Za-z0-9_-]{43}$/);
 	await expect(page.getByText(msg('groups.invites.noNewAccounts'))).toBeVisible();
 	await expectNoSidewaysScroll(page, 'the group page as its group admin');
@@ -104,7 +104,7 @@ test('the server administrator manages a group in Settings → Admin → Groups'
 	const name = `Club ${randomBytes(3).toString('hex')}`;
 	await page.addInitScript((token) => localStorage.setItem('qinqin.token', token), admin.token);
 	await page.goto('/settings?tab=admin&section=groups');
-	await page.getByLabel(msg('groups.field.name')).fill(name);
+	await page.getByRole('textbox', { name: msg('groups.field.name'), exact: true }).fill(name);
 	await page.getByRole('button', { name: msg('admin.groups.create.submit') }).click();
 	await expect(page.getByRole('heading', { name })).toBeVisible();
 	await expect(page.getByText(msg('admin.groups.noAdminsHint'))).toBeVisible();
