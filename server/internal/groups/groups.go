@@ -404,7 +404,7 @@ func (s *Store) Delete(ctx context.Context, actorID, id int64) error {
 	if _, err := tx.ExecContext(ctx, `UPDATE safety_warnings SET group_id = NULL WHERE group_id = ?`, id); err != nil {
 		return fmt.Errorf("clear group warnings: %w", err)
 	}
-	// Its shared decks (#142, migration 093) go with it, never widened to
+	// Its shared decks (#142, migration 098) go with it, never widened to
 	// everyone, with their reports and hidden marks.
 	for _, q := range []string{
 		`DELETE FROM hidden_content WHERE content_kind = 'deck' AND content_id IN (SELECT id FROM shared_decks WHERE group_id = ?1)`,

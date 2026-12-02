@@ -106,12 +106,12 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   allow is enough unless another group denies; group admins can only turn things off for their group. The server
   enforces every permission (`403 permission_denied`); the app hides what is not allowed and says why. Every change
   is audited.
-- **Shared decks** (#142, Flashcards → Shared decks, contract 107): share one of your decks with everyone on the
+- **Shared decks** (#142, Flashcards → Shared decks, contract 112): share one of your decks with everyone on the
   server or one of your groups, as a word list with a licence (CC BY 4.0, CC BY-SA 4.0 or CC0); browse, preview and
   import what others shared. Updates merge by card: your own changes stay, words the author removed are tagged
   `removed-by-author`, nothing is deleted; words no dictionary here has are skipped and listed. Decks also download
   as a file that another qinqin server can import. Publishing is the new group permission **Share decks**; an
-  administrator can require approval (off by default). Blocks and reports apply. Migration 093.
+  administrator can require approval (off by default). Blocks and reports apply. Migration 098.
 - **Server dashboard** (#338, Settings → Admin → Dashboard, first in the list): totals for the whole server on one
   page, each linking to its section: accounts and how many studied in the last 7 and 30 days, a chart of people who
   studied, reviews, new accounts and journal entries per day over 30 or 90 days, storage, health check results,

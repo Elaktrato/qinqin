@@ -1,8 +1,8 @@
-# Shared decks (#142, contract 107)
+# Shared decks (#142, contract 112)
 
 A learner publishes a deck on the server; others browse, preview and import it, and a deck file moves it to another
 server. Go: `server/internal/shareddecks` (the file, the store, who sees a deck, the resolution, the publish
-snapshot), `server/internal/api/handlers_shared_decks.go`; migration 093. Web: `apps/web/src/lib/api/sharedDecks.ts`,
+snapshot), `server/internal/api/handlers_shared_decks.go`; migration 098. Web: `apps/web/src/lib/api/sharedDecks.ts`,
 `apps/web/src/lib/features/flashcards/shared/`.
 
 Fixtures: `deck-file.json` (rule `shared-decks/deck-file`, Go and web), `merge.json` (rule `shared-decks/merge`, web).
@@ -105,7 +105,7 @@ are `read`, the writes `write`, the takedown `allow`.
 
 - A deck is the #329 content kind `deck`: reports name it, a moderator's hide takes it out of every view but its
   author's (who sees `hidden: true`) and server admins', and group admins moderate the decks of their group.
-- `shared_decks` (migration 093) is user data of the author. Account deletion removes the author's decks with their
+- `shared_decks` (migration 098) is user data of the author. Account deletion removes the author's decks with their
   reports and hidden marks (deletion preview: `sharedDecks`); a personal backup leaves them out (the deck file moves a
   deck) and a restore keeps them; deleting the workspace keeps them; deleting a group deletes the decks limited to
   it. The approval switch is the `server_meta` key `shared_decks_require_approval`.

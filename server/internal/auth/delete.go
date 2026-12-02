@@ -334,7 +334,7 @@ var userTables = []UserTable{
 		Export: ExportSkip, ExportReason: "an administrator's storage limit for the account", Restore: RestoreKeep},
 	{Name: "inactivity_marks", Columns: []string{"user_id"}, Statements: []string{`DELETE FROM inactivity_marks WHERE user_id = ?1`},
 		Export: ExportSkip, ExportReason: "the inactive account policy's state for the account", Restore: RestoreKeep},
-	// Shared decks (#142, migration 093): what the user published goes with
+	// Shared decks (#142, migration 098): what the user published goes with
 	// them, with the reports about it and its hidden marks. A publication of
 	// this server: never in a personal export (the deck file moves a deck), a
 	// restore keeps them.
