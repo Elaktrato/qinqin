@@ -347,3 +347,50 @@ func CheckQuota(ctx context.Context, db *sql.DB, dataDir string, userID int64, c
 	}
 	return nil
 }
+
+// NamedQuota is a group's quota or a user's override with the subject's name.
+type NamedQuota struct {
+	ID     int64  `json:"id"`
+	Name   string `json:"name"`
+	Limits Limits `json:"limits"`
+}
+
+// AllQuotas reads the server default, every group quota and every user
+// override with names, each list by name.
+func AllQuotas(ctx context.Context, db *sql.DB) (Limits, []NamedQuota, []NamedQuota, error) {
+	def, err := ServerQuota(ctx, db)
+	if err != nil {
+		return Limits{}, nil, nil, err
+	}
+	named := func(q string) ([]NamedQuota, error) {
+		rows, err := db.QueryContext(ctx, q)
+		if err != nil {
+			return nil, err
+		}
+		defer rows.Close()
+		out := []NamedQuota{}
+		for rows.Next() {
+			var n NamedQuota
+			if n.Limits, err = scanLimits(rows, &n.ID, &n.Name); err != nil {
+				return nil, err
+			}
+			out = append(out, n)
+		}
+		return out, rows.Err()
+	}
+	groups, err := named(`SELECT q.group_id, g.name, ` + prefixed("q") + ` FROM storage_quotas q
+		JOIN user_groups g ON g.id = q.group_id WHERE q.scope = 'group' ORDER BY g.name_norm, g.id`)
+	if err != nil {
+		return Limits{}, nil, nil, err
+	}
+	users, err := named(`SELECT q.user_id, u.username, ` + prefixed("q") + ` FROM user_storage_quotas q
+		JOIN users u ON u.id = q.user_id ORDER BY u.username, u.id`)
+	if err != nil {
+		return Limits{}, nil, nil, err
+	}
+	return def, groups, users, nil
+}
+
+func prefixed(alias string) string {
+	return alias + ".total_bytes, " + alias + ".books_bytes, " + alias + ".journal_photos_bytes, " + alias + ".avatars_bytes"
+}

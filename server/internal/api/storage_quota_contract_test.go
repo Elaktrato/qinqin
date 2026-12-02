@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"encoding/json"
 	"maps"
+	"net/http"
 	"os"
 	"slices"
 	"testing"
@@ -66,6 +67,9 @@ func TestQuotaContract(t *testing.T) {
 		t.Errorf("nearShare %v, strayAgeSeconds %d", c.NearShare, c.StrayAgeSeconds)
 	}
 	q := intake.QuotaExceeded
+	if q.Status != http.StatusRequestEntityTooLarge || q.Code != "quota_exceeded" || q.Message != "This upload does not fit your storage quota." {
+		t.Errorf("intake.QuotaExceeded %+v differs from what refuseOverQuota answers", q)
+	}
 	if c.Refusal.Status != q.Status || c.Refusal.Code != q.Code {
 		t.Errorf("refusal %+v, the server's %+v", c.Refusal, q)
 	}

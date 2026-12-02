@@ -24,8 +24,8 @@ func (s *server) refuseOverQuota(w http.ResponseWriter, r *http.Request, userID 
 	var over *storage.QuotaExceeded
 	switch {
 	case errors.As(err, &over):
-		q := intake.QuotaExceeded
-		writeError(w, q.Status, q.Code, q.Message,
+		// intake.QuotaExceeded's status, code and message (storage_quota_contract_test.go).
+		writeError(w, http.StatusRequestEntityTooLarge, "quota_exceeded", "This upload does not fit your storage quota.",
 			map[string]any{"category": over.Category, "usedBytes": over.Used, "limitBytes": over.Limit})
 		return true
 	case err != nil:

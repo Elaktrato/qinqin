@@ -26,52 +26,13 @@ const (
 	storageFilesMax  = 200
 )
 
-type namedQuota struct {
-	ID     int64          `json:"id"`
-	Name   string         `json:"name"`
-	Limits storage.Limits `json:"limits"`
-}
-
 // handleAdminStorageQuotas serves GET /api/admin/storage/quotas: the server
 // default, every group's quota and every user's override, with names.
 func (s *server) handleAdminStorageQuotas(w http.ResponseWriter, r *http.Request) {
 	if s.requireStorageAdmin(w, r) == nil {
 		return
 	}
-	ctx := r.Context()
-	def, err := storage.ServerQuota(ctx, s.db)
-	if err != nil {
-		writeInternal(w, r)
-		return
-	}
-	named := func(rows map[int64]storage.Limits, q string) ([]namedQuota, error) {
-		out := []namedQuota{}
-		for id, l := range rows {
-			var name string
-			if err := s.db.QueryRowContext(ctx, q, id).Scan(&name); err != nil {
-				return nil, err
-			}
-			out = append(out, namedQuota{ID: id, Name: name, Limits: l})
-		}
-		slices.SortFunc(out, func(a, b namedQuota) int { return cmp.Or(cmp.Compare(a.Name, b.Name), cmp.Compare(a.ID, b.ID)) })
-		return out, nil
-	}
-	gq, err := storage.GroupQuotas(ctx, s.db)
-	if err != nil {
-		writeInternal(w, r)
-		return
-	}
-	groups, err := named(gq, `SELECT name FROM user_groups WHERE id = ?`)
-	if err != nil {
-		writeInternal(w, r)
-		return
-	}
-	uq, err := storage.UserQuotas(ctx, s.db)
-	if err != nil {
-		writeInternal(w, r)
-		return
-	}
-	users, err := named(uq, `SELECT username FROM users WHERE id = ?`)
+	def, groups, users, err := storage.AllQuotas(r.Context(), s.db)
 	if err != nil {
 		writeInternal(w, r)
 		return
