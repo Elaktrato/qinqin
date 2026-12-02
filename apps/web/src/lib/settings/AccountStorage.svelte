@@ -15,7 +15,9 @@
 
 	onMount(async () => {
 		try {
-			mine = await getMyStorage();
+			const r = await getMyStorage();
+			// An answer without the lists (an older server) shows nothing.
+			if (Array.isArray(r?.categories) && Array.isArray(r.near) && Array.isArray(r.full)) mine = r;
 		} catch (err) {
 			error = errorText(err, t('settings.account.storage.loadError'));
 		}
@@ -67,10 +69,6 @@
 	}
 	.near,
 	.full {
-		padding: var(--space-2);
-		border-left: 3px solid var(--warn);
-	}
-	.full {
-		border-left-color: var(--bad);
+		font-weight: var(--weight-strong);
 	}
 </style>
