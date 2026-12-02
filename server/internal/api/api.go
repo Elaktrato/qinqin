@@ -21,6 +21,7 @@ import (
 	"qinqin/internal/journal"
 	"qinqin/internal/library/sources"
 	"qinqin/internal/mail"
+	"qinqin/internal/maintenance"
 	"qinqin/internal/netguard"
 	"qinqin/internal/offsite"
 	"qinqin/internal/pack"
@@ -138,6 +139,10 @@ type server struct {
 	packRoots  []string         // the seed roots the health checks read (WithPackRoots)
 	apply      applyState       // the deployment provider, the image and the reseed (#153, #155)
 	offsite    *offsite.Runner  // off-site backups and restore tests (#233); set by newServer
+	// maint is the maintenance switch and its writes in flight (#340); set by
+	// newServer from maintForced (WithMaintenance).
+	maint       *maintState
+	maintForced *maintenance.Forced
 }
 
 // Jobs is the group of a server's background goroutines (the stage
@@ -283,6 +288,7 @@ func newServer(sqlDB *sql.DB, dataDir string, srcs []sources.Source, opts ...Opt
 	s.mfa = &auth.MFA{DB: sqlDB, Current: s.sealCur, Previous: s.sealPrev}
 	s.speech = &aispeech.Store{DB: sqlDB, DataDir: dataDir}
 	s.initOffsite()
+	s.initMaintenance()
 	auth.Warm() // the first unknown-user login must cost one argon2 run, like the rest
 	if s.sweepCtx != nil && s.sweepEvery > 0 {
 		s.goBackground(s.runStageSweeper)
@@ -311,6 +317,8 @@ func (s *server) handler() http.Handler {
 		if rt.access == accPublic {
 			rt.handler = s.hideLocalFromAnonymous(rt.handler)
 		}
+		// Maintenance (#340) first: a refused write runs nothing of its handler.
+		rt.handler = s.maintenanceGate(rt.pattern, rt.handler)
 		mux.HandleFunc(rt.pattern, s.tokenGate(rt))
 		rules[rt.pattern] = rt.token
 	}
@@ -410,6 +418,11 @@ func (s *server) routes() []route {
 	return append([]route{
 		{"GET /healthz", handleHealthz, accPublic, nil, noTok, ownServer},
 		{"GET /api/version", s.handleVersion, accPublic, nil, noTok, ownServer},
+		// Maintenance mode (#340, docs/contracts/maintenance/): the public
+		// status the banner shows, and the administrator's switch.
+		{"GET /api/maintenance", s.handleGetMaintenance, accPublic, nil, noTok, ownServer},
+		{"GET /api/admin/maintenance", s.handleGetAdminMaintenance, accAdmin, nil, noTok, ownAdmin},
+		{"PUT /api/admin/maintenance", s.handlePutAdminMaintenance, accAdmin, nil, noTok, ownAdmin},
 		{"GET /api/admin/update", s.handleGetUpdate, accAdmin, nil, noTok, ownAdmin},
 		{"PATCH /api/admin/update/settings", s.handlePatchUpdateSettings, accAdmin, nil, noTok, ownAdmin},
 		{"POST /api/admin/update/check", s.handleCheckUpdate, accAdmin, nil, noTok, ownAdmin},

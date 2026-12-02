@@ -147,13 +147,17 @@ func (s *server) handleReset(w http.ResponseWriter, r *http.Request) {
 		// as a password sign-in decides between a session, the second step
 		// and enrolment.
 		plan, err := s.planSignIn(r.Context(), u, factorReset)
+		if errors.Is(err, errMaintenance) {
+			s.writeSignInMaintenance(w, r)
+			return
+		}
 		if err != nil {
 			writeInternal(w, r)
 			return
 		}
 		token := ""
 		if !plan.challenge() && plan.kind != "changed" {
-			if token, err = auth.NewSession(r.Context(), s.db, u.ID, auth.LoginOptions{Device: device, Level: plan.sessionPlan().Level}); err != nil {
+			if token, err = s.newSession(r.Context(), u, auth.LoginOptions{Device: device, Level: plan.sessionPlan().Level}); err != nil {
 				writeInternal(w, r)
 				return
 			}

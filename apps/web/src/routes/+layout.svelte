@@ -29,6 +29,7 @@
 	} from '$lib/routing/routeAccess';
 	import UpdateBanner from '$lib/pwa/UpdateBanner.svelte';
 	import OfflineBanner from '$lib/pwa/OfflineBanner.svelte';
+	import MaintenanceBanner from '$lib/maintenance/MaintenanceBanner.svelte';
 	import AnnouncementBanners from '$lib/announcements/AnnouncementBanners.svelte';
 	import SafetyWarnings from '$lib/safety/SafetyWarnings.svelte';
 	import { persistOnceNow } from '$lib/pwa/install';
@@ -433,6 +434,7 @@
 		<div class="panel">
 			<UpdateBanner />
 			<OfflineBanner />
+			<MaintenanceBanner />
 			{#if signedIn && !restricted && session !== null}<AnnouncementBanners {session} /><SafetyWarnings {session} />{/if}
 			{#if workspaceError && signedIn && !restricted}
 				<p class="workspace-error" role="alert">

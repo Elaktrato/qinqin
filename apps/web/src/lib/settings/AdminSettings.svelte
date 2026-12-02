@@ -9,6 +9,7 @@
 	import ReportsQueue from '$lib/safety/ReportsQueue.svelte';
 	import HealthAdmin from '$lib/admin/HealthAdmin.svelte';
 	import InvitesAdmin from '$lib/admin/InvitesAdmin.svelte';
+	import MaintenanceAdmin from '$lib/admin/MaintenanceAdmin.svelte';
 	import SecurityAdmin from '$lib/admin/SecurityAdmin.svelte';
 	import StorageAdmin from '$lib/admin/StorageAdmin.svelte';
 	import UpdatesAdmin from '$lib/admin/UpdatesAdmin.svelte';
@@ -47,6 +48,8 @@
 	<HealthAdmin />
 {:else if section === 'updates'}
 	<UpdatesAdmin />
+{:else if section === 'maintenance'}
+	<MaintenanceAdmin />
 {:else}
 	<SecurityAdmin />
 {/if}

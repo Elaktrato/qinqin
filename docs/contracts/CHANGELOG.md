@@ -5,6 +5,22 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #340 — maintenance mode (contract 96)
+
+- **New contract `maintenance/`**: what every route does while the server is read-only (`routes.json`, generated;
+  classes `read`, `write`, `allow`, `sign-in`; a route without a class fails the server's tests), the public status,
+  the refusal, the admin answers, the limits and the environment values (`maintenance.json`).
+- **New routes:** `GET /api/maintenance` (public), `GET|PUT /api/admin/maintenance` (admin). None takes an access
+  token or is cached by the service worker.
+- **Every write route** may now answer **503 `maintenance`** (`Retry-After` when an end is set; body member
+  `maintenance {active, message, until}`). Clients treat it as transient: keep the queued reviews and lookups and
+  send them afterwards. A sign-in that is not an administrator's answers it too, once the password is right.
+- **Errors:** new `maintenance` (503), `maintenance_forced` (409).
+- **Audit:** new actions `maintenance_started`, `maintenance_updated`, `maintenance_ended` (actor `cli` from the
+  command line).
+- **Server:** migration 084 (`maintenance_state`, storage group server); `qinqin maintenance on|off|status`;
+  `QINQIN_MAINTENANCE`, `QINQIN_MAINTENANCE_MESSAGE`.
+
 ## #329 — safety for the social features: block, report, rate limits, moderation (contract 95)
 
 - **New contract `safety/`**: blocking, the interaction rule every social feature applies (`interact.json`, replayed

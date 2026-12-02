@@ -31,6 +31,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## New
 
+- **Maintenance mode** (#340, Settings → Admin → Maintenance, `qinqin maintenance on|off|status`,
+  `QINQIN_MAINTENANCE`): a read-only state with a message for everyone before an update or a restore. Reading and
+  studying go on (reviews wait on the device and are sent afterwards), administrators sign in and do the maintenance
+  work (updates, backups, repairs); every other change answers 503 `maintenance`. Migration 084.
 - **Password policy and incident tools** (#316, Settings → Admin → Security): the sign-up, reset and change forms tick
   each password rule as it is met; the administrator raises the minimum length and may set a maximum age (off by
   default). **Sign everyone out**, and **Act on selected** in the user list: require new passwords at the next
