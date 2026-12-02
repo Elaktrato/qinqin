@@ -90,6 +90,10 @@
 			"class": "write"
 		},
 		{
+			"pattern": "DELETE /api/admin/shared-decks/{id}",
+			"class": "allow"
+		},
+		{
 			"pattern": "DELETE /api/admin/storage/users/{id}/ai-audio",
 			"class": "write"
 		},
@@ -211,6 +215,10 @@
 		},
 		{
 			"pattern": "DELETE /api/safety/blocks/{userId}",
+			"class": "write"
+		},
+		{
+			"pattern": "DELETE /api/shared-decks/{id}",
 			"class": "write"
 		},
 		{
@@ -379,6 +387,10 @@
 		},
 		{
 			"pattern": "GET /api/admin/settings/smtp",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/admin/shared-decks",
 			"class": "read"
 		},
 		{
@@ -858,6 +870,18 @@
 			"class": "read"
 		},
 		{
+			"pattern": "GET /api/shared-decks",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/shared-decks/{id}",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/shared-decks/{id}/file",
+			"class": "read"
+		},
+		{
 			"pattern": "GET /api/starter-sets",
 			"class": "read"
 		},
@@ -1143,6 +1167,10 @@
 		},
 		{
 			"pattern": "POST /api/admin/settings/smtp/test",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/admin/shared-decks/{id}/approve",
 			"class": "write"
 		},
 		{
@@ -1506,6 +1534,18 @@
 			"class": "read"
 		},
 		{
+			"pattern": "POST /api/shared-decks",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/shared-decks/file",
+			"class": "read"
+		},
+		{
+			"pattern": "POST /api/shared-decks/{id}/import",
+			"class": "write"
+		},
+		{
 			"pattern": "POST /api/study/eligibility",
 			"class": "read"
 		},
@@ -1575,6 +1615,10 @@
 		},
 		{
 			"pattern": "PUT /api/admin/settings/smtp",
+			"class": "write"
+		},
+		{
+			"pattern": "PUT /api/admin/shared-decks/settings",
 			"class": "write"
 		},
 		{

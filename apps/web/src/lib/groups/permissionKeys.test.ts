@@ -10,7 +10,7 @@ describe('permission keys (contract)', () => {
 		expect(Object.keys(PERMISSION_TEXT).sort()).toEqual([...PERMISSION_KEYS].sort());
 	});
 	it('never offer a reserved name', () => {
-		for (const r of keysFx.reserved) expect(PERMISSION_KEYS).not.toContain(r.key);
+		for (const r of keysFx.reserved as { key: string }[]) expect(PERMISSION_KEYS).not.toContain(r.key);
 	});
 });
 

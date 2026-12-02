@@ -56,6 +56,8 @@ var auditKeys = map[string]bool{
 	// such as user or deck); the reason and the action are fixed codes in
 	// "reason" and "to". Never the note or a warning's message.
 	"reportId": true, "kind": true,
+	// Shared decks (#142): the deck's id on a takedown or an approval.
+	"deckId": true,
 	// Dictionary corrections (#333): the correction's id; its kind goes in
 	// "kind", its group in "groupId". Never the text, the reason or the note.
 	"correctionId": true,

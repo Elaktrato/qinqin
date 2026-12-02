@@ -44,11 +44,16 @@
 	import { deckSessionConfig, loadedSetup, sessionKinds } from './studyStart';
 	import { Button, Chip, Field, Select } from '$lib/ui';
 	import { useSession } from '$lib/context/context';
+	import PublishDeckDialog from '../shared/PublishDeckDialog.svelte';
 	const session = useSession();
 	import { useRomanisation } from '$lib/languages/useRomanisation';
 	const roman = useRomanisation();
 
 	let { deckId }: { deckId: string } = $props();
+
+	// Sharing (#142): a deck of the learner's own, when their groups allow publishing.
+	let publishing = $state(false);
+	const canPublish = $derived(deckId !== GENERAL_DECK_ID && session.permissions.can('publishDecks'));
 
 	const store = createDecksData(session);
 	const workspaceId = $derived(session.workspaces.current?.id ?? null);
@@ -376,7 +381,13 @@
 				<Button variant="primary" onclick={study}>{t('flashcards.deck.study')}</Button>
 				<Button href={flashcardsHref({ view: 'settings', deckId })}>{t('flashcards.deck.settings')}</Button>
 				<Button href={`${flashcardsHref({ view: 'cards' })}?${new URLSearchParams({ deck: deckId })}`}>{t('flashcards.browse.linkDeck')}</Button>
+				{#if canPublish && workspaceId !== null}
+					<Button onclick={() => (publishing = true)}>{t('flashcards.publish.open')}</Button>
+				{/if}
 			</div>
+			{#if canPublish && workspaceId !== null}
+				<PublishDeckDialog bind:open={publishing} {workspaceId} {deckId} deckName={deck.name} />
+			{/if}
 		</section>
 
 		{#if rows.length === 0}

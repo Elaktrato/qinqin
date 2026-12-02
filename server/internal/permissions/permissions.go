@@ -41,13 +41,15 @@ const (
 	// ShareNotes gates shared mnemonics and notes on entries (#332):
 	// publishing, reading and voting.
 	ShareNotes Key = "shareNotes"
+	// PublishDecks gates publishing shared decks (#142).
+	PublishDecks Key = "publishDecks"
 )
 
-var keys = []Key{UploadTexts, AIOwnKey, ChangeLanguage, ChangeTheme, ImportDictionaries, Social, DirectContact, ShareJournal, ShareTexts, ShareNotes}
+var keys = []Key{UploadTexts, AIOwnKey, ChangeLanguage, ChangeTheme, ImportDictionaries, Social, DirectContact, ShareJournal, ShareTexts, ShareNotes, PublishDecks}
 
-// reserved names belong to features still to come (#142); they are
-// refused until their issue adds them.
-var reserved = []Key{"publishDecks"}
+// reserved names belong to features still to come; they are refused until
+// their issue adds them. None is reserved since #142 shipped publishDecks.
+var reserved = []Key{}
 
 // Keys returns the shipped keys in display order.
 func Keys() []Key { return slices.Clone(keys) }

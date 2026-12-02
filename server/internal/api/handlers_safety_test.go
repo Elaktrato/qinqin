@@ -76,7 +76,7 @@ func TestReportsAnswerAlikeAndReachTheQueues(t *testing.T) {
 		t.Errorf("answers differ: %q %q %q", stored, dropped, unknown)
 	}
 	e.want("POST", "/api/safety/reports", e.ben, map[string]any{"target": user(e.annID), "reason": "rude"}, 422)
-	e.want("POST", "/api/safety/reports", e.ben, map[string]any{"target": map[string]any{"kind": "deck", "id": 1}, "reason": "spam"}, 422)
+	e.want("POST", "/api/safety/reports", e.ben, map[string]any{"target": map[string]any{"kind": "challenge", "id": 1}, "reason": "spam"}, 422) // reserved, not registered yet
 	// ben reports his group admin in the group: the server sees it, she does not.
 	e.want("POST", "/api/safety/reports", e.ben, map[string]any{"target": user(e.annID), "reason": "spam", "groupId": json.Number(e.group)}, 202)
 

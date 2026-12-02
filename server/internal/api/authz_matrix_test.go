@@ -156,6 +156,7 @@ func newAuthzWorld(t *testing.T) *authzWorld {
 	w.seedGroups(t)
 	w.seedAnnouncements(t)
 	w.seedSafety(t)
+	w.seedSharedDecks(t)
 	w.seedFriends(t)
 	w.seedJournalShares(t)
 	w.seedLibraryShares(t)

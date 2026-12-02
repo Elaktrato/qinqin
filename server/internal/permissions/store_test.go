@@ -100,8 +100,8 @@ func TestDefaultsAreBuiltinUntilChanged(t *testing.T) {
 	if n := auditCount(t, w.db, "permission_default_changed"); n != 1 {
 		t.Errorf("%d default audit rows, want 1 (only the change)", n)
 	}
-	if err := w.p.SetDefaults(ctx, w.root, map[permissions.Key]bool{"publishDecks": false}); !errors.Is(err, permissions.ErrUnknownKey) {
-		t.Errorf("reserved key: %v, want ErrUnknownKey", err)
+	if err := w.p.SetDefaults(ctx, w.root, map[permissions.Key]bool{"noSuchKey": false}); !errors.Is(err, permissions.ErrUnknownKey) {
+		t.Errorf("unknown key: %v, want ErrUnknownKey", err)
 	}
 }
 
@@ -254,9 +254,9 @@ func TestSetGroupIsOneChange(t *testing.T) {
 		t.Fatal(err)
 	}
 	err := w.p.SetGroup(ctx, w.root, w.class, map[permissions.Key]string{permissions.AIOwnKey: permissions.ValueDeny},
-		map[permissions.Key]bool{"publishDecks": false})
+		map[permissions.Key]bool{"noSuchKey": false})
 	if !errors.Is(err, permissions.ErrUnknownKey) {
-		t.Fatalf("reserved key: %v", err)
+		t.Fatalf("unknown key: %v", err)
 	}
 	gs, _ := permissions.GroupSettings(ctx, w.db, w.class)
 	if gs[permissions.AIOwnKey].Value != permissions.ValueInherit {

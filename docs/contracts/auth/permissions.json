@@ -134,6 +134,12 @@
 			"owner": "admin"
 		},
 		{
+			"pattern": "DELETE /api/admin/shared-decks/{id}",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
 			"pattern": "DELETE /api/admin/storage/users/{id}/ai-audio",
 			"access": "admin-signed-in",
 			"token": null,
@@ -330,6 +336,12 @@
 			"access": "user",
 			"token": null,
 			"owner": "self"
+		},
+		{
+			"pattern": "DELETE /api/shared-decks/{id}",
+			"access": "user",
+			"token": null,
+			"owner": "object"
 		},
 		{
 			"pattern": "DELETE /api/shared-notes/{id}",
@@ -579,6 +591,12 @@
 		},
 		{
 			"pattern": "GET /api/admin/settings/smtp",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "GET /api/admin/shared-decks",
 			"access": "admin",
 			"token": null,
 			"owner": "admin"
@@ -1407,6 +1425,24 @@
 			"owner": "server"
 		},
 		{
+			"pattern": "GET /api/shared-decks",
+			"access": "user",
+			"token": null,
+			"owner": "shared"
+		},
+		{
+			"pattern": "GET /api/shared-decks/{id}",
+			"access": "user",
+			"token": null,
+			"owner": "shared"
+		},
+		{
+			"pattern": "GET /api/shared-decks/{id}/file",
+			"access": "user",
+			"token": null,
+			"owner": "shared"
+		},
+		{
 			"pattern": "GET /api/starter-sets",
 			"access": "public",
 			"token": null,
@@ -1870,6 +1906,12 @@
 		},
 		{
 			"pattern": "POST /api/admin/settings/smtp/test",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "POST /api/admin/shared-decks/{id}/approve",
 			"access": "admin",
 			"token": null,
 			"owner": "admin"
@@ -2440,6 +2482,24 @@
 			"owner": "server"
 		},
 		{
+			"pattern": "POST /api/shared-decks",
+			"access": "user",
+			"token": null,
+			"owner": "workspace"
+		},
+		{
+			"pattern": "POST /api/shared-decks/file",
+			"access": "user",
+			"token": null,
+			"owner": "server"
+		},
+		{
+			"pattern": "POST /api/shared-decks/{id}/import",
+			"access": "user",
+			"token": null,
+			"owner": "shared"
+		},
+		{
 			"pattern": "POST /api/study/eligibility",
 			"access": "user",
 			"token": null,
@@ -2549,6 +2609,12 @@
 		},
 		{
 			"pattern": "PUT /api/admin/settings/smtp",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "PUT /api/admin/shared-decks/settings",
 			"access": "admin",
 			"token": null,
 			"owner": "admin"

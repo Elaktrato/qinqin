@@ -67,6 +67,8 @@ func rules() []rule {
 			d.Photos = photos
 			return err
 		}},
+		rule{Rule: Rule{Table: "shared_decks", Keep: "a published deck (#142) outlives the workspace it came from: " +
+			"it is the author's publication, removed when they unpublish it or with their account"}},
 		// The shares of the workspace's entries with their targets,
 		// comments, notices and reports (#59).
 		rule{Rule: Rule{Table: "journal_shares"}, del: func(ctx context.Context, tx *sql.Tx, _ *Deleted, userID, id int64) error {

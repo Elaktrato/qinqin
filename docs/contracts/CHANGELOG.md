@@ -5,6 +5,18 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #142 — shared decks (contract 112)
+
+- **New contract `shared-decks/`** with the fixtures `deck-file.json` (the deck file, Go and web) and `merge.json` (import
+  and update by card, web). **New routes** `GET|POST /api/shared-decks`, `GET /api/shared-decks/{id}`,
+  `POST /api/shared-decks/{id}/import`, `GET /api/shared-decks/{id}/file`, `DELETE /api/shared-decks/{id}`,
+  `POST /api/shared-decks/file`, `GET /api/admin/shared-decks`, `PUT /api/admin/shared-decks/settings`,
+  `POST /api/admin/shared-decks/{id}/approve`, `DELETE /api/admin/shared-decks/{id}`.
+- **Permission key `publishDecks`** shipped (was reserved): gates `POST /api/shared-decks`.
+- **New errors** `shared_deck_empty`, `shared_deck_too_large` (422) and `shared_deck_pending` (409). **Deletion
+  preview:** new count `sharedDecks`. The #329 content kind `deck` is registered; four routes join `socialRoutes`.
+- A deck row may carry the member `shared` (kept in `extra`): the copy of a shared deck.
+
 ## #333 — dictionary corrections, suggested by anyone, reviewed by an admin (contract 111)
 
 - **New folder `corrections/`** with `api.json` (answers, kinds, limits, patch shapes) and `rules.json` (the layer,

@@ -11,7 +11,9 @@ const ROUTES: FlashcardsRoute[] = [
 	{ view: 'system-level', packId: 'tgh-chars', level: '一级' },
 	{ view: 'system-level', packId: 'x', level: 'a/b %' },
 	{ view: 'system-frequency', packId: 'jiten-frequency', size: 500 },
-	{ view: 'system-frequency', packId: 'My Pack/ü', size: 2000 }
+	{ view: 'system-frequency', packId: 'My Pack/ü', size: 2000 },
+	{ view: 'shared' },
+	{ view: 'shared-deck', id: 42 }
 ];
 
 describe('flashcards route', () => {
@@ -83,5 +85,9 @@ describe('flashcardsTitle', () => {
 		expect(flashcardsTitle({ view: 'settings', deckId: 'general' })).toEqual(['Deck settings', 'Flashcards']);
 		expect(flashcardsTitle({ view: 'system-level', packId: 'hsk', level: '1' })).toEqual(['Level deck', 'Flashcards']);
 		expect(flashcardsTitle({ view: 'system-frequency', packId: 'f', size: 500 })).toEqual(['Starter deck', 'Flashcards']);
+		expect(flashcardsTitle({ view: 'shared' })).toEqual(['Shared decks', 'Flashcards']);
+		expect(flashcardsTitle({ view: 'shared-deck', id: 3 })).toEqual(['Shared deck', 'Flashcards']);
+		expect(parseFlashcardsRoute('shared/0')).toEqual({ view: 'list' });
+		expect(parseFlashcardsRoute('shared/abc')).toEqual({ view: 'list' });
 	});
 });

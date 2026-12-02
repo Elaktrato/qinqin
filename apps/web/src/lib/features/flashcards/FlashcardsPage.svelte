@@ -6,6 +6,8 @@
 	import StarterDeckDetail from './decks/StarterDeckDetail.svelte';
 	import DeckList from './decks/DeckList.svelte';
 	import CardBrowser from './browse/CardBrowser.svelte';
+	import SharedDecks from './shared/SharedDecks.svelte';
+	import SharedDeckDetail from './shared/SharedDeckDetail.svelte';
 	import { flashcardsTitle, parseDecodedFlashcardsRoute } from './route';
 
 	let { rest }: { rest: string } = $props();
@@ -31,6 +33,10 @@
 			<SystemDeckDetail {route} />
 		{:else if route.view === 'system-frequency'}
 			<StarterDeckDetail {route} />
+		{:else if route.view === 'shared'}
+			<SharedDecks />
+		{:else if route.view === 'shared-deck'}
+			<SharedDeckDetail id={route.id} />
 		{:else}
 			<DeckList />
 		{/if}

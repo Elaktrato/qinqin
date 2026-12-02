@@ -71,6 +71,8 @@ export interface DeletionPreview {
 	sharedNotes?: number;
 	/** Waiting and rejected dictionary correction suggestions (#333). */
 	corrections?: number;
+	/** Shared decks the account published (#142). */
+	sharedDecks?: number;
 }
 
 export async function listUsers(): Promise<AdminUserDto[]> {

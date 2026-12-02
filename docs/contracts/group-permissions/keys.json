@@ -124,9 +124,14 @@
     "PUT /api/shared-notes/{id}/vote"
    ],
    "parts": ["a person whose shareNotes is denied is out of reach in shared notes: their notes are left out of other people's lists (shared-notes/README.md)"]
+  },
+  {
+   "key": "publishDecks",
+   "default": true,
+   "routes": ["POST /api/shared-decks"],
+   "parts": []
   }
  ],
  "reserved": [
-  {"key": "publishDecks", "issue": 142, "what": "publish shared decks"}
  ]
 }

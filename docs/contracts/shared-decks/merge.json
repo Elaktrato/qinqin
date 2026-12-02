@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "rule": "shared-decks/merge",
+  "note": "Importing and updating a shared deck (#142, README.md \"Import and update\"). Per case: the resolved words of the deck (entryId null: no dictionary here has it), the deck row's shared member of the earlier import (null: none, or another source), and the importer's vocab cards (entryId, whether the card is in the copy's deck, its tags). expect: the sets the plan computes, in deck order; shared is the deck row's new shared member. The rows themselves are written by the add-to-deck plan (decks/add-to-deck.json) and the tag. Web: apps/web/src/lib/features/flashcards/shared/sharedImport.contract.test.ts.",
+  "deckIdPrefix": "d-shr-",
+  "flagTag": "removed-by-author",
+  "cases": [
+    {
+      "name": "the first import adds the matched words and skips the rest with a report",
+      "deck": { "sourceId": "0123456789abcdef0123456789abcdef", "version": 1 },
+      "words": [{ "written": "猫", "reading": "ねこ", "entryId": 1 }, { "written": "犬", "reading": "", "entryId": 2 }, { "written": "魚", "reading": "", "entryId": null }],
+      "previous": null,
+      "cards": [{ "entryId": 1, "inDeck": false, "tags": [] }],
+      "expect": { "added": [1, 2], "already": [], "keptOut": [], "flagged": [], "unflagged": [], "skipped": [{ "written": "魚", "reading": "" }],
+        "shared": { "sourceId": "0123456789abcdef0123456789abcdef", "version": 1, "entryIds": [1, 2] } }
+    },
+    {
+      "name": "importing the same version again adds nothing",
+      "deck": { "sourceId": "0123456789abcdef0123456789abcdef", "version": 1 },
+      "words": [{ "written": "猫", "reading": "ねこ", "entryId": 1 }, { "written": "犬", "reading": "", "entryId": 2 }],
+      "previous": { "sourceId": "0123456789abcdef0123456789abcdef", "version": 1, "entryIds": [1, 2] },
+      "cards": [{ "entryId": 1, "inDeck": true, "tags": [] }, { "entryId": 2, "inDeck": true, "tags": [] }],
+      "expect": { "added": [], "already": [1, 2], "keptOut": [], "flagged": [], "unflagged": [], "skipped": [],
+        "shared": { "sourceId": "0123456789abcdef0123456789abcdef", "version": 1, "entryIds": [1, 2] } }
+    },
+    {
+      "name": "an update adds the new word and flags the word the author removed (it stays in the deck)",
+      "deck": { "sourceId": "0123456789abcdef0123456789abcdef", "version": 2 },
+      "words": [{ "written": "猫", "reading": "ねこ", "entryId": 1 }, { "written": "鳥", "reading": "", "entryId": 3 }],
+      "previous": { "sourceId": "0123456789abcdef0123456789abcdef", "version": 1, "entryIds": [1, 2] },
+      "cards": [{ "entryId": 1, "inDeck": true, "tags": [] }, { "entryId": 2, "inDeck": true, "tags": ["n5"] }],
+      "expect": { "added": [3], "already": [1], "keptOut": [], "flagged": [2], "unflagged": [], "skipped": [],
+        "shared": { "sourceId": "0123456789abcdef0123456789abcdef", "version": 2, "entryIds": [1, 3] } }
+    },
+    {
+      "name": "a word the importer took out of the deck stays out; a word the importer deleted is not flagged",
+      "deck": { "sourceId": "0123456789abcdef0123456789abcdef", "version": 2 },
+      "words": [{ "written": "猫", "reading": "", "entryId": 1 }, { "written": "犬", "reading": "", "entryId": 2 }, { "written": "馬", "reading": "", "entryId": 4 }, { "written": "牛", "reading": "", "entryId": 5 }],
+      "previous": { "sourceId": "0123456789abcdef0123456789abcdef", "version": 1, "entryIds": [1, 2, 4, 6] },
+      "cards": [{ "entryId": 1, "inDeck": true, "tags": [] }, { "entryId": 2, "inDeck": true, "tags": [] }, { "entryId": 4, "inDeck": false, "tags": [] }],
+      "expect": { "added": [5], "already": [1, 2], "keptOut": [4], "flagged": [], "unflagged": [], "skipped": [],
+        "shared": { "sourceId": "0123456789abcdef0123456789abcdef", "version": 2, "entryIds": [1, 2, 4, 5] } }
+    },
+    {
+      "name": "a flagged word the author brings back loses the flag",
+      "deck": { "sourceId": "0123456789abcdef0123456789abcdef", "version": 3 },
+      "words": [{ "written": "猫", "reading": "", "entryId": 1 }, { "written": "犬", "reading": "", "entryId": 2 }],
+      "previous": { "sourceId": "0123456789abcdef0123456789abcdef", "version": 2, "entryIds": [1] },
+      "cards": [{ "entryId": 1, "inDeck": true, "tags": [] }, { "entryId": 2, "inDeck": true, "tags": ["removed-by-author"] }],
+      "expect": { "added": [], "already": [1, 2], "keptOut": [], "flagged": [], "unflagged": [2], "skipped": [],
+        "shared": { "sourceId": "0123456789abcdef0123456789abcdef", "version": 3, "entryIds": [1, 2] } }
+    },
+    {
+      "name": "a word already flagged stays flagged without a second write; two words of one entry count once",
+      "deck": { "sourceId": "0123456789abcdef0123456789abcdef", "version": 4 },
+      "words": [{ "written": "猫", "reading": "ねこ", "entryId": 1 }, { "written": "ねこ", "reading": "", "entryId": 1 }],
+      "previous": { "sourceId": "0123456789abcdef0123456789abcdef", "version": 3, "entryIds": [1] },
+      "cards": [{ "entryId": 1, "inDeck": true, "tags": [] }, { "entryId": 2, "inDeck": true, "tags": ["removed-by-author"] }],
+      "expect": { "added": [], "already": [1], "keptOut": [], "flagged": [], "unflagged": [], "skipped": [],
+        "shared": { "sourceId": "0123456789abcdef0123456789abcdef", "version": 4, "entryIds": [1] } }
+    },
+    {
+      "name": "the shared member of another source counts as no earlier import",
+      "deck": { "sourceId": "fedcba9876543210fedcba9876543210", "version": 1 },
+      "words": [{ "written": "猫", "reading": "", "entryId": 1 }],
+      "previous": { "sourceId": "0123456789abcdef0123456789abcdef", "version": 5, "entryIds": [1, 2] },
+      "cards": [{ "entryId": 1, "inDeck": false, "tags": [] }, { "entryId": 2, "inDeck": true, "tags": [] }],
+      "expect": { "added": [1], "already": [], "keptOut": [], "flagged": [], "unflagged": [], "skipped": [],
+        "shared": { "sourceId": "fedcba9876543210fedcba9876543210", "version": 1, "entryIds": [1] } }
+    }
+  ]
+}

@@ -334,6 +334,17 @@ var userTables = []UserTable{
 		Export: ExportSkip, ExportReason: "an administrator's storage limit for the account", Restore: RestoreKeep},
 	{Name: "inactivity_marks", Columns: []string{"user_id"}, Statements: []string{`DELETE FROM inactivity_marks WHERE user_id = ?1`},
 		Export: ExportSkip, ExportReason: "the inactive account policy's state for the account", Restore: RestoreKeep},
+	// Shared decks (#142, migration 098): what the user published goes with
+	// them, with the reports about it and its hidden marks. A publication of
+	// this server: never in a personal export (the deck file moves a deck), a
+	// restore keeps them.
+	{Name: "shared_decks", Columns: []string{"user_id", "workspace_id"},
+		Statements: []string{
+			`DELETE FROM hidden_content WHERE content_kind = 'deck' AND content_id IN (SELECT id FROM shared_decks WHERE user_id = ?1)`,
+			`DELETE FROM reports WHERE content_kind = 'deck' AND content_id IN (SELECT id FROM shared_decks WHERE user_id = ?1)`,
+			`DELETE FROM shared_decks WHERE user_id = ?1`},
+		PreviewKey: "sharedDecks", Count: `SELECT COUNT(*) FROM shared_decks WHERE user_id = ?1`,
+		Export: ExportSkip, ExportReason: "decks published on this server; the deck file moves a deck", Restore: RestoreKeep},
 	// Two-factor data and pending one-time-code challenges: secrets, never exported.
 	{Name: "mfa_totp", Columns: []string{"user_id"}, Statements: []string{`DELETE FROM mfa_totp WHERE user_id = ?1`},
 		Export: ExportSkip, ExportReason: skipSecurity, Restore: RestoreKeep},
@@ -442,6 +453,7 @@ type Preview struct {
 	LibraryShares        int `json:"libraryShares"`        // books shared with groups (#322)
 	SharedNotes          int `json:"sharedNotes"`          // shared mnemonics and notes (#332)
 	Corrections          int `json:"corrections"`          // waiting and rejected dictionary corrections (#333)
+	SharedDecks          int `json:"sharedDecks"`          // published decks (#142)
 }
 
 // DeletionPreview counts what DeleteUser would remove, from the same
@@ -458,7 +470,7 @@ func DeletionPreview(ctx context.Context, sqlDB *sql.DB, id int64) (Preview, err
 		"books": &p.Books, "journalEntries": &p.JournalEntries, "journalConversations": &p.JournalConversations, "journalPhotos": &p.JournalPhotos, "aiKeys": &p.AIKeys, "sessions": &p.Sessions,
 		"overlays": &p.Overlays, "sentences": &p.Sentences, "exampleReports": &p.ExampleReports, "pictureReports": &p.PictureReports, "accessTokens": &p.AccessTokens, "avatar": &p.Avatar, "aiAudio": &p.AIAudio,
 		"translationExercises": &p.TranslationExercises, "searchIndex": &p.SearchIndex, "passkeys": &p.Passkeys, "linkedAccounts": &p.LinkedAccounts, "ownThemes": &p.OwnThemes, "groups": &p.Groups,
-		"blocks": &p.Blocks, "friends": &p.Friends, "journalShares": &p.JournalShares, "libraryShares": &p.LibraryShares, "sharedNotes": &p.SharedNotes, "corrections": &p.Corrections, "warnings": &p.Warnings, "dictionaries": &p.Dictionaries}
+		"blocks": &p.Blocks, "friends": &p.Friends, "journalShares": &p.JournalShares, "libraryShares": &p.LibraryShares, "sharedNotes": &p.SharedNotes, "corrections": &p.Corrections, "warnings": &p.Warnings, "dictionaries": &p.Dictionaries, "sharedDecks": &p.SharedDecks}
 	for _, t := range userTables {
 		if t.PreviewKey == "" {
 			continue
