@@ -79,7 +79,10 @@ const ACTION_TEXT: Record<string, MessageKey> = {
 	update_requested: 'admin.audit.action.updateRequested',
 	update_failed: 'admin.audit.action.updateFailed',
 	update_completed: 'admin.audit.action.updateCompleted',
-	packs_reseeded: 'admin.audit.action.packsReseeded'
+	packs_reseeded: 'admin.audit.action.packsReseeded',
+	maintenance_started: 'admin.audit.action.maintenanceStarted',
+	maintenance_updated: 'admin.audit.action.maintenanceUpdated',
+	maintenance_ended: 'admin.audit.action.maintenanceEnded'
 };
 
 /** One sentence per audit event: "alice: created the account bobby". */

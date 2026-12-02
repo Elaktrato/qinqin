@@ -29,6 +29,7 @@
 	} from '$lib/routing/routeAccess';
 	import UpdateBanner from '$lib/pwa/UpdateBanner.svelte';
 	import OfflineBanner from '$lib/pwa/OfflineBanner.svelte';
+	import MaintenanceBanner from '$lib/maintenance/MaintenanceBanner.svelte';
 	import { persistOnceNow } from '$lib/pwa/install';
 	import { prepareActiveWorkspace } from '$lib/pwa/prepareRuntime';
 	import { startReminders } from '$lib/reminders/runtime';
@@ -420,6 +421,7 @@
 		<div class="panel">
 			<UpdateBanner />
 			<OfflineBanner />
+			<MaintenanceBanner />
 			{#if workspaceError && signedIn && !restricted}
 				<p class="workspace-error" role="alert">
 					{workspaceError}

@@ -49,6 +49,8 @@ export const API_ERROR_KEYS: Readonly<Record<string, MessageKey>> = {
 	email_login_unavailable: 'apiError.emailLoginUnavailable',
 	password_login_required: 'apiError.passwordLoginRequired',
 	mail_outage: 'apiError.mailOutage',
+	maintenance: 'apiError.maintenance',
+	maintenance_forced: 'apiError.maintenanceForced',
 	last_admin: 'apiError.lastAdmin',
 	self_target: 'apiError.selfTarget',
 	group_name_taken: 'apiError.groupNameTaken',

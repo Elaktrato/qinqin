@@ -61,7 +61,7 @@ export function visibleSettingsTabs(admin: boolean): SettingsTab[] {
 }
 
 /** The sections of the Admin tab (`?tab=admin&section=`). Email arrives with the mail settings. */
-export const ADMIN_SECTIONS = ['users', 'groups', 'invites', 'email', 'security', 'backup', 'storage', 'health', 'updates'] as const;
+export const ADMIN_SECTIONS = ['users', 'groups', 'invites', 'email', 'security', 'backup', 'storage', 'health', 'updates', 'maintenance'] as const;
 export type AdminSection = (typeof ADMIN_SECTIONS)[number];
 
 export const ADMIN_SECTION_LABELS: Readonly<Record<AdminSection, string>> = {
@@ -91,6 +91,9 @@ export const ADMIN_SECTION_LABELS: Readonly<Record<AdminSection, string>> = {
 	},
 	get updates() {
 		return t('settings.admin.updates');
+	},
+	get maintenance() {
+		return t('settings.admin.maintenance');
 	}
 };
 
