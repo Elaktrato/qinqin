@@ -5,7 +5,7 @@
 import { randomBytes } from 'node:crypto';
 import type { Browser, Page } from '@playwright/test';
 import { expect, test } from '../support/fixtures';
-import { Api } from '../support/api';
+import { Api, login } from '../support/api';
 import { ADMIN } from '../support/build';
 import { PHONE, expectNoSidewaysScroll } from '../support/layout';
 import { msg } from '../support/messages';
@@ -16,13 +16,9 @@ async function account(server: { url: string }, admin: Api, prefix: string): Pro
 	const username = `${prefix}-${randomBytes(4).toString('hex')}`;
 	const password = `e2e-${randomBytes(8).toString('hex')}-Pw!`;
 	await admin.post('/api/auth/register', { username, password });
-	const res = await fetch(`${server.url}/api/auth/login`, {
-		method: 'POST',
-		headers: { 'content-type': 'application/json' },
-		body: JSON.stringify({ username, password })
-	});
-	const { token } = (await res.json()) as { token: string };
-	return { username, api: new Api(server.url, token) };
+	// The shared sign-in (support/api.ts): its own forwarded address, so the
+	// per-address sign-in limit never trips, and a failed sign-in fails here.
+	return { username, api: new Api(server.url, await login(server.url, username, password)) };
 }
 
 async function signedInPage(browser: Browser, baseURL: string, token: string): Promise<Page> {
