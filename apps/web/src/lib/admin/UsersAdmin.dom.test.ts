@@ -88,7 +88,7 @@ describe('UsersAdmin', () => {
 
 	it('creates a user with a generated password and shows the must-change note', async () => {
 		const getRandomValues = vi.spyOn(crypto, 'getRandomValues').mockImplementation(((b: Uint8Array) => {
-			b.fill(3); // 'D' every time
+			b.fill(3); // a source that repeats one byte: 'D', 'd' and '5' at place 3 (it must still end, #316)
 			return b;
 		}) as never);
 		vi.mocked(adminUsers.createUser).mockResolvedValue(dto(3, { username: 'carla', mustChangePassword: true }) as never);
@@ -97,7 +97,7 @@ describe('UsersAdmin', () => {
 		await fireEvent.input(screen.getByLabelText('Username'), { target: { value: 'carla' } });
 		await fireEvent.click(screen.getByRole('button', { name: 'Generate' }));
 		const pw = (screen.getByLabelText('Temporary password') as HTMLInputElement).value;
-		expect(pw).toBe('DDDDDDDDDDDDDDDD');
+		expect(pw).toBe('DDD5-dDDD-DDDD-DDDD');
 		expect(getRandomValues).toHaveBeenCalled();
 		await fireEvent.click(screen.getByRole('button', { name: 'Create user' }));
 		await waitFor(() =>
