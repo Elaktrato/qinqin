@@ -554,7 +554,6 @@ func rootHandler(web fs.FS, apiHandler http.Handler, cfg secheaders.Config) http
 func headerConfig(publicURL string) secheaders.Config {
 	return secheaders.Config{HSTS: secheaders.HSTSFromPublicURL(publicURL)}
 }
-}
 
 // envOr returns the environment variable key, or def when it is empty.
 func envOr(key, def string) string {
