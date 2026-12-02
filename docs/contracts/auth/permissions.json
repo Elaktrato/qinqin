@@ -344,6 +344,12 @@
 			"owner": "admin"
 		},
 		{
+			"pattern": "GET /api/admin/maintenance",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
 			"pattern": "GET /api/admin/offsite-backup",
 			"access": "admin-signed-in",
 			"token": null,
@@ -873,6 +879,12 @@
 				"scope": "read",
 				"workspace": "any"
 			},
+			"owner": "server"
+		},
+		{
+			"pattern": "GET /api/maintenance",
+			"access": "public",
+			"token": null,
 			"owner": "server"
 		},
 		{
@@ -1859,6 +1871,12 @@
 		},
 		{
 			"pattern": "PUT /api/admin/groups/{id}/members/{userId}",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "PUT /api/admin/maintenance",
 			"access": "admin",
 			"token": null,
 			"owner": "admin"

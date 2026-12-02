@@ -303,6 +303,10 @@ func (s *server) handleLogin(w http.ResponseWriter, r *http.Request) {
 		l.pair.Succeed(pair, s.now()) // the password was right
 		refund()
 		s.writeMailOutage(w)
+	case errors.Is(err, errMaintenance):
+		l.pair.Succeed(pair, s.now()) // the password was right
+		refund()
+		s.writeSignInMaintenance(w, r)
 	case errors.Is(err, auth.ErrBadCredentials):
 		l.pair.Fail(pair, s.now()) // the account token stays spent
 		metrics.LoginFailed()

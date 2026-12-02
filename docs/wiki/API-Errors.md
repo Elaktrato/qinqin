@@ -47,6 +47,8 @@ Every error body is JSON `{"error": code, "message": "English sentence"}`. Branc
 | `confirmation_invalid` | 403 | The passkeyConfirmation of a sensitive action is unknown, expired (5 minutes), already used, or from another session or user. Confirm with the passkey again. |
 | `email_login_unavailable` | 409 | Sign-in by emailed code is switched off (or the server has no mail): use the password. |
 | `password_login_required` | 403 | Two-step sign-in is required and this account has no authenticator, so an emailed code alone cannot sign in: use the password. |
+| `maintenance` | 503 | The server is in maintenance (#340, maintenance/): every write is refused before it runs, and a sign-in that is not an administrator's. The body carries maintenance {active, message, until}; Retry-After is the seconds to the expected end when one is set. Nothing was stored: a client keeps what it queued (the review outbox, the lookup buffer) and sends it after maintenance. |
+| `maintenance_forced` | 409 | PUT /api/admin/maintenance tried to end a maintenance that QINQIN_MAINTENANCE forces on: remove the variable and restart the server. |
 | `mail_outage` | 503 | Sign-in refused (fail closed): the account's second step is an emailed code and the server cannot send mail. Retry later; an administrator can fix Admin, Email or run qinqin recover --reset-mfa. |
 | `last_admin` | 409 | The change would leave the instance without an active administrator. |
 | `group_name_taken` | 409 | Another group already has this name (names compare case-folded, #313). |

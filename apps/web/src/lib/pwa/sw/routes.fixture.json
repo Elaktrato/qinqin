@@ -220,6 +220,10 @@
 		"access": "admin"
 	},
 	{
+		"pattern": "GET /api/admin/maintenance",
+		"access": "admin"
+	},
+	{
 		"pattern": "GET /api/admin/offsite-backup",
 		"access": "admin-signed-in"
 	},
@@ -521,6 +525,10 @@
 	},
 	{
 		"pattern": "GET /api/lookup",
+		"access": "public"
+	},
+	{
+		"pattern": "GET /api/maintenance",
 		"access": "public"
 	},
 	{
@@ -1113,6 +1121,10 @@
 	},
 	{
 		"pattern": "PUT /api/admin/groups/{id}/members/{userId}",
+		"access": "admin"
+	},
+	{
+		"pattern": "PUT /api/admin/maintenance",
 		"access": "admin"
 	},
 	{
