@@ -19,7 +19,7 @@ const ACCESS = [
 	['session', 'Any session', 'Also open to a restricted session (forced password change, required two-step enrolment) where the route allows it.'],
 	['group-admin', 'Group admin', 'A full session of a group admin of the group in the path (#313). Not in the group: 404 `not_found`, as for an unknown group; a plain member: 403 `forbidden`.'],
 	['admin', 'Administrator', 'A full administrator session.'],
-	['admin-signed-in', 'Administrator (signed-in check)', 'Custom AI endpoint management, the storage overview and off-site backups: a signed-in user is required first, then the handler answers 403 `forbidden` to non-administrators.']
+	['admin-signed-in', 'Administrator (signed-in check)', 'Custom AI endpoint management, the storage overview, the health checks and off-site backups: a signed-in user is required first, then the handler answers 403 `forbidden` to non-administrators.']
 ];
 
 // tokenLabel words a route's access token rule for the Token column.

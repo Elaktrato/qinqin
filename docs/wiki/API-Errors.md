@@ -46,7 +46,7 @@ Every error body is JSON `{"error": code, "message": "English sentence"}`. Branc
 | `invalid_passkey_name` | 422 | A passkey's name must be 1 to 64 characters (no control characters). |
 | `oidc_unavailable` | 409 | Sign-in providers (#337) need QINQIN_PUBLIC_URL with an https:// domain name (or http://localhost): without it no provider is offered and the provider routes answer this. |
 | `provider_unavailable` | 502 | The sign-in provider's discovery document or keys could not be fetched (unreachable, not HTTPS, a mismatched issuer, a private address without QINQIN_OIDC_ALLOW_PRIVATE). Try again later. |
-| `oidc_handoff_invalid` | 401 | Completing a provider sign-in: the handoff is unknown, expired (2 minutes), already used, or the binding secret is not the one the start answered (another browser or tab), or a link or confirmation is finished by another session. Start again. |
+| `oidc_handoff_invalid` | 409 | Completing a provider sign-in: the handoff is unknown, expired (2 minutes), already used, or the binding secret is not the one the start answered (another browser or tab), or a link or confirmation is finished by another session. Start again. (409, not 401: a signed-in client keeps its session.) |
 | `oidc_not_linked` | 403 | A provider sign-in found no linked account and no account may be made here (registration closed, invite only without an invite, or the provider does not allow sign-ups); or a confirmation was asked of a provider the caller has not linked. Sign in another way and link it under Settings, Account. |
 | `oidc_already_linked` | 409 | The account is already linked to this provider (one link per provider). |
 | `oidc_subject_taken` | 409 | This provider account is already linked to another qinqin account. |
@@ -91,6 +91,7 @@ Every error body is JSON `{"error": code, "message": "English sentence"}`. Branc
 | `provider_failed` | 502 | The deployment provider refused the update or could not be reached; reason is unreachable, blocked, timeout, unauthorized, rejected or not_writable, attemptId the logged attempt. Never the provider's address. |
 | `nothing_to_seed` | 409 | Run seed after an update: no installed bundled pack differs from the image's, or the server has no seed roots. |
 | `seed_running` | 409 | Run seed after an update: a seed is already running; one at a time. |
+| `repair_running` | 409 | Health (#309): the same repair (package rebuild or search reindex) is already running in the background; wait until it has finished. |
 | `stage_not_ready` | 409 | The uploaded backup is still being checked, was refused or was already used; apply only when the status is ready. |
 | `unresolved_entries` | 409 | The backup refers to words this server does not have; send "unresolved": "drop" to restore without them (the report lists them first). |
 | `unsupported_media_type` | 415 | The restore upload must be sent as application/zip. |
@@ -178,6 +179,9 @@ Every error body is JSON `{"error": code, "message": "English sentence"}`. Branc
 | `pack_staged` | 429 | A pack is already staged for review: install or discard it first. |
 | `pack_import_running` | 409 | A pack import is already running on this server; try again when it has finished. |
 | `import_busy` | 429 | A library import from a source, or a text import fetching a web page (POST /api/library/import kind url), is already running for this user; wait for it to finish. |
+| `theme_invalid` | 400 | Your themes (#311): the theme, or the imported theme file, breaks the theme-file rules (docs/contracts/themes/README.md, Validation) or its id does not start with own-; the body adds code and path of the first problem (a file that is not JSON text answers without them). |
+| `theme_contrast` | 422 | Your themes (#311): a text check of the theme is below 4.5:1, so it is not saved; the body adds checks (every review check) and blocking (the failing text checks). |
+| `theme_limit` | 409 | Your themes (#311): the account already keeps 32 themes; delete one first. |
 | `import_unsupported` | 415 | POST /api/library/import: not a text, epub or subtitle file (a binary file), or the web page has a content type the import does not read (library/import.json). |
 | `import_encoding` | 422 | POST /api/library/import: the text file is in no encoding the server recognises (UTF-8, UTF-16 with a byte order mark, Shift_JIS, EUC-JP, GB18030, Big5); save it as UTF-8. |
 | `import_empty` | 422 | POST /api/library/import: the text, subtitles or page hold no Chinese or Japanese text (no Han, no kana). |

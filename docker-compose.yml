@@ -41,7 +41,10 @@
 #                    unreliable in Portainer) or an absolute path such as
 #                    /srv/qinqin/data. The directory must be writable by root,
 #                    the user the image runs as.
-#   QINQIN_SECRET_PREVIOUS  only while rotating: the OLD secret, for one restart.
+#   QINQIN_SECRET_PREVIOUS  only while rotating: the OLD secret, for one restart
+#                    or `qinqin secret rotate` (docs/wiki/Admin-secrets.md).
+#   QINQIN_TOKEN_DAYS       default lifetime of a personal access token (90).
+#   QINQIN_TOKEN_MAX_DAYS   longest lifetime of an access token (365; lower only).
 #   QINQIN_AI_PROVIDERS     comma list of the AI providers users may choose:
 #                    anthropic, openai, gemini, deepseek, mistral, xai, groq,
 #                    openrouter and "custom" (admin-registered endpoints).
@@ -136,6 +139,8 @@ services:
       QINQIN_DATA: /data
       QINQIN_SECRET: ${QINQIN_SECRET:-}
       QINQIN_SECRET_PREVIOUS: ${QINQIN_SECRET_PREVIOUS:-}
+      QINQIN_TOKEN_DAYS: ${QINQIN_TOKEN_DAYS:-}
+      QINQIN_TOKEN_MAX_DAYS: ${QINQIN_TOKEN_MAX_DAYS:-}
       QINQIN_AI_PROVIDERS: ${QINQIN_AI_PROVIDERS:-}
       QINQIN_AI_ALLOW_PRIVATE: ${QINQIN_AI_ALLOW_PRIVATE:-}
       QINQIN_SMTP_ALLOW_PRIVATE: ${QINQIN_SMTP_ALLOW_PRIVATE:-}

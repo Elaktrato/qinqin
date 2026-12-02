@@ -261,6 +261,13 @@ func (w *authzWorld) seedBob(t *testing.T, dataDir string, ws int64) {
 		t.Fatalf("seed exercise: %d %s", r.StatusCode, aiBodyOf(t, r))
 	}
 	w.ids["ex"] = exA
+	// One of bob's own themes (#311), named with the marker.
+	theme := mochaTheme("own-bobtheme")
+	theme["name"] = authzMarker
+	if r := doJSON(t, http.MethodPut, w.url, "/api/themes/own/own-bobtheme", w.bob, theme); r.StatusCode != 201 {
+		t.Fatalf("seed theme: %d", r.StatusCode)
+	}
+	w.ids["theme"] = "own-bobtheme"
 	// An own sentence with a translation, and an AI example draft.
 	entry := "/api/entries/" + w.ids["entry"]
 	w.ids["sent"] = id(ok(doJSON(t, http.MethodPost, w.url, entry+"/sentences", w.bob,
@@ -454,6 +461,11 @@ var authzProbes = map[string][]authzProbe{
 	"POST /api/journal/conversations/{id}/followups/ask":  {{path: "/api/journal/conversations/{conv}/followups/ask?workspace={wsB}", body: followAsk}, {path: "/api/journal/conversations/{conv}/followups/ask?workspace={wsA}", body: followAsk}},
 	"PUT /api/journal/conversations/{id}/followups/marks": {{path: "/api/journal/conversations/{conv}/followups/marks?workspace={wsB}", body: followMark}, {path: "/api/journal/conversations/{conv}/followups/marks?workspace={wsA}", body: followMark}},
 	"GET /api/translation/exercises/{id}":                 {{path: "/api/translation/exercises/{ex}?workspace={wsB}"}, {path: "/api/translation/exercises/{ex}?workspace={wsA}"}},
+	// Your themes (#311). PUT is "self": its id is a key in the caller's own
+	// themes, so alice's PUT of bob's id makes a theme of hers
+	// (handlers_own_themes_test.go TestOwnThemesAccess).
+	"DELETE /api/themes/own/{id}":                         {{path: "/api/themes/own/{theme}"}},
+	"GET /api/themes/own/{id}/export":                     {{path: "/api/themes/own/{theme}/export?as=file"}},
 	"DELETE /api/translation/exercises/{id}":              {{path: "/api/translation/exercises/{ex}?workspace={wsB}"}, {path: "/api/translation/exercises/{ex}?workspace={wsA}"}},
 	"GET /api/translation/exercises/{id}/followups":       {{path: "/api/translation/exercises/{ex}/followups?workspace={wsB}"}, {path: "/api/translation/exercises/{ex}/followups?workspace={wsA}"}},
 	"POST /api/translation/exercises/{id}/followups/ask":  {{path: "/api/translation/exercises/{ex}/followups/ask?workspace={wsB}", body: followAsk}, {path: "/api/translation/exercises/{ex}/followups/ask?workspace={wsA}", body: followAsk}},
@@ -757,6 +769,7 @@ func TestAuthorizationMatrix(t *testing.T) {
 		{"/api/journal/conversations/{conv}?workspace={wsB}", authzMarker},
 		{"/api/journal/watch-out/zh-authz/point?workspace={wsB}", authzMarker},
 		{"/api/translation/exercises/{ex}?workspace={wsB}", "{ex}"},
+		{"/api/themes/own/{theme}/export?as=file", authzMarker},
 		{"/api/workspaces", authzMarker},
 		{"/api/account/sessions", `"id":{sess}`},
 		{"/api/account/tokens", authzMarker},

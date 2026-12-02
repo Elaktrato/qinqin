@@ -62,6 +62,14 @@ var (
 		TooLarge: Refusal{http.StatusRequestEntityTooLarge, "photo_too_large", "That photo is larger than 10 MB."},
 		BadType:  Refusal{http.StatusUnsupportedMediaType, "unsupported_image", "Choose a JPEG, PNG or WebP photo."},
 	}
+	// Theme is POST /api/themes/own/import (#311): a theme file
+	// (themes.json) read as drafts of your own themes; JSON text only.
+	Theme = Rule{
+		Name: "theme", Field: "file", MaxBytes: 256 << 10, Types: []Type{TypeText},
+		Memory: true, Total: TotalSmall, Idle: IdleWindow,
+		TooLarge: Refusal{http.StatusRequestEntityTooLarge, "too_large", "The theme file is larger than 256 KiB."},
+		BadType:  Refusal{http.StatusBadRequest, "theme_invalid", "Not a theme file: choose a themes.json."},
+	}
 	// Backup is POST /api/account/restore: the body is the zip.
 	Backup = Rule{
 		Name: "backup", MaxBytes: 128 << 20, Types: []Type{TypeZip},
@@ -72,7 +80,7 @@ var (
 )
 
 // Rules lists every upload rule, in the contract's order.
-func Rules() []Rule { return []Rule{Pack, Dictionary, Epub, TextImport, Avatar, Photo, Backup} }
+func Rules() []Rule { return []Rule{Pack, Dictionary, Epub, TextImport, Avatar, Photo, Backup, Theme} }
 
 // The archive limits by kind (docs/contracts/uploads/intake.json
 // "archives"). Each reader may hold its own lower caps on top.

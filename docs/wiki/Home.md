@@ -27,6 +27,7 @@ This wiki has five parts. Pick the one that matches why you are here.
 - [Deploying with Docker or Portainer](Admin-deploying)
 - [Upgrading](Admin-upgrading): the routine, log lines after an upgrade, notes per release.
 - [Storage overview](Admin-storage): where the disk space goes, per category, person and pack; sizes and counts only.
+- [Health checks](Admin-health): `qinqin doctor` and Settings → Admin → Health: what is wrong with the server and how to fix it.
 - [Metrics (Prometheus)](Admin-metrics): opt-in request, sync, database and runtime metrics on a separate listener; no personal data.
 - [Updates and the release check](Admin-updates): installed against latest version, release notes, the offline state, what is sent to GitHub and how to switch it off.
 - [Environment variables](Admin-environment-variables)
@@ -34,6 +35,7 @@ This wiki has five parts. Pick the one that matches why you are here.
 - [Email, two-step sign-in and security](Admin-email-and-security)
 - [Reverse proxy, rate limiting and trusted proxies](Admin-proxy-and-rate-limiting)
 - [Backup, recovery and the command line](Admin-backup-and-recovery)
+- [Secrets at rest, rotation and backups](Admin-secrets): where every secret lives, `qinqin secret rotate`, what backups hold.
 - [Data packs on the server](Admin-data-packs): installing and removing packs, data packages, languages.
 - [Upload limits](Admin-upload-limits): the largest file of each upload, what content is accepted, the time allowed, the zip rules.
 - [AI providers and offline OCR](Admin-AI-and-OCR): `QINQIN_SECRET`, allowed providers, custom endpoints, Tesseract.

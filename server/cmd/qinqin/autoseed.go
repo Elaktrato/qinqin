@@ -14,11 +14,11 @@ import (
 
 // demoPacks are the example packs of plugins/data: `qinqin seed` imports
 // them, the first-start auto-seed does not.
-var demoPacks = map[string]bool{"es-demo": true}
+var demoPacks = packs.DemoPacks
 
 // autoSeedKey is the server_meta key whose value "done" stops serve from
 // auto-seeding again on this database.
-const autoSeedKey = "packs_auto_seed"
+const autoSeedKey = packs.AutoSeedMarker
 
 // autoSeedMarker reads the auto-seed marker: "" (never started), "running"
 // (started and not finished: cut short by a signal, a crash or a failing

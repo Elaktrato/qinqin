@@ -12,6 +12,8 @@ export interface ListedTheme extends Theme {
 	family: string;
 	packId: string;
 	builtin: boolean;
+	/** One of your themes (#311, GET /api/themes/own); absent for a pack's theme. */
+	own?: boolean;
 }
 
 export interface ThemePack {
@@ -42,7 +44,8 @@ function isColor(v: unknown): v is string {
 	return typeof v === 'string' && COLOR.test(v);
 }
 
-function parseTheme(raw: unknown): ListedTheme | null {
+/** parseListedTheme: one checked theme of a themes answer (also of GET /api/themes/own), null when broken. */
+export function parseListedTheme(raw: unknown): ListedTheme | null {
 	if (!isObject(raw)) return null;
 	const { id, name, family, scheme, colors, accents, defaultAccent, packId, builtin } = raw;
 	if (!isThemeId(id) || typeof name !== 'string' || name.trim() === '') return null;
@@ -91,7 +94,7 @@ export function parseThemesAnswer(raw: unknown): ThemesAnswer {
 	if (!isObject(raw)) return out;
 	const seen = new Set<string>();
 	for (const entry of Array.isArray(raw.themes) ? raw.themes : []) {
-		const theme = parseTheme(entry);
+		const theme = parseListedTheme(entry);
 		if (theme === null || seen.has(theme.id)) continue;
 		seen.add(theme.id);
 		out.themes.push(theme);

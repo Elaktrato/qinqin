@@ -275,6 +275,7 @@ describe('classify: the server route table', () => {
 		'GET /api/entries/{id}',
 		'GET /api/images/reports',
 		'GET /api/themes',
+		'GET /api/themes/own',
 		'GET /api/fonts'
 	]);
 

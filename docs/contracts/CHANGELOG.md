@@ -51,6 +51,41 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   `group_role_changed`, `group_member_requested`, `group_member_accepted`, `group_member_declined`,
   `group_member_joined`, `group_member_left`, `group_member_removed`, `group_invite_created`,
   `group_invite_revoked`; new detail key `groupId`.
+## #311 — your themes: the theme editor (contract 90)
+
+- **`themes/README.md`** "Your themes": up to 32 personal themes per account, each a theme of the theme file whose id
+  starts with `own-`; a failing text check (4.5:1) blocks a save, 3:1 checks warn. New fixture **`themes/own-themes.json`**
+  (rule `themes/own-themes`): limits, validation, blocking and warnings, import and export ids, CSS-injection cases.
+- **New routes** (signed in, own rows only, no access tokens): `GET /api/themes/own`, `PUT` and `DELETE
+  /api/themes/own/{id}`, `POST /api/themes/own/import` (nothing stored), `GET /api/themes/own/{id}/export?as=file|pack`.
+  New error codes `theme_invalid` (400), `theme_contrast` (422), `theme_limit` (409) (`auth/errors.json`).
+- **Theme packs:** an uploaded pack may not use a theme id starting with `own-` (400 `pack_invalid`).
+- **`uploads/intake.json`**: the rule `theme` (field `file`, 256 KiB, text, memory, 2 min; `too_large`, `theme_invalid`).
+- **Deletion preview**: the field `ownThemes` (`auth/admin-users.json`). **Backup**: `account.json` `ownThemes`
+  (optional; a restore replaces your themes, each validated again).
+- **Service worker** (`pwa/`): `GET /api/themes/own` is kept per credential.
+- Stored data: migration 074 `user_themes` (user data).
+
+## #328 — secrets at rest: token lifetime from the server (contract 89)
+
+- **Personal access tokens (`auth/tokens.json`)**: `expiresInDays` may be absent or `null` on
+  `POST /api/account/tokens`; the token then lives the server's default, 90 days unless the operator set
+  `QINQIN_TOKEN_DAYS` (owner decision). The longest lifetime is 365 days unless the operator lowered it
+  (`QINQIN_TOKEN_MAX_DAYS`); a longer request is `422 invalid_token_request` naming the limit. `GET
+  /api/account/tokens` adds `defaultDays` and `maxDays`: offer lifetimes up to `maxDays`, preselect `defaultDays`,
+  and flag a live token that expires within 7 days. New case `create_default`.
+## #309 — health checks, `qinqin doctor` (contract 87)
+
+- **New folder `health/`** (README, fixture `report.json`): the 21 checks in report order with every code and its level,
+  the finding (`check`, `code`, `level`, `params`, `message`, `fix` with `command`, `settings`, `repair`), the modes
+  (`full` for the command line, `quick` for the web) and the three safe repairs.
+- **New routes** (administrators; anonymous 401, non-admin 403; never a token; never cached offline):
+  `GET /api/admin/health` (the quick checks with the request's view, and the repairs running) and `POST
+  /api/admin/health/repair` (`checkpoint`, `rebuildPackages`, `reindexSearch`; audited `health_repair`).
+- **New error code** `repair_running` (409).
+- **New command** `qinqin doctor` (`--json` prints a report of this contract).
+- Nothing stored: a report is computed on request.
+
 ## #375 — a watch-out line on a grammar point from your own journal corrections (contract 86)
 
 - **New route** `GET /api/journal/watch-out/{pack}/{lesson}?workspace=` (signed in, no access token, owner

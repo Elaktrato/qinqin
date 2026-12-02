@@ -172,6 +172,11 @@ type Account struct {
 	// information only: a restore never reads it (memberships are the
 	// server's to give). Absent in older archives.
 	Groups []GroupMembership `json:"groups,omitempty"`
+	// OwnThemes are the user's own themes (#311, docs/contracts/themes/), each
+	// in the canonical theme-file form. A restore replaces the user's themes
+	// with these (none when absent), each validated like PUT
+	// /api/themes/own/{id}; a theme that fails is dropped.
+	OwnThemes []json.RawMessage `json:"ownThemes,omitempty"`
 }
 
 // GroupMembership is one line of account.json's groups: the group's name

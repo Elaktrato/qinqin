@@ -27,7 +27,7 @@ test.describe.configure({ timeout: 120_000 });
 /** The learner's Settings tabs (lib/settings/tabs.ts; Data and Admin are the administrator's). */
 const LEARNER_TABS = ['workspaces', 'layout', 'appearance', 'study', 'keyboard', 'features', 'notifications', 'ai', 'account'];
 /** The Admin tab's sections (ADMIN_SECTIONS in lib/settings/tabs.ts). */
-const ADMIN_SECTIONS = ['users', 'groups', 'invites', 'email', 'security', 'signin', 'backup', 'storage', 'updates'];
+const ADMIN_SECTIONS = ['users', 'groups', 'invites', 'email', 'security', 'signin', 'backup', 'storage', 'health', 'updates'];
 
 /** A run of 120 characters with no break opportunity. */
 const LONG = 'x'.repeat(120);
@@ -112,7 +112,9 @@ test('every main page fits a 360 px phone', async ({ page, learner }) => {
 		'/courses/play/e2e-zh-course/section/level-1/placement',
 		'/sources',
 		'/account/password',
-		...LEARNER_TABS.map((tab) => `/settings?tab=${tab}`)
+		...LEARNER_TABS.map((tab) => `/settings?tab=${tab}`),
+		// The theme editor (#311): the preview on top, the controls below.
+		'/settings/themes'
 	];
 	for (const path of paths) await check(page, path);
 });
