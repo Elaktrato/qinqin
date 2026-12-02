@@ -93,6 +93,10 @@ func adminReauthRoutes() []adminReauthRoute {
 			id, _ := strconv.ParseInt(p[len("/api/admin/users/"):], 10, 64)
 			return "POST", "/api/admin/users/bulk", map[string]any{"scope": map[string]any{"userIds": []int64{id}}, "signOut": true}
 		}},
+		{"switch the inactive account policy on (#341)", http.StatusOK, false, func(t *testing.T, e *mailEnv, n int) (string, string, map[string]any) {
+			e.db.Exec(`UPDATE inactivity_policy SET enabled = 0`)
+			return "PUT", "/api/admin/inactivity", map[string]any{"enabled": true, "warnMonths": 11, "disableMonths": 0, "deleteMonths": 12, "exemptTokenHolders": true, "exemptGroups": []int64{}}
+		}},
 		{"save the mail settings", http.StatusOK, false, func(t *testing.T, e *mailEnv, n int) (string, string, map[string]any) {
 			p := e.smtpPayload()
 			delete(p, "currentPassword")

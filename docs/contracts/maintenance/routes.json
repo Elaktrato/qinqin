@@ -250,6 +250,10 @@
 			"class": "read"
 		},
 		{
+			"pattern": "GET /api/admin/inactivity",
+			"class": "read"
+		},
+		{
 			"pattern": "GET /api/admin/invites",
 			"class": "read"
 		},
@@ -914,6 +918,10 @@
 			"class": "allow"
 		},
 		{
+			"pattern": "POST /api/admin/inactivity/preview",
+			"class": "read"
+		},
+		{
 			"pattern": "POST /api/admin/invites",
 			"class": "write"
 		},
@@ -1306,6 +1314,10 @@
 			"class": "write"
 		},
 		{
+			"pattern": "PUT /api/admin/inactivity",
+			"class": "write"
+		},
+		{
 			"pattern": "PUT /api/admin/maintenance",
 			"class": "allow"
 		},
@@ -1319,6 +1331,10 @@
 		},
 		{
 			"pattern": "PUT /api/admin/settings/smtp",
+			"class": "write"
+		},
+		{
+			"pattern": "PUT /api/admin/users/{id}/inactivity-exempt",
 			"class": "write"
 		},
 		{

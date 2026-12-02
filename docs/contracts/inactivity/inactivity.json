@@ -1,0 +1,25 @@
+{
+  "_doc": "The answers of the inactive account policy's routes (#341). get: GET /api/admin/inactivity and PUT /api/admin/inactivity (the same view after saving): the stored policy (enabledAt: when it was last switched on, null if never), the suggested timeline, mail (whether a warning can reach anyone: a mail server is set up and the email policy is not off) and the accounts an administrator marked exempt. save: the PUT body; switching on (enabled true after the save) also carries the strong re-authentication (currentPassword plus code, or passkeyConfirmation). preview: POST /api/admin/inactivity/preview with a draft (the save body without re-authentication): accounts the policy would act on, soonest first, exempt and skipped accounts with their reason, counts over all of them (warnNow counts warnings and notices due now), truncated when a list was cut at 500, mail as in get. Never an address: warnable says whether a warning can reach the account. exempt: PUT /api/admin/users/{id}/inactivity-exempt {exempt} answers {userId, exempt}. error: a draft that breaks a rule (policy.json). Go: server/internal/api/contract_inactivity_test.go compares live answers with these shapes. Web: apps/web/src/lib/api/inactivity.test.ts decodes them.",
+  "get": {
+    "policy": {"enabled": true, "warnMonths": 11, "disableMonths": 0, "deleteMonths": 12, "exemptTokenHolders": true, "exemptGroups": [4], "enabledAt": "2026-12-02T10:00:00Z"},
+    "suggested": {"enabled": false, "warnMonths": 11, "disableMonths": 0, "deleteMonths": 12, "exemptTokenHolders": true, "exemptGroups": [], "enabledAt": null},
+    "mail": true,
+    "exemptAccounts": [{"userId": 7, "username": "guest-teacher"}]
+  },
+  "save": {"enabled": true, "warnMonths": 11, "disableMonths": 0, "deleteMonths": 12, "exemptTokenHolders": true, "exemptGroups": [4], "currentPassword": "<password>", "code": "123456"},
+  "preview": {
+    "accounts": [
+      {"userId": 9, "username": "lee", "lastActiveAt": "2025-10-01T08:00:00Z", "stage": "active", "next": "disable", "at": "2026-10-01T08:00:00Z", "due": true, "warnable": false},
+      {"userId": 8, "username": "kim", "lastActiveAt": "2026-01-05T12:00:00Z", "stage": "active", "next": "warn", "at": "2026-12-05T12:00:00Z", "due": false, "warnable": true}
+    ],
+    "exempt": [
+      {"userId": 1, "username": "root", "lastActiveAt": "2026-12-01T09:00:00Z", "stage": "exempt", "reason": "admin", "next": "none", "at": null, "due": false, "warnable": true},
+      {"userId": 5, "username": "old", "lastActiveAt": "2024-01-01T00:00:00Z", "stage": "skipped", "reason": "disabledByAdmin", "next": "none", "at": null, "due": false, "warnable": false}
+    ],
+    "counts": {"warnNow": 0, "disableNow": 1, "deleteNow": 0, "later": 1, "exempt": 2},
+    "truncated": false,
+    "mail": true
+  },
+  "exempt": {"userId": 7, "exempt": true},
+  "error": {"error": "invalid_inactivity_policy", "message": "The policy breaks a rule: a warning first (1 to 120 months), at least one later step, each later than the one before.", "rule": "order"}
+}

@@ -67,6 +67,7 @@ var serverTables = []string{
 	"push_vapid", "schema_migrations", "server_meta", "smtp_settings", "update_settings", "update_attempts",
 	// #320: announcements, their translations and audiences; dismissals are user data
 	"announcements", "announcement_texts", "announcement_groups",
+	"inactivity_policy", "inactivity_exempt_groups", // #341: the policy and its exempt groups; the per-account state is user data
 	"user_groups",                              // #313: the groups themselves; their memberships are user data
 	"permission_defaults", "group_permissions", // #319: server defaults and what each group gives; no user column
 	"reports", "hidden_content", // #329: moderation records; blocks and warnings are user data

@@ -34,6 +34,7 @@ var queryPOSTs = map[string]bool{
 	"POST /api/library/read-next":          true,
 	"POST /api/audio/resolve":              true,
 	"POST /api/admin/users/bulk/preview":   true,
+	"POST /api/admin/inactivity/preview":   true, // #341: the dry run reads only (inactivity.PreviewOf)
 }
 
 func TestEveryRouteHasAMaintenanceClass(t *testing.T) {

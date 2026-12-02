@@ -350,6 +350,10 @@ var maintenanceClasses = map[string]maintClass{
 	"POST /api/admin/announcements":                          mWrite,
 	"PATCH /api/admin/announcements/{id}":                    mWrite,
 	"DELETE /api/admin/announcements/{id}":                   mWrite,
+	"GET /api/admin/inactivity":                              mRead,
+	"PUT /api/admin/inactivity":                              mWrite,
+	"POST /api/admin/inactivity/preview":                     mRead, // the dry run stores nothing
+	"PUT /api/admin/users/{id}/inactivity-exempt":            mWrite,
 	"GET /api/groups/{id}/announcements":                     mRead,
 	"POST /api/groups/{id}/announcements":                    mWrite,
 	"PATCH /api/groups/{id}/announcements/{announcementId}":  mWrite,

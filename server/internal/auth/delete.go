@@ -206,6 +206,13 @@ var userTables = []UserTable{
 	{Name: "safety_warnings", Columns: []string{"user_id", "created_by"},
 		Statements: []string{`DELETE FROM safety_warnings WHERE user_id = ?1`, `UPDATE safety_warnings SET created_by = NULL WHERE created_by = ?1`},
 		PreviewKey: "warnings", Count: `SELECT COUNT(*) FROM safety_warnings WHERE user_id = ?1`, Export: ExportRows, Restore: RestoreKeep},
+	// The inactive account policy (#341, migration 088): the account's durable
+	// last activity and the policy's state for it. This server's bookkeeping:
+	// never exported, a restore keeps them.
+	{Name: "account_activity", Columns: []string{"user_id"}, Statements: []string{`DELETE FROM account_activity WHERE user_id = ?1`},
+		Export: ExportSkip, ExportReason: "this server's record of the account's last activity", Restore: RestoreKeep},
+	{Name: "inactivity_marks", Columns: []string{"user_id"}, Statements: []string{`DELETE FROM inactivity_marks WHERE user_id = ?1`},
+		Export: ExportSkip, ExportReason: "the inactive account policy's state for the account", Restore: RestoreKeep},
 	// Two-factor data and pending one-time-code challenges: secrets, never exported.
 	{Name: "mfa_totp", Columns: []string{"user_id"}, Statements: []string{`DELETE FROM mfa_totp WHERE user_id = ?1`},
 		Export: ExportSkip, ExportReason: skipSecurity, Restore: RestoreKeep},
@@ -256,6 +263,9 @@ var keptTables = []UserTable{
 		Export: ExportSkip, ExportReason: "moderation records of this server", Restore: RestoreKeep},
 	{Name: "hidden_content", Columns: []string{"created_by"}, Statements: []string{`UPDATE hidden_content SET created_by = NULL WHERE created_by = ?1`},
 		Export: ExportSkip, ExportReason: "moderation records of this server", Restore: RestoreKeep},
+	// The inactive account policy (#341): who last changed it becomes nobody.
+	{Name: "inactivity_policy", Columns: []string{"updated_by"}, Statements: []string{`UPDATE inactivity_policy SET updated_by = NULL WHERE updated_by = ?1`},
+		Export: ExportSkip, ExportReason: "instance settings", Restore: RestoreKeep},
 	// The update log (#153, #155) keeps its rows; who asked becomes nobody.
 	{Name: "update_attempts", Columns: []string{"actor_id"}, Statements: []string{`UPDATE update_attempts SET actor_id = NULL WHERE actor_id = ?1`},
 		Export: ExportSkip, ExportReason: "server log", Restore: RestoreKeep},
@@ -332,6 +342,20 @@ func DeletionPreview(ctx context.Context, sqlDB *sql.DB, id int64) (Preview, err
 	return p, nil
 }
 
+// DeleteOptions change who the audit row of a deletion names, and may refuse
+// the deletion inside its transaction. The zero value is an administrator's
+// or the user's own deletion (DeleteUser).
+type DeleteOptions struct {
+	// Action replaces the audit action (user_deleted / account_deleted), and
+	// ActorName labels a system actor (actorID 0), such as the inactive
+	// account policy (#341).
+	Action, ActorName string
+	// Guard runs first inside the deletion's transaction; an error rolls the
+	// deletion back and is returned (the policy checks again that the account
+	// is still due).
+	Guard func(ctx context.Context, tx *sql.Tx) error
+}
+
 // DeleteUser removes the user and everything personal in ONE transaction
 // whose first statement is the guarded delete of the users row (the last
 // active administrator cannot go: ErrLastAdmin, nothing deleted). Every
@@ -340,6 +364,12 @@ func DeletionPreview(ctx context.Context, sqlDB *sql.DB, id int64) (Preview, err
 // with the user's name replaced by "deleted user #<id>". actorID == id is a
 // self-deletion (action account_deleted).
 func (u *Users) DeleteUser(ctx context.Context, actorID, id int64, dataDir string) error {
+	return u.DeleteUserWith(ctx, actorID, id, dataDir, DeleteOptions{})
+}
+
+// DeleteUserWith is DeleteUser with options (the same transaction, registry
+// and guards).
+func (u *Users) DeleteUserWith(ctx context.Context, actorID, id int64, dataDir string, o DeleteOptions) error {
 	u.mu.Lock()
 	defer u.mu.Unlock()
 	tx, err := u.DB.BeginTx(ctx, nil)
@@ -347,6 +377,11 @@ func (u *Users) DeleteUser(ctx context.Context, actorID, id int64, dataDir strin
 		return fmt.Errorf("begin delete user: %w", err)
 	}
 	defer tx.Rollback()
+	if o.Guard != nil {
+		if err := o.Guard(ctx, tx); err != nil {
+			return err
+		}
+	}
 	// A disabled administrator is not counted as one, so removing them never
 	// endangers the rule; everybody else may go as long as an active admin stays.
 	res, err := tx.ExecContext(ctx, `
@@ -375,7 +410,10 @@ func (u *Users) DeleteUser(ctx context.Context, actorID, id int64, dataDir strin
 	if actorID == id {
 		action = "account_deleted"
 	}
-	if err := Audit(ctx, tx, AuditEvent{Action: action, ActorID: actorID, TargetID: &id}); err != nil {
+	if o.Action != "" {
+		action = o.Action
+	}
+	if err := Audit(ctx, tx, AuditEvent{Action: action, ActorID: actorID, ActorName: o.ActorName, TargetID: &id}); err != nil {
 		return err
 	}
 	gone := "deleted user #" + strconv.FormatInt(id, 10)

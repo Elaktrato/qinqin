@@ -248,6 +248,10 @@
 		"access": "admin-signed-in"
 	},
 	{
+		"pattern": "GET /api/admin/inactivity",
+		"access": "admin"
+	},
+	{
 		"pattern": "GET /api/admin/invites",
 		"access": "admin"
 	},
@@ -912,6 +916,10 @@
 		"access": "admin-signed-in"
 	},
 	{
+		"pattern": "POST /api/admin/inactivity/preview",
+		"access": "admin"
+	},
+	{
 		"pattern": "POST /api/admin/invites",
 		"access": "admin"
 	},
@@ -1304,6 +1312,10 @@
 		"access": "admin"
 	},
 	{
+		"pattern": "PUT /api/admin/inactivity",
+		"access": "admin"
+	},
+	{
 		"pattern": "PUT /api/admin/maintenance",
 		"access": "admin"
 	},
@@ -1317,6 +1329,10 @@
 	},
 	{
 		"pattern": "PUT /api/admin/settings/smtp",
+		"access": "admin"
+	},
+	{
+		"pattern": "PUT /api/admin/users/{id}/inactivity-exempt",
 		"access": "admin"
 	},
 	{

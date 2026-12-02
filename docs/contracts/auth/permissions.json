@@ -386,6 +386,12 @@
 			"owner": "admin"
 		},
 		{
+			"pattern": "GET /api/admin/inactivity",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
 			"pattern": "GET /api/admin/invites",
 			"access": "admin",
 			"token": null,
@@ -1527,6 +1533,12 @@
 			"owner": "admin"
 		},
 		{
+			"pattern": "POST /api/admin/inactivity/preview",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
 			"pattern": "POST /api/admin/invites",
 			"access": "admin",
 			"token": null,
@@ -2146,6 +2158,12 @@
 			"owner": "admin"
 		},
 		{
+			"pattern": "PUT /api/admin/inactivity",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
 			"pattern": "PUT /api/admin/maintenance",
 			"access": "admin",
 			"token": null,
@@ -2165,6 +2183,12 @@
 		},
 		{
 			"pattern": "PUT /api/admin/settings/smtp",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "PUT /api/admin/users/{id}/inactivity-exempt",
 			"access": "admin",
 			"token": null,
 			"owner": "admin"

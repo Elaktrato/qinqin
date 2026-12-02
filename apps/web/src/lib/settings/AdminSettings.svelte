@@ -8,6 +8,7 @@
 	import AnnouncementsAdmin from '$lib/admin/AnnouncementsAdmin.svelte';
 	import ReportsQueue from '$lib/safety/ReportsQueue.svelte';
 	import HealthAdmin from '$lib/admin/HealthAdmin.svelte';
+	import InactivityAdmin from '$lib/admin/InactivityAdmin.svelte';
 	import InvitesAdmin from '$lib/admin/InvitesAdmin.svelte';
 	import MaintenanceAdmin from '$lib/admin/MaintenanceAdmin.svelte';
 	import RegistrationsAdmin from '$lib/admin/RegistrationsAdmin.svelte';
@@ -60,6 +61,8 @@
 	<RegistrationsAdmin oncount={(n) => (waiting = n)} />
 {:else if section === 'email'}
 	<EmailAdmin />
+{:else if section === 'inactivity'}
+	<InactivityAdmin />
 {:else if section === 'backup'}
 	<ServerBackup />
 	<OffsiteBackup />

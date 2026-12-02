@@ -1,0 +1,19 @@
+{
+  "_doc": "The inactive account policy's drafts (#341): valid (rule null) or the first rule they break, in this order: warn_range (warnMonths 1-120), disable_range (0 = off, else 1-120), delete_range (0 = off, else 1-120), no_action (disable and delete both off), order (each later step after the one before: warn < disable < delete), groups (at most 100 exempt groups, positive and different; the server also refuses a group that does not exist). Go: server/internal/inactivity/contract_test.go replays Validate. Web: apps/web/src/lib/admin/inactivityView.test.ts replays the form's check.",
+  "cases": [
+    {"name": "the suggested timeline", "policy": {"warnMonths": 11, "disableMonths": 0, "deleteMonths": 12, "exemptGroups": []}, "rule": null},
+    {"name": "warn, disable, delete", "policy": {"warnMonths": 11, "disableMonths": 12, "deleteMonths": 13, "exemptGroups": [2, 5]}, "rule": null},
+    {"name": "warn and disable only", "policy": {"warnMonths": 6, "disableMonths": 7, "deleteMonths": 0, "exemptGroups": []}, "rule": null},
+    {"name": "the longest timeline", "policy": {"warnMonths": 118, "disableMonths": 119, "deleteMonths": 120, "exemptGroups": []}, "rule": null},
+    {"name": "no warning", "policy": {"warnMonths": 0, "disableMonths": 0, "deleteMonths": 12, "exemptGroups": []}, "rule": "warn_range"},
+    {"name": "a warning after ten years", "policy": {"warnMonths": 121, "disableMonths": 0, "deleteMonths": 0, "exemptGroups": []}, "rule": "warn_range"},
+    {"name": "a negative disable step", "policy": {"warnMonths": 11, "disableMonths": -1, "deleteMonths": 12, "exemptGroups": []}, "rule": "disable_range"},
+    {"name": "deletion after ten years", "policy": {"warnMonths": 11, "disableMonths": 0, "deleteMonths": 121, "exemptGroups": []}, "rule": "delete_range"},
+    {"name": "only a warning", "policy": {"warnMonths": 11, "disableMonths": 0, "deleteMonths": 0, "exemptGroups": []}, "rule": "no_action"},
+    {"name": "deletion with the warning", "policy": {"warnMonths": 11, "disableMonths": 0, "deleteMonths": 11, "exemptGroups": []}, "rule": "order"},
+    {"name": "disabling before the warning", "policy": {"warnMonths": 11, "disableMonths": 10, "deleteMonths": 0, "exemptGroups": []}, "rule": "order"},
+    {"name": "deletion before disabling", "policy": {"warnMonths": 11, "disableMonths": 13, "deleteMonths": 12, "exemptGroups": []}, "rule": "order"},
+    {"name": "a group twice", "policy": {"warnMonths": 11, "disableMonths": 0, "deleteMonths": 12, "exemptGroups": [3, 3]}, "rule": "groups"},
+    {"name": "group 0", "policy": {"warnMonths": 11, "disableMonths": 0, "deleteMonths": 12, "exemptGroups": [0]}, "rule": "groups"}
+  ]
+}

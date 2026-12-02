@@ -130,6 +130,19 @@ daily limits and card kinds, the daily goal).
   not chosen gets the group's default and keeps it; one who chose keeps theirs.
 - Deleting a group deletes its defaults; the server backup holds them.
 
+## Inactive accounts (Admin → Inactive accounts)
+
+Accounts that are not used for a long time can be warned by email, then disabled and/or deleted with all their data (#341). **Off by default.** The suggested timeline is a warning at 11 months and deletion at 12.
+
+- **Use** is a sign-in or any synced activity (every request the app or a script makes with a session or an access token). Using the account starts the count again, also after a warning.
+- **Steps**: the warning always comes first; then disabling, deleting, or both, each after its own number of months (1 to 120, each later than the one before).
+- **The warning** is one email to the confirmed address with the date of each next step and a link to the sign-in page. Every step waits for the date the email named, so a person always gets the full notice, also when you switch the policy on late or shorten it. When disabled, a person gets a second email naming the deletion date. Deleting is the normal account deletion (everything the deletion preview lists). Emails count against the server's hourly mail limit; a warning that could not be sent is tried again, and nothing happens until one went out.
+- **Without a confirmed address** (or without a mail server, or with email addresses off) nobody can be warned: such accounts are **disabled, never deleted**, and never sooner after you switch the policy on than a warning's notice.
+- **Never touched**: administrators (also disabled ones), group admins, accounts you disabled yourself, accounts you mark as exempt, members of groups you choose, and (optional, on by default) accounts with an active access token.
+- **Preview first**: the page shows who would be warned, disabled or deleted, and when, before it lets you switch the policy on; switching on asks for your password and second step (or a passkey), like the bulk actions. Mark accounts as exempt from the preview's list.
+- A disabled account cannot sign in: re-enable it under Users, which starts its count again.
+- The policy runs every hour. Every step is in the audit log ("System sent a warning about the unused account", and so on); the email address and the dates are not.
+
 ## Users (Admin → Users)
 
 - **Create user**: username, an optional email, a temporary password (**Generate** makes one) and the **Administrator** box. The new user must choose their own password at the first sign-in; their session can do nothing else until then. Ticking Administrator asks for your own password as well.

@@ -87,6 +87,13 @@ const ACTION_TEXT: Record<string, MessageKey> = {
 	bulk_password_change_forced: 'admin.audit.action.bulkPasswordChangeForced',
 	bulk_signed_out: 'admin.audit.action.bulkSignedOut',
 	password_expired: 'admin.audit.action.passwordExpired',
+	inactive_warned: 'admin.audit.action.inactiveWarned',
+	inactive_notified: 'admin.audit.action.inactiveNotified',
+	inactive_cleared: 'admin.audit.action.inactiveCleared',
+	inactive_disabled: 'admin.audit.action.inactiveDisabled',
+	inactive_deleted: 'admin.audit.action.inactiveDeleted',
+	inactivity_policy_changed: 'admin.audit.action.inactivityPolicyChanged',
+	inactivity_exempt_set: 'admin.audit.action.inactivityExemptSet',
 	maintenance_started: 'admin.audit.action.maintenanceStarted',
 	maintenance_updated: 'admin.audit.action.maintenanceUpdated',
 	maintenance_ended: 'admin.audit.action.maintenanceEnded'
