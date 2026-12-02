@@ -30,6 +30,12 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   group and its group admins, never the member list; group admins never see anyone's study data. Every change is in
   the audit log; deleting an account ends its memberships; a personal backup lists your groups for information.
   Groups are the base for the permissions, defaults and classes that follow.
+- **Permissions per group** (#319, Settings → Admin → Groups): per group, allow or deny uploading your own books and
+  texts, AI features with your own key, changing the interface language and changing the theme (the reading and
+  accessibility settings always stay free), with server defaults for everyone else. In several groups, any group's
+  allow is enough unless another group denies; group admins can only turn things off for their group. The server
+  enforces every permission (`403 permission_denied`); the app hides what is not allowed and says why. Every change
+  is audited.
 
 - **Scheduled off-site backups** (#233, Settings → Admin → Backup): the whole server is backed up daily or weekly at a
   set time to S3-compatible storage (AWS, Backblaze B2, MinIO, Hetzner…), a WebDAV folder (Nextcloud, ownCloud) or a
