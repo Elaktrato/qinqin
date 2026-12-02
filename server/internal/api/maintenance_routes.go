@@ -339,4 +339,19 @@ var maintenanceClasses = map[string]maintClass{
 	"PUT /api/admin/groups/{id}/permissions": mWrite,
 	"GET /api/groups/{id}/permissions":       mRead,
 	"PUT /api/groups/{id}/permissions":       mWrite,
+	// Announcements (#320): reads pass; creating, changing, deleting and dismissing wait.
+	"GET /api/announcements":                                 mRead,
+	"GET /api/announcements/public":                          mRead,
+	"POST /api/announcements/{id}/dismiss":                   mWrite,
+	"GET /api/admin/announcements":                           mRead,
+	"POST /api/admin/announcements":                          mWrite,
+	"PATCH /api/admin/announcements/{id}":                    mWrite,
+	"DELETE /api/admin/announcements/{id}":                   mWrite,
+	"GET /api/groups/{id}/announcements":                     mRead,
+	"POST /api/groups/{id}/announcements":                    mWrite,
+	"PATCH /api/groups/{id}/announcements/{announcementId}":  mWrite,
+	"DELETE /api/groups/{id}/announcements/{announcementId}": mWrite,
+	// Bulk actions (#316): the preview only counts; the action waits.
+	"POST /api/admin/users/bulk/preview": mRead, // counts the accounts a bulk action would reach
+	"POST /api/admin/users/bulk":         mWrite,
 }

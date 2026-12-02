@@ -56,6 +56,7 @@ export const API_ERROR_KEYS: Readonly<Record<string, MessageKey>> = {
 	group_name_taken: 'apiError.groupNameTaken',
 	group_locked: 'apiError.groupLocked',
 	last_group_admin: 'apiError.lastGroupAdmin',
+	announcement_limit: 'apiError.announcementLimit',
 	permission_denied: 'apiError.permissionDenied',
 	invalid_request: 'apiError.invalidRequest',
 	token_invalid: 'apiError.tokenInvalid',
@@ -63,6 +64,7 @@ export const API_ERROR_KEYS: Readonly<Record<string, MessageKey>> = {
 	password_required: 'apiError.passwordRequired',
 	invalid_invite: 'apiError.invalidInvite',
 	invalid_setting: 'apiError.invalidSetting',
+	invalid_selection: 'apiError.invalidSelection',
 	account_disabled: 'apiError.accountDisabled',
 	password_change_required: 'apiError.passwordChangeRequired',
 	mfa_enrollment_required: 'apiError.mfaEnrollmentRequired',
@@ -217,6 +219,11 @@ export function errorText(err: unknown, fallback: string): string {
 	if (err instanceof UserError) return t(err.key, err.args);
 	if (err instanceof ShownError) return err.text;
 	const code = err instanceof ApiError ? err.code : undefined;
+	// #316: a refused password that only failed the server-side common-password check says so.
+	if (code === 'weak_password') {
+		const rules = (err as ApiError).body?.rules;
+		if (Array.isArray(rules) && rules.length === 1 && rules[0] === 'notCommon') return t('apiError.weakPasswordCommon');
+	}
 	return code !== undefined && Object.hasOwn(API_ERROR_KEYS, code) ? t(API_ERROR_KEYS[code]) : fallback;
 }
 

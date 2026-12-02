@@ -15,7 +15,7 @@ func (e *mailEnv) sessionCount(t *testing.T, user string) int {
 
 func (e *mailEnv) loginAs(t *testing.T, user string) (int, map[string]any) {
 	t.Helper()
-	return loginRaw(t, e.ts.URL, user, "secret-pass-"+user)
+	return loginRaw(t, e.ts.URL, user, "Secret-pass-1-"+user)
 }
 
 func (e *mailEnv) mfaStep(t *testing.T, challenge, method, code string) (int, map[string]any) {
@@ -31,7 +31,7 @@ func (e *mailEnv) mfaStep(t *testing.T, challenge, method, code string) (int, ma
 func (e *mailEnv) totpUser(t *testing.T) (secret string, recovery []string) {
 	t.Helper()
 	bob := registerUser(t, e.ts.URL, "bobby", e.owner)
-	secret, recovery = e.enrolTOTP(t, bob, "secret-pass-bobby")
+	secret, recovery = e.enrolTOTP(t, bob, "Secret-pass-1-bobby")
 	e.clk.advance(30 * time.Second)
 	return
 }
@@ -154,7 +154,7 @@ func TestEmailMethodSecondStep(t *testing.T) {
 	setAuthSetting(t, e.db, "email_policy", "optional")
 	bob := registerUser(t, e.ts.URL, "bobby", e.owner)
 	e.db.Exec(`UPDATE users SET email = 'bob@example.org', email_norm = 'bob@example.org', email_verified_at = 't' WHERE username = 'bobby'`)
-	if r := doJSON(t, "POST", e.ts.URL, "/api/account/mfa/email", bob, map[string]any{"enabled": true, "password": "secret-pass-bobby"}); r.StatusCode != 200 {
+	if r := doJSON(t, "POST", e.ts.URL, "/api/account/mfa/email", bob, map[string]any{"enabled": true, "password": "Secret-pass-1-bobby"}); r.StatusCode != 200 {
 		t.Fatal(r.StatusCode)
 	}
 	_, body := e.loginAs(t, "bobby")
@@ -243,9 +243,9 @@ func TestEnablingEnforcementLeavesLiveSessionsUnlessAsked(t *testing.T) {
 	if r := doJSON(t, "GET", e.ts.URL, "/api/workspaces", bob, nil); r.StatusCode != 200 {
 		t.Errorf("a live session was cut: %d", r.StatusCode)
 	}
-	doJSON(t, "PATCH", e.ts.URL, "/api/admin/settings/auth", e.owner, map[string]any{"mfaEnforced": false, "currentPassword": "secret-pass-owner"})
+	doJSON(t, "PATCH", e.ts.URL, "/api/admin/settings/auth", e.owner, map[string]any{"mfaEnforced": false, "currentPassword": "Secret-pass-1-owner"})
 	var v struct{ MFAEnforced, MFAEnforcedEffective bool }
-	r := doJSON(t, "PATCH", e.ts.URL, "/api/admin/settings/auth", e.owner, map[string]any{"mfaEnforced": true, "signOutOthers": true, "currentPassword": "secret-pass-owner"})
+	r := doJSON(t, "PATCH", e.ts.URL, "/api/admin/settings/auth", e.owner, map[string]any{"mfaEnforced": true, "signOutOthers": true, "currentPassword": "Secret-pass-1-owner"})
 	decodeJSON(t, r, &v)
 	if r.StatusCode != 200 || !v.MFAEnforced || !v.MFAEnforcedEffective {
 		t.Fatalf("patch = %d %+v", r.StatusCode, v)
@@ -279,10 +279,10 @@ func TestResetOfATOTPUserStillAsksForTheSecondStep(t *testing.T) {
 	e := newMailEnv(t, mailOpts{configure: true})
 	secret, _ := e.totpUser(t)
 	var rl struct{ Path string }
-	r := doJSON(t, "POST", e.ts.URL, "/api/admin/users/"+userIDOf(t, e, "bobby")+"/reset-link", e.owner, map[string]any{"currentPassword": "secret-pass-owner"})
+	r := doJSON(t, "POST", e.ts.URL, "/api/admin/users/"+userIDOf(t, e, "bobby")+"/reset-link", e.owner, map[string]any{"currentPassword": "Secret-pass-1-owner"})
 	decodeJSON(t, r, &rl)
 	token := strings.TrimPrefix(rl.Path, "/reset#t=")
-	r = doJSON(t, "POST", e.ts.URL, "/api/auth/reset", "", map[string]any{"token": token, "password": "a-brand-new-password"})
+	r = doJSON(t, "POST", e.ts.URL, "/api/auth/reset", "", map[string]any{"token": token, "password": "A-brand-new-password1"})
 	var body map[string]any
 	decodeJSON(t, r, &body)
 	if r.StatusCode != 200 || body["status"] != "mfa_required" || body["token"] != nil {
@@ -335,13 +335,13 @@ func TestDeleteAccountNeedsACodeForTOTPUsers(t *testing.T) {
 	_, ok := e.mfaStep(t, body["challenge"].(string), "totp", e.code(secret, 0))
 	bob := ok["token"].(string)
 	var eb errBody
-	r := doJSON(t, "DELETE", e.ts.URL, "/api/account", bob, map[string]any{"password": "secret-pass-bobby", "confirm": "bobby"})
+	r := doJSON(t, "DELETE", e.ts.URL, "/api/account", bob, map[string]any{"password": "Secret-pass-1-bobby", "confirm": "bobby"})
 	decodeJSON(t, r, &eb)
 	if r.StatusCode != 403 || eb.Error != "code_invalid" {
 		t.Fatalf("without a code = %d %s", r.StatusCode, eb.Error)
 	}
 	e.clk.advance(30 * time.Second)
-	r = doJSON(t, "DELETE", e.ts.URL, "/api/account", bob, map[string]any{"password": "secret-pass-bobby", "confirm": "bobby", "code": e.code(secret, 0)})
+	r = doJSON(t, "DELETE", e.ts.URL, "/api/account", bob, map[string]any{"password": "Secret-pass-1-bobby", "confirm": "bobby", "code": e.code(secret, 0)})
 	if r.StatusCode != 204 {
 		t.Fatalf("with a code = %d", r.StatusCode)
 	}

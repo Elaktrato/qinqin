@@ -307,10 +307,10 @@ func pinRest(t *testing.T) []string {
 	p := &pinScript{t: t, url: ts.URL}
 	p.section("auth options and registration")
 	p.do("options before any user", "GET", "/api/auth/options", "", "")
-	p.do("register before any user", "POST", "/api/auth/register", "", `{"username":"first","password":"secret-pass-first"}`)
+	p.do("register before any user", "POST", "/api/auth/register", "", `{"username":"first","password":"Secret-pass-1-first"}`)
 	admin := registerUser(t, ts.URL, "admin", "")
 	p.do("options", "GET", "/api/auth/options", "", "")
-	p.do("register while closed", "POST", "/api/auth/register", "", `{"username":"zed","password":"secret-pass-zed"}`)
+	p.do("register while closed", "POST", "/api/auth/register", "", `{"username":"zed","password":"Secret-pass-1-zed"}`)
 	bob := registerUser(t, ts.URL, "bob", admin)
 
 	p.section("audit")

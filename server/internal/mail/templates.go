@@ -25,6 +25,14 @@ const (
 	// KindOffsiteFailed tells the administrators a scheduled off-site
 	// backup failed (#233).
 	KindOffsiteFailed Kind = "offsite_failed"
+	// An administrator required a new password at the next sign-in, or
+	// signed the person out everywhere (#316, bulk actions).
+	KindPasswordChangeRequired Kind = "password_change_required"
+	KindSignedOut              Kind = "signed_out"
+	KindSignedOutTokens        Kind = "signed_out_tokens" // signed out, and the access tokens revoked
+	// KindAnnouncement is an administrator's announcement sent by email
+	// (#320): the subject names only the site, the body carries the text.
+	KindAnnouncement Kind = "announcement"
 )
 
 // The mail catalogue (docs/contracts/i18n/): one flat JSON file per
@@ -103,10 +111,14 @@ type TemplateData struct {
 	// link and the one-click unsubscribe link.
 	Lines       string
 	Unsubscribe string
+
+	// An announcement (#320): its title and plain text, in the body only.
+	Title string
+	Text  string
 }
 
 func (d TemplateData) args() map[string]any {
-	return map[string]any{"site": d.Site, "link": d.Link, "code": d.Code, "minutes": d.Minutes, "hours": d.Hours, "lines": d.Lines, "unsubscribe": d.Unsubscribe}
+	return map[string]any{"site": d.Site, "link": d.Link, "code": d.Code, "minutes": d.Minutes, "hours": d.Hours, "lines": d.Lines, "unsubscribe": d.Unsubscribe, "title": d.Title, "text": d.Text}
 }
 
 func lookup(lang, key string) (string, bool) {

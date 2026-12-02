@@ -11,37 +11,10 @@ import (
 	"qinqin/internal/dbtest"
 )
 
-func TestCheckPassword(t *testing.T) {
-	cases := []struct {
-		name, user, pw string
-		weak           bool
-	}{
-		{"9 runes", "alice", "123456789", true},
-		{"10 runes", "alice", "1234567890", false},
-		{"10 multibyte runes", "alice", "ääääääääää", false},
-		{"256 runes", "alice", strings.Repeat("a", 256), false},
-		{"257 runes", "alice", strings.Repeat("a", 257), true},
-		{"empty", "alice", "", true},
-		{"equals username other case", "Alice-Wonder", "alice-wonder", true},
-		{"equals username exactly", "alicealice", "alicealice", true},
-		{"contains username is fine", "alice", "alice-is-here-1", false},
-		{"no composition rules", "alice", "aaaaaaaaaaaa", false},
-	}
-	for _, c := range cases {
-		err := auth.CheckPassword(c.user, c.pw)
-		if got := errors.Is(err, auth.ErrWeakPassword); got != c.weak {
-			t.Errorf("%s: err = %v, weak = %v, want %v", c.name, err, got, c.weak)
-		}
-		if c.weak && auth.PolicyReason(err) == "" {
-			t.Errorf("%s: no reason", c.name)
-		}
-	}
-}
-
 func TestCheckNewUsername(t *testing.T) {
 	sqlDB := dbtest.Open(t)
 	ctx := context.Background()
-	if _, err := auth.CreateUser(ctx, sqlDB, "alice", "secret-pass-1", false); err != nil {
+	if _, err := auth.CreateUser(ctx, sqlDB, "alice", "Secret-pass-1-1", false); err != nil {
 		t.Fatal(err)
 	}
 	cases := []struct {
@@ -90,7 +63,7 @@ func TestConcurrentCreateUserCaseVariants(t *testing.T) {
 		res := make(chan error, 2)
 		for _, n := range names {
 			go func() {
-				_, err := auth.CreateUser(context.Background(), sqlDB, n, "secret-pass-1", false)
+				_, err := auth.CreateUser(context.Background(), sqlDB, n, "Secret-pass-1-1", false)
 				res <- err
 			}()
 		}

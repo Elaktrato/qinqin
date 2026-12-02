@@ -96,7 +96,7 @@ func TestInterfaceLanguageGateAndIsolation(t *testing.T) {
 	ts, sqlDB := newLooseServer(t)
 	alice := registerUser(t, ts.URL, "alice", "")
 	bob := registerUser(t, ts.URL, "bob", alice)
-	st, c, _, _ := createTok(t, ts.URL, alice, tokenBody("n", "write", 30, nil, "secret-pass-alice"))
+	st, c, _, _ := createTok(t, ts.URL, alice, tokenBody("n", "write", 30, nil, "Secret-pass-1-alice"))
 	if st != 201 {
 		t.Fatal(st)
 	}

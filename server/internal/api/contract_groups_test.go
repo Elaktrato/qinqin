@@ -68,7 +68,7 @@ func newRolesWorld(t *testing.T, locked bool) rolesWorld {
 		t.Helper()
 		b := map[string]any{"role": role}
 		if role == "groupAdmin" {
-			b["currentPassword"] = "secret-pass-sadmin"
+			b["currentPassword"] = "Secret-pass-1-sadmin"
 		}
 		if st, body := callJSON(t, ts, "PUT", "/api/admin/groups/"+g+"/members/"+itoa(userID(t, sqlDB, name)), sa, b); st != 201 {
 			t.Fatalf("put %s: %d %v", name, st, body)
@@ -158,7 +158,7 @@ func TestGroupReauthContract(t *testing.T) {
 		w := newRolesWorld(t, false)
 		sa := w.tokens["serverAdmin"]
 		if c.Current["allowNewAccounts"] == true {
-			callJSON(t, w.ts, "PATCH", w.path("/api/admin/groups/{group}"), sa, map[string]any{"allowNewAccounts": true, "currentPassword": "secret-pass-sadmin"})
+			callJSON(t, w.ts, "PATCH", w.path("/api/admin/groups/{group}"), sa, map[string]any{"allowNewAccounts": true, "currentPassword": "Secret-pass-1-sadmin"})
 		}
 		st, body := callJSON(t, w.ts, "PATCH", w.path("/api/admin/groups/{group}"), sa, c.Patch)
 		asked := st == 422 && body.(map[string]any)["error"] == "password_required"
@@ -246,7 +246,7 @@ func TestGroupAnswersContract(t *testing.T) {
 			return callJSON(t, ts, "POST", "/api/admin/groups", sa, map[string]any{"name": "class 3b"})
 		},
 		"admin_set_member": func() (int, any) {
-			return callJSON(t, ts, "PUT", "/api/admin/groups/"+groupID2+"/members/"+w.vars["groupAdmin2"], sa, map[string]any{"role": "groupAdmin", "currentPassword": "secret-pass-sadmin"})
+			return callJSON(t, ts, "PUT", "/api/admin/groups/"+groupID2+"/members/"+w.vars["groupAdmin2"], sa, map[string]any{"role": "groupAdmin", "currentPassword": "Secret-pass-1-sadmin"})
 		},
 		"leave_last_group_admin": func() (int, any) {
 			return callJSON(t, ts, "POST", "/api/groups/"+groupID2+"/leave", w.tokens["gadmin2"], nil)
@@ -257,7 +257,7 @@ func TestGroupAnswersContract(t *testing.T) {
 			return callJSON(t, ts, "GET", "/api/admin/users/"+w.vars["groupAdmin2"]+"/groups", sa, nil)
 		},
 		"admin_delete": func() (int, any) {
-			return callJSON(t, ts, "DELETE", "/api/admin/groups/"+groupID2, sa, map[string]any{"confirm": "Book club", "currentPassword": "secret-pass-sadmin"})
+			return callJSON(t, ts, "DELETE", "/api/admin/groups/"+groupID2, sa, map[string]any{"confirm": "Book club", "currentPassword": "Secret-pass-1-sadmin"})
 		},
 	}
 	order := []string{"my_groups", "view", "create_invite", "invites", "join_check", "join", "join_invalid", "members", "add_member",

@@ -34,6 +34,10 @@
 			"class": "allow"
 		},
 		{
+			"pattern": "DELETE /api/admin/announcements/{id}",
+			"class": "write"
+		},
+		{
 			"pattern": "DELETE /api/admin/dictionaries/{id}",
 			"class": "write"
 		},
@@ -111,6 +115,10 @@
 		},
 		{
 			"pattern": "DELETE /api/events/lookups",
+			"class": "write"
+		},
+		{
+			"pattern": "DELETE /api/groups/{id}/announcements/{announcementId}",
 			"class": "write"
 		},
 		{
@@ -195,6 +203,10 @@
 		},
 		{
 			"pattern": "GET /api/account/tokens",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/admin/announcements",
 			"class": "read"
 		},
 		{
@@ -299,6 +311,14 @@
 		},
 		{
 			"pattern": "GET /api/ai/status",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/announcements",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/announcements/public",
 			"class": "read"
 		},
 		{
@@ -423,6 +443,10 @@
 		},
 		{
 			"pattern": "GET /api/groups/{id}",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/groups/{id}/announcements",
 			"class": "read"
 		},
 		{
@@ -698,6 +722,10 @@
 			"class": "write"
 		},
 		{
+			"pattern": "PATCH /api/admin/announcements/{id}",
+			"class": "write"
+		},
+		{
 			"pattern": "PATCH /api/admin/groups/{id}",
 			"class": "write"
 		},
@@ -719,6 +747,10 @@
 		},
 		{
 			"pattern": "PATCH /api/groups/{id}",
+			"class": "write"
+		},
+		{
+			"pattern": "PATCH /api/groups/{id}/announcements/{announcementId}",
 			"class": "write"
 		},
 		{
@@ -798,6 +830,10 @@
 			"class": "write"
 		},
 		{
+			"pattern": "POST /api/admin/announcements",
+			"class": "write"
+		},
+		{
 			"pattern": "POST /api/admin/backup",
 			"class": "allow"
 		},
@@ -874,6 +910,14 @@
 			"class": "write"
 		},
 		{
+			"pattern": "POST /api/admin/users/bulk",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/admin/users/bulk/preview",
+			"class": "read"
+		},
+		{
 			"pattern": "POST /api/admin/users/{id}/mfa/reset",
 			"class": "write"
 		},
@@ -895,6 +939,10 @@
 		},
 		{
 			"pattern": "POST /api/ai/speech",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/announcements/{id}/dismiss",
 			"class": "write"
 		},
 		{
@@ -1011,6 +1059,10 @@
 		},
 		{
 			"pattern": "POST /api/groups/{id}/accept",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/groups/{id}/announcements",
 			"class": "write"
 		},
 		{

@@ -33,6 +33,7 @@ var queryPOSTs = map[string]bool{
 	"POST /api/segment":                    true,
 	"POST /api/library/read-next":          true,
 	"POST /api/audio/resolve":              true,
+	"POST /api/admin/users/bulk/preview":   true,
 }
 
 func TestEveryRouteHasAMaintenanceClass(t *testing.T) {

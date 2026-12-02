@@ -117,8 +117,7 @@ func (s *server) handleReset(w http.ResponseWriter, r *http.Request) {
 		writeInternal(w, r)
 		return
 	}
-	if err := auth.CheckPassword(username, req.Password); err != nil {
-		writeError(w, http.StatusUnprocessableEntity, "weak_password", auth.PolicyReason(err))
+	if !s.checkNewPassword(w, r, username, req.Password) {
 		return
 	}
 	var digest string

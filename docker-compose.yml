@@ -45,6 +45,9 @@
 #                    or `qinqin secret rotate` (docs/wiki/Admin-secrets.md).
 #   QINQIN_TOKEN_DAYS       default lifetime of a personal access token (90).
 #   QINQIN_TOKEN_MAX_DAYS   longest lifetime of an access token (365; lower only).
+#   QINQIN_COMMON_PASSWORDS_FILE  optional common-password list for the password
+#                    policy, a path inside the container (e.g. a file you put in the
+#                    data volume: /data/common-passwords.txt.gz). None ships with qinqin.
 #   QINQIN_AI_PROVIDERS     comma list of the AI providers users may choose:
 #                    anthropic, openai, gemini, deepseek, mistral, xai, groq,
 #                    openrouter and "custom" (admin-registered endpoints).
@@ -143,6 +146,7 @@ services:
       QINQIN_SECRET_PREVIOUS: ${QINQIN_SECRET_PREVIOUS:-}
       QINQIN_TOKEN_DAYS: ${QINQIN_TOKEN_DAYS:-}
       QINQIN_TOKEN_MAX_DAYS: ${QINQIN_TOKEN_MAX_DAYS:-}
+      QINQIN_COMMON_PASSWORDS_FILE: ${QINQIN_COMMON_PASSWORDS_FILE:-}
       QINQIN_AI_PROVIDERS: ${QINQIN_AI_PROVIDERS:-}
       QINQIN_AI_ALLOW_PRIVATE: ${QINQIN_AI_ALLOW_PRIVATE:-}
       QINQIN_SMTP_ALLOW_PRIVATE: ${QINQIN_SMTP_ALLOW_PRIVATE:-}

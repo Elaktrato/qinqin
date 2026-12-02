@@ -403,7 +403,7 @@ func TestAuthLimitNamedLimiter(t *testing.T) {
 // registerAs posts a registration with an optional bearer token.
 func registerAs(t *testing.T, ts *httptest.Server, xff, bearer, user string) authResp {
 	t.Helper()
-	b, _ := json.Marshal(map[string]string{"username": user, "password": "secret-pass-" + user})
+	b, _ := json.Marshal(map[string]string{"username": user, "password": "Secret-pass-1-" + user})
 	return authRaw(t, ts, "/api/auth/register", xff, bearer, bytes.NewReader(b))
 }
 
@@ -433,7 +433,7 @@ func TestAuthLimitRegisterAnonymousThrottled(t *testing.T) {
 		return auth.CreateUser(ctx, d, user, pass, admin)
 	}
 	ts, sqlDB, _ := newLimitServer(t, api.WithAuthHooks(api.AuthHooks{CreateUser: hook}))
-	if _, err := auth.CreateUser(context.Background(), sqlDB, "owner", "secret-pass-owner", true); err != nil {
+	if _, err := auth.CreateUser(context.Background(), sqlDB, "owner", "Secret-pass-1-owner", true); err != nil {
 		t.Fatal(err)
 	}
 	for i := 0; i < 10; i++ {
@@ -455,10 +455,10 @@ func TestAuthLimitRegisterAnonymousThrottled(t *testing.T) {
 
 func TestAuthLimitRegisterAdminBulkNotThrottled(t *testing.T) {
 	ts, sqlDB, _ := newLimitServer(t)
-	if _, err := auth.CreateUser(context.Background(), sqlDB, "owner", "secret-pass-owner", true); err != nil {
+	if _, err := auth.CreateUser(context.Background(), sqlDB, "owner", "Secret-pass-1-owner", true); err != nil {
 		t.Fatal(err)
 	}
-	token, err := auth.Login(context.Background(), sqlDB, "owner", "secret-pass-owner")
+	token, err := auth.Login(context.Background(), sqlDB, "owner", "Secret-pass-1-owner")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -485,7 +485,7 @@ func TestAuthLimitRegisterGateBusy(t *testing.T) {
 	p := api.DefaultAuthPolicy()
 	p.Hashes, p.HashWait = 1, 50*time.Millisecond
 	ts, sqlDB, _ := newLimitServer(t, api.WithAuthPolicy(p), api.WithAuthHooks(api.AuthHooks{Hash: hook}))
-	if _, err := auth.CreateUser(context.Background(), sqlDB, "owner", "secret-pass-owner", true); err != nil {
+	if _, err := auth.CreateUser(context.Background(), sqlDB, "owner", "Secret-pass-1-owner", true); err != nil {
 		t.Fatal(err)
 	}
 	if _, err := sqlDB.Exec(`UPDATE auth_settings SET registration = 'open'`); err != nil {
@@ -525,10 +525,10 @@ func TestAuthLimitContractFixtures(t *testing.T) {
 	}
 	h := &fastLogin{}
 	ts, sqlDB, _ := newLimitServer(t, api.WithAuthHooks(api.AuthHooks{Login: h.login}))
-	if _, err := auth.CreateUser(context.Background(), sqlDB, "owner", "secret-pass-owner", true); err != nil {
+	if _, err := auth.CreateUser(context.Background(), sqlDB, "owner", "Secret-pass-1-owner", true); err != nil {
 		t.Fatal(err)
 	}
-	token, _ := auth.Login(context.Background(), sqlDB, "owner", "secret-pass-owner")
+	token, _ := auth.Login(context.Background(), sqlDB, "owner", "Secret-pass-1-owner")
 	same := func(name string, got authResp) {
 		t.Helper()
 		f := fx[name]
@@ -589,7 +589,7 @@ func TestAuthLimitForwardedLoggedOnce(t *testing.T) {
 
 func TestAuthLimitRegisterWording(t *testing.T) {
 	ts, sqlDB, _ := newLimitServer(t)
-	if _, err := auth.CreateUser(context.Background(), sqlDB, "owner", "secret-pass-owner", true); err != nil {
+	if _, err := auth.CreateUser(context.Background(), sqlDB, "owner", "Secret-pass-1-owner", true); err != nil {
 		t.Fatal(err)
 	}
 	var last authResp
@@ -618,10 +618,10 @@ func TestAuthLimitAdminParallelCreates(t *testing.T) {
 	pol := api.DefaultAuthPolicy()
 	pol.HashWait = 60 * time.Second
 	ts, sqlDB, _ := newLimitServer(t, api.WithAuthPolicy(pol))
-	if _, err := auth.CreateUser(context.Background(), sqlDB, "owner", "secret-pass-owner", true); err != nil {
+	if _, err := auth.CreateUser(context.Background(), sqlDB, "owner", "Secret-pass-1-owner", true); err != nil {
 		t.Fatal(err)
 	}
-	token, _ := auth.Login(context.Background(), sqlDB, "owner", "secret-pass-owner")
+	token, _ := auth.Login(context.Background(), sqlDB, "owner", "Secret-pass-1-owner")
 	var wg sync.WaitGroup
 	statuses := make([]int, 20)
 	for i := 0; i < 20; i++ {

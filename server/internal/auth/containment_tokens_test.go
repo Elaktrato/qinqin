@@ -2,6 +2,7 @@ package auth_test
 
 import (
 	"context"
+	"database/sql"
 	"encoding/json"
 	"go/ast"
 	"go/parser"
@@ -95,6 +96,14 @@ func containmentPaths() []containmentPath {
 		}},
 		{"log out everywhere", func(t *testing.T, users *auth.Users, _, u int64) {
 			_, err := auth.RevokeOthersAudited(ctx, users.DB, u, 0, "all")
+			must(t, err)
+		}},
+		{"bulk password change (#316)", func(t *testing.T, users *auth.Users, admin, u int64) {
+			_, err := users.Bulk(ctx, admin, 0, auth.BulkScope{UserIDs: []int64{u}}, auth.BulkAction{RequireChange: true})
+			must(t, err)
+		}},
+		{"bulk sign-out with tokens (#316)", func(t *testing.T, users *auth.Users, admin, u int64) {
+			_, err := users.Bulk(ctx, admin, 0, auth.BulkScope{UserIDs: []int64{u}}, auth.BulkAction{SignOut: true, RevokeTokens: true})
 			must(t, err)
 		}},
 		{"account deletion", func(t *testing.T, users *auth.Users, admin, u int64) {
@@ -300,4 +309,51 @@ func tokenCount(t *testing.T, users *auth.Users, id int64) int {
 		t.Fatal(err)
 	}
 	return n
+}
+
+// #316: the bulk sign-out without the token option ends sessions, sign-in
+// challenges and pending reset links but keeps the access tokens; "sign
+// everyone else out" with two-step enforcement (RevokeAllExcept) now also
+// ends every pending sign-in and reset link and calls the revoke hook.
+func TestSignOutsWithoutTokensAndForEveryoneEndPendingSignIns(t *testing.T) {
+	ctx := context.Background()
+	setup := func(t *testing.T) (*sql.DB, *auth.Users, int64, int64) {
+		sqlDB, users := usersFixture(t)
+		admin := mkUser(t, sqlDB, "admin", true)
+		u := mkUser(t, sqlDB, "user-one", false)
+		_, _, err := auth.NewChallenge(ctx, sqlDB, auth.ChallengeMFA, &u, "", "phone")
+		must(t, err)
+		_, _, err = auth.IssueReset(ctx, sqlDB, admin, u, time.Hour)
+		must(t, err)
+		_, _, err = auth.CreateToken(ctx, sqlDB, u, req("n", "read", 30, nil))
+		must(t, err)
+		return sqlDB, users, admin, u
+	}
+	left := func(sqlDB *sql.DB, u int64) (challenges, resets, tokens int) {
+		sqlDB.QueryRow(`SELECT COUNT(*) FROM auth_challenges WHERE user_id = ?`, u).Scan(&challenges)
+		sqlDB.QueryRow(`SELECT COUNT(*) FROM password_resets WHERE user_id = ? AND used_at IS NULL`, u).Scan(&resets)
+		sqlDB.QueryRow(`SELECT COUNT(*) FROM access_tokens WHERE user_id = ?`, u).Scan(&tokens)
+		return
+	}
+	t.Run("bulk sign-out without tokens", func(t *testing.T) {
+		sqlDB, users, admin, u := setup(t)
+		_, err := users.Bulk(ctx, admin, 0, auth.BulkScope{UserIDs: []int64{u}}, auth.BulkAction{SignOut: true})
+		must(t, err)
+		if c, r, tok := left(sqlDB, u); c != 0 || r != 0 || tok != 1 {
+			t.Errorf("challenges %d, resets %d, tokens %d; want 0, 0, 1", c, r, tok)
+		}
+	})
+	t.Run("sign everyone else out", func(t *testing.T) {
+		sqlDB, _, admin, u := setup(t)
+		var hooked []int64
+		hctx := auth.WithRevokeHook(ctx, func(id, _ int64) { hooked = append(hooked, id) })
+		_, err := auth.RevokeAllExcept(hctx, sqlDB, admin, 0)
+		must(t, err)
+		if c, r, tok := left(sqlDB, u); c != 0 || r != 0 || tok != 0 {
+			t.Errorf("challenges %d, resets %d, tokens %d; want none", c, r, tok)
+		}
+		if len(hooked) < 2 {
+			t.Errorf("revoke hook called for %v, want every user", hooked)
+		}
+	})
 }

@@ -12,12 +12,6 @@ import (
 	"unicode/utf8"
 )
 
-// Password length bounds, in runes. There are no composition rules.
-const (
-	MinPasswordRunes = 10
-	MaxPasswordRunes = 256
-)
-
 // ErrWeakPassword marks a password the policy rejects; PolicyReason has
 // the sentence for the person.
 var ErrWeakPassword = errors.New("weak password")
@@ -28,6 +22,7 @@ var ErrInvalidUsername = errors.New("invalid username")
 type policyError struct {
 	kind   error
 	reason string
+	rules  []string // the failed password rules (password_policy.go)
 }
 
 func (e *policyError) Error() string { return e.kind.Error() + ": " + e.reason }
@@ -43,20 +38,26 @@ func PolicyReason(err error) string {
 	return ""
 }
 
-// CheckPassword applies the policy for new passwords (register, admin
-// create, change, reset, CLI): 10-256 characters, not the username in any
-// letter case. Existing passwords are grandfathered.
-func CheckPassword(username, password string) error {
-	n := utf8.RuneCountInString(password)
-	switch {
-	case n < MinPasswordRunes:
-		return &policyError{ErrWeakPassword, fmt.Sprintf("Use at least %d characters.", MinPasswordRunes)}
-	case n > MaxPasswordRunes:
-		return &policyError{ErrWeakPassword, fmt.Sprintf("Use at most %d characters.", MaxPasswordRunes)}
-	case strings.EqualFold(password, username):
-		return &policyError{ErrWeakPassword, "The password must differ from the username."}
+// PolicyRules lists the failed password rules of an ErrWeakPassword, nil
+// for any other error.
+func PolicyRules(err error) []string {
+	var pe *policyError
+	if errors.As(err, &pe) {
+		return pe.rules
 	}
 	return nil
+}
+
+// CheckNewPassword applies the stored policy, with the installed
+// common-password list (nil: none), to a new password (register, admin
+// create, change, reset, CLI). Existing passwords are grandfathered.
+func CheckNewPassword(ctx context.Context, ex querier, common *CommonPasswords, username, password string) error {
+	p, err := LoadPasswordPolicy(ctx, ex)
+	if err != nil {
+		return err
+	}
+	p.Common = common
+	return p.Check(username, password)
 }
 
 // Username length bounds, in runes.
@@ -92,7 +93,7 @@ func scriptOf(r rune) string {
 func CheckNewUsername(ctx context.Context, sqlDB *sql.DB, name string) error {
 	n := utf8.RuneCountInString(name)
 	if n < minUsernameRunes || n > maxUsernameRunes {
-		return &policyError{ErrInvalidUsername, fmt.Sprintf("Use %d to %d characters.", minUsernameRunes, maxUsernameRunes)}
+		return &policyError{kind: ErrInvalidUsername, reason: fmt.Sprintf("Use %d to %d characters.", minUsernameRunes, maxUsernameRunes)}
 	}
 	scripts := map[string]bool{}
 	for _, r := range name {
@@ -100,11 +101,11 @@ func CheckNewUsername(ctx context.Context, sqlDB *sql.DB, name string) error {
 			scripts[sc] = true
 		}
 		if !(unicode.IsLetter(r) || unicode.IsDigit(r) || unicode.IsMark(r) || r == '.' || r == '_' || r == '-') {
-			return &policyError{ErrInvalidUsername, "Use letters, digits, dots, underscores and hyphens only."}
+			return &policyError{kind: ErrInvalidUsername, reason: "Use letters, digits, dots, underscores and hyphens only."}
 		}
 	}
 	if len(scripts) > 1 {
-		return &policyError{ErrInvalidUsername, "Do not mix Latin, Cyrillic and Greek letters in one name."}
+		return &policyError{kind: ErrInvalidUsername, reason: "Do not mix Latin, Cyrillic and Greek letters in one name."}
 	}
 	var one int
 	// Taken by key (NFKC + case fold), or by the older ASCII-case rule for

@@ -21,6 +21,41 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
 - **Server:** migration 084 (`maintenance_state`, storage group server); `qinqin maintenance on|off|status`;
   `QINQIN_MAINTENANCE`, `QINQIN_MAINTENANCE_MESSAGE`.
 
+## #320 — announcements to everyone or a group (contract 94)
+
+- **New contract `announcements/`**: the model, who writes and who sees what (`README.md`), the answers
+  (`announcements.json`), the audience, time and dismissal rules (`visibility.json`, replayed by Go and the web's
+  banner rule) and the body's plain-text format with links (`body.json`).
+- **New routes:** `GET /api/announcements`, `POST /api/announcements/{id}/dismiss`, `GET /api/announcements/public`,
+  `GET|POST /api/groups/{id}/announcements`, `PATCH|DELETE /api/groups/{id}/announcements/{announcementId}`,
+  `GET|POST /api/admin/announcements`, `PATCH|DELETE /api/admin/announcements/{id}`. None takes an access token or is
+  cached by the service worker.
+- **Permission table:** the dismiss route is `object` (not visible: 404); the group routes are `group` /
+  `group-admin`.
+- **Errors:** new `announcement_limit` (409); `mail_unavailable` also answers an emailed announcement without a mail
+  server.
+- **Audit:** new actions `announcement_created`, `announcement_updated`, `announcement_deleted`; new detail key
+  `announcementId`.
+- **Mail:** new kind `announcement` (subject names only the site).
+## #316 — a password policy, bulk password resets and sign everyone out (contract 93)
+
+- **New fixture `auth/password-policy.json`** (README "Password and username policy"): new passwords need at least
+  `minLength` characters (12 by default, the administrator may raise it up to 128), a digit, an uppercase and a
+  lowercase letter and a special character, not the username and, when the administrator installed a list
+  (`QINQIN_COMMON_PASSWORDS_FILE`; none is bundled), not a common password. Go and web decode it; the web shows each
+  rule as met before submit (`notCommon` is server-only, and `passwordPolicy.notCommon` is false without a list).
+- **Changed answers:** `GET /api/auth/options` gains `passwordPolicy` and `passwordMinLength` is 12;
+  `422 weak_password` gains `rules` (every failed rule id); `GET|PATCH /api/admin/settings/auth` gain
+  `passwordMinLength`, `passwordMaxAgeDays` and the read-only `commonPasswords {installed, entries}` (lowering them needs re-authentication, `admin-reauth.json`); a sign-in
+  past the maximum age answers `password_change_required`.
+- **New routes** `POST /api/admin/users/bulk/preview` and `POST /api/admin/users/bulk` (administrators, never an
+  access token, never cached offline), fixture `auth/admin-bulk.json`: require a password change at the next
+  sign-in and/or sign out every account, a selection or a group's active members (#313), with or without access tokens, with notification mails;
+  re-authentication with a passkey confirmation or the password plus the second step. New error code
+  `invalid_selection`.
+- **Sign everyone else out** with two-step enforcement (`signOutOthers`) now also ends pending sign-ins and reset
+  links.
+
 ## #319 — permissions per group (contract 92)
 
 - **New contract `group-permissions/`**: the keys and every route each gates (`keys.json`), the rule for several

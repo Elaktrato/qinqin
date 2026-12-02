@@ -15,13 +15,13 @@ func TestPendingResetLinkDiesWithContainment(t *testing.T) {
 	_, link, _ := issueReset(t, ts.URL, owner, vid, map[string]any{})
 	tok := tokenOf(link.Path)
 	// The account holder changes the password: the attacker's link is dead.
-	if r := doJSON(t, "POST", ts.URL, "/api/account/password", victim, map[string]any{"currentPassword": "secret-pass-bobby", "newPassword": "bobby-new-password"}); r.StatusCode != 200 {
+	if r := doJSON(t, "POST", ts.URL, "/api/account/password", victim, map[string]any{"currentPassword": "Secret-pass-1-bobby", "newPassword": "Bobby-new-password1"}); r.StatusCode != 200 {
 		t.Fatalf("change = %d", r.StatusCode)
 	}
 	var e1, e2 errBody
-	r1 := doJSON(t, "POST", ts.URL, "/api/auth/reset", "", map[string]any{"token": tok, "password": "attacker-password-1"})
+	r1 := doJSON(t, "POST", ts.URL, "/api/auth/reset", "", map[string]any{"token": tok, "password": "Attacker-password-1"})
 	decodeJSON(t, r1, &e1)
-	r2 := doJSON(t, "POST", ts.URL, "/api/auth/reset", "", map[string]any{"token": "unknown-token-value", "password": "attacker-password-1"})
+	r2 := doJSON(t, "POST", ts.URL, "/api/auth/reset", "", map[string]any{"token": "unknown-token-value", "password": "Attacker-password-1"})
 	decodeJSON(t, r2, &e2)
 	if r1.StatusCode != 400 || e1 != e2 || e1.Error != "token_invalid" {
 		t.Errorf("link after the change = %d %+v (unknown: %+v)", r1.StatusCode, e1, e2)
@@ -109,14 +109,14 @@ func TestSensitiveAdminActionsNeedTheAdminsPassword(t *testing.T) {
 		t.Error("admin granted without the password")
 	}
 	// the right password works for each
-	if r := doJSON(t, "PATCH", ts.URL, "/api/admin/users/"+bid, owner, body("grant", "secret-pass-owner")); r.StatusCode != 200 {
+	if r := doJSON(t, "PATCH", ts.URL, "/api/admin/users/"+bid, owner, body("grant", "Secret-pass-1-owner")); r.StatusCode != 200 {
 		t.Errorf("grant = %d", r.StatusCode)
 	}
 	// demoting another administrator needs it too (it takes them out of the way)
 	if r := doJSON(t, "PATCH", ts.URL, "/api/admin/users/"+bid, owner, map[string]any{"admin": false}); r.StatusCode != 422 {
 		t.Errorf("demote without a password = %d, want 422", r.StatusCode)
 	}
-	if r := doJSON(t, "PATCH", ts.URL, "/api/admin/users/"+bid, owner, body("demote", "secret-pass-owner")); r.StatusCode != 200 {
+	if r := doJSON(t, "PATCH", ts.URL, "/api/admin/users/"+bid, owner, body("demote", "Secret-pass-1-owner")); r.StatusCode != 200 {
 		t.Errorf("demote = %d", r.StatusCode)
 	}
 }
@@ -127,7 +127,7 @@ func TestPatchIsAtomic(t *testing.T) {
 	setAuthSetting(t, sqlDB, "email_policy", "optional")
 	oid := itoa(userID(t, sqlDB, "owner"))
 	var e errBody
-	r := doJSON(t, "PATCH", ts.URL, "/api/admin/users/"+oid, owner, map[string]any{"email": "new@example.org", "admin": false, "currentPassword": "secret-pass-owner"})
+	r := doJSON(t, "PATCH", ts.URL, "/api/admin/users/"+oid, owner, map[string]any{"email": "new@example.org", "admin": false, "currentPassword": "Secret-pass-1-owner"})
 	decodeJSON(t, r, &e)
 	if r.StatusCode != 409 || e.Error != "last_admin" {
 		t.Fatalf("patch = %d %s", r.StatusCode, e.Error)

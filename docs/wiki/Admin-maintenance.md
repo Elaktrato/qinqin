@@ -42,8 +42,8 @@ The expected end is information only (the banner shows it, and refused requests 
 ## What is refused
 
 Every other change, administrators' included (settings, users, groups, packs, languages): the answer is 503
-`maintenance`. Sign-in by emailed code, registration, password reset and invites wait too. Study reminders and data
-package builds pause and catch up afterwards.
+`maintenance`. Sign-in by emailed code, registration, password reset and invites wait too. Study reminders, announcement
+emails and data package builds pause and catch up afterwards.
 
 Changes that had already started when you switched maintenance on finish; the page shows how many are still being
 written. Wait until none are before you start an update.

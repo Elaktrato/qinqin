@@ -122,3 +122,43 @@ export function deleteUser(id: number, confirm: string, reauth: Reauth): Promise
 export function resetUserMfa(id: number, reauth: Reauth): Promise<void> {
 	return api(`/api/admin/users/${id}/mfa/reset`, { method: 'POST', body: { ...reauth } });
 }
+
+/** The accounts of a bulk action (#316, docs/contracts/auth/admin-bulk.json): everyone, a selection or a group's active members. */
+export type BulkScope = { all: true } | { userIds: number[] } | { groupId: number };
+
+export interface BulkPreview {
+	users: number;
+	sessions: number;
+	tokens: number;
+	tokenOwners: number;
+	reachableByEmail: number;
+	includesSelf: boolean;
+	mail: { configured: boolean };
+}
+
+export interface BulkRequest {
+	scope: BulkScope;
+	requirePasswordChange: boolean;
+	signOut: boolean;
+	revokeTokens: boolean;
+	notify: boolean;
+	currentPassword?: string;
+	code?: string;
+	passkeyConfirmation?: string;
+}
+
+export interface BulkResult {
+	users: number;
+	sessions: number;
+	tokens: number;
+	skippedSelf: boolean;
+	emailsQueued: number;
+}
+
+export function previewBulk(scope: BulkScope): Promise<BulkPreview> {
+	return api('/api/admin/users/bulk/preview', { method: 'POST', body: { scope } });
+}
+
+export function runBulk(body: BulkRequest): Promise<BulkResult> {
+	return api('/api/admin/users/bulk', { method: 'POST', body });
+}

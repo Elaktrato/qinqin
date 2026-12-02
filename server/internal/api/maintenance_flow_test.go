@@ -37,7 +37,7 @@ func setMaintenance(t *testing.T, tsURL, admin string, body map[string]any) main
 
 func maintLogin(t *testing.T, tsURL, username string) (int, []byte) {
 	t.Helper()
-	b, _ := json.Marshal(map[string]string{"username": username, "password": "secret-pass-" + username})
+	b, _ := json.Marshal(map[string]string{"username": username, "password": "Secret-pass-1-" + username})
 	resp, err := http.Post(tsURL+"/api/auth/login", "application/json", bytes.NewReader(b))
 	if err != nil {
 		t.Fatal(err)
@@ -52,6 +52,7 @@ func TestMaintenanceRefusesWritesKeepsReadsAndAdmins(t *testing.T) {
 	ts, sqlDB := newServer(t)
 	admin := registerUser(t, ts.URL, "owner", "")
 	learner := registerUser(t, ts.URL, "learner", admin)
+	createWorkspace(t, ts.URL, admin, "zh", "Chinese") // an administrator's workspace sets the language up
 	ws := createWorkspace(t, ts.URL, learner, "zh", "Chinese")
 
 	// Off: the public status says so.

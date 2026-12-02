@@ -48,7 +48,7 @@ Nothing of the request was stored.
 
 Writes that passed the gate before maintenance began finish; `writesInFlight` in the admin answer counts them.
 
-Background jobs: the study reminders and the data package builds pause and resume by themselves afterwards; the
+Background jobs: the study reminders, the announcement mails (#320) and the data package builds pause and resume by themselves afterwards; the
 scheduled off-site backups, the mail queue and the search index keep running.
 
 ## Routes

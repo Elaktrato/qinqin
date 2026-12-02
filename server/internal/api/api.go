@@ -36,6 +36,9 @@ type server struct {
 	// publicURL is QINQIN_PUBLIC_URL (normalised; "" when unset): the
 	// passkeys' relying party before the mail settings' address (#156).
 	publicURL string
+	// common is the installed common-password list (#316,
+	// QINQIN_COMMON_PASSWORDS_FILE); nil: none, the rule is skipped.
+	common *auth.CommonPasswords
 	// ceremonies holds the passkey ceremonies in flight (#156).
 	ceremonies ceremonyStore
 	// speech is the cache of AI voice clips (#301).
@@ -224,6 +227,10 @@ func (s *server) tokenLifetime() auth.TokenPolicy {
 // WithPublicURL sets the canonical public address (QINQIN_PUBLIC_URL,
 // already normalised by mail.NormalisePublicURL); passkeys bind to it.
 func WithPublicURL(u string) Option { return func(s *server) { s.publicURL = u } }
+
+// WithCommonPasswords installs the common-password list of the password
+// policy (#316); without it the notCommon rule is skipped.
+func WithCommonPasswords(c *auth.CommonPasswords) Option { return func(s *server) { s.common = c } }
 
 // WithMail mounts the mail service (SMTP settings, queue); without it every
 // mail-dependent feature is hidden.
@@ -483,6 +490,21 @@ func (s *server) routes() []route {
 		{"PUT /api/admin/groups/{id}/members/{userId}", s.handleAdminSetGroupMember, accAdmin, nil, noTok, ownAdmin},
 		{"DELETE /api/admin/groups/{id}/members/{userId}", s.handleAdminRemoveGroupMember, accAdmin, nil, noTok, ownAdmin},
 		{"GET /api/admin/users/{id}/groups", s.handleAdminUserGroups, accAdmin, nil, noTok, ownAdmin},
+		// Announcements (#320, docs/contracts/announcements/): what the caller
+		// sees (resolved now from active memberships; another group's answers
+		// 404), the sign-in page's (active, important, to everyone), a group's
+		// own for its group admins, and every one for the server admin.
+		{"GET /api/announcements", s.handleListAnnouncements, accUser, nil, noTok, ownSelf},
+		{"GET /api/announcements/public", s.handlePublicAnnouncements, accPublic, nil, noTok, ownServer},
+		{"POST /api/announcements/{id}/dismiss", s.handleDismissAnnouncement, accUser, nil, noTok, ownObject},
+		{"GET /api/groups/{id}/announcements", s.handleGroupAnnouncements, accGroupAdmin, nil, noTok, ownGroup},
+		{"POST /api/groups/{id}/announcements", s.handleCreateGroupAnnouncement, accGroupAdmin, nil, noTok, ownGroup},
+		{"PATCH /api/groups/{id}/announcements/{announcementId}", s.handlePatchGroupAnnouncement, accGroupAdmin, nil, noTok, ownGroup},
+		{"DELETE /api/groups/{id}/announcements/{announcementId}", s.handleDeleteGroupAnnouncement, accGroupAdmin, nil, noTok, ownGroup},
+		{"GET /api/admin/announcements", s.handleAdminAnnouncements, accAdmin, nil, noTok, ownAdmin},
+		{"POST /api/admin/announcements", s.handleAdminCreateAnnouncement, accAdmin, nil, noTok, ownAdmin},
+		{"PATCH /api/admin/announcements/{id}", s.handleAdminPatchAnnouncement, accAdmin, nil, noTok, ownAdmin},
+		{"DELETE /api/admin/announcements/{id}", s.handleAdminDeleteAnnouncement, accAdmin, nil, noTok, ownAdmin},
 		// Permissions per group (#319, docs/contracts/group-permissions/): the
 		// caller's own decisions, the server defaults and a group's values
 		// (server admin), and a group admin's narrowing.
@@ -498,6 +520,8 @@ func (s *server) routes() []route {
 		{"GET /api/admin/users/{id}", s.handleAdminGetUser, accAdmin, nil, noTok, ownAdmin},
 		{"PATCH /api/admin/users/{id}", s.handleAdminPatchUser, accAdmin, nil, noTok, ownAdmin},
 		{"POST /api/admin/users/{id}/sessions/revoke", s.handleAdminRevokeSessions, accAdmin, nil, noTok, ownAdmin},
+		{"POST /api/admin/users/bulk/preview", s.handleAdminBulkPreview, accAdmin, nil, noTok, ownAdmin},
+		{"POST /api/admin/users/bulk", s.handleAdminBulk, accAdmin, nil, noTok, ownAdmin},
 		{"POST /api/admin/users/{id}/mfa/reset", s.handleAdminResetMFA, accAdmin, nil, noTok, ownAdmin},
 		{"POST /api/admin/users/{id}/reset-link", s.handleAdminResetLink, accAdmin, nil, noTok, ownAdmin},
 		{"DELETE /api/admin/users/{id}/reset-link", s.handleAdminRevokeResetLink, accAdmin, nil, noTok, ownAdmin},

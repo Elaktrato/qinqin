@@ -13,7 +13,7 @@ import (
 
 func TestSessionStoresOnlyTheHash(t *testing.T) {
 	sqlDB := dbtest.Open(t)
-	u, err := auth.CreateUser(context.Background(), sqlDB, "alice", "secret-pass-1", false)
+	u, err := auth.CreateUser(context.Background(), sqlDB, "alice", "Secret-pass-1-1", false)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -66,8 +66,8 @@ func TestRestriction(t *testing.T) {
 func TestRevokeAndList(t *testing.T) {
 	sqlDB := dbtest.Open(t)
 	ctx := context.Background()
-	a, _ := auth.CreateUser(ctx, sqlDB, "alice", "secret-pass-1", false)
-	b, _ := auth.CreateUser(ctx, sqlDB, "bobby", "secret-pass-1", false)
+	a, _ := auth.CreateUser(ctx, sqlDB, "alice", "Secret-pass-1-1", false)
+	b, _ := auth.CreateUser(ctx, sqlDB, "bobby", "Secret-pass-1-1", false)
 	for i := 0; i < 3; i++ {
 		if _, err := auth.NewSession(ctx, sqlDB, a.ID, auth.LoginOptions{}); err != nil {
 			t.Fatal(err)
@@ -105,7 +105,7 @@ func TestRevokeAndList(t *testing.T) {
 func TestRevokeAndAuditAreAtomic(t *testing.T) {
 	sqlDB := dbtest.Open(t)
 	ctx := context.Background()
-	a, _ := auth.CreateUser(ctx, sqlDB, "alice", "secret-pass-1", false)
+	a, _ := auth.CreateUser(ctx, sqlDB, "alice", "Secret-pass-1-1", false)
 	for i := 0; i < 3; i++ {
 		auth.NewSession(ctx, sqlDB, a.ID, auth.LoginOptions{})
 	}

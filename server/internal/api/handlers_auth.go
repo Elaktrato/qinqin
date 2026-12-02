@@ -117,8 +117,7 @@ func (s *server) handleRegister(w http.ResponseWriter, r *http.Request) {
 		}
 		return
 	}
-	if err := auth.CheckPassword(req.Username, req.Password); err != nil {
-		writeError(w, http.StatusUnprocessableEntity, "weak_password", auth.PolicyReason(err))
+	if !s.checkNewPassword(w, r, req.Username, req.Password) {
 		return
 	}
 	nu := auth.NewUser{Username: req.Username, EmailVerified: isAdmin}
@@ -352,13 +351,16 @@ func (s *server) handleAuthOptions(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	mail := s.mailConfigured(r.Context())
+	set.Password.Common = s.common
+	policy := set.Password.View()
 	w.Header().Set("Cache-Control", "no-store")
 	writeJSON(w, http.StatusOK, map[string]any{
 		"registration":      set.Registration,
 		"emailPolicy":       set.EmailPolicy,
 		"passwordReset":     mail,
 		"emailCodeLogin":    mail && set.EmailCodeLogin,
-		"passwordMinLength": auth.MinPasswordRunes,
+		"passwordMinLength": policy.MinLength,
+		"passwordPolicy":    policy,
 		"totpAvailable":     s.mfa.Available(),
 		"mfaEnforced":       mail && set.MFAEnforced,
 		"passkeys":          s.passkeysAvailable(r.Context()),

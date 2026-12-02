@@ -11,7 +11,7 @@ describe('admin re-authentication rules (contract)', () => {
 		expect(userPatchNeedsReauth(c.target.admin, c.self, c.patch as UserPatchChange)).toBe(c.reauth);
 	});
 	it.each(fixture.authSettings.map((c) => [c.name, c] as const))('authSettings: %s', (_, c) => {
-		expect(settingsPatchNeedsReauth(c.current as Pick<AuthSettings, 'registration' | 'emailPolicy' | 'mfaEnforced' | 'emailCodeLogin'>, c.patch as SettingsPatch)).toBe(c.reauth);
+		expect(settingsPatchNeedsReauth(c.current as Pick<AuthSettings, 'registration' | 'emailPolicy' | 'mfaEnforced' | 'emailCodeLogin' | 'passwordMinLength' | 'passwordMaxAgeDays'>, c.patch as SettingsPatch)).toBe(c.reauth);
 	});
 });
 

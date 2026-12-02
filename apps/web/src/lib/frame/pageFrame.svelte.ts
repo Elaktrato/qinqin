@@ -84,7 +84,9 @@ const ROUTE_TITLES: Record<string, () => string> = {
 	// The study plan (#226) is no section either.
 	'/plan': () => t('study.plan.title'),
 	// Groups (#313) are no section; the group page sets its own name.
-	'/groups': () => t('groups.title')
+	'/groups': () => t('groups.title'),
+	// Announcements (#320) are no section either.
+	'/announcements': () => t('announcements.title')
 };
 
 /**
