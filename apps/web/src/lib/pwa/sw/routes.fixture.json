@@ -164,6 +164,10 @@
 		"access": "user"
 	},
 	{
+		"pattern": "GET /api/account/default-decks",
+		"access": "user"
+	},
+	{
 		"pattern": "GET /api/account/deletion-preview",
 		"access": "user"
 	},
@@ -204,11 +208,19 @@
 		"access": "public"
 	},
 	{
+		"pattern": "GET /api/admin/defaults",
+		"access": "admin"
+	},
+	{
 		"pattern": "GET /api/admin/groups",
 		"access": "admin"
 	},
 	{
 		"pattern": "GET /api/admin/groups/{id}",
+		"access": "admin"
+	},
+	{
+		"pattern": "GET /api/admin/groups/{id}/defaults",
 		"access": "admin"
 	},
 	{
@@ -418,6 +430,10 @@
 	{
 		"pattern": "GET /api/groups/{id}",
 		"access": "user"
+	},
+	{
+		"pattern": "GET /api/groups/{id}/defaults",
+		"access": "group-admin"
 	},
 	{
 		"pattern": "GET /api/groups/{id}/invites",
@@ -716,6 +732,10 @@
 		"access": "user"
 	},
 	{
+		"pattern": "POST /api/account/default-decks/done",
+		"access": "user"
+	},
+	{
 		"pattern": "POST /api/account/email/resend",
 		"access": "session"
 	},
@@ -792,11 +812,19 @@
 		"access": "admin"
 	},
 	{
+		"pattern": "POST /api/admin/defaults/apply",
+		"access": "admin"
+	},
+	{
 		"pattern": "POST /api/admin/dictionaries",
 		"access": "admin"
 	},
 	{
 		"pattern": "POST /api/admin/groups",
+		"access": "admin"
+	},
+	{
+		"pattern": "POST /api/admin/groups/{id}/defaults/apply",
 		"access": "admin"
 	},
 	{
@@ -1012,6 +1040,10 @@
 		"access": "user"
 	},
 	{
+		"pattern": "POST /api/groups/{id}/defaults/apply",
+		"access": "group-admin"
+	},
+	{
 		"pattern": "POST /api/groups/{id}/invites",
 		"access": "group-admin"
 	},
@@ -1136,6 +1168,14 @@
 		"access": "session"
 	},
 	{
+		"pattern": "PUT /api/admin/defaults",
+		"access": "admin"
+	},
+	{
+		"pattern": "PUT /api/admin/groups/{id}/defaults",
+		"access": "admin"
+	},
+	{
 		"pattern": "PUT /api/admin/groups/{id}/members/{userId}",
 		"access": "admin"
 	},
@@ -1174,6 +1214,10 @@
 	{
 		"pattern": "PUT /api/features/{id}",
 		"access": "user"
+	},
+	{
+		"pattern": "PUT /api/groups/{id}/defaults",
+		"access": "group-admin"
 	},
 	{
 		"pattern": "PUT /api/groups/{id}/permissions",

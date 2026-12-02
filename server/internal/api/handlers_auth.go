@@ -174,6 +174,7 @@ func (s *server) handleRegister(w http.ResponseWriter, r *http.Request) {
 				log.Printf("auth: audit of a created user failed: %v", aerr)
 			}
 		}
+		s.applyNewAccountDefaults(r.Context(), u.ID) // #314: its groups (an invite's), then the server
 		writeJSON(w, http.StatusCreated, u)
 	}
 }
