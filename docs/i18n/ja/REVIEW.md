@@ -801,3 +801,19 @@ The 110 new keys (`groups.*`, `admin.groups.*`, the user list's groups dialog `a
   (「ann、tom」).
 - Not applied: a full-width space after ？ in `leave.confirm` (R2, conditional): the catalogue does not do it.
 - Glossary: a section 「Groups (#313)」.
+
+## Permissions per group (2026-12-02, #319)
+
+The 31 new keys (`groups.permissions.*`, `apiError.permissionDenied`), read by two native-Japanese teacher agents
+(R1, R2, `claude -p --effort high`, no tools) with the screens described and the glossary. Applied (builder's
+decisions):
+
+- Agreed by both: permission names as noun phrases, so the AI one reads in `liftNamed` (R2's
+  「自分のAIキーによるAI機能の利用」, with the glossary's AIキー); `key.changeTheme.hint` 「ライトモード・ダークモード、…」;
+  `liftNamed` 「「{name}」をオンに戻す」; `admin.intro` with a subject and half-width digits (R2's wording);
+  `key.uploadTexts.hint`: both changed the last sentence, R2's 「組み込みのソースにある本は引き続き使えます。」 applied.
+- One reviewer, applied: the chip `narrowed` as a status label 「グループ管理者によりオフ」 (R1);
+  `key.changeLanguage.hint` 「アカウント全体またはワークスペースごとに、…」 (R2); `defaults.intro` with ユーザー and
+  「どのグループにも参加していない」 (R2).
+- Not applied: R1's 「AI機能（自分のAIキー）」 (R2's noun phrase matches the other names' 〜の変更 form).
+- Glossary: a section "Permissions per group (#319)".

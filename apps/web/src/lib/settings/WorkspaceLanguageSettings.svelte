@@ -60,6 +60,10 @@
 
 {#if workspace}
 	<Section title={t('settings.workspaces.interfaceLanguage.title')} level={3}>
+		{#if !session.permissions.can('changeLanguage')}
+			<!-- #319: the caller's groups fix the interface language; the server refuses a change. -->
+			<p class="hint">{t('groups.permissions.off.changeLanguage')}</p>
+		{:else}
 		<form onsubmit={save} class="stack">
 			<Select
 				label={t('settings.workspaces.interfaceLanguage.label')}
@@ -79,6 +83,7 @@
 				</Button>
 			</div>
 		</form>
+		{/if}
 	</Section>
 {/if}
 

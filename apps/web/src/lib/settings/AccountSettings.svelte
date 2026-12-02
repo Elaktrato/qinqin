@@ -37,8 +37,11 @@
 	import AccessTokens from './AccessTokens.svelte';
 	import { containmentNote } from '$lib/account/tokensView';
 	import { Button, Field, Section, Select } from '$lib/ui';
-	import { useApp } from '$lib/context/context';
+	import { useApp, useOptionalSession } from '$lib/context/context';
 	const app = useApp();
+	// #319: the caller's groups may fix the interface language (the server refuses a change).
+	const optionalSession = useOptionalSession();
+	const languageAllowed = $derived(optionalSession?.permissions.can('changeLanguage') ?? true);
 
 	let current = $state('');
 	let next = $state('');
@@ -291,6 +294,9 @@
 </Section>
 
 <Section title={t('settings.account.interfaceLanguage.title')}>
+	{#if !languageAllowed}
+		<p class="hint">{t('groups.permissions.off.changeLanguage')}</p>
+	{:else}
 	<form onsubmit={saveLanguage} class="stack">
 		<Select
 			label={t('settings.account.interfaceLanguage.label')}
@@ -308,6 +314,7 @@
 			>{languageBusy ? t('settings.account.interfaceLanguage.saving') : t('settings.account.interfaceLanguage.save')}</Button
 		>
 	</form>
+	{/if}
 </Section>
 
 <TwoFactorManage options={optionsAll} />

@@ -5,6 +5,23 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #319 — permissions per group (contract 92)
+
+- **New contract `group-permissions/`**: the keys and every route each gates (`keys.json`), the rule for several
+  groups (`resolve.json`: any deny wins, else any allow, else the server default; server administrators always
+  granted; group admins only narrow), the answers (`api.json`).
+- **New routes:** `GET /api/account/permissions`, `GET|PUT /api/admin/permissions`, `GET|PUT
+  /api/admin/groups/{id}/permissions`, `GET|PUT /api/groups/{id}/permissions` (group admins). No access tokens, no
+  service-worker caching.
+- **Gated:** `POST /api/library/upload|import` (`uploadTexts`); the AI routes and every AI provider call
+  (`aiOwnKey`); `PUT /api/me/interface-language` and a workspace's `interfaceLanguage` (`changeLanguage`); the
+  theme choice of the `appearance` row (`changeTheme`: mode, a slot's theme or accent; 403 on the rows API, refused
+  alone in a sync push and counted in `dataRefused`; the reading and accessibility settings stay free), and making
+  or importing your own themes (`PUT /api/themes/own/{id}`, `POST /api/themes/own/import`).
+- **AI status:** new `reason` `permission_denied` (`available: false`) when the caller's groups do not allow AI.
+- **Errors:** new `permission_denied` (403, with `permission`).
+- **Audit:** new actions `permission_default_changed`, `group_permission_changed`, `group_permission_narrowed`.
+
 ## #313 — user groups with group admins (contract 91)
 
 - **New contract `groups/`**: the group and role model (`README.md`), what each role may do (`roles.json`, replayed
