@@ -130,6 +130,8 @@ export interface SelfDeletionPreview {
 	libraryShares?: number;
 	/** Your shared mnemonics and notes (#332). */
 	sharedNotes?: number;
+	/** Your waiting and rejected dictionary correction suggestions (#333). */
+	corrections?: number;
 }
 
 export function accountDeletionPreview(): Promise<SelfDeletionPreview> {

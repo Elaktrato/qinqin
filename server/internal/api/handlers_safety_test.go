@@ -174,7 +174,7 @@ func TestSocialThrottlesAreNamedAndLimited(t *testing.T) {
 			t.Errorf("%s has no policy: %+v", n, b)
 		}
 	}
-	for _, want := range []string{"social-friend-request", "social-nudge", "social-comment", "social-share", "social-publish", "social-report"} {
+	for _, want := range []string{"social-friend-request", "social-nudge", "social-comment", "social-share", "social-publish", "social-report", "social-suggest"} {
 		if !slices.Contains(names, want) {
 			t.Errorf("missing %s", want)
 		}

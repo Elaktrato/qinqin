@@ -52,6 +52,13 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   admins; server administrators see it on a report); upvote with visible counts, copy one into your own note (it links
   back), edit and withdraw your own; the interface language's mnemonics come first; kept offline with the entry. The
   new **Shared mnemonics** permission (`shareNotes`) switches it off per group or by default. Migration 096.
+- **Dictionary corrections** (#333, the entry page's **Suggest a correction**, `/corrections`, Settings → Admin →
+  Corrections, a group's page): suggest a correction of a reading, a meaning, a part of speech, a measure word or an
+  example for the server or one of your groups, with a reason and a source; server administrators or the group's
+  admins approve (also edited), reject or revert it with a note. Approved corrections form a layer over the
+  dictionaries in the entry, lookup and entry-bases answers, labelled on the page and reportable; a dictionary update that
+  changes the corrected value flags the correction for review instead of losing it. Corrections of share-alike
+  dictionaries keep their licence, others are CC BY 4.0; the approved ones export as a file for upstream. Migration 097.
 - **Maintenance mode** (#340, Settings → Admin → Maintenance, `qinqin maintenance on|off|status`,
   `QINQIN_MAINTENANCE`): a read-only state with a message for everyone before an update or a restore. Reading and
   studying go on (reviews wait on the device and are sent afterwards), administrators sign in and do the maintenance

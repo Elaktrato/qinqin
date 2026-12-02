@@ -105,6 +105,10 @@ In the entry's side column, **Your note** keeps one private note per word: a mne
 - Notes are not searchable yet.
 - **Shared mnemonics** under your note list what others shared on the word; you can upvote them, copy one into your note and share your own with your groups or everyone ([Shared mnemonics](Shared-mnemonics)).
 
+## Dictionary corrections
+
+A wrong reading, meaning, part of speech or measure word, or a missing example: **Suggest a correction** on the entry page sends it to the server administrators or your group's admins, and approved corrections show for everyone in that scope, labelled **Corrected on this server** or **in** the group ([Dictionary corrections](Dictionary-corrections)).
+
 ## Add to deck
 
 Press **Add to deck** next to an entry's title. The card joins the General deck and keeps the entry's first example sentence for context; **Choose a deck** opens a menu of your other decks and adds the card there instead. In a deck, the button reads **In study deck**. See [Flashcards: study sessions](Flashcards-study-sessions).

@@ -69,6 +69,8 @@ export interface DeletionPreview {
 	libraryShares?: number;
 	/** Shared mnemonics and notes (#332). */
 	sharedNotes?: number;
+	/** Waiting and rejected dictionary correction suggestions (#333). */
+	corrections?: number;
 }
 
 export async function listUsers(): Promise<AdminUserDto[]> {

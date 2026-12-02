@@ -15,7 +15,12 @@ func PurgeScopedSQL(where string) []string {
 	heads := `SELECT id FROM entries WHERE ext_key LIKE '` + ScopedKeyPrefix + `%'
 		AND substr(ext_key, 3, instr(substr(ext_key, 3), ':') - 1) IN (` + packIDs + `)`
 	freqs := `SELECT id FROM frequency_packs WHERE ` + scoped
+	// The corrections of the purged dictionaries' senses (#333).
+	fixes := `SELECT id FROM dictionary_corrections WHERE dictionary_id IN (` + dicts + `)`
 	return []string{
+		`DELETE FROM reports WHERE content_kind = 'correction' AND content_id IN (` + fixes + `)`,
+		`DELETE FROM hidden_content WHERE content_kind = 'correction' AND content_id IN (` + fixes + `)`,
+		`DELETE FROM dictionary_corrections WHERE dictionary_id IN (` + dicts + `)`,
 		`DELETE FROM senses WHERE dictionary_id IN (` + dicts + `)`,
 		`DELETE FROM dictionary_media WHERE dictionary_id IN (` + dicts + `)`,
 		`DELETE FROM pack_texts WHERE pack_type = '` + TypeDictionary + `' AND pack_id IN (` + packIDs + `)`,

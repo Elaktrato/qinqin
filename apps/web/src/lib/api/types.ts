@@ -144,6 +144,9 @@ export interface SenseGroup {
 	rich?: unknown;
 	/** A group or personal dictionary's sense (#318); absent for a server dictionary. */
 	scope?: 'group' | 'personal';
+	/** An approved dictionary correction changed or added this sense (#333): its scope and id. */
+	corrected?: 'server' | 'group';
+	correctionId?: number;
 }
 
 // Entry is GET /api/entries/{id}: the shared row plus the caller's
@@ -158,6 +161,17 @@ export interface Entry extends EntryBase {
 	forms?: { text: string; flags: string[]; pri?: number }[];
 	senseGroups?: SenseGroup[];
 	characters?: EntryCharacter[];
+	/** The dictionary corrections applied to this answer (#333); absent when none. */
+	corrections?: AppliedCorrection[];
+}
+
+/** A dictionary correction applied to an entry answer (#333, docs/contracts/corrections/). */
+export interface AppliedCorrection {
+	id: number;
+	kind: 'reading' | 'meaning' | 'partOfSpeech' | 'measureWord' | 'example';
+	/** null: corrected on this server. */
+	group: { id: number; name: string } | null;
+	example?: { text: string; translation: string };
 }
 
 // EntryDetail is the full entry view returned by GET and PUT

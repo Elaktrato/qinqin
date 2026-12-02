@@ -22,6 +22,8 @@ export interface EntrySense {
 	rich?: unknown;
 	/** A group or personal dictionary's sense (#318); absent for a server dictionary. */
 	scope?: DictionaryScope;
+	/** An approved dictionary correction changed or added this sense (#333); absent otherwise. */
+	corrected?: 'server' | 'group';
 }
 
 /** The scope a dictionary is installed in (#318, docs/contracts/yomitan/README.md "Scopes"). */

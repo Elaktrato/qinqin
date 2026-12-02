@@ -5,6 +5,21 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #333 — dictionary corrections, suggested by anyone, reviewed by an admin (contract 111)
+
+- **New folder `corrections/`** with `api.json` (answers, kinds, limits, patch shapes) and `rules.json` (the layer,
+  the licence): a correction of one field of an entry (reading, meaning, part of speech, measure word, example) for
+  the server or a group, reviewed by server admins or the group's group admins, applied on top of the packs (server,
+  then group, then the personal overlay) and flagged when a pack update changes the corrected field.
+- **New routes:** `POST /api/entries/{id}/corrections`, `GET /api/corrections/mine`, `DELETE /api/corrections/{id}`,
+  `GET /api/admin/corrections`, `POST /api/admin/corrections/{id}/decision`, `GET /api/admin/corrections/export`,
+  `GET /api/groups/{id}/corrections`, `POST /api/groups/{id}/corrections/{correctionId}/decision`,
+  `GET /api/groups/{id}/corrections/export`.
+- **Entry answers** (`GET|PUT /api/entries/{id}`): new optional `corrections` and, on a sense group, `corrected` and
+  `correctionId`; `POST /api/entries/bases` and `GET /api/lookup` show corrected readings and senses.
+- **Safety:** the content kind `correction` is registered; new social budget `suggest` (30 a day). **Audit:**
+  `correction_approved`, `correction_rejected`, `correction_reverted`. **Deletion preview:** new count `corrections`.
+
 ## #332 — shared mnemonics and notes on entries, for a group or the whole server (contract 110)
 
 - **New folder `shared-notes/`** with `api.json` (answers, limits) and `rules.json` (text, language, the interface

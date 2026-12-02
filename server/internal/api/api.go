@@ -651,6 +651,10 @@ func (s *server) routes() []route {
 		{"GET /api/groups/{id}/dictionaries", s.handleGroupDictionaries, accGroupAdmin, nil, noTok, ownGroup},
 		{"POST /api/groups/{id}/dictionaries", s.handleImportGroupDictionary, accGroupAdmin, nil, noTok, ownGroup},
 		{"DELETE /api/groups/{id}/dictionaries/{dictId}", s.handleDeleteGroupDictionary, accGroupAdmin, nil, noTok, ownGroup},
+		// Dictionary corrections of the group's scope (#333): its group admins.
+		{"GET /api/groups/{id}/corrections", s.handleGroupCorrections, accGroupAdmin, nil, noTok, ownGroup},
+		{"POST /api/groups/{id}/corrections/{correctionId}/decision", s.handleGroupCorrectionDecision, accGroupAdmin, nil, noTok, ownGroup},
+		{"GET /api/groups/{id}/corrections/export", s.handleGroupCorrectionExport, accGroupAdmin, nil, noTok, ownGroup},
 		{"PUT /api/groups/{id}/defaults", s.handlePutGroupDefaults, accGroupAdmin, nil, noTok, ownGroup},
 		{"POST /api/groups/{id}/defaults/apply", s.handleApplyGroupDefaults, accGroupAdmin, nil, noTok, ownGroup},
 		{"GET /api/account/default-decks", s.handleMyDefaultDecks, accUser, nil, noTok, ownSelf},
@@ -756,6 +760,12 @@ func (s *server) routes() []route {
 		{"PUT /api/shared-notes/{id}", s.handleUpdateSharedNote, accUser, nil, noTok, ownObject},
 		{"DELETE /api/shared-notes/{id}", s.handleWithdrawSharedNote, accUser, nil, noTok, ownObject},
 		{"PUT /api/shared-notes/{id}/vote", s.handleVoteSharedNote, accUser, nil, noTok, ownObject},
+		// Dictionary corrections (#333, docs/contracts/corrections/): anyone
+		// signed in suggests; the scope's reviewers decide (the admin and group
+		// rows below). {id} of DELETE is the caller's own waiting suggestion.
+		{"POST /api/entries/{id}/corrections", s.handleSuggestCorrection, accUser, nil, noTok, ownSelf},
+		{"GET /api/corrections/mine", s.handleMyCorrections, accUser, nil, noTok, ownSelf},
+		{"DELETE /api/corrections/{id}", s.handleWithdrawCorrection, accUser, nil, noTok, ownObject},
 		// The listening card's homophones (#135): signed in, like the compounds; no tokens.
 		{"GET /api/entries/{id}/homophones", s.handleEntryHomophones, accUser, nil, noTok, ownServer},
 		// The character origin (#230): signed in, like the word map's compounds; no tokens.
@@ -805,6 +815,10 @@ func (s *server) routes() []route {
 		// A picture of a dictionary's structured content (#299): signed in, no tokens.
 		{"GET /api/dictionaries/{id}/media", s.handleDictionaryMedia, accUser, nil, noTok, ownServer},
 		{"DELETE /api/admin/dictionaries/{id}", s.handleUninstallDictionary, accAdmin, nil, noTok, ownAdmin},
+		// Dictionary corrections of the server scope (#333): server admins.
+		{"GET /api/admin/corrections", s.handleAdminCorrections, accAdmin, nil, noTok, ownAdmin},
+		{"POST /api/admin/corrections/{id}/decision", s.handleAdminCorrectionDecision, accAdmin, nil, noTok, ownAdmin},
+		{"GET /api/admin/corrections/export", s.handleAdminCorrectionExport, accAdmin, nil, noTok, ownAdmin},
 		// Group and personal dictionaries (#318): the owner's; an admin sees metadata only.
 		{"GET /api/admin/dictionaries/scoped", s.handleAdminScopedDictionaries, accAdmin, nil, noTok, ownAdmin},
 		{"GET /api/account/dictionaries", s.handleMyDictionaries, accUser, nil, noTok, ownSelf},

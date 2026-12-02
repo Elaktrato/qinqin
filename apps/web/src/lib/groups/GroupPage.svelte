@@ -28,6 +28,7 @@
 	import ScopedDictionaries from '$lib/settings/ScopedDictionaries.svelte';
 	import PersonSafety from '$lib/safety/PersonSafety.svelte';
 	import ReportsQueue from '$lib/safety/ReportsQueue.svelte';
+	import CorrectionQueue from '$lib/corrections/CorrectionQueue.svelte';
 	import DefaultsEditor from '$lib/groups/defaults/DefaultsEditor.svelte';
 	import { adminNames, groupCan, leaveOffered, removable, roleLabel, standingOf, statusLabel } from './rules';
 
@@ -218,6 +219,7 @@
 			<ScopedDictionaries groupId={id} />
 
 			<ReportsQueue scope={{ kind: 'group', groupId: id }} />
+			<CorrectionQueue scope={{ kind: 'group', groupId: id }} />
 			<DefaultsEditor scope={{ kind: 'group', groupId: id }} />
 		{/if}
 

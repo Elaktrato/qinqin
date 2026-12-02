@@ -118,6 +118,10 @@
 			"class": "write"
 		},
 		{
+			"pattern": "DELETE /api/corrections/{id}",
+			"class": "write"
+		},
+		{
 			"pattern": "DELETE /api/entries/{id}/examples/{draftId}",
 			"class": "write"
 		},
@@ -283,6 +287,14 @@
 		},
 		{
 			"pattern": "GET /api/admin/backup/{ticket}",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/admin/corrections",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/admin/corrections/export",
 			"class": "read"
 		},
 		{
@@ -486,6 +498,10 @@
 			"class": "read"
 		},
 		{
+			"pattern": "GET /api/corrections/mine",
+			"class": "read"
+		},
+		{
 			"pattern": "GET /api/courses",
 			"class": "read"
 		},
@@ -587,6 +603,14 @@
 		},
 		{
 			"pattern": "GET /api/groups/{id}/announcements",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/groups/{id}/corrections",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/groups/{id}/corrections/export",
 			"class": "read"
 		},
 		{
@@ -1046,6 +1070,10 @@
 			"class": "allow"
 		},
 		{
+			"pattern": "POST /api/admin/corrections/{id}/decision",
+			"class": "write"
+		},
+		{
 			"pattern": "POST /api/admin/defaults/apply",
 			"class": "write"
 		},
@@ -1278,6 +1306,10 @@
 			"class": "read"
 		},
 		{
+			"pattern": "POST /api/entries/{id}/corrections",
+			"class": "write"
+		},
+		{
 			"pattern": "POST /api/entries/{id}/examples",
 			"class": "write"
 		},
@@ -1335,6 +1367,10 @@
 		},
 		{
 			"pattern": "POST /api/groups/{id}/announcements",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/groups/{id}/corrections/{correctionId}/decision",
 			"class": "write"
 		},
 		{

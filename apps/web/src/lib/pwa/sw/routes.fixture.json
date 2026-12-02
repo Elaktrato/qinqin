@@ -116,6 +116,10 @@
 		"access": "user"
 	},
 	{
+		"pattern": "DELETE /api/corrections/{id}",
+		"access": "user"
+	},
+	{
 		"pattern": "DELETE /api/entries/{id}/examples/{draftId}",
 		"access": "user"
 	},
@@ -282,6 +286,14 @@
 	{
 		"pattern": "GET /api/admin/backup/{ticket}",
 		"access": "public"
+	},
+	{
+		"pattern": "GET /api/admin/corrections",
+		"access": "admin"
+	},
+	{
+		"pattern": "GET /api/admin/corrections/export",
+		"access": "admin"
 	},
 	{
 		"pattern": "GET /api/admin/dashboard",
@@ -484,6 +496,10 @@
 		"access": "public"
 	},
 	{
+		"pattern": "GET /api/corrections/mine",
+		"access": "user"
+	},
+	{
 		"pattern": "GET /api/courses",
 		"access": "user"
 	},
@@ -585,6 +601,14 @@
 	},
 	{
 		"pattern": "GET /api/groups/{id}/announcements",
+		"access": "group-admin"
+	},
+	{
+		"pattern": "GET /api/groups/{id}/corrections",
+		"access": "group-admin"
+	},
+	{
+		"pattern": "GET /api/groups/{id}/corrections/export",
 		"access": "group-admin"
 	},
 	{
@@ -1044,6 +1068,10 @@
 		"access": "admin"
 	},
 	{
+		"pattern": "POST /api/admin/corrections/{id}/decision",
+		"access": "admin"
+	},
+	{
 		"pattern": "POST /api/admin/defaults/apply",
 		"access": "admin"
 	},
@@ -1276,6 +1304,10 @@
 		"access": "user"
 	},
 	{
+		"pattern": "POST /api/entries/{id}/corrections",
+		"access": "user"
+	},
+	{
 		"pattern": "POST /api/entries/{id}/examples",
 		"access": "user"
 	},
@@ -1333,6 +1365,10 @@
 	},
 	{
 		"pattern": "POST /api/groups/{id}/announcements",
+		"access": "group-admin"
+	},
+	{
+		"pattern": "POST /api/groups/{id}/corrections/{correctionId}/decision",
 		"access": "group-admin"
 	},
 	{

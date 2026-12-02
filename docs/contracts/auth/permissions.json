@@ -176,6 +176,12 @@
 			"owner": "self"
 		},
 		{
+			"pattern": "DELETE /api/corrections/{id}",
+			"access": "user",
+			"token": null,
+			"owner": "object"
+		},
+		{
 			"pattern": "DELETE /api/entries/{id}/examples/{draftId}",
 			"access": "user",
 			"token": null,
@@ -438,6 +444,18 @@
 			"access": "public",
 			"token": null,
 			"owner": "ticket"
+		},
+		{
+			"pattern": "GET /api/admin/corrections",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "GET /api/admin/corrections/export",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
 		},
 		{
 			"pattern": "GET /api/admin/dashboard",
@@ -765,6 +783,12 @@
 			"owner": "server"
 		},
 		{
+			"pattern": "GET /api/corrections/mine",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
 			"pattern": "GET /api/courses",
 			"access": "user",
 			"token": null,
@@ -943,6 +967,18 @@
 		},
 		{
 			"pattern": "GET /api/groups/{id}/announcements",
+			"access": "group-admin",
+			"token": null,
+			"owner": "group"
+		},
+		{
+			"pattern": "GET /api/groups/{id}/corrections",
+			"access": "group-admin",
+			"token": null,
+			"owner": "group"
+		},
+		{
+			"pattern": "GET /api/groups/{id}/corrections/export",
 			"access": "group-admin",
 			"token": null,
 			"owner": "group"
@@ -1725,6 +1761,12 @@
 			"owner": "admin"
 		},
 		{
+			"pattern": "POST /api/admin/corrections/{id}/decision",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
 			"pattern": "POST /api/admin/defaults/apply",
 			"access": "admin",
 			"token": null,
@@ -2080,6 +2122,12 @@
 			"owner": "server"
 		},
 		{
+			"pattern": "POST /api/entries/{id}/corrections",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
 			"pattern": "POST /api/entries/{id}/examples",
 			"access": "user",
 			"token": null,
@@ -2171,6 +2219,12 @@
 		},
 		{
 			"pattern": "POST /api/groups/{id}/announcements",
+			"access": "group-admin",
+			"token": null,
+			"owner": "group"
+		},
+		{
+			"pattern": "POST /api/groups/{id}/corrections/{correctionId}/decision",
 			"access": "group-admin",
 			"token": null,
 			"owner": "group"
