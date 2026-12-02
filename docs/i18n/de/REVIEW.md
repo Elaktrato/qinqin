@@ -812,4 +812,21 @@ The 110 new keys (`groups.*`, `admin.groups.*`, the user list's groups dialog `a
   `groups.members.withdrawn` was added for a withdrawn invitation.
 - Glossary: a section „Groups (#313)“.
 
+## Permissions per group (2026-12-02, #319)
+
+The 31 new keys (`groups.permissions.*`, `apiError.permissionDenied`), read by two native-German teacher agents (R1,
+R2, `claude -p --effort high`, no tools) with the screens described and the glossary. Applied (builder's decisions):
+
+- Agreed by both: „Anzeigesprache“ for the interface language (`key.changeLanguage.label` „Anzeigesprache ändern“,
+  `off.changeLanguage`, R2's „… kann hier nicht geändert werden“); „Tagebuch-Durchsichten“ in `key.aiOwnKey.hint`
+  (the glossary's term for the AI review); `key.changeTheme.hint` „Hellen oder dunklen Modus, Designs und
+  Akzentfarbe wählen. Lese- und Barrierefreiheitseinstellungen lassen sich immer ändern.“ („bleiben frei“ was
+  unclear); `liftNamed` with the permission name in „…“ (it is an infinitive phrase); `admin.intro` without the
+  genitive chain, „hat ein „Verbieten“ in einer davon Vorrang … Gruppen-Admins können Berechtigungen nur
+  ausschalten.“; `defaults.heading` „Standardberechtigungen“.
+- One reviewer, applied: „mitgeliefert“ for the built-in sources (R1, glossary); the closed compound „Serverstandard“
+  in both options and the quote in `defaults.intro` (R1; R2 accepted the hyphen, the glossary closes such compounds).
+- English follow-up: `liftNamed` quotes the name too („Turn “{name}” back on“).
+- Glossary: a section „Permissions per group (#319)“.
+
 ## Registration approval (2026-12-02, #321)

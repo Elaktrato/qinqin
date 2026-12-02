@@ -40,6 +40,8 @@
 
 	let view = $state<ExamplesView | null>(null);
 	let available = $state<boolean | null>(null);
+	// #319: the caller's groups do not allow AI (the status says so).
+	let denied = $state(false);
 	let names = $state<ReadonlyMap<string, string>>(new Map());
 	let level = $state<ExampleLevel>('beginner');
 	let levelPicked = $state(false);
@@ -80,7 +82,10 @@
 
 	$effect(() => {
 		getAiStatus().then(
-			(s) => (available = s.available),
+			(s) => {
+				available = s.available;
+				denied = s.reason === 'permission_denied';
+			},
 			() => (available = false)
 		);
 		void loadProviderNames(session.caches.providerNames).then((m) => (names = m));
@@ -157,7 +162,9 @@
 	<section class="ai-examples" aria-labelledby="ai-examples-heading">
 		<h2 id="ai-examples-heading" tabindex="-1">{t('entry.examples.heading')}</h2>
 		{#if drafts.length === 0}<p class="intro">{t('entry.examples.intro')}</p>{/if}
-		{#if available === false}
+		{#if available === false && denied}
+			<p class="hint">{t('groups.permissions.off.aiOwnKey')}</p>
+		{:else if available === false}
 			<p class="hint">{t('entry.examples.noKey')} <a href="/settings?tab=ai">{t('entry.examples.settingsLink')}</a></p>
 		{:else}
 			<div class="generate">

@@ -89,6 +89,8 @@ var Inventory = []Entry{
 	{"passkeys", "public_key", NotSecret, "a passkey's public key (public by design; it verifies, it cannot sign)"},
 	{"passkeys", "credential_id", NotSecret, "the id the authenticator names a passkey by; the browser sends it in every ceremony"},
 	{"passkey_handles", "handle", NotSecret, "the WebAuthn user handle, a random id (no personal data); it signs nothing"},
+	{"permission_defaults", "perm_key", NotSecret, "a permission's name such as aiOwnKey (#319), not a key"},
+	{"group_permissions", "perm_key", NotSecret, "a permission's name such as aiOwnKey (#319), not a key"},
 
 	// Named like secrets, but not secrets.
 	{"*", "content_hash", NotSecret, "digest of public pack content"},

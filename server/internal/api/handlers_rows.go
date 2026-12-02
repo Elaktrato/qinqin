@@ -8,6 +8,7 @@ import (
 	"time"
 
 	"qinqin/internal/keyed"
+	"qinqin/internal/permissions"
 	"qinqin/internal/workspaces"
 )
 
@@ -126,6 +127,17 @@ func (s *server) handlePutRow(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusBadRequest, "bad_request", "data must be valid JSON.")
 		return
 	}
+	// #319: changing the theme (mode, a slot's theme or accent) needs changeTheme.
+	if key == appearanceKey {
+		changes, err := s.themeChoiceChanges(r.Context(), u.ID, body)
+		if err != nil {
+			writeInternal(w, r)
+			return
+		}
+		if changes && !s.requirePermission(w, r, u, permissions.ChangeTheme) {
+			return
+		}
+	}
 	row, err := keyed.Put(r.Context(), s.db, u.ID, ws, key, json.RawMessage(body), nil)
 	if err != nil {
 		writeInternal(w, r)
@@ -147,6 +159,9 @@ func (s *server) handleDeleteRow(w http.ResponseWriter, r *http.Request) {
 	}
 	key := r.PathValue("key")
 	if !rowKeyAllowed(w, key, ws) {
+		return
+	}
+	if key == appearanceKey && !s.requirePermission(w, r, u, permissions.ChangeTheme) { // #319
 		return
 	}
 	err := keyed.Delete(r.Context(), s.db, u.ID, ws, key, time.Time{})

@@ -524,6 +524,10 @@ var authzProbes = map[string][]authzProbe{
 	"DELETE /api/groups/{id}/invites/{inviteId}": {{path: "/api/groups/{grpB}/invites/{invB}"}, {path: "/api/groups/{grpC}/invites/{invB}", want: 403},
 		// alice's own group: bob's invite is not one of its invites.
 		{path: "/api/groups/{grpA}/invites/{invB}"}},
+	// Permissions per group (#319): group admins only, like the members list.
+	"GET /api/groups/{id}/permissions": {{path: "/api/groups/{grpB}/permissions"}, {path: "/api/groups/{grpC}/permissions", want: 403}},
+	"PUT /api/groups/{id}/permissions": {{path: "/api/groups/{grpB}/permissions", body: `{"narrowed":{"aiOwnKey":true}}`},
+		{path: "/api/groups/{grpC}/permissions", body: `{"narrowed":{"aiOwnKey":true}}`, want: 403}},
 	"PUT /api/rows/{key}":    {{path: "/api/rows/known:1?workspace={wsB}", body: `{"id":"taken"}`}},
 	"DELETE /api/rows/{key}": {{path: "/api/rows/known:1?workspace={wsB}"}},
 }

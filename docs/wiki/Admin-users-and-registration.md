@@ -48,6 +48,17 @@ Groups bring people on one server together: a family, a class, a book club, a te
 - **Leaving**: members leave a group on its page unless leaving is locked. The last group admin cannot leave; name another one first. **Deleting** a group (typed name and your password) removes its memberships and invite links, never an account or study data. A deleted account's memberships go with it; a group whose last group admin was deleted stays, without one.
 - Making someone a group admin, allowing new accounts and deleting a group ask for your password again (below). Every change is in the audit log with who made it.
 
+### Permissions per group
+
+What members of a group may do (#319). Four permissions exist today: **Upload books and texts** (your own files, pasted text, subtitles or a web page; books from the built-in sources stay available), **AI features with your own key**, **Change the interface language** and **Change the theme** (light or dark mode, themes and accents; the reading and accessibility settings in Appearance always stay free).
+
+- **Default permissions** (Admin → Groups, below the list): what people may do when no group decides, that is people in no group and groups set to "Server default". Everything is allowed out of the box, as before.
+- **A group's permissions** (Manage → Permissions): per permission **Server default**, **Allow** or **Deny**. A person in several groups gets a permission if any of their groups allows it, **unless one of them denies it**: a deny always wins. Invitations not yet accepted do not count.
+- **Group admins can only narrow**: on the group's page they turn a permission off for their group (a deny for its members, themselves included); they can never turn on what you do not give. Their narrowing shows as "Turned off by a group admin" in your view, and **Turn back on** lifts it.
+- **Server administrators** are never restricted by a group.
+- **The server enforces every permission**: a request for something not allowed answers `403 permission_denied`, whatever the app shows, also for access tokens. The app hides what is not allowed and says why ("Your group's settings …"). Turning off the language or the theme keeps each person's current choice.
+- Every change (a default, a group's value, a narrowing, lifting one) is in the audit log with who made it. Deleting a group deletes its permissions; the server backup holds them.
+
 ## Users (Admin → Users)
 
 - **Create user**: username, an optional email, a temporary password (**Generate** makes one) and the **Administrator** box. The new user must choose their own password at the first sign-in; their session can do nothing else until then. Ticking Administrator asks for your own password as well.

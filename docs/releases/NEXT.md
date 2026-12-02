@@ -40,6 +40,13 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   deleted after 30 days. Administrators see the count on the Sign-ups tab and get at most one email an hour. Spam
   protection without a CAPTCHA: a hidden field, 3 sign-ups an hour per address, 30 in all, 200 waiting at most.
   **Every invite link now expires within 90 days**; links that never expired get 30 days from the upgrade.
+
+- **Permissions per group** (#319, Settings → Admin → Groups): per group, allow or deny uploading your own books and
+  texts, AI features with your own key, changing the interface language and changing the theme (the reading and
+  accessibility settings always stay free), with server defaults for everyone else. In several groups, any group's
+  allow is enough unless another group denies; group admins can only turn things off for their group. The server
+  enforces every permission (`403 permission_denied`); the app hides what is not allowed and says why. Every change
+  is audited.
 - **Secrets at rest** (#328): a new page lists where every secret lives and how it is protected
   ([Secrets at rest](../wiki/Admin-secrets.md)). `qinqin secret status` counts the values sealed with
   `QINQIN_SECRET`, `qinqin secret rotate` re-seals all of them under a new secret in one transaction (a wrong old

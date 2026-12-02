@@ -1,0 +1,121 @@
+// Package permissions is what members of a group may do (#319,
+// docs/contracts/group-permissions/): the permission keys, the rule that
+// combines a user's groups, and the stored server defaults, group values
+// and group admins' narrowings.
+//
+// The rule: a server admin is always granted. Otherwise any of the user's
+// active groups that denies (the server admin's deny, or a group admin's
+// narrowing) wins; else any group that allows grants; else the server
+// default decides. A user in no group gets the server default.
+//
+// The API enforces every key (internal/api, permissions.go); the web only
+// hides what is not granted.
+package permissions
+
+import "slices"
+
+// Key names one permission.
+type Key string
+
+// The keys shipped, in display order (keys.json).
+const (
+	UploadTexts    Key = "uploadTexts"
+	AIOwnKey       Key = "aiOwnKey"
+	ChangeLanguage Key = "changeLanguage"
+	ChangeTheme    Key = "changeTheme"
+)
+
+var keys = []Key{UploadTexts, AIOwnKey, ChangeLanguage, ChangeTheme}
+
+// reserved names belong to features still to come (#318, #142, #59,
+// #236); they are refused until their issue adds them.
+var reserved = []Key{"importDictionaries", "publishDecks", "shareTexts", "shareJournal", "social"}
+
+// Keys returns the shipped keys in display order.
+func Keys() []Key { return slices.Clone(keys) }
+
+// Known reports a shipped key.
+func Known(name string) bool { return slices.Contains(keys, Key(name)) }
+
+// Reserved reports a name kept for a later feature.
+func Reserved(name string) bool { return slices.Contains(reserved, Key(name)) }
+
+// BuiltinDefault is a key's server default until an administrator changes
+// it: every key is allowed, as before permissions existed.
+func BuiltinDefault(Key) bool { return true }
+
+// The server admin's value of a key in a group.
+const (
+	ValueInherit = "inherit"
+	ValueAllow   = "allow"
+	ValueDeny    = "deny"
+)
+
+// ValidValue reports one of the three values.
+func ValidValue(v string) bool { return v == ValueInherit || v == ValueAllow || v == ValueDeny }
+
+// Why a decision came out as it did.
+const (
+	ReasonDefault     = "default"     // no group allowed or denied: the server default
+	ReasonGroup       = "group"       // a group allows
+	ReasonDenied      = "denied"      // a group denies (or its group admin narrowed it)
+	ReasonServerAdmin = "serverAdmin" // server admins are always granted
+)
+
+// GroupValue is one group's setting of one key.
+type GroupValue struct {
+	Value    string `json:"value"`    // ValueInherit, ValueAllow or ValueDeny
+	Narrowed bool   `json:"narrowed"` // a group admin turned it into a deny
+}
+
+// Effective is the group's value after the narrowing.
+func (g GroupValue) Effective() string {
+	if g.Narrowed {
+		return ValueDeny
+	}
+	if g.Value == "" {
+		return ValueInherit
+	}
+	return g.Value
+}
+
+// Given is what the server admin gives the group: allow, deny, or the
+// default for inherit.
+func Given(value string, def bool) bool {
+	switch value {
+	case ValueAllow:
+		return true
+	case ValueDeny:
+		return false
+	}
+	return def
+}
+
+// Grants is what the group gives its members after the narrowing.
+func (g GroupValue) Grants(def bool) bool { return !g.Narrowed && Given(g.Value, def) }
+
+// Decision is whether a user may, and why.
+type Decision struct {
+	Allowed bool   `json:"allowed"`
+	Reason  string `json:"reason"`
+}
+
+// Resolve applies the rule to the user's active groups (any order).
+func Resolve(serverAdmin bool, def bool, groups []GroupValue) Decision {
+	if serverAdmin {
+		return Decision{Allowed: true, Reason: ReasonServerAdmin}
+	}
+	allow := false
+	for _, g := range groups {
+		switch g.Effective() {
+		case ValueDeny:
+			return Decision{Allowed: false, Reason: ReasonDenied}
+		case ValueAllow:
+			allow = true
+		}
+	}
+	if allow {
+		return Decision{Allowed: true, Reason: ReasonGroup}
+	}
+	return Decision{Allowed: def, Reason: ReasonDefault}
+}
