@@ -130,8 +130,42 @@ route takes an access token; none is cached by the service worker. The group rou
 
 ## i18n: not reviewed
 
-(Filled in with the keys when the web task lands; no teacher reviews from 2026-12-02, #376.)
+No teacher reviews from 2026-12-02 (owner decision); for #376. Checked by hand against `docs/i18n/{de,ja}/GLOSSARY.md`
+(Wiederholung/復習, Zwei-Faktor-Anmeldung/2段階認証, Zugriffstoken/アクセストークン, Anmeldesitzung/ログインセッション,
+Aktivität/アクティビティ, du form, です/ます, no あなた, no spaces around placeholders in Japanese). The English CSV
+column names are the API field names and are not translated.
+
+- New (71): `admin.overview.apply`, `admin.overview.computedAt`, `admin.overview.count`, `admin.overview.detail.account`, `admin.overview.detail.activeDays`, `admin.overview.detail.chart`, `admin.overview.detail.created`, `admin.overview.detail.dayLine`, `admin.overview.detail.groups`, `admin.overview.detail.lastSignIn`, `admin.overview.detail.lastUsed`, `admin.overview.detail.manage`, `admin.overview.detail.neverUsed`, `admin.overview.detail.noSessions`, `admin.overview.detail.noSignIn`, `admin.overview.detail.noTokens`, `admin.overview.detail.sessionLine`, `admin.overview.detail.sessions`, `admin.overview.detail.title`, `admin.overview.detail.tokenLine`, `admin.overview.detail.tokens`, `admin.overview.details`, `admin.overview.detailsFor`, `admin.overview.empty`, `admin.overview.export`, `admin.overview.exportFailed`, `admin.overview.filter.activity`, `admin.overview.filter.allGroups`, `admin.overview.filter.everyone`, `admin.overview.filter.group`, `admin.overview.filter.inactiveFor`, `admin.overview.filter.noTwoStep`, `admin.overview.filters`, `admin.overview.intro`, `admin.overview.loadError`, `admin.overview.more`, `admin.overview.order.asc`, `admin.overview.order.desc`, `admin.overview.order.label`, `admin.overview.privacy`, `admin.overview.reviews`, `admin.overview.search`, `admin.overview.sessions`, `admin.overview.since.days`, `admin.overview.since.never`, `admin.overview.since.today`, `admin.overview.sort.createdAt`, `admin.overview.sort.daysSinceActive`, `admin.overview.sort.joinedAt`, `admin.overview.sort.label`, `admin.overview.sort.lastSeenAt`, `admin.overview.sort.lastSignInAt`, `admin.overview.sort.reviews30`, `admin.overview.sort.reviews7`, `admin.overview.sort.storage`, `admin.overview.sort.username`, `admin.overview.storage`, `admin.overview.storageAt`, `admin.overview.storageNone`, `admin.overview.storageOpen`, `admin.overview.storageUnknown`, `admin.overview.title`, `admin.overview.tokens`, `admin.overview.twoStep.email`, `admin.overview.twoStep.none`, `admin.overview.twoStep.some`, `admin.overview.twoStep.totp`, `groups.activity.intro`, `groups.activity.loadError`, `groups.activity.title`, `settings.admin.overview`.
+- Changed (2, the consent texts now say group admins see activity numbers): `admin.groups.intro`, `groups.join.privacy`.
 
 ## Execution record
 
-(Filled in as the work lands.)
+1. `846a5c11` plan.
+2. `41d212e0` `internal/overview`: test-first (the package did not compile before `overview.go`/`query.go` existed);
+   one test failed once on its own seed (`mfa_totp.created_at`), then all seven passed. The N+1 guard counts
+   statements through `dbtest.Counting`: the same number for 3 and 300 users. A one-off timing run (not committed):
+   400 users with 1,500 events each (600,000 events) read their activity in 247 ms; the plan uses the covering index
+   `idx_study_events_user_type_ts` per user.
+3. `859ab1af` routes, handlers, the authz probe (`GET /api/groups/{id}/overview`: group B 404, group C as a plain
+   member 403; written before the fixtures were regenerated), `permissions.json`, the routes fixture, API docs.
+   `handlers_overview_test.go` was written after the handlers; it caught that `admin` access answers an anonymous
+   caller 403, so the two admin routes use `admin-signed-in` (401), like the storage overview.
+4. `a9fd8b0c` contract 98: `overview.json` (field lists per viewer, bounds, answers), the Go key comparison against
+   live answers, README, CHANGELOG, version.
+5. `8f19107e` web: `lib/api/overview.ts`, `overviewView.ts` (written before its test), `UserOverview.svelte`,
+   `UserOverviewDetail.svelte`, `GroupActivity.svelte`, Admin → Overview, the consent texts, 71 new and 2 changed
+   strings, `user-overview.spec.ts`. The first catalogue run failed on a plural that was not the whole message
+   (`admin.overview.detail.dayLine`). `6aa81503`: the full vitest run caught the CSV file name using the UTC day
+   (`utcGuard`); it now uses the local day.
+6. `f488ac7d` wiki (Users and registration, Settings tour), NEXT.md.
+
+## Gates (`6aa81503`)
+
+- Go (on `f488ac7d`, no Go change since): gofmt and vet clean; `go test -count=1 -p 2 ./...` 84 packages ok, one
+  failure, the known no-IPv6 `TestHostnameResolvingToEmbeddedFormIsRefused`.
+- Scripts: `node --test scripts/*.test.mjs` 405 tests, 399 pass, 0 fail, 6 skipped; `gen-api-docs --check` and
+  `check-sources` clean; no conflict markers.
+- Web: `npm run check` 0 errors (2,661 files); `npm run build` ok; full vitest on `f488ac7d`: 954 files, 18,828
+  passed, 1 failed (`utcGuard`, fixed in `6aa81503`; the affected files then passed, the full suite was not run
+  again); e2e `user-overview.spec.ts`, `groups.spec.ts` and `phone-width.spec.ts` in all three projects: 81 passed.
+  The full e2e suite was not run (the shared web lock was busy for over an hour with six parallel builders).
