@@ -29,6 +29,7 @@
 	} from '$lib/routing/routeAccess';
 	import UpdateBanner from '$lib/pwa/UpdateBanner.svelte';
 	import OfflineBanner from '$lib/pwa/OfflineBanner.svelte';
+	import AnnouncementBanners from '$lib/announcements/AnnouncementBanners.svelte';
 	import { persistOnceNow } from '$lib/pwa/install';
 	import { prepareActiveWorkspace } from '$lib/pwa/prepareRuntime';
 	import { startReminders } from '$lib/reminders/runtime';
@@ -130,6 +131,11 @@
 	// elsewhere) closes it; the modal's own navigations close it first and
 	// reopen it once they land (session.studyModal.show after goto).
 	afterNavigate(() => app.session?.studyModal.hide());
+	// The announcements (#320): a full session loads them once and again when the tab comes back into view.
+	$effect(() => {
+		const s = signedIn && !restricted ? session : null;
+		if (s !== null) untrack(() => s.announcements.start());
+	});
 
 	// A guard redirect replaces the history entry it leaves: Back from
 	// home after signing in must not land on /login only to be sent home
@@ -420,6 +426,7 @@
 		<div class="panel">
 			<UpdateBanner />
 			<OfflineBanner />
+			{#if signedIn && !restricted && session !== null}<AnnouncementBanners {session} />{/if}
 			{#if workspaceError && signedIn && !restricted}
 				<p class="workspace-error" role="alert">
 					{workspaceError}

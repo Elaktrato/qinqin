@@ -84,6 +84,7 @@
 				<MenuItem separator />
 				{#if !restricted}
 					<MenuItem href="/settings" icon="settings">{t('nav.settings')}</MenuItem>
+					<MenuItem href="/announcements" icon="info">{t('announcements.menu')}</MenuItem>
 					<MenuItem
 						keepOpen
 						focus
