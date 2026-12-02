@@ -33,12 +33,14 @@ const row = (id: number, extra: Record<string, unknown> = {}) => ({
 
 let list: ReturnType<typeof row>[] = [];
 let createError: ApiError | null = null;
+let lifetime: { defaultDays?: number; maxDays?: number } = {};
 beforeEach(() => {
 	list = [row(2, { scope: 'write', workspaceId: 7 }), row(1)];
 	createError = null;
+	lifetime = {};
 	ctx.session.workspaces.set({ list: [{ id: 7, name: 'Chinese', language: 'zh' } as never], current: null });
 	vi.mocked(api).mockImplementation((async (url: string, opts?: { method?: string; body?: Record<string, unknown> }) => {
-		if (url === '/api/account/tokens' && !opts?.method) return { accessTokens: list };
+		if (url === '/api/account/tokens' && !opts?.method) return { accessTokens: list, ...lifetime };
 		if (url === '/api/account/tokens' && opts?.method === 'POST') {
 			if (createError) throw createError;
 			const created = row(3, { name: opts.body?.name, scope: opts.body?.scope });
@@ -156,6 +158,31 @@ describe('Settings → Account: access tokens', () => {
 		await fireEvent.click(within(dialog).getByRole('button', { name: 'Create token' }));
 		expect((await within(dialog).findByRole('alert')).textContent).toContain('The name must be 1 to 64 characters.');
 		expect(vi.mocked(api).mock.calls.some(([, o]) => (o as { method?: string })?.method === 'POST')).toBe(false);
+	});
+
+	it('warns about a token that expires within 7 days (#328)', async () => {
+		const soon = new Date(Date.now() + 3 * 24 * 3600 * 1000 + 600_000).toISOString();
+		list = [row(2, { expiresAt: soon }), row(1)];
+		render(AccessTokens, { context: ctx.context });
+		const table = await screen.findByRole('table', { name: 'Access tokens' });
+		expect((await screen.findByRole('status')).textContent).toContain('1 token expires within 7 days');
+		const rows = within(table).getAllByRole('row');
+		expect(rows[1].textContent).toContain('Replace soon');
+		expect(rows[2].textContent).not.toContain('Replace soon');
+	});
+
+	it("offers the server's lifetimes and starts at its default (#328)", async () => {
+		lifetime = { defaultDays: 30, maxDays: 60 };
+		render(AccessTokens, { context: ctx.context });
+		await screen.findByRole('table', { name: 'Access tokens' });
+		const dialog = await openAndFill();
+		const select = within(dialog).getByLabelText('Expires after') as HTMLSelectElement;
+		expect([...select.options].map((o) => o.value)).toEqual(['7', '30', '60']);
+		expect(select.value).toBe('30');
+		await fireEvent.click(within(dialog).getByRole('button', { name: 'Create token' }));
+		await within(dialog).findByLabelText('Your new access token');
+		const call = vi.mocked(api).mock.calls.find(([u, o]) => u === '/api/account/tokens' && (o as { method?: string })?.method === 'POST');
+		expect(call?.[1]).toMatchObject({ body: { expiresInDays: 30 } });
 	});
 
 	it('revokes one token after a confirmation', async () => {

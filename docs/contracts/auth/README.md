@@ -46,7 +46,12 @@ examples of its throttling subset and a test checks that both agree on every cod
 - Send it like a session: `Authorization: Bearer qq_pat_...`. A bearer starting with `qq_pat_` is
   only ever looked up as an access token, anything else only as a session token.
 - `scope` `read` or `write`; `workspaceId` `null` (all workspaces) or one workspace; `expiresInDays`
-  1-365, always set. At most 20 live tokens per user (`409 token_limit`).
+  1 to the server's `maxDays` (365 unless the operator lowered it); absent or `null` means the
+  server's `defaultDays` (90 unless the operator changed it, #328). Every token expires. The list
+  answer carries `defaultDays` and `maxDays`: offer lifetimes up to `maxDays` and preselect
+  `defaultDays`. A lowered `maxDays` also shortens older tokens to `createdAt` + `maxDays`. Show a
+  warning for a live token that expires within 7 days. At most 20 live tokens per user
+  (`409 token_limit`).
 - Only routes whose row declares token use accept one; every other route answers
   `403 token_not_allowed` before the token is looked up (account, sign-in, admin, backup, AI,
   journal, workspace management, the token routes themselves). The gate's order: not allowed (403)

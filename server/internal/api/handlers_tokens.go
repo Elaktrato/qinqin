@@ -31,7 +31,7 @@ type tokenCreateBody struct {
 	Name            string `json:"name"`
 	Scope           string `json:"scope"`
 	WorkspaceID     *int64 `json:"workspaceId"`
-	ExpiresInDays   int    `json:"expiresInDays"`
+	ExpiresInDays   *int   `json:"expiresInDays"` // absent or null: the server's default lifetime
 	CurrentPassword string `json:"currentPassword"`
 	// Code is a current authenticator or recovery code, required from a user
 	// who has an authenticator (#325).
@@ -55,7 +55,12 @@ func (s *server) handleCreateToken(w http.ResponseWriter, r *http.Request) {
 	if !readAccountBodyStrict(w, r, &req) {
 		return
 	}
-	treq := auth.TokenRequest{Name: req.Name, Scope: req.Scope, WorkspaceID: req.WorkspaceID, ExpiresInDays: req.ExpiresInDays}
+	life := s.tokenLifetime()
+	days := life.DefaultDays
+	if req.ExpiresInDays != nil {
+		days = *req.ExpiresInDays
+	}
+	treq := auth.TokenRequest{Name: req.Name, Scope: req.Scope, WorkspaceID: req.WorkspaceID, ExpiresInDays: days, MaxDays: life.MaxDays}
 	if !writeTokenRequestError(w, auth.ValidateTokenRequest(treq)) {
 		return
 	}
@@ -152,7 +157,8 @@ func writeTokenRequestError(w http.ResponseWriter, err error) bool {
 }
 
 // handleListTokens serves GET /api/account/tokens: the caller's tokens,
-// newest first, never a token or a hash.
+// newest first, never a token or a hash, with the server's token lifetime
+// (defaultDays, maxDays) for the create form.
 func (s *server) handleListTokens(w http.ResponseWriter, r *http.Request) {
 	p := s.requireTokenManager(w, r)
 	if p == nil {
@@ -163,7 +169,8 @@ func (s *server) handleListTokens(w http.ResponseWriter, r *http.Request) {
 		writeInternal(w, r)
 		return
 	}
-	writeJSON(w, http.StatusOK, map[string]any{"accessTokens": list})
+	life := s.tokenLifetime()
+	writeJSON(w, http.StatusOK, map[string]any{"accessTokens": list, "defaultDays": life.DefaultDays, "maxDays": life.MaxDays})
 }
 
 // handleRevokeToken serves DELETE /api/account/tokens/{id} (204); unknown

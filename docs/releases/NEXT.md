@@ -6,6 +6,9 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 - Sessions now end 365 days after sign-in (#325): anyone who signed in more than a year ago signs in again once after
   the upgrade. Migration 076 changes the address index only (every stored address is kept).
+- The server now creates its files for its own user only, and at start removes group and other access from the data
+  directory, the database and `backups/` (#328). A host user other than root who read the data directory directly
+  needs root (or a group ACL) from now on.
 
 - The two reading fonts (Atkinson Hyperlegible and OpenDyslexic, about 540 KB) ship as font packs in the image;
   `qinqin serve` installs them at start when they are not installed yet (an administrator's uninstall is kept), so no
@@ -22,6 +25,14 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   five times the indexed text.
 
 ## New
+
+- **Secrets at rest** (#328): a new page lists where every secret lives and how it is protected
+  ([Secrets at rest](../wiki/Admin-secrets.md)). `qinqin secret status` counts the values sealed with
+  `QINQIN_SECRET`, `qinqin secret rotate` re-seals all of them under a new secret in one transaction (a wrong old
+  secret changes nothing) and `qinqin secret forget-unreadable` clears values no secret opens, for example after
+  restoring a backup made under another secret, which `serve` now reports at start. Personal access tokens expire
+  after 90 days unless their creator picks another lifetime; `QINQIN_TOKEN_DAYS` and `QINQIN_TOKEN_MAX_DAYS` change
+  the default and lower the longest, and the token list warns a week before a token expires (contract 89).
 
 - **Scheduled off-site backups** (#233, Settings → Admin → Backup): the whole server is backed up daily or weekly at a
   set time to S3-compatible storage (AWS, Backblaze B2, MinIO, Hetzner…), a WebDAV folder (Nextcloud, ownCloud) or a

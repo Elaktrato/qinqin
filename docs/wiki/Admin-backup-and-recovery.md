@@ -42,7 +42,8 @@ docker exec <container> qinqin backup --out /data/backups/qinqin-$(date +%F).tar
 
 Copying the whole volume of a stopped container also works, without the app. A book added while the backup ran may be left as an orphan file, a book deleted during it may lack its text.
 
-Restoring without the same secret loses the sealed values: users enter AI keys again, the admin re-enters the SMTP password, and **users with an authenticator can no longer pass the second step**: they sign in with a recovery code, or you reset their two-step sign-in (Settings → Admin → Users).
+Restoring without the same secret loses the sealed values (the start log counts them; see [Restoring with a
+different `QINQIN_SECRET`](Admin-secrets#restoring-with-a-different-qinqin_secret)): users enter AI keys again, the admin re-enters the SMTP password, and **users with an authenticator can no longer pass the second step**: they sign in with a recovery code, or you reset their two-step sign-in (Settings → Admin → Users).
 
 A server backup is a copy of everything at that moment, so sessions and [access tokens](API-Access-tokens) revoked after it was taken come back with it. After restoring one, sign everyone out: in Settings → Admin → Users choose **Sign out everywhere** for each user (it ends their sessions and revokes their access tokens), yourself last; or turn on **Require two-factor authentication for everyone** with **Sign everyone else out now**, which ends every other session and revokes every access token (yours too) in one step. People then sign in again and make new tokens.
 
@@ -114,7 +115,10 @@ On any machine with the qinqin binary or image (or the `age` tool, version 1.3 o
 
 ## Rotating `QINQIN_SECRET`
 
-Put the old value into `QINQIN_SECRET_PREVIOUS`, set the new one in `QINQIN_SECRET`, and restart once. At start the AI keys, the SMTP password, the off-site backup credential and the authenticator secrets sealed with the previous secret are re-encrypted with the new one (the log gives counts, for example `rotated 3 AI keys to the new QINQIN_SECRET`); then remove `QINQIN_SECRET_PREVIOUS`. A key sealed with a secret the server no longer knows shows as "enter it again" instead of failing. Keep the secret backed up separately from `/data`.
+`qinqin secret rotate` re-seals every value in one transaction and changes nothing when a value opens with neither
+secret; `qinqin secret status` shows what is sealed with which secret ([Secrets at rest, rotation and
+backups](Admin-secrets#checking-and-rotating-qinqin_secret)). Or put the old value into `QINQIN_SECRET_PREVIOUS`, set
+the new one in `QINQIN_SECRET`, and restart once. At start the AI keys, the SMTP password, the off-site backup credential and the authenticator secrets sealed with the previous secret are re-encrypted with the new one (the log gives counts, for example `rotated 3 AI keys to the new QINQIN_SECRET`); then remove `QINQIN_SECRET_PREVIOUS`. A key sealed with a secret the server no longer knows shows as "enter it again" instead of failing. Keep the secret backed up separately from `/data`.
 
 ## The command line
 
@@ -128,6 +132,7 @@ Run these inside the container: `docker compose exec qinqin qinqin <command>`, o
 | `qinqin recover --username <name> [--enable] [--admin] [--reset-mfa]` | For a locked-out account: sets a new temporary password, which must be changed at the next sign-in, and ends every session of the account. The password comes from `QINQIN_PASSWORD` or one line of standard input; a terminal echoes what you type, so prefer the variable or a pipe. `--enable` re-enables a disabled account; `--admin` makes it an administrator (on a disabled account it needs `--enable`); `--reset-mfa` also removes the authenticator, the recovery codes and the email-code method. Pending reset links are cancelled |
 | `qinqin backup --out <file or -> [--only db,books,packs,audio]` | The server archive, as above |
 | `qinqin doctor [--json] [--quick] [--fix] [--remove-orphans] [--packs <dir>[,<dir>...]]` | The health checks: database, packs, download packages, search, settings, storage and bundled packs, with the fix for each finding; exit code 1 on a problem. `--fix` applies the safe repairs; never migrates. See [Health checks](Admin-health) |
+| `qinqin secret status`, `qinqin secret rotate`, `qinqin secret forget-unreadable` | Counts the sealed values per secret; re-seals what `QINQIN_SECRET_PREVIOUS` sealed under `QINQIN_SECRET` in one transaction (nothing changes if anything opens with neither); clears values no secret opens. The secrets come from the two variables, never from arguments ([Secrets at rest](Admin-secrets)) |
 | `qinqin backup-decrypt --key <key file> --in <backup> --out <file or ->` | Decrypts an [off-site backup](#restoring-an-off-site-backup) into the server archive. The passphrase comes from `QINQIN_BACKUP_PASSPHRASE` or one line of standard input (a terminal echoes it). Needs no data directory and no `QINQIN_SECRET` |
 
 Example: `docker compose exec -e QINQIN_PASSWORD='a new temporary one' qinqin qinqin recover --username alice --reset-mfa`. An administrator without a prompt (a script or provisioning, with `QINQIN_BOOTSTRAP_ADMIN=off` so the server does not also create `admin`): `docker compose exec -e QINQIN_PASSWORD='at least ten characters' qinqin qinqin adduser --admin --username you`.
