@@ -197,7 +197,12 @@
 		current.outbox.start();
 		void current.features.load();
 		void current.permissions.load();
-		void loadShellWorkspaces();
+		// Then the decks a default gave this user (#314), into the workspaces just loaded.
+		void loadShellWorkspaces().then(() => {
+			if (!current.alive || !current.workspaces.loaded) return;
+			// Loaded on demand: the add-to-deck plan stays out of the first page's bundle.
+			void import('$lib/defaults/sessionDecks').then((m) => m.copyDefaultDecks(current)).catch(() => undefined);
+		});
 	});
 
 	// The interface language of this page load (#297, lib/i18n/interfaceLanguage.ts): once `me` and the workspace

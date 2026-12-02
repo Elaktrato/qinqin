@@ -24,6 +24,7 @@
 	import BulkActionsDialog from './BulkActionsDialog.svelte';
 	import { doneText } from './bulkView';
 	import GroupPermissionsAdmin from './GroupPermissionsAdmin.svelte';
+	import DefaultsEditor from '$lib/defaults/DefaultsEditor.svelte';
 	import ReauthFields from './ReauthFields.svelte';
 	import { reauthBody, reauthError, reauthFocus, reauthNeedsCode, reauthReady, type Reauth } from './reauth';
 
@@ -239,6 +240,8 @@
 		</Section>
 
 		<GroupPermissionsAdmin groupId={id} />
+
+		<DefaultsEditor scope={{ kind: 'adminGroup', groupId: id }} />
 
 		<div class="danger">
 			<Button tone="danger" disabled={busy} onclick={() => (bulkOpen = true)}>{t('admin.bulk.group.open')}</Button>
