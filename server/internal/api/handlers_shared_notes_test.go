@@ -175,9 +175,12 @@ func init() {
 		return n.ID
 	}
 	blockProbes["GET /api/entries/{id}/shared-notes"] = func(t *testing.T, e *groupEnv) {
-		annNote(t, e)
-		if l := e.sharedNotes(e.ben); len(l) != 0 {
-			t.Errorf("ann's anonymous note listed for ben across the block: %+v", l)
+		id := annNote(t, e)
+		// Other probes share this env and may add ben's own notes: only ann's must be absent.
+		for _, n := range e.sharedNotes(e.ben) {
+			if n.ID == id {
+				t.Errorf("ann's anonymous note listed for ben across the block: %+v", n)
+			}
 		}
 	}
 	blockProbes["POST /api/entries/{id}/shared-notes"] = func(t *testing.T, e *groupEnv) {
