@@ -26,6 +26,7 @@
 - [Journal sharing](Journal-sharing)
 - [Shared library](Shared-library)
 - [Shared mnemonics](Shared-mnemonics)
+- [Dictionary corrections](Dictionary-corrections)
 - [Settings tour](Settings-tour)
 - [Appearance and themes](Appearance-and-themes)
 - [Accounts and sign-in](Accounts-and-sign-in)

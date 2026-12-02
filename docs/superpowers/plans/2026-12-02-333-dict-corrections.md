@@ -136,8 +136,25 @@ edits and approves, or reverts it.
 
 ## i18n: not reviewed
 
-Filled in with the web task.
+Teacher reviews were not run (brief). 83 new keys in en, de and ja (notes.json for every one), self-checked
+against the glossaries: Korrektur / 訂正 (a correction), Zählwort / 量詞 (measure word), freigeben / 承認 and ablehnen /
+却下 (approve, reject), Gruppen-Admins / グループ管理者. Open point for #376: **Report** is 通報 here (as in #329's
+safety strings) while #332's shared mnemonics say 報告; one of them should change.
+
+`admin.audit.action.correctionApproved`, `admin.audit.action.correctionRejected`, `admin.audit.action.correctionReverted`, `admin.corrections.actionError`, `admin.corrections.after`, `admin.corrections.approve`, `admin.corrections.approveEdited`, `admin.corrections.approved`, `admin.corrections.authorGone`, `admin.corrections.before`, `admin.corrections.by`, `admin.corrections.closed`, `admin.corrections.conflict`, `admin.corrections.done`, `admin.corrections.edit`, `admin.corrections.export`, `admin.corrections.exportError`, `admin.corrections.introGroup`, `admin.corrections.introServer`, `admin.corrections.keep`, `admin.corrections.license`, `admin.corrections.loadError`, `admin.corrections.loading`, `admin.corrections.none`, `admin.corrections.noteLabel`, `admin.corrections.nothing`, `admin.corrections.now`, `admin.corrections.pending`, `admin.corrections.reason`, `admin.corrections.reject`, `admin.corrections.revert`, `admin.corrections.source`, `admin.corrections.statusLabel`, `admin.corrections.title`, `admin.delete.preview.corrections`, `entry.corrections.actionFailed`, `entry.corrections.applied`, `entry.corrections.correctedGroup`, `entry.corrections.form.addSense`, `entry.corrections.form.everyone`, `entry.corrections.form.exampleText`, `entry.corrections.form.exampleTranslation`, `entry.corrections.form.failed`, `entry.corrections.form.glosses`, `entry.corrections.form.kind`, `entry.corrections.form.license`, `entry.corrections.form.measureHint`, `entry.corrections.form.pos`, `entry.corrections.form.reading`, `entry.corrections.form.reason`, `entry.corrections.form.reviewed`, `entry.corrections.form.reviewedGroup`, `entry.corrections.form.scope`, `entry.corrections.form.sense`, `entry.corrections.form.sent`, `entry.corrections.form.source`, `entry.corrections.form.submit`, `entry.corrections.form.title`, `entry.corrections.fromEdit`, `entry.corrections.group`, `entry.corrections.kind.example`, `entry.corrections.kind.meaning`, `entry.corrections.kind.measureWord`, `entry.corrections.kind.partOfSpeech`, `entry.corrections.kind.reading`, `entry.corrections.loadFailed`, `entry.corrections.loading`, `entry.corrections.mine`, `entry.corrections.mineEmpty`, `entry.corrections.mineIntro`, `entry.corrections.note`, `entry.corrections.report`, `entry.corrections.reportName`, `entry.corrections.server`, `entry.corrections.status.approved`, `entry.corrections.status.pending`, `entry.corrections.status.rejected`, `entry.corrections.status.reverted`, `entry.corrections.suggest`, `entry.corrections.title`, `entry.corrections.withdraw`, `entry.corrections.withdrawn`, `settings.admin.corrections`
 
 ## Execution record
 
-Filled in as tasks land.
+Built inline in one builder session; nothing pushed.
+
+| task | commit | test-first? |
+|---|---|---|
+| 1 plan | a17441b3 | n/a |
+| 2 corrections package, migration 097, delete rules | 1d0f0d87 | layer, validate and store tests written first (red at compile time); the group-delete and purge test after the delete rules |
+| 3 API routes and the layer wiring | 820575d9 | no: handler, block and matrix tests written after the handlers |
+| 4 contract 111 | de6a1c95 | contract tests with the fixtures |
+| 5 web | d68c0c64 | the rules module test-first; the dom tests after the components |
+| 6 docs | this commit | n/a |
+
+Not run here: the e2e spec `dict-corrections.spec.ts` and the new phone-width path (owner rule, CI runs them); no
+browser looked at the form, the queue or `/corrections`.
