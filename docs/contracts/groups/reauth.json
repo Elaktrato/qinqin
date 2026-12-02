@@ -1,0 +1,14 @@
+{
+  "_doc": "When a server administrator's group action asks for re-authentication (currentPassword, plus code from an administrator with an authenticator; auth/README.md): it raises someone's privilege, lowers a protection or destroys shared data. A client asks for the password exactly when reauth is true; the server enforces the same rule (contract_groups_test.go replays it; the web reads it in apps/web/src/lib/groups/reauth.ts). groupPatch: PATCH /api/admin/groups/{id}, current is the stored group. memberRole: PUT /api/admin/groups/{id}/members/{userId}. deleteGroup: DELETE /api/admin/groups/{id} (always, with confirm: the group's name).",
+  "groupPatch": [
+    {"name": "allow new accounts", "current": {"allowNewAccounts": false}, "patch": {"allowNewAccounts": true}, "reauth": true},
+    {"name": "allow new accounts again (no-op)", "current": {"allowNewAccounts": true}, "patch": {"allowNewAccounts": true}, "reauth": false},
+    {"name": "stop new accounts", "current": {"allowNewAccounts": true}, "patch": {"allowNewAccounts": false}, "reauth": false},
+    {"name": "rename and lock", "current": {"allowNewAccounts": false}, "patch": {"name": "Class 3C", "locked": true}, "reauth": false}
+  ],
+  "memberRole": [
+    {"name": "make a group admin", "role": "groupAdmin", "reauth": true},
+    {"name": "add a member or make a group admin a member", "role": "member", "reauth": false}
+  ],
+  "deleteGroup": {"reauth": true}
+}

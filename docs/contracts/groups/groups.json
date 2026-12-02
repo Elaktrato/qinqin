@@ -1,0 +1,103 @@
+{
+  "_doc": "The group routes' answers (#313). Go: server/internal/api/contract_groups_test.go replays every case against a running server (status, key sets and JSON types; error codes exactly). Web: apps/web/src/lib/api/groups.test.ts decodes every body with the client's types. Roles are member | groupAdmin, states active | pending; joinedAt is null while pending. A member's view never lists the members: it names the group admins and counts the active members (group admins included). The token appears only in an invite's create answer; joinPath and registerPath carry it in the fragment, which never reaches a server. registerPath is null unless the invite can create accounts (the group allows new accounts, or a server administrator made it).",
+  "my_groups": {
+    "request": {"method": "GET", "path": "/api/groups"},
+    "status": 200,
+    "body": {"groups": [{"id": 3, "name": "Class 3B", "description": "Thursdays, 5 pm", "locked": false, "memberCount": 12, "admins": [{"id": 4, "name": "ms_li"}], "role": "member", "status": "pending", "joinedAt": null}]}
+  },
+  "view": {
+    "request": {"method": "GET", "path": "/api/groups/{id}"},
+    "status": 200,
+    "body": {"group": {"id": 3, "name": "Class 3B", "description": "Thursdays, 5 pm", "locked": true, "memberCount": 12, "admins": [{"id": 4, "name": "ms_li"}], "role": "member", "status": "active", "joinedAt": "2026-12-01T09:00:00Z"}}
+  },
+  "join_check": {
+    "request": {"method": "POST", "path": "/api/groups/join/check", "body": {"invite": "<token>"}},
+    "status": 200,
+    "body": {"group": {"id": 3, "name": "Class 3B", "description": "Thursdays, 5 pm"}}
+  },
+  "join": {
+    "request": {"method": "POST", "path": "/api/groups/join", "body": {"invite": "<token>"}},
+    "status": 200,
+    "body": {"group": {"id": 3, "name": "Class 3B", "description": "Thursdays, 5 pm", "locked": false, "memberCount": 13, "admins": [{"id": 4, "name": "ms_li"}], "role": "member", "status": "active", "joinedAt": "2026-12-01T09:00:00Z"}, "joined": true}
+  },
+  "join_invalid": {
+    "request": {"method": "POST", "path": "/api/groups/join", "body": {"invite": "<a plain, used up, expired or revoked invite>"}},
+    "status": 403,
+    "body": {"error": "invite_invalid", "message": "This invite link is no longer valid."}
+  },
+  "leave_locked": {
+    "request": {"method": "POST", "path": "/api/groups/{id}/leave"},
+    "status": 409,
+    "body": {"error": "group_locked", "message": "This group is locked: members cannot leave it. Ask a group admin."}
+  },
+  "leave_last_group_admin": {
+    "request": {"method": "POST", "path": "/api/groups/{id}/leave"},
+    "status": 409,
+    "body": {"error": "last_group_admin", "message": "You are the group's last group admin. Ask the server admin to name another one first."}
+  },
+  "members": {
+    "request": {"method": "GET", "path": "/api/groups/{id}/members"},
+    "status": 200,
+    "body": {"members": [{"id": 4, "username": "ms_li", "role": "groupAdmin", "status": "active", "joinedAt": "2026-12-01T09:00:00Z"}, {"id": 9, "username": "tom", "role": "member", "status": "pending", "joinedAt": null}]}
+  },
+  "add_member": {
+    "request": {"method": "POST", "path": "/api/groups/{id}/members", "body": {"username": "tom"}},
+    "status": 201,
+    "body": {"member": {"id": 9, "username": "tom", "role": "member", "status": "pending", "joinedAt": null}}
+  },
+  "edit": {
+    "request": {"method": "PATCH", "path": "/api/groups/{id}", "body": {"description": "Thursdays, 5 pm", "locked": true}},
+    "status": 200,
+    "body": {"group": {"id": 3, "name": "Class 3B", "description": "Thursdays, 5 pm", "locked": true, "memberCount": 12, "admins": [{"id": 4, "name": "ms_li"}], "role": "groupAdmin", "status": "active", "joinedAt": "2026-12-01T09:00:00Z"}}
+  },
+  "create_invite": {
+    "request": {"method": "POST", "path": "/api/groups/{id}/invites", "body": {"maxUses": 30, "expiresInDays": 7, "note": "spring term"}},
+    "status": 201,
+    "body": {"invite": {"id": 5, "note": "spring term", "maxUses": 30, "uses": 0, "expiresAt": "2026-12-08T09:00:00Z", "createdAt": "2026-12-01T09:00:00Z", "createdBy": {"id": 4, "name": "ms_li"}, "state": "active", "group": {"id": 3, "name": "Class 3B"}}, "token": "tok_example", "joinPath": "/groups#join=<token>", "registerPath": null, "newAccounts": false}
+  },
+  "invites": {
+    "request": {"method": "GET", "path": "/api/groups/{id}/invites"},
+    "status": 200,
+    "body": {"invites": [{"id": 5, "note": "spring term", "maxUses": 30, "uses": 2, "expiresAt": "2026-12-08T09:00:00Z", "createdAt": "2026-12-01T09:00:00Z", "createdBy": {"id": 4, "name": "ms_li"}, "state": "active", "group": {"id": 3, "name": "Class 3B"}}]}
+  },
+  "invite_must_expire": {
+    "request": {"method": "POST", "path": "/api/groups/{id}/invites", "body": {"expiresInDays": null}},
+    "status": 422,
+    "body": {"error": "invalid_invite", "message": "A group invite must expire within 1 to 90 days."}
+  },
+  "admin_create": {
+    "request": {"method": "POST", "path": "/api/admin/groups", "body": {"name": "Class 3B", "description": "Thursdays, 5 pm"}},
+    "status": 201,
+    "body": {"group": {"id": 3, "name": "Class 3B", "description": "Thursdays, 5 pm", "locked": false, "allowNewAccounts": false, "memberCount": 0, "adminCount": 0, "pendingCount": 0, "createdAt": "2026-12-01T09:00:00Z", "updatedAt": "2026-12-01T09:00:00Z"}}
+  },
+  "admin_name_taken": {
+    "request": {"method": "POST", "path": "/api/admin/groups", "body": {"name": "class 3b"}},
+    "status": 409,
+    "body": {"error": "group_name_taken", "message": "Another group has this name."}
+  },
+  "admin_set_member": {
+    "request": {"method": "PUT", "path": "/api/admin/groups/{id}/members/{userId}", "body": {"role": "groupAdmin", "currentPassword": "<your own password>", "code": "<only when YOU have an authenticator>"}},
+    "status": 201,
+    "body": {"member": {"id": 4, "username": "ms_li", "role": "groupAdmin", "status": "active", "joinedAt": "2026-12-01T09:00:00Z"}}
+  },
+  "admin_list": {
+    "request": {"method": "GET", "path": "/api/admin/groups"},
+    "status": 200,
+    "body": {"groups": [{"id": 3, "name": "Class 3B", "description": "Thursdays, 5 pm", "locked": false, "allowNewAccounts": false, "memberCount": 1, "adminCount": 1, "pendingCount": 0, "createdAt": "2026-12-01T09:00:00Z", "updatedAt": "2026-12-01T09:00:00Z"}]}
+  },
+  "admin_get": {
+    "request": {"method": "GET", "path": "/api/admin/groups/{id}"},
+    "status": 200,
+    "body": {"group": {"id": 3, "name": "Class 3B", "description": "Thursdays, 5 pm", "locked": false, "allowNewAccounts": false, "memberCount": 1, "adminCount": 1, "pendingCount": 0, "createdAt": "2026-12-01T09:00:00Z", "updatedAt": "2026-12-01T09:00:00Z"}, "members": [{"id": 4, "username": "ms_li", "role": "groupAdmin", "status": "active", "joinedAt": "2026-12-01T09:00:00Z"}]}
+  },
+  "admin_user_groups": {
+    "request": {"method": "GET", "path": "/api/admin/users/{id}/groups"},
+    "status": 200,
+    "body": {"groups": [{"id": 3, "name": "Class 3B", "role": "groupAdmin", "status": "active", "joinedAt": "2026-12-01T09:00:00Z"}]}
+  },
+  "admin_delete": {
+    "request": {"method": "DELETE", "path": "/api/admin/groups/{id}", "body": {"confirm": "Class 3B", "currentPassword": "<your own password>", "code": "<only when YOU have an authenticator>"}},
+    "status": 204,
+    "body": null
+  }
+}

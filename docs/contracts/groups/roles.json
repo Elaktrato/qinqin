@@ -1,0 +1,27 @@
+{
+  "_doc": "What each role may do in a group (#313): the answer status of each action per role. Replayed by server/internal/api/contract_groups_test.go against a running server (one fresh group per action, the roles in the order of `order`), and read by the web app (apps/web/src/lib/groups/roles.ts), which shows an action's control only to a role whose answer is 2xx. The world: a group with two group admins (the caller groupAdmin, and {groupAdmin2}), two members (the caller member, and {member2}), a person asked to join (pending), someone who is not in it (outsider), a server administrator who is not in it (serverAdmin), an account `zedd` in no group, and an invite of the group ({invite}). `setup` locked: the group is locked first. A group admin's actions on another group are the outsider's answers (404); the authorization matrix walks that for every route.",
+  "roles": {
+    "groupAdmin": "an active group admin of the group",
+    "member": "an active member who is not a group admin",
+    "pending": "a person a group admin asked to join, who has not accepted",
+    "outsider": "a signed-in user who is not in the group",
+    "serverAdmin": "a server administrator who is not in the group (manages it through /api/admin/groups)"
+  },
+  "order": ["outsider", "pending", "member", "serverAdmin", "groupAdmin"],
+  "actions": [
+    {"id": "view", "method": "GET", "path": "/api/groups/{group}", "answers": {"outsider": 404, "pending": 200, "member": 200, "serverAdmin": 404, "groupAdmin": 200}},
+    {"id": "accept", "method": "POST", "path": "/api/groups/{group}/accept", "answers": {"outsider": 404, "pending": 200, "member": 200, "serverAdmin": 404, "groupAdmin": 200}},
+    {"id": "leave", "method": "POST", "path": "/api/groups/{group}/leave", "answers": {"outsider": 404, "pending": 204, "member": 204, "serverAdmin": 404, "groupAdmin": 204}},
+    {"id": "leaveLocked", "setup": "locked", "method": "POST", "path": "/api/groups/{group}/leave", "answers": {"outsider": 404, "pending": 204, "member": 409, "serverAdmin": 404, "groupAdmin": 204}},
+    {"id": "members", "method": "GET", "path": "/api/groups/{group}/members", "answers": {"outsider": 404, "pending": 404, "member": 403, "serverAdmin": 404, "groupAdmin": 200}},
+    {"id": "addMember", "method": "POST", "path": "/api/groups/{group}/members", "body": {"username": "zedd"}, "answers": {"outsider": 404, "pending": 404, "member": 403, "serverAdmin": 404, "groupAdmin": 201}},
+    {"id": "removeMember", "method": "DELETE", "path": "/api/groups/{group}/members/{member2}", "answers": {"outsider": 404, "pending": 404, "member": 403, "serverAdmin": 404, "groupAdmin": 204}},
+    {"id": "removeGroupAdmin", "method": "DELETE", "path": "/api/groups/{group}/members/{groupAdmin2}", "answers": {"outsider": 404, "pending": 404, "member": 403, "serverAdmin": 404, "groupAdmin": 403}},
+    {"id": "edit", "method": "PATCH", "path": "/api/groups/{group}", "body": {"description": "Fridays", "locked": true}, "answers": {"outsider": 404, "pending": 404, "member": 403, "serverAdmin": 404, "groupAdmin": 200}},
+    {"id": "invites", "method": "GET", "path": "/api/groups/{group}/invites", "answers": {"outsider": 404, "pending": 404, "member": 403, "serverAdmin": 404, "groupAdmin": 200}},
+    {"id": "createInvite", "method": "POST", "path": "/api/groups/{group}/invites", "body": {"maxUses": 5, "expiresInDays": 7}, "answers": {"outsider": 404, "pending": 404, "member": 403, "serverAdmin": 404, "groupAdmin": 201}},
+    {"id": "revokeInvite", "method": "DELETE", "path": "/api/groups/{group}/invites/{invite}", "answers": {"outsider": 404, "pending": 404, "member": 403, "serverAdmin": 404, "groupAdmin": 204}},
+    {"id": "manage", "method": "GET", "path": "/api/admin/groups/{group}", "answers": {"outsider": 403, "pending": 403, "member": 403, "serverAdmin": 200, "groupAdmin": 403}},
+    {"id": "manageRoles", "method": "PUT", "path": "/api/admin/groups/{group}/members/{member2}", "body": {"role": "member"}, "answers": {"outsider": 403, "pending": 403, "member": 403, "serverAdmin": 200, "groupAdmin": 403}}
+  ]
+}

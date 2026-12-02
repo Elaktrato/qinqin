@@ -5,6 +5,31 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #313 — user groups with group admins (contract 88)
+
+- **New contract `groups/`**: the group and role model (`README.md`), what each role may do (`roles.json`, replayed
+  per role against the server), the answers (`groups.json`) and when the server administrator re-authenticates
+  (`reauth.json`: granting group admin, allowing new accounts, deleting a group).
+- **New routes:** `GET /api/groups`, `POST /api/groups/join/check`, `POST /api/groups/join`, `GET|PATCH
+  /api/groups/{id}`, `POST /api/groups/{id}/accept|leave`, `GET|POST /api/groups/{id}/members`, `DELETE
+  /api/groups/{id}/members/{userId}`, `GET|POST /api/groups/{id}/invites`, `DELETE
+  /api/groups/{id}/invites/{inviteId}`, `GET|POST /api/admin/groups`, `GET|PATCH|DELETE /api/admin/groups/{id}`,
+  `PUT|DELETE /api/admin/groups/{id}/members/{userId}`, `GET /api/admin/users/{id}/groups`. None takes an access
+  token or is cached by the service worker.
+- **Permission table (`auth/permissions.json`):** the reserved owner `group` and access class `group-admin` are now
+  used: not in the group answers 404 `not_found`, a plain member on a group-admin route 403 `forbidden`.
+- **Invites (`auth/invites.json`):** every invite carries `group` (null, or `{id, name}`); `state` `inactive` also
+  marks a group invite whose creator no longer stands; `POST /api/admin/invites` takes `groupId`. Registering with a
+  group invite joins the group.
+- **Errors:** new `group_name_taken`, `group_locked`, `last_group_admin` (409); `forbidden`'s meaning covers the
+  group-admin routes.
+- **Deletion preview:** new count `groups`. **Personal backup:** `account.json` `groups` (optional, information
+  only, never restored).
+- **Audit:** new actions `group_created`, `group_updated`, `group_deleted`, `group_member_added`,
+  `group_role_changed`, `group_member_requested`, `group_member_accepted`, `group_member_declined`,
+  `group_member_joined`, `group_member_left`, `group_member_removed`, `group_invite_created`,
+  `group_invite_revoked`; new detail key `groupId`.
+
 ## #325 — accounts and sessions review (contract 82)
 
 - **Email addresses belong to whoever proves them** (`auth/README.md`, migration 076): only verified addresses are
