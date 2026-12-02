@@ -18,6 +18,7 @@ import { addBook, addBookChapters, addCards, putRow } from '../support/study';
 import { ulid } from '../support/api';
 import { interfaceLang, msg, msgPattern } from '../support/messages';
 import { fakeVoice } from '../support/voice';
+import { ADMIN } from '../support/build';
 
 test.use({ viewport: PHONE, hasTouch: true, isMobile: true });
 // Many pages per test: a longer hang backstop than the suite's 60 s.
@@ -26,7 +27,7 @@ test.describe.configure({ timeout: 120_000 });
 /** The learner's Settings tabs (lib/settings/tabs.ts; Data and Admin are the administrator's). */
 const LEARNER_TABS = ['workspaces', 'layout', 'appearance', 'study', 'keyboard', 'features', 'notifications', 'ai', 'account'];
 /** The Admin tab's sections (ADMIN_SECTIONS in lib/settings/tabs.ts). */
-const ADMIN_SECTIONS = ['users', 'invites', 'email', 'security', 'backup', 'storage', 'health', 'updates'];
+const ADMIN_SECTIONS = ['users', 'groups', 'invites', 'email', 'security', 'backup', 'storage', 'health', 'updates'];
 
 /** A run of 120 characters with no break opportunity. */
 const LONG = 'x'.repeat(120);
@@ -91,6 +92,7 @@ test('every main page fits a 360 px phone', async ({ page, learner }) => {
 		'/notebook',
 		'/notebook/practise',
 		'/plan',
+		'/groups',
 		'/scripts',
 		'/practice',
 		'/practice/conjugation',
@@ -550,6 +552,17 @@ test('Settings → Data with a long pack, and every Admin section, fit a 360 px 
 		await expectNoSidewaysScroll(page, 'Settings → Data');
 	});
 	for (const section of ADMIN_SECTIONS) await check(page, `/settings?tab=admin&section=${section}`);
+});
+
+test('the group pages fit a 360 px phone: a long name and description (#313)', async ({ page, admin, learner }) => {
+	const { group } = await admin.post<{ group: { id: number } }>('/api/admin/groups', {
+		name: `${'x'.repeat(70)}${Date.now().toString(36)}`.slice(0, 80),
+		description: LONG
+	});
+	const me = await learner.api.get<{ id: number }>('/api/auth/me');
+	await admin.call('PUT', `/api/admin/groups/${group.id}/members/${me.id}`, { role: 'groupAdmin', currentPassword: ADMIN.password });
+	await check(page, '/groups');
+	await check(page, `/groups/${group.id}`);
 });
 
 test('a planted overflow fails the guard', async ({ page }) => {

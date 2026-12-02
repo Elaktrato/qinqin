@@ -82,7 +82,9 @@ const ROUTE_TITLES: Record<string, () => string> = {
 	// The mistake notebook (#227) is no section; its pages keep its title.
 	'/notebook': () => t('study.notebook.title'),
 	// The study plan (#226) is no section either.
-	'/plan': () => t('study.plan.title')
+	'/plan': () => t('study.plan.title'),
+	// Groups (#313) are no section; the group page sets its own name.
+	'/groups': () => t('groups.title')
 };
 
 /**
@@ -102,5 +104,5 @@ export function phoneTitle(
 	if (section) return section.label;
 	const trimmed = path.length > 1 ? path.replace(/\/+$/, '') : path;
 	const first = `/${trimmed.split('/')[1] ?? ''}`;
-	return (ROUTE_TITLES[trimmed] ?? (first === '/practice' || first === '/notebook' ? ROUTE_TITLES[first] : undefined))?.() ?? APP_NAME;
+	return (ROUTE_TITLES[trimmed] ?? (first === '/practice' || first === '/notebook' || first === '/groups' ? ROUTE_TITLES[first] : undefined))?.() ?? APP_NAME;
 }

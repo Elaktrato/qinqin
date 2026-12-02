@@ -49,6 +49,7 @@ export type UserActionId =
 	| 'resetLink'
 	| 'revokeResetLink'
 	| 'signOutEverywhere'
+	| 'groups'
 	| 'resetMfa'
 	| 'removePicture'
 	| 'delete';
@@ -85,6 +86,7 @@ const ACTION_LABELS: Record<UserActionId, MessageKey> = {
 	resetLink: 'admin.users.action.resetLink',
 	revokeResetLink: 'admin.users.action.revokeResetLink',
 	signOutEverywhere: 'admin.users.action.signOutEverywhere',
+	groups: 'admin.users.action.groups',
 	resetMfa: 'admin.users.action.resetMfa',
 	removePicture: 'admin.users.action.removePicture',
 	delete: 'admin.users.action.delete'
@@ -129,7 +131,7 @@ export function userRows(users: readonly AdminUserDto[], selfId: number, now: Da
 		const plain = (id: UserActionId): UserAction => ({ id, label: t(ACTION_LABELS[id]), disabled: false });
 		const actions: UserAction[] = [u.admin ? guard('removeAdmin') : plain('makeAdmin')];
 		if (!self) actions.push(u.disabled ? plain('enable') : guard('disable'));
-		actions.push(plain('requirePasswordChange'), plain('resetLink'), plain('revokeResetLink'), plain('signOutEverywhere'));
+		actions.push(plain('requirePasswordChange'), plain('resetLink'), plain('revokeResetLink'), plain('signOutEverywhere'), plain('groups'));
 		// Not for oneself: Settings, Account manages one's own factors (the server answers self_target).
 		if (!self && hasSecondStep(u)) actions.push(plain('resetMfa'));
 		if (u.avatarUrl) actions.push(plain('removePicture'));

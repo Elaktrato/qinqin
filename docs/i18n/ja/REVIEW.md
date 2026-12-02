@@ -775,3 +775,29 @@ screen described and the glossary. Applied (builder's decisions):
 - Both OK: `expiryRange` 「有効期間は1〜{max}日にしてください。」 (the pattern of `nameLength`).
 - Not applied: B's 「早めに置き換えてください」 for `renewSoon` (nit, B accepts the current one; A: OK) — a short bold
   label under 「あと3日で期限切れ」, so the noun phrase 「まもなく置き換えが必要」 stays.
+
+## Groups with group admins (2026-12-02, #313)
+
+The 110 new keys (`groups.*`, `admin.groups.*`, the user list's groups dialog `admin.users.groups.*` and its action,
+`admin.delete.preview.groups`, `settings.admin.groups`, `settings.account.groups.*`, `apiError.groupNameTaken`,
+`apiError.groupLocked`, `apiError.lastGroupAdmin`), read by two native-Japanese teacher agents (R1, R2, `claude -p
+--effort high`, no tools) with the screens described and the glossary. The draft's `apiError.lastGroupAdmin` used
+あなた and was rewritten before the review. Applied (builder's decisions):
+
+- Agreed by both: `groups.error.action` 「操作に失敗しました。もう一度お試しください。」 (the glossary's sentence);
+  accept/decline 承諾/辞退 everywhere (buttons, screen-reader names, statuses; pairs with 未承諾); removing a member is
+  外す, never 削除 (削除 is deleting a group or an account): `members.remove`, `removeNamed`, `removed`,
+  `admin.users.groups.*`; `invites.intro` with 使用回数の上限; the existing-account link 既存アカウント用のリンク;
+  `lockedHint` 「クラスなどに向いています。ロック中でも、…外せます。」; `page.gone` 「…参加していないグループです。」;
+  the re-authentication prompts 「…ご自身のパスワードの入力が必要です。」; `newAccountsHint` with 停止中 (R1's form);
+  `delete.what`/`keeps` 「アカウントと学習データは削除されません。」; the typed name in 「」; verb-stem buttons and
+  headings (参加, 招待, グループに参加); `join.privacy` (R2's form); `page.back` グループ一覧; `noAdminsHint` with 指名 and
+  ご自身 (R2); `groupNameTaken` 「同じ名前のグループがすでにあります。」.
+- One reviewer, applied: `requests.title` 届いた招待 (R2), `field.name` グループ名, `field.locked` as an action with the
+  consequence in brackets, `leave.locked` and `apiError.groupLocked` with 依頼してください, `users.groups.title`
+  所属グループ, `delete.preview.groups` 参加情報, `account.groups.open` グループ一覧を開く (R1), `roleSet`
+  「{name}を{role}にしました。」 (R2); a withdrawn invitation has its own status `groups.members.withdrawn` (R2).
+- Both noted that `{names}` must use the list separator: the group admins are now joined with `Intl.ListFormat`
+  (「ann、tom」).
+- Not applied: a full-width space after ？ in `leave.confirm` (R2, conditional): the catalogue does not do it.
+- Glossary: a section 「Groups (#313)」.

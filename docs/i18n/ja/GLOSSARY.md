@@ -461,3 +461,19 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font/licence names stay as they are. Pu
 | Topic (the Grammar list's filter) / Topics (a lesson's chips) | トピック | as "topic labels"; not テーマ (UI theme) |
 | topic (は) as a grammar tag | 主題（は） | |
 | ability / completion / manner / time | 可能 / 動作の完了 / やり方 / 時間 | 完了 alone is the lesson state "Done" |
+
+## Groups (#313)
+
+| English | Japanese | Note |
+|---|---|---|
+| group / group admin / server admin | グループ / グループ管理者 / サーバー管理者 | never a bare 管理者 for the group role |
+| member / member count | メンバー / メンバー#人 | |
+| membership (count) | 参加情報 (#件) | |
+| invitation / accept / decline / withdraw | 招待 / 承諾 / 辞退 / 招待を取り消す | received invitations 届いた招待; open ones 未承諾の招待#件 |
+| Invited / Active (tags) | 招待中 / 参加中 | |
+| join / leave | 参加 / 退出 | buttons in stem form (参加, 招待) |
+| remove (a member) | 外す | never 削除: 削除 is deleting a group or an account |
+| lock / locked | ロック / ロック中; prose ロックされています | |
+| link for existing / new accounts | 既存アカウント用のリンク / 新規アカウント用のリンク | |
+| re-authentication | ご自身のパスワードの入力が必要です | |
+| list of names | joined by Intl.ListFormat (「ann、tom」) | |

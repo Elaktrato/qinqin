@@ -26,6 +26,13 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## New
 
+- **Groups with group admins** (#313, Settings → Admin → Groups, `/groups`): server administrators make groups (a
+  family, a class, a team), add members and name one or more group admins, a role below the administrators. Group
+  admins invite people by username (they accept or decline) or with invite links, remove members and can lock leaving
+  (for a class); their links create new accounts only when the administrator allows it for the group. Members see the
+  group and its group admins, never the member list; group admins never see anyone's study data. Every change is in
+  the audit log; deleting an account ends its memberships; a personal backup lists your groups for information.
+  Groups are the base for the permissions, defaults and classes that follow.
 - **Secrets at rest** (#328): a new page lists where every secret lives and how it is protected
   ([Secrets at rest](../wiki/Admin-secrets.md)). `qinqin secret status` counts the values sealed with
   `QINQIN_SECRET`, `qinqin secret rotate` re-seals all of them under a new secret in one transaction (a wrong old

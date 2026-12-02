@@ -69,6 +69,9 @@ var seedSQL = map[string][]string{
 	"passkey_handles":    {`INSERT INTO passkey_handles (user_id, handle, created_at) VALUES (?1, randomblob(32), 't')`},
 	"auth_challenges":    {`INSERT INTO auth_challenges (token_hash, kind, user_id, expires_at, created_at) VALUES ('ch' || ?1, 'mfa', ?1, 't', 't')`},
 	"invites":            {`INSERT INTO invites (token_hash, max_uses, created_by, created_at) VALUES ('ih' || ?1, 1, ?1, 't')`},
+	// #313: a group per seeded user (a group is server data and stays), and the membership.
+	"group_members": {`INSERT INTO user_groups (name, name_norm, created_at, updated_at) VALUES ('g' || ?1, 'g' || ?1, 't', 't')`,
+		`INSERT INTO group_members (group_id, user_id, role, status, join_seq, joined_at, created_at) VALUES ((SELECT id FROM user_groups WHERE name_norm = 'g' || ?1), ?1, 'group_admin', 'active', ?1, 't', 't')`},
 }
 
 // refColumns are the columns that point at a user; a table with one of
@@ -188,7 +191,7 @@ func TestDeleteUserRemovesEverythingPersonal(t *testing.T) {
 	sqlDB.Exec(`UPDATE auth_settings SET updated_by = ?`, a)
 
 	prev, err := auth.DeletionPreview(ctx, sqlDB, a)
-	want := auth.Preview{Workspaces: 1, StudyEvents: 1, KeyedRows: 1, Cards: 1, Books: 1, JournalEntries: 1, JournalConversations: 1, JournalPhotos: 1, AIKeys: 1, Sessions: 1, Overlays: 1, Sentences: 1, ExampleReports: 1, PictureReports: 1, AccessTokens: 1, Avatar: 1, AIAudio: 1, TranslationExercises: 1, SearchIndex: 1, Passkeys: 1, OwnThemes: 1}
+	want := auth.Preview{Workspaces: 1, StudyEvents: 1, KeyedRows: 1, Cards: 1, Books: 1, JournalEntries: 1, JournalConversations: 1, JournalPhotos: 1, AIKeys: 1, Sessions: 1, Overlays: 1, Sentences: 1, ExampleReports: 1, PictureReports: 1, AccessTokens: 1, Avatar: 1, AIAudio: 1, TranslationExercises: 1, SearchIndex: 1, Passkeys: 1, OwnThemes: 1, Groups: 1}
 	if err != nil || prev != want {
 		t.Fatalf("preview = %+v (%v), want %+v", prev, err, want)
 	}
@@ -363,6 +366,11 @@ func TestExportAndRestoreDecisionsPerTable(t *testing.T) {
 		case rows[tb.Name]:
 			if tb.Export != auth.ExportRows || tb.Restore != auth.RestoreReplace {
 				t.Errorf("%s must be exported and replaced", tb.Name)
+			}
+		case tb.Name == "group_members":
+			// #313: listed in account.json for information, never restored.
+			if tb.Export != auth.ExportRows || tb.Restore != auth.RestoreKeep {
+				t.Errorf("group_members: exported for information, kept on restore")
 			}
 		case tb.Name == "library_deletions":
 			if tb.Export != auth.ExportSkip || tb.Restore != auth.RestoreDrop {

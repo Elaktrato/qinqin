@@ -154,7 +154,7 @@
 				<tbody>
 					{#each rows as row (row.id)}
 						<tr>
-							<th scope="row">{row.note}</th>
+							<th scope="row">{row.note}{#if row.group}<span class="group"><Chip>{row.group}</Chip></span>{/if}</th>
 							<td><Chip>{row.state}</Chip></td>
 							<td>{row.uses}</td>
 							<td>{row.expires}</td>
@@ -201,6 +201,10 @@
 		flex-wrap: wrap;
 		gap: var(--space-2);
 		align-items: center;
+	}
+
+	.group {
+		margin-inline-start: var(--space-2);
 	}
 
 	.hint,

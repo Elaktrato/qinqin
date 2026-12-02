@@ -51,6 +51,8 @@ export interface DeletionPreview {
 	searchIndex?: number;
 	/** Your themes (#311). */
 	ownThemes?: number;
+	/** Group memberships and requests that end (#313). */
+	groups?: number;
 }
 
 export async function listUsers(): Promise<AdminUserDto[]> {

@@ -224,6 +224,31 @@ func WriteUser(ctx context.Context, db *sql.DB, dataDir string, userID int64, w 
 		}
 		acc.OwnThemes = append(acc.OwnThemes, b)
 	}
+	// Group memberships, for information only (#313).
+	rows, err = tx.QueryContext(ctx, `
+		SELECT g.name, m.role, m.status, m.joined_at FROM group_members m JOIN user_groups g ON g.id = m.group_id
+		WHERE m.user_id = ? ORDER BY g.name_norm, g.id`, userID)
+	if err != nil {
+		return man, fmt.Errorf("backup: groups: %w", err)
+	}
+	for rows.Next() {
+		var g GroupMembership
+		var joined sql.NullString
+		if err := rows.Scan(&g.Name, &g.Role, &g.Status, &joined); err != nil {
+			rows.Close()
+			return man, err
+		}
+		if g.Role == "group_admin" {
+			g.Role = "groupAdmin"
+		}
+		if joined.Valid {
+			g.JoinedAt = &joined.String
+		}
+		acc.Groups = append(acc.Groups, g)
+	}
+	if err := closeRows(rows); err != nil {
+		return man, err
+	}
 	if err := a.jsonFile(NameAccount, acc); err != nil {
 		return man, err
 	}
