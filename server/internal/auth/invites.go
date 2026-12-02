@@ -42,6 +42,10 @@ type NameRef struct {
 
 // newToken is 32 random bytes as 43 base64url characters (URL-safe, usable
 // in a link fragment).
+// NewOpaqueToken returns a fresh 256-bit handle, base64url (a passkey
+// ceremony's handle, #156).
+func NewOpaqueToken() string { return newToken() }
+
 func newToken() string {
 	return base64.RawURLEncoding.EncodeToString(randomBytes(32))
 }

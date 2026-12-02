@@ -8,9 +8,13 @@ export interface CreateTokenBody {
 	name: string;
 	scope: 'read' | 'write';
 	workspaceId: number | null;
-	/** Left out: the server's default lifetime. */
+	/** Left out: the server's default lifetime (#328). */
 	expiresInDays?: number;
-	currentPassword: string;
+	currentPassword?: string;
+	/** A current authenticator or recovery code; required from a user with an authenticator (#325). */
+	code?: string;
+	/** Replaces the password and the code (#156). */
+	passkeyConfirmation?: string;
 }
 
 export function createToken(body: CreateTokenBody): Promise<{ token: string; accessToken: TokenDto }> {

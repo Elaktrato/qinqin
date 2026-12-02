@@ -22,6 +22,7 @@ examples of its throttling subset and a test checks that both agree on every cod
 | `admin-reauth.json` | The rule for when PATCH users/{id} and PATCH settings/auth need re-authentication, as cases (decoded by Go and web tests) |
 | `mfa-login.json` | `mfa_required`, the second step, `mfa_enrollment_required`, sign-in by emailed code |
 | `mfa-setup.json` | Authenticator setup and confirm (secret and recovery codes shown once) |
+| `passkeys.json` | Passkeys (WebAuthn, #156): sign-in, the second step, register, list, rename, remove, confirmation of sensitive actions and every refusal (decoded by Go and web tests) |
 | `reset.json` | Reset link check and use (a login-shaped answer) |
 | `tokens.json` | Personal access tokens: create (the token is shown once), list, revoke one / all, and every refusal of the token gate |
 | `permissions.json` | GENERATED from the route table: the permission table (rule `auth/permissions`, below): every route with its access, the restrictions it accepts, its access token rule and the ownership it enforces |
@@ -31,13 +32,15 @@ examples of its throttling subset and a test checks that both agree on every cod
 ## Tokens
 - A bearer token is 64 hex characters, returned once by login. Treat it as opaque; never log it,
   never show it, keep it in secure storage (the web app: `localStorage` key `qinqin.token`).
-- The server stores only its SHA-256. A session unused for 90 days stops working (there is no
-  absolute lifetime); each use refreshes it (at most one write per 5 minutes).
+- The server stores only its SHA-256. A session unused for 90 days stops working; each use refreshes
+  it (at most one write per 5 minutes). A session ends 365 days after sign-in however often it is
+  used (#325): the client then answers the 401 like any other and shows sign-in.
 - Send `Authorization: Bearer <token>`. `POST /api/auth/logout` ends exactly that session (204).
 
 ## Personal access tokens
 - For scripts. Created in Settings (`POST /api/account/tokens`, full session plus the current
-  password); the string `qq_pat_` + 64 lowercase hex is shown once, in the create answer only
+  password, and `code` from a user with an authenticator: a current or recovery code, `403
+  code_invalid`, #325); the string `qq_pat_` + 64 lowercase hex is shown once, in the create answer only
   (`Cache-Control: no-store`). The server keeps only its SHA-256 and a 6-character hint; the list
   (`GET /api/account/tokens`) never carries the token. Scanner regex: `qq_pat_[0-9a-f]{64}`.
 - Send it like a session: `Authorization: Bearer qq_pat_...`. A bearer starting with `qq_pat_` is
@@ -147,8 +150,9 @@ Read `GET /api/auth/options` first (public, uncached): `registration` (`closed` 
 are false while the server has no mail), `passwordMinLength`. Body `{username, password, email?, invite?}`
 answers `201` with the user; then sign in as usual. `403 registration_closed` (mode closed),
 `403 invite_invalid` (one code and one body for an unknown, expired, used up or revoked invite, and for a
-missing one in invite mode), `422 email_required | email_disabled | invalid_email`, `409 email_taken |
-username_taken`, `422 weak_password | invalid_username`. An invite supplied in `open` mode is spent too and
+missing one in invite mode), `422 email_required | email_disabled | invalid_email`, `409 username_taken`,
+`422 weak_password | invalid_username`. Whether an address is in use is never answered here (#325): the
+address is stored unverified (see "Email addresses belong to whoever proves them"). An invite supplied in `open` mode is spent too and
 must be valid. Registering never makes an administrator: the server creates the first one before it listens
 (`QINQIN_BOOTSTRAP_ADMIN`, default `admin`), or the operator does with `qinqin adduser --admin`; an instance
 with no users answers `403 registration_closed` whatever its mode, invite or not.
@@ -220,8 +224,67 @@ credentials -> [mfa] -> [password change] -> [enrolment] -> full.
 - `options.passwordReset` is true exactly when the server can send mail; `totpAvailable` is false
   without a usable `QINQIN_SECRET`; `mfaEnforced` is the effective switch.
 - Email verification: `PUT /api/account/email` answers `verification`: `sent`, `unavailable` or
-  `none`; `POST /api/account/email/verify {code}` (403 `code_invalid` / `challenge_expired`).
+  `none`; `POST /api/account/email/verify {code}` (403 `code_invalid` / `challenge_expired`, `409
+  email_taken` when another account proved the address first).
+- **Email addresses belong to whoever proves them (#325).** Only verified addresses are unique (migration
+  076). Registration and `PUT /api/account/email` never answer `email_taken`: an address another account
+  uses is stored unverified on this one, exactly like a free address, so neither tells anyone whether an
+  address has an account. The code goes to the mailbox; entering it is the moment the conflict is told
+  (`409 email_taken`), to the owner of the mailbox. Reset links, sign-in codes and second-step codes only
+  ever go to the account that verified the address. Administrators still see `409 email_taken` (an address
+  they enter counts as verified). A client shows `email_taken` on the verify step as "this address is
+  already in use on another account: use another address".
 - The client never computes TOTP and never stores a challenge beyond its screen.
+
+## Passkeys (WebAuthn, #156; `passkeys.json`)
+
+- **One relying party.** The RP ID is the host of the server's public address (`QINQIN_PUBLIC_URL`, else the public
+  address of Admin → Email) and that address is the only accepted origin. It must be `https://` with a domain name,
+  or `http://localhost[:port]`; otherwise `options.passkeys` is false and every ceremony answers 409
+  `passkeys_unavailable` with `reason` (`no_public_url`, `not_https`, `ip_address`, `not_a_domain`). A ceremony
+  started from another origin answers 409 `passkey_origin_mismatch` with the `origin` to open. No second origin, no
+  `android:apk-key-hash:` origin, no related origins.
+- **Ceremonies** are two calls: `begin` answers `{ceremony, publicKey, expiresAt}` (WebAuthn options JSON, binary
+  values base64url without padding), `finish` takes `{ceremony, credential}` (the `PublicKeyCredential` as JSON,
+  base64url). Five minutes, single use (409 `passkey_expired` otherwise). Register and confirm ceremonies belong to
+  the session that began them, the second-step ceremony to its challenge.
+- **Always user verification** (`userVerification: "required"`), discoverable credentials
+  (`residentKey: "required"`), attestation `none`. A passkey therefore proves two factors.
+- **Sign-in:** `POST /api/auth/passkey/begin {}` (its own per-client limit: 30, then one per 2 s; 429 `rate_limited`) and `/finish {ceremony, credential, deviceName?}` answer like a
+  password sign-in that needed no second step (`ok` or `password_change_required` with a token); 401
+  `passkey_invalid` for any refused assertion (signature, origin, RP ID, challenge, no UV, unknown or removed
+  passkey, a counter that went back — the last is audited `passkey_clone_warning`), 403 `account_disabled`. The
+  same options serve the browser's passkey autofill (`mediation: "conditional"`, a client choice).
+- **Second step:** an account with a passkey is asked for a second step after its password: `mfa_required.methods`
+  gains `passkey` (`["passkey", "recovery"]`, or `["totp", "passkey", "recovery"]` with an authenticator, plus
+  `email` as before). Answer with `POST /api/auth/login/mfa/passkey/begin {challenge}` and
+  `/finish {challenge, ceremony, credential}`; a refused assertion spends one of the challenge's five attempts (401
+  `passkey_invalid` with `attemptsLeft`).
+- **Own passkeys** (full session of a person; never an access token; own rows only, 404 otherwise):
+  `GET /api/account/passkeys` → `{passkeys: [{id, name, createdAt, lastUsedAt, transports, backedUp}], available,
+  max, rpId?, origin?, reason?}`. `POST /api/account/passkeys/register/begin {name, password, code?}` or
+  `{name, passkeyConfirmation}` re-authenticates: the password plus the account's second step (an authenticator or
+  recovery code; a recovery code when the account has only passkeys). `register/finish` answers 201
+  `{passkey, recoveryCodes?}`: the account's FIRST second step issues ten recovery codes (shown once); 403
+  `passkey_rejected`, 409 `passkey_exists`, `passkey_limit` (20), 422 `invalid_passkey_name` (1–64 characters).
+  `PATCH /api/account/passkeys/{id} {name}` (204), `DELETE /api/account/passkeys/{id}` with the same
+  re-authentication as registering (204; 409 `mfa_required` when two-step sign-in is required and it is the last
+  second step). Removing the last passkey of an account without an authenticator also removes its recovery codes.
+  The password always stays: passkeys never replace it (v0.10.0).
+- **Confirmation:** `POST /api/account/passkeys/confirm/begin {}` and `/finish {ceremony, credential}` answer
+  `{confirmation, expiresAt}`: single use, five minutes, this session only. It replaces the password (and code) as
+  `passkeyConfirmation` on: passkey register/remove, `POST /api/account/tokens`, `POST /api/account/mfa/totp/setup` (a
+  full session), `DELETE /api/account/mfa/totp`,
+  `POST /api/account/mfa/recovery-codes` and `DELETE /api/account`. A spent, expired or foreign one is 403
+  `confirmation_invalid`. Refused assertions here are 403 `passkey_rejected` and spend the re-authentication budget.
+- **me and admin:** `me.mfa.passkeys` and `AdminUser.mfa.passkeys` count them; `recoveryCodesLeft` counts while the
+  account has an authenticator or a passkey. The administrator's two-step reset removes every passkey (audit
+  `mfa_reset` gains `passkeys`); the deletion preview counts `passkeys`.
+- **Audit:** `passkey_added`, `passkey_renamed`, `passkey_removed` (detail `passkeyId`), `passkey_clone_warning`.
+  Never a label, credential id, key or challenge.
+- **Stored:** credential id, COSE public key, sign counter, transports, AAGUID, backup flags, attestation format, the
+  label and dates, and a random 32-byte user handle per user. Deleted with the account; never in a personal export
+  (security data, kept on a personal restore); in the server backup's database.
 
 ## Second-wave rules
 - `mfa_required.methods` lists exactly what may be answered; `email` appears only after a password sign-in. After a

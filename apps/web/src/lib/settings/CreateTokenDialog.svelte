@@ -7,23 +7,29 @@
 	import Panel from '$lib/ui/Panel.svelte';
 	import Select from '$lib/ui/Select.svelte';
 	import { errorText } from '$lib/api/apiErrors';
+	import { apiErrorBody } from '$lib/api/client';
 	import { t } from '$lib/i18n';
 	import Msg from '$lib/ui/Msg.svelte';
 	import { createToken } from '$lib/api/tokens';
+	import PasskeyConfirm from '$lib/account/PasskeyConfirm.svelte';
 	import { DEFAULT_LIFETIME, expiryChoices, exampleCommand, scopeText, validateTokenForm, type TokenDto, type TokenLifetime } from '$lib/account/tokensView';
 
 	// "New token": the form, then a one-time view of the token. The token
 	// lives in this component's state only; closing drops it (it is never
 	// put in localStorage, the outbox or a cache).
+	// needsCode: the user has an authenticator, so the server also asks for a
+	// current code (or a recovery code) before it mints a token (#325).
 	let {
 		workspaces,
 		lifetime = DEFAULT_LIFETIME,
+		needsCode = false,
 		oncreated,
 		onclose
 	}: {
 		workspaces: { id: number; name: string }[];
 		/** The server's default and longest token lifetime (#328). */
 		lifetime?: TokenLifetime;
+		needsCode?: boolean;
 		oncreated: (t: TokenDto) => void;
 		onclose: () => void;
 	} = $props();
@@ -31,6 +37,7 @@
 	const uid = $props.id();
 	let nameInput = $state<HTMLInputElement | undefined>(undefined);
 	let passwordInput = $state<HTMLInputElement | undefined>(undefined);
+	let codeInput = $state<HTMLInputElement | undefined>(undefined);
 	let name = $state('');
 	let scope = $state<'read' | 'write'>('read');
 	let workspace = $state('');
@@ -39,6 +46,7 @@
 	let days = $state(String(lifetime.defaultDays));
 	const choices = $derived(expiryChoices(lifetime));
 	let password = $state('');
+	let code = $state('');
 	let busy = $state(false);
 	let error = $state('');
 	let token = $state('');
@@ -50,14 +58,16 @@
 		closed = true;
 		token = '';
 		password = '';
+		code = '';
 		onclose();
 	}
 
-	async function submit(event: SubmitEvent): Promise<void> {
-		event.preventDefault();
+	async function submit(event: SubmitEvent | null, passkeyConfirmation?: string): Promise<void> {
+		event?.preventDefault();
 		if (busy) return;
 		error = '';
-		const form = { name, scope, days: Number(days), password };
+		// A passkey confirmation stands in for the password (#156).
+		const form = { name, scope, days: Number(days), password: passkeyConfirmation ? '-' : password };
 		const check = validateTokenForm(form, lifetime.maxDays);
 		if (!check.ok) {
 			error = check.message;
@@ -72,16 +82,19 @@
 				scope,
 				workspaceId: workspace === '' ? null : Number(workspace),
 				expiresInDays: Number(days),
-				currentPassword: password
+				...(passkeyConfirmation ? { passkeyConfirmation } : { currentPassword: password, ...(needsCode ? { code: code.trim() } : {}) })
 			});
 			password = '';
+			code = '';
 			token = out.token;
 			oncreated(out.accessToken);
 		} catch (err) {
 			error = errorText(err, t('settings.tokens.create.error'));
 			busy = false;
+			const wrongCode = apiErrorBody(err)?.error === 'code_invalid';
+			if (wrongCode) code = '';
 			await tick();
-			passwordInput?.focus();
+			(wrongCode && codeInput ? codeInput : passwordInput)?.focus();
 		} finally {
 			busy = false;
 		}
@@ -166,6 +179,17 @@
 				bind:element={passwordInput}
 				bind:value={password}
 			/>
+			{#if needsCode}
+				<Field
+					label={t('settings.account.email.code')}
+					autocomplete="one-time-code"
+					spellcheck="false"
+					autocapitalize="off"
+					bind:element={codeInput}
+					bind:value={code}
+				/>
+			{/if}
+			<PasskeyConfirm disabled={busy} onconfirmed={(c) => submit(null, c)} />
 			{#if error}<p class="error" role="alert">{error}</p>{/if}
 		</form>
 	{/if}

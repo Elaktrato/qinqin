@@ -46,6 +46,10 @@ a test fails when a new one is not. The secrets:
 **Encrypted with something else:** `offsite_backup_settings.key_wrapped`, the private half of the off-site backup key,
 encrypted with the administrator's backup passphrase. The server cannot open it.
 
+**Passkeys hold no secret on the server:** `passkeys.public_key`, `passkeys.credential_id` and
+`passkey_handles.handle` are public by design (the private key never leaves the person's device), and a sign-in in
+progress lives only in memory.
+
 **Kept readable on purpose:** a browser's web push subscription (`push_subscriptions.endpoint`,
 `push_subscriptions.p256dh`, `push_subscriptions.auth`). The server encrypts every push with these keys, so it must
 read them; they let someone read only pushes they also intercept at the push service, which checks the sealed VAPID
@@ -112,9 +116,10 @@ If the secret of the server that made a backup is lost, the restore still works,
   keys and push key (with every push subscription made for it: people turn push notifications on again in Settings, which
   subscribes their browser to the new key), and empties the SMTP password and the off-site credential. It
   never removes an authenticator: it names those users instead.
-- **Users with an authenticator cannot pass the second step with it**: they sign in with a recovery code (hashed, so
-  unaffected), or an administrator resets their two-step sign-in (Settings → Admin → Users).
-- Passwords, sessions and access tokens are hashes and keep working; see
+- **Users with an authenticator app cannot pass the second step with it**: they sign in with a passkey or a recovery
+  code (hashed, so unaffected), or an administrator resets their two-step sign-in (Settings → Admin → Users).
+- Passwords, sessions, access tokens and passkeys do not depend on the secret and keep working (a passkey also
+  needs the same `QINQIN_PUBLIC_URL`); see
   [Restoring a server backup](Admin-backup-and-recovery#restoring-a-server-backup-offline) for signing everyone out.
 
 With the old secret, restore with it and rotate afterwards as above.

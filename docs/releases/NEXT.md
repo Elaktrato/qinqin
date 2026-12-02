@@ -4,6 +4,8 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Upgrading
 
+- Sessions now end 365 days after sign-in (#325): anyone who signed in more than a year ago signs in again once after
+  the upgrade. Migration 076 changes the address index only (every stored address is kept).
 - The server now creates its files for its own user only, and at start removes group and other access from the data
   directory, the database and `backups/` (#328). A host user other than root who read the data directory directly
   needs root (or a group ACL) from now on.
@@ -30,7 +32,7 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   secret changes nothing) and `qinqin secret forget-unreadable` clears values no secret opens, for example after
   restoring a backup made under another secret, which `serve` now reports at start. Personal access tokens expire
   after 90 days unless their creator picks another lifetime; `QINQIN_TOKEN_DAYS` and `QINQIN_TOKEN_MAX_DAYS` change
-  the default and lower the longest, and the token list warns a week before a token expires (contract 88).
+  the default and lower the longest, and the token list warns a week before a token expires (contract 89).
 
 - **Scheduled off-site backups** (#233, Settings → Admin → Backup): the whole server is backed up daily or weekly at a
   set time to S3-compatible storage (AWS, Backblaze B2, MinIO, Hetzner…), a WebDAV folder (Nextcloud, ownCloud) or a
@@ -64,6 +66,16 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   page keeps JMdict in full, and hiding the dictionary in a workspace brings the full popup back. The Grammar list
   filters by topic (OpenJLPT's tags, shared with qinqin's own lessons through the same point) and a lesson shows its
   topics (contract 81). Run `qinqin seed` to install the new packs on an existing server.
+- **Passkeys** (#156): add passkeys in Settings → Account and sign in with your fingerprint, face or device PIN, with no
+  password; a passkey is also the second step after a password and can confirm sensitive changes (access tokens,
+  removing passkeys, deleting the account). Bound to the server's public address: set `QINQIN_PUBLIC_URL` (new) or the
+  public address in Admin → Email, HTTPS with a domain name. An administrator's two-step reset removes them. Not yet in
+  the Android app. Migration 073, contract 85.
+
+- **Watch out on grammar lessons** (#375): a grammar lesson lists your own journal corrections on that point — what
+  you wrote, the correction and a link to the entry — when a reviewed entry has a grammar mistake that adds the
+  lesson's form. Only your own, computed from your current reviews (nothing new is stored); conservative by design.
+  New route `GET /api/journal/watch-out/{pack}/{lesson}` (contract 86).
 
 - **Japanese vertical text (縦書き)** (#150): a Japanese book can be read top to bottom, right to left, as one column
   that scrolls sideways; Display → **Writing direction**, remembered per book. An epub that declares vertical opens
@@ -119,6 +131,12 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Security
 
+- **Accounts and sessions review** (#325, contract 82): trying addresses on the registration form or in Settings no
+  longer tells anyone whether an address has an account: an address belongs to the account that confirms it with the
+  mailed code (migration 076), and only then is a conflict shown. Creating an access token asks for the authenticator
+  code too; a session ends a year after sign-in; changing the password, a reset or signing out everywhere also ends a
+  sign-in that was waiting for its second step; new recovery codes are written to the audit log.
+
 - **The permission table** (#323, contract 77): every API route now declares whose data it reaches (server data,
   your own, one of your objects by id, one of your workspaces, a single-use ticket, shared, admin), next to who may
   call it and the access token rule. `docs/contracts/auth/permissions.json` lists them all and the wiki's API routes
@@ -129,3 +147,9 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 - One upload intake for every upload (#324): sizes stopped while the file arrives, the type judged by the content,
   every zip checked for bombs, unsafe names, duplicates and links before a file in it is read, file names kept only
   for display; every parser has a fuzz test.
+- **The supply chain is checked** (#327): a `security` workflow runs `govulncheck`, `npm audit` (with registry
+  signatures), a licence check of every dependency and a Trivy scan of the image on every pull request and daily;
+  the release image is scanned before it is pushed and ships with an SPDX and a CycloneDX SBOM and BuildKit
+  provenance; actions are pinned to commits and base images to digests; Dependabot proposes updates weekly. The
+  build now uses Go 1.26.11 (`toolchain` line): 1.26.0's standard library had 33 vulnerabilities reachable from
+  qinqin's code (TLS, X.509, HTTP); OpenTelemetry (pulled in by the AI client) moves to 1.47.0.

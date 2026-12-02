@@ -92,6 +92,18 @@ func TestTokenContractFixturesMatchTheServer(t *testing.T) {
 		{"invalid_name", create(tokenBody("   ", "read", 30, nil, "secret-pass-alice"), &junk)},
 		{"invalid_days", create(tokenBody("forever", "read", 366, nil, "secret-pass-alice"), &junk)},
 		{"wrong_password", create(tokenBody("cron sync", "read", 30, nil, "not-the-password"), &junk)},
+		{"code_invalid", func() (int, any) {
+			// A user with an authenticator, on a server that can keep one.
+			e := newMailEnv(t, mailOpts{configure: true})
+			carl := registerUser(t, e.ts.URL, "carl", e.owner)
+			e.enrolTOTP(t, carl, "secret-pass-carl")
+			b := tokenBody("cron sync", "read", 30, nil, "secret-pass-carl")
+			b["code"] = "000000"
+			r := doJSON(t, "POST", e.ts.URL, "/api/account/tokens", carl, b)
+			var out any
+			decodeJSON(t, r, &out)
+			return r.StatusCode, out
+		}},
 		{"foreign_revoke", func() (int, any) {
 			return callJSON(t, ts, "DELETE", "/api/account/tokens/"+strconv.FormatInt(writeID, 10), bob, nil)
 		}},

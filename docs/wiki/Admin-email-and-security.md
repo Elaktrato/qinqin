@@ -32,9 +32,30 @@ A password reset or reset link never removes two-step sign-in, and a reset link 
 
 Locked-out users: a recovery code, an administrator's **Reset two-step sign-in** (Admin → Users; see [Users, registration and invites](Admin-users-and-registration)), or `qinqin recover --username NAME --reset-mfa`.
 
+## Passkeys
+
+People can add passkeys (WebAuthn) in Settings → Account and sign in with them; a passkey always checks the person's
+fingerprint, face or PIN, so it is a complete sign-in and also the second step after a password (it satisfies
+"Require two-factor authentication for everyone"). Attestation is not asked for, so any authenticator works.
+
+- **The address:** passkeys are bound to one address, the server's public address: `QINQIN_PUBLIC_URL` when set (see
+  [Environment variables](Admin-environment-variables)), otherwise the **Public address** of Admin → Email. It must be
+  `https://` with a domain name (`http://localhost` also works for testing). An IP address, plain http or no address
+  turns passkeys off and Settings says why. Changing the host name later makes existing passkeys unusable (they stay
+  listed and can be removed); people add new ones.
+- **One address only:** a person who opens qinqin under another name (a second domain, the bare IP) is told to open
+  the public address. Behind a reverse proxy, set `QINQIN_PUBLIC_URL` to the address people type.
+- **Admin → Users** shows how many passkeys someone has; **Reset two-step sign-in** removes all of them (audited
+  `mfa_reset` with the count). The audit log records `passkey_added`, `passkey_renamed`, `passkey_removed` and
+  `passkey_clone_warning` (a passkey whose signature counter went backwards, refused: a sign of a copied key).
+- Passkey sign-ins are throttled like password sign-ins (per client and per account); asking for the sign-in options
+  (once per visit of the sign-in page) has its own per-client limit of 30, then one every 2 seconds.
+- Stored: public keys and their metadata only; deleted with the account, never in a personal export, kept in the
+  server backup.
+
 ## Passwords, sessions and tokens
 
-- Passwords are hashed with argon2id. Session tokens are 64 random hex characters; the database keeps only their SHA-256, so a stolen database or backup (taken after migration 032) hands out no live session. A session unused for 90 days stops working and is pruned.
+- Passwords are hashed with argon2id. Session tokens are 64 random hex characters; the database keeps only their SHA-256, so a stolen database or backup (taken after migration 032) hands out no live session. A session unused for 90 days, or signed in more than 365 days ago, stops working and is pruned.
 - Personal access tokens (`qq_pat_…`) are stored the same way and never reach account, admin, backup or AI routes ([API access tokens](API-Access-tokens)).
 - Every response carries `Referrer-Policy: no-referrer` and `X-Frame-Options: DENY`. There is no Content-Security-Policy yet.
 - Secrets (AI keys, the SMTP password, authenticator secrets, the push key, the off-site credential) are sealed with `QINQIN_SECRET`; keep it safe. Where every secret lives, rotation and what backups hold: [Secrets at rest](Admin-secrets).

@@ -91,11 +91,13 @@ func CreateUserWith(ctx context.Context, ex execer, nu NewUser) (model.User, err
 		EmailVerified: verified != nil, MustChangePassword: nu.MustChange, CreatedAt: created}, nil
 }
 
-// EmailTaken reports whether another user already has the address (norm is
-// the lower-cased form), ignoring user exceptID (0: none).
+// EmailTaken reports whether another user owns the address (has verified it;
+// norm is the lower-cased form), ignoring user exceptID (0: none). An address
+// another account only typed in is not taken (#325): it belongs to whoever
+// proves it.
 func EmailTaken(ctx context.Context, ex execQuerier, norm string, exceptID int64) (bool, error) {
 	var one int
-	err := ex.QueryRowContext(ctx, `SELECT 1 FROM users WHERE email_norm = ? AND id <> ?`, norm, exceptID).Scan(&one)
+	err := ex.QueryRowContext(ctx, `SELECT 1 FROM users WHERE email_norm = ? AND email_verified_at IS NOT NULL AND id <> ?`, norm, exceptID).Scan(&one)
 	if errors.Is(err, sql.ErrNoRows) {
 		return false, nil
 	}
@@ -132,12 +134,15 @@ type AdminUser struct {
 type AdminMFA struct {
 	TOTP  bool `json:"totp"`
 	Email bool `json:"email"`
+	// Passkeys counts the user's passkeys (#156); the two-step reset removes them all.
+	Passkeys int `json:"passkeys"`
 }
 
 const adminUserSelect = `
 	SELECT u.id, u.username, u.email, u.email_verified_at, u.admin, u.disabled_at, u.must_change_password, u.created_at,
 	       (SELECT MAX(s.last_used_at) FROM sessions s WHERE s.user_id = u.id),
 	       EXISTS (SELECT 1 FROM mfa_totp t WHERE t.user_id = u.id AND t.confirmed_at IS NOT NULL), u.mfa_email,
+	       (SELECT COUNT(*) FROM passkeys p WHERE p.user_id = u.id),
 	       COALESCE((SELECT a.hash FROM user_avatars a WHERE a.user_id = u.id), '')
 	FROM users u`
 
@@ -146,13 +151,13 @@ type rowScanner interface{ Scan(dest ...any) error }
 func scanAdminUser(r rowScanner) (AdminUser, error) {
 	var a AdminUser
 	var email, verified, disabled, seen sql.NullString
-	var admin, must, totp, mfaEmail int
+	var admin, must, totp, mfaEmail, passkeys int
 	var avatarHash string
-	if err := r.Scan(&a.ID, &a.Username, &email, &verified, &admin, &disabled, &must, &a.CreatedAt, &seen, &totp, &mfaEmail, &avatarHash); err != nil {
+	if err := r.Scan(&a.ID, &a.Username, &email, &verified, &admin, &disabled, &must, &a.CreatedAt, &seen, &totp, &mfaEmail, &passkeys, &avatarHash); err != nil {
 		return AdminUser{}, err
 	}
 	a.AvatarURL = avatar.URLOf(a.ID, avatarHash)
-	a.MFA = AdminMFA{TOTP: totp != 0, Email: mfaEmail != 0}
+	a.MFA = AdminMFA{TOTP: totp != 0, Email: mfaEmail != 0, Passkeys: passkeys}
 	a.Admin, a.MustChangePassword = admin != 0, must != 0
 	a.Disabled, a.EmailVerified = disabled.Valid, verified.Valid
 	if email.Valid {
@@ -532,7 +537,9 @@ func (u *Users) Patch(ctx context.Context, actorID, id int64, p UserPatch) error
 }
 
 // MarkEmailVerified records that the user proved they can read mail sent to
-// norm. It is a no-op when the address changed in the meantime.
+// norm. It is a no-op when the address changed in the meantime, and
+// ErrEmailTaken when another account has verified the address first (only
+// verified addresses are unique, #325).
 func MarkEmailVerified(ctx context.Context, sqlDB *sql.DB, userID int64, norm string) error {
 	tx, err := sqlDB.BeginTx(ctx, nil)
 	if err != nil {
@@ -541,6 +548,9 @@ func MarkEmailVerified(ctx context.Context, sqlDB *sql.DB, userID int64, norm st
 	defer tx.Rollback()
 	res, err := tx.ExecContext(ctx, `UPDATE users SET email_verified_at = ?1, updated_at = ?1 WHERE id = ?2 AND email_norm = ?3 AND email_verified_at IS NULL`, now(), userID, norm)
 	if err != nil {
+		if isUniqueViolation(err) {
+			return ErrEmailTaken
+		}
 		return fmt.Errorf("mark email verified: %w", err)
 	}
 	if n, _ := res.RowsAffected(); n == 1 {
@@ -562,13 +572,15 @@ type MailTarget struct {
 
 // FindMailTarget looks the identifier up in exactly one query, found or not.
 func FindMailTarget(ctx context.Context, sqlDB *sql.DB, login string) (MailTarget, error) {
-	col, arg := "username", login
+	where, arg := `username = ?`, login
 	if strings.Contains(login, "@") {
-		col, arg = "email_norm", strings.ToLower(login)
+		// Only the account that proved the address (#325): another account
+		// may hold the same address unverified.
+		where, arg = `email_norm = ? AND email_verified_at IS NOT NULL`, strings.ToLower(login)
 	}
 	var t MailTarget
 	var email, verified, disabled sql.NullString
-	err := sqlDB.QueryRowContext(ctx, `SELECT id, email, email_verified_at, disabled_at FROM users WHERE `+col+` = ?`, arg).
+	err := sqlDB.QueryRowContext(ctx, `SELECT id, email, email_verified_at, disabled_at FROM users WHERE `+where, arg).
 		Scan(&t.UserID, &email, &verified, &disabled)
 	if errors.Is(err, sql.ErrNoRows) {
 		return MailTarget{}, nil
@@ -599,12 +611,16 @@ func (u *Users) ResetUserMFA(ctx context.Context, actorID, id int64) error {
 	} else if err != nil {
 		return fmt.Errorf("read user: %w", err)
 	}
+	passkeys, err := CountPasskeys(ctx, tx, id)
+	if err != nil {
+		return fmt.Errorf("count passkeys: %w", err)
+	}
 	sessions, tokens, err := ResetMFA(ctx, tx, id)
 	if err != nil {
 		return err
 	}
 	if err := Audit(ctx, tx, AuditEvent{Action: "mfa_reset", ActorID: actorID, TargetID: &id,
-		Detail: map[string]any{"revoked": sessions, "tokens": tokens}}); err != nil {
+		Detail: map[string]any{"revoked": sessions, "tokens": tokens, "passkeys": passkeys}}); err != nil {
 		return err
 	}
 	return tx.Commit()

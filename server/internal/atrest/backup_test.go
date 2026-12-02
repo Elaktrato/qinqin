@@ -164,6 +164,9 @@ func TestPersonalBackupHoldsNoSecret(t *testing.T) {
 func TestRestoreUnderAnotherSecret(t *testing.T) {
 	orig, other := sealer(1), sealer(100)
 	w := newSecretsWorld(t, orig)
+	// A passkey (#156): public material only, so it is not sealed.
+	exec(t, w.db, `INSERT INTO passkeys (user_id, credential_id, public_key, name, created_at) VALUES (?, ?, ?, 'laptop', 't')`,
+		w.user, bytes.Repeat([]byte{7}, 16), []byte{1, 2, 3})
 	var buf bytes.Buffer
 	if err := backup.WriteServer(context.Background(), w.db, t.TempDir(), backup.Include{DB: true}, &buf, backup.Meta{Now: time.Now()}); err != nil {
 		t.Fatal(err)
@@ -232,6 +235,12 @@ func TestRestoreUnderAnotherSecret(t *testing.T) {
 	}
 	if _, err := reminders.LoadVAPID(ctx, restored, other, nil, time.Now()); err != nil {
 		t.Errorf("a new push key after forgetting the old one: %v", err)
+	}
+	// Passkeys do not depend on the secret and survive forgetting.
+	var passkeys int
+	restored.QueryRow(`SELECT COUNT(*) FROM passkeys`).Scan(&passkeys)
+	if passkeys != 1 {
+		t.Errorf("passkeys after the restore and forget-unreadable: %d, want 1", passkeys)
 	}
 	if _, err := keys.Credentials(ctx, w.user, "anthropic"); errors.Is(err, ai.ErrKeyUndecryptable) {
 		t.Error("the unreadable AI key is still there")

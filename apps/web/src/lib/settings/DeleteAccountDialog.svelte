@@ -10,6 +10,7 @@
 	import { t } from '$lib/i18n';
 	import Msg from '$lib/ui/Msg.svelte';
 	import { previewLines } from '$lib/admin/deleteView';
+	import PasskeyConfirm from '$lib/account/PasskeyConfirm.svelte';
 	import { useApp } from '$lib/context/context';
 	const app = useApp();
 
@@ -36,13 +37,15 @@
 		onclose();
 	}
 
-	async function submit(event: SubmitEvent): Promise<void> {
-		event.preventDefault();
-		if (!ready) return;
+	async function submit(event: SubmitEvent | null, passkeyConfirmation?: string): Promise<void> {
+		event?.preventDefault();
+		// A passkey confirmation replaces the password and the code (#156); the username is still typed.
+		if (passkeyConfirmation ? typed !== username || busy : !ready) return;
 		busy = true;
 		error = '';
 		try {
-			await deleteAccount(password, typed, code.trim() || undefined);
+			if (passkeyConfirmation) await deleteAccount('', typed, undefined, passkeyConfirmation);
+			else await deleteAccount(password, typed, code.trim() || undefined);
 			closed = true;
 			ondone();
 		} catch (err) {
@@ -104,12 +107,13 @@
 			bind:value={typed}
 			autocomplete="off"
 		/>
-		{#if app.auth.user?.mfa?.totp}
+		{#if app.auth.user?.mfa?.totp || (app.auth.user?.mfa?.passkeys ?? 0) > 0}
 			<label>
 				{t('settings.account.email.code')}
 				<input name="code" autocomplete="one-time-code" bind:value={code} />
 			</label>
 		{/if}
+		<PasskeyConfirm disabled={busy || typed !== username} onconfirmed={(c) => submit(null, c)} />
 		{#if error}<p class="error" role="alert">{error}</p>{/if}
 	</form>
 	{#snippet actions()}

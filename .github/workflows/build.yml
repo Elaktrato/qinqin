@@ -14,9 +14,14 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 26
           cache: npm
@@ -55,7 +60,7 @@ jobs:
         run: |
           npm --prefix scripts/fonts ci
           node --test scripts/prepare-font-pack.test.mjs
-      - uses: actions/setup-go@v7
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: server/go.mod
           cache-dependency-path: server/go.sum
@@ -69,6 +74,7 @@ jobs:
         env:
           QINQIN_REQUIRE_TESSERACT: "1"
         run: |
+          go mod verify
           go vet ./...
           go test ./...
       - name: Build web
@@ -87,7 +93,7 @@ jobs:
           case "$REF" in refs/tags/v*) args+=(--version "${REF_NAME#v}") ;; esac
           node scripts/build-extension.mjs "${args[@]}"
       - name: Upload the browser add-on
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: browser-addon
           path: |
@@ -109,14 +115,18 @@ jobs:
   e2e:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    permissions:
+      contents: read
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 26
           cache: npm
           cache-dependency-path: apps/web/package-lock.json
-      - uses: actions/setup-go@v7
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: server/go.mod
           cache-dependency-path: server/go.sum
@@ -129,7 +139,7 @@ jobs:
         id: playwright
         working-directory: apps/web
         run: echo "version=$(node -p "require('@playwright/test/package.json').version")" >> "$GITHUB_OUTPUT"
-      - uses: actions/cache@v6
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.cache/ms-playwright
           key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.version }}
@@ -150,7 +160,7 @@ jobs:
         run: npm run e2e
       - name: Upload the failure artifacts
         if: failure()
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: e2e-failure
           path: |
@@ -164,12 +174,15 @@ jobs:
     # Develop pushes are test-only; images publish from main and release tags.
     if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     permissions:
       contents: read
       packages: write
     steps:
-      - uses: actions/checkout@v7
-      - uses: docker/setup-buildx-action@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
       # Build metadata (#154): the tag without its v on a release build, "dev"
       # otherwise; the commit; the commit's date in UTC (the same for every
       # rebuild of one commit).
@@ -191,13 +204,13 @@ jobs:
             echo "version=$version"
             echo "date=$date"
           } >> "$GITHUB_OUTPUT"
-      - uses: docker/login-action@v4
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
       - id: meta
-        uses: docker/metadata-action@v6
+        uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # v6.2.0
         with:
           images: ghcr.io/${{ github.repository }}
           tags: |
@@ -209,7 +222,45 @@ jobs:
       # media.kanjialive.com and the image grows by about 70 MB. The audio-stage
       # workflow builds that stage on PRs and weekly, so a break shows early. If the
       # download fails on release day, add `build-args: WITH_AUDIO=0` to leave it out.
-      - uses: docker/build-push-action@v7
+      #
+      # Supply chain (#327): the image is built and loaded first and scanned by Trivy; a HIGH or CRITICAL finding
+      # with a fix available (and not accepted in .github/vulnerability-exceptions.json) stops the job before
+      # anything is published. The push (the same build, from the layer cache) carries BuildKit's SBOM and
+      # provenance attestations; an SPDX and a CycloneDX SBOM of the image are kept as an artifact, which the
+      # release job attaches to the draft release.
+      - name: Build the image for the scan
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          load: true
+          push: false
+          tags: qinqin:release-scan
+          build-args: |
+            VERSION=${{ steps.build.outputs.version }}
+            COMMIT=${{ github.sha }}
+            BUILD_DATE=${{ steps.build.outputs.date }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 26
+      - name: Trivy's ignore file from the exceptions
+        run: node scripts/vuln-gate.mjs trivyignore image .trivyignore.yaml
+      # trivy-action is pinned by commit (its tags were force-pushed to malicious commits in March 2026), Trivy by
+      # version.
+      - name: Scan the image
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          version: v0.70.0
+          scan-type: image
+          image-ref: qinqin:release-scan
+          scanners: vuln
+          severity: HIGH,CRITICAL
+          ignore-unfixed: true
+          exit-code: "1"
+          format: table
+          trivyignores: .trivyignore.yaml
+      - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
           context: .
           push: true
@@ -221,26 +272,62 @@ jobs:
             BUILD_DATE=${{ steps.build.outputs.date }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
+          provenance: mode=max
+          sbom: true
+      - name: SBOM (SPDX)
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          version: v0.70.0
+          skip-setup-trivy: true
+          scan-type: image
+          image-ref: qinqin:release-scan
+          format: spdx-json
+          output: dist/sbom/qinqin-image.spdx.json
+      - name: SBOM (CycloneDX)
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          version: v0.70.0
+          skip-setup-trivy: true
+          scan-type: image
+          image-ref: qinqin:release-scan
+          format: cyclonedx
+          output: dist/sbom/qinqin-image.cdx.json
+      - name: Upload the SBOM
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: image-sbom
+          path: dist/sbom/
+          retention-days: 90
+          if-no-files-found: error
 
   # A GitHub Release for every v* tag, after the image is pushed. The body is docs/releases/<tag>.md when that
   # file exists, else GitHub's generated notes. Tags with a hyphen (v0.5.0-rc.1) become pre-releases. The release
   # is created as a DRAFT: the Android APK is built and signed on the owner's machine (apps/android/scripts/
   # release-local.sh), uploaded to the draft by hand, and the owner publishes it (docs/release-checklist.md).
-  # The browser add-on's zips and their SHA256SUMS (the test job's artifact, #58) are attached to it.
-  # Re-running the job for a tag that already has a release only replaces the add-on files.
+  # The browser add-on's zips and their SHA256SUMS (the test job's artifact, #58) and the image's SPDX and CycloneDX
+  # SBOMs (the image job's artifact, #327) are attached to it.
+  # Re-running the job for a tag that already has a release only replaces those files.
   release:
     needs: image
     if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - name: Download the browser add-on
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
         with:
           name: browser-addon
           path: dist/addon
+      - name: Download the image SBOM
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+        with:
+          name: image-sbom
+          path: dist/sbom
       - name: Create the draft release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -258,4 +345,7 @@ jobs:
             case "$TAG" in *-*) args+=(--prerelease) ;; esac
             gh release create "$TAG" "${args[@]}"
           fi
-          gh release upload "$TAG" dist/addon/*.zip dist/addon/SHA256SUMS --clobber
+          cp dist/sbom/qinqin-image.spdx.json "dist/sbom/qinqin-$TAG-image.spdx.json"
+          cp dist/sbom/qinqin-image.cdx.json "dist/sbom/qinqin-$TAG-image.cdx.json"
+          gh release upload "$TAG" dist/addon/*.zip dist/addon/SHA256SUMS \
+            "dist/sbom/qinqin-$TAG-image.spdx.json" "dist/sbom/qinqin-$TAG-image.cdx.json" --clobber

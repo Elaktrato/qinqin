@@ -7,7 +7,7 @@ Every error body is JSON `{"error": code, "message": "English sentence"}`. Branc
 | Code | Status | Meaning |
 |---|---|---|
 | `bad_request` | 400 | Malformed or incomplete request: a body that is not the JSON the route reads, or a query parameter or form field that is missing or not in its format; the message names it. The AI routes answer it with 422 when the provider refused the request. |
-| `unauthorized` | 401 | No session, or the token is unknown, idle for 90 days or revoked, or the access token is unknown, expired or revoked. The client drops its token and shows sign-in. |
+| `unauthorized` | 401 | No session, or the token is unknown, idle for 90 days, older than 365 days or revoked, or the access token is unknown, expired or revoked. The client drops its token and shows sign-in. |
 | `bad_credentials` | 401 | Wrong username or password at sign-in (anonymous step, not a lost session). |
 | `forbidden` | 403 | The route needs an administrator. |
 | `registration_closed` | 403 | Registration is closed: only an administrator creates accounts (the instance already has users and the mode is closed). |
@@ -15,7 +15,7 @@ Every error body is JSON `{"error": code, "message": "English sentence"}`. Branc
 | `email_required` | 422 | The email policy is required and no address was sent. |
 | `email_disabled` | 422 | The email policy is off and an address was sent. |
 | `invalid_email` | 422 | Not a usable email address (one @, a dotted domain, at most 254 bytes). |
-| `email_taken` | 409 | Another account already uses that email address (compared case-insensitively). |
+| `email_taken` | 409 | Another account has already verified that email address (compared case-insensitively). Answered when the code is entered (POST /api/account/email/verify) and to administrators; registration and an email change never tell it (#325). |
 | `mail_unavailable` | 409 | The setting needs a working mail server and none is configured. |
 | `invalid_language` | 422 | A language code that is not well formed: a workspace or admin language that is not like es or pt-br, or an interface language that is neither empty (follow the browser) nor a language tag in canonical case (language, optional script, optional region: en, zh-Hant, pt-BR; see i18n/language-tags.json). Syntax only: an unsupported but well-formed tag is stored. |
 | `invalid_host` | 422 | The mail server host name is empty, too long, or has a scheme, path or space. |
@@ -36,6 +36,15 @@ Every error body is JSON `{"error": code, "message": "English sentence"}`. Branc
 | `email_unverified` | 409 | The email method needs a verified address: confirm it first. |
 | `mfa_required` | 409 | On an account route: turning this method off would leave the account without a second step while the administrator requires one. (On the sign-in route the same code is a 200 status word, see login-responses.json.) |
 | `method_unavailable` | 409 | The second-step method asked for (an emailed code) is not available for this account or instance. |
+| `passkeys_unavailable` | 409 | Passkeys (#156) are off on this server: it has no public HTTPS address to bind them to (QINQIN_PUBLIC_URL, or the public address in Admin, Email). reason: no_public_url, not_https, ip_address or not_a_domain. |
+| `passkey_origin_mismatch` | 409 | A passkey ceremony was started from another address than the server's one public address (the request's Origin differs); origin names the address to open instead. Passkeys work at exactly one address. |
+| `passkey_expired` | 409 | The passkey ceremony (or its registration, confirmation or second step) is unknown, expired (5 minutes), already used or belongs to another session or challenge. Start again. |
+| `passkey_invalid` | 401 | On the anonymous sign-in steps: the passkey assertion was not accepted (wrong signature, origin, RP ID or challenge, no user verification, an unknown or removed passkey, a counter that went back). The second step carries attemptsLeft. |
+| `passkey_rejected` | 403 | With a session: the new passkey's attestation or the confirming assertion was not accepted (no user verification, wrong origin or RP ID, a bad signature). Nothing was stored. |
+| `passkey_exists` | 409 | This authenticator's passkey is already registered (to this or another account). |
+| `passkey_limit` | 409 | The account already has 20 passkeys. |
+| `invalid_passkey_name` | 422 | A passkey's name must be 1 to 64 characters (no control characters). |
+| `confirmation_invalid` | 403 | The passkeyConfirmation of a sensitive action is unknown, expired (5 minutes), already used, or from another session or user. Confirm with the passkey again. |
 | `email_login_unavailable` | 409 | Sign-in by emailed code is switched off (or the server has no mail): use the password. |
 | `password_login_required` | 403 | Two-step sign-in is required and this account has no authenticator, so an emailed code alone cannot sign in: use the password. |
 | `mail_outage` | 503 | Sign-in refused (fail closed): the account's second step is an emailed code and the server cannot send mail. Retry later; an administrator can fix Admin, Email or run qinqin recover --reset-mfa. |

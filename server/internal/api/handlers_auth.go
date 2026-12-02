@@ -122,7 +122,14 @@ func (s *server) handleRegister(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	nu := auth.NewUser{Username: req.Username, EmailVerified: isAdmin}
-	if !s.applyEmail(w, r, set.EmailPolicy, req.Email, &nu, 0) {
+	// Whether an address is in use is never told to someone registering
+	// (#325): their address is stored unverified, and only the account that
+	// proves it owns it. An administrator's address counts as verified, and
+	// they may learn that it is taken.
+	if isAdmin && !s.applyEmail(w, r, set.EmailPolicy, req.Email, &nu, 0) {
+		return
+	}
+	if !isAdmin && !s.applyEmailFormat(w, r, set.EmailPolicy, req.Email, &nu) {
 		return
 	}
 	var u model.User
@@ -202,8 +209,8 @@ func (s *server) applyEmailFormat(w http.ResponseWriter, r *http.Request, policy
 	return true
 }
 
-// applyEmail is applyEmailFormat plus the "taken" lookup (registration and
-// admin routes, where the caller is allowed to learn it).
+// applyEmail is applyEmailFormat plus the "taken" lookup (administrators,
+// who are allowed to learn it; their addresses count as verified).
 func (s *server) applyEmail(w http.ResponseWriter, r *http.Request, policy string, email *string, nu *auth.NewUser, exceptID int64) bool {
 	if !s.applyEmailFormat(w, r, policy, email, nu) {
 		return false
@@ -350,6 +357,7 @@ func (s *server) handleAuthOptions(w http.ResponseWriter, r *http.Request) {
 		"passwordMinLength": auth.MinPasswordRunes,
 		"totpAvailable":     s.mfa.Available(),
 		"mfaEnforced":       mail && set.MFAEnforced,
+		"passkeys":          s.passkeysAvailable(r.Context()),
 	})
 }
 

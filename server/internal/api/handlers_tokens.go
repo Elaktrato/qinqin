@@ -33,11 +33,17 @@ type tokenCreateBody struct {
 	WorkspaceID     *int64 `json:"workspaceId"`
 	ExpiresInDays   *int   `json:"expiresInDays"` // absent or null: the server's default lifetime
 	CurrentPassword string `json:"currentPassword"`
+	// Code is a current authenticator or recovery code, required from a user
+	// who has an authenticator (#325).
+	Code string `json:"code"`
+	// PasskeyConfirmation replaces the password (#156).
+	PasskeyConfirmation string `json:"passkeyConfirmation"`
 }
 
 // handleCreateToken mints a token: the form is checked (422
 // invalid_token_request), the current password is required (403
-// current_password_required / wrong_password, counted in reauth), creations
+// current_password_required / wrong_password, counted in reauth), then a
+// current code from a user with an authenticator (403 code_invalid), creations
 // spend the pat-create budget, and the answer is 201 {token, accessToken}
 // with Cache-Control: no-store.
 func (s *server) handleCreateToken(w http.ResponseWriter, r *http.Request) {
@@ -58,13 +64,20 @@ func (s *server) handleCreateToken(w http.ResponseWriter, r *http.Request) {
 	if !writeTokenRequestError(w, auth.ValidateTokenRequest(treq)) {
 		return
 	}
-	if req.CurrentPassword == "" {
+	if req.CurrentPassword == "" && req.PasskeyConfirmation == "" {
 		writeError(w, http.StatusForbidden, "current_password_required", "Enter your current password to continue.")
 		return
 	}
 	if ok, retry := s.authLimiter("pat-create").Allow(int64Key(p.User.ID)); !ok {
 		s.logThrottled("pat-create")
 		writeRateLimitedAs(w, retry, "new access tokens")
+		return
+	}
+	if req.PasskeyConfirmation != "" {
+		if !s.takePasskeyConfirmation(w, p, req.PasskeyConfirmation) {
+			return
+		}
+		s.createToken(w, r, p, treq)
 		return
 	}
 	refund, ok := s.reauth(w, p.User.ID)
@@ -94,6 +107,18 @@ func (s *server) handleCreateToken(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	refund()
+	// A token outlives the session that made it: whoever holds a session and
+	// the password must not mint one without the second factor (#325): an
+	// authenticator code, or a recovery code when the second step is a
+	// passkey (#156). A passkey confirmation above stands for both.
+	if !s.ownSecondStep(w, r, p.User.ID, req.Code) {
+		return
+	}
+	s.createToken(w, r, p, treq)
+}
+
+// createToken mints the token once the caller is re-authenticated.
+func (s *server) createToken(w http.ResponseWriter, r *http.Request, p *auth.Principal, treq auth.TokenRequest) {
 	token, info, err := auth.CreateToken(r.Context(), s.db, p.User.ID, treq)
 	switch {
 	case errors.Is(err, auth.ErrWorkspaceNotFound):

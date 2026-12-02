@@ -82,6 +82,13 @@ var Inventory = []Entry{
 	{"push_subscriptions", "p256dh", Plain, "a browser's public push key (public by design)"},
 	{"push_subscriptions", "endpoint", Plain, "the push service address of a browser; with the sealed VAPID key it is needed to send a push"},
 
+	// Passkeys (#156): only public material is stored; the private key never
+	// leaves the person's authenticator. Ceremonies live in memory, keyed by
+	// a hash of their handle.
+	{"passkeys", "public_key", NotSecret, "a passkey's public key (public by design; it verifies, it cannot sign)"},
+	{"passkeys", "credential_id", NotSecret, "the id the authenticator names a passkey by; the browser sends it in every ceremony"},
+	{"passkey_handles", "handle", NotSecret, "the WebAuthn user handle, a random id (no personal data); it signs nothing"},
+
 	// Named like secrets, but not secrets.
 	{"*", "content_hash", NotSecret, "digest of public pack content"},
 	{"ai_calls", "input_tokens", NotSecret, "AI usage count"},
@@ -118,6 +125,7 @@ var secretWords = map[string]bool{
 	"key": true, "apikey": true, "hash": true, "ct": true, "ciphertext": true, "nonce": true, "credential": true,
 	"credentials": true, "auth": true, "private": true, "cookie": true, "salt": true, "fp": true, "code": true,
 	"otp": true, "totp": true, "pin": true, "signature": true, "wrapped": true, "p256dh": true, "endpoint": true,
+	"handle": true, "challenge": true, "webauthn": true,
 }
 
 // SecretLooking reports whether a column's name suggests a secret. Full-text
