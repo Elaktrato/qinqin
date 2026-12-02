@@ -57,6 +57,7 @@ type UserTable struct {
 }
 
 const (
+	skipFriends  = "links to other people of this server (#236): their ids mean nothing elsewhere"
 	skipSecurity = "security or account data: never part of a personal export"
 	skipDraft    = "temporary drafts"
 	skipIndex    = "a derived search index, rebuilt from the content"
@@ -207,6 +208,24 @@ var userTables = []UserTable{
 	{Name: "safety_warnings", Columns: []string{"user_id", "created_by"},
 		Statements: []string{`DELETE FROM safety_warnings WHERE user_id = ?1`, `UPDATE safety_warnings SET created_by = NULL WHERE created_by = ?1`},
 		PreviewKey: "warnings", Count: `SELECT COUNT(*) FROM safety_warnings WHERE user_id = ?1`, Export: ExportRows, Restore: RestoreKeep},
+	// Friends (#236, migration 092): requests, friendships, the sharing
+	// switches, nudges and shared goals. Links between this server's
+	// accounts: removed with either person, never in a personal export (the
+	// ids are other people of this server), kept on restore.
+	{Name: "friend_requests", Columns: []string{"user_id", "target_id"},
+		Statements: []string{`DELETE FROM friend_requests WHERE user_id = ?1 OR target_id = ?1`},
+		Export:     ExportSkip, ExportReason: skipFriends, Restore: RestoreKeep},
+	{Name: "friends", Columns: []string{"user_id", "target_id"},
+		Statements: []string{`DELETE FROM friends WHERE user_id = ?1 OR target_id = ?1`},
+		PreviewKey: "friends", Count: `SELECT COUNT(*) FROM friends WHERE user_id = ?1`, Export: ExportSkip, ExportReason: skipFriends, Restore: RestoreKeep},
+	{Name: "friend_sharing", Columns: []string{"user_id"}, Statements: []string{`DELETE FROM friend_sharing WHERE user_id = ?1`},
+		Export: ExportSkip, ExportReason: skipFriends, Restore: RestoreKeep},
+	{Name: "friend_nudges", Columns: []string{"user_id", "target_id"},
+		Statements: []string{`DELETE FROM friend_nudges WHERE user_id = ?1 OR target_id = ?1`},
+		Export:     ExportSkip, ExportReason: skipFriends, Restore: RestoreKeep},
+	{Name: "friend_goals", Columns: []string{"user_id", "target_id"},
+		Statements: []string{`DELETE FROM friend_goals WHERE user_id = ?1 OR target_id = ?1`},
+		Export:     ExportSkip, ExportReason: skipFriends, Restore: RestoreKeep},
 	// The inactive account policy (#341, migration 088): the account's durable
 	// last activity and the policy's state for it. This server's bookkeeping:
 	// never exported, a restore keeps them.
@@ -332,6 +351,7 @@ type Preview struct {
 	Blocks               int `json:"blocks"`               // people the user blocked (#329)
 	Warnings             int `json:"warnings"`             // moderators' warnings to the user (#329)
 	Dictionaries         int `json:"dictionaries"`         // personal dictionaries (#318)
+	Friends              int `json:"friends"`              // the user's friends (#236)
 }
 
 // DeletionPreview counts what DeleteUser would remove, from the same
@@ -348,7 +368,7 @@ func DeletionPreview(ctx context.Context, sqlDB *sql.DB, id int64) (Preview, err
 		"books": &p.Books, "journalEntries": &p.JournalEntries, "journalConversations": &p.JournalConversations, "journalPhotos": &p.JournalPhotos, "aiKeys": &p.AIKeys, "sessions": &p.Sessions,
 		"overlays": &p.Overlays, "sentences": &p.Sentences, "exampleReports": &p.ExampleReports, "pictureReports": &p.PictureReports, "accessTokens": &p.AccessTokens, "avatar": &p.Avatar, "aiAudio": &p.AIAudio,
 		"translationExercises": &p.TranslationExercises, "searchIndex": &p.SearchIndex, "passkeys": &p.Passkeys, "linkedAccounts": &p.LinkedAccounts, "ownThemes": &p.OwnThemes, "groups": &p.Groups,
-		"blocks": &p.Blocks, "warnings": &p.Warnings, "dictionaries": &p.Dictionaries}
+		"blocks": &p.Blocks, "friends": &p.Friends, "warnings": &p.Warnings, "dictionaries": &p.Dictionaries}
 	for _, t := range userTables {
 		if t.PreviewKey == "" {
 			continue

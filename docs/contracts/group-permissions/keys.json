@@ -54,13 +54,37 @@
    "default": true,
    "routes": ["POST /api/account/dictionaries"],
    "parts": []
+  },
+  {
+   "key": "social",
+   "default": true,
+   "routes": [
+    "GET /api/friends",
+    "PUT /api/friends/sharing",
+    "GET /api/friends/candidates",
+    "POST /api/friends/requests",
+    "POST /api/friends/requests/{id}/accept",
+    "DELETE /api/friends/requests/{id}",
+    "DELETE /api/friends/{userId}",
+    "PUT /api/friends/{userId}/mute",
+    "POST /api/friends/{userId}/nudges",
+    "GET /api/friends/nudges",
+    "POST /api/friends/nudges/{id}/seen",
+    "PUT /api/friends/{userId}/goal",
+    "DELETE /api/friends/{userId}/goal"
+   ],
+   "parts": ["a person whose social is denied is left out of other people's friends lists and answers 404 to their requests, nudges and goals (friends/README.md)"]
+  },
+  {
+   "key": "directContact",
+   "default": true,
+   "routes": [],
+   "parts": ["safety.CanInteract (safety/README.md, the contact rule): denied, a member reaches and is reached by only the group admins of their active groups, the members of groups they lead and server admins; every social route answers 404 across it"]
   }
  ],
  "reserved": [
   {"key": "publishDecks", "issue": 142, "what": "publish shared decks"},
   {"key": "shareTexts", "issue": 142, "what": "share books and texts in the shared reading library"},
-  {"key": "shareJournal", "issue": 59, "what": "share journal entries"},
-  {"key": "social", "issue": 236, "what": "friends, sharing with friends, nudges"},
-  {"key": "directContact", "issue": 236, "what": "direct contact with other members (#329's contact rule in safety.CanInteract): denied, a member reaches only the group admins of their groups and server admins"}
+  {"key": "shareJournal", "issue": 59, "what": "share journal entries"}
  ]
 }

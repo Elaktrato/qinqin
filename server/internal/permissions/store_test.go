@@ -254,7 +254,7 @@ func TestSetGroupIsOneChange(t *testing.T) {
 		t.Fatal(err)
 	}
 	err := w.p.SetGroup(ctx, w.root, w.class, map[permissions.Key]string{permissions.AIOwnKey: permissions.ValueDeny},
-		map[permissions.Key]bool{"social": false})
+		map[permissions.Key]bool{"shareJournal": false})
 	if !errors.Is(err, permissions.ErrUnknownKey) {
 		t.Fatalf("reserved key: %v", err)
 	}
