@@ -1,0 +1,51 @@
+{
+  "doc": "GET /api/admin/dashboard?days=30|90 (#338): server-wide totals only, never a per-user value, a name or content. fields: the keys of each part (the privacy rule; Go compares a live answer, the web decodes answer). days: the allowed windows (default first); anything else is 400 bad_request. storage is null before the first storage report; jobs.mailQueue null when mail is not set up; jobs.offsite and jobs.update null before a run. Go: server/internal/api/contract_dashboard_test.go; web: apps/web/src/lib/api/dashboard.test.ts.",
+  "route": "GET /api/admin/dashboard",
+  "days": [30, 90],
+  "fields": {
+    "answer": ["adminActions", "computedAt", "days", "health", "jobs", "queues", "sinceStart", "storage", "usage", "users"],
+    "users": ["active30", "active7", "admins", "disabled", "total"],
+    "usageDay": ["activeUsers", "day", "journalEntries", "reviews", "signUps"],
+    "storage": ["categories", "computedAt", "databaseBytes", "totalBytes", "walBytes"],
+    "storageCategory": ["bytes", "id"],
+    "health": ["ok", "problem", "warning"],
+    "jobs": ["inactivityPolicy", "mailQueue", "maintenance", "offsite", "update"],
+    "offsite": ["finishedAt", "startedAt", "status"],
+    "update": ["finishedAt", "requestedAt", "state"],
+    "sinceStart": ["aiErrors", "backupsFailed", "backupsOk", "loginFailures", "mailDropped", "mailFailed", "mailSent", "startedAt", "syncErrors", "updateCheckErrors"],
+    "queues": ["openReports", "waitingSignUps"],
+    "adminAction": ["action", "count"]
+  },
+  "answer": {
+    "computedAt": "2026-12-02T12:00:00Z",
+    "days": 30,
+    "users": { "total": 12, "admins": 1, "disabled": 1, "active7": 5, "active30": 9 },
+    "usage": [
+      { "day": "2026-12-01", "activeUsers": 4, "reviews": 210, "signUps": 0, "journalEntries": 1 },
+      { "day": "2026-12-02", "activeUsers": 3, "reviews": 96, "signUps": 1, "journalEntries": 0 }
+    ],
+    "storage": {
+      "computedAt": "2026-12-02T11:40:00Z",
+      "totalBytes": 734003200,
+      "databaseBytes": 52428800,
+      "walBytes": 4194304,
+      "categories": [{ "id": "database", "bytes": 56623104 }, { "id": "books", "bytes": 314572800 }]
+    },
+    "health": { "ok": 14, "warning": 1, "problem": 0 },
+    "jobs": {
+      "maintenance": false,
+      "inactivityPolicy": true,
+      "mailQueue": 0,
+      "offsite": { "status": "ok", "startedAt": "2026-12-02T03:00:00Z", "finishedAt": "2026-12-02T03:02:10Z" },
+      "update": { "state": "completed", "requestedAt": "2026-11-30T19:00:00Z", "finishedAt": "2026-11-30T19:03:00Z" }
+    },
+    "sinceStart": {
+      "startedAt": "2026-11-30T19:03:00Z",
+      "mailSent": 18, "mailFailed": 0, "mailDropped": 0,
+      "backupsOk": 2, "backupsFailed": 0,
+      "syncErrors": 0, "aiErrors": 1, "updateCheckErrors": 0, "loginFailures": 3
+    },
+    "queues": { "openReports": 1, "waitingSignUps": 2 },
+    "adminActions": [{ "action": "user_disabled", "count": 2 }, { "action": "invite_created", "count": 1 }]
+  }
+}

@@ -80,6 +80,13 @@ var (
 	}, []string{"result"})
 )
 
+// startedAt is when this process began counting: every domain counter
+// starts at zero then.
+var startedAt = time.Now()
+
+// StartedAt is when the domain counters began (the process start).
+func StartedAt() time.Time { return startedAt }
+
 // The fixed label values. A value outside its set is reported as "other".
 var (
 	directions    = set("push", "pull")
