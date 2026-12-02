@@ -27,7 +27,7 @@ test.describe.configure({ timeout: 120_000 });
 /** The learner's Settings tabs (lib/settings/tabs.ts; Admin is the administrator's; Data holds one's own dictionaries, #318). */
 const LEARNER_TABS = ['workspaces', 'layout', 'appearance', 'study', 'keyboard', 'features', 'notifications', 'ai', 'account', 'privacy', 'data'];
 /** The Admin tab's sections (ADMIN_SECTIONS in lib/settings/tabs.ts). */
-const ADMIN_SECTIONS = ['users', 'groups', 'announcements', 'reports', 'invites', 'signups', 'email', 'security', 'signin', 'backup', 'storage', 'health', 'updates', 'maintenance'];
+const ADMIN_SECTIONS = ['dashboard', 'users', 'groups', 'announcements', 'reports', 'invites', 'signups', 'email', 'security', 'signin', 'backup', 'storage', 'health', 'updates', 'maintenance'];
 
 /** A run of 120 characters with no break opportunity. */
 const LONG = 'x'.repeat(120);

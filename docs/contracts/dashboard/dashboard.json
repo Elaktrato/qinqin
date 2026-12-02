@@ -1,5 +1,5 @@
 {
-  "doc": "GET /api/admin/dashboard?days=30|90 (#338): server-wide totals only, never a per-user value, a name or content. fields: the keys of each part (the privacy rule; Go compares a live answer, the web decodes answer). days: the allowed windows (default first); anything else is 400 bad_request. storage is null before the first storage report; jobs.mailQueue null when mail is not set up; jobs.offsite and jobs.update null before a run. Go: server/internal/api/contract_dashboard_test.go; web: apps/web/src/lib/api/dashboard.test.ts.",
+  "doc": "GET /api/admin/dashboard?days=30|90 (#338): server-wide totals only, never a per-user value, a name or content. fields: the keys of each part (the privacy rule; Go compares a live answer, the web decodes answer). days: the allowed windows (default first); anything else is 400 bad_request. storage is null before the first storage report; jobs.mailQueue null when mail is not set up; jobs.offsite and jobs.update null before a run. Go: server/internal/api/contract_dashboard_test.go; web: apps/web/src/lib/admin/dashboardView.test.ts.",
   "route": "GET /api/admin/dashboard",
   "days": [30, 90],
   "fields": {

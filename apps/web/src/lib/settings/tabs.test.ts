@@ -151,8 +151,9 @@ describe('the Admin tab', () => {
 		expect(SETTINGS_TAB_LABELS.admin).toBe('Admin');
 	});
 	it('has the sections Users, Invites, Email, Security with Users as the default', () => {
-		expect([...ADMIN_SECTIONS]).toEqual(['users', 'overview', 'groups', 'announcements', 'reports', 'invites', 'signups', 'email', 'security', 'signin', 'inactivity', 'backup', 'storage', 'health', 'updates', 'maintenance']);
+		expect([...ADMIN_SECTIONS]).toEqual(['dashboard', 'users', 'overview', 'groups', 'announcements', 'reports', 'invites', 'signups', 'email', 'security', 'signin', 'inactivity', 'backup', 'storage', 'health', 'updates', 'maintenance']);
 		expect(parseAdminSection('health')).toBe('health');
+		expect(parseAdminSection('dashboard')).toBe('dashboard');
 		expect(parseAdminSection(null)).toBe('users');
 		expect(parseAdminSection('invites')).toBe('invites');
 		expect(parseAdminSection('storage')).toBe('storage');
