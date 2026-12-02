@@ -264,6 +264,65 @@ New web keys (en, de, ja, notes), 63:
 
 New mail keys (server `internal/mail/messages/{en,de,ja}.json`): `mail.announcement.subject`, `mail.announcement.body`.
 
+## Rulings added while building
+
+- Ruling: email without a mail server answers the existing 409 `mail_unavailable` instead of a new code — one code
+  for "this needs mail" — cost if wrong: none.
+- Ruling: tabs are allowed in a body (with line breaks) — pasted text often carries them; they are whitespace and end
+  a link — cost if wrong: none.
+- Ruling: a link starts only after a character that is not an ASCII letter or digit — `xhttps://` stays text, while
+  Japanese or Chinese text right before an address still links (`詳細はhttps://…`) — cost if wrong: a rare false link.
+- Ruling: on a group's page the editor's Publish button is a secondary button — the page keeps one primary action
+  (the base components' rule) — cost if wrong: none.
+- Ruling: the banner loads once per session and again when the tab comes back into view; no polling — a courtesy
+  message needs no timer (and the e2e conventions forbid them) — cost if wrong: a new announcement shows at the next
+  visit, not within seconds.
+- Ruling: the banners' coloured start edge is 1 px — the base components' rule allows wider borders only for focus
+  and error bars — cost if wrong: none.
+
 ## Execution record
 
-(Filled while building.)
+1. `1881a997` plan.
+2. `9afb90db` migration 085, `internal/announcements` (model, validation, `Visible`, `Public`, `Dismiss`, `Pick`,
+   `ForgetGroup` in the group deletion), registry rows (`announcement_dismissals` deleted, `announcements` kept with
+   the author cleared), storage groups, audit key `announcementId`, server backup test. **Not test-first:** the
+   package and its tests were written together and passed at their first run; the registry guards
+   (`TestSchemaGuardEveryUserTableIsListed`) failed first and drove the seed rows.
+3. `c0139105` routes (11), matrix seed (`annB`, bob's group's own, id 1) and probes (404 outside the group, 403 for a
+   plain member, 404 for another group's announcement under her own group), leak paths, end-to-end and 401 tests,
+   `permissions.json`, route fixture, API docs, `announcement_limit`. The 401 test failed first on the admin routes
+   (they answer 403 anonymously by design, like every `admin` route); the test was corrected.
+4. `2b02b005` mail kind `announcement` (catalogue test extended first: failed on the missing kind) and the mail run
+   with its tests (verified only, pending excluded, dismissed skipped, cursor across the cap, failure not retried,
+   ended / turned off / unconfigured stop), wired into `serve`.
+5. `800a3364` contract 97: README, `announcements.json` (replayed against a server), `visibility.json` (13 cases,
+   replayed by Go against the store and by the web's banner rule), `body.json` (16 cases; Go replays validity, the
+   web the split). CHANGELOG, version bump, overview and README.
+6. `a8b21726` web: API client (decoded against the fixture), `body.ts` (the split; the fixture's Japanese case failed
+   first and fixed the word-boundary rule), `rules.ts`, `editor.ts`, the session's `Announcements` state, the generic
+   `Banner` base component (#340 can use it), `AnnouncementBody` (text nodes and `<a>` only; the **XSS test** renders
+   seven attack bodies and finds no element but text and http(s) links, no inline style or `on*` attribute), the
+   banners in the layout, `/announcements`, the account menu item, the sign-in page's public list, Admin →
+   Announcements, the group page's section, 63 strings in en/de/ja + notes, phone-width paths, `announcements.spec.ts`.
+7. `ecb774b0` wiki (Admin users and registration, Settings tour), NEXT.md, the i18n list.
+8. `d3688a13` merged `feature/v0.10.0` at `99e79e17` (#319): both sides kept everywhere (route rows, probes, the
+   group deletion, storage groups, session state, account menu, group page, error keys, docs); contract 97 kept above
+   92; generated files regenerated. `470eb426` the new key area `announcements` (the catalogue scheme test).
+9. `7fc8d984` the full vitest run found the Banner missing from the gallery, three 2–3 px edges (border lint) and the
+   folder rules; fixed. The full e2e found `/announcements` without an `h1` (phone-width) and the sign-in check's
+   context inheriting the learner's session; fixed in the next commit.
+10. The fix commit: `/announcements` gets its `h1`; the sign-in check uses a context without the learner's session.
+
+## Gates (after the merge of `99e79e17`)
+
+- Go: `gofmt -l` clean, `go vet ./...` clean; `go test -count=1 -p 2 ./...`: 84 packages ok, one failure, the known
+  no-IPv6 `internal/ai` `TestHostnameResolvingToEmbeddedFormIsRefused`. (The first full run hit a full disk in four
+  packages; `go clean -cache` under the lock, then `api`, `backup`, `datapkg`, `stats` passed.)
+- Scripts: `node --test scripts/*.test.mjs` 405 tests, 401 pass, 0 fail, 4 skipped; `gen-api-docs --check` and
+  `check-sources` clean; no conflict markers.
+- Web: `npm run check` 0 errors (2,678 files); `npm run build` ok; full vitest 959 files: 18,888 passed, 3 skipped, 4
+  failed (gallery, folder rules ×2, border lint), all fixed in `7fc8d984` and rerun green (the ui, repo and
+  announcements folders: 45 files, 3,513 passed); the full suite was not run again.
+- e2e: the full suite 233 passed, 1 skipped, 7 failed (the new `/announcements` without an `h1` in phone-width ×3
+  projects, its banner test ×3, the sign-in check in `announcements.spec.ts`); after the fix `announcements.spec.ts`
+  and `phone-width.spec.ts` in all three projects: 82 passed. The full suite was not run again.

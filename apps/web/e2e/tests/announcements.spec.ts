@@ -67,7 +67,7 @@ test('banners, dismissal, the list, and a group admin writing to the group', asy
 		await ctx.close();
 
 		// The sign-in page shows the important announcement to everyone.
-		const anon = await browser.newContext({ viewport: PHONE });
+		const anon = await browser.newContext({ viewport: PHONE, storageState: { cookies: [], origins: [] } });
 		const signIn = await anon.newPage();
 		await signIn.goto('/login');
 		await expect(signIn.locator('.public-announcements')).toContainText(everyone);

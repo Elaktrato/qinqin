@@ -5,7 +5,7 @@
 	import { useSession } from '$lib/context/context';
 	import { getLanguage, t } from '$lib/i18n';
 	import { formatDateTime } from '$lib/i18n/format';
-	import { Chip, Section } from '$lib/ui';
+	import { Chip } from '$lib/ui';
 	import AnnouncementBody from './AnnouncementBody.svelte';
 	import { isActive, pickText } from './rules';
 
@@ -18,7 +18,8 @@
 	onMount(() => void store.load());
 </script>
 
-<Section title={t('announcements.title')}>
+<div class="announcements">
+	<h1>{t('announcements.title')}</h1>
 	{#if store.failed && store.list.length === 0}
 		<p class="error" role="alert">{t('announcements.error.load')}</p>
 	{:else if store.loaded && items.length === 0}
@@ -28,7 +29,7 @@
 			{#each items as { a, text, current } (a.id)}
 				<li class:important={a.severity === 'important'}>
 					<div class="head">
-						<h3 lang={text.lang}>{text.title}</h3>
+						<h2 lang={text.lang}>{text.title}</h2>
 						<div class="tags">
 							{#if a.severity === 'important'}<Chip>{t('announcements.severity.important')}</Chip>{/if}
 							{#if !current}<Chip>{t('announcements.ended')}</Chip>{/if}
@@ -43,9 +44,15 @@
 			{/each}
 		</ul>
 	{/if}
-</Section>
+</div>
 
 <style>
+	.announcements {
+		display: grid;
+		gap: var(--space-4);
+		min-width: 0;
+	}
+
 	.list {
 		list-style: none;
 		margin: 0;
@@ -75,7 +82,7 @@
 		justify-content: space-between;
 	}
 
-	h3 {
+	h2 {
 		margin: 0;
 		font-size: inherit;
 		font-weight: var(--weight-strong);
