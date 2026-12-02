@@ -13,8 +13,9 @@
 		providers,
 		invite = '',
 		disabled = false,
-		heading
-	}: { providers: ProviderButton[] | undefined; invite?: string; disabled?: boolean; heading: string } = $props();
+		heading,
+		onstart
+	}: { providers: ProviderButton[] | undefined; invite?: string; disabled?: boolean; heading: string; onstart?: () => void } = $props();
 
 	let busy = $state('');
 	let error = $state('');
@@ -24,6 +25,7 @@
 		if (busy) return;
 		busy = slug;
 		error = '';
+		onstart?.();
 		try {
 			await goToProvider(() => startProviderSignIn(slug, invite ? { invite } : {}), { kind: 'signIn' }, {
 				storage: flowStorage(),

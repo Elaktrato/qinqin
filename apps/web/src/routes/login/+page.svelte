@@ -53,13 +53,16 @@
 	let autofill: AbortController | null = null;
 
 	onMount(() => {
+		// Back from a sign-in provider: finish that, without the passkey
+		// autofill (its own failure must not cover the provider's answer).
+		const returning = location.hash.includes('oidc');
 		void finishProvider();
 		// The links below follow the instance's switches; without them the page
 		// still signs in.
 		getAuthOptions().then(
 			(o) => {
 				options = o;
-				void startAutofill();
+				if (!returning) void startAutofill();
 			},
 			() => undefined
 		);
@@ -293,7 +296,7 @@
 		{#if options?.emailCodeLogin}
 			<p class="hint"><Button variant="plain" onclick={() => enter('emailStart')}>{t('auth.signIn.emailCodeLink')}</Button></p>
 		{/if}
-		<ProviderButtons providers={options?.providers} disabled={busy} heading={t('auth.oidc.orSignInWith')} />
+		<ProviderButtons providers={options?.providers} disabled={busy} heading={t('auth.oidc.orSignInWith')} onstart={stopAutofill} />
 	{:else if view === 'mfa' && mfa}
 		<h1 tabindex="-1" bind:this={heading}>{t('auth.mfa.title')}</h1>
 		{#if method === 'passkey'}
