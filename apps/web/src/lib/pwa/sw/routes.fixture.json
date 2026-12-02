@@ -208,6 +208,10 @@
 		"access": "user"
 	},
 	{
+		"pattern": "DELETE /api/shared-notes/{id}",
+		"access": "user"
+	},
+	{
 		"pattern": "DELETE /api/themes/own/{id}",
 		"access": "user"
 	},
@@ -521,6 +525,10 @@
 	},
 	{
 		"pattern": "GET /api/entries/{id}/origin",
+		"access": "user"
+	},
+	{
+		"pattern": "GET /api/entries/{id}/shared-notes",
 		"access": "user"
 	},
 	{
@@ -1284,6 +1292,10 @@
 		"access": "user"
 	},
 	{
+		"pattern": "POST /api/entries/{id}/shared-notes",
+		"access": "user"
+	},
+	{
 		"pattern": "POST /api/events/batch",
 		"access": "user"
 	},
@@ -1645,6 +1657,14 @@
 	},
 	{
 		"pattern": "PUT /api/rows/{key}",
+		"access": "user"
+	},
+	{
+		"pattern": "PUT /api/shared-notes/{id}",
+		"access": "user"
+	},
+	{
+		"pattern": "PUT /api/shared-notes/{id}/vote",
 		"access": "user"
 	},
 	{

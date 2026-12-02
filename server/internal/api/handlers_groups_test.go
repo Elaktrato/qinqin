@@ -1,6 +1,7 @@
 package api_test
 
 import (
+	"database/sql"
 	"encoding/json"
 	"net/http"
 	"strings"
@@ -18,12 +19,13 @@ type groupEnv struct {
 	annID, benID, catID int64
 	group               string
 	t                   *testing.T
+	db                  *sql.DB
 }
 
 func newGroupEnv(t *testing.T) *groupEnv {
 	t.Helper()
 	ts, sqlDB := newLooseServer(t)
-	e := &groupEnv{url: ts.URL, t: t}
+	e := &groupEnv{url: ts.URL, t: t, db: sqlDB}
 	e.root = registerUser(t, ts.URL, "root", "")
 	e.ann = registerUser(t, ts.URL, "ann", e.root)
 	e.ben = registerUser(t, ts.URL, "ben", e.root)

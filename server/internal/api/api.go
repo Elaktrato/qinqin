@@ -747,6 +747,15 @@ func (s *server) routes() []route {
 		{"GET /api/entries/{id}/chars", s.handleCharsUnderRadical, accPublic, nil, tokReadGlobal, ownServer},
 		// The word map's compounds (#276): signed in, like the entry's picture; no tokens.
 		{"GET /api/entries/{id}/compounds", s.handleEntryCompounds, accUser, nil, noTok, ownServer},
+		// Shared mnemonics and notes (#332, docs/contracts/shared-notes/):
+		// gated by shareNotes; the list, publishing and voting are declared
+		// social. {id} of a shared-notes route is a note the caller sees (vote)
+		// or their own (edit, withdraw).
+		{"GET /api/entries/{id}/shared-notes", s.handleSharedNotes, accUser, nil, noTok, ownSelf},
+		{"POST /api/entries/{id}/shared-notes", s.handlePublishSharedNote, accUser, nil, noTok, ownSelf},
+		{"PUT /api/shared-notes/{id}", s.handleUpdateSharedNote, accUser, nil, noTok, ownObject},
+		{"DELETE /api/shared-notes/{id}", s.handleWithdrawSharedNote, accUser, nil, noTok, ownObject},
+		{"PUT /api/shared-notes/{id}/vote", s.handleVoteSharedNote, accUser, nil, noTok, ownObject},
 		// The listening card's homophones (#135): signed in, like the compounds; no tokens.
 		{"GET /api/entries/{id}/homophones", s.handleEntryHomophones, accUser, nil, noTok, ownServer},
 		// The character origin (#230): signed in, like the word map's compounds; no tokens.

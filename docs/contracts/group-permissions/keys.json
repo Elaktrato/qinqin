@@ -112,6 +112,18 @@
     "PUT /api/library/books/{id}/shared-highlights"
    ],
    "parts": ["a person whose shareTexts is denied is out of reach in the shared library: their shared books are not listed, their highlights are left out, and the books others shared do not open for them, also through the reader's own routes (library-sharing/README.md)"]
+  },
+  {
+   "key": "shareNotes",
+   "default": true,
+   "routes": [
+    "GET /api/entries/{id}/shared-notes",
+    "POST /api/entries/{id}/shared-notes",
+    "PUT /api/shared-notes/{id}",
+    "DELETE /api/shared-notes/{id}",
+    "PUT /api/shared-notes/{id}/vote"
+   ],
+   "parts": ["a person whose shareNotes is denied is out of reach in shared notes: their notes are left out of other people's lists (shared-notes/README.md)"]
   }
  ],
  "reserved": [

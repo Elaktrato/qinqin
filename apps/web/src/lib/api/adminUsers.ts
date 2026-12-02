@@ -67,6 +67,8 @@ export interface DeletionPreview {
 	journalShares?: number;
 	/** Books shared with groups (#322). */
 	libraryShares?: number;
+	/** Shared mnemonics and notes (#332). */
+	sharedNotes?: number;
 }
 
 export async function listUsers(): Promise<AdminUserDto[]> {

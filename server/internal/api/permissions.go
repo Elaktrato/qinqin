@@ -88,6 +88,13 @@ var gatedRoutes = map[string]permissions.Key{
 	"GET /api/library/books/{id}/shared-highlights": permissions.ShareTexts,
 	"PUT /api/library/books/{id}/shared-highlights": permissions.ShareTexts,
 
+	// Shared mnemonics and notes (#332): every route.
+	"GET /api/entries/{id}/shared-notes":  permissions.ShareNotes,
+	"POST /api/entries/{id}/shared-notes": permissions.ShareNotes,
+	"PUT /api/shared-notes/{id}":          permissions.ShareNotes,
+	"DELETE /api/shared-notes/{id}":       permissions.ShareNotes,
+	"PUT /api/shared-notes/{id}/vote":     permissions.ShareNotes,
+
 	"PUT /api/me/interface-language": permissions.ChangeLanguage,
 
 	// Your themes (#311): making or importing one; listing, exporting and deleting stay free.

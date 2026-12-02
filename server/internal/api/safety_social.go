@@ -55,6 +55,10 @@ var socialRoutes = map[string]string{
 	"GET /api/library/shared":                       "list: each shared book's owner (libraryReach)",
 	"POST /api/library/shared/{id}/open":            "the shared book's owner",
 	"GET /api/library/books/{id}/shared-highlights": "list: each highlight's author (libraryReach)",
+	// Shared notes (#332): every one also checks the other person's shareNotes permission (noteReach).
+	"GET /api/entries/{id}/shared-notes":  "list: each note's author, also of an anonymous note (noteReach)",
+	"POST /api/entries/{id}/shared-notes": "the audience: none is reached here; each reader's list checks the author",
+	"PUT /api/shared-notes/{id}/vote":     "the note's author (noteReach)",
 }
 
 // socialSegments are the path segments that make a route social: one whose

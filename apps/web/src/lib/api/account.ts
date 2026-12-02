@@ -128,6 +128,8 @@ export interface SelfDeletionPreview {
 	journalShares?: number;
 	/** Your books shared with groups (#322). */
 	libraryShares?: number;
+	/** Your shared mnemonics and notes (#332). */
+	sharedNotes?: number;
 }
 
 export function accountDeletionPreview(): Promise<SelfDeletionPreview> {

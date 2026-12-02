@@ -415,6 +415,11 @@ var maintenanceClasses = map[string]maintClass{
 	// Safety (#329): blocking someone, reporting harm and a server
 	// administrator's moderation never wait (like revoking a credential);
 	// unblocking, marking a warning seen and group admins' actions do.
+	"GET /api/entries/{id}/shared-notes":                   mRead,
+	"POST /api/entries/{id}/shared-notes":                  mWrite,
+	"PUT /api/shared-notes/{id}":                           mWrite,
+	"DELETE /api/shared-notes/{id}":                        mWrite,
+	"PUT /api/shared-notes/{id}/vote":                      mWrite,
 	"GET /api/library/books/{id}/share":                    mRead,
 	"PUT /api/library/books/{id}/share":                    mWrite,
 	"DELETE /api/library/books/{id}/share":                 mWrite,

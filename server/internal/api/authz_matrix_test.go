@@ -159,6 +159,7 @@ func newAuthzWorld(t *testing.T) *authzWorld {
 	w.seedFriends(t)
 	w.seedJournalShares(t)
 	w.seedLibraryShares(t)
+	w.seedSharedNotes(t)
 	w.seedDictionaries(t)
 	mint := func(user int64, scope string) string {
 		tok, _, err := auth.CreateToken(context.Background(), sqlDB, user, auth.TokenRequest{Name: "walk", Scope: scope, ExpiresInDays: 30})
@@ -495,6 +496,19 @@ func (w *authzWorld) seedLibraryShares(t *testing.T) {
 	}
 }
 
+// seedSharedNotes (#332): bob's note on an entry, published to his group
+// grpB, which alice is not in.
+func (w *authzWorld) seedSharedNotes(t *testing.T) {
+	t.Helper()
+	res, err := w.db.Exec(`INSERT INTO shared_notes (user_id, entry_id, group_id, language, text, created_at, updated_at) VALUES (?, 1, ?, 'en', 'bob', 't', 't')`,
+		w.bobID, w.ids["grpB"])
+	if err != nil {
+		t.Fatal(err)
+	}
+	id, _ := res.LastInsertId()
+	w.set("noteB", id)
+}
+
 func (w *authzWorld) multipart(t *testing.T, path, token string, fields map[string]string, file, name string, data []byte) *http.Response {
 	t.Helper()
 	var body bytes.Buffer
@@ -686,6 +700,10 @@ var authzProbes = map[string][]authzProbe{
 	"GET /api/library/books/{id}/shared-highlights": {{path: "/api/library/books/{book}/shared-highlights"}},
 	"PUT /api/library/books/{id}/shared-highlights": {{path: "/api/library/books/{book}/shared-highlights", body: `{"show":true}`}},
 	"DELETE /api/groups/{id}/shared-books/{bookId}": {{path: "/api/groups/{grpB}/shared-books/{book}"}, {path: "/api/groups/{grpC}/shared-books/{book}", want: 403}},
+	// Shared notes (#332): bob's group note is none of alice's.
+	"PUT /api/shared-notes/{id}":      {{path: "/api/shared-notes/{noteB}", body: `{"text":"x","language":"en"}`}},
+	"DELETE /api/shared-notes/{id}":   {{path: "/api/shared-notes/{noteB}"}},
+	"PUT /api/shared-notes/{id}/vote": {{path: "/api/shared-notes/{noteB}/vote", body: `{"voted":true}`}},
 	// Friends (#236): bob's request and nudge are none of alice's.
 	"POST /api/friend-requests/{id}/accept": {{path: "/api/friend-requests/{frqB}/accept"}},
 	"DELETE /api/friend-requests/{id}":      {{path: "/api/friend-requests/{frqB}"}},

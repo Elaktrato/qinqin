@@ -13,19 +13,20 @@
    "social": {"allowed": true, "reason": "default"},
    "directContact": {"allowed": true, "reason": "default"},
    "shareJournal": {"allowed": true, "reason": "default"},
-   "shareTexts": {"allowed": true, "reason": "default"}
+   "shareTexts": {"allowed": true, "reason": "default"},
+   "shareNotes": {"allowed": true, "reason": "default"}
   }}
  },
  "adminDefaults": {
   "route": "GET|PUT /api/admin/permissions",
   "put": {"defaults": {"aiOwnKey": false}},
-  "answer": {"keys": ["uploadTexts", "aiOwnKey", "changeLanguage", "changeTheme", "importDictionaries", "social", "directContact", "shareJournal", "shareTexts"], "defaults": {"uploadTexts": true, "aiOwnKey": false, "changeLanguage": true, "changeTheme": true, "importDictionaries": true, "social": true, "directContact": true, "shareJournal": true, "shareTexts": true}}
+  "answer": {"keys": ["uploadTexts", "aiOwnKey", "changeLanguage", "changeTheme", "importDictionaries", "social", "directContact", "shareJournal", "shareTexts", "shareNotes"], "defaults": {"uploadTexts": true, "aiOwnKey": false, "changeLanguage": true, "changeTheme": true, "importDictionaries": true, "social": true, "directContact": true, "shareJournal": true, "shareTexts": true, "shareNotes": true}}
  },
  "group": {
   "route": "GET|PUT /api/admin/groups/{id}/permissions (server admin), GET|PUT /api/groups/{id}/permissions (group admin)",
   "adminPut": {"values": {"aiOwnKey": "deny", "uploadTexts": "inherit"}, "narrowed": {"changeTheme": false}},
   "groupAdminPut": {"narrowed": {"uploadTexts": true}},
-  "answer": {"keys": ["uploadTexts", "aiOwnKey", "changeLanguage", "changeTheme", "importDictionaries", "social", "directContact", "shareJournal", "shareTexts"], "permissions": {
+  "answer": {"keys": ["uploadTexts", "aiOwnKey", "changeLanguage", "changeTheme", "importDictionaries", "social", "directContact", "shareJournal", "shareTexts", "shareNotes"], "permissions": {
    "uploadTexts": {"value": "inherit", "narrowed": true, "default": true, "given": true, "effective": false},
    "aiOwnKey": {"value": "deny", "narrowed": false, "default": false, "given": false, "effective": false},
    "changeLanguage": {"value": "allow", "narrowed": false, "default": true, "given": true, "effective": true},
@@ -34,7 +35,8 @@
    "social": {"value": "inherit", "narrowed": false, "default": true, "given": true, "effective": true},
    "directContact": {"value": "inherit", "narrowed": false, "default": true, "given": true, "effective": true},
    "shareJournal": {"value": "inherit", "narrowed": false, "default": true, "given": true, "effective": true},
-   "shareTexts": {"value": "inherit", "narrowed": false, "default": true, "given": true, "effective": true}
+   "shareTexts": {"value": "inherit", "narrowed": false, "default": true, "given": true, "effective": true},
+   "shareNotes": {"value": "inherit", "narrowed": false, "default": true, "given": true, "effective": true}
   }}
  },
  "denied": {

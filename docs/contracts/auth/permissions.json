@@ -326,6 +326,12 @@
 			"owner": "self"
 		},
 		{
+			"pattern": "DELETE /api/shared-notes/{id}",
+			"access": "user",
+			"token": null,
+			"owner": "object"
+		},
+		{
 			"pattern": "DELETE /api/themes/own/{id}",
 			"access": "user",
 			"token": null,
@@ -832,6 +838,12 @@
 			"access": "user",
 			"token": null,
 			"owner": "server"
+		},
+		{
+			"pattern": "GET /api/entries/{id}/shared-notes",
+			"access": "user",
+			"token": null,
+			"owner": "self"
 		},
 		{
 			"pattern": "GET /api/events",
@@ -2095,6 +2107,12 @@
 			"owner": "object"
 		},
 		{
+			"pattern": "POST /api/entries/{id}/shared-notes",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
 			"pattern": "POST /api/events/batch",
 			"access": "user",
 			"token": {
@@ -2678,6 +2696,18 @@
 				"workspace": "query"
 			},
 			"owner": "workspace"
+		},
+		{
+			"pattern": "PUT /api/shared-notes/{id}",
+			"access": "user",
+			"token": null,
+			"owner": "object"
+		},
+		{
+			"pattern": "PUT /api/shared-notes/{id}/vote",
+			"access": "user",
+			"token": null,
+			"owner": "object"
 		},
 		{
 			"pattern": "PUT /api/themes/own/{id}",
