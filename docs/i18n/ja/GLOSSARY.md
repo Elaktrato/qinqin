@@ -456,3 +456,14 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font/licence names stay as they are. Pu
 | link for existing / new accounts | 既存アカウント用のリンク / 新規アカウント用のリンク | |
 | re-authentication | ご自身のパスワードの入力が必要です | |
 | list of names | joined by Intl.ListFormat (「ann、tom」) | |
+
+## Permissions per group (#319)
+
+| English | Japanese | Note |
+|---|---|---|
+| permission(s) | 権限 | |
+| Allow / Deny (options) / not allowed (state) | 許可 / 禁止 / 不許可 | 不許可 for chips and the default's state |
+| server default | サーバーの既定 | |
+| turn off / turn back on | オフにする / オンに戻す | a group admin's narrowing; chip グループ管理者によりオフ |
+| permission names | noun phrases (〜のアップロード, 〜の変更, 〜の利用) | they are embedded as {name} in 「{name}」をオンに戻す |
+| your group's settings | グループの設定 | notes: グループの設定により、… / …はグループの設定で決められています |
