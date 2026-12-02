@@ -57,9 +57,10 @@ export const SETTINGS_TAB_LABELS: Readonly<Record<SettingsTab, string>> = {
 	}
 };
 
-const ADMIN_ONLY: readonly SettingsTab[] = ['data', 'admin'];
+// Data is everyone's since #318 (one's own dictionaries); the packs and languages in it stay the admin's.
+const ADMIN_ONLY: readonly SettingsTab[] = ['admin'];
 
-/** visibleSettingsTabs: the Data tab (packs) and the Admin tab (users, invites, security) are for admins only. */
+/** visibleSettingsTabs: the Admin tab (users, invites, security) is for admins only. */
 export function visibleSettingsTabs(admin: boolean): SettingsTab[] {
 	return SETTINGS_TABS.filter((tab) => admin || !ADMIN_ONLY.includes(tab));
 }

@@ -212,7 +212,8 @@ export function removeOrphans(): Promise<{ files: number; bytes: number }> {
 
 /** GET /api/account/storage: the caller's own files and the limits that apply (0: none). */
 export interface MyStorage {
-	categories: { id: UserCategory; bytes: number; files: number; limitBytes: number; counted: boolean }[];
+	/** The own files by kind, and (#318) `dictionaries`: the group and personal dictionaries the user added. */
+	categories: { id: UserCategory | 'dictionaries'; bytes: number; files: number; limitBytes: number; counted: boolean }[];
 	totalBytes: number;
 	totalLimitBytes: number;
 	near: { key: QuotaKey; usedBytes: number; limitBytes: number }[];

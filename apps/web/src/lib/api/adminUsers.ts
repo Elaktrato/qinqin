@@ -59,6 +59,8 @@ export interface DeletionPreview {
 	blocks?: number;
 	/** Moderators' warnings to the account (#329). */
 	warnings?: number;
+	/** Personal dictionaries (#318). */
+	dictionaries?: number;
 }
 
 export async function listUsers(): Promise<AdminUserDto[]> {

@@ -18,6 +18,7 @@
 	import StorageFiles from './StorageFiles.svelte';
 	import StorageOrphans from './StorageOrphans.svelte';
 	import StorageQuotas from './StorageQuotas.svelte';
+	import ScopedDictionariesAdmin from './ScopedDictionariesAdmin.svelte';
 	import {
 		canClearAIAudio,
 		categoryRows,
@@ -248,6 +249,7 @@
 	{/if}
 	<StorageOrphans onchange={refresh} />
 	<StorageQuotas />
+	<ScopedDictionariesAdmin />
 </Section>
 
 <style>

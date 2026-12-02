@@ -27,9 +27,9 @@ describe('parseSettingsTab', () => {
 		for (const tab of SETTINGS_TABS) expect(parseSettingsTab(tab, true)).toBe(tab);
 	});
 
-	it('hides the Data tab from everyone else', () => {
-		expect(parseSettingsTab('data', false)).toBe('workspaces');
-		expect(parseSettingsTab('data')).toBe('workspaces');
+	it('opens the Data tab for everyone (#318)', () => {
+		expect(parseSettingsTab('data', false)).toBe('data');
+		expect(parseSettingsTab('data')).toBe('data');
 		expect(parseSettingsTab('data', true)).toBe('data');
 		expect(SETTINGS_TAB_LABELS.data).toBe('Data');
 	});
@@ -73,7 +73,7 @@ describe('features tab', () => {
 
 describe('account tab', () => {
 	it('is visible to everyone, between AI and Data', () => {
-		expect(visibleSettingsTabs(false)).toEqual(['workspaces', 'layout', 'appearance', 'study', 'keyboard', 'features', 'notifications', 'ai', 'account', 'privacy']);
+		expect(visibleSettingsTabs(false)).toEqual(['workspaces', 'layout', 'appearance', 'study', 'keyboard', 'features', 'notifications', 'ai', 'account', 'privacy', 'data']);
 		expect(visibleSettingsTabs(true)).toEqual([
 			'workspaces',
 			'layout',
@@ -135,8 +135,8 @@ describe('tabKeyTarget', () => {
 });
 
 describe('visibleSettingsTabs', () => {
-	it('shows the Data and Admin tabs to admins only, Admin last', () => {
-		expect(visibleSettingsTabs(false)).not.toContain('data');
+	it('shows the Admin tab to admins only, Admin last; Data to everyone (#318)', () => {
+		expect(visibleSettingsTabs(false)).toContain('data');
 		expect(visibleSettingsTabs(false)).not.toContain('admin');
 		const admin = visibleSettingsTabs(true);
 		expect(admin.slice(-2)).toEqual(['data', 'admin']);

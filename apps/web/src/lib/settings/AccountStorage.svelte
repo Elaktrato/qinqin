@@ -33,9 +33,10 @@
 		<p data-testid="my-storage-total">{t('settings.account.storage.total', { size: usageLine(mine.totalBytes, mine.totalLimitBytes) })}</p>
 		<ul>
 			{#each mine.categories as c (c.id)}
+				{@const label = c.id === 'dictionaries' ? t('settings.account.storage.dictionaries') : CATEGORY_LABELS[c.id]}
 				<li>
 					<span>
-						{#if manageLink(c.id)}<a href={manageLink(c.id)}>{CATEGORY_LABELS[c.id]}</a>{:else}{CATEGORY_LABELS[c.id]}{/if}
+						{#if manageLink(c.id)}<a href={manageLink(c.id)}>{label}</a>{:else}{label}{/if}
 						{#if !c.counted}<span class="muted">{t('settings.account.storage.notCounted')}</span>{/if}
 					</span>
 					<span class="size">{usageLine(c.bytes, c.limitBytes)}</span>

@@ -107,3 +107,13 @@ describe('pageGroups', () => {
 		expect(page.groups).toHaveLength(2);
 	});
 });
+
+describe('scopeLabelKey (#318)', () => {
+	it('labels group and personal dictionaries, never a server one', async () => {
+		const { scopeLabelKey } = await import('./entrySenses');
+		expect(scopeLabelKey('personal')).toBe('entry.page.scopePersonal');
+		expect(scopeLabelKey('group')).toBe('entry.page.scopeGroup');
+		expect(scopeLabelKey('server')).toBeNull();
+		expect(scopeLabelKey(undefined)).toBeNull();
+	});
+});
