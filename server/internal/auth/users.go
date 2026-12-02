@@ -286,6 +286,12 @@ func (u *Users) SetAdmin(ctx context.Context, actorID, id int64, admin bool) err
 // old token can never come back). Disabling the last active admin is
 // refused with ErrLastAdmin by the guarded statement.
 func setDisabledTx(ctx context.Context, tx *sql.Tx, actorID, id int64, disabled bool) error {
+	return setDisabledTxAs(ctx, tx, AuditEvent{ActorID: actorID}, id, disabled)
+}
+
+// setDisabledTxAs is setDisabledTx with the audit row's actor (and, when
+// set, its action) taken from who.
+func setDisabledTxAs(ctx context.Context, tx *sql.Tx, who AuditEvent, id int64, disabled bool) error {
 	var err error
 	var res sql.Result
 	if disabled {
@@ -323,10 +329,49 @@ func setDisabledTx(ctx context.Context, tx *sql.Tx, actorID, id int64, disabled 
 	} else if err := restartInactivityClock(ctx, tx, id); err != nil {
 		return err
 	}
-	if err := Audit(ctx, tx, AuditEvent{Action: action, ActorID: actorID, TargetID: &id, Detail: map[string]any{"revoked": revoked, "tokens": tokens}}); err != nil {
+	if who.Action != "" {
+		action = who.Action
+	}
+	if err := Audit(ctx, tx, AuditEvent{Action: action, ActorID: who.ActorID, ActorName: who.ActorName, TargetID: &id, Detail: map[string]any{"revoked": revoked, "tokens": tokens}}); err != nil {
 		return err
 	}
 	return nil
+}
+
+// DisableOptions are a system actor's disable (the inactive account policy,
+// #341): the audit action and actor label, a guard that runs first in the
+// transaction (an error rolls back and is returned) and a step that runs
+// after the disable in the same transaction.
+type DisableOptions struct {
+	Action, ActorName string
+	Guard, Then       func(ctx context.Context, tx *sql.Tx) error
+}
+
+// DisableWith disables an account like SetDisabled (sessions, tokens and
+// pending resets end; the last active administrator is refused), for a
+// system actor (ActorID 0).
+func (u *Users) DisableWith(ctx context.Context, id int64, o DisableOptions) error {
+	u.mu.Lock()
+	defer u.mu.Unlock()
+	tx, err := u.DB.BeginTx(ctx, nil)
+	if err != nil {
+		return fmt.Errorf("begin DisableWith: %w", err)
+	}
+	defer tx.Rollback()
+	if o.Guard != nil {
+		if err := o.Guard(ctx, tx); err != nil {
+			return err
+		}
+	}
+	if err := setDisabledTxAs(ctx, tx, AuditEvent{Action: o.Action, ActorName: o.ActorName}, id, true); err != nil {
+		return err
+	}
+	if o.Then != nil {
+		if err := o.Then(ctx, tx); err != nil {
+			return err
+		}
+	}
+	return tx.Commit()
 }
 
 // restartInactivityClock starts the inactive account policy's clock (#341)
