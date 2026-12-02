@@ -5,7 +5,7 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## #326 — content security policy and browser headers (contract 92)
+## #326 — content security policy and browser headers (contract 95)
 
 - **New folder `headers/`** (README, fixture `policy.json`): the enforced content security policy of the web app
   (scripts and styles only from the server's files; SvelteKit's bootstrap by the hashes of the inline scripts of the

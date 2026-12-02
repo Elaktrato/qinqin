@@ -172,7 +172,7 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Security
 
-- **A content security policy** (#326, contract 92): the web app runs only its own scripts and styles, talks only to
+- **A content security policy** (#326, contract 95): the web app runs only its own scripts and styles, talks only to
   its own server, cannot be framed and uses Trusted Types; the API's answers allow nothing. Every response also
   carries `nosniff`, `no-referrer`, COOP and CORP `same-origin` and a narrow `Permissions-Policy`, and
   `Strict-Transport-Security` when `QINQIN_PUBLIC_URL` is an https address. Violations are reported to the server log
