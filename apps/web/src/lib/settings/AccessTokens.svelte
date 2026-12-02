@@ -134,7 +134,7 @@
 {#if creating}
 	<CreateTokenDialog
 		workspaces={wsList}
-		needsCode={app.auth.user?.mfa?.totp === true}
+		needsCode={app.auth.user?.mfa?.totp === true || (app.auth.user?.mfa?.passkeys ?? 0) > 0}
 		oncreated={(tok) => set([tok, ...tokens])}
 		onclose={() => {
 			creating = false;

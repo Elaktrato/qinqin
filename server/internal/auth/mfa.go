@@ -194,12 +194,13 @@ func (m *MFA) VerifyTOTP(ctx context.Context, userID int64, code string, at time
 	return nil
 }
 
-// RemoveTOTP deletes the user's authenticator and recovery codes.
+// RemoveTOTP deletes the user's authenticator, and the recovery codes unless
+// a passkey still needs them (#156).
 func RemoveTOTP(ctx context.Context, ex execer, userID int64) error {
 	if _, err := ex.ExecContext(ctx, `DELETE FROM mfa_totp WHERE user_id = ?`, userID); err != nil {
 		return fmt.Errorf("remove totp: %w", err)
 	}
-	if _, err := ex.ExecContext(ctx, `DELETE FROM mfa_recovery_codes WHERE user_id = ?`, userID); err != nil {
+	if _, err := ex.ExecContext(ctx, `DELETE FROM mfa_recovery_codes WHERE user_id = ?1 AND NOT EXISTS (SELECT 1 FROM passkeys WHERE user_id = ?1)`, userID); err != nil {
 		return fmt.Errorf("remove recovery codes: %w", err)
 	}
 	return nil
@@ -300,7 +301,14 @@ type MFAState struct {
 	TOTP              bool `json:"totp"`
 	Email             bool `json:"email"`
 	RecoveryCodesLeft int  `json:"recoveryCodesLeft"`
+	// Passkeys counts the user's passkeys (#156); any passkey makes a
+	// password sign-in ask for a second step, like an authenticator.
+	Passkeys int `json:"passkeys"`
 }
+
+// SecondStep reports whether a password sign-in asks for an authenticator
+// code, a passkey or a recovery code.
+func (st MFAState) SecondStep() bool { return st.TOTP || st.Passkeys > 0 }
 
 // LoadMFAState reads the user's methods. Email counts only as the flag; the
 // caller decides whether the address is verified and mail is configured.
@@ -315,7 +323,10 @@ func LoadMFAState(ctx context.Context, ex querier, userID int64) (MFAState, erro
 	if st.TOTP, err = HasTOTP(ctx, ex, userID); err != nil {
 		return st, fmt.Errorf("load totp: %w", err)
 	}
-	if st.TOTP {
+	if st.Passkeys, err = CountPasskeys(ctx, ex, userID); err != nil {
+		return st, fmt.Errorf("count passkeys: %w", err)
+	}
+	if st.SecondStep() {
 		if st.RecoveryCodesLeft, err = RecoveryCodesLeft(ctx, ex, userID); err != nil {
 			return st, fmt.Errorf("count recovery codes: %w", err)
 		}
@@ -335,11 +346,14 @@ func SetMFAEmail(ctx context.Context, ex execer, userID int64, on bool) error {
 	return nil
 }
 
-// ResetMFA removes every second factor of the user (authenticator, recovery
-// codes, the email method flag), deletes their sessions and access tokens
+// ResetMFA removes every second factor of the user (passkeys, authenticator,
+// recovery codes, the email method flag), deletes their sessions and access tokens
 // and their pending reset links, in the caller's transaction.
 // It returns how many sessions and tokens it revoked.
 func ResetMFA(ctx context.Context, ex execer, userID int64) (sessions, tokens int64, err error) {
+	if _, err := removePasskeys(ctx, ex, userID); err != nil {
+		return 0, 0, err
+	}
 	if err := RemoveTOTP(ctx, ex, userID); err != nil {
 		return 0, 0, err
 	}

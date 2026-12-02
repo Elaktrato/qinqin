@@ -36,6 +36,15 @@ Every error body is JSON `{"error": code, "message": "English sentence"}`. Branc
 | `email_unverified` | 409 | The email method needs a verified address: confirm it first. |
 | `mfa_required` | 409 | On an account route: turning this method off would leave the account without a second step while the administrator requires one. (On the sign-in route the same code is a 200 status word, see login-responses.json.) |
 | `method_unavailable` | 409 | The second-step method asked for (an emailed code) is not available for this account or instance. |
+| `passkeys_unavailable` | 409 | Passkeys (#156) are off on this server: it has no public HTTPS address to bind them to (QINQIN_PUBLIC_URL, or the public address in Admin, Email). reason: no_public_url, not_https, ip_address or not_a_domain. |
+| `passkey_origin_mismatch` | 409 | A passkey ceremony was started from another address than the server's one public address (the request's Origin differs); origin names the address to open instead. Passkeys work at exactly one address. |
+| `passkey_expired` | 409 | The passkey ceremony (or its registration, confirmation or second step) is unknown, expired (5 minutes), already used or belongs to another session or challenge. Start again. |
+| `passkey_invalid` | 401 | On the anonymous sign-in steps: the passkey assertion was not accepted (wrong signature, origin, RP ID or challenge, no user verification, an unknown or removed passkey, a counter that went back). The second step carries attemptsLeft. |
+| `passkey_rejected` | 403 | With a session: the new passkey's attestation or the confirming assertion was not accepted (no user verification, wrong origin or RP ID, a bad signature). Nothing was stored. |
+| `passkey_exists` | 409 | This authenticator's passkey is already registered (to this or another account). |
+| `passkey_limit` | 409 | The account already has 20 passkeys. |
+| `invalid_passkey_name` | 422 | A passkey's name must be 1 to 64 characters (no control characters). |
+| `confirmation_invalid` | 403 | The passkeyConfirmation of a sensitive action is unknown, expired (5 minutes), already used, or from another session or user. Confirm with the passkey again. |
 | `email_login_unavailable` | 409 | Sign-in by emailed code is switched off (or the server has no mail): use the password. |
 | `password_login_required` | 403 | Two-step sign-in is required and this account has no authenticator, so an emailed code alone cannot sign in: use the password. |
 | `mail_outage` | 503 | Sign-in refused (fail closed): the account's second step is an emailed code and the server cannot send mail. Retry later; an administrator can fix Admin, Email or run qinqin recover --reset-mfa. |

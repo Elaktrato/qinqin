@@ -12,6 +12,10 @@
 		"access": "user"
 	},
 	{
+		"pattern": "DELETE /api/account/passkeys/{id}",
+		"access": "user"
+	},
+	{
 		"pattern": "DELETE /api/account/restore/{token}",
 		"access": "user"
 	},
@@ -146,6 +150,10 @@
 	{
 		"pattern": "GET /api/account/export/{ticket}",
 		"access": "public"
+	},
+	{
+		"pattern": "GET /api/account/passkeys",
+		"access": "user"
 	},
 	{
 		"pattern": "GET /api/account/restore/safety-export/{ticket}",
@@ -416,6 +424,10 @@
 		"access": "user"
 	},
 	{
+		"pattern": "GET /api/journal/watch-out/{pack}/{lesson}",
+		"access": "user"
+	},
+	{
 		"pattern": "GET /api/languages",
 		"access": "public"
 	},
@@ -600,6 +612,10 @@
 		"access": "public"
 	},
 	{
+		"pattern": "PATCH /api/account/passkeys/{id}",
+		"access": "user"
+	},
+	{
 		"pattern": "PATCH /api/admin/settings/auth",
 		"access": "admin"
 	},
@@ -650,6 +666,22 @@
 	{
 		"pattern": "POST /api/account/mfa/totp/setup",
 		"access": "session"
+	},
+	{
+		"pattern": "POST /api/account/passkeys/confirm/begin",
+		"access": "user"
+	},
+	{
+		"pattern": "POST /api/account/passkeys/confirm/finish",
+		"access": "user"
+	},
+	{
+		"pattern": "POST /api/account/passkeys/register/begin",
+		"access": "user"
+	},
+	{
+		"pattern": "POST /api/account/passkeys/register/finish",
+		"access": "user"
 	},
 	{
 		"pattern": "POST /api/account/password",
@@ -800,8 +832,24 @@
 		"access": "public"
 	},
 	{
+		"pattern": "POST /api/auth/login/mfa/passkey/begin",
+		"access": "public"
+	},
+	{
+		"pattern": "POST /api/auth/login/mfa/passkey/finish",
+		"access": "public"
+	},
+	{
 		"pattern": "POST /api/auth/logout",
 		"access": "session"
+	},
+	{
+		"pattern": "POST /api/auth/passkey/begin",
+		"access": "public"
+	},
+	{
+		"pattern": "POST /api/auth/passkey/finish",
+		"access": "public"
 	},
 	{
 		"pattern": "POST /api/auth/register",

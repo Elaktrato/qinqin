@@ -35,6 +35,17 @@ Every correction can be asked about (#298): open it in the margin (or the phone'
 - A thread holds up to 5 questions, an entry or a conversation up to 30, a question up to 500 characters (answers are cut at 1,500). As with the partner, a lost answer is picked up when it arrives, and asking the same question again never asks the AI twice.
 - The questions are stored with the review: they sync, are part of [your data](Your-data) and backups, and go with the entry, a new review, or the conversation (discarding or saving it). After you edit the entry, a question about the earlier text is marked **About an earlier version of the entry**.
 
+## Watch out on grammar lessons
+
+A grammar lesson shows **Watch out** when one of your reviewed entries has a grammar mistake on that point (#375):
+what you wrote, the correction and a link to the entry. qinqin matches a correction to a lesson by the grammar form
+the lesson's title names (〜ために, ように, 只有……才……): the correction must add that form where it changes your text,
+and the form must belong to one grammar point (lessons of two packs teaching the same point count as one). It is
+deliberately careful, so some mistakes show nowhere: suggestions and spelling or word-choice corrections never count,
+nor a mistake you marked **Not a mistake**, nor one-character forms (は, で, 了, 的) or two-kana ones in Japanese
+(ない, れる), which hide inside other words. Nothing is stored for it: it is worked out from your current reviews each
+time, so it goes with the entry, a new review or the mark, and nobody else ever sees it.
+
 ## Topic ideas
 
 **Get ideas** (in the margin, and **Ideas for today** in the list) asks for writing prompts based on your recently studied words and the openings of your last entries, with **Words to try**. **Start an entry** begins an entry from an idea.

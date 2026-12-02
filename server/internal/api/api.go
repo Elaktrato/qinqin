@@ -32,6 +32,11 @@ import (
 // server carries the shared database handle and data directory for all
 // route handlers.
 type server struct {
+	// publicURL is QINQIN_PUBLIC_URL (normalised; "" when unset): the
+	// passkeys' relying party before the mail settings' address (#156).
+	publicURL string
+	// ceremonies holds the passkey ceremonies in flight (#156).
+	ceremonies ceremonyStore
 	// speech is the cache of AI voice clips (#301).
 	speech *aispeech.Store
 	// segmentHook runs inside POST /api/segment once its slot is taken
@@ -191,6 +196,10 @@ func WithSecrets(current, previous *secretbox.Sealer) Option {
 	return func(s *server) { s.sealCur, s.sealPrev = current, previous }
 }
 
+// WithPublicURL sets the canonical public address (QINQIN_PUBLIC_URL,
+// already normalised by mail.NormalisePublicURL); passkeys bind to it.
+func WithPublicURL(u string) Option { return func(s *server) { s.publicURL = u } }
+
 // WithMail mounts the mail service (SMTP settings, queue); without it every
 // mail-dependent feature is hidden.
 func WithMail(svc *mail.Service) Option { return func(s *server) { s.mail = svc } }
@@ -260,6 +269,7 @@ func (s *server) handler() http.Handler {
 	mux := http.NewServeMux()
 	rules := map[string]tokenRule{}
 	for _, rt := range s.routes() {
+		rt.handler = s.withRevokeHook(rt.handler)
 		if rt.access == accPublic {
 			rt.handler = s.hideLocalFromAnonymous(rt.handler)
 		}
@@ -267,6 +277,16 @@ func (s *server) handler() http.Handler {
 		rules[rt.pattern] = rt.token
 	}
 	return recoverPanics(s.cors(mux, rules, codedUnmatched(mux)))
+}
+
+// withRevokeHook lets every credential revocation a request causes also drop
+// the user's passkey ceremonies and confirmations held in memory (#156). It
+// wraps each route's handler (inside the mux, so the request the mux matched
+// keeps its pattern for the metrics).
+func (s *server) withRevokeHook(next http.HandlerFunc) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		next(w, r.WithContext(auth.WithRevokeHook(r.Context(), s.ceremonies.dropUserExcept)))
+	}
 }
 
 // hideLocalFromAnonymous marks the request of a caller without a full
@@ -358,6 +378,22 @@ func (s *server) routes() []route {
 		{"POST /api/auth/login", s.handleLogin, accPublic, nil, noTok, ownServer},
 		{"POST /api/auth/login/mfa", s.handleLoginMFA, accPublic, nil, noTok, ownServer},
 		{"POST /api/auth/login/mfa/email", s.handleLoginMFAEmail, accPublic, nil, noTok, ownServer},
+		// Passkeys (#156, docs/contracts/auth/passkeys.json): sign-in and the
+		// second step are public (client bucket; the finish also spends the
+		// account bucket or the challenge's attempts); the account routes need
+		// a full session of a person, never a token; own rows only (another
+		// user's passkey id answers 404).
+		{"POST /api/auth/passkey/begin", s.handlePasskeyLoginBegin, accPublic, nil, noTok, ownServer},
+		{"POST /api/auth/passkey/finish", s.handlePasskeyLoginFinish, accPublic, nil, noTok, ownServer},
+		{"POST /api/auth/login/mfa/passkey/begin", s.handleLoginMFAPasskeyBegin, accPublic, nil, noTok, ownServer},
+		{"POST /api/auth/login/mfa/passkey/finish", s.handleLoginMFAPasskeyFinish, accPublic, nil, noTok, ownServer},
+		{"GET /api/account/passkeys", s.handleListPasskeys, accUser, nil, noTok, ownSelf},
+		{"POST /api/account/passkeys/register/begin", s.handlePasskeyRegisterBegin, accUser, nil, noTok, ownSelf},
+		{"POST /api/account/passkeys/register/finish", s.handlePasskeyRegisterFinish, accUser, nil, noTok, ownSelf},
+		{"PATCH /api/account/passkeys/{id}", s.handleRenamePasskey, accUser, nil, noTok, ownObject},
+		{"DELETE /api/account/passkeys/{id}", s.handleRemovePasskey, accUser, nil, noTok, ownObject},
+		{"POST /api/account/passkeys/confirm/begin", s.handlePasskeyConfirmBegin, accUser, nil, noTok, ownSelf},
+		{"POST /api/account/passkeys/confirm/finish", s.handlePasskeyConfirmFinish, accUser, nil, noTok, ownSelf},
 		{"POST /api/auth/email-login/start", s.handleEmailLoginStart, accPublic, nil, noTok, ownServer},
 		{"POST /api/auth/email-login/verify", s.handleEmailLoginVerify, accPublic, nil, noTok, ownServer},
 		{"POST /api/auth/logout", s.handleLogout, accSession, []string{restrictionPasswordChange, restrictionMFAEnrollment}, noTok, ownSelf},
@@ -592,6 +628,8 @@ func (s *server) routes() []route {
 		{"POST /api/journal/conversations/{id}/turn", s.handleConversationTurn, accUser, nil, noTok, ownObject},
 		{"POST /api/journal/conversations/{id}/save", s.handleSaveConversation, accUser, nil, noTok, ownObject},
 		// Follow-up questions about corrections (#298): the same routes for an entry's review and a conversation.
+		// #375: the caller's journal corrections that match a grammar point.
+		{"GET /api/journal/watch-out/{pack}/{lesson}", s.handleJournalWatchOut, accUser, nil, noTok, ownWorkspace},
 		{"GET /api/journal/entries/{id}/followups", s.handleGetFollowups, accUser, nil, noTok, ownObject},
 		{"POST /api/journal/entries/{id}/followups/ask", s.handleAskFollowup, accUser, nil, noTok, ownObject},
 		{"PUT /api/journal/entries/{id}/followups/marks", s.handleMarkFollowup, accUser, nil, noTok, ownObject},

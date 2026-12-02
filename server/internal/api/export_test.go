@@ -4,6 +4,7 @@ import (
 	"context"
 	"database/sql"
 	"io"
+	"net/http"
 	"time"
 
 	"qinqin/internal/auth"
@@ -109,6 +110,11 @@ func WithPushSender(sender reminders.PushSender) Option {
 // WithHealthDone receives a repair's name once per finished background repair.
 func WithHealthDone(ch chan string) Option { return func(s *server) { s.health.done = ch } }
 
+// PasskeyOriginForTest exposes the public-address check of passkeys (#156).
+func PasskeyOriginForTest(address string) (origin, rpID, reason string) {
+	return passkeyOrigin(address)
+}
+
 // RoutePatterns lists the patterns of routes(), so the authorization walk
 // (authz_matrix_test.go) can check that the permission table has them all.
 func RoutePatterns(sqlDB *sql.DB) []string {
@@ -117,4 +123,16 @@ func RoutePatterns(sqlDB *sql.DB) []string {
 		out = append(out, rt.pattern)
 	}
 	return out
+}
+
+// NewWithCeremoniesForTest is New plus a probe: whether a passkey ceremony
+// or confirmation handle is still held (#156).
+func NewWithCeremoniesForTest(sqlDB *sql.DB, dataDir string, opts ...Option) (http.Handler, func(token string) bool) {
+	s := newServer(sqlDB, dataDir, nil, opts...)
+	return s.handler(), func(token string) bool {
+		s.ceremonies.mu.Lock()
+		defer s.ceremonies.mu.Unlock()
+		_, ok := s.ceremonies.m[ceremonyKey(token)]
+		return ok
+	}
 }

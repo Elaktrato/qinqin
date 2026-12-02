@@ -55,6 +55,16 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   page keeps JMdict in full, and hiding the dictionary in a workspace brings the full popup back. The Grammar list
   filters by topic (OpenJLPT's tags, shared with qinqin's own lessons through the same point) and a lesson shows its
   topics (contract 81). Run `qinqin seed` to install the new packs on an existing server.
+- **Passkeys** (#156): add passkeys in Settings → Account and sign in with your fingerprint, face or device PIN, with no
+  password; a passkey is also the second step after a password and can confirm sensitive changes (access tokens,
+  removing passkeys, deleting the account). Bound to the server's public address: set `QINQIN_PUBLIC_URL` (new) or the
+  public address in Admin → Email, HTTPS with a domain name. An administrator's two-step reset removes them. Not yet in
+  the Android app. Migration 073, contract 85.
+
+- **Watch out on grammar lessons** (#375): a grammar lesson lists your own journal corrections on that point — what
+  you wrote, the correction and a link to the entry — when a reviewed entry has a grammar mistake that adds the
+  lesson's form. Only your own, computed from your current reviews (nothing new is stored); conservative by design.
+  New route `GET /api/journal/watch-out/{pack}/{lesson}` (contract 86).
 
 - **Japanese vertical text (縦書き)** (#150): a Japanese book can be read top to bottom, right to left, as one column
   that scrolls sideways; Display → **Writing direction**, remembered per book. An epub that declares vertical opens
@@ -98,7 +108,7 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   the bundled packs (missing ones, with the `qinqin seed` hint, and their pinned checksums). Each finding has a level,
   one line and its fix; `--fix` and the page's buttons apply the safe repairs (checkpoint, rebuild download packages,
   rebuild the search index), never deleting user data. `--json` for scripts; exit code 1 on a problem. New admin
-  routes `GET /api/admin/health`, `POST /api/admin/health/repair` (contract 83).
+  routes `GET /api/admin/health`, `POST /api/admin/health/repair` (contract 87).
 - **Storage overview** (#310): Settings → Admin → Storage shows where the disk space goes: the total and free space,
   each category (database, packs, imported dictionaries, download packages, books and texts, journal photos, profile
   pictures, AI audio, backups before a restore, cache, temporary files), the database by table group, each person and
