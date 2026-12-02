@@ -70,8 +70,9 @@ var serverTables = []string{
 	"user_groups",                              // #313: the groups themselves; their memberships are user data
 	"permission_defaults", "group_permissions", // #319: server defaults and what each group gives; no user column
 	"reports", "hidden_content", // #329: moderation records; blocks and warnings are user data
-	"maintenance_state", // #340: the maintenance switch, its message and expected end
-	"registration_requests", // #321: waiting sign-ups, nobody's account until approved
+	"maintenance_state",                                // #340: the maintenance switch, its message and expected end
+	"registration_requests",                            // #321: waiting sign-ups, nobody's account until approved
+	"server_default_profile", "group_default_profiles", // #314: the default profiles; no user column
 	"sqlite_schema", "sqlite_master", "sqlite_sequence", "sqlite_stat1", "sqlite_stat4",
 }
 

@@ -178,6 +178,10 @@
 			"class": "write"
 		},
 		{
+			"pattern": "GET /api/account/default-decks",
+			"class": "read"
+		},
+		{
 			"pattern": "GET /api/account/deletion-preview",
 			"class": "read"
 		},
@@ -222,11 +226,19 @@
 			"class": "read"
 		},
 		{
+			"pattern": "GET /api/admin/defaults",
+			"class": "read"
+		},
+		{
 			"pattern": "GET /api/admin/groups",
 			"class": "read"
 		},
 		{
 			"pattern": "GET /api/admin/groups/{id}",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/admin/groups/{id}/defaults",
 			"class": "read"
 		},
 		{
@@ -459,6 +471,10 @@
 		},
 		{
 			"pattern": "GET /api/groups/{id}/announcements",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/groups/{id}/defaults",
 			"class": "read"
 		},
 		{
@@ -782,6 +798,10 @@
 			"class": "write"
 		},
 		{
+			"pattern": "POST /api/account/default-decks/done",
+			"class": "write"
+		},
+		{
 			"pattern": "POST /api/account/email/resend",
 			"class": "write"
 		},
@@ -862,11 +882,19 @@
 			"class": "allow"
 		},
 		{
+			"pattern": "POST /api/admin/defaults/apply",
+			"class": "write"
+		},
+		{
 			"pattern": "POST /api/admin/dictionaries",
 			"class": "write"
 		},
 		{
 			"pattern": "POST /api/admin/groups",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/admin/groups/{id}/defaults/apply",
 			"class": "write"
 		},
 		{
@@ -1102,6 +1130,10 @@
 			"class": "write"
 		},
 		{
+			"pattern": "POST /api/groups/{id}/defaults/apply",
+			"class": "write"
+		},
+		{
 			"pattern": "POST /api/groups/{id}/invites",
 			"class": "write"
 		},
@@ -1242,6 +1274,14 @@
 			"class": "write"
 		},
 		{
+			"pattern": "PUT /api/admin/defaults",
+			"class": "write"
+		},
+		{
+			"pattern": "PUT /api/admin/groups/{id}/defaults",
+			"class": "write"
+		},
+		{
 			"pattern": "PUT /api/admin/groups/{id}/members/{userId}",
 			"class": "write"
 		},
@@ -1283,6 +1323,10 @@
 		},
 		{
 			"pattern": "PUT /api/features/{id}",
+			"class": "write"
+		},
+		{
+			"pattern": "PUT /api/groups/{id}/defaults",
 			"class": "write"
 		},
 		{

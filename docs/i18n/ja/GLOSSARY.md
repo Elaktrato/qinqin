@@ -499,3 +499,7 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font/licence names stay as they are. Pu
 | an administrator's invite link | サーバー管理者の招待リンク | a bare 管理者 could include グループ管理者, whose links queue |
 | separator in a row | ／ | never a half-width ・ or · with spaces |
 | plain text (a limit) | プレーンテキスト | 500文字以内のプレーンテキスト |
+
+| default (for new accounts or members, #314) | 初期設定 | not 既定 (that is a permission's server default) |
+| apply to existing members | 今いるメンバーに反映 | button 反映 |
+| study settings (#314) | 学習設定 | |

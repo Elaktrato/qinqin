@@ -462,3 +462,7 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font names stay as they are.
 | waiting for approval (status heading) | Freigabe ausstehend | no dropped-subject „Wartet …“ |
 | an administrator's invite link | ein Einladungslink der Administration | „von Admins“ would include group admins, whose links queue |
 | ignore (closing line of a mail) | „kannst du diese E-Mail ignorieren“ | „Nachricht“ would clash with the administrator's message block |
+
+| default (for new accounts or members, #314) | die Voreinstellung, die Voreinstellungen | not „Standard“ (that is the server default of a permission) |
+| apply to existing members | für bisherige Mitglieder übernehmen | button „Übernehmen“ |
+| study settings (#314) | die Lerneinstellungen | |
