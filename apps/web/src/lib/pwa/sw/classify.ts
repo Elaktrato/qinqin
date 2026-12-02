@@ -49,6 +49,8 @@ const API_PATTERNS: RegExp[] = [
 	/^\/api\/rows$/,
 	new RegExp(`^/api/rows/${SEGMENT}$`),
 	/^\/api\/entries\/[0-9]+$/,
+	// Shared mnemonics (#332): kept with the entry, per credential, so a seen entry shows them offline.
+	/^\/api\/entries\/[0-9]+\/shared-notes$/,
 	// The learner's reported pictures (#274): the kept images packages pass them over offline.
 	/^\/api\/images\/reports$/,
 	/^\/api\/themes$/,

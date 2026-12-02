@@ -843,7 +843,7 @@
 			"pattern": "GET /api/entries/{id}/shared-notes",
 			"access": "user",
 			"token": null,
-			"owner": "shared"
+			"owner": "self"
 		},
 		{
 			"pattern": "GET /api/events",

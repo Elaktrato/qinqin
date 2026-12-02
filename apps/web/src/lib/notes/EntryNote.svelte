@@ -18,6 +18,12 @@
 	let textarea = $state<HTMLTextAreaElement | null>(null);
 	let seq = 0;
 
+	// The shared mnemonic the text was copied from (#332, notes/README.md copiedFrom), or null.
+	function copiedFrom(n: Note): number | null {
+		const id = n.extra.copiedFrom;
+		return typeof id === 'number' && Number.isSafeInteger(id) && id > 0 ? id : null;
+	}
+
 	async function load(ws: number, id: number): Promise<void> {
 		const mine = ++seq;
 		view = 'loading';
@@ -112,6 +118,9 @@
 			</div>
 		{:else if note}
 			<p class="note-text" data-testid="note-text">{note.text}</p>
+			{#if copiedFrom(note) !== null}
+				<p class="hint"><a href="#shared-note-{copiedFrom(note)}">{t('notes.copiedFrom')}</a></p>
+			{/if}
 			{#if view === 'confirmDelete'}
 				<p class="confirm">{t('notes.confirmDelete')}</p>
 				<div class="buttons">
