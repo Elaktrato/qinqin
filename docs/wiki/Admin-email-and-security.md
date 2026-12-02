@@ -59,6 +59,23 @@ fingerprint, face or PIN, so it is a complete sign-in and also the second step a
 - Personal access tokens (`qq_pat_…`) are stored the same way and never reach account, admin, backup or AI routes ([API access tokens](API-Access-tokens)).
 - Every response carries `Referrer-Policy: no-referrer` and `X-Frame-Options: DENY`. There is no Content-Security-Policy yet.
 - Secrets (AI keys, the SMTP password, authenticator secrets, the push key, the off-site credential) are sealed with `QINQIN_SECRET`; keep it safe. Where every secret lives, rotation and what backups hold: [Secrets at rest](Admin-secrets).
+- **Password policy** (Admin → Security → Passwords, #316): new passwords need at least 12 characters (raise it up
+  to 128), a number, an uppercase and a lowercase letter and a special character, and may not be the username. The rules cannot be switched off.
+  The **common-password check** is optional: no list ships with qinqin (the terms of the data it comes from are
+  not confirmed yet, [Sources](https://github.com/Elaktrato/qinqin/blob/develop/docs/sources.md)). To use one, build
+  it with `node scripts/passwords/build-common.mjs --out <file>` (or bring your own: one password per line, plain or
+  gzip) and set `QINQIN_COMMON_PASSWORDS_FILE` to its path; the server refuses to start when the file cannot be
+  read. Admin → Security shows whether a list is installed, and the password forms list the rule only then. An optional maximum age (off by default) asks for a new password at the first sign-in
+  after it. Existing passwords are not checked until you require new passwords.
+- **Sign everyone out** (Admin → Security) and **Act on selected** (Admin → Users, after ticking people): require a
+  new password at the next sign-in, sign out on every device, or both, optionally revoking access tokens and
+  emailing the people (verified addresses, when mail is set up). The dialog counts the people, sessions and tokens
+  first. A required change also ends the sessions and tokens; passkeys and two-step sign-in stay, and someone who
+  signs in with a passkey chooses the new password right after. You keep the session you are using and are never
+  asked for a new password yourself (your other sessions end): change your own password if it may be known. It
+  asks for your password plus your second step (authenticator or recovery code; a recovery code when your second
+  step is a passkey), or a passkey confirmation; five runs, then one per 12 minutes. Every run is in the audit log,
+  with one line per changed account. A group's page (Admin → Groups) has the same action for its active members (#313).
 - Sign-in, registration and code routes are throttled ([Reverse proxy, rate limiting and trusted proxies](Admin-proxy-and-rate-limiting#sign-in-throttling)).
 
 ## AI providers

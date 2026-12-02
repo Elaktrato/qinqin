@@ -167,7 +167,7 @@ func TestSearchOwnAfterARestore(t *testing.T) {
 		t.Fatalf("upload = %d %+v", code, eb)
 	}
 	e.wait(t)
-	if c, eb := e.apply(t, alice, rt, map[string]any{"confirm": "alice", "password": "secret-pass-alice"}); c != 202 {
+	if c, eb := e.apply(t, alice, rt, map[string]any{"confirm": "alice", "password": "Secret-pass-1-alice"}); c != 202 {
 		t.Fatalf("apply = %d %+v", c, eb)
 	}
 	e.wait(t)

@@ -47,26 +47,26 @@ func TestChangePasswordFullSession(t *testing.T) {
 	}
 	// A wrong current password is 403, never 401: the web client drops its
 	// token on any 401.
-	code, e, _ := pwChange(t, ts, alice, map[string]any{"currentPassword": "not-the-password", "newPassword": "a-new-long-password"})
+	code, e, _ := pwChange(t, ts, alice, map[string]any{"currentPassword": "not-the-password", "newPassword": "A-new-long-password1"})
 	if code != 403 || e.Error != "wrong_password" || e.Message == "" {
 		t.Errorf("wrong current = %d %+v, want 403 wrong_password", code, e)
 	}
 	if status(t, ts, "/api/auth/me", alice) != 200 {
 		t.Error("a wrong current password logged the caller out")
 	}
-	code, e, _ = pwChange(t, ts, alice, map[string]any{"currentPassword": "secret-pass-alice", "newPassword": "short"})
+	code, e, _ = pwChange(t, ts, alice, map[string]any{"currentPassword": "Secret-pass-1-alice", "newPassword": "short"})
 	if code != 422 || e.Error != "weak_password" {
 		t.Errorf("weak new = %d %+v, want 422 weak_password", code, e)
 	}
-	if code, e, _ = pwChange(t, ts, alice, map[string]any{"currentPassword": "secret-pass-alice", "newPassword": "alice"}); code != 422 {
+	if code, e, _ = pwChange(t, ts, alice, map[string]any{"currentPassword": "Secret-pass-1-alice", "newPassword": "alice"}); code != 422 {
 		t.Errorf("new password equal to the username = %d", code)
 	}
 
-	code, e, _ = pwChange(t, ts, alice, map[string]any{"currentPassword": "secret-pass-alice", "newPassword": "a-new-long-password"})
+	code, e, _ = pwChange(t, ts, alice, map[string]any{"currentPassword": "Secret-pass-1-alice", "newPassword": "A-new-long-password1"})
 	if code != 200 {
 		t.Fatalf("change = %d %+v", code, e)
 	}
-	if loginStatus(t, ts, "alice", "secret-pass-alice") != 401 || loginStatus(t, ts, "alice", "a-new-long-password") != 200 {
+	if loginStatus(t, ts, "alice", "Secret-pass-1-alice") != 401 || loginStatus(t, ts, "alice", "A-new-long-password1") != 200 {
 		t.Error("old password still works or new one does not")
 	}
 	if status(t, ts, "/api/auth/me", alice) != 200 {
@@ -89,7 +89,7 @@ func TestChangePasswordKeepsOthersWhenAsked(t *testing.T) {
 	alice := registerUser(t, ts.URL, "alice", "")
 	other := login(t, ts.URL, "alice")
 	f := false
-	code, _, _ := pwChange(t, ts, alice, map[string]any{"currentPassword": "secret-pass-alice", "newPassword": "a-new-long-password", "signOutOthers": f})
+	code, _, _ := pwChange(t, ts, alice, map[string]any{"currentPassword": "Secret-pass-1-alice", "newPassword": "A-new-long-password1", "signOutOthers": f})
 	if code != 200 || status(t, ts, "/api/auth/me", other) != 200 {
 		t.Errorf("code %d, other session alive = %v; want 200 and alive", code, status(t, ts, "/api/auth/me", other) == 200)
 	}
@@ -111,7 +111,7 @@ func TestForcedChangeNeedsNoCurrentPasswordFromTheTemporaryLogin(t *testing.T) {
 	}
 	// Even with signOutOthers false a forced change signs the others out.
 	f := false
-	code, e, _ := pwChange(t, ts, pwcToken, map[string]any{"newPassword": "a-new-long-password", "signOutOthers": f})
+	code, e, _ := pwChange(t, ts, pwcToken, map[string]any{"newPassword": "A-new-long-password1", "signOutOthers": f})
 	if code != 200 {
 		t.Fatalf("forced change = %d %+v", code, e)
 	}
@@ -135,18 +135,18 @@ func TestSessionOlderThanTheFlagMustGiveTheCurrentPassword(t *testing.T) {
 	old := login(t, ts.URL, "bobby") // a stolen, older session
 	sqlDB.Exec(`UPDATE users SET must_change_password = 1, must_change_after = 999999 WHERE username = 'bobby'`)
 
-	code, e, _ := pwChange(t, ts, old, map[string]any{"newPassword": "attackers-new-password"})
+	code, e, _ := pwChange(t, ts, old, map[string]any{"newPassword": "Attackers-new-password1"})
 	if code != 403 || e.Error != "current_password_required" {
 		t.Errorf("old session without current = %d %+v, want 403 current_password_required", code, e)
 	}
-	code, e, _ = pwChange(t, ts, old, map[string]any{"currentPassword": "attackers-guess-1", "newPassword": "attackers-new-password"})
+	code, e, _ = pwChange(t, ts, old, map[string]any{"currentPassword": "attackers-guess-1", "newPassword": "Attackers-new-password1"})
 	if code != 403 || e.Error != "wrong_password" {
 		t.Errorf("old session with a wrong current = %d %+v, want 403 wrong_password", code, e)
 	}
-	if loginStatus(t, ts, "bobby", "attackers-new-password") == 200 {
+	if loginStatus(t, ts, "bobby", "Attackers-new-password1") == 200 {
 		t.Fatal("the account was taken over")
 	}
-	code, _, _ = pwChange(t, ts, old, map[string]any{"currentPassword": "secret-pass-bobby", "newPassword": "owners-new-password"})
+	code, _, _ = pwChange(t, ts, old, map[string]any{"currentPassword": "Secret-pass-1-bobby", "newPassword": "Owners-new-password1"})
 	if code != 200 {
 		t.Errorf("with the current password = %d, want 200", code)
 	}
@@ -156,7 +156,7 @@ func TestChangePasswordRefusedForEnrolmentSession(t *testing.T) {
 	ts, sqlDB := newServer(t)
 	alice := registerUser(t, ts.URL, "alice", "")
 	sqlDB.Exec(`UPDATE sessions SET level = 'enroll'`)
-	code, e, _ := pwChange(t, ts, alice, map[string]any{"currentPassword": "secret-pass-alice", "newPassword": "a-new-long-password"})
+	code, e, _ := pwChange(t, ts, alice, map[string]any{"currentPassword": "Secret-pass-1-alice", "newPassword": "A-new-long-password1"})
 	if code != 403 || e.Error != "mfa_enrollment_required" {
 		t.Errorf("enrolment session = %d %+v", code, e)
 	}
@@ -180,19 +180,19 @@ func TestReauthLimiterCountsWrongPasswordsOnly(t *testing.T) {
 	ts, _ := newPolicyServer(t, reauthPolicy(2))
 	alice := registerUser(t, ts.URL, "alice", "")
 	for i := 0; i < 2; i++ {
-		if code, e, _ := pwChange(t, ts, alice, map[string]any{"currentPassword": "wrong-one-here", "newPassword": "a-new-long-password"}); code != 403 {
+		if code, e, _ := pwChange(t, ts, alice, map[string]any{"currentPassword": "wrong-one-here", "newPassword": "A-new-long-password1"}); code != 403 {
 			t.Fatalf("wrong %d = %d %+v", i, code, e)
 		}
 	}
-	code, e, h := pwChange(t, ts, alice, map[string]any{"currentPassword": "wrong-one-here", "newPassword": "a-new-long-password"})
+	code, e, h := pwChange(t, ts, alice, map[string]any{"currentPassword": "wrong-one-here", "newPassword": "A-new-long-password1"})
 	if code != 429 || e.Error != "rate_limited" || h.Get("Retry-After") == "" {
 		t.Errorf("third wrong = %d %+v retry-after %q, want 429 rate_limited with Retry-After", code, e, h.Get("Retry-After"))
 	}
 	// Right passwords do not use the budget up.
 	ts2, _ := newPolicyServer(t, reauthPolicy(1))
 	bob := registerUser(t, ts2.URL, "bobby", "")
-	cur := "secret-pass-bobby"
-	for i, next := range []string{"change-number-one", "change-number-two", "change-number-three"} {
+	cur := "Secret-pass-1-bobby"
+	for i, next := range []string{"Change-number-1", "Change-number-2", "Change-number-3"} {
 		code, e, _ := pwChange(t, ts2, bob, map[string]any{"currentPassword": cur, "newPassword": next})
 		if code != 200 {
 			t.Fatalf("correct change %d = %d %+v (a right password must refund its token)", i, code, e)
@@ -218,7 +218,7 @@ func TestChangePasswordHashesBeforeTheTransaction(t *testing.T) {
 	ts, sqlDB = newPolicyServer(t, api.WithAuthHooks(api.AuthHooks{Hash: hook}))
 	alice := registerUser(t, ts.URL, "alice", "")
 	probed = false
-	if code, e, _ := pwChange(t, ts, alice, map[string]any{"currentPassword": "secret-pass-alice", "newPassword": "a-new-long-password"}); code != 200 {
+	if code, e, _ := pwChange(t, ts, alice, map[string]any{"currentPassword": "Secret-pass-1-alice", "newPassword": "A-new-long-password1"}); code != 200 {
 		t.Fatalf("change = %d %+v", code, e)
 	}
 	if !probed || probeErr != nil {
@@ -232,12 +232,12 @@ func TestEmptyCurrentPasswordCostsNothing(t *testing.T) {
 	ts, sqlDB := newPolicyServer(t, reauthPolicy(1))
 	alice := registerUser(t, ts.URL, "alice", "")
 	for i := 0; i < 3; i++ {
-		if code, e, _ := pwChange(t, ts, alice, map[string]any{"newPassword": "a-new-long-password"}); code != 403 || e.Error != "current_password_required" {
+		if code, e, _ := pwChange(t, ts, alice, map[string]any{"newPassword": "A-new-long-password1"}); code != 403 || e.Error != "current_password_required" {
 			t.Fatalf("empty current %d = %d %+v", i, code, e)
 		}
 	}
 	// The single reauth token is still there: one wrong guess is a plain 403.
-	if code, e, _ := pwChange(t, ts, alice, map[string]any{"currentPassword": "not-the-one-here", "newPassword": "a-new-long-password"}); code != 403 || e.Error != "wrong_password" {
+	if code, e, _ := pwChange(t, ts, alice, map[string]any{"currentPassword": "not-the-one-here", "newPassword": "A-new-long-password1"}); code != 403 || e.Error != "wrong_password" {
 		t.Errorf("first real guess = %d %+v, want 403 wrong_password", code, e)
 	}
 	var me struct {

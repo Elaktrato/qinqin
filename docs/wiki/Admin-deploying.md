@@ -24,7 +24,7 @@ On the first start the server creates the administrator `admin` before it opens 
 While the instance has no users, each start creates an administrator before it opens the port; once users exist, nothing happens and nothing is logged, so the variables can stay set.
 
 - **Name:** `admin`, or the value of `QINQIN_BOOTSTRAP_ADMIN` (3 to 32 letters, digits, `.`, `_`, `-`).
-- **Password:** the value of `QINQIN_BOOTSTRAP_PASSWORD` (10 to 256 characters, not the username), which is never logged; or, when that is empty, 20 random characters printed **once** in the log (Portainer: Containers, `qinqin`, Logs; the line starts `bootstrap: initial password`). There is no fixed default password. Remove a supplied password from the stack after the first sign-in.
+- **Password:** the value of `QINQIN_BOOTSTRAP_PASSWORD` (at least 12 characters with a number, both letter cases and a special character, not the username and, when a list is installed, not a common password), which is never logged; or, when that is empty, four hyphen-separated groups of random characters printed **once** in the log (Portainer: Containers, `qinqin`, Logs; the line starts `bootstrap: initial password`). There is no fixed default password. Remove a supplied password from the stack after the first sign-in.
 - **First sign-in:** the administrator must choose a new password; until then the session can do nothing else.
 - **A name or password that breaks the rules** stops the server from starting, with the reason in the log.
 - **Lost the logged password** before signing in? Run `qinqin recover --username admin` in the container ([Backup, recovery and the command line](Admin-backup-and-recovery)), or, on a still empty instance, delete the volume and start again.

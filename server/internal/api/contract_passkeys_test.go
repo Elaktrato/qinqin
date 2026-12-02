@@ -46,7 +46,7 @@ func TestPasskeyContractFixturesMatchTheServer(t *testing.T) {
 	}
 	k := newSoftKey(t, rp, origin)
 
-	st, b := callJSON(t, e.ts, "POST", "/api/account/passkeys/register/begin", bob, map[string]any{"name": "Laptop", "password": "secret-pass-bobby"})
+	st, b := callJSON(t, e.ts, "POST", "/api/account/passkeys/register/begin", bob, map[string]any{"name": "Laptop", "password": "Secret-pass-1-bobby"})
 	check("register_begin", st, b)
 	cer := b.(map[string]any)["ceremony"].(string)
 	st, b = callJSON(t, e.ts, "POST", "/api/account/passkeys/register/finish", bob, map[string]any{"ceremony": cer, "credential": k.create(t, options(b))})
@@ -75,7 +75,7 @@ func TestPasskeyContractFixturesMatchTheServer(t *testing.T) {
 	st, b = callJSON(t, e.ts, "GET", "/api/account/passkeys", bob, nil)
 	check("list", st, b)
 
-	st, b = callJSON(t, e.ts, "POST", "/api/auth/login", "", map[string]any{"username": "bobby", "password": "secret-pass-bobby"})
+	st, b = callJSON(t, e.ts, "POST", "/api/auth/login", "", map[string]any{"username": "bobby", "password": "Secret-pass-1-bobby"})
 	check("mfa_required", st, b)
 	chal := b.(map[string]any)["challenge"].(string)
 	st, b = callJSON(t, e.ts, "POST", "/api/auth/login/mfa/passkey/begin", "", map[string]any{"challenge": chal})

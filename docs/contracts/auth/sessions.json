@@ -32,7 +32,7 @@
   "weak_password": {
     "request": {"method": "POST", "path": "/api/account/password", "body": {"currentPassword": "<current>", "newPassword": "short"}},
     "status": 422,
-    "body": {"error": "weak_password", "message": "Use at least 10 characters."}
+    "body": {"error": "weak_password", "message": "Use at least 12 characters.", "rules": ["length", "digit", "upper", "special"]}
   },
   "restricted": {
     "request": {"method": "GET", "path": "/api/workspaces"},

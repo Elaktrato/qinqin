@@ -24,7 +24,7 @@ func TestEmailVerificationFlow(t *testing.T) {
 		decodeString(t, b, &eb)
 		return r.StatusCode, v, eb
 	}
-	st, v, _ := put(bob, map[string]any{"email": "b@example.org", "currentPassword": "secret-pass-bobby"})
+	st, v, _ := put(bob, map[string]any{"email": "b@example.org", "currentPassword": "Secret-pass-1-bobby"})
 	if st != 200 || v.Verification != "sent" || v.EmailVerified {
 		t.Fatalf("put = %d %+v", st, v)
 	}
@@ -59,12 +59,12 @@ func TestEmailVerificationFlow(t *testing.T) {
 		t.Errorf("reuse = %d", r.StatusCode)
 	}
 	// a verified address that is saved again stays verified and sends nothing
-	st, v, _ = put(bob, map[string]any{"email": "B@example.org", "currentPassword": "secret-pass-bobby"})
+	st, v, _ = put(bob, map[string]any{"email": "B@example.org", "currentPassword": "Secret-pass-1-bobby"})
 	if st != 200 || !v.EmailVerified || v.Verification != "none" {
 		t.Errorf("re-save = %d %+v", st, v)
 	}
 	// changing it clears the verification
-	st, v, _ = put(bob, map[string]any{"email": "other@example.org", "currentPassword": "secret-pass-bobby"})
+	st, v, _ = put(bob, map[string]any{"email": "other@example.org", "currentPassword": "Secret-pass-1-bobby"})
 	if st != 200 || v.EmailVerified || v.Verification != "sent" {
 		t.Errorf("change = %d %+v", st, v)
 	}
@@ -80,7 +80,7 @@ func TestEmailVerificationAttemptsResendAndLimits(t *testing.T) {
 	e := newMailEnv(t, mailOpts{configure: true})
 	setAuthSetting(t, e.db, "email_policy", "optional")
 	bob := registerUser(t, e.ts.URL, "bobby", e.owner)
-	doJSON(t, "PUT", e.ts.URL, "/api/account/email", bob, map[string]any{"email": "b@example.org", "currentPassword": "secret-pass-bobby"})
+	doJSON(t, "PUT", e.ts.URL, "/api/account/email", bob, map[string]any{"email": "b@example.org", "currentPassword": "Secret-pass-1-bobby"})
 	code := codeIn(t, e.waitMails(t, 1)[0])
 	// resend is refused inside the 60 seconds
 	r := doJSON(t, "POST", e.ts.URL, "/api/account/email/resend", bob, nil)
@@ -122,7 +122,7 @@ func TestEmailVerificationUnavailableWithoutMail(t *testing.T) {
 	e := newMailEnv(t, mailOpts{}) // no SMTP saved
 	setAuthSetting(t, e.db, "email_policy", "optional")
 	bob := registerUser(t, e.ts.URL, "bobby", e.owner)
-	r := doJSON(t, "PUT", e.ts.URL, "/api/account/email", bob, map[string]any{"email": "b@example.org", "currentPassword": "secret-pass-bobby"})
+	r := doJSON(t, "PUT", e.ts.URL, "/api/account/email", bob, map[string]any{"email": "b@example.org", "currentPassword": "Secret-pass-1-bobby"})
 	var v verifyResp
 	decodeJSON(t, r, &v)
 	if r.StatusCode != 200 || v.Verification != "unavailable" || v.EmailVerified {
@@ -162,13 +162,13 @@ func TestEmailPolicyStillApplies(t *testing.T) {
 	e := newMailEnv(t, mailOpts{configure: true})
 	bob := registerUser(t, e.ts.URL, "bobby", e.owner)
 	var eb errBody
-	r := doJSON(t, "PUT", e.ts.URL, "/api/account/email", bob, map[string]any{"email": "b@example.org", "currentPassword": "secret-pass-bobby"})
+	r := doJSON(t, "PUT", e.ts.URL, "/api/account/email", bob, map[string]any{"email": "b@example.org", "currentPassword": "Secret-pass-1-bobby"})
 	decodeJSON(t, r, &eb)
 	if r.StatusCode != 422 || eb.Error != "email_disabled" {
 		t.Errorf("policy off = %d %s", r.StatusCode, eb.Error)
 	}
 	setAuthSetting(t, e.db, "email_policy", "required")
-	r = doJSON(t, "PUT", e.ts.URL, "/api/account/email", bob, map[string]any{"email": nil, "currentPassword": "secret-pass-bobby"})
+	r = doJSON(t, "PUT", e.ts.URL, "/api/account/email", bob, map[string]any{"email": nil, "currentPassword": "Secret-pass-1-bobby"})
 	decodeJSON(t, r, &eb)
 	if r.StatusCode != 422 || eb.Error != "email_required" {
 		t.Errorf("required + null = %d %s", r.StatusCode, eb.Error)

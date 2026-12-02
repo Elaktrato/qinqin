@@ -129,6 +129,25 @@ func (s *Service) Enqueue(j Job) bool {
 	}
 }
 
+// EnqueueWait hands j to the worker, waiting for room in the queue until ctx
+// ends (false then). For background senders only (#316's bulk notices),
+// never a request.
+func (s *Service) EnqueueWait(ctx context.Context, j Job) bool {
+	if s == nil {
+		return false
+	}
+	if len(j.AcceptLanguage) > i18n.MaxAcceptLanguage {
+		j.AcceptLanguage = j.AcceptLanguage[:i18n.MaxAcceptLanguage]
+	}
+	select {
+	case s.q().ch <- j:
+		return true
+	case <-ctx.Done():
+		s.logf("mail: dropped kind=%s user=%d reason=shutdown", j.Kind, j.UserID)
+		return false
+	}
+}
+
 // language resolves a job's language on the worker, so the request that
 // queued it does the same work for a known and an unknown account. A failed
 // read counts as no setting.

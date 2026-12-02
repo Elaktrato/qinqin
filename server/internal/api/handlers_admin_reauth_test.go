@@ -29,7 +29,7 @@ func adminReauthRoutes() []adminReauthRoute {
 			return "PATCH", p, map[string]any{"admin": true}
 		}},
 		{"create an administrator", http.StatusCreated, false, func(t *testing.T, e *mailEnv, n int) (string, string, map[string]any) {
-			return "POST", "/api/admin/users", map[string]any{"username": "newadmin" + strconv.Itoa(n), "password": "temp-password-1", "admin": true}
+			return "POST", "/api/admin/users", map[string]any{"username": "newadmin" + strconv.Itoa(n), "password": "Temp-password-1", "admin": true}
 		}},
 		{"delete user", http.StatusNoContent, false, func(t *testing.T, e *mailEnv, n int) (string, string, map[string]any) {
 			name, p := target(t, e, n)
@@ -88,6 +88,11 @@ func adminReauthRoutes() []adminReauthRoute {
 			setAuthSetting(t, e.db, "mfa_enforced", "0")
 			return "PATCH", "/api/admin/settings/auth", map[string]any{"mfaEnforced": true, "signOutOthers": true}
 		}},
+		{"bulk sign-out (#316)", http.StatusOK, false, func(t *testing.T, e *mailEnv, n int) (string, string, map[string]any) {
+			_, p := target(t, e, n)
+			id, _ := strconv.ParseInt(p[len("/api/admin/users/"):], 10, 64)
+			return "POST", "/api/admin/users/bulk", map[string]any{"scope": map[string]any{"userIds": []int64{id}}, "signOut": true}
+		}},
 		{"save the mail settings", http.StatusOK, false, func(t *testing.T, e *mailEnv, n int) (string, string, map[string]any) {
 			p := e.smtpPayload()
 			delete(p, "currentPassword")
@@ -121,7 +126,7 @@ func TestDestructiveAdminActionsAskAnAdminWithTwoFactorForACode(t *testing.T) {
 	for _, rt := range adminReauthRoutes() {
 		t.Run(rt.name, func(t *testing.T) {
 			e := newMailEnv(t, mailOpts{configure: true})
-			secret, recovery := e.enrolTOTP(t, e.owner, "secret-pass-owner")
+			secret, recovery := e.enrolTOTP(t, e.owner, "Secret-pass-1-owner")
 			e.clk.advance(31 * time.Second) // the enrolment's code is spent for its step
 			expect := func(label string, r *http.Response, status int, code string) {
 				t.Helper()
@@ -135,19 +140,19 @@ func TestDestructiveAdminActionsAskAnAdminWithTwoFactorForACode(t *testing.T) {
 			}
 			m, p, b := rt.fresh(t, e, 1)
 			expect("no password", doJSON(t, m, e.ts.URL, p, e.owner, b), 422, "password_required")
-			expect("no code", doJSON(t, m, e.ts.URL, p, e.owner, with(b, "currentPassword", "secret-pass-owner")), 403, "code_invalid")
-			expect("wrong code", doJSON(t, m, e.ts.URL, p, e.owner, with(b, "currentPassword", "secret-pass-owner", "code", "000000")), 403, "code_invalid")
+			expect("no code", doJSON(t, m, e.ts.URL, p, e.owner, with(b, "currentPassword", "Secret-pass-1-owner")), 403, "code_invalid")
+			expect("wrong code", doJSON(t, m, e.ts.URL, p, e.owner, with(b, "currentPassword", "Secret-pass-1-owner", "code", "000000")), 403, "code_invalid")
 			expect("wrong password, right code", doJSON(t, m, e.ts.URL, p, e.owner, with(b, "currentPassword", "wrong-password-x", "code", e.code(secret, 0))), 403, "wrong_password")
-			expect("recovery code", doJSON(t, m, e.ts.URL, p, e.owner, with(b, "currentPassword", "secret-pass-owner", "code", recovery[0])), rt.ok, "")
+			expect("recovery code", doJSON(t, m, e.ts.URL, p, e.owner, with(b, "currentPassword", "Secret-pass-1-owner", "code", recovery[0])), rt.ok, "")
 			if rt.once {
 				return // the backup: one per minute (its authenticator code: TestAdminServerBackupAsksAnAdminWithTwoFactorForTheCode); the mail settings: removed
 			}
 			m, p, b = rt.fresh(t, e, 2)
-			expect("used recovery code", doJSON(t, m, e.ts.URL, p, e.owner, with(b, "currentPassword", "secret-pass-owner", "code", recovery[0])), 403, "code_invalid")
+			expect("used recovery code", doJSON(t, m, e.ts.URL, p, e.owner, with(b, "currentPassword", "Secret-pass-1-owner", "code", recovery[0])), 403, "code_invalid")
 			code := e.code(secret, 0)
-			expect("authenticator code", doJSON(t, m, e.ts.URL, p, e.owner, with(b, "currentPassword", "secret-pass-owner", "code", code)), rt.ok, "")
+			expect("authenticator code", doJSON(t, m, e.ts.URL, p, e.owner, with(b, "currentPassword", "Secret-pass-1-owner", "code", code)), rt.ok, "")
 			m, p, b = rt.fresh(t, e, 3)
-			expect("the same authenticator code again", doJSON(t, m, e.ts.URL, p, e.owner, with(b, "currentPassword", "secret-pass-owner", "code", code)), 403, "code_invalid")
+			expect("the same authenticator code again", doJSON(t, m, e.ts.URL, p, e.owner, with(b, "currentPassword", "Secret-pass-1-owner", "code", code)), 403, "code_invalid")
 		})
 	}
 }
@@ -161,7 +166,7 @@ func TestDestructiveAdminActionsNeedOnlyThePasswordWithoutAnAuthenticator(t *tes
 			if r := doJSON(t, m, e.ts.URL, p, e.owner, b); r.StatusCode != 422 {
 				t.Errorf("no password = %d", r.StatusCode)
 			}
-			if r := doJSON(t, m, e.ts.URL, p, e.owner, with(b, "currentPassword", "secret-pass-owner")); r.StatusCode != rt.ok {
+			if r := doJSON(t, m, e.ts.URL, p, e.owner, with(b, "currentPassword", "Secret-pass-1-owner")); r.StatusCode != rt.ok {
 				t.Errorf("password = %d, want %d", r.StatusCode, rt.ok)
 			}
 		})
@@ -174,7 +179,7 @@ func TestDestructiveAdminActionsNeedOnlyThePasswordWithoutAnAuthenticator(t *tes
 func TestAStolenAdminSessionAloneCannotMintAnAdministrator(t *testing.T) {
 	e := newMailEnv(t, mailOpts{configure: true})
 	var eb errBody
-	r := doJSON(t, "POST", e.ts.URL, "/api/admin/users", e.owner, map[string]any{"username": "mallory", "password": "temp-password-1", "admin": true})
+	r := doJSON(t, "POST", e.ts.URL, "/api/admin/users", e.owner, map[string]any{"username": "mallory", "password": "Temp-password-1", "admin": true})
 	decodeJSON(t, r, &eb)
 	if r.StatusCode != 422 || eb.Error != "password_required" {
 		t.Fatalf("create admin with a session only = %d %q", r.StatusCode, eb.Error)
@@ -185,7 +190,7 @@ func TestAStolenAdminSessionAloneCannotMintAnAdministrator(t *testing.T) {
 		t.Fatal("the refused administrator exists")
 	}
 	// a plain user still needs no re-authentication
-	if r := doJSON(t, "POST", e.ts.URL, "/api/admin/users", e.owner, map[string]any{"username": "plainuser", "password": "temp-password-1"}); r.StatusCode != 201 {
+	if r := doJSON(t, "POST", e.ts.URL, "/api/admin/users", e.owner, map[string]any{"username": "plainuser", "password": "Temp-password-1"}); r.StatusCode != 201 {
 		t.Errorf("create a plain user = %d", r.StatusCode)
 	}
 }
@@ -245,16 +250,16 @@ func TestTighteningAdminChangesNeedNoReauth(t *testing.T) {
 // they are still limited.
 func TestWrongReauthCodesDoNotSpendTheSignInCodeBudget(t *testing.T) {
 	e := newMailEnv(t, mailOpts{configure: true})
-	secret, _ := e.enrolTOTP(t, e.owner, "secret-pass-owner")
+	secret, _ := e.enrolTOTP(t, e.owner, "Secret-pass-1-owner")
 	e.clk.advance(31 * time.Second)
 	registerUser(t, e.ts.URL, "bobby", e.owner)
 	path := "/api/admin/users/" + userIDOf(t, e, "bobby") + "/reset-link"
 	for i := 0; i < 10; i++ {
-		if r := doJSON(t, "POST", e.ts.URL, path, e.owner, map[string]any{"currentPassword": "secret-pass-owner", "code": "000000"}); r.StatusCode != 403 {
+		if r := doJSON(t, "POST", e.ts.URL, path, e.owner, map[string]any{"currentPassword": "Secret-pass-1-owner", "code": "000000"}); r.StatusCode != 403 {
 			t.Fatalf("wrong code %d = %d", i+1, r.StatusCode)
 		}
 	}
-	if r := doJSON(t, "POST", e.ts.URL, path, e.owner, map[string]any{"currentPassword": "secret-pass-owner", "code": "000000"}); r.StatusCode != 429 {
+	if r := doJSON(t, "POST", e.ts.URL, path, e.owner, map[string]any{"currentPassword": "Secret-pass-1-owner", "code": "000000"}); r.StatusCode != 429 {
 		t.Errorf("11th wrong reauth code = %d, want 429", r.StatusCode)
 	}
 	st, body := e.loginAs(t, "owner")

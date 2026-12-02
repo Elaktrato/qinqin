@@ -99,6 +99,9 @@ func DefaultAuthPolicy() AuthPolicy {
 			// server; provider tests per admin: 3, then one per 20 s.
 			"update-apply": {Burst: 3, Every: 20 * time.Minute, MaxKeys: authTableCap},
 			"update-test":  {Burst: 3, Every: 20 * time.Second, MaxKeys: authTableCap},
+			// Bulk account actions per administrator (#316): 5, then one
+			// per 12 minutes. The preview changes nothing and is free.
+			"admin-bulk": {Burst: 5, Every: 12 * time.Minute, MaxKeys: authTableCap},
 			// Off-site backups started by hand and restore tests (#233),
 			// per server: one a minute each (a restore test also spends a
 			// passphrase guess).

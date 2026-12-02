@@ -55,13 +55,13 @@ func registerUser(t *testing.T, tsURL, username, adminToken string) string {
 			t.Fatal(err)
 		}
 		if n == 0 {
-			if _, err := auth.CreateUser(context.Background(), sqlDB, username, "secret-pass-"+username, true); err != nil {
+			if _, err := auth.CreateUser(context.Background(), sqlDB, username, "Secret-pass-1-"+username, true); err != nil {
 				t.Fatalf("create admin %s: %v", username, err)
 			}
 			return login(t, tsURL, username)
 		}
 	}
-	body, _ := json.Marshal(map[string]string{"username": username, "password": "secret-pass-" + username})
+	body, _ := json.Marshal(map[string]string{"username": username, "password": "Secret-pass-1-" + username})
 	req, err := http.NewRequest(http.MethodPost, tsURL+"/api/auth/register", bytes.NewReader(body))
 	if err != nil {
 		t.Fatalf("build register request: %v", err)
@@ -83,7 +83,7 @@ func registerUser(t *testing.T, tsURL, username, adminToken string) string {
 // login returns a fresh bearer token for username.
 func login(t *testing.T, tsURL, username string) string {
 	t.Helper()
-	body, _ := json.Marshal(map[string]string{"username": username, "password": "secret-pass-" + username})
+	body, _ := json.Marshal(map[string]string{"username": username, "password": "Secret-pass-1-" + username})
 	resp, err := http.Post(tsURL+"/api/auth/login", "application/json", bytes.NewReader(body))
 	if err != nil {
 		t.Fatalf("login %s: %v", username, err)

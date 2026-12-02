@@ -46,11 +46,11 @@ describe('reset page', () => {
 		]);
 		expect(screen.getByLabelText('New password').closest('.field')).not.toBeNull();
 		expect(screen.getByLabelText('Repeat the new password').closest('.field')).not.toBeNull();
-		await fireEvent.input(screen.getByLabelText('New password'), { target: { value: 'brand-new-password' } });
-		await fireEvent.input(screen.getByLabelText('Repeat the new password'), { target: { value: 'brand-new-password' } });
+		await fireEvent.input(screen.getByLabelText('New password'), { target: { value: 'Brand-new-password1' } });
+		await fireEvent.input(screen.getByLabelText('Repeat the new password'), { target: { value: 'Brand-new-password1' } });
 		await fireEvent.click(screen.getByRole('button', { name: 'Set password and sign in' }));
 		await waitFor(() => expect(signInWithToken).toHaveBeenCalledWith('new-session'));
-		expect(useReset).toHaveBeenCalledWith('reset-token', 'brand-new-password');
+		expect(useReset).toHaveBeenCalledWith('reset-token', 'Brand-new-password1');
 		await waitFor(() => expect(goto).toHaveBeenCalledWith('/'));
 	});
 
@@ -59,7 +59,7 @@ describe('reset page', () => {
 		vi.mocked(checkReset).mockResolvedValue({ username: 'bobby', expiresAt: 'x' });
 		render(Page, { context: ctx.context });
 		await screen.findByText('bobby');
-		await fireEvent.input(screen.getByLabelText('New password'), { target: { value: 'brand-new-password' } });
+		await fireEvent.input(screen.getByLabelText('New password'), { target: { value: 'Brand-new-password1' } });
 		await fireEvent.input(screen.getByLabelText('Repeat the new password'), { target: { value: 'different-password' } });
 		await fireEvent.click(screen.getByRole('button', { name: 'Set password and sign in' }));
 		expect((await screen.findByRole('alert')).textContent).toContain('do not match');
@@ -109,8 +109,8 @@ describe('reset page', () => {
 		vi.mocked(useReset).mockResolvedValue({ status: 'mfa_required', challenge: 'c', methods: ['totp', 'recovery'], emailHint: null, expiresAt: 'x' });
 		render(Page, { context: ctx.context });
 		await screen.findByText('bobby');
-		await fireEvent.input(screen.getByLabelText('New password'), { target: { value: 'brand-new-password' } });
-		await fireEvent.input(screen.getByLabelText('Repeat the new password'), { target: { value: 'brand-new-password' } });
+		await fireEvent.input(screen.getByLabelText('New password'), { target: { value: 'Brand-new-password1' } });
+		await fireEvent.input(screen.getByLabelText('Repeat the new password'), { target: { value: 'Brand-new-password1' } });
 		await fireEvent.click(screen.getByRole('button', { name: 'Set password and sign in' }));
 		expect((await screen.findByRole('status')).textContent).toContain('second step');
 		expect(signInWithToken).not.toHaveBeenCalled();
@@ -123,8 +123,8 @@ describe('reset page', () => {
 		vi.mocked(useReset).mockResolvedValue({ status: 'password_changed' });
 		render(Page, { context: ctx.context });
 		await screen.findByText('bobby');
-		await fireEvent.input(screen.getByLabelText('New password'), { target: { value: 'brand-new-password' } });
-		await fireEvent.input(screen.getByLabelText('Repeat the new password'), { target: { value: 'brand-new-password' } });
+		await fireEvent.input(screen.getByLabelText('New password'), { target: { value: 'Brand-new-password1' } });
+		await fireEvent.input(screen.getByLabelText('Repeat the new password'), { target: { value: 'Brand-new-password1' } });
 		await fireEvent.click(screen.getByRole('button', { name: 'Set password and sign in' }));
 		expect((await screen.findByRole('status')).textContent).toContain('second step');
 		expect(signInWithToken).not.toHaveBeenCalled();

@@ -3,7 +3,8 @@
 	import { goto } from '$app/navigation';
 	import { onMount } from 'svelte';
 	import { api, apiErrorBody } from '$lib/api/client';
-	import { confirmProblem, passwordHint, passwordProblem } from '$lib/account/passwordRules';
+	import { DEFAULT_POLICY, confirmProblem, loadPasswordPolicy, passwordProblem, type PasswordPolicy } from '$lib/account/passwordRules';
+	import PasswordRules from '$lib/account/PasswordRules.svelte';
 	import { pageTitle } from '$lib/routing/pageTitle';
 	import { t } from '$lib/i18n';
 	import { Button, Field } from '$lib/ui';
@@ -19,14 +20,19 @@
 	let busy = $state(false);
 	let heading: HTMLHeadingElement | undefined = $state();
 
-	onMount(() => heading?.focus());
+	let policy = $state<PasswordPolicy>(DEFAULT_POLICY);
+
+	onMount(() => {
+		heading?.focus();
+		void loadPasswordPolicy().then((p) => (policy = p));
+	});
 
 	async function submit(event: SubmitEvent) {
 		event.preventDefault();
 		if (busy) return;
 		error = '';
 		const problem =
-			passwordProblem(app.auth.user?.username ?? '', next) ?? confirmProblem(next, confirm) ??
+			passwordProblem(app.auth.user?.username ?? '', next, policy) ?? confirmProblem(next, confirm) ??
 			(confirm === '' ? t('auth.forced.repeatMissing') : null);
 		if (problem) {
 			error = problem;
@@ -89,10 +95,11 @@
 			name="new"
 			type="password"
 			autocomplete="new-password"
-			hint={passwordHint()}
+			aria-describedby="forced-password-rules"
 			bind:value={next}
 			required
 		/>
+		<PasswordRules id="forced-password-rules" password={next} username={app.auth.user?.username ?? ''} {policy} />
 
 		<Field
 			label={t('auth.reset.repeat')}

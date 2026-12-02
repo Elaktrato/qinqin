@@ -30,7 +30,7 @@ func TestLogsNeverHoldSecrets(t *testing.T) {
 	e.configure(t)
 	var secrets []string
 	keep := func(s ...string) { secrets = append(secrets, s...) }
-	keep(testSMTPPassword, "secret-pass-owner", "secret-pass-bobby", "wrong-canary-password-77")
+	keep(testSMTPPassword, "Secret-pass-1-owner", "Secret-pass-1-bobby", "wrong-canary-password-77")
 
 	// A mail test that fails at AUTH, then one with a draft password.
 	doJSON(t, "POST", e.ts.URL, "/api/admin/settings/smtp/test", e.owner, map[string]any{"to": "bob@example.com"})
@@ -46,7 +46,7 @@ func TestLogsNeverHoldSecrets(t *testing.T) {
 	doJSON(t, "POST", e.ts.URL, "/api/auth/login", "", map[string]any{"username": "nobody", "password": "wrong-canary-password-77"})
 
 	// An authenticator and its recovery codes; a sign-in with a wrong code.
-	secret, codes := e.enrolTOTP(t, bob, "secret-pass-bobby")
+	secret, codes := e.enrolTOTP(t, bob, "Secret-pass-1-bobby")
 	keep(secret)
 	keep(codes...)
 	_, ch := e.loginAs(t, "bobby")
@@ -56,12 +56,12 @@ func TestLogsNeverHoldSecrets(t *testing.T) {
 	}
 
 	// An access token, a reset link and an invite.
-	st, tok, _, _ := createTok(t, e.ts.URL, e.owner, tokenBody("canary", "read", 7, nil, "secret-pass-owner"))
+	st, tok, _, _ := createTok(t, e.ts.URL, e.owner, tokenBody("canary", "read", 7, nil, "Secret-pass-1-owner"))
 	if st == 201 {
 		keep(tok.Token)
 	}
 	r := doJSON(t, "POST", e.ts.URL, "/api/admin/users/"+strconv.FormatInt(userID(t, e.db, "bobby"), 10)+"/reset-link", e.owner,
-		map[string]any{"expiresInHours": 1, "currentPassword": "secret-pass-owner"})
+		map[string]any{"expiresInHours": 1, "currentPassword": "Secret-pass-1-owner"})
 	keep(linkSecret(t, r.Body)...)
 	r = doJSON(t, "POST", e.ts.URL, "/api/admin/invites", e.owner, map[string]any{"maxUses": 1, "expiresInDays": 1})
 	keep(linkSecret(t, r.Body)...)

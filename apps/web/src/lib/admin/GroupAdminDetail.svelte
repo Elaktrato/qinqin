@@ -21,6 +21,8 @@
 	import { t } from '$lib/i18n';
 	import { Button, Chip, Field, Section, Select } from '$lib/ui';
 	import DeleteGroupDialog from './DeleteGroupDialog.svelte';
+	import BulkActionsDialog from './BulkActionsDialog.svelte';
+	import { doneText } from './bulkView';
 	import GroupPermissionsAdmin from './GroupPermissionsAdmin.svelte';
 	import ReauthFields from './ReauthFields.svelte';
 	import { reauthBody, reauthError, reauthFocus, reauthNeedsCode, reauthReady, type Reauth } from './reauth';
@@ -41,6 +43,8 @@
 	let addUser = $state('');
 	let addRole = $state<GroupRole>('member');
 	let deleting = $state(false);
+	// #316: require new passwords or sign out the group's active members.
+	let bulkOpen = $state(false);
 	let back = $state<HTMLElement | undefined>(undefined);
 
 	// An action waiting for the administrator's own password.
@@ -237,8 +241,19 @@
 		<GroupPermissionsAdmin groupId={id} />
 
 		<div class="danger">
+			<Button tone="danger" disabled={busy} onclick={() => (bulkOpen = true)}>{t('admin.bulk.group.open')}</Button>
 			<Button tone="danger" disabled={busy} onclick={() => (deleting = true)}>{t('admin.groups.delete.open')}</Button>
 		</div>
+		{#if bulkOpen}
+			<BulkActionsDialog
+				scope={{ groupId: id }}
+				groupName={group.name}
+				onclose={(result) => {
+					bulkOpen = false;
+					if (result) notice = doneText(result);
+				}}
+			/>
+		{/if}
 		{#if deleting}
 			<DeleteGroupDialog
 				{id}
@@ -312,6 +327,9 @@
 
 	.danger {
 		margin-top: var(--space-6);
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-2);
 	}
 
 	.muted {

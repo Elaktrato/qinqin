@@ -142,11 +142,11 @@ func newServer(t *testing.T) (*httptest.Server, *sql.DB) {
 // registration makes an admin, #211), and returns its id and bearer token.
 func registerFirstUser(t *testing.T, sqlDB *sql.DB, tsURL, username string) (int64, string) {
 	t.Helper()
-	u, err := auth.CreateUser(context.Background(), sqlDB, username, "secret-pass-"+username, true)
+	u, err := auth.CreateUser(context.Background(), sqlDB, username, "Secret-pass-1-"+username, true)
 	if err != nil {
 		t.Fatalf("create admin %s: %v", username, err)
 	}
-	body, _ := json.Marshal(map[string]string{"username": username, "password": "secret-pass-" + username})
+	body, _ := json.Marshal(map[string]string{"username": username, "password": "Secret-pass-1-" + username})
 
 	login, err := http.Post(tsURL+"/api/auth/login", "application/json", bytes.NewReader(body))
 	if err != nil {
@@ -345,7 +345,7 @@ func TestReimportKeepsUserSentences(t *testing.T) {
 	if _, err := sentences.ImportPack(ctx, sqlDB, pk); err != nil {
 		t.Fatalf("import fixture pack: %v", err)
 	}
-	alice, err := auth.CreateUser(ctx, sqlDB, "alice", "secret-pass-alice", false)
+	alice, err := auth.CreateUser(ctx, sqlDB, "alice", "Secret-pass-1-alice", false)
 	if err != nil {
 		t.Fatalf("create alice: %v", err)
 	}

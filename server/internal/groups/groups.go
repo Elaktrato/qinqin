@@ -20,6 +20,7 @@ import (
 	"unicode"
 	"unicode/utf8"
 
+	"qinqin/internal/announcements"
 	"qinqin/internal/auth"
 	"qinqin/internal/model"
 )
@@ -379,6 +380,11 @@ func (s *Store) Delete(ctx context.Context, actorID, id int64) error {
 	members, _ := res.RowsAffected()
 	if _, err := tx.ExecContext(ctx, `DELETE FROM invites WHERE group_id = ?`, id); err != nil {
 		return fmt.Errorf("delete group invites: %w", err)
+	}
+	// Its announcements (#320): the group leaves every audience; one left
+	// without groups goes, never widened to everyone.
+	if err := announcements.ForgetGroup(ctx, tx, id); err != nil {
+		return err
 	}
 	// Its permissions (#319, migration 081).
 	if _, err := tx.ExecContext(ctx, `DELETE FROM group_permissions WHERE group_id = ?`, id); err != nil {

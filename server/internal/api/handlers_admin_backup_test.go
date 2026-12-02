@@ -50,7 +50,7 @@ func TestAdminServerBackup(t *testing.T) {
 	if r := doJSON(t, "POST", e.ts.URL, "/api/admin/backup", "", map[string]any{}); r.StatusCode != 403 {
 		t.Errorf("anonymous = %d", r.StatusCode)
 	}
-	if r := doJSON(t, "POST", e.ts.URL, "/api/admin/backup", bob, map[string]any{"currentPassword": "secret-pass-bobby"}); r.StatusCode != 403 {
+	if r := doJSON(t, "POST", e.ts.URL, "/api/admin/backup", bob, map[string]any{"currentPassword": "Secret-pass-1-bobby"}); r.StatusCode != 403 {
 		t.Errorf("a normal user = %d", r.StatusCode)
 	}
 	var eb errBody
@@ -64,14 +64,14 @@ func TestAdminServerBackup(t *testing.T) {
 	if r.StatusCode != 403 || eb.Error != "wrong_password" {
 		t.Errorf("wrong password = %d %+v", r.StatusCode, eb)
 	}
-	if r := doJSON(t, "POST", e.ts.URL, "/api/admin/backup", owner, map[string]any{"currentPassword": "secret-pass-owner", "include": []string{"secrets"}}); r.StatusCode != 400 {
+	if r := doJSON(t, "POST", e.ts.URL, "/api/admin/backup", owner, map[string]any{"currentPassword": "Secret-pass-1-owner", "include": []string{"secrets"}}); r.StatusCode != 400 {
 		t.Errorf("unknown include = %d", r.StatusCode)
 	}
 	var tk struct {
 		URL     string   `json:"url"`
 		Include []string `json:"include"`
 	}
-	r = doJSON(t, "POST", e.ts.URL, "/api/admin/backup", owner, map[string]any{"currentPassword": "secret-pass-owner", "include": []string{"db", "books"}})
+	r = doJSON(t, "POST", e.ts.URL, "/api/admin/backup", owner, map[string]any{"currentPassword": "Secret-pass-1-owner", "include": []string{"db", "books"}})
 	if r.StatusCode != 200 {
 		t.Fatalf("start = %d", r.StatusCode)
 	}
@@ -80,7 +80,7 @@ func TestAdminServerBackup(t *testing.T) {
 		t.Fatalf("url %q", tk.URL)
 	}
 	// 1/minute: a second request right away is limited
-	if r := doJSON(t, "POST", e.ts.URL, "/api/admin/backup", owner, map[string]any{"currentPassword": "secret-pass-owner"}); r.StatusCode != 429 || r.Header.Get("Retry-After") == "" {
+	if r := doJSON(t, "POST", e.ts.URL, "/api/admin/backup", owner, map[string]any{"currentPassword": "Secret-pass-1-owner"}); r.StatusCode != 429 || r.Header.Get("Retry-After") == "" {
 		t.Errorf("second request = %d", r.StatusCode)
 	}
 	backups := metrics.Value("qinqin_backup_runs_total", map[string]string{"kind": "server", "result": "ok"})
@@ -133,13 +133,13 @@ func TestAdminServerBackupRefusesWithoutSpace(t *testing.T) {
 	e := newBackupEnv(t)
 	owner := registerUser(t, e.ts.URL, "owner", "")
 	var eb errBody
-	r := doJSON(t, "POST", e.ts.URL, "/api/admin/backup", owner, map[string]any{"currentPassword": "secret-pass-owner"})
+	r := doJSON(t, "POST", e.ts.URL, "/api/admin/backup", owner, map[string]any{"currentPassword": "Secret-pass-1-owner"})
 	decodeJSON(t, r, &eb)
 	if r.StatusCode != 507 || eb.Error != "insufficient_storage" {
 		t.Errorf("low space = %d %+v", r.StatusCode, eb)
 	}
 	// without the database part no snapshot is needed
-	if r := doJSON(t, "POST", e.ts.URL, "/api/admin/backup", owner, map[string]any{"currentPassword": "secret-pass-owner", "include": []string{"books"}}); r.StatusCode != 200 {
+	if r := doJSON(t, "POST", e.ts.URL, "/api/admin/backup", owner, map[string]any{"currentPassword": "Secret-pass-1-owner", "include": []string{"books"}}); r.StatusCode != 200 {
 		t.Errorf("books only = %d", r.StatusCode)
 	}
 }
@@ -150,7 +150,7 @@ func TestAdminBackupTicketOfADemotedAdminIsDead(t *testing.T) {
 	second := registerUser(t, e.ts.URL, "second", owner)
 	e.db.Exec(`UPDATE users SET admin = 1 WHERE username = 'second'`)
 	var tk ticketReply
-	decodeJSON(t, doJSON(t, "POST", e.ts.URL, "/api/admin/backup", second, map[string]any{"currentPassword": "secret-pass-second"}), &tk)
+	decodeJSON(t, doJSON(t, "POST", e.ts.URL, "/api/admin/backup", second, map[string]any{"currentPassword": "Secret-pass-1-second"}), &tk)
 	e.db.Exec(`UPDATE users SET admin = 0 WHERE username = 'second'`)
 	if status, _, _ := getRaw(t, e.ts.URL, tk.URL, ""); status != 404 {
 		t.Errorf("ticket of a demoted admin = %d, want 404", status)
@@ -159,20 +159,20 @@ func TestAdminBackupTicketOfADemotedAdminIsDead(t *testing.T) {
 
 func TestAdminServerBackupAsksAnAdminWithTwoFactorForTheCode(t *testing.T) {
 	e := newMailEnv(t, mailOpts{configure: true})
-	secret, _ := e.enrolTOTP(t, e.owner, "secret-pass-owner")
+	secret, _ := e.enrolTOTP(t, e.owner, "Secret-pass-1-owner")
 	e.clk.advance(31 * time.Second) // the code of the enrolment is spent for its step
 	var eb errBody
-	r := doJSON(t, "POST", e.ts.URL, "/api/admin/backup", e.owner, map[string]any{"currentPassword": "secret-pass-owner"})
+	r := doJSON(t, "POST", e.ts.URL, "/api/admin/backup", e.owner, map[string]any{"currentPassword": "Secret-pass-1-owner"})
 	decodeJSON(t, r, &eb)
 	if r.StatusCode != 403 || eb.Error != "code_invalid" {
 		t.Errorf("without a code = %d %+v", r.StatusCode, eb)
 	}
-	r = doJSON(t, "POST", e.ts.URL, "/api/admin/backup", e.owner, map[string]any{"currentPassword": "secret-pass-owner", "code": "000000"})
+	r = doJSON(t, "POST", e.ts.URL, "/api/admin/backup", e.owner, map[string]any{"currentPassword": "Secret-pass-1-owner", "code": "000000"})
 	decodeJSON(t, r, &eb)
 	if r.StatusCode != 403 || eb.Error != "code_invalid" {
 		t.Errorf("wrong code = %d %+v", r.StatusCode, eb)
 	}
-	r = doJSON(t, "POST", e.ts.URL, "/api/admin/backup", e.owner, map[string]any{"currentPassword": "secret-pass-owner", "code": e.code(secret, 0), "include": []string{"books"}})
+	r = doJSON(t, "POST", e.ts.URL, "/api/admin/backup", e.owner, map[string]any{"currentPassword": "Secret-pass-1-owner", "code": e.code(secret, 0), "include": []string{"books"}})
 	if r.StatusCode != 200 {
 		t.Errorf("with the right code = %d", r.StatusCode)
 	}
