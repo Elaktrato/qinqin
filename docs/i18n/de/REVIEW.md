@@ -694,3 +694,23 @@ address."; it now shows when the code for a new address is entered, and to admin
 teacher agents (R1, R2) with both screens described and the glossary. Both: the draft is OK. Applied R1's polish:
 „Diese E-Mail-Adresse wird bereits von einem anderen Konto verwendet. Gib eine andere Adresse ein.“ („bereits“ as in
 the old string; „Gib … ein“ names the action in both forms, where R2 kept „Nimm“).
+
+## Passkeys (2026-12-01, #156)
+
+The 51 new keys of passkeys (`account.passkeys.*`, `account.mfa.statePasskey`, `auth.signIn.passkey*`,
+`auth.mfa.*Passkey*`, `admin.*.passkeys`, `apiError.passkey*`, `apiError.confirmationInvalid`), read by two
+native-German teacher agents (A, B) with `claude -p --effort high`. Applied (builder's decisions):
+
+- Both agreed: „unterstützt keine Passkeys“ (the Chrome/Android/Windows wording); the admin hints as „Für Passkeys …
+  Wende dich an einen Admin.“ (no sentence starting with „Bitte einen Admin“); `defaultName` „{browser} ({platform})“
+  (no one preposition fits „auf dem iPhone“ / „unter Linux“); „den Passkey“ instead of „ihn“ in `removeConfirm`; the
+  glossary limit pattern „bereits die Höchstzahl von 20 Passkeys erreicht“; `confirmFailed` with „ließ sich nicht“;
+  never „nimm dein Passwort“ but „verwende dein Passwort“; one biometric trio „Fingerabdruck, Gesichtserkennung oder
+  (Geräte-)PIN“, never bare „Gesicht“.
+- One reviewer, taken: `adding` „Warten auf dein Gerät…“ (B: a status line, no imperative); `statePasskey` „per
+  Passkey“ (A); `passkeyExpired` „von vorn“ (A); `passkeyInvalid` „angenommen“ (A); `passkeyExists` „Diesen Passkey
+  hast du schon hinzugefügt.“ (A: one verb, hinzufügen); `passkeyRejected` as an instruction (B); `passkeyIntro`
+  „verlangt dazu …“ (A).
+- From the Japanese review: „On this device only“ was wrong when the list is read on another device; English is now
+  „On one device only“, German „Nur auf einem Gerät“.
+- Glossary proposal (not yet added): der Passkey / die Passkeys, synchronisiert, Passwortmanager, Gesichtserkennung.

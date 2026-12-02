@@ -11,6 +11,7 @@
 	import { t } from '$lib/i18n';
 	import Msg from '$lib/ui/Msg.svelte';
 	import { createToken } from '$lib/api/tokens';
+	import PasskeyConfirm from '$lib/account/PasskeyConfirm.svelte';
 	import { DEFAULT_EXPIRY, EXPIRY_CHOICES, exampleCommand, scopeText, validateTokenForm, type TokenDto } from '$lib/account/tokensView';
 
 	// "New token": the form, then a one-time view of the token. The token
@@ -55,11 +56,12 @@
 		onclose();
 	}
 
-	async function submit(event: SubmitEvent): Promise<void> {
-		event.preventDefault();
+	async function submit(event: SubmitEvent | null, passkeyConfirmation?: string): Promise<void> {
+		event?.preventDefault();
 		if (busy) return;
 		error = '';
-		const form = { name, scope, days: Number(days), password };
+		// A passkey confirmation stands in for the password (#156).
+		const form = { name, scope, days: Number(days), password: passkeyConfirmation ? '-' : password };
 		const check = validateTokenForm(form);
 		if (!check.ok) {
 			error = check.message;
@@ -74,8 +76,7 @@
 				scope,
 				workspaceId: workspace === '' ? null : Number(workspace),
 				expiresInDays: Number(days),
-				currentPassword: password,
-				...(needsCode ? { code: code.trim() } : {})
+				...(passkeyConfirmation ? { passkeyConfirmation } : { currentPassword: password, ...(needsCode ? { code: code.trim() } : {}) })
 			});
 			password = '';
 			code = '';
@@ -182,6 +183,7 @@
 					bind:value={code}
 				/>
 			{/if}
+			<PasskeyConfirm disabled={busy} onconfirmed={(c) => submit(null, c)} />
 			{#if error}<p class="error" role="alert">{error}</p>{/if}
 		</form>
 	{/if}

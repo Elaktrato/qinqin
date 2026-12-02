@@ -136,6 +136,7 @@ export function userRows(users: readonly AdminUserDto[], selfId: number, now: Da
 		if (!self) actions.push(guard('delete'));
 		const status = [u.disabled ? t('admin.users.status.disabled') : t('admin.users.status.active')];
 		if (u.mustChangePassword) status.push(t('admin.users.status.mustChangePassword'));
+		if (u.mfa?.passkeys) status.push(t('admin.users.status.passkeys', { count: u.mfa.passkeys }));
 		return {
 			id: u.id,
 			username: u.username,

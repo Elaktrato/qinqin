@@ -55,6 +55,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   page keeps JMdict in full, and hiding the dictionary in a workspace brings the full popup back. The Grammar list
   filters by topic (OpenJLPT's tags, shared with qinqin's own lessons through the same point) and a lesson shows its
   topics (contract 81). Run `qinqin seed` to install the new packs on an existing server.
+- **Passkeys** (#156): add passkeys in Settings → Account and sign in with your fingerprint, face or device PIN, with no
+  password; a passkey is also the second step after a password and can confirm sensitive changes (access tokens,
+  removing passkeys, deleting the account). Bound to the server's public address: set `QINQIN_PUBLIC_URL` (new) or the
+  public address in Admin → Email, HTTPS with a domain name. An administrator's two-step reset removes them. Not yet in
+  the Android app. Migration 073, contract 85.
 
 - **Japanese vertical text (縦書き)** (#150): a Japanese book can be read top to bottom, right to left, as one column
   that scrolls sideways; Display → **Writing direction**, remembered per book. An epub that declares vertical opens

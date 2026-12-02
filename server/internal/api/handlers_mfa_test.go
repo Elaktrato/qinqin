@@ -67,7 +67,7 @@ func TestTOTPSetupAndConfirm(t *testing.T) {
 	}
 	// the secret is shown once: me never carries it
 	me := readBody(t, doJSON(t, "GET", e.ts.URL, "/api/auth/me", bob, nil).Body)
-	if strings.Contains(me, s.Secret) || !strings.Contains(me, `"mfa":{"totp":false,"email":false,"recoveryCodesLeft":0}`) {
+	if strings.Contains(me, s.Secret) || !strings.Contains(me, `"mfa":{"totp":false,"email":false,"recoveryCodesLeft":0,"passkeys":0}`) {
 		t.Errorf("me = %s", me)
 	}
 	// a wrong confirm code is 403 code_invalid
@@ -278,7 +278,7 @@ func TestAdminUserListShowsWhichFactorsNotSecrets(t *testing.T) {
 	bob := registerUser(t, e.ts.URL, "bobby", e.owner)
 	secret, codes := e.enrolTOTP(t, bob, "secret-pass-bobby")
 	body := readBody(t, doJSON(t, "GET", e.ts.URL, "/api/admin/users", e.owner, nil).Body)
-	if !strings.Contains(body, `"mfa":{"totp":true,"email":false}`) || strings.Contains(body, secret) || strings.Contains(body, codes[0]) {
+	if !strings.Contains(body, `"mfa":{"totp":true,"email":false,"passkeys":0}`) || strings.Contains(body, secret) || strings.Contains(body, codes[0]) {
 		t.Errorf("admin list = %s", body)
 	}
 }
@@ -432,7 +432,7 @@ func TestAdminMFAResetRemovesPendingSetupChallengesAndTokens(t *testing.T) {
 	// the audit row says how much was revoked (counts only, never a secret)
 	var detail string
 	e.db.QueryRow(`SELECT detail FROM auth_audit WHERE action = 'mfa_reset'`).Scan(&detail)
-	if detail != `{"revoked":1,"tokens":1}` {
+	if detail != `{"passkeys":0,"revoked":1,"tokens":1}` {
 		t.Errorf("audit detail = %s", detail)
 	}
 }

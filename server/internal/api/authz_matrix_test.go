@@ -293,6 +293,13 @@ func (w *authzWorld) seedBob(t *testing.T, dataDir string, ws int64) {
 		t.Fatal(err)
 	}
 	w.set("tok", info.ID)
+	// A passkey (#156): only its public key and label are stored.
+	res, err := w.db.Exec(`INSERT INTO passkeys (user_id, credential_id, public_key, name, created_at) VALUES (?, randomblob(32), x'a5', ?, 't')`, w.bobID, authzMarker)
+	if err != nil {
+		t.Fatal(err)
+	}
+	pk, _ := res.LastInsertId()
+	w.set("pk", pk)
 }
 
 func (w *authzWorld) multipart(t *testing.T, path, token string, fields map[string]string, file, name string, data []byte) *http.Response {
@@ -336,6 +343,8 @@ type authzProbe struct {
 var authzProbes = map[string][]authzProbe{
 	"DELETE /api/account/sessions/{id}":                            {{path: "/api/account/sessions/{sess}"}},
 	"DELETE /api/account/tokens/{id}":                              {{path: "/api/account/tokens/{tok}"}},
+	"PATCH /api/account/passkeys/{id}":                             {{path: "/api/account/passkeys/{pk}", body: `{"name":"stolen"}`}},
+	"DELETE /api/account/passkeys/{id}":                            {{path: "/api/account/passkeys/{pk}", body: `{"password":"secret-pass-alice"}`}},
 	"GET /api/account/restore/{token}":                             {{path: "/api/account/restore/{restore}"}},
 	"DELETE /api/account/restore/{token}":                          {{path: "/api/account/restore/{restore}"}},
 	"POST /api/account/restore/{token}":                            {{path: "/api/account/restore/{restore}", body: `{"confirm":"alice","password":"secret-pass-alice","unresolved":"drop"}`}},
@@ -646,6 +655,7 @@ func TestAuthorizationMatrix(t *testing.T) {
 		{"/api/workspaces", authzMarker},
 		{"/api/account/sessions", `"id":{sess}`},
 		{"/api/account/tokens", authzMarker},
+		{"/api/account/passkeys", authzMarker},
 		{"/api/push/subscriptions", authzMarker},
 		{"/api/account/restore/{restore}", `"status"`},
 		{"/api/entries/{entry}", authzMarker},

@@ -1,7 +1,7 @@
 // The sign-in steps as one small state machine, so the login page, the
 // reset page and the two-factor and email-code steps share it.
 
-export type MfaMethod = 'totp' | 'recovery' | 'email';
+export type MfaMethod = 'totp' | 'recovery' | 'email' | 'passkey';
 
 /** What `mfa_required` hands the client: a challenge to answer, never a session. */
 export interface MfaChallenge {
@@ -20,7 +20,7 @@ export type LoginStep =
 	| { kind: 'enrollment' }
 	| { kind: 'mfa'; mfa: MfaChallenge };
 
-const METHODS: readonly MfaMethod[] = ['totp', 'recovery', 'email'];
+const METHODS: readonly MfaMethod[] = ['totp', 'recovery', 'email', 'passkey'];
 
 /** parseMfaChallenge reads an `mfa_required` body; null when it is not one. */
 export function parseMfaChallenge(body: unknown): MfaChallenge | null {
@@ -67,8 +67,9 @@ export function hasSession(step: LoginStep): boolean {
 	return step.kind === 'done' || step.kind === 'passwordChange' || step.kind === 'enrollment';
 }
 
-/** The method the second step starts with: the authenticator, else email. */
+/** The method the second step starts with: a passkey, else the authenticator, else email. */
 export function firstMethod(methods: readonly MfaMethod[]): MfaMethod {
+	if (methods.includes('passkey')) return 'passkey';
 	if (methods.includes('totp')) return 'totp';
 	if (methods.includes('email')) return 'email';
 	return methods[0] ?? 'totp';
@@ -76,5 +77,10 @@ export function firstMethod(methods: readonly MfaMethod[]): MfaMethod {
 
 /** The other methods the person may switch to, in the order the page lists them. */
 export function otherMethods(methods: readonly MfaMethod[], current: MfaMethod): MfaMethod[] {
-	return (['totp', 'recovery', 'email'] as const).filter((m) => m !== current && methods.includes(m));
+	return (['passkey', 'totp', 'recovery', 'email'] as const).filter((m) => m !== current && methods.includes(m));
+}
+
+/** The methods this browser can answer: a passkey needs WebAuthn (#156). */
+export function usableMethods(methods: readonly MfaMethod[], passkeys: boolean): MfaMethod[] {
+	return methods.filter((m) => m !== 'passkey' || passkeys);
 }
