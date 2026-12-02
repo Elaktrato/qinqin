@@ -1,0 +1,32 @@
+{
+ "version": 1,
+ "rule": "corrections/rules",
+ "note": "The layer (#333, README.md) on one pack entry: the corrections given (approved ones, any order) are applied server first, then by group id, each scope in approval order; one whose base no longer equals the pack's value is left out (conflicts). Go replays layer and license (server/internal/corrections/contract_test.go); the web replays license (apps/web/src/lib/corrections/corrections.test.ts). want.glosses lists each sense's first gloss in order.",
+ "pack": {"readings": [{"type": "pinyin", "value": "mao1"}], "senses": [
+  {"dictionaryId": 1, "pos": ["n"], "glosses": ["cat"]},
+  {"dictionaryId": 1, "pos": [], "glosses": ["wrong sense"]},
+  {"dictionaryId": 2, "pos": [], "glosses": ["Katze"]}
+ ]},
+ "layer": [
+  {"name": "group over server", "corrections": [
+    {"id": 2, "groupId": 5, "kind": "reading", "patch": {"readings": [{"type": "pinyin", "value": "mao2"}]}, "base": {"readings": [{"type": "pinyin", "value": "mao1"}]}},
+    {"id": 1, "groupId": null, "kind": "reading", "patch": {"readings": [{"type": "pinyin", "value": "mao3"}]}, "base": {"readings": [{"type": "pinyin", "value": "mao1"}]}}
+   ], "want": {"reading": "mao2", "glosses": ["cat", "wrong sense", "Katze"], "applied": [1, 2], "conflicts": []}},
+  {"name": "replace and add a sense", "corrections": [
+    {"id": 1, "groupId": null, "kind": "meaning", "patch": {"sense": {"dictionaryId": 1, "ord": 1, "pos": [], "glosses": ["right sense"]}}, "base": {"sense": {"pos": [], "glosses": ["wrong sense"]}}},
+    {"id": 2, "groupId": null, "kind": "measureWord", "patch": {"sense": {"dictionaryId": 1, "ord": -1, "pos": [], "glosses": ["CL:隻|只[zhi1]"]}}, "base": {}}
+   ], "want": {"reading": "mao1", "glosses": ["cat", "right sense", "CL:隻|只[zhi1]", "Katze"], "applied": [1, 2], "conflicts": []}},
+  {"name": "a pack update changed the field", "corrections": [
+    {"id": 1, "groupId": null, "kind": "meaning", "patch": {"sense": {"dictionaryId": 1, "ord": 1, "pos": [], "glosses": ["right sense"]}}, "base": {"sense": {"pos": [], "glosses": ["older sense"]}}}
+   ], "want": {"reading": "mao1", "glosses": ["cat", "wrong sense", "Katze"], "applied": [], "conflicts": [1]}},
+  {"name": "an example never conflicts", "corrections": [
+    {"id": 1, "groupId": null, "kind": "example", "patch": {"example": {"text": "我家有一只猫。", "translation": ""}}, "base": {}}
+   ], "want": {"reading": "mao1", "glosses": ["cat", "wrong sense", "Katze"], "applied": [1], "conflicts": []}}
+ ],
+ "license": [
+  {"dictionary": "CC BY-SA 4.0", "want": "CC BY-SA 4.0"},
+  {"dictionary": "CC BY-SA 3.0", "want": "CC BY-SA 3.0"},
+  {"dictionary": "CC BY 4.0", "want": "CC BY 4.0"},
+  {"dictionary": "Public domain", "want": "CC BY 4.0"}
+ ]
+}
