@@ -37,10 +37,12 @@ const BANNERS: Record<string, MessageKey> = {
 	key_undecryptable: 'settings.ai.banner.keyUndecryptable',
 	no_provider: 'settings.ai.banner.noProvider',
 	no_selection: 'settings.ai.banner.noSelection',
-	provider_disabled: 'settings.ai.banner.providerDisabled'
+	provider_disabled: 'settings.ai.banner.providerDisabled',
+	// #319: the caller's groups do not allow AI with their own key.
+	permission_denied: 'groups.permissions.off.aiOwnKey'
 };
 
-const NO_KEY_STORE = new Set(['no_secret', 'invalid_secret', 'no_provider']);
+const NO_KEY_STORE = new Set(['no_secret', 'invalid_secret', 'no_provider', 'permission_denied']);
 
 const STRUCTURED_LABELS: Record<Structured, MessageKey> = {
 	json_schema: 'settings.ai.structured.jsonSchema',

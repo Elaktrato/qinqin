@@ -11,6 +11,7 @@ import (
 
 	"qinqin/internal/ai"
 	"qinqin/internal/aispeech"
+	"qinqin/internal/permissions"
 )
 
 // AI voices (#301, docs/contracts/audio/): the audio of a text spoken by the
@@ -103,6 +104,10 @@ func (s *server) handleAISpeak(w http.ResponseWriter, r *http.Request) {
 	}
 	defer release()
 	// Only a call that may run decrypts the key.
+	if err := s.permissionError(r.Context(), u.ID, permissions.AIOwnKey); err != nil { // #319, as runAI
+		writeAIError(w, err)
+		return
+	}
 	speaker, spec, creds, err := s.ai.SpeakerFor(r.Context(), u.ID, spec.ID)
 	if err != nil {
 		writeAIError(w, err)

@@ -37,6 +37,7 @@
 	let usage = $state<SpeechUsage | null>(null);
 	let saving = $state(false);
 	let busy = $state(false);
+	let denied = $state(false);
 	let error = $state('');
 	let status = $state('');
 
@@ -49,7 +50,9 @@
 		try {
 			const [list, st] = await Promise.all([getAiProviders(), getAiStatus()]);
 			const keyed = new Set(st.keys.filter((k) => k.state === 'ok').map((k) => k.provider));
-			providers = list.providers.filter((p) => p.speech !== undefined && keyed.has(p.id));
+			// #319: the caller's groups do not allow AI: no provider can speak.
+			denied = st.reason === 'permission_denied';
+			providers = denied ? [] : list.providers.filter((p) => p.speech !== undefined && keyed.has(p.id));
 		} catch {
 			providers = [];
 		}
@@ -125,7 +128,9 @@
 <Section title={t('settings.audio.ai.title')} level={4}>
 	<div class="ai-voice" aria-busy={saving || busy}>
 		<p class="hint">{t('settings.audio.ai.lede')}</p>
-		{#if loaded && providers.length === 0}
+		{#if loaded && denied}
+			<p class="hint">{t('groups.permissions.off.aiOwnKey')}</p>
+		{:else if loaded && providers.length === 0}
 			<p class="hint">{t('settings.audio.ai.noKey')}</p>
 			<p><Button href="/settings?tab=ai">{t('settings.audio.ai.openAi')}</Button></p>
 		{/if}

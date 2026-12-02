@@ -17,8 +17,11 @@
 	import MenuItem from '$lib/ui/MenuItem.svelte';
 	import Avatar from './Avatar.svelte';
 	import ThemeMenuItems from './ThemeMenuItems.svelte';
-	import { useApp } from '$lib/context/context';
+	import { useApp, useOptionalSession } from '$lib/context/context';
 	const app = useApp();
+	// #319: no quick theme switch when the caller's groups fix the theme.
+	const optionalSession = useOptionalSession();
+	const themeAllowed = $derived(optionalSession?.permissions.can('changeTheme') ?? true);
 
 	let {
 		store = app.theme,
@@ -84,6 +87,7 @@
 				<MenuItem separator />
 				{#if !restricted}
 					<MenuItem href="/settings" icon="settings">{t('nav.settings')}</MenuItem>
+					{#if themeAllowed}
 					<MenuItem
 						keepOpen
 						focus
@@ -94,6 +98,7 @@
 							><span>{t('nav.account.theme')}</span> <span class="value">{themeName}<Icon name="forward" size="s" /></span></span
 						></MenuItem
 					>
+					{/if}
 					{#if app.auth.user?.admin}
 						<MenuItem href="/settings?tab=admin" icon="admin">{t('nav.account.adminSettings')}</MenuItem>
 					{/if}

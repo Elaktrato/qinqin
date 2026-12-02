@@ -116,7 +116,15 @@ func (s *server) handleSyncPush(w http.ResponseWriter, r *http.Request) {
 			}
 		}
 	}
+	// #319: without changeTheme an appearance row is refused alone, like a
+	// row of an unknown key (dataRefused); the rest of the push applies.
+	refused, err := s.refuseUnpermittedRows(r.Context(), u, &body)
+	if err != nil {
+		writeInternal(w, r)
+		return
+	}
 	res, err := chinsync.Push(r.Context(), s.db, u.ID, body)
+	res.DataRefused += refused
 	switch {
 	case errors.Is(err, chinsync.ErrInvalid):
 		writeError(w, http.StatusBadRequest, "bad_request", errDetail(err, chinsync.ErrInvalid))

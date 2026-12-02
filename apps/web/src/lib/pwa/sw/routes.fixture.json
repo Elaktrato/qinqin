@@ -188,6 +188,10 @@
 		"access": "user"
 	},
 	{
+		"pattern": "GET /api/account/permissions",
+		"access": "user"
+	},
+	{
 		"pattern": "GET /api/account/restore/safety-export/{ticket}",
 		"access": "public"
 	},
@@ -220,6 +224,10 @@
 		"access": "admin"
 	},
 	{
+		"pattern": "GET /api/admin/groups/{id}/permissions",
+		"access": "admin"
+	},
+	{
 		"pattern": "GET /api/admin/health",
 		"access": "admin-signed-in"
 	},
@@ -245,6 +253,10 @@
 	},
 	{
 		"pattern": "GET /api/admin/packs/staged/{token}",
+		"access": "admin"
+	},
+	{
+		"pattern": "GET /api/admin/permissions",
 		"access": "admin"
 	},
 	{
@@ -433,6 +445,10 @@
 	},
 	{
 		"pattern": "GET /api/groups/{id}/members",
+		"access": "group-admin"
+	},
+	{
+		"pattern": "GET /api/groups/{id}/permissions",
 		"access": "group-admin"
 	},
 	{
@@ -1156,11 +1172,19 @@
 		"access": "admin"
 	},
 	{
+		"pattern": "PUT /api/admin/groups/{id}/permissions",
+		"access": "admin"
+	},
+	{
 		"pattern": "PUT /api/admin/offsite-backup",
 		"access": "admin-signed-in"
 	},
 	{
 		"pattern": "PUT /api/admin/oidc/providers/{id}",
+		"access": "admin"
+	},
+	{
+		"pattern": "PUT /api/admin/permissions",
 		"access": "admin"
 	},
 	{
@@ -1186,6 +1210,10 @@
 	{
 		"pattern": "PUT /api/features/{id}",
 		"access": "user"
+	},
+	{
+		"pattern": "PUT /api/groups/{id}/permissions",
+		"access": "group-admin"
 	},
 	{
 		"pattern": "PUT /api/journal/conversations/{id}/followups/marks",

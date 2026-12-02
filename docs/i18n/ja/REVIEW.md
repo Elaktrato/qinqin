@@ -819,3 +819,19 @@ The 104 new keys (`auth.oidc.*`, `account.linked.*`, `admin.signin.*`, `settings
   `needsHttps` ドメイン名を使ったhttps://で始まるアドレス (R2), `signupOn` 新規登録可 (R2), `oidcHandoffInvalid`
   別のタブやブラウザ (R1), `providerDiscoveryFailed` オフにして保存 (R1); `linkedNotice` keeps でも (R1: the password
   still signs in too).
+
+## Permissions per group (2026-12-02, #319)
+
+The 31 new keys (`groups.permissions.*`, `apiError.permissionDenied`), read by two native-Japanese teacher agents
+(R1, R2, `claude -p --effort high`, no tools) with the screens described and the glossary. Applied (builder's
+decisions):
+
+- Agreed by both: permission names as noun phrases, so the AI one reads in `liftNamed` (R2's
+  「自分のAIキーによるAI機能の利用」, with the glossary's AIキー); `key.changeTheme.hint` 「ライトモード・ダークモード、…」;
+  `liftNamed` 「「{name}」をオンに戻す」; `admin.intro` with a subject and half-width digits (R2's wording);
+  `key.uploadTexts.hint`: both changed the last sentence, R2's 「組み込みのソースにある本は引き続き使えます。」 applied.
+- One reviewer, applied: the chip `narrowed` as a status label 「グループ管理者によりオフ」 (R1);
+  `key.changeLanguage.hint` 「アカウント全体またはワークスペースごとに、…」 (R2); `defaults.intro` with ユーザー and
+  「どのグループにも参加していない」 (R2).
+- Not applied: R1's 「AI機能（自分のAIキー）」 (R2's noun phrase matches the other names' 〜の変更 form).
+- Glossary: a section "Permissions per group (#319)".

@@ -21,6 +21,7 @@
 	import { t } from '$lib/i18n';
 	import { Button, Chip, Field, Section, Select } from '$lib/ui';
 	import DeleteGroupDialog from './DeleteGroupDialog.svelte';
+	import GroupPermissionsAdmin from './GroupPermissionsAdmin.svelte';
 	import ReauthFields from './ReauthFields.svelte';
 	import { reauthBody, reauthError, reauthFocus, reauthNeedsCode, reauthReady, type Reauth } from './reauth';
 
@@ -232,6 +233,8 @@
 				<Button type="submit" disabled={busy || addUser === '' || asking !== null}>{t('admin.groups.add.submit')}</Button>
 			</form>
 		</Section>
+
+		<GroupPermissionsAdmin groupId={id} />
 
 		<div class="danger">
 			<Button tone="danger" disabled={busy} onclick={() => (deleting = true)}>{t('admin.groups.delete.open')}</Button>
