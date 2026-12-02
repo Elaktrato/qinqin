@@ -69,7 +69,9 @@
 						{#each unit.glosses as gloss, index (index)}
 							{@const tree = rich[index]}
 							<li lang={glossLang(undefined)}>
-								{#if unit.mark}<span class="mark"><Tag>{markLabel(unit.mark)}</Tag></span>{/if}{#if unit.of.pos.length > 0}<span
+								{#if unit.mark}<span class="mark"><Tag>{markLabel(unit.mark)}</Tag></span>{/if}{#if unit.of.corrected && unit.firstOfSense && index === 0}<span
+										class="mark"><Tag>{t(unit.of.corrected === 'group' ? 'entry.corrections.correctedGroup' : 'entry.corrections.server')}</Tag></span
+									>{/if}{#if unit.of.pos.length > 0}<span
 										class="pos"
 										title={tagTitle(unit.of.pos, extra.tagNotes)}>{unit.of.pos.join(', ')}</span
 									>{/if}{#if tree}<span class="rich"><RichGloss nodes={tree} dictionaryId={group.dictionaryId} /></span

@@ -86,6 +86,8 @@ const ROUTE_TITLES: Record<string, () => string> = {
 	// Groups (#313) are no section; the group page sets its own name.
 	'/groups': () => t('groups.title'),
 	'/friends': () => t('friends.title'),
+	// Your dictionary correction suggestions (#333) are no section either.
+	'/corrections': () => t('entry.corrections.mine'),
 	// The shared journal (#59) is no section; a shared entry keeps its title.
 	'/shared-journal': () => t('journalShare.title'),
 	// Announcements (#320) are no section either.

@@ -8,6 +8,7 @@
 	import GroupsAdmin from '$lib/admin/GroupsAdmin.svelte';
 	import AnnouncementsAdmin from '$lib/admin/AnnouncementsAdmin.svelte';
 	import ReportsQueue from '$lib/safety/ReportsQueue.svelte';
+	import CorrectionQueue from '$lib/corrections/CorrectionQueue.svelte';
 	import HealthAdmin from '$lib/admin/HealthAdmin.svelte';
 	import InactivityAdmin from '$lib/admin/InactivityAdmin.svelte';
 	import InvitesAdmin from '$lib/admin/InvitesAdmin.svelte';
@@ -59,6 +60,8 @@
 	<AnnouncementsAdmin />
 {:else if section === 'reports'}
 	<ReportsQueue scope={{ kind: 'server' }} />
+{:else if section === 'corrections'}
+	<CorrectionQueue scope={{ kind: 'server' }} />
 {:else if section === 'invites'}
 	<InvitesAdmin />
 {:else if section === 'signups'}

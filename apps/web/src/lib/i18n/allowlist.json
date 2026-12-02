@@ -130,6 +130,11 @@
 		"reason": "An SPDX-style licence name on the Sources page, shown verbatim (data)."
 	},
 	{
+		"file": "lib/corrections/corrections.ts",
+		"text": "CC BY 4.0",
+		"reason": "The licence of a dictionary correction that is not share-alike (#333), an SPDX-style name shown verbatim (data)."
+	},
+	{
 		"file": "lib/features/practice/manifest.ts",
 		"text": "CC BY 4.0",
 		"reason": "An SPDX-style licence name on the Sources page, shown verbatim (data)."
