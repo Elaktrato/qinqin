@@ -70,6 +70,10 @@ var seedSQL = map[string][]string{
 	"auth_challenges":    {`INSERT INTO auth_challenges (token_hash, kind, user_id, expires_at, created_at) VALUES ('ch' || ?1, 'mfa', ?1, 't', 't')`},
 	"invites":            {`INSERT INTO invites (token_hash, max_uses, created_by, created_at) VALUES ('ih' || ?1, 1, ?1, 't')`},
 	// #313: a group per seeded user (a group is server data and stays), and the membership.
+	// #341: the durable last activity (a session's trigger may have written it
+	// already) and the inactive account policy's state.
+	"account_activity": {`INSERT INTO account_activity (user_id, last_active_at) VALUES (?1, 't') ON CONFLICT (user_id) DO NOTHING`},
+	"inactivity_marks": {`INSERT INTO inactivity_marks (user_id, exempt, warned_at) VALUES (?1, 1, 't')`},
 	// #320: an announcement the user wrote (kept, author cleared) and the
 	// user's dismissal of it (removed).
 	"announcement_dismissals": {`INSERT INTO announcements (audience, severity, lang, title, body, starts_at, created_by, created_at, updated_at) VALUES ('all', 'info', 'en', 'a' || ?1, 'b', 't', ?1, 't', 't')`,
@@ -135,7 +139,7 @@ func TestSchemaGuardEveryUserTableIsListed(t *testing.T) {
 		}
 	}
 	for _, tb := range auth.UserTables() {
-		if _, ok := seedSQL[tb.Name]; !ok && len(tb.Statements) > 0 && !slices.Contains([]string{"ai_custom_providers", "auth_settings", "smtp_settings", "update_attempts", "offsite_backup_settings", "offsite_backup_runs", "announcements"}, tb.Name) {
+		if _, ok := seedSQL[tb.Name]; !ok && len(tb.Statements) > 0 && !slices.Contains([]string{"ai_custom_providers", "auth_settings", "smtp_settings", "update_attempts", "offsite_backup_settings", "offsite_backup_runs", "announcements", "inactivity_policy"}, tb.Name) {
 			t.Errorf("no seed row for %s: extend seedSQL so the deletion test covers it", tb.Name)
 		}
 	}
@@ -511,5 +515,67 @@ func TestDeleteUserRemovesLeechPolicyRow(t *testing.T) {
 	}
 	if count(a) != 0 || count(b) != 1 {
 		t.Fatalf("leech-policy rows after the delete: deleted user %d, other user %d; want 0 and 1", count(a), count(b))
+	}
+}
+
+// DeleteUserWith (#341): a guard that refuses rolls the deletion back, and a
+// system deletion is audited under its own action and actor label.
+func TestDeleteUserWithGuardAndAuditAction(t *testing.T) {
+	sqlDB, users := usersFixture(t)
+	ctx := context.Background()
+	mkUser(t, sqlDB, "alice", true)
+	a := mkUser(t, sqlDB, "idle", false)
+	seedUser(t, sqlDB, a)
+	errNotDue := errors.New("not due")
+	refuse := auth.DeleteOptions{Action: "inactive_deleted", ActorName: "inactivity policy",
+		Guard: func(context.Context, *sql.Tx) error { return errNotDue }}
+	if err := users.DeleteUserWith(ctx, 0, a, t.TempDir(), refuse); !errors.Is(err, errNotDue) {
+		t.Fatalf("err = %v, want the guard's", err)
+	}
+	if n := countFor(t, sqlDB, "workspaces", a); n != 1 {
+		t.Fatal("data deleted although the guard refused")
+	}
+	allow := refuse
+	allow.Guard = func(context.Context, *sql.Tx) error { return nil }
+	if err := users.DeleteUserWith(ctx, 0, a, t.TempDir(), allow); err != nil {
+		t.Fatal(err)
+	}
+	var action, actor, target string
+	if err := sqlDB.QueryRow(`SELECT action, actor_name, target_name FROM auth_audit WHERE target_id = ? ORDER BY id DESC LIMIT 1`, a).Scan(&action, &actor, &target); err != nil {
+		t.Fatal(err)
+	}
+	if action != "inactive_deleted" || actor != "inactivity policy" || target != "deleted user #"+strconv.FormatInt(a, 10) {
+		t.Errorf("audit = %q %q %q", action, actor, target)
+	}
+}
+
+// Re-enabling an account (#341) starts the inactive account policy's clock
+// again and forgets what it had warned or done.
+func TestReenableRestartsInactivityClock(t *testing.T) {
+	sqlDB, users := usersFixture(t)
+	ctx := context.Background()
+	admin := mkUser(t, sqlDB, "alice", true)
+	a := mkUser(t, sqlDB, "idle", false)
+	if _, err := sqlDB.Exec(`INSERT INTO inactivity_marks (user_id, warned_at, delete_due_at, disabled_at) VALUES (?, '2020-01-01T00:00:00Z', '2020-02-01T00:00:00Z', '2020-01-15T00:00:00Z')`, a); err != nil {
+		t.Fatal(err)
+	}
+	if err := users.SetDisabled(ctx, admin, a, true); err != nil {
+		t.Fatal(err)
+	}
+	var warned sql.NullString
+	sqlDB.QueryRow(`SELECT warned_at FROM inactivity_marks WHERE user_id = ?`, a).Scan(&warned)
+	if !warned.Valid {
+		t.Fatal("disabling cleared the policy's state")
+	}
+	if err := users.SetDisabled(ctx, admin, a, false); err != nil {
+		t.Fatal(err)
+	}
+	var clock sql.NullString
+	var gone int
+	if err := sqlDB.QueryRow(`SELECT clock_from, (warned_at IS NULL AND delete_due_at IS NULL AND disabled_at IS NULL) FROM inactivity_marks WHERE user_id = ?`, a).Scan(&clock, &gone); err != nil {
+		t.Fatal(err)
+	}
+	if !clock.Valid || clock.String < "2026" || gone != 1 {
+		t.Errorf("after re-enabling: clock_from %v, state cleared %d", clock, gone)
 	}
 }

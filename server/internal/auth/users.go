@@ -320,9 +320,24 @@ func setDisabledTx(ctx context.Context, tx *sql.Tx, actorID, id int64, disabled 
 	action := "user_enabled"
 	if disabled {
 		action = "user_disabled"
+	} else if err := restartInactivityClock(ctx, tx, id); err != nil {
+		return err
 	}
 	if err := Audit(ctx, tx, AuditEvent{Action: action, ActorID: actorID, TargetID: &id, Detail: map[string]any{"revoked": revoked, "tokens": tokens}}); err != nil {
 		return err
+	}
+	return nil
+}
+
+// restartInactivityClock starts the inactive account policy's clock (#341)
+// again when an administrator re-enables an account: whatever the policy had
+// warned or done is forgotten, so the account is not disabled again at once.
+func restartInactivityClock(ctx context.Context, tx *sql.Tx, id int64) error {
+	if _, err := tx.ExecContext(ctx, `
+		INSERT INTO inactivity_marks (user_id, clock_from) VALUES (?1, ?2)
+		ON CONFLICT (user_id) DO UPDATE SET clock_from = excluded.clock_from,
+			warned_at = NULL, disable_due_at = NULL, delete_due_at = NULL, disabled_at = NULL`, id, now()); err != nil {
+		return fmt.Errorf("restart inactivity clock: %w", err)
 	}
 	return nil
 }

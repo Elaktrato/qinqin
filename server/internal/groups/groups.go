@@ -386,6 +386,10 @@ func (s *Store) Delete(ctx context.Context, actorID, id int64) error {
 	if err := announcements.ForgetGroup(ctx, tx, id); err != nil {
 		return err
 	}
+	// Its exemption from the inactive account policy (#341, migration 088).
+	if _, err := tx.ExecContext(ctx, `DELETE FROM inactivity_exempt_groups WHERE group_id = ?`, id); err != nil {
+		return fmt.Errorf("delete group inactivity exemption: %w", err)
+	}
 	// Its permissions (#319, migration 081).
 	if _, err := tx.ExecContext(ctx, `DELETE FROM group_permissions WHERE group_id = ?`, id); err != nil {
 		return fmt.Errorf("delete group permissions: %w", err)
