@@ -47,6 +47,7 @@ import (
 	"qinqin/internal/netguard"
 	"qinqin/internal/packs"
 	"qinqin/internal/reminders"
+	"qinqin/internal/secheaders"
 	"qinqin/internal/update"
 	"qinqin/internal/webdist"
 )
@@ -362,6 +363,11 @@ func serve(ctx context.Context, data string, listen func() (net.Listener, error)
 		log.Printf("update: settle the update log: %v", err)
 	}
 
+	// Browser security headers (#326): HSTS when the public address is https.
+	headerCfg := headerConfig(publicURL)
+	if headerCfg.HSTS {
+		log.Printf("headers: Strict-Transport-Security on (QINQIN_PUBLIC_URL is https)")
+	}
 	var apiJobs api.Jobs
 	var metricsLn net.Listener
 	if metricsCfg.on() && ctx.Err() == nil {
@@ -396,7 +402,7 @@ func serve(ctx context.Context, data string, listen func() (net.Listener, error)
 		// Scheduled off-site backups (#233): checked every minute once the
 		// API has given the runner its backup slot; they stop with bg.
 		runJanitor(func() { offsiteJob.Run(bg, time.Minute) })
-		srv := newHTTPServer(instrumented(instrument, rootHandler(webdist.Dist, handler)))
+		srv := newHTTPServer(instrumented(instrument, rootHandler(webdist.Dist, handler, headerCfg)))
 		if err := runHTTP(ctx, srv, ln, httpGrace, log.Printf); err != nil {
 			log.Printf("%v", err)
 		}
@@ -572,34 +578,38 @@ func lexiconPinyin(st lexicon.Store) sources.Phonetics {
 
 // rootHandler mounts the API on /api/, /hanzi/, /fonts/ and /healthz and the web frontend on
 // everything else. The SPA handler must never shadow the API, and the API's
-// own mux stays the sole owner of its routes.
-func rootHandler(web fs.FS, apiHandler http.Handler) http.Handler {
+// own mux stays the sole owner of its routes. Every response carries the
+// browser security headers (#326, docs/contracts/headers/): the web app's
+// content security policy, which names the hashes of the inline scripts of
+// the build's index.html (SvelteKit's bootstrap), or the API's.
+func rootHandler(web fs.FS, apiHandler http.Handler, cfg secheaders.Config) http.Handler {
+	hashes, err := webdist.InlineScriptHashes(web)
+	if err != nil {
+		// The policy then allows no inline script: the page stays blank
+		// rather than open.
+		log.Printf("%v; the web app's inline scripts are not allowed", err)
+	}
+	api := secheaders.API(apiHandler)
 	mux := http.NewServeMux()
-	mux.Handle("/api/", apiHandler)
-	mux.Handle("/healthz", apiHandler)
+	mux.Handle("/api/", api)
+	mux.Handle("/healthz", api)
 	// Stroke files come from the installed strokes pack (same URL as the
 	// static files of v0.3, so old shells and the worker keep working).
-	mux.Handle("/hanzi/", apiHandler)
+	mux.Handle("/hanzi/", api)
 	// Font pack slices (#97) come from <data>/fonts through the API.
-	mux.Handle("/fonts/", apiHandler)
+	mux.Handle("/fonts/", api)
 	// The trailing-slash form would otherwise fall through to the SPA and
 	// answer 200 HTML to a health probe.
-	mux.Handle("/healthz/{$}", http.RedirectHandler("/healthz", http.StatusPermanentRedirect))
-	mux.Handle("/", webdist.Handler(web))
-	return browserHeaders(mux)
+	mux.Handle("/healthz/{$}", secheaders.API(http.RedirectHandler("/healthz", http.StatusPermanentRedirect)))
+	mux.Handle("/", secheaders.App(hashes, webdist.Handler(web)))
+	return secheaders.Every(cfg, mux)
 }
 
-// browserHeaders adds the headers every response (API, health and static)
-// carries: no Referer is sent from a page of this app (reset and invite
-// links keep their secret in the fragment, but nothing should leak further),
-// and no other site may frame it. There is deliberately no CSP yet.
-func browserHeaders(next http.Handler) http.Handler {
-	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		h := w.Header()
-		h.Set("Referrer-Policy", "no-referrer")
-		h.Set("X-Frame-Options", "DENY")
-		next.ServeHTTP(w, r)
-	})
+// headerConfig is what the browser headers depend on: HSTS when the
+// public address (QINQIN_PUBLIC_URL, as publicURLFromEnv read it) is https
+// (owner decision, 2026-11-27).
+func headerConfig(publicURL string) secheaders.Config {
+	return secheaders.Config{HSTS: secheaders.HSTSFromPublicURL(publicURL)}
 }
 
 // envOr returns the environment variable key, or def when it is empty.

@@ -197,6 +197,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Security
 
+- **A content security policy** (#326, contract 99): the web app runs only its own scripts and styles, talks only to
+  its own server, cannot be framed and uses Trusted Types; the API's answers allow nothing. Every response also
+  carries `nosniff`, `no-referrer`, COOP and CORP `same-origin` and a narrow `Permissions-Policy`, and
+  `Strict-Transport-Security` when `QINQIN_PUBLIC_URL` is an https address. Violations are reported to the server log
+  (`csp: …`). **Remove any `Content-Security-Policy` your reverse proxy adds** for qinqin.
 - **Accounts and sessions review** (#325, contract 82): trying addresses on the registration form or in Settings no
   longer tells anyone whether an address has an account: an address belongs to the account that confirms it with the
   mailed code (migration 076), and only then is a conflict shown. Creating an access token asks for the authenticator

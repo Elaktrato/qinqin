@@ -370,6 +370,8 @@ var maintenanceClasses = map[string]maintClass{
 	"POST /api/groups/{id}/defaults/apply":       mWrite,
 	"GET /api/account/default-decks":             mRead,
 	"POST /api/account/default-decks/done":       mWrite,
+	// #326: browsers report CSP violations; the handler only logs a sanitised line.
+	"POST /api/csp-report": mAllow,
 	// Safety (#329): blocking someone, reporting harm and a server
 	// administrator's moderation never wait (like revoking a credential);
 	// unblocking, marking a warning seen and group admins' actions do.

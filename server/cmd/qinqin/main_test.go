@@ -1,12 +1,18 @@
 package main
 
 import (
+	"crypto/sha256"
+	"encoding/base64"
+	"encoding/json"
 	"io"
 	"net/http"
 	"net/http/httptest"
+	"os"
 	"strings"
 	"testing"
 	"testing/fstest"
+
+	"qinqin/internal/secheaders"
 )
 
 // TestRootMuxKeepsAPI proves that mounting the SPA at / does not swallow
@@ -25,7 +31,7 @@ func TestRootMuxKeepsAPI(t *testing.T) {
 		w.Header().Set("X-Stub-API", "1")
 		io.WriteString(w, "stub-api "+r.Method+" "+r.URL.Path)
 	})
-	h := rootHandler(web, stub)
+	h := rootHandler(web, stub, secheaders.Config{})
 	srv := httptest.NewServer(h)
 	defer srv.Close()
 
@@ -118,27 +124,92 @@ func TestServeRejectsBadExtensionOrigins(t *testing.T) {
 	}
 }
 
-// Every response, API or static, tells browsers not to send a Referer and
-// not to be framed.
+// Every response, API or static, carries the browser headers of contract
+// 86 (docs/contracts/headers/policy.json, #326): the web app's responses
+// the app policy with the hash of each inline script of index.html, the
+// API's the API policy unless the handler sets its own; HSTS only when the
+// public address is https.
 func TestRootHandlerSetsBrowserHeaders(t *testing.T) {
-	web := fstest.MapFS{"index.html": &fstest.MapFile{Data: []byte("<!doctype html>")}}
-	stub := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { io.WriteString(w, "api") })
-	srv := httptest.NewServer(rootHandler(web, stub))
-	defer srv.Close()
-	for _, path := range []string{"/", "/register", "/api/auth/options", "/healthz", "/missing.js"} {
-		resp, err := http.Get(srv.URL + path)
+	var fx struct {
+		App   [][]string        `json:"app"`
+		API   [][]string        `json:"api"`
+		Every map[string]string `json:"every"`
+		HSTS  struct{ Header, Value string }
+	}
+	raw, err := os.ReadFile("../../../docs/contracts/headers/policy.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := json.Unmarshal(raw, &fx); err != nil {
+		t.Fatal(err)
+	}
+	boot := "\n\t\t\t{ __sveltekit_x = {}; }\n\t\t"
+	sum := sha256.Sum256([]byte(boot))
+	hash := "'sha256-" + base64.StdEncoding.EncodeToString(sum[:]) + "'"
+	join := func(dirs [][]string) string {
+		var parts []string
+		for _, d := range dirs {
+			parts = append(parts, strings.ReplaceAll(strings.Join(d, " "), "{inline-script-hashes}", hash))
+		}
+		return strings.Join(parts, "; ")
+	}
+	appPolicy, apiPolicy := join(fx.App), join(fx.API)
+	if !strings.Contains(appPolicy, "script-src 'self' "+hash+";") {
+		t.Fatalf("app policy without the bootstrap hash: %s", appPolicy)
+	}
+
+	web := fstest.MapFS{
+		"index.html":        &fstest.MapFile{Data: []byte("<!doctype html><script src=\"/boot/theme.js\"></script><div id=\"qq-root\"><script>" + boot + "</script></div>")},
+		"boot/theme.js":     &fstest.MapFile{Data: []byte("(function () {})();")},
+		"service-worker.js": &fstest.MapFile{Data: []byte("self.x = 1;")},
+	}
+	stub := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path == "/api/own-policy" {
+			w.Header().Set("Content-Security-Policy", "default-src 'none'; sandbox")
+		}
+		io.WriteString(w, "api")
+	})
+	for _, hsts := range []bool{false, true} {
+		srv := httptest.NewServer(rootHandler(web, stub, secheaders.Config{HSTS: hsts}))
+		for _, c := range []struct{ path, csp string }{
+			{"/", appPolicy}, {"/register", appPolicy}, {"/index.html", appPolicy}, {"/missing.js", appPolicy},
+			{"/boot/theme.js", appPolicy}, {"/service-worker.js", appPolicy},
+			{"/api/auth/options", apiPolicy}, {"/healthz", apiPolicy}, {"/hanzi/U597D.json", apiPolicy},
+			{"/fonts/x.woff2", apiPolicy}, {"/api/own-policy", "default-src 'none'; sandbox"},
+		} {
+			resp, err := http.Get(srv.URL + c.path)
+			if err != nil {
+				t.Fatal(err)
+			}
+			resp.Body.Close()
+			if got := resp.Header.Values("Content-Security-Policy"); len(got) != 1 || got[0] != c.csp {
+				t.Errorf("%s: CSP = %q, want %q", c.path, got, c.csp)
+			}
+			for k, v := range fx.Every {
+				if got := resp.Header.Get(k); got != v {
+					t.Errorf("%s: %s = %q, want %q", c.path, k, got, v)
+				}
+			}
+			got := resp.Header.Get(fx.HSTS.Header)
+			if (hsts && got != fx.HSTS.Value) || (!hsts && got != "") {
+				t.Errorf("%s (hsts %v): %s = %q", c.path, hsts, fx.HSTS.Header, got)
+			}
+		}
+		srv.Close()
+	}
+}
+
+// QINQIN_PUBLIC_URL decides HSTS (owner decision, 2026-11-27): https on,
+// anything else off.
+func TestHeaderConfigFromPublicURL(t *testing.T) {
+	for _, v := range []string{"", "http://qinqin.lan:8080", "https://qinqin.example.org"} {
+		t.Setenv("QINQIN_PUBLIC_URL", v)
+		u, err := publicURLFromEnv(os.Getenv)
 		if err != nil {
 			t.Fatal(err)
 		}
-		resp.Body.Close()
-		if got := resp.Header.Get("Referrer-Policy"); got != "no-referrer" {
-			t.Errorf("%s: Referrer-Policy = %q", path, got)
-		}
-		if got := resp.Header.Get("X-Frame-Options"); got != "DENY" {
-			t.Errorf("%s: X-Frame-Options = %q", path, got)
-		}
-		if got := resp.Header.Get("Content-Security-Policy"); got != "" {
-			t.Errorf("%s: unexpected CSP %q", path, got)
+		if got, want := headerConfig(u).HSTS, strings.HasPrefix(v, "https://"); got != want {
+			t.Errorf("QINQIN_PUBLIC_URL=%q: HSTS %v, want %v", v, got, want)
 		}
 	}
 }

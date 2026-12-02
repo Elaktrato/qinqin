@@ -5,6 +5,17 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #326 — content security policy and browser headers (contract 99)
+
+- **New folder `headers/`** (README, fixture `policy.json`): the enforced content security policy of the web app
+  (scripts and styles only from the server's files; SvelteKit's bootstrap by the hashes of the inline scripts of the
+  built `index.html`; the route announcer's style attribute by its hash; `img-src`/`media-src` `'self' blob:`;
+  `connect-src 'self'`; no frames; Trusted Types with the policies `svelte-trusted-html`, `default` and `qinqin-inert-parse`), the API's
+  policy, and the headers on every response (`nosniff`, `no-referrer`, `DENY`, COOP and CORP `same-origin`,
+  `Permissions-Policy`, HSTS when `QINQIN_PUBLIC_URL` is https).
+- **Web clients:** no inline script, inline style attribute, `<style>` element, `{@html}` or `innerHTML`; the
+  first-paint scripts are `static/boot/*.js`.
+- **New route** `POST /api/csp-report` (public, never a token, server-owned; 204; 413 `too_large` over 16 KiB).
 ## #314 — defaults for new users and groups (contract 98)
 
 - **New contract `defaults/`**: the default profile (`profile.json`), the precedence (`precedence.json`: the user,

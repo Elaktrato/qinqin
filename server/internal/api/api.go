@@ -26,6 +26,7 @@ import (
 	"qinqin/internal/offsite"
 	"qinqin/internal/pack"
 	"qinqin/internal/readnext"
+	"qinqin/internal/secheaders"
 	"qinqin/internal/secretbox"
 	"qinqin/internal/update"
 )
@@ -33,6 +34,8 @@ import (
 // server carries the shared database handle and data directory for all
 // route handlers.
 type server struct {
+	// cspReports logs the browsers' CSP violation reports (#326).
+	cspReports *secheaders.Reports
 	// publicURL is QINQIN_PUBLIC_URL (normalised; "" when unset): the
 	// passkeys' relying party before the mail settings' address (#156).
 	publicURL string
@@ -269,6 +272,7 @@ func New(sqlDB *sql.DB, dataDir string, srcs []sources.Source, opts ...Option) h
 // newServer builds the server state New and the in-package tests share.
 func newServer(sqlDB *sql.DB, dataDir string, srcs []sources.Source, opts ...Option) *server {
 	s := &server{db: sqlDB, dataDir: dataDir, sources: srcs, hash: defaultHashers()}
+	s.cspReports = &secheaders.Reports{Now: time.Now, Logf: log.Printf}
 	for _, o := range opts {
 		o(s)
 	}
@@ -423,6 +427,9 @@ func (s *server) routes() []route {
 		{"GET /api/maintenance", s.handleGetMaintenance, accPublic, nil, noTok, ownServer},
 		{"GET /api/admin/maintenance", s.handleGetAdminMaintenance, accAdmin, nil, noTok, ownAdmin},
 		{"PUT /api/admin/maintenance", s.handlePutAdminMaintenance, accAdmin, nil, noTok, ownAdmin},
+		// Content security policy violation reports (#326): browsers send
+		// them without credentials; never cached, never CORS.
+		{"POST /api/csp-report", s.handleCSPReport, accPublic, nil, noTok, ownServer},
 		{"GET /api/admin/update", s.handleGetUpdate, accAdmin, nil, noTok, ownAdmin},
 		{"PATCH /api/admin/update/settings", s.handlePatchUpdateSettings, accAdmin, nil, noTok, ownAdmin},
 		{"POST /api/admin/update/check", s.handleCheckUpdate, accAdmin, nil, noTok, ownAdmin},

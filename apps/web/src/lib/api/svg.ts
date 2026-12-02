@@ -7,6 +7,8 @@
 // that XML reads one way and HTML another (a comment closed by "<!-->") has no
 // way through, because the nodes are created, not parsed from markup.
 
+import { inertMarkup } from '$lib/security/trustedTypes';
+
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const XLINK_NS = 'http://www.w3.org/1999/xlink';
 const XMLNS_NS = 'http://www.w3.org/2000/xmlns/';
@@ -157,7 +159,8 @@ function checkUses(root: Node): void {
 function parse(svg: unknown): Node | null {
 	if (typeof svg !== 'string' || svg === '' || svg.length > MAX_SVG_BYTES || typeof DOMParser === 'undefined') return null;
 	try {
-		const doc = new DOMParser().parseFromString(svg, 'image/svg+xml');
+		// Through the inert-parse Trusted Types policy (#326): the parsed document runs nothing and is only walked.
+		const doc = new DOMParser().parseFromString(inertMarkup(svg), 'image/svg+xml');
 		const root = doc.documentElement;
 		if (!root || doc.getElementsByTagName('parsererror').length > 0) return null;
 		for (const c of Array.from(doc.childNodes)) {

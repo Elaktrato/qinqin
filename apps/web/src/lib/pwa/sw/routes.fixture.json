@@ -1072,6 +1072,10 @@
 		"access": "public"
 	},
 	{
+		"pattern": "POST /api/csp-report",
+		"access": "public"
+	},
+	{
 		"pattern": "POST /api/drills/conjugation/words",
 		"access": "user"
 	},

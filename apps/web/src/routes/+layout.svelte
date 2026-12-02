@@ -53,7 +53,7 @@
 	const given = existingApp();
 	const app = provideApp(given ?? createAppContext(browserDeps()));
 	onMount(() => {
-		// The app has started: app.html's boot retry leaves a later failing import to the router (#352).
+		// The app has started: the boot retry (static/boot/retry.js) leaves a later failing import to the router (#352).
 		document.documentElement.setAttribute('data-app-started', '');
 		app.start();
 	});
