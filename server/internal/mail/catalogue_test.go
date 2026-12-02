@@ -14,7 +14,7 @@ import (
 	"qinqin/internal/mail/mailtest"
 )
 
-var allKinds = []Kind{KindReset, KindLoginCode, KindMFACode, KindVerifyEmail, KindTest, KindEmailChanged, KindReminder, KindOffsiteFailed}
+var allKinds = []Kind{KindReset, KindLoginCode, KindMFACode, KindVerifyEmail, KindTest, KindEmailChanged, KindReminder, KindOffsiteFailed, KindAnnouncement}
 
 // lineKinds are the body-only lines the reminder mail is built from.
 var lineKinds = []Kind{"reminder_due", "reminder_goal", "reminder_streak", "reminder_test", "reminder_page_ask", "reminder_page_button", "reminder_page_done"}
@@ -22,7 +22,8 @@ var lineKinds = []Kind{"reminder_due", "reminder_goal", "reminder_streak", "remi
 // The English mails are byte-identical to the text/template versions they
 // replaced, except the reset mail's hour, which is now a real plural.
 func TestEnglishMailsKeepTheirText(t *testing.T) {
-	d := TemplateData{Site: "words.example.org", Link: "https://words.example.org/reset#t=abc", Code: "123456", Minutes: 10, Hours: 1, Lines: "3 cards are due.", Unsubscribe: "https://words.example.org/u?t=T"}
+	d := TemplateData{Site: "words.example.org", Link: "https://words.example.org/reset#t=abc", Code: "123456", Minutes: 10, Hours: 1, Lines: "3 cards are due.", Unsubscribe: "https://words.example.org/u?t=T",
+		Title: "Maintenance on Sunday", Text: "The server is down from 8 to 9.\nSee https://status.example.org"}
 	want := map[Kind][2]string{
 		KindReset:         {"Reset your qinqin password", "Someone asked to reset the password of your words.example.org account.\n\nOpen this link within 1 hour to choose a new password:\n\nhttps://words.example.org/reset#t=abc\n\nIf this was not you, ignore this message: nothing changes until the link is used.\n"},
 		KindLoginCode:     {"Your qinqin sign-in code", "Your sign-in code for words.example.org is:\n\n123456\n\nIt is valid for 10 minutes and works once.\n\nIf this was not you, ignore this message and do not share the code with anyone.\n"},
@@ -31,6 +32,7 @@ func TestEnglishMailsKeepTheirText(t *testing.T) {
 		KindTest:          {"qinqin test message", "This is a test message from words.example.org. Email delivery works.\n\nIf this was not you, ignore this message: it was sent by an administrator of the site.\n"},
 		KindReminder:      {"Your qinqin study reminder", "Hello from words.example.org.\n\n3 cards are due.\n\nOpen qinqin: https://words.example.org/reset#t=abc\n\nYou get this email because you turned on study reminders. Stop these emails with one click: https://words.example.org/u?t=T\n\nYou can also change them in Settings, Notifications.\n"},
 		KindOffsiteFailed: {"qinqin off-site backup failed", "The scheduled off-site backup of words.example.org failed.\n\nOpen Settings, Admin, Backup to see why and to start it again. Until a backup succeeds, the newest copy on the backup storage is older than planned.\n\nYou get this email because you are an administrator of words.example.org.\n"},
+		KindAnnouncement:  {"An announcement from words.example.org", "words.example.org has an announcement for you.\n\nMaintenance on Sunday\n\nThe server is down from 8 to 9.\nSee https://status.example.org\n\nOpen qinqin: https://words.example.org/reset#t=abc\n\nYou get this email because you have an account on words.example.org and an administrator sent this announcement by email.\n"},
 		KindEmailChanged:  {"Your qinqin email address was changed", "The email address of your words.example.org account was changed.\n\nFrom now on, password reset links and sign-in codes go to the new address. Reset links that were still open were cancelled.\n\nIf this was not you, someone with access to your session changed it: sign in, review Settings, Account, and ask your administrator for help if you cannot.\n"},
 	}
 	for _, k := range allKinds {
@@ -59,7 +61,7 @@ func TestMailCatalogue(t *testing.T) {
 	if err != nil || len(files) == 0 {
 		t.Fatalf("no catalogue files (%v)", err)
 	}
-	allowed := map[string]bool{"site": true, "link": true, "code": true, "minutes": true, "hours": true, "count": true, "lines": true, "unsubscribe": true}
+	allowed := map[string]bool{"site": true, "link": true, "code": true, "minutes": true, "hours": true, "count": true, "lines": true, "unsubscribe": true, "title": true, "text": true}
 	var en map[string]string
 	for _, f := range files {
 		raw, err := os.ReadFile(f)
@@ -100,7 +102,7 @@ func TestMailCatalogue(t *testing.T) {
 				if !allowed[a] {
 					t.Errorf("%s %s: argument %q", f, k, a)
 				}
-				if parts[2] == "subject" && (a == "code" || a == "link" || a == "unsubscribe" || a == "lines" || a == "count") {
+				if parts[2] == "subject" && (a == "code" || a == "link" || a == "unsubscribe" || a == "lines" || a == "count" || a == "title" || a == "text") {
 					t.Errorf("%s %s: %s in a subject", f, k, a)
 				}
 			}
