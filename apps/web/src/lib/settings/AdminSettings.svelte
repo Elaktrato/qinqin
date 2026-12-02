@@ -7,6 +7,7 @@
 	import GroupsAdmin from '$lib/admin/GroupsAdmin.svelte';
 	import AnnouncementsAdmin from '$lib/admin/AnnouncementsAdmin.svelte';
 	import HealthAdmin from '$lib/admin/HealthAdmin.svelte';
+	import InactivityAdmin from '$lib/admin/InactivityAdmin.svelte';
 	import InvitesAdmin from '$lib/admin/InvitesAdmin.svelte';
 	import SecurityAdmin from '$lib/admin/SecurityAdmin.svelte';
 	import StorageAdmin from '$lib/admin/StorageAdmin.svelte';
@@ -35,6 +36,8 @@
 	<InvitesAdmin />
 {:else if section === 'email'}
 	<EmailAdmin />
+{:else if section === 'inactivity'}
+	<InactivityAdmin />
 {:else if section === 'backup'}
 	<ServerBackup />
 	<OffsiteBackup />

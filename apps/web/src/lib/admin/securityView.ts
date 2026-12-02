@@ -82,7 +82,14 @@ const ACTION_TEXT: Record<string, MessageKey> = {
 	packs_reseeded: 'admin.audit.action.packsReseeded',
 	bulk_password_change_forced: 'admin.audit.action.bulkPasswordChangeForced',
 	bulk_signed_out: 'admin.audit.action.bulkSignedOut',
-	password_expired: 'admin.audit.action.passwordExpired'
+	password_expired: 'admin.audit.action.passwordExpired',
+	inactive_warned: 'admin.audit.action.inactiveWarned',
+	inactive_notified: 'admin.audit.action.inactiveNotified',
+	inactive_cleared: 'admin.audit.action.inactiveCleared',
+	inactive_disabled: 'admin.audit.action.inactiveDisabled',
+	inactive_deleted: 'admin.audit.action.inactiveDeleted',
+	inactivity_policy_changed: 'admin.audit.action.inactivityPolicyChanged',
+	inactivity_exempt_set: 'admin.audit.action.inactivityExemptSet'
 };
 
 /** The minimum lengths offered (12 to 128, #316), with the stored one even when it is not a usual step. */
