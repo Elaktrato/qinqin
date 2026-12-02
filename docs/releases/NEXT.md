@@ -78,6 +78,12 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   allow is enough unless another group denies; group admins can only turn things off for their group. The server
   enforces every permission (`403 permission_denied`); the app hides what is not allowed and says why. Every change
   is audited.
+- **Server dashboard** (#338, Settings → Admin → Dashboard, first in the list): totals for the whole server on one
+  page, each linking to its section: accounts and how many studied in the last 7 and 30 days, a chart of people who
+  studied, reviews, new accounts and journal entries per day over 30 or 90 days, storage, health check results,
+  maintenance mode, the inactive account rules, waiting emails, the last off-site backup and update, failures since
+  the server started (the same counters as `/metrics`), open reports, waiting sign-ups and the audit log per action.
+  Nothing on it names a person.
 - **User overview** (#315, Settings → Admin → Overview): per person, numbers only: days since they last studied,
   reviews in the last 7 and 30 days, storage used, groups, account state and sign-in state (second factors, live
   sessions, last sign-in, access tokens and their expiry); filter, sort, a 30-day chart per person and a CSV export.

@@ -4,6 +4,9 @@ qinqin can export [Prometheus](https://prometheus.io/) metrics: request rates, l
 in flight, sync rounds, sign-in failures and throttles, pack imports, server backups, the mail queue, AI calls,
 release checks, the database and WAL size, and the Go runtime. **Metrics are off by default.**
 
+Without Prometheus, Settings → Admin → Dashboard (#338) shows the main failure counters since the server started
+(mails, backups, sync, AI, update checks, refused sign-ins): the same numbers, read inside the server.
+
 ## Switching them on
 
 Metrics are served on a **separate listener**, never on the app's port: the address you put in front of qinqin (your
