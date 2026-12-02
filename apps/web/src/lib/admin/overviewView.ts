@@ -131,10 +131,10 @@ export function overviewCsv(users: readonly OverviewUser[]): string {
 	return lines.join('\r\n') + '\r\n';
 }
 
-/** csvFileName is the export's file name on the given day. */
+/** csvFileName is the export's file name on the person's local day (as the recovery codes' file). */
 export function csvFileName(now: Date): string {
-	const d = now.toISOString().slice(0, 10);
-	return `qinqin-users-${d}.csv`;
+	const p = (n: number) => String(n).padStart(2, '0');
+	return `qinqin-users-${now.getFullYear()}-${p(now.getMonth() + 1)}-${p(now.getDate())}.csv`;
 }
 
 /** allPages fetches every page of a paged answer (the export). */

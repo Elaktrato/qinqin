@@ -95,7 +95,7 @@ describe('the CSV export', () => {
 		expect(csvCell(true)).toBe('true');
 	});
 	it('names the file by day', () => {
-		expect(csvFileName(new Date('2026-12-02T23:00:00Z'))).toBe('qinqin-users-2026-12-02.csv');
+		expect(csvFileName(new Date(2026, 11, 2, 23))).toBe('qinqin-users-2026-12-02.csv');
 	});
 	it('walks every page', async () => {
 		const all = Array.from({ length: 450 }, (_, i) => i);
