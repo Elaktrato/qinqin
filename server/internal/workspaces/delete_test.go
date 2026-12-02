@@ -105,7 +105,10 @@ var childSeeds = map[string]string{
 	"journal_share_comments": `INSERT INTO journal_share_comments (share_id, user_id, kind, text, created_at, updated_at) VALUES ((SELECT id FROM journal_shares WHERE workspace_id = ?2), ?1, 'comment', 'x', 't', 't')`,
 	"journal_share_notices":  `INSERT INTO journal_share_notices (user_id, actor_id, share_id, what, created_at) VALUES (?1, ?1, (SELECT id FROM journal_shares WHERE workspace_id = ?2), 'comment', 't')`,
 	"library_bookmarks":      `INSERT INTO library_bookmarks (user_id, book_id, position, created_at) VALUES (?1, (SELECT id FROM library_books WHERE workspace_id = ?2), '0:0', 't')`,
-	"library_highlights":     `INSERT INTO library_highlights (user_id, book_id, chapter, paragraph, start_cp, end_cp, text, created_at, updated_at) VALUES (?1, (SELECT id FROM library_books WHERE workspace_id = ?2), 0, 0, 0, 1, 'x', 't', 't')`,
+	// #322: a share of the workspace's book and a reader's choice about it.
+	"library_shares":        `INSERT INTO library_shares (user_id, book_id, group_id, created_at) VALUES (?1, (SELECT id FROM library_books WHERE workspace_id = ?2), 1, 't')`,
+	"library_share_readers": `INSERT INTO library_share_readers (user_id, book_id, highlights, updated_at) VALUES (?1, (SELECT id FROM library_books WHERE workspace_id = ?2), 1, 't')`,
+	"library_highlights":    `INSERT INTO library_highlights (user_id, book_id, chapter, paragraph, start_cp, end_cp, text, created_at, updated_at) VALUES (?1, (SELECT id FROM library_books WHERE workspace_id = ?2), 0, 0, 0, 1, 'x', 't', 't')`,
 }
 
 // child is a table whose column points at the id of a workspace table.

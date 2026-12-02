@@ -91,6 +91,11 @@ type Book struct {
 type Store struct {
 	DB  *sql.DB
 	Dir string
+	// Linked resolves a linked book of userID (source SourceShared, #322)
+	// to the owner and id of the original whose text it reads, after the
+	// sharing access rule; ErrNotFound when userID may not read it. Nil:
+	// a linked book has no text.
+	Linked func(ctx context.Context, userID int64, b Book) (ownerID, bookID int64, err error)
 }
 
 const columns = `id, user_id, workspace_id, language, title, author, source, source_id,
@@ -260,9 +265,9 @@ func (s Store) HasSource(ctx context.Context, userID, workspaceID int64, source,
 // workspaces when workspaceID is 0, oldest first. Another user's
 // workspace lists nothing.
 func (s Store) List(ctx context.Context, userID, workspaceID int64) ([]Book, error) {
-	query, args := `SELECT `+columns+` FROM library_books WHERE user_id = ? ORDER BY id`, []any{userID}
+	query, args := `SELECT `+columns+` FROM library_books b WHERE user_id = ? AND `+liveSQL("b")+` ORDER BY id`, []any{userID}
 	if workspaceID != 0 {
-		query = `SELECT ` + columns + ` FROM library_books WHERE user_id = ? AND workspace_id = ? ORDER BY id`
+		query = `SELECT ` + columns + ` FROM library_books b WHERE user_id = ? AND workspace_id = ? AND ` + liveSQL("b") + ` ORDER BY id`
 		args = append(args, workspaceID)
 	}
 	rows, err := s.DB.QueryContext(ctx, query, args...)
@@ -287,7 +292,7 @@ func (s Store) List(ctx context.Context, userID, workspaceID int64) ([]Book, err
 // Get returns one of the user's books, or ErrNotFound.
 func (s Store) Get(ctx context.Context, userID, id int64) (Book, error) {
 	b, err := scan(s.DB.QueryRowContext(ctx,
-		`SELECT `+columns+` FROM library_books WHERE user_id = ? AND id = ?`, userID, id))
+		`SELECT `+columns+` FROM library_books b WHERE user_id = ? AND id = ? AND `+liveSQL("b"), userID, id))
 	if errors.Is(err, sql.ErrNoRows) {
 		return Book{}, ErrNotFound
 	}
@@ -307,7 +312,16 @@ func (s Store) Chapter(ctx context.Context, userID, id int64, n int) (Chapter, e
 	if n < 0 || n >= b.ChapterCount {
 		return Chapter{}, ErrNotFound
 	}
-	data, err := os.ReadFile(s.path(userID, id))
+	owner, content := userID, id
+	if b.Source == SourceShared {
+		if s.Linked == nil {
+			return Chapter{}, ErrNotFound
+		}
+		if owner, content, err = s.Linked(ctx, userID, b); err != nil {
+			return Chapter{}, err
+		}
+	}
+	data, err := os.ReadFile(s.path(owner, content))
 	if err != nil {
 		return Chapter{}, fmt.Errorf("library: read book %d: %w", id, err)
 	}
@@ -363,6 +377,9 @@ func (s Store) Delete(ctx context.Context, userID, id int64) error {
 			return fmt.Errorf("library: delete %s %d: %w", c.name, id, err)
 		}
 	}
+	if err := forgetShares(ctx, tx, book, userID, id); err != nil {
+		return fmt.Errorf("library: delete %d: %w", id, err)
+	}
 	if err := logDeletions(ctx, tx, "books", `SELECT user_id, workspace_id, id FROM library_books WHERE user_id = ?1 AND id = ?2`, userID, id); err != nil {
 		return fmt.Errorf("library: delete %d: %w", id, err)
 	}
@@ -408,6 +425,9 @@ func DeleteWorkspaceBooks(ctx context.Context, tx *sql.Tx, userID, workspaceID i
 			`DELETE FROM `+c.table+` WHERE book_id IN (`+books+`)`, userID, workspaceID); err != nil {
 			return nil, fmt.Errorf("library: delete workspace %d %s: %w", workspaceID, c.table, err)
 		}
+	}
+	if err := forgetShares(ctx, tx, books, userID, workspaceID); err != nil {
+		return nil, fmt.Errorf("library: delete workspace %d shares: %w", workspaceID, err)
 	}
 	if err := logDeletions(ctx, tx, "books", `SELECT ?1, ?2, id FROM library_books WHERE user_id = ?1 AND workspace_id = ?2`, userID, workspaceID); err != nil {
 		return nil, fmt.Errorf("library: delete workspace %d books: %w", workspaceID, err)

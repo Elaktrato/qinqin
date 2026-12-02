@@ -35,13 +35,16 @@ const (
 	// ShareJournal gates journal sharing (#59): sharing one's entries and
 	// reading, commenting and correcting what others shared.
 	ShareJournal Key = "shareJournal"
+	// ShareTexts gates the shared reading library (#322): sharing one's books
+	// with groups and reading what others shared.
+	ShareTexts Key = "shareTexts"
 )
 
-var keys = []Key{UploadTexts, AIOwnKey, ChangeLanguage, ChangeTheme, ImportDictionaries, Social, DirectContact, ShareJournal}
+var keys = []Key{UploadTexts, AIOwnKey, ChangeLanguage, ChangeTheme, ImportDictionaries, Social, DirectContact, ShareJournal, ShareTexts}
 
-// reserved names belong to features still to come (#142, the shared
-// library); they are refused until their issue adds them.
-var reserved = []Key{"publishDecks", "shareTexts"}
+// reserved names belong to features still to come (#142); they are
+// refused until their issue adds them.
+var reserved = []Key{"publishDecks"}
 
 // Keys returns the shipped keys in display order.
 func Keys() []Key { return slices.Clone(keys) }

@@ -98,10 +98,23 @@
     "POST /api/journal/shared/notices/seen"
    ],
    "parts": ["a person whose shareJournal is denied is out of reach in journal sharing: their shares are not listed, their comments and notices are left out, and they cannot be chosen (journal-sharing/README.md)"]
+  },
+  {
+   "key": "shareTexts",
+   "default": true,
+   "routes": [
+    "GET /api/library/books/{id}/share",
+    "PUT /api/library/books/{id}/share",
+    "DELETE /api/library/books/{id}/share",
+    "GET /api/library/shared",
+    "POST /api/library/shared/{id}/open",
+    "GET /api/library/books/{id}/shared-highlights",
+    "PUT /api/library/books/{id}/shared-highlights"
+   ],
+   "parts": ["a person whose shareTexts is denied is out of reach in the shared library: their shared books are not listed, their highlights are left out, and the books others shared do not open for them, also through the reader's own routes (library-sharing/README.md)"]
   }
  ],
  "reserved": [
-  {"key": "publishDecks", "issue": 142, "what": "publish shared decks"},
-  {"key": "shareTexts", "issue": 142, "what": "share books and texts in the shared reading library"}
+  {"key": "publishDecks", "issue": 142, "what": "publish shared decks"}
  ]
 }
