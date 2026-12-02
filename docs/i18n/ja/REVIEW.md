@@ -764,6 +764,26 @@ decisions):
 - Glossary gap noted by B: no term for "grammar point"; この文法 in prose here (not added to the glossary in this
   issue).
 
+## Password policy and bulk account actions (2026-12-02, #316)
+
+The new keys `account.password.*` (the rule checklist), `apiError.weakPassword*`, `apiError.invalidSelection`,
+`admin.security.passwords*`, `admin.bulk.*`, three audit lines, two `admin.users.select*` labels and the three
+notification mails, read by two native-Japanese teacher agents (A, B) with the screens described and the glossary.
+Applied (builder's decisions):
+
+- Both agreed: sign-in sessions are ログインセッション (`preview.sessions`, `done.sessions`, `everyone.text`); 有効期間 /
+  無期限 for the maximum age (the options are durations); `fixed` as three parallel conditions with ・; the bulk audit
+  lines without 複数の: 「パスワードの変更を一括で義務付けました」「ユーザーを一括でログアウトさせました」(A's 一括で);
+  `passwordExpired` 「パスワードの有効期限切れにより、変更を求められました」 (no double が); `selected.open` 「選択した#人への
+  操作…」; `tokenLine` with its subject 「対象のユーザーには…」; `includesSelf` without あなた and 「この端末」 for "here";
+  `passkeys` with the subject 「パスキーでログインしたユーザーは」; `done` with short labels (no doubled nouns; 対象 for
+  English "affected"); `emailsQueued` 「メール#通を順次送信します。」; the mails without あなた and in mail register
+  (〜していただきます, ご利用いただく; B's wording).
+- One reviewer, taken: the checklist lines as predicates 「数字を含む」… (B, parallel to 「ユーザー名と異なる」); 満たしている：/
+  まだ満たしていない： (B; 達成 is the milestone word); `invalidSelection` (B); `hint` of the settings (B);
+  `everyone.text` 「セキュリティ上の問題が起きたときに使います」 (B; 緊急時 too vague); `preview.line` with the sessions in
+  brackets (B); `notify` 「メールアドレス確認済みの#人に…」 (B); `weakPasswordCommon` as a refusal (A) with 設定 (B).
+- Not taken: A's `weakPassword` 「このパスワードはパスワードの条件を…」 (doubles パスワード).
 ## Access token expiry (2026-12-01, #328)
 
 Two new keys (`settings.tokens.expiringSoon`, `settings.tokens.renewSoon`) and one changed
@@ -817,5 +837,13 @@ decisions):
   「どのグループにも参加していない」 (R2).
 - Not applied: R1's 「AI機能（自分のAIキー）」 (R2's noun phrase matches the other names' 〜の変更 form).
 - Glossary: a section "Permissions per group (#319)".
+
+## Optional common-password list and group bulk action (2026-12-02, #316 after the owner's decision)
+
+Five keys (`admin.security.passwords.fixed`, `.commonOn`, `.commonOff`, `admin.bulk.group.open`,
+`admin.bulk.dialog.titleGroup`), two reviewers (A, B). Both: `commonOn` ties the count to the passwords
+(「パスワード#件のリスト」, B) since 「#件のリスト」 reads as "# lists"; `commonOff` uses the glossary's サーバー管理者 and drops
+「この条件」 (no rule is shown in that state; B's wording). Not taken: B's 英大文字・英小文字 in `fixed`, because the
+checklist lines already reviewed use 大文字・小文字.
 
 ## Registration approval (2026-12-02, #321)

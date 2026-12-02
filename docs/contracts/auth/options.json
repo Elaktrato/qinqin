@@ -1,23 +1,23 @@
 {
-  "_doc": "GET /api/auth/options is public and never cached. Read it before showing sign-in or register. registration is closed | invite | approval | open (approval: #321, registrations.json; show the form and say that an administrator approves new accounts). passwordReset, emailCodeLogin and mfaEnforced are the EFFECTIVE values: false while no mail server is configured. totpAvailable is false when the server has no usable QINQIN_SECRET: hide the authenticator option and say why. passkeys (#156) is true when the server has a public HTTPS address (QINQIN_PUBLIC_URL or the email settings' public address) to bind passkeys to; show the passkey sign-in only then and only where the browser has WebAuthn (window.PublicKeyCredential).",
+  "_doc": "GET /api/auth/options is public and never cached. Read it before showing sign-in or register. registration is closed | invite | approval | open (approval: #321, registrations.json; show the form and say that an administrator approves new accounts). passwordReset, emailCodeLogin and mfaEnforced are the EFFECTIVE values: false while no mail server is configured. totpAvailable is false when the server has no usable QINQIN_SECRET: hide the authenticator option and say why. passkeys (#156) is true when the server has a public HTTPS address (QINQIN_PUBLIC_URL or the email settings' public address) to bind passkeys to; show the passkey sign-in only then and only where the browser has WebAuthn (window.PublicKeyCredential). passwordPolicy (#316) is the password policy a form shows before submit (password-policy.json); notCommon is true only while the administrator has installed a common-password list; passwordMinLength repeats its minLength for older clients.",
   "closed": {
     "request": {"method": "GET", "path": "/api/auth/options"},
     "status": 200,
-    "body": {"registration": "closed", "emailPolicy": "off", "passwordReset": false, "emailCodeLogin": false, "passwordMinLength": 10, "totpAvailable": false, "mfaEnforced": false, "passkeys": false}
+    "body": {"registration": "closed", "emailPolicy": "off", "passwordReset": false, "emailCodeLogin": false, "passwordMinLength": 12, "passwordPolicy": {"minLength": 12, "maxLength": 256, "digit": true, "upper": true, "lower": true, "special": true, "notUsername": true, "notCommon": false}, "totpAvailable": false, "mfaEnforced": false, "passkeys": false}
   },
   "invite": {
     "request": {"method": "GET", "path": "/api/auth/options"},
     "status": 200,
-    "body": {"registration": "invite", "emailPolicy": "optional", "passwordReset": false, "emailCodeLogin": false, "passwordMinLength": 10, "totpAvailable": false, "mfaEnforced": false, "passkeys": false}
+    "body": {"registration": "invite", "emailPolicy": "optional", "passwordReset": false, "emailCodeLogin": false, "passwordMinLength": 12, "passwordPolicy": {"minLength": 12, "maxLength": 256, "digit": true, "upper": true, "lower": true, "special": true, "notUsername": true, "notCommon": false}, "totpAvailable": false, "mfaEnforced": false, "passkeys": false}
   },
   "approval": {
     "request": {"method": "GET", "path": "/api/auth/options"},
     "status": 200,
-    "body": {"registration": "approval", "emailPolicy": "optional", "passwordReset": false, "emailCodeLogin": false, "passwordMinLength": 10, "totpAvailable": false, "mfaEnforced": false, "passkeys": false}
+    "body": {"registration": "approval", "emailPolicy": "optional", "passwordReset": false, "emailCodeLogin": false, "passwordMinLength": 12, "passwordPolicy": {"minLength": 12, "maxLength": 256, "digit": true, "upper": true, "lower": true, "special": true, "notUsername": true, "notCommon": false}, "totpAvailable": false, "mfaEnforced": false, "passkeys": false}
   },
   "open": {
     "request": {"method": "GET", "path": "/api/auth/options"},
     "status": 200,
-    "body": {"registration": "open", "emailPolicy": "required", "passwordReset": false, "emailCodeLogin": false, "passwordMinLength": 10, "totpAvailable": false, "mfaEnforced": false, "passkeys": false}
+    "body": {"registration": "open", "emailPolicy": "required", "passwordReset": false, "emailCodeLogin": false, "passwordMinLength": 12, "passwordPolicy": {"minLength": 12, "maxLength": 256, "digit": true, "upper": true, "lower": true, "special": true, "notUsername": true, "notCommon": false}, "totpAvailable": false, "mfaEnforced": false, "passkeys": false}
   }
 }

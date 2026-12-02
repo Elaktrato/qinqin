@@ -398,7 +398,7 @@ func (w *world) user(name string) int64 {
 	if id, ok := w.users[name]; ok {
 		return id
 	}
-	u, err := auth.CreateUser(context.Background(), w.db, name, "secret-pass-"+name, false)
+	u, err := auth.CreateUser(context.Background(), w.db, name, "Secret-pass-1-"+name, false)
 	if err != nil {
 		w.t.Fatal(err)
 	}

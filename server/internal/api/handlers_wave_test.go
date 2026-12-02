@@ -12,7 +12,7 @@ func waveEnv(t *testing.T) (*mailEnv, string, string) {
 	setAuthSetting(t, e.db, "email_policy", "optional")
 	bob := registerUser(t, e.ts.URL, "bobby", e.owner)
 	e.db.Exec(`UPDATE users SET email = 'bobby@example.org', email_norm = 'bobby@example.org', email_verified_at = 't' WHERE username = 'bobby'`)
-	secret, _ := e.enrolTOTP(t, bob, "secret-pass-bobby")
+	secret, _ := e.enrolTOTP(t, bob, "Secret-pass-1-bobby")
 	e.db.Exec(`UPDATE users SET mfa_email = 1 WHERE username = 'bobby'`)
 	e.clk.advance(30 * time.Second)
 	return e, bob, secret
@@ -38,7 +38,7 @@ func TestResetByMailNeverOffersTheEmailMethod(t *testing.T) {
 	m := e.waitMails(t, 1)[0]
 	tok := resetLink.FindStringSubmatch(m.Body)[1]
 	var body map[string]any
-	r := doJSON(t, "POST", e.ts.URL, "/api/auth/reset", "", map[string]any{"token": tok, "password": "a-brand-new-password"})
+	r := doJSON(t, "POST", e.ts.URL, "/api/auth/reset", "", map[string]any{"token": tok, "password": "A-brand-new-password1"})
 	decodeJSON(t, r, &body)
 	if body["status"] != "mfa_required" || hasMethod(body, "email") || body["emailHint"] != nil {
 		t.Fatalf("reset answer = %v", body)
@@ -83,7 +83,7 @@ func TestChallengeRefusesAMethodItWasNotIssuedWith(t *testing.T) {
 	setAuthSetting(t, e.db, "email_policy", "optional")
 	registerUser(t, e.ts.URL, "bobby", e.owner)
 	e.db.Exec(`UPDATE users SET email = 'bobby@example.org', email_norm = 'bobby@example.org', email_verified_at = 't' WHERE username = 'bobby'`)
-	secret, _ := e.enrolTOTP(t, login(t, e.ts.URL, "bobby"), "secret-pass-bobby")
+	secret, _ := e.enrolTOTP(t, login(t, e.ts.URL, "bobby"), "Secret-pass-1-bobby")
 	e.clk.advance(30 * time.Second)
 	_, body := e.loginAs(t, "bobby") // totp only: email method off
 	if hasMethod(body, "email") {
@@ -232,11 +232,11 @@ func TestEmailOnlySecondStepFailsClosedWithoutMail(t *testing.T) {
 // Fix 7.
 func TestChangingTheEmailNeedsTheAuthenticatorDropsResetLinksAndNotifiesTheOldAddress(t *testing.T) {
 	e, bob, secret := waveEnv(t)
-	issue := doJSON(t, "POST", e.ts.URL, "/api/admin/users/"+userIDOf(t, e, "bobby")+"/reset-link", e.owner, map[string]any{"currentPassword": "secret-pass-owner"})
+	issue := doJSON(t, "POST", e.ts.URL, "/api/admin/users/"+userIDOf(t, e, "bobby")+"/reset-link", e.owner, map[string]any{"currentPassword": "Secret-pass-1-owner"})
 	var link struct{ Path string }
 	decodeJSON(t, issue, &link)
 	tok := strings.TrimPrefix(link.Path, "/reset#t=")
-	body := map[string]any{"email": "new@example.org", "currentPassword": "secret-pass-bobby"}
+	body := map[string]any{"email": "new@example.org", "currentPassword": "Secret-pass-1-bobby"}
 	var eb errBody
 	r := doJSON(t, "PUT", e.ts.URL, "/api/account/email", bob, body)
 	decodeJSON(t, r, &eb)
@@ -283,7 +283,7 @@ func TestMailTriggeringRequestsHaveAPerClientCap(t *testing.T) {
 // Fix 9.
 func TestAnonymousResetRequestDoesNotRevokeAnAdminLink(t *testing.T) {
 	e, _, _ := waveEnv(t)
-	issue := doJSON(t, "POST", e.ts.URL, "/api/admin/users/"+userIDOf(t, e, "bobby")+"/reset-link", e.owner, map[string]any{"currentPassword": "secret-pass-owner"})
+	issue := doJSON(t, "POST", e.ts.URL, "/api/admin/users/"+userIDOf(t, e, "bobby")+"/reset-link", e.owner, map[string]any{"currentPassword": "Secret-pass-1-owner"})
 	var link struct{ Path string }
 	decodeJSON(t, issue, &link)
 	tok := strings.TrimPrefix(link.Path, "/reset#t=")

@@ -15,7 +15,7 @@ type resetIssued struct {
 func issueReset(t *testing.T, url, adminTok string, id int64, body map[string]any) (int, resetIssued, string) {
 	t.Helper()
 	if _, ok := body["currentPassword"]; !ok {
-		body["currentPassword"] = "secret-pass-owner" // the acting admin re-enters their password
+		body["currentPassword"] = "Secret-pass-1-owner" // the acting admin re-enters their password
 	}
 	resp := doJSON(t, "POST", url, "/api/admin/users/"+itoa(id)+"/reset-link", adminTok, body)
 	var out resetIssued
@@ -80,7 +80,7 @@ func TestAdminResetLinkFlow(t *testing.T) {
 		Status string `json:"status"`
 		Token  string `json:"token"`
 	}
-	resp = doJSON(t, "POST", ts.URL, "/api/auth/reset", "", map[string]any{"token": tok2, "password": "brand-new-password"})
+	resp = doJSON(t, "POST", ts.URL, "/api/auth/reset", "", map[string]any{"token": tok2, "password": "Brand-new-password1"})
 	decodeJSON(t, resp, &out)
 	if resp.StatusCode != 200 || out.Status != "ok" || out.Token == "" {
 		t.Fatalf("use = %d %+v", resp.StatusCode, out)
@@ -93,10 +93,10 @@ func TestAdminResetLinkFlow(t *testing.T) {
 	if r := doJSON(t, "GET", ts.URL, "/api/auth/me", out.Token, nil); r.StatusCode != 200 {
 		t.Errorf("new session = %d", r.StatusCode)
 	}
-	if st, _ := loginRaw(t, ts.URL, "bobby", "brand-new-password"); st != 200 {
+	if st, _ := loginRaw(t, ts.URL, "bobby", "Brand-new-password1"); st != 200 {
 		t.Errorf("login with the new password = %d", st)
 	}
-	if r := doJSON(t, "POST", ts.URL, "/api/auth/reset", "", map[string]any{"token": tok2, "password": "another-new-password"}); r.StatusCode != 400 {
+	if r := doJSON(t, "POST", ts.URL, "/api/auth/reset", "", map[string]any{"token": tok2, "password": "Another-new-password1"}); r.StatusCode != 400 {
 		t.Errorf("second use = %d, want 400", r.StatusCode)
 	}
 	var must bool
@@ -144,7 +144,7 @@ func TestResetTokenAnswersAreIdentical(t *testing.T) {
 	var first string
 	for i, tok := range []string{"unknown-token-value", expired, used, disabled} {
 		for _, path := range []string{"/api/auth/reset/check", "/api/auth/reset"} {
-			resp := doJSON(t, "POST", ts.URL, path, "", map[string]any{"token": tok, "password": "brand-new-password"})
+			resp := doJSON(t, "POST", ts.URL, path, "", map[string]any{"token": tok, "password": "Brand-new-password1"})
 			b := new(strings.Builder)
 			var e errBody
 			decodeJSON(t, resp, &e)
@@ -174,7 +174,7 @@ func TestResetConcurrentUsesOneWinner(t *testing.T) {
 		wg.Add(1)
 		go func() {
 			defer wg.Done()
-			r := doJSON(t, "POST", ts.URL, "/api/auth/reset", "", map[string]any{"token": tok, "password": "concurrent-pass-" + string(rune('a'+i))})
+			r := doJSON(t, "POST", ts.URL, "/api/auth/reset", "", map[string]any{"token": tok, "password": "Concurrent-pass-1-" + string(rune('a'+i))})
 			mu.Lock()
 			got[r.StatusCode]++
 			mu.Unlock()
@@ -189,10 +189,10 @@ func TestResetConcurrentUsesOneWinner(t *testing.T) {
 func TestResetUseClearsForcedChange(t *testing.T) {
 	ts, sqlDB := newLooseServer(t)
 	owner := registerUser(t, ts.URL, "owner", "")
-	doJSON(t, "POST", ts.URL, "/api/admin/users", owner, map[string]any{"username": "carla", "password": "temp-password-1"})
+	doJSON(t, "POST", ts.URL, "/api/admin/users", owner, map[string]any{"username": "carla", "password": "Temp-password-1"})
 	_, l, _ := issueReset(t, ts.URL, owner, userID(t, sqlDB, "carla"), map[string]any{})
 	var out struct{ Token string }
-	decodeJSON(t, doJSON(t, "POST", ts.URL, "/api/auth/reset", "", map[string]any{"token": tokenOf(l.Path), "password": "carla-new-password"}), &out)
+	decodeJSON(t, doJSON(t, "POST", ts.URL, "/api/auth/reset", "", map[string]any{"token": tokenOf(l.Path), "password": "Carla-new-password1"}), &out)
 	if r := doJSON(t, "GET", ts.URL, "/api/workspaces", out.Token, nil); r.StatusCode != 200 {
 		t.Errorf("session after reset is still restricted: %d", r.StatusCode)
 	}

@@ -83,7 +83,11 @@ func bootstrapAdminFromEnv(ctx context.Context, sqlDB *sql.DB, getenv func(strin
 	if generated {
 		password = generatePassword()
 	}
-	if err := auth.CheckPassword(name, password); err != nil {
+	common, err := auth.CommonPasswordsFromEnv(getenv)
+	if err != nil {
+		return err
+	}
+	if err := auth.CheckNewPassword(ctx, sqlDB, common, name, password); err != nil {
 		return fmt.Errorf("QINQIN_BOOTSTRAP_PASSWORD: %s", reasonOr(err))
 	}
 	if _, err := bootstrapAdmin(ctx, sqlDB, name, password); err != nil {
@@ -99,13 +103,22 @@ func bootstrapAdminFromEnv(ctx context.Context, sqlDB *sql.DB, getenv func(strin
 	return nil
 }
 
-// generatePassword returns 20 random URL-safe characters (120 bits).
+// generatePassword returns four groups of five random URL-safe characters
+// joined by hyphens (120 random bits), drawn again until it meets the
+// password policy's character rules (#316: a digit, both cases; the hyphens
+// are the special character).
 func generatePassword() string {
-	b := make([]byte, 15)
-	if _, err := rand.Read(b); err != nil {
-		panic("bootstrap: crypto/rand read: " + err.Error())
+	for {
+		b := make([]byte, 15)
+		if _, err := rand.Read(b); err != nil {
+			panic("bootstrap: crypto/rand read: " + err.Error())
+		}
+		s := base64.RawURLEncoding.EncodeToString(b)
+		pw := s[0:5] + "-" + s[5:10] + "-" + s[10:15] + "-" + s[15:20]
+		if len(auth.DefaultPasswordPolicy().Failed("", pw)) == 0 {
+			return pw
+		}
 	}
-	return base64.RawURLEncoding.EncodeToString(b)
 }
 
 func reasonOr(err error) string {

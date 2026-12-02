@@ -30,6 +30,8 @@ func TestAdminReauthRulesMatchTheContract(t *testing.T) {
 				EmailPolicy    string `json:"emailPolicy"`
 				MFAEnforced    bool   `json:"mfaEnforced"`
 				EmailCodeLogin bool   `json:"emailCodeLogin"`
+				MinLength      int    `json:"passwordMinLength"`
+				MaxAgeDays     int    `json:"passwordMaxAgeDays"`
 			}
 			Patch  json.RawMessage
 			Reauth bool
@@ -63,12 +65,16 @@ func TestAdminReauthRulesMatchTheContract(t *testing.T) {
 			MFAEnforced    *bool   `json:"mfaEnforced"`
 			EmailCodeLogin *bool   `json:"emailCodeLogin"`
 			SignOutOthers  bool    `json:"signOutOthers"`
+			MinLength      *int    `json:"passwordMinLength"`
+			MaxAgeDays     *int    `json:"passwordMaxAgeDays"`
 		}
 		if err := json.Unmarshal(c.Patch, &p); err != nil {
 			t.Fatal(err)
 		}
-		cur := auth.Settings{Registration: c.Current.Registration, EmailPolicy: c.Current.EmailPolicy, MFAEnforced: c.Current.MFAEnforced, EmailCodeLogin: c.Current.EmailCodeLogin}
-		sp := auth.SettingsPatch{Registration: p.Registration, EmailPolicy: p.EmailPolicy, MFAEnforced: p.MFAEnforced, EmailCodeLogin: p.EmailCodeLogin}
+		cur := auth.Settings{Registration: c.Current.Registration, EmailPolicy: c.Current.EmailPolicy, MFAEnforced: c.Current.MFAEnforced, EmailCodeLogin: c.Current.EmailCodeLogin,
+			Password: auth.PasswordPolicy{MinLength: c.Current.MinLength, MaxAgeDays: c.Current.MaxAgeDays}}
+		sp := auth.SettingsPatch{Registration: p.Registration, EmailPolicy: p.EmailPolicy, MFAEnforced: p.MFAEnforced, EmailCodeLogin: p.EmailCodeLogin,
+			PasswordMinLength: p.MinLength, PasswordMaxAgeDays: p.MaxAgeDays}
 		if got := settingsPatchNeedsReauth(cur, sp, p.SignOutOthers); got != c.Reauth {
 			t.Errorf("authSettings %q: reauth %v, fixture says %v", c.Name, got, c.Reauth)
 		}

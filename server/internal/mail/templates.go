@@ -31,6 +31,14 @@ const (
 	KindRegistrationWaiting  Kind = "registration_waiting"
 	KindRegistrationApproved Kind = "registration_approved"
 	KindRegistrationDenied   Kind = "registration_denied"
+	// An administrator required a new password at the next sign-in, or
+	// signed the person out everywhere (#316, bulk actions).
+	KindPasswordChangeRequired Kind = "password_change_required"
+	KindSignedOut              Kind = "signed_out"
+	KindSignedOutTokens        Kind = "signed_out_tokens" // signed out, and the access tokens revoked
+	// KindAnnouncement is an administrator's announcement sent by email
+	// (#320): the subject names only the site, the body carries the text.
+	KindAnnouncement Kind = "announcement"
 )
 
 // The mail catalogue (docs/contracts/i18n/): one flat JSON file per
@@ -114,10 +122,14 @@ type TemplateData struct {
 	// mail (#321); it reaches the body through the mail.registrationNote
 	// line, and only when it is not empty.
 	Message string
+
+	// An announcement (#320): its title and plain text, in the body only.
+	Title string
+	Text  string
 }
 
 func (d TemplateData) args() map[string]any {
-	return map[string]any{"site": d.Site, "link": d.Link, "code": d.Code, "minutes": d.Minutes, "hours": d.Hours, "lines": d.Lines, "unsubscribe": d.Unsubscribe, "note": ""}
+	return map[string]any{"site": d.Site, "link": d.Link, "code": d.Code, "minutes": d.Minutes, "hours": d.Hours, "lines": d.Lines, "unsubscribe": d.Unsubscribe, "title": d.Title, "text": d.Text, "note": ""}
 }
 
 // noteKey is the line that carries an administrator's message (#321).

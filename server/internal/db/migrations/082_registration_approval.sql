@@ -2,7 +2,8 @@
 --
 -- auth_settings gains the mode 'approval': anyone may ask for an account and
 -- an administrator approves it first. SQLite cannot change a CHECK, so the
--- one-row table is rebuilt (create, copy, drop, rename; 032's pattern).
+-- one-row table is rebuilt (create, copy, drop, rename; 032's pattern), keeping
+-- every column, #316's password policy (080) included.
 --
 -- registration_requests: the waiting sign-ups. A request is NOT an account:
 -- no users row exists until an administrator approves it, so no session,
@@ -24,10 +25,17 @@ CREATE TABLE auth_settings_new (
     mfa_enforced INTEGER NOT NULL DEFAULT 0,
     email_code_login INTEGER NOT NULL DEFAULT 0,
     updated_at TEXT NOT NULL,
-    updated_by INTEGER
+    updated_by INTEGER,
+    -- #316 (migration 080): the password policy's adjustable part.
+    password_min_length INTEGER NOT NULL DEFAULT 12
+        CHECK (password_min_length BETWEEN 12 AND 128),
+    password_max_age_days INTEGER NOT NULL DEFAULT 0
+        CHECK (password_max_age_days BETWEEN 0 AND 3650)
 );
-INSERT INTO auth_settings_new (id, registration, email_policy, mfa_enforced, email_code_login, updated_at, updated_by)
-SELECT id, registration, email_policy, mfa_enforced, email_code_login, updated_at, updated_by FROM auth_settings;
+INSERT INTO auth_settings_new (id, registration, email_policy, mfa_enforced, email_code_login, updated_at, updated_by,
+    password_min_length, password_max_age_days)
+SELECT id, registration, email_policy, mfa_enforced, email_code_login, updated_at, updated_by,
+    password_min_length, password_max_age_days FROM auth_settings;
 DROP TABLE auth_settings;
 ALTER TABLE auth_settings_new RENAME TO auth_settings;
 

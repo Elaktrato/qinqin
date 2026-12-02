@@ -96,8 +96,8 @@ func TestBootstrapAdminByDefault(t *testing.T) {
 		t.Errorf("user = %q admin=%t mustChange=%t; want admin, an administrator who must change the password", name, admin, mustChange)
 	}
 	pws := e.log.passwords()
-	if len(pws) != 1 || len(pws[0]) != 20 {
-		t.Fatalf("logs = %q; want exactly one initial-password line with 20 characters", e.log.logs)
+	if len(pws) != 1 || len(pws[0]) != 23 {
+		t.Fatalf("logs = %q; want exactly one initial-password line with 23 characters", e.log.logs)
 	}
 	pw := pws[0]
 	if strings.Count(e.log.all(), pw) != 1 {
@@ -106,7 +106,7 @@ func TestBootstrapAdminByDefault(t *testing.T) {
 	if !auth.Verify(hash, pw) {
 		t.Error("the logged password does not sign the admin in")
 	}
-	if err := auth.CheckPassword("admin", pw); err != nil {
+	if err := auth.DefaultPasswordPolicy().Check("admin", pw); err != nil {
 		t.Errorf("generated password fails the policy: %v", err)
 	}
 	for _, r := range pw {
@@ -157,7 +157,7 @@ func TestBootstrapAdminNamed(t *testing.T) {
 
 func TestBootstrapAdminSuppliedPasswordNeverLogged(t *testing.T) {
 	e := newBootstrapEnv(t)
-	const pw = "placeholder-pass-77"
+	const pw = "Placeholder-pass-77"
 	if err := e.run(map[string]string{"QINQIN_BOOTSTRAP_PASSWORD": pw}); err != nil {
 		t.Fatal(err)
 	}
@@ -176,7 +176,7 @@ func TestBootstrapAdminOff(t *testing.T) {
 	for _, v := range []string{"off", " OFF ", "Off"} {
 		t.Run(v, func(t *testing.T) {
 			e := newBootstrapEnv(t)
-			const pw = "placeholder-pass-77"
+			const pw = "Placeholder-pass-77"
 			if err := e.run(map[string]string{"QINQIN_BOOTSTRAP_ADMIN": v, "QINQIN_BOOTSTRAP_PASSWORD": pw}); err != nil {
 				t.Fatal(err)
 			}
@@ -200,7 +200,7 @@ func TestBootstrapAdminOffWithUsersIsSilent(t *testing.T) {
 	if _, err := auth.CreateUser(context.Background(), e.db, "owner", "owner-pass-123", true); err != nil {
 		t.Fatal(err)
 	}
-	if err := e.run(map[string]string{"QINQIN_BOOTSTRAP_ADMIN": "off", "QINQIN_BOOTSTRAP_PASSWORD": "placeholder-pass-77"}); err != nil {
+	if err := e.run(map[string]string{"QINQIN_BOOTSTRAP_ADMIN": "off", "QINQIN_BOOTSTRAP_PASSWORD": "Placeholder-pass-77"}); err != nil {
 		t.Fatal(err)
 	}
 	if len(e.log.logs) != 0 {
@@ -346,7 +346,7 @@ func TestBootstrapWarnsWhenNoActiveAdmin(t *testing.T) {
 		},
 	} {
 		t.Run(name, func(t *testing.T) {
-			for _, env := range []map[string]string{nil, {"QINQIN_BOOTSTRAP_ADMIN": "off", "QINQIN_BOOTSTRAP_PASSWORD": "placeholder-pass-77"}} {
+			for _, env := range []map[string]string{nil, {"QINQIN_BOOTSTRAP_ADMIN": "off", "QINQIN_BOOTSTRAP_PASSWORD": "Placeholder-pass-77"}} {
 				e := newBootstrapEnv(t)
 				setup(t, e.db)
 				if err := e.run(env); err != nil {
@@ -357,7 +357,7 @@ func TestBootstrapWarnsWhenNoActiveAdmin(t *testing.T) {
 					!strings.Contains(all, "adduser --admin") {
 					t.Errorf("env %v: logs = %q; want one line naming recover --admin and adduser --admin", env, e.log.logs)
 				}
-				if strings.Contains(all, "placeholder-pass-77") || len(e.log.passwords()) != 0 || e.count(t) != 1 {
+				if strings.Contains(all, "Placeholder-pass-77") || len(e.log.passwords()) != 0 || e.count(t) != 1 {
 					t.Errorf("env %v: logs = %q, users = %d; want no password and nothing created", env, e.log.logs, e.count(t))
 				}
 			}

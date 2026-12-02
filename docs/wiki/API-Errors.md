@@ -54,6 +54,7 @@ Every error body is JSON `{"error": code, "message": "English sentence"}`. Branc
 | `last_admin` | 409 | The change would leave the instance without an active administrator. |
 | `group_name_taken` | 409 | Another group already has this name (names compare case-folded, #313). |
 | `group_locked` | 409 | A member tried to leave a locked group (#313); a group admin unlocks it or removes them. |
+| `announcement_limit` | 409 | Announcements (#320): the server keeps 200 announcements and each group 50; delete old ones first. |
 | `last_group_admin` | 409 | The group's last group admin tried to leave (#313); the server admin names another group admin first. |
 | `permission_denied` | 403 | The caller's groups do not allow this (#319, group-permissions/keys.json): a group denies the permission, or no group allows it and the server default is off. The body carries permission (the key). Answered before the body is read on a wholly gated route; anonymous callers still get unauthorized. |
 | `self_target` | 409 | An administrator tried to disable or delete their own account, or reset their own two-step sign-in, through the admin routes (Settings, Account does these). |
@@ -95,7 +96,8 @@ Every error body is JSON `{"error": code, "message": "English sentence"}`. Branc
 | `not_found` | 404 | No such object (or it belongs to someone else), or no such API path. |
 | `username_taken` | 409 | The username exists (compared case-insensitively). |
 | `too_large` | 413 | Request body above the route's cap. |
-| `weak_password` | 422 | The new password breaks the policy (10-256 characters, not the username). message names the rule. |
+| `weak_password` | 422 | The new password breaks the policy (password-policy.json: length, a digit, both letter cases, a special character, not the username, not a common password when the administrator installed a list). rules lists every failed rule id; message names the first. |
+| `invalid_selection` | 422 | A bulk action (admin-bulk.json) without an action, a selection that is empty, longer than 1000 or repeats an id, a group without members, or two kinds of scope at once. |
 | `invalid_username` | 422 | The username breaks the policy (3-32 letters, digits, dot, underscore, hyphen; no @). message names the rule. |
 | `rate_limited` | 429 | Too many attempts; Retry-After carries the wait in whole seconds. Never retry automatically. On the AI routes: the hourly AI call limit is used up. |
 | `internal` | 500 | Unexpected server error; nothing was changed. |

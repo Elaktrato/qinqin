@@ -14,7 +14,7 @@ Nobody becomes the administrator by registering: a new server creates its admini
 
 Open the server's address; signed-out visitors land on `/login`. Enter your username and password. If you set up two-step sign-in a second screen asks for an authenticator code, an emailed code or a recovery code (see [Accounts and sign-in](Accounts-and-sign-in)).
 
-Rules for new accounts: a password of 10 to 256 characters that is not your username (no other rules); a username of 3 to 32 letters, digits, dots, underscores or hyphens. Usernames are compared without regard to case or to wide and narrow letter forms, so `Bob`, `bob` and a fullwidth `Ｂob` are the same name; a name that mixes Latin with Cyrillic or Greek letters is refused. Older accounts whose names collide under this rule keep working.
+Rules for new accounts: a password of at least 12 characters (an administrator may ask for more) with a number, an uppercase and a lowercase letter and a special character, not the username and, when a list is installed, not a common password (the form shows each rule as it is met); a username of 3 to 32 letters, digits, dots, underscores or hyphens. Usernames are compared without regard to case or to wide and narrow letter forms, so `Bob`, `bob` and a fullwidth `Ｂob` are the same name; a name that mixes Latin with Cyrillic or Greek letters is refused. Older accounts whose names collide under this rule keep working.
 
 If you have forgotten your password and the server has email set up, the sign-in page offers a reset link by mail. Otherwise ask an administrator for a reset link.
 

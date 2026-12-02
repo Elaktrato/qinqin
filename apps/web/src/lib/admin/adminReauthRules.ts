@@ -19,7 +19,7 @@ export function userPatchNeedsReauth(targetAdmin: boolean, self: boolean, p: Use
 	return targetAdmin && !self && (p.admin === false || p.disabled === true);
 }
 
-export type SettingsPatch = Partial<Pick<AuthSettings, 'registration' | 'emailPolicy' | 'mfaEnforced' | 'emailCodeLogin'>> & {
+export type SettingsPatch = Partial<Pick<AuthSettings, 'registration' | 'emailPolicy' | 'mfaEnforced' | 'emailCodeLogin' | 'passwordMinLength' | 'passwordMaxAgeDays'>> & {
 	signOutOthers?: boolean;
 };
 
@@ -32,10 +32,14 @@ function moved(rank: Record<string, number>, from: string, to: string | undefine
 }
 
 export function settingsPatchNeedsReauth(
-	cur: Pick<AuthSettings, 'registration' | 'emailPolicy' | 'mfaEnforced' | 'emailCodeLogin'>,
+	cur: Pick<AuthSettings, 'registration' | 'emailPolicy' | 'mfaEnforced' | 'emailCodeLogin'> & Partial<Pick<AuthSettings, 'passwordMinLength' | 'passwordMaxAgeDays'>>,
 	p: SettingsPatch
 ): boolean {
+	const minLength = cur.passwordMinLength ?? 12;
+	const maxAge = cur.passwordMaxAgeDays ?? 0;
 	return (
+		(p.passwordMinLength !== undefined && p.passwordMinLength < minLength) ||
+		(p.passwordMaxAgeDays !== undefined && maxAge > 0 && (p.passwordMaxAgeDays === 0 || p.passwordMaxAgeDays > maxAge)) ||
 		p.signOutOthers === true ||
 		(p.mfaEnforced === false && cur.mfaEnforced) ||
 		(p.emailCodeLogin === true && !cur.emailCodeLogin) ||

@@ -91,6 +91,8 @@ var Inventory = []Entry{
 	{"passkey_handles", "handle", NotSecret, "the WebAuthn user handle, a random id (no personal data); it signs nothing"},
 	{"permission_defaults", "perm_key", NotSecret, "a permission's name such as aiOwnKey (#319), not a key"},
 	{"group_permissions", "perm_key", NotSecret, "a permission's name such as aiOwnKey (#319), not a key"},
+	{"auth_settings", "password_min_length", NotSecret, "the password policy's minimum length (#316), a number"},
+	{"auth_settings", "password_max_age_days", NotSecret, "the password policy's maximum age in days (#316), a number"},
 
 	// Named like secrets, but not secrets.
 	{"*", "content_hash", NotSecret, "digest of public pack content"},

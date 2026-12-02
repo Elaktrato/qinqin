@@ -47,6 +47,8 @@ var auditKeys = map[string]bool{
 	// Registration approval (#321): whether a decision mail was queued.
 	// Never the administrator's message.
 	"notified": true,
+	// Announcements (#320): the announcement's id (never its text).
+	"announcementId": true,
 }
 
 // maxAuditValue caps a string detail value (in bytes).

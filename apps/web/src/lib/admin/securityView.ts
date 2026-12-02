@@ -83,8 +83,21 @@ const ACTION_TEXT: Record<string, MessageKey> = {
 	update_requested: 'admin.audit.action.updateRequested',
 	update_failed: 'admin.audit.action.updateFailed',
 	update_completed: 'admin.audit.action.updateCompleted',
-	packs_reseeded: 'admin.audit.action.packsReseeded'
+	packs_reseeded: 'admin.audit.action.packsReseeded',
+	bulk_password_change_forced: 'admin.audit.action.bulkPasswordChangeForced',
+	bulk_signed_out: 'admin.audit.action.bulkSignedOut',
+	password_expired: 'admin.audit.action.passwordExpired'
 };
+
+/** The minimum lengths offered (12 to 128, #316), with the stored one even when it is not a usual step. */
+export function minLengthChoices(current: number): number[] {
+	return [...new Set([12, 14, 16, 20, 24, 32, current])].filter((n) => n >= 12 && n <= 128).sort((a, b) => a - b);
+}
+
+/** The maximum ages offered in days (0: none), with the stored one. */
+export function maxAgeChoices(current: number): number[] {
+	return [...new Set([0, 30, 90, 180, 365, current])].filter((d) => d >= 0 && d <= 3650).sort((a, b) => a - b);
+}
 
 /** One sentence per audit event: "alice: created the account bobby". */
 export function auditLine(e: AuditEvent): string {

@@ -41,7 +41,7 @@ func TestApprovalModeEndToEnd(t *testing.T) {
 	setAuthSetting(t, e.db, "email_policy", "optional")
 
 	// A sign-up answers 202 pending and makes no account.
-	status, raw := regRaw(t, e.ts, "", map[string]any{"username": "newbie", "password": "long-enough-pw", "email": "newbie@example.org"})
+	status, raw := regRaw(t, e.ts, "", map[string]any{"username": "newbie", "password": "Long-enough-pw1", "email": "newbie@example.org"})
 	if status != 202 || strings.TrimSpace(string(raw)) != `{"status":"pending"}` {
 		t.Fatalf("sign-up = %d %s, want 202 {\"status\":\"pending\"}", status, raw)
 	}
@@ -56,24 +56,24 @@ func TestApprovalModeEndToEnd(t *testing.T) {
 	if mails[0].To != "owner@example.org" || mails[0].Subject != "A sign-up is waiting on qinqin" || strings.Contains(mails[0].Body, "newbie") {
 		t.Errorf("admin notice = %+v", mails[0])
 	}
-	if st, _ := regRaw(t, e.ts, "", map[string]any{"username": "second", "password": "long-enough-pw"}); st != 202 {
+	if st, _ := regRaw(t, e.ts, "", map[string]any{"username": "second", "password": "Long-enough-pw1"}); st != 202 {
 		t.Fatalf("second sign-up = %d", st)
 	}
 	e.noMoreMails(t, 1)
 
 	// Waiting: the right password is told so without a session; a wrong one is a bad credential.
-	if st, code, tok := pendingLogin(t, e.ts.URL, "newbie", "long-enough-pw"); st != 403 || code != "account_pending" || tok != "" {
+	if st, code, tok := pendingLogin(t, e.ts.URL, "newbie", "Long-enough-pw1"); st != 403 || code != "account_pending" || tok != "" {
 		t.Errorf("sign-in while waiting = %d %s token %q", st, code, tok)
 	}
-	if st, code, _ := pendingLogin(t, e.ts.URL, "newbie", "wrong-password-1"); st != 401 || code != "bad_credentials" {
+	if st, code, _ := pendingLogin(t, e.ts.URL, "newbie", "Wrong-password-1"); st != 401 || code != "bad_credentials" {
 		t.Errorf("wrong password while waiting = %d %s", st, code)
 	}
 	// The name is taken while it waits.
-	if st, code := regCode(t, e.ts, "", map[string]any{"username": "NewBie", "password": "long-enough-pw"}); st != 409 || code != "username_taken" {
+	if st, code := regCode(t, e.ts, "", map[string]any{"username": "NewBie", "password": "Long-enough-pw1"}); st != 409 || code != "username_taken" {
 		t.Errorf("same name again = %d %s", st, code)
 	}
 	// The honeypot: the same answer, nothing stored.
-	if st, raw := regRaw(t, e.ts, "", map[string]any{"username": "botty", "password": "long-enough-pw", "website": "http://spam.example"}); st != 202 || !strings.Contains(string(raw), "pending") {
+	if st, raw := regRaw(t, e.ts, "", map[string]any{"username": "botty", "password": "Long-enough-pw1", "website": "http://spam.example"}); st != 202 || !strings.Contains(string(raw), "pending") {
 		t.Errorf("honeypot = %d %s", st, raw)
 	}
 	if waitingCount(t, e) != 2 {
@@ -127,7 +127,7 @@ func TestApprovalModeEndToEnd(t *testing.T) {
 	if mails[1].To != "newbie@example.org" || mails[1].Subject != "Your qinqin account was approved" || !strings.Contains(strings.ReplaceAll(mails[1].Body, "\r\n", "\n"), "Welcome!\nSee you.") {
 		t.Errorf("approval mail = %+v", mails[1])
 	}
-	if st, _, tok := pendingLogin(t, e.ts.URL, "newbie", "long-enough-pw"); st != 200 || tok == "" {
+	if st, _, tok := pendingLogin(t, e.ts.URL, "newbie", "Long-enough-pw1"); st != 200 || tok == "" {
 		t.Errorf("sign-in after approval = %d", st)
 	}
 
@@ -170,11 +170,11 @@ func TestSignUpThrottles(t *testing.T) {
 	registerUser(t, ts.URL, "owner", "")
 	setAuthSetting(t, sqlDB, "registration", "approval")
 	for i, name := range []string{"one1", "two2", "three3"} {
-		if st, _ := regRaw(t, ts, "", map[string]any{"username": name, "password": "long-enough-pw"}); st != 202 {
+		if st, _ := regRaw(t, ts, "", map[string]any{"username": name, "password": "Long-enough-pw1"}); st != 202 {
 			t.Fatalf("sign-up %d = %d", i, st)
 		}
 	}
-	if st, code := regCode(t, ts, "", map[string]any{"username": "four4", "password": "long-enough-pw"}); st != 429 || code != "rate_limited" {
+	if st, code := regCode(t, ts, "", map[string]any{"username": "four4", "password": "Long-enough-pw1"}); st != 429 || code != "rate_limited" {
 		t.Errorf("fourth sign-up = %d %s, want 429 rate_limited", st, code)
 	}
 }
@@ -190,7 +190,7 @@ func TestSignUpQueueFull(t *testing.T) {
 			t.Fatal(err)
 		}
 	}
-	if st, code := regCode(t, ts, "", map[string]any{"username": "onemore", "password": "long-enough-pw"}); st != 503 || code != "queue_full" {
+	if st, code := regCode(t, ts, "", map[string]any{"username": "onemore", "password": "Long-enough-pw1"}); st != 503 || code != "queue_full" {
 		t.Errorf("over the cap = %d %s, want 503 queue_full", st, code)
 	}
 }
@@ -203,7 +203,7 @@ func TestApprovalModeInvites(t *testing.T) {
 	registerUser(t, ts.URL, "owner", "")
 	var owner int64
 	sqlDB.QueryRow(`SELECT id FROM users WHERE username = 'owner'`).Scan(&owner)
-	teacher, _ := auth.CreateUser(ctx, sqlDB, "teacher", "secret-pass-teacher", false)
+	teacher, _ := auth.CreateUser(ctx, sqlDB, "teacher", "Secret-pass-1-teacher", false)
 	res, _ := sqlDB.Exec(`INSERT INTO user_groups (name, name_norm, allow_new_accounts, created_at, updated_at) VALUES ('Class', 'class', 1, 't', 't')`)
 	gid, _ := res.LastInsertId()
 	if err := auth.ActivateMembership(ctx, sqlDB, gid, teacher.ID, auth.RoleGroupAdmin); err != nil {
@@ -213,13 +213,13 @@ func TestApprovalModeInvites(t *testing.T) {
 	_, plain, _ := auth.CreateInviteFor(ctx, sqlDB, owner, auth.InviteRequest{MaxUses: 5, ExpiresInDays: &days})
 	_, byTeacher, _ := auth.CreateInviteFor(ctx, sqlDB, teacher.ID, auth.InviteRequest{MaxUses: 5, ExpiresInDays: &days, GroupID: &gid})
 	setAuthSetting(t, sqlDB, "registration", "approval")
-	if st, _ := regRaw(t, ts, "", map[string]any{"username": "vouched", "password": "long-enough-pw", "invite": plain}); st != 201 {
+	if st, _ := regRaw(t, ts, "", map[string]any{"username": "vouched", "password": "Long-enough-pw1", "invite": plain}); st != 201 {
 		t.Errorf("server admin's invite = %d, want 201", st)
 	}
-	if st, _ := regRaw(t, ts, "", map[string]any{"username": "pupil", "password": "long-enough-pw", "invite": byTeacher}); st != 202 {
+	if st, _ := regRaw(t, ts, "", map[string]any{"username": "pupil", "password": "Long-enough-pw1", "invite": byTeacher}); st != 202 {
 		t.Errorf("group admin's invite = %d, want 202", st)
 	}
-	if st, code := regCode(t, ts, "", map[string]any{"username": "pupil2", "password": "long-enough-pw", "invite": "nonsense"}); st != 403 || code != "invite_invalid" {
+	if st, code := regCode(t, ts, "", map[string]any{"username": "pupil2", "password": "Long-enough-pw1", "invite": "nonsense"}); st != 403 || code != "invite_invalid" {
 		t.Errorf("bad invite = %d %s", st, code)
 	}
 	var uses, group int64
@@ -240,7 +240,7 @@ func TestApprovalModeSettings(t *testing.T) {
 	if r.StatusCode != 422 {
 		t.Errorf("invite → approval without the password = %d, want 422", r.StatusCode)
 	}
-	r = doJSON(t, "PATCH", ts.URL, "/api/admin/settings/auth", owner, map[string]any{"registration": "approval", "currentPassword": "secret-pass-owner"})
+	r = doJSON(t, "PATCH", ts.URL, "/api/admin/settings/auth", owner, map[string]any{"registration": "approval", "currentPassword": "Secret-pass-1-owner"})
 	if r.StatusCode != 200 {
 		t.Fatalf("invite → approval = %d", r.StatusCode)
 	}
@@ -273,7 +273,7 @@ func TestApprovedSignUpGetsItsGroupsPermissions(t *testing.T) {
 		t.Fatalf("deny uploadTexts for the group = %d", r.StatusCode)
 	}
 	setAuthSetting(t, sqlDB, "registration", "approval")
-	if st, _ := regRaw(t, ts, "", map[string]any{"username": "pupil", "password": "secret-pass-pupil"}); st != 202 {
+	if st, _ := regRaw(t, ts, "", map[string]any{"username": "pupil", "password": "Secret-pass-1-pupil"}); st != 202 {
 		t.Fatalf("sign-up = %d", st)
 	}
 	var id int64

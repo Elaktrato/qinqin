@@ -262,3 +262,26 @@ func TestEveryInviteExpires(t *testing.T) {
 		t.Errorf("90 days: %v", err)
 	}
 }
+
+// #316's bulk actions reach accounts only: a waiting sign-up (with the
+// group of a group admin's invite) is in no scope.
+func TestBulkActionsSkipWaitingSignUps(t *testing.T) {
+	sqlDB := dbtest.Open(t)
+	ctx := context.Background()
+	admin, _ := auth.CreateUser(ctx, sqlDB, "alice", "Secret-pass-1!", true)
+	res, _ := sqlDB.Exec(`INSERT INTO user_groups (name, name_norm, created_at, updated_at) VALUES ('Class', 'class', 't', 't')`)
+	gid, _ := res.LastInsertId()
+	if err := auth.ActivateMembership(ctx, sqlDB, gid, admin.ID, auth.RoleMember); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := sqlDB.Exec(`INSERT INTO registration_requests (username, username_key, hash, group_id, created_at, expires_at)
+		VALUES ('waiter', 'waiter', 'h', ?, 't', '2999-01-01T00:00:00Z')`, gid); err != nil {
+		t.Fatal(err)
+	}
+	for _, scope := range []auth.BulkScope{{All: true}, {GroupID: gid}} {
+		ids, err := auth.ResolveBulkTargets(ctx, sqlDB, scope)
+		if err != nil || len(ids) != 1 || ids[0] != admin.ID {
+			t.Errorf("scope %+v = %v (%v), want only the account", scope, ids, err)
+		}
+	}
+}

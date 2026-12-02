@@ -15,6 +15,13 @@ vi.mock('$lib/api/groups', () => ({
 	revokeGroupInvite: vi.fn()
 }));
 
+vi.mock('$lib/api/announcements', () => ({
+	managedAnnouncements: vi.fn(async () => ({ announcements: [], mail: false })),
+	createAnnouncement: vi.fn(),
+	updateAnnouncement: vi.fn(),
+	deleteAnnouncement: vi.fn()
+}));
+
 import * as api from '$lib/api/groups';
 import { ApiError } from '$lib/api/client';
 import { primaryActions } from '$lib/ui/testing/primary';

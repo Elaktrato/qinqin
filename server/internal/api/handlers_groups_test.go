@@ -40,7 +40,7 @@ func newGroupEnv(t *testing.T) *groupEnv {
 		t.Fatalf("create group = %d", r.StatusCode)
 	}
 	e.group = itoa(out.Group.ID)
-	e.want("PUT", "/api/admin/groups/"+e.group+"/members/"+itoa(e.annID), e.root, map[string]any{"role": "groupAdmin", "currentPassword": "secret-pass-root"}, 201)
+	e.want("PUT", "/api/admin/groups/"+e.group+"/members/"+itoa(e.annID), e.root, map[string]any{"role": "groupAdmin", "currentPassword": "Secret-pass-1-root"}, 201)
 	e.want("PUT", "/api/admin/groups/"+e.group+"/members/"+itoa(e.benID), e.root, map[string]any{"role": "member"}, 201)
 	return e
 }
@@ -79,15 +79,15 @@ func TestServerAdminManagesGroups(t *testing.T) {
 	e.want("PUT", "/api/admin/groups/"+e.group+"/members/"+itoa(e.catID), e.root, map[string]any{"role": "owner"}, 422)
 	e.want("PUT", "/api/admin/groups/"+e.group+"/members/999", e.root, map[string]any{"role": "member"}, 404)
 	e.want("PATCH", "/api/admin/groups/"+e.group, e.root, map[string]any{"allowNewAccounts": true}, 422)
-	e.want("PATCH", "/api/admin/groups/"+e.group, e.root, map[string]any{"allowNewAccounts": true, "currentPassword": "secret-pass-root"}, 200)
+	e.want("PATCH", "/api/admin/groups/"+e.group, e.root, map[string]any{"allowNewAccounts": true, "currentPassword": "Secret-pass-1-root"}, 200)
 	e.want("PATCH", "/api/admin/groups/"+e.group, e.root, map[string]any{"allowNewAccounts": false, "name": "Class 3C"}, 200)
-	e.want("DELETE", "/api/admin/groups/"+e.group, e.root, map[string]any{"confirm": "Class 3B", "currentPassword": "secret-pass-root"}, 422)
+	e.want("DELETE", "/api/admin/groups/"+e.group, e.root, map[string]any{"confirm": "Class 3B", "currentPassword": "Secret-pass-1-root"}, 422)
 	e.want("DELETE", "/api/admin/groups/"+e.group, e.root, map[string]any{"confirm": "Class 3C"}, 422)
 	got = e.want("GET", "/api/admin/users/"+itoa(e.annID)+"/groups", e.root, nil, 200)
 	if !strings.Contains(got, `"role":"groupAdmin"`) || !strings.Contains(got, `"name":"Class 3C"`) {
 		t.Errorf("ann's groups %s", got)
 	}
-	e.want("DELETE", "/api/admin/groups/"+e.group, e.root, map[string]any{"confirm": "Class 3C", "currentPassword": "secret-pass-root"}, 204)
+	e.want("DELETE", "/api/admin/groups/"+e.group, e.root, map[string]any{"confirm": "Class 3C", "currentPassword": "Secret-pass-1-root"}, 204)
 	e.want("GET", "/api/groups/"+e.group, e.ann, nil, 404)
 	if got := e.want("GET", "/api/groups", e.ben, nil, 200); strings.TrimSpace(got) != `{"groups":[]}` {
 		t.Errorf("ben's groups after the delete: %s", got)
@@ -131,7 +131,7 @@ func TestGroupAdminAndMembers(t *testing.T) {
 		t.Errorf("leave last %s", got)
 	}
 	e.want("DELETE", g+"/members/"+itoa(e.annID), e.ann, nil, 409)
-	e.want("PUT", "/api/admin/groups/"+e.group+"/members/"+itoa(e.catID), e.root, map[string]any{"role": "groupAdmin", "currentPassword": "secret-pass-root"}, 200)
+	e.want("PUT", "/api/admin/groups/"+e.group+"/members/"+itoa(e.catID), e.root, map[string]any{"role": "groupAdmin", "currentPassword": "Secret-pass-1-root"}, 200)
 	e.want("DELETE", g+"/members/"+itoa(e.catID), e.ann, nil, 403)
 	// Removing a member.
 	e.want("DELETE", g+"/members/"+itoa(e.benID), e.ann, nil, 204)
@@ -168,17 +168,17 @@ func TestGroupInvites(t *testing.T) {
 	if got := e.want("POST", "/api/groups/join/check", e.cat, map[string]any{"invite": inv.Token}, 200); !strings.Contains(got, `"name":"Class 3B"`) {
 		t.Errorf("check %s", got)
 	}
-	doJSON(t, "PATCH", e.url, "/api/admin/settings/auth", e.root, map[string]any{"registration": "invite", "currentPassword": "secret-pass-root"})
+	doJSON(t, "PATCH", e.url, "/api/admin/settings/auth", e.root, map[string]any{"registration": "invite", "currentPassword": "Secret-pass-1-root"})
 	e.want("POST", "/api/auth/invite/check", "", map[string]any{"invite": inv.Token}, 403)
-	e.want("POST", "/api/auth/register", "", map[string]any{"username": "dan", "password": "secret-pass-dan", "invite": inv.Token}, 403)
+	e.want("POST", "/api/auth/register", "", map[string]any{"username": "dan", "password": "Secret-pass-1-dan", "invite": inv.Token}, 403)
 	if got := e.want("POST", "/api/groups/join", e.cat, map[string]any{"invite": inv.Token}, 200); !strings.Contains(got, `"joined":true`) || !strings.Contains(got, `"status":"active"`) {
 		t.Errorf("join %s", got)
 	}
 	e.want("POST", "/api/groups/join", e.cat, map[string]any{"invite": inv.Token}, 200) // again: nothing spent
 	// The server admin allows new accounts: the same link registers dan into the group.
-	e.want("PATCH", "/api/admin/groups/"+e.group, e.root, map[string]any{"allowNewAccounts": true, "currentPassword": "secret-pass-root"}, 200)
+	e.want("PATCH", "/api/admin/groups/"+e.group, e.root, map[string]any{"allowNewAccounts": true, "currentPassword": "Secret-pass-1-root"}, 200)
 	e.want("POST", "/api/auth/invite/check", "", map[string]any{"invite": inv.Token}, 200)
-	e.want("POST", "/api/auth/register", "", map[string]any{"username": "dan", "password": "secret-pass-dan", "invite": inv.Token}, 201)
+	e.want("POST", "/api/auth/register", "", map[string]any{"username": "dan", "password": "Secret-pass-1-dan", "invite": inv.Token}, 201)
 	dan := login(t, e.url, "dan")
 	if got := e.want("GET", "/api/groups", dan, nil, 200); !strings.Contains(got, `"name":"Class 3B"`) || !strings.Contains(got, `"status":"active"`) {
 		t.Errorf("dan's groups %s", got)
@@ -239,7 +239,7 @@ func TestGroupRoutesRefuseAccessTokens(t *testing.T) {
 	var tok struct {
 		Token string `json:"token"`
 	}
-	decodeJSON(t, doJSON(t, "POST", e.url, "/api/account/tokens", e.ann, map[string]any{"name": "t", "scope": "write", "expiresInDays": 1, "currentPassword": "secret-pass-ann"}), &tok)
+	decodeJSON(t, doJSON(t, "POST", e.url, "/api/account/tokens", e.ann, map[string]any{"name": "t", "scope": "write", "expiresInDays": 1, "currentPassword": "Secret-pass-1-ann"}), &tok)
 	if tok.Token == "" {
 		t.Fatal("no token")
 	}

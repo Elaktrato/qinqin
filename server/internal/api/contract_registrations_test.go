@@ -16,7 +16,7 @@ func TestRegistrationsContractFixturesMatchTheServer(t *testing.T) {
 	ts, sqlDB := newPolicyServer(t, api.WithAuthPolicy(p))
 	alice := registerUser(t, ts.URL, "alice", "")
 	sqlDB.Exec(`UPDATE auth_settings SET registration = 'approval', email_policy = 'optional'`)
-	const pw = "long-enough-pw"
+	const pw = "Long-enough-pw1"
 	var first int64
 	id := func(n int64) string { return strconv.FormatInt(n, 10) }
 	runCases(t, "registrations.json", []string{"submit", "pending_login", "username_taken", "list", "invalid_message", "approve", "not_found", "deny", "queue_full"}, map[string]func() (int, any){

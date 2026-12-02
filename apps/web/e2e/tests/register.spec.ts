@@ -13,7 +13,13 @@ test('with registration open, a newcomer creates an account and lands on Home', 
 	await page.goto('/register');
 	await expect(page.getByRole('heading', { level: 1, name: 'Create account' })).toBeVisible();
 	await page.getByLabel('Username').fill(username);
-	await page.getByLabel('Password', { exact: true }).fill(`e2e-${randomBytes(8).toString('hex')}-Pw!`);
+	// #316: the checklist under the field ticks each rule as it is met, before submit.
+	const rules = page.getByRole('list', { name: 'Password rules' });
+	await page.getByLabel('Password', { exact: true }).fill('short');
+	await expect(rules.getByText('Not yet: At least 12 characters')).toBeAttached();
+	await page.getByLabel('Password', { exact: true }).fill(`e2e-${randomBytes(8).toString('hex')}-Pw1!`);
+	await expect(rules.getByText('Met: At least 12 characters')).toBeAttached();
+	await expect(rules.getByText('Met: A special character, such as ! or %')).toBeAttached();
 	await page.getByRole('button', { name: 'Create account' }).click();
 
 	await expect(page).toHaveURL(/\/$/);

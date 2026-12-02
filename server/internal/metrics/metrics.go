@@ -84,7 +84,7 @@ var (
 	directions    = set("push", "pull")
 	syncResults   = set("ok", "client_error", "error")
 	throttleNames = set("client", "pair", "account", "reauth", "reauth-code", "reauth-code-day", "mfa", "mfa-day",
-		"mailcode", "smtp-test", "ident", "reset", "mailreq", "pat-create", "passkey-begin",
+		"mailcode", "smtp-test", "ident", "reset", "mailreq", "pat-create", "passkey-begin", "admin-bulk",
 		"signup", "signup-all")
 	backupKinds  = set("server", "offsite")
 	mailResults  = set("sent", "failed", "dropped")

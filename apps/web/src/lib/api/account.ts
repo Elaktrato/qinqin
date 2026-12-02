@@ -25,6 +25,18 @@ export function revokeSessions(scope: 'others' | 'all'): Promise<{ revoked: numb
 	return api('/api/account/sessions/revoke', { method: 'POST', body: { scope } });
 }
 
+/** The password policy a form shows before submit (#316, docs/contracts/auth/password-policy.json). */
+export interface PasswordPolicy {
+	minLength: number;
+	maxLength: number;
+	digit: boolean;
+	upper: boolean;
+	lower: boolean;
+	special: boolean;
+	notUsername: boolean;
+	notCommon: boolean;
+}
+
 export interface AuthOptions {
 	/** approval (#321): the form is open, the account waits for an administrator. */
 	registration: 'closed' | 'invite' | 'approval' | 'open';
@@ -32,6 +44,8 @@ export interface AuthOptions {
 	passwordReset: boolean;
 	emailCodeLogin: boolean;
 	passwordMinLength: number;
+	/** #316; missing from an older server. */
+	passwordPolicy?: PasswordPolicy;
 	/** False when the server has no usable QINQIN_SECRET: authenticator apps cannot be set up. */
 	totpAvailable?: boolean;
 	/** Effective: two-step sign-in is required of everyone (false while mail is not set up). */

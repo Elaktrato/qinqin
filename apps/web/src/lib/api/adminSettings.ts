@@ -13,6 +13,11 @@ export interface AuthSettings {
 	mfaEnforcedEffective?: boolean;
 	emailCodeLogin: boolean;
 	mail: { configured: boolean };
+	/** The password policy (#316): minimum length 12–128, maximum age in days (0: off). */
+	passwordMinLength: number;
+	passwordMaxAgeDays: number;
+	/** Whether a common-password list is installed (QINQIN_COMMON_PASSWORDS_FILE); missing from an older server. */
+	commonPasswords?: { installed: boolean; entries: number };
 }
 
 export function getAuthSettings(): Promise<AuthSettings> {
@@ -20,7 +25,7 @@ export function getAuthSettings(): Promise<AuthSettings> {
 }
 
 export function patchAuthSettings(
-	patch: Partial<Pick<AuthSettings, 'registration' | 'emailPolicy' | 'mfaEnforced' | 'emailCodeLogin'>> & { signOutOthers?: boolean } & Partial<Reauth>
+	patch: Partial<Pick<AuthSettings, 'registration' | 'emailPolicy' | 'mfaEnforced' | 'emailCodeLogin' | 'passwordMinLength' | 'passwordMaxAgeDays'>> & { signOutOthers?: boolean } & Partial<Reauth>
 ): Promise<AuthSettings> {
 	return api('/api/admin/settings/auth', { method: 'PATCH', body: patch });
 }

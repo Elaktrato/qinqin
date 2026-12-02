@@ -30,7 +30,7 @@ func TestAWaitingSignUpReachesNoRoute(t *testing.T) {
 	if _, err := sqlDB.Exec(`UPDATE auth_settings SET registration = 'approval', email_policy = 'optional'`); err != nil {
 		t.Fatal(err)
 	}
-	const name, password, email = "waiter", "waiting-password-1", "waiter@example.org"
+	const name, password, email = "waiter", "Waiting-password-1", "waiter@example.org"
 	creds := map[string]any{"username": name, "password": password, "email": email, "identifier": name,
 		"login": name, "newPassword": password, "currentPassword": password}
 	call := func(pattern, bearer string, body any) (int, string) {

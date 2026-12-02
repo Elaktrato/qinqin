@@ -171,8 +171,7 @@ func (s *server) handleAdminCreateUser(w http.ResponseWriter, r *http.Request) {
 		}
 		return
 	}
-	if err := auth.CheckPassword(req.Username, req.Password); err != nil {
-		writeError(w, http.StatusUnprocessableEntity, "weak_password", auth.PolicyReason(err))
+	if !s.checkNewPassword(w, r, req.Username, req.Password) {
 		return
 	}
 	if req.Admin && !s.requireAdminReauth(w, r, admin.ID, req.CurrentPassword, req.Code) {

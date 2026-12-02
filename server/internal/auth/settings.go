@@ -5,6 +5,7 @@ import (
 	"database/sql"
 	"errors"
 	"fmt"
+	"strings"
 )
 
 // Settings is the instance-wide sign-in policy (the one auth_settings row).
@@ -13,6 +14,7 @@ type Settings struct {
 	EmailPolicy    string // off | optional | required
 	MFAEnforced    bool
 	EmailCodeLogin bool
+	Password       PasswordPolicy // #316
 }
 
 // SettingsPatch is a partial update; nil fields are left alone.
@@ -21,6 +23,9 @@ type SettingsPatch struct {
 	EmailPolicy    *string
 	MFAEnforced    *bool
 	EmailCodeLogin *bool
+	// The password policy (#316): checked against its limits.
+	PasswordMinLength  *int
+	PasswordMaxAgeDays *int
 }
 
 // ErrInvalidSetting marks a value outside a setting's vocabulary.
@@ -38,13 +43,25 @@ func LoadSettings(ctx context.Context, ex querier) (Settings, error) {
 	var s Settings
 	var mfa, code int
 	err := ex.QueryRowContext(ctx,
-		`SELECT registration, email_policy, mfa_enforced, email_code_login FROM auth_settings WHERE id = 1`).
-		Scan(&s.Registration, &s.EmailPolicy, &mfa, &code)
+		`SELECT registration, email_policy, mfa_enforced, email_code_login, password_min_length, password_max_age_days
+		 FROM auth_settings WHERE id = 1`).
+		Scan(&s.Registration, &s.EmailPolicy, &mfa, &code, &s.Password.MinLength, &s.Password.MaxAgeDays)
 	if err != nil {
 		return Settings{}, fmt.Errorf("load auth settings: %w", err)
 	}
 	s.MFAEnforced, s.EmailCodeLogin = mfa != 0, code != 0
 	return s, nil
+}
+
+// LoadPasswordPolicy reads the stored password policy (#316), per request
+// like LoadSettings.
+func LoadPasswordPolicy(ctx context.Context, ex querier) (PasswordPolicy, error) {
+	var p PasswordPolicy
+	if err := ex.QueryRowContext(ctx, `SELECT password_min_length, password_max_age_days FROM auth_settings WHERE id = 1`).
+		Scan(&p.MinLength, &p.MaxAgeDays); err != nil {
+		return PasswordPolicy{}, fmt.Errorf("load password policy: %w", err)
+	}
+	return p, nil
 }
 
 type querier interface {
@@ -60,6 +77,9 @@ func UpdateSettings(ctx context.Context, sqlDB *sql.DB, actorID int64, patch Set
 	}
 	if patch.EmailPolicy != nil && !emailPolicies[*patch.EmailPolicy] {
 		return Settings{}, fmt.Errorf("%w: email policy must be off, optional or required", ErrInvalidSetting)
+	}
+	if err := ValidatePasswordPatch(patch); err != nil {
+		return Settings{}, err
 	}
 	tx, err := sqlDB.BeginTx(ctx, nil)
 	if err != nil {
@@ -83,7 +103,7 @@ func UpdateSettings(ctx context.Context, sqlDB *sql.DB, actorID int64, patch Set
 			return fmt.Errorf("set %s: %w", column, err)
 		}
 		shown := to
-		if b, ok := to.(int); ok {
+		if b, ok := to.(int); ok && !strings.HasPrefix(field, "password") {
 			shown = b != 0
 		}
 		return Audit(ctx, tx, AuditEvent{Action: "settings_changed", ActorID: actorID,
@@ -119,10 +139,38 @@ func UpdateSettings(ctx context.Context, sqlDB *sql.DB, actorID int64, patch Set
 		}
 		cur.EmailCodeLogin = *patch.EmailCodeLogin
 	}
+	if patch.PasswordMinLength != nil {
+		if err := change("password_min_length", "passwordMinLength", *patch.PasswordMinLength, *patch.PasswordMinLength != cur.Password.MinLength); err != nil {
+			return Settings{}, err
+		}
+		cur.Password.MinLength = *patch.PasswordMinLength
+	}
+	if patch.PasswordMaxAgeDays != nil {
+		if err := change("password_max_age_days", "passwordMaxAgeDays", *patch.PasswordMaxAgeDays, *patch.PasswordMaxAgeDays != cur.Password.MaxAgeDays); err != nil {
+			return Settings{}, err
+		}
+		cur.Password.MaxAgeDays = *patch.PasswordMaxAgeDays
+	}
 	if err := tx.Commit(); err != nil {
 		return Settings{}, fmt.Errorf("commit settings: %w", err)
 	}
 	return cur, nil
+}
+
+// ValidatePasswordPatch checks the password fields of a patch against the
+// policy's limits (ErrInvalidSetting), before anything else is asked.
+func ValidatePasswordPatch(patch SettingsPatch) error {
+	if patch.PasswordMinLength == nil && patch.PasswordMaxAgeDays == nil {
+		return nil
+	}
+	probe := DefaultPasswordPolicy()
+	if patch.PasswordMinLength != nil {
+		probe.MinLength = *patch.PasswordMinLength
+	}
+	if patch.PasswordMaxAgeDays != nil {
+		probe.MaxAgeDays = *patch.PasswordMaxAgeDays
+	}
+	return probe.Validate()
 }
 
 // nullID maps the "no actor" id 0 to NULL.

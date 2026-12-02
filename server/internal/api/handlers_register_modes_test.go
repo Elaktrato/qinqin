@@ -84,8 +84,8 @@ func TestEmptyInstanceGrantsNoAdminByRegistration(t *testing.T) {
 		ts, sqlDB := newLooseServer(t)
 		setAuthSetting(t, sqlDB, "registration", mode)
 		for _, body := range []map[string]any{
-			{"username": "firstone", "password": "long-enough-pw"},
-			{"username": "firstone", "password": "long-enough-pw", "invite": "some-token"},
+			{"username": "firstone", "password": "Long-enough-pw1"},
+			{"username": "firstone", "password": "Long-enough-pw1", "invite": "some-token"},
 		} {
 			if st, code := regCode(t, ts, "", body); st != 403 || code != "registration_closed" {
 				t.Errorf("%s %v: first registration = %d %q, want 403 registration_closed", mode, body, st, code)
@@ -103,7 +103,7 @@ func TestRegistrationModes(t *testing.T) {
 	ts, sqlDB := newLooseServer(t)
 	owner := registerUser(t, ts.URL, "owner", "")
 	reg := func(extra map[string]any) (int, string) {
-		body := map[string]any{"username": "newcomer", "password": "long-enough-pw"}
+		body := map[string]any{"username": "newcomer", "password": "Long-enough-pw1"}
 		for k, v := range extra {
 			body[k] = v
 		}
@@ -125,7 +125,7 @@ func TestRegistrationModes(t *testing.T) {
 	sqlDB.Exec(`UPDATE invites SET revoked_at = '2020-01-01T00:00:00Z' WHERE token_hash = ?`, tokHash(revoked))
 	var bodies [][]byte
 	for _, extra := range []map[string]any{nil, {"invite": "unknown-token"}, {"invite": expired}, {"invite": usedUp}, {"invite": revoked}} {
-		b, _ := json.Marshal(map[string]any{"username": "newcomer", "password": "long-enough-pw"})
+		b, _ := json.Marshal(map[string]any{"username": "newcomer", "password": "Long-enough-pw1"})
 		var m map[string]any
 		json.Unmarshal(b, &m)
 		for k, v := range extra {
@@ -154,10 +154,10 @@ func TestRegistrationModes(t *testing.T) {
 	}
 	// open: anyone, and an invite is accepted too and counts a use.
 	setAuthSetting(t, sqlDB, "registration", "open")
-	if st, code := regCode(t, ts, "", map[string]any{"username": "walkin", "password": "long-enough-pw"}); st != 201 {
+	if st, code := regCode(t, ts, "", map[string]any{"username": "walkin", "password": "Long-enough-pw1"}); st != 201 {
 		t.Errorf("open = %d %s", st, code)
 	}
-	if st, _ := regCode(t, ts, "", map[string]any{"username": "withinvite", "password": "long-enough-pw", "invite": good}); st != 201 {
+	if st, _ := regCode(t, ts, "", map[string]any{"username": "withinvite", "password": "Long-enough-pw1", "invite": good}); st != 201 {
 		t.Errorf("open + invite = %d", st)
 	}
 	sqlDB.QueryRow(`SELECT uses FROM invites WHERE token_hash = ?`, tokHash(good)).Scan(&uses)
@@ -166,16 +166,16 @@ func TestRegistrationModes(t *testing.T) {
 	}
 	// open mode: a non-admin bearer registers by policy instead of getting 403.
 	plain := registerUser(t, ts.URL, "plainuser", owner)
-	if st, code := regCode(t, ts, plain, map[string]any{"username": "viabearer", "password": "long-enough-pw"}); st != 201 {
+	if st, code := regCode(t, ts, plain, map[string]any{"username": "viabearer", "password": "Long-enough-pw1"}); st != 201 {
 		t.Errorf("non-admin bearer in open mode = %d %s", st, code)
 	}
 	// closed again: the non-admin bearer is refused.
 	setAuthSetting(t, sqlDB, "registration", "closed")
-	if st, code := regCode(t, ts, plain, map[string]any{"username": "viabearer2", "password": "long-enough-pw"}); st != 403 || code != "registration_closed" {
+	if st, code := regCode(t, ts, plain, map[string]any{"username": "viabearer2", "password": "Long-enough-pw1"}); st != 403 || code != "registration_closed" {
 		t.Errorf("non-admin bearer in closed mode = %d %s", st, code)
 	}
 	// Legacy path: an admin bearer creates a user without a forced change.
-	if st, code := regCode(t, ts, owner, map[string]any{"username": "legacyone", "password": "long-enough-pw"}); st != 201 {
+	if st, code := regCode(t, ts, owner, map[string]any{"username": "legacyone", "password": "Long-enough-pw1"}); st != 201 {
 		t.Errorf("legacy admin register = %d %s", st, code)
 	}
 	var must bool
@@ -190,7 +190,7 @@ func TestRegistrationEmailPolicy(t *testing.T) {
 	registerUser(t, ts.URL, "owner", "")
 	setAuthSetting(t, sqlDB, "registration", "open")
 	reg := func(name string, email any) (int, string) {
-		body := map[string]any{"username": name, "password": "long-enough-pw"}
+		body := map[string]any{"username": name, "password": "Long-enough-pw1"}
 		if email != nil {
 			body["email"] = email
 		}
@@ -238,7 +238,7 @@ func TestInviteRaceOneUseOneUser(t *testing.T) {
 		wg.Add(1)
 		go func() {
 			defer wg.Done()
-			st, _ := regCode(t, ts, "", map[string]any{"username": "racer" + string(rune('a'+i)), "password": "long-enough-pw", "invite": tok})
+			st, _ := regCode(t, ts, "", map[string]any{"username": "racer" + string(rune('a'+i)), "password": "Long-enough-pw1", "invite": tok})
 			mu.Lock()
 			got[st]++
 			mu.Unlock()
@@ -272,7 +272,7 @@ func TestInviteUseRollsBackOnUsernameClash(t *testing.T) {
 	if uses != 0 {
 		t.Errorf("uses = %d after a failed registration, want 0", uses)
 	}
-	if st, code := regCode(t, ts, "", map[string]any{"username": "owner", "password": "long-enough-pw", "invite": tok}); st != 409 || code != "username_taken" {
+	if st, code := regCode(t, ts, "", map[string]any{"username": "owner", "password": "Long-enough-pw1", "invite": tok}); st != 409 || code != "username_taken" {
 		t.Errorf("clash over HTTP = %d %s", st, code)
 	}
 	sqlDB.QueryRow(`SELECT uses FROM invites WHERE token_hash = ?`, tokHash(tok)).Scan(&uses)
@@ -292,8 +292,8 @@ func TestLegacyAdminRegisterIsAudited(t *testing.T) {
 	owner := registerUser(t, ts.URL, "owner", "")
 	setAuthSetting(t, sqlDB, "email_policy", "optional")
 	for _, body := range []map[string]any{
-		{"username": "legacy1", "password": "long-enough-pw"},
-		{"username": "legacy2", "password": "long-enough-pw", "email": "l2@example.org"},
+		{"username": "legacy1", "password": "Long-enough-pw1"},
+		{"username": "legacy2", "password": "Long-enough-pw1", "email": "l2@example.org"},
 	} {
 		if st, code := regCode(t, ts, owner, body); st != 201 {
 			t.Fatalf("legacy register %v = %d %s", body["username"], st, code)

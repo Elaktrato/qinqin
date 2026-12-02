@@ -134,8 +134,15 @@ Unauthenticated-or-restricted callers get the same anonymous view on optional-au
   `User-Agent` ("Firefox on Linux", "Unknown device"); the raw User-Agent is never stored.
 
 ## Password and username policy
-New passwords: 10-256 characters, not equal to the username (any letter case), no other rules
-(`422 weak_password`, `message` names the rule). New usernames: 3-32 letters, digits, `.`, `_`, `-`
+New passwords (#316, `password-policy.json`): at least `minLength` characters (12 by default; an administrator
+may raise it up to 128, never lower it), at most 256, with a digit, an uppercase and a lowercase letter and a
+special character, not the username (any letter case) and, when the administrator installed one (`QINQIN_COMMON_PASSWORDS_FILE`; none is bundled), not on the common-password list. Refused:
+`422 weak_password` with `rules` (every failed rule id, in the fixture's order) and `message` (the first rule's
+sentence). `GET /api/auth/options` carries the rules as `passwordPolicy` so a form can show each one as met before
+submit; `notCommon` is checked by the server only. The policy applies to new passwords; existing ones are checked
+only when an administrator requires a change (bulk actions, `admin-bulk.json`) or the optional maximum age
+(`passwordMaxAgeDays`, off by default) passes: a sign-in after it answers `password_change_required` and that
+session may set the new password without the old one. New usernames: 3-32 letters, digits, `.`, `_`, `-`
 (no `@`), case-insensitively unique (`422 invalid_username`, `409 username_taken`).
 
 ## Change password (`POST /api/account/password`)
@@ -156,7 +163,7 @@ too, so clear local state afterwards.
 ## Registration (`POST /api/auth/register`)
 Read `GET /api/auth/options` first (public, uncached): `registration` (`closed` | `invite` | `approval` |
 `open`), `emailPolicy` (`off` | `optional` | `required`), `passwordReset`, `emailCodeLogin` (the last two
-are false while the server has no mail), `passwordMinLength`. Body `{username, password, email?, invite?}`
+are false while the server has no mail), `passwordMinLength`, `passwordPolicy` (`password-policy.json`). Body `{username, password, email?, invite?}`
 answers `201` with the user; then sign in as usual. `403 registration_closed` (mode closed),
 `403 invite_invalid` (one code and one body for an unknown, expired, used up or revoked invite, and for a
 missing one in invite mode), `422 email_required | email_disabled | invalid_email`, `409 username_taken`,
@@ -202,11 +209,18 @@ only second step is the emailed code gives the password alone. Exactly these act
 | `DELETE /api/admin/users/{id}` | always |
 | `POST /api/admin/users/{id}/reset-link` | always |
 | `POST /api/admin/users/{id}/mfa/reset` | always |
-| `PATCH /api/admin/settings/auth` | turning `mfaEnforced` off, `emailCodeLogin` on, opening `registration`, lowering `emailPolicy`, `signOutOthers: true` |
+| `PATCH /api/admin/settings/auth` | turning `mfaEnforced` off, `emailCodeLogin` on, opening `registration`, lowering `emailPolicy`, `signOutOthers: true`, a smaller `passwordMinLength`, a `passwordMaxAgeDays` turned off or made longer |
+| `POST /api/admin/users/bulk` | always, and stricter: a passkey confirmation, or the password plus the second step whatever it is (a recovery code when it is a passkey); see `admin-bulk.json` |
 | `PUT` and `DELETE /api/admin/settings/smtp` | always (a new `publicUrl` also needs the stored mail password again) |
 | `POST /api/admin/backup` | always |
 
 The conditional rules are pinned as cases in `admin-reauth.json`.
+
+Bulk actions (#316, `admin-bulk.json`): `POST /api/admin/users/bulk/preview {scope}` counts what an action would
+reach; `POST /api/admin/users/bulk` requires a password change at the next sign-in and/or signs people out (with
+or without their access tokens) for every account (`{"all": true}`, "sign everyone out") or a selection
+(`{"userIds": [...]}`) or the active members of a group (`{"groupId": n}`, #313). The acting administrator keeps the current session and is never
+flagged.
 `/api/admin/users`, `/api/admin/invites`, `/api/admin/settings/auth`, `/api/admin/audit` are used by the web
 admin screens; an account's own settings use the routes above, `PUT /api/account/email`,
 `GET /api/account/deletion-preview` and `DELETE /api/account` (self deletion: `{password, confirm}`; 409

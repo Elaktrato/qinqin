@@ -137,7 +137,7 @@ func TestListThemes(t *testing.T) {
 	if _, b := getThemes(t, e.ts.URL, e.admin, nil); !bytes.Equal(b, anon) {
 		t.Error("the admin reads other bytes than anonymous")
 	}
-	st, created, _, _ := createTok(t, e.ts.URL, alice, tokenBody("themes", "read", 30, nil, "secret-pass-alice"))
+	st, created, _, _ := createTok(t, e.ts.URL, alice, tokenBody("themes", "read", 30, nil, "Secret-pass-1-alice"))
 	if st != http.StatusCreated {
 		t.Fatalf("create token: %d", st)
 	}
