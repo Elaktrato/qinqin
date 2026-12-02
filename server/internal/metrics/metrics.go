@@ -24,6 +24,7 @@ import (
 	"github.com/prometheus/client_golang/prometheus"
 	"github.com/prometheus/client_golang/prometheus/collectors"
 	"github.com/prometheus/client_golang/prometheus/promhttp"
+	dto "github.com/prometheus/client_model/go"
 )
 
 // The domain collectors are package-wide: the packages that bump them do not
@@ -347,36 +348,68 @@ func bearer(h string) string {
 // count) by family name and labels, without a registry: for tests of the
 // packages that bump them. 0 when no such sample exists yet.
 func Value(name string, labels map[string]string) float64 {
+	v := 0.0
+	each(name, func(m *dto.Metric) {
+		if len(m.Label) != len(labels) {
+			return
+		}
+		for _, l := range m.Label {
+			if labels[l.GetName()] != l.GetValue() {
+				return
+			}
+		}
+		v = sample(m)
+	})
+	return v
+}
+
+// Sum adds the samples of a domain family whose labels include all of
+// labels (nil: every sample): the in-process reading of the counters since
+// start (the server dashboard, #338), the same numbers /metrics shows.
+func Sum(name string, labels map[string]string) float64 {
+	total := 0.0
+	each(name, func(m *dto.Metric) {
+		have := map[string]string{}
+		for _, l := range m.Label {
+			have[l.GetName()] = l.GetValue()
+		}
+		for k, v := range labels {
+			if have[k] != v {
+				return
+			}
+		}
+		total += sample(m)
+	})
+	return total
+}
+
+// each hands every sample of the domain family name to fn.
+func each(name string, fn func(*dto.Metric)) {
 	reg := prometheus.NewPedanticRegistry()
 	reg.MustRegister(syncRounds, syncPushedItems, loginFailures, throttled, packImports,
 		backupRuns, backupDuration, backupLastSuccess, mailDeliveries, aiCalls, updateChecks)
 	fams, err := reg.Gather()
 	if err != nil {
-		return 0
+		return
 	}
 	for _, f := range fams {
-		if f.GetName() != name {
-			continue
-		}
-	next:
-		for _, m := range f.Metric {
-			if len(m.Label) != len(labels) {
-				continue
-			}
-			for _, l := range m.Label {
-				if labels[l.GetName()] != l.GetValue() {
-					continue next
-				}
-			}
-			switch {
-			case m.Counter != nil:
-				return m.Counter.GetValue()
-			case m.Histogram != nil:
-				return float64(m.Histogram.GetSampleCount())
-			case m.Gauge != nil:
-				return m.Gauge.GetValue()
+		if f.GetName() == name {
+			for _, m := range f.Metric {
+				fn(m)
 			}
 		}
+	}
+}
+
+// sample is a counter's or gauge's value, or a histogram's sample count.
+func sample(m *dto.Metric) float64 {
+	switch {
+	case m.Counter != nil:
+		return m.Counter.GetValue()
+	case m.Histogram != nil:
+		return float64(m.Histogram.GetSampleCount())
+	case m.Gauge != nil:
+		return m.Gauge.GetValue()
 	}
 	return 0
 }
