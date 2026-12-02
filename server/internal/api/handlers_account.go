@@ -11,6 +11,7 @@ import (
 
 	"qinqin/internal/auth"
 	"qinqin/internal/mail"
+	"qinqin/internal/model"
 )
 
 // readAccountBody reads a small JSON body (4 KiB cap) into v, answering 413/400 itself.
@@ -237,20 +238,30 @@ func (s *server) handleAccountDeletionPreview(w http.ResponseWriter, r *http.Req
 // would bootstrap a new one). A user with
 // an authenticator must also send a current code (403 code_invalid).
 func (s *server) handleDeleteAccount(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
+	p := s.requirePrincipal(w, r)
+	if p == nil {
 		return
 	}
+	u := &p.User
 	var req struct {
 		Password string `json:"password"`
 		Confirm  string `json:"confirm"`
 		Code     string `json:"code"` // authenticator or recovery code, for users who have one
+		// PasskeyConfirmation replaces the password and the code (#156).
+		PasskeyConfirmation string `json:"passkeyConfirmation"`
 	}
 	if !readAccountBody(w, r, &req) {
 		return
 	}
 	if req.Confirm != u.Username {
 		writeError(w, http.StatusUnprocessableEntity, "confirm_mismatch", "Type your username exactly to confirm.")
+		return
+	}
+	if req.PasskeyConfirmation != "" {
+		if !s.takePasskeyConfirmation(w, p, req.PasskeyConfirmation) {
+			return
+		}
+		s.deleteOwnAccount(w, r, u)
 		return
 	}
 	if req.Password == "" {
@@ -284,12 +295,16 @@ func (s *server) handleDeleteAccount(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	refund()
-	if has, herr := auth.HasTOTP(r.Context(), s.db, u.ID); herr != nil {
-		writeInternal(w, r)
-		return
-	} else if has && !s.secondFactorOK(w, r, u.ID, req.Code) {
+	// An authenticator's code, or a recovery code when the second step is a
+	// passkey (#156).
+	if !s.ownSecondStep(w, r, u.ID, req.Code) {
 		return
 	}
+	s.deleteOwnAccount(w, r, u)
+}
+
+// deleteOwnAccount deletes the re-authenticated caller.
+func (s *server) deleteOwnAccount(w http.ResponseWriter, r *http.Request, u *model.User) {
 	if err := s.users.DeleteUser(r.Context(), u.ID, u.ID, s.dataDir); err != nil {
 		if !writeUserError(w, err) {
 			writeInternal(w, r)
@@ -297,6 +312,7 @@ func (s *server) handleDeleteAccount(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	s.restores.discardUser(u.ID) // a staged backup of a deleted account goes with it
+	s.ceremonies.dropUser(u.ID)
 	w.WriteHeader(http.StatusNoContent)
 }
 

@@ -176,7 +176,22 @@ func revokeCredentials(ctx context.Context, ex execer, userID, exceptSessionID i
 	if err := dropSignInChallenges(ctx, ex, userID); err != nil {
 		return 0, 0, err
 	}
+	// Sign-in state kept outside the database (passkey ceremonies and
+	// confirmations, #156) goes too; dropped even if the caller's
+	// transaction later rolls back, which only costs a restart.
+	if hook, ok := ctx.Value(revokeHookKey{}).(func(userID, exceptSessionID int64)); ok && hook != nil {
+		hook(userID, exceptSessionID)
+	}
 	return sessions, tokens, nil
+}
+
+type revokeHookKey struct{}
+
+// WithRevokeHook makes every credential revocation under ctx (containment,
+// password change or reset, two-step reset, disable, delete) also call hook
+// with the user and the session it spares (0: none).
+func WithRevokeHook(ctx context.Context, hook func(userID, exceptSessionID int64)) context.Context {
+	return context.WithValue(ctx, revokeHookKey{}, hook)
 }
 
 // dropSignInChallenges deletes the user's sign-ins under way (a second step

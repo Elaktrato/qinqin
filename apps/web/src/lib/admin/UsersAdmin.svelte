@@ -147,7 +147,7 @@
 			return;
 		}
 		if (id === 'resetMfa') {
-			const mfa = users.find((u) => u.id === row.id)?.mfa ?? { totp: false, email: false };
+			const mfa = users.find((u) => u.id === row.id)?.mfa ?? { totp: false, email: false, passkeys: 0 };
 			error = notice = '';
 			resettingMfa = { id: row.id, username: row.username, mfa };
 			return;

@@ -357,6 +357,7 @@ func (s *server) handleAuthOptions(w http.ResponseWriter, r *http.Request) {
 		"passwordMinLength": auth.MinPasswordRunes,
 		"totpAvailable":     s.mfa.Available(),
 		"mfaEnforced":       mail && set.MFAEnforced,
+		"passkeys":          s.passkeysAvailable(r.Context()),
 	})
 }
 

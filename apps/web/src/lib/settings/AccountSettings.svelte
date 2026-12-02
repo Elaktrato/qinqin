@@ -24,6 +24,7 @@
 	import YourData from '$lib/account/YourData.svelte';
 	import ProfilePicture from '$lib/account/ProfilePicture.svelte';
 	import TwoFactorManage from '$lib/account/TwoFactorManage.svelte';
+	import Passkeys from '$lib/account/Passkeys.svelte';
 	import EmailVerify from '$lib/account/EmailVerify.svelte';
 	import { mailAvailable } from '$lib/account/mfaView';
 	import { confirmProblem, passwordHint, passwordProblem } from '$lib/account/passwordRules';
@@ -310,6 +311,7 @@
 </Section>
 
 <TwoFactorManage options={optionsAll} />
+<Passkeys />
 
 <Section title={t('settings.account.password.title')}>
 	<form onsubmit={submitPassword} class="stack">

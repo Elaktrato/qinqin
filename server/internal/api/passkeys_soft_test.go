@@ -1,0 +1,144 @@
+package api_test
+
+import (
+	"crypto/ecdsa"
+	"crypto/elliptic"
+	"crypto/rand"
+	"crypto/sha256"
+	"encoding/base64"
+	"encoding/binary"
+	"encoding/json"
+	"testing"
+
+	"github.com/fxamacker/cbor/v2"
+)
+
+// softKey is a software authenticator for the passkey tests (#156): it
+// makes "none" attestations and signs assertions with a P-256 key, so the
+// server's whole verification path (challenge, origin, RP ID hash, flags,
+// signature, counter) runs against real WebAuthn data.
+type softKey struct {
+	priv   *ecdsa.PrivateKey
+	credID []byte
+	handle []byte // the user handle the server gave at registration
+	rpID   string
+	origin string
+	count  uint32
+	// noUV leaves the user-verification flag off; be/bs are the backup flags.
+	noUV   bool
+	be, bs bool
+}
+
+func newSoftKey(t *testing.T, rpID, origin string) *softKey {
+	t.Helper()
+	priv, err := ecdsa.GenerateKey(elliptic.P256(), rand.Reader)
+	if err != nil {
+		t.Fatal(err)
+	}
+	id := make([]byte, 32)
+	rand.Read(id)
+	return &softKey{priv: priv, credID: id, rpID: rpID, origin: origin, be: true, bs: true}
+}
+
+var b64 = base64.RawURLEncoding
+
+func (k *softKey) flags(attested bool) byte {
+	f := byte(0x01) // UP
+	if !k.noUV {
+		f |= 0x04
+	}
+	if k.be {
+		f |= 0x08
+	}
+	if k.bs {
+		f |= 0x10
+	}
+	if attested {
+		f |= 0x40
+	}
+	return f
+}
+
+func (k *softKey) authData(rpID string, attested bool) []byte {
+	h := sha256.Sum256([]byte(rpID))
+	out := append([]byte{}, h[:]...)
+	out = append(out, k.flags(attested))
+	out = binary.BigEndian.AppendUint32(out, k.count)
+	if attested {
+		out = append(out, make([]byte, 16)...) // AAGUID: none
+		out = binary.BigEndian.AppendUint16(out, uint16(len(k.credID)))
+		out = append(out, k.credID...)
+		x := k.priv.PublicKey.X.FillBytes(make([]byte, 32))
+		y := k.priv.PublicKey.Y.FillBytes(make([]byte, 32))
+		cose, _ := cbor.Marshal(map[int]any{1: 2, 3: -7, -1: 1, -2: x, -3: y})
+		out = append(out, cose...)
+	}
+	return out
+}
+
+func clientData(typ, challenge, origin string) []byte {
+	b, _ := json.Marshal(map[string]any{"type": typ, "challenge": challenge, "origin": origin, "crossOrigin": false})
+	return b
+}
+
+// creationOptions is the part of the server's options the key reads.
+type creationOptions struct {
+	Challenge string `json:"challenge"`
+	User      struct {
+		ID string `json:"id"`
+	} `json:"user"`
+	RP struct {
+		ID string `json:"id"`
+	} `json:"rp"`
+}
+
+type requestOptions struct {
+	Challenge        string `json:"challenge"`
+	RPID             string `json:"rpId"`
+	UserVerification string `json:"userVerification"`
+	AllowCredentials []struct {
+		ID string `json:"id"`
+	} `json:"allowCredentials"`
+}
+
+// create answers navigator.credentials.create.
+func (k *softKey) create(t *testing.T, raw json.RawMessage) map[string]any {
+	t.Helper()
+	var o creationOptions
+	if err := json.Unmarshal(raw, &o); err != nil {
+		t.Fatal(err)
+	}
+	h, err := b64.DecodeString(o.User.ID)
+	if err != nil {
+		t.Fatalf("user id: %v", err)
+	}
+	k.handle = h
+	att, _ := cbor.Marshal(map[string]any{"fmt": "none", "attStmt": map[string]any{}, "authData": k.authData(k.rpID, true)})
+	id := b64.EncodeToString(k.credID)
+	return map[string]any{"id": id, "rawId": id, "type": "public-key", "clientExtensionResults": map[string]any{},
+		"response": map[string]any{"clientDataJSON": b64.EncodeToString(clientData("webauthn.create", o.Challenge, k.origin)),
+			"attestationObject": b64.EncodeToString(att), "transports": []string{"internal", "hybrid"}}}
+}
+
+// get answers navigator.credentials.get; handle overrides the user handle.
+func (k *softKey) get(t *testing.T, raw json.RawMessage) map[string]any {
+	t.Helper()
+	var o requestOptions
+	if err := json.Unmarshal(raw, &o); err != nil {
+		t.Fatal(err)
+	}
+	return k.sign(o.Challenge, k.handle)
+}
+
+func (k *softKey) sign(challenge string, handle []byte) map[string]any {
+	k.count++
+	ad := k.authData(k.rpID, false)
+	cd := clientData("webauthn.get", challenge, k.origin)
+	sum := sha256.Sum256(cd)
+	digest := sha256.Sum256(append(append([]byte{}, ad...), sum[:]...))
+	sig, _ := ecdsa.SignASN1(rand.Reader, k.priv, digest[:])
+	id := b64.EncodeToString(k.credID)
+	return map[string]any{"id": id, "rawId": id, "type": "public-key", "clientExtensionResults": map[string]any{},
+		"response": map[string]any{"clientDataJSON": b64.EncodeToString(cd), "authenticatorData": b64.EncodeToString(ad),
+			"signature": b64.EncodeToString(sig), "userHandle": b64.EncodeToString(handle)}}
+}

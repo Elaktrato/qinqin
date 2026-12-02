@@ -8,6 +8,8 @@ export interface MfaState {
 	totp: boolean;
 	email: boolean;
 	recoveryCodesLeft: number;
+	/** How many passkeys the account has (#156); absent from an older server. */
+	passkeys?: number;
 }
 
 export interface TwoFactorChoices {
@@ -49,14 +51,15 @@ export function twoFactorChoices(options: AuthOptions | null): TwoFactorChoices 
 
 /** The one-line state of the account's two-factor setup. */
 export function stateSentence(mfa: MfaState | undefined): string {
-	if (!mfa || (!mfa.totp && !mfa.email)) return t('account.mfa.stateOff');
+	if (!mfa) return t('account.mfa.stateOff');
+	if (!mfa.totp && !mfa.email) return (mfa.passkeys ?? 0) > 0 ? t('account.mfa.statePasskey') : t('account.mfa.stateOff');
 	if (mfa.totp && mfa.email) return t('account.mfa.stateBoth');
 	return mfa.totp ? t('account.mfa.stateApp') : t('account.mfa.stateEmail');
 }
 
 /** A warning when few recovery codes remain, else null. */
 export function recoveryWarning(mfa: MfaState | undefined): string | null {
-	if (!mfa?.totp) return null;
+	if (!mfa || (!mfa.totp && !(mfa.passkeys ?? 0))) return null;
 	if (mfa.recoveryCodesLeft === 0) return t('account.mfa.noRecoveryLeft');
 	if (mfa.recoveryCodesLeft <= 3) return t('account.mfa.fewRecoveryLeft', { count: mfa.recoveryCodesLeft });
 	return null;
