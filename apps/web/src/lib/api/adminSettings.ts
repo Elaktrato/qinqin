@@ -48,6 +48,8 @@ export interface InviteDto {
 	createdAt: string;
 	createdBy: { id: number; name: string };
 	state: 'active' | 'expired' | 'used_up' | 'revoked' | 'inactive';
+	/** The group a group invite adds its user to (#313); null for a plain invite. */
+	group?: { id: number; name: string } | null;
 }
 
 export async function listInvites(): Promise<InviteDto[]> {

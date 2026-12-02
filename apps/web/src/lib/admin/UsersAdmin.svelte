@@ -20,6 +20,7 @@
 	import Avatar from '$lib/frame/Avatar.svelte';
 	import DeleteUserDialog from './DeleteUserDialog.svelte';
 	import ResetMfaDialog from './ResetMfaDialog.svelte';
+	import UserGroupsDialog from './UserGroupsDialog.svelte';
 	import { resetNotice, type MfaFactors } from './mfaResetView';
 	import ReauthFields from './ReauthFields.svelte';
 	import { reauthBody, reauthError, reauthFocus, reauthNeedsCode, reauthReady, type Reauth } from './reauth';
@@ -45,6 +46,8 @@
 	let resetLink = $state<{ username: string; url: string; expiresAt: string } | null>(null);
 	let copied = $state(false);
 	let deleting = $state<{ id: number; username: string } | null>(null);
+	// The user's groups (#313): which they are in, add to one, remove from one.
+	let groupsOf = $state<{ id: number; username: string } | null>(null);
 	let resettingMfa = $state<{ id: number; username: string; mfa: MfaFactors } | null>(null);
 	// An action waiting for the acting administrator's own password.
 	let askPassword = $state<{ id: number; username: string; action: UserActionId } | null>(null);
@@ -137,6 +140,10 @@
 		if (busy) return;
 		if (id === 'delete') {
 			deleting = { id: row.id, username: row.username };
+			return;
+		}
+		if (id === 'groups') {
+			groupsOf = { id: row.id, username: row.username };
 			return;
 		}
 		if (id === 'resetMfa') {
@@ -401,6 +408,10 @@
 
 {#if deleting}
 	<DeleteUserDialog id={deleting.id} username={deleting.username} onclose={closeDelete} />
+{/if}
+
+{#if groupsOf}
+	<UserGroupsDialog id={groupsOf.id} username={groupsOf.username} onclose={() => (groupsOf = null)} />
 {/if}
 
 {#if resettingMfa}

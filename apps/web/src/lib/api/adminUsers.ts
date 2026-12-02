@@ -47,6 +47,8 @@ export interface DeletionPreview {
 	aiAudio?: number;
 	/** Indexed pieces of the own-content search (#308). */
 	searchIndex?: number;
+	/** Group memberships and requests that end (#313). */
+	groups?: number;
 }
 
 export async function listUsers(): Promise<AdminUserDto[]> {

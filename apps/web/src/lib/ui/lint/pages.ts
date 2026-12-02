@@ -53,6 +53,8 @@ export const PAGES: PageEntry[] = [
 	{ route: '/stats/characters', files: ['routes/stats/characters/+page.svelte'], owner: '#105', views: ['characters'] },
 	{ route: '/stats/week', files: ['routes/stats/week/+page.svelte'], owner: '#105', views: ['week'] },
 	{ route: '/plan', files: ['routes/plan/+page.svelte', 'lib/studyplan/PlanPage.svelte'], owner: 'none', views: ['no target', 'plan', 'target unavailable'] },
+	{ route: '/groups', files: ['routes/groups/+page.svelte', 'lib/groups/MyGroups.svelte'], owner: 'none', views: ['groups', 'join'] },
+	{ route: '/groups/[id]', files: ['routes/groups/[id]/+page.svelte', 'lib/groups/GroupPage.svelte', 'lib/groups/GroupInvites.svelte'], owner: 'none', views: ['member', 'request', 'group admin', 'gone'] },
 	{ route: '/notebook/[...rest]', files: ['routes/notebook/[...rest]/+page.svelte', 'lib/notebook/NotebookPage.svelte'], owner: 'none', views: ['notebook', 'empty notebook', 'practise round'] },
 	{ route: '/lookups', files: ['routes/lookups/+page.svelte'], owner: '#106', views: ['history', 'add to deck'] },
 	{ route: '/sources', files: ['routes/sources/+page.svelte', 'lib/sources/sections.ts'], owner: '#106', views: ['sources'] }
