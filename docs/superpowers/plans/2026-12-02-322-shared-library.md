@@ -127,4 +127,6 @@ Markierung/ハイライト for highlights, Lesezeichen/しおり, Gruppe/グル�
 - Task 5 (web: share panel, Shared with you, group highlights, labels, e2e spec) — 49b413b1. The components were
   checked with jsdom tests written after them. Nothing was seen in a browser; `library-sharing.spec.ts` was not run
   locally (owner rule), CI runs it. The library and reader paths are already in `phone-width.spec.ts`; no new page.
-- Task 6 (wiki `Shared-library.md`, Reader and sidebar links, NEXT.md, this record) — the commit after 49b413b1.
+- Task 6 (wiki `Shared-library.md`, Reader and sidebar links, NEXT.md, this record) — 1fdc9055.
+- Fix: the full vitest run caught the border lint on the group highlights list (a 3 px border); now 1 px — the
+  commit after 1fdc9055.

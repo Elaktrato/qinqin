@@ -105,7 +105,7 @@
 
 	li {
 		padding-inline-start: var(--space-2);
-		border-inline-start: 3px solid var(--hair);
+		border-inline-start: 1px solid var(--hair);
 		overflow-wrap: anywhere;
 	}
 
