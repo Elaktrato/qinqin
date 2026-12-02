@@ -566,6 +566,8 @@ test('the group pages fit a 360 px phone: a long name and description (#313)', a
 });
 
 test('the Sign-ups section and its approve dialog fit a 360 px phone: a long name, address and group (#321)', async ({ page, admin }) => {
+	// The administrator's session instead of the learner's, before the first page loads.
+	await page.addInitScript((token) => localStorage.setItem('qinqin.token', token), admin.token);
 	const groupName = `${'g'.repeat(70)}${Date.now().toString(36)}`.slice(0, 80);
 	const { group } = await admin.post<{ group: { id: number } }>('/api/admin/groups', { name: groupName, description: '' });
 	const username = 'u'.repeat(32);

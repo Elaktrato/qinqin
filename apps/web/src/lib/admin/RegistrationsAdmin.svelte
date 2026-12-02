@@ -7,7 +7,7 @@
 	import { adminGroups, type AdminGroup } from '$lib/api/groups';
 	import { listRegistrations, type RegistrationRequest } from '$lib/api/registrations';
 	import { t } from '$lib/i18n';
-	import { Button, Chip, Section } from '$lib/ui';
+	import { Button, Section } from '$lib/ui';
 	import DecideSignUpDialog from './DecideSignUpDialog.svelte';
 	import { decidedText, registrationRows } from './registrationsView';
 
@@ -68,7 +68,7 @@
 						<span class="name">{row.username}</span>
 						<span class:muted={!row.hasEmail}>{row.email}</span>
 						<span class="muted">{row.when}</span>
-						{#if row.group}<span><Chip>{t('admin.signups.groupChip', { group: row.group })}</Chip></span>{/if}
+						{#if row.group}<span class="muted">{t('admin.signups.groupChip', { group: row.group })}</span>{/if}
 					</div>
 					<div class="actions">
 						<Button variant="primary" aria-label={t('admin.signups.approveNamed', { username: row.username })}
@@ -111,6 +111,7 @@
 		display: grid;
 		gap: var(--space-1);
 		min-width: 0;
+		max-width: 100%;
 		overflow-wrap: anywhere;
 	}
 
