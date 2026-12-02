@@ -26,6 +26,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## New
 
+- **Maintenance mode** (#340, Settings → Admin → Maintenance, `qinqin maintenance on|off|status`,
+  `QINQIN_MAINTENANCE`): a read-only state with a message for everyone before an update or a restore. Reading and
+  studying go on (reviews wait on the device and are sent afterwards), administrators sign in and do the maintenance
+  work (updates, backups, repairs); every other change answers 503 `maintenance`. Migration 084.
 - **Groups with group admins** (#313, Settings → Admin → Groups, `/groups`): server administrators make groups (a
   family, a class, a team), add members and name one or more group admins, a role below the administrators. Group
   admins invite people by username (they accept or decline) or with invite links, remove members and can lock leaving
