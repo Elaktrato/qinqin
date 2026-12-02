@@ -1,0 +1,77 @@
+{
+  "_doc": "Sign-in providers: OpenID Connect and linked sign-in accounts (#337; README 'Sign-in providers'). A flow is three calls. (1) start: POST /api/auth/oidc/{slug}/start (sign-in or sign-up; invite? and return: web|app), POST /api/account/oidc/{slug}/link (signed in, with re-authentication) or POST /api/account/oidc/{slug}/confirm (signed in, a provider already linked) answers {url, binding, expiresAt}: keep binding in sessionStorage and send the browser to url. (2) The provider redirects to GET /api/auth/oidc/callback (QINQIN_PUBLIC_URL + that path is the redirect URI to register), which answers 303 to /login (sign-in), /settings?tab=account (link, confirm) or qinqin://oidc (return app) with #oidc=<handoff> or #oidc-error=<code> (flow_expired, cancelled, provider_error, token_invalid, busy) in the fragment. (3) The page posts POST /api/auth/oidc/complete {handoff, binding, deviceName?} (with the session's bearer for link and confirm): a sign-in answers like POST /api/auth/login (ok with a token, mfa_required, mfa_enrollment_required); a link {status: linked, link}; a confirmation {status: confirmed, confirmation, expiresAt}, which a sensitive action takes as providerConfirmation (5 minutes, once, this session). A flow lives 10 minutes, a handoff 2 minutes; each is used once. No provider token is ever stored or returned. All values here are fake.",
+  "start": {
+    "request": {"method": "POST", "path": "/api/auth/oidc/kc/start", "body": {}},
+    "status": 200,
+    "body": {"url": "https://id.example.org/authorize?client_id=qinqin&code_challenge=Y2hhbGxlbmdl&code_challenge_method=S256&nonce=bm9uY2U&redirect_uri=https%3A%2F%2Fqinqin.example.org%2Fapi%2Fauth%2Foidc%2Fcallback&response_type=code&scope=openid+email+profile&state=c3RhdGU", "binding": "YmluZGluZw", "expiresAt": "2026-12-02T12:10:00Z"}
+  },
+  "start_unknown": {
+    "request": {"method": "POST", "path": "/api/auth/oidc/nope/start", "body": {}},
+    "status": 404,
+    "body": {"error": "not_found", "message": "No such sign-in provider."}
+  },
+  "complete_login": {
+    "request": {"method": "POST", "path": "/api/auth/oidc/complete", "body": {"handoff": "aGFuZG9mZg", "binding": "YmluZGluZw", "deviceName": "Firefox on Linux"}},
+    "status": 200,
+    "body": {"status": "ok", "token": "tok_example", "user": {"id": 2, "username": "alice", "admin": false, "email": null, "emailVerified": false, "mustChangePassword": false, "createdAt": "2026-11-15T12:00:00Z"}}
+  },
+  "complete_linked": {
+    "request": {"method": "POST", "path": "/api/auth/oidc/complete", "body": {"handoff": "aGFuZG9mZg", "binding": "YmluZGluZw"}},
+    "status": 200,
+    "body": {"status": "linked", "link": {"id": 1, "providerId": 1, "slug": "kc", "name": "Keycloak", "email": "alice@corp.example", "createdAt": "2026-12-02T12:00:00Z", "lastUsedAt": null}}
+  },
+  "complete_confirmed": {
+    "request": {"method": "POST", "path": "/api/auth/oidc/complete", "body": {"handoff": "aGFuZG9mZg", "binding": "YmluZGluZw"}},
+    "status": 200,
+    "body": {"status": "confirmed", "confirmation": "Y29uZmlybWF0aW9u", "expiresAt": "2026-12-02T12:05:00Z"}
+  },
+  "handoff_invalid": {
+    "request": {"method": "POST", "path": "/api/auth/oidc/complete", "body": {"handoff": "aGFuZG9mZg", "binding": "d3Jvbmc"}},
+    "status": 401,
+    "body": {"error": "oidc_handoff_invalid", "message": "This sign-in has expired or was started elsewhere. Start again."}
+  },
+  "not_linked": {
+    "request": {"method": "POST", "path": "/api/auth/oidc/complete", "body": {"handoff": "aGFuZG9mZg", "binding": "YmluZGluZw"}},
+    "status": 403,
+    "body": {"error": "oidc_not_linked", "message": "No qinqin account is linked to this provider account. Sign in another way and link it under Settings, Account."}
+  },
+  "account_exists": {
+    "request": {"method": "POST", "path": "/api/auth/oidc/complete", "body": {"handoff": "aGFuZG9mZg", "binding": "YmluZGluZw"}},
+    "status": 409,
+    "body": {"error": "provider_account_exists", "message": "An account with this email address already exists. Sign in to it and link this provider under Settings, Account."}
+  },
+  "list": {
+    "request": {"method": "GET", "path": "/api/account/oidc"},
+    "status": 200,
+    "body": {"available": true, "providers": [{"slug": "kc", "name": "Keycloak"}], "links": [{"id": 1, "providerId": 1, "slug": "kc", "name": "Keycloak", "email": "alice@corp.example", "createdAt": "2026-12-02T12:00:00Z", "lastUsedAt": "2026-12-02T12:30:00Z"}], "hasPassword": true, "passkeys": 0}
+  },
+  "unlink_last": {
+    "request": {"method": "DELETE", "path": "/api/account/oidc/links/1", "body": {}},
+    "status": 409,
+    "body": {"error": "last_sign_in_method", "message": "This is your only way to sign in. Set a password, add a passkey or link another provider first."}
+  },
+  "unlink": {
+    "request": {"method": "DELETE", "path": "/api/account/oidc/links/1", "body": {"password": "example-password"}},
+    "status": 204
+  },
+  "admin_list": {
+    "request": {"method": "GET", "path": "/api/admin/oidc/providers"},
+    "status": 200,
+    "body": {"providers": [{"id": 1, "slug": "kc", "name": "Keycloak", "issuer": "https://id.example.org/realms/main", "clientId": "qinqin", "secret": "set", "scopes": "", "enabled": true, "allowSignup": false, "trustMfa": false, "createdAt": "2026-12-02T12:00:00Z", "updatedAt": "2026-12-02T12:00:00Z", "links": 1, "onlyMethod": 0}], "available": true, "secretsAvailable": true, "callbackUrl": "https://qinqin.example.org/api/auth/oidc/callback"}
+  },
+  "admin_create": {
+    "request": {"method": "POST", "path": "/api/admin/oidc/providers", "body": {"slug": "kc", "name": "Keycloak", "issuer": "https://id.example.org/realms/main", "clientId": "qinqin", "clientSecret": "example-secret", "scopes": "", "enabled": true, "allowSignup": false, "trustMfa": false, "currentPassword": "example-password"}},
+    "status": 201,
+    "body": {"providers": [{"id": 1, "slug": "kc", "name": "Keycloak", "issuer": "https://id.example.org/realms/main", "clientId": "qinqin", "secret": "set", "scopes": "", "enabled": true, "allowSignup": false, "trustMfa": false, "createdAt": "2026-12-02T12:00:00Z", "updatedAt": "2026-12-02T12:00:00Z", "links": 0, "onlyMethod": 0}], "available": true, "secretsAvailable": true, "callbackUrl": "https://qinqin.example.org/api/auth/oidc/callback"}
+  },
+  "admin_invalid": {
+    "request": {"method": "POST", "path": "/api/admin/oidc/providers", "body": {"slug": "kc", "name": "Keycloak", "issuer": "http://id.example.org", "clientId": "qinqin", "currentPassword": "example-password"}},
+    "status": 422,
+    "body": {"error": "invalid_provider", "message": "The issuer must be an https:// address without a query or fragment.", "field": "issuer"}
+  },
+  "admin_has_links": {
+    "request": {"method": "DELETE", "path": "/api/admin/oidc/providers/1", "body": {"currentPassword": "example-password"}},
+    "status": 409,
+    "body": {"error": "provider_has_links", "message": "Accounts are still linked to this provider. Disable it instead.", "links": 1}
+  }
+}

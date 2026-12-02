@@ -23,6 +23,7 @@ examples of its throttling subset and a test checks that both agree on every cod
 | `mfa-login.json` | `mfa_required`, the second step, `mfa_enrollment_required`, sign-in by emailed code |
 | `mfa-setup.json` | Authenticator setup and confirm (secret and recovery codes shown once) |
 | `passkeys.json` | Passkeys (WebAuthn, #156): sign-in, the second step, register, list, rename, remove, confirmation of sensitive actions and every refusal (decoded by Go and web tests) |
+| `oidc.json` | Sign-in providers (OpenID Connect, #337): start, the callback's redirect, completion (sign-in, link, confirmation), linked accounts, unlinking, the admin provider routes and every refusal (decoded by Go and web tests) |
 | `reset.json` | Reset link check and use (a login-shaped answer) |
 | `tokens.json` | Personal access tokens: create (the token is shown once), list, revoke one / all, and every refusal of the token gate |
 | `permissions.json` | GENERATED from the route table: the permission table (rule `auth/permissions`, below): every route with its access, the restrictions it accepts, its access token rule and the ownership it enforces |
@@ -287,6 +288,58 @@ credentials -> [mfa] -> [password change] -> [enrolment] -> full.
 - **Stored:** credential id, COSE public key, sign counter, transports, AAGUID, backup flags, attestation format, the
   label and dates, and a random 32-byte user handle per user. Deleted with the account; never in a personal export
   (security data, kept on a personal restore); in the server backup's database.
+
+## Sign-in providers (OpenID Connect, #337; `oidc.json`)
+
+- **Where.** Only with `QINQIN_PUBLIC_URL` (`https://` with a domain name, or `http://localhost`): the redirect URI is
+  that address + `/api/auth/oidc/callback`, which the administrator registers at the provider. Without it
+  `options.providers` is empty and the provider routes answer 409 `oidc_unavailable`.
+- **The flow:** authorization code with PKCE (S256), `state` and `nonce`. Start (`POST /api/auth/oidc/{slug}/start
+  {invite?, return?}`, its own per-client limit `oidc-start`: 20, then one per 3 s) answers `{url, binding,
+  expiresAt}`; keep `binding` in `sessionStorage` and navigate to `url`. The callback answers 303 to `/login`, to
+  `/settings?tab=account` (link, confirm) or to `qinqin://oidc` (`return: "app"`), with `#oidc=<handoff>` or
+  `#oidc-error=<code>` in the fragment (`flow_expired`, `cancelled`, `provider_error`, `token_invalid`, `busy`).
+  Clear the fragment, then `POST /api/auth/oidc/complete {handoff, binding, deviceName?}`. A flow lives 10 minutes, a
+  handoff 2; each is used once; a wrong binding spends the handoff (401 `oidc_handoff_invalid`).
+- **Checks** (server): discovery and keys over HTTPS only (http only for a loopback issuer), the discovered issuer
+  equal to the configured one, `iss`, `aud` (and `azp` with several audiences), `exp`, the signature, the `nonce`; a
+  confirmation also asks `prompt=login`, `max_age=0` and needs a fresh `auth_time`. No provider token is stored.
+- **Sign-in:** an account is found only through a link (provider, subject); an email never finds one. Answers are
+  those of `POST /api/auth/login`: `ok` with a token, `mfa_required` (qinqin's own second step; `email` is never a
+  method after a provider), `mfa_enrollment_required`; 403 `password_login_required` when the account's only second
+  step is email and it has a password. When the administrator trusts the provider's two-step sign-in (`trustMfa`),
+  the sign-in is complete by itself. Refusals: 403 `oidc_not_linked`, 409 `provider_account_exists` (the provider
+  vouches for an email verified on an account: nothing is made or linked), 403 `account_disabled`, `invite_invalid`,
+  422 `email_required`.
+- **New accounts** through a provider need the registration mode (`open`, or `invite` with `invite` given at start)
+  AND the provider's `allowSignup`. They have no password (`me.hasPassword: false`, `needsCurrentPassword: false`),
+  their email is stored unverified, the username comes from `preferred_username` (or the email), numbered when taken.
+- **Linked accounts** (full session of a person; never an access token): `GET /api/account/oidc` → `{available,
+  providers: [{slug, name}], links: [{id, providerId, slug, name, email, createdAt, lastUsedAt}], hasPassword,
+  passkeys}`. `POST /api/account/oidc/{slug}/link {password, code?}` or `{passkeyConfirmation}` or
+  `{providerConfirmation}` re-authenticates, then starts a flow (409 `oidc_already_linked`); its completion answers
+  `{status: "linked", link}` or 409 `oidc_subject_taken`. `DELETE /api/account/oidc/links/{id}` with the same
+  re-authentication (204; own links only, 404 otherwise; 409 `last_sign_in_method` when no password, passkey or other
+  link would remain, checked first).
+- **Provider confirmation:** `POST /api/account/oidc/{slug}/confirm {}` (403 `oidc_not_linked` for a provider the
+  caller has not linked) starts a fresh sign-in; its completion answers `{status: "confirmed", confirmation,
+  expiresAt}` (403 `oidc_wrong_account` for another provider account). `providerConfirmation` stands in for the
+  password wherever `passkeyConfirmation` is taken, and for the code too only when the provider is trusted; it also
+  sets the first password: `POST /api/account/password {newPassword, providerConfirmation, code?}` (403
+  `password_not_set` without one). Single use, five minutes, this session; 403 `confirmation_invalid` otherwise.
+- **Administration:** `GET /api/admin/oidc/providers` → `{providers: [{id, slug, name, issuer, clientId, secret
+  (none|set|undecryptable), scopes, enabled, allowSignup, trustMfa, createdAt, updatedAt, links, onlyMethod}],
+  available, secretsAvailable, callbackUrl?, reason?}`. `POST` (always re-authenticated) and `PUT
+  /api/admin/oidc/providers/{id}` (re-authenticated as `admin-reauth.json` `oidcProvider` says) answer the list;
+  the slug and the issuer never change; an enabled provider must be discoverable (422 `provider_discovery_failed`
+  with `reason`); 422 `invalid_provider` with `field`, 409 `provider_slug_taken`, `secret_unavailable`.
+  `DELETE` (re-authenticated) answers 204, or 409 `provider_has_links` with `links`. The client secret is sealed
+  with `QINQIN_SECRET` and never returned.
+- **Audit:** `oidc_provider_created`, `oidc_provider_updated`, `oidc_provider_deleted`, `oidc_linked`,
+  `oidc_unlinked`, `oidc_user_created`, `oidc_sign_in`, detail `provider` (the slug). Never a subject, email or token.
+- **Stored:** the provider settings (server data, in the server backup) and the links (provider, subject, the email
+  shown at linking, dates; deleted with the account, counted as `linkedAccounts` in the deletion preview, never in a
+  personal export).
 
 ## Second-wave rules
 - `mfa_required.methods` lists exactly what may be answered; `email` appears only after a password sign-in. After a
