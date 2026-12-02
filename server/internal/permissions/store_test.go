@@ -246,3 +246,34 @@ func TestForListsEveryKey(t *testing.T) {
 		t.Errorf("an unknown stored key broke the read: %v", err)
 	}
 }
+
+// TestSetGroupIsOneChange: values and narrowings together, all or nothing.
+func TestSetGroupIsOneChange(t *testing.T) {
+	w := newWorld(t)
+	if err := w.p.SetNarrowed(ctx, w.ann, w.class, map[permissions.Key]bool{permissions.ChangeTheme: true}); err != nil {
+		t.Fatal(err)
+	}
+	err := w.p.SetGroup(ctx, w.root, w.class, map[permissions.Key]string{permissions.AIOwnKey: permissions.ValueDeny},
+		map[permissions.Key]bool{"social": false})
+	if !errors.Is(err, permissions.ErrUnknownKey) {
+		t.Fatalf("reserved key: %v", err)
+	}
+	gs, _ := permissions.GroupSettings(ctx, w.db, w.class)
+	if gs[permissions.AIOwnKey].Value != permissions.ValueInherit {
+		t.Errorf("a refused change wrote a value: %+v", gs[permissions.AIOwnKey])
+	}
+	if err := w.p.SetGroup(ctx, w.root, w.class, map[permissions.Key]string{permissions.ChangeTheme: permissions.ValueAllow},
+		map[permissions.Key]bool{permissions.ChangeTheme: false}); err != nil {
+		t.Fatal(err)
+	}
+	gs, _ = permissions.GroupSettings(ctx, w.db, w.class)
+	if gs[permissions.ChangeTheme] != (permissions.GroupValue{Value: permissions.ValueAllow}) {
+		t.Errorf("after one change: %+v", gs[permissions.ChangeTheme])
+	}
+	if n := auditCount(t, w.db, "group_permission_changed"); n != 1 {
+		t.Errorf("%d value audit rows, want 1", n)
+	}
+	if n := auditCount(t, w.db, "group_permission_narrowed"); n != 2 {
+		t.Errorf("%d narrowing audit rows, want 2", n)
+	}
+}

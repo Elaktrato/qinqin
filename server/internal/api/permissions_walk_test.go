@@ -377,14 +377,22 @@ func TestThemeAndLanguageParts(t *testing.T) {
 	if st, pe := callRaw(t, "PUT", e.url, "/api/me/interface-language", e.ben, `{"language":"de"}`); st != 403 || pe.Permission != "changeLanguage" {
 		t.Errorf("interface language: %d %+v", st, pe)
 	}
-	var ws struct {
+	// ben's workspace: the one registration made, else a new Chinese one.
+	var list []struct {
 		ID int64 `json:"id"`
 	}
-	r = doJSON(t, "POST", e.url, "/api/workspaces", e.ben, map[string]any{"language": "ja", "name": "Japanese"})
-	decodeJSON(t, r, &ws)
-	if r.StatusCode != 201 {
-		t.Fatalf("create workspace = %d", r.StatusCode)
+	decodeJSON(t, doJSON(t, "GET", e.url, "/api/workspaces", e.ben, nil), &list)
+	if len(list) == 0 {
+		var ws struct {
+			ID int64 `json:"id"`
+		}
+		// The root's workspace sets the language up on a server without code packs.
+		doJSON(t, "POST", e.url, "/api/workspaces", e.root, map[string]any{"language": "zh", "name": "Chinese"}).Body.Close()
+		r = doJSON(t, "POST", e.url, "/api/workspaces", e.ben, map[string]any{"language": "zh", "name": "Chinese"})
+		decodeJSON(t, r, &ws)
+		list = append(list, ws)
 	}
+	ws := list[0]
 	wsPath := "/api/workspaces/" + itoa(ws.ID)
 	if st, pe := callRaw(t, "PUT", e.url, wsPath, e.ben, `{"settings":{"interfaceLanguage":"de"}}`); st != 403 || pe.Permission != "changeLanguage" {
 		t.Errorf("workspace language: %d %+v", st, pe)

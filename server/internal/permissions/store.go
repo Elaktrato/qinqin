@@ -180,6 +180,18 @@ func write(ctx context.Context, tx *sql.Tx, groupID int64, k Key, gv GroupValue,
 // edit returns the new setting and the audit event of a change (nil: no
 // change).
 func (s *Store) change(ctx context.Context, groupID int64, ks []Key, edit func(k Key, cur GroupValue) (GroupValue, *auth.AuditEvent)) error {
+	return s.changeMany(ctx, groupID, ks, func(k Key, cur GroupValue) (GroupValue, []auth.AuditEvent) {
+		next, ev := edit(k, cur)
+		if ev == nil {
+			return next, nil
+		}
+		return next, []auth.AuditEvent{*ev}
+	})
+}
+
+// changeMany is change with any number of audit events per key (none: no
+// change).
+func (s *Store) changeMany(ctx context.Context, groupID int64, ks []Key, edit func(k Key, cur GroupValue) (GroupValue, []auth.AuditEvent)) error {
 	tx, err := s.DB.BeginTx(ctx, nil)
 	if err != nil {
 		return fmt.Errorf("begin group permissions: %w", err)
@@ -194,20 +206,57 @@ func (s *Store) change(ctx context.Context, groupID int64, ks []Key, edit func(k
 	}
 	at := s.now()
 	for _, k := range ks {
-		next, ev := edit(k, cur[k])
-		if ev == nil {
+		next, evs := edit(k, cur[k])
+		if len(evs) == 0 {
 			continue
 		}
 		if err := write(ctx, tx, groupID, k, next, at); err != nil {
 			return fmt.Errorf("write group permission: %w", err)
 		}
-		ev.Detail["groupId"] = groupID
-		ev.Detail["field"] = string(k)
-		if err := auth.Audit(ctx, tx, *ev); err != nil {
-			return err
+		for _, ev := range evs {
+			ev.Detail["groupId"] = groupID
+			ev.Detail["field"] = string(k)
+			if err := auth.Audit(ctx, tx, ev); err != nil {
+				return err
+			}
 		}
 	}
 	return tx.Commit()
+}
+
+// SetGroup applies a server admin's values and narrowing changes to a
+// group in one transaction (the API's PUT /api/admin/groups/{id}/permissions).
+func (s *Store) SetGroup(ctx context.Context, actorID, groupID int64, values map[Key]string, narrowed map[Key]bool) error {
+	if err := checkKeys(values); err != nil {
+		return err
+	}
+	if err := checkKeys(narrowed); err != nil {
+		return err
+	}
+	for k, v := range values {
+		if !ValidValue(v) {
+			return fmt.Errorf("%w: %s must be inherit, allow or deny", ErrInput, k)
+		}
+	}
+	union := map[Key]bool{}
+	for k := range values {
+		union[k] = true
+	}
+	for k := range narrowed {
+		union[k] = true
+	}
+	return s.changeMany(ctx, groupID, sortedKeys(union), func(k Key, cur GroupValue) (GroupValue, []auth.AuditEvent) {
+		var evs []auth.AuditEvent
+		if v, ok := values[k]; ok && cur.Value != v {
+			cur.Value = v
+			evs = append(evs, auth.AuditEvent{Action: "group_permission_changed", ActorID: actorID, Detail: map[string]any{"to": v}})
+		}
+		if n, ok := narrowed[k]; ok && cur.Narrowed != n {
+			cur.Narrowed = n
+			evs = append(evs, auth.AuditEvent{Action: "group_permission_narrowed", ActorID: actorID, Detail: map[string]any{"enabled": n}})
+		}
+		return cur, evs
+	})
 }
 
 // SetGroupValues sets the server admin's value of keys in a group

@@ -326,12 +326,7 @@ func (s *server) handleAdminPutGroupPermissions(w http.ResponseWriter, r *http.R
 			return
 		}
 	}
-	st := s.permissionStore()
-	err := st.SetGroupValues(r.Context(), u.ID, id, toKeys(in.Values))
-	if err == nil {
-		err = st.SetNarrowed(r.Context(), u.ID, id, toKeys(in.Narrowed))
-	}
-	if err != nil {
+	if err := s.permissionStore().SetGroup(r.Context(), u.ID, id, toKeys(in.Values), toKeys(in.Narrowed)); err != nil {
 		if !writePermissionError(w, err) {
 			writeInternal(w, r)
 		}
