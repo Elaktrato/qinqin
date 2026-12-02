@@ -7,6 +7,7 @@ import (
 	"fmt"
 
 	"qinqin/internal/model"
+	"qinqin/internal/pack"
 )
 
 // Installed is one installed dictionary as the dictionaries table holds it.
@@ -16,19 +17,31 @@ type Installed struct {
 	// Local: the server's own copy of a user's Yomitan file
 	// (docs/contracts/yomitan/README.md, "A local pack").
 	Local bool
+	// Scope (#318): pack.ScopeServer, ScopeGroup or ScopePersonal; GroupID
+	// and GroupName name a group dictionary's group.
+	Scope     string
+	GroupID   int64
+	GroupName string
 }
 
-const installedColumns = `id, name, version, license, attribution, notice, pack_id, language, local`
+const installedColumns = `d.id, d.name, d.version, d.license, d.attribution, d.notice, d.pack_id, d.language, d.local,
+	d.scope, IFNULL(d.owner_group_id, 0), IFNULL(g.name, '')`
+
+const installedFrom = ` FROM dictionaries d LEFT JOIN user_groups g ON g.id = d.owner_group_id`
 
 func scanInstalled(row interface{ Scan(...any) error }) (Installed, error) {
 	var d Installed
-	err := row.Scan(&d.ID, &d.Name, &d.Version, &d.License, &d.Attribution, &d.Notice, &d.PackID, &d.Language, &d.Local)
+	err := row.Scan(&d.ID, &d.Name, &d.Version, &d.License, &d.Attribution, &d.Notice, &d.PackID, &d.Language, &d.Local,
+		&d.Scope, &d.GroupID, &d.GroupName)
 	return d, err
 }
 
-// List returns every installed dictionary in install order, never nil.
+// List returns every installed dictionary ctx's viewer may see (#318:
+// server dictionaries, their own and their groups'; without a viewer the
+// server's) in install order, never nil.
 func List(ctx context.Context, sqlDB *sql.DB) ([]Installed, error) {
-	rows, err := sqlDB.QueryContext(ctx, `SELECT `+installedColumns+` FROM dictionaries WHERE deleted_at IS NULL ORDER BY id`)
+	rows, err := sqlDB.QueryContext(ctx, `SELECT `+installedColumns+installedFrom+` WHERE d.deleted_at IS NULL AND `+
+		pack.VisibleCondition(ctx, "d")+` ORDER BY d.id`)
 	if err != nil {
 		return nil, err
 	}
@@ -48,7 +61,7 @@ func List(ctx context.Context, sqlDB *sql.DB) ([]Installed, error) {
 // it is not installed.
 func ByPack(ctx context.Context, sqlDB *sql.DB, packID string) (Installed, error) {
 	d, err := scanInstalled(sqlDB.QueryRowContext(ctx,
-		`SELECT `+installedColumns+` FROM dictionaries WHERE pack_id = ? AND deleted_at IS NULL`, packID))
+		`SELECT `+installedColumns+installedFrom+` WHERE d.pack_id = ? AND d.deleted_at IS NULL`, packID))
 	if errors.Is(err, sql.ErrNoRows) {
 		return Installed{}, ErrNotFound
 	}
@@ -78,8 +91,8 @@ func Credits(ctx context.Context, sqlDB *sql.DB, ids []int64) (map[int64]model.D
 		}
 		var d model.Dictionary
 		if err := sqlDB.QueryRowContext(ctx, `
-			SELECT id, pack_id, name, license, attribution FROM dictionaries WHERE id = ?`,
-			id).Scan(&d.ID, &d.PackID, &d.Name, &d.License, &d.Attribution); err != nil {
+			SELECT id, pack_id, name, license, attribution, scope FROM dictionaries WHERE id = ?`,
+			id).Scan(&d.ID, &d.PackID, &d.Name, &d.License, &d.Attribution, &d.Scope); err != nil {
 			return nil, fmt.Errorf("dictionary %d: %w", id, err)
 		}
 		out[id] = d

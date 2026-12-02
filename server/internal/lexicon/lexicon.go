@@ -338,7 +338,16 @@ const searchOnlyLast = `(f.flags LIKE '%"sK"%')`
 
 // localFilter, over the entries alias e, leaves out a local dictionary's
 // headwords when its parameter is 1 (Store.NoLocal).
-const localFilter = ` AND (? = 0 OR e.ext_key NOT LIKE '` + LocalKeyPrefix + `%')`
+const localFilter = ` AND (? = 0 OR e.ext_key NOT LIKE '` + LocalKeyPrefix + `%')` + scopeMark
+
+// scopeMark is replaced by the caller's headword condition
+// (pack.LocalEntryCondition, #318) when a query with localFilter runs.
+const scopeMark = ` /*scope*/`
+
+// scoped is query with its scopeMark replaced for ctx.
+func scoped(ctx context.Context, query string) string {
+	return strings.Replace(query, scopeMark, pack.LocalEntryCondition(ctx, "e"), 1)
+}
 
 // Best returns the best-ranked active entry of the language and kind that
 // has form as an active form: an entry where the form is not search-only
@@ -364,7 +373,7 @@ func (s Store) getResolved(ctx context.Context, id int64, err error) (*Entry, er
 // bestID is Best without loading the entry.
 func (s Store) bestID(ctx context.Context, language, kind, form string) (int64, error) {
 	var id int64
-	err := s.DB.QueryRowContext(ctx, bestQuery, form, language, kind, s.NoLocal, kind).Scan(&id)
+	err := s.DB.QueryRowContext(ctx, scoped(ctx, bestQuery), form, language, kind, s.NoLocal, kind).Scan(&id)
 	if errors.Is(err, sql.ErrNoRows) {
 		return 0, ErrNotFound
 	}
@@ -425,7 +434,7 @@ func (s Store) bestWordID(ctx context.Context, language, form string) (int64, er
 	if plain == form {
 		hiragana = 1 // NormalizeReading folds katakana to hiragana: an unchanged word is hiragana
 	}
-	err = s.DB.QueryRowContext(ctx, bestKanaWordQuery, plain, hiragana, language, s.NoLocal, form).Scan(&id)
+	err = s.DB.QueryRowContext(ctx, scoped(ctx, bestKanaWordQuery), plain, hiragana, language, s.NoLocal, form).Scan(&id)
 	if errors.Is(err, sql.ErrNoRows) {
 		return 0, ErrNotFound
 	}
@@ -471,7 +480,7 @@ func (s Store) BestWordReadingID(ctx context.Context, language, form, reading st
 		p := lang.For(language)
 		kana, toneless := p.NormalizeReading("kana", reading), p.NormalizeReading("pinyin", reading)
 		var id int64
-		err := s.DB.QueryRowContext(ctx, bestFormReadingQuery, form, language, s.NoLocal, kana, toneless, reading).Scan(&id)
+		err := s.DB.QueryRowContext(ctx, scoped(ctx, bestFormReadingQuery), form, language, s.NoLocal, kana, toneless, reading).Scan(&id)
 		if err == nil {
 			return id, nil
 		}
@@ -683,7 +692,7 @@ func (s Store) loadChunk(ctx context.Context, ids []any, byID map[int64]*Entry) 
 
 	rows, err := s.DB.QueryContext(ctx, `
 		SELECT id, language, kind, ext_key, pri, uk, attrs, updated_at FROM entries
-		WHERE id IN (`+in+`) AND deleted_at IS NULL`, ids...)
+		WHERE id IN (`+in+`) AND deleted_at IS NULL`+pack.LocalEntryCondition(ctx, "entries"), ids...)
 	if err != nil {
 		return fmt.Errorf("load entries: %w", err)
 	}
