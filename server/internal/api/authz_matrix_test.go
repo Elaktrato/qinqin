@@ -526,6 +526,8 @@ var authzProbes = map[string][]authzProbe{
 		{path: "/api/groups/{grpA}/invites/{invB}"}},
 	// Permissions per group (#319): group admins only, like the members list.
 	"GET /api/groups/{id}/permissions": {{path: "/api/groups/{grpB}/permissions"}, {path: "/api/groups/{grpC}/permissions", want: 403}},
+	// #315: a group admin of A gets 404 for B's members, a plain member 403.
+	"GET /api/groups/{id}/overview": {{path: "/api/groups/{grpB}/overview"}, {path: "/api/groups/{grpC}/overview", want: 403}},
 	"PUT /api/groups/{id}/permissions": {{path: "/api/groups/{grpB}/permissions", body: `{"narrowed":{"aiOwnKey":true}}`},
 		{path: "/api/groups/{grpC}/permissions", body: `{"narrowed":{"aiOwnKey":true}}`, want: 403}},
 	"PUT /api/rows/{key}":    {{path: "/api/rows/known:1?workspace={wsB}", body: `{"id":"taken"}`}},

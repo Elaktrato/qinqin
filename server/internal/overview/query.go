@@ -2,7 +2,6 @@ package overview
 
 import (
 	"cmp"
-	"errors"
 	"math"
 	"net/url"
 	"slices"
@@ -32,8 +31,10 @@ var (
 func AdminSorts() []string { return slices.Clone(adminSorts) }
 func GroupSorts() []string { return slices.Clone(groupSorts) }
 
-// ErrQuery is a bad query parameter; the message names it.
-var ErrQuery = errors.New("bad overview query")
+// QueryError is a bad query parameter; the message names it.
+type QueryError struct{ Msg string }
+
+func (e *QueryError) Error() string { return e.Msg }
 
 // Query is a parsed page request.
 type Query struct {
@@ -46,7 +47,7 @@ type Query struct {
 	Text          string
 }
 
-func bad(msg string) error { return errors.Join(ErrQuery, errors.New(msg)) }
+func bad(msg string) error { return &QueryError{Msg: msg} }
 
 // ParseQuery reads offset, limit, sort, order, inactiveDays and, for the
 // server admin's view (admin), group, noTwoStep and q.

@@ -126,6 +126,7 @@ type server struct {
 	push       *pushSetup       // nil: the defaults (WithPush)
 	testGate   reminderTestGate // one reminder test a minute per account
 	storage    storageState     // the last storage report and the running scan (#310)
+	overview   overviewState    // the user overview's activity cache (#315)
 	health     healthState      // the health checks and the repairs running (#309)
 	packRoots  []string         // the seed roots the health checks read (WithPackRoots)
 	apply      applyState       // the deployment provider, the image and the reseed (#153, #155)
@@ -334,7 +335,7 @@ const (
 	accAdmin  access = "admin"  // requireAdmin: a full admin session
 	// accAdminSignedIn is accAdmin for routes that tell an anonymous caller 401
 	// (sign in) and a signed-in non-admin 403 forbidden: the AI custom endpoints
-	// and the storage overview (#310).
+	// and the storage overview (#310), the user overview (#315).
 	accAdminSignedIn access = "admin-signed-in"
 	accSession       access = "session" // requirePrincipal with the restrictions listed in route.allow
 	// accGroupAdmin is requireGroupAdmin (#313): a full session (anonymous
@@ -479,6 +480,10 @@ func (s *server) routes() []route {
 		{"GET /api/admin/groups/{id}/permissions", s.handleAdminGetGroupPermissions, accAdmin, nil, noTok, ownAdmin},
 		{"PUT /api/admin/groups/{id}/permissions", s.handleAdminPutGroupPermissions, accAdmin, nil, noTok, ownAdmin},
 		{"GET /api/groups/{id}/permissions", s.handleGroupPermissions, accGroupAdmin, nil, noTok, ownGroup},
+		// The user overview (#315, docs/contracts/user-overview/): numbers only.
+		{"GET /api/groups/{id}/overview", s.handleGroupOverview, accGroupAdmin, nil, noTok, ownGroup},
+		{"GET /api/admin/user-overview", s.handleAdminUserOverview, accAdminSignedIn, nil, noTok, ownAdmin},
+		{"GET /api/admin/user-overview/{id}", s.handleAdminUserOverviewDetail, accAdminSignedIn, nil, noTok, ownAdmin},
 		{"PUT /api/groups/{id}/permissions", s.handlePutGroupPermissions, accGroupAdmin, nil, noTok, ownGroup},
 		{"GET /api/admin/users", s.handleAdminListUsers, accAdmin, nil, noTok, ownAdmin},
 		{"POST /api/admin/users", s.handleAdminCreateUser, accAdmin, nil, noTok, ownAdmin},

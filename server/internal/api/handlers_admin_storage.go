@@ -47,8 +47,8 @@ type storageState struct {
 	done     chan struct{} // test hook: receives once per finished scan
 }
 
-// requireStorageAdmin is requireAdmin for the storage routes
-// (accAdminSignedIn): an anonymous caller is told to sign in (401), a
+// requireStorageAdmin is requireAdmin for the storage routes and the user
+// overview (#315) (accAdminSignedIn): an anonymous caller is told to sign in (401), a
 // signed-in non-admin, a restricted session or an access token is refused
 // (403).
 func (s *server) requireStorageAdmin(w http.ResponseWriter, r *http.Request) *model.User {
