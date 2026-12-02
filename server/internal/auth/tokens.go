@@ -28,6 +28,7 @@ const (
 	// expired) before the janitor deletes it.
 	TokenExpiredKeep = 30 * 24 * time.Hour
 	// MaxTokenDays bounds expiresInDays; there are no never-expiring tokens.
+	// An operator may lower it (TokenPolicy.MaxDays), never raise it.
 	MaxTokenDays = 365
 
 	maxTokenNameRunes = 64
@@ -54,11 +55,36 @@ func (e *TokenRequestError) Error() string { return "invalid access token reques
 func (e *TokenRequestError) Unwrap() error { return ErrTokenRequest }
 
 // TokenRequest is what a user asks for. WorkspaceID nil: all workspaces.
+// MaxDays is the operator's maximum lifetime (TokenPolicy.MaxDays); 0 means
+// MaxTokenDays.
 type TokenRequest struct {
 	Name          string
 	Scope         string
 	WorkspaceID   *int64
 	ExpiresInDays int
+	MaxDays       int
+}
+
+// TokenPolicy is the server's token lifetime (#328, owner decision: 90 days
+// by default, configurable): the lifetime a request that names none gets,
+// and the longest one allowed (QINQIN_TOKEN_DAYS, QINQIN_TOKEN_MAX_DAYS).
+type TokenPolicy struct {
+	DefaultDays int `json:"defaultDays"`
+	MaxDays     int `json:"maxDays"`
+}
+
+// DefaultTokenPolicy is 90 days by default, at most 365.
+var DefaultTokenPolicy = TokenPolicy{DefaultDays: 90, MaxDays: MaxTokenDays}
+
+// Valid reports whether 1 <= DefaultDays <= MaxDays <= MaxTokenDays.
+func (p TokenPolicy) Valid() error {
+	if p.MaxDays < 1 || p.MaxDays > MaxTokenDays {
+		return fmt.Errorf("the longest token lifetime must be 1 to %d days", MaxTokenDays)
+	}
+	if p.DefaultDays < 1 || p.DefaultDays > p.MaxDays {
+		return fmt.Errorf("the default token lifetime must be 1 to %d days (the longest)", p.MaxDays)
+	}
+	return nil
 }
 
 // TokenInfo is one row of the token list. Never the token, never the hash.
@@ -120,8 +146,12 @@ func (req TokenRequest) validate() (string, error) {
 	if req.Scope != ScopeRead && req.Scope != ScopeWrite {
 		return "", &TokenRequestError{"scope", "The scope must be read or write."}
 	}
-	if req.ExpiresInDays < 1 || req.ExpiresInDays > MaxTokenDays {
-		return "", &TokenRequestError{"expiresInDays", "The expiry must be 1 to 365 days."}
+	max := req.MaxDays
+	if max < 1 || max > MaxTokenDays {
+		max = MaxTokenDays
+	}
+	if req.ExpiresInDays < 1 || req.ExpiresInDays > max {
+		return "", &TokenRequestError{"expiresInDays", fmt.Sprintf("The expiry must be 1 to %d days.", max)}
 	}
 	return name, nil
 }
@@ -371,4 +401,60 @@ func touchToken(ctx context.Context, sqlDB *sql.DB, tokenID, userID int64, last 
 		return fmt.Errorf("touch access token: %w", err)
 	}
 	return nil
+}
+
+// ClampTokenExpiry shortens every live token (expiring after at) whose
+// expiry lies more than maxDays after its creation to created_at + maxDays,
+// or to at when that is already past: a lowered QINQIN_TOKEN_MAX_DAYS
+// applies to the tokens made before it. It returns how many it changed.
+func ClampTokenExpiry(ctx context.Context, sqlDB *sql.DB, maxDays int, at time.Time) (int, error) {
+	if maxDays < 1 || maxDays >= MaxTokenDays {
+		return 0, nil
+	}
+	tx, err := sqlDB.BeginTx(ctx, nil)
+	if err != nil {
+		return 0, err
+	}
+	defer tx.Rollback()
+	nowStr := at.UTC().Format(time.RFC3339)
+	rows, err := tx.QueryContext(ctx, `SELECT id, created_at, expires_at FROM access_tokens WHERE expires_at > ?`, nowStr)
+	if err != nil {
+		return 0, fmt.Errorf("clamp tokens: %w", err)
+	}
+	type change struct {
+		id      int64
+		expires string
+	}
+	var changes []change
+	for rows.Next() {
+		var id int64
+		var created, expires string
+		if err := rows.Scan(&id, &created, &expires); err != nil {
+			rows.Close()
+			return 0, fmt.Errorf("clamp tokens: %w", err)
+		}
+		c, err1 := time.Parse(time.RFC3339, created)
+		e, err2 := time.Parse(time.RFC3339, expires)
+		if err1 != nil || err2 != nil {
+			continue
+		}
+		limit := c.Add(time.Duration(maxDays) * 24 * time.Hour)
+		if !e.After(limit) {
+			continue
+		}
+		if limit.Before(at) {
+			limit = at
+		}
+		changes = append(changes, change{id, limit.UTC().Format(time.RFC3339)})
+	}
+	rows.Close()
+	if err := rows.Err(); err != nil {
+		return 0, fmt.Errorf("clamp tokens: %w", err)
+	}
+	for _, c := range changes {
+		if _, err := tx.ExecContext(ctx, `UPDATE access_tokens SET expires_at = ? WHERE id = ?`, c.expires, c.id); err != nil {
+			return 0, fmt.Errorf("clamp tokens: %w", err)
+		}
+	}
+	return len(changes), tx.Commit()
 }

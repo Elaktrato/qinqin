@@ -2,13 +2,14 @@
 // needs a signed-in session; an access token is refused on them. The token
 // string of create is shown once and never stored by the app.
 import { api } from './client';
-import type { TokenDto } from '$lib/account/tokensView';
+import { lifetimeOf, type TokenDto, type TokenLifetime } from '$lib/account/tokensView';
 
 export interface CreateTokenBody {
 	name: string;
 	scope: 'read' | 'write';
 	workspaceId: number | null;
-	expiresInDays: number;
+	/** Left out: the server's default lifetime (#328). */
+	expiresInDays?: number;
 	currentPassword?: string;
 	/** A current authenticator or recovery code; required from a user with an authenticator (#325). */
 	code?: string;
@@ -20,9 +21,15 @@ export function createToken(body: CreateTokenBody): Promise<{ token: string; acc
 	return api('/api/account/tokens', { method: 'POST', body });
 }
 
-export async function listTokens(): Promise<TokenDto[]> {
-	const out = await api<{ accessTokens: TokenDto[] }>('/api/account/tokens');
-	return Array.isArray(out?.accessTokens) ? out.accessTokens : [];
+export interface TokenList {
+	tokens: TokenDto[];
+	/** The server's default and longest lifetime (#328). */
+	lifetime: TokenLifetime;
+}
+
+export async function listTokens(): Promise<TokenList> {
+	const out = await api<{ accessTokens: TokenDto[]; defaultDays?: number; maxDays?: number }>('/api/account/tokens');
+	return { tokens: Array.isArray(out?.accessTokens) ? out.accessTokens : [], lifetime: lifetimeOf(out) };
 }
 
 export function revokeToken(id: number): Promise<void> {

@@ -8,6 +8,7 @@ import {
 	exceptionProblems,
 	gate,
 	goFindings,
+	lockfileProblems,
 	npmFindings,
 	parseJSONStream,
 	trivyIgnore
@@ -133,4 +134,24 @@ test('the committed exceptions file is valid and none is past its review date', 
 	const file = JSON.parse(readFileSync(join(root, '.github', 'vulnerability-exceptions.json'), 'utf8'));
 	assert.ok(Array.isArray(file.exceptions));
 	assert.deepEqual(exceptionProblems(file.exceptions, new Date().toISOString().slice(0, 10)), []);
+});
+
+test('lockfileProblems: the Gradle lock state holds only what ships, and is not empty', () => {
+	const head = '# This is a Gradle generated file for dependency locking.\n# Manual edits can break the build and are not advised.\n# This file is expected to be part of source control.\n';
+	const good = head + 'androidx.core:core:1.15.0=releaseRuntimeClasspath\nandroidx.webkit:webkit:1.12.1=releaseRuntimeClasspath\nempty=\n';
+	assert.deepEqual(lockfileProblems(good, ['releaseRuntimeClasspath']), []);
+	// The build classpath (lint, the unified test platform) must not be scanned as if it shipped.
+	const wide = head + 'io.netty:netty-handler:4.1.110.Final=_internal-unified-test-platform-android-device-provider-ddmlib,lintClassChecks\nandroidx.core:core:1.15.0=debugRuntimeClasspath,releaseRuntimeClasspath\nempty=\n';
+	assert.deepEqual(lockfileProblems(wide, ['releaseRuntimeClasspath']), [
+		'io.netty:netty-handler:4.1.110.Final is locked for configurations that do not ship: _internal-unified-test-platform-android-device-provider-ddmlib, lintClassChecks',
+		'androidx.core:core:1.15.0 is locked for configurations that do not ship: debugRuntimeClasspath'
+	]);
+	// An empty lock state would scan clean: refused, like an empty licence report.
+	assert.deepEqual(lockfileProblems(head + 'empty=releaseRuntimeClasspath\n', ['releaseRuntimeClasspath']), [
+		'no dependency is locked: the scan would see nothing'
+	]);
+	assert.deepEqual(lockfileProblems(head + 'not a lock line\n', ['releaseRuntimeClasspath']), [
+		'unreadable line: not a lock line',
+		'no dependency is locked: the scan would see nothing'
+	]);
 });

@@ -319,7 +319,8 @@ which theme packs an administrator installed.
 ## Built-in themes
 
 Embedded in the server binary (`server/internal/themes/builtin/<pack>/`), always present, never stored, never
-uninstalled; an uploaded pack may not use a built-in pack id or theme id (400 `pack_invalid`). Order (pinned by
+uninstalled; an uploaded pack may not use a built-in pack id or theme id, nor a theme id starting with `own-` (Your
+themes) (400 `pack_invalid`). Order (pinned by
 `themes-api.json` `builtinPacks`): `qinqin` (`qinqin-day`, `qinqin-night`, `qinqin-deep`, `qinqin-contrast-light`,
 `qinqin-contrast-dark`), `qinqin-extras`
 (`qinqin-neon-light`, `qinqin-neon-dark`, `qinqin-pigment-light`, `qinqin-pigment-dark`, `qinqin-pop-light`,
@@ -345,6 +346,58 @@ and `raised`, and for `onAccent` on every accent (`builtin_test.go`). The `appea
 The default pair is `qinqin-day` (light, accent `azure`) and `qinqin-night` (dark, accent `cyan`); a fresh account
 and the offline first paint use it (design §7a, issue #108). An account that stored an explicit theme keeps it.
 
+## Your themes
+
+A signed-in learner keeps up to **32** themes of their own (#311), made in the theme editor (Settings → Appearance →
+"Make your own theme", `/settings/themes`). Plan: `docs/superpowers/plans/2026-12-01-311-theme-editor.md`. Fixture:
+`own-themes.json` (rule `themes/own-themes`).
+
+- **A personal theme is a theme of the theme file** (the members, rules and strictness of one entry of
+  `themes.json`) whose `id` starts with **`own-`** (`own-` alone is no id). An uploaded theme pack may not use a theme
+  id with that prefix (400 `pack_invalid`), so a personal id never meets an installed one. The id is the client's:
+  the web makes it from the name (`own-<letters and digits of the name>`, `own-theme` when none are left, `-2`, `-3`
+  … when taken). Colours are lower-case `#rrggbb` and nothing else: **no `url()`, no colour names, no CSS of any
+  kind** reaches a stored theme (`security` cases); the web's preview writes only `--name: #hex` declarations.
+- **The contrast gate.** The review checks of the Contrast section run as the learner edits. **A failing text check
+  (minimum 4.5) blocks saving** — in the editor and on the server (422 `theme_contrast` with `checks` and
+  `blocking`); a failing 3:1 check (grades, accents) is shown as a warning and the theme saves (an accent below 3:1
+  is not offered anyway, Derived tokens). Derived tokens are shown, never set: the file format has none.
+- **Private:** only their owner lists, saves, deletes or exports them; no other user, no administrator route, no
+  access token. They are not in `GET /api/themes` (public). The web's theme store lists them after the installed
+  themes while their owner is signed in, so the `appearance` row can name one; a row that names one paints only once
+  they are known (offline: the device's last tokens stay), and a deleted one paints the slot default (Resolve).
+  **High contrast** (#234) replaces a personal theme like any other slot theme: with `contrast: high`, or `system` on a
+  device that prefers more contrast, the slot paints its high-contrast theme, without waiting for your themes; the row
+  keeps the personal theme, which comes back when the device stops asking for more contrast.
+- **Stored data:** `user_themes` (migration 074), user data in the storage report; deleted with the account (deletion
+  preview `ownThemes`); in the personal backup as `account.json` `ownThemes` (`backup/README.md`), replaced on a
+  restore with every theme validated again.
+
+| Route | Answer |
+| --- | --- |
+| `GET /api/themes/own` | `{themes: [...], limit: 32}`: oldest first, each in the `GET /api/themes` shape with `packId ""`, `builtin false` and `own: true` |
+| `PUT /api/themes/own/{id}` (the theme as the body, at most 16 KiB) | 201 new, 200 replaced, with the theme; 400 `theme_invalid` (`code`, `path` of the theme-file validation; also an id without `own-`), 400 `bad_request` (the body's id is not the path's), 413 `too_large`, 422 `theme_contrast`, 409 `theme_limit` (a 33rd theme) |
+| `DELETE /api/themes/own/{id}` | 204, or 404 `not_found` |
+| `POST /api/themes/own/import` (multipart `file`, the shared intake's rule `theme`: 256 KiB, JSON text) | `{themes: [{theme, checks, blocking}]}` (`theme` in the theme file's form, exactly what `PUT` takes): the file validated as a `themes.json` (strict; 400 `theme_invalid` with `code` and `path`), each id made personal (`importIds`: the prefix added unless present, cut to 64 bytes, a trailing hyphen dropped). **Nothing is stored**: the learner saves through `PUT` |
+| `GET /api/themes/own/{id}/export?as=file\|pack` | a download (`Content-Disposition: attachment`, `nosniff`, `no-store`): `file` is `<id>.json`, a `themes.json` with the theme under its export id (`exportIds`: the prefix dropped, `-custom` added when a built-in theme has that id), which imports back to the same theme; `pack` is `theme-<id>.zip` (`manifest.json` with `id: theme-<id>`, `license: CC0-1.0`, an attribution naming the theme and the editor, never the user; and `themes.json`), which an administrator installs through the staged upload with its review |
+
+Every route needs a signed-in user (401 without one) and refuses access tokens (`noTok`). In the permission table (`auth/permissions.json`, #323) `GET /api/themes/own`, `PUT …/{id}` and `POST …/import` are
+`self` (a `PUT` id is a key among the caller's own themes: another user's id makes a theme of the caller's), `DELETE …/{id}`
+and `GET …/{id}/export` are `object` (another user's id answers 404). The service worker keeps
+`GET /api/themes/own` per credential (`pwa/`).
+
+Ruling: your themes are a validated server table, not a keyed row — keyed rows are stored unvalidated and a theme
+value reaches CSS — cost: five routes and their bookkeeping.
+
+Ruling: every failing text check blocks a save; 3:1 checks warn — the issue's "never for failures of the minimum text
+contrast", read strictly — cost: a learner starting from Dracula, Nord or Catppuccin Latte lifts `muted` or `bad`
+first.
+
+Ruling: import answers drafts and never stores — one write path (`PUT`) holds every rule — cost: one more tap.
+
+Ruling: the pack export is CC0 1.0 and never names the user — a pack needs a licence and an attribution to install, and
+the administrator reviews it at install — cost: a learner who wants another licence edits the manifest.
+
 ## Android
 
 Android reads the same theme files through `GET /api/themes`, the same `appearance` row and the same derivation;
@@ -369,4 +422,5 @@ it implements the validation only if it ever installs theme packs itself (it doe
 | `contrast.json` | ratios, rounding, the review checks | Go `server/internal/themes/contrast_test.go`; web `apps/web/src/lib/theme/contrast.test.ts` |
 | `themes-api.json` | the built-in packs and theme ids in order | Go `server/internal/themes/builtin_test.go`, `server/internal/api/handlers_themes_test.go` |
 | `appearance.json` | the `appearance` row: defaults, parse, resolve, write, the example row | Go `server/cmd/qinqin/core_appearance_test.go`, `server/internal/backup/appearance_test.go` (the example row through every pull form, push, export and restore); web `apps/web/src/lib/theme/appearance.test.ts` |
+| `own-themes.json` | your themes: the prefix and limits, one personal theme's validation, blocking and warning checks, import and export ids, the CSS-injection cases | Go `server/internal/themes/own_test.go`, `server/internal/api/handlers_own_themes_test.go`; web `apps/web/src/lib/theme/editor.test.ts`, `apps/web/src/lib/api/ownThemes.test.ts` |
 | `derive.json` | derived tokens | Go `server/internal/themes/derive_test.go`; web `apps/web/src/lib/theme/derive.test.ts` (also the CSS property table) |

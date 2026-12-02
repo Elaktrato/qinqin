@@ -12,7 +12,7 @@
 	import Msg from '$lib/ui/Msg.svelte';
 	import { createToken } from '$lib/api/tokens';
 	import PasskeyConfirm from '$lib/account/PasskeyConfirm.svelte';
-	import { DEFAULT_EXPIRY, EXPIRY_CHOICES, exampleCommand, scopeText, validateTokenForm, type TokenDto } from '$lib/account/tokensView';
+	import { DEFAULT_LIFETIME, expiryChoices, exampleCommand, scopeText, validateTokenForm, type TokenDto, type TokenLifetime } from '$lib/account/tokensView';
 
 	// "New token": the form, then a one-time view of the token. The token
 	// lives in this component's state only; closing drops it (it is never
@@ -21,11 +21,14 @@
 	// current code (or a recovery code) before it mints a token (#325).
 	let {
 		workspaces,
+		lifetime = DEFAULT_LIFETIME,
 		needsCode = false,
 		oncreated,
 		onclose
 	}: {
 		workspaces: { id: number; name: string }[];
+		/** The server's default and longest token lifetime (#328). */
+		lifetime?: TokenLifetime;
 		needsCode?: boolean;
 		oncreated: (t: TokenDto) => void;
 		onclose: () => void;
@@ -38,7 +41,10 @@
 	let name = $state('');
 	let scope = $state<'read' | 'write'>('read');
 	let workspace = $state('');
-	let days = $state(String(DEFAULT_EXPIRY));
+	// The form starts at the server's default lifetime; it is read once.
+	// svelte-ignore state_referenced_locally
+	let days = $state(String(lifetime.defaultDays));
+	const choices = $derived(expiryChoices(lifetime));
 	let password = $state('');
 	let code = $state('');
 	let busy = $state(false);
@@ -62,7 +68,7 @@
 		error = '';
 		// A passkey confirmation stands in for the password (#156).
 		const form = { name, scope, days: Number(days), password: passkeyConfirmation ? '-' : password };
-		const check = validateTokenForm(form);
+		const check = validateTokenForm(form, lifetime.maxDays);
 		if (!check.ok) {
 			error = check.message;
 			await tick();
@@ -161,7 +167,7 @@
 			<Select
 				label={t('settings.tokens.create.expiresAfter')}
 				bind:value={days}
-				options={EXPIRY_CHOICES.map((d) => ({
+				options={choices.map((d) => ({
 					value: String(d),
 					label: t('settings.tokens.create.days', { count: d })
 				}))}

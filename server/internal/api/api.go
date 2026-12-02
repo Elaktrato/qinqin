@@ -98,10 +98,11 @@ type server struct {
 	trusted       []netip.Prefix  // proxies whose X-Forwarded-For is believed; nil: DefaultTrustedProxies
 	extOrigins    map[string]bool // add-on origins CORS allows (cors.go); nil: DefaultExtensionOrigins
 
-	authPolicy  *AuthPolicy // nil: DefaultAuthPolicy
-	limits      *authLimits // sign-in throttling state, built by New
-	hash        hashers     // password hashing entry points (tests swap them)
-	mfa         *auth.MFA   // TOTP secrets and recovery codes (always set; no sealer = unavailable)
+	authPolicy  *AuthPolicy       // nil: DefaultAuthPolicy
+	limits      *authLimits       // sign-in throttling state, built by New
+	hash        hashers           // password hashing entry points (tests swap them)
+	mfa         *auth.MFA         // TOTP secrets and recovery codes (always set; no sealer = unavailable)
+	tokenPolicy *auth.TokenPolicy // nil: auth.DefaultTokenPolicy
 	sealCur     *secretbox.Sealer
 	sealPrev    *secretbox.Sealer
 	mailDownLog sync.Once     // logs the mail-outage sign-in refusal once per start
@@ -125,6 +126,8 @@ type server struct {
 	push       *pushSetup       // nil: the defaults (WithPush)
 	testGate   reminderTestGate // one reminder test a minute per account
 	storage    storageState     // the last storage report and the running scan (#310)
+	health     healthState      // the health checks and the repairs running (#309)
+	packRoots  []string         // the seed roots the health checks read (WithPackRoots)
 	apply      applyState       // the deployment provider, the image and the reseed (#153, #155)
 	offsite    *offsite.Runner  // off-site backups and restore tests (#233); set by newServer
 }
@@ -192,6 +195,25 @@ func WithAI(svc *ai.Service) Option { return func(s *server) { s.ai = svc } }
 // sealer an authenticator cannot be enrolled or verified.
 func WithSecrets(current, previous *secretbox.Sealer) Option {
 	return func(s *server) { s.sealCur, s.sealPrev = current, previous }
+}
+
+// WithTokenPolicy sets the personal access token lifetime (#328): the
+// default of a request that names none and the longest allowed. An invalid
+// policy is ignored (the default policy applies).
+func WithTokenPolicy(p auth.TokenPolicy) Option {
+	return func(s *server) {
+		if p.Valid() == nil {
+			s.tokenPolicy = &p
+		}
+	}
+}
+
+// tokenLifetime is the server's token policy.
+func (s *server) tokenLifetime() auth.TokenPolicy {
+	if s.tokenPolicy != nil {
+		return *s.tokenPolicy
+	}
+	return auth.DefaultTokenPolicy
 }
 
 // WithPublicURL sets the canonical public address (QINQIN_PUBLIC_URL,
@@ -482,6 +504,11 @@ func (s *server) routes() []route {
 		{"GET /api/admin/storage/users", s.handleAdminStorageUsers, accAdminSignedIn, nil, noTok, ownAdmin},
 		{"DELETE /api/admin/storage/users/{id}/ai-audio", s.handleAdminClearAIAudio, accAdminSignedIn, nil, noTok, ownAdmin},
 		{"POST /api/admin/storage/backups/prune", s.handleAdminPruneBackups, accAdminSignedIn, nil, noTok, ownAdmin},
+		// Health checks (#309, docs/contracts/health/): qinqin doctor's quick
+		// checks and its safe repairs; admin (anonymous 401, signed-in
+		// non-admin 403), no access tokens.
+		{"GET /api/admin/health", s.handleAdminHealth, accAdminSignedIn, nil, noTok, ownAdmin},
+		{"POST /api/admin/health/repair", s.handleAdminHealthRepair, accAdminSignedIn, nil, noTok, ownAdmin},
 		{"GET /api/admin/offsite-backup", s.handleGetOffsite, accAdminSignedIn, nil, noTok, ownAdmin},
 		{"PUT /api/admin/offsite-backup", s.handlePutOffsite, accAdminSignedIn, nil, noTok, ownAdmin},
 		{"POST /api/admin/offsite-backup/key", s.handleOffsiteKey, accAdminSignedIn, nil, noTok, ownAdmin},
@@ -609,6 +636,12 @@ func (s *server) routes() []route {
 		{"GET /api/stroke-packs", s.handleListStrokePacks, accPublic, nil, tokReadGlobal, ownServer},
 		{"GET /api/stroke-shapes", s.handleStrokeShapes, accPublic, nil, noTok, ownServer},
 		{"GET /api/themes", s.handleListThemes, accPublic, nil, tokReadGlobal, ownServer},
+		// Your themes (#311): signed in, the caller's own rows only, no tokens.
+		{"GET /api/themes/own", s.handleListOwnThemes, accUser, nil, noTok, ownSelf},
+		{"PUT /api/themes/own/{id}", s.handlePutOwnTheme, accUser, nil, noTok, ownSelf},
+		{"DELETE /api/themes/own/{id}", s.handleDeleteOwnTheme, accUser, nil, noTok, ownObject},
+		{"POST /api/themes/own/import", s.handleImportOwnThemes, accUser, nil, noTok, ownSelf},
+		{"GET /api/themes/own/{id}/export", s.handleExportOwnTheme, accUser, nil, noTok, ownObject},
 		// Stroke files keep the URL of v0.3's static files (rootHandler
 		// forwards /hanzi/ here): public, and fetched without credentials by
 		// the service worker, so no token either.

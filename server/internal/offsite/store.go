@@ -34,8 +34,8 @@ const (
 	SecretUndecryptable SecretState = "undecryptable"
 )
 
-// secretAAD binds the sealed credential to its target kind.
-func secretAAD(target string) string { return "qinqin/offsite/v1|" + target + "|secret" }
+// SecretAAD binds the sealed S3 or WebDAV credential to its target kind.
+func SecretAAD(target string) string { return "qinqin/offsite/v1|" + target + "|secret" }
 
 // S3Settings are the S3 fields (the secret access key is never here).
 type S3Settings struct {
@@ -182,7 +182,7 @@ func (s *Store) load(ctx context.Context) (*row, error) {
 func (s *Store) open(r *row) (string, error) {
 	for _, sl := range []*secretbox.Sealer{s.Current, s.Previous} {
 		if sl != nil && sl.Fingerprint() == r.fp {
-			plain, err := sl.Open(r.ct, r.nc, secretAAD(r.cfg.Target))
+			plain, err := sl.Open(r.ct, r.nc, SecretAAD(r.cfg.Target))
 			if err != nil {
 				return "", secretbox.ErrOpen
 			}
@@ -343,7 +343,7 @@ func (s *Store) Save(ctx context.Context, in Input, by int64) (Settings, error) 
 	var ct, nc []byte
 	var fp any
 	if secret != "" {
-		if ct, nc, err = s.Current.Seal([]byte(secret), secretAAD(cfg.Target)); err != nil {
+		if ct, nc, err = s.Current.Seal([]byte(secret), SecretAAD(cfg.Target)); err != nil {
 			return Settings{}, err
 		}
 		fp = s.Current.Fingerprint()
@@ -478,7 +478,7 @@ func (s *Store) Rotate(ctx context.Context) (int, error) {
 			if !ok {
 				return "", errors.New("offsite: target is not text")
 			}
-			return secretAAD(t), nil
+			return SecretAAD(t), nil
 		}})
 	if err != nil {
 		return 0, err

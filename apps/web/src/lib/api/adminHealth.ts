@@ -1,0 +1,49 @@
+// The health checks (#309, docs/contracts/health/README.md; server: internal/doctor, handlers_admin_health.go): the
+// quick checks of `qinqin doctor`, run on request, and its safe repairs.
+import { api } from './client';
+
+export type HealthLevel = 'ok' | 'warning' | 'problem';
+export type HealthRepair = 'checkpoint' | 'rebuildPackages' | 'reindexSearch';
+
+export interface HealthFix {
+	command: string;
+	settings: string;
+	repair: HealthRepair | '';
+}
+
+export interface HealthFinding {
+	check: string;
+	code: string;
+	level: HealthLevel;
+	params: Record<string, string | number | boolean>;
+	message: string;
+	fix: HealthFix | null;
+}
+
+export interface HealthReport {
+	mode: 'full' | 'quick';
+	startedAt: string;
+	durationMs: number;
+	summary: Record<HealthLevel, number>;
+	findings: HealthFinding[];
+}
+
+/** GET /api/admin/health. */
+export interface HealthAnswer {
+	report: HealthReport;
+	repairing: HealthRepair[];
+}
+
+export interface RepairAnswer {
+	repair: HealthRepair;
+	count: number;
+	running: boolean;
+}
+
+export function getHealth(): Promise<HealthAnswer> {
+	return api('/api/admin/health');
+}
+
+export function runRepair(repair: HealthRepair): Promise<RepairAnswer> {
+	return api('/api/admin/health/repair', { method: 'POST', body: { repair } });
+}

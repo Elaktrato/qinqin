@@ -505,6 +505,29 @@ The 57 new keys of translation exercises (`practice.translation.*`, `activity.so
   出題文 (R1), `source.ai` 「AI作成の文」 (R1), `corrections` 「添削結果」 (R2).
 - Glossary: the rows R2 proposed (翻訳練習, 訳例, 出題文, 原文, できた／まだ).
 
+## Health checks (2026-12-01, #309)
+
+The 92 new keys of Settings → Admin → Health (`admin.health.*`, `settings.admin.health`, two audit actions), read by two
+native-Japanese teacher agents (R1, R2) in two rounds (the second after the plurals were rebuilt to span whole
+messages, which the message format requires). Applied:
+
+- Agreed by both: `admin.audit.action.healthRepair` 「ヘルスチェックから修復を実行しました」, `checking` 「確認中…」
+  (glossary), `cliHint` 「〜を行うには」, the integrity finding (「問題のなかった最新のバックアップ」 after round 2),
+  `migrations.newer` 「そのバージョンで起動し直すか」, `wal.*` 先行書き込みログ（WAL）, files counted with 件,
+  `staleTerms` 帰属表示 and 「出典」 (glossary), `mail.notConfigured` ログイン用コード, `publicUrl.mismatch` 「{seen}で
+  アクセスしていますが」, `push.ok`/`secret.ok`/`secret.unsealable` 復号 (pairs with 暗号化), `secret.invalid`; round 2:
+  `passed` 「正常#件」 (合格 reads as an exam; matches the level label 正常), `packs.files.ok` and `seed.missing.ok`
+  without すべて (reads wrong for one).
+- One reviewer, applied: `foreignKeys.violations` 「支障はなく」, `packages.state.ok`, `packages.files.ok`,
+  `licence.missing` (the reason in the parenthesis), `manifest.ok` ライセンス条件, `search.index.ok` 「漏れはありません」,
+  `search.index.missing` 「登録されていません」, `seed.missing.unfinished`, `publicUrl.missing` and `push.unsealable`
+  「リマインダーのプッシュ通知」, `push.notCreated` 「通知を登録した」, `secret.missing` (認証アプリの設定, メールサーバーの
+  パスワード), `backup.*` 「設定から作成した…のうち、最新のものは#日前に作成されました」, `repair.*` button form
+  (再作成, 再構築), `run` 再チェック, `took` as a sentence.
+- Not applied: the `=1` branches both reviewers proposed in round 2 (the message format refuses exact matches); the
+  wording now reads right for one instead.
+- Glossary: a section “Health checks (#309)”.
+
 ## Reading settings (2026-12-01, #234)
 
 The 31 new keys of Settings → Appearance → Reading (see the German section), read by two native-Japanese teacher
@@ -645,6 +668,24 @@ The 3 new keys `journal.photo.vertical`, `journal.photo.verticalNote`, `journal.
 - `journal.photo.verticalMissing` (both: 「縦書きの日本語のモデル」 stacks の): 「縦書き日本語用のモデルがありません。」 (B's form;
   A suggested 縦書き日本語のモデル).
 
+## Theme editor (2026-12-01, #311)
+
+The 101 new keys `settings.themeEditor.*`, `settings.appearance.makeTheme`, `settings.appearance.ownThemes`,
+`apiError.themeContrast`, `apiError.themeInvalid`, `apiError.themeLimit` and `admin.delete.preview.ownThemes`, read by
+two native-Japanese teacher agents (R1, R2) with the screen described and the glossary (theme = テーマ, accent =
+アクセントカラー). Applied (builder's decisions):
+
+- Agreed by both: `deleteHint` 「このテーマを使用中の場合は、代わりにqinqinの標準テーマが使われます。」 (戻ります implied it was used
+  before); `hint` without the repeated 保存 (「保存したテーマはアカウントに保管され、ほかの人には見えません。」, between R1's
+  ご自身の and R2's のみ); `needs` 「{ratio}以上が必要」 (no colon before the ratio's colon); `pair` 「{bg}上の{fg}」;
+  `token.accentNamed` 「アクセントカラー（{name}）」 (no space before a placeholder, the glossary term); `token.chrome` 「外枠」
+  (beside フォーカス枠 and 線); `scheme` 「テーマの種類」 (R2; a legend is a noun, R1 suggested ライトまたはダーク).
+- R1 only: `apiError.themeContrast` quotes the list's label exactly (「不足：保存できません」); `accentsHint`
+  「…に使われます」 (a button is coloured, not indicated); `blocked` counts colours with 色 (「…文字色が#色あります」);
+  `filesHint` names the administrator as the one who installs.
+- R2 only: `derived.readableMuted` 「補助テキスト（実際の表示）」 (short inside the pair row); `preview.level` 「HSK 1級」
+  (glossary: HSK levels as 級).
+
 ## Off-site backups (2026-12-01, #233)
 
 The 120 new keys of the off-site backups (109 `admin.offsite.*`, four audit actions, seven `apiError.*`) and the failure
@@ -771,3 +812,15 @@ The 45 new keys (`admin.signups.*`, `settings.admin.signups*`, `admin.security.r
 - Not applied: R1's 「{site}の管理者のため、このメールをお送りしています」 and path wording: the off-site backup mail
   already uses 「このメールは、{site}の管理者に送信しています。」 and 「「設定」の「管理」にある」, kept for consistency.
 - Glossary: a section 「Registration approval (#321)」.
+
+## Access token expiry (2026-12-01, #328)
+
+Two new keys (`settings.tokens.expiringSoon`, `settings.tokens.renewSoon`) and one changed
+(`settings.tokens.form.expiryRange`, now with `{max}`), read by two native-Japanese teacher agents (A, B) with the
+screen described and the glossary. Applied (builder's decisions):
+
+- Agreed by both (nits): `expiringSoon` counter 件 instead of 個 (digital items in a list) and 「スクリプト内のトークン」
+  (the token written in the script, not one belonging to it).
+- Both OK: `expiryRange` 「有効期間は1〜{max}日にしてください。」 (the pattern of `nameLength`).
+- Not applied: B's 「早めに置き換えてください」 for `renewSoon` (nit, B accepts the current one; A: OK) — a short bold
+  label under 「あと3日で期限切れ」, so the noun phrase 「まもなく置き換えが必要」 stays.

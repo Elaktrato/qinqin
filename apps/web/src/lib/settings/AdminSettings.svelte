@@ -5,6 +5,7 @@
 	import { page } from '$app/state';
 	import EmailAdmin from '$lib/admin/EmailAdmin.svelte';
 	import GroupsAdmin from '$lib/admin/GroupsAdmin.svelte';
+	import HealthAdmin from '$lib/admin/HealthAdmin.svelte';
 	import InvitesAdmin from '$lib/admin/InvitesAdmin.svelte';
 	import RegistrationsAdmin from '$lib/admin/RegistrationsAdmin.svelte';
 	import { listRegistrations } from '$lib/api/registrations';
@@ -54,6 +55,8 @@
 	<OffsiteBackup />
 {:else if section === 'storage'}
 	<StorageAdmin />
+{:else if section === 'health'}
+	<HealthAdmin />
 {:else if section === 'updates'}
 	<UpdatesAdmin />
 {:else}

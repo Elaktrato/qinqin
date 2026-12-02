@@ -3,9 +3,12 @@ import fixture from '../../../../../docs/contracts/auth/tokens.json';
 import {
 	DEFAULT_EXPIRY,
 	EXPIRY_CHOICES,
+	EXPIRY_WARNING_DAYS,
 	containmentNote,
 	exampleCommand,
+	expiryChoices,
 	expiryText,
+	soonCount,
 	tokenRows,
 	validateTokenForm,
 	type TokenDto
@@ -92,6 +95,41 @@ describe('choices', () => {
 	it('offers 7, 30, 90 and 365 days, 90 by default', () => {
 		expect([...EXPIRY_CHOICES]).toEqual([7, 30, 90, 365]);
 		expect(DEFAULT_EXPIRY).toBe(90);
+	});
+	it.each([
+		[90, 365, [7, 30, 90, 365]],
+		[30, 60, [7, 30, 60]],
+		[14, 365, [7, 14, 30, 90, 365]],
+		[1, 1, [1]],
+		[0, 0, [7, 30, 90, 365]]
+	])('default %d, longest %d -> %j', (def, max, want) => expect(expiryChoices({ defaultDays: def, maxDays: max })).toEqual(want));
+});
+
+describe('expiry warning', () => {
+	const at = (iso: string, extra: Partial<TokenDto> = {}) => ({ ...list[0], expiresAt: iso, ...extra });
+	it('warns about live tokens expiring within 7 days only', () => {
+		expect(EXPIRY_WARNING_DAYS).toBe(7);
+		const rows = tokenRows(
+			[
+				at('2026-11-23T12:00:00Z'), // 7 days less 5 minutes
+				at('2026-11-23T12:10:00Z'), // just over 7 days
+				at('2026-11-16T12:30:00Z'), // within the hour
+				at('2026-11-01T00:00:00Z', { expired: true })
+			],
+			[],
+			now,
+			'UTC'
+		);
+		expect(rows.map((r) => r.expiresSoon)).toEqual([true, false, true, false]);
+		expect(soonCount(rows)).toBe(2);
+	});
+});
+
+describe('validateTokenForm with a lowered maximum', () => {
+	it('refuses more days than the server allows, naming the limit', () => {
+		const r = validateTokenForm({ name: 'n', scope: 'read', days: 61, password: 'pw' }, 60);
+		expect(r).toEqual({ ok: false, field: 'days', message: 'The expiry must be 1 to 60 days.' });
+		expect(validateTokenForm({ name: 'n', scope: 'read', days: 60, password: 'pw' }, 60)).toEqual({ ok: true });
 	});
 });
 

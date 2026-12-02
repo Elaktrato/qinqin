@@ -168,6 +168,12 @@ type Account struct {
 	// v1 archive before #73) leaves the setting unchanged on restore, and an
 	// invalid tag is ignored.
 	InterfaceLanguage *string `json:"interfaceLanguage,omitempty"`
+	// OwnThemes are the user's own themes (#311, docs/contracts/themes/), each
+	// in the canonical theme-file form. A restore replaces the user's themes
+	// with these (none when absent), each validated like PUT
+	// /api/themes/own/{id}; a theme that fails is dropped.
+	OwnThemes []json.RawMessage `json:"ownThemes,omitempty"`
+
 	// Groups lists the user's group memberships and requests (#313) for
 	// information only: a restore never reads it (memberships are the
 	// server's to give). Absent in older archives.

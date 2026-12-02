@@ -100,6 +100,8 @@ export interface SelfDeletionPreview {
 	aiAudio?: number;
 	/** Indexed pieces of the own-content search (#308). */
 	searchIndex?: number;
+	/** Your themes (#311). */
+	ownThemes?: number;
 }
 
 export function accountDeletionPreview(): Promise<SelfDeletionPreview> {
