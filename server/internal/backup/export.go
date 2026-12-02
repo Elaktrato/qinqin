@@ -249,6 +249,48 @@ func WriteUser(ctx context.Context, db *sql.DB, dataDir string, userID int64, w 
 	if err := closeRows(rows); err != nil {
 		return man, err
 	}
+	// Blocks and warnings, for information only (#329).
+	rows, err = tx.QueryContext(ctx, `
+		SELECT u.username, b.created_at FROM user_blocks b JOIN users u ON u.id = b.target_id
+		WHERE b.user_id = ? ORDER BY u.username COLLATE NOCASE, b.target_id`, userID)
+	if err != nil {
+		return man, fmt.Errorf("backup: blocks: %w", err)
+	}
+	for rows.Next() {
+		var b BlockedPerson
+		if err := rows.Scan(&b.Username, &b.BlockedAt); err != nil {
+			rows.Close()
+			return man, err
+		}
+		acc.Blocks = append(acc.Blocks, b)
+	}
+	if err := closeRows(rows); err != nil {
+		return man, err
+	}
+	rows, err = tx.QueryContext(ctx, `
+		SELECT w.source, g.name, w.reason, w.message, w.created_at, w.seen_at
+		FROM safety_warnings w LEFT JOIN user_groups g ON g.id = w.group_id WHERE w.user_id = ? ORDER BY w.id`, userID)
+	if err != nil {
+		return man, fmt.Errorf("backup: warnings: %w", err)
+	}
+	for rows.Next() {
+		var w AccountWarning
+		var group, seen sql.NullString
+		if err := rows.Scan(&w.Source, &group, &w.Reason, &w.Message, &w.CreatedAt, &seen); err != nil {
+			rows.Close()
+			return man, err
+		}
+		if group.Valid {
+			w.Group = &group.String
+		}
+		if seen.Valid {
+			w.SeenAt = &seen.String
+		}
+		acc.Warnings = append(acc.Warnings, w)
+	}
+	if err := closeRows(rows); err != nil {
+		return man, err
+	}
 	if err := a.jsonFile(NameAccount, acc); err != nil {
 		return man, err
 	}

@@ -47,6 +47,13 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   administrators announce to everyone or to groups, group admins to their own group; a dismissible banner at the top
   of the app (important ones also on the sign-in page when they go to everyone), a start and end, optional
   translations and, with a mail server, one email per confirmed address. Migration 085 adds the tables.
+- **Safety for the social features** (#329, Settings → Privacy, Settings → Admin → Reports, a group's page): block
+  a person you can see (both ways, silently; lifted in Settings → Privacy → Blocked people), report a person (later
+  also shared content) with a reason and a note; server administrators see every report with the reporter, a group's
+  admins the group's reports without the reporter and never one about themselves; dismiss, hide content, warn (a
+  banner the person sees once, never naming the reporter) or disable the account, all in the audit log. Daily
+  limits per person for reports and the coming social actions. Every later social feature must pass the new
+  interaction check (`docs/contracts/safety/`). Migration 089 adds the tables.
 - **Permissions per group** (#319, Settings → Admin → Groups): per group, allow or deny uploading your own books and
   texts, AI features with your own key, changing the interface language and changing the theme (the reading and
   accessibility settings always stay free), with server defaults for everyone else. In several groups, any group's

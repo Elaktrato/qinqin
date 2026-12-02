@@ -61,7 +61,8 @@ var statusNames = map[string]int{
 
 // passThroughStatus are the functions that forward a status they were
 // given (the writers themselves); their status argument is not checked.
-var passThroughStatus = map[string]bool{"writeError": true, "writeJSON": true, "WriteHeader": true}
+// replayHeld sends on the answer the social guard held back in tests (#329).
+var passThroughStatus = map[string]bool{"writeError": true, "writeJSON": true, "WriteHeader": true, "replayHeld": true}
 
 // statusValues resolves a status argument to the net/http constants it can
 // hold: an http.StatusX constant, or a local variable every assignment of

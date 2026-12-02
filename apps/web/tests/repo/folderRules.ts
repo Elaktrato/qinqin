@@ -58,6 +58,7 @@ export const FEATURE_FOLDERS = [
 	'placement',
 	'pwa',
 	'reminders',
+	'safety',
 	'search',
 	'settings',
 	'shortcuts',

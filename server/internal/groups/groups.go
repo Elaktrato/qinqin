@@ -386,6 +386,13 @@ func (s *Store) Delete(ctx context.Context, actorID, id int64) error {
 	if err := announcements.ForgetGroup(ctx, tx, id); err != nil {
 		return err
 	}
+	// Its reports and warnings (#329) stay with the server, without the group.
+	if _, err := tx.ExecContext(ctx, `UPDATE reports SET group_id = NULL WHERE group_id = ?`, id); err != nil {
+		return fmt.Errorf("clear group reports: %w", err)
+	}
+	if _, err := tx.ExecContext(ctx, `UPDATE safety_warnings SET group_id = NULL WHERE group_id = ?`, id); err != nil {
+		return fmt.Errorf("clear group warnings: %w", err)
+	}
 	// Its permissions (#319, migration 081).
 	if _, err := tx.ExecContext(ctx, `DELETE FROM group_permissions WHERE group_id = ?`, id); err != nil {
 		return fmt.Errorf("delete group permissions: %w", err)

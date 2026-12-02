@@ -5,6 +5,23 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #329 — safety for the social features: block, report, rate limits, moderation (contract 95)
+
+- **New contract `safety/`**: blocking, the interaction rule every social feature applies (`interact.json`, replayed
+  by Go), reports and the moderation queues, warnings, hidden content, the social throttles and the steps a later
+  social route follows (`README.md`); the fixed lists (`rules.json`) and the answers (`safety.json`).
+- **New routes:** `GET|POST /api/safety/blocks`, `DELETE /api/safety/blocks/{userId}`, `POST /api/safety/reports`
+  (always 202 `{}`), `GET /api/safety/warnings`, `POST /api/safety/warnings/{id}/seen`, `GET /api/admin/reports`,
+  `POST /api/admin/reports/{id}/actions`, `GET /api/groups/{id}/reports`,
+  `POST /api/groups/{id}/reports/{reportId}/actions`. None takes an access token or is cached by the service worker.
+- **Permission table:** the warning route is `object`; the group routes `group` / `group-admin`.
+- **Group permissions:** new reserved key `directContact` (#236 ships it).
+- **Changed answers:** the deletion preview gains `blocks` and `warnings`; the personal export's `account.json` gains
+  `blocks` and `warnings` (for information, never restored).
+- **Audit:** new actions `report_created`, `report_action`; new detail keys `reportId`, `kind`.
+- **Throttles:** `social-friend-request`, `social-nudge`, `social-comment`, `social-share`, `social-publish`,
+  `social-report` (per user and day; 429 `rate_limited`).
+
 ## #320 — announcements to everyone or a group (contract 94)
 
 - **New contract `announcements/`**: the model, who writes and who sees what (`README.md`), the answers

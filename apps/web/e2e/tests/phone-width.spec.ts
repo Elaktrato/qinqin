@@ -25,9 +25,9 @@ test.use({ viewport: PHONE, hasTouch: true, isMobile: true });
 test.describe.configure({ timeout: 120_000 });
 
 /** The learner's Settings tabs (lib/settings/tabs.ts; Data and Admin are the administrator's). */
-const LEARNER_TABS = ['workspaces', 'layout', 'appearance', 'study', 'keyboard', 'features', 'notifications', 'ai', 'account'];
+const LEARNER_TABS = ['workspaces', 'layout', 'appearance', 'study', 'keyboard', 'features', 'notifications', 'ai', 'account', 'privacy'];
 /** The Admin tab's sections (ADMIN_SECTIONS in lib/settings/tabs.ts). */
-const ADMIN_SECTIONS = ['users', 'groups', 'announcements', 'invites', 'email', 'security', 'backup', 'storage', 'health', 'updates'];
+const ADMIN_SECTIONS = ['users', 'groups', 'announcements', 'reports', 'invites', 'email', 'security', 'backup', 'storage', 'health', 'updates'];
 
 /** A run of 120 characters with no break opportunity. */
 const LONG = 'x'.repeat(120);
