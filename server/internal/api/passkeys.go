@@ -882,6 +882,10 @@ type ownProof struct {
 	Password            string `json:"password"`
 	Code                string `json:"code"`
 	PasskeyConfirmation string `json:"passkeyConfirmation"`
+	// ProviderConfirmation is a fresh sign-in at a linked provider (#337):
+	// it stands in for the password, and for the code too only when the
+	// provider is trusted for two-step sign-in.
+	ProviderConfirmation string `json:"providerConfirmation"`
 }
 
 // takePasskeyConfirmation spends a confirmation of this user and session;
@@ -903,6 +907,13 @@ func (s *server) takePasskeyConfirmation(w http.ResponseWriter, p *auth.Principa
 func (s *server) confirmOwn(w http.ResponseWriter, r *http.Request, p *auth.Principal, proof ownProof, second bool) bool {
 	if proof.PasskeyConfirmation != "" {
 		return s.takePasskeyConfirmation(w, p, proof.PasskeyConfirmation)
+	}
+	if proof.ProviderConfirmation != "" {
+		twoFactor, ok := s.takeProviderConfirmation(w, p, proof.ProviderConfirmation)
+		if !ok {
+			return false
+		}
+		return !second || twoFactor || s.ownSecondStep(w, r, p.User.ID, proof.Code)
 	}
 	if !s.verifyOwnPassword(w, r, p.User.ID, proof.Password) {
 		return false

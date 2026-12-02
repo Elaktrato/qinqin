@@ -37,6 +37,14 @@ type server struct {
 	publicURL string
 	// ceremonies holds the passkey ceremonies in flight (#156).
 	ceremonies ceremonyStore
+	// oidcFlows holds the provider sign-ins in flight, their handoffs and
+	// provider confirmations (#337); oidcRuntimes the discovered providers;
+	// oidcPolicy guards the provider client (QINQIN_OIDC_ALLOW_PRIVATE).
+	oidcFlows      oidcStore
+	oidcRuntimes   oidcCache
+	oidcPolicy     netguard.GuardPolicy
+	oidcClientOnce sync.Once
+	oidcClient     *http.Client
 	// speech is the cache of AI voice clips (#301).
 	speech *aispeech.Store
 	// segmentHook runs inside POST /api/segment once its slot is taken
@@ -283,8 +291,16 @@ func (s *server) handler() http.Handler {
 // keeps its pattern for the metrics).
 func (s *server) withRevokeHook(next http.HandlerFunc) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
-		next(w, r.WithContext(auth.WithRevokeHook(r.Context(), s.ceremonies.dropUserExcept)))
+		next(w, r.WithContext(auth.WithRevokeHook(r.Context(), s.dropInMemoryProofs)))
 	}
+}
+
+// dropInMemoryProofs forgets a user's passkey ceremonies and confirmations
+// (#156) and provider sign-ins, handoffs and confirmations (#337), but those
+// of the session a revocation spares.
+func (s *server) dropInMemoryProofs(userID, exceptSessionID int64) {
+	s.ceremonies.dropUserExcept(userID, exceptSessionID)
+	s.oidcFlows.dropUserExcept(userID, exceptSessionID)
 }
 
 // hideLocalFromAnonymous marks the request of a caller without a full
@@ -400,6 +416,20 @@ func (s *server) routes() []route {
 		{"DELETE /api/account/passkeys/{id}", s.handleRemovePasskey, accUser, nil, noTok, ownObject},
 		{"POST /api/account/passkeys/confirm/begin", s.handlePasskeyConfirmBegin, accUser, nil, noTok, ownSelf},
 		{"POST /api/account/passkeys/confirm/finish", s.handlePasskeyConfirmFinish, accUser, nil, noTok, ownSelf},
+		// Sign-in providers (#337, docs/contracts/auth/oidc.json): the flow,
+		// the caller's linked accounts (another user's link answers 404) and
+		// the administrator's provider settings.
+		{"POST /api/auth/oidc/{slug}/start", s.handleOIDCStart, accPublic, nil, noTok, ownServer},
+		{"GET /api/auth/oidc/callback", s.handleOIDCCallback, accPublic, nil, noTok, ownServer},
+		{"POST /api/auth/oidc/complete", s.handleOIDCComplete, accPublic, nil, noTok, ownServer},
+		{"GET /api/account/oidc", s.handleListOIDC, accUser, nil, noTok, ownSelf},
+		{"POST /api/account/oidc/{slug}/link", s.handleOIDCLinkStart, accUser, nil, noTok, ownSelf},
+		{"POST /api/account/oidc/{slug}/confirm", s.handleOIDCConfirmStart, accUser, nil, noTok, ownSelf},
+		{"DELETE /api/account/oidc/links/{id}", s.handleUnlinkOIDC, accUser, nil, noTok, ownObject},
+		{"GET /api/admin/oidc/providers", s.handleAdminListOIDC, accAdmin, nil, noTok, ownAdmin},
+		{"POST /api/admin/oidc/providers", s.handleAdminCreateOIDC, accAdmin, nil, noTok, ownAdmin},
+		{"PUT /api/admin/oidc/providers/{id}", s.handleAdminUpdateOIDC, accAdmin, nil, noTok, ownAdmin},
+		{"DELETE /api/admin/oidc/providers/{id}", s.handleAdminDeleteOIDC, accAdmin, nil, noTok, ownAdmin},
 		{"POST /api/auth/email-login/start", s.handleEmailLoginStart, accPublic, nil, noTok, ownServer},
 		{"POST /api/auth/email-login/verify", s.handleEmailLoginVerify, accPublic, nil, noTok, ownServer},
 		{"POST /api/auth/logout", s.handleLogout, accSession, []string{restrictionPasswordChange, restrictionMFAEnrollment}, noTok, ownSelf},

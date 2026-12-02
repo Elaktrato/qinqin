@@ -12,6 +12,10 @@
 		"access": "user"
 	},
 	{
+		"pattern": "DELETE /api/account/oidc/links/{id}",
+		"access": "user"
+	},
+	{
 		"pattern": "DELETE /api/account/passkeys/{id}",
 		"access": "user"
 	},
@@ -49,6 +53,10 @@
 	},
 	{
 		"pattern": "DELETE /api/admin/languages/{code}",
+		"access": "admin"
+	},
+	{
+		"pattern": "DELETE /api/admin/oidc/providers/{id}",
 		"access": "admin"
 	},
 	{
@@ -168,6 +176,10 @@
 		"access": "public"
 	},
 	{
+		"pattern": "GET /api/account/oidc",
+		"access": "user"
+	},
+	{
 		"pattern": "GET /api/account/passkeys",
 		"access": "user"
 	},
@@ -214,6 +226,10 @@
 	{
 		"pattern": "GET /api/admin/offsite-backup",
 		"access": "admin-signed-in"
+	},
+	{
+		"pattern": "GET /api/admin/oidc/providers",
+		"access": "admin"
 	},
 	{
 		"pattern": "GET /api/admin/packs",
@@ -294,6 +310,10 @@
 	{
 		"pattern": "GET /api/auth/me",
 		"access": "session"
+	},
+	{
+		"pattern": "GET /api/auth/oidc/callback",
+		"access": "public"
 	},
 	{
 		"pattern": "GET /api/auth/options",
@@ -716,6 +736,14 @@
 		"access": "session"
 	},
 	{
+		"pattern": "POST /api/account/oidc/{slug}/confirm",
+		"access": "user"
+	},
+	{
+		"pattern": "POST /api/account/oidc/{slug}/link",
+		"access": "user"
+	},
+	{
 		"pattern": "POST /api/account/passkeys/confirm/begin",
 		"access": "user"
 	},
@@ -786,6 +814,10 @@
 	{
 		"pattern": "POST /api/admin/offsite-backup/run",
 		"access": "admin-signed-in"
+	},
+	{
+		"pattern": "POST /api/admin/oidc/providers",
+		"access": "admin"
 	},
 	{
 		"pattern": "POST /api/admin/packs",
@@ -890,6 +922,14 @@
 	{
 		"pattern": "POST /api/auth/logout",
 		"access": "session"
+	},
+	{
+		"pattern": "POST /api/auth/oidc/complete",
+		"access": "public"
+	},
+	{
+		"pattern": "POST /api/auth/oidc/{slug}/start",
+		"access": "public"
 	},
 	{
 		"pattern": "POST /api/auth/passkey/begin",
@@ -1094,6 +1134,10 @@
 	{
 		"pattern": "PUT /api/admin/offsite-backup",
 		"access": "admin-signed-in"
+	},
+	{
+		"pattern": "PUT /api/admin/oidc/providers/{id}",
+		"access": "admin"
 	},
 	{
 		"pattern": "PUT /api/admin/settings/smtp",

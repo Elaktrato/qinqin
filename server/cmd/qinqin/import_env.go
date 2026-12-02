@@ -13,3 +13,16 @@ func importPolicyFromEnv(getenv func(string) string, logf func(string, ...any)) 
 	}
 	return p
 }
+
+// oidcPolicyFromEnv is the network guard of the sign-in provider client
+// (#337): QINQIN_OIDC_ALLOW_PRIVATE lets discovery, keys and the token
+// exchange reach loopback and private networks (a self-hosted Authentik,
+// Authelia or Keycloak on the LAN). Link-local and metadata addresses are
+// never reachable. It logs a state word only.
+func oidcPolicyFromEnv(getenv func(string) string, logf func(string, ...any)) netguard.GuardPolicy {
+	p := netguard.GuardPolicy{AllowPrivate: truthy(getenv("QINQIN_OIDC_ALLOW_PRIVATE"))}
+	if p.AllowPrivate {
+		logf("auth: sign-in providers may be reached at private addresses")
+	}
+	return p
+}

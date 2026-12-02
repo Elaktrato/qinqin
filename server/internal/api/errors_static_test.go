@@ -57,6 +57,8 @@ var statusNames = map[string]int{
 	// Success and redirect statuses: never errors.
 	"StatusOK": 200, "StatusCreated": 201, "StatusAccepted": 202, "StatusNoContent": 204,
 	"StatusPartialContent": 206, "StatusNotModified": 304,
+	// The provider callback's redirect to the web app (#337).
+	"StatusSeeOther": 303,
 }
 
 // passThroughStatus are the functions that forward a status they were

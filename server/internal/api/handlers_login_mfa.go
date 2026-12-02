@@ -47,6 +47,7 @@ const (
 	factorEmailCode = "email_code" // an emailed sign-in code
 	factorReset     = "reset"      // a reset link
 	factorPasskey   = "passkey"    // a passkey with user verification: both factors at once (#156)
+	factorProvider  = "provider"   // a sign-in provider (#337): one factor unless the admin trusts its two-step sign-in
 )
 
 var (
@@ -111,6 +112,25 @@ func (s *server) planSignIn(ctx context.Context, u model.User, factor string) (s
 			methods = append(methods, "email")
 		}
 		return signInPlan{kind: "challenge", methods: methods}, nil
+	case factor == factorProvider:
+		// Like an emailed code, a provider is not followed by an emailed
+		// code (the mailbox may be the provider's own account): an account
+		// whose second step is email signs in with its password; one
+		// without a password (made through a provider) enrols instead.
+		if dependent {
+			has, err := auth.HasPassword(ctx, s.db, u.ID)
+			if err != nil {
+				return signInPlan{}, err
+			}
+			if has {
+				return signInPlan{}, errPasswordRequired
+			}
+			return signInPlan{kind: "enroll", methods: s.enrolMethods(ctx, set)}, nil
+		}
+		if enforced {
+			return signInPlan{kind: "enroll", methods: s.enrolMethods(ctx, set)}, nil
+		}
+		return signInPlan{}, nil
 	case factor == factorEmailCode:
 		if dependent || enforced {
 			return signInPlan{}, errPasswordRequired

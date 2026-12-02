@@ -2,6 +2,7 @@ package api_test
 
 import (
 	"encoding/json"
+	"reflect"
 	"strconv"
 	"strings"
 	"testing"
@@ -45,7 +46,7 @@ func runCases(t *testing.T, file string, order []string, cases map[string]func()
 				if !exactValues && k != "error" && k != "status" {
 					continue
 				}
-				if gv := got[k]; gv != wv {
+				if gv := got[k]; !reflect.DeepEqual(gv, wv) {
 					t.Errorf("%s/%s: %s = %v, fixture says %v", file, name, k, gv, wv)
 				}
 			}

@@ -305,6 +305,16 @@ func (w *authzWorld) seedBob(t *testing.T, dataDir string, ws int64) {
 	}
 	pk, _ := res.LastInsertId()
 	w.set("pk", pk)
+	// A linked sign-in account (#337): bob's link to a provider.
+	if _, err := w.db.Exec(`INSERT INTO oidc_providers (slug, name, issuer, client_id, created_at, updated_at) VALUES ('authz', ?, 'https://id.example.org', 'c', 't', 't')`, authzMarker); err != nil {
+		t.Fatal(err)
+	}
+	res, err = w.db.Exec(`INSERT INTO oidc_links (user_id, provider_id, subject, email, created_at) VALUES (?, (SELECT id FROM oidc_providers WHERE slug = 'authz'), ?, ?, 't')`, w.bobID, authzMarker, authzMarker)
+	if err != nil {
+		t.Fatal(err)
+	}
+	link, _ := res.LastInsertId()
+	w.set("link", link)
 }
 
 // seedGroups (#313): grpB is bob's (he is its group admin; alice is not
@@ -404,6 +414,7 @@ var authzProbes = map[string][]authzProbe{
 	"DELETE /api/account/tokens/{id}":                              {{path: "/api/account/tokens/{tok}"}},
 	"PATCH /api/account/passkeys/{id}":                             {{path: "/api/account/passkeys/{pk}", body: `{"name":"stolen"}`}},
 	"DELETE /api/account/passkeys/{id}":                            {{path: "/api/account/passkeys/{pk}", body: `{"password":"secret-pass-alice"}`}},
+	"DELETE /api/account/oidc/links/{id}":                          {{path: "/api/account/oidc/links/{link}", body: `{"password":"secret-pass-alice"}`}},
 	"GET /api/account/restore/{token}":                             {{path: "/api/account/restore/{restore}"}},
 	"DELETE /api/account/restore/{token}":                          {{path: "/api/account/restore/{restore}"}},
 	"POST /api/account/restore/{token}":                            {{path: "/api/account/restore/{restore}", body: `{"confirm":"alice","password":"secret-pass-alice","unresolved":"drop"}`}},

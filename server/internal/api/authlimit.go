@@ -112,8 +112,11 @@ func DefaultAuthPolicy() AuthPolicy {
 			// once per visit for the browser's autofill; 30 at once, then one
 			// every 2 s. The ceremony store holds at most 10 000.
 			"passkey-begin": {Burst: 30, Every: 2 * time.Second, MaxKeys: authTableCap},
-			"pat":           {Burst: 120, Every: 500 * time.Millisecond, MaxKeys: authTableCap},
-			"pat-create":    {Burst: 10, Every: 6 * time.Minute, MaxKeys: authTableCap},
+			// Provider sign-ins (#337) per client (start and callback) and
+			// per user (confirm): 20 at once, then one every 3 s.
+			"oidc-start": {Burst: 20, Every: 3 * time.Second, MaxKeys: authTableCap},
+			"pat":        {Burst: 120, Every: 500 * time.Millisecond, MaxKeys: authTableCap},
+			"pat-create": {Burst: 10, Every: 6 * time.Minute, MaxKeys: authTableCap},
 		},
 	}
 }
