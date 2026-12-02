@@ -10,6 +10,8 @@
 	"mail.inactiveKept.body": "データは当面保持されます。",
 	"mail.inactiveWarning.body": "{user}さん\n\n{site}のアカウントが長い間使われていません。{site}の管理者は、使われていないアカウントを削除しています。\n\n{lines}\n\nアカウントを残す場合は、その日より前にログインしてください：{link}\n一度ログインするだけで十分です。\n\nアカウントが不要な場合は、何もする必要はありません。\n",
 	"mail.inactiveWarning.subject": "ログインがない場合、{site}のアカウントは削除されます",
+	"mail.journalActivity.body": "{site}で、日記が共有されたか、共有またはコメントした日記に返信がありました。\n\nqinqinを開く：{link}\n\nメールでのリマインダーをオンにしているため、このメールをお送りしています。「設定」の「通知」で変更できます。\n",
+	"mail.journalActivity.subject": "共有された日記に新しい動きがあります",
 	"mail.loginCode.body": "{site}のログイン用コードは次のとおりです。\n\n{code}\n\n有効期間は{minutes}分で、1回だけ使えます。\n\nお心当たりがない場合は、このメールを無視してください。コードは誰にも教えないでください。\n",
 	"mail.loginCode.subject": "qinqinのログイン用コード",
 	"mail.mfaCode.body": "{site}の2段階認証の確認コードは次のとおりです。\n\n{code}\n\n有効期間は{minutes}分で、1回だけ使えます。\n\nお心当たりがない場合は、第三者にパスワードを知られています。パスワードを変更し、このコードは無視してください。\n",

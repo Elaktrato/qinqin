@@ -248,7 +248,19 @@
 			"owner": "object"
 		},
 		{
+			"pattern": "DELETE /api/journal/entries/{id}/share",
+			"access": "user",
+			"token": null,
+			"owner": "object"
+		},
+		{
 			"pattern": "DELETE /api/journal/photos/{id}",
+			"access": "user",
+			"token": null,
+			"owner": "object"
+		},
+		{
+			"pattern": "DELETE /api/journal/shared/{id}/comments/{commentId}",
 			"access": "user",
 			"token": null,
 			"owner": "object"
@@ -1020,6 +1032,12 @@
 			"owner": "object"
 		},
 		{
+			"pattern": "GET /api/journal/entries/{id}/share",
+			"access": "user",
+			"token": null,
+			"owner": "object"
+		},
+		{
 			"pattern": "GET /api/journal/photos/{id}",
 			"access": "user",
 			"token": null,
@@ -1030,6 +1048,24 @@
 			"access": "user",
 			"token": null,
 			"owner": "workspace"
+		},
+		{
+			"pattern": "GET /api/journal/shared",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
+			"pattern": "GET /api/journal/shared/notices",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
+			"pattern": "GET /api/journal/shared/{id}",
+			"access": "user",
+			"token": null,
+			"owner": "object"
 		},
 		{
 			"pattern": "GET /api/journal/suggestions",
@@ -2176,6 +2212,24 @@
 			"owner": "workspace"
 		},
 		{
+			"pattern": "POST /api/journal/shared/notices/seen",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
+			"pattern": "POST /api/journal/shared/{id}/comments",
+			"access": "user",
+			"token": null,
+			"owner": "object"
+		},
+		{
+			"pattern": "POST /api/journal/shared/{id}/corrections",
+			"access": "user",
+			"token": null,
+			"owner": "object"
+		},
+		{
 			"pattern": "POST /api/journal/suggestions",
 			"access": "user",
 			"token": null,
@@ -2500,6 +2554,12 @@
 			"owner": "object"
 		},
 		{
+			"pattern": "PUT /api/journal/entries/{id}/share",
+			"access": "user",
+			"token": null,
+			"owner": "object"
+		},
+		{
 			"pattern": "PUT /api/journal/photos/{id}/keepalive",
 			"access": "user",
 			"token": null,
@@ -2510,6 +2570,12 @@
 			"access": "user",
 			"token": null,
 			"owner": "workspace"
+		},
+		{
+			"pattern": "PUT /api/journal/shared/{id}/corrections/{commentId}",
+			"access": "user",
+			"token": null,
+			"owner": "object"
 		},
 		{
 			"pattern": "PUT /api/library/books/{id}/bookmarks/{bid}",

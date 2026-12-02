@@ -887,6 +887,21 @@ func (s *server) routes() []route {
 		{"POST /api/journal/conversations/{id}/turn", s.handleConversationTurn, accUser, nil, noTok, ownObject},
 		{"POST /api/journal/conversations/{id}/save", s.handleSaveConversation, accUser, nil, noTok, ownObject},
 		// Follow-up questions about corrections (#298): the same routes for an entry's review and a conversation.
+		// Journal sharing (#59, docs/contracts/journal-sharing/): gated by
+		// shareJournal and declared social. The entry routes take the
+		// caller's ?workspace= like every journal route; {id} of a shared
+		// route is the share, seen only by its owner and its audience.
+		{"GET /api/journal/entries/{id}/share", s.handleGetEntryShare, accUser, nil, noTok, ownObject},
+		{"PUT /api/journal/entries/{id}/share", s.handlePutEntryShare, accUser, nil, noTok, ownObject},
+		{"DELETE /api/journal/entries/{id}/share", s.handleDeleteEntryShare, accUser, nil, noTok, ownObject},
+		{"GET /api/journal/shared", s.handleSharedJournal, accUser, nil, noTok, ownSelf},
+		{"GET /api/journal/shared/{id}", s.handleSharedEntry, accUser, nil, noTok, ownObject},
+		{"POST /api/journal/shared/{id}/comments", s.handleShareComment, accUser, nil, noTok, ownObject},
+		{"POST /api/journal/shared/{id}/corrections", s.handleShareCorrection, accUser, nil, noTok, ownObject},
+		{"PUT /api/journal/shared/{id}/corrections/{commentId}", s.handleDecideCorrection, accUser, nil, noTok, ownObject},
+		{"DELETE /api/journal/shared/{id}/comments/{commentId}", s.handleDeleteShareComment, accUser, nil, noTok, ownObject},
+		{"GET /api/journal/shared/notices", s.handleShareNotices, accUser, nil, noTok, ownSelf},
+		{"POST /api/journal/shared/notices/seen", s.handleSeeShareNotices, accUser, nil, noTok, ownSelf},
 		// #375: the caller's journal corrections that match a grammar point.
 		{"GET /api/journal/watch-out/{pack}/{lesson}", s.handleJournalWatchOut, accUser, nil, noTok, ownWorkspace},
 		{"GET /api/journal/entries/{id}/followups", s.handleGetFollowups, accUser, nil, noTok, ownObject},

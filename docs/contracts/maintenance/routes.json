@@ -166,7 +166,15 @@
 			"class": "write"
 		},
 		{
+			"pattern": "DELETE /api/journal/entries/{id}/share",
+			"class": "write"
+		},
+		{
 			"pattern": "DELETE /api/journal/photos/{id}",
+			"class": "write"
+		},
+		{
+			"pattern": "DELETE /api/journal/shared/{id}/comments/{commentId}",
 			"class": "write"
 		},
 		{
@@ -638,11 +646,27 @@
 			"class": "read"
 		},
 		{
+			"pattern": "GET /api/journal/entries/{id}/share",
+			"class": "read"
+		},
+		{
 			"pattern": "GET /api/journal/photos/{id}",
 			"class": "read"
 		},
 		{
 			"pattern": "GET /api/journal/settings",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/journal/shared",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/journal/shared/notices",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/journal/shared/{id}",
 			"class": "read"
 		},
 		{
@@ -1338,6 +1362,18 @@
 			"class": "write"
 		},
 		{
+			"pattern": "POST /api/journal/shared/notices/seen",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/journal/shared/{id}/comments",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/journal/shared/{id}/corrections",
+			"class": "write"
+		},
+		{
 			"pattern": "POST /api/journal/suggestions",
 			"class": "write"
 		},
@@ -1538,11 +1574,19 @@
 			"class": "write"
 		},
 		{
+			"pattern": "PUT /api/journal/entries/{id}/share",
+			"class": "write"
+		},
+		{
 			"pattern": "PUT /api/journal/photos/{id}/keepalive",
 			"class": "write"
 		},
 		{
 			"pattern": "PUT /api/journal/settings",
+			"class": "write"
+		},
+		{
+			"pattern": "PUT /api/journal/shared/{id}/corrections/{commentId}",
 			"class": "write"
 		},
 		{

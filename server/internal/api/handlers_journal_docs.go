@@ -3,10 +3,12 @@ package api
 import (
 	"encoding/json"
 	"errors"
+	"log"
 	"net/http"
 	"strconv"
 
 	"qinqin/internal/journal"
+	"qinqin/internal/journalshare"
 	"qinqin/internal/workspaces"
 )
 
@@ -127,6 +129,10 @@ func (s *server) handleDeleteJournalEntry(w http.ResponseWriter, r *http.Request
 	if err := journal.DeleteEntry(r.Context(), s.db, userID, ws, r.PathValue("id")); err != nil {
 		answerJournalStoreError(w, r, err)
 		return
+	}
+	// A deleted entry ends its share (#59); a failure leaves it to the next prune.
+	if err := s.shareStore().Unshare(r.Context(), userID, ws, r.PathValue("id")); err != nil && !errors.Is(err, journalshare.ErrNotFound) {
+		log.Printf("journalshare: end the share of a deleted entry: %v", err)
 	}
 	w.WriteHeader(http.StatusNoContent)
 }
