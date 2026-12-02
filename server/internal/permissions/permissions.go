@@ -38,9 +38,12 @@ const (
 	// ShareTexts gates the shared reading library (#322): sharing one's books
 	// with groups and reading what others shared.
 	ShareTexts Key = "shareTexts"
+	// ShareNotes gates shared mnemonics and notes on entries (#332):
+	// publishing, reading and voting.
+	ShareNotes Key = "shareNotes"
 )
 
-var keys = []Key{UploadTexts, AIOwnKey, ChangeLanguage, ChangeTheme, ImportDictionaries, Social, DirectContact, ShareJournal, ShareTexts}
+var keys = []Key{UploadTexts, AIOwnKey, ChangeLanguage, ChangeTheme, ImportDictionaries, Social, DirectContact, ShareJournal, ShareTexts, ShareNotes}
 
 // reserved names belong to features still to come (#142); they are
 // refused until their issue adds them.

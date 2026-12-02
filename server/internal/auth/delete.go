@@ -60,6 +60,7 @@ const (
 	skipFriends       = "links to other people of this server (#236): their ids mean nothing elsewhere"
 	skipJournalShares = "shared journal entries and the comments of other people of this server (#59): their ids mean nothing elsewhere"
 	skipLibraryShares = "shared books and the choices about other people's books of this server (#322): their ids mean nothing elsewhere"
+	skipSharedNotes   = "notes shared on this server, with other people's votes (#332): the personal note keeps a copy"
 	skipSecurity      = "security or account data: never part of a personal export"
 	skipDraft         = "temporary drafts"
 	skipIndex         = "a derived search index, rebuilt from the content"
@@ -280,6 +281,22 @@ var userTables = []UserTable{
 	{Name: "library_share_readers", Columns: []string{"user_id"},
 		Statements: []string{`DELETE FROM library_share_readers WHERE user_id = ?1`},
 		Export:     ExportSkip, ExportReason: skipLibraryShares, Restore: RestoreKeep},
+	// Shared mnemonics (#332, migration 096): the user's shared notes with
+	// every vote on them and their reports and hidden marks, and the user's
+	// votes on others' notes. Shared on this server: never in a personal
+	// export, kept on restore.
+	{Name: "shared_notes", Columns: []string{"user_id"},
+		Statements: []string{
+			`DELETE FROM reports WHERE content_kind = 'note' AND content_id IN (SELECT id FROM shared_notes WHERE user_id = ?1)`,
+			`DELETE FROM hidden_content WHERE content_kind = 'note' AND content_id IN (SELECT id FROM shared_notes WHERE user_id = ?1)`,
+			`DELETE FROM shared_note_votes WHERE note_id IN (SELECT id FROM shared_notes WHERE user_id = ?1)`,
+			`DELETE FROM shared_notes WHERE user_id = ?1`,
+		},
+		PreviewKey: "sharedNotes", Count: `SELECT COUNT(*) FROM shared_notes WHERE user_id = ?1`,
+		Export: ExportSkip, ExportReason: skipSharedNotes, Restore: RestoreKeep},
+	{Name: "shared_note_votes", Columns: []string{"user_id"},
+		Statements: []string{`DELETE FROM shared_note_votes WHERE user_id = ?1`},
+		Export:     ExportSkip, ExportReason: skipSharedNotes, Restore: RestoreKeep},
 	// The inactive account policy (#341, migration 088): the account's durable
 	// last activity and the policy's state for it. This server's bookkeeping:
 	// never exported, a restore keeps them.
@@ -408,6 +425,7 @@ type Preview struct {
 	Friends              int `json:"friends"`              // the user's friends (#236)
 	JournalShares        int `json:"journalShares"`        // shared journal entries (#59)
 	LibraryShares        int `json:"libraryShares"`        // books shared with groups (#322)
+	SharedNotes          int `json:"sharedNotes"`          // shared mnemonics and notes (#332)
 }
 
 // DeletionPreview counts what DeleteUser would remove, from the same
@@ -424,7 +442,7 @@ func DeletionPreview(ctx context.Context, sqlDB *sql.DB, id int64) (Preview, err
 		"books": &p.Books, "journalEntries": &p.JournalEntries, "journalConversations": &p.JournalConversations, "journalPhotos": &p.JournalPhotos, "aiKeys": &p.AIKeys, "sessions": &p.Sessions,
 		"overlays": &p.Overlays, "sentences": &p.Sentences, "exampleReports": &p.ExampleReports, "pictureReports": &p.PictureReports, "accessTokens": &p.AccessTokens, "avatar": &p.Avatar, "aiAudio": &p.AIAudio,
 		"translationExercises": &p.TranslationExercises, "searchIndex": &p.SearchIndex, "passkeys": &p.Passkeys, "linkedAccounts": &p.LinkedAccounts, "ownThemes": &p.OwnThemes, "groups": &p.Groups,
-		"blocks": &p.Blocks, "friends": &p.Friends, "journalShares": &p.JournalShares, "libraryShares": &p.LibraryShares, "warnings": &p.Warnings, "dictionaries": &p.Dictionaries}
+		"blocks": &p.Blocks, "friends": &p.Friends, "journalShares": &p.JournalShares, "libraryShares": &p.LibraryShares, "sharedNotes": &p.SharedNotes, "warnings": &p.Warnings, "dictionaries": &p.Dictionaries}
 	for _, t := range userTables {
 		if t.PreviewKey == "" {
 			continue

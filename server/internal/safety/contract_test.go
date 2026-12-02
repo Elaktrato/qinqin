@@ -11,6 +11,7 @@ import (
 	// The registered content kinds (rules.json "kinds") as the server has them.
 	_ "qinqin/internal/journalshare"
 	_ "qinqin/internal/libraryshare"
+	_ "qinqin/internal/sharednotes"
 	"qinqin/internal/safety"
 )
 
