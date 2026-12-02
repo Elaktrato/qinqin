@@ -1,5 +1,6 @@
 // The base components (#98). APIs: the header comment of each file and
 // docs/contracts/themes/README.md "Design rules and base components".
+export { default as Banner } from './Banner.svelte';
 export { default as Button } from './Button.svelte';
 export { default as Chip } from './Chip.svelte';
 export { default as Dialog } from './Dialog.svelte';

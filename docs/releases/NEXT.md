@@ -43,6 +43,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   group and its group admins, never the member list; group admins never see anyone's study data. Every change is in
   the audit log; deleting an account ends its memberships; a personal backup lists your groups for information.
   Groups are the base for the permissions, defaults and classes that follow.
+- **Announcements** (#320, Settings → Admin → Announcements, a group's page, the account menu's Announcements):
+  administrators announce to everyone or to groups, group admins to their own group; a dismissible banner at the top
+  of the app (important ones also on the sign-in page when they go to everyone), a start and end, optional
+  translations and, with a mail server, one email per confirmed address. Migration 085 adds the tables.
 - **Permissions per group** (#319, Settings → Admin → Groups): per group, allow or deny uploading your own books and
   texts, AI features with your own key, changing the interface language and changing the theme (the reading and
   accessibility settings always stay free), with server defaults for everyone else. In several groups, any group's

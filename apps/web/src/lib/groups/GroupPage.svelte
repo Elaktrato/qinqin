@@ -21,6 +21,7 @@
 	import { formatDate } from '$lib/i18n/format';
 	import { Button, Chip, Field, Section } from '$lib/ui';
 	import GroupInvites from './GroupInvites.svelte';
+	import AnnouncementsManager from '$lib/announcements/AnnouncementsManager.svelte';
 	import GroupPermissionsNarrow from './GroupPermissionsNarrow.svelte';
 	import DefaultsEditor from '$lib/groups/defaults/DefaultsEditor.svelte';
 	import { adminNames, groupCan, leaveOffered, removable, roleLabel, standingOf, statusLabel } from './rules';
@@ -193,6 +194,7 @@
 			</Section>
 
 			<GroupInvites groupId={id} />
+			<AnnouncementsManager scope={{ kind: 'group', groupId: id }} />
 
 			<GroupPermissionsNarrow groupId={id} />
 

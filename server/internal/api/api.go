@@ -477,6 +477,21 @@ func (s *server) routes() []route {
 		{"PUT /api/admin/groups/{id}/members/{userId}", s.handleAdminSetGroupMember, accAdmin, nil, noTok, ownAdmin},
 		{"DELETE /api/admin/groups/{id}/members/{userId}", s.handleAdminRemoveGroupMember, accAdmin, nil, noTok, ownAdmin},
 		{"GET /api/admin/users/{id}/groups", s.handleAdminUserGroups, accAdmin, nil, noTok, ownAdmin},
+		// Announcements (#320, docs/contracts/announcements/): what the caller
+		// sees (resolved now from active memberships; another group's answers
+		// 404), the sign-in page's (active, important, to everyone), a group's
+		// own for its group admins, and every one for the server admin.
+		{"GET /api/announcements", s.handleListAnnouncements, accUser, nil, noTok, ownSelf},
+		{"GET /api/announcements/public", s.handlePublicAnnouncements, accPublic, nil, noTok, ownServer},
+		{"POST /api/announcements/{id}/dismiss", s.handleDismissAnnouncement, accUser, nil, noTok, ownObject},
+		{"GET /api/groups/{id}/announcements", s.handleGroupAnnouncements, accGroupAdmin, nil, noTok, ownGroup},
+		{"POST /api/groups/{id}/announcements", s.handleCreateGroupAnnouncement, accGroupAdmin, nil, noTok, ownGroup},
+		{"PATCH /api/groups/{id}/announcements/{announcementId}", s.handlePatchGroupAnnouncement, accGroupAdmin, nil, noTok, ownGroup},
+		{"DELETE /api/groups/{id}/announcements/{announcementId}", s.handleDeleteGroupAnnouncement, accGroupAdmin, nil, noTok, ownGroup},
+		{"GET /api/admin/announcements", s.handleAdminAnnouncements, accAdmin, nil, noTok, ownAdmin},
+		{"POST /api/admin/announcements", s.handleAdminCreateAnnouncement, accAdmin, nil, noTok, ownAdmin},
+		{"PATCH /api/admin/announcements/{id}", s.handleAdminPatchAnnouncement, accAdmin, nil, noTok, ownAdmin},
+		{"DELETE /api/admin/announcements/{id}", s.handleAdminDeleteAnnouncement, accAdmin, nil, noTok, ownAdmin},
 		// Permissions per group (#319, docs/contracts/group-permissions/): the
 		// caller's own decisions, the server defaults and a group's values
 		// (server admin), and a group admin's narrowing.
