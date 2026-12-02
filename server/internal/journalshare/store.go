@@ -493,8 +493,8 @@ const commentCols = `c.id, c.user_id, u.username, c.kind, c.text, c.reply_to, c.
 
 func scanComment(sc interface{ Scan(...any) error }) (Comment, error) {
 	var (
-		c                                   Comment
-		reply                               sql.NullInt64
+		c                                 Comment
+		reply                             sql.NullInt64
 		quote, prefix, suffix, corr, mark string
 	)
 	err := sc.Scan(&c.ID, &c.Author.UserID, &c.Author.Username, &c.Kind, &c.Text, &reply, &quote, &prefix, &suffix, &corr, &mark, &c.Status, &c.CreatedAt, &c.UpdatedAt)

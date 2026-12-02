@@ -5,6 +5,20 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #59 — journal sharing: shared entries, comments and peer corrections (contract 108)
+
+- **New folder `journal-sharing/`** with `api.json` (answers, limits, statuses, notice kinds, the push payload): a
+  share of one entry with friends and groups, read live; comments with one level of replies; peer corrections in
+  the review's annotation shape that the author accepts or dismisses; notices.
+- **New routes:** `GET|PUT|DELETE /api/journal/entries/{id}/share`, `GET /api/journal/shared`,
+  `GET /api/journal/shared/{id}`, `POST /api/journal/shared/{id}/comments`, `POST /api/journal/shared/{id}/corrections`,
+  `PUT /api/journal/shared/{id}/corrections/{commentId}`, `DELETE /api/journal/shared/{id}/comments/{commentId}`,
+  `GET /api/journal/shared/notices`, `POST /api/journal/shared/notices/seen`.
+- **Permission key `shareJournal`** shipped (was reserved): it gates every route.
+- **Safety:** the content kinds `journalShare` and `journalComment` are registered (`safety/rules.json` `kinds`).
+- **Push:** a new payload kind `journal` (route `/shared-journal`); **mail:** a new kind `journal_activity`.
+- **New error** `entry_changed` (409). **Deletion preview:** new count `journalShares`.
+
 ## #236 — friends: studying together on one server (contract 106)
 
 - **New folder `friends/`** with `api.json` (answers, limits, streak cases): friend requests (202 whatever happened),
