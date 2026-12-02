@@ -27,6 +27,8 @@ export function sourceLabel(source: string): string {
 			return t('reader.source.web');
 		case 'upload':
 			return t('reader.source.upload');
+		case 'shared':
+			return t('reader.source.shared');
 	}
 	return source;
 }
