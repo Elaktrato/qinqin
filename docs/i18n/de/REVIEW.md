@@ -755,3 +755,27 @@ The 110 new keys (`groups.*`, `admin.groups.*`, the user list's groups dialog `a
   split into the plural part and `admin.groups.delete.keeps` (a plural must be the whole message), and
   `groups.members.withdrawn` was added for a withdrawn invitation.
 - Glossary: a section „Groups (#313)“.
+
+## Registration approval (2026-12-02, #321)
+
+The 45 new keys (`admin.signups.*`, `settings.admin.signups*`, `admin.security.registration.approval*`,
+`admin.security.saved.registration.approval`, `admin.audit.action.registration*`, `auth.register.approvalNote`,
+`auth.register.pending*`, `auth.register.website`, `apiError.accountPending`, `apiError.queueFull`,
+`apiError.invalidMessage`) and the four mails (`mail.registrationWaiting`, `mail.registrationApproved`,
+`mail.registrationDenied`, `mail.registrationNote`), read by two native-German teacher agents (R1, R2, `claude -p
+--effort high`, no tools) with the screens described and the glossary. Applied (builder's decisions):
+
+- Agreed by both: no „unentschieden“ (reads as a draw): the audit line is R2's „hat abgelaufene Registrierungen
+  gelöscht“; `invalidMessage` in two clauses (R1's order); `title` short enough for a phone („Wartende
+  Registrierungen“, R2); `intro` „Bis zur Freigabe …“ (R2); `none` „Es warten keine Registrierungen.“; `noEmail`
+  „Keine E-Mail-Adresse“; `approveWhat` with even articles (R2's first sentence, R1's second, no „unbestätigt …
+  bestätigt“); `fromInvite` „aus dem Einladungslink“ (the glossary reserves a bare „Einladung“); `pendingTitle`
+  without a dropped subject („Freigabe ausstehend“, R1); `pendingMail` with its object (R1); `website` as a
+  du-imperative; the waiting mail's subject „Neue Registrierung bei qinqin“ (R2).
+- One reviewer, applied: `approvalHint` names „ein Einladungslink der Administration“ (R1: „von Admins“ includes
+  group admins, whose links queue) and „angelegt“ (R2); `approvalNote` „Jede Registrierung muss von der
+  Administration freigegeben werden.“ (R1); the decision mails end „kannst du diese E-Mail ignorieren“ (R1: right
+  after the administrator's message „diese Nachricht“ is ambiguous); the waiting mail „den Antrag freigeben oder
+  ablehnen“ (R2).
+- Not applied: R1's longer `when` alternative (the current line was OK'd by both).
+- Glossary: a section „Registration approval (#321)“.

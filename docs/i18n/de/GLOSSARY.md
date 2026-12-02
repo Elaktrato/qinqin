@@ -420,3 +420,14 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font names stay as they are.
 | locked (leaving) | Austritt gesperrt / den Austritt sperren; in prose „kannst du nicht selbst verlassen“ | never a bare „gesperrt“ (reads as a blocked account) |
 | study data | die Lerndaten | study history stays „Lernverlauf“ |
 | re-authentication prompt | „Bestätige mit deinem Passwort, dass …“ | |
+
+## Registration approval (#321)
+
+| English | German | Note |
+|---|---|---|
+| sign-up (waiting for approval) / Sign-ups (Admin section) | die Registrierung / „Registrierungen“ | not „Anmeldung“ (sign-in); a pending one is „wartend“, never „unentschieden“ (a draw) |
+| approve / deny | freigeben / ablehnen | the registration is approved, not the person |
+| With approval (registration mode) | Mit Freigabe | |
+| waiting for approval (status heading) | Freigabe ausstehend | no dropped-subject „Wartet …“ |
+| an administrator's invite link | ein Einladungslink der Administration | „von Admins“ would include group admins, whose links queue |
+| ignore (closing line of a mail) | „kannst du diese E-Mail ignorieren“ | „Nachricht“ would clash with the administrator's message block |

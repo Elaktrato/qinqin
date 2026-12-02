@@ -31,6 +31,12 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   the audit log; deleting an account ends its memberships; a personal backup lists your groups for information.
   Groups are the base for the permissions, defaults and classes that follow.
 
+- **Registration with approval** (#321, Settings → Admin → Security and → Sign-ups): a fourth registration mode in
+  which anyone may ask for an account and an administrator approves or denies it, optionally into groups and with a
+  message sent by email. Until then no account exists (sign-in says the sign-up waits); a sign-up nobody decides is
+  deleted after 30 days. Administrators see the count on the Sign-ups tab and get at most one email an hour. Spam
+  protection without a CAPTCHA: a hidden field, 3 sign-ups an hour per address, 30 in all, 200 waiting at most.
+  **Every invite link now expires within 90 days**; links that never expired get 30 days from the upgrade.
 - **Scheduled off-site backups** (#233, Settings → Admin → Backup): the whole server is backed up daily or weekly at a
   set time to S3-compatible storage (AWS, Backblaze B2, MinIO, Hetzner…), a WebDAV folder (Nextcloud, ownCloud) or a
   directory on the server (`QINQIN_BACKUP_LOCAL_DIR`), keeping the newest 7 by default. Every backup is encrypted with

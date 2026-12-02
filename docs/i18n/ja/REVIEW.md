@@ -748,3 +748,26 @@ The 110 new keys (`groups.*`, `admin.groups.*`, the user list's groups dialog `a
   (「ann、tom」).
 - Not applied: a full-width space after ？ in `leave.confirm` (R2, conditional): the catalogue does not do it.
 - Glossary: a section 「Groups (#313)」.
+
+## Registration approval (2026-12-02, #321)
+
+The 45 new keys (`admin.signups.*`, `settings.admin.signups*`, `admin.security.registration.approval*`,
+`admin.security.saved.registration.approval`, `admin.audit.action.registration*`, `auth.register.approvalNote`,
+`auth.register.pending*`, `auth.register.website`, `apiError.accountPending`, `apiError.queueFull`,
+`apiError.invalidMessage`) and the four mails, read by two native-Japanese teacher agents (R1, R2, `claude -p
+--effort high`, no tools) with the screens described and the glossary. Applied (builder's decisions):
+
+- Agreed by both: 「500文字以内のプレーンテキスト」; the audit lines say 登録申請 like the rest of the screens;
+  `intro` 作成されず (matches the hint); `notInApproval` with 承認待ち instead of a new 待機中 (R2's 「に設定されていない」);
+  `when` without the half-width 「 · 」 (R2's ／, as the glossary already uses); `denyWhat` names 本人は (R2);
+  `fromInvite` 「招待で指定」; `messageHint` not 「一緒に」 (R1's 「メールに記載されます。サーバーには保存されません。」);
+  `noMailServer` 「メール送信が設定されていません」 (R1); the approval mail 「申請時に入力したユーザー名とパスワード」 and
+  登録申請 (R2); the waiting mail's subject starts 「qinqinの」 as the glossary asks (R1).
+- One reviewer, applied: `denyNamed` / `denyTitle` 「{username}の申請を却下」 (R2: 却下 never takes a person);
+  `approvalHint` 「サーバー管理者の招待リンク」 (R2: group admins' links queue); `approveWhat` 「本人が入力した」 (R2);
+  `queueFull`, `pending` and the saved status in the forms R1 gave (what happened, the usual 申請を受け付けました,
+  the existing 「〜にしました」 pattern); `noEmail` 「メールアドレスなし」, `noMailAddress` 「入力されていません」,
+  `groupChip` 「{group}への招待」 (R1); the waiting mail's last line 「このお知らせは1時間に1通までです。」 (R1).
+- Not applied: R1's 「{site}の管理者のため、このメールをお送りしています」 and path wording: the off-site backup mail
+  already uses 「このメールは、{site}の管理者に送信しています。」 and 「「設定」の「管理」にある」, kept for consistency.
+- Glossary: a section 「Registration approval (#321)」.

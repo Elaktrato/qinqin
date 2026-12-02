@@ -1,6 +1,6 @@
 # Users, registration and invites
 
-All of this lives in **Settings → Admin** (`/settings?tab=admin`), which only administrators see. Its sections are Users, Invites, Email, Security and Backup (`/settings?tab=admin&section=users` and so on).
+All of this lives in **Settings → Admin** (`/settings?tab=admin`), which only administrators see. Its sections are Users, Groups, Invites, Sign-ups, Email, Security, Backup, Storage and Updates (`/settings?tab=admin&section=users` and so on).
 
 ## The first administrator
 
@@ -12,17 +12,30 @@ Who may create an account:
 
 - `closed` (the default): nobody registers; administrators create accounts.
 - `invite`: only people holding an invite link.
+- `approval` (**With approval**): anyone may ask for an account, but it exists only once an administrator approves it in **Sign-ups** (below). An administrator's invite link skips the approval.
 - `open`: anyone who reaches the server.
 
 The **email policy** decides whether addresses are collected: `off` (the default: nothing personal is asked or shown), `optional`, or `required` (new accounts need one; existing accounts are only asked, never locked out).
 
-Opening registration or lowering the email policy asks for your own password again (see "Re-authentication" below); tightening does not.
+Opening registration (closed → invite → with approval → open, any step up) or lowering the email policy asks for your own password again (see "Re-authentication" below); tightening does not.
 
 Account rules the server enforces: usernames are 3 to 32 letters, digits, dots, underscores or hyphens, unique regardless of case and width (`Bob`, `bob` and a fullwidth `Ｂob` are one name; a name mixing Latin with Cyrillic or Greek letters is refused). Passwords need 10 to 256 characters and may not equal the username. Email domains are stored in their ASCII (punycode) form, so `bücher.de` and `xn--bcher-kva.de` are one address; a part before the `@` with non-ASCII letters is refused.
 
 ## Invites (Admin → Invites)
 
-**Create invite link** with 1 to 100 uses, an expiry of 1, 7, 30 or 90 days or never, and an optional note. The link has the form `https://your-server/register#invite=...` and is shown **once**, when created; the server keeps only a hash, and the token sits in the URL fragment, which browsers never send to a server. **Revoke** a link at any time. While registration is `closed` invites are kept but inactive ("Invites do not work while registration is closed"). An expired, used up, revoked or unknown link all get the same answer.
+**Create invite link** with 1 to 100 uses, an expiry of 1, 7, 30 or 90 days, and an optional note. Every invite expires within 90 days (#321): a forgotten link stops working on its own. Links made before this rule that never expired got 30 days from the upgrade. The link has the form `https://your-server/register#invite=...` and is shown **once**, when created; the server keeps only a hash, and the token sits in the URL fragment, which browsers never send to a server. **Revoke** a link at any time. While registration is `closed` invites are kept but inactive ("Invites do not work while registration is closed"). An expired, used up, revoked or unknown link all get the same answer.
+
+## Sign-ups (Admin → Sign-ups)
+
+With registration set to **With approval** (#321), a person who fills in the register form gets a "Waiting for approval" page instead of an account. Until an administrator decides, **no account exists**: the person cannot sign in (signing in with the chosen password only says the sign-up is waiting), no session, access token, reset link or data can exist for them, and their username counts as taken. Nothing is checked or told about the email address they typed (it is stored unconfirmed, as for any new account).
+
+- **The list** shows each waiting sign-up's username, email address (if given), when it was made and when it will be deleted, and the group of a group admin's invite. The tab label shows how many wait, so you see it from any Admin section. When mail is set up, administrators with a confirmed address also get an email that sign-ups wait, at most one an hour, naming nobody.
+- **Approve** creates the account with the username, password and address the person chose (the address stays unconfirmed until they confirm it) and can add it to groups; a group admin's invite pre-selects its group. **Deny** deletes what they entered; they can sign up again. Both can send an optional **message** (up to 500 characters) in the decision email, when mail is set up and the person gave an address. The message is sent, never stored.
+- **Expiry:** a sign-up nobody decides is deleted after 30 days, without an email.
+- **Invites in this mode:** an administrator's invite link makes the account at once; a group admin's link (of a group that allows new accounts) puts the person in the queue with its group pre-selected.
+- **Spam protection:** the form has a hidden field that only bots fill (they get the same answer and nothing is stored); at most 3 sign-ups an hour from one address and 30 an hour in all are accepted; at most 200 may wait. There is no CAPTCHA and no third party sees your visitors.
+- **Audit log:** approvals (naming the new account), denials and expiries (naming nobody: the person never had an account). The message is never logged.
+- **Stored data:** waiting sign-ups are server data: they are in the server backup and in nobody's personal export. Their client address is never stored.
 
 ## Groups (Admin → Groups)
 
