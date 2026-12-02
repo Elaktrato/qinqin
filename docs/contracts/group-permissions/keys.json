@@ -80,11 +80,28 @@
    "default": true,
    "routes": [],
    "parts": ["safety.CanInteract (safety/README.md, the contact rule): denied, a member reaches and is reached by only the group admins of their active groups, the members of groups they lead and server admins; every social route answers 404 across it"]
+  },
+  {
+   "key": "shareJournal",
+   "default": true,
+   "routes": [
+    "GET /api/journal/entries/{id}/share",
+    "PUT /api/journal/entries/{id}/share",
+    "DELETE /api/journal/entries/{id}/share",
+    "GET /api/journal/shared",
+    "GET /api/journal/shared/{id}",
+    "POST /api/journal/shared/{id}/comments",
+    "POST /api/journal/shared/{id}/corrections",
+    "PUT /api/journal/shared/{id}/corrections/{commentId}",
+    "DELETE /api/journal/shared/{id}/comments/{commentId}",
+    "GET /api/journal/shared/notices",
+    "POST /api/journal/shared/notices/seen"
+   ],
+   "parts": ["a person whose shareJournal is denied is out of reach in journal sharing: their shares are not listed, their comments and notices are left out, and they cannot be chosen (journal-sharing/README.md)"]
   }
  ],
  "reserved": [
   {"key": "publishDecks", "issue": 142, "what": "publish shared decks"},
-  {"key": "shareTexts", "issue": 142, "what": "share books and texts in the shared reading library"},
-  {"key": "shareJournal", "issue": 59, "what": "share journal entries"}
+  {"key": "shareTexts", "issue": 142, "what": "share books and texts in the shared reading library"}
  ]
 }
