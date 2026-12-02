@@ -45,7 +45,7 @@ func TestInviteCreateListRevokeCheck(t *testing.T) {
 		keys = append(keys, k)
 	}
 	sort.Strings(keys)
-	if got := strings.Join(keys, ","); got != "createdAt,createdBy,expiresAt,id,maxUses,note,state,uses" {
+	if got := strings.Join(keys, ","); got != "createdAt,createdBy,expiresAt,group,id,maxUses,note,state,uses" {
 		t.Errorf("invite keys = %s", got)
 	}
 	doJSON(t, "PATCH", ts.URL, "/api/admin/settings/auth", owner, map[string]any{"registration": "invite", "currentPassword": "secret-pass-owner"})

@@ -292,6 +292,11 @@ const (
 	// and the storage overview (#310).
 	accAdminSignedIn access = "admin-signed-in"
 	accSession       access = "session" // requirePrincipal with the restrictions listed in route.allow
+	// accGroupAdmin is requireGroupAdmin (#313): a full session (anonymous
+	// 401, restricted 403), then a group admin of the group in the path. Not
+	// in the group: 404 not_found, as for an unknown group; a member who is
+	// not a group admin: 403 forbidden.
+	accGroupAdmin access = "group-admin"
 )
 
 // route is one mounted pattern, its handler and its declared policy.
@@ -333,8 +338,11 @@ const (
 	ownShared ownership = "shared"
 	// ownAdmin: server settings or any user's account; administrators only.
 	ownAdmin ownership = "admin"
-	// Reserved for groups (#313): "group", a group's objects for its members
-	// and its group admins (with an access class "group-admin").
+	// ownGroup: a group named by {id} in the path that the caller must be in
+	// (#313); not in it answers 404, exactly like an unknown group. With
+	// access user the route serves its members (and, where it says so, people
+	// asked to join); with access group-admin its group admins.
+	ownGroup ownership = "group"
 )
 
 // routes is the whole route table.
@@ -378,6 +386,29 @@ func (s *server) routes() []route {
 		{"POST /api/admin/invites", s.handleCreateInvite, accAdmin, nil, noTok, ownAdmin},
 		{"GET /api/admin/invites", s.handleListInvites, accAdmin, nil, noTok, ownAdmin},
 		{"DELETE /api/admin/invites/{id}", s.handleRevokeInvite, accAdmin, nil, noTok, ownAdmin},
+		// User groups (#313, docs/contracts/groups/): the caller's own groups,
+		// the group admins' routes and the server admin's.
+		{"GET /api/groups", s.handleListMyGroups, accUser, nil, noTok, ownSelf},
+		{"POST /api/groups/join/check", s.handleCheckGroupInvite, accUser, nil, noTok, ownSelf},
+		{"POST /api/groups/join", s.handleJoinGroup, accUser, nil, noTok, ownSelf},
+		{"GET /api/groups/{id}", s.handleGetGroup, accUser, nil, noTok, ownGroup},
+		{"POST /api/groups/{id}/accept", s.handleAcceptGroup, accUser, nil, noTok, ownGroup},
+		{"POST /api/groups/{id}/leave", s.handleLeaveGroup, accUser, nil, noTok, ownGroup},
+		{"PATCH /api/groups/{id}", s.handlePatchGroup, accGroupAdmin, nil, noTok, ownGroup},
+		{"GET /api/groups/{id}/members", s.handleGroupMembers, accGroupAdmin, nil, noTok, ownGroup},
+		{"POST /api/groups/{id}/members", s.handleRequestGroupMember, accGroupAdmin, nil, noTok, ownGroup},
+		{"DELETE /api/groups/{id}/members/{userId}", s.handleRemoveGroupMember, accGroupAdmin, nil, noTok, ownGroup},
+		{"GET /api/groups/{id}/invites", s.handleGroupInvites, accGroupAdmin, nil, noTok, ownGroup},
+		{"POST /api/groups/{id}/invites", s.handleCreateGroupInvite, accGroupAdmin, nil, noTok, ownGroup},
+		{"DELETE /api/groups/{id}/invites/{inviteId}", s.handleRevokeGroupInvite, accGroupAdmin, nil, noTok, ownGroup},
+		{"GET /api/admin/groups", s.handleAdminListGroups, accAdmin, nil, noTok, ownAdmin},
+		{"POST /api/admin/groups", s.handleAdminCreateGroup, accAdmin, nil, noTok, ownAdmin},
+		{"GET /api/admin/groups/{id}", s.handleAdminGetGroup, accAdmin, nil, noTok, ownAdmin},
+		{"PATCH /api/admin/groups/{id}", s.handleAdminPatchGroup, accAdmin, nil, noTok, ownAdmin},
+		{"DELETE /api/admin/groups/{id}", s.handleAdminDeleteGroup, accAdmin, nil, noTok, ownAdmin},
+		{"PUT /api/admin/groups/{id}/members/{userId}", s.handleAdminSetGroupMember, accAdmin, nil, noTok, ownAdmin},
+		{"DELETE /api/admin/groups/{id}/members/{userId}", s.handleAdminRemoveGroupMember, accAdmin, nil, noTok, ownAdmin},
+		{"GET /api/admin/users/{id}/groups", s.handleAdminUserGroups, accAdmin, nil, noTok, ownAdmin},
 		{"GET /api/admin/users", s.handleAdminListUsers, accAdmin, nil, noTok, ownAdmin},
 		{"POST /api/admin/users", s.handleAdminCreateUser, accAdmin, nil, noTok, ownAdmin},
 		{"GET /api/admin/users/{id}", s.handleAdminGetUser, accAdmin, nil, noTok, ownAdmin},

@@ -61,6 +61,7 @@ test('the routes page has an Owner column from permissions.json', () => {
 	assert.ok(page.includes('| `GET` | `/api/library/books/{id}` | read (all) | own object |'));
 	assert.ok(page.includes('| `GET` | `/api/rows` | read (workspace) | own workspace |'));
 	assert.ok(page.includes('| `GET` | `/api/admin/users` | — | any (admin) |'));
+	assert.ok(page.includes('| `GET` | `/api/groups/{id}/members` | — | own group |'));
 	for (const p of perms) {
 		const i = p.pattern.indexOf(' ');
 		assert.match(page, new RegExp(`\\| \`${p.pattern.slice(0, i)}\` \\| \`${p.pattern.slice(i + 1).replace(/[{}]/g, '\\$&')}\` \\| [^|]+ \\| [^|]+ \\|`), p.pattern);
@@ -68,7 +69,7 @@ test('the routes page has an Owner column from permissions.json', () => {
 });
 
 test('a permission row of an unknown owner or route is refused', () => {
-	assert.throws(() => renderRoutes([{ pattern: 'GET /x', access: 'user' }], [], [{ pattern: 'GET /x', owner: 'group' }]), /unknown owner/);
+	assert.throws(() => renderRoutes([{ pattern: 'GET /x', access: 'user' }], [], [{ pattern: 'GET /x', owner: 'team' }]), /unknown owner/);
 	assert.throws(() => renderRoutes([{ pattern: 'GET /x', access: 'user' }], [], [{ pattern: 'GET /y', owner: 'self' }]), /not a route/);
 	assert.throws(
 		() => renderRoutes([{ pattern: 'GET /x', access: 'user' }, { pattern: 'GET /z', access: 'user' }], [], [{ pattern: 'GET /x', owner: 'self' }]),

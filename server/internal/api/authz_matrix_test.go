@@ -153,6 +153,7 @@ func newAuthzWorld(t *testing.T) *authzWorld {
 	w.set("wsB", wsB)
 	w.set("entry", entryIDOf(t, sqlDB, "zh", "学习"))
 	w.seedBob(t, dataDir, wsB)
+	w.seedGroups(t)
 	mint := func(user int64, scope string) string {
 		tok, _, err := auth.CreateToken(context.Background(), sqlDB, user, auth.TokenRequest{Name: "walk", Scope: scope, ExpiresInDays: 30})
 		if err != nil {
@@ -295,6 +296,60 @@ func (w *authzWorld) seedBob(t *testing.T, dataDir string, ws int64) {
 	w.set("tok", info.ID)
 }
 
+// seedGroups (#313): grpB is bob's (he is its group admin; alice is not
+// in it; it is the first group, so a wildcard "1" names it), grpA alice's
+// (she is its group admin), grpC bob's with alice as a plain member. bob's
+// group has an invite (invB) and a request to dora (a pending member).
+func (w *authzWorld) seedGroups(t *testing.T) {
+	t.Helper()
+	mk := func(name, description string) string {
+		t.Helper()
+		var out struct {
+			Group struct {
+				ID int64 `json:"id"`
+			} `json:"group"`
+		}
+		decodeJSON(t, doJSON(t, http.MethodPost, w.url, "/api/admin/groups", w.admin, map[string]any{"name": name, "description": description}), &out)
+		if out.Group.ID == 0 {
+			t.Fatalf("seed group %s", name)
+		}
+		return strconv.FormatInt(out.Group.ID, 10)
+	}
+	put := func(g string, user int64, role string) {
+		t.Helper()
+		body := map[string]any{"role": role}
+		if role == "groupAdmin" {
+			body["currentPassword"] = "secret-pass-root"
+		}
+		r := doJSON(t, http.MethodPut, w.url, "/api/admin/groups/"+g+"/members/"+strconv.FormatInt(user, 10), w.admin, body)
+		if r.StatusCode != 201 && r.StatusCode != 200 {
+			t.Fatalf("seed member %s %d: %d %s", g, user, r.StatusCode, readAll(t, r))
+		}
+	}
+	w.ids["grpB"] = mk(authzMarker, authzMarker+" club")
+	w.ids["grpA"] = mk("alice's group", "")
+	w.ids["grpC"] = mk("bob's class", "alice may read this")
+	put(w.ids["grpB"], w.bobID, "groupAdmin")
+	put(w.ids["grpA"], w.aliceID, "groupAdmin")
+	put(w.ids["grpC"], w.bobID, "groupAdmin")
+	put(w.ids["grpC"], w.aliceID, "member")
+	w.set("bobID", w.bobID)
+	var inv struct {
+		Invite struct {
+			ID int64 `json:"id"`
+		} `json:"invite"`
+	}
+	decodeJSON(t, doJSON(t, http.MethodPost, w.url, "/api/groups/"+w.ids["grpB"]+"/invites", w.bob, map[string]any{"note": authzMarker}), &inv)
+	if inv.Invite.ID == 0 {
+		t.Fatal("seed group invite")
+	}
+	w.set("invB", inv.Invite.ID)
+	registerUser(t, w.url, "dora", w.admin)
+	if r := doJSON(t, http.MethodPost, w.url, "/api/groups/"+w.ids["grpB"]+"/members", w.bob, map[string]any{"username": "dora"}); r.StatusCode != 201 {
+		t.Fatalf("seed request: %d %s", r.StatusCode, readAll(t, r))
+	}
+}
+
 func (w *authzWorld) multipart(t *testing.T, path, token string, fields map[string]string, file, name string, data []byte) *http.Response {
 	t.Helper()
 	var body bytes.Buffer
@@ -425,8 +480,25 @@ var authzProbes = map[string][]authzProbe{
 	"POST /api/library/read-next":               {{path: "/api/library/read-next", body: `{"workspace":{wsB},"known":[]}`}},
 	"GET /api/rows":                             {{path: "/api/rows?workspace={wsB}"}},
 	"GET /api/rows/{key}":                       {{path: "/api/rows/known:1?workspace={wsB}"}},
-	"PUT /api/rows/{key}":                       {{path: "/api/rows/known:1?workspace={wsB}", body: `{"id":"taken"}`}},
-	"DELETE /api/rows/{key}":                    {{path: "/api/rows/known:1?workspace={wsB}"}},
+
+	// Groups (#313): bob's group answers alice 404 on every group route; on
+	// the group-admin routes, the group she is a plain member of answers 403.
+	"GET /api/groups/{id}":          {{path: "/api/groups/{grpB}"}},
+	"POST /api/groups/{id}/accept":  {{path: "/api/groups/{grpB}/accept"}},
+	"POST /api/groups/{id}/leave":   {{path: "/api/groups/{grpB}/leave"}},
+	"PATCH /api/groups/{id}":        {{path: "/api/groups/{grpB}", body: `{"locked":true}`}, {path: "/api/groups/{grpC}", body: `{"locked":true}`, want: 403}},
+	"GET /api/groups/{id}/members":  {{path: "/api/groups/{grpB}/members"}, {path: "/api/groups/{grpC}/members", want: 403}},
+	"POST /api/groups/{id}/members": {{path: "/api/groups/{grpB}/members", body: `{"username":"alice"}`}, {path: "/api/groups/{grpC}/members", body: `{"username":"root"}`, want: 403}},
+	"DELETE /api/groups/{id}/members/{userId}": {{path: "/api/groups/{grpB}/members/{bobID}"}, {path: "/api/groups/{grpC}/members/{bobID}", want: 403},
+		// alice's own group: bob is not in it, so his id names no member there.
+		{path: "/api/groups/{grpA}/members/{bobID}"}},
+	"GET /api/groups/{id}/invites":  {{path: "/api/groups/{grpB}/invites"}, {path: "/api/groups/{grpC}/invites", want: 403}},
+	"POST /api/groups/{id}/invites": {{path: "/api/groups/{grpB}/invites", body: `{}`}, {path: "/api/groups/{grpC}/invites", body: `{}`, want: 403}},
+	"DELETE /api/groups/{id}/invites/{inviteId}": {{path: "/api/groups/{grpB}/invites/{invB}"}, {path: "/api/groups/{grpC}/invites/{invB}", want: 403},
+		// alice's own group: bob's invite is not one of its invites.
+		{path: "/api/groups/{grpA}/invites/{invB}"}},
+	"PUT /api/rows/{key}":    {{path: "/api/rows/known:1?workspace={wsB}", body: `{"id":"taken"}`}},
+	"DELETE /api/rows/{key}": {{path: "/api/rows/known:1?workspace={wsB}"}},
 }
 
 // authzLeakPaths are reads whose answer would show bob's data if a per-user
@@ -525,9 +597,24 @@ func TestAuthorizationMatrix(t *testing.T) {
 	// with her session or her tokens.
 	for _, r := range doc.Routes {
 		probes := authzProbes[r.Pattern]
-		if (r.Owner == "object" || r.Owner == "workspace") && len(probes) == 0 {
+		if (r.Owner == "object" || r.Owner == "workspace" || r.Owner == "group") && len(probes) == 0 {
 			t.Errorf("%s is %s-scoped and has no probe in authzProbes: add a request that names another user's %s", r.Pattern, r.Owner, r.Owner)
 			continue
+		}
+		if r.Owner == "group" {
+			// A group route needs a probe at a group alice is not in (404);
+			// a group-admin route also one at a group she is a plain member of (403).
+			var foreign, member bool
+			for _, p := range probes {
+				foreign = foreign || (strings.Contains(p.path, "{grpB}") && p.want == 0)
+				member = member || (strings.Contains(p.path, "{grpC}") && p.want == http.StatusForbidden)
+			}
+			if !foreign {
+				t.Errorf("%s: no probe at a group alice is not in ({grpB}, 404)", r.Pattern)
+			}
+			if r.Access == "group-admin" && !member {
+				t.Errorf("%s: no probe as a plain member ({grpC}, 403)", r.Pattern)
+			}
 		}
 		method, _, _ := strings.Cut(r.Pattern, " ")
 		for _, p := range probes {
@@ -651,11 +738,50 @@ func TestAuthorizationMatrix(t *testing.T) {
 		{"/api/entries/{entry}", authzMarker},
 		{"/api/entries/{entry}/examples", `"id":{draft}`},
 		{"/api/journal/photos/{photo}", ""},
+		{"/api/groups/{grpB}", authzMarker},
+		{"/api/groups/{grpB}/members", `"id":{bobID}`},
+		{"/api/groups/{grpB}/invites", `"id":{invB},`},
 	} {
 		status, _, body := w.send(t, http.MethodGet, authzProbe{path: c.path}, w.bob)
 		if status != 200 || !strings.Contains(body, w.replacer.Replace(c.has)) {
 			t.Errorf("bob's %s after the walk = %d %s, want 200 with %s", w.replacer.Replace(c.path), status, abbreviate(body), w.replacer.Replace(c.has))
 		}
+	}
+}
+
+// TestAuthorizationMatrixGroupsPositive: the refusals of the group probes
+// are about standing: alice manages her own group, reads the group she is a
+// plain member of, and her group admin role there reaches nothing else.
+func TestAuthorizationMatrixGroupsPositive(t *testing.T) {
+	w := newAuthzWorld(t)
+	for _, c := range []struct {
+		method, path, body string
+		want               int
+	}{
+		{http.MethodGet, "/api/groups/{grpA}/members", "", 200},
+		{http.MethodPatch, "/api/groups/{grpA}", `{"description":"mine"}`, 200},
+		{http.MethodGet, "/api/groups/{grpA}/invites", "", 200},
+		{http.MethodGet, "/api/groups/{grpC}", "", 200},
+		{http.MethodGet, "/api/groups/{grpC}/members", "", 403},
+		{http.MethodGet, "/api/groups/{grpB}", "", 404},
+		// A group admin is no server admin.
+		{http.MethodGet, "/api/admin/groups", "", 403},
+		{http.MethodGet, "/api/admin/groups/{grpA}", "", 403},
+		{http.MethodPut, "/api/admin/groups/{grpA}/members/{bobID}", `{"role":"member"}`, 403},
+		{http.MethodGet, "/api/admin/users", "", 403},
+	} {
+		status, _, body := w.send(t, c.method, authzProbe{path: c.path, body: c.body}, w.alice)
+		if status != c.want {
+			t.Errorf("%s %s as alice = %d %s, want %d", c.method, w.replacer.Replace(c.path), status, abbreviate(body), c.want)
+		}
+		if strings.Contains(body, authzMarker) {
+			t.Errorf("%s %s as alice leaks bob's group: %s", c.method, w.replacer.Replace(c.path), abbreviate(body))
+		}
+	}
+	// alice's list of her groups holds hers, never bob's.
+	_, _, mine := w.send(t, http.MethodGet, authzProbe{path: "/api/groups"}, w.alice)
+	if !strings.Contains(mine, `"id":`+w.ids["grpA"]+`,`) || !strings.Contains(mine, `"id":`+w.ids["grpC"]+`,`) || strings.Contains(mine, authzMarker) {
+		t.Errorf("alice's groups: %s", abbreviate(mine))
 	}
 }
 

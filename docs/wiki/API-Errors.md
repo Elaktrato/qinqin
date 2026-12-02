@@ -9,7 +9,7 @@ Every error body is JSON `{"error": code, "message": "English sentence"}`. Branc
 | `bad_request` | 400 | Malformed or incomplete request: a body that is not the JSON the route reads, or a query parameter or form field that is missing or not in its format; the message names it. The AI routes answer it with 422 when the provider refused the request. |
 | `unauthorized` | 401 | No session, or the token is unknown, idle for 90 days, older than 365 days or revoked, or the access token is unknown, expired or revoked. The client drops its token and shows sign-in. |
 | `bad_credentials` | 401 | Wrong username or password at sign-in (anonymous step, not a lost session). |
-| `forbidden` | 403 | The route needs an administrator. |
+| `forbidden` | 403 | The route needs an administrator, or (on a group's group-admin routes, #313) a group admin of that group; a plain member of the group gets it, anyone outside the group gets not_found. |
 | `registration_closed` | 403 | Registration is closed: only an administrator creates accounts (the instance already has users and the mode is closed). |
 | `invite_invalid` | 403 | The invite link is unknown, expired, used up or revoked (one code and one body for all four, so a guesser learns nothing). |
 | `email_required` | 422 | The email policy is required and no address was sent. |
@@ -40,6 +40,9 @@ Every error body is JSON `{"error": code, "message": "English sentence"}`. Branc
 | `password_login_required` | 403 | Two-step sign-in is required and this account has no authenticator, so an emailed code alone cannot sign in: use the password. |
 | `mail_outage` | 503 | Sign-in refused (fail closed): the account's second step is an emailed code and the server cannot send mail. Retry later; an administrator can fix Admin, Email or run qinqin recover --reset-mfa. |
 | `last_admin` | 409 | The change would leave the instance without an active administrator. |
+| `group_name_taken` | 409 | Another group already has this name (names compare case-folded, #313). |
+| `group_locked` | 409 | A member tried to leave a locked group (#313); a group admin unlocks it or removes them. |
+| `last_group_admin` | 409 | The group's last group admin tried to leave (#313); the server admin names another group admin first. |
 | `self_target` | 409 | An administrator tried to disable or delete their own account, or reset their own two-step sign-in, through the admin routes (Settings, Account does these). |
 | `invalid_request` | 422 | A well-formed request the server will not do (for example cancelling a forced password change), or a value out of its range (a label too long, an unknown highlight colour); the message names the field. |
 | `token_invalid` | 400 | A reset link is unknown, expired, already used or belongs to a disabled account (one code and one body for all of them). |
