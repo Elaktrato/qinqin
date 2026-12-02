@@ -8,6 +8,7 @@
 //	qinqin backup  --out <file|-> [--data <dir>] [--only db,books,packs,audio]
 //	qinqin doctor  [--data <dir>] [--packs <dirs>] [--json] [--quick] [--fix] [--remove-orphans]
 //	qinqin secret  status|rotate|forget-unreadable [--data <dir>]
+//	qinqin maintenance on|off|status [--data <dir>] [--message <text>] [--until <time> | --for <duration>]
 package main
 
 import (
@@ -41,6 +42,7 @@ import (
 	"qinqin/internal/library/sources/aozora"
 	"qinqin/internal/library/sources/graded"
 	"qinqin/internal/library/sources/gutenberg"
+	"qinqin/internal/maintenance"
 	"qinqin/internal/netguard"
 	"qinqin/internal/packs"
 	"qinqin/internal/reminders"
@@ -87,8 +89,10 @@ func main() {
 		os.Exit(code)
 	case "secret":
 		err = secretCmd(args, os.Stdout, os.Stderr, os.Getenv)
+	case "maintenance":
+		err = maintenanceCmd(args, os.Stdout, os.Stderr, os.Getenv, time.Now)
 	default:
-		err = fmt.Errorf("%w: unknown command %q (want serve, seed, adduser, recover, backup, backup-decrypt, doctor or secret)", errUsage, cmd)
+		err = fmt.Errorf("%w: unknown command %q (want serve, seed, adduser, recover, backup, backup-decrypt, doctor, secret or maintenance)", errUsage, cmd)
 	}
 	if errors.Is(err, flag.ErrHelp) {
 		return
@@ -192,6 +196,16 @@ func serve(ctx context.Context, data string, listen func() (net.Listener, error)
 	if err != nil {
 		return err
 	}
+	// Maintenance mode (#340): QINQIN_MAINTENANCE=on starts the server
+	// read-only whatever the database says; a value that is neither on nor
+	// off stops the start rather than guess.
+	maintForced, err := maintenance.FromEnv(os.Getenv)
+	if err != nil {
+		return err
+	}
+	if maintForced != nil {
+		log.Printf("maintenance: on (QINQIN_MAINTENANCE): writes are refused until it is removed and the server restarted")
+	}
 	// Prometheus metrics (#158): off unless QINQIN_METRICS_ADDR names a
 	// separate listener; never on the main port.
 	metricsCfg, err := metricsFromEnv(os.Getenv, os.ReadFile)
@@ -254,7 +268,10 @@ func serve(ctx context.Context, data string, listen func() (net.Listener, error)
 	// minutes, only for accounts that opted in; it stops with bg.
 	pushSubject := os.Getenv("QINQIN_VAPID_SUBJECT")
 	pushProvider := &reminders.PushProvider{DB: sqlDB, Cur: sec.Current, Prev: sec.Previous, Subject: pushSubject}
-	reminderJob := &reminders.Scheduler{DB: sqlDB, Mail: mailSvc, PublicURL: mailSvc.PublicURL, Push: pushProvider.SenderFor, Seal: sec.Current, Prev: sec.Previous, Logf: log.Printf}
+	// Maintenance (#340) pauses the reminders and the package builds.
+	maint := &maintenance.Switch{DB: sqlDB, Forced: maintForced}
+	reminderJob := &reminders.Scheduler{DB: sqlDB, Mail: mailSvc, PublicURL: mailSvc.PublicURL, Push: pushProvider.SenderFor, Seal: sec.Current, Prev: sec.Previous, Logf: log.Printf,
+		Paused: maint.Active}
 	runJanitor(func() { reminderJob.Run(bg) })
 	offsiteJob := offsiteFromEnv(ctx, sqlDB, data, sec, mailSvc, os.Getenv, log.Printf)
 	// After every start-up rotation: values no secret opens (#328).
@@ -317,6 +334,7 @@ func serve(ctx context.Context, data string, listen func() (net.Listener, error)
 	// import commits its rows and its licence texts in two transactions, and
 	// a build between them would publish a revision without the texts.
 	pkgs, pkgsDone := startPackages(bg, sqlDB, data, log.Printf, func(b *datapkg.Builder) {
+		b.SetPause(maint.Active, 30*time.Second)
 		loadLemmaTables(ctx, sqlDB, defaultPacks(), log.Printf, packs.WithOnChange(b.PackChanged))
 	})
 
@@ -361,7 +379,7 @@ func serve(ctx context.Context, data string, listen func() (net.Listener, error)
 			msrv := newMetricsServer(reg.Handler(metricsCfg.Token))
 			stopMetrics = serveMetrics(msrv, metricsLn, metricsCfg.Token != "", log.Printf)
 		}
-		handler := api.New(sqlDB, data, librarySources(data, sqlDB), api.WithAI(aiSvc), api.WithMail(mailSvc), api.WithPush(pushSubject, netguard.GuardPolicy{}), api.WithImportPolicy(importPolicyFromEnv(os.Getenv, log.Printf)), api.WithSecrets(sec.Current, sec.Previous), api.WithTokenPolicy(tokens), api.WithOCR(tess), api.WithStageSweeper(bg, 5*time.Minute), api.WithBackgroundGroup(&apiJobs), api.WithTrustedProxies(trusted), api.WithExtensionOrigins(extOrigins), api.WithPublicURL(publicURL), api.WithPackages(pkgs), api.WithPackRoots(defaultPacks()), api.WithBuild(build), api.WithUpdateChecker(update.NewChecker(update.Config{Token: os.Getenv("QINQIN_UPDATE_TOKEN")})), api.WithUpdateProvider(update.NewProvider(updCfg), update.ParseImage(os.Getenv("QINQIN_IMAGE"))), api.WithReseeder(&bundledReseeder{db: sqlDB, dataDir: data, roots: defaultPacks(), onChange: pkgs.PackChanged}), api.WithOffsite(offsiteJob))
+		handler := api.New(sqlDB, data, librarySources(data, sqlDB), api.WithAI(aiSvc), api.WithMail(mailSvc), api.WithPush(pushSubject, netguard.GuardPolicy{}), api.WithImportPolicy(importPolicyFromEnv(os.Getenv, log.Printf)), api.WithSecrets(sec.Current, sec.Previous), api.WithTokenPolicy(tokens), api.WithOCR(tess), api.WithStageSweeper(bg, 5*time.Minute), api.WithBackgroundGroup(&apiJobs), api.WithTrustedProxies(trusted), api.WithExtensionOrigins(extOrigins), api.WithPublicURL(publicURL), api.WithPackages(pkgs), api.WithPackRoots(defaultPacks()), api.WithBuild(build), api.WithUpdateChecker(update.NewChecker(update.Config{Token: os.Getenv("QINQIN_UPDATE_TOKEN")})), api.WithUpdateProvider(update.NewProvider(updCfg), update.ParseImage(os.Getenv("QINQIN_IMAGE"))), api.WithReseeder(&bundledReseeder{db: sqlDB, dataDir: data, roots: defaultPacks(), onChange: pkgs.PackChanged}), api.WithOffsite(offsiteJob), api.WithMaintenance(maintForced))
 		// Scheduled off-site backups (#233): checked every minute once the
 		// API has given the runner its backup slot; they stop with bg.
 		runJanitor(func() { offsiteJob.Run(bg, time.Minute) })
