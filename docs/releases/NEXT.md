@@ -47,6 +47,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   per group and each reader chooses to show their own. The share panel says the sharer is responsible for the right
   to share; group admins remove a book from their group, and shared books can be reported. The new **Shared
   library** permission (`shareTexts`) switches it off per group or by default. Migration 095.
+- **Shared mnemonics** (#332, the entry page under **Your note**): share a mnemonic or note on an entry with one of
+  your groups or everyone on the server, named or anonymously (the author is never shown to other learners or group
+  admins; server administrators see it on a report); upvote with visible counts, copy one into your own note (it links
+  back), edit and withdraw your own; the interface language's mnemonics come first; kept offline with the entry. The
+  new **Shared mnemonics** permission (`shareNotes`) switches it off per group or by default. Migration 096.
 - **Maintenance mode** (#340, Settings → Admin → Maintenance, `qinqin maintenance on|off|status`,
   `QINQIN_MAINTENANCE`): a read-only state with a message for everyone before an update or a restore. Reading and
   studying go on (reviews wait on the device and are sent afterwards), administrators sign in and do the maintenance
