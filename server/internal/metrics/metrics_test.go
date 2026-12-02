@@ -480,3 +480,22 @@ func TestValueReadsDomainCounters(t *testing.T) {
 		t.Errorf("histogram count = %v, want %v", got, n+1)
 	}
 }
+
+// Sum adds a family's samples whose labels include the given ones (#338:
+// the dashboard's counters since start, the same numbers /metrics shows).
+func TestSumAddsMatchingSamples(t *testing.T) {
+	errs := Sum("qinqin_ai_calls_total", map[string]string{"result": "error"})
+	all := Sum("qinqin_ai_calls_total", nil)
+	AICall("openai", false)
+	AICall("anthropic", false)
+	AICall("openai", true)
+	if got := Sum("qinqin_ai_calls_total", map[string]string{"result": "error"}); got != errs+2 {
+		t.Errorf("errors = %v, want %v", got, errs+2)
+	}
+	if got := Sum("qinqin_ai_calls_total", nil); got != all+3 {
+		t.Errorf("all = %v, want %v", got, all+3)
+	}
+	if got := Sum("qinqin_no_such_total", nil); got != 0 {
+		t.Errorf("unknown family = %v", got)
+	}
+}

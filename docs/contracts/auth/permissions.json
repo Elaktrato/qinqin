@@ -392,6 +392,12 @@
 			"owner": "ticket"
 		},
 		{
+			"pattern": "GET /api/admin/dashboard",
+			"access": "admin-signed-in",
+			"token": null,
+			"owner": "admin"
+		},
+		{
 			"pattern": "GET /api/admin/defaults",
 			"access": "admin",
 			"token": null,

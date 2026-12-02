@@ -111,10 +111,15 @@ export function maxAgeChoices(current: number): number[] {
 	return [...new Set([0, 30, 90, 180, 365, current])].filter((d) => d >= 0 && d <= 3650).sort((a, b) => a - b);
 }
 
+/** The words for an audit action ("created the account"); an unknown action is its own word. */
+export function auditActionText(action: string): string {
+	return Object.hasOwn(ACTION_TEXT, action) ? t(ACTION_TEXT[action]) : action.replaceAll('_', ' ');
+}
+
 /** One sentence per audit event: "alice: created the account bobby". */
 export function auditLine(e: AuditEvent): string {
 	const who = e.actor?.name || t('admin.audit.system');
-	const what = Object.hasOwn(ACTION_TEXT, e.action) ? t(ACTION_TEXT[e.action]) : e.action.replaceAll('_', ' ');
+	const what = auditActionText(e.action);
 	let line = t('admin.audit.line', { who, what });
 	if (e.target && e.target.id !== e.actor?.id) line = t('admin.audit.withTarget', { line, target: e.target.name });
 	if (typeof e.detail?.field === 'string') line = t('admin.audit.withField', { line, field: e.detail.field });

@@ -254,6 +254,10 @@
 			"class": "read"
 		},
 		{
+			"pattern": "GET /api/admin/dashboard",
+			"class": "read"
+		},
+		{
 			"pattern": "GET /api/admin/defaults",
 			"class": "read"
 		},

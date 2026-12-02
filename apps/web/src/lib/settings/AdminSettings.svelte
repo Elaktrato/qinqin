@@ -1,4 +1,5 @@
 <script lang="ts">
+	import DashboardAdmin from '$lib/admin/DashboardAdmin.svelte';
 	import ServerBackup from '$lib/admin/ServerBackup.svelte';
 	import OffsiteBackup from '$lib/admin/OffsiteBackup.svelte';
 	import { t } from '$lib/i18n';
@@ -46,7 +47,9 @@
 	selected={section}
 />
 
-{#if section === 'users'}
+{#if section === 'dashboard'}
+	<DashboardAdmin />
+{:else if section === 'users'}
 	<UsersAdmin />
 {:else if section === 'overview'}
 	<UserOverview />

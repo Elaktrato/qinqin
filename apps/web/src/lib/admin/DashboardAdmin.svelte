@@ -1,0 +1,319 @@
+<script lang="ts">
+	// Settings -> Admin -> Dashboard (#338, docs/contracts/dashboard/): totals for the whole server, each part linking
+	// to its detail section. Nothing here names a person.
+	import { onMount } from 'svelte';
+	import { errorText } from '$lib/api/apiErrors';
+	import { getDashboard, type DashboardAnswer, type DashboardDays } from '$lib/api/dashboard';
+	import { t } from '$lib/i18n';
+	import { formatDateTime, formatNumber } from '$lib/i18n/format';
+	import { ADMIN_SECTION_LABELS, adminSectionHref, type AdminSection } from '$lib/settings/tabs';
+	import { Button, Section, Select, Stat } from '$lib/ui';
+	import { METRIC_LABELS, USAGE_METRICS, runResult, updateResult, usageBars, usageTotal, type UsageMetric } from './dashboardView';
+	import { LEVEL_LABELS } from './healthView';
+	import { CATEGORY_LABELS, formatSize } from './storageView';
+	import { auditActionText } from './securityView';
+
+	let answer = $state<DashboardAnswer | null>(null);
+	let error = $state('');
+	let loading = $state(false);
+	let days = $state<string>('30');
+	let metric = $state<string>('activeUsers');
+
+	const bars = $derived(answer ? usageBars(answer.usage, metric as UsageMetric) : []);
+	const topCategories = $derived(
+		answer?.storage ? [...answer.storage.categories].filter((c) => c.bytes > 0).sort((a, b) => b.bytes - a.bytes).slice(0, 4) : []
+	);
+
+	async function load(): Promise<void> {
+		loading = true;
+		try {
+			answer = await getDashboard(Number(days) as DashboardDays);
+			error = '';
+		} catch (err) {
+			error = errorText(err, t('admin.dashboard.loadError'));
+		} finally {
+			loading = false;
+		}
+	}
+
+	function open(section: AdminSection): { href: string; text: string } {
+		return { href: adminSectionHref(section), text: t('admin.dashboard.open', { section: ADMIN_SECTION_LABELS[section] }) };
+	}
+
+	const n = (v: number) => formatNumber(v);
+	const onOff = (v: boolean) => (v ? t('admin.dashboard.on') : t('admin.dashboard.off'));
+
+	onMount(() => void load());
+</script>
+
+{#snippet more(section: AdminSection)}
+	{@const link = open(section)}
+	<p class="more"><a href={link.href}>{link.text}</a></p>
+{/snippet}
+
+<Section title={t('admin.dashboard.title')}>
+	<p class="hint">{t('admin.dashboard.intro')}</p>
+	{#if error}<p class="error" role="alert">{error}</p>{/if}
+	<div class="status">
+		<p class="hint" aria-live="polite">
+			{#if loading && !answer}{t('admin.dashboard.loading')}{:else if answer}{t('admin.dashboard.computedAt', {
+					time: formatDateTime(answer.computedAt)
+				})}{/if}
+		</p>
+		<Button disabled={loading} onclick={load}>{t('admin.dashboard.refresh')}</Button>
+	</div>
+
+	{#if answer}
+		<div class="parts" data-testid="dashboard">
+			<section class="part" aria-labelledby="dash-users">
+				<h3 id="dash-users">{t('admin.dashboard.users')}</h3>
+				<div class="stats">
+					<Stat value={n(answer.users.total)} label={t('admin.dashboard.usersTotal')} />
+					<Stat value={n(answer.users.active7)} label={t('admin.dashboard.active7')} />
+					<Stat value={n(answer.users.active30)} label={t('admin.dashboard.active30')} />
+					<Stat value={n(answer.users.disabled)} label={t('admin.dashboard.disabled')} />
+				</div>
+				{@render more('overview')}
+			</section>
+
+			<section class="part" aria-labelledby="dash-queues">
+				<h3 id="dash-queues">{t('admin.dashboard.queues')}</h3>
+				<div class="stats">
+					<Stat value={n(answer.queues.openReports)} label={t('admin.dashboard.openReports')} />
+					<Stat value={n(answer.queues.waitingSignUps)} label={t('admin.dashboard.waitingSignUps')} />
+				</div>
+				<p class="more">
+					<a href={open('reports').href}>{open('reports').text}</a> · <a href={open('signups').href}>{open('signups').text}</a>
+				</p>
+			</section>
+
+			<section class="part wide" aria-labelledby="dash-usage">
+				<h3 id="dash-usage">{t('admin.dashboard.usage')}</h3>
+				<div class="controls">
+					<Select
+						label={t('admin.dashboard.metric')}
+						bind:value={metric}
+						options={USAGE_METRICS.map((m) => ({ value: m, label: METRIC_LABELS[m] }))}
+					/>
+					<Select
+						label={t('admin.dashboard.window')}
+						value={days}
+						onchange={(e) => {
+							days = e.currentTarget.value;
+							void load();
+						}}
+						options={[
+							{ value: '30', label: t('admin.dashboard.window30') },
+							{ value: '90', label: t('admin.dashboard.window90') }
+						]}
+					/>
+				</div>
+				<p data-testid="dashboard-total">{usageTotal(answer.usage, metric as UsageMetric)}</p>
+				<ol class="chart" style:--days={bars.length} data-testid="dashboard-chart" aria-label={METRIC_LABELS[metric as UsageMetric]}>
+					{#each bars as b (b.day)}
+						<li title={b.label}>
+							<span class="bar" class:some={b.value > 0} style:height="{Math.max(b.height * 100, 1)}%"></span>
+							<span class="visually-hidden">{b.label}</span>
+						</li>
+					{/each}
+				</ol>
+				<p class="hint">{t('admin.dashboard.utcNote')}</p>
+			</section>
+
+			<section class="part" aria-labelledby="dash-storage">
+				<h3 id="dash-storage">{t('admin.dashboard.storage')}</h3>
+				{#if answer.storage}
+					<div class="stats">
+						<Stat value={formatSize(answer.storage.totalBytes)} label={t('admin.dashboard.storageTotal')} />
+						<Stat value={formatSize(answer.storage.databaseBytes + answer.storage.walBytes)} label={t('admin.dashboard.storageDatabase')} />
+					</div>
+					<ul class="plain">
+						{#each topCategories as c (c.id)}
+							<li>{CATEGORY_LABELS[c.id] ?? c.id}: {formatSize(c.bytes)}</li>
+						{/each}
+					</ul>
+				{:else}
+					<p class="hint">{t('admin.dashboard.storageNone')}</p>
+				{/if}
+				{@render more('storage')}
+			</section>
+
+			<section class="part" aria-labelledby="dash-health">
+				<h3 id="dash-health">{t('admin.dashboard.health')}</h3>
+				<div class="stats">
+					<Stat value={n(answer.health.problem)} label={LEVEL_LABELS.problem} />
+					<Stat value={n(answer.health.warning)} label={LEVEL_LABELS.warning} />
+					<Stat value={n(answer.health.ok)} label={LEVEL_LABELS.ok} />
+				</div>
+				{@render more('health')}
+			</section>
+
+			<section class="part" aria-labelledby="dash-jobs">
+				<h3 id="dash-jobs">{t('admin.dashboard.jobs')}</h3>
+				<dl class="pairs">
+					<dt>{t('admin.dashboard.maintenance')}</dt>
+					<dd><a href={adminSectionHref('maintenance')}>{onOff(answer.jobs.maintenance)}</a></dd>
+					<dt>{t('admin.dashboard.inactivity')}</dt>
+					<dd><a href={adminSectionHref('inactivity')}>{onOff(answer.jobs.inactivityPolicy)}</a></dd>
+					<dt>{t('admin.dashboard.mailQueue')}</dt>
+					<dd>
+						<a href={adminSectionHref('email')}
+							>{answer.jobs.mailQueue === null ? t('admin.dashboard.mailOff') : n(answer.jobs.mailQueue)}</a
+						>
+					</dd>
+					<dt>{t('admin.dashboard.offsite')}</dt>
+					<dd>
+						<a href={adminSectionHref('backup')}
+							>{answer.jobs.offsite
+								? t('admin.dashboard.runLine', {
+										result: t(runResult(answer.jobs.offsite.status)),
+										time: formatDateTime(answer.jobs.offsite.startedAt)
+									})
+								: t('admin.dashboard.never')}</a
+						>
+					</dd>
+					<dt>{t('admin.dashboard.update')}</dt>
+					<dd>
+						<a href={adminSectionHref('updates')}
+							>{answer.jobs.update
+								? t('admin.dashboard.runLine', {
+										result: t(updateResult(answer.jobs.update.state)),
+										time: formatDateTime(answer.jobs.update.requestedAt)
+									})
+								: t('admin.dashboard.never')}</a
+						>
+					</dd>
+				</dl>
+			</section>
+
+			<section class="part" aria-labelledby="dash-since">
+				<h3 id="dash-since">{t('admin.dashboard.sinceStart')}</h3>
+				<p class="hint">{t('admin.dashboard.startedAt', { time: formatDateTime(answer.sinceStart.startedAt) })}</p>
+				<dl class="pairs" data-testid="dashboard-since">
+					<dt>{t('admin.dashboard.mailSent')}</dt>
+					<dd>{n(answer.sinceStart.mailSent)}</dd>
+					<dt>{t('admin.dashboard.mailFailed')}</dt>
+					<dd>{n(answer.sinceStart.mailFailed + answer.sinceStart.mailDropped)}</dd>
+					<dt>{t('admin.dashboard.backups')}</dt>
+					<dd>{n(answer.sinceStart.backupsOk)}</dd>
+					<dt>{t('admin.dashboard.backupsFailed')}</dt>
+					<dd>{n(answer.sinceStart.backupsFailed)}</dd>
+					<dt>{t('admin.dashboard.syncErrors')}</dt>
+					<dd>{n(answer.sinceStart.syncErrors)}</dd>
+					<dt>{t('admin.dashboard.aiErrors')}</dt>
+					<dd>{n(answer.sinceStart.aiErrors)}</dd>
+					<dt>{t('admin.dashboard.updateCheckErrors')}</dt>
+					<dd>{n(answer.sinceStart.updateCheckErrors)}</dd>
+					<dt>{t('admin.dashboard.loginFailures')}</dt>
+					<dd>{n(answer.sinceStart.loginFailures)}</dd>
+				</dl>
+			</section>
+
+			<section class="part" aria-labelledby="dash-actions">
+				<h3 id="dash-actions">{t('admin.dashboard.actions')}</h3>
+				{#if answer.adminActions.length === 0}
+					<p class="hint">{t('admin.dashboard.noActions')}</p>
+				{:else}
+					<dl class="pairs">
+						{#each answer.adminActions as a (a.action)}
+							<dt>{auditActionText(a.action)}</dt>
+							<dd>{n(a.count)}</dd>
+						{/each}
+					</dl>
+				{/if}
+				{@render more('security')}
+			</section>
+		</div>
+	{/if}
+</Section>
+
+<style>
+	.status {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-2);
+		align-items: center;
+		justify-content: space-between;
+	}
+	.parts {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+		gap: var(--space-5);
+		margin-top: var(--space-4);
+	}
+	.part {
+		min-width: 0;
+	}
+	.part.wide {
+		grid-column: 1 / -1;
+	}
+	h3 {
+		margin: 0 0 var(--space-2);
+		font-size: var(--font-size-l);
+		font-weight: var(--weight-strong);
+	}
+	.stats {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--space-3);
+	}
+	.controls {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+		gap: var(--space-3);
+	}
+	.chart {
+		list-style: none;
+		margin: var(--space-2) 0 0;
+		padding: 0;
+		display: grid;
+		grid-template-columns: repeat(var(--days), minmax(0, 1fr));
+		gap: 1px;
+		align-items: end;
+		height: 6rem;
+		border-bottom: 1px solid var(--line);
+	}
+	.chart li {
+		height: 100%;
+		display: flex;
+		align-items: end;
+	}
+	.bar {
+		display: block;
+		width: 100%;
+		background: var(--line);
+		border-radius: 2px 2px 0 0;
+	}
+	.bar.some {
+		background: var(--accent);
+	}
+	.pairs {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		gap: var(--space-1) var(--space-3);
+		margin: 0;
+		overflow-wrap: anywhere;
+	}
+	.pairs dd {
+		margin: 0;
+		text-align: end;
+	}
+	.plain {
+		list-style: none;
+		margin: var(--space-2) 0 0;
+		padding: 0;
+		overflow-wrap: anywhere;
+	}
+	.more {
+		margin: var(--space-2) 0 0;
+	}
+	.hint {
+		color: var(--readable-muted);
+		font-size: var(--font-size-label);
+	}
+	@media (forced-colors: active) {
+		.bar.some {
+			background: CanvasText;
+		}
+	}
+</style>

@@ -611,6 +611,8 @@ func (s *server) routes() []route {
 		{"GET /api/admin/groups/{id}/permissions", s.handleAdminGetGroupPermissions, accAdmin, nil, noTok, ownAdmin},
 		{"PUT /api/admin/groups/{id}/permissions", s.handleAdminPutGroupPermissions, accAdmin, nil, noTok, ownAdmin},
 		{"GET /api/groups/{id}/permissions", s.handleGroupPermissions, accGroupAdmin, nil, noTok, ownGroup},
+		// The server dashboard (#338, docs/contracts/dashboard/): totals only.
+		{"GET /api/admin/dashboard", s.handleAdminDashboard, accAdminSignedIn, nil, noTok, ownAdmin},
 		// The user overview (#315, docs/contracts/user-overview/): numbers only.
 		{"GET /api/groups/{id}/overview", s.handleGroupOverview, accGroupAdmin, nil, noTok, ownGroup},
 		{"GET /api/admin/user-overview", s.handleAdminUserOverview, accAdminSignedIn, nil, noTok, ownAdmin},

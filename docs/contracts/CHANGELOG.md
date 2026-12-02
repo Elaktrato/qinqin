@@ -5,6 +5,11 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #338 — the server dashboard (contract 105)
+
+- **New route** `GET /api/admin/dashboard?days=30|90` (admin, anonymous 401, others 403, no tokens, `no-store`,
+  maintenance `read`): totals only. **New fixture `dashboard/dashboard.json`** with the field list of every part.
+
 ## #318 — dictionaries for everyone, a group or one user (contract 104)
 
 - **Scopes** (`yomitan/README.md` "Scopes"): a dictionary is `server`, `group` or `personal`; group and personal

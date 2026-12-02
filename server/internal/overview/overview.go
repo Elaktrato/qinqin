@@ -47,7 +47,11 @@ type Activity struct {
 // changed grade, docs/contracts/events/review-replace.json): the answer is
 // counted once, by the review it replaced. The LIKE prefilter skips the
 // JSON parse of every ordinary review.
-const notReplacing = `NOT (e.payload LIKE '%"replaces"%' AND json_valid(e.payload) AND json_type(e.payload, '$.replaces') = 'text')`
+const notReplacing = NotReplacing
+
+// NotReplacing is the same rule for other aggregates over study_events
+// aliased e (the dashboard, #338).
+const NotReplacing = `NOT (e.payload LIKE '%"replaces"%' AND json_valid(e.payload) AND json_type(e.payload, '$.replaces') = 'text')`
 
 // Activities returns the activity of every user with any study event
 // (users without one are missing: never active, no reviews). Events

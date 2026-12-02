@@ -252,6 +252,10 @@
 		"access": "public"
 	},
 	{
+		"pattern": "GET /api/admin/dashboard",
+		"access": "admin-signed-in"
+	},
+	{
 		"pattern": "GET /api/admin/defaults",
 		"access": "admin"
 	},
