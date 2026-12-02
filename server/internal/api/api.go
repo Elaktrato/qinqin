@@ -112,6 +112,11 @@ type server struct {
 	mail        *mail.Service // nil: mail is not configured and cannot be
 	users       *auth.Users   // admin changes of the users table (last-admin rule, deletion)
 
+	// testRoutes and testSocial are routes a test adds (export_test.go) and
+	// the ones of them to guard as social (#329); nil in production.
+	testRoutes []route
+	testSocial map[string]bool
+
 	tickets     *ticketStore // single-use download tickets (personal export, admin backup)
 	backups     backupState  // in-flight exports, restores and server backups
 	cardExports cardExports  // running card exports, one per user (#141)
@@ -300,6 +305,9 @@ func (s *server) handler() http.Handler {
 		if k, ok := gatedRoutes[rt.pattern]; ok {
 			rt.handler = s.gatePermission(k, rt.handler) // #319: inside the token gate, so tokens are gated too
 		}
+		if _, ok := socialRoutes[rt.pattern]; ok || s.testSocial[rt.pattern] {
+			rt.handler = s.guardSocial(rt.pattern, rt.handler) // #329: every social answer made the interaction check
+		}
 		if rt.access == accPublic {
 			rt.handler = s.hideLocalFromAnonymous(rt.handler)
 		}
@@ -399,7 +407,7 @@ const (
 
 // routes is the whole route table.
 func (s *server) routes() []route {
-	return []route{
+	return append([]route{
 		{"GET /healthz", handleHealthz, accPublic, nil, noTok, ownServer},
 		{"GET /api/version", s.handleVersion, accPublic, nil, noTok, ownServer},
 		{"GET /api/admin/update", s.handleGetUpdate, accAdmin, nil, noTok, ownAdmin},
@@ -492,6 +500,21 @@ func (s *server) routes() []route {
 		{"POST /api/admin/announcements", s.handleAdminCreateAnnouncement, accAdmin, nil, noTok, ownAdmin},
 		{"PATCH /api/admin/announcements/{id}", s.handleAdminPatchAnnouncement, accAdmin, nil, noTok, ownAdmin},
 		{"DELETE /api/admin/announcements/{id}", s.handleAdminDeleteAnnouncement, accAdmin, nil, noTok, ownAdmin},
+		// Safety (#329, docs/contracts/safety/): the caller's blocked list
+		// (only ever the caller's rows: the {userId} of an unblock names the
+		// other person, never an object of theirs), reports (202 whatever the
+		// target), the caller's warnings, and the moderation queues of server
+		// admins and of a group's group admins.
+		{"GET /api/safety/blocks", s.handleListBlocks, accUser, nil, noTok, ownSelf},
+		{"POST /api/safety/blocks", s.handleBlock, accUser, nil, noTok, ownSelf},
+		{"DELETE /api/safety/blocks/{userId}", s.handleUnblock, accUser, nil, noTok, ownSelf},
+		{"POST /api/safety/reports", s.handleReport, accUser, nil, noTok, ownSelf},
+		{"GET /api/safety/warnings", s.handleListWarnings, accUser, nil, noTok, ownSelf},
+		{"POST /api/safety/warnings/{id}/seen", s.handleSeeWarning, accUser, nil, noTok, ownObject},
+		{"GET /api/admin/reports", s.handleAdminReports, accAdmin, nil, noTok, ownAdmin},
+		{"POST /api/admin/reports/{id}/actions", s.handleAdminReportAction, accAdmin, nil, noTok, ownAdmin},
+		{"GET /api/groups/{id}/reports", s.handleGroupReports, accGroupAdmin, nil, noTok, ownGroup},
+		{"POST /api/groups/{id}/reports/{reportId}/actions", s.handleGroupReportAction, accGroupAdmin, nil, noTok, ownGroup},
 		// Permissions per group (#319, docs/contracts/group-permissions/): the
 		// caller's own decisions, the server defaults and a group's values
 		// (server admin), and a group admin's narrowing.
@@ -768,7 +791,7 @@ func (s *server) routes() []route {
 		{"GET /api/rows/{key}", s.handleGetRow, accUser, nil, tokReadWS, ownWorkspace},
 		{"PUT /api/rows/{key}", s.handlePutRow, accUser, nil, tokWriteWS, ownWorkspace},
 		{"DELETE /api/rows/{key}", s.handleDeleteRow, accUser, nil, tokWriteWS, ownWorkspace},
-	}
+	}, s.testRoutes...)
 }
 
 // Request size limits: body caps of the bulk write routes (the largest
