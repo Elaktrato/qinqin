@@ -230,9 +230,9 @@
 		<div class="slot">
 			<fieldset class="themes">
 				<legend>{t(SLOT_LABELS[slot])}</legend>
-				{#each slotThemeGroups(store.themes, slot, draft[slot].theme) as group (group.family)}
+				{#each slotThemeGroups(store.themes, slot, draft[slot].theme) as group (group.own ? 'own' : `family:${group.family}`)}
 					<div class="group">
-						<span class="group-label" aria-hidden="true">{group.family || t('settings.appearance.noFamily')}</span>
+						<span class="group-label" aria-hidden="true">{group.own ? t('settings.appearance.ownThemes') : group.family || t('settings.appearance.noFamily')}</span>
 						{#each group.themes as theme (theme.id)}
 							<label class="chip"
 								><input
@@ -268,6 +268,8 @@
 			</fieldset>
 		</div>
 	{/each}
+
+	<p class="own-link"><a href="/settings/themes">{t('settings.appearance.makeTheme')}</a></p>
 	{/if}
 
 	<fieldset class="segmented">
@@ -726,6 +728,9 @@
 		font-weight: var(--weight-medium);
 	}
 	.status {
+		margin: 0;
+	}
+	.own-link {
 		margin: 0;
 	}
 </style>

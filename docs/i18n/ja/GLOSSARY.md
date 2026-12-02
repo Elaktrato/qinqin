@@ -386,6 +386,16 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font/licence names stay as they are. Pu
 | Horizontal / Vertical | 横書き / 縦書き | never 横方向 / 縦方向; no 「（上から下）」 after 縦書き |
 | This book is set vertically | この本は縦書きで組まれています。 | 組む is the publishing word |
 
+## Health checks (#309)
+
+| English | Japanese | Note |
+|---|---|---|
+| Health (admin page and section) | ヘルスチェック | |
+| passed / warning / problem (levels) | 正常 / 警告 / 問題 | summary 「正常#件、警告#件、問題#件」 |
+| repair (from the health page) | 修復 | buttons in noun/verb-stem form: 再作成, 再構築 |
+| sealed / decrypt (secrets) | 暗号化 / 復号 | never 開く |
+| write-ahead log | 先行書き込みログ（WAL） | |
+
 ## Updates from Settings (#153, #155)
 
 | English | Japanese | Note |
@@ -419,6 +429,17 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font/licence names stay as they are. Pu
 | In the settings (the add-on's options page) | 「設定」で | the panel's Settings button |
 | Checking your server… | お使いのサーバーを確認中… | |
 | the search page on your server | お使いのqinqinサーバーの検索ページ | |
+
+## Theme editor (#311)
+
+| English | Japanese | Note |
+|---|---|---|
+| theme editor / your themes | テーマエディター / 自作テーマ | |
+| theme file / theme pack | テーマファイル / テーマパック | a pack is for an administrator to install |
+| contrast check / blocks saving / a warning | コントラストチェック / 不足：保存できません / 不足：警告のみ | apiError.themeContrast quotes the label |
+| derived colours | 自動で決まる色 | |
+| {fg} on {bg} | {bg}上の{fg} | as アクセントカラー上の文字 |
+| panel / raised / chrome (colour names) | ページ / 一段上の面 / 外枠 | 外枠, not 枠 (next to フォーカス枠) |
 
 ## Off-site backups (#233)
 

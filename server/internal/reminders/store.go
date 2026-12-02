@@ -315,7 +315,8 @@ func PruneDeliveries(ctx context.Context, db *sql.DB, now time.Time) (int64, err
 	return res.RowsAffected()
 }
 
-const vapidAAD = "qinqin push vapid key v1"
+// VAPIDAAD binds the sealed VAPID private key to its purpose.
+const VAPIDAAD = "qinqin push vapid key v1"
 
 // LoadVAPID returns the instance's VAPID key pair, creating and storing it
 // (private scalar sealed with the current secret) on first use. Without a
@@ -331,9 +332,9 @@ func LoadVAPID(ctx context.Context, db *sql.DB, current, previous *secretbox.Sea
 			if s == nil {
 				continue
 			}
-			if plain, oerr := s.Open(ct, nonce, vapidAAD); oerr == nil {
+			if plain, oerr := s.Open(ct, nonce, VAPIDAAD); oerr == nil {
 				if s != current { // seal it under the new secret (rotation)
-					if nct, nnonce, serr := current.Seal(plain, vapidAAD); serr == nil {
+					if nct, nnonce, serr := current.Seal(plain, VAPIDAAD); serr == nil {
 						_, _ = db.ExecContext(ctx, `UPDATE push_vapid SET private_ct = ?, private_nonce = ?, secret_fp = ? WHERE id = 1`, nct, nnonce, current.Fingerprint())
 					}
 				}
@@ -349,7 +350,7 @@ func LoadVAPID(ctx context.Context, db *sql.DB, current, previous *secretbox.Sea
 	if err != nil {
 		return nil, fmt.Errorf("reminders: new vapid: %w", err)
 	}
-	ct, nonce, err = current.Seal(v.PrivateBytes(), vapidAAD)
+	ct, nonce, err = current.Seal(v.PrivateBytes(), VAPIDAAD)
 	if err != nil {
 		return nil, err
 	}

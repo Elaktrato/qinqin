@@ -5,6 +5,7 @@ import (
 	"database/sql"
 	"time"
 
+	"qinqin/internal/atrest"
 	"qinqin/internal/auth"
 	"qinqin/internal/mail"
 	"qinqin/internal/reminders"
@@ -66,5 +67,22 @@ func rotateSecrets(ctx context.Context, sqlDB *sql.DB, sec secrets, svc *mail.Se
 	}
 	if nTOTP > 0 || nMail > 0 {
 		logf("rotated %d two-factor secrets and %d mail passwords to the new QINQIN_SECRET", nTOTP, nMail)
+	}
+}
+
+// warnUnreadableSecrets logs, once at start, how many sealed values neither
+// QINQIN_SECRET nor QINQIN_SECRET_PREVIOUS opens (a restore from a server
+// with another secret, or a rotation that skipped a value). Counts only.
+func warnUnreadableSecrets(ctx context.Context, sqlDB *sql.DB, sec secrets, logf func(string, ...any)) {
+	if sec.Current == nil {
+		return
+	}
+	counts, err := atrest.Status(ctx, sqlDB, sec.Current, sec.Previous)
+	if err != nil {
+		logf("secrets: status: %v", err)
+		return
+	}
+	if n := atrest.Unreadable(counts); n > 0 {
+		logf("secrets: %d sealed values were sealed with a secret this server does not have; they read as \"enter it again\" (see `qinqin secret status`)", n)
 	}
 }

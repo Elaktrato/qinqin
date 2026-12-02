@@ -50,6 +50,10 @@ var gatedRoutes = map[string]permissions.Key{
 	"POST /api/translation/exercises/{id}/followups/ask":           permissions.AIOwnKey,
 
 	"PUT /api/me/interface-language": permissions.ChangeLanguage,
+
+	// Your themes (#311): making or importing one; listing, exporting and deleting stay free.
+	"PUT /api/themes/own/{id}":    permissions.ChangeTheme,
+	"POST /api/themes/own/import": permissions.ChangeTheme,
 }
 
 // appearanceKey is the keyed row of the theme (themes/README.md): its theme

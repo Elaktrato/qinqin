@@ -242,6 +242,12 @@
 			"owner": "workspace"
 		},
 		{
+			"pattern": "DELETE /api/themes/own/{id}",
+			"access": "user",
+			"token": null,
+			"owner": "object"
+		},
+		{
 			"pattern": "DELETE /api/translation/exercises/{id}",
 			"access": "user",
 			"token": null,
@@ -328,6 +334,12 @@
 		{
 			"pattern": "GET /api/admin/groups/{id}/permissions",
 			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "GET /api/admin/health",
+			"access": "admin-signed-in",
 			"token": null,
 			"owner": "admin"
 		},
@@ -1077,6 +1089,18 @@
 			"owner": "server"
 		},
 		{
+			"pattern": "GET /api/themes/own",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
+			"pattern": "GET /api/themes/own/{id}/export",
+			"access": "user",
+			"token": null,
+			"owner": "object"
+		},
+		{
 			"pattern": "GET /api/translation/exercises",
 			"access": "user",
 			"token": null,
@@ -1331,6 +1355,12 @@
 		{
 			"pattern": "POST /api/admin/groups",
 			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "POST /api/admin/health/repair",
+			"access": "admin-signed-in",
 			"token": null,
 			"owner": "admin"
 		},
@@ -1813,6 +1843,12 @@
 			"owner": "workspace"
 		},
 		{
+			"pattern": "POST /api/themes/own/import",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
 			"pattern": "POST /api/translation/exercises",
 			"access": "user",
 			"token": null,
@@ -2000,6 +2036,12 @@
 				"workspace": "query"
 			},
 			"owner": "workspace"
+		},
+		{
+			"pattern": "PUT /api/themes/own/{id}",
+			"access": "user",
+			"token": null,
+			"owner": "self"
 		},
 		{
 			"pattern": "PUT /api/translation/exercises/{id}/followups/marks",

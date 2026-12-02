@@ -42,7 +42,7 @@
   {
    "key": "changeTheme",
    "default": true,
-   "routes": [],
+   "routes": ["PUT /api/themes/own/{id}", "POST /api/themes/own/import"],
    "parts": [
     "PUT /api/rows/appearance that changes the theme choice (themes/README.md: mode, a slot's theme or accent, parsed by the appearance rules) answers 403 permission_denied; the reading and accessibility settings in the row stay free",
     "DELETE /api/rows/appearance answers 403 permission_denied",

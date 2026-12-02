@@ -314,4 +314,91 @@ describe('theme store', () => {
 		expect(store.accentChoicesOf('qinqin-day')).toContain('azure');
 		expect(store.accentChoicesOf('qinqin-day')).not.toContain('yellow');
 	});
+
+	describe('your themes (#311)', () => {
+		const sunset: ListedTheme = {
+			...listed(FALLBACK_THEMES[1], ''),
+			id: 'own-sunset',
+			name: 'Sunset',
+			family: '',
+			builtin: false,
+			own: true,
+			colors: { ...FALLBACK_THEMES[1].colors, panel: '#202030' }
+		};
+		const row = { version: 1, mode: 'dark', dark: { theme: 'own-sunset', accent: null } };
+
+		it('lists them after the installed themes and paints the one the row names', async () => {
+			deps.loadRow = vi.fn(async () => row);
+			deps.fetchOwnThemes = vi.fn(async () => ({ themes: [sunset], limit: 32 }));
+			const store = createThemeStore(deps);
+			await store.start();
+			await store.setUser(1);
+			expect(store.themes.map((t) => t.id)).toEqual(['qinqin-day', 'qinqin-night', 'nord', 'qinqin-contrast-dark', 'own-sunset']);
+			expect(store.ownThemes.map((t) => t.id)).toEqual(['own-sunset']);
+			expect(panel()).toBe('#202030');
+			expect(loadLastTokens(storage)!.dark.vars['--panel']).toBe('#202030');
+		});
+
+		it('holds the paint while they are unknown, instead of painting the slot default', async () => {
+			root.style.setProperty('--panel', '#123456');
+			deps.loadRow = vi.fn(async () => row);
+			const fetchOwn = vi.fn(async (): Promise<{ themes: ListedTheme[]; limit: number }> => {
+				throw new TypeError('offline');
+			});
+			deps.fetchOwnThemes = fetchOwn;
+			const store = createThemeStore(deps);
+			await store.start();
+			await store.setUser(1);
+			expect(panel()).toBe('#123456');
+			expect(loadLastTokens(storage)).toBeNull();
+			// Back online: refreshing them paints.
+			fetchOwn.mockImplementation(async () => ({ themes: [sunset], limit: 32 }));
+			await store.refreshOwn();
+			expect(panel()).toBe('#202030');
+		});
+
+		it('a row without a personal theme paints without waiting for them', async () => {
+			deps.fetchOwnThemes = vi.fn(() => new Promise<never>(() => {}));
+			const store = createThemeStore(deps);
+			await store.start();
+			void store.setUser(1);
+			await vi.waitFor(() => expect(panel()).toBe('#ffffff'));
+		});
+
+		// #234 with #311: high contrast replaces any slot theme, a personal one too, so it never waits for them.
+		it('high contrast paints at once while your themes are still unknown', async () => {
+			deps.loadRow = vi.fn(async () => ({ ...row, contrast: 'high' }));
+			deps.fetchOwnThemes = vi.fn(() => new Promise<never>(() => {}));
+			const store = createThemeStore(deps);
+			await store.start();
+			void store.setUser(1);
+			await vi.waitFor(() => expect(panel()).toBe('#000000'));
+			expect(store.current.theme).toBe('qinqin-contrast-dark');
+		});
+
+		it('contrast system: the device asking for more contrast swaps your theme for the high-contrast one and back', async () => {
+			deps.loadRow = vi.fn(async () => ({ ...row, contrast: 'system' }));
+			deps.fetchOwnThemes = vi.fn(async () => ({ themes: [sunset], limit: 32 }));
+			const store = createThemeStore(deps);
+			await store.start();
+			await store.setUser(1);
+			expect(panel()).toBe('#202030');
+			contrast.flip(true);
+			expect(panel()).toBe('#000000');
+			contrast.flip(false);
+			expect(panel()).toBe('#202030');
+			expect(store.row).toMatchObject({ dark: { theme: 'own-sunset' } });
+			store.stop();
+		});
+
+		it('are forgotten at sign-out', async () => {
+			deps.fetchOwnThemes = vi.fn(async () => ({ themes: [sunset], limit: 32 }));
+			const store = createThemeStore(deps);
+			await store.start();
+			await store.setUser(1);
+			await store.setUser(null);
+			expect(store.ownThemes).toEqual([]);
+			expect(store.themes.some((t) => t.id === 'own-sunset')).toBe(false);
+		});
+	});
 });

@@ -152,6 +152,10 @@
 		"access": "user"
 	},
 	{
+		"pattern": "DELETE /api/themes/own/{id}",
+		"access": "user"
+	},
+	{
 		"pattern": "DELETE /api/translation/exercises/{id}",
 		"access": "user"
 	},
@@ -210,6 +214,10 @@
 	{
 		"pattern": "GET /api/admin/groups/{id}/permissions",
 		"access": "admin"
+	},
+	{
+		"pattern": "GET /api/admin/health",
+		"access": "admin-signed-in"
 	},
 	{
 		"pattern": "GET /api/admin/invites",
@@ -628,6 +636,14 @@
 		"access": "public"
 	},
 	{
+		"pattern": "GET /api/themes/own",
+		"access": "user"
+	},
+	{
+		"pattern": "GET /api/themes/own/{id}/export",
+		"access": "user"
+	},
+	{
 		"pattern": "GET /api/translation/exercises",
 		"access": "user"
 	},
@@ -782,6 +798,10 @@
 	{
 		"pattern": "POST /api/admin/groups",
 		"access": "admin"
+	},
+	{
+		"pattern": "POST /api/admin/health/repair",
+		"access": "admin-signed-in"
 	},
 	{
 		"pattern": "POST /api/admin/invites",
@@ -1084,6 +1104,10 @@
 		"access": "user"
 	},
 	{
+		"pattern": "POST /api/themes/own/import",
+		"access": "user"
+	},
+	{
 		"pattern": "POST /api/translation/exercises",
 		"access": "user"
 	},
@@ -1193,6 +1217,10 @@
 	},
 	{
 		"pattern": "PUT /api/rows/{key}",
+		"access": "user"
+	},
+	{
+		"pattern": "PUT /api/themes/own/{id}",
 		"access": "user"
 	},
 	{

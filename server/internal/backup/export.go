@@ -22,6 +22,7 @@ import (
 	"qinqin/internal/journal"
 	"qinqin/internal/study"
 	"qinqin/internal/study/rows"
+	"qinqin/internal/themes"
 )
 
 // Meta is what the manifest records about the producing server.
@@ -211,6 +212,17 @@ func WriteUser(ctx context.Context, db *sql.DB, dataDir string, userID int64, w 
 	}
 	if err := closeRows(rows); err != nil {
 		return man, err
+	}
+	own, err := themes.ListOwn(ctx, tx, userID)
+	if err != nil {
+		return man, fmt.Errorf("backup: own themes: %w", err)
+	}
+	for _, th := range own {
+		b, err := th.MarshalJSON()
+		if err != nil {
+			return man, fmt.Errorf("backup: own themes: %w", err)
+		}
+		acc.OwnThemes = append(acc.OwnThemes, b)
 	}
 	// Group memberships, for information only (#313).
 	rows, err = tx.QueryContext(ctx, `
