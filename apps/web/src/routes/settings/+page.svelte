@@ -42,7 +42,7 @@
 	import StudySettings from '$lib/settings/StudySettings.svelte';
 	import LanguageManager from '$lib/settings/LanguageManager.svelte';
 	import PackManager from '$lib/settings/PackManager.svelte';
-	import ScopedDictionaries from '$lib/dictionaries/ScopedDictionaries.svelte';
+	import ScopedDictionaries from '$lib/settings/ScopedDictionaries.svelte';
 	import FeatureSettings from '$lib/settings/FeatureSettings.svelte';
 	import {
 		RENAMED_TABS,

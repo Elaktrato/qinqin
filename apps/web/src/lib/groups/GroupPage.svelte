@@ -25,7 +25,7 @@
 	import GroupInvites from './GroupInvites.svelte';
 	import AnnouncementsManager from '$lib/announcements/AnnouncementsManager.svelte';
 	import GroupPermissionsNarrow from './GroupPermissionsNarrow.svelte';
-	import ScopedDictionaries from '$lib/dictionaries/ScopedDictionaries.svelte';
+	import ScopedDictionaries from '$lib/settings/ScopedDictionaries.svelte';
 	import PersonSafety from '$lib/safety/PersonSafety.svelte';
 	import ReportsQueue from '$lib/safety/ReportsQueue.svelte';
 	import DefaultsEditor from '$lib/groups/defaults/DefaultsEditor.svelte';
