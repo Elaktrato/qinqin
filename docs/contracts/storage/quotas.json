@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "rule": "storage/quotas",
+  "_doc": "Storage quotas, the file browser and orphaned files (#317, README.md 'Quotas'). Sizes in bytes. A limit is null (not set: inherit), 0 (no limit, set explicitly) or a number of bytes. Quotas are off by default. Go: server/internal/api/storage_quota_contract_test.go; web: apps/web/src/lib/admin/quotaView.test.ts.",
+  "keys": ["total", "books", "journalPhotos", "avatars"],
+  "categories": ["books", "journalPhotos", "avatars"],
+  "userCategories": ["books", "journalPhotos", "avatars", "aiAudio", "backups"],
+  "nearShare": 0.9,
+  "strayAgeSeconds": 3600,
+  "refusal": { "status": 413, "code": "quota_exceeded", "members": ["category", "usedBytes", "limitBytes"] },
+  "resolution": [
+    { "case": "nothing set: no limit", "server": {}, "groups": [], "user": {}, "want": { "total": 0, "books": 0, "journalPhotos": 0, "avatars": 0 } },
+    { "case": "the server default", "server": { "total": 1000 }, "groups": [], "user": {}, "want": { "total": 1000, "books": 0, "journalPhotos": 0, "avatars": 0 } },
+    { "case": "the most generous group, 0 beats a number", "server": { "books": 500 }, "groups": [{ "books": 100, "avatars": 10 }, { "books": 800, "avatars": 0 }], "user": {}, "want": { "total": 0, "books": 800, "journalPhotos": 0, "avatars": 0 } },
+    { "case": "a group beats a stricter or looser default", "server": { "total": 100 }, "groups": [{ "total": 5000 }], "user": {}, "want": { "total": 5000, "books": 0, "journalPhotos": 0, "avatars": 0 } },
+    { "case": "the user's override beats everything, 0 is no limit", "server": { "total": 1000 }, "groups": [{ "total": 2000, "books": 300 }], "user": { "total": 0, "books": 50 }, "want": { "total": 0, "books": 50, "journalPhotos": 0, "avatars": 0 } }
+  ],
+  "answers": {
+    "quotas": {
+      "request": "GET /api/admin/storage/quotas",
+      "answer": {
+        "server": { "total": 1073741824, "books": null, "journalPhotos": null, "avatars": null },
+        "groups": [{ "id": 2, "name": "Class 3B", "limits": { "total": 2147483648, "books": null, "journalPhotos": null, "avatars": 0 } }],
+        "users": [{ "id": 5, "name": "alice", "limits": { "total": 0, "books": null, "journalPhotos": null, "avatars": null } }],
+        "categories": ["books", "journalPhotos", "avatars"],
+        "nearShare": 0.9
+      }
+    },
+    "setQuota": {
+      "request": "PUT /api/admin/storage/quotas/groups/2",
+      "body": { "limits": { "total": 2147483648, "books": null, "journalPhotos": null, "avatars": 0 } },
+      "answer": { "limits": { "total": 2147483648, "books": null, "journalPhotos": null, "avatars": 0 } },
+      "audit": { "action": "storage_quota_changed", "detail": { "scope": "group", "groupId": 2, "total": 2147483648, "avatars": 0 } }
+    },
+    "files": {
+      "request": "GET /api/admin/storage/files?category=books&user=5&sort=date&offset=0&limit=50",
+      "answer": {
+        "computedAt": "2026-12-02T10:00:00Z",
+        "total": 1,
+        "files": [{ "category": "books", "userId": 5, "username": "alice", "bytes": 400, "files": 2, "modifiedAt": "2026-12-01T08:00:00Z" }]
+      }
+    },
+    "orphans": {
+      "request": "GET /api/admin/storage/orphans",
+      "answer": {
+        "orphans": [
+          { "category": "books", "userId": 9, "userExists": false, "bytes": 30, "files": 1 },
+          { "category": "journalPhotos", "userId": 5, "userExists": true, "bytes": 60, "files": 1 }
+        ],
+        "files": 2,
+        "bytes": 90
+      }
+    },
+    "removeOrphans": {
+      "request": "POST /api/admin/storage/orphans/remove",
+      "answer": { "files": 2, "bytes": 90 },
+      "audit": { "action": "storage_orphans_removed", "detail": { "count": 2, "bytes": 90 } }
+    },
+    "mine": {
+      "request": "GET /api/account/storage",
+      "answer": {
+        "categories": [
+          { "id": "books", "bytes": 950000, "files": 4, "limitBytes": 0, "counted": true },
+          { "id": "journalPhotos", "bytes": 0, "files": 0, "limitBytes": 0, "counted": true },
+          { "id": "avatars", "bytes": 50000, "files": 2, "limitBytes": 0, "counted": true },
+          { "id": "aiAudio", "bytes": 120000, "files": 9, "limitBytes": 0, "counted": false },
+          { "id": "backups", "bytes": 0, "files": 0, "limitBytes": 0, "counted": false }
+        ],
+        "totalBytes": 1000000,
+        "totalLimitBytes": 1048576,
+        "near": [{ "key": "total", "usedBytes": 1000000, "limitBytes": 1048576 }],
+        "full": []
+      }
+    },
+    "refused": {
+      "request": "POST /api/library/upload",
+      "status": 413,
+      "answer": { "error": "quota_exceeded", "message": "This upload does not fit your storage quota.", "category": "total", "usedBytes": 1000000, "limitBytes": 1048576 }
+    }
+  }
+}

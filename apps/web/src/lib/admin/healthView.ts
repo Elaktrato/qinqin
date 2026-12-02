@@ -83,6 +83,7 @@ export const FINDING_KEYS: Readonly<Record<string, MessageKey>> = {
 	'storage.disk.critical': 'admin.health.f.storage.disk.critical',
 	'storage.orphans.ok': 'admin.health.f.storage.orphans.ok',
 	'storage.orphans.orphans': 'admin.health.f.storage.orphans.orphans',
+	'storage.orphans.strays': 'admin.health.f.storage.orphans.strays',
 	'storage.backup.ok': 'admin.health.f.storage.backup.ok',
 	'storage.backup.none': 'admin.health.f.storage.backup.none',
 	'storage.backup.old': 'admin.health.f.storage.backup.old',

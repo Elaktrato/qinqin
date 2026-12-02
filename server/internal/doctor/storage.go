@@ -55,6 +55,21 @@ func checkStorage(ctx context.Context, env Env, r *Report) {
 			c.add("orphans", Warning, map[string]any{"count": len(dirs)}, &Fix{Command: "qinqin doctor --remove-orphans"},
 				"%d folder(s) belong to users who no longer exist. The server removes them at its next start, or run qinqin doctor --remove-orphans.", len(dirs))
 		}
+		// Books and journal photos of live users that no row points to (#317).
+		orphans, err := storage.FindOrphanFiles(ctx, env.DB, env.DataDir, env.now())
+		if err != nil {
+			return err
+		}
+		var strays int64
+		for _, o := range orphans {
+			if o.UserExists {
+				strays += o.Files
+			}
+		}
+		if strays > 0 {
+			c.add("strays", Warning, map[string]any{"count": strays}, &Fix{Command: "qinqin doctor --remove-orphans", Settings: "storage"},
+				"%d file(s) of books or journal photos belong to no entry any more. Remove them in Settings → Storage, or run qinqin doctor --remove-orphans.", strays)
+		}
 		return nil
 	})
 

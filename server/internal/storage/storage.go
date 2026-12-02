@@ -142,6 +142,21 @@ type Report struct {
 	Orphans    []Category `json:"orphans"` // files under the id of a user who no longer exists
 	// Users is every user, largest first; the API pages it and adds names.
 	Users []User `json:"-"`
+	// Items is every user item, largest first, for the file browser (#317).
+	Items []FileItem `json:"-"`
+}
+
+// FileItem is one user item in the file browser (#317): a book with its
+// derived files, a journal photo, a user's profile pictures, a user's AI
+// audio cache or a safety export. Metadata only: no name, title, id or
+// content.
+type FileItem struct {
+	Category   string `json:"category"`
+	UserID     int64  `json:"userId"`
+	Bytes      int64  `json:"bytes"`
+	Files      int64  `json:"files"`
+	ModifiedAt string `json:"modifiedAt"`
+	modified   time.Time
 }
 
 // The phases of a scan.
@@ -266,6 +281,14 @@ func assemble(d Deps, w *walk, db *dbSizes, registry map[packKey]*Pack) *Report 
 		return cmp.Or(cmp.Compare(b.Total, a.Total), cmp.Compare(a.Type, b.Type), cmp.Compare(a.PackID, b.PackID))
 	})
 	r.Largest = w.largest()
+	r.Items = make([]FileItem, 0, len(w.files))
+	for _, fi := range w.files {
+		fi.ModifiedAt = fi.modified.UTC().Format(time.RFC3339)
+		r.Items = append(r.Items, *fi)
+	}
+	slices.SortFunc(r.Items, func(a, b FileItem) int {
+		return cmp.Or(cmp.Compare(b.Bytes, a.Bytes), cmp.Compare(a.UserID, b.UserID), cmp.Compare(b.ModifiedAt, a.ModifiedAt))
+	})
 	if r.Packs == nil {
 		r.Packs = []Pack{}
 	}

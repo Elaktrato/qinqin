@@ -54,7 +54,7 @@ search index, the settings, the storage and the seed state. One set of checks
 | `settings.publicUrl` | the public URL is set; from the web, the request's origin (after a trusted proxy's forwarded headers) is it |
 | `settings.proxy` | from the web: forwarded headers from a peer outside `QINQIN_TRUSTED_PROXIES`; the command line says `cliOnly` |
 | `storage.disk` | free space of the data volume: warning below 10 % or 2 GiB, problem below 2 % or 500 MiB |
-| `storage.orphans` | folders of users who no longer exist |
+| `storage.orphans` | folders of users who no longer exist (`orphans`); books and journal photos of live users that no row points to, older than an hour (`strays`, #317) |
 | `storage.backup` | the last `server_backup_created` audit row: `none`, `old` (over 7 days); `qinqin backup` is not recorded |
 | `seed.missing` | bundled packs (demo packs excepted) not installed or at another version; an unfinished first-start seed |
 | `seed.pins` | the seed roots' `UPSTREAM.sha256` (full mode only) |

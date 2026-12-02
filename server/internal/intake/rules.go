@@ -38,6 +38,7 @@ var (
 		Memory: true, Total: TotalText, Idle: IdleWindow,
 		TooLarge: Refusal{http.StatusRequestEntityTooLarge, "too_large", "Epub too large."},
 		BadType:  Refusal{http.StatusUnprocessableEntity, "epub_unreadable", "Not a readable epub."},
+		Quota:    "books",
 	}
 	// TextImport is POST /api/library/import (#69): a paste or a text,
 	// subtitle or epub file; the URL kind sends no file.
@@ -47,6 +48,7 @@ var (
 		Memory: true, Total: TotalText, Idle: IdleWindow,
 		TooLarge: Refusal{http.StatusRequestEntityTooLarge, "too_large", "Text too large."},
 		BadType:  Refusal{http.StatusUnsupportedMediaType, "import_unsupported", "Not a text, epub, subtitle file or web page this import reads."},
+		Quota:    "books",
 	}
 	// Avatar is POST /api/account/avatar.
 	Avatar = Rule{
@@ -54,6 +56,7 @@ var (
 		Memory: true, Total: TotalSmall, Idle: IdleWindow,
 		TooLarge: Refusal{http.StatusRequestEntityTooLarge, "photo_too_large", "That picture is larger than 5 MB."},
 		BadType:  Refusal{http.StatusUnsupportedMediaType, "unsupported_image", "Choose a JPEG, PNG or WebP picture."},
+		Quota:    "avatars",
 	}
 	// Photo is POST /api/journal/photos.
 	Photo = Rule{
@@ -61,6 +64,7 @@ var (
 		Memory: true, Total: TotalSmall, Idle: IdleWindow,
 		TooLarge: Refusal{http.StatusRequestEntityTooLarge, "photo_too_large", "That photo is larger than 10 MB."},
 		BadType:  Refusal{http.StatusUnsupportedMediaType, "unsupported_image", "Choose a JPEG, PNG or WebP photo."},
+		Quota:    "journalPhotos",
 	}
 	// Theme is POST /api/themes/own/import (#311): a theme file
 	// (themes.json) read as drafts of your own themes; JSON text only.

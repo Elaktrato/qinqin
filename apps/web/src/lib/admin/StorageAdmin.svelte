@@ -15,8 +15,10 @@
 	import { formatNumber } from '$lib/i18n/format';
 	import { PACK_TYPE_LABELS } from '$lib/settings/packsView';
 	import { Button, Section, Tag } from '$lib/ui';
+	import StorageFiles from './StorageFiles.svelte';
+	import StorageOrphans from './StorageOrphans.svelte';
+	import StorageQuotas from './StorageQuotas.svelte';
 	import {
-		CATEGORY_LABELS,
 		canClearAIAudio,
 		categoryRows,
 		formatSize,
@@ -237,21 +239,15 @@
 			</ul>
 		{/if}
 
-		{#if report.orphans.length > 0}
-			<h3>{t('admin.storage.orphans')}</h3>
-			<p class="hint">{t('admin.storage.orphansHint')}</p>
-			<ul class="plain">
-				{#each report.orphans as o (o.id)}
-					<li>{CATEGORY_LABELS[o.id] ?? o.id} <span class="size">{formatSize(o.bytes)} · {t('admin.storage.files', { count: o.files })}</span></li>
-				{/each}
-			</ul>
-		{/if}
+		<StorageFiles computedAt={report.computedAt} />
 
 		<h3>{t('admin.storage.backups')}</h3>
 		<p class="hint">{t('admin.storage.backupsHint')}</p>
 		<Button disabled={busy} onclick={prune}>{t('admin.storage.prune')}</Button>
 		<p class="hint">{t('admin.storage.took', { seconds: formatNumber(report.durationMs / 1000, { maximumFractionDigits: 1 }) })}</p>
 	{/if}
+	<StorageOrphans onchange={refresh} />
+	<StorageQuotas />
 </Section>
 
 <style>

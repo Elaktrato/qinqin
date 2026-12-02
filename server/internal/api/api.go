@@ -653,6 +653,15 @@ func (s *server) routes() []route {
 		{"GET /api/admin/storage/users", s.handleAdminStorageUsers, accAdminSignedIn, nil, noTok, ownAdmin},
 		{"DELETE /api/admin/storage/users/{id}/ai-audio", s.handleAdminClearAIAudio, accAdminSignedIn, nil, noTok, ownAdmin},
 		{"POST /api/admin/storage/backups/prune", s.handleAdminPruneBackups, accAdminSignedIn, nil, noTok, ownAdmin},
+		// Storage quotas, the file browser and orphaned files (#317, docs/contracts/storage/quotas.json).
+		{"GET /api/admin/storage/quotas", s.handleAdminStorageQuotas, accAdminSignedIn, nil, noTok, ownAdmin},
+		{"PUT /api/admin/storage/quotas/server", s.handleAdminPutStorageQuota("server"), accAdminSignedIn, nil, noTok, ownAdmin},
+		{"PUT /api/admin/storage/quotas/groups/{id}", s.handleAdminPutStorageQuota("group"), accAdminSignedIn, nil, noTok, ownAdmin},
+		{"PUT /api/admin/storage/quotas/users/{id}", s.handleAdminPutStorageQuota("user"), accAdminSignedIn, nil, noTok, ownAdmin},
+		{"GET /api/admin/storage/files", s.handleAdminStorageFiles, accAdminSignedIn, nil, noTok, ownAdmin},
+		{"GET /api/admin/storage/orphans", s.handleAdminStorageOrphans, accAdminSignedIn, nil, noTok, ownAdmin},
+		{"POST /api/admin/storage/orphans/remove", s.handleAdminRemoveStorageOrphans, accAdminSignedIn, nil, noTok, ownAdmin},
+		{"GET /api/account/storage", s.handleMyStorage, accUser, nil, noTok, ownSelf},
 		// Health checks (#309, docs/contracts/health/): qinqin doctor's quick
 		// checks and its safe repairs; admin (anonymous 401, signed-in
 		// non-admin 403), no access tokens.

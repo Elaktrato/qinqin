@@ -163,6 +163,7 @@
   "annotation_not_found": {"status": 404, "meaning": "Journal follow-up questions: the correction is not in the entry's review or the conversation."},
   "conversation_limit": {"status": 409, "meaning": "Journal conversation partner: 20 conversations are open in the workspace already; save or discard one first."},
   "too_many_photos": {"status": 409, "meaning": "Journal photos: 10 photo drafts are open already; finish or discard one first."},
+  "quota_exceeded": {"status": 413, "meaning": "Uploads (#317): the upload does not fit the user's storage quota; the answer adds category, usedBytes and limitBytes (storage/quotas.json)."},
   "ocr_unavailable": {"status": 409, "meaning": "Journal photos: offline reading (OCR) is not installed on this server."},
   "ocr_language_missing": {"status": 409, "meaning": "Journal photos: offline reading has no model for the entry's language; the message names it."},
   "ocr_failed": {"status": 422, "meaning": "Journal photos: offline reading failed on this photo."},

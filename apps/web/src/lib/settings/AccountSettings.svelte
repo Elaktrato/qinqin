@@ -22,6 +22,7 @@
 	import { emailSection } from '$lib/account/emailView';
 	import DeleteAccountDialog from './DeleteAccountDialog.svelte';
 	import YourData from '$lib/account/YourData.svelte';
+	import AccountStorage from './AccountStorage.svelte';
 	import ProfilePicture from '$lib/account/ProfilePicture.svelte';
 	import TwoFactorManage from '$lib/account/TwoFactorManage.svelte';
 	import Passkeys from '$lib/account/Passkeys.svelte';
@@ -422,6 +423,8 @@
 {#key tokensKey}
 	<AccessTokens oncount={(n) => (tokenCount = n)} />
 {/key}
+
+<AccountStorage />
 
 <YourData />
 

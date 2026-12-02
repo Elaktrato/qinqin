@@ -34,6 +34,9 @@ var auditKeys = map[string]bool{
 	"tokenId": true, "days": true, "limited": true, "tokens": true,
 	// Storage actions (#310): how many bytes a removal freed.
 	"bytes": true,
+	// Storage quotas (#317): the limits a change set, in bytes (0: no
+	// limit; a key left out is not set).
+	"total": true, "books": true, "journalPhotos": true, "avatars": true,
 	// Updates (#153, #155): the provider kind, whether the backup gate was
 	// skipped, a failure's kind code; whether a server backup held the
 	// database. Never a URL or a token.

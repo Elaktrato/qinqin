@@ -2,15 +2,24 @@ import { testContext } from '$lib/testing/context';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import fixture from '../../../../../docs/contracts/storage/storage.json';
-import type { StorageAnswer } from '$lib/api/adminStorage';
+import quotas from '../../../../../docs/contracts/storage/quotas.json';
+import type { OrphansAnswer, QuotasAnswer, StorageAnswer, StorageFilesPage } from '$lib/api/adminStorage';
 
-vi.mock('$lib/api/adminStorage', () => ({
+vi.mock('$lib/api/adminStorage', async (importOriginal) => ({
+	...(await importOriginal<typeof import('$lib/api/adminStorage')>()),
 	getStorage: vi.fn(),
 	refreshStorage: vi.fn(),
 	getStorageUsers: vi.fn(),
 	clearUserAIAudio: vi.fn(),
-	pruneSafetyExports: vi.fn()
+	pruneSafetyExports: vi.fn(),
+	getStorageFiles: vi.fn(async () => structuredClone(quotas.answers.files.answer)),
+	getQuotas: vi.fn(async () => structuredClone(quotas.answers.quotas.answer)),
+	putQuota: vi.fn(async () => ({ limits: {} })),
+	getOrphans: vi.fn(async () => structuredClone(quotas.answers.orphans.answer)),
+	removeOrphans: vi.fn(async () => structuredClone(quotas.answers.removeOrphans.answer))
 }));
+vi.mock('$lib/api/groups', () => ({ adminGroups: vi.fn(async () => [{ id: 7, name: 'Family' }]) }));
+vi.mock('$lib/api/adminUsers', () => ({ listUsers: vi.fn(async () => [{ id: 5, username: 'alice' }, { id: 6, username: 'carol' }]) }));
 import * as api from '$lib/api/adminStorage';
 import StorageAdmin from './StorageAdmin.svelte';
 
@@ -71,5 +80,42 @@ describe('StorageAdmin', () => {
 		await fireEvent.click(await screen.findByText('Show all 3 people'));
 		await waitFor(() => expect(screen.getByTestId('storage-users').textContent).toContain('carla'));
 		expect(api.getStorageUsers).toHaveBeenCalledWith(0, 50);
+	});
+
+	it('lists files as metadata, previews orphans and removes them after a confirmation (#317)', async () => {
+		vi.mocked(api.getStorage).mockResolvedValue(answer);
+		render(StorageAdmin, { context: testContext().context });
+		const files = await screen.findByTestId('storage-files');
+		expect(files.textContent).toContain('Books and texts · alice');
+		expect(vi.mocked(api.getStorageFiles)).toHaveBeenCalled();
+		await fireEvent.click(screen.getByRole('button', { name: 'Look for orphaned files' }));
+		const list = await screen.findByTestId('storage-orphans');
+		expect(list.textContent).toContain('of a deleted account');
+		expect(list.textContent).toContain('without an entry');
+		expect(vi.mocked(api.removeOrphans)).not.toHaveBeenCalled();
+		await fireEvent.click(screen.getByRole('button', { name: 'Remove orphaned files…' }));
+		await fireEvent.click(screen.getByRole('button', { name: 'Remove' }));
+		await waitFor(() => expect(vi.mocked(api.removeOrphans)).toHaveBeenCalledOnce());
+		expect((await screen.findByText('Removed 2 files (90 B).')).textContent).toBeTruthy();
+	});
+
+	it('edits the server default quota in megabytes (#317)', async () => {
+		vi.mocked(api.getStorage).mockResolvedValue(answer);
+		render(StorageAdmin, { context: testContext().context });
+		const list = await screen.findByTestId('storage-quotas');
+		expect(list.textContent).toContain('Class 3B');
+		expect(list.textContent).toContain('no limit');
+		await fireEvent.click(screen.getAllByRole('button', { name: 'Edit' })[0]);
+		const form = screen.getByTestId('quota-form-server');
+		const total = form.querySelector('input') as HTMLInputElement;
+		await fireEvent.input(total, { target: { value: 'lots' } });
+		await fireEvent.click(screen.getByRole('button', { name: 'Save quota' }));
+		expect(await screen.findByText('Enter a number of megabytes, or leave it empty.')).toBeTruthy();
+		expect(vi.mocked(api.putQuota)).not.toHaveBeenCalled();
+		await fireEvent.input(total, { target: { value: '500' } });
+		await fireEvent.click(screen.getByRole('button', { name: 'Save quota' }));
+		await waitFor(() =>
+			expect(vi.mocked(api.putQuota)).toHaveBeenCalledWith('server', 0, { total: 500_000_000, books: null, journalPhotos: null, avatars: null })
+		);
 	});
 });

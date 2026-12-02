@@ -195,6 +195,12 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   each pack, the largest items and files of deleted accounts. Sizes and counts only, never a file's content or name.
   Measured on request in the background and kept for 10 minutes. Actions: clear one person's AI audio, remove older
   pre-restore copies (each person's newest stays). New admin routes under `/api/admin/storage` (contract 73).
+- **Storage quotas, files and cleanup** (#317): administrators can set storage quotas (off by default) for the
+  server, a group or a person, in total or for books and texts, journal photos and profile pictures; an upload over a
+  quota is refused with `quota_exceeded` (413) and nothing is ever deleted by a quota. Settings → Account → Storage
+  shows your own usage and a notice near a limit. Settings → Admin → Storage adds a metadata-only file list (kind,
+  owner, size, date) and a one-step, audited removal of orphaned files (also `qinqin doctor --remove-orphans`).
+  Migration 090, contract 103.
 - **Search your own texts** (#308): the search page also finds the query in your journal, books and imported texts,
   notes and own sentences, inside words too, by kana, romaji or pinyin and in every form of a Japanese verb; results
   open at their place (the reader at the paragraph). Contract 70.

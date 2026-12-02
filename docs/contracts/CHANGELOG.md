@@ -5,6 +5,16 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #317 — storage quotas, the file browser and orphaned files (contract 103)
+
+- **New fixture `storage/quotas.json`** and README section "Quotas": server, group and user quotas (off by default),
+  `GET /api/account/storage`, `GET /api/admin/storage/files`, `GET|POST /api/admin/storage/orphans[/remove]`.
+- **New error `quota_exceeded`** (413, with `category`, `usedBytes`, `limitBytes`) on the epub, text import, journal
+  photo and profile picture uploads; `uploads/intake.json` gains `shared.quotaExceeded` and each rule's `quota`.
+- `health/report.json`: `storage.orphans` gains the code `strays`.
+- The storage page no longer shows the scan's `orphans` list (the answer still carries it); the live orphan list
+  replaces it.
+
 ## #337 — sign-in providers (OpenID Connect) and linked sign-in accounts (contract 102)
 
 - **New fixture `auth/oidc.json`** and README section "Sign-in providers": the three-step flow (start → the

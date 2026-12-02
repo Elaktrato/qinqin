@@ -13,6 +13,8 @@ routes, the two actions); web `apps/web/src/lib/admin/StorageAdmin.svelte`, `sto
 | `storage.json` | `categories`, `userCategories`, `groups`, `phases`, `constants` | Go: `server/internal/api/storage_contract_test.go` |
 | `storage.json` | `running`, `answer`, `usersPage`, `refresh`, `clearAIAudio`, `pruneBackups` (the live answers have exactly these keys) | Go: `server/internal/api/handlers_admin_storage_test.go` (`TestStorageAnswersMatchTheContract`) |
 | `storage.json` | the answers, `categories`, `groups`, `constants` | web: `apps/web/src/lib/admin/storageView.test.ts` |
+| `quotas.json` | `keys`, `categories`, `userCategories`, `nearShare`, `strayAgeSeconds`, `refusal`, `resolution` (vectors) | Go: `server/internal/api/storage_quota_contract_test.go` |
+| `quotas.json` | the answers | web: `apps/web/src/lib/admin/quotaView.test.ts`, `StorageAdmin.dom.test.ts`, `settings/AccountStorage.dom.test.ts` |
 
 ## What is measured
 
@@ -87,3 +89,45 @@ Neither action needs re-authentication, and neither removes a user's own content
   orphans.
 - The server dashboard (#338) reads the categories and the database sizes from the same report.
 - File management and quotas (#317) build on the categories, the per-user numbers and the orphans.
+
+## Quotas, the file browser and orphaned files (#317)
+
+Plan and rulings: `docs/superpowers/plans/2026-12-02-317-files.md`. Fixture: `quotas.json`. Go:
+`server/internal/storage/quota.go`, `orphan_files.go`, `server/internal/api/handlers_storage_quotas.go`; the check at
+upload time: `refuseOverQuota` (`uploads.go`) with each intake rule's `quota` (`uploads/intake.json`).
+
+**Quotas are off by default**: with no quota set anywhere nothing is ever refused. A quota limits a user's files in
+`total` and per counted category: `books` (books and imported texts with their derived files), `journalPhotos`,
+`avatars`. AI audio and safety exports are shown to the user but not counted (the server makes them). A limit is
+`null` (not set here), `0` (no limit, set explicitly) or bytes.
+
+| Source | Route | Stored |
+| --- | --- | --- |
+| server default | `PUT /api/admin/storage/quotas/server` | `storage_quotas` scope `server` (server data) |
+| a group (#313) | `PUT /api/admin/storage/quotas/groups/{id}` | `storage_quotas` scope `group`; goes with the group |
+| a user | `PUT /api/admin/storage/quotas/users/{id}` | `user_storage_quotas`; goes with the account, not exported, kept on restore |
+
+All limits `null` removes that quota. Each change is audited as `storage_quota_changed` (`scope`, `groupId` or the
+target user, the set limits by key). Per key the user's own value applies; else the most generous value among the
+user's **active** groups that set it (`0` beats any number); else the server default; else no limit (`resolution`).
+
+**At upload time** (#324's intake): an epub upload or text import (`books`), a journal photo (`journalPhotos`) or a
+profile picture (`avatars`, replacing the current one, which is not counted) is checked after the file is read into
+memory and before anything is stored. `used + size > limit` for the category or the total answers **413
+`quota_exceeded`** with `category` (a key), `usedBytes` and `limitBytes`. Pack, dictionary and backup uploads and theme
+imports are not checked. A quota never deletes anything; lowering one below a user's usage only refuses new uploads.
+
+`GET /api/account/storage` answers the caller's own files by category (measured now), the limits that apply, and
+`near` (at least `nearShare` of a limit) and `full` (at or over a limit). Settings → Account → Storage shows it.
+
+**File browser** — `GET /api/admin/storage/files?category=&user=&sort=size|date&offset=&limit=` (page 50, at most
+200): the user items of the last scan (a book with its derived files, a photo, a user's pictures, a user's AI audio, a
+safety export) with category, owner, size, file count and modification time. No name, title, id or content, and no
+route opens or downloads a user's file: administrators see metadata only.
+
+**Orphaned files** — `GET /api/admin/storage/orphans` lists, measured now, the folders of users who no longer exist
+(#309) and files in a live user's folder that no row points to (a book's files without their `library_books` row, a
+journal photo without its row), only when older than `strayAgeSeconds` (a create writes its file before its row).
+`POST /api/admin/storage/orphans/remove` lists again and removes exactly those; audited as `storage_orphans_removed`
+(`count`, `bytes`). `qinqin doctor` reports the stray files as `storage.orphans` code `strays`, and
+`--remove-orphans` removes both kinds.

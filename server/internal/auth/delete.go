@@ -211,6 +211,10 @@ var userTables = []UserTable{
 	// never exported, a restore keeps them.
 	{Name: "account_activity", Columns: []string{"user_id"}, Statements: []string{`DELETE FROM account_activity WHERE user_id = ?1`},
 		Export: ExportSkip, ExportReason: "this server's record of the account's last activity", Restore: RestoreKeep},
+	// Storage quotas (#317, migration 090): an administrator's limit for the
+	// account, not the user's data.
+	{Name: "user_storage_quotas", Columns: []string{"user_id"}, Statements: []string{`DELETE FROM user_storage_quotas WHERE user_id = ?1`},
+		Export: ExportSkip, ExportReason: "an administrator's storage limit for the account", Restore: RestoreKeep},
 	{Name: "inactivity_marks", Columns: []string{"user_id"}, Statements: []string{`DELETE FROM inactivity_marks WHERE user_id = ?1`},
 		Export: ExportSkip, ExportReason: "the inactive account policy's state for the account", Restore: RestoreKeep},
 	// Two-factor data and pending one-time-code challenges: secrets, never exported.

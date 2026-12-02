@@ -131,6 +131,13 @@ var storageRoutes = []struct{ method, path string }{
 	{"GET", "/api/admin/storage/users"},
 	{"DELETE", "/api/admin/storage/users/1/ai-audio"},
 	{"POST", "/api/admin/storage/backups/prune"},
+	{"GET", "/api/admin/storage/quotas"},
+	{"PUT", "/api/admin/storage/quotas/server"},
+	{"PUT", "/api/admin/storage/quotas/groups/1"},
+	{"PUT", "/api/admin/storage/quotas/users/1"},
+	{"GET", "/api/admin/storage/files"},
+	{"GET", "/api/admin/storage/orphans"},
+	{"POST", "/api/admin/storage/orphans/remove"},
 }
 
 func TestStorageRoutesAreForAdminsOnly(t *testing.T) {
