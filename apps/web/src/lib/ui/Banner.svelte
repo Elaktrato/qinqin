@@ -43,7 +43,7 @@
 		padding: var(--space-2) var(--space-3);
 		background: var(--raised);
 		border-bottom: 1px solid var(--hair);
-		border-inline-start: 3px solid var(--accent);
+		border-inline-start: 1px solid var(--accent);
 		min-width: 0;
 	}
 

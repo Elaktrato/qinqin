@@ -182,7 +182,7 @@
 		display: grid;
 		gap: var(--space-2);
 		padding-inline-start: var(--space-3);
-		border-inline-start: 2px solid var(--hair);
+		border-inline-start: 1px solid var(--hair);
 	}
 
 	.actions {
