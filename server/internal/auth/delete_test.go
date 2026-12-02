@@ -76,6 +76,7 @@ var seedSQL = map[string][]string{
 	// already) and the inactive account policy's state.
 	"account_activity": {`INSERT INTO account_activity (user_id, last_active_at) VALUES (?1, 't') ON CONFLICT (user_id) DO NOTHING`},
 	"inactivity_marks": {`INSERT INTO inactivity_marks (user_id, exempt, warned_at) VALUES (?1, 1, 't')`},
+	"user_storage_quotas": {`INSERT INTO user_storage_quotas (user_id, total_bytes, updated_at) VALUES (?1, 100, 't')`},
 	// #320: an announcement the user wrote (kept, author cleared) and the
 	// user's dismissal of it (removed).
 	"announcement_dismissals": {`INSERT INTO announcements (audience, severity, lang, title, body, starts_at, created_by, created_at, updated_at) VALUES ('all', 'info', 'en', 'a' || ?1, 'b', 't', ?1, 't', 't')`,

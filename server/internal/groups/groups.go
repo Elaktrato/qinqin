@@ -403,6 +403,10 @@ func (s *Store) Delete(ctx context.Context, actorID, id int64) error {
 	if _, err := tx.ExecContext(ctx, `UPDATE safety_warnings SET group_id = NULL WHERE group_id = ?`, id); err != nil {
 		return fmt.Errorf("clear group warnings: %w", err)
 	}
+	// Its storage quota (#317, migration 090).
+	if _, err := tx.ExecContext(ctx, `DELETE FROM storage_quotas WHERE scope = 'group' AND group_id = ?`, id); err != nil {
+		return fmt.Errorf("delete group storage quota: %w", err)
+	}
 	// Its permissions (#319, migration 081).
 	if _, err := tx.ExecContext(ctx, `DELETE FROM group_permissions WHERE group_id = ?`, id); err != nil {
 		return fmt.Errorf("delete group permissions: %w", err)

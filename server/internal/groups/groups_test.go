@@ -285,6 +285,9 @@ func TestDeleteGroupTakesMembersAndInvites(t *testing.T) {
 		VALUES ('pupil', 'pupil', 'h', ?, 't', '2999-01-01T00:00:00Z')`, gid); err != nil {
 		t.Fatal(err)
 	}
+	if _, err := w.db.Exec(`INSERT INTO storage_quotas (scope, group_id, total_bytes, updated_at) VALUES ('group', ?, 5, 't')`, gid); err != nil {
+		t.Fatal(err)
+	}
 	if err := w.s.Delete(ctx, w.root, gid); err != nil {
 		t.Fatal(err)
 	}
@@ -300,6 +303,11 @@ func TestDeleteGroupTakesMembersAndInvites(t *testing.T) {
 	w.db.QueryRow(`SELECT COUNT(*) FROM invites WHERE group_id IS NULL`).Scan(&plain)
 	if members != 0 || invites != 0 || plain != 1 {
 		t.Errorf("after delete: members %d, group invites %d, plain invites %d", members, invites, plain)
+	}
+	var quotas int
+	w.db.QueryRow(`SELECT COUNT(*) FROM storage_quotas`).Scan(&quotas)
+	if quotas != 0 {
+		t.Errorf("the group's storage quota (#317) stayed: %d rows", quotas)
 	}
 	if err := w.s.Delete(ctx, w.root, gid); !errors.Is(err, groups.ErrNotFound) {
 		t.Errorf("delete twice: %v", err)
