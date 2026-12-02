@@ -27,10 +27,9 @@ The one decision every social feature makes before one person reaches another or
 false when either account is missing or **disabled** (suspended), when **either blocks the other**, or when the
 **contact rule** refuses it. Oneself is always allowed.
 
-**The contact rule** is #319's key `directContact`, **reserved** until #236 ships the first social route (a switch
-that gates nothing would mislead the administrator): a person whose groups deny it reaches, and is reached by, only
-the group admins of their own active groups (and the members of groups they lead) and server admins. The rule is
-already in `CanInteract` and replayed by `interact.json`; #236 moves the key from `reserved` to `keys`.
+**The contact rule** is #319's key `directContact`, shipped with the first social routes (#236, friends): a person
+whose groups deny it reaches, and is reached by, only the group admins of their own active groups (and the members of
+groups they lead) and server admins. The rule is in `CanInteract` and replayed by `interact.json`.
 
 The API answers a refused interaction **404 `not_found`**, exactly like an unknown person or object.
 

@@ -128,6 +128,18 @@
 		"access": "user"
 	},
 	{
+		"pattern": "DELETE /api/friend-requests/{id}",
+		"access": "user"
+	},
+	{
+		"pattern": "DELETE /api/friends/{userId}",
+		"access": "user"
+	},
+	{
+		"pattern": "DELETE /api/friends/{userId}/goal",
+		"access": "user"
+	},
+	{
 		"pattern": "DELETE /api/groups/{id}/announcements/{announcementId}",
 		"access": "group-admin"
 	},
@@ -517,6 +529,18 @@
 	},
 	{
 		"pattern": "GET /api/frequency-packs/{id}/top",
+		"access": "user"
+	},
+	{
+		"pattern": "GET /api/friends",
+		"access": "user"
+	},
+	{
+		"pattern": "GET /api/friends/candidates",
+		"access": "user"
+	},
+	{
+		"pattern": "GET /api/friends/nudges",
 		"access": "user"
 	},
 	{
@@ -1224,6 +1248,22 @@
 		"access": "user"
 	},
 	{
+		"pattern": "POST /api/friend-requests",
+		"access": "user"
+	},
+	{
+		"pattern": "POST /api/friend-requests/{id}/accept",
+		"access": "user"
+	},
+	{
+		"pattern": "POST /api/friends/nudges/{id}/seen",
+		"access": "user"
+	},
+	{
+		"pattern": "POST /api/friends/{userId}/nudges",
+		"access": "user"
+	},
+	{
 		"pattern": "POST /api/groups/join",
 		"access": "user"
 	},
@@ -1461,6 +1501,18 @@
 	},
 	{
 		"pattern": "PUT /api/features/{id}",
+		"access": "user"
+	},
+	{
+		"pattern": "PUT /api/friends/sharing",
+		"access": "user"
+	},
+	{
+		"pattern": "PUT /api/friends/{userId}/goal",
+		"access": "user"
+	},
+	{
+		"pattern": "PUT /api/friends/{userId}/mute",
 		"access": "user"
 	},
 	{

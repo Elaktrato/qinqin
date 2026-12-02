@@ -5,6 +5,19 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #236 — friends: studying together on one server (contract 106)
+
+- **New folder `friends/`** with `api.json` (answers, limits, streak cases): friend requests (202 whatever happened),
+  friendships, four sharing switches (all off), the shared numbers computed on request (streak, today's goal, this
+  week, course), nudges (muted per friend, one unseen per pair) and one shared goal per pair.
+- **New routes:** `GET /api/friends`, `PUT /api/friends/sharing`, `GET /api/friends/candidates`,
+  `POST /api/friend-requests`, `POST /api/friend-requests/{id}/accept`, `DELETE /api/friend-requests/{id}`,
+  `DELETE /api/friends/{userId}`, `PUT /api/friends/{userId}/mute`, `POST /api/friends/{userId}/nudges`,
+  `GET /api/friends/nudges`, `POST /api/friends/nudges/{id}/seen`, `PUT|DELETE /api/friends/{userId}/goal`.
+- **Permission keys `social` and `directContact`** shipped (were reserved): `social` gates every friends route (its
+  server default is the administrator's switch); `directContact` turns on #329's contact rule.
+- **New error** `friend_limit` (409). **Deletion preview:** new count `friends`.
+
 ## #338 — the server dashboard (contract 105)
 
 - **New route** `GET /api/admin/dashboard?days=30|90` (admin, anonymous 401, others 403, no tokens, `no-store`,

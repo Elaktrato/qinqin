@@ -130,6 +130,18 @@
 			"class": "write"
 		},
 		{
+			"pattern": "DELETE /api/friend-requests/{id}",
+			"class": "write"
+		},
+		{
+			"pattern": "DELETE /api/friends/{userId}",
+			"class": "write"
+		},
+		{
+			"pattern": "DELETE /api/friends/{userId}/goal",
+			"class": "write"
+		},
+		{
 			"pattern": "DELETE /api/groups/{id}/announcements/{announcementId}",
 			"class": "write"
 		},
@@ -519,6 +531,18 @@
 		},
 		{
 			"pattern": "GET /api/frequency-packs/{id}/top",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/friends",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/friends/candidates",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/friends/nudges",
 			"class": "read"
 		},
 		{
@@ -1226,6 +1250,22 @@
 			"class": "write"
 		},
 		{
+			"pattern": "POST /api/friend-requests",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/friend-requests/{id}/accept",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/friends/nudges/{id}/seen",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/friends/{userId}/nudges",
+			"class": "write"
+		},
+		{
 			"pattern": "POST /api/groups/join",
 			"class": "write"
 		},
@@ -1463,6 +1503,18 @@
 		},
 		{
 			"pattern": "PUT /api/features/{id}",
+			"class": "write"
+		},
+		{
+			"pattern": "PUT /api/friends/sharing",
+			"class": "write"
+		},
+		{
+			"pattern": "PUT /api/friends/{userId}/goal",
+			"class": "write"
+		},
+		{
+			"pattern": "PUT /api/friends/{userId}/mute",
 			"class": "write"
 		},
 		{

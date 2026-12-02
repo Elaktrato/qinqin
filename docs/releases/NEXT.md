@@ -31,6 +31,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## New
 
+- **Friends** (#236, `/friends`, Settings → Account): ask people from your groups or by exact user name or email
+  (the form never says whether an account exists), choose what friends see (streak, today's goal, this week's
+  numbers, the current course section; all off), send "Keep going!" or "Study together?" nudges (muted per friend,
+  20 a day) and take on a shared goal for the week. The administrator switches it off with the new **Friends**
+  permission's default; **Contact other members** (`directContact`) turns on #329's contact rule. Migration 092.
 - **Maintenance mode** (#340, Settings → Admin → Maintenance, `qinqin maintenance on|off|status`,
   `QINQIN_MAINTENANCE`): a read-only state with a message for everyone before an update or a restore. Reading and
   studying go on (reviews wait on the device and are sent afterwards), administrators sign in and do the maintenance

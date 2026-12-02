@@ -194,6 +194,24 @@
 			"owner": "workspace"
 		},
 		{
+			"pattern": "DELETE /api/friend-requests/{id}",
+			"access": "user",
+			"token": null,
+			"owner": "object"
+		},
+		{
+			"pattern": "DELETE /api/friends/{userId}",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
+			"pattern": "DELETE /api/friends/{userId}/goal",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
 			"pattern": "DELETE /api/groups/{id}/announcements/{announcementId}",
 			"access": "group-admin",
 			"token": null,
@@ -838,6 +856,24 @@
 			"access": "user",
 			"token": null,
 			"owner": "server"
+		},
+		{
+			"pattern": "GET /api/friends",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
+			"pattern": "GET /api/friends/candidates",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
+			"pattern": "GET /api/friends/nudges",
+			"access": "user",
+			"token": null,
+			"owner": "self"
 		},
 		{
 			"pattern": "GET /api/grammar",
@@ -2008,6 +2044,30 @@
 			"owner": "workspace"
 		},
 		{
+			"pattern": "POST /api/friend-requests",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
+			"pattern": "POST /api/friend-requests/{id}/accept",
+			"access": "user",
+			"token": null,
+			"owner": "object"
+		},
+		{
+			"pattern": "POST /api/friends/nudges/{id}/seen",
+			"access": "user",
+			"token": null,
+			"owner": "object"
+		},
+		{
+			"pattern": "POST /api/friends/{userId}/nudges",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
 			"pattern": "POST /api/groups/join",
 			"access": "user",
 			"token": null,
@@ -2389,6 +2449,24 @@
 				"scope": "write",
 				"workspace": "refused"
 			},
+			"owner": "self"
+		},
+		{
+			"pattern": "PUT /api/friends/sharing",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
+			"pattern": "PUT /api/friends/{userId}/goal",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
+			"pattern": "PUT /api/friends/{userId}/mute",
+			"access": "user",
+			"token": null,
 			"owner": "self"
 		},
 		{

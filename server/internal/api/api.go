@@ -593,6 +593,23 @@ func (s *server) routes() []route {
 		{"POST /api/safety/reports", s.handleReport, accUser, nil, noTok, ownSelf},
 		{"GET /api/safety/warnings", s.handleListWarnings, accUser, nil, noTok, ownSelf},
 		{"POST /api/safety/warnings/{id}/seen", s.handleSeeWarning, accUser, nil, noTok, ownObject},
+		// Friends (#236, docs/contracts/friends/): gated by the social
+		// permission and declared social. The {userId} of a friend route
+		// names the other person, never an object of theirs: only the
+		// caller's own friendship is read or changed.
+		{"GET /api/friends", s.handleFriends, accUser, nil, noTok, ownSelf},
+		{"PUT /api/friends/sharing", s.handlePutFriendSharing, accUser, nil, noTok, ownSelf},
+		{"GET /api/friends/candidates", s.handleFriendCandidates, accUser, nil, noTok, ownSelf},
+		{"POST /api/friend-requests", s.handleFriendRequest, accUser, nil, noTok, ownSelf},
+		{"POST /api/friend-requests/{id}/accept", s.handleAcceptFriendRequest, accUser, nil, noTok, ownObject},
+		{"DELETE /api/friend-requests/{id}", s.handleDeleteFriendRequest, accUser, nil, noTok, ownObject},
+		{"DELETE /api/friends/{userId}", s.handleUnfriend, accUser, nil, noTok, ownSelf},
+		{"PUT /api/friends/{userId}/mute", s.handleMuteFriend, accUser, nil, noTok, ownSelf},
+		{"POST /api/friends/{userId}/nudges", s.handleNudgeFriend, accUser, nil, noTok, ownSelf},
+		{"GET /api/friends/nudges", s.handleFriendNudges, accUser, nil, noTok, ownSelf},
+		{"POST /api/friends/nudges/{id}/seen", s.handleSeeFriendNudge, accUser, nil, noTok, ownObject},
+		{"PUT /api/friends/{userId}/goal", s.handlePutFriendGoal, accUser, nil, noTok, ownSelf},
+		{"DELETE /api/friends/{userId}/goal", s.handleEndFriendGoal, accUser, nil, noTok, ownSelf},
 		{"GET /api/admin/reports", s.handleAdminReports, accAdmin, nil, noTok, ownAdmin},
 		{"POST /api/admin/reports/{id}/actions", s.handleAdminReportAction, accAdmin, nil, noTok, ownAdmin},
 		{"GET /api/groups/{id}/reports", s.handleGroupReports, accGroupAdmin, nil, noTok, ownGroup},

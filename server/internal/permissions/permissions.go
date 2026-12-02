@@ -25,20 +25,20 @@ const (
 	ChangeTheme    Key = "changeTheme"
 	// ImportDictionaries gates importing personal dictionaries (#318).
 	ImportDictionaries Key = "importDictionaries"
+	// Social gates friends, sharing with friends and nudges (#236). Its
+	// server default is the administrator's switch for the whole feature.
+	Social Key = "social"
+	// DirectContact is the contact rule (#329, shipped by #236): denied, a
+	// member reaches and is reached by only the group admins of their
+	// groups and server admins (safety.CanInteract).
+	DirectContact Key = "directContact"
 )
 
-var keys = []Key{UploadTexts, AIOwnKey, ChangeLanguage, ChangeTheme, ImportDictionaries}
+var keys = []Key{UploadTexts, AIOwnKey, ChangeLanguage, ChangeTheme, ImportDictionaries, Social, DirectContact}
 
-// reserved names belong to features still to come (#142, #59,
-// #236); they are refused until their issue adds them. directContact
-// (#329) is the contact rule of safety.CanInteract; #236 ships it with the
-// first social route.
-var reserved = []Key{"publishDecks", "shareTexts", "shareJournal", "social", DirectContact}
-
-// DirectContact is the reserved key of the contact rule (#329): denied, a
-// member reaches and is reached by only the group admins of their groups
-// and server admins (safety.CanInteract).
-const DirectContact Key = "directContact"
+// reserved names belong to features still to come (#142, #59); they are
+// refused until their issue adds them.
+var reserved = []Key{"publishDecks", "shareTexts", "shareJournal"}
 
 // Keys returns the shipped keys in display order.
 func Keys() []Key { return slices.Clone(keys) }

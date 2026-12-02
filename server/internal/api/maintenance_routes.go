@@ -415,6 +415,19 @@ var maintenanceClasses = map[string]maintClass{
 	// Safety (#329): blocking someone, reporting harm and a server
 	// administrator's moderation never wait (like revoking a credential);
 	// unblocking, marking a warning seen and group admins' actions do.
+	"GET /api/friends":                                 mRead,
+	"PUT /api/friends/sharing":                         mWrite,
+	"GET /api/friends/candidates":                      mRead,
+	"POST /api/friend-requests":                        mWrite,
+	"POST /api/friend-requests/{id}/accept":            mWrite,
+	"DELETE /api/friend-requests/{id}":                 mWrite,
+	"DELETE /api/friends/{userId}":                     mWrite,
+	"PUT /api/friends/{userId}/mute":                   mWrite,
+	"POST /api/friends/{userId}/nudges":                mWrite,
+	"GET /api/friends/nudges":                          mRead,
+	"POST /api/friends/nudges/{id}/seen":               mWrite,
+	"PUT /api/friends/{userId}/goal":                   mWrite,
+	"DELETE /api/friends/{userId}/goal":                mWrite,
 	"GET /api/safety/blocks":                           mRead,
 	"POST /api/safety/blocks":                          mAllow, // protecting oneself never waits
 	"DELETE /api/safety/blocks/{userId}":               mWrite,
