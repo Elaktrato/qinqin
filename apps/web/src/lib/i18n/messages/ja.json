@@ -581,7 +581,6 @@
 	"admin.invites.error.revoke": "招待を取り消せませんでした。",
 	"admin.invites.expires": "有効期限",
 	"admin.invites.expiry.days": "{count, plural, other {#日}}",
-	"admin.invites.expiry.none": "期限なし",
 	"admin.invites.link": "招待リンク",
 	"admin.invites.never": "なし",
 	"admin.invites.newLink": "新しい招待リンク",

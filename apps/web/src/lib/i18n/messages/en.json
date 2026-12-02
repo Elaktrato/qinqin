@@ -581,7 +581,6 @@
 	"admin.invites.error.revoke": "Could not revoke the invite.",
 	"admin.invites.expires": "Expires",
 	"admin.invites.expiry.days": "{count, plural, one {# day} other {# days}}",
-	"admin.invites.expiry.none": "No expiry",
 	"admin.invites.link": "Invite link",
 	"admin.invites.never": "Never",
 	"admin.invites.newLink": "New invite link",

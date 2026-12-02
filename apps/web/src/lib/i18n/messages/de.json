@@ -581,7 +581,6 @@
 	"admin.invites.error.revoke": "Die Einladung ließ sich nicht widerrufen.",
 	"admin.invites.expires": "Läuft ab",
 	"admin.invites.expiry.days": "{count, plural, one {# Tag} other {# Tage}}",
-	"admin.invites.expiry.none": "Unbegrenzt gültig",
 	"admin.invites.link": "Einladungslink",
 	"admin.invites.never": "Nie",
 	"admin.invites.newLink": "Neuer Einladungslink",
