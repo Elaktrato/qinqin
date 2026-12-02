@@ -260,3 +260,35 @@ func TestApprovalModeSettings(t *testing.T) {
 		t.Errorf("anonymous queue list = %d", r.StatusCode)
 	}
 }
+
+// An approved sign-up is an active member of the groups the administrator
+// picked, so #319's permissions of those groups apply to it at once.
+func TestApprovedSignUpGetsItsGroupsPermissions(t *testing.T) {
+	ts, sqlDB := newLooseServer(t)
+	owner := registerUser(t, ts.URL, "owner", "")
+	res, _ := sqlDB.Exec(`INSERT INTO user_groups (name, name_norm, created_at, updated_at) VALUES ('Class', 'class', 't', 't')`)
+	gid, _ := res.LastInsertId()
+	if r := doJSON(t, "PUT", ts.URL, "/api/admin/groups/"+itoa64(gid)+"/permissions", owner,
+		map[string]any{"values": map[string]string{"uploadTexts": "deny"}}); r.StatusCode != 200 {
+		t.Fatalf("deny uploadTexts for the group = %d", r.StatusCode)
+	}
+	setAuthSetting(t, sqlDB, "registration", "approval")
+	if st, _ := regRaw(t, ts, "", map[string]any{"username": "pupil", "password": "secret-pass-pupil"}); st != 202 {
+		t.Fatalf("sign-up = %d", st)
+	}
+	var id int64
+	sqlDB.QueryRow(`SELECT id FROM registration_requests WHERE username = 'pupil'`).Scan(&id)
+	if r := doJSON(t, "POST", ts.URL, "/api/admin/registrations/"+itoa64(id)+"/approve", owner, map[string]any{"groupIds": []int64{gid}}); r.StatusCode != 201 {
+		t.Fatalf("approve = %d", r.StatusCode)
+	}
+	var mine struct {
+		Permissions map[string]struct {
+			Allowed bool   `json:"allowed"`
+			Reason  string `json:"reason"`
+		} `json:"permissions"`
+	}
+	decodeJSON(t, doJSON(t, "GET", ts.URL, "/api/account/permissions", login(t, ts.URL, "pupil"), nil), &mine)
+	if p := mine.Permissions["uploadTexts"]; p.Allowed || p.Reason != "denied" {
+		t.Errorf("the approved account's uploadTexts = %+v, want denied by its group", p)
+	}
+}
