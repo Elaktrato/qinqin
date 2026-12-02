@@ -3,8 +3,8 @@
 	// announcements too): a title, an optional text written by a person
 	// (shown as plain text, line breaks kept, never HTML), an optional detail
 	// line and optional actions. Presentational only: the caller owns the live
-	// region and decides when it shows. The tone is said by the words and a
-	// left rule, never by colour alone.
+	// region and decides when it shows. The tone is said by the words (a
+	// warning adds a bar at the start), never by colour alone.
 	import type { Snippet } from 'svelte';
 
 	interface Props {
@@ -30,11 +30,11 @@
 		padding: var(--space-2) var(--space-4);
 		background: var(--raised);
 		border-bottom: 1px solid var(--hair);
-		border-left: 4px solid var(--accent);
 		overflow-wrap: anywhere;
 	}
+	/* The semantic inline-start bar of a caution (the border lint's exemption). */
 	.notice-banner.warning {
-		border-left-color: var(--warn);
+		border-inline-start: 3px solid var(--warn);
 	}
 	p {
 		margin: 0;

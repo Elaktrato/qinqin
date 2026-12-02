@@ -51,6 +51,7 @@ export const FEATURE_FOLDERS = [
 	'goals',
 	'groups',
 	'lookups',
+	'maintenance',
 	'milestones',
 	'notebook',
 	'notes',
