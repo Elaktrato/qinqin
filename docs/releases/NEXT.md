@@ -43,6 +43,12 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   group and its group admins, never the member list; group admins never see anyone's study data. Every change is in
   the audit log; deleting an account ends its memberships; a personal backup lists your groups for information.
   Groups are the base for the permissions, defaults and classes that follow.
+- **Inactive accounts** (#341, Settings → Admin → Inactive accounts): an administrator can have accounts that are not
+  used for a long time warned by email, then disabled and/or deleted with all their data. Off by default; suggested: a
+  warning at 11 months, deletion at 12. A preview shows who would be affected before it can be switched on; every
+  step waits for the date the warning named; accounts that cannot be warned are only disabled, never deleted;
+  administrators, group admins and exempt accounts are never touched. Migration 088 starts keeping each account's last
+  activity (taken at the upgrade from sessions, tokens and synced rows).
 - **Announcements** (#320, Settings → Admin → Announcements, a group's page, the account menu's Announcements):
   administrators announce to everyone or to groups, group admins to their own group; a dismissible banner at the top
   of the app (important ones also on the sign-in page when they go to everyone), a start and end, optional
