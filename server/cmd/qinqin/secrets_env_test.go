@@ -54,7 +54,7 @@ func TestRotateSecretsReSealsMailAndTOTP(t *testing.T) {
 		return secretsFromEnv(func(k string) string { return m[k] })
 	}
 	old := get(b64seed(1), "")
-	u, _ := auth.CreateUser(ctx, sqlDB, "alice", "secret-pass-1", false)
+	u, _ := auth.CreateUser(ctx, sqlDB, "alice", "Secret-pass-1-1", false)
 
 	// sealed under the OLD secret
 	oldStore := &mail.Store{DB: sqlDB, Current: old.Current, Policy: netguard.GuardPolicy{AllowPrivate: true}}

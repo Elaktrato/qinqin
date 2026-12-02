@@ -92,7 +92,8 @@ Every error body is JSON `{"error": code, "message": "English sentence"}`. Branc
 | `not_found` | 404 | No such object (or it belongs to someone else), or no such API path. |
 | `username_taken` | 409 | The username exists (compared case-insensitively). |
 | `too_large` | 413 | Request body above the route's cap. |
-| `weak_password` | 422 | The new password breaks the policy (10-256 characters, not the username). message names the rule. |
+| `weak_password` | 422 | The new password breaks the policy (password-policy.json: length, a digit, both letter cases, a special character, not the username, not a common password when the administrator installed a list). rules lists every failed rule id; message names the first. |
+| `invalid_selection` | 422 | A bulk action (admin-bulk.json) without an action, a selection that is empty, longer than 1000 or repeats an id, a group without members, or two kinds of scope at once. |
 | `invalid_username` | 422 | The username breaks the policy (3-32 letters, digits, dot, underscore, hyphen; no @). message names the rule. |
 | `rate_limited` | 429 | Too many attempts; Retry-After carries the wait in whole seconds. Never retry automatically. On the AI routes: the hourly AI call limit is used up. |
 | `internal` | 500 | Unexpected server error; nothing was changed. |

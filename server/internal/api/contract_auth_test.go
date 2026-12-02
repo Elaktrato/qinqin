@@ -150,7 +150,7 @@ func TestAuthContractFixturesMatchTheServer(t *testing.T) {
 
 	login200 := func(user string, extra map[string]any) func() (int, any) {
 		return func() (int, any) {
-			b := map[string]any{"username": user, "password": "secret-pass-" + user}
+			b := map[string]any{"username": user, "password": "Secret-pass-1-" + user}
 			for k, v := range extra {
 				b[k] = v
 			}
@@ -174,10 +174,10 @@ func TestAuthContractFixturesMatchTheServer(t *testing.T) {
 			},
 			"restricted": func() (int, any) { return callJSON(t, ts, "GET", "/api/workspaces", pwc, nil) },
 			"wrong_password": func() (int, any) {
-				return callJSON(t, ts, "POST", "/api/account/password", alice, map[string]any{"currentPassword": "not-it-at-all", "newPassword": "a-new-long-password"})
+				return callJSON(t, ts, "POST", "/api/account/password", alice, map[string]any{"currentPassword": "not-it-at-all", "newPassword": "A-new-long-password1"})
 			},
 			"weak_password": func() (int, any) {
-				return callJSON(t, ts, "POST", "/api/account/password", alice, map[string]any{"currentPassword": "secret-pass-alice", "newPassword": "short"})
+				return callJSON(t, ts, "POST", "/api/account/password", alice, map[string]any{"currentPassword": "Secret-pass-1-alice", "newPassword": "short"})
 			},
 			"revoke_scope": func() (int, any) {
 				login(t, ts.URL, "alice")
@@ -185,7 +185,7 @@ func TestAuthContractFixturesMatchTheServer(t *testing.T) {
 				return callJSON(t, ts, "POST", "/api/account/sessions/revoke", alice, map[string]any{"scope": "others"})
 			},
 			"change_password": func() (int, any) {
-				return callJSON(t, ts, "POST", "/api/account/password", alice, map[string]any{"currentPassword": "secret-pass-alice", "newPassword": "a-new-long-password"})
+				return callJSON(t, ts, "POST", "/api/account/password", alice, map[string]any{"currentPassword": "Secret-pass-1-alice", "newPassword": "A-new-long-password1"})
 			},
 			"logout": func() (int, any) { return callJSON(t, ts, "POST", "/api/auth/logout", alice, nil) },
 		},

@@ -1,6 +1,7 @@
+import { DEFAULT_POLICY, failedRules } from '$lib/account/passwordRules';
 import { describe, expect, it } from 'vitest';
 import type { AdminUserDto } from '$lib/api/adminUsers';
-import { lastAdminReason, actionNeedsReauth, generateTempPassword, lastSeenLabel, userRows } from './usersView';
+import { lastAdminReason, actionNeedsReauth, generateTempPassword, lastSeenLabel, sampleChars, userRows } from './usersView';
 
 const u = (id: number, o: Partial<AdminUserDto> = {}): AdminUserDto => ({
 	id,
@@ -106,19 +107,32 @@ describe('lastSeenLabel', () => {
 });
 
 describe('generateTempPassword', () => {
-	it('returns 16 characters from the alphabet, no look-alikes', () => {
-		const pw = generateTempPassword();
-		expect(pw).toHaveLength(16);
-		expect(pw).toMatch(/^[A-HJ-NP-Za-km-z2-9]{16}$/);
+	it('returns four groups of four characters from the alphabet that meet the password policy', () => {
+		for (let i = 0; i < 50; i++) {
+			const pw = generateTempPassword();
+			expect(pw).toMatch(/^([A-HJ-NP-Za-km-z2-9]{4}-){3}[A-HJ-NP-Za-km-z2-9]{4}$/);
+			expect(failedRules(DEFAULT_POLICY, 'someone', pw)).toEqual([]);
+		}
 	});
 	it('maps bytes with rejection sampling', () => {
 		// 255 and 228 are rejected (limit 228 = 4 x 57); 0 -> 'A', 1 -> 'B'
 		const bytes = [255, 228, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1];
-		const pw = generateTempPassword(16, (b) => {
+		const pw = sampleChars(16, (b) => {
 			b.set(bytes.slice(0, b.length));
 			return b;
 		});
 		expect(pw).toBe('ABABABABABABABAB');
+	});
+	it('draws again until every character class is there', () => {
+		const rounds = [[0, 1], [0, 30, 56]]; // 'AB…' lacks a digit and a lowercase letter; 'A', 'b'…, '9'
+		let call = 0;
+		const pw = generateTempPassword((b) => {
+			const r = rounds[Math.min(call++, rounds.length - 1)];
+			for (let i = 0; i < b.length; i++) b[i] = r[i % r.length];
+			return b;
+		});
+		expect(call).toBeGreaterThan(1);
+		expect(failedRules(DEFAULT_POLICY, 'someone', pw)).toEqual([]);
 	});
 });
 

@@ -337,7 +337,7 @@ func (w *authzWorld) seedGroups(t *testing.T) {
 		t.Helper()
 		body := map[string]any{"role": role}
 		if role == "groupAdmin" {
-			body["currentPassword"] = "secret-pass-root"
+			body["currentPassword"] = "Secret-pass-1-root"
 		}
 		r := doJSON(t, http.MethodPut, w.url, "/api/admin/groups/"+g+"/members/"+strconv.FormatInt(user, 10), w.admin, body)
 		if r.StatusCode != 201 && r.StatusCode != 200 {
@@ -410,10 +410,10 @@ var authzProbes = map[string][]authzProbe{
 	"DELETE /api/account/sessions/{id}":                            {{path: "/api/account/sessions/{sess}"}},
 	"DELETE /api/account/tokens/{id}":                              {{path: "/api/account/tokens/{tok}"}},
 	"PATCH /api/account/passkeys/{id}":                             {{path: "/api/account/passkeys/{pk}", body: `{"name":"stolen"}`}},
-	"DELETE /api/account/passkeys/{id}":                            {{path: "/api/account/passkeys/{pk}", body: `{"password":"secret-pass-alice"}`}},
+	"DELETE /api/account/passkeys/{id}":                            {{path: "/api/account/passkeys/{pk}", body: `{"password":"Secret-pass-1-alice"}`}},
 	"GET /api/account/restore/{token}":                             {{path: "/api/account/restore/{restore}"}},
 	"DELETE /api/account/restore/{token}":                          {{path: "/api/account/restore/{restore}"}},
-	"POST /api/account/restore/{token}":                            {{path: "/api/account/restore/{restore}", body: `{"confirm":"alice","password":"secret-pass-alice","unresolved":"drop"}`}},
+	"POST /api/account/restore/{token}":                            {{path: "/api/account/restore/{restore}", body: `{"confirm":"alice","password":"Secret-pass-1-alice","unresolved":"drop"}`}},
 	"DELETE /api/push/subscriptions/{id}":                          {{path: "/api/push/subscriptions/{sub}"}},
 	"PUT /api/workspaces/{id}":                                     {{path: "/api/workspaces/{wsB}", body: `{"name":"taken"}`}},
 	"DELETE /api/workspaces/{id}":                                  {{path: "/api/workspaces/{wsB}"}},
@@ -474,7 +474,7 @@ var authzProbes = map[string][]authzProbe{
 	"DELETE /api/library/books/{id}/highlights/{hid}": {{path: "/api/library/books/{book}/highlights/{hl}"}},
 
 	// Workspace routes: bob's workspace, in the query or the body.
-	"POST /api/account/tokens": {{path: "/api/account/tokens", body: `{"name":"taken","scope":"read","expiresInDays":1,"workspaceId":{wsB},"currentPassword":"secret-pass-alice"}`}},
+	"POST /api/account/tokens": {{path: "/api/account/tokens", body: `{"name":"taken","scope":"read","expiresInDays":1,"workspaceId":{wsB},"currentPassword":"Secret-pass-1-alice"}`}},
 	"PUT /api/reminders/facts": {{path: "/api/reminders/facts", body: `{"workspace":{wsB},"dueNow":1,"dueBuckets":[],"goal":{},"streak":{},"vacation":[]}`}},
 	// bob's cards in alice's own workspace are none of hers: 422, as for unknown ids.
 	"POST /api/export/cards":                    {{path: "/api/export/cards", body: `{"workspaceId":{wsB},"format":"csv","cards":[{"id":"c1"}]}`}, {path: "/api/export/cards", body: `{"workspaceId":{wsA},"format":"csv","cards":[{"id":"c1"}]}`, want: 422}},

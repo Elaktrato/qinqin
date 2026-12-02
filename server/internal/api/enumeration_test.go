@@ -83,7 +83,7 @@ func typeName(v any) string {
 func TestRegistrationDoesNotTellWhetherAnAddressHasAnAccount(t *testing.T) {
 	e := enumEnv(t)
 	reg := func(name, email string) (int, []byte) {
-		return regRaw(t, e.ts, "", map[string]any{"username": name, "password": "long-enough-pw", "email": email})
+		return regRaw(t, e.ts, "", map[string]any{"username": name, "password": "Long-enough-pw1", "email": email})
 	}
 	stFree, free := reg("probe1", "nobody@example.org")
 	stTaken, taken := reg("probe2", "Alice@Example.org")
@@ -110,8 +110,8 @@ func TestEmailChangeDoesNotTellWhetherAnAddressHasAnAccount(t *testing.T) {
 		r := doJSON(t, "PUT", e.ts.URL, "/api/account/email", tok, map[string]any{"email": email, "currentPassword": pw})
 		return r.StatusCode, []byte(readBody(t, r.Body))
 	}
-	stFree, free := put(carl, "secret-pass-carla", "carla@example.org")
-	stTaken, taken := put(bob, "secret-pass-bobby", "ALICE@example.org")
+	stFree, free := put(carl, "Secret-pass-1-carla", "carla@example.org")
+	stTaken, taken := put(bob, "Secret-pass-1-bobby", "ALICE@example.org")
 	if stFree != 200 || stTaken != stFree || answerShape(t, taken) != answerShape(t, free) {
 		t.Fatalf("a used address = %d %s, a free one = %d %s: the answers differ", stTaken, taken, stFree, free)
 	}
@@ -151,7 +151,7 @@ func TestTheFirstToVerifyASharedAddressOwnsIt(t *testing.T) {
 	e := enumEnv(t)
 	bob := registerUser(t, e.ts.URL, "bobby", e.owner)
 	carl := registerUser(t, e.ts.URL, "carla", e.owner)
-	for _, u := range []struct{ tok, pw string }{{bob, "secret-pass-bobby"}, {carl, "secret-pass-carla"}} {
+	for _, u := range []struct{ tok, pw string }{{bob, "Secret-pass-1-bobby"}, {carl, "Secret-pass-1-carla"}} {
 		if r := doJSON(t, "PUT", e.ts.URL, "/api/account/email", u.tok, map[string]any{"email": "shared@example.org", "currentPassword": u.pw}); r.StatusCode != 200 {
 			t.Fatalf("set = %d", r.StatusCode)
 		}
@@ -185,7 +185,7 @@ func TestTheFirstToVerifyASharedAddressOwnsIt(t *testing.T) {
 // never to another account that only typed it in.
 func TestResetMailGoesToTheVerifiedHolderOnly(t *testing.T) {
 	e := enumEnv(t)
-	if st, _ := regRaw(t, e.ts, "", map[string]any{"username": "mallory", "password": "long-enough-pw", "email": "alice@example.org"}); st != 201 {
+	if st, _ := regRaw(t, e.ts, "", map[string]any{"username": "mallory", "password": "Long-enough-pw1", "email": "alice@example.org"}); st != 201 {
 		t.Fatalf("register = %d", st)
 	}
 	r := doJSON(t, "POST", e.ts.URL, "/api/auth/reset-request", "", map[string]any{"login": "alice@example.org"})

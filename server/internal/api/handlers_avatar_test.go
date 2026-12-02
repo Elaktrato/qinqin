@@ -385,7 +385,7 @@ func TestAccountDeletionRemovesThePicture(t *testing.T) {
 	if preview.Avatar != 1 {
 		t.Fatalf("the deletion preview counts %d pictures, want 1", preview.Avatar)
 	}
-	if r := doJSON(t, http.MethodDelete, e.url, "/api/account", e.bob, map[string]string{"password": "secret-pass-bobby", "confirm": "bobby"}); r.StatusCode != http.StatusNoContent {
+	if r := doJSON(t, http.MethodDelete, e.url, "/api/account", e.bob, map[string]string{"password": "Secret-pass-1-bobby", "confirm": "bobby"}); r.StatusCode != http.StatusNoContent {
 		t.Fatalf("delete account: %d %s", r.StatusCode, body(t, r))
 	}
 	if r := doJSON(t, http.MethodGet, e.url, bobURL, e.root, nil); r.StatusCode != http.StatusNotFound {
@@ -406,7 +406,7 @@ func TestAvatarUploadRacingAnAccountDeletionStoresNothing(t *testing.T) {
 				path := "/api/admin/users/" + strconv.FormatInt(e.bobID, 10)
 				var r *http.Response
 				if gone == "deleted" {
-					r = doJSON(t, http.MethodDelete, e.url, path, e.root, map[string]string{"currentPassword": "secret-pass-root", "confirm": "bobby"})
+					r = doJSON(t, http.MethodDelete, e.url, path, e.root, map[string]string{"currentPassword": "Secret-pass-1-root", "confirm": "bobby"})
 				} else {
 					r = doJSON(t, http.MethodPatch, e.url, path, e.root, map[string]any{"disabled": true})
 				}

@@ -4,6 +4,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Upgrading
 
+- **New passwords follow a password policy** (#316): at least 12 characters with a number, an uppercase and a
+  lowercase letter and a special character, not the username and, when a list is installed, not a common password. Existing passwords keep
+  working; an administrator can require new ones (Settings → Admin → Security). `QINQIN_BOOTSTRAP_PASSWORD`,
+  `qinqin adduser` and `qinqin recover` follow it too. Migration 080 adds the two policy settings.
+
 - Sessions now end 365 days after sign-in (#325): anyone who signed in more than a year ago signs in again once after
   the upgrade. Migration 076 changes the address index only (every stored address is kept).
 - The server now creates its files for its own user only, and at start removes group and other access from the data
@@ -26,6 +31,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## New
 
+- **Password policy and incident tools** (#316, Settings → Admin → Security): the sign-up, reset and change forms tick
+  each password rule as it is met; the administrator raises the minimum length and may set a maximum age (off by
+  default). **Sign everyone out**, and **Act on selected** in the user list: require new passwords at the next
+  sign-in and/or sign people out on every device, with or without their access tokens, with an optional email to
+  them. Re-authenticated with password plus second step or a passkey, rate-limited and audited.
 - **Groups with group admins** (#313, Settings → Admin → Groups, `/groups`): server administrators make groups (a
   family, a class, a team), add members and name one or more group admins, a role below the administrators. Group
   admins invite people by username (they accept or decline) or with invite links, remove members and can lock leaving

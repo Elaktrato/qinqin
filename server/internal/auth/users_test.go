@@ -21,7 +21,7 @@ func usersFixture(t *testing.T) (*sql.DB, *auth.Users) {
 
 func mkUser(t *testing.T, sqlDB *sql.DB, name string, admin bool) int64 {
 	t.Helper()
-	u, err := auth.CreateUser(context.Background(), sqlDB, name, "secret-pass-1", admin)
+	u, err := auth.CreateUser(context.Background(), sqlDB, name, "Secret-pass-1-1", admin)
 	if err != nil {
 		t.Fatal(err)
 	}

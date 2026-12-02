@@ -15,7 +15,8 @@
 		revokeUserSessions,
 		type AdminUserDto
 	} from '$lib/api/adminUsers';
-	import { passwordHint } from '$lib/account/passwordRules';
+	import { DEFAULT_POLICY, type PasswordPolicy } from '$lib/account/passwordRules';
+	import PasswordRules from '$lib/account/PasswordRules.svelte';
 	import { removeUserAvatar } from '$lib/api/avatar';
 	import Avatar from '$lib/frame/Avatar.svelte';
 	import DeleteUserDialog from './DeleteUserDialog.svelte';
@@ -23,6 +24,9 @@
 	import UserGroupsDialog from './UserGroupsDialog.svelte';
 	import { resetNotice, type MfaFactors } from './mfaResetView';
 	import ReauthFields from './ReauthFields.svelte';
+	import BulkActionsDialog from './BulkActionsDialog.svelte';
+	import { doneText } from './bulkView';
+	import type { BulkResult } from '$lib/api/adminUsers';
 	import { reauthBody, reauthError, reauthFocus, reauthNeedsCode, reauthReady, type Reauth } from './reauth';
 	import { actionNeedsReauth, generateTempPassword, userRows, type UserActionId } from './usersView';
 	import { Button, Chip, Field, IconButton, Panel, Section } from '$lib/ui';
@@ -35,6 +39,7 @@
 	let notice = $state('');
 	let busy = $state(false);
 	let emailPolicy = $state<AuthOptions['emailPolicy']>('off');
+	let policy = $state<PasswordPolicy>(DEFAULT_POLICY);
 
 	let username = $state('');
 	let password = $state('');
@@ -67,6 +72,27 @@
 
 	const rows = $derived(userRows(users, app.auth.user?.id ?? 0, new Date()));
 
+	// The selection for a bulk action (#316): ids of listed people.
+	let selected = $state<number[]>([]);
+	let bulkOpen = $state(false);
+	let bulkOpener = $state<HTMLElement>();
+	const allSelected = $derived(rows.length > 0 && rows.every((r) => selected.includes(r.id)));
+
+	function toggle(id: number, on: boolean): void {
+		selected = on ? [...new Set([...selected, id])] : selected.filter((s) => s !== id);
+	}
+
+	async function closeBulk(result: BulkResult | null): Promise<void> {
+		bulkOpen = false;
+		if (result) {
+			notice = doneText(result);
+			selected = [];
+			await load();
+		}
+		await tick();
+		bulkOpener?.focus();
+	}
+
 	const message = errorText;
 	const emailRequired = $derived(emailPolicy === 'required');
 
@@ -92,6 +118,7 @@
 	async function load(): Promise<void> {
 		try {
 			users = await listUsers();
+			selected = selected.filter((id) => users.some((u) => u.id === id));
 			error = '';
 		} catch (err) {
 			error = message(err, t('admin.users.error.load'));
@@ -103,7 +130,7 @@
 	onMount(() => {
 		void load();
 		getAuthOptions().then(
-			(o) => (emailPolicy = o.emailPolicy),
+			(o) => ((emailPolicy = o.emailPolicy), (policy = o.passwordPolicy ?? DEFAULT_POLICY)),
 			() => undefined
 		);
 	});
@@ -317,12 +344,27 @@
 		</Panel>
 	{/if}
 
+	{#if loaded && selected.length > 0}
+		<Button bind:element={bulkOpener} tone="danger" disabled={busy} onclick={() => (bulkOpen = true)}
+			>{t('admin.bulk.selected.open', { count: selected.length })}</Button
+		>
+	{/if}
+	{#if bulkOpen}<BulkActionsDialog scope={{ userIds: selected }} onclose={closeBulk} />{/if}
+
 	{#if loaded}
 		<!-- svelte-ignore a11y_no_noninteractive_tabindex (a scrolling region is keyboard reachable, WCAG 2.1.1) -->
 		<div class="ui-table-scroll" tabindex="0" role="region" aria-label={t('admin.users.title')}>
 			<table class="ui-table" aria-label={t('admin.users.title')}>
 				<thead>
 					<tr>
+						<th scope="col" class="pick">
+							<input
+								type="checkbox"
+								aria-label={t('admin.users.selectAll')}
+								checked={allSelected}
+								onchange={(e) => (selected = e.currentTarget.checked ? rows.map((r) => r.id) : [])}
+							/>
+						</th>
 						<th scope="col">{t('admin.users.col.username')}</th>
 						{#if emailPolicy !== 'off'}<th scope="col">{t('admin.users.col.email')}</th>{/if}
 						<th scope="col">{t('admin.users.col.role')}</th>
@@ -334,6 +376,14 @@
 				<tbody>
 					{#each rows as row (row.id)}
 						<tr>
+							<td class="pick">
+								<input
+									type="checkbox"
+									aria-label={t('admin.users.select', { name: row.username })}
+									checked={selected.includes(row.id)}
+									onchange={(e) => toggle(row.id, e.currentTarget.checked)}
+								/>
+							</td>
 							<th scope="row"><span class="who"><Avatar name={row.username} src={row.avatarUrl} />{row.username}</span>{#if row.self} <Chip>{t('admin.users.you')}</Chip>{/if}</th>
 							{#if emailPolicy !== 'off'}<td>{row.email}</td>{/if}
 							<td>{row.role}</td>
@@ -377,7 +427,7 @@
 			/>
 			<Button onclick={() => (password = generateTempPassword())}>{t('admin.users.create.generate')}</Button>
 		</div>
-		<p class="hint" id="admin-user-pw-rules">{passwordHint()}</p>
+		<PasswordRules id="admin-user-pw-rules" {password} {username} {policy} />
 		{#if emailPolicy !== 'off'}
 			<Field
 				label={emailRequired ? t('admin.users.create.email') : t('admin.users.create.emailOptional')}
@@ -425,6 +475,11 @@
 {/if}
 
 <style>
+	.pick input {
+		inline-size: 1.25rem;
+		block-size: 1.25rem;
+	}
+
 	.who {
 		display: inline-flex;
 		align-items: center;

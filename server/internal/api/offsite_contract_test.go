@@ -42,9 +42,9 @@ func TestOffsiteAnswerMatchesTheContract(t *testing.T) {
 	}
 	e := newOffsiteEnv(t)
 	const pass = "a passphrase for the contract"
-	doJSON(t, "POST", e.ts.URL, "/api/admin/offsite-backup/key", e.owner, map[string]any{"passphrase": pass, "currentPassword": "secret-pass-owner"})
+	doJSON(t, "POST", e.ts.URL, "/api/admin/offsite-backup/key", e.owner, map[string]any{"passphrase": pass, "currentPassword": "Secret-pass-1-owner"})
 	doJSON(t, "PUT", e.ts.URL, "/api/admin/offsite-backup", e.owner, map[string]any{"enabled": true, "target": "local", "frequency": "daily", "time": "03:00",
-		"timeZone": "UTC", "keep": 7, "currentPassword": "secret-pass-owner"})
+		"timeZone": "UTC", "keep": 7, "currentPassword": "Secret-pass-1-owner"})
 	doJSON(t, "POST", e.ts.URL, "/api/admin/offsite-backup/run", e.owner, nil)
 	e.wait(t)
 	doJSON(t, "POST", e.ts.URL, "/api/admin/offsite-backup/restore-test", e.owner, map[string]any{"passphrase": "wrong passphrase here"})

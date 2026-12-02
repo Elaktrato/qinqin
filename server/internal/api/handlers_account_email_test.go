@@ -12,7 +12,7 @@ func TestAccountEmailFollowsThePolicy(t *testing.T) {
 		decodeJSON(t, r, &e)
 		return r.StatusCode, e
 	}
-	pw := "secret-pass-bobby"
+	pw := "Secret-pass-1-bobby"
 	// off: an address is refused
 	if st, e := put(bob, map[string]any{"email": "b@example.org", "currentPassword": pw}); st != 422 || e.Error != "email_disabled" {
 		t.Errorf("off = %d %s", st, e.Error)
@@ -33,7 +33,7 @@ func TestAccountEmailFollowsThePolicy(t *testing.T) {
 		t.Errorf("me = %+v, want the address, unverified", me)
 	}
 	// someone else's address is not told (#325): it is stored unverified
-	if st, e := put(owner, map[string]any{"email": "B@Example.org", "currentPassword": "secret-pass-owner"}); st != 200 {
+	if st, e := put(owner, map[string]any{"email": "B@Example.org", "currentPassword": "Secret-pass-1-owner"}); st != 200 {
 		t.Errorf("in use elsewhere = %d %s, want 200", st, e.Error)
 	}
 	// probing: a wrong or missing password never reveals a taken address

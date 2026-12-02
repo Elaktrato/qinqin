@@ -156,14 +156,8 @@ export function userRows(users: readonly AdminUserDto[], selfId: number, now: Da
 // No look-alike characters (0/O, 1/l/I) so the password survives being read out.
 const ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789';
 
-/**
- * generateTempPassword returns `length` characters from a 57-character alphabet
- * using unbiased rejection sampling over `crypto.getRandomValues`.
- */
-export function generateTempPassword(
-	length = 16,
-	fill: (bytes: Uint8Array) => Uint8Array = (b) => crypto.getRandomValues(b)
-): string {
+/** sampleChars returns `length` characters of the alphabet by unbiased rejection sampling over `fill`. */
+export function sampleChars(length: number, fill: (bytes: Uint8Array) => Uint8Array = (b) => crypto.getRandomValues(b)): string {
 	const limit = 256 - (256 % ALPHABET.length);
 	let out = '';
 	while (out.length < length) {
@@ -172,4 +166,15 @@ export function generateTempPassword(
 		}
 	}
 	return out;
+}
+
+/**
+ * generateTempPassword returns four groups of four alphabet characters joined by hyphens (the special character
+ * of the password policy, #316), drawn again until it has a digit and both letter cases.
+ */
+export function generateTempPassword(fill?: (bytes: Uint8Array) => Uint8Array): string {
+	for (;;) {
+		const s = sampleChars(16, fill);
+		if (/[2-9]/.test(s) && /[A-Z]/.test(s) && /[a-z]/.test(s)) return s.match(/.{4}/g)!.join('-');
+	}
 }

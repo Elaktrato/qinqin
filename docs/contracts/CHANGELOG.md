@@ -5,6 +5,25 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #316 — a password policy, bulk password resets and sign everyone out (contract 93)
+
+- **New fixture `auth/password-policy.json`** (README "Password and username policy"): new passwords need at least
+  `minLength` characters (12 by default, the administrator may raise it up to 128), a digit, an uppercase and a
+  lowercase letter and a special character, not the username and, when the administrator installed a list
+  (`QINQIN_COMMON_PASSWORDS_FILE`; none is bundled), not a common password. Go and web decode it; the web shows each
+  rule as met before submit (`notCommon` is server-only, and `passwordPolicy.notCommon` is false without a list).
+- **Changed answers:** `GET /api/auth/options` gains `passwordPolicy` and `passwordMinLength` is 12;
+  `422 weak_password` gains `rules` (every failed rule id); `GET|PATCH /api/admin/settings/auth` gain
+  `passwordMinLength`, `passwordMaxAgeDays` and the read-only `commonPasswords {installed, entries}` (lowering them needs re-authentication, `admin-reauth.json`); a sign-in
+  past the maximum age answers `password_change_required`.
+- **New routes** `POST /api/admin/users/bulk/preview` and `POST /api/admin/users/bulk` (administrators, never an
+  access token, never cached offline), fixture `auth/admin-bulk.json`: require a password change at the next
+  sign-in and/or sign out every account, a selection or a group's active members (#313), with or without access tokens, with notification mails;
+  re-authentication with a passkey confirmation or the password plus the second step. New error code
+  `invalid_selection`.
+- **Sign everyone else out** with two-step enforcement (`signOutOthers`) now also ends pending sign-ins and reset
+  links.
+
 ## #319 — permissions per group (contract 92)
 
 - **New contract `group-permissions/`**: the keys and every route each gates (`keys.json`), the rule for several

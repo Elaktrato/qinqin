@@ -42,8 +42,8 @@ func TestTokenLifetimeDefaultsTo90Days(t *testing.T) {
 	ts, _ := newTokenServer(t)
 	alice := registerUser(t, ts.URL, "alice", "")
 	for _, b := range []map[string]any{
-		{"name": "absent", "scope": "read", "workspaceId": nil, "currentPassword": "secret-pass-alice"},
-		{"name": "null", "scope": "read", "workspaceId": nil, "expiresInDays": nil, "currentPassword": "secret-pass-alice"},
+		{"name": "absent", "scope": "read", "workspaceId": nil, "currentPassword": "Secret-pass-1-alice"},
+		{"name": "null", "scope": "read", "workspaceId": nil, "expiresInDays": nil, "currentPassword": "Secret-pass-1-alice"},
 	} {
 		st, c, e, _ := createTok(t, ts.URL, alice, b)
 		if st != 201 {
@@ -63,14 +63,14 @@ func TestTokenLifetimePolicy(t *testing.T) {
 	captureLog(t)
 	ts, _ := newPolicyServer(t, api.WithTokenPolicy(auth.TokenPolicy{DefaultDays: 30, MaxDays: 60}))
 	alice := registerUser(t, ts.URL, "alice", "")
-	st, c, e, _ := createTok(t, ts.URL, alice, map[string]any{"name": "n", "scope": "read", "workspaceId": nil, "currentPassword": "secret-pass-alice"})
+	st, c, e, _ := createTok(t, ts.URL, alice, map[string]any{"name": "n", "scope": "read", "workspaceId": nil, "currentPassword": "Secret-pass-1-alice"})
 	if st != 201 || tokenDays(t, c.AccessToken) != 30 {
 		t.Fatalf("default: %d %+v %+v", st, c.AccessToken, e)
 	}
-	if st, _, e, _ := createTok(t, ts.URL, alice, tokenBody("n", "read", 61, nil, "secret-pass-alice")); st != 422 || e.Message != "The expiry must be 1 to 60 days." {
+	if st, _, e, _ := createTok(t, ts.URL, alice, tokenBody("n", "read", 61, nil, "Secret-pass-1-alice")); st != 422 || e.Message != "The expiry must be 1 to 60 days." {
 		t.Errorf("61 days: %d %+v", st, e)
 	}
-	if st, c, e, _ := createTok(t, ts.URL, alice, tokenBody("n", "read", 60, nil, "secret-pass-alice")); st != 201 || tokenDays(t, c.AccessToken) != 60 {
+	if st, c, e, _ := createTok(t, ts.URL, alice, tokenBody("n", "read", 60, nil, "Secret-pass-1-alice")); st != 201 || tokenDays(t, c.AccessToken) != 60 {
 		t.Errorf("60 days: %d %+v", st, e)
 	}
 	if d, m := tokenLifetime(t, ts.URL, alice); d != 30 || m != 60 {

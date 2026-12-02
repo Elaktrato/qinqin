@@ -9,7 +9,8 @@
 	import { resetRequest } from '$lib/api/mfa';
 	import { readFragment } from '$lib/account/fragment';
 	import { hasSession, stepFor } from '$lib/account/loginFlow';
-	import { confirmProblem, passwordHint, passwordProblem } from '$lib/account/passwordRules';
+	import { DEFAULT_POLICY, confirmProblem, loadPasswordPolicy, passwordProblem, type PasswordPolicy } from '$lib/account/passwordRules';
+	import PasswordRules from '$lib/account/PasswordRules.svelte';
 	import { Button, Field } from '$lib/ui';
 	import { useApp } from '$lib/context/context';
 	const app = useApp();
@@ -26,8 +27,10 @@
 	let login = $state('');
 	let requested = $state(false);
 	let passwordChanged = $state(false);
+	let policy = $state<PasswordPolicy>(DEFAULT_POLICY);
 
 	onMount(async () => {
+		void loadPasswordPolicy().then((p) => (policy = p));
 		const read = readFragment(location.hash, 't', location.pathname + location.search);
 		if (read.value) {
 			history.replaceState(null, '', read.cleaned);
@@ -66,7 +69,7 @@
 	async function submit(event: SubmitEvent) {
 		event.preventDefault();
 		if (busy) return;
-		error = passwordProblem(username, password) ?? confirmProblem(password, confirm) ?? '';
+		error = passwordProblem(username, password, policy) ?? confirmProblem(password, confirm) ?? '';
 		if (error) return;
 		busy = true;
 		try {
@@ -112,10 +115,11 @@
 				label={t('auth.reset.newPassword')}
 				type="password"
 				autocomplete="new-password"
-				hint={passwordHint()}
+				aria-describedby="reset-password-rules"
 				bind:value={password}
 				required
 			/>
+			<PasswordRules id="reset-password-rules" {password} {username} {policy} />
 			<Field
 				label={t('auth.reset.repeat')}
 				type="password"

@@ -224,7 +224,7 @@ func TestKeyedFormBackupRestoresIntoTypedRows(t *testing.T) {
 	if _, st := e.status(t, alice, rt); st.Status != "ready" {
 		t.Fatalf("stage: %+v %+v", st, st.Error)
 	}
-	if c, eb := e.apply(t, alice, rt, map[string]any{"confirm": "alice", "password": "secret-pass-alice"}); c != 202 {
+	if c, eb := e.apply(t, alice, rt, map[string]any{"confirm": "alice", "password": "Secret-pass-1-alice"}); c != 202 {
 		t.Fatalf("apply = %d %+v", c, eb)
 	}
 	e.wait(t)
