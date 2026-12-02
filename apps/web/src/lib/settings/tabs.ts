@@ -98,6 +98,7 @@ export const ADMIN_SECTION_LABELS: Readonly<Record<AdminSection, string>> = {
 	},
 	get inactivity() {
 		return t('settings.admin.inactivity');
+	},
 	get signin() {
 		return t('settings.admin.signin');
 	},
