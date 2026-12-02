@@ -29,7 +29,8 @@
     "POST /api/translation/exercises/{id}/followups/ask"
    ],
    "parts": [
-    "every call to the AI provider (POST /api/journal/transcribe with engine ai included) answers 403 permission_denied"
+    "every call to the AI provider (POST /api/journal/transcribe with engine ai included) answers 403 permission_denied",
+    "GET /api/ai/status and the journal capabilities report available false with reason permission_denied"
    ]
   },
   {
@@ -43,8 +44,9 @@
    "default": true,
    "routes": [],
    "parts": [
-    "PUT /api/rows/appearance and DELETE /api/rows/appearance answer 403 permission_denied",
-    "POST /api/sync/push: an appearance row is refused alone and counted in dataRefused"
+    "PUT /api/rows/appearance that changes the theme choice (themes/README.md: mode, a slot's theme or accent, parsed by the appearance rules) answers 403 permission_denied; the reading and accessibility settings in the row stay free",
+    "DELETE /api/rows/appearance answers 403 permission_denied",
+    "POST /api/sync/push: an appearance row that changes the theme choice, or deletes the row, is refused alone and counted in dataRefused"
    ]
   }
  ],

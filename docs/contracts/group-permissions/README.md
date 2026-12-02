@@ -13,9 +13,9 @@ and the web), `api.json` (the answers).
 | key | what it gates |
 |---|---|
 | `uploadTexts` | uploading books and importing one's own texts (file, paste, subtitles, URL): `POST /api/library/upload`, `POST /api/library/import`. Imports from the curated sources and the graded library are not gated. |
-| `aiOwnKey` | the AI features with one's own key: saving, testing and choosing a key, AI voices, example sentences, sentence translation, journal review, suggestions, conversations, follow-up questions, AI prompts and the translation review. Also every call to the AI provider from any route (the photo transcription's AI engine included). Deleting a stored key and reading the AI status stay allowed. |
+| `aiOwnKey` | the AI features with one's own key: saving, testing and choosing a key, AI voices, example sentences, sentence translation, journal review, suggestions, conversations, follow-up questions, AI prompts and the translation review. Also every call to the AI provider from any route (the photo transcription's AI engine included). Deleting a stored key and reading the AI status stay allowed; the status (and the journal capabilities) then say `available: false`, `reason: "permission_denied"`, so every page that reads it hides its AI controls. |
 | `changeLanguage` | changing one's interface language: `PUT /api/me/interface-language`, and a workspace's `interfaceLanguage` changed through `PUT /api/workspaces/{id}` (other settings still save). |
-| `changeTheme` | changing one's theme: the user-global keyed row `appearance` (`PUT|DELETE /api/rows/appearance`; in `POST /api/sync/push` the row is refused alone and counted in `dataRefused`, the rest of the push applies). |
+| `changeTheme` | changing one's theme: the **theme choice** of the user-global keyed row `appearance` (`themes/README.md`: `mode` and each slot's `theme` and `accent`, compared after the appearance parse rules). `PUT /api/rows/appearance` that changes it answers 403; `DELETE` is refused; in `POST /api/sync/push` such a row (or a deletion) is refused alone and counted in `dataRefused`, the rest of the push applies. The reading and accessibility settings in the same row (sizes, spacing, fonts, contrast, the reading ruler) stay free. |
 
 Denying `changeLanguage` or `changeTheme` keeps the person's current choice; fixing it to a group's value is #314
 (defaults).

@@ -15,6 +15,7 @@ import (
 	"unicode"
 
 	"qinqin/internal/ai"
+	"qinqin/internal/permissions"
 )
 
 const maxAIKeyBody = 4 << 10
@@ -159,12 +160,30 @@ func (s *server) handleAIStatus(w http.ResponseWriter, r *http.Request) {
 	if u == nil {
 		return
 	}
-	st, err := s.ai.Status(r.Context(), u.ID)
+	st, err := s.aiStatus(r.Context(), u.ID)
 	if err != nil {
 		writeInternal(w, r)
 		return
 	}
 	writeJSON(w, http.StatusOK, st)
+}
+
+// aiStatus is the caller's AI status. #319: without aiOwnKey nothing AI is
+// available, whatever is stored (reason permission_denied), so every page
+// that reads the status hides its AI controls.
+func (s *server) aiStatus(ctx context.Context, userID int64) (ai.Status, error) {
+	st, err := s.ai.Status(ctx, userID)
+	if err != nil {
+		return st, err
+	}
+	d, err := permissions.AllowedUser(ctx, s.db, userID, permissions.AIOwnKey)
+	if err != nil {
+		return st, err
+	}
+	if !d.Allowed {
+		st.Available, st.Reason = false, "permission_denied"
+	}
+	return st, nil
 }
 
 // providerOut is a provider as the API lists it. Built-in base URLs are never
@@ -397,7 +416,7 @@ func (s *server) handleSetActiveAI(w http.ResponseWriter, r *http.Request) {
 }
 
 func (s *server) writeAIStatus(w http.ResponseWriter, r *http.Request, userID int64) {
-	st, err := s.ai.Status(r.Context(), userID)
+	st, err := s.aiStatus(r.Context(), userID)
 	if err != nil {
 		writeInternal(w, r)
 		return

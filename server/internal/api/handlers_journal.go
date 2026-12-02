@@ -269,7 +269,7 @@ func (s *server) handleJournalCapabilities(w http.ResponseWriter, r *http.Reques
 	if !ok {
 		return
 	}
-	st, err := s.ai.Status(r.Context(), u.ID)
+	st, err := s.aiStatus(r.Context(), u.ID)
 	if err != nil {
 		writeInternal(w, r)
 		return

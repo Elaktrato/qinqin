@@ -33,7 +33,7 @@ Shipped now, each enforced on every route that does the thing:
 | `uploadTexts` | upload books and import own texts (file, paste, URL) | `POST /api/library/upload`, `POST /api/library/import` |
 | `aiOwnKey` | AI features with the user's own key | the key and selection routes, speech, examples, sentence translation, journal review, suggestions, conversations, follow-ups, AI prompts and the translation review; and inside `runAI` and `SpeakerFor` (every AI call, the photo transcription's AI engine included) |
 | `changeLanguage` | change the own interface language | `PUT /api/me/interface-language`; a workspace's `interfaceLanguage` changed through `PUT /api/workspaces/{id}` |
-| `changeTheme` | change the own theme | `PUT|DELETE /api/rows/appearance`; an `appearance` row in `POST /api/sync/push` (refused alone, counted in `dataRefused`) |
+| `changeTheme` | change the own theme | the theme choice of the `appearance` row: `PUT /api/rows/appearance` that changes it, `DELETE`, and such a row in `POST /api/sync/push` (refused alone, counted in `dataRefused`) |
 
 Reserved (named now, added with their feature and a contract bump; the server refuses them until then):
 `importDictionaries` (#318 personal dictionaries), `publishDecks` (#142), `shareTexts` (the shared reading
@@ -135,6 +135,13 @@ text.
   own secret is always the private choice — cost if wrong: none.
 - Ruling: denying `changeLanguage` or `changeTheme` keeps the user's current choice; fixing it to a group's value is
   #314 (defaults) — no value exists yet to fix it to — cost if wrong: the class sees whatever each pupil chose before.
+- Ruling: `changeTheme` gates only the theme choice of the `appearance` row (mode, each slot's theme and accent,
+  compared after the contract's parse rules), not the whole row — the same row holds the reading and accessibility
+  settings (#234: contrast, a dyslexia-friendly font, sizes); a class fixing the theme must never block them — cost
+  if wrong: none; a second key could gate the adjustments later.
+- Ruling: without `aiOwnKey` the AI status answers `available: false`, `reason: "permission_denied"` — every page
+  that reads the status already hides its AI controls on `available: false`, so one server change hides them all —
+  cost if wrong: an older client shows no banner text for the new reason (it still hides the controls).
 - Ruling: library imports from the curated sources (`/api/library/sources/{source}/import`) and the graded library
   are not `uploadTexts` — the switch is about the user's own files and pasted or fetched text, the catalogue is
   vetted — cost if wrong: a later key for catalogue imports.

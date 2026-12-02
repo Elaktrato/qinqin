@@ -10,9 +10,11 @@ import (
 
 	"qinqin/internal/groups"
 	"qinqin/internal/i18n"
+	"qinqin/internal/keyed"
 	"qinqin/internal/model"
 	"qinqin/internal/permissions"
 	chinsync "qinqin/internal/sync"
+	"qinqin/internal/themes"
 	"qinqin/internal/workspaces"
 )
 
@@ -50,8 +52,8 @@ var gatedRoutes = map[string]permissions.Key{
 	"PUT /api/me/interface-language": permissions.ChangeLanguage,
 }
 
-// appearanceKey is the keyed row of the theme (themes/README.md), gated
-// by changeTheme.
+// appearanceKey is the keyed row of the theme (themes/README.md): its theme
+// choice is gated by changeTheme.
 const appearanceKey = "appearance"
 
 // errPermissionDenied is a permission check that failed inside a call
@@ -372,17 +374,10 @@ func (s *server) handlePutGroupPermissions(w http.ResponseWriter, r *http.Reques
 }
 
 // refuseUnpermittedRows takes the keyed rows the user may not write out of
-// a sync push (the appearance row without changeTheme) and returns how
-// many it took.
+// a sync push and returns how many it took: without changeTheme, an
+// appearance row that changes the theme choice, or deletes the row.
 func (s *server) refuseUnpermittedRows(ctx context.Context, u *model.User, body *chinsync.PushBody) (int, error) {
-	has := false
-	for _, d := range body.Rows {
-		if d.Key == appearanceKey {
-			has = true
-			break
-		}
-	}
-	if !has {
+	if !slices.ContainsFunc(body.Rows, func(d model.KeyedRow) bool { return d.Key == appearanceKey }) {
 		return 0, nil
 	}
 	ok, err := s.permitted(ctx, u, permissions.ChangeTheme)
@@ -391,13 +386,39 @@ func (s *server) refuseUnpermittedRows(ctx context.Context, u *model.User, body 
 	}
 	kept := body.Rows[:0:0]
 	for _, d := range body.Rows {
-		if d.Key != appearanceKey {
-			kept = append(kept, d)
+		if d.Key == appearanceKey && d.WorkspaceID == nil {
+			if d.DeletedAt != nil {
+				continue
+			}
+			changes, err := s.themeChoiceChanges(ctx, u.ID, d.Data)
+			if err != nil {
+				return 0, err
+			}
+			if changes {
+				continue
+			}
 		}
+		kept = append(kept, d)
 	}
 	refused := len(body.Rows) - len(kept)
 	body.Rows = kept
 	return refused, nil
+}
+
+// themeChoiceChanges reports whether writing data as the appearance row
+// changes its theme choice (themes.ParseChoice: the mode and each slot's
+// theme and accent). The reading and accessibility settings in the same row
+// are not part of it, so they stay free without changeTheme.
+func (s *server) themeChoiceChanges(ctx context.Context, userID int64, data json.RawMessage) (bool, error) {
+	var stored json.RawMessage
+	row, err := keyed.Get(ctx, s.db, userID, nil, appearanceKey)
+	switch {
+	case err == nil:
+		stored = row.Data
+	case !errors.Is(err, keyed.ErrNotFound):
+		return false, err
+	}
+	return themes.ParseChoice(data) != themes.ParseChoice(stored), nil
 }
 
 // workspaceLanguageChanges reports whether a settings patch (merged with

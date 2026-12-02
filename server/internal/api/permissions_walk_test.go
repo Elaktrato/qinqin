@@ -264,6 +264,16 @@ func TestGroupAdminsOnlyNarrow(t *testing.T) {
 	if st, pe := callRaw(t, "PUT", e.url, "/api/ai/active", e.ben, `{}`); st != 403 || pe.Permission != "aiOwnKey" {
 		t.Errorf("ben after the narrowing: %d %+v", st, pe)
 	}
+	// The AI status says why, so every AI control hides; removing a stored key stays allowed.
+	if got := e.want("GET", "/api/ai/status", e.ben, nil, 200); !strings.Contains(got, `"available":false`) || !strings.Contains(got, `"reason":"permission_denied"`) {
+		t.Errorf("ai status after the narrowing: %s", got)
+	}
+	if _, pe := callRaw(t, "DELETE", e.url, "/api/ai/keys/openai", e.ben, ``); pe.Error == "permission_denied" {
+		t.Errorf("deleting a stored key was refused")
+	}
+	if got := e.want("GET", "/api/ai/status", e.cat, nil, 200); strings.Contains(got, `permission_denied`) {
+		t.Errorf("cat's ai status: %s", got)
+	}
 	// The group admin's own narrowing applies to them too.
 	if st, _ := callRaw(t, "PUT", e.url, "/api/ai/active", e.ann, `{}`); st != 403 {
 		t.Errorf("ann after her own narrowing: %d", st)
@@ -315,18 +325,28 @@ func TestAdminPermissionRoutes(t *testing.T) {
 func TestThemeAndLanguageParts(t *testing.T) {
 	e := newPermEnv(t)
 	vals := map[string]string{"changeTheme": "deny", "changeLanguage": "deny"}
-	e.want("PUT", "/api/rows/appearance", e.ben, map[string]any{"theme": "dark"}, 200)
+	e.want("PUT", "/api/rows/appearance", e.ben, map[string]any{"version": 1, "mode": "dark"}, 200)
 	e.want("PUT", "/api/admin/groups/"+e.class+"/permissions", e.root, map[string]any{"values": vals}, 200)
-	if st, pe := callRaw(t, "PUT", e.url, "/api/rows/appearance", e.ben, `{"theme":"light"}`); st != 403 || pe.Permission != "changeTheme" {
+	if st, pe := callRaw(t, "PUT", e.url, "/api/rows/appearance", e.ben, `{"version":1,"mode":"light"}`); st != 403 || pe.Permission != "changeTheme" {
 		t.Errorf("PUT appearance: %d %+v", st, pe)
 	}
 	if st, pe := callRaw(t, "DELETE", e.url, "/api/rows/appearance", e.ben, ``); st != 403 || pe.Permission != "changeTheme" {
 		t.Errorf("DELETE appearance: %d %+v", st, pe)
 	}
 	e.want("PUT", "/api/rows/appearance", e.cat, map[string]any{"theme": "light"}, 200)
+	// The reading and accessibility settings in the same row stay free: only
+	// the theme choice (mode, a slot's theme or accent) is gated.
+	e.want("PUT", "/api/rows/appearance", e.ben, map[string]any{"version": 1, "mode": "dark"}, 200)
+	if st, pe := callRaw(t, "PUT", e.url, "/api/rows/appearance", e.ben, `{"version":1,"mode":"light"}`); st != 403 || pe.Permission != "changeTheme" {
+		t.Errorf("changing the mode after the deny: %d %+v", st, pe)
+	}
+	if st, pe := callRaw(t, "PUT", e.url, "/api/rows/appearance", e.ben, `{"version":1,"mode":"dark","light":{"theme":"nord"}}`); st != 403 || pe.Permission != "changeTheme" {
+		t.Errorf("changing a slot's theme after the deny: %d %+v", st, pe)
+	}
+	e.want("PUT", "/api/rows/appearance", e.ben, map[string]any{"version": 1, "mode": "dark", "contrast": "high", "latinFont": "dyslexic"}, 200)
 	// The sync push refuses the appearance row alone.
 	push := map[string]any{"rows": []map[string]any{
-		{"key": "appearance", "data": map[string]any{"theme": "light"}, "updatedAt": "2026-12-02T10:00:00Z"},
+		{"key": "appearance", "data": map[string]any{"version": 1, "mode": "light"}, "updatedAt": "2026-12-02T10:00:00Z"},
 		{"key": "home-layout", "data": map[string]any{}, "updatedAt": "2026-12-02T10:00:00Z"},
 	}}
 	var res struct {
@@ -340,6 +360,18 @@ func TestThemeAndLanguageParts(t *testing.T) {
 	}
 	if got := e.want("GET", "/api/rows/appearance", e.ben, nil, 200); !strings.Contains(got, `dark`) {
 		t.Errorf("appearance changed through the push: %s", got)
+	}
+	// A pushed row that keeps the theme choice applies.
+	push = map[string]any{"rows": []map[string]any{
+		{"key": "appearance", "data": map[string]any{"version": 1, "mode": "dark", "uiSize": 130}, "updatedAt": "2026-12-02T11:00:00Z"},
+	}}
+	r = doJSON(t, "POST", e.url, "/api/sync/push", e.ben, push)
+	decodeJSON(t, r, &res)
+	if r.StatusCode != 200 || res.DataRefused != 0 {
+		t.Errorf("push keeping the theme: %d %+v", r.StatusCode, res)
+	}
+	if got := e.want("GET", "/api/rows/appearance", e.ben, nil, 200); !strings.Contains(got, `130`) {
+		t.Errorf("reading settings not applied: %s", got)
 	}
 	// The interface language: the account route and a workspace's setting.
 	if st, pe := callRaw(t, "PUT", e.url, "/api/me/interface-language", e.ben, `{"language":"de"}`); st != 403 || pe.Permission != "changeLanguage" {

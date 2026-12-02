@@ -15,7 +15,9 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   service-worker caching.
 - **Gated:** `POST /api/library/upload|import` (`uploadTexts`); the AI routes and every AI provider call
   (`aiOwnKey`); `PUT /api/me/interface-language` and a workspace's `interfaceLanguage` (`changeLanguage`); the
-  `appearance` row (`changeTheme`: 403 on the rows API, refused alone in a sync push and counted in `dataRefused`).
+  theme choice of the `appearance` row (`changeTheme`: mode, a slot's theme or accent; 403 on the rows API, refused
+  alone in a sync push and counted in `dataRefused`; the reading and accessibility settings stay free).
+- **AI status:** new `reason` `permission_denied` (`available: false`) when the caller's groups do not allow AI.
 - **Errors:** new `permission_denied` (403, with `permission`).
 - **Audit:** new actions `permission_default_changed`, `group_permission_changed`, `group_permission_narrowed`.
 
