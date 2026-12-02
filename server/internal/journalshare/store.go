@@ -340,6 +340,12 @@ func deleteShares(ctx context.Context, q queryer, where string, args ...any) err
 	return nil
 }
 
+// DeleteWorkspaceTx ends the user's shares of entries in workspace id, in
+// the workspace delete's transaction (#59).
+func DeleteWorkspaceTx(ctx context.Context, tx *sql.Tx, userID, id int64) error {
+	return deleteShares(ctx, tx, `s.user_id = ? AND s.workspace_id = ?`, userID, id)
+}
+
 // Unshare ends the owner's share of an entry with its comments, corrections
 // and notices; ErrNotFound when the entry is not shared.
 func (s *Store) Unshare(ctx context.Context, owner, workspaceID int64, entryID string) error {

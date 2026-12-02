@@ -141,4 +141,6 @@ reviewed by a native speaker); also changed: none.
 - Task 5 (web: pages, share panel, notices banner, push kind, e2e spec) — 24ae2dbb. view.ts was test-first; the
   components were checked with jsdom tests written after them. Nothing was seen in a browser; the e2e spec
   journal-sharing.spec.ts and the phone-width path were not run locally (owner rule), CI runs them.
-- Task 6 (wiki, release notes, this record) — the docs commit.
+- Task 6 (wiki, release notes, this record) — dd66864a.
+- Fix: the workspace delete had no rule for journal_shares (the full Go run caught it); the seeds went in first
+  (red), then journalshare.DeleteWorkspaceTx as the rule — the fix commit after dd66864a.
