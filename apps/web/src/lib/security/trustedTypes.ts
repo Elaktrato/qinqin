@@ -1,19 +1,33 @@
 // Trusted Types (#326, docs/contracts/headers/README.md). The content security policy requires them for every script
 // sink (`require-trusted-types-for 'script'`) and allows two policies: Svelte's own `svelte-trusted-html` (its
 // compiled templates) and this `default` one, which the browser asks whenever a plain string reaches a sink:
-// - HTML: only the empty string (Hanzi Writer clears its <defs> with `innerHTML = ''`); anything else is refused;
+// - HTML: only the empty string (Hanzi Writer clears its <defs> with `innerHTML = ''`) and SvelteKit's last-resort
+//   error page (src/error.html with a status and an escaped message, parsed when the app cannot start at all);
+//   anything else is refused;
 // - script URLs: only this origin's built scripts (`/_app/immutable/…/*.js`: the FSRS optimizer worker) and
 //   `/service-worker.js` (its registration), with no query, fragment or login;
 // - script text: no rule, so always refused (no eval, no inline script, no string timers).
 // The app has no {@html} and no innerHTML of its own; a new sink is refused until it is added here on purpose.
 
+import errorHtml from '../../error.html?raw';
+
 export const POLICY_NAME = 'default';
+
+/** src/error.html as SvelteKit fills it: a three-digit status and a message with &, < and > escaped. */
+const ERROR_PAGE = new RegExp(
+	'^' +
+		errorHtml
+			.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+			.replaceAll('%sveltekit\\.status%', '\\d{3}')
+			.replaceAll('%sveltekit\\.error\\.message%', '[^<>]*') +
+		'$'
+);
 
 const SCRIPT_PATH = /^\/(?:_app\/immutable\/(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_.-]+\.js|service-worker\.js)$/;
 
-/** allowedHtml is the default policy's createHTML: the empty string, else null (refused). */
+/** allowedHtml is the default policy's createHTML: the empty string or the error page, else null (refused). */
 export function allowedHtml(input: string): string | null {
-	return input === '' ? '' : null;
+	return input === '' || ERROR_PAGE.test(input) ? input : null;
 }
 
 /** allowedScriptUrl is the default policy's createScriptURL for a page on `origin`: the absolute URL, else null. */

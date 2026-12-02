@@ -25,7 +25,8 @@ every static file and the service worker script) carries the **app policy**; it 
 - **Trusted Types** (`require-trusted-types-for 'script'`): a string reaching an HTML, script or script-URL sink
   goes through a policy. Three may exist: Svelte's `svelte-trusted-html` (its compiled templates); the app's
   `default` (`apps/web/src/lib/security/trustedTypes.ts`, installed by `hooks.client.ts`), which passes only the
-  empty string to an HTML sink and only this origin's `/_app/immutable/…/*.js` and `/service-worker.js` as script
+  empty string and SvelteKit's last-resort error page (`src/error.html`, no script or style, a status and an escaped
+  message: what SvelteKit parses when the app cannot start) to an HTML sink and only this origin's `/_app/immutable/…/*.js` and `/service-worker.js` as script
   URLs (the optimizer worker, the worker registration), and refuses script text; and `qinqin-inert-parse`, used only
   for `DOMParser.parseFromString` of pack pictures (`lib/api/svg.ts`), whose parsed document runs nothing and is
   walked against an allowlist into new nodes. No `{@html}`, no `innerHTML` of the app's own.

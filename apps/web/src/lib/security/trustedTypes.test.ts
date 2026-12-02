@@ -1,10 +1,35 @@
 import { describe, expect, it } from 'vitest';
 import policy from '../../../../../docs/contracts/headers/policy.json';
+import errorHtml from '../../error.html?raw';
 import { allowedHtml, allowedScriptUrl, inertMarkupWith, installDefaultPolicy, INERT_POLICY_NAME, POLICY_NAME } from './trustedTypes';
 
 const origin = 'https://qinqin.example.org';
 
 describe('the default Trusted Types policy (#326)', () => {
+	it('passes SvelteKit’s last-resort error page, built from src/error.html, and nothing like it', () => {
+		const page = (status: string, message: string) =>
+			errorHtml.replaceAll('%sveltekit.status%', status).replaceAll('%sveltekit.error.message%', message);
+		for (const [status, message] of [
+			['500', 'Internal Error'],
+			['404', 'Not found: /x?y=1&amp;z'],
+			['500', ''],
+			['503', 'a &lt;b&gt; tag, quoted "text" and \'single\'']
+		]) {
+			expect(allowedHtml(page(status, message)), message).toBe(page(status, message));
+		}
+		for (const bad of [
+			page('500', '<img src=x onerror=alert(1)>'),
+			page('500', 'x</p><script>alert(1)</script><p>'),
+			page('5000', 'x'),
+			page('500', 'x') + '<script>alert(1)</script>',
+			'<script>alert(1)</script>' + page('500', 'x'),
+			page('500', 'x').replace('<main>', '<main onclick="alert(1)">')
+		]) {
+			expect(allowedHtml(bad), bad).toBeNull();
+		}
+		expect(errorHtml).not.toMatch(/<script|<style|\sstyle=|\son[a-z]+=/i);
+	});
+
 	it('passes only the empty string to an HTML sink', () => {
 		expect(allowedHtml('')).toBe('');
 		for (const html of ['<b>x</b>', ' ', '<img src=x onerror=alert(1)>', 'text']) expect(allowedHtml(html)).toBeNull();
