@@ -67,6 +67,7 @@ var serverTables = []string{
 	"push_vapid", "schema_migrations", "server_meta", "smtp_settings", "update_settings", "update_attempts",
 	"user_groups",                              // #313: the groups themselves; their memberships are user data
 	"permission_defaults", "group_permissions", // #319: server defaults and what each group gives; no user column
+	"server_default_profile", "group_default_profiles", // #314: the default profiles; no user column
 	"sqlite_schema", "sqlite_master", "sqlite_sequence", "sqlite_stat1", "sqlite_stat4",
 }
 

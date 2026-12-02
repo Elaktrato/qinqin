@@ -45,7 +45,9 @@ func rules() []rule {
 	// The search index (#308) and its queue: the content's triggers already
 	// remove what its deletes remove; these catch the rest of the workspace.
 	out := []rule{byWorkspace("study_events"), byWorkspace("keyed_rows"), byWorkspace("reminder_facts"),
-		byWorkspace("search_docs"), byWorkspace("search_dirty")}
+		byWorkspace("search_docs"), byWorkspace("search_dirty"),
+		// What a default wrote in the workspace, and its deck grants (#314).
+		byWorkspace("default_marks")}
 	for _, table := range study.Tables() {
 		out = append(out, byWorkspace(table))
 	}

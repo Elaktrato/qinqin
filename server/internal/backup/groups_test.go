@@ -103,3 +103,30 @@ func TestServerBackupHoldsGroupPermissions(t *testing.T) {
 		t.Errorf("server backup: group permissions %d, defaults %d", perms, defs)
 	}
 }
+
+// TestServerBackupHoldsDefaultProfiles (#314): the server's and the
+// groups' default profiles are server data, copied with the database.
+func TestServerBackupHoldsDefaultProfiles(t *testing.T) {
+	w := newWorld(t)
+	exec(t, w.DB, `INSERT INTO user_groups (id, name, name_norm, created_at, updated_at) VALUES (7, 'Class 3B', 'class 3b', 't', 't')`)
+	exec(t, w.DB, `INSERT INTO group_default_profiles (group_id, data, updated_at) VALUES (7, '{"version":1,"interfaceLanguage":"de"}', 't')`)
+	exec(t, w.DB, `INSERT INTO server_default_profile (id, data, updated_at) VALUES (1, '{"version":1,"interfaceLanguage":"fr"}', 't')`)
+	var buf bytes.Buffer
+	if err := WriteServer(context.Background(), w.DB, w.Data, Include{DB: true}, &buf, testMeta); err != nil {
+		t.Fatal(err)
+	}
+	files, _ := untar(t, buf.Bytes())
+	p := filepath.Join(t.TempDir(), "c.db")
+	os.WriteFile(p, files["qinqin.db"], 0o600)
+	c, err := sql.Open("sqlite", p)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer c.Close()
+	var group, server int
+	c.QueryRow(`SELECT COUNT(*) FROM group_default_profiles WHERE group_id = 7`).Scan(&group)
+	c.QueryRow(`SELECT COUNT(*) FROM server_default_profile`).Scan(&server)
+	if group != 1 || server != 1 {
+		t.Errorf("server backup: group profiles %d, server profile %d", group, server)
+	}
+}

@@ -1,0 +1,34 @@
+{
+ "version": 1,
+ "rule": "defaults/precedence",
+ "note": "The effective default of a user (#314): profiles in precedence order (the user's groups in the order joined, then the server profile; profiles are in normal form, profile.json). Per member the first profile that has it wins: interfaceLanguage, appearance (one unit), each feature, and per workspace (matched by language and name) each settings key, studySetup and goal; decks are a union in order (first occurrence kept). A workspace stands where its first profile puts it. The user's own values beat every profile and are not part of this rule (apply.json). Go: server/internal/defaults/merge_test.go; web: apps/web/src/lib/defaults/profile.test.ts.",
+ "cases": [
+  {"name": "no profile", "profiles": [], "expect": {"version": 1}},
+  {"name": "the server alone", "profiles": [{"version": 1, "interfaceLanguage": "de"}], "expect": {"version": 1, "interfaceLanguage": "de"}},
+  {"name": "a group beats the server", "profiles": [{"version": 1, "interfaceLanguage": "ja"}, {"version": 1, "interfaceLanguage": "de"}], "expect": {"version": 1, "interfaceLanguage": "ja"}},
+  {"name": "the group joined first beats the one joined later",
+   "profiles": [
+    {"version": 1, "appearance": {"version": 1, "mode": "dark"}},
+    {"version": 1, "appearance": {"version": 1, "mode": "light", "corners": "round"}, "interfaceLanguage": "fr"},
+    {"version": 1, "interfaceLanguage": "de"}],
+   "expect": {"version": 1, "interfaceLanguage": "fr", "appearance": {"version": 1, "mode": "dark"}}},
+  {"name": "features merge one by one",
+   "profiles": [{"version": 1, "features": {"journal": false}}, {"version": 1, "features": {"journal": true, "reader": false}}],
+   "expect": {"version": 1, "features": {"journal": false, "reader": false}}},
+  {"name": "workspaces merge by language and name; settings keys one by one; decks are a union",
+   "profiles": [
+    {"version": 1, "workspaces": [{"language": "zh", "name": "Class", "settings": {"romanisation": {"pinyin": "never"}}, "decks": [{"type": "level", "packId": "hsk-words", "level": "HSK 1"}]}]},
+    {"version": 1, "workspaces": [
+     {"language": "ja", "name": "", "goal": {"metric": "flashcards:new", "target": 5}},
+     {"language": "zh", "name": "Class", "settings": {"romanisation": {"pinyin": "always"}, "hints": {"pinyin": {"vocab": "never"}}}, "goal": {"metric": "flashcards:new", "target": 20}, "decks": [{"type": "starter"}, {"type": "level", "packId": "hsk-words", "level": "HSK 1"}]}]}],
+   "expect": {"version": 1, "workspaces": [
+    {"language": "zh", "name": "Class", "settings": {"hints": {"pinyin": {"vocab": "never"}}, "romanisation": {"pinyin": "never"}}, "goal": {"metric": "flashcards:new", "target": 20}, "decks": [{"type": "level", "packId": "hsk-words", "level": "HSK 1"}, {"type": "starter"}]},
+    {"language": "ja", "name": "", "goal": {"metric": "flashcards:new", "target": 5}}]}},
+  {"name": "a workspace with another name is another workspace",
+   "profiles": [{"version": 1, "workspaces": [{"language": "zh", "name": "Class", "goal": {"metric": "flashcards:new", "target": 10}}]}, {"version": 1, "workspaces": [{"language": "zh", "name": "", "goal": {"metric": "flashcards:new", "target": 30}}]}],
+   "expect": {"version": 1, "workspaces": [{"language": "zh", "name": "Class", "goal": {"metric": "flashcards:new", "target": 10}}, {"language": "zh", "name": "", "goal": {"metric": "flashcards:new", "target": 30}}]}},
+  {"name": "a study setup is one unit",
+   "profiles": [{"version": 1, "workspaces": [{"language": "zh", "name": "", "studySetup": {"version": 1, "newLimit": 5}}]}, {"version": 1, "workspaces": [{"language": "zh", "name": "", "studySetup": {"version": 1, "newLimit": 50, "reviewLimit": 200}}]}],
+   "expect": {"version": 1, "workspaces": [{"language": "zh", "name": "", "studySetup": {"version": 1, "newLimit": 5}}]}}
+ ]
+}

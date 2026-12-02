@@ -185,6 +185,11 @@ var userTables = []UserTable{
 	// without one (the server admin sees it).
 	{Name: "group_members", Columns: []string{"user_id"}, Statements: []string{`DELETE FROM group_members WHERE user_id = ?1`},
 		PreviewKey: "groups", Count: `SELECT COUNT(*) FROM group_members WHERE user_id = ?1`, Export: ExportRows, Restore: RestoreKeep},
+	// Defaults (#314, migration 087): the ledger of what a default wrote and
+	// the deck grants. Bookkeeping: never exported; dropped on a restore, so
+	// every restored value counts as the user's own.
+	{Name: "default_marks", Columns: []string{"user_id", "workspace_id"}, Statements: []string{`DELETE FROM default_marks WHERE user_id = ?1`},
+		Export: ExportSkip, ExportReason: "bookkeeping of what a default wrote; a restored value counts as the user's own", Restore: RestoreDrop},
 	// Two-factor data and pending one-time-code challenges: secrets, never exported.
 	{Name: "mfa_totp", Columns: []string{"user_id"}, Statements: []string{`DELETE FROM mfa_totp WHERE user_id = ?1`},
 		Export: ExportSkip, ExportReason: skipSecurity, Restore: RestoreKeep},

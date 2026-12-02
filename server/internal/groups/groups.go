@@ -384,6 +384,10 @@ func (s *Store) Delete(ctx context.Context, actorID, id int64) error {
 	if _, err := tx.ExecContext(ctx, `DELETE FROM group_permissions WHERE group_id = ?`, id); err != nil {
 		return fmt.Errorf("delete group permissions: %w", err)
 	}
+	// Its default profile (#314, migration 087).
+	if _, err := tx.ExecContext(ctx, `DELETE FROM group_default_profiles WHERE group_id = ?`, id); err != nil {
+		return fmt.Errorf("delete group defaults: %w", err)
+	}
 	if err := audit(ctx, tx, "group_deleted", actorID, nil, id, map[string]any{"count": members}); err != nil {
 		return err
 	}
