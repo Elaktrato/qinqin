@@ -46,6 +46,10 @@ var auditKeys = map[string]bool{
 	"groupId": true,
 	// Announcements (#320): the announcement's id (never its text).
 	"announcementId": true,
+	// Safety (#329): the report's id and the target's kind (a fixed name,
+	// such as user or deck); the reason and the action are fixed codes in
+	// "reason" and "to". Never the note or a warning's message.
+	"reportId": true, "kind": true,
 }
 
 // maxAuditValue caps a string detail value (in bytes).
