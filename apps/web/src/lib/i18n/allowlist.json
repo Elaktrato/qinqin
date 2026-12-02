@@ -130,6 +130,11 @@
 		"reason": "An SPDX-style licence name on the Sources page, shown verbatim (data)."
 	},
 	{
+		"file": "lib/corrections/corrections.ts",
+		"text": "CC BY 4.0",
+		"reason": "The licence of a dictionary correction that is not share-alike (#333), an SPDX-style name shown verbatim (data)."
+	},
+	{
 		"file": "lib/features/practice/manifest.ts",
 		"text": "CC BY 4.0",
 		"reason": "An SPDX-style licence name on the Sources page, shown verbatim (data)."
@@ -167,6 +172,16 @@
 	{
 		"file": "lib/pwa/sw/pushTexts.ts",
 		"text": "Open qinqin to see what is waiting.",
+		"reason": "The service worker's English fallback for a push notification when the page has stored no texts (docs/contracts/pwa/README.md, Push notifications); pushTexts.test.ts pins it to messages/en.json."
+	},
+	{
+		"file": "lib/pwa/sw/pushTexts.ts",
+		"text": "Shared journal",
+		"reason": "The service worker's English fallback for a push notification when the page has stored no texts (docs/contracts/pwa/README.md, Push notifications); pushTexts.test.ts pins it to messages/en.json."
+	},
+	{
+		"file": "lib/pwa/sw/pushTexts.ts",
+		"text": "There is something new on a shared journal entry.",
 		"reason": "The service worker's English fallback for a push notification when the page has stored no texts (docs/contracts/pwa/README.md, Push notifications); pushTexts.test.ts pins it to messages/en.json."
 	},
 	{

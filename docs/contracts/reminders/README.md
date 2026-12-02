@@ -128,7 +128,7 @@ device deletes that device's subscription (the web app remembers the id). The se
 routes (`pwa/`: `/api/` is not cached).
 
 **Payload** (encrypted with `aes128gcm`, RFC 8291; VAPID, RFC 8292; `TTL` 12 h, `Urgency: low`): JSON
-`{"v": 1, "kind": "due" | "goal" | "streak" | "test", "count": 15 | null, "route": "/study"}`; no text, no ids.
+`{"v": 1, "kind": "due" | "goal" | "streak" | "test", "count": 15 | null, "route": "/study"}`; no text, no ids. Journal sharing (#59, `journal-sharing/README.md`) adds the kind `journal` (`count` null, `route` `/shared-journal`), sent when a person gets their first unseen notice and their reminders are on with the push channel; the same rule sends the mail `journal_activity` by email.
 
 ## Email unsubscribe (`unsubscribe.json`)
 

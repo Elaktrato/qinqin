@@ -157,6 +157,11 @@ func newAuthzWorld(t *testing.T) *authzWorld {
 	w.seedAnnouncements(t)
 	w.seedSafety(t)
 	w.seedSharedDecks(t)
+	w.seedFriends(t)
+	w.seedJournalShares(t)
+	w.seedLibraryShares(t)
+	w.seedSharedNotes(t)
+	w.seedCorrections(t)
 	w.seedDictionaries(t)
 	mint := func(user int64, scope string) string {
 		tok, _, err := auth.CreateToken(context.Background(), sqlDB, user, auth.TokenRequest{Name: "walk", Scope: scope, ExpiresInDays: 30})
@@ -439,6 +444,86 @@ func (w *authzWorld) seedSafety(t *testing.T) {
 	w.set("warnB", warn)
 }
 
+// seedFriends (#236): frqB is dora's friend request to bob, nudgeB a nudge
+// from dora to bob (the two are friends). alice is in neither.
+func (w *authzWorld) seedFriends(t *testing.T) {
+	t.Helper()
+	dora := userID(t, w.db, "dora")
+	res, err := w.db.Exec(`INSERT INTO friend_requests (user_id, target_id, label, created_at) VALUES (?, ?, 'bob', strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))`, dora, w.bobID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	frq, _ := res.LastInsertId()
+	w.set("frqB", frq)
+	if _, err := w.db.Exec(`INSERT INTO friends (user_id, target_id, created_at) VALUES (?1, ?2, 't'), (?2, ?1, 't')`, dora, w.bobID); err != nil {
+		t.Fatal(err)
+	}
+	res, err = w.db.Exec(`INSERT INTO friend_nudges (user_id, target_id, kind, created_at) VALUES (?, ?, 'keepGoing', 't')`, dora, w.bobID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	nudge, _ := res.LastInsertId()
+	w.set("nudgeB", nudge)
+}
+
+// seedJournalShares (#59): shB is bob's share of his entry jb1 with dora,
+// cmtB dora's comment on it. alice is in neither.
+func (w *authzWorld) seedJournalShares(t *testing.T) {
+	t.Helper()
+	dora := userID(t, w.db, "dora")
+	res, err := w.db.Exec(`INSERT INTO journal_shares (user_id, workspace_id, entry_id, created_at) VALUES (?, ?, 'jb1', 't')`, w.bobID, w.ids["wsB"])
+	if err != nil {
+		t.Fatal(err)
+	}
+	sh, _ := res.LastInsertId()
+	w.set("shB", sh)
+	if _, err := w.db.Exec(`INSERT INTO journal_share_targets (share_id, user_id, target_id, created_at) VALUES (?, ?, ?, 't')`, sh, w.bobID, dora); err != nil {
+		t.Fatal(err)
+	}
+	res, err = w.db.Exec(`INSERT INTO journal_share_comments (share_id, user_id, kind, text, created_at, updated_at) VALUES (?, ?, 'comment', ?, 't', 't')`, sh, dora, authzMarker)
+	if err != nil {
+		t.Fatal(err)
+	}
+	c, _ := res.LastInsertId()
+	w.set("cmtB", c)
+}
+
+// seedLibraryShares (#322): bob shares his book with his group grpB, which
+// alice is not in.
+func (w *authzWorld) seedLibraryShares(t *testing.T) {
+	t.Helper()
+	if _, err := w.db.Exec(`INSERT INTO library_shares (user_id, book_id, group_id, highlights, created_at) VALUES (?, ?, ?, 1, 't')`,
+		w.bobID, w.ids["book"], w.ids["grpB"]); err != nil {
+		t.Fatal(err)
+	}
+}
+
+// seedSharedNotes (#332): bob's note on an entry, published to his group
+// grpB, which alice is not in.
+func (w *authzWorld) seedSharedNotes(t *testing.T) {
+	t.Helper()
+	res, err := w.db.Exec(`INSERT INTO shared_notes (user_id, entry_id, group_id, language, text, created_at, updated_at) VALUES (?, 1, ?, 'en', 'bob', 't', 't')`,
+		w.bobID, w.ids["grpB"])
+	if err != nil {
+		t.Fatal(err)
+	}
+	id, _ := res.LastInsertId()
+	w.set("noteB", id)
+}
+
+// seedCorrections (#333): bob's waiting suggestion for his group grpB,
+// which alice is not in.
+func (w *authzWorld) seedCorrections(t *testing.T) {
+	t.Helper()
+	res, err := w.db.Exec(`INSERT INTO dictionary_corrections (entry_id, group_id, user_id, kind, patch, reason, license, created_at)
+		VALUES (1, ?, ?, 'example', '{"example":{"text":"bob","translation":""}}', 'bob', 'CC BY 4.0', 't')`, w.ids["grpB"], w.bobID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	id, _ := res.LastInsertId()
+	w.set("corrB", id)
+}
+
 func (w *authzWorld) multipart(t *testing.T, path, token string, fields map[string]string, file, name string, data []byte) *http.Response {
 	t.Helper()
 	var body bytes.Buffer
@@ -612,7 +697,39 @@ var authzProbes = map[string][]authzProbe{
 	// group answer her 404, the group she is a plain member of 403, and under
 	// her own group bob's group's report is none.
 	"POST /api/safety/warnings/{id}/seen": {{path: "/api/safety/warnings/{warnB}/seen"}},
-	"GET /api/groups/{id}/reports":        {{path: "/api/groups/{grpB}/reports"}, {path: "/api/groups/{grpC}/reports", want: 403}},
+	// Journal sharing (#59): bob's entry, share and dora's comment are none of alice's.
+	"GET /api/journal/entries/{id}/share": {{path: "/api/journal/entries/{jentry}/share?workspace={wsB}"}, {path: "/api/journal/entries/{jentry}/share?workspace={wsA}"}},
+	"PUT /api/journal/entries/{id}/share": {{path: "/api/journal/entries/{jentry}/share?workspace={wsB}", body: `{"people":[],"groups":[]}`},
+		{path: "/api/journal/entries/{jentry}/share?workspace={wsA}", body: `{"people":[],"groups":[]}`}},
+	"DELETE /api/journal/entries/{id}/share":               {{path: "/api/journal/entries/{jentry}/share?workspace={wsB}"}, {path: "/api/journal/entries/{jentry}/share?workspace={wsA}"}},
+	"GET /api/journal/shared/{id}":                         {{path: "/api/journal/shared/{shB}"}},
+	"POST /api/journal/shared/{id}/comments":               {{path: "/api/journal/shared/{shB}/comments", body: `{"text":"x"}`}},
+	"POST /api/journal/shared/{id}/corrections":            {{path: "/api/journal/shared/{shB}/corrections", body: `{"start":0,"end":1,"textHash":"x","correction":"y","explanation":"","kind":"mistake"}`}},
+	"PUT /api/journal/shared/{id}/corrections/{commentId}": {{path: "/api/journal/shared/{shB}/corrections/{cmtB}", body: `{"status":"accepted"}`}},
+	"DELETE /api/journal/shared/{id}/comments/{commentId}": {{path: "/api/journal/shared/{shB}/comments/{cmtB}"}},
+	// The shared library (#322): bob's book, shared with his group, is none of alice's.
+	"GET /api/library/books/{id}/share":             {{path: "/api/library/books/{book}/share"}},
+	"PUT /api/library/books/{id}/share":             {{path: "/api/library/books/{book}/share", body: `{"groups":[]}`}},
+	"DELETE /api/library/books/{id}/share":          {{path: "/api/library/books/{book}/share"}},
+	"POST /api/library/shared/{id}/open":            {{path: "/api/library/shared/{book}/open", body: `{"workspace":{wsA}}`}},
+	"GET /api/library/books/{id}/shared-highlights": {{path: "/api/library/books/{book}/shared-highlights"}},
+	"PUT /api/library/books/{id}/shared-highlights": {{path: "/api/library/books/{book}/shared-highlights", body: `{"show":true}`}},
+	"DELETE /api/groups/{id}/shared-books/{bookId}": {{path: "/api/groups/{grpB}/shared-books/{book}"}, {path: "/api/groups/{grpC}/shared-books/{book}", want: 403}},
+	// Dictionary corrections (#333): bob's suggestion and group are none of alice's.
+	"DELETE /api/corrections/{id}":            {{path: "/api/corrections/{corrB}"}},
+	"GET /api/groups/{id}/corrections":        {{path: "/api/groups/{grpB}/corrections"}, {path: "/api/groups/{grpC}/corrections", want: 403}},
+	"GET /api/groups/{id}/corrections/export": {{path: "/api/groups/{grpB}/corrections/export"}, {path: "/api/groups/{grpC}/corrections/export", want: 403}},
+	"POST /api/groups/{id}/corrections/{correctionId}/decision": {{path: "/api/groups/{grpB}/corrections/{corrB}/decision", body: `{"action":"reject"}`},
+		{path: "/api/groups/{grpC}/corrections/{corrB}/decision", body: `{"action":"reject"}`, want: 403}},
+	// Shared notes (#332): bob's group note is none of alice's.
+	"PUT /api/shared-notes/{id}":      {{path: "/api/shared-notes/{noteB}", body: `{"text":"x","language":"en"}`}},
+	"DELETE /api/shared-notes/{id}":   {{path: "/api/shared-notes/{noteB}"}},
+	"PUT /api/shared-notes/{id}/vote": {{path: "/api/shared-notes/{noteB}/vote", body: `{"voted":true}`}},
+	// Friends (#236): bob's request and nudge are none of alice's.
+	"POST /api/friend-requests/{id}/accept": {{path: "/api/friend-requests/{frqB}/accept"}},
+	"DELETE /api/friend-requests/{id}":      {{path: "/api/friend-requests/{frqB}"}},
+	"POST /api/friends/nudges/{id}/seen":    {{path: "/api/friends/nudges/{nudgeB}/seen"}},
+	"GET /api/groups/{id}/reports":          {{path: "/api/groups/{grpB}/reports"}, {path: "/api/groups/{grpC}/reports", want: 403}},
 	"POST /api/groups/{id}/reports/{reportId}/actions": {{path: "/api/groups/{grpB}/reports/{repB}/actions", body: `{"action":"dismiss"}`},
 		{path: "/api/groups/{grpC}/reports/{repB}/actions", body: `{"action":"dismiss"}`, want: 403},
 		{path: "/api/groups/{grpA}/reports/{repB}/actions", body: `{"action":"dismiss"}`}},
@@ -647,6 +764,11 @@ var authzProbes = map[string][]authzProbe{
 var authzLeakPaths = []string{
 	"/api/safety/blocks",
 	"/api/safety/warnings",
+	"/api/friends",
+	"/api/friends/nudges",
+	"/api/journal/shared",
+	"/api/library/shared",
+	"/api/journal/shared/notices",
 	"/api/announcements",
 	"/api/announcements/public",
 	"/api/entries/{entry}",

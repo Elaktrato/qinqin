@@ -87,6 +87,26 @@ var seedSQL = map[string][]string{
 	// hidden content are kept tables (internal/safety's deletion test).
 	"user_blocks":     {`INSERT INTO user_blocks (user_id, target_id, created_at) SELECT ?1, MIN(id), 't' FROM users WHERE id <> ?1 HAVING MIN(id) IS NOT NULL`},
 	"safety_warnings": {`INSERT INTO safety_warnings (user_id, source, reason, created_at) VALUES (?1, 'server', 'spam', 't')`},
+	// #236: a request to, a friendship with, a nudge to and a goal with the first account, and the switches.
+	"friend_requests": {`INSERT INTO friend_requests (user_id, target_id, label, created_at) SELECT ?1, MIN(id), 'x', 't' FROM users WHERE id <> ?1 HAVING MIN(id) IS NOT NULL`},
+	"friends":         {`INSERT INTO friends (user_id, target_id, created_at) SELECT ?1, MIN(id), 't' FROM users WHERE id <> ?1 HAVING MIN(id) IS NOT NULL`},
+	"friend_sharing":  {`INSERT INTO friend_sharing (user_id, streak, updated_at) VALUES (?1, 1, 't')`},
+	"friend_nudges":   {`INSERT INTO friend_nudges (user_id, target_id, kind, created_at) SELECT ?1, MIN(id), 'keepGoing', 't' FROM users WHERE id <> ?1 HAVING MIN(id) IS NOT NULL`},
+	// #59: a share of the user's own (missing) entry with one target, a comment and a notice on it.
+	"journal_shares":         {`INSERT INTO journal_shares (user_id, workspace_id, entry_id, created_at) SELECT ?1, MIN(id), 'seed', 't' FROM workspaces WHERE user_id = ?1`},
+	"journal_share_targets":  {`INSERT INTO journal_share_targets (share_id, user_id, group_id, created_at) SELECT id, ?1, 1, 't' FROM journal_shares WHERE user_id = ?1`},
+	"journal_share_comments": {`INSERT INTO journal_share_comments (share_id, user_id, kind, text, created_at, updated_at) SELECT id, ?1, 'comment', 'x', 't', 't' FROM journal_shares WHERE user_id = ?1`},
+	"journal_share_notices":  {`INSERT INTO journal_share_notices (user_id, actor_id, share_id, what, created_at) SELECT ?1, ?1, id, 'comment', 't' FROM journal_shares WHERE user_id = ?1`},
+	// #322: a share of the user's book with a group, and a choice to show highlights.
+	"library_shares":        {`INSERT INTO library_shares (user_id, book_id, group_id, created_at) VALUES (?1, ?1, 1, 't')`},
+	"library_share_readers": {`INSERT INTO library_share_readers (user_id, book_id, highlights, updated_at) VALUES (?1, ?1, 1, 't')`},
+	// #332: a shared note of the user's and the user's vote on another note.
+	"shared_notes":      {`INSERT INTO shared_notes (user_id, entry_id, language, text, created_at, updated_at) VALUES (?1, 1, 'en', 'x', 't', 't')`},
+	"shared_note_votes": {`INSERT INTO shared_note_votes (note_id, user_id, created_at) VALUES (999999, ?1, 't')`},
+	// #333: a waiting suggestion of the user's (it goes) and one they approved.
+	"dictionary_corrections": {`INSERT INTO dictionary_corrections (entry_id, user_id, kind, patch, reason, license, created_at) VALUES (1, ?1, 'example', '{}', 'x', 'x', 't')`,
+		`INSERT INTO dictionary_corrections (entry_id, kind, patch, reason, license, status, updated_by, created_at) VALUES (1, 'example', '{}', 'x', 'x', 'approved', ?1, 't')`},
+	"friend_goals": {`INSERT INTO friend_goals (user_id, target_id, proposed_by, minutes, week, created_at) SELECT MIN(id), ?1, ?1, 20, '2026-11-30', 't' FROM users WHERE id < ?1 HAVING MIN(id) IS NOT NULL`},
 	// #142: a published deck (its reports go with it: internal/shareddecks' deletion test).
 	"shared_decks": {`INSERT INTO shared_decks (source_id, user_id, workspace_id, deck_id, name, language, licence, author, created_at, updated_at)
 		VALUES ('src' || ?1, ?1, (SELECT id FROM workspaces WHERE user_id = ?1), 'd', 'n', 'zh', 'CC0-1.0', 'a', 't', 't')`},
@@ -187,6 +207,8 @@ func countFor(t *testing.T, sqlDB *sql.DB, table string, id int64) int {
 		col = "created_by"
 	case "dictionaries":
 		col = "owner_user_id"
+	case "friend_goals":
+		col = "target_id" // the pair is stored lower id first (#236)
 	}
 	var n int
 	if err := sqlDB.QueryRow(`SELECT COUNT(*) FROM `+table+` WHERE `+col+` = ?`, id).Scan(&n); err != nil {
@@ -216,7 +238,7 @@ func TestDeleteUserRemovesEverythingPersonal(t *testing.T) {
 	sqlDB.Exec(`UPDATE auth_settings SET updated_by = ?`, a)
 
 	prev, err := auth.DeletionPreview(ctx, sqlDB, a)
-	want := auth.Preview{Workspaces: 1, StudyEvents: 1, KeyedRows: 1, Cards: 1, Books: 1, JournalEntries: 1, JournalConversations: 1, JournalPhotos: 1, AIKeys: 1, Sessions: 1, Overlays: 1, Sentences: 1, ExampleReports: 1, PictureReports: 1, AccessTokens: 1, Avatar: 1, AIAudio: 1, TranslationExercises: 1, SearchIndex: 1, Passkeys: 1, LinkedAccounts: 1, OwnThemes: 1, Groups: 1, Blocks: 1, Warnings: 1, Dictionaries: 1, SharedDecks: 1}
+	want := auth.Preview{Workspaces: 1, StudyEvents: 1, KeyedRows: 1, Cards: 1, Books: 1, JournalEntries: 1, JournalConversations: 1, JournalPhotos: 1, AIKeys: 1, Sessions: 1, Overlays: 1, Sentences: 1, ExampleReports: 1, PictureReports: 1, AccessTokens: 1, Avatar: 1, AIAudio: 1, TranslationExercises: 1, SearchIndex: 1, Passkeys: 1, LinkedAccounts: 1, OwnThemes: 1, Groups: 1, Blocks: 1, Warnings: 1, Dictionaries: 1, Friends: 1, JournalShares: 1, LibraryShares: 1, SharedNotes: 1, Corrections: 1, SharedDecks: 1}
 	if err != nil || prev != want {
 		t.Fatalf("preview = %+v (%v), want %+v", prev, err, want)
 	}
@@ -417,6 +439,10 @@ func TestExportAndRestoreDecisionsPerTable(t *testing.T) {
 		case tb.Name == "library_deletions":
 			if tb.Export != auth.ExportSkip || tb.Restore != auth.RestoreDrop {
 				t.Errorf("library_deletions: skip export (sync bookkeeping), drop on restore")
+			}
+		case tb.Name == "library_shares":
+			if tb.Export != auth.ExportSkip || tb.Restore != auth.RestoreDrop {
+				t.Errorf("library_shares: skip export (links to people of this server), drop on restore (the books get new ids)")
 			}
 		case tb.Name == "journal_photos":
 			if tb.Export != auth.ExportSkip || tb.Restore != auth.RestoreDrop {

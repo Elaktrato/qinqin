@@ -82,6 +82,12 @@ func (s *server) handleEntryBases(w http.ResponseWriter, r *http.Request) {
 		writeInternal(w, r)
 		return
 	}
+	// The dictionary corrections (#333) first, the caller's overlay on top.
+	es, _, err = s.correctEntries(r.Context(), es)
+	if err != nil {
+		writeInternal(w, r)
+		return
+	}
 	list, err := entryBases(r.Context(), store, es)
 	if err != nil {
 		writeInternal(w, r)

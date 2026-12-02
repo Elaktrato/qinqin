@@ -1,0 +1,71 @@
+{
+ "version": 1,
+ "rule": "corrections/api",
+ "note": "The answers of the dictionary correction routes (#333, README.md). Decoded by Go (server/internal/corrections/contract_test.go: limits and kinds; server/internal/api/contract_corrections_test.go: live answers have exactly these shapes) and by the web (apps/web/src/lib/corrections/corrections.test.ts). group null means the server scope. before is the value the correction changes; now (only on an approved correction a pack update changed, conflict true) is the pack's current value. author is sent in the review queues only.",
+ "kinds": ["reading", "meaning", "partOfSpeech", "measureWord", "example"],
+ "limits": {"maxReason": 500, "maxSource": 500, "maxNote": 500, "maxReadings": 10, "maxReadingText": 100, "maxGlosses": 20, "maxGloss": 300, "maxPos": 10, "maxPosText": 50, "maxExample": 300, "maxWaiting": 50, "maxList": 200, "budgets": {"suggest": 30}},
+ "suggest": {
+  "route": "POST /api/entries/{id}/corrections",
+  "body": {"kind": "meaning", "groupId": null, "patch": {"sense": {"dictionaryId": 1, "ord": 1, "pos": ["n"], "glosses": ["right sense"]}}, "reason": "The second sense is wrong.", "source": "https://www.mdbg.net/"},
+  "status": 201,
+  "answer": {"id": 31, "entry": {"id": 7001, "language": "zh", "written": "猫"}, "kind": "meaning", "group": null,
+   "before": {"sense": {"pos": [], "glosses": ["wrong sense"]}},
+   "after": {"sense": {"dictionaryId": 1, "ord": 1, "pos": ["n"], "glosses": ["right sense"]}},
+   "conflict": false, "reason": "The second sense is wrong.", "source": "https://www.mdbg.net/", "license": "CC BY-SA 4.0",
+   "status": "pending", "note": "", "createdAt": "2026-12-02T10:00:00Z", "decidedAt": null},
+  "errors": {"unknownEntry": 404, "notInGroup": 404, "badInput": 422, "personalDictionary": 422, "noSuchSense": 422, "tooManyWaiting": 422, "unknownMember": 400, "overBudget": 429}
+ },
+ "patches": {
+  "reading": {"readings": [{"type": "pinyin", "value": "māo"}]},
+  "meaning": {"sense": {"dictionaryId": 1, "ord": 1, "pos": [], "glosses": ["right sense"]}},
+  "partOfSpeech": {"sense": {"dictionaryId": 1, "ord": 0, "pos": ["n"], "glosses": ["cat"]}},
+  "measureWord": {"sense": {"dictionaryId": 1, "ord": -1, "pos": [], "glosses": ["CL:隻|只[zhi1]"]}},
+  "example": {"example": {"text": "我家有一只猫。", "translation": "We have a cat."}}
+ },
+ "mine": {"route": "GET /api/corrections/mine", "answer": {"corrections": [
+  {"id": 31, "entry": {"id": 7001, "language": "zh", "written": "猫"}, "kind": "meaning", "group": {"id": 3, "name": "Class 3B"},
+   "before": {"sense": {"pos": [], "glosses": ["wrong sense"]}}, "after": {"sense": {"dictionaryId": 1, "ord": 1, "pos": [], "glosses": ["right sense"]}},
+   "conflict": false, "reason": "The second sense is wrong.", "source": "", "license": "CC BY-SA 4.0",
+   "status": "approved", "note": "Thanks, fixed.", "createdAt": "2026-12-02T10:00:00Z", "decidedAt": "2026-12-02T11:00:00Z"}
+ ]}},
+ "withdraw": {"route": "DELETE /api/corrections/{id}", "status": 204, "notMineOrDecided": 404},
+ "queue": {
+  "routes": ["GET /api/admin/corrections?status=pending|approved|closed", "GET /api/groups/{id}/corrections?status=pending|approved|closed"],
+  "answer": {"corrections": [
+   {"id": 31, "entry": {"id": 7001, "language": "zh", "written": "猫"}, "kind": "meaning", "group": {"id": 3, "name": "Class 3B"},
+    "before": {"sense": {"pos": [], "glosses": ["wrong sense"]}}, "after": {"sense": {"dictionaryId": 1, "ord": 1, "pos": [], "glosses": ["right sense"]}},
+    "now": {"sense": {"pos": [], "glosses": ["upstream sense"]}},
+    "conflict": true, "reason": "The second sense is wrong.", "source": "", "license": "CC BY-SA 4.0",
+    "status": "approved", "note": "", "author": {"userId": 9, "username": "tom"}, "createdAt": "2026-12-02T10:00:00Z", "decidedAt": "2026-12-02T11:00:00Z"}
+  ]},
+  "errors": {"badStatus": 422, "notReviewer": 403}
+ },
+ "decision": {
+  "routes": ["POST /api/admin/corrections/{id}/decision", "POST /api/groups/{id}/corrections/{correctionId}/decision"],
+  "bodies": [
+   {"action": "approve", "note": "Thanks."},
+   {"action": "approve", "patch": {"sense": {"dictionaryId": 1, "ord": 1, "pos": [], "glosses": ["a better sense"]}}, "note": "Edited the wording."},
+   {"action": "reject", "note": "CC-CEDICT is right here."},
+   {"action": "revert", "note": ""}
+  ],
+  "answer": "the correction as in mine (without author)",
+  "errors": {"otherScopeOrBlocked": 404, "wrongState": 409, "badInput": 422}
+ },
+ "export": {
+  "routes": ["GET /api/admin/corrections/export", "GET /api/groups/{id}/corrections/export"],
+  "answer": {"format": "qinqin-corrections", "version": 1, "exportedAt": "2026-12-02T12:00:00Z", "contributors": "contributors of this server", "corrections": [
+   {"id": 31, "entry": {"id": 7001, "language": "zh", "key": "猫", "written": "猫"}, "kind": "meaning", "dictionary": {"packId": "cc-cedict", "name": "CC-CEDICT"},
+    "before": {"sense": {"pos": [], "glosses": ["wrong sense"]}}, "after": {"sense": {"dictionaryId": 1, "ord": 1, "pos": [], "glosses": ["right sense"]}},
+    "reason": "The second sense is wrong.", "source": "", "license": "CC BY-SA 4.0", "approvedAt": "2026-12-02T11:00:00Z"}
+  ]}
+ },
+ "entry": {
+  "routes": ["GET /api/entries/{id}", "PUT /api/entries/{id}"],
+  "note": "The entry answer gains corrections (absent when none applies) and, on a corrected or added sense group, corrected (server or group) and correctionId.",
+  "corrections": [
+   {"id": 31, "kind": "meaning", "group": null},
+   {"id": 40, "kind": "example", "group": {"id": 3, "name": "Class 3B"}, "example": {"text": "我家有一只猫。", "translation": "We have a cat."}}
+  ],
+  "senseGroup": {"corrected": "server", "correctionId": 31}
+ }
+}

@@ -182,6 +182,12 @@
 			"owner": "self"
 		},
 		{
+			"pattern": "DELETE /api/corrections/{id}",
+			"access": "user",
+			"token": null,
+			"owner": "object"
+		},
+		{
 			"pattern": "DELETE /api/entries/{id}/examples/{draftId}",
 			"access": "user",
 			"token": null,
@@ -198,6 +204,24 @@
 			"access": "user",
 			"token": null,
 			"owner": "workspace"
+		},
+		{
+			"pattern": "DELETE /api/friend-requests/{id}",
+			"access": "user",
+			"token": null,
+			"owner": "object"
+		},
+		{
+			"pattern": "DELETE /api/friends/{userId}",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
+			"pattern": "DELETE /api/friends/{userId}/goal",
+			"access": "user",
+			"token": null,
+			"owner": "self"
 		},
 		{
 			"pattern": "DELETE /api/groups/{id}/announcements/{announcementId}",
@@ -224,6 +248,12 @@
 			"owner": "group"
 		},
 		{
+			"pattern": "DELETE /api/groups/{id}/shared-books/{bookId}",
+			"access": "group-admin",
+			"token": null,
+			"owner": "group"
+		},
+		{
 			"pattern": "DELETE /api/journal/conversations/{id}",
 			"access": "user",
 			"token": null,
@@ -236,7 +266,19 @@
 			"owner": "object"
 		},
 		{
+			"pattern": "DELETE /api/journal/entries/{id}/share",
+			"access": "user",
+			"token": null,
+			"owner": "object"
+		},
+		{
 			"pattern": "DELETE /api/journal/photos/{id}",
+			"access": "user",
+			"token": null,
+			"owner": "object"
+		},
+		{
+			"pattern": "DELETE /api/journal/shared/{id}/comments/{commentId}",
 			"access": "user",
 			"token": null,
 			"owner": "object"
@@ -269,6 +311,12 @@
 			"owner": "object"
 		},
 		{
+			"pattern": "DELETE /api/library/books/{id}/share",
+			"access": "user",
+			"token": null,
+			"owner": "object"
+		},
+		{
 			"pattern": "DELETE /api/push/subscriptions/{id}",
 			"access": "user",
 			"token": null,
@@ -291,6 +339,12 @@
 		},
 		{
 			"pattern": "DELETE /api/shared-decks/{id}",
+			"access": "user",
+			"token": null,
+			"owner": "object"
+		},
+		{
+			"pattern": "DELETE /api/shared-notes/{id}",
 			"access": "user",
 			"token": null,
 			"owner": "object"
@@ -402,6 +456,18 @@
 			"access": "public",
 			"token": null,
 			"owner": "ticket"
+		},
+		{
+			"pattern": "GET /api/admin/corrections",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "GET /api/admin/corrections/export",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
 		},
 		{
 			"pattern": "GET /api/admin/dashboard",
@@ -735,6 +801,12 @@
 			"owner": "server"
 		},
 		{
+			"pattern": "GET /api/corrections/mine",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
 			"pattern": "GET /api/courses",
 			"access": "user",
 			"token": null,
@@ -810,6 +882,12 @@
 			"owner": "server"
 		},
 		{
+			"pattern": "GET /api/entries/{id}/shared-notes",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
 			"pattern": "GET /api/events",
 			"access": "user",
 			"token": {
@@ -858,6 +936,24 @@
 			"owner": "server"
 		},
 		{
+			"pattern": "GET /api/friends",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
+			"pattern": "GET /api/friends/candidates",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
+			"pattern": "GET /api/friends/nudges",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
 			"pattern": "GET /api/grammar",
 			"access": "public",
 			"token": {
@@ -889,6 +985,18 @@
 		},
 		{
 			"pattern": "GET /api/groups/{id}/announcements",
+			"access": "group-admin",
+			"token": null,
+			"owner": "group"
+		},
+		{
+			"pattern": "GET /api/groups/{id}/corrections",
+			"access": "group-admin",
+			"token": null,
+			"owner": "group"
+		},
+		{
+			"pattern": "GET /api/groups/{id}/corrections/export",
 			"access": "group-admin",
 			"token": null,
 			"owner": "group"
@@ -1002,6 +1110,12 @@
 			"owner": "object"
 		},
 		{
+			"pattern": "GET /api/journal/entries/{id}/share",
+			"access": "user",
+			"token": null,
+			"owner": "object"
+		},
+		{
 			"pattern": "GET /api/journal/photos/{id}",
 			"access": "user",
 			"token": null,
@@ -1012,6 +1126,24 @@
 			"access": "user",
 			"token": null,
 			"owner": "workspace"
+		},
+		{
+			"pattern": "GET /api/journal/shared",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
+			"pattern": "GET /api/journal/shared/notices",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
+			"pattern": "GET /api/journal/shared/{id}",
+			"access": "user",
+			"token": null,
+			"owner": "object"
 		},
 		{
 			"pattern": "GET /api/journal/suggestions",
@@ -1089,10 +1221,28 @@
 			"owner": "object"
 		},
 		{
+			"pattern": "GET /api/library/books/{id}/share",
+			"access": "user",
+			"token": null,
+			"owner": "object"
+		},
+		{
+			"pattern": "GET /api/library/books/{id}/shared-highlights",
+			"access": "user",
+			"token": null,
+			"owner": "object"
+		},
+		{
 			"pattern": "GET /api/library/graded",
 			"access": "user",
 			"token": null,
 			"owner": "server"
+		},
+		{
+			"pattern": "GET /api/library/shared",
+			"access": "user",
+			"token": null,
+			"owner": "self"
 		},
 		{
 			"pattern": "GET /api/library/sources",
@@ -1647,6 +1797,12 @@
 			"owner": "admin"
 		},
 		{
+			"pattern": "POST /api/admin/corrections/{id}/decision",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
 			"pattern": "POST /api/admin/defaults/apply",
 			"access": "admin",
 			"token": null,
@@ -2008,6 +2164,12 @@
 			"owner": "server"
 		},
 		{
+			"pattern": "POST /api/entries/{id}/corrections",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
 			"pattern": "POST /api/entries/{id}/examples",
 			"access": "user",
 			"token": null,
@@ -2035,6 +2197,12 @@
 			"owner": "object"
 		},
 		{
+			"pattern": "POST /api/entries/{id}/shared-notes",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
 			"pattern": "POST /api/events/batch",
 			"access": "user",
 			"token": {
@@ -2048,6 +2216,30 @@
 			"access": "user",
 			"token": null,
 			"owner": "workspace"
+		},
+		{
+			"pattern": "POST /api/friend-requests",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
+			"pattern": "POST /api/friend-requests/{id}/accept",
+			"access": "user",
+			"token": null,
+			"owner": "object"
+		},
+		{
+			"pattern": "POST /api/friends/nudges/{id}/seen",
+			"access": "user",
+			"token": null,
+			"owner": "object"
+		},
+		{
+			"pattern": "POST /api/friends/{userId}/nudges",
+			"access": "user",
+			"token": null,
+			"owner": "self"
 		},
 		{
 			"pattern": "POST /api/groups/join",
@@ -2069,6 +2261,12 @@
 		},
 		{
 			"pattern": "POST /api/groups/{id}/announcements",
+			"access": "group-admin",
+			"token": null,
+			"owner": "group"
+		},
+		{
+			"pattern": "POST /api/groups/{id}/corrections/{correctionId}/decision",
 			"access": "group-admin",
 			"token": null,
 			"owner": "group"
@@ -2158,6 +2356,24 @@
 			"owner": "workspace"
 		},
 		{
+			"pattern": "POST /api/journal/shared/notices/seen",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
+			"pattern": "POST /api/journal/shared/{id}/comments",
+			"access": "user",
+			"token": null,
+			"owner": "object"
+		},
+		{
+			"pattern": "POST /api/journal/shared/{id}/corrections",
+			"access": "user",
+			"token": null,
+			"owner": "object"
+		},
+		{
 			"pattern": "POST /api/journal/suggestions",
 			"access": "user",
 			"token": null,
@@ -2198,6 +2414,12 @@
 			"access": "user",
 			"token": null,
 			"owner": "workspace"
+		},
+		{
+			"pattern": "POST /api/library/shared/{id}/open",
+			"access": "user",
+			"token": null,
+			"owner": "object"
 		},
 		{
 			"pattern": "POST /api/library/sources/{source}/import",
@@ -2458,6 +2680,24 @@
 			"owner": "self"
 		},
 		{
+			"pattern": "PUT /api/friends/sharing",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
+			"pattern": "PUT /api/friends/{userId}/goal",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
+			"pattern": "PUT /api/friends/{userId}/mute",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
 			"pattern": "PUT /api/groups/{id}/defaults",
 			"access": "group-admin",
 			"token": null,
@@ -2488,6 +2728,12 @@
 			"owner": "object"
 		},
 		{
+			"pattern": "PUT /api/journal/entries/{id}/share",
+			"access": "user",
+			"token": null,
+			"owner": "object"
+		},
+		{
 			"pattern": "PUT /api/journal/photos/{id}/keepalive",
 			"access": "user",
 			"token": null,
@@ -2498,6 +2744,12 @@
 			"access": "user",
 			"token": null,
 			"owner": "workspace"
+		},
+		{
+			"pattern": "PUT /api/journal/shared/{id}/corrections/{commentId}",
+			"access": "user",
+			"token": null,
+			"owner": "object"
 		},
 		{
 			"pattern": "PUT /api/library/books/{id}/bookmarks/{bid}",
@@ -2527,6 +2779,18 @@
 			"owner": "object"
 		},
 		{
+			"pattern": "PUT /api/library/books/{id}/share",
+			"access": "user",
+			"token": null,
+			"owner": "object"
+		},
+		{
+			"pattern": "PUT /api/library/books/{id}/shared-highlights",
+			"access": "user",
+			"token": null,
+			"owner": "object"
+		},
+		{
 			"pattern": "PUT /api/me/interface-language",
 			"access": "user",
 			"token": null,
@@ -2552,6 +2816,18 @@
 				"workspace": "query"
 			},
 			"owner": "workspace"
+		},
+		{
+			"pattern": "PUT /api/shared-notes/{id}",
+			"access": "user",
+			"token": null,
+			"owner": "object"
+		},
+		{
+			"pattern": "PUT /api/shared-notes/{id}/vote",
+			"access": "user",
+			"token": null,
+			"owner": "object"
 		},
 		{
 			"pattern": "PUT /api/themes/own/{id}",

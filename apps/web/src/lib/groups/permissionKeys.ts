@@ -10,6 +10,11 @@ export const PERMISSION_KEYS: readonly PermissionKey[] = [
 	'changeLanguage',
 	'changeTheme',
 	'importDictionaries',
+	'social',
+	'directContact',
+	'shareJournal',
+	'shareTexts',
+	'shareNotes',
 	'publishDecks'
 ];
 
@@ -23,6 +28,11 @@ export const PERMISSION_TEXT: Record<PermissionKey, { label: MessageKey; hint: M
 		label: 'groups.permissions.key.importDictionaries.label',
 		hint: 'groups.permissions.key.importDictionaries.hint'
 	},
+	social: { label: 'groups.permissions.key.social.label', hint: 'groups.permissions.key.social.hint' },
+	directContact: { label: 'groups.permissions.key.directContact.label', hint: 'groups.permissions.key.directContact.hint' },
+	shareJournal: { label: 'groups.permissions.key.shareJournal.label', hint: 'groups.permissions.key.shareJournal.hint' },
+	shareTexts: { label: 'groups.permissions.key.shareTexts.label', hint: 'groups.permissions.key.shareTexts.hint' },
+	shareNotes: { label: 'groups.permissions.key.shareNotes.label', hint: 'groups.permissions.key.shareNotes.hint' },
 	publishDecks: { label: 'groups.permissions.key.publishDecks.label', hint: 'groups.permissions.key.publishDecks.hint' }
 };
 

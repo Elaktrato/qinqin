@@ -31,6 +31,34 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## New
 
+- **Friends** (#236, `/friends`, Settings → Account): ask people from your groups or by exact user name or email
+  (the form never says whether an account exists), choose what friends see (streak, today's goal, this week's
+  numbers, the current course section; all off), send "Keep going!" or "Study together?" nudges (muted per friend,
+  20 a day) and take on a shared goal for the week. The administrator switches it off with the new **Friends**
+  permission's default; **Contact other members** (`directContact`) turns on #329's contact rule. Migration 092.
+- **Journal sharing** (#59, `/shared-journal`, the journal editor's **Share this entry**): share an entry with
+  friends and groups; readers comment and suggest corrections marked like the AI review's, and the author accepts,
+  dismisses or replies to each (accepting never edits the entry). Photos are never shared. New activity shows in the
+  app and, for the first unseen notice, by push or email through the reminder channels. The new **Journal sharing**
+  permission (`shareJournal`) switches it off per group or by default. Migration 094.
+- **Shared library** (#322, the library's **Share** and **Shared with you**): share a book or text with your groups;
+  members read it through their own copy with every reader feature, their progress, bookmarks and highlights private,
+  and the text is stored once under the sharer's quota. Group highlights are off by default: the sharer allows them
+  per group and each reader chooses to show their own. The share panel says the sharer is responsible for the right
+  to share; group admins remove a book from their group, and shared books can be reported. The new **Shared
+  library** permission (`shareTexts`) switches it off per group or by default. Migration 095.
+- **Shared mnemonics** (#332, the entry page under **Your note**): share a mnemonic or note on an entry with one of
+  your groups or everyone on the server, named or anonymously (the author is never shown to other learners or group
+  admins; server administrators see it on a report); upvote with visible counts, copy one into your own note (it links
+  back), edit and withdraw your own; the interface language's mnemonics come first; kept offline with the entry. The
+  new **Shared mnemonics** permission (`shareNotes`) switches it off per group or by default. Migration 096.
+- **Dictionary corrections** (#333, the entry page's **Suggest a correction**, `/corrections`, Settings → Admin →
+  Corrections, a group's page): suggest a correction of a reading, a meaning, a part of speech, a measure word or an
+  example for the server or one of your groups, with a reason and a source; server administrators or the group's
+  admins approve (also edited), reject or revert it with a note. Approved corrections form a layer over the
+  dictionaries in the entry, lookup and entry-bases answers, labelled on the page and reportable; a dictionary update that
+  changes the corrected value flags the correction for review instead of losing it. Corrections of share-alike
+  dictionaries keep their licence, others are CC BY 4.0; the approved ones export as a file for upstream. Migration 097.
 - **Maintenance mode** (#340, Settings → Admin → Maintenance, `qinqin maintenance on|off|status`,
   `QINQIN_MAINTENANCE`): a read-only state with a message for everyone before an update or a restore. Reading and
   studying go on (reviews wait on the device and are sent afterwards), administrators sign in and do the maintenance

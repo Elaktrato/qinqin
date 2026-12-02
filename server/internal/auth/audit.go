@@ -58,6 +58,9 @@ var auditKeys = map[string]bool{
 	"reportId": true, "kind": true,
 	// Shared decks (#142): the deck's id on a takedown or an approval.
 	"deckId": true,
+	// Dictionary corrections (#333): the correction's id; its kind goes in
+	// "kind", its group in "groupId". Never the text, the reason or the note.
+	"correctionId": true,
 	// Sign-in providers (#337) use "provider" (the provider's slug, chosen by
 	// an administrator) and "field"; never a subject, an email or a token.
 }

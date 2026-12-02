@@ -120,6 +120,10 @@
 		"access": "user"
 	},
 	{
+		"pattern": "DELETE /api/corrections/{id}",
+		"access": "user"
+	},
+	{
 		"pattern": "DELETE /api/entries/{id}/examples/{draftId}",
 		"access": "user"
 	},
@@ -129,6 +133,18 @@
 	},
 	{
 		"pattern": "DELETE /api/events/lookups",
+		"access": "user"
+	},
+	{
+		"pattern": "DELETE /api/friend-requests/{id}",
+		"access": "user"
+	},
+	{
+		"pattern": "DELETE /api/friends/{userId}",
+		"access": "user"
+	},
+	{
+		"pattern": "DELETE /api/friends/{userId}/goal",
 		"access": "user"
 	},
 	{
@@ -148,6 +164,10 @@
 		"access": "group-admin"
 	},
 	{
+		"pattern": "DELETE /api/groups/{id}/shared-books/{bookId}",
+		"access": "group-admin"
+	},
+	{
 		"pattern": "DELETE /api/journal/conversations/{id}",
 		"access": "user"
 	},
@@ -156,7 +176,15 @@
 		"access": "user"
 	},
 	{
+		"pattern": "DELETE /api/journal/entries/{id}/share",
+		"access": "user"
+	},
+	{
 		"pattern": "DELETE /api/journal/photos/{id}",
+		"access": "user"
+	},
+	{
+		"pattern": "DELETE /api/journal/shared/{id}/comments/{commentId}",
 		"access": "user"
 	},
 	{
@@ -169,6 +197,10 @@
 	},
 	{
 		"pattern": "DELETE /api/library/books/{id}/highlights/{hid}",
+		"access": "user"
+	},
+	{
+		"pattern": "DELETE /api/library/books/{id}/share",
 		"access": "user"
 	},
 	{
@@ -185,6 +217,10 @@
 	},
 	{
 		"pattern": "DELETE /api/shared-decks/{id}",
+		"access": "user"
+	},
+	{
+		"pattern": "DELETE /api/shared-notes/{id}",
 		"access": "user"
 	},
 	{
@@ -258,6 +294,14 @@
 	{
 		"pattern": "GET /api/admin/backup/{ticket}",
 		"access": "public"
+	},
+	{
+		"pattern": "GET /api/admin/corrections",
+		"access": "admin"
+	},
+	{
+		"pattern": "GET /api/admin/corrections/export",
+		"access": "admin"
 	},
 	{
 		"pattern": "GET /api/admin/dashboard",
@@ -464,6 +508,10 @@
 		"access": "public"
 	},
 	{
+		"pattern": "GET /api/corrections/mine",
+		"access": "user"
+	},
+	{
 		"pattern": "GET /api/courses",
 		"access": "user"
 	},
@@ -508,6 +556,10 @@
 		"access": "user"
 	},
 	{
+		"pattern": "GET /api/entries/{id}/shared-notes",
+		"access": "user"
+	},
+	{
 		"pattern": "GET /api/events",
 		"access": "user"
 	},
@@ -532,6 +584,18 @@
 		"access": "user"
 	},
 	{
+		"pattern": "GET /api/friends",
+		"access": "user"
+	},
+	{
+		"pattern": "GET /api/friends/candidates",
+		"access": "user"
+	},
+	{
+		"pattern": "GET /api/friends/nudges",
+		"access": "user"
+	},
+	{
 		"pattern": "GET /api/grammar",
 		"access": "public"
 	},
@@ -549,6 +613,14 @@
 	},
 	{
 		"pattern": "GET /api/groups/{id}/announcements",
+		"access": "group-admin"
+	},
+	{
+		"pattern": "GET /api/groups/{id}/corrections",
+		"access": "group-admin"
+	},
+	{
+		"pattern": "GET /api/groups/{id}/corrections/export",
 		"access": "group-admin"
 	},
 	{
@@ -624,11 +696,27 @@
 		"access": "user"
 	},
 	{
+		"pattern": "GET /api/journal/entries/{id}/share",
+		"access": "user"
+	},
+	{
 		"pattern": "GET /api/journal/photos/{id}",
 		"access": "user"
 	},
 	{
 		"pattern": "GET /api/journal/settings",
+		"access": "user"
+	},
+	{
+		"pattern": "GET /api/journal/shared",
+		"access": "user"
+	},
+	{
+		"pattern": "GET /api/journal/shared/notices",
+		"access": "user"
+	},
+	{
+		"pattern": "GET /api/journal/shared/{id}",
 		"access": "user"
 	},
 	{
@@ -668,7 +756,19 @@
 		"access": "user"
 	},
 	{
+		"pattern": "GET /api/library/books/{id}/share",
+		"access": "user"
+	},
+	{
+		"pattern": "GET /api/library/books/{id}/shared-highlights",
+		"access": "user"
+	},
+	{
 		"pattern": "GET /api/library/graded",
+		"access": "user"
+	},
+	{
+		"pattern": "GET /api/library/shared",
 		"access": "user"
 	},
 	{
@@ -992,6 +1092,10 @@
 		"access": "admin"
 	},
 	{
+		"pattern": "POST /api/admin/corrections/{id}/decision",
+		"access": "admin"
+	},
+	{
 		"pattern": "POST /api/admin/defaults/apply",
 		"access": "admin"
 	},
@@ -1228,6 +1332,10 @@
 		"access": "user"
 	},
 	{
+		"pattern": "POST /api/entries/{id}/corrections",
+		"access": "user"
+	},
+	{
 		"pattern": "POST /api/entries/{id}/examples",
 		"access": "user"
 	},
@@ -1244,11 +1352,31 @@
 		"access": "user"
 	},
 	{
+		"pattern": "POST /api/entries/{id}/shared-notes",
+		"access": "user"
+	},
+	{
 		"pattern": "POST /api/events/batch",
 		"access": "user"
 	},
 	{
 		"pattern": "POST /api/export/cards",
+		"access": "user"
+	},
+	{
+		"pattern": "POST /api/friend-requests",
+		"access": "user"
+	},
+	{
+		"pattern": "POST /api/friend-requests/{id}/accept",
+		"access": "user"
+	},
+	{
+		"pattern": "POST /api/friends/nudges/{id}/seen",
+		"access": "user"
+	},
+	{
+		"pattern": "POST /api/friends/{userId}/nudges",
 		"access": "user"
 	},
 	{
@@ -1265,6 +1393,10 @@
 	},
 	{
 		"pattern": "POST /api/groups/{id}/announcements",
+		"access": "group-admin"
+	},
+	{
+		"pattern": "POST /api/groups/{id}/corrections/{correctionId}/decision",
 		"access": "group-admin"
 	},
 	{
@@ -1324,6 +1456,18 @@
 		"access": "user"
 	},
 	{
+		"pattern": "POST /api/journal/shared/notices/seen",
+		"access": "user"
+	},
+	{
+		"pattern": "POST /api/journal/shared/{id}/comments",
+		"access": "user"
+	},
+	{
+		"pattern": "POST /api/journal/shared/{id}/corrections",
+		"access": "user"
+	},
+	{
 		"pattern": "POST /api/journal/suggestions",
 		"access": "user"
 	},
@@ -1345,6 +1489,10 @@
 	},
 	{
 		"pattern": "POST /api/library/read-next",
+		"access": "user"
+	},
+	{
+		"pattern": "POST /api/library/shared/{id}/open",
 		"access": "user"
 	},
 	{
@@ -1508,6 +1656,18 @@
 		"access": "user"
 	},
 	{
+		"pattern": "PUT /api/friends/sharing",
+		"access": "user"
+	},
+	{
+		"pattern": "PUT /api/friends/{userId}/goal",
+		"access": "user"
+	},
+	{
+		"pattern": "PUT /api/friends/{userId}/mute",
+		"access": "user"
+	},
+	{
 		"pattern": "PUT /api/groups/{id}/defaults",
 		"access": "group-admin"
 	},
@@ -1528,11 +1688,19 @@
 		"access": "user"
 	},
 	{
+		"pattern": "PUT /api/journal/entries/{id}/share",
+		"access": "user"
+	},
+	{
 		"pattern": "PUT /api/journal/photos/{id}/keepalive",
 		"access": "user"
 	},
 	{
 		"pattern": "PUT /api/journal/settings",
+		"access": "user"
+	},
+	{
+		"pattern": "PUT /api/journal/shared/{id}/corrections/{commentId}",
 		"access": "user"
 	},
 	{
@@ -1545,6 +1713,14 @@
 	},
 	{
 		"pattern": "PUT /api/library/books/{id}/position",
+		"access": "user"
+	},
+	{
+		"pattern": "PUT /api/library/books/{id}/share",
+		"access": "user"
+	},
+	{
+		"pattern": "PUT /api/library/books/{id}/shared-highlights",
 		"access": "user"
 	},
 	{
@@ -1561,6 +1737,14 @@
 	},
 	{
 		"pattern": "PUT /api/rows/{key}",
+		"access": "user"
+	},
+	{
+		"pattern": "PUT /api/shared-notes/{id}",
+		"access": "user"
+	},
+	{
+		"pattern": "PUT /api/shared-notes/{id}/vote",
 		"access": "user"
 	},
 	{

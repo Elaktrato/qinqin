@@ -1,0 +1,107 @@
+// Dictionary corrections (#333, docs/contracts/corrections/): a learner suggests a correction of one field of an
+// entry for the server or one of their groups; server admins (the server's) or a group's group admins (the group's)
+// approve, edit and approve, reject or revert. Rules live in lib/corrections/corrections.ts.
+import { api } from './client';
+import type { AppliedCorrection } from './types';
+
+export type CorrectionKind = AppliedCorrection['kind'];
+export const CORRECTION_KINDS: readonly CorrectionKind[] = ['reading', 'meaning', 'partOfSpeech', 'measureWord', 'example'];
+
+export interface ReadingValue {
+	type: string;
+	value: string;
+}
+
+export interface SensePatch {
+	dictionaryId: number;
+	/** 0-based position among the dictionary's senses on the entry; -1 adds a sense. */
+	ord: number;
+	pos: string[];
+	glosses: string[];
+}
+
+export interface CorrectionPatch {
+	readings?: ReadingValue[];
+	sense?: SensePatch;
+	example?: { text: string; translation: string };
+}
+
+/** The value a correction changes: readings, a sense (null/absent for an added one), nothing for an example. */
+export interface CorrectionBase {
+	readings?: ReadingValue[];
+	sense?: { pos: string[]; glosses: string[] } | null;
+}
+
+export type CorrectionStatus = 'pending' | 'approved' | 'rejected' | 'reverted';
+
+export interface Correction {
+	id: number;
+	entry: { id: number; language: string; written: string };
+	kind: CorrectionKind;
+	group: { id: number; name: string } | null;
+	before: CorrectionBase;
+	after: CorrectionPatch;
+	/** On an approved correction a pack update changed (conflict): the pack's current value. */
+	now?: CorrectionBase;
+	conflict: boolean;
+	reason: string;
+	source: string;
+	license: string;
+	status: CorrectionStatus;
+	note: string;
+	/** In the review queues only. */
+	author?: { userId: number; username: string };
+	createdAt: string;
+	decidedAt: string | null;
+}
+
+export interface CorrectionInput {
+	kind: CorrectionKind;
+	groupId?: number;
+	patch: CorrectionPatch;
+	reason: string;
+	source: string;
+}
+
+export type CorrectionScope = { kind: 'server' } | { kind: 'group'; groupId: number };
+export type QueueStatus = 'pending' | 'approved' | 'closed';
+export type DecisionAction = 'approve' | 'reject' | 'revert';
+
+function base(scope: CorrectionScope): string {
+	return scope.kind === 'server' ? '/api/admin/corrections' : `/api/groups/${scope.groupId}/corrections`;
+}
+
+export function suggestCorrection(entryId: number, input: CorrectionInput): Promise<Correction> {
+	return api<Correction>(`/api/entries/${entryId}/corrections`, {
+		method: 'POST',
+		body: input
+	});
+}
+
+export async function myCorrections(): Promise<Correction[]> {
+	return (await api<{ corrections?: Correction[] }>('/api/corrections/mine')).corrections ?? [];
+}
+
+export function withdrawCorrection(id: number): Promise<void> {
+	return api<void>(`/api/corrections/${id}`, { method: 'DELETE' });
+}
+
+export async function correctionQueue(scope: CorrectionScope, status: QueueStatus): Promise<Correction[]> {
+	return (await api<{ corrections?: Correction[] }>(`${base(scope)}?status=${status}`)).corrections ?? [];
+}
+
+export function decideCorrection(
+	scope: CorrectionScope,
+	id: number,
+	decision: { action: DecisionAction; patch?: CorrectionPatch; note: string }
+): Promise<Correction> {
+	return api<Correction>(`${base(scope)}/${id}/decision`, {
+		method: 'POST',
+		body: decision
+	});
+}
+
+/** The scope's approved corrections as the export file's JSON. */
+export function exportCorrections(scope: CorrectionScope): Promise<unknown> {
+	return api<unknown>(`${base(scope)}/export`);
+}

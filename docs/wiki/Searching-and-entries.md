@@ -103,6 +103,11 @@ In the entry's side column, **Your note** keeps one private note per word: a mne
 - A note belongs to the current workspace, even for a word of another language, like Add to deck. Two workspaces keep separate notes.
 - It syncs to your other devices, is in [your backup](Your-data), and appears on the flashcard answer side (see [Flashcards: study sessions](Flashcards-study-sessions)).
 - Notes are not searchable yet.
+- **Shared mnemonics** under your note list what others shared on the word; you can upvote them, copy one into your note and share your own with your groups or everyone ([Shared mnemonics](Shared-mnemonics)).
+
+## Dictionary corrections
+
+A wrong reading, meaning, part of speech or measure word, or a missing example: **Suggest a correction** on the entry page sends it to the server administrators or your group's admins, and approved corrections show for everyone in that scope, labelled **Corrected on this server** or **in** the group ([Dictionary corrections](Dictionary-corrections)).
 
 ## Add to deck
 

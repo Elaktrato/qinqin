@@ -53,6 +53,50 @@ var gatedRoutes = map[string]permissions.Key{
 	"POST /api/translation/exercises":                              permissions.AIOwnKey,
 	"POST /api/translation/exercises/{id}/followups/ask":           permissions.AIOwnKey,
 
+	// Friends (#236): every route; the server default is the administrator's switch.
+	"GET /api/friends":                      permissions.Social,
+	"PUT /api/friends/sharing":              permissions.Social,
+	"GET /api/friends/candidates":           permissions.Social,
+	"POST /api/friend-requests":             permissions.Social,
+	"POST /api/friend-requests/{id}/accept": permissions.Social,
+	"DELETE /api/friend-requests/{id}":      permissions.Social,
+	"DELETE /api/friends/{userId}":          permissions.Social,
+	"PUT /api/friends/{userId}/mute":        permissions.Social,
+	"POST /api/friends/{userId}/nudges":     permissions.Social,
+	"GET /api/friends/nudges":               permissions.Social,
+	"POST /api/friends/nudges/{id}/seen":    permissions.Social,
+	"PUT /api/friends/{userId}/goal":        permissions.Social,
+	"DELETE /api/friends/{userId}/goal":     permissions.Social,
+
+	// Journal sharing (#59): every route.
+	"GET /api/journal/entries/{id}/share":                  permissions.ShareJournal,
+	"PUT /api/journal/entries/{id}/share":                  permissions.ShareJournal,
+	"DELETE /api/journal/entries/{id}/share":               permissions.ShareJournal,
+	"GET /api/journal/shared":                              permissions.ShareJournal,
+	"GET /api/journal/shared/{id}":                         permissions.ShareJournal,
+	"POST /api/journal/shared/{id}/comments":               permissions.ShareJournal,
+	"POST /api/journal/shared/{id}/corrections":            permissions.ShareJournal,
+	"PUT /api/journal/shared/{id}/corrections/{commentId}": permissions.ShareJournal,
+	"DELETE /api/journal/shared/{id}/comments/{commentId}": permissions.ShareJournal,
+	"GET /api/journal/shared/notices":                      permissions.ShareJournal,
+	"POST /api/journal/shared/notices/seen":                permissions.ShareJournal,
+
+	// The shared reading library (#322): every route but the group admin's removal.
+	"GET /api/library/books/{id}/share":             permissions.ShareTexts,
+	"PUT /api/library/books/{id}/share":             permissions.ShareTexts,
+	"DELETE /api/library/books/{id}/share":          permissions.ShareTexts,
+	"GET /api/library/shared":                       permissions.ShareTexts,
+	"POST /api/library/shared/{id}/open":            permissions.ShareTexts,
+	"GET /api/library/books/{id}/shared-highlights": permissions.ShareTexts,
+	"PUT /api/library/books/{id}/shared-highlights": permissions.ShareTexts,
+
+	// Shared mnemonics and notes (#332): every route.
+	"GET /api/entries/{id}/shared-notes":  permissions.ShareNotes,
+	"POST /api/entries/{id}/shared-notes": permissions.ShareNotes,
+	"PUT /api/shared-notes/{id}":          permissions.ShareNotes,
+	"DELETE /api/shared-notes/{id}":       permissions.ShareNotes,
+	"PUT /api/shared-notes/{id}/vote":     permissions.ShareNotes,
+
 	"PUT /api/me/interface-language": permissions.ChangeLanguage,
 
 	// Your themes (#311): making or importing one; listing, exporting and deleting stay free.

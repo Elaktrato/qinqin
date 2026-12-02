@@ -19,7 +19,7 @@ type groupEnv struct {
 	annID, benID, catID int64
 	group               string
 	t                   *testing.T
-	db                  *sql.DB // #142's block probes seed through it
+	db                  *sql.DB
 }
 
 func newGroupEnv(t *testing.T) *groupEnv {

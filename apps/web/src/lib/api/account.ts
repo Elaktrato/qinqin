@@ -122,6 +122,16 @@ export interface SelfDeletionPreview {
 	blocks?: number;
 	/** Moderators' warnings to you (#329). */
 	warnings?: number;
+	/** Your friends (#236). */
+	friends?: number;
+	/** Your shared journal entries (#59). */
+	journalShares?: number;
+	/** Your books shared with groups (#322). */
+	libraryShares?: number;
+	/** Your shared mnemonics and notes (#332). */
+	sharedNotes?: number;
+	/** Your waiting and rejected dictionary correction suggestions (#333). */
+	corrections?: number;
 }
 
 export function accountDeletionPreview(): Promise<SelfDeletionPreview> {

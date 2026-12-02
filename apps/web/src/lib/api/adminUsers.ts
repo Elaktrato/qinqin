@@ -61,6 +61,16 @@ export interface DeletionPreview {
 	warnings?: number;
 	/** Personal dictionaries (#318). */
 	dictionaries?: number;
+	/** Friends (#236). */
+	friends?: number;
+	/** Shared journal entries (#59). */
+	journalShares?: number;
+	/** Books shared with groups (#322). */
+	libraryShares?: number;
+	/** Shared mnemonics and notes (#332). */
+	sharedNotes?: number;
+	/** Waiting and rejected dictionary correction suggestions (#333). */
+	corrections?: number;
 	/** Shared decks the account published (#142). */
 	sharedDecks?: number;
 }

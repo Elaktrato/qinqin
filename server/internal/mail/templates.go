@@ -44,6 +44,10 @@ const (
 	// account was disabled. Subjects name only the site.
 	KindInactiveWarning  Kind = "inactive_warning"
 	KindInactiveDisabled Kind = "inactive_disabled"
+	// KindJournalActivity tells a person that something is new on a shared
+	// journal entry (#59), through the reminder channel: it names nobody
+	// and no entry, only the site and the link.
+	KindJournalActivity Kind = "journal_activity"
 )
 
 // The mail catalogue (docs/contracts/i18n/): one flat JSON file per

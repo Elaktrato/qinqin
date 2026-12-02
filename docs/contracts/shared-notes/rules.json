@@ -1,0 +1,26 @@
+{
+ "version": 1,
+ "rule": "shared-notes/rules",
+ "note": "The text and language rules (#332, README.md) and the web's order. Go replays text and language (server/internal/sharednotes/contract_test.go); the web replays text, language, order and copy (apps/web/src/lib/notes/sharedNotes.test.ts). text: want null is refused (422 on the server). order: the server's order (votes, then newest) with the interface language's notes first, each part keeping its order. copy: the personal note after copying the shared text (null: no note yet).",
+ "text": [
+  {"in": "  a\r\nb\rc  \n", "want": "a\nb\nc"},
+  {"in": "<b>x</b>", "want": "<b>x</b>"},
+  {"in": "tab\there", "want": "tab\there"},
+  {"in": "   \n ", "want": null},
+  {"in": "bell\u0007", "want": null},
+  {"in": "　好　", "want": "好"}
+ ],
+ "language": [
+  {"in": "en", "ok": true}, {"in": "zh-hans", "ok": true}, {"in": "ja", "ok": true},
+  {"in": "EN", "ok": false}, {"in": "", "ok": false}, {"in": "e", "ok": false}, {"in": "en_US", "ok": false}
+ ],
+ "order": [
+  {"locale": "de", "in": ["en", "de", "ja", "de"], "want": [1, 3, 0, 2]},
+  {"locale": "en", "in": ["en", "de"], "want": [0, 1]},
+  {"locale": "ja", "in": ["en", "de"], "want": [0, 1]}
+ ],
+ "copy": [
+  {"note": null, "shared": "Frau und Kind", "want": "Frau und Kind"},
+  {"note": "mine", "shared": "Frau und Kind", "want": "mine\n\nFrau und Kind"}
+ ]
+}

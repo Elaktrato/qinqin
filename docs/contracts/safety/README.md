@@ -27,10 +27,9 @@ The one decision every social feature makes before one person reaches another or
 false when either account is missing or **disabled** (suspended), when **either blocks the other**, or when the
 **contact rule** refuses it. Oneself is always allowed.
 
-**The contact rule** is #319's key `directContact`, **reserved** until #236 ships the first social route (a switch
-that gates nothing would mislead the administrator): a person whose groups deny it reaches, and is reached by, only
-the group admins of their own active groups (and the members of groups they lead) and server admins. The rule is
-already in `CanInteract` and replayed by `interact.json`; #236 moves the key from `reserved` to `keys`.
+**The contact rule** is #319's key `directContact`, shipped with the first social routes (#236, friends): a person
+whose groups deny it reaches, and is reached by, only the group admins of their own active groups (and the members of
+groups they lead) and server admins. The rule is in `CanInteract` and replayed by `interact.json`.
 
 The API answers a refused interaction **404 `not_found`**, exactly like an unknown person or object.
 
@@ -59,7 +58,7 @@ budget with `socialBudget(w, userID, action)`. Every sharing dialog says exactly
 ## Reports
 
 - `POST /api/safety/reports` `{target: {kind, id}, reason, note?, groupId?}`. `kind` is `user` (the id is the
-  account's) or a registered content kind; `reason` one of `rules.json` `reasons`; `note` up to 1,000 characters of
+  account's) or a registered content kind (`rules.json` `kinds`: `journalShare` and `journalComment` since #59, `book` since #322, `note` since #332); `reason` one of `rules.json` `reasons`; `note` up to 1,000 characters of
   plain text (line breaks allowed, no other control characters).
 - The answer is **202 `{}` whether or not the report was stored**: a report never confirms that an id exists. It is
   stored only for a person the reporter can see (as for blocking) or content the kind says the reporter sees, never
@@ -92,7 +91,7 @@ budget with `socialBudget(w, userID, action)`. Every sharing dialog says exactly
 ## Rate limits (`rules.json` `throttles`)
 
 Per user and per day, as in-memory buckets (the day's allowance at once, refilling evenly over a day; a restart
-refills them): `friend-request` 20, `nudge` 20, `comment` 100, `share` 50, `publish` 10, `report` 20. Each is the
+refills them): `friend-request` 20, `nudge` 20, `comment` 100, `share` 50, `publish` 10, `report` 20, `suggest` 30 (dictionary corrections, #333). Each is the
 named throttle `social-<action>` in `internal/metrics`' throttle names. Past it: 429 `rate_limited` with
 `Retry-After`.
 

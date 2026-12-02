@@ -36,7 +36,9 @@ export const KEY_AREAS = [
 	'courses',
 	'groups',
 	'announcements',
-	'safety'
+	'safety',
+	'friends',
+	'journalShare'
 ] as const;
 
 export type KeyArea = (typeof KEY_AREAS)[number];

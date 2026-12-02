@@ -297,7 +297,11 @@ func TestLargestItemsCarryNoNames(t *testing.T) {
 }
 
 func TestDatabaseGroups(t *testing.T) {
-	r := scan(t, newFixture(t))
+	f := newFixture(t)
+	// Long glosses keep senses among the LargestTables however many small
+	// tables later migrations add (the row count stays 4).
+	exec(t, f.db, `UPDATE senses SET glosses = '["' || hex(randomblob(4000)) || '"]'`)
+	r := scan(t, f)
 	groups := map[string]int64{}
 	var sum int64
 	for _, g := range r.Database.Groups {

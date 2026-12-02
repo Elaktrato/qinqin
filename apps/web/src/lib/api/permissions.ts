@@ -4,7 +4,7 @@
 import { api } from './client';
 
 /** A shipped permission key (keys.json, in display order: lib/groups/permissionKeys.ts). */
-export type PermissionKey = 'uploadTexts' | 'aiOwnKey' | 'changeLanguage' | 'changeTheme' | 'importDictionaries' | 'publishDecks';
+export type PermissionKey = 'uploadTexts' | 'aiOwnKey' | 'changeLanguage' | 'changeTheme' | 'importDictionaries' | 'social' | 'directContact' | 'shareJournal' | 'shareTexts' | 'shareNotes' | 'publishDecks';
 export type PermissionValue = 'inherit' | 'allow' | 'deny';
 export type PermissionReason = 'default' | 'group' | 'denied' | 'serverAdmin';
 

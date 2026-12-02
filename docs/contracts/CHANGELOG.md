@@ -5,7 +5,7 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## #142 — shared decks (contract 107)
+## #142 — shared decks (contract 112)
 
 - **New contract `shared-decks/`** with the fixtures `deck-file.json` (the deck file, Go and web) and `merge.json` (import
   and update by card, web). **New routes** `GET|POST /api/shared-decks`, `GET /api/shared-decks/{id}`,
@@ -16,6 +16,77 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
 - **New errors** `shared_deck_empty`, `shared_deck_too_large` (422) and `shared_deck_pending` (409). **Deletion
   preview:** new count `sharedDecks`. The #329 content kind `deck` is registered; four routes join `socialRoutes`.
 - A deck row may carry the member `shared` (kept in `extra`): the copy of a shared deck.
+
+## #333 — dictionary corrections, suggested by anyone, reviewed by an admin (contract 111)
+
+- **New folder `corrections/`** with `api.json` (answers, kinds, limits, patch shapes) and `rules.json` (the layer,
+  the licence): a correction of one field of an entry (reading, meaning, part of speech, measure word, example) for
+  the server or a group, reviewed by server admins or the group's group admins, applied on top of the packs (server,
+  then group, then the personal overlay) and flagged when a pack update changes the corrected field.
+- **New routes:** `POST /api/entries/{id}/corrections`, `GET /api/corrections/mine`, `DELETE /api/corrections/{id}`,
+  `GET /api/admin/corrections`, `POST /api/admin/corrections/{id}/decision`, `GET /api/admin/corrections/export`,
+  `GET /api/groups/{id}/corrections`, `POST /api/groups/{id}/corrections/{correctionId}/decision`,
+  `GET /api/groups/{id}/corrections/export`.
+- **Entry answers** (`GET|PUT /api/entries/{id}`): new optional `corrections` and, on a sense group, `corrected` and
+  `correctionId`; `POST /api/entries/bases` and `GET /api/lookup` show corrected readings and senses.
+- **Safety:** the content kind `correction` is registered; new social budget `suggest` (30 a day). **Audit:**
+  `correction_approved`, `correction_rejected`, `correction_reverted`. **Deletion preview:** new count `corrections`.
+
+## #332 — shared mnemonics and notes on entries, for a group or the whole server (contract 110)
+
+- **New folder `shared-notes/`** with `api.json` (answers, limits) and `rules.json` (text, language, the interface
+  language first, copy into my note): a note published on an entry to the whole server or one of the author's
+  groups, named or anonymous (`author: null` for everyone else), upvotes with visible counts.
+- **New routes:** `GET|POST /api/entries/{id}/shared-notes`, `PUT|DELETE /api/shared-notes/{id}`,
+  `PUT /api/shared-notes/{id}/vote`.
+- **Permission key `shareNotes`** (new): it gates every shared notes route; a denied person's notes are out of reach.
+- **Personal notes:** a copied note keeps the shared note's id in the row member `copiedFrom` (`notes/` keeps
+  unknown members verbatim).
+- **Safety:** the content kind `note` is registered (`safety/rules.json` `kinds`); an anonymous note reports to the
+  server administrators only. **Deletion preview:** new count `sharedNotes`. **Offline:** the list joins the service
+  worker's API allowlist.
+
+## #322 — the shared reading library: books shared with groups, linked copies, group highlights (contract 109)
+
+- **New folder `library-sharing/`** with `api.json` (answers, limits, the linked source): a library book shared with
+  groups; members read it through a linked copy of their own (`source: "shared"`, `sourceId` the original's id),
+  whose chapters are the original's; group highlights off by default (the sharer per group, each reader for their
+  own).
+- **New routes:** `GET|PUT|DELETE /api/library/books/{id}/share`, `GET /api/library/shared`,
+  `POST /api/library/shared/{id}/open`, `GET|PUT /api/library/books/{id}/shared-highlights`,
+  `DELETE /api/groups/{id}/shared-books/{bookId}`.
+- **Permission key `shareTexts`** shipped (was reserved): it gates every route but the group admin's removal, and
+  a denied person's copies do not read.
+- **Library answers:** a book may now have `source: "shared"`; the list and get leave out a copy that lost its book.
+- **Safety:** the content kind `book` is registered (`safety/rules.json` `kinds`). **Deletion preview:** new count
+  `libraryShares`.
+
+## #59 — journal sharing: shared entries, comments and peer corrections (contract 108)
+
+- **New folder `journal-sharing/`** with `api.json` (answers, limits, statuses, notice kinds, the push payload): a
+  share of one entry with friends and groups, read live; comments with one level of replies; peer corrections in
+  the review's annotation shape that the author accepts or dismisses; notices.
+- **New routes:** `GET|PUT|DELETE /api/journal/entries/{id}/share`, `GET /api/journal/shared`,
+  `GET /api/journal/shared/{id}`, `POST /api/journal/shared/{id}/comments`, `POST /api/journal/shared/{id}/corrections`,
+  `PUT /api/journal/shared/{id}/corrections/{commentId}`, `DELETE /api/journal/shared/{id}/comments/{commentId}`,
+  `GET /api/journal/shared/notices`, `POST /api/journal/shared/notices/seen`.
+- **Permission key `shareJournal`** shipped (was reserved): it gates every route.
+- **Safety:** the content kinds `journalShare` and `journalComment` are registered (`safety/rules.json` `kinds`).
+- **Push:** a new payload kind `journal` (route `/shared-journal`); **mail:** a new kind `journal_activity`.
+- **New error** `entry_changed` (409). **Deletion preview:** new count `journalShares`.
+
+## #236 — friends: studying together on one server (contract 106)
+
+- **New folder `friends/`** with `api.json` (answers, limits, streak cases): friend requests (202 whatever happened),
+  friendships, four sharing switches (all off), the shared numbers computed on request (streak, today's goal, this
+  week, course), nudges (muted per friend, one unseen per pair) and one shared goal per pair.
+- **New routes:** `GET /api/friends`, `PUT /api/friends/sharing`, `GET /api/friends/candidates`,
+  `POST /api/friend-requests`, `POST /api/friend-requests/{id}/accept`, `DELETE /api/friend-requests/{id}`,
+  `DELETE /api/friends/{userId}`, `PUT /api/friends/{userId}/mute`, `POST /api/friends/{userId}/nudges`,
+  `GET /api/friends/nudges`, `POST /api/friends/nudges/{id}/seen`, `PUT|DELETE /api/friends/{userId}/goal`.
+- **Permission keys `social` and `directContact`** shipped (were reserved): `social` gates every friends route (its
+  server default is the administrator's switch); `directContact` turns on #329's contact rule.
+- **New error** `friend_limit` (409). **Deletion preview:** new count `friends`.
 
 ## #338 — the server dashboard (contract 105)
 

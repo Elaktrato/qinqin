@@ -222,6 +222,10 @@
 		{/if}
 		<button type="button" class="cancel" onclick={onCancel} disabled={saving}>{t('common.action.cancel')}</button>
 	</div>
+	{#if differsFromShared && !hasChanges}
+		<!-- A saved personal edit becomes a suggestion for everyone in one step (#333). -->
+		<p class="suggest"><a href={`/entry/${entry.id}?suggest=reading`}>{t('entry.corrections.fromEdit')}</a></p>
+	{/if}
 
 	{#if saved}
 		<p class="saved" role="status" aria-live="polite">{saved}</p>

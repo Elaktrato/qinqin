@@ -556,6 +556,8 @@ func (s *server) routes() []route {
 		{"GET /api/groups/{id}/members", s.handleGroupMembers, accGroupAdmin, nil, noTok, ownGroup},
 		{"POST /api/groups/{id}/members", s.handleRequestGroupMember, accGroupAdmin, nil, noTok, ownGroup},
 		{"DELETE /api/groups/{id}/members/{userId}", s.handleRemoveGroupMember, accGroupAdmin, nil, noTok, ownGroup},
+		// #322: a group admin removes a shared book from the group.
+		{"DELETE /api/groups/{id}/shared-books/{bookId}", s.handleRemoveGroupBook, accGroupAdmin, nil, noTok, ownGroup},
 		{"GET /api/groups/{id}/invites", s.handleGroupInvites, accGroupAdmin, nil, noTok, ownGroup},
 		{"POST /api/groups/{id}/invites", s.handleCreateGroupInvite, accGroupAdmin, nil, noTok, ownGroup},
 		{"DELETE /api/groups/{id}/invites/{inviteId}", s.handleRevokeGroupInvite, accGroupAdmin, nil, noTok, ownGroup},
@@ -593,6 +595,23 @@ func (s *server) routes() []route {
 		{"POST /api/safety/reports", s.handleReport, accUser, nil, noTok, ownSelf},
 		{"GET /api/safety/warnings", s.handleListWarnings, accUser, nil, noTok, ownSelf},
 		{"POST /api/safety/warnings/{id}/seen", s.handleSeeWarning, accUser, nil, noTok, ownObject},
+		// Friends (#236, docs/contracts/friends/): gated by the social
+		// permission and declared social. The {userId} of a friend route
+		// names the other person, never an object of theirs: only the
+		// caller's own friendship is read or changed.
+		{"GET /api/friends", s.handleFriends, accUser, nil, noTok, ownSelf},
+		{"PUT /api/friends/sharing", s.handlePutFriendSharing, accUser, nil, noTok, ownSelf},
+		{"GET /api/friends/candidates", s.handleFriendCandidates, accUser, nil, noTok, ownSelf},
+		{"POST /api/friend-requests", s.handleFriendRequest, accUser, nil, noTok, ownSelf},
+		{"POST /api/friend-requests/{id}/accept", s.handleAcceptFriendRequest, accUser, nil, noTok, ownObject},
+		{"DELETE /api/friend-requests/{id}", s.handleDeleteFriendRequest, accUser, nil, noTok, ownObject},
+		{"DELETE /api/friends/{userId}", s.handleUnfriend, accUser, nil, noTok, ownSelf},
+		{"PUT /api/friends/{userId}/mute", s.handleMuteFriend, accUser, nil, noTok, ownSelf},
+		{"POST /api/friends/{userId}/nudges", s.handleNudgeFriend, accUser, nil, noTok, ownSelf},
+		{"GET /api/friends/nudges", s.handleFriendNudges, accUser, nil, noTok, ownSelf},
+		{"POST /api/friends/nudges/{id}/seen", s.handleSeeFriendNudge, accUser, nil, noTok, ownObject},
+		{"PUT /api/friends/{userId}/goal", s.handlePutFriendGoal, accUser, nil, noTok, ownSelf},
+		{"DELETE /api/friends/{userId}/goal", s.handleEndFriendGoal, accUser, nil, noTok, ownSelf},
 		{"GET /api/admin/reports", s.handleAdminReports, accAdmin, nil, noTok, ownAdmin},
 		{"POST /api/admin/reports/{id}/actions", s.handleAdminReportAction, accAdmin, nil, noTok, ownAdmin},
 		{"GET /api/groups/{id}/reports", s.handleGroupReports, accGroupAdmin, nil, noTok, ownGroup},
@@ -647,6 +666,10 @@ func (s *server) routes() []route {
 		{"GET /api/groups/{id}/dictionaries", s.handleGroupDictionaries, accGroupAdmin, nil, noTok, ownGroup},
 		{"POST /api/groups/{id}/dictionaries", s.handleImportGroupDictionary, accGroupAdmin, nil, noTok, ownGroup},
 		{"DELETE /api/groups/{id}/dictionaries/{dictId}", s.handleDeleteGroupDictionary, accGroupAdmin, nil, noTok, ownGroup},
+		// Dictionary corrections of the group's scope (#333): its group admins.
+		{"GET /api/groups/{id}/corrections", s.handleGroupCorrections, accGroupAdmin, nil, noTok, ownGroup},
+		{"POST /api/groups/{id}/corrections/{correctionId}/decision", s.handleGroupCorrectionDecision, accGroupAdmin, nil, noTok, ownGroup},
+		{"GET /api/groups/{id}/corrections/export", s.handleGroupCorrectionExport, accGroupAdmin, nil, noTok, ownGroup},
 		{"PUT /api/groups/{id}/defaults", s.handlePutGroupDefaults, accGroupAdmin, nil, noTok, ownGroup},
 		{"POST /api/groups/{id}/defaults/apply", s.handleApplyGroupDefaults, accGroupAdmin, nil, noTok, ownGroup},
 		{"GET /api/account/default-decks", s.handleMyDefaultDecks, accUser, nil, noTok, ownSelf},
@@ -743,6 +766,21 @@ func (s *server) routes() []route {
 		{"GET /api/entries/{id}/chars", s.handleCharsUnderRadical, accPublic, nil, tokReadGlobal, ownServer},
 		// The word map's compounds (#276): signed in, like the entry's picture; no tokens.
 		{"GET /api/entries/{id}/compounds", s.handleEntryCompounds, accUser, nil, noTok, ownServer},
+		// Shared mnemonics and notes (#332, docs/contracts/shared-notes/):
+		// gated by shareNotes; the list, publishing and voting are declared
+		// social. {id} of a shared-notes route is a note the caller sees (vote)
+		// or their own (edit, withdraw).
+		{"GET /api/entries/{id}/shared-notes", s.handleSharedNotes, accUser, nil, noTok, ownSelf},
+		{"POST /api/entries/{id}/shared-notes", s.handlePublishSharedNote, accUser, nil, noTok, ownSelf},
+		{"PUT /api/shared-notes/{id}", s.handleUpdateSharedNote, accUser, nil, noTok, ownObject},
+		{"DELETE /api/shared-notes/{id}", s.handleWithdrawSharedNote, accUser, nil, noTok, ownObject},
+		{"PUT /api/shared-notes/{id}/vote", s.handleVoteSharedNote, accUser, nil, noTok, ownObject},
+		// Dictionary corrections (#333, docs/contracts/corrections/): anyone
+		// signed in suggests; the scope's reviewers decide (the admin and group
+		// rows below). {id} of DELETE is the caller's own waiting suggestion.
+		{"POST /api/entries/{id}/corrections", s.handleSuggestCorrection, accUser, nil, noTok, ownSelf},
+		{"GET /api/corrections/mine", s.handleMyCorrections, accUser, nil, noTok, ownSelf},
+		{"DELETE /api/corrections/{id}", s.handleWithdrawCorrection, accUser, nil, noTok, ownObject},
 		// The listening card's homophones (#135): signed in, like the compounds; no tokens.
 		{"GET /api/entries/{id}/homophones", s.handleEntryHomophones, accUser, nil, noTok, ownServer},
 		// The character origin (#230): signed in, like the word map's compounds; no tokens.
@@ -792,6 +830,10 @@ func (s *server) routes() []route {
 		// A picture of a dictionary's structured content (#299): signed in, no tokens.
 		{"GET /api/dictionaries/{id}/media", s.handleDictionaryMedia, accUser, nil, noTok, ownServer},
 		{"DELETE /api/admin/dictionaries/{id}", s.handleUninstallDictionary, accAdmin, nil, noTok, ownAdmin},
+		// Dictionary corrections of the server scope (#333): server admins.
+		{"GET /api/admin/corrections", s.handleAdminCorrections, accAdmin, nil, noTok, ownAdmin},
+		{"POST /api/admin/corrections/{id}/decision", s.handleAdminCorrectionDecision, accAdmin, nil, noTok, ownAdmin},
+		{"GET /api/admin/corrections/export", s.handleAdminCorrectionExport, accAdmin, nil, noTok, ownAdmin},
 		// Group and personal dictionaries (#318): the owner's; an admin sees metadata only.
 		{"GET /api/admin/dictionaries/scoped", s.handleAdminScopedDictionaries, accAdmin, nil, noTok, ownAdmin},
 		{"GET /api/account/dictionaries", s.handleMyDictionaries, accUser, nil, noTok, ownSelf},
@@ -885,6 +927,21 @@ func (s *server) routes() []route {
 		{"POST /api/journal/conversations/{id}/turn", s.handleConversationTurn, accUser, nil, noTok, ownObject},
 		{"POST /api/journal/conversations/{id}/save", s.handleSaveConversation, accUser, nil, noTok, ownObject},
 		// Follow-up questions about corrections (#298): the same routes for an entry's review and a conversation.
+		// Journal sharing (#59, docs/contracts/journal-sharing/): gated by
+		// shareJournal and declared social. The entry routes take the
+		// caller's ?workspace= like every journal route; {id} of a shared
+		// route is the share, seen only by its owner and its audience.
+		{"GET /api/journal/entries/{id}/share", s.handleGetEntryShare, accUser, nil, noTok, ownObject},
+		{"PUT /api/journal/entries/{id}/share", s.handlePutEntryShare, accUser, nil, noTok, ownObject},
+		{"DELETE /api/journal/entries/{id}/share", s.handleDeleteEntryShare, accUser, nil, noTok, ownObject},
+		{"GET /api/journal/shared", s.handleSharedJournal, accUser, nil, noTok, ownSelf},
+		{"GET /api/journal/shared/{id}", s.handleSharedEntry, accUser, nil, noTok, ownObject},
+		{"POST /api/journal/shared/{id}/comments", s.handleShareComment, accUser, nil, noTok, ownObject},
+		{"POST /api/journal/shared/{id}/corrections", s.handleShareCorrection, accUser, nil, noTok, ownObject},
+		{"PUT /api/journal/shared/{id}/corrections/{commentId}", s.handleDecideCorrection, accUser, nil, noTok, ownObject},
+		{"DELETE /api/journal/shared/{id}/comments/{commentId}", s.handleDeleteShareComment, accUser, nil, noTok, ownObject},
+		{"GET /api/journal/shared/notices", s.handleShareNotices, accUser, nil, noTok, ownSelf},
+		{"POST /api/journal/shared/notices/seen", s.handleSeeShareNotices, accUser, nil, noTok, ownSelf},
 		// #375: the caller's journal corrections that match a grammar point.
 		{"GET /api/journal/watch-out/{pack}/{lesson}", s.handleJournalWatchOut, accUser, nil, noTok, ownWorkspace},
 		{"GET /api/journal/entries/{id}/followups", s.handleGetFollowups, accUser, nil, noTok, ownObject},
@@ -920,6 +977,16 @@ func (s *server) routes() []route {
 		{"POST /api/library/books/{id}/highlights", s.handleAddHighlight, accUser, nil, tokWriteAny, ownObject},
 		{"PUT /api/library/books/{id}/highlights/{hid}", s.handleUpdateHighlight, accUser, nil, tokWriteAny, ownObject},
 		{"DELETE /api/library/books/{id}/highlights/{hid}", s.handleDeleteHighlight, accUser, nil, tokWriteAny, ownObject},
+		// The shared reading library (#322, docs/contracts/library-sharing/):
+		// gated by shareTexts and declared social. {id} of a books route is the
+		// caller's own book; of a shared route, a book shared with the caller.
+		{"GET /api/library/books/{id}/share", s.handleGetBookShare, accUser, nil, noTok, ownObject},
+		{"PUT /api/library/books/{id}/share", s.handlePutBookShare, accUser, nil, noTok, ownObject},
+		{"DELETE /api/library/books/{id}/share", s.handleDeleteBookShare, accUser, nil, noTok, ownObject},
+		{"GET /api/library/shared", s.handleSharedBooks, accUser, nil, noTok, ownSelf},
+		{"POST /api/library/shared/{id}/open", s.handleOpenSharedBook, accUser, nil, noTok, ownObject},
+		{"GET /api/library/books/{id}/shared-highlights", s.handleSharedHighlights, accUser, nil, noTok, ownObject},
+		{"PUT /api/library/books/{id}/shared-highlights", s.handleShowSharedHighlights, accUser, nil, noTok, ownObject},
 		{"GET /api/library/sources", s.handleListSources, accUser, nil, noTok, ownServer},
 		{"GET /api/library/sources/{source}/search", s.handleSearchSource, accUser, nil, noTok, ownServer},
 		{"GET /api/library/sources/{source}/browse", s.handleBrowseSource, accUser, nil, noTok, ownServer},

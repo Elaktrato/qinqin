@@ -8,7 +8,12 @@ import (
 	"testing"
 
 	"qinqin/internal/groups"
+	// The registered content kinds (rules.json "kinds") as the server has them.
+	_ "qinqin/internal/corrections"
+	_ "qinqin/internal/journalshare"
+	_ "qinqin/internal/libraryshare"
 	"qinqin/internal/safety"
+	_ "qinqin/internal/sharednotes"
 )
 
 func readFixture(t *testing.T, name string, v any) {

@@ -6,6 +6,7 @@ import (
 
 	"qinqin/internal/auth"
 	"qinqin/internal/journal"
+	"qinqin/internal/journalshare"
 	"qinqin/internal/library"
 	"qinqin/internal/study"
 )
@@ -40,7 +41,7 @@ func byWorkspace(table string) rule {
 // stay), the typed study rows (migration 038), the journal's documents
 // (migration 044), the access tokens limited
 // to the workspace, the library books with their bookmarks and highlights,
-// the journal photos.
+// the journal photos, the journal shares.
 func rules() []rule {
 	// The search index (#308) and its queue: the content's triggers already
 	// remove what its deletes remove; these catch the rest of the workspace.
@@ -68,6 +69,11 @@ func rules() []rule {
 		}},
 		rule{Rule: Rule{Table: "shared_decks", Keep: "a published deck (#142) outlives the workspace it came from: " +
 			"it is the author's publication, removed when they unpublish it or with their account"}},
+		// The shares of the workspace's entries with their targets,
+		// comments, notices and reports (#59).
+		rule{Rule: Rule{Table: "journal_shares"}, del: func(ctx context.Context, tx *sql.Tx, _ *Deleted, userID, id int64) error {
+			return journalshare.DeleteWorkspaceTx(ctx, tx, userID, id)
+		}},
 		rule{Rule: Rule{Table: "library_deletions", Keep: "the sync log of deleted library rows: the delete of " +
 			"the books writes their rows here, so a device that pulls every workspace learns that the books, " +
 			"bookmarks and highlights are gone; removed with the user and on a restore"}},

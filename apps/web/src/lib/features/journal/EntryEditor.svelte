@@ -59,6 +59,7 @@
 	import { askFollowup, getFollowups, markNotMistake } from './followups/api';
 	import { hidesRomanisation } from './followups/followups';
 	import { FollowupsState, type AskContext } from './followups/followupsState.svelte';
+	import EntrySharePanel from '$lib/journalshare/EntrySharePanel.svelte';
 
 	const session = useSession();
 	const romanisation = useRomanisation();
@@ -630,6 +631,9 @@
 				{/if}
 				{#if ideasGate.hint && !ideasGate.enabled}
 					<p id="ideas-hint" class="hint">{ideasGate.hint}</p>
+				{/if}
+				{#if persisted && entry && session.permissions.can('shareJournal')}
+					{#key entry.id}<EntrySharePanel {workspaceId} entryId={entry.id} />{/key}
 				{/if}
 				{#if review && outdated}
 					<div class="outdated">

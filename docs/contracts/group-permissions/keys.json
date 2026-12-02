@@ -56,6 +56,76 @@
    "parts": []
   },
   {
+   "key": "social",
+   "default": true,
+   "routes": [
+    "GET /api/friends",
+    "PUT /api/friends/sharing",
+    "GET /api/friends/candidates",
+    "POST /api/friend-requests",
+    "POST /api/friend-requests/{id}/accept",
+    "DELETE /api/friend-requests/{id}",
+    "DELETE /api/friends/{userId}",
+    "PUT /api/friends/{userId}/mute",
+    "POST /api/friends/{userId}/nudges",
+    "GET /api/friends/nudges",
+    "POST /api/friends/nudges/{id}/seen",
+    "PUT /api/friends/{userId}/goal",
+    "DELETE /api/friends/{userId}/goal"
+   ],
+   "parts": ["a person whose social is denied is left out of other people's friends lists and answers 404 to their requests, nudges and goals (friends/README.md)"]
+  },
+  {
+   "key": "directContact",
+   "default": true,
+   "routes": [],
+   "parts": ["safety.CanInteract (safety/README.md, the contact rule): denied, a member reaches and is reached by only the group admins of their active groups, the members of groups they lead and server admins; every social route answers 404 across it"]
+  },
+  {
+   "key": "shareJournal",
+   "default": true,
+   "routes": [
+    "GET /api/journal/entries/{id}/share",
+    "PUT /api/journal/entries/{id}/share",
+    "DELETE /api/journal/entries/{id}/share",
+    "GET /api/journal/shared",
+    "GET /api/journal/shared/{id}",
+    "POST /api/journal/shared/{id}/comments",
+    "POST /api/journal/shared/{id}/corrections",
+    "PUT /api/journal/shared/{id}/corrections/{commentId}",
+    "DELETE /api/journal/shared/{id}/comments/{commentId}",
+    "GET /api/journal/shared/notices",
+    "POST /api/journal/shared/notices/seen"
+   ],
+   "parts": ["a person whose shareJournal is denied is out of reach in journal sharing: their shares are not listed, their comments and notices are left out, and they cannot be chosen (journal-sharing/README.md)"]
+  },
+  {
+   "key": "shareTexts",
+   "default": true,
+   "routes": [
+    "GET /api/library/books/{id}/share",
+    "PUT /api/library/books/{id}/share",
+    "DELETE /api/library/books/{id}/share",
+    "GET /api/library/shared",
+    "POST /api/library/shared/{id}/open",
+    "GET /api/library/books/{id}/shared-highlights",
+    "PUT /api/library/books/{id}/shared-highlights"
+   ],
+   "parts": ["a person whose shareTexts is denied is out of reach in the shared library: their shared books are not listed, their highlights are left out, and the books others shared do not open for them, also through the reader's own routes (library-sharing/README.md)"]
+  },
+  {
+   "key": "shareNotes",
+   "default": true,
+   "routes": [
+    "GET /api/entries/{id}/shared-notes",
+    "POST /api/entries/{id}/shared-notes",
+    "PUT /api/shared-notes/{id}",
+    "DELETE /api/shared-notes/{id}",
+    "PUT /api/shared-notes/{id}/vote"
+   ],
+   "parts": ["a person whose shareNotes is denied is out of reach in shared notes: their notes are left out of other people's lists (shared-notes/README.md)"]
+  },
+  {
    "key": "publishDecks",
    "default": true,
    "routes": ["POST /api/shared-decks"],
@@ -63,9 +133,5 @@
   }
  ],
  "reserved": [
-  {"key": "shareTexts", "issue": 142, "what": "share books and texts in the shared reading library"},
-  {"key": "shareJournal", "issue": 59, "what": "share journal entries"},
-  {"key": "social", "issue": 236, "what": "friends, sharing with friends, nudges"},
-  {"key": "directContact", "issue": 236, "what": "direct contact with other members (#329's contact rule in safety.CanInteract): denied, a member reaches only the group admins of their groups and server admins"}
  ]
 }

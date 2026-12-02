@@ -32,6 +32,8 @@
 	import MaintenanceBanner from '$lib/maintenance/MaintenanceBanner.svelte';
 	import AnnouncementBanners from '$lib/announcements/AnnouncementBanners.svelte';
 	import SafetyWarnings from '$lib/safety/SafetyWarnings.svelte';
+	import FriendNudges from '$lib/friends/FriendNudges.svelte';
+	import ShareNotices from '$lib/journalshare/ShareNotices.svelte';
 	import { persistOnceNow } from '$lib/pwa/install';
 	import { prepareActiveWorkspace } from '$lib/pwa/prepareRuntime';
 	import { startReminders } from '$lib/reminders/runtime';
@@ -440,7 +442,7 @@
 			<UpdateBanner />
 			<OfflineBanner />
 			<MaintenanceBanner />
-			{#if signedIn && !restricted && session !== null}<AnnouncementBanners {session} /><SafetyWarnings {session} />{/if}
+			{#if signedIn && !restricted && session !== null}<AnnouncementBanners {session} /><SafetyWarnings {session} /><FriendNudges {session} /><ShareNotices {session} />{/if}
 			{#if workspaceError && signedIn && !restricted}
 				<p class="workspace-error" role="alert">
 					{workspaceError}

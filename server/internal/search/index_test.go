@@ -246,6 +246,19 @@ func TestABookWithoutItsFileStaysQueued(t *testing.T) {
 	}
 }
 
+// A linked copy of a shared book (#322) has no file of its own: its title is
+// indexed and it leaves the queue (its text is the owner's).
+func TestALinkedBookIsIndexedByItsTitleAndLeavesTheQueue(t *testing.T) {
+	f := newFixture(t)
+	alice := dbtest.User(t, f.db, "alice")
+	ws := dbtest.Workspace(t, f.db, alice, "zh")
+	f.exec(t, `INSERT INTO library_books (user_id, workspace_id, language, title, source, source_id, created_at, updated_at) VALUES (?, ?, 'zh', '猫的书', 'shared', '77', ?, ?)`, alice, ws, stamp, stamp)
+	f.find(t, alice, ws, "zh", "猫")
+	if n := f.count(t, `SELECT COUNT(*) FROM search_dirty WHERE user_id = ? AND source = 'book'`, alice); n != 0 {
+		t.Errorf("queued books = %d, want 0 (a linked copy never gets a file)", n)
+	}
+}
+
 func TestNotesFollowTheNotesContract(t *testing.T) {
 	f := newFixture(t)
 	alice := dbtest.User(t, f.db, "alice")

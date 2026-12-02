@@ -17,7 +17,7 @@ import (
 )
 
 func (s *server) library() library.Store {
-	return library.Store{DB: s.db, Dir: filepath.Join(s.dataDir, "books")}
+	return library.Store{DB: s.db, Dir: filepath.Join(s.dataDir, "books"), Linked: s.linkedBook}
 }
 
 // libraryError maps a store error to a response; internal errors never
@@ -271,5 +271,6 @@ func (s *server) handleDeleteBook(w http.ResponseWriter, r *http.Request) {
 		libraryError(w, err)
 		return
 	}
+	s.pruneCopies(r.Context(), id) // #322: the members' copies of a shared book go with it
 	w.WriteHeader(http.StatusNoContent)
 }

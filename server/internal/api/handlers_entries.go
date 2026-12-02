@@ -32,7 +32,7 @@ func (s *server) handleGetEntry(w http.ResponseWriter, r *http.Request) {
 	if u != nil {
 		viewerID = u.ID
 	}
-	resp, err := buildEntryResponse(r.Context(), s.db, e, viewerID)
+	resp, err := s.correctedEntryResponse(r.Context(), e, viewerID)
 	if err != nil {
 		writeInternal(w, r)
 		return
@@ -109,7 +109,7 @@ func (s *server) handlePutEntry(w http.ResponseWriter, r *http.Request) {
 		writeInternal(w, r)
 		return
 	}
-	resp, err := buildEntryResponse(r.Context(), s.db, e, u.ID)
+	resp, err := s.correctedEntryResponse(r.Context(), e, u.ID)
 	if err != nil {
 		writeInternal(w, r)
 		return

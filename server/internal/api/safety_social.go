@@ -33,9 +33,39 @@ import (
 // on a declared route without a probe that crosses a block.
 
 // socialRoutes maps each social route pattern to how it finds the other
-// person (documentation for the reader and the probe). Empty until the
-// first social feature (#236).
-var socialRoutes = map[string]string{}
+// person (documentation for the reader and the probe).
+var socialRoutes = map[string]string{
+	// Friends (#236): every one also checks the other person's social permission (canReach).
+	"GET /api/friends":                      "list: each friend and each requester (canReach)",
+	"GET /api/friends/candidates":           "list: each person the caller's groups show (canReach)",
+	"POST /api/friend-requests":             "the userId or the account of the exact name or email (canReach, silent: 202 either way)",
+	"POST /api/friend-requests/{id}/accept": "the request's sender",
+	"POST /api/friends/{userId}/nudges":     "the friend in the path",
+	"GET /api/friends/nudges":               "list: each nudge's sender (canReach)",
+	"PUT /api/friends/{userId}/goal":        "the friend in the path",
+	// Journal sharing (#59): every one also checks the other person's shareJournal permission (journalReach).
+	"PUT /api/journal/entries/{id}/share":       "each person in people (a friend in reach); a group's members get notices only in reach",
+	"GET /api/journal/shared":                   "list: each share's owner (journalReach)",
+	"GET /api/journal/shared/{id}":              "the share's owner; the owner: each commenter (journalReach)",
+	"POST /api/journal/shared/{id}/comments":    "the share's owner and the author replied to",
+	"POST /api/journal/shared/{id}/corrections": "the share's owner",
+	"GET /api/journal/shared/notices":           "list: each notice's actor (journalReach)",
+	// The shared library (#322): every one also checks the other person's shareTexts permission (libraryReach).
+	"PUT /api/library/books/{id}/share":             "the groups' members: none is reached here; the list and the reader check each one",
+	"GET /api/library/shared":                       "list: each shared book's owner (libraryReach)",
+	"POST /api/library/shared/{id}/open":            "the shared book's owner",
+	"GET /api/library/books/{id}/shared-highlights": "list: each highlight's author (libraryReach)",
+	// Shared notes (#332): every one also checks the other person's shareNotes permission (noteReach).
+	"GET /api/entries/{id}/shared-notes":  "list: each note's author, also of an anonymous note (noteReach)",
+	"POST /api/entries/{id}/shared-notes": "the audience: none is reached here; each reader's list checks the author",
+	"PUT /api/shared-notes/{id}/vote":     "the note's author (noteReach)",
+	// Dictionary corrections (#333): a suggestion reaches only the scope's reviewers.
+	"POST /api/entries/{id}/corrections":                        "the scope's reviewers: none is reached here; each queue checks the author",
+	"GET /api/admin/corrections":                                "list: each suggestion's author (blockedPeers)",
+	"POST /api/admin/corrections/{id}/decision":                 "the suggestion's author (approve, reject); reverting ends contact, also across a block",
+	"GET /api/groups/{id}/corrections":                          "list: each suggestion's author (blockedPeers)",
+	"POST /api/groups/{id}/corrections/{correctionId}/decision": "the suggestion's author (approve, reject); reverting ends contact, also across a block",
+}
 
 // socialSegments are the path segments that make a route social: one whose
 // pattern holds any of them must be declared in socialRoutes or exempted
@@ -47,7 +77,28 @@ var socialSegments = []string{
 
 // notSocial exempts routes whose path holds a social segment but which
 // connect nobody to anybody, each with its reason.
-var notSocial = map[string]string{}
+var notSocial = map[string]string{
+	"PUT /api/friends/sharing":           "the caller's own switches; reaches nobody",
+	"DELETE /api/friend-requests/{id}":   "declining or cancelling a request ends contact, also across a block",
+	"DELETE /api/friends/{userId}":       "ending a friendship ends contact, also across a block",
+	"PUT /api/friends/{userId}/mute":     "the caller's own setting about a friend; reaches nobody",
+	"POST /api/friends/nudges/{id}/seen": "the caller's own notice; reaches nobody",
+	"DELETE /api/friends/{userId}/goal":  "ending the shared goal ends contact, also across a block",
+	// Journal sharing (#59).
+	"GET /api/journal/entries/{id}/share":                  "the caller's own entry's audience; reaches nobody",
+	"DELETE /api/journal/entries/{id}/share":               "ending a share ends contact, also across a block",
+	"PUT /api/journal/shared/{id}/corrections/{commentId}": "the owner's decision on their own entry (a notice goes only to people in reach)",
+	"DELETE /api/journal/shared/{id}/comments/{commentId}": "removing content ends contact, also across a block",
+	"POST /api/journal/shared/notices/seen":                "the caller's own notices; reaches nobody",
+	// The shared library (#322).
+	"GET /api/library/books/{id}/share":    "the caller's own book's groups; reaches nobody",
+	"DELETE /api/library/books/{id}/share": "ending a share ends contact, also across a block",
+	// Dictionary corrections (#333).
+	"GET /api/corrections/mine":               "the caller's own suggestions; the reviewer is never named",
+	"DELETE /api/corrections/{id}":            "withdrawing one's own suggestion reaches nobody",
+	"GET /api/admin/corrections/export":       "the approved corrections without any person named",
+	"GET /api/groups/{id}/corrections/export": "the group's approved corrections without any person named",
+}
 
 // undeclaredSocialRoutes is the rule of TestEverySocialRouteIsDeclared:
 // the patterns with a social segment that are neither declared nor exempt.
@@ -219,6 +270,7 @@ var socialActions = map[string]int{
 	"share":          50,
 	"publish":        10,
 	"report":         20,
+	"suggest":        30, // dictionary corrections (#333)
 }
 
 func socialThrottle(action string) string { return "social-" + action }

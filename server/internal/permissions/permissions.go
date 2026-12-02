@@ -25,22 +25,31 @@ const (
 	ChangeTheme    Key = "changeTheme"
 	// ImportDictionaries gates importing personal dictionaries (#318).
 	ImportDictionaries Key = "importDictionaries"
+	// Social gates friends, sharing with friends and nudges (#236). Its
+	// server default is the administrator's switch for the whole feature.
+	Social Key = "social"
+	// DirectContact is the contact rule (#329, shipped by #236): denied, a
+	// member reaches and is reached by only the group admins of their
+	// groups and server admins (safety.CanInteract).
+	DirectContact Key = "directContact"
+	// ShareJournal gates journal sharing (#59): sharing one's entries and
+	// reading, commenting and correcting what others shared.
+	ShareJournal Key = "shareJournal"
+	// ShareTexts gates the shared reading library (#322): sharing one's books
+	// with groups and reading what others shared.
+	ShareTexts Key = "shareTexts"
+	// ShareNotes gates shared mnemonics and notes on entries (#332):
+	// publishing, reading and voting.
+	ShareNotes Key = "shareNotes"
 	// PublishDecks gates publishing shared decks (#142).
 	PublishDecks Key = "publishDecks"
 )
 
-var keys = []Key{UploadTexts, AIOwnKey, ChangeLanguage, ChangeTheme, ImportDictionaries, PublishDecks}
+var keys = []Key{UploadTexts, AIOwnKey, ChangeLanguage, ChangeTheme, ImportDictionaries, Social, DirectContact, ShareJournal, ShareTexts, ShareNotes, PublishDecks}
 
-// reserved names belong to features still to come (#59, #236, the shared
-// reading library); they are refused until their issue adds them.
-// directContact (#329) is the contact rule of safety.CanInteract; #236
-// ships it with the first social route.
-var reserved = []Key{"shareTexts", "shareJournal", "social", DirectContact}
-
-// DirectContact is the reserved key of the contact rule (#329): denied, a
-// member reaches and is reached by only the group admins of their groups
-// and server admins (safety.CanInteract).
-const DirectContact Key = "directContact"
+// reserved names belong to features still to come; they are refused until
+// their issue adds them. None is reserved since #142 shipped publishDecks.
+var reserved = []Key{}
 
 // Keys returns the shipped keys in display order.
 func Keys() []Key { return slices.Clone(keys) }
