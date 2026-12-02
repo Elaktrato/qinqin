@@ -168,9 +168,9 @@ type row struct {
 	email string
 }
 
-// mailState is whether warnings can go at all: a mail server is set up and
+// MailState is whether warnings can go at all: a mail server is set up and
 // the server's email policy is not off.
-func mailState(ctx context.Context, q querier, configured bool) (bool, error) {
+func MailState(ctx context.Context, q querier, configured bool) (bool, error) {
 	if !configured {
 		return false, nil
 	}
@@ -283,11 +283,19 @@ func PreviewOf(ctx context.Context, db *sql.DB, draft Policy, mailConfigured boo
 	if cur.Enabled && cur.EnabledAt != nil {
 		draft.EnabledAt = cur.EnabledAt
 	}
-	mailOK, err := mailState(ctx, db, mailConfigured)
+	mailOK, err := MailState(ctx, db, mailConfigured)
 	if err != nil {
 		return Preview{}, err
 	}
 	// The draft's exempt groups, not the stored ones.
+	for _, g := range draft.ExemptGroups {
+		var one int
+		if err := db.QueryRowContext(ctx, `SELECT 1 FROM user_groups WHERE id = ?`, g).Scan(&one); errors.Is(err, sql.ErrNoRows) {
+			return Preview{}, ErrUnknownGroup
+		} else if err != nil {
+			return Preview{}, fmt.Errorf("check group: %w", err)
+		}
+	}
 	exemptGroup := map[int64]bool{}
 	if len(draft.ExemptGroups) > 0 {
 		rows, err := db.QueryContext(ctx, `SELECT DISTINCT user_id FROM group_members WHERE status = 'active' AND group_id IN (SELECT value FROM json_each(?))`, int64JSON(draft.ExemptGroups))

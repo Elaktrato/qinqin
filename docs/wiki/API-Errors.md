@@ -51,6 +51,7 @@ Every error body is JSON `{"error": code, "message": "English sentence"}`. Branc
 | `last_admin` | 409 | The change would leave the instance without an active administrator. |
 | `group_name_taken` | 409 | Another group already has this name (names compare case-folded, #313). |
 | `group_locked` | 409 | A member tried to leave a locked group (#313); a group admin unlocks it or removes them. |
+| `invalid_inactivity_policy` | 422 | The inactive account policy (#341) breaks a rule; the body carries rule: warn_range, disable_range, delete_range, no_action, order or groups (docs/contracts/inactivity/policy.json). |
 | `announcement_limit` | 409 | Announcements (#320): the server keeps 200 announcements and each group 50; delete old ones first. |
 | `last_group_admin` | 409 | The group's last group admin tried to leave (#313); the server admin names another group admin first. |
 | `permission_denied` | 403 | The caller's groups do not allow this (#319, group-permissions/keys.json): a group denies the permission, or no group allows it and the server default is off. The body carries permission (the key). Answered before the body is read on a wholly gated route; anonymous callers still get unauthorized. |

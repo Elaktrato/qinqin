@@ -96,7 +96,7 @@ func (r *Runner) Tick(ctx context.Context) (Result, error) {
 		return res, err
 	}
 	now := r.now()
-	mailOK, err := mailState(ctx, r.DB, r.Mail != nil && r.Mail.Configured(ctx))
+	mailOK, err := MailState(ctx, r.DB, r.Mail != nil && r.Mail.Configured(ctx))
 	if err != nil {
 		return res, err
 	}

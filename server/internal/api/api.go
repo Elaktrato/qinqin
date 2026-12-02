@@ -18,6 +18,7 @@ import (
 	"qinqin/internal/courses"
 	"qinqin/internal/datapkg"
 	"qinqin/internal/freq"
+	"qinqin/internal/inactivity"
 	"qinqin/internal/journal"
 	"qinqin/internal/library/sources"
 	"qinqin/internal/mail"
@@ -87,6 +88,8 @@ type server struct {
 	streamEvents func(ctx context.Context, w io.Writer, db *sql.DB, user int64, since time.Time, ws *int64) error
 	sweepCtx     context.Context
 	sweepEvery   time.Duration
+	// inactivityEvery: the inactive account policy's run (#341, WithInactivity).
+	inactivityEvery time.Duration
 
 	chars  charactersCache      // GET /api/characters payloads
 	comps  componentsPayloads   // GET /api/components payloads
@@ -171,6 +174,12 @@ func (j *Jobs) Wait() {
 
 // WithBackgroundGroup runs every background goroutine of the server in jobs.
 func WithBackgroundGroup(jobs *Jobs) Option { return func(s *server) { s.bgGroup = jobs } }
+
+// WithInactivity runs the inactive account policy (#341) every `every` in
+// the background (with WithStageSweeper's context); 0 never runs it.
+func WithInactivity(every time.Duration) Option {
+	return func(s *server) { s.inactivityEvery = every }
+}
 
 // goBackground runs fn in its own goroutine, in the background group when
 // there is one; a closed group (shutdown) refuses it (false).
@@ -284,6 +293,12 @@ func newServer(sqlDB *sql.DB, dataDir string, srcs []sources.Source, opts ...Opt
 	}
 	if s.sweepCtx != nil {
 		s.goBackground(s.drainSearchIndex)
+	}
+	if s.sweepCtx != nil && s.inactivityEvery > 0 {
+		// Maintenance mode (#340) pauses it through Runner.Paused once that
+		// lands.
+		job := &inactivity.Runner{DB: sqlDB, Users: s.users, DataDir: dataDir, Mail: s.mail, Every: s.inactivityEvery, Logf: log.Printf}
+		s.goBackground(func() { job.Run(s.bg) })
 	}
 	return s
 }
@@ -492,6 +507,11 @@ func (s *server) routes() []route {
 		{"POST /api/admin/announcements", s.handleAdminCreateAnnouncement, accAdmin, nil, noTok, ownAdmin},
 		{"PATCH /api/admin/announcements/{id}", s.handleAdminPatchAnnouncement, accAdmin, nil, noTok, ownAdmin},
 		{"DELETE /api/admin/announcements/{id}", s.handleAdminDeleteAnnouncement, accAdmin, nil, noTok, ownAdmin},
+		// The inactive account policy (#341): settings, the dry run, exemptions.
+		{"GET /api/admin/inactivity", s.handleAdminInactivity, accAdmin, nil, noTok, ownAdmin},
+		{"PUT /api/admin/inactivity", s.handleAdminSaveInactivity, accAdmin, nil, noTok, ownAdmin},
+		{"POST /api/admin/inactivity/preview", s.handleAdminInactivityPreview, accAdmin, nil, noTok, ownAdmin},
+		{"PUT /api/admin/users/{id}/inactivity-exempt", s.handleAdminInactivityExempt, accAdmin, nil, noTok, ownAdmin},
 		// Permissions per group (#319, docs/contracts/group-permissions/): the
 		// caller's own decisions, the server defaults and a group's values
 		// (server admin), and a group admin's narrowing.
