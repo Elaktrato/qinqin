@@ -30,6 +30,10 @@
 	let error = $state('');
 	let closed = false;
 	const noMail = $derived(noMailReason(request, mailConfigured));
+	const approving = $derived(kind === 'approve');
+	const title = $derived(
+		approving ? t('admin.signups.approveTitle', { username: request.username }) : t('admin.signups.denyTitle', { username: request.username })
+	);
 
 	function finish(decided: { notified: boolean } | null): void {
 		if (closed) return;
@@ -49,12 +53,12 @@
 		try {
 			const text = noMail ? '' : message.trim();
 			const out =
-				kind === 'approve'
+				approving
 					? await approveRegistration(request.id, { groupIds: picked, message: text })
 					: await denyRegistration(request.id, text);
 			finish({ notified: out.notified });
 		} catch (err) {
-			error = errorText(err, kind === 'approve' ? t('admin.signups.error.approve') : t('admin.signups.error.deny'));
+			error = errorText(err, approving ? t('admin.signups.error.approve') : t('admin.signups.error.deny'));
 			busy = false;
 		}
 	}
@@ -62,16 +66,14 @@
 
 <Dialog
 	open
-	title={kind === 'approve'
-		? t('admin.signups.approveTitle', { username: request.username })
-		: t('admin.signups.denyTitle', { username: request.username })}
+	{title}
 	describedBy="{uid}-what"
 	dismissible={!busy}
 	onclose={() => finish(null)}
 >
 	<form id="{uid}-form" class="stack" onsubmit={submit}>
-		<p id="{uid}-what">{kind === 'approve' ? t('admin.signups.approveWhat') : t('admin.signups.denyWhat')}</p>
-		{#if kind === 'approve' && groups.length > 0}
+		<p id="{uid}-what">{approving ? t('admin.signups.approveWhat') : t('admin.signups.denyWhat')}</p>
+		{#if approving && groups.length > 0}
 			<fieldset>
 				<legend>{t('admin.signups.groups')}</legend>
 				{#each groups as g (g.id)}
@@ -101,8 +103,8 @@
 	</form>
 	{#snippet actions()}
 		<Button onclick={() => finish(null)} disabled={busy}>{t('common.action.cancel')}</Button>
-		<Button type="submit" form="{uid}-form" variant="primary" tone={kind === 'deny' ? 'danger' : 'default'} {busy}
-			>{kind === 'approve' ? t('admin.signups.approve') : t('admin.signups.deny')}</Button
+		<Button type="submit" form="{uid}-form" variant="primary" tone={approving ? 'default' : 'danger'} {busy}
+			>{approving ? t('admin.signups.approve') : t('admin.signups.deny')}</Button
 		>
 	{/snippet}
 </Dialog>

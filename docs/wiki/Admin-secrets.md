@@ -36,6 +36,7 @@ a test fails when a new one is not. The secrets:
 | Column | What |
 |---|---|
 | `users.hash` | Passwords (argon2id) |
+| `registration_requests.hash` | Passwords of sign-ups waiting for approval (argon2id, #321) |
 | `mfa_recovery_codes.code_hash` | Recovery codes (argon2id, single use) |
 | `sessions.token_hash` | Session tokens (SHA-256 of 256 random bits) |
 | `access_tokens.token_hash` | [Personal access tokens](API-Access-tokens) (SHA-256) |

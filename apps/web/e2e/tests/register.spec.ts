@@ -48,6 +48,8 @@ test('with approval required, a sign-up waits, cannot sign in, and signs in once
 	expect(mine).toBeTruthy();
 	await admin.post(`/api/admin/registrations/${mine!.id}/approve`, { groupIds: [] });
 
+	await page.getByLabel('Username').fill(username);
+	await page.getByLabel('Password', { exact: true }).fill(password);
 	await page.getByRole('button', { name: 'Sign in' }).click();
 	await expect(page).toHaveURL(/\/$/);
 	await expect(page.getByRole('navigation', { name: 'Main' })).toBeVisible();
