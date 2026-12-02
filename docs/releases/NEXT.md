@@ -200,6 +200,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   quota is refused with `quota_exceeded` (413) and nothing is ever deleted by a quota. Settings → Account → Storage
   shows your own usage and a notice near a limit. Settings → Admin → Storage adds a metadata-only file list (kind,
   owner, size, date) and a one-step, audited removal of orphaned files (also `qinqin doctor --remove-orphans`).
+- **Dictionaries for everyone, a group or just yourself** (#318): add a Yomitan dictionary for yourself in Settings →
+  Data, or for your group on the group page (group admins). Only you, or the group's members, see it in lookups,
+  search and on entry pages, labelled; administrators see only its name and size. It counts towards the storage of
+  whoever added it, and a group can turn "Add own dictionaries" off (new permission key `importDictionaries`).
   Migration 090, contract 103.
 - **Search your own texts** (#308): the search page also finds the query in your journal, books and imported texts,
   notes and own sentences, inside words too, by kana, romaji or pinyin and in every form of a Japanese verb; results
