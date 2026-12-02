@@ -46,6 +46,7 @@ const (
 	factorPassword  = "password"
 	factorEmailCode = "email_code" // an emailed sign-in code
 	factorReset     = "reset"      // a reset link
+	factorPasskey   = "passkey"    // a passkey with user verification: both factors at once (#156)
 )
 
 var (
@@ -65,8 +66,8 @@ func (s *server) emailMethodUsable(ctx context.Context, u model.User, set auth.S
 
 // planSignIn applies the rules of the smtp-mfa spec section 5 after a first
 // factor was proven:
-//  1. an authenticator -> second step (totp, recovery, + email when that
-//     method is on and usable);
+//  1. an authenticator or a passkey -> second step (totp and/or passkey,
+//     recovery, + email when that method is on and usable);
 //  2. the email method on and usable -> email;
 //  3. enforced (and mail works) with a verified address -> email;
 //  4. enforced -> an enrolment session;
@@ -93,10 +94,19 @@ func (s *server) planSignIn(ctx context.Context, u model.User, factor string) (s
 	usable := s.emailMethodUsable(ctx, u, set)
 	addr := u.Email != nil && u.EmailVerified && set.EmailPolicy != "off"
 	// Would this account have an email second step if mail worked?
-	dependent := !st.TOTP && (st.Email || (set.MFAEnforced && addr))
+	dependent := !st.SecondStep() && (st.Email || (set.MFAEnforced && addr))
 	switch {
-	case st.TOTP:
-		methods := []string{"totp", "recovery"}
+	case st.SecondStep():
+		// An authenticator or a passkey (#156): either answers, as does a
+		// recovery code.
+		var methods []string
+		if st.TOTP {
+			methods = append(methods, "totp")
+		}
+		if st.Passkeys > 0 {
+			methods = append(methods, "passkey")
+		}
+		methods = append(methods, "recovery")
 		if factor == factorPassword && st.Email && usable {
 			methods = append(methods, "email")
 		}

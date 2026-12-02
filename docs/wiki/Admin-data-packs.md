@@ -25,6 +25,8 @@ docker compose exec qinqin qinqin seed --packs /opt/qinqin/packs,/opt/qinqin/aud
 
 **Re-seed after upgrades that add pack data.** A database seeded before the character-map level fields existed shows a "Level data missing" banner on the character map until `qinqin seed` runs. A re-seed also drops the pre-2010 four-level JLPT field that older KANJIDIC2 imports wrote; JLPT levels come only from the `jlpt-kanji` pack.
 
+**Short meanings.** `ja-glosses-openjlpt` (#373) adds a short meaning to JMdict's words, so it needs JMdict installed first; `seed` imports it after the other dictionaries. Installed from Settings → Data before JMdict, it skips every word: install it again afterwards.
+
 **Example sentences.** The Tatoeba sentence packs link each sentence to the dictionary words it contains, so they need CC-CEDICT and JMdict installed first; `seed` and the auto-seed take care of the order. A sentence's reading may be missing (it is left out when a word has several readings). Uninstalling a sentence pack removes its sentences from entry pages and from new "Fill the gap" and "Build the sentence" cards; sentences people added stay.
 
 `seed` imports dictionaries first, then frequency lists, levels, sentences and the rest, each group in path order; the order of frequency packs is their priority (the first one with data for an entry decides the "most frequent first" order). Re-running replaces each pack's own rows and touches nothing else.

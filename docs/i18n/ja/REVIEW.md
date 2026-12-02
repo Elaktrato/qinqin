@@ -644,3 +644,81 @@ The 3 new keys `journal.photo.vertical`, `journal.photo.verticalNote`, `journal.
   (B's form; A suggested 使います). Kept 「上から下へ、右から左へ」 (B: fine; A would drop the first へ).
 - `journal.photo.verticalMissing` (both: 「縦書きの日本語のモデル」 stacks の): 「縦書き日本語用のモデルがありません。」 (B's form;
   A suggested 縦書き日本語のモデル).
+
+## Off-site backups (2026-12-01, #233)
+
+The 120 new keys of the off-site backups (109 `admin.offsite.*`, four audit actions, seven `apiError.*`) and the failure
+mail (`mail.offsiteFailed.*`, server catalogue), read by two native-Japanese teacher agents (R1, R2,
+`claude -p --effort high`, no tools). Applied (builder's decisions):
+
+- Agreed by both (must-fix): `ownPassword` 「ご自身のパスワード（保存に必要）」 and `ownPasswordKey`
+  「ご自身のパスワード（パスフレーズの設定に必要）」 (no あなた); `actionError` 「操作に失敗しました。もう一度お試しください。」 (the
+  glossary's wording).
+- Agreed by both (should-fix): `keepHint` (only the backups beyond the number are deleted; the English was rewritten
+  too), `passphrase.warning` (取り戻す, not 再発行; R2's form), the failure mail says 保存先 like the page (R2 kept
+  送信しています, as the other mails).
+- `secret.replace`: R1 置き換え, R2 変更; 変更 chosen (the usual label for a stored credential).
+- One reviewer, applied: `error.wrongPassphrase` 復号 (R1), `s3.pathStyle` 「MinIOなど、AWS以外の大半のプロバイダー」 (R1:
+  the old form read as "other than MinIO and AWS"), `restoreHelp` 別のマシンでも・上記 (R1), `field.bucket` 英小文字 (R1),
+  `passphrase.mismatch` short form (R1), `intro` keeps "on the server" (R2), `status.next` 「次回のバックアップ予定」 (R2).
+- Not applied: R1's お送りしています in the mail (the other mails say 送信).
+- Glossary: a section 「Off-site backups (#233)」.
+
+## Grammar topics (2026-12-01, #373)
+
+The 73 new keys (`grammar.browse.topic`, `grammar.browse.allTopics`, `grammar.lesson.topics` and the 70 labels
+`grammar.tag.*` of OpenJLPT's topic tags), read by two native-Japanese teacher agents (A, B) with the screens described
+and the glossary. Applied (builder's decisions):
+
+- Agreed by both: `ability` 「可能」 (the textbook term, 可能形), `completion` 「動作の完了」 (a bare 完了 reads as the
+  lesson state "Done"), `time` 「時間」 (a bare 時 is ambiguous as a chip), `manner` (both: 様子 is too close to 様態):
+  「やり方」 (B; the tag covers 〜方, 〜とおりに and 〜ずに, not only 付帯状況, A's proposal), `politeness` (both nits):
+  「丁寧な表現」 (B's form, matching くだけた表現 and 改まった表現; A proposed 丁寧語).
+- B only: `addition` 「付加」 (添加 first suggests food additives).
+- Not applied: B's 「分類」 for `grammar.browse.topic`, `allTopics` and `lesson.topics` — A accepted トピック and the glossary
+  uses トピック (topic labels); B's swap of `desire` 希望 and `wish` 願望 — A advised against it (both terms are in use).
+
+## An address in use on another account (2026-12-01, #325)
+
+The changed `apiError.emailTaken` ("That email address is already in use on another account. Use a different
+address."; it now shows when the code for a new address is entered, and to administrators), read by two native-Japanese
+teacher agents (R1, R2) with both screens described and the glossary. Both: the draft is OK as it is, natural
+です/ます, アカウント per the glossary, no あなた. Applied unchanged:
+「そのメールアドレスはすでにほかのアカウントで使われています。別のアドレスを使ってください。」
+
+## Passkeys (2026-12-01, #156)
+
+The 51 new keys of passkeys (`account.passkeys.*`, `account.mfa.statePasskey`, `auth.signIn.passkey*`,
+`auth.mfa.*Passkey*`, `admin.*.passkeys`, `apiError.passkey*`, `apiError.confirmationInvalid`), read by two
+native-Japanese teacher agents (A, B) with `claude -p --effort high`. Applied (builder's decisions):
+
+- Both agreed: never 「2つ目の手順」 (`intro`: 「2段階認証の確認方法としても使えます」); ブラウザ, not ブラウザー; status
+  lines 〜中… (`adding` 「端末での操作を待機中…」); `limit` without the redundant 最大〜まで; `failed` 「操作に失敗しました。
+  もう一度お試しください。」 (the glossary's binding wording); `recoveryIntro` without これらの; `secondStepNote` keeps
+  「今後は」; `passkeyIntro` 「指紋認証・顔認証・PIN」 (no 「顔認証の入力」); `admin.mfaReset.line.passkeys` without
+  「すべて」 (「1個がすべて」 was wrong for one); `passkeyRejected` with 本人確認 (the OS term).
+- One reviewer, taken: `neverUsed` 「未使用」 (A, a status beside the dates); `cancelled` with が (B); `alreadyHere`
+  「すでに登録されています」 (B, matching `passkeyExists`); `passkeyFailed` 「パスワードでログインしてください」 (B);
+  `originMismatch` 「正規のアドレス」 (A); `passkeyExpired` 「時間切れ」 (B); `passkeyInvalid` 「使用できませんでした …
+  パスワードを入力してください」 (B); `passkeyLimit`, `confirmationInvalid` (B).
+- Not taken: `account.mfa.statePasskey` 「パスキーによる2段階認証が有効です」 (A): the sibling state lines all read
+  「2段階認証は…で有効になっています」; changing one alone would break the set.
+- B noticed that „On this device only" is wrong when the list is read on another device: English is now „On one
+  device only", Japanese 「1台の端末のみ」.
+- Glossary proposal (not yet added): パスキー, 同期されたパスキー, 1台の端末のみ, 未使用, 本人確認, 指紋認証・顔認証・PIN.
+
+## Watch out on grammar lessons (2026-12-01, #375)
+
+The 5 new keys `grammar.watchOut.*` (the box on a grammar lesson with the learner's own journal corrections on the
+point), read by two native-Japanese teacher agents (A, B) with the screen described and the glossary. Applied (builder's
+decisions):
+
+- `title` (both): 「ここに注意」 — 注意 alone reads like a warning sign.
+- `intro` (both drop 文法項目, which is stiff and uses 項目 of dictionary entries): 「日記の添削で、この文法について次の訂正がありました。」
+  (B's sentence; A proposed 「日記に、この文法に関する訂正があります：」).
+- `fix` (both: 「」 around the learner's text, outside the tags, so it does not run into と/に): 「「{quote}」と書いた箇所が
+  「{correction}」に訂正されました。」 — A's 箇所 instead of ところ (which can read as a conjunction).
+- `more` (both: ほかにも; A: name 訂正, since #件 next to 日記 reads as entries): 「日記には、ほかにも訂正が#件あります。」
+- `entry` (both OK): 「{title}（{date}）」.
+- Glossary gap noted by B: no term for "grammar point"; この文法 in prose here (not added to the glossary in this
+  issue).

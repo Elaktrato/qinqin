@@ -16,7 +16,7 @@ On a new server the administrator signs in as `admin` (or the name the server ow
 
 ## Sessions
 
-Signing in gives your browser a random token (64 hex characters). The server stores only a hash of it, so a copy of the database or a backup hands out no live session. A session you have not used for 90 days stops working. **Sign out** ends the session on the server too, and the app forgets everything it kept in memory for you (cards, decks, entries, audio, the journal, offline copies), so the next person who signs in on the same device sees none of it. The same happens when a session expires or another tab signs in as someone else; only an explicit sign-out also forgets the chosen workspace.
+Signing in gives your browser a random token (64 hex characters). The server stores only a hash of it, so a copy of the database or a backup hands out no live session. A session you have not used for 90 days stops working, and every session ends a year after you signed in, so you sign in again at least once a year. **Sign out** ends the session on the server too, and the app forgets everything it kept in memory for you (cards, decks, entries, audio, the journal, offline copies), so the next person who signs in on the same device sees none of it. The same happens when a session expires or another tab signs in as someone else; only an explicit sign-out also forgets the chosen workspace.
 
 Settings → Account → Sessions lists your signed-in devices with a coarse label such as "Firefox on Linux" (never the raw User-Agent, never an address), when each signed in and when it was last active. You can end one, **Log out everywhere else**, or **Log out everywhere**.
 
@@ -32,9 +32,35 @@ If a session ends (it expired, you revoked it elsewhere, or an administrator sig
 - A password reset or reset link never removes two-step sign-in, and a reset link or an emailed code is never accepted as the second step after itself.
 - If your only second step is an emailed code, your mailbox alone protects the account; while the server cannot send mail you cannot sign in ("Two-step sign-in by email is not working right now…"). An authenticator app makes you independent of mail.
 
+## Passkeys
+
+A **passkey** signs you in with your fingerprint, face or device PIN instead of your password: kept in your phone or
+computer, in a password manager that syncs it, or on a security key. Only a public key is stored on the server.
+
+- **Add one** in Settings → Account → Passkeys (**Add a passkey**): give it a name, confirm with your password (plus
+  your authenticator code, or a recovery code when your second step is a passkey), and your device asks for your
+  fingerprint, face or PIN. You can add up to 20, rename them and remove them; each shows when it was added and last
+  used and whether it is synced or on this device only.
+- **Sign in** with **Sign in with a passkey** on the sign-in page, or pick your passkey from the username field's
+  suggestions where the browser offers it. No username or password is needed, and no second step: a passkey always
+  checks your fingerprint, face or PIN, so it counts as both.
+- **Second step:** once you have a passkey, signing in with your password also asks for the passkey (or a recovery
+  code, or your authenticator code if you have one). Your first passkey therefore shows **10 recovery codes** when
+  you have none yet: keep them.
+- **Confirm with a passkey instead:** adding or removing a passkey, creating an access token, turning off the
+  authenticator, making new recovery codes and deleting your account accept your passkey instead of the password.
+- **One address:** a passkey belongs to the server's public address (Settings shows "Your passkeys work only at …").
+  Passkeys need that address to be HTTPS with a domain name; otherwise the section says so. Opened at another address,
+  the server tells you which one to use.
+- **The Android app** does not offer passkeys yet (its web view cannot run them); your password and codes work there
+  as before.
+- **Lost passkey:** sign in with your password and a recovery code (or your authenticator), then remove it in
+  Settings; or ask an administrator to reset your two-step sign-in, which removes all of your passkeys. Your password
+  is never replaced by passkeys, so you can always sign in with it plus a second step.
+
 ### Locked out
 
-Use a recovery code at the second step. If you have none, ask an administrator to reset your two-step sign-in (Admin, Users), or the server owner can run `qinqin recover --username NAME --reset-mfa` ([Backup, recovery and the command line](Admin-backup-and-recovery)). If your only second step is an emailed code and the server's email is down, you cannot sign in until mail works.
+Use a recovery code at the second step (with a lost passkey, too). If you have none, ask an administrator to reset your two-step sign-in (Admin, Users), or the server owner can run `qinqin recover --username NAME --reset-mfa` ([Backup, recovery and the command line](Admin-backup-and-recovery)). If your only second step is an emailed code and the server's email is down, you cannot sign in until mail works.
 
 ## Changing your password
 
@@ -54,7 +80,7 @@ The picture shows on the account button of the top bar and the phone bar, in the
 
 ## Email address
 
-If the server's email policy is `optional` or `required`, set or change your address in Settings, Account. Changing it needs your password and, if you have one, an authenticator code; it cancels open reset links and notifies the old address. With email policy `off` (the default) no address is asked for or shown.
+If the server's email policy is `optional` or `required`, set or change your address in Settings, Account. Changing it needs your password and, if you have one, an authenticator code; it cancels open reset links and notifies the old address. A new address is unconfirmed until you enter the code mailed to it. An address belongs to the account that confirms it: neither registering nor changing your address tells you whether someone else uses it, so nobody can find out who has an account by trying addresses. If another account has already confirmed the address, entering the code says so, and you choose a different one. Reset links and sign-in codes only go to a confirmed address. With email policy `off` (the default) no address is asked for or shown.
 
 ## Mails in your language
 

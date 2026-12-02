@@ -38,6 +38,9 @@ var auditKeys = map[string]bool{
 	// skipped, a failure's kind code; whether a server backup held the
 	// database. Never a URL or a token.
 	"provider": true, "backupSkipped": true, "reason": true, "db": true,
+	// Passkeys (#156): the row id of a passkey and how many a reset removed.
+	// Never the label, the credential id or the key.
+	"passkeyId": true, "passkeys": true,
 }
 
 // maxAuditValue caps a string detail value (in bytes).

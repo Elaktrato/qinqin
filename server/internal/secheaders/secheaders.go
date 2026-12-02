@@ -1,5 +1,5 @@
 // Package secheaders sets the browser security headers of every response
-// (#326; the contract is docs/contracts/headers/, contract 86): the content
+// (#326; the contract is docs/contracts/headers/, contract 87): the content
 // security policy of the web app and of the API, and the headers every
 // response carries (no sniffing, no Referer, no framing, a same-origin
 // opener and resource policy, the permissions the app uses, and HSTS when

@@ -463,3 +463,18 @@ func TestUpdateApplyAnswerMatchesTheContract(t *testing.T) {
 		t.Errorf("attempt keys %v, contract %v", applyKeys(ga), applyKeys(wa))
 	}
 }
+
+// A successful off-site backup (#233) holds the database too: it satisfies
+// the backup gate like a downloaded server backup.
+func TestUpdateBackupGateCountsAnOffsiteBackup(t *testing.T) {
+	e := newApplyEnv(t, "ghcr.io/elaktrato/qinqin:latest", portainerEnv())
+	now := time.Now().UTC().Format(time.RFC3339)
+	if _, err := e.db.Exec(`INSERT INTO offsite_backup_runs (kind, trigger, target, status, object, bytes, started_at, finished_at)
+		VALUES ('backup', 'schedule', 's3', 'ok', 'x', 1, ?, ?), ('restore_test', 'manual', 's3', 'ok', 'x', 1, ?, ?)`, now, now, now, now); err != nil {
+		t.Fatal(err)
+	}
+	_, v := getMap(t, e.ts, "GET", "/api/admin/update/apply", e.admin, nil)
+	if b, _ := v["backup"].(map[string]any); b["lastAt"] != now || b["fresh"] != true {
+		t.Fatalf("backup = %v", v["backup"])
+	}
+}

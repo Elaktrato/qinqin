@@ -650,3 +650,82 @@ decisions):
   „die Seite“).
 - `journal.credit.tesseract` (both; B optional): „…; es wird nichts weitergegeben.“ instead of the word-for-word
   „nichts wird irgendwohin gesendet“.
+
+## Off-site backups (2026-12-01, #233)
+
+The 120 new keys of the off-site backups (109 `admin.offsite.*`, four audit actions, seven `apiError.*`) and the failure
+mail (`mail.offsiteFailed.*`, server catalogue), read by two native-German teacher agents (R1, R2,
+`claude -p --effort high`, no tools). Applied (builder's decisions):
+
+- Agreed by both: `passphrase.set` (the date in brackets tied to the key, R1's form), `ownPassword` „Dein Passwort zum
+  Speichern“ and `ownPasswordKey` „Dein Passwort zum Festlegen der Passphrase“, `target.title` „Ziel der Sicherungen“
+  and `field.target`, `local.on` („abgelegt“, not „gehen in“), `secret.set` (one sentence: „Es“ did not fit
+  „Schlüssel“), `secret.undecryptable` (R2's „Zugangsdaten … Gib sie erneut ein.“), `secret.keep` „Gespeicherte
+  Zugangsdaten behalten“ (a noun, merging both), `keep` „Anzahl aufbewahrter Sicherungen“, `status.testFailed` (a full
+  sentence), `status.off` „ausgeschaltet“, `runStarted` / `test.started` („wurde gestartet … sobald“, R2),
+  `error.insufficientStorage` (Datenträger and Speicherplatz, as #310's glossary).
+- One reviewer, applied: `actionError` „Das ist fehlgeschlagen. Versuch es noch einmal.“ (R1: „geklappt“ is spoken;
+  the wording of #310), `field.endpoint` / `field.url` HTTPS in capitals (R1), `passphrase.warning` „wiederbeschaffen“,
+  `restoreHelp` („Zum Wiederherstellen …“), `runs.manual` „manuell“ („von Hand“ is the handwriting term),
+  `error.wrongPassphrase` (no calque of „öffnet“), `field.username` (R2).
+- `keepHint` was rewritten in all three languages after the Japanese review (it read as "every older backup").
+- The failure mail: both passed it as it is.
+- Glossary: a section „Off-site backups (#233)“.
+
+## Grammar topics (2026-12-01, #373)
+
+The 73 new keys (`grammar.browse.topic`, `grammar.browse.allTopics`, `grammar.lesson.topics` and the 70 labels
+`grammar.tag.*` of OpenJLPT's topic tags), read by two native-German teacher agents (R1, R2) with the screens described
+and the glossary. Applied (builder's decisions):
+
+- Agreed by both: `topic` „Satzthema (は)“ (not „Thema (は)“ next to the filter „Thema“), `emphasis` „Hervorhebung“
+  („Betonung“ reads as stress or pitch accent), `degree` „Ausmaß“, `addition` „Hinzufügung“ („Ergänzung“ is the
+  valency term), `limitation` „Einschränkung (nur)“, `tendency` „Tendenz“ (R1 nit, R2 should-fix).
+- `range` (both: „Umfang“ is size): „Bereich“ instead of the proposed „Spanne (von … bis)“ — the tag also covers
+  scope (〜に限らず, 〜を問わず, 〜の中で一番), not only spans.
+- R1 only (nit): `recollection` „Erinnern“ („Erinnerung“ reads as a reminder; R2 agreed with a caveat).
+- Not applied: `appearance` „Anschein (wirkt, sieht aus)“ (R1 nit, optional; R2: unambiguous); `demonstrative`
+  „Demonstrativa“ (R2 nit; R1 accepted „Zeigewörter“).
+
+## An address in use on another account (2026-12-01, #325)
+
+The changed `apiError.emailTaken` ("That email address is already in use on another account. Use a different
+address."; it now shows when the code for a new address is entered, and to administrators), read by two native-German
+teacher agents (R1, R2) with both screens described and the glossary. Both: the draft is OK. Applied R1's polish:
+„Diese E-Mail-Adresse wird bereits von einem anderen Konto verwendet. Gib eine andere Adresse ein.“ („bereits“ as in
+the old string; „Gib … ein“ names the action in both forms, where R2 kept „Nimm“).
+
+## Passkeys (2026-12-01, #156)
+
+The 51 new keys of passkeys (`account.passkeys.*`, `account.mfa.statePasskey`, `auth.signIn.passkey*`,
+`auth.mfa.*Passkey*`, `admin.*.passkeys`, `apiError.passkey*`, `apiError.confirmationInvalid`), read by two
+native-German teacher agents (A, B) with `claude -p --effort high`. Applied (builder's decisions):
+
+- Both agreed: „unterstützt keine Passkeys“ (the Chrome/Android/Windows wording); the admin hints as „Für Passkeys …
+  Wende dich an einen Admin.“ (no sentence starting with „Bitte einen Admin“); `defaultName` „{browser} ({platform})“
+  (no one preposition fits „auf dem iPhone“ / „unter Linux“); „den Passkey“ instead of „ihn“ in `removeConfirm`; the
+  glossary limit pattern „bereits die Höchstzahl von 20 Passkeys erreicht“; `confirmFailed` with „ließ sich nicht“;
+  never „nimm dein Passwort“ but „verwende dein Passwort“; one biometric trio „Fingerabdruck, Gesichtserkennung oder
+  (Geräte-)PIN“, never bare „Gesicht“.
+- One reviewer, taken: `adding` „Warten auf dein Gerät…“ (B: a status line, no imperative); `statePasskey` „per
+  Passkey“ (A); `passkeyExpired` „von vorn“ (A); `passkeyInvalid` „angenommen“ (A); `passkeyExists` „Diesen Passkey
+  hast du schon hinzugefügt.“ (A: one verb, hinzufügen); `passkeyRejected` as an instruction (B); `passkeyIntro`
+  „verlangt dazu …“ (A).
+- From the Japanese review: „On this device only“ was wrong when the list is read on another device; English is now
+  „On one device only“, German „Nur auf einem Gerät“.
+- Glossary proposal (not yet added): der Passkey / die Passkeys, synchronisiert, Passwortmanager, Gesichtserkennung.
+
+## Watch out on grammar lessons (2026-12-01, #375)
+
+The 5 new keys `grammar.watchOut.*` (the box on a grammar lesson with the learner's own journal corrections on the
+point), read by two native-German teacher agents (A, B) with the screen described and the glossary. Applied (builder's
+decisions):
+
+- `title` (both): „Aufgepasst“ — „Vorsicht“ reads like a hazard sign.
+- `intro` (A; B: OK either way): „… zu diesem Grammatikpunkt:“ — the glossary term, clearer than a bare „Punkt“.
+- `fix` (both: „…, korrigiert zu …“ is a calque): „Du hast {quote} geschrieben, die Korrektur lautet {correction}“
+  (B's wording; A's „richtig ist“ would vouch for the AI). B's product note applied in every language: no final full
+  stop, because a correction may end in its own 。.
+- `more` (both: „Und 1 weitere“ is poor; A: add the noun, B: a full sentence): „In deinem Tagebuch steht noch eine
+  weitere Korrektur.“ / „… stehen noch # weitere Korrekturen.“
+- `entry` (both OK): „{title}, {date}“.

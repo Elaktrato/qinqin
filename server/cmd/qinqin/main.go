@@ -68,8 +68,10 @@ func main() {
 		err = recoverCmd(args, os.Stdin, os.Stderr)
 	case "backup":
 		err = backupCmd(args, os.Stdout, os.Stderr)
+	case "backup-decrypt":
+		err = backupDecryptCmd(args, os.Stdin, os.Stdout, os.Stderr, os.Getenv)
 	default:
-		err = fmt.Errorf("%w: unknown command %q (want serve, seed, adduser, recover or backup)", errUsage, cmd)
+		err = fmt.Errorf("%w: unknown command %q (want serve, seed, adduser, recover, backup or backup-decrypt)", errUsage, cmd)
 	}
 	if errors.Is(err, flag.ErrHelp) {
 		return
@@ -166,6 +168,10 @@ func serve(ctx context.Context, data string, listen func() (net.Listener, error)
 	if err != nil {
 		return fmt.Errorf("QINQIN_EXTENSION_ORIGINS: %w", err)
 	}
+	publicURL, err := publicURLFromEnv(os.Getenv)
+	if err != nil {
+		return err
+	}
 	// Prometheus metrics (#158): off unless QINQIN_METRICS_ADDR names a
 	// separate listener; never on the main port.
 	metricsCfg, err := metricsFromEnv(os.Getenv, os.ReadFile)
@@ -230,6 +236,7 @@ func serve(ctx context.Context, data string, listen func() (net.Listener, error)
 	pushProvider := &reminders.PushProvider{DB: sqlDB, Cur: sec.Current, Prev: sec.Previous, Subject: pushSubject}
 	reminderJob := &reminders.Scheduler{DB: sqlDB, Mail: mailSvc, PublicURL: mailSvc.PublicURL, Push: pushProvider.SenderFor, Seal: sec.Current, Prev: sec.Previous, Logf: log.Printf}
 	runJanitor(func() { reminderJob.Run(bg) })
+	offsiteJob := offsiteFromEnv(ctx, sqlDB, data, sec, mailSvc, os.Getenv, log.Printf)
 	// Rule tables changed by another process (`qinqin seed` while serving)
 	// take effect within half a minute (#176).
 	runJanitor(func() { lemmapack.Watch(bg, sqlDB, lemmaWatchEvery, nil) })
@@ -300,7 +307,7 @@ func serve(ctx context.Context, data string, listen func() (net.Listener, error)
 	}
 
 	// Browser security headers (#326): HSTS when the public address is https.
-	headerCfg := headerConfigFromEnv(os.Getenv)
+	headerCfg := headerConfig(publicURL)
 	if headerCfg.HSTS {
 		log.Printf("headers: Strict-Transport-Security on (QINQIN_PUBLIC_URL is https)")
 	}
@@ -334,7 +341,11 @@ func serve(ctx context.Context, data string, listen func() (net.Listener, error)
 			msrv := newMetricsServer(reg.Handler(metricsCfg.Token))
 			stopMetrics = serveMetrics(msrv, metricsLn, metricsCfg.Token != "", log.Printf)
 		}
-		srv := newHTTPServer(instrumented(instrument, rootHandler(webdist.Dist, api.New(sqlDB, data, librarySources(data, sqlDB), api.WithAI(aiSvc), api.WithMail(mailSvc), api.WithPush(pushSubject, netguard.GuardPolicy{}), api.WithImportPolicy(importPolicyFromEnv(os.Getenv, log.Printf)), api.WithSecrets(sec.Current, sec.Previous), api.WithOCR(tess), api.WithStageSweeper(bg, 5*time.Minute), api.WithBackgroundGroup(&apiJobs), api.WithTrustedProxies(trusted), api.WithExtensionOrigins(extOrigins), api.WithPackages(pkgs), api.WithBuild(build), api.WithUpdateChecker(update.NewChecker(update.Config{Token: os.Getenv("QINQIN_UPDATE_TOKEN")})), api.WithUpdateProvider(update.NewProvider(updCfg), update.ParseImage(os.Getenv("QINQIN_IMAGE"))), api.WithReseeder(&bundledReseeder{db: sqlDB, dataDir: data, roots: defaultPacks(), onChange: pkgs.PackChanged})), headerCfg)))
+		handler := api.New(sqlDB, data, librarySources(data, sqlDB), api.WithAI(aiSvc), api.WithMail(mailSvc), api.WithPush(pushSubject, netguard.GuardPolicy{}), api.WithImportPolicy(importPolicyFromEnv(os.Getenv, log.Printf)), api.WithSecrets(sec.Current, sec.Previous), api.WithOCR(tess), api.WithStageSweeper(bg, 5*time.Minute), api.WithBackgroundGroup(&apiJobs), api.WithTrustedProxies(trusted), api.WithExtensionOrigins(extOrigins), api.WithPublicURL(publicURL), api.WithPackages(pkgs), api.WithBuild(build), api.WithUpdateChecker(update.NewChecker(update.Config{Token: os.Getenv("QINQIN_UPDATE_TOKEN")})), api.WithUpdateProvider(update.NewProvider(updCfg), update.ParseImage(os.Getenv("QINQIN_IMAGE"))), api.WithReseeder(&bundledReseeder{db: sqlDB, dataDir: data, roots: defaultPacks(), onChange: pkgs.PackChanged}), api.WithOffsite(offsiteJob))
+		// Scheduled off-site backups (#233): checked every minute once the
+		// API has given the runner its backup slot; they stop with bg.
+		runJanitor(func() { offsiteJob.Run(bg, time.Minute) })
+		srv := newHTTPServer(instrumented(instrument, rootHandler(webdist.Dist, handler, headerCfg)))
 		if err := runHTTP(ctx, srv, ln, httpGrace, log.Printf); err != nil {
 			log.Printf("%v", err)
 		}
@@ -537,10 +548,12 @@ func rootHandler(web fs.FS, apiHandler http.Handler, cfg secheaders.Config) http
 	return secheaders.Every(cfg, mux)
 }
 
-// headerConfigFromEnv reads what the browser headers depend on: HSTS when
-// QINQIN_PUBLIC_URL is an https address (owner decision, 2026-11-27).
-func headerConfigFromEnv(getenv func(string) string) secheaders.Config {
-	return secheaders.Config{HSTS: secheaders.HSTSFromPublicURL(getenv("QINQIN_PUBLIC_URL"))}
+// headerConfig is what the browser headers depend on: HSTS when the
+// public address (QINQIN_PUBLIC_URL, as publicURLFromEnv read it) is https
+// (owner decision, 2026-11-27).
+func headerConfig(publicURL string) secheaders.Config {
+	return secheaders.Config{HSTS: secheaders.HSTSFromPublicURL(publicURL)}
+}
 }
 
 // envOr returns the environment variable key, or def when it is empty.

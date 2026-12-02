@@ -1,5 +1,6 @@
 <script lang="ts">
 	import ServerBackup from '$lib/admin/ServerBackup.svelte';
+	import OffsiteBackup from '$lib/admin/OffsiteBackup.svelte';
 	import { t } from '$lib/i18n';
 	import { page } from '$app/state';
 	import EmailAdmin from '$lib/admin/EmailAdmin.svelte';
@@ -29,6 +30,7 @@
 	<EmailAdmin />
 {:else if section === 'backup'}
 	<ServerBackup />
+	<OffsiteBackup />
 {:else if section === 'storage'}
 	<StorageAdmin />
 {:else if section === 'updates'}

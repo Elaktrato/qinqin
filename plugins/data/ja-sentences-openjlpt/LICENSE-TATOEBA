@@ -1,0 +1,11 @@
+The sentences and their English translations in sentences.json come from Tatoeba (https://tatoeba.org) and are
+licensed by their contributors under the Creative Commons Attribution 2.0 France licence (CC BY 2.0 FR). As that
+licence allows (section 4a), this file gives its Uniform Resource Identifier instead of a copy:
+
+    https://creativecommons.org/licenses/by/2.0/fr/legalcode
+
+Each sentence carries its Tatoeba id ("id" in sentences.json); its page, which names its contributor, is
+https://tatoeba.org/sentences/show/<id>, and qinqin shows the id, linked to that page, with the sentence.
+
+The choice of sentences and the readings ("pinyin", from OpenJLPT's furigana) are OpenJLPT's, CC BY-SA 4.0; its
+legal code is LICENSE.

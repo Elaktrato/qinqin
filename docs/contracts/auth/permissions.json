@@ -20,6 +20,12 @@
 			"owner": "self"
 		},
 		{
+			"pattern": "DELETE /api/account/passkeys/{id}",
+			"access": "user",
+			"token": null,
+			"owner": "object"
+		},
+		{
 			"pattern": "DELETE /api/account/restore/{token}",
 			"access": "user",
 			"token": null,
@@ -236,6 +242,12 @@
 			"owner": "ticket"
 		},
 		{
+			"pattern": "GET /api/account/passkeys",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
 			"pattern": "GET /api/account/restore/safety-export/{ticket}",
 			"access": "public",
 			"token": null,
@@ -280,6 +292,12 @@
 		{
 			"pattern": "GET /api/admin/languages/usage",
 			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "GET /api/admin/offsite-backup",
+			"access": "admin-signed-in",
 			"token": null,
 			"owner": "admin"
 		},
@@ -678,6 +696,12 @@
 			"owner": "workspace"
 		},
 		{
+			"pattern": "GET /api/journal/watch-out/{pack}/{lesson}",
+			"access": "user",
+			"token": null,
+			"owner": "workspace"
+		},
+		{
 			"pattern": "GET /api/languages",
 			"access": "public",
 			"token": {
@@ -1026,6 +1050,12 @@
 			"owner": "server"
 		},
 		{
+			"pattern": "PATCH /api/account/passkeys/{id}",
+			"access": "user",
+			"token": null,
+			"owner": "object"
+		},
+		{
 			"pattern": "PATCH /api/admin/settings/auth",
 			"access": "admin",
 			"token": null,
@@ -1122,6 +1152,30 @@
 			"owner": "self"
 		},
 		{
+			"pattern": "POST /api/account/passkeys/confirm/begin",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
+			"pattern": "POST /api/account/passkeys/confirm/finish",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
+			"pattern": "POST /api/account/passkeys/register/begin",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
+			"pattern": "POST /api/account/passkeys/register/finish",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
 			"pattern": "POST /api/account/password",
 			"access": "session",
 			"allow": [
@@ -1181,6 +1235,24 @@
 		{
 			"pattern": "POST /api/admin/languages",
 			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "POST /api/admin/offsite-backup/key",
+			"access": "admin-signed-in",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "POST /api/admin/offsite-backup/restore-test",
+			"access": "admin-signed-in",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "POST /api/admin/offsite-backup/run",
+			"access": "admin-signed-in",
 			"token": null,
 			"owner": "admin"
 		},
@@ -1323,6 +1395,18 @@
 			"owner": "server"
 		},
 		{
+			"pattern": "POST /api/auth/login/mfa/passkey/begin",
+			"access": "public",
+			"token": null,
+			"owner": "server"
+		},
+		{
+			"pattern": "POST /api/auth/login/mfa/passkey/finish",
+			"access": "public",
+			"token": null,
+			"owner": "server"
+		},
+		{
 			"pattern": "POST /api/auth/logout",
 			"access": "session",
 			"allow": [
@@ -1331,6 +1415,18 @@
 			],
 			"token": null,
 			"owner": "self"
+		},
+		{
+			"pattern": "POST /api/auth/passkey/begin",
+			"access": "public",
+			"token": null,
+			"owner": "server"
+		},
+		{
+			"pattern": "POST /api/auth/passkey/finish",
+			"access": "public",
+			"token": null,
+			"owner": "server"
 		},
 		{
 			"pattern": "POST /api/auth/register",
@@ -1610,6 +1706,12 @@
 			],
 			"token": null,
 			"owner": "self"
+		},
+		{
+			"pattern": "PUT /api/admin/offsite-backup",
+			"access": "admin-signed-in",
+			"token": null,
+			"owner": "admin"
 		},
 		{
 			"pattern": "PUT /api/admin/settings/smtp",

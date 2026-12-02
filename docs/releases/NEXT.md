@@ -4,6 +4,9 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Upgrading
 
+- Sessions now end 365 days after sign-in (#325): anyone who signed in more than a year ago signs in again once after
+  the upgrade. Migration 076 changes the address index only (every stored address is kept).
+
 - The two reading fonts (Atkinson Hyperlegible and OpenDyslexic, about 540 KB) ship as font packs in the image;
   `qinqin serve` installs them at start when they are not installed yet (an administrator's uninstall is kept), so no
   re-seed is needed (#234).
@@ -20,6 +23,13 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## New
 
+- **Scheduled off-site backups** (#233, Settings → Admin → Backup): the whole server is backed up daily or weekly at a
+  set time to S3-compatible storage (AWS, Backblaze B2, MinIO, Hetzner…), a WebDAV folder (Nextcloud, ownCloud) or a
+  directory on the server (`QINQIN_BACKUP_LOCAL_DIR`), keeping the newest 7 by default. Every backup is encrypted with
+  age before it leaves, to a key only the administrator's passphrase opens: the server never stores the passphrase.
+  Status, recent runs, **Back up now**, a **restore test** that checks the newest backup end to end without touching
+  live data, a mail to the administrators when a scheduled backup fails, and `qinqin backup-decrypt` to restore on any
+  machine (contract 80, migration 071).
 - **Prometheus metrics** (#158), off by default: `QINQIN_METRICS_ADDR` opens a separate listener (never the app's
   port) that serves `/metrics` with request rates, latency and errors by route pattern, requests in flight, sync
   rounds, sign-in failures and throttles, pack imports, server backups, the mail queue, AI calls, release checks, the
@@ -38,6 +48,24 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   up to 10 minutes for the new version, logs every attempt, shows the way back when it fails, and offers **Run seed**
   for bundled packs the new image changed. Without a provider the page shows the exact manual steps. New admin routes
   under `/api/admin/update/` (contract 79).
+- **More from OpenJLPT** (#373): Japanese words get up to two example sentences each from OpenJLPT's Tatoeba
+  picks (13,714, pack `ja-sentences-openjlpt`), with their Tatoeba id and, where OpenJLPT gives one, a furigana
+  reading; they feed the sentence, cloze and Read the sentence cards. Japanese cards and the reader popup show
+  Waller's short meaning first (pack `ja-glosses-openjlpt`) with the full JMdict meanings behind "more"; the entry
+  page keeps JMdict in full, and hiding the dictionary in a workspace brings the full popup back. The Grammar list
+  filters by topic (OpenJLPT's tags, shared with qinqin's own lessons through the same point) and a lesson shows its
+  topics (contract 81). Run `qinqin seed` to install the new packs on an existing server.
+- **Passkeys** (#156): add passkeys in Settings → Account and sign in with your fingerprint, face or device PIN, with no
+  password; a passkey is also the second step after a password and can confirm sensitive changes (access tokens,
+  removing passkeys, deleting the account). Bound to the server's public address: set `QINQIN_PUBLIC_URL` (new) or the
+  public address in Admin → Email, HTTPS with a domain name. An administrator's two-step reset removes them. Not yet in
+  the Android app. Migration 073, contract 85.
+
+- **Watch out on grammar lessons** (#375): a grammar lesson lists your own journal corrections on that point — what
+  you wrote, the correction and a link to the entry — when a reviewed entry has a grammar mistake that adds the
+  lesson's form. Only your own, computed from your current reviews (nothing new is stored); conservative by design.
+  New route `GET /api/journal/watch-out/{pack}/{lesson}` (contract 86).
+
 - **Japanese vertical text (縦書き)** (#150): a Japanese book can be read top to bottom, right to left, as one column
   that scrolls sideways; Display → **Writing direction**, remembered per book. An epub that declares vertical opens
   that way. Up to two digits stand upright (縦中横); lookup, ruby, highlights, bookmarks, the reading position and read
@@ -83,13 +111,26 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   notes and own sentences, inside words too, by kana, romaji or pinyin and in every form of a Japanese verb; results
   open at their place (the reader at the paragraph). Contract 70.
 
+## Fixed
+
+- **Stroke player** (#18): **Play** draws the strokes one by one over the outline (before, the whole character stayed
+  drawn and one stroke flickered); **Play** after **Pause** plays every stroke again; the page no longer jumps by
+  about 37 px when the stroke data arrives; the progress line is empty while **Loop** runs. Checked in a real browser
+  in light and dark at 360 px (`e2e/tests/stroke-player.spec.ts`).
+
 ## Security
 
-- **A content security policy** (#326, contract 86): the web app runs only its own scripts and styles, talks only to
+- **A content security policy** (#326, contract 87): the web app runs only its own scripts and styles, talks only to
   its own server, cannot be framed and uses Trusted Types; the API's answers allow nothing. Every response also
   carries `nosniff`, `no-referrer`, COOP and CORP `same-origin` and a narrow `Permissions-Policy`, and
   `Strict-Transport-Security` when `QINQIN_PUBLIC_URL` is an https address. Violations are reported to the server log
   (`csp: …`). **Remove any `Content-Security-Policy` your reverse proxy adds** for qinqin.
+- **Accounts and sessions review** (#325, contract 82): trying addresses on the registration form or in Settings no
+  longer tells anyone whether an address has an account: an address belongs to the account that confirms it with the
+  mailed code (migration 076), and only then is a conflict shown. Creating an access token asks for the authenticator
+  code too; a session ends a year after sign-in; changing the password, a reset or signing out everywhere also ends a
+  sign-in that was waiting for its second step; new recovery codes are written to the audit log.
+
 - **The permission table** (#323, contract 77): every API route now declares whose data it reaches (server data,
   your own, one of your objects by id, one of your workspaces, a single-use ticket, shared, admin), next to who may
   call it and the access token rule. `docs/contracts/auth/permissions.json` lists them all and the wiki's API routes
@@ -100,3 +141,9 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 - One upload intake for every upload (#324): sizes stopped while the file arrives, the type judged by the content,
   every zip checked for bombs, unsafe names, duplicates and links before a file in it is read, file names kept only
   for display; every parser has a fuzz test.
+- **The supply chain is checked** (#327): a `security` workflow runs `govulncheck`, `npm audit` (with registry
+  signatures), a licence check of every dependency and a Trivy scan of the image on every pull request and daily;
+  the release image is scanned before it is pushed and ships with an SPDX and a CycloneDX SBOM and BuildKit
+  provenance; actions are pinned to commits and base images to digests; Dependabot proposes updates weekly. The
+  build now uses Go 1.26.11 (`toolchain` line): 1.26.0's standard library had 33 vulnerabilities reachable from
+  qinqin's code (TLS, X.509, HTTP); OpenTelemetry (pulled in by the AI client) moves to 1.47.0.

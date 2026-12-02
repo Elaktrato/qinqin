@@ -1,0 +1,11 @@
+{
+  "id": "ja-glosses-openjlpt",
+  "name": "Short meanings (JLPT words, Waller via OpenJLPT)",
+  "version": "openjlpt@0d1d341",
+  "type": "dictionary",
+  "language": "ja",
+  "format": "glosses-json",
+  "license": "CC-BY-SA-4.0",
+  "attribution": "Short English meanings of JLPT words from Jonathan Waller's JLPT Resources (tanos.co.uk, https://www.tanos.co.uk/jlpt/), CC BY, as read from OpenJLPT (https://github.com/evanclan/OpenJLPT), OpenJLPT contributors, CC BY-SA 4.0, release 0.3.0 (commit 0d1d341), which repaired some from JMdict (EDRDG, CC BY-SA 4.0). Converted for qinqin.",
+  "notice": "Short English meanings of the words on Jonathan Waller's JLPT lists ([tanos.co.uk](https://www.tanos.co.uk/jlpt/), CC BY: \"use anything here however you like … but credit my site\"), as [OpenJLPT](https://github.com/evanclan/OpenJLPT) (release 0.3.0, commit 0d1d341) gives them under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), most important first; OpenJLPT repaired some from [JMdict](https://www.edrdg.org/) (EDRDG, CC BY-SA 4.0). This pack is shared under CC BY-SA 4.0.\n\nqinqin adds them to the dictionary word with the same form and reading and shows them first on cards and in the lookup popup, with the other dictionaries' meanings behind \"more\"; the entry page shows every dictionary in full. Hide this dictionary in a workspace's settings to see the full meanings in the popup again."
+}

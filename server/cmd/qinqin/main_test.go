@@ -201,16 +201,15 @@ func TestRootHandlerSetsBrowserHeaders(t *testing.T) {
 
 // QINQIN_PUBLIC_URL decides HSTS (owner decision, 2026-11-27): https on,
 // anything else off.
-func TestHeaderConfigFromEnv(t *testing.T) {
-	for v, want := range map[string]bool{"": false, "http://qinqin.lan:8080": false, "https://qinqin.example.org": true} {
-		cfg := headerConfigFromEnv(func(k string) string {
-			if k == "QINQIN_PUBLIC_URL" {
-				return v
-			}
-			return ""
-		})
-		if cfg.HSTS != want {
-			t.Errorf("QINQIN_PUBLIC_URL=%q: HSTS %v, want %v", v, cfg.HSTS, want)
+func TestHeaderConfigFromPublicURL(t *testing.T) {
+	for _, v := range []string{"", "http://qinqin.lan:8080", "https://qinqin.example.org"} {
+		t.Setenv("QINQIN_PUBLIC_URL", v)
+		u, err := publicURLFromEnv(os.Getenv)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if got, want := headerConfig(u).HSTS, strings.HasPrefix(v, "https://"); got != want {
+			t.Errorf("QINQIN_PUBLIC_URL=%q: HSTS %v, want %v", v, got, want)
 		}
 	}
 }

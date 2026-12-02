@@ -47,7 +47,11 @@ async function waitHealthy(url: string, proc: ChildProcess, logFile: string, dea
  * startServer serves a copy of the template. `seed` names a directory of more packs the copy gets before it starts
  * (a spec whose server must hold a pack the others must not see, such as the images pack of the offline pictures).
  */
-export async function startServer(logDir: string, name: string, opts: { seed?: string } = {}): Promise<RunningServer> {
+export async function startServer(
+	logDir: string,
+	name: string,
+	opts: { seed?: string; localhost?: boolean } = {}
+): Promise<RunningServer> {
 	const bin = process.env.QINQIN_E2E_BIN;
 	const template = process.env.QINQIN_E2E_TEMPLATE;
 	if (!bin || !template) throw new Error('QINQIN_E2E_BIN / QINQIN_E2E_TEMPLATE unset: run through the e2e config (global setup)');
@@ -55,6 +59,9 @@ export async function startServer(logDir: string, name: string, opts: { seed?: s
 	const dataDir = join(root, 'data');
 	const packs = join(root, 'no-packs');
 	mkdirSync(packs, { recursive: true });
+	// The off-site backups' local target (#233): outside the data directory, deleted with the run.
+	const offsite = join(root, 'offsite');
+	mkdirSync(offsite, { recursive: true });
 	cpSync(template, dataDir, { recursive: true });
 	if (opts.seed !== undefined) execFileSync(bin, ['seed', '--data', dataDir, '--packs', opts.seed], { env: serverEnv(packs), stdio: 'pipe' });
 	mkdirSync(logDir, { recursive: true });
@@ -69,11 +76,13 @@ export async function startServer(logDir: string, name: string, opts: { seed?: s
 	// A port taken between the probe and the bind makes serve exit; try again.
 	for (let attempt = 0; attempt < 3; attempt++) {
 		const port = await freePort();
-		const url = `http://127.0.0.1:${port}`;
+		// localhost (#156): the address is the server's public address, so passkeys (whose RP ID cannot be an IP
+		// address) work against it; the server still listens on 127.0.0.1 only.
+		const url = opts.localhost ? `http://localhost:${port}` : `http://127.0.0.1:${port}`;
 		// Its own process group: teardown signals the whole group, so nothing
 		// serve starts outlives it.
 		const proc = spawn(bin, ['serve', '--addr', `127.0.0.1:${port}`, '--data', dataDir], {
-			env: serverEnv(packs),
+			env: { ...serverEnv(packs), QINQIN_BACKUP_LOCAL_DIR: offsite, ...(opts.localhost ? { QINQIN_PUBLIC_URL: url } : {}) },
 			stdio: ['ignore', 'pipe', 'pipe'],
 			detached: true
 		});

@@ -67,6 +67,11 @@ type Lesson struct {
 	// "<packId>:<lessonId>" points, so a client can show the two together
 	// (OpenJLPT plan, Task B). A target that is not installed is ignored.
 	SameAs []string `json:"sameAs,omitempty"`
+	// Tags (optional) are the lesson's topic tags (#373: OpenJLPT's
+	// controlled vocabulary, "permission", "giving-receiving"): lowercase
+	// ids for the Grammar page's topic filter and for matching a point
+	// (PointTags). Clients label the ids they know.
+	Tags []string `json:"tags,omitempty"`
 }
 
 // Data is the decoded lessons.json.
@@ -92,7 +97,12 @@ const (
 	maxFileBytes    = 4 << 20
 	maxSameAs       = 5
 	maxLessonID     = 128
+	maxTags         = 10
+	maxTag          = 40
 )
+
+// tagPattern is a topic tag: lowercase words joined by hyphens.
+var tagPattern = regexp.MustCompile(`^[a-z]+(-[a-z]+)*$`)
 
 var idPattern = regexp.MustCompile(`^[a-z0-9]+(-[a-z0-9]+)*$`)
 
@@ -261,6 +271,19 @@ func (l Lesson) validate(p string, levelIDs, lessonIDs, exampleIDs map[string]bo
 			return fmt.Errorf("%s.sameAs[%d]: %q is listed twice", p, i, point)
 		}
 		seenPoint[point] = true
+	}
+	if len(l.Tags) > maxTags {
+		return fmt.Errorf("%s.tags: %d tags, at most %d", p, len(l.Tags), maxTags)
+	}
+	seenTag := map[string]bool{}
+	for i, tag := range l.Tags {
+		if len(tag) > maxTag || !tagPattern.MatchString(tag) {
+			return fmt.Errorf("%s.tags[%d]: %q is not a tag (lowercase words joined by hyphens, at most %d characters)", p, i, tag, maxTag)
+		}
+		if seenTag[tag] {
+			return fmt.Errorf("%s.tags[%d]: %q is listed twice", p, i, tag)
+		}
+		seenTag[tag] = true
 	}
 	if n := len(l.Examples); n < 1 || n > maxExamples {
 		return fmt.Errorf("%s.examples: %d examples, want 1 to %d", p, n, maxExamples)

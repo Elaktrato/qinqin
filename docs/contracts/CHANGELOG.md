@@ -5,7 +5,7 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## #326 — content security policy and browser headers (contract 86)
+## #326 — content security policy and browser headers (contract 87)
 
 - **New folder `headers/`** (README, fixture `policy.json`): the enforced content security policy of the web app
   (scripts and styles only from the server's files; SvelteKit's bootstrap by the hashes of the inline scripts of the
@@ -16,6 +16,92 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
 - **Web clients:** no inline script, inline style attribute, `<style>` element, `{@html}` or `innerHTML`; the
   first-paint scripts are `static/boot/*.js`.
 - **New route** `POST /api/csp-report` (public, never a token, server-owned; 204; 413 `too_large` over 16 KiB).
+## #375 — a watch-out line on a grammar point from your own journal corrections (contract 86)
+
+- **New route** `GET /api/journal/watch-out/{pack}/{lesson}?workspace=` (signed in, no access token, owner
+  workspace, never cached offline): `{point, items: [{entryId, date, title, annotationId, quote, correction}], more}`,
+  the caller's grammar mistakes of the workspace's current entry reviews that introduce one of the point's forms, at
+  most 3. Computed on read, nothing stored.
+- **New fixture** `journal/watch-out.json`: the forms of a point's title (`minFormRunes` ja 3, zh 2), the match rule
+  (introduced, starting where the correction differs, a form two unlinked points claim is nobody's, the longer form
+  wins), which annotations take part, and the lenient reads of the answer. Go and web decode it.
+
+## #156 — passkeys (contract 85)
+
+- **New fixture `auth/passkeys.json`** (README "Passkeys"): WebAuthn sign-in, the second step with a passkey,
+  register, list, rename, remove, confirmation of sensitive actions and every refusal. One relying party: the host of
+  `QINQIN_PUBLIC_URL` (new variable) or of the email settings' public address; user verification always required.
+- **New routes:** `POST /api/auth/passkey/{begin,finish}`, `POST /api/auth/login/mfa/passkey/{begin,finish}`
+  (public, sign-in throttling); `GET /api/account/passkeys`, `POST /api/account/passkeys/register/{begin,finish}`,
+  `PATCH|DELETE /api/account/passkeys/{id}`, `POST /api/account/passkeys/confirm/{begin,finish}` (full session, never
+  a token, own rows only). None is cached offline.
+- **Changed answers:** `GET /api/auth/options` gains `passkeys`; `me.mfa` and `AdminUser.mfa` gain `passkeys`; the
+  deletion preview gains `passkeys`; `mfa_required.methods` may contain `passkey`; `recoveryCodesLeft` also counts
+  for an account with only passkeys. `POST /api/account/tokens`, `DELETE /api/account/mfa/totp`,
+  `POST /api/account/mfa/recovery-codes`, `POST /api/account/mfa/totp/setup` and `DELETE /api/account` accept
+  `passkeyConfirmation` (on token creation it stands for the password and #325's second-factor code). An account whose
+  second step is a passkey must give a recovery code (or a confirmation) where an authenticator code was asked.
+- **New error codes:** `passkeys_unavailable`, `passkey_origin_mismatch`, `passkey_expired` (409), `passkey_invalid`
+  (401), `passkey_rejected`, `confirmation_invalid` (403), `passkey_exists`, `passkey_limit` (409),
+  `invalid_passkey_name` (422). Audit actions `passkey_added`, `passkey_renamed`, `passkey_removed`,
+  `passkey_clone_warning`; detail keys `passkeyId`, `passkeys`.
+- **Stored:** migration 073 (`passkeys`, `passkey_handles`): deleted with the account, never exported.
+
+## #325 — accounts and sessions review (contract 82)
+
+- **Email addresses belong to whoever proves them** (`auth/README.md`, migration 076): only verified addresses are
+  unique. `POST /api/auth/register` and `PUT /api/account/email` no longer answer `409 email_taken`; an address
+  another account uses is stored unverified, like a free one. `POST /api/account/email/verify` answers `409
+  email_taken` when another account verified the address first. Reset links and sign-in codes go to the verified
+  holder only. Administrators still get `email_taken` (`errors.json` meaning updated).
+- **`POST /api/account/tokens` takes `code`**: a user with an authenticator also sends a current or recovery code
+  (`403 code_invalid`); `tokens.json` gains the case `code_invalid`.
+- **Sessions end 365 days after sign-in** however often they are used (a 401 `unauthorized` like an idle session).
+- **Containment also ends sign-ins under way**: a password change or reset, an MFA reset, disabling and every sign-out
+  of all sessions delete the user's pending second-step and emailed sign-in challenges (`401 challenge_expired`).
+- **Audit**: new action `recovery_codes_regenerated` (no detail).
+
+## #373 — more from OpenJLPT: word sentences, grammar tags, short meanings (contract 81)
+
+- **Sense display (`senses/`)**: a new class **`short`**. A sense tagged `short` (a `glosses-json` dictionary's line)
+  gives a short unit, shown before every other unit; when an entry has one, every other unit is `folded` (cards and
+  the lookup popup show the short meaning with the rest behind "more"; the entry page shows all). The one gloss of
+  server lists is the short one; `GET /api/search` hits and AI example requests skip only folded sensitive units. The
+  `short` tag is never a chip; the popup ignores it on a dictionary the workspace hides. New cases in
+  `senses/display.json`.
+- **New dictionary format `glosses-json`** (`glosses.json` `{"entries": [{"word", "reading", "glosses"}]}`): each line
+  is one sense tagged `short` and `reading:<reading>` on the word entry with that form and reading; it never makes an
+  entry (unknown words are skipped and counted); seeding imports it after the other dictionaries. Pack
+  `ja-glosses-openjlpt` (Waller's glosses via OpenJLPT, CC BY-SA 4.0).
+- **Sentences packs**: a word group may carry `reading` (resolved by form and reading); a sentence's credit may be
+  its `id` alone (`tid` optional; a `tby` still needs its `tid`), shown "Tatoeba #<id>". A Tatoeba sentence two packs
+  give one entry is listed once by `GET /api/entries/{id}` and the eligibility rule (the copy with an owner, else the
+  first, in the first copy's place). Pack `ja-sentences-openjlpt` (13,714 Tatoeba sentences via OpenJLPT).
+- **Grammar**: a lesson may carry `tags` (0–10 ids `^[a-z]+(-[a-z]+)*$`, at most 40 characters). `GET /api/grammar`
+  summaries carry `tags` when the point has any: the lesson's own, then those of the installed lessons of other packs
+  teaching the same point (`sameAs`, either direction); `GET /api/grammar/{pack}/{lesson}` adds `tags` (always an
+  array, the same rule; the lesson's own stay in `lesson.tags`). Go: `grammar.PointTags` (for #375).
+- **Translation prompts (`translation/`)**: of the rows of one Tatoeba id, the prompt takes one row whole, the one
+  naming its owner and its translation's id first (it took the smallest value of each column, which could pair one
+  copy's English text with the other copy's credit).
+- No new route, no stored-data change, no migration.
+
+## #233 — off-site backups (contract 80)
+
+- **New folder `offsite-backup/`** (README, fixture `offsite-backup.json`): scheduled whole-server backups encrypted with
+  age to a key only the administrator's passphrase opens, stored on S3-compatible storage, a WebDAV folder or
+  `QINQIN_BACKUP_LOCAL_DIR`; object names and retention (the newest `keep`, default 7); the schedule; the run log and its
+  error codes; the restore test; `qinqin backup-decrypt`.
+- **New routes** (administrators; anonymous 401, non-admin 403; never a token; never cached offline):
+  `GET`/`PUT /api/admin/offsite-backup` (PUT re-authenticates), `POST /api/admin/offsite-backup/key` (re-authenticates),
+  `POST /api/admin/offsite-backup/run`, `POST /api/admin/offsite-backup/restore-test` (202 each, one a minute).
+- **New error codes**: `invalid_offsite_setting` (with `field`), `secret_required`, `secret_reentry_required`,
+  `local_dir_unavailable`, `key_required`, `passphrase_invalid`, `offsite_not_ready` (with `reason`); `backup_running` and
+  `secret_unavailable` cover off-site backups too. `auth/admin-reauth.json` lists the two re-authenticated actions.
+- **Audit actions** `offsite_backup_configured`, `offsite_backup_key_created`, `offsite_backup_started`,
+  `offsite_backup_restore_tested`. **Mail kind** `offsite_failed`.
+- Stored data: migration 071 (`offsite_backup_settings`, `offsite_backup_runs`); server tables, in the server backup,
+  never in a personal export.
 
 ## #153 + #155 — apply an update from Settings (contract 79)
 

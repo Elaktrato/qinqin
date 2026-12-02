@@ -419,3 +419,24 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font/licence names stay as they are. Pu
 | In the settings (the add-on's options page) | 「設定」で | the panel's Settings button |
 | Checking your server… | お使いのサーバーを確認中… | |
 | the search page on your server | お使いのqinqinサーバーの検索ページ | |
+
+## Off-site backups (#233)
+
+| English | Japanese | Note |
+|---|---|---|
+| off-site backup | 外部バックアップ | 定期外部バックアップ for a scheduled one |
+| passphrase (backup) | パスフレーズ | not パスワード (that is the account's) |
+| target (where backups go) | 保存先 | also in the failure mail; never バックアップ先 |
+| restore test | 復元テスト | |
+| Your password, to save | ご自身のパスワード（保存に必要） | the pattern for every re-authentication label of the section |
+| decrypt the key | 鍵を復号する | not 鍵を開ける |
+| Replace (stored secret, button) | 変更 | button labels are nouns or verb stems |
+| scheduled / by hand (run trigger) | 定期 / 手動 | |
+
+## Grammar topics (#373)
+
+| English | Japanese | Note |
+|---|---|---|
+| Topic (the Grammar list's filter) / Topics (a lesson's chips) | トピック | as "topic labels"; not テーマ (UI theme) |
+| topic (は) as a grammar tag | 主題（は） | |
+| ability / completion / manner / time | 可能 / 動作の完了 / やり方 / 時間 | 完了 alone is the lesson state "Done" |

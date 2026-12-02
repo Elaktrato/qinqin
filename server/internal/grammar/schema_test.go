@@ -251,3 +251,34 @@ func TestReadDataSizeCap(t *testing.T) {
 		t.Errorf("err = %v, want a too-large ErrInvalidPack", err)
 	}
 }
+
+// TestTags (#373): a lesson may carry up to 10 topic tags, lowercase ids,
+// none twice; absent means none.
+func TestTags(t *testing.T) {
+	with := strings.Replace(validJSON, `"title": "T"`, `"title": "T", "tags": ["permission", "giving-receiving"]`, 1)
+	d, err := grammar.ReadData(write(t, with))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := d.Lessons[0].Tags; len(got) != 2 || got[1] != "giving-receiving" {
+		t.Errorf("tags = %v", got)
+	}
+	d, err = grammar.ReadData(write(t, validJSON))
+	if err != nil || d.Lessons[0].Tags != nil {
+		t.Errorf("absent tags = %v, %v", d.Lessons[0].Tags, err)
+	}
+	bad := map[string]string{
+		"upper case": `["Time"]`,
+		"space":      `["giving receiving"]`,
+		"empty":      `[""]`,
+		"duplicate":  `["time", "time"]`,
+		"too long":   `["` + strings.Repeat("a", 41) + `"]`,
+		"too many":   `["a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k"]`,
+	}
+	for name, list := range bad {
+		_, err := grammar.ReadData(write(t, strings.Replace(validJSON, `"title": "T"`, `"title": "T", "tags": `+list, 1)))
+		if !errors.Is(err, pack.ErrInvalidPack) || !strings.Contains(err.Error(), "lessons[0].tags") {
+			t.Errorf("%s: err = %v, want a lessons[0].tags ErrInvalidPack", name, err)
+		}
+	}
+}

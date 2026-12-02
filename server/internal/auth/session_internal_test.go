@@ -64,6 +64,34 @@ func TestSessionIdleExpiry(t *testing.T) {
 	}
 }
 
+// #325 finding 5: a session ends SessionMaxAge after it was created, however
+// often it is used, and the janitor prunes it.
+func TestSessionAbsoluteLifetime(t *testing.T) {
+	sqlDB := openTest(t)
+	uid := seedUser(t, sqlDB, "a")
+	start := time.Date(2026, 1, 1, 0, 0, 0, 0, time.UTC)
+	clock := setClock(t, start)
+	tok, err := NewSession(context.Background(), sqlDB, uid, LoginOptions{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	// Used every 30 days: never idle.
+	for clock.Before(start.Add(SessionMaxAge - 30*24*time.Hour)) {
+		*clock = clock.Add(30 * 24 * time.Hour)
+		if p, err := Authenticate(reqWith(tok), sqlDB); err != nil || p == nil {
+			t.Fatalf("session at %v: p=%v err=%v, want valid", clock.Sub(start), p, err)
+		}
+	}
+	*clock = start.Add(SessionMaxAge + time.Hour)
+	if p, err := Authenticate(reqWith(tok), sqlDB); err != nil || p != nil {
+		t.Fatalf("session past its lifetime: p=%v err=%v, want nil", p, err)
+	}
+	n, _, err := Prune(context.Background(), sqlDB, *clock)
+	if err != nil || n != 1 {
+		t.Fatalf("Prune = %d, %v; want the expired session pruned", n, err)
+	}
+}
+
 func TestSessionLastUsedWrittenOnlyEveryFiveMinutes(t *testing.T) {
 	sqlDB := openTest(t)
 	uid := seedUser(t, sqlDB, "a")

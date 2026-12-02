@@ -54,7 +54,9 @@ type sentenceRow struct {
 
 // ImportPack installs the sentences pack: every sentence links to the
 // lexicon word entry its group names — resolved in the pack's language
-// through lexicon.Store.BestWord: by written form, a form shared by
+// through lexicon.Store.BestWordReading when the group gives a reading
+// (#373: the word with both the form and the reading first), else
+// lexicon.Store.BestWord: by written form, a form shared by
 // several words linking to the BEST-ranked one alone, and for a word no
 // entry has as a written form, by the first kana reading of the
 // kana-written words (no written form, or usually-kana), highest
@@ -95,7 +97,14 @@ func ImportPack(ctx context.Context, sqlDB *sql.DB, pk pack.Pack) (Result, error
 		written = map[[3]string]bool{} // entry, text, translation: a sentence's identity
 	)
 	for _, g := range groups {
-		e, err := store.BestWord(ctx, m.Language, g.Word)
+		// A group with a reading resolves by form and reading (#373: 下 もと
+		// is not the best-ranked 下 した), else by form alone.
+		var e *lexicon.Entry
+		if g.Reading != "" {
+			e, err = store.BestWordReading(ctx, m.Language, g.Word, g.Reading)
+		} else {
+			e, err = store.BestWord(ctx, m.Language, g.Word)
+		}
 		if errors.Is(err, lexicon.ErrNotFound) {
 			skipped = append(skipped, g.Word)
 			continue
@@ -194,7 +203,8 @@ func scanSentence(row interface{ Scan(...any) error }) (model.Sentence, error) {
 
 // ForEntry returns the entry's active sentences that viewerID may see:
 // pack-provided ones first (carrying their source pack), then the
-// viewer's own (carrying their owner), each group in insertion order.
+// viewer's own (carrying their owner), each group in insertion order; a
+// Tatoeba sentence two packs give the entry is listed once (onceEach).
 // Pack examples are the curated ones, so a re-import never pushes them
 // behind notes the user wrote earlier. Other users' sentences are
 // private; viewerID 0 (an anonymous caller) sees pack sentences only.
@@ -220,12 +230,55 @@ func ForEntry(ctx context.Context, sqlDB *sql.DB, entryID, viewerID int64) ([]mo
 	if err := rows.Err(); err != nil {
 		return nil, fmt.Errorf("sentences of entry %d: %w", entryID, err)
 	}
-	return list, nil
+	keep := onceEach(len(list), func(i int) (int64, bool, bool) {
+		s := list[i]
+		if s.UserID != nil || s.Credit == nil {
+			return 0, false, false
+		}
+		return s.Credit.ID, s.Credit.Owner != "", true
+	})
+	out := make([]model.Sentence, 0, len(keep))
+	for _, i := range keep {
+		out = append(out, list[i])
+	}
+	return out, nil
+}
+
+// onceEach is the same-sentence rule (#373): of the pack sentences of one
+// entry that carry the same credit id (one Tatoeba sentence that two packs
+// give), only one is shown — the first with an owner, else the first — in
+// the place of the first copy. key(i) gives item i's credit id, whether it
+// names an owner, and whether it takes part (a pack sentence with a credit).
+// It returns the indexes to keep, in order.
+func onceEach(n int, key func(i int) (id int64, owned, ok bool)) []int {
+	chosen := map[int64]int{} // credit id -> index kept
+	slot := map[int64]int{}   // credit id -> position in out
+	out := make([]int, 0, n)
+	for i := range n {
+		id, owned, ok := key(i)
+		if !ok {
+			out = append(out, i)
+			continue
+		}
+		at, seen := chosen[id]
+		if !seen {
+			chosen[id] = i
+			slot[id] = len(out)
+			out = append(out, i)
+			continue
+		}
+		if _, firstOwned, _ := key(at); owned && !firstOwned {
+			chosen[id] = i
+			out[slot[id]] = i
+		}
+	}
+	return out
 }
 
 // TextsForEntries returns the texts of the active sentences viewerID may see
 // for each of the entries, in ForEntry's order (pack sentences first, then
-// the viewer's own, each by id); entries without any are absent. One query
+// the viewer's own, each by id, a sentence two packs give once); entries
+// without any are absent. One query
 // per 500 ids.
 func TextsForEntries(ctx context.Context, sqlDB *sql.DB, entryIDs []int64, viewerID int64) (map[int64][]string, error) {
 	out := map[int64][]string{}
@@ -240,25 +293,45 @@ func TextsForEntries(ctx context.Context, sqlDB *sql.DB, entryIDs []int64, viewe
 			args = append(args, id)
 		}
 		rows, err := sqlDB.QueryContext(ctx, `
-			SELECT entry_id, hanzi FROM sentences
+			SELECT entry_id, hanzi, user_id IS NULL, credit_id, credit_owner <> '' FROM sentences
 			WHERE deleted_at IS NULL AND (user_id IS NULL OR user_id = ?) AND entry_id IN (`+strings.Join(marks, ",")+`)
 			ORDER BY entry_id, user_id IS NOT NULL, id`, args...)
 		if err != nil {
 			return nil, fmt.Errorf("sentence texts: %w", err)
 		}
+		type row struct {
+			text        string
+			pack, owned bool
+			creditID    int64
+		}
+		byEntry := map[int64][]row{}
+		var order []int64
 		for rows.Next() {
 			var id int64
-			var text string
-			if err := rows.Scan(&id, &text); err != nil {
+			var r row
+			if err := rows.Scan(&id, &r.text, &r.pack, &r.creditID, &r.owned); err != nil {
 				rows.Close()
 				return nil, fmt.Errorf("sentence texts: %w", err)
 			}
-			out[id] = append(out[id], text)
+			if _, ok := byEntry[id]; !ok {
+				order = append(order, id)
+			}
+			byEntry[id] = append(byEntry[id], r)
 		}
 		err = rows.Err()
 		rows.Close()
 		if err != nil {
 			return nil, fmt.Errorf("sentence texts: %w", err)
+		}
+		// The same-sentence rule of ForEntry (onceEach), so the cards read one list.
+		for _, id := range order {
+			list := byEntry[id]
+			for _, i := range onceEach(len(list), func(i int) (int64, bool, bool) {
+				r := list[i]
+				return r.creditID, r.owned, r.pack && r.creditID != 0
+			}) {
+				out[id] = append(out[id], list[i].text)
+			}
 		}
 	}
 	return out, nil
@@ -374,9 +447,10 @@ type packCredit struct {
 }
 
 // packEntry is one word group of sentences.json: the word its
-// sentences exemplify and those sentences.
+// sentences exemplify, optionally its reading (#373), and those sentences.
 type packEntry struct {
 	Word      string         `json:"word"`
+	Reading   string         `json:"reading"`
 	Sentences []packSentence `json:"sentences"`
 }
 
@@ -420,6 +494,7 @@ func readPack(dir string) ([]packEntry, error) {
 		if strings.TrimSpace(g.Word) == "" {
 			return nil, fmt.Errorf("%w: %s of %s: entry %d needs a word", pack.ErrInvalidPack, sentencesFile, dir, i)
 		}
+		p.Entries[i].Reading = strings.TrimSpace(g.Reading)
 		if len(g.Sentences) == 0 {
 			return nil, fmt.Errorf("%w: %s of %s: entry %d (%s) lists no sentences", pack.ErrInvalidPack, sentencesFile, dir, i, g.Word)
 		}
@@ -435,12 +510,13 @@ func readPack(dir string) ([]packEntry, error) {
 				p.Entries[i].Sentences[j].Pinyin = ""
 			}
 			// A sentence with an id is credited on the sentence: the
-			// translation's id is required too, the owners may be empty
-			// (Tatoeba lists none for some CC0 sentences). A credit without
-			// an id credits nothing and is refused.
+			// owners and the translation's id may be empty (Tatoeba lists
+			// no owner for some CC0 sentences; OpenJLPT gives the sentence
+			// id alone, #373), but a translation owner needs its id. A
+			// credit without an id credits nothing and is refused.
 			if s.ID != 0 {
-				if s.TID == 0 {
-					return nil, fmt.Errorf("%w: %s of %s: sentence %d of %s has no translation id (tid)",
+				if s.TID == 0 && s.TBy != "" {
+					return nil, fmt.Errorf("%w: %s of %s: sentence %d of %s names a translation owner without its id (tid)",
 						pack.ErrInvalidPack, sentencesFile, dir, s.ID, g.Word)
 				}
 				p.Entries[i].Sentences[j].Credit = packCredit{By: s.By, TID: s.TID, TBy: s.TBy}
