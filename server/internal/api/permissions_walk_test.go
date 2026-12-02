@@ -253,8 +253,8 @@ func TestGroupAdminsOnlyNarrow(t *testing.T) {
 	if !strings.Contains(got, `"aiOwnKey":{"value":"inherit","narrowed":false,"default":true,"given":true,"effective":true}`) {
 		t.Errorf("group admin view %s", got)
 	}
-	e.want("PUT", path, e.ann, map[string]any{"values": map[string]string{"aiOwnKey": "allow"}}, 400) // no such member: they cannot widen
-	e.want("PUT", path, e.ann, map[string]any{"narrowed": map[string]bool{"shareTexts": true}}, 422)  // reserved
+	e.want("PUT", path, e.ann, map[string]any{"values": map[string]string{"aiOwnKey": "allow"}}, 400)  // no such member: they cannot widen
+	e.want("PUT", path, e.ann, map[string]any{"narrowed": map[string]bool{"publishDecks": true}}, 422) // reserved
 	e.want("GET", path, e.ben, nil, 403)
 	e.want("GET", path, e.cat, nil, 404)
 	e.want("GET", path, "", nil, 401)
@@ -297,7 +297,7 @@ func TestGroupAdminsOnlyNarrow(t *testing.T) {
 func TestAdminPermissionRoutes(t *testing.T) {
 	e := newPermEnv(t)
 	got := e.want("GET", "/api/admin/permissions", e.root, nil, 200)
-	if !strings.Contains(got, `"keys":["uploadTexts","aiOwnKey","changeLanguage","changeTheme","importDictionaries","social","directContact","shareJournal"]`) || !strings.Contains(got, `"aiOwnKey":true`) {
+	if !strings.Contains(got, `"keys":["uploadTexts","aiOwnKey","changeLanguage","changeTheme","importDictionaries","social","directContact","shareJournal","shareTexts"]`) || !strings.Contains(got, `"aiOwnKey":true`) {
 		t.Errorf("defaults %s", got)
 	}
 	got = e.want("PUT", "/api/admin/permissions", e.root, map[string]any{"defaults": map[string]bool{"aiOwnKey": false}}, 200)

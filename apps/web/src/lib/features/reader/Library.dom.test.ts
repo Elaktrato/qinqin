@@ -2,6 +2,11 @@ import { testContext, type TestContext } from '$lib/testing/context';
 import { cleanup, render, screen } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
+// #322: the Shared with you section (its own tests: LibrarySharing.dom.test.ts).
+vi.mock('$lib/api/libraryShare', async (orig) => ({
+	...(await orig<typeof import('$lib/api/libraryShare')>()),
+	loadSharedBooks: vi.fn(() => Promise.resolve({ withMe: [], mine: [] }))
+}));
 vi.mock('$lib/api/library', () => ({
 	listBooks: vi.fn(),
 	listAllBooks: vi.fn(),

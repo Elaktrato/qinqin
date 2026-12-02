@@ -50,6 +50,11 @@ var socialRoutes = map[string]string{
 	"POST /api/journal/shared/{id}/comments":    "the share's owner and the author replied to",
 	"POST /api/journal/shared/{id}/corrections": "the share's owner",
 	"GET /api/journal/shared/notices":           "list: each notice's actor (journalReach)",
+	// The shared library (#322): every one also checks the other person's shareTexts permission (libraryReach).
+	"PUT /api/library/books/{id}/share":             "the groups' members: none is reached here; the list and the reader check each one",
+	"GET /api/library/shared":                       "list: each shared book's owner (libraryReach)",
+	"POST /api/library/shared/{id}/open":            "the shared book's owner",
+	"GET /api/library/books/{id}/shared-highlights": "list: each highlight's author (libraryReach)",
 }
 
 // socialSegments are the path segments that make a route social: one whose
@@ -75,6 +80,9 @@ var notSocial = map[string]string{
 	"PUT /api/journal/shared/{id}/corrections/{commentId}": "the owner's decision on their own entry (a notice goes only to people in reach)",
 	"DELETE /api/journal/shared/{id}/comments/{commentId}": "removing content ends contact, also across a block",
 	"POST /api/journal/shared/notices/seen":                "the caller's own notices; reaches nobody",
+	// The shared library (#322).
+	"GET /api/library/books/{id}/share":    "the caller's own book's groups; reaches nobody",
+	"DELETE /api/library/books/{id}/share": "ending a share ends contact, also across a block",
 }
 
 // undeclaredSocialRoutes is the rule of TestEverySocialRouteIsDeclared:

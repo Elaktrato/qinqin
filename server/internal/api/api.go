@@ -556,6 +556,8 @@ func (s *server) routes() []route {
 		{"GET /api/groups/{id}/members", s.handleGroupMembers, accGroupAdmin, nil, noTok, ownGroup},
 		{"POST /api/groups/{id}/members", s.handleRequestGroupMember, accGroupAdmin, nil, noTok, ownGroup},
 		{"DELETE /api/groups/{id}/members/{userId}", s.handleRemoveGroupMember, accGroupAdmin, nil, noTok, ownGroup},
+		// #322: a group admin removes a shared book from the group.
+		{"DELETE /api/groups/{id}/shared-books/{bookId}", s.handleRemoveGroupBook, accGroupAdmin, nil, noTok, ownGroup},
 		{"GET /api/groups/{id}/invites", s.handleGroupInvites, accGroupAdmin, nil, noTok, ownGroup},
 		{"POST /api/groups/{id}/invites", s.handleCreateGroupInvite, accGroupAdmin, nil, noTok, ownGroup},
 		{"DELETE /api/groups/{id}/invites/{inviteId}", s.handleRevokeGroupInvite, accGroupAdmin, nil, noTok, ownGroup},
@@ -937,6 +939,16 @@ func (s *server) routes() []route {
 		{"POST /api/library/books/{id}/highlights", s.handleAddHighlight, accUser, nil, tokWriteAny, ownObject},
 		{"PUT /api/library/books/{id}/highlights/{hid}", s.handleUpdateHighlight, accUser, nil, tokWriteAny, ownObject},
 		{"DELETE /api/library/books/{id}/highlights/{hid}", s.handleDeleteHighlight, accUser, nil, tokWriteAny, ownObject},
+		// The shared reading library (#322, docs/contracts/library-sharing/):
+		// gated by shareTexts and declared social. {id} of a books route is the
+		// caller's own book; of a shared route, a book shared with the caller.
+		{"GET /api/library/books/{id}/share", s.handleGetBookShare, accUser, nil, noTok, ownObject},
+		{"PUT /api/library/books/{id}/share", s.handlePutBookShare, accUser, nil, noTok, ownObject},
+		{"DELETE /api/library/books/{id}/share", s.handleDeleteBookShare, accUser, nil, noTok, ownObject},
+		{"GET /api/library/shared", s.handleSharedBooks, accUser, nil, noTok, ownSelf},
+		{"POST /api/library/shared/{id}/open", s.handleOpenSharedBook, accUser, nil, noTok, ownObject},
+		{"GET /api/library/books/{id}/shared-highlights", s.handleSharedHighlights, accUser, nil, noTok, ownObject},
+		{"PUT /api/library/books/{id}/shared-highlights", s.handleShowSharedHighlights, accUser, nil, noTok, ownObject},
 		{"GET /api/library/sources", s.handleListSources, accUser, nil, noTok, ownServer},
 		{"GET /api/library/sources/{source}/search", s.handleSearchSource, accUser, nil, noTok, ownServer},
 		{"GET /api/library/sources/{source}/browse", s.handleBrowseSource, accUser, nil, noTok, ownServer},

@@ -19,12 +19,13 @@ and the web), `api.json` (the answers).
 | `importDictionaries` | importing personal dictionaries (#318, `yomitan/README.md` "Scopes"): `POST /api/account/dictionaries`. Listing and deleting one's own stay free; group dictionaries are a group admin's (not gated). |
 | `social` | friends (#236, `friends/README.md`): every friends route. Its server default is the administrator's switch for the whole feature. A person whose `social` is denied is also out of reach for others: left out of their lists, 404 to their requests, nudges and goals. |
 | `shareJournal` | journal sharing (#59, `journal-sharing/README.md`): every journal sharing route (sharing an entry, reading, commenting and correcting shared ones). A person whose `shareJournal` is denied is out of reach there: left out of lists, comments and notices, and 404 to every route about them. |
+| `shareTexts` | the shared reading library (#322, `library-sharing/README.md`): sharing one's books with groups, the shared list, opening and group highlights. A person whose `shareTexts` is denied is out of reach there: their shared books are not listed, their highlights are left out, and books others shared do not open for them (also through the reader's own routes). |
 | `directContact` | #329's contact rule (`safety/README.md`): denied, a member reaches and is reached by only the group admins of their active groups, the members of groups they lead and server admins; every social route answers 404 across it. |
 
 Denying `changeLanguage` or `changeTheme` keeps the person's current choice; fixing it to a group's value is #314
 (defaults).
 
-**Reserved** (refused until their issue adds them with a contract bump): `publishDecks` (#142), `shareTexts` (the shared reading library). #187 (classes) adds its keys the same way.
+**Reserved** (refused until their issue adds them with a contract bump): `publishDecks` (#142). #187 (classes) adds its keys the same way.
 
 ### Adding a key (for later issues)
 

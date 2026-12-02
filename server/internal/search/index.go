@@ -282,6 +282,12 @@ func (ix Indexer) chapters(userID int64, ref string) ([]chapter, error) {
 	}
 	raw, err := os.ReadFile(filepath.Join(ix.BooksDir, strconv.FormatInt(userID, 10), strconv.FormatInt(id, 10)+".json"))
 	if errors.Is(err, os.ErrNotExist) {
+		// A linked copy of a shared book (#322) never has a file: its
+		// title is all of it the reader's index holds.
+		var linked int
+		if qerr := ix.DB.QueryRow(`SELECT COUNT(*) FROM library_books WHERE id = ? AND user_id = ? AND source = 'shared'`, id, userID).Scan(&linked); qerr == nil && linked > 0 {
+			return nil, nil
+		}
 		return nil, errNotYet
 	}
 	if err != nil {

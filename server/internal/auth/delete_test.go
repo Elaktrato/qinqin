@@ -97,7 +97,10 @@ var seedSQL = map[string][]string{
 	"journal_share_targets":  {`INSERT INTO journal_share_targets (share_id, user_id, group_id, created_at) SELECT id, ?1, 1, 't' FROM journal_shares WHERE user_id = ?1`},
 	"journal_share_comments": {`INSERT INTO journal_share_comments (share_id, user_id, kind, text, created_at, updated_at) SELECT id, ?1, 'comment', 'x', 't', 't' FROM journal_shares WHERE user_id = ?1`},
 	"journal_share_notices":  {`INSERT INTO journal_share_notices (user_id, actor_id, share_id, what, created_at) SELECT ?1, ?1, id, 'comment', 't' FROM journal_shares WHERE user_id = ?1`},
-	"friend_goals":           {`INSERT INTO friend_goals (user_id, target_id, proposed_by, minutes, week, created_at) SELECT MIN(id), ?1, ?1, 20, '2026-11-30', 't' FROM users WHERE id < ?1 HAVING MIN(id) IS NOT NULL`},
+	// #322: a share of the user's book with a group, and a choice to show highlights.
+	"library_shares":        {`INSERT INTO library_shares (user_id, book_id, group_id, created_at) VALUES (?1, ?1, 1, 't')`},
+	"library_share_readers": {`INSERT INTO library_share_readers (user_id, book_id, highlights, updated_at) VALUES (?1, ?1, 1, 't')`},
+	"friend_goals":          {`INSERT INTO friend_goals (user_id, target_id, proposed_by, minutes, week, created_at) SELECT MIN(id), ?1, ?1, 20, '2026-11-30', 't' FROM users WHERE id < ?1 HAVING MIN(id) IS NOT NULL`},
 	"group_members": {`INSERT INTO user_groups (name, name_norm, created_at, updated_at) VALUES ('g' || ?1, 'g' || ?1, 't', 't')`,
 		`INSERT INTO group_members (group_id, user_id, role, status, join_seq, joined_at, created_at) VALUES ((SELECT id FROM user_groups WHERE name_norm = 'g' || ?1), ?1, 'group_admin', 'active', ?1, 't', 't')`},
 	// #314: a mark of what a default wrote.
@@ -226,7 +229,7 @@ func TestDeleteUserRemovesEverythingPersonal(t *testing.T) {
 	sqlDB.Exec(`UPDATE auth_settings SET updated_by = ?`, a)
 
 	prev, err := auth.DeletionPreview(ctx, sqlDB, a)
-	want := auth.Preview{Workspaces: 1, StudyEvents: 1, KeyedRows: 1, Cards: 1, Books: 1, JournalEntries: 1, JournalConversations: 1, JournalPhotos: 1, AIKeys: 1, Sessions: 1, Overlays: 1, Sentences: 1, ExampleReports: 1, PictureReports: 1, AccessTokens: 1, Avatar: 1, AIAudio: 1, TranslationExercises: 1, SearchIndex: 1, Passkeys: 1, LinkedAccounts: 1, OwnThemes: 1, Groups: 1, Blocks: 1, Warnings: 1, Dictionaries: 1, Friends: 1, JournalShares: 1}
+	want := auth.Preview{Workspaces: 1, StudyEvents: 1, KeyedRows: 1, Cards: 1, Books: 1, JournalEntries: 1, JournalConversations: 1, JournalPhotos: 1, AIKeys: 1, Sessions: 1, Overlays: 1, Sentences: 1, ExampleReports: 1, PictureReports: 1, AccessTokens: 1, Avatar: 1, AIAudio: 1, TranslationExercises: 1, SearchIndex: 1, Passkeys: 1, LinkedAccounts: 1, OwnThemes: 1, Groups: 1, Blocks: 1, Warnings: 1, Dictionaries: 1, Friends: 1, JournalShares: 1, LibraryShares: 1}
 	if err != nil || prev != want {
 		t.Fatalf("preview = %+v (%v), want %+v", prev, err, want)
 	}
@@ -427,6 +430,10 @@ func TestExportAndRestoreDecisionsPerTable(t *testing.T) {
 		case tb.Name == "library_deletions":
 			if tb.Export != auth.ExportSkip || tb.Restore != auth.RestoreDrop {
 				t.Errorf("library_deletions: skip export (sync bookkeeping), drop on restore")
+			}
+		case tb.Name == "library_shares":
+			if tb.Export != auth.ExportSkip || tb.Restore != auth.RestoreDrop {
+				t.Errorf("library_shares: skip export (links to people of this server), drop on restore (the books get new ids)")
 			}
 		case tb.Name == "journal_photos":
 			if tb.Export != auth.ExportSkip || tb.Restore != auth.RestoreDrop {

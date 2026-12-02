@@ -158,6 +158,7 @@ func newAuthzWorld(t *testing.T) *authzWorld {
 	w.seedSafety(t)
 	w.seedFriends(t)
 	w.seedJournalShares(t)
+	w.seedLibraryShares(t)
 	w.seedDictionaries(t)
 	mint := func(user int64, scope string) string {
 		tok, _, err := auth.CreateToken(context.Background(), sqlDB, user, auth.TokenRequest{Name: "walk", Scope: scope, ExpiresInDays: 30})
@@ -484,6 +485,16 @@ func (w *authzWorld) seedJournalShares(t *testing.T) {
 	w.set("cmtB", c)
 }
 
+// seedLibraryShares (#322): bob shares his book with his group grpB, which
+// alice is not in.
+func (w *authzWorld) seedLibraryShares(t *testing.T) {
+	t.Helper()
+	if _, err := w.db.Exec(`INSERT INTO library_shares (user_id, book_id, group_id, highlights, created_at) VALUES (?, ?, ?, 1, 't')`,
+		w.bobID, w.ids["book"], w.ids["grpB"]); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func (w *authzWorld) multipart(t *testing.T, path, token string, fields map[string]string, file, name string, data []byte) *http.Response {
 	t.Helper()
 	var body bytes.Buffer
@@ -667,6 +678,14 @@ var authzProbes = map[string][]authzProbe{
 	"POST /api/journal/shared/{id}/corrections":            {{path: "/api/journal/shared/{shB}/corrections", body: `{"start":0,"end":1,"textHash":"x","correction":"y","explanation":"","kind":"mistake"}`}},
 	"PUT /api/journal/shared/{id}/corrections/{commentId}": {{path: "/api/journal/shared/{shB}/corrections/{cmtB}", body: `{"status":"accepted"}`}},
 	"DELETE /api/journal/shared/{id}/comments/{commentId}": {{path: "/api/journal/shared/{shB}/comments/{cmtB}"}},
+	// The shared library (#322): bob's book, shared with his group, is none of alice's.
+	"GET /api/library/books/{id}/share":             {{path: "/api/library/books/{book}/share"}},
+	"PUT /api/library/books/{id}/share":             {{path: "/api/library/books/{book}/share", body: `{"groups":[]}`}},
+	"DELETE /api/library/books/{id}/share":          {{path: "/api/library/books/{book}/share"}},
+	"POST /api/library/shared/{id}/open":            {{path: "/api/library/shared/{book}/open", body: `{"workspace":{wsA}}`}},
+	"GET /api/library/books/{id}/shared-highlights": {{path: "/api/library/books/{book}/shared-highlights"}},
+	"PUT /api/library/books/{id}/shared-highlights": {{path: "/api/library/books/{book}/shared-highlights", body: `{"show":true}`}},
+	"DELETE /api/groups/{id}/shared-books/{bookId}": {{path: "/api/groups/{grpB}/shared-books/{book}"}, {path: "/api/groups/{grpC}/shared-books/{book}", want: 403}},
 	// Friends (#236): bob's request and nudge are none of alice's.
 	"POST /api/friend-requests/{id}/accept": {{path: "/api/friend-requests/{frqB}/accept"}},
 	"DELETE /api/friend-requests/{id}":      {{path: "/api/friend-requests/{frqB}"}},
@@ -709,6 +728,7 @@ var authzLeakPaths = []string{
 	"/api/friends",
 	"/api/friends/nudges",
 	"/api/journal/shared",
+	"/api/library/shared",
 	"/api/journal/shared/notices",
 	"/api/announcements",
 	"/api/announcements/public",

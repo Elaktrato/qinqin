@@ -236,6 +236,12 @@
 			"owner": "group"
 		},
 		{
+			"pattern": "DELETE /api/groups/{id}/shared-books/{bookId}",
+			"access": "group-admin",
+			"token": null,
+			"owner": "group"
+		},
+		{
 			"pattern": "DELETE /api/journal/conversations/{id}",
 			"access": "user",
 			"token": null,
@@ -290,6 +296,12 @@
 				"scope": "write",
 				"workspace": "refused"
 			},
+			"owner": "object"
+		},
+		{
+			"pattern": "DELETE /api/library/books/{id}/share",
+			"access": "user",
+			"token": null,
 			"owner": "object"
 		},
 		{
@@ -1143,10 +1155,28 @@
 			"owner": "object"
 		},
 		{
+			"pattern": "GET /api/library/books/{id}/share",
+			"access": "user",
+			"token": null,
+			"owner": "object"
+		},
+		{
+			"pattern": "GET /api/library/books/{id}/shared-highlights",
+			"access": "user",
+			"token": null,
+			"owner": "object"
+		},
+		{
 			"pattern": "GET /api/library/graded",
 			"access": "user",
 			"token": null,
 			"owner": "server"
+		},
+		{
+			"pattern": "GET /api/library/shared",
+			"access": "user",
+			"token": null,
+			"owner": "self"
 		},
 		{
 			"pattern": "GET /api/library/sources",
@@ -2272,6 +2302,12 @@
 			"owner": "workspace"
 		},
 		{
+			"pattern": "POST /api/library/shared/{id}/open",
+			"access": "user",
+			"token": null,
+			"owner": "object"
+		},
+		{
 			"pattern": "POST /api/library/sources/{source}/import",
 			"access": "user",
 			"token": null,
@@ -2602,6 +2638,18 @@
 				"scope": "write",
 				"workspace": "refused"
 			},
+			"owner": "object"
+		},
+		{
+			"pattern": "PUT /api/library/books/{id}/share",
+			"access": "user",
+			"token": null,
+			"owner": "object"
+		},
+		{
+			"pattern": "PUT /api/library/books/{id}/shared-highlights",
+			"access": "user",
+			"token": null,
 			"owner": "object"
 		},
 		{

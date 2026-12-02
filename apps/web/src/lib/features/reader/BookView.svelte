@@ -51,6 +51,7 @@
 	import { addWords, markWords } from './wordActions';
 	import HighlightEditor from './HighlightEditor.svelte';
 	import HighlightsPanel from './HighlightsPanel.svelte';
+	import GroupHighlights from './GroupHighlights.svelte';
 	import { HighlightList } from './highlightList.svelte';
 	import { visibleHighlights, type Highlight, type HighlightColor } from './highlights';
 	import {
@@ -1777,6 +1778,17 @@
 						onedit={editFromPanel}
 						onretry={() => void highlights.load(id)}
 					/>
+					{#if session.permissions.can('shareTexts')}
+						{#key id}<GroupHighlights
+								bookId={id}
+								lang={textLang}
+								titles={chapterTitles}
+								onjump={(h) => {
+									closeSheet();
+									if (!jumpTo(formatPosition(h.chapter, h.paragraph))) highlights.error = t('reader.book.highlightMissing');
+								}}
+							/>{/key}
+					{/if}
 				{/if}
 			{/snippet}
 		</ReaderRail>

@@ -17,6 +17,9 @@
 	import ImportPanel from './ImportPanel.svelte';
 	import { sourceLabel } from './textImport';
 	import { joinSentences } from '$lib/stats/forecast';
+	import { isLinkedCopy } from '$lib/api/libraryShare';
+	import BookSharePanel from './BookSharePanel.svelte';
+	import SharedBooks from './SharedBooks.svelte';
 	const session = useSession();
 
 	// The library of the selected workspace: switching the workspace in
@@ -36,6 +39,9 @@
 	let status = $state('');
 	let confirmingId = $state<number | null>(null);
 	let deletingId = $state<number | null>(null);
+	// The book whose share panel is open (#322).
+	let sharingId = $state<number | null>(null);
+	const canShare = $derived(session.permissions.can('shareTexts'));
 	// When this library is empty: the user's books in other workspaces
 	// (after the upgrade they may sit in another workspace than this one).
 	let elsewhere = $state<Book[]>([]);
@@ -211,15 +217,29 @@
 							<Button onclick={() => (confirmingId = null)}>{t('common.action.cancel')}</Button>
 						</span>
 					{:else}
+						{#if canShare && !isLinkedCopy(book)}
+							<Button
+								aria-label={t('reader.share.buttonNamed', { title: book.title })}
+								aria-expanded={sharingId === book.id}
+								onclick={() => (sharingId = sharingId === book.id ? null : book.id)}>{t('reader.share.button')}</Button
+							>
+						{/if}
 						<Button
 							tone="danger"
 							aria-label={t('reader.library.deleteNamed', { title: book.title })}
 							onclick={() => (confirmingId = book.id)}>{t('reader.editor.delete')}</Button
 						>
 					{/if}
+					{#if sharingId === book.id}
+						<BookSharePanel bookId={book.id} onclose={() => (sharingId = null)} />
+					{/if}
 				</li>
 			{/each}
 		</ul>
+	{/if}
+
+	{#if canShare && workspace && workspaceId !== null}
+		{#key workspaceId}<SharedBooks {workspaceId} language={workspace.language} />{/key}
 	{/if}
 </div>
 
