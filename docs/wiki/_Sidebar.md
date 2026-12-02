@@ -22,6 +22,7 @@
 - [Stats and heatmap](Stats-and-heatmap)
 - [Weekly summary](Weekly-summary)
 - [Milestones](Milestones)
+- [Friends](Friends)
 - [Settings tour](Settings-tour)
 - [Appearance and themes](Appearance-and-themes)
 - [Accounts and sign-in](Accounts-and-sign-in)
