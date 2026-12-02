@@ -714,3 +714,18 @@ native-German teacher agents (A, B) with `claude -p --effort high`. Applied (bui
 - From the Japanese review: „On this device only“ was wrong when the list is read on another device; English is now
   „On one device only“, German „Nur auf einem Gerät“.
 - Glossary proposal (not yet added): der Passkey / die Passkeys, synchronisiert, Passwortmanager, Gesichtserkennung.
+
+## Watch out on grammar lessons (2026-12-01, #375)
+
+The 5 new keys `grammar.watchOut.*` (the box on a grammar lesson with the learner's own journal corrections on the
+point), read by two native-German teacher agents (A, B) with the screen described and the glossary. Applied (builder's
+decisions):
+
+- `title` (both): „Aufgepasst“ — „Vorsicht“ reads like a hazard sign.
+- `intro` (A; B: OK either way): „… zu diesem Grammatikpunkt:“ — the glossary term, clearer than a bare „Punkt“.
+- `fix` (both: „…, korrigiert zu …“ is a calque): „Du hast {quote} geschrieben, die Korrektur lautet {correction}“
+  (B's wording; A's „richtig ist“ would vouch for the AI). B's product note applied in every language: no final full
+  stop, because a correction may end in its own 。.
+- `more` (both: „Und 1 weitere“ is poor; A: add the noun, B: a full sentence): „In deinem Tagebuch steht noch eine
+  weitere Korrektur.“ / „… stehen noch # weitere Korrekturen.“
+- `entry` (both OK): „{title}, {date}“.

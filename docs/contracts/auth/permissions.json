@@ -696,6 +696,12 @@
 			"owner": "workspace"
 		},
 		{
+			"pattern": "GET /api/journal/watch-out/{pack}/{lesson}",
+			"access": "user",
+			"token": null,
+			"owner": "workspace"
+		},
+		{
 			"pattern": "GET /api/languages",
 			"access": "public",
 			"token": {

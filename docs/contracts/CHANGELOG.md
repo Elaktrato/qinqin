@@ -5,6 +5,16 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #375 — a watch-out line on a grammar point from your own journal corrections (contract 86)
+
+- **New route** `GET /api/journal/watch-out/{pack}/{lesson}?workspace=` (signed in, no access token, owner
+  workspace, never cached offline): `{point, items: [{entryId, date, title, annotationId, quote, correction}], more}`,
+  the caller's grammar mistakes of the workspace's current entry reviews that introduce one of the point's forms, at
+  most 3. Computed on read, nothing stored.
+- **New fixture** `journal/watch-out.json`: the forms of a point's title (`minFormRunes` ja 3, zh 2), the match rule
+  (introduced, starting where the correction differs, a form two unlinked points claim is nobody's, the longer form
+  wins), which annotations take part, and the lenient reads of the answer. Go and web decode it.
+
 ## #156 — passkeys (contract 85)
 
 - **New fixture `auth/passkeys.json`** (README "Passkeys"): WebAuthn sign-in, the second step with a passkey,

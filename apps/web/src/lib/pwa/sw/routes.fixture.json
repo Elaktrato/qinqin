@@ -420,6 +420,10 @@
 		"access": "user"
 	},
 	{
+		"pattern": "GET /api/journal/watch-out/{pack}/{lesson}",
+		"access": "user"
+	},
+	{
 		"pattern": "GET /api/languages",
 		"access": "public"
 	},

@@ -706,3 +706,19 @@ native-Japanese teacher agents (A, B) with `claude -p --effort high`. Applied (b
 - B noticed that „On this device only" is wrong when the list is read on another device: English is now „On one
   device only", Japanese 「1台の端末のみ」.
 - Glossary proposal (not yet added): パスキー, 同期されたパスキー, 1台の端末のみ, 未使用, 本人確認, 指紋認証・顔認証・PIN.
+
+## Watch out on grammar lessons (2026-12-01, #375)
+
+The 5 new keys `grammar.watchOut.*` (the box on a grammar lesson with the learner's own journal corrections on the
+point), read by two native-Japanese teacher agents (A, B) with the screen described and the glossary. Applied (builder's
+decisions):
+
+- `title` (both): 「ここに注意」 — 注意 alone reads like a warning sign.
+- `intro` (both drop 文法項目, which is stiff and uses 項目 of dictionary entries): 「日記の添削で、この文法について次の訂正がありました。」
+  (B's sentence; A proposed 「日記に、この文法に関する訂正があります：」).
+- `fix` (both: 「」 around the learner's text, outside the tags, so it does not run into と/に): 「「{quote}」と書いた箇所が
+  「{correction}」に訂正されました。」 — A's 箇所 instead of ところ (which can read as a conjunction).
+- `more` (both: ほかにも; A: name 訂正, since #件 next to 日記 reads as entries): 「日記には、ほかにも訂正が#件あります。」
+- `entry` (both OK): 「{title}（{date}）」.
+- Glossary gap noted by B: no term for "grammar point"; この文法 in prose here (not added to the glossary in this
+  issue).

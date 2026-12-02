@@ -222,6 +222,10 @@ func (w *authzWorld) seedBob(t *testing.T, dataDir string, ws int64) {
 	ok(doRaw(t, http.MethodPut, w.url, "/api/journal/entries/jb1"+wsQ, w.bob, string(jb)), 200, "journal entry")
 	w.ids["jentry"] = "jb1"
 	ok(doJSON(t, http.MethodPost, w.url, "/api/journal/review", w.bob, map[string]any{"workspaceId": ws, "entryId": "jb1"}), 200, "review")
+	// A grammar point whose form the fake review's first correction (我昨 → 昨我)
+	// introduces: bob's watch-out line of it names his entry (#375).
+	installGrammarPack(t, w.db, `{"id":"zh-authz","name":"Authz","version":"1","type":"grammar","language":"zh","license":"CC-BY-4.0","attribution":"me","format":"json"}`,
+		`{"levels": [{"id": "a1-1", "name": "A1"}], "lessons": [{"id": "point", "level": "a1-1", "title": "昨我", "summary": "s", "body": ["B"], "examples": [{"id": "p-1", "text": "x", "translation": "y"}]}]}`)
 	w.ids["conv"] = id(ok(doJSON(t, http.MethodPost, w.url, "/api/journal/conversations"+wsQ, w.bob,
 		map[string]any{"topic": authzMarker, "level": "beginner"}), 201, "conversation"), "id")
 	// A journal photo.
@@ -367,8 +371,10 @@ var authzProbes = map[string][]authzProbe{
 	"DELETE /api/journal/entries/{id}": {{path: "/api/journal/entries/{jentry}?workspace={wsB}"}, {path: "/api/journal/entries/{jentry}?workspace={wsA}"}},
 	// In alice's own workspace the id names no entry of hers: an empty review, the
 	// same for any id.
-	"GET /api/journal/entries/{id}/review":                {{path: "/api/journal/entries/{jentry}/review?workspace={wsB}"}, {path: "/api/journal/entries/{jentry}/review?workspace={wsA}", want: 200}},
-	"GET /api/journal/entries/{id}/followups":             {{path: "/api/journal/entries/{jentry}/followups?workspace={wsB}"}, {path: "/api/journal/entries/{jentry}/followups?workspace={wsA}"}},
+	"GET /api/journal/entries/{id}/review":    {{path: "/api/journal/entries/{jentry}/review?workspace={wsB}"}, {path: "/api/journal/entries/{jentry}/review?workspace={wsA}", want: 200}},
+	"GET /api/journal/entries/{id}/followups": {{path: "/api/journal/entries/{jentry}/followups?workspace={wsB}"}, {path: "/api/journal/entries/{jentry}/followups?workspace={wsA}"}},
+	// #375: bob's workspace is a 404 whatever the point names.
+	"GET /api/journal/watch-out/{pack}/{lesson}":          {{path: "/api/journal/watch-out/zh-authz/point?workspace={wsB}"}},
 	"POST /api/journal/entries/{id}/followups/ask":        {{path: "/api/journal/entries/{jentry}/followups/ask?workspace={wsB}", body: followAsk}, {path: "/api/journal/entries/{jentry}/followups/ask?workspace={wsA}", body: followAsk}},
 	"PUT /api/journal/entries/{id}/followups/marks":       {{path: "/api/journal/entries/{jentry}/followups/marks?workspace={wsB}", body: followMark}, {path: "/api/journal/entries/{jentry}/followups/marks?workspace={wsA}", body: followMark}},
 	"GET /api/journal/photos/{id}":                        {{path: "/api/journal/photos/{photo}"}},
@@ -651,6 +657,7 @@ func TestAuthorizationMatrix(t *testing.T) {
 		{"/api/rows/known:1?workspace={wsB}", authzMarker},
 		{"/api/journal/entries/{jentry}?workspace={wsB}", authzMarker},
 		{"/api/journal/conversations/{conv}?workspace={wsB}", authzMarker},
+		{"/api/journal/watch-out/zh-authz/point?workspace={wsB}", authzMarker},
 		{"/api/translation/exercises/{ex}?workspace={wsB}", "{ex}"},
 		{"/api/workspaces", authzMarker},
 		{"/api/account/sessions", `"id":{sess}`},
