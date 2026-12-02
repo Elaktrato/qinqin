@@ -185,6 +185,11 @@ var userTables = []UserTable{
 	// without one (the server admin sees it).
 	{Name: "group_members", Columns: []string{"user_id"}, Statements: []string{`DELETE FROM group_members WHERE user_id = ?1`},
 		PreviewKey: "groups", Count: `SELECT COUNT(*) FROM group_members WHERE user_id = ?1`, Export: ExportRows, Restore: RestoreKeep},
+	// Announcement dismissals (#320, migration 085): which banners the user
+	// closed. Display state of this server's announcements: never exported, a
+	// restore keeps them.
+	{Name: "announcement_dismissals", Columns: []string{"user_id"}, Statements: []string{`DELETE FROM announcement_dismissals WHERE user_id = ?1`},
+		Export: ExportSkip, ExportReason: "display state of this server's announcements", Restore: RestoreKeep},
 	// Two-factor data and pending one-time-code challenges: secrets, never exported.
 	{Name: "mfa_totp", Columns: []string{"user_id"}, Statements: []string{`DELETE FROM mfa_totp WHERE user_id = ?1`},
 		Export: ExportSkip, ExportReason: skipSecurity, Restore: RestoreKeep},
@@ -219,6 +224,10 @@ var keptTables = []UserTable{
 	// The audit log keeps its rows; the user's name in them is replaced
 	// (see DeleteUser).
 	{Name: "auth_audit", Columns: []string{"actor_id", "target_id"}, Export: ExportSkip, ExportReason: skipSecurity, Restore: RestoreKeep},
+	// Announcements (#320) speak for the server or a group: they stay, their
+	// author becomes nobody.
+	{Name: "announcements", Columns: []string{"created_by"}, Statements: []string{`UPDATE announcements SET created_by = NULL WHERE created_by = ?1`},
+		Export: ExportSkip, ExportReason: "server content", Restore: RestoreKeep},
 	// The update log (#153, #155) keeps its rows; who asked becomes nobody.
 	{Name: "update_attempts", Columns: []string{"actor_id"}, Statements: []string{`UPDATE update_attempts SET actor_id = NULL WHERE actor_id = ?1`},
 		Export: ExportSkip, ExportReason: "server log", Restore: RestoreKeep},

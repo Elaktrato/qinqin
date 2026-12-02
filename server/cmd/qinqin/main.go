@@ -29,6 +29,7 @@ import (
 	"time"
 
 	"qinqin/internal/ai"
+	"qinqin/internal/announcements"
 	"qinqin/internal/api"
 	"qinqin/internal/auth"
 	"qinqin/internal/datapkg"
@@ -263,6 +264,10 @@ func serve(ctx context.Context, data string, listen func() (net.Listener, error)
 	pushProvider := &reminders.PushProvider{DB: sqlDB, Cur: sec.Current, Prev: sec.Previous, Subject: pushSubject}
 	reminderJob := &reminders.Scheduler{DB: sqlDB, Mail: mailSvc, PublicURL: mailSvc.PublicURL, Push: pushProvider.SenderFor, Seal: sec.Current, Prev: sec.Previous, Logf: log.Printf}
 	runJanitor(func() { reminderJob.Run(bg) })
+	// Announcements sent by email (#320): one mail per recipient after the
+	// start, paced by the mail service's hourly cap; it stops with bg.
+	announcementMail := &announcements.Mailer{DB: sqlDB, Mail: mailSvc, PublicURL: mailSvc.PublicURL, Logf: log.Printf}
+	runJanitor(func() { announcementMail.Run(bg) })
 	offsiteJob := offsiteFromEnv(ctx, sqlDB, data, sec, mailSvc, os.Getenv, log.Printf)
 	// After every start-up rotation: values no secret opens (#328).
 	warnUnreadableSecrets(ctx, sqlDB, sec, log.Printf)

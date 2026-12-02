@@ -32,6 +32,10 @@
 		"access": "user"
 	},
 	{
+		"pattern": "DELETE /api/admin/announcements/{id}",
+		"access": "admin"
+	},
+	{
 		"pattern": "DELETE /api/admin/dictionaries/{id}",
 		"access": "admin"
 	},
@@ -110,6 +114,10 @@
 	{
 		"pattern": "DELETE /api/events/lookups",
 		"access": "user"
+	},
+	{
+		"pattern": "DELETE /api/groups/{id}/announcements/{announcementId}",
+		"access": "group-admin"
 	},
 	{
 		"pattern": "DELETE /api/groups/{id}/invites/{inviteId}",
@@ -194,6 +202,10 @@
 	{
 		"pattern": "GET /api/account/tokens",
 		"access": "user"
+	},
+	{
+		"pattern": "GET /api/admin/announcements",
+		"access": "admin"
 	},
 	{
 		"pattern": "GET /api/admin/audit",
@@ -294,6 +306,14 @@
 	{
 		"pattern": "GET /api/ai/status",
 		"access": "user"
+	},
+	{
+		"pattern": "GET /api/announcements",
+		"access": "user"
+	},
+	{
+		"pattern": "GET /api/announcements/public",
+		"access": "public"
 	},
 	{
 		"pattern": "GET /api/audio-packs",
@@ -418,6 +438,10 @@
 	{
 		"pattern": "GET /api/groups/{id}",
 		"access": "user"
+	},
+	{
+		"pattern": "GET /api/groups/{id}/announcements",
+		"access": "group-admin"
 	},
 	{
 		"pattern": "GET /api/groups/{id}/invites",
@@ -688,6 +712,10 @@
 		"access": "user"
 	},
 	{
+		"pattern": "PATCH /api/admin/announcements/{id}",
+		"access": "admin"
+	},
+	{
 		"pattern": "PATCH /api/admin/groups/{id}",
 		"access": "admin"
 	},
@@ -709,6 +737,10 @@
 	},
 	{
 		"pattern": "PATCH /api/groups/{id}",
+		"access": "group-admin"
+	},
+	{
+		"pattern": "PATCH /api/groups/{id}/announcements/{announcementId}",
 		"access": "group-admin"
 	},
 	{
@@ -786,6 +818,10 @@
 	{
 		"pattern": "POST /api/account/tokens",
 		"access": "user"
+	},
+	{
+		"pattern": "POST /api/admin/announcements",
+		"access": "admin"
 	},
 	{
 		"pattern": "POST /api/admin/backup",
@@ -893,6 +929,10 @@
 	},
 	{
 		"pattern": "POST /api/ai/speech",
+		"access": "user"
+	},
+	{
+		"pattern": "POST /api/announcements/{id}/dismiss",
 		"access": "user"
 	},
 	{
@@ -1010,6 +1050,10 @@
 	{
 		"pattern": "POST /api/groups/{id}/accept",
 		"access": "user"
+	},
+	{
+		"pattern": "POST /api/groups/{id}/announcements",
+		"access": "group-admin"
 	},
 	{
 		"pattern": "POST /api/groups/{id}/invites",

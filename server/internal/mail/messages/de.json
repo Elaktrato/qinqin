@@ -1,4 +1,6 @@
 {
+	"mail.announcement.body": "{site} hat eine Ankündigung für dich.\n\n{title}\n\n{text}\n\nqinqin öffnen: {link}\n\nDu bekommst diese E-Mail, weil du ein Konto bei {site} hast und die Administration diese Ankündigung per E-Mail verschickt hat.\n",
+	"mail.announcement.subject": "Eine Ankündigung von {site}",
 	"mail.emailChanged.body": "Die E-Mail-Adresse deines Kontos bei {site} wurde geändert.\n\nLinks zum Zurücksetzen des Passworts und Anmeldecodes gehen ab jetzt an die neue Adresse. Noch offene Links zum Zurücksetzen sind nicht mehr gültig.\n\nWarst du das nicht, hat sie jemand mit Zugriff auf deine Sitzung geändert: Melde dich an, prüfe Einstellungen, Konto, und bitte die Administration um Hilfe, falls du dich nicht anmelden kannst.\n",
 	"mail.emailChanged.subject": "Deine qinqin-E-Mail-Adresse wurde geändert",
 	"mail.loginCode.body": "Dein Anmeldecode für {site} lautet:\n\n{code}\n\nEr ist {minutes} Minuten gültig und lässt sich nur einmal verwenden.\n\nWarst du das nicht, ignoriere diese Nachricht und gib den Code an niemanden weiter.\n",

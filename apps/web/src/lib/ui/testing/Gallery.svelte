@@ -20,6 +20,7 @@
 	import Select from '../Select.svelte';
 	import Sheet from '../Sheet.svelte';
 	import Stat from '../Stat.svelte';
+	import Banner from '../Banner.svelte';
 	import Tabs from '../Tabs.svelte';
 	import Tooltip from '../Tooltip.svelte';
 	import { LUCIDE_NAMES, type IconName } from '../icons/lucide';
@@ -144,6 +145,12 @@
 			<Tag>General</Tag>
 			<Tag tone="accent">≈ HSK 2</Tag>
 		</div>
+	</section>
+
+	<section data-gallery="Banner">
+		<h2>Banners</h2>
+		<Banner heading="New course" dismissLabel="Dismiss" ondismiss={() => {}}><p>HSK 3 starts in January.</p></Banner>
+		<Banner tone="important" heading="Maintenance on Sunday"><p>The server is down from 8 to 9 am.</p></Banner>
 	</section>
 
 	<section data-gallery="Stat">

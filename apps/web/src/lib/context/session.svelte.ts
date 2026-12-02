@@ -12,6 +12,7 @@ import { FeatureSwitches } from '../features/switches.svelte';
 import { Permissions } from '../groups/permissions.svelte';
 import { StudyDays } from '../time/studyDays';
 import { Notices } from '$lib/frame/notices.svelte';
+import { Announcements } from '$lib/announcements/state.svelte';
 import type { Connectivity } from '../pwa/offlineState.svelte';
 import { createStudyState, type StudyState } from '$lib/studycore/data';
 import { ReviewOutbox } from '$lib/studycore/events';
@@ -55,6 +56,8 @@ export class Session {
 
 	/** The one-line notice of the shell. */
 	readonly notices = new Notices();
+	/** The announcements the user sees (#320): the banner and the list. */
+	readonly announcements: Announcements;
 	/** The caller's feature switches. */
 	readonly features: FeatureSwitches;
 	/** What the caller's groups allow (#319): pages hide the rest; the server enforces it. */
@@ -90,6 +93,8 @@ export class Session {
 		this.#user = user;
 		const { api, local, session, now } = deps;
 		this.features = new FeatureSwitches({ api, alive: () => this.alive });
+		this.announcements = new Announcements({ api, now, alive: () => this.alive, document: deps.document });
+		this.onDispose(() => this.announcements.dispose());
 		this.permissions = new Permissions({ api, alive: () => this.alive });
 		this.zone = new StudyDays({ local });
 		this.onDispose(() => this.zone.dispose());
