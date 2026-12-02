@@ -5,6 +5,20 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #332 — shared mnemonics and notes on entries, for a group or the whole server (contract 110)
+
+- **New folder `shared-notes/`** with `api.json` (answers, limits) and `rules.json` (text, language, the interface
+  language first, copy into my note): a note published on an entry to the whole server or one of the author's
+  groups, named or anonymous (`author: null` for everyone else), upvotes with visible counts.
+- **New routes:** `GET|POST /api/entries/{id}/shared-notes`, `PUT|DELETE /api/shared-notes/{id}`,
+  `PUT /api/shared-notes/{id}/vote`.
+- **Permission key `shareNotes`** (new): it gates every shared notes route; a denied person's notes are out of reach.
+- **Personal notes:** a copied note keeps the shared note's id in the row member `copiedFrom` (`notes/` keeps
+  unknown members verbatim).
+- **Safety:** the content kind `note` is registered (`safety/rules.json` `kinds`); an anonymous note reports to the
+  server administrators only. **Deletion preview:** new count `sharedNotes`. **Offline:** the list joins the service
+  worker's API allowlist.
+
 ## #322 — the shared reading library: books shared with groups, linked copies, group highlights (contract 109)
 
 - **New folder `library-sharing/`** with `api.json` (answers, limits, the linked source): a library book shared with
