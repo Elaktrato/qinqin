@@ -18,7 +18,7 @@ The **email policy** decides whether addresses are collected: `off` (the default
 
 Opening registration or lowering the email policy asks for your own password again (see "Re-authentication" below); tightening does not.
 
-Account rules the server enforces: usernames are 3 to 32 letters, digits, dots, underscores or hyphens, unique regardless of case and width (`Bob`, `bob` and a fullwidth `Ｂob` are one name; a name mixing Latin with Cyrillic or Greek letters is refused). Passwords need 10 to 256 characters and may not equal the username. Email domains are stored in their ASCII (punycode) form, so `bücher.de` and `xn--bcher-kva.de` are one address; a part before the `@` with non-ASCII letters is refused.
+Account rules the server enforces: usernames are 3 to 32 letters, digits, dots, underscores or hyphens, unique regardless of case and width (`Bob`, `bob` and a fullwidth `Ｂob` are one name; a name mixing Latin with Cyrillic or Greek letters is refused). New passwords follow the password policy: at least 12 characters (an administrator may ask for more) with a number, an uppercase and a lowercase letter and a special character, not the username and, when a list is installed, not a common password (at most 256 characters). Settings → Admin → Security → Passwords raises the minimum length (12 to 128) and sets an optional maximum age (off by default; a sign-in after it asks for a new password). The policy applies to new passwords; existing ones are checked only when you require new passwords or the maximum age passes. Email domains are stored in their ASCII (punycode) form, so `bücher.de` and `xn--bcher-kva.de` are one address; a part before the `@` with non-ASCII letters is refused.
 
 ## Invites (Admin → Invites)
 

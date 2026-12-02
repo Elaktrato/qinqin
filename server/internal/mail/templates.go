@@ -25,6 +25,11 @@ const (
 	// KindOffsiteFailed tells the administrators a scheduled off-site
 	// backup failed (#233).
 	KindOffsiteFailed Kind = "offsite_failed"
+	// An administrator required a new password at the next sign-in, or
+	// signed the person out everywhere (#316, bulk actions).
+	KindPasswordChangeRequired Kind = "password_change_required"
+	KindSignedOut              Kind = "signed_out"
+	KindSignedOutTokens        Kind = "signed_out_tokens" // signed out, and the access tokens revoked
 )
 
 // The mail catalogue (docs/contracts/i18n/): one flat JSON file per

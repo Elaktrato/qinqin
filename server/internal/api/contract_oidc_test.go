@@ -44,7 +44,7 @@ func TestOIDCContractFixturesMatchTheServer(t *testing.T) {
 		}
 	}
 	e := newOIDCEnv(t)
-	pw := "secret-pass-owner"
+	pw := "Secret-pass-1-owner"
 	body := map[string]any{"slug": "kc", "name": "Keycloak", "issuer": e.idp.ts.URL, "clientId": e.idp.clientID,
 		"clientSecret": e.idp.secret, "scopes": "", "enabled": true, "allowSignup": false, "trustMfa": false, "currentPassword": pw}
 	check("admin_invalid", doJSON(t, "POST", e.url, "/api/admin/oidc/providers", e.owner,
@@ -71,7 +71,7 @@ func TestOIDCContractFixturesMatchTheServer(t *testing.T) {
 	e.db.Exec(`UPDATE users SET email = NULL, email_norm = NULL, email_verified_at = NULL WHERE username = 'alice'`)
 
 	// Link, sign in, list, confirm.
-	s = e.start(t, "/api/account/oidc/kc/link", alice, map[string]any{"password": "secret-pass-alice"})
+	s = e.start(t, "/api/account/oidc/kc/link", alice, map[string]any{"password": "Secret-pass-1-alice"})
 	_, frag = e.run(t, s, map[string]any{"sub": "alice-kc", "email": "alice@corp.example"}, idpTweak{})
 	check("complete_linked", doJSON(t, "POST", e.url, "/api/auth/oidc/complete", alice, map[string]any{"handoff": frag.Get("oidc"), "binding": s.Binding}))
 	s = e.start(t, "/api/auth/oidc/kc/start", "", nil)
@@ -85,7 +85,7 @@ func TestOIDCContractFixturesMatchTheServer(t *testing.T) {
 	check("admin_has_links", doJSON(t, "DELETE", e.url, "/api/admin/oidc/providers/1", e.owner, map[string]any{"currentPassword": pw}))
 
 	// Unlink: the only method of a provider account is refused; with a password it goes.
-	check("unlink", doJSON(t, "DELETE", e.url, "/api/account/oidc/links/1", alice, map[string]any{"password": "secret-pass-alice"}))
+	check("unlink", doJSON(t, "DELETE", e.url, "/api/account/oidc/links/1", alice, map[string]any{"password": "Secret-pass-1-alice"}))
 	e.setProvider(t, map[string]any{"allowSignup": true})
 	e.registration(t, "open")
 	_, out := e.signIn(t, sub("carol-kc"), nil)

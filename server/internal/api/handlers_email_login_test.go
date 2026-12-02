@@ -100,7 +100,7 @@ func TestEmailLoginHappyPath(t *testing.T) {
 func TestEmailLoginForATOTPUserStillAsksForTOTP(t *testing.T) {
 	e := emailLoginEnv(t)
 	bob := login(t, e.ts.URL, "bobby")
-	secret, _ := e.enrolTOTP(t, bob, "secret-pass-bobby")
+	secret, _ := e.enrolTOTP(t, bob, "Secret-pass-1-bobby")
 	e.clk.advance(30 * time.Second)
 	_, start := e.emailStart(t, "bobby")
 	m := e.waitMails(t, 1)[0]

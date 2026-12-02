@@ -13,7 +13,7 @@ import (
 func TestChangePasswordIsOneTransaction(t *testing.T) {
 	sqlDB := dbtest.Open(t)
 	ctx := context.Background()
-	u, _ := auth.CreateUser(ctx, sqlDB, "alice", "secret-pass-1", false)
+	u, _ := auth.CreateUser(ctx, sqlDB, "alice", "Secret-pass-1-1", false)
 	keep, _ := auth.NewSession(ctx, sqlDB, u.ID, auth.LoginOptions{})
 	for i := 0; i < 2; i++ {
 		auth.NewSession(ctx, sqlDB, u.ID, auth.LoginOptions{})
@@ -22,7 +22,7 @@ func TestChangePasswordIsOneTransaction(t *testing.T) {
 	var keepID int64
 	sqlDB.QueryRow(`SELECT id FROM sessions WHERE token_hash = ?`, auth.HashTokenForTest(keep)).Scan(&keepID)
 
-	newHash := auth.Hash("a-brand-new-password")
+	newHash := auth.Hash("A-brand-new-password1")
 	if err := auth.ChangePassword(ctx, sqlDB, u.ID, newHash, keepID, true); err != nil {
 		t.Fatal(err)
 	}
@@ -41,7 +41,7 @@ func TestChangePasswordIsOneTransaction(t *testing.T) {
 	if err := sqlDB.QueryRow(`SELECT action, detail FROM auth_audit`).Scan(&action, &detail); err != nil || action != "password_changed" {
 		t.Errorf("audit = %q, %v", action, err)
 	}
-	if !auth.Verify(*hash, "a-brand-new-password") {
+	if !auth.Verify(*hash, "A-brand-new-password1") {
 		t.Error("stored hash does not verify the new password")
 	}
 }
@@ -49,8 +49,8 @@ func TestChangePasswordIsOneTransaction(t *testing.T) {
 func TestVerifyUserPassword(t *testing.T) {
 	sqlDB := dbtest.Open(t)
 	ctx := context.Background()
-	u, _ := auth.CreateUser(ctx, sqlDB, "alice", "secret-pass-1", false)
-	if ok, err := auth.VerifyUserPassword(ctx, sqlDB, u.ID, "secret-pass-1"); !ok || err != nil {
+	u, _ := auth.CreateUser(ctx, sqlDB, "alice", "Secret-pass-1-1", false)
+	if ok, err := auth.VerifyUserPassword(ctx, sqlDB, u.ID, "Secret-pass-1-1"); !ok || err != nil {
 		t.Errorf("right password: %v %v", ok, err)
 	}
 	if ok, _ := auth.VerifyUserPassword(ctx, sqlDB, u.ID, "wrong-password"); ok {
@@ -61,8 +61,8 @@ func TestVerifyUserPassword(t *testing.T) {
 func TestForcePasswordChangeRevokesEverythingAndSetsAWatermark(t *testing.T) {
 	sqlDB := dbtest.Open(t)
 	ctx := context.Background()
-	u, _ := auth.CreateUser(ctx, sqlDB, "alice", "secret-pass-1", false)
-	admin, _ := auth.CreateUser(ctx, sqlDB, "admin1", "secret-pass-1", true)
+	u, _ := auth.CreateUser(ctx, sqlDB, "alice", "Secret-pass-1-1", false)
+	admin, _ := auth.CreateUser(ctx, sqlDB, "admin1", "Secret-pass-1-1", true)
 	for i := 0; i < 3; i++ {
 		auth.NewSession(ctx, sqlDB, u.ID, auth.LoginOptions{})
 	}

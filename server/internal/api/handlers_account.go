@@ -90,8 +90,7 @@ func (s *server) handleChangePassword(w http.ResponseWriter, r *http.Request) {
 	if !readAccountBody(w, r, &req) {
 		return
 	}
-	if err := auth.CheckPassword(p.User.Username, req.NewPassword); err != nil {
-		writeError(w, http.StatusUnprocessableEntity, "weak_password", auth.PolicyReason(err))
+	if !s.checkNewPassword(w, r, p.User.Username, req.NewPassword) {
 		return
 	}
 	hasPassword, err := auth.HasPassword(r.Context(), s.db, p.User.ID)
@@ -596,4 +595,20 @@ func (s *server) handleEmailResend(w http.ResponseWriter, r *http.Request) {
 		s.mailCode(u.ID, mail.KindVerifyEmail, *u.Email, code, r.Header.Get("Accept-Language"))
 		writeJSON(w, http.StatusAccepted, map[string]int{"resendAfter": int(auth.ResendEvery.Seconds())})
 	}
+}
+
+// checkNewPassword applies the stored password policy (#316) to a new
+// password; false: 422 weak_password (with rules, the failed rule ids) or an
+// internal error was written.
+func (s *server) checkNewPassword(w http.ResponseWriter, r *http.Request, username, password string) bool {
+	err := auth.CheckNewPassword(r.Context(), s.db, s.common, username, password)
+	switch {
+	case err == nil:
+		return true
+	case errors.Is(err, auth.ErrWeakPassword):
+		writeError(w, http.StatusUnprocessableEntity, "weak_password", auth.PolicyReason(err), map[string]any{"rules": auth.PolicyRules(err)})
+	default:
+		writeInternal(w, r)
+	}
+	return false
 }

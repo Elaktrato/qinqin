@@ -1364,3 +1364,15 @@ Build a pack into the gitignored `plugins/data-images/` (a default seed root whe
 (needs Node 22 or newer and `unzip`; the Docker image does it in its `images` stage, `--build-arg WITH_IMAGES=0`
 skips it, and ships the packs under `/opt/qinqin/images`). `node scripts/build-picture-map.mjs --cache <dir>
 [--report <dir>]` rebuilds the mappings after a new pin or a changed dictionary.
+
+## Common-password list (password policy, #316): optional, not bundled, pending licence confirmation
+
+qinqin ships **no** common-password list. The reviewed candidate is SecLists'
+`Passwords/Common-Credentials/xato-net-10-million-passwords-1000000.txt` at commit
+`9da935688c0f18a57964f436962aab9e106b1855` ([SecLists](https://github.com/danielmiessler/SecLists), **MIT**, Copyright
+(c) 2018 Daniel Miessler), the top million of Mark Burnett's 2015 "ten million passwords" release, whose own terms are
+not confirmed yet; until they are, it is not bundled (unclear-licence data never is). An administrator who accepts
+them builds it with `node scripts/passwords/build-common.mjs --out <file>` (pin and SHA-256 in
+`scripts/passwords/pin.json`; it keeps the lower-cased ASCII entries of at least 10 characters with a letter and a
+digit, 71,816 entries, and writes the licence text beside the file) and sets `QINQIN_COMMON_PASSWORDS_FILE`. The list
+is never shown to anyone: the server only checks a new password against it.

@@ -896,6 +896,14 @@
 		"access": "admin"
 	},
 	{
+		"pattern": "POST /api/admin/users/bulk",
+		"access": "admin"
+	},
+	{
+		"pattern": "POST /api/admin/users/bulk/preview",
+		"access": "admin"
+	},
+	{
 		"pattern": "POST /api/admin/users/{id}/mfa/reset",
 		"access": "admin"
 	},

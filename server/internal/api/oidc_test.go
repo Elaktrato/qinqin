@@ -230,7 +230,7 @@ func newOIDCEnv(t *testing.T, opts ...api.Option) *oidcEnv {
 func (e *oidcEnv) addProvider(t *testing.T, extra map[string]any) {
 	t.Helper()
 	body := map[string]any{"slug": "kc", "name": "Keycloak", "issuer": e.idp.ts.URL, "clientId": e.idp.clientID,
-		"clientSecret": e.idp.secret, "enabled": true, "currentPassword": "secret-pass-owner"}
+		"clientSecret": e.idp.secret, "enabled": true, "currentPassword": "Secret-pass-1-owner"}
 	for k, v := range extra {
 		body[k] = v
 	}
@@ -249,7 +249,7 @@ func (e *oidcEnv) addProvider(t *testing.T, extra map[string]any) {
 
 func (e *oidcEnv) setProvider(t *testing.T, patch map[string]any) {
 	t.Helper()
-	patch["currentPassword"] = "secret-pass-owner"
+	patch["currentPassword"] = "Secret-pass-1-owner"
 	r := doJSON(t, "PUT", e.url, "/api/admin/oidc/providers/"+itoa(e.providerID), e.owner, patch)
 	if r.StatusCode != 200 {
 		t.Fatalf("update provider = %d %s", r.StatusCode, readBody(t, r.Body))
@@ -258,7 +258,7 @@ func (e *oidcEnv) setProvider(t *testing.T, patch map[string]any) {
 
 func (e *oidcEnv) registration(t *testing.T, mode string) {
 	t.Helper()
-	r := doJSON(t, "PATCH", e.url, "/api/admin/settings/auth", e.owner, map[string]any{"registration": mode, "currentPassword": "secret-pass-owner"})
+	r := doJSON(t, "PATCH", e.url, "/api/admin/settings/auth", e.owner, map[string]any{"registration": mode, "currentPassword": "Secret-pass-1-owner"})
 	if r.StatusCode != 200 {
 		t.Fatalf("registration %s = %d %s", mode, r.StatusCode, readBody(t, r.Body))
 	}
@@ -335,7 +335,7 @@ func (e *oidcEnv) signIn(t *testing.T, claims map[string]any, body map[string]an
 // link links the provider subject to the account of token (password proof).
 func (e *oidcEnv) link(t *testing.T, token, user string, claims map[string]any) {
 	t.Helper()
-	s := e.start(t, "/api/account/oidc/kc/link", token, map[string]any{"password": "secret-pass-" + user})
+	s := e.start(t, "/api/account/oidc/kc/link", token, map[string]any{"password": "Secret-pass-1-" + user})
 	dest, frag := e.run(t, s, claims, idpTweak{})
 	if dest != oidcPublic+"/settings?tab=account" {
 		t.Fatalf("link went to %s", dest)
@@ -528,7 +528,7 @@ func TestOIDCProviderAccountSetsAPasswordAndKeepsOneMethod(t *testing.T) {
 		t.Fatalf("unlink the only method = %d", r.StatusCode)
 	}
 	// Setting a password needs a provider confirmation.
-	pw := map[string]any{"newPassword": "carol-new-password-1"}
+	pw := map[string]any{"newPassword": "Carol-new-pass-1!"}
 	if r, _ := pkStatus(t, doJSON(t, "POST", e.url, "/api/account/password", carol, pw)); r != 403 {
 		t.Fatalf("set password without confirmation = %d", r)
 	}
@@ -549,7 +549,7 @@ func TestOIDCProviderAccountSetsAPasswordAndKeepsOneMethod(t *testing.T) {
 	if r, code := pkStatus(t, doJSON(t, "POST", e.url, "/api/account/password", carol, pw)); r != 403 || code != "current_password_required" {
 		t.Fatalf("a second use = %d %s", r, code)
 	}
-	if r := doJSON(t, "DELETE", e.url, linkPath, carol, map[string]any{"password": "carol-new-password-1"}); r.StatusCode != 204 {
+	if r := doJSON(t, "DELETE", e.url, linkPath, carol, map[string]any{"password": "Carol-new-pass-1!"}); r.StatusCode != 204 {
 		t.Fatalf("unlink with a password left = %d %s", r.StatusCode, readBody(t, r.Body))
 	}
 }
@@ -702,29 +702,29 @@ func TestOIDCLinkAndConfirmAreBoundToTheirSessionAndAccount(t *testing.T) {
 	if r, code := pkStatus(t, doJSON(t, "POST", e.url, "/api/account/oidc/kc/link", alice, map[string]any{})); r != 403 || code != "current_password_required" {
 		t.Fatalf("link without password = %d %s", r, code)
 	}
-	if r, code := pkStatus(t, doJSON(t, "POST", e.url, "/api/account/oidc/kc/link", alice, map[string]any{"password": "wrong-password-1"})); r != 403 || code != "wrong_password" {
+	if r, code := pkStatus(t, doJSON(t, "POST", e.url, "/api/account/oidc/kc/link", alice, map[string]any{"password": "Wrong-pass-1-xyz"})); r != 403 || code != "wrong_password" {
 		t.Fatalf("link with a wrong password = %d %s", r, code)
 	}
 	// A link flow begun in one session cannot be finished by another
 	// session or another user, even with the binding.
-	s := e.start(t, "/api/account/oidc/kc/link", alice, map[string]any{"password": "secret-pass-alice"})
+	s := e.start(t, "/api/account/oidc/kc/link", alice, map[string]any{"password": "Secret-pass-1-alice"})
 	_, frag := e.run(t, s, sub("alice-kc"), idpTweak{})
 	if r, _ := e.complete(t, bob, frag.Get("oidc"), s.Binding); r.StatusCode != 409 {
 		t.Fatalf("bob finishing alice's link = %d", r.StatusCode)
 	}
-	s = e.start(t, "/api/account/oidc/kc/link", alice, map[string]any{"password": "secret-pass-alice"})
+	s = e.start(t, "/api/account/oidc/kc/link", alice, map[string]any{"password": "Secret-pass-1-alice"})
 	_, frag = e.run(t, s, sub("alice-kc"), idpTweak{})
 	if r, _ := e.complete(t, alice2, frag.Get("oidc"), s.Binding); r.StatusCode != 409 {
 		t.Fatalf("another session finishing the link = %d", r.StatusCode)
 	}
-	s = e.start(t, "/api/account/oidc/kc/link", alice, map[string]any{"password": "secret-pass-alice"})
+	s = e.start(t, "/api/account/oidc/kc/link", alice, map[string]any{"password": "Secret-pass-1-alice"})
 	_, frag = e.run(t, s, sub("alice-kc"), idpTweak{})
 	if r, _ := e.complete(t, "", frag.Get("oidc"), s.Binding); r.StatusCode != 401 {
 		t.Fatalf("anonymous finishing the link = %d", r.StatusCode)
 	}
 	e.link(t, alice, "alice", sub("alice-kc"))
 	// The same provider account cannot go to bob as well.
-	s = e.start(t, "/api/account/oidc/kc/link", bob, map[string]any{"password": "secret-pass-bob"})
+	s = e.start(t, "/api/account/oidc/kc/link", bob, map[string]any{"password": "Secret-pass-1-bob"})
 	_, frag = e.run(t, s, sub("alice-kc"), idpTweak{})
 	if r, out := e.complete(t, bob, frag.Get("oidc"), s.Binding); r.StatusCode != 409 || out["error"] != "oidc_subject_taken" {
 		t.Fatalf("a taken subject = %d %v", r.StatusCode, out)
@@ -762,7 +762,7 @@ func TestOIDCLinkAndConfirmAreBoundToTheirSessionAndAccount(t *testing.T) {
 		t.Fatalf("another session's confirmation = %d %s", r, code)
 	}
 	// bob cannot see or remove alice's link.
-	if r := doJSON(t, "DELETE", e.url, path, bob, map[string]any{"password": "secret-pass-bob"}); r.StatusCode != 404 {
+	if r := doJSON(t, "DELETE", e.url, path, bob, map[string]any{"password": "Secret-pass-1-bob"}); r.StatusCode != 404 {
 		t.Fatalf("bob unlinking alice = %d", r.StatusCode)
 	}
 	var bobList struct {
@@ -826,7 +826,7 @@ func TestOIDCAdminRulesAndHTTPSOnlyDiscovery(t *testing.T) {
 	if st, code, _ := post(nil); st != 422 || code != "password_required" {
 		t.Fatalf("create without re-authentication = %d %s", st, code)
 	}
-	pw := map[string]any{"currentPassword": "secret-pass-owner"}
+	pw := map[string]any{"currentPassword": "Secret-pass-1-owner"}
 	with := func(m map[string]any) map[string]any {
 		for k, v := range pw {
 			m[k] = v
@@ -891,7 +891,7 @@ func TestOIDCNeedsThePublicHTTPSAddress(t *testing.T) {
 	owner := registerUser(t, ts.URL, "owner", "")
 	idp := newFakeIdP(t)
 	r := doJSON(t, "POST", ts.URL, "/api/admin/oidc/providers", owner, map[string]any{"slug": "kc", "name": "K", "issuer": idp.ts.URL,
-		"clientId": "c", "enabled": true, "currentPassword": "secret-pass-owner"})
+		"clientId": "c", "enabled": true, "currentPassword": "Secret-pass-1-owner"})
 	if r.StatusCode != 201 {
 		t.Fatalf("create = %d", r.StatusCode)
 	}
@@ -933,5 +933,60 @@ func TestOIDCStartIsRateLimitedAndTheAppReturnUsesTheScheme(t *testing.T) {
 	}
 	if !limited {
 		t.Fatal("start is not rate limited")
+	}
+}
+
+// #316's bulk "require a password change" skips an account without a
+// password (plan Ruling): it is signed out instead, never flagged, and both
+// the preview and the answer count it.
+func TestBulkPasswordChangeSkipsAndSignsOutAProviderOnlyAccount(t *testing.T) {
+	e := newOIDCEnv(t)
+	e.addProvider(t, map[string]any{"allowSignup": true})
+	e.registration(t, "open")
+	alice := registerUser(t, e.url, "alice", e.owner)
+	_, out := e.signIn(t, sub("carol-kc"), nil)
+	carol := out["token"].(string)
+
+	var prev struct {
+		Users        int64 `json:"users"`
+		Passwordless int64 `json:"passwordless"`
+	}
+	decodeJSON(t, doJSON(t, "POST", e.url, "/api/admin/users/bulk/preview", e.owner, map[string]any{"scope": map[string]any{"all": true}}), &prev)
+	if prev.Users != 3 || prev.Passwordless != 1 {
+		t.Fatalf("preview = %+v", prev)
+	}
+	r := doJSON(t, "POST", e.url, "/api/admin/users/bulk", e.owner, map[string]any{"scope": map[string]any{"all": true},
+		"requirePasswordChange": true, "currentPassword": "Secret-pass-1-owner"})
+	var res struct {
+		SkippedPasswordless int64 `json:"skippedPasswordless"`
+	}
+	if r.StatusCode != 200 {
+		t.Fatalf("bulk = %d %s", r.StatusCode, readBody(t, r.Body))
+	}
+	decodeJSON(t, r, &res)
+	if res.SkippedPasswordless != 1 {
+		t.Fatalf("skippedPasswordless = %d", res.SkippedPasswordless)
+	}
+	flagged := func(name string) bool {
+		var n int
+		e.db.QueryRow(`SELECT must_change_password FROM users WHERE username = ?`, name).Scan(&n)
+		return n == 1
+	}
+	if !flagged("alice") {
+		t.Fatal("alice must be flagged")
+	}
+	var carolName string
+	e.db.QueryRow(`SELECT username FROM users WHERE hash = ''`).Scan(&carolName)
+	if flagged(carolName) {
+		t.Fatal("a provider-only account must not be flagged")
+	}
+	for _, tok := range []string{alice, carol} {
+		if r := doJSON(t, "GET", e.url, "/api/auth/me", tok, nil); r.StatusCode != 401 {
+			t.Fatalf("a session survived the bulk action: %d", r.StatusCode)
+		}
+	}
+	// The next provider sign-in is a full session, not a forced change.
+	if r, out := e.signIn(t, sub("carol-kc"), nil); r.StatusCode != 200 || out["status"] != "ok" {
+		t.Fatalf("carol after the bulk action = %d %v", r.StatusCode, out)
 	}
 }

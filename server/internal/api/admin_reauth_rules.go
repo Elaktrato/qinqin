@@ -33,7 +33,8 @@ var emailPolicyRank = map[string]int{"off": 0, "optional": 1, "required": 2}
 
 // settingsPatchNeedsReauth: a change that lowers a protection (two-step
 // enforcement off, sign-in by emailed code on, registration opened, the email
-// policy lowered) or signs everyone else out. Tightening and no-op values do
+// policy lowered, a shorter minimum password length, a password maximum age
+// turned off or made longer) or signs everyone else out. Tightening and no-op values do
 // not; an unknown value is refused as invalid_setting anyway.
 func settingsPatchNeedsReauth(cur auth.Settings, p auth.SettingsPatch, signOutOthers bool) bool {
 	lower := func(rank map[string]int, from string, to *string, up bool) bool {
@@ -60,6 +61,11 @@ func settingsPatchNeedsReauth(cur auth.Settings, p auth.SettingsPatch, signOutOt
 	case lower(registrationRank, cur.Registration, p.Registration, true):
 		return true
 	case lower(emailPolicyRank, cur.EmailPolicy, p.EmailPolicy, false):
+		return true
+	case p.PasswordMinLength != nil && *p.PasswordMinLength < cur.Password.MinLength:
+		return true
+	case p.PasswordMaxAgeDays != nil && cur.Password.MaxAgeDays > 0 &&
+		(*p.PasswordMaxAgeDays == 0 || *p.PasswordMaxAgeDays > cur.Password.MaxAgeDays):
 		return true
 	}
 	return false

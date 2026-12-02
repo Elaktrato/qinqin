@@ -49,14 +49,18 @@ func recoverCmd(args []string, stdin io.Reader, stderr io.Writer) error {
 	if password == "" {
 		return errors.New("recover: password must not be empty")
 	}
-	if err := auth.CheckPassword(*username, password); err != nil {
-		return fmt.Errorf("recover: %s", auth.PolicyReason(err))
-	}
 	sqlDB, err := openData(*data)
 	if err != nil {
 		return err
 	}
 	defer sqlDB.Close()
+	common, err := auth.CommonPasswordsFromEnv(os.Getenv)
+	if err != nil {
+		return fmt.Errorf("recover: %w", err)
+	}
+	if err := auth.CheckNewPassword(context.Background(), sqlDB, common, *username, password); err != nil {
+		return fmt.Errorf("recover: %s", reasonOr(err))
+	}
 	id, err := auth.RecoverAccount(context.Background(), sqlDB, auth.RecoverOptions{
 		Username: *username, Hash: auth.Hash(password), Enable: *enable, Admin: *admin, ResetMFA: *resetMFA})
 	if errors.Is(err, auth.ErrRecoverDisabledAdmin) {

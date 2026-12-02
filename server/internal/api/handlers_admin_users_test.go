@@ -30,12 +30,12 @@ func TestAdminCreateUserForcesChange(t *testing.T) {
 	owner := registerUser(t, ts.URL, "owner", "")
 	setAuthSetting(t, sqlDB, "email_policy", "optional")
 	var u adminUserBody
-	resp := doJSON(t, "POST", ts.URL, "/api/admin/users", owner, map[string]any{"username": "carla", "password": "temp-password-1", "email": "Carla@Example.org"})
+	resp := doJSON(t, "POST", ts.URL, "/api/admin/users", owner, map[string]any{"username": "carla", "password": "Temp-password-1", "email": "Carla@Example.org"})
 	decodeJSON(t, resp, &u)
 	if resp.StatusCode != 201 || !u.MustChangePassword || u.Admin || !u.EmailVerified || u.Email == nil {
 		t.Fatalf("create = %d %+v", resp.StatusCode, u)
 	}
-	st, login := loginRaw(t, ts.URL, "carla", "temp-password-1")
+	st, login := loginRaw(t, ts.URL, "carla", "Temp-password-1")
 	if st != 200 || login["status"] != "password_change_required" {
 		t.Fatalf("login = %d %v", st, login)
 	}
@@ -44,7 +44,7 @@ func TestAdminCreateUserForcesChange(t *testing.T) {
 		t.Errorf("workspaces before the change = %d, want 403", r.StatusCode)
 	}
 	// The temporary session changes the password without the current one.
-	if r := doJSON(t, "POST", ts.URL, "/api/account/password", token, map[string]any{"newPassword": "carla-chosen-pw"}); r.StatusCode != 200 {
+	if r := doJSON(t, "POST", ts.URL, "/api/account/password", token, map[string]any{"newPassword": "Carla-chosen-pw1"}); r.StatusCode != 200 {
 		t.Fatalf("change = %d", r.StatusCode)
 	}
 	if r := doJSON(t, "GET", ts.URL, "/api/workspaces", token, nil); r.StatusCode != 200 {
@@ -52,11 +52,11 @@ func TestAdminCreateUserForcesChange(t *testing.T) {
 	}
 	// validation reuses the registration rules
 	for body, want := range map[string]int{
-		`{"username":"ab","password":"temp-password-1"}`:                                422,
-		`{"username":"carla","password":"temp-password-1"}`:                             409,
+		`{"username":"ab","password":"Temp-password-1"}`:                                422,
+		`{"username":"carla","password":"Temp-password-1"}`:                             409,
 		`{"username":"dave1","password":"short"}`:                                       422,
-		`{"username":"dave1","password":"temp-password-1","email":"nope"}`:              422,
-		`{"username":"dave1","password":"temp-password-1","email":"carla@example.org"}`: 409,
+		`{"username":"dave1","password":"Temp-password-1","email":"nope"}`:              422,
+		`{"username":"dave1","password":"Temp-password-1","email":"carla@example.org"}`: 409,
 	} {
 		req, _ := http.NewRequest("POST", ts.URL+"/api/admin/users", strings.NewReader(body))
 		req.Header.Set("Authorization", "Bearer "+owner)
@@ -110,7 +110,7 @@ func TestAdminPatchUsersLastAdminAndDisable(t *testing.T) {
 	if r := doJSON(t, "GET", ts.URL, "/api/auth/me", bob, nil); r.StatusCode != 401 {
 		t.Errorf("disabled user's token = %d, want 401", r.StatusCode)
 	}
-	if st, m := loginRaw(t, ts.URL, "bobby", "secret-pass-bobby"); st != 403 || m["error"] != "account_disabled" {
+	if st, m := loginRaw(t, ts.URL, "bobby", "Secret-pass-1-bobby"); st != 403 || m["error"] != "account_disabled" {
 		t.Errorf("disabled login = %d %v", st, m)
 	}
 	// re-enable never resurrects the old token
@@ -119,7 +119,7 @@ func TestAdminPatchUsersLastAdminAndDisable(t *testing.T) {
 		t.Errorf("old token after re-enable = %d, want 401", r.StatusCode)
 	}
 	// make bob admin, then owner can be demoted, then the last one cannot
-	if r := doJSON(t, "PATCH", ts.URL, path(bobID), owner, map[string]any{"admin": true, "currentPassword": "secret-pass-owner"}); r.StatusCode != 200 {
+	if r := doJSON(t, "PATCH", ts.URL, path(bobID), owner, map[string]any{"admin": true, "currentPassword": "Secret-pass-1-owner"}); r.StatusCode != 200 {
 		t.Fatalf("promote = %d", r.StatusCode)
 	}
 	if r := doJSON(t, "PATCH", ts.URL, path(ownerID), owner, map[string]any{"admin": false}); r.StatusCode != 200 {
@@ -139,7 +139,7 @@ func TestAdminPatchUsersLastAdminAndDisable(t *testing.T) {
 			t.Errorf("session survived a forced change: %d", r.StatusCode)
 		}
 	}
-	st, m := loginRaw(t, ts.URL, "owner", "secret-pass-owner")
+	st, m := loginRaw(t, ts.URL, "owner", "Secret-pass-1-owner")
 	if st != 200 || m["status"] != "password_change_required" {
 		t.Errorf("login after force = %d %v", st, m)
 	}

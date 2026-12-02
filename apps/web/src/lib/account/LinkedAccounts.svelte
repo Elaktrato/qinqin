@@ -18,7 +18,9 @@
 	import { canUnlink, linkedRows, linkedSectionShown } from './linkedView';
 	import { finishProviderFlow, flowStorage, goToProvider, type PendingAction } from './oidcFlow';
 	import { needsSecondStep } from './passkeysView';
-	import { confirmProblem, passwordHint, passwordProblem } from './passwordRules';
+	import { DEFAULT_POLICY, confirmProblem, passwordProblem, type PasswordPolicy } from './passwordRules';
+	import PasswordRules from './PasswordRules.svelte';
+	import { getAuthOptions } from '$lib/api/account';
 	import PasskeyConfirm from './PasskeyConfirm.svelte';
 	const app = useApp();
 
@@ -50,7 +52,9 @@
 	const hasPassword = $derived(data?.hasPassword ?? true);
 	const askCode = $derived(needsSecondStep(app.auth.user?.mfa));
 	const linked = $derived(data?.links.filter((l) => data?.providers.some((p) => p.slug === l.slug)) ?? []);
-	const nextProblem = $derived(next ? passwordProblem(app.auth.user?.username ?? '', next) : null);
+	// The first password follows the instance's password policy (#316).
+	let policy = $state<PasswordPolicy>(DEFAULT_POLICY);
+	const nextProblem = $derived(next ? passwordProblem(app.auth.user?.username ?? '', next, policy) : null);
 	const againProblem = $derived(confirmProblem(next, again));
 
 	async function load() {
@@ -65,6 +69,10 @@
 	}
 
 	onMount(() => {
+		getAuthOptions().then(
+			(o) => (policy = o?.passwordPolicy ?? DEFAULT_POLICY),
+			() => undefined
+		);
 		void load().then(finishReturn);
 	});
 
@@ -226,10 +234,11 @@
 							label={t('settings.account.password.new')}
 							type="password"
 							autocomplete="new-password"
-							hint={passwordHint()}
+							aria-describedby="linked-password-rules"
 							bind:value={next}
 							required
 						/>
+						<PasswordRules id="linked-password-rules" password={next} username={app.auth.user?.username ?? ''} {policy} />
 						<Field label={t('settings.account.password.repeat')} type="password" autocomplete="new-password" bind:value={again} required />
 						{#if nextProblem}<p class="error">{nextProblem}</p>{/if}
 						{#if againProblem}<p class="error">{againProblem}</p>{/if}

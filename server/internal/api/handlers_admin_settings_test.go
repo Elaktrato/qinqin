@@ -28,7 +28,7 @@ func TestAuthSettingsDefaultsPatchAndAudit(t *testing.T) {
 	if resp.StatusCode != 200 || got.Registration != "closed" || got.EmailPolicy != "off" || got.MFAEnforced || got.Mail.Configured {
 		t.Fatalf("defaults = %d %+v", resp.StatusCode, got)
 	}
-	resp = doJSON(t, "PATCH", ts.URL, "/api/admin/settings/auth", owner, map[string]any{"registration": "invite", "emailPolicy": "optional", "currentPassword": "secret-pass-owner"})
+	resp = doJSON(t, "PATCH", ts.URL, "/api/admin/settings/auth", owner, map[string]any{"registration": "invite", "emailPolicy": "optional", "currentPassword": "Secret-pass-1-owner"})
 	decodeJSON(t, resp, &got)
 	if resp.StatusCode != 200 || got.Registration != "invite" || got.EmailPolicy != "optional" {
 		t.Fatalf("patch = %d %+v", resp.StatusCode, got)
@@ -88,11 +88,11 @@ func TestAuthOptionsArePublic(t *testing.T) {
 	}
 	resp = doJSON(t, "GET", ts.URL, "/api/auth/options", "", nil)
 	decodeJSON(t, resp, &o)
-	if resp.StatusCode != 200 || o.Registration != "closed" || o.PasswordMinLength != 10 || o.PasswordReset || o.EmailCodeLogin {
+	if resp.StatusCode != 200 || o.Registration != "closed" || o.PasswordMinLength != 12 || o.PasswordReset || o.EmailCodeLogin {
 		t.Fatalf("empty db options = %d %+v", resp.StatusCode, o)
 	}
 	owner := registerUser(t, ts.URL, "owner", "")
-	doJSON(t, "PATCH", ts.URL, "/api/admin/settings/auth", owner, map[string]any{"registration": "open", "currentPassword": "secret-pass-owner"})
+	doJSON(t, "PATCH", ts.URL, "/api/admin/settings/auth", owner, map[string]any{"registration": "open", "currentPassword": "Secret-pass-1-owner"})
 	resp = doJSON(t, "GET", ts.URL, "/api/auth/options", "", nil)
 	decodeJSON(t, resp, &o)
 	if o.Registration != "open" {

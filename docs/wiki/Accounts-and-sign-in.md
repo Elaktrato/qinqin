@@ -80,7 +80,7 @@ Use a recovery code at the second step (with a lost passkey, too). If you have n
 
 ## Changing your password
 
-Settings → Account → Password. You enter the current password and a new one twice (10 to 256 characters, not your username). **Sign out my other sessions** is ticked by default. On a new server the administrator signs in as `admin` (or the name the server owner chose) with the one-time password from the server's log ([Deploying](Admin-deploying#the-bootstrap-administrator)) and must choose a new password first. If an administrator gave you a temporary password, the app takes you to this page first and nothing else works until you change it.
+Settings → Account → Password. You enter the current password and a new one twice (the form ticks each rule as you type: at least 12 characters (an administrator may ask for more) with a number, an uppercase and a lowercase letter and a special character, not the username and, when a list is installed, not a common password). **Sign out my other sessions** is ticked by default. On a new server the administrator signs in as `admin` (or the name the server owner chose) with the one-time password from the server's log ([Deploying](Admin-deploying#the-bootstrap-administrator)) and must choose a new password first. If an administrator gave you a temporary password, the app takes you to this page first and nothing else works until you change it.
 
 Changing your password also revokes all your [access tokens](API-Access-tokens), so scripts that use one stop working until you give them a new token.
 

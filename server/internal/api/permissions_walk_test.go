@@ -47,7 +47,7 @@ func newPermEnv(t *testing.T) *permEnv {
 	r := doJSON(t, "POST", e.url, "/api/admin/groups", e.root, map[string]any{"name": "Class"})
 	decodeJSON(t, r, &out)
 	e.class = itoa(out.Group.ID)
-	e.want("PUT", "/api/admin/groups/"+e.class+"/members/"+itoa(e.annID), e.root, map[string]any{"role": "groupAdmin", "currentPassword": "secret-pass-root"}, 201)
+	e.want("PUT", "/api/admin/groups/"+e.class+"/members/"+itoa(e.annID), e.root, map[string]any{"role": "groupAdmin", "currentPassword": "Secret-pass-1-root"}, 201)
 	e.want("PUT", "/api/admin/groups/"+e.class+"/members/"+itoa(e.benID), e.root, map[string]any{"role": "member"}, 201)
 	return e
 }

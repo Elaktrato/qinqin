@@ -7,7 +7,8 @@
 	import { checkInvite, getAuthOptions, type AuthOptions } from '$lib/api/account';
 	import ProviderButtons from '$lib/account/ProviderButtons.svelte';
 	import { readFragment } from '$lib/account/fragment';
-	import { passwordHint } from '$lib/account/passwordRules';
+	import { DEFAULT_POLICY, type PasswordPolicy } from '$lib/account/passwordRules';
+	import PasswordRules from '$lib/account/PasswordRules.svelte';
 	import { Button, Field } from '$lib/ui';
 	import { useApp } from '$lib/context/context';
 	const app = useApp();
@@ -22,6 +23,7 @@
 	let invite = $state('');
 	let inviteProblem = $state('');
 	let emailPolicy = $state<AuthOptions['emailPolicy']>('off');
+	let policy = $state<PasswordPolicy>(DEFAULT_POLICY);
 
 	onMount(async () => {
 		// The invite token lives in the fragment: read it once, then take it out
@@ -31,6 +33,7 @@
 		try {
 			options = await getAuthOptions();
 			emailPolicy = options.emailPolicy;
+			if (options.passwordPolicy) policy = options.passwordPolicy;
 		} catch {
 			// Without options the form is shown as before and the server decides.
 		}
@@ -119,10 +122,11 @@
 				name="password"
 				type="password"
 				autocomplete="new-password"
-				hint={passwordHint()}
+				aria-describedby="register-password-rules"
 				bind:value={password}
 				required
 			/>
+			<PasswordRules id="register-password-rules" {password} {username} {policy} />
 
 			{#if error}
 				<p class="error" role="alert">{error}</p>

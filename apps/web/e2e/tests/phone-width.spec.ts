@@ -552,6 +552,15 @@ test('Settings → Data with a long pack, and every Admin section, fit a 360 px 
 		await expectNoSidewaysScroll(page, 'Settings → Data');
 	});
 	for (const section of ADMIN_SECTIONS) await check(page, `/settings?tab=admin&section=${section}`);
+	// #316: the bulk dialog (counts, options, re-authentication) at phone width; nothing is applied.
+	await test.step('the sign-everyone-out dialog', async () => {
+		await open(page, '/settings?tab=admin&section=security');
+		await page.getByRole('button', { name: msg('admin.bulk.everyone.open') }).click();
+		const dialog = page.getByRole('dialog', { name: msg('admin.bulk.dialog.titleAll') });
+		await expect(dialog.getByLabel(msg('admin.bulk.option.requireChange'))).toBeVisible();
+		await expectNoSidewaysScroll(page, 'the sign-everyone-out dialog');
+		await dialog.getByRole('button', { name: msg('common.action.cancel') }).click();
+	});
 });
 
 test('the group pages fit a 360 px phone: a long name and description (#313)', async ({ page, admin, learner }) => {

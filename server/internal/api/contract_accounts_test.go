@@ -136,7 +136,7 @@ func TestAccountsContractFixturesMatchTheServer(t *testing.T) {
 			return st, body
 		},
 		"create": func() (int, any) {
-			st, body := callJSON(t, ts, "POST", "/api/admin/users", alice, map[string]any{"username": "carla", "password": "temp-password-1"})
+			st, body := callJSON(t, ts, "POST", "/api/admin/users", alice, map[string]any{"username": "carla", "password": "Temp-password-1"})
 			if m, ok := body.(map[string]any); ok {
 				carlaID = int64(m["id"].(float64))
 			}
@@ -144,10 +144,10 @@ func TestAccountsContractFixturesMatchTheServer(t *testing.T) {
 		},
 		"create_admin_reauth": func() (int, any) {
 			// creating an administrator is granting admin: a session alone is refused
-			return callJSON(t, ts, "POST", "/api/admin/users", alice, map[string]any{"username": "mallory", "password": "temp-password-1", "admin": true})
+			return callJSON(t, ts, "POST", "/api/admin/users", alice, map[string]any{"username": "mallory", "password": "Temp-password-1", "admin": true})
 		},
 		"patch": func() (int, any) {
-			return callJSON(t, ts, "PATCH", "/api/admin/users/"+id(), alice, map[string]any{"admin": true, "currentPassword": "secret-pass-alice"})
+			return callJSON(t, ts, "PATCH", "/api/admin/users/"+id(), alice, map[string]any{"admin": true, "currentPassword": "Secret-pass-1-alice"})
 		},
 		"demote_admin_reauth": func() (int, any) {
 			// carla is an administrator now: taking her out of the way re-authenticates
@@ -155,14 +155,14 @@ func TestAccountsContractFixturesMatchTheServer(t *testing.T) {
 		},
 		"last_admin": func() (int, any) {
 			// alice and carla are admins now: demote carla, then alice alone is last
-			callJSON(t, ts, "PATCH", "/api/admin/users/"+id(), alice, map[string]any{"admin": false, "currentPassword": "secret-pass-alice"})
+			callJSON(t, ts, "PATCH", "/api/admin/users/"+id(), alice, map[string]any{"admin": false, "currentPassword": "Secret-pass-1-alice"})
 			return callJSON(t, ts, "PATCH", "/api/admin/users/"+strconv.FormatInt(aliceID, 10), alice, map[string]any{"admin": false})
 		},
 		"self_target": func() (int, any) {
 			return callJSON(t, ts, "PATCH", "/api/admin/users/"+strconv.FormatInt(aliceID, 10), alice, map[string]any{"disabled": true})
 		},
 		"reset_link": func() (int, any) {
-			st, body := callJSON(t, ts, "POST", "/api/admin/users/"+id()+"/reset-link", alice, map[string]any{"expiresInHours": 24, "currentPassword": "secret-pass-alice"})
+			st, body := callJSON(t, ts, "POST", "/api/admin/users/"+id()+"/reset-link", alice, map[string]any{"expiresInHours": 24, "currentPassword": "Secret-pass-1-alice"})
 			if m, ok := body.(map[string]any); ok {
 				resetToken = strings.TrimPrefix(m["path"].(string), "/reset#t=")
 			}
@@ -176,7 +176,7 @@ func TestAccountsContractFixturesMatchTheServer(t *testing.T) {
 		},
 		"mfa_reset": func() (int, any) {
 			// alice has no authenticator, so her password alone confirms it
-			return callJSON(t, ts, "POST", "/api/admin/users/"+id()+"/mfa/reset", alice, map[string]any{"currentPassword": "secret-pass-alice"})
+			return callJSON(t, ts, "POST", "/api/admin/users/"+id()+"/mfa/reset", alice, map[string]any{"currentPassword": "Secret-pass-1-alice"})
 		},
 		"confirm_mismatch": func() (int, any) {
 			return callJSON(t, ts, "DELETE", "/api/admin/users/"+id(), alice, map[string]any{"confirm": "nope"})
@@ -185,7 +185,7 @@ func TestAccountsContractFixturesMatchTheServer(t *testing.T) {
 			return callJSON(t, ts, "DELETE", "/api/admin/users/"+id(), alice, map[string]any{"confirm": "carla"})
 		},
 		"delete": func() (int, any) {
-			return callJSON(t, ts, "DELETE", "/api/admin/users/"+id(), alice, map[string]any{"confirm": "carla", "currentPassword": "secret-pass-alice"})
+			return callJSON(t, ts, "DELETE", "/api/admin/users/"+id(), alice, map[string]any{"confirm": "carla", "currentPassword": "Secret-pass-1-alice"})
 		},
 	}, false)
 	_ = resetToken
@@ -193,7 +193,7 @@ func TestAccountsContractFixturesMatchTheServer(t *testing.T) {
 	// reset: a fresh link for bobby
 	var tok string
 	issue := func() {
-		_, body := callJSON(t, ts, "POST", "/api/admin/users/"+strconv.FormatInt(userID(t, sqlDB, "bobby"), 10)+"/reset-link", alice, map[string]any{"currentPassword": "secret-pass-alice"})
+		_, body := callJSON(t, ts, "POST", "/api/admin/users/"+strconv.FormatInt(userID(t, sqlDB, "bobby"), 10)+"/reset-link", alice, map[string]any{"currentPassword": "Secret-pass-1-alice"})
 		tok = strings.TrimPrefix(body.(map[string]any)["path"].(string), "/reset#t=")
 	}
 	runCases(t, "reset.json", []string{"check", "use", "token_invalid"}, map[string]func() (int, any){
@@ -202,14 +202,14 @@ func TestAccountsContractFixturesMatchTheServer(t *testing.T) {
 			return callJSON(t, ts, "POST", "/api/auth/reset/check", "", map[string]any{"token": tok})
 		},
 		"use": func() (int, any) {
-			st, body := callJSON(t, ts, "POST", "/api/auth/reset", "", map[string]any{"token": tok, "password": "brand-new-password"})
+			st, body := callJSON(t, ts, "POST", "/api/auth/reset", "", map[string]any{"token": tok, "password": "Brand-new-password1"})
 			if m, ok := body.(map[string]any); ok {
 				m["token"] = "tok_example"
 			}
 			return st, body
 		},
 		"token_invalid": func() (int, any) {
-			return callJSON(t, ts, "POST", "/api/auth/reset", "", map[string]any{"token": tok, "password": "brand-new-password"})
+			return callJSON(t, ts, "POST", "/api/auth/reset", "", map[string]any{"token": tok, "password": "Brand-new-password1"})
 		},
 	}, false)
 }
@@ -224,7 +224,7 @@ func TestAdminSettingsContractFixturesMatchTheServer(t *testing.T) {
 			return callJSON(t, ts, "PATCH", "/api/admin/settings/auth", e.owner, map[string]any{"registration": "open"})
 		},
 		"auth_settings": func() (int, any) {
-			return callJSON(t, ts, "PATCH", "/api/admin/settings/auth", e.owner, map[string]any{"registration": "open", "currentPassword": "secret-pass-owner"})
+			return callJSON(t, ts, "PATCH", "/api/admin/settings/auth", e.owner, map[string]any{"registration": "open", "currentPassword": "Secret-pass-1-owner"})
 		},
 		"smtp_put_reauth": func() (int, any) {
 			p := e.smtpPayload()
@@ -235,7 +235,7 @@ func TestAdminSettingsContractFixturesMatchTheServer(t *testing.T) {
 			return callJSON(t, ts, "DELETE", "/api/admin/settings/smtp", e.owner, map[string]any{})
 		},
 		"smtp_delete": func() (int, any) {
-			return callJSON(t, ts, "DELETE", "/api/admin/settings/smtp", e.owner, map[string]any{"currentPassword": "secret-pass-owner"})
+			return callJSON(t, ts, "DELETE", "/api/admin/settings/smtp", e.owner, map[string]any{"currentPassword": "Secret-pass-1-owner"})
 		},
 	}, false)
 }

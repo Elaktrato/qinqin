@@ -35,6 +35,9 @@ type server struct {
 	// publicURL is QINQIN_PUBLIC_URL (normalised; "" when unset): the
 	// passkeys' relying party before the mail settings' address (#156).
 	publicURL string
+	// common is the installed common-password list (#316,
+	// QINQIN_COMMON_PASSWORDS_FILE); nil: none, the rule is skipped.
+	common *auth.CommonPasswords
 	// ceremonies holds the passkey ceremonies in flight (#156).
 	ceremonies ceremonyStore
 	// oidcFlows holds the provider sign-ins in flight, their handoffs and
@@ -227,6 +230,10 @@ func (s *server) tokenLifetime() auth.TokenPolicy {
 // WithPublicURL sets the canonical public address (QINQIN_PUBLIC_URL,
 // already normalised by mail.NormalisePublicURL); passkeys bind to it.
 func WithPublicURL(u string) Option { return func(s *server) { s.publicURL = u } }
+
+// WithCommonPasswords installs the common-password list of the password
+// policy (#316); without it the notCommon rule is skipped.
+func WithCommonPasswords(c *auth.CommonPasswords) Option { return func(s *server) { s.common = c } }
 
 // WithMail mounts the mail service (SMTP settings, queue); without it every
 // mail-dependent feature is hidden.
@@ -515,6 +522,8 @@ func (s *server) routes() []route {
 		{"GET /api/admin/users/{id}", s.handleAdminGetUser, accAdmin, nil, noTok, ownAdmin},
 		{"PATCH /api/admin/users/{id}", s.handleAdminPatchUser, accAdmin, nil, noTok, ownAdmin},
 		{"POST /api/admin/users/{id}/sessions/revoke", s.handleAdminRevokeSessions, accAdmin, nil, noTok, ownAdmin},
+		{"POST /api/admin/users/bulk/preview", s.handleAdminBulkPreview, accAdmin, nil, noTok, ownAdmin},
+		{"POST /api/admin/users/bulk", s.handleAdminBulk, accAdmin, nil, noTok, ownAdmin},
 		{"POST /api/admin/users/{id}/mfa/reset", s.handleAdminResetMFA, accAdmin, nil, noTok, ownAdmin},
 		{"POST /api/admin/users/{id}/reset-link", s.handleAdminResetLink, accAdmin, nil, noTok, ownAdmin},
 		{"DELETE /api/admin/users/{id}/reset-link", s.handleAdminRevokeResetLink, accAdmin, nil, noTok, ownAdmin},

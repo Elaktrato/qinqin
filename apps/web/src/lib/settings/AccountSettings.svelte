@@ -28,7 +28,8 @@
 	import LinkedAccounts from '$lib/account/LinkedAccounts.svelte';
 	import EmailVerify from '$lib/account/EmailVerify.svelte';
 	import { mailAvailable } from '$lib/account/mfaView';
-	import { confirmProblem, passwordHint, passwordProblem } from '$lib/account/passwordRules';
+	import { DEFAULT_POLICY, confirmProblem, passwordProblem, type PasswordPolicy } from '$lib/account/passwordRules';
+	import PasswordRules from '$lib/account/PasswordRules.svelte';
 	import {
 		logoutEverywhereConfirm,
 		sessionRows,
@@ -146,10 +147,12 @@
 		}
 	}
 
+	let policy = $state<PasswordPolicy>(DEFAULT_POLICY);
+
 	onMount(() => {
 		void loadSessions();
 		getAuthOptions().then(
-			(o) => ((emailPolicy = o.emailPolicy), (optionsAll = o)),
+			(o) => ((emailPolicy = o.emailPolicy), (optionsAll = o), (policy = o.passwordPolicy ?? DEFAULT_POLICY)),
 			() => undefined
 		);
 	});
@@ -160,7 +163,7 @@
 		pwError = '';
 		pwDone = '';
 		const problem =
-			passwordProblem(app.auth.user?.username ?? '', next) ?? confirmProblem(next, confirm);
+			passwordProblem(app.auth.user?.username ?? '', next, policy) ?? confirmProblem(next, confirm);
 		if (problem) {
 			pwError = problem;
 			return;
@@ -341,7 +344,7 @@
 			bind:value={next}
 			required
 		/>
-		<p class="hint" id="account-password-rules">{passwordHint()}</p>
+		<PasswordRules id="account-password-rules" password={next} username={app.auth.user?.username ?? ''} {policy} />
 		<Field
 			label={t('settings.account.password.repeat')}
 			type="password"

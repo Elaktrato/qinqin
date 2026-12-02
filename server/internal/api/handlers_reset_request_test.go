@@ -33,7 +33,7 @@ func resetEnv(t *testing.T) (*mailEnv, string) {
 	e.db.Exec(`UPDATE users SET email = 'bob@example.org', email_norm = 'bob@example.org', email_verified_at = 't' WHERE username = 'bobby'`)
 	e.db.Exec(`UPDATE users SET email = 'carol@example.org', email_norm = 'carol@example.org' WHERE username = 'carol'`)
 	e.db.Exec(`UPDATE users SET email = 'dave@example.org', email_norm = 'dave@example.org', email_verified_at = 't', disabled_at = 't' WHERE username = 'davey'`)
-	return e, "secret-pass-bobby"
+	return e, "Secret-pass-1-bobby"
 }
 
 func TestResetRequestAnswersTheSameForEveryone(t *testing.T) {
@@ -80,7 +80,7 @@ func TestResetRequestMailWorksWithTheResetRoutes(t *testing.T) {
 		t.Fatalf("check = %d %+v", r.StatusCode, chk)
 	}
 	var lr struct{ Status, Token string }
-	r = doJSON(t, "POST", e.ts.URL, "/api/auth/reset", "", map[string]any{"token": g[1], "password": "a-brand-new-password"})
+	r = doJSON(t, "POST", e.ts.URL, "/api/auth/reset", "", map[string]any{"token": g[1], "password": "A-brand-new-password1"})
 	decodeJSON(t, r, &lr)
 	if r.StatusCode != 200 || lr.Status != "ok" || lr.Token == "" {
 		t.Fatalf("reset = %d %+v", r.StatusCode, lr)

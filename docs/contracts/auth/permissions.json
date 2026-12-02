@@ -1503,6 +1503,18 @@
 			"owner": "admin"
 		},
 		{
+			"pattern": "POST /api/admin/users/bulk",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "POST /api/admin/users/bulk/preview",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
 			"pattern": "POST /api/admin/users/{id}/mfa/reset",
 			"access": "admin",
 			"token": null,

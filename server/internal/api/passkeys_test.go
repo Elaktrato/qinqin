@@ -66,7 +66,7 @@ func pkStatus(t *testing.T, r *http.Response) (int, string) {
 // response body.
 func registerPasskey(t *testing.T, url, token, user string, k *softKey, extra map[string]any) map[string]any {
 	t.Helper()
-	body := map[string]any{"name": "Laptop", "password": "secret-pass-" + user}
+	body := map[string]any{"name": "Laptop", "password": "Secret-pass-1-" + user}
 	for key, v := range extra {
 		body[key] = v
 	}
@@ -97,7 +97,7 @@ func TestPasskeyRegisterSignInSecondStepAndRemove(t *testing.T) {
 	k := newSoftKey(t, pkRPID, pkOrigin)
 
 	// The options require a discoverable credential, user verification and no attestation.
-	b := begin(t, url, "/api/account/passkeys/register/begin", alice, map[string]any{"name": "Laptop", "password": "secret-pass-alice"})
+	b := begin(t, url, "/api/account/passkeys/register/begin", alice, map[string]any{"name": "Laptop", "password": "Secret-pass-1-alice"})
 	opts := string(b.PublicKey)
 	for _, want := range []string{`"residentKey":"required"`, `"userVerification":"required"`, `"id":"qinqin.example.org"`} {
 		if !strings.Contains(opts, want) {
@@ -149,7 +149,7 @@ func TestPasskeyRegisterSignInSecondStepAndRemove(t *testing.T) {
 	}
 
 	// The password now asks for a second step; the passkey answers it.
-	r = doJSON(t, "POST", url, "/api/auth/login", "", map[string]any{"username": "alice", "password": "secret-pass-alice"})
+	r = doJSON(t, "POST", url, "/api/auth/login", "", map[string]any{"username": "alice", "password": "Secret-pass-1-alice"})
 	var mfa struct {
 		Status    string   `json:"status"`
 		Challenge string   `json:"challenge"`
@@ -175,15 +175,15 @@ func TestPasskeyRegisterSignInSecondStepAndRemove(t *testing.T) {
 	if r := doJSON(t, "PATCH", url, "/api/account/passkeys/"+id, alice, map[string]any{"name": "Work key"}); r.StatusCode != 204 {
 		t.Fatalf("rename = %d", r.StatusCode)
 	}
-	r = doJSON(t, "DELETE", url, "/api/account/passkeys/"+id, alice, map[string]any{"password": "secret-pass-alice"})
+	r = doJSON(t, "DELETE", url, "/api/account/passkeys/"+id, alice, map[string]any{"password": "Secret-pass-1-alice"})
 	if code, e := pkStatus(t, r); code != 403 || e != "code_invalid" {
 		t.Fatalf("remove without the second step = %d %s", code, e)
 	}
-	if r := doJSON(t, "DELETE", url, "/api/account/passkeys/"+id, alice, map[string]any{"password": "secret-pass-alice", "code": reg.RecoveryCodes[0]}); r.StatusCode != 204 {
+	if r := doJSON(t, "DELETE", url, "/api/account/passkeys/"+id, alice, map[string]any{"password": "Secret-pass-1-alice", "code": reg.RecoveryCodes[0]}); r.StatusCode != 204 {
 		t.Fatalf("remove = %d %s", r.StatusCode, readBody(t, r.Body))
 	}
 	// The password alone signs in again; the old passkey no longer does.
-	r = doJSON(t, "POST", url, "/api/auth/login", "", map[string]any{"username": "alice", "password": "secret-pass-alice"})
+	r = doJSON(t, "POST", url, "/api/auth/login", "", map[string]any{"username": "alice", "password": "Secret-pass-1-alice"})
 	decodeJSON(t, r, &mfa)
 	if mfa.Status != "ok" {
 		t.Fatalf("after removal = %+v", mfa)
@@ -278,7 +278,7 @@ func TestPasskeyVerificationRefusals(t *testing.T) {
 		}
 	}
 	// Re-authentication: the password alone is not enough once a passkey exists.
-	r = doJSON(t, "POST", url, "/api/account/passkeys/register/begin", alice, map[string]any{"name": "x", "password": "secret-pass-alice"})
+	r = doJSON(t, "POST", url, "/api/account/passkeys/register/begin", alice, map[string]any{"name": "x", "password": "Secret-pass-1-alice"})
 	if code, e := pkStatus(t, r); code != 403 || e != "code_invalid" {
 		t.Errorf("password only = %d %s", code, e)
 	}
@@ -353,7 +353,7 @@ func TestPasskeyRoutesNeedASessionAndStayOwn(t *testing.T) {
 	if code, _ := pkStatus(t, doJSON(t, "PATCH", url, "/api/account/passkeys/"+id, bob, map[string]any{"name": "mine"})); code != 404 {
 		t.Fatalf("bob renames = %d", code)
 	}
-	if code, _ := pkStatus(t, doJSON(t, "DELETE", url, "/api/account/passkeys/"+id, bob, map[string]any{"password": "secret-pass-bob"})); code != 404 {
+	if code, _ := pkStatus(t, doJSON(t, "DELETE", url, "/api/account/passkeys/"+id, bob, map[string]any{"password": "Secret-pass-1-bob"})); code != 404 {
 		t.Fatalf("bob removes = %d", code)
 	}
 	// Bob cannot finish alice's registration or spend her confirmation.
@@ -485,7 +485,7 @@ func TestAdminResetRemovesPasskeys(t *testing.T) {
 			id = u.ID
 		}
 	}
-	r := doJSON(t, "POST", url, "/api/admin/users/"+strconv.FormatInt(id, 10)+"/mfa/reset", owner, map[string]any{"currentPassword": "secret-pass-owner"})
+	r := doJSON(t, "POST", url, "/api/admin/users/"+strconv.FormatInt(id, 10)+"/mfa/reset", owner, map[string]any{"currentPassword": "Secret-pass-1-owner"})
 	if r.StatusCode != 204 {
 		t.Fatalf("reset = %d %s", r.StatusCode, readBody(t, r.Body))
 	}
@@ -504,11 +504,11 @@ func TestAddingAnAuthenticatorToAPasskeyAccountNeedsItsSecondStep(t *testing.T) 
 	k := newSoftKey(t, pkRPID, pkOrigin)
 	reg := registerPasskey(t, url, alice, "alice", k, nil)
 	codes := reg["recoveryCodes"].([]any)
-	r := doJSON(t, "POST", url, "/api/account/mfa/totp/setup", alice, map[string]any{"password": "secret-pass-alice"})
+	r := doJSON(t, "POST", url, "/api/account/mfa/totp/setup", alice, map[string]any{"password": "Secret-pass-1-alice"})
 	if code, e := pkStatus(t, r); code != 403 || e != "code_invalid" {
 		t.Fatalf("password alone = %d %s", code, e)
 	}
-	if r := doJSON(t, "POST", url, "/api/account/mfa/totp/setup", alice, map[string]any{"password": "secret-pass-alice", "code": codes[0]}); r.StatusCode != 200 {
+	if r := doJSON(t, "POST", url, "/api/account/mfa/totp/setup", alice, map[string]any{"password": "Secret-pass-1-alice", "code": codes[0]}); r.StatusCode != 200 {
 		t.Fatalf("with a recovery code = %d", r.StatusCode)
 	}
 	if r := doJSON(t, "POST", url, "/api/account/mfa/totp/setup", alice, map[string]any{"passkeyConfirmation": confirmWith(t, url, alice, k)}); r.StatusCode != 200 {

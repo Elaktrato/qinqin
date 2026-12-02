@@ -66,13 +66,15 @@ describe('Linked accounts', () => {
 		vi.mocked(setFirstPassword).mockResolvedValue({ status: 'ok' });
 		render(LinkedAccounts, { context: ctx().context });
 		expect(await screen.findByText('Confirmed with your linked account.')).toBeTruthy();
+		// The first password shows the password policy's checklist (#316).
+		expect(document.getElementById('linked-password-rules')).not.toBeNull();
 		expect(completeProvider).toHaveBeenCalledWith('h-1', 'b-1', true);
 		expect(location.hash).toBe('');
 		expect(location.search).toBe('?tab=account');
-		await fireEvent.input(screen.getByLabelText('New password'), { target: { value: 'a-long-new-password' } });
-		await fireEvent.input(screen.getByLabelText('Repeat the new password'), { target: { value: 'a-long-new-password' } });
+		await fireEvent.input(screen.getByLabelText('New password'), { target: { value: 'A-long-new-pass-1!' } });
+		await fireEvent.input(screen.getByLabelText('Repeat the new password'), { target: { value: 'A-long-new-pass-1!' } });
 		await fireEvent.click(screen.getByRole('button', { name: 'Set password' }));
-		await waitFor(() => expect(setFirstPassword).toHaveBeenCalledWith('a-long-new-password', { providerConfirmation: 'conf-1' }));
+		await waitFor(() => expect(setFirstPassword).toHaveBeenCalledWith('A-long-new-pass-1!', { providerConfirmation: 'conf-1' }));
 		expect(await screen.findByText('Your password is set. You can now sign in with it too.')).toBeTruthy();
 	});
 });
