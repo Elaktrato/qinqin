@@ -12,9 +12,9 @@ implementation runs.
 manifest.json            written LAST: format, formatVersion (2), appVersion, schemaVersion, createdAt,
                          user {id, username}, counts, files [{name, bytes, sha256}]
 account.json             {username, timeZones [{zone, from, createdAt}], features [{id, enabled}],
-                         interfaceLanguage?, groups?, ownThemes?}  interfaceLanguage optional (#73): '' or a language tag
-                         (i18n/language-tags.json); groups optional (#313): [{name, role member|groupAdmin, status active|pending,
-                         joinedAt|null}], for information only; ownThemes optional (#311): your themes, each in the theme file's form
+                         interfaceLanguage?, ownThemes?, groups?}  interfaceLanguage optional (#73): '' or a language tag
+                         (i18n/language-tags.json); ownThemes optional (#311): your themes, each in the theme file's form;
+                         groups optional (#313): [{name, role member|groupAdmin, status active|pending, joinedAt|null}], for information only
 account/avatar.jpg       optional (#189): the profile picture, its 256 px JPEG (manifest count `avatar`, 0 or 1)
 refs/entries.json        [{id, language, kind, extKey, written}]   entries any exported row refers to (cards, notes, edits, events)
 refs/dictionaries.json   [{id, packId}]                              dictionaries named by hiddenDictionaries
@@ -119,14 +119,14 @@ key is absent or null (older archives), and ignores an invalid tag without faili
 refused restore). A server from before #73 decodes `account.json` strictly and refuses such an archive as malformed: restoring
 into an older server is not supported.
 
-`account.json` `groups` (#313) lists the user's group memberships and requests at export time by the group's name
-(never this server's id), for information only: a restore never reads it, so it never adds or removes a membership
-(memberships are given by the groups' admins). Absent when the user is in no group.
-
 `account.json` `ownThemes` (#311, `themes/README.md` "Your themes") is written when the user has themes (left out
 when none). A restore **replaces** the user's themes with the archive's (none when the key is absent), each validated
 as `PUT /api/themes/own/{id}` does (the theme-file rules, the `own-` id, no failing text check); a theme that fails, an
 id given twice or one past the 32 is dropped (counted in `droppedRows`), never a refused restore.
+
+`account.json` `groups` (#313) lists the user's group memberships and requests at export time by the group's name
+(never this server's id), for information only: a restore never reads it, so it never adds or removes a membership
+(memberships are given by the groups' admins). Absent when the user is in no group.
 
 ### Profile picture (#189)
 

@@ -213,6 +213,17 @@ func WriteUser(ctx context.Context, db *sql.DB, dataDir string, userID int64, w 
 	if err := closeRows(rows); err != nil {
 		return man, err
 	}
+	own, err := themes.ListOwn(ctx, tx, userID)
+	if err != nil {
+		return man, fmt.Errorf("backup: own themes: %w", err)
+	}
+	for _, th := range own {
+		b, err := th.MarshalJSON()
+		if err != nil {
+			return man, fmt.Errorf("backup: own themes: %w", err)
+		}
+		acc.OwnThemes = append(acc.OwnThemes, b)
+	}
 	// Group memberships, for information only (#313).
 	rows, err = tx.QueryContext(ctx, `
 		SELECT g.name, m.role, m.status, m.joined_at FROM group_members m JOIN user_groups g ON g.id = m.group_id
@@ -237,17 +248,6 @@ func WriteUser(ctx context.Context, db *sql.DB, dataDir string, userID int64, w 
 	}
 	if err := closeRows(rows); err != nil {
 		return man, err
-	}
-	own, err := themes.ListOwn(ctx, tx, userID)
-	if err != nil {
-		return man, fmt.Errorf("backup: own themes: %w", err)
-	}
-	for _, th := range own {
-		b, err := th.MarshalJSON()
-		if err != nil {
-			return man, fmt.Errorf("backup: own themes: %w", err)
-		}
-		acc.OwnThemes = append(acc.OwnThemes, b)
 	}
 	if err := a.jsonFile(NameAccount, acc); err != nil {
 		return man, err

@@ -1,4 +1,4 @@
-# User groups and group admins (#313, contract 88)
+# User groups and group admins (#313, contract 91)
 
 Groups of users on one server: a family, a class, a book club, a team. They are the base for permissions per group
 (#319), defaults (#314), the user overview (#315), group dictionaries (#318), classes (#187: a class is a group, the

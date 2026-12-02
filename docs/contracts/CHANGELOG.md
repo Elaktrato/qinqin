@@ -5,7 +5,7 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## #337 — sign-in providers (OpenID Connect) and linked sign-in accounts (contract 94)
+## #337 — sign-in providers (OpenID Connect) and linked sign-in accounts (contract 95)
 
 - **New fixture `auth/oidc.json`** and README section "Sign-in providers": the three-step flow (start → the
   provider → `GET /api/auth/oidc/callback`'s 303 with `#oidc=<handoff>` or `#oidc-error=<code>` → `POST
@@ -27,7 +27,7 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   `oidc_provider_deleted`, `oidc_linked`, `oidc_unlinked`, `oidc_user_created`, `oidc_sign_in` (detail `provider`).
 - **Throttling:** a new named bucket `oidc-start` (20, then one per 3 s per client; per user for confirm).
 
-## #313 — user groups with group admins (contract 88)
+## #313 — user groups with group admins (contract 91)
 
 - **New contract `groups/`**: the group and role model (`README.md`), what each role may do (`roles.json`, replayed
   per role against the server), the answers (`groups.json`) and when the server administrator re-authenticates

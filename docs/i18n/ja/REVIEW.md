@@ -764,6 +764,18 @@ decisions):
 - Glossary gap noted by B: no term for "grammar point"; この文法 in prose here (not added to the glossary in this
   issue).
 
+## Access token expiry (2026-12-01, #328)
+
+Two new keys (`settings.tokens.expiringSoon`, `settings.tokens.renewSoon`) and one changed
+(`settings.tokens.form.expiryRange`, now with `{max}`), read by two native-Japanese teacher agents (A, B) with the
+screen described and the glossary. Applied (builder's decisions):
+
+- Agreed by both (nits): `expiringSoon` counter 件 instead of 個 (digital items in a list) and 「スクリプト内のトークン」
+  (the token written in the script, not one belonging to it).
+- Both OK: `expiryRange` 「有効期間は1〜{max}日にしてください。」 (the pattern of `nameLength`).
+- Not applied: B's 「早めに置き換えてください」 for `renewSoon` (nit, B accepts the current one; A: OK) — a short bold
+  label under 「あと3日で期限切れ」, so the noun phrase 「まもなく置き換えが必要」 stays.
+
 ## Groups with group admins (2026-12-02, #313)
 
 The 110 new keys (`groups.*`, `admin.groups.*`, the user list's groups dialog `admin.users.groups.*` and its action,
@@ -807,14 +819,3 @@ The 104 new keys (`auth.oidc.*`, `account.linked.*`, `admin.signin.*`, `settings
   `needsHttps` ドメイン名を使ったhttps://で始まるアドレス (R2), `signupOn` 新規登録可 (R2), `oidcHandoffInvalid`
   別のタブやブラウザ (R1), `providerDiscoveryFailed` オフにして保存 (R1); `linkedNotice` keeps でも (R1: the password
   still signs in too).
-## Access token expiry (2026-12-01, #328)
-
-Two new keys (`settings.tokens.expiringSoon`, `settings.tokens.renewSoon`) and one changed
-(`settings.tokens.form.expiryRange`, now with `{max}`), read by two native-Japanese teacher agents (A, B) with the
-screen described and the glossary. Applied (builder's decisions):
-
-- Agreed by both (nits): `expiringSoon` counter 件 instead of 個 (digital items in a list) and 「スクリプト内のトークン」
-  (the token written in the script, not one belonging to it).
-- Both OK: `expiryRange` 「有効期間は1〜{max}日にしてください。」 (the pattern of `nameLength`).
-- Not applied: B's 「早めに置き換えてください」 for `renewSoon` (nit, B accepts the current one; A: OK) — a short bold
-  label under 「あと3日で期限切れ」, so the noun phrase 「まもなく置き換えが必要」 stays.

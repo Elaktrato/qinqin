@@ -774,6 +774,18 @@ decisions):
   weitere Korrektur.“ / „… stehen noch # weitere Korrekturen.“
 - `entry` (both OK): „{title}, {date}“.
 
+## Access token expiry (2026-12-01, #328)
+
+Two new keys (`settings.tokens.expiringSoon`, `settings.tokens.renewSoon`) and one changed
+(`settings.tokens.form.expiryRange`, now with `{max}`), read by two native-German teacher agents (R1, R2) with the
+screen described and the glossary. Applied (builder's decisions):
+
+- Agreed by both: `expiryRange` „Die Gültigkeitsdauer muss 1 bis {max} Tage betragen.“ (R1 should-fix, R2 nit:
+  „Gültigkeit … betragen“ pairs a non-amount with *betragen*).
+- Both OK: `expiringSoon` (Skript = program script here, not Schriften), `renewSoon` „Bald ersetzen“.
+- Not applied: a plural on `{max}` for a one-day maximum (both nits, English too) — an administrator capping tokens
+  at one day is not a realistic setting.
+
 ## Groups with group admins (2026-12-02, #313)
 
 The 110 new keys (`groups.*`, `admin.groups.*`, the user list's groups dialog `admin.users.groups.*` and its action,
@@ -815,14 +827,3 @@ and „Dienst“ the update service, so the sign-in providers are „Anmeldedien
 - One reviewer, applied: `unlinkOf` „Verknüpfung mit {provider} aufheben“ (R1, a screen reader label may be
   explicit), `providerDiscoveryFailed` „ließen sich nicht … abrufen. Prüf die URL …“ (R1), `deleteConfirm` „Es ist
   kein Konto damit verknüpft.“ (R2), `scopesHint` „angefordert“ (R2), `passwordNotSet` „eines“ (R2).
-## Access token expiry (2026-12-01, #328)
-
-Two new keys (`settings.tokens.expiringSoon`, `settings.tokens.renewSoon`) and one changed
-(`settings.tokens.form.expiryRange`, now with `{max}`), read by two native-German teacher agents (R1, R2) with the
-screen described and the glossary. Applied (builder's decisions):
-
-- Agreed by both: `expiryRange` „Die Gültigkeitsdauer muss 1 bis {max} Tage betragen.“ (R1 should-fix, R2 nit:
-  „Gültigkeit … betragen“ pairs a non-amount with *betragen*).
-- Both OK: `expiringSoon` (Skript = program script here, not Schriften), `renewSoon` „Bald ersetzen“.
-- Not applied: a plural on `{max}` for a one-day maximum (both nits, English too) — an administrator capping tokens
-  at one day is not a realistic setting.

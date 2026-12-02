@@ -264,8 +264,8 @@ type Preview struct {
 	SearchIndex          int `json:"searchIndex"`          // the indexed pieces of search own content (#308)
 	Passkeys             int `json:"passkeys"`             // #156
 	LinkedAccounts       int `json:"linkedAccounts"`       // #337
-	Groups               int `json:"groups"`               // group memberships and requests that end (#313)
 	OwnThemes            int `json:"ownThemes"`            // your themes (#311)
+	Groups               int `json:"groups"`               // group memberships and requests that end (#313)
 }
 
 // DeletionPreview counts what DeleteUser would remove, from the same
@@ -281,8 +281,8 @@ func DeletionPreview(ctx context.Context, sqlDB *sql.DB, id int64) (Preview, err
 	fields := map[string]*int{"workspaces": &p.Workspaces, "studyEvents": &p.StudyEvents, "keyedRows": &p.KeyedRows, "cards": &p.Cards,
 		"books": &p.Books, "journalEntries": &p.JournalEntries, "journalConversations": &p.JournalConversations, "journalPhotos": &p.JournalPhotos, "aiKeys": &p.AIKeys, "sessions": &p.Sessions,
 		"overlays": &p.Overlays, "sentences": &p.Sentences, "exampleReports": &p.ExampleReports, "pictureReports": &p.PictureReports, "accessTokens": &p.AccessTokens, "avatar": &p.Avatar, "aiAudio": &p.AIAudio,
-		"translationExercises": &p.TranslationExercises, "searchIndex": &p.SearchIndex, "passkeys": &p.Passkeys, "groups": &p.Groups,
-		"linkedAccounts": &p.LinkedAccounts, "ownThemes": &p.OwnThemes}
+		"translationExercises": &p.TranslationExercises, "searchIndex": &p.SearchIndex, "passkeys": &p.Passkeys, "ownThemes": &p.OwnThemes, "groups": &p.Groups,
+		"linkedAccounts": &p.LinkedAccounts}
 	for _, t := range userTables {
 		if t.PreviewKey == "" {
 			continue

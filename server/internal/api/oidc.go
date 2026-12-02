@@ -685,7 +685,11 @@ func (s *server) oidcSession(w http.ResponseWriter, r *http.Request, prov auth.O
 
 // newAccountHold is the hook of #321's approval queue: whether a new
 // account from source ("register", "oidc") waits for an administrator.
-// Until #321 lands it never holds.
+// Until #321 is wired here it never holds, and oidcSignUp refuses every
+// registration mode but open and invite (so an "approval" mode is refused
+// with oidc_not_linked, never an account). Wiring #321: in approval mode,
+// submit the request through auth.SubmitRegistration (with the provider's
+// subject kept for the link at approval) or keep refusing.
 func (s *server) newAccountHold(ctx context.Context, source string) (bool, error) {
 	return false, nil
 }
