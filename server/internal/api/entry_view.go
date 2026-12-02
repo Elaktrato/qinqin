@@ -37,6 +37,9 @@ type entryResponse struct {
 	// (pictureTargets, docs/contracts/images/): a client that answers
 	// pictures offline from the images packages asks the same ones (#274).
 	PictureTargets []string `json:"pictureTargets"`
+	// Corrections (#333) are the dictionary corrections applied to this
+	// answer (docs/contracts/corrections/): the page labels them.
+	Corrections []appliedCorrection `json:"corrections,omitempty"`
 }
 
 // formView is one written form of an entry: its text, its source flags
@@ -65,6 +68,10 @@ type senseGroup struct {
 	// Scope (#318): "group" or "personal" for a group or personal
 	// dictionary's sense (the page labels it); absent for a server one.
 	Scope string `json:"scope,omitempty"`
+	// Corrected (#333): "server" or "group" when an approved correction
+	// changed or added this sense, with its id; absent otherwise.
+	Corrected    string `json:"corrected,omitempty"`
+	CorrectionID int64  `json:"correctionId,omitempty"`
 }
 
 // searchGloss is the first gloss of one dictionary for a search hit.

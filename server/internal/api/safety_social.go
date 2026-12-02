@@ -59,6 +59,12 @@ var socialRoutes = map[string]string{
 	"GET /api/entries/{id}/shared-notes":  "list: each note's author, also of an anonymous note (noteReach)",
 	"POST /api/entries/{id}/shared-notes": "the audience: none is reached here; each reader's list checks the author",
 	"PUT /api/shared-notes/{id}/vote":     "the note's author (noteReach)",
+	// Dictionary corrections (#333): a suggestion reaches only the scope's reviewers.
+	"POST /api/entries/{id}/corrections":                        "the scope's reviewers: none is reached here; each queue checks the author",
+	"GET /api/admin/corrections":                                "list: each suggestion's author (blockedPeers)",
+	"POST /api/admin/corrections/{id}/decision":                 "the suggestion's author (approve, reject); reverting ends contact, also across a block",
+	"GET /api/groups/{id}/corrections":                          "list: each suggestion's author (blockedPeers)",
+	"POST /api/groups/{id}/corrections/{correctionId}/decision": "the suggestion's author (approve, reject); reverting ends contact, also across a block",
 }
 
 // socialSegments are the path segments that make a route social: one whose
@@ -87,6 +93,11 @@ var notSocial = map[string]string{
 	// The shared library (#322).
 	"GET /api/library/books/{id}/share":    "the caller's own book's groups; reaches nobody",
 	"DELETE /api/library/books/{id}/share": "ending a share ends contact, also across a block",
+	// Dictionary corrections (#333).
+	"GET /api/corrections/mine":               "the caller's own suggestions; the reviewer is never named",
+	"DELETE /api/corrections/{id}":            "withdrawing one's own suggestion reaches nobody",
+	"GET /api/admin/corrections/export":       "the approved corrections without any person named",
+	"GET /api/groups/{id}/corrections/export": "the group's approved corrections without any person named",
 }
 
 // undeclaredSocialRoutes is the rule of TestEverySocialRouteIsDeclared:

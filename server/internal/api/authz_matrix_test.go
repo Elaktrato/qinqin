@@ -160,6 +160,7 @@ func newAuthzWorld(t *testing.T) *authzWorld {
 	w.seedJournalShares(t)
 	w.seedLibraryShares(t)
 	w.seedSharedNotes(t)
+	w.seedCorrections(t)
 	w.seedDictionaries(t)
 	mint := func(user int64, scope string) string {
 		tok, _, err := auth.CreateToken(context.Background(), sqlDB, user, auth.TokenRequest{Name: "walk", Scope: scope, ExpiresInDays: 30})
@@ -509,6 +510,19 @@ func (w *authzWorld) seedSharedNotes(t *testing.T) {
 	w.set("noteB", id)
 }
 
+// seedCorrections (#333): bob's waiting suggestion for his group grpB,
+// which alice is not in.
+func (w *authzWorld) seedCorrections(t *testing.T) {
+	t.Helper()
+	res, err := w.db.Exec(`INSERT INTO dictionary_corrections (entry_id, group_id, user_id, kind, patch, reason, license, created_at)
+		VALUES (1, ?, ?, 'example', '{"example":{"text":"bob","translation":""}}', 'bob', 'CC BY 4.0', 't')`, w.ids["grpB"], w.bobID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	id, _ := res.LastInsertId()
+	w.set("corrB", id)
+}
+
 func (w *authzWorld) multipart(t *testing.T, path, token string, fields map[string]string, file, name string, data []byte) *http.Response {
 	t.Helper()
 	var body bytes.Buffer
@@ -700,6 +714,12 @@ var authzProbes = map[string][]authzProbe{
 	"GET /api/library/books/{id}/shared-highlights": {{path: "/api/library/books/{book}/shared-highlights"}},
 	"PUT /api/library/books/{id}/shared-highlights": {{path: "/api/library/books/{book}/shared-highlights", body: `{"show":true}`}},
 	"DELETE /api/groups/{id}/shared-books/{bookId}": {{path: "/api/groups/{grpB}/shared-books/{book}"}, {path: "/api/groups/{grpC}/shared-books/{book}", want: 403}},
+	// Dictionary corrections (#333): bob's suggestion and group are none of alice's.
+	"DELETE /api/corrections/{id}":            {{path: "/api/corrections/{corrB}"}},
+	"GET /api/groups/{id}/corrections":        {{path: "/api/groups/{grpB}/corrections"}, {path: "/api/groups/{grpC}/corrections", want: 403}},
+	"GET /api/groups/{id}/corrections/export": {{path: "/api/groups/{grpB}/corrections/export"}, {path: "/api/groups/{grpC}/corrections/export", want: 403}},
+	"POST /api/groups/{id}/corrections/{correctionId}/decision": {{path: "/api/groups/{grpB}/corrections/{corrB}/decision", body: `{"action":"reject"}`},
+		{path: "/api/groups/{grpC}/corrections/{corrB}/decision", body: `{"action":"reject"}`, want: 403}},
 	// Shared notes (#332): bob's group note is none of alice's.
 	"PUT /api/shared-notes/{id}":      {{path: "/api/shared-notes/{noteB}", body: `{"text":"x","language":"en"}`}},
 	"DELETE /api/shared-notes/{id}":   {{path: "/api/shared-notes/{noteB}"}},

@@ -68,10 +68,10 @@ type Input struct {
 // suggested value; Allow, when set, is asked about the author (#329's
 // block check): false answers ErrNotFound.
 type Decision struct {
-	Action string `json:"action"`
-	Patch  *Patch `json:"patch"`
-	Note   string `json:"note"`
-	Allow  func(author int64) bool
+	Action string                  `json:"action"`
+	Patch  *Patch                  `json:"patch"`
+	Note   string                  `json:"note"`
+	Allow  func(author int64) bool `json:"-"`
 }
 
 // EntryRef names the corrected entry.
