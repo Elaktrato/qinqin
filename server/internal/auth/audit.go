@@ -38,6 +38,9 @@ var auditKeys = map[string]bool{
 	// skipped, a failure's kind code; whether a server backup held the
 	// database. Never a URL or a token.
 	"provider": true, "backupSkipped": true, "reason": true, "db": true,
+	// Groups (#313): the group's id (never its name, which is user text);
+	// a role change's new role goes in "to", a removal's member count in "count".
+	"groupId": true,
 }
 
 // maxAuditValue caps a string detail value (in bytes).
