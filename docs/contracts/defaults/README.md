@@ -6,7 +6,7 @@ administrator sets the **server profile**; a server administrator or a group adm
 **A default never overwrites a choice the user made.** Builds on user groups (`groups/`, #313: the join order) and
 lives beside the permissions per group (`group-permissions/`, #319). Server: `server/internal/defaults`
 (profile, precedence, plan, store, apply), `server/internal/api/handlers_defaults.go`; migration 087. Web:
-`apps/web/src/lib/defaults/`.
+`apps/web/src/lib/groups/defaults/`.
 
 Files: `profile.json` (the profile and its checks; Go and web), `precedence.json` (the effective default; Go and
 web), `apply.json` (what applying writes; Go).

@@ -1,7 +1,7 @@
 {
  "version": 1,
  "rule": "defaults/profile",
- "note": "Parsing a default profile (#314) as the server stores it (PUT of a server or group profile) and the web editor checks it. ok: the profile is accepted and expect is its normal form (absent members left out, an empty list or map is absent, a workspace name is trimmed, features and settings keys sorted). Not ok: error is the code of the first problem found. Go: server/internal/defaults/profile_test.go; web: apps/web/src/lib/defaults/profile.test.ts.",
+ "note": "Parsing a default profile (#314) as the server stores it (PUT of a server or group profile) and the web editor checks it. ok: the profile is accepted and expect is its normal form (absent members left out, an empty list or map is absent, a workspace name is trimmed, features and settings keys sorted). Not ok: error is the code of the first problem found. Go: server/internal/defaults/contract_test.go; web: apps/web/src/lib/groups/defaults/profile.test.ts.",
  "cases": [
   {"name": "the empty profile", "raw": {"version": 1}, "ok": true, "expect": {"version": 1}},
   {"name": "every member",

@@ -1,7 +1,7 @@
 {
  "version": 1,
  "rule": "defaults/precedence",
- "note": "The effective default of a user (#314): profiles in precedence order (the user's groups in the order joined, then the server profile; profiles are in normal form, profile.json). Per member the first profile that has it wins: interfaceLanguage, appearance (one unit), each feature, and per workspace (matched by language and name) each settings key, studySetup and goal; decks are a union in order (first occurrence kept). A workspace stands where its first profile puts it. The user's own values beat every profile and are not part of this rule (apply.json). Go: server/internal/defaults/merge_test.go; web: apps/web/src/lib/defaults/profile.test.ts.",
+ "note": "The effective default of a user (#314): profiles in precedence order (the user's groups in the order joined, then the server profile; profiles are in normal form, profile.json). Per member the first profile that has it wins: interfaceLanguage, appearance (one unit), each feature, and per workspace (matched by language and name) each settings key, studySetup and goal; decks are a union in order (first occurrence kept). A workspace stands where its first profile puts it. The user's own values beat every profile and are not part of this rule (apply.json). Go: server/internal/defaults/contract_test.go; web: apps/web/src/lib/groups/defaults/profile.test.ts.",
  "cases": [
   {"name": "no profile", "profiles": [], "expect": {"version": 1}},
   {"name": "the server alone", "profiles": [{"version": 1, "interfaceLanguage": "de"}], "expect": {"version": 1, "interfaceLanguage": "de"}},

@@ -24,7 +24,7 @@
 	import BulkActionsDialog from './BulkActionsDialog.svelte';
 	import { doneText } from './bulkView';
 	import GroupPermissionsAdmin from './GroupPermissionsAdmin.svelte';
-	import DefaultsEditor from '$lib/defaults/DefaultsEditor.svelte';
+	import DefaultsEditor from '$lib/groups/defaults/DefaultsEditor.svelte';
 	import ReauthFields from './ReauthFields.svelte';
 	import { reauthBody, reauthError, reauthFocus, reauthNeedsCode, reauthReady, type Reauth } from './reauth';
 

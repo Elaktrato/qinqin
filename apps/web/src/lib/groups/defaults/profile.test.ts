@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import profileFixture from '../../../../../docs/contracts/defaults/profile.json';
-import precedenceFixture from '../../../../../docs/contracts/defaults/precedence.json';
+import profileFixture from '../../../../../../docs/contracts/defaults/profile.json';
+import precedenceFixture from '../../../../../../docs/contracts/defaults/precedence.json';
 import { mergeProfiles, parseProfile, type Profile } from './profile';
 
 // Replays docs/contracts/defaults/profile.json and precedence.json (#314).

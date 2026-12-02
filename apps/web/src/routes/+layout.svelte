@@ -201,7 +201,7 @@
 		void loadShellWorkspaces().then(() => {
 			if (!current.alive || !current.workspaces.loaded) return;
 			// Loaded on demand: the add-to-deck plan stays out of the first page's bundle.
-			void import('$lib/defaults/sessionDecks').then((m) => m.copyDefaultDecks(current)).catch(() => undefined);
+			void import('$lib/groups/defaults/sessionDecks').then((m) => m.copyDefaultDecks(current)).catch(() => undefined);
 		});
 	});
 

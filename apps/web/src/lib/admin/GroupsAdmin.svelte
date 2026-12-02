@@ -8,7 +8,7 @@
 	import { Button, Chip, Field, Section } from '$lib/ui';
 	import GroupAdminDetail from './GroupAdminDetail.svelte';
 	import PermissionDefaults from './PermissionDefaults.svelte';
-	import DefaultsEditor from '$lib/defaults/DefaultsEditor.svelte';
+	import DefaultsEditor from '$lib/groups/defaults/DefaultsEditor.svelte';
 
 	let groups = $state<AdminGroup[]>([]);
 	let loaded = $state(false);
