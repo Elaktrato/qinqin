@@ -366,3 +366,14 @@ func (s *Store) PruneMine(ctx context.Context, viewer int64, keep func(owner int
 	}
 	return nil
 }
+
+// OwnerOf is the owner of the original book id (ErrNotFound for a linked
+// copy or no book); the API checks reach before Open.
+func (s *Store) OwnerOf(ctx context.Context, id int64) (int64, error) {
+	var owner int64
+	err := s.DB.QueryRowContext(ctx, `SELECT user_id FROM library_books WHERE id = ? AND source <> ?`, id, library.SourceShared).Scan(&owner)
+	if errors.Is(err, sql.ErrNoRows) {
+		return 0, ErrNotFound
+	}
+	return owner, err
+}

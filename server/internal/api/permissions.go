@@ -79,6 +79,15 @@ var gatedRoutes = map[string]permissions.Key{
 	"GET /api/journal/shared/notices":                      permissions.ShareJournal,
 	"POST /api/journal/shared/notices/seen":                permissions.ShareJournal,
 
+	// The shared reading library (#322): every route but the group admin's removal.
+	"GET /api/library/books/{id}/share":             permissions.ShareTexts,
+	"PUT /api/library/books/{id}/share":             permissions.ShareTexts,
+	"DELETE /api/library/books/{id}/share":          permissions.ShareTexts,
+	"GET /api/library/shared":                       permissions.ShareTexts,
+	"POST /api/library/shared/{id}/open":            permissions.ShareTexts,
+	"GET /api/library/books/{id}/shared-highlights": permissions.ShareTexts,
+	"PUT /api/library/books/{id}/shared-highlights": permissions.ShareTexts,
+
 	"PUT /api/me/interface-language": permissions.ChangeLanguage,
 
 	// Your themes (#311): making or importing one; listing, exporting and deleting stay free.

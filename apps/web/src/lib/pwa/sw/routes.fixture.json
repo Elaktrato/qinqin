@@ -156,6 +156,10 @@
 		"access": "group-admin"
 	},
 	{
+		"pattern": "DELETE /api/groups/{id}/shared-books/{bookId}",
+		"access": "group-admin"
+	},
+	{
 		"pattern": "DELETE /api/journal/conversations/{id}",
 		"access": "user"
 	},
@@ -185,6 +189,10 @@
 	},
 	{
 		"pattern": "DELETE /api/library/books/{id}/highlights/{hid}",
+		"access": "user"
+	},
+	{
+		"pattern": "DELETE /api/library/books/{id}/share",
 		"access": "user"
 	},
 	{
@@ -704,7 +712,19 @@
 		"access": "user"
 	},
 	{
+		"pattern": "GET /api/library/books/{id}/share",
+		"access": "user"
+	},
+	{
+		"pattern": "GET /api/library/books/{id}/shared-highlights",
+		"access": "user"
+	},
+	{
 		"pattern": "GET /api/library/graded",
+		"access": "user"
+	},
+	{
+		"pattern": "GET /api/library/shared",
 		"access": "user"
 	},
 	{
@@ -1396,6 +1416,10 @@
 		"access": "user"
 	},
 	{
+		"pattern": "POST /api/library/shared/{id}/open",
+		"access": "user"
+	},
+	{
 		"pattern": "POST /api/library/sources/{source}/import",
 		"access": "user"
 	},
@@ -1597,6 +1621,14 @@
 	},
 	{
 		"pattern": "PUT /api/library/books/{id}/position",
+		"access": "user"
+	},
+	{
+		"pattern": "PUT /api/library/books/{id}/share",
+		"access": "user"
+	},
+	{
+		"pattern": "PUT /api/library/books/{id}/shared-highlights",
 		"access": "user"
 	},
 	{

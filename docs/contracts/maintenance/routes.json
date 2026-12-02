@@ -158,6 +158,10 @@
 			"class": "write"
 		},
 		{
+			"pattern": "DELETE /api/groups/{id}/shared-books/{bookId}",
+			"class": "write"
+		},
+		{
 			"pattern": "DELETE /api/journal/conversations/{id}",
 			"class": "write"
 		},
@@ -187,6 +191,10 @@
 		},
 		{
 			"pattern": "DELETE /api/library/books/{id}/highlights/{hid}",
+			"class": "write"
+		},
+		{
+			"pattern": "DELETE /api/library/books/{id}/share",
 			"class": "write"
 		},
 		{
@@ -706,7 +714,19 @@
 			"class": "read"
 		},
 		{
+			"pattern": "GET /api/library/books/{id}/share",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/library/books/{id}/shared-highlights",
+			"class": "read"
+		},
+		{
 			"pattern": "GET /api/library/graded",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/library/shared",
 			"class": "read"
 		},
 		{
@@ -1398,6 +1418,10 @@
 			"class": "read"
 		},
 		{
+			"pattern": "POST /api/library/shared/{id}/open",
+			"class": "write"
+		},
+		{
 			"pattern": "POST /api/library/sources/{source}/import",
 			"class": "write"
 		},
@@ -1599,6 +1623,14 @@
 		},
 		{
 			"pattern": "PUT /api/library/books/{id}/position",
+			"class": "write"
+		},
+		{
+			"pattern": "PUT /api/library/books/{id}/share",
+			"class": "write"
+		},
+		{
+			"pattern": "PUT /api/library/books/{id}/shared-highlights",
 			"class": "write"
 		},
 		{
