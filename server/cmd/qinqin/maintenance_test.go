@@ -44,7 +44,7 @@ func TestMaintenanceCommandOnStatusOff(t *testing.T) {
 	if err != nil || !strings.Contains(out, "off") {
 		t.Fatalf("off: %v %q", err, out)
 	}
-	sqlDB, err := db.Open(filepath.Join(dir, "qinqin.db"))
+	sqlDB, err := db.OpenReadOnly(filepath.Join(dir, "qinqin.db"))
 	if err != nil {
 		t.Fatal(err)
 	}
