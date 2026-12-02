@@ -97,6 +97,8 @@ A message to everyone or to groups (#320): planned maintenance, a new course, a 
 
 What members of a group may do (#319). Four permissions exist today: **Upload books and texts** (your own files, pasted text, subtitles or a web page; books from the built-in sources stay available), **AI features with your own key**, **Change the interface language** and **Change the theme** (light or dark mode, themes and accents; the reading and accessibility settings in Appearance always stay free).
 
+**Share decks** (#142) is one more: publishing your own flashcard decks for others ([Shared decks](Flashcards-decks-limits-vacation#shared-decks)). Importing shared decks stays free.
+
 - **Default permissions** (Admin → Groups, below the list): what people may do when no group decides, that is people in no group and groups set to "Server default". Everything is allowed out of the box, as before.
 - **A group's permissions** (Manage → Permissions): per permission **Server default**, **Allow** or **Deny**. A person in several groups gets a permission if any of their groups allows it, **unless one of them denies it**: a deny always wins. Invitations not yet accepted do not count.
 - **Group admins can only narrow**: on the group's page they turn a permission off for their group (a deny for its members, themselves included); they can never turn on what you do not give. Their narrowing shows as "Turned off by a group admin" in your view, and **Turn back on** lifts it.
