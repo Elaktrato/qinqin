@@ -688,7 +688,7 @@ teacher agents (R1, R2) with both screens described and the glossary. Both: the 
 
 ## Groups with group admins (2026-12-02, #313)
 
-The 111 new keys (`groups.*`, `admin.groups.*`, the user list's groups dialog `admin.users.groups.*` and its action,
+The 110 new keys (`groups.*`, `admin.groups.*`, the user list's groups dialog `admin.users.groups.*` and its action,
 `admin.delete.preview.groups`, `settings.admin.groups`, `settings.account.groups.*`, `apiError.groupNameTaken`,
 `apiError.groupLocked`, `apiError.lastGroupAdmin`), read by two native-Japanese teacher agents (R1, R2, `claude -p
 --effort high`, no tools) with the screens described and the glossary. The draft's `apiError.lastGroupAdmin` used

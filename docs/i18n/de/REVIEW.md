@@ -697,7 +697,7 @@ the old string; „Gib … ein“ names the action in both forms, where R2 kept 
 
 ## Groups with group admins (2026-12-02, #313)
 
-The 111 new keys (`groups.*`, `admin.groups.*`, the user list's groups dialog `admin.users.groups.*` and its action,
+The 110 new keys (`groups.*`, `admin.groups.*`, the user list's groups dialog `admin.users.groups.*` and its action,
 `admin.delete.preview.groups`, `settings.admin.groups`, `settings.account.groups.*`, `apiError.groupNameTaken`,
 `apiError.groupLocked`, `apiError.lastGroupAdmin`), read by two native-German teacher agents (R1, R2, `claude -p
 --effort high`, no tools) with the screens described and the glossary. Applied (builder's decisions):
