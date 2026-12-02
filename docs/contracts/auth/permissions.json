@@ -50,6 +50,12 @@
 			"owner": "object"
 		},
 		{
+			"pattern": "DELETE /api/admin/announcements/{id}",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
 			"pattern": "DELETE /api/admin/dictionaries/{id}",
 			"access": "admin",
 			"token": null,
@@ -168,6 +174,12 @@
 			"access": "user",
 			"token": null,
 			"owner": "workspace"
+		},
+		{
+			"pattern": "DELETE /api/groups/{id}/announcements/{announcementId}",
+			"access": "group-admin",
+			"token": null,
+			"owner": "group"
 		},
 		{
 			"pattern": "DELETE /api/groups/{id}/invites/{inviteId}",
@@ -300,6 +312,12 @@
 			"access": "user",
 			"token": null,
 			"owner": "self"
+		},
+		{
+			"pattern": "GET /api/admin/announcements",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
 		},
 		{
 			"pattern": "GET /api/admin/audit",
@@ -438,6 +456,18 @@
 			"access": "user",
 			"token": null,
 			"owner": "self"
+		},
+		{
+			"pattern": "GET /api/announcements",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
+			"pattern": "GET /api/announcements/public",
+			"access": "public",
+			"token": null,
+			"owner": "server"
 		},
 		{
 			"pattern": "GET /api/audio-packs",
@@ -674,6 +704,12 @@
 		{
 			"pattern": "GET /api/groups/{id}",
 			"access": "user",
+			"token": null,
+			"owner": "group"
+		},
+		{
+			"pattern": "GET /api/groups/{id}/announcements",
+			"access": "group-admin",
 			"token": null,
 			"owner": "group"
 		},
@@ -1146,6 +1182,12 @@
 			"owner": "object"
 		},
 		{
+			"pattern": "PATCH /api/admin/announcements/{id}",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
 			"pattern": "PATCH /api/admin/groups/{id}",
 			"access": "admin",
 			"token": null,
@@ -1177,6 +1219,12 @@
 		},
 		{
 			"pattern": "PATCH /api/groups/{id}",
+			"access": "group-admin",
+			"token": null,
+			"owner": "group"
+		},
+		{
+			"pattern": "PATCH /api/groups/{id}/announcements/{announcementId}",
 			"access": "group-admin",
 			"token": null,
 			"owner": "group"
@@ -1315,6 +1363,12 @@
 			"access": "user",
 			"token": null,
 			"owner": "workspace"
+		},
+		{
+			"pattern": "POST /api/admin/announcements",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
 		},
 		{
 			"pattern": "POST /api/admin/backup",
@@ -1465,6 +1519,12 @@
 			"access": "user",
 			"token": null,
 			"owner": "self"
+		},
+		{
+			"pattern": "POST /api/announcements/{id}/dismiss",
+			"access": "user",
+			"token": null,
+			"owner": "object"
 		},
 		{
 			"pattern": "POST /api/audio/resolve",
@@ -1650,6 +1710,12 @@
 		{
 			"pattern": "POST /api/groups/{id}/accept",
 			"access": "user",
+			"token": null,
+			"owner": "group"
+		},
+		{
+			"pattern": "POST /api/groups/{id}/announcements",
+			"access": "group-admin",
 			"token": null,
 			"owner": "group"
 		},
