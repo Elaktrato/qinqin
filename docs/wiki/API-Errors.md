@@ -11,6 +11,9 @@ Every error body is JSON `{"error": code, "message": "English sentence"}`. Branc
 | `bad_credentials` | 401 | Wrong username or password at sign-in (anonymous step, not a lost session). |
 | `forbidden` | 403 | The route needs an administrator, or (on a group's group-admin routes, #313) a group admin of that group; a plain member of the group gets it, anyone outside the group gets not_found. |
 | `registration_closed` | 403 | Registration is closed: only an administrator creates accounts (the instance already has users and the mode is closed). |
+| `account_pending` | 403 | Sign-in with the right password of a sign-up that waits for an administrator's approval (#321, registrations.json): no session. Only after the right password; a wrong one is bad_credentials. |
+| `queue_full` | 503 | Registration in the approval mode: 200 sign-ups already wait for approval (#321). Try again later. |
+| `invalid_message` | 422 | An administrator's message in a registration decision is longer than 500 characters or has control characters other than line breaks and tabs (#321). |
 | `invite_invalid` | 403 | The invite link is unknown, expired, used up or revoked (one code and one body for all four, so a guesser learns nothing). |
 | `email_required` | 422 | The email policy is required and no address was sent. |
 | `email_disabled` | 422 | The email policy is off and an address was sent. |

@@ -422,6 +422,10 @@ func (s *server) routes() []route {
 		{"POST /api/admin/invites", s.handleCreateInvite, accAdmin, nil, noTok, ownAdmin},
 		{"GET /api/admin/invites", s.handleListInvites, accAdmin, nil, noTok, ownAdmin},
 		{"DELETE /api/admin/invites/{id}", s.handleRevokeInvite, accAdmin, nil, noTok, ownAdmin},
+		// The registration approval queue (#321).
+		{"GET /api/admin/registrations", s.handleListRegistrations, accAdmin, nil, noTok, ownAdmin},
+		{"POST /api/admin/registrations/{id}/approve", s.handleApproveRegistration, accAdmin, nil, noTok, ownAdmin},
+		{"POST /api/admin/registrations/{id}/deny", s.handleDenyRegistration, accAdmin, nil, noTok, ownAdmin},
 		// User groups (#313, docs/contracts/groups/): the caller's own groups,
 		// the group admins' routes and the server admin's.
 		{"GET /api/groups", s.handleListMyGroups, accUser, nil, noTok, ownSelf},

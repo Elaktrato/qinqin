@@ -67,7 +67,8 @@ func mkInvite(t *testing.T, sqlDB *sql.DB, maxUses int) string {
 	t.Helper()
 	var admin int64
 	sqlDB.QueryRow(`SELECT id FROM users ORDER BY id LIMIT 1`).Scan(&admin)
-	_, tok, err := auth.CreateInvite(context.Background(), sqlDB, admin, maxUses, nil, "")
+	days := 7
+	_, tok, err := auth.CreateInvite(context.Background(), sqlDB, admin, maxUses, &days, "")
 	if err != nil {
 		t.Fatal(err)
 	}

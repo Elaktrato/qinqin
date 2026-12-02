@@ -77,7 +77,7 @@ const (
 )
 
 // sentAt is one send for the hourly cap; anon marks mails an unauthenticated
-// request can trigger (reset links, sign-in codes).
+// request can trigger (reset links, sign-in codes, the sign-ups waiting notice).
 type sentAt struct {
 	t    time.Time
 	anon bool
@@ -148,7 +148,9 @@ func (s *Service) accountSetting(ctx context.Context, userID int64) string {
 	return setting
 }
 
-func anonymousKind(k Kind) bool { return k == KindReset || k == KindLoginCode }
+func anonymousKind(k Kind) bool {
+	return k == KindReset || k == KindLoginCode || k == KindRegistrationWaiting
+}
 
 // underCap reports whether another mail may go out within the global hourly
 // cap, and records it. Mails an anonymous request can trigger may use only

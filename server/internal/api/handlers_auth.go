@@ -21,6 +21,10 @@ type credentials struct {
 	DeviceName string  `json:"deviceName"` // login only; a client's own label for the session
 	Email      *string `json:"email"`      // register only
 	Invite     string  `json:"invite"`     // register only: the token from an invite link
+	// Website is a honeypot (register only, #321): the form hides it from
+	// people, so a filled one is a bot. It answers like a queued sign-up and
+	// stores nothing.
+	Website string `json:"website"`
 }
 
 // handleRegister creates a user (registration spec section 2). Order: the
@@ -28,7 +32,9 @@ type credentials struct {
 // everyone else, the legacy admin path (a valid unrestricted admin creates
 // a non-admin with the given password), then the instance mode: closed refuses,
 // invite needs a valid invite, open takes anyone (an invite supplied in
-// either mode is spent and must be valid). Registering never makes an
+// either mode is spent and must be valid), approval queues the sign-up for an
+// administrator (#321: 202 pending, no account until approved; a server
+// admin's invite skips the queue, a group admin's is spent and queued). Registering never makes an
 // administrator: serve bootstraps the first one before the port opens, or
 // the operator creates it with `qinqin adduser --admin` (#211); an empty
 // instance is closed whatever its stored mode. Every password hash runs behind
@@ -97,7 +103,18 @@ func (s *server) handleRegister(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusForbidden, "invite_invalid", inviteInvalidMessage)
 		return
 	}
-	if useInvite {
+	queue := !isAdmin && set.Registration == "approval"
+	if queue && useInvite {
+		q, err := auth.InviteQueues(r.Context(), s.db, req.Invite)
+		if errors.Is(err, auth.ErrInviteInvalid) {
+			writeError(w, http.StatusForbidden, "invite_invalid", inviteInvalidMessage)
+			return
+		} else if err != nil {
+			internal()
+			return
+		}
+		queue = q
+	} else if useInvite {
 		if _, err := auth.CheckInvite(r.Context(), s.db, req.Invite); errors.Is(err, auth.ErrInviteInvalid) {
 			writeError(w, http.StatusForbidden, "invite_invalid", inviteInvalidMessage)
 			return
@@ -130,6 +147,10 @@ func (s *server) handleRegister(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if !isAdmin && !s.applyEmailFormat(w, r, set.EmailPolicy, req.Email, &nu) {
+		return
+	}
+	if queue {
+		s.queueRegistration(w, r, req, nu)
 		return
 	}
 	var u model.User
@@ -182,6 +203,7 @@ func (s *server) handleRegister(w http.ResponseWriter, r *http.Request) {
 const (
 	registrationClosedMessage = "Registration is closed. Ask an administrator for an invite link or an account."
 	inviteInvalidMessage      = "This invite link is no longer valid."
+	accountPendingMessage     = "Your sign-up is waiting for an administrator's approval."
 )
 
 // applyEmailFormat validates the request's email against the policy and
@@ -299,6 +321,11 @@ func (s *server) handleLogin(w http.ResponseWriter, r *http.Request) {
 		l.pair.Succeed(pair, s.now())
 		refund()
 		writeError(w, http.StatusForbidden, "account_disabled", "This account has been disabled. Ask an administrator.")
+	case errors.Is(err, auth.ErrAccountPending):
+		// The right password of a waiting sign-up (#321): told, no session.
+		l.pair.Succeed(pair, s.now())
+		refund()
+		writeError(w, http.StatusForbidden, "account_pending", accountPendingMessage)
 	case errors.Is(err, errMailUnavailable):
 		l.pair.Succeed(pair, s.now()) // the password was right
 		refund()

@@ -28,7 +28,7 @@ func userPatchNeedsReauth(targetAdmin, self bool, p userPatchChange) bool {
 	return false
 }
 
-var registrationRank = map[string]int{"closed": 0, "invite": 1, "open": 2}
+var registrationRank = map[string]int{"closed": 0, "invite": 1, "approval": 2, "open": 3}
 var emailPolicyRank = map[string]int{"off": 0, "optional": 1, "required": 2}
 
 // settingsPatchNeedsReauth: a change that lowers a protection (two-step
