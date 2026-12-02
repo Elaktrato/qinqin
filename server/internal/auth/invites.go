@@ -290,9 +290,22 @@ func RegisterWithInvite(ctx context.Context, sqlDB *sql.DB, token string, nu New
 		return model.User{}, fmt.Errorf("begin invite registration: %w", err)
 	}
 	defer tx.Rollback()
+	u, err := registerWithInviteTx(ctx, tx, token, nu)
+	if err != nil {
+		return model.User{}, err
+	}
+	if err := tx.Commit(); err != nil {
+		return model.User{}, fmt.Errorf("commit invite registration: %w", err)
+	}
+	return u, nil
+}
+
+// registerWithInviteTx is RegisterWithInvite inside the caller's
+// transaction (a provider sign-up adds its link in the same one, #337).
+func registerWithInviteTx(ctx context.Context, tx *sql.Tx, token string, nu NewUser) (model.User, error) {
 	var uses int
 	var group sql.NullInt64
-	err = tx.QueryRowContext(ctx, `
+	err := tx.QueryRowContext(ctx, `
 		UPDATE invites AS i SET uses = uses + 1 WHERE i.token_hash = ?1 AND `+inviteLive+` AND `+inviteMakesAccounts+`
 		RETURNING uses, group_id`, hashToken(token), now()).Scan(&uses, &group)
 	if errors.Is(err, sql.ErrNoRows) {
@@ -316,9 +329,6 @@ func RegisterWithInvite(ctx context.Context, sqlDB *sql.DB, token string, nu New
 			Detail: map[string]any{"groupId": group.Int64}}); err != nil {
 			return model.User{}, err
 		}
-	}
-	if err := tx.Commit(); err != nil {
-		return model.User{}, fmt.Errorf("commit invite registration: %w", err)
 	}
 	return u, nil
 }

@@ -19,6 +19,11 @@ func VerifyUserPassword(ctx context.Context, sqlDB *sql.DB, userID int64, passwo
 	if err != nil {
 		return false, fmt.Errorf("select hash: %w", err)
 	}
+	if hash == "" {
+		// No password (an account made through a sign-in provider, #337).
+		verifyPassword(dummyHash(), password)
+		return false, nil
+	}
 	return verifyPassword(hash, password), nil
 }
 

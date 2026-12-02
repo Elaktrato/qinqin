@@ -66,8 +66,10 @@ var seedSQL = map[string][]string{
 	"mfa_recovery_codes": {`INSERT INTO mfa_recovery_codes (user_id, code_hash) VALUES (?1, 'rc' || ?1)`},
 	"passkeys":           {`INSERT INTO passkeys (user_id, credential_id, public_key, name, created_at) VALUES (?1, randomblob(16), x'a5', 'k', 't')`},
 	"passkey_handles":    {`INSERT INTO passkey_handles (user_id, handle, created_at) VALUES (?1, randomblob(32), 't')`},
-	"auth_challenges":    {`INSERT INTO auth_challenges (token_hash, kind, user_id, expires_at, created_at) VALUES ('ch' || ?1, 'mfa', ?1, 't', 't')`},
-	"invites":            {`INSERT INTO invites (token_hash, max_uses, created_by, created_at) VALUES ('ih' || ?1, 1, ?1, 't')`},
+	"oidc_links": {`INSERT OR IGNORE INTO oidc_providers (id, slug, name, issuer, client_id, created_at, updated_at) VALUES (900, 'seed', 'Seed', 'https://id.example.org', 'c', 't', 't')`,
+		`INSERT INTO oidc_links (user_id, provider_id, subject, created_at) VALUES (?1, 900, 'sub-' || ?1, 't')`},
+	"auth_challenges": {`INSERT INTO auth_challenges (token_hash, kind, user_id, expires_at, created_at) VALUES ('ch' || ?1, 'mfa', ?1, 't', 't')`},
+	"invites":         {`INSERT INTO invites (token_hash, max_uses, created_by, created_at) VALUES ('ih' || ?1, 1, ?1, 't')`},
 	// #313: a group per seeded user (a group is server data and stays), and the membership.
 	"group_members": {`INSERT INTO user_groups (name, name_norm, created_at, updated_at) VALUES ('g' || ?1, 'g' || ?1, 't', 't')`,
 		`INSERT INTO group_members (group_id, user_id, role, status, join_seq, joined_at, created_at) VALUES ((SELECT id FROM user_groups WHERE name_norm = 'g' || ?1), ?1, 'group_admin', 'active', ?1, 't', 't')`},
@@ -190,7 +192,7 @@ func TestDeleteUserRemovesEverythingPersonal(t *testing.T) {
 	sqlDB.Exec(`UPDATE auth_settings SET updated_by = ?`, a)
 
 	prev, err := auth.DeletionPreview(ctx, sqlDB, a)
-	want := auth.Preview{Workspaces: 1, StudyEvents: 1, KeyedRows: 1, Cards: 1, Books: 1, JournalEntries: 1, JournalConversations: 1, JournalPhotos: 1, AIKeys: 1, Sessions: 1, Overlays: 1, Sentences: 1, ExampleReports: 1, PictureReports: 1, AccessTokens: 1, Avatar: 1, AIAudio: 1, TranslationExercises: 1, SearchIndex: 1, Passkeys: 1, Groups: 1}
+	want := auth.Preview{Workspaces: 1, StudyEvents: 1, KeyedRows: 1, Cards: 1, Books: 1, JournalEntries: 1, JournalConversations: 1, JournalPhotos: 1, AIKeys: 1, Sessions: 1, Overlays: 1, Sentences: 1, ExampleReports: 1, PictureReports: 1, AccessTokens: 1, Avatar: 1, AIAudio: 1, TranslationExercises: 1, SearchIndex: 1, Passkeys: 1, LinkedAccounts: 1, Groups: 1}
 	if err != nil || prev != want {
 		t.Fatalf("preview = %+v (%v), want %+v", prev, err, want)
 	}
