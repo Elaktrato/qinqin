@@ -586,12 +586,14 @@ type PackInfo struct {
 	Local bool
 }
 
-// Packs lists the installed packs in priority order (ord): the first pack
-// with data for a term is the one whose frequency ordering applies.
+// Packs lists the installed packs ctx's viewer may see (#318: the
+// server's, their own and their groups') in priority order (ord): the
+// first pack with data for a term is the one whose frequency ordering
+// applies.
 func (s Store) Packs(ctx context.Context) ([]PackInfo, error) {
 	rows, err := s.DB.QueryContext(ctx, `
 		SELECT id, pack_id, name, version, language, license, attribution, notice, ord, content_hash, local
-		FROM frequency_packs WHERE deleted_at IS NULL ORDER BY ord, id`)
+		FROM frequency_packs WHERE deleted_at IS NULL AND `+pack.VisibleCondition(ctx, "frequency_packs")+` ORDER BY ord, id`)
 	if err != nil {
 		return nil, err
 	}

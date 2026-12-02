@@ -137,12 +137,18 @@ func TestPersonalDictionaryIsOnlyItsOwners(t *testing.T) {
 	}
 
 	// The dictionary list labels it for cat and leaves it out for others.
+	if _, b := e.get(t, "/api/frequency-packs", e.cat); !strings.Contains(b, "fixture") {
+		t.Errorf("cat's frequency packs %s", b)
+	}
 	if _, b := e.get(t, "/api/dictionaries", e.cat); !strings.Contains(b, `"scope":"personal"`) {
 		t.Errorf("cat's list %s", b)
 	}
 	for _, tok := range []string{e.ann, e.admin, ""} {
 		if _, b := e.get(t, "/api/dictionaries", tok); strings.Contains(b, "personal") || strings.Contains(b, "fixture") {
 			t.Errorf("another caller's list %s", b)
+		}
+		if _, b := e.get(t, "/api/frequency-packs", tok); strings.Contains(b, "fixture") {
+			t.Errorf("another caller's frequency packs %s", b)
 		}
 	}
 	if _, b := e.get(t, "/api/account/dictionaries", e.cat); !strings.Contains(b, "Yomitan") {
