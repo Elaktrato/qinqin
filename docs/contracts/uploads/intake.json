@@ -17,6 +17,10 @@
   "malformed": {
    "status": 400,
    "code": "bad_request"
+  },
+  "quotaExceeded": {
+   "status": 413,
+   "code": "quota_exceeded"
   }
  },
  "rules": [
@@ -41,7 +45,8 @@
    "badType": {
     "status": 400,
     "code": "pack_invalid"
-   }
+   },
+   "quota": ""
   },
   {
    "name": "dictionary",
@@ -62,7 +67,8 @@
    "badType": {
     "status": 400,
     "code": "pack_invalid"
-   }
+   },
+   "quota": ""
   },
   {
    "name": "epub",
@@ -86,7 +92,8 @@
    "badType": {
     "status": 422,
     "code": "epub_unreadable"
-   }
+   },
+   "quota": "books"
   },
   {
    "name": "text",
@@ -114,7 +121,8 @@
    "badType": {
     "status": 415,
     "code": "import_unsupported"
-   }
+   },
+   "quota": "books"
   },
   {
    "name": "avatar",
@@ -137,7 +145,8 @@
    "badType": {
     "status": 415,
     "code": "unsupported_image"
-   }
+   },
+   "quota": "avatars"
   },
   {
    "name": "photo",
@@ -162,7 +171,8 @@
    "badType": {
     "status": 415,
     "code": "unsupported_image"
-   }
+   },
+   "quota": "journalPhotos"
   },
   {
    "name": "backup",
@@ -183,7 +193,8 @@
    "badType": {
     "status": 422,
     "code": "backup_invalid"
-   }
+   },
+   "quota": ""
   },
   {
    "name": "theme",
@@ -204,7 +215,8 @@
    "badType": {
     "status": 400,
     "code": "theme_invalid"
-   }
+   },
+   "quota": ""
   }
  ],
  "archives": {

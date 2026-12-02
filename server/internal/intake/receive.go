@@ -46,12 +46,20 @@ type Rule struct {
 	Idle     time.Duration
 	TooLarge Refusal
 	BadType  Refusal
+	// Quota is the storage category (#317, docs/contracts/storage/quotas.json)
+	// a stored upload adds to, checked against the user's quota after the
+	// file is read and before anything is stored; "" for uploads that are
+	// not a user's files (server content, a restore, a theme's rows).
+	Quota string
 }
 
 // Shared refusals (the contract's "shared" codes).
 var (
 	Timeout   = Refusal{http.StatusRequestTimeout, "upload_timeout", "The upload took too long. Try again on a faster connection."}
 	Malformed = Refusal{http.StatusBadRequest, "bad_request", "Malformed request body."}
+	// QuotaExceeded answers an upload over the user's storage quota (#317);
+	// the answer adds category, usedBytes and limitBytes.
+	QuotaExceeded = Refusal{http.StatusRequestEntityTooLarge, "quota_exceeded", "This upload does not fit your storage quota."}
 )
 
 // Error is a refused upload: Refusal says what to answer. A failure that

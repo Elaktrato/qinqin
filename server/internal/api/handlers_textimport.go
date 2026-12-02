@@ -81,6 +81,9 @@ func (s *server) handleImportText(w http.ResponseWriter, r *http.Request) {
 		writeUploadError(w, r, err)
 		return
 	}
+	if s.refuseOverQuota(w, r, u.ID, intake.TextImport, up.Size) {
+		return
+	}
 	workspaceID, ok := parseWorkspaceID(formField(up, r, "workspace"))
 	if !ok {
 		writeError(w, http.StatusBadRequest, "bad_request", "Form field \"workspace\" with a workspace id required.")

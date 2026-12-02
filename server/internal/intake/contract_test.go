@@ -27,6 +27,7 @@ type fxRule struct {
 	TotalSeconds int       `json:"totalSeconds"`
 	TooLarge     fxRefusal `json:"tooLarge"`
 	BadType      fxRefusal `json:"badType"`
+	Quota        string    `json:"quota"`
 }
 
 type fxLimits struct {
@@ -50,6 +51,7 @@ type fixture struct {
 		DisplayNameMaxBytes int       `json:"displayNameMaxBytes"`
 		Timeout             fxRefusal `json:"timeout"`
 		Malformed           fxRefusal `json:"malformed"`
+		QuotaExceeded       fxRefusal `json:"quotaExceeded"`
 	} `json:"shared"`
 	Rules    []fxRule `json:"rules"`
 	Archives struct {
@@ -99,7 +101,8 @@ func TestContractShared(t *testing.T) {
 		s.DisplayNameMaxBytes != MaxDisplayName {
 		t.Errorf("shared limits %+v", s)
 	}
-	if s.Timeout != (fxRefusal{Timeout.Status, Timeout.Code}) || s.Malformed != (fxRefusal{Malformed.Status, Malformed.Code}) {
+	if s.Timeout != (fxRefusal{Timeout.Status, Timeout.Code}) || s.Malformed != (fxRefusal{Malformed.Status, Malformed.Code}) ||
+		s.QuotaExceeded != (fxRefusal{QuotaExceeded.Status, QuotaExceeded.Code}) {
 		t.Errorf("shared refusals %+v %+v", s.Timeout, s.Malformed)
 	}
 }
@@ -123,7 +126,7 @@ func TestContractRules(t *testing.T) {
 		if r.Name != want.Name || r.Field != want.Field || r.Optional != want.Optional || r.MaxBytes != want.MaxBytes ||
 			!slices.Equal(r.Types, want.Types) || !slices.Equal(fields, want.Fields) || storage != want.Storage ||
 			r.Total != time.Duration(want.TotalSeconds)*time.Second || r.Idle != IdleWindow ||
-			(fxRefusal{r.TooLarge.Status, r.TooLarge.Code}) != want.TooLarge || (fxRefusal{r.BadType.Status, r.BadType.Code}) != want.BadType {
+			(fxRefusal{r.TooLarge.Status, r.TooLarge.Code}) != want.TooLarge || (fxRefusal{r.BadType.Status, r.BadType.Code}) != want.BadType || r.Quota != want.Quota {
 			t.Errorf("rule %s: Go %+v, fixture %+v", want.Name, r, want)
 		}
 		if r.TooLarge.Message == "" || r.BadType.Message == "" {

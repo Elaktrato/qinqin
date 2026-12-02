@@ -35,6 +35,9 @@ func (s *server) handleUploadAvatar(w http.ResponseWriter, r *http.Request) {
 		writeUploadError(w, r, err)
 		return
 	}
+	if s.refuseOverQuota(w, r, u.ID, intake.Avatar, up.Size) {
+		return
+	}
 	data := up.Data
 	// The hourly limit counts every picture that reaches the decoder.
 	if ok, wait := s.avatarUse.take(u.ID, time.Now(), avatarUploadsHour); !ok {

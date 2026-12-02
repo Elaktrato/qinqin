@@ -6,7 +6,35 @@ import (
 	"net/http"
 
 	"qinqin/internal/intake"
+	"qinqin/internal/storage"
 )
+
+// refuseOverQuota checks a received upload against the user's storage
+// quota (#317) before anything is stored, and answers 413 quota_exceeded
+// with the category, usedBytes and limitBytes when it does not fit (true:
+// answered). A rule without a Quota category, and a user with no quota (the
+// default), always pass. An upload of no bytes (a web page to fetch) still
+// counts as one, so a user at a limit is refused. A profile picture
+// replaces the current one: that is not counted.
+func (s *server) refuseOverQuota(w http.ResponseWriter, r *http.Request, userID int64, rule intake.Rule, size int64) bool {
+	if rule.Quota == "" {
+		return false
+	}
+	err := storage.CheckQuota(r.Context(), s.db, s.dataDir, userID, rule.Quota, max(size, 1), rule.Quota == storage.CatAvatars)
+	var over *storage.QuotaExceeded
+	switch {
+	case errors.As(err, &over):
+		q := intake.QuotaExceeded
+		writeError(w, q.Status, q.Code, q.Message,
+			map[string]any{"category": over.Category, "usedBytes": over.Used, "limitBytes": over.Limit})
+		return true
+	case err != nil:
+		log.Printf("upload %s: storage quota: %v", r.URL.Path, err)
+		writeInternal(w, r)
+		return true
+	}
+	return false
+}
 
 // writeUploadError answers a failed intake.Receive (#324,
 // docs/contracts/uploads/README.md): a refused upload with the rule's own
