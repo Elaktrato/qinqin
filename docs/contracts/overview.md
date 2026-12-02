@@ -14,7 +14,7 @@ where the rule is implemented today.
 
 | Layer | Folders |
 | --- | --- |
-| Identity and transport | `auth/` (token, restrictions, errors, two-step sign-in), `groups/` (user groups, group admins, what each role may do), `group-permissions/` (what a group's members may do), `pwa/` (outbox, cache rules) |
+| Identity and transport | `auth/` (token, restrictions, errors, two-step sign-in), `groups/` (user groups, group admins, what each role may do), `group-permissions/` (what a group's members may do), `announcements/` (messages to everyone or a group, their audience and banner), `pwa/` (outbox, cache rules) |
 | Shared data | `packages/` (data packages: the catalogue, downloads, the zip and `data.sqlite` of every type, versioning and the client rule), `yomitan/` (Yomitan dictionaries as local packs: the mapping, structured content, what is never shared) |
 | User data in transit | `sync/` (the paged pull `v=2`, the push answer), `keyed/` (the keyed rows store: families and scopes) |
 | Languages | `languages/` (the language profiles: what each language has, the fallback, how to add one) |
@@ -49,7 +49,7 @@ where the rule is implemented today.
 
 Every folder, in dependency order (this page's sync model and Events sections after `sync/`):
 
-`auth/` → `groups/` → `group-permissions/` → `languages/` → `study-day/` → `packages/` → `yomitan/` → `sync/` → `keyed/` → `features/` → `version/` → `events/` → `study/` → `cards/` → `tones/` → `scheduler/` → `decks/` →
+`auth/` → `groups/` → `group-permissions/` → `announcements/` → `languages/` → `study-day/` → `packages/` → `yomitan/` → `sync/` → `keyed/` → `features/` → `version/` → `events/` → `study/` → `cards/` → `tones/` → `scheduler/` → `decks/` →
 `levels/` → `frequency/` → `senses/` → `goals/` → `studyplan/` → `weekly/` → `stats/` → `milestones/` → `lemma/` → `segment/` → `reader/` → `library/` → `graded/` → `notes/` → `lookups/` →
 `radicals/` → `strokes/` → `handwriting/` → `origins/` → `images/` → `aids/` → `starter/` → `topics/` → `journal/` → `grammar/` → `courses/` → `readnext/` → `drills/` → `conjugation/` → `counters/` → `lookalikes/` → `translation/` → `notebook/` → `settings/` → `audio/` → `shortcuts/` → `reminders/` → `themes/` → `fonts/` → `overlays/` → `examples/` → `backup/` → `uploads/` → `export/` → `search/` → `storage/` → `health/` → `offsite-backup/` → `updates/` → `headers/` → `pwa/` → `addon/` → `i18n/`
 

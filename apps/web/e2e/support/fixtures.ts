@@ -56,7 +56,7 @@ export const test = base.extend<TestFixtures, WorkerFixtures>({
 	signedIn: [true, { option: true }],
 	learner: async ({ server, admin }, use, testInfo) => {
 		const username = `learner-${testInfo.workerIndex}-${randomBytes(4).toString('hex')}`;
-		const password = `e2e-${randomBytes(8).toString('hex')}-Pw!`;
+		const password = `e2e-${randomBytes(8).toString('hex')}-Pw1!`;
 		await admin.post('/api/auth/register', { username, password });
 		const api = new Api(server.url, await login(server.url, username, password));
 		// The first read creates one workspace per installed language.

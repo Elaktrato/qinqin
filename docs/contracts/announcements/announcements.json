@@ -1,0 +1,63 @@
+{
+  "_doc": "The announcement routes' answers (#320). Go: server/internal/api/contract_announcements_test.go replays every case against a running server (status, key sets and JSON types; error codes and messages exactly). Web: apps/web/src/lib/api/announcements.test.ts decodes every body with the client's types. Nullable: group (null: the server's announcement), endsAt (null: no end), author (null: the author's account is gone). A reader's item never names the author. translations never repeats the main language. Times are RFC 3339 UTC to the second.",
+  "list": {
+    "request": {"method": "GET", "path": "/api/announcements"},
+    "status": 200,
+    "body": {"announcements": [{"id": 7, "group": {"id": 3, "name": "Class 3B"}, "severity": "info", "lang": "en", "title": "Homework", "body": "Page 12, see https://example.org/p12", "translations": [{"lang": "de", "title": "Hausaufgaben", "body": "Seite 12, siehe https://example.org/p12"}], "startsAt": "2026-12-02T09:00:00Z", "endsAt": "2026-12-09T09:00:00Z", "active": true, "dismissed": false}]}
+  },
+  "public": {
+    "request": {"method": "GET", "path": "/api/announcements/public"},
+    "status": 200,
+    "body": {"announcements": [{"id": 8, "severity": "important", "lang": "en", "title": "Maintenance on Sunday", "body": "The server is down from 8 to 9 am.", "translations": [{"lang": "ja", "title": "日曜日のメンテナンス", "body": "午前8時から9時まで停止します。"}], "startsAt": "2026-12-02T09:00:00Z", "endsAt": "2026-12-07T09:00:00Z"}]}
+  },
+  "dismiss": {
+    "request": {"method": "POST", "path": "/api/announcements/{id}/dismiss"},
+    "status": 204,
+    "body": null
+  },
+  "dismiss_not_visible": {
+    "request": {"method": "POST", "path": "/api/announcements/{id}/dismiss"},
+    "status": 404,
+    "body": {"error": "not_found", "message": "No such announcement."}
+  },
+  "group_create": {
+    "request": {"method": "POST", "path": "/api/groups/{id}/announcements", "body": {"severity": "info", "lang": "en", "title": "Homework", "body": "Page 12", "endsAt": "2026-12-09T09:00:00Z", "translations": [{"lang": "de", "title": "Hausaufgaben", "body": "Seite 12"}]}},
+    "status": 201,
+    "body": {"announcement": {"id": 7, "group": {"id": 3, "name": "Class 3B"}, "audience": "groups", "groups": [{"id": 3, "name": "Class 3B"}], "severity": "info", "lang": "en", "title": "Homework", "body": "Page 12", "translations": [{"lang": "de", "title": "Hausaufgaben", "body": "Seite 12"}], "startsAt": "2026-12-02T09:00:00Z", "endsAt": "2026-12-09T09:00:00Z", "email": false, "mailDone": false, "author": {"id": 4, "name": "ms_li"}, "createdAt": "2026-12-02T09:00:00Z", "updatedAt": "2026-12-02T09:00:00Z"}}
+  },
+  "group_list": {
+    "request": {"method": "GET", "path": "/api/groups/{id}/announcements"},
+    "status": 200,
+    "body": {"announcements": [{"id": 7, "group": {"id": 3, "name": "Class 3B"}, "audience": "groups", "groups": [{"id": 3, "name": "Class 3B"}], "severity": "info", "lang": "en", "title": "Homework", "body": "Page 12", "translations": [{"lang": "de", "title": "Hausaufgaben", "body": "Seite 12"}], "startsAt": "2026-12-02T09:00:00Z", "endsAt": "2026-12-09T09:00:00Z", "email": false, "mailDone": false, "author": {"id": 4, "name": "ms_li"}, "createdAt": "2026-12-02T09:00:00Z", "updatedAt": "2026-12-02T09:00:00Z"}]}
+  },
+  "group_widen": {
+    "request": {"method": "PATCH", "path": "/api/groups/{id}/announcements/{announcementId}", "body": {"audience": "all"}},
+    "status": 422,
+    "body": {"error": "invalid_request", "message": "invalid announcement input: a group's announcement goes to that group only"}
+  },
+  "group_email": {
+    "request": {"method": "POST", "path": "/api/groups/{id}/announcements", "body": {"severity": "info", "lang": "en", "title": "Homework", "body": "Page 12", "email": true}},
+    "status": 422,
+    "body": {"error": "invalid_request", "message": "invalid announcement input: only the server's announcements can be emailed"}
+  },
+  "admin_create": {
+    "request": {"method": "POST", "path": "/api/admin/announcements", "body": {"audience": "all", "severity": "important", "lang": "en", "title": "Maintenance on Sunday", "body": "The server is down from 8 to 9 am.", "startsAt": "2026-12-02T09:00:00Z"}},
+    "status": 201,
+    "body": {"announcement": {"id": 8, "group": null, "audience": "all", "groups": [], "severity": "important", "lang": "en", "title": "Maintenance on Sunday", "body": "The server is down from 8 to 9 am.", "translations": [], "startsAt": "2026-12-02T09:00:00Z", "endsAt": null, "email": false, "mailDone": false, "author": {"id": 1, "name": "root"}, "createdAt": "2026-12-02T09:00:00Z", "updatedAt": "2026-12-02T09:00:00Z"}}
+  },
+  "admin_list": {
+    "request": {"method": "GET", "path": "/api/admin/announcements"},
+    "status": 200,
+    "body": {"announcements": [{"id": 8, "group": null, "audience": "all", "groups": [], "severity": "important", "lang": "en", "title": "Maintenance on Sunday", "body": "The server is down from 8 to 9 am.", "translations": [], "startsAt": "2026-12-02T09:00:00Z", "endsAt": null, "email": false, "mailDone": false, "author": {"id": 1, "name": "root"}, "createdAt": "2026-12-02T09:00:00Z", "updatedAt": "2026-12-02T09:00:00Z"}], "mail": false}
+  },
+  "admin_email_unavailable": {
+    "request": {"method": "POST", "path": "/api/admin/announcements", "body": {"audience": "all", "severity": "info", "lang": "en", "title": "New course", "body": "HSK 3 starts in January.", "email": true}},
+    "status": 409,
+    "body": {"error": "mail_unavailable", "message": "Email cannot be sent: no mail server is configured."}
+  },
+  "admin_delete": {
+    "request": {"method": "DELETE", "path": "/api/admin/announcements/{id}"},
+    "status": 204,
+    "body": null
+  }
+}

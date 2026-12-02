@@ -1,0 +1,21 @@
+{
+  "_doc": "The body's format (#320): plain text. valid: the server accepts it (1-2000 characters after trimming, line breaks and tabs allowed, no other control characters; HTML is just text). segments: how the app shows a valid body: text runs (kept verbatim, line breaks included) and links. A link is an http:// or https:// address (scheme in any case) that starts the text or follows a character that is not an ASCII letter or digit, has a host, and runs over printable ASCII up to whitespace, a non-ASCII character or one of < > \" ` { } | \\ ^; trailing . , : ; ! ? ' and an unbalanced ) or ] stay text; longer than 2048 characters it stays text. Nothing else is interpreted: no HTML, no Markdown, no other scheme. Web: apps/web/src/lib/announcements/body.test.ts replays segments. Go: server/internal/announcements/contract_test.go replays valid.",
+  "cases": [
+    {"name": "plain", "text": "The server is down on Sunday.", "valid": true, "segments": [{"text": "The server is down on Sunday."}]},
+    {"name": "a link at the end with a full stop", "text": "See https://example.org/notes.", "valid": true, "segments": [{"text": "See "}, {"link": "https://example.org/notes"}, {"text": "."}]},
+    {"name": "lines kept", "text": "Line one\nhttp://example.org/a?b=1&c=2#x\nLine three", "valid": true, "segments": [{"text": "Line one\n"}, {"link": "http://example.org/a?b=1&c=2#x"}, {"text": "\nLine three"}]},
+    {"name": "HTML is text", "text": "<script>alert(1)</script><img src=x onerror=alert(2)>", "valid": true, "segments": [{"text": "<script>alert(1)</script><img src=x onerror=alert(2)>"}]},
+    {"name": "a link inside markup stops at <", "text": "<a href=\"https://evil.example\">x</a>", "valid": true, "segments": [{"text": "<a href=\""}, {"link": "https://evil.example"}, {"text": "\">x</a>"}]},
+    {"name": "javascript is not a link", "text": "javascript:alert(1) data:text/html,<b>x</b>", "valid": true, "segments": [{"text": "javascript:alert(1) data:text/html,<b>x</b>"}]},
+    {"name": "Markdown is text", "text": "**bold** [x](https://example.org)", "valid": true, "segments": [{"text": "**bold** [x]("}, {"link": "https://example.org"}, {"text": ")"}]},
+    {"name": "balanced parentheses stay in the link", "text": "(see https://en.wikipedia.org/wiki/Tone_(linguistics))", "valid": true, "segments": [{"text": "(see "}, {"link": "https://en.wikipedia.org/wiki/Tone_(linguistics)"}, {"text": ")"}]},
+    {"name": "Japanese around a link", "text": "詳細はhttps://example.org/jaをご覧ください。", "valid": true, "segments": [{"text": "詳細は"}, {"link": "https://example.org/ja"}, {"text": "をご覧ください。"}]},
+    {"name": "no host", "text": "https:// and http:///x", "valid": true, "segments": [{"text": "https:// and http:///x"}]},
+    {"name": "inside a word is not a link", "text": "xhttps://example.org", "valid": true, "segments": [{"text": "xhttps://example.org"}]},
+    {"name": "scheme in capitals", "text": "HTTPS://EXAMPLE.ORG/A", "valid": true, "segments": [{"link": "HTTPS://EXAMPLE.ORG/A"}]},
+    {"name": "two links", "text": "https://a.example, https://b.example!", "valid": true, "segments": [{"link": "https://a.example"}, {"text": ", "}, {"link": "https://b.example"}, {"text": "!"}]},
+    {"name": "empty", "text": "   ", "valid": false, "segments": []},
+    {"name": "a control character", "text": "bell\u0007", "valid": false, "segments": []},
+    {"name": "a tab is kept and ends a link", "text": "a\thttps://example.org\tb", "valid": true, "segments": [{"text": "a\t"}, {"link": "https://example.org"}, {"text": "\tb"}]}
+  ]
+}

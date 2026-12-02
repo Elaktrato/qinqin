@@ -70,21 +70,21 @@ describe('Settings → Account: password', () => {
 	it('signs out other sessions by default', async () => {
 		render(AccountSettings, { context: ctx.context });
 		expect((screen.getByLabelText('Sign out my other sessions') as HTMLInputElement).checked).toBe(true);
-		await fillPassword('secret-pass-alice', 'a-new-long-password', 'a-new-long-password');
+		await fillPassword('secret-pass-alice', 'A-new-long-password1', 'A-new-long-password1');
 		await fireEvent.click(screen.getByRole('button', { name: 'Change password' }));
 		// The profile picture has a status line of its own: find the password's.
 		await waitFor(() => expect(screen.getAllByRole('status').some((s) => s.textContent?.includes('Password changed'))).toBe(true));
 		const call = vi.mocked(api).mock.calls.find(([u]) => u === '/api/account/password');
 		expect(call?.[1]).toMatchObject({
 			method: 'POST',
-			body: { currentPassword: 'secret-pass-alice', newPassword: 'a-new-long-password', signOutOthers: true }
+			body: { currentPassword: 'secret-pass-alice', newPassword: 'A-new-long-password1', signOutOthers: true }
 		});
 	});
 
 	it('can keep the other sessions', async () => {
 		render(AccountSettings, { context: ctx.context });
 		await fireEvent.click(screen.getByLabelText('Sign out my other sessions'));
-		await fillPassword('secret-pass-alice', 'a-new-long-password', 'a-new-long-password');
+		await fillPassword('secret-pass-alice', 'A-new-long-password1', 'A-new-long-password1');
 		await fireEvent.click(screen.getByRole('button', { name: 'Change password' }));
 		await waitFor(() => expect(vi.mocked(api).mock.calls.some(([u]) => u === '/api/account/password')).toBe(true));
 		const call = vi.mocked(api).mock.calls.find(([u]) => u === '/api/account/password');
@@ -98,7 +98,7 @@ describe('Settings → Account: password', () => {
 			throw new ApiError(403, JSON.stringify({ error: 'wrong_password', message: 'x' }));
 		}) as never);
 		render(AccountSettings, { context: ctx.context });
-		await fillPassword('nope', 'a-new-long-password', 'a-new-long-password');
+		await fillPassword('nope', 'A-new-long-password1', 'A-new-long-password1');
 		await fireEvent.click(screen.getByRole('button', { name: 'Change password' }));
 		expect((await screen.findByRole('alert')).textContent).toBe('The current password is wrong.');
 		expect(ctx.app.auth.state.token).toBe('tok');
@@ -109,7 +109,7 @@ describe('Settings → Account: password', () => {
 		render(AccountSettings, { context: ctx.context });
 		await fillPassword('secret-pass-alice', 'short', 'short');
 		await fireEvent.click(screen.getByRole('button', { name: 'Change password' }));
-		expect((await screen.findByRole('alert')).textContent).toBe('Use at least 10 characters.');
+		expect((await screen.findByRole('alert')).textContent).toBe('Use at least 12 characters.');
 		expect(vi.mocked(api).mock.calls.some(([u]) => u === '/api/account/password')).toBe(false);
 	});
 });

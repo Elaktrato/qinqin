@@ -144,13 +144,13 @@ func TestOffsiteSetupRunAndRestoreTest(t *testing.T) {
 		t.Fatalf("run before setup = %d %v", st, b)
 	}
 	// The key: a short passphrase, then the admin's password.
-	if st, b := errCode(t, doJSON(t, "POST", e.ts.URL, "/api/admin/offsite-backup/key", e.owner, map[string]any{"passphrase": "short", "currentPassword": "secret-pass-owner"})); st != 422 || b["error"] != "passphrase_invalid" {
+	if st, b := errCode(t, doJSON(t, "POST", e.ts.URL, "/api/admin/offsite-backup/key", e.owner, map[string]any{"passphrase": "short", "currentPassword": "Secret-pass-1-owner"})); st != 422 || b["error"] != "passphrase_invalid" {
 		t.Fatalf("short passphrase = %d %v", st, b)
 	}
 	if st, b := errCode(t, doJSON(t, "POST", e.ts.URL, "/api/admin/offsite-backup/key", e.owner, map[string]any{"passphrase": pass})); st != 422 || b["error"] != "password_required" {
 		t.Fatalf("no password = %d %v", st, b)
 	}
-	r := doJSON(t, "POST", e.ts.URL, "/api/admin/offsite-backup/key", e.owner, map[string]any{"passphrase": pass, "currentPassword": "secret-pass-owner"})
+	r := doJSON(t, "POST", e.ts.URL, "/api/admin/offsite-backup/key", e.owner, map[string]any{"passphrase": pass, "currentPassword": "Secret-pass-1-owner"})
 	raw := string(offsiteBody(t, r))
 	if r.StatusCode != 200 || strings.Contains(raw, pass) || strings.Contains(raw, "AGE-SECRET") || strings.Contains(raw, "age1") {
 		t.Fatalf("key = %d %s", r.StatusCode, raw)
@@ -169,7 +169,7 @@ func TestOffsiteSetupRunAndRestoreTest(t *testing.T) {
 	if st, b := errCode(t, doJSON(t, "PUT", e.ts.URL, "/api/admin/offsite-backup", e.owner, settings)); st != 403 || b["error"] != "wrong_password" {
 		t.Fatalf("wrong password = %d %v", st, b)
 	}
-	settings["currentPassword"] = "secret-pass-owner"
+	settings["currentPassword"] = "Secret-pass-1-owner"
 	if st, b := errCode(t, doJSON(t, "PUT", e.ts.URL, "/api/admin/offsite-backup", e.owner, settings)); st != 200 {
 		t.Fatalf("save = %d %v", st, b)
 	}
@@ -227,7 +227,7 @@ func TestOffsiteSetupRunAndRestoreTest(t *testing.T) {
 func TestOffsiteCredentialIsNeverAnswered(t *testing.T) {
 	e := newOffsiteEnv(t)
 	s3 := map[string]any{"enabled": false, "target": "s3", "s3": map[string]any{"endpoint": "https://s3.example.com", "region": "eu-central-1", "bucket": "bkt", "accessKeyId": "AKIDEXAMPLE"},
-		"secret": "very-secret-key", "frequency": "weekly", "weekday": 1, "time": "04:30", "timeZone": "Europe/Berlin", "keep": 7, "currentPassword": "secret-pass-owner"}
+		"secret": "very-secret-key", "frequency": "weekly", "weekday": 1, "time": "04:30", "timeZone": "Europe/Berlin", "keep": 7, "currentPassword": "Secret-pass-1-owner"}
 	r := doJSON(t, "PUT", e.ts.URL, "/api/admin/offsite-backup", e.owner, s3)
 	raw := string(offsiteBody(t, r))
 	if r.StatusCode != 200 || strings.Contains(raw, "very-secret-key") || !strings.Contains(raw, `"secret":"set"`) {

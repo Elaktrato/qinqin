@@ -774,6 +774,24 @@ decisions):
   weitere Korrektur.“ / „… stehen noch # weitere Korrekturen.“
 - `entry` (both OK): „{title}, {date}“.
 
+## Password policy and bulk account actions (2026-12-02, #316)
+
+The new keys `account.password.*` (the rule checklist), `apiError.weakPassword*`, `apiError.invalidSelection`,
+`admin.security.passwords*`, `admin.bulk.*`, three audit lines, two `admin.users.select*` labels and the three
+notification mails (`mail.passwordChangeRequired.*`, `mail.signedOut*`), read by two native-German teacher agents
+(A, B) with the screens described and the glossary. Applied (builder's decisions):
+
+- Both agreed: `weakPasswordCommon` „wird zu häufig verwendet“ (not „zu gängig“); the bulk audit lines without
+  „viele“ (a selection can be two people): „hat von mehreren Personen auf einmal neue Passwörter verlangt“ / „hat
+  mehrere Personen auf einmal abgemeldet“ (A's wording, B's „per Sammelaktion“ not taken); `passwordExpired` as a
+  request, „wurde um ein neues Passwort gebeten“ (A); `everyone.text` „Bei einem Sicherheitsvorfall“; `tokenLine`
+  without a sentence-initial „Sie“: „Diese Personen haben {tokens}.“ (B); `includesSelf` „Das schließt dich ein“ (B;
+  „Du bist dabei“ sounds like „you're in“); `notify` „E-Mail an # Person(en) mit bestätigter Adresse senden“; `self`
+  „falls andere es kennen könnten“ (B); `done` „{people} betroffen“ (people are not „geändert“; English changed to
+  „affected“ to match).
+- One reviewer, taken: `hint` „… sowie einem Sonderzeichen“ (B); `invalidSelection` „alle oder einzelne Personen“
+  (A); `requireChangeHint` with a second „werden“ (A, repairs the zeugma).
+- The rule texts use „! oder %“: „#“ cannot appear in a message outside a plural.
 ## Access token expiry (2026-12-01, #328)
 
 Two new keys (`settings.tokens.expiringSoon`, `settings.tokens.renewSoon`) and one changed
@@ -828,3 +846,9 @@ R2, `claude -p --effort high`, no tools) with the screens described and the glos
   in both options and the quote in `defaults.intro` (R1; R2 accepted the hyphen, the glossary closes such compounds).
 - English follow-up: `liftNamed` quotes the name too („Turn “{name}” back on“).
 - Glossary: a section „Permissions per group (#319)“.
+
+## Optional common-password list and group bulk action (2026-12-02, #316 after the owner's decision)
+
+Five keys (`admin.security.passwords.fixed`, `.commonOn`, `.commonOff`, `admin.bulk.group.open`,
+`admin.bulk.dialog.titleGroup`), two reviewers (A, B). Both: `fixed` needs „Ziffer“ (not „Zahl“) and the username rule
+in its own clause; B's wording taken („…; der Benutzername ist als Passwort nicht erlaubt.“). The rest OK from both.

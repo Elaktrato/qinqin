@@ -156,7 +156,7 @@ func TestFirstRegisterOnEmptyInstanceIsClosed(t *testing.T) {
 		wg.Add(1)
 		go func() {
 			defer wg.Done()
-			encoded, _ := json.Marshal(credentials{Username: fmt.Sprintf("user%d", i), Password: "secret-pass-1"})
+			encoded, _ := json.Marshal(credentials{Username: fmt.Sprintf("user%d", i), Password: "Secret-pass-1-1"})
 			req, _ := http.NewRequest(http.MethodPost, ts.URL+"/api/auth/register", bytes.NewReader(encoded))
 			resp, err := http.DefaultClient.Do(req)
 			if err != nil {
@@ -187,10 +187,10 @@ func TestFirstRegisterOnEmptyInstanceIsClosed(t *testing.T) {
 func TestSecondRegisterRejectedWithoutAdmin(t *testing.T) {
 	ts, sqlDB := newServer(t)
 
-	mustRegister(t, ts, "", "alice", "secret-pass-1")
+	mustRegister(t, ts, "", "alice", "Secret-pass-1-1")
 
 	// Without an admin token, registration is forbidden.
-	resp := register(t, ts, "", "bob", "secret-pass-1")
+	resp := register(t, ts, "", "bob", "Secret-pass-1-1")
 	if resp.StatusCode != http.StatusForbidden {
 		t.Fatalf("anonymous second register: status = %d, want %d", resp.StatusCode, http.StatusForbidden)
 	}
@@ -203,18 +203,18 @@ func TestSecondRegisterRejectedWithoutAdmin(t *testing.T) {
 	}
 
 	// A non-admin token is forbidden too.
-	aliceToken := loginToken(t, ts, "alice", "secret-pass-1")
-	if resp := register(t, ts, aliceToken, "bob", "secret-pass-1"); resp.StatusCode != http.StatusCreated {
+	aliceToken := loginToken(t, ts, "alice", "Secret-pass-1-1")
+	if resp := register(t, ts, aliceToken, "bob", "Secret-pass-1-1"); resp.StatusCode != http.StatusCreated {
 		t.Fatalf("admin register bob: status = %d, want %d", resp.StatusCode, http.StatusCreated)
 	}
-	bobToken := loginToken(t, ts, "bob", "secret-pass-1")
-	resp = register(t, ts, bobToken, "carol", "secret-pass-1")
+	bobToken := loginToken(t, ts, "bob", "Secret-pass-1-1")
+	resp = register(t, ts, bobToken, "carol", "Secret-pass-1-1")
 	if resp.StatusCode != http.StatusForbidden {
 		t.Fatalf("non-admin second register: status = %d, want %d", resp.StatusCode, http.StatusForbidden)
 	}
 
 	// An admin token may create further (non-admin) users.
-	resp = register(t, ts, aliceToken, "carol", "secret-pass-1")
+	resp = register(t, ts, aliceToken, "carol", "Secret-pass-1-1")
 	if resp.StatusCode != http.StatusCreated {
 		t.Fatalf("admin register: status = %d, want %d", resp.StatusCode, http.StatusCreated)
 	}
@@ -230,7 +230,7 @@ func TestSecondRegisterRejectedWithoutAdmin(t *testing.T) {
 func TestRegisterLoginMe(t *testing.T) {
 	ts, sqlDB := newServer(t)
 
-	mustRegister(t, ts, "", "alice", "secret-pass-1")
+	mustRegister(t, ts, "", "alice", "Secret-pass-1-1")
 
 	// The stored password is an argon2id hash, never plaintext.
 	var hash string
@@ -241,7 +241,7 @@ func TestRegisterLoginMe(t *testing.T) {
 		t.Errorf("stored hash = %q, want argon2id-encoded", hash)
 	}
 
-	token := loginToken(t, ts, "alice", "secret-pass-1")
+	token := loginToken(t, ts, "alice", "Secret-pass-1-1")
 
 	resp := me(t, ts, token)
 	if resp.StatusCode != http.StatusOK {
@@ -264,7 +264,7 @@ func TestRegisterLoginMe(t *testing.T) {
 func TestLoginWrongPassword(t *testing.T) {
 	ts, _ := newServer(t)
 
-	mustRegister(t, ts, "", "alice", "secret-pass-1")
+	mustRegister(t, ts, "", "alice", "Secret-pass-1-1")
 
 	resp := login(t, ts, "alice", "wrong")
 	if resp.StatusCode != http.StatusUnauthorized {
@@ -273,26 +273,26 @@ func TestLoginWrongPassword(t *testing.T) {
 }
 
 func TestHashVerify(t *testing.T) {
-	h1, h2 := auth.Hash("secret-pass-1"), auth.Hash("secret-pass-1")
+	h1, h2 := auth.Hash("Secret-pass-1-1"), auth.Hash("Secret-pass-1-1")
 	if !strings.HasPrefix(h1, "$argon2id$") {
 		t.Errorf("hash = %q, want argon2id-encoded", h1)
 	}
 	if h1 == h2 {
 		t.Error("two hashes of the same password are identical, want per-password random salt")
 	}
-	if !auth.Verify(h1, "secret-pass-1") {
+	if !auth.Verify(h1, "Secret-pass-1-1") {
 		t.Error("Verify(hash, correct password) = false, want true")
 	}
 	if auth.Verify(h1, "wrong") {
 		t.Error("Verify(hash, wrong password) = true, want false")
 	}
-	if auth.Verify("not a hash", "secret-pass-1") {
+	if auth.Verify("not a hash", "Secret-pass-1-1") {
 		t.Error("Verify(malformed hash, ...) = true, want false")
 	}
-	if auth.Verify("$argon2id$v=19$m=65536,t=3,p=4$$", "secret-pass-1") {
+	if auth.Verify("$argon2id$v=19$m=65536,t=3,p=4$$", "Secret-pass-1-1") {
 		t.Error("Verify(hash with empty salt and key) = true, want false")
 	}
-	if auth.Verify("$argon2id$v=19$m=65536,t=0,p=4$AAAAAAAAAAAAAAAAAAAAAA$AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA", "secret-pass-1") {
+	if auth.Verify("$argon2id$v=19$m=65536,t=0,p=4$AAAAAAAAAAAAAAAAAAAAAA$AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA", "Secret-pass-1-1") {
 		t.Error("Verify(hash with zero rounds) = true, want false")
 	}
 }
@@ -300,8 +300,8 @@ func TestHashVerify(t *testing.T) {
 func TestRegisterDuplicateUsername(t *testing.T) {
 	ts, sqlDB := newServer(t)
 
-	mustRegister(t, ts, "", "alice", "secret-pass-1")
-	token := loginToken(t, ts, "alice", "secret-pass-1")
+	mustRegister(t, ts, "", "alice", "Secret-pass-1-1")
+	token := loginToken(t, ts, "alice", "Secret-pass-1-1")
 	resp := register(t, ts, token, "alice", "other")
 	if resp.StatusCode != http.StatusConflict {
 		t.Fatalf("duplicate username: status = %d, want %d", resp.StatusCode, http.StatusConflict)
@@ -318,7 +318,7 @@ func TestRegisterDuplicateUsername(t *testing.T) {
 func TestLoginUnknownUserStillVerifies(t *testing.T) {
 	_, sqlDB := newServer(t)
 	ctx := context.Background()
-	if _, err := auth.CreateUser(ctx, sqlDB, "alice", "secret-pass-1", true); err != nil {
+	if _, err := auth.CreateUser(ctx, sqlDB, "alice", "Secret-pass-1-1", true); err != nil {
 		t.Fatalf("create user: %v", err)
 	}
 	var hashes []string
@@ -352,8 +352,8 @@ func TestRegisterAppliesPolicy(t *testing.T) {
 	}{
 		{"alice", "short", 422, "weak_password"},
 		{"alice", "alice", 422, "weak_password"},
-		{"a@b.example", "long-enough-pw", 422, "invalid_username"},
-		{"ab", "long-enough-pw", 422, "invalid_username"},
+		{"a@b.example", "Long-enough-pw1", 422, "invalid_username"},
+		{"ab", "Long-enough-pw1", 422, "invalid_username"},
 	}
 	for _, c := range cases {
 		resp := register(t, ts, "", c.user, c.pw)
@@ -372,11 +372,11 @@ func TestRegisterAppliesPolicy(t *testing.T) {
 	if n != 1 {
 		t.Errorf("users = %d after rejected registrations, want only the owner", n)
 	}
-	if resp := register(t, ts, "", "alice", "long-enough-pw"); resp.StatusCode != 201 {
+	if resp := register(t, ts, "", "alice", "Long-enough-pw1"); resp.StatusCode != 201 {
 		t.Fatalf("valid register: %d", resp.StatusCode)
 	}
-	token := loginToken(t, ts, "alice", "long-enough-pw")
-	if resp := register(t, ts, token, "ALICE", "long-enough-pw"); resp.StatusCode != 409 {
+	token := loginToken(t, ts, "alice", "Long-enough-pw1")
+	if resp := register(t, ts, token, "ALICE", "Long-enough-pw1"); resp.StatusCode != 409 {
 		t.Errorf("case-variant duplicate: %d, want 409", resp.StatusCode)
 	}
 }
@@ -404,10 +404,10 @@ func rawLogin(t *testing.T, ts *httptest.Server, ua string, body map[string]any)
 
 func TestLoginStatusesAndDevice(t *testing.T) {
 	ts, sqlDB := newServer(t)
-	mustRegister(t, ts, "", "alice", "secret-pass-1")
+	mustRegister(t, ts, "", "alice", "Secret-pass-1-1")
 
 	code, out := rawLogin(t, ts, "Mozilla/5.0 (X11; Linux x86_64; rv:128.0) Gecko/20100101 Firefox/128.0",
-		map[string]any{"username": "alice", "password": "secret-pass-1"})
+		map[string]any{"username": "alice", "password": "Secret-pass-1-1"})
 	user, _ := out["user"].(map[string]any)
 	if code != 200 || out["status"] != "ok" || len(out["token"].(string)) != 64 || user["username"] != "alice" {
 		t.Fatalf("login = %d %v", code, out)
@@ -421,7 +421,7 @@ func TestLoginStatusesAndDevice(t *testing.T) {
 		t.Errorf("device from User-Agent = %q", device)
 	}
 
-	code, out = rawLogin(t, ts, "curl/8", map[string]any{"username": "alice", "password": "secret-pass-1", "deviceName": "qinqin Android \x07· Pixel 8"})
+	code, out = rawLogin(t, ts, "curl/8", map[string]any{"username": "alice", "password": "Secret-pass-1-1", "deviceName": "qinqin Android \x07· Pixel 8"})
 	if code != 200 {
 		t.Fatalf("login with deviceName = %d", code)
 	}
@@ -432,7 +432,7 @@ func TestLoginStatusesAndDevice(t *testing.T) {
 
 	// A forced change still signs in, with its own status word.
 	sqlDB.Exec(`UPDATE users SET must_change_password = 1, must_change_after = 0 WHERE username = 'alice'`)
-	code, out = rawLogin(t, ts, "", map[string]any{"username": "alice", "password": "secret-pass-1"})
+	code, out = rawLogin(t, ts, "", map[string]any{"username": "alice", "password": "Secret-pass-1-1"})
 	user, _ = out["user"].(map[string]any)
 	if code != 200 || out["status"] != "password_change_required" || out["token"] == "" || user["mustChangePassword"] != true {
 		t.Errorf("forced-change login = %d %v", code, out)
@@ -441,14 +441,14 @@ func TestLoginStatusesAndDevice(t *testing.T) {
 
 func TestLoginDisabledAnswersOnlyAfterTheCorrectPassword(t *testing.T) {
 	ts, sqlDB := newServer(t)
-	mustRegister(t, ts, "", "alice", "secret-pass-1")
+	mustRegister(t, ts, "", "alice", "Secret-pass-1-1")
 	sqlDB.Exec(`UPDATE users SET disabled_at = '2026-01-01T00:00:00Z'`)
 
 	code, out := rawLogin(t, ts, "", map[string]any{"username": "alice", "password": "wrong-password"})
 	if code != 401 || out["error"] != "bad_credentials" {
 		t.Errorf("disabled + wrong password = %d %v, want 401 bad_credentials", code, out)
 	}
-	code, out = rawLogin(t, ts, "", map[string]any{"username": "alice", "password": "secret-pass-1"})
+	code, out = rawLogin(t, ts, "", map[string]any{"username": "alice", "password": "Secret-pass-1-1"})
 	if code != 403 || out["error"] != "account_disabled" || out["message"] == "" || out["token"] != nil {
 		t.Errorf("disabled + right password = %d %v, want 403 account_disabled and no token", code, out)
 	}
@@ -462,10 +462,10 @@ func TestLoginDisabledAnswersOnlyAfterTheCorrectPassword(t *testing.T) {
 func TestLoginRunsExactlyOneArgon2ForEveryOutcome(t *testing.T) {
 	_, sqlDB := newServer(t)
 	ctx := context.Background()
-	if _, err := auth.CreateUser(ctx, sqlDB, "alice", "secret-pass-1", false); err != nil {
+	if _, err := auth.CreateUser(ctx, sqlDB, "alice", "Secret-pass-1-1", false); err != nil {
 		t.Fatal(err)
 	}
-	if _, err := auth.CreateUser(ctx, sqlDB, "dora", "secret-pass-1", false); err != nil {
+	if _, err := auth.CreateUser(ctx, sqlDB, "dora", "Secret-pass-1-1", false); err != nil {
 		t.Fatal(err)
 	}
 	sqlDB.Exec(`UPDATE users SET disabled_at = 't' WHERE username = 'dora'`)
@@ -479,8 +479,8 @@ func TestLoginRunsExactlyOneArgon2ForEveryOutcome(t *testing.T) {
 		{"nobody", "whatever-pw", auth.ErrBadCredentials},
 		{"alice", "wrong-pw-here", auth.ErrBadCredentials},
 		{"dora", "wrong-pw-here", auth.ErrBadCredentials},
-		{"dora", "secret-pass-1", auth.ErrAccountDisabled},
-		{"alice", "secret-pass-1", nil},
+		{"dora", "Secret-pass-1-1", auth.ErrAccountDisabled},
+		{"alice", "Secret-pass-1-1", nil},
 	}
 	for _, c := range cases {
 		calls = 0
@@ -496,7 +496,7 @@ func TestLoginRunsExactlyOneArgon2ForEveryOutcome(t *testing.T) {
 
 func TestRegisterAndLoginErrorsAreJSON(t *testing.T) {
 	ts, _ := newServer(t)
-	mustRegister(t, ts, "", "alice", "secret-pass-1")
+	mustRegister(t, ts, "", "alice", "Secret-pass-1-1")
 	for name, c := range map[string]struct {
 		path string
 		body string
@@ -505,7 +505,7 @@ func TestRegisterAndLoginErrorsAreJSON(t *testing.T) {
 		"login empty":        {"/api/auth/login", `{"username":"","password":""}`},
 		"login wrong":        {"/api/auth/login", `{"username":"alice","password":"nope-nope-1"}`},
 		"register bad json":  {"/api/auth/register", "{"},
-		"register anonymous": {"/api/auth/register", `{"username":"bob1","password":"secret-pass-2"}`},
+		"register anonymous": {"/api/auth/register", `{"username":"bob1","password":"Secret-pass-1-2"}`},
 	} {
 		resp, err := http.Post(ts.URL+c.path, "application/json", strings.NewReader(c.body))
 		if err != nil {
@@ -522,8 +522,8 @@ func TestRegisterAndLoginErrorsAreJSON(t *testing.T) {
 
 func TestMeReturnsTheWholeUser(t *testing.T) {
 	ts, _ := newServer(t)
-	mustRegister(t, ts, "", "alice", "secret-pass-1")
-	token := loginToken(t, ts, "alice", "secret-pass-1")
+	mustRegister(t, ts, "", "alice", "Secret-pass-1-1")
+	token := loginToken(t, ts, "alice", "Secret-pass-1-1")
 	resp := me(t, ts, token)
 	var u map[string]any
 	json.NewDecoder(resp.Body).Decode(&u)
@@ -539,9 +539,9 @@ func TestMeReturnsTheWholeUser(t *testing.T) {
 
 func TestLogoutEndsOnlyTheCurrentSession(t *testing.T) {
 	ts, sqlDB := newServer(t)
-	mustRegister(t, ts, "", "alice", "secret-pass-1")
-	phone := loginToken(t, ts, "alice", "secret-pass-1")
-	laptop := loginToken(t, ts, "alice", "secret-pass-1")
+	mustRegister(t, ts, "", "alice", "Secret-pass-1-1")
+	phone := loginToken(t, ts, "alice", "Secret-pass-1-1")
+	laptop := loginToken(t, ts, "alice", "Secret-pass-1-1")
 
 	if resp := post(t, ts.URL+"/api/auth/logout", "", struct{}{}); resp.StatusCode != http.StatusUnauthorized {
 		t.Errorf("anonymous logout = %d, want 401", resp.StatusCode)
@@ -565,9 +565,9 @@ func TestLogoutEndsOnlyTheCurrentSession(t *testing.T) {
 
 func TestLogoutWorksForRestrictedSessions(t *testing.T) {
 	ts, sqlDB := newServer(t)
-	mustRegister(t, ts, "", "alice", "secret-pass-1")
+	mustRegister(t, ts, "", "alice", "Secret-pass-1-1")
 	sqlDB.Exec(`UPDATE users SET must_change_password = 1`)
-	tok := loginToken(t, ts, "alice", "secret-pass-1")
+	tok := loginToken(t, ts, "alice", "Secret-pass-1-1")
 	if resp := post(t, ts.URL+"/api/auth/logout", tok, struct{}{}); resp.StatusCode != http.StatusNoContent {
 		t.Fatalf("logout of a restricted session = %d, want 204 (it is the way out)", resp.StatusCode)
 	}

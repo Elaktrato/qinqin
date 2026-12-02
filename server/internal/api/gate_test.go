@@ -241,7 +241,7 @@ func TestFlagSetAfterLoginRestrictsExistingSession(t *testing.T) {
 func TestRestrictedAdminCannotRegisterUsers(t *testing.T) {
 	_, h, a, _ := newGateServer(t)
 	for who, tok := range map[string]string{"pwcAdmin": a.pwcAdmin, "enrAdmin": a.enrAdmin} {
-		r := httptest.NewRequest("POST", "/api/auth/register", strings.NewReader(`{"username":"newperson","password":"long-enough-pw"}`))
+		r := httptest.NewRequest("POST", "/api/auth/register", strings.NewReader(`{"username":"newperson","password":"Long-enough-pw1"}`))
 		r.Header.Set("Authorization", "Bearer "+tok)
 		r.RemoteAddr = "192.0.2.11:1"
 		w := httptest.NewRecorder()

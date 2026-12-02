@@ -22,11 +22,11 @@ func TestEveryAICallNeedsAIOwnKey(t *testing.T) {
 	ctx := context.Background()
 	db := dbtest.Open(t)
 	s := newServer(db, t.TempDir(), nil)
-	root, err := auth.CreateUser(ctx, db, "root", "secret-pass-root", true)
+	root, err := auth.CreateUser(ctx, db, "root", "Secret-pass-1-root", true)
 	if err != nil {
 		t.Fatal(err)
 	}
-	ben, err := auth.CreateUser(ctx, db, "ben", "secret-pass-ben", false)
+	ben, err := auth.CreateUser(ctx, db, "ben", "Secret-pass-1-ben", false)
 	if err != nil {
 		t.Fatal(err)
 	}

@@ -214,6 +214,7 @@ Android builds the same set in Compose). Every visible word is a prop the caller
 | `Sheet` | `bind:open`, `label`, `onclose?`, `onnext?`, `onprev?`, `initialFocus?` | the bottom sheet of the reader lookup and the journal corrections; drag down to close, swipe or arrows to page |
 | `Chip` | `tone?` (`neutral`/`accent`/`good`) | small text on `raised`, no border; `good` adds a dot |
 | `Tag` | `tone?` (`neutral`/`accent`) | a tag (#286): a 1px outline and no fill, rounded ends, label size; outline and text in one readable colour (`--readable-muted`, or `--reading-accent`), at least 4.5:1 on `panel`; tags only, never navigation or buttons |
+| `Banner` | `tone?` (`info`/`important`), `heading?`, `label?`, `dismissLabel?`, `ondismiss?`, content | a band at the top of the page: icon by tone, a coloured start edge, optional dismiss button; the tone is a class, no inline style (#320; #340's maintenance notice uses it too) |
 | `Stat` | `value`, `label`, `change?` (`{text, direction}`) | big light number, small muted label; the change in words plus an arrow |
 | `Section` | `title?`, `level?`, `actions?` | unboxed group; a hairline between Sections |
 | `Panel` | `raised?` | the one box: the content surface, an inset that must read as one object |

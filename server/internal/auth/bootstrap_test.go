@@ -41,7 +41,7 @@ func TestBootstrapAdminOnlyWhenEmpty(t *testing.T) {
 	_, sqlDB := newServer(t)
 	ctx := context.Background()
 
-	if _, err := auth.CreateUser(ctx, sqlDB, "carol", "secret-pass-1", false); err != nil {
+	if _, err := auth.CreateUser(ctx, sqlDB, "carol", "Secret-pass-1-1", false); err != nil {
 		t.Fatal(err)
 	}
 	if _, err := auth.BootstrapAdmin(ctx, sqlDB, "root", "initial-pass-1"); !errors.Is(err, auth.ErrNotFirst) {
@@ -124,11 +124,11 @@ func TestBootstrapAdminLoginIsRestrictedUntilPasswordChange(t *testing.T) {
 		t.Errorf("GET /api/workspaces = %d on a temporary session, want refusal", status)
 	}
 
-	resp := post(t, ts.URL+"/api/account/password", token, map[string]any{"newPassword": "a-new-long-password"})
+	resp := post(t, ts.URL+"/api/account/password", token, map[string]any{"newPassword": "A-new-long-password1"})
 	if resp.StatusCode != http.StatusOK && resp.StatusCode != http.StatusNoContent {
 		t.Fatalf("change password = %d, want success", resp.StatusCode)
 	}
-	token = loginToken(t, ts, "root", "a-new-long-password")
+	token = loginToken(t, ts, "root", "A-new-long-password1")
 	if status, body := get("/api/auth/me"); status != http.StatusOK || body["restriction"] != "" {
 		t.Errorf("me after change = %d %v, want no restriction", status, body)
 	}

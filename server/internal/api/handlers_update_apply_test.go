@@ -141,7 +141,7 @@ func rawBody(t *testing.T, ts *httptest.Server, method, path, token string, body
 }
 
 func applyBody(extra map[string]any) map[string]any {
-	b := map[string]any{"target": "0.7.0", "confirm": true, "currentPassword": "secret-pass-admin"}
+	b := map[string]any{"target": "0.7.0", "confirm": true, "currentPassword": "Secret-pass-1-admin"}
 	for k, v := range extra {
 		b[k] = v
 	}

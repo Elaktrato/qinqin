@@ -199,6 +199,16 @@ func (s *server) respondSignIn(w http.ResponseWriter, r *http.Request, u model.U
 			"emailHint": hint, "expiresAt": ch.ExpiresAt.UTC().Format(time.RFC3339)})
 		return
 	}
+	// The sign-in may have just set the flag (the password's maximum age,
+	// #316): read it as stored.
+	// (A sign-in hook in tests may answer for a user that is not stored.)
+	switch must, err := auth.MustChangePassword(r.Context(), s.db, u.ID); {
+	case err == nil:
+		u.MustChangePassword = must
+	case !errors.Is(err, auth.ErrUserNotFound):
+		writeInternal(w, r)
+		return
+	}
 	status := "ok"
 	switch {
 	case u.MustChangePassword:

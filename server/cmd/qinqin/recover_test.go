@@ -34,7 +34,7 @@ func TestRecoverResetsPasswordAndSessions(t *testing.T) {
 
 	var out bytes.Buffer
 	args := []string{"--data", dir, "--username", "alice", "--enable", "--admin", "--reset-mfa"}
-	if err := recoverCmd(args, strings.NewReader("brand-new-temp-1\n"), &out); err != nil {
+	if err := recoverCmd(args, strings.NewReader("Brand-new-temp-1\n"), &out); err != nil {
 		t.Fatalf("recover: %v", err)
 	}
 	if !strings.Contains(out.String(), "authenticator, recovery codes and email codes") {
@@ -58,7 +58,7 @@ func TestRecoverResetsPasswordAndSessions(t *testing.T) {
 	if n != 0 || must != 1 || admin != 1 || disabled != nil {
 		t.Errorf("sessions %d must %d admin %d disabled %v", n, must, admin, disabled)
 	}
-	res, err := auth.LoginWith(ctx, sqlDB, "alice", "brand-new-temp-1", auth.LoginOptions{})
+	res, err := auth.LoginWith(ctx, sqlDB, "alice", "Brand-new-temp-1", auth.LoginOptions{})
 	if err != nil || !res.User.MustChangePassword {
 		t.Errorf("login with the new password: %+v %v", res.User, err)
 	}
@@ -67,7 +67,7 @@ func TestRecoverResetsPasswordAndSessions(t *testing.T) {
 	if actor != "cli" {
 		t.Errorf("audit actor = %q, want cli", actor)
 	}
-	if err := recoverCmd([]string{"--data", dir, "--username", "nobody"}, strings.NewReader("brand-new-temp-1\n"), &out); err == nil {
+	if err := recoverCmd([]string{"--data", dir, "--username", "nobody"}, strings.NewReader("Brand-new-temp-1\n"), &out); err == nil {
 		t.Error("unknown user: want an error")
 	}
 	if err := recoverCmd([]string{"--data", dir, "--username", "alice"}, strings.NewReader("short\n"), &out); err == nil {
@@ -75,7 +75,7 @@ func TestRecoverResetsPasswordAndSessions(t *testing.T) {
 	}
 	// without --enable a disabled account stays disabled
 	sqlDB.Exec(`UPDATE users SET disabled_at = '2020-01-01T00:00:00Z' WHERE username = 'bobby'`)
-	if err := recoverCmd([]string{"--data", dir, "--username", "bobby"}, strings.NewReader("another-temp-pw-1\n"), &out); err != nil {
+	if err := recoverCmd([]string{"--data", dir, "--username", "bobby"}, strings.NewReader("Another-temp-pw-1\n"), &out); err != nil {
 		t.Fatal(err)
 	}
 	var off *string
@@ -98,7 +98,7 @@ func TestRecoverAdminOnDisabledNeedsEnable(t *testing.T) {
 	sqlDB.Exec(`INSERT INTO mfa_totp (user_id, secret_ct, secret_nonce, secret_fp, confirmed_at, created_at) VALUES (999, x'00', x'00', 'fp', 't', 't')`)
 	sqlDB.Close()
 	var out bytes.Buffer
-	err := recoverCmd([]string{"--data", dir, "--username", "alice", "--admin"}, strings.NewReader("brand-new-temp-1\n"), &out)
+	err := recoverCmd([]string{"--data", dir, "--username", "alice", "--admin"}, strings.NewReader("Brand-new-temp-1\n"), &out)
 	if err == nil || !strings.Contains(err.Error(), "--enable") {
 		t.Fatalf("err = %v, want a refusal naming --enable", err)
 	}
@@ -111,7 +111,7 @@ func TestRecoverAdminOnDisabledNeedsEnable(t *testing.T) {
 	}
 	// without --admin a still-disabled account is recovered with a note
 	out.Reset()
-	if err := recoverCmd([]string{"--data", dir, "--username", "alice"}, strings.NewReader("brand-new-temp-1\n"), &out); err != nil {
+	if err := recoverCmd([]string{"--data", dir, "--username", "alice"}, strings.NewReader("Brand-new-temp-1\n"), &out); err != nil {
 		t.Fatal(err)
 	}
 	if !strings.Contains(out.String(), "still disabled") {
