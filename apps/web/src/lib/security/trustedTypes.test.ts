@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import policy from '../../../../../docs/contracts/headers/policy.json';
-import { allowedHtml, allowedScriptUrl, installDefaultPolicy, POLICY_NAME } from './trustedTypes';
+import { allowedHtml, allowedScriptUrl, inertMarkupWith, installDefaultPolicy, INERT_POLICY_NAME, POLICY_NAME } from './trustedTypes';
 
 const origin = 'https://qinqin.example.org';
 
@@ -36,7 +36,7 @@ describe('the default Trusted Types policy (#326)', () => {
 	});
 
 	it('is the policy name the content security policy allows, beside Svelte’s', () => {
-		expect(policy.trustedTypesPolicies).toEqual(['svelte-trusted-html', POLICY_NAME]);
+		expect(policy.trustedTypesPolicies).toEqual(['svelte-trusted-html', POLICY_NAME, INERT_POLICY_NAME]);
 	});
 
 	it('installs once, refuses script text, and does nothing without Trusted Types', () => {
@@ -61,5 +61,26 @@ describe('the default Trusted Types policy (#326)', () => {
 			}
 		};
 		expect(installDefaultPolicy(throwing, origin)).toBe(false);
+	});
+
+	it('passes markup for an inert parse through its own policy, made once', () => {
+		const made: string[] = [];
+		const tt = {
+			createPolicy(name: string, rules: Record<string, (s: string) => string>) {
+				made.push(name);
+				return { createHTML: (s: string) => ({ trusted: rules.createHTML(s) }) };
+			}
+		};
+		const inert = inertMarkupWith(tt);
+		expect(inert('<svg/>')).toEqual({ trusted: '<svg/>' });
+		expect(inert('<svg><g/></svg>')).toEqual({ trusted: '<svg><g/></svg>' });
+		expect(made).toEqual([INERT_POLICY_NAME]);
+		expect(inertMarkupWith(undefined)('<svg/>')).toBe('<svg/>');
+		const refusing = {
+			createPolicy() {
+				throw new TypeError('not allowed');
+			}
+		};
+		expect(inertMarkupWith(refusing)('<svg/>')).toBe('<svg/>');
 	});
 });

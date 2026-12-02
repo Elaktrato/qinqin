@@ -17,7 +17,7 @@
     ["form-action", "'self'"],
     ["frame-ancestors", "'none'"],
     ["require-trusted-types-for", "'script'"],
-    ["trusted-types", "svelte-trusted-html", "default"],
+    ["trusted-types", "svelte-trusted-html", "default", "qinqin-inert-parse"],
     ["report-uri", "/api/csp-report"]
   ],
   "api": [
@@ -36,6 +36,6 @@
     "Permissions-Policy": "camera=(self), microphone=(), geolocation=(), payment=(), usb=(), serial=(), hid=(), midi=(), accelerometer=(), gyroscope=(), magnetometer=(), display-capture=(), screen-wake-lock=(self), clipboard-write=(self), web-share=(self), fullscreen=(self), publickey-credentials-get=(self), publickey-credentials-create=(self)"
   },
   "hsts": { "header": "Strict-Transport-Security", "value": "max-age=31536000" },
-  "trustedTypesPolicies": ["svelte-trusted-html", "default"],
+  "trustedTypesPolicies": ["svelte-trusted-html", "default", "qinqin-inert-parse"],
   "report": { "route": "POST /api/csp-report", "status": 204, "maxBytes": 16384, "logLinesPerMinute": 30 }
 }

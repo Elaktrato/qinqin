@@ -23,11 +23,12 @@ every static file and the service worker script) carries the **app policy**; it 
   The one inline style attribute allowed is SvelteKit's route announcer, by the hash of its exact text
   (`style-src-attr 'unsafe-hashes' 'sha256-…'`); `announcer.test.ts` recomputes it from the installed SvelteKit.
 - **Trusted Types** (`require-trusted-types-for 'script'`): a string reaching an HTML, script or script-URL sink
-  goes through a policy. Two may exist: Svelte's `svelte-trusted-html` (its compiled templates) and the app's
+  goes through a policy. Three may exist: Svelte's `svelte-trusted-html` (its compiled templates); the app's
   `default` (`apps/web/src/lib/security/trustedTypes.ts`, installed by `hooks.client.ts`), which passes only the
   empty string to an HTML sink and only this origin's `/_app/immutable/…/*.js` and `/service-worker.js` as script
-  URLs (the optimizer worker, the worker registration), and refuses script text. No `{@html}`, no `innerHTML` of
-  the app's own.
+  URLs (the optimizer worker, the worker registration), and refuses script text; and `qinqin-inert-parse`, used only
+  for `DOMParser.parseFromString` of pack pictures (`lib/api/svg.ts`), whose parsed document runs nothing and is
+  walked against an allowlist into new nodes. No `{@html}`, no `innerHTML` of the app's own.
 - **Images and media:** `'self'` and `blob:` (pictures, photos, avatars and audio clips are fetched with the token
   and shown from object URLs). No `data:` URLs.
 - **Network:** `connect-src 'self'`. Every outbound call (AI, text sources, mail, push) is the server's; Web Push

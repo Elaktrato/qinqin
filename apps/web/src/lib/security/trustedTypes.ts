@@ -56,3 +56,32 @@ export function installDefaultPolicy(
 		return false;
 	}
 }
+
+/**
+ * The policy for markup that is only *parsed*, never inserted: `DOMParser.parseFromString` is an HTML sink too, but
+ * its document runs nothing, and its one user (lib/api/svg.ts, pack pictures) walks the result against an allowlist
+ * and builds new nodes. Use it for nothing that reaches the page.
+ */
+export const INERT_POLICY_NAME = 'qinqin-inert-parse';
+
+/** The trusted form of markup for an inert parse; the plain string without Trusted Types. */
+export type InertMarkup = (markup: string) => string;
+
+/** inertMarkupWith makes the inert-parse policy on `tt` once (lazily) and returns the function that applies it. */
+export function inertMarkupWith(tt: TrustedTypesLike | undefined): InertMarkup {
+	let policy: { createHTML(markup: string): unknown } | null | undefined;
+	return (markup) => {
+		if (policy === undefined) {
+			try {
+				policy = tt ? (tt.createPolicy(INERT_POLICY_NAME, { createHTML: (s: string) => s }) as typeof policy) : null;
+			} catch {
+				policy = null;
+			}
+		}
+		// A TrustedHTML where the browser has Trusted Types; typed as the string the DOM APIs are declared with.
+		return (policy ? policy.createHTML(markup) : markup) as string;
+	};
+}
+
+/** inertMarkup is inertMarkupWith on this page's Trusted Types. */
+export const inertMarkup: InertMarkup = inertMarkupWith((globalThis as { trustedTypes?: TrustedTypesLike }).trustedTypes);

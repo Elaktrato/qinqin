@@ -55,8 +55,9 @@ const APIPolicy = "default-src 'none'; frame-ancestors 'none'; base-uri 'none'; 
 // runs. Styles come only from the build's files: Svelte writes styles
 // through the CSSOM, which the policy does not restrict. Pictures, photos,
 // avatars and audio clips are fetched with the token and shown from blob:
-// URLs. Trusted Types guard every script sink: Svelte's own policy and the
-// app's default one (apps/web/src/lib/security/trustedTypes.ts).
+// URLs. Trusted Types guard every script sink: Svelte's own policy, the
+// app's default one and its inert-parse one for DOMParser
+// (apps/web/src/lib/security/trustedTypes.ts).
 func AppPolicy(scriptHashes []string) string {
 	script := append([]string{"'self'"}, scriptHashes...)
 	return strings.Join([]string{
@@ -76,7 +77,7 @@ func AppPolicy(scriptHashes []string) string {
 		"form-action 'self'",
 		"frame-ancestors 'none'",
 		"require-trusted-types-for 'script'",
-		"trusted-types svelte-trusted-html default",
+		"trusted-types svelte-trusted-html default qinqin-inert-parse",
 		"report-uri " + ReportPath,
 	}, "; ")
 }
