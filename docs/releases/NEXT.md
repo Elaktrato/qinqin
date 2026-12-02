@@ -33,6 +33,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   group and its group admins, never the member list; group admins never see anyone's study data. Every change is in
   the audit log; deleting an account ends its memberships; a personal backup lists your groups for information.
   Groups are the base for the permissions, defaults and classes that follow.
+- **Announcements** (#320, Settings → Admin → Announcements, a group's page, the account menu's Announcements):
+  administrators announce to everyone or to groups, group admins to their own group; a dismissible banner at the top
+  of the app (important ones also on the sign-in page when they go to everyone), a start and end, optional
+  translations and, with a mail server, one email per confirmed address. Migration 085 adds the tables.
 - **Secrets at rest** (#328): a new page lists where every secret lives and how it is protected
   ([Secrets at rest](../wiki/Admin-secrets.md)). `qinqin secret status` counts the values sealed with
   `QINQIN_SECRET`, `qinqin secret rotate` re-seals all of them under a new secret in one transaction (a wrong old

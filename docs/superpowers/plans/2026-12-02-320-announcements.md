@@ -73,7 +73,7 @@ deletes it; removing the author's role keeps it.
 
 ### Email
 
-`email: true` (server administrators only, only when mail is configured: 409 `mail_not_configured`) mails the
+`email: true` (server administrators only, only when mail is configured: 409 `mail_unavailable` (the existing code)) mails the
 audience once, after the start: one mail per recipient (no shared recipient list), in the recipient's interface
 language (and that language's translation when there is one). Recipients: active accounts with a **verified**
 address, in the audience when the mail goes, who have not dismissed it. A scheduler (`internal/announcements`,
@@ -191,7 +191,78 @@ replayed by the web; Go replays the validation of each case).
 
 ## i18n: not reviewed (for #376)
 
-(Filled when the strings land.)
+No teacher reviews (owner decision 2026-12-02). Checked by hand against `docs/i18n/{de,ja}/GLOSSARY.md`: de uses
+„Ankündigung“ (the glossary's „Mitteilung“ is notifications), „Gruppen-Admin“, „die Administration“ for the server
+admin, „ausblenden“ for dismiss (as `app.notice.dismiss`), du; ja uses お知らせ, グループ管理者, サーバー管理者,
+閉じる (as `app.notice.dismiss`), です/ます, no あなた, no spaces around placeholders (full-width colons).
+
+New web keys (en, de, ja, notes), 63:
+
+- `announcements.audience.all`
+- `announcements.audience.groups`
+- `announcements.banner.dismiss`
+- `announcements.banner.label`
+- `announcements.editor.addTranslation`
+- `announcements.editor.audience`
+- `announcements.editor.body`
+- `announcements.editor.bodyHint`
+- `announcements.editor.cancel`
+- `announcements.editor.edit`
+- `announcements.editor.email`
+- `announcements.editor.emailHint`
+- `announcements.editor.emailOff`
+- `announcements.editor.end`
+- `announcements.editor.endHint`
+- `announcements.editor.groupAudience`
+- `announcements.editor.lang`
+- `announcements.editor.langHint`
+- `announcements.editor.new`
+- `announcements.editor.noGroups`
+- `announcements.editor.problem.end`
+- `announcements.editor.problem.groups`
+- `announcements.editor.problem.languages`
+- `announcements.editor.problem.text`
+- `announcements.editor.publish`
+- `announcements.editor.removeTranslation`
+- `announcements.editor.save`
+- `announcements.editor.severity`
+- `announcements.editor.signInHint`
+- `announcements.editor.start`
+- `announcements.editor.startHint`
+- `announcements.editor.title`
+- `announcements.editor.translations`
+- `announcements.editor.translationsHint`
+- `announcements.ended`
+- `announcements.error.delete`
+- `announcements.error.dismiss`
+- `announcements.error.load`
+- `announcements.error.save`
+- `announcements.from.group`
+- `announcements.from.server`
+- `announcements.manage.by`
+- `announcements.manage.confirmDelete`
+- `announcements.manage.delete`
+- `announcements.manage.deleteNamed`
+- `announcements.manage.edit`
+- `announcements.manage.editNamed`
+- `announcements.manage.introGroup`
+- `announcements.manage.introServer`
+- `announcements.manage.mailed`
+- `announcements.manage.mailing`
+- `announcements.manage.none`
+- `announcements.manage.title`
+- `announcements.menu`
+- `announcements.none`
+- `announcements.severity.important`
+- `announcements.severity.info`
+- `announcements.state.ended`
+- `announcements.state.scheduled`
+- `announcements.state.showing`
+- `announcements.title`
+- `apiError.announcementLimit`
+- `settings.admin.announcements`
+
+New mail keys (server `internal/mail/messages/{en,de,ja}.json`): `mail.announcement.subject`, `mail.announcement.body`.
 
 ## Execution record
 

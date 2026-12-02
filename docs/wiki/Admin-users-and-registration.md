@@ -33,7 +33,20 @@ Groups bring people on one server together: a family, a class, a book club, a te
 - **Group admins** (a role below the server administrators) manage their own group on its page (`/groups/<id>`): they invite an existing account by its exact username (the person accepts or declines), remove plain members, lock or unlock leaving, edit the description and make invite links. They cannot rename or delete the group, make other group admins, reach another group, or touch anyone's account, password, two-step sign-in or deletion, and they never see anyone's decks, journal or study history.
 - **Invite links** of a group add their user to it. A group admin's link always expires (1 to 90 days) and works only while they are still a group admin; it creates accounts only when the group allows new accounts. An administrator's link (Admin → Invites with a group) may create accounts in any case. Members join with the link at `/groups#join=...`.
 - **Leaving**: members leave a group on its page unless leaving is locked. The last group admin cannot leave; name another one first. **Deleting** a group (typed name and your password) removes its memberships and invite links, never an account or study data. A deleted account's memberships go with it; a group whose last group admin was deleted stays, without one.
+- Group admins can also write **announcements** to their group (below).
 - Making someone a group admin, allowing new accounts and deleting a group ask for your password again (below). Every change is in the audit log with who made it.
+
+## Announcements (Admin → Announcements)
+
+A message to everyone or to groups (#320): planned maintenance, a new course, a class note. It shows as a banner at the top of the app until each person dismisses it or it ends; the account menu's **Announcements** lists the current and past ones.
+
+- **Write**: a title, a text (plain text; web addresses such as `https://…` become links, nothing else is formatted), the text's language, **Info** or **Important**, a start (empty: now) and an optional end. **Who sees it**: everyone, or chosen groups. The audience is worked out each time someone opens the app: a person who joins a group later sees its announcements, one who leaves no longer does; a person only asked to join sees none.
+- **Translations**: optionally the same title and text in other languages; everyone sees the one for their interface language, else the main text.
+- **Important announcements to everyone** also show on the sign-in page. Group announcements never do.
+- **Email** (needs a [mail server](Admin-email-and-security)): one mail per person, only to confirmed addresses, in their language, after the start; it skips people who already dismissed the banner and is paced by the server's hourly mail limit. The subject names only your site.
+- **Group admins** write to their own group on the group's page; such an announcement belongs to the group (any of its group admins edits or deletes it) and cannot be emailed. Here you see them too and can edit or delete them.
+- **Delete rules**: deleting a group deletes its own announcements and those that went to that group only (never widening them to everyone). A deleted account's dismissals go; announcements it wrote stay without an author. The server backup holds announcements; a personal backup does not.
+- At most 200 server announcements and 50 per group are kept. Every change is in the audit log (by id, never the text).
 
 ## Users (Admin → Users)
 
