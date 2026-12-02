@@ -20,6 +20,8 @@ describe('parsePushPayload', () => {
 	it('reads the documented payload', () => {
 		expect(parsePushPayload(data(() => ({ v: 1, kind: 'due', count: 15, route: '/study' })))).toEqual({ kind: 'due', count: 15, route: '/study' });
 		expect(parsePushPayload(data(() => ({ v: 1, kind: 'goal', count: null, route: '/study' })))).toEqual({ kind: 'goal', count: null, route: '/study' });
+		// Journal sharing (#59, docs/contracts/journal-sharing/api.json push.payload).
+		expect(parsePushPayload(data(() => ({ v: 1, kind: 'journal', count: null, route: '/shared-journal' })))).toEqual({ kind: 'journal', count: null, route: '/shared-journal' });
 	});
 	it('is generic for no data, malformed JSON, a non-object or an unknown kind', () => {
 		const generic = { kind: 'generic', count: null, route: '/study' };

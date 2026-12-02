@@ -11,6 +11,7 @@ The AI features (a review with corrections in the margin, topic ideas, a [conver
 On a wide screen the journal is three columns: your entries on the left (date, title, a small dot when an entry has been reviewed), the page in the middle (date, title, text), and the margin on the right (topic ideas while you write; corrections after a review, like comments in a document). From 720 px the page and margin stay side by side and the entries move behind an **All entries** link; on a phone the list is its own view and the entry shows one column.
 
 - **New entry** starts one; the text saves by itself as you type ("Saving…", "Saved"; "Not saved. Retrying when you keep typing, or press Save."). An entry holds up to 50,000 characters; a review reads at most 5,000 ("Longer than 5,000 characters: you can save it, but shorten it to get a review"). **Delete** removes an entry and its review (asked first).
+- **Share this entry** (below the text) lets friends and groups read it, comment and suggest corrections ([Journal sharing](Journal-sharing)).
 - **Upload photo** starts a photo draft ([Photo to entry](#photo-to-entry)); **Resume photo draft** comes back to an open one.
 - **Journal settings** (per workspace): **Correction guidance** (up to 2,000 characters, for example "I am a beginner, keep explanations short"; it cannot change the languages or the format of the review) and the **Explanation language** the AI explains in (English, German, French, Spanish, Italian, Portuguese, Dutch, Russian, Japanese, Chinese (Simplified), Chinese (Traditional) or Korean).
 

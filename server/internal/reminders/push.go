@@ -62,13 +62,24 @@ func (p *PushProvider) SenderFor(ctx context.Context) (PushSender, error) {
 // SendTest posts one "test" notification to each of the user's subscriptions
 // and reports how many were delivered; gone subscriptions are deleted.
 func SendTest(ctx context.Context, db *sql.DB, sender PushSender, userID int64, now time.Time) (delivered, total int, err error) {
+	return SendNotice(ctx, db, sender, userID, Kind("test"), "/study", now)
+}
+
+// KindJournal is the push of journal sharing (#59): something new on a
+// shared journal entry (no count; it opens /shared-journal).
+const KindJournal Kind = "journal"
+
+// SendNotice posts one notification of kind (no count) that opens route to
+// each of the user's subscriptions and reports how many were delivered;
+// gone subscriptions are deleted.
+func SendNotice(ctx context.Context, db *sql.DB, sender PushSender, userID int64, kind Kind, route string, now time.Time) (delivered, total int, err error) {
 	subs, err := subscriptionsOf(ctx, db, userID)
 	if err != nil {
 		return 0, 0, err
 	}
 	for _, s := range subs {
 		total++
-		serr := sender.Send(ctx, s.sub, payload(Kind("test"), nil), webpush.Options{TTL: time.Hour, Urgency: "normal"})
+		serr := sender.Send(ctx, s.sub, payloadTo(kind, nil, route), webpush.Options{TTL: time.Hour, Urgency: "normal"})
 		switch {
 		case serr == nil:
 			delivered++

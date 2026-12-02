@@ -200,6 +200,7 @@ export const API_ERROR_KEYS: Readonly<Record<string, MessageKey>> = {
 	theme_contrast: 'apiError.themeContrast',
 	theme_limit: 'apiError.themeLimit',
 	friend_limit: 'apiError.friendLimit',
+	entry_changed: 'apiError.entryChanged',
 	import_encoding: 'apiError.importEncoding',
 	import_empty: 'apiError.importEmpty',
 	url_blocked: 'apiError.urlBlocked',

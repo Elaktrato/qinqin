@@ -66,6 +66,19 @@ var gatedRoutes = map[string]permissions.Key{
 	"PUT /api/friends/{userId}/goal":        permissions.Social,
 	"DELETE /api/friends/{userId}/goal":     permissions.Social,
 
+	// Journal sharing (#59): every route.
+	"GET /api/journal/entries/{id}/share":                  permissions.ShareJournal,
+	"PUT /api/journal/entries/{id}/share":                  permissions.ShareJournal,
+	"DELETE /api/journal/entries/{id}/share":               permissions.ShareJournal,
+	"GET /api/journal/shared":                              permissions.ShareJournal,
+	"GET /api/journal/shared/{id}":                         permissions.ShareJournal,
+	"POST /api/journal/shared/{id}/comments":               permissions.ShareJournal,
+	"POST /api/journal/shared/{id}/corrections":            permissions.ShareJournal,
+	"PUT /api/journal/shared/{id}/corrections/{commentId}": permissions.ShareJournal,
+	"DELETE /api/journal/shared/{id}/comments/{commentId}": permissions.ShareJournal,
+	"GET /api/journal/shared/notices":                      permissions.ShareJournal,
+	"POST /api/journal/shared/notices/seen":                permissions.ShareJournal,
+
 	"PUT /api/me/interface-language": permissions.ChangeLanguage,
 
 	// Your themes (#311): making or importing one; listing, exporting and deleting stay free.

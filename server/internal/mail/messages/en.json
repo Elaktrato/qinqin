@@ -10,6 +10,8 @@
 	"mail.inactiveKept.body": "Your data is kept for now.",
 	"mail.inactiveWarning.body": "Hello {user},\n\nyour account on {site} has not been used for a long time. The administrators of {site} remove accounts that are not used.\n\n{lines}\n\nTo keep your account, sign in before that date: {link}\nSigning in once is enough.\n\nIf you no longer need the account, you do not have to do anything.\n",
 	"mail.inactiveWarning.subject": "Your {site} account will be removed if you do not sign in",
+	"mail.journalActivity.body": "On {site}, someone shared a journal entry with you, or answered on one you shared or commented on.\n\nOpen qinqin: {link}\n\nYou get this email because email reminders are on. You can change them in Settings, Notifications.\n",
+	"mail.journalActivity.subject": "New activity on shared journal entries",
 	"mail.loginCode.body": "Your sign-in code for {site} is:\n\n{code}\n\nIt is valid for {minutes} minutes and works once.\n\nIf this was not you, ignore this message and do not share the code with anyone.\n",
 	"mail.loginCode.subject": "Your qinqin sign-in code",
 	"mail.mfaCode.body": "Your two-step check code for {site} is:\n\n{code}\n\nIt is valid for {minutes} minutes and works once.\n\nIf this was not you, someone knows your password: change it and ignore this code.\n",

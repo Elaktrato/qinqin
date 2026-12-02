@@ -10,6 +10,8 @@
 	"mail.inactiveKept.body": "Deine Daten bleiben vorerst erhalten.",
 	"mail.inactiveWarning.body": "Hallo {user},\n\ndein Konto auf {site} wurde lange nicht benutzt. Die Administration von {site} entfernt Konten, die nicht benutzt werden.\n\n{lines}\n\nWenn du dein Konto behalten möchtest, melde dich vor diesem Datum an: {link}\nEine Anmeldung genügt.\n\nWenn du das Konto nicht mehr brauchst, musst du nichts tun.\n",
 	"mail.inactiveWarning.subject": "Dein Konto auf {site} wird entfernt, wenn du dich nicht anmeldest",
+	"mail.journalActivity.body": "Auf {site} hat jemand einen Tagebucheintrag mit dir geteilt oder auf einen geantwortet, den du geteilt oder kommentiert hast.\n\nqinqin öffnen: {link}\n\nDu bekommst diese E-Mail, weil du Erinnerungen per E-Mail eingeschaltet hast. Du kannst sie unter Einstellungen, Mitteilungen ändern.\n",
+	"mail.journalActivity.subject": "Neues bei geteilten Tagebucheinträgen",
 	"mail.loginCode.body": "Dein Anmeldecode für {site} lautet:\n\n{code}\n\nEr ist {minutes} Minuten gültig und lässt sich nur einmal verwenden.\n\nWarst du das nicht, ignoriere diese Nachricht und gib den Code an niemanden weiter.\n",
 	"mail.loginCode.subject": "Dein qinqin-Anmeldecode",
 	"mail.mfaCode.body": "Dein Bestätigungscode für die Zwei-Faktor-Anmeldung bei {site} lautet:\n\n{code}\n\nEr ist {minutes} Minuten gültig und lässt sich nur einmal verwenden.\n\nWarst du das nicht, kennt jemand dein Passwort: Ändere es und ignoriere diesen Code.\n",

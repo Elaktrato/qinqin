@@ -8,6 +8,8 @@ import (
 	"testing"
 
 	"qinqin/internal/groups"
+	// The registered content kinds (rules.json "kinds") as the server has them.
+	_ "qinqin/internal/journalshare"
 	"qinqin/internal/safety"
 )
 

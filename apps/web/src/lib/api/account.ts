@@ -124,6 +124,8 @@ export interface SelfDeletionPreview {
 	warnings?: number;
 	/** Your friends (#236). */
 	friends?: number;
+	/** Your shared journal entries (#59). */
+	journalShares?: number;
 }
 
 export function accountDeletionPreview(): Promise<SelfDeletionPreview> {

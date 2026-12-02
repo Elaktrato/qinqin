@@ -32,13 +32,16 @@ const (
 	// member reaches and is reached by only the group admins of their
 	// groups and server admins (safety.CanInteract).
 	DirectContact Key = "directContact"
+	// ShareJournal gates journal sharing (#59): sharing one's entries and
+	// reading, commenting and correcting what others shared.
+	ShareJournal Key = "shareJournal"
 )
 
-var keys = []Key{UploadTexts, AIOwnKey, ChangeLanguage, ChangeTheme, ImportDictionaries, Social, DirectContact}
+var keys = []Key{UploadTexts, AIOwnKey, ChangeLanguage, ChangeTheme, ImportDictionaries, Social, DirectContact, ShareJournal}
 
-// reserved names belong to features still to come (#142, #59); they are
-// refused until their issue adds them.
-var reserved = []Key{"publishDecks", "shareTexts", "shareJournal"}
+// reserved names belong to features still to come (#142, the shared
+// library); they are refused until their issue adds them.
+var reserved = []Key{"publishDecks", "shareTexts"}
 
 // Keys returns the shipped keys in display order.
 func Keys() []Key { return slices.Clone(keys) }

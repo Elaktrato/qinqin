@@ -170,6 +170,16 @@
 		"reason": "The service worker's English fallback for a push notification when the page has stored no texts (docs/contracts/pwa/README.md, Push notifications); pushTexts.test.ts pins it to messages/en.json."
 	},
 	{
+		"file": "lib/pwa/sw/pushTexts.ts",
+		"text": "Shared journal",
+		"reason": "The service worker's English fallback for a push notification when the page has stored no texts (docs/contracts/pwa/README.md, Push notifications); pushTexts.test.ts pins it to messages/en.json."
+	},
+	{
+		"file": "lib/pwa/sw/pushTexts.ts",
+		"text": "There is something new on a shared journal entry.",
+		"reason": "The service worker's English fallback for a push notification when the page has stored no texts (docs/contracts/pwa/README.md, Push notifications); pushTexts.test.ts pins it to messages/en.json."
+	},
+	{
 		"file": "lib/admin/HealthAdmin.svelte",
 		"text": "qinqin doctor",
 		"reason": "A command an administrator runs on the server (#309); commands are never translated."

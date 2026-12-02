@@ -164,7 +164,15 @@
 		"access": "user"
 	},
 	{
+		"pattern": "DELETE /api/journal/entries/{id}/share",
+		"access": "user"
+	},
+	{
 		"pattern": "DELETE /api/journal/photos/{id}",
+		"access": "user"
+	},
+	{
+		"pattern": "DELETE /api/journal/shared/{id}/comments/{commentId}",
 		"access": "user"
 	},
 	{
@@ -636,11 +644,27 @@
 		"access": "user"
 	},
 	{
+		"pattern": "GET /api/journal/entries/{id}/share",
+		"access": "user"
+	},
+	{
 		"pattern": "GET /api/journal/photos/{id}",
 		"access": "user"
 	},
 	{
 		"pattern": "GET /api/journal/settings",
+		"access": "user"
+	},
+	{
+		"pattern": "GET /api/journal/shared",
+		"access": "user"
+	},
+	{
+		"pattern": "GET /api/journal/shared/notices",
+		"access": "user"
+	},
+	{
+		"pattern": "GET /api/journal/shared/{id}",
 		"access": "user"
 	},
 	{
@@ -1336,6 +1360,18 @@
 		"access": "user"
 	},
 	{
+		"pattern": "POST /api/journal/shared/notices/seen",
+		"access": "user"
+	},
+	{
+		"pattern": "POST /api/journal/shared/{id}/comments",
+		"access": "user"
+	},
+	{
+		"pattern": "POST /api/journal/shared/{id}/corrections",
+		"access": "user"
+	},
+	{
 		"pattern": "POST /api/journal/suggestions",
 		"access": "user"
 	},
@@ -1536,11 +1572,19 @@
 		"access": "user"
 	},
 	{
+		"pattern": "PUT /api/journal/entries/{id}/share",
+		"access": "user"
+	},
+	{
 		"pattern": "PUT /api/journal/photos/{id}/keepalive",
 		"access": "user"
 	},
 	{
 		"pattern": "PUT /api/journal/settings",
+		"access": "user"
+	},
+	{
+		"pattern": "PUT /api/journal/shared/{id}/corrections/{commentId}",
 		"access": "user"
 	},
 	{

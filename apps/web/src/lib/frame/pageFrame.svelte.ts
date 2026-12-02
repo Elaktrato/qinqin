@@ -86,6 +86,8 @@ const ROUTE_TITLES: Record<string, () => string> = {
 	// Groups (#313) are no section; the group page sets its own name.
 	'/groups': () => t('groups.title'),
 	'/friends': () => t('friends.title'),
+	// The shared journal (#59) is no section; a shared entry keeps its title.
+	'/shared-journal': () => t('journalShare.title'),
 	// Announcements (#320) are no section either.
 	'/announcements': () => t('announcements.title')
 };
@@ -107,5 +109,5 @@ export function phoneTitle(
 	if (section) return section.label;
 	const trimmed = path.length > 1 ? path.replace(/\/+$/, '') : path;
 	const first = `/${trimmed.split('/')[1] ?? ''}`;
-	return (ROUTE_TITLES[trimmed] ?? (first === '/practice' || first === '/notebook' || first === '/groups' ? ROUTE_TITLES[first] : undefined))?.() ?? APP_NAME;
+	return (ROUTE_TITLES[trimmed] ?? (['/practice', '/notebook', '/groups', '/shared-journal'].includes(first) ? ROUTE_TITLES[first] : undefined))?.() ?? APP_NAME;
 }

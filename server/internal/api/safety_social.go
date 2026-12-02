@@ -43,6 +43,13 @@ var socialRoutes = map[string]string{
 	"POST /api/friends/{userId}/nudges":     "the friend in the path",
 	"GET /api/friends/nudges":               "list: each nudge's sender (canReach)",
 	"PUT /api/friends/{userId}/goal":        "the friend in the path",
+	// Journal sharing (#59): every one also checks the other person's shareJournal permission (journalReach).
+	"PUT /api/journal/entries/{id}/share":       "each person in people (a friend in reach); a group's members get notices only in reach",
+	"GET /api/journal/shared":                   "list: each share's owner (journalReach)",
+	"GET /api/journal/shared/{id}":              "the share's owner; the owner: each commenter (journalReach)",
+	"POST /api/journal/shared/{id}/comments":    "the share's owner and the author replied to",
+	"POST /api/journal/shared/{id}/corrections": "the share's owner",
+	"GET /api/journal/shared/notices":           "list: each notice's actor (journalReach)",
 }
 
 // socialSegments are the path segments that make a route social: one whose
@@ -62,6 +69,12 @@ var notSocial = map[string]string{
 	"PUT /api/friends/{userId}/mute":     "the caller's own setting about a friend; reaches nobody",
 	"POST /api/friends/nudges/{id}/seen": "the caller's own notice; reaches nobody",
 	"DELETE /api/friends/{userId}/goal":  "ending the shared goal ends contact, also across a block",
+	// Journal sharing (#59).
+	"GET /api/journal/entries/{id}/share":                  "the caller's own entry's audience; reaches nobody",
+	"DELETE /api/journal/entries/{id}/share":               "ending a share ends contact, also across a block",
+	"PUT /api/journal/shared/{id}/corrections/{commentId}": "the owner's decision on their own entry (a notice goes only to people in reach)",
+	"DELETE /api/journal/shared/{id}/comments/{commentId}": "removing content ends contact, also across a block",
+	"POST /api/journal/shared/notices/seen":                "the caller's own notices; reaches nobody",
 }
 
 // undeclaredSocialRoutes is the rule of TestEverySocialRouteIsDeclared:

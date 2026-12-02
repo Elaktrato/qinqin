@@ -36,6 +36,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   numbers, the current course section; all off), send "Keep going!" or "Study together?" nudges (muted per friend,
   20 a day) and take on a shared goal for the week. The administrator switches it off with the new **Friends**
   permission's default; **Contact other members** (`directContact`) turns on #329's contact rule. Migration 092.
+- **Journal sharing** (#59, `/shared-journal`, the journal editor's **Share this entry**): share an entry with
+  friends and groups; readers comment and suggest corrections marked like the AI review's, and the author accepts,
+  dismisses or replies to each (accepting never edits the entry). Photos are never shared. New activity shows in the
+  app and, for the first unseen notice, by push or email through the reminder channels. The new **Journal sharing**
+  permission (`shareJournal`) switches it off per group or by default. Migration 094.
 - **Maintenance mode** (#340, Settings → Admin → Maintenance, `qinqin maintenance on|off|status`,
   `QINQIN_MAINTENANCE`): a read-only state with a message for everyone before an update or a restore. Reading and
   studying go on (reviews wait on the device and are sent afterwards), administrators sign in and do the maintenance

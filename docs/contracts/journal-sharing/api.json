@@ -1,0 +1,46 @@
+{
+ "version": 1,
+ "rule": "journal-sharing/api",
+ "note": "The answers of the journal sharing routes (#59, README.md). Decoded by Go (server/internal/journalshare/contract_test.go: the limits; server/internal/api/contract_journal_share_test.go: a live answer has exactly the shape of entry.answer) and by the web (apps/web/src/lib/api/journalShare.test.ts). A correction is a comment of kind correction with the review's annotation (journal/README.md) and a status; a comment has no annotation and no status. replyTo is null at the top level; replies are listed under their top-level comment or correction and never have replies.",
+ "limits": {"maxPeople": 50, "maxGroups": 20, "commentRunes": 2000, "fieldRunes": 1000, "maxComments": 500, "contextRunes": 8, "seenIds": 200, "budgets": {"share": 50, "comment": 100}},
+ "statuses": ["open", "accepted", "dismissed"],
+ "noticeKinds": ["shared", "comment", "correction", "reply", "accepted", "dismissed"],
+ "share": {
+  "route": "GET|PUT /api/journal/entries/{id}/share?workspace=",
+  "put": {"people": [7], "groups": [3]},
+  "answer": {"share": {"id": 12, "entryId": "01JDX5N3Q0", "createdAt": "2026-12-02T09:00:00Z", "people": [{"userId": 7, "username": "mei"}], "groups": [{"id": 3, "name": "Class 3B"}]}},
+  "none": {"share": null}
+ },
+ "list": {
+  "route": "GET /api/journal/shared",
+  "answer": {
+   "withMe": [{"id": 14, "owner": {"userId": 9, "username": "tom"}, "title": "Kino", "date": "2026-12-01", "updatedAt": "2026-12-01T20:00:00Z", "comments": 2, "sharedAt": "2026-12-01T20:05:00Z"}],
+   "mine": [{"id": 12, "owner": {"userId": 4, "username": "ana"}, "title": "Mein Wochenende", "date": "2026-11-30", "updatedAt": "2026-11-30T18:00:00Z", "comments": 0, "sharedAt": "2026-12-02T09:00:00Z"}]
+  }
+ },
+ "entry": {
+  "route": "GET /api/journal/shared/{id}",
+  "answer": {
+   "id": 14, "owner": {"userId": 9, "username": "tom"}, "mine": false,
+   "title": "Kino", "date": "2026-12-01", "text": "Ich habe gestern ins Kino gegangen.", "textHash": "fnv1a64:5b1f0c0e6f2d8a41", "updatedAt": "2026-12-01T20:00:00Z",
+   "corrections": [
+    {"id": 31, "author": {"userId": 4, "username": "ana"}, "kind": "correction", "text": "gehen takes sein", "replyTo": null,
+     "annotation": {"id": "p31", "quote": "habe", "prefix": "Ich ", "suffix": " gestern", "correction": "bin", "explanation": "gehen takes sein", "category": "", "kind": "mistake"},
+     "status": "accepted", "createdAt": "2026-12-02T08:00:00Z", "updatedAt": "2026-12-02T08:30:00Z",
+     "replies": [{"id": 33, "author": {"userId": 9, "username": "tom"}, "kind": "comment", "text": "Danke!", "replyTo": 31, "createdAt": "2026-12-02T08:31:00Z", "updatedAt": "2026-12-02T08:31:00Z"}]}
+   ],
+   "comments": [
+    {"id": 32, "author": {"userId": 4, "username": "ana"}, "kind": "comment", "text": "Schön geschrieben!", "replyTo": null, "createdAt": "2026-12-02T08:05:00Z", "updatedAt": "2026-12-02T08:05:00Z"}
+   ]
+  }
+ },
+ "comment": {"route": "POST /api/journal/shared/{id}/comments", "post": {"text": "Danke!", "replyTo": 31}, "status": 201},
+ "correction": {"route": "POST /api/journal/shared/{id}/corrections", "post": {"start": 4, "end": 8, "textHash": "fnv1a64:5b1f0c0e6f2d8a41", "correction": "bin", "explanation": "gehen takes sein", "kind": "mistake"}, "status": 201, "stale": {"status": 409, "error": "entry_changed"}},
+ "decide": {"route": "PUT /api/journal/shared/{id}/corrections/{commentId}", "put": {"status": "accepted"}, "status": 200},
+ "notices": {
+  "route": "GET /api/journal/shared/notices",
+  "answer": {"notices": [{"id": 51, "shareId": 14, "what": "correction", "username": "ana", "title": "Kino", "createdAt": "2026-12-02T08:00:00Z"}]}
+ },
+ "seen": {"route": "POST /api/journal/shared/notices/seen", "post": {"ids": [51]}, "status": 204},
+ "push": {"payload": {"v": 1, "kind": "journal", "count": null, "route": "/shared-journal"}}
+}

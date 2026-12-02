@@ -57,10 +57,11 @@ type UserTable struct {
 }
 
 const (
-	skipFriends  = "links to other people of this server (#236): their ids mean nothing elsewhere"
-	skipSecurity = "security or account data: never part of a personal export"
-	skipDraft    = "temporary drafts"
-	skipIndex    = "a derived search index, rebuilt from the content"
+	skipFriends       = "links to other people of this server (#236): their ids mean nothing elsewhere"
+	skipJournalShares = "shared journal entries and the comments of other people of this server (#59): their ids mean nothing elsewhere"
+	skipSecurity      = "security or account data: never part of a personal export"
+	skipDraft         = "temporary drafts"
+	skipIndex         = "a derived search index, rebuilt from the content"
 )
 
 // userTables lists every table whose rows are REMOVED with the user.
@@ -226,6 +227,41 @@ var userTables = []UserTable{
 	{Name: "friend_goals", Columns: []string{"user_id", "target_id"},
 		Statements: []string{`DELETE FROM friend_goals WHERE user_id = ?1 OR target_id = ?1`},
 		Export:     ExportSkip, ExportReason: skipFriends, Restore: RestoreKeep},
+	// Journal sharing (#59, migration 094): the user's shares (with every
+	// comment, correction, target and notice about them), their comments
+	// and replies elsewhere (with the replies to them), the targets naming
+	// them and their notices. Links to other people of this server: never in
+	// a personal export, kept on restore. Reports and hidden marks of the
+	// removed content go with it (safety.ForgetContent).
+	{Name: "journal_shares", Columns: []string{"user_id", "workspace_id"},
+		Statements: []string{
+			`DELETE FROM reports WHERE content_kind = 'journalComment' AND content_id IN (SELECT c.id FROM journal_share_comments c
+				WHERE c.user_id = ?1 OR c.share_id IN (SELECT id FROM journal_shares WHERE user_id = ?1)
+				OR c.reply_to IN (SELECT id FROM journal_share_comments WHERE user_id = ?1))`,
+			`DELETE FROM hidden_content WHERE content_kind = 'journalComment' AND content_id IN (SELECT c.id FROM journal_share_comments c
+				WHERE c.user_id = ?1 OR c.share_id IN (SELECT id FROM journal_shares WHERE user_id = ?1)
+				OR c.reply_to IN (SELECT id FROM journal_share_comments WHERE user_id = ?1))`,
+			`DELETE FROM reports WHERE content_kind = 'journalShare' AND content_id IN (SELECT id FROM journal_shares WHERE user_id = ?1)`,
+			`DELETE FROM hidden_content WHERE content_kind = 'journalShare' AND content_id IN (SELECT id FROM journal_shares WHERE user_id = ?1)`,
+			`DELETE FROM journal_share_notices WHERE share_id IN (SELECT id FROM journal_shares WHERE user_id = ?1)`,
+			`DELETE FROM journal_share_comments WHERE share_id IN (SELECT id FROM journal_shares WHERE user_id = ?1) AND reply_to IS NOT NULL`,
+			`DELETE FROM journal_share_comments WHERE share_id IN (SELECT id FROM journal_shares WHERE user_id = ?1)`,
+			`DELETE FROM journal_share_targets WHERE share_id IN (SELECT id FROM journal_shares WHERE user_id = ?1)`,
+			`DELETE FROM journal_shares WHERE user_id = ?1`,
+		},
+		PreviewKey: "journalShares", Count: `SELECT COUNT(*) FROM journal_shares WHERE user_id = ?1`, Export: ExportSkip, ExportReason: skipJournalShares, Restore: RestoreKeep},
+	{Name: "journal_share_comments", Columns: []string{"user_id"},
+		Statements: []string{
+			`DELETE FROM journal_share_comments WHERE reply_to IN (SELECT id FROM journal_share_comments WHERE user_id = ?1)`,
+			`DELETE FROM journal_share_comments WHERE user_id = ?1`,
+		},
+		Export: ExportSkip, ExportReason: skipJournalShares, Restore: RestoreKeep},
+	{Name: "journal_share_targets", Columns: []string{"user_id", "target_id"},
+		Statements: []string{`DELETE FROM journal_share_targets WHERE user_id = ?1 OR target_id = ?1`},
+		Export:     ExportSkip, ExportReason: skipJournalShares, Restore: RestoreKeep},
+	{Name: "journal_share_notices", Columns: []string{"user_id", "actor_id"},
+		Statements: []string{`DELETE FROM journal_share_notices WHERE user_id = ?1 OR actor_id = ?1`},
+		Export:     ExportSkip, ExportReason: skipJournalShares, Restore: RestoreKeep},
 	// The inactive account policy (#341, migration 088): the account's durable
 	// last activity and the policy's state for it. This server's bookkeeping:
 	// never exported, a restore keeps them.
@@ -352,6 +388,7 @@ type Preview struct {
 	Warnings             int `json:"warnings"`             // moderators' warnings to the user (#329)
 	Dictionaries         int `json:"dictionaries"`         // personal dictionaries (#318)
 	Friends              int `json:"friends"`              // the user's friends (#236)
+	JournalShares        int `json:"journalShares"`        // shared journal entries (#59)
 }
 
 // DeletionPreview counts what DeleteUser would remove, from the same
@@ -368,7 +405,7 @@ func DeletionPreview(ctx context.Context, sqlDB *sql.DB, id int64) (Preview, err
 		"books": &p.Books, "journalEntries": &p.JournalEntries, "journalConversations": &p.JournalConversations, "journalPhotos": &p.JournalPhotos, "aiKeys": &p.AIKeys, "sessions": &p.Sessions,
 		"overlays": &p.Overlays, "sentences": &p.Sentences, "exampleReports": &p.ExampleReports, "pictureReports": &p.PictureReports, "accessTokens": &p.AccessTokens, "avatar": &p.Avatar, "aiAudio": &p.AIAudio,
 		"translationExercises": &p.TranslationExercises, "searchIndex": &p.SearchIndex, "passkeys": &p.Passkeys, "linkedAccounts": &p.LinkedAccounts, "ownThemes": &p.OwnThemes, "groups": &p.Groups,
-		"blocks": &p.Blocks, "friends": &p.Friends, "warnings": &p.Warnings, "dictionaries": &p.Dictionaries}
+		"blocks": &p.Blocks, "friends": &p.Friends, "journalShares": &p.JournalShares, "warnings": &p.Warnings, "dictionaries": &p.Dictionaries}
 	for _, t := range userTables {
 		if t.PreviewKey == "" {
 			continue

@@ -87,6 +87,7 @@ var seedSQL = map[string][]string{
 	"journal_followups":         {`INSERT INTO journal_followups (user_id, workspace_id, source, source_id, threads, not_mistakes, updated_at) VALUES (?1, ?2, 'entry', 'e' || ?3, '[]', '[]', 't')`},
 	"translation_exercises":     {`INSERT INTO translation_exercises (user_id, workspace_id, id, prompt_key, prompt, answer, annotations, translations, created_at) VALUES (?1, ?2, 'x' || ?3, 'tatoeba:1', '{}', 'a', '[]', '[]', 't')`},
 	"translation_prompt_drafts": {`INSERT INTO translation_prompt_drafts (user_id, workspace_id, id, seq, text, language, level, created_at) VALUES (?1, ?2, 'd' || ?3, 1, 'a', 'en', 'beginner', 't')`},
+	"journal_shares":            {`INSERT INTO journal_shares (user_id, workspace_id, entry_id, created_at) VALUES (?1, ?2, 'e' || ?3, 't')`},
 	"journal_photos":            {`INSERT INTO journal_photos (id, user_id, workspace_id, created_at, last_seen_at) VALUES ('ph' || ?3, ?1, ?2, 't', 't')`},
 	"search_docs":               {`INSERT INTO search_docs (user_id, workspace_id, language, source, ref, title, body, updated_at) VALUES (?1, ?2, 'zh', 'journal', 'e' || ?3, '', 'x', 't')`},
 	// The seeded content queued its pieces (triggers); the queue keeps one row
@@ -100,8 +101,11 @@ var seedSQL = map[string][]string{
 // table: a table without a workspace_id whose rows hang off a row of a
 // workspace table (childTables).
 var childSeeds = map[string]string{
-	"library_bookmarks":  `INSERT INTO library_bookmarks (user_id, book_id, position, created_at) VALUES (?1, (SELECT id FROM library_books WHERE workspace_id = ?2), '0:0', 't')`,
-	"library_highlights": `INSERT INTO library_highlights (user_id, book_id, chapter, paragraph, start_cp, end_cp, text, created_at, updated_at) VALUES (?1, (SELECT id FROM library_books WHERE workspace_id = ?2), 0, 0, 0, 1, 'x', 't', 't')`,
+	"journal_share_targets":  `INSERT INTO journal_share_targets (share_id, user_id, target_id, created_at) VALUES ((SELECT id FROM journal_shares WHERE workspace_id = ?2), ?1, ?1, 't')`,
+	"journal_share_comments": `INSERT INTO journal_share_comments (share_id, user_id, kind, text, created_at, updated_at) VALUES ((SELECT id FROM journal_shares WHERE workspace_id = ?2), ?1, 'comment', 'x', 't', 't')`,
+	"journal_share_notices":  `INSERT INTO journal_share_notices (user_id, actor_id, share_id, what, created_at) VALUES (?1, ?1, (SELECT id FROM journal_shares WHERE workspace_id = ?2), 'comment', 't')`,
+	"library_bookmarks":      `INSERT INTO library_bookmarks (user_id, book_id, position, created_at) VALUES (?1, (SELECT id FROM library_books WHERE workspace_id = ?2), '0:0', 't')`,
+	"library_highlights":     `INSERT INTO library_highlights (user_id, book_id, chapter, paragraph, start_cp, end_cp, text, created_at, updated_at) VALUES (?1, (SELECT id FROM library_books WHERE workspace_id = ?2), 0, 0, 0, 1, 'x', 't', 't')`,
 }
 
 // child is a table whose column points at the id of a workspace table.

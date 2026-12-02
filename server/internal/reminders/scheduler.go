@@ -223,13 +223,15 @@ func (s *Scheduler) email(ctx context.Context, now time.Time, c candidate, due [
 	}
 }
 
-func payload(kind Kind, count *int) []byte {
+func payload(kind Kind, count *int) []byte { return payloadTo(kind, count, "/study") }
+
+func payloadTo(kind Kind, count *int, route string) []byte {
 	b, _ := json.Marshal(struct {
 		V     int    `json:"v"`
 		Kind  Kind   `json:"kind"`
 		Count *int   `json:"count"`
 		Route string `json:"route"`
-	}{1, kind, count, "/study"})
+	}{1, kind, count, route})
 	return b
 }
 

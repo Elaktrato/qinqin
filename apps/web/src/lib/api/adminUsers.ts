@@ -63,6 +63,8 @@ export interface DeletionPreview {
 	dictionaries?: number;
 	/** Friends (#236). */
 	friends?: number;
+	/** Shared journal entries (#59). */
+	journalShares?: number;
 }
 
 export async function listUsers(): Promise<AdminUserDto[]> {

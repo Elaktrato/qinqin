@@ -157,6 +157,7 @@ func newAuthzWorld(t *testing.T) *authzWorld {
 	w.seedAnnouncements(t)
 	w.seedSafety(t)
 	w.seedFriends(t)
+	w.seedJournalShares(t)
 	w.seedDictionaries(t)
 	mint := func(user int64, scope string) string {
 		tok, _, err := auth.CreateToken(context.Background(), sqlDB, user, auth.TokenRequest{Name: "walk", Scope: scope, ExpiresInDays: 30})
@@ -461,6 +462,28 @@ func (w *authzWorld) seedFriends(t *testing.T) {
 	w.set("nudgeB", nudge)
 }
 
+// seedJournalShares (#59): shB is bob's share of his entry jb1 with dora,
+// cmtB dora's comment on it. alice is in neither.
+func (w *authzWorld) seedJournalShares(t *testing.T) {
+	t.Helper()
+	dora := userID(t, w.db, "dora")
+	res, err := w.db.Exec(`INSERT INTO journal_shares (user_id, workspace_id, entry_id, created_at) VALUES (?, ?, 'jb1', 't')`, w.bobID, w.ids["wsB"])
+	if err != nil {
+		t.Fatal(err)
+	}
+	sh, _ := res.LastInsertId()
+	w.set("shB", sh)
+	if _, err := w.db.Exec(`INSERT INTO journal_share_targets (share_id, user_id, target_id, created_at) VALUES (?, ?, ?, 't')`, sh, w.bobID, dora); err != nil {
+		t.Fatal(err)
+	}
+	res, err = w.db.Exec(`INSERT INTO journal_share_comments (share_id, user_id, kind, text, created_at, updated_at) VALUES (?, ?, 'comment', ?, 't', 't')`, sh, dora, authzMarker)
+	if err != nil {
+		t.Fatal(err)
+	}
+	c, _ := res.LastInsertId()
+	w.set("cmtB", c)
+}
+
 func (w *authzWorld) multipart(t *testing.T, path, token string, fields map[string]string, file, name string, data []byte) *http.Response {
 	t.Helper()
 	var body bytes.Buffer
@@ -634,6 +657,16 @@ var authzProbes = map[string][]authzProbe{
 	// group answer her 404, the group she is a plain member of 403, and under
 	// her own group bob's group's report is none.
 	"POST /api/safety/warnings/{id}/seen": {{path: "/api/safety/warnings/{warnB}/seen"}},
+	// Journal sharing (#59): bob's entry, share and dora's comment are none of alice's.
+	"GET /api/journal/entries/{id}/share": {{path: "/api/journal/entries/{jentry}/share?workspace={wsB}"}, {path: "/api/journal/entries/{jentry}/share?workspace={wsA}"}},
+	"PUT /api/journal/entries/{id}/share": {{path: "/api/journal/entries/{jentry}/share?workspace={wsB}", body: `{"people":[],"groups":[]}`},
+		{path: "/api/journal/entries/{jentry}/share?workspace={wsA}", body: `{"people":[],"groups":[]}`}},
+	"DELETE /api/journal/entries/{id}/share":               {{path: "/api/journal/entries/{jentry}/share?workspace={wsB}"}, {path: "/api/journal/entries/{jentry}/share?workspace={wsA}"}},
+	"GET /api/journal/shared/{id}":                         {{path: "/api/journal/shared/{shB}"}},
+	"POST /api/journal/shared/{id}/comments":               {{path: "/api/journal/shared/{shB}/comments", body: `{"text":"x"}`}},
+	"POST /api/journal/shared/{id}/corrections":            {{path: "/api/journal/shared/{shB}/corrections", body: `{"start":0,"end":1,"textHash":"x","correction":"y","explanation":"","kind":"mistake"}`}},
+	"PUT /api/journal/shared/{id}/corrections/{commentId}": {{path: "/api/journal/shared/{shB}/corrections/{cmtB}", body: `{"status":"accepted"}`}},
+	"DELETE /api/journal/shared/{id}/comments/{commentId}": {{path: "/api/journal/shared/{shB}/comments/{cmtB}"}},
 	// Friends (#236): bob's request and nudge are none of alice's.
 	"POST /api/friend-requests/{id}/accept": {{path: "/api/friend-requests/{frqB}/accept"}},
 	"DELETE /api/friend-requests/{id}":      {{path: "/api/friend-requests/{frqB}"}},
@@ -675,6 +708,8 @@ var authzLeakPaths = []string{
 	"/api/safety/warnings",
 	"/api/friends",
 	"/api/friends/nudges",
+	"/api/journal/shared",
+	"/api/journal/shared/notices",
 	"/api/announcements",
 	"/api/announcements/public",
 	"/api/entries/{entry}",
