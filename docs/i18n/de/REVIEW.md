@@ -694,3 +694,29 @@ address."; it now shows when the code for a new address is entered, and to admin
 teacher agents (R1, R2) with both screens described and the glossary. Both: the draft is OK. Applied R1's polish:
 „Diese E-Mail-Adresse wird bereits von einem anderen Konto verwendet. Gib eine andere Adresse ein.“ („bereits“ as in
 the old string; „Gib … ein“ names the action in both forms, where R2 kept „Nimm“).
+
+## Groups with group admins (2026-12-02, #313)
+
+The 111 new keys (`groups.*`, `admin.groups.*`, the user list's groups dialog `admin.users.groups.*` and its action,
+`admin.delete.preview.groups`, `settings.admin.groups`, `settings.account.groups.*`, `apiError.groupNameTaken`,
+`apiError.groupLocked`, `apiError.lastGroupAdmin`), read by two native-German teacher agents (R1, R2, `claude -p
+--effort high`, no tools) with the screens described and the glossary. Applied (builder's decisions):
+
+- Agreed by both: „gesperrt“ alone reads as a banned account, so the lock is „Austritt gesperrt“ (tag), „Austritt
+  sperren: Mitglieder können die Gruppe nicht selbst verlassen“ (box), and R2's „Diese Gruppe kannst du nicht selbst
+  verlassen. Frag die Gruppen-Admins …“ (`groups.leave.locked`, `apiError.groupLocked`; plural, gender-neutral);
+  `apiError.lastGroupAdmin` „Niemand außer dir ist Gruppen-Admin. Die Administration muss zuerst eine weitere Person
+  dazu ernennen.“ (R2; the glossary avoids „der letzte …“); `newAccountsHint` without „Ihre“ after the colon (R1's
+  form, naming „An“); `invites.intro` „Wer einen dieser Links hat, …“; `join.error` „Dieser Link oder Code lässt sich
+  nicht verwenden.“ („Einladung“ stays for the invitation by username); `page.gone` „… oder du bist kein Mitglied.“;
+  `apiError.groupNameTaken` „Es gibt schon eine Gruppe mit diesem Namen.“
+- `groups.error.action`: both proposed „funktioniert“; applied the wording #233 settled on, „Das ist fehlgeschlagen.
+  Versuch es noch einmal.“
+- One reviewer, applied: the re-authentication prompts as „Bestätige mit deinem Passwort, dass …“ (R1),
+  `lockedHint` „weiterhin“ (R1), the typed name in „…“ (R1), `join.hint` „Link oder Code bekommst du von den
+  Gruppen-Admins.“ (R2), `add.user` „Person hinzufügen“ (R2), `admin.groups.intro` „die Lerndaten der Mitglieder“ (R2).
+- Not applied: „der Gruppe „{name}““ around group names (R1, optional): it costs width on a phone.
+- The English lock labels were sharpened to match („Leaving locked“, „Lock leaving: …“). The delete dialog's line was
+  split into the plural part and `admin.groups.delete.keeps` (a plural must be the whole message), and
+  `groups.members.withdrawn` was added for a withdrawn invitation.
+- Glossary: a section „Groups (#313)“.

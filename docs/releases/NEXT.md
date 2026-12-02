@@ -23,6 +23,14 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## New
 
+- **Groups with group admins** (#313, Settings → Admin → Groups, `/groups`): server administrators make groups (a
+  family, a class, a team), add members and name one or more group admins, a role below the administrators. Group
+  admins invite people by username (they accept or decline) or with invite links, remove members and can lock leaving
+  (for a class); their links create new accounts only when the administrator allows it for the group. Members see the
+  group and its group admins, never the member list; group admins never see anyone's study data. Every change is in
+  the audit log; deleting an account ends its memberships; a personal backup lists your groups for information.
+  Groups are the base for the permissions, defaults and classes that follow.
+
 - **Scheduled off-site backups** (#233, Settings → Admin → Backup): the whole server is backed up daily or weekly at a
   set time to S3-compatible storage (AWS, Backblaze B2, MinIO, Hetzner…), a WebDAV folder (Nextcloud, ownCloud) or a
   directory on the server (`QINQIN_BACKUP_LOCAL_DIR`), keeping the newest 7 by default. Every backup is encrypted with
