@@ -9,6 +9,7 @@ import type { Auth } from '$lib/auth/auth.svelte';
 import { EventLog } from '$lib/events';
 import { LookupsState } from '../lookups/state';
 import { FeatureSwitches } from '../features/switches.svelte';
+import { Permissions } from '../groups/permissions.svelte';
 import { StudyDays } from '../time/studyDays';
 import { Notices } from '$lib/frame/notices.svelte';
 import { Announcements } from '$lib/announcements/state.svelte';
@@ -59,6 +60,8 @@ export class Session {
 	readonly announcements: Announcements;
 	/** The caller's feature switches. */
 	readonly features: FeatureSwitches;
+	/** What the caller's groups allow (#319): pages hide the rest; the server enforces it. */
+	readonly permissions: Permissions;
 	/** Event posting and the short-lived log cache of the widgets. */
 	readonly events: EventLog;
 	/** The learner's zone history and the StudyDay of now. */
@@ -92,6 +95,7 @@ export class Session {
 		this.features = new FeatureSwitches({ api, alive: () => this.alive });
 		this.announcements = new Announcements({ api, now, alive: () => this.alive, document: deps.document });
 		this.onDispose(() => this.announcements.dispose());
+		this.permissions = new Permissions({ api, alive: () => this.alive });
 		this.zone = new StudyDays({ local });
 		this.onDispose(() => this.zone.dispose());
 		this.events = new EventLog({

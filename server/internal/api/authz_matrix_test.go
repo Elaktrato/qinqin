@@ -555,6 +555,10 @@ var authzProbes = map[string][]authzProbe{
 		{path: "/api/groups/{grpA}/announcements/{annB}", body: `{"title":"taken"}`}},
 	"DELETE /api/groups/{id}/announcements/{announcementId}": {{path: "/api/groups/{grpB}/announcements/{annB}"},
 		{path: "/api/groups/{grpC}/announcements/{annB}", want: 403}, {path: "/api/groups/{grpA}/announcements/{annB}"}},
+	// Permissions per group (#319): group admins only, like the members list.
+	"GET /api/groups/{id}/permissions": {{path: "/api/groups/{grpB}/permissions"}, {path: "/api/groups/{grpC}/permissions", want: 403}},
+	"PUT /api/groups/{id}/permissions": {{path: "/api/groups/{grpB}/permissions", body: `{"narrowed":{"aiOwnKey":true}}`},
+		{path: "/api/groups/{grpC}/permissions", body: `{"narrowed":{"aiOwnKey":true}}`, want: 403}},
 	"PUT /api/rows/{key}":    {{path: "/api/rows/known:1?workspace={wsB}", body: `{"id":"taken"}`}},
 	"DELETE /api/rows/{key}": {{path: "/api/rows/known:1?workspace={wsB}"}},
 }

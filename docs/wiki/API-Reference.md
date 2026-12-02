@@ -124,7 +124,7 @@ All `/api/ai` errors are JSON `{error, message}` and never HTTP 401: 404 `unknow
 
 | Route | Purpose |
 |---|---|
-| `GET /api/ai/status` | The caller's AI state: `secret` (`ok`, `missing`, `invalid`), `provider`, `fake`, `active` (`{provider, name, model, vision, structured}`), the stored `keys` (hint, model, state, never the key), the active provider's suggested `models`, this hour's `usage`, `available` and, when not, a `reason` (`no_secret`, `invalid_secret`, `no_provider`, `no_key`, `no_selection`, `provider_disabled`, `key_undecryptable`), plus `disabledProviders` |
+| `GET /api/ai/status` | The caller's AI state: `secret` (`ok`, `missing`, `invalid`), `provider`, `fake`, `active` (`{provider, name, model, vision, structured}`), the stored `keys` (hint, model, state, never the key), the active provider's suggested `models`, this hour's `usage`, `available` and, when not, a `reason` (`no_secret`, `invalid_secret`, `no_provider`, `no_key`, `no_selection`, `provider_disabled`, `key_undecryptable`, `permission_denied`: the caller's groups do not allow AI, #319), plus `disabledProviders` |
 | `GET /api/ai/providers` | The providers the server allows: id, name, kind, key page, default model, suggested models, structured mode, photo reading; custom endpoints with their `host` (administrators also get `baseUrl`), `canManageCustom` and `privateAllowed` |
 | `PUT /api/ai/keys/{provider}` `{key?, model?}` | Checks a new key with the provider (one counted call), stores it and answers the status; the first stored key becomes active. Without `key` only the model changes. A model id is 1 to 200 characters of `[A-Za-z0-9._:/@-]` |
 | `POST /api/ai/keys/{provider}/test` | Re-checks the stored key (one counted call) |

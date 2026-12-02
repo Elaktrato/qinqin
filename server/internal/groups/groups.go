@@ -358,7 +358,7 @@ func (s *Store) Update(ctx context.Context, actorID, id int64, p Patch) (Group, 
 	return s.Get(ctx, id)
 }
 
-// Delete removes a group, its memberships and its invites in one
+// Delete removes a group, its memberships, its invites and its permissions in one
 // transaction (foreign keys do not cascade here: db.go, decision #1).
 func (s *Store) Delete(ctx context.Context, actorID, id int64) error {
 	tx, err := s.DB.BeginTx(ctx, nil)
@@ -385,6 +385,10 @@ func (s *Store) Delete(ctx context.Context, actorID, id int64) error {
 	// without groups goes, never widened to everyone.
 	if err := announcements.ForgetGroup(ctx, tx, id); err != nil {
 		return err
+	}
+	// Its permissions (#319, migration 081).
+	if _, err := tx.ExecContext(ctx, `DELETE FROM group_permissions WHERE group_id = ?`, id); err != nil {
+		return fmt.Errorf("delete group permissions: %w", err)
 	}
 	if err := audit(ctx, tx, "group_deleted", actorID, nil, id, map[string]any{"count": members}); err != nil {
 		return err

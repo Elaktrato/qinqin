@@ -22,6 +22,7 @@
 	import { Button, Chip, Field, Section } from '$lib/ui';
 	import GroupInvites from './GroupInvites.svelte';
 	import AnnouncementsManager from '$lib/announcements/AnnouncementsManager.svelte';
+	import GroupPermissionsNarrow from './GroupPermissionsNarrow.svelte';
 	import { adminNames, groupCan, leaveOffered, removable, roleLabel, standingOf, statusLabel } from './rules';
 
 	let { id, onname }: { id: number; onname?: (name: string) => void } = $props();
@@ -193,6 +194,8 @@
 
 			<GroupInvites groupId={id} />
 			<AnnouncementsManager scope={{ kind: 'group', groupId: id }} />
+
+			<GroupPermissionsNarrow groupId={id} />
 		{/if}
 
 		{#if standing !== 'pending' && leaveOffered(standing, group.locked)}
