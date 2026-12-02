@@ -354,6 +354,10 @@ var maintenanceClasses = map[string]maintClass{
 	// Bulk actions (#316): the preview only counts; the action waits.
 	"POST /api/admin/users/bulk/preview": mRead, // counts the accounts a bulk action would reach
 	"POST /api/admin/users/bulk":         mWrite,
+	// #321: the registration approval queue. Approving creates an account, so it waits.
+	"GET /api/admin/registrations":               mRead,
+	"POST /api/admin/registrations/{id}/approve": mWrite,
+	"POST /api/admin/registrations/{id}/deny":    mWrite,
 	// Safety (#329): blocking someone, reporting harm and a server
 	// administrator's moderation never wait (like revoking a credential);
 	// unblocking, marking a warning seen and group admins' actions do.

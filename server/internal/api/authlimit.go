@@ -117,6 +117,12 @@ func DefaultAuthPolicy() AuthPolicy {
 			"passkey-begin": {Burst: 30, Every: 2 * time.Second, MaxKeys: authTableCap},
 			"pat":           {Burst: 120, Every: 500 * time.Millisecond, MaxKeys: authTableCap},
 			"pat-create":    {Burst: 10, Every: 6 * time.Minute, MaxKeys: authTableCap},
+			// Sign-ups queued for approval (#321): 3 an hour per client and
+			// 30 an hour for the server; the administrators' "sign-ups
+			// waiting" mail at most once an hour (not a refusal).
+			"signup":        {Burst: 3, Every: 20 * time.Minute, MaxKeys: authTableCap},
+			"signup-all":    {Burst: 30, Every: 2 * time.Minute, MaxKeys: authTableCap},
+			"signup-notify": {Burst: 1, Every: time.Hour, MaxKeys: authTableCap},
 		},
 	}
 	// The social actions' daily budgets per user (#329, safety_social.go).

@@ -10,20 +10,36 @@
 	import HealthAdmin from '$lib/admin/HealthAdmin.svelte';
 	import InvitesAdmin from '$lib/admin/InvitesAdmin.svelte';
 	import MaintenanceAdmin from '$lib/admin/MaintenanceAdmin.svelte';
+	import RegistrationsAdmin from '$lib/admin/RegistrationsAdmin.svelte';
+	import { listRegistrations } from '$lib/api/registrations';
+	import { onMount } from 'svelte';
 	import SecurityAdmin from '$lib/admin/SecurityAdmin.svelte';
 	import StorageAdmin from '$lib/admin/StorageAdmin.svelte';
 	import UpdatesAdmin from '$lib/admin/UpdatesAdmin.svelte';
 	import UsersAdmin from '$lib/admin/UsersAdmin.svelte';
-	import { ADMIN_SECTIONS, ADMIN_SECTION_LABELS, adminSectionHref, parseAdminSection } from './tabs';
+	import { ADMIN_SECTIONS, ADMIN_SECTION_LABELS, adminSectionHref, parseAdminSection, signupsLabel } from './tabs';
 	import { Tabs } from '$lib/ui';
 
 	// The section lives in the URL (?tab=admin&section=users) so it can be linked to.
 	const section = $derived(parseAdminSection(page.url.searchParams.get('section')));
+
+	// Waiting sign-ups (#321) show as a count on their tab, whichever section is open.
+	let waiting = $state(0);
+	onMount(() => {
+		listRegistrations().then(
+			(list) => (waiting = list.requests.length),
+			() => undefined
+		);
+	});
 </script>
 
 <Tabs
 	label={t('settings.admin.sections')}
-	tabs={ADMIN_SECTIONS.map((id) => ({ id, label: ADMIN_SECTION_LABELS[id], href: adminSectionHref(id) }))}
+	tabs={ADMIN_SECTIONS.map((id) => ({
+		id,
+		label: id === 'signups' ? signupsLabel(waiting) : ADMIN_SECTION_LABELS[id],
+		href: adminSectionHref(id)
+	}))}
 	selected={section}
 />
 
@@ -37,6 +53,8 @@
 	<ReportsQueue scope={{ kind: 'server' }} />
 {:else if section === 'invites'}
 	<InvitesAdmin />
+{:else if section === 'signups'}
+	<RegistrationsAdmin oncount={(n) => (waiting = n)} />
 {:else if section === 'email'}
 	<EmailAdmin />
 {:else if section === 'backup'}

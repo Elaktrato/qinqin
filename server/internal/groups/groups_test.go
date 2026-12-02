@@ -281,8 +281,18 @@ func TestDeleteGroupTakesMembersAndInvites(t *testing.T) {
 	if _, _, err := auth.CreateInviteFor(ctx, w.db, w.root, auth.InviteRequest{MaxUses: 1, ExpiresInDays: &days}); err != nil {
 		t.Fatal(err)
 	}
+	if _, err := w.db.Exec(`INSERT INTO registration_requests (username, username_key, hash, group_id, created_at, expires_at)
+		VALUES ('pupil', 'pupil', 'h', ?, 't', '2999-01-01T00:00:00Z')`, gid); err != nil {
+		t.Fatal(err)
+	}
 	if err := w.s.Delete(ctx, w.root, gid); err != nil {
 		t.Fatal(err)
+	}
+	// A waiting sign-up from the group's invite stays, without the group (#321).
+	var waiting, withGroup int
+	w.db.QueryRow(`SELECT COUNT(*), COUNT(group_id) FROM registration_requests`).Scan(&waiting, &withGroup)
+	if waiting != 1 || withGroup != 0 {
+		t.Errorf("waiting sign-ups after delete: %d, %d with a group; want 1, 0", waiting, withGroup)
 	}
 	var members, invites, plain int
 	w.db.QueryRow(`SELECT COUNT(*) FROM group_members`).Scan(&members)

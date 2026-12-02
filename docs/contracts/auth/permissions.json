@@ -410,6 +410,12 @@
 			"owner": "admin"
 		},
 		{
+			"pattern": "GET /api/admin/registrations",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
 			"pattern": "GET /api/admin/reports",
 			"access": "admin",
 			"token": null,
@@ -1498,6 +1504,18 @@
 		},
 		{
 			"pattern": "POST /api/admin/packs/staged/{token}",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "POST /api/admin/registrations/{id}/approve",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "POST /api/admin/registrations/{id}/deny",
 			"access": "admin",
 			"token": null,
 			"owner": "admin"

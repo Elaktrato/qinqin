@@ -10,7 +10,8 @@ import (
 )
 
 // handleCreateInvite serves POST /api/admin/invites. expiresInDays absent
-// means 7 days, an explicit null means no expiry (not for a group invite).
+// means 7 days; every invite expires within 90 (an explicit null is refused,
+// #321).
 // groupId makes a group invite (#313): it adds its user to the group and,
 // made by a server admin, may create accounts whatever the group allows.
 func (s *server) handleCreateInvite(w http.ResponseWriter, r *http.Request) {

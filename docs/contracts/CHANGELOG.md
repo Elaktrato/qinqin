@@ -5,6 +5,25 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #321 — registration approval queue (contract 97)
+
+- **New registration mode `approval`** (`auth/options.json`, `PATCH /api/admin/settings/auth`): anyone may ask
+  for an account; it exists only once an administrator approves it. Re-authentication rank closed < invite <
+  approval < open (`auth/admin-reauth.json`).
+- **New fixture `auth/registrations.json`:** `POST /api/auth/register` answers `202 {"status":"pending"}` in the
+  approval mode (no account, no token; a honeypot field `website`); `POST /api/auth/login` answers `403
+  account_pending` to the right password of a waiting sign-up; `GET /api/admin/registrations`, `POST
+  /api/admin/registrations/{id}/approve {groupIds?, message?}` (201 `{user, notified}`), `POST
+  .../{id}/deny {message?}` (200 `{notified}`). None takes an access token or is cached by the service worker.
+- **Errors:** new `account_pending` (403), `queue_full` (503), `invalid_message` (422).
+- **Invites (`auth/invites.json`):** every invite expires within 90 days; `expiresInDays: null` is refused (422
+  `invalid_invite`). Existing invites without an expiry expire 30 days after the upgrade (migration 082).
+- **Throttles:** new `signup`, `signup-all` (metrics label values of `qinqin_auth_throttled_total`).
+- **Audit:** new actions `registration_approved`, `registration_denied`, `registration_expired`; new detail key
+  `notified`.
+- **Mail:** new kinds `registration_waiting` (administrators, at most once an hour, naming nobody),
+  `registration_approved`, `registration_denied` (with the administrator's message when given).
+
 ## #340 — maintenance mode (contract 96)
 
 - **New contract `maintenance/`**: what every route does while the server is read-only (`routes.json`, generated;

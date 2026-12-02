@@ -18,6 +18,7 @@ function choice<V>(value: V, label: MessageKey, hint: MessageKey): Choice<V> {
 export const REGISTRATION_CHOICES: ReadonlyArray<Choice<Registration>> = [
 	choice('closed', 'admin.security.registration.closed', 'admin.security.registration.closedHint'),
 	choice('invite', 'admin.security.registration.invite', 'admin.security.registration.inviteHint'),
+	choice('approval', 'admin.security.registration.approval', 'admin.security.registration.approvalHint'),
 	choice('open', 'admin.security.registration.open', 'admin.security.registration.openHint')
 ];
 
@@ -61,6 +62,9 @@ const ACTION_TEXT: Record<string, MessageKey> = {
 	invite_created: 'admin.audit.action.inviteCreated',
 	invite_revoked: 'admin.audit.action.inviteRevoked',
 	invite_used: 'admin.audit.action.inviteUsed',
+	registration_approved: 'admin.audit.action.registrationApproved',
+	registration_denied: 'admin.audit.action.registrationDenied',
+	registration_expired: 'admin.audit.action.registrationExpired',
 	settings_changed: 'admin.audit.action.settingsChanged',
 	sessions_revoked: 'admin.audit.action.sessionsRevoked',
 	mfa_reset: 'admin.audit.action.mfaReset',

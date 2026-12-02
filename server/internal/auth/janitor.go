@@ -16,7 +16,7 @@ const ResetRetention = 7 * 24 * time.Hour
 // Prune deletes sessions idle for longer than SessionIdle or older than
 // SessionMaxAge, audit rows older than AuditRetention, long-spent reset
 // links, access tokens expired for longer than TokenExpiredKeep and expired
-// challenges, as of now.
+// challenges and sign-ups that waited too long, as of now.
 func Prune(ctx context.Context, sqlDB *sql.DB, now time.Time) (sessions, audit int64, err error) {
 	res, err := sqlDB.ExecContext(ctx, `DELETE FROM sessions WHERE last_used_at <= ? OR created_at <= ?`,
 		now.UTC().Add(-SessionIdle).Format(time.RFC3339), now.UTC().Add(-SessionMaxAge).Format(time.RFC3339))
@@ -42,6 +42,10 @@ func Prune(ctx context.Context, sqlDB *sql.DB, now time.Time) (sessions, audit i
 		return sessions, audit, fmt.Errorf("prune access tokens: %w", err)
 	}
 	if err := PruneChallenges(ctx, sqlDB, now); err != nil {
+		return sessions, audit, err
+	}
+	// Sign-ups that waited RegistrationLifetime (#321).
+	if err := pruneRegistrations(ctx, sqlDB, now); err != nil {
 		return sessions, audit, err
 	}
 	return sessions, audit, nil

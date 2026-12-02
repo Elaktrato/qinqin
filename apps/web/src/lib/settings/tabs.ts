@@ -65,7 +65,7 @@ export function visibleSettingsTabs(admin: boolean): SettingsTab[] {
 }
 
 /** The sections of the Admin tab (`?tab=admin&section=`). Email arrives with the mail settings. */
-export const ADMIN_SECTIONS = ['users', 'groups', 'announcements', 'reports', 'invites', 'email', 'security', 'backup', 'storage', 'health', 'updates', 'maintenance'] as const;
+export const ADMIN_SECTIONS = ['users', 'groups', 'announcements', 'reports', 'invites', 'signups', 'email', 'security', 'backup', 'storage', 'health', 'updates', 'maintenance'] as const;
 export type AdminSection = (typeof ADMIN_SECTIONS)[number];
 
 export const ADMIN_SECTION_LABELS: Readonly<Record<AdminSection, string>> = {
@@ -83,6 +83,9 @@ export const ADMIN_SECTION_LABELS: Readonly<Record<AdminSection, string>> = {
 	},
 	get invites() {
 		return t('settings.admin.invites');
+	},
+	get signups() {
+		return t('settings.admin.signups');
 	},
 	get email() {
 		return t('settings.admin.email');
@@ -106,6 +109,11 @@ export const ADMIN_SECTION_LABELS: Readonly<Record<AdminSection, string>> = {
 		return t('settings.admin.maintenance');
 	}
 };
+
+/** The Sign-ups tab label with the number of waiting sign-ups (#321): the in-app notice for administrators. */
+export function signupsLabel(waiting: number): string {
+	return waiting > 0 ? t('settings.admin.signupsWaiting', { waiting }) : ADMIN_SECTION_LABELS.signups;
+}
 
 /** parseAdminSection reads `?section=`; anything unknown is Users. */
 export function parseAdminSection(value: string | null): AdminSection {

@@ -110,7 +110,7 @@ describe('auth store', () => {
 	it('registers and then auto-logs-in', async () => {
 		const created = await app.auth.register('ada', 'pw');
 
-		expect(created).toEqual(user);
+		expect(created).toEqual({ kind: 'created', user });
 		expect(localStorage.getItem('qinqin.token')).toBe('token-1');
 		expect(app.auth.state).toEqual({ token: 'token-1', user });
 		expect(vi.mocked(fetch).mock.calls.map(([url]) => String(url))).toEqual([
@@ -118,6 +118,26 @@ describe('auth store', () => {
 			'/api/auth/login',
 			'/api/auth/me'
 		]);
+	});
+
+	it('a sign-up that waits for approval signs nothing in (#321)', async () => {
+		vi.mocked(fetch).mockImplementation(async (input: RequestInfo | URL) => {
+			if (String(input) === '/api/auth/register') return jsonResponse({ status: 'pending' }, 202);
+			return new Response('not found', { status: 404 });
+		});
+
+		const result = await app.auth.register('ada', 'pw', { website: '' });
+
+		expect(result).toEqual({ kind: 'pending' });
+		expect(localStorage.getItem('qinqin.token')).toBeNull();
+		expect(app.auth.state.token).toBeNull();
+		expect(vi.mocked(fetch).mock.calls.map(([url]) => String(url))).toEqual(['/api/auth/register']);
+	});
+
+	it('sends the honeypot only when it was filled', async () => {
+		await app.auth.register('ada', 'pw', { website: 'http://spam.example' });
+		const body = JSON.parse(String((vi.mocked(fetch).mock.calls[0][1] as RequestInit).body));
+		expect(body.website).toBe('http://spam.example');
 	});
 
 	it('hydrates the user from a stored token', async () => {

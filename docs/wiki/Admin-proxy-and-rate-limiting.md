@@ -79,6 +79,7 @@ The first time a forwarded header is honoured the server logs one line, `auth: h
 | Pair | client and username | 5 failures free, then a lock of 60 s doubling to 15 min; a success clears it and marks the pair known-good for 30 days |
 | Username | username, any client | burst 20 failures, one more per minute; a known-good pair is exempt |
 | Hash gate | the server | at most min(4, CPUs) hashes at once, 3 s wait, then 503 |
+| Sign-ups (`signup`, `signup-all`, #321) | address; the server | in the approval mode only, counted for sign-ups that would wait: 3 an hour per address, 30 an hour in all; at most 200 waiting (`503 queue_full`) |
 
 Each table holds at most 65,536 keys, and the known-good marks live in their own table, so a flood of new failing keys cannot erase them. A locked key is refused (429 with `Retry-After`) before the password is checked, unknown usernames behave exactly like known ones, and an administrator creating users is not throttled. A distributed attack can keep an account refused for new devices and networks while it lasts; the owner's usual device keeps signing in. Errors of both routes are JSON `{"error", "message"}`: `rate_limited`, `busy`, `bad_credentials`, `registration_closed`, `username_taken`, `bad_request`, `too_large`. Client contract: `docs/contracts/auth/throttling.md`.
 

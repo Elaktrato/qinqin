@@ -266,6 +266,10 @@
 			"class": "read"
 		},
 		{
+			"pattern": "GET /api/admin/registrations",
+			"class": "read"
+		},
+		{
 			"pattern": "GET /api/admin/reports",
 			"class": "read"
 		},
@@ -895,6 +899,14 @@
 		},
 		{
 			"pattern": "POST /api/admin/packs/staged/{token}",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/admin/registrations/{id}/approve",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/admin/registrations/{id}/deny",
 			"class": "write"
 		},
 		{

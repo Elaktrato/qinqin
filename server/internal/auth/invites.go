@@ -22,6 +22,9 @@ var ErrInviteInput = errors.New("invalid invite")
 // MaxInviteNoteRunes caps the admin's label of an invite.
 const MaxInviteNoteRunes = 100
 
+// MaxInviteDays caps an invite's lifetime; every invite expires (#321).
+const MaxInviteDays = 90
+
 // Invite is one invite as an admin sees it. The token is never part of it.
 type Invite struct {
 	ID        int64   `json:"id"`
@@ -37,8 +40,8 @@ type Invite struct {
 	Group *NameRef `json:"group"`
 }
 
-// InviteRequest is what CreateInviteFor stores. ExpiresInDays nil: no
-// expiry (refused for a group invite). GroupID nil: a plain invite.
+// InviteRequest is what CreateInviteFor stores. ExpiresInDays must be set
+// (1–MaxInviteDays). GroupID nil: a plain invite.
 type InviteRequest struct {
 	MaxUses       int
 	ExpiresInDays *int
@@ -63,7 +66,7 @@ func newToken() string {
 }
 
 // CreateInvite stores a plain invite and returns it with its token, which
-// is shown once (only its SHA-256 is stored). expiresInDays nil: no expiry.
+// is shown once (only its SHA-256 is stored). expiresInDays must be set.
 func CreateInvite(ctx context.Context, sqlDB *sql.DB, actorID int64, maxUses int, expiresInDays *int, note string) (Invite, string, error) {
 	return CreateInviteFor(ctx, sqlDB, actorID, InviteRequest{MaxUses: maxUses, ExpiresInDays: expiresInDays, Note: note})
 }
@@ -74,24 +77,23 @@ func CreateInvite(ctx context.Context, sqlDB *sql.DB, actorID int64, maxUses int
 // may (inviteCreatorStands).
 func CreateInviteFor(ctx context.Context, sqlDB *sql.DB, actorID int64, req InviteRequest) (Invite, string, error) {
 	maxUses, expiresInDays, note := req.MaxUses, req.ExpiresInDays, req.Note
-	if req.GroupID != nil && expiresInDays == nil {
-		return Invite{}, "", fmt.Errorf("%w: a group invite must expire", ErrInviteInput)
+	// Every invite expires (#321, #325 finding 10): a link left behind
+	// stops working within MaxInviteDays.
+	if expiresInDays == nil {
+		return Invite{}, "", fmt.Errorf("%w: an invite must expire", ErrInviteInput)
 	}
 	if maxUses < 1 || maxUses > 100 {
 		return Invite{}, "", fmt.Errorf("%w: uses must be between 1 and 100", ErrInviteInput)
 	}
-	if expiresInDays != nil && (*expiresInDays < 1 || *expiresInDays > 90) {
-		return Invite{}, "", fmt.Errorf("%w: expiry must be between 1 and 90 days", ErrInviteInput)
+	if *expiresInDays < 1 || *expiresInDays > MaxInviteDays {
+		return Invite{}, "", fmt.Errorf("%w: expiry must be between 1 and %d days", ErrInviteInput, MaxInviteDays)
 	}
 	if utf8.RuneCountInString(note) > MaxInviteNoteRunes {
 		return Invite{}, "", fmt.Errorf("%w: the note is limited to %d characters", ErrInviteInput, MaxInviteNoteRunes)
 	}
 	token := newToken()
 	created := now()
-	var expires any
-	if expiresInDays != nil {
-		expires = nowFunc().UTC().Add(time.Duration(*expiresInDays) * 24 * time.Hour).Format(time.RFC3339)
-	}
+	var expires any = nowFunc().UTC().Add(time.Duration(*expiresInDays) * 24 * time.Hour).Format(time.RFC3339)
 	tx, err := sqlDB.BeginTx(ctx, nil)
 	if err != nil {
 		return Invite{}, "", fmt.Errorf("begin invite: %w", err)

@@ -118,5 +118,11 @@ func CheckNewUsername(ctx context.Context, sqlDB *sql.DB, name string) error {
 	if !errors.Is(err, sql.ErrNoRows) {
 		return fmt.Errorf("check username: %w", err)
 	}
+	// A waiting sign-up holds its name until it is decided or expires (#321).
+	if waiting, err := usernameWaiting(ctx, sqlDB, name); err != nil {
+		return fmt.Errorf("check username: %w", err)
+	} else if waiting {
+		return ErrUsernameTaken
+	}
 	return nil
 }

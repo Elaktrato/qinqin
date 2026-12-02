@@ -264,6 +264,10 @@
 		"access": "admin"
 	},
 	{
+		"pattern": "GET /api/admin/registrations",
+		"access": "admin"
+	},
+	{
 		"pattern": "GET /api/admin/reports",
 		"access": "admin"
 	},
@@ -893,6 +897,14 @@
 	},
 	{
 		"pattern": "POST /api/admin/packs/staged/{token}",
+		"access": "admin"
+	},
+	{
+		"pattern": "POST /api/admin/registrations/{id}/approve",
+		"access": "admin"
+	},
+	{
+		"pattern": "POST /api/admin/registrations/{id}/deny",
 		"access": "admin"
 	},
 	{

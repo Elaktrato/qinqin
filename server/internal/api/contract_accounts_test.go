@@ -78,10 +78,11 @@ func TestAccountsContractFixturesMatchTheServer(t *testing.T) {
 	setMode := func(reg, email string) {
 		sqlDB.Exec(`UPDATE auth_settings SET registration = ?, email_policy = ?`, reg, email)
 	}
-	runCases(t, "options.json", []string{"closed", "invite", "open"}, map[string]func() (int, any){
-		"closed": func() (int, any) { setMode("closed", "off"); return get("/api/auth/options")() },
-		"invite": func() (int, any) { setMode("invite", "optional"); return get("/api/auth/options")() },
-		"open":   func() (int, any) { setMode("open", "required"); return get("/api/auth/options")() },
+	runCases(t, "options.json", []string{"closed", "invite", "approval", "open"}, map[string]func() (int, any){
+		"closed":   func() (int, any) { setMode("closed", "off"); return get("/api/auth/options")() },
+		"invite":   func() (int, any) { setMode("invite", "optional"); return get("/api/auth/options")() },
+		"approval": func() (int, any) { setMode("approval", "optional"); return get("/api/auth/options")() },
+		"open":     func() (int, any) { setMode("open", "required"); return get("/api/auth/options")() },
 	}, true)
 	setMode("invite", "off")
 
@@ -99,12 +100,12 @@ func TestAccountsContractFixturesMatchTheServer(t *testing.T) {
 			return st, body
 		},
 		"list": func() (int, any) {
-			// A second invite without expiry shows the null shape first.
-			callJSON(t, ts, "POST", "/api/admin/invites", alice, map[string]any{"expiresInDays": nil})
+			// A second invite, newest first.
+			callJSON(t, ts, "POST", "/api/admin/invites", alice, map[string]any{"expiresInDays": 30})
 			st, body := callJSON(t, ts, "GET", "/api/admin/invites", alice, nil)
 			if m, ok := body.(map[string]any); ok {
 				l := m["invites"].([]any)
-				m["invites"] = []any{l[0]} // newest first: the no-expiry one
+				m["invites"] = []any{l[0]} // newest first
 			}
 			return st, body
 		},
