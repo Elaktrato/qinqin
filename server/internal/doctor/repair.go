@@ -6,10 +6,12 @@ import (
 	"fmt"
 	"path/filepath"
 	"slices"
+	"time"
 
 	"qinqin/internal/auth"
 	"qinqin/internal/datapkg"
 	"qinqin/internal/search"
+	"qinqin/internal/storage"
 )
 
 // AuditRepair is the audit action of a repair (detail: scope = the repair,
@@ -112,6 +114,13 @@ func (rp Repairer) Run(ctx context.Context, repair string) (Outcome, error) {
 func (rp Repairer) RemoveOrphans(ctx context.Context) (int, error) {
 	n, err := auth.SweepOrphanUserDirs(ctx, rp.DB, rp.DataDir)
 	rp.logf("doctor: removed %d folder(s) of users who no longer exist", n)
+	// Then the books and photos of live users that no row points to (#317).
+	if err == nil {
+		files, _, serr := storage.RemoveOrphanFiles(ctx, rp.DB, rp.DataDir, time.Now())
+		rp.logf("doctor: removed %d file(s) no entry points to", files)
+		n += int(files)
+		err = serr
+	}
 	if aerr := auth.Audit(ctx, rp.DB, auth.AuditEvent{Action: AuditRemoveOrphans, ActorID: rp.ActorID, ActorName: rp.ActorName,
 		Detail: map[string]any{"count": n}}); aerr != nil && err == nil {
 		err = fmt.Errorf("doctor: audit: %w", aerr)

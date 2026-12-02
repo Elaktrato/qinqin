@@ -222,6 +222,10 @@
 			"class": "read"
 		},
 		{
+			"pattern": "GET /api/account/storage",
+			"class": "read"
+		},
+		{
 			"pattern": "GET /api/account/tokens",
 			"class": "read"
 		},
@@ -315,6 +319,18 @@
 		},
 		{
 			"pattern": "GET /api/admin/storage",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/admin/storage/files",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/admin/storage/orphans",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/admin/storage/quotas",
 			"class": "read"
 		},
 		{
@@ -1002,6 +1018,10 @@
 			"class": "write"
 		},
 		{
+			"pattern": "POST /api/admin/storage/orphans/remove",
+			"class": "write"
+		},
+		{
 			"pattern": "POST /api/admin/storage/refresh",
 			"class": "allow"
 		},
@@ -1375,6 +1395,18 @@
 		},
 		{
 			"pattern": "PUT /api/admin/settings/smtp",
+			"class": "write"
+		},
+		{
+			"pattern": "PUT /api/admin/storage/quotas/groups/{id}",
+			"class": "write"
+		},
+		{
+			"pattern": "PUT /api/admin/storage/quotas/server",
+			"class": "write"
+		},
+		{
+			"pattern": "PUT /api/admin/storage/quotas/users/{id}",
 			"class": "write"
 		},
 		{

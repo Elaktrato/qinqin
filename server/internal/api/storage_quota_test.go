@@ -134,3 +134,132 @@ func dirBytes(t *testing.T, dir string) int64 {
 	})
 	return n
 }
+
+func adminJSON(t *testing.T, e storageEnv, method, path, token string, body any) (int, map[string]any) {
+	t.Helper()
+	resp := doJSON(t, method, e.ts.URL, path, token, body)
+	defer resp.Body.Close()
+	var out map[string]any
+	json.NewDecoder(resp.Body).Decode(&out)
+	return resp.StatusCode, out
+}
+
+// A group quota (#313) set by the admin applies to its active members only,
+// is audited, and is shown to the member in their own storage view; the
+// account route answers each user's own files only.
+func TestGroupQuotaAndOwnStorage(t *testing.T) {
+	e := newStorageEnv(t)
+	newWorkspace(t, e.ts.URL, e.owner, "zh", "")
+	wsA := newWorkspace(t, e.ts.URL, e.alice, "zh", "")
+	wsB := newWorkspace(t, e.ts.URL, e.bob, "zh", "")
+	a := itoa(e.aliceID)
+	e.file(t, "books/"+a+"/1.json", 900)
+	e.file(t, "books/"+itoa(e.bobID)+"/1.json", 50)
+
+	// Off by default: the own view has no limits.
+	code, mine := adminJSON(t, e, "GET", "/api/account/storage", e.alice, nil)
+	if code != 200 || mine["totalBytes"].(float64) != 900 || mine["totalLimitBytes"].(float64) != 0 {
+		t.Fatalf("own storage = %d %v", code, mine)
+	}
+
+	code, g := adminJSON(t, e, "POST", "/api/admin/groups", e.owner, map[string]string{"name": "Class"})
+	if code != 201 {
+		t.Fatalf("create group = %d %v", code, g)
+	}
+	gid := int64(g["group"].(map[string]any)["id"].(float64))
+	if _, err := e.db.Exec(`INSERT INTO group_members (group_id, user_id, role, status, join_seq, joined_at, created_at)
+		VALUES (?, ?, 'member', 'active', 1, 't', 't')`, gid, e.aliceID); err != nil {
+		t.Fatal(err)
+	}
+	if code, body := adminJSON(t, e, "PUT", "/api/admin/storage/quotas/groups/"+itoa(gid), e.owner,
+		map[string]any{"limits": map[string]any{"total": 1000}}); code != 200 {
+		t.Fatalf("set group quota = %d %v", code, body)
+	}
+	if code, _ := adminJSON(t, e, "PUT", "/api/admin/storage/quotas/groups/99999", e.owner,
+		map[string]any{"limits": map[string]any{"total": 1}}); code != 404 {
+		t.Errorf("unknown group = %d", code)
+	}
+	if code, _ := adminJSON(t, e, "PUT", "/api/admin/storage/quotas/server", e.owner,
+		map[string]any{"limits": map[string]any{"total": -1}}); code != 400 {
+		t.Errorf("negative limit = %d", code)
+	}
+	var detail string
+	e.db.QueryRow(`SELECT detail FROM auth_audit WHERE action = 'storage_quota_changed'`).Scan(&detail)
+	if detail == "" {
+		t.Error("the quota change is not audited")
+	}
+
+	// Alice (900 of 1000, a member) is near; an epub does not fit. Bob is not a member.
+	code, mine = adminJSON(t, e, "GET", "/api/account/storage", e.alice, nil)
+	if code != 200 || mine["totalLimitBytes"].(float64) != 1000 || len(mine["near"].([]any)) != 1 {
+		t.Fatalf("alice's own storage = %d %v", code, mine)
+	}
+	if code, body := postFile(t, e.ts.URL, e.alice, "/api/library/upload", "b.epub", tinyEpub(t, "zh"),
+		map[string]string{"workspace": strconv.FormatInt(wsA, 10)}); code != 413 || body["error"] != "quota_exceeded" || body["category"] != "total" {
+		t.Errorf("alice's epub over the group quota = %d %v", code, body)
+	}
+	if code, body := postFile(t, e.ts.URL, e.bob, "/api/library/upload", "b.epub", tinyEpub(t, "zh"),
+		map[string]string{"workspace": strconv.FormatInt(wsB, 10)}); code != 201 {
+		t.Errorf("bob's epub = %d %v", code, body)
+	}
+	_, theirs := adminJSON(t, e, "GET", "/api/account/storage", e.bob, nil)
+	if theirs["totalLimitBytes"].(float64) != 0 || theirs["totalBytes"].(float64) == 900 {
+		t.Errorf("bob sees alice's quota or files: %v", theirs)
+	}
+	if code, _ := adminJSON(t, e, "GET", "/api/account/storage", "", nil); code != 401 {
+		t.Errorf("anonymous own storage = %d", code)
+	}
+
+	// The admin view lists the group quota by name; a user override beats it.
+	_, q := adminJSON(t, e, "GET", "/api/admin/storage/quotas", e.owner, nil)
+	if gs := q["groups"].([]any); len(gs) != 1 || gs[0].(map[string]any)["name"] != "Class" {
+		t.Errorf("quotas = %v", q)
+	}
+	if code, _ := adminJSON(t, e, "PUT", "/api/admin/storage/quotas/users/"+a, e.owner,
+		map[string]any{"limits": map[string]any{"total": 0}}); code != 200 {
+		t.Fatal("set user override")
+	}
+	if code, body := postFile(t, e.ts.URL, e.alice, "/api/library/upload", "b.epub", tinyEpub(t, "zh"),
+		map[string]string{"workspace": strconv.FormatInt(wsA, 10)}); code != 201 {
+		t.Errorf("alice's epub with an unlimited override = %d %v", code, body)
+	}
+}
+
+// The file browser lists metadata of the last scan (no name, no id); the
+// orphan preview and removal take only files no row points to, and are audited.
+func TestFilesAndOrphans(t *testing.T) {
+	e := newStorageEnv(t)
+	e.file(t, "journal/"+itoa(e.bobID)+"/01SECRETPHOTO.jpg", 700)
+	e.file(t, "books/424242/1.json", 30) // a deleted user's folder
+	e.get(t)
+	e.waitScan(t)
+	resp := doJSON(t, "GET", e.ts.URL, "/api/admin/storage/files?category=journalPhotos&sort=date", e.owner, nil)
+	raw, _ := io.ReadAll(resp.Body)
+	resp.Body.Close()
+	if resp.StatusCode != 200 || bytes.Contains(raw, []byte("SECRET")) || !bytes.Contains(raw, []byte(`"username":"bobby"`)) ||
+		!bytes.Contains(raw, []byte(`"bytes":700`)) || !bytes.Contains(raw, []byte(`"modifiedAt"`)) {
+		t.Fatalf("files = %d %s", resp.StatusCode, raw)
+	}
+	if code, _ := adminJSON(t, e, "GET", "/api/admin/storage/files?category=nope", e.owner, nil); code != 400 {
+		t.Errorf("unknown category = %d", code)
+	}
+	code, o := adminJSON(t, e, "GET", "/api/admin/storage/orphans", e.owner, nil)
+	if code != 200 || o["files"].(float64) != 1 || o["bytes"].(float64) != 30 {
+		t.Fatalf("orphans = %d %v", code, o)
+	}
+	code, rm := adminJSON(t, e, "POST", "/api/admin/storage/orphans/remove", e.owner, nil)
+	if code != 200 || rm["files"].(float64) != 1 {
+		t.Fatalf("remove = %d %v", code, rm)
+	}
+	if _, err := os.Stat(filepath.Join(e.dir, "books", "424242")); !os.IsNotExist(err) {
+		t.Error("the orphaned folder is still there")
+	}
+	if _, err := os.Stat(filepath.Join(e.dir, "journal", itoa(e.bobID), "01SECRETPHOTO.jpg")); err != nil {
+		t.Error("a live user's young photo was removed")
+	}
+	var detail string
+	e.db.QueryRow(`SELECT detail FROM auth_audit WHERE action = 'storage_orphans_removed'`).Scan(&detail)
+	if detail != `{"bytes":30,"count":1}` {
+		t.Errorf("audit = %q", detail)
+	}
+}

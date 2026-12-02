@@ -344,6 +344,12 @@
 			"owner": "self"
 		},
 		{
+			"pattern": "GET /api/account/storage",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
 			"pattern": "GET /api/account/tokens",
 			"access": "user",
 			"token": null,
@@ -483,6 +489,24 @@
 		},
 		{
 			"pattern": "GET /api/admin/storage",
+			"access": "admin-signed-in",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "GET /api/admin/storage/files",
+			"access": "admin-signed-in",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "GET /api/admin/storage/orphans",
+			"access": "admin-signed-in",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "GET /api/admin/storage/quotas",
 			"access": "admin-signed-in",
 			"token": null,
 			"owner": "admin"
@@ -1659,6 +1683,12 @@
 			"owner": "admin"
 		},
 		{
+			"pattern": "POST /api/admin/storage/orphans/remove",
+			"access": "admin-signed-in",
+			"token": null,
+			"owner": "admin"
+		},
+		{
 			"pattern": "POST /api/admin/storage/refresh",
 			"access": "admin-signed-in",
 			"token": null,
@@ -2250,6 +2280,24 @@
 		{
 			"pattern": "PUT /api/admin/settings/smtp",
 			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "PUT /api/admin/storage/quotas/groups/{id}",
+			"access": "admin-signed-in",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "PUT /api/admin/storage/quotas/server",
+			"access": "admin-signed-in",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "PUT /api/admin/storage/quotas/users/{id}",
+			"access": "admin-signed-in",
 			"token": null,
 			"owner": "admin"
 		},

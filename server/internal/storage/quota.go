@@ -218,9 +218,21 @@ func EffectiveLimits(ctx context.Context, db *sql.DB, userID int64) (map[string]
 	if err != nil {
 		return nil, err
 	}
+	gs := make([]Limits, 0, len(groups))
+	for _, g := range groups {
+		gs = append(gs, g)
+	}
+	return Resolve(user[userID], gs, server), nil
+}
+
+// Resolve answers the limits by key (0: no limit) from a user's override,
+// the quotas of the user's active groups and the server default: per key
+// the override if set; else the most generous group value that is set (0,
+// no limit, beats any number); else the server default; else no limit.
+func Resolve(user Limits, groups []Limits, server Limits) map[string]int64 {
 	out := make(map[string]int64, len(QuotaKeys))
 	for _, k := range QuotaKeys {
-		if v := user[userID].Get(k); v != nil {
+		if v := user.Get(k); v != nil {
 			out[k] = *v
 			continue
 		}
@@ -243,7 +255,7 @@ func EffectiveLimits(ctx context.Context, db *sql.DB, userID int64) (map[string]
 			out[k] = 0
 		}
 	}
-	return out, nil
+	return out
 }
 
 // userDirs are the folders of a user's files by category (auth.UserDirs).

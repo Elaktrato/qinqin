@@ -222,3 +222,37 @@ func TestOrphanFiles(t *testing.T) {
 		t.Fatalf("orphans after removal: %+v", again)
 	}
 }
+
+func TestFileItemsAreMetadataPerItem(t *testing.T) {
+	f := newFixture(t)
+	r := scan(t, f)
+	type key struct {
+		cat   string
+		user  int64
+		bytes int64
+		files int64
+	}
+	got := map[key]int{}
+	for _, it := range r.Items {
+		if it.ModifiedAt == "" {
+			t.Errorf("item without a date: %+v", it)
+		}
+		got[key{it.Category, it.UserID, it.Bytes, it.Files}]++
+	}
+	want := map[key]int{
+		{CatBooks, f.alice, 400, 2}: 1, {CatBooks, f.alice, 50, 1}: 1, {CatJournalPhotos, f.alice, 500, 1}: 1,
+		{CatAIAudio, f.alice, 200, 1}: 1, {CatAvatars, f.bob, 50, 2}: 1, {CatBackups, f.bob, 800, 1}: 1,
+		{CatBackups, f.bob, 900, 1}: 1,
+	}
+	if len(got) != len(want) {
+		t.Fatalf("items %+v", r.Items)
+	}
+	for k, n := range want {
+		if got[k] != n {
+			t.Errorf("item %+v: %d, want %d (all: %+v)", k, got[k], n, r.Items)
+		}
+	}
+	if r.Items[0].Bytes < r.Items[len(r.Items)-1].Bytes {
+		t.Error("items are not largest first")
+	}
+}

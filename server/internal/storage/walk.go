@@ -11,6 +11,7 @@ import (
 	"strconv"
 	"strings"
 	"syscall"
+	"time"
 )
 
 // walk is one pass over the data directory: stat only, symlinks never
@@ -23,9 +24,10 @@ type walk struct {
 	cats    map[string]Usage
 	orphans map[string]Usage
 	users   map[int64]*User
-	packs   map[packKey]*Pack // folders under packs/ without a live registry row
-	items   map[string]*Item  // items of several files (a book, a user's pictures or clips), keyed by path; never reported
-	singles []Item            // one-file items (a photo, a safety export): only the largest are kept
+	packs   map[packKey]*Pack    // folders under packs/ without a live registry row
+	items   map[string]*Item     // items of several files (a book, a user's pictures or clips), keyed by path; never reported
+	singles []Item               // one-file items (a photo, a safety export): only the largest are kept
+	files   map[string]*FileItem // every user item for the file browser (#317), keyed by item or path
 
 	fontBlobs            map[string]int64 // sha -> size of fonts/<xx>/<sha>.woff2
 	dbFile, dbWAL, dbSHM int64
@@ -34,7 +36,7 @@ type walk struct {
 
 func newWalk(known map[int64]bool, registry map[packKey]*Pack, p *Progress) *walk {
 	w := &walk{known: known, registry: registry, p: p, cats: map[string]Usage{}, orphans: map[string]Usage{},
-		users: map[int64]*User{}, packs: map[packKey]*Pack{}, items: map[string]*Item{}, fontBlobs: map[string]int64{},
+		users: map[int64]*User{}, packs: map[packKey]*Pack{}, items: map[string]*Item{}, files: map[string]*FileItem{}, fontBlobs: map[string]int64{},
 		seen: map[[2]uint64]bool{}}
 	for id := range known {
 		w.users[id] = &User{ID: id}
@@ -74,7 +76,7 @@ func (w *walk) run(ctx context.Context, root string) error {
 		if err != nil {
 			return nil
 		}
-		w.add(strings.Split(filepath.ToSlash(rel), "/"), info.Size())
+		w.add(strings.Split(filepath.ToSlash(rel), "/"), info.Size(), info.ModTime())
 		w.p.files.Add(1)
 		w.p.bytes.Add(info.Size())
 		return nil
@@ -95,7 +97,7 @@ func owner(name string) (int64, bool) {
 }
 
 // add files one file of the given path segments and size.
-func (w *walk) add(s []string, size int64) {
+func (w *walk) add(s []string, size int64, mod time.Time) {
 	cat, uid, item := w.classify(s, size)
 	u := w.cats[cat]
 	u.Bytes += size
@@ -129,6 +131,22 @@ func (w *walk) add(s []string, size int64) {
 	}
 	f.Bytes += size
 	f.Files++
+	if item != "" {
+		key := item
+		if item == singleItem {
+			key = strings.Join(s, "/")
+		}
+		fi := w.files[key]
+		if fi == nil {
+			fi = &FileItem{Category: cat, UserID: uid}
+			w.files[key] = fi
+		}
+		fi.Bytes += size
+		fi.Files++
+		if mod.After(fi.modified) {
+			fi.modified = mod
+		}
+	}
 	if item == singleItem {
 		w.singles = append(w.singles, Item{Category: cat, UserID: uid, Bytes: size})
 		if len(w.singles) > 4*LargestItems {
