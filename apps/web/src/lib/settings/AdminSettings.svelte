@@ -10,6 +10,7 @@
 	import SecurityAdmin from '$lib/admin/SecurityAdmin.svelte';
 	import StorageAdmin from '$lib/admin/StorageAdmin.svelte';
 	import UpdatesAdmin from '$lib/admin/UpdatesAdmin.svelte';
+	import UserOverview from '$lib/admin/UserOverview.svelte';
 	import UsersAdmin from '$lib/admin/UsersAdmin.svelte';
 	import { ADMIN_SECTIONS, ADMIN_SECTION_LABELS, adminSectionHref, parseAdminSection } from './tabs';
 	import { Tabs } from '$lib/ui';
@@ -26,6 +27,8 @@
 
 {#if section === 'users'}
 	<UsersAdmin />
+{:else if section === 'overview'}
+	<UserOverview />
 {:else if section === 'groups'}
 	<GroupsAdmin />
 {:else if section === 'invites'}
