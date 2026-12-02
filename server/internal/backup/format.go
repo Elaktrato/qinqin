@@ -168,6 +168,20 @@ type Account struct {
 	// v1 archive before #73) leaves the setting unchanged on restore, and an
 	// invalid tag is ignored.
 	InterfaceLanguage *string `json:"interfaceLanguage,omitempty"`
+	// Groups lists the user's group memberships and requests (#313) for
+	// information only: a restore never reads it (memberships are the
+	// server's to give). Absent in older archives.
+	Groups []GroupMembership `json:"groups,omitempty"`
+}
+
+// GroupMembership is one line of account.json's groups: the group's name
+// at export time (never this server's id), the role (member | groupAdmin),
+// the status (active | pending) and when it became active.
+type GroupMembership struct {
+	Name     string  `json:"name"`
+	Role     string  `json:"role"`
+	Status   string  `json:"status"`
+	JoinedAt *string `json:"joinedAt"`
 }
 
 // EntryRef identifies a dictionary entry portably: (language, kind,
