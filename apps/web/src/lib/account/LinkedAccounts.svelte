@@ -55,7 +55,9 @@
 
 	async function load() {
 		try {
-			data = await listLinkedAccounts();
+			const got = await listLinkedAccounts();
+			// An older server (no such route) or an odd answer: no section.
+			data = got && Array.isArray(got.providers) && Array.isArray(got.links) ? got : null;
 			loadError = '';
 		} catch (err) {
 			loadError = errorText(err, t('account.linked.failed'));
