@@ -52,6 +52,8 @@ const API_PATTERNS: RegExp[] = [
 	// The learner's reported pictures (#274): the kept images packages pass them over offline.
 	/^\/api\/images\/reports$/,
 	/^\/api\/themes$/,
+	// Your themes (#311): kept so a personal theme the appearance row names still paints offline.
+	/^\/api\/themes\/own$/,
 	// The installed font faces (#97): kept so the pack faces stay registered offline.
 	/^\/api\/fonts$/
 ];

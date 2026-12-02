@@ -31,6 +31,7 @@ export const PAGES: PageEntry[] = [
 	{ route: '/reset', files: ['routes/reset/+page.svelte'], owner: '#106', views: ['request link', 'set password'] },
 	{ route: '/account/password', files: ['routes/account/password/+page.svelte'], owner: '#106', views: ['forced password'] },
 	{ route: '/account/two-factor-setup', files: ['routes/account/two-factor-setup/+page.svelte', 'lib/account/TwoFactorSetup.svelte', 'lib/account/QrCode.svelte', 'lib/account/RecoveryCodes.svelte'], owner: '#106', views: ['two-step setup'] },
+	{ route: '/settings/themes', files: ['routes/settings/themes/+page.svelte', 'lib/settings/themeEditor/ThemeEditor.svelte', 'lib/settings/themeEditor/ThemePreview.svelte'], owner: 'none', views: ['editor'] },
 	{ route: '/settings', files: ['routes/settings/+page.svelte', 'lib/settings/tabs.ts'], owner: '#106', views: ['workspaces', 'home', 'appearance', 'study', 'keyboard', 'features', 'notifications', 'ai', 'account', 'data', 'admin'] },
 	{ route: '/flashcards/[...rest]', files: ['routes/flashcards/[...rest]/+page.svelte', 'lib/features/flashcards/FlashcardsPage.svelte'], owner: '#106', views: ['decks view'] },
 	{ route: '/study', files: ['routes/study/+page.svelte'], owner: 'none', views: ['redirect'] },

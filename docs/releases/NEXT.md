@@ -130,6 +130,12 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   notes and own sentences, inside words too, by kana, romaji or pinyin and in every form of a Japanese verb; results
   open at their place (the reader at the paragraph). Contract 70.
 
+- **Your own themes** (#311, contract 90): Settings → Appearance → Make your own theme. Start from any theme, change its
+  colours with pickers or hex, see them on a live preview of a card, the reader and its popup, buttons and tags, and
+  watch the contrast check: a text colour below 4.5:1 cannot be saved. Your themes stay private to your account (up to
+  32), appear under "Your themes" in the theme lists, download as a theme file (import it back) or as a theme pack an
+  administrator can install for everyone. Theme files carry colours only; anything else is refused.
+
 ## Fixed
 
 - **Stroke player** (#18): **Play** draws the strokes one by one over the outline (before, the whole character stayed

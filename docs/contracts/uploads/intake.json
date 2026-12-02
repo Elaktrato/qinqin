@@ -184,6 +184,27 @@
     "status": 422,
     "code": "backup_invalid"
    }
+  },
+  {
+   "name": "theme",
+   "route": "POST /api/themes/own/import",
+   "field": "file",
+   "optional": false,
+   "maxBytes": 262144,
+   "types": [
+    "text"
+   ],
+   "fields": [],
+   "storage": "memory",
+   "totalSeconds": 120,
+   "tooLarge": {
+    "status": 413,
+    "code": "too_large"
+   },
+   "badType": {
+    "status": 400,
+    "code": "theme_invalid"
+   }
   }
  ],
  "archives": {

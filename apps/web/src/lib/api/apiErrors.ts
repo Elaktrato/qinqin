@@ -168,6 +168,10 @@ export const API_ERROR_KEYS: Readonly<Record<string, MessageKey>> = {
 	pack_import_running: 'apiError.packImportRunning',
 	import_busy: 'apiError.importBusy',
 	import_unsupported: 'apiError.importUnsupported',
+	// Your themes (#311).
+	theme_invalid: 'apiError.themeInvalid',
+	theme_contrast: 'apiError.themeContrast',
+	theme_limit: 'apiError.themeLimit',
 	import_encoding: 'apiError.importEncoding',
 	import_empty: 'apiError.importEmpty',
 	url_blocked: 'apiError.urlBlocked',

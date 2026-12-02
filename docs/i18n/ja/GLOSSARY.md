@@ -430,6 +430,17 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font/licence names stay as they are. Pu
 | Checking your server… | お使いのサーバーを確認中… | |
 | the search page on your server | お使いのqinqinサーバーの検索ページ | |
 
+## Theme editor (#311)
+
+| English | Japanese | Note |
+|---|---|---|
+| theme editor / your themes | テーマエディター / 自作テーマ | |
+| theme file / theme pack | テーマファイル / テーマパック | a pack is for an administrator to install |
+| contrast check / blocks saving / a warning | コントラストチェック / 不足：保存できません / 不足：警告のみ | apiError.themeContrast quotes the label |
+| derived colours | 自動で決まる色 | |
+| {fg} on {bg} | {bg}上の{fg} | as アクセントカラー上の文字 |
+| panel / raised / chrome (colour names) | ページ / 一段上の面 / 外枠 | 外枠, not 枠 (next to フォーカス枠) |
+
 ## Off-site backups (#233)
 
 | English | Japanese | Note |

@@ -396,6 +396,16 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font names stay as they are.
 | Settings (in the add-on) | Einstellungen | means the add-on's options page there |
 | Not set up yet | Noch nicht eingerichtet | |
 
+## Theme editor (#311)
+
+| English | German | Note |
+|---|---|---|
+| theme editor / your themes | Design-Editor / Deine Designs | theme = das Design |
+| theme file / theme pack | Design-Datei / Design-Paket | a pack is for an admin to install |
+| contrast check / blocks saving / a warning | Kontrastprüfung / Speichern nicht möglich / nur eine Warnung | not „Hinweis“ (the hint) |
+| derived colours | Abgeleitete Farben | |
+| panel / raised / chrome (colour names) | Hintergrund / Nebenflächen / Rahmen | they read in „{fg} auf {bg}“ |
+
 ## Off-site backups (#233)
 
 | English | German | Note |

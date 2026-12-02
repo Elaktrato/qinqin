@@ -4,6 +4,7 @@ import { API_ERROR_KEYS } from './apiErrors';
 import { MAX_PACK_UPLOAD } from './packs';
 import { MAX_UPLOAD_BYTES } from '$lib/features/journal/photoFlow';
 import { IMPORT_MAX_BYTES } from '$lib/features/reader/textImport';
+import { MAX_THEME_FILE } from './ownThemes';
 
 // docs/contracts/uploads/intake.json (#324): the caps the client checks before it sends a file are the server's,
 // and every answer of the shared intake has a catalogue text.
@@ -24,6 +25,7 @@ describe('docs/contracts/uploads/intake.json', () => {
 		expect(MAX_PACK_UPLOAD).toBe(rule('pack').maxBytes);
 		expect(MAX_UPLOAD_BYTES).toBe(rule('photo').maxBytes);
 		expect(IMPORT_MAX_BYTES).toBe(rule('text').maxBytes);
+		expect(MAX_THEME_FILE).toBe(rule('theme').maxBytes);
 	});
 
 	it('has a catalogue text for every answer', () => {

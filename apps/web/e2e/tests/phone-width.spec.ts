@@ -110,7 +110,9 @@ test('every main page fits a 360 px phone', async ({ page, learner }) => {
 		'/courses/play/e2e-zh-course/section/level-1/placement',
 		'/sources',
 		'/account/password',
-		...LEARNER_TABS.map((tab) => `/settings?tab=${tab}`)
+		...LEARNER_TABS.map((tab) => `/settings?tab=${tab}`),
+		// The theme editor (#311): the preview on top, the controls below.
+		'/settings/themes'
 	];
 	for (const path of paths) await check(page, path);
 });

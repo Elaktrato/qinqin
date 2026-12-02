@@ -601,6 +601,12 @@ func (s *server) routes() []route {
 		{"GET /api/stroke-packs", s.handleListStrokePacks, accPublic, nil, tokReadGlobal, ownServer},
 		{"GET /api/stroke-shapes", s.handleStrokeShapes, accPublic, nil, noTok, ownServer},
 		{"GET /api/themes", s.handleListThemes, accPublic, nil, tokReadGlobal, ownServer},
+		// Your themes (#311): signed in, the caller's own rows only, no tokens.
+		{"GET /api/themes/own", s.handleListOwnThemes, accUser, nil, noTok, ownSelf},
+		{"PUT /api/themes/own/{id}", s.handlePutOwnTheme, accUser, nil, noTok, ownSelf},
+		{"DELETE /api/themes/own/{id}", s.handleDeleteOwnTheme, accUser, nil, noTok, ownObject},
+		{"POST /api/themes/own/import", s.handleImportOwnThemes, accUser, nil, noTok, ownSelf},
+		{"GET /api/themes/own/{id}/export", s.handleExportOwnTheme, accUser, nil, noTok, ownObject},
 		// Stroke files keep the URL of v0.3's static files (rootHandler
 		// forwards /hanzi/ here): public, and fetched without credentials by
 		// the service worker, so no token either.
