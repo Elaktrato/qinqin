@@ -27,7 +27,8 @@ const LINES: [keyof DeletionPreview, MessageKey][] = [
 	['groups', 'admin.delete.preview.groups'],
 	['blocks', 'admin.delete.preview.blocks'],
 	['warnings', 'admin.delete.preview.warnings'],
-	['dictionaries', 'admin.delete.preview.dictionaries']
+	['dictionaries', 'admin.delete.preview.dictionaries'],
+	['friends', 'admin.delete.preview.friends']
 ];
 
 /**

@@ -122,6 +122,8 @@ export interface SelfDeletionPreview {
 	blocks?: number;
 	/** Moderators' warnings to you (#329). */
 	warnings?: number;
+	/** Your friends (#236). */
+	friends?: number;
 }
 
 export function accountDeletionPreview(): Promise<SelfDeletionPreview> {

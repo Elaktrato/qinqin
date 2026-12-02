@@ -45,6 +45,7 @@
 	// #319: the caller's groups may fix the interface language (the server refuses a change).
 	const optionalSession = useOptionalSession();
 	const languageAllowed = $derived(optionalSession?.permissions.can('changeLanguage') ?? true);
+	const friendsAllowed = $derived(optionalSession?.permissions.can('social') ?? true);
 
 	let current = $state('');
 	let next = $state('');
@@ -297,6 +298,13 @@
 	<p class="hint">{t('settings.account.groups.hint')}</p>
 	<p><a href="/groups">{t('settings.account.groups.open')}</a></p>
 </Section>
+
+{#if friendsAllowed}
+	<Section title={t('settings.account.friends.title')}>
+		<p class="hint">{t('settings.account.friends.hint')}</p>
+		<p><a href="/friends">{t('settings.account.friends.open')}</a></p>
+	</Section>
+{/if}
 
 <Section title={t('settings.account.interfaceLanguage.title')}>
 	{#if !languageAllowed}

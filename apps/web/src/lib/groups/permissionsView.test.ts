@@ -8,7 +8,7 @@ const group = fx.group.answer as GroupPermissions;
 describe('permission views', () => {
 	it('lists the defaults in display order', () => {
 		const rows = defaultRows(fx.adminDefaults.answer as AdminPermissions);
-		expect(rows.map((r) => r.key)).toEqual(['uploadTexts', 'aiOwnKey', 'changeLanguage', 'changeTheme', 'importDictionaries']);
+		expect(rows.map((r) => r.key)).toEqual(['uploadTexts', 'aiOwnKey', 'changeLanguage', 'changeTheme', 'importDictionaries', 'social', 'directContact']);
 		expect(rows.find((r) => r.key === 'aiOwnKey')?.allowed).toBe(false);
 		expect(rows.every((r) => r.label !== '' && r.hint !== '')).toBe(true);
 	});

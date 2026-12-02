@@ -9,7 +9,9 @@ export const PERMISSION_KEYS: readonly PermissionKey[] = [
 	'aiOwnKey',
 	'changeLanguage',
 	'changeTheme',
-	'importDictionaries'
+	'importDictionaries',
+	'social',
+	'directContact'
 ];
 
 /** Each key's label and its one-line explanation. */
@@ -21,7 +23,9 @@ export const PERMISSION_TEXT: Record<PermissionKey, { label: MessageKey; hint: M
 	importDictionaries: {
 		label: 'groups.permissions.key.importDictionaries.label',
 		hint: 'groups.permissions.key.importDictionaries.hint'
-	}
+	},
+	social: { label: 'groups.permissions.key.social.label', hint: 'groups.permissions.key.social.hint' },
+	directContact: { label: 'groups.permissions.key.directContact.label', hint: 'groups.permissions.key.directContact.hint' }
 };
 
 export interface GroupValue {
