@@ -23,7 +23,7 @@ Under **What your friends see** you choose four things, all **off** at first and
 - **This week's numbers**: days active, reviews and minutes studied since Monday.
 - **Your current course section**: the course, section and level of your latest course step.
 
-Your friends never see your decks, cards, journal, notes or study history. The numbers are worked out by the server
+Your friends never see your decks, cards, journal, notes or study history, except the journal entries you share with them ([Journal sharing](Journal-sharing)). The numbers are worked out by the server
 when a friend opens the page; vacation days are not taken into account there, so a friend on vacation may show a
 broken streak.
 
