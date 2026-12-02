@@ -61,6 +61,8 @@ export interface DeletionPreview {
 	warnings?: number;
 	/** Personal dictionaries (#318). */
 	dictionaries?: number;
+	/** Shared decks the account published (#142). */
+	sharedDecks?: number;
 }
 
 export async function listUsers(): Promise<AdminUserDto[]> {

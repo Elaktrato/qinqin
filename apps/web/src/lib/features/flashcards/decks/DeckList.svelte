@@ -155,7 +155,10 @@
 </script>
 
 <h1>{t('flashcards.list.title')}</h1>
-<p class="browse-link"><a href={flashcardsHref({ view: 'cards' })}>{t('flashcards.browse.link')}</a></p>
+<p class="browse-link">
+	<a href={flashcardsHref({ view: 'cards' })}>{t('flashcards.browse.link')}</a> ·
+	<a href={flashcardsHref({ view: 'shared' })}>{t('flashcards.shared.link')}</a>
+</p>
 
 {#if store.status === 'loading'}
 	<p role="status">{t('flashcards.list.loading')}</p>

@@ -183,5 +183,15 @@
 		"file": "lib/fonts/hanzi.ts",
 		"text": "Wǒ zài xuéxiào kàn shū.",
 		"reason": "Study text: the pinyin of the reading settings preview's Chinese sample sentence (#234), not interface text."
+	},
+	{
+		"file": "lib/features/flashcards/shared/sharedView.ts",
+		"text": "CC BY 4.0",
+		"reason": "A licence name (#142 shared decks): written the same in every language."
+	},
+	{
+		"file": "lib/features/flashcards/shared/sharedView.ts",
+		"text": "CC BY-SA 4.0",
+		"reason": "A licence name (#142 shared decks): written the same in every language."
 	}
 ]

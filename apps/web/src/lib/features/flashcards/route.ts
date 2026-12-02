@@ -7,7 +7,9 @@ export type FlashcardsRoute =
 	| { view: 'deck'; deckId: string }
 	| { view: 'settings'; deckId: string }
 	| { view: 'system-level'; packId: string; level: string }
-	| { view: 'system-frequency'; packId: string; size: 500 | 1000 | 2000 };
+	| { view: 'system-frequency'; packId: string; size: 500 | 1000 | 2000 }
+	| { view: 'shared' }
+	| { view: 'shared-deck'; id: number };
 
 const STARTER_SIZES: Record<string, 500 | 1000 | 2000> = { '500': 500, '1000': 1000, '2000': 2000 };
 
@@ -25,6 +27,10 @@ export function parseFlashcardsRoute(rest: string): FlashcardsRoute {
 		return LIST;
 	}
 	if (parts.length === 1 && parts[0] === 'cards') return { view: 'cards' };
+	if (parts.length === 1 && parts[0] === 'shared') return { view: 'shared' };
+	if (parts.length === 2 && parts[0] === 'shared' && /^[1-9][0-9]{0,15}$/.test(parts[1])) {
+		return { view: 'shared-deck', id: Number(parts[1]) };
+	}
 	if (parts.length === 2 && parts[0] === 'deck') return { view: 'deck', deckId: parts[1] };
 	if (parts.length === 3 && parts[0] === 'deck' && parts[2] === 'settings') {
 		return { view: 'settings', deckId: parts[1] };
@@ -68,6 +74,10 @@ export function flashcardsHref(route: FlashcardsRoute): string {
 			return `/flashcards/system/level/${enc(route.packId)}/${enc(route.level)}`;
 		case 'system-frequency':
 			return `/flashcards/system/frequency/${enc(route.packId)}/${route.size}`;
+		case 'shared':
+			return '/flashcards/shared';
+		case 'shared-deck':
+			return `/flashcards/shared/${route.id}`;
 	}
 }
 
@@ -77,7 +87,9 @@ const VIEW_TITLES: Record<FlashcardsRoute['view'], MessageKey> = {
 	deck: 'flashcards.title.deck',
 	settings: 'flashcards.title.settings',
 	'system-level': 'flashcards.title.levelDeck',
-	'system-frequency': 'flashcards.title.starterDeck'
+	'system-frequency': 'flashcards.title.starterDeck',
+	shared: 'flashcards.title.shared',
+	'shared-deck': 'flashcards.title.sharedDeck'
 };
 
 /** flashcardsTitle is the document title of a flashcards view, most specific first (pageTitle adds the app name). */
