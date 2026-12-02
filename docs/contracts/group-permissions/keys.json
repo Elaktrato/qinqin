@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "rule": "group-permissions/keys",
+ "note": "The permission keys (#319), in display order. default: the built-in server default (an administrator changes it in Admin, Groups). routes: every route the key gates as a whole (signed in and not granted: 403 permission_denied with permission, before the body is read). parts: where the key gates part of a route (the same error, or a refused sync row). reserved: names fixed for features still to come; the server refuses them until their issue adds them with a contract bump. Go: server/internal/api/permissions_walk_test.go checks routes against the server's table and walks them; web: apps/web/src/lib/permissions/keys.test.ts.",
+ "keys": [
+  {
+   "key": "uploadTexts",
+   "default": true,
+   "routes": ["POST /api/library/upload", "POST /api/library/import"],
+   "parts": []
+  },
+  {
+   "key": "aiOwnKey",
+   "default": true,
+   "routes": [
+    "PUT /api/ai/keys/{provider}",
+    "POST /api/ai/keys/{provider}/test",
+    "PUT /api/ai/active",
+    "POST /api/ai/speech",
+    "POST /api/entries/{id}/examples",
+    "POST /api/entries/{id}/sentences/{sentenceId}/translation/ai",
+    "POST /api/journal/review",
+    "POST /api/journal/suggestions",
+    "POST /api/journal/conversations/{id}/turn",
+    "POST /api/journal/entries/{id}/followups/ask",
+    "POST /api/journal/conversations/{id}/followups/ask",
+    "POST /api/translation/prompts/ai",
+    "POST /api/translation/exercises",
+    "POST /api/translation/exercises/{id}/followups/ask"
+   ],
+   "parts": [
+    "every call to the AI provider (POST /api/journal/transcribe with engine ai included) answers 403 permission_denied"
+   ]
+  },
+  {
+   "key": "changeLanguage",
+   "default": true,
+   "routes": ["PUT /api/me/interface-language"],
+   "parts": ["PUT /api/workspaces/{id}: settings.interfaceLanguage different from the stored one answers 403 permission_denied"]
+  },
+  {
+   "key": "changeTheme",
+   "default": true,
+   "routes": [],
+   "parts": [
+    "PUT /api/rows/appearance and DELETE /api/rows/appearance answer 403 permission_denied",
+    "POST /api/sync/push: an appearance row is refused alone and counted in dataRefused"
+   ]
+  }
+ ],
+ "reserved": [
+  {"key": "importDictionaries", "issue": 318, "what": "import personal dictionaries"},
+  {"key": "publishDecks", "issue": 142, "what": "publish shared decks"},
+  {"key": "shareTexts", "issue": 142, "what": "share books and texts in the shared reading library"},
+  {"key": "shareJournal", "issue": 59, "what": "share journal entries"},
+  {"key": "social", "issue": 236, "what": "friends, sharing with friends, nudges"}
+ ]
+}
