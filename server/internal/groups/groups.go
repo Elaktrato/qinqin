@@ -420,6 +420,17 @@ func (s *Store) Delete(ctx context.Context, actorID, id int64) error {
 			return fmt.Errorf("delete group shared notes: %w", err)
 		}
 	}
+	// Its dictionary corrections (#333, migration 097) with their reports
+	// and hidden marks.
+	for _, q := range []string{
+		`DELETE FROM reports WHERE content_kind = 'correction' AND content_id IN (SELECT id FROM dictionary_corrections WHERE group_id = ?1)`,
+		`DELETE FROM hidden_content WHERE content_kind = 'correction' AND content_id IN (SELECT id FROM dictionary_corrections WHERE group_id = ?1)`,
+		`DELETE FROM dictionary_corrections WHERE group_id = ?1`,
+	} {
+		if _, err := tx.ExecContext(ctx, q, id); err != nil {
+			return fmt.Errorf("delete group corrections: %w", err)
+		}
+	}
 	// Its permissions (#319, migration 081).
 	if _, err := tx.ExecContext(ctx, `DELETE FROM group_permissions WHERE group_id = ?`, id); err != nil {
 		return fmt.Errorf("delete group permissions: %w", err)

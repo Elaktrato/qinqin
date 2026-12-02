@@ -61,6 +61,7 @@ const (
 	skipJournalShares = "shared journal entries and the comments of other people of this server (#59): their ids mean nothing elsewhere"
 	skipLibraryShares = "shared books and the choices about other people's books of this server (#322): their ids mean nothing elsewhere"
 	skipSharedNotes   = "notes shared on this server, with other people's votes (#332): the personal note keeps a copy"
+	skipCorrections   = "dictionary corrections suggested on this server (#333): reviewed server content, its ids mean nothing elsewhere"
 	skipSecurity      = "security or account data: never part of a personal export"
 	skipDraft         = "temporary drafts"
 	skipIndex         = "a derived search index, rebuilt from the content"
@@ -297,6 +298,20 @@ var userTables = []UserTable{
 	{Name: "shared_note_votes", Columns: []string{"user_id"},
 		Statements: []string{`DELETE FROM shared_note_votes WHERE user_id = ?1`},
 		Export:     ExportSkip, ExportReason: skipSharedNotes, Restore: RestoreKeep},
+	// Dictionary corrections (#333, migration 097): the user's waiting and
+	// rejected suggestions go with their reports and hidden marks; approved
+	// and reverted ones are reviewed server content and stay with the author
+	// cleared; a reviewer's name is cleared. Never exported, kept on restore.
+	{Name: "dictionary_corrections", Columns: []string{"user_id", "updated_by"},
+		Statements: []string{
+			`DELETE FROM reports WHERE content_kind = 'correction' AND content_id IN (SELECT id FROM dictionary_corrections WHERE user_id = ?1 AND status IN ('pending', 'rejected'))`,
+			`DELETE FROM hidden_content WHERE content_kind = 'correction' AND content_id IN (SELECT id FROM dictionary_corrections WHERE user_id = ?1 AND status IN ('pending', 'rejected'))`,
+			`DELETE FROM dictionary_corrections WHERE user_id = ?1 AND status IN ('pending', 'rejected')`,
+			`UPDATE dictionary_corrections SET user_id = NULL WHERE user_id = ?1`,
+			`UPDATE dictionary_corrections SET updated_by = NULL WHERE updated_by = ?1`,
+		},
+		PreviewKey: "corrections", Count: `SELECT COUNT(*) FROM dictionary_corrections WHERE user_id = ?1 AND status IN ('pending', 'rejected')`,
+		Export: ExportSkip, ExportReason: skipCorrections, Restore: RestoreKeep},
 	// The inactive account policy (#341, migration 088): the account's durable
 	// last activity and the policy's state for it. This server's bookkeeping:
 	// never exported, a restore keeps them.
@@ -426,6 +441,7 @@ type Preview struct {
 	JournalShares        int `json:"journalShares"`        // shared journal entries (#59)
 	LibraryShares        int `json:"libraryShares"`        // books shared with groups (#322)
 	SharedNotes          int `json:"sharedNotes"`          // shared mnemonics and notes (#332)
+	Corrections          int `json:"corrections"`          // waiting and rejected dictionary corrections (#333)
 }
 
 // DeletionPreview counts what DeleteUser would remove, from the same
@@ -442,7 +458,7 @@ func DeletionPreview(ctx context.Context, sqlDB *sql.DB, id int64) (Preview, err
 		"books": &p.Books, "journalEntries": &p.JournalEntries, "journalConversations": &p.JournalConversations, "journalPhotos": &p.JournalPhotos, "aiKeys": &p.AIKeys, "sessions": &p.Sessions,
 		"overlays": &p.Overlays, "sentences": &p.Sentences, "exampleReports": &p.ExampleReports, "pictureReports": &p.PictureReports, "accessTokens": &p.AccessTokens, "avatar": &p.Avatar, "aiAudio": &p.AIAudio,
 		"translationExercises": &p.TranslationExercises, "searchIndex": &p.SearchIndex, "passkeys": &p.Passkeys, "linkedAccounts": &p.LinkedAccounts, "ownThemes": &p.OwnThemes, "groups": &p.Groups,
-		"blocks": &p.Blocks, "friends": &p.Friends, "journalShares": &p.JournalShares, "libraryShares": &p.LibraryShares, "sharedNotes": &p.SharedNotes, "warnings": &p.Warnings, "dictionaries": &p.Dictionaries}
+		"blocks": &p.Blocks, "friends": &p.Friends, "journalShares": &p.JournalShares, "libraryShares": &p.LibraryShares, "sharedNotes": &p.SharedNotes, "corrections": &p.Corrections, "warnings": &p.Warnings, "dictionaries": &p.Dictionaries}
 	for _, t := range userTables {
 		if t.PreviewKey == "" {
 			continue

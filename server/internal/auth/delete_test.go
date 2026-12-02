@@ -103,7 +103,10 @@ var seedSQL = map[string][]string{
 	// #332: a shared note of the user's and the user's vote on another note.
 	"shared_notes":      {`INSERT INTO shared_notes (user_id, entry_id, language, text, created_at, updated_at) VALUES (?1, 1, 'en', 'x', 't', 't')`},
 	"shared_note_votes": {`INSERT INTO shared_note_votes (note_id, user_id, created_at) VALUES (999999, ?1, 't')`},
-	"friend_goals":      {`INSERT INTO friend_goals (user_id, target_id, proposed_by, minutes, week, created_at) SELECT MIN(id), ?1, ?1, 20, '2026-11-30', 't' FROM users WHERE id < ?1 HAVING MIN(id) IS NOT NULL`},
+	// #333: a waiting suggestion of the user's (it goes) and one they approved.
+	"dictionary_corrections": {`INSERT INTO dictionary_corrections (entry_id, user_id, kind, patch, reason, license, created_at) VALUES (1, ?1, 'example', '{}', 'x', 'x', 't')`,
+		`INSERT INTO dictionary_corrections (entry_id, kind, patch, reason, license, status, updated_by, created_at) VALUES (1, 'example', '{}', 'x', 'x', 'approved', ?1, 't')`},
+	"friend_goals": {`INSERT INTO friend_goals (user_id, target_id, proposed_by, minutes, week, created_at) SELECT MIN(id), ?1, ?1, 20, '2026-11-30', 't' FROM users WHERE id < ?1 HAVING MIN(id) IS NOT NULL`},
 	"group_members": {`INSERT INTO user_groups (name, name_norm, created_at, updated_at) VALUES ('g' || ?1, 'g' || ?1, 't', 't')`,
 		`INSERT INTO group_members (group_id, user_id, role, status, join_seq, joined_at, created_at) VALUES ((SELECT id FROM user_groups WHERE name_norm = 'g' || ?1), ?1, 'group_admin', 'active', ?1, 't', 't')`},
 	// #314: a mark of what a default wrote.
@@ -232,7 +235,7 @@ func TestDeleteUserRemovesEverythingPersonal(t *testing.T) {
 	sqlDB.Exec(`UPDATE auth_settings SET updated_by = ?`, a)
 
 	prev, err := auth.DeletionPreview(ctx, sqlDB, a)
-	want := auth.Preview{Workspaces: 1, StudyEvents: 1, KeyedRows: 1, Cards: 1, Books: 1, JournalEntries: 1, JournalConversations: 1, JournalPhotos: 1, AIKeys: 1, Sessions: 1, Overlays: 1, Sentences: 1, ExampleReports: 1, PictureReports: 1, AccessTokens: 1, Avatar: 1, AIAudio: 1, TranslationExercises: 1, SearchIndex: 1, Passkeys: 1, LinkedAccounts: 1, OwnThemes: 1, Groups: 1, Blocks: 1, Warnings: 1, Dictionaries: 1, Friends: 1, JournalShares: 1, LibraryShares: 1, SharedNotes: 1}
+	want := auth.Preview{Workspaces: 1, StudyEvents: 1, KeyedRows: 1, Cards: 1, Books: 1, JournalEntries: 1, JournalConversations: 1, JournalPhotos: 1, AIKeys: 1, Sessions: 1, Overlays: 1, Sentences: 1, ExampleReports: 1, PictureReports: 1, AccessTokens: 1, Avatar: 1, AIAudio: 1, TranslationExercises: 1, SearchIndex: 1, Passkeys: 1, LinkedAccounts: 1, OwnThemes: 1, Groups: 1, Blocks: 1, Warnings: 1, Dictionaries: 1, Friends: 1, JournalShares: 1, LibraryShares: 1, SharedNotes: 1, Corrections: 1}
 	if err != nil || prev != want {
 		t.Fatalf("preview = %+v (%v), want %+v", prev, err, want)
 	}

@@ -94,7 +94,7 @@ var (
 	throttleNames = set("client", "pair", "account", "reauth", "reauth-code", "reauth-code-day", "mfa", "mfa-day",
 		"mailcode", "smtp-test", "ident", "reset", "mailreq", "pat-create", "passkey-begin", "admin-bulk",
 		// The social actions' daily budgets (#329): one generic name per action.
-		"social-friend-request", "social-nudge", "social-comment", "social-share", "social-publish", "social-report",
+		"social-friend-request", "social-nudge", "social-comment", "social-share", "social-publish", "social-report", "social-suggest",
 		"signup", "signup-all", "oidc-start")
 	backupKinds  = set("server", "offsite")
 	mailResults  = set("sent", "failed", "dropped")

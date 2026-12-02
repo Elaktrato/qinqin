@@ -91,7 +91,7 @@ budget with `socialBudget(w, userID, action)`. Every sharing dialog says exactly
 ## Rate limits (`rules.json` `throttles`)
 
 Per user and per day, as in-memory buckets (the day's allowance at once, refilling evenly over a day; a restart
-refills them): `friend-request` 20, `nudge` 20, `comment` 100, `share` 50, `publish` 10, `report` 20. Each is the
+refills them): `friend-request` 20, `nudge` 20, `comment` 100, `share` 50, `publish` 10, `report` 20, `suggest` 30 (dictionary corrections, #333). Each is the
 named throttle `social-<action>` in `internal/metrics`' throttle names. Past it: 429 `rate_limited` with
 `Retry-After`.
 
