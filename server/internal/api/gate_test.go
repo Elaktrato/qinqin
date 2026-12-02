@@ -170,6 +170,15 @@ func TestRouteWalkMatchesDeclaredAccess(t *testing.T) {
 			check("enr", a.enr, 403, enr)
 			check("enrAdmin", a.enrAdmin, 403, enr)
 			through("admin", a.admin)
+		case accGroupAdmin:
+			// gate-user is in no group: the group in the path is not theirs (404).
+			check("anon", a.anon, 401, "unauthorized")
+			check("pwc", a.pwc, 403, pc)
+			check("pwcAdmin", a.pwcAdmin, 403, pc)
+			check("enr", a.enr, 403, enr)
+			check("enrAdmin", a.enrAdmin, 403, enr)
+			check("user", a.user, 404, "not_found")
+			check("admin", a.admin, 404, "not_found")
 		case accSession:
 			if len(rt.allow) == 0 {
 				t.Errorf("%s: accSession without allow; use accUser", rt.pattern)
@@ -188,7 +197,7 @@ func TestRouteWalkMatchesDeclaredAccess(t *testing.T) {
 				check("enr", a.enr, 403, enr)
 			}
 		default:
-			t.Errorf("%s has no declared access (%q): decide public, user, admin or session", rt.pattern, rt.access)
+			t.Errorf("%s has no declared access (%q): decide public, user, admin, group-admin or session", rt.pattern, rt.access)
 		}
 	}
 }

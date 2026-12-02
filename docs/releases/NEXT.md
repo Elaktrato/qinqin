@@ -6,6 +6,9 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 - Sessions now end 365 days after sign-in (#325): anyone who signed in more than a year ago signs in again once after
   the upgrade. Migration 076 changes the address index only (every stored address is kept).
+- The server now creates its files for its own user only, and at start removes group and other access from the data
+  directory, the database and `backups/` (#328). A host user other than root who read the data directory directly
+  needs root (or a group ACL) from now on.
 
 - The two reading fonts (Atkinson Hyperlegible and OpenDyslexic, about 540 KB) ship as font packs in the image;
   `qinqin serve` installs them at start when they are not installed yet (an administrator's uninstall is kept), so no
@@ -22,6 +25,21 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   five times the indexed text.
 
 ## New
+
+- **Groups with group admins** (#313, Settings → Admin → Groups, `/groups`): server administrators make groups (a
+  family, a class, a team), add members and name one or more group admins, a role below the administrators. Group
+  admins invite people by username (they accept or decline) or with invite links, remove members and can lock leaving
+  (for a class); their links create new accounts only when the administrator allows it for the group. Members see the
+  group and its group admins, never the member list; group admins never see anyone's study data. Every change is in
+  the audit log; deleting an account ends its memberships; a personal backup lists your groups for information.
+  Groups are the base for the permissions, defaults and classes that follow.
+- **Secrets at rest** (#328): a new page lists where every secret lives and how it is protected
+  ([Secrets at rest](../wiki/Admin-secrets.md)). `qinqin secret status` counts the values sealed with
+  `QINQIN_SECRET`, `qinqin secret rotate` re-seals all of them under a new secret in one transaction (a wrong old
+  secret changes nothing) and `qinqin secret forget-unreadable` clears values no secret opens, for example after
+  restoring a backup made under another secret, which `serve` now reports at start. Personal access tokens expire
+  after 90 days unless their creator picks another lifetime; `QINQIN_TOKEN_DAYS` and `QINQIN_TOKEN_MAX_DAYS` change
+  the default and lower the longest, and the token list warns a week before a token expires (contract 89).
 
 - **Scheduled off-site backups** (#233, Settings → Admin → Backup): the whole server is backed up daily or weekly at a
   set time to S3-compatible storage (AWS, Backblaze B2, MinIO, Hetzner…), a WebDAV folder (Nextcloud, ownCloud) or a
@@ -101,6 +119,14 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   translations; ask follow-up questions about each correction. Every exercise counts like a drill answer (heatmap,
   goals, XP, streak); a mistake puts the sentence into the mistake notebook and the **Translation** drill brings it
   back, self-graded against the model translations. Only the sentence, its original and your translation are sent.
+- **Health checks** (#309): `qinqin doctor` on the server and Settings → Admin → Health check the database (integrity,
+  dangling rows, migrations, the write-ahead log), the packs (manifests, licence files, audio and font files, leftover
+  rows), the download packages (current and intact), the search index, the settings (`QINQIN_SECRET` able to decrypt
+  what is stored, email, web push, the public URL and the reverse proxy headers), the disk, the last server backup and
+  the bundled packs (missing ones, with the `qinqin seed` hint, and their pinned checksums). Each finding has a level,
+  one line and its fix; `--fix` and the page's buttons apply the safe repairs (checkpoint, rebuild download packages,
+  rebuild the search index), never deleting user data. `--json` for scripts; exit code 1 on a problem. New admin
+  routes `GET /api/admin/health`, `POST /api/admin/health/repair` (contract 87).
 - **Storage overview** (#310): Settings → Admin → Storage shows where the disk space goes: the total and free space,
   each category (database, packs, imported dictionaries, download packages, books and texts, journal photos, profile
   pictures, AI audio, backups before a restore, cache, temporary files), the database by table group, each person and
@@ -111,6 +137,12 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   notes and own sentences, inside words too, by kana, romaji or pinyin and in every form of a Japanese verb; results
   open at their place (the reader at the paragraph). Contract 70.
 
+- **Your own themes** (#311, contract 90): Settings → Appearance → Make your own theme. Start from any theme, change its
+  colours with pickers or hex, see them on a live preview of a card, the reader and its popup, buttons and tags, and
+  watch the contrast check: a text colour below 4.5:1 cannot be saved. Your themes stay private to your account (up to
+  32), appear under "Your themes" in the theme lists, download as a theme file (import it back) or as a theme pack an
+  administrator can install for everyone. Theme files carry colours only; anything else is refused.
+
 ## Fixed
 
 - **Stroke player** (#18): **Play** draws the strokes one by one over the outline (before, the whole character stayed
@@ -120,7 +152,7 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Security
 
-- **A content security policy** (#326, contract 87): the web app runs only its own scripts and styles, talks only to
+- **A content security policy** (#326, contract 92): the web app runs only its own scripts and styles, talks only to
   its own server, cannot be framed and uses Trusted Types; the API's answers allow nothing. Every response also
   carries `nosniff`, `no-referrer`, COOP and CORP `same-origin` and a narrow `Permissions-Policy`, and
   `Strict-Transport-Security` when `QINQIN_PUBLIC_URL` is an https address. Violations are reported to the server log

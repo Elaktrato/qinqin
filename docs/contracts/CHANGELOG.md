@@ -5,7 +5,7 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## #326 — content security policy and browser headers (contract 87)
+## #326 — content security policy and browser headers (contract 92)
 
 - **New folder `headers/`** (README, fixture `policy.json`): the enforced content security policy of the web app
   (scripts and styles only from the server's files; SvelteKit's bootstrap by the hashes of the inline scripts of the
@@ -16,6 +16,65 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
 - **Web clients:** no inline script, inline style attribute, `<style>` element, `{@html}` or `innerHTML`; the
   first-paint scripts are `static/boot/*.js`.
 - **New route** `POST /api/csp-report` (public, never a token, server-owned; 204; 413 `too_large` over 16 KiB).
+## #313 — user groups with group admins (contract 91)
+
+- **New contract `groups/`**: the group and role model (`README.md`), what each role may do (`roles.json`, replayed
+  per role against the server), the answers (`groups.json`) and when the server administrator re-authenticates
+  (`reauth.json`: granting group admin, allowing new accounts, deleting a group).
+- **New routes:** `GET /api/groups`, `POST /api/groups/join/check`, `POST /api/groups/join`, `GET|PATCH
+  /api/groups/{id}`, `POST /api/groups/{id}/accept|leave`, `GET|POST /api/groups/{id}/members`, `DELETE
+  /api/groups/{id}/members/{userId}`, `GET|POST /api/groups/{id}/invites`, `DELETE
+  /api/groups/{id}/invites/{inviteId}`, `GET|POST /api/admin/groups`, `GET|PATCH|DELETE /api/admin/groups/{id}`,
+  `PUT|DELETE /api/admin/groups/{id}/members/{userId}`, `GET /api/admin/users/{id}/groups`. None takes an access
+  token or is cached by the service worker.
+- **Permission table (`auth/permissions.json`):** the reserved owner `group` and access class `group-admin` are now
+  used: not in the group answers 404 `not_found`, a plain member on a group-admin route 403 `forbidden`.
+- **Invites (`auth/invites.json`):** every invite carries `group` (null, or `{id, name}`); `state` `inactive` also
+  marks a group invite whose creator no longer stands; `POST /api/admin/invites` takes `groupId`. Registering with a
+  group invite joins the group.
+- **Errors:** new `group_name_taken`, `group_locked`, `last_group_admin` (409); `forbidden`'s meaning covers the
+  group-admin routes.
+- **Deletion preview:** new count `groups`. **Personal backup:** `account.json` `groups` (optional, information
+  only, never restored).
+- **Audit:** new actions `group_created`, `group_updated`, `group_deleted`, `group_member_added`,
+  `group_role_changed`, `group_member_requested`, `group_member_accepted`, `group_member_declined`,
+  `group_member_joined`, `group_member_left`, `group_member_removed`, `group_invite_created`,
+  `group_invite_revoked`; new detail key `groupId`.
+## #311 — your themes: the theme editor (contract 90)
+
+- **`themes/README.md`** "Your themes": up to 32 personal themes per account, each a theme of the theme file whose id
+  starts with `own-`; a failing text check (4.5:1) blocks a save, 3:1 checks warn. New fixture **`themes/own-themes.json`**
+  (rule `themes/own-themes`): limits, validation, blocking and warnings, import and export ids, CSS-injection cases.
+- **New routes** (signed in, own rows only, no access tokens): `GET /api/themes/own`, `PUT` and `DELETE
+  /api/themes/own/{id}`, `POST /api/themes/own/import` (nothing stored), `GET /api/themes/own/{id}/export?as=file|pack`.
+  New error codes `theme_invalid` (400), `theme_contrast` (422), `theme_limit` (409) (`auth/errors.json`).
+- **Theme packs:** an uploaded pack may not use a theme id starting with `own-` (400 `pack_invalid`).
+- **`uploads/intake.json`**: the rule `theme` (field `file`, 256 KiB, text, memory, 2 min; `too_large`, `theme_invalid`).
+- **Deletion preview**: the field `ownThemes` (`auth/admin-users.json`). **Backup**: `account.json` `ownThemes`
+  (optional; a restore replaces your themes, each validated again).
+- **Service worker** (`pwa/`): `GET /api/themes/own` is kept per credential.
+- Stored data: migration 074 `user_themes` (user data).
+
+## #328 — secrets at rest: token lifetime from the server (contract 89)
+
+- **Personal access tokens (`auth/tokens.json`)**: `expiresInDays` may be absent or `null` on
+  `POST /api/account/tokens`; the token then lives the server's default, 90 days unless the operator set
+  `QINQIN_TOKEN_DAYS` (owner decision). The longest lifetime is 365 days unless the operator lowered it
+  (`QINQIN_TOKEN_MAX_DAYS`); a longer request is `422 invalid_token_request` naming the limit. `GET
+  /api/account/tokens` adds `defaultDays` and `maxDays`: offer lifetimes up to `maxDays`, preselect `defaultDays`,
+  and flag a live token that expires within 7 days. New case `create_default`.
+## #309 — health checks, `qinqin doctor` (contract 87)
+
+- **New folder `health/`** (README, fixture `report.json`): the 21 checks in report order with every code and its level,
+  the finding (`check`, `code`, `level`, `params`, `message`, `fix` with `command`, `settings`, `repair`), the modes
+  (`full` for the command line, `quick` for the web) and the three safe repairs.
+- **New routes** (administrators; anonymous 401, non-admin 403; never a token; never cached offline):
+  `GET /api/admin/health` (the quick checks with the request's view, and the repairs running) and `POST
+  /api/admin/health/repair` (`checkpoint`, `rebuildPackages`, `reindexSearch`; audited `health_repair`).
+- **New error code** `repair_running` (409).
+- **New command** `qinqin doctor` (`--json` prints a report of this contract).
+- Nothing stored: a report is computed on request.
+
 ## #375 — a watch-out line on a grammar point from your own journal corrections (contract 86)
 
 - **New route** `GET /api/journal/watch-out/{pack}/{lesson}?workspace=` (signed in, no access token, owner

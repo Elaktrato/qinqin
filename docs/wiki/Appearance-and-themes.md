@@ -65,14 +65,36 @@ A theme switch you make fades the colours over briefly; with reduced motion aske
 - **An administrator removes a theme pack** you used: you see your mode's default theme (qinqin Day or qinqin Night) instead; your choice is kept and comes back if the pack is installed again.
 - **You open the app offline or before it has loaded**: this device remembers the colours you last used, so the app starts in your theme; a device that never saw your theme starts in qinqin Day or qinqin Night. Two accounts on one browser share that memory, so the second may see the first one's colours for a moment.
 
+## Your own themes
+
+**Settings → Appearance → Make your own theme** opens the theme editor (`/settings/themes`).
+
+- **Start from** any theme: one of yours is changed in place; any other becomes a new copy ("Nord (my copy)").
+- Change each colour with the colour picker or by typing six hex digits (`#1e1e2e`; `#abc` and capitals are read too).
+  The colours are grouped as in a theme file: surfaces (frame, page, raised areas, lines), text, states, the grade
+  buttons and the accents (add up to 16, remove, pick the default). Derived colours (text on the accent, readings,
+  error text, the focus ring, thin lines) are shown but follow from the others, so they stay readable.
+- The **preview** paints a flashcard with its grade buttons, reader text with word marks, a highlight and the lookup
+  popup, buttons, tags and the mastery steps, in the edited colours only; the rest of the page keeps your theme. On a
+  phone it is on top, the controls below.
+- The **contrast check** lists every pair with its ratio. A text colour below 4.5:1 **blocks saving** (the server
+  refuses it too); a grade or accent below 3:1 is only a warning (such an accent is not offered in the picker).
+- **Save** keeps it in your account, private to you (up to 32 themes); it then appears under "Your themes" in the
+  light and dark theme lists, and **Use this theme** sets it right away. **Delete** removes it; where you used it,
+  qinqin Day or qinqin Night takes its place.
+- **Download theme file** saves a `.json` you can **import** again (here or on another server); an import opens the
+  theme as a new draft and stores nothing until you save. **Download as a theme pack** saves a zip (licence CC0 1.0,
+  naming the theme, not you) that an administrator can install for everyone in Settings → Data, with the usual review.
+- A theme file holds colours only (`#rrggbb`): anything else, such as CSS or a web address, is refused.
+
 ## Contrast
 
 All eleven qinqin house themes pass every contrast check, and the two high-contrast themes reach 7:1 everywhere. Some of the editor themes have pairs below the usual minimums (often their secondary text); qinqin then shows secondary and error text in a darker or lighter shade of its own so it stays readable. When an administrator installs a theme pack, Settings → Data shows the measured contrast of each of its themes.
 
 ## Your data
 
-The appearance setting is one row of your account: it syncs to every device and is part of [your data](Your-data) (download and restore). Credits for the built-in themes, Figtree and any installed font packs are on the Sources page.
+The appearance setting is one row of your account: it syncs to every device and is part of [your data](Your-data) (download and restore). Your own themes are kept in your account too, are in your download, are replaced by a restore and are deleted with the account. Credits for the built-in themes, Figtree and any installed font packs are on the Sources page.
 
 ## For client implementers
 
-The theme file format, contrast rules, the derived colour tokens and the `appearance` row are specified in `docs/contracts/themes/`; font packs and `GET /api/fonts` in `docs/contracts/fonts/`.
+The theme file format, contrast rules, the derived colour tokens, the `appearance` row and your themes (`/api/themes/own`) are specified in `docs/contracts/themes/`; font packs and `GET /api/fonts` in `docs/contracts/fonts/`.

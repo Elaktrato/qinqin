@@ -56,6 +56,18 @@
 			"owner": "admin"
 		},
 		{
+			"pattern": "DELETE /api/admin/groups/{id}",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "DELETE /api/admin/groups/{id}/members/{userId}",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
 			"pattern": "DELETE /api/admin/invites/{id}",
 			"access": "admin",
 			"token": null,
@@ -158,6 +170,18 @@
 			"owner": "workspace"
 		},
 		{
+			"pattern": "DELETE /api/groups/{id}/invites/{inviteId}",
+			"access": "group-admin",
+			"token": null,
+			"owner": "group"
+		},
+		{
+			"pattern": "DELETE /api/groups/{id}/members/{userId}",
+			"access": "group-admin",
+			"token": null,
+			"owner": "group"
+		},
+		{
 			"pattern": "DELETE /api/journal/conversations/{id}",
 			"access": "user",
 			"token": null,
@@ -216,6 +240,12 @@
 				"workspace": "query"
 			},
 			"owner": "workspace"
+		},
+		{
+			"pattern": "DELETE /api/themes/own/{id}",
+			"access": "user",
+			"token": null,
+			"owner": "object"
 		},
 		{
 			"pattern": "DELETE /api/translation/exercises/{id}",
@@ -282,6 +312,24 @@
 			"access": "public",
 			"token": null,
 			"owner": "ticket"
+		},
+		{
+			"pattern": "GET /api/admin/groups",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "GET /api/admin/groups/{id}",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "GET /api/admin/health",
+			"access": "admin-signed-in",
+			"token": null,
+			"owner": "admin"
 		},
 		{
 			"pattern": "GET /api/admin/invites",
@@ -363,6 +411,12 @@
 		},
 		{
 			"pattern": "GET /api/admin/users/{id}/deletion-preview",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "GET /api/admin/users/{id}/groups",
 			"access": "admin",
 			"token": null,
 			"owner": "admin"
@@ -610,6 +664,30 @@
 				"workspace": "any"
 			},
 			"owner": "server"
+		},
+		{
+			"pattern": "GET /api/groups",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
+			"pattern": "GET /api/groups/{id}",
+			"access": "user",
+			"token": null,
+			"owner": "group"
+		},
+		{
+			"pattern": "GET /api/groups/{id}/invites",
+			"access": "group-admin",
+			"token": null,
+			"owner": "group"
+		},
+		{
+			"pattern": "GET /api/groups/{id}/members",
+			"access": "group-admin",
+			"token": null,
+			"owner": "group"
 		},
 		{
 			"pattern": "GET /api/image-packs",
@@ -987,6 +1065,18 @@
 			"owner": "server"
 		},
 		{
+			"pattern": "GET /api/themes/own",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
+			"pattern": "GET /api/themes/own/{id}/export",
+			"access": "user",
+			"token": null,
+			"owner": "object"
+		},
+		{
 			"pattern": "GET /api/translation/exercises",
 			"access": "user",
 			"token": null,
@@ -1056,6 +1146,12 @@
 			"owner": "object"
 		},
 		{
+			"pattern": "PATCH /api/admin/groups/{id}",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
 			"pattern": "PATCH /api/admin/settings/auth",
 			"access": "admin",
 			"token": null,
@@ -1078,6 +1174,12 @@
 			"access": "admin-signed-in",
 			"token": null,
 			"owner": "admin"
+		},
+		{
+			"pattern": "PATCH /api/groups/{id}",
+			"access": "group-admin",
+			"token": null,
+			"owner": "group"
 		},
 		{
 			"pattern": "POST /api/account/avatar",
@@ -1223,6 +1325,18 @@
 		{
 			"pattern": "POST /api/admin/dictionaries",
 			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "POST /api/admin/groups",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "POST /api/admin/health/repair",
+			"access": "admin-signed-in",
 			"token": null,
 			"owner": "admin"
 		},
@@ -1528,6 +1642,42 @@
 			"owner": "workspace"
 		},
 		{
+			"pattern": "POST /api/groups/join",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
+			"pattern": "POST /api/groups/join/check",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
+			"pattern": "POST /api/groups/{id}/accept",
+			"access": "user",
+			"token": null,
+			"owner": "group"
+		},
+		{
+			"pattern": "POST /api/groups/{id}/invites",
+			"access": "group-admin",
+			"token": null,
+			"owner": "group"
+		},
+		{
+			"pattern": "POST /api/groups/{id}/leave",
+			"access": "user",
+			"token": null,
+			"owner": "group"
+		},
+		{
+			"pattern": "POST /api/groups/{id}/members",
+			"access": "group-admin",
+			"token": null,
+			"owner": "group"
+		},
+		{
 			"pattern": "POST /api/images/reports",
 			"access": "user",
 			"token": null,
@@ -1675,6 +1825,12 @@
 			"owner": "workspace"
 		},
 		{
+			"pattern": "POST /api/themes/own/import",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
 			"pattern": "POST /api/translation/exercises",
 			"access": "user",
 			"token": null,
@@ -1706,6 +1862,12 @@
 			],
 			"token": null,
 			"owner": "self"
+		},
+		{
+			"pattern": "PUT /api/admin/groups/{id}/members/{userId}",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
 		},
 		{
 			"pattern": "PUT /api/admin/offsite-backup",
@@ -1838,6 +2000,12 @@
 				"workspace": "query"
 			},
 			"owner": "workspace"
+		},
+		{
+			"pattern": "PUT /api/themes/own/{id}",
+			"access": "user",
+			"token": null,
+			"owner": "self"
 		},
 		{
 			"pattern": "PUT /api/translation/exercises/{id}/followups/marks",

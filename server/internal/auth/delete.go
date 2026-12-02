@@ -126,6 +126,10 @@ var userTables = []UserTable{
 		PreviewKey: "translationExercises", Count: `SELECT COUNT(*) FROM translation_exercises WHERE user_id = ?1`, Export: ExportRows, Restore: RestoreReplace},
 	{Name: "translation_prompt_drafts", Columns: []string{"user_id", "workspace_id"}, Statements: []string{`DELETE FROM translation_prompt_drafts WHERE user_id = ?1`},
 		Export: ExportSkip, ExportReason: skipDraft, Restore: RestoreDrop},
+	// Your themes (migration 074, #311): user-global theme documents, exported
+	// in account.json (ownThemes) and replaced on restore.
+	{Name: "user_themes", Columns: []string{"user_id"}, Statements: []string{`DELETE FROM user_themes WHERE user_id = ?1`},
+		PreviewKey: "ownThemes", Count: `SELECT COUNT(*) FROM user_themes WHERE user_id = ?1`, Export: ExportRows, Restore: RestoreReplace},
 	// The profile picture (#189, migration 050): its row here, its files in
 	// <data>/avatars/<id> (UserDirs). A personal export carries the picture as
 	// account/avatar.jpg; a restore replaces it.
@@ -175,6 +179,12 @@ var userTables = []UserTable{
 	// Invites the user handed out go with them (a pending link stops working).
 	{Name: "invites", Columns: []string{"created_by"}, Statements: []string{`DELETE FROM invites WHERE created_by = ?1`},
 		Export: ExportSkip, ExportReason: skipSecurity, Restore: RestoreKeep},
+	// Group memberships (#313, migration 079): they end with the account. A
+	// personal export lists them in account.json for information only; a
+	// restore never changes them. A group whose last group admin goes stays
+	// without one (the server admin sees it).
+	{Name: "group_members", Columns: []string{"user_id"}, Statements: []string{`DELETE FROM group_members WHERE user_id = ?1`},
+		PreviewKey: "groups", Count: `SELECT COUNT(*) FROM group_members WHERE user_id = ?1`, Export: ExportRows, Restore: RestoreKeep},
 	// Two-factor data and pending one-time-code challenges: secrets, never exported.
 	{Name: "mfa_totp", Columns: []string{"user_id"}, Statements: []string{`DELETE FROM mfa_totp WHERE user_id = ?1`},
 		Export: ExportSkip, ExportReason: skipSecurity, Restore: RestoreKeep},
@@ -249,6 +259,8 @@ type Preview struct {
 	TranslationExercises int `json:"translationExercises"` // #307
 	SearchIndex          int `json:"searchIndex"`          // the indexed pieces of search own content (#308)
 	Passkeys             int `json:"passkeys"`             // #156
+	OwnThemes            int `json:"ownThemes"`            // your themes (#311)
+	Groups               int `json:"groups"`               // group memberships and requests that end (#313)
 }
 
 // DeletionPreview counts what DeleteUser would remove, from the same
@@ -264,7 +276,7 @@ func DeletionPreview(ctx context.Context, sqlDB *sql.DB, id int64) (Preview, err
 	fields := map[string]*int{"workspaces": &p.Workspaces, "studyEvents": &p.StudyEvents, "keyedRows": &p.KeyedRows, "cards": &p.Cards,
 		"books": &p.Books, "journalEntries": &p.JournalEntries, "journalConversations": &p.JournalConversations, "journalPhotos": &p.JournalPhotos, "aiKeys": &p.AIKeys, "sessions": &p.Sessions,
 		"overlays": &p.Overlays, "sentences": &p.Sentences, "exampleReports": &p.ExampleReports, "pictureReports": &p.PictureReports, "accessTokens": &p.AccessTokens, "avatar": &p.Avatar, "aiAudio": &p.AIAudio,
-		"translationExercises": &p.TranslationExercises, "searchIndex": &p.SearchIndex, "passkeys": &p.Passkeys}
+		"translationExercises": &p.TranslationExercises, "searchIndex": &p.SearchIndex, "passkeys": &p.Passkeys, "ownThemes": &p.OwnThemes, "groups": &p.Groups}
 	for _, t := range userTables {
 		if t.PreviewKey == "" {
 			continue
@@ -344,19 +356,19 @@ func (u *Users) DeleteUser(ctx context.Context, actorID, id int64, dataDir strin
 	return nil
 }
 
-// SweepOrphanUserDirs removes the per-user directories (UserDirs) of user
-// ids that no longer exist: a deletion whose file removal failed, or a
-// request that wrote a file just after the commit, leaves one behind. Names
-// that are not plain numbers are left alone. It returns how many it removed.
-func SweepOrphanUserDirs(ctx context.Context, sqlDB *sql.DB, dataDir string) (int, error) {
-	removed := 0
+// OrphanUserDirs lists the per-user directories (UserDirs) of user ids that
+// no longer exist, as "<dir>/<id>" with forward slashes, in UserDirs order and
+// then by name. It removes nothing (qinqin doctor, #309). Names that are not
+// plain numbers are left alone.
+func OrphanUserDirs(ctx context.Context, sqlDB *sql.DB, dataDir string) ([]string, error) {
+	var out []string
 	for _, dir := range UserDirs {
 		entries, err := os.ReadDir(filepath.Join(dataDir, dir))
 		if errors.Is(err, os.ErrNotExist) {
 			continue
 		}
 		if err != nil {
-			return removed, fmt.Errorf("list %s: %w", dir, err)
+			return out, fmt.Errorf("list %s: %w", dir, err)
 		}
 		for _, e := range entries {
 			id, perr := strconv.ParseInt(e.Name(), 10, 64)
@@ -369,14 +381,27 @@ func SweepOrphanUserDirs(ctx context.Context, sqlDB *sql.DB, dataDir string) (in
 				continue
 			}
 			if !errors.Is(err, sql.ErrNoRows) {
-				return removed, fmt.Errorf("check user %d: %w", id, err)
+				return out, fmt.Errorf("check user %d: %w", id, err)
 			}
-			if err := os.RemoveAll(filepath.Join(dataDir, dir, e.Name())); err != nil {
-				log.Printf("sweep: remove %s/%s: %v", dir, e.Name(), err)
-				continue
-			}
-			removed++
+			out = append(out, dir+"/"+e.Name())
 		}
 	}
-	return removed, nil
+	return out, nil
+}
+
+// SweepOrphanUserDirs removes the per-user directories (UserDirs) of user
+// ids that no longer exist (OrphanUserDirs): a deletion whose file removal
+// failed, or a request that wrote a file just after the commit, leaves one
+// behind. It returns how many it removed.
+func SweepOrphanUserDirs(ctx context.Context, sqlDB *sql.DB, dataDir string) (int, error) {
+	orphans, err := OrphanUserDirs(ctx, sqlDB, dataDir)
+	removed := 0
+	for _, rel := range orphans {
+		if err := os.RemoveAll(filepath.Join(dataDir, filepath.FromSlash(rel))); err != nil {
+			log.Printf("sweep: remove %s: %v", rel, err)
+			continue
+		}
+		removed++
+	}
+	return removed, err
 }

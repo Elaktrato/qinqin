@@ -29,6 +29,7 @@ import (
 	"qinqin/internal/library"
 	"qinqin/internal/study"
 	"qinqin/internal/study/rows"
+	"qinqin/internal/themes"
 )
 
 // Errors a restore reports before it has changed anything.
@@ -356,6 +357,22 @@ func applyRestore(ctx context.Context, tx *sql.Tx, d RestoreDeps, userID, keepSe
 		if _, err := tx.ExecContext(ctx, `INSERT INTO user_time_zones (user_id, seq, zone, effective_from, created_at) VALUES (?, ?, ?, ?, ?)`,
 			userID, i, tz.Zone, tz.From, tz.CreatedAt); err != nil {
 			return nil, fmt.Errorf("backup: time zone: %w", err)
+		}
+	}
+	// your themes (#311): validated like PUT /api/themes/own/{id}; a theme
+	// that fails, repeats an id or comes past the cap is dropped
+	seenThemes := map[string]bool{}
+	for _, raw := range a.Account.OwnThemes {
+		th, err := themes.ParseOwn(raw)
+		if err != nil || seenThemes[th.ID] || len(seenThemes) >= themes.MaxOwn || len(themes.Blocking(themes.Review(th))) > 0 {
+			res.DroppedRows++
+			continue
+		}
+		seenThemes[th.ID] = true
+		data, _ := th.MarshalJSON()
+		if _, err := tx.ExecContext(ctx, `INSERT INTO user_themes (user_id, theme_id, data, created_at, updated_at) VALUES (?, ?, ?, ?, ?)`,
+			userID, th.ID, string(data), now, now); err != nil {
+			return nil, fmt.Errorf("backup: own theme: %w", err)
 		}
 	}
 	// 4. workspaces (new ids)

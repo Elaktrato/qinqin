@@ -6,13 +6,17 @@
 //   node scripts/vuln-gate.mjs go <govulncheck.json>            fail on reachable (symbol-level) Go findings
 //   node scripts/vuln-gate.mjs npm <dir> <npm-audit.json>       fail on high and critical npm advisories
 //   node scripts/vuln-gate.mjs trivyignore <scope> <out.yaml>   write a scope's exceptions as Trivy's ignore file
+//   node scripts/vuln-gate.mjs lockfile <gradle.lockfile> <configuration>...
+//                                                               check Gradle lock state before Trivy scans it
 //   node scripts/vuln-gate.mjs check                            only validate the exceptions file
 // Options: --exceptions <file> (default .github/vulnerability-exceptions.json), --today YYYY-MM-DD.
 //
 // Policy (docs/superpowers/plans/2026-12-01-327-supply-chain.md): Go fails on any reachable finding (the Go
 // database has no severities; govulncheck's call graph says what is reachable); npm has no reachability, so every
 // high and critical advisory fails, dev dependencies included (they run in CI); the image scan (Trivy) fails on
-// HIGH and CRITICAL with a fix available, and reads its exceptions from the file this writes.
+// HIGH and CRITICAL with a fix available, and reads its exceptions from the file this writes. The Android scan
+// covers only what ships in the APK (releaseRuntimeClasspath), not Gradle's build tooling (lint, the unified test
+// platform, AAPT2), which never reaches a phone; `lockfile` makes sure the lock state Trivy reads is exactly that.
 import { appendFileSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -145,6 +149,29 @@ export function trivyIgnore(exceptions, scope) {
 	);
 }
 
+/**
+ * lockfileProblems checks Gradle lock state (gradle.lockfile) before Trivy scans it: every locked module must
+ * belong only to the configurations that ship, and at least one must be locked (an empty file scans clean).
+ */
+export function lockfileProblems(text, shipped) {
+	const problems = [];
+	let locked = 0;
+	for (const raw of text.split('\n')) {
+		const line = raw.trim();
+		if (!line || line.startsWith('#') || line.startsWith('empty=')) continue;
+		const m = /^([^=\s]+:[^=\s]+:[^=\s]+)=(.*)$/.exec(line);
+		if (!m) {
+			problems.push(`unreadable line: ${line}`);
+			continue;
+		}
+		locked++;
+		const extra = m[2].split(',').map((c) => c.trim()).filter((c) => c && !shipped.includes(c));
+		if (extra.length) problems.push(`${m[1]} is locked for configurations that do not ship: ${extra.join(', ')}`);
+	}
+	if (!locked) problems.push('no dependency is locked: the scan would see nothing');
+	return problems;
+}
+
 function report(title, r) {
 	const lines = [`### ${title}`, ''];
 	const row = (f, what) => `- **${what}** ${f.id} ${f.package ?? f.module} ${f.severity}${f.where ? ` at ${f.where}` : ''}${f.fixed ? `, fixed in ${f.fixed}` : ''}: ${f.summary}`;
@@ -193,8 +220,14 @@ function main(argv) {
 		failed ||= r.failures.length > 0;
 	} else if (cmd === 'trivyignore') {
 		writeFileSync(rest[1], trivyIgnore(exceptions, rest[0]));
+	} else if (cmd === 'lockfile') {
+		const [file, ...shipped] = rest;
+		const p = lockfileProblems(readFileSync(file, 'utf8'), shipped);
+		for (const x of p) console.log(`::error title=Gradle lock state::${x}`);
+		if (!p.length) console.log(`${file}: only ${shipped.join(', ')}; ready to scan`);
+		failed ||= p.length > 0;
 	} else if (cmd !== 'check') {
-		console.error('usage: vuln-gate.mjs go <file> | npm <dir> <file> | trivyignore <scope> <out> | check');
+		console.error('usage: vuln-gate.mjs go <file> | npm <dir> <file> | trivyignore <scope> <out> | lockfile <file> <conf>... | check');
 		return 2;
 	}
 	return failed ? 1 : 0;

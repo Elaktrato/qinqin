@@ -46,6 +46,7 @@ var seedSQL = map[string][]string{
 	"journal_messages":          {`INSERT INTO journal_messages (user_id, workspace_id, conversation_id, seq, role, text, annotations, turn_id, created_at) VALUES (?1, 1, 'c', 1, 'partner', 'x', '[]', 't1', 't')`},
 	"journal_followups":         {`INSERT INTO journal_followups (user_id, workspace_id, source, source_id, threads, not_mistakes, updated_at) VALUES (?1, 1, 'entry', 'e', '[]', '[]', 't')`},
 	"translation_exercises":     {`INSERT INTO translation_exercises (user_id, workspace_id, id, prompt_key, prompt, answer, annotations, translations, created_at) VALUES (?1, 1, 'x', 'tatoeba:1', '{}', 'a', '[]', '[]', 't')`},
+	"user_themes":               {`INSERT INTO user_themes (user_id, theme_id, data, created_at, updated_at) VALUES (?1, 'own-x', '{}', 't', 't')`},
 	"translation_prompt_drafts": {`INSERT INTO translation_prompt_drafts (user_id, workspace_id, id, seq, text, language, level, created_at) VALUES (?1, 1, 'd', 1, 'a', 'en', 'beginner', 't')`},
 	"reminder_facts":            {`INSERT INTO reminder_facts (user_id, workspace_id, as_of, data, updated_at) VALUES (?1, (SELECT id FROM workspaces WHERE user_id = ?1), 't', '{}', 't')`},
 	"push_subscriptions":        {`INSERT INTO push_subscriptions (user_id, endpoint, p256dh, auth, created_at) VALUES (?1, 'https://push.example/' || ?1, 'k', 'a', 't')`},
@@ -68,6 +69,9 @@ var seedSQL = map[string][]string{
 	"passkey_handles":    {`INSERT INTO passkey_handles (user_id, handle, created_at) VALUES (?1, randomblob(32), 't')`},
 	"auth_challenges":    {`INSERT INTO auth_challenges (token_hash, kind, user_id, expires_at, created_at) VALUES ('ch' || ?1, 'mfa', ?1, 't', 't')`},
 	"invites":            {`INSERT INTO invites (token_hash, max_uses, created_by, created_at) VALUES ('ih' || ?1, 1, ?1, 't')`},
+	// #313: a group per seeded user (a group is server data and stays), and the membership.
+	"group_members": {`INSERT INTO user_groups (name, name_norm, created_at, updated_at) VALUES ('g' || ?1, 'g' || ?1, 't', 't')`,
+		`INSERT INTO group_members (group_id, user_id, role, status, join_seq, joined_at, created_at) VALUES ((SELECT id FROM user_groups WHERE name_norm = 'g' || ?1), ?1, 'group_admin', 'active', ?1, 't', 't')`},
 }
 
 // refColumns are the columns that point at a user; a table with one of
@@ -187,7 +191,7 @@ func TestDeleteUserRemovesEverythingPersonal(t *testing.T) {
 	sqlDB.Exec(`UPDATE auth_settings SET updated_by = ?`, a)
 
 	prev, err := auth.DeletionPreview(ctx, sqlDB, a)
-	want := auth.Preview{Workspaces: 1, StudyEvents: 1, KeyedRows: 1, Cards: 1, Books: 1, JournalEntries: 1, JournalConversations: 1, JournalPhotos: 1, AIKeys: 1, Sessions: 1, Overlays: 1, Sentences: 1, ExampleReports: 1, PictureReports: 1, AccessTokens: 1, Avatar: 1, AIAudio: 1, TranslationExercises: 1, SearchIndex: 1, Passkeys: 1}
+	want := auth.Preview{Workspaces: 1, StudyEvents: 1, KeyedRows: 1, Cards: 1, Books: 1, JournalEntries: 1, JournalConversations: 1, JournalPhotos: 1, AIKeys: 1, Sessions: 1, Overlays: 1, Sentences: 1, ExampleReports: 1, PictureReports: 1, AccessTokens: 1, Avatar: 1, AIAudio: 1, TranslationExercises: 1, SearchIndex: 1, Passkeys: 1, OwnThemes: 1, Groups: 1}
 	if err != nil || prev != want {
 		t.Fatalf("preview = %+v (%v), want %+v", prev, err, want)
 	}
@@ -314,6 +318,16 @@ func TestSweepOrphanUserDirs(t *testing.T) {
 	}
 	keep := []string{mk("books", strconv.FormatInt(live, 10)), mk("journal", strconv.FormatInt(live, 10)), mk("books", "notanumber"), mk("books", "007")}
 	gone := []string{mk("books", "9999"), mk("journal", "9998")}
+	// qinqin doctor (#309) lists them without removing anything.
+	listed, err := auth.OrphanUserDirs(context.Background(), sqlDB, data)
+	if err != nil || !slices.Equal(listed, []string{"books/9999", "journal/9998"}) {
+		t.Fatalf("listed %v (%v)", listed, err)
+	}
+	for _, p := range gone {
+		if _, err := os.Stat(p); err != nil {
+			t.Fatalf("listing removed %s", p)
+		}
+	}
 	n, err := auth.SweepOrphanUserDirs(context.Background(), sqlDB, data)
 	if err != nil || n != 2 {
 		t.Fatalf("removed %d (%v), want 2", n, err)
@@ -343,7 +357,7 @@ func TestExportAndRestoreDecisionsPerTable(t *testing.T) {
 		"study_deck_settings": true, "study_limits": true, "study_fsrs_sets": true, "study_fsrs_active": true,
 		"journal_entries": true, "journal_reviews": true, "journal_suggestions": true, "journal_settings": true,
 		"journal_conversations": true, "journal_messages": true, "journal_followups": true, "user_avatars": true,
-		"translation_exercises": true}
+		"translation_exercises": true, "user_themes": true}
 	for _, tb := range auth.UserTables() {
 		if tb.Restore == auth.RestoreUnset {
 			t.Errorf("%s has no restore decision", tb.Name)
@@ -352,6 +366,11 @@ func TestExportAndRestoreDecisionsPerTable(t *testing.T) {
 		case rows[tb.Name]:
 			if tb.Export != auth.ExportRows || tb.Restore != auth.RestoreReplace {
 				t.Errorf("%s must be exported and replaced", tb.Name)
+			}
+		case tb.Name == "group_members":
+			// #313: listed in account.json for information, never restored.
+			if tb.Export != auth.ExportRows || tb.Restore != auth.RestoreKeep {
+				t.Errorf("group_members: exported for information, kept on restore")
 			}
 		case tb.Name == "library_deletions":
 			if tb.Export != auth.ExportSkip || tb.Restore != auth.RestoreDrop {

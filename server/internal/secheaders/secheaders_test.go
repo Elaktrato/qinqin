@@ -9,7 +9,7 @@ import (
 	"testing"
 )
 
-// fixture is docs/contracts/headers/policy.json (contract 87).
+// fixture is docs/contracts/headers/policy.json (contract 92).
 type fixture struct {
 	App   [][]string        `json:"app"`
 	API   [][]string        `json:"api"`

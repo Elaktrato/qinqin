@@ -9,7 +9,7 @@ Every error body is JSON `{"error": code, "message": "English sentence"}`. Branc
 | `bad_request` | 400 | Malformed or incomplete request: a body that is not the JSON the route reads, or a query parameter or form field that is missing or not in its format; the message names it. The AI routes answer it with 422 when the provider refused the request. |
 | `unauthorized` | 401 | No session, or the token is unknown, idle for 90 days, older than 365 days or revoked, or the access token is unknown, expired or revoked. The client drops its token and shows sign-in. |
 | `bad_credentials` | 401 | Wrong username or password at sign-in (anonymous step, not a lost session). |
-| `forbidden` | 403 | The route needs an administrator. |
+| `forbidden` | 403 | The route needs an administrator, or (on a group's group-admin routes, #313) a group admin of that group; a plain member of the group gets it, anyone outside the group gets not_found. |
 | `registration_closed` | 403 | Registration is closed: only an administrator creates accounts (the instance already has users and the mode is closed). |
 | `invite_invalid` | 403 | The invite link is unknown, expired, used up or revoked (one code and one body for all four, so a guesser learns nothing). |
 | `email_required` | 422 | The email policy is required and no address was sent. |
@@ -49,6 +49,9 @@ Every error body is JSON `{"error": code, "message": "English sentence"}`. Branc
 | `password_login_required` | 403 | Two-step sign-in is required and this account has no authenticator, so an emailed code alone cannot sign in: use the password. |
 | `mail_outage` | 503 | Sign-in refused (fail closed): the account's second step is an emailed code and the server cannot send mail. Retry later; an administrator can fix Admin, Email or run qinqin recover --reset-mfa. |
 | `last_admin` | 409 | The change would leave the instance without an active administrator. |
+| `group_name_taken` | 409 | Another group already has this name (names compare case-folded, #313). |
+| `group_locked` | 409 | A member tried to leave a locked group (#313); a group admin unlocks it or removes them. |
+| `last_group_admin` | 409 | The group's last group admin tried to leave (#313); the server admin names another group admin first. |
 | `self_target` | 409 | An administrator tried to disable or delete their own account, or reset their own two-step sign-in, through the admin routes (Settings, Account does these). |
 | `invalid_request` | 422 | A well-formed request the server will not do (for example cancelling a forced password change), or a value out of its range (a label too long, an unknown highlight colour); the message names the field. |
 | `token_invalid` | 400 | A reset link is unknown, expired, already used or belongs to a disabled account (one code and one body for all of them). |
@@ -74,6 +77,7 @@ Every error body is JSON `{"error": code, "message": "English sentence"}`. Branc
 | `provider_failed` | 502 | The deployment provider refused the update or could not be reached; reason is unreachable, blocked, timeout, unauthorized, rejected or not_writable, attemptId the logged attempt. Never the provider's address. |
 | `nothing_to_seed` | 409 | Run seed after an update: no installed bundled pack differs from the image's, or the server has no seed roots. |
 | `seed_running` | 409 | Run seed after an update: a seed is already running; one at a time. |
+| `repair_running` | 409 | Health (#309): the same repair (package rebuild or search reindex) is already running in the background; wait until it has finished. |
 | `stage_not_ready` | 409 | The uploaded backup is still being checked, was refused or was already used; apply only when the status is ready. |
 | `unresolved_entries` | 409 | The backup refers to words this server does not have; send "unresolved": "drop" to restore without them (the report lists them first). |
 | `unsupported_media_type` | 415 | The restore upload must be sent as application/zip. |
@@ -161,6 +165,9 @@ Every error body is JSON `{"error": code, "message": "English sentence"}`. Branc
 | `pack_staged` | 429 | A pack is already staged for review: install or discard it first. |
 | `pack_import_running` | 409 | A pack import is already running on this server; try again when it has finished. |
 | `import_busy` | 429 | A library import from a source, or a text import fetching a web page (POST /api/library/import kind url), is already running for this user; wait for it to finish. |
+| `theme_invalid` | 400 | Your themes (#311): the theme, or the imported theme file, breaks the theme-file rules (docs/contracts/themes/README.md, Validation) or its id does not start with own-; the body adds code and path of the first problem (a file that is not JSON text answers without them). |
+| `theme_contrast` | 422 | Your themes (#311): a text check of the theme is below 4.5:1, so it is not saved; the body adds checks (every review check) and blocking (the failing text checks). |
+| `theme_limit` | 409 | Your themes (#311): the account already keeps 32 themes; delete one first. |
 | `import_unsupported` | 415 | POST /api/library/import: not a text, epub or subtitle file (a binary file), or the web page has a content type the import does not read (library/import.json). |
 | `import_encoding` | 422 | POST /api/library/import: the text file is in no encoding the server recognises (UTF-8, UTF-16 with a byte order mark, Shift_JIS, EUC-JP, GB18030, Big5); save it as UTF-8. |
 | `import_empty` | 422 | POST /api/library/import: the text, subtitles or page hold no Chinese or Japanese text (no Han, no kana). |

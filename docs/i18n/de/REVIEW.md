@@ -515,6 +515,30 @@ The 57 new keys of translation exercises (`practice.translation.*`, `activity.so
 - R1 only: `source.courseLine` „Aus dem Kurs „{course}““ (an English title in quotes).
 - Glossary: model translation = „Musterübersetzung“; the self-grade pair „Hatte ich richtig“ / „Noch nicht“.
 
+## Health checks (2026-12-01, #309)
+
+The 92 new keys of Settings → Admin → Health (`admin.health.*`, `settings.admin.health`, two audit actions), read by two
+native-German teacher agents (R1, R2) in two rounds (the second after the plurals were rebuilt to span whole messages,
+which the message format requires). Applied:
+
+- Agreed by both: `admin.audit.action.healthRepair` („über/in der Systemprüfung eine Reparatur“: the check itself is
+  not repaired), `cliHint` („Prüfsummen aller Dateien“), `error`/`loadError` (not the colloquial „laufen“), the
+  integrity finding („Beende den Server, leg eine Kopie … an“: „sichere“ clashed with „Sicherung“, „anhalten“ reads as
+  pausing), `migrations.newer` (the version reference and „wieder her“), `migrations.pending` (no restart as subject;
+  round 2: „steht noch aus“), the plural agreement of `packs.files.ok`, `packs.orphans.orphans`, `seed.missing.ok` and
+  `secret.unsealable` (now whole-message plurals), `seed.missing.missing` („Bei einer Neuinstallation wäre es
+  vorhanden“), `seed.missing.outdated` („Version {bundled}“), `mail.notConfigured` (Bestätigungscodes, glossary),
+  `push.notCreated` (not „anmelden“, reserved for sign-in), `push.ok`/`secret.ok`/`secret.unsealable` („entschlüsseln“,
+  the opposite of the „verschlüsselt“ used for sealed), `secret.invalid` („kein Base64-Wert von 32 Byte“),
+  `secret.missing` (Authenticator-App), `backup.none`, `disk.critical` (Download-Pakete, not Pakete), `intro`,
+  `repairStarted` („Die Reparatur läuft …“), `run` „Noch einmal prüfen“.
+- One reviewer, applied: `packages.state.failed` „Der letzte Build …“ (R2), `staleTerms` (R2, keeps „gespeichert“),
+  `publicUrl.mismatch` „unter {seen}“ (R2), `disk.low`/`disk.ok` word order (R1); round 2: `more` one branch „… und
+  noch #.“ (gender), „Schriftartdatei“ (R2: „Schrift“ is the Scripts feature), `rotationPending` „beim nächsten
+  Start“, `orphans.orphans` one branch „zu einem gelöschten Konto“ (the English follows).
+- Not applied: none.
+- Glossary: a section „Health checks (#309)“.
+
 ## Reading settings (2026-12-01, #234)
 
 The 31 new keys of Settings → Appearance → Reading (`settings.appearance.reading.*`, `uiSize`, `studySize`, `size`,
@@ -651,6 +675,26 @@ decisions):
 - `journal.credit.tesseract` (both; B optional): „…; es wird nichts weitergegeben.“ instead of the word-for-word
   „nichts wird irgendwohin gesendet“.
 
+## Theme editor (2026-12-01, #311)
+
+The 101 new keys `settings.themeEditor.*`, `settings.appearance.makeTheme`, `settings.appearance.ownThemes`,
+`apiError.themeContrast`, `apiError.themeInvalid`, `apiError.themeLimit` and `admin.delete.preview.ownThemes`, read by
+two native-German teacher agents (R1, R2) with the screen described and the glossary (theme = das Design). Applied
+(builder's decisions):
+
+- Agreed by both: `check.warns` „Zu niedrig, nur eine Warnung“ („Hinweis“ is the glossary's hint); `derived.hint`
+  „Diese Farben werden aus den Farben oben abgeleitet, damit sie lesbar bleiben. Um sie anzupassen, ändere die Farben
+  oben.“; `filesHint` without the capitalised „Sie“ after a colon (R2's „Ein Design-Paket kann ein Admin für alle auf
+  diesem Server installieren.“); `full` with the glossary formula „bereits die Höchstzahl von {count} Designs“;
+  `startHint` „von jedem anderen Design entsteht eine neue Kopie“ (R2; the original stays); `apiError.themeContrast`
+  „zu blass zum Lesen“ (R2, as `blocked`); `deleteHint` „Überall, wo du es verwendest, gilt stattdessen das
+  Standarddesign von qinqin.“ (R2's „Überall, wo“, R1's „gilt stattdessen“).
+- R1 only: `check.blocks` „Zu niedrig, Speichern nicht möglich“ (the comma kept, as `check.warns`); `accentsHint`
+  „heben … hervor“ (the glossary keeps „markieren“ for reader marks); `token.panel` „Hintergrund“ („Nebentext auf
+  Seite“ read like a page reference); `token.raised` „Nebenflächen“ („Text auf Abgehobene Flächen“ did not decline).
+- R2 only: `started` „Ausgangsdesign: „{name}“.“ (the term of `startFrom`); `token.accentNamed` „Akzentfarbe {name}“
+  (as the group and the hints).
+
 ## Off-site backups (2026-12-01, #233)
 
 The 120 new keys of the off-site backups (109 `admin.offsite.*`, four audit actions, seven `apiError.*`) and the failure
@@ -729,3 +773,41 @@ decisions):
 - `more` (both: „Und 1 weitere“ is poor; A: add the noun, B: a full sentence): „In deinem Tagebuch steht noch eine
   weitere Korrektur.“ / „… stehen noch # weitere Korrekturen.“
 - `entry` (both OK): „{title}, {date}“.
+
+## Access token expiry (2026-12-01, #328)
+
+Two new keys (`settings.tokens.expiringSoon`, `settings.tokens.renewSoon`) and one changed
+(`settings.tokens.form.expiryRange`, now with `{max}`), read by two native-German teacher agents (R1, R2) with the
+screen described and the glossary. Applied (builder's decisions):
+
+- Agreed by both: `expiryRange` „Die Gültigkeitsdauer muss 1 bis {max} Tage betragen.“ (R1 should-fix, R2 nit:
+  „Gültigkeit … betragen“ pairs a non-amount with *betragen*).
+- Both OK: `expiringSoon` (Skript = program script here, not Schriften), `renewSoon` „Bald ersetzen“.
+- Not applied: a plural on `{max}` for a one-day maximum (both nits, English too) — an administrator capping tokens
+  at one day is not a realistic setting.
+
+## Groups with group admins (2026-12-02, #313)
+
+The 110 new keys (`groups.*`, `admin.groups.*`, the user list's groups dialog `admin.users.groups.*` and its action,
+`admin.delete.preview.groups`, `settings.admin.groups`, `settings.account.groups.*`, `apiError.groupNameTaken`,
+`apiError.groupLocked`, `apiError.lastGroupAdmin`), read by two native-German teacher agents (R1, R2, `claude -p
+--effort high`, no tools) with the screens described and the glossary. Applied (builder's decisions):
+
+- Agreed by both: „gesperrt“ alone reads as a banned account, so the lock is „Austritt gesperrt“ (tag), „Austritt
+  sperren: Mitglieder können die Gruppe nicht selbst verlassen“ (box), and R2's „Diese Gruppe kannst du nicht selbst
+  verlassen. Frag die Gruppen-Admins …“ (`groups.leave.locked`, `apiError.groupLocked`; plural, gender-neutral);
+  `apiError.lastGroupAdmin` „Niemand außer dir ist Gruppen-Admin. Die Administration muss zuerst eine weitere Person
+  dazu ernennen.“ (R2; the glossary avoids „der letzte …“); `newAccountsHint` without „Ihre“ after the colon (R1's
+  form, naming „An“); `invites.intro` „Wer einen dieser Links hat, …“; `join.error` „Dieser Link oder Code lässt sich
+  nicht verwenden.“ („Einladung“ stays for the invitation by username); `page.gone` „… oder du bist kein Mitglied.“;
+  `apiError.groupNameTaken` „Es gibt schon eine Gruppe mit diesem Namen.“
+- `groups.error.action`: both proposed „funktioniert“; applied the wording #233 settled on, „Das ist fehlgeschlagen.
+  Versuch es noch einmal.“
+- One reviewer, applied: the re-authentication prompts as „Bestätige mit deinem Passwort, dass …“ (R1),
+  `lockedHint` „weiterhin“ (R1), the typed name in „…“ (R1), `join.hint` „Link oder Code bekommst du von den
+  Gruppen-Admins.“ (R2), `add.user` „Person hinzufügen“ (R2), `admin.groups.intro` „die Lerndaten der Mitglieder“ (R2).
+- Not applied: „der Gruppe „{name}““ around group names (R1, optional): it costs width on a phone.
+- The English lock labels were sharpened to match („Leaving locked“, „Lock leaving: …“). The delete dialog's line was
+  split into the plural part and `admin.groups.delete.keeps` (a plural must be the whole message), and
+  `groups.members.withdrawn` was added for a withdrawn invitation.
+- Glossary: a section „Groups (#313)“.

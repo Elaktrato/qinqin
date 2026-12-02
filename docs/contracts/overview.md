@@ -14,7 +14,7 @@ where the rule is implemented today.
 
 | Layer | Folders |
 | --- | --- |
-| Identity and transport | `auth/` (token, restrictions, errors, two-step sign-in), `pwa/` (outbox, cache rules) |
+| Identity and transport | `auth/` (token, restrictions, errors, two-step sign-in), `groups/` (user groups, group admins, what each role may do), `pwa/` (outbox, cache rules) |
 | Shared data | `packages/` (data packages: the catalogue, downloads, the zip and `data.sqlite` of every type, versioning and the client rule), `yomitan/` (Yomitan dictionaries as local packs: the mapping, structured content, what is never shared) |
 | User data in transit | `sync/` (the paged pull `v=2`, the push answer), `keyed/` (the keyed rows store: families and scopes) |
 | Languages | `languages/` (the language profiles: what each language has, the fallback, how to add one) |
@@ -29,7 +29,7 @@ where the rule is implemented today.
 | Features | `features/` (the per-user switches of the four core features) |
 | Version | `version/` (`GET /api/version`, the contract version, the native bridge level and features, the administrator's release check) |
 | Security | `headers/` (the content security policy every web client lives under, the API's policy, the browser headers on every response, violation reports) |
-| Administration | `storage/` (the storage overview per category, user and pack; sizes and counts only), `updates/` (applying an update through a deployment provider), `offsite-backup/` (scheduled, encrypted off-site backups) |
+| Administration | `storage/` (the storage overview per category, user and pack; sizes and counts only), `updates/` (applying an update through a deployment provider), `offsite-backup/` (scheduled, encrypted off-site backups), `health/` (the health checks and their safe repairs) |
 | Settings | `settings/` (workspace settings keys and their merge; the user-global keyed rows `home-layout`, `activity-view`, `widget-options` and `nav-layout`) |
 | Keyboard | `shortcuts/` (the shortcut registry, keys and matching, the learner's own keys in the `shortcuts` row) |
 | Reminders | `reminders/` (the opt-in `reminders` row, the client's facts, the plan the shell schedules local notifications from, web push routes, the email unsubscribe link) |
@@ -49,9 +49,9 @@ where the rule is implemented today.
 
 Every folder, in dependency order (this page's sync model and Events sections after `sync/`):
 
-`auth/` → `languages/` → `study-day/` → `packages/` → `yomitan/` → `sync/` → `keyed/` → `features/` → `version/` → `events/` → `study/` → `cards/` → `tones/` → `scheduler/` → `decks/` →
+`auth/` → `groups/` → `languages/` → `study-day/` → `packages/` → `yomitan/` → `sync/` → `keyed/` → `features/` → `version/` → `events/` → `study/` → `cards/` → `tones/` → `scheduler/` → `decks/` →
 `levels/` → `frequency/` → `senses/` → `goals/` → `studyplan/` → `weekly/` → `stats/` → `milestones/` → `lemma/` → `segment/` → `reader/` → `library/` → `graded/` → `notes/` → `lookups/` →
-`radicals/` → `strokes/` → `handwriting/` → `origins/` → `images/` → `aids/` → `starter/` → `topics/` → `journal/` → `grammar/` → `courses/` → `readnext/` → `drills/` → `conjugation/` → `counters/` → `lookalikes/` → `translation/` → `notebook/` → `settings/` → `audio/` → `shortcuts/` → `reminders/` → `themes/` → `fonts/` → `overlays/` → `examples/` → `backup/` → `uploads/` → `export/` → `search/` → `storage/` → `offsite-backup/` → `updates/` → `headers/` → `pwa/` → `addon/` → `i18n/`
+`radicals/` → `strokes/` → `handwriting/` → `origins/` → `images/` → `aids/` → `starter/` → `topics/` → `journal/` → `grammar/` → `courses/` → `readnext/` → `drills/` → `conjugation/` → `counters/` → `lookalikes/` → `translation/` → `notebook/` → `settings/` → `audio/` → `shortcuts/` → `reminders/` → `themes/` → `fonts/` → `overlays/` → `examples/` → `backup/` → `uploads/` → `export/` → `search/` → `storage/` → `health/` → `offsite-backup/` → `updates/` → `headers/` → `pwa/` → `addon/` → `i18n/`
 
 ## Sync model
 

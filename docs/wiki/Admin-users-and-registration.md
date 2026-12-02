@@ -24,6 +24,17 @@ Account rules the server enforces: usernames are 3 to 32 letters, digits, dots, 
 
 **Create invite link** with 1 to 100 uses, an expiry of 1, 7, 30 or 90 days or never, and an optional note. The link has the form `https://your-server/register#invite=...` and is shown **once**, when created; the server keeps only a hash, and the token sits in the URL fragment, which browsers never send to a server. **Revoke** a link at any time. While registration is `closed` invites are kept but inactive ("Invites do not work while registration is closed"). An expired, used up, revoked or unknown link all get the same answer.
 
+## Groups (Admin → Groups)
+
+Groups bring people on one server together: a family, a class, a book club, a team (#313). A person can be in several groups. Later features build on them: permissions per group, defaults for new members, the members' overview, classes and sharing.
+
+- **Create** a group with a name (unique, up to 80 characters) and a description. **Manage** opens it: rename it, change the description, **lock leaving** (members cannot leave on their own, for example a class), and allow its group admins' invite links to **create new accounts** (off by default; registration must not be closed). The list flags a group that has **no group admin**.
+- **Members**: add any account at once and choose its role, **Member** or **Group admin**; change a role or remove anyone. A group can have several group admins. **Users → Groups** shows one person's groups and adds or removes them there too.
+- **Group admins** (a role below the server administrators) manage their own group on its page (`/groups/<id>`): they invite an existing account by its exact username (the person accepts or declines), remove plain members, lock or unlock leaving, edit the description and make invite links. They cannot rename or delete the group, make other group admins, reach another group, or touch anyone's account, password, two-step sign-in or deletion, and they never see anyone's decks, journal or study history.
+- **Invite links** of a group add their user to it. A group admin's link always expires (1 to 90 days) and works only while they are still a group admin; it creates accounts only when the group allows new accounts. An administrator's link (Admin → Invites with a group) may create accounts in any case. Members join with the link at `/groups#join=...`.
+- **Leaving**: members leave a group on its page unless leaving is locked. The last group admin cannot leave; name another one first. **Deleting** a group (typed name and your password) removes its memberships and invite links, never an account or study data. A deleted account's memberships go with it; a group whose last group admin was deleted stays, without one.
+- Making someone a group admin, allowing new accounts and deleting a group ask for your password again (below). Every change is in the audit log with who made it.
+
 ## Users (Admin → Users)
 
 - **Create user**: username, an optional email, a temporary password (**Generate** makes one) and the **Administrator** box. The new user must choose their own password at the first sign-in; their session can do nothing else until then. Ticking Administrator asks for your own password as well.
@@ -38,7 +49,7 @@ A disabled account answers `account_disabled` when the right password is given, 
 
 ### What deleting an account removes
 
-The same list applies when an administrator deletes someone and when people delete themselves (Settings → Account, with their password and username typed). Removed in one step: workspaces, study events, flashcards and decks, journal entries with their reviews, topic ideas and settings, settings rows (notes, lookup history, known words, goals, exam targets, vacations, layouts, appearance), feature switches, edited dictionary entries, sentences the user added, library books with their bookmarks, highlights and files, the search index of their own texts, journal photo drafts and their files, the profile picture and its files, AI keys and selection, AI usage records, time-zone history, sessions, reset links, and invites the account created.
+The same list applies when an administrator deletes someone and when people delete themselves (Settings → Account, with their password and username typed). Removed in one step: workspaces, study events, flashcards and decks, journal entries with their reviews, topic ideas and settings, settings rows (notes, lookup history, known words, goals, exam targets, vacations, layouts, appearance), feature switches, edited dictionary entries, sentences the user added, library books with their bookmarks, highlights and files, the search index of their own texts, journal photo drafts and their files, the profile picture and its files, AI keys and selection, AI usage records, time-zone history, sessions, reset links, invites the account created, and its group memberships (the groups stay).
 
 **Kept**: AI endpoints the account registered as administrator (their creator becomes nobody), installed packs, languages and dictionaries, and the audit log (the name in it becomes `deleted user #<id>`). The last active administrator cannot delete themselves.
 
@@ -54,7 +65,8 @@ These actions ask for **your own password again** and, if you have an authentica
 - resetting someone's two-step sign-in;
 - saving or removing the email settings;
 - a Security change that lowers a protection (turning required two-step sign-in off, allowing sign-in by emailed code, opening registration, lowering the email policy) or signs everyone else out;
-- a server backup.
+- a server backup;
+- making someone a group admin, allowing a group's invite links to create accounts, deleting a group.
 
 An administrator whose only second step is an emailed code gives the password alone, so give administrators an authenticator app. Wrong codes here have their own budget (10 per 15 minutes, 30 a day) and do not lock you out of signing in. The exact rules are in `docs/contracts/auth/README.md` ("Administration") and `admin-reauth.json`.
 

@@ -31,6 +31,7 @@ export const PAGES: PageEntry[] = [
 	{ route: '/reset', files: ['routes/reset/+page.svelte'], owner: '#106', views: ['request link', 'set password'] },
 	{ route: '/account/password', files: ['routes/account/password/+page.svelte'], owner: '#106', views: ['forced password'] },
 	{ route: '/account/two-factor-setup', files: ['routes/account/two-factor-setup/+page.svelte', 'lib/account/TwoFactorSetup.svelte', 'lib/account/QrCode.svelte', 'lib/account/RecoveryCodes.svelte'], owner: '#106', views: ['two-step setup'] },
+	{ route: '/settings/themes', files: ['routes/settings/themes/+page.svelte', 'lib/settings/themeEditor/ThemeEditor.svelte', 'lib/settings/themeEditor/ThemePreview.svelte'], owner: 'none', views: ['editor'] },
 	{ route: '/settings', files: ['routes/settings/+page.svelte', 'lib/settings/tabs.ts'], owner: '#106', views: ['workspaces', 'home', 'appearance', 'study', 'keyboard', 'features', 'notifications', 'ai', 'account', 'data', 'admin'] },
 	{ route: '/flashcards/[...rest]', files: ['routes/flashcards/[...rest]/+page.svelte', 'lib/features/flashcards/FlashcardsPage.svelte'], owner: '#106', views: ['decks view'] },
 	{ route: '/study', files: ['routes/study/+page.svelte'], owner: 'none', views: ['redirect'] },
@@ -53,6 +54,8 @@ export const PAGES: PageEntry[] = [
 	{ route: '/stats/characters', files: ['routes/stats/characters/+page.svelte'], owner: '#105', views: ['characters'] },
 	{ route: '/stats/week', files: ['routes/stats/week/+page.svelte'], owner: '#105', views: ['week'] },
 	{ route: '/plan', files: ['routes/plan/+page.svelte', 'lib/studyplan/PlanPage.svelte'], owner: 'none', views: ['no target', 'plan', 'target unavailable'] },
+	{ route: '/groups', files: ['routes/groups/+page.svelte', 'lib/groups/MyGroups.svelte'], owner: 'none', views: ['groups', 'join'] },
+	{ route: '/groups/[id]', files: ['routes/groups/[id]/+page.svelte', 'lib/groups/GroupPage.svelte', 'lib/groups/GroupInvites.svelte'], owner: 'none', views: ['member', 'request', 'group admin', 'gone'] },
 	{ route: '/notebook/[...rest]', files: ['routes/notebook/[...rest]/+page.svelte', 'lib/notebook/NotebookPage.svelte'], owner: 'none', views: ['notebook', 'empty notebook', 'practise round'] },
 	{ route: '/lookups', files: ['routes/lookups/+page.svelte'], owner: '#106', views: ['history', 'add to deck'] },
 	{ route: '/sources', files: ['routes/sources/+page.svelte', 'lib/sources/sections.ts'], owner: '#106', views: ['sources'] }

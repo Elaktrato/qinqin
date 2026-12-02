@@ -36,6 +36,14 @@
 		"access": "admin"
 	},
 	{
+		"pattern": "DELETE /api/admin/groups/{id}",
+		"access": "admin"
+	},
+	{
+		"pattern": "DELETE /api/admin/groups/{id}/members/{userId}",
+		"access": "admin"
+	},
+	{
 		"pattern": "DELETE /api/admin/invites/{id}",
 		"access": "admin"
 	},
@@ -104,6 +112,14 @@
 		"access": "user"
 	},
 	{
+		"pattern": "DELETE /api/groups/{id}/invites/{inviteId}",
+		"access": "group-admin"
+	},
+	{
+		"pattern": "DELETE /api/groups/{id}/members/{userId}",
+		"access": "group-admin"
+	},
+	{
 		"pattern": "DELETE /api/journal/conversations/{id}",
 		"access": "user"
 	},
@@ -133,6 +149,10 @@
 	},
 	{
 		"pattern": "DELETE /api/rows/{key}",
+		"access": "user"
+	},
+	{
+		"pattern": "DELETE /api/themes/own/{id}",
 		"access": "user"
 	},
 	{
@@ -178,6 +198,18 @@
 	{
 		"pattern": "GET /api/admin/backup/{ticket}",
 		"access": "public"
+	},
+	{
+		"pattern": "GET /api/admin/groups",
+		"access": "admin"
+	},
+	{
+		"pattern": "GET /api/admin/groups/{id}",
+		"access": "admin"
+	},
+	{
+		"pattern": "GET /api/admin/health",
+		"access": "admin-signed-in"
 	},
 	{
 		"pattern": "GET /api/admin/invites",
@@ -233,6 +265,10 @@
 	},
 	{
 		"pattern": "GET /api/admin/users/{id}/deletion-preview",
+		"access": "admin"
+	},
+	{
+		"pattern": "GET /api/admin/users/{id}/groups",
 		"access": "admin"
 	},
 	{
@@ -362,6 +398,22 @@
 	{
 		"pattern": "GET /api/grammar/{pack}/{lesson}",
 		"access": "public"
+	},
+	{
+		"pattern": "GET /api/groups",
+		"access": "user"
+	},
+	{
+		"pattern": "GET /api/groups/{id}",
+		"access": "user"
+	},
+	{
+		"pattern": "GET /api/groups/{id}/invites",
+		"access": "group-admin"
+	},
+	{
+		"pattern": "GET /api/groups/{id}/members",
+		"access": "group-admin"
 	},
 	{
 		"pattern": "GET /api/image-packs",
@@ -568,6 +620,14 @@
 		"access": "public"
 	},
 	{
+		"pattern": "GET /api/themes/own",
+		"access": "user"
+	},
+	{
+		"pattern": "GET /api/themes/own/{id}/export",
+		"access": "user"
+	},
+	{
 		"pattern": "GET /api/translation/exercises",
 		"access": "user"
 	},
@@ -612,6 +672,10 @@
 		"access": "user"
 	},
 	{
+		"pattern": "PATCH /api/admin/groups/{id}",
+		"access": "admin"
+	},
+	{
 		"pattern": "PATCH /api/admin/settings/auth",
 		"access": "admin"
 	},
@@ -626,6 +690,10 @@
 	{
 		"pattern": "PATCH /api/ai/custom-providers/{id}",
 		"access": "admin-signed-in"
+	},
+	{
+		"pattern": "PATCH /api/groups/{id}",
+		"access": "group-admin"
 	},
 	{
 		"pattern": "POST /api/account/avatar",
@@ -710,6 +778,14 @@
 	{
 		"pattern": "POST /api/admin/dictionaries",
 		"access": "admin"
+	},
+	{
+		"pattern": "POST /api/admin/groups",
+		"access": "admin"
+	},
+	{
+		"pattern": "POST /api/admin/health/repair",
+		"access": "admin-signed-in"
 	},
 	{
 		"pattern": "POST /api/admin/invites",
@@ -904,6 +980,30 @@
 		"access": "user"
 	},
 	{
+		"pattern": "POST /api/groups/join",
+		"access": "user"
+	},
+	{
+		"pattern": "POST /api/groups/join/check",
+		"access": "user"
+	},
+	{
+		"pattern": "POST /api/groups/{id}/accept",
+		"access": "user"
+	},
+	{
+		"pattern": "POST /api/groups/{id}/invites",
+		"access": "group-admin"
+	},
+	{
+		"pattern": "POST /api/groups/{id}/leave",
+		"access": "user"
+	},
+	{
+		"pattern": "POST /api/groups/{id}/members",
+		"access": "group-admin"
+	},
+	{
 		"pattern": "POST /api/images/reports",
 		"access": "user"
 	},
@@ -992,6 +1092,10 @@
 		"access": "user"
 	},
 	{
+		"pattern": "POST /api/themes/own/import",
+		"access": "user"
+	},
+	{
 		"pattern": "POST /api/translation/exercises",
 		"access": "user"
 	},
@@ -1010,6 +1114,10 @@
 	{
 		"pattern": "PUT /api/account/email",
 		"access": "session"
+	},
+	{
+		"pattern": "PUT /api/admin/groups/{id}/members/{userId}",
+		"access": "admin"
 	},
 	{
 		"pattern": "PUT /api/admin/offsite-backup",
@@ -1085,6 +1193,10 @@
 	},
 	{
 		"pattern": "PUT /api/rows/{key}",
+		"access": "user"
+	},
+	{
+		"pattern": "PUT /api/themes/own/{id}",
 		"access": "user"
 	},
 	{

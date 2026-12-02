@@ -46,7 +46,12 @@ examples of its throttling subset and a test checks that both agree on every cod
 - Send it like a session: `Authorization: Bearer qq_pat_...`. A bearer starting with `qq_pat_` is
   only ever looked up as an access token, anything else only as a session token.
 - `scope` `read` or `write`; `workspaceId` `null` (all workspaces) or one workspace; `expiresInDays`
-  1-365, always set. At most 20 live tokens per user (`409 token_limit`).
+  1 to the server's `maxDays` (365 unless the operator lowered it); absent or `null` means the
+  server's `defaultDays` (90 unless the operator changed it, #328). Every token expires. The list
+  answer carries `defaultDays` and `maxDays`: offer lifetimes up to `maxDays` and preselect
+  `defaultDays`. A lowered `maxDays` also shortens older tokens to `createdAt` + `maxDays`. Show a
+  warning for a live token that expires within 7 days. At most 20 live tokens per user
+  (`409 token_limit`).
 - Only routes whose row declares token use accept one; every other route answers
   `403 token_not_allowed` before the token is looked up (account, sign-in, admin, backup, AI,
   journal, workspace management, the token routes themselves). The gate's order: not allowed (403)
@@ -71,7 +76,9 @@ Every route the server registers is one row, generated from the route table (`se
 - `access` — who may call it: `public` (anyone; a restricted session counts as anonymous), `user` (a full
   session), `session` (any session, also the restricted ones listed in `allow`: `password_change`,
   `mfa_enrollment`), `admin` (a full administrator session; anonymous and signed-in non-admins alike get 403
-  `forbidden`), `admin-signed-in` (401 for anonymous, then 403 `forbidden` for non-admins).
+  `forbidden`), `admin-signed-in` (401 for anonymous, then 403 `forbidden` for non-admins), `group-admin` (#313: a
+  full session of a group admin of the group in the path; a caller not in the group gets 404 `not_found`, a plain
+  member 403 `forbidden`).
 - `token` — `null`: an access token gets 403 `token_not_allowed`; else `{scope, workspace}` as in
   `tokens-routes.json` (`read` or `write`; `any`, `query` or `refused` for a token limited to one workspace).
 - `owner` — whose data the route reaches and how it is found:
@@ -84,6 +91,10 @@ Every route the server registers is one row, generated from the route table (`se
   - `ticket`: the request carries its own single-use credential (a download ticket in the path; a reset,
     invite or unsubscribe token); no session.
   - `shared`: another user's object any signed-in user may see by design (profile pictures).
+  - `group`: a group named `/api/groups/{id}` that the caller must be in (#313, `groups/README.md`): with access
+    `user` for its members (and, where the route says so, people asked to join), with `group-admin` for its group
+    admins. Not in the group answers 404 `not_found` exactly like an unknown group; a server administrator who is
+    not a member is no exception (they use `/api/admin/groups`).
   - `admin`: server settings or any user's account; administrators only.
 
 **404, never 403, for another user's object or workspace.** An id or workspace that is not the caller's answers
@@ -92,11 +103,12 @@ someone else's id exists. The same holds for access tokens. Where a request name
 body field that is checked with others (an own sentence's `source.bookId`), the answer is the field's validation
 error (422), the same as for an id that does not exist.
 
-**Reserved for groups (#313):** `owner` `group` (a group's objects, for its members and its group admins) and
-`access` `group-admin`. A client must treat an unknown value as "not callable by me".
+A client must treat an unknown `owner` or `access` value as "not callable by me".
 
 Walked by `server/internal/api/authz_matrix_test.go` (a second user with real objects; every `object` and
-`workspace` route has a probe that names that user's object and must answer 404), together with the access walk
+`workspace` route has a probe that names that user's object and must answer 404; every `group` route a probe at a
+group the caller is not in (404) and every `group-admin` route one at a group the caller is a plain member of
+(403)), together with the access walk
 (`gate_test.go`) and the token walk (`tokengate_test.go`). A new route adds its row in the same change.
 
 ## Restrictions

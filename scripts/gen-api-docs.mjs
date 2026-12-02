@@ -17,8 +17,9 @@ const ACCESS = [
 	['public', 'Public', 'No session needed. A restricted session is treated as anonymous.'],
 	['user', 'Signed-in user', 'A full session (`Authorization: Bearer <token>`).'],
 	['session', 'Any session', 'Also open to a restricted session (forced password change, required two-step enrolment) where the route allows it.'],
+	['group-admin', 'Group admin', 'A full session of a group admin of the group in the path (#313). Not in the group: 404 `not_found`, as for an unknown group; a plain member: 403 `forbidden`.'],
 	['admin', 'Administrator', 'A full administrator session.'],
-	['admin-signed-in', 'Administrator (signed-in check)', 'Custom AI endpoint management, the storage overview and off-site backups: a signed-in user is required first, then the handler answers 403 `forbidden` to non-administrators.']
+	['admin-signed-in', 'Administrator (signed-in check)', 'Custom AI endpoint management, the storage overview, the health checks and off-site backups: a signed-in user is required first, then the handler answers 403 `forbidden` to non-administrators.']
 ];
 
 // tokenLabel words a route's access token rule for the Token column.
@@ -39,6 +40,7 @@ const OWNERS = {
 	workspace: 'own workspace',
 	ticket: 'ticket',
 	shared: 'shared',
+	group: 'own group',
 	admin: 'any (admin)'
 };
 
@@ -74,7 +76,7 @@ export function renderRoutes(routes, tokens = [], permissions = []) {
 		'',
 		'The **Token** column says whether a [personal access token](API-Access-tokens) may call the route: `read` (a read or write token), `write` (a write token only), with `(workspace)` when a token limited to one workspace must send `?workspace=<its id>`, and `(all)` when only a token for all workspaces may (a limited one gets 403 `token_workspace`). `—`: never with a token (403 `token_not_allowed`).',
 		'',
-		'The **Owner** column says whose data the route reaches ([permission table](https://github.com/Elaktrato/qinqin/blob/develop/docs/contracts/auth/README.md), `docs/contracts/auth/permissions.json`): `server` (shared server data or sign-in, no user\'s own data), `self` (the caller\'s own data, found from the session), `own object` (an id in the path that must be the caller\'s), `own workspace` (a workspace in the query or body that must be the caller\'s), `ticket` (the request carries its own single-use credential), `shared` (another user\'s object any signed-in user may see: profile pictures), `any (admin)` (server settings or any account). Another user\'s object or workspace answers 404, never 403.',
+		'The **Owner** column says whose data the route reaches ([permission table](https://github.com/Elaktrato/qinqin/blob/develop/docs/contracts/auth/README.md), `docs/contracts/auth/permissions.json`): `server` (shared server data or sign-in, no user\'s own data), `self` (the caller\'s own data, found from the session), `own object` (an id in the path that must be the caller\'s), `own workspace` (a workspace in the query or body that must be the caller\'s), `ticket` (the request carries its own single-use credential), `shared` (another user\'s object any signed-in user may see: profile pictures), `own group` (a group in the path the caller must be in, #313), `any (admin)` (server settings or any account). Another user\'s object or workspace answers 404, never 403.',
 		''
 	];
 	for (const [key, title, note] of ACCESS) {

@@ -285,6 +285,11 @@
 	{/if}
 </Section>
 
+<Section title={t('settings.account.groups.title')}>
+	<p class="hint">{t('settings.account.groups.hint')}</p>
+	<p><a href="/groups">{t('settings.account.groups.open')}</a></p>
+</Section>
+
 <Section title={t('settings.account.interfaceLanguage.title')}>
 	<form onsubmit={saveLanguage} class="stack">
 		<Select

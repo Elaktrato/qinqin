@@ -118,6 +118,7 @@ func TestTokenContractFixturesMatchTheServer(t *testing.T) {
 		{"revoke_one", func() (int, any) {
 			return callJSON(t, ts, "DELETE", "/api/account/tokens/"+strconv.FormatInt(writeID, 10), alice, nil)
 		}},
+		{"create_default", create(map[string]any{"name": "nightly", "scope": "read", "workspaceId": nil, "currentPassword": "secret-pass-alice"}, &junk)},
 		{"unauthorized_expired", func() (int, any) { return callJSON(t, ts, "GET", "/api/workspaces", write, nil) }},
 		{"revoke_all", func() (int, any) { return callJSON(t, ts, "DELETE", "/api/account/tokens", alice, nil) }},
 	}

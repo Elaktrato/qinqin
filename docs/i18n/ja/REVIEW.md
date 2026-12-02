@@ -505,6 +505,29 @@ The 57 new keys of translation exercises (`practice.translation.*`, `activity.so
   出題文 (R1), `source.ai` 「AI作成の文」 (R1), `corrections` 「添削結果」 (R2).
 - Glossary: the rows R2 proposed (翻訳練習, 訳例, 出題文, 原文, できた／まだ).
 
+## Health checks (2026-12-01, #309)
+
+The 92 new keys of Settings → Admin → Health (`admin.health.*`, `settings.admin.health`, two audit actions), read by two
+native-Japanese teacher agents (R1, R2) in two rounds (the second after the plurals were rebuilt to span whole
+messages, which the message format requires). Applied:
+
+- Agreed by both: `admin.audit.action.healthRepair` 「ヘルスチェックから修復を実行しました」, `checking` 「確認中…」
+  (glossary), `cliHint` 「〜を行うには」, the integrity finding (「問題のなかった最新のバックアップ」 after round 2),
+  `migrations.newer` 「そのバージョンで起動し直すか」, `wal.*` 先行書き込みログ（WAL）, files counted with 件,
+  `staleTerms` 帰属表示 and 「出典」 (glossary), `mail.notConfigured` ログイン用コード, `publicUrl.mismatch` 「{seen}で
+  アクセスしていますが」, `push.ok`/`secret.ok`/`secret.unsealable` 復号 (pairs with 暗号化), `secret.invalid`; round 2:
+  `passed` 「正常#件」 (合格 reads as an exam; matches the level label 正常), `packs.files.ok` and `seed.missing.ok`
+  without すべて (reads wrong for one).
+- One reviewer, applied: `foreignKeys.violations` 「支障はなく」, `packages.state.ok`, `packages.files.ok`,
+  `licence.missing` (the reason in the parenthesis), `manifest.ok` ライセンス条件, `search.index.ok` 「漏れはありません」,
+  `search.index.missing` 「登録されていません」, `seed.missing.unfinished`, `publicUrl.missing` and `push.unsealable`
+  「リマインダーのプッシュ通知」, `push.notCreated` 「通知を登録した」, `secret.missing` (認証アプリの設定, メールサーバーの
+  パスワード), `backup.*` 「設定から作成した…のうち、最新のものは#日前に作成されました」, `repair.*` button form
+  (再作成, 再構築), `run` 再チェック, `took` as a sentence.
+- Not applied: the `=1` branches both reviewers proposed in round 2 (the message format refuses exact matches); the
+  wording now reads right for one instead.
+- Glossary: a section “Health checks (#309)”.
+
 ## Reading settings (2026-12-01, #234)
 
 The 31 new keys of Settings → Appearance → Reading (see the German section), read by two native-Japanese teacher
@@ -645,6 +668,24 @@ The 3 new keys `journal.photo.vertical`, `journal.photo.verticalNote`, `journal.
 - `journal.photo.verticalMissing` (both: 「縦書きの日本語のモデル」 stacks の): 「縦書き日本語用のモデルがありません。」 (B's form;
   A suggested 縦書き日本語のモデル).
 
+## Theme editor (2026-12-01, #311)
+
+The 101 new keys `settings.themeEditor.*`, `settings.appearance.makeTheme`, `settings.appearance.ownThemes`,
+`apiError.themeContrast`, `apiError.themeInvalid`, `apiError.themeLimit` and `admin.delete.preview.ownThemes`, read by
+two native-Japanese teacher agents (R1, R2) with the screen described and the glossary (theme = テーマ, accent =
+アクセントカラー). Applied (builder's decisions):
+
+- Agreed by both: `deleteHint` 「このテーマを使用中の場合は、代わりにqinqinの標準テーマが使われます。」 (戻ります implied it was used
+  before); `hint` without the repeated 保存 (「保存したテーマはアカウントに保管され、ほかの人には見えません。」, between R1's
+  ご自身の and R2's のみ); `needs` 「{ratio}以上が必要」 (no colon before the ratio's colon); `pair` 「{bg}上の{fg}」;
+  `token.accentNamed` 「アクセントカラー（{name}）」 (no space before a placeholder, the glossary term); `token.chrome` 「外枠」
+  (beside フォーカス枠 and 線); `scheme` 「テーマの種類」 (R2; a legend is a noun, R1 suggested ライトまたはダーク).
+- R1 only: `apiError.themeContrast` quotes the list's label exactly (「不足：保存できません」); `accentsHint`
+  「…に使われます」 (a button is coloured, not indicated); `blocked` counts colours with 色 (「…文字色が#色あります」);
+  `filesHint` names the administrator as the one who installs.
+- R2 only: `derived.readableMuted` 「補助テキスト（実際の表示）」 (short inside the pair row); `preview.level` 「HSK 1級」
+  (glossary: HSK levels as 級).
+
 ## Off-site backups (2026-12-01, #233)
 
 The 120 new keys of the off-site backups (109 `admin.offsite.*`, four audit actions, seven `apiError.*`) and the failure
@@ -722,3 +763,41 @@ decisions):
 - `entry` (both OK): 「{title}（{date}）」.
 - Glossary gap noted by B: no term for "grammar point"; この文法 in prose here (not added to the glossary in this
   issue).
+
+## Access token expiry (2026-12-01, #328)
+
+Two new keys (`settings.tokens.expiringSoon`, `settings.tokens.renewSoon`) and one changed
+(`settings.tokens.form.expiryRange`, now with `{max}`), read by two native-Japanese teacher agents (A, B) with the
+screen described and the glossary. Applied (builder's decisions):
+
+- Agreed by both (nits): `expiringSoon` counter 件 instead of 個 (digital items in a list) and 「スクリプト内のトークン」
+  (the token written in the script, not one belonging to it).
+- Both OK: `expiryRange` 「有効期間は1〜{max}日にしてください。」 (the pattern of `nameLength`).
+- Not applied: B's 「早めに置き換えてください」 for `renewSoon` (nit, B accepts the current one; A: OK) — a short bold
+  label under 「あと3日で期限切れ」, so the noun phrase 「まもなく置き換えが必要」 stays.
+
+## Groups with group admins (2026-12-02, #313)
+
+The 110 new keys (`groups.*`, `admin.groups.*`, the user list's groups dialog `admin.users.groups.*` and its action,
+`admin.delete.preview.groups`, `settings.admin.groups`, `settings.account.groups.*`, `apiError.groupNameTaken`,
+`apiError.groupLocked`, `apiError.lastGroupAdmin`), read by two native-Japanese teacher agents (R1, R2, `claude -p
+--effort high`, no tools) with the screens described and the glossary. The draft's `apiError.lastGroupAdmin` used
+あなた and was rewritten before the review. Applied (builder's decisions):
+
+- Agreed by both: `groups.error.action` 「操作に失敗しました。もう一度お試しください。」 (the glossary's sentence);
+  accept/decline 承諾/辞退 everywhere (buttons, screen-reader names, statuses; pairs with 未承諾); removing a member is
+  外す, never 削除 (削除 is deleting a group or an account): `members.remove`, `removeNamed`, `removed`,
+  `admin.users.groups.*`; `invites.intro` with 使用回数の上限; the existing-account link 既存アカウント用のリンク;
+  `lockedHint` 「クラスなどに向いています。ロック中でも、…外せます。」; `page.gone` 「…参加していないグループです。」;
+  the re-authentication prompts 「…ご自身のパスワードの入力が必要です。」; `newAccountsHint` with 停止中 (R1's form);
+  `delete.what`/`keeps` 「アカウントと学習データは削除されません。」; the typed name in 「」; verb-stem buttons and
+  headings (参加, 招待, グループに参加); `join.privacy` (R2's form); `page.back` グループ一覧; `noAdminsHint` with 指名 and
+  ご自身 (R2); `groupNameTaken` 「同じ名前のグループがすでにあります。」.
+- One reviewer, applied: `requests.title` 届いた招待 (R2), `field.name` グループ名, `field.locked` as an action with the
+  consequence in brackets, `leave.locked` and `apiError.groupLocked` with 依頼してください, `users.groups.title`
+  所属グループ, `delete.preview.groups` 参加情報, `account.groups.open` グループ一覧を開く (R1), `roleSet`
+  「{name}を{role}にしました。」 (R2); a withdrawn invitation has its own status `groups.members.withdrawn` (R2).
+- Both noted that `{names}` must use the list separator: the group admins are now joined with `Intl.ListFormat`
+  (「ann、tom」).
+- Not applied: a full-width space after ？ in `leave.confirm` (R2, conditional): the catalogue does not do it.
+- Glossary: a section 「Groups (#313)」.

@@ -50,6 +50,8 @@ export interface InviteRow {
 	uses: string;
 	expires: string;
 	canRevoke: boolean;
+	/** The group a group invite adds its user to (#313), else null. */
+	group: string | null;
 }
 
 /** Rows of the invite list: "2 / 5" uses, an expiry date or "Never", Revoke while not revoked. */
@@ -60,7 +62,8 @@ export function inviteRows(invites: readonly InviteDto[]): InviteRow[] {
 		state: stateLabel(i.state),
 		uses: t('admin.invites.uses', { uses: i.uses, max: i.maxUses }),
 		expires: i.expiresAt ? formatDate(i.expiresAt) : t('admin.invites.never'),
-		canRevoke: i.state !== 'revoked'
+		canRevoke: i.state !== 'revoked',
+		group: i.group?.name ?? null
 	}));
 }
 

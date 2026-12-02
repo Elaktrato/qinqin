@@ -11,6 +11,7 @@ import (
 	"log"
 	"os"
 	"path/filepath"
+	"strings"
 
 	"qinqin/internal/pack"
 )
@@ -75,6 +76,11 @@ func CheckPack(p pack.Pack) ([]Theme, error) {
 	}
 	if err := checkBuiltinClash(p.ID, list); err != nil {
 		return nil, err
+	}
+	for _, t := range list {
+		if strings.HasPrefix(t.ID, OwnPrefix) {
+			return nil, fmt.Errorf("%w: the theme id %q starts with %q, which is kept for personal themes", pack.ErrInvalidPack, t.ID, OwnPrefix)
+		}
 	}
 	return list, nil
 }

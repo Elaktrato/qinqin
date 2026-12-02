@@ -4,6 +4,8 @@
 	import { t } from '$lib/i18n';
 	import { page } from '$app/state';
 	import EmailAdmin from '$lib/admin/EmailAdmin.svelte';
+	import GroupsAdmin from '$lib/admin/GroupsAdmin.svelte';
+	import HealthAdmin from '$lib/admin/HealthAdmin.svelte';
 	import InvitesAdmin from '$lib/admin/InvitesAdmin.svelte';
 	import SecurityAdmin from '$lib/admin/SecurityAdmin.svelte';
 	import StorageAdmin from '$lib/admin/StorageAdmin.svelte';
@@ -24,6 +26,8 @@
 
 {#if section === 'users'}
 	<UsersAdmin />
+{:else if section === 'groups'}
+	<GroupsAdmin />
 {:else if section === 'invites'}
 	<InvitesAdmin />
 {:else if section === 'email'}
@@ -33,6 +37,8 @@
 	<OffsiteBackup />
 {:else if section === 'storage'}
 	<StorageAdmin />
+{:else if section === 'health'}
+	<HealthAdmin />
 {:else if section === 'updates'}
 	<UpdatesAdmin />
 {:else}

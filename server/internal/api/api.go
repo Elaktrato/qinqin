@@ -101,10 +101,11 @@ type server struct {
 	trusted       []netip.Prefix  // proxies whose X-Forwarded-For is believed; nil: DefaultTrustedProxies
 	extOrigins    map[string]bool // add-on origins CORS allows (cors.go); nil: DefaultExtensionOrigins
 
-	authPolicy  *AuthPolicy // nil: DefaultAuthPolicy
-	limits      *authLimits // sign-in throttling state, built by New
-	hash        hashers     // password hashing entry points (tests swap them)
-	mfa         *auth.MFA   // TOTP secrets and recovery codes (always set; no sealer = unavailable)
+	authPolicy  *AuthPolicy       // nil: DefaultAuthPolicy
+	limits      *authLimits       // sign-in throttling state, built by New
+	hash        hashers           // password hashing entry points (tests swap them)
+	mfa         *auth.MFA         // TOTP secrets and recovery codes (always set; no sealer = unavailable)
+	tokenPolicy *auth.TokenPolicy // nil: auth.DefaultTokenPolicy
 	sealCur     *secretbox.Sealer
 	sealPrev    *secretbox.Sealer
 	mailDownLog sync.Once     // logs the mail-outage sign-in refusal once per start
@@ -128,6 +129,8 @@ type server struct {
 	push       *pushSetup       // nil: the defaults (WithPush)
 	testGate   reminderTestGate // one reminder test a minute per account
 	storage    storageState     // the last storage report and the running scan (#310)
+	health     healthState      // the health checks and the repairs running (#309)
+	packRoots  []string         // the seed roots the health checks read (WithPackRoots)
 	apply      applyState       // the deployment provider, the image and the reseed (#153, #155)
 	offsite    *offsite.Runner  // off-site backups and restore tests (#233); set by newServer
 }
@@ -195,6 +198,25 @@ func WithAI(svc *ai.Service) Option { return func(s *server) { s.ai = svc } }
 // sealer an authenticator cannot be enrolled or verified.
 func WithSecrets(current, previous *secretbox.Sealer) Option {
 	return func(s *server) { s.sealCur, s.sealPrev = current, previous }
+}
+
+// WithTokenPolicy sets the personal access token lifetime (#328): the
+// default of a request that names none and the longest allowed. An invalid
+// policy is ignored (the default policy applies).
+func WithTokenPolicy(p auth.TokenPolicy) Option {
+	return func(s *server) {
+		if p.Valid() == nil {
+			s.tokenPolicy = &p
+		}
+	}
+}
+
+// tokenLifetime is the server's token policy.
+func (s *server) tokenLifetime() auth.TokenPolicy {
+	if s.tokenPolicy != nil {
+		return *s.tokenPolicy
+	}
+	return auth.DefaultTokenPolicy
 }
 
 // WithPublicURL sets the canonical public address (QINQIN_PUBLIC_URL,
@@ -316,6 +338,11 @@ const (
 	// and the storage overview (#310).
 	accAdminSignedIn access = "admin-signed-in"
 	accSession       access = "session" // requirePrincipal with the restrictions listed in route.allow
+	// accGroupAdmin is requireGroupAdmin (#313): a full session (anonymous
+	// 401, restricted 403), then a group admin of the group in the path. Not
+	// in the group: 404 not_found, as for an unknown group; a member who is
+	// not a group admin: 403 forbidden.
+	accGroupAdmin access = "group-admin"
 )
 
 // route is one mounted pattern, its handler and its declared policy.
@@ -357,8 +384,11 @@ const (
 	ownShared ownership = "shared"
 	// ownAdmin: server settings or any user's account; administrators only.
 	ownAdmin ownership = "admin"
-	// Reserved for groups (#313): "group", a group's objects for its members
-	// and its group admins (with an access class "group-admin").
+	// ownGroup: a group named by {id} in the path that the caller must be in
+	// (#313); not in it answers 404, exactly like an unknown group. With
+	// access user the route serves its members (and, where it says so, people
+	// asked to join); with access group-admin its group admins.
+	ownGroup ownership = "group"
 )
 
 // routes is the whole route table.
@@ -421,6 +451,29 @@ func (s *server) routes() []route {
 		{"POST /api/admin/invites", s.handleCreateInvite, accAdmin, nil, noTok, ownAdmin},
 		{"GET /api/admin/invites", s.handleListInvites, accAdmin, nil, noTok, ownAdmin},
 		{"DELETE /api/admin/invites/{id}", s.handleRevokeInvite, accAdmin, nil, noTok, ownAdmin},
+		// User groups (#313, docs/contracts/groups/): the caller's own groups,
+		// the group admins' routes and the server admin's.
+		{"GET /api/groups", s.handleListMyGroups, accUser, nil, noTok, ownSelf},
+		{"POST /api/groups/join/check", s.handleCheckGroupInvite, accUser, nil, noTok, ownSelf},
+		{"POST /api/groups/join", s.handleJoinGroup, accUser, nil, noTok, ownSelf},
+		{"GET /api/groups/{id}", s.handleGetGroup, accUser, nil, noTok, ownGroup},
+		{"POST /api/groups/{id}/accept", s.handleAcceptGroup, accUser, nil, noTok, ownGroup},
+		{"POST /api/groups/{id}/leave", s.handleLeaveGroup, accUser, nil, noTok, ownGroup},
+		{"PATCH /api/groups/{id}", s.handlePatchGroup, accGroupAdmin, nil, noTok, ownGroup},
+		{"GET /api/groups/{id}/members", s.handleGroupMembers, accGroupAdmin, nil, noTok, ownGroup},
+		{"POST /api/groups/{id}/members", s.handleRequestGroupMember, accGroupAdmin, nil, noTok, ownGroup},
+		{"DELETE /api/groups/{id}/members/{userId}", s.handleRemoveGroupMember, accGroupAdmin, nil, noTok, ownGroup},
+		{"GET /api/groups/{id}/invites", s.handleGroupInvites, accGroupAdmin, nil, noTok, ownGroup},
+		{"POST /api/groups/{id}/invites", s.handleCreateGroupInvite, accGroupAdmin, nil, noTok, ownGroup},
+		{"DELETE /api/groups/{id}/invites/{inviteId}", s.handleRevokeGroupInvite, accGroupAdmin, nil, noTok, ownGroup},
+		{"GET /api/admin/groups", s.handleAdminListGroups, accAdmin, nil, noTok, ownAdmin},
+		{"POST /api/admin/groups", s.handleAdminCreateGroup, accAdmin, nil, noTok, ownAdmin},
+		{"GET /api/admin/groups/{id}", s.handleAdminGetGroup, accAdmin, nil, noTok, ownAdmin},
+		{"PATCH /api/admin/groups/{id}", s.handleAdminPatchGroup, accAdmin, nil, noTok, ownAdmin},
+		{"DELETE /api/admin/groups/{id}", s.handleAdminDeleteGroup, accAdmin, nil, noTok, ownAdmin},
+		{"PUT /api/admin/groups/{id}/members/{userId}", s.handleAdminSetGroupMember, accAdmin, nil, noTok, ownAdmin},
+		{"DELETE /api/admin/groups/{id}/members/{userId}", s.handleAdminRemoveGroupMember, accAdmin, nil, noTok, ownAdmin},
+		{"GET /api/admin/users/{id}/groups", s.handleAdminUserGroups, accAdmin, nil, noTok, ownAdmin},
 		{"GET /api/admin/users", s.handleAdminListUsers, accAdmin, nil, noTok, ownAdmin},
 		{"POST /api/admin/users", s.handleAdminCreateUser, accAdmin, nil, noTok, ownAdmin},
 		{"GET /api/admin/users/{id}", s.handleAdminGetUser, accAdmin, nil, noTok, ownAdmin},
@@ -454,6 +507,11 @@ func (s *server) routes() []route {
 		{"GET /api/admin/storage/users", s.handleAdminStorageUsers, accAdminSignedIn, nil, noTok, ownAdmin},
 		{"DELETE /api/admin/storage/users/{id}/ai-audio", s.handleAdminClearAIAudio, accAdminSignedIn, nil, noTok, ownAdmin},
 		{"POST /api/admin/storage/backups/prune", s.handleAdminPruneBackups, accAdminSignedIn, nil, noTok, ownAdmin},
+		// Health checks (#309, docs/contracts/health/): qinqin doctor's quick
+		// checks and its safe repairs; admin (anonymous 401, signed-in
+		// non-admin 403), no access tokens.
+		{"GET /api/admin/health", s.handleAdminHealth, accAdminSignedIn, nil, noTok, ownAdmin},
+		{"POST /api/admin/health/repair", s.handleAdminHealthRepair, accAdminSignedIn, nil, noTok, ownAdmin},
 		{"GET /api/admin/offsite-backup", s.handleGetOffsite, accAdminSignedIn, nil, noTok, ownAdmin},
 		{"PUT /api/admin/offsite-backup", s.handlePutOffsite, accAdminSignedIn, nil, noTok, ownAdmin},
 		{"POST /api/admin/offsite-backup/key", s.handleOffsiteKey, accAdminSignedIn, nil, noTok, ownAdmin},
@@ -581,6 +639,12 @@ func (s *server) routes() []route {
 		{"GET /api/stroke-packs", s.handleListStrokePacks, accPublic, nil, tokReadGlobal, ownServer},
 		{"GET /api/stroke-shapes", s.handleStrokeShapes, accPublic, nil, noTok, ownServer},
 		{"GET /api/themes", s.handleListThemes, accPublic, nil, tokReadGlobal, ownServer},
+		// Your themes (#311): signed in, the caller's own rows only, no tokens.
+		{"GET /api/themes/own", s.handleListOwnThemes, accUser, nil, noTok, ownSelf},
+		{"PUT /api/themes/own/{id}", s.handlePutOwnTheme, accUser, nil, noTok, ownSelf},
+		{"DELETE /api/themes/own/{id}", s.handleDeleteOwnTheme, accUser, nil, noTok, ownObject},
+		{"POST /api/themes/own/import", s.handleImportOwnThemes, accUser, nil, noTok, ownSelf},
+		{"GET /api/themes/own/{id}/export", s.handleExportOwnTheme, accUser, nil, noTok, ownObject},
 		// Stroke files keep the URL of v0.3's static files (rootHandler
 		// forwards /hanzi/ here): public, and fetched without credentials by
 		// the service worker, so no token either.

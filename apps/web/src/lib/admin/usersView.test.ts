@@ -39,6 +39,8 @@ describe('userRows', () => {
 
 	it('gives the own row no disable and no delete', () => {
 		const rows = userRows([u(1, { admin: true }), u(2, { admin: true })], 1, now);
+		// Every row, the own one included, opens the user's groups (#313).
+		for (const r of rows) expect(ids(r)).toContain('groups');
 		expect(ids(rows[0])).not.toContain('disable');
 		expect(ids(rows[0])).not.toContain('delete');
 		expect(ids(rows[1])).toEqual(expect.arrayContaining(['disable', 'delete', 'removeAdmin']));

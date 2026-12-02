@@ -78,13 +78,13 @@ func TestPermissionsFixture(t *testing.T) {
 // ownership agrees with the row's access and token rule.
 func TestOwnershipConsistency(t *testing.T) {
 	s, _, _, _ := newGateServer(t)
-	known := map[ownership]bool{ownServer: true, ownSelf: true, ownObject: true, ownWorkspace: true, ownTicket: true, ownShared: true, ownAdmin: true}
+	known := map[ownership]bool{ownServer: true, ownSelf: true, ownObject: true, ownWorkspace: true, ownTicket: true, ownShared: true, ownAdmin: true, ownGroup: true}
 	for _, rt := range s.routes() {
 		_, path, _ := strings.Cut(rt.pattern, " ")
 		admin := rt.access == accAdmin || rt.access == accAdminSignedIn
 		switch {
 		case !known[rt.own]:
-			t.Errorf("%s: ownership %q; decide server, self, object, workspace, ticket, shared or admin", rt.pattern, rt.own)
+			t.Errorf("%s: ownership %q; decide server, self, object, workspace, ticket, shared, group or admin", rt.pattern, rt.own)
 		case admin != (rt.own == ownAdmin):
 			t.Errorf("%s: access %s with ownership %s; admin routes and only they are ownAdmin", rt.pattern, rt.access, rt.own)
 		case strings.Contains(path, "{ticket}") && rt.own != ownTicket:
@@ -97,6 +97,12 @@ func TestOwnershipConsistency(t *testing.T) {
 			t.Errorf("%s: ownShared is for signed-in users", rt.pattern)
 		case rt.token.ws == wsQuery && rt.own != ownWorkspace:
 			t.Errorf("%s: a token workspace rule of query needs ownWorkspace", rt.pattern)
+		case rt.access == accGroupAdmin && rt.own != ownGroup:
+			t.Errorf("%s: the group-admin access class acts on a group: ownGroup", rt.pattern)
+		case rt.own == ownGroup && !strings.HasPrefix(path, "/api/groups/{id}"):
+			t.Errorf("%s: ownGroup names its group as /api/groups/{id}", rt.pattern)
+		case rt.own == ownGroup && rt.access != accUser && rt.access != accGroupAdmin:
+			t.Errorf("%s: ownGroup is for members (user) or group admins (group-admin)", rt.pattern)
 		case rt.own == ownSelf && rt.access == accPublic:
 			t.Errorf("%s: public and ownSelf; a public route has no caller to own data", rt.pattern)
 		}
