@@ -755,3 +755,19 @@ The 110 new keys (`groups.*`, `admin.groups.*`, the user list's groups dialog `a
   split into the plural part and `admin.groups.delete.keeps` (a plural must be the whole message), and
   `groups.members.withdrawn` was added for a withdrawn invitation.
 - Glossary: a section „Groups (#313)“.
+
+## Sign-in services and linked accounts (2026-12-02, #337)
+
+The 104 new keys (`auth.oidc.*`, `account.linked.*`, `admin.signin.*`, `settings.admin.signin`,
+`admin.delete.preview.linkedAccounts` and 14 `apiError.*` codes), read by two native-German teacher agents (R1, R2,
+`claude -p --effort high`, no tools) with the screens described and the glossary. „Anbieter“ stays the AI provider
+and „Dienst“ the update service, so the sign-in providers are „Anmeldedienste“. Applied (builder's decisions):
+
+- Agreed by both: `orSignUpWith` „Oder registriere dich mit einem anderen Konto:“; `shellHint` „funktioniert“ for the
+  spoken „geht“; `admin.signin.trustOn` without the Sie-like „Ihre“ („Zwei-Faktor-Anmeldung des Dienstes zählt“);
+  `secretHint` in German word order; the unambiguous „dieses Konto“ in `lastMethod`, `apiError.oidcNotLinked` and
+  `apiError.providerAccountExists` (R2's wording each); `admin.signin.intro` (R2), `allowSignupHint` and
+  `trustMfaHint` (R2's sentences, no double „nach“).
+- One reviewer, applied: `unlinkOf` „Verknüpfung mit {provider} aufheben“ (R1, a screen reader label may be
+  explicit), `providerDiscoveryFailed` „ließen sich nicht … abrufen. Prüf die URL …“ (R1), `deleteConfirm` „Es ist
+  kein Konto damit verknüpft.“ (R2), `scopesHint` „angefordert“ (R2), `passwordNotSet` „eines“ (R2).

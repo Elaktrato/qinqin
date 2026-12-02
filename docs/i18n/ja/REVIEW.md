@@ -748,3 +748,21 @@ The 110 new keys (`groups.*`, `admin.groups.*`, the user list's groups dialog `a
   (「ann、tom」).
 - Not applied: a full-width space after ？ in `leave.confirm` (R2, conditional): the catalogue does not do it.
 - Glossary: a section 「Groups (#313)」.
+
+## Sign-in services and linked accounts (2026-12-02, #337)
+
+The 104 new keys (`auth.oidc.*`, `account.linked.*`, `admin.signin.*`, `settings.admin.signin`,
+`admin.delete.preview.linkedAccounts` and 14 `apiError.*` codes), read by two native-Japanese teacher agents (R1, R2,
+`claude -p --effort high`, no tools) with the screens described and the glossary. Applied (builder's decisions):
+
+- Agreed by both: the button is also on the sign-up page, so not ログイン: 「{provider}で続ける」 (R2; R1 proposed
+  続行) and the name hint quotes it; ほかのサービスのアカウント wherever a bare ほかのアカウント / このアカウント could mean
+  the qinqin account (`orSignInWith`, `orSignUpWith`, `linkedNotice`, `apiError.oidcNotLinked` in R2's form);
+  ブラウザ (not ブラウザー) as in the glossary; the button stem 連携 / {provider}を連携 like 参加 and 招待; the
+  re-authentication pattern ご自身のパスワードの入力が必要です in `account.linked.intro`; `failed` without the mixed
+  tenses; 半角英小文字 in `slugHint`; a clearer `allowSignupHint` (R1's form); `oidcWrongAccount`
+  「別のアカウントでログインしました。」 (R2's form); `noSecret` 設定されていないため (R2).
+- One reviewer, applied: `error.cancelled` が (R2), `confirmedReady` 本人確認済みです (R2), `callback` 次の (R1),
+  `needsHttps` ドメイン名を使ったhttps://で始まるアドレス (R2), `signupOn` 新規登録可 (R2), `oidcHandoffInvalid`
+  別のタブやブラウザ (R1), `providerDiscoveryFailed` オフにして保存 (R1); `linkedNotice` keeps でも (R1: the password
+  still signs in too).

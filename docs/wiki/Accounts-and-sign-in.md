@@ -14,6 +14,22 @@ Usernames are matched exactly at sign-in; for new names, `Bob`, `bob` and a full
 
 On a new server the administrator signs in as `admin` (or the name the server owner chose) with the one-time password from the server's log ([Deploying](Admin-deploying#the-bootstrap-administrator)) and must choose a new password first. If an administrator gave you a temporary password, or the server requires two-step sign-in and you have no second step yet, your first page is **Choose a new password** or **Two-step sign-in is required**. Until you have done that, only that page, the Sources page and **Sign out instead** are open.
 
+## Linked accounts (sign-in services)
+
+When the administrator has set up a sign-in service (your school's or company's login, Google, Microsoft), the
+sign-in page shows **Continue with …**.
+
+- **Link it** in Settings → Account → **Linked accounts** (**Link**, then your password): you go to the service, sign
+  in there and come back linked. Afterwards **Continue with …** signs you in. If you have an authenticator or a
+  passkey, qinqin still asks for it, unless the administrator trusts the service's own two-step sign-in.
+- **A new account** through the service is possible only where the administrator allows it (and with an invite link
+  on an invite-only server). Such an account has no password: set one under Linked accounts (**Set a password**,
+  confirmed by signing in at the service again).
+- **Unlink** a service under Linked accounts. Your last way to sign in (a password, a passkey or a linked account)
+  cannot be removed.
+- Signing in with a service never connects to an existing qinqin account just because the email address matches.
+- Finish a sign-in in the same browser tab you started it in. The Android app does not offer these sign-ins yet.
+
 ## Sessions
 
 Signing in gives your browser a random token (64 hex characters). The server stores only a hash of it, so a copy of the database or a backup hands out no live session. A session you have not used for 90 days stops working, and every session ends a year after you signed in, so you sign in again at least once a year. **Sign out** ends the session on the server too, and the app forgets everything it kept in memory for you (cards, decks, entries, audio, the journal, offline copies), so the next person who signs in on the same device sees none of it. The same happens when a session expires or another tab signs in as someone else; only an explicit sign-out also forgets the chosen workspace.

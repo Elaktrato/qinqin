@@ -53,6 +53,36 @@ fingerprint, face or PIN, so it is a complete sign-in and also the second step a
 - Stored: public keys and their metadata only; deleted with the account, never in a personal export, kept in the
   server backup.
 
+## Sign-in services (OpenID Connect)
+
+Admin → **Sign-in** lets people sign in with an account at an OpenID Connect service: a self-hosted Keycloak,
+Authentik or Authelia, or Google or Microsoft (#337). GitHub, Discord and X come later (#343).
+
+- **Needs `QINQIN_PUBLIC_URL`** with an `https://` address and a domain name (or `http://localhost` for testing). The
+  page shows the **callback URL** (`<QINQIN_PUBLIC_URL>/api/auth/oidc/callback`): register it as the redirect URI of
+  an app (a "client") at the service, then copy the client ID and secret into qinqin. The secret is stored encrypted
+  with `QINQIN_SECRET` and never shown again; without `QINQIN_SECRET` only public clients work.
+- **The issuer** is checked strictly and cannot change later: Keycloak `https://<host>/realms/<realm>`, Authentik
+  `https://<host>/application/o/<app-slug>/`, Authelia its own address, Google `https://accounts.google.com`,
+  Microsoft `https://login.microsoftonline.com/<tenant-id>/v2.0` (your tenant; the multi-tenant `common` endpoint is
+  refused). The service must answer over HTTPS; one at a private address (your LAN) needs
+  `QINQIN_OIDC_ALLOW_PRIVATE=1`. Saving an enabled service checks that it can be reached.
+- **New accounts** through a service need both the registration mode (open, or invite only with an invite link) and
+  the service's **Allow new accounts** switch (off by default). Such accounts have no password until the person sets
+  one, and their email address is stored unverified.
+- **Two-step sign-in:** after a service, qinqin asks for its own second step (authenticator, passkey, recovery code;
+  never an emailed code). **Trust this service's two-step sign-in** (off by default) skips it: turn it on only if
+  the service always asks for a second step.
+- **No takeover by email:** a service sign-in finds an account only through a link the person made themselves while
+  signed in. An address that matches an existing account never links or signs in; when the service vouches for it,
+  the person is told to sign in and link it.
+- **Turning a service off** keeps the links; the list counts the people who can sign in only through it. A service
+  with links cannot be deleted. Creating or deleting a service, enabling it, allowing sign-ups, trusting its two-step
+  sign-in and a new client ID or secret ask for your own password (and code).
+- **Not stored:** the service's tokens. A link holds the service's account id and the email it showed at linking.
+- **The Android app** does not offer these sign-ins yet (the service's page would open in the system browser); use a
+  browser.
+
 ## Passwords, sessions and tokens
 
 - Passwords are hashed with argon2id. Session tokens are 64 random hex characters; the database keeps only their SHA-256, so a stolen database or backup (taken after migration 032) hands out no live session. A session unused for 90 days, or signed in more than 365 days ago, stops working and is pruned.

@@ -1,6 +1,6 @@
 # Users, registration and invites
 
-All of this lives in **Settings → Admin** (`/settings?tab=admin`), which only administrators see. Its sections are Users, Invites, Email, Security and Backup (`/settings?tab=admin&section=users` and so on).
+All of this lives in **Settings → Admin** (`/settings?tab=admin`), which only administrators see. Its sections are Users, Groups, Invites, Email, Security, Sign-in, Backup, Storage and Updates (`/settings?tab=admin&section=users` and so on).
 
 ## The first administrator
 
