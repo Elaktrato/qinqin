@@ -48,6 +48,7 @@ beforeEach(() => {
 		if (url === '/api/account/sessions' && !opts?.method) return list;
 		if (url === '/api/account/password') return { status: 'ok' };
 		if (url === '/api/auth/options') return { emailPolicy: 'off' };
+		if (url === '/api/account/storage') return { categories: [], totalBytes: 0, totalLimitBytes: 0, near: [], full: [] };
 		if (url.startsWith('/api/account/sessions/') && opts?.method === 'DELETE') return undefined;
 		if (url === '/api/account/sessions/revoke') return { revoked: 1 };
 		if (url === '/api/account/tokens' && !opts?.method) return { accessTokens: tokens };
@@ -95,6 +96,7 @@ describe('Settings → Account: password', () => {
 		vi.mocked(api).mockImplementation((async (url: string) => {
 			if (url === '/api/account/sessions') return list;
 			if (url === '/api/account/tokens') return { accessTokens: [] };
+			if (url === '/api/account/storage') return { categories: [], totalBytes: 0, totalLimitBytes: 0, near: [], full: [] };
 			throw new ApiError(403, JSON.stringify({ error: 'wrong_password', message: 'x' }));
 		}) as never);
 		render(AccountSettings, { context: ctx.context });
@@ -272,6 +274,7 @@ describe('Settings → Account: interface language', () => {
 			if (url === '/api/me/interface-language') throw new ApiError(422, JSON.stringify({ error: 'invalid_language', message: 'x' }));
 			if (url === '/api/account/sessions') return list;
 			if (url === '/api/auth/options') return { emailPolicy: 'off' };
+		if (url === '/api/account/storage') return { categories: [], totalBytes: 0, totalLimitBytes: 0, near: [], full: [] };
 			if (url === '/api/account/tokens') return { accessTokens: [] };
 			void opts;
 			throw new Error(`unexpected ${url}`);

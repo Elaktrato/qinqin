@@ -39,11 +39,40 @@ stays usable meanwhile.
   This removes every copy except each person's newest one, which is the one they can download (Settings → Account →
   Your data). It is in the audit log with the number of files and bytes.
 
-Nothing on this page deletes a person's own content.
+Nothing on this page deletes a person's own content, except files no entry points to any more (below).
+
+## Files
+
+The **Files** list shows each person's items from the last measurement (a book with its derived files, a journal
+photo, a person's profile pictures, their AI audio, a backup copy), filtered by kind and sorted by size or date. It
+shows the kind, the owner, the size, the number of files and the date only: never a name, a title or the content, and
+nothing can be opened or downloaded from here.
+
+## Orphaned files
+
+**Look for orphaned files** measures now and lists files no entry points to: folders of deleted accounts, and books or
+journal photos whose entry is gone (left by an interrupted upload or delete; only files older than an hour count, so
+an upload in progress is never one). **Remove orphaned files** removes exactly those after a confirmation, and is in
+the audit log with the number of files and bytes. `qinqin doctor` reports them too, and
+`qinqin doctor --remove-orphans` removes them.
+
+## Quotas
+
+Quotas are **off** until you set one. A quota limits how much a person may store in books and texts, journal photos
+and profile pictures, in total or per kind, in megabytes (empty: not set, 0: no limit). Set a **server default**, a
+quota per **group** or one for a single **person**. For each limit, a person's own quota applies first, then the most
+generous quota among their groups, then the server default.
+
+An upload that would go over a limit is refused with "This upload doesn't fit your storage quota". Nothing is ever
+deleted because of a quota, also not when you lower one below what someone already stores. People see their own usage,
+their limits and a notice when they are close to a limit in Settings → Account → Storage. Every quota change is in
+the audit log. Pack, dictionary and backup uploads are not limited.
 
 ## For scripts
 
 The routes are `GET /api/admin/storage`, `POST /api/admin/storage/refresh`, `GET /api/admin/storage/users`,
-`DELETE /api/admin/storage/users/{id}/ai-audio` and `POST /api/admin/storage/backups/prune`, for an administrator's
+`DELETE /api/admin/storage/users/{id}/ai-audio`, `POST /api/admin/storage/backups/prune`,
+`GET /api/admin/storage/quotas`, `PUT /api/admin/storage/quotas/{server | groups/{id} | users/{id}}`,
+`GET /api/admin/storage/files`, `GET /api/admin/storage/orphans` and `POST /api/admin/storage/orphans/remove`, for an administrator's
 session only (no access tokens). The answer shapes are in
 [docs/contracts/storage](https://github.com/Elaktrato/qinqin/tree/develop/docs/contracts/storage).

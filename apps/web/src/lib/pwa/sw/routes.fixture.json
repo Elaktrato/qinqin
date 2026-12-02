@@ -220,6 +220,10 @@
 		"access": "user"
 	},
 	{
+		"pattern": "GET /api/account/storage",
+		"access": "user"
+	},
+	{
 		"pattern": "GET /api/account/tokens",
 		"access": "user"
 	},
@@ -313,6 +317,18 @@
 	},
 	{
 		"pattern": "GET /api/admin/storage",
+		"access": "admin-signed-in"
+	},
+	{
+		"pattern": "GET /api/admin/storage/files",
+		"access": "admin-signed-in"
+	},
+	{
+		"pattern": "GET /api/admin/storage/orphans",
+		"access": "admin-signed-in"
+	},
+	{
+		"pattern": "GET /api/admin/storage/quotas",
 		"access": "admin-signed-in"
 	},
 	{
@@ -1000,6 +1016,10 @@
 		"access": "admin-signed-in"
 	},
 	{
+		"pattern": "POST /api/admin/storage/orphans/remove",
+		"access": "admin-signed-in"
+	},
+	{
 		"pattern": "POST /api/admin/storage/refresh",
 		"access": "admin-signed-in"
 	},
@@ -1374,6 +1394,18 @@
 	{
 		"pattern": "PUT /api/admin/settings/smtp",
 		"access": "admin"
+	},
+	{
+		"pattern": "PUT /api/admin/storage/quotas/groups/{id}",
+		"access": "admin-signed-in"
+	},
+	{
+		"pattern": "PUT /api/admin/storage/quotas/server",
+		"access": "admin-signed-in"
+	},
+	{
+		"pattern": "PUT /api/admin/storage/quotas/users/{id}",
+		"access": "admin-signed-in"
 	},
 	{
 		"pattern": "PUT /api/admin/users/{id}/inactivity-exempt",

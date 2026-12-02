@@ -119,3 +119,106 @@ export function clearUserAIAudio(userId: number): Promise<{ clips: number; bytes
 export function pruneSafetyExports(): Promise<{ files: number; bytes: number }> {
 	return api('/api/admin/storage/backups/prune', { method: 'POST' });
 }
+
+// ---- quotas, the file browser and orphaned files (#317, docs/contracts/storage/quotas.json) ----
+
+/** A quota key: all counted categories together, or one of them. */
+export type QuotaKey = 'total' | 'books' | 'journalPhotos' | 'avatars';
+export const QUOTA_KEYS: readonly QuotaKey[] = ['total', 'books', 'journalPhotos', 'avatars'];
+
+/** One quota source's limits in bytes: null not set (inherit), 0 no limit, otherwise the limit. */
+export type QuotaLimits = Record<QuotaKey, number | null>;
+
+export interface NamedQuota {
+	id: number;
+	name: string;
+	limits: QuotaLimits;
+}
+
+/** GET /api/admin/storage/quotas. */
+export interface QuotasAnswer {
+	server: QuotaLimits;
+	groups: NamedQuota[];
+	users: NamedQuota[];
+	categories: QuotaKey[];
+	nearShare: number;
+}
+
+export type QuotaScope = 'server' | 'group' | 'user';
+
+/** One user item of the file browser: metadata only (no name, title or content). */
+export interface StorageFile {
+	category: UserCategory;
+	userId: number;
+	username: string;
+	bytes: number;
+	files: number;
+	modifiedAt: string;
+}
+
+export interface StorageFilesPage {
+	computedAt: string | null;
+	total: number;
+	files: StorageFile[];
+}
+
+export interface StorageFilesQuery {
+	category?: UserCategory | '';
+	user?: number;
+	sort?: 'size' | 'date';
+	offset: number;
+	limit: number;
+}
+
+export interface OrphanFiles {
+	category: UserCategory;
+	userId: number;
+	userExists: boolean;
+	bytes: number;
+	files: number;
+}
+
+export interface OrphansAnswer {
+	orphans: OrphanFiles[];
+	files: number;
+	bytes: number;
+}
+
+export function getQuotas(): Promise<QuotasAnswer> {
+	return api('/api/admin/storage/quotas');
+}
+
+/** Replaces a quota; all limits null removes it. */
+export function putQuota(scope: QuotaScope, id: number, limits: QuotaLimits): Promise<{ limits: QuotaLimits }> {
+	const path = scope === 'server' ? 'server' : `${scope === 'group' ? 'groups' : 'users'}/${id}`;
+	return api(`/api/admin/storage/quotas/${path}`, { method: 'PUT', body: { limits } });
+}
+
+export function getStorageFiles(q: StorageFilesQuery): Promise<StorageFilesPage> {
+	const p = new URLSearchParams({ offset: String(q.offset), limit: String(q.limit) });
+	if (q.category) p.set('category', q.category);
+	if (q.user) p.set('user', String(q.user));
+	if (q.sort) p.set('sort', q.sort);
+	return api(`/api/admin/storage/files?${p}`);
+}
+
+export function getOrphans(): Promise<OrphansAnswer> {
+	return api('/api/admin/storage/orphans');
+}
+
+export function removeOrphans(): Promise<{ files: number; bytes: number }> {
+	return api('/api/admin/storage/orphans/remove', { method: 'POST' });
+}
+
+/** GET /api/account/storage: the caller's own files and the limits that apply (0: none). */
+export interface MyStorage {
+	categories: { id: UserCategory; bytes: number; files: number; limitBytes: number; counted: boolean }[];
+	totalBytes: number;
+	totalLimitBytes: number;
+	near: { key: QuotaKey; usedBytes: number; limitBytes: number }[];
+	full: { key: QuotaKey; usedBytes: number; limitBytes: number }[];
+}
+
+export function getMyStorage(): Promise<MyStorage> {
+	return api('/api/account/storage');
+}

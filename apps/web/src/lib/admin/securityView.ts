@@ -74,6 +74,8 @@ const ACTION_TEXT: Record<string, MessageKey> = {
 	server_backup_created: 'admin.audit.action.serverBackupCreated',
 	ai_audio_cleared: 'admin.audit.action.aiAudioCleared',
 	safety_exports_pruned: 'admin.audit.action.safetyExportsPruned',
+	storage_quota_changed: 'admin.audit.action.storageQuotaChanged',
+	storage_orphans_removed: 'admin.audit.action.storageOrphansRemoved',
 	health_repair: 'admin.audit.action.healthRepair',
 	health_orphans_removed: 'admin.audit.action.healthOrphansRemoved',
 	offsite_backup_configured: 'admin.audit.action.offsiteBackupConfigured',
