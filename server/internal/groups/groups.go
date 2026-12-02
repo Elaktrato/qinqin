@@ -357,8 +357,8 @@ func (s *Store) Update(ctx context.Context, actorID, id int64, p Patch) (Group, 
 	return s.Get(ctx, id)
 }
 
-// Delete removes a group, its memberships and its invites in one
-// transaction (foreign keys do not cascade here: db.go, decision #1).
+// Delete removes a group, its memberships and its invites, and clears it
+// from waiting sign-ups, in one transaction (foreign keys do not cascade here: db.go, decision #1).
 func (s *Store) Delete(ctx context.Context, actorID, id int64) error {
 	tx, err := s.DB.BeginTx(ctx, nil)
 	if err != nil {
@@ -379,6 +379,11 @@ func (s *Store) Delete(ctx context.Context, actorID, id int64) error {
 	members, _ := res.RowsAffected()
 	if _, err := tx.ExecContext(ctx, `DELETE FROM invites WHERE group_id = ?`, id); err != nil {
 		return fmt.Errorf("delete group invites: %w", err)
+	}
+	// A waiting sign-up from a group admin's invite stays in the queue
+	// without its group (#321).
+	if _, err := tx.ExecContext(ctx, `UPDATE registration_requests SET group_id = NULL WHERE group_id = ?`, id); err != nil {
+		return fmt.Errorf("clear the group of waiting sign-ups: %w", err)
 	}
 	if err := audit(ctx, tx, "group_deleted", actorID, nil, id, map[string]any{"count": members}); err != nil {
 		return err
