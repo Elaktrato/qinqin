@@ -8,6 +8,7 @@
 	import { grammarHref } from './route';
 	import { Button, Chip } from '$lib/ui';
 	import { topicLabel } from './topics';
+	import WatchOutLine from './WatchOutLine.svelte';
 	import GrammarDiagram from '$lib/aids/GrammarDiagram.svelte';
 	import { useSession } from '$lib/context/context';
 	import { useRomanisation } from '$lib/languages/useRomanisation';
@@ -105,6 +106,8 @@
 					{#each topics as tag (tag)}<Chip>{topicLabel(tag)}</Chip>{/each}
 				</p>
 			{/if}
+			<!-- #375: your own journal corrections on this point. -->
+			<WatchOutLine {pack} {lessonId} {language} {textLang} />
 
 			{#if lesson.pattern.length > 0}
 				<div class="pattern" lang={textLang} aria-label={t('grammar.lesson.pattern')}>

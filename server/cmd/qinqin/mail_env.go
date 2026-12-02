@@ -2,6 +2,7 @@ package main
 
 import (
 	"database/sql"
+	"errors"
 
 	"qinqin/internal/mail"
 	"qinqin/internal/netguard"
@@ -19,4 +20,19 @@ func mailFromEnv(sqlDB *sql.DB, sec secrets, getenv func(string) string, logf fu
 		logf("mail: SMTP servers may be on private addresses")
 	}
 	return &mail.Service{Store: store, Secret: sec.State, Policy: policy, Logf: logf}
+}
+
+// publicURLFromEnv reads QINQIN_PUBLIC_URL: the canonical public address
+// (passkeys bind to its host, #156). Unset is fine ("" then); a malformed
+// value stops the start.
+func publicURLFromEnv(getenv func(string) string) (string, error) {
+	raw := getenv("QINQIN_PUBLIC_URL")
+	if raw == "" {
+		return "", nil
+	}
+	u, err := mail.NormalisePublicURL(raw)
+	if err != nil {
+		return "", errors.New("QINQIN_PUBLIC_URL: use an address such as https://qinqin.example.org (no path, query or login)")
+	}
+	return u, nil
 }

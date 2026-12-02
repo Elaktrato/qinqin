@@ -65,7 +65,7 @@ describe('resetNotice', () => {
 describe('docs/contracts/auth/admin-users.json', () => {
 	it('lists users with which second steps they have, and the reset request', () => {
 		const listed = fixture.list.body.users[0] as AdminUserDto;
-		expect(listed.mfa).toEqual({ totp: false, email: false });
+		expect(listed.mfa).toEqual({ totp: false, email: false, passkeys: 0 });
 		expect(hasSecondStep(listed)).toBe(false);
 		expect(fixture.mfa_reset.request).toMatchObject({ method: 'POST', path: '/api/admin/users/{id}/mfa/reset' });
 		expect(Object.keys(fixture.mfa_reset.request.body).sort()).toEqual(['code', 'currentPassword']);

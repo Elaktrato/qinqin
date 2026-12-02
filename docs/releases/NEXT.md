@@ -55,6 +55,16 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   page keeps JMdict in full, and hiding the dictionary in a workspace brings the full popup back. The Grammar list
   filters by topic (OpenJLPT's tags, shared with qinqin's own lessons through the same point) and a lesson shows its
   topics (contract 81). Run `qinqin seed` to install the new packs on an existing server.
+- **Passkeys** (#156): add passkeys in Settings → Account and sign in with your fingerprint, face or device PIN, with no
+  password; a passkey is also the second step after a password and can confirm sensitive changes (access tokens,
+  removing passkeys, deleting the account). Bound to the server's public address: set `QINQIN_PUBLIC_URL` (new) or the
+  public address in Admin → Email, HTTPS with a domain name. An administrator's two-step reset removes them. Not yet in
+  the Android app. Migration 073, contract 85.
+
+- **Watch out on grammar lessons** (#375): a grammar lesson lists your own journal corrections on that point — what
+  you wrote, the correction and a link to the entry — when a reviewed entry has a grammar mistake that adds the
+  lesson's form. Only your own, computed from your current reviews (nothing new is stored); conservative by design.
+  New route `GET /api/journal/watch-out/{pack}/{lesson}` (contract 86).
 
 - **Japanese vertical text (縦書き)** (#150): a Japanese book can be read top to bottom, right to left, as one column
   that scrolls sideways; Display → **Writing direction**, remembered per book. An epub that declares vertical opens
@@ -101,7 +111,7 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   notes and own sentences, inside words too, by kana, romaji or pinyin and in every form of a Japanese verb; results
   open at their place (the reader at the paragraph). Contract 70.
 
-- **Your own themes** (#311, contract 84): Settings → Appearance → Make your own theme. Start from any theme, change its
+- **Your own themes** (#311, contract 88): Settings → Appearance → Make your own theme. Start from any theme, change its
   colours with pickers or hex, see them on a live preview of a card, the reader and its popup, buttons and tags, and
   watch the contrast check: a text colour below 4.5:1 cannot be saved. Your themes stay private to your account (up to
   32), appear under "Your themes" in the theme lists, download as a theme file (import it back) or as a theme pack an

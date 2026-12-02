@@ -12,7 +12,7 @@ export interface AdminUserDto {
 	createdAt: string;
 	lastSeenAt: string | null;
 	/** Which second steps the user has (never a secret); absent from servers before v0.3.0. */
-	mfa?: { totp: boolean; email: boolean };
+	mfa?: { totp: boolean; email: boolean; passkeys?: number };
 	/** The profile picture's path, or null (docs/contracts/auth/avatar.json). */
 	avatarUrl?: string | null;
 }
@@ -43,6 +43,8 @@ export interface DeletionPreview {
 	accessTokens?: number;
 	/** 1 when the account has a profile picture (#189). */
 	avatar?: number;
+	/** Registered passkeys (#156). */
+	passkeys?: number;
 	/** Clips of AI voices (#301). */
 	aiAudio?: number;
 	/** Indexed pieces of the own-content search (#308). */

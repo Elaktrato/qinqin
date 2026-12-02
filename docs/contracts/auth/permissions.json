@@ -20,6 +20,12 @@
 			"owner": "self"
 		},
 		{
+			"pattern": "DELETE /api/account/passkeys/{id}",
+			"access": "user",
+			"token": null,
+			"owner": "object"
+		},
+		{
 			"pattern": "DELETE /api/account/restore/{token}",
 			"access": "user",
 			"token": null,
@@ -240,6 +246,12 @@
 			"access": "public",
 			"token": null,
 			"owner": "ticket"
+		},
+		{
+			"pattern": "GET /api/account/passkeys",
+			"access": "user",
+			"token": null,
+			"owner": "self"
 		},
 		{
 			"pattern": "GET /api/account/restore/safety-export/{ticket}",
@@ -690,6 +702,12 @@
 			"owner": "workspace"
 		},
 		{
+			"pattern": "GET /api/journal/watch-out/{pack}/{lesson}",
+			"access": "user",
+			"token": null,
+			"owner": "workspace"
+		},
+		{
 			"pattern": "GET /api/languages",
 			"access": "public",
 			"token": {
@@ -1050,6 +1068,12 @@
 			"owner": "server"
 		},
 		{
+			"pattern": "PATCH /api/account/passkeys/{id}",
+			"access": "user",
+			"token": null,
+			"owner": "object"
+		},
+		{
 			"pattern": "PATCH /api/admin/settings/auth",
 			"access": "admin",
 			"token": null,
@@ -1142,6 +1166,30 @@
 			"allow": [
 				"mfa_enrollment"
 			],
+			"token": null,
+			"owner": "self"
+		},
+		{
+			"pattern": "POST /api/account/passkeys/confirm/begin",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
+			"pattern": "POST /api/account/passkeys/confirm/finish",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
+			"pattern": "POST /api/account/passkeys/register/begin",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
+			"pattern": "POST /api/account/passkeys/register/finish",
+			"access": "user",
 			"token": null,
 			"owner": "self"
 		},
@@ -1365,6 +1413,18 @@
 			"owner": "server"
 		},
 		{
+			"pattern": "POST /api/auth/login/mfa/passkey/begin",
+			"access": "public",
+			"token": null,
+			"owner": "server"
+		},
+		{
+			"pattern": "POST /api/auth/login/mfa/passkey/finish",
+			"access": "public",
+			"token": null,
+			"owner": "server"
+		},
+		{
 			"pattern": "POST /api/auth/logout",
 			"access": "session",
 			"allow": [
@@ -1373,6 +1433,18 @@
 			],
 			"token": null,
 			"owner": "self"
+		},
+		{
+			"pattern": "POST /api/auth/passkey/begin",
+			"access": "public",
+			"token": null,
+			"owner": "server"
+		},
+		{
+			"pattern": "POST /api/auth/passkey/finish",
+			"access": "public",
+			"token": null,
+			"owner": "server"
 		},
 		{
 			"pattern": "POST /api/auth/register",

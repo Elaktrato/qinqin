@@ -118,6 +118,12 @@ describe('classify: spec table', () => {
 		}
 	});
 
+	it('the watch-out line is never cached offline (#375, decision: bypass; it quotes your own writing, offline it is absent)', () => {
+		expect(routes.some((r) => r.pattern === 'GET /api/journal/watch-out/{pack}/{lesson}' && r.access === 'user')).toBe(true);
+		const url = '/api/journal/watch-out/ja-grammar/n4-you-ni?workspace=3';
+		expect(kind(url), url).toBe('bypass');
+	});
+
 	it('stroke files are a server route now and stay hanzi; the stroke pack list is bypass', () => {
 		expect(routes.some((r) => r.pattern === 'GET /hanzi/{file}' && r.access === 'public')).toBe(true);
 		expect(kind('/hanzi/U597D.json', { auth: false })).toBe('hanzi');

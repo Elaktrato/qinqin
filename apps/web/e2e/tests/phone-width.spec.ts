@@ -732,6 +732,26 @@ test('two grammar packs as one list per level, the topic filter and a lesson\'s 
 	await expect(page.getByText(msg('grammar.tag.invitation'))).toBeVisible();
 });
 
+test('the watch-out line from your own journal corrections fits a 360 px phone, light and dark (#375)', async ({ page, learner }) => {
+	await page.addInitScript((id) => localStorage.setItem('qinqin.workspace', String(id)), learner.workspaces.ja);
+	// The suite installs no grammar pack and its AI is not real: a planted lesson and a planted answer
+	// with an unbreakable long quote and a long entry title.
+	const pack = { packId: 'e2e-watch', name: 'E2E grammar', version: '1', language: 'ja', license: 'CC BY 4.0', attribution: 'qinqin tests', notice: '', levels: [{ id: 'n4', name: 'N4', schemeLevels: [] }] };
+	const lesson = { id: 'tame-ni', level: 'n4', title: '〜ために', summary: 'in order to', pattern: ['V-dictionary + ために'], body: ['ために names a purpose.'], examples: [] };
+	await page.route(/\/api\/grammar\/e2e-watch\/tame-ni$/, (route) => route.fulfill({ json: { pack, lesson, prev: '', next: '', related: [], tags: [] } }));
+	const item = (entryId: string) => ({ entryId, date: '2026-11-30', title: `夏休みの日記${LONG}`, annotationId: 'a1', quote: `日本語を勉強するの${'の'.repeat(80)}`, correction: '日本語を勉強するために' });
+	await page.route(/\/api\/journal\/watch-out\/e2e-watch\/tame-ni\?/, (route) => route.fulfill({ json: { point: 'e2e-watch:tame-ni', items: [item('E1'), item('E2')], more: 4 } }));
+	for (const scheme of ['light', 'dark'] as const) {
+		await page.emulateMedia({ colorScheme: scheme, reducedMotion: 'reduce' });
+		await check(page, '/grammar/e2e-watch/tame-ni');
+		const box = page.getByRole('complementary', { name: msg('grammar.watchOut.title') });
+		await expect(box).toBeVisible();
+		await expect(box.getByRole('link')).toHaveCount(2);
+		await expect(box.getByText(msg('grammar.watchOut.more', { count: 4 }))).toBeVisible();
+		await expectNoSidewaysScroll(page, `/grammar/e2e-watch/tame-ni (${scheme}, watch out)`);
+	}
+});
+
 test('five daily goals fit a 360 px phone: the list on Home, the forms in Settings → Study, the lines in Stats → Week (#162)', async ({ page, learner }) => {
 	const ws = learner.workspaces.zh;
 	await page.addInitScript((id) => localStorage.setItem('qinqin.workspace', String(id)), ws);

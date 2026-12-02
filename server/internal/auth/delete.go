@@ -184,6 +184,11 @@ var userTables = []UserTable{
 		Export: ExportSkip, ExportReason: skipSecurity, Restore: RestoreKeep},
 	{Name: "mfa_recovery_codes", Columns: []string{"user_id"}, Statements: []string{`DELETE FROM mfa_recovery_codes WHERE user_id = ?1`},
 		Export: ExportSkip, ExportReason: skipSecurity, Restore: RestoreKeep},
+	// Passkeys (#156): public keys and their user handle, security data.
+	{Name: "passkeys", Columns: []string{"user_id"}, Statements: []string{`DELETE FROM passkeys WHERE user_id = ?1`},
+		PreviewKey: "passkeys", Count: `SELECT COUNT(*) FROM passkeys WHERE user_id = ?1`, Export: ExportSkip, ExportReason: skipSecurity, Restore: RestoreKeep},
+	{Name: "passkey_handles", Columns: []string{"user_id"}, Statements: []string{`DELETE FROM passkey_handles WHERE user_id = ?1`},
+		Export: ExportSkip, ExportReason: skipSecurity, Restore: RestoreKeep},
 	{Name: "auth_challenges", Columns: []string{"user_id"}, Statements: []string{`DELETE FROM auth_challenges WHERE user_id = ?1`},
 		Export: ExportSkip, ExportReason: skipSecurity, Restore: RestoreKeep},
 }
@@ -247,6 +252,7 @@ type Preview struct {
 	AIAudio              int `json:"aiAudio"`              // the clips of AI voices (#301)
 	TranslationExercises int `json:"translationExercises"` // #307
 	SearchIndex          int `json:"searchIndex"`          // the indexed pieces of search own content (#308)
+	Passkeys             int `json:"passkeys"`             // #156
 	OwnThemes            int `json:"ownThemes"`            // your themes (#311)
 }
 
@@ -263,7 +269,7 @@ func DeletionPreview(ctx context.Context, sqlDB *sql.DB, id int64) (Preview, err
 	fields := map[string]*int{"workspaces": &p.Workspaces, "studyEvents": &p.StudyEvents, "keyedRows": &p.KeyedRows, "cards": &p.Cards,
 		"books": &p.Books, "journalEntries": &p.JournalEntries, "journalConversations": &p.JournalConversations, "journalPhotos": &p.JournalPhotos, "aiKeys": &p.AIKeys, "sessions": &p.Sessions,
 		"overlays": &p.Overlays, "sentences": &p.Sentences, "exampleReports": &p.ExampleReports, "pictureReports": &p.PictureReports, "accessTokens": &p.AccessTokens, "avatar": &p.Avatar, "aiAudio": &p.AIAudio,
-		"translationExercises": &p.TranslationExercises, "searchIndex": &p.SearchIndex, "ownThemes": &p.OwnThemes}
+		"translationExercises": &p.TranslationExercises, "searchIndex": &p.SearchIndex, "passkeys": &p.Passkeys, "ownThemes": &p.OwnThemes}
 	for _, t := range userTables {
 		if t.PreviewKey == "" {
 			continue

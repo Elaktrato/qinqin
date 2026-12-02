@@ -356,6 +356,7 @@ func (s *server) handleAdminResetMFA(w http.ResponseWriter, r *http.Request) {
 		}
 		return
 	}
+	s.ceremonies.dropUser(id) // passkey ceremonies and confirmations in flight die with the reset
 	w.WriteHeader(http.StatusNoContent)
 }
 
@@ -427,5 +428,6 @@ func (s *server) handleAdminDeleteUser(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	s.restores.discardUser(id)
+	s.ceremonies.dropUser(id)
 	w.WriteHeader(http.StatusNoContent)
 }

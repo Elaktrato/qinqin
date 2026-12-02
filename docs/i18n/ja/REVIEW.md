@@ -703,3 +703,40 @@ address."; it now shows when the code for a new address is entered, and to admin
 teacher agents (R1, R2) with both screens described and the glossary. Both: the draft is OK as it is, natural
 です/ます, アカウント per the glossary, no あなた. Applied unchanged:
 「そのメールアドレスはすでにほかのアカウントで使われています。別のアドレスを使ってください。」
+
+## Passkeys (2026-12-01, #156)
+
+The 51 new keys of passkeys (`account.passkeys.*`, `account.mfa.statePasskey`, `auth.signIn.passkey*`,
+`auth.mfa.*Passkey*`, `admin.*.passkeys`, `apiError.passkey*`, `apiError.confirmationInvalid`), read by two
+native-Japanese teacher agents (A, B) with `claude -p --effort high`. Applied (builder's decisions):
+
+- Both agreed: never 「2つ目の手順」 (`intro`: 「2段階認証の確認方法としても使えます」); ブラウザ, not ブラウザー; status
+  lines 〜中… (`adding` 「端末での操作を待機中…」); `limit` without the redundant 最大〜まで; `failed` 「操作に失敗しました。
+  もう一度お試しください。」 (the glossary's binding wording); `recoveryIntro` without これらの; `secondStepNote` keeps
+  「今後は」; `passkeyIntro` 「指紋認証・顔認証・PIN」 (no 「顔認証の入力」); `admin.mfaReset.line.passkeys` without
+  「すべて」 (「1個がすべて」 was wrong for one); `passkeyRejected` with 本人確認 (the OS term).
+- One reviewer, taken: `neverUsed` 「未使用」 (A, a status beside the dates); `cancelled` with が (B); `alreadyHere`
+  「すでに登録されています」 (B, matching `passkeyExists`); `passkeyFailed` 「パスワードでログインしてください」 (B);
+  `originMismatch` 「正規のアドレス」 (A); `passkeyExpired` 「時間切れ」 (B); `passkeyInvalid` 「使用できませんでした …
+  パスワードを入力してください」 (B); `passkeyLimit`, `confirmationInvalid` (B).
+- Not taken: `account.mfa.statePasskey` 「パスキーによる2段階認証が有効です」 (A): the sibling state lines all read
+  「2段階認証は…で有効になっています」; changing one alone would break the set.
+- B noticed that „On this device only" is wrong when the list is read on another device: English is now „On one
+  device only", Japanese 「1台の端末のみ」.
+- Glossary proposal (not yet added): パスキー, 同期されたパスキー, 1台の端末のみ, 未使用, 本人確認, 指紋認証・顔認証・PIN.
+
+## Watch out on grammar lessons (2026-12-01, #375)
+
+The 5 new keys `grammar.watchOut.*` (the box on a grammar lesson with the learner's own journal corrections on the
+point), read by two native-Japanese teacher agents (A, B) with the screen described and the glossary. Applied (builder's
+decisions):
+
+- `title` (both): 「ここに注意」 — 注意 alone reads like a warning sign.
+- `intro` (both drop 文法項目, which is stiff and uses 項目 of dictionary entries): 「日記の添削で、この文法について次の訂正がありました。」
+  (B's sentence; A proposed 「日記に、この文法に関する訂正があります：」).
+- `fix` (both: 「」 around the learner's text, outside the tags, so it does not run into と/に): 「「{quote}」と書いた箇所が
+  「{correction}」に訂正されました。」 — A's 箇所 instead of ところ (which can read as a conjunction).
+- `more` (both: ほかにも; A: name 訂正, since #件 next to 日記 reads as entries): 「日記には、ほかにも訂正が#件あります。」
+- `entry` (both OK): 「{title}（{date}）」.
+- Glossary gap noted by B: no term for "grammar point"; この文法 in prose here (not added to the glossary in this
+  issue).

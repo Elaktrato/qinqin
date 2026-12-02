@@ -35,6 +35,8 @@ export interface AuthOptions {
 	totpAvailable?: boolean;
 	/** Effective: two-step sign-in is required of everyone (false while mail is not set up). */
 	mfaEnforced?: boolean;
+	/** The server has a public HTTPS address to bind passkeys to (#156). */
+	passkeys?: boolean;
 }
 
 /** The public instance switches the sign-in pages need before anyone is signed in. */
@@ -105,6 +107,7 @@ export function accountDeletionPreview(): Promise<SelfDeletionPreview> {
 	return api('/api/account/deletion-preview');
 }
 
-export function deleteAccount(password: string, confirm: string, code?: string): Promise<void> {
-	return api('/api/account', { method: 'DELETE', body: { password, confirm, ...(code ? { code } : {}) } });
+export function deleteAccount(password: string, confirm: string, code?: string, passkeyConfirmation?: string): Promise<void> {
+	const body = passkeyConfirmation ? { confirm, passkeyConfirmation } : { password, confirm, ...(code ? { code } : {}) };
+	return api('/api/account', { method: 'DELETE', body });
 }
