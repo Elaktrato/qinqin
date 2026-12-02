@@ -7,6 +7,7 @@
 	import { t } from '$lib/i18n';
 	import { Button, Chip, Field, Section } from '$lib/ui';
 	import GroupAdminDetail from './GroupAdminDetail.svelte';
+	import PermissionDefaults from './PermissionDefaults.svelte';
 
 	let groups = $state<AdminGroup[]>([]);
 	let loaded = $state(false);
@@ -94,6 +95,8 @@
 			<Button type="submit" variant="primary" disabled={busy || name.trim() === ''}>{t('admin.groups.create.submit')}</Button>
 		</form>
 	</Section>
+
+	<PermissionDefaults />
 {/if}
 
 <style>

@@ -46,6 +46,7 @@
   "group_name_taken": {"status": 409, "meaning": "Another group already has this name (names compare case-folded, #313)."},
   "group_locked": {"status": 409, "meaning": "A member tried to leave a locked group (#313); a group admin unlocks it or removes them."},
   "last_group_admin": {"status": 409, "meaning": "The group's last group admin tried to leave (#313); the server admin names another group admin first."},
+  "permission_denied": {"status": 403, "meaning": "The caller's groups do not allow this (#319, group-permissions/keys.json): a group denies the permission, or no group allows it and the server default is off. The body carries permission (the key). Answered before the body is read on a wholly gated route; anonymous callers still get unauthorized."},
   "self_target": {"status": 409, "meaning": "An administrator tried to disable or delete their own account, or reset their own two-step sign-in, through the admin routes (Settings, Account does these)."},
   "invalid_request": {"status": 422, "meaning": "A well-formed request the server will not do (for example cancelling a forced password change), or a value out of its range (a label too long, an unknown highlight colour); the message names the field."},
   "token_invalid": {"status": 400, "meaning": "A reset link is unknown, expired, already used or belongs to a disabled account (one code and one body for all of them)."},

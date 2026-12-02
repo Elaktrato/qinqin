@@ -33,6 +33,12 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   group and its group admins, never the member list; group admins never see anyone's study data. Every change is in
   the audit log; deleting an account ends its memberships; a personal backup lists your groups for information.
   Groups are the base for the permissions, defaults and classes that follow.
+- **Permissions per group** (#319, Settings → Admin → Groups): per group, allow or deny uploading your own books and
+  texts, AI features with your own key, changing the interface language and changing the theme (the reading and
+  accessibility settings always stay free), with server defaults for everyone else. In several groups, any group's
+  allow is enough unless another group denies; group admins can only turn things off for their group. The server
+  enforces every permission (`403 permission_denied`); the app hides what is not allowed and says why. Every change
+  is audited.
 - **Secrets at rest** (#328): a new page lists where every secret lives and how it is protected
   ([Secrets at rest](../wiki/Admin-secrets.md)). `qinqin secret status` counts the values sealed with
   `QINQIN_SECRET`, `qinqin secret rotate` re-seals all of them under a new secret in one transaction (a wrong old

@@ -441,3 +441,13 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font names stay as they are.
 | locked (leaving) | Austritt gesperrt / den Austritt sperren; in prose „kannst du nicht selbst verlassen“ | never a bare „gesperrt“ (reads as a blocked account) |
 | study data | die Lerndaten | study history stays „Lernverlauf“ |
 | re-authentication prompt | „Bestätige mit deinem Passwort, dass …“ | |
+
+## Permissions per group (#319)
+
+| English | German | Note |
+|---|---|---|
+| permission / permissions | die Berechtigung / die Berechtigungen | |
+| Allow / Deny (options) | Erlauben / Verbieten | quoted exactly as the option labels in running text |
+| server default | der Serverstandard | closed compound |
+| turn off / turn back on (a group admin's narrowing) | ausschalten / wieder einschalten | |
+| your group's settings | die Einstellungen deiner Gruppe | notes start „Die Einstellungen deiner Gruppe erlauben …“ or „… ist durch die Einstellungen deiner Gruppe festgelegt“ |
