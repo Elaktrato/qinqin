@@ -147,7 +147,7 @@ func TestAnnouncementsEndToEnd(t *testing.T) {
 	}
 
 	// Deleting the group deletes the announcement to it only.
-	e.want("DELETE", "/api/admin/groups/"+e.group, e.root, map[string]any{"confirm": "Class 3B", "currentPassword": "secret-pass-root"}, 204)
+	e.want("DELETE", "/api/admin/groups/"+e.group, e.root, map[string]any{"confirm": "Class 3B", "currentPassword": "Secret-pass-1-root"}, 204)
 	if got := e.list(e.root, "/api/admin/announcements"); got.titles() != "Maintenance" {
 		t.Errorf("after the group's deletion: %s", got.titles())
 	}
