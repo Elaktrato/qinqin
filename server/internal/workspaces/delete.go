@@ -66,6 +66,8 @@ func rules() []rule {
 			d.Photos = photos
 			return err
 		}},
+		rule{Rule: Rule{Table: "shared_decks", Keep: "a published deck (#142) outlives the workspace it came from: " +
+			"it is the author's publication, removed when they unpublish it or with their account"}},
 		rule{Rule: Rule{Table: "library_deletions", Keep: "the sync log of deleted library rows: the delete of " +
 			"the books writes their rows here, so a device that pulls every workspace learns that the books, " +
 			"bookmarks and highlights are gone; removed with the user and on a restore"}},

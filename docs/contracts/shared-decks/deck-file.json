@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "rule": "shared-decks/deck-file",
+  "note": "The deck file of a shared deck (#142, README.md \"The deck file\"). Each case is a file as parsed JSON; valid ones give the normalised deck in expect. Go: server/internal/shareddecks/file_test.go; web: apps/web/src/lib/features/flashcards/shared/deckFile.contract.test.ts.",
+  "limits": { "maxWords": 2000, "name": 100, "description": 2000, "level": 40, "author": 100, "written": 100, "reading": 100, "fileBytes": 1048576 },
+  "licences": ["CC-BY-4.0", "CC-BY-SA-4.0", "CC0-1.0"],
+  "cardTypes": ["reverse", "cloze", "listening", "dictation"],
+  "cases": [
+    {
+      "name": "the smallest deck file",
+      "file": { "format": "qinqin-deck", "formatVersion": 1, "sourceId": "0123456789abcdef0123456789abcdef", "version": 1, "name": "Cats", "language": "ja", "licence": "CC-BY-4.0", "author": "ann", "words": [{ "written": "猫" }] },
+      "valid": true,
+      "expect": { "format": "qinqin-deck", "formatVersion": 1, "sourceId": "0123456789abcdef0123456789abcdef", "version": 1, "name": "Cats", "description": "", "language": "ja", "level": "", "licence": "CC-BY-4.0", "author": "ann", "cardTypes": [], "words": [{ "written": "猫", "reading": "" }] }
+    },
+    {
+      "name": "names are trimmed, unknown members and card kinds are left out, a repeated word counts once, card kinds take the kind order",
+      "file": { "format": "qinqin-deck", "formatVersion": 1, "sourceId": "fedcba9876543210fedcba9876543210", "version": 3, "name": "  Animals  ", "description": "Week 1\nand 2", "language": "zh", "level": " HSK 1 ", "licence": "CC-BY-SA-4.0", "author": " Ms Li ", "cardTypes": ["cloze", "hologram", "reverse", "cloze"], "words": [{ "written": "猫", "reading": "māo" }, { "written": " 狗 ", "reading": "gǒu", "meaning": "dog" }, { "written": "猫", "reading": "māo" }, { "written": "猫", "reading": "" }], "generator": "a newer writer" },
+      "valid": true,
+      "expect": { "format": "qinqin-deck", "formatVersion": 1, "sourceId": "fedcba9876543210fedcba9876543210", "version": 3, "name": "Animals", "description": "Week 1\nand 2", "language": "zh", "level": "HSK 1", "licence": "CC-BY-SA-4.0", "author": "Ms Li", "cardTypes": ["reverse", "cloze"], "words": [{ "written": "猫", "reading": "māo" }, { "written": "狗", "reading": "gǒu" }, { "written": "猫", "reading": "" }] }
+    },
+    { "name": "not an object", "file": [1, 2], "valid": false },
+    { "name": "another format", "file": { "format": "anki", "formatVersion": 1, "sourceId": "0123456789abcdef0123456789abcdef", "version": 1, "name": "Cats", "language": "ja", "licence": "CC-BY-4.0", "author": "ann", "words": [{ "written": "猫" }] }, "valid": false },
+    { "name": "a newer format version", "file": { "format": "qinqin-deck", "formatVersion": 2, "sourceId": "0123456789abcdef0123456789abcdef", "version": 1, "name": "Cats", "language": "ja", "licence": "CC-BY-4.0", "author": "ann", "words": [{ "written": "猫" }] }, "valid": false },
+    { "name": "a source id in upper case", "file": { "format": "qinqin-deck", "formatVersion": 1, "sourceId": "0123456789ABCDEF0123456789ABCDEF", "version": 1, "name": "Cats", "language": "ja", "licence": "CC-BY-4.0", "author": "ann", "words": [{ "written": "猫" }] }, "valid": false },
+    { "name": "version 0", "file": { "format": "qinqin-deck", "formatVersion": 1, "sourceId": "0123456789abcdef0123456789abcdef", "version": 0, "name": "Cats", "language": "ja", "licence": "CC-BY-4.0", "author": "ann", "words": [{ "written": "猫" }] }, "valid": false },
+    { "name": "a fractional version", "file": { "format": "qinqin-deck", "formatVersion": 1, "sourceId": "0123456789abcdef0123456789abcdef", "version": 1.5, "name": "Cats", "language": "ja", "licence": "CC-BY-4.0", "author": "ann", "words": [{ "written": "猫" }] }, "valid": false },
+    { "name": "an unknown licence", "file": { "format": "qinqin-deck", "formatVersion": 1, "sourceId": "0123456789abcdef0123456789abcdef", "version": 1, "name": "Cats", "language": "ja", "licence": "all rights reserved", "author": "ann", "words": [{ "written": "猫" }] }, "valid": false },
+    { "name": "no author", "file": { "format": "qinqin-deck", "formatVersion": 1, "sourceId": "0123456789abcdef0123456789abcdef", "version": 1, "name": "Cats", "language": "ja", "licence": "CC-BY-4.0", "words": [{ "written": "猫" }] }, "valid": false },
+    { "name": "a blank name", "file": { "format": "qinqin-deck", "formatVersion": 1, "sourceId": "0123456789abcdef0123456789abcdef", "version": 1, "name": "   ", "language": "ja", "licence": "CC-BY-4.0", "author": "ann", "words": [{ "written": "猫" }] }, "valid": false },
+    { "name": "a control character in the name", "file": { "format": "qinqin-deck", "formatVersion": 1, "sourceId": "0123456789abcdef0123456789abcdef", "version": 1, "name": "Ca\u0007ts", "language": "ja", "licence": "CC-BY-4.0", "author": "ann", "words": [{ "written": "猫" }] }, "valid": false },
+    { "name": "a language that is no language code", "file": { "format": "qinqin-deck", "formatVersion": 1, "sourceId": "0123456789abcdef0123456789abcdef", "version": 1, "name": "Cats", "language": "Japanese!", "licence": "CC-BY-4.0", "author": "ann", "words": [{ "written": "猫" }] }, "valid": false },
+    { "name": "no words", "file": { "format": "qinqin-deck", "formatVersion": 1, "sourceId": "0123456789abcdef0123456789abcdef", "version": 1, "name": "Cats", "language": "ja", "licence": "CC-BY-4.0", "author": "ann", "words": [] }, "valid": false },
+    { "name": "a blank word", "file": { "format": "qinqin-deck", "formatVersion": 1, "sourceId": "0123456789abcdef0123456789abcdef", "version": 1, "name": "Cats", "language": "ja", "licence": "CC-BY-4.0", "author": "ann", "words": [{ "written": " " }] }, "valid": false },
+    { "name": "a word that is not a string", "file": { "format": "qinqin-deck", "formatVersion": 1, "sourceId": "0123456789abcdef0123456789abcdef", "version": 1, "name": "Cats", "language": "ja", "licence": "CC-BY-4.0", "author": "ann", "words": [{ "written": 7 }] }, "valid": false },
+    { "name": "card kinds that are not a list", "file": { "format": "qinqin-deck", "formatVersion": 1, "sourceId": "0123456789abcdef0123456789abcdef", "version": 1, "name": "Cats", "language": "ja", "licence": "CC-BY-4.0", "author": "ann", "cardTypes": "reverse", "words": [{ "written": "猫" }] }, "valid": false }
+  ]
+}
