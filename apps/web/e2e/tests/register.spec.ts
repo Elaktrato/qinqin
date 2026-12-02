@@ -21,3 +21,35 @@ test('with registration open, a newcomer creates an account and lands on Home', 
 	const { users } = await admin.get<{ users: { username: string }[] }>('/api/admin/users');
 	expect(users.map((u) => u.username)).toContain(username);
 });
+
+test('with approval required, a sign-up waits, cannot sign in, and signs in once approved (#321)', async ({ page, admin }) => {
+	await admin.call('PATCH', '/api/admin/settings/auth', { registration: 'approval', currentPassword: ADMIN.password });
+	const username = `waiting-${randomBytes(4).toString('hex')}`;
+	const password = `e2e-${randomBytes(8).toString('hex')}-Pw!`;
+
+	await page.goto('/register');
+	await expect(page.getByText('An administrator approves new accounts.', { exact: false })).toBeVisible();
+	await page.getByLabel('Username').fill(username);
+	await page.getByLabel('Password', { exact: true }).fill(password);
+	await page.getByRole('button', { name: 'Create account' }).click();
+	await expect(page.getByRole('heading', { level: 1, name: 'Waiting for approval' })).toBeVisible();
+
+	// No account yet: the admin's user list does not have it, and sign-in says it waits.
+	const { users } = await admin.get<{ users: { username: string }[] }>('/api/admin/users');
+	expect(users.map((u) => u.username)).not.toContain(username);
+	await page.goto('/login');
+	await page.getByLabel('Username').fill(username);
+	await page.getByLabel('Password', { exact: true }).fill(password);
+	await page.getByRole('button', { name: 'Sign in' }).click();
+	await expect(page.getByRole('alert')).toContainText("waiting for an administrator's approval");
+
+	const { requests } = await admin.get<{ requests: { id: number; username: string }[] }>('/api/admin/registrations');
+	const mine = requests.find((r) => r.username === username);
+	expect(mine).toBeTruthy();
+	await admin.post(`/api/admin/registrations/${mine!.id}/approve`, { groupIds: [] });
+
+	await page.getByRole('button', { name: 'Sign in' }).click();
+	await expect(page).toHaveURL(/\/$/);
+	await expect(page.getByRole('navigation', { name: 'Main' })).toBeVisible();
+	await admin.call('PATCH', '/api/admin/settings/auth', { registration: 'closed' });
+});

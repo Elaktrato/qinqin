@@ -27,7 +27,7 @@ test.describe.configure({ timeout: 120_000 });
 /** The learner's Settings tabs (lib/settings/tabs.ts; Data and Admin are the administrator's). */
 const LEARNER_TABS = ['workspaces', 'layout', 'appearance', 'study', 'keyboard', 'features', 'notifications', 'ai', 'account'];
 /** The Admin tab's sections (ADMIN_SECTIONS in lib/settings/tabs.ts). */
-const ADMIN_SECTIONS = ['users', 'groups', 'invites', 'email', 'security', 'backup', 'storage', 'updates'];
+const ADMIN_SECTIONS = ['users', 'groups', 'invites', 'signups', 'email', 'security', 'backup', 'storage', 'updates'];
 
 /** A run of 120 characters with no break opportunity. */
 const LONG = 'x'.repeat(120);
@@ -561,6 +561,36 @@ test('the group pages fit a 360 px phone: a long name and description (#313)', a
 	await admin.call('PUT', `/api/admin/groups/${group.id}/members/${me.id}`, { role: 'groupAdmin', currentPassword: ADMIN.password });
 	await check(page, '/groups');
 	await check(page, `/groups/${group.id}`);
+});
+
+test('the Sign-ups section and its approve dialog fit a 360 px phone: a long name, address and group (#321)', async ({ page, admin }) => {
+	const groupName = `${'g'.repeat(70)}${Date.now().toString(36)}`.slice(0, 80);
+	const { group } = await admin.post<{ group: { id: number } }>('/api/admin/groups', { name: groupName, description: '' });
+	const username = 'u'.repeat(32);
+	// The queue answer is stubbed: real sign-ups from one address are throttled to 3 an hour.
+	await page.route('**/api/admin/registrations', (route) =>
+		route.fulfill({
+			json: {
+				requests: [
+					{
+						id: 1,
+						username,
+						email: `${'e'.repeat(60)}@${'d'.repeat(60)}.example.org`,
+						createdAt: '2026-12-02T12:00:00Z',
+						expiresAt: '2027-01-01T12:00:00Z',
+						group: { id: group.id, name: groupName }
+					}
+				],
+				max: 200
+			}
+		})
+	);
+	await check(page, '/settings?tab=admin&section=signups');
+	await page.getByRole('button', { name: msg('admin.signups.approveNamed', { username }) }).click();
+	await expect(page.getByRole('dialog')).toBeVisible();
+	await expectNoSidewaysScroll(page, 'Sign-ups → Approve');
+	await page.getByRole('button', { name: msg('common.action.cancel') }).click();
+	await admin.call('DELETE', `/api/admin/groups/${group.id}`, { confirm: groupName, currentPassword: ADMIN.password });
 });
 
 test('a planted overflow fails the guard', async ({ page }) => {

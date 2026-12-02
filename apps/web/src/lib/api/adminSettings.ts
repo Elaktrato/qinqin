@@ -1,7 +1,8 @@
 import { api } from './client';
 import type { Reauth } from '$lib/admin/reauth';
 
-export type Registration = 'closed' | 'invite' | 'open';
+/** approval (#321): anyone may ask for an account; an administrator approves it first. */
+export type Registration = 'closed' | 'invite' | 'approval' | 'open';
 export type EmailPolicy = 'off' | 'optional' | 'required';
 
 export interface AuthSettings {
@@ -59,7 +60,8 @@ export async function listInvites(): Promise<InviteDto[]> {
 
 export function createInvite(body: {
 	maxUses: number;
-	expiresInDays: number | null;
+	/** 1-90: every invite expires (#321). */
+	expiresInDays: number;
 	note: string;
 }): Promise<{ invite: InviteDto; token: string; path: string }> {
 	return api('/api/admin/invites', { method: 'POST', body });

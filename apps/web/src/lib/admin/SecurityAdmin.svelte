@@ -55,6 +55,7 @@
 	const REGISTRATION_SAVED: Record<Registration, MessageKey> = {
 		closed: 'admin.security.saved.registration.closed',
 		invite: 'admin.security.saved.registration.invite',
+		approval: 'admin.security.saved.registration.approval',
 		open: 'admin.security.saved.registration.open'
 	};
 	const EMAIL_SAVED: Record<EmailPolicy, MessageKey> = {

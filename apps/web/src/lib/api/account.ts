@@ -26,7 +26,8 @@ export function revokeSessions(scope: 'others' | 'all'): Promise<{ revoked: numb
 }
 
 export interface AuthOptions {
-	registration: 'closed' | 'invite' | 'open';
+	/** approval (#321): the form is open, the account waits for an administrator. */
+	registration: 'closed' | 'invite' | 'approval' | 'open';
 	emailPolicy: 'off' | 'optional' | 'required';
 	passwordReset: boolean;
 	emailCodeLogin: boolean;

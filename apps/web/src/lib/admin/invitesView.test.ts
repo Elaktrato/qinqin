@@ -3,12 +3,12 @@ import type { InviteDto } from '$lib/api/adminSettings';
 import { EXPIRY_CHOICES, inviteLink, invitePayload, inviteRows, stateLabel } from './invitesView';
 
 describe('invites view', () => {
-	it('offers 1, 7, 30, 90 days and no expiry', () => {
-		expect(EXPIRY_CHOICES.map((c) => c.days)).toEqual([1, 7, 30, 90, null]);
+	it('offers 1, 7, 30 and 90 days, never "no expiry" (#321)', () => {
+		expect(EXPIRY_CHOICES.map((c) => c.days)).toEqual([1, 7, 30, 90]);
 	});
 	it('builds the payload and clamps the uses', () => {
 		expect(invitePayload(3, 7, '  class  ')).toEqual({ maxUses: 3, expiresInDays: 7, note: 'class' });
-		expect(invitePayload(0, null, '')).toEqual({ maxUses: 1, expiresInDays: null, note: '' });
+		expect(invitePayload(0, 90, '')).toEqual({ maxUses: 1, expiresInDays: 90, note: '' });
 		expect(invitePayload(500, 30, '')).toMatchObject({ maxUses: 100 });
 		expect(invitePayload(Number.NaN, 1, '')).toMatchObject({ maxUses: 1 });
 	});
