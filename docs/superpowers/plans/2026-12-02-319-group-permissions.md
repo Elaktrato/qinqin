@@ -156,6 +156,52 @@ text.
 - On a phone and in a browser with several test accounts: a server admin denies AI for a group, a group admin
   narrows uploads, a member in two groups sees the combined result; the hidden controls; the Android shell.
 
+## Rulings added while building
+
+- Ruling: making and importing one's own themes (#311, merged meanwhile) is gated by `changeTheme`; listing,
+  exporting and deleting them stay free — a personal theme only exists to be chosen; removing one's own data is
+  always allowed — cost if wrong: none.
+- Ruling: `perm_key` is listed in #328's secret inventory as not a secret — it names a permission — cost: none.
+- Ruling: the web treats every key as allowed until `GET /api/account/permissions` answers (or when it fails) — the
+  server refuses anyway, and offline nothing should disappear — cost if wrong: a control shows briefly and its
+  request answers 403.
+
 ## Execution record
 
-(filled in while building)
+1. `5e573bea` plan.
+2. `7de42f25` `internal/permissions`, migration 081, storage groups, group delete, server backup test. Test-first:
+   `resolve_test.go` and `store_test.go` were written before the package and failed to build, then passed.
+3. `737f10d0` the enforcement helper, `gatedRoutes` and its wrapper, `runAI`/speech, the parts, six routes, probes,
+   fixtures. Not test-first: the walk (`permissions_walk_test.go`) and `permissions_internal_test.go` came after the
+   handlers. Checked not vacuous: with the wrapper and the `runAI` check disabled, 21 assertions failed. It also
+   caught SQL in the api package (`TestNoSQLInAPI`) and a direct `authenticate` call (`TestOnlyTheGateAuthenticates`).
+4. `80d06b21` contract 92 (README, `api.json` replayed by `contract_group_permissions_test.go`), changelog, version.
+5. `bed6e25f` `changeTheme` narrowed to the theme choice (`themes.ParseChoice`, replayed against
+   `themes/appearance.json`; written with its test, which passed first run) after reading that the row holds the
+   accessibility settings; the AI status reason `permission_denied`.
+6. `3014f1c8` web: client, rule mirror and views (tested against the contract; written before their tests), session
+   state, Admin → Groups (defaults, a group's permissions), the group admin's narrowing (DOM test), hidden controls
+   (DOM test for the account language), e2e `group-permissions.spec.ts`. `a77ff944` i18n review records and
+   glossaries.
+7. `7309dce4` wiki and NEXT.md. `eed65acb` the server admin's group change in one transaction (test first: it
+   failed to build without `SetGroup`), the walk's workspace on a server without code packs (the test had passed
+   only when another test registered a language first).
+8. `8fc4199d` merged `feature/v0.10.0` at `13064b96` (#313 as contract 91, #311, #328, #309): conflicts in the
+   contract number (92 kept), changelog, NEXT.md and the generated fixtures (regenerated); own-theme routes gated.
+   `b6df404e` the secret inventory row (found by the full Go run).
+
+## i18n
+
+31 keys (`groups.permissions.*`, `apiError.permissionDenied`), reviewed by two native-teacher agents per language
+before the owner's budget decision; the records are in `docs/i18n/{de,ja}/REVIEW.md`, glossary sections added. No
+string was added after the reviews (the merge reused existing keys), so nothing is listed as "not reviewed" for #376.
+
+## Gates (final state, `b6df404e` with the merge)
+
+- Go: `gofmt -l` clean, `go vet ./...` clean, `go test -count=1 -p 2 ./...`: 82 packages ok, one failure: the known
+  environment-only `internal/ai` `TestHostnameResolvingToEmbeddedFormIsRefused`; `internal/atrest` failed on the
+  inventory, fixed in `b6df404e` and passed on its own run.
+- Scripts: `node --test scripts/*.test.mjs` 405 tests, 401 pass, 0 fail, 4 skipped; `gen-api-docs --check` clean;
+  `check-sources` clean; no conflict markers.
+- Web: `npm run check` 0 errors (2,653 files); `npm run build` ok; vitest 952 files, 18,808 passed, 3 skipped;
+  e2e 236 passed, 1 skipped (10.8 min, all projects).
