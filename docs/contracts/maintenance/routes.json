@@ -210,6 +210,10 @@
 			"class": "write"
 		},
 		{
+			"pattern": "DELETE /api/shared-notes/{id}",
+			"class": "write"
+		},
+		{
 			"pattern": "DELETE /api/themes/own/{id}",
 			"class": "write"
 		},
@@ -523,6 +527,10 @@
 		},
 		{
 			"pattern": "GET /api/entries/{id}/origin",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/entries/{id}/shared-notes",
 			"class": "read"
 		},
 		{
@@ -1286,6 +1294,10 @@
 			"class": "write"
 		},
 		{
+			"pattern": "POST /api/entries/{id}/shared-notes",
+			"class": "write"
+		},
+		{
 			"pattern": "POST /api/events/batch",
 			"class": "write"
 		},
@@ -1647,6 +1659,14 @@
 		},
 		{
 			"pattern": "PUT /api/rows/{key}",
+			"class": "write"
+		},
+		{
+			"pattern": "PUT /api/shared-notes/{id}",
+			"class": "write"
+		},
+		{
+			"pattern": "PUT /api/shared-notes/{id}/vote",
 			"class": "write"
 		},
 		{
