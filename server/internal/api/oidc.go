@@ -511,7 +511,7 @@ func (s *server) handleOIDCComplete(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	invalid := func() {
-		writeError(w, http.StatusUnauthorized, "oidc_handoff_invalid", "This sign-in has expired or was started elsewhere. Start again.")
+		writeError(w, http.StatusConflict, "oidc_handoff_invalid", "This sign-in has expired or was started elsewhere. Start again.")
 	}
 	h, ok := s.oidcFlows.take(s.now(), oidcKindHandoff, req.Handoff)
 	if !ok || req.Binding == "" || subtle.ConstantTimeCompare([]byte(hashBinding(req.Binding)), []byte(h.binding)) != 1 {

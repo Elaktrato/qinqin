@@ -20,7 +20,7 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   only for a provider trusted for two-step sign-in); `POST /api/account/password` takes `providerConfirmation`,
   `passkeyConfirmation` and `code` to set an account's first password. `admin-reauth.json` gains `oidcProvider`.
 - **Errors:** new `oidc_unavailable`, `oidc_already_linked`, `oidc_subject_taken`, `provider_account_exists`,
-  `last_sign_in_method`, `provider_slug_taken`, `provider_has_links` (409), `oidc_handoff_invalid` (401),
+  `last_sign_in_method`, `provider_slug_taken`, `provider_has_links`, `oidc_handoff_invalid` (409),
   `oidc_not_linked`, `oidc_wrong_account`, `password_not_set` (403), `invalid_provider`,
   `provider_discovery_failed` (422), `provider_unavailable` (502).
 - **Deletion preview:** new count `linkedAccounts`. **Audit:** `oidc_provider_created`, `oidc_provider_updated`,

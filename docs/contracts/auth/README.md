@@ -300,7 +300,7 @@ credentials -> [mfa] -> [password change] -> [enrolment] -> full.
   `/settings?tab=account` (link, confirm) or to `qinqin://oidc` (`return: "app"`), with `#oidc=<handoff>` or
   `#oidc-error=<code>` in the fragment (`flow_expired`, `cancelled`, `provider_error`, `token_invalid`, `busy`).
   Clear the fragment, then `POST /api/auth/oidc/complete {handoff, binding, deviceName?}`. A flow lives 10 minutes, a
-  handoff 2; each is used once; a wrong binding spends the handoff (401 `oidc_handoff_invalid`).
+  handoff 2; each is used once; a wrong binding spends the handoff (409 `oidc_handoff_invalid`, never 401: a signed-in client keeps its session).
 - **Checks** (server): discovery and keys over HTTPS only (http only for a loopback issuer), the discovered issuer
   equal to the configured one, `iss`, `aud` (and `azp` with several audiences), `exp`, the signature, the `nonce`; a
   confirmation also asks `prompt=login`, `max_age=0` and needs a fresh `auth_time`. No provider token is stored.

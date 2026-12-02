@@ -629,10 +629,10 @@ func TestOIDCReplaysAreRefused(t *testing.T) {
 	}
 	// Without the binding secret (another browser, a stolen fragment) the
 	// handoff is useless, and it is gone afterwards.
-	if r, out := e.complete(t, "", handoff, "a-guess"); r.StatusCode != 401 || out["error"] != "oidc_handoff_invalid" {
+	if r, out := e.complete(t, "", handoff, "a-guess"); r.StatusCode != 409 || out["error"] != "oidc_handoff_invalid" {
 		t.Fatalf("wrong binding = %d %v", r.StatusCode, out)
 	}
-	if r, _ := e.complete(t, "", handoff, s.Binding); r.StatusCode != 401 {
+	if r, _ := e.complete(t, "", handoff, s.Binding); r.StatusCode != 409 {
 		t.Fatalf("a handoff after a wrong binding = %d", r.StatusCode)
 	}
 	// A good completion works once.
@@ -641,7 +641,7 @@ func TestOIDCReplaysAreRefused(t *testing.T) {
 	if r, _ := e.complete(t, "", frag.Get("oidc"), s.Binding); r.StatusCode != 200 {
 		t.Fatalf("complete = %d", r.StatusCode)
 	}
-	if r, _ := e.complete(t, "", frag.Get("oidc"), s.Binding); r.StatusCode != 401 {
+	if r, _ := e.complete(t, "", frag.Get("oidc"), s.Binding); r.StatusCode != 409 {
 		t.Fatalf("replayed handoff = %d", r.StatusCode)
 	}
 }
@@ -709,14 +709,16 @@ func TestOIDCLinkAndConfirmAreBoundToTheirSessionAndAccount(t *testing.T) {
 	// session or another user, even with the binding.
 	s := e.start(t, "/api/account/oidc/kc/link", alice, map[string]any{"password": "secret-pass-alice"})
 	_, frag := e.run(t, s, sub("alice-kc"), idpTweak{})
-	if r, _ := e.complete(t, bob, frag.Get("oidc"), s.Binding); r.StatusCode != 401 {
+	if r, _ := e.complete(t, bob, frag.Get("oidc"), s.Binding); r.StatusCode != 409 {
 		t.Fatalf("bob finishing alice's link = %d", r.StatusCode)
 	}
 	s = e.start(t, "/api/account/oidc/kc/link", alice, map[string]any{"password": "secret-pass-alice"})
 	_, frag = e.run(t, s, sub("alice-kc"), idpTweak{})
-	if r, _ := e.complete(t, alice2, frag.Get("oidc"), s.Binding); r.StatusCode != 401 {
+	if r, _ := e.complete(t, alice2, frag.Get("oidc"), s.Binding); r.StatusCode != 409 {
 		t.Fatalf("another session finishing the link = %d", r.StatusCode)
 	}
+	s = e.start(t, "/api/account/oidc/kc/link", alice, map[string]any{"password": "secret-pass-alice"})
+	_, frag = e.run(t, s, sub("alice-kc"), idpTweak{})
 	if r, _ := e.complete(t, "", frag.Get("oidc"), s.Binding); r.StatusCode != 401 {
 		t.Fatalf("anonymous finishing the link = %d", r.StatusCode)
 	}
