@@ -106,8 +106,25 @@ in the library, a group highlights panel in the reader, the `shareTexts` label. 
 
 ## i18n: not reviewed
 
-(filled in with task 5)
+All 32 new keys in en/de/ja/notes.json (de and ja written by the builder, checked against the glossaries:
+Markierung/ハイライト for highlights, Lesezeichen/しおり, Gruppe/グループ; not reviewed by a native speaker); changed: none.
+
+`admin.delete.preview.libraryShares`, `groups.permissions.key.shareTexts.hint`, `groups.permissions.key.shareTexts.label`, `reader.groupHighlights.jump`, `reader.groupHighlights.none`, `reader.groupHighlights.show`, `reader.groupHighlights.title`, `reader.share.button`, `reader.share.buttonNamed`, `reader.share.close`, `reader.share.copyright`, `reader.share.groups`, `reader.share.highlights`, `reader.share.hint`, `reader.share.noGroups`, `reader.share.save`, `reader.share.saved`, `reader.share.stop`, `reader.share.stopped`, `reader.share.title`, `reader.shared.by`, `reader.shared.errorAction`, `reader.shared.errorLoad`, `reader.shared.heading`, `reader.shared.intro`, `reader.shared.none`, `reader.shared.read`, `reader.shared.readNamed`, `reader.shared.remove`, `reader.shared.removed`, `reader.shared.report`, `reader.source.shared`
 
 ## Execution record
 
-(filled in as the tasks land)
+- Task 1 (plan) — e29acb7d.
+- Task 2 (libraryshare store, the library's content redirect, migration 095, delete rules, preview, `shareTexts`
+  promoted, content kind `book`, search index and read-next skip copies) — e39c14b4. The store tests were written
+  first but were red only at compile time (the package did not exist); they passed at the first run. The search
+  index test was red first (a linked copy stayed queued), then green. The read-next skip has no test of its own.
+  The full run of the touched packages caught: the migration 023 index tests (an index on `library_books` was
+  dropped from 095), the workspace delete's child-table seeds and the export/restore decision for `library_shares`.
+- Task 3 (API routes, social guard, block probes, matrix probes, maintenance classes, fixtures) — bfb79ca6. The
+  handler tests were written before the handlers but first run after them (green at once); `TestNoSQLInAPI` moved
+  one lookup into the store.
+- Task 4 (contract 109, Go and web decoding) — 8fca77b5.
+- Task 5 (web: share panel, Shared with you, group highlights, labels, e2e spec) — 49b413b1. The components were
+  checked with jsdom tests written after them. Nothing was seen in a browser; `library-sharing.spec.ts` was not run
+  locally (owner rule), CI runs it. The library and reader paths are already in `phone-width.spec.ts`; no new page.
+- Task 6 (wiki `Shared-library.md`, Reader and sidebar links, NEXT.md, this record) — the commit after 49b413b1.

@@ -41,6 +41,12 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   dismisses or replies to each (accepting never edits the entry). Photos are never shared. New activity shows in the
   app and, for the first unseen notice, by push or email through the reminder channels. The new **Journal sharing**
   permission (`shareJournal`) switches it off per group or by default. Migration 094.
+- **Shared library** (#322, the library's **Share** and **Shared with you**): share a book or text with your groups;
+  members read it through their own copy with every reader feature, their progress, bookmarks and highlights private,
+  and the text is stored once under the sharer's quota. Group highlights are off by default: the sharer allows them
+  per group and each reader chooses to show their own. The share panel says the sharer is responsible for the right
+  to share; group admins remove a book from their group, and shared books can be reported. The new **Shared
+  library** permission (`shareTexts`) switches it off per group or by default. Migration 095.
 - **Maintenance mode** (#340, Settings → Admin → Maintenance, `qinqin maintenance on|off|status`,
   `QINQIN_MAINTENANCE`): a read-only state with a message for everyone before an update or a restore. Reading and
   studying go on (reviews wait on the device and are sent afterwards), administrators sign in and do the maintenance
