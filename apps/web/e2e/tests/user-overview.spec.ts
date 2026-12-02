@@ -11,6 +11,8 @@ import { msg } from '../support/messages';
 import { addCards } from '../support/study';
 
 test.use({ viewport: PHONE, hasTouch: true, isMobile: true });
+// Room for the wait on the server's one-minute activity cache below.
+test.describe.configure({ timeout: 180_000 });
 
 async function account(server: { url: string }, admin: Api, prefix: string): Promise<{ username: string; id: number; api: Api }> {
 	const username = `${prefix}-${randomBytes(4).toString('hex')}`;
@@ -38,7 +40,6 @@ test('the administrator sees numbers only; a group admin sees the group activity
 
 	// Activity is cached for a minute on the server (another spec on this worker may have just read it): wait until
 	// the review counts.
-	test.setTimeout(180_000);
 	await expect
 		.poll(
 			async () => {

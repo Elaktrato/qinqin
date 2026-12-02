@@ -169,3 +169,17 @@ column names are the API field names and are not translated.
   passed, 1 failed (`utcGuard`, fixed in `6aa81503`; the affected files then passed, the full suite was not run
   again); e2e `user-overview.spec.ts`, `groups.spec.ts` and `phone-width.spec.ts` in all three projects: 81 passed.
   The full e2e suite was not run (the shared web lock was busy for over an hour with six parallel builders).
+
+## Merge of `feature/v0.10.0` at `08a2e4a7` (#316, #320) and gates
+
+`451e737b` merge, both sides kept: Admin sections users, overview, groups, announcements, …; the contracts index,
+read order, CHANGELOG (#315 and #320), notes and Settings tour; contract 98 kept (orchestrator renumbers);
+permissions.json, the routes fixture and API-Routes.md regenerated; this branch's tests use #316's test password.
+#316's "password change pending" is `mustChangePassword`, already in the row, the chip and the CSV.
+
+Full gates on `451e737b`, in sequence: Go gofmt and vet clean, 84 packages ok, one failure (the known no-IPv6
+`TestHostnameResolvingToEmbeddedFormIsRefused`); scripts 406 tests, 402 pass, 0 fail, 4 skipped; `gen-api-docs
+--check`, `check-sources` clean, no conflict markers; `npm run check` 0 errors (2,694 files); build ok; full vitest
+964 files, 18,964 passed, 3 skipped, 0 failed; full e2e 240 passed, 1 skipped, 1 failed:
+`conventions.spec.ts` "no spec waits a fixed time" matched `test.setTimeout` in `user-overview.spec.ts`. Fixed by
+`test.describe.configure({ timeout })`; `conventions.spec.ts` and `user-overview.spec.ts` rerun after the fix.
