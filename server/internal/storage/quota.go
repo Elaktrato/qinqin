@@ -311,6 +311,19 @@ func QuotaUsed(files map[string]Usage) map[string]int64 {
 	return out
 }
 
+// CatDictionaries is the account storage line of a user's group and
+// personal dictionaries (#318): counted in the total only.
+const CatDictionaries = "dictionaries"
+
+// DictionaryBytes is the size of the group and personal dictionaries a
+// user installed (#318): they count towards that user's total.
+func DictionaryBytes(ctx context.Context, db *sql.DB, userID int64) (int64, error) {
+	var n int64
+	err := db.QueryRowContext(ctx, `SELECT IFNULL(SUM(bytes), 0) FROM dictionaries
+		WHERE installed_by = ? AND scope <> 'server' AND deleted_at IS NULL`, userID).Scan(&n)
+	return n, err
+}
+
 // QuotaExceeded is a refused upload: the key whose limit it passes.
 type QuotaExceeded struct {
 	Category string // a QuotaKeys key
@@ -336,6 +349,11 @@ func CheckQuota(ctx context.Context, db *sql.DB, dataDir string, userID int64, c
 		return nil // no quota: nothing measured
 	}
 	used := QuotaUsed(UserFiles(dataDir, userID))
+	dicts, err := DictionaryBytes(ctx, db, userID)
+	if err != nil {
+		return err
+	}
+	used[QuotaTotal] += dicts
 	if replace {
 		used[QuotaTotal] -= used[category]
 		used[category] = 0

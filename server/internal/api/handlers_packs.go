@@ -50,6 +50,10 @@ func (s *server) handleUninstallPack(w http.ResponseWriter, r *http.Request) {
 	if u := s.requireAdmin(w, r); u == nil {
 		return
 	}
+	if scopedPackID(r.PathValue("packId")) {
+		writeError(w, http.StatusNotFound, "not_found", "Pack not found.") // #318: a group or personal pack is its owner's
+		return
+	}
 	s.packMu.Lock()
 	defer s.packMu.Unlock()
 	err := packs.Uninstall(r.Context(), s.db, r.PathValue("type"), r.PathValue("packId"),

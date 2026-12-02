@@ -42,6 +42,7 @@
 	import StudySettings from '$lib/settings/StudySettings.svelte';
 	import LanguageManager from '$lib/settings/LanguageManager.svelte';
 	import PackManager from '$lib/settings/PackManager.svelte';
+	import ScopedDictionaries from '$lib/settings/ScopedDictionaries.svelte';
 	import FeatureSettings from '$lib/settings/FeatureSettings.svelte';
 	import {
 		RENAMED_TABS,
@@ -383,9 +384,11 @@
 				{#if activeTab === 'privacy'}<BlockedPeople />{/if}
 			</div>
 
-			{#if admin}
-				<div class="group" hidden={activeTab !== 'data'}>
-					<h2>{t('settings.data.title')}</h2>
+			<div class="group" hidden={activeTab !== 'data'}>
+				<h2>{t('settings.data.title')}</h2>
+				<!-- Mounted only while open: the list loads when the person looks at it (#318). -->
+				{#if activeTab === 'data'}<ScopedDictionaries canAdd={session.permissions.can('importDictionaries')} />{/if}
+				{#if admin}
 					<PackManager
 						onchange={() => {
 							languagesKey += 1;
@@ -393,7 +396,9 @@
 						}}
 					/>
 					<LanguageManager refreshKey={languagesKey} />
-				</div>
+				{/if}
+			</div>
+			{#if admin}
 				<div class="group" hidden={activeTab !== 'admin'}>
 					<h2>{t('settings.adminPanel.title')}</h2>
 					{#if activeTab === 'admin'}<AdminSettings />{/if}

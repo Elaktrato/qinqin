@@ -36,15 +36,22 @@ type dictionaryBody struct {
 	// Local: the server's own copy of a user's Yomitan file (#299); the
 	// Sources page says so.
 	Local bool `json:"local"`
+	// Scope (#318): server, group or personal; a group dictionary also
+	// names its group.
+	Scope     string `json:"scope"`
+	GroupID   int64  `json:"groupId,omitempty"`
+	GroupName string `json:"groupName,omitempty"`
 }
 
 func toDictionaryBody(d dict.Installed) dictionaryBody {
 	return dictionaryBody{ID: d.ID, Name: d.Name, Version: d.Version, License: d.License, Attribution: d.Attribution,
-		Notice: d.Notice, PackID: d.PackID, Language: d.Language, Local: d.Local}
+		Notice: d.Notice, PackID: d.PackID, Language: d.Language, Local: d.Local, Scope: d.Scope, GroupID: d.GroupID,
+		GroupName: d.GroupName}
 }
 
 // handleListDictionaries serves GET /api/dictionaries with every
-// installed dictionary, in install order.
+// installed dictionary the caller may see (#318: the server's, their own
+// and their groups'), in install order.
 func (s *server) handleListDictionaries(w http.ResponseWriter, r *http.Request) {
 	installed, err := dict.List(r.Context(), s.db)
 	if err != nil {
@@ -167,6 +174,11 @@ func (s *server) handleUninstallDictionary(w http.ResponseWriter, r *http.Reques
 	packID, err := dict.PackOf(r.Context(), s.db, id)
 	if err != nil {
 		writeInternal(w, r)
+		return
+	}
+	if scopedPackID(packID) {
+		// A group or personal dictionary is its owner's (#318): not found here.
+		writeError(w, http.StatusNotFound, "not_found", "Dictionary not found.")
 		return
 	}
 	if err := packs.Uninstall(r.Context(), s.db, pack.TypeDictionary, packID, packs.WithOnChange(s.packChanged)); err != nil {

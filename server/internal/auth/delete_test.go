@@ -74,8 +74,10 @@ var seedSQL = map[string][]string{
 	// #313: a group per seeded user (a group is server data and stays), and the membership.
 	// #341: the durable last activity (a session's trigger may have written it
 	// already) and the inactive account policy's state.
-	"account_activity":    {`INSERT INTO account_activity (user_id, last_active_at) VALUES (?1, 't') ON CONFLICT (user_id) DO NOTHING`},
-	"inactivity_marks":    {`INSERT INTO inactivity_marks (user_id, exempt, warned_at) VALUES (?1, 1, 't')`},
+	"account_activity": {`INSERT INTO account_activity (user_id, last_active_at) VALUES (?1, 't') ON CONFLICT (user_id) DO NOTHING`},
+	"inactivity_marks": {`INSERT INTO inactivity_marks (user_id, exempt, warned_at) VALUES (?1, 1, 't')`},
+	"dictionaries": {`INSERT INTO dictionaries (pack_id, name, version, license, attribution, updated_at, scope, owner_user_id, installed_by, local)
+		VALUES ('~u' || ?1 || '.seed', 'd', '1', 'CC0', 'a', 't', 'personal', ?1, ?1, 1)`},
 	"user_storage_quotas": {`INSERT INTO user_storage_quotas (user_id, total_bytes, updated_at) VALUES (?1, 100, 't')`},
 	// #320: an announcement the user wrote (kept, author cleared) and the
 	// user's dismissal of it (removed).
@@ -93,7 +95,7 @@ var seedSQL = map[string][]string{
 
 // refColumns are the columns that point at a user; a table with one of
 // them must be in the deletion or the kept registry.
-var refColumns = []string{"user_id", "created_by", "updated_by", "actor_id", "target_id", "workspace_id"}
+var refColumns = []string{"user_id", "created_by", "updated_by", "actor_id", "target_id", "workspace_id", "owner_user_id", "installed_by"}
 
 func TestSchemaGuardEveryUserTableIsListed(t *testing.T) {
 	sqlDB, _ := usersFixture(t)
@@ -177,8 +179,11 @@ func seedUser(t *testing.T, sqlDB *sql.DB, id int64) {
 func countFor(t *testing.T, sqlDB *sql.DB, table string, id int64) int {
 	t.Helper()
 	col := "user_id"
-	if table == "invites" {
+	switch table {
+	case "invites":
 		col = "created_by"
+	case "dictionaries":
+		col = "owner_user_id"
 	}
 	var n int
 	if err := sqlDB.QueryRow(`SELECT COUNT(*) FROM `+table+` WHERE `+col+` = ?`, id).Scan(&n); err != nil {
@@ -208,7 +213,7 @@ func TestDeleteUserRemovesEverythingPersonal(t *testing.T) {
 	sqlDB.Exec(`UPDATE auth_settings SET updated_by = ?`, a)
 
 	prev, err := auth.DeletionPreview(ctx, sqlDB, a)
-	want := auth.Preview{Workspaces: 1, StudyEvents: 1, KeyedRows: 1, Cards: 1, Books: 1, JournalEntries: 1, JournalConversations: 1, JournalPhotos: 1, AIKeys: 1, Sessions: 1, Overlays: 1, Sentences: 1, ExampleReports: 1, PictureReports: 1, AccessTokens: 1, Avatar: 1, AIAudio: 1, TranslationExercises: 1, SearchIndex: 1, Passkeys: 1, LinkedAccounts: 1, OwnThemes: 1, Groups: 1, Blocks: 1, Warnings: 1}
+	want := auth.Preview{Workspaces: 1, StudyEvents: 1, KeyedRows: 1, Cards: 1, Books: 1, JournalEntries: 1, JournalConversations: 1, JournalPhotos: 1, AIKeys: 1, Sessions: 1, Overlays: 1, Sentences: 1, ExampleReports: 1, PictureReports: 1, AccessTokens: 1, Avatar: 1, AIAudio: 1, TranslationExercises: 1, SearchIndex: 1, Passkeys: 1, LinkedAccounts: 1, OwnThemes: 1, Groups: 1, Blocks: 1, Warnings: 1, Dictionaries: 1}
 	if err != nil || prev != want {
 		t.Fatalf("preview = %+v (%v), want %+v", prev, err, want)
 	}

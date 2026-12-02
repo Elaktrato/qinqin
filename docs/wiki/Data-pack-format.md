@@ -88,6 +88,17 @@ attribution and says so, it is never in a data package (offline lookups do not h
 (cards keep references only), never shown to visitors who are not signed in, and its pictures are served to signed-in
 users only. For `qinqin seed`, put a `manifest.json` with `"format": "yomitan"` next to the zip (the fields above).
 
+### For everyone, for a group or just for yourself (#318)
+
+A Yomitan dictionary can also be added **for yourself** (Settings → Data → My dictionaries, if your groups allow
+"Add own dictionaries") or **for a group** (the group page, by its group admins). Such a dictionary is seen only by
+you, or by the group's members: in lookups, search and on entry pages, where its meanings carry a "Personal
+dictionary" or "Group dictionary" label. Nobody else sees it — administrators included, who see only its name, owner
+and size under Settings → Admin → Storage. It is never reviewed for redistribution (it is never redistributed), never
+in a data package (offline lookups do not have it yet), and its file size counts towards the storage of whoever
+added it. Removing it, deleting the account or deleting the group removes it with everything it added. Only plain
+Yomitan zips can be added this way; other dictionary formats are installed for everyone by an administrator.
+
 ## A frequency pack, for example
 
 A frequency list orders lookup results and shows as a chip in the popup ([Dictionary data model](Dictionary-data-model#frequency-data)). A local one looks like this:

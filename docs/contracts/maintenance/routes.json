@@ -10,6 +10,10 @@
 			"class": "write"
 		},
 		{
+			"pattern": "DELETE /api/account/dictionaries/{id}",
+			"class": "write"
+		},
+		{
 			"pattern": "DELETE /api/account/mfa/totp",
 			"class": "write"
 		},
@@ -130,6 +134,10 @@
 			"class": "write"
 		},
 		{
+			"pattern": "DELETE /api/groups/{id}/dictionaries/{dictId}",
+			"class": "write"
+		},
+		{
 			"pattern": "DELETE /api/groups/{id}/invites/{inviteId}",
 			"class": "write"
 		},
@@ -194,6 +202,10 @@
 			"class": "read"
 		},
 		{
+			"pattern": "GET /api/account/dictionaries",
+			"class": "read"
+		},
+		{
 			"pattern": "GET /api/account/export/{ticket}",
 			"class": "read"
 		},
@@ -243,6 +255,10 @@
 		},
 		{
 			"pattern": "GET /api/admin/defaults",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/admin/dictionaries/scoped",
 			"class": "read"
 		},
 		{
@@ -523,6 +539,10 @@
 		},
 		{
 			"pattern": "GET /api/groups/{id}/defaults",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/groups/{id}/dictionaries",
 			"class": "read"
 		},
 		{
@@ -851,6 +871,10 @@
 		},
 		{
 			"pattern": "POST /api/account/default-decks/done",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/account/dictionaries",
 			"class": "write"
 		},
 		{
@@ -1215,6 +1239,10 @@
 		},
 		{
 			"pattern": "POST /api/groups/{id}/defaults/apply",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/groups/{id}/dictionaries",
 			"class": "write"
 		},
 		{

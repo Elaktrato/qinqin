@@ -87,10 +87,8 @@ func (s Store) HomophoneCandidates(ctx context.Context, e Entry) ([]HomophoneCan
 		}
 	}
 	// A caller who may not see local packs hears no headword one made.
-	local := ""
-	if pack.LocalHidden(ctx) {
-		local = ` AND e.ext_key NOT LIKE '` + LocalKeyPrefix + `%'`
-	}
+	// A group or personal dictionary's only to its scope (#318).
+	local := pack.LocalEntryCondition(ctx, "e")
 	out := []HomophoneCandidate{}
 	seen := map[int64]bool{}
 	for _, plain := range sortedKeys(plains) {
@@ -100,7 +98,7 @@ func (s Store) HomophoneCandidates(ctx context.Context, e Entry) ([]HomophoneCan
 			CROSS JOIN entries e ON e.id = r.entry_id
 			WHERE r.plain = ? AND r.deleted_at IS NULL
 			  AND e.language = ? AND e.kind = 'word' AND e.deleted_at IS NULL AND e.id <> ?
-			  AND EXISTS (SELECT 1 FROM senses s JOIN dictionaries d ON d.id = s.dictionary_id AND d.deleted_at IS NULL
+			  AND EXISTS (SELECT 1 FROM senses s JOIN dictionaries d ON d.id = s.dictionary_id AND d.deleted_at IS NULL`+pack.LocalCondition(ctx, "d")+`
 				WHERE s.entry_id = e.id AND s.deleted_at IS NULL)`+local+`
 			ORDER BY e.pri DESC, e.id
 			LIMIT ?`,

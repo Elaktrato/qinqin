@@ -5,6 +5,18 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #318 — dictionaries for everyone, a group or one user (contract 104)
+
+- **Scopes** (`yomitan/README.md` "Scopes"): a dictionary is `server`, `group` or `personal`; group and personal
+  ones are local packs seen only by their scope (admins included). `GET /api/dictionaries` answers each with `scope`
+  (and `groupId`, `groupName`); the entry page's sense groups carry `scope` for a group or personal dictionary.
+- **New routes:** `GET|POST /api/account/dictionaries`, `DELETE /api/account/dictionaries/{id}`,
+  `GET|POST /api/groups/{id}/dictionaries`, `DELETE /api/groups/{id}/dictionaries/{dictId}`,
+  `GET /api/admin/dictionaries/scoped` (metadata only).
+- **Permission key `importDictionaries`** shipped (was reserved): gates `POST /api/account/dictionaries`.
+- **Quota:** a group or personal dictionary counts towards its installer's total; `GET /api/account/storage` gains
+  the category `dictionaries`. **Deletion preview:** new count `dictionaries`.
+
 ## #317 — storage quotas, the file browser and orphaned files (contract 103)
 
 - **New fixture `storage/quotas.json`** and README section "Quotas": server, group and user quotas (off by default),

@@ -4,14 +4,24 @@ import type { PermissionDecision, PermissionKey, PermissionValue } from '$lib/ap
 import type { MessageKey } from '$lib/i18n';
 
 /** The shipped keys in display order. */
-export const PERMISSION_KEYS: readonly PermissionKey[] = ['uploadTexts', 'aiOwnKey', 'changeLanguage', 'changeTheme'];
+export const PERMISSION_KEYS: readonly PermissionKey[] = [
+	'uploadTexts',
+	'aiOwnKey',
+	'changeLanguage',
+	'changeTheme',
+	'importDictionaries'
+];
 
 /** Each key's label and its one-line explanation. */
 export const PERMISSION_TEXT: Record<PermissionKey, { label: MessageKey; hint: MessageKey }> = {
 	uploadTexts: { label: 'groups.permissions.key.uploadTexts.label', hint: 'groups.permissions.key.uploadTexts.hint' },
 	aiOwnKey: { label: 'groups.permissions.key.aiOwnKey.label', hint: 'groups.permissions.key.aiOwnKey.hint' },
 	changeLanguage: { label: 'groups.permissions.key.changeLanguage.label', hint: 'groups.permissions.key.changeLanguage.hint' },
-	changeTheme: { label: 'groups.permissions.key.changeTheme.label', hint: 'groups.permissions.key.changeTheme.hint' }
+	changeTheme: { label: 'groups.permissions.key.changeTheme.label', hint: 'groups.permissions.key.changeTheme.hint' },
+	importDictionaries: {
+		label: 'groups.permissions.key.importDictionaries.label',
+		hint: 'groups.permissions.key.importDictionaries.hint'
+	}
 };
 
 export interface GroupValue {

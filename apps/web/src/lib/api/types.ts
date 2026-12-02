@@ -142,6 +142,8 @@ export interface SenseGroup {
 	xrefs: string[];
 	/** A Yomitan sense's rich column (docs/contracts/yomitan/, lib/entry/richGloss.ts); absent for other senses. */
 	rich?: unknown;
+	/** A group or personal dictionary's sense (#318); absent for a server dictionary. */
+	scope?: 'group' | 'personal';
 }
 
 // Entry is GET /api/entries/{id}: the shared row plus the caller's
@@ -243,6 +245,10 @@ export interface Dictionary {
 	language: string;
 	/** The server's own copy of a user's Yomitan file (#299): credited, never shared. */
 	local?: boolean;
+	/** Who it is installed for (#318): everyone, a group (groupId, groupName) or the caller alone. */
+	scope?: 'server' | 'group' | 'personal';
+	groupId?: number;
+	groupName?: string;
 }
 
 // ComponentPart is one part of GET /api/components: its glyph, its stroke

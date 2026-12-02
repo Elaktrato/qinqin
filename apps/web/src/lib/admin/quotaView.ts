@@ -89,6 +89,8 @@ export function manageLink(category: string): string {
 			return '/reader';
 		case 'journalPhotos':
 			return '/journal';
+		case 'dictionaries':
+			return '/settings?tab=data';
 	}
 	return '';
 }

@@ -26,8 +26,8 @@ func TestInstalledDictionaries(t *testing.T) {
 		t.Fatal(err)
 	}
 	mk := dict.Installed{ID: 1, Name: "Mkgloss demo dictionary", Version: "1.0", License: "CC BY-SA 4.0",
-		Attribution: "Qinqin test fixtures", PackID: "mkgloss", Language: "zh"}
-	other := dict.Installed{ID: 7, Name: "Other", Version: "2", License: "CC0", Attribution: "Ann", Notice: "A notice.", PackID: "other", Language: "ja"}
+		Attribution: "Qinqin test fixtures", PackID: "mkgloss", Language: "zh", Scope: "server"}
+	other := dict.Installed{ID: 7, Name: "Other", Version: "2", License: "CC0", Attribution: "Ann", Notice: "A notice.", PackID: "other", Language: "ja", Scope: "server"}
 	list, err := dict.List(ctx, sqlDB)
 	if err != nil || !reflect.DeepEqual(list, []dict.Installed{mk, other}) {
 		t.Errorf("List = %+v, %v", list, err)
@@ -47,8 +47,8 @@ func TestInstalledDictionaries(t *testing.T) {
 	}
 	credits, err := dict.Credits(ctx, sqlDB, []int64{7, 1, 7})
 	want := map[int64]model.Dictionary{
-		1: {ID: 1, PackID: "mkgloss", Name: "Mkgloss demo dictionary", License: "CC BY-SA 4.0", Attribution: "Qinqin test fixtures"},
-		7: {ID: 7, PackID: "other", Name: "Other", License: "CC0", Attribution: "Ann"},
+		1: {ID: 1, PackID: "mkgloss", Name: "Mkgloss demo dictionary", License: "CC BY-SA 4.0", Attribution: "Qinqin test fixtures", Scope: "server"},
+		7: {ID: 7, PackID: "other", Name: "Other", License: "CC0", Attribution: "Ann", Scope: "server"},
 	}
 	if err != nil || !reflect.DeepEqual(credits, want) {
 		t.Errorf("Credits = %+v, %v", credits, err)

@@ -8,6 +8,10 @@
 		"access": "user"
 	},
 	{
+		"pattern": "DELETE /api/account/dictionaries/{id}",
+		"access": "user"
+	},
+	{
 		"pattern": "DELETE /api/account/mfa/totp",
 		"access": "user"
 	},
@@ -128,6 +132,10 @@
 		"access": "group-admin"
 	},
 	{
+		"pattern": "DELETE /api/groups/{id}/dictionaries/{dictId}",
+		"access": "group-admin"
+	},
+	{
 		"pattern": "DELETE /api/groups/{id}/invites/{inviteId}",
 		"access": "group-admin"
 	},
@@ -192,6 +200,10 @@
 		"access": "user"
 	},
 	{
+		"pattern": "GET /api/account/dictionaries",
+		"access": "user"
+	},
+	{
 		"pattern": "GET /api/account/export/{ticket}",
 		"access": "public"
 	},
@@ -241,6 +253,10 @@
 	},
 	{
 		"pattern": "GET /api/admin/defaults",
+		"access": "admin"
+	},
+	{
+		"pattern": "GET /api/admin/dictionaries/scoped",
 		"access": "admin"
 	},
 	{
@@ -521,6 +537,10 @@
 	},
 	{
 		"pattern": "GET /api/groups/{id}/defaults",
+		"access": "group-admin"
+	},
+	{
+		"pattern": "GET /api/groups/{id}/dictionaries",
 		"access": "group-admin"
 	},
 	{
@@ -849,6 +869,10 @@
 	},
 	{
 		"pattern": "POST /api/account/default-decks/done",
+		"access": "user"
+	},
+	{
+		"pattern": "POST /api/account/dictionaries",
 		"access": "user"
 	},
 	{
@@ -1213,6 +1237,10 @@
 	},
 	{
 		"pattern": "POST /api/groups/{id}/defaults/apply",
+		"access": "group-admin"
+	},
+	{
+		"pattern": "POST /api/groups/{id}/dictionaries",
 		"access": "group-admin"
 	},
 	{

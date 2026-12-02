@@ -226,7 +226,7 @@ func List(ctx context.Context, sqlDB *sql.DB) ([]Installed, error) {
 	var out []Installed
 	for _, d := range pack.All {
 		rows, err := sqlDB.QueryContext(ctx, `SELECT pack_id, name, version, `+d.LanguageColumn()+`, license, attribution, notice, updated_at
-			FROM `+d.Registry+` WHERE deleted_at IS NULL`)
+			FROM `+d.Registry+` WHERE deleted_at IS NULL AND pack_id NOT LIKE '~%'`) // #318: never a group or personal pack
 		if err != nil {
 			return nil, fmt.Errorf("packs: list %s: %w", d.Type, err)
 		}

@@ -7,7 +7,7 @@
 	import { licenseUrl } from '$lib/sources/licenses';
 	import { useSession } from '$lib/context/context';
 	import { Tag } from '$lib/ui';
-	import { entrySenses, markLabel, pageGroups } from './entrySenses';
+	import { entrySenses, markLabel, pageGroups, scopeLabelKey } from './entrySenses';
 	import { parseSenseRich, richGlossesFor } from './richGloss';
 	import { tagTitle } from './richView';
 	import RichGloss from './RichGloss.svelte';
@@ -58,8 +58,10 @@
 {#if groups.length > 0}
 	<section class="senses" bind:this={section} aria-label={t('entry.senses.title')}>
 		{#each groups as group (group.dictionaryId)}
+			{@const scopeKey = scopeLabelKey(group.units[0]?.of.scope)}
 			<article class="dictionary" aria-labelledby={`meanings-${group.dictionaryId}`}>
 				<h2 id={`meanings-${group.dictionaryId}`} tabindex="-1">{t('entry.page.meaningsFrom', { dictionary: group.dictionaryName })}</h2>
+				{#if scopeKey}<p class="scope"><Tag>{t(scopeKey)}</Tag></p>{/if}
 				<ol class="glosses">
 					{#each group.units as unit, u (u)}
 						{@const rich = richGlossesFor(unit.of, unit.glosses)}
@@ -109,6 +111,9 @@
 {/if}
 
 <style>
+	.scope {
+		margin: 0 0 var(--space-2);
+	}
 	.senses {
 		display: grid;
 		gap: var(--space-4);

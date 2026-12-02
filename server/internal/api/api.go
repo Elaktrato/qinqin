@@ -18,6 +18,7 @@ import (
 	"qinqin/internal/courses"
 	"qinqin/internal/datapkg"
 	"qinqin/internal/freq"
+	"qinqin/internal/groups"
 	"qinqin/internal/inactivity"
 	"qinqin/internal/journal"
 	"qinqin/internal/library/sources"
@@ -342,9 +343,7 @@ func (s *server) handler() http.Handler {
 		if _, ok := socialRoutes[rt.pattern]; ok || s.testSocial[rt.pattern] {
 			rt.handler = s.guardSocial(rt.pattern, rt.handler) // #329: every social answer made the interaction check
 		}
-		if rt.access == accPublic {
-			rt.handler = s.hideLocalFromAnonymous(rt.handler)
-		}
+		rt.handler = s.dictionaryViewer(rt.handler)
 		// Maintenance (#340) first: a refused write runs nothing of its handler.
 		rt.handler = s.maintenanceGate(rt.pattern, rt.handler)
 		mux.HandleFunc(rt.pattern, s.tokenGate(rt))
@@ -371,15 +370,28 @@ func (s *server) dropInMemoryProofs(userID, exceptSessionID int64) {
 	s.oidcFlows.dropUserExcept(userID, exceptSessionID)
 }
 
-// hideLocalFromAnonymous marks the request of a caller without a full
-// session so the lexicon, lookup and frequency reads leave local packs out
-// (pack.HideLocal; docs/contracts/yomitan/README.md, "A local pack").
-func (s *server) hideLocalFromAnonymous(next http.HandlerFunc) http.HandlerFunc {
+// dictionaryViewer puts the caller on the request, resolved on first use,
+// so the lexicon, lookup and frequency reads see the dictionaries in their
+// scope (#318) and a caller without a full session no local pack
+// (pack.LocalCondition; docs/contracts/yomitan/README.md).
+func (s *server) dictionaryViewer(next http.HandlerFunc) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
-		if s.optionalUser(r) == nil {
-			r = r.WithContext(pack.HideLocal(r.Context()))
-		}
-		next(w, r)
+		req := r
+		next(w, r.WithContext(pack.WithViewer(r.Context(), func() *pack.Viewer {
+			u := s.optionalUser(req)
+			if u == nil {
+				return nil
+			}
+			v := &pack.Viewer{UserID: u.ID}
+			ms, err := groups.ActiveMemberships(req.Context(), s.db, u.ID)
+			if err != nil {
+				return v // no group dictionary rather than an error
+			}
+			for _, m := range ms {
+				v.Groups = append(v.Groups, m.GroupID)
+			}
+			return v
+		})))
 	}
 }
 
@@ -614,6 +626,10 @@ func (s *server) routes() []route {
 		{"PUT /api/admin/groups/{id}/defaults", s.handleAdminPutGroupDefaults, accAdmin, nil, noTok, ownAdmin},
 		{"POST /api/admin/groups/{id}/defaults/apply", s.handleAdminApplyGroupDefaults, accAdmin, nil, noTok, ownAdmin},
 		{"GET /api/groups/{id}/defaults", s.handleGroupDefaults, accGroupAdmin, nil, noTok, ownGroup},
+		// Group dictionaries (#318): the group's group admins.
+		{"GET /api/groups/{id}/dictionaries", s.handleGroupDictionaries, accGroupAdmin, nil, noTok, ownGroup},
+		{"POST /api/groups/{id}/dictionaries", s.handleImportGroupDictionary, accGroupAdmin, nil, noTok, ownGroup},
+		{"DELETE /api/groups/{id}/dictionaries/{dictId}", s.handleDeleteGroupDictionary, accGroupAdmin, nil, noTok, ownGroup},
 		{"PUT /api/groups/{id}/defaults", s.handlePutGroupDefaults, accGroupAdmin, nil, noTok, ownGroup},
 		{"POST /api/groups/{id}/defaults/apply", s.handleApplyGroupDefaults, accGroupAdmin, nil, noTok, ownGroup},
 		{"GET /api/account/default-decks", s.handleMyDefaultDecks, accUser, nil, noTok, ownSelf},
@@ -759,6 +775,11 @@ func (s *server) routes() []route {
 		// A picture of a dictionary's structured content (#299): signed in, no tokens.
 		{"GET /api/dictionaries/{id}/media", s.handleDictionaryMedia, accUser, nil, noTok, ownServer},
 		{"DELETE /api/admin/dictionaries/{id}", s.handleUninstallDictionary, accAdmin, nil, noTok, ownAdmin},
+		// Group and personal dictionaries (#318): the owner's; an admin sees metadata only.
+		{"GET /api/admin/dictionaries/scoped", s.handleAdminScopedDictionaries, accAdmin, nil, noTok, ownAdmin},
+		{"GET /api/account/dictionaries", s.handleMyDictionaries, accUser, nil, noTok, ownSelf},
+		{"POST /api/account/dictionaries", s.handleImportMyDictionary, accUser, nil, noTok, ownSelf},
+		{"DELETE /api/account/dictionaries/{id}", s.handleDeleteMyDictionary, accUser, nil, noTok, ownObject},
 		{"GET /api/frequency-packs", s.handleListFrequencyPacks, accPublic, nil, tokReadGlobal, ownServer},
 		{"GET /api/component-packs", s.handleListComponentPacks, accPublic, nil, tokReadGlobal, ownServer},
 		{"GET /api/lemma-packs", s.handleListLemmaPacks, accPublic, nil, tokReadGlobal, ownServer},

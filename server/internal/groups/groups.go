@@ -15,6 +15,7 @@ import (
 	"database/sql"
 	"errors"
 	"fmt"
+	"qinqin/internal/pack"
 	"strings"
 	"time"
 	"unicode"
@@ -410,6 +411,12 @@ func (s *Store) Delete(ctx context.Context, actorID, id int64) error {
 	// Its permissions (#319, migration 081).
 	if _, err := tx.ExecContext(ctx, `DELETE FROM group_permissions WHERE group_id = ?`, id); err != nil {
 		return fmt.Errorf("delete group permissions: %w", err)
+	}
+	// Its dictionaries (#318, migration 091) go with everything they made.
+	for _, q := range pack.PurgeScopedSQL(pack.PurgeGroup) {
+		if _, err := tx.ExecContext(ctx, q, id); err != nil {
+			return fmt.Errorf("delete group dictionaries: %w", err)
+		}
 	}
 	// Its default profile (#314, migration 087).
 	if _, err := tx.ExecContext(ctx, `DELETE FROM group_default_profiles WHERE group_id = ?`, id); err != nil {
