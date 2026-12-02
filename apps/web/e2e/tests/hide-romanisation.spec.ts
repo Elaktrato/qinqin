@@ -58,6 +58,9 @@ test('Chinese with pinyin and bopomofo hidden: none on the word page, the card o
 	await page.goto(`/entry/${id}`);
 	await expect(page.getByRole('heading', { name: '你好' })).toBeVisible();
 	await expect(page.getByText('hello').first()).toBeVisible();
+	// The page can paint before the workspace (and its setting) has loaded; under a loaded machine the full suite saw
+	// the defaults for a moment (#326). Wait for the setting to apply, then check.
+	await expect(page.locator('body')).not.toHaveText(PINYIN);
 	expect(await visibleText(page)).not.toMatch(PINYIN);
 	expect(await visibleText(page)).not.toMatch(BOPOMOFO);
 	await noHorizontalScroll(page);

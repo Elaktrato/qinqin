@@ -29,7 +29,9 @@
 	} from '$lib/routing/routeAccess';
 	import UpdateBanner from '$lib/pwa/UpdateBanner.svelte';
 	import OfflineBanner from '$lib/pwa/OfflineBanner.svelte';
+	import MaintenanceBanner from '$lib/maintenance/MaintenanceBanner.svelte';
 	import AnnouncementBanners from '$lib/announcements/AnnouncementBanners.svelte';
+	import SafetyWarnings from '$lib/safety/SafetyWarnings.svelte';
 	import { persistOnceNow } from '$lib/pwa/install';
 	import { prepareActiveWorkspace } from '$lib/pwa/prepareRuntime';
 	import { startReminders } from '$lib/reminders/runtime';
@@ -51,7 +53,7 @@
 	const given = existingApp();
 	const app = provideApp(given ?? createAppContext(browserDeps()));
 	onMount(() => {
-		// The app has started: app.html's boot retry leaves a later failing import to the router (#352).
+		// The app has started: the boot retry (static/boot/retry.js) leaves a later failing import to the router (#352).
 		document.documentElement.setAttribute('data-app-started', '');
 		app.start();
 	});
@@ -136,6 +138,11 @@
 		const s = signedIn && !restricted ? session : null;
 		if (s !== null) untrack(() => s.announcements.start());
 	});
+	// A moderator's warnings (#329): a full session loads them once.
+	$effect(() => {
+		const s = signedIn && !restricted ? session : null;
+		if (s !== null) untrack(() => s.warnings.start());
+	});
 
 	// A guard redirect replaces the history entry it leaves: Back from
 	// home after signing in must not land on /login only to be sent home
@@ -203,7 +210,12 @@
 		current.outbox.start();
 		void current.features.load();
 		void current.permissions.load();
-		void loadShellWorkspaces();
+		// Then the decks a default gave this user (#314), into the workspaces just loaded.
+		void loadShellWorkspaces().then(() => {
+			if (!current.alive || !current.workspaces.loaded) return;
+			// Loaded on demand: the add-to-deck plan stays out of the first page's bundle.
+			void import('$lib/groups/defaults/sessionDecks').then((m) => m.copyDefaultDecks(current)).catch(() => undefined);
+		});
 	});
 
 	// The interface language of this page load (#297, lib/i18n/interfaceLanguage.ts): once `me` and the workspace
@@ -427,7 +439,8 @@
 		<div class="panel">
 			<UpdateBanner />
 			<OfflineBanner />
-			{#if signedIn && !restricted && session !== null}<AnnouncementBanners {session} />{/if}
+			<MaintenanceBanner />
+			{#if signedIn && !restricted && session !== null}<AnnouncementBanners {session} /><SafetyWarnings {session} />{/if}
 			{#if workspaceError && signedIn && !restricted}
 				<p class="workspace-error" role="alert">
 					{workspaceError}

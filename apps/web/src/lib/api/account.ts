@@ -38,7 +38,8 @@ export interface PasswordPolicy {
 }
 
 export interface AuthOptions {
-	registration: 'closed' | 'invite' | 'open';
+	/** approval (#321): the form is open, the account waits for an administrator. */
+	registration: 'closed' | 'invite' | 'approval' | 'open';
 	emailPolicy: 'off' | 'optional' | 'required';
 	passwordReset: boolean;
 	emailCodeLogin: boolean;
@@ -117,6 +118,10 @@ export interface SelfDeletionPreview {
 	searchIndex?: number;
 	/** Your themes (#311). */
 	ownThemes?: number;
+	/** People you blocked (#329). */
+	blocks?: number;
+	/** Moderators' warnings to you (#329). */
+	warnings?: number;
 }
 
 export function accountDeletionPreview(): Promise<SelfDeletionPreview> {

@@ -11,6 +11,7 @@ import (
 	"strings"
 
 	"qinqin/internal/auth"
+	"qinqin/internal/defaults"
 )
 
 // adduserCmd runs `qinqin adduser --data <dir> --username <name>
@@ -68,6 +69,10 @@ func adduserCmd(args []string, stdin io.Reader, stderr io.Writer) error {
 	}
 	if err != nil {
 		return err
+	}
+	// The defaults for new accounts (#314); the account stands either way.
+	if err := (&defaults.Store{DB: sqlDB}).ApplyNewAccount(context.Background(), u.ID); err != nil {
+		fmt.Fprintf(stderr, "adduser: the default settings were not applied: %v\n", err)
 	}
 	fmt.Fprintf(stderr, "created user %s (id %d, admin %t)\n", u.Username, u.ID, u.Admin)
 	return nil

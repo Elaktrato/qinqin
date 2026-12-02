@@ -185,11 +185,27 @@ var userTables = []UserTable{
 	// without one (the server admin sees it).
 	{Name: "group_members", Columns: []string{"user_id"}, Statements: []string{`DELETE FROM group_members WHERE user_id = ?1`},
 		PreviewKey: "groups", Count: `SELECT COUNT(*) FROM group_members WHERE user_id = ?1`, Export: ExportRows, Restore: RestoreKeep},
+	// Defaults (#314, migration 087): the ledger of what a default wrote and
+	// the deck grants. Bookkeeping: never exported; dropped on a restore, so
+	// every restored value counts as the user's own.
+	{Name: "default_marks", Columns: []string{"user_id", "workspace_id"}, Statements: []string{`DELETE FROM default_marks WHERE user_id = ?1`},
+		Export: ExportSkip, ExportReason: "bookkeeping of what a default wrote; a restored value counts as the user's own", Restore: RestoreDrop},
 	// Announcement dismissals (#320, migration 085): which banners the user
 	// closed. Display state of this server's announcements: never exported, a
 	// restore keeps them.
 	{Name: "announcement_dismissals", Columns: []string{"user_id"}, Statements: []string{`DELETE FROM announcement_dismissals WHERE user_id = ?1`},
 		Export: ExportSkip, ExportReason: "display state of this server's announcements", Restore: RestoreKeep},
+	// Safety (#329, migration 089). Blocks: the blocker's list, removed with
+	// either account; exported (the user's own choice), kept on restore (the
+	// ids are this server's). Warnings: addressed to the warned person,
+	// removed with them, exported, kept on restore; the moderator becomes
+	// nobody.
+	{Name: "user_blocks", Columns: []string{"user_id", "target_id"},
+		Statements: []string{`DELETE FROM user_blocks WHERE user_id = ?1 OR target_id = ?1`},
+		PreviewKey: "blocks", Count: `SELECT COUNT(*) FROM user_blocks WHERE user_id = ?1`, Export: ExportRows, Restore: RestoreKeep},
+	{Name: "safety_warnings", Columns: []string{"user_id", "created_by"},
+		Statements: []string{`DELETE FROM safety_warnings WHERE user_id = ?1`, `UPDATE safety_warnings SET created_by = NULL WHERE created_by = ?1`},
+		PreviewKey: "warnings", Count: `SELECT COUNT(*) FROM safety_warnings WHERE user_id = ?1`, Export: ExportRows, Restore: RestoreKeep},
 	// Two-factor data and pending one-time-code challenges: secrets, never exported.
 	{Name: "mfa_totp", Columns: []string{"user_id"}, Statements: []string{`DELETE FROM mfa_totp WHERE user_id = ?1`},
 		Export: ExportSkip, ExportReason: skipSecurity, Restore: RestoreKeep},
@@ -232,6 +248,18 @@ var keptTables = []UserTable{
 	// author becomes nobody.
 	{Name: "announcements", Columns: []string{"created_by"}, Statements: []string{`UPDATE announcements SET created_by = NULL WHERE created_by = ?1`},
 		Export: ExportSkip, ExportReason: "server content", Restore: RestoreKeep},
+	// Reports (#329) are server data: reports about the user go (with the
+	// hidden marks they set; the user's content goes too), reports by the
+	// user stay without the reporter, the moderator becomes nobody.
+	{Name: "reports", Columns: []string{"created_by", "target_id", "updated_by"},
+		Statements: []string{
+			`DELETE FROM hidden_content WHERE report_id IN (SELECT id FROM reports WHERE target_id = ?1)`,
+			`DELETE FROM reports WHERE target_id = ?1`,
+			`UPDATE reports SET created_by = NULL WHERE created_by = ?1`,
+			`UPDATE reports SET updated_by = NULL WHERE updated_by = ?1`},
+		Export: ExportSkip, ExportReason: "moderation records of this server", Restore: RestoreKeep},
+	{Name: "hidden_content", Columns: []string{"created_by"}, Statements: []string{`UPDATE hidden_content SET created_by = NULL WHERE created_by = ?1`},
+		Export: ExportSkip, ExportReason: "moderation records of this server", Restore: RestoreKeep},
 	// The update log (#153, #155) keeps its rows; who asked becomes nobody.
 	{Name: "update_attempts", Columns: []string{"actor_id"}, Statements: []string{`UPDATE update_attempts SET actor_id = NULL WHERE actor_id = ?1`},
 		Export: ExportSkip, ExportReason: "server log", Restore: RestoreKeep},
@@ -275,6 +303,8 @@ type Preview struct {
 	LinkedAccounts       int `json:"linkedAccounts"`       // #337
 	OwnThemes            int `json:"ownThemes"`            // your themes (#311)
 	Groups               int `json:"groups"`               // group memberships and requests that end (#313)
+	Blocks               int `json:"blocks"`               // people the user blocked (#329)
+	Warnings             int `json:"warnings"`             // moderators' warnings to the user (#329)
 }
 
 // DeletionPreview counts what DeleteUser would remove, from the same
@@ -290,8 +320,8 @@ func DeletionPreview(ctx context.Context, sqlDB *sql.DB, id int64) (Preview, err
 	fields := map[string]*int{"workspaces": &p.Workspaces, "studyEvents": &p.StudyEvents, "keyedRows": &p.KeyedRows, "cards": &p.Cards,
 		"books": &p.Books, "journalEntries": &p.JournalEntries, "journalConversations": &p.JournalConversations, "journalPhotos": &p.JournalPhotos, "aiKeys": &p.AIKeys, "sessions": &p.Sessions,
 		"overlays": &p.Overlays, "sentences": &p.Sentences, "exampleReports": &p.ExampleReports, "pictureReports": &p.PictureReports, "accessTokens": &p.AccessTokens, "avatar": &p.Avatar, "aiAudio": &p.AIAudio,
-		"translationExercises": &p.TranslationExercises, "searchIndex": &p.SearchIndex, "passkeys": &p.Passkeys, "ownThemes": &p.OwnThemes, "groups": &p.Groups,
-		"linkedAccounts": &p.LinkedAccounts}
+		"translationExercises": &p.TranslationExercises, "searchIndex": &p.SearchIndex, "passkeys": &p.Passkeys, "linkedAccounts": &p.LinkedAccounts, "ownThemes": &p.OwnThemes, "groups": &p.Groups,
+		"blocks": &p.Blocks, "warnings": &p.Warnings}
 	for _, t := range userTables {
 		if t.PreviewKey == "" {
 			continue

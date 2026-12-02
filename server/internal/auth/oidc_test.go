@@ -279,7 +279,8 @@ func TestCreateOIDCUserSpendsTheInviteInOneTransaction(t *testing.T) {
 	ctx := context.Background()
 	kc := mkProvider(t, ps, "kc")
 	admin := mkUser(t, ps.DB, "root", true)
-	_, token, err := auth.CreateInvite(ctx, ps.DB, admin, 1, nil, "")
+	days := 7
+	_, token, err := auth.CreateInvite(ctx, ps.DB, admin, 1, &days, "")
 	if err != nil {
 		t.Fatal(err)
 	}

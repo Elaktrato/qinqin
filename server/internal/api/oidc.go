@@ -550,6 +550,14 @@ func (s *server) handleOIDCComplete(w http.ResponseWriter, r *http.Request) {
 }
 
 func (s *server) completeLink(w http.ResponseWriter, r *http.Request, p *auth.Principal, prov auth.OIDCProvider, h oidcEntry) {
+	// complete is a sign-in step for maintenance (#340); a link is a write.
+	if refused, err := s.signInRefused(r.Context(), p.User); err != nil {
+		writeInternal(w, r)
+		return
+	} else if refused {
+		s.writeSignInMaintenance(w, r)
+		return
+	}
 	var email *string
 	if h.email != "" {
 		email = &h.email
@@ -675,7 +683,13 @@ func (s *server) oidcSession(w http.ResponseWriter, r *http.Request, prov auth.O
 	token := ""
 	if !plan.challenge() {
 		var err error
-		if token, err = auth.NewSession(r.Context(), s.db, u.ID, auth.LoginOptions{Device: device, Level: plan.sessionPlan().Level}); err != nil {
+		// During maintenance (#340) only an administrator gets a session.
+		token, err = s.newSession(r.Context(), u, auth.LoginOptions{Device: device, Level: plan.sessionPlan().Level})
+		if errors.Is(err, errMaintenance) {
+			s.writeSignInMaintenance(w, r)
+			return
+		}
+		if err != nil {
 			writeInternal(w, r)
 			return
 		}
@@ -685,11 +699,12 @@ func (s *server) oidcSession(w http.ResponseWriter, r *http.Request, prov auth.O
 
 // newAccountHold is the hook of #321's approval queue: whether a new
 // account from source ("register", "oidc") waits for an administrator.
-// Until #321 is wired here it never holds, and oidcSignUp refuses every
-// registration mode but open and invite (so an "approval" mode is refused
-// with oidc_not_linked, never an account). Wiring #321: in approval mode,
-// submit the request through auth.SubmitRegistration (with the provider's
-// subject kept for the link at approval) or keep refusing.
+// It never holds: oidcSignUp makes accounts only in the open and invite
+// modes, so #321's approval mode refuses a provider sign-up with
+// oidc_not_linked and makes nothing (plan Ruling: a queued request would
+// need the provider's subject stored for the link at approval, a new
+// column and an approval path for links; refusing is the smaller safe
+// change). Wiring it later: submit through auth.SubmitRegistration here.
 func (s *server) newAccountHold(ctx context.Context, source string) (bool, error) {
 	return false, nil
 }
@@ -733,6 +748,14 @@ func (s *server) oidcSignUp(w http.ResponseWriter, r *http.Request, prov auth.OI
 		return
 	case set.Registration != "invite" && set.Registration != "open":
 		notLinked()
+		return
+	}
+	// No new account during maintenance (#340): it would be a write.
+	if refused, err := s.signInRefused(r.Context(), model.User{}); err != nil {
+		writeInternal(w, r)
+		return
+	} else if refused {
+		s.writeSignInMaintenance(w, r)
 		return
 	}
 	if held, err := s.newAccountHold(r.Context(), "oidc"); err != nil {
@@ -789,6 +812,8 @@ func (s *server) oidcSignUp(w http.ResponseWriter, r *http.Request, prov auth.OI
 		writeInternal(w, r)
 		return
 	}
+	// The administrator's defaults for new accounts (#314).
+	s.applyNewAccountDefaults(r.Context(), u.ID)
 	s.oidcSession(w, r, prov, u, device)
 }
 

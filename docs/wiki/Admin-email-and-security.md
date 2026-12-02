@@ -87,7 +87,7 @@ Authentik or Authelia, or Google or Microsoft (#337). GitHub, Discord and X come
 
 - Passwords are hashed with argon2id. Session tokens are 64 random hex characters; the database keeps only their SHA-256, so a stolen database or backup (taken after migration 032) hands out no live session. A session unused for 90 days, or signed in more than 365 days ago, stops working and is pruned.
 - Personal access tokens (`qq_pat_…`) are stored the same way and never reach account, admin, backup or AI routes ([API access tokens](API-Access-tokens)).
-- Every response carries `Referrer-Policy: no-referrer` and `X-Frame-Options: DENY`. There is no Content-Security-Policy yet.
+- Every response carries a strict `Content-Security-Policy` and the other browser security headers; HSTS is on when `QINQIN_PUBLIC_URL` is https ([Security headers](Admin-proxy-and-rate-limiting#security-headers)).
 - Secrets (AI keys, the SMTP password, authenticator secrets, the push key, the off-site credential) are sealed with `QINQIN_SECRET`; keep it safe. Where every secret lives, rotation and what backups hold: [Secrets at rest](Admin-secrets).
 - **Password policy** (Admin → Security → Passwords, #316): new passwords need at least 12 characters (raise it up
   to 128), a number, an uppercase and a lowercase letter and a special character, and may not be the username. The rules cannot be switched off.

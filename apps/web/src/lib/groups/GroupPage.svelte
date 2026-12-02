@@ -1,7 +1,8 @@
 <script lang="ts">
 	// One group (#313): what its members see (description, member count, group admins, the lock), the request
 	// or leave step, and for its group admins the description and lock, the members (ask an account to join by
-	// its username, remove plain members) and the invite links. Nothing here shows anyone's study data.
+	// its username, remove plain members), their activity numbers (#315) and the invite links. Nothing here shows
+	// anyone's study data.
 	import { tick } from 'svelte';
 	import { errorText } from '$lib/api/apiErrors';
 	import { ApiError } from '$lib/api/client';
@@ -20,9 +21,13 @@
 	import { t } from '$lib/i18n';
 	import { formatDate } from '$lib/i18n/format';
 	import { Button, Chip, Field, Section } from '$lib/ui';
+	import GroupActivity from './GroupActivity.svelte';
 	import GroupInvites from './GroupInvites.svelte';
 	import AnnouncementsManager from '$lib/announcements/AnnouncementsManager.svelte';
 	import GroupPermissionsNarrow from './GroupPermissionsNarrow.svelte';
+	import PersonSafety from '$lib/safety/PersonSafety.svelte';
+	import ReportsQueue from '$lib/safety/ReportsQueue.svelte';
+	import DefaultsEditor from '$lib/groups/defaults/DefaultsEditor.svelte';
 	import { adminNames, groupCan, leaveOffered, removable, roleLabel, standingOf, statusLabel } from './rules';
 
 	let { id, onname }: { id: number; onname?: (name: string) => void } = $props();
@@ -142,6 +147,14 @@
 		<p class="muted">{t('groups.memberCount', { count: group.memberCount })}</p>
 		{#if group.admins.length > 0}
 			<p class="muted">{t('groups.admins', { names: adminNames(group.admins) })}</p>
+			{#if !isGroupAdmin}
+				<!-- #329: report or block a group admin of this group (the people a member can see). -->
+				<ul class="rows people" aria-label={t('safety.person.groupAdmins')}>
+					{#each group.admins.filter((a) => a.id !== app.auth.user?.id) as a (a.id)}
+						<li><span class="name">{a.name}</span><PersonSafety userId={a.id} name={a.name} groupId={standing === 'pending' ? undefined : id} /></li>
+					{/each}
+				</ul>
+			{/if}
 		{:else}
 			<p class="muted">{t('groups.noAdmins')}</p>
 		{/if}
@@ -187,15 +200,23 @@
 									onclick={() => remove(m)}>{m.status === 'pending' ? t('groups.members.withdraw') : t('groups.members.remove')}</Button
 								>
 							{/if}
+							{#if m.id !== app.auth.user?.id}
+								<PersonSafety userId={m.id} name={m.username} groupId={m.status === 'active' ? id : undefined} />
+							{/if}
 						</li>
 					{/each}
 				</ul>
 			</Section>
 
+			<GroupActivity groupId={id} />
+
 			<GroupInvites groupId={id} />
 			<AnnouncementsManager scope={{ kind: 'group', groupId: id }} />
 
 			<GroupPermissionsNarrow groupId={id} />
+
+			<ReportsQueue scope={{ kind: 'group', groupId: id }} />
+			<DefaultsEditor scope={{ kind: 'group', groupId: id }} />
 		{/if}
 
 		{#if standing !== 'pending' && leaveOffered(standing, group.locked)}
@@ -276,6 +297,10 @@
 		flex-wrap: wrap;
 		gap: var(--space-2);
 		align-items: center;
+	}
+
+	.people {
+		margin-bottom: var(--space-3);
 	}
 
 	.name {

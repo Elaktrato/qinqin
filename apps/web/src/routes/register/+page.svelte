@@ -23,6 +23,10 @@
 	let invite = $state('');
 	let inviteProblem = $state('');
 	let emailPolicy = $state<AuthOptions['emailPolicy']>('off');
+	// The honeypot (#321): hidden from people, so only a bot fills it.
+	let website = $state('');
+	// The approval mode answered: the sign-up waits for an administrator.
+	let pending = $state(false);
 	let policy = $state<PasswordPolicy>(DEFAULT_POLICY);
 
 	onMount(async () => {
@@ -53,9 +57,12 @@
 		emailPolicy === 'required' ? t('account.email.label') : t('account.email.labelOptional')
 	);
 
-	// Who may see the form: an invite holder, or anyone when open. Registering
-	// never makes an administrator (#211).
-	const closed = $derived(loaded && options !== null && !invite && options.registration !== 'open');
+	// Who may see the form: an invite holder, or anyone when open or in the
+	// approval mode (#321). Registering never makes an administrator (#211).
+	const closed = $derived(
+		loaded && options !== null && !invite && options.registration !== 'open' && options.registration !== 'approval'
+	);
+	const approval = $derived(options?.registration === 'approval');
 
 	async function submit(event: SubmitEvent) {
 		event.preventDefault();
@@ -64,8 +71,13 @@
 		error = '';
 		busy = true;
 		try {
-			await app.auth.register(username.trim(), password, { email: email.trim(), invite });
-			// The layout guard moves a signed-in session off this page.
+			const result = await app.auth.register(username.trim(), password, { email: email.trim(), invite, website });
+			// A created account is signed in and the layout guard moves it off this
+			// page; a sign-up in the approval mode waits, with nothing signed in.
+			if (result.kind === 'pending') {
+				pending = true;
+				password = '';
+			}
 		} catch (err) {
 			error = authErrorMessage(err, t('auth.register.failed'), 'register');
 		} finally {
@@ -79,9 +91,16 @@
 </svelte:head>
 
 <div class="page-body auth">
-	<h1>{t('auth.register.title')}</h1>
+	<h1>{pending ? t('auth.register.pendingTitle') : t('auth.register.title')}</h1>
 
-	{#if !loaded}
+	{#if pending}
+		<div role="status">
+			<p>{t('auth.register.pending')}</p>
+			<p>{t('auth.register.pendingMail')}</p>
+			<p class="hint">{t('auth.register.pendingExpiry')}</p>
+		</div>
+		<p class="hint"><a href="/login">{t('auth.register.signIn')}</a></p>
+	{:else if !loaded}
 		<p class="hint" role="status">{t('app.loading')}</p>
 	{:else if inviteProblem}
 		<p class="error" role="alert">{inviteProblem}</p>
@@ -96,7 +115,14 @@
 		</p>
 		<p class="hint"><a href="/login">{t('auth.register.signIn')}</a></p>
 	{:else}
+		{#if approval && !invite}
+			<p class="hint" role="note">{t('auth.register.approvalNote')}</p>
+		{/if}
 		<form onsubmit={submit}>
+			<!-- The honeypot (#321): off screen and out of the tab order and the accessibility tree. -->
+			<div class="hp" aria-hidden="true">
+				<Field label={t('auth.register.website')} name="website" autocomplete="off" tabindex={-1} bind:value={website} />
+			</div>
 			<Field
 				label={t('auth.signIn.username')}
 				name="username"
@@ -144,3 +170,14 @@
 		</p>
 	{/if}
 </div>
+
+<style>
+	/* The honeypot: kept in the form for bots, never seen or reached by people. */
+	.hp {
+		position: absolute;
+		inset-inline-start: -10000px;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+	}
+</style>

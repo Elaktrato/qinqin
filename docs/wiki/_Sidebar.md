@@ -35,6 +35,7 @@
 - [Deploying](Admin-deploying)
 - [Upgrading](Admin-upgrading)
 - [Updates and the release check](Admin-updates)
+- [Maintenance mode](Admin-maintenance)
 - [Storage overview](Admin-storage)
 - [Health checks](Admin-health)
 - [Metrics (Prometheus)](Admin-metrics)

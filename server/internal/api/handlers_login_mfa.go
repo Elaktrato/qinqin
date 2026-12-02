@@ -83,6 +83,13 @@ func (s *server) emailMethodUsable(ctx context.Context, u model.User, set auth.S
 // mailbox-only by construction and fails closed (errMailUnavailable) while
 // mail is down.
 func (s *server) planSignIn(ctx context.Context, u model.User, factor string) (signInPlan, error) {
+	// Maintenance (#340): only an administrator signs in; refused before any
+	// challenge or mail.
+	if refused, err := s.signInRefused(ctx, u); err != nil {
+		return signInPlan{}, err
+	} else if refused {
+		return signInPlan{}, errMaintenance
+	}
 	st, err := auth.LoadMFAState(ctx, s.db, u.ID)
 	if err != nil {
 		return signInPlan{}, err
@@ -400,7 +407,11 @@ func (s *server) handleLoginMFA(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	refund()
-	token, err := auth.NewSession(r.Context(), s.db, u.ID, auth.LoginOptions{Device: ch.Device})
+	token, err := s.newSession(r.Context(), u, auth.LoginOptions{Device: ch.Device})
+	if errors.Is(err, errMaintenance) {
+		s.writeSignInMaintenance(w, r)
+		return
+	}
 	if err != nil {
 		writeInternal(w, r)
 		return
@@ -553,6 +564,10 @@ func (s *server) handleEmailLoginVerify(w http.ResponseWriter, r *http.Request) 
 		return
 	}
 	plan, err := s.planSignIn(r.Context(), u, factorEmailCode)
+	if errors.Is(err, errMaintenance) {
+		s.writeSignInMaintenance(w, r)
+		return
+	}
 	if errors.Is(err, errPasswordRequired) {
 		writeError(w, http.StatusForbidden, "password_login_required", "Two-step sign-in is required here: sign in with your password.")
 		return
@@ -563,7 +578,10 @@ func (s *server) handleEmailLoginVerify(w http.ResponseWriter, r *http.Request) 
 	}
 	token := ""
 	if !plan.challenge() {
-		if token, err = auth.NewSession(r.Context(), s.db, u.ID, auth.LoginOptions{Device: ch.Device}); err != nil {
+		if token, err = s.newSession(r.Context(), u, auth.LoginOptions{Device: ch.Device}); errors.Is(err, errMaintenance) {
+			s.writeSignInMaintenance(w, r)
+			return
+		} else if err != nil {
 			writeInternal(w, r)
 			return
 		}

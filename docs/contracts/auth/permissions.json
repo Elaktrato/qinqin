@@ -266,6 +266,12 @@
 			"owner": "workspace"
 		},
 		{
+			"pattern": "DELETE /api/safety/blocks/{userId}",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
 			"pattern": "DELETE /api/themes/own/{id}",
 			"access": "user",
 			"token": null,
@@ -282,6 +288,12 @@
 			"access": "user",
 			"token": null,
 			"owner": "object"
+		},
+		{
+			"pattern": "GET /api/account/default-decks",
+			"access": "user",
+			"token": null,
+			"owner": "self"
 		},
 		{
 			"pattern": "GET /api/account/deletion-preview",
@@ -356,6 +368,12 @@
 			"owner": "ticket"
 		},
 		{
+			"pattern": "GET /api/admin/defaults",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
 			"pattern": "GET /api/admin/groups",
 			"access": "admin",
 			"token": null,
@@ -363,6 +381,12 @@
 		},
 		{
 			"pattern": "GET /api/admin/groups/{id}",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "GET /api/admin/groups/{id}/defaults",
 			"access": "admin",
 			"token": null,
 			"owner": "admin"
@@ -387,6 +411,12 @@
 		},
 		{
 			"pattern": "GET /api/admin/languages/usage",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "GET /api/admin/maintenance",
 			"access": "admin",
 			"token": null,
 			"owner": "admin"
@@ -417,6 +447,18 @@
 		},
 		{
 			"pattern": "GET /api/admin/permissions",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "GET /api/admin/registrations",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "GET /api/admin/reports",
 			"access": "admin",
 			"token": null,
 			"owner": "admin"
@@ -453,6 +495,18 @@
 		},
 		{
 			"pattern": "GET /api/admin/update/apply",
+			"access": "admin-signed-in",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "GET /api/admin/user-overview",
+			"access": "admin-signed-in",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "GET /api/admin/user-overview/{id}",
 			"access": "admin-signed-in",
 			"token": null,
 			"owner": "admin"
@@ -762,6 +816,12 @@
 			"owner": "group"
 		},
 		{
+			"pattern": "GET /api/groups/{id}/defaults",
+			"access": "group-admin",
+			"token": null,
+			"owner": "group"
+		},
+		{
 			"pattern": "GET /api/groups/{id}/invites",
 			"access": "group-admin",
 			"token": null,
@@ -774,7 +834,19 @@
 			"owner": "group"
 		},
 		{
+			"pattern": "GET /api/groups/{id}/overview",
+			"access": "group-admin",
+			"token": null,
+			"owner": "group"
+		},
+		{
 			"pattern": "GET /api/groups/{id}/permissions",
+			"access": "group-admin",
+			"token": null,
+			"owner": "group"
+		},
+		{
+			"pattern": "GET /api/groups/{id}/reports",
 			"access": "group-admin",
 			"token": null,
 			"owner": "group"
@@ -966,6 +1038,12 @@
 			"owner": "server"
 		},
 		{
+			"pattern": "GET /api/maintenance",
+			"access": "public",
+			"token": null,
+			"owner": "server"
+		},
+		{
 			"pattern": "GET /api/me/time-zone",
 			"access": "user",
 			"token": {
@@ -1039,6 +1117,18 @@
 				"workspace": "query"
 			},
 			"owner": "workspace"
+		},
+		{
+			"pattern": "GET /api/safety/blocks",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
+			"pattern": "GET /api/safety/warnings",
+			"access": "user",
+			"token": null,
+			"owner": "self"
 		},
 		{
 			"pattern": "GET /api/schemes",
@@ -1290,6 +1380,12 @@
 			"owner": "self"
 		},
 		{
+			"pattern": "POST /api/account/default-decks/done",
+			"access": "user",
+			"token": null,
+			"owner": "workspace"
+		},
+		{
 			"pattern": "POST /api/account/email/resend",
 			"access": "session",
 			"allow": [
@@ -1443,6 +1539,12 @@
 			"owner": "admin"
 		},
 		{
+			"pattern": "POST /api/admin/defaults/apply",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
 			"pattern": "POST /api/admin/dictionaries",
 			"access": "admin",
 			"token": null,
@@ -1450,6 +1552,12 @@
 		},
 		{
 			"pattern": "POST /api/admin/groups",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "POST /api/admin/groups/{id}/defaults/apply",
 			"access": "admin",
 			"token": null,
 			"owner": "admin"
@@ -1504,6 +1612,24 @@
 		},
 		{
 			"pattern": "POST /api/admin/packs/staged/{token}",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "POST /api/admin/registrations/{id}/approve",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "POST /api/admin/registrations/{id}/deny",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "POST /api/admin/reports/{id}/actions",
 			"access": "admin",
 			"token": null,
 			"owner": "admin"
@@ -1723,6 +1849,12 @@
 			"owner": "ticket"
 		},
 		{
+			"pattern": "POST /api/csp-report",
+			"access": "public",
+			"token": null,
+			"owner": "server"
+		},
+		{
 			"pattern": "POST /api/drills/conjugation/words",
 			"access": "user",
 			"token": null,
@@ -1816,6 +1948,12 @@
 			"owner": "group"
 		},
 		{
+			"pattern": "POST /api/groups/{id}/defaults/apply",
+			"access": "group-admin",
+			"token": null,
+			"owner": "group"
+		},
+		{
 			"pattern": "POST /api/groups/{id}/invites",
 			"access": "group-admin",
 			"token": null,
@@ -1829,6 +1967,12 @@
 		},
 		{
 			"pattern": "POST /api/groups/{id}/members",
+			"access": "group-admin",
+			"token": null,
+			"owner": "group"
+		},
+		{
+			"pattern": "POST /api/groups/{id}/reports/{reportId}/actions",
 			"access": "group-admin",
 			"token": null,
 			"owner": "group"
@@ -1957,6 +2101,24 @@
 			"owner": "ticket"
 		},
 		{
+			"pattern": "POST /api/safety/blocks",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
+			"pattern": "POST /api/safety/reports",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
+			"pattern": "POST /api/safety/warnings/{id}/seen",
+			"access": "user",
+			"token": null,
+			"owner": "object"
+		},
+		{
 			"pattern": "POST /api/segment",
 			"access": "user",
 			"token": {
@@ -2020,6 +2182,18 @@
 			"owner": "self"
 		},
 		{
+			"pattern": "PUT /api/admin/defaults",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "PUT /api/admin/groups/{id}/defaults",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
 			"pattern": "PUT /api/admin/groups/{id}/members/{userId}",
 			"access": "admin",
 			"token": null,
@@ -2027,6 +2201,12 @@
 		},
 		{
 			"pattern": "PUT /api/admin/groups/{id}/permissions",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "PUT /api/admin/maintenance",
 			"access": "admin",
 			"token": null,
 			"owner": "admin"
@@ -2090,6 +2270,12 @@
 				"workspace": "refused"
 			},
 			"owner": "self"
+		},
+		{
+			"pattern": "PUT /api/groups/{id}/defaults",
+			"access": "group-admin",
+			"token": null,
+			"owner": "group"
 		},
 		{
 			"pattern": "PUT /api/groups/{id}/permissions",

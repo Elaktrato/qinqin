@@ -25,6 +25,8 @@ If many servers share one outgoing address and GitHub's limit bites, set `QINQIN
 
 ## Applying an update
 
+Put the server into [maintenance mode](Admin-maintenance) first: applying an update keeps working during maintenance, and nothing changes under it.
+
 A running container cannot replace its own image: something outside it pulls the new image and recreates the container. qinqin never gets the Docker socket (that would give it root on the host). You choose a **provider** in the server's environment; the app only shows its kind and whether it can be used, never its address or token.
 
 | `QINQIN_UPDATE_PROVIDER` | What happens on Update | You set |

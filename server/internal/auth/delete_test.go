@@ -76,8 +76,14 @@ var seedSQL = map[string][]string{
 	// user's dismissal of it (removed).
 	"announcement_dismissals": {`INSERT INTO announcements (audience, severity, lang, title, body, starts_at, created_by, created_at, updated_at) VALUES ('all', 'info', 'en', 'a' || ?1, 'b', 't', ?1, 't', 't')`,
 		`INSERT INTO announcement_dismissals (announcement_id, user_id, dismissed_at) VALUES ((SELECT id FROM announcements WHERE title = 'a' || ?1), ?1, 't')`},
+	// #329: the user blocks the first account and has a warning; reports and
+	// hidden content are kept tables (internal/safety's deletion test).
+	"user_blocks":     {`INSERT INTO user_blocks (user_id, target_id, created_at) SELECT ?1, MIN(id), 't' FROM users WHERE id <> ?1 HAVING MIN(id) IS NOT NULL`},
+	"safety_warnings": {`INSERT INTO safety_warnings (user_id, source, reason, created_at) VALUES (?1, 'server', 'spam', 't')`},
 	"group_members": {`INSERT INTO user_groups (name, name_norm, created_at, updated_at) VALUES ('g' || ?1, 'g' || ?1, 't', 't')`,
 		`INSERT INTO group_members (group_id, user_id, role, status, join_seq, joined_at, created_at) VALUES ((SELECT id FROM user_groups WHERE name_norm = 'g' || ?1), ?1, 'group_admin', 'active', ?1, 't', 't')`},
+	// #314: a mark of what a default wrote.
+	"default_marks": {`INSERT INTO default_marks (user_id, target, value, applied_at) VALUES (?1, 'interfaceLanguage', '"de"', 't')`},
 }
 
 // refColumns are the columns that point at a user; a table with one of
@@ -137,7 +143,7 @@ func TestSchemaGuardEveryUserTableIsListed(t *testing.T) {
 		}
 	}
 	for _, tb := range auth.UserTables() {
-		if _, ok := seedSQL[tb.Name]; !ok && len(tb.Statements) > 0 && !slices.Contains([]string{"ai_custom_providers", "auth_settings", "smtp_settings", "update_attempts", "offsite_backup_settings", "offsite_backup_runs", "announcements"}, tb.Name) {
+		if _, ok := seedSQL[tb.Name]; !ok && len(tb.Statements) > 0 && !slices.Contains([]string{"ai_custom_providers", "auth_settings", "smtp_settings", "update_attempts", "offsite_backup_settings", "offsite_backup_runs", "announcements", "reports", "hidden_content"}, tb.Name) {
 			t.Errorf("no seed row for %s: extend seedSQL so the deletion test covers it", tb.Name)
 		}
 	}
@@ -197,7 +203,7 @@ func TestDeleteUserRemovesEverythingPersonal(t *testing.T) {
 	sqlDB.Exec(`UPDATE auth_settings SET updated_by = ?`, a)
 
 	prev, err := auth.DeletionPreview(ctx, sqlDB, a)
-	want := auth.Preview{Workspaces: 1, StudyEvents: 1, KeyedRows: 1, Cards: 1, Books: 1, JournalEntries: 1, JournalConversations: 1, JournalPhotos: 1, AIKeys: 1, Sessions: 1, Overlays: 1, Sentences: 1, ExampleReports: 1, PictureReports: 1, AccessTokens: 1, Avatar: 1, AIAudio: 1, TranslationExercises: 1, SearchIndex: 1, Passkeys: 1, LinkedAccounts: 1, OwnThemes: 1, Groups: 1}
+	want := auth.Preview{Workspaces: 1, StudyEvents: 1, KeyedRows: 1, Cards: 1, Books: 1, JournalEntries: 1, JournalConversations: 1, JournalPhotos: 1, AIKeys: 1, Sessions: 1, Overlays: 1, Sentences: 1, ExampleReports: 1, PictureReports: 1, AccessTokens: 1, Avatar: 1, AIAudio: 1, TranslationExercises: 1, SearchIndex: 1, Passkeys: 1, LinkedAccounts: 1, OwnThemes: 1, Groups: 1, Blocks: 1, Warnings: 1}
 	if err != nil || prev != want {
 		t.Fatalf("preview = %+v (%v), want %+v", prev, err, want)
 	}
@@ -383,6 +389,17 @@ func TestExportAndRestoreDecisionsPerTable(t *testing.T) {
 			// #313: listed in account.json for information, never restored.
 			if tb.Export != auth.ExportRows || tb.Restore != auth.RestoreKeep {
 				t.Errorf("group_members: exported for information, kept on restore")
+			}
+		case tb.Name == "default_marks":
+			// #314: bookkeeping of what a default wrote; after a restore every value counts as the user's own.
+			if tb.Export != auth.ExportSkip || tb.Restore != auth.RestoreDrop {
+				t.Errorf("default_marks: skip export (bookkeeping), drop on restore")
+			}
+		case tb.Name == "user_blocks" || tb.Name == "safety_warnings":
+			// #329: listed in account.json for information (the ids are this
+			// server's), never restored.
+			if tb.Export != auth.ExportRows || tb.Restore != auth.RestoreKeep {
+				t.Errorf("%s: exported for information, kept on restore", tb.Name)
 			}
 		case tb.Name == "library_deletions":
 			if tb.Export != auth.ExportSkip || tb.Restore != auth.RestoreDrop {

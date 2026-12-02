@@ -55,6 +55,10 @@ export interface DeletionPreview {
 	ownThemes?: number;
 	/** Group memberships and requests that end (#313). */
 	groups?: number;
+	/** People the account blocked (#329). */
+	blocks?: number;
+	/** Moderators' warnings to the account (#329). */
+	warnings?: number;
 }
 
 export async function listUsers(): Promise<AdminUserDto[]> {

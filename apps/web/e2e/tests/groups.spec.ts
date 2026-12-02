@@ -47,7 +47,7 @@ test('a group admin invites people; members see the group, not its members', asy
 	await page.goto('/groups');
 	await page.getByRole('link', { name }).click();
 	await expect(page.getByRole('heading', { level: 1, name })).toBeVisible();
-	await expect(page.getByRole('heading', { name: msg('groups.members.title') })).toBeVisible();
+	await expect(page.getByRole('heading', { name: msg('groups.members.title'), exact: true })).toBeVisible();
 	await page.getByRole('textbox', { name: msg('groups.members.username'), exact: true }).fill(tom.username);
 	await page.getByRole('button', { name: msg('groups.members.ask'), exact: true }).click();
 	await expect(page.getByRole('status').filter({ hasText: msg('groups.members.asked', { name: tom.username }) })).toBeVisible();
@@ -70,7 +70,7 @@ test('a group admin invites people; members see the group, not its members', asy
 	await tomPage.getByRole('link', { name }).click();
 	await expect(tomPage.getByRole('heading', { level: 1, name })).toBeVisible();
 	await expect(tomPage.getByText(msg('groups.admins', { names: learner.username }))).toBeVisible();
-	await expect(tomPage.getByRole('heading', { name: msg('groups.members.title') })).toHaveCount(0);
+	await expect(tomPage.getByRole('heading', { name: msg('groups.members.title'), exact: true })).toHaveCount(0);
 	await expectNoSidewaysScroll(tomPage, 'the group page as a member');
 
 	// ann joins with the link: the fragment opens the join step, she confirms.
@@ -84,7 +84,7 @@ test('a group admin invites people; members see the group, not its members', asy
 	// The group admin locks the group: tom can no longer leave, the server says so too.
 	await page.reload();
 	await page.getByLabel(msg('groups.field.locked')).check();
-	await page.getByRole('button', { name: msg('groups.settings.save') }).click();
+	await page.getByRole('button', { name: msg('groups.settings.save'), exact: true }).click();
 	await expect(page.getByRole('status').filter({ hasText: msg('groups.settings.saved') })).toBeVisible();
 	await tomPage.reload();
 	await expect(tomPage.getByText(msg('groups.leave.locked'))).toBeVisible();
@@ -112,7 +112,7 @@ test('the server administrator manages a group in Settings → Admin → Groups'
 
 	// Allowing new accounts asks for the administrator's password first.
 	await page.getByLabel(msg('admin.groups.field.newAccounts')).check();
-	await page.getByRole('button', { name: msg('groups.settings.save') }).click();
+	await page.getByRole('button', { name: msg('groups.settings.save'), exact: true }).click();
 	await expect(page.getByText(msg('admin.groups.confirm.newAccounts'))).toBeVisible();
 	await page.getByLabel(msg('admin.reauth.ownPassword')).fill(ADMIN.password);
 	await page.getByRole('button', { name: msg('admin.groups.confirm.submit') }).click();

@@ -115,6 +115,11 @@
 #                    qinqin, Logs). Remove it from the stack after the first
 #                    sign-in. There is no fixed default password. An invalid
 #                    name or password stops the server from starting.
+#   QINQIN_MAINTENANCE  on = start read-only (maintenance mode, #340) whatever
+#                    the database says, e.g. while restoring a backup by
+#                    hand; only removing it and restarting ends it. Empty or
+#                    off = the switch in Settings, Admin, Maintenance decides.
+#   QINQIN_MAINTENANCE_MESSAGE  the banner's message while it is forced on.
 #   QINQIN_METRICS_ADDR  host:port of a separate Prometheus metrics listener,
 #                    e.g. :9090 with a token for a Prometheus container on a
 #                    private network. Empty = off (the default). Never on port
@@ -171,6 +176,8 @@ services:
       QINQIN_BOOTSTRAP_PASSWORD: ${QINQIN_BOOTSTRAP_PASSWORD:-}
       QINQIN_TESSERACT: ${QINQIN_TESSERACT:-}
       QINQIN_AUTO_SEED: ${QINQIN_AUTO_SEED:-}
+      QINQIN_MAINTENANCE: ${QINQIN_MAINTENANCE:-}
+      QINQIN_MAINTENANCE_MESSAGE: ${QINQIN_MAINTENANCE_MESSAGE:-}
       QINQIN_METRICS_ADDR: ${QINQIN_METRICS_ADDR:-}
       QINQIN_METRICS_TOKEN: ${QINQIN_METRICS_TOKEN:-}
       QINQIN_METRICS_TOKEN_FILE: ${QINQIN_METRICS_TOKEN_FILE:-}

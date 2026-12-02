@@ -177,6 +177,30 @@ type Account struct {
 	// information only: a restore never reads it (memberships are the
 	// server's to give). Absent in older archives.
 	Groups []GroupMembership `json:"groups,omitempty"`
+	// Blocks and Warnings (#329) list the people the user blocked (by
+	// username) and the moderators' warnings to the user, for information
+	// only: a restore never reads them (another server's ids are other
+	// people). Absent when empty and in older archives.
+	Blocks   []BlockedPerson  `json:"blocks,omitempty"`
+	Warnings []AccountWarning `json:"warnings,omitempty"`
+}
+
+// BlockedPerson is one line of account.json's blocks.
+type BlockedPerson struct {
+	Username  string `json:"username"`
+	BlockedAt string `json:"blockedAt"`
+}
+
+// AccountWarning is one line of account.json's warnings: where it came from
+// (server | group, with the group's name at export time), the reason code,
+// the moderator's message and when it was given and seen.
+type AccountWarning struct {
+	Source    string  `json:"source"`
+	Group     *string `json:"group"`
+	Reason    string  `json:"reason"`
+	Message   string  `json:"message"`
+	CreatedAt string  `json:"createdAt"`
+	SeenAt    *string `json:"seenAt"`
 }
 
 // GroupMembership is one line of account.json's groups: the group's name

@@ -131,6 +131,7 @@ func hardeningFS() fstest.MapFS {
 	fsys["fonts/a.woff"] = &fstest.MapFile{Data: []byte("wOFF")}
 	fsys["fonts/a.ttf"] = &fstest.MapFile{Data: []byte{0, 1, 0, 0}}
 	fsys["LICENSE.TXT"] = &fstest.MapFile{Data: []byte("licence")}
+	fsys["boot/theme.js"] = &fstest.MapFile{Data: []byte("(function () {})();")}
 	return fsys
 }
 
@@ -141,6 +142,9 @@ func TestCachePolicy(t *testing.T) {
 		{"/index.html", "no-store"},
 		{"/entry/5", "no-store"}, // SPA fallback is the index
 		{"/_app/immutable/entry/app.abc123.js", "public, max-age=31536000, immutable"},
+		// The first-paint scripts (#326: no inline scripts) change with the
+		// app and are revalidated on every load, like the worker.
+		{"/boot/theme.js", "no-cache"},
 	}
 	for _, c := range cases {
 		if got := header(t, h, c.target).Header.Get("Cache-Control"); got != c.want {

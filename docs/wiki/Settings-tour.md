@@ -55,6 +55,10 @@ Providers, keys and model per provider, the active provider, and this hour's usa
 
 Profile (your [profile picture](Accounts-and-sign-in#profile-picture), and email if the server asks for one), password, two-step sign-in, signed-in devices, access tokens for scripts ([API access tokens](API-Access-tokens)), "Your data" (export and restore, and a link to the lookup history), the app and offline section, a link to your **groups** (`/groups`: the groups you are in, invitations to accept or decline, joining with an invite link or code, and, for a group admin, the group's members, invite links and permissions), and Delete account. See [Accounts and sign-in](Accounts-and-sign-in), [Your data](Your-data) and [Install as an app and study offline](Install-and-offline).
 
+## Privacy
+
+**Blocked people** (#329): the people you blocked, with **Unblock**. You block someone where the app shows them (Report or Block next to a group's admins on the group's page, and next to members for a group admin). A block works both ways and silently: neither of you can reach the other or see what the other shares, and they are not told. See [Users, registration and invites](Admin-users-and-registration#reports-and-blocking).
+
 ## Data (administrators)
 
 The tab has two parts, **Packs** and **Languages**. Under Packs administrators install and remove packs: dictionaries, level lists, sentences, frequency lists, grammar lessons, audio, character components, stroke data, themes and fonts; under Languages they register or remove languages. Each pack shows its licence, its data package (revision, size, state, or the error of a failed build), and a theme pack its measured contrast. See [Data packs on the server](Admin-data-packs) ([Settings → Data](Admin-data-packs#settings--data-administrators), [Languages](Admin-data-packs#languages)).
@@ -65,4 +69,4 @@ Other users do not see this tab. What it changes reaches everyone: a new diction
 
 ## Admin (administrators)
 
-Sections Users, Groups, Announcements, Invites, Email, Security, Sign-in, Backup, Storage, Health and Updates (`/settings?tab=admin&section=users` and so on). See [Users, registration and invites](Admin-users-and-registration) (also groups and announcements), [Email, two-step sign-in and security](Admin-email-and-security) (also sign-in services), [Backup, recovery and the command line](Admin-backup-and-recovery), [Storage overview](Admin-storage), [Health checks](Admin-health) and [Updates and the release check](Admin-updates).
+Sections Users, Overview, Groups, Announcements, Reports, Invites, Sign-ups (waiting registrations, #321), Email, Security, Sign-in, Backup, Storage, Health and Updates (`/settings?tab=admin&section=users` and so on). See [Users, registration and invites](Admin-users-and-registration) (also the user overview, groups, announcements and reports), [Email, two-step sign-in and security](Admin-email-and-security) (also sign-in services), [Backup, recovery and the command line](Admin-backup-and-recovery), [Storage overview](Admin-storage), [Health checks](Admin-health) and [Updates and the release check](Admin-updates).

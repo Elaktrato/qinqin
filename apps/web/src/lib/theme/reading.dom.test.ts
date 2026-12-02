@@ -117,9 +117,9 @@ describe('the last reading settings of this device', () => {
 		expect(loadLastReading(s)).toBeNull();
 	});
 
-	describe('the first-paint script in app.html', () => {
-		const html = readFileSync(resolve(__dirname, '../../app.html'), 'utf8');
-		const script = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]).find((s) => s.includes(LAST_READING_KEY));
+	describe('the first-paint script (static/boot/reading.js, loaded by app.html)', () => {
+		// A file of its own since #326 (no inline scripts).
+		const script: string | undefined = readFileSync(resolve(__dirname, '../../../static/boot/reading.js'), 'utf8');
 
 		function run(stored: string | null): void {
 			const s = memoryStorage();

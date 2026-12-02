@@ -451,3 +451,18 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font names stay as they are.
 | server default | der Serverstandard | closed compound |
 | turn off / turn back on (a group admin's narrowing) | ausschalten / wieder einschalten | |
 | your group's settings | die Einstellungen deiner Gruppe | notes start „Die Einstellungen deiner Gruppe erlauben …“ or „… ist durch die Einstellungen deiner Gruppe festgelegt“ |
+
+## Registration approval (#321)
+
+| English | German | Note |
+|---|---|---|
+| sign-up (waiting for approval) / Sign-ups (Admin section) | die Registrierung / „Registrierungen“ | not „Anmeldung“ (sign-in); a pending one is „wartend“, never „unentschieden“ (a draw) |
+| approve / deny | freigeben / ablehnen | the registration is approved, not the person |
+| With approval (registration mode) | Mit Freigabe | |
+| waiting for approval (status heading) | Freigabe ausstehend | no dropped-subject „Wartet …“ |
+| an administrator's invite link | ein Einladungslink der Administration | „von Admins“ would include group admins, whose links queue |
+| ignore (closing line of a mail) | „kannst du diese E-Mail ignorieren“ | „Nachricht“ would clash with the administrator's message block |
+
+| default (for new accounts or members, #314) | die Voreinstellung, die Voreinstellungen | not „Standard“ (that is the server default of a permission) |
+| apply to existing members | für bisherige Mitglieder übernehmen | button „Übernehmen“ |
+| study settings (#314) | die Lerneinstellungen | |

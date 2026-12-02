@@ -422,7 +422,11 @@ func (s *server) handlePasskeyLoginFinish(w http.ResponseWriter, r *http.Request
 	if device == "" {
 		device = auth.DeviceLabel(r.UserAgent())
 	}
-	token, err := auth.NewSession(r.Context(), s.db, u.ID, auth.LoginOptions{Device: device})
+	token, err := s.newSession(r.Context(), u, auth.LoginOptions{Device: device})
+	if errors.Is(err, errMaintenance) {
+		s.writeSignInMaintenance(w, r)
+		return
+	}
 	if err != nil {
 		writeInternal(w, r)
 		return
@@ -539,7 +543,11 @@ func (s *server) handleLoginMFAPasskeyFinish(w http.ResponseWriter, r *http.Requ
 		writeInternal(w, r)
 		return
 	}
-	token, err := auth.NewSession(r.Context(), s.db, u.ID, auth.LoginOptions{Device: ch.Device})
+	token, err := s.newSession(r.Context(), u, auth.LoginOptions{Device: ch.Device})
+	if errors.Is(err, errMaintenance) {
+		s.writeSignInMaintenance(w, r)
+		return
+	}
 	if err != nil {
 		writeInternal(w, r)
 		return

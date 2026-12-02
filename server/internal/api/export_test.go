@@ -4,7 +4,10 @@ import (
 	"context"
 	"database/sql"
 	"io"
+	"maps"
 	"net/http"
+	"slices"
+	"sync/atomic"
 	"time"
 
 	"qinqin/internal/auth"
@@ -143,5 +146,90 @@ func NewWithCeremoniesForTest(sqlDB *sql.DB, dataDir string, opts ...Option) (ht
 		defer s.ceremonies.mu.Unlock()
 		_, ok := s.ceremonies.m[ceremonyKey(token)]
 		return ok
+	}
+}
+
+// OverviewFresh is how long the user overview's activity is cached (#315).
+const OverviewFresh = overviewFresh
+
+// The social guard (#329) in the test build: a trip answers 500 and is
+// counted; TestMain fails the package run on any trip.
+var socialGuardTrips atomic.Int64
+
+func init() {
+	socialGuardTest = func(string) { socialGuardTrips.Add(1) }
+}
+
+// SocialGuardTrips is how many social answers skipped the interaction check.
+func SocialGuardTrips() int64 { return socialGuardTrips.Load() }
+
+// ForgiveSocialGuardTrip takes back one trip (the guard's own test trips it on purpose).
+func ForgiveSocialGuardTrip() { socialGuardTrips.Add(-1) }
+
+// SocialRoutes is the declared social route table.
+func SocialRoutes() map[string]string { return maps.Clone(socialRoutes) }
+
+// NotSocial is the exemption table.
+func NotSocial() map[string]string { return maps.Clone(notSocial) }
+
+// UndeclaredSocialRoutes is the rule of TestEverySocialRouteIsDeclared.
+func UndeclaredSocialRoutes(patterns []string, declared, exempt map[string]string) []string {
+	return undeclaredSocialRoutes(patterns, declared, exempt)
+}
+
+// SocialThrottles are the throttle names of the social actions.
+func SocialThrottles() []string {
+	var out []string
+	for a := range socialActions {
+		out = append(out, socialThrottle(a))
+	}
+	slices.Sort(out)
+	return out
+}
+
+// WithSocialTestRoutes mounts two social routes for the guard's own test:
+// GET /api/social/test-checked/{userId} makes the interaction check, GET
+// /api/social/test-forgot/{userId} forgets it, and GET
+// /api/social/test-list lists the caller's blocked peers' count.
+func WithSocialTestRoutes() Option {
+	return func(s *server) {
+		peer := func(w http.ResponseWriter, r *http.Request) (*model.User, int64, bool) {
+			u := s.requireUser(w, r)
+			if u == nil {
+				return nil, 0, false
+			}
+			id, ok := groupPathID(w, r, "userId", "person")
+			return u, id, ok
+		}
+		s.testRoutes = append(s.testRoutes,
+			route{"GET /api/social/test-checked/{userId}", func(w http.ResponseWriter, r *http.Request) {
+				u, id, ok := peer(w, r)
+				if !ok || !s.requireInteract(w, r, u, id) {
+					return
+				}
+				writeJSON(w, http.StatusOK, map[string]any{"ok": true})
+			}, accUser, nil, noTok, ownSelf},
+			route{"GET /api/social/test-forgot/{userId}", func(w http.ResponseWriter, r *http.Request) {
+				if _, _, ok := peer(w, r); !ok {
+					return
+				}
+				writeJSON(w, http.StatusOK, map[string]any{"ok": true})
+			}, accUser, nil, noTok, ownSelf},
+			route{"GET /api/social/test-list", func(w http.ResponseWriter, r *http.Request) {
+				u := s.requireUser(w, r)
+				if u == nil {
+					return
+				}
+				peers, err := s.blockedPeers(r, u)
+				if err != nil {
+					writeInternal(w, r)
+					return
+				}
+				writeJSON(w, http.StatusOK, map[string]any{"blocked": len(peers)})
+			}, accUser, nil, noTok, ownSelf},
+		)
+		s.testSocial = map[string]bool{
+			"GET /api/social/test-checked/{userId}": true, "GET /api/social/test-forgot/{userId}": true, "GET /api/social/test-list": true,
+		}
 	}
 }

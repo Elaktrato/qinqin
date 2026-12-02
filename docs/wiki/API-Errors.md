@@ -11,6 +11,9 @@ Every error body is JSON `{"error": code, "message": "English sentence"}`. Branc
 | `bad_credentials` | 401 | Wrong username or password at sign-in (anonymous step, not a lost session). |
 | `forbidden` | 403 | The route needs an administrator, or (on a group's group-admin routes, #313) a group admin of that group; a plain member of the group gets it, anyone outside the group gets not_found. |
 | `registration_closed` | 403 | Registration is closed: only an administrator creates accounts (the instance already has users and the mode is closed). |
+| `account_pending` | 403 | Sign-in with the right password of a sign-up that waits for an administrator's approval (#321, registrations.json): no session. Only after the right password; a wrong one is bad_credentials. |
+| `queue_full` | 503 | Registration in the approval mode: 200 sign-ups already wait for approval (#321). Try again later. |
+| `invalid_message` | 422 | An administrator's message in a registration decision is longer than 500 characters or has control characters other than line breaks and tabs (#321). |
 | `invite_invalid` | 403 | The invite link is unknown, expired, used up or revoked (one code and one body for all four, so a guesser learns nothing). |
 | `email_required` | 422 | The email policy is required and no address was sent. |
 | `email_disabled` | 422 | The email policy is off and an address was sent. |
@@ -61,6 +64,8 @@ Every error body is JSON `{"error": code, "message": "English sentence"}`. Branc
 | `confirmation_invalid` | 403 | The passkeyConfirmation or providerConfirmation (#337) of a sensitive action is unknown, expired (5 minutes), already used, or from another session or user. Confirm again. |
 | `email_login_unavailable` | 409 | Sign-in by emailed code is switched off (or the server has no mail): use the password. |
 | `password_login_required` | 403 | Two-step sign-in is required and this account has no authenticator, so an emailed code alone (or a sign-in provider whose two-step sign-in is not trusted, #337, when the second step is email) cannot sign in: use the password. |
+| `maintenance` | 503 | The server is in maintenance (#340, maintenance/): every write is refused before it runs, and a sign-in that is not an administrator's. The body carries maintenance {active, message, until}; Retry-After is the seconds to the expected end when one is set. Nothing was stored: a client keeps what it queued (the review outbox, the lookup buffer) and sends it after maintenance. |
+| `maintenance_forced` | 409 | PUT /api/admin/maintenance tried to end a maintenance that QINQIN_MAINTENANCE forces on: remove the variable and restart the server. |
 | `mail_outage` | 503 | Sign-in refused (fail closed): the account's second step is an emailed code and the server cannot send mail. Retry later; an administrator can fix Admin, Email or run qinqin recover --reset-mfa. |
 | `last_admin` | 409 | The change would leave the instance without an active administrator. |
 | `group_name_taken` | 409 | Another group already has this name (names compare case-folded, #313). |

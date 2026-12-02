@@ -1,0 +1,28 @@
+// Maintenance mode for the administrator (#340, docs/contracts/maintenance/; server:
+// internal/api/maintenance.go): the state with what only an admin sees, and the switch.
+import { api } from './client';
+
+export interface AdminMaintenance {
+	active: boolean;
+	message: string;
+	until: string | null;
+	since: string | null;
+	/** QINQIN_MAINTENANCE keeps it on; it cannot be ended here. */
+	forced: boolean;
+	/** Writes that passed before maintenance began and are still running. */
+	writesInFlight: number;
+}
+
+export interface MaintenanceChange {
+	active: boolean;
+	message?: string;
+	until?: string | null;
+}
+
+export function getAdminMaintenance(): Promise<AdminMaintenance> {
+	return api<AdminMaintenance>('/api/admin/maintenance');
+}
+
+export function putAdminMaintenance(change: MaintenanceChange): Promise<AdminMaintenance> {
+	return api<AdminMaintenance>('/api/admin/maintenance', { method: 'PUT', body: change });
+}
