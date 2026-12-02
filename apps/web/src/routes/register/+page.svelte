@@ -117,7 +117,7 @@
 		<form onsubmit={submit}>
 			<!-- The honeypot (#321): off screen and out of the tab order and the accessibility tree. -->
 			<div class="hp" aria-hidden="true">
-				<label>{t('auth.register.website')} <input name="website" type="text" tabindex="-1" autocomplete="off" bind:value={website} /></label>
+				<Field label={t('auth.register.website')} name="website" autocomplete="off" tabindex={-1} bind:value={website} />
 			</div>
 			<Field
 				label={t('auth.signIn.username')}
