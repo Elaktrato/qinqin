@@ -15,6 +15,7 @@
 	import { listRegistrations } from '$lib/api/registrations';
 	import { onMount } from 'svelte';
 	import SecurityAdmin from '$lib/admin/SecurityAdmin.svelte';
+	import SignInAdmin from '$lib/admin/SignInAdmin.svelte';
 	import StorageAdmin from '$lib/admin/StorageAdmin.svelte';
 	import UpdatesAdmin from '$lib/admin/UpdatesAdmin.svelte';
 	import UserOverview from '$lib/admin/UserOverview.svelte';
@@ -63,6 +64,8 @@
 	<EmailAdmin />
 {:else if section === 'inactivity'}
 	<InactivityAdmin />
+{:else if section === 'signin'}
+	<SignInAdmin />
 {:else if section === 'backup'}
 	<ServerBackup />
 	<OffsiteBackup />

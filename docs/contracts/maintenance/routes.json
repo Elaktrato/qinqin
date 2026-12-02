@@ -14,6 +14,10 @@
 			"class": "write"
 		},
 		{
+			"pattern": "DELETE /api/account/oidc/links/{id}",
+			"class": "write"
+		},
+		{
 			"pattern": "DELETE /api/account/passkeys/{id}",
 			"class": "write"
 		},
@@ -55,6 +59,10 @@
 		},
 		{
 			"pattern": "DELETE /api/admin/languages/{code}",
+			"class": "write"
+		},
+		{
+			"pattern": "DELETE /api/admin/oidc/providers/{id}",
 			"class": "write"
 		},
 		{
@@ -190,6 +198,10 @@
 			"class": "read"
 		},
 		{
+			"pattern": "GET /api/account/oidc",
+			"class": "read"
+		},
+		{
 			"pattern": "GET /api/account/passkeys",
 			"class": "read"
 		},
@@ -267,6 +279,10 @@
 		},
 		{
 			"pattern": "GET /api/admin/offsite-backup",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/admin/oidc/providers",
 			"class": "read"
 		},
 		{
@@ -375,6 +391,10 @@
 		},
 		{
 			"pattern": "GET /api/auth/me",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/auth/oidc/callback",
 			"class": "read"
 		},
 		{
@@ -850,6 +870,14 @@
 			"class": "write"
 		},
 		{
+			"pattern": "POST /api/account/oidc/{slug}/confirm",
+			"class": "allow"
+		},
+		{
+			"pattern": "POST /api/account/oidc/{slug}/link",
+			"class": "write"
+		},
+		{
 			"pattern": "POST /api/account/passkeys/confirm/begin",
 			"class": "allow"
 		},
@@ -940,6 +968,10 @@
 		{
 			"pattern": "POST /api/admin/offsite-backup/run",
 			"class": "allow"
+		},
+		{
+			"pattern": "POST /api/admin/oidc/providers",
+			"class": "write"
 		},
 		{
 			"pattern": "POST /api/admin/packs",
@@ -1068,6 +1100,14 @@
 		{
 			"pattern": "POST /api/auth/logout",
 			"class": "allow"
+		},
+		{
+			"pattern": "POST /api/auth/oidc/complete",
+			"class": "sign-in"
+		},
+		{
+			"pattern": "POST /api/auth/oidc/{slug}/start",
+			"class": "sign-in"
 		},
 		{
 			"pattern": "POST /api/auth/passkey/begin",
@@ -1323,6 +1363,10 @@
 		},
 		{
 			"pattern": "PUT /api/admin/offsite-backup",
+			"class": "write"
+		},
+		{
+			"pattern": "PUT /api/admin/oidc/providers/{id}",
 			"class": "write"
 		},
 		{

@@ -55,6 +55,7 @@ func columns(custom map[string]string) []sealedValue {
 				}
 				return offsite.SecretAAD(t), nil
 			}}},
+		{"sign-in provider client secrets", auth.OIDCSecretColumn},
 		{"web push key", secretbox.Column{Table: "push_vapid", Keys: []string{"id"}, Ct: "private_ct", Nonce: "private_nonce", FP: "secret_fp",
 			AAD: func([]any) (string, error) { return reminders.VAPIDAAD, nil }}},
 	}
@@ -284,7 +285,8 @@ type Forgotten struct {
 // Forget clears the sealed values that neither current nor previous opens
 // (by fingerprint), in one transaction, so they read as never set: AI keys
 // are deleted (users enter them again), the SMTP password and the off-site
-// credential are emptied (the administrator enters them again), a pending
+// credential and sign-in provider client secrets are emptied (the
+// administrator enters them again), a pending
 // authenticator setup is dropped, and an unreadable web push key is deleted
 // with every push subscription made for it (browsers subscribe again to the
 // new key). Confirmed authenticator secrets are kept and named.
@@ -316,6 +318,9 @@ func Forget(ctx context.Context, db *sql.DB, current, previous *secretbox.Sealer
 			`UPDATE smtp_settings SET password_ct = NULL, password_nonce = NULL, secret_fp = NULL WHERE ` + unknown("secret_fp", "password_ct"), ""},
 		{"off-site backup credential", "offsite_backup_settings.secret_ct",
 			`UPDATE offsite_backup_settings SET secret_ct = NULL, secret_nonce = NULL, secret_fp = NULL WHERE ` + unknown("secret_fp", "secret_ct"), ""},
+		// A sign-in provider's client secret (#337) is emptied: the administrator enters it again.
+		{"sign-in provider client secrets", "oidc_providers.secret_ct",
+			`UPDATE oidc_providers SET secret_ct = NULL, secret_nonce = NULL, secret_fp = NULL WHERE ` + unknown("secret_fp", "secret_ct"), ""},
 		{"web push key", "push_vapid.private_ct", `DELETE FROM push_vapid WHERE ` + unknown("secret_fp", "private_ct"), `DELETE FROM push_subscriptions`},
 	}
 	for _, s := range steps {

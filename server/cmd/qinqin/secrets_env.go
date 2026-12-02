@@ -57,6 +57,12 @@ func rotateSecrets(ctx context.Context, sqlDB *sql.DB, sec secrets, svc *mail.Se
 	if err != nil {
 		logf("rotating the mail password to the new QINQIN_SECRET failed: %v", err)
 	}
+	oidc := &auth.OIDCProviders{DB: sqlDB, Current: sec.Current, Previous: sec.Previous}
+	if n, err := oidc.Rotate(ctx); err != nil {
+		logf("rotating sign-in provider secrets to the new QINQIN_SECRET failed: %v", err)
+	} else if n > 0 {
+		logf("rotated %d sign-in provider secrets to the new QINQIN_SECRET", n)
+	}
 	// The web push key is otherwise re-sealed only on its first use after the
 	// restart, which may be days away; do it now so PREVIOUS can go at once.
 	var hasKey int

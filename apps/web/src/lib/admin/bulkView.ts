@@ -57,6 +57,8 @@ export function previewLines(p: BulkPreview): string[] {
 	];
 	if (p.tokens > 0) lines.push(t('admin.bulk.preview.tokenLine', { tokens: t('admin.bulk.preview.tokens', { count: p.tokens }) }));
 	if (p.includesSelf) lines.push(t('admin.bulk.preview.includesSelf'));
+	// Accounts made through a sign-in provider have no password (#337).
+	if ((p.passwordless ?? 0) > 0) lines.push(t('admin.bulk.preview.passwordless', { count: p.passwordless! }));
 	return lines;
 }
 

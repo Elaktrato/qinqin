@@ -27,33 +27,49 @@ const (
 
 // maintenanceClasses is the class of every route pattern.
 var maintenanceClasses = map[string]maintClass{
-	"GET /healthz":                                                 mRead,
-	"GET /api/version":                                             mRead,
-	"GET /api/maintenance":                                         mRead,
-	"GET /api/admin/maintenance":                                   mRead,
-	"PUT /api/admin/maintenance":                                   mAllow, // ends (or changes) maintenance
-	"GET /api/admin/update":                                        mRead,
-	"PATCH /api/admin/update/settings":                             mWrite,
-	"POST /api/admin/update/check":                                 mAllow, // updates are maintenance work (#153)
-	"GET /api/admin/update/apply":                                  mRead,
-	"POST /api/admin/update/apply":                                 mAllow, // updates are maintenance work (#153, #155)
-	"POST /api/admin/update/provider/test":                         mAllow, // updates are maintenance work (#155)
-	"POST /api/admin/update/seed":                                  mAllow, // re-seeding after an update (#155)
-	"POST /api/auth/register":                                      mWrite,
-	"POST /api/auth/login":                                         mSignIn,
-	"POST /api/auth/login/mfa":                                     mSignIn,
-	"POST /api/auth/login/mfa/email":                               mSignIn,
-	"POST /api/auth/passkey/begin":                                 mSignIn,
-	"POST /api/auth/passkey/finish":                                mSignIn,
-	"POST /api/auth/login/mfa/passkey/begin":                       mSignIn,
-	"POST /api/auth/login/mfa/passkey/finish":                      mSignIn,
-	"GET /api/account/passkeys":                                    mRead,
-	"POST /api/account/passkeys/register/begin":                    mWrite,
-	"POST /api/account/passkeys/register/finish":                   mWrite,
-	"PATCH /api/account/passkeys/{id}":                             mWrite,
-	"DELETE /api/account/passkeys/{id}":                            mWrite,
-	"POST /api/account/passkeys/confirm/begin":                     mAllow, // confirms an allowed admin action with a passkey
-	"POST /api/account/passkeys/confirm/finish":                    mAllow, // confirms an allowed admin action with a passkey
+	"GET /healthz":                               mRead,
+	"GET /api/version":                           mRead,
+	"GET /api/maintenance":                       mRead,
+	"GET /api/admin/maintenance":                 mRead,
+	"PUT /api/admin/maintenance":                 mAllow, // ends (or changes) maintenance
+	"GET /api/admin/update":                      mRead,
+	"PATCH /api/admin/update/settings":           mWrite,
+	"POST /api/admin/update/check":               mAllow, // updates are maintenance work (#153)
+	"GET /api/admin/update/apply":                mRead,
+	"POST /api/admin/update/apply":               mAllow, // updates are maintenance work (#153, #155)
+	"POST /api/admin/update/provider/test":       mAllow, // updates are maintenance work (#155)
+	"POST /api/admin/update/seed":                mAllow, // re-seeding after an update (#155)
+	"POST /api/auth/register":                    mWrite,
+	"POST /api/auth/login":                       mSignIn,
+	"POST /api/auth/login/mfa":                   mSignIn,
+	"POST /api/auth/login/mfa/email":             mSignIn,
+	"POST /api/auth/passkey/begin":               mSignIn,
+	"POST /api/auth/passkey/finish":              mSignIn,
+	"POST /api/auth/login/mfa/passkey/begin":     mSignIn,
+	"POST /api/auth/login/mfa/passkey/finish":    mSignIn,
+	"GET /api/account/passkeys":                  mRead,
+	"POST /api/account/passkeys/register/begin":  mWrite,
+	"POST /api/account/passkeys/register/finish": mWrite,
+	"PATCH /api/account/passkeys/{id}":           mWrite,
+	"DELETE /api/account/passkeys/{id}":          mWrite,
+	"POST /api/account/passkeys/confirm/begin":   mAllow, // confirms an allowed admin action with a passkey
+	"POST /api/account/passkeys/confirm/finish":  mAllow, // confirms an allowed admin action with a passkey
+	// Sign-in providers (#337): start, the callback and completion are
+	// sign-in steps (a flow in memory; completion gives a session only to an
+	// administrator and makes no account during maintenance); linking,
+	// unlinking and the provider settings are writes; a provider
+	// confirmation only proves the person, like a passkey confirmation.
+	"POST /api/auth/oidc/{slug}/start":                             mSignIn,
+	"GET /api/auth/oidc/callback":                                  mRead, // turns a flow into a handoff in memory; the session comes from complete
+	"POST /api/auth/oidc/complete":                                 mSignIn,
+	"GET /api/account/oidc":                                        mRead,
+	"POST /api/account/oidc/{slug}/link":                           mWrite,
+	"POST /api/account/oidc/{slug}/confirm":                        mAllow, // confirms an allowed admin action, like a passkey confirmation
+	"DELETE /api/account/oidc/links/{id}":                          mWrite,
+	"GET /api/admin/oidc/providers":                                mRead,
+	"POST /api/admin/oidc/providers":                               mWrite,
+	"PUT /api/admin/oidc/providers/{id}":                           mWrite,
+	"DELETE /api/admin/oidc/providers/{id}":                        mWrite,
 	"POST /api/auth/email-login/start":                             mWrite,
 	"POST /api/auth/email-login/verify":                            mWrite,
 	"POST /api/auth/logout":                                        mAllow, // signing out never waits

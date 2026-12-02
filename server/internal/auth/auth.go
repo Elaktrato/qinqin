@@ -240,6 +240,12 @@ func LoginWith(ctx context.Context, sqlDB *sql.DB, username, password string, o 
 	if err != nil {
 		return LoginResult{}, fmt.Errorf("select user %q: %w", username, err)
 	}
+	if hash == "" {
+		// An account made through a sign-in provider has no password
+		// (#337): it fails like a wrong one, after the same argon2 run.
+		verifyPassword(dummyHash(), password)
+		return LoginResult{}, ErrBadCredentials
+	}
 	if !verifyPassword(hash, password) {
 		return LoginResult{}, ErrBadCredentials
 	}

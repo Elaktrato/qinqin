@@ -20,6 +20,12 @@
 			"owner": "self"
 		},
 		{
+			"pattern": "DELETE /api/account/oidc/links/{id}",
+			"access": "user",
+			"token": null,
+			"owner": "object"
+		},
+		{
 			"pattern": "DELETE /api/account/passkeys/{id}",
 			"access": "user",
 			"token": null,
@@ -81,6 +87,12 @@
 		},
 		{
 			"pattern": "DELETE /api/admin/languages/{code}",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "DELETE /api/admin/oidc/providers/{id}",
 			"access": "admin",
 			"token": null,
 			"owner": "admin"
@@ -296,6 +308,12 @@
 			"owner": "ticket"
 		},
 		{
+			"pattern": "GET /api/account/oidc",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
 			"pattern": "GET /api/account/passkeys",
 			"access": "user",
 			"token": null,
@@ -412,6 +430,12 @@
 		{
 			"pattern": "GET /api/admin/offsite-backup",
 			"access": "admin-signed-in",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "GET /api/admin/oidc/providers",
+			"access": "admin",
 			"token": null,
 			"owner": "admin"
 		},
@@ -592,6 +616,12 @@
 			],
 			"token": null,
 			"owner": "self"
+		},
+		{
+			"pattern": "GET /api/auth/oidc/callback",
+			"access": "public",
+			"token": null,
+			"owner": "server"
 		},
 		{
 			"pattern": "GET /api/auth/options",
@@ -1428,6 +1458,18 @@
 			"owner": "self"
 		},
 		{
+			"pattern": "POST /api/account/oidc/{slug}/confirm",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
+			"pattern": "POST /api/account/oidc/{slug}/link",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
 			"pattern": "POST /api/account/passkeys/confirm/begin",
 			"access": "user",
 			"token": null,
@@ -1565,6 +1607,12 @@
 		{
 			"pattern": "POST /api/admin/offsite-backup/run",
 			"access": "admin-signed-in",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "POST /api/admin/oidc/providers",
+			"access": "admin",
 			"token": null,
 			"owner": "admin"
 		},
@@ -1763,6 +1811,18 @@
 			],
 			"token": null,
 			"owner": "self"
+		},
+		{
+			"pattern": "POST /api/auth/oidc/complete",
+			"access": "public",
+			"token": null,
+			"owner": "server"
+		},
+		{
+			"pattern": "POST /api/auth/oidc/{slug}/start",
+			"access": "public",
+			"token": null,
+			"owner": "server"
 		},
 		{
 			"pattern": "POST /api/auth/passkey/begin",
@@ -2172,6 +2232,12 @@
 		{
 			"pattern": "PUT /api/admin/offsite-backup",
 			"access": "admin-signed-in",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "PUT /api/admin/oidc/providers/{id}",
+			"access": "admin",
 			"token": null,
 			"owner": "admin"
 		},

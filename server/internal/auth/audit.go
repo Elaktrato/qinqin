@@ -53,6 +53,8 @@ var auditKeys = map[string]bool{
 	// such as user or deck); the reason and the action are fixed codes in
 	// "reason" and "to". Never the note or a warning's message.
 	"reportId": true, "kind": true,
+	// Sign-in providers (#337) use "provider" (the provider's slug, chosen by
+	// an administrator) and "field"; never a subject, an email or a token.
 }
 
 // maxAuditValue caps a string detail value (in bytes).

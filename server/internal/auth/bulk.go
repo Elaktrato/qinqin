@@ -126,6 +126,10 @@ type BulkPreview struct {
 	TokenOwners  int64 `json:"tokenOwners"`
 	Reachable    int64 `json:"reachableByEmail"`
 	IncludesSelf bool  `json:"includesSelf"`
+	// Passwordless counts the accounts without a password (made through a
+	// sign-in provider, #337): a required password change skips them and
+	// signs them out instead.
+	Passwordless int64 `json:"passwordless"`
 }
 
 // PreviewBulk counts what a bulk action on scope would reach.
@@ -145,13 +149,14 @@ func PreviewBulk(ctx context.Context, sqlDB *sql.DB, actorID, actorSessionID int
 		if id == actorID {
 			p.IncludesSelf = true
 		}
-		var sessions, tokens, reachable int64
+		var sessions, tokens, reachable, passwordless int64
 		if err := tx.QueryRowContext(ctx, `
 			SELECT (SELECT COUNT(*) FROM sessions WHERE user_id = ?1 AND id <> ?2),
 			       (SELECT COUNT(*) FROM access_tokens WHERE user_id = ?1),
 			       (SELECT COUNT(*) FROM users WHERE id = ?1 AND id <> ?3 AND email IS NOT NULL
-			          AND email_verified_at IS NOT NULL AND disabled_at IS NULL)`,
-			id, actorSessionID, actorID).Scan(&sessions, &tokens, &reachable); err != nil {
+			          AND email_verified_at IS NOT NULL AND disabled_at IS NULL),
+			       (SELECT COUNT(*) FROM users WHERE id = ?1 AND id <> ?3 AND hash = '')`,
+			id, actorSessionID, actorID).Scan(&sessions, &tokens, &reachable, &passwordless); err != nil {
 			return BulkPreview{}, fmt.Errorf("bulk preview: %w", err)
 		}
 		p.Sessions += sessions
@@ -160,6 +165,7 @@ func PreviewBulk(ctx context.Context, sqlDB *sql.DB, actorID, actorSessionID int
 			p.TokenOwners++
 		}
 		p.Reachable += reachable
+		p.Passwordless += passwordless
 	}
 	return p, nil
 }
@@ -179,7 +185,11 @@ type BulkResult struct {
 	Sessions    int64
 	Tokens      int64
 	SkippedSelf bool // the acting administrator was in scope and not flagged
-	Notify      []MailTarget
+	// SkippedPasswordless counts the accounts without a password (#337) a
+	// required change did not flag: there is no password to change, so they
+	// are signed out and their access tokens revoked instead.
+	SkippedPasswordless int64
+	Notify              []MailTarget
 }
 
 // Bulk runs a bulk action in one transaction, under the users mutex: every
@@ -220,6 +230,20 @@ func (u *Users) Bulk(ctx context.Context, actorID, actorSessionID int64, scope B
 			}
 			changed = sessions+tokens > 0
 		case a.RequireChange:
+			has, herr := HasPassword(ctx, tx, id)
+			if herr != nil {
+				return BulkResult{}, herr
+			}
+			if !has {
+				// No password to change (#337): flagging would lock the person
+				// out (a restricted session cannot confirm with the provider).
+				res.SkippedPasswordless++
+				if sessions, tokens, err = signOutTx(ctx, tx, actorID, id, 0, true); err != nil {
+					return BulkResult{}, err
+				}
+				changed = sessions+tokens > 0
+				break
+			}
 			if sessions, tokens, err = forceChangeCountTx(ctx, tx, id, actorID); err != nil {
 				return BulkResult{}, err
 			}

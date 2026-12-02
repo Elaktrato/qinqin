@@ -63,6 +63,9 @@ var Inventory = []Entry{
 	{"push_vapid", "private_ct", Sealed, "the server's web push (VAPID) private key"},
 	{"push_vapid", "private_nonce", SealMeta, "nonce of private_ct"},
 	{"push_vapid", "secret_fp", SealMeta, "fingerprint of the secret that sealed private_ct"},
+	{"oidc_providers", "secret_ct", Sealed, "a sign-in provider's OAuth client secret (#337); bound to the provider row"},
+	{"oidc_providers", "secret_nonce", SealMeta, "nonce of secret_ct"},
+	{"oidc_providers", "secret_fp", SealMeta, "fingerprint of the secret that sealed secret_ct"},
 
 	// Hashed.
 	{"users", "hash", Hashed, "argon2id of the password"},

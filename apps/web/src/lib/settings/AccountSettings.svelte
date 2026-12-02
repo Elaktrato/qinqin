@@ -25,6 +25,7 @@
 	import ProfilePicture from '$lib/account/ProfilePicture.svelte';
 	import TwoFactorManage from '$lib/account/TwoFactorManage.svelte';
 	import Passkeys from '$lib/account/Passkeys.svelte';
+	import LinkedAccounts from '$lib/account/LinkedAccounts.svelte';
 	import EmailVerify from '$lib/account/EmailVerify.svelte';
 	import { mailAvailable } from '$lib/account/mfaView';
 	import { DEFAULT_POLICY, confirmProblem, passwordProblem, type PasswordPolicy } from '$lib/account/passwordRules';
@@ -322,7 +323,10 @@
 
 <TwoFactorManage options={optionsAll} />
 <Passkeys />
+<LinkedAccounts />
 
+<!-- An account made through a sign-in provider sets its first password under Linked accounts (#337). -->
+{#if app.auth.user?.hasPassword !== false}
 <Section title={t('settings.account.password.title')}>
 	<form onsubmit={submitPassword} class="stack">
 		<Field
@@ -360,6 +364,7 @@
 		>
 	</form>
 </Section>
+{/if}
 
 <Section title={t('settings.account.sessions.title')}>
 	<p class="hint">{t('settings.account.sessions.intro')}</p>

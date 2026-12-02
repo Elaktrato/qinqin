@@ -80,3 +80,41 @@ func TestAdminReauthRulesMatchTheContract(t *testing.T) {
 		}
 	}
 }
+
+// The oidcProvider rows (#337): when a provider update needs the acting
+// administrator's re-authentication.
+func TestOIDCProviderReauthRulesMatchTheContract(t *testing.T) {
+	raw, err := os.ReadFile("../../../docs/contracts/auth/admin-reauth.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var fx struct {
+		OIDCProvider []struct {
+			Name    string
+			Current struct {
+				Enabled     bool   `json:"enabled"`
+				AllowSignup bool   `json:"allowSignup"`
+				TrustMFA    bool   `json:"trustMfa"`
+				ClientID    string `json:"clientId"`
+			}
+			Patch  json.RawMessage
+			Reauth bool
+		} `json:"oidcProvider"`
+	}
+	if err := json.Unmarshal(raw, &fx); err != nil {
+		t.Fatal(err)
+	}
+	if len(fx.OIDCProvider) == 0 {
+		t.Fatal("no oidcProvider rows")
+	}
+	for _, c := range fx.OIDCProvider {
+		var b adminOIDCBody
+		if err := json.Unmarshal(c.Patch, &b); err != nil {
+			t.Fatal(err)
+		}
+		cur := auth.OIDCProvider{Enabled: c.Current.Enabled, AllowSignup: c.Current.AllowSignup, TrustMFA: c.Current.TrustMFA, ClientID: c.Current.ClientID}
+		if got := oidcUpdateNeedsReauth(cur, b); got != c.Reauth {
+			t.Errorf("%s: reauth = %v, fixture says %v", c.Name, got, c.Reauth)
+		}
+	}
+}

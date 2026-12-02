@@ -30,6 +30,7 @@ a test fails when a new one is not. The secrets:
 | `smtp_settings.password_ct` | The SMTP password |
 | `offsite_backup_settings.secret_ct` | The S3 secret access key or the WebDAV password |
 | `push_vapid.private_ct` | The server's web push (VAPID) private key |
+| `oidc_providers.secret_ct` | A sign-in provider's OAuth client secret (#337) |
 
 **Hashed** (only a one-way hash is stored; the value itself is shown once and never again):
 
@@ -115,7 +116,7 @@ If the secret of the server that made a backup is lost, the restore still works,
   credential again. Web push reminders stop: the push key cannot be read.
 - `qinqin secret forget-unreadable` clears what can be entered again, in one transaction: it deletes the unreadable AI
   keys and push key (with every push subscription made for it: people turn push notifications on again in Settings, which
-  subscribes their browser to the new key), and empties the SMTP password and the off-site credential. It
+  subscribes their browser to the new key), and empties the SMTP password, the off-site credential and sign-in provider client secrets. It
   never removes an authenticator: it names those users instead.
 - **Users with an authenticator app cannot pass the second step with it**: they sign in with a passkey or a recovery
   code (hashed, so unaffected), or an administrator resets their two-step sign-in (Settings → Admin → Users).

@@ -3,6 +3,12 @@ import fixture from '../../../../../docs/contracts/auth/admin-bulk.json';
 import { bulkNeedsCode, bulkRequest, canApply, doneText, effectiveOptions, NO_OPTIONS, previewLines } from './bulkView';
 
 describe('bulk account actions (docs/contracts/auth/admin-bulk.json)', () => {
+	it('says when accounts without a password are signed out instead (#337)', () => {
+		const lines = previewLines({ ...fixture.preview.body, passwordless: 2 });
+		expect(lines.at(-1)).toBe('2 accounts have no password (they sign in through a sign-in service): a required password change signs them out instead.');
+		expect(previewLines(fixture.preview.body).some((l) => l.includes('no password'))).toBe(false);
+	});
+
 	it('a required change also signs out and revokes tokens', () => {
 		expect(effectiveOptions({ ...NO_OPTIONS, requireChange: true })).toMatchObject({ signOut: true, revokeTokens: true });
 		expect(effectiveOptions({ ...NO_OPTIONS, signOut: true })).toMatchObject({ revokeTokens: false });

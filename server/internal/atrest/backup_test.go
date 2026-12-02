@@ -191,8 +191,8 @@ func TestRestoreUnderAnotherSecret(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if Unreadable(st) != 8 { // newWorld's 7 and carol's authenticator
-		t.Errorf("unreadable = %d, want 8 (%+v)", Unreadable(st), st)
+	if Unreadable(st) != 9 { // newWorld's 8 and carol's authenticator
+		t.Errorf("unreadable = %d, want 9 (%+v)", Unreadable(st), st)
 	}
 	var carol int64
 	restored.QueryRow(`SELECT id FROM users WHERE username = 'carol'`).Scan(&carol)

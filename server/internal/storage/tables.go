@@ -69,6 +69,8 @@ var serverTables = []string{
 	"announcements", "announcement_texts", "announcement_groups",
 	"inactivity_policy", "inactivity_exempt_groups", // #341: the policy and its exempt groups; the per-account state is user data
 	"user_groups",                              // #313: the groups themselves; their memberships are user data
+	"oidc_providers",                           // #337: the sign-in providers an administrator configured; the links are user data
+	"user_groups",                              // #313: the groups themselves; their memberships are user data
 	"permission_defaults", "group_permissions", // #319: server defaults and what each group gives; no user column
 	"reports", "hidden_content", // #329: moderation records; blocks and warnings are user data
 	"maintenance_state",                                // #340: the maintenance switch, its message and expected end

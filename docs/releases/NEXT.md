@@ -129,6 +129,12 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   page keeps JMdict in full, and hiding the dictionary in a workspace brings the full popup back. The Grammar list
   filters by topic (OpenJLPT's tags, shared with qinqin's own lessons through the same point) and a lesson shows its
   topics (contract 81). Run `qinqin seed` to install the new packs on an existing server.
+- **Sign-in services and linked accounts** (#337): an administrator adds OpenID Connect services (Keycloak,
+  Authentik, Authelia, Google, Microsoft) in Settings → Admin → Sign-in; people sign in with **Continue with …**,
+  link and unlink them in Settings → Account → Linked accounts, and new accounts can come through a service where the
+  registration mode and the service allow it. Linking needs your password; an email address never links an account
+  by itself. Needs `QINQIN_PUBLIC_URL` (HTTPS); a service on your LAN needs `QINQIN_OIDC_ALLOW_PRIVATE=1`. Not yet in
+  the Android app.
 - **Passkeys** (#156): add passkeys in Settings → Account and sign in with your fingerprint, face or device PIN, with no
   password; a passkey is also the second step after a password and can confirm sensitive changes (access tokens,
   removing passkeys, deleting the account). Bound to the server's public address: set `QINQIN_PUBLIC_URL` (new) or the

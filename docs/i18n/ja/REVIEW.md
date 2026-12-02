@@ -847,3 +847,28 @@ Five keys (`admin.security.passwords.fixed`, `.commonOn`, `.commonOff`, `admin.b
 checklist lines already reviewed use 大文字・小文字.
 
 ## Registration approval (2026-12-02, #321)
+
+## Sign-in services and linked accounts (2026-12-02, #337)
+
+The 104 new keys (`auth.oidc.*`, `account.linked.*`, `admin.signin.*`, `settings.admin.signin`,
+`admin.delete.preview.linkedAccounts` and 14 `apiError.*` codes), read by two native-Japanese teacher agents (R1, R2,
+`claude -p --effort high`, no tools) with the screens described and the glossary. Applied (builder's decisions):
+
+- Agreed by both: the button is also on the sign-up page, so not ログイン: 「{provider}で続ける」 (R2; R1 proposed
+  続行) and the name hint quotes it; ほかのサービスのアカウント wherever a bare ほかのアカウント / このアカウント could mean
+  the qinqin account (`orSignInWith`, `orSignUpWith`, `linkedNotice`, `apiError.oidcNotLinked` in R2's form);
+  ブラウザ (not ブラウザー) as in the glossary; the button stem 連携 / {provider}を連携 like 参加 and 招待; the
+  re-authentication pattern ご自身のパスワードの入力が必要です in `account.linked.intro`; `failed` without the mixed
+  tenses; 半角英小文字 in `slugHint`; a clearer `allowSignupHint` (R1's form); `oidcWrongAccount`
+  「別のアカウントでログインしました。」 (R2's form); `noSecret` 設定されていないため (R2).
+- One reviewer, applied: `error.cancelled` が (R2), `confirmedReady` 本人確認済みです (R2), `callback` 次の (R1),
+  `needsHttps` ドメイン名を使ったhttps://で始まるアドレス (R2), `signupOn` 新規登録可 (R2), `oidcHandoffInvalid`
+  別のタブやブラウザ (R1), `providerDiscoveryFailed` オフにして保存 (R1); `linkedNotice` keeps でも (R1: the password
+  still signs in too).
+
+## Bulk password change and accounts without a password (2026-12-02, #337 × #316)
+
+One new key, `admin.bulk.preview.passwordless`, read by two native-teacher agents (R1, R2, `claude -p --effort high`,
+no tools). Both proposed a rewrite; applied as they agreed (German: both the same text, the passive „wird abgemeldet“
+and „Anmeldung über einen Anmeldedienst“, since an account does not sign itself in; Japanese: 「該当するアカウント」 for
+any count, and R2's 「ログイン用サービスを利用しています」 against the doubled ログイン).

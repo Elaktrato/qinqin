@@ -50,7 +50,7 @@ async function waitHealthy(url: string, proc: ChildProcess, logFile: string, dea
 export async function startServer(
 	logDir: string,
 	name: string,
-	opts: { seed?: string; localhost?: boolean } = {}
+	opts: { seed?: string; localhost?: boolean; env?: Record<string, string> } = {}
 ): Promise<RunningServer> {
 	const bin = process.env.QINQIN_E2E_BIN;
 	const template = process.env.QINQIN_E2E_TEMPLATE;
@@ -82,7 +82,7 @@ export async function startServer(
 		// Its own process group: teardown signals the whole group, so nothing
 		// serve starts outlives it.
 		const proc = spawn(bin, ['serve', '--addr', `127.0.0.1:${port}`, '--data', dataDir], {
-			env: { ...serverEnv(packs), QINQIN_BACKUP_LOCAL_DIR: offsite, ...(opts.localhost ? { QINQIN_PUBLIC_URL: url } : {}) },
+			env: { ...serverEnv(packs), QINQIN_BACKUP_LOCAL_DIR: offsite, ...(opts.localhost ? { QINQIN_PUBLIC_URL: url } : {}), ...(opts.env ?? {}) },
 			stdio: ['ignore', 'pipe', 'pipe'],
 			detached: true
 		});

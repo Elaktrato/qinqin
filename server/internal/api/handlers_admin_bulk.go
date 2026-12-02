@@ -126,7 +126,7 @@ func (s *server) handleAdminBulk(w http.ResponseWriter, r *http.Request) {
 	}
 	writeJSON(w, http.StatusOK, map[string]any{
 		"users": res.Users, "sessions": res.Sessions, "tokens": res.Tokens,
-		"skippedSelf": res.SkippedSelf, "emailsQueued": queued,
+		"skippedSelf": res.SkippedSelf, "skippedPasswordless": res.SkippedPasswordless, "emailsQueued": queued,
 	})
 }
 

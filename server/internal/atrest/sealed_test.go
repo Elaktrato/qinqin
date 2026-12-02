@@ -98,6 +98,11 @@ func newWorld(t *testing.T, s *secretbox.Sealer, other map[string]*secretbox.Sea
 	ct, n = seal(t, sl, "canary-vapid", reminders.VAPIDAAD)
 	exec(t, db, `INSERT INTO push_vapid (id, public_key, private_ct, private_nonce, secret_fp, created_at) VALUES (1, 'pub', ?, ?, ?, 't')`, ct, n, sl.Fingerprint())
 	w.plain["push_vapid.private_ct"] = "canary-vapid"
+	sl = by("oidc_providers.secret_ct")
+	ct, n = seal(t, sl, "canary-oidc", auth.OIDCClientSecretAAD(1))
+	exec(t, db, `INSERT INTO oidc_providers (id, slug, name, issuer, client_id, secret_ct, secret_nonce, secret_fp, created_at, updated_at)
+		VALUES (1, 'kc', 'Keycloak', 'https://id.example.org', 'qinqin', ?, ?, ?, 't', 't')`, ct, n, sl.Fingerprint())
+	w.plain["oidc_providers.secret_ct"] = "canary-oidc"
 	return w
 }
 
@@ -180,8 +185,8 @@ func TestRotateReSealsEverySealedValueInOneGo(t *testing.T) {
 			t.Errorf("%s: %+v", c.Column, c)
 		}
 	}
-	if moved != 7 { // two AI keys and one value in each other column
-		t.Errorf("moved %d values, want 7 (%+v)", moved, counts)
+	if moved != 8 { // two AI keys and one value in each other column
+		t.Errorf("moved %d values, want 8 (%+v)", moved, counts)
 	}
 	for col, plain := range w.plain {
 		var table, ct string
@@ -277,8 +282,8 @@ func TestRotateWithoutOldChecks(t *testing.T) {
 	for _, c := range counts {
 		n += c.Current
 	}
-	if n != 7 {
-		t.Errorf("checked %d, want 7", n)
+	if n != 8 {
+		t.Errorf("checked %d, want 8", n)
 	}
 }
 
@@ -289,8 +294,8 @@ func TestStatusCountsUnreadableValues(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if n := Unreadable(st); n != 7 {
-		t.Errorf("unreadable = %d, want 7 (%+v)", n, st)
+	if n := Unreadable(st); n != 8 {
+		t.Errorf("unreadable = %d, want 8 (%+v)", n, st)
 	}
 	st, _ = Status(context.Background(), w.db, sealer(100), sealer(1))
 	for _, c := range st {
@@ -325,6 +330,7 @@ func TestForgetClearsUnreadableValues(t *testing.T) {
 		`SELECT COUNT(*) FROM ai_keys`:                                         2, // sealed with the current secret: kept
 		`SELECT COUNT(*) FROM smtp_settings WHERE password_ct IS NULL`:         1,
 		`SELECT COUNT(*) FROM offsite_backup_settings WHERE secret_ct IS NULL`: 1,
+		`SELECT COUNT(*) FROM oidc_providers WHERE secret_ct IS NULL`:          1,
 		`SELECT COUNT(*) FROM mfa_totp WHERE pending_ct IS NULL`:               1,
 		`SELECT COUNT(*) FROM mfa_totp WHERE secret_ct IS NOT NULL`:            1, // never removed
 		`SELECT COUNT(*) FROM push_vapid`:                                      0,

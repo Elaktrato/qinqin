@@ -57,6 +57,9 @@
 #                    by default; enable only if you trust every admin.
 #   QINQIN_SMTP_ALLOW_PRIVATE "1" lets the mail server be on loopback or a
 #                    private network (a relay container, a LAN host).
+#   QINQIN_OIDC_ALLOW_PRIVATE "1" lets sign-in services (OpenID Connect, #337)
+#                    be reached at private addresses (a Keycloak, Authentik
+#                    or Authelia on the LAN).
 #   QINQIN_IMPORT_ALLOW_PRIVATE "1" lets the reader's text import fetch pages
 #                    from loopback or private addresses (an intranet wiki).
 #   QINQIN_BACKUP_LOCAL_DIR a directory for the off-site backups' local target
@@ -150,6 +153,7 @@ services:
       QINQIN_AI_PROVIDERS: ${QINQIN_AI_PROVIDERS:-}
       QINQIN_AI_ALLOW_PRIVATE: ${QINQIN_AI_ALLOW_PRIVATE:-}
       QINQIN_SMTP_ALLOW_PRIVATE: ${QINQIN_SMTP_ALLOW_PRIVATE:-}
+      QINQIN_OIDC_ALLOW_PRIVATE: ${QINQIN_OIDC_ALLOW_PRIVATE:-}
       QINQIN_IMPORT_ALLOW_PRIVATE: ${QINQIN_IMPORT_ALLOW_PRIVATE:-}
       QINQIN_BACKUP_LOCAL_DIR: ${QINQIN_BACKUP_LOCAL_DIR:-}
       QINQIN_BACKUP_ALLOW_PRIVATE: ${QINQIN_BACKUP_ALLOW_PRIVATE:-}

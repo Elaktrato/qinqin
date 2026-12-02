@@ -5,6 +5,28 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #337 — sign-in providers (OpenID Connect) and linked sign-in accounts (contract 102)
+
+- **New fixture `auth/oidc.json`** and README section "Sign-in providers": the three-step flow (start → the
+  provider → `GET /api/auth/oidc/callback`'s 303 with `#oidc=<handoff>` or `#oidc-error=<code>` → `POST
+  /api/auth/oidc/complete {handoff, binding}`), linked accounts, provider confirmations and the admin routes.
+- **New routes:** `POST /api/auth/oidc/{slug}/start`, `GET /api/auth/oidc/callback`, `POST /api/auth/oidc/complete`,
+  `GET /api/account/oidc`, `POST /api/account/oidc/{slug}/link`, `POST /api/account/oidc/{slug}/confirm`, `DELETE
+  /api/account/oidc/links/{id}`, `GET|POST /api/admin/oidc/providers`, `PUT|DELETE /api/admin/oidc/providers/{id}`.
+  None takes an access token or is cached by the service worker.
+- **`GET /api/auth/options`** gains `providers: [{slug, name}]`. **`GET /api/auth/me`** gains `hasPassword` (false for
+  an account made through a provider; `needsCurrentPassword` is then false too).
+- **Re-authentication:** `providerConfirmation` is accepted wherever `passkeyConfirmation` is (it replaces the code
+  only for a provider trusted for two-step sign-in); `POST /api/account/password` takes `providerConfirmation`,
+  `passkeyConfirmation` and `code` to set an account's first password. `admin-reauth.json` gains `oidcProvider`.
+- **Errors:** new `oidc_unavailable`, `oidc_already_linked`, `oidc_subject_taken`, `provider_account_exists`,
+  `last_sign_in_method`, `provider_slug_taken`, `provider_has_links`, `oidc_handoff_invalid` (409),
+  `oidc_not_linked`, `oidc_wrong_account`, `password_not_set` (403), `invalid_provider`,
+  `provider_discovery_failed` (422), `provider_unavailable` (502).
+- **Deletion preview:** new count `linkedAccounts`. **Audit:** `oidc_provider_created`, `oidc_provider_updated`,
+  `oidc_provider_deleted`, `oidc_linked`, `oidc_unlinked`, `oidc_user_created`, `oidc_sign_in` (detail `provider`).
+- **Throttling:** a new named bucket `oidc-start` (20, then one per 3 s per client; per user for confirm).
+
 ## #341 — the inactive account policy (contract 101)
 
 - **New contract `inactivity/`**: what counts as activity, the policy and its rules (`policy.json`, replayed by Go and

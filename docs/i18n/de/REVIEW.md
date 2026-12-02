@@ -854,3 +854,26 @@ Five keys (`admin.security.passwords.fixed`, `.commonOn`, `.commonOff`, `admin.b
 in its own clause; B's wording taken („…; der Benutzername ist als Passwort nicht erlaubt.“). The rest OK from both.
 
 ## Registration approval (2026-12-02, #321)
+
+## Sign-in services and linked accounts (2026-12-02, #337)
+
+The 104 new keys (`auth.oidc.*`, `account.linked.*`, `admin.signin.*`, `settings.admin.signin`,
+`admin.delete.preview.linkedAccounts` and 14 `apiError.*` codes), read by two native-German teacher agents (R1, R2,
+`claude -p --effort high`, no tools) with the screens described and the glossary. „Anbieter“ stays the AI provider
+and „Dienst“ the update service, so the sign-in providers are „Anmeldedienste“. Applied (builder's decisions):
+
+- Agreed by both: `orSignUpWith` „Oder registriere dich mit einem anderen Konto:“; `shellHint` „funktioniert“ for the
+  spoken „geht“; `admin.signin.trustOn` without the Sie-like „Ihre“ („Zwei-Faktor-Anmeldung des Dienstes zählt“);
+  `secretHint` in German word order; the unambiguous „dieses Konto“ in `lastMethod`, `apiError.oidcNotLinked` and
+  `apiError.providerAccountExists` (R2's wording each); `admin.signin.intro` (R2), `allowSignupHint` and
+  `trustMfaHint` (R2's sentences, no double „nach“).
+- One reviewer, applied: `unlinkOf` „Verknüpfung mit {provider} aufheben“ (R1, a screen reader label may be
+  explicit), `providerDiscoveryFailed` „ließen sich nicht … abrufen. Prüf die URL …“ (R1), `deleteConfirm` „Es ist
+  kein Konto damit verknüpft.“ (R2), `scopesHint` „angefordert“ (R2), `passwordNotSet` „eines“ (R2).
+
+## Bulk password change and accounts without a password (2026-12-02, #337 × #316)
+
+One new key, `admin.bulk.preview.passwordless`, read by two native-teacher agents (R1, R2, `claude -p --effort high`,
+no tools). Both proposed a rewrite; applied as they agreed (German: both the same text, the passive „wird abgemeldet“
+and „Anmeldung über einen Anmeldedienst“, since an account does not sign itself in; Japanese: 「該当するアカウント」 for
+any count, and R2's 「ログイン用サービスを利用しています」 against the doubled ログイン).

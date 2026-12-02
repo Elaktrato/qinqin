@@ -5,6 +5,7 @@
 	import Msg from '$lib/ui/Msg.svelte';
 	import { authErrorMessage } from '$lib/api/authErrors';
 	import { checkInvite, getAuthOptions, type AuthOptions } from '$lib/api/account';
+	import ProviderButtons from '$lib/account/ProviderButtons.svelte';
 	import { readFragment } from '$lib/account/fragment';
 	import { DEFAULT_POLICY, type PasswordPolicy } from '$lib/account/passwordRules';
 	import PasswordRules from '$lib/account/PasswordRules.svelte';
@@ -161,6 +162,8 @@
 				>{busy ? t('auth.register.creating') : t('auth.register.submit')}</Button
 			>
 		</form>
+
+		<ProviderButtons providers={options?.providers} {invite} heading={t('auth.oidc.orSignUpWith')} />
 
 		<p class="hint">
 			<Msg key="auth.register.haveAccount">{#snippet link(text: string)}<a href="/login">{text}</a>{/snippet}</Msg>

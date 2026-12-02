@@ -379,6 +379,11 @@ func (s *server) handleAuthOptions(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	mail := s.mailConfigured(r.Context())
+	providers, err := s.publicProviders(r.Context())
+	if err != nil {
+		writeInternal(w, r)
+		return
+	}
 	set.Password.Common = s.common
 	policy := set.Password.View()
 	w.Header().Set("Cache-Control", "no-store")
@@ -392,6 +397,7 @@ func (s *server) handleAuthOptions(w http.ResponseWriter, r *http.Request) {
 		"totpAvailable":     s.mfa.Available(),
 		"mfaEnforced":       mail && set.MFAEnforced,
 		"passkeys":          s.passkeysAvailable(r.Context()),
+		"providers":         providers,
 	})
 }
 
@@ -433,6 +439,11 @@ func (s *server) handleMe(w http.ResponseWriter, r *http.Request) {
 		writeInternal(w, r)
 		return
 	}
+	hasPassword, err := auth.HasPassword(r.Context(), s.db, p.User.ID)
+	if err != nil {
+		writeInternal(w, r)
+		return
+	}
 	writeJSON(w, http.StatusOK, struct {
 		model.User
 		MFA         auth.MFAState `json:"mfa"`
@@ -446,7 +457,10 @@ func (s *server) handleMe(w http.ResponseWriter, r *http.Request) {
 		InterfaceLanguage string `json:"interfaceLanguage"`
 		// AvatarURL is the profile picture (#189, auth/avatar.json), null for none.
 		AvatarURL *string `json:"avatarUrl"`
-	}{p.User, st, p.Restriction(), !p.TemporarySession, lang, avatarURL})
+		// HasPassword is false for an account made through a sign-in
+		// provider until a password is set (#337).
+		HasPassword bool `json:"hasPassword"`
+	}{p.User, st, p.Restriction(), !p.TemporarySession && hasPassword, lang, avatarURL, hasPassword})
 }
 
 // The access gate. Every handler reaches a session through one of the

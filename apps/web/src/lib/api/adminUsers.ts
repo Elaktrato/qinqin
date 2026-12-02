@@ -45,6 +45,8 @@ export interface DeletionPreview {
 	avatar?: number;
 	/** Registered passkeys (#156). */
 	passkeys?: number;
+	/** Linked sign-in accounts (#337). */
+	linkedAccounts?: number;
 	/** Clips of AI voices (#301). */
 	aiAudio?: number;
 	/** Indexed pieces of the own-content search (#308). */
@@ -137,6 +139,8 @@ export interface BulkPreview {
 	tokenOwners: number;
 	reachableByEmail: number;
 	includesSelf: boolean;
+	/** Accounts without a password (#337): a required change signs them out instead. */
+	passwordless?: number;
 	mail: { configured: boolean };
 }
 
@@ -156,6 +160,8 @@ export interface BulkResult {
 	sessions: number;
 	tokens: number;
 	skippedSelf: boolean;
+	/** Accounts without a password signed out instead of flagged (#337). */
+	skippedPasswordless?: number;
 	emailsQueued: number;
 }
 

@@ -66,6 +66,12 @@ type passwordChangeBody struct {
 	CurrentPassword string `json:"currentPassword"`
 	NewPassword     string `json:"newPassword"`
 	SignOutOthers   *bool  `json:"signOutOthers"` // default true
+	// An account without a password (made through a sign-in provider, #337)
+	// sets its first one with a provider or passkey confirmation (+ code
+	// when the confirmation is one factor and the account has a second step).
+	ProviderConfirmation string `json:"providerConfirmation"`
+	PasskeyConfirmation  string `json:"passkeyConfirmation"`
+	Code                 string `json:"code"`
 }
 
 // handleChangePassword changes the caller's password. A full session must
@@ -87,9 +93,23 @@ func (s *server) handleChangePassword(w http.ResponseWriter, r *http.Request) {
 	if !s.checkNewPassword(w, r, p.User.Username, req.NewPassword) {
 		return
 	}
+	hasPassword, err := auth.HasPassword(r.Context(), s.db, p.User.ID)
+	if err != nil {
+		writeInternal(w, r)
+		return
+	}
+	if !hasPassword && !p.TemporarySession {
+		if req.ProviderConfirmation == "" && req.PasskeyConfirmation == "" {
+			writeError(w, http.StatusForbidden, "password_not_set", "This account has no password yet. Confirm with your sign-in provider to set one.")
+			return
+		}
+		if !s.confirmOwn(w, r, p, ownProof{ProviderConfirmation: req.ProviderConfirmation, PasskeyConfirmation: req.PasskeyConfirmation, Code: req.Code}, true) {
+			return
+		}
+	}
 	// Only the session born from the temporary-password login skips the
 	// current password (a flag with no watermark never does).
-	if !p.TemporarySession {
+	if hasPassword && !p.TemporarySession {
 		// An empty one is refused before it spends a re-auth token or a hash.
 		if req.CurrentPassword == "" {
 			writeError(w, http.StatusForbidden, "current_password_required", "Enter your current password to continue.")
@@ -125,7 +145,7 @@ func (s *server) handleChangePassword(w http.ResponseWriter, r *http.Request) {
 	}
 	// The digest is computed before any transaction opens.
 	var newHash string
-	err := s.withHashGate(r.Context(), func() error {
+	err = s.withHashGate(r.Context(), func() error {
 		newHash = s.hash.hash(req.NewPassword)
 		return nil
 	})

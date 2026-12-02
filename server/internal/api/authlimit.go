@@ -123,6 +123,9 @@ func DefaultAuthPolicy() AuthPolicy {
 			"signup":        {Burst: 3, Every: 20 * time.Minute, MaxKeys: authTableCap},
 			"signup-all":    {Burst: 30, Every: 2 * time.Minute, MaxKeys: authTableCap},
 			"signup-notify": {Burst: 1, Every: time.Hour, MaxKeys: authTableCap},
+			// Provider sign-ins (#337) per client (start) and per user
+			// (confirm): 20 at once, then one every 3 s.
+			"oidc-start": {Burst: 20, Every: 3 * time.Second, MaxKeys: authTableCap},
 		},
 	}
 	// The social actions' daily budgets per user (#329, safety_social.go).

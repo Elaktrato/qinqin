@@ -39,6 +39,8 @@ export interface User {
 	interfaceLanguage?: string;
 	/** Only `me`: the profile picture's path, or null (docs/contracts/auth/avatar.json). */
 	avatarUrl?: string | null;
+	/** Only `me`: false for an account made through a sign-in provider until it sets a password (#337). */
+	hasPassword?: boolean;
 }
 
 export interface AuthState {
