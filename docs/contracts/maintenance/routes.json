@@ -310,6 +310,14 @@
 			"class": "read"
 		},
 		{
+			"pattern": "GET /api/admin/user-overview",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/admin/user-overview/{id}",
+			"class": "read"
+		},
+		{
 			"pattern": "GET /api/admin/users",
 			"class": "read"
 		},
@@ -483,6 +491,10 @@
 		},
 		{
 			"pattern": "GET /api/groups/{id}/members",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/groups/{id}/overview",
 			"class": "read"
 		},
 		{

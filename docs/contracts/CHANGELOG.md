@@ -5,6 +5,16 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #315 — user overview (contract 100)
+
+- **New contract `user-overview/`**: numbers only per user (`overview.json`: what each viewer gets per row, the query
+  bounds and sort keys, the answers). A server admin sees account, groups, activity, storage and security state; a
+  group admin sees only the activity numbers (days since active, reviews in 7 and 30 days) with the username, role
+  and join date of the group's active members.
+- **New routes:** `GET /api/admin/user-overview`, `GET /api/admin/user-overview/{id}` (server admin, anonymous 401),
+  `GET /api/groups/{id}/overview` (group admins; not in the group 404, a member 403). No access tokens, no
+  service-worker caching.
+
 ## #326 — content security policy and browser headers (contract 99)
 
 - **New folder `headers/`** (README, fixture `policy.json`): the enforced content security policy of the web app

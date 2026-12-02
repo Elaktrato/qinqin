@@ -308,6 +308,14 @@
 		"access": "admin-signed-in"
 	},
 	{
+		"pattern": "GET /api/admin/user-overview",
+		"access": "admin-signed-in"
+	},
+	{
+		"pattern": "GET /api/admin/user-overview/{id}",
+		"access": "admin-signed-in"
+	},
+	{
 		"pattern": "GET /api/admin/users",
 		"access": "admin"
 	},
@@ -481,6 +489,10 @@
 	},
 	{
 		"pattern": "GET /api/groups/{id}/members",
+		"access": "group-admin"
+	},
+	{
+		"pattern": "GET /api/groups/{id}/overview",
 		"access": "group-admin"
 	},
 	{

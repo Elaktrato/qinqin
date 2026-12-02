@@ -72,6 +72,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   allow is enough unless another group denies; group admins can only turn things off for their group. The server
   enforces every permission (`403 permission_denied`); the app hides what is not allowed and says why. Every change
   is audited.
+- **User overview** (#315, Settings → Admin → Overview): per person, numbers only: days since they last studied,
+  reviews in the last 7 and 30 days, storage used, groups, account state and sign-in state (second factors, live
+  sessions, last sign-in, access tokens and their expiry); filter, sort, a 30-day chart per person and a CSV export.
+  Group admins see their active members' activity numbers on the group page, which members are told when they join.
+  Never decks, cards, journal, notes, books or study history (contract 100).
 - **Defaults for new accounts and members** (#314, Settings → Admin → Groups, a group's page): the server and each
   group set what a new account or member starts with: interface language, theme and appearance, feature switches,
   workspaces with decks (the Starter deck, level decks), study settings and a daily goal. A default never overwrites

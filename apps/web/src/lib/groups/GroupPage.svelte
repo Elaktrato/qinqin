@@ -1,7 +1,8 @@
 <script lang="ts">
 	// One group (#313): what its members see (description, member count, group admins, the lock), the request
 	// or leave step, and for its group admins the description and lock, the members (ask an account to join by
-	// its username, remove plain members) and the invite links. Nothing here shows anyone's study data.
+	// its username, remove plain members), their activity numbers (#315) and the invite links. Nothing here shows
+	// anyone's study data.
 	import { tick } from 'svelte';
 	import { errorText } from '$lib/api/apiErrors';
 	import { ApiError } from '$lib/api/client';
@@ -20,6 +21,7 @@
 	import { t } from '$lib/i18n';
 	import { formatDate } from '$lib/i18n/format';
 	import { Button, Chip, Field, Section } from '$lib/ui';
+	import GroupActivity from './GroupActivity.svelte';
 	import GroupInvites from './GroupInvites.svelte';
 	import AnnouncementsManager from '$lib/announcements/AnnouncementsManager.svelte';
 	import GroupPermissionsNarrow from './GroupPermissionsNarrow.svelte';
@@ -205,6 +207,8 @@
 					{/each}
 				</ul>
 			</Section>
+
+			<GroupActivity groupId={id} />
 
 			<GroupInvites groupId={id} />
 			<AnnouncementsManager scope={{ kind: 'group', groupId: id }} />

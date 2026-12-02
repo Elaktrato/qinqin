@@ -1,6 +1,6 @@
 # Users, registration and invites
 
-All of this lives in **Settings → Admin** (`/settings?tab=admin`), which only administrators see. Its sections are Users, Groups, Invites, Sign-ups, Email, Security, Backup, Storage and Updates (`/settings?tab=admin&section=users` and so on).
+All of this lives in **Settings → Admin** (`/settings?tab=admin`), which only administrators see. Its sections are Users, Overview, Groups, Invites, Sign-ups, Email, Security, Backup, Storage and Updates (`/settings?tab=admin&section=users` and so on).
 
 ## The first administrator
 
@@ -37,13 +37,46 @@ With registration set to **With approval** (#321), a person who fills in the reg
 - **Audit log:** approvals (naming the new account), denials and expiries (naming nobody: the person never had an account). The message is never logged.
 - **Stored data:** waiting sign-ups are server data: they are in the server backup and in nobody's personal export. Their client address is never stored.
 
+## The user overview (Admin → Overview)
+
+Settings → Admin → **Overview** (`/settings?tab=admin&section=overview`, #315) helps you see who is studying and who
+might need help. **Only numbers are shown**, never anyone's decks, cards, journal, notes, books, searches or study
+history. Per person:
+
+- **Activity:** how many whole days since they last studied ("in the last 24 hours", "3 days ago", "never") and their
+  flashcard reviews in the last 7 and 30 days (a changed grade counts once).
+- **Account:** email (hidden while the email policy is `off`), administrator, disabled, a password change pending, when
+  the account was created, and their groups.
+- **Storage:** their total from the last [storage](Admin-storage) measurement (opening the overview starts one when
+  it is missing or old).
+- **Sign-in state:** which second factors they have (authenticator app, emailed codes, passkeys), live sessions, the
+  last sign-in (the start of their newest live session: no history is kept, so it is unknown after signing out
+  everywhere), last seen, unexpired access tokens and the soonest expiry.
+
+Filter by name or email, group, "not studied for 7, 14, 30 or 90 days" and "without two-step sign-in"; sort by any
+column; **Export as CSV** saves every person matching the filter (the column names are the API's field names, the
+same in every language; text a spreadsheet would run as a formula is defused). **Details** shows the last 30 days as
+a small chart (in the person's own time zone, by the same rules as their heatmap), their sessions with the device
+label, and their access tokens by scope and expiry, never by name. The actions (disable, sign out everywhere, reset
+two-step sign-in, require a password change, delete, groups) stay in **Users**.
+
+Activity is computed on request and kept for a minute; everything else is read fresh each time. There is no streak:
+a streak depends on each person's goals, vacation days and freezes and is worked out in their app.
+
+**Group admins** see an **Activity** section on their group's page (`/groups/<id>`): for each active member (not
+invitations still open, not disabled accounts) only the username, role, join date and the same three activity
+numbers. Members are told this when they accept an invitation or join with a link. A group admin of one group gets
+"not found" for any other group, a plain member "forbidden". API: `GET /api/admin/user-overview`,
+`GET /api/admin/user-overview/{id}`, `GET /api/groups/{id}/overview`
+([docs/contracts/user-overview](https://github.com/Elaktrato/qinqin/tree/develop/docs/contracts/user-overview)).
+
 ## Groups (Admin → Groups)
 
-Groups bring people on one server together: a family, a class, a book club, a team (#313). A person can be in several groups. Later features build on them: permissions per group, defaults for new members, the members' overview, classes and sharing.
+Groups bring people on one server together: a family, a class, a book club, a team (#313). A person can be in several groups. Later features build on them: permissions per group, defaults for new members, the [user overview](#the-user-overview-admin--overview), classes and sharing.
 
 - **Create** a group with a name (unique, up to 80 characters) and a description. **Manage** opens it: rename it, change the description, **lock leaving** (members cannot leave on their own, for example a class), and allow its group admins' invite links to **create new accounts** (off by default; registration must not be closed). The list flags a group that has **no group admin**.
 - **Members**: add any account at once and choose its role, **Member** or **Group admin**; change a role or remove anyone. A group can have several group admins. **Users → Groups** shows one person's groups and adds or removes them there too.
-- **Group admins** (a role below the server administrators) manage their own group on its page (`/groups/<id>`): they invite an existing account by its exact username (the person accepts or declines), remove plain members, lock or unlock leaving, edit the description and make invite links. They cannot rename or delete the group, make other group admins, reach another group, or touch anyone's account, password, two-step sign-in or deletion, and they never see anyone's decks, journal or study history.
+- **Group admins** (a role below the server administrators) manage their own group on its page (`/groups/<id>`): they invite an existing account by its exact username (the person accepts or declines), remove plain members, lock or unlock leaving, edit the description and make invite links. They cannot rename or delete the group, make other group admins, reach another group, or touch anyone's account, password, two-step sign-in or deletion, and they never see anyone's decks, journal or study history; they see their members' activity as numbers ([below](#the-user-overview-admin--overview)).
 - **Invite links** of a group add their user to it. A group admin's link always expires (1 to 90 days) and works only while they are still a group admin; it creates accounts only when the group allows new accounts. An administrator's link (Admin → Invites with a group) may create accounts in any case. Members join with the link at `/groups#join=...`.
 - **Leaving**: members leave a group on its page unless leaving is locked. The last group admin cannot leave; name another one first. **Deleting** a group (typed name and your password) removes its memberships and invite links, never an account or study data. A deleted account's memberships go with it; a group whose last group admin was deleted stays, without one.
 - Group admins can also write **announcements** to their group (below).

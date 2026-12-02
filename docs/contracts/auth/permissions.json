@@ -476,6 +476,18 @@
 			"owner": "admin"
 		},
 		{
+			"pattern": "GET /api/admin/user-overview",
+			"access": "admin-signed-in",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "GET /api/admin/user-overview/{id}",
+			"access": "admin-signed-in",
+			"token": null,
+			"owner": "admin"
+		},
+		{
 			"pattern": "GET /api/admin/users",
 			"access": "admin",
 			"token": null,
@@ -787,6 +799,12 @@
 		},
 		{
 			"pattern": "GET /api/groups/{id}/members",
+			"access": "group-admin",
+			"token": null,
+			"owner": "group"
+		},
+		{
+			"pattern": "GET /api/groups/{id}/overview",
 			"access": "group-admin",
 			"token": null,
 			"owner": "group"

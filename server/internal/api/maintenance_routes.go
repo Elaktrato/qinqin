@@ -84,6 +84,9 @@ var maintenanceClasses = map[string]maintClass{
 	"POST /api/groups/{id}/leave":                                  mWrite,
 	"PATCH /api/groups/{id}":                                       mWrite,
 	"GET /api/groups/{id}/members":                                 mRead,
+	"GET /api/groups/{id}/overview":                                mRead, // #315: numbers only
+	"GET /api/admin/user-overview":                                 mRead,
+	"GET /api/admin/user-overview/{id}":                            mRead,
 	"POST /api/groups/{id}/members":                                mWrite,
 	"DELETE /api/groups/{id}/members/{userId}":                     mWrite,
 	"GET /api/groups/{id}/invites":                                 mRead,

@@ -149,6 +149,9 @@ func NewWithCeremoniesForTest(sqlDB *sql.DB, dataDir string, opts ...Option) (ht
 	}
 }
 
+// OverviewFresh is how long the user overview's activity is cached (#315).
+const OverviewFresh = overviewFresh
+
 // The social guard (#329) in the test build: a trip answers 500 and is
 // counted; TestMain fails the package run on any trip.
 var socialGuardTrips atomic.Int64
