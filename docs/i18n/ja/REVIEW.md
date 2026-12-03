@@ -1,5 +1,100 @@
 # Review record: Japanese interface catalogue (ja, #145)
 
+## The v0.10.0 string review (2026-12-03, #376)
+
+### Who reviewed
+
+- **Reviewer A, "佐藤先生"**: an agent acting as a native-Japanese teacher and software localiser.
+- **Reviewer B, "高橋先生"**: an agent acting as a native-Japanese teacher and software localiser.
+- **Adjudicator**: an agent acting as a senior Japanese localisation editor and native Japanese teacher. It applied
+  the findings, settled the keys where A and B disagreed, and swept the whole web and mail catalogues for the
+  decisions below.
+- Date: 2026-12-03.
+
+Both reviewers read the same 1,496 keys independently (every web and mail string added or changed in v0.10.0 since
+the 2026-12-02 budget decision stopped per-issue reviews: friends, challenges, groups, the activity feed, shared
+journals, decks, mnemonics and books, moderation, corrections, announcements, maintenance, inactive accounts,
+sign-in services and the new mails), with the developer's note for each key and this glossary. **No person has
+reviewed these strings.** They ship as reviewed by agents only; a native speaker should still read them.
+
+### Counts
+
+| Reviewer | error | improve | total | glossary proposals |
+|---|---|---|---|---|
+| A (佐藤先生) | 24 | 80 | 104 | 15 |
+| B (高橋先生) | 34 | 71 | 105 | 16 |
+| total | 58 | 151 | 209 | 31 |
+
+The findings cover 138 keys (135 web, 3 mail); both reviewers flagged 71 of them.
+
+| Outcome | A | B | total |
+|---|---|---|---|
+| applied as proposed | 83 | 76 | 159 |
+| merged (the other reviewer's wording, a combined one, or adapted to a decision) | 18 | 28 | 46 |
+| decided against | 3 | 1 | 4 |
+
+Every error finding is fixed. Decided against: A's 管理者 for "moderator" in `flashcards.shared.comments.hidden`,
+`flashcards.shared.hidden` and `notes.shared.hidden` (see the moderator ruling), and B's 最終利用 in
+`account.linked.lastUsed` (a linked account is a sign-in credential: 最終使用 as `account.passkeys.lastUsed` and the
+access tokens; 最終利用 stays for a person's activity). The sweep changed 15 more strings that neither reviewer
+flagged (below). Rating decimals need no change for Japanese: 「★4.5」 keeps the full stop.
+
+### Glossary decisions
+
+| Term | Before | Now | Why |
+|---|---|---|---|
+| moderator(s) | モデレーター / 管理者 mixed | モデレーター (B) | moderation is a function that server admins and group admins both perform; 管理者 is the admin role, and a bare 管理者 must not stand for group admins (#313). Where the role matters: サーバー管理者 / グループ管理者 |
+| nudge | 通知 | 声かけ (声かけをミュート / 声かけのミュートを解除) | A, B: 通知 stays for push, mail and device notifications only |
+| friend / end a friendship | フレンド, one 友達; 削除 | フレンド / フレンド解除 | A, B (解除: B); friend requests keep 承認 / 拒否 (SNS convention) |
+| accept / decline a shared-goal proposal | 承認 / 拒否 | 承諾 / 辞退 | A: a proposal is accepted like an invitation (#313) |
+| learner / student / member | 学習者, 生徒, メンバー | 生徒 only for class assignments; メンバー for a group's people; ユーザー for other accounts | A: admin text and "other learners" are ユーザー (#310); 学習者 is not used in new UI text |
+| mnemonic | 覚え方 | 覚え方 | A, B: already consistent |
+| Report (to moderators) | 通報 / 報告 mixed | 通報; 報告 only for AI-example and picture reports | A, B: the buttons open the same #329 dialog |
+| applaud | 拍手する（現在#件） | 拍手 (「{name}さんに拍手（現在#人）」) | A: verb-stem label; one clap per person |
+| Activity feed | アクティビティ (permission) | マイルストーン; permission マイルストーンの共有 | A, B: アクティビティ only for the group admins' numbers view, the admin overview and stats |
+| さん after usernames | mixed | social text yes (friends, challenges, feed, shared journals, mnemonics, books); admin, moderation (safety.*, incl. block and report) and audit text no | A, B |
+| review-queue states | 保留中 / 完了 | 確認待ち / 対応済み | A, B (保留 is bury); B's 却下・取り消し not taken: the tab name pairs with safety.queue.closed |
+| separator in a row | ・ | ／, or label：value where the first part is a kind (グループ：{name}) | A: ・ between a name and a date or version reads as "and"; stat lists keep ・ |
+| Latin names in Japanese text | Yomitan の辞書 | Yomitan辞書, .zipのまま | A, B (Yomitan辞書 as the older strings) |
+| "That did not work. Try again." | うまくいきませんでした。… | 操作に失敗しました。もう一度お試しください。 | the 2026-11-29 rule; 9 strings |
+| status lines | 〜を読み込んでいます… | 〜を読み込み中…, 追加中… | the 2026-11-29 rule; waiting lines (回答を待っています…) stay |
+| sign in / sign-in page | サインイン / ログイン画面 | ログイン / ログインページ | A, B; ログインページ as the four older strings |
+| level (course, HSK, JLPT) | レベル | 級 (「（3級）」) | A, B |
+| "Switched off, the person is also out of reach for others (there)." | ほかの人からも届かなくなります。 | オフにすると、ほかの人もこの機能で本人とやり取りできなくなります。 | A found it awkward, B gave a subject; 本人 as the other permission hints; social: …ほかの人も本人とやり取りできなくなります。 |
+| plain text | テキストのみ | プレーンテキスト（です。） | B, A |
+| range | ～ | 〜 (U+301C) | B |
+| publish a deck | 公開 | 共有 | B: every deck string says 共有 |
+| rating summary | 5点中4.5点 | 5点満点中4.5点 | B; the decimal stays a full stop |
+
+### Notable corrections
+
+- Meaning: `challenges.total.hint` (the total counts only the people you can see, not "the number of people");
+  `app.maintenance.reading(Until)` (reviews done during maintenance, not "the current review");
+  `groups.feed.preview.off` (the group does not see it, not the learner); `groups.class.done.marked`
+  完了（自己申告）, apart from the automatic 完了; `admin.corrections.introGroup/introServer` 辞書の内容より優先して
+  (not the calque 辞書の上から); `admin.maintenance.ended` (the devices send the waiting changes);
+  `entry.corrections.form.reason` 間違っている理由 (the English asks why, not where); `challenges.leave` /
+  `left` チャレンジへの参加をやめる (not ending the challenge); `admin.inactivity.preview.now` 現時点の対象.
+- Terms: 項目 (dictionary entry) no longer used for books and journal entries in the storage strings (参照元なし);
+  `apiError.oidcSubjectTaken` このサービスのアカウント (#337); `groups.class.mine.intro` グループ管理者;
+  `admin.inactivity.alwaysExempt` サーバー管理者.
+- Register and labels: 参加 / 除外 as stem buttons; 選択…; 公開予定 and 通常 for the announcement chip and
+  importance; 開始日時 / 終了日時 for the date fields; 評価の高い順 / インポート数の多い順; 共有設定を保存.
+- Mails: `mail.announcement.body` full-width colon; `mail.journalActivity.body` ご自身が共有またはコメントした日記;
+  `mail.inactiveDisabled.body` ログインできなくなりました (B asked for 今後; a change of state fits better, since the
+  next line says how to get the account back).
+
+### Sweep outside the flagged keys (15 strings)
+
+さん in `friends.add.askNamed`, `friends.goal.barNamed`, `friends.goal.proposeNamed`, `friends.nudge.sendNamed`,
+`friends.nudges.keepGoing`, `friends.nudges.studyTogether`, `friends.requests.acceptNamed` / `cancelNamed` /
+`declineNamed`, `challenges.people.barNamed`; `announcements.editor.signInHint` ログインページ;
+`announcements.editor.problem.end` 終了日時は開始日時より後に; `groups.permissions.key.publishDecks.hint` 共有;
+`admin.storage.item` {kind}／{owner}; `packs.contrast.color.accent` アクセントカラー（{name}） (no space before the
+placeholder; it is also embedded as {bg} in {bg}上の{fg}). Left as they are: 調べています… and the 〜を待っています…
+waiting lines (glossary), number labels such as 復習 {count} (glossary), 通知 in the reminder settings (real
+notifications), 公開範囲 in the deck dialog, and the stat lists joined with ・.
+
 ## Who reviewed
 
 - **Reviewer A, "佐藤先生"**: an agent acting as a native-Japanese teacher, at high reasoning effort.

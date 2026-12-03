@@ -98,7 +98,7 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font/licence names stay as they are. Pu
 | look-alike characters | 似た字 | |
 | mastery map | 習得マップ | |
 | heatmap | ヒートマップ | |
-| activity | アクティビティ | |
+| activity | アクティビティ | stats, the group admins' numbers view and the admin overview; the group feed is マイルストーン (#376) |
 | stats | 統計 | |
 | milestone | マイルストーン | |
 | study plan | 学習計画 | |
@@ -497,9 +497,39 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font/licence names stay as they are. Pu
 | approve / deny | 承認 / 却下 | 却下 takes the request, never the person: {username}の申請を却下 |
 | With approval (registration mode) | 承認制 | next to 受付中 / 招待制 / 停止中 |
 | an administrator's invite link | サーバー管理者の招待リンク | a bare 管理者 could include グループ管理者, whose links queue |
-| separator in a row | ／ | never a half-width ・ or · with spaces |
+| separator in a row | ／ | never a half-width ・ or · with spaces; between a name and a date or version not a full-width ・ either (#376); stat lists keep ・ |
 | plain text (a limit) | プレーンテキスト | 500文字以内のプレーンテキスト |
 
 | default (for new accounts or members, #314) | 初期設定 | not 既定 (that is a permission's server default) |
 | apply to existing members | 今いるメンバーに反映 | button 反映 |
 | study settings (#314) | 学習設定 | |
+
+## Community, moderation and v0.10.0 review (#376, 2026-12-03, binding)
+
+| English | Japanese | Note |
+|---|---|---|
+| moderator(s) | モデレーター | 「モデレーターからの警告」「モデレーターによって非表示にされました」; moderation is done by server admins and group admins, so not 管理者 (the admin role; never bare for group admins); where the role matters: サーバー管理者 / グループ管理者 |
+| nudge | 声かけ | send = 声かけを送る; mute = 声かけをミュート / 声かけのミュートを解除; 通知 only for push, mail and device notifications |
+| friend / friend request / end a friendship | フレンド / フレンドリクエスト / フレンド解除 | never 友達; 「{name}さんとのフレンドを解除」; friend requests: 承認 / 拒否 |
+| accept / decline a proposal (shared goal) | 承諾 / 辞退 | as group invitations |
+| student (class assignments) / member / other people | 生徒 / メンバー / ユーザー | 生徒 only in the class-assignment strings; 学習者 not in UI text |
+| mnemonic / shared mnemonics | 覚え方 / 共有された覚え方 | not 語呂合わせ, not 記憶術 |
+| Report (to the moderators) | 通報 | 報告 only for the AI-example and picture reports (entry.examples.report, entry.picture.report) |
+| applaud / applause | 拍手 | accessible name 「{name}さんに拍手（現在#人）」 |
+| Activity feed / its permission | マイルストーン / マイルストーンの共有 | アクティビティ stays for the admin views |
+| usernames | social text: {name}さん; admin, moderation (safety.*, block and report included) and audit text: bare {name} | own name: {name}（自分） |
+| Waiting / Closed (review queues) | 確認待ち / 対応済み | same word in the admin tab and the author's status; 保留 is bury |
+| who suggested / reported (queue lines) | 提案者：{name} / 通報者：{name} | deleted account: 削除済みのアカウント |
+| plain text (hints) | プレーンテキスト / プレーンテキストです。 | never テキストのみ; with a counter: プレーンテキスト（{count}/{max}文字） |
+| range | 〜 (U+301C) | never the full-width tilde ～ |
+| Latin names in Japanese text | no spaces: Yomitan辞書, .zipのまま | |
+| "That did not work. Try again." | 操作に失敗しました。もう一度お試しください。 | every fallback error |
+| sign-in page | ログインページ | ログイン, never サインイン / サインアウト |
+| level (course, HSK, JLPT) | 級 | course level: （{level}級） |
+| "Switched off, the person is also out of reach for others (there)." | オフにすると、ほかの人もこの機能で本人とやり取りできなくなります。 | without "there": オフにすると、ほかの人も本人とやり取りできなくなります。 |
+| publish / share a deck | 共有 / 共有する | feed: 「{name}さんがデッキ「{deck}」を共有しました」 |
+| rating | ★4.5（12件） / 5点満点中4.5点 | decimal full stop, no change for Japanese |
+| sort orders | 新しい順 / 評価の高い順 / インポート数の多い順 | say the direction |
+| last used (a sign-in credential) / last active (a person) | 最終使用 / 最終利用 | linked accounts, passkeys, tokens = 最終使用 |
+| date fields (start / end) | 開始日時 / 終了日時 | 開始 / 終了 alone read as buttons or states |
+| buttons | verb stems: 参加, 除外, 送信 | as the general rule above; some older 〜する buttons (コメントする, 提案する) were not changed in #376 |
