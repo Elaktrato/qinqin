@@ -760,7 +760,21 @@ func (s *server) oidcSignUp(w http.ResponseWriter, r *http.Request, prov auth.OI
 		writeInternal(w, r)
 		return
 	}
-	// The verified-email case (plan Ruling): told, never linked.
+	switch {
+	case users == 0, !prov.AllowSignup, set.Registration == "closed":
+		notLinked()
+		return
+	case set.Registration == "invite" && h.invite == "":
+		notLinked()
+		return
+	case set.Registration != "invite" && set.Registration != "open":
+		notLinked()
+		return
+	}
+	// The verified-email case (plan Ruling): told, never linked. Only where a
+	// new account could be made (#330 accounts review): elsewhere the answer
+	// is the same oidc_not_linked as for any unlinked provider account, so a
+	// provider that marks unproven addresses verified cannot probe them.
 	if h.emailVerified && h.email != "" {
 		if _, norm, err := auth.ApplyEmailPolicy("optional", &h.email); err == nil && norm != nil {
 			taken, err := auth.EmailTaken(r.Context(), s.db, *norm, 0)
@@ -773,17 +787,6 @@ func (s *server) oidcSignUp(w http.ResponseWriter, r *http.Request, prov auth.OI
 				return
 			}
 		}
-	}
-	switch {
-	case users == 0, !prov.AllowSignup, set.Registration == "closed":
-		notLinked()
-		return
-	case set.Registration == "invite" && h.invite == "":
-		notLinked()
-		return
-	case set.Registration != "invite" && set.Registration != "open":
-		notLinked()
-		return
 	}
 	// No new account during maintenance (#340): it would be a write.
 	if refused, err := s.signInRefused(r.Context(), model.User{}); err != nil {

@@ -11,6 +11,8 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   takes `passkeyConfirmation` instead of `currentPassword`/`code`, and an administrator whose second step is a passkey
   gives a recovery code as `code` with the password (before: the password alone; 403 `code_invalid` now). The bulk
   actions and the inactive account policy already did; it is one rule now.
+- A provider sign-in answers 409 `provider_account_exists` only where it could otherwise make a new account; with
+  sign-up closed to it the answer is 403 `oidc_not_linked`.
 
 ## #335 — community: group activity feed (contract 116)
 

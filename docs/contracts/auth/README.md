@@ -343,7 +343,8 @@ credentials -> [mfa] -> [password change] -> [enrolment] -> full.
   method after a provider), `mfa_enrollment_required`; 403 `password_login_required` when the account's only second
   step is email and it has a password. When the administrator trusts the provider's two-step sign-in (`trustMfa`),
   the sign-in is complete by itself. Refusals: 403 `oidc_not_linked`, 409 `provider_account_exists` (the provider
-  vouches for an email verified on an account: nothing is made or linked), 403 `account_disabled`, `invite_invalid`,
+  vouches for an email verified on an account: nothing is made or linked; told only where this sign-in could
+  otherwise make a new account, else 403 `oidc_not_linked`, contract 120), 403 `account_disabled`, `invite_invalid`,
   422 `email_required`.
 - **New accounts** through a provider need the registration mode (`open`, or `invite` with `invite` given at start)
   AND the provider's `allowSignup`. They have no password (`me.hasPassword: false`, `needsCurrentPassword: false`),

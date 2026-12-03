@@ -313,6 +313,8 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 - **Passkey sign-in under load** (#330 review accounts-2): anonymous passkey sign-in options and provider sign-ins
   can no longer fill the server's in-memory stores and lock everyone out of passkeys (separate, per-client capped
   pools; IPv6 clients counted per /56 there).
+- **Provider sign-in and existing addresses** (#330 review accounts): a provider sign-in tells that an address has
+  an account only where it could otherwise make one.
 - **Security policy, threat model and hardening guide** (#330): `SECURITY.md` says how to report a vulnerability
   privately (GitHub's **Report a vulnerability**), which versions get fixes (the latest release line) and what to
   expect; `docs/security/threat-model.md` names the assets, actors, trust boundaries and existing controls; the wiki

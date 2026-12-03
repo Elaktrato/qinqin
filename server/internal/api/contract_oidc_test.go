@@ -63,12 +63,16 @@ func TestOIDCContractFixturesMatchTheServer(t *testing.T) {
 	s = e.start(t, "/api/auth/oidc/kc/start", "", nil)
 	_, frag = e.run(t, s, sub("alice-kc"), idpTweak{})
 	check("not_linked", doJSON(t, "POST", e.url, "/api/auth/oidc/complete", "", map[string]any{"handoff": frag.Get("oidc"), "binding": s.Binding}))
-	// The verified-email case.
+	// The verified-email case: told only where a new account could be made
+	// (#330 review accounts).
+	e.setProvider(t, map[string]any{"allowSignup": true})
+	e.registration(t, "open")
 	e.db.Exec(`UPDATE users SET email = 'alice@corp.example', email_norm = 'alice@corp.example', email_verified_at = 't' WHERE username = 'alice'`)
 	s = e.start(t, "/api/auth/oidc/kc/start", "", nil)
 	_, frag = e.run(t, s, map[string]any{"sub": "other", "email": "alice@corp.example", "email_verified": true}, idpTweak{})
 	check("account_exists", doJSON(t, "POST", e.url, "/api/auth/oidc/complete", "", map[string]any{"handoff": frag.Get("oidc"), "binding": s.Binding}))
 	e.db.Exec(`UPDATE users SET email = NULL, email_norm = NULL, email_verified_at = NULL WHERE username = 'alice'`)
+	e.setProvider(t, map[string]any{"allowSignup": false})
 
 	// Link, sign in, list, confirm.
 	s = e.start(t, "/api/account/oidc/kc/link", alice, map[string]any{"password": "Secret-pass-1-alice"})
