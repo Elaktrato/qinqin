@@ -1,7 +1,7 @@
 // The emulator driver's recovery from an unplanned activity relaunch (the flake of #35/#37): counting "App destroyed"
 // lines of the shell's logcat, and retrying a step once after the page's DevTools target died with a relaunch.
 import { describe, expect, it, vi } from 'vitest';
-import { RelaunchCounter, looksDead, withRecovery } from './recover.mjs';
+import { RelaunchCounter, looksDead, pickTarget, withRecovery } from './recover.mjs';
 
 describe('RelaunchCounter', () => {
 	it('counts the Capacitor "App destroyed" lines and nothing else', () => {
@@ -239,5 +239,19 @@ describe('withRecovery', () => {
 			await expect(withRecovery(fn, { counter, since: () => 0, recover, enabled: false })).rejects.toThrow(/no answer/);
 			expect(recover).not.toHaveBeenCalled();
 		});
+	});
+});
+
+describe('pickTarget', () => {
+	const t = (url, type = 'page') => ({ type, url, webSocketDebuggerUrl: `ws://x/${url}` });
+	it('takes the page of the first prefix that has one, in the given order', () => {
+		const targets = [t('http://localhost:8085/study'), t('https://localhost/')];
+		expect(pickTarget(targets, ['https://localhost/', 'http://localhost:8085/'])?.url).toBe('https://localhost/');
+		expect(pickTarget(targets, ['http://localhost:8085/', 'https://localhost/'])?.url).toBe('http://localhost:8085/study');
+	});
+	it('falls back to the next prefix, ignores other target types and answers null for none', () => {
+		expect(pickTarget([t('http://localhost:8085/'), t('https://localhost/', 'service_worker')], ['https://localhost/', 'http://localhost:8085/'])?.url).toBe('http://localhost:8085/');
+		expect(pickTarget([t('about:blank')], ['https://localhost/'])).toBeNull();
+		expect(pickTarget(undefined, ['https://localhost/'])).toBeNull();
 	});
 });
