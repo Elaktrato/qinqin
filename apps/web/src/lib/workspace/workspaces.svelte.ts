@@ -42,6 +42,7 @@ export class Workspaces {
 	readonly #deps: WorkspacesDeps;
 	#state = $state.raw<WorkspacesState>({ list: [], current: null });
 	#loaded = $state(false);
+	#loading = $state(false);
 	#loadError = $state('');
 	// Counts load() calls so only the most recently started one applies.
 	#loadSeq = 0;
@@ -68,6 +69,11 @@ export class Workspaces {
 		return this.#loaded;
 	}
 
+	/** True while a list load is in flight (the setting of the current workspace is not known yet before the first). */
+	get loading(): boolean {
+		return this.#loading;
+	}
+
 	/** The message of the last failed list load (the shell shows Try again), '' when none. */
 	get loadError(): string {
 		return this.#loadError;
@@ -92,7 +98,13 @@ export class Workspaces {
 	 */
 	async load(): Promise<Workspace[]> {
 		const seq = ++this.#loadSeq;
-		const list = await this.#deps.api<Workspace[]>('/api/workspaces');
+		this.#loading = true;
+		let list: Workspace[];
+		try {
+			list = await this.#deps.api<Workspace[]>('/api/workspaces');
+		} finally {
+			if (seq === this.#loadSeq) this.#loading = false;
+		}
 		if (seq !== this.#loadSeq || !this.#deps.alive()) return list;
 		const persisted = this.#readSelection();
 		const current = list.find((workspace) => workspace.id === persisted) ?? list[0] ?? null;

@@ -278,6 +278,9 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Fixed
 
+- **Hidden romanisation no longer flashes at start**: while the app loads the workspace list (and with it the
+  romanisation setting), no pinyin, bopomofo or romaji is shown; a learner who set them to Never saw them for a moment
+  on a page that painted first.
 - **Groups: accepting an invitation could answer "internal error"** when the person's other requests wrote at the
   same moment (seen once in CI). Every group change now takes the database's write lock first, so it waits for the
   other write instead of failing.
