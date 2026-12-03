@@ -304,6 +304,10 @@
 		<p class="hint">{t('settings.account.friends.hint')}</p>
 		<p><a href="/friends">{t('settings.account.friends.open')}</a></p>
 	</Section>
+	<Section title={t('settings.account.challenges.title')}>
+		<p class="hint">{t('settings.account.challenges.hint')}</p>
+		<p><a href="/challenges">{t('settings.account.challenges.open')}</a></p>
+	</Section>
 {/if}
 
 <Section title={t('settings.account.interfaceLanguage.title')}>

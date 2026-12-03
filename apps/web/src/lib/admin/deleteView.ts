@@ -34,7 +34,8 @@ const LINES: [keyof DeletionPreview, MessageKey][] = [
 	['sharedNotes', 'admin.delete.preview.sharedNotes'],
 	['corrections', 'admin.delete.preview.corrections'],
 	['sharedDecks', 'admin.delete.preview.sharedDecks'],
-	['deckComments', 'admin.delete.preview.deckComments']
+	['deckComments', 'admin.delete.preview.deckComments'],
+	['challenges', 'admin.delete.preview.challenges']
 ];
 
 /**

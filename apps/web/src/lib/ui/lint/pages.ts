@@ -56,6 +56,8 @@ export const PAGES: PageEntry[] = [
 	{ route: '/plan', files: ['routes/plan/+page.svelte', 'lib/studyplan/PlanPage.svelte'], owner: 'none', views: ['no target', 'plan', 'target unavailable'] },
 	{ route: '/announcements', files: ['routes/announcements/+page.svelte', 'lib/announcements/AnnouncementsPage.svelte'], owner: 'none', views: ['announcements', 'none'] },
 	{ route: '/corrections', files: ['routes/corrections/+page.svelte', 'lib/corrections/MyCorrections.svelte'], owner: 'none', views: ['suggestions', 'none'] },
+	{ route: '/challenges', files: ['routes/challenges/+page.svelte', 'lib/challenges/ChallengesPage.svelte'], owner: 'none', views: ['challenges', 'create', 'group switch'] },
+	{ route: '/challenges/[id]', files: ['routes/challenges/[id]/+page.svelte', 'lib/challenges/ChallengePage.svelte'], owner: 'none', views: ['total', 'people', 'own target'] },
 	{ route: '/friends', files: ['routes/friends/+page.svelte', 'lib/friends/FriendsPage.svelte'], owner: 'none', views: ['friends', 'requests', 'shared goal'] },
 	{ route: '/shared-journal', files: ['routes/shared-journal/+page.svelte', 'lib/journalshare/SharedJournalPage.svelte'], owner: 'none', views: ['notices', 'shared with you', 'you share'] },
 	{ route: '/shared-journal/[id]', files: ['routes/shared-journal/[id]/+page.svelte', 'lib/journalshare/SharedEntryPage.svelte'], owner: 'none', views: ['entry', 'corrections', 'comments'] },
