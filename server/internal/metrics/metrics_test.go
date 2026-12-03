@@ -122,11 +122,30 @@ func TestInstrumentUsesRoutePatternNeverThePath(t *testing.T) {
 	if find(fams["qinqin_http_request_duration_seconds"], map[string]string{"route": "/api/items/{id}", "method": "GET", "code": "2xx"}) == nil {
 		t.Errorf("no duration histogram for the route\n%s", body)
 	}
+	// Only names, help texts and labels can carry request data; the sample
+	// values are runtime numbers (go_memstats_mallocs_total 847115) that hold
+	// a digit run like "4711" by chance, so they are left out of the check.
+	text := exposedText(fams)
 	for _, leak := range []string{"alice", "example.com", "4711", "bob-secret", "carol", "dave-token", "203.0.113", "漢字", "%E6"} {
-		if strings.Contains(body, leak) {
+		if strings.Contains(text, leak) {
 			t.Errorf("the exposition contains %q", leak)
 		}
 	}
+}
+
+// exposedText joins every family's name and help text and every label name
+// and value of every sample: all of the exposition but the numbers.
+func exposedText(fams map[string]*dto.MetricFamily) string {
+	var b strings.Builder
+	for name, fam := range fams {
+		b.WriteString(name + "\n" + fam.GetHelp() + "\n")
+		for _, m := range fam.Metric {
+			for _, l := range m.Label {
+				b.WriteString(l.GetName() + "=" + l.GetValue() + "\n")
+			}
+		}
+	}
+	return b.String()
 }
 
 func TestInstrumentStatusClasses(t *testing.T) {

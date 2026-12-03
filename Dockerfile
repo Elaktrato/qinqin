@@ -39,6 +39,17 @@ ARG BUILD_DATE=
 RUN CGO_ENABLED=0 go build -trimpath \
     -ldflags="-s -w -X 'main.version=${VERSION}' -X 'main.commit=${COMMIT}' -X 'main.buildDate=${BUILD_DATE}'" \
     -o /out/qinqin ./cmd/qinqin
+# Licence texts of every Go module linked into the binary: go-licenses copies each module's LICENSE, NOTICE and COPYING
+# files into /out/licenses/<module path>/, and the Go standard library's licence goes to /out/licenses/std/. The
+# runtime stage ships them under /usr/share/licenses/qinqin-go (LICENSING.md, "Dependencies"). The tool is
+# installed by exact version (the same as the security workflow's licence check) through the module proxy and checked
+# against the checksum database; it reads only the module cache `go mod download` filled above. The build fails when
+# a module's licence cannot be found or classified.
+ARG GO_LICENSES_VERSION=v2.0.1
+RUN GOBIN=/tmp/tools go install "github.com/google/go-licenses/v2@${GO_LICENSES_VERSION}" \
+    && CGO_ENABLED=0 /tmp/tools/go-licenses save ./cmd/qinqin --ignore qinqin --save_path /out/licenses \
+    && mkdir -p /out/licenses/std && cp "$(go env GOROOT)/LICENSE" /out/licenses/std/LICENSE \
+    && rm -rf /tmp/tools
 
 # Audio: the Kanji alive example-word pack (CC BY 4.0, about 69 MB), fetched
 # and built here rather than committed (see docs/sources.md, "Audio").
@@ -127,6 +138,7 @@ RUN --mount=type=bind,from=tessdata,source=/out,target=/tmp/tessdata-vert \
       && tesseract --list-langs 2>&1 | grep -qx jpn_vert; \
     fi
 COPY --from=build /out/qinqin /usr/local/bin/qinqin
+COPY --from=build /out/licenses /usr/share/licenses/qinqin-go
 # The bundled seed packs (CC-CEDICT, Unihan, JMdict, KANJIDIC2, the Jiten
 # frequency list, the HSK 3.0 character and word level lists, the
 # approximate JLPT kanji level list, the KanjiVG component index

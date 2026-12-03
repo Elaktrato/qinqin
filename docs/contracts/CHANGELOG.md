@@ -5,6 +5,12 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## Fix wave — safety report kinds (contract 119)
+
+- `safety/rules.json` `kinds` now lists every kind a report may name on this server: `deck` (#142) and `deckComment`
+  (#336) were registered but missing. No behaviour changed; a client that offers a report for a kind should read the
+  list again.
+
 ## Review fixes — shared decks: merge (contract 118)
 
 - **`shared-decks/merge.json`:** the deck row's `shared` member gains `flagged` (the entries whose card this copy

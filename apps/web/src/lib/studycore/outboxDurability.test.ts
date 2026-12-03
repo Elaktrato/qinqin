@@ -223,8 +223,11 @@ describe('sign-out and a user switch (#173)', () => {
 });
 
 describe('migration and clearing', () => {
+	// Queued a minute ago: another user's items expire 30 days after queuedAt (OTHER_USER_EXPIRY_MS), so a fixed date
+	// here would make the test fail once the real clock passed it.
 	function v2Item(id: string, userId: number | null = 1): OutboxItem {
-		return { userId, queuedAt: '2026-11-25T08:00:00.000Z', event: { id, workspaceId: 7, device: 'web', ts: '2026-11-25T08:00:00.000Z', type: 'review', payload: {} } };
+		const at = new Date(Date.now() - 60_000).toISOString();
+		return { userId, queuedAt: at, event: { id, workspaceId: 7, device: 'web', ts: at, type: 'review', payload: {} } };
 	}
 
 	it('moves the v2 localStorage queue into the store once and sends it', async () => {

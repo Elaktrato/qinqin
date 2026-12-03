@@ -303,6 +303,18 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 - **Shared deck updates and workspaces** (#142): switching workspace while **Update my copy…** was open could write
   that workspace's update into the workspace switched to. The question now closes on a switch, and **Update** plans
   again from the copy's current rows.
+- **Hidden romanisation no longer flashes at start**: while the app loads the workspace list (and with it the
+  romanisation setting), no pinyin, bopomofo or romaji is shown; a learner who set them to Never saw them for a moment
+  on a page that painted first.
+- **Groups: accepting an invitation could answer "internal error"** when the person's other requests wrote at the
+  same moment (seen once in CI). Every group change now takes the database's write lock first, so it waits for the
+  other write instead of failing.
+- **Safety contract** (contract 119): `docs/contracts/safety/rules.json` lists `deck` and `deckComment` among the
+  kinds a report may name, as the server has accepted since #142 and #336.
+- **The Docker image carries the Go dependency licence texts**: `/usr/share/licenses/qinqin-go/` holds the
+  `LICENSE`, `NOTICE` and `COPYING` files of every Go module compiled into the server and the Go standard library's
+  licence (`LICENSING.md`, "Dependencies"); the image build collects them with `go-licenses` and fails when one is
+  missing.
 - **Stroke player** (#18): **Play** draws the strokes one by one over the outline (before, the whole character stayed
   drawn and one stroke flickered); **Play** after **Pause** plays every stroke again; the page no longer jumps by
   about 37 px when the stroke data arrives; the progress line is empty while **Loop** runs. Checked in a real browser

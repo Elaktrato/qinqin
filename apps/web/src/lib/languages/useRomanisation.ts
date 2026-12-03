@@ -1,7 +1,8 @@
 // The romanisation a component may show (#284): the signed-in workspace's `romanisation` setting through the one
 // rule of ./romanisation.ts. EVERY component that renders a reading (a reading object, a word's reading string, a
 // sentence's reading line, ruby) asks this view, or renders through `ReadingText`, which does. Outside an app
-// context or signed out everything is shown (the default). Call it while the component is initialised (it reads
+// context or signed out everything is shown (the default); signed in, nothing romanised shows while the first
+// workspace list is loading. Call it while the component is initialised (it reads
 // the context); its getters are reactive.
 
 import { existingApp } from '$lib/context/context';
@@ -44,10 +45,18 @@ export function romanisationView(prefs: () => Readonly<Romanisation>): Romanisat
 	};
 }
 
+/** Every romanisation hidden: the modes while a signed-in session's setting is not known yet. */
+export const ROMANISATION_UNKNOWN: Readonly<Romanisation> = { pinyin: 'never', bopomofo: 'never', romaji: 'never' };
+
 export function useRomanisation(): RomanisationView {
 	const app = existingApp();
 	return romanisationView(() => {
 		const session = app?.session;
-		return session ? readRomanisation(session.workspaces.current?.settings) : ROMANISATION_DEFAULTS;
+		if (!session) return ROMANISATION_DEFAULTS;
+		const { current, loaded, loading } = session.workspaces;
+		// A page can paint while the first workspace list (and with it the setting) is on its way: until it arrives
+		// nothing is shown that the learner may have set to Never.
+		if (current === null && !loaded && loading) return ROMANISATION_UNKNOWN;
+		return readRomanisation(current?.settings);
 	});
 }
