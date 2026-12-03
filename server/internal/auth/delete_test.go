@@ -110,6 +110,11 @@ var seedSQL = map[string][]string{
 	// #142: a published deck (its reports go with it: internal/shareddecks' deletion test).
 	"shared_decks": {`INSERT INTO shared_decks (source_id, user_id, workspace_id, deck_id, name, language, licence, author, created_at, updated_at)
 		VALUES ('src' || ?1, ?1, (SELECT id FROM workspaces WHERE user_id = ?1), 'd', 'n', 'zh', 'CC0-1.0', 'a', 't', 't')`},
+	// #336: the user's comment (with a reply to it), rating and import record on a deck.
+	"shared_deck_comments": {`INSERT INTO shared_deck_comments (deck_id, user_id, text, created_at, updated_at) VALUES (999999, ?1, 'x', 't', 't')`,
+		`INSERT INTO shared_deck_comments (deck_id, user_id, reply_to, text, created_at, updated_at) SELECT 999999, 0, MAX(id), 'r', 't', 't' FROM shared_deck_comments WHERE user_id = ?1`},
+	"shared_deck_ratings": {`INSERT INTO shared_deck_ratings (deck_id, user_id, stars, created_at, updated_at) VALUES (999999, ?1, 4, 't', 't')`},
+	"shared_deck_imports": {`INSERT INTO shared_deck_imports (deck_id, user_id, created_at) VALUES (999999, ?1, 't')`},
 	"group_members": {`INSERT INTO user_groups (name, name_norm, created_at, updated_at) VALUES ('g' || ?1, 'g' || ?1, 't', 't')`,
 		`INSERT INTO group_members (group_id, user_id, role, status, join_seq, joined_at, created_at) VALUES ((SELECT id FROM user_groups WHERE name_norm = 'g' || ?1), ?1, 'group_admin', 'active', ?1, 't', 't')`},
 	// #314: a mark of what a default wrote.
@@ -238,7 +243,7 @@ func TestDeleteUserRemovesEverythingPersonal(t *testing.T) {
 	sqlDB.Exec(`UPDATE auth_settings SET updated_by = ?`, a)
 
 	prev, err := auth.DeletionPreview(ctx, sqlDB, a)
-	want := auth.Preview{Workspaces: 1, StudyEvents: 1, KeyedRows: 1, Cards: 1, Books: 1, JournalEntries: 1, JournalConversations: 1, JournalPhotos: 1, AIKeys: 1, Sessions: 1, Overlays: 1, Sentences: 1, ExampleReports: 1, PictureReports: 1, AccessTokens: 1, Avatar: 1, AIAudio: 1, TranslationExercises: 1, SearchIndex: 1, Passkeys: 1, LinkedAccounts: 1, OwnThemes: 1, Groups: 1, Blocks: 1, Warnings: 1, Dictionaries: 1, Friends: 1, JournalShares: 1, LibraryShares: 1, SharedNotes: 1, Corrections: 1, SharedDecks: 1}
+	want := auth.Preview{Workspaces: 1, StudyEvents: 1, KeyedRows: 1, Cards: 1, Books: 1, JournalEntries: 1, JournalConversations: 1, JournalPhotos: 1, AIKeys: 1, Sessions: 1, Overlays: 1, Sentences: 1, ExampleReports: 1, PictureReports: 1, AccessTokens: 1, Avatar: 1, AIAudio: 1, TranslationExercises: 1, SearchIndex: 1, Passkeys: 1, LinkedAccounts: 1, OwnThemes: 1, Groups: 1, Blocks: 1, Warnings: 1, Dictionaries: 1, Friends: 1, JournalShares: 1, LibraryShares: 1, SharedNotes: 1, Corrections: 1, SharedDecks: 1, DeckComments: 1}
 	if err != nil || prev != want {
 		t.Fatalf("preview = %+v (%v), want %+v", prev, err, want)
 	}
