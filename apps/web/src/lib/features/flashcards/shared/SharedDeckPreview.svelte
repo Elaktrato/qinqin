@@ -1,7 +1,8 @@
 <script lang="ts">
 	// One shared deck (#142): what it holds, who made it and under which licence, its words with the ones no
 	// dictionary here has, and Import (or Update / Keep my copy when a copy exists). The copy is planned from the
-	// stored rows (sharedImport.ts) and pushed through sync; skipped words are listed afterwards.
+	// stored rows (sharedImport.ts) and pushed through sync; skipped words are listed afterwards. A server deck also
+	// shows its ratings and comments (#336, DeckFeedback), which open up for the learner once they imported it.
 	//
 	// API: <SharedDeckPreview preview source onremoved? />
 	//   preview    the server's preview answer (a server deck, or a deck file it resolved)
@@ -23,6 +24,7 @@
 	import { deckFileName } from './deckFile';
 	import { planSharedImport, sharedDeckId, sharedLinkOf, type ImportPlan } from './sharedImport';
 	import { cardKindsText, licenceLabel, reportLines } from './sharedView';
+	import DeckFeedback from './DeckFeedback.svelte';
 
 	let {
 		preview,
@@ -45,6 +47,7 @@
 	let reporting = $state(false);
 	let reported = $state('');
 	let confirmRemove = $state(false);
+	let importedNow = $state(false);
 
 	async function readCopy(): Promise<void> {
 		const ws = workspace?.id;
@@ -71,6 +74,7 @@
 		done = null;
 		try {
 			const fresh = source.kind === 'server' ? await importSharedDeck(source.id) : preview;
+			if (source.kind === 'server') importedNow = true;
 			const raw = await loadRawStudyData(session.study, ws);
 			const plan = planSharedImport(fresh, raw, new Date());
 			if (plan.update) pending = plan;
@@ -225,6 +229,18 @@
 			{/each}
 		</ul>
 	</details>
+
+	{#if source.kind === 'server' && deck.rating}
+		<DeckFeedback
+			deckId={source.id}
+			mine={deck.mine}
+			imported={importedNow || preview.imported === true}
+			rating={deck.rating}
+			imports={deck.imports ?? 0}
+			myRating={preview.myRating ?? null}
+			groupId={deck.group?.id}
+		/>
+	{/if}
 </article>
 
 {#if reporting && source.kind === 'server'}

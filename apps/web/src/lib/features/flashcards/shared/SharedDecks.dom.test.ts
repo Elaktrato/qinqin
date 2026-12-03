@@ -14,7 +14,13 @@ vi.mock('$lib/api/sharedDecks', () => ({
 	sharedDecksAdmin: vi.fn(),
 	setRequireApproval: vi.fn(),
 	approveSharedDeck: vi.fn(),
-	takeDownSharedDeck: vi.fn()
+	takeDownSharedDeck: vi.fn(),
+	deckComments: vi.fn(),
+	addDeckComment: vi.fn(),
+	editDeckComment: vi.fn(),
+	deleteDeckComment: vi.fn(),
+	rateSharedDeck: vi.fn(),
+	unrateSharedDeck: vi.fn()
 }));
 vi.mock('$lib/studycore/data', async (importOriginal) => ({
 	...(await importOriginal<typeof import('$lib/studycore/data')>()),
@@ -91,8 +97,17 @@ describe('SharedDecks', () => {
 		expect(others.getAttribute('href')).toBe('/flashcards/shared/7');
 		expect(screen.getByRole('link', { name: 'Mine' })).toBeTruthy();
 		expect(screen.getByText('3 imports')).toBeTruthy();
-		expect(listSharedDecks).toHaveBeenCalledWith({ q: '', language: 'zh' });
+		expect(listSharedDecks).toHaveBeenCalledWith({ q: '', language: 'zh', sort: 'newest' });
 		expect(screen.queryByText('Approval (server admin)')).toBeNull();
+	});
+
+	it('shows ratings and importers and reloads in the chosen order (#336)', async () => {
+		vi.mocked(listSharedDecks).mockResolvedValue([deck({ rating: { average: 4.5, count: 2 }, imports: 3 })]);
+		render(SharedDecks, { context: ctx.context });
+		await screen.findByText('4.5 ★ (2)');
+		expect(screen.getByText('Imported by 3 people')).toBeTruthy();
+		await fireEvent.change(screen.getByLabelText('Sort by'), { target: { value: 'rating' } });
+		await waitFor(() => expect(listSharedDecks).toHaveBeenLastCalledWith({ q: '', language: 'zh', sort: 'rating' }));
 	});
 
 	it('a file that is not a deck file is refused here, without asking the server', async () => {

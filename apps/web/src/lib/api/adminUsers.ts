@@ -73,6 +73,8 @@ export interface DeletionPreview {
 	corrections?: number;
 	/** Shared decks the account published (#142). */
 	sharedDecks?: number;
+	/** Comments on shared decks (#336). */
+	deckComments?: number;
 }
 
 export async function listUsers(): Promise<AdminUserDto[]> {

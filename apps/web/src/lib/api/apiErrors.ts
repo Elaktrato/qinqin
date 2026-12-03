@@ -76,6 +76,7 @@ export const API_ERROR_KEYS: Readonly<Record<string, MessageKey>> = {
 	shared_deck_empty: 'apiError.sharedDeckEmpty',
 	shared_deck_too_large: 'apiError.sharedDeckTooLarge',
 	shared_deck_pending: 'apiError.sharedDeckPending',
+	shared_deck_not_imported: 'apiError.sharedDeckNotImported',
 	announcement_limit: 'apiError.announcementLimit',
 	invalid_inactivity_policy: 'apiError.invalidInactivityPolicy',
 	permission_denied: 'apiError.permissionDenied',
