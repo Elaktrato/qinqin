@@ -26,6 +26,10 @@ The profile picture is replaced too: a backup without one removes your current p
 
 Before anything changes the server saves your current data to a safety export (newest only, kept 7 days); the app links to it so you can undo a restore. Your other devices are signed out and reload. Your sign-in, password and two-step setup are never touched. What you share with other people stays: your shared journal entries with their comments, your published decks, the challenges you joined and the reactions to your milestones follow the restored workspace.
 
+If your group's settings do not let you change the interface language or the theme, or upload books and texts, a
+restore follows them as the app does: your current interface language, own themes and theme choice stay, and the
+backup's books are left out. The app says what was kept or left out when the restore is done.
+
 Words are matched by dictionary identity, not internal id, so a backup restores onto another server. Cards, reviews, edits, personal notes, known-word marks and sentences of words that server does not have are dropped, never guessed: the report lists them and you must tick "drop them". Install the dictionary and restore again to bring them back.
 
 Limits and side effects:

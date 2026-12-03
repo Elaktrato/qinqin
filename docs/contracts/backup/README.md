@@ -229,6 +229,14 @@ by the schema guard test) and inserts the archive's. Account identity and securi
 touched; only the user's OTHER sessions are revoked. Books are staged beside the target and moved after
 the commit. Restore replaces; there is no merging import.
 
+**Group permissions** (#319, #330 review authz-1): a restore applies the user's permissions as the routes do, never
+refusing the restore for them. Without `changeLanguage` the account's interface language stays as it is and each
+restored workspace loses `settings.interfaceLanguage`; without `changeTheme` the current own themes stay (the
+archive's are left out) and the archive's `appearance` row is left out when it would change the theme choice (the
+current row stays); without `uploadTexts` the archive's books, bookmarks and highlights are left out. The finished
+restore's `result.skipped` lists what was kept or left out: `interfaceLanguage`, `ownThemes`, `themeChoice`,
+`books` (an empty list when nothing was).
+
 ## Server backup (not a user archive)
 
 `qinqin-server-<date>.tar.gz`: `qinqin.db` (VACUUM INTO snapshot) with `avatars/` (the profile pictures its rows

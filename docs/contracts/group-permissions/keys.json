@@ -7,7 +7,7 @@
    "key": "uploadTexts",
    "default": true,
    "routes": ["POST /api/library/upload", "POST /api/library/import"],
-   "parts": []
+   "parts": ["POST /api/account/restore/{token} (a personal restore, #330 review authz-1): the archive's books (with their bookmarks and highlights) are left out, and the result's skipped names books"]
   },
   {
    "key": "aiOwnKey",
@@ -37,7 +37,7 @@
    "key": "changeLanguage",
    "default": true,
    "routes": ["PUT /api/me/interface-language"],
-   "parts": ["PUT /api/workspaces/{id}: settings.interfaceLanguage different from the stored one answers 403 permission_denied"]
+   "parts": ["PUT /api/workspaces/{id}: settings.interfaceLanguage different from the stored one answers 403 permission_denied", "POST /api/account/restore/{token}: the account's current interface language stays and each restored workspace drops settings.interfaceLanguage; the result's skipped names interfaceLanguage"]
   },
   {
    "key": "changeTheme",
@@ -46,8 +46,7 @@
    "parts": [
     "PUT /api/rows/appearance that changes the theme choice (themes/README.md: mode, a slot's theme or accent, parsed by the appearance rules) answers 403 permission_denied; the reading and accessibility settings in the row stay free",
     "DELETE /api/rows/appearance answers 403 permission_denied",
-    "POST /api/sync/push: an appearance row that changes the theme choice, or deletes the row, is refused alone and counted in dataRefused"
-   ]
+    "POST /api/sync/push: an appearance row that changes the theme choice, or deletes the row, is refused alone and counted in dataRefused", "POST /api/account/restore/{token}: the current own themes stay (the archive's are left out) and an appearance row that would change the theme choice is left out, the current row staying; the result's skipped names ownThemes and themeChoice"]
   },
   {
    "key": "importDictionaries",

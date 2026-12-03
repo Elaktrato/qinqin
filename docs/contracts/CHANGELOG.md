@@ -5,6 +5,13 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #330 review — backup, group permissions: a restore applies the permissions (contract 125)
+
+- **Personal restore** (`backup/README.md`, `group-permissions/keys.json` parts): without `changeLanguage`,
+  `changeTheme` or `uploadTexts` the restore keeps the current interface language, own themes and theme choice and
+  leaves the archive's books out. The finished restore's `result` gains `skipped` (a list of `interfaceLanguage`,
+  `ownThemes`, `themeChoice`, `books`; empty when nothing was skipped).
+
 ## #330 review — challenges: participants follow the contact rule (contract 124)
 
 - **`GET /api/challenges/{id}`** (`challenges/README.md`): the people list, the ranking and the total leave out the

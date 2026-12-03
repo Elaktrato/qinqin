@@ -28,6 +28,7 @@ import (
 	"qinqin/internal/journalshare"
 	"qinqin/internal/lang"
 	"qinqin/internal/library"
+	"qinqin/internal/permissions"
 	"qinqin/internal/study"
 	"qinqin/internal/study/rows"
 	"qinqin/internal/themes"
@@ -63,6 +64,46 @@ type Result struct {
 	ReidentifiedEvents int    `json:"reidentifiedEvents"`
 	RevokedSessions    int64  `json:"revokedSessions"`
 	SafetyExport       bool   `json:"safetyExport"`
+	// Skipped names what the archive held but the user's #319 permissions
+	// do not allow them to set (#330 review authz-1), each kept at the
+	// current value or left out: interfaceLanguage, ownThemes, themeChoice,
+	// books.
+	Skipped []string `json:"skipped"`
+}
+
+// What a restore leaves to the user's permissions (#330 review authz-1).
+const (
+	SkippedInterfaceLanguage = "interfaceLanguage"
+	SkippedOwnThemes         = "ownThemes"
+	SkippedThemeChoice       = "themeChoice"
+	SkippedBooks             = "books"
+)
+
+// perms are the #319 decisions a restore applies, as the routes do:
+// changeLanguage (the account's and each workspace's interface language),
+// changeTheme (the own themes and the appearance row's theme choice) and
+// uploadTexts (the library's books).
+type perms struct{ language, theme, texts bool }
+
+func permsOf(ctx context.Context, db *sql.DB, userID int64) (perms, error) {
+	var p perms
+	for _, k := range []struct {
+		key permissions.Key
+		to  *bool
+	}{{permissions.ChangeLanguage, &p.language}, {permissions.ChangeTheme, &p.theme}, {permissions.UploadTexts, &p.texts}} {
+		d, err := permissions.AllowedUser(ctx, db, userID, k.key)
+		if err != nil {
+			return p, fmt.Errorf("backup: permissions: %w", err)
+		}
+		*k.to = d.Allowed
+	}
+	return p, nil
+}
+
+func (r *Result) skip(what string) {
+	if !slices.Contains(r.Skipped, what) {
+		r.Skipped = append(r.Skipped, what)
+	}
 }
 
 func (d RestoreDeps) now() time.Time {
@@ -175,11 +216,12 @@ func randHex() string {
 // staged files move into place and the old ones go. Account identity is never
 // touched; the user's other sessions are revoked (keepSessionID stays).
 func Restore(ctx context.Context, d RestoreDeps, userID, keepSessionID int64, a *Archive, opts Options) (Result, Report, error) {
-	var res Result
+	res := Result{Skipped: []string{}}
 	rep, maps, err := Plan(ctx, d.DB, a, userID)
 	if err != nil {
 		return res, rep, err
 	}
+	var pm perms
 	if len(rep.Blocking) > 0 {
 		return res, rep, ErrBlocked
 	}
@@ -203,11 +245,15 @@ func Restore(ctx context.Context, d RestoreDeps, userID, keepSessionID int64, a 
 			}
 			return err
 		}
+		var err error
+		if pm, err = permsOf(ctx, d.DB, userID); err != nil {
+			return err
+		}
 		if _, err := WriteSafetyExport(ctx, d, userID); err != nil {
 			return err
 		}
 		res.SafetyExport = true
-		if len(a.bookFiles) > 0 {
+		if len(a.bookFiles) > 0 && pm.texts {
 			if err := os.MkdirAll(stage, 0o700); err != nil {
 				return fmt.Errorf("backup: stage books: %w", err)
 			}
@@ -237,7 +283,7 @@ func Restore(ctx context.Context, d RestoreDeps, userID, keepSessionID int64, a 
 			return fmt.Errorf("backup: begin restore: %w", err)
 		}
 		defer tx.Rollback()
-		ob, err := applyRestore(ctx, tx, d, userID, keepSessionID, a, maps, opts, &res)
+		ob, err := applyRestore(ctx, tx, d, userID, keepSessionID, a, maps, opts, pm, &res)
 		if err != nil {
 			return err
 		}
@@ -299,7 +345,7 @@ func copyBook(a *Archive, id int64, dst string) error {
 	return f.Close()
 }
 
-func applyRestore(ctx context.Context, tx *sql.Tx, d RestoreDeps, userID, keepSession int64, a *Archive, m *Maps, opts Options, res *Result) ([]int64, error) {
+func applyRestore(ctx context.Context, tx *sql.Tx, d RestoreDeps, userID, keepSession int64, a *Archive, m *Maps, opts Options, pm perms, res *Result) ([]int64, error) {
 	now := d.now().UTC().Format(time.RFC3339)
 	// 1. guarded first write: a deleted or disabled account aborts.
 	r, err := tx.ExecContext(ctx, `UPDATE users SET updated_at = ? WHERE id = ? AND disabled_at IS NULL`, now, userID)
@@ -324,8 +370,28 @@ func applyRestore(ctx context.Context, tx *sql.Tx, d RestoreDeps, userID, keepSe
 	if err := closeRows(rs); err != nil {
 		return nil, err
 	}
+	// Without changeTheme the current appearance row's theme choice and the
+	// own themes stay (#330 review authz-1).
+	var keptAppearance *keptRow
+	appearanceWritten := false
+	if !pm.theme {
+		var kr keptRow
+		var data string
+		err := tx.QueryRowContext(ctx, `SELECT data, version, modified_at FROM keyed_rows WHERE user_id = ? AND workspace_id IS NULL AND key = ?`,
+			userID, appearanceKey).Scan(&data, &kr.version, &kr.modified)
+		switch {
+		case err == nil:
+			kr.data = json.RawMessage(data)
+			keptAppearance = &kr
+		case !errors.Is(err, sql.ErrNoRows):
+			return nil, fmt.Errorf("backup: appearance: %w", err)
+		}
+	}
 	for _, t := range auth.UserTables() {
 		if t.Restore != auth.RestoreReplace && t.Restore != auth.RestoreDrop {
+			continue
+		}
+		if t.Name == "user_themes" && !pm.theme {
 			continue
 		}
 		for _, stmt := range t.Statements {
@@ -349,7 +415,15 @@ func applyRestore(ctx context.Context, tx *sql.Tx, d RestoreDeps, userID, keepSe
 			return nil, fmt.Errorf("backup: feature switch: %w", err)
 		}
 	}
-	if l := a.Account.InterfaceLanguage; l != nil && i18n.IsLanguageSetting(*l) {
+	if l := a.Account.InterfaceLanguage; l != nil && i18n.IsLanguageSetting(*l) && !pm.language {
+		var cur sql.NullString
+		if err := tx.QueryRowContext(ctx, `SELECT interface_language FROM users WHERE id = ?`, userID).Scan(&cur); err != nil {
+			return nil, fmt.Errorf("backup: interface language: %w", err)
+		}
+		if cur.String != *l {
+			res.skip(SkippedInterfaceLanguage)
+		}
+	} else if l != nil && i18n.IsLanguageSetting(*l) {
 		if _, err := tx.ExecContext(ctx, `UPDATE users SET interface_language = ? WHERE id = ?`, *l, userID); err != nil {
 			return nil, fmt.Errorf("backup: interface language: %w", err)
 		}
@@ -363,7 +437,13 @@ func applyRestore(ctx context.Context, tx *sql.Tx, d RestoreDeps, userID, keepSe
 	// your themes (#311): validated like PUT /api/themes/own/{id}; a theme
 	// that fails, repeats an id or comes past the cap is dropped
 	seenThemes := map[string]bool{}
+	if !pm.theme && len(a.Account.OwnThemes) > 0 {
+		res.skip(SkippedOwnThemes)
+	}
 	for _, raw := range a.Account.OwnThemes {
+		if !pm.theme {
+			break
+		}
 		th, err := themes.ParseOwn(raw)
 		if err != nil || seenThemes[th.ID] || len(seenThemes) >= themes.MaxOwn || len(themes.Blocking(themes.Review(th))) > 0 {
 			res.DroppedRows++
@@ -384,6 +464,12 @@ func applyRestore(ctx context.Context, tx *sql.Tx, d RestoreDeps, userID, keepSe
 			}
 		}
 		settings := m.WorkspaceSettings(w.Settings)
+		if !pm.language {
+			if s, dropped := withoutMember(settings, i18n.WorkspaceLanguageKey); dropped {
+				settings = s
+				res.skip(SkippedInterfaceLanguage)
+			}
+		}
 		r, err := tx.ExecContext(ctx, `INSERT INTO workspaces (user_id, language, name, settings, updated_at) VALUES (?, ?, ?, ?, ?)`,
 			userID, w.Language, w.Name, string(settings), now)
 		if err != nil {
@@ -477,7 +563,13 @@ func applyRestore(ctx context.Context, tx *sql.Tx, d RestoreDeps, userID, keepSe
 	// 6. library. Every restored library row is a new row of this server:
 	// updated_at = the restore time (a delta pull from an earlier cursor ships
 	// it, like a restored keyed row); createdAt is the archive's.
+	if !pm.texts && len(a.Books) > 0 {
+		res.skip(SkippedBooks)
+	}
 	for _, b := range a.Books {
+		if !pm.texts {
+			break
+		}
 		r, err := tx.ExecContext(ctx, `INSERT INTO library_books (user_id, workspace_id, language, title, author, source, source_id, source_url,
 			attribution, license_note, chapter_count, position, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
 			userID, m.Workspaces[b.WorkspaceID], b.Language, b.Title, b.Author, b.Source, b.SourceID, b.SourceURL,
@@ -499,6 +591,9 @@ func applyRestore(ctx context.Context, tx *sql.Tx, d RestoreDeps, userID, keepSe
 		}
 	}
 	if err := a.Bookmarks(func(b Bookmark) error {
+		if _, ok := m.Books[b.BookID]; !ok {
+			return nil // its book was not restored
+		}
 		if _, err := tx.ExecContext(ctx, `INSERT INTO library_bookmarks (user_id, book_id, position, label, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?)`,
 			userID, m.Books[b.BookID], b.Position, b.Label, b.CreatedAt, now); err != nil {
 			return fmt.Errorf("backup: bookmark: %w", err)
@@ -509,6 +604,9 @@ func applyRestore(ctx context.Context, tx *sql.Tx, d RestoreDeps, userID, keepSe
 		return nil, err
 	}
 	if err := a.Highlights(func(h Highlight) error {
+		if _, ok := m.Books[h.BookID]; !ok {
+			return nil // its book was not restored
+		}
 		if _, err := tx.ExecContext(ctx, `INSERT INTO library_highlights (user_id, book_id, chapter, paragraph, start_cp, end_cp, text, color, note, created_at, updated_at)
 			VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
 			userID, m.Books[h.BookID], h.Chapter, h.Paragraph, h.StartCP, h.EndCP, h.Text, h.Color, h.Note, h.CreatedAt, now); err != nil {
@@ -578,6 +676,20 @@ func applyRestore(ctx context.Context, tx *sql.Tx, d RestoreDeps, userID, keepSe
 			if nr.WorkspaceID != nil {
 				ws = *nr.WorkspaceID
 			}
+			if nr.WorkspaceID == nil && nr.Key == appearanceKey && !pm.theme {
+				// The archive's row may change the theme choice only with
+				// changeTheme; otherwise the current row stays (put back
+				// below), or none when there was none.
+				var current json.RawMessage
+				if keptAppearance != nil {
+					current = keptAppearance.data
+				}
+				if themes.ParseChoice(nr.Data) != themes.ParseChoice(current) {
+					res.skip(SkippedThemeChoice)
+					return nil
+				}
+				appearanceWritten = true
+			}
 			// updated_at = now, so every client's delta pull sees the restored row.
 			if _, err := insRow.ExecContext(ctx, userID, ws, nr.Key, string(nr.Data), nr.Version, now, restoredModified(nr, now)); err != nil {
 				return fmt.Errorf("backup: row: %w", err)
@@ -593,6 +705,11 @@ func applyRestore(ctx context.Context, tx *sql.Tx, d RestoreDeps, userID, keepSe
 		return nil
 	}); err != nil {
 		return nil, err
+	}
+	if keptAppearance != nil && !appearanceWritten {
+		if _, err := insRow.ExecContext(ctx, userID, nil, appearanceKey, string(keptAppearance.data), keptAppearance.version, now, keptAppearance.modified); err != nil {
+			return nil, fmt.Errorf("backup: appearance: %w", err)
+		}
 	}
 	// 8. events, in chunks inside this one transaction: ids are kept; an id owned
 	// by another user gets a new ULID of the same millisecond; ts is normalised
@@ -971,4 +1088,32 @@ func remapMilestoneReactions(ctx context.Context, tx *sql.Tx, userID int64, ws m
 		}
 	}
 	return nil
+}
+
+// appearanceKey is the account's appearance row (the theme choice and the
+// reading settings; api/permissions.go gates its theme choice).
+const appearanceKey = "appearance"
+
+// keptRow is a keyed row a restore puts back as it was.
+type keptRow struct {
+	data     json.RawMessage
+	version  int64
+	modified sql.NullString
+}
+
+// withoutMember is raw (a JSON object) without key, and whether it had it.
+func withoutMember(raw json.RawMessage, key string) (json.RawMessage, bool) {
+	var obj map[string]json.RawMessage
+	if json.Unmarshal(raw, &obj) != nil {
+		return raw, false
+	}
+	if _, ok := obj[key]; !ok {
+		return raw, false
+	}
+	delete(obj, key)
+	out, err := json.Marshal(obj)
+	if err != nil {
+		return raw, false
+	}
+	return out, true
 }

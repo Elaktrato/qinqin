@@ -363,6 +363,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   an account only where it could otherwise make one.
 - **Changing your address with a passkey account** (#330 review accounts): it asks for your second step (a recovery
   code or the passkey) as an account with an authenticator does.
+- **Restoring a backup follows your group's permissions** (#330 review authz-1, contract 125): without the
+  permission to change the interface language or the theme, or to upload books and texts, a personal restore keeps
+  the current language, own themes and theme choice and leaves the backup's books out, and says so when it is done.
+  Before, a restore set them anyway, also from an edited archive.
 - **Moderation scopes** (#330 review authz-3, migration 103, contract 121): a hide belongs to whoever made it. A
   group admin's **Show again** lifts only their own group's hide; before, it lifted any hide of the item, including
   one the server's administrators made, for every group the item is shared with. Hides made before the upgrade from

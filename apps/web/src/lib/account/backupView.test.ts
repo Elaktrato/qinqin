@@ -4,7 +4,7 @@ import { installCatalogue, resetCatalogue } from '$lib/i18n';
 import ja from '$lib/i18n/messages/ja.json';
 import {
 	canApply, clearLocalAfterRestore, countsLine, errorText, formatBytes, needsDropAck, nextPollDelay, replaceSentence,
-	restoreSentence, stageProblem, unresolvedLines, type ApplyForm, type Report
+	restoreSentence, skippedKey, stageProblem, unresolvedLines, type ApplyForm, type Report
 } from './backupView';
 
 const zero = { workspaces: 0, events: 0, cards: 0, rows: 0, overlays: 0, sentences: 0, books: 0, bookmarks: 0, highlights: 0 };
@@ -122,5 +122,15 @@ describe('in a Japanese interface', () => {
 		expect(countsLine(report().replaces)).toContain('、');
 		const r = report({ unresolved: { entries: [{ written: '水', cards: 2, overlays: 1 }], entryCount: 1, sentences: 0, droppedRows: 0 } } as Partial<Report>);
 		expect(unresolvedLines(r)[0]).toMatch(/^水（.+、.+）$/);
+	});
+});
+
+describe('skippedKey (#330 review authz-1)', () => {
+	it('names each part a restore left to the group permissions, and nothing unknown', () => {
+		expect(skippedKey('interfaceLanguage')).toBe('account.data.skipped.interfaceLanguage');
+		expect(skippedKey('ownThemes')).toBe('account.data.skipped.ownThemes');
+		expect(skippedKey('themeChoice')).toBe('account.data.skipped.themeChoice');
+		expect(skippedKey('books')).toBe('account.data.skipped.books');
+		expect(skippedKey('later')).toBeNull();
 	});
 });
