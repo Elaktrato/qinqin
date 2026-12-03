@@ -92,6 +92,9 @@ Every error body is JSON `{"error": code, "message": "English sentence"}`. Branc
 | `shared_deck_empty` | 422 | Shared decks (#142): the deck to publish has no words (no vocab card). |
 | `shared_deck_too_large` | 422 | Shared decks (#142): a shared deck holds at most 2,000 words; publish a smaller deck. |
 | `shared_deck_pending` | 409 | Shared decks (#142): the deck waits for a server administrator's approval and cannot be imported yet. |
+| `assignment_exists` | 409 | Classes (#187): this deck, text, lesson or unit is already assigned to the group. |
+| `too_many_assignments` | 422 | Classes (#187): a group holds at most 200 assignments; delete old ones first. |
+| `assignment_target_unknown` | 422 | Classes (#187): the target is not available to the group: an unknown deck, a book not shared with the group, or a lesson or unit that is not installed. |
 | `export_too_large` | 422 | Card export (#141): past a limit of the export contract (the reviews of a history, the size of the Anki collection); export fewer cards, or without the history. |
 | `restore_running` | 409 | A restore of the user's data is running (or an export is refused because one is). Poll the stage; nothing can be started beside it. |
 | `backup_running` | 409 | An administrator's whole-server backup is already running; one at a time. |

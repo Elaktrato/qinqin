@@ -558,6 +558,16 @@ func (s *server) routes() []route {
 		{"DELETE /api/groups/{id}/members/{userId}", s.handleRemoveGroupMember, accGroupAdmin, nil, noTok, ownGroup},
 		// #322: a group admin removes a shared book from the group.
 		{"DELETE /api/groups/{id}/shared-books/{bookId}", s.handleRemoveGroupBook, accGroupAdmin, nil, noTok, ownGroup},
+		// Classes (#187, docs/contracts/classes/): a group's assignments for its
+		// active members, managed by its group admins (the teachers), and the
+		// caller's own across their groups.
+		{"GET /api/groups/{id}/assignments", s.handleGroupAssignments, accUser, nil, noTok, ownGroup},
+		{"POST /api/groups/{id}/assignments", s.handleCreateAssignment, accGroupAdmin, nil, noTok, ownGroup},
+		{"PATCH /api/groups/{id}/assignments/{assignmentId}", s.handlePatchAssignment, accGroupAdmin, nil, noTok, ownGroup},
+		{"DELETE /api/groups/{id}/assignments/{assignmentId}", s.handleDeleteAssignment, accGroupAdmin, nil, noTok, ownGroup},
+		{"PUT /api/groups/{id}/assignments/{assignmentId}/done", s.handleMarkAssignment, accUser, nil, noTok, ownGroup},
+		{"GET /api/groups/{id}/assignments/progress", s.handleAssignmentProgress, accGroupAdmin, nil, noTok, ownGroup},
+		{"GET /api/assignments", s.handleMyAssignments, accUser, nil, noTok, ownSelf},
 		{"GET /api/groups/{id}/invites", s.handleGroupInvites, accGroupAdmin, nil, noTok, ownGroup},
 		{"POST /api/groups/{id}/invites", s.handleCreateGroupInvite, accGroupAdmin, nil, noTok, ownGroup},
 		{"DELETE /api/groups/{id}/invites/{inviteId}", s.handleRevokeGroupInvite, accGroupAdmin, nil, noTok, ownGroup},

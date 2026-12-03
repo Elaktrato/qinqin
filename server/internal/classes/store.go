@@ -360,8 +360,26 @@ func (s *Store) Mine(ctx context.Context, userID int64) ([]Assignment, error) {
 			list[i].Done = &how
 		}
 	}
-	sort.SliceStable(list, func(i, j int) bool { return list[i].Done == nil && list[j].Done != nil })
+	SortMine(list)
 	return list, nil
+}
+
+// SortMine orders Assigned to me (rules.json mineOrder): not done first,
+// then by due date (none last), then by id.
+func SortMine(list []Assignment) {
+	sort.SliceStable(list, func(i, j int) bool {
+		a, b := list[i], list[j]
+		if (a.Done == nil) != (b.Done == nil) {
+			return a.Done == nil
+		}
+		if (a.DueDate == nil) != (b.DueDate == nil) {
+			return a.DueDate != nil
+		}
+		if a.DueDate != nil && *a.DueDate != *b.DueDate {
+			return *a.DueDate < *b.DueDate
+		}
+		return a.ID < b.ID
+	})
 }
 
 // Progress answers each student's done assignments (ids in the group's
