@@ -297,7 +297,7 @@ func TestGroupAdminsOnlyNarrow(t *testing.T) {
 func TestAdminPermissionRoutes(t *testing.T) {
 	e := newPermEnv(t)
 	got := e.want("GET", "/api/admin/permissions", e.root, nil, 200)
-	if !strings.Contains(got, `"keys":["uploadTexts","aiOwnKey","changeLanguage","changeTheme","importDictionaries","social","directContact","shareJournal","shareTexts","shareNotes","publishDecks"]`) || !strings.Contains(got, `"aiOwnKey":true`) {
+	if !strings.Contains(got, `"keys":["uploadTexts","aiOwnKey","changeLanguage","changeTheme","importDictionaries","social","directContact","shareJournal","shareTexts","shareNotes","publishDecks","shareActivity"]`) || !strings.Contains(got, `"aiOwnKey":true`) {
 		t.Errorf("defaults %s", got)
 	}
 	got = e.want("PUT", "/api/admin/permissions", e.root, map[string]any{"defaults": map[string]bool{"aiOwnKey": false}}, 200)

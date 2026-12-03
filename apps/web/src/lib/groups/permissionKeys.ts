@@ -15,7 +15,8 @@ export const PERMISSION_KEYS: readonly PermissionKey[] = [
 	'shareJournal',
 	'shareTexts',
 	'shareNotes',
-	'publishDecks'
+	'publishDecks',
+	'shareActivity'
 ];
 
 /** Each key's label and its one-line explanation. */
@@ -33,7 +34,8 @@ export const PERMISSION_TEXT: Record<PermissionKey, { label: MessageKey; hint: M
 	shareJournal: { label: 'groups.permissions.key.shareJournal.label', hint: 'groups.permissions.key.shareJournal.hint' },
 	shareTexts: { label: 'groups.permissions.key.shareTexts.label', hint: 'groups.permissions.key.shareTexts.hint' },
 	shareNotes: { label: 'groups.permissions.key.shareNotes.label', hint: 'groups.permissions.key.shareNotes.hint' },
-	publishDecks: { label: 'groups.permissions.key.publishDecks.label', hint: 'groups.permissions.key.publishDecks.hint' }
+	publishDecks: { label: 'groups.permissions.key.publishDecks.label', hint: 'groups.permissions.key.publishDecks.hint' },
+	shareActivity: { label: 'groups.permissions.key.shareActivity.label', hint: 'groups.permissions.key.shareActivity.hint' }
 };
 
 export interface GroupValue {

@@ -470,6 +470,12 @@
 			"owner": "self"
 		},
 		{
+			"pattern": "GET /api/activity/sharing",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
 			"pattern": "GET /api/admin/announcements",
 			"access": "admin",
 			"token": null,
@@ -1027,6 +1033,18 @@
 		},
 		{
 			"pattern": "GET /api/groups/{id}",
+			"access": "user",
+			"token": null,
+			"owner": "group"
+		},
+		{
+			"pattern": "GET /api/groups/{id}/activity",
+			"access": "user",
+			"token": null,
+			"owner": "group"
+		},
+		{
+			"pattern": "GET /api/groups/{id}/activity/preview",
 			"access": "user",
 			"token": null,
 			"owner": "group"
@@ -2650,6 +2668,12 @@
 			"owner": "self"
 		},
 		{
+			"pattern": "PUT /api/activity/sharing",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
 			"pattern": "PUT /api/admin/defaults",
 			"access": "admin",
 			"token": null,
@@ -2798,6 +2822,12 @@
 			"access": "user",
 			"token": null,
 			"owner": "self"
+		},
+		{
+			"pattern": "PUT /api/groups/{id}/activity/reaction",
+			"access": "user",
+			"token": null,
+			"owner": "group"
 		},
 		{
 			"pattern": "PUT /api/groups/{id}/assignments/{assignmentId}/done",

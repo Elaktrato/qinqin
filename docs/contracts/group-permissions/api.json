@@ -15,19 +15,20 @@
    "shareJournal": {"allowed": true, "reason": "default"},
    "shareTexts": {"allowed": true, "reason": "default"},
    "shareNotes": {"allowed": true, "reason": "default"},
-   "publishDecks": {"allowed": true, "reason": "default"}
+   "publishDecks": {"allowed": true, "reason": "default"},
+   "shareActivity": {"allowed": true, "reason": "default"}
   }}
  },
  "adminDefaults": {
   "route": "GET|PUT /api/admin/permissions",
   "put": {"defaults": {"aiOwnKey": false}},
-  "answer": {"keys": ["uploadTexts", "aiOwnKey", "changeLanguage", "changeTheme", "importDictionaries", "social", "directContact", "shareJournal", "shareTexts", "shareNotes", "publishDecks"], "defaults": {"uploadTexts": true, "aiOwnKey": false, "changeLanguage": true, "changeTheme": true, "importDictionaries": true, "social": true, "directContact": true, "shareJournal": true, "shareTexts": true, "shareNotes": true, "publishDecks": true}}
+  "answer": {"keys": ["uploadTexts", "aiOwnKey", "changeLanguage", "changeTheme", "importDictionaries", "social", "directContact", "shareJournal", "shareTexts", "shareNotes", "publishDecks", "shareActivity"], "defaults": {"uploadTexts": true, "aiOwnKey": false, "changeLanguage": true, "changeTheme": true, "importDictionaries": true, "social": true, "directContact": true, "shareJournal": true, "shareTexts": true, "shareNotes": true, "publishDecks": true, "shareActivity": true}}
  },
  "group": {
   "route": "GET|PUT /api/admin/groups/{id}/permissions (server admin), GET|PUT /api/groups/{id}/permissions (group admin)",
   "adminPut": {"values": {"aiOwnKey": "deny", "uploadTexts": "inherit"}, "narrowed": {"changeTheme": false}},
   "groupAdminPut": {"narrowed": {"uploadTexts": true}},
-  "answer": {"keys": ["uploadTexts", "aiOwnKey", "changeLanguage", "changeTheme", "importDictionaries", "social", "directContact", "shareJournal", "shareTexts", "shareNotes", "publishDecks"], "permissions": {
+  "answer": {"keys": ["uploadTexts", "aiOwnKey", "changeLanguage", "changeTheme", "importDictionaries", "social", "directContact", "shareJournal", "shareTexts", "shareNotes", "publishDecks", "shareActivity"], "permissions": {
    "uploadTexts": {"value": "inherit", "narrowed": true, "default": true, "given": true, "effective": false},
    "aiOwnKey": {"value": "deny", "narrowed": false, "default": false, "given": false, "effective": false},
    "changeLanguage": {"value": "allow", "narrowed": false, "default": true, "given": true, "effective": true},
@@ -38,7 +39,8 @@
    "shareJournal": {"value": "inherit", "narrowed": false, "default": true, "given": true, "effective": true},
    "shareTexts": {"value": "inherit", "narrowed": false, "default": true, "given": true, "effective": true},
    "shareNotes": {"value": "inherit", "narrowed": false, "default": true, "given": true, "effective": true},
-   "publishDecks": {"value": "inherit", "narrowed": false, "default": true, "given": true, "effective": true}
+   "publishDecks": {"value": "inherit", "narrowed": false, "default": true, "given": true, "effective": true},
+   "shareActivity": {"value": "inherit", "narrowed": false, "default": true, "given": true, "effective": true}
   }}
  },
  "denied": {

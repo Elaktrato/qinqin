@@ -124,6 +124,10 @@ var seedSQL = map[string][]string{
 	// #187: an assignment the user made (kept, author cleared) and a done mark (goes).
 	"class_assignments":      {`INSERT INTO class_assignments (group_id, user_id, kind, target, created_at, updated_at) VALUES (1, ?1, 'deck', 'x' || ?1, 't', 't')`},
 	"class_assignment_marks": {`INSERT INTO class_assignment_marks (assignment_id, user_id, marked_at) VALUES (1, ?1, 't')`},
+	// #335: the feed switches, a shared group and a reaction on the first account's item.
+	"activity_sharing":   {`INSERT INTO activity_sharing (user_id, streak, updated_at) VALUES (?1, 1, 't')`},
+	"activity_groups":    {`INSERT INTO activity_groups (user_id, group_id, created_at) VALUES (?1, 1, 't')`},
+	"activity_reactions": {`INSERT INTO activity_reactions (target_id, item_id, user_id, created_at) SELECT MIN(id), 'm:1:streak:7', ?1, 't' FROM users WHERE id <> ?1 HAVING MIN(id) IS NOT NULL`},
 	// #314: a mark of what a default wrote.
 	"default_marks": {`INSERT INTO default_marks (user_id, target, value, applied_at) VALUES (?1, 'interfaceLanguage', '"de"', 't')`},
 }

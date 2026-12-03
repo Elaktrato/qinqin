@@ -15,6 +15,7 @@ import (
 	"database/sql"
 	"errors"
 	"fmt"
+	"qinqin/internal/activityfeed"
 	"qinqin/internal/pack"
 	"strings"
 	"time"
@@ -465,6 +466,10 @@ func (s *Store) Delete(ctx context.Context, actorID, id int64) error {
 			return fmt.Errorf("delete group assignments: %w", err)
 		}
 	}
+	// It leaves everyone's activity feed sharing (#335, migration 102).
+	if _, err := tx.ExecContext(ctx, activityfeed.ForgetGroupSQL, id); err != nil {
+		return fmt.Errorf("delete group feed sharing: %w", err)
+	}
 	// Its permissions (#319, migration 081).
 	if _, err := tx.ExecContext(ctx, `DELETE FROM group_permissions WHERE group_id = ?`, id); err != nil {
 		return fmt.Errorf("delete group permissions: %w", err)
@@ -683,6 +688,10 @@ func (s *Store) Remove(ctx context.Context, actorID, groupID, userID int64, byGr
 	if _, err := tx.ExecContext(ctx, classes.ForgetMemberSQL, groupID, userID); err != nil {
 		return fmt.Errorf("remove member's assignment marks: %w", err)
 	}
+	// The group leaves their activity feed sharing (#335).
+	if _, err := tx.ExecContext(ctx, activityfeed.ForgetMemberSQL, groupID, userID); err != nil {
+		return fmt.Errorf("remove member's feed sharing: %w", err)
+	}
 	if err := audit(ctx, tx, "group_member_removed", actorID, &userID, groupID, nil); err != nil {
 		return err
 	}
@@ -724,6 +733,10 @@ func (s *Store) Leave(ctx context.Context, userID, groupID int64) error {
 	// Their own marks of the group's assignments (#187) go with them.
 	if _, err := tx.ExecContext(ctx, classes.ForgetMemberSQL, groupID, userID); err != nil {
 		return fmt.Errorf("leave: assignment marks: %w", err)
+	}
+	// The group leaves their activity feed sharing (#335).
+	if _, err := tx.ExecContext(ctx, activityfeed.ForgetMemberSQL, groupID, userID); err != nil {
+		return fmt.Errorf("leave: feed sharing: %w", err)
 	}
 	action := "group_member_left"
 	if st.Status == StatusPending {

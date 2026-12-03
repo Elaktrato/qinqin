@@ -22,6 +22,7 @@ and the web), `api.json` (the answers).
 | `shareTexts` | the shared reading library (#322, `library-sharing/README.md`): sharing one's books with groups, the shared list, opening and group highlights. A person whose `shareTexts` is denied is out of reach there: their shared books are not listed, their highlights are left out, and books others shared do not open for them (also through the reader's own routes). |
 | `shareNotes` | shared mnemonics and notes on entries (#332, `shared-notes/README.md`): publishing, editing, withdrawing, reading and voting. A person whose `shareNotes` is denied is out of reach there: their notes are left out of other people's lists. |
 | `directContact` | #329's contact rule (`safety/README.md`): denied, a member reaches and is reached by only the group admins of their active groups, the members of groups they lead and server admins; every social route answers 404 across it. |
+| `shareActivity` | the group activity feed (#335, `activity-feed/README.md`): sharing one's milestones with groups, reading a group's feed and reacting. A person whose `shareActivity` is denied is out of reach there: their items are left out of every feed. |
 | `publishDecks` | publishing and updating shared decks (#142, `shared-decks/README.md`): `POST /api/shared-decks`. Browsing, importing, downloading and unpublishing one's own stay free. |
 
 Denying `changeLanguage` or `changeTheme` keeps the person's current choice; fixing it to a group's value is #314

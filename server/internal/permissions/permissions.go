@@ -43,9 +43,12 @@ const (
 	ShareNotes Key = "shareNotes"
 	// PublishDecks gates publishing shared decks (#142).
 	PublishDecks Key = "publishDecks"
+	// ShareActivity gates the group activity feed (#335): sharing one's
+	// milestones with groups, reading the feed and reacting.
+	ShareActivity Key = "shareActivity"
 )
 
-var keys = []Key{UploadTexts, AIOwnKey, ChangeLanguage, ChangeTheme, ImportDictionaries, Social, DirectContact, ShareJournal, ShareTexts, ShareNotes, PublishDecks}
+var keys = []Key{UploadTexts, AIOwnKey, ChangeLanguage, ChangeTheme, ImportDictionaries, Social, DirectContact, ShareJournal, ShareTexts, ShareNotes, PublishDecks, ShareActivity}
 
 // reserved names belong to features still to come; they are refused until
 // their issue adds them. None is reserved since #142 shipped publishDecks.

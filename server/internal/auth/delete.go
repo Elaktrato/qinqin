@@ -63,6 +63,7 @@ const (
 	skipSharedNotes   = "notes shared on this server, with other people's votes (#332): the personal note keeps a copy"
 	skipCorrections   = "dictionary corrections suggested on this server (#333): reviewed server content, its ids mean nothing elsewhere"
 	skipDeckFeedback  = "ratings and comments on decks shared on this server (#336): their ids mean nothing elsewhere"
+	skipActivity      = "activity feed sharing and reactions between people of this server (#335): their ids mean nothing elsewhere"
 	skipChallenges    = "group challenges of this server (#334): their ids mean nothing elsewhere"
 	skipSecurity      = "security or account data: never part of a personal export"
 	skipDraft         = "temporary drafts"
@@ -364,6 +365,17 @@ var userTables = []UserTable{
 		Statements: []string{`DELETE FROM class_assignment_marks WHERE user_id = ?1`},
 		PreviewKey: "assignmentMarks", Count: `SELECT COUNT(*) FROM class_assignment_marks WHERE user_id = ?1`,
 		Export: ExportSkip, ExportReason: "done marks of a class's assignments on this server", Restore: RestoreKeep},
+	// The group activity feed (#335, migration 102): the user's switches,
+	// the groups they share with, their reactions and the reactions on their
+	// items. Links to other people of this server: never exported, kept on
+	// restore.
+	{Name: "activity_sharing", Columns: []string{"user_id"}, Statements: []string{`DELETE FROM activity_sharing WHERE user_id = ?1`},
+		Export: ExportSkip, ExportReason: skipActivity, Restore: RestoreKeep},
+	{Name: "activity_groups", Columns: []string{"user_id"}, Statements: []string{`DELETE FROM activity_groups WHERE user_id = ?1`},
+		Export: ExportSkip, ExportReason: skipActivity, Restore: RestoreKeep},
+	{Name: "activity_reactions", Columns: []string{"user_id", "target_id"},
+		Statements: []string{`DELETE FROM activity_reactions WHERE user_id = ?1 OR target_id = ?1`},
+		Export:     ExportSkip, ExportReason: skipActivity, Restore: RestoreKeep},
 	// Ratings and comments on shared decks (#336, migration 099): the user's
 	// comments with the replies to them and their reports and hidden marks,
 	// their ratings and import records. Community data of this server: never

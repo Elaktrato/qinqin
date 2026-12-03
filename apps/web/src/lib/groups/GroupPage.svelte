@@ -31,6 +31,7 @@
 	import CorrectionQueue from '$lib/corrections/CorrectionQueue.svelte';
 	import DefaultsEditor from '$lib/groups/defaults/DefaultsEditor.svelte';
 	import GroupAssignments from '$lib/classes/GroupAssignments.svelte';
+	import GroupFeed from '$lib/activityfeed/GroupFeed.svelte';
 	import { adminNames, groupCan, leaveOffered, removable, roleLabel, standingOf, statusLabel } from './rules';
 
 	let { id, onname }: { id: number; onname?: (name: string) => void } = $props();
@@ -175,6 +176,10 @@
 		{#if standing !== 'pending'}
 			<!-- #187: a class's assignments; the group admins are its teachers. -->
 			<GroupAssignments groupId={id} teacher={isGroupAdmin} />
+			<!-- #335: members' shared milestones and what the learner shares. -->
+			{#if app.session?.permissions.can('shareActivity') ?? true}
+				<GroupFeed groupId={id} />
+			{/if}
 		{/if}
 
 		{#if isGroupAdmin}

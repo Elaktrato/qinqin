@@ -568,6 +568,14 @@ func (s *server) routes() []route {
 		{"PUT /api/groups/{id}/assignments/{assignmentId}/done", s.handleMarkAssignment, accUser, nil, noTok, ownGroup},
 		{"GET /api/groups/{id}/assignments/progress", s.handleAssignmentProgress, accGroupAdmin, nil, noTok, ownGroup},
 		{"GET /api/assignments", s.handleMyAssignments, accUser, nil, noTok, ownSelf},
+		// The group activity feed (#335, docs/contracts/activity-feed/): gated
+		// by shareActivity; the feed and the reaction are declared social
+		// (activity_social.go). {id} is a group the caller is an active member of.
+		{"GET /api/activity/sharing", s.handleActivitySharing, accUser, nil, noTok, ownSelf},
+		{"PUT /api/activity/sharing", s.handlePutActivitySharing, accUser, nil, noTok, ownSelf},
+		{"GET /api/groups/{id}/activity", s.handleGroupActivity, accUser, nil, noTok, ownGroup},
+		{"GET /api/groups/{id}/activity/preview", s.handleActivityPreview, accUser, nil, noTok, ownGroup},
+		{"PUT /api/groups/{id}/activity/reaction", s.handleActivityReaction, accUser, nil, noTok, ownGroup},
 		{"GET /api/groups/{id}/invites", s.handleGroupInvites, accGroupAdmin, nil, noTok, ownGroup},
 		{"POST /api/groups/{id}/invites", s.handleCreateGroupInvite, accGroupAdmin, nil, noTok, ownGroup},
 		{"DELETE /api/groups/{id}/invites/{inviteId}", s.handleRevokeGroupInvite, accGroupAdmin, nil, noTok, ownGroup},
