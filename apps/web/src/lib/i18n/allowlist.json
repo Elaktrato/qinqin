@@ -30,6 +30,16 @@
 		"reason": "An example URL as the placeholder of the site-address field: the same in every language."
 	},
 	{
+		"file": "lib/admin/OffsiteBackup.svelte",
+		"text": "https://s3.example.com",
+		"reason": "An example URL as the placeholder of the S3 endpoint field: the same in every language."
+	},
+	{
+		"file": "lib/admin/OffsiteBackup.svelte",
+		"text": "https://cloud.example.org/remote.php/dav/files/you/qinqin/",
+		"reason": "An example Nextcloud WebDAV URL as the placeholder of the folder field: the same in every language."
+	},
+	{
 		"file": "lib/features/journal/manifest.ts",
 		"text": "Tesseract OCR",
 		"reason": "A credited product's name on the Sources page (data, like pack names), not interface text."
@@ -120,6 +130,11 @@
 		"reason": "An SPDX-style licence name on the Sources page, shown verbatim (data)."
 	},
 	{
+		"file": "lib/corrections/corrections.ts",
+		"text": "CC BY 4.0",
+		"reason": "The licence of a dictionary correction that is not share-alike (#333), an SPDX-style name shown verbatim (data)."
+	},
+	{
 		"file": "lib/features/practice/manifest.ts",
 		"text": "CC BY 4.0",
 		"reason": "An SPDX-style licence name on the Sources page, shown verbatim (data)."
@@ -158,5 +173,40 @@
 		"file": "lib/pwa/sw/pushTexts.ts",
 		"text": "Open qinqin to see what is waiting.",
 		"reason": "The service worker's English fallback for a push notification when the page has stored no texts (docs/contracts/pwa/README.md, Push notifications); pushTexts.test.ts pins it to messages/en.json."
+	},
+	{
+		"file": "lib/pwa/sw/pushTexts.ts",
+		"text": "Shared journal",
+		"reason": "The service worker's English fallback for a push notification when the page has stored no texts (docs/contracts/pwa/README.md, Push notifications); pushTexts.test.ts pins it to messages/en.json."
+	},
+	{
+		"file": "lib/pwa/sw/pushTexts.ts",
+		"text": "There is something new on a shared journal entry.",
+		"reason": "The service worker's English fallback for a push notification when the page has stored no texts (docs/contracts/pwa/README.md, Push notifications); pushTexts.test.ts pins it to messages/en.json."
+	},
+	{
+		"file": "lib/admin/HealthAdmin.svelte",
+		"text": "qinqin doctor",
+		"reason": "A command an administrator runs on the server (#309); commands are never translated."
+	},
+	{
+		"file": "lib/theme/reading.ts",
+		"text": "OpenDyslexic, \"Comic Sans MS\"",
+		"reason": "A CSS font-family stack (font names), never shown as text (#234)."
+	},
+	{
+		"file": "lib/fonts/hanzi.ts",
+		"text": "Wǒ zài xuéxiào kàn shū.",
+		"reason": "Study text: the pinyin of the reading settings preview's Chinese sample sentence (#234), not interface text."
+	},
+	{
+		"file": "lib/features/flashcards/shared/sharedView.ts",
+		"text": "CC BY 4.0",
+		"reason": "A licence name (#142 shared decks): written the same in every language."
+	},
+	{
+		"file": "lib/features/flashcards/shared/sharedView.ts",
+		"text": "CC BY-SA 4.0",
+		"reason": "A licence name (#142 shared decks): written the same in every language."
 	}
 ]

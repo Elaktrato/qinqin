@@ -23,7 +23,8 @@ import (
 
 // Tables are the journal's typed tables, each with a workspace_id.
 func Tables() []string {
-	return []string{"journal_entries", "journal_reviews", "journal_suggestions", "journal_settings", "journal_conversations", "journal_messages", "journal_followups"}
+	return []string{"journal_entries", "journal_reviews", "journal_suggestions", "journal_settings", "journal_conversations", "journal_messages", "journal_followups",
+		"translation_exercises", "translation_prompt_drafts"}
 }
 
 // ErrNotFound reports a missing entry.

@@ -29,6 +29,12 @@
 	} from '$lib/routing/routeAccess';
 	import UpdateBanner from '$lib/pwa/UpdateBanner.svelte';
 	import OfflineBanner from '$lib/pwa/OfflineBanner.svelte';
+	import MaintenanceBanner from '$lib/maintenance/MaintenanceBanner.svelte';
+	import AnnouncementBanners from '$lib/announcements/AnnouncementBanners.svelte';
+	import SafetyWarnings from '$lib/safety/SafetyWarnings.svelte';
+	import FriendNudges from '$lib/friends/FriendNudges.svelte';
+	import ChallengeNotices from '$lib/challenges/ChallengeNotices.svelte';
+	import ShareNotices from '$lib/journalshare/ShareNotices.svelte';
 	import { persistOnceNow } from '$lib/pwa/install';
 	import { prepareActiveWorkspace } from '$lib/pwa/prepareRuntime';
 	import { startReminders } from '$lib/reminders/runtime';
@@ -36,7 +42,9 @@
 	import Logo from '$lib/frame/Logo.svelte';
 	import LogoutDialog from '$lib/account/LogoutDialog.svelte';
 	import StudyModal from '$lib/features/flashcards/setup/StudyModal.svelte';
+	import ShortcutsOverlay from '$lib/shortcuts/ShortcutsOverlay.svelte';
 	import { applyHanziVars, hanziVars } from '$lib/fonts/hanziVars';
+	import { applyReading, readingVars, saveLastReading } from '$lib/theme/reading';
 	import '../app.css';
 	import '$lib/fonts/hanzi.css';
 	import { existingApp, provideApp } from '$lib/context/context';
@@ -48,7 +56,7 @@
 	const given = existingApp();
 	const app = provideApp(given ?? createAppContext(browserDeps()));
 	onMount(() => {
-		// The app has started: app.html's boot retry leaves a later failing import to the router (#352).
+		// The app has started: the boot retry (static/boot/retry.js) leaves a later failing import to the router (#352).
 		document.documentElement.setAttribute('data-app-started', '');
 		app.start();
 	});
@@ -128,6 +136,16 @@
 	// elsewhere) closes it; the modal's own navigations close it first and
 	// reopen it once they land (session.studyModal.show after goto).
 	afterNavigate(() => app.session?.studyModal.hide());
+	// The announcements (#320): a full session loads them once and again when the tab comes back into view.
+	$effect(() => {
+		const s = signedIn && !restricted ? session : null;
+		if (s !== null) untrack(() => s.announcements.start());
+	});
+	// A moderator's warnings (#329): a full session loads them once.
+	$effect(() => {
+		const s = signedIn && !restricted ? session : null;
+		if (s !== null) untrack(() => s.warnings.start());
+	});
 
 	// A guard redirect replaces the history entry it leaves: Back from
 	// home after signing in must not land on /login only to be sent home
@@ -194,7 +212,13 @@
 		loadedSession = current;
 		current.outbox.start();
 		void current.features.load();
-		void loadShellWorkspaces();
+		void current.permissions.load();
+		// Then the decks a default gave this user (#314), into the workspaces just loaded.
+		void loadShellWorkspaces().then(() => {
+			if (!current.alive || !current.workspaces.loaded) return;
+			// Loaded on demand: the add-to-deck plan stays out of the first page's bundle.
+			void import('$lib/groups/defaults/sessionDecks').then((m) => m.copyDefaultDecks(current)).catch(() => undefined);
+		});
 	});
 
 	// The interface language of this page load (#297, lib/i18n/interfaceLanguage.ts): once `me` and the workspace
@@ -288,10 +312,21 @@
 		themeUser = id;
 		void app.theme.setUser(id);
 		void app.navLayout.setUser(id);
+		void app.shortcuts.setUser(id);
 		// The installed font pack faces (#97): the list needs a session.
 		if (id === null) app.fonts.clear();
 		else void app.fonts.load();
 	});
+
+	// The `?` overlay (#306): `?` outside a text field opens it (and closes it again); not over another
+	// open dialog. Every key press tells the store a hardware keyboard is likely (the account menu item).
+	function onShortcutKey(e: KeyboardEvent): void {
+		app.shortcuts.noteKey(e);
+		if (!signedIn || restricted || !app.shortcuts.matches('global.help', e)) return;
+		if (!app.shortcuts.overlayOpen && document.querySelector('dialog[open]') !== null) return;
+		e.preventDefault();
+		app.shortcuts.overlayOpen = !app.shortcuts.overlayOpen;
+	}
 
 	// Back to the front: another device may have changed the phone navigation.
 	$effect(() => {
@@ -306,9 +341,22 @@
 	// preview) sets one stack per script on :root, an installed pack face
 	// first; only that face's slices are registered.
 	const hanziFont = $derived((app.theme.preview ?? app.theme.appearance).hanziFont);
+	const latinFont = $derived((app.theme.preview ?? app.theme.appearance).latinFont);
 	$effect(() => {
 		applyHanziVars(hanziVars(hanziFont, app.fonts.installed), document.documentElement);
-		app.fonts.need('app', [hanziFont]);
+		app.fonts.need('app', latinFont === 'default' ? [hanziFont] : [hanziFont, latinFont]);
+	});
+
+	// The reading settings (#234): sizes, spacing and the Latin face on :root,
+	// the saved row (or the Appearance preview); a saved state is kept on the
+	// device for the next start's first paint (app.html). Only once the row is
+	// known, so the first paint is never overwritten by the defaults.
+	$effect(() => {
+		const preview = app.theme.preview;
+		if (preview === null && !app.theme.rowLoaded) return;
+		const vars = readingVars(preview ?? app.theme.appearance, app.fonts.installed);
+		applyReading(vars, document.documentElement);
+		if (preview === null) saveLastReading(vars);
 	});
 
 	// The learner's time zone history (and, once per account, the browser
@@ -343,6 +391,8 @@
 		if (target !== null) void navigate(target);
 	});
 </script>
+
+<svelte:window onkeydown={onShortcutKey} />
 
 <!-- A new session mounts a new page tree: nothing a page held of the
      previous user survives a switch (record 0009). -->
@@ -392,6 +442,8 @@
 		<div class="panel">
 			<UpdateBanner />
 			<OfflineBanner />
+			<MaintenanceBanner />
+			{#if signedIn && !restricted && session !== null}<AnnouncementBanners {session} /><SafetyWarnings {session} /><FriendNudges {session} /><ChallengeNotices {session} /><ShareNotices {session} />{/if}
 			{#if workspaceError && signedIn && !restricted}
 				<p class="workspace-error" role="alert">
 					{workspaceError}
@@ -414,6 +466,7 @@
 			{#if app.logoutPrompt !== null}<LogoutDialog />{/if}
 			<!-- The study modal (one per session), opened by every Study button. -->
 			{#if signedIn && !restricted && session !== null}<StudyModal />{/if}
+			{#if signedIn && !restricted}<ShortcutsOverlay store={app.shortcuts} />{/if}
 
 			<!-- The one main landmark of every page (the skip link's target):
 			     pages bring plain containers, never their own <main>. -->

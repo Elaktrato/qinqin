@@ -77,10 +77,28 @@
    "owner": "apps/web/src/lib/exercises/toneSettings.ts"
   },
   {
+   "key": "dictation",
+   "shape": "object: {slow: boolean, freeReplays: integer 0..10}",
+   "default": "slow false, freeReplays 3, member by member; a number is rounded half up and clamped; see cards/dictation.json",
+   "owner": "apps/web/src/lib/features/flashcards/cards/dictation.ts"
+  },
+  {
    "key": "readNext",
    "shape": "object: {target: integer 90..98}",
    "default": "target 95; a number is rounded and clamped, anything else is 95; see readnext/target.json",
    "owner": "apps/web/src/lib/features/reader/readNext/target.ts"
+  },
+  {
+   "key": "readAloud",
+   "shape": "object: {rate: number, shadowing: boolean}",
+   "default": "rate 0.9 (snapped to the steps), shadowing false, member by member; see reader/read-aloud.json",
+   "owner": "apps/web/src/lib/features/reader/readAloud.ts"
+  },
+  {
+   "key": "aiVoice",
+   "shape": "object: {enabled: boolean, provider: string, model: string, voice: string, speed: number}",
+   "default": "enabled false (off), provider/model/voice \"\", speed 1 (snapped to the steps), member by member; see audio/ai-voice.json",
+   "owner": "apps/web/src/lib/audio/aiVoice.ts"
   }
  ],
  "parse": [
@@ -510,6 +528,20 @@
      }
     }
    }
+  },
+  {
+   "name": "read aloud, one member at a time",
+   "note": "changing the speed keeps the shadowing switch and an unknown member (#232)",
+   "stored": {"readAloud": {"rate": 0.9, "shadowing": true, "voice": "device"}},
+   "patch": {"readAloud": {"rate": 1.25}},
+   "expect": {"status": 200, "settings": {"readAloud": {"rate": 1.25, "shadowing": true, "voice": "device"}}}
+  },
+  {
+   "name": "AI voice, one member at a time",
+   "note": "switching the AI voice on keeps the chosen provider, voice and an unknown member (#301)",
+   "stored": {"aiVoice": {"enabled": false, "provider": "openai", "voice": "nova", "pitch": 2}},
+   "patch": {"aiVoice": {"enabled": true}},
+   "expect": {"status": 200, "settings": {"aiVoice": {"enabled": true, "provider": "openai", "voice": "nova", "pitch": 2}}}
   }
  ]
 }

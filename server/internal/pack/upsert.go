@@ -5,6 +5,7 @@ import (
 	"database/sql"
 	"errors"
 	"fmt"
+	"slices"
 	"strings"
 )
 
@@ -58,6 +59,19 @@ type RowQuerier interface {
 // uninstalled pack is revived (deleted_at NULL). The table must have a
 // unique pack_id and the columns updated_at and deleted_at.
 func UpsertRegistry(ctx context.Context, q RowQuerier, r Registry) (rowID int64, changed bool, err error) {
+	// A scoped registry's row takes the import's scope (#318): a column the
+	// import set itself (local) is overridden.
+	if extra := scopeColumns(ctx, r.Table); extra != nil {
+		cols := slices.Clone(r.Columns)
+		for _, c := range extra {
+			if i := slices.IndexFunc(cols, func(o Column) bool { return o.Name == c.Name }); i >= 0 {
+				cols[i] = c
+			} else {
+				cols = append(cols, c)
+			}
+		}
+		r.Columns = cols
+	}
 	names := []string{"pack_id"}
 	values := []string{"?"}
 	args := []any{r.PackID}

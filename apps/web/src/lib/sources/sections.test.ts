@@ -34,7 +34,7 @@ const READER_V030_SOURCES: SourceCredit[] = [
 ];
 import { coreCredits } from './coreCredits';
 import { localLicensePath } from './credits';
-import { componentsSection, creditView, fontsSection, lemmaSection, packTable, featureCredits, sentencePackSources, strokesSection, themesSection } from './sections';
+import { componentsSection, creditView, fontsSection, lemmaSection, originsSection, packTable, featureCredits, sentencePackSources, strokesSection, themesSection } from './sections';
 
 describe('packTable', () => {
 	it('builds rows and a note per pack with a notice, with unique ids', () => {
@@ -396,6 +396,23 @@ describe('fontsSection', () => {
 		expect(s.table.notes).toHaveLength(1);
 		expect(s.licenseHref[0]).toBe('https://openfontlicense.org/');
 		expect(s.modified).toEqual(['qinqin Kai JP (Klee One, subset): a modified (subset, renamed) version of Klee One']);
+		expect(s.latinPacks).toBe(false);
+	});
+	it('a Latin reading font pack (#234) is unmodified: no "modified" line, no study language, the reading note', () => {
+		const legible = { ...kai('400'), packId: 'atkinson-hyperlegible', face: 'legible' as const, script: 'Latn' as const, original: 'Atkinson Hyperlegible' };
+		const s = fontsSection(
+			{
+				faces: [...list.faces, legible],
+				packs: [...list.packs, { packId: 'atkinson-hyperlegible', name: 'Atkinson Hyperlegible', version: '1.006', license: 'OFL-1.1', attribution: 'Braille Institute', notice: '' }]
+			},
+			''
+		);
+		expect(s.table.rows.map((r) => [r.name, r.language])).toEqual([
+			['qinqin Kai JP (Klee One, subset)', 'ja'],
+			['Atkinson Hyperlegible', '']
+		]);
+		expect(s.modified).toHaveLength(1);
+		expect(s.latinPacks).toBe(true);
 	});
 });
 
@@ -471,5 +488,30 @@ describe('themesSection', () => {
 	it('shows on an error so the retry is reachable, and hides with nothing listed', () => {
 		expect(themesSection({ themes: [], packs: [] }, 'down').show).toBe(true);
 		expect(themesSection({ themes: [], packs: [] }, '').show).toBe(false);
+	});
+});
+
+describe('originsSection', () => {
+	const pack = {
+		packId: 'han-origins-wiktionary',
+		name: 'Wiktionary character origins',
+		version: '2026-11-29',
+		language: 'zh',
+		license: 'CC BY-SA 4.0',
+		attribution: 'Wiktionary contributors',
+		notice: 'Character origins from [Wiktionary](https://en.wiktionary.org).'
+	};
+	it('is hidden without packs and without an error, and shown on an error', () => {
+		expect(originsSection([], '').show).toBe(false);
+		expect(originsSection([], 'Could not load.').show).toBe(true);
+	});
+	it("shows each pack's credits and its notice", () => {
+		const s = originsSection([pack], '');
+		expect(s.show).toBe(true);
+		expect(s.table.rows.map((r) => [r.name, r.language, r.version, r.license, r.attribution])).toEqual([
+			['Wiktionary character origins', 'zh', '2026-11-29', 'CC BY-SA 4.0', 'Wiktionary contributors']
+		]);
+		expect(s.table.notes).toHaveLength(1);
+		expect(s.table.notes[0].id).toBe('note-origins-0');
 	});
 });

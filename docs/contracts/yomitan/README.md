@@ -24,6 +24,51 @@ frequency pack made from its `term_meta` rows):
 
 The project never bundles one: the fixture dictionary is the only Yomitan file in the repository.
 
+## Scopes (#318)
+
+A dictionary is installed for **everyone** (`server`: an administrator, through the staged upload with its licence
+review, as above), for **a group** (`group`, #313: a group admin of the group) or for **one user** (`personal`: the
+user, in Settings → Data, when their groups allow `importDictionaries`, `group-permissions/`). Plan and rulings:
+`docs/superpowers/plans/2026-12-02-318-dict-scopes.md`. Migration 091: `dictionaries` and `frequency_packs` carry
+`scope`, `owner_user_id`, `owner_group_id`; `dictionaries` also `installed_by` and `bytes`.
+
+- A group or personal dictionary is a **plain Yomitan zip** (multipart `pack`, field `language` first) and always a
+  **local pack** (all of the rules above). It is never staged or reviewed: it is never redistributed. Its pack id is
+  `~u<userId>.<id>` or `~g<groupId>.<id>` (a server pack id never starts with `~`), so two users can add the same file;
+  its headwords are keyed `y:~…` and kept apart: it attaches only to shared headwords and its own, and no other
+  dictionary attaches to its headwords.
+- **Who sees it:** a signed-in user sees the server's dictionaries, their own personal ones and those of their
+  **active** groups — in lookups, search, the entry page (a headword only such a dictionary made answers 404
+  otherwise), homophones, compounds, frequencies, its pictures and `GET /api/dictionaries`. Nobody else does, **server
+  administrators included**; an anonymous caller sees no local pack. `GET /api/dictionaries` answers each dictionary
+  with `scope` (`server` | `group` | `personal`) and, for a group one, `groupId` and `groupName`; the entry page's
+  sense groups carry `scope` for a group or personal dictionary (absent for a server one). The web labels them.
+- **Data packages:** none (the local rule): offline lookup of a group or personal dictionary is not served yet.
+- **Quota (#317):** what the zip unpacks to (the sum of its entries' sizes, or the file's size if that is larger;
+  `bytes`) counts towards the storage total of the user who installed it (the owner of a personal one, the group
+  admin who added a group one); over it, `413 quota_exceeded` with `category: "total"` before anything is imported
+  (#330 review uploads-3: before, the file's size, while the import may grow the database by up to 200 times that).
+  A personal or group dictionary may unpack to at most 256 MiB (`413 too_large`); an administrator's has the archive
+  rules' limits. `GET /api/account/storage` lists it as category `dictionaries`.
+- **Deleting:** removing one purges it (senses, pictures, licence texts, its frequency pack, its headwords' forms and
+  readings; the headword rows stay as tombstones with their key cleared). Deleting an account purges its personal
+  dictionaries (deletion preview `dictionaries`) and clears `installed_by` of the group ones it added; deleting a
+  group purges the group's. A personal backup never holds one.
+
+| Route | Who | Answer |
+|---|---|---|
+| `GET /api/account/dictionaries` | signed in | `{dictionaries: [{id, name, version, language, license, attribution, bytes, updatedAt}]}`, the caller's own |
+| `POST /api/account/dictionaries` | signed in, `importDictionaries` | 201 one dictionary as above; 400 `pack_invalid` (not a plain Yomitan zip), 422 `pack_language_required`, 413 `quota_exceeded`, 403 `permission_denied` |
+| `DELETE /api/account/dictionaries/{id}` | signed in | 204; another user's: 404 |
+| `GET /api/groups/{id}/dictionaries` | the group's group admins | the group's, as above |
+| `POST /api/groups/{id}/dictionaries` | the group's group admins | as the personal import |
+| `DELETE /api/groups/{id}/dictionaries/{dictId}` | the group's group admins | 204; another group's: 404 |
+| `GET /api/admin/dictionaries/scoped` | server admin | `{dictionaries: [{id, scope, name, language, bytes, updatedAt, userId, username \| groupId, groupName}]}`, largest first: **metadata only** |
+
+The admin pack routes never list or touch a group or personal pack (`GET /api/admin/packs` leaves them out;
+`DELETE /api/admin/dictionaries/{id}` and `DELETE /api/admin/packs/{type}/{packId}` answer 404). No route takes an
+access token; none is cached by the service worker.
+
 ## The pack
 
 An administrator uploads the **plain Yomitan zip**. A zip with `index.json` and no `manifest.json` at its top is staged

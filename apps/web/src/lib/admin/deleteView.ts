@@ -14,10 +14,29 @@ const LINES: [keyof DeletionPreview, MessageKey][] = [
 	['journalEntries', 'admin.delete.preview.journalEntries'],
 	['journalConversations', 'admin.delete.preview.journalConversations'],
 	['journalPhotos', 'admin.delete.preview.journalPhotos'],
+	['translationExercises', 'admin.delete.preview.translationExercises'],
 	['aiKeys', 'admin.delete.preview.aiKeys'],
 	['sessions', 'admin.delete.preview.sessions'],
 	['accessTokens', 'admin.delete.preview.accessTokens'],
-	['avatar', 'admin.delete.preview.avatar']
+	['passkeys', 'admin.delete.preview.passkeys'],
+	['linkedAccounts', 'admin.delete.preview.linkedAccounts'],
+	['avatar', 'admin.delete.preview.avatar'],
+	['aiAudio', 'admin.delete.preview.aiAudio'],
+	['searchIndex', 'admin.delete.preview.searchIndex'],
+	['ownThemes', 'admin.delete.preview.ownThemes'],
+	['groups', 'admin.delete.preview.groups'],
+	['blocks', 'admin.delete.preview.blocks'],
+	['warnings', 'admin.delete.preview.warnings'],
+	['dictionaries', 'admin.delete.preview.dictionaries'],
+	['friends', 'admin.delete.preview.friends'],
+	['journalShares', 'admin.delete.preview.journalShares'],
+	['libraryShares', 'admin.delete.preview.libraryShares'],
+	['sharedNotes', 'admin.delete.preview.sharedNotes'],
+	['corrections', 'admin.delete.preview.corrections'],
+	['sharedDecks', 'admin.delete.preview.sharedDecks'],
+	['assignmentMarks', 'admin.delete.preview.assignmentMarks'],
+	['deckComments', 'admin.delete.preview.deckComments'],
+	['challenges', 'admin.delete.preview.challenges']
 ];
 
 /**

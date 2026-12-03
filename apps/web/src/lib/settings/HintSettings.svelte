@@ -24,11 +24,13 @@
 
 	const KIND_LABELS: Record<StoredHintKind, string> = {
 		reading: t('settings.hints.kind.reading'),
-		picture: t('settings.hints.kind.picture')
+		picture: t('settings.hints.kind.picture'),
+		written: t('settings.hints.kind.written')
 	};
 	const KIND_NOTES: Record<StoredHintKind, string> = {
 		reading: t('settings.hints.kind.readingNote'),
-		picture: t('settings.hints.kind.pictureNote')
+		picture: t('settings.hints.kind.pictureNote'),
+		written: t('settings.hints.kind.writtenNote')
 	};
 	const MODE_LABELS: Record<HintMode, string> = {
 		always: t('settings.hints.mode.always'),
@@ -42,10 +44,15 @@
 		tone: t('study.session.kind.tone'),
 		reverse: t('study.session.kind.reverse'),
 		cloze: t('study.session.kind.cloze'),
-		read: t('study.session.kind.read')
+		read: t('study.session.kind.read'),
+		listening: t('study.session.kind.listening'),
+		dictation: t('study.session.kind.dictation')
 	};
 	// A card kind no hint applies to (Read the sentence, #184) has no row.
 	const HINTED_CARDS = CARD_KINDS.filter((card) => STORED_HINT_KINDS.some((kind) => hintApplies(kind, card)));
+	// The written form (#135) applies to one card kind only: its row lists that card, not six "not offered" lines.
+	const cardsOf = (kind: StoredHintKind): StudyCardKind[] =>
+		kind === 'written' ? HINTED_CARDS.filter((card) => hintApplies(kind, card)) : HINTED_CARDS;
 	const MODE_OPTIONS = HINT_MODES.map((mode) => ({ value: mode, label: MODE_LABELS[mode] }));
 
 	async function change(kind: StoredHintKind, card: StudyCardKind, value: string): Promise<void> {
@@ -69,7 +76,7 @@
 				<legend>{KIND_LABELS[kind]}</legend>
 				<p class="note">{KIND_NOTES[kind]}</p>
 				<ul>
-					{#each HINTED_CARDS as card (card)}
+					{#each cardsOf(kind) as card (card)}
 						<li>
 							<span class="card">{CARD_LABELS[card]}</span>
 							{#if hintApplies(kind, card)}

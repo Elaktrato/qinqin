@@ -7,6 +7,7 @@
 	import { recoveryWarning, stateSentence, twoFactorChoices } from './mfaView';
 	import RecoveryCodes from './RecoveryCodes.svelte';
 	import TwoFactorSetup from './TwoFactorSetup.svelte';
+	import PasskeyConfirm from './PasskeyConfirm.svelte';
 	import { Button, Field, Section } from '$lib/ui';
 	import { useApp } from '$lib/context/context';
 	const app = useApp();
@@ -32,14 +33,16 @@
 		password = code = error = '';
 	}
 
-	async function submit(event: SubmitEvent) {
-		event.preventDefault();
+	async function submit(event: SubmitEvent | null, passkeyConfirmation?: string) {
+		event?.preventDefault();
 		if (busy) return;
 		busy = true;
 		error = '';
+		// A passkey confirmation replaces the password and the code (#156).
+		const proof = passkeyConfirmation ? { passkeyConfirmation } : { password, code };
 		try {
-			if (action === 'disable') await totpDisable(password, code);
-			else if (action === 'regen') fresh = (await newRecoveryCodes(password, code)).recoveryCodes;
+			if (action === 'disable') await totpDisable(proof);
+			else if (action === 'regen') fresh = (await newRecoveryCodes(proof)).recoveryCodes;
 			else if (action === 'emailOff') await setEmailMethod(false, password);
 			action = 'none';
 			await app.auth.loadMe();
@@ -82,6 +85,9 @@
 					<input name="code" autocomplete="one-time-code" bind:value={code} required />
 				</label>
 			{/if}
+			{#if action !== 'emailOff'}
+				<PasskeyConfirm disabled={busy} onconfirmed={(c) => submit(null, c)} />
+			{/if}
 			{#if error}<p class="error" role="alert">{error}</p>{/if}
 			<div class="actions">
 				<Button type="submit" variant="primary" tone="danger" disabled={busy}>
@@ -95,8 +101,10 @@
 			{#if (choices.totp || choices.email) && !mfa?.totp}
 				<Button onclick={() => open('setup')}>{t('account.mfa.setUp')}</Button>
 			{/if}
-			{#if mfa?.totp}
+			{#if mfa?.totp || (mfa?.passkeys ?? 0) > 0}
 				<Button onclick={() => open('regen')}>{t('account.mfa.newRecovery')}</Button>
+			{/if}
+			{#if mfa?.totp}
 				<Button tone="danger" onclick={() => open('disable')}>{t('account.mfa.turnOffApp')}</Button>
 			{/if}
 			{#if mfa?.email}

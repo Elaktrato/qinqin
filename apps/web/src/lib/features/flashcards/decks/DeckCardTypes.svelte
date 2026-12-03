@@ -19,9 +19,12 @@
 
 	let { workspaceId, deckId, deckName, cardTypes, onSaved }: Props = $props();
 
+	// The card type names and the setup's one-line descriptions (every opt-in kind, #135 adds Listening, #229 Dictation).
 	const OPTIONS: { kind: OptInKind; label: string; info: string }[] = [
-		{ kind: 'reverse', label: 'Reverse', info: 'meaning to word (words only)' },
-		{ kind: 'cloze', label: 'Cloze', info: 'fill the gap in an example sentence' }
+		{ kind: 'reverse', label: t('study.cardType.reverse'), info: t('study.setup.info.reverse') },
+		{ kind: 'cloze', label: t('study.cardType.cloze'), info: t('study.setup.info.cloze') },
+		{ kind: 'listening', label: t('study.cardType.listening'), info: t('study.setup.info.listening') },
+		{ kind: 'dictation', label: t('study.cardType.dictation'), info: t('study.setup.info.dictation') }
 	];
 
 	let saving = $state(false);

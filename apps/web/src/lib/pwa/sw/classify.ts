@@ -49,9 +49,13 @@ const API_PATTERNS: RegExp[] = [
 	/^\/api\/rows$/,
 	new RegExp(`^/api/rows/${SEGMENT}$`),
 	/^\/api\/entries\/[0-9]+$/,
+	// Shared mnemonics (#332): kept with the entry, per credential, so a seen entry shows them offline.
+	/^\/api\/entries\/[0-9]+\/shared-notes$/,
 	// The learner's reported pictures (#274): the kept images packages pass them over offline.
 	/^\/api\/images\/reports$/,
 	/^\/api\/themes$/,
+	// Your themes (#311): kept so a personal theme the appearance row names still paints offline.
+	/^\/api\/themes\/own$/,
 	// The installed font faces (#97): kept so the pack faces stay registered offline.
 	/^\/api\/fonts$/
 ];

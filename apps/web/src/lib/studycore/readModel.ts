@@ -13,6 +13,7 @@
 // replaces it. A row of another workspace is not this view's business.
 
 import { canonicalCards } from './canonical';
+import { applyResets } from './reset';
 import { DEFAULT_W, resolveState, type ParamSet } from './fsrsParams';
 import type { DeckSettings } from './deckSettings';
 import type { LimitPair } from './limits';
@@ -21,6 +22,7 @@ import { drillAnswersOf } from './drills';
 import { grammarRunsOf } from './grammarRuns';
 import { COURSE_EVENT } from './courseProgress';
 import { notebookMarksOf } from './notebook';
+import { practiceOf } from './practice';
 import { liveReviews } from './replaced';
 import { parseReview } from './reviewParse';
 import {
@@ -28,6 +30,7 @@ import {
 	activeOf,
 	cardOf,
 	deckOf,
+	foreignCard,
 	identityOf,
 	limitsOf,
 	parseRow,
@@ -45,6 +48,7 @@ import {
 } from './rows';
 import { rawIdentity, type UnreadableCounts } from './unreadable';
 import { VACATION_PREFIX, parseVacation, type VacationPeriod } from './vacation';
+import { LEECH_POLICY_KEY, parseLeechPolicy } from './leech';
 import { KNOWN_PREFIX, parseKnownBatch, parseKnownMark } from './knownMarks';
 import type { StudySnapshot } from './plan';
 import { GOALS_KEY, parseGoalsRow, type ParsedGoals } from '$lib/goals/goals';
@@ -143,9 +147,9 @@ function setLast<V>(map: Map<string, V>, key: string, value: V): void {
 	map.set(key, value);
 }
 
-/** isStudyKey: a keyed row the study reads (goals, the exam target, known marks, vacations, milestones). */
+/** isStudyKey: a keyed row the study reads (goals, the exam target, known marks, vacations, milestones, the leech policy). */
 function isStudyKey(key: string): boolean {
-	return key === GOALS_KEY || key === STUDY_PLAN_KEY || key.startsWith(KNOWN_PREFIX) || key.startsWith(VACATION_PREFIX) || key.startsWith(MILESTONE_KEY_PREFIX);
+	return key === GOALS_KEY || key === LEECH_POLICY_KEY || key === STUDY_PLAN_KEY || key.startsWith(KNOWN_PREFIX) || key.startsWith(VACATION_PREFIX) || key.startsWith(MILESTONE_KEY_PREFIX);
 }
 
 /**
@@ -157,14 +161,15 @@ function isStudyKey(key: string): boolean {
  */
 export function mergeRows(rows: StudyRows, collections: Record<string, unknown[] | undefined>, workspaceId: number): boolean {
 	let changed = false;
-	const protect = (key: string, collection: Counted, raw: unknown): void => {
+	const protect = (key: string, collection: Counted, raw: unknown, quiet = false): void => {
 		const stamp = stampOfRaw(raw);
 		const typedKey = collection === 'rows' ? undefined : key;
 		const held = heldStamp(rows, key, typedKey === undefined ? rows.keyed.get(key) : rows.typed.get(key));
 		if (!newerOrSame(stamp, held)) return;
 		rows.typed.delete(key);
 		rows.keyed.delete(key);
-		const counted = !(isRecord(raw) && typeof raw.deletedAt === 'string');
+		// A tombstone has nothing to show; a card of a foreign kind (contract 61) is not damaged, only not studied here.
+		const counted = !quiet && !(isRecord(raw) && typeof raw.deletedAt === 'string');
 		setLast(rows.unreadable, key, { collection, counted, ...(stamp === undefined ? {} : { stamp }) });
 		changed = true;
 	};
@@ -185,7 +190,7 @@ export function mergeRows(rows: StudyRows, collections: Record<string, unknown[]
 				if (typeof where === 'number' && where !== workspaceId) continue;
 				const identity = rawIdentity(collection, raw);
 				if (identity === null) anonymous(collection, raw);
-				else protect(studyKey(collection, identity), collection, raw);
+				else protect(studyKey(collection, identity), collection, raw, collection === 'cards' && foreignCard(raw));
 				continue;
 			}
 			if (row.workspaceId !== workspaceId) continue;
@@ -274,6 +279,7 @@ export function viewOf(rows: StudyRows): StudyView {
 	const sets: ParamSet[] = [];
 	const deckSettings: Record<string, DeckSettings> = {};
 	const vacations: VacationPeriod[] = [];
+	let leechPolicy: StudyData['leechPolicy'];
 	let limitsWorkspace: Partial<LimitPair> | null = null;
 	const limitsDecks: Record<string, Partial<LimitPair>> = {};
 	let activeRaw: unknown = null;
@@ -334,6 +340,11 @@ export function viewOf(rows: StudyRows): StudyView {
 
 	for (const [slot, row] of rows.keyed) {
 		if (row.workspaceId === null) {
+			// The leech policy (#66) is read tolerantly: a bad row is the default, never unreadable.
+			if (row.key === LEECH_POLICY_KEY) {
+				if (row.deletedAt === null) leechPolicy = parseLeechPolicy(row.data);
+				continue;
+			}
 			if (!row.key.startsWith(VACATION_PREFIX) || row.deletedAt !== null) continue;
 			const period = parseVacation(row.key, row.data);
 			if (period !== null) vacations.push(period);
@@ -396,6 +407,7 @@ export function viewOf(rows: StudyRows): StudyView {
 		fsrs: resolveState(sets, activeRaw),
 		...(Object.keys(deckSettings).length > 0 ? { deckSettings } : {}),
 		...(vacations.length > 0 ? { vacations } : {}),
+		...(leechPolicy === undefined ? {} : { leechPolicy }),
 		...(limitsWorkspace !== null || Object.keys(limitsDecks).length > 0
 			? { limits: { workspace: limitsWorkspace, decks: limitsDecks } }
 			: {}),
@@ -439,11 +451,15 @@ export function withQueued(events: readonly StudyEvent[], queued: readonly Study
  * historyOf is what every page that shows, counts or schedules cards reads:
  * the data with the review log, duplicate cards (one word added on two devices
  * before card ids were deterministic) merged by `canonicalCards` and their
- * reviews re-pointed to the surviving card; the grammar lesson runs (#277), the drill answers, the course steps (#225),
+ * reviews re-pointed to the surviving card; the grammar lesson runs (#277), the drill answers, the practice answers
+ * (#303, on their stored card ids: nothing that reads them needs the merge), the course steps (#225),
  * the course events (#222) and the mistake-notebook marks (#227).
  */
 export function historyOf(workspaceId: number, data: StudyData, events: readonly StudyEvent[]): StudyHistory {
-	const { cards, reviews, merged } = canonicalCards(data.cards, reviewsOf(workspaceId, events));
+	const canonical = canonicalCards(data.cards, reviewsOf(workspaceId, events));
+	const { cards, merged } = canonical;
+	// A reset card's earlier reviews leave it (#305, reset.ts); EXP and streaks still count them.
+	const reviews = applyResets(cards, canonical.reviews);
 	const courseEvents = events.filter((event) => event?.workspaceId === workspaceId && event.type === COURSE_EVENT);
-	return { ...data, cards, reviews, merged, grammarRuns: grammarRunsOf(workspaceId, events), drillAnswers: drillAnswersOf(workspaceId, events), courseSteps: courseStepsOf(workspaceId, events), courseEvents, notebookMarks: notebookMarksOf(workspaceId, events) };
+	return { ...data, cards, reviews, merged, grammarRuns: grammarRunsOf(workspaceId, events), drillAnswers: drillAnswersOf(workspaceId, events), practice: practiceOf(workspaceId, events), courseSteps: courseStepsOf(workspaceId, events), courseEvents, notebookMarks: notebookMarksOf(workspaceId, events) };
 }

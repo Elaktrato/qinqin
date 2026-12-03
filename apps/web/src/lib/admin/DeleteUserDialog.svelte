@@ -29,8 +29,9 @@
 	let typed = $state('');
 	let password = $state('');
 	let code = $state('');
+	let passkey = $state('');
 	let sawCodeInvalid = $state(false);
-	const needsCode = $derived(reauthNeedsCode(app.auth.user?.mfa?.totp, sawCodeInvalid));
+	const needsCode = $derived(reauthNeedsCode(app.auth.user?.mfa, sawCodeInvalid));
 	let fields = $state<ReturnType<typeof ReauthFields> | null>(null);
 	let preview = $state<DeletionPreview | null>(null);
 	let previewFailed = $state(false);
@@ -38,7 +39,7 @@
 	let error = $state('');
 	let closed = false;
 
-	const ready = $derived(typed === username && reauthReady(password, needsCode, code) && !busy);
+	const ready = $derived(typed === username && reauthReady(password, needsCode, code, passkey) && !busy);
 
 	function finish(deleted: boolean): void {
 		if (closed) return;
@@ -52,13 +53,14 @@
 		busy = true;
 		error = '';
 		try {
-			await deleteUser(id, typed, reauthBody(password, needsCode, code));
+			await deleteUser(id, typed, reauthBody(password, needsCode, code, passkey));
 			finish(true);
 		} catch (err) {
 			const b = apiErrorBody(err);
 			error = reauthError(b?.error, errorText(err, t('admin.delete.error')));
 			busy = false;
 			if (b?.error === 'code_invalid') sawCodeInvalid = true;
+			passkey = '';
 			const f = reauthFocus(b?.error);
 			if (f.clear === 'code') code = '';
 			if (f.clear === 'password') password = '';
@@ -104,7 +106,7 @@
 			bind:value={typed}
 			autocomplete="off"
 		/>
-		<ReauthFields bind:this={fields} bind:password bind:code {needsCode} />
+		<ReauthFields bind:this={fields} bind:password bind:code bind:passkey {needsCode} />
 		{#if error}<p class="error" role="alert">{error}</p>{/if}
 	</form>
 	{#snippet actions()}

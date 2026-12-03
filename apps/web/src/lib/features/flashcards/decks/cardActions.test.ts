@@ -21,6 +21,8 @@ function deps(over: Partial<CardActionsDeps> = {}): CardActionsDeps & {
 		dropSiblingCards: vi.fn(async (_ws: number, ids: readonly string[]) => ids.map((id) => ({ ...row(1, 'reverse'), id }))),
 		skipKind: vi.fn(async () => [row(1)]),
 		unskipKind: vi.fn(async () => [row(1)]),
+		suspendCards: vi.fn(async (_ws: number, ids: readonly string[]) => ids.map((id) => ({ ...row(1), id }))),
+		unsuspendCards: vi.fn(async (_ws: number, ids: readonly string[]) => ids.map((id) => ({ ...row(1), id }))),
 		onchanged: vi.fn(async () => {
 			log.push('changed');
 		}),
@@ -214,6 +216,21 @@ describe('createCardActions', () => {
 		await actions.unskip(7, 1, 'reverse');
 		expect(d.unskipKind).toHaveBeenCalledWith(7, 1, 'reverse');
 		expect(now().undo).toMatchObject({ text: 'Reverse turned back on.', onlyLive: false });
+	});
+
+	it('suspend and unsuspend take whole words and are undoable like a move (#302)', async () => {
+		const d = deps();
+		const actions = createCardActions(d);
+		const now = snapshot(actions);
+		await actions.suspend(7, ['c-vocab-1', 'c-vocab-2']);
+		expect(d.suspendCards).toHaveBeenCalledWith(7, ['c-vocab-1', 'c-vocab-2'], { word: true });
+		expect(now().undo?.text).toBe('Suspended 2 words.');
+		expect(now().undo?.onlyLive).toBe(true);
+		await actions.unsuspend(7, ['c-vocab-1']);
+		expect(d.unsuspendCards).toHaveBeenCalledWith(7, ['c-vocab-1'], { word: true });
+		expect(now().undo?.text).toBe('Word unsuspended.');
+		await actions.undo();
+		expect(d.restoreCards).toHaveBeenCalledWith(7, [expect.objectContaining({ id: 'c-vocab-1' })], { onlyLive: true });
 	});
 
 	it('an action that changed nothing offers no undo', async () => {

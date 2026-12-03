@@ -15,34 +15,45 @@ examples of its throttling subset and a test checks that both agree on every cod
 | `me.json` | `GET /api/auth/me`: the user plus the session's `restriction`, the stored `interfaceLanguage` (`''` = follow the browser; set by `PUT /api/me/interface-language`, see `i18n/`) and `avatarUrl` (`avatar.json`) |
 | `avatar.json` | Profile pictures (#189): upload, remove, the picture files (sizes, headers), an administrator's removal and every refusal (decoded by Go and web tests) |
 | `sessions.json` | Logout, change password, the session list and revoke routes, and the restricted answer |
-| `options.json` | `GET /api/auth/options` in the three modes (closed, invite, open) |
+| `options.json` | `GET /api/auth/options` in the four modes (closed, invite, approval, open) |
 | `invites.json` | Invite create (the token is shown once), list, revoke, check |
+| `registrations.json` | The registration approval queue (#321): a sign-up that waits, `account_pending`, the administrators' list, approve, deny and the refusals (decoded by Go and web tests) |
 | `admin-users.json` | `AdminUser` (with `avatarUrl`), create / patch, last-admin and self-target refusals, reset link, deletion preview and delete, the re-authentication refusals |
 | `admin-settings.json` | Re-authentication of the Security and Email settings routes (PATCH settings/auth, PUT and DELETE settings/smtp) |
 | `admin-reauth.json` | The rule for when PATCH users/{id} and PATCH settings/auth need re-authentication, as cases (decoded by Go and web tests) |
 | `mfa-login.json` | `mfa_required`, the second step, `mfa_enrollment_required`, sign-in by emailed code |
 | `mfa-setup.json` | Authenticator setup and confirm (secret and recovery codes shown once) |
+| `passkeys.json` | Passkeys (WebAuthn, #156): sign-in, the second step, register, list, rename, remove, confirmation of sensitive actions and every refusal (decoded by Go and web tests) |
+| `oidc.json` | Sign-in providers (OpenID Connect, #337): start, the callback's redirect, completion (sign-in, link, confirmation), linked accounts, unlinking, the admin provider routes and every refusal (decoded by Go and web tests) |
 | `reset.json` | Reset link check and use (a login-shaped answer) |
 | `tokens.json` | Personal access tokens: create (the token is shown once), list, revoke one / all, and every refusal of the token gate |
+| `permissions.json` | GENERATED from the route table: the permission table (rule `auth/permissions`, below): every route with its access, the restrictions it accepts, its access token rule and the ownership it enforces |
 | `tokens-routes.json` | GENERATED from the route table: every route an access token may use, its scope and how a workspace-limited token fares (`any`, `query`, `refused`) |
 | `tokens-format.json` | The access token string: prefix, scanner regex, valid and invalid examples, hint, the stored SHA-256 of a fixed test string |
 
 ## Tokens
 - A bearer token is 64 hex characters, returned once by login. Treat it as opaque; never log it,
   never show it, keep it in secure storage (the web app: `localStorage` key `qinqin.token`).
-- The server stores only its SHA-256. A session unused for 90 days stops working (there is no
-  absolute lifetime); each use refreshes it (at most one write per 5 minutes).
+- The server stores only its SHA-256. A session unused for 90 days stops working; each use refreshes
+  it (at most one write per 5 minutes). A session ends 365 days after sign-in however often it is
+  used (#325): the client then answers the 401 like any other and shows sign-in.
 - Send `Authorization: Bearer <token>`. `POST /api/auth/logout` ends exactly that session (204).
 
 ## Personal access tokens
 - For scripts. Created in Settings (`POST /api/account/tokens`, full session plus the current
-  password); the string `qq_pat_` + 64 lowercase hex is shown once, in the create answer only
+  password, and `code` from a user with an authenticator: a current or recovery code, `403
+  code_invalid`, #325); the string `qq_pat_` + 64 lowercase hex is shown once, in the create answer only
   (`Cache-Control: no-store`). The server keeps only its SHA-256 and a 6-character hint; the list
   (`GET /api/account/tokens`) never carries the token. Scanner regex: `qq_pat_[0-9a-f]{64}`.
 - Send it like a session: `Authorization: Bearer qq_pat_...`. A bearer starting with `qq_pat_` is
   only ever looked up as an access token, anything else only as a session token.
 - `scope` `read` or `write`; `workspaceId` `null` (all workspaces) or one workspace; `expiresInDays`
-  1-365, always set. At most 20 live tokens per user (`409 token_limit`).
+  1 to the server's `maxDays` (365 unless the operator lowered it); absent or `null` means the
+  server's `defaultDays` (90 unless the operator changed it, #328). Every token expires. The list
+  answer carries `defaultDays` and `maxDays`: offer lifetimes up to `maxDays` and preselect
+  `defaultDays`. A lowered `maxDays` also shortens older tokens to `createdAt` + `maxDays`. Show a
+  warning for a live token that expires within 7 days. At most 20 live tokens per user
+  (`409 token_limit`).
 - Only routes whose row declares token use accept one; every other route answers
   `403 token_not_allowed` before the token is looked up (account, sign-in, admin, backup, AI,
   journal, workspace management, the token routes themselves). The gate's order: not allowed (403)
@@ -60,6 +71,48 @@ examples of its throttling subset and a test checks that both agree on every cod
 - **403** never means "session gone". A wrong re-entered password is **403 `wrong_password`** so
   the client keeps its token. Branch on the `error` code, not on the message.
 
+## The permission table (`permissions.json`, rule `auth/permissions`, #323)
+Every route the server registers is one row, generated from the route table (`server/internal/api/api.go`,
+`UPDATE_PERMISSIONS_FIXTURE=1`); a route missing from it fails CI. Per row:
+
+- `access` — who may call it: `public` (anyone; a restricted session counts as anonymous), `user` (a full
+  session), `session` (any session, also the restricted ones listed in `allow`: `password_change`,
+  `mfa_enrollment`), `admin` (a full administrator session; anonymous and signed-in non-admins alike get 403
+  `forbidden`), `admin-signed-in` (401 for anonymous, then 403 `forbidden` for non-admins), `group-admin` (#313: a
+  full session of a group admin of the group in the path; a caller not in the group gets 404 `not_found`, a plain
+  member 403 `forbidden`).
+- `token` — `null`: an access token gets 403 `token_not_allowed`; else `{scope, workspace}` as in
+  `tokens-routes.json` (`read` or `write`; `any`, `query` or `refused` for a token limited to one workspace).
+- `owner` — whose data the route reaches and how it is found:
+  - `server`: shared server data or a sign-in flow (dictionaries, packs, reference lists, sign-in); no
+    user's own data.
+  - `self`: the caller's own account or data, found from the session, never from an id in the request.
+  - `object`: an object named by an id in the path that must be the caller's.
+  - `workspace`: the caller's data in a workspace named in the query (`?workspace=`) or the body
+    (`workspaceId`, `workspace`).
+  - `ticket`: the request carries its own single-use credential (a download ticket in the path; a reset,
+    invite or unsubscribe token); no session.
+  - `shared`: another user's object any signed-in user may see by design (profile pictures).
+  - `group`: a group named `/api/groups/{id}` that the caller must be in (#313, `groups/README.md`): with access
+    `user` for its members (and, where the route says so, people asked to join), with `group-admin` for its group
+    admins. Not in the group answers 404 `not_found` exactly like an unknown group; a server administrator who is
+    not a member is no exception (they use `/api/admin/groups`).
+  - `admin`: server settings or any user's account; administrators only.
+
+**404, never 403, for another user's object or workspace.** An id or workspace that is not the caller's answers
+exactly like one that does not exist (404 `not_found` or `workspace_not_found`), so an answer never confirms that
+someone else's id exists. The same holds for access tokens. Where a request names another user's object inside a
+body field that is checked with others (an own sentence's `source.bookId`), the answer is the field's validation
+error (422), the same as for an id that does not exist.
+
+A client must treat an unknown `owner` or `access` value as "not callable by me".
+
+Walked by `server/internal/api/authz_matrix_test.go` (a second user with real objects; every `object` and
+`workspace` route has a probe that names that user's object and must answer 404; every `group` route a probe at a
+group the caller is not in (404) and every `group-admin` route one at a group the caller is a plain member of
+(403)), together with the access walk
+(`gate_test.go`) and the token walk (`tokengate_test.go`). A new route adds its row in the same change.
+
 ## Restrictions
 `GET /api/auth/me` returns the user object plus `restriction`: `""` (full), `"password_change"`
 (an administrator set a temporary password) or, from a later release, `"mfa_enrollment"`. A
@@ -74,15 +127,23 @@ Unauthenticated-or-restricted callers get the same anonymous view on optional-au
 - `200 {"status":"ok"|"password_change_required","token","user"}`. Both statuses carry a usable
   token. `password_change_required` means: go to the change-password screen.
 - `401 bad_credentials` (unknown user, wrong password, and a disabled user with a wrong password),
-  `403 account_disabled` (right password, disabled account), `429 rate_limited`, `503 busy`.
+  `403 account_disabled` (right password, disabled account), `403 account_pending` (right password of a sign-up
+  that waits for approval, #321: no session), `429 rate_limited`, `503 busy`.
 - Every branch spends exactly one password hash, so timing does not tell the cases apart.
 - `deviceName` (max 64 characters, control characters dropped) names the session in the session list;
   send one such as "qinqin Android - Pixel 8". Without it the server derives a coarse label from the
   `User-Agent` ("Firefox on Linux", "Unknown device"); the raw User-Agent is never stored.
 
 ## Password and username policy
-New passwords: 10-256 characters, not equal to the username (any letter case), no other rules
-(`422 weak_password`, `message` names the rule). New usernames: 3-32 letters, digits, `.`, `_`, `-`
+New passwords (#316, `password-policy.json`): at least `minLength` characters (12 by default; an administrator
+may raise it up to 128, never lower it), at most 256, with a digit, an uppercase and a lowercase letter and a
+special character, not the username (any letter case) and, when the administrator installed one (`QINQIN_COMMON_PASSWORDS_FILE`; none is bundled), not on the common-password list. Refused:
+`422 weak_password` with `rules` (every failed rule id, in the fixture's order) and `message` (the first rule's
+sentence). `GET /api/auth/options` carries the rules as `passwordPolicy` so a form can show each one as met before
+submit; `notCommon` is checked by the server only. The policy applies to new passwords; existing ones are checked
+only when an administrator requires a change (bulk actions, `admin-bulk.json`) or the optional maximum age
+(`passwordMaxAgeDays`, off by default) passes: a sign-in after it answers `password_change_required` and that
+session may set the new password without the old one. New usernames: 3-32 letters, digits, `.`, `_`, `-`
 (no `@`), case-insensitively unique (`422 invalid_username`, `409 username_taken`).
 
 ## Change password (`POST /api/account/password`)
@@ -101,19 +162,30 @@ first, never a token or hash. `DELETE /api/account/sessions/{id}` (204; another 
 too, so clear local state afterwards.
 
 ## Registration (`POST /api/auth/register`)
-Read `GET /api/auth/options` first (public, uncached): `registration` (`closed` | `invite` |
+Read `GET /api/auth/options` first (public, uncached): `registration` (`closed` | `invite` | `approval` |
 `open`), `emailPolicy` (`off` | `optional` | `required`), `passwordReset`, `emailCodeLogin` (the last two
-are false while the server has no mail), `passwordMinLength`. Body `{username, password, email?, invite?}`
+are false while the server has no mail), `passwordMinLength`, `passwordPolicy` (`password-policy.json`). Body `{username, password, email?, invite?}`
 answers `201` with the user; then sign in as usual. `403 registration_closed` (mode closed),
 `403 invite_invalid` (one code and one body for an unknown, expired, used up or revoked invite, and for a
-missing one in invite mode), `422 email_required | email_disabled | invalid_email`, `409 email_taken |
-username_taken`, `422 weak_password | invalid_username`. An invite supplied in `open` mode is spent too and
+missing one in invite mode), `422 email_required | email_disabled | invalid_email`, `409 username_taken`,
+`422 weak_password | invalid_username`. Whether an address is in use is never answered here (#325): the
+address is stored unverified (see "Email addresses belong to whoever proves them"). An invite supplied in `open` mode is spent too and
 must be valid. Registering never makes an administrator: the server creates the first one before it listens
 (`QINQIN_BOOTSTRAP_ADMIN`, default `admin`), or the operator does with `qinqin adduser --admin`; an instance
 with no users answers `403 registration_closed` whatever its mode, invite or not.
 An invite arrives as a link `https://host/register#invite=<token>`: the web app (in the Android shell too) opens
 it, calls `POST /api/auth/invite/check {invite}` (200 `{expiresAt, emailPolicy}` or 403) and registers with
 the token. The token is in the fragment so it never reaches a server log.
+Every invite expires within 1–90 days (#321; `expiresInDays: null` is `422 invalid_invite`).
+
+**Approval mode (#321, `registrations.json`).** The body may also carry `website`, a honeypot the form hides
+(filled: the same `202`, nothing stored). Without an invite, or with a group admin's invite (spent, the group
+pre-selected), the sign-up waits: `202 {"status":"pending"}` and no account, session or token exists until an
+administrator approves it in Settings → Admin → Sign-ups (`GET /api/admin/registrations`, `POST
+/api/admin/registrations/{id}/approve|deny`). A server admin's invite makes the account at once (`201`). The name
+of a waiting sign-up counts as taken; the address is never checked (#325). Throttles `signup` (3 an hour per
+client) and `signup-all` (30 an hour), `503 queue_full` at 200 waiting. A sign-up that nobody decides is deleted
+after 30 days.
 
 ## Reset links
 An administrator issues one (`POST /api/admin/users/{id}/reset-link`, link `https://host/reset#t=<token>`,
@@ -126,10 +198,13 @@ an unknown `status` as "not signed in".
 
 ## Administration (web only in v0.4.0)
 Email addresses are validated as: one `@`, an ASCII local part (non-ASCII is `422 invalid_email`), an IDNA domain
-stored in punycode, at most 254 bytes. Administrator re-authentication: the acting administrator's own `currentPassword` (`422 password_required`,
-`403 wrong_password`) and, from an administrator who has an authenticator, a `code` (authenticator or unused
-recovery code, `403 code_invalid`, checked after the password, its own per-user budget). An administrator whose
-only second step is the emailed code gives the password alone. Exactly these actions need it:
+stored in punycode, at most 254 bytes. Administrator re-authentication (one rule for every route below, #330 review
+accounts-1, contract 120): a `passkeyConfirmation` of this session (`403 confirmation_invalid`), or the acting
+administrator's own `currentPassword` (`422 password_required`, `403 wrong_password`) plus the second step, whatever
+it is: from an administrator with an authenticator a `code` (authenticator or unused recovery code), from one whose
+second step is a passkey an unused recovery code as `code` (`403 code_invalid`, checked after the password, its own
+per-user budget). An administrator whose only second step is the emailed code, or who has none, gives the password
+alone. Exactly these actions need it:
 
 | Route | When |
 |---|---|
@@ -138,11 +213,18 @@ only second step is the emailed code gives the password alone. Exactly these act
 | `DELETE /api/admin/users/{id}` | always |
 | `POST /api/admin/users/{id}/reset-link` | always |
 | `POST /api/admin/users/{id}/mfa/reset` | always |
-| `PATCH /api/admin/settings/auth` | turning `mfaEnforced` off, `emailCodeLogin` on, opening `registration`, lowering `emailPolicy`, `signOutOthers: true` |
+| `PATCH /api/admin/settings/auth` | turning `mfaEnforced` off, `emailCodeLogin` on, opening `registration`, lowering `emailPolicy`, `signOutOthers: true`, a smaller `passwordMinLength`, a `passwordMaxAgeDays` turned off or made longer |
+| `POST /api/admin/users/bulk` | always; see `admin-bulk.json` |
 | `PUT` and `DELETE /api/admin/settings/smtp` | always (a new `publicUrl` also needs the stored mail password again) |
 | `POST /api/admin/backup` | always |
 
 The conditional rules are pinned as cases in `admin-reauth.json`.
+
+Bulk actions (#316, `admin-bulk.json`): `POST /api/admin/users/bulk/preview {scope}` counts what an action would
+reach; `POST /api/admin/users/bulk` requires a password change at the next sign-in and/or signs people out (with
+or without their access tokens) for every account (`{"all": true}`, "sign everyone out") or a selection
+(`{"userIds": [...]}`) or the active members of a group (`{"groupId": n}`, #313). The acting administrator keeps the current session and is never
+flagged.
 `/api/admin/users`, `/api/admin/invites`, `/api/admin/settings/auth`, `/api/admin/audit` are used by the web
 admin screens; an account's own settings use the routes above, `PUT /api/account/email`,
 `GET /api/account/deletion-preview` and `DELETE /api/account` (self deletion: `{password, confirm}`; 409
@@ -179,8 +261,120 @@ credentials -> [mfa] -> [password change] -> [enrolment] -> full.
 - `options.passwordReset` is true exactly when the server can send mail; `totpAvailable` is false
   without a usable `QINQIN_SECRET`; `mfaEnforced` is the effective switch.
 - Email verification: `PUT /api/account/email` answers `verification`: `sent`, `unavailable` or
-  `none`; `POST /api/account/email/verify {code}` (403 `code_invalid` / `challenge_expired`).
+  `none`; `POST /api/account/email/verify {code}` (403 `code_invalid` / `challenge_expired`, `409
+  email_taken` when another account proved the address first).
+- **Email addresses belong to whoever proves them (#325).** Only verified addresses are unique (migration
+  076). Registration and `PUT /api/account/email` never answer `email_taken`: an address another account
+  uses is stored unverified on this one, exactly like a free address, so neither tells anyone whether an
+  address has an account. The code goes to the mailbox; entering it is the moment the conflict is told
+  (`409 email_taken`), to the owner of the mailbox. Reset links, sign-in codes and second-step codes only
+  ever go to the account that verified the address. Administrators still see `409 email_taken` (an address
+  they enter counts as verified). A client shows `email_taken` on the verify step as "this address is
+  already in use on another account: use another address".
 - The client never computes TOTP and never stores a challenge beyond its screen.
+
+## Passkeys (WebAuthn, #156; `passkeys.json`)
+
+- **One relying party.** The RP ID is the host of the server's public address (`QINQIN_PUBLIC_URL`, else the public
+  address of Admin → Email) and that address is the only accepted origin. It must be `https://` with a domain name,
+  or `http://localhost[:port]`; otherwise `options.passkeys` is false and every ceremony answers 409
+  `passkeys_unavailable` with `reason` (`no_public_url`, `not_https`, `ip_address`, `not_a_domain`). A ceremony
+  started from another origin answers 409 `passkey_origin_mismatch` with the `origin` to open. No second origin, no
+  `android:apk-key-hash:` origin, no related origins.
+- **Ceremonies** are two calls: `begin` answers `{ceremony, publicKey, expiresAt}` (WebAuthn options JSON, binary
+  values base64url without padding), `finish` takes `{ceremony, credential}` (the `PublicKeyCredential` as JSON,
+  base64url). Five minutes, single use (409 `passkey_expired` otherwise). Register and confirm ceremonies belong to
+  the session that began them, the second-step ceremony to its challenge.
+- **Always user verification** (`userVerification: "required"`), discoverable credentials
+  (`residentKey: "required"`), attestation `none`. A passkey therefore proves two factors.
+- **Sign-in:** `POST /api/auth/passkey/begin {}` (its own per-client limit: 30, then one per 2 s; 429 `rate_limited`) and `/finish {ceremony, credential, deviceName?}` answer like a
+  password sign-in that needed no second step (`ok` or `password_change_required` with a token); 401
+  `passkey_invalid` for any refused assertion (signature, origin, RP ID, challenge, no UV, unknown or removed
+  passkey, a counter that went back — the last is audited `passkey_clone_warning`), 403 `account_disabled`. The
+  same options serve the browser's passkey autofill (`mediation: "conditional"`, a client choice).
+- **Second step:** an account with a passkey is asked for a second step after its password: `mfa_required.methods`
+  gains `passkey` (`["passkey", "recovery"]`, or `["totp", "passkey", "recovery"]` with an authenticator, plus
+  `email` as before). Answer with `POST /api/auth/login/mfa/passkey/begin {challenge}` and
+  `/finish {challenge, ceremony, credential}`; a refused assertion spends one of the challenge's five attempts (401
+  `passkey_invalid` with `attemptsLeft`).
+- **Own passkeys** (full session of a person; never an access token; own rows only, 404 otherwise):
+  `GET /api/account/passkeys` → `{passkeys: [{id, name, createdAt, lastUsedAt, transports, backedUp}], available,
+  max, rpId?, origin?, reason?}`. `POST /api/account/passkeys/register/begin {name, password, code?}` or
+  `{name, passkeyConfirmation}` re-authenticates: the password plus the account's second step (an authenticator or
+  recovery code; a recovery code when the account has only passkeys). `register/finish` answers 201
+  `{passkey, recoveryCodes?}`: the account's FIRST second step issues ten recovery codes (shown once); 403
+  `passkey_rejected`, 409 `passkey_exists`, `passkey_limit` (20), 422 `invalid_passkey_name` (1–64 characters).
+  `PATCH /api/account/passkeys/{id} {name}` (204), `DELETE /api/account/passkeys/{id}` with the same
+  re-authentication as registering (204; 409 `mfa_required` when two-step sign-in is required and it is the last
+  second step). Removing the last passkey of an account without an authenticator also removes its recovery codes.
+  The password always stays: passkeys never replace it (v0.10.0).
+- **Confirmation:** `POST /api/account/passkeys/confirm/begin {}` and `/finish {ceremony, credential}` answer
+  `{confirmation, expiresAt}`: single use, five minutes, this session only. It replaces the password (and code) as
+  `passkeyConfirmation` on: passkey register/remove, `POST /api/account/tokens`, `POST /api/account/mfa/totp/setup` (a
+  full session), `DELETE /api/account/mfa/totp`,
+  `POST /api/account/mfa/recovery-codes` and `DELETE /api/account`. A spent, expired or foreign one is 403
+  `confirmation_invalid`. Refused assertions here are 403 `passkey_rejected` and spend the re-authentication budget.
+- **me and admin:** `me.mfa.passkeys` and `AdminUser.mfa.passkeys` count them; `recoveryCodesLeft` counts while the
+  account has an authenticator or a passkey. The administrator's two-step reset removes every passkey (audit
+  `mfa_reset` gains `passkeys`); the deletion preview counts `passkeys`.
+- **Audit:** `passkey_added`, `passkey_renamed`, `passkey_removed` (detail `passkeyId`), `passkey_clone_warning`.
+  Never a label, credential id, key or challenge.
+- **Stored:** credential id, COSE public key, sign counter, transports, AAGUID, backup flags, attestation format, the
+  label and dates, and a random 32-byte user handle per user. Deleted with the account; never in a personal export
+  (security data, kept on a personal restore); in the server backup's database.
+
+## Sign-in providers (OpenID Connect, #337; `oidc.json`)
+
+- **Where.** Only with `QINQIN_PUBLIC_URL` (`https://` with a domain name, or `http://localhost`): the redirect URI is
+  that address + `/api/auth/oidc/callback`, which the administrator registers at the provider. Without it
+  `options.providers` is empty and the provider routes answer 409 `oidc_unavailable`.
+- **The flow:** authorization code with PKCE (S256), `state` and `nonce`. Start (`POST /api/auth/oidc/{slug}/start
+  {invite?, return?}`, its own per-client limit `oidc-start`: 20, then one per 3 s) answers `{url, binding,
+  expiresAt}`; keep `binding` in `sessionStorage` and navigate to `url`. The callback answers 303 to `/login`, to
+  `/settings?tab=account` (link, confirm) or to `qinqin://oidc` (`return: "app"`), with `#oidc=<handoff>` or
+  `#oidc-error=<code>` in the fragment (`flow_expired`, `cancelled`, `provider_error`, `token_invalid`, `busy`).
+  Clear the fragment, then `POST /api/auth/oidc/complete {handoff, binding, deviceName?}`. A flow lives 10 minutes, a
+  handoff 2; each is used once; a wrong binding spends the handoff (409 `oidc_handoff_invalid`, never 401: a signed-in client keeps its session).
+- **Checks** (server): discovery and keys over HTTPS only (http only for a loopback issuer), the discovered issuer
+  equal to the configured one, `iss`, `aud` (and `azp` with several audiences), `exp`, the signature, the `nonce`; a
+  confirmation also asks `prompt=login`, `max_age=0` and needs a fresh `auth_time`. No provider token is stored.
+- **Sign-in:** an account is found only through a link (provider, subject); an email never finds one. Answers are
+  those of `POST /api/auth/login`: `ok` with a token, `mfa_required` (qinqin's own second step; `email` is never a
+  method after a provider), `mfa_enrollment_required`; 403 `password_login_required` when the account's only second
+  step is email and it has a password. When the administrator trusts the provider's two-step sign-in (`trustMfa`),
+  the sign-in is complete by itself. Refusals: 403 `oidc_not_linked`, 409 `provider_account_exists` (the provider
+  vouches for an email verified on an account: nothing is made or linked; told only where this sign-in could
+  otherwise make a new account, else 403 `oidc_not_linked`, contract 120), 403 `account_disabled`, `invite_invalid`,
+  422 `email_required`.
+- **New accounts** through a provider need the registration mode (`open`, or `invite` with `invite` given at start)
+  AND the provider's `allowSignup`. They have no password (`me.hasPassword: false`, `needsCurrentPassword: false`),
+  their email is stored unverified, the username comes from `preferred_username` (or the email), numbered when taken.
+- **Linked accounts** (full session of a person; never an access token): `GET /api/account/oidc` → `{available,
+  providers: [{slug, name}], links: [{id, providerId, slug, name, email, createdAt, lastUsedAt}], hasPassword,
+  passkeys}`. `POST /api/account/oidc/{slug}/link {password, code?}` or `{passkeyConfirmation}` or
+  `{providerConfirmation}` re-authenticates, then starts a flow (409 `oidc_already_linked`); its completion answers
+  `{status: "linked", link}` or 409 `oidc_subject_taken`. `DELETE /api/account/oidc/links/{id}` with the same
+  re-authentication (204; own links only, 404 otherwise; 409 `last_sign_in_method` when no password, passkey or other
+  link would remain, checked first).
+- **Provider confirmation:** `POST /api/account/oidc/{slug}/confirm {}` (403 `oidc_not_linked` for a provider the
+  caller has not linked) starts a fresh sign-in; its completion answers `{status: "confirmed", confirmation,
+  expiresAt}` (403 `oidc_wrong_account` for another provider account). `providerConfirmation` stands in for the
+  password wherever `passkeyConfirmation` is taken, and for the code too only when the provider is trusted; it also
+  sets the first password: `POST /api/account/password {newPassword, providerConfirmation, code?}` (403
+  `password_not_set` without one). Single use, five minutes, this session; 403 `confirmation_invalid` otherwise.
+- **Administration:** `GET /api/admin/oidc/providers` → `{providers: [{id, slug, name, issuer, clientId, secret
+  (none|set|undecryptable), scopes, enabled, allowSignup, trustMfa, createdAt, updatedAt, links, onlyMethod}],
+  available, secretsAvailable, callbackUrl?, reason?}`. `POST` (always re-authenticated) and `PUT
+  /api/admin/oidc/providers/{id}` (re-authenticated as `admin-reauth.json` `oidcProvider` says) answer the list;
+  the slug and the issuer never change; an enabled provider must be discoverable (422 `provider_discovery_failed`
+  with `reason`); 422 `invalid_provider` with `field`, 409 `provider_slug_taken`, `secret_unavailable`.
+  `DELETE` (re-authenticated) answers 204, or 409 `provider_has_links` with `links`. The client secret is sealed
+  with `QINQIN_SECRET` and never returned.
+- **Audit:** `oidc_provider_created`, `oidc_provider_updated`, `oidc_provider_deleted`, `oidc_linked`,
+  `oidc_unlinked`, `oidc_user_created`, `oidc_sign_in`, detail `provider` (the slug). Never a subject, email or token.
+- **Stored:** the provider settings (server data, in the server backup) and the links (provider, subject, the email
+  shown at linking, dates; deleted with the account, counted as `linkedAccounts` in the deletion preview, never in a
+  personal export).
 
 ## Second-wave rules
 - `mfa_required.methods` lists exactly what may be answered; `email` appears only after a password sign-in. After a
@@ -190,7 +384,9 @@ credentials -> [mfa] -> [password change] -> [enrolment] -> full.
 - `POST /api/account/mfa/email {enabled:true}` in an enrolment session answers 202 `{confirm:true}` and mails a code;
   `POST /api/account/mfa/email/confirm {code}` finishes it (and only then ends the restriction).
 - `POST /api/auth/login` may answer 503 `mail_outage` (second step by email while mail is down): retry later.
-- `PUT /api/account/email` also takes `code` (authenticator or recovery code) for accounts with an authenticator.
+- `PUT /api/account/email` from a full session asks for the second step like the other own sensitive changes:
+  `code` (authenticator or recovery code) for accounts with an authenticator, a recovery code for accounts whose
+  second step is a passkey, or `passkeyConfirmation` instead of password and code (contract 120).
 
 ## Changelog
 

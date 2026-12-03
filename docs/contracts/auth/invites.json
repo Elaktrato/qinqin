@@ -1,10 +1,10 @@
 {
-  "_doc": "Invite links. The token appears only in the create response and in the link fragment (/register#invite=<token>), which is never sent to a server. The list never carries a token. state is active | expired | used_up | revoked | inactive (inactive: registration is closed). One answer (403 invite_invalid) for every kind of bad token.",
+  "_doc": "Invite links. The token appears only in the create response and in the link fragment (/register#invite=<token>), which is never sent to a server. The list never carries a token. state is active | expired | used_up | revoked | inactive (inactive: registration is closed, or a group invite whose creator is no longer a server admin or a group admin of its group). group is null for a plain invite, else {id, name}: a group invite (#313, groups/README.md) adds its user to the group; POST takes an optional groupId and then answers like the group admins' route (joinPath, registerPath, newAccounts instead of path). One answer (403 invite_invalid) for every kind of bad token. Every invite expires: expiresInDays 1-90 (default 7); null is refused with 422 invalid_invite (#321, #325 finding 10). In approval mode (#321, registrations.json) a server admin's invite makes the account at once and a group admin's invite queues the person.",
   "create": {
     "request": {"method": "POST", "path": "/api/admin/invites", "body": {"maxUses": 5, "expiresInDays": 7, "note": "class of 2026"}},
     "status": 201,
     "body": {
-      "invite": {"id": 1, "note": "class of 2026", "maxUses": 5, "uses": 0, "expiresAt": "2026-11-22T12:00:00Z", "createdAt": "2026-11-15T12:00:00Z", "createdBy": {"id": 1, "name": "alice"}, "state": "active"},
+      "invite": {"id": 1, "note": "class of 2026", "maxUses": 5, "uses": 0, "expiresAt": "2026-11-22T12:00:00Z", "createdAt": "2026-11-15T12:00:00Z", "createdBy": {"id": 1, "name": "alice"}, "state": "active", "group": null},
       "token": "tok_example",
       "path": "/register#invite=<token>"
     }
@@ -12,7 +12,7 @@
   "list": {
     "request": {"method": "GET", "path": "/api/admin/invites"},
     "status": 200,
-    "body": {"invites": [{"id": 1, "note": "class of 2026", "maxUses": 5, "uses": 2, "expiresAt": null, "createdAt": "2026-11-15T12:00:00Z", "createdBy": {"id": 1, "name": "alice"}, "state": "active"}]}
+    "body": {"invites": [{"id": 1, "note": "class of 2026", "maxUses": 5, "uses": 2, "expiresAt": "2026-12-15T12:00:00Z", "createdAt": "2026-11-15T12:00:00Z", "createdBy": {"id": 1, "name": "alice"}, "state": "active", "group": null}]}
   },
   "revoke": {
     "request": {"method": "DELETE", "path": "/api/admin/invites/{id}"},

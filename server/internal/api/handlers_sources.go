@@ -9,10 +9,12 @@ import (
 	"strconv"
 	"time"
 
+	"qinqin/internal/intake"
 	"qinqin/internal/library"
 	"qinqin/internal/library/epub"
 	"qinqin/internal/library/sources"
 	"qinqin/internal/library/sources/graded"
+	"qinqin/internal/storage"
 	"qinqin/internal/studyday"
 )
 
@@ -243,6 +245,10 @@ func (s *server) handleGradedCatalogue(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusOK, map[string]any{"texts": graded.Catalogue(language)})
 }
 
+// sourceBookRule is the quota a catalogue import counts towards: a book
+// file in books/<user>/, as an epub or a text import.
+var sourceBookRule = intake.Rule{Quota: storage.CatBooks}
+
 // handleImportSource serves POST /api/library/sources/{source}/import
 // with the body {"sourceId": string, "workspaceId": number}: the work is
 // stored in the library of that workspace of the caller (404 when it is
@@ -285,6 +291,11 @@ func (s *server) handleImportSource(w http.ResponseWriter, r *http.Request) {
 	// before anything is downloaded.
 	if !sourceServes(src.ID(), wsLang) {
 		writeError(w, http.StatusUnprocessableEntity, "source_language_unavailable", "This source has no books in the workspace language "+wsLang+".")
+		return
+	}
+	// The book counts towards the books quota (#330 review uploads-1): a
+	// user already at the limit is refused before the download.
+	if s.refuseOverQuota(w, r, u.ID, sourceBookRule, 1) {
 		return
 	}
 	if !s.startImport(u.ID) {
@@ -330,6 +341,15 @@ func (s *server) handleImportSource(w http.ResponseWriter, r *http.Request) {
 	}
 	imp.Meta.UserID = u.ID
 	imp.Meta.WorkspaceID = in.WorkspaceID
+	// The stored chapters must fit what is left of the quota.
+	stored, err := json.Marshal(imp.Chapters)
+	if err != nil {
+		writeInternal(w, r)
+		return
+	}
+	if s.refuseOverQuota(w, r, u.ID, sourceBookRule, int64(len(stored))) {
+		return
+	}
 	// Create refuses a work whose language is not the workspace's.
 	book, err := store.Create(ctx, imp.Meta, imp.Chapters)
 	if err != nil {

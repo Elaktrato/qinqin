@@ -8,6 +8,7 @@
 	import { Button } from '$lib/ui';
 	import type { ComponentPack, Dictionary, FrequencyPack, LemmaPack, Scheme, StrokePack } from '$lib/api/types';
 	import { getComponentPacks, getLemmaPacks } from '$lib/api/components';
+	import { getOriginPacks, type OriginPack } from '$lib/api/origins';
 	import { getStrokePacks } from '$lib/api/packages';
 	import { imagePacks, type ImagePackInfo } from '$lib/api/images';
 	import { imagesSection } from '$lib/sources/imagesSection';
@@ -24,6 +25,7 @@
 	import {
 		componentsSection,
 		lemmaSection,
+		originsSection,
 		creditView,
 		fontsSection,
 		packTable,
@@ -146,6 +148,21 @@
 		}
 	}
 
+	// The Character origins section (#230) exists only while an origins pack is installed.
+	let originPacks = $state<OriginPack[]>([]);
+	let originsError = $state('');
+	const origins = $derived(originsSection(originPacks, originsError));
+
+	async function loadOrigins(): Promise<void> {
+		originsError = '';
+		try {
+			originPacks = await getOriginPacks();
+		} catch (err) {
+			originPacks = [];
+			originsError = message(err, t('sources.error.origins'));
+		}
+	}
+
 	// The Stroke data section exists only while a stroke pack is installed.
 	let strokePacks = $state<StrokePack[]>([]);
 	let strokesError = $state('');
@@ -256,6 +273,7 @@
 		loadAudio();
 		loadSchemes();
 		loadComponents();
+		loadOrigins();
 		loadLemma();
 		loadStrokes();
 		loadImages();
@@ -538,6 +556,48 @@
 		</section>
 	{/if}
 
+	{#if origins.show}
+		<section>
+			<h2 id="sources-origins">{t('sources.origins.title')}</h2>
+			{#if originsError}
+				<p class="error" role="alert">{originsError}</p>
+				<Button onclick={loadOrigins}>{t('sources.retry')}</Button>
+			{:else}
+				<!-- svelte-ignore a11y_no_noninteractive_tabindex (a scrollable region is keyboard reachable, WCAG 2.1.1) -->
+				<div class="ui-table-scroll" tabindex="0" role="region" aria-labelledby="sources-origins">
+					<table class="ui-table" aria-labelledby="sources-origins">
+						<thead>
+							<tr>
+								<th scope="col">{t('sources.col.name')}</th>
+								{@render noteHeader(origins.table)}
+								<th scope="col">{t('sources.col.language')}</th>
+								<th scope="col">{t('sources.col.version')}</th>
+								<th scope="col">{t('sources.license')}</th>
+								<th scope="col">{t('sources.attribution')}</th>
+							</tr>
+						</thead>
+						<tbody>
+							{#each origins.table.rows as row (row.key)}
+								<tr>
+									<th scope="row" class="name">{@render cell(row.name, row.language)}</th>
+									{@render noteCell(origins.table, row.noteId, row.name)}
+									<td title={row.language}>{languageLabel(row.language)}</td>
+									<td>{row.version}</td>
+									<td>{@render cell(row.license, row.language)}</td>
+									<td>{@render cell(row.attribution, row.language)}</td>
+								</tr>
+							{/each}
+						</tbody>
+					</table>
+				</div>
+				{@render notes(origins.table)}
+			{/if}
+			<p class="notice">
+				{t('sources.origins.notice')}
+			</p>
+		</section>
+	{/if}
+
 	{#if lemmaRules.show}
 		<section>
 			<h2 id="sources-lemma">{t('sources.lemma.title')}</h2>
@@ -774,6 +834,7 @@
 			<p class="notice">
 				{t('sources.fonts.notice')}
 			</p>
+			{#if fonts.latinPacks}<p class="notice">{t('sources.fonts.readingNotice')}</p>{/if}
 		</section>
 	{/if}
 
@@ -825,6 +886,8 @@
 			<p class="notice">
 				<Msg key="sources.audio.notice">{#snippet code(text: string)}<code>{text}</code>{/snippet}</Msg>
 			</p>
+			<!-- AI voices (#301) are marked as AI, as AI-written text is. -->
+			<p class="notice">{t('sources.audio.aiVoice')}</p>
 		</section>
 	{:else if audioError}
 		<p class="error" role="alert">{audioError}</p>
@@ -1097,7 +1160,10 @@
 	}
 
 	.licence-text pre {
-		white-space: pre-wrap;
+		box-sizing: border-box;
+		max-width: 100%;
+		/* break-spaces: a run of spaces may wrap too, also with the widest word spacing (#234). */
+		white-space: break-spaces;
 		overflow-wrap: anywhere;
 		font-size: 0.8rem;
 	}

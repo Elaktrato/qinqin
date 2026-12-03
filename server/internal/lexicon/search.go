@@ -85,7 +85,7 @@ func (s Store) Search(ctx context.Context, q SearchQuery) ([]SearchHit, error) {
 		order  []int64
 		source = map[int64]string{}
 	)
-	for _, t := range searchTiers(q, text, pack.LocalCondition(ctx, "d")) {
+	for _, t := range searchTiers(q, text, pack.LocalCondition(ctx, "d"), pack.LocalEntryCondition(ctx, "e")) {
 		if len(order) >= limit {
 			break
 		}
@@ -139,12 +139,11 @@ type searchTier struct {
 // of the language (see byFormQuery). The gloss tier is a substring match
 // and so a scan; it walks the language's entries and their senses by
 // index.
-func searchTiers(q SearchQuery, text, local string) []searchTier {
+func searchTiers(q SearchQuery, text, local, localEntry string) []searchTier {
 	filter, base := candidateFilter(q)
-	if local != "" {
-		// A caller who may not see local packs finds no headword one made.
-		filter += ` AND e.ext_key NOT LIKE '` + LocalKeyPrefix + `%'`
-	}
+	// A caller finds no headword of a local pack they may not see (#299,
+	// #318: pack.LocalEntryCondition).
+	filter += localEntry
 	with := func(args ...any) []any {
 		return append(slices.Clone(args), base...)
 	}

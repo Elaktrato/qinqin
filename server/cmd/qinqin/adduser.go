@@ -11,6 +11,7 @@ import (
 	"strings"
 
 	"qinqin/internal/auth"
+	"qinqin/internal/defaults"
 )
 
 // adduserCmd runs `qinqin adduser --data <dir> --username <name>
@@ -43,15 +44,19 @@ func adduserCmd(args []string, stdin io.Reader, stderr io.Writer) error {
 		return errors.New("adduser: password must not be empty")
 	}
 
-	if err := auth.CheckPassword(*username, password); err != nil {
-		return fmt.Errorf("adduser: %s", auth.PolicyReason(err))
-	}
 	registerLanguages()
 	sqlDB, err := openData(*data)
 	if err != nil {
 		return err
 	}
 	defer sqlDB.Close()
+	common, err := auth.CommonPasswordsFromEnv(os.Getenv)
+	if err != nil {
+		return fmt.Errorf("adduser: %w", err)
+	}
+	if err := auth.CheckNewPassword(context.Background(), sqlDB, common, *username, password); err != nil {
+		return fmt.Errorf("adduser: %s", reasonOr(err))
+	}
 	if err := auth.CheckNewUsername(context.Background(), sqlDB, *username); err != nil {
 		if errors.Is(err, auth.ErrUsernameTaken) {
 			return fmt.Errorf("adduser: username %q is taken", *username)
@@ -64,6 +69,10 @@ func adduserCmd(args []string, stdin io.Reader, stderr io.Writer) error {
 	}
 	if err != nil {
 		return err
+	}
+	// The defaults for new accounts (#314); the account stands either way.
+	if err := (&defaults.Store{DB: sqlDB}).ApplyNewAccount(context.Background(), u.ID); err != nil {
+		fmt.Fprintf(stderr, "adduser: the default settings were not applied: %v\n", err)
 	}
 	fmt.Fprintf(stderr, "created user %s (id %d, admin %t)\n", u.Username, u.ID, u.Admin)
 	return nil

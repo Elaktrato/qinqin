@@ -15,13 +15,18 @@
 		revokeUserSessions,
 		type AdminUserDto
 	} from '$lib/api/adminUsers';
-	import { passwordHint } from '$lib/account/passwordRules';
+	import { DEFAULT_POLICY, type PasswordPolicy } from '$lib/account/passwordRules';
+	import PasswordRules from '$lib/account/PasswordRules.svelte';
 	import { removeUserAvatar } from '$lib/api/avatar';
 	import Avatar from '$lib/frame/Avatar.svelte';
 	import DeleteUserDialog from './DeleteUserDialog.svelte';
 	import ResetMfaDialog from './ResetMfaDialog.svelte';
+	import UserGroupsDialog from './UserGroupsDialog.svelte';
 	import { resetNotice, type MfaFactors } from './mfaResetView';
 	import ReauthFields from './ReauthFields.svelte';
+	import BulkActionsDialog from './BulkActionsDialog.svelte';
+	import { doneText } from './bulkView';
+	import type { BulkResult } from '$lib/api/adminUsers';
 	import { reauthBody, reauthError, reauthFocus, reauthNeedsCode, reauthReady, type Reauth } from './reauth';
 	import { actionNeedsReauth, generateTempPassword, userRows, type UserActionId } from './usersView';
 	import { Button, Chip, Field, IconButton, Panel, Section } from '$lib/ui';
@@ -34,6 +39,7 @@
 	let notice = $state('');
 	let busy = $state(false);
 	let emailPolicy = $state<AuthOptions['emailPolicy']>('off');
+	let policy = $state<PasswordPolicy>(DEFAULT_POLICY);
 
 	let username = $state('');
 	let password = $state('');
@@ -45,6 +51,8 @@
 	let resetLink = $state<{ username: string; url: string; expiresAt: string } | null>(null);
 	let copied = $state(false);
 	let deleting = $state<{ id: number; username: string } | null>(null);
+	// The user's groups (#313): which they are in, add to one, remove from one.
+	let groupsOf = $state<{ id: number; username: string } | null>(null);
 	let resettingMfa = $state<{ id: number; username: string; mfa: MfaFactors } | null>(null);
 	// An action waiting for the acting administrator's own password.
 	let askPassword = $state<{ id: number; username: string; action: UserActionId } | null>(null);
@@ -53,16 +61,39 @@
 	let confirmPictureFirst = $state<HTMLElement>();
 	let ownPassword = $state('');
 	let ownCode = $state('');
+	let ownPasskey = $state('');
 	// Creating an administrator re-authenticates too.
 	let createPassword = $state('');
 	let createCode = $state('');
+	let createPasskey = $state('');
 	// The server asked for a code although "me" says no authenticator (a stale copy).
 	let sawCodeInvalid = $state(false);
-	const needsCode = $derived(reauthNeedsCode(app.auth.user?.mfa?.totp, sawCodeInvalid));
+	const needsCode = $derived(reauthNeedsCode(app.auth.user?.mfa, sawCodeInvalid));
 	let askFields = $state<ReturnType<typeof ReauthFields> | null>(null);
 	let createFields = $state<ReturnType<typeof ReauthFields> | null>(null);
 
 	const rows = $derived(userRows(users, app.auth.user?.id ?? 0, new Date()));
+
+	// The selection for a bulk action (#316): ids of listed people.
+	let selected = $state<number[]>([]);
+	let bulkOpen = $state(false);
+	let bulkOpener = $state<HTMLElement>();
+	const allSelected = $derived(rows.length > 0 && rows.every((r) => selected.includes(r.id)));
+
+	function toggle(id: number, on: boolean): void {
+		selected = on ? [...new Set([...selected, id])] : selected.filter((s) => s !== id);
+	}
+
+	async function closeBulk(result: BulkResult | null): Promise<void> {
+		bulkOpen = false;
+		if (result) {
+			notice = doneText(result);
+			selected = [];
+			await load();
+		}
+		await tick();
+		bulkOpener?.focus();
+	}
 
 	const message = errorText;
 	const emailRequired = $derived(emailPolicy === 'required');
@@ -70,7 +101,9 @@
 	/** A re-authentication refusal: fixed sentence, clear and focus the field to fix. True if it was one. */
 	async function reauthRefused(err: unknown, which: 'ask' | 'create'): Promise<boolean> {
 		const kind = apiErrorBody(err)?.error;
-		if (!kind || !['wrong_password', 'password_required', 'code_invalid', 'rate_limited', 'busy'].includes(kind)) return false;
+		if (which === 'ask') ownPasskey = '';
+		else createPasskey = ''; // a confirmation is spent by the attempt
+		if (!kind || !['wrong_password', 'password_required', 'code_invalid', 'rate_limited', 'busy', 'confirmation_invalid'].includes(kind)) return false;
 		error = reauthError(kind);
 		if (kind === 'code_invalid') sawCodeInvalid = true;
 		const f = reauthFocus(kind);
@@ -89,6 +122,7 @@
 	async function load(): Promise<void> {
 		try {
 			users = await listUsers();
+			selected = selected.filter((id) => users.some((u) => u.id === id));
 			error = '';
 		} catch (err) {
 			error = message(err, t('admin.users.error.load'));
@@ -100,7 +134,7 @@
 	onMount(() => {
 		void load();
 		getAuthOptions().then(
-			(o) => (emailPolicy = o.emailPolicy),
+			(o) => ((emailPolicy = o.emailPolicy), (policy = o.passwordPolicy ?? DEFAULT_POLICY)),
 			() => undefined
 		);
 	});
@@ -108,7 +142,7 @@
 	async function create(event: SubmitEvent): Promise<void> {
 		event.preventDefault();
 		if (busy) return;
-		if (makeAdmin && !reauthReady(createPassword, needsCode, createCode)) return;
+		if (makeAdmin && !reauthReady(createPassword, needsCode, createCode, createPasskey)) return;
 		busy = true;
 		error = createNote = '';
 		let refused: unknown = null;
@@ -118,10 +152,10 @@
 				password,
 				...(emailPolicy !== 'off' && email.trim() ? { email: email.trim() } : {}),
 				admin: makeAdmin,
-				...(makeAdmin ? reauthBody(createPassword, needsCode, createCode) : {})
+				...(makeAdmin ? reauthBody(createPassword, needsCode, createCode, createPasskey) : {})
 			});
 			createNote = t('admin.users.created', { name: created.username });
-			username = password = email = createPassword = createCode = '';
+			username = password = email = createPassword = createCode = createPasskey = '';
 			makeAdmin = false;
 			await load();
 		} catch (err) {
@@ -139,8 +173,12 @@
 			deleting = { id: row.id, username: row.username };
 			return;
 		}
+		if (id === 'groups') {
+			groupsOf = { id: row.id, username: row.username };
+			return;
+		}
 		if (id === 'resetMfa') {
-			const mfa = users.find((u) => u.id === row.id)?.mfa ?? { totp: false, email: false };
+			const mfa = users.find((u) => u.id === row.id)?.mfa ?? { totp: false, email: false, passkeys: 0 };
 			error = notice = '';
 			resettingMfa = { id: row.id, username: row.username, mfa };
 			return;
@@ -156,7 +194,7 @@
 		const target = users.find((u) => u.id === row.id);
 		if (actionNeedsReauth(id, { admin: !!target?.admin, self: row.id === app.auth.user?.id }) && !reauth) {
 			askPassword = { id: row.id, username: row.username, action: id };
-			ownPassword = ownCode = '';
+			ownPassword = ownCode = ownPasskey = '';
 			error = '';
 			await tick();
 			askFields?.focusField('password');
@@ -205,7 +243,7 @@
 			}
 			if (reauth) {
 				askPassword = null;
-				ownPassword = ownCode = '';
+				ownPassword = ownCode = ownPasskey = '';
 			}
 			await load();
 		} catch (err) {
@@ -269,18 +307,18 @@
 			onsubmit={(event) => {
 				event.preventDefault();
 				const a = askPassword;
-				if (a && reauthReady(ownPassword, needsCode, ownCode))
-					void run({ id: a.id, username: a.username }, a.action, reauthBody(ownPassword, needsCode, ownCode));
+				if (a && reauthReady(ownPassword, needsCode, ownCode, ownPasskey))
+					void run({ id: a.id, username: a.username }, a.action, reauthBody(ownPassword, needsCode, ownCode, ownPasskey));
 			}}
 		>
 			<ReauthFields
 				bind:this={askFields}
 				bind:password={ownPassword}
-				bind:code={ownCode}
+				bind:code={ownCode} bind:passkey={ownPasskey}
 				{needsCode}
 				passwordLabel={t('admin.users.confirm.ownPassword', { name: askPassword.username })}
 			/>
-			<Button type="submit" variant="primary" disabled={busy || !reauthReady(ownPassword, needsCode, ownCode)}
+			<Button type="submit" variant="primary" disabled={busy || !reauthReady(ownPassword, needsCode, ownCode, ownPasskey)}
 				>{t('admin.users.confirm.submit')}</Button
 			>
 			<Button onclick={() => (askPassword = null)}>{t('common.action.cancel')}</Button>
@@ -310,12 +348,27 @@
 		</Panel>
 	{/if}
 
+	{#if loaded && selected.length > 0}
+		<Button bind:element={bulkOpener} tone="danger" disabled={busy} onclick={() => (bulkOpen = true)}
+			>{t('admin.bulk.selected.open', { count: selected.length })}</Button
+		>
+	{/if}
+	{#if bulkOpen}<BulkActionsDialog scope={{ userIds: selected }} onclose={closeBulk} />{/if}
+
 	{#if loaded}
 		<!-- svelte-ignore a11y_no_noninteractive_tabindex (a scrolling region is keyboard reachable, WCAG 2.1.1) -->
 		<div class="ui-table-scroll" tabindex="0" role="region" aria-label={t('admin.users.title')}>
 			<table class="ui-table" aria-label={t('admin.users.title')}>
 				<thead>
 					<tr>
+						<th scope="col" class="pick">
+							<input
+								type="checkbox"
+								aria-label={t('admin.users.selectAll')}
+								checked={allSelected}
+								onchange={(e) => (selected = e.currentTarget.checked ? rows.map((r) => r.id) : [])}
+							/>
+						</th>
 						<th scope="col">{t('admin.users.col.username')}</th>
 						{#if emailPolicy !== 'off'}<th scope="col">{t('admin.users.col.email')}</th>{/if}
 						<th scope="col">{t('admin.users.col.role')}</th>
@@ -327,6 +380,14 @@
 				<tbody>
 					{#each rows as row (row.id)}
 						<tr>
+							<td class="pick">
+								<input
+									type="checkbox"
+									aria-label={t('admin.users.select', { name: row.username })}
+									checked={selected.includes(row.id)}
+									onchange={(e) => toggle(row.id, e.currentTarget.checked)}
+								/>
+							</td>
 							<th scope="row"><span class="who"><Avatar name={row.username} src={row.avatarUrl} />{row.username}</span>{#if row.self} <Chip>{t('admin.users.you')}</Chip>{/if}</th>
 							{#if emailPolicy !== 'off'}<td>{row.email}</td>{/if}
 							<td>{row.role}</td>
@@ -370,7 +431,7 @@
 			/>
 			<Button onclick={() => (password = generateTempPassword())}>{t('admin.users.create.generate')}</Button>
 		</div>
-		<p class="hint" id="admin-user-pw-rules">{passwordHint()}</p>
+		<PasswordRules id="admin-user-pw-rules" {password} {username} {policy} />
 		{#if emailPolicy !== 'off'}
 			<Field
 				label={emailRequired ? t('admin.users.create.email') : t('admin.users.create.emailOptional')}
@@ -385,14 +446,14 @@
 				<ReauthFields
 					bind:this={createFields}
 					bind:password={createPassword}
-					bind:code={createCode}
+					bind:code={createCode} bind:passkey={createPasskey}
 					{needsCode}
 					passwordLabel={t('admin.users.create.ownPassword')}
 				/>
 			</div>
 		{/if}
 		<p class="ok" role="status">{createNote}</p>
-		<Button type="submit" variant="primary" disabled={busy || (makeAdmin && !reauthReady(createPassword, needsCode, createCode))}
+		<Button type="submit" variant="primary" disabled={busy || (makeAdmin && !reauthReady(createPassword, needsCode, createCode, createPasskey))}
 			>{t('admin.users.create.submit')}</Button
 		>
 	</form>
@@ -401,6 +462,10 @@
 
 {#if deleting}
 	<DeleteUserDialog id={deleting.id} username={deleting.username} onclose={closeDelete} />
+{/if}
+
+{#if groupsOf}
+	<UserGroupsDialog id={groupsOf.id} username={groupsOf.username} onclose={() => (groupsOf = null)} />
 {/if}
 
 {#if resettingMfa}
@@ -414,6 +479,11 @@
 {/if}
 
 <style>
+	.pick input {
+		inline-size: 1.25rem;
+		block-size: 1.25rem;
+	}
+
 	.who {
 		display: inline-flex;
 		align-items: center;

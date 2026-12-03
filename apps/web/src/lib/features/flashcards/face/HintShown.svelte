@@ -9,13 +9,22 @@
 	import { useCardHints } from './cardHints.svelte';
 	import { useRomanisation } from '$lib/languages/useRomanisation';
 
-	let { entry }: { entry: Pick<Entry, 'readings' | 'language'> & Partial<Pick<Entry, 'id'>> } = $props();
+	import { studyLang } from '$lib/i18n/lang';
+
+	let { entry }: { entry: Pick<Entry, 'readings' | 'language'> & Partial<Pick<Entry, 'id' | 'written'>> } = $props();
 	const hints = useCardHints();
 	// Hidden romanisation (#284): the reading hint is the readings the learner sees; the hidden ones are the
 	// romanisation hint, the last step, shown only when asked for.
 	const roman = useRomanisation();
 	const shown = $derived(roman.shown(entry.readings));
 	const hidden = $derived(roman.hidden(entry.readings));
+	// The words around {written} in the hint's label ("Written form: {written}", 「表記：{written}」).
+	const MARK = '\u0001';
+	const writtenLabel = $derived.by(() => {
+		const text = t('flashcards.hint.written', { written: MARK });
+		const at = text.indexOf(MARK);
+		return at < 0 ? [`${text} `, ''] : [text.slice(0, at), text.slice(at + MARK.length)];
+	});
 </script>
 
 {#each hints.visible as kind (kind)}
@@ -29,6 +38,14 @@
 			{/each}
 		</ul>
 	{/if}
+	{#if kind === 'written' && entry.written}
+		<!-- The listening card's written form (#135): the word as it is written, asked for as a hint. -->
+		<!-- The label (with the interface's own colon) is read in the interface language; only the word is study text. -->
+		<p class="hint-written" data-hint="written"
+			><span class="visually-hidden">{writtenLabel[0]}</span><span lang={studyLang(entry.language)}>{entry.written}</span
+			><span class="visually-hidden">{writtenLabel[1]}</span></p
+		>
+	{/if}
 	{#if kind === 'romanisation' && hidden.length > 0}
 		<ul class="hint-readings" data-hint="romanisation" aria-label={t('flashcards.card.romanisation')}>
 			{#each hidden as reading, i (`${reading.type}:${i}`)}
@@ -39,6 +56,12 @@
 {/each}
 
 <style>
+	.hint-written {
+		margin: 0;
+		font-family: var(--font-hanzi);
+		font-size: 1.5rem;
+		text-align: center;
+	}
 	.hint-readings {
 		display: flex;
 		flex-wrap: wrap;

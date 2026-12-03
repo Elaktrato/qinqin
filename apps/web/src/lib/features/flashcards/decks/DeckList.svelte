@@ -155,6 +155,10 @@
 </script>
 
 <h1>{t('flashcards.list.title')}</h1>
+<p class="browse-link">
+	<a href={flashcardsHref({ view: 'cards' })}>{t('flashcards.browse.link')}</a> ·
+	<a href={flashcardsHref({ view: 'shared' })}>{t('flashcards.shared.link')}</a>
+</p>
 
 {#if store.status === 'loading'}
 	<p role="status">{t('flashcards.list.loading')}</p>
@@ -206,6 +210,9 @@
 					{:else}
 						<span>{t('flashcards.list.due', { count: deck.numbers.due })}</span>
 						<span>{t('flashcards.list.new', { count: deck.numbers.fresh })}</span>
+						{#if deck.numbers.suspended > 0}
+							<span>{t('flashcards.deck.suspendedCount', { count: deck.numbers.suspended })}</span>
+						{/if}
 						{#if store.data !== null && limitsLeftToday !== null}
 							{@const left = deckLeftText(limitsLeftToday(deck.id, store.data, deck.kinds))}
 							{#if left !== null}<span class="left">{left}</span>{/if}
@@ -363,6 +370,8 @@
 
 	.actions {
 		display: flex;
+		/* A long label (German) at the largest reading settings (#234) moves the next button to a new line. */
+		flex-wrap: wrap;
 		gap: var(--space-2);
 		align-items: center;
 		margin-top: var(--space-2);

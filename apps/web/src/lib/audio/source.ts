@@ -30,8 +30,11 @@ export function readyClipUrl(clips: ClipCache, clipUrl: string): string | null {
 	return clips.slots.get(clipUrl)?.url ?? null;
 }
 
-/** clipObjectUrl returns a playable object URL for a clip URL, fetching it once. */
-export function clipObjectUrl(clips: ClipCache, clipUrl: string): Promise<string> {
+/**
+ * clipObjectUrl returns a playable object URL for a clip URL, fetching it once. `load` fetches the audio (default:
+ * GET the URL with the bearer token); AI voices (#301) pass their own, keyed by a name of their own.
+ */
+export function clipObjectUrl(clips: ClipCache, clipUrl: string, load: () => Promise<Blob> = () => apiBlob(clipUrl)): Promise<string> {
 	const cache = clips.slots;
 	const hit = cache.get(clipUrl);
 	if (hit) {
@@ -41,7 +44,7 @@ export function clipObjectUrl(clips: ClipCache, clipUrl: string): Promise<string
 		return hit.promise;
 	}
 	const slot: Slot = {
-		promise: apiBlob(clipUrl).then((blob) => {
+		promise: load().then((blob) => {
 			slot.url = URL.createObjectURL(blob);
 			trim(cache);
 			return slot.url;

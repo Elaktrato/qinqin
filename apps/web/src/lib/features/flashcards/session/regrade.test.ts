@@ -4,10 +4,13 @@ import type { FlowItem } from './cardFlow';
 import {
 	BACK_LIMIT,
 	backFrom,
+	dropUpcoming,
 	pushStep,
 	regradeAction,
 	regradeQueue,
 	replaceSessionReview,
+	suspendInQueue,
+	unsuspendInQueue,
 	type GradedStep
 } from './regrade';
 import { MAX_RESHOWS, requeueAfterGrade } from './requeue';
@@ -171,5 +174,57 @@ describe('replaceSessionReview', () => {
 		const next = review('d', 3);
 		expect(replaceSessionReview(list, 'b', next).map((r) => r.id)).toEqual(['a', 'd', 'c']);
 		expect(list.map((r) => r.id)).toEqual(['a', 'b', 'c']);
+	});
+});
+
+describe('suspending from a session (#302)', () => {
+	it('takes the current card and its pending re-shows out; the next card moves up', () => {
+		const queue = [item('a'), item('b'), item('c'), item('b', { reshow: 1 }), item('d')];
+		const next = suspendInQueue(queue, 1);
+		expect(ids(next)).toEqual(['a', 'c', 'd']);
+		expect(ids(queue)).toEqual(['a', 'b', 'c', 'b*1', 'd']);
+	});
+
+	it('keeps an earlier showing of the card that was already answered', () => {
+		const queue = [item('b'), item('a'), item('b', { reshow: 1 }), item('c')];
+		expect(ids(suspendInQueue(queue, 2))).toEqual(['b', 'a', 'c']);
+	});
+
+	it('leaves the queue alone past its end', () => {
+		const queue = many(2);
+		expect(suspendInQueue(queue, 2)).toBe(queue);
+	});
+
+	it('unsuspending queues the card right after the current card', () => {
+		const queue = [item('a'), item('c'), item('d')];
+		expect(ids(unsuspendInQueue(queue, 1, item('b')))).toEqual(['a', 'c', 'b', 'd']);
+	});
+
+	it('on the summary the unsuspended card is appended and becomes current', () => {
+		const queue = [item('a'), item('c')];
+		const next = unsuspendInQueue(queue, 2, item('b'));
+		expect(ids(next)).toEqual(['a', 'c', 'b']);
+		expect(next[2].cardId).toBe('b');
+	});
+
+	it('a suspended step has no grade to change', () => {
+		const queue = many(3);
+		const suspended: GradedStep = { ...step(1, queue, 3), grade: null, suspended: true, review: null };
+		expect(regradeAction(suspended, 1)).toBe('none');
+		expect(regradeAction(suspended, 4)).toBe('none');
+	});
+});
+
+describe('a leech suspended at its answer (#66)', () => {
+	it('takes the card\'s showings at or after the frontier out; earlier ones stay', () => {
+		const queue = [item('b'), item('a'), item('c'), item('b', { reshow: 1 }), item('d')];
+		const next = dropUpcoming(queue, 2, 'b');
+		expect(ids(next)).toEqual(['b', 'a', 'c', 'd']);
+		expect(ids(queue)).toEqual(['b', 'a', 'c', 'b*1', 'd']);
+	});
+
+	it('hands the same queue back when the card is not ahead', () => {
+		const queue = [item('b'), item('a'), item('c')];
+		expect(dropUpcoming(queue, 1, 'b')).toBe(queue);
 	});
 });

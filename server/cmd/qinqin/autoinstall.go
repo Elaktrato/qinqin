@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"os"
 
+	"qinqin/internal/fonts"
 	"qinqin/internal/lemmapack"
 	"qinqin/internal/pack"
 	"qinqin/internal/packs"
@@ -49,6 +50,60 @@ func autoInstallStrokes(ctx context.Context, sqlDB *sql.DB, roots []string, logf
 		}
 	}
 	return nil
+}
+
+// autoInstallReadingFonts installs the bundled Latin reading font packs
+// (#234: Atkinson Hyperlegible, OpenDyslexic) at serve start, so an upgraded
+// server offers the reading fonts without a re-seed. A font pack in the roots
+// whose every face is a Latin reading face (legible, dyslexic) is imported
+// when font_packs has no row of its id; an installed one is left alone (a
+// re-seed updates it) and an administrator's uninstall keeps its row, so it
+// stays uninstalled. CJK font packs in a root are the administrator's to
+// install. One log line per installed pack; a pack that fails is returned as
+// an error after the others ran.
+func autoInstallReadingFonts(ctx context.Context, sqlDB *sql.DB, storeDir string, roots []string, logf func(string, ...any)) error {
+	var errs []error
+	for _, root := range roots {
+		if info, err := os.Stat(root); err != nil || !info.IsDir() {
+			continue
+		}
+		found, err := findPacksIn(root)
+		if err != nil {
+			errs = append(errs, fmt.Errorf("reading fonts: %w", err))
+			continue
+		}
+		for _, p := range found {
+			if p.pack.Type != pack.TypeFont {
+				continue
+			}
+			faces, err := fonts.CheckPack(p.pack)
+			if err != nil || !allLatin(faces) {
+				continue // a CJK pack, or a broken one: `qinqin seed` reports it
+			}
+			if known, err := fonts.Known(ctx, sqlDB, p.pack.ID); err != nil || known {
+				if err != nil {
+					errs = append(errs, err)
+				}
+				continue
+			}
+			line, err := packs.Import(ctx, sqlDB, p.pack, packs.WithFontStore(storeDir))
+			if err != nil {
+				errs = append(errs, fmt.Errorf("reading fonts: installing %s (%s): %w", p.pack.ID, p.dir, err))
+				continue
+			}
+			logf("fonts: installed the bundled reading font %s from %s (%s)", p.pack.ID, p.dir, line)
+		}
+	}
+	return errors.Join(errs...)
+}
+
+func allLatin(faces []fonts.Face) bool {
+	for _, f := range faces {
+		if !fonts.IsLatinFace(f.Face) {
+			return false
+		}
+	}
+	return len(faces) > 0
 }
 
 // syncBundledLemmaPacks keeps the bundled lemma-rules packs (#176) in step

@@ -8,7 +8,7 @@ export function companionNote(): string {
 	return t('study.offline.companion');
 }
 
-export const COMPANION_KINDS: readonly StudyCardKind[] = ['sentence', 'writing', 'tone', 'reverse', 'cloze'];
+export const COMPANION_KINDS: readonly StudyCardKind[] = ['sentence', 'writing', 'tone', 'reverse', 'cloze', 'listening', 'dictation'];
 
 /**
  * plansOffline: a session started now plans offline (real cards only, no companions): the device is offline or the

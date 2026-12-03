@@ -1,7 +1,7 @@
 {
  "version": 1,
  "rule": "sync/unreadable-rows",
- "_doc": "Reading rows (README): one page of the web's study collections for workspace 7 whose envelope is valid and which holds, per typed family, a readable row and an unreadable one (malformed, or written by a newer client), plus an unreadable keyed row (rows). A reader decodes the envelope, decodes each row with its collection's decoder (typed rows: study/rows.json, strict), skips and counts every unreadable row and loads the rest. It never rewrites or deletes a row it could not read: a write to a protected identity (an unreadable typed row whose identity member is still readable: id, deckId, the workspace limits row '', the fsrsActive row '') is refused, and a new card never takes a protected id. A tombstone (deletedAt set) that does not decode is protected but not counted: there is nothing to show. A row of another workspace is neither counted nor protected. Keyed rows are protected by key (rows:<key>) when the row shape or the keyed payload (goals/, known marks, vacations) does not decode. rows[collection][i]._why says why a row is (un)readable; the page is rows with _why dropped. Decoded by apps/web/src/lib/studycore/unreadable.contract.test.ts (the study load) and server/internal/study/rows/unreadable_contract_test.go (typed rows decode exactly when readable).",
+ "_doc": "Reading rows (README): one page of the web's study collections for workspace 7 whose envelope is valid and which holds, per typed family, a readable row and an unreadable one (malformed, or written by a newer client), plus an unreadable keyed row (rows). A reader decodes the envelope, decodes each row with its collection's decoder (typed rows: study/rows.json, strict), skips and counts every unreadable row and loads the rest. It never rewrites or deletes a row it could not read: a write to a protected identity (an unreadable typed row whose identity member is still readable: id, deckId, the workspace limits row '', the fsrsActive row '') is refused, and a new card never takes a protected id. A card of a foreign kind (a kind token this version does not know, contract 61; _why starts with \"foreign kind\") is decoded by the server and, by a client that does not study the kind, protected but neither counted nor loaded (expect.foreign). A vocab card or deck settings naming a foreign kind in skipKinds or cardTypes are readable; the foreign tokens are kept for the write back (expect.kept). A tombstone (deletedAt set) that does not decode is protected but not counted: there is nothing to show. A row of another workspace is neither counted nor protected. Keyed rows are protected by key (rows:<key>) when the row shape or the keyed payload (goals/, known marks, vacations) does not decode. rows[collection][i]._why says why a row is (un)readable; the page is rows with _why dropped. Decoded by apps/web/src/lib/studycore/unreadable.contract.test.ts (the study load) and server/internal/study/rows/unreadable_contract_test.go (typed rows decode exactly when readable).",
  "requested": [
   "rows",
   "cards",
@@ -103,11 +103,36 @@
     }
    },
    {
-    "_why": "newer client: a card kind this version does not know",
+    "_why": "readable",
     "row": {
      "workspaceId": 7,
-     "id": "c-listening-1202",
-     "kind": "listening",
+     "id": "c-vocab-1206",
+     "kind": "vocab",
+     "entryId": 1206,
+     "written": null,
+     "entryKind": null,
+     "sentenceId": null,
+     "skipKinds": [
+      "tone",
+      "listening",
+      "flash"
+     ],
+     "deckIds": [
+      "general"
+     ],
+     "createdAt": "2026-11-10T08:00:00Z",
+     "extra": {},
+     "version": 3,
+     "updatedAt": "2026-11-12T10:00:00Z",
+     "deletedAt": null
+    }
+   },
+   {
+    "_why": "foreign kind: a newer client's card kind this version does not study (contract 61): the server reads it; a client skips it quietly, protects it and does not count it",
+    "row": {
+     "workspaceId": 7,
+     "id": "c-flash-1202",
+     "kind": "flash",
      "entryId": 1202,
      "written": null,
      "entryKind": null,
@@ -167,11 +192,11 @@
     }
    },
    {
-    "_why": "a tombstone of a newer client's card: protected, not counted (nothing to show)",
+    "_why": "foreign kind, a tombstone: protected, not counted",
     "row": {
      "workspaceId": 7,
-     "id": "c-listening-1205",
-     "kind": "listening",
+     "id": "c-flash-1205",
+     "kind": "flash",
      "entryId": 1205,
      "written": null,
      "entryKind": null,
@@ -188,11 +213,11 @@
     }
    },
    {
-    "_why": "another workspace's unreadable row: neither counted nor protected here",
+    "_why": "foreign kind: a newer client's card kind this version does not study (contract 61): the server reads it; a client skips it quietly, protects it and does not count it",
     "row": {
      "workspaceId": 9,
-     "id": "c-listening-1206",
-     "kind": "listening",
+     "id": "c-flash-1206",
+     "kind": "flash",
      "entryId": 1206,
      "written": null,
      "entryKind": null,
@@ -249,6 +274,23 @@
      "workspaceId": 7,
      "deckId": "general",
      "cardTypes": [],
+     "newOrder": null,
+     "extra": {},
+     "version": 3,
+     "updatedAt": "2026-11-12T10:00:00Z",
+     "deletedAt": null
+    }
+   },
+   {
+    "_why": "readable",
+    "row": {
+     "workspaceId": 7,
+     "deckId": "01JDECK0000000000000000003",
+     "cardTypes": [
+      "reverse",
+      "listening",
+      "flash"
+     ],
      "newOrder": null,
      "extra": {},
      "version": 3,
@@ -406,13 +448,15 @@
     "known:1201"
    ],
    "cards": [
-    "c-vocab-1201"
+    "c-vocab-1201",
+    "c-vocab-1206"
    ],
    "decks": [
     "01JDECK0000000000000000001"
    ],
    "deckSettings": [
-    "general"
+    "general",
+    "01JDECK0000000000000000003"
    ],
    "limits": [
     "general"
@@ -424,7 +468,7 @@
   },
   "unreadable": {
    "rows": 2,
-   "cards": 3,
+   "cards": 2,
    "decks": 1,
    "deckSettings": 1,
    "limits": 1,
@@ -433,9 +477,9 @@
   },
   "protected": {
    "cards": [
-    "c-listening-1202",
+    "c-flash-1202",
     "c-vocab-1203",
-    "c-listening-1205"
+    "c-flash-1205"
    ],
    "decks": [
     "01JDECK0000000000000000002"
@@ -456,6 +500,23 @@
     "known:1202",
     "goals:workspace"
    ]
+  },
+  "foreign": {
+   "cards": [
+    "c-flash-1202"
+   ]
+  },
+  "kept": {
+   "cards": {
+    "c-vocab-1206": [
+     "flash"
+    ]
+   },
+   "deckSettings": {
+    "01JDECK0000000000000000003": [
+     "flash"
+    ]
+   }
   }
  }
 }

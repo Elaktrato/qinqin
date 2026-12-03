@@ -1,8 +1,12 @@
 package api
 
 import (
+	"bytes"
+	"log"
 	"net/http"
+	"net/http/httptest"
 	"net/netip"
+	"os"
 	"strings"
 	"testing"
 )
@@ -111,5 +115,43 @@ func TestParseTrustedProxiesMapped(t *testing.T) {
 	}
 	if _, err := ParseTrustedProxies("::ffff:0.0.0.0/80"); err == nil || !strings.Contains(err.Error(), "::ffff:0.0.0.0/80") {
 		t.Fatalf("a prefix shorter than the mapped range must be rejected naming the item: %v", err)
+	}
+}
+
+// #330 review (shared infra/accounts): "private" names the private networks
+// explicitly, so an administrator behind a proxy on a Docker or LAN network
+// can trust them when the compose file's default trusts nothing.
+func TestParseTrustedProxiesPrivateKeyword(t *testing.T) {
+	p, err := ParseTrustedProxies(" Private ")
+	if err != nil || len(p) != len(DefaultTrustedProxies) {
+		t.Fatalf("private: %v %v", p, err)
+	}
+	p, err = ParseTrustedProxies("private,203.0.113.5")
+	if err != nil || len(p) != len(DefaultTrustedProxies)+1 {
+		t.Fatalf("private plus an address: %v %v", p, err)
+	}
+}
+
+// With no trusted proxy, a forwarded header from a private-network peer (a
+// reverse proxy the administrator has not listed yet) is ignored, and the
+// server says once how to trust it.
+func TestUntrustedForwardedHeaderFromAPrivatePeerIsHintedOnce(t *testing.T) {
+	var buf bytes.Buffer
+	log.SetOutput(&buf)
+	t.Cleanup(func() { log.SetOutput(os.Stderr) })
+	s := &server{trusted: []netip.Prefix{}}
+	r := httptest.NewRequest("GET", "/", nil)
+	r.RemoteAddr = "172.18.0.2:4000"
+	r.Header.Set("X-Forwarded-For", "203.0.113.9")
+	for i := 0; i < 3; i++ {
+		if got := s.clientIP(r); got != netip.MustParseAddr("172.18.0.2") {
+			t.Fatalf("clientIP = %v, want the peer", got)
+		}
+	}
+	if n := strings.Count(buf.String(), "QINQIN_TRUSTED_PROXIES"); n != 1 {
+		t.Errorf("hint logged %d times, want once: %q", n, buf.String())
+	}
+	if strings.Contains(buf.String(), "172.18") || strings.Contains(buf.String(), "203.0.113") {
+		t.Errorf("the hint names an address: %q", buf.String())
 	}
 }

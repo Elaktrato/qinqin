@@ -3,13 +3,15 @@
 // change, and what the live preview paints.
 
 import type { ListedTheme } from '$lib/api/themes';
-import type { Appearance, AppearanceChange, Slot } from '$lib/theme/appearance';
+import { PLAIN_MEMBERS, type Appearance, type AppearanceChange, type Slot } from '$lib/theme/appearance';
 import { accentChoices } from '$lib/theme/derive';
 import type { Theme } from '$lib/theme/types';
 
 export interface ThemeGroup {
-	/** The family name ("" for a theme without one). */
+	/** The family name ("" for a theme without one; "" for your themes too). */
 	family: string;
+	/** Your themes (#311): one group of their own, whatever family they name. */
+	own?: true;
 	themes: ListedTheme[];
 }
 
@@ -22,9 +24,10 @@ export function slotThemeGroups(themes: readonly ListedTheme[], slot: Slot, chos
 	const groups: ThemeGroup[] = [];
 	for (const theme of themes) {
 		if (theme.scheme !== slot && theme.id !== chosen) continue;
-		const group = groups.find((g) => g.family === theme.family);
+		const own = theme.own === true;
+		const group = groups.find((g) => (own ? g.own === true : g.own !== true && g.family === theme.family));
 		if (group) group.themes.push(theme);
-		else groups.push({ family: theme.family, themes: [theme] });
+		else groups.push(own ? { family: '', own: true, themes: [theme] } : { family: theme.family, themes: [theme] });
 	}
 	return groups;
 }
@@ -55,14 +58,12 @@ export function changeFrom(a: Appearance, saved?: Appearance): AppearanceChange 
 		}
 		return out as AppearanceChange;
 	}
-	return {
-		mode: a.mode,
+	const out: Record<string, unknown> = {
 		light: { theme: a.light.theme, accent: a.light.accent },
-		dark: { theme: a.dark.theme, accent: a.dark.accent },
-		corners: a.corners,
-		spacing: a.spacing,
-		hanziFont: a.hanziFont
+		dark: { theme: a.dark.theme, accent: a.dark.accent }
 	};
+	for (const key of PLAIN_MEMBERS) out[key] = a[key];
+	return out as AppearanceChange;
 }
 
 export function isDirty(draft: Appearance, saved: Appearance): boolean {

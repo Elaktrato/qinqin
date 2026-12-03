@@ -60,7 +60,9 @@ row, or a non-boolean `onAnswer`, reads as `true` (the default is ON).
 ## Saving and deleting
 
 - Save = `PUT /api/rows/note:<id>?workspace=<ws>` with the object above; members of the stored row other
-  than `version`, `entryId`, `text` are kept verbatim (room for attachments later). Last write wins per
+  than `version`, `entryId`, `text` are kept verbatim (room for attachments later). Known optional member: `copiedFrom`
+  (integer), the id of the shared note (`shared-notes/`, #332) the text was copied from; clients link to it when it
+  is still listed and otherwise ignore it. Last write wins per
   key with the client's edit time, like every keyed row.
 - Delete = `DELETE /api/rows/note:<id>?workspace=<ws>`: the server tombstones the row and other devices
   learn it by pull; a later save revives the key.

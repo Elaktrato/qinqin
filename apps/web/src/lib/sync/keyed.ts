@@ -36,13 +36,16 @@ export const ROW_FAMILIES: readonly RowFamily[] = [
 	{ key: 'goals:workspace', prefix: false, scope: 'workspace' },
 	{ key: 'study-setup', prefix: false, scope: 'workspace' },
 	{ key: 'study-plan', prefix: false, scope: 'workspace' },
+	{ key: 'card-filters', prefix: false, scope: 'workspace' },
 	{ key: 'vacation:', prefix: true, scope: 'user-global' },
 	{ key: 'home-layout', prefix: false, scope: 'user-global' },
 	{ key: 'activity-view', prefix: false, scope: 'user-global' },
 	{ key: 'widget-options', prefix: false, scope: 'user-global' },
 	{ key: 'nav-layout', prefix: false, scope: 'user-global' },
 	{ key: 'appearance', prefix: false, scope: 'user-global' },
-	{ key: 'reminders', prefix: false, scope: 'user-global' }
+	{ key: 'reminders', prefix: false, scope: 'user-global' },
+	{ key: 'shortcuts', prefix: false, scope: 'user-global' },
+	{ key: 'leech-policy', prefix: false, scope: 'user-global' }
 ];
 
 /** rowFamilyOf: the family of a key, or null when no family accepts it (keys are 1 to 512 bytes). */

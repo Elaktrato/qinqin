@@ -464,7 +464,8 @@ func position(s string) (chapter, paragraph int, ok bool) {
 func (s Service) bookJobs(language, fp string, userID int64, books []library.Book) []job {
 	var out []job
 	for _, b := range books {
-		if b.Source == graded.SourceID || b.ChapterCount == 0 {
+		// A linked copy of a shared book (#322) has no file of its own to count.
+		if b.Source == graded.SourceID || b.Source == library.SourceShared || b.ChapterCount == 0 {
 			continue
 		}
 		file := s.readTallyFile(userID, b)

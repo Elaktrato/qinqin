@@ -63,7 +63,9 @@ Fixtures:
 ## Routes
 
 - `POST /api/events/batch` `{events: [...]}` → `200 {"accepted": n, "duplicates": m}`. Body at most 4 MiB
-  (`413` beyond); no per-event or per-payload cap. `{"events": []}` is `200 {0, 0}`.
+  (`413` beyond); no per-event or per-payload cap. `{"events": []}` is `200 {0, 0}`. `duplicates` counts ids the
+  caller already stored; an id another user's event holds stores nothing and counts as `accepted`, so the answer
+  never confirms someone else's id (#323; event ids are client-made ULIDs, so this only happens on purpose).
 - `POST /api/sync/push` `events`: the same envelope and the same storage (`events.Append`); its answer and
   errors are pinned in `sync/push-result.json`.
 - `GET /api/events[?since=<RFC 3339>][&workspace=<id>]` → the caller's events with `ts >= since`, all
@@ -152,6 +154,7 @@ alter every stored log and the pull's string comparison — cost: none.
 | `view` | the app | none |
 | `lookup` | nobody | none (legacy; never written since #72) |
 | `review` | flashcards | count (`flashcards`) |
+| `practice` | flashcards (a review-ahead or cram answer, #303, `study/practice.json`) | count (`flashcards`), replaced answers left out |
 | `read` | the reader | measure `seconds` (min 30, max 7200, 300 per point) (`reader`) |
 | `journal` | the journal | distinct `entryId` (`journal`) |
 | `script` | the scripts trainer | count (`scripts`) |
@@ -173,6 +176,7 @@ there are no plugin manifests (#199). The server stores any type; a client write
 | `read` | `{bookId: int > 0, seconds: int ≥ 30}` | one event per flush of the reading timer when it holds ≥ 30 whole seconds (time accrues between activity pings while visible; a gap over 120 s counts 120 s; flushed every 5 minutes of accrued time, on page hide, `pagehide` and leaving the book; under 30 s is kept for the next flush of the same book and workspace and dropped on a book or workspace switch), in the **book's** workspace | count `readSeconds(payload)`: 0 unless `seconds` is a finite number ≥ 30, else `min(seconds, 7200)`; points `min(ceil(seconds/300), 24)`; `bookId` may be **absent** (restore of an unknown book) — the time still counts, book unknown |
 | `journal` | `{entryId: string}` (the journal entry's ULID) | when a save changed the text, at most once per entry per learner day | count distinct `entryId` **strings** per learner day; a non-string `entryId` never counts |
 | `script` | `{system, item, mode, ok}` | one per answer of the writing-system trainer | see `payloads.json` |
+| `practice` | `{cardId, mode, grade, session: "ahead" \| "cram", meta?, replaces?}` | once per first showing of a card in a review-ahead or cram session (not with "count these as real reviews", which writes `review`), in the card's workspace, through the outbox | read an answer only as `study/practice.json` `parse` says; **never replay it** (no schedule, limit, bury or deck number reads it); EXP and the streak per `study/README.md` (Practice sessions) |
 | `drill.<id>` | `{item: string, mode: string, grade: 1..4}` (more members may follow) | once per answered drill question, in the item's workspace, through the outbox | read an answer only as `drills/drills.json` `parse` says; schedules, rounds, EXP and the streak per `drills/README.md` |
 | `notebook` | `{action: "remove", item: string}` or `{action: "clear"}` | when the learner removes an item from the mistake notebook or clears it, in the workspace, through the outbox | read a mark only as `notebook/notebook.json` `parse` says; the notebook per `notebook/README.md` |
 | `grammar` | `{point: "<packId>:<lessonId>", mode: "lesson", score: int, total: int}` | once per finished lesson run, in the lesson's workspace, through the outbox (#277) | read a run only as `grammar/runs.json` `parse` says; count distinct `point` **strings** per learner day for activity; progress, EXP and the streak per `grammar/README.md` |
@@ -232,7 +236,8 @@ A changed grade (#131, the study session's Back) is a new `review` that names th
 
 - **Parse**: `replaces` is kept when it is a non-empty string, else dropped (the review stays an ordinary review).
 - **Link**: a valid review E links to T when `E.payload.replaces === T.id`, `T.id !== E.id`, T is a valid review of
-  the same workspace and the same `cardId`, and both instants fall in the same whole second
+  the same type (`review`, or `practice` for practice answers, #303: a practice answer never replaces a review nor a
+  review a practice answer), the same workspace and the same `cardId`, and both instants fall in the same whole second
   (`floor(instant / 1000 ms)`: the web's millisecond outbox copy and the server's whole-second copy are one second).
   Any other reference is ignored: dangling (the target never arrived, was lost, or belongs to another user),
   another card, workspace or second, itself, a target that is not a valid review.
@@ -266,8 +271,9 @@ members; `rules` in the fixture lists the built-in ones). A client that scores o
 - Events are bucketed by the **learner day** of their stored `ts` (zone history, `study-day/`) and their
   workspace; one cell per day, workspace and type with points > 0, sorted by day, workspace, type. Types without
   a rule (`session`, `view`, `lookup`, unknown types) make no cells.
-- **count** (`review`): points = raw = the number of events, except replaced reviews (`review-replace.json`:
-  the payload is read only for that); otherwise the payload is not read.
+- **count** (`review`, `practice`): points = raw = the number of events, except replaced reviews and replaced
+  practice answers (`review-replace.json`: the payload is read only for that); otherwise the payload is not read.
+  `practice` (#303) is a cell of its own, so the heatmap and goals tell practice from reviews.
 - **measure** (`read`: field `seconds`, min 30, max 7200, `pointsPer` 300): the field must be a JSON number
   (integer or real), else the event is ignored; values below `min` are ignored; each event counts
   `r = min(value, max)`; points = the sum over events of `ceil(r / pointsPer)` (per event, not from the day's

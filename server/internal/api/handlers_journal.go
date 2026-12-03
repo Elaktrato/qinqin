@@ -13,6 +13,7 @@ import (
 
 	"qinqin/internal/ai"
 	"qinqin/internal/journal"
+	"qinqin/internal/permissions"
 	"qinqin/internal/workspaces"
 )
 
@@ -65,6 +66,10 @@ type aiRun struct {
 // (a proxy cutting the request must not lose a paid answer) with a 170 s
 // timeout. Every provider call the action made is recorded, repairs included.
 func (s *server) runAI(r *http.Request, userID int64, kind string, call func(ctx context.Context, p ai.Provider, spec ai.ProviderSpec, c ai.Credentials) (ai.CallResult, error)) (aiRun, error) {
+	// #319: every AI call needs aiOwnKey, whichever route asks.
+	if err := s.permissionError(r.Context(), userID, permissions.AIOwnKey); err != nil {
+		return aiRun{}, err
+	}
 	if err := s.aiUsable(); err != nil {
 		return aiRun{}, err
 	}
@@ -264,7 +269,7 @@ func (s *server) handleJournalCapabilities(w http.ResponseWriter, r *http.Reques
 	if !ok {
 		return
 	}
-	st, err := s.ai.Status(r.Context(), u.ID)
+	st, err := s.aiStatus(r.Context(), u.ID)
 	if err != nil {
 		writeInternal(w, r)
 		return
@@ -274,6 +279,7 @@ func (s *server) handleJournalCapabilities(w http.ResponseWriter, r *http.Reques
 		"ocr": map[string]any{
 			"available":     s.ocrAvailable(),
 			"languageReady": s.ocrAvailable() && s.ocr.HasLanguages(journal.OCRLanguages(t.language)),
+			"verticalReady": s.ocrAvailable() && s.ocr.HasLanguages(journal.OCRModels(t.language, journal.LayoutVertical)),
 			"language":      t.language,
 		},
 	})

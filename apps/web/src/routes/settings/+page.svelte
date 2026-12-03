@@ -1,4 +1,5 @@
 <script lang="ts">
+	import BlockedPeople from '$lib/safety/BlockedPeople.svelte';
 	import { isImeKey } from '$lib/ui/ime';
 	import { errorText } from '$lib/api/apiErrors';
 	import { pageTitle } from '$lib/routing/pageTitle';
@@ -19,15 +20,19 @@
 	import AdminSettings from '$lib/settings/AdminSettings.svelte';
 	import AiSettings from '$lib/settings/AiSettings.svelte';
 	import AudioSettings from '$lib/settings/AudioSettings.svelte';
+	import AiVoiceSettings from '$lib/settings/AiVoiceSettings.svelte';
 	import FeedbackSettings from '$lib/settings/FeedbackSettings.svelte';
 	import HintSettings from '$lib/settings/HintSettings.svelte';
+	import LeechSettings from '$lib/settings/LeechSettings.svelte';
 	import StarterSettings from '$lib/starter/StarterSettings.svelte';
 	import VisualAidsSettings from '$lib/settings/VisualAidsSettings.svelte';
 	import RomanisationSettings from '$lib/settings/RomanisationSettings.svelte';
 	import WorkspaceLanguageSettings from '$lib/settings/WorkspaceLanguageSettings.svelte';
 	import ToneSettings from '$lib/settings/ToneSettings.svelte';
+	import DictationSettings from '$lib/settings/DictationSettings.svelte';
 	import ConjugationSettings from '$lib/settings/ConjugationSettings.svelte';
 	import AppearanceSettings from '$lib/settings/AppearanceSettings.svelte';
+	import ShortcutSettings from '$lib/settings/ShortcutSettings.svelte';
 	import HomeLayoutEditor from '$lib/settings/HomeLayoutEditor.svelte';
 	import NavLayoutSettings from '$lib/settings/NavLayoutSettings.svelte';
 	import StudyDaySettings from '$lib/settings/StudyDaySettings.svelte';
@@ -37,6 +42,7 @@
 	import StudySettings from '$lib/settings/StudySettings.svelte';
 	import LanguageManager from '$lib/settings/LanguageManager.svelte';
 	import PackManager from '$lib/settings/PackManager.svelte';
+	import ScopedDictionaries from '$lib/settings/ScopedDictionaries.svelte';
 	import FeatureSettings from '$lib/settings/FeatureSettings.svelte';
 	import {
 		RENAMED_TABS,
@@ -309,6 +315,13 @@
 						await session.workspaces.setSettings(active.id, patch);
 					}}
 				/>
+				<AiVoiceSettings
+					settings={active.settings}
+					language={active.language}
+					onChange={async (patch) => {
+						await session.workspaces.setSettings(active.id, patch);
+					}}
+				/>
 			</Section>
 		{/if}
 
@@ -326,14 +339,20 @@
 				<StudyDaySettings />
 				<StudySettings />
 				<HintSettings />
+				{#if activeTab === 'study'}<LeechSettings />{/if}
 				<StarterSettings />
 				<VisualAidsSettings />
 				<RomanisationSettings />
 				<ToneSettings />
+				<DictationSettings />
 				<ConjugationSettings />
 				<KnownSettings />
 				<LevelCheck />
 				<FeedbackSettings />
+			</div>
+
+			<div class="group" hidden={activeTab !== 'keyboard'}>
+				<ShortcutSettings />
 			</div>
 
 			<div class="group" hidden={activeTab !== 'features'}>
@@ -358,9 +377,18 @@
 				<AccountSettings />
 			</div>
 
-			{#if admin}
-				<div class="group" hidden={activeTab !== 'data'}>
-					<h2>{t('settings.data.title')}</h2>
+			<div class="group" hidden={activeTab !== 'privacy'}>
+				<h2>{t('settings.privacy.title')}</h2>
+				<p class="hint">{t('settings.privacy.hint')}</p>
+				<!-- Mounted only while open: the list loads when the person looks at it (#329). -->
+				{#if activeTab === 'privacy'}<BlockedPeople />{/if}
+			</div>
+
+			<div class="group" hidden={activeTab !== 'data'}>
+				<h2>{t('settings.data.title')}</h2>
+				<!-- Mounted only while open: the list loads when the person looks at it (#318). -->
+				{#if activeTab === 'data'}<ScopedDictionaries canAdd={session.permissions.can('importDictionaries')} />{/if}
+				{#if admin}
 					<PackManager
 						onchange={() => {
 							languagesKey += 1;
@@ -368,7 +396,9 @@
 						}}
 					/>
 					<LanguageManager refreshKey={languagesKey} />
-				</div>
+				{/if}
+			</div>
+			{#if admin}
 				<div class="group" hidden={activeTab !== 'admin'}>
 					<h2>{t('settings.adminPanel.title')}</h2>
 					{#if activeTab === 'admin'}<AdminSettings />{/if}

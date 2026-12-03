@@ -1,0 +1,50 @@
+{
+ "version": 1,
+ "rule": "group-permissions/api",
+ "note": "The answers of the permission routes (#319). Decoded by Go (server/internal/api/contract_group_permissions_test.go, which also compares each answer shape with the server's) and by the web (apps/web/src/lib/api/permissions.test.ts).",
+ "mine": {
+  "route": "GET /api/account/permissions",
+  "answer": {"permissions": {
+   "uploadTexts": {"allowed": true, "reason": "default"},
+   "aiOwnKey": {"allowed": false, "reason": "denied"},
+   "changeLanguage": {"allowed": true, "reason": "group"},
+   "changeTheme": {"allowed": true, "reason": "default"},
+   "importDictionaries": {"allowed": true, "reason": "default"},
+   "social": {"allowed": true, "reason": "default"},
+   "directContact": {"allowed": true, "reason": "default"},
+   "shareJournal": {"allowed": true, "reason": "default"},
+   "shareTexts": {"allowed": true, "reason": "default"},
+   "shareNotes": {"allowed": true, "reason": "default"},
+   "publishDecks": {"allowed": true, "reason": "default"},
+   "shareActivity": {"allowed": true, "reason": "default"}
+  }}
+ },
+ "adminDefaults": {
+  "route": "GET|PUT /api/admin/permissions",
+  "put": {"defaults": {"aiOwnKey": false}},
+  "answer": {"keys": ["uploadTexts", "aiOwnKey", "changeLanguage", "changeTheme", "importDictionaries", "social", "directContact", "shareJournal", "shareTexts", "shareNotes", "publishDecks", "shareActivity"], "defaults": {"uploadTexts": true, "aiOwnKey": false, "changeLanguage": true, "changeTheme": true, "importDictionaries": true, "social": true, "directContact": true, "shareJournal": true, "shareTexts": true, "shareNotes": true, "publishDecks": true, "shareActivity": true}}
+ },
+ "group": {
+  "route": "GET|PUT /api/admin/groups/{id}/permissions (server admin), GET|PUT /api/groups/{id}/permissions (group admin)",
+  "adminPut": {"values": {"aiOwnKey": "deny", "uploadTexts": "inherit"}, "narrowed": {"changeTheme": false}},
+  "groupAdminPut": {"narrowed": {"uploadTexts": true}},
+  "answer": {"keys": ["uploadTexts", "aiOwnKey", "changeLanguage", "changeTheme", "importDictionaries", "social", "directContact", "shareJournal", "shareTexts", "shareNotes", "publishDecks", "shareActivity"], "permissions": {
+   "uploadTexts": {"value": "inherit", "narrowed": true, "default": true, "given": true, "effective": false},
+   "aiOwnKey": {"value": "deny", "narrowed": false, "default": false, "given": false, "effective": false},
+   "changeLanguage": {"value": "allow", "narrowed": false, "default": true, "given": true, "effective": true},
+   "changeTheme": {"value": "inherit", "narrowed": false, "default": true, "given": true, "effective": true},
+   "importDictionaries": {"value": "inherit", "narrowed": false, "default": true, "given": true, "effective": true},
+   "social": {"value": "inherit", "narrowed": false, "default": true, "given": true, "effective": true},
+   "directContact": {"value": "inherit", "narrowed": false, "default": true, "given": true, "effective": true},
+   "shareJournal": {"value": "inherit", "narrowed": false, "default": true, "given": true, "effective": true},
+   "shareTexts": {"value": "inherit", "narrowed": false, "default": true, "given": true, "effective": true},
+   "shareNotes": {"value": "inherit", "narrowed": false, "default": true, "given": true, "effective": true},
+   "publishDecks": {"value": "inherit", "narrowed": false, "default": true, "given": true, "effective": true},
+   "shareActivity": {"value": "inherit", "narrowed": false, "default": true, "given": true, "effective": true}
+  }}
+ },
+ "denied": {
+  "status": 403,
+  "answer": {"error": "permission_denied", "message": "Your group's settings do not allow this.", "permission": "aiOwnKey"}
+ }
+}

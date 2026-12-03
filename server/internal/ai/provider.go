@@ -118,6 +118,8 @@ type Provider interface {
 	Examples(ctx context.Context, c Credentials, r ExamplesRequest) (ExamplesReply, error)
 	Translate(ctx context.Context, c Credentials, r TranslateRequest) (TranslateReply, error)
 	FollowUp(ctx context.Context, c Credentials, r FollowUpRequest) (FollowUpReply, error)
+	ReviewTranslation(ctx context.Context, c Credentials, r TranslationReviewRequest) (TranslationReviewReply, error)
+	TranslationPrompts(ctx context.Context, c Credentials, r TranslationPromptsRequest) (TranslationPromptsReply, error)
 }
 
 // CallCounter is implemented by adapters whose key check may take more than
@@ -178,6 +180,8 @@ func Code(err error) string {
 		return "provider_disabled"
 	case errors.Is(err, ErrNoSelection):
 		return "no_selection"
+	case errors.Is(err, ErrNoSpeech):
+		return "no_speech"
 	case errors.As(err, &rl):
 		return "rate_limited"
 	case errors.Is(err, ErrInFlight):

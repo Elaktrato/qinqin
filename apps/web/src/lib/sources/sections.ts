@@ -5,6 +5,7 @@
 import type { SentencePack } from '$lib/api/packs';
 import type { ThemePack } from '$lib/api/themes';
 import type { ComponentPack, LemmaPack, StrokePack } from '$lib/api/types';
+import type { OriginPack } from '$lib/api/origins';
 import type { FontList } from '$lib/api/fonts';
 import { t } from '$lib/i18n';
 import { licenseUrl } from '$lib/sources/licenses';
@@ -64,6 +65,26 @@ export function componentsSection(list: ComponentPack[], error: string): { show:
 export function lemmaSection(list: LemmaPack[], error: string): { show: boolean; table: PackTable } {
 	const table = packTable(
 		'lemma',
+		list.map((p, i) => ({
+			id: i,
+			name: p.name,
+			language: p.language,
+			version: p.version,
+			license: p.license,
+			attribution: p.attribution,
+			notice: p.notice
+		}))
+	);
+	return { show: error !== '' || list.length > 0, table };
+}
+
+/**
+ * originsSection is the Sources page's "Character origins" block (#230): the table of GET /api/origin-packs with
+ * each pack's notice. It shows only while a pack is installed, or on a load error (so the retry is reachable).
+ */
+export function originsSection(list: OriginPack[], error: string): { show: boolean; table: PackTable } {
+	const table = packTable(
+		'origins',
 		list.map((p, i) => ({
 			id: i,
 			name: p.name,
@@ -156,17 +177,23 @@ export function themesSection(
 /**
  * fontsSection is the Sources page's "Fonts" block: one row per installed
  * font pack from GET /api/fonts (licence linked when known), its notice,
- * and a line naming the face each pack modifies (the slices are renamed
- * modified versions under the OFL). Shown while a pack is installed, or on
- * a load error.
+ * and a line naming the face each hanzi or kanji pack modifies (the slices
+ * are renamed modified versions under the OFL). A Latin reading font pack
+ * (#234, script Latn) is its authors' files unmodified: no such line, and
+ * `latinPacks` adds the page's note about them. Shown while a pack is
+ * installed, or on a load error.
  */
 export function fontsSection(
 	list: FontList,
 	error: string
-): { show: boolean; table: PackTable; licenseHref: Record<number, string>; modified: string[] } {
+): { show: boolean; table: PackTable; licenseHref: Record<number, string>; modified: string[]; latinPacks: boolean } {
+	const latin = (packId: string) => {
+		const scripts = list.faces.filter((f) => f.packId === packId).map((f) => f.script);
+		return scripts.length > 0 && scripts.every((s) => s === 'Latn');
+	};
 	const language = (packId: string) => {
 		const scripts = list.faces.filter((f) => f.packId === packId).map((f) => f.script);
-		if (scripts.length === 0) return '';
+		if (scripts.length === 0 || latin(packId)) return '';
 		return scripts.every((s) => s === 'Jpan') ? 'ja' : scripts.every((s) => s !== 'Jpan') ? 'zh' : '';
 	};
 	const table = packTable(
@@ -187,9 +214,10 @@ export function fontsSection(
 		const href = licenseUrl(p.license);
 		if (href) licenseHref[i] = href;
 		const originals = [...new Set(list.faces.filter((f) => f.packId === p.packId).map((f) => f.original))];
-		if (originals.length > 0) modified.push(t('sources.fonts.modified', { name: p.name, original: originals.join(', ') }));
+		if (originals.length > 0 && !latin(p.packId)) modified.push(t('sources.fonts.modified', { name: p.name, original: originals.join(', ') }));
 	});
-	return { show: error !== '' || list.packs.length > 0, table, licenseHref, modified };
+	const latinPacks = list.packs.some((p) => latin(p.packId));
+	return { show: error !== '' || list.packs.length > 0, table, licenseHref, modified, latinPacks };
 }
 
 export interface PackRow {

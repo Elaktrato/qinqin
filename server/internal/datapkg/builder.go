@@ -3,6 +3,7 @@ package datapkg
 import (
 	"context"
 	"sync"
+	"time"
 )
 
 // Builder owns the one goroutine that builds packages. Kicks queue package
@@ -21,6 +22,49 @@ type Builder struct {
 	running   bool
 	wake      chan struct{}
 	idle      []chan struct{}
+
+	// paused holds the builds while it answers true (maintenance, #340);
+	// recheck is how often a paused builder looks again. nil: never.
+	paused  func(context.Context) bool
+	recheck time.Duration
+}
+
+// SetPause makes the builder hold its queue while paused answers true,
+// looking again every recheck (and on Wake). Call it before Run.
+func (b *Builder) SetPause(paused func(context.Context) bool, recheck time.Duration) {
+	b.mu.Lock()
+	defer b.mu.Unlock()
+	b.paused, b.recheck = paused, recheck
+}
+
+// Wake makes a waiting or paused builder look at its queue again (the end
+// of maintenance).
+func (b *Builder) Wake() { b.signal() }
+
+// holdWhilePaused waits while the pause holds and there is work; false when
+// ctx ended.
+func (b *Builder) holdWhilePaused(ctx context.Context) bool {
+	b.mu.Lock()
+	paused, recheck := b.paused, b.recheck
+	b.mu.Unlock()
+	if paused == nil {
+		return true
+	}
+	if recheck <= 0 {
+		recheck = 30 * time.Second
+	}
+	for paused(ctx) {
+		t := time.NewTimer(recheck)
+		select {
+		case <-ctx.Done():
+			t.Stop()
+			return false
+		case <-b.wake:
+		case <-t.C:
+		}
+		t.Stop()
+	}
+	return ctx.Err() == nil
 }
 
 // NewBuilder returns a builder of r's packages; logf hears failed builds.
@@ -88,6 +132,15 @@ func (b *Builder) busyLocked() bool { return b.running || b.reconcile || len(b.q
 // Run builds queued work until ctx ends. Call it once.
 func (b *Builder) Run(ctx context.Context) {
 	for {
+		b.mu.Lock()
+		work := b.reconcile || len(b.queue) > 0
+		b.mu.Unlock()
+		if work && !b.holdWhilePaused(ctx) {
+			b.mu.Lock()
+			b.running = false
+			b.mu.Unlock()
+			return
+		}
 		b.mu.Lock()
 		reconcile, id := b.reconcile, ""
 		switch {

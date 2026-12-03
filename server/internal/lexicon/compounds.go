@@ -1,6 +1,8 @@
 package lexicon
 
 import (
+	"qinqin/internal/pack"
+
 	"cmp"
 	"context"
 	"fmt"
@@ -125,8 +127,8 @@ func (s Store) CompoundCandidates(ctx context.Context, language, char, exclude s
 		  AND f.text LIKE ? ESCAPE '\' AND f.text <> ? AND f.entry_id <> ?
 		  AND length(f.text) BETWEEN ? AND ?
 		  AND NOT EXISTS (SELECT 1 FROM forms x WHERE x.entry_id = f.entry_id AND x.deleted_at IS NULL AND x.text = ?)
-		  AND EXISTS (SELECT 1 FROM senses s JOIN dictionaries d ON d.id = s.dictionary_id AND d.deleted_at IS NULL
-			WHERE s.entry_id = f.entry_id AND s.deleted_at IS NULL)
+		  AND EXISTS (SELECT 1 FROM senses s JOIN dictionaries d ON d.id = s.dictionary_id AND d.deleted_at IS NULL`+pack.LocalCondition(ctx, "d")+`
+			WHERE s.entry_id = f.entry_id AND s.deleted_at IS NULL)`+pack.LocalEntryCondition(ctx, "e")+`
 		ORDER BY length(f.text), f.pri DESC, f.text, f.entry_id
 		LIMIT ?`,
 		language, "%"+likeEscape(char)+"%", exclude, excludeID, minCompoundLength, maxCompoundLength, exclude,

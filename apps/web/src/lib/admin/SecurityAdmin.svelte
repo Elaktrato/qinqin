@@ -14,9 +14,13 @@
 	} from '$lib/api/adminSettings';
 	import { EMAIL_CHOICES, REGISTRATION_CHOICES, auditLine, switchStates } from './securityView';
 	import ReauthFields from './ReauthFields.svelte';
+	import BulkActionsDialog from './BulkActionsDialog.svelte';
+	import { doneText } from './bulkView';
+	import { maxAgeChoices, minLengthChoices } from './securityView';
+	import type { BulkResult } from '$lib/api/adminUsers';
 	import { settingsPatchNeedsReauth, type SettingsPatch } from './adminReauthRules';
 	import { reauthBody, reauthError, reauthFocus, reauthNeedsCode, reauthReady, type Reauth } from './reauth';
-	import { Button, Section } from '$lib/ui';
+	import { Button, Section, Select } from '$lib/ui';
 	import { useApp } from '$lib/context/context';
 	const app = useApp();
 
@@ -25,6 +29,8 @@
 	let status = $state('');
 	let busy = $state(false);
 	let signOutOthers = $state(false);
+	let bulkOpen = $state(false);
+	let bulkOpener = $state<HTMLElement>();
 
 	let events = $state<AuditEvent[]>([]);
 	let next = $state<number | null>(null);
@@ -37,15 +43,16 @@
 	let pending = $state<{ patch: SettingsPatch; saved: string } | null>(null);
 	let ownPassword = $state('');
 	let ownCode = $state('');
+	let ownPasskey = $state('');
 	let sawCodeInvalid = $state(false);
-	const needsCode = $derived(reauthNeedsCode(app.auth.user?.mfa?.totp, sawCodeInvalid));
+	const needsCode = $derived(reauthNeedsCode(app.auth.user?.mfa, sawCodeInvalid));
 	let fields = $state<ReturnType<typeof ReauthFields> | null>(null);
 	// Bumped to redraw the controls from the stored settings (after Cancel or a refusal).
 	let shown = $state(0);
 
 	function cancelPending(): void {
 		pending = null;
-		ownPassword = ownCode = '';
+		ownPassword = ownCode = ownPasskey = '';
 		// the radio or checkbox the person clicked shows the stored value again
 		shown++;
 	}
@@ -55,6 +62,7 @@
 	const REGISTRATION_SAVED: Record<Registration, MessageKey> = {
 		closed: 'admin.security.saved.registration.closed',
 		invite: 'admin.security.saved.registration.invite',
+		approval: 'admin.security.saved.registration.approval',
 		open: 'admin.security.saved.registration.open'
 	};
 	const EMAIL_SAVED: Record<EmailPolicy, MessageKey> = {
@@ -83,11 +91,21 @@
 		await loadAudit();
 	});
 
+	async function closeBulk(result: BulkResult | null): Promise<void> {
+		bulkOpen = false;
+		if (result) {
+			status = doneText(result);
+			await loadAudit();
+		}
+		await tick();
+		bulkOpener?.focus();
+	}
+
 	async function change(patch: SettingsPatch, saved: string, reauth?: Reauth): Promise<void> {
 		if (busy || !settings) return;
 		if (!reauth && settingsPatchNeedsReauth(settings, patch)) {
 			pending = { patch, saved };
-			ownPassword = ownCode = '';
+			ownPassword = ownCode = ownPasskey = '';
 			error = '';
 			await tick();
 			fields?.focusField('password');
@@ -100,7 +118,7 @@
 			settings = await patchAuthSettings({ ...patch, ...reauth });
 			status = saved;
 			pending = null;
-			ownPassword = ownCode = '';
+			ownPassword = ownCode = ownPasskey = '';
 		} catch (err) {
 			const kind = apiErrorBody(err)?.error ?? '';
 			const fallback = message(err, t('admin.security.error.save'));
@@ -108,6 +126,7 @@
 			refused = kind;
 		} finally {
 			busy = false;
+			ownPasskey = ''; // a confirmation is spent by the attempt
 		}
 		if (refused && reauth) {
 			if (refused === 'code_invalid') sawCodeInvalid = true;
@@ -133,12 +152,12 @@
 			onsubmit={(event) => {
 				event.preventDefault();
 				const p = pending;
-				if (p && reauthReady(ownPassword, needsCode, ownCode)) void change(p.patch, p.saved, reauthBody(ownPassword, needsCode, ownCode));
+				if (p && reauthReady(ownPassword, needsCode, ownCode, ownPasskey)) void change(p.patch, p.saved, reauthBody(ownPassword, needsCode, ownCode, ownPasskey));
 			}}
 		>
 			<p>{t('admin.security.confirm.text')}</p>
-			<ReauthFields bind:this={fields} bind:password={ownPassword} bind:code={ownCode} {needsCode} passwordLabel={t('admin.security.confirm.ownPassword')} />
-			<Button type="submit" variant="primary" disabled={busy || !reauthReady(ownPassword, needsCode, ownCode)}
+			<ReauthFields bind:this={fields} bind:password={ownPassword} bind:code={ownCode} bind:passkey={ownPasskey} {needsCode} passwordLabel={t('admin.security.confirm.ownPassword')} />
+			<Button type="submit" variant="primary" disabled={busy || !reauthReady(ownPassword, needsCode, ownCode, ownPasskey)}
 				>{t('admin.security.confirm.submit')}</Button
 			>
 			<Button onclick={cancelPending}>{t('common.action.cancel')}</Button>
@@ -182,6 +201,34 @@
 		</fieldset>
 
 		<fieldset>
+			<legend>{t('admin.security.passwords')}</legend>
+			<p class="hint">{t('admin.security.passwords.hint')}</p>
+			<Select
+				label={t('admin.security.passwords.minLength')}
+				value={String(settings.passwordMinLength)}
+				options={minLengthChoices(settings.passwordMinLength).map((n) => ({ value: String(n), label: t('admin.security.passwords.characters', { count: n }) }))}
+				disabled={busy || !!pending}
+				onchange={(e) => change({ passwordMinLength: Number(e.currentTarget.value) }, t('admin.security.saved.passwords'))}
+			/>
+			<Select
+				label={t('admin.security.passwords.maxAge')}
+				value={String(settings.passwordMaxAgeDays)}
+				options={maxAgeChoices(settings.passwordMaxAgeDays).map((d) => ({
+					value: String(d),
+					label: d === 0 ? t('admin.security.passwords.maxAgeOff') : t('admin.security.passwords.days', { count: d })
+				}))}
+				disabled={busy || !!pending}
+				onchange={(e) => change({ passwordMaxAgeDays: Number(e.currentTarget.value) }, t('admin.security.saved.passwords'))}
+			/>
+			<p class="hint">{t('admin.security.passwords.fixed')}</p>
+			<p class="hint">
+				{settings.commonPasswords?.installed
+					? t('admin.security.passwords.commonOn', { count: settings.commonPasswords.entries })
+					: t('admin.security.passwords.commonOff')}
+			</p>
+		</fieldset>
+
+		<fieldset>
 			<legend>{t('admin.security.signIn')}</legend>
 			{#if switches.mfa.available}
 				<label class="choice">
@@ -218,6 +265,11 @@
 		</fieldset>
 	{/if}
 	{/key}
+
+	<h3>{t('admin.bulk.everyone.title')}</h3>
+	<p class="hint">{t('admin.bulk.everyone.text')}</p>
+	<Button bind:element={bulkOpener} tone="danger" disabled={busy} onclick={() => (bulkOpen = true)}>{t('admin.bulk.everyone.open')}</Button>
+	{#if bulkOpen}<BulkActionsDialog scope={{ all: true }} onclose={closeBulk} />{/if}
 
 	<h3>{t('admin.security.activity')}</h3>
 	{#if auditError}<p class="error" role="alert">{auditError}</p>{/if}

@@ -60,6 +60,14 @@ var loadBuiltin = sync.OnceValue(func() []BuiltinPack {
 // builtinSource returns the built-in packs; tests swap it.
 var builtinSource = loadBuiltin
 
+// The high-contrast pair (#234): the appearance row's contrast "high" (or
+// "system" on a device that prefers more contrast) paints the one of the
+// slot's scheme (docs/contracts/themes/README.md).
+const (
+	HighContrastLight = "qinqin-contrast-light"
+	HighContrastDark  = "qinqin-contrast-dark"
+)
+
 // Builtin returns the built-in theme packs in their fixed order. The
 // slices are copies.
 func Builtin() []BuiltinPack {

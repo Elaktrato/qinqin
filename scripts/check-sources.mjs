@@ -16,7 +16,8 @@
 //      "- **Name** (`id`" list item exists under plugins/data or
 //      plugins/samples, or is one of the optional local-only packs the docs
 //      describe (LOCAL_ONLY_PACKS), a fetched, redistributable pack (FETCHED_PACKS)
-//      or a pack a tool generates into plugins/data, before it ran (GENERATED_PACKS);
+//      or a pack a tool generates into plugins/data, before it ran (GENERATED_PACKS,
+//      tied to server/tools/tatoeba/pin.json and server/tools/wiktionary/pin.json);
 //   d. a manifest `notice` follows the server's rules (dict.ValidateNotice,
 //      after the loader trims it): at most 4,000 bytes, no control
 //      characters but \n and \t, no bidi embedding/override/isolate
@@ -38,6 +39,11 @@
 //      under apps/web/src/lib/features/practice/lookAlikes/data and the JLPT word lists
 //      under scripts/jlpt-words) state license "CC-BY-4.0" (Starter lists also carry
 //      the credit) and have a NOTICE beside them; there is no CC0 exception (LICENSING.md).
+//   j. every font pack under plugins/data (type font; #234's Latin reading faces)
+//      ships LICENSE, the SIL Open Font License 1.1, and the copyright notice at its
+//      head (oflCopyright: the text before "This Font Software is licensed", white
+//      space collapsed) is quoted verbatim in docs/sources.md and in the manifest's
+//      attribution.
 //   h. the images packs (#216; only when scripts/images/pins.json exists): each has its committed
 //      mapping, and docs/sources.md names the pack, its pinned version and its licence.
 //
@@ -45,6 +51,7 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { oflCopyright } from './fonts/faces.mjs';
 
 /** Packs whose content the qinqin project writes: CC BY 4.0, credited "qinqin contributors, CC BY 4.0". */
 export const PROJECT_PACKS = ['zh-grammar', 'ja-grammar', 'ja-lemma', 'zh-course', 'ja-course', 'qinqin', 'qinqin-extras'];
@@ -150,42 +157,84 @@ function imagesProblems(root, doc) {
 /**
  * Packs a maintainer tool generates into plugins/data, documented before
  * they exist: server/tools/tatoeba writes the example sentence packs from a
- * pinned Tatoeba export. The docs may name them while they are absent; once
- * generated they are bundled packs and every rule applies, and they must
- * match the tool's pin (generatedProblems).
+ * pinned Tatoeba export, server/tools/wiktionary the character origins from
+ * a pinned kaikki.org extract (#202). The docs may name them while they are
+ * absent; once generated they are bundled packs and every rule applies, and
+ * they must match their tool's pin (generatedProblems).
  */
-export const GENERATED_PACKS = ['zh-sentences-tatoeba', 'ja-sentences-tatoeba'];
-/** The pin file of the tool that generates GENERATED_PACKS. */
+export const GENERATED_PACKS = ['zh-sentences-tatoeba', 'ja-sentences-tatoeba', 'han-origins-wiktionary'];
+/** The pin file of server/tools/tatoeba. */
 export const TATOEBA_PIN = 'server/tools/tatoeba/pin.json';
+/** The pin file of server/tools/wiktionary. */
+export const WIKTIONARY_PIN = 'server/tools/wiktionary/pin.json';
+
+const SHA256 = /^[0-9a-f]{64}$/;
 
 /**
- * generatedProblems ties GENERATED_PACKS to the tool's pin: once pin.json
- * records the export (every archive hash), both packs must exist with
- * manifest version = the pinned export date; while it is not pinned, the
- * packs must be absent. versions maps pack id to manifest version (or
- * undefined when absent).
+ * The generated packs each pin speaks for: { id: { pinned, version, pin, build } }.
+ * Tatoeba: the export is pinned when every archive hash is recorded, and both
+ * sentence packs then carry the export date. Wiktionary: each extract names the
+ * packs built from it (`packs`); it is pinned when its hash and extract date are
+ * recorded, and its packs then carry the extract date. A missing pin file pins
+ * nothing.
  */
-function generatedProblems(root, versions) {
-	const file = join(root, TATOEBA_PIN);
-	let pin = { exportDate: '', archives: [] };
-	if (existsSync(file)) {
-		try {
-			pin = JSON.parse(readFileSync(file, 'utf8'));
-		} catch (e) {
-			return [`${TATOEBA_PIN}: not valid JSON (${e.message})`];
+const GENERATORS = [
+	{
+		pin: TATOEBA_PIN,
+		build: '`go run ./tools/tatoeba build`',
+		words: { unpinned: 'is not pinned', pins: 'pins the export of', date: 'export date' },
+		states(pin) {
+			const archives = Array.isArray(pin.archives) ? pin.archives : [];
+			const pinned = archives.length > 0 && archives.every((a) => SHA256.test(a?.sha256 ?? ''));
+			const st = { pinned, version: pin.exportDate ?? '' };
+			return { 'zh-sentences-tatoeba': st, 'ja-sentences-tatoeba': st };
+		}
+	},
+	{
+		pin: WIKTIONARY_PIN,
+		build: '`go run ./tools/wiktionary origins`',
+		words: { unpinned: 'does not pin it', pins: 'pins', date: 'date' },
+		states(pin) {
+			const out = {};
+			for (const e of Array.isArray(pin.extracts) ? pin.extracts : []) {
+				const pinned = SHA256.test(e?.sha256 ?? '') && Boolean(e?.extractDate);
+				for (const id of Array.isArray(e?.packs) ? e.packs : []) out[id] = { pinned, version: e.extractDate ?? '' };
+			}
+			return out;
 		}
 	}
-	const archives = Array.isArray(pin.archives) ? pin.archives : [];
-	const pinned = archives.length > 0 && archives.every((a) => /^[0-9a-f]{64}$/.test(a?.sha256 ?? ''));
+];
+
+/**
+ * generatedProblems ties GENERATED_PACKS to their tools' pins: a pinned
+ * source needs its packs with manifest version = the pinned date; an
+ * unpinned one needs them absent. versions maps pack id to manifest version
+ * (absent packs are not in it).
+ */
+function generatedProblems(root, versions) {
 	const out = [];
-	for (const id of GENERATED_PACKS) {
-		const present = versions.has(id);
-		if (!pinned && present) {
-			out.push(`${id}: plugins/data/${id} exists but ${TATOEBA_PIN} is not pinned; run the tool's pin step (or remove the pack)`);
-		} else if (pinned && !present) {
-			out.push(`${id}: ${TATOEBA_PIN} pins the export of ${pin.exportDate} but plugins/data/${id} is missing; run \`go run ./tools/tatoeba build\` and commit the pack`);
-		} else if (pinned && versions.get(id) !== pin.exportDate) {
-			out.push(`${id}: manifest version "${versions.get(id)}" is not the pinned export date ${pin.exportDate}; rebuild the pack`);
+	for (const g of GENERATORS) {
+		const file = join(root, g.pin);
+		let pin = {};
+		if (existsSync(file)) {
+			try {
+				pin = JSON.parse(readFileSync(file, 'utf8'));
+			} catch (e) {
+				out.push(`${g.pin}: not valid JSON (${e.message})`);
+				continue;
+			}
+		}
+		for (const [id, st] of Object.entries(g.states(pin))) {
+			const present = versions.has(id);
+			if (!GENERATED_PACKS.includes(id)) {
+				out.push(`${id}: ${g.pin} builds it but it is not in GENERATED_PACKS (scripts/check-sources.mjs)`);
+			} else if (!st.pinned && present) {
+				out.push(`${id}: plugins/data/${id} exists but ${g.pin} ${g.words.unpinned}; run the tool's pin step (or remove the pack)`);
+			} else if (st.pinned && !present) {
+				out.push(`${id}: ${g.pin} ${g.words.pins} ${st.version} but plugins/data/${id} is missing; run ${g.build} and commit the pack`);
+			} else if (st.pinned && versions.get(id) !== st.version) {
+				out.push(`${id}: manifest version "${versions.get(id)}" is not the pinned ${g.words.date} ${st.version}; rebuild the pack`);
+			}
 		}
 	}
 	return out;
@@ -415,11 +464,37 @@ function namedWithLicence(root, doc, files, what) {
 /** fontProblems checks rule e for every bundled font file. */
 const fontProblems = (root, doc) => namedWithLicence(root, doc, fontFiles(root), 'bundled font');
 
+/** fontPackProblems checks rule j: fonts maps a committed font pack's id to [dir, manifest]. */
+function fontPackProblems(root, doc, fonts) {
+	const problems = [];
+	// A quote inside a Markdown table escapes its pipes (\|).
+	const flat = doc.replace(/\\\|/g, '|').replace(/\s+/g, ' ');
+	for (const [id, [rel, m]] of fonts) {
+		const lic = join(root, rel, 'LICENSE');
+		const text = existsSync(lic) ? readFileSync(lic, 'utf8') : '';
+		if (!/SIL OPEN FONT LICENSE Version 1\.1/.test(text)) {
+			problems.push(`${rel}: LICENSE must be the SIL Open Font License 1.1 (the upstream OFL.txt byte for byte) for font pack ${id}`);
+			continue;
+		}
+		const copyright = oflCopyright(text);
+		if (copyright === '') {
+			problems.push(`${rel}: LICENSE has no copyright notice before "This Font Software is licensed"`);
+			continue;
+		}
+		if (!flat.includes(copyright)) problems.push(`${rel}: docs/sources.md does not quote its copyright notice "${copyright}"`);
+		if (typeof m.attribution !== 'string' || !m.attribution.includes(copyright)) {
+			problems.push(`${rel}/manifest.json: the attribution does not carry its copyright notice "${copyright}"`);
+		}
+	}
+	return problems;
+}
+
 /** checkSources returns the list of problems under repo root `root`. */
 export function checkSources(root) {
 	const problems = [];
 	const bundled = new Map(); // manifest id -> dir (plugins/data)
 	const versions = new Map(); // manifest id -> version (plugins/data)
+	const fonts = new Map(); // manifest id -> [dir, manifest] of a font pack (plugins/data)
 	const known = new Set([...LOCAL_ONLY_PACKS, ...FETCHED_PACKS, ...GENERATED_PACKS]);
 
 	for (const base of ['plugins/data', 'plugins/samples', BUILTIN_THEMES]) {
@@ -443,6 +518,7 @@ export function checkSources(root) {
 				known.add(id);
 				if (base !== 'plugins/samples') bundled.set(id, rel);
 				if (base === 'plugins/data') versions.set(id, m.version);
+				if (base === 'plugins/data' && m.type === 'font') fonts.set(id, [rel, m]);
 			}
 			if (base === BUILTIN_THEMES) {
 				const lic = join(root, rel, 'LICENSE');
@@ -497,6 +573,7 @@ export function checkSources(root) {
 	problems.push(...embeddedDataProblems(root));
 	problems.push(...imagesProblems(root, doc));
 	problems.push(...fontProblems(root, doc));
+	problems.push(...fontPackProblems(root, doc, fonts));
 	problems.push(...namedWithLicence(root, doc, iconFiles(root), 'vendored icon set'));
 	for (const id of docPackIds(doc)) {
 		if (!known.has(id)) {

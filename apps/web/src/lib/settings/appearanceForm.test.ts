@@ -32,6 +32,17 @@ describe('slotThemeGroups', () => {
 		expect(slotThemeGroups(themes, 'light', 'catppuccin-latte').map((g) => g.family)).toEqual(['Catppuccin', 'Rosé Pine']);
 	});
 
+	it('puts your themes in a group of their own, whatever family they name (#311)', () => {
+		const mine = { ...t('own-sunset', 'dark', 'Catppuccin', 'Sunset'), packId: '', builtin: false, own: true };
+		const groups = slotThemeGroups([...themes, mine], 'dark', 'nord');
+		expect(groups.map((g) => [g.family, g.own === true, g.themes.map((x) => x.id)])).toEqual([
+			['Catppuccin', false, ['catppuccin-mocha']],
+			['', false, ['nord']],
+			['Rosé Pine', false, ['rose-pine']],
+			['', true, ['own-sunset']]
+		]);
+	});
+
 	it('keeps a chosen theme of the other scheme so the choice stays visible', () => {
 		const groups = slotThemeGroups(themes, 'light', 'nord');
 		expect(groups.flatMap((g) => g.themes.map((x) => x.id))).toEqual(['catppuccin-latte', 'nord', 'rose-pine-dawn']);
@@ -68,8 +79,23 @@ describe('changeFrom / isDirty / previewOf', () => {
 			dark: { theme: 'nord', accent: null },
 			corners: 'round',
 			spacing: 'comfortable',
-			hanziFont: 'sans'
+			hanziFont: 'sans',
+			latinFont: 'default',
+			uiSize: 100,
+			studySize: 100,
+			lineSpacing: 'normal',
+			letterSpacing: 'normal',
+			wordSpacing: 'normal',
+			contrast: 'system',
+			readingRuler: false
 		});
+	});
+
+	it('a reading setting is a change of its own (#234)', () => {
+		const saved = parseAppearance(null);
+		const draft = { ...saved, uiSize: 130, readingRuler: true, latinFont: 'dyslexic' as const };
+		expect(changeFrom(draft, saved)).toEqual({ uiSize: 130, readingRuler: true, latinFont: 'dyslexic' });
+		expect(isDirty(draft, saved)).toBe(true);
 	});
 
 	it('writes only the members that differ from the saved row (a whole slot when its theme or accent changed)', () => {

@@ -39,6 +39,7 @@ var Families = []Family{
 	{"goals:workspace", false, ScopeWorkspace},
 	{"study-setup", false, ScopeWorkspace},
 	{"study-plan", false, ScopeWorkspace},
+	{"card-filters", false, ScopeWorkspace},
 	{"vacation:", true, ScopeGlobal},
 	{"home-layout", false, ScopeGlobal},
 	{"activity-view", false, ScopeGlobal},
@@ -46,6 +47,8 @@ var Families = []Family{
 	{"nav-layout", false, ScopeGlobal},
 	{"appearance", false, ScopeGlobal},
 	{"reminders", false, ScopeGlobal},
+	{"shortcuts", false, ScopeGlobal},
+	{"leech-policy", false, ScopeGlobal},
 }
 
 // MaxKey caps a key's length in bytes.

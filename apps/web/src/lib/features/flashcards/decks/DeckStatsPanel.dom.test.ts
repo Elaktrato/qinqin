@@ -8,6 +8,7 @@ const NUMBERS: DeckNumbers = {
 	cards: 24,
 	due: 3,
 	fresh: 2,
+	suspended: 0,
 	states: { new: 4, learning: 2, young: 6, mature: 8, total: 20 },
 	studied: 16,
 	mastered: 8,

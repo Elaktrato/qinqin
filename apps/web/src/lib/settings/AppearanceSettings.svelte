@@ -1,6 +1,8 @@
 <script lang="ts">
 	// Settings → Appearance (design §7): mode, a theme and an accent per
-	// light/dark slot, corners, spacing and the hanzi font. Every change
+	// light/dark slot, corners, spacing and the hanzi font; then Reading (#234):
+	// text sizes, the Latin font, line, letter and word spacing, contrast and
+	// the reader's reading ruler. Every change
 	// paints right away (a preview through the theme store); Save writes the
 	// user-global `appearance` row; leaving unsaved returns to the saved look.
 	// Native radio groups: arrow keys move within a group.
@@ -8,27 +10,44 @@
 	import { t, type MessageKey } from '$lib/i18n';
 	import Msg from '$lib/ui/Msg.svelte';
 	import {
+		CONTRASTS,
 		CORNERS,
 		DEFAULT_APPEARANCE,
 		HANZI_FONTS,
+		LATIN_FONTS,
+		LINE_SPACINGS,
 		MODES,
 		SLOTS,
 		SPACINGS,
+		STUDY_SIZES,
+		TEXT_SPACINGS,
+		UI_SIZES,
+		highContrast,
 		type Appearance,
+		type Contrast,
 		type Corners,
 		type HanziFont,
+		type LatinFont,
+		type LineSpacing,
 		type Mode,
 		type Slot,
-		type Spacing
+		type Spacing,
+		type TextSpacing
 	} from '$lib/theme/appearance';
+	import { UI_FONT_STACK, latinStack } from '$lib/theme/reading';
+	import { useRomanisation } from '$lib/languages/useRomanisation';
 	import { fallbackTheme } from '$lib/theme/fallback';
 	import { type ThemeStore } from '$lib/theme/store.svelte';
-	import { HANZI_SAMPLES, hasPackFace, type HanziScript, type InstalledFaces } from '$lib/fonts/hanzi';
-	import { studyLang } from '$lib/i18n/lang';
+	import { HANZI_SAMPLES, READING_SAMPLE, hasPackFace, type HanziScript, type InstalledFaces } from '$lib/fonts/hanzi';
+	import { readingLang, studyLang } from '$lib/i18n/lang';
 	import { accentOptions, changeFrom, isDirty, previewOf, slotThemeGroups } from './appearanceForm';
 	import { Button, Panel, Section } from '$lib/ui';
-	import { useApp } from '$lib/context/context';
+	import { useApp, useOptionalSession } from '$lib/context/context';
 	const app = useApp();
+	// #319: the caller's groups may fix the theme choice (mode, themes, accents); the reading and accessibility
+	// settings below stay free (the server compares the theme choice only).
+	const optionalSession = useOptionalSession();
+	const themeAllowed = $derived(optionalSession?.permissions.can('changeTheme') ?? true);
 
 	let {
 		store = app.theme,
@@ -38,6 +57,8 @@
 		/** The installed font pack faces (default: the app's packFaces). */
 		installed?: InstalledFaces;
 	} = $props();
+
+	const roman = useRomanisation();
 
 	const SAMPLE_LANG: Record<HanziScript, string | undefined> = {
 		Hans: studyLang('zh'),
@@ -88,6 +109,34 @@
 		compact: 'settings.appearance.spacing.compact',
 		comfortable: 'settings.appearance.spacing.comfortable'
 	};
+	const LATIN_LABELS: Record<LatinFont, MessageKey> = {
+		default: 'settings.appearance.latinFont.default',
+		legible: 'settings.appearance.latinFont.legible',
+		dyslexic: 'settings.appearance.latinFont.dyslexic'
+	};
+	const LINE_LABELS: Record<LineSpacing, MessageKey> = {
+		normal: 'settings.appearance.lineSpacing.normal',
+		relaxed: 'settings.appearance.lineSpacing.relaxed',
+		loose: 'settings.appearance.lineSpacing.loose'
+	};
+	const TEXT_SPACING_LABELS: Record<TextSpacing, MessageKey> = {
+		normal: 'settings.appearance.textSpacing.normal',
+		wide: 'settings.appearance.textSpacing.wide',
+		wider: 'settings.appearance.textSpacing.wider'
+	};
+	const CONTRAST_LABELS: Record<Contrast, MessageKey> = {
+		system: 'settings.appearance.contrast.system',
+		standard: 'settings.appearance.contrast.standard',
+		high: 'settings.appearance.contrast.high'
+	};
+	/** Each Latin font's label is set in that font (the device's copy when the server has none). */
+	function latinLabelFont(font: LatinFont): string {
+		return font === 'default' ? UI_FONT_STACK : latinStack(font, packFacesNow);
+	}
+	// The chosen Latin font has no pack on this server: the device's copy, or a similar font, shows.
+	const latinSystemOnly = $derived(draft.latinFont !== 'default' && !packFacesNow.has(`${draft.latinFont}-Latn`));
+	const contrastOn = $derived(highContrast(draft, store.prefersMore));
+
 	const FONT_LABELS: Record<HanziFont, MessageKey> = {
 		sans: 'settings.appearance.hanziFont.sans',
 		serif: 'settings.appearance.hanziFont.serif',
@@ -158,6 +207,9 @@
 		<p class="hint">{t('settings.appearance.themesOffline')}</p>
 	{/if}
 
+	{#if !themeAllowed}
+		<p class="hint">{t('groups.permissions.off.changeTheme')}</p>
+	{:else}
 	<fieldset class="segmented">
 		<legend>{t('settings.appearance.mode.legend')}</legend>
 		{#each MODES as mode (mode)}
@@ -178,9 +230,9 @@
 		<div class="slot">
 			<fieldset class="themes">
 				<legend>{t(SLOT_LABELS[slot])}</legend>
-				{#each slotThemeGroups(store.themes, slot, draft[slot].theme) as group (group.family)}
+				{#each slotThemeGroups(store.themes, slot, draft[slot].theme) as group (group.own ? 'own' : `family:${group.family}`)}
 					<div class="group">
-						<span class="group-label" aria-hidden="true">{group.family || t('settings.appearance.noFamily')}</span>
+						<span class="group-label" aria-hidden="true">{group.own ? t('settings.appearance.ownThemes') : group.family || t('settings.appearance.noFamily')}</span>
 						{#each group.themes as theme (theme.id)}
 							<label class="chip"
 								><input
@@ -216,6 +268,9 @@
 			</fieldset>
 		</div>
 	{/each}
+
+	<p class="own-link"><a href="/settings/themes">{t('settings.appearance.makeTheme')}</a></p>
+	{/if}
 
 	<fieldset class="segmented">
 		<legend>{t('settings.appearance.corners.legend')}</legend>
@@ -267,6 +322,138 @@
 		{/if}
 	</fieldset>
 
+	<Section title={t('settings.appearance.reading.title')} level={3}>
+		<div class="reading">
+			<p class="hint">{t('settings.appearance.reading.hint')}</p>
+
+			<fieldset class="segmented">
+				<legend>{t('settings.appearance.uiSize.legend')}</legend>
+				{#each UI_SIZES as size (size)}
+					<label
+						><input
+							type="radio"
+							name="appearance-ui-size"
+							value={size}
+							checked={draft.uiSize === size}
+							onchange={() => update({ ...draft, uiSize: size }, editing)}
+						/><span>{t('settings.appearance.size.percent', { percent: size })}</span></label
+					>
+				{/each}
+			</fieldset>
+
+			<fieldset class="segmented" aria-describedby="appearance-study-size-hint">
+				<legend>{t('settings.appearance.studySize.legend')}</legend>
+				{#each STUDY_SIZES as size (size)}
+					<label
+						><input
+							type="radio"
+							name="appearance-study-size"
+							value={size}
+							checked={draft.studySize === size}
+							onchange={() => update({ ...draft, studySize: size }, editing)}
+						/><span>{t('settings.appearance.size.percent', { percent: size })}</span></label
+					>
+				{/each}
+				<p class="hint" id="appearance-study-size-hint">{t('settings.appearance.studySize.hint')}</p>
+			</fieldset>
+
+			<fieldset class="segmented" aria-describedby="appearance-latin-font-hint">
+				<legend>{t('settings.appearance.latinFont.legend')}</legend>
+				{#each LATIN_FONTS as font (font)}
+					<label
+						><input
+							type="radio"
+							name="appearance-latin-font"
+							value={font}
+							checked={draft.latinFont === font}
+							onchange={() => update({ ...draft, latinFont: font }, editing)}
+						/><span style:font-family={latinLabelFont(font)}>{t(LATIN_LABELS[font])}</span></label
+					>
+				{/each}
+				<p class="hint" id="appearance-latin-font-hint">
+					{t('settings.appearance.latinFont.hint')}
+					{#if latinSystemOnly}{t('settings.appearance.latinFont.system')}{/if}
+				</p>
+			</fieldset>
+
+			<fieldset class="segmented">
+				<legend>{t('settings.appearance.lineSpacing.legend')}</legend>
+				{#each LINE_SPACINGS as spacing (spacing)}
+					<label
+						><input
+							type="radio"
+							name="appearance-line-spacing"
+							value={spacing}
+							checked={draft.lineSpacing === spacing}
+							onchange={() => update({ ...draft, lineSpacing: spacing }, editing)}
+						/><span>{t(LINE_LABELS[spacing])}</span></label
+					>
+				{/each}
+			</fieldset>
+
+			<fieldset class="segmented" aria-describedby="appearance-text-spacing-hint">
+				<legend>{t('settings.appearance.letterSpacing.legend')}</legend>
+				{#each TEXT_SPACINGS as spacing (spacing)}
+					<label
+						><input
+							type="radio"
+							name="appearance-letter-spacing"
+							value={spacing}
+							checked={draft.letterSpacing === spacing}
+							onchange={() => update({ ...draft, letterSpacing: spacing }, editing)}
+						/><span>{t(TEXT_SPACING_LABELS[spacing])}</span></label
+					>
+				{/each}
+			</fieldset>
+
+			<fieldset class="segmented" aria-describedby="appearance-text-spacing-hint">
+				<legend>{t('settings.appearance.wordSpacing.legend')}</legend>
+				{#each TEXT_SPACINGS as spacing (spacing)}
+					<label
+						><input
+							type="radio"
+							name="appearance-word-spacing"
+							value={spacing}
+							checked={draft.wordSpacing === spacing}
+							onchange={() => update({ ...draft, wordSpacing: spacing }, editing)}
+						/><span>{t(TEXT_SPACING_LABELS[spacing])}</span></label
+					>
+				{/each}
+				<p class="hint" id="appearance-text-spacing-hint">{t('settings.appearance.textSpacing.hint')}</p>
+			</fieldset>
+
+			<fieldset class="segmented" aria-describedby="appearance-contrast-hint">
+				<legend>{t('settings.appearance.contrast.legend')}</legend>
+				{#each CONTRASTS as contrast (contrast)}
+					<label
+						><input
+							type="radio"
+							name="appearance-contrast"
+							value={contrast}
+							checked={draft.contrast === contrast}
+							onchange={() => update({ ...draft, contrast }, editing)}
+						/><span>{t(CONTRAST_LABELS[contrast])}</span></label
+					>
+				{/each}
+				<p class="hint" id="appearance-contrast-hint">
+					{contrastOn ? t('settings.appearance.contrast.active') : t('settings.appearance.contrast.hint')}
+				</p>
+			</fieldset>
+
+			<div class="ruler">
+				<label class="check"
+					><input
+						type="checkbox"
+						checked={draft.readingRuler}
+						aria-describedby="appearance-ruler-hint"
+						onchange={(e) => update({ ...draft, readingRuler: e.currentTarget.checked }, editing)}
+					/><span>{t('settings.appearance.readingRuler.label')}</span></label
+				>
+				<p class="hint" id="appearance-ruler-hint">{t('settings.appearance.readingRuler.hint')}</p>
+			</div>
+		</div>
+	</Section>
+
 	<Section title={t('settings.appearance.preview.title')} level={3}>
 		<!-- Panel raised: the live sample is an inset that reads as one object (#106). -->
 		<Panel raised><div class="sample">
@@ -275,6 +462,13 @@
 			<p class="hanzi">
 				{#each HANZI_SAMPLES as sample (sample.script)}<span lang={SAMPLE_LANG[sample.script]}>{sample.text}</span>{/each}
 			</p>
+			<!-- The reading settings (#234) at work: study text at the study size and line spacing, its romanisation
+			     and a translation in the Latin font and spacing. -->
+			<div class="study-sample">
+				<p lang={SAMPLE_LANG.Hans}>{READING_SAMPLE.text}</p>
+				{#if roman.shows('pinyin')}<p lang={readingLang('pinyin', READING_SAMPLE.lang)} class="roman">{READING_SAMPLE.pinyin}</p>{/if}
+				<p class="translation">{t('settings.appearance.preview.translation')}</p>
+			</div>
 			<p class="reading">
 				<Msg key="settings.appearance.preview.reading"
 					>{#snippet fresh(text: string)}<span class="w-new w-end">{text}</span>{/snippet}{#snippet learning(
@@ -440,6 +634,35 @@
 		}
 	}
 
+	.reading {
+		display: grid;
+		gap: var(--space-4);
+	}
+	.ruler {
+		display: grid;
+		gap: var(--space-1);
+	}
+	.check {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--space-2);
+		cursor: pointer;
+	}
+	.study-sample {
+		display: grid;
+		gap: var(--space-1);
+	}
+	.study-sample p:first-child {
+		font-size: calc(1.25rem * var(--study-scale, 1));
+		line-height: calc(2.2 * var(--line-scale, 1));
+	}
+	.study-sample .roman,
+	.study-sample .translation {
+		line-height: var(--line-body);
+	}
+	.study-sample .roman {
+		color: var(--reading-accent);
+	}
 	.sample .hanzi {
 		display: flex;
 		flex-wrap: wrap;
@@ -505,6 +728,9 @@
 		font-weight: var(--weight-medium);
 	}
 	.status {
+		margin: 0;
+	}
+	.own-link {
 		margin: 0;
 	}
 </style>

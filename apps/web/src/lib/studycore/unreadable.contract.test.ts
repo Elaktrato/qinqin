@@ -8,7 +8,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import fixture from '../../../../../docs/contracts/sync/unreadable-rows.json';
 import { parsePullPage } from '$lib/sync/pager';
 import { STUDY_COLLECTIONS, type StudyCollection } from './rows';
-import { addCard } from '$lib/features/flashcards/commands/cards';
+import { addCard, unskipKind } from '$lib/features/flashcards/commands/cards';
 import { deleteDeck, saveDeckCardTypes, saveDeckCardTypesForDecks } from '$lib/features/flashcards/commands/decks';
 import { loadRawStudyData, loadStudyData, studyPullPages } from './data';
 import { saveDeckLimits, saveWorkspaceLimits, setActiveSet } from '$lib/features/flashcards/commands/settings';
@@ -150,6 +150,37 @@ describe('docs/contracts/sync/unreadable-rows.json', () => {
 		await deleteDeck(ctx.session.study, WS, fixture.expect.readable.decks[0]);
 		expect(pushedKeys()).toContain(`decks:${fixture.expect.readable.decks[0]}`);
 		expect(pushedKeys().filter((k) => k.startsWith('deckSettings:'))).toEqual([]);
+	});
+
+	it('a card of a foreign kind is protected but neither loaded nor counted (contract 61)', async () => {
+		const data = await loadStudyData(ctx.session.study, WS);
+		const raw = await loadRawStudyData(ctx.session.study, WS);
+		for (const id of fixture.expect.foreign.cards) {
+			expect(data.cards.map((c) => c.id)).not.toContain(id);
+			expect(raw.unreadable.has(`cards:${id}`)).toBe(true);
+		}
+		// Only the damaged cards and the newer member count: the foreign kind does not.
+		expect(ctx.session.study.unreadable.report?.counts.cards).toBe(fixture.expect.unreadable.cards);
+		// A new card of that word never takes the protected id either (freshCardId).
+		await expect(addCard(ctx.session.study, WS, 1202)).resolves.toBeDefined();
+	});
+
+	it('writes a newer client\'s kinds back unchanged when a vocab card or a deck is edited (contract 61)', async () => {
+		const [cardId, keptSkips] = Object.entries(fixture.expect.kept.cards)[0];
+		const [deckId, keptTypes] = Object.entries(fixture.expect.kept.deckSettings)[0];
+		const data = await loadStudyData(ctx.session.study, WS);
+		const card = data.cards.find((c) => c.id === cardId)!;
+		expect(card.keptSkipKinds).toEqual(keptSkips);
+		expect(card.skipKinds ?? []).not.toEqual(expect.arrayContaining(keptSkips));
+		expect(data.deckSettings?.[deckId]?.keptCardTypes).toEqual(keptTypes);
+		await unskipKind(ctx.session.study, WS, card.entryId, 'tone');
+		await saveDeckCardTypes(ctx.session.study, WS, deckId, ['cloze']);
+		const items = pushes().flatMap((body) => [...(body.cards ?? []), ...(body.deckSettings ?? [])]);
+		const pushedCard = items.find((item) => item.id === cardId)!;
+		// tone leaves; the known kinds stay, then the newer client's ones, unchanged.
+		expect(pushedCard.skipKinds).toEqual([...(card.skipKinds ?? []).filter((kind) => kind !== 'tone'), ...keptSkips]);
+		const pushedDeck = items.find((item) => item.deckId === deckId)!;
+		expect(pushedDeck.cardTypes).toEqual(['cloze', ...keptTypes]);
 	});
 
 	it('a load still in flight when the session ends reports nothing and counts no pages (#173)', async () => {

@@ -1,0 +1,148 @@
+# Hardening a server
+
+A checklist for running qinqin on the internet, with the reason for each step. The defaults of `docker-compose.yml`
+are already the safe ones where qinqin can choose; the rest depends on your proxy, host and habits. What qinqin
+protects and against whom: the [threat model](https://github.com/Elaktrato/qinqin/blob/develop/docs/security/threat-model.md);
+reporting a vulnerability: [SECURITY.md](https://github.com/Elaktrato/qinqin/blob/develop/SECURITY.md).
+
+## HTTPS and `QINQIN_PUBLIC_URL`
+
+- **Serve qinqin over HTTPS only.** The app speaks plain HTTP on port 8080 and expects a reverse proxy to end TLS
+  ([Reverse proxy, rate limiting and trusted proxies](Admin-proxy-and-rate-limiting)). The sign-in token travels in
+  the `Authorization` header of every request; over plain HTTP anyone on the path can read it.
+- **Set `QINQIN_PUBLIC_URL`** to the address people type, for example `https://qinqin.example.org`. With an `https://`
+  address the server sends `Strict-Transport-Security` (one year, this host only), so browsers stop trying HTTP.
+  Passkeys and sign-in services (OpenID Connect) need it too, and Settings → Admin → Health warns when the address a
+  request arrived at differs from it ([Health checks](Admin-health)).
+- **Redirect HTTP to HTTPS at the proxy** and use a certificate chain phones trust (the [Android app](Android) uses the
+  system trust store only).
+
+## The reverse proxy
+
+- **Do not add security headers of your own.** qinqin sets its own `Content-Security-Policy`, `X-Frame-Options`,
+  `Referrer-Policy`, `X-Content-Type-Options`, COOP, CORP, `Permissions-Policy` and HSTS
+  ([Security headers](Admin-proxy-and-rate-limiting#security-headers)). A second CSP from the proxy is enforced as
+  well and can only break the app; remove any `Content-Security-Policy` a proxy template adds for this host.
+- **Do not cache `/api/`**, `/service-worker.js` or `/manifest.webmanifest`. Most API answers carry no
+  `Cache-Control`, so a proxy cache could hand one person's data to another.
+- **Forwarded headers.** Send `X-Forwarded-For` (nginx: `$proxy_add_x_forwarded_for`), plus `X-Forwarded-Proto` and
+  `Host` or `X-Forwarded-Host`. The sign-in limits count per client address and believe `X-Forwarded-For` only from a
+  trusted proxy; the Health page uses the other two to compare the address with `QINQIN_PUBLIC_URL`.
+- **Trusted proxies.** The compose file trusts no forwarded header (`none`). Behind a proxy set
+  `QINQIN_TRUSTED_PROXIES` to its address, or `private` for a proxy on the Docker network or the host, and then keep
+  port 8080 off the public interfaces
+  ([Trusted proxies and client addresses](Admin-proxy-and-rate-limiting#trusted-proxies-and-client-addresses)).
+  Docker's userland proxy can make any outside client arrive from a private address, so with `private` and the port
+  published on every interface a client could forge the header and get a fresh limit per request.
+- **Rate limiting.** qinqin throttles sign-in, registration, codes, resets, mail, uploads, AI calls, lookups and
+  segmentation itself, in memory ([Sign-in throttling](Admin-proxy-and-rate-limiting#sign-in-throttling),
+  [Other limits](Admin-proxy-and-rate-limiting#other-limits)); a restart clears those counters. A proxy limit on
+  `/api/auth/` is a useful second layer that survives restarts. Keep any limit on the rest of `/api/` generous:
+  dictionary look-ups allow bursts of 300 per client and sync sends many requests after a device was offline.
+- **Body size and timeouts**: at least 130 MB and 180 s, as on the proxy page; nothing tighter is needed for safety,
+  since uploads have their own caps and deadlines ([Upload limits](Admin-upload-limits)).
+
+## Accounts
+
+- **The first administrator**: use the generated password from the log or `QINQIN_BOOTSTRAP_PASSWORD`, and **remove
+  `QINQIN_BOOTSTRAP_PASSWORD` from the stack** after the first sign-in ([the bootstrap administrator](Admin-deploying#the-bootstrap-administrator)).
+- **Give every administrator a second step**: an authenticator app or a passkey (Settings → Account). Admin changes
+  that lower protection, the server backup and updates then ask for it. With email set up you can require two-step
+  sign-in for everyone ([Email, two-step sign-in and security](Admin-email-and-security#two-step-sign-in)).
+- **Registration** is closed by default; open it only as far as you need, or use invites or the approval mode
+  ([Users and registration](Admin-users-and-registration)).
+
+## `QINQIN_SECRET`
+
+- **Set it** (`head -c 32 /dev/urandom | base64`): it seals AI keys, the SMTP password, authenticator secrets, the push
+  key, sign-in service secrets and the off-site credential. Without it those features stay off.
+- **Keep it out of the data volume and out of backups**: in a password manager or your deployment's secret store.
+  Someone with a server backup *and* the secret has everything.
+- **Check and rotate**: `qinqin secret status` counts the sealed values per secret; `qinqin secret rotate` re-seals
+  them under a new one in one transaction (the secrets come from the environment, never arguments). Rotate when an
+  administrator who knew it leaves or when it may have leaked
+  ([Checking and rotating `QINQIN_SECRET`](Admin-secrets#checking-and-rotating-qinqin_secret)).
+- Prefer the `_FILE` forms with Docker or Portainer secrets where they exist: `QINQIN_UPDATE_URL_FILE`,
+  `QINQIN_UPDATE_PROVIDER_TOKEN_FILE`, `QINQIN_METRICS_TOKEN_FILE`.
+
+## Backups
+
+- **Off-site, encrypted.** Settings → Admin → Backup → Off-site backups sends the whole server, encrypted with a key
+  only your **backup passphrase** opens, to S3-compatible storage, WebDAV or a mounted directory on a schedule
+  ([Off-site backups](Admin-backup-and-recovery#off-site-backups)). Neither the database nor `QINQIN_SECRET` can
+  decrypt them. Keep the passphrase apart from the server.
+- **Store backups off the host.** A backup on the same disk dies with it. `qinqin backup` from cron writes an
+  unencrypted archive (readable by its owner only): move it off the host and store it like the secret, or encrypt it
+  yourself.
+- **Test the restore.** Use **Restore test** after setting up and now and then
+  ([Restore test](Admin-backup-and-recovery#restore-test)); once in a while restore an archive onto a spare instance
+  ([Restoring a server backup](Admin-backup-and-recovery#restoring-a-server-backup-offline)).
+- **After restoring**, sign everyone out: a backup brings back sessions and tokens revoked after it was taken.
+
+## Updates
+
+- **Pin a release tag** in `QINQIN_IMAGE` (`ghcr.io/elaktrato/qinqin:v<version>`) and read the release notes before
+  each upgrade ([Upgrading](Admin-upgrading)). Security fixes go into the newest release only.
+- **The release check is off by default.** Tick Settings → Admin → Updates → **Check for new releases** to be told about
+  new versions; it sends only your server's address and a fixed user agent to `api.github.com`, when an administrator
+  opens that page ([Updates and the release check](Admin-updates)). Or watch the repository's releases on GitHub.
+- **Never give qinqin the Docker socket.** To apply updates from the app use a provider outside the container: a
+  Portainer webhook, a Watchtower sidecar or the host agent ([Applying an update](Admin-updates#applying-an-update)).
+  A Portainer webhook URL and a Watchtower token are secrets: pass them as files. Watchtower: use a maintained fork,
+  give only it the socket, and run it with `--label-enable` so it updates only labelled containers. Leave
+  `QINQIN_UPDATE_ALLOW_PRIVATE` off unless the provider is on your network.
+- **Maintenance mode** before an update or a restore keeps writes out while you work
+  ([Maintenance mode](Admin-maintenance)): `qinqin maintenance on --message "…"`, or `QINQIN_MAINTENANCE=on` for a
+  restore by hand.
+
+## Metrics
+
+Metrics are off unless `QINQIN_METRICS_ADDR` is set, and never served on the app's port. **Never publish the metrics
+port** or route it through the public proxy: keep it on loopback, or on an internal Docker network shared only with
+Prometheus, and set `QINQIN_METRICS_TOKEN_FILE` (the server refuses a non-loopback address without a token)
+([Metrics](Admin-metrics)).
+
+## Outbound requests
+
+The server contacts other hosts only for features you use (AI, push, mail, sign-in services, off-site backups, the
+reader's imports, the update provider and release check), and never reaches link-local or cloud-metadata addresses.
+Each feature refuses loopback and private addresses unless its switch is on:
+
+| Switch | Turn it on only when |
+|---|---|
+| `QINQIN_OIDC_ALLOW_PRIVATE` | your identity provider is on your LAN |
+| `QINQIN_IMPORT_ALLOW_PRIVATE` | learners must import pages from an intranet. **Leave it off otherwise**: any signed-in user can ask the server to fetch a URL, and this lets them reach your network |
+| `QINQIN_AI_ALLOW_PRIVATE` | an AI endpoint (Ollama) runs on your LAN, and you trust every administrator |
+| `QINQIN_SMTP_ALLOW_PRIVATE` | the mail relay is in your LAN or stack |
+| `QINQIN_BACKUP_ALLOW_PRIVATE` | the off-site target (MinIO, Nextcloud) is in your LAN |
+| `QINQIN_UPDATE_ALLOW_PRIVATE` | the update provider (Watchtower, Portainer) is in your LAN or stack |
+
+If the host can reach sensitive internal services, an egress firewall for the container adds a second layer.
+
+## The container and the host
+
+- **Root.** The image has no `USER`: the server runs as root inside the container. The compose file sets
+  `no-new-privileges` and mounts no Docker socket. A `user:` override is not tested (the data directory must stay
+  writable). For an unprivileged process on the host, run the container under Docker's user-namespace remapping or
+  rootless Docker or Podman; with rootless networking keep `QINQIN_TRUSTED_PROXIES` at `none` or your proxy's exact address,
+  since client addresses can then look private.
+- **Files.** The server creates its files for its own user only and removes group and other access from the data
+  directory, the database and `backups/` at start ([Files on disk](Admin-secrets#files-on-disk)). Keep the data volume
+  and any bind-mounted backup directory unreadable to other host users.
+- **Resource caps** (`mem_limit`, `cpus` in the compose file) are commented out on purpose; set them once you know
+  your instance's needs, after the first seed.
+- Keep the host, Docker and the proxy updated; qinqin's image already takes the Alpine security fixes at build time.
+
+## Never expose publicly
+
+- **Port 8080 next to the proxy.** Publish it on loopback (`127.0.0.1:8080:8080`) or keep it on the proxy's network;
+  a direct path skips HTTPS and, with `QINQIN_TRUSTED_PROXIES=private`, lets clients forge their address.
+- **The metrics port** (`QINQIN_METRICS_ADDR`) and Prometheus.
+- **The Docker socket**, Portainer's and Watchtower's APIs, and the host agent's shared directory
+  (`QINQIN_UPDATE_AGENT_DIR`).
+- **The data volume and backups**: `/data`, `/data/backups`, `QINQIN_BACKUP_LOCAL_DIR`, never served by a web server
+  or shared readable.
+- **The environment**: a `.env` file or stack variables holding `QINQIN_SECRET`, tokens or webhook URLs, never in a
+  repository or a screenshot.
+- **Your mail relay**: a relay that accepts mail from the qinqin container without a password must not accept it from
+  the internet.

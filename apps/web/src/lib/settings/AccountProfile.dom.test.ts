@@ -29,6 +29,7 @@ beforeEach(() => {
 	ctx.app.auth.set({ token: 'tok', user: me() });
 	vi.mocked(api).mockImplementation((async (url: string, opts?: { method?: string }) => {
 		if (url === '/api/auth/options') return { emailPolicy: policy };
+		if (url === '/api/account/storage') return { categories: [], totalBytes: 0, totalLimitBytes: 0, near: [], full: [] };
 		if (url === '/api/account/sessions') return { sessions: [] };
 		if (url === '/api/account/tokens' && !opts?.method) return { accessTokens: [] };
 		if (url === '/api/account/email') return { email: 'a@example.org', emailVerified: false };

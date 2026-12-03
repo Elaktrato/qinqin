@@ -32,6 +32,37 @@ var auditKeys = map[string]bool{
 	// token is limited to a workspace, and how many tokens a containment
 	// action revoked. Never the name (user text) or the hint.
 	"tokenId": true, "days": true, "limited": true, "tokens": true,
+	// Storage actions (#310): how many bytes a removal freed.
+	"bytes": true,
+	// Storage quotas (#317): the limits a change set, in bytes (0: no
+	// limit; a key left out is not set).
+	"total": true, "books": true, "journalPhotos": true, "avatars": true,
+	// Updates (#153, #155): the provider kind, whether the backup gate was
+	// skipped, a failure's kind code; whether a server backup held the
+	// database. Never a URL or a token.
+	"provider": true, "backupSkipped": true, "reason": true, "db": true,
+	// Passkeys (#156): the row id of a passkey and how many a reset removed.
+	// Never the label, the credential id or the key.
+	"passkeyId": true, "passkeys": true,
+	// Groups (#313): the group's id (never its name, which is user text);
+	// a role change's new role goes in "to", a removal's member count in "count".
+	"groupId": true,
+	// Registration approval (#321): whether a decision mail was queued.
+	// Never the administrator's message.
+	"notified": true,
+	// Announcements (#320): the announcement's id (never its text).
+	"announcementId": true,
+	// Safety (#329): the report's id and the target's kind (a fixed name,
+	// such as user or deck); the reason and the action are fixed codes in
+	// "reason" and "to". Never the note or a warning's message.
+	"reportId": true, "kind": true,
+	// Shared decks (#142): the deck's id on a takedown or an approval.
+	"deckId": true,
+	// Dictionary corrections (#333): the correction's id; its kind goes in
+	// "kind", its group in "groupId". Never the text, the reason or the note.
+	"correctionId": true,
+	// Sign-in providers (#337) use "provider" (the provider's slug, chosen by
+	// an administrator) and "field"; never a subject, an email or a token.
 }
 
 // maxAuditValue caps a string detail value (in bytes).

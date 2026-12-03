@@ -75,7 +75,9 @@ is dropped and an unknown `kind` is a mistake.
 ## Follow-up questions
 
 Issue #298: the learner asks about a correction. Every correction of a review and of a conversation's learner
-message has a thread; an entry's review also has one thread about the whole review. Typed storage (table
+message has a thread; an entry's review also has one thread about the whole review. A translation exercise (#307,
+`translation/README.md`) is a third source, `exercise`: its corrections and its whole review have threads like an
+entry's (routes `/api/translation/exercises/{id}/followups…`; the question also sends the exercise's prompt). Typed storage (table
 `journal_followups`, migration 062): one **follow-ups document** per entry or conversation. Rules and cases:
 [`followups.json`](followups.json). Every route takes `?workspace=` as above, `{source}` is `entries/{id}` or
 `conversations/{id}`; none takes an access token, none is cached offline:
@@ -124,6 +126,32 @@ Rules (`followups.json`):
 - **Reads** (`reads`): a client reads leniently: an unknown source reads as `entry`, missing lists as empty, a thread
   without a string `annotationId` and a message of another role or without text are dropped, a non-boolean
   `originalOk` is absent, a mark that is not a string is dropped.
+
+## Watch out (grammar points)
+
+Issue #375: a grammar point's page shows the learner's own journal corrections that match it. Rules and cases:
+[`watch-out.json`](watch-out.json). Computed on read; **nothing is stored**, so the line goes with the entry, a new
+review, a "not a mistake" mark, the workspace and the account, and needs no backup or deletion-preview entry.
+
+| Route | Does |
+| --- | --- |
+| `GET /api/journal/watch-out/{pack}/{lesson}?workspace=` | `{point, items: [{entryId, date, title, annotationId, quote, correction}], more}`: the matching corrections of the workspace's entries, newest `date` first (then newest `updatedAt`), then in the review's order, at most `items`; `more` counts the rest. 404 `not_found` for a point that is not installed; a point of another language than the workspace's has no items. No access token; never cached offline |
+
+- **Corrections** (`corrections`): the annotations of each entry's current review that are mistakes (a stored `kind`
+  other than `suggestion`, as every client reads it), of category `grammar` (trimmed, case-folded) and not marked
+  "not a mistake" (the follow-ups' marks of that review). Conversations and translation exercises are not entries.
+- **Forms** (`forms`): a point's forms come from its title only: the runs of the language's script (Japanese: kana,
+  kanji, ー and 々; Chinese: Han; other languages have none), alternatives split at `/`, ` and `, commas, colons,
+  semicolons and spaces, a form's parts at `〜 ～ … + - .`, parenthetical glosses (`（time）`, `(に)`) dropped, each
+  form at least `minFormRunes` characters for the language (its parts together).
+- **Match** (`matches`): a correction matches a point when it **introduces** one of the point's forms: the
+  correction has every part in order, the quote has not, and one of the parts starts where the correction starts to
+  differ from the quote (after their longest common prefix). A form two points claim is nobody's unless `sameAs`
+  joins them (either direction, among the installed points of the language); a match shows on every point joined
+  so. Of the forms one correction introduces, one contained in another gives way. Topic tags are not used: a
+  correction carries no topic.
+- **Reads** (`reads`): a client reads leniently: missing members are empty, an item without a string `entryId`,
+  `quote` or `correction` is dropped, a `more` that is not a positive integer is 0.
 
 ## Review documents
 
@@ -184,6 +212,7 @@ list-only / missing sections rather than dropping it. An annotation whose
 | `review-docs.json` | stored document → what a client shows (kinds, legacy rows, bogus kinds, malformed fields, extra keys) | `apps/web/src/lib/features/journal/review.test.ts` |
 | `entries.json` | what `PUT` of an entry and of the settings accepts, the limits, the settings defaults and lenient reads | `server/internal/journal/entries_contract_test.go`, `apps/web/src/lib/features/journal/entries.contract.test.ts` |
 | `followups.json` | the limits of a follow-up thread, what an ask accepts, the stored answer, marks, older versions, mistake counts, lenient reads | `server/internal/journal/followups_contract_test.go`, `apps/web/src/lib/features/journal/followups/followups.contract.test.ts` |
+| `watch-out.json` | the forms of a grammar point's title, which corrections match a point, which annotations take part, lenient reads of the answer | `server/internal/grammar/forms_contract_test.go`, `server/internal/journal/watchout_contract_test.go`, `apps/web/src/lib/features/grammar/watchOut.test.ts` |
 | `conversations.json` | the levels and limits of a conversation, what a start and a turn accept, the transcript of a saved one, lenient reads | `server/internal/journal/conversation_contract_test.go`, `apps/web/src/lib/features/journal/conversation/conversations.contract.test.ts` |
 
 Fixtures win over code. The server is the only writer of `kind`; every client

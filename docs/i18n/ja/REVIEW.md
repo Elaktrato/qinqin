@@ -1,5 +1,100 @@
 # Review record: Japanese interface catalogue (ja, #145)
 
+## The v0.10.0 string review (2026-12-03, #376)
+
+### Who reviewed
+
+- **Reviewer A, "佐藤先生"**: an agent acting as a native-Japanese teacher and software localiser.
+- **Reviewer B, "高橋先生"**: an agent acting as a native-Japanese teacher and software localiser.
+- **Adjudicator**: an agent acting as a senior Japanese localisation editor and native Japanese teacher. It applied
+  the findings, settled the keys where A and B disagreed, and swept the whole web and mail catalogues for the
+  decisions below.
+- Date: 2026-12-03.
+
+Both reviewers read the same 1,496 keys independently (every web and mail string added or changed in v0.10.0 since
+the 2026-12-02 budget decision stopped per-issue reviews: friends, challenges, groups, the activity feed, shared
+journals, decks, mnemonics and books, moderation, corrections, announcements, maintenance, inactive accounts,
+sign-in services and the new mails), with the developer's note for each key and this glossary. **No person has
+reviewed these strings.** They ship as reviewed by agents only; a native speaker should still read them.
+
+### Counts
+
+| Reviewer | error | improve | total | glossary proposals |
+|---|---|---|---|---|
+| A (佐藤先生) | 24 | 80 | 104 | 15 |
+| B (高橋先生) | 34 | 71 | 105 | 16 |
+| total | 58 | 151 | 209 | 31 |
+
+The findings cover 138 keys (135 web, 3 mail); both reviewers flagged 71 of them.
+
+| Outcome | A | B | total |
+|---|---|---|---|
+| applied as proposed | 83 | 76 | 159 |
+| merged (the other reviewer's wording, a combined one, or adapted to a decision) | 18 | 28 | 46 |
+| decided against | 3 | 1 | 4 |
+
+Every error finding is fixed. Decided against: A's 管理者 for "moderator" in `flashcards.shared.comments.hidden`,
+`flashcards.shared.hidden` and `notes.shared.hidden` (see the moderator ruling), and B's 最終利用 in
+`account.linked.lastUsed` (a linked account is a sign-in credential: 最終使用 as `account.passkeys.lastUsed` and the
+access tokens; 最終利用 stays for a person's activity). The sweep changed 15 more strings that neither reviewer
+flagged (below). Rating decimals need no change for Japanese: 「★4.5」 keeps the full stop.
+
+### Glossary decisions
+
+| Term | Before | Now | Why |
+|---|---|---|---|
+| moderator(s) | モデレーター / 管理者 mixed | モデレーター (B) | moderation is a function that server admins and group admins both perform; 管理者 is the admin role, and a bare 管理者 must not stand for group admins (#313). Where the role matters: サーバー管理者 / グループ管理者 |
+| nudge | 通知 | 声かけ (声かけをミュート / 声かけのミュートを解除) | A, B: 通知 stays for push, mail and device notifications only |
+| friend / end a friendship | フレンド, one 友達; 削除 | フレンド / フレンド解除 | A, B (解除: B); friend requests keep 承認 / 拒否 (SNS convention) |
+| accept / decline a shared-goal proposal | 承認 / 拒否 | 承諾 / 辞退 | A: a proposal is accepted like an invitation (#313) |
+| learner / student / member | 学習者, 生徒, メンバー | 生徒 only for class assignments; メンバー for a group's people; ユーザー for other accounts | A: admin text and "other learners" are ユーザー (#310); 学習者 is not used in new UI text |
+| mnemonic | 覚え方 | 覚え方 | A, B: already consistent |
+| Report (to moderators) | 通報 / 報告 mixed | 通報; 報告 only for AI-example and picture reports | A, B: the buttons open the same #329 dialog |
+| applaud | 拍手する（現在#件） | 拍手 (「{name}さんに拍手（現在#人）」) | A: verb-stem label; one clap per person |
+| Activity feed | アクティビティ (permission) | マイルストーン; permission マイルストーンの共有 | A, B: アクティビティ only for the group admins' numbers view, the admin overview and stats |
+| さん after usernames | mixed | social text yes (friends, challenges, feed, shared journals, mnemonics, books); admin, moderation (safety.*, incl. block and report) and audit text no | A, B |
+| review-queue states | 保留中 / 完了 | 確認待ち / 対応済み | A, B (保留 is bury); B's 却下・取り消し not taken: the tab name pairs with safety.queue.closed |
+| separator in a row | ・ | ／, or label：value where the first part is a kind (グループ：{name}) | A: ・ between a name and a date or version reads as "and"; stat lists keep ・ |
+| Latin names in Japanese text | Yomitan の辞書 | Yomitan辞書, .zipのまま | A, B (Yomitan辞書 as the older strings) |
+| "That did not work. Try again." | うまくいきませんでした。… | 操作に失敗しました。もう一度お試しください。 | the 2026-11-29 rule; 9 strings |
+| status lines | 〜を読み込んでいます… | 〜を読み込み中…, 追加中… | the 2026-11-29 rule; waiting lines (回答を待っています…) stay |
+| sign in / sign-in page | サインイン / ログイン画面 | ログイン / ログインページ | A, B; ログインページ as the four older strings |
+| level (course, HSK, JLPT) | レベル | 級 (「（3級）」) | A, B |
+| "Switched off, the person is also out of reach for others (there)." | ほかの人からも届かなくなります。 | オフにすると、ほかの人もこの機能で本人とやり取りできなくなります。 | A found it awkward, B gave a subject; 本人 as the other permission hints; social: …ほかの人も本人とやり取りできなくなります。 |
+| plain text | テキストのみ | プレーンテキスト（です。） | B, A |
+| range | ～ | 〜 (U+301C) | B |
+| publish a deck | 公開 | 共有 | B: every deck string says 共有 |
+| rating summary | 5点中4.5点 | 5点満点中4.5点 | B; the decimal stays a full stop |
+
+### Notable corrections
+
+- Meaning: `challenges.total.hint` (the total counts only the people you can see, not "the number of people");
+  `app.maintenance.reading(Until)` (reviews done during maintenance, not "the current review");
+  `groups.feed.preview.off` (the group does not see it, not the learner); `groups.class.done.marked`
+  完了（自己申告）, apart from the automatic 完了; `admin.corrections.introGroup/introServer` 辞書の内容より優先して
+  (not the calque 辞書の上から); `admin.maintenance.ended` (the devices send the waiting changes);
+  `entry.corrections.form.reason` 間違っている理由 (the English asks why, not where); `challenges.leave` /
+  `left` チャレンジへの参加をやめる (not ending the challenge); `admin.inactivity.preview.now` 現時点の対象.
+- Terms: 項目 (dictionary entry) no longer used for books and journal entries in the storage strings (参照元なし);
+  `apiError.oidcSubjectTaken` このサービスのアカウント (#337); `groups.class.mine.intro` グループ管理者;
+  `admin.inactivity.alwaysExempt` サーバー管理者.
+- Register and labels: 参加 / 除外 as stem buttons; 選択…; 公開予定 and 通常 for the announcement chip and
+  importance; 開始日時 / 終了日時 for the date fields; 評価の高い順 / インポート数の多い順; 共有設定を保存.
+- Mails: `mail.announcement.body` full-width colon; `mail.journalActivity.body` ご自身が共有またはコメントした日記;
+  `mail.inactiveDisabled.body` ログインできなくなりました (B asked for 今後; a change of state fits better, since the
+  next line says how to get the account back).
+
+### Sweep outside the flagged keys (15 strings)
+
+さん in `friends.add.askNamed`, `friends.goal.barNamed`, `friends.goal.proposeNamed`, `friends.nudge.sendNamed`,
+`friends.nudges.keepGoing`, `friends.nudges.studyTogether`, `friends.requests.acceptNamed` / `cancelNamed` /
+`declineNamed`, `challenges.people.barNamed`; `announcements.editor.signInHint` ログインページ;
+`announcements.editor.problem.end` 終了日時は開始日時より後に; `groups.permissions.key.publishDecks.hint` 共有;
+`admin.storage.item` {kind}／{owner}; `packs.contrast.color.accent` アクセントカラー（{name}） (no space before the
+placeholder; it is also embedded as {bg} in {bg}上の{fg}). Left as they are: 調べています… and the 〜を待っています…
+waiting lines (glossary), number labels such as 復習 {count} (glossary), 通知 in the reminder settings (real
+notifications), 公開範囲 in the deck dialog, and the stat lists joined with ・.
+
 ## Who reviewed
 
 - **Reviewer A, "佐藤先生"**: an agent acting as a native-Japanese teacher, at high reasoning effort.
@@ -163,3 +258,712 @@ OpenJLPT grammar pack:
   level name and reads heavily first. Not applied (orchestrator: keep as is): 「{level}の「{title}」と同じ文法項目です」.
 - `grammar.browse.alsoIn` (「{pack}にもあります：」) and `grammar.lesson.related` (「ほかのレッスンにある同じ文法項目」):
   no finding; kept.
+
+## Suspended cards (2026-11-30, v0.10.0 #302)
+
+25 new keys (`study.actions.(un)suspended`, `study.session.suspend*`/`unsuspend*`, `entry.study.suspend*`,
+`entry.cards.(un)suspend*`/`showSuspended`, `flashcards.deck.suspendedCount`, `stats.summary.suspended`,
+`stats.map.cellPaused`/`tipPaused`), plus `stats.map.cell` from the fix wave. Read by two native-Japanese teacher
+agents ("Sato", "Tanaka"); both: ship after fixes, nothing blocking.
+
+- The term: Sato proposed Anki JP's 休止 / 休止を解除 / 休止中 for every key (not 保留, which is bury here), as an owner
+  decision. Not applied (orchestrator ruling, also in the #302 plan): 出題停止 / 出題を再開 / 出題停止中 stays: it
+  explains itself to learners who never used Anki, and both teachers call it clear. Cost if wrong: renaming about 12
+  strings.
+- `study.session.unsuspendedNote`: Sato: もう一度 is the Again button's label; 現在のカード as in
+  `study.session.regrade.return`; pair it with suspendedNote. Applied: 「カードの出題を再開しました。現在のカードの次に出題されます。」
+- `study.session.suspendedNote`: Sato: 「再開できます」 alone can read as resuming the session. Applied, and it now names
+  the visible Back button for phones (orchestrator, every language): 「カードの出題を停止しました。「戻る」（Zキー）で出題を再開できます。」
+- `stats.map.tipPaused`: both: the tip joins noun fragments with ' · ', so no です. Applied: 「すべてのカードが出題停止中」.
+- `stats.summary.suspended`: Sato (should-fix) and Tanaka (nit): one verb for two things (cards are not shown in
+  reviews, and not counted in recall); counter order カード#枚. Applied (Sato's wording):
+  「カード#枚が出題停止中です。復習には出題されず、想起率にも含まれません。」
+- `entry.study.suspendFailed`: Tanaka (should-fix), Sato (nit): 停止 is not 変更-d; the message serves both directions.
+  Applied (Tanaka): 「この単語の出題停止の設定を変更できませんでした。」
+- `study.session.suspendLabel`, `entry.study.suspendLabel`: Tanaka (nit): noun ending + colon + ます mixes styles;
+  「出なくなります」 is the change of state; Sato (nit): name the word's cards. Applied:
+  「このカードの出題を停止します。再開するまで復習に出なくなります。」 / 「この単語のカードの出題を停止します。再開するまで復習に出なくなります。」
+- `study.session.buried` (existing, outside this change): Sato: Anki JP says 今日の学習から除外 for bury and uses 保留 for
+  neither. Not changed here; a follow-up in the #302 plan.
+- `stats.map.cell` (new, 「{char}、{stage}」): the cell label was a hard-coded template with an ASCII comma.
+
+## Keyboard shortcuts (2026-11-30, #306)
+
+The 66 new keys of the `?` overlay, Settings → Keyboard and the study key line, read by two native-Japanese teacher
+agents ("Sato", "Tanaka"). One must-fix (both) plus should-fixes. Applied (orchestrator's decisions; where the two
+differed, the neighbouring strings' style decided):
+
+- `app.shortcuts.scope.study` (must-fix, both): 学習中 is reserved for the card state. Now 「学習セッション」 (glossary).
+- No space between a placeholder or Latin key and Japanese anywhere in the new keys (Sato, Tanaka): `inField`
+  「入力欄では{key}」, `hold` 「{key}を押したまま」, `reserved`, `clash`, `saved`, `listeningLabel`, `keysCustom`.
+- 初期設定 → 既定, the word every other Settings tab uses (both): `default` 「既定：{keys}」, `intro`, `resetLabel`
+  「「{action}」のキーを既定に戻す」, `resetDone` 「「{action}」のキーを既定に戻しました。」 (Sato: the key is the object),
+  `resetAllDone` 「すべてのショートカットを既定のキーに戻しました。」.
+- `settings.keyboard.reserved` (both): ブラウザ (glossary), Sato's wording.
+- `app.shortcuts.action.check` (both): 「答え合わせ」 (glossary, the tone card's button).
+- `app.shortcuts.scope.tiles` (both): 「並べ替えカード」.
+- `app.shortcuts.action.leave` (Tanaka): 「現在のカードに戻る」 (= study.session.regrade.return).
+- テキスト入力欄 → 入力欄 (both).
+- `app.shortcuts.action.closeLookup` (both): Tanaka's 「辞書のポップアップを閉じる」.
+- `app.shortcuts.action.highlight` (Sato): 「選択範囲をハイライト」 (= reader.highlights.bar).
+- `app.shortcuts.action.scan` (both): 「ポインターを合わせた単語を調べる」.
+- `settings.keyboard.clash` (Sato): 「…に割り当てられています。」 (the OS term); not Tanaka's 使われています.
+- `settings.keyboard.saved` (both): 「「{action}」のキーを{key}に変更しました。」.
+- `settings.keyboard.listeningLabel` (both): 「「{action}」の新しいキーを押してください（Escでキャンセル）」.
+- `app.shortcuts.action.choice` (Tanaka): 「{n}番の選択肢を選ぶ」; not Sato's 「選択肢{n}を選ぶ」.
+- `study.session.keysCustom` / `keysCustomNoHelp`: Sato's fragment style of the key lines (キー：…・…, no 。) with
+  「設定 → キーボード」; not Tanaka's sentence forms.
+- `settings.keyboard.intro` (both): 既定, 入力欄, 「?」キー, 設定したキー (Sato's wording).
+- `app.shortcuts.noKey` (Tanaka): 「未設定」. The composed 「キーキーなし」 is gone: grade labels without a key have their
+  own variants now (`study.session.grade*NoKey`).
+- Nits applied: `bookmark` 「しおりを追加・削除」 (Sato, as the reader says), `cancelDrag` 「ドラッグをキャンセル」 (both),
+  `prevSyllable`/`nextSyllable` 「前の音節へ」「次の音節へ」 (Sato), `key.space` 「Space」 (Tanaka, as the key line).
+- `app.shortcuts.action.grade` (orchestrator, for all languages): quote-free 「評価：{grade}」, since it is quoted again
+  inside other messages.
+- Not applied: Tanaka's nits on `scope.flip` (「答えを表示する前」) and `scope.grade` (「答えを表示したあと」); Sato did
+  not raise them and the orchestrator's list did not include them. Kept 「答えを見る前」「答えを見た後」.
+
+## Review forecast (2026-11-30, #304)
+
+The 21 new keys of the forecast widget (`widgets.forecast.*`, `stats.forecast.*`), read by two native-Japanese teacher
+agents ("Sato", "Tanaka"). One must-fix (Sato; Tanaka raised the same as a should-fix). Applied (orchestrator's
+decisions):
+
+- `stats.forecast.summary` (must-fix): a noun fragment without 。 ran straight into the `newCards` sentence in the same
+  paragraph. Now 「今後{days}日間の復習は#回、うち今日は{today}回です。」 (both proposed it). Code: the two sentences are
+  joined without the half-width space after 。 that the template used to leave (Tanaka).
+- `stats.forecast.newCards` (both: 「あります」 reads as if the cards merely exist; 上限に沿って is stiff): Tanaka's
+  「ほかに、1日の上限どおりに進めると新規カードが#枚出題されます。」; not Sato's 「…加わる見込みです。」.
+- `widgets.forecast.description` (both: 数日間 undersells 30 and 90 days): Tanaka's noun phrase 「今後の1日ごとの復習と新規
+  カード」 (like the neighbouring reviewsPerDay description); not Sato's sentence.
+- `widgets.forecast.empty` (Sato, nit): 今後 instead of これから, one term with the title.
+- `stats.forecast.dayTitle` (Sato should-fix, Tanaka nit): 「{day}：カード#枚」 (the counter with its noun).
+- Code (Sato, nit): the Home strip's spoken label uses the long weekday (水曜日), so a lone 水 is not read みず; the visible
+  label stays 水.
+- `stats.forecast.overdue` / `overdueAfter` (both, nit): 「…の分として数えています」.
+- `stats.forecast.note` (both, nit): 基づく in kanji, and Tanaka's 「次の復習が追加されます」.
+- `app.shortcuts.action.suspend` (both, a #306 leftover: alone in the list 出題を停止 reads like ending the session):
+  「カードの出題を停止」.
+- Not applied: `app.shortcuts.key.meta` → Win (both, nit; Meta stays, it also fits Linux), Tanaka's optional alignment
+  of `study.session.suspendedNote` (キー first).
+
+## Review ahead and cram (2026-11-30, #303)
+
+The 32 new keys of review ahead and cram (`study.practice.*`, `study.session.practice*`, `activity.source.practice.*`),
+read by two native-Japanese teacher agents ("Sato", "Tanaka"). No must-fix. Applied (orchestrator's decisions):
+
+- Behaviour, all languages (Tanaka, noted for the code; German and the English source the same): with 「通常の復習とし
+  て記録する」 on, the hints still said 「復習スケジュールは変わりません」. The promise is now its own line,
+  `study.practice.unchanged` 「復習スケジュールは変わりません。」, shown only while the answers are practice; the title is
+  neutral (「先取り復習・集中練習」); the hints lost the sentence. Test in `StudyModal.dom.test.ts`.
+- `study.practice.fromSetup` (both): 「ここで」 pointed at nothing (the practice view replaces the study window):
+  Tanaka's 「選択中のデッキ（または級）とカードの種類を使います。」; not Sato's 「学習の設定で選んだ…」.
+- `study.practice.sourceSetup` (both): 「選択中のデッキ・級」.
+- `study.practice.aheadHint` (both): 「数日以内」 does not fit 30 or 365 days, 「早い順」 needs its noun: Sato's
+  「指定した日数以内に復習予定日が来るカードを、予定日の早い順に出題します。」 (without the schedule sentence).
+- `study.practice.cramHint` (Tanaka): 「好きなカード」 can read as favourites: 「どのカードでも、何度でも練習できます。」
+- `study.practice.realVacation` (both): Tanaka's reason form 「休暇中は使えません。復習スケジュールが一時停止しているため
+  です。」
+- `study.practice.realNote` (Sato): 「次の復習間隔」.
+- `study.practice.days` (Sato): 「#日間」 (a bare 「1日」 reads as ついたち).
+- `study.practice.source` (both): 「出題するカード」. `study.practice.size` (Sato): 「出題枚数」; not Tanaka's
+  「1セッションの枚数」.
+- `study.session.practiceEmptyText` (both): 「条件に合うカードがありません。別の条件を選んでください。」 (orchestrator's
+  wording; not 「日数か」, which a cram over the setup's cards does not have).
+- Not applied: `study.practice.count` 「対象：カード#枚」 (Tanaka, nit); `study.session.emptyText` final 「。」 (Sato, nit,
+  outside #303: left for a catalogue sweep).
+
+
+## Card browser (2026-11-30, #305)
+
+The 121 new keys of the card browser, read by two native-Japanese teacher agents ("Sato", "Tanaka"). Applied
+(orchestrator's decisions):
+
+- `panel.stability` 安定度 (Tanaka, must-fix: the glossary's FSRS term) and the glossary row 間隔 / 安定度 / 難易度.
+- `state.review` 復習（期限前） (Sato must-fix, Tanaka should-fix: 復習待ち read as due now); not Tanaka's 次の復習待ち.
+  Glossary row updated.
+- The filter noun is フィルター as on the search page (Tanaka): `filters`, `filtersCount`, `filter.clear`, every
+  `saved.*` key (`saved.none` 保存したフィルターはありません); 絞り込み stays only as the verb in `linkHint`. Not
+  Sato's 保存した条件. Glossary row updated.
+- `col.lapses`, `filter.lapses` 忘却回数 (Sato); `filter.lapsesAtLeast` 下限 (Sato; both said 最少 is wrong).
+- `filter.dueFrom` 何日後から, `filter.dueTo` 何日後まで (Sato; both said 開始日/終了日 promise a date).
+- `filter.dueHint`, `delete.text` (選択したカードは…, 削除の直後なら), `reset.text` (カード#枚が新規カードに戻り…,
+  リセットの直後なら) as Sato rewrote them (Tanaka agreed on the points).
+- `working` 処理中…{total}枚中{done}枚 (both). `selectAll` 該当する#枚を選択 (Tanaka; no one-card variant needed:
+  it reads well for 1). `tag.invalid` as a polite request (both; Sato's wording). `count` 全#枚中{shown}枚 (Sato).
+  `filter.tags` タグ（選んだものをすべて含む） (both). `basesFailed` 検索は表記だけで行います (both asked; Sato's).
+- Behaviour, all languages: `panel.days` a plural with the number; tags quoted 「{tag}」 in the toasts.
+- Not applied (one reviewer only, nits): `linkHint` 中黒 (Sato); `title`/`flashcards.title.cards`/`listLabel`
+  カード一覧, `basesLoading` 項目#件…, `count` …を表示 (Tanaka).
+- New with the #303 merge: `bulk.cram` このカードを集中練習 (#303's term).
+
+
+## Multiple daily goals (2026-11-30, #162)
+
+The 21 new and changed keys of several daily goals (`goals.name.*`, `goals.item.status`, `settings.goal.*`,
+`weekly.goal.other*`, `weekly.term.otherGoal`, `widgets.goal.*`), read by two native-Japanese teacher agents ("Sato",
+"Tanaka"). No must-fix. Applied (orchestrator's decisions):
+
+- All languages: `settings.goal.formLabel` names the main goal 「このワークスペースのメインの目標」; the section title
+  stays 「1日の目標」 (no plural in Japanese).
+- `settings.goal.othersHint` (both, should-fix): one sentence joined with が, the other goals as the subject, ホーム画面
+  (Tanaka) and 含まれません (Sato).
+- `settings.goal.duplicate` (both, should-fix): Sato's 「この対象はすでにほかの目標で設定されています。…」.
+- `settings.goal.promoted` (both): two full sentences, 「{goal}が新しいメインの目標になりました。」.
+- `settings.goal.mainHint` (Tanaka): ホーム画面.
+- `settings.goal.hint` (Sato): 「すべての目標と目標の連続記録が一時停止します。」 (bare 連続記録 is the study streak).
+- `settings.goal.noLongerCounted` (both): 「{type}（集計対象外）」 (Tanaka's shorter form).
+- `settings.goal.full` (Sato): 「目標が上限の#個に達しました。」.
+- `widgets.goal.description` (Tanaka): the glossary term 目標の連続記録.
+
+## Leeches (2026-11-30, #66)
+
+The 19 new keys of leeches (`study.session.leech.*`, `flashcards.browse.filter.leech`, `flashcards.browse.saved.leeches`,
+`settings.leeches.*`), read by two native-Japanese teacher agents ("Sato", "Tanaka"). Applied (orchestrator's
+decisions):
+
+- `settings.leeches.hint` (Sato must-fix, Tanaka should-fix; the same text from both): 「忘却とは、復習済みのカードで「もう一度」
+  を選ぶことです。…忘却回数がすでに設定した回数に達しているカードは、次の学習セッションでリーチとして扱われます。」 (「その回数を忘れる」
+  read as "forgot the count"; 一度 next to もう一度; 学習セッション in full on a settings page).
+- Tag word order (Tanaka, should-fix): タグ「leech」 as the card browser writes tags (flashcards.browse.done.tagged,
+  panel.removeTag): `settings.leeches.action.tag` 「タグ「leech」を付ける」, `.suspend` 「タグ「leech」を付けて出題を停止する」,
+  `study.session.leech.tagged` / `.suspended`; glossary rows to match.
+- The three session lines (Sato, nit): 「これまでに#回忘れました」, so the count reads as the total.
+- `study.session.leech.offline` (both, nit): 「オンラインに戻ると、」 as the catalogue says it; Sato's 「リーチとして記録されます」.
+
+## Listening cards (2026-11-30, #135)
+
+The 23 new and changed keys of listening cards (`study.cardType.listening`, `study.session.kind.listening`,
+`study.session.keys.listening`, `study.setup.info.listening`, `settings.hints.kind.written*`, `flashcards.listening.*`,
+`flashcards.hint.shownWritten`, `flashcards.hint.written`, and the opt-in lists), read by two native-Japanese teacher
+agents ("Sato", "Tanaka") after a first builder-side review. Applied (orchestrator's decisions):
+
+- All languages (Tanaka, must-fix): the written-form hint was announced as the picture; new
+  `flashcards.hint.shownWritten` 「ヒント（表記）を表示しました。」.
+- The hidden label before the written form sat inside the study-language `lang` (Sato) and had a hard-coded ": "
+  (Tanaka): it now comes from `flashcards.hint.written` 「表記：{written}」, and only the word carries `lang`.
+- `flashcards.listening.play` (Tanaka): 「音声を再生」 (`playAgain` stays). Keys line 「Pで再生」 (Tanaka).
+- `skipNote` / `skipped` (Sato): 「評価は記録されず、カードの予定は変わりません。」 / 「今回はスキップしました。カードの予定は変わりません。」
+- `noSound.noClip`: 「この単語の録音が入った音声パックはインストールされていません。」 (the old line assumed packs were installed).
+- `noSound.noVoice` (Sato): ends 「…端末の音声出力（テキスト読み上げ）の設定で追加できます。」
+- Not applied: none.
+
+## Focus sessions (2026-11-30, #76)
+
+The 18 new keys of focus sessions (`study.focus.*`, `stats.map.practiseWeak`, `flashcards.widget.focus`), read by two
+native-Japanese teacher agents ("Sato", "Tanaka"). No must-fix. Applied (orchestrator's decisions):
+
+- `study.focus.start` (both, should-fix): 「苦手の練習を開始」; 「学習セッションを開始」 was too close to the normal
+  session's 「学習を開始」, and 「練習を開始」 is review ahead and cram's. Glossary row changed.
+- `study.focus.fromSetup` (both, should-fix): 「すべてのデッキから、選択中の種類のカードを出題します。」 (cards come from
+  the decks, not card types).
+- `study.focus.intro` (Tanaka should-fix, Sato nit): 「苦手なところを重点的に練習します。」; the second sentence unchanged.
+- `study.focus.weakHint` (both, nit): 「記憶がいちばん弱いカード」 (定着 is a card state) and one card per word:
+  「習得マップで特に苦手な漢字を含む単語ごとに1枚ずつ、記憶がいちばん弱いカードを出題します。」
+- `study.focus.leechesHint` (both, nit): ends 「…を出題します。」 like weakHint: 「何度も忘れてしまうカード（タグ「leech」付き）を出題します。」
+- `study.focus.tag` (Sato, nit): 「苦手練習」, an activity noun like 先取り復習 and 集中練習, not a verdict on the card.
+- Glossary (Tanaka): a note that 苦手を練習 is shared with the Practice page's drills on purpose.
+- Not applied: 「苦手を復習」 throughout (Tanaka, optional), the legend 出題するカード (Sato, optional; 対象 pairs with
+  対象外), Sato's emptyText rewrite.
+
+## Dictation (2026-11-30, #229)
+
+The 21 new keys of dictation cards (`flashcards.dictation.*`, `settings.dictation.*`, `study.cardType.dictation`,
+`study.session.kind.dictation`, `study.session.keys.dictation`, `study.setup.info.dictation`) and the four changed
+opt-in lists, read by two native-Japanese teacher agents ("Sato", "Tanaka"). Applied (orchestrator's decisions):
+
+- `flashcards.dictation.typed` (both, must-fix): 「入力した答え」, no あなた (Sato's wording; Tanaka 「自分の入力」).
+- `flashcards.dictation.reading` (Sato should-fix, Tanaka nit): 「発音は合っていますが、表記が違います。」 (聞き取り is the
+  card type).
+- `flashcards.dictation.freeLeft` (both, should-fix): 「あと#回は、ヒントにならずに再生できます。」. With no free replay left
+  (also 0 free before the first play) the card shows `replayHint` instead (a code change, tested: the message parser
+  refuses `=0` branches, so Tanaka's `=0` form is not used).
+- `flashcards.dictation.marks` (both, should-fix): 「#文字中{right}文字が合っています。」, with the full stop.
+- `study.setup.info.dictation` (Tanaka, should-fix): 「単語を聞いて、入力します（単語のみ）。」; the card name 書き取り stays.
+- `settings.dictation.slowNote` (both, nit): 「オンにすると、単語を普通の4分の3の速さで再生します。カードの「普通の速さで再生」をタップすると、1回だけ普通の速さで再生します。」 (普通 throughout, タップ).
+- `settings.dictation.intro` (Sato, nit): 「書き取りカードで、入力する前に単語を再生するときの設定です。」
+- Glossary (both): the Writing card row (手書きカード, never 書き取りカード) and the dictation row (入力, never 書く) refer to
+  each other.
+- Not applied: 読み instead of 発音 in `reading` (Tanaka, nit), その1回だけ (Tanaka, nit).
+
+## Read aloud (2026-11-30, #232)
+
+The 30 new keys of read aloud in the reader (`reader.aloud.*` and four `app.shortcuts.action.*`), read by two
+native-Japanese teacher agents ("Sato", "Tanaka"). Applied (orchestrator's decisions):
+
+- `reader.aloud.yourTurn` (both, must-fix): 「今の文を声に出して言ってみましょう。」, no あなた (Sato).
+- `reader.aloud.tryAgain` (both, must-fix): 「再試行」, the glossary's retry button.
+- `reader.aloud.noVoiceFix` (both, should-fix, code): the no-voice sentences are joined with `joinSentences`, so no
+  space follows 。 (tested).
+- `reader.aloud.noVoice` (both): 「この端末には{language}の読み上げ音声がないため、文章を読み上げられません。」 (Tanaka).
+- `reader.aloud.shadowingHint` (both, should-fix): 「文ごとに間を空けるので、その間に声に出して繰り返せます。」 (Sato). The
+  hint is now visible under the switch (a code change, tested).
+- `reader.aloud.selectionEnd` (both): 「選択範囲を読み上げました」. `reader.aloud.bookEnd` (both, nit): 「本の最後まで読み上げました」.
+- `reader.aloud.turning`: 「次の章へ移動中…」.
+- シャドーイング stays.
+- Not applied: Tanaka's 「今の文を声に出して繰り返しましょう。」 and 「後に続けて声に出せます」 (Sato's forms chosen).
+
+## Text import (2026-11-30, #69)
+
+The new keys of the text import (`reader.import.*`, `reader.source.*`, `reader.error.textImport`, five `apiError.*`)
+and the neighbours it made stale, read by two native-Japanese teacher agents ("Sato", "Tanaka"). Applied
+(orchestrator's decisions):
+
+- `apiError.importEmpty` (both, must-fix): 「中国語または日本語のテキストが見つかりませんでした。中国語か日本語の文章を使うか、Webページの場合は本文をコピーして貼り付けてください。」 (Tanaka).
+- `apiError.importEncoding` (Tanaka, should-fix; the code also answers a web page): 「…ファイルの場合はUTF-8で保存し直してから、もう一度お試しください。Webページの場合は本文をコピーして貼り付けてください。」
+- `apiError.importUnsupported` (both): 「この形式はインポートできません。テキスト・epub・字幕のファイルか、Webページを使ってください。」
+- `reader.import.hint` (both, should-fix): split, 「…追加したテキストはこのワークスペースのライブラリに入ります。{language}のテキストのみ追加できます。」 (Sato).
+- `reader.import.textHint` (both): 「「第一章」のような章の見出しだけを1行に書くと、…」.
+- `reader.import.urlHint` (both, nit): 記事の本文, インポート (Sato). `apiError.urlBlocked`: Sato's form (入力, 公開されているアドレス).
+- `reader.import.chaptersTerm` (Sato): 「章数」. `reader.import.format.srt/vtt/ass` (Tanaka): 「SRT字幕」「WebVTT字幕」「ASS字幕」 (no double brackets with the encoding).
+- `reader.error.textImport` (Tanaka): adds 「しばらくしてからもう一度お試しください。」.
+- `apiError.epubUnreadable` (Tanaka): 「このファイルはepubとして読み込めません。別のepubファイルを選ぶか、テキストをコピーして貼り付けてください。」 (lower-case epub).
+- `reader.library.emptyHint` (both): retired (its meaning changed); new `reader.library.emptyHintImport` 「テキストを貼り付けるか、ファイルやWebページを追加するか、ソースから文章をインポートしてください。」 (Tanaka).
+- Code (Tanaka): an import over 20 MB shows the limit: `reader.error.fileTooLarge` for a file, new `reader.error.textTooLarge` 「テキストが長すぎます（最大20 MB）。いくつかに分けてから、もう一度お試しください。」 for a paste or page.
+- Not applied: Sato's importEmpty and emptyHint wording, Tanaka's hint and urlBlocked wording, 「保存します」 in urlHint.
+- Follow-up (second review of the two late strings): `reader.error.textTooLarge` 「テキストが大きすぎてインポートできません（最大20 MB）。貼り付けたテキストは、いくつかに分けてインポートしてください。」 (splitting only helps a pasted text); `reader.library.emptyHintImport` 「上の「自分のテキストを追加」でテキストを追加するか、ソースからテキストをインポートしてください。」. Code: the empty-library line is joined with `joinSentences` (no space after 。, a space in en and de; tested).
+
+## Card export (2026-11-30, #141)
+
+The 21 new keys of the card export (`flashcards.browse.export.*` and three `apiError.export*`), read by two
+native-Japanese teacher agents ("Sato", "Tanaka"). Applied (orchestrator's decisions):
+
+- Every language: `failed` 「…もう一度お試しください。」 (both); `apiError.exportTooLarge` names the one switch:
+  「…カードを減らすか、「復習スケジュールと復習履歴を含める」をオフにしてください。」 (Sato); `schedulingHint`
+  「含めない場合、書き出したファイルではすべてのカードが新規カードとして扱われます。」 (Sato: it read as a reset of the
+  learner's own cards).
+- `working` (both): 「ファイルを準備中…」, the catalogue's 〜中… status style.
+- `tooMany` (both): 「一度にエクスポートできるカードは#枚までです。フィルターで絞り込むか、選択するカードを減らしてください。」
+  (Tanaka's 「カードは」; 選択を絞り込む is not natural).
+- `apiError.exportNoCards` (both): 「これらのカードはもうありません（別の端末で削除された可能性があります）。
+  ページを再読み込みしてから、もう一度お試しください。」 (Tanaka).
+- 「Ankiパッケージ」 everywhere, never 「Ankiファイル」 (both): `csvOnly`; `noAnki` 「どのカードもAnkiパッケージには含め
+  られません。形式でCSVを選んでください。」 and `apiError.exportNoAnkiCards` 「…CSVでエクスポートしてください。」 (Sato's
+  「どのカードも」, Tanaka's pointer to the format choice in the dialog).
+- `apkgHint` (Tanaka): 「同じ単語から作った単語カードと…」.
+- `sources` (both, nit): 「…出典が記載されます。共有するときは、この出典を残してください。」 (記載されます: the file does
+  not exist yet; ファイル only once).
+- Glossary rows: Anki file = Ankiパッケージ, ファイルを準備中…, 新規カード (in the exported file).
+- Not applied: Sato's 「Yomitan辞書から取った意味」.
+
+## AI voices (2026-11-30, #301)
+
+The 27 new keys of AI voices (`settings.audio.ai.*`, `common.audio.aiVoice*`, `apiError.noSpeech`,
+`admin.delete.preview.aiAudio`, `sources.audio.aiVoice`, the changed `settings.workspaces.audioHint`), read by two
+native-Japanese teacher agents ("Sato", "Tanaka"). Applied (orchestrator's decisions):
+
+- `settings.audio.ai.lede`, `privacy`, `storage` (both, must-fix): no あなた (ご自身); the cost when a clip is made
+  (Sato's lede); 送信 in the privacy text (Sato); storage as Sato wrote with 合計200 MBまで.
+- The stored clips are 「保存済みのAI音声」 (Sato): `clear`, `cleared`, `clearFailed`, `usage`
+  (「このサーバーに保存済みのAI音声（アカウント全体）：{used} MB／{cap} MB」, the account-wide scope added for all
+  languages), `admin.delete.preview.aiAudio`; the voice stays 「AIの読み上げ音声」.
+- `common.audio.aiVoiceUnavailable` (code, all languages): two variants, 「AIの読み上げ音声を現在利用できません。」 and
+  「…利用できないため、代わりに端末の音声で再生します。」 (tested).
+- `settings.audio.ai.playing` (both): 「例文を再生中…」. `madeByAi` (both): Tanaka's form, without the doubled
+  ときどき…ことがある and 「AIによる音声です。」.
+- `sources.audio.aiVoice` (both): passive with a subject, ・ in the list.
+- `apiError.noSpeech` (both): 「…に対応していません」. `voice`: 「声の種類」. `choose`: 「プロバイダーを選択…」.
+  `noKey`, `openAi` (Sato): 「設定 → AI」.
+- Not applied: Sato's 「試聴」 for Listen (「試聴する」 kept); Tanaka's lede and storage variants (Sato's chosen).
+
+## Handwriting lookup (2026-12-01, #70)
+
+The 15 new keys of the handwriting lookup (`search.byDrawing`, `search.draw.*`, `search.handwriting.*`,
+`flashcards.dictation.write`), read by two native-Japanese teacher agents ("Sato", "Tanaka"). Applied (builder's
+decisions):
+
+- `search.handwriting.noMatch` (both, should-fix): 「候補がありません。一画も省かずに書いてみてください。」 — 候補 as
+  everywhere on the pad (Sato), 一画も省かずに (Tanaka; すべての画 can read as 画（え）, 最後の画まで would imply an order).
+- `search.handwriting.noData` (both, nit): 「…ため、手書き検索は使えません。」 (the feature noun of `unsupported`).
+- `search.handwriting.pad` (both, nit): 「手書きパッド：指、ペン、またはマウスで文字を書いてください」 (Tanaka's form).
+- `search.draw.intro` (Sato, nit): 「調べたい文字を手書きパッドに書いてください。…」.
+- Glossary: a section 「Handwriting lookup (#70)」 (手書き検索, 筆順データ, 候補, 消去／一画戻す, 手書きで入力, 一画も省かずに); the
+  dictation row now says the pad's own text uses 書く and only the card's action stays 入力 (Tanaka).
+- Not applied: nothing else was raised; the reviewers' prompts listed the strings by context without their key names
+  (a quoting slip), which the answers map back unambiguously.
+
+## Translation exercises (2026-12-01, #307)
+
+The 57 new keys of translation exercises (`practice.translation.*`, `activity.source.drill.translation.*`,
+`admin.delete.preview.translationExercises`), read by two native-Japanese teacher agents (R1, R2). Applied:
+
+- Agreed by both: 学習言語 instead of 学習中の言語 (`answerHint`, `description`, `intro`; 学習中 is the card state);
+  `answerHint` 「学習言語で入力してください。登録済みのAIキーを使って添削します。」; `answerLabel` 「自分の翻訳」 (as
+  `yourAnswer`); お使いのAI for "your own AI" (`description`, `aiNote`; ご自分の is not a glossary form); 復習 dropped
+  from `description` (a drill answer is no 復習: 「ここで再び出題されます」); mistake = 間違い (`mistakes` 「間違い#か所」,
+  `noMistakes`, `intro`); `level` 難易度 and `noneAi` 「…難易度を選んで、AIに文を作ってもらいましょう。」; `noneCourse`
+  「学習を始めたユニットの本文から…」; `original` 原文; `drill.askAi` (R1: 「翻訳し直してAIに添削してもらう」; もう一度 is
+  the Again button's); `drill.hint` with an object (「…訳例と見比べてください」, R1's 訳す); `waiting` 「応答に時間がかかっ
+  ています。もうしばらくお待ちください。」 (R1).
+- One reviewer: `check` 「AIに添削してもらう」 (R1: the learner does not correct), `drill.ask` 「次の文を翻訳してください。」
+  (R1: no colon after a full sentence), `drill.gradeLabel` 「できましたか？」 (R1: pairs with できた／まだ), `privacy` with
+  出題文 (R1), `source.ai` 「AI作成の文」 (R1), `corrections` 「添削結果」 (R2).
+- Glossary: the rows R2 proposed (翻訳練習, 訳例, 出題文, 原文, できた／まだ).
+
+## Health checks (2026-12-01, #309)
+
+The 92 new keys of Settings → Admin → Health (`admin.health.*`, `settings.admin.health`, two audit actions), read by two
+native-Japanese teacher agents (R1, R2) in two rounds (the second after the plurals were rebuilt to span whole
+messages, which the message format requires). Applied:
+
+- Agreed by both: `admin.audit.action.healthRepair` 「ヘルスチェックから修復を実行しました」, `checking` 「確認中…」
+  (glossary), `cliHint` 「〜を行うには」, the integrity finding (「問題のなかった最新のバックアップ」 after round 2),
+  `migrations.newer` 「そのバージョンで起動し直すか」, `wal.*` 先行書き込みログ（WAL）, files counted with 件,
+  `staleTerms` 帰属表示 and 「出典」 (glossary), `mail.notConfigured` ログイン用コード, `publicUrl.mismatch` 「{seen}で
+  アクセスしていますが」, `push.ok`/`secret.ok`/`secret.unsealable` 復号 (pairs with 暗号化), `secret.invalid`; round 2:
+  `passed` 「正常#件」 (合格 reads as an exam; matches the level label 正常), `packs.files.ok` and `seed.missing.ok`
+  without すべて (reads wrong for one).
+- One reviewer, applied: `foreignKeys.violations` 「支障はなく」, `packages.state.ok`, `packages.files.ok`,
+  `licence.missing` (the reason in the parenthesis), `manifest.ok` ライセンス条件, `search.index.ok` 「漏れはありません」,
+  `search.index.missing` 「登録されていません」, `seed.missing.unfinished`, `publicUrl.missing` and `push.unsealable`
+  「リマインダーのプッシュ通知」, `push.notCreated` 「通知を登録した」, `secret.missing` (認証アプリの設定, メールサーバーの
+  パスワード), `backup.*` 「設定から作成した…のうち、最新のものは#日前に作成されました」, `repair.*` button form
+  (再作成, 再構築), `run` 再チェック, `took` as a sentence.
+- Not applied: the `=1` branches both reviewers proposed in round 2 (the message format refuses exact matches); the
+  wording now reads right for one instead.
+- Glossary: a section “Health checks (#309)”.
+
+## Reading settings (2026-12-01, #234)
+
+The 31 new keys of Settings → Appearance → Reading (see the German section), read by two native-Japanese teacher
+agents (R1, R2). Applied:
+
+- Agreed by both: low vision = ロービジョン (弱視 reads as amblyopia; `reading.hint`, with R2's 「〜の方などに」);
+  card = カード (`studySize.hint`, R2's 「…項目ページに表示される…」); `latinFont.system`
+  「…端末にある同じフォントか、似たフォントで表示します。」 (the device's copy, not any device font); `textSpacing.hint`
+  (the spacing stays, not the text; R2's form); `contrast.high` 「ハイコントラスト」 (a lone 高 is no label);
+  `contrast.hint` 「…上で選んだテーマの代わりに…」 (R2's form).
+- Disagreed: `studySize.legend` R1 学習言語の文字の大きさ, R2 学習テキストの文字の大きさ — chose R1 (学習言語 is the glossary
+  term; 学習テキスト reads as a textbook). `readingRuler.label` R1 「リーダーの行ガイド」, R2 「リーダーにリーディングルーラーを
+  表示」 — chose 「リーダーに行ガイドを表示」 (R1's familiar word in R2's action form for a checkbox).
+- One reviewer: `latinFont.hint` 「…テキストのフォントは変わりません。」 (R2: 専用のフォント is vague), `readingRuler.hint`
+  マウスポインター (R1: マウス reads as the device).
+- Glossary: a section „Reading settings (#234)“.
+- Sources page (second round, two more agents): `sources.fonts.notice` 「この表の漢字フォントパック」「これらのフォントパックは
+  いずれも」 (both: 「どれも」 would include the unmodified Latin fonts now in the table), R2's 「分割したうえで、ライセンスの定め
+  に従って名前を変えています」 (the licence asks for the renaming, not the slicing). `sources.fonts.readingNotice`: OK by both.
+
+## Storage overview (2026-12-01, #310)
+
+The 67 new keys of the storage overview (`admin.storage.*`, `settings.admin.storage`, two audit actions), read by two
+native-Japanese teacher agents (R1, R2). Applied:
+
+- Agreed by both: `actionError` 「操作に失敗しました。もう一度お試しください。」 (the binding decision), `clearConfirm` with
+  AIキー, `usersHint` names each user's share (R2's 計算した), `pack.local` インポート済み, `files` and `scan.files` with
+  the noun before the counter (ファイル#件, R2; `scan.files` is now a plural over the raw count with 合計{size}),
+  `databaseFiles` 「データベースファイル：{file}、先行書き込みログ（WAL）：{wal}」, `intro` (R2's 使用量の内訳).
+- One reviewer: `backupsHint` (R1: who restores), no さん after a username in `clearConfirm`/`cleared` (R2: admin text,
+  as the audit lines), `scan.failed` (R2's polite form), `pruned` 「古いコピー#件（{size}）を削除しました。」 and `took`
+  「計測に{seconds}秒かかりました。」 (R2).
+- Not applied: R1's ダウンロード用パッケージ (R2 keeps the glossary's ダウンロードパッケージ); R2's アンインストール済み for
+  `pack.notInstalled` (a folder can also be left by a failed install; 未インストール says what is true either way).
+- Glossary: a section 「Storage overview (#310)」.
+
+## Search your own texts (2026-12-01, #308)
+
+The 18 new keys of the own-content search (`search.own.*`, `admin.delete.preview.searchIndex`), read by two
+native-Japanese teacher agents ("Sato", "Nakamura"). Applied (builder's decisions):
+
+- `admin.delete.preview.searchIndex` (Sato must-fix, Nakamura should-fix): 「日記・本・メモ・例文の検索用データ#件」 —
+  自分の read as the administrator's own texts in the admin dialog.
+- `search.own.searching` (both, should-fix): 「自分のテキストを検索中…」 (status lines use 〜中…).
+- `search.own.announce` (both, nit; Sato's form): 「自分のテキストで「{query}」の検索結果が#件見つかりました。」 — the
+  count is results, not occurrences; a full sentence with 。.
+- `search.own.filter` (both, nit; Nakamura's form): 「自分のテキストを種類で絞り込む」.
+- `search.own.hits` (Sato, nit): 「#か所で一致」.
+- `search.own.more`: 「もっと見る」, the wording of the reader's read-next list (both had passed 「さらに表示」).
+- `search.own.untitled` dropped: the journal's own 「無題の日記」 (`journal.untitled`) is used.
+- Glossary: 自分のテキスト, 件 / か所, 例文 for the filter, 〜を検索中….
+- Not applied: Sato's idea of 「自分の日記・本・メモ」 as the heading. テキスト is also the library's word for an
+  imported text, but the section's filters and group headings (日記・本・メモ・例文) say at once what it covers, and one
+  phrase is kept in every string (Nakamura).
+
+## Vertical text (2026-12-01, #150)
+
+The 4 new keys of the reader's writing direction (`reader.display.writing`, `.horizontal`, `.vertical`,
+`.declaredVertical`), read by two native-Japanese teacher agents ("Sato", "Tanaka"). Applied (builder's decisions):
+
+- `reader.display.writing` (both, should-fix): 「文字列の方向」 (Word's term for 横書き／縦書き); 「文字の向き」 reads as rotating
+  single characters (縦中横, sideways Latin).
+- `horizontal`, `vertical`, `declaredVertical` (both): fine; 縦書き without 「（上から下）」.
+- Glossary: a section 「Vertical text (#150)」.
+- Not applied: Sato's nit 「この本は縦書き用に作られています。」 (Tanaka: 組まれています is the natural publishing phrase).
+
+## Updates from Settings (2026-12-01, #153, #155)
+
+The 94 new keys of applying an update (`admin.update.apply.*`, four audit actions, seven `apiError.*`), read by two
+native-Japanese teacher agents (R1, R2). Applied (builder's decisions):
+
+- Agreed by both: the `problem.*` fragments inside （{reason}） in plain or noun form (アドレスが未設定, 無効なアドレス,
+  トークンが未設定, 値とファイルの両方が設定済み, …絶対パスではない, 公開アドレスへの暗号化なしのhttp接続); `state.sent`
+  without an inner 、 (送信済み（新しいバージョンの起動待ち）); `back` and `seed.running` as 〜中… status lines;
+  `blocked.targetChanged` (R2's form) and `blocked.imagePinned` (causal ため, や); `rollback.log` (「Containers」の
+  「qinqin」の「Logs」, no stray space; します as the other steps); `log.title` アップデート履歴;
+  `error.confirmRequired` (R1: 確認欄にチェックを入れてください); `apiError.confirmRequired` (R2's form);
+  `apiError.nothingToSeed` (シードし直す); the audit lines `updateFailed`/`updateCompleted` (要求したアップデートが…,
+  which reads after both 「alice：」 and 「aliceが」).
+- One reviewer, applied: `state.rejected` 失敗：{reason} (R1: the reason can be "unreachable", so 拒否 was wrong);
+  `state.completed` {version}に更新完了 (R2: 現在 turns false later); `state.timedOut` terse (R2); `oneWay` and the
+  `rollback.restore*` lines with マイグレーション (R1); `rollback.restoreAny` without the chain of の (R1);
+  `backup.age` 最新の (R2, matching restoreAny); `seed.due` 同梱されている版 (R2); the provider lines 〜経由で適用されます
+  (R1); `testOk` past tense (R2); `apiError.updateUnavailable` 現在 (R2).
+- Checked: `blocked.checkDisabled` quotes 「新しいリリースを確認」, which is `admin.update.enabled` in ja.json.
+- Glossary: a section „Updates from Settings (#153, #155)“.
+
+## Upload intake (2026-12-01, #324)
+
+One new key, `apiError.uploadTimeout` (an upload stopped for taking too long), read by two native-Japanese teacher
+agents. Both kept 「アップロードに時間がかかりすぎたため、中止しました。」 (中止, not 中断: nothing resumes). For the
+second sentence one proposed 「通信環境のよい場所でもう一度お試しください。」, the other kept 「より速い回線で…」
+because 「場所」 suggests moving when switching from mobile data to Wi‑Fi is enough. Kept 「より速い回線でもう一度
+お試しください。」 (the builder's decision, for that reason).
+
+## Character origins (2026-12-01, #230)
+
+The 21 new keys of the character origin (`entry.origin.*`, `sources.origins.*`, `sources.error.origins`,
+`packs.type.origins`, `packs.uninstall.origins`), read by two native-Japanese teacher agents (R1, R2). Applied:
+
+- Both: the role labels as the dictionary set 意符 / 音符 / 部品 (R2 should-fix for all three, R1 should-fix for 部品 and
+  nits for the others: a bare 音 reads as 音読み, 部分 is vague); `shownFor` 「別の字体である{char}の字源を表示しています。」
+  (R2's form: the learner must see why another character's origin is shown); `packs.uninstall.origins` starts with
+  このパックの.
+- R1, nit: `parts` 部品, the same word as the role label and the anatomy aid.
+- Decided: `kind.simplified` 「簡略化された字形」 (R1) over 簡体字 (R2's nit, which R2 itself limited to Chinese-only
+  labels): the record is also shown on Japanese kanji. `otherLanguage` 「Wiktionaryの{language}の項目による説明です。」
+  (R2's nit; {language} is the localised language name, 中国語).
+- Kept: the bare category names 象形 / 指事 / 会意 / 形声 / 仮借 / 転注 (both ok; R1 notes school uses 〜文字, but the
+  bare forms read well under 字源).
+- Glossary: the categories, the role set, 別の字体.
+
+## Browser add-on toolbar panel (2026-12-01, #372)
+
+The 21 new keys of the add-on's toolbar panel (`reader.addon.popup.*`), read by two native-Japanese teacher agents
+(R1, R2) with the screen described and the glossary. Applied:
+
+- Agreed by both: `switch` 「辞書引き」 (単語を調べる reads as an action button, not a toggle's name; it pairs with
+  オン／オフ and `hint.off`); `checking` 〜中… (「確認中…」, the glossary's status-line rule); the four hints without
+  「その単語を」 (redundant, and the panel is narrow); `search.hint` names the page that opens (検索ページ, R1's word;
+  R2 検索画面); `unreachable` 「辞書引きにもサーバーへの接続が必要です。」 (the connection is what is missing).
+- R2 only, both backed by the glossary: お使いのサーバー for "your server" (`checking`, `notSetUp.*`, `search.hint`,
+  `unreachable`) and 「設定」で for "in the settings" (the panel's Settings button); `unreachable` 一覧 for "listed".
+- Both flagged the English of `unreachable` as indirect: it now says lookups won't work until the server can be
+  reached; the Japanese they proposed already says so.
+- Not applied: R2's question whether `notSetUp.missing` should ask to choose a workspace (it stays: the panel shows
+  this state also when the token has no workspace, and the options page saves only with a workspace).
+- Glossary: a section 「Browser add-on toolbar panel (#372)」.
+
+## Vertical Japanese in the photo import (2026-12-01, #152)
+
+The 3 new keys `journal.photo.vertical`, `journal.photo.verticalNote`, `journal.photo.verticalMissing` and the changed
+`journal.credit.tesseract` (adds `jpn_vert`), read by two native-Japanese teacher agents (A, B). Both: OK for
+`journal.photo.vertical` (縦書きの日本語) and the credit. Applied (builder's decisions):
+
+- `journal.photo.verticalNote` (both: 選びます fits picking an option, not a checkbox): 「…読み取るときにチェックを入れます。」
+  (B's form; A suggested 使います). Kept 「上から下へ、右から左へ」 (B: fine; A would drop the first へ).
+- `journal.photo.verticalMissing` (both: 「縦書きの日本語のモデル」 stacks の): 「縦書き日本語用のモデルがありません。」 (B's form;
+  A suggested 縦書き日本語のモデル).
+
+## Theme editor (2026-12-01, #311)
+
+The 101 new keys `settings.themeEditor.*`, `settings.appearance.makeTheme`, `settings.appearance.ownThemes`,
+`apiError.themeContrast`, `apiError.themeInvalid`, `apiError.themeLimit` and `admin.delete.preview.ownThemes`, read by
+two native-Japanese teacher agents (R1, R2) with the screen described and the glossary (theme = テーマ, accent =
+アクセントカラー). Applied (builder's decisions):
+
+- Agreed by both: `deleteHint` 「このテーマを使用中の場合は、代わりにqinqinの標準テーマが使われます。」 (戻ります implied it was used
+  before); `hint` without the repeated 保存 (「保存したテーマはアカウントに保管され、ほかの人には見えません。」, between R1's
+  ご自身の and R2's のみ); `needs` 「{ratio}以上が必要」 (no colon before the ratio's colon); `pair` 「{bg}上の{fg}」;
+  `token.accentNamed` 「アクセントカラー（{name}）」 (no space before a placeholder, the glossary term); `token.chrome` 「外枠」
+  (beside フォーカス枠 and 線); `scheme` 「テーマの種類」 (R2; a legend is a noun, R1 suggested ライトまたはダーク).
+- R1 only: `apiError.themeContrast` quotes the list's label exactly (「不足：保存できません」); `accentsHint`
+  「…に使われます」 (a button is coloured, not indicated); `blocked` counts colours with 色 (「…文字色が#色あります」);
+  `filesHint` names the administrator as the one who installs.
+- R2 only: `derived.readableMuted` 「補助テキスト（実際の表示）」 (short inside the pair row); `preview.level` 「HSK 1級」
+  (glossary: HSK levels as 級).
+
+## Off-site backups (2026-12-01, #233)
+
+The 120 new keys of the off-site backups (109 `admin.offsite.*`, four audit actions, seven `apiError.*`) and the failure
+mail (`mail.offsiteFailed.*`, server catalogue), read by two native-Japanese teacher agents (R1, R2,
+`claude -p --effort high`, no tools). Applied (builder's decisions):
+
+- Agreed by both (must-fix): `ownPassword` 「ご自身のパスワード（保存に必要）」 and `ownPasswordKey`
+  「ご自身のパスワード（パスフレーズの設定に必要）」 (no あなた); `actionError` 「操作に失敗しました。もう一度お試しください。」 (the
+  glossary's wording).
+- Agreed by both (should-fix): `keepHint` (only the backups beyond the number are deleted; the English was rewritten
+  too), `passphrase.warning` (取り戻す, not 再発行; R2's form), the failure mail says 保存先 like the page (R2 kept
+  送信しています, as the other mails).
+- `secret.replace`: R1 置き換え, R2 変更; 変更 chosen (the usual label for a stored credential).
+- One reviewer, applied: `error.wrongPassphrase` 復号 (R1), `s3.pathStyle` 「MinIOなど、AWS以外の大半のプロバイダー」 (R1:
+  the old form read as "other than MinIO and AWS"), `restoreHelp` 別のマシンでも・上記 (R1), `field.bucket` 英小文字 (R1),
+  `passphrase.mismatch` short form (R1), `intro` keeps "on the server" (R2), `status.next` 「次回のバックアップ予定」 (R2).
+- Not applied: R1's お送りしています in the mail (the other mails say 送信).
+- Glossary: a section 「Off-site backups (#233)」.
+
+## Grammar topics (2026-12-01, #373)
+
+The 73 new keys (`grammar.browse.topic`, `grammar.browse.allTopics`, `grammar.lesson.topics` and the 70 labels
+`grammar.tag.*` of OpenJLPT's topic tags), read by two native-Japanese teacher agents (A, B) with the screens described
+and the glossary. Applied (builder's decisions):
+
+- Agreed by both: `ability` 「可能」 (the textbook term, 可能形), `completion` 「動作の完了」 (a bare 完了 reads as the
+  lesson state "Done"), `time` 「時間」 (a bare 時 is ambiguous as a chip), `manner` (both: 様子 is too close to 様態):
+  「やり方」 (B; the tag covers 〜方, 〜とおりに and 〜ずに, not only 付帯状況, A's proposal), `politeness` (both nits):
+  「丁寧な表現」 (B's form, matching くだけた表現 and 改まった表現; A proposed 丁寧語).
+- B only: `addition` 「付加」 (添加 first suggests food additives).
+- Not applied: B's 「分類」 for `grammar.browse.topic`, `allTopics` and `lesson.topics` — A accepted トピック and the glossary
+  uses トピック (topic labels); B's swap of `desire` 希望 and `wish` 願望 — A advised against it (both terms are in use).
+
+## An address in use on another account (2026-12-01, #325)
+
+The changed `apiError.emailTaken` ("That email address is already in use on another account. Use a different
+address."; it now shows when the code for a new address is entered, and to administrators), read by two native-Japanese
+teacher agents (R1, R2) with both screens described and the glossary. Both: the draft is OK as it is, natural
+です/ます, アカウント per the glossary, no あなた. Applied unchanged:
+「そのメールアドレスはすでにほかのアカウントで使われています。別のアドレスを使ってください。」
+
+## Passkeys (2026-12-01, #156)
+
+The 51 new keys of passkeys (`account.passkeys.*`, `account.mfa.statePasskey`, `auth.signIn.passkey*`,
+`auth.mfa.*Passkey*`, `admin.*.passkeys`, `apiError.passkey*`, `apiError.confirmationInvalid`), read by two
+native-Japanese teacher agents (A, B) with `claude -p --effort high`. Applied (builder's decisions):
+
+- Both agreed: never 「2つ目の手順」 (`intro`: 「2段階認証の確認方法としても使えます」); ブラウザ, not ブラウザー; status
+  lines 〜中… (`adding` 「端末での操作を待機中…」); `limit` without the redundant 最大〜まで; `failed` 「操作に失敗しました。
+  もう一度お試しください。」 (the glossary's binding wording); `recoveryIntro` without これらの; `secondStepNote` keeps
+  「今後は」; `passkeyIntro` 「指紋認証・顔認証・PIN」 (no 「顔認証の入力」); `admin.mfaReset.line.passkeys` without
+  「すべて」 (「1個がすべて」 was wrong for one); `passkeyRejected` with 本人確認 (the OS term).
+- One reviewer, taken: `neverUsed` 「未使用」 (A, a status beside the dates); `cancelled` with が (B); `alreadyHere`
+  「すでに登録されています」 (B, matching `passkeyExists`); `passkeyFailed` 「パスワードでログインしてください」 (B);
+  `originMismatch` 「正規のアドレス」 (A); `passkeyExpired` 「時間切れ」 (B); `passkeyInvalid` 「使用できませんでした …
+  パスワードを入力してください」 (B); `passkeyLimit`, `confirmationInvalid` (B).
+- Not taken: `account.mfa.statePasskey` 「パスキーによる2段階認証が有効です」 (A): the sibling state lines all read
+  「2段階認証は…で有効になっています」; changing one alone would break the set.
+- B noticed that „On this device only" is wrong when the list is read on another device: English is now „On one
+  device only", Japanese 「1台の端末のみ」.
+- Glossary proposal (not yet added): パスキー, 同期されたパスキー, 1台の端末のみ, 未使用, 本人確認, 指紋認証・顔認証・PIN.
+
+## Watch out on grammar lessons (2026-12-01, #375)
+
+The 5 new keys `grammar.watchOut.*` (the box on a grammar lesson with the learner's own journal corrections on the
+point), read by two native-Japanese teacher agents (A, B) with the screen described and the glossary. Applied (builder's
+decisions):
+
+- `title` (both): 「ここに注意」 — 注意 alone reads like a warning sign.
+- `intro` (both drop 文法項目, which is stiff and uses 項目 of dictionary entries): 「日記の添削で、この文法について次の訂正がありました。」
+  (B's sentence; A proposed 「日記に、この文法に関する訂正があります：」).
+- `fix` (both: 「」 around the learner's text, outside the tags, so it does not run into と/に): 「「{quote}」と書いた箇所が
+  「{correction}」に訂正されました。」 — A's 箇所 instead of ところ (which can read as a conjunction).
+- `more` (both: ほかにも; A: name 訂正, since #件 next to 日記 reads as entries): 「日記には、ほかにも訂正が#件あります。」
+- `entry` (both OK): 「{title}（{date}）」.
+- Glossary gap noted by B: no term for "grammar point"; この文法 in prose here (not added to the glossary in this
+  issue).
+
+## Password policy and bulk account actions (2026-12-02, #316)
+
+The new keys `account.password.*` (the rule checklist), `apiError.weakPassword*`, `apiError.invalidSelection`,
+`admin.security.passwords*`, `admin.bulk.*`, three audit lines, two `admin.users.select*` labels and the three
+notification mails, read by two native-Japanese teacher agents (A, B) with the screens described and the glossary.
+Applied (builder's decisions):
+
+- Both agreed: sign-in sessions are ログインセッション (`preview.sessions`, `done.sessions`, `everyone.text`); 有効期間 /
+  無期限 for the maximum age (the options are durations); `fixed` as three parallel conditions with ・; the bulk audit
+  lines without 複数の: 「パスワードの変更を一括で義務付けました」「ユーザーを一括でログアウトさせました」(A's 一括で);
+  `passwordExpired` 「パスワードの有効期限切れにより、変更を求められました」 (no double が); `selected.open` 「選択した#人への
+  操作…」; `tokenLine` with its subject 「対象のユーザーには…」; `includesSelf` without あなた and 「この端末」 for "here";
+  `passkeys` with the subject 「パスキーでログインしたユーザーは」; `done` with short labels (no doubled nouns; 対象 for
+  English "affected"); `emailsQueued` 「メール#通を順次送信します。」; the mails without あなた and in mail register
+  (〜していただきます, ご利用いただく; B's wording).
+- One reviewer, taken: the checklist lines as predicates 「数字を含む」… (B, parallel to 「ユーザー名と異なる」); 満たしている：/
+  まだ満たしていない： (B; 達成 is the milestone word); `invalidSelection` (B); `hint` of the settings (B);
+  `everyone.text` 「セキュリティ上の問題が起きたときに使います」 (B; 緊急時 too vague); `preview.line` with the sessions in
+  brackets (B); `notify` 「メールアドレス確認済みの#人に…」 (B); `weakPasswordCommon` as a refusal (A) with 設定 (B).
+- Not taken: A's `weakPassword` 「このパスワードはパスワードの条件を…」 (doubles パスワード).
+## Access token expiry (2026-12-01, #328)
+
+Two new keys (`settings.tokens.expiringSoon`, `settings.tokens.renewSoon`) and one changed
+(`settings.tokens.form.expiryRange`, now with `{max}`), read by two native-Japanese teacher agents (A, B) with the
+screen described and the glossary. Applied (builder's decisions):
+
+- Agreed by both (nits): `expiringSoon` counter 件 instead of 個 (digital items in a list) and 「スクリプト内のトークン」
+  (the token written in the script, not one belonging to it).
+- Both OK: `expiryRange` 「有効期間は1〜{max}日にしてください。」 (the pattern of `nameLength`).
+- Not applied: B's 「早めに置き換えてください」 for `renewSoon` (nit, B accepts the current one; A: OK) — a short bold
+  label under 「あと3日で期限切れ」, so the noun phrase 「まもなく置き換えが必要」 stays.
+
+## Groups with group admins (2026-12-02, #313)
+
+The 110 new keys (`groups.*`, `admin.groups.*`, the user list's groups dialog `admin.users.groups.*` and its action,
+`admin.delete.preview.groups`, `settings.admin.groups`, `settings.account.groups.*`, `apiError.groupNameTaken`,
+`apiError.groupLocked`, `apiError.lastGroupAdmin`), read by two native-Japanese teacher agents (R1, R2, `claude -p
+--effort high`, no tools) with the screens described and the glossary. The draft's `apiError.lastGroupAdmin` used
+あなた and was rewritten before the review. Applied (builder's decisions):
+
+- Agreed by both: `groups.error.action` 「操作に失敗しました。もう一度お試しください。」 (the glossary's sentence);
+  accept/decline 承諾/辞退 everywhere (buttons, screen-reader names, statuses; pairs with 未承諾); removing a member is
+  外す, never 削除 (削除 is deleting a group or an account): `members.remove`, `removeNamed`, `removed`,
+  `admin.users.groups.*`; `invites.intro` with 使用回数の上限; the existing-account link 既存アカウント用のリンク;
+  `lockedHint` 「クラスなどに向いています。ロック中でも、…外せます。」; `page.gone` 「…参加していないグループです。」;
+  the re-authentication prompts 「…ご自身のパスワードの入力が必要です。」; `newAccountsHint` with 停止中 (R1's form);
+  `delete.what`/`keeps` 「アカウントと学習データは削除されません。」; the typed name in 「」; verb-stem buttons and
+  headings (参加, 招待, グループに参加); `join.privacy` (R2's form); `page.back` グループ一覧; `noAdminsHint` with 指名 and
+  ご自身 (R2); `groupNameTaken` 「同じ名前のグループがすでにあります。」.
+- One reviewer, applied: `requests.title` 届いた招待 (R2), `field.name` グループ名, `field.locked` as an action with the
+  consequence in brackets, `leave.locked` and `apiError.groupLocked` with 依頼してください, `users.groups.title`
+  所属グループ, `delete.preview.groups` 参加情報, `account.groups.open` グループ一覧を開く (R1), `roleSet`
+  「{name}を{role}にしました。」 (R2); a withdrawn invitation has its own status `groups.members.withdrawn` (R2).
+- Both noted that `{names}` must use the list separator: the group admins are now joined with `Intl.ListFormat`
+  (「ann、tom」).
+- Not applied: a full-width space after ？ in `leave.confirm` (R2, conditional): the catalogue does not do it.
+- Glossary: a section 「Groups (#313)」.
+
+## Permissions per group (2026-12-02, #319)
+
+The 31 new keys (`groups.permissions.*`, `apiError.permissionDenied`), read by two native-Japanese teacher agents
+(R1, R2, `claude -p --effort high`, no tools) with the screens described and the glossary. Applied (builder's
+decisions):
+
+- Agreed by both: permission names as noun phrases, so the AI one reads in `liftNamed` (R2's
+  「自分のAIキーによるAI機能の利用」, with the glossary's AIキー); `key.changeTheme.hint` 「ライトモード・ダークモード、…」;
+  `liftNamed` 「「{name}」をオンに戻す」; `admin.intro` with a subject and half-width digits (R2's wording);
+  `key.uploadTexts.hint`: both changed the last sentence, R2's 「組み込みのソースにある本は引き続き使えます。」 applied.
+- One reviewer, applied: the chip `narrowed` as a status label 「グループ管理者によりオフ」 (R1);
+  `key.changeLanguage.hint` 「アカウント全体またはワークスペースごとに、…」 (R2); `defaults.intro` with ユーザー and
+  「どのグループにも参加していない」 (R2).
+- Not applied: R1's 「AI機能（自分のAIキー）」 (R2's noun phrase matches the other names' 〜の変更 form).
+- Glossary: a section "Permissions per group (#319)".
+
+## Optional common-password list and group bulk action (2026-12-02, #316 after the owner's decision)
+
+Five keys (`admin.security.passwords.fixed`, `.commonOn`, `.commonOff`, `admin.bulk.group.open`,
+`admin.bulk.dialog.titleGroup`), two reviewers (A, B). Both: `commonOn` ties the count to the passwords
+(「パスワード#件のリスト」, B) since 「#件のリスト」 reads as "# lists"; `commonOff` uses the glossary's サーバー管理者 and drops
+「この条件」 (no rule is shown in that state; B's wording). Not taken: B's 英大文字・英小文字 in `fixed`, because the
+checklist lines already reviewed use 大文字・小文字.
+
+## Registration approval (2026-12-02, #321)
+
+## Sign-in services and linked accounts (2026-12-02, #337)
+
+The 104 new keys (`auth.oidc.*`, `account.linked.*`, `admin.signin.*`, `settings.admin.signin`,
+`admin.delete.preview.linkedAccounts` and 14 `apiError.*` codes), read by two native-Japanese teacher agents (R1, R2,
+`claude -p --effort high`, no tools) with the screens described and the glossary. Applied (builder's decisions):
+
+- Agreed by both: the button is also on the sign-up page, so not ログイン: 「{provider}で続ける」 (R2; R1 proposed
+  続行) and the name hint quotes it; ほかのサービスのアカウント wherever a bare ほかのアカウント / このアカウント could mean
+  the qinqin account (`orSignInWith`, `orSignUpWith`, `linkedNotice`, `apiError.oidcNotLinked` in R2's form);
+  ブラウザ (not ブラウザー) as in the glossary; the button stem 連携 / {provider}を連携 like 参加 and 招待; the
+  re-authentication pattern ご自身のパスワードの入力が必要です in `account.linked.intro`; `failed` without the mixed
+  tenses; 半角英小文字 in `slugHint`; a clearer `allowSignupHint` (R1's form); `oidcWrongAccount`
+  「別のアカウントでログインしました。」 (R2's form); `noSecret` 設定されていないため (R2).
+- One reviewer, applied: `error.cancelled` が (R2), `confirmedReady` 本人確認済みです (R2), `callback` 次の (R1),
+  `needsHttps` ドメイン名を使ったhttps://で始まるアドレス (R2), `signupOn` 新規登録可 (R2), `oidcHandoffInvalid`
+  別のタブやブラウザ (R1), `providerDiscoveryFailed` オフにして保存 (R1); `linkedNotice` keeps でも (R1: the password
+  still signs in too).
+
+## Bulk password change and accounts without a password (2026-12-02, #337 × #316)
+
+One new key, `admin.bulk.preview.passwordless`, read by two native-teacher agents (R1, R2, `claude -p --effort high`,
+no tools). Both proposed a rewrite; applied as they agreed (German: both the same text, the passive „wird abgemeldet“
+and „Anmeldung über einen Anmeldedienst“, since an account does not sign itself in; Japanese: 「該当するアカウント」 for
+any count, and R2's 「ログイン用サービスを利用しています」 against the doubled ログイン).

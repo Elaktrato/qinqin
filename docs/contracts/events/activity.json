@@ -10,6 +10,12 @@
    }
   },
   {
+   "type": "practice",
+   "rule": {
+    "feature": "flashcards"
+   }
+  },
+  {
    "type": "read",
    "rule": {
     "feature": "reader",
@@ -80,6 +86,12 @@
   },
   {
    "type": "drill.look-alikes",
+   "rule": {
+    "feature": "practice"
+   }
+  },
+  {
+   "type": "drill.translation",
    "rule": {
     "feature": "practice"
    }
@@ -1053,6 +1065,151 @@
     },
     {
      "day": "2026-11-02",
+     "workspace": 1,
+     "type": "review",
+     "points": 1,
+     "raw": 1
+    }
+   ]
+  },
+  {
+   "name": "practice: every practice answer counts, in a cell of its own",
+   "note": "review ahead and cram answers (#303, study/practice.json): a count rule of the feature flashcards next to the review rule; the payload is read only for replacements",
+   "history": [],
+   "from": "2026-11-01",
+   "to": "2026-11-03",
+   "events": [
+    {
+     "id": "01KAPZ00000000000000000101",
+     "payload": {
+      "cardId": "c1",
+      "mode": "vocab",
+      "grade": 3
+     },
+     "ts": "2026-11-01T09:00:00Z",
+     "type": "review"
+    },
+    {
+     "id": "01KAPZ00000000000000000102",
+     "payload": {
+      "cardId": "c1",
+      "mode": "vocab",
+      "grade": 1,
+      "session": "ahead"
+     },
+     "ts": "2026-11-01T09:01:00Z",
+     "type": "practice"
+    },
+    {
+     "id": "01KAPZ00000000000000000103",
+     "payload": {
+      "cardId": "c2",
+      "mode": "vocab",
+      "grade": 3,
+      "session": "cram"
+     },
+     "ts": "2026-11-01T09:02:00Z",
+     "type": "practice"
+    },
+    {
+     "id": "01KAPZ00000000000000000104",
+     "payload": {
+      "cardId": "c3",
+      "mode": "vocab",
+      "grade": 3,
+      "session": "cram"
+     },
+     "ts": "2026-11-02T09:02:00Z",
+     "type": "practice"
+    }
+   ],
+   "cells": [
+    {
+     "day": "2026-11-01",
+     "workspace": 1,
+     "type": "practice",
+     "points": 2,
+     "raw": 2
+    },
+    {
+     "day": "2026-11-01",
+     "workspace": 1,
+     "type": "review",
+     "points": 1,
+     "raw": 1
+    },
+    {
+     "day": "2026-11-02",
+     "workspace": 1,
+     "type": "practice",
+     "points": 1,
+     "raw": 1
+    }
+   ]
+  },
+  {
+   "name": "practice: a changed practice grade counts once; a practice answer never replaces a review",
+   "note": "the replaced-review rule within one type (review-replace.json): U(112) replaces the practice answer U(111); U(113) names the review U(110) and is ignored as a link, so both count",
+   "history": [],
+   "from": "2026-11-01",
+   "to": "2026-11-03",
+   "events": [
+    {
+     "id": "01KAPZ00000000000000000110",
+     "payload": {
+      "cardId": "c1",
+      "mode": "vocab",
+      "grade": 1
+     },
+     "ts": "2026-11-01T09:00:00Z",
+     "type": "review"
+    },
+    {
+     "id": "01KAPZ00000000000000000111",
+     "payload": {
+      "cardId": "c2",
+      "mode": "vocab",
+      "grade": 1,
+      "session": "cram"
+     },
+     "ts": "2026-11-01T09:05:00Z",
+     "type": "practice"
+    },
+    {
+     "id": "01KAPZ00000000000000000112",
+     "payload": {
+      "cardId": "c2",
+      "mode": "vocab",
+      "grade": 3,
+      "session": "cram",
+      "replaces": "01KAPZ00000000000000000111"
+     },
+     "ts": "2026-11-01T09:05:00Z",
+     "type": "practice"
+    },
+    {
+     "id": "01KAPZ00000000000000000113",
+     "payload": {
+      "cardId": "c1",
+      "mode": "vocab",
+      "grade": 3,
+      "session": "cram",
+      "replaces": "01KAPZ00000000000000000110"
+     },
+     "ts": "2026-11-01T09:00:00Z",
+     "type": "practice"
+    }
+   ],
+   "cells": [
+    {
+     "day": "2026-11-01",
+     "workspace": 1,
+     "type": "practice",
+     "points": 2,
+     "raw": 2
+    },
+    {
+     "day": "2026-11-01",
      "workspace": 1,
      "type": "review",
      "points": 1,

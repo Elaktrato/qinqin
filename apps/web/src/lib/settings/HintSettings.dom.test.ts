@@ -37,6 +37,13 @@ describe('Settings → Study → Hints (#215)', () => {
 		expect((screen.getByLabelText('Picture on Recall cards') as HTMLSelectElement).value).toBe('hint');
 	});
 
+	it('the written form is a hint row of listening cards only (#135)', () => {
+		open();
+		expect((screen.getByLabelText('Written form on Listen cards') as HTMLSelectElement).value).toBe('hint');
+		expect(screen.queryByLabelText('Written form on Recognise cards')).toBeNull();
+		expect((screen.getByLabelText('Picture on Listen cards') as HTMLSelectElement).value).toBe('never');
+	});
+
 	it('shows the stored choice', () => {
 		open({ hints: { reading: { vocab: 'never' } } });
 		expect((screen.getByLabelText('Reading on Recognise cards') as HTMLSelectElement).value).toBe('never');

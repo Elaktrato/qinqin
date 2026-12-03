@@ -1,6 +1,8 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/svelte';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import GradeBar from './GradeBar.svelte';
+import { testContext } from '$lib/testing/context';
+import { ShortcutStore } from '$lib/shortcuts/store.svelte';
 import source from './GradeBar.svelte?raw';
 
 afterEach(cleanup);
@@ -95,5 +97,24 @@ describe('GradeBar (#101)', () => {
 	it('without a previous grade the buttons are not toggles', () => {
 		render(GradeBar, { intervals: NEW_CARD, suggested: null, busy: false, ongrade: vi.fn() });
 		expect(screen.getAllByRole('button').every((b) => !b.hasAttribute('aria-pressed'))).toBe(true);
+	});
+
+	it('names the learner’s keys, and leaves the key out when a grade has none (#306)', async () => {
+		// study.back took 1 (a learner's key wins over a default), so Again has no key; Good is J.
+		const store = new ShortcutStore({ loadRow: async () => ({ version: 1, keys: { 'study.back': '1', 'study.grade.3': 'J' } }), saveRow: async () => {} });
+		await store.setUser(1);
+		const ctx = testContext({ user: { id: 1 } });
+		Object.defineProperty(ctx.app, 'shortcuts', { value: store });
+		render(GradeBar, { props: { intervals: { 1: MIN, 2: 6 * MIN, 3: DAY, 4: 4 * DAY }, suggested: 1, busy: false, ongrade: vi.fn() }, context: ctx.context });
+		const names = screen.getAllByRole('button').map((b) => b.getAttribute('aria-label'));
+		expect(names).toEqual([
+			'Again (suggested), next review in 1 minute',
+			'Hard, next review in 6 minutes, key 2',
+			'Good, next review in 1 day, key J',
+			'Easy, next review in 4 days, key 4'
+		]);
+		cleanup();
+		render(GradeBar, { props: { intervals: null, suggested: null, busy: false, ongrade: vi.fn() }, context: ctx.context });
+		expect(screen.getAllByRole('button')[0].getAttribute('aria-label')).toBe('Again, practice only');
 	});
 });

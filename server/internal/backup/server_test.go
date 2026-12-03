@@ -55,7 +55,7 @@ func TestWriteServerContentsAndExclusions(t *testing.T) {
 	for rel, c := range map[string]string{
 		"books/1/1.json": "[]", "books/1/.restore-abc/9.json": "STAGING", "packs/p/manifest.json": "{}", "packs/.stage-x/m.json": "STAGE",
 		"audio/aa/clip.mp3": "AUDIO", "journal/1/photo": "PHOTO", "cache/sources/x": "CACHE", "tmp/restore/z.zip": "TMP",
-		"backups/pre-restore/1/a.zip": "SAFETY", "qinqin.db-wal": "",
+		"backups/pre-restore/1/a.zip": "SAFETY", "qinqin.db-wal": "", "ai-speech/1/clip.mp3": "AI-VOICE-CACHE",
 	} {
 		writeFileAt(t, w.Data, rel, c)
 	}
@@ -75,7 +75,7 @@ func TestWriteServerContentsAndExclusions(t *testing.T) {
 		}
 	}
 	for name := range files {
-		for _, bad := range []string{"journal/", "cache/", "tmp/", "backups/", ".restore-", ".stage-", "link"} {
+		for _, bad := range []string{"journal/", "ai-speech/", "cache/", "tmp/", "backups/", ".restore-", ".stage-", "link"} {
 			if strings.Contains(name, bad) {
 				t.Errorf("%s must not be in a server backup", name)
 			}

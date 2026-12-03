@@ -9,6 +9,17 @@ import type { Entry, SearchHit } from '$lib/api/types';
 vi.mock('$app/state', () => import('$lib/testing/appState.svelte'));
 vi.mock('$app/navigation', () => ({ goto: vi.fn(() => Promise.resolve()) }));
 vi.mock('$lib/api/search', () => ({ search: vi.fn() }));
+// The own-content section (#308) has its own tests (lib/search/own); here it finds nothing.
+vi.mock('$lib/api/ownSearch', async (orig) => ({
+	...(await orig<typeof import('$lib/api/ownSearch')>()),
+	searchOwn: vi.fn(async () => ({
+		query: '',
+		expanded: [],
+		counts: { journal: 0, book: 0, note: 0, sentence: 0 },
+		total: 0,
+		results: []
+	}))
+}));
 vi.mock('$lib/api/schemes', () => ({ getSchemes: vi.fn(() => Promise.resolve([])) }));
 vi.mock('$lib/api/entries', () => ({
 	getEntry: vi.fn(),

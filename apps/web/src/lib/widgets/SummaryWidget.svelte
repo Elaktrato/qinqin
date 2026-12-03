@@ -11,6 +11,7 @@
 	import { errorText } from '$lib/api/apiErrors';
 	import { formatDuration } from '$lib/stats/readingTime';
 	import { summaryNumbers, type SummaryNumbers } from '$lib/stats/summary';
+	import { isSuspended } from '$lib/studycore/suspend';
 	import { contextForData, onContextStale } from '$lib/studycore/currentContext';
 	import { ALL_WORKSPACES, onStudyChange, loadStudyHistory } from '$lib/studycore/data';
 	import { activeWeights } from '$lib/studycore/readModel';
@@ -27,7 +28,12 @@
 
 	const workspaceId = $derived(session.workspaces.current?.id ?? null);
 	// The last numbers of this workspace show at once on a revisit (#290).
-	const numbers = new WidgetLoad<SummaryNumbers>(session, 'summary-numbers', session.workspaces.current?.id ?? null);
+	// Plus how many cards are suspended (#302; absent in numbers cached by an older version).
+	const numbers = new WidgetLoad<SummaryNumbers & { suspended?: number }>(
+		session,
+		'summary-numbers',
+		session.workspaces.current?.id ?? null
+	);
 	const summary = $derived(numbers.value);
 	// Before the states are known the feature counts as on (no flash of the note).
 	const flashcardsOn = $derived(
@@ -61,7 +67,8 @@
 				// history is shared with the other widgets (studycore/data.ts loadStudyHistory).
 				const data = await loadStudyHistory(session.study, workspace, { force });
 				const ctx = contextForData(session.zone, data, workspace);
-				return summaryNumbers({
+				const suspended = data.cards.filter(isSuspended).length;
+				const figures = summaryNumbers({
 					workspaceId: workspace,
 					now: Date.now(),
 					day: ctx.day,
@@ -70,6 +77,7 @@
 					reviews: data.reviews,
 					grammarRuns: data.grammarRuns,
 					drillAnswers: data.drillAnswers,
+					practice: data.practice,
 					courseSteps: data.courseSteps,
 					known: data.known,
 					vacation: ctx.vacation,
@@ -77,6 +85,7 @@
 					kinds: [],
 					deckSettings: data.deckSettings
 				});
+				return { ...figures, suspended };
 			},
 			(err) => errorText(err, t('widgets.summary.loadFailed'))
 		);
@@ -132,6 +141,9 @@
 			/>
 			<Stat value={formatDuration(summary.studiedSeconds)} label={t('stats.summary.studied')} />
 		</div>
+		{#if (summary.suspended ?? 0) > 0}
+			<p class="hint">{t('stats.summary.suspended', { count: summary.suspended ?? 0 })}</p>
+		{/if}
 	{/if}
 </WidgetCard>
 

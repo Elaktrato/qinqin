@@ -39,9 +39,10 @@ func (s *server) handleAdminResetLink(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	var req struct {
-		ExpiresInHours  *int   `json:"expiresInHours"`
-		CurrentPassword string `json:"currentPassword"`
-		Code            string `json:"code"` // authenticator or recovery code, for admins who have one
+		ExpiresInHours      *int   `json:"expiresInHours"`
+		CurrentPassword     string `json:"currentPassword"`
+		Code                string `json:"code"` // authenticator or recovery code, for admins who have one
+		PasskeyConfirmation string `json:"passkeyConfirmation"`
 	}
 	if !readAccountBody(w, r, &req) {
 		return
@@ -54,7 +55,7 @@ func (s *server) handleAdminResetLink(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusUnprocessableEntity, "invalid_request", "The link may last 1 to 168 hours.")
 		return
 	}
-	if !s.requireAdminReauth(w, r, admin.ID, req.CurrentPassword, req.Code) {
+	if !s.requireAdminReauth(w, r, admin.ID, req.CurrentPassword, req.Code, req.PasskeyConfirmation) {
 		return
 	}
 	token, expires, err := s.users.IssueReset(r.Context(), admin.ID, id, ttl)
@@ -117,8 +118,7 @@ func (s *server) handleReset(w http.ResponseWriter, r *http.Request) {
 		writeInternal(w, r)
 		return
 	}
-	if err := auth.CheckPassword(username, req.Password); err != nil {
-		writeError(w, http.StatusUnprocessableEntity, "weak_password", auth.PolicyReason(err))
+	if !s.checkNewPassword(w, r, username, req.Password) {
 		return
 	}
 	var digest string
@@ -148,13 +148,17 @@ func (s *server) handleReset(w http.ResponseWriter, r *http.Request) {
 		// as a password sign-in decides between a session, the second step
 		// and enrolment.
 		plan, err := s.planSignIn(r.Context(), u, factorReset)
+		if errors.Is(err, errMaintenance) {
+			s.writeSignInMaintenance(w, r)
+			return
+		}
 		if err != nil {
 			writeInternal(w, r)
 			return
 		}
 		token := ""
 		if !plan.challenge() && plan.kind != "changed" {
-			if token, err = auth.NewSession(r.Context(), s.db, u.ID, auth.LoginOptions{Device: device, Level: plan.sessionPlan().Level}); err != nil {
+			if token, err = s.newSession(r.Context(), u, auth.LoginOptions{Device: device, Level: plan.sessionPlan().Level}); err != nil {
 				writeInternal(w, r)
 				return
 			}

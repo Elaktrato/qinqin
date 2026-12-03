@@ -1,0 +1,13 @@
+{
+ "version": 1,
+ "rule": "safety/rules",
+ "note": "The fixed lists of safety (#329). reasons: a report's reason, in display order. actions: the moderation actions; groupAdmin lists the ones a group admin may take (suspend is the server admins'). kinds: the target kinds a report may name now; reservedKinds: the content kinds later social features register (internal/safety RegisterKind refuses any other name). limits: characters. throttles: the social actions' daily budgets per user, each the named throttle social-<action> (internal/metrics throttleNames). Go: server/internal/safety/contract_test.go and server/internal/api/contract_safety_test.go; web: apps/web/src/lib/safety/rules.test.ts.",
+ "reasons": ["spam", "harassment", "hate", "sexual", "violence", "selfHarm", "personalInfo", "impersonation", "other"],
+ "actions": ["dismiss", "hide", "unhide", "warn", "suspend"],
+ "groupAdminActions": ["dismiss", "hide", "unhide", "warn"],
+ "contentOnlyActions": ["hide", "unhide"],
+ "kinds": ["user", "book", "correction", "deck", "deckComment", "journalComment", "journalShare", "note"],
+ "reservedKinds": ["deck", "deckRating", "deckComment", "journalShare", "journalComment", "book", "bookHighlight", "note", "correction", "challenge", "feedItem"],
+ "limits": {"note": 1000, "message": 500, "queue": 200},
+ "throttles": {"friend-request": 20, "nudge": 20, "comment": 100, "share": 50, "publish": 10, "report": 20, "suggest": 30, "rate": 100, "challenge": 20}
+}

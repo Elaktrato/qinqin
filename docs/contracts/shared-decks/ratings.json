@@ -1,0 +1,20 @@
+{
+ "version": 1,
+ "rule": "shared-decks/ratings",
+ "note": "Ratings and comments on shared decks (#336). stars: the range of a rating (one per person and deck; only people who imported the deck on the server, never its author). commentRunes: the longest comment or reply (trimmed; line breaks allowed, no other control characters). sorts: the listing's sort names (GET /api/shared-decks?sort=; none means newest; anything else 400). sortCases: decks with their ratings, importers and updatedAt order (0 oldest), and the listing's order per sort. Go: server/internal/shareddecks/contract_test.go; web: apps/web/src/lib/features/flashcards/shared/ratings.contract.test.ts.",
+ "stars": {"min": 1, "max": 5},
+ "commentRunes": 1000,
+ "sorts": ["newest", "rating", "imports"],
+ "sortCases": [
+  {
+   "name": "rated first, then average, then number of ratings; importers; newest",
+   "decks": [
+    {"name": "a", "ratings": [4], "importers": 1},
+    {"name": "b", "ratings": [5, 3], "importers": 2},
+    {"name": "c", "ratings": [], "importers": 0},
+    {"name": "d", "ratings": [5], "importers": 3}
+   ],
+   "want": {"newest": ["d", "c", "b", "a"], "rating": ["d", "b", "a", "c"], "imports": ["d", "b", "a", "c"]}
+  }
+ ]
+}

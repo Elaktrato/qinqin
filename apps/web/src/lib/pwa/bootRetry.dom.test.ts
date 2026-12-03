@@ -1,13 +1,13 @@
-// The boot retry in app.html (#352): the app's first imports (SvelteKit's entry, the root layout) can fail on a busy
-// phone while the service worker answers (the e2e suite saw it under load: a blank page, "Failed to fetch dynamically
+// The boot retry (#352, static/boot/retry.js, loaded by app.html): the app's first imports (SvelteKit's entry, the
+// root layout) can fail on a busy phone while the service worker answers (the e2e suite saw it under load: a blank page, "Failed to fetch dynamically
 // imported module ... entry/app.js"). Nothing else would ever render that page, so the page reloads itself, at most
 // twice a minute, and only before the app has started.
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-const html = readFileSync(resolve(__dirname, '../../app.html'), 'utf8');
-const script = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]).find((s) => s.includes('qinqin.bootRetry'));
+// A file of its own since #326 (no inline scripts); app.html loads it in <head>.
+const script: string | undefined = readFileSync(resolve(__dirname, '../../../static/boot/retry.js'), 'utf8');
 
 type Listener = (event: { reason: unknown }) => void;
 
@@ -44,7 +44,7 @@ function boot(opts: { storage?: Storage; started?: boolean; now?: () => number }
 
 const chrome = new TypeError('Failed to fetch dynamically imported module: http://x/_app/immutable/entry/app.A1.js');
 
-describe('the boot retry in app.html', () => {
+describe('the boot retry (static/boot/retry.js)', () => {
 	beforeEach(() => vi.restoreAllMocks());
 
 	it('exists and listens for unhandled rejections', () => {

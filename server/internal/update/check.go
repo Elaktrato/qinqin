@@ -11,6 +11,8 @@ import (
 	"sync"
 	"time"
 	"unicode/utf8"
+
+	"qinqin/internal/metrics"
 )
 
 // Check states and error kinds (docs/contracts/version/update-check.json).
@@ -154,6 +156,11 @@ func (c *Checker) Check(ctx context.Context, prereleases, force bool) Result {
 	c.mu.Unlock()
 
 	out := c.fetch(context.WithoutCancel(ctx), have, etag)
+	if out.failKind != "" {
+		metrics.UpdateChecked(out.failKind)
+	} else {
+		metrics.UpdateChecked("ok")
+	}
 
 	c.mu.Lock()
 	defer c.mu.Unlock()

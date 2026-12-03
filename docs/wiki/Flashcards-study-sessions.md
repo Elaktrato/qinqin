@@ -106,6 +106,7 @@ The actions sit at the bottom of the screen. Before the answer there is one butt
 | Tones | 1 to 5 set the highlighted syllable's tone (5 is neutral), ← and → move, Backspace clears, Enter checks; then 1 to 4 grade |
 | Every card with a hint left | H asks for the next hint (Alt+H inside a text field, where H is a letter) |
 | Every card, once one was graded | Z goes back to the card graded before (see [Changing a grade](#changing-a-grade)); there 1 to 4 change its grade and Esc returns |
+| Every card you already have | S suspends it (see [Suspending a card](#suspending-a-card)) |
 
 ## Hints
 
@@ -160,9 +161,63 @@ A changed grade undoes what the old one did in the session: an Again card's re-s
 
 Back belongs to the open session: after a reload, a workspace switch or a new session the earlier grades stay as they are. It works offline too; the change is sent with the other queued reviews. Nothing is ever edited or deleted: the new grade is a new review that names the one it replaces, so another device (or an older copy of the app that does not know about it yet) sees both until it catches up.
 
+## Suspending a card
+
+A card you never want to see again for now, but do not want to delete, can be **suspended**: no session plans it, it is never due or new, and a suspended word plans no sentence, writing, tone, reverse or cloze card. Its reviews and schedule are kept, so **Unsuspend** brings it back where it was: due at its old due date (at once if that has passed), never as a new card.
+
+- **In a session:** **Suspend** next to Back, or the key S, suspends the card on screen (only that card; a card that does not exist yet, such as a new companion, cannot be suspended, and an offline session offers no Suspend). The next card comes up. Back (Z) shows the suspended card with **Unsuspend** in place of the grades; it then comes again after the card you are on.
+- **On a word's page:** **Suspend** next to "In study deck" suspends all of the word's cards; a "Suspended" chip and **Unsuspend** show while any of them is.
+- **Card browser** (**Flashcards → Browse cards**): select cards and press **Suspend** or **Unsuspend**; the toast undoes it. The **State** filter has **Suspended**. A deck's page does the same for whole words.
+
+The decks list, a deck's page and Stats say how many cards are suspended. Due and new counts, retention ("Recall") and reminders leave suspended cards out; words, cards, word states and mastered words still count them, and on the mastery map a character whose reviewed cards are all suspended keeps its colour with a dashed outline. Suspending syncs with your other devices and is in backups.
+
+## The card browser
+
+**Flashcards → Browse cards** (or **Browse this deck's cards** on a deck's page, or **Browse cards** under **Study → Advanced**) lists every card of the workspace, one row per card: the word, its reading (hidden with your romanisation setting), the card type, deck, when it is due, the interval, how often you forgot it (lapses: Again after its first review), the last review, its level and its tags. It handles tens of thousands of cards: only the rows on screen are drawn.
+
+- **Search** looks in the written form, the readings and the meanings. **Filters** (above the table on a wide screen, in a sheet behind **Filters** on a phone): decks, card types, state (new, learning, in review, due, suspended, buried until tomorrow), the due range in days from today (−7 to 0 is the last week's overdue cards), lapses at least N, levels and tags (a card must have every ticked tag). Sort by any column (click its header on a wide screen) or with **Sort by** in the filters.
+- The filters are part of the page address, so Back, a reload and a bookmark keep them. **Save filter** stores the current filters under a name for this workspace (on all your devices); pick it again from **Saved filters**. Up to 30.
+- **Selecting:** tick the box of a row, Shift-click for a range, or **Select all N cards** for every card that matches the filters. On a phone, long-press a card (or press **Select**) to start selecting.
+- **Bulk actions** on the selected cards: **Move…** to a deck, **Suspend**, **Unsuspend**, **Reset…** (the cards start over as new cards; their past reviews stay in your history and keep counting for XP and streaks; it asks first and says how many), **Add tag…**, **Remove tag…**, **Cram these cards** (a cram session with exactly the selected cards: practice answers that leave the schedule as it is, see [Review ahead and cram](#review-ahead-and-cram)) and **Delete…** (asks first). The toast's **Undo** takes back the last action. They act on exactly the selected cards, not on a word's other cards.
+- **Export…** saves the selected cards (or every card the filters match) as a **CSV** for spreadsheets (one row per card: written form, reading, meaning, decks, tags and sources) or an **Anki package** (`.apkg`: a word's vocab and reverse cards become one note, cloze cards cloze notes; other card types are CSV only and the dialog says how many stay out). **Include the schedule and review history** keeps your progress; without it every card starts new. Audio, pictures and meanings from your own Yomitan dictionaries are left out; the file names the dictionaries and sentences it uses, so keep those credits if you share it. Up to 50,000 cards at a time.
+- **A card's panel** (tap or click its word): the entry link, its decks, level and tags (add or remove), whether it is suspended, its schedule (due, interval, stability, difficulty, reviews, lapses) and its review history with the grade and the interval each review gave; reviews from before a reset are marked. **Suspend**/**Unsuspend** and **Reset the schedule** are here too. Back closes it.
+
+Tags are one word each (up to 40 characters, at most 20 per card) and are not case-sensitive. Tags, resets and suspensions sync and are in backups. A reset is ignored by an app version older than v0.10.0.
+
+## Leeches
+
+A **leech** is a card you keep forgetting. A lapse is an **Again** on a card you had already reviewed (answers in review ahead and cram sessions never count). When a card reaches **8 lapses** it becomes a leech: by default it gets the tag `leech` and keeps coming up. The session says so under the card ("Leech: you have forgotten this card 8 times. It is tagged “leech”."), and the end of the session counts the new leeches with a **Show leeches** link.
+
+- **Settings → Study → Leeches** sets after how many lapses (3 to 20) a card is a leech and what happens then: **Tag it “leech”** (the default), **Tag it “leech” and suspend it**, or **Do nothing**. The setting is yours, for every workspace, and syncs. Cards that already have that many lapses are marked at your next study session.
+- **The card browser** has a **Leeches** entry at the top of its saved filters and **Leeches only** in its filters (next to Lapses): cards tagged `leech` or suspended as leeches. From there you can cram them, edit the word's note, unsuspend them, remove the tag or delete them.
+- A card you keep failing after you removed the tag is flagged again every 4 further lapses (half the threshold). A card whose schedule was reset starts over.
+- **Back** on the answer that made a card a leech and a grade other than Again takes the leech back.
+- **Offline**, the session still tells you; the tag (or the suspension) is written at your next online session or when you open the card browser.
+
+## Focus sessions
+
+One tap to practise what needs it most. **Focus session…** in the study window, **Practise weak characters** on the mastery map (Stats → Characters) and **Practise weak spots** on the home flashcards widget open the focus choices:
+
+- **Weakest characters:** the characters of the mastery map below the learned mark (80), weakest first. For each, the session takes the weakest card of every word that contains it, one card per word.
+- **Leeches:** the cards tagged `leech` (see Leeches above). Suspended leeches are left out; the choices say how many there are and link to them.
+- **Size:** 10, **20** (the default), 50 or 100 cards; for leeches also All. The card types chosen in the study window apply; every deck counts.
+- Your answers are **normal reviews**: your schedule and the mastery map follow them, and the leech rule, Back and burying work as in any session. Only cards you have reviewed before are taken (new cards stay with **Start studying**). Not offered on a vacation day. Works offline from your saved data.
+
+## Review ahead and cram
+
+Before an exam or a trip you can practise without the extra answers changing your schedule. In the study window, **Review ahead or cram…** opens the practice choices; they use the decks (or the level) and the card types chosen there.
+
+- **Review ahead:** the cards due in the next 1, 3 or 7 days (or a number you type, up to 365), soonest first. Cards already due are left out: **Start studying** has those.
+- **Cram:** any of your cards, as often as you like: every card of the chosen decks or level (new cards included), or the cards you answered **Again** in the last days. A selection from the card browser can be crammed too.
+- **Session size:** 10, 20, 50, 100 or all; no daily limits apply.
+
+Your answers are recorded as **practice**: the schedule stays exactly as it was, new cards stay new, and nothing is buried. Practice still counts: each answer earns 5 XP plus the grade bonus, keeps your streak, and shows on the heatmap as **Flashcard practice** (a goal can count it too). Back (Z) changes a practice grade like any other. Suspended cards are never practised. Practice works offline; the answers are sent when you are back online.
+
+In review ahead you can switch on **Count these as real reviews** (off every time): the answers are then ordinary reviews, and FSRS treats them as early reviews, so the next intervals grow less than they would on the due date. It is not offered on a vacation day.
+
 ## The end of a session
 
-**Session complete** shows the reviews you made (and re-shows, which are practice and not counted), the grammar points reviewed when the session included grammar review, the XP this session by card type (and Grammar) and the daily bonus, the progress to your next level and your streak. **Done** returns to the page the session was started from. A session with nothing to study, or one that could not load, has **Back to study** instead, which returns there with the study modal open.
+**Session complete** shows the reviews you made (in review ahead and cram: the practice answers, with a line saying the schedule has not changed) (and re-shows, which are practice and not counted), the grammar points reviewed when the session included grammar review, the XP this session by card type (and Grammar) and the daily bonus, the progress to your next level and your streak. **Done** returns to the page the session was started from. A session with nothing to study, or one that could not load, has **Back to study** instead, which returns there with the study modal open.
 
 ## Scheduling, XP and streaks
 

@@ -142,6 +142,11 @@ export interface SenseGroup {
 	xrefs: string[];
 	/** A Yomitan sense's rich column (docs/contracts/yomitan/, lib/entry/richGloss.ts); absent for other senses. */
 	rich?: unknown;
+	/** A group or personal dictionary's sense (#318); absent for a server dictionary. */
+	scope?: 'group' | 'personal';
+	/** An approved dictionary correction changed or added this sense (#333): its scope and id. */
+	corrected?: 'server' | 'group';
+	correctionId?: number;
 }
 
 // Entry is GET /api/entries/{id}: the shared row plus the caller's
@@ -156,6 +161,17 @@ export interface Entry extends EntryBase {
 	forms?: { text: string; flags: string[]; pri?: number }[];
 	senseGroups?: SenseGroup[];
 	characters?: EntryCharacter[];
+	/** The dictionary corrections applied to this answer (#333); absent when none. */
+	corrections?: AppliedCorrection[];
+}
+
+/** A dictionary correction applied to an entry answer (#333, docs/contracts/corrections/). */
+export interface AppliedCorrection {
+	id: number;
+	kind: 'reading' | 'meaning' | 'partOfSpeech' | 'measureWord' | 'example';
+	/** null: corrected on this server. */
+	group: { id: number; name: string } | null;
+	example?: { text: string; translation: string };
 }
 
 // EntryDetail is the full entry view returned by GET and PUT
@@ -243,6 +259,10 @@ export interface Dictionary {
 	language: string;
 	/** The server's own copy of a user's Yomitan file (#299): credited, never shared. */
 	local?: boolean;
+	/** Who it is installed for (#318): everyone, a group (groupId, groupName) or the caller alone. */
+	scope?: 'server' | 'group' | 'personal';
+	groupId?: number;
+	groupName?: string;
 }
 
 // ComponentPart is one part of GET /api/components: its glyph, its stroke
@@ -459,6 +479,8 @@ export interface Highlight {
 export interface Chapter {
 	title: string;
 	paragraphs: { text: string; ruby?: string }[][];
+	/** The book declares Japanese vertical text (#150, docs/contracts/reader/vertical.json); absent means false. */
+	vertical?: boolean;
 }
 
 export interface SourceInfo {

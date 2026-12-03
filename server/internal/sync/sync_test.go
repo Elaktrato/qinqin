@@ -31,9 +31,9 @@ func init() {
 }
 
 // newUser creates a user and returns its id.
-func newUser(t *testing.T, sqlDB *sql.DB, username string) int64 {
+func newUser(t testing.TB, sqlDB *sql.DB, username string) int64 {
 	t.Helper()
-	u, err := auth.CreateUser(context.Background(), sqlDB, username, "secret-pass-"+username, false)
+	u, err := auth.CreateUser(context.Background(), sqlDB, username, "Secret-pass-1-"+username, false)
 	if err != nil {
 		t.Fatalf("create user %s: %v", username, err)
 	}
@@ -41,7 +41,7 @@ func newUser(t *testing.T, sqlDB *sql.DB, username string) int64 {
 }
 
 // newWorkspace creates a zh workspace for the user and returns its id.
-func newWorkspace(t *testing.T, sqlDB *sql.DB, userID int64) int64 {
+func newWorkspace(t testing.TB, sqlDB *sql.DB, userID int64) int64 {
 	t.Helper()
 	res, err := sqlDB.Exec(`
 		INSERT INTO workspaces (user_id, language, settings, updated_at)
@@ -265,10 +265,10 @@ func TestSyncEndpoints(t *testing.T) {
 // returns its bearer token.
 func registerAndLogin(t *testing.T, sqlDB *sql.DB, tsURL string) string {
 	t.Helper()
-	if _, err := auth.CreateUser(context.Background(), sqlDB, "owner", "secret-pass-owner", true); err != nil {
+	if _, err := auth.CreateUser(context.Background(), sqlDB, "owner", "Secret-pass-1-owner", true); err != nil {
 		t.Fatalf("create admin: %v", err)
 	}
-	creds, _ := json.Marshal(map[string]string{"username": "owner", "password": "secret-pass-owner"})
+	creds, _ := json.Marshal(map[string]string{"username": "owner", "password": "Secret-pass-1-owner"})
 	resp, err := http.Post(tsURL+"/api/auth/login", "application/json", bytes.NewReader(creds))
 	if err != nil {
 		t.Fatalf("login: %v", err)

@@ -2,7 +2,7 @@
 // README.md ("Derived tokens") plus the person's adjustments go on :root.
 // The last painted tokens of both slots are kept on this device
 // (`qinqin.theme.last.v1`), so the next start paints before anything loads:
-// app.html's first-paint script reads them (it mirrors applyLastTokens; a
+// the first-paint script (static/boot/theme.js) reads them (it mirrors applyLastTokens; a
 // test runs both and compares), and applyStartupTheme paints them, or the
 // compiled-in qinqin Day/Night, before the app mounts.
 

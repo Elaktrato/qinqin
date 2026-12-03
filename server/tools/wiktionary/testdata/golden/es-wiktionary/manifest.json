@@ -1,0 +1,11 @@
+{
+  "id": "es-wiktionary",
+  "name": "Spanish Wiktionary",
+  "version": "2026-11-29",
+  "type": "dictionary",
+  "language": "es",
+  "format": "json",
+  "license": "CC BY-SA 4.0",
+  "attribution": "Wiktionary contributors (https://en.wiktionary.org), Spanish entries; extracted by kaikki.org (https://kaikki.org/dictionary/) with wiktextract, extract of 2026-11-29",
+  "notice": "Words and meanings from the Spanish entries of [Wiktionary](https://en.wiktionary.org), written by Wiktionary's contributors and shared under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). They were taken from the [kaikki.org](https://kaikki.org/dictionary/) extract of 2026-11-29, made with [wiktextract](https://github.com/tatuylonen/wiktextract). Each word's Wiktionary page lists its authors in the page history. This derived data is shared under the same licence.\n\nqinqin converted the entries with a program: parts of speech and inflection tables are left out, and the result may contain errors."
+}

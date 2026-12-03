@@ -17,8 +17,11 @@
 	import MenuItem from '$lib/ui/MenuItem.svelte';
 	import Avatar from './Avatar.svelte';
 	import ThemeMenuItems from './ThemeMenuItems.svelte';
-	import { useApp } from '$lib/context/context';
+	import { useApp, useOptionalSession } from '$lib/context/context';
 	const app = useApp();
+	// #319: no quick theme switch when the caller's groups fix the theme.
+	const optionalSession = useOptionalSession();
+	const themeAllowed = $derived(optionalSession?.permissions.can('changeTheme') ?? true);
 
 	let {
 		store = app.theme,
@@ -33,6 +36,8 @@
 	} = $props();
 
 	const uid = $props.id();
+	// A fine pointer (a mouse or a trackpad) usually comes with a keyboard.
+	const keyboard = typeof matchMedia === 'function' && matchMedia('(any-pointer: fine)').matches;
 	let open = $state(false);
 	let level = $state<'top' | 'theme'>('top');
 	let error = $state('');
@@ -82,6 +87,9 @@
 				<MenuItem separator />
 				{#if !restricted}
 					<MenuItem href="/settings" icon="settings">{t('nav.settings')}</MenuItem>
+					<MenuItem href="/announcements" icon="info">{t('announcements.menu')}</MenuItem>
+					<MenuItem href="/assignments" icon="check">{t('groups.class.mine.menu')}</MenuItem>
+					{#if themeAllowed}
 					<MenuItem
 						keepOpen
 						focus
@@ -92,9 +100,14 @@
 							><span>{t('nav.account.theme')}</span> <span class="value">{themeName}<Icon name="forward" size="s" /></span></span
 						></MenuItem
 					>
+					{/if}
 					{#if app.auth.user?.admin}
 						<MenuItem href="/settings?tab=admin" icon="admin">{t('nav.account.adminSettings')}</MenuItem>
 					{/if}
+				{/if}
+				{#if !restricted && (keyboard || app.shortcuts.keyboardSeen)}
+					<!-- The keyboard shortcuts (#306): only where a keyboard is likely (a fine pointer, or a key pressed). -->
+					<MenuItem icon="info" onselect={() => (app.shortcuts.overlayOpen = true)}>{t('app.shortcuts.title')}</MenuItem>
 				{/if}
 				<!-- The open Sources page, for a restricted session too. -->
 				<MenuItem href="/sources" icon="library">{t('nav.sources')}</MenuItem>

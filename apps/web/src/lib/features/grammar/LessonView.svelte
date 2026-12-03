@@ -6,7 +6,9 @@
 	import { loadDisplayLesson, type DisplayLesson } from './lessonData';
 	import { browserReadingsStorage, loadReadings, saveReadings } from './readings';
 	import { grammarHref } from './route';
-	import { Button } from '$lib/ui';
+	import { Button, Chip } from '$lib/ui';
+	import { topicLabel } from './topics';
+	import WatchOutLine from './WatchOutLine.svelte';
 	import GrammarDiagram from '$lib/aids/GrammarDiagram.svelte';
 	import { useSession } from '$lib/context/context';
 	import { useRomanisation } from '$lib/languages/useRomanisation';
@@ -78,6 +80,8 @@
 
 	// The same point in other installed packs (sameAs, OpenJLPT plan Task B).
 	const related = $derived(data?.view.related ?? []);
+	// The point's topics (#373): its own tags and those of the points it shares, as the server gives them.
+	const topics = $derived(data?.view.tags ?? lesson?.tags ?? []);
 	const practiceHref = $derived(grammarHref({ view: 'practice', pack, lesson: lessonId }));
 	const hasReadings = $derived(lesson?.examples.some((e) => roman.text(e.reading, language) !== '') ?? false);
 </script>
@@ -96,6 +100,14 @@
 		<div bind:this={container}>
 			<h1 lang={textLang}>{lesson.title}</h1>
 			<p class="summary">{lesson.summary}</p>
+			{#if topics.length > 0}
+				<p class="topics">
+					<span class="topics-label">{t('grammar.lesson.topics')}</span>
+					{#each topics as tag (tag)}<Chip>{topicLabel(tag)}</Chip>{/each}
+				</p>
+			{/if}
+			<!-- #375: your own journal corrections on this point. -->
+			<WatchOutLine {pack} {lessonId} {language} {textLang} />
 
 			{#if lesson.pattern.length > 0}
 				<div class="pattern" lang={textLang} aria-label={t('grammar.lesson.pattern')}>
@@ -195,6 +207,20 @@
 
 	.summary {
 		margin-block: 0 var(--space-4);
+		color: var(--readable-muted);
+	}
+
+	/* The point's topics (#373): chips that wrap at 360 px. */
+	.topics {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--space-1);
+		margin-block: calc(-1 * var(--space-3)) var(--space-4);
+	}
+
+	.topics-label {
+		font-size: var(--font-size-s);
 		color: var(--readable-muted);
 	}
 

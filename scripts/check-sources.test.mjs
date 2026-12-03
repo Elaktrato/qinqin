@@ -73,7 +73,7 @@ test('a doc id that matches no pack is reported unless allow-listed', () => {
 });
 
 test('generated sentence packs may be named while absent, and are checked once present', () => {
-	assert.deepEqual([...GENERATED_PACKS].sort(), ['ja-sentences-tatoeba', 'zh-sentences-tatoeba']);
+	assert.deepEqual([...GENERATED_PACKS].sort(), ['han-origins-wiktionary', 'ja-sentences-tatoeba', 'zh-sentences-tatoeba']);
 	const doc = DOC + '| Pack | Provides |\n|---|---|\n| **T** (`zh-sentences-tatoeba`) | x |\n| **U** (`ja-sentences-tatoeba`) | x |\n';
 	// Before server/tools/tatoeba ran: the docs describe them, nothing is wrong.
 	assert.deepEqual(checkSources(repo(okPacks(), doc)), []);
@@ -121,6 +121,41 @@ test('generated packs follow server/tools/tatoeba/pin.json', () => {
 	assert.match(checkSources(withPin(gen('1999-12-31'), pin(true))).join('\n'), /version "1999-12-31".*export date 2000-01-02/);
 });
 
+test('generated packs follow server/tools/wiktionary/pin.json: the packs each extract names', () => {
+	const doc = DOC + '| Pack | Provides |\n|---|---|\n| **O** (`han-origins-wiktionary`) | x |\n';
+	const extract = (pinned, date = '2000-01-03') => ({
+		name: 'Chinese',
+		language: 'zh',
+		extractDate: pinned ? date : '',
+		sha256: pinned ? 'ab'.repeat(32) : '',
+		packs: ['han-origins-wiktionary']
+	});
+	const withPin = (packs, extracts) => {
+		const root = repo(packs, doc);
+		if (extracts) {
+			mkdirSync(join(root, 'server/tools/wiktionary'), { recursive: true });
+			writeFileSync(join(root, 'server/tools/wiktionary/pin.json'), JSON.stringify({ extracts }));
+		}
+		return root;
+	};
+	const gen = (version) => ({ ...okPacks(), 'plugins/data/han-origins-wiktionary': { id: 'han-origins-wiktionary', version, ...GOOD } });
+	// No pin file, or not pinned: absence is fine, presence is not.
+	assert.deepEqual(checkSources(withPin(okPacks())), []);
+	assert.deepEqual(checkSources(withPin(okPacks(), [extract(false)])), []);
+	assert.match(checkSources(withPin(gen('2000-01-03'), [extract(false)])).join('\n'), /han-origins-wiktionary: plugins\/data\/han-origins-wiktionary exists but server\/tools\/wiktionary\/pin\.json does not pin it/);
+	// Pinned: the pack must exist at the extract date.
+	assert.match(
+		checkSources(withPin(okPacks(), [extract(true)])).join('\n'),
+		/han-origins-wiktionary: server\/tools\/wiktionary\/pin\.json pins 2000-01-03 but plugins\/data\/han-origins-wiktionary is missing; run `go run \.\/tools\/wiktionary origins`/
+	);
+	assert.deepEqual(checkSources(withPin(gen('2000-01-03'), [extract(true)])), []);
+	assert.match(checkSources(withPin(gen('2000-01-02'), [extract(true)])).join('\n'), /version "2000-01-02" is not the pinned date 2000-01-03/);
+	// An extract without packs (a local dictionary) asks for nothing; a pack no list knows is reported.
+	const local = { name: 'Spanish', language: 'es', extractDate: '2000-01-03', sha256: 'cd'.repeat(32) };
+	assert.deepEqual(checkSources(withPin(okPacks(), [extract(false), local])), []);
+	assert.match(checkSources(withPin(okPacks(), [{ ...local, packs: ['es-wiktionary'] }])).join('\n'), /es-wiktionary: .*not in GENERATED_PACKS/);
+});
+
 test('fetched and local-only audio packs the docs name are accepted', () => {
 	assert.ok(FETCHED_PACKS.includes('kanjialive-audio'));
 	assert.ok(LOCAL_ONLY_PACKS.includes('commons-audio-zh') && LOCAL_ONLY_PACKS.includes('commons-audio-ja'));
@@ -136,8 +171,11 @@ test('the fetched strokes pack the docs name is accepted', () => {
 
 test('the fetched font packs are exactly the sources of prepare-font-pack.mjs, and the docs may name them', async () => {
 	const { SOURCES } = await import('./prepare-font-pack.mjs');
-	for (const id of Object.keys(SOURCES)) assert.ok(FETCHED_PACKS.includes(id), `${id} is not in FETCHED_PACKS`);
-	const doc = DOC + '| Pack | Provides |\n|---|---|\n' + Object.keys(SOURCES).map((id) => `| **F** (\`${id}\`) | x |`).join('\n') + '\n';
+	// Whole-file sources (the Latin reading faces, #234) are committed under plugins/data instead.
+	const fetched = Object.keys(SOURCES).filter((id) => !SOURCES[id].whole);
+	for (const id of fetched) assert.ok(FETCHED_PACKS.includes(id), `${id} is not in FETCHED_PACKS`);
+	for (const id of Object.keys(SOURCES).filter((id) => SOURCES[id].whole)) assert.ok(!FETCHED_PACKS.includes(id), `${id} is committed`);
+	const doc = DOC + '| Pack | Provides |\n|---|---|\n' + fetched.map((id) => `| **F** (\`${id}\`) | x |`).join('\n') + '\n';
 	assert.deepEqual(checkSources(repo(okPacks(), doc)), []);
 });
 
@@ -387,4 +425,40 @@ test('rule i: the embedded project data (script charts, Starter lists) is CC BY 
 	assert.match(bad, /scripts\/data\/NOTICE: missing or not the CC BY 4\.0 notice/);
 	assert.match(bad, /starter\/sets\/NOTICE: missing or not the CC BY 4\.0 notice/);
 	assert.deepEqual(checkSources(repo(okPacks())), [], 'without the directories the rule does not apply');
+});
+
+// Rule j (#234): a committed font pack carries the SIL OFL 1.1 as LICENSE, and its copyright notice (the OFL.txt
+// head) is quoted in docs/sources.md and in the pack's attribution.
+const OFL_HEAD = 'Copyright 2020 Some Foundry, Inc.,\nwith Reserved Font Name Some Face.';
+const OFL_TEXT = `${OFL_HEAD}\nThis Font Software is licensed under the SIL Open Font License, Version 1.1.\n\nSIL OPEN FONT LICENSE Version 1.1 - 26 February 2007\n`;
+const FACE_COPYRIGHT = 'Copyright 2020 Some Foundry, Inc., with Reserved Font Name Some Face.';
+
+function fontPackRepo({ license = OFL_TEXT, attribution = `Some Face by Some Foundry. ${FACE_COPYRIGHT}`, doc = DOC + `\n- **Some Face** (\`some-face\`): ${FACE_COPYRIGHT}\n` } = {}) {
+	const root = repo({ ...okPacks(), 'plugins/data/some-face': { id: 'some-face', type: 'font', license: 'OFL-1.1', attribution } }, doc);
+	if (license !== null) writeFileSync(join(root, 'plugins/data/some-face/LICENSE'), license);
+	return root;
+}
+
+test('rule j: a committed font pack with the OFL and its copyright notice in the docs and attribution passes', () => {
+	assert.deepEqual(checkSources(fontPackRepo()), []);
+});
+
+test('rule j: a committed font pack without the OFL, or whose copyright notice is missing, is reported', () => {
+	assert.match(checkSources(fontPackRepo({ license: null })).join('\n'), /some-face: LICENSE must be the SIL Open Font License 1\.1/);
+	assert.match(
+		checkSources(fontPackRepo({ license: 'MIT License\n' })).join('\n'),
+		/some-face: LICENSE must be the SIL Open Font License 1\.1/
+	);
+	assert.match(
+		checkSources(fontPackRepo({ doc: DOC + '\n- **Some Face** (`some-face`): no copyright here\n' })).join('\n'),
+		/some-face: docs\/sources\.md does not quote its copyright notice "Copyright 2020 Some Foundry/
+	);
+	assert.match(
+		checkSources(fontPackRepo({ attribution: 'Some Face by Some Foundry' })).join('\n'),
+		/some-face\/manifest\.json: the attribution does not carry its copyright notice/
+	);
+	assert.match(
+		checkSources(fontPackRepo({ license: 'SIL OPEN FONT LICENSE Version 1.1\n' })).join('\n'),
+		/some-face: LICENSE has no copyright notice/
+	);
 });

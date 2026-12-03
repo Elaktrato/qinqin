@@ -9,7 +9,9 @@ import (
 	"os"
 	"path/filepath"
 	"runtime/debug"
+	"time"
 
+	"qinqin/internal/metrics"
 	"qinqin/internal/pack"
 	"qinqin/internal/packs"
 )
@@ -90,6 +92,7 @@ const filesWarning = "Installed, but the pack files could not be moved into plac
 func (s *server) runStagedImport(ctx context.Context, token string, userID int64) {
 	var st stagedPack
 	s.stages().with(token, userID, s.now(), func(p *stagedPack) { st = *p })
+	started := time.Now()
 
 	var (
 		summary, warning, errMsg string
@@ -145,6 +148,7 @@ func (s *server) runStagedImport(ctx context.Context, token string, userID int64
 		installed = &found
 	}()
 	os.RemoveAll(st.dir)
+	metrics.PackImported(st.pack.Type, errMsg == "", time.Since(started))
 
 	s.stages().with(token, userID, s.now(), func(p *stagedPack) {
 		p.expires = s.now().Add(stageTTL)

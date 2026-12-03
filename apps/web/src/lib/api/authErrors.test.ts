@@ -32,11 +32,11 @@ describe("authErrorMessage", () => {
   it("words a weak password from the catalogue, not the server's sentence", () => {
     expect(
       authErrorMessage(
-        new ApiError(422, json("weak_password", "Use at least 10 characters.")),
+        new ApiError(422, json("weak_password", "Use at least 12 characters.")),
         "f",
       ),
     ).toBe(
-      "This password is not allowed: use 10 to 256 characters, and not your username.",
+      "This password does not meet the password rules.",
     );
   });
   it("words 429 from Retry-After", () => {
@@ -122,7 +122,7 @@ describe('registration errors', () => {
 		expect(sentence('registration_closed')).toContain('Registration is closed');
 		expect(sentence('invite_invalid')).toBe('This invite link is no longer valid.');
 		expect(sentence('email_required')).toBe('An email address is required.');
-		expect(sentence('email_taken')).toBe('That email address is already in use.');
+		expect(sentence('email_taken')).toBe('That email address is already in use on another account. Use a different address.');
 		expect(sentence('token_invalid')).toContain('not valid any more');
 	});
 });

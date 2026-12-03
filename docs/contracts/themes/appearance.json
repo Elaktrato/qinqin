@@ -1,7 +1,7 @@
 {
  "version": 1,
  "rule": "themes/appearance",
- "_doc": "The user-global keyed row appearance (docs/contracts/themes/README.md, The appearance row). parse: the stored value (null = no row) to the settings the client applies; resolve: which slot, theme and accent are painted (themes: the installed themes with their accentChoices from derive); write: the value a client PUTs for a change.",
+ "_doc": "The user-global keyed row appearance (docs/contracts/themes/README.md, The appearance row). parse: the stored value (null = no row) to the settings the client applies; resolve: which slot, theme and accent are painted (themes: the installed themes with their accentChoices from derive; prefersMore: the device prefers more contrast, false when absent); write: the value a client PUTs for a change.",
  "key": "appearance",
  "scope": "user-global",
  "defaults": {
@@ -17,7 +17,15 @@
   },
   "corners": "soft",
   "spacing": "comfortable",
-  "hanziFont": "sans"
+  "hanziFont": "sans",
+  "latinFont": "default",
+  "uiSize": 100,
+  "studySize": 100,
+  "lineSpacing": "normal",
+  "letterSpacing": "normal",
+  "wordSpacing": "normal",
+  "contrast": "system",
+  "readingRuler": false
  },
  "adjustments": {
   "corners": {
@@ -33,7 +41,44 @@
    "sans",
    "serif",
    "kai"
-  ]
+  ],
+  "latinFont": {
+   "default": null,
+   "legible": "legible",
+   "dyslexic": "dyslexic"
+  },
+  "uiSize": [
+   100,
+   115,
+   130,
+   150
+  ],
+  "studySize": [
+   100,
+   125,
+   150,
+   175,
+   200
+  ],
+  "lineSpacing": {
+   "normal": 1,
+   "relaxed": 1.2,
+   "loose": 1.4
+  },
+  "letterSpacing": {
+   "normal": "0em",
+   "wide": "0.06em",
+   "wider": "0.12em"
+  },
+  "wordSpacing": {
+   "normal": "0em",
+   "wide": "0.08em",
+   "wider": "0.16em"
+  },
+  "contrast": {
+   "light": "qinqin-contrast-light",
+   "dark": "qinqin-contrast-dark"
+  }
  },
  "row": {
   "version": 1,
@@ -48,7 +93,15 @@
   },
   "corners": "round",
   "spacing": "compact",
-  "hanziFont": "kai"
+  "hanziFont": "kai",
+  "latinFont": "dyslexic",
+  "uiSize": 130,
+  "studySize": 175,
+  "lineSpacing": "loose",
+  "letterSpacing": "wide",
+  "wordSpacing": "wider",
+  "contrast": "standard",
+  "readingRuler": true
  },
  "themes": [
   {
@@ -116,6 +169,28 @@
     "love",
     "pine"
    ]
+  },
+  {
+   "id": "qinqin-contrast-light",
+   "scheme": "light",
+   "defaultAccent": "blue",
+   "accentChoices": [
+    "blue",
+    "purple",
+    "teal",
+    "magenta"
+   ]
+  },
+  {
+   "id": "qinqin-contrast-dark",
+   "scheme": "dark",
+   "defaultAccent": "yellow",
+   "accentChoices": [
+    "yellow",
+    "cyan",
+    "sky",
+    "pink"
+   ]
   }
  ],
  "parse": [
@@ -135,7 +210,15 @@
     },
     "corners": "soft",
     "spacing": "comfortable",
-    "hanziFont": "sans"
+    "hanziFont": "sans",
+    "latinFont": "default",
+    "uiSize": 100,
+    "studySize": 100,
+    "lineSpacing": "normal",
+    "letterSpacing": "normal",
+    "wordSpacing": "normal",
+    "contrast": "system",
+    "readingRuler": false
    }
   },
   {
@@ -168,7 +251,15 @@
     },
     "corners": "soft",
     "spacing": "comfortable",
-    "hanziFont": "sans"
+    "hanziFont": "sans",
+    "latinFont": "default",
+    "uiSize": 100,
+    "studySize": 100,
+    "lineSpacing": "normal",
+    "letterSpacing": "normal",
+    "wordSpacing": "normal",
+    "contrast": "system",
+    "readingRuler": false
    }
   },
   {
@@ -187,7 +278,15 @@
     },
     "corners": "round",
     "spacing": "compact",
-    "hanziFont": "kai"
+    "hanziFont": "kai",
+    "latinFont": "dyslexic",
+    "uiSize": 130,
+    "studySize": 175,
+    "lineSpacing": "loose",
+    "letterSpacing": "wide",
+    "wordSpacing": "wider",
+    "contrast": "standard",
+    "readingRuler": true
    },
    "expect": {
     "mode": "dark",
@@ -201,7 +300,15 @@
     },
     "corners": "round",
     "spacing": "compact",
-    "hanziFont": "kai"
+    "hanziFont": "kai",
+    "latinFont": "dyslexic",
+    "uiSize": 130,
+    "studySize": 175,
+    "lineSpacing": "loose",
+    "letterSpacing": "wide",
+    "wordSpacing": "wider",
+    "contrast": "standard",
+    "readingRuler": true
    }
   },
   {
@@ -220,7 +327,15 @@
     },
     "corners": "soft",
     "spacing": "comfortable",
-    "hanziFont": "sans"
+    "hanziFont": "sans",
+    "latinFont": "default",
+    "uiSize": 100,
+    "studySize": 100,
+    "lineSpacing": "normal",
+    "letterSpacing": "normal",
+    "wordSpacing": "normal",
+    "contrast": "system",
+    "readingRuler": false
    }
   },
   {
@@ -241,7 +356,15 @@
     },
     "corners": "soft",
     "spacing": "comfortable",
-    "hanziFont": "sans"
+    "hanziFont": "sans",
+    "latinFont": "default",
+    "uiSize": 100,
+    "studySize": 100,
+    "lineSpacing": "normal",
+    "letterSpacing": "normal",
+    "wordSpacing": "normal",
+    "contrast": "system",
+    "readingRuler": false
    }
   },
   {
@@ -273,7 +396,15 @@
     },
     "corners": "soft",
     "spacing": "comfortable",
-    "hanziFont": "sans"
+    "hanziFont": "sans",
+    "latinFont": "default",
+    "uiSize": 100,
+    "studySize": 100,
+    "lineSpacing": "normal",
+    "letterSpacing": "normal",
+    "wordSpacing": "normal",
+    "contrast": "system",
+    "readingRuler": false
    }
   },
   {
@@ -306,7 +437,15 @@
     },
     "corners": "soft",
     "spacing": "comfortable",
-    "hanziFont": "sans"
+    "hanziFont": "sans",
+    "latinFont": "default",
+    "uiSize": 100,
+    "studySize": 100,
+    "lineSpacing": "normal",
+    "letterSpacing": "normal",
+    "wordSpacing": "normal",
+    "contrast": "system",
+    "readingRuler": false
    }
   },
   {
@@ -339,7 +478,15 @@
     },
     "corners": "soft",
     "spacing": "comfortable",
-    "hanziFont": "sans"
+    "hanziFont": "sans",
+    "latinFont": "default",
+    "uiSize": 100,
+    "studySize": 100,
+    "lineSpacing": "normal",
+    "letterSpacing": "normal",
+    "wordSpacing": "normal",
+    "contrast": "system",
+    "readingRuler": false
    }
   },
   {
@@ -372,7 +519,15 @@
     },
     "corners": "soft",
     "spacing": "comfortable",
-    "hanziFont": "sans"
+    "hanziFont": "sans",
+    "latinFont": "default",
+    "uiSize": 100,
+    "studySize": 100,
+    "lineSpacing": "normal",
+    "letterSpacing": "normal",
+    "wordSpacing": "normal",
+    "contrast": "system",
+    "readingRuler": false
    }
   },
   {
@@ -408,7 +563,15 @@
     },
     "corners": "round",
     "spacing": "compact",
-    "hanziFont": "kai"
+    "hanziFont": "kai",
+    "latinFont": "default",
+    "uiSize": 100,
+    "studySize": 100,
+    "lineSpacing": "normal",
+    "letterSpacing": "normal",
+    "wordSpacing": "normal",
+    "contrast": "system",
+    "readingRuler": false
    }
   },
   {
@@ -441,7 +604,15 @@
     },
     "corners": "round",
     "spacing": "compact",
-    "hanziFont": "kai"
+    "hanziFont": "kai",
+    "latinFont": "default",
+    "uiSize": 100,
+    "studySize": 100,
+    "lineSpacing": "normal",
+    "letterSpacing": "normal",
+    "wordSpacing": "normal",
+    "contrast": "system",
+    "readingRuler": false
    }
   },
   {
@@ -471,7 +642,15 @@
     },
     "corners": "round",
     "spacing": "compact",
-    "hanziFont": "kai"
+    "hanziFont": "kai",
+    "latinFont": "default",
+    "uiSize": 100,
+    "studySize": 100,
+    "lineSpacing": "normal",
+    "letterSpacing": "normal",
+    "wordSpacing": "normal",
+    "contrast": "system",
+    "readingRuler": false
    }
   },
   {
@@ -497,7 +676,15 @@
     },
     "corners": "soft",
     "spacing": "comfortable",
-    "hanziFont": "sans"
+    "hanziFont": "sans",
+    "latinFont": "default",
+    "uiSize": 100,
+    "studySize": 100,
+    "lineSpacing": "normal",
+    "letterSpacing": "normal",
+    "wordSpacing": "normal",
+    "contrast": "system",
+    "readingRuler": false
    }
   },
   {
@@ -530,7 +717,15 @@
     },
     "corners": "round",
     "spacing": "compact",
-    "hanziFont": "kai"
+    "hanziFont": "kai",
+    "latinFont": "default",
+    "uiSize": 100,
+    "studySize": 100,
+    "lineSpacing": "normal",
+    "letterSpacing": "normal",
+    "wordSpacing": "normal",
+    "contrast": "system",
+    "readingRuler": false
    }
   },
   {
@@ -562,7 +757,15 @@
     },
     "corners": "round",
     "spacing": "compact",
-    "hanziFont": "kai"
+    "hanziFont": "kai",
+    "latinFont": "default",
+    "uiSize": 100,
+    "studySize": 100,
+    "lineSpacing": "normal",
+    "letterSpacing": "normal",
+    "wordSpacing": "normal",
+    "contrast": "system",
+    "readingRuler": false
    }
   },
   {
@@ -595,7 +798,15 @@
     },
     "corners": "round",
     "spacing": "compact",
-    "hanziFont": "kai"
+    "hanziFont": "kai",
+    "latinFont": "default",
+    "uiSize": 100,
+    "studySize": 100,
+    "lineSpacing": "normal",
+    "letterSpacing": "normal",
+    "wordSpacing": "normal",
+    "contrast": "system",
+    "readingRuler": false
    }
   },
   {
@@ -628,7 +839,213 @@
     },
     "corners": "soft",
     "spacing": "comfortable",
-    "hanziFont": "sans"
+    "hanziFont": "sans",
+    "latinFont": "default",
+    "uiSize": 100,
+    "studySize": 100,
+    "lineSpacing": "normal",
+    "letterSpacing": "normal",
+    "wordSpacing": "normal",
+    "contrast": "system",
+    "readingRuler": false
+   }
+  },
+  {
+   "name": "reading settings: the largest values",
+   "note": "",
+   "value": {
+    "version": 1,
+    "latinFont": "legible",
+    "uiSize": 150,
+    "studySize": 200,
+    "lineSpacing": "loose",
+    "letterSpacing": "wider",
+    "wordSpacing": "wider",
+    "contrast": "high",
+    "readingRuler": true
+   },
+   "expect": {
+    "mode": "system",
+    "light": {
+     "theme": "qinqin-day",
+     "accent": "azure"
+    },
+    "dark": {
+     "theme": "qinqin-night",
+     "accent": "cyan"
+    },
+    "corners": "soft",
+    "spacing": "comfortable",
+    "hanziFont": "sans",
+    "latinFont": "legible",
+    "uiSize": 150,
+    "studySize": 200,
+    "lineSpacing": "loose",
+    "letterSpacing": "wider",
+    "wordSpacing": "wider",
+    "contrast": "high",
+    "readingRuler": true
+   }
+  },
+  {
+   "name": "reading settings: unknown values fall back one by one",
+   "note": "",
+   "value": {
+    "version": 1,
+    "latinFont": "comic",
+    "uiSize": "big",
+    "studySize": null,
+    "lineSpacing": 2,
+    "letterSpacing": "WIDE",
+    "wordSpacing": true,
+    "contrast": "more",
+    "readingRuler": "yes"
+   },
+   "expect": {
+    "mode": "system",
+    "light": {
+     "theme": "qinqin-day",
+     "accent": "azure"
+    },
+    "dark": {
+     "theme": "qinqin-night",
+     "accent": "cyan"
+    },
+    "corners": "soft",
+    "spacing": "comfortable",
+    "hanziFont": "sans",
+    "latinFont": "default",
+    "uiSize": 100,
+    "studySize": 100,
+    "lineSpacing": "normal",
+    "letterSpacing": "normal",
+    "wordSpacing": "normal",
+    "contrast": "system",
+    "readingRuler": false
+   }
+  },
+  {
+   "name": "sizes snap to the nearest allowed value",
+   "note": "uiSize 112 -> 115, studySize 110 -> 100",
+   "value": {
+    "version": 1,
+    "uiSize": 112,
+    "studySize": 110
+   },
+   "expect": {
+    "mode": "system",
+    "light": {
+     "theme": "qinqin-day",
+     "accent": "azure"
+    },
+    "dark": {
+     "theme": "qinqin-night",
+     "accent": "cyan"
+    },
+    "corners": "soft",
+    "spacing": "comfortable",
+    "hanziFont": "sans",
+    "latinFont": "default",
+    "uiSize": 115,
+    "studySize": 100,
+    "lineSpacing": "normal",
+    "letterSpacing": "normal",
+    "wordSpacing": "normal",
+    "contrast": "system",
+    "readingRuler": false
+   }
+  },
+  {
+   "name": "a size exactly between two goes to the smaller",
+   "note": "",
+   "value": {
+    "version": 1,
+    "uiSize": 140,
+    "studySize": 162.5
+   },
+   "expect": {
+    "mode": "system",
+    "light": {
+     "theme": "qinqin-day",
+     "accent": "azure"
+    },
+    "dark": {
+     "theme": "qinqin-night",
+     "accent": "cyan"
+    },
+    "corners": "soft",
+    "spacing": "comfortable",
+    "hanziFont": "sans",
+    "latinFont": "default",
+    "uiSize": 130,
+    "studySize": 150,
+    "lineSpacing": "normal",
+    "letterSpacing": "normal",
+    "wordSpacing": "normal",
+    "contrast": "system",
+    "readingRuler": false
+   }
+  },
+  {
+   "name": "sizes beyond the range clamp to the ends",
+   "note": "",
+   "value": {
+    "version": 1,
+    "uiSize": 1000,
+    "studySize": 40
+   },
+   "expect": {
+    "mode": "system",
+    "light": {
+     "theme": "qinqin-day",
+     "accent": "azure"
+    },
+    "dark": {
+     "theme": "qinqin-night",
+     "accent": "cyan"
+    },
+    "corners": "soft",
+    "spacing": "comfortable",
+    "hanziFont": "sans",
+    "latinFont": "default",
+    "uiSize": 150,
+    "studySize": 100,
+    "lineSpacing": "normal",
+    "letterSpacing": "normal",
+    "wordSpacing": "normal",
+    "contrast": "system",
+    "readingRuler": false
+   }
+  },
+  {
+   "name": "a non-finite size is the default",
+   "note": "JSON has no Infinity; a string or null is not a number",
+   "value": {
+    "version": 1,
+    "uiSize": "150",
+    "studySize": null
+   },
+   "expect": {
+    "mode": "system",
+    "light": {
+     "theme": "qinqin-day",
+     "accent": "azure"
+    },
+    "dark": {
+     "theme": "qinqin-night",
+     "accent": "cyan"
+    },
+    "corners": "soft",
+    "spacing": "comfortable",
+    "hanziFont": "sans",
+    "latinFont": "default",
+    "uiSize": 100,
+    "studySize": 100,
+    "lineSpacing": "normal",
+    "letterSpacing": "normal",
+    "wordSpacing": "normal",
+    "contrast": "system",
+    "readingRuler": false
    }
   }
  ],
@@ -815,6 +1232,127 @@
     "theme": "nord",
     "accent": "frost"
    }
+  },
+  {
+   "name": "contrast system, device prefers more contrast",
+   "note": "the high-contrast theme of the slot's scheme; the stored accent is tried on it",
+   "value": {
+    "version": 1,
+    "mode": "system",
+    "light": {
+     "theme": "qinqin-day",
+     "accent": "azure"
+    },
+    "dark": {
+     "theme": "nord",
+     "accent": "frost"
+    }
+   },
+   "prefersDark": false,
+   "prefersMore": true,
+   "expect": {
+    "slot": "light",
+    "theme": "qinqin-contrast-light",
+    "accent": "blue"
+   }
+  },
+  {
+   "name": "contrast system, a dark device that prefers more contrast",
+   "note": "",
+   "value": {
+    "version": 1,
+    "mode": "system",
+    "dark": {
+     "theme": "nord",
+     "accent": "sky"
+    }
+   },
+   "prefersDark": true,
+   "prefersMore": true,
+   "expect": {
+    "slot": "dark",
+    "theme": "qinqin-contrast-dark",
+    "accent": "sky"
+   }
+  },
+  {
+   "name": "contrast system, no preference",
+   "note": "the chosen theme",
+   "value": {
+    "version": 1,
+    "mode": "dark",
+    "dark": {
+     "theme": "nord",
+     "accent": "frost"
+    }
+   },
+   "prefersDark": true,
+   "prefersMore": false,
+   "expect": {
+    "slot": "dark",
+    "theme": "nord",
+    "accent": "frost"
+   }
+  },
+  {
+   "name": "contrast high on any device",
+   "note": "",
+   "value": {
+    "version": 1,
+    "mode": "dark",
+    "dark": {
+     "theme": "nord",
+     "accent": "frost"
+    },
+    "contrast": "high"
+   },
+   "prefersDark": false,
+   "prefersMore": false,
+   "expect": {
+    "slot": "dark",
+    "theme": "qinqin-contrast-dark",
+    "accent": "yellow"
+   }
+  },
+  {
+   "name": "contrast standard ignores the device",
+   "note": "",
+   "value": {
+    "version": 1,
+    "mode": "light",
+    "light": {
+     "theme": "catppuccin-latte",
+     "accent": "teal"
+    },
+    "contrast": "standard"
+   },
+   "prefersDark": false,
+   "prefersMore": true,
+   "expect": {
+    "slot": "light",
+    "theme": "catppuccin-latte",
+    "accent": "teal"
+   }
+  },
+  {
+   "name": "contrast high, the slot holds a theme of the other scheme",
+   "note": "the slot decides: the light slot paints the light high-contrast theme",
+   "value": {
+    "version": 1,
+    "mode": "light",
+    "light": {
+     "theme": "nord",
+     "accent": "frost"
+    },
+    "contrast": "high"
+   },
+   "prefersDark": false,
+   "prefersMore": false,
+   "expect": {
+    "slot": "light",
+    "theme": "qinqin-contrast-light",
+    "accent": "blue"
+   }
   }
  ],
  "write": [
@@ -838,7 +1376,15 @@
     },
     "corners": "soft",
     "spacing": "comfortable",
-    "hanziFont": "sans"
+    "hanziFont": "sans",
+    "latinFont": "default",
+    "uiSize": 100,
+    "studySize": 100,
+    "lineSpacing": "normal",
+    "letterSpacing": "normal",
+    "wordSpacing": "normal",
+    "contrast": "system",
+    "readingRuler": false
    }
   },
   {
@@ -1063,7 +1609,41 @@
     },
     "corners": "soft",
     "spacing": "comfortable",
-    "hanziFont": "serif"
+    "hanziFont": "serif",
+    "latinFont": "default",
+    "uiSize": 100,
+    "studySize": 100,
+    "lineSpacing": "normal",
+    "letterSpacing": "normal",
+    "wordSpacing": "normal",
+    "contrast": "system",
+    "readingRuler": false
+   }
+  },
+  {
+   "name": "reading settings are written like the other members",
+   "note": "unknown members kept",
+   "stored": {
+    "version": 1,
+    "mode": "dark",
+    "corners": "round",
+    "future": 1
+   },
+   "change": {
+    "uiSize": 130,
+    "latinFont": "dyslexic",
+    "readingRuler": true,
+    "contrast": "high"
+   },
+   "expect": {
+    "version": 1,
+    "mode": "dark",
+    "corners": "round",
+    "future": 1,
+    "uiSize": 130,
+    "latinFont": "dyslexic",
+    "readingRuler": true,
+    "contrast": "high"
    }
   }
  ]

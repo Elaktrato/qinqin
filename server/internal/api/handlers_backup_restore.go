@@ -2,7 +2,6 @@ package api
 
 import (
 	"errors"
-	"io"
 	"log"
 	"net/http"
 	"os"
@@ -11,6 +10,8 @@ import (
 
 	"qinqin/internal/auth"
 	"qinqin/internal/backup"
+	"qinqin/internal/intake"
+	"qinqin/internal/storage"
 )
 
 type stageView struct {
@@ -72,30 +73,13 @@ func (s *server) handleRestoreUpload(w http.ResponseWriter, r *http.Request) {
 		s.restores.mu.Unlock()
 		os.Remove(path)
 	}
-	f, err := os.OpenFile(path, os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0o600)
-	if err != nil {
+	rule := intake.Backup
+	if s.restoreCap != 0 {
+		rule.MaxBytes = s.restoreCap
+	}
+	if _, err := intake.Receive(w, r, rule, path); err != nil {
 		abandon()
-		writeInternal(w, r)
-		return
-	}
-	limit := s.restoreCap
-	if limit == 0 {
-		limit = backup.MaxUpload
-	}
-	_, cerr := io.Copy(f, http.MaxBytesReader(w, r.Body, limit))
-	if err := f.Close(); cerr == nil {
-		cerr = err
-	}
-	if cerr != nil {
-		abandon()
-		var tooBig *http.MaxBytesError
-		if errors.As(cerr, &tooBig) {
-			writeError(w, http.StatusRequestEntityTooLarge, backup.CodeTooLarge, "This file is larger than 128 MiB, the most a backup upload may be.")
-		} else if r.Context().Err() != nil {
-			writeClientGone(w)
-		} else {
-			writeError(w, http.StatusBadRequest, "bad_request", "The upload did not arrive completely.")
-		}
+		writeUploadError(w, r, err)
 		return
 	}
 	s.restores.mu.Lock()
@@ -299,6 +283,8 @@ func (s *server) runRestore(st *restoreStage, keepSession int64, drop bool) {
 		serr = &stageError{Code: backup.CodeInvalid, Message: "This backup cannot be restored on this server. Nothing was changed."}
 	case errors.Is(err, backup.ErrUserGone):
 		serr = &stageError{Code: "not_found", Message: "The account no longer exists."}
+	case errors.As(err, new(*storage.QuotaExceeded)):
+		serr = &stageError{Code: "quota_exceeded", Message: "This backup's books do not fit your storage quota. Nothing was changed."}
 	default:
 		log.Printf("restore of user %d failed: %v", st.userID, err)
 		serr = &stageError{Code: "internal", Message: "The restore failed. Nothing was changed."}

@@ -14,8 +14,8 @@ import (
 func TestAuditCopiesNamesAndKeepsThemAfterDeletion(t *testing.T) {
 	sqlDB := dbtest.Open(t)
 	ctx := context.Background()
-	a, _ := auth.CreateUser(ctx, sqlDB, "alice", "secret-pass-1", true)
-	b, _ := auth.CreateUser(ctx, sqlDB, "bobby", "secret-pass-1", false)
+	a, _ := auth.CreateUser(ctx, sqlDB, "alice", "Secret-pass-1-1", true)
+	b, _ := auth.CreateUser(ctx, sqlDB, "bobby", "Secret-pass-1-1", false)
 	if err := auth.Audit(ctx, sqlDB, auth.AuditEvent{Action: "sessions_revoked", ActorID: a.ID, TargetID: &b.ID,
 		Detail: map[string]any{"scope": "others", "revoked": 3}}); err != nil {
 		t.Fatal(err)

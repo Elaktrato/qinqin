@@ -18,6 +18,9 @@ import type { SessionEndReason } from '$lib/context/session.svelte';
 /** Why a session may not use the whole app yet; null for a full session. */
 export type Restriction = 'password_change' | 'mfa_enrollment';
 
+/** What registering led to: an account (signed in), or a sign-up waiting for approval (#321). */
+export type RegisterResult = { kind: 'created'; user: User } | { kind: 'pending' };
+
 export interface User {
 	id: number;
 	username: string;
@@ -31,11 +34,13 @@ export interface User {
 	/** Only `me`: whether the change-password form must ask for the current password. */
 	needsCurrentPassword?: boolean;
 	/** Only `me`: which second factors the account has. */
-	mfa?: { totp: boolean; email: boolean; recoveryCodesLeft: number };
+	mfa?: { totp: boolean; email: boolean; recoveryCodesLeft: number; passkeys?: number };
 	/** Only `me`: the interface language setting ('' = follow the browser; absent on older servers). */
 	interfaceLanguage?: string;
 	/** Only `me`: the profile picture's path, or null (docs/contracts/auth/avatar.json). */
 	avatarUrl?: string | null;
+	/** Only `me`: false for an account made through a sign-in provider until it sets a password (#337). */
+	hasPassword?: boolean;
 }
 
 export interface AuthState {
@@ -188,6 +193,11 @@ export class Auth {
 		return this.#settle(await mfaStep(challenge, method, code));
 	}
 
+	/** completeLogin settles a login-shaped answer from elsewhere (a passkey ceremony, #156). */
+	async completeLogin(response: LoginBody): Promise<SignInResult> {
+		return this.#settle(response);
+	}
+
 	/** completeEmailLogin answers an emailed sign-in code (may lead to a second step). */
 	async completeEmailLogin(challenge: string, code: string): Promise<SignInResult> {
 		return this.#settle(await emailLoginVerify(challenge, code));
@@ -222,21 +232,25 @@ export class Auth {
 	}
 
 	/**
-	 * register creates the account and signs it in. The first account on a
-	 * fresh instance becomes admin; afterwards the API requires an admin token,
-	 * so callers on the register page are unauthenticated.
+	 * register creates the account and signs it in. In the approval mode
+	 * (#321) the server answers 202 `{status: "pending"}` instead: no account
+	 * exists yet, so nothing is signed in and the page shows that the sign-up
+	 * waits. `website` is the form's hidden honeypot field, sent only when
+	 * something filled it.
 	 */
 	async register(
 		username: string,
 		password: string,
-		extra: { email?: string; invite?: string } = {}
-	): Promise<User> {
+		extra: { email?: string; invite?: string; website?: string } = {}
+	): Promise<RegisterResult> {
 		const body: Record<string, string> = { username, password };
 		if (extra.email) body.email = extra.email;
 		if (extra.invite) body.invite = extra.invite;
-		const created = await this.#deps.api<User>('/api/auth/register', { method: 'POST', body });
+		if (extra.website) body.website = extra.website;
+		const created = await this.#deps.api<User | { status?: unknown }>('/api/auth/register', { method: 'POST', body });
+		if (created && (created as { status?: unknown }).status === 'pending') return { kind: 'pending' };
 		await this.login(username, password);
-		return created;
+		return { kind: 'created', user: created as User };
 	}
 
 	/**

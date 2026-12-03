@@ -142,7 +142,7 @@ values. The person's adjustments scale two of them: `--radius` (corners: 4 / 10 
 | `--weight-medium` | `500` — emphasis inside text, big numbers that need a little weight |
 | `--weight-strong` | `600` — headings, the selected tab, the primary action; type never goes above it |
 | `--line-tight` | `1.15` — big numbers, headings |
-| `--line-body` | `1.5` — running text (the reader sets its own ~2.2 for ruby) |
+| `--line-body` | `calc(1.5 * var(--line-scale, 1))` — running text, 1.5 times the person's line spacing (#234; the reader sets its own ~2.2 for ruby, scaled the same way) |
 | `--tracking-tight` | `-0.01em` — big numbers |
 | `--motion-fast` | `120ms` — fades (menus, tooltips); `0ms` under `prefers-reduced-motion: reduce` |
 | `--motion-medium` | `200ms` — slides (sheets, drawers); `0ms` under `prefers-reduced-motion: reduce` |
@@ -214,6 +214,7 @@ Android builds the same set in Compose). Every visible word is a prop the caller
 | `Sheet` | `bind:open`, `label`, `onclose?`, `onnext?`, `onprev?`, `initialFocus?` | the bottom sheet of the reader lookup and the journal corrections; drag down to close, swipe or arrows to page |
 | `Chip` | `tone?` (`neutral`/`accent`/`good`) | small text on `raised`, no border; `good` adds a dot |
 | `Tag` | `tone?` (`neutral`/`accent`) | a tag (#286): a 1px outline and no fill, rounded ends, label size; outline and text in one readable colour (`--readable-muted`, or `--reading-accent`), at least 4.5:1 on `panel`; tags only, never navigation or buttons |
+| `Banner` | `tone?` (`info`/`important`), `heading?`, `label?`, `dismissLabel?`, `ondismiss?`, content | a band at the top of the page: icon by tone, a coloured start edge, optional dismiss button; the tone is a class, no inline style (#320; #340's maintenance notice uses it too) |
 | `Stat` | `value`, `label`, `change?` (`{text, direction}`) | big light number, small muted label; the change in words plus an arrow |
 | `Section` | `title?`, `level?`, `actions?` | unboxed group; a hairline between Sections |
 | `Panel` | `raised?` | the one box: the content surface, an inset that must read as one object |
@@ -229,7 +230,9 @@ server stores it like any keyed row and never validates it.
 { "version": 1, "mode": "system",
   "light": { "theme": "qinqin-day", "accent": "azure" },
   "dark":  { "theme": "qinqin-night", "accent": "cyan" },
-  "corners": "soft", "spacing": "comfortable", "hanziFont": "sans" }
+  "corners": "soft", "spacing": "comfortable", "hanziFont": "sans",
+  "latinFont": "default", "uiSize": 100, "studySize": 100, "lineSpacing": "normal",
+  "letterSpacing": "normal", "wordSpacing": "normal", "contrast": "system", "readingRuler": false }
 ```
 
 - **Defaults** (no row, a deleted row, or anything that is not a row): the object above.
@@ -238,11 +241,19 @@ server stores it like any keyed row and never validates it.
   (`light`, `dark`) that is not an object is the slot's default; in a slot, `theme` must be a theme id (the id
   grammar of the theme file) else the slot's default theme, and `accent` an accent key else `null` (= the theme's
   `defaultAccent`); `corners` `sharp` | `soft` | `round` else `soft`; `spacing` `compact` | `comfortable` else
-  `comfortable`; `hanziFont` `sans` | `serif` | `kai` else `sans`.
+  `comfortable`; `hanziFont` `sans` | `serif` | `kai` else `sans`. The reading settings (#234): `latinFont`
+  `default` | `legible` | `dyslexic` else `default`; `uiSize` and `studySize` a number snapped to the nearest of
+  their sizes (below; a tie goes to the smaller, beyond the ends the end), anything else 100; `lineSpacing`
+  `normal` | `relaxed` | `loose` else `normal`; `letterSpacing` and `wordSpacing` `normal` | `wide` | `wider` else
+  `normal`; `contrast` `system` | `standard` | `high` else `system`; `readingRuler` a boolean else `false`.
 - **Resolve**: the slot is `mode`, or for `system` the device's dark preference (`prefers-color-scheme`, Android's
   night mode); the theme is the slot's theme when it is installed (`GET /api/themes`), else the slot's default
   theme (a removed pack: the row is not rewritten, so the choice comes back when the pack does); the accent is
-  chosen by the derive rule (`accentKey`) on that theme. A slot may hold a theme of either scheme.
+  chosen by the derive rule (`accentKey`) on that theme. A slot may hold a theme of either scheme. **High
+  contrast** (#234): when `contrast` is `high`, or `system` on a device that prefers more contrast
+  (`prefers-contrast: more`; Android's high-contrast text setting), the slot paints the high-contrast theme of its
+  own scheme (`light` → `qinqin-contrast-light`, `dark` → `qinqin-contrast-dark`) instead of its theme, when that
+  theme is installed; the slot's accent is tried on it, else its default accent.
 - **Write**: start from the stored object (the defaults when there is none or it is not an object), set the
   changed members — a slot change is merged into the stored slot — keep every unknown member (top level and in a
   slot), and write `version: 1`.
@@ -250,9 +261,25 @@ server stores it like any keyed row and never validates it.
   `compact` 0.75, `comfortable` 1; hanzi/kanji font `sans`, `serif`, `kai` for all study text (how a client picks the
   face: docs/contracts/fonts/README.md, "Choosing a face"; the reader's own `reader.font` overrides it when not
   `default`).
+- **Reading settings** (#234; how a client applies them, the web's `lib/theme/reading.ts`):
+  - `latinFont`: the Latin reading face (`docs/contracts/fonts/README.md`, "The Latin reading faces") first in the
+    interface font, so everything but Chinese and Japanese study text is set in it; `default` is the interface font.
+  - `uiSize`: 100, 115, 130, 150 — the interface's text, as a percentage of the platform's own text size (the web:
+    the root font size; everything sized in `rem` follows).
+  - `studySize`: 100, 125, 150, 175, 200 — study text on the reading surfaces (the reader column, the study card's
+    prompt and answer, the lookup popup's headword, the entry page's headword); lists and chips follow `uiSize`.
+  - `lineSpacing`: `normal` 1, `relaxed` 1.2, `loose` 1.4 — a factor on every line height (running text 1.5, the
+    reader's 2.2 that leaves room for ruby), in horizontal and vertical text alike.
+  - `letterSpacing` (`0em`, `0.06em`, `0.12em`) and `wordSpacing` (`0em`, `0.08em`, `0.16em`) — Latin text only:
+    Chinese and Japanese study text keeps normal spacing, its romanisations take it again. The largest values
+    together are WCAG 1.4.12's text spacing.
+  - `contrast`: see Resolve. `readingRuler`: the reader's reading ruler (a band behind the line being read).
 
 Fixture: `appearance.json` (`defaults`, `adjustments`, the example `row`, `parse`, `resolve` — with stand-in
-`themes` listing each theme's `accentChoices` — and `write` cases).
+`themes` listing each theme's `accentChoices`, and `prefersMore` — and `write` cases).
+
+Ruling: the reading settings are per account, in this row (#234) — a reading need is the person's on every device and
+language, as the issue asks — cost: a person who wants larger text on one device only uses the browser's zoom there.
 
 Ruling: the appearance is per account, not per device — the design's call (§10), and it is what lets Android
 match the web — cost: a person who wants a different theme on one device switches `mode` there by hand.
@@ -293,8 +320,10 @@ which theme packs an administrator installed.
 ## Built-in themes
 
 Embedded in the server binary (`server/internal/themes/builtin/<pack>/`), always present, never stored, never
-uninstalled; an uploaded pack may not use a built-in pack id or theme id (400 `pack_invalid`). Order (pinned by
-`themes-api.json` `builtinPacks`): `qinqin` (`qinqin-day`, `qinqin-night`, `qinqin-deep`), `qinqin-extras`
+uninstalled; an uploaded pack may not use a built-in pack id or theme id, nor a theme id starting with `own-` (Your
+themes) (400 `pack_invalid`). Order (pinned by
+`themes-api.json` `builtinPacks`): `qinqin` (`qinqin-day`, `qinqin-night`, `qinqin-deep`, `qinqin-contrast-light`,
+`qinqin-contrast-dark`), `qinqin-extras`
 (`qinqin-neon-light`, `qinqin-neon-dark`, `qinqin-pigment-light`, `qinqin-pigment-dark`, `qinqin-pop-light`,
 `qinqin-pop-dark`), `catppuccin` (`catppuccin-latte`, `catppuccin-frappe`, `catppuccin-macchiato`,
 `catppuccin-mocha`), `rose-pine` (`rose-pine`, `rose-pine-moon`, `rose-pine-dawn`), `nord`, `gruvbox`, `dracula`,
@@ -307,11 +336,68 @@ accents), Rosé Pine Moon (muted on panel 4.46, on raised 3.61), Rosé Pine Dawn
 accents), Dracula (muted 3.03 / 3.36, on raised 1.94), Nord (`bad` 3.05, muted on raised 4.46), Gruvbox (`bad` 4.29,
 muted on raised 4.17), Solarized Light (text on chrome 4.39, muted, `bad` 4.29, a grade, three accents), Solarized
 Dark (muted on chrome and raised 4.11, `bad` 3.25), Catppuccin Frappé, Everforest and Kanagawa (muted on raised
-4.26, 4.44, 4.34). All nine house themes (`qinqin` and `qinqin-extras`) pass every check of the review, with no
-pair below its minimum (measured 2026-11-18).
+4.26, 4.44, 4.34). All eleven house themes (`qinqin` and `qinqin-extras`) pass every check of the review, with no
+pair below its minimum (measured 2026-11-18; the high-contrast pair 2026-12-01).
+
+**High contrast** (#234): `qinqin-contrast-light` (accent `blue`) and `qinqin-contrast-dark` (accent `yellow`) reach
+**7:1** (WCAG AAA) for `text`, `muted`, `good`, `warn`, `bad`, the four grades and every accent on `panel`, `chrome`
+and `raised`, and for `onAccent` on every accent (`builtin_test.go`). The `appearance` row's `contrast` paints them
+(below); the picker also offers them like any theme.
 
 The default pair is `qinqin-day` (light, accent `azure`) and `qinqin-night` (dark, accent `cyan`); a fresh account
 and the offline first paint use it (design §7a, issue #108). An account that stored an explicit theme keeps it.
+
+## Your themes
+
+A signed-in learner keeps up to **32** themes of their own (#311), made in the theme editor (Settings → Appearance →
+"Make your own theme", `/settings/themes`). Plan: `docs/superpowers/plans/2026-12-01-311-theme-editor.md`. Fixture:
+`own-themes.json` (rule `themes/own-themes`).
+
+- **A personal theme is a theme of the theme file** (the members, rules and strictness of one entry of
+  `themes.json`) whose `id` starts with **`own-`** (`own-` alone is no id). An uploaded theme pack may not use a theme
+  id with that prefix (400 `pack_invalid`), so a personal id never meets an installed one. The id is the client's:
+  the web makes it from the name (`own-<letters and digits of the name>`, `own-theme` when none are left, `-2`, `-3`
+  … when taken). Colours are lower-case `#rrggbb` and nothing else: **no `url()`, no colour names, no CSS of any
+  kind** reaches a stored theme (`security` cases); the web's preview writes only `--name: #hex` declarations.
+- **The contrast gate.** The review checks of the Contrast section run as the learner edits. **A failing text check
+  (minimum 4.5) blocks saving** — in the editor and on the server (422 `theme_contrast` with `checks` and
+  `blocking`); a failing 3:1 check (grades, accents) is shown as a warning and the theme saves (an accent below 3:1
+  is not offered anyway, Derived tokens). Derived tokens are shown, never set: the file format has none.
+- **Private:** only their owner lists, saves, deletes or exports them; no other user, no administrator route, no
+  access token. They are not in `GET /api/themes` (public). The web's theme store lists them after the installed
+  themes while their owner is signed in, so the `appearance` row can name one; a row that names one paints only once
+  they are known (offline: the device's last tokens stay), and a deleted one paints the slot default (Resolve).
+  **High contrast** (#234) replaces a personal theme like any other slot theme: with `contrast: high`, or `system` on a
+  device that prefers more contrast, the slot paints its high-contrast theme, without waiting for your themes; the row
+  keeps the personal theme, which comes back when the device stops asking for more contrast.
+- **Stored data:** `user_themes` (migration 074), user data in the storage report; deleted with the account (deletion
+  preview `ownThemes`); in the personal backup as `account.json` `ownThemes` (`backup/README.md`), replaced on a
+  restore with every theme validated again.
+
+| Route | Answer |
+| --- | --- |
+| `GET /api/themes/own` | `{themes: [...], limit: 32}`: oldest first, each in the `GET /api/themes` shape with `packId ""`, `builtin false` and `own: true` |
+| `PUT /api/themes/own/{id}` (the theme as the body, at most 16 KiB) | 201 new, 200 replaced, with the theme; 400 `theme_invalid` (`code`, `path` of the theme-file validation; also an id without `own-`), 400 `bad_request` (the body's id is not the path's), 413 `too_large`, 422 `theme_contrast`, 409 `theme_limit` (a 33rd theme) |
+| `DELETE /api/themes/own/{id}` | 204, or 404 `not_found` |
+| `POST /api/themes/own/import` (multipart `file`, the shared intake's rule `theme`: 256 KiB, JSON text) | `{themes: [{theme, checks, blocking}]}` (`theme` in the theme file's form, exactly what `PUT` takes): the file validated as a `themes.json` (strict; 400 `theme_invalid` with `code` and `path`), each id made personal (`importIds`: the prefix added unless present, cut to 64 bytes, a trailing hyphen dropped). **Nothing is stored**: the learner saves through `PUT` |
+| `GET /api/themes/own/{id}/export?as=file\|pack` | a download (`Content-Disposition: attachment`, `nosniff`, `no-store`): `file` is `<id>.json`, a `themes.json` with the theme under its export id (`exportIds`: the prefix dropped, `-custom` added when a built-in theme has that id), which imports back to the same theme; `pack` is `theme-<id>.zip` (`manifest.json` with `id: theme-<id>`, `license: CC0-1.0`, an attribution naming the theme and the editor, never the user; and `themes.json`), which an administrator installs through the staged upload with its review |
+
+Every route needs a signed-in user (401 without one) and refuses access tokens (`noTok`). In the permission table (`auth/permissions.json`, #323) `GET /api/themes/own`, `PUT …/{id}` and `POST …/import` are
+`self` (a `PUT` id is a key among the caller's own themes: another user's id makes a theme of the caller's), `DELETE …/{id}`
+and `GET …/{id}/export` are `object` (another user's id answers 404). The service worker keeps
+`GET /api/themes/own` per credential (`pwa/`).
+
+Ruling: your themes are a validated server table, not a keyed row — keyed rows are stored unvalidated and a theme
+value reaches CSS — cost: five routes and their bookkeeping.
+
+Ruling: every failing text check blocks a save; 3:1 checks warn — the issue's "never for failures of the minimum text
+contrast", read strictly — cost: a learner starting from Dracula, Nord or Catppuccin Latte lifts `muted` or `bad`
+first.
+
+Ruling: import answers drafts and never stores — one write path (`PUT`) holds every rule — cost: one more tap.
+
+Ruling: the pack export is CC0 1.0 and never names the user — a pack needs a licence and an attribution to install, and
+the administrator reviews it at install — cost: a learner who wants another licence edits the manifest.
 
 ## Android
 
@@ -337,4 +423,5 @@ it implements the validation only if it ever installs theme packs itself (it doe
 | `contrast.json` | ratios, rounding, the review checks | Go `server/internal/themes/contrast_test.go`; web `apps/web/src/lib/theme/contrast.test.ts` |
 | `themes-api.json` | the built-in packs and theme ids in order | Go `server/internal/themes/builtin_test.go`, `server/internal/api/handlers_themes_test.go` |
 | `appearance.json` | the `appearance` row: defaults, parse, resolve, write, the example row | Go `server/cmd/qinqin/core_appearance_test.go`, `server/internal/backup/appearance_test.go` (the example row through every pull form, push, export and restore); web `apps/web/src/lib/theme/appearance.test.ts` |
+| `own-themes.json` | your themes: the prefix and limits, one personal theme's validation, blocking and warning checks, import and export ids, the CSS-injection cases | Go `server/internal/themes/own_test.go`, `server/internal/api/handlers_own_themes_test.go`; web `apps/web/src/lib/theme/editor.test.ts`, `apps/web/src/lib/api/ownThemes.test.ts` |
 | `derive.json` | derived tokens | Go `server/internal/themes/derive_test.go`; web `apps/web/src/lib/theme/derive.test.ts` (also the CSS property table) |

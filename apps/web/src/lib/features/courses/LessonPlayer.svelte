@@ -73,6 +73,8 @@
 	});
 
 	async function voiceFor(lang: string): Promise<boolean> {
+		// The AI voice (#301) speaks the listening steps when it is on and the device is online.
+		if (session.aiVoice.on && (typeof navigator === 'undefined' || navigator.onLine !== false)) return true;
 		if (!deviceVoice) return false;
 		await probeVoice(lang).catch(() => undefined);
 		return hasDeviceVoice(lang);

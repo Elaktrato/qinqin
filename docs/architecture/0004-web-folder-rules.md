@@ -4,7 +4,7 @@
 
 Accepted
 
-Touched by: #278 (the study core), #284 (the reading convention), #222 (the courses feature stays off flashcards), #227 (the `notebook` feature folder), #226 (the `studyplan` feature folder). A merge from an issue that changes what this record names adds it here and
+Touched by: #278 (the study core), #284 (the reading convention), #222 (the courses feature stays off flashcards), #227 (the `notebook` feature folder), #226 (the `studyplan` feature folder), #70 (the `handwriting` logic folder, `HandwritingInput` in `lib/components`). A merge from an issue that changes what this record names adds it here and
 updates the record.
 
 ## Context
@@ -32,7 +32,8 @@ Under `apps/web/src/lib/`:
   its page), `milestones`, `notebook` (the mistake notebook and its round, #227), `notes`, `placement` (the placement test and "I already know this", #74), `pwa`, `search`, `settings`, `sources`, `starter` (Starter mode's settings, offer and add button, #214), `stats`, `studyplan` (the exam target and study plan, its page and widget, #226), `weekly`, `widgets` (the
   home and Stats overview board) and `workspace`.
 - **Logic-only folders**: the shared layers below the features, with no component: `api`, `audio`, `auth`,
-  `context`, `events`, `exercises`, `fonts`, `i18n`, `languages`, `native`, `packages`, `radicals`, `routing`,
+  `context`, `events`, `exercises`, `fonts`, `handwriting` (the handwriting lookup's matcher, #70), `i18n`, `languages`, `native`, `packages`, `radicals`, `routing`,
+  `security` (the Trusted Types policy, #326),
   `session`, `studycore`, `sync`, `theme`, `time`, `writing`.
 - **The study core** (`lib/studycore`, with `lib/exercises`): what every feature reads of studying. The study
   cache and its read model (`data`, `cache`, `readModel`, `rows`, `plan`, the shapes and parsers of the card,
@@ -52,7 +53,7 @@ Under `apps/web/src/lib/`:
   features, holding their switches and `FeaturePage`), `testing` (the shared test support) and `assets`
   (fonts and the logo). Every top folder of `lib/` is in exactly one of these classes.
 - **`lib/components`**: only domain widgets shared by two or more features (today `AiTag`, `Flag`,
-  `PlayButton`, `ReadingText` and the cloze keyboard model `clozeKeys.ts`). A user is a feature folder, a
+  `HandwritingInput` (search and dictation, #70), `PlayButton`, `ReadingText` and the cloze keyboard model `clozeKeys.ts`). A user is a feature folder, a
   switchable feature, the frame (the app chrome shows `Flag` beside the workspace's label), or a route that
   shows one of them (`routes/study` and `routes/flashcards` are flashcards, `routes/+layout.svelte` is the
   frame, `routes/+page.svelte` the widget board, `routes/login`, `register` and `reset` are account; the others

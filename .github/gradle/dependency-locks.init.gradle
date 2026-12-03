@@ -1,0 +1,11 @@
+// CI only (#327, the android-emulator workflow): turns Gradle dependency locking on for the configuration that
+// ships in the APK, releaseRuntimeClasspath, in every project, so that `--write-locks` records its resolved
+// versions in gradle.lockfile, which Trivy then scans for known vulnerabilities. Build tooling (the Android Gradle
+// plugin, lint, the unified test platform, AAPT2) is left out on purpose: it never reaches a phone, and its
+// findings (netty, guava -jre, protobuf) are for Google to fix in a plugin release, which Dependabot proposes.
+// The committed build does not lock; nothing here changes what is built.
+allprojects {
+    configurations.matching { it.name == 'releaseRuntimeClasspath' }.configureEach {
+        resolutionStrategy.activateDependencyLocking()
+    }
+}

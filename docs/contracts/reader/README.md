@@ -197,3 +197,59 @@ Grammar lessons and conversations save no source.
   there.
 - **The label** (`label`): "From *title*, chapter n" with n one-based; an empty (blank) title reads as an untitled
   book; without a book the text has no link.
+
+## Read aloud (`read-aloud.json`, #232)
+
+The reader speaks the text with a voice source (today the device voice: the Android shell's QinqinSpeech, else the
+page's speech synthesis; AI voices, #301, are another source behind the same interface) and highlights the sentence
+being spoken. What every client computes alike:
+
+- **Utterances** of a paragraph: its displayed text (the script variant applied, ruby left out; the offsets are the
+  code points `rangeForSpan` draws) cut by the sentence rule of saved sentences (`sentence.ts` `sentenceEnds`: full
+  stops with the closing marks after them, never inside an open quotation, line breaks). White space is trimmed off
+  both ends; a piece without a letter or digit (`＊＊＊`, `……`) is dropped; a sentence longer than `maxUtterance`
+  (300) code points is cut after the last pause mark (`、，,；;：:` or white space) in its first 300, else at 300, and
+  the rest is cut the same way.
+- **The range**: from a place `{p, offset}` to a place or the chapter's end. Without a selection the start is the
+  first paragraph in view (the reading position), offset 0, to the chapter's end; reading then goes on into the next
+  chapter, from its first paragraph. With a selection in the chapter text it is the selection (across paragraphs),
+  each utterance clipped to it, trimmed again, dropped when nothing speakable is left; reading ends there.
+- **Shadowing**: after each utterance the learner's turn lasts `clamp(round(1.5 × spoken), 1000, 60000)` ms, `spoken`
+  the measured time the voice took for it (owner, 2026-11-27: 1.5× the length of the sentence).
+- **The setting** `readAloud` (workspace settings): `{rate, shadowing}`, member by member: `rate` snaps to the nearest
+  of `0.6, 0.75, 0.9, 1, 1.25` (a tie to the slower; anything but a finite number is `0.9`), `shadowing` a boolean
+  (default `false`). Written one member at a time by merge patch; unknown members are kept.
+
+Not shared (client behaviour, see `docs/superpowers/plans/2026-11-30-232-read-aloud.md`): pause stops the voice and
+resume speaks the sentence again from its start; the page being hidden pauses; the screen is kept on while reading;
+the keys `reader.aloud` (P), `reader.aloud.stop` (S), `reader.aloud.previous` (`,`) and `reader.aloud.next` (`.`) are
+in the shortcut registry (`shortcuts/`).
+
+## Vertical text (`vertical.json`, #150)
+
+Japanese books can be shown in vertical text (縦書き): one column scrolling sideways, lines right to left, the same
+markup (`p[data-p]`, `[data-r]`, `[data-o]`, `<ruby>`), so offsets, highlights, bookmarks and positions are the same
+in both directions. Plan: `docs/superpowers/plans/2026-12-01-150-vertical.md`.
+
+- **Declared** (`declared`, Go `library/epub/vertical_test.go`): an epub declares vertical when its spine has
+  `page-progression-direction="rtl"`, or a spine document sets `writing-mode: vertical-rl` (also `-epub-` and
+  `-webkit-` prefixed, `!important` allowed) on its root: the `style` attribute of `<html>` or `<body>`, or a rule
+  whose selector list holds `html`, `body` or `:root` (also inside `@media`/`@supports`) in a `<style>` of its head or
+  a stylesheet it links. Class rules, paragraph styles, comments and `vertical-lr` do not count. A declaring book
+  stores `"vertical": true` on **every** chapter; `GET /api/library/books/{id}/chapters/{n}` carries it, and it is
+  left out (false) for every other book (`library/README.md`).
+- **Mode** (`mode`, web `vertical.ts` `writingModeOf`): a book whose language's primary subtag is not `ja` is
+  horizontal, always. Otherwise the stored per-book choice wins, else the declaration (`vertical` when declared,
+  else `horizontal`).
+- **The choice** (`settings`): the `reader` object's `writingModes`, `{ "<bookId>": "horizontal" | "vertical" }`.
+  Keys are positive decimal integers without a leading zero, values one of the two words; anything else is dropped
+  when read. Written as a merge patch of one key (other books' choices stay); at most `maxEntries` (500) are kept:
+  a write that would exceed it removes the smallest ids (patched to `null`). Book ids are never reused, so an entry
+  left by a deleted book does nothing.
+- **Upright digits** (`upright`, 縦中横): a maximal run of ASCII letters and digits that is 1 or 2 ASCII digits, and
+  is not joined to another digit run by one of `.` `,` `:` `/`, is set upright (`text-combine-upright: all`) as its
+  own piece (`<span data-o class="tcy">`), the offsets in code points of the paragraph. Longer numbers and Latin
+  words run sideways; full-width digits are upright glyphs.
+
+Not shared (client behaviour): the column's height, the wheel and keys that scroll it, where popups and the phone
+sheet go (as in horizontal text: against the word's rectangle), the Display panel's "Writing direction".

@@ -11,6 +11,7 @@ import (
 
 	"qinqin/internal/auth"
 	"qinqin/internal/mail"
+	"qinqin/internal/model"
 )
 
 // readAccountBody reads a small JSON body (4 KiB cap) into v, answering 413/400 itself.
@@ -65,6 +66,12 @@ type passwordChangeBody struct {
 	CurrentPassword string `json:"currentPassword"`
 	NewPassword     string `json:"newPassword"`
 	SignOutOthers   *bool  `json:"signOutOthers"` // default true
+	// An account without a password (made through a sign-in provider, #337)
+	// sets its first one with a provider or passkey confirmation (+ code
+	// when the confirmation is one factor and the account has a second step).
+	ProviderConfirmation string `json:"providerConfirmation"`
+	PasskeyConfirmation  string `json:"passkeyConfirmation"`
+	Code                 string `json:"code"`
 }
 
 // handleChangePassword changes the caller's password. A full session must
@@ -83,13 +90,26 @@ func (s *server) handleChangePassword(w http.ResponseWriter, r *http.Request) {
 	if !readAccountBody(w, r, &req) {
 		return
 	}
-	if err := auth.CheckPassword(p.User.Username, req.NewPassword); err != nil {
-		writeError(w, http.StatusUnprocessableEntity, "weak_password", auth.PolicyReason(err))
+	if !s.checkNewPassword(w, r, p.User.Username, req.NewPassword) {
 		return
+	}
+	hasPassword, err := auth.HasPassword(r.Context(), s.db, p.User.ID)
+	if err != nil {
+		writeInternal(w, r)
+		return
+	}
+	if !hasPassword && !p.TemporarySession {
+		if req.ProviderConfirmation == "" && req.PasskeyConfirmation == "" {
+			writeError(w, http.StatusForbidden, "password_not_set", "This account has no password yet. Confirm with your sign-in provider to set one.")
+			return
+		}
+		if !s.confirmOwn(w, r, p, ownProof{ProviderConfirmation: req.ProviderConfirmation, PasskeyConfirmation: req.PasskeyConfirmation, Code: req.Code}, true) {
+			return
+		}
 	}
 	// Only the session born from the temporary-password login skips the
 	// current password (a flag with no watermark never does).
-	if !p.TemporarySession {
+	if hasPassword && !p.TemporarySession {
 		// An empty one is refused before it spends a re-auth token or a hash.
 		if req.CurrentPassword == "" {
 			writeError(w, http.StatusForbidden, "current_password_required", "Enter your current password to continue.")
@@ -125,7 +145,7 @@ func (s *server) handleChangePassword(w http.ResponseWriter, r *http.Request) {
 	}
 	// The digest is computed before any transaction opens.
 	var newHash string
-	err := s.withHashGate(r.Context(), func() error {
+	err = s.withHashGate(r.Context(), func() error {
 		newHash = s.hash.hash(req.NewPassword)
 		return nil
 	})
@@ -237,20 +257,30 @@ func (s *server) handleAccountDeletionPreview(w http.ResponseWriter, r *http.Req
 // would bootstrap a new one). A user with
 // an authenticator must also send a current code (403 code_invalid).
 func (s *server) handleDeleteAccount(w http.ResponseWriter, r *http.Request) {
-	u := s.requireUser(w, r)
-	if u == nil {
+	p := s.requirePrincipal(w, r)
+	if p == nil {
 		return
 	}
+	u := &p.User
 	var req struct {
 		Password string `json:"password"`
 		Confirm  string `json:"confirm"`
 		Code     string `json:"code"` // authenticator or recovery code, for users who have one
+		// PasskeyConfirmation replaces the password and the code (#156).
+		PasskeyConfirmation string `json:"passkeyConfirmation"`
 	}
 	if !readAccountBody(w, r, &req) {
 		return
 	}
 	if req.Confirm != u.Username {
 		writeError(w, http.StatusUnprocessableEntity, "confirm_mismatch", "Type your username exactly to confirm.")
+		return
+	}
+	if req.PasskeyConfirmation != "" {
+		if !s.takePasskeyConfirmation(w, p, req.PasskeyConfirmation) {
+			return
+		}
+		s.deleteOwnAccount(w, r, u)
 		return
 	}
 	if req.Password == "" {
@@ -284,12 +314,16 @@ func (s *server) handleDeleteAccount(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	refund()
-	if has, herr := auth.HasTOTP(r.Context(), s.db, u.ID); herr != nil {
-		writeInternal(w, r)
-		return
-	} else if has && !s.secondFactorOK(w, r, u.ID, req.Code) {
+	// An authenticator's code, or a recovery code when the second step is a
+	// passkey (#156).
+	if !s.ownSecondStep(w, r, u.ID, req.Code) {
 		return
 	}
+	s.deleteOwnAccount(w, r, u)
+}
+
+// deleteOwnAccount deletes the re-authenticated caller.
+func (s *server) deleteOwnAccount(w http.ResponseWriter, r *http.Request, u *model.User) {
 	if err := s.users.DeleteUser(r.Context(), u.ID, u.ID, s.dataDir); err != nil {
 		if !writeUserError(w, err) {
 			writeInternal(w, r)
@@ -297,6 +331,7 @@ func (s *server) handleDeleteAccount(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	s.restores.discardUser(u.ID) // a staged backup of a deleted account goes with it
+	s.ceremonies.dropUser(u.ID)
 	w.WriteHeader(http.StatusNoContent)
 }
 
@@ -315,9 +350,10 @@ func (s *server) handlePutEmail(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	var req struct {
-		Email           *string `json:"email"`
-		CurrentPassword string  `json:"currentPassword"`
-		Code            string  `json:"code"` // authenticator or recovery code, for users who have one
+		Email               *string `json:"email"`
+		CurrentPassword     string  `json:"currentPassword"`
+		Code                string  `json:"code"` // authenticator or recovery code, for users who have one
+		PasskeyConfirmation string  `json:"passkeyConfirmation"`
 	}
 	if !readAccountBody(w, r, &req) {
 		return
@@ -328,23 +364,18 @@ func (s *server) handlePutEmail(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	var nu auth.NewUser
-	// Format and policy only: whether an address is taken is told after the
-	// password, so nobody can probe addresses without proving who they are.
+	// Format and policy only: whether an address is in use is never told here
+	// (#325). The address is stored unverified, and whoever proves it from the
+	// mailbox owns it (POST /api/account/email/verify answers email_taken then).
 	if !s.applyEmailFormat(w, r, set.EmailPolicy, req.Email, &nu) {
 		return
 	}
-	if p.Restriction() == "" {
-		if !s.verifyOwnPassword(w, r, p.User.ID, req.CurrentPassword) {
-			return
-		}
-		// The address is the recovery channel: whoever holds a stolen session
-		// and the password must not be able to move it without the second factor.
-		if has, herr := auth.HasTOTP(r.Context(), s.db, p.User.ID); herr != nil {
-			writeInternal(w, r)
-			return
-		} else if has && !s.secondFactorOK(w, r, p.User.ID, req.Code) {
-			return
-		}
+	// The address is the recovery channel: whoever holds a stolen session and
+	// the password must not be able to move it without the second step, an
+	// authenticator's or a passkey's (#330 accounts review: a passkey-only
+	// account gives a recovery code or a passkey confirmation).
+	if p.Restriction() == "" && !s.confirmOwn(w, r, p, ownProof{Password: req.CurrentPassword, Code: req.Code, PasskeyConfirmation: req.PasskeyConfirmation}, true) {
+		return
 	}
 	oldEmail := p.User.Email
 	if err := auth.SetOwnEmail(r.Context(), s.db, p.User.ID, nu.Email, nu.EmailNorm); err != nil {
@@ -493,7 +524,11 @@ func (s *server) handleEmailVerify(w http.ResponseWriter, r *http.Request) {
 		}
 		return
 	}
-	if err := auth.MarkEmailVerified(r.Context(), s.db, p.User.ID, ch.EmailNorm); err != nil {
+	if err := auth.MarkEmailVerified(r.Context(), s.db, p.User.ID, ch.EmailNorm); errors.Is(err, auth.ErrEmailTaken) {
+		// Told only now, to whoever holds the mailbox (#325).
+		writeError(w, http.StatusConflict, "email_taken", "That email address is already in use.")
+		return
+	} else if err != nil {
 		writeInternal(w, r)
 		return
 	}
@@ -555,4 +590,20 @@ func (s *server) handleEmailResend(w http.ResponseWriter, r *http.Request) {
 		s.mailCode(u.ID, mail.KindVerifyEmail, *u.Email, code, r.Header.Get("Accept-Language"))
 		writeJSON(w, http.StatusAccepted, map[string]int{"resendAfter": int(auth.ResendEvery.Seconds())})
 	}
+}
+
+// checkNewPassword applies the stored password policy (#316) to a new
+// password; false: 422 weak_password (with rules, the failed rule ids) or an
+// internal error was written.
+func (s *server) checkNewPassword(w http.ResponseWriter, r *http.Request, username, password string) bool {
+	err := auth.CheckNewPassword(r.Context(), s.db, s.common, username, password)
+	switch {
+	case err == nil:
+		return true
+	case errors.Is(err, auth.ErrWeakPassword):
+		writeError(w, http.StatusUnprocessableEntity, "weak_password", auth.PolicyReason(err), map[string]any{"rules": auth.PolicyRules(err)})
+	default:
+		writeInternal(w, r)
+	}
+	return false
 }

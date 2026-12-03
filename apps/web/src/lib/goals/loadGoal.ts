@@ -13,7 +13,7 @@ import { effectiveLimits } from '$lib/studycore/limits';
 import { vacationRuns } from '$lib/studycore/vacation';
 import { addDays } from '../time/studyDay';
 import { NO_AMOUNTS, activityAmounts, amountsOf, flashcardAmounts } from './amounts';
-import { activityType, goalOn, metricsBetween, type GoalsRow } from './goals';
+import { activityType, goalOn, goalsOn, metricsBetween, otherSlots, slotRow, type GoalsRow } from './goals';
 import { goalDay, goalStreak, type GoalDay, type GoalStreak, type UnitOf } from './progress';
 
 /** Days before today the goal streak looks back (the activity route's 366-day cap). */
@@ -28,11 +28,19 @@ export interface GoalView {
 	sources: ActivitySource[];
 	/** The workspace's effective daily new-card limit (deck overrides not considered); null = unlimited. */
 	limitsNew: number | null;
+	/** Today's other goals (#162), in the row's order: progress only, no streak. */
+	others: OtherGoalDay[];
 	/**
 	 * The activity request failed (offline): days of activity:* goals are
 	 * unavailable, flashcards:* goals are still computed from the local log.
 	 */
 	activityError: string | null;
+}
+
+export interface OtherGoalDay {
+	/** The goal's slot id in `others`. */
+	id: string;
+	day: GoalDay;
 }
 
 async function load(session: Session, workspaceId: number, now: number, force: boolean): Promise<GoalView> {
@@ -50,6 +58,7 @@ async function load(session: Session, workspaceId: number, now: number, force: b
 			streak: null,
 			sources: [],
 			limitsNew,
+			others: [],
 			activityError: null
 		};
 	}
@@ -57,7 +66,10 @@ async function load(session: Session, workspaceId: number, now: number, force: b
 	const windowStart = withStreak ? addDays(today, -STREAK_WINDOW_DAYS) : today;
 	// Only an activity goal needs the server; flashcards goals are counted
 	// from the local log, so they keep working offline.
-	const needsActivity = metricsBetween(parsed, windowStart, today).some((m) => activityType(m) !== null);
+	// Other goals have no streak: only today's matter for them.
+	const needsActivity = [...metricsBetween(parsed, windowStart, today), ...goalsOn(parsed, today).map((g) => g.metric)].some(
+		(m) => activityType(m) !== null
+	);
 	let activity: Pick<ActivityResponse, 'sources' | 'cells'> = { sources: [], cells: [] };
 	let activityError: string | null = null;
 	if (needsActivity) {
@@ -77,6 +89,11 @@ async function load(session: Session, workspaceId: number, now: number, force: b
 		streak: withStreak ? goalStreak(parsed, today, windowStart, of, vacation, unitOf) : null,
 		sources,
 		limitsNew,
+		others: otherSlots(parsed).flatMap((slot) => {
+			const row = slotRow(slot);
+			if (goalOn(row, today) === null) return [];
+			return [{ id: slot.id, day: goalDay(row, today, today, of(today), vacation, unitOf) }];
+		}),
 		activityError
 	};
 }

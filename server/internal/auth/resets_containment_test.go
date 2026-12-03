@@ -17,7 +17,7 @@ func TestContainmentActionsKillPendingResetLinks(t *testing.T) {
 	ctx := context.Background()
 	actions := map[string]func(*sql.DB, *auth.Users, int64, int64) error{
 		"ChangePassword": func(d *sql.DB, _ *auth.Users, _, id int64) error {
-			return auth.ChangePassword(ctx, d, id, auth.Hash("a-new-long-password"), 0, false)
+			return auth.ChangePassword(ctx, d, id, auth.Hash("A-new-long-password1"), 0, false)
 		},
 		"ForcePasswordChange": func(_ *sql.DB, u *auth.Users, admin, id int64) error { return u.ForcePasswordChange(ctx, admin, id) },
 		"SetDisabled":         func(_ *sql.DB, u *auth.Users, admin, id int64) error { return u.SetDisabled(ctx, admin, id, true) },
@@ -82,7 +82,7 @@ func TestUsingOneLinkLeavesNoOtherPendingLink(t *testing.T) {
 	tok, _, _ := auth.IssueReset(ctx, sqlDB, admin, victim, time.Hour)
 	// A second pending link inserted behind IssueReset's back (a race).
 	sqlDB.Exec(`INSERT INTO password_resets (token_hash, user_id, created_at, expires_at) VALUES ('other', ?, 't', '2999-01-01T00:00:00Z')`, victim)
-	if _, err := auth.UseReset(ctx, sqlDB, tok, auth.Hash("a-brand-new-password")); err != nil {
+	if _, err := auth.UseReset(ctx, sqlDB, tok, auth.Hash("A-brand-new-password1")); err != nil {
 		t.Fatal(err)
 	}
 	var n int

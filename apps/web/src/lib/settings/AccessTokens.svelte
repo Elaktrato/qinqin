@@ -3,11 +3,12 @@
 	import { errorText } from '$lib/api/apiErrors';
 	import { t } from '$lib/i18n';
 	import { listTokens, revokeAllTokens, revokeToken } from '$lib/api/tokens';
-	import { tokenRows, type TokenDto } from '$lib/account/tokensView';
+	import { DEFAULT_LIFETIME, soonCount, tokenRows, type TokenDto, type TokenLifetime } from '$lib/account/tokensView';
 	import CreateTokenDialog from './CreateTokenDialog.svelte';
 	import { Button, Section } from '$lib/ui';
-	import { useSession } from '$lib/context/context';
+	import { useApp, useSession } from '$lib/context/context';
 	const session = useSession();
+	const app = useApp();
 
 	// Settings → Account → Access tokens: the list, revoke (one or all, each
 	// confirmed) and "New token". oncount tells the page how many exist, for
@@ -15,6 +16,7 @@
 	let { oncount }: { oncount?: (n: number) => void } = $props();
 
 	let tokens = $state<TokenDto[]>([]);
+	let lifetime = $state<TokenLifetime>(DEFAULT_LIFETIME);
 	let loaded = $state(false);
 	let error = $state('');
 	let busy = $state(false);
@@ -24,6 +26,7 @@
 
 	const wsList = $derived(session.workspaces.list.map((w) => ({ id: w.id, name: w.name ?? '' })));
 	const rows = $derived(tokenRows(tokens, wsList, new Date()));
+	const soon = $derived(soonCount(rows));
 
 	function set(list: TokenDto[]): void {
 		tokens = list;
@@ -32,7 +35,9 @@
 
 	async function load(): Promise<void> {
 		try {
-			set(await listTokens());
+			const out = await listTokens();
+			lifetime = out.lifetime;
+			set(out.tokens);
 			error = '';
 		} catch (err) {
 			error = errorText(err, t('settings.tokens.error.load'));
@@ -75,6 +80,7 @@
 <Section title={t('settings.tokens.title')}>
 	<p class="hint">{t('settings.tokens.intro')}</p>
 	{#if error}<p class="error" role="alert">{error}</p>{/if}
+	{#if soon > 0}<p class="soon-note" role="status">{t('settings.tokens.expiringSoon', { count: soon })}</p>{/if}
 	{#if loaded && rows.length === 0 && !error}
 		<p>{t('settings.tokens.none')}</p>
 	{:else if rows.length > 0}
@@ -95,7 +101,10 @@
 						<tr>
 							<th scope="row">{row.name}<br /><code>{row.masked}</code></th>
 							<td>{row.scopeLabel}<br />{row.workspaceLabel}</td>
-							<td>{row.expiryText}</td>
+							<td>
+								{row.expiryText}
+								{#if row.expiresSoon}<br /><span class="soon">{t('settings.tokens.renewSoon')}</span>{/if}
+							</td>
 							<td>{row.lastUsedText}</td>
 							<td>
 								<Button disabled={busy} aria-label={t('settings.tokens.revokeNamed', { name: row.name })} onclick={() => (confirmOne = row.id)}
@@ -133,6 +142,8 @@
 {#if creating}
 	<CreateTokenDialog
 		workspaces={wsList}
+		{lifetime}
+		needsCode={app.auth.user?.mfa?.totp === true || (app.auth.user?.mfa?.passkeys ?? 0) > 0}
 		oncreated={(tok) => set([tok, ...tokens])}
 		onclose={() => {
 			creating = false;
@@ -156,6 +167,18 @@
 
 	code {
 		font-size: var(--font-size-label);
+	}
+
+	.soon-note {
+		margin: 0;
+		padding-inline-start: var(--space-2);
+		border-inline-start: 3px solid var(--warn);
+	}
+
+	.soon {
+		font-weight: 600;
+		padding-inline-start: var(--space-1);
+		border-inline-start: 3px solid var(--warn);
 	}
 
 	.actions {

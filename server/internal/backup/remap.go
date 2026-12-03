@@ -204,13 +204,16 @@ func (m *Maps) Card(key string, data json.RawMessage) (newKey string, newData js
 	return cardKeyPrefix + newID, nd, false
 }
 
+// A review-ahead or cram answer (#303, docs/contracts/study/practice.json) names its card like a review.
+const practiceEvent = "practice"
+
 // The mistake notebook's mark event and the prefix of a card item (docs/contracts/notebook/).
 const (
 	notebookEvent      = "notebook"
 	notebookCardPrefix = "card:"
 )
 
-// cardID maps the cardId of a review event (and of a notebook mark's card item).
+// cardID maps the cardId of a review or practice event (and of a notebook mark's card item).
 func (m *Maps) cardID(old string) string {
 	if n, ok := m.Cards[old]; ok {
 		return n
@@ -234,7 +237,7 @@ func (m *Maps) Event(e Event) (Event, bool) {
 	}
 	e.WorkspaceID = ws
 	switch e.Type {
-	case "review":
+	case "review", practiceEvent:
 		if v, ok := member(e.Payload, "cardId"); ok {
 			var id string
 			if json.Unmarshal(v, &id) == nil {

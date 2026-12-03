@@ -13,7 +13,7 @@ docker compose logs qinqin | grep 'bootstrap:'
 
 On the first start the server creates the administrator `admin` before it opens the port and prints its password **once** in the log: `bootstrap: initial password (shown once, never again): <password>`. Open `http://localhost:8080`, sign in as `admin` with that password, and choose your own password (the server asks for it at once; nothing else works until you have). See [the bootstrap administrator](#the-bootstrap-administrator) below to pick the name or the password, or to create the admin yourself.
 
-- **No reverse proxy in front?** Set `QINQIN_TRUSTED_PROXIES=none` (in a `.env` file next to `docker-compose.yml`, or in the stack's environment). The default trusts the `X-Forwarded-For` header of private-network peers, which a LAN client could forge to dodge the per-client sign-in limits ([Reverse proxy, rate limiting and trusted proxies](Admin-proxy-and-rate-limiting)).
+- **A reverse proxy in front?** Set `QINQIN_TRUSTED_PROXIES` (in a `.env` file next to `docker-compose.yml`, or in the stack's environment): `private` for a proxy on the Docker network or the host (then publish the port on loopback with `QINQIN_PORT=127.0.0.1:8080`, or not at all), or the proxy's address. The compose file trusts no forwarded header by default, because Docker can make any client look like a private address; without the setting everyone behind the proxy shares one sign-in limit ([Reverse proxy, rate limiting and trusted proxies](Admin-proxy-and-rate-limiting#trusted-proxies-and-client-addresses)).
 - **The first start seeds itself.** Before it listens, a fresh instance installs the bundled packs (about 2 minutes, once; the health check waits up to 600 s). See [the auto-seed](#the-auto-seed-on-the-first-start) below.
 - **Nobody becomes administrator by registering.** The bootstrap administrator exists before the port opens, and registration is closed by default.
 - **Where the data lives.** In the named volume `qinqin-data`. Set `QINQIN_DATA_VOLUME=./data` (or an absolute path such as `/srv/qinqin/data`) to bind-mount a host directory instead. `QINQIN_PORT` changes the published port, `QINQIN_IMAGE` pins an image. `QINQIN_SECRET` is optional: empty means the AI features, authenticator apps and a stored mail password are unavailable, and everything else works ([AI providers and offline OCR](Admin-AI-and-OCR)).
@@ -24,7 +24,7 @@ On the first start the server creates the administrator `admin` before it opens 
 While the instance has no users, each start creates an administrator before it opens the port; once users exist, nothing happens and nothing is logged, so the variables can stay set.
 
 - **Name:** `admin`, or the value of `QINQIN_BOOTSTRAP_ADMIN` (3 to 32 letters, digits, `.`, `_`, `-`).
-- **Password:** the value of `QINQIN_BOOTSTRAP_PASSWORD` (10 to 256 characters, not the username), which is never logged; or, when that is empty, 20 random characters printed **once** in the log (Portainer: Containers, `qinqin`, Logs; the line starts `bootstrap: initial password`). There is no fixed default password. Remove a supplied password from the stack after the first sign-in.
+- **Password:** the value of `QINQIN_BOOTSTRAP_PASSWORD` (at least 12 characters with a number, both letter cases and a special character, not the username and, when a list is installed, not a common password), which is never logged; or, when that is empty, four hyphen-separated groups of random characters printed **once** in the log (Portainer: Containers, `qinqin`, Logs; the line starts `bootstrap: initial password`). There is no fixed default password. Remove a supplied password from the stack after the first sign-in.
 - **First sign-in:** the administrator must choose a new password; until then the session can do nothing else.
 - **A name or password that breaks the rules** stops the server from starting, with the reason in the log.
 - **Lost the logged password** before signing in? Run `qinqin recover --username admin` in the container ([Backup, recovery and the command line](Admin-backup-and-recovery)), or, on a still empty instance, delete the volume and start again.
@@ -57,7 +57,7 @@ Options: `--data <dir>` (default `$QINQIN_DATA`, else `./data`) and `--packs <di
 
 What is cut short is safe: a package build in progress is started again on the next start, a pack upload still being imported, or a personal-backup restore still running, is cancelled and rolled back (one transaction; nothing of the pack is installed, so upload it again), and mails still queued are not sent (the log says how many; a reset or verification mail can be requested again). An AI review running after its browser left is lost and can be repeated.
 
-The server also closes connections that take more than 10 s to send their request headers and keep-alive connections idle for 125 seconds. It sets no overall request timeout: uploads, downloads and long requests are limited by the proxy in front ([Reverse proxy](Admin-proxy-and-rate-limiting)).
+The server also closes connections that take more than 10 s to send their request headers and keep-alive connections idle for 125 seconds. It sets no overall request timeout; uploads have their own deadlines (60 s without a byte, 2 to 30 minutes in total, [Upload limits](Admin-upload-limits)), downloads and long requests are limited by the proxy in front ([Reverse proxy](Admin-proxy-and-rate-limiting)).
 
 ## Release images and versions
 
@@ -75,7 +75,7 @@ Every `v*` tag also gets a **GitHub Release** on the repository's Releases page,
 
 The published image is the full build:
 
-- Tesseract OCR with the Chinese, Japanese and English models (about +193 MB), for reading journal photos offline.
+- Tesseract OCR with the Chinese, Japanese (horizontal and vertical) and English models (about +196 MB), for reading journal photos offline.
 - The Kanji alive example-word audio (about +70 MB, 10,156 Japanese clips, CC BY 4.0).
 - The stroke-order data pack (`/opt/qinqin/strokes`, about 13 MB). It is a pack, not part of the web app, whose build shrank from about 50 MB to about 3 MB.
 - The Japanese stroke-order pack (`/opt/qinqin/kanjivg`, about 7 MB, KanjiVG, CC BY-SA 3.0), cloned at image build from a pinned commit; `--build-arg WITH_KANJIVG=0` leaves it out (the kana Write mode then stays hidden).
@@ -97,11 +97,11 @@ Portainer needs no special file: `docker-compose.yml` is plain compose. It uses 
 
 1. **Generate the secret** (optional; without it AI, authenticator apps and a stored mail password are unavailable) and keep it in a password manager: `head -c 32 /dev/urandom | base64`. Back it up **separately** from the data volume; it is never written to `/data`.
 2. **Add the stack.** Portainer: Stacks, Add stack. Either *Web editor* and paste `docker-compose.yml`, or *Repository* with the URL `https://github.com/Elaktrato/qinqin`, reference `refs/heads/main` (or a tag) and compose path `docker-compose.yml`.
-3. **Environment variables** (stack form): `QINQIN_SECRET`, `QINQIN_IMAGE` (for example `ghcr.io/elaktrato/qinqin:v0.6.0`), `QINQIN_PORT` (host port, default 8080). Optional: `QINQIN_DATA_VOLUME` as an absolute host path such as `/srv/qinqin/data` (the directory must exist and be writable by root), `QINQIN_TRUSTED_PROXIES` (**`none` if nothing reverse-proxies to qinqin**), `QINQIN_AI_PROVIDERS`, `QINQIN_AI_ALLOW_PRIVATE`, `QINQIN_SMTP_ALLOW_PRIVATE`, `QINQIN_BOOTSTRAP_ADMIN` and `QINQIN_BOOTSTRAP_PASSWORD` ([the bootstrap administrator](#the-bootstrap-administrator)), and `QINQIN_SECRET_PREVIOUS` only while rotating the secret. The full list: [Environment variables](Admin-environment-variables). Deploy the stack.
+3. **Environment variables** (stack form): `QINQIN_SECRET`, `QINQIN_IMAGE` (for example `ghcr.io/elaktrato/qinqin:v0.6.0`), `QINQIN_PORT` (host port, default 8080). Optional: `QINQIN_DATA_VOLUME` as an absolute host path such as `/srv/qinqin/data` (the directory must exist and be writable by root), `QINQIN_TRUSTED_PROXIES` (**`private` or the proxy's address behind a reverse proxy**; the compose default is `none`), `QINQIN_AI_PROVIDERS`, `QINQIN_AI_ALLOW_PRIVATE`, `QINQIN_SMTP_ALLOW_PRIVATE`, `QINQIN_BOOTSTRAP_ADMIN` and `QINQIN_BOOTSTRAP_PASSWORD` ([the bootstrap administrator](#the-bootstrap-administrator)), and `QINQIN_SECRET_PREVIOUS` only while rotating the secret. The full list: [Environment variables](Admin-environment-variables). Deploy the stack.
 4. **First sign-in.** Containers, `qinqin`, Logs: the line `bootstrap: initial password (shown once, never again): ...` holds the password of the administrator `admin` (or of `QINQIN_BOOTSTRAP_ADMIN`; with `QINQIN_BOOTSTRAP_PASSWORD` set, that password, which is not logged). Sign in and choose a new password. The first start has already installed the bundled packs before it opened the port ([the auto-seed](#the-auto-seed-on-the-first-start)); the demo packs are not installed, `qinqin seed` adds them and local packs.
 
    **Or create the admin yourself.** Set `QINQIN_BOOTSTRAP_ADMIN=off` before the first start, then Containers, `qinqin`, Console, command `/bin/sh`, Connect, and run `qinqin adduser --username <name> --admin` (with `--admin`, or the account is an ordinary user). `adduser` asks for the password and needs a terminal; Portainer's console provides one (the typed password is echoed). Until then registration stays closed.
-5. Put a reverse proxy with HTTPS in front ([Reverse proxy, rate limiting and trusted proxies](Admin-proxy-and-rate-limiting)), then run the checklist below.
+5. Put a reverse proxy with HTTPS in front ([Reverse proxy, rate limiting and trusted proxies](Admin-proxy-and-rate-limiting)), then run the checklist below. Before opening the server to the internet, go through [Hardening a server](Admin-hardening).
 
 ## Data directory
 
@@ -136,4 +136,4 @@ The bundled packs themselves stay in the image (`/opt/qinqin/packs`, `/opt/qinqi
 
 ## Next
 
-[Upgrading](Admin-upgrading), [Backup, recovery and the command line](Admin-backup-and-recovery), [Troubleshooting](Troubleshooting).
+[Hardening a server](Admin-hardening), [Upgrading](Admin-upgrading), [Backup, recovery and the command line](Admin-backup-and-recovery), [Troubleshooting](Troubleshooting).

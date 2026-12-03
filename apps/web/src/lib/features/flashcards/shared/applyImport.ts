@@ -1,0 +1,21 @@
+// Pushing a planned shared-deck import (#142). The deck row with its new `shared` link is the plan's last write,
+// but the server applies the rest of a chunk when it skips a row (it holds a newer one: another tab or device wrote
+// it), so the link can land while a card did not. Then this plans once more against the refreshed rows from the
+// link the plan started from, so the missing words are added rather than taken for words the learner took out. A
+// second skip is the PartialPushError it is.
+
+import { loadRawStudyData, type StudyState } from '$lib/studycore/data';
+import { pushStudy } from '$lib/studycore/commands/write';
+import { PartialPushError } from '$lib/sync/push';
+import { planSharedImport, type ImportPlan, type SharedImportSource } from './sharedImport';
+
+export async function pushSharedImport(study: StudyState, workspaceId: number, source: SharedImportSource, plan: ImportPlan): Promise<void> {
+	try {
+		if (plan.writes.length > 0) await pushStudy(study, workspaceId, plan.writes);
+	} catch (err) {
+		if (!(err instanceof PartialPushError) || err.skipped === 0) throw err;
+		const raw = await loadRawStudyData(study, workspaceId);
+		const again = planSharedImport(source, raw, new Date(), { previous: plan.previous });
+		if (again.writes.length > 0) await pushStudy(study, workspaceId, again.writes);
+	}
+}

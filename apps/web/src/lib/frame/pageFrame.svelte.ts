@@ -70,6 +70,7 @@ export function setPageActions(actions: Snippet): void {
 // walks the route tree, so a new page of no section must be added here.
 const ROUTE_TITLES: Record<string, () => string> = {
 	'/settings': () => t('nav.settings'),
+	'/settings/themes': () => t('settings.themeEditor.title'),
 	'/sources': () => t('nav.sources'),
 	'/account/password': () => t('auth.forced.passwordTitle'),
 	'/account/two-factor-setup': () => t('account.mfa.setUp'),
@@ -81,7 +82,20 @@ const ROUTE_TITLES: Record<string, () => string> = {
 	// The mistake notebook (#227) is no section; its pages keep its title.
 	'/notebook': () => t('study.notebook.title'),
 	// The study plan (#226) is no section either.
-	'/plan': () => t('study.plan.title')
+	'/plan': () => t('study.plan.title'),
+	// Groups (#313) are no section; the group page sets its own name.
+	'/groups': () => t('groups.title'),
+	'/friends': () => t('friends.title'),
+	// Group challenges (#334) are no section either.
+	'/challenges': () => t('challenges.title'),
+	// Your dictionary correction suggestions (#333) are no section either.
+	'/corrections': () => t('entry.corrections.mine'),
+	// The shared journal (#59) is no section; a shared entry keeps its title.
+	'/shared-journal': () => t('journalShare.title'),
+	// Announcements (#320) are no section either.
+	'/announcements': () => t('announcements.title'),
+	// Assigned to me (#187) is no section either.
+	'/assignments': () => t('groups.class.mine.title')
 };
 
 /**
@@ -101,5 +115,5 @@ export function phoneTitle(
 	if (section) return section.label;
 	const trimmed = path.length > 1 ? path.replace(/\/+$/, '') : path;
 	const first = `/${trimmed.split('/')[1] ?? ''}`;
-	return (ROUTE_TITLES[trimmed] ?? (first === '/practice' || first === '/notebook' ? ROUTE_TITLES[first] : undefined))?.() ?? APP_NAME;
+	return (ROUTE_TITLES[trimmed] ?? (['/practice', '/notebook', '/groups', '/shared-journal', '/challenges'].includes(first) ? ROUTE_TITLES[first] : undefined))?.() ?? APP_NAME;
 }

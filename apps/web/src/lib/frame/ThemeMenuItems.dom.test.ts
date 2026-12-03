@@ -39,6 +39,7 @@ async function setup(row: unknown, opts: { saveFails?: boolean; rowFails?: boole
 		}),
 		storage: () => null,
 		media: () => null,
+		contrastMedia: () => null,
 		root: () => root
 	};
 	store = createThemeStore(deps);

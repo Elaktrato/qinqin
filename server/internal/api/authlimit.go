@@ -13,6 +13,7 @@ import (
 	"time"
 
 	"qinqin/internal/auth"
+	"qinqin/internal/metrics"
 	"qinqin/internal/model"
 	"qinqin/internal/ratelimit"
 )
@@ -45,7 +46,7 @@ const authTableCap = 65536
 
 // DefaultAuthPolicy is the policy of the design spec.
 func DefaultAuthPolicy() AuthPolicy {
-	return AuthPolicy{
+	p := AuthPolicy{
 		Client: ratelimit.BucketPolicy{Burst: 10, Every: 6 * time.Second, MaxKeys: authTableCap},
 		Pair: ratelimit.BackoffPolicy{Free: 5, First: time.Minute, Max: 15 * time.Minute,
 			Forget: time.Hour, GoodFor: 30 * 24 * time.Hour, MaxKeys: authTableCap},
@@ -85,6 +86,8 @@ func DefaultAuthPolicy() AuthPolicy {
 			// Personal exports per user: 6 per hour. Restore uploads per user:
 			// 5 per hour. Server backups (admin): 1 per minute.
 			"export": {Burst: 6, Every: 10 * time.Minute, MaxKeys: authTableCap},
+			// Card exports (#141) per user: 10 at once, then 30 per hour.
+			"card-export": {Burst: 10, Every: 2 * time.Minute, MaxKeys: authTableCap},
 			// The public lookup routes (GET /api/lookup, /api/segment/at),
 			// per client address: the reader calls them on taps and
 			// hovers, through a client cache. 300 at once, then 20 a
@@ -92,14 +95,44 @@ func DefaultAuthPolicy() AuthPolicy {
 			"lookup":        {Burst: 300, Every: 50 * time.Millisecond, MaxKeys: authTableCap},
 			"restore":       {Burst: 5, Every: 12 * time.Minute, MaxKeys: authTableCap},
 			"server-backup": {Burst: 1, Every: time.Minute, MaxKeys: authTableCap},
+			// Updates applied from Settings (#155): 3 an hour for the
+			// server; provider tests per admin: 3, then one per 20 s.
+			"update-apply": {Burst: 3, Every: 20 * time.Minute, MaxKeys: authTableCap},
+			"update-test":  {Burst: 3, Every: 20 * time.Second, MaxKeys: authTableCap},
+			// Bulk account actions per administrator (#316): 5, then one
+			// per 12 minutes. The preview changes nothing and is free.
+			"admin-bulk": {Burst: 5, Every: 12 * time.Minute, MaxKeys: authTableCap},
+			// Off-site backups started by hand and restore tests (#233),
+			// per server: one a minute each (a restore test also spends a
+			// passphrase guess).
+			"offsite-run":          {Burst: 1, Every: time.Minute, MaxKeys: authTableCap},
+			"offsite-restore-test": {Burst: 1, Every: time.Minute, MaxKeys: authTableCap},
 			// Personal access token requests per user, shared by all of the
 			// user's tokens (minting more buys no throughput): 120 burst, one
 			// more per 500 ms. Token creation per user: 10 burst, one per 6
 			// minutes. Session traffic is not throttled.
-			"pat":        {Burst: 120, Every: 500 * time.Millisecond, MaxKeys: authTableCap},
-			"pat-create": {Burst: 10, Every: 6 * time.Minute, MaxKeys: authTableCap},
+			// Passkey sign-in options per client (#156): the sign-in page asks
+			// once per visit for the browser's autofill; 30 at once, then one
+			// every 2 s. The ceremony store holds at most 10 000.
+			"passkey-begin": {Burst: 30, Every: 2 * time.Second, MaxKeys: authTableCap},
+			"pat":           {Burst: 120, Every: 500 * time.Millisecond, MaxKeys: authTableCap},
+			"pat-create":    {Burst: 10, Every: 6 * time.Minute, MaxKeys: authTableCap},
+			// Sign-ups queued for approval (#321): 3 an hour per client and
+			// 30 an hour for the server; the administrators' "sign-ups
+			// waiting" mail at most once an hour (not a refusal).
+			"signup":        {Burst: 3, Every: 20 * time.Minute, MaxKeys: authTableCap},
+			"signup-all":    {Burst: 30, Every: 2 * time.Minute, MaxKeys: authTableCap},
+			"signup-notify": {Burst: 1, Every: time.Hour, MaxKeys: authTableCap},
+			// Provider sign-ins (#337) per client (start) and per user
+			// (confirm): 20 at once, then one every 3 s.
+			"oidc-start": {Burst: 20, Every: 3 * time.Second, MaxKeys: authTableCap},
 		},
 	}
+	// The social actions' daily budgets per user (#329, safety_social.go).
+	for name, b := range socialPolicies() {
+		p.Named[name] = b
+	}
+	return p
 }
 
 // WithAuthPolicy replaces the sign-in throttling numbers (tests only).
@@ -252,6 +285,7 @@ func writeBusy(w http.ResponseWriter) {
 // address, username or token, and at most one line is written per 10 s
 // (the rest are counted into the next line).
 func (s *server) logThrottled(layer string) {
+	metrics.Throttled(layer)
 	l := s.limits
 	l.logMu.Lock()
 	defer l.logMu.Unlock()

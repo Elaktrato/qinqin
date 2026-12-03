@@ -17,6 +17,22 @@ themes `server/internal/themes/builtin/qinqin` and `server/internal/themes/built
 `server/internal/themes/builtin/` (Catppuccin, Dracula, Everforest, Gruvbox, Kanagawa, Nord, Rosé Pine, Solarized, Tokyo
 Night) are third-party palettes under their own licences, each with a `LICENSE` file in its folder.
 
+### Dependencies
+
+What qinqin is built from must fit its MIT code: permissive licences (MIT, MIT-0, ISC, 0BSD, BSD-2-Clause,
+BSD-3-Clause, Apache-2.0, BlueOak-1.0.0, CC0-1.0, Unlicense, Zlib, CC-BY-4.0); MPL-2.0 and Python-2.0 only for
+development tools that are never shipped; and, by name, `hanzi-writer-data` (Arphic Public License), which becomes
+its own data pack with its licence text (`docs/sources.md`, "Stroke-order data"). `scripts/check-licences.mjs` checks every Go
+module and every npm package against this list in the `security` workflow (#327); a new dependency with another
+licence, or none, fails there.
+
+The Docker image carries the licence texts of the Go modules compiled into the server: `/usr/share/licenses/qinqin-go/`
+holds each module's `LICENSE`, `NOTICE` and `COPYING` files under its module path (for example
+`/usr/share/licenses/qinqin-go/modernc.org/sqlite/LICENSE`) and the Go standard library's licence under `std/LICENSE`.
+The image's build stage collects them with `go-licenses save` (the version the `security` workflow uses) and fails
+when a module's licence cannot be found. The web app's npm packages are bundled into the SPA; their licence notices
+are kept in the built files.
+
 ## Content the project writes: CC BY 4.0
 
 Content written by the qinqin project is under
@@ -123,6 +139,25 @@ ShareAlike. The pack only points at `ja-grammar` lessons by id (`sameAs`, from `
 CC BY 4.0, `scripts/openjlpt-grammar/NOTICE`); the Grammar page shows the two packs side by side, each with its own
 credit, as it shows any two packs. Like the other BY-SA packs it is served by the running server, never compiled into
 the binary or the web build. See `docs/sources.md`, "Japanese grammar points (OpenJLPT)".
+
+Its points also carry OpenJLPT's topic tags (#373, ids only, CC BY-SA 4.0 like the pack). They stay in this pack: the
+server gives a `ja-grammar` lesson the tags of the points it shares only in its answers, at runtime, so `ja-grammar`
+never contains them and stays CC BY 4.0. The labels the app shows for the tags are the project's own words (CC BY 4.0).
+
+### OpenJLPT's word sentences and short meanings (`ja-sentences-openjlpt`, `ja-glosses-openjlpt`): CC BY-SA 4.0
+
+Both are built from OpenJLPT's vocabulary files (the pin `jlpt-words` uses) by `scripts/build-openjlpt-words.mjs` and
+are shared under **CC BY-SA 4.0** (ShareAlike from OpenJLPT, its legal code as `LICENSE`):
+
+- `plugins/data/ja-sentences-openjlpt`: the sentences and their translations are **Tatoeba's, CC BY 2.0 FR**, each
+  credited with its Tatoeba id and page ("Tatoeba #<id>"; `LICENSE-TATOEBA`); OpenJLPT's choice of sentences and its
+  furigana readings are CC BY-SA 4.0. CC BY material may be part of a CC BY-SA 4.0 work; the sentences themselves keep
+  CC BY 2.0 FR.
+- `plugins/data/ja-glosses-openjlpt`: **Jonathan Waller's English glosses (CC BY, credit tanos.co.uk)**, as OpenJLPT
+  gives them (some repaired from JMdict, EDRDG, CC BY-SA 4.0). It is a dictionary of its own; it adds senses to JMdict's
+  words at import time, in the database, never in another pack's files.
+
+See `docs/sources.md`, "OpenJLPT word sentences and short meanings".
 
 ### Pictures (OpenMoji and Mulberry Symbols)
 

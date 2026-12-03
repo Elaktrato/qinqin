@@ -1,0 +1,262 @@
+{
+ "rule": "origins/answer",
+ "doc": "GET /api/entries/{id}/origin (#230): the origin of an entry whose headword is one Han character, or null. char is the character the record is of: the headword, or the variant whose record stands in for it. components[].entryId: the character entry of the entry's language with that written form, left out when there is none. source: the pack, its licence and the Wiktionary section (sections) a client links with the page URL of origins.json. A client decodes the answer leniently: unknown keys are ignored; an origin that breaks the record rules of origins.json, or a source without packId, license or section, decodes as no origin. Go: server/internal/api/handlers_origins_test.go, server/internal/origins/store_test.go; web: apps/web/src/lib/origins/answer.test.ts.",
+ "sections": [
+  {
+   "language": "zh",
+   "section": "Chinese"
+  },
+  {
+   "language": "zh-TW",
+   "section": "Chinese"
+  },
+  {
+   "language": "ja",
+   "section": "Japanese"
+  },
+  {
+   "language": "ko",
+   "section": "Korean"
+  },
+  {
+   "language": "vi",
+   "section": "Vietnamese"
+  },
+  {
+   "language": "es",
+   "section": "Translingual"
+  }
+ ],
+ "answers": [
+  {
+   "name": "an origin with linked components",
+   "answer": {
+    "origin": {
+     "char": "媽",
+     "kind": "phono-semantic-compound",
+     "components": [
+      {
+       "char": "女",
+       "role": "semantic",
+       "gloss": "woman",
+       "entryId": 12
+      },
+      {
+       "char": "馬",
+       "role": "phonetic",
+       "entryId": 13
+      }
+     ],
+     "text": "Phono-semantic compound (形聲 / 形声, OC *maːʔ): semantic 女 (“woman”) + phonetic 馬 (OC *mraːʔ).",
+     "source": {
+      "packId": "han-origins-wiktionary",
+      "name": "Wiktionary character origins",
+      "language": "zh",
+      "license": "CC BY-SA 4.0",
+      "section": "Chinese"
+     }
+    }
+   },
+   "origin": {
+    "char": "媽",
+    "kind": "phono-semantic-compound",
+    "components": [
+     {
+      "char": "女",
+      "role": "semantic",
+      "gloss": "woman",
+      "entryId": 12
+     },
+     {
+      "char": "馬",
+      "role": "phonetic",
+      "entryId": 13
+     }
+    ],
+    "text": "Phono-semantic compound (形聲 / 形声, OC *maːʔ): semantic 女 (“woman”) + phonetic 馬 (OC *mraːʔ).",
+    "source": {
+     "packId": "han-origins-wiktionary",
+     "name": "Wiktionary character origins",
+     "language": "zh",
+     "license": "CC BY-SA 4.0",
+     "section": "Chinese"
+    }
+   },
+   "page": "https://en.wiktionary.org/wiki/%E5%AA%BD#Chinese"
+  },
+  {
+   "name": "no origin",
+   "answer": {
+    "origin": null
+   },
+   "origin": null
+  },
+  {
+   "name": "a variant's origin (the entry is 妈)",
+   "answer": {
+    "origin": {
+     "char": "媽",
+     "kind": "phono-semantic-compound",
+     "text": "Phono-semantic compound: semantic 女 + phonetic 馬.",
+     "source": {
+      "packId": "han-origins-wiktionary",
+      "name": "Wiktionary character origins",
+      "language": "zh",
+      "license": "CC BY-SA 4.0",
+      "section": "Chinese"
+     }
+    }
+   },
+   "origin": {
+    "char": "媽",
+    "kind": "phono-semantic-compound",
+    "text": "Phono-semantic compound: semantic 女 + phonetic 馬.",
+    "source": {
+     "packId": "han-origins-wiktionary",
+     "name": "Wiktionary character origins",
+     "language": "zh",
+     "license": "CC BY-SA 4.0",
+     "section": "Chinese"
+    }
+   },
+   "page": "https://en.wiktionary.org/wiki/%E5%AA%BD#Chinese"
+  },
+  {
+   "name": "a component without an entry; unknown keys ignored",
+   "answer": {
+    "origin": {
+     "char": "门",
+     "kind": "simplified",
+     "components": [
+      {
+       "char": "門",
+       "role": "part",
+       "extra": 1
+      }
+     ],
+     "text": "Simplified from 門, after its cursive form.",
+     "source": {
+      "packId": "han-origins-wiktionary",
+      "name": "Wiktionary character origins",
+      "language": "zh",
+      "license": "CC BY-SA 4.0",
+      "section": "Chinese",
+      "extra": "x"
+     },
+     "later": true
+    },
+    "more": 1
+   },
+   "origin": {
+    "char": "门",
+    "kind": "simplified",
+    "components": [
+     {
+      "char": "門",
+      "role": "part"
+     }
+    ],
+    "text": "Simplified from 門, after its cursive form.",
+    "source": {
+     "packId": "han-origins-wiktionary",
+     "name": "Wiktionary character origins",
+     "language": "zh",
+     "license": "CC BY-SA 4.0",
+     "section": "Chinese"
+    }
+   },
+   "page": "https://en.wiktionary.org/wiki/%E9%97%A8#Chinese"
+  },
+  {
+   "name": "an unknown kind decodes as no origin",
+   "answer": {
+    "origin": {
+     "char": "媽",
+     "kind": "seal-script",
+     "components": [
+      {
+       "char": "女",
+       "role": "semantic",
+       "gloss": "woman",
+       "entryId": 12
+      },
+      {
+       "char": "馬",
+       "role": "phonetic",
+       "entryId": 13
+      }
+     ],
+     "text": "Phono-semantic compound (形聲 / 形声, OC *maːʔ): semantic 女 (“woman”) + phonetic 馬 (OC *mraːʔ).",
+     "source": {
+      "packId": "han-origins-wiktionary",
+      "name": "Wiktionary character origins",
+      "language": "zh",
+      "license": "CC BY-SA 4.0",
+      "section": "Chinese"
+     }
+    }
+   },
+   "origin": null
+  },
+  {
+   "name": "a source without a licence decodes as no origin",
+   "answer": {
+    "origin": {
+     "char": "媽",
+     "kind": "phono-semantic-compound",
+     "components": [
+      {
+       "char": "女",
+       "role": "semantic",
+       "gloss": "woman",
+       "entryId": 12
+      },
+      {
+       "char": "馬",
+       "role": "phonetic",
+       "entryId": 13
+      }
+     ],
+     "text": "Phono-semantic compound (形聲 / 形声, OC *maːʔ): semantic 女 (“woman”) + phonetic 馬 (OC *mraːʔ).",
+     "source": {
+      "packId": "han-origins-wiktionary",
+      "name": "Wiktionary character origins",
+      "language": "zh",
+      "section": "Chinese"
+     }
+    }
+   },
+   "origin": null
+  },
+  {
+   "name": "a component entryId that is not a positive integer decodes as no origin",
+   "answer": {
+    "origin": {
+     "char": "媽",
+     "kind": "phono-semantic-compound",
+     "components": [
+      {
+       "char": "女",
+       "role": "semantic",
+       "entryId": "12"
+      }
+     ],
+     "text": "Phono-semantic compound (形聲 / 形声, OC *maːʔ): semantic 女 (“woman”) + phonetic 馬 (OC *mraːʔ).",
+     "source": {
+      "packId": "han-origins-wiktionary",
+      "name": "Wiktionary character origins",
+      "language": "zh",
+      "license": "CC BY-SA 4.0",
+      "section": "Chinese"
+     }
+    }
+   },
+   "origin": null
+  },
+  {
+   "name": "not an object",
+   "answer": [],
+   "origin": null
+  }
+ ]
+}

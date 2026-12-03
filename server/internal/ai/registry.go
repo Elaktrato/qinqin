@@ -59,6 +59,8 @@ type ProviderSpec struct {
 	MaxOutputTokens int            `json:"maxOutputTokens,omitempty"`
 	ValidateBy      string         `json:"-"` // "models" | "model" | "chat"
 	Extra           map[string]any `json:"-"` // fixed request fields
+	// Speech marks a provider that can speak (#301): its speech models and voices.
+	Speech *SpeechSpec `json:"speech,omitempty"`
 }
 
 // VisionFor reports whether model reads photos: a registry override wins,
@@ -97,14 +99,14 @@ func Builtins() []ProviderSpec {
 				{ID: "gpt-6-astra", Label: "GPT-6 Astra"},
 				{ID: "gpt-6-luna", Label: "GPT-6 Luna"}, // verified 2026-11-15 developers.openai.com/api/docs/models/gpt-6-luna (text+image in, Chat Completions, structured outputs)
 			},
-			Structured: StructuredSchema, Strict: true, Vision: true, TokenField: "max_completion_tokens", ValidateBy: "models"}, // verified 2026-11-15 chat reference: image_url.url is "Either a URL of the image or the base64 encoded image data"
+			Structured: StructuredSchema, Strict: true, Vision: true, TokenField: "max_completion_tokens", ValidateBy: "models", Speech: openAISpeech()}, // verified 2026-11-15 chat reference: image_url.url is "Either a URL of the image or the base64 encoded image data"
 		{ID: "gemini", Name: "Google Gemini", Kind: KindGemini, BaseURL: "https://generativelanguage.googleapis.com/v1beta", KeyRequired: true,
 			KeyURL: "https://aistudio.google.com/apikey", DefaultModel: "gemini-3.8-flash",
 			Models: []ModelSpec{
 				{ID: "gemini-3.8-flash", Label: "Gemini 3.8 Flash"},
 				{ID: "gemini-3.5-flash-lite", Label: "Gemini 3.5 Flash-Lite"},
 			},
-			Structured: StructuredSchema, Vision: true, ValidateBy: "model"}, // UNVERIFIED 2026-11-15: generationConfig.responseJsonSchema is listed in the reference, but the REST guide example uses generationConfig.responseFormat.text{mimeType,schema} instead; inlineData, GET /models/{model} and finish/block reasons verified 2026-11-15 aistudio.google.com/api-reference
+			Structured: StructuredSchema, Vision: true, ValidateBy: "model", Speech: geminiSpeech()}, // UNVERIFIED 2026-11-15: generationConfig.responseJsonSchema is listed in the reference, but the REST guide example uses generationConfig.responseFormat.text{mimeType,schema} instead; inlineData, GET /models/{model} and finish/block reasons verified 2026-11-15 aistudio.google.com/api-reference
 		{ID: "deepseek", Name: "DeepSeek", Kind: KindOpenAI, BaseURL: "https://api.deepseek.com", KeyRequired: true,
 			KeyURL: "https://platform.deepseek.com/api_keys", DefaultModel: "deepseek-flash",
 			Models: []ModelSpec{
@@ -134,6 +136,42 @@ func Builtins() []ProviderSpec {
 			Models:     []ModelSpec{{ID: "openrouter/auto", Label: "Auto router"}}, // UNVERIFIED 2026-11-15: vision and json_schema depend on the routed model; the router docs only say it rates "whether it needs vision"
 			Structured: StructuredSchema, Vision: true, TokenField: "max_tokens", ValidateBy: "chat",
 			Extra: map[string]any{"provider": map[string]any{"require_parameters": true}}}, // verified 2026-11-15 openrouter.ai/docs/features/provider-routing: "Only use providers that support all parameters in your request"
+	}
+}
+
+// openAISpeech: POST /audio/speech. UNVERIFIED 2026-11-30 (no network or key
+// in the build): the model ids and the voices every model takes, from the
+// speech guide as known; the owner's real-key run confirms them (#301).
+func openAISpeech() *SpeechSpec {
+	return &SpeechSpec{
+		DefaultModel: "gpt-4o-mini-tts",
+		Models: []ModelSpec{
+			{ID: "gpt-4o-mini-tts", Label: "GPT-4o mini TTS"},
+			{ID: "tts-1", Label: "TTS-1"},
+			{ID: "tts-1-hd", Label: "TTS-1 HD"},
+		},
+		DefaultVoice: "coral",
+		Voices: []VoiceSpec{
+			{"alloy", "Alloy"}, {"ash", "Ash"}, {"coral", "Coral"}, {"echo", "Echo"}, {"fable", "Fable"},
+			{"nova", "Nova"}, {"onyx", "Onyx"}, {"sage", "Sage"}, {"shimmer", "Shimmer"},
+		},
+	}
+}
+
+// geminiSpeech: generateContent with the AUDIO modality. UNVERIFIED
+// 2026-11-30 as above: the preview speech models and prebuilt voices.
+func geminiSpeech() *SpeechSpec {
+	return &SpeechSpec{
+		DefaultModel: "gemini-2.5-flash-preview-tts",
+		Models: []ModelSpec{
+			{ID: "gemini-2.5-flash-preview-tts", Label: "Gemini 2.5 Flash TTS"},
+			{ID: "gemini-2.5-pro-preview-tts", Label: "Gemini 2.5 Pro TTS"},
+		},
+		DefaultVoice: "Kore",
+		Voices: []VoiceSpec{
+			{"Kore", "Kore"}, {"Puck", "Puck"}, {"Charon", "Charon"}, {"Zephyr", "Zephyr"},
+			{"Aoede", "Aoede"}, {"Leda", "Leda"}, {"Orus", "Orus"}, {"Fenrir", "Fenrir"},
+		},
 	}
 }
 

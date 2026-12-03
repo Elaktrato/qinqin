@@ -40,6 +40,12 @@ afterEach(() => vi.clearAllMocks());
 const range = (from: number, to: number) => Array.from({ length: to - from + 1 }, (_, i) => from + i);
 
 describe('loadEntryBases', () => {
+	it('asks for the glosses and levels as well (#305, the card browser)', async () => {
+		vi.mocked(api).mockResolvedValueOnce([] as never);
+		await loadEntryBases(cache, [7]);
+		expect(vi.mocked(api)).toHaveBeenCalledWith('/api/entries/bases', { method: 'POST', body: { ids: [7], with: ['glosses', 'levels'] } });
+	});
+
 	it('requests in chunks of 500 with at most two in flight', async () => {
 		const done = loadEntryBases(cache, range(1, 1250));
 		await Promise.resolve();

@@ -4,7 +4,7 @@
 // feature's fields (or a newer client's) survive a read-modify-write.
 
 import type { NewOrder } from './newOrder';
-import { OPT_IN_KINDS, type OptInKind } from './types';
+import { OPT_IN_KINDS, isForeignKind, type OptInKind } from './types';
 
 export interface DeckSettings {
 	deckId: string;
@@ -13,11 +13,23 @@ export interface DeckSettings {
 	newOrder?: NewOrder | null;
 	/** Every field this version does not know, verbatim. */
 	extra: Record<string, unknown>;
+	/**
+	 * The card types a newer client switched on that this version does not know (contract 61): written back
+	 * unchanged after the known ones, so switching Reverse here never drops them. Absent = none.
+	 */
+	keptCardTypes?: string[];
 }
 
 /** The known opt-in kinds of a list, in kind order, deduplicated. */
 export function cleanCardTypes(list: readonly unknown[]): OptInKind[] {
 	return OPT_IN_KINDS.filter((kind) => list.includes(kind));
+}
+
+/** The foreign kind tokens of a list (a newer client's kinds, contract 61), once each, in the order given. */
+export function foreignKinds(list: readonly unknown[]): string[] {
+	const out: string[] = [];
+	for (const kind of list) if (isForeignKind(kind) && !out.includes(kind)) out.push(kind);
+	return out;
 }
 
 /** The opt-in kinds any of the given decks enables. */

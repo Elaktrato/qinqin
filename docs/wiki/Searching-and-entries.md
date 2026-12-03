@@ -10,6 +10,15 @@ On a wide screen the results stay on the left and the selected entry opens besid
 
 The filters are text options: **All**, **Words** and **Characters**, and **Level: any**, which opens a menu of **Any level** and each installed level scheme's levels. **Clear filters** appears only while a filter is set. When the list is cut at the cap the page says "Showing the first 50 results. Add more of the word or a filter to narrow them." If the workspace's language has no dictionary installed, or no level lists, a line above the results says so (administrators get a pointer to Settings → Data). You can also start a search from the box on the home page.
 
+## Search your own texts
+
+Under the dictionary's results the search page also looks through **your own texts** in the current workspace: your journal entries (title and text), the books and imported texts of your library (chapter titles and paragraphs), your notes on words, and your own sentences (the ones you added, saved from the reader or kept from the AI) of the workspace's language. Only your own texts are searched; nobody else's are ever shown.
+
+- **Matching** finds the query anywhere in a text, also inside a word (`习` finds `学习`). A kana or romaji query also searches the Japanese words it is the reading of (`たべる` finds `食べる`), and every form of a Japanese verb or adjective (`たべる` and `食べた` both find `食べます`, `食べない`, …); a pinyin query (with or without tones) also searches the Chinese words it spells (`xuexi` finds `学习`), and a word in characters finds its other script (`学习` finds `學習`). "Also searched for …" names the dictionary words that were added.
+- **Results** are grouped under Journal, Books, Notes and Sentences, with the count of each as a filter (**All** first). A result shows its title (the entry's, the book's, the word's), the line around the first match with every match marked, and "n matches" when there are more. It opens at its place: the journal entry, the reader at the paragraph (the match is marked there, as a saved sentence's place is), or the word's page; a sentence saved from a book opens at the place it was saved from. **Show more** loads the next 20.
+- **Freshness:** whatever you write, import or delete is searchable (or gone) with your next search. A note written on this device reaches the server with its next sync. Deleting a journal entry, book, note or sentence removes it from the index at once.
+- The search index is derived from your texts: it is not in the [download of your data](Your-data) and is built again after a restore. It costs the server about three to five times the indexed text on disk. The first start after the upgrade to v0.10.0 indexes everything that exists in the background.
+
 ## Find a character by radical or part
 
 In a Chinese or Japanese workspace, **By parts** next to the search field opens `/search/parts`, for a character you can see but cannot read or type (鯖, 锈).
@@ -21,6 +30,17 @@ In a Chinese or Japanese workspace, **By parts** next to the search field opens 
 
 Results are grouped by total stroke count, at most 300 at first (**Show all** shows the rest), and each links to its entry. The address keeps the selection (`/search/parts?r=85&p=口`), so a reload or a shared link shows the same list. A character entry links **All characters with this radical**, and a radical's own entry **Browse by stroke count**. The lookup needs no network beyond loading the character list once; it does not work offline.
 
+## Find a character by drawing it
+
+In a Chinese or Japanese workspace, **Draw a character** (the icon next to **By parts** in the search field) opens `/search/draw`. Write the character on the pad with a finger, a pen or the mouse; after every stroke the pad lists up to ten matching characters, and tapping one opens its entry (a character the dictionary does not have opens a search for it). **Undo stroke** takes the last stroke back, **Clear** starts over.
+
+- **Stroke order and direction don't matter**: the strokes are compared as a set (a stroke drawn backwards costs a little), and characters with about as many strokes as you drew rank first. Two strokes run together or a missing stroke usually still find the character among the first five.
+- **The candidates** are the characters of the stroke-order packs installed for the workspace's language (Chinese: the Hanzi Writer data, about 9,600 characters; Japanese: KanjiVG, kana included, where it is installed, else the shared Hanzi Writer data). Without a stroke pack the page says so.
+- The stroke shapes are loaded once per session (about 0.9 MB); the lookup itself runs on your device. It does not work offline.
+- **Dictation cards** have the same pad: **Write by hand** under the answer field opens it, and a tapped character is typed into the answer.
+
+For the rules (the shape encoding, the matcher and its constants) see the [handwriting contract](https://github.com/Elaktrato/qinqin/tree/develop/docs/contracts/handwriting).
+
 ## Entries
 
 An entry is one dictionary headword, either a **word** or a **character** (kanji or hanzi).
@@ -31,6 +51,12 @@ An entry is one dictionary headword, either a **word** or a **character** (kanji
   are folded behind **Show n more meanings**, in the Reader's lookup they come after **Show more senses**, and lists
   that show one meaning (search results, Starter words, a word's characters) never pick them; the word page shows
   them all. A word whose only meaning is vulgar shows it, marked (docs/contracts/senses).
+- **A short meaning first for Japanese words** (#373). Words on the JLPT lists carry Jonathan Waller's short
+  English meaning (the *Short meanings (JLPT words, Waller via OpenJLPT)* dictionary): cards and the Reader's lookup
+  show it first, with JMdict's meanings behind **Show n more meanings** / **Show more senses**; the word page shows
+  every dictionary in full, JMdict included. A card that keeps another reading of the word shows JMdict as before.
+  Hiding the dictionary in a workspace ([Workspaces and languages](Workspaces-and-languages)) brings the full lookup
+  popup back.
 - **Surname, abbreviation and variant lines after the everyday meaning.** A CC-CEDICT line that starts "surname",
   "abbr. for", "variant of", "see", "used in", "(archaic)" or "(classical)", and a JMdict sense marked archaic,
   obsolete, rare, dated or a surname, comes after the everyday meanings everywhere: 书 is "book" before "abbr. for
@@ -41,13 +67,13 @@ An entry is one dictionary headword, either a **word** or a **character** (kanji
 - **Chinese**: one entry per simplified written form; traditional forms are forms of the same entry, so searching 學習 finds 学习. A written form with several readings (行 xíng, háng) is one entry with all readings.
 - **Japanese**: one entry per JMdict word, with all forms and readings and part-of-speech tags per sense. Homographs are separate entries.
 - **Japanese inflected forms**: looking up an inflected or contracted form finds the dictionary form and shows the inflection chain: 食べちゃった, 飲んでしまいました and 開けておいてください find 食べる, 飲む and 開ける. A word normally written in kanji is ranked below a common kana word when only its kana reading matched (しよう finds する before 使用), and a dictionary phrase that is just a verb's inflection (すれば) comes after the verb.
-- **Japanese headwords**: a word whose main meaning the dictionary marks as usually written in kana is shown in kana (こと, する, これ, わかる) in search results, on the entry page, in decks, on cards and in the Reader popup; its other spellings are listed on the entry page ("Also written: 事"), and searching for a kanji spelling shows that spelling. A spelling the dictionary keeps only for searching is never shown as the headword (の, not 乃). A card added before this rule keeps the form it was added with in the card manager until you add it again.
+- **Japanese headwords**: a word whose main meaning the dictionary marks as usually written in kana is shown in kana (こと, する, これ, わかる) in search results, on the entry page, in decks, on cards and in the Reader popup; its other spellings are listed on the entry page ("Also written: 事"), and searching for a kanji spelling shows that spelling. A spelling the dictionary keeps only for searching is never shown as the headword (の, not 乃). A card added before this rule keeps the form it was added with in the card browser until you add it again.
 - **Characters** show readings, radicals, variants and stroke counts. Chinese character entries add animated stroke order. A radical entry lists the characters classified under it. A word entry lists its Han characters in order with each character's reading, gloss, radical, stroke count and level, linked to the character entry; a Chinese word lets you pick which character the stroke player shows.
 - **Related** lists the dictionaries' cross-references to other words, linked to search.
 - **Word map** (a [visual aid](Settings-tour#study), on by default, signed in): the word in the middle and a branch for each kind of word around it: **Words with the same character** (for each character of the word, the words that contain it, words of your installed level lists first, each with its reading and meaning), **Related** (the dictionaries' cross-references), **Opposites** (JMdict's antonyms and CC-CEDICT's "opposite:" notes) and **Looks like** (the look-alike characters of the [look-alike drill](Practice-and-drills)). Each branch has its own line (solid, dashed, dotted, double) beside its name; every word is a link. **Show as text** lists the map line by line. Readings follow your romanisation settings. JMdict's opposites appear after the dictionary is imported again (`qinqin seed`). There are no synonyms: no openly licensed synonym list is bundled.
 - **Level badges** (HSK, JLPT and other level schemes you have installed) appear in the entry's header; word-based schemes derive badges for their characters.
 - **The header** shows the word large, a Chinese variant beside it labelled traditional or simplified, the readings with a play button, and chips for the levels, the frequency rank, the kind and the decks containing the entry. **Add to deck** is the main action; **Choose a deck** picks another deck. On a phone the same add button sits in the top bar.
-- **Characters** in a word name each character's own entry; each row shows the reading, gloss, radical, stroke count and level when they are known. **Stroke order** plays stroke by stroke with a progress line (勤 · 3 of 13), pauses, and loops.
+- **Characters** in a word name each character's own entry; each row shows the reading, gloss, radical, stroke count and level when they are known. **Stroke order** plays stroke by stroke over the character's outline with a progress line (勤 · 3 of 13), pauses, and loops, in the theme's accent colour on a transparent background. While the stroke data loads, its place is held, so the page does not jump; if it cannot be loaded (offline, a server error), **Try again** loads it without reloading the page. The data comes from the server's stroke packs, one small file per character, and is kept for offline use once seen online, and for the characters of your saved cards when the app prepares for offline use ([Install as an app and study offline](Install-and-offline)).
 - **Frequency**: a rank chip appears where a frequency pack covers the word. Frequency also orders lookup results when a pack exists.
 - **Example sentences** come from installed sentence packs plus your own. Sentences you save are private to you; one saved from a book says which book and chapter, and opens it there. Each of your own sentences (saved from the [reader](Reader#saving-more-sentences-of-a-word)) has **Remove**, which also removes the Build the sentence and Read the sentence cards made from it, and **Reading card**, which makes a [Read the sentence](Flashcards-study-sessions#card-types) card of it in the current workspace (#184). Its translation can be typed (**Add a translation**, **Edit translation**; at most 400 characters, empty removes it) or asked from your own AI provider (**Translate with AI**, marked "Translated by AI"; a typed one replaces it and drops the mark).
 - **AI examples**: when a word has fewer than three example sentences, the entry offers [**Generate examples**](#ai-examples) written by your own AI provider.
@@ -77,6 +103,11 @@ In the entry's side column, **Your note** keeps one private note per word: a mne
 - A note belongs to the current workspace, even for a word of another language, like Add to deck. Two workspaces keep separate notes.
 - It syncs to your other devices, is in [your backup](Your-data), and appears on the flashcard answer side (see [Flashcards: study sessions](Flashcards-study-sessions)).
 - Notes are not searchable yet.
+- **Shared mnemonics** under your note list what others shared on the word; you can upvote them, copy one into your note and share your own with your groups or everyone ([Shared mnemonics](Shared-mnemonics)).
+
+## Dictionary corrections
+
+A wrong reading, meaning, part of speech or measure word, or a missing example: **Suggest a correction** on the entry page sends it to the server administrators or your group's admins, and approved corrections show for everyone in that scope, labelled **Corrected on this server** or **in** the group ([Dictionary corrections](Dictionary-corrections)).
 
 ## Add to deck
 

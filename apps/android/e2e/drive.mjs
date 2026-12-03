@@ -40,6 +40,8 @@ const BIN = resolve(process.env.E2E_BIN || '');
 const APK = resolve(process.env.E2E_APK || '');
 const PORT = Number(process.env.E2E_PORT || 8085);
 const ORIGIN = `http://localhost:${PORT}`;
+/** The shell's first-run screen (its own origin inside the APK). */
+const FIRST_RUN = 'https://localhost/';
 const HOST = `http://127.0.0.1:${PORT}`;
 const REPO = resolve(new URL('../../..', import.meta.url).pathname);
 const PACKS = join(REPO, 'apps/web/e2e/fixtures/packs');
@@ -237,13 +239,17 @@ async function reattach() {
 	const was = cdp?.prefix || ORIGIN + '/';
 	cdp?.close();
 	await sleep(1500);
-	try {
-		cdp = await connectPage(was, { timeout: 40_000 });
-	} catch (err) {
-		// The relaunch may have changed the page (the first-run screen instead of the server, or the other way round).
-		console.log(`no page at ${was} (${err.message}); trying the server origin`);
-		cdp = await connectPage(ORIGIN + '/', { timeout: 40_000 });
+	// A Google Play services restart can kill the app outright instead of relaunching its activity (logcat of the
+	// failed run at f7cb99b1: "Killing <pid>:io.github.elaktrato.qinqin: depends on provider ...FontsProvider in dying
+	// proc", then "app died, no saved state"): no page ever comes back by itself, so the driver starts the app again.
+	if (!appPid()) {
+		console.log('the app is not running (killed, not relaunched); starting it again');
+		num.appStartsAfterKill = (num.appStartsAfterKill || 0) + 1;
+		launch();
 	}
+	// The relaunch may have changed the page (the first-run screen instead of the server, or the other way round):
+	// whichever of the two appears first is attached, the page in use preferred.
+	cdp = await connectPage([was, ...[ORIGIN + '/', FIRST_RUN].filter((p) => p !== was)], { timeout: 60_000 });
 	await waitFor('the page to render', async () => (await bodyText(cdp)).trim().length > 20, { timeout: 45_000 });
 	num.recoveries = (num.recoveries || 0) + 1;
 }

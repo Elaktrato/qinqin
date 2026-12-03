@@ -11,6 +11,8 @@ import { DRILL_FEATURE, DRILL_IDS, drillEventType, drillOfType } from '$lib/stud
 /** The activity sources, in the order the activity route lists them. */
 export const ACTIVITY_SOURCES: readonly ActivitySource[] = [
 	{ type: 'review', feature: 'flashcards', unit: 'count' },
+	// A review-ahead or cram answer (#303, docs/contracts/study/practice.json): a cell of its own.
+	{ type: 'practice', feature: 'flashcards', unit: 'count' },
 	{ type: 'read', feature: 'reader', unit: 'seconds' },
 	{ type: 'journal', feature: 'journal', unit: 'count' },
 	{ type: 'script', feature: 'scripts', unit: 'count' },
@@ -32,11 +34,13 @@ export const DRILL_WORDS: Readonly<Record<string, { label: MessageKey; count: Me
 	'measure-words': { label: 'activity.source.drill.measureWords.label', count: 'activity.source.drill.measureWords.count' },
 	counters: { label: 'activity.source.drill.counters.label', count: 'activity.source.drill.counters.count' },
 	'counter-readings': { label: 'activity.source.drill.counterReadings.label', count: 'activity.source.drill.counterReadings.count' },
-	'look-alikes': { label: 'activity.source.drill.lookAlikes.label', count: 'activity.source.drill.lookAlikes.count' }
+	'look-alikes': { label: 'activity.source.drill.lookAlikes.label', count: 'activity.source.drill.lookAlikes.count' },
+	translation: { label: 'activity.source.drill.translation.label', count: 'activity.source.drill.translation.count' }
 };
 
 const WORDS: Readonly<Record<string, { label: MessageKey; count: MessageKey }>> = {
 	review: { label: 'activity.source.review.label', count: 'activity.source.review.count' },
+	practice: { label: 'activity.source.practice.label', count: 'activity.source.practice.count' },
 	read: { label: 'activity.source.read.label', count: 'activity.source.read.count' },
 	journal: { label: 'activity.source.journal.label', count: 'activity.source.journal.count' },
 	script: { label: 'activity.source.script.label', count: 'activity.source.script.count' },

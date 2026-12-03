@@ -18,6 +18,8 @@ export interface PlanSeg extends RunPiece {
 	word?: WordState;
 	/** The last piece of that word. */
 	wordEnd?: boolean;
+	/** Vertical text: one or two digits set upright (縦中横, #150). */
+	upright?: boolean;
 }
 
 export interface PlanRun {
@@ -35,21 +37,25 @@ export function planParagraph(
 	drawn: Highlight[],
 	pieces: readonly Piece[],
 	showBookRuby: boolean,
-	words: readonly WordRange[] = []
+	words: readonly WordRange[] = [],
+	upright: readonly { start: number; end: number }[] = []
 ): PlanRun[] {
 	// A reading is drawn only over a word inside one run and clear of every
 	// highlight; the others are dropped before cutting, so they never split
 	// a highlight or a run.
 	const bounds: number[] = [0];
 	for (const run of runs) bounds.push(bounds[bounds.length - 1] + cpLength(run.text));
-	const inOneRun = (p: Piece) => bounds.some((b, i) => i < runs.length && p.start >= b && p.end <= bounds[i + 1]);
+	const inOneRun = (p: { start: number; end: number }) => bounds.some((b, i) => i < runs.length && p.start >= b && p.end <= bounds[i + 1]);
 	const clearOfHighlights = (p: { start: number; end: number }) => drawn.every((h) => h.end <= p.start || h.start >= p.end);
 	const dict = pieces.filter(
 		(p) => p.source === 'dict' && p.rt !== undefined && inOneRun(p) && clearOfHighlights(p)
 	);
 	// Word states are drawn only clear of every highlight (the highlight wins).
 	const marked = words.filter(clearOfHighlights).sort((a, b) => a.start - b.start);
-	const cuts = [...new Set([...dict, ...marked].flatMap((p) => [p.start, p.end]))].sort((a, b) => a - b);
+	// Upright digits (vertical text) are a piece of their own when inside one run.
+	const tcy = upright.filter(inOneRun);
+	const cuts = [...new Set([...dict, ...marked, ...tcy].flatMap((p) => [p.start, p.end]))].sort((a, b) => a - b);
+	const tcyAt = new Set(tcy.map((r) => `${r.start}:${r.end}`));
 	const shown = showBookRuby ? runs : runs.map((run) => ({ text: run.text }));
 	const segs = splitRunsByHighlights(shown, drawn, cuts);
 
@@ -61,6 +67,7 @@ export function planParagraph(
 		pos += cpLength(seg.text);
 		const piece = seg.highlight === null ? byRange.get(`${start}:${pos}`) : undefined;
 		const out: PlanSeg = piece ? { ...seg, noteMark: false, rt: piece.rt, concealed: piece.concealed } : { ...seg, noteMark: false };
+		if (!piece && tcyAt.has(`${start}:${pos}`)) out.upright = true;
 		if (marked.length > 0 && seg.highlight === null && pos > start) {
 			while (wi < marked.length && marked[wi].end <= start) wi++;
 			const w = marked[wi];

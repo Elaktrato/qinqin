@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import routes from './routes.fixture.json';
+import permissions from '../../../../../../docs/contracts/auth/permissions.json';
 import { CACHEABLE_PULL_COLLECTIONS, classify, normalizeUrl, type ReqLike } from './classify';
 import { STUDY_COLLECTIONS } from '$lib/studycore/rows';
 
@@ -108,6 +109,19 @@ describe('classify: spec table', () => {
 			expect(kind(url), url).toBe('bypass');
 			expect(kind(url, { auth: false }), url).toBe('bypass');
 		}
+	});
+
+	it('character origins are never cached offline (#230, decision: bypass; offline the section is absent)', () => {
+		for (const url of ['/api/entries/12/origin', '/api/origin-packs']) {
+			expect(kind(url), url).toBe('bypass');
+			expect(kind(url, { auth: false }), url).toBe('bypass');
+		}
+	});
+
+	it('the watch-out line is never cached offline (#375, decision: bypass; it quotes your own writing, offline it is absent)', () => {
+		expect(routes.some((r) => r.pattern === 'GET /api/journal/watch-out/{pack}/{lesson}' && r.access === 'user')).toBe(true);
+		const url = '/api/journal/watch-out/ja-grammar/n4-you-ni?workspace=3';
+		expect(kind(url), url).toBe('bypass');
 	});
 
 	it('stroke files are a server route now and stay hanzi; the stroke pack list is bypass', () => {
@@ -259,8 +273,10 @@ describe('classify: the server route table', () => {
 		'GET /api/rows/{key}',
 		'GET /api/events',
 		'GET /api/entries/{id}',
+		'GET /api/entries/{id}/shared-notes',
 		'GET /api/images/reports',
 		'GET /api/themes',
+		'GET /api/themes/own',
 		'GET /api/fonts'
 	]);
 
@@ -293,6 +309,21 @@ describe('classify: the server route table', () => {
 			expect(classify(req(file ? file.path : sample(route.pattern), { method }), ctx)).toBe(expected);
 		});
 	}
+
+	// The permission table (docs/contracts/auth/permissions.json, #323) lists
+	// the same routes; an offline copy is only ever of the caller's own data or
+	// shared server data, never of an administrator's answer, a ticket download
+	// or another user's shared object.
+	it('the permission table lists exactly these routes, and only own or server data is cacheable', () => {
+		const owners = new Map(permissions.routes.map((r) => [r.pattern, r.owner]));
+		expect([...owners.keys()].sort()).toEqual(routes.map((r) => r.pattern).sort());
+		for (const r of permissions.routes) {
+			expect(routes.find((x) => x.pattern === r.pattern)?.access, r.pattern).toBe(r.access);
+		}
+		for (const pattern of CACHEABLE) {
+			expect(['server', 'self', 'workspace'], pattern).toContain(owners.get(pattern));
+		}
+	});
 
 	it('no admin, account, AI, journal-photo, audio or lookup GET is ever cacheable', () => {
 		for (const route of routes) {

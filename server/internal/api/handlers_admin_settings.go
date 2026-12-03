@@ -21,6 +21,18 @@ type authSettingsView struct {
 	MFAEnforcedEffective bool     `json:"mfaEnforcedEffective"`
 	EmailCodeLogin       bool     `json:"emailCodeLogin"`
 	Mail                 mailView `json:"mail"`
+	// The password policy (#316, auth/password-policy.json): the minimum
+	// length (12-128) and the maximum age in days (0: off).
+	PasswordMinLength  int `json:"passwordMinLength"`
+	PasswordMaxAgeDays int `json:"passwordMaxAgeDays"`
+	// CommonPasswords says whether a common-password list is installed
+	// (QINQIN_COMMON_PASSWORDS_FILE) and how many entries it has.
+	CommonPasswords commonPasswordsView `json:"commonPasswords"`
+}
+
+type commonPasswordsView struct {
+	Installed bool `json:"installed"`
+	Entries   int  `json:"entries"`
 }
 
 type mailView struct {
@@ -28,7 +40,8 @@ type mailView struct {
 }
 
 func (s *server) settingsView(ctx context.Context, set auth.Settings) authSettingsView {
-	return authSettingsView{set.Registration, set.EmailPolicy, set.MFAEnforced, s.mfaEnforcedEffective(ctx, set), set.EmailCodeLogin, mailView{s.mailConfigured(ctx)}}
+	return authSettingsView{set.Registration, set.EmailPolicy, set.MFAEnforced, s.mfaEnforcedEffective(ctx, set), set.EmailCodeLogin, mailView{s.mailConfigured(ctx)},
+		set.Password.MinLength, set.Password.MaxAgeDays, commonPasswordsView{s.common.Len() > 0, s.common.Len()}}
 }
 
 // handleGetAuthSettings serves GET /api/admin/settings/auth.
@@ -58,13 +71,17 @@ func (s *server) handlePatchAuthSettings(w http.ResponseWriter, r *http.Request)
 		EmailPolicy    *string `json:"emailPolicy"`
 		MFAEnforced    *bool   `json:"mfaEnforced"`
 		EmailCodeLogin *bool   `json:"emailCodeLogin"`
+		// The password policy (#316).
+		PasswordMinLength  *int `json:"passwordMinLength"`
+		PasswordMaxAgeDays *int `json:"passwordMaxAgeDays"`
 		// SignOutOthers, with mfaEnforced turned on, also ends every session
 		// except the acting administrator's current one.
 		SignOutOthers bool `json:"signOutOthers"`
 		// Re-authentication when the change lowers a protection or signs
 		// everyone out (settingsPatchNeedsReauth).
-		CurrentPassword string `json:"currentPassword"`
-		Code            string `json:"code"`
+		CurrentPassword     string `json:"currentPassword"`
+		Code                string `json:"code"`
+		PasskeyConfirmation string `json:"passkeyConfirmation"`
 	}
 	if !readAccountBodyStrict(w, r, &req) {
 		return
@@ -73,13 +90,18 @@ func (s *server) handlePatchAuthSettings(w http.ResponseWriter, r *http.Request)
 		writeError(w, http.StatusConflict, "mail_unavailable", "Set up email first: this switch needs a working mail server.")
 		return
 	}
-	patch := auth.SettingsPatch{Registration: req.Registration, EmailPolicy: req.EmailPolicy, MFAEnforced: req.MFAEnforced, EmailCodeLogin: req.EmailCodeLogin}
+	patch := auth.SettingsPatch{Registration: req.Registration, EmailPolicy: req.EmailPolicy, MFAEnforced: req.MFAEnforced, EmailCodeLogin: req.EmailCodeLogin,
+		PasswordMinLength: req.PasswordMinLength, PasswordMaxAgeDays: req.PasswordMaxAgeDays}
 	cur, err := auth.LoadSettings(r.Context(), s.db)
 	if err != nil {
 		writeInternal(w, r)
 		return
 	}
-	if settingsPatchNeedsReauth(cur, patch, req.SignOutOthers) && !s.requireAdminReauth(w, r, admin.ID, req.CurrentPassword, req.Code) {
+	if err := auth.ValidatePasswordPatch(patch); err != nil {
+		writeError(w, http.StatusUnprocessableEntity, "invalid_setting", err.Error())
+		return
+	}
+	if settingsPatchNeedsReauth(cur, patch, req.SignOutOthers) && !s.requireAdminReauth(w, r, admin.ID, req.CurrentPassword, req.Code, req.PasskeyConfirmation) {
 		return
 	}
 	set, err := auth.UpdateSettings(r.Context(), s.db, admin.ID, patch)

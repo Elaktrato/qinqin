@@ -95,6 +95,8 @@ export async function saveDeckCardTypes(
 			cardTypes: cleanCardTypes(cardTypes),
 			...(stored?.newOrder ? { newOrder: stored.newOrder } : {}),
 			extra: stored?.extra ?? extraOf(snap, 'deckSettings', deckId),
+			// A newer client's card types stay switched on (contract 61).
+			...(stored?.keptCardTypes ? { keptCardTypes: stored.keptCardTypes } : {}),
 		};
 		const write = studyWrite(snap, 'deckSettings', settingsRow(next));
 		if (write !== null) await pushStudy(study, workspaceId, [write]);
@@ -138,6 +140,7 @@ export async function saveDeckCardTypesForDecks(
 				cardTypes: nextTypes,
 				...(stored?.newOrder ? { newOrder: stored.newOrder } : {}),
 				extra: stored?.extra ?? extraOf(snap, 'deckSettings', deckId),
+				...(stored?.keptCardTypes ? { keptCardTypes: stored.keptCardTypes } : {}),
 			};
 			out[deckId] = next;
 			const write = studyWrite(snap, 'deckSettings', settingsRow(next));
@@ -174,6 +177,7 @@ export async function saveDeckNewOrder(
 			...(order.by === 'added' ? {} : { newOrder: order }),
 			// Choosing an order replaces an unreadable stored one too.
 			extra: withoutNewOrder(stored?.extra ?? extraOf(snap, 'deckSettings', deckId)),
+			...(stored?.keptCardTypes ? { keptCardTypes: stored.keptCardTypes } : {}),
 		};
 		const write = studyWrite(snap, 'deckSettings', settingsRow(next));
 		if (write !== null) await pushStudy(study, workspaceId, [write]);

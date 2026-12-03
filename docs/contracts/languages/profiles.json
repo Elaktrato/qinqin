@@ -13,7 +13,7 @@
    "strokes": true,
    "kana": false,
    "variants": true,
-   "cardKinds": ["vocab", "sentence", "writing", "tone", "reverse", "cloze", "read"],
+   "cardKinds": ["vocab", "sentence", "writing", "tone", "reverse", "cloze", "read", "listening", "dictation"],
    "practiceModes": ["decks", "levels", "characterMap"],
    "writingSystems": []
   },
@@ -27,7 +27,7 @@
    "strokes": false,
    "kana": true,
    "variants": false,
-   "cardKinds": ["vocab", "sentence", "writing", "reverse", "cloze", "read"],
+   "cardKinds": ["vocab", "sentence", "writing", "reverse", "cloze", "read", "listening", "dictation"],
    "practiceModes": ["decks", "levels", "characterMap"],
    "writingSystems": ["hiragana", "katakana"]
   },
@@ -41,7 +41,7 @@
    "strokes": false,
    "kana": false,
    "variants": false,
-   "cardKinds": ["vocab", "sentence", "reverse", "cloze", "read"],
+   "cardKinds": ["vocab", "sentence", "reverse", "cloze", "read", "listening", "dictation"],
    "practiceModes": ["decks", "levels"],
    "writingSystems": []
   },
@@ -55,7 +55,7 @@
    "strokes": false,
    "kana": false,
    "variants": false,
-   "cardKinds": ["vocab", "sentence", "reverse", "cloze", "read"],
+   "cardKinds": ["vocab", "sentence", "reverse", "cloze", "read", "listening", "dictation"],
    "practiceModes": ["decks", "levels"],
    "writingSystems": ["hangul"]
   },
@@ -69,7 +69,7 @@
    "strokes": false,
    "kana": false,
    "variants": false,
-   "cardKinds": ["vocab", "sentence", "reverse", "cloze", "read"],
+   "cardKinds": ["vocab", "sentence", "reverse", "cloze", "read", "listening", "dictation"],
    "practiceModes": ["decks", "levels"],
    "writingSystems": ["cyrillic"]
   },
@@ -83,7 +83,7 @@
    "strokes": false,
    "kana": false,
    "variants": false,
-   "cardKinds": ["vocab", "sentence", "reverse", "cloze", "read"],
+   "cardKinds": ["vocab", "sentence", "reverse", "cloze", "read", "listening", "dictation"],
    "practiceModes": ["decks", "levels"],
    "writingSystems": []
   }

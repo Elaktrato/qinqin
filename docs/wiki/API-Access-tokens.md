@@ -2,7 +2,8 @@
 
 A personal access token lets your own scripts call the qinqin API without your password and without copying a
 web session into a file: a cron job that pushes study events, a reader export, a quick `curl` lookup. Create one
-in **Settings → Account → Access tokens**; creating one asks for your password again.
+in **Settings → Account → Access tokens**; creating one asks for your password again, and for a code from your
+authenticator app (or a recovery code) if you use one.
 
 **Treat a token like a password.** It acts as you, on your data, until it expires or you revoke it. Never paste
 it into a chat, a public repository or a shared script.
@@ -27,8 +28,12 @@ qq_pat_[0-9a-f]{64}
   use routes that take `?workspace=<id>` with exactly that id, and the dictionary and content reads that belong to
   no workspace. Routes that span workspaces or address objects by id (sync, the workspace list, a book by id) answer
   403 `token_workspace`.
-- **Expiry**: 7, 30, 90 (default) or 365 days in the app (the API, `POST /api/account/tokens`, takes 1 to 365). Every token expires; there are no permanent ones. An expired token
-  stays in the list, marked expired, for 30 days.
+- **Expiry**: 7, 30, 90 (default) or 365 days in the app. The API (`POST /api/account/tokens`) takes 1 to 365, or no
+  `expiresInDays` at all for the server's default of 90 days. Every token expires; there are no permanent ones. An
+  administrator may change the default (`QINQIN_TOKEN_DAYS`) and lower the longest lifetime
+  (`QINQIN_TOKEN_MAX_DAYS`); the app then offers only what the server allows, and a lowered maximum also shortens older
+  tokens. A token that expires within 7 days is flagged **Replace soon** in the list: make a new one and swap it into
+  your script before the old one stops working. An expired token stays in the list, marked expired, for 30 days.
 - At most 20 live tokens per account (409 `token_limit`).
 - A token never does more than you could: it reaches only your own data, through the same checks as your
   session, and another user's objects are 404 exactly as in the app.

@@ -48,6 +48,7 @@ beforeEach(() => {
 		if (url === '/api/account/sessions' && !opts?.method) return list;
 		if (url === '/api/account/password') return { status: 'ok' };
 		if (url === '/api/auth/options') return { emailPolicy: 'off' };
+		if (url === '/api/account/storage') return { categories: [], totalBytes: 0, totalLimitBytes: 0, near: [], full: [] };
 		if (url.startsWith('/api/account/sessions/') && opts?.method === 'DELETE') return undefined;
 		if (url === '/api/account/sessions/revoke') return { revoked: 1 };
 		if (url === '/api/account/tokens' && !opts?.method) return { accessTokens: tokens };
@@ -70,21 +71,21 @@ describe('Settings → Account: password', () => {
 	it('signs out other sessions by default', async () => {
 		render(AccountSettings, { context: ctx.context });
 		expect((screen.getByLabelText('Sign out my other sessions') as HTMLInputElement).checked).toBe(true);
-		await fillPassword('secret-pass-alice', 'a-new-long-password', 'a-new-long-password');
+		await fillPassword('secret-pass-alice', 'A-new-long-password1', 'A-new-long-password1');
 		await fireEvent.click(screen.getByRole('button', { name: 'Change password' }));
 		// The profile picture has a status line of its own: find the password's.
 		await waitFor(() => expect(screen.getAllByRole('status').some((s) => s.textContent?.includes('Password changed'))).toBe(true));
 		const call = vi.mocked(api).mock.calls.find(([u]) => u === '/api/account/password');
 		expect(call?.[1]).toMatchObject({
 			method: 'POST',
-			body: { currentPassword: 'secret-pass-alice', newPassword: 'a-new-long-password', signOutOthers: true }
+			body: { currentPassword: 'secret-pass-alice', newPassword: 'A-new-long-password1', signOutOthers: true }
 		});
 	});
 
 	it('can keep the other sessions', async () => {
 		render(AccountSettings, { context: ctx.context });
 		await fireEvent.click(screen.getByLabelText('Sign out my other sessions'));
-		await fillPassword('secret-pass-alice', 'a-new-long-password', 'a-new-long-password');
+		await fillPassword('secret-pass-alice', 'A-new-long-password1', 'A-new-long-password1');
 		await fireEvent.click(screen.getByRole('button', { name: 'Change password' }));
 		await waitFor(() => expect(vi.mocked(api).mock.calls.some(([u]) => u === '/api/account/password')).toBe(true));
 		const call = vi.mocked(api).mock.calls.find(([u]) => u === '/api/account/password');
@@ -95,10 +96,11 @@ describe('Settings → Account: password', () => {
 		vi.mocked(api).mockImplementation((async (url: string) => {
 			if (url === '/api/account/sessions') return list;
 			if (url === '/api/account/tokens') return { accessTokens: [] };
+			if (url === '/api/account/storage') return { categories: [], totalBytes: 0, totalLimitBytes: 0, near: [], full: [] };
 			throw new ApiError(403, JSON.stringify({ error: 'wrong_password', message: 'x' }));
 		}) as never);
 		render(AccountSettings, { context: ctx.context });
-		await fillPassword('nope', 'a-new-long-password', 'a-new-long-password');
+		await fillPassword('nope', 'A-new-long-password1', 'A-new-long-password1');
 		await fireEvent.click(screen.getByRole('button', { name: 'Change password' }));
 		expect((await screen.findByRole('alert')).textContent).toBe('The current password is wrong.');
 		expect(ctx.app.auth.state.token).toBe('tok');
@@ -109,7 +111,7 @@ describe('Settings → Account: password', () => {
 		render(AccountSettings, { context: ctx.context });
 		await fillPassword('secret-pass-alice', 'short', 'short');
 		await fireEvent.click(screen.getByRole('button', { name: 'Change password' }));
-		expect((await screen.findByRole('alert')).textContent).toBe('Use at least 10 characters.');
+		expect((await screen.findByRole('alert')).textContent).toBe('Use at least 12 characters.');
 		expect(vi.mocked(api).mock.calls.some(([u]) => u === '/api/account/password')).toBe(false);
 	});
 });
@@ -221,6 +223,13 @@ describe('Settings → Account: access tokens and containment', () => {
 });
 
 describe('Settings → Account: interface language', () => {
+	it('a group that fixes the language hides the picker (#319)', async () => {
+		ctx.session.permissions.set({ changeLanguage: { allowed: false, reason: 'denied' } });
+		render(AccountSettings, { context: ctx.context });
+		expect(screen.queryByLabelText('Interface language')).toBeNull();
+		expect(screen.getByText(/Your group's settings set the interface language/)).toBeTruthy();
+	});
+
 	it('offers the browser default and each supported language by its own name', async () => {
 		render(AccountSettings, { context: ctx.context });
 		const select = screen.getByLabelText('Interface language') as HTMLSelectElement;
@@ -265,6 +274,7 @@ describe('Settings → Account: interface language', () => {
 			if (url === '/api/me/interface-language') throw new ApiError(422, JSON.stringify({ error: 'invalid_language', message: 'x' }));
 			if (url === '/api/account/sessions') return list;
 			if (url === '/api/auth/options') return { emailPolicy: 'off' };
+		if (url === '/api/account/storage') return { categories: [], totalBytes: 0, totalLimitBytes: 0, near: [], full: [] };
 			if (url === '/api/account/tokens') return { accessTokens: [] };
 			void opts;
 			throw new Error(`unexpected ${url}`);

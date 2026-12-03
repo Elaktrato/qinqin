@@ -4,15 +4,28 @@ import (
 	"bytes"
 	"encoding/json"
 	"net/http"
+	"strings"
 
+	"qinqin/internal/levels"
 	"qinqin/internal/lexicon"
+	"qinqin/internal/model"
 	"qinqin/internal/overlay"
 )
 
 const (
 	maxEntryBasesBody = 16 << 10 // POST /api/entries/bases: up to 500 ids
 	maxEntryBasesIDs  = 500
+	// maxBaseGlosses caps the glosses a base carries with "with": ["glosses"] (#305).
+	maxBaseGlosses = 8
 )
+
+// entryBaseWith is one row of POST /api/entries/bases: the base, plus the
+// members the request asked for with "with" (#305, the card browser).
+type entryBaseWith struct {
+	model.EntryBase
+	Glosses *[]string      `json:"glosses,omitempty"`
+	Levels  *[]lookupLevel `json:"levels,omitempty"`
+}
 
 // handleEntryBases serves POST /api/entries/bases {"ids":[...]}: the base
 // rows (the shape of GET /api/schemes/{id}/entries) of 1 to 500 entries in
@@ -20,7 +33,10 @@ const (
 // caller's own overlay is applied, exactly as GET /api/entries/{id} does,
 // so a deck list and the entry page agree; nothing of it reaches another
 // user. It exists so a client can read a whole deck's written forms and
-// readings in a few requests instead of one per entry.
+// readings in a few requests instead of one per entry. An optional
+// "with": ["glosses", "levels"] adds the entry's glosses (entryGlosses) and
+// its lowest level per scheme (the entry page's badge rule); unknown names
+// are ignored (docs/contracts/decks/README.md "Entry bases").
 func (s *server) handleEntryBases(w http.ResponseWriter, r *http.Request) {
 	u := s.requireUser(w, r)
 	if u == nil {
@@ -31,7 +47,8 @@ func (s *server) handleEntryBases(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	var req struct {
-		IDs []int64 `json:"ids"`
+		IDs  []int64  `json:"ids"`
+		With []string `json:"with"`
 	}
 	if err := json.NewDecoder(bytes.NewReader(body)).Decode(&req); err != nil ||
 		len(req.IDs) == 0 || len(req.IDs) > maxEntryBasesIDs {
@@ -50,8 +67,23 @@ func (s *server) handleEntryBases(w http.ResponseWriter, r *http.Request) {
 			ids = append(ids, id)
 		}
 	}
+	var withGlosses, withLevels bool
+	for _, name := range req.With {
+		switch name {
+		case "glosses":
+			withGlosses = true
+		case "levels":
+			withLevels = true
+		}
+	}
 	store := lexicon.Store{DB: s.db}
 	es, err := store.GetMany(r.Context(), ids)
+	if err != nil {
+		writeInternal(w, r)
+		return
+	}
+	// The dictionary corrections (#333) first, the caller's overlay on top.
+	es, _, err = s.correctEntries(r.Context(), es)
 	if err != nil {
 		writeInternal(w, r)
 		return
@@ -67,5 +99,49 @@ func (s *server) handleEntryBases(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 	}
-	writeJSON(w, http.StatusOK, list)
+	var lv map[int64][]levels.Level
+	if withLevels && len(es) > 0 {
+		found := make([]int64, len(es))
+		for i, e := range es {
+			found[i] = e.ID
+		}
+		if lv, err = levels.LowestPerScheme(r.Context(), s.db, found); err != nil {
+			writeInternal(w, r)
+			return
+		}
+	}
+	out := make([]entryBaseWith, len(list))
+	for i := range list {
+		out[i].EntryBase = list[i]
+		if withGlosses {
+			g := entryGlosses(es[i].Senses)
+			out[i].Glosses = &g
+		}
+		if withLevels {
+			l := levelViews(lv[es[i].ID])
+			out[i].Levels = &l
+		}
+	}
+	writeJSON(w, http.StatusOK, out)
+}
+
+// entryGlosses are the glosses of an entry's senses in sense order, blanks
+// and repeats dropped, at most maxBaseGlosses; never nil.
+func entryGlosses(senses []lexicon.Sense) []string {
+	out := []string{}
+	seen := map[string]bool{}
+	for _, sn := range senses {
+		for _, g := range sn.Glosses {
+			g = strings.TrimSpace(g)
+			if g == "" || seen[g] {
+				continue
+			}
+			if len(out) == maxBaseGlosses {
+				return out
+			}
+			seen[g] = true
+			out = append(out, g)
+		}
+	}
+	return out
 }

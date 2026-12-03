@@ -2,14 +2,22 @@ import { testContext, type TestContext } from '$lib/testing/context';
 import { cleanup, render, screen } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
+// #322: the Shared with you section (its own tests: LibrarySharing.dom.test.ts).
+vi.mock('$lib/api/libraryShare', async (orig) => ({
+	...(await orig<typeof import('$lib/api/libraryShare')>()),
+	loadSharedBooks: vi.fn(() => Promise.resolve({ withMe: [], mine: [] }))
+}));
 vi.mock('$lib/api/library', () => ({
 	listBooks: vi.fn(),
 	listAllBooks: vi.fn(),
-	uploadBook: vi.fn(),
+	previewImport: vi.fn(),
+	importText: vi.fn(),
 	deleteBook: vi.fn()
 }));
 
 import { listAllBooks, listBooks } from '$lib/api/library';
+import { installCatalogue, resetCatalogue } from '$lib/i18n';
+import ja from '$lib/i18n/messages/ja.json';
 import type { Book } from '$lib/api/types';
 import { primaryActions } from '$lib/ui/testing/primary';
 import Library from './Library.svelte';
@@ -49,16 +57,16 @@ afterEach(() => {
 });
 
 describe('Library in the lighter look (#106)', () => {
-	it('has one primary upload; books are hairline rows with secondary actions', async () => {
+	it('has one primary action (the import); books are hairline rows with secondary actions', async () => {
 		render(Library, { context: ctx.context });
 		await screen.findByRole('link', { name: 'Book 1' });
+		expect(screen.getByRole('heading', { name: 'Add your own text' })).toBeTruthy();
 		expect(primaryActions(document.body)).toHaveLength(1);
-		expect(screen.getByRole('button', { name: 'Add an epub' }).className).toContain('primary');
+		expect(screen.getByRole('button', { name: 'Next' }).className).toContain('primary');
 		const row = screen.getByRole('link', { name: 'Book 1' }).closest('li') as HTMLElement;
 		expect(row.querySelector('.button.secondary')).toBeTruthy();
-		const file = screen.getByLabelText('Epub file (max 20 MB)') as HTMLInputElement;
-		expect(file.type).toBe('file');
-		expect(file.classList.contains('visually-hidden')).toBe(true);
+		// The source reads as words: an epub upload is "Epub".
+		expect(row.textContent).toContain('Epub');
 	});
 });
 
@@ -95,5 +103,24 @@ describe('Library opened again (#290)', () => {
 		expect(await screen.findByText(/Could not refresh/)).toBeTruthy();
 		expect(screen.getByText('Book 2')).toBeTruthy();
 		expect(screen.queryByRole('alert')).toBeNull();
+	});
+});
+
+describe('the empty library (#69 follow-up)', () => {
+	afterEach(() => resetCatalogue());
+
+	it('joins "empty" and the import hint with a space in English', async () => {
+		vi.mocked(listBooks).mockResolvedValue([]);
+		render(Library, { context: ctx.context });
+		const p = await screen.findByText(/library is empty/);
+		expect(p.textContent?.trim()).toBe("This workspace's library is empty. Add your own text above, or import a text from a source.");
+	});
+
+	it('joins them without a space after 。 in Japanese', async () => {
+		installCatalogue('ja', ja);
+		vi.mocked(listBooks).mockResolvedValue([]);
+		render(Library, { context: ctx.context });
+		const p = await screen.findByText(new RegExp(ja['reader.library.empty']));
+		expect(p.textContent?.trim()).toBe(ja['reader.library.empty'] + ja['reader.library.emptyHintImport']);
 	});
 });

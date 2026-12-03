@@ -1,0 +1,80 @@
+{
+ "version": 1,
+ "rule": "audio/ai-voice",
+ "_doc": "AI voices (#301): the cache key of a generated clip, the limits, the least-recently-used eviction, the voice order of a play and the workspace-settings key aiVoice. Go: server/internal/aispeech/contract_test.go (cacheKey, limits, eviction), server/internal/api/contract_ai_voice_test.go (limits against the routes). Web: lib/audio/aiVoice.test.ts (order, settings, speeds).",
+ "cacheKey": {
+  "_doc": "text: NFC, then white space trimmed off both ends. key = lowercase hex of sha256(prefix + \"\\n\" + lang + \"\\n\" + provider + \"\\n\" + model + \"\\n\" + voice + \"\\n\" + speed + \"\\n\" + text), UTF-8. speed is the generation speed as the shortest decimal; always \"1\" in this version (the learner's speed is applied on playback).",
+  "prefix": "qinqin-ai-speech-1",
+  "cases": [
+   {"name": "a word", "text": "你好", "lang": "zh", "provider": "openai", "model": "gpt-4o-mini-tts", "voice": "coral", "speed": "1", "normalized": "你好", "key": "46504e6fc2782a8bf32c0c6343d04fe627ac74b2b147e409ddbd09c62bac7497"},
+   {"name": "white space around the text is trimmed: the same clip", "text": "  你好\n", "lang": "zh", "provider": "openai", "model": "gpt-4o-mini-tts", "voice": "coral", "speed": "1", "normalized": "你好", "key": "46504e6fc2782a8bf32c0c6343d04fe627ac74b2b147e409ddbd09c62bac7497"},
+   {"name": "another voice is another clip", "text": "你好", "lang": "zh", "provider": "openai", "model": "gpt-4o-mini-tts", "voice": "nova", "speed": "1", "normalized": "你好", "key": "c2327711f26ed573c14f998360f217439466ec43294671f3938d27cd4b3a59cf"},
+   {"name": "another language tag is another clip", "text": "你好", "lang": "zh-TW", "provider": "openai", "model": "gpt-4o-mini-tts", "voice": "coral", "speed": "1", "normalized": "你好", "key": "1ec1bda36856b0e79caa81892d8b2786939b1c95bf8e355c8eda48fc776ef25c"},
+   {"name": "another model is another clip", "text": "你好", "lang": "zh", "provider": "openai", "model": "tts-1", "voice": "coral", "speed": "1", "normalized": "你好", "key": "6d84ebf2c2b53a2a71a770e9b7e70ece1ed63606f1a479a94c92934266fa5a67"},
+   {"name": "a Japanese sentence on Gemini", "text": "今日はいい天気ですね。", "lang": "ja", "provider": "gemini", "model": "gemini-2.5-flash-preview-tts", "voice": "Kore", "speed": "1", "normalized": "今日はいい天気ですね。", "key": "934e6054c2c22eb98eb954092385dcce1c55fa9dc737243c6b0593a08a30e48e"},
+   {"name": "NFC: a decomposed kana is the composed one", "text": "\u304b\u3099", "lang": "ja", "provider": "gemini", "model": "gemini-2.5-flash-preview-tts", "voice": "Kore", "speed": "1", "normalized": "\u304c", "key": "5c4ed987d61780daaeb48ff419b27e764789656a533c742927dee2d77bf8df5a"},
+   {"name": "the composed kana", "text": "\u304c", "lang": "ja", "provider": "gemini", "model": "gemini-2.5-flash-preview-tts", "voice": "Kore", "speed": "1", "normalized": "\u304c", "key": "5c4ed987d61780daaeb48ff419b27e764789656a533c742927dee2d77bf8df5a"}
+  ]
+ },
+ "limits": {
+  "_doc": "capBytes: the cache of one user (the owner's 200 MB, decimal). maxTextRunes: code points of one request after trimming (read aloud cuts its sentences at 300). maxClipBytes: the largest answer a provider may send. speechPerHour: provider speech calls per user in a rolling hour (cache hits are free); one speech call in flight. cooldownMs: how long the web skips the AI voice after a failure (a rate limit: its Retry-After instead). generationSpeed: the speed every clip is made at.",
+  "capBytes": 200000000,
+  "maxTextRunes": 300,
+  "maxClipBytes": 8388608,
+  "speechPerHour": 200,
+  "cooldownMs": 60000,
+  "generationSpeed": 1
+ },
+ "eviction": {
+  "_doc": "After a new clip is stored, the user's least recently used clips (used_at ascending, then key ascending) are deleted until the total is within cap. A hit refreshes used_at. Each case: cap, the stored clips (key, bytes, usedAt), optional hits (keys played, in order, after the stored ones and before the new one), the new clip, the keys left (sorted).",
+  "cases": [
+   {"name": "within the cap: nothing goes", "cap": 1000, "stored": [{"key": "a", "bytes": 300, "usedAt": "2026-11-30T10:00:00Z"}, {"key": "b", "bytes": 300, "usedAt": "2026-11-30T10:01:00Z"}], "new": {"key": "c", "bytes": 400, "usedAt": "2026-11-30T10:02:00Z"}, "expect": ["a", "b", "c"]},
+   {"name": "over the cap: the least recently used goes first", "cap": 1000, "stored": [{"key": "a", "bytes": 400, "usedAt": "2026-11-30T10:00:00Z"}, {"key": "b", "bytes": 300, "usedAt": "2026-11-30T10:01:00Z"}, {"key": "c", "bytes": 200, "usedAt": "2026-11-30T10:02:00Z"}], "new": {"key": "d", "bytes": 300, "usedAt": "2026-11-30T10:03:00Z"}, "expect": ["b", "c", "d"]},
+   {"name": "as many as needed go", "cap": 1000, "stored": [{"key": "a", "bytes": 400, "usedAt": "2026-11-30T10:00:00Z"}, {"key": "b", "bytes": 300, "usedAt": "2026-11-30T10:01:00Z"}, {"key": "c", "bytes": 200, "usedAt": "2026-11-30T10:02:00Z"}], "new": {"key": "d", "bytes": 900, "usedAt": "2026-11-30T10:03:00Z"}, "expect": ["d"]},
+   {"name": "a clip played again is kept", "cap": 1000, "stored": [{"key": "a", "bytes": 400, "usedAt": "2026-11-30T10:00:00Z"}, {"key": "b", "bytes": 300, "usedAt": "2026-11-30T10:01:00Z"}, {"key": "c", "bytes": 200, "usedAt": "2026-11-30T10:02:00Z"}], "hits": [{"key": "a", "usedAt": "2026-11-30T10:05:00Z"}], "new": {"key": "d", "bytes": 300, "usedAt": "2026-11-30T10:06:00Z"}, "expect": ["a", "c", "d"]},
+   {"name": "the same time: the smaller key goes first", "cap": 1000, "stored": [{"key": "b", "bytes": 400, "usedAt": "2026-11-30T10:00:00Z"}, {"key": "a", "bytes": 400, "usedAt": "2026-11-30T10:00:00Z"}], "new": {"key": "c", "bytes": 400, "usedAt": "2026-11-30T10:01:00Z"}, "expect": ["b", "c"]}
+  ]
+ },
+ "order": {
+  "_doc": "What a play tries, in order, each step once; a step that fails (no sound, an error) falls through to the next. clip: the entry has a recording. ai: aiVoice switched on with a provider chosen, the device online, not cooling down, text to speak. device: the device-voice fallback switched on (read aloud: always, it is an explicit request), the device has a voice for the language, text to speak. Each case: input -> the steps.",
+  "cases": [
+   {"name": "a recording only: the AI voice off", "input": {"clips": true, "text": true, "ai": false, "online": true, "cooling": false, "deviceSetting": true, "deviceVoice": true, "readAloud": false}, "expect": ["clip", "device"]},
+   {"name": "a recording first, the AI voice when it fails", "input": {"clips": true, "text": true, "ai": true, "online": true, "cooling": false, "deviceSetting": true, "deviceVoice": true, "readAloud": false}, "expect": ["clip", "ai", "device"]},
+   {"name": "no recording: the AI voice, then the device voice", "input": {"clips": false, "text": true, "ai": true, "online": true, "cooling": false, "deviceSetting": true, "deviceVoice": true, "readAloud": false}, "expect": ["ai", "device"]},
+   {"name": "no recording, the AI voice off: the device voice", "input": {"clips": false, "text": true, "ai": false, "online": true, "cooling": false, "deviceSetting": true, "deviceVoice": true, "readAloud": false}, "expect": ["device"]},
+   {"name": "the AI voice without a device voice", "input": {"clips": false, "text": true, "ai": true, "online": true, "cooling": false, "deviceSetting": true, "deviceVoice": false, "readAloud": false}, "expect": ["ai"]},
+   {"name": "the AI voice with the device fallback off", "input": {"clips": false, "text": true, "ai": true, "online": true, "cooling": false, "deviceSetting": false, "deviceVoice": true, "readAloud": false}, "expect": ["ai"]},
+   {"name": "offline: no AI voice", "input": {"clips": false, "text": true, "ai": true, "online": false, "cooling": false, "deviceSetting": true, "deviceVoice": true, "readAloud": false}, "expect": ["device"]},
+   {"name": "cooling down after a failure: no AI voice", "input": {"clips": false, "text": true, "ai": true, "online": true, "cooling": true, "deviceSetting": true, "deviceVoice": true, "readAloud": false}, "expect": ["device"]},
+   {"name": "nothing to say: only a recording can sound", "input": {"clips": false, "text": false, "ai": true, "online": true, "cooling": false, "deviceSetting": true, "deviceVoice": true, "readAloud": false}, "expect": []},
+   {"name": "nothing at all", "input": {"clips": false, "text": true, "ai": false, "online": true, "cooling": false, "deviceSetting": false, "deviceVoice": true, "readAloud": false}, "expect": []},
+   {"name": "read aloud: the AI voice, then the device voice even with the fallback off", "input": {"clips": false, "text": true, "ai": true, "online": true, "cooling": false, "deviceSetting": false, "deviceVoice": true, "readAloud": true}, "expect": ["ai", "device"]},
+   {"name": "read aloud offline: the device voice", "input": {"clips": false, "text": true, "ai": true, "online": false, "cooling": false, "deviceSetting": false, "deviceVoice": true, "readAloud": true}, "expect": ["device"]}
+  ]
+ },
+ "settings": {
+  "_doc": "The workspace-settings key aiVoice {enabled, provider, model, voice, speed}, member by member: enabled anything but true is false; provider, model, voice anything but a string is \"\" (provider \"\": none chosen; model or voice \"\": the provider's default), trimmed, at most 200 characters (longer reads as \"\"); speed a finite number snapped to the nearest step (ties to the slower), anything else 1. on = enabled and a provider chosen. patch: the merge patch of one member.",
+  "key": "aiVoice",
+  "speeds": [0.75, 0.9, 1, 1.25],
+  "defaultSpeed": 1,
+  "parse": [
+   {"name": "null settings: off", "settings": null, "expect": {"enabled": false, "provider": "", "model": "", "voice": "", "speed": 1, "on": false}},
+   {"name": "no key: off", "settings": {"audioAutoplay": true}, "expect": {"enabled": false, "provider": "", "model": "", "voice": "", "speed": 1, "on": false}},
+   {"name": "not an object", "settings": {"aiVoice": true}, "expect": {"enabled": false, "provider": "", "model": "", "voice": "", "speed": 1, "on": false}},
+   {"name": "switched on with a provider", "settings": {"aiVoice": {"enabled": true, "provider": "openai", "model": "tts-1", "voice": "nova", "speed": 0.9}}, "expect": {"enabled": true, "provider": "openai", "model": "tts-1", "voice": "nova", "speed": 0.9, "on": true}},
+   {"name": "switched on without a provider is not on", "settings": {"aiVoice": {"enabled": true}}, "expect": {"enabled": true, "provider": "", "model": "", "voice": "", "speed": 1, "on": false}},
+   {"name": "a provider but switched off", "settings": {"aiVoice": {"enabled": false, "provider": "gemini"}}, "expect": {"enabled": false, "provider": "gemini", "model": "", "voice": "", "speed": 1, "on": false}},
+   {"name": "a truthy string is not true", "settings": {"aiVoice": {"enabled": "yes", "provider": "openai"}}, "expect": {"enabled": false, "provider": "openai", "model": "", "voice": "", "speed": 1, "on": false}},
+   {"name": "strings are trimmed; other types are empty", "settings": {"aiVoice": {"enabled": true, "provider": " openai ", "model": 4, "voice": null}}, "expect": {"enabled": true, "provider": "openai", "model": "", "voice": "", "speed": 1, "on": true}},
+   {"name": "speed snaps to the nearest step", "settings": {"aiVoice": {"speed": 1.2}}, "expect": {"enabled": false, "provider": "", "model": "", "voice": "", "speed": 1.25, "on": false}},
+   {"name": "speed between two steps goes to the slower", "settings": {"aiVoice": {"speed": 0.825}}, "expect": {"enabled": false, "provider": "", "model": "", "voice": "", "speed": 0.75, "on": false}},
+   {"name": "speed below the steps", "settings": {"aiVoice": {"speed": 0.1}}, "expect": {"enabled": false, "provider": "", "model": "", "voice": "", "speed": 0.75, "on": false}},
+   {"name": "speed not a number", "settings": {"aiVoice": {"speed": "fast"}}, "expect": {"enabled": false, "provider": "", "model": "", "voice": "", "speed": 1, "on": false}}
+  ],
+  "patch": [
+   {"change": {"enabled": true}, "expect": {"aiVoice": {"enabled": true}}},
+   {"change": {"provider": "gemini"}, "expect": {"aiVoice": {"provider": "gemini"}}},
+   {"change": {"speed": 1.25}, "expect": {"aiVoice": {"speed": 1.25}}}
+  ]
+ }
+}

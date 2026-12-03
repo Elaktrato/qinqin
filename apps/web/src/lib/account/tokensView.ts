@@ -20,7 +20,36 @@ export interface TokenDto {
 
 export const EXPIRY_CHOICES = [7, 30, 90, 365] as const;
 export const DEFAULT_EXPIRY = 90;
+export const MAX_EXPIRY = 365;
 export const MAX_TOKEN_NAME = 64;
+/** A live token that expires within this many days is flagged (#328). */
+export const EXPIRY_WARNING_DAYS = 7;
+
+/** The server's token lifetime, from the list answer (defaultDays, maxDays). */
+export interface TokenLifetime {
+	defaultDays: number;
+	maxDays: number;
+}
+
+export const DEFAULT_LIFETIME: TokenLifetime = { defaultDays: DEFAULT_EXPIRY, maxDays: MAX_EXPIRY };
+
+/** A lifetime from an answer, the built-in one when it is missing or wrong. */
+export function lifetimeOf(body: { defaultDays?: unknown; maxDays?: unknown } | null | undefined): TokenLifetime {
+	const def = body?.defaultDays;
+	const max = body?.maxDays;
+	if (!Number.isInteger(def) || !Number.isInteger(max)) return DEFAULT_LIFETIME;
+	const d = def as number;
+	const m = max as number;
+	if (m < 1 || m > MAX_EXPIRY || d < 1 || d > m) return DEFAULT_LIFETIME;
+	return { defaultDays: d, maxDays: m };
+}
+
+/** The form's choices: the usual ones up to the longest, plus the default and the longest. */
+export function expiryChoices(life: TokenLifetime): number[] {
+	const { defaultDays, maxDays } = lifetimeOf(life);
+	const set = new Set<number>([...EXPIRY_CHOICES.filter((d) => d <= maxDays), defaultDays, maxDays]);
+	return [...set].sort((a, b) => a - b);
+}
 
 export interface TokenRow {
 	id: number;
@@ -32,6 +61,8 @@ export interface TokenRow {
 	expiryText: string;
 	lastUsedText: string;
 	expired: boolean;
+	/** Live and expiring within EXPIRY_WARNING_DAYS. */
+	expiresSoon: boolean;
 }
 
 const HOUR = 3600 * 1000;
@@ -74,8 +105,19 @@ export function tokenRows(list: TokenDto[], workspaces: { id: number; name: stri
 		workspaceLabel: workspaceLabel(tok.workspaceId, workspaces),
 		expiryText: expiryText(tok.expiresAt, tok.expired, now),
 		lastUsedText: tok.lastUsedAt ? lastUsed(tok.lastUsedAt, now, tz) : t('settings.tokens.neverUsed'),
-		expired: tok.expired
+		expired: tok.expired,
+		expiresSoon: expiresSoon(tok, now)
 	}));
+}
+
+function expiresSoon(tok: TokenDto, now: Date): boolean {
+	const left = new Date(tok.expiresAt).getTime() - now.getTime();
+	return !tok.expired && left > 0 && left <= EXPIRY_WARNING_DAYS * DAY;
+}
+
+/** How many rows carry the expiry warning. */
+export function soonCount(rows: TokenRow[]): number {
+	return rows.filter((r) => r.expiresSoon).length;
 }
 
 export interface TokenForm {
@@ -87,13 +129,13 @@ export interface TokenForm {
 
 export type FormCheck = { ok: true } | { ok: false; field: string; message: string };
 
-/** The server's own checks (422 invalid_token_request), run before sending. */
-export function validateTokenForm(f: TokenForm): FormCheck {
+/** The server's own checks (422 invalid_token_request), run before sending; maxDays is the server's longest lifetime. */
+export function validateTokenForm(f: TokenForm, maxDays: number = MAX_EXPIRY): FormCheck {
 	const name = f.name.trim();
 	const runes = [...name].length;
 	if (runes < 1 || runes > MAX_TOKEN_NAME) return { ok: false, field: 'name', message: t('settings.tokens.form.nameLength') };
 	if (f.scope !== 'read' && f.scope !== 'write') return { ok: false, field: 'scope', message: t('settings.tokens.form.chooseScope') };
-	if (!Number.isInteger(f.days) || f.days < 1 || f.days > 365) return { ok: false, field: 'days', message: t('settings.tokens.form.expiryRange') };
+	if (!Number.isInteger(f.days) || f.days < 1 || f.days > maxDays) return { ok: false, field: 'days', message: t('settings.tokens.form.expiryRange', { max: maxDays }) };
 	if (f.password === '') return { ok: false, field: 'password', message: t('settings.tokens.form.passwordMissing') };
 	return { ok: true };
 }

@@ -1,0 +1,96 @@
+package intake
+
+import (
+	"net/http"
+	"time"
+)
+
+// The deadlines of an upload (docs/contracts/uploads/intake.json).
+const (
+	// IdleWindow is the longest pause without a byte before an upload is cut.
+	IdleWindow = 60 * time.Second
+	// The whole upload's deadline by size class.
+	TotalSmall = 2 * time.Minute  // pictures
+	TotalText  = 5 * time.Minute  // texts and books
+	TotalLarge = 30 * time.Minute // packs, dictionaries, backups
+)
+
+// The rules of every upload route. A route copies its rule and may lower
+// MaxBytes (tests do); nothing raises it.
+var (
+	// Pack is POST /api/admin/packs: a data pack or a plain Yomitan zip.
+	Pack = Rule{
+		Name: "pack", Field: "pack", MaxBytes: 128 << 20, Types: []Type{TypeZip}, Fields: []string{"language"},
+		Total: TotalLarge, Idle: IdleWindow,
+		TooLarge: Refusal{http.StatusRequestEntityTooLarge, "too_large", "The pack zip is larger than 128 MiB — use qinqin seed for larger packs."},
+		BadType:  Refusal{http.StatusBadRequest, "pack_invalid", "invalid pack: the upload is not a zip file"},
+	}
+	// Dictionary is POST /api/admin/dictionaries: a dictionary pack zip.
+	Dictionary = Rule{
+		Name: "dictionary", Field: "pack", MaxBytes: 128 << 20, Types: []Type{TypeZip},
+		Total: TotalLarge, Idle: IdleWindow,
+		TooLarge: Pack.TooLarge,
+		BadType:  Pack.BadType,
+	}
+	// Epub is POST /api/library/upload.
+	Epub = Rule{
+		Name: "epub", Field: "file", MaxBytes: 20 << 20, Types: []Type{TypeZip}, Fields: []string{"workspace", "language"},
+		Memory: true, Total: TotalText, Idle: IdleWindow,
+		TooLarge: Refusal{http.StatusRequestEntityTooLarge, "too_large", "Epub too large."},
+		BadType:  Refusal{http.StatusUnprocessableEntity, "epub_unreadable", "Not a readable epub."},
+		Quota:    "books",
+	}
+	// TextImport is POST /api/library/import (#69): a paste or a text,
+	// subtitle or epub file; the URL kind sends no file.
+	TextImport = Rule{
+		Name: "text", Field: "file", Optional: true, MaxBytes: 20 << 20, Types: []Type{TypeText, TypeZip},
+		Fields: []string{"workspace", "kind", "url", "title", "preview"},
+		Memory: true, Total: TotalText, Idle: IdleWindow,
+		TooLarge: Refusal{http.StatusRequestEntityTooLarge, "too_large", "Text too large."},
+		BadType:  Refusal{http.StatusUnsupportedMediaType, "import_unsupported", "Not a text, epub, subtitle file or web page this import reads."},
+		Quota:    "books",
+	}
+	// Avatar is POST /api/account/avatar.
+	Avatar = Rule{
+		Name: "avatar", Field: "file", MaxBytes: 5 << 20, Types: []Type{TypeJPEG, TypePNG, TypeWebP},
+		Memory: true, Total: TotalSmall, Idle: IdleWindow,
+		TooLarge: Refusal{http.StatusRequestEntityTooLarge, "photo_too_large", "That picture is larger than 5 MB."},
+		BadType:  Refusal{http.StatusUnsupportedMediaType, "unsupported_image", "Choose a JPEG, PNG or WebP picture."},
+		Quota:    "avatars",
+	}
+	// Photo is POST /api/journal/photos.
+	Photo = Rule{
+		Name: "photo", Field: "file", MaxBytes: 10 << 20, Types: []Type{TypeJPEG, TypePNG, TypeWebP}, Fields: []string{"workspace"},
+		Memory: true, Total: TotalSmall, Idle: IdleWindow,
+		TooLarge: Refusal{http.StatusRequestEntityTooLarge, "photo_too_large", "That photo is larger than 10 MB."},
+		BadType:  Refusal{http.StatusUnsupportedMediaType, "unsupported_image", "Choose a JPEG, PNG or WebP photo."},
+		Quota:    "journalPhotos",
+	}
+	// Theme is POST /api/themes/own/import (#311): a theme file
+	// (themes.json) read as drafts of your own themes; JSON text only.
+	Theme = Rule{
+		Name: "theme", Field: "file", MaxBytes: 256 << 10, Types: []Type{TypeText},
+		Memory: true, Total: TotalSmall, Idle: IdleWindow,
+		TooLarge: Refusal{http.StatusRequestEntityTooLarge, "too_large", "The theme file is larger than 256 KiB."},
+		BadType:  Refusal{http.StatusBadRequest, "theme_invalid", "Not a theme file: choose a themes.json."},
+	}
+	// Backup is POST /api/account/restore: the body is the zip.
+	Backup = Rule{
+		Name: "backup", MaxBytes: 128 << 20, Types: []Type{TypeZip},
+		Total: TotalLarge, Idle: IdleWindow,
+		TooLarge: Refusal{http.StatusRequestEntityTooLarge, "backup_too_large", "This file is larger than 128 MiB, the most a backup upload may be."},
+		BadType:  Refusal{http.StatusUnprocessableEntity, "backup_invalid", "This is not a readable zip archive."},
+	}
+)
+
+// Rules lists every upload rule, in the contract's order.
+func Rules() []Rule { return []Rule{Pack, Dictionary, Epub, TextImport, Avatar, Photo, Backup, Theme} }
+
+// The archive limits by kind (docs/contracts/uploads/intake.json
+// "archives"). Each reader may hold its own lower caps on top.
+var (
+	PackZip    = ZipLimits{MaxEntries: 2000, MaxEntry: 512 << 20, MaxTotal: 512 << 20, MaxRatio: 200}
+	YomitanZip = ZipLimits{MaxEntries: 50_000, MaxEntry: 256 << 20, MaxTotal: 2 << 30, MaxRatio: 200}
+	EpubZip    = ZipLimits{MaxEntries: 2000, MaxEntry: 50 << 20, MaxTotal: 200 << 20, MaxRatio: 200}
+	BackupZip  = ZipLimits{MaxEntries: 10_000, MaxEntry: 64 << 20, MaxTotal: 2 << 30, MaxRatio: 200}
+)

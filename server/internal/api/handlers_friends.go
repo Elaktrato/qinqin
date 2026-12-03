@@ -1,0 +1,582 @@
+package api
+
+import (
+	"context"
+	"errors"
+	"net/http"
+	"strings"
+	"time"
+
+	"qinqin/internal/auth"
+	"qinqin/internal/friends"
+	"qinqin/internal/model"
+	"qinqin/internal/permissions"
+	"qinqin/internal/studyday"
+)
+
+// Friends (#236, docs/contracts/friends/): requests, friendships, what each
+// person shares, nudges and a shared goal per pair. Every route is gated by
+// the social permission (#319, gatedRoutes) and declared social (#329,
+// socialRoutes) or exempted with its reason (notSocial). No route takes an
+// access token; the service worker caches none.
+
+func (s *server) friendsStore() *friends.Store { return &friends.Store{DB: s.db, Now: s.now} }
+
+// friendsFail maps the store's errors to responses.
+func (s *server) friendsFail(w http.ResponseWriter, r *http.Request, err error) {
+	switch {
+	case errors.Is(err, friends.ErrNotFound):
+		writeError(w, http.StatusNotFound, "not_found", "Not found.")
+	case errors.Is(err, friends.ErrInput):
+		writeError(w, http.StatusUnprocessableEntity, "invalid_request", err.Error())
+	case errors.Is(err, friends.ErrTooMany):
+		writeError(w, http.StatusConflict, "friend_limit", "You already have 100 friends.")
+	default:
+		writeInternal(w, r)
+	}
+}
+
+// canReach is who may reach whom among friends: #329's interaction
+// decision (blocks, disabled accounts, the contact rule) and the other
+// person's social permission (switched off, they are out of reach).
+func (s *server) canReach(ctx context.Context, me, other int64) (bool, error) {
+	ok, err := s.safetyStore().CanInteract(ctx, me, other)
+	if err != nil || !ok || me == other {
+		return ok, err
+	}
+	d, err := permissions.AllowedUser(ctx, s.db, other, permissions.Social)
+	return d.Allowed, err
+}
+
+// requireReach is requireInteract with the other person's social
+// permission: false means 404 (or 500) was written.
+func (s *server) requireReach(w http.ResponseWriter, r *http.Request, me *model.User, other int64) bool {
+	ok, err := s.canReach(r.Context(), me.ID, other)
+	if err != nil {
+		writeInternal(w, r)
+		return false
+	}
+	markSocialChecked(r)
+	if !ok {
+		writeError(w, http.StatusNotFound, "not_found", "Not found.")
+		return false
+	}
+	return true
+}
+
+type friendGoalSide struct {
+	Days int `json:"days"`
+}
+
+type friendGoalView struct {
+	Minutes      int             `json:"minutes"`
+	Week         string          `json:"week"`
+	ProposedByMe bool            `json:"proposedByMe"`
+	Accepted     bool            `json:"accepted"`
+	Me           *friendGoalSide `json:"me"`
+	Friend       *friendGoalSide `json:"friend"`
+}
+
+type friendView struct {
+	friends.Friend
+	Shared friends.Shared  `json:"shared"`
+	Goal   *friendGoalView `json:"goal"`
+}
+
+// handleFriends serves GET /api/friends: the caller's switches, their
+// friends (each with what they share and the pair's goal) and the waiting
+// requests both ways. People out of reach are left out.
+func (s *server) handleFriends(w http.ResponseWriter, r *http.Request) {
+	u := s.requireUser(w, r)
+	if u == nil {
+		return
+	}
+	ctx, st, now := r.Context(), s.friendsStore(), s.now()
+	sharing, err := st.SharingOf(ctx, u.ID)
+	if err != nil {
+		writeInternal(w, r)
+		return
+	}
+	list, err := st.Friends(ctx, u.ID)
+	if err != nil {
+		writeInternal(w, r)
+		return
+	}
+	_, myToday, err := friends.Today(ctx, s.db, u.ID, now)
+	if err != nil {
+		writeInternal(w, r)
+		return
+	}
+	out := []friendView{}
+	for _, f := range list {
+		ok, err := s.canReach(ctx, u.ID, f.UserID)
+		if err != nil {
+			writeInternal(w, r)
+			return
+		}
+		if !ok {
+			continue
+		}
+		view, err := s.friendViewOf(ctx, u.ID, f, myToday, now)
+		if err != nil {
+			writeInternal(w, r)
+			return
+		}
+		out = append(out, view)
+	}
+	in, outgoing, err := st.Requests(ctx, u.ID)
+	if err != nil {
+		writeInternal(w, r)
+		return
+	}
+	incoming := []friends.Incoming{}
+	for _, q := range in {
+		ok, err := s.canReach(ctx, u.ID, q.UserID)
+		if err != nil {
+			writeInternal(w, r)
+			return
+		}
+		if ok {
+			incoming = append(incoming, q)
+		}
+	}
+	markSocialChecked(r)
+	writeJSON(w, http.StatusOK, map[string]any{"sharing": sharing, "friends": out, "incoming": incoming, "outgoing": outgoing})
+}
+
+func (s *server) friendViewOf(ctx context.Context, me int64, f friends.Friend, myToday studyday.Date, now time.Time) (friendView, error) {
+	st := s.friendsStore()
+	view := friendView{Friend: f}
+	sh, err := st.SharingOf(ctx, f.UserID)
+	if err != nil {
+		return view, err
+	}
+	if view.Shared, err = friends.Numbers(ctx, s.db, f.UserID, sh, now); err != nil {
+		return view, err
+	}
+	_, theirToday, err := friends.Today(ctx, s.db, f.UserID, now)
+	if err != nil {
+		return view, err
+	}
+	week := friends.Monday(myToday)
+	if theirs := friends.Monday(theirToday); theirs.Before(week) {
+		week = theirs
+	}
+	g, err := st.GoalOf(ctx, me, f.UserID, week.String())
+	if err != nil || g == nil {
+		return view, err
+	}
+	gv := &friendGoalView{Minutes: g.Minutes, Week: g.Week, ProposedByMe: g.ProposedBy == me, Accepted: g.Accepted}
+	if g.Accepted {
+		monday, err := studyday.ParseDate(g.Week)
+		if err != nil {
+			return view, err
+		}
+		a, err := friends.DaysReached(ctx, s.db, me, monday, g.Minutes, now)
+		if err != nil {
+			return view, err
+		}
+		b, err := friends.DaysReached(ctx, s.db, f.UserID, monday, g.Minutes, now)
+		if err != nil {
+			return view, err
+		}
+		gv.Me, gv.Friend = &friendGoalSide{Days: a}, &friendGoalSide{Days: b}
+	}
+	view.Goal = gv
+	return view, nil
+}
+
+// handlePutFriendSharing serves PUT /api/friends/sharing {streak, goal,
+// week, course}: the caller's switches (every member required).
+func (s *server) handlePutFriendSharing(w http.ResponseWriter, r *http.Request) {
+	u := s.requireUser(w, r)
+	if u == nil {
+		return
+	}
+	var in struct {
+		Streak *bool `json:"streak"`
+		Goal   *bool `json:"goal"`
+		Week   *bool `json:"week"`
+		Course *bool `json:"course"`
+	}
+	if !readAccountBodyStrict(w, r, &in) {
+		return
+	}
+	if in.Streak == nil || in.Goal == nil || in.Week == nil || in.Course == nil {
+		writeError(w, http.StatusUnprocessableEntity, "invalid_request", "streak, goal, week and course are required.")
+		return
+	}
+	sh := friends.Sharing{Streak: *in.Streak, Goal: *in.Goal, Week: *in.Week, Course: *in.Course}
+	if err := s.friendsStore().SetSharing(r.Context(), u.ID, sh); err != nil {
+		writeInternal(w, r)
+		return
+	}
+	writeJSON(w, http.StatusOK, map[string]any{"sharing": sh})
+}
+
+// handleFriendCandidates serves GET /api/friends/candidates: the people
+// the caller's groups already show them (their group admins, the members
+// of groups they lead), in reach, not yet friends or asked.
+func (s *server) handleFriendCandidates(w http.ResponseWriter, r *http.Request) {
+	u := s.requireUser(w, r)
+	if u == nil {
+		return
+	}
+	list, err := s.friendsStore().Candidates(r.Context(), u.ID)
+	if err != nil {
+		writeInternal(w, r)
+		return
+	}
+	out := []friends.Candidate{}
+	for _, c := range list {
+		ok, err := s.canReach(r.Context(), u.ID, c.UserID)
+		if err != nil {
+			writeInternal(w, r)
+			return
+		}
+		if ok {
+			out = append(out, c)
+		}
+	}
+	markSocialChecked(r)
+	writeJSON(w, http.StatusOK, map[string]any{"candidates": out})
+}
+
+// handleFriendRequest serves POST /api/friend-requests {userId} (a
+// candidate) or {name} (an exact user name or email): 202 {} whatever
+// happened, so the form never tells whether an account exists, blocked
+// the caller or switched friends off. An id that is not a candidate is
+// 404 (like an unknown id).
+func (s *server) handleFriendRequest(w http.ResponseWriter, r *http.Request) {
+	u := s.requireUser(w, r)
+	if u == nil {
+		return
+	}
+	var in struct {
+		UserID *int64  `json:"userId"`
+		Name   *string `json:"name"`
+	}
+	if !readAccountBodyStrict(w, r, &in) {
+		return
+	}
+	if (in.UserID == nil) == (in.Name == nil) {
+		writeError(w, http.StatusUnprocessableEntity, "invalid_request", "Give userId or name.")
+		return
+	}
+	ctx, st := r.Context(), s.friendsStore()
+	var target int64
+	var label string
+	if in.UserID != nil {
+		var ok bool
+		var err error
+		ok, err = st.IsCandidate(ctx, u.ID, *in.UserID)
+		if err != nil {
+			writeInternal(w, r)
+			return
+		}
+		if !ok {
+			writeError(w, http.StatusNotFound, "not_found", "Not found.")
+			return
+		}
+		if label, err = st.Username(ctx, *in.UserID); err != nil {
+			s.friendsFail(w, r, err)
+			return
+		}
+		target = *in.UserID
+	} else {
+		name, err := friends.CleanLabel(*in.Name)
+		if err != nil {
+			s.friendsFail(w, r, err)
+			return
+		}
+		label = name
+		key, email := "", ""
+		if strings.Contains(name, "@") {
+			if _, n, err := auth.NormalizeEmail(name); err == nil {
+				email = n
+			}
+		} else {
+			key = model.UsernameKey(name)
+		}
+		if target, err = st.FindByName(ctx, key, email); err != nil {
+			writeInternal(w, r)
+			return
+		}
+	}
+	if n, err := st.Friends(ctx, u.ID); err != nil {
+		writeInternal(w, r)
+		return
+	} else if len(n) >= friends.MaxFriends {
+		s.friendsFail(w, r, friends.ErrTooMany)
+		return
+	}
+	if !s.socialBudget(w, u.ID, "friend-request") {
+		return
+	}
+	if target == u.ID {
+		target = 0
+	}
+	if target != 0 {
+		ok, err := s.canReach(ctx, u.ID, target)
+		if err != nil {
+			writeInternal(w, r)
+			return
+		}
+		if !ok {
+			target = 0 // silent: stored as a request that reached nobody
+		}
+	}
+	markSocialChecked(r)
+	if _, err := st.Request(ctx, u.ID, target, label); err != nil && !errors.Is(err, friends.ErrTooMany) {
+		writeInternal(w, r)
+		return
+	}
+	writeJSON(w, http.StatusAccepted, map[string]any{})
+}
+
+// handleAcceptFriendRequest serves POST /api/friend-requests/{id}/accept:
+// 204; 404 for a request that is not to the caller (or whose sender is out
+// of reach); 409 friend_limit.
+func (s *server) handleAcceptFriendRequest(w http.ResponseWriter, r *http.Request) {
+	u := s.requireUser(w, r)
+	if u == nil {
+		return
+	}
+	id, ok := groupPathID(w, r, "id", "request")
+	if !ok {
+		return
+	}
+	st := s.friendsStore()
+	from, err := st.IncomingFrom(r.Context(), u.ID, id)
+	if err != nil {
+		s.friendsFail(w, r, err)
+		return
+	}
+	if !s.requireReach(w, r, u, from) {
+		return
+	}
+	if err := st.Accept(r.Context(), u.ID, id); err != nil {
+		s.friendsFail(w, r, err)
+		return
+	}
+	w.WriteHeader(http.StatusNoContent)
+}
+
+// handleDeleteFriendRequest serves DELETE /api/friend-requests/{id}:
+// decline a request to the caller or cancel one of theirs.
+func (s *server) handleDeleteFriendRequest(w http.ResponseWriter, r *http.Request) {
+	u := s.requireUser(w, r)
+	if u == nil {
+		return
+	}
+	id, ok := groupPathID(w, r, "id", "request")
+	if !ok {
+		return
+	}
+	if err := s.friendsStore().DeleteRequest(r.Context(), u.ID, id); err != nil {
+		s.friendsFail(w, r, err)
+		return
+	}
+	w.WriteHeader(http.StatusNoContent)
+}
+
+// handleUnfriend serves DELETE /api/friends/{userId}: always possible,
+// also across a block.
+func (s *server) handleUnfriend(w http.ResponseWriter, r *http.Request) {
+	u := s.requireUser(w, r)
+	if u == nil {
+		return
+	}
+	id, ok := groupPathID(w, r, "userId", "friend")
+	if !ok {
+		return
+	}
+	if err := s.friendsStore().Unfriend(r.Context(), u.ID, id); err != nil {
+		s.friendsFail(w, r, err)
+		return
+	}
+	w.WriteHeader(http.StatusNoContent)
+}
+
+// handleMuteFriend serves PUT /api/friends/{userId}/mute {muted}.
+func (s *server) handleMuteFriend(w http.ResponseWriter, r *http.Request) {
+	u := s.requireUser(w, r)
+	if u == nil {
+		return
+	}
+	id, ok := groupPathID(w, r, "userId", "friend")
+	if !ok {
+		return
+	}
+	var in struct {
+		Muted *bool `json:"muted"`
+	}
+	if !readAccountBodyStrict(w, r, &in) {
+		return
+	}
+	if in.Muted == nil {
+		writeError(w, http.StatusUnprocessableEntity, "invalid_request", "muted is required.")
+		return
+	}
+	if err := s.friendsStore().SetMuted(r.Context(), u.ID, id, *in.Muted); err != nil {
+		s.friendsFail(w, r, err)
+		return
+	}
+	w.WriteHeader(http.StatusNoContent)
+}
+
+// friendInReach is the common start of the routes about one friend: 404
+// unless the two are friends and in reach.
+func (s *server) friendInReach(w http.ResponseWriter, r *http.Request, u *model.User) (int64, bool) {
+	id, ok := groupPathID(w, r, "userId", "friend")
+	if !ok {
+		return 0, false
+	}
+	yes, err := s.friendsStore().AreFriends(r.Context(), u.ID, id)
+	if err != nil {
+		writeInternal(w, r)
+		return 0, false
+	}
+	if !yes {
+		writeError(w, http.StatusNotFound, "not_found", "Not found.")
+		return 0, false
+	}
+	return id, s.requireReach(w, r, u, id)
+}
+
+// handleNudgeFriend serves POST /api/friends/{userId}/nudges {kind}: 204
+// (also when the friend muted the caller); 429 past the daily budget.
+func (s *server) handleNudgeFriend(w http.ResponseWriter, r *http.Request) {
+	u := s.requireUser(w, r)
+	if u == nil {
+		return
+	}
+	var in struct {
+		Kind string `json:"kind"`
+	}
+	if !readAccountBodyStrict(w, r, &in) {
+		return
+	}
+	if !friends.ValidNudge(in.Kind) {
+		writeError(w, http.StatusUnprocessableEntity, "invalid_request", "kind must be keepGoing or studyTogether.")
+		return
+	}
+	id, ok := s.friendInReach(w, r, u)
+	if !ok {
+		return
+	}
+	if !s.socialBudget(w, u.ID, "nudge") {
+		return
+	}
+	if err := s.friendsStore().Nudge(r.Context(), u.ID, id, in.Kind); err != nil {
+		s.friendsFail(w, r, err)
+		return
+	}
+	w.WriteHeader(http.StatusNoContent)
+}
+
+// handleFriendNudges serves GET /api/friends/nudges: the caller's unseen
+// nudges from friends in reach.
+func (s *server) handleFriendNudges(w http.ResponseWriter, r *http.Request) {
+	u := s.requireUser(w, r)
+	if u == nil {
+		return
+	}
+	list, err := s.friendsStore().Nudges(r.Context(), u.ID)
+	if err != nil {
+		writeInternal(w, r)
+		return
+	}
+	out := []friends.NudgeView{}
+	for _, n := range list {
+		ok, err := s.canReach(r.Context(), u.ID, n.UserID)
+		if err != nil {
+			writeInternal(w, r)
+			return
+		}
+		if ok {
+			out = append(out, n)
+		}
+	}
+	markSocialChecked(r)
+	writeJSON(w, http.StatusOK, map[string]any{"nudges": out})
+}
+
+// handleSeeFriendNudge serves POST /api/friends/nudges/{id}/seen: 204;
+// another's nudge is 404.
+func (s *server) handleSeeFriendNudge(w http.ResponseWriter, r *http.Request) {
+	u := s.requireUser(w, r)
+	if u == nil {
+		return
+	}
+	id, ok := groupPathID(w, r, "id", "nudge")
+	if !ok {
+		return
+	}
+	if err := s.friendsStore().SeeNudge(r.Context(), u.ID, id); err != nil {
+		s.friendsFail(w, r, err)
+		return
+	}
+	w.WriteHeader(http.StatusNoContent)
+}
+
+// handlePutFriendGoal serves PUT /api/friends/{userId}/goal {minutes}:
+// proposes minutes a day for the caller's current ISO week, or accepts the
+// friend's waiting proposal of the same minutes. 204.
+func (s *server) handlePutFriendGoal(w http.ResponseWriter, r *http.Request) {
+	u := s.requireUser(w, r)
+	if u == nil {
+		return
+	}
+	var in struct {
+		Minutes int `json:"minutes"`
+	}
+	if !readAccountBodyStrict(w, r, &in) {
+		return
+	}
+	id, ok := s.friendInReach(w, r, u)
+	if !ok {
+		return
+	}
+	now := s.now()
+	_, today, err := friends.Today(r.Context(), s.db, u.ID, now)
+	if err != nil {
+		writeInternal(w, r)
+		return
+	}
+	// The goal the list shows (the earlier of the two current weeks) is the
+	// one the same minutes accept, also across an ISO-week boundary.
+	_, theirToday, err := friends.Today(r.Context(), s.db, id, now)
+	if err != nil {
+		writeInternal(w, r)
+		return
+	}
+	week := friends.Monday(today)
+	shown := week
+	if theirs := friends.Monday(theirToday); theirs.Before(shown) {
+		shown = theirs
+	}
+	if _, err := s.friendsStore().SetGoal(r.Context(), u.ID, id, in.Minutes, week.String(), shown.String()); err != nil {
+		s.friendsFail(w, r, err)
+		return
+	}
+	w.WriteHeader(http.StatusNoContent)
+}
+
+// handleEndFriendGoal serves DELETE /api/friends/{userId}/goal: 204 (also
+// without a goal); 404 for someone who is not a friend.
+func (s *server) handleEndFriendGoal(w http.ResponseWriter, r *http.Request) {
+	u := s.requireUser(w, r)
+	if u == nil {
+		return
+	}
+	id, ok := groupPathID(w, r, "userId", "friend")
+	if !ok {
+		return
+	}
+	if err := s.friendsStore().EndGoal(r.Context(), u.ID, id); err != nil {
+		s.friendsFail(w, r, err)
+		return
+	}
+	w.WriteHeader(http.StatusNoContent)
+}

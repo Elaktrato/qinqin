@@ -8,7 +8,19 @@
 		"access": "user"
 	},
 	{
+		"pattern": "DELETE /api/account/dictionaries/{id}",
+		"access": "user"
+	},
+	{
 		"pattern": "DELETE /api/account/mfa/totp",
+		"access": "user"
+	},
+	{
+		"pattern": "DELETE /api/account/oidc/links/{id}",
+		"access": "user"
+	},
+	{
+		"pattern": "DELETE /api/account/passkeys/{id}",
 		"access": "user"
 	},
 	{
@@ -28,7 +40,19 @@
 		"access": "user"
 	},
 	{
+		"pattern": "DELETE /api/admin/announcements/{id}",
+		"access": "admin"
+	},
+	{
 		"pattern": "DELETE /api/admin/dictionaries/{id}",
+		"access": "admin"
+	},
+	{
+		"pattern": "DELETE /api/admin/groups/{id}",
+		"access": "admin"
+	},
+	{
+		"pattern": "DELETE /api/admin/groups/{id}/members/{userId}",
 		"access": "admin"
 	},
 	{
@@ -37,6 +61,10 @@
 	},
 	{
 		"pattern": "DELETE /api/admin/languages/{code}",
+		"access": "admin"
+	},
+	{
+		"pattern": "DELETE /api/admin/oidc/providers/{id}",
 		"access": "admin"
 	},
 	{
@@ -60,6 +88,14 @@
 		"access": "admin"
 	},
 	{
+		"pattern": "DELETE /api/admin/shared-decks/{id}",
+		"access": "admin"
+	},
+	{
+		"pattern": "DELETE /api/admin/storage/users/{id}/ai-audio",
+		"access": "admin-signed-in"
+	},
+	{
 		"pattern": "DELETE /api/admin/users/{id}",
 		"access": "admin"
 	},
@@ -80,6 +116,22 @@
 		"access": "user"
 	},
 	{
+		"pattern": "DELETE /api/ai/speech",
+		"access": "user"
+	},
+	{
+		"pattern": "DELETE /api/challenges/{id}",
+		"access": "user"
+	},
+	{
+		"pattern": "DELETE /api/challenges/{id}/me",
+		"access": "user"
+	},
+	{
+		"pattern": "DELETE /api/corrections/{id}",
+		"access": "user"
+	},
+	{
 		"pattern": "DELETE /api/entries/{id}/examples/{draftId}",
 		"access": "user"
 	},
@@ -92,6 +144,42 @@
 		"access": "user"
 	},
 	{
+		"pattern": "DELETE /api/friend-requests/{id}",
+		"access": "user"
+	},
+	{
+		"pattern": "DELETE /api/friends/{userId}",
+		"access": "user"
+	},
+	{
+		"pattern": "DELETE /api/friends/{userId}/goal",
+		"access": "user"
+	},
+	{
+		"pattern": "DELETE /api/groups/{id}/announcements/{announcementId}",
+		"access": "group-admin"
+	},
+	{
+		"pattern": "DELETE /api/groups/{id}/assignments/{assignmentId}",
+		"access": "group-admin"
+	},
+	{
+		"pattern": "DELETE /api/groups/{id}/dictionaries/{dictId}",
+		"access": "group-admin"
+	},
+	{
+		"pattern": "DELETE /api/groups/{id}/invites/{inviteId}",
+		"access": "group-admin"
+	},
+	{
+		"pattern": "DELETE /api/groups/{id}/members/{userId}",
+		"access": "group-admin"
+	},
+	{
+		"pattern": "DELETE /api/groups/{id}/shared-books/{bookId}",
+		"access": "group-admin"
+	},
+	{
 		"pattern": "DELETE /api/journal/conversations/{id}",
 		"access": "user"
 	},
@@ -100,7 +188,15 @@
 		"access": "user"
 	},
 	{
+		"pattern": "DELETE /api/journal/entries/{id}/share",
+		"access": "user"
+	},
+	{
 		"pattern": "DELETE /api/journal/photos/{id}",
+		"access": "user"
+	},
+	{
+		"pattern": "DELETE /api/journal/shared/{id}/comments/{commentId}",
 		"access": "user"
 	},
 	{
@@ -116,6 +212,10 @@
 		"access": "user"
 	},
 	{
+		"pattern": "DELETE /api/library/books/{id}/share",
+		"access": "user"
+	},
+	{
 		"pattern": "DELETE /api/push/subscriptions/{id}",
 		"access": "user"
 	},
@@ -124,7 +224,39 @@
 		"access": "user"
 	},
 	{
+		"pattern": "DELETE /api/safety/blocks/{userId}",
+		"access": "user"
+	},
+	{
+		"pattern": "DELETE /api/shared-decks/{id}",
+		"access": "user"
+	},
+	{
+		"pattern": "DELETE /api/shared-decks/{id}/comments/{commentId}",
+		"access": "user"
+	},
+	{
+		"pattern": "DELETE /api/shared-decks/{id}/rating",
+		"access": "user"
+	},
+	{
+		"pattern": "DELETE /api/shared-notes/{id}",
+		"access": "user"
+	},
+	{
+		"pattern": "DELETE /api/themes/own/{id}",
+		"access": "user"
+	},
+	{
+		"pattern": "DELETE /api/translation/exercises/{id}",
+		"access": "user"
+	},
+	{
 		"pattern": "DELETE /api/workspaces/{id}",
+		"access": "user"
+	},
+	{
+		"pattern": "GET /api/account/default-decks",
 		"access": "user"
 	},
 	{
@@ -132,8 +264,24 @@
 		"access": "user"
 	},
 	{
+		"pattern": "GET /api/account/dictionaries",
+		"access": "user"
+	},
+	{
 		"pattern": "GET /api/account/export/{ticket}",
 		"access": "public"
+	},
+	{
+		"pattern": "GET /api/account/oidc",
+		"access": "user"
+	},
+	{
+		"pattern": "GET /api/account/passkeys",
+		"access": "user"
+	},
+	{
+		"pattern": "GET /api/account/permissions",
+		"access": "user"
 	},
 	{
 		"pattern": "GET /api/account/restore/safety-export/{ticket}",
@@ -148,8 +296,20 @@
 		"access": "user"
 	},
 	{
+		"pattern": "GET /api/account/storage",
+		"access": "user"
+	},
+	{
 		"pattern": "GET /api/account/tokens",
 		"access": "user"
+	},
+	{
+		"pattern": "GET /api/activity/sharing",
+		"access": "user"
+	},
+	{
+		"pattern": "GET /api/admin/announcements",
+		"access": "admin"
 	},
 	{
 		"pattern": "GET /api/admin/audit",
@@ -160,11 +320,67 @@
 		"access": "public"
 	},
 	{
+		"pattern": "GET /api/admin/corrections",
+		"access": "admin"
+	},
+	{
+		"pattern": "GET /api/admin/corrections/export",
+		"access": "admin"
+	},
+	{
+		"pattern": "GET /api/admin/dashboard",
+		"access": "admin-signed-in"
+	},
+	{
+		"pattern": "GET /api/admin/defaults",
+		"access": "admin"
+	},
+	{
+		"pattern": "GET /api/admin/dictionaries/scoped",
+		"access": "admin"
+	},
+	{
+		"pattern": "GET /api/admin/groups",
+		"access": "admin"
+	},
+	{
+		"pattern": "GET /api/admin/groups/{id}",
+		"access": "admin"
+	},
+	{
+		"pattern": "GET /api/admin/groups/{id}/defaults",
+		"access": "admin"
+	},
+	{
+		"pattern": "GET /api/admin/groups/{id}/permissions",
+		"access": "admin"
+	},
+	{
+		"pattern": "GET /api/admin/health",
+		"access": "admin-signed-in"
+	},
+	{
+		"pattern": "GET /api/admin/inactivity",
+		"access": "admin"
+	},
+	{
 		"pattern": "GET /api/admin/invites",
 		"access": "admin"
 	},
 	{
 		"pattern": "GET /api/admin/languages/usage",
+		"access": "admin"
+	},
+	{
+		"pattern": "GET /api/admin/maintenance",
+		"access": "admin"
+	},
+	{
+		"pattern": "GET /api/admin/offsite-backup",
+		"access": "admin-signed-in"
+	},
+	{
+		"pattern": "GET /api/admin/oidc/providers",
 		"access": "admin"
 	},
 	{
@@ -176,6 +392,18 @@
 		"access": "admin"
 	},
 	{
+		"pattern": "GET /api/admin/permissions",
+		"access": "admin"
+	},
+	{
+		"pattern": "GET /api/admin/registrations",
+		"access": "admin"
+	},
+	{
+		"pattern": "GET /api/admin/reports",
+		"access": "admin"
+	},
+	{
 		"pattern": "GET /api/admin/settings/auth",
 		"access": "admin"
 	},
@@ -184,8 +412,44 @@
 		"access": "admin"
 	},
 	{
+		"pattern": "GET /api/admin/shared-decks",
+		"access": "admin"
+	},
+	{
+		"pattern": "GET /api/admin/storage",
+		"access": "admin-signed-in"
+	},
+	{
+		"pattern": "GET /api/admin/storage/files",
+		"access": "admin-signed-in"
+	},
+	{
+		"pattern": "GET /api/admin/storage/orphans",
+		"access": "admin-signed-in"
+	},
+	{
+		"pattern": "GET /api/admin/storage/quotas",
+		"access": "admin-signed-in"
+	},
+	{
+		"pattern": "GET /api/admin/storage/users",
+		"access": "admin-signed-in"
+	},
+	{
 		"pattern": "GET /api/admin/update",
 		"access": "admin"
+	},
+	{
+		"pattern": "GET /api/admin/update/apply",
+		"access": "admin-signed-in"
+	},
+	{
+		"pattern": "GET /api/admin/user-overview",
+		"access": "admin-signed-in"
+	},
+	{
+		"pattern": "GET /api/admin/user-overview/{id}",
+		"access": "admin-signed-in"
 	},
 	{
 		"pattern": "GET /api/admin/users",
@@ -200,11 +464,31 @@
 		"access": "admin"
 	},
 	{
+		"pattern": "GET /api/admin/users/{id}/groups",
+		"access": "admin"
+	},
+	{
 		"pattern": "GET /api/ai/providers",
 		"access": "user"
 	},
 	{
+		"pattern": "GET /api/ai/speech",
+		"access": "user"
+	},
+	{
 		"pattern": "GET /api/ai/status",
+		"access": "user"
+	},
+	{
+		"pattern": "GET /api/announcements",
+		"access": "user"
+	},
+	{
+		"pattern": "GET /api/announcements/public",
+		"access": "public"
+	},
+	{
+		"pattern": "GET /api/assignments",
 		"access": "user"
 	},
 	{
@@ -228,11 +512,23 @@
 		"access": "session"
 	},
 	{
+		"pattern": "GET /api/auth/oidc/callback",
+		"access": "public"
+	},
+	{
 		"pattern": "GET /api/auth/options",
 		"access": "public"
 	},
 	{
 		"pattern": "GET /api/avatars/{user}/{hash}",
+		"access": "user"
+	},
+	{
+		"pattern": "GET /api/challenges",
+		"access": "user"
+	},
+	{
+		"pattern": "GET /api/challenges/{id}",
 		"access": "user"
 	},
 	{
@@ -246,6 +542,10 @@
 	{
 		"pattern": "GET /api/components",
 		"access": "public"
+	},
+	{
+		"pattern": "GET /api/corrections/mine",
+		"access": "user"
 	},
 	{
 		"pattern": "GET /api/courses",
@@ -284,8 +584,24 @@
 		"access": "user"
 	},
 	{
+		"pattern": "GET /api/entries/{id}/homophones",
+		"access": "user"
+	},
+	{
+		"pattern": "GET /api/entries/{id}/origin",
+		"access": "user"
+	},
+	{
+		"pattern": "GET /api/entries/{id}/shared-notes",
+		"access": "user"
+	},
+	{
 		"pattern": "GET /api/events",
 		"access": "user"
+	},
+	{
+		"pattern": "GET /api/export/cards/{ticket}",
+		"access": "public"
 	},
 	{
 		"pattern": "GET /api/features",
@@ -304,12 +620,88 @@
 		"access": "user"
 	},
 	{
+		"pattern": "GET /api/friends",
+		"access": "user"
+	},
+	{
+		"pattern": "GET /api/friends/candidates",
+		"access": "user"
+	},
+	{
+		"pattern": "GET /api/friends/nudges",
+		"access": "user"
+	},
+	{
 		"pattern": "GET /api/grammar",
 		"access": "public"
 	},
 	{
 		"pattern": "GET /api/grammar/{pack}/{lesson}",
 		"access": "public"
+	},
+	{
+		"pattern": "GET /api/groups",
+		"access": "user"
+	},
+	{
+		"pattern": "GET /api/groups/{id}",
+		"access": "user"
+	},
+	{
+		"pattern": "GET /api/groups/{id}/activity",
+		"access": "user"
+	},
+	{
+		"pattern": "GET /api/groups/{id}/activity/preview",
+		"access": "user"
+	},
+	{
+		"pattern": "GET /api/groups/{id}/announcements",
+		"access": "group-admin"
+	},
+	{
+		"pattern": "GET /api/groups/{id}/assignments",
+		"access": "user"
+	},
+	{
+		"pattern": "GET /api/groups/{id}/assignments/progress",
+		"access": "group-admin"
+	},
+	{
+		"pattern": "GET /api/groups/{id}/corrections",
+		"access": "group-admin"
+	},
+	{
+		"pattern": "GET /api/groups/{id}/corrections/export",
+		"access": "group-admin"
+	},
+	{
+		"pattern": "GET /api/groups/{id}/defaults",
+		"access": "group-admin"
+	},
+	{
+		"pattern": "GET /api/groups/{id}/dictionaries",
+		"access": "group-admin"
+	},
+	{
+		"pattern": "GET /api/groups/{id}/invites",
+		"access": "group-admin"
+	},
+	{
+		"pattern": "GET /api/groups/{id}/members",
+		"access": "group-admin"
+	},
+	{
+		"pattern": "GET /api/groups/{id}/overview",
+		"access": "group-admin"
+	},
+	{
+		"pattern": "GET /api/groups/{id}/permissions",
+		"access": "group-admin"
+	},
+	{
+		"pattern": "GET /api/groups/{id}/reports",
+		"access": "group-admin"
 	},
 	{
 		"pattern": "GET /api/image-packs",
@@ -356,6 +748,10 @@
 		"access": "user"
 	},
 	{
+		"pattern": "GET /api/journal/entries/{id}/share",
+		"access": "user"
+	},
+	{
 		"pattern": "GET /api/journal/photos/{id}",
 		"access": "user"
 	},
@@ -364,7 +760,23 @@
 		"access": "user"
 	},
 	{
+		"pattern": "GET /api/journal/shared",
+		"access": "user"
+	},
+	{
+		"pattern": "GET /api/journal/shared/notices",
+		"access": "user"
+	},
+	{
+		"pattern": "GET /api/journal/shared/{id}",
+		"access": "user"
+	},
+	{
 		"pattern": "GET /api/journal/suggestions",
+		"access": "user"
+	},
+	{
+		"pattern": "GET /api/journal/watch-out/{pack}/{lesson}",
 		"access": "user"
 	},
 	{
@@ -396,7 +808,19 @@
 		"access": "user"
 	},
 	{
+		"pattern": "GET /api/library/books/{id}/share",
+		"access": "user"
+	},
+	{
+		"pattern": "GET /api/library/books/{id}/shared-highlights",
+		"access": "user"
+	},
+	{
 		"pattern": "GET /api/library/graded",
+		"access": "user"
+	},
+	{
+		"pattern": "GET /api/library/shared",
 		"access": "user"
 	},
 	{
@@ -416,8 +840,16 @@
 		"access": "public"
 	},
 	{
+		"pattern": "GET /api/maintenance",
+		"access": "public"
+	},
+	{
 		"pattern": "GET /api/me/time-zone",
 		"access": "user"
+	},
+	{
+		"pattern": "GET /api/origin-packs",
+		"access": "public"
 	},
 	{
 		"pattern": "GET /api/packages",
@@ -452,6 +884,14 @@
 		"access": "user"
 	},
 	{
+		"pattern": "GET /api/safety/blocks",
+		"access": "user"
+	},
+	{
+		"pattern": "GET /api/safety/warnings",
+		"access": "user"
+	},
+	{
 		"pattern": "GET /api/schemes",
 		"access": "public"
 	},
@@ -468,12 +908,32 @@
 		"access": "public"
 	},
 	{
+		"pattern": "GET /api/search/own",
+		"access": "user"
+	},
+	{
 		"pattern": "GET /api/segment/at",
 		"access": "public"
 	},
 	{
 		"pattern": "GET /api/sentence-packs",
 		"access": "public"
+	},
+	{
+		"pattern": "GET /api/shared-decks",
+		"access": "user"
+	},
+	{
+		"pattern": "GET /api/shared-decks/{id}",
+		"access": "user"
+	},
+	{
+		"pattern": "GET /api/shared-decks/{id}/comments",
+		"access": "user"
+	},
+	{
+		"pattern": "GET /api/shared-decks/{id}/file",
+		"access": "user"
 	},
 	{
 		"pattern": "GET /api/starter-sets",
@@ -492,12 +952,44 @@
 		"access": "public"
 	},
 	{
+		"pattern": "GET /api/stroke-shapes",
+		"access": "public"
+	},
+	{
 		"pattern": "GET /api/sync/pull",
 		"access": "user"
 	},
 	{
 		"pattern": "GET /api/themes",
 		"access": "public"
+	},
+	{
+		"pattern": "GET /api/themes/own",
+		"access": "user"
+	},
+	{
+		"pattern": "GET /api/themes/own/{id}/export",
+		"access": "user"
+	},
+	{
+		"pattern": "GET /api/translation/exercises",
+		"access": "user"
+	},
+	{
+		"pattern": "GET /api/translation/exercises/{id}",
+		"access": "user"
+	},
+	{
+		"pattern": "GET /api/translation/exercises/{id}/followups",
+		"access": "user"
+	},
+	{
+		"pattern": "GET /api/translation/prompts",
+		"access": "user"
+	},
+	{
+		"pattern": "GET /api/translation/prompts/ai",
+		"access": "user"
 	},
 	{
 		"pattern": "GET /api/version",
@@ -520,6 +1012,18 @@
 		"access": "public"
 	},
 	{
+		"pattern": "PATCH /api/account/passkeys/{id}",
+		"access": "user"
+	},
+	{
+		"pattern": "PATCH /api/admin/announcements/{id}",
+		"access": "admin"
+	},
+	{
+		"pattern": "PATCH /api/admin/groups/{id}",
+		"access": "admin"
+	},
+	{
 		"pattern": "PATCH /api/admin/settings/auth",
 		"access": "admin"
 	},
@@ -536,7 +1040,27 @@
 		"access": "admin-signed-in"
 	},
 	{
+		"pattern": "PATCH /api/groups/{id}",
+		"access": "group-admin"
+	},
+	{
+		"pattern": "PATCH /api/groups/{id}/announcements/{announcementId}",
+		"access": "group-admin"
+	},
+	{
+		"pattern": "PATCH /api/groups/{id}/assignments/{assignmentId}",
+		"access": "group-admin"
+	},
+	{
 		"pattern": "POST /api/account/avatar",
+		"access": "user"
+	},
+	{
+		"pattern": "POST /api/account/default-decks/done",
+		"access": "user"
+	},
+	{
+		"pattern": "POST /api/account/dictionaries",
 		"access": "user"
 	},
 	{
@@ -572,6 +1096,30 @@
 		"access": "session"
 	},
 	{
+		"pattern": "POST /api/account/oidc/{slug}/confirm",
+		"access": "user"
+	},
+	{
+		"pattern": "POST /api/account/oidc/{slug}/link",
+		"access": "user"
+	},
+	{
+		"pattern": "POST /api/account/passkeys/confirm/begin",
+		"access": "user"
+	},
+	{
+		"pattern": "POST /api/account/passkeys/confirm/finish",
+		"access": "user"
+	},
+	{
+		"pattern": "POST /api/account/passkeys/register/begin",
+		"access": "user"
+	},
+	{
+		"pattern": "POST /api/account/passkeys/register/finish",
+		"access": "user"
+	},
+	{
 		"pattern": "POST /api/account/password",
 		"access": "session"
 	},
@@ -596,11 +1144,39 @@
 		"access": "user"
 	},
 	{
+		"pattern": "POST /api/admin/announcements",
+		"access": "admin"
+	},
+	{
 		"pattern": "POST /api/admin/backup",
 		"access": "admin"
 	},
 	{
+		"pattern": "POST /api/admin/corrections/{id}/decision",
+		"access": "admin"
+	},
+	{
+		"pattern": "POST /api/admin/defaults/apply",
+		"access": "admin"
+	},
+	{
 		"pattern": "POST /api/admin/dictionaries",
+		"access": "admin"
+	},
+	{
+		"pattern": "POST /api/admin/groups",
+		"access": "admin"
+	},
+	{
+		"pattern": "POST /api/admin/groups/{id}/defaults/apply",
+		"access": "admin"
+	},
+	{
+		"pattern": "POST /api/admin/health/repair",
+		"access": "admin-signed-in"
+	},
+	{
+		"pattern": "POST /api/admin/inactivity/preview",
 		"access": "admin"
 	},
 	{
@@ -612,6 +1188,22 @@
 		"access": "admin"
 	},
 	{
+		"pattern": "POST /api/admin/offsite-backup/key",
+		"access": "admin-signed-in"
+	},
+	{
+		"pattern": "POST /api/admin/offsite-backup/restore-test",
+		"access": "admin-signed-in"
+	},
+	{
+		"pattern": "POST /api/admin/offsite-backup/run",
+		"access": "admin-signed-in"
+	},
+	{
+		"pattern": "POST /api/admin/oidc/providers",
+		"access": "admin"
+	},
+	{
 		"pattern": "POST /api/admin/packs",
 		"access": "admin"
 	},
@@ -620,15 +1212,63 @@
 		"access": "admin"
 	},
 	{
+		"pattern": "POST /api/admin/registrations/{id}/approve",
+		"access": "admin"
+	},
+	{
+		"pattern": "POST /api/admin/registrations/{id}/deny",
+		"access": "admin"
+	},
+	{
+		"pattern": "POST /api/admin/reports/{id}/actions",
+		"access": "admin"
+	},
+	{
 		"pattern": "POST /api/admin/settings/smtp/test",
 		"access": "admin"
+	},
+	{
+		"pattern": "POST /api/admin/shared-decks/{id}/approve",
+		"access": "admin"
+	},
+	{
+		"pattern": "POST /api/admin/storage/backups/prune",
+		"access": "admin-signed-in"
+	},
+	{
+		"pattern": "POST /api/admin/storage/orphans/remove",
+		"access": "admin-signed-in"
+	},
+	{
+		"pattern": "POST /api/admin/storage/refresh",
+		"access": "admin-signed-in"
+	},
+	{
+		"pattern": "POST /api/admin/update/apply",
+		"access": "admin-signed-in"
 	},
 	{
 		"pattern": "POST /api/admin/update/check",
 		"access": "admin"
 	},
 	{
+		"pattern": "POST /api/admin/update/provider/test",
+		"access": "admin-signed-in"
+	},
+	{
+		"pattern": "POST /api/admin/update/seed",
+		"access": "admin-signed-in"
+	},
+	{
 		"pattern": "POST /api/admin/users",
+		"access": "admin"
+	},
+	{
+		"pattern": "POST /api/admin/users/bulk",
+		"access": "admin"
+	},
+	{
+		"pattern": "POST /api/admin/users/bulk/preview",
 		"access": "admin"
 	},
 	{
@@ -649,6 +1289,14 @@
 	},
 	{
 		"pattern": "POST /api/ai/keys/{provider}/test",
+		"access": "user"
+	},
+	{
+		"pattern": "POST /api/ai/speech",
+		"access": "user"
+	},
+	{
+		"pattern": "POST /api/announcements/{id}/dismiss",
 		"access": "user"
 	},
 	{
@@ -680,8 +1328,32 @@
 		"access": "public"
 	},
 	{
+		"pattern": "POST /api/auth/login/mfa/passkey/begin",
+		"access": "public"
+	},
+	{
+		"pattern": "POST /api/auth/login/mfa/passkey/finish",
+		"access": "public"
+	},
+	{
 		"pattern": "POST /api/auth/logout",
 		"access": "session"
+	},
+	{
+		"pattern": "POST /api/auth/oidc/complete",
+		"access": "public"
+	},
+	{
+		"pattern": "POST /api/auth/oidc/{slug}/start",
+		"access": "public"
+	},
+	{
+		"pattern": "POST /api/auth/passkey/begin",
+		"access": "public"
+	},
+	{
+		"pattern": "POST /api/auth/passkey/finish",
+		"access": "public"
 	},
 	{
 		"pattern": "POST /api/auth/register",
@@ -697,6 +1369,14 @@
 	},
 	{
 		"pattern": "POST /api/auth/reset/check",
+		"access": "public"
+	},
+	{
+		"pattern": "POST /api/challenges/{id}/seen",
+		"access": "user"
+	},
+	{
+		"pattern": "POST /api/csp-report",
 		"access": "public"
 	},
 	{
@@ -716,6 +1396,10 @@
 		"access": "user"
 	},
 	{
+		"pattern": "POST /api/entries/{id}/corrections",
+		"access": "user"
+	},
+	{
 		"pattern": "POST /api/entries/{id}/examples",
 		"access": "user"
 	},
@@ -732,8 +1416,84 @@
 		"access": "user"
 	},
 	{
+		"pattern": "POST /api/entries/{id}/shared-notes",
+		"access": "user"
+	},
+	{
 		"pattern": "POST /api/events/batch",
 		"access": "user"
+	},
+	{
+		"pattern": "POST /api/export/cards",
+		"access": "user"
+	},
+	{
+		"pattern": "POST /api/friend-requests",
+		"access": "user"
+	},
+	{
+		"pattern": "POST /api/friend-requests/{id}/accept",
+		"access": "user"
+	},
+	{
+		"pattern": "POST /api/friends/nudges/{id}/seen",
+		"access": "user"
+	},
+	{
+		"pattern": "POST /api/friends/{userId}/nudges",
+		"access": "user"
+	},
+	{
+		"pattern": "POST /api/groups/join",
+		"access": "user"
+	},
+	{
+		"pattern": "POST /api/groups/join/check",
+		"access": "user"
+	},
+	{
+		"pattern": "POST /api/groups/{id}/accept",
+		"access": "user"
+	},
+	{
+		"pattern": "POST /api/groups/{id}/announcements",
+		"access": "group-admin"
+	},
+	{
+		"pattern": "POST /api/groups/{id}/assignments",
+		"access": "group-admin"
+	},
+	{
+		"pattern": "POST /api/groups/{id}/challenges",
+		"access": "user"
+	},
+	{
+		"pattern": "POST /api/groups/{id}/corrections/{correctionId}/decision",
+		"access": "group-admin"
+	},
+	{
+		"pattern": "POST /api/groups/{id}/defaults/apply",
+		"access": "group-admin"
+	},
+	{
+		"pattern": "POST /api/groups/{id}/dictionaries",
+		"access": "group-admin"
+	},
+	{
+		"pattern": "POST /api/groups/{id}/invites",
+		"access": "group-admin"
+	},
+	{
+		"pattern": "POST /api/groups/{id}/leave",
+		"access": "user"
+	},
+	{
+		"pattern": "POST /api/groups/{id}/members",
+		"access": "group-admin"
+	},
+	{
+		"pattern": "POST /api/groups/{id}/reports/{reportId}/actions",
+		"access": "group-admin"
 	},
 	{
 		"pattern": "POST /api/images/reports",
@@ -768,6 +1528,18 @@
 		"access": "user"
 	},
 	{
+		"pattern": "POST /api/journal/shared/notices/seen",
+		"access": "user"
+	},
+	{
+		"pattern": "POST /api/journal/shared/{id}/comments",
+		"access": "user"
+	},
+	{
+		"pattern": "POST /api/journal/shared/{id}/corrections",
+		"access": "user"
+	},
+	{
 		"pattern": "POST /api/journal/suggestions",
 		"access": "user"
 	},
@@ -784,7 +1556,15 @@
 		"access": "user"
 	},
 	{
+		"pattern": "POST /api/library/import",
+		"access": "user"
+	},
+	{
 		"pattern": "POST /api/library/read-next",
+		"access": "user"
+	},
+	{
+		"pattern": "POST /api/library/shared/{id}/open",
 		"access": "user"
 	},
 	{
@@ -808,7 +1588,35 @@
 		"access": "public"
 	},
 	{
+		"pattern": "POST /api/safety/blocks",
+		"access": "user"
+	},
+	{
+		"pattern": "POST /api/safety/reports",
+		"access": "user"
+	},
+	{
+		"pattern": "POST /api/safety/warnings/{id}/seen",
+		"access": "user"
+	},
+	{
 		"pattern": "POST /api/segment",
+		"access": "user"
+	},
+	{
+		"pattern": "POST /api/shared-decks",
+		"access": "user"
+	},
+	{
+		"pattern": "POST /api/shared-decks/file",
+		"access": "user"
+	},
+	{
+		"pattern": "POST /api/shared-decks/{id}/comments",
+		"access": "user"
+	},
+	{
+		"pattern": "POST /api/shared-decks/{id}/import",
 		"access": "user"
 	},
 	{
@@ -820,6 +1628,22 @@
 		"access": "user"
 	},
 	{
+		"pattern": "POST /api/themes/own/import",
+		"access": "user"
+	},
+	{
+		"pattern": "POST /api/translation/exercises",
+		"access": "user"
+	},
+	{
+		"pattern": "POST /api/translation/exercises/{id}/followups/ask",
+		"access": "user"
+	},
+	{
+		"pattern": "POST /api/translation/prompts/ai",
+		"access": "user"
+	},
+	{
 		"pattern": "POST /api/workspaces",
 		"access": "user"
 	},
@@ -828,7 +1652,67 @@
 		"access": "session"
 	},
 	{
+		"pattern": "PUT /api/activity/sharing",
+		"access": "user"
+	},
+	{
+		"pattern": "PUT /api/admin/defaults",
+		"access": "admin"
+	},
+	{
+		"pattern": "PUT /api/admin/groups/{id}/defaults",
+		"access": "admin"
+	},
+	{
+		"pattern": "PUT /api/admin/groups/{id}/members/{userId}",
+		"access": "admin"
+	},
+	{
+		"pattern": "PUT /api/admin/groups/{id}/permissions",
+		"access": "admin"
+	},
+	{
+		"pattern": "PUT /api/admin/inactivity",
+		"access": "admin"
+	},
+	{
+		"pattern": "PUT /api/admin/maintenance",
+		"access": "admin"
+	},
+	{
+		"pattern": "PUT /api/admin/offsite-backup",
+		"access": "admin-signed-in"
+	},
+	{
+		"pattern": "PUT /api/admin/oidc/providers/{id}",
+		"access": "admin"
+	},
+	{
+		"pattern": "PUT /api/admin/permissions",
+		"access": "admin"
+	},
+	{
 		"pattern": "PUT /api/admin/settings/smtp",
+		"access": "admin"
+	},
+	{
+		"pattern": "PUT /api/admin/shared-decks/settings",
+		"access": "admin"
+	},
+	{
+		"pattern": "PUT /api/admin/storage/quotas/groups/{id}",
+		"access": "admin-signed-in"
+	},
+	{
+		"pattern": "PUT /api/admin/storage/quotas/server",
+		"access": "admin-signed-in"
+	},
+	{
+		"pattern": "PUT /api/admin/storage/quotas/users/{id}",
+		"access": "admin-signed-in"
+	},
+	{
+		"pattern": "PUT /api/admin/users/{id}/inactivity-exempt",
 		"access": "admin"
 	},
 	{
@@ -837,6 +1721,10 @@
 	},
 	{
 		"pattern": "PUT /api/ai/keys/{provider}",
+		"access": "user"
+	},
+	{
+		"pattern": "PUT /api/challenges/{id}/me",
 		"access": "user"
 	},
 	{
@@ -852,6 +1740,38 @@
 		"access": "user"
 	},
 	{
+		"pattern": "PUT /api/friends/sharing",
+		"access": "user"
+	},
+	{
+		"pattern": "PUT /api/friends/{userId}/goal",
+		"access": "user"
+	},
+	{
+		"pattern": "PUT /api/friends/{userId}/mute",
+		"access": "user"
+	},
+	{
+		"pattern": "PUT /api/groups/{id}/activity/reaction",
+		"access": "user"
+	},
+	{
+		"pattern": "PUT /api/groups/{id}/assignments/{assignmentId}/done",
+		"access": "user"
+	},
+	{
+		"pattern": "PUT /api/groups/{id}/challenge-settings",
+		"access": "group-admin"
+	},
+	{
+		"pattern": "PUT /api/groups/{id}/defaults",
+		"access": "group-admin"
+	},
+	{
+		"pattern": "PUT /api/groups/{id}/permissions",
+		"access": "group-admin"
+	},
+	{
 		"pattern": "PUT /api/journal/conversations/{id}/followups/marks",
 		"access": "user"
 	},
@@ -864,11 +1784,19 @@
 		"access": "user"
 	},
 	{
+		"pattern": "PUT /api/journal/entries/{id}/share",
+		"access": "user"
+	},
+	{
 		"pattern": "PUT /api/journal/photos/{id}/keepalive",
 		"access": "user"
 	},
 	{
 		"pattern": "PUT /api/journal/settings",
+		"access": "user"
+	},
+	{
+		"pattern": "PUT /api/journal/shared/{id}/corrections/{commentId}",
 		"access": "user"
 	},
 	{
@@ -881,6 +1809,14 @@
 	},
 	{
 		"pattern": "PUT /api/library/books/{id}/position",
+		"access": "user"
+	},
+	{
+		"pattern": "PUT /api/library/books/{id}/share",
+		"access": "user"
+	},
+	{
+		"pattern": "PUT /api/library/books/{id}/shared-highlights",
 		"access": "user"
 	},
 	{
@@ -897,6 +1833,30 @@
 	},
 	{
 		"pattern": "PUT /api/rows/{key}",
+		"access": "user"
+	},
+	{
+		"pattern": "PUT /api/shared-decks/{id}/comments/{commentId}",
+		"access": "user"
+	},
+	{
+		"pattern": "PUT /api/shared-decks/{id}/rating",
+		"access": "user"
+	},
+	{
+		"pattern": "PUT /api/shared-notes/{id}",
+		"access": "user"
+	},
+	{
+		"pattern": "PUT /api/shared-notes/{id}/vote",
+		"access": "user"
+	},
+	{
+		"pattern": "PUT /api/themes/own/{id}",
+		"access": "user"
+	},
+	{
+		"pattern": "PUT /api/translation/exercises/{id}/followups/marks",
 		"access": "user"
 	},
 	{

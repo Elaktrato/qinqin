@@ -1,0 +1,40 @@
+{
+ "version": 1,
+ "rule": "library-sharing/api",
+ "note": "The answers of the shared library routes (#322, README.md). Decoded by Go (server/internal/libraryshare/contract_test.go: the limits and the source; server/internal/api/contract_library_share_test.go: live answers have exactly the shapes of share, list and highlights) and by the web (apps/web/src/lib/api/libraryShare.test.ts). A member's copy is an ordinary library book (reader/library answers) with source \"shared\" and sourceId the original's id; the list never carries the owner's reading position.",
+ "linkedSource": "shared",
+ "limits": {"maxGroups": 20, "maxHighlights": 2000, "budgets": {"share": 50}},
+ "share": {
+  "route": "GET|PUT /api/library/books/{id}/share",
+  "put": {"groups": [{"id": 3, "highlights": false}]},
+  "answer": {"share": {"bookId": 41, "groups": [{"id": 3, "name": "Class 3B", "highlights": false}]}},
+  "none": {"share": null}
+ },
+ "list": {
+  "route": "GET /api/library/shared",
+  "answer": {
+   "withMe": [{"bookId": 41, "title": "西游记", "author": "吴承恩", "language": "zh", "chapterCount": 12, "attribution": "", "licenseNote": "",
+    "owner": {"userId": 9, "username": "tom"}, "mine": false,
+    "groups": [{"id": 3, "name": "Class 3B", "highlights": false, "admin": false}],
+    "copies": [{"id": 77, "workspaceId": 5}], "sharedAt": "2026-12-02T09:00:00Z"}],
+   "mine": [{"bookId": 52, "title": "我的文章", "author": "", "language": "zh", "chapterCount": 1, "attribution": "", "licenseNote": "",
+    "owner": {"userId": 4, "username": "ana"}, "mine": true,
+    "groups": [{"id": 3, "name": "Class 3B", "highlights": true, "admin": true}],
+    "copies": [], "sharedAt": "2026-12-02T10:00:00Z"}]
+  }
+ },
+ "open": {
+  "route": "POST /api/library/shared/{id}/open",
+  "body": {"workspace": 5},
+  "status": {"made": 201, "alreadyThere": 200},
+  "errors": {"notShared": 404, "wrongLanguage": 422}
+ },
+ "highlights": {
+  "route": "GET|PUT /api/library/books/{id}/shared-highlights",
+  "put": {"show": true},
+  "answer": {"enabled": true, "show": true, "highlights": [
+   {"author": {"userId": 9, "username": "tom"}, "chapter": 0, "paragraph": 2, "start": 0, "end": 3, "text": "花果山", "color": "green", "note": "a mountain"}
+  ]}
+ },
+ "groupRemoval": {"route": "DELETE /api/groups/{id}/shared-books/{bookId}", "status": 204}
+}

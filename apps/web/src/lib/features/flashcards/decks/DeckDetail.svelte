@@ -18,8 +18,11 @@
 		moveCards,
 		restoreCards,
 		skipKind,
-		unskipKind
+		suspendCards,
+		unskipKind,
+		unsuspendCards
 	} from '../commands/cards';
+	import { isSuspended } from '$lib/studycore/suspend';
 	import { CARD_KINDS, OPT_IN_KINDS, type StudyCardKind, GENERAL_DECK_ID } from '$lib/studycore/types';
 	import { glossLang, studyLang, wordReadingLang, readingLang } from '$lib/i18n/lang';
 	import { flashcardsHref } from '../route';
@@ -28,6 +31,7 @@
 		deckRows,
 		filterRows,
 		visibleCount,
+		wordSuspended,
 		type DeckRow,
 		type RowQuery
 	} from './deckRows';
@@ -40,11 +44,16 @@
 	import { deckSessionConfig, loadedSetup, sessionKinds } from './studyStart';
 	import { Button, Chip, Field, Select } from '$lib/ui';
 	import { useSession } from '$lib/context/context';
+	import PublishDeckDialog from '../shared/PublishDeckDialog.svelte';
 	const session = useSession();
 	import { useRomanisation } from '$lib/languages/useRomanisation';
 	const roman = useRomanisation();
 
 	let { deckId }: { deckId: string } = $props();
+
+	// Sharing (#142): a deck of the learner's own, when their groups allow publishing.
+	let publishing = $state(false);
+	const canPublish = $derived(deckId !== GENERAL_DECK_ID && session.permissions.can('publishDecks'));
 
 	const store = createDecksData(session);
 	const workspaceId = $derived(session.workspaces.current?.id ?? null);
@@ -61,7 +70,9 @@
 		tone: 'study.cardType.tone',
 		reverse: 'study.cardType.reverse',
 		cloze: 'study.cardType.cloze',
-		read: 'study.cardType.read'
+		read: 'study.cardType.read',
+		listening: 'study.cardType.listening',
+		dictation: 'study.cardType.dictation'
 	};
 
 	const data = $derived(store.data);
@@ -176,6 +187,8 @@
 		dropSiblingCards: withStudy(session.study, dropSiblingCards),
 		skipKind: withStudy(session.study, skipKind),
 		unskipKind: withStudy(session.study, unskipKind),
+		suspendCards: withStudy(session.study, suspendCards),
+		unsuspendCards: withStudy(session.study, unsuspendCards),
 		onchanged: () => store.load(untrack(() => workspaceId), true)
 	});
 	let controller = $state<CardActionsState>({ busy: false, error: '', undo: null });
@@ -230,6 +243,22 @@
 		const ws = shownWorkspace();
 		return ws === null ? Promise.resolve() : write(ws);
 	}
+
+	/** suspend or unsuspend the chosen words (#302); undoable from the toast like a move. */
+	async function setSuspended(suspend: boolean): Promise<void> {
+		const ws = shownWorkspace();
+		if (chosen.length === 0 || ws === null) return;
+		const ids = idsOf([...chosen]);
+		await (suspend ? actions.suspend(ws, ids) : actions.unsuspend(ws, ids));
+		selected = [];
+	}
+
+	const chosenRows = $derived(rows.filter((row) => chosen.includes(row.entryId)));
+	const anySuspended = $derived(chosenRows.some((row) => row.suspended > 0));
+	// A word suspends its vocab and companion cards; its Read the sentence cards are its own (#184).
+	const anyActive = $derived(
+		chosenRows.some((row) => [row.vocab, ...row.siblings].some((card) => card !== null && card.kind !== 'read' && !isSuspended(card)))
+	);
 
 	const targetName = $derived(moveTargets.find((d) => d.id === target)?.name ?? target);
 
@@ -345,10 +374,20 @@
 			{#if leftText !== null && !data?.ctx.vacationToday}
 				<p class="left">{leftText}</p>
 			{/if}
+			{#if numbers.suspended > 0}
+				<p class="left">{t('flashcards.deck.suspendedCount', { count: numbers.suspended })}</p>
+			{/if}
 			<div class="actions">
 				<Button variant="primary" onclick={study}>{t('flashcards.deck.study')}</Button>
 				<Button href={flashcardsHref({ view: 'settings', deckId })}>{t('flashcards.deck.settings')}</Button>
+				<Button href={`${flashcardsHref({ view: 'cards' })}?${new URLSearchParams({ deck: deckId })}`}>{t('flashcards.browse.linkDeck')}</Button>
+				{#if canPublish && workspaceId !== null}
+					<Button onclick={() => (publishing = true)}>{t('flashcards.publish.open')}</Button>
+				{/if}
 			</div>
+			{#if canPublish && workspaceId !== null}
+				<PublishDeckDialog bind:open={publishing} {workspaceId} {deckId} deckName={deck.name} />
+			{/if}
 		</section>
 
 		{#if rows.length === 0}
@@ -420,6 +459,12 @@
 				<Button disabled={chosen.length === 0 || target === '' || controller.busy} onclick={openMoveConfirm}>
 					{t('flashcards.deck.move')}
 				</Button>
+				<Button disabled={!anyActive || controller.busy} onclick={() => void setSuspended(true)}
+					>{t('entry.cards.suspend')}</Button
+				>
+				<Button disabled={!anySuspended || controller.busy} onclick={() => void setSuspended(false)}
+					>{t('entry.cards.unsuspend')}</Button
+				>
 				<Button
 					tone="danger"
 					disabled={chosen.length === 0 || controller.busy}
@@ -474,6 +519,7 @@
 							>
 							<span class="state">{WORD_STATES.find((s) => s.state === row.state)?.label}</span>
 							<span class="chips">
+								{#if wordSuspended(row)}<Chip>{t('entry.cards.suspended')}</Chip>{/if}
 								{#each chips(row) as chip (chip.kind)}
 									<span class="chip" class:off={chip.off}
 										><Chip

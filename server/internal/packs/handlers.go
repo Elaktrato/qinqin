@@ -16,6 +16,7 @@ import (
 	"qinqin/internal/images"
 	"qinqin/internal/lemmapack"
 	"qinqin/internal/levels"
+	"qinqin/internal/origins"
 	"qinqin/internal/pack"
 	"qinqin/internal/sentences"
 	"qinqin/internal/strokes"
@@ -79,6 +80,9 @@ var handlers = []handler{
 			line := fmt.Sprintf("%d entries, %d senses", r.Entries, r.Senses)
 			if r.Skipped > 0 || r.Unconverted > 0 {
 				line += fmt.Sprintf(" (skipped %d malformed lines, %d pinyin unconverted)", r.Skipped, r.Unconverted)
+			}
+			if pk.Format == pack.FormatGlossesJSON && r.Unknown > 0 {
+				line += fmt.Sprintf(" (%d words with no dictionary entry skipped)", r.Unknown)
 			}
 			if pk.Format == pack.FormatYomitan {
 				line += fmt.Sprintf(", %d pictures, %d frequency rows; skipped %d pitch and %d other meta rows", r.Media, r.FreqRows, r.Pitch, r.Meta)
@@ -268,6 +272,19 @@ var handlers = []handler{
 		},
 		uninstall: func(ctx context.Context, sqlDB *sql.DB, packID string, _ options) error {
 			return courses.Uninstall(ctx, sqlDB, packID)
+		},
+	},
+	{
+		typ: pack.TypeOrigins,
+		importPack: func(ctx context.Context, sqlDB *sql.DB, pk pack.Pack, _ options) (string, error) {
+			r, err := origins.Import(ctx, sqlDB, pk)
+			if err != nil {
+				return "", err
+			}
+			return fmt.Sprintf("%d character origins", r.Records), nil
+		},
+		uninstall: func(ctx context.Context, sqlDB *sql.DB, packID string, _ options) error {
+			return origins.Uninstall(ctx, sqlDB, packID)
 		},
 	},
 }

@@ -346,7 +346,7 @@ func TestRoundTripOnTheSameServer(t *testing.T) {
 		t.Fatalf("upload %d", code)
 	}
 	w.wait(t)
-	if c, eb := w.apply(t, w.alice, rt, map[string]any{"confirm": "alice", "password": "secret-pass-alice"}); c != 202 {
+	if c, eb := w.apply(t, w.alice, rt, map[string]any{"confirm": "alice", "password": "Secret-pass-1-alice"}); c != 202 {
 		t.Fatalf("apply %d %+v", c, eb)
 	}
 	w.wait(t)
@@ -394,7 +394,7 @@ func TestRestoreOntoAnotherServerWithShiftedEntryIds(t *testing.T) {
 	if v.Status != "ready" || v.Report.Unresolved.EntryCount != 0 {
 		t.Fatalf("status %s %+v", v.Status, v.Report)
 	}
-	if c, eb := b.apply(t, b.alice, rt, map[string]any{"confirm": "alice", "password": "secret-pass-alice"}); c != 202 {
+	if c, eb := b.apply(t, b.alice, rt, map[string]any{"confirm": "alice", "password": "Secret-pass-1-alice"}); c != 202 {
 		t.Fatalf("apply %d %+v", c, eb)
 	}
 	b.wait(t)

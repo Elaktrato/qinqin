@@ -12,6 +12,10 @@ import { NestedScan } from './nestedScan';
 import type { PopupStack } from './popupStack.svelte';
 import type { PopupFrame } from './popupStackCore';
 import { scanTarget } from './scanText';
+import { shortcutDef } from '$lib/shortcuts/registry';
+
+// The held key of `reader.scan` (#306, fixed: Shift).
+const SCAN_KEYS: readonly string[] = shortcutDef('reader.scan')?.keys ?? ['Shift'];
 
 const POPUP = '[data-lookup-popup]';
 
@@ -21,6 +25,7 @@ const POPUP = '[data-lookup-popup]';
  * handle sit around the popup content). The sheet's backdrop is the dialog
  * element itself: a tap there is outside.
  */
+
 export function inPopup(target: EventTarget | null): boolean {
 	if (!(target instanceof Element)) return false;
 	if (target.closest(POPUP) !== null) return true;
@@ -93,7 +98,7 @@ export class PopupPointer {
 	 * scan still debouncing (one already sent may complete).
 	 */
 	key = (e: KeyboardEvent): void => {
-		if (e.key !== 'Shift') return;
+		if (!SCAN_KEYS.includes(e.key)) return;
 		this.shiftHeld = e.type === 'keydown';
 		const at = this.#at;
 		if (e.type === 'keydown' && !e.repeat && at?.root.isConnected) this.#scanAt(at, true);

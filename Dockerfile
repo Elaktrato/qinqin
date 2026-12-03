@@ -1,8 +1,11 @@
-# syntax=docker/dockerfile:1
+# syntax=docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+
+# Every base image (and the frontend above) is pinned by digest, with its tag kept for reading (#327). Dependabot
+# proposes the new digests weekly (.github/dependabot.yml); scripts/workflows.test.mjs keeps them pinned.
 
 # Web: the SvelteKit SPA. adapter-static emits build/index.html plus hashed
 # assets; the Go builder embeds that directory into the binary.
-FROM node:26-alpine AS web
+FROM node:26-alpine@sha256:0b8e30cad39525bc7475b098af04fae90f37a981945a51bc129288087ec9129f AS web
 WORKDIR /src/apps/web
 COPY apps/web/package.json apps/web/package-lock.json ./
 RUN npm ci
@@ -19,7 +22,7 @@ RUN npm run build
 
 # Builder: Go >= 1.26 is required (modernc.org/sqlite floor). Pure Go, no CGO,
 # so the binary is static.
-FROM golang:1.26-alpine AS build
+FROM golang:1.26-alpine@sha256:ecb67f987aa1a57794c91d19ade7ae0209f2f0f5496aaef9e6ae85ddf92d02ab AS build
 WORKDIR /src
 COPY server/go.mod server/go.sum ./
 RUN go mod download
@@ -36,12 +39,23 @@ ARG BUILD_DATE=
 RUN CGO_ENABLED=0 go build -trimpath \
     -ldflags="-s -w -X 'main.version=${VERSION}' -X 'main.commit=${COMMIT}' -X 'main.buildDate=${BUILD_DATE}'" \
     -o /out/qinqin ./cmd/qinqin
+# Licence texts of every Go module linked into the binary: go-licenses copies each module's LICENSE, NOTICE and COPYING
+# files into /out/licenses/<module path>/, and the Go standard library's licence goes to /out/licenses/std/. The
+# runtime stage ships them under /usr/share/licenses/qinqin-go (LICENSING.md, "Dependencies"). The tool is
+# installed by exact version (the same as the security workflow's licence check) through the module proxy and checked
+# against the checksum database; it reads only the module cache `go mod download` filled above. The build fails when
+# a module's licence cannot be found or classified.
+ARG GO_LICENSES_VERSION=v2.0.1
+RUN GOBIN=/tmp/tools go install "github.com/google/go-licenses/v2@${GO_LICENSES_VERSION}" \
+    && CGO_ENABLED=0 /tmp/tools/go-licenses save ./cmd/qinqin --ignore qinqin --save_path /out/licenses \
+    && mkdir -p /out/licenses/std && cp "$(go env GOROOT)/LICENSE" /out/licenses/std/LICENSE \
+    && rm -rf /tmp/tools
 
 # Audio: the Kanji alive example-word pack (CC BY 4.0, about 69 MB), fetched
 # and built here rather than committed (see docs/sources.md, "Audio").
 # --build-arg WITH_AUDIO=0 skips the download; /out then stays empty, so the
 # runtime stage always has an /opt/qinqin/audio root for `qinqin seed`.
-FROM alpine:3.22 AS audio
+FROM alpine:3.22@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f AS audio
 ARG WITH_AUDIO=1
 # Optional overrides of the pins in scripts/fetch-audio-kanjialive.sh (empty =
 # the script's own value); a new upstream snapshot needs them, or a mirror.
@@ -64,7 +78,7 @@ RUN mkdir -p /out && if [ "$WITH_AUDIO" = "1" ]; then sh /src/scripts/fetch-audi
 # are kept. They are shipped as separate packs next to the binary, never compiled
 # into it or into the web build (docs/sources.md, "Pictures"). --build-arg
 # WITH_IMAGES=0 skips the download; /out then stays empty.
-FROM alpine:3.22 AS images
+FROM alpine:3.22@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f AS images
 ARG WITH_IMAGES=1
 RUN apk add --no-cache unzip nodejs ca-certificates
 COPY scripts/images-lib.mjs scripts/images-io.mjs scripts/prepare-images-pack.mjs /src/scripts/
@@ -79,15 +93,28 @@ RUN mkdir -p /out && if [ "$WITH_IMAGES" = "1" ]; then \
 # is shipped as a separate data pack next to the binary, never compiled into it or into
 # the web build (docs/sources.md, "Stroke-order data"). --build-arg WITH_KANJIVG=0 skips
 # the download; /out then stays empty.
-FROM alpine:3.22 AS kanjivg
+FROM alpine:3.22@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f AS kanjivg
 ARG WITH_KANJIVG=1
 RUN apk add --no-cache bash git nodejs ca-certificates
 COPY scripts/fetch-kanjivg-strokes.sh scripts/prepare-kanjivg-strokes.mjs /src/scripts/
 COPY plugins/data/UPSTREAM.sha256 /src/plugins/data/UPSTREAM.sha256
 RUN mkdir -p /out && if [ "$WITH_KANJIVG" = "1" ]; then bash /src/scripts/fetch-kanjivg-strokes.sh /out; fi
 
+# Vertical Japanese OCR (#152): Alpine packages no jpn_vert, so this stage
+# fetches it (3.0 MB, Apache-2.0) from tessdata at the tag Alpine builds its
+# other models from, pinned by commit and SHA-256 (scripts/fetch-tessdata-vert.sh).
+# It follows WITH_OCR: with WITH_OCR=0 nothing is downloaded and /out stays empty.
+FROM alpine:3.22@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f AS tessdata
+ARG WITH_OCR=1
+RUN apk add --no-cache curl ca-certificates
+COPY scripts/fetch-tessdata-vert.sh /src/scripts/
+RUN mkdir -p /out && if [ "$WITH_OCR" = "1" ]; then sh /src/scripts/fetch-tessdata-vert.sh /out; fi
+
 # Runtime: alpine, not scratch — the compose healthcheck needs busybox wget.
-FROM alpine:3.22
+FROM alpine:3.22@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f
+# The runtime takes the Alpine security fixes released since the pinned base digest was built (#327); the
+# digest itself moves through Dependabot.
+RUN apk upgrade --no-cache
 # Offline OCR for the journal's photo import: Tesseract 5 and the models for
 # Chinese (simplified and traditional), Japanese and English. The tesseract
 # package does not pull `eng`, so it is listed for Latin-script workspaces.
@@ -95,15 +122,29 @@ FROM alpine:3.22
 # BSD-2-Clause); they are credited on the Sources page through the journal
 # plugin. Unpinned on purpose: apk pins break whenever the repository moves on.
 # The server also runs without them, offline reading is then unavailable.
-# They add about 193 MB; build with --build-arg WITH_OCR=0 to leave them out.
+# The vertical Japanese model jpn_vert comes from the tessdata stage and goes
+# into the directory tesseract reads its models from (the build fails unless
+# tesseract then lists it); its licence goes to /usr/share/licenses.
+# They add about 196 MB; build with --build-arg WITH_OCR=0 to leave them out.
+# The stage's files are bind-mounted (BuildKit), so no layer keeps a second copy.
 ARG WITH_OCR=1
-RUN if [ "$WITH_OCR" = "1" ]; then apk add --no-cache tesseract-ocr tesseract-ocr-data-eng tesseract-ocr-data-chi_sim tesseract-ocr-data-chi_tra tesseract-ocr-data-jpn; fi
+RUN --mount=type=bind,from=tessdata,source=/out,target=/tmp/tessdata-vert \
+    if [ "$WITH_OCR" = "1" ]; then \
+      apk add --no-cache tesseract-ocr tesseract-ocr-data-eng tesseract-ocr-data-chi_sim tesseract-ocr-data-chi_tra tesseract-ocr-data-jpn \
+      && dir=$(tesseract --list-langs 2>&1 | sed -n 's/^List of available languages in "\(.*\)".*/\1/p') \
+      && [ -n "$dir" ] && [ -d "$dir" ] \
+      && cp /tmp/tessdata-vert/jpn_vert.traineddata "$dir/" \
+      && mkdir -p /usr/share/licenses/tessdata-jpn_vert && cp /tmp/tessdata-vert/LICENSE /usr/share/licenses/tessdata-jpn_vert/ \
+      && tesseract --list-langs 2>&1 | grep -qx jpn_vert; \
+    fi
 COPY --from=build /out/qinqin /usr/local/bin/qinqin
+COPY --from=build /out/licenses /usr/share/licenses/qinqin-go
 # The bundled seed packs (CC-CEDICT, Unihan, JMdict, KANJIDIC2, the Jiten
 # frequency list, the HSK 3.0 character and word level lists, the
 # approximate JLPT kanji level list, the KanjiVG component index
 # (kanjivg-components, CC BY-SA 3.0, about 190 KB), the Chinese and
 # Japanese grammar packs zh-grammar and ja-grammar, the Chinese and Japanese courses zh-course and ja-course,
+# the Latin reading fonts atkinson-hyperlegible and opendyslexic (about 540 KB; serve installs them when absent),
 # and the demo pack es-demo), so a fresh stack installs them
 # offline: the first `serve` seeds everything but the demo
 # (QINQIN_AUTO_SEED=0 turns that off); the demo, and a refresh after an image update, come from

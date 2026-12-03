@@ -1,0 +1,23 @@
+{
+ "version": 1,
+ "rule": "safety/interact",
+ "note": "safety.CanInteract (#329), replayed by server/internal/safety/contract_test.go against a store. The world: root is a server admin; class (ann its group admin, ben and cat members); club (dan and eve members, no group admin); zoe is disabled. Each case sets up blocks (from, to) and the users whose groups deny directContact (the reserved #319 key, applied once #236 ships it), then asks whether a may interact with b. A refusal is answered 404 by the API, like an unknown id.",
+ "cases": [
+  {"name": "no block", "a": "ben", "b": "cat", "want": true},
+  {"name": "oneself", "a": "ben", "b": "ben", "want": true},
+  {"name": "the blocker", "blocks": [["ann", "ben"]], "a": "ann", "b": "ben", "want": false},
+  {"name": "the blocked person: a block works both ways", "blocks": [["ann", "ben"]], "a": "ben", "b": "ann", "want": false},
+  {"name": "others are untouched by a block", "blocks": [["ann", "ben"]], "a": "cat", "b": "ann", "want": true},
+  {"name": "a disabled account", "a": "dan", "b": "zoe", "want": false},
+  {"name": "a disabled account, the other way", "a": "zoe", "b": "dan", "want": false},
+  {"name": "an unknown account", "a": "ben", "b": "nobody", "want": false},
+  {"name": "contact denied: a classmate", "noContact": ["ben"], "a": "ben", "b": "cat", "want": false},
+  {"name": "contact denied: reached by a classmate", "noContact": ["ben"], "a": "cat", "b": "ben", "want": false},
+  {"name": "contact denied: his group admin", "noContact": ["ben"], "a": "ben", "b": "ann", "want": true},
+  {"name": "contact denied: from his group admin", "noContact": ["ben"], "a": "ann", "b": "ben", "want": true},
+  {"name": "contact denied: a server admin", "noContact": ["ben"], "a": "ben", "b": "root", "want": true},
+  {"name": "contact denied: a group without a group admin", "noContact": ["dan"], "a": "dan", "b": "eve", "want": false},
+  {"name": "contact denied, but blocked: the block wins", "noContact": ["ben"], "blocks": [["ben", "ann"]], "a": "ann", "b": "ben", "want": false},
+  {"name": "people without the rule", "noContact": ["ben"], "a": "cat", "b": "dan", "want": true}
+ ]
+}

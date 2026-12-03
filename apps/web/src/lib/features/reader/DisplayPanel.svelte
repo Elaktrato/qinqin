@@ -4,6 +4,7 @@
 	import { RUBY_SCALES, THRESHOLD_MAX, THRESHOLD_MIN } from './displaySettings';
 	import type { ReaderFont } from './displaySettings';
 	import type { Variant } from './variants';
+	import type { WritingMode } from './vertical';
 	import type { HanziFont } from '$lib/theme/appearance';
 	import Select from '$lib/ui/Select.svelte';
 	import { useApp, useSession } from '$lib/context/context';
@@ -29,6 +30,7 @@
 		onchange,
 		ontoggleAll,
 		script,
+		writing,
 		error,
 		notice
 	}: {
@@ -39,6 +41,8 @@
 		onchange: (change: Partial<ReaderDisplay>) => void;
 		ontoggleAll: () => void;
 		script?: { value: Variant; error?: string; onchange: (value: Variant) => void };
+		/** Japanese books (#150): the writing direction, remembered per book; `declared`: the book is set vertically. */
+		writing?: { mode: WritingMode; declared: boolean; onchange: (mode: WritingMode) => void };
 		/** A failed display save, shown here because the page alert sits behind the phone sheet. */
 		error?: string;
 		/** A status (the readings failed), likewise unreachable behind the sheet. */
@@ -188,6 +192,26 @@
 				</label>
 			{/each}
 		</fieldset>
+
+		{#if writing}
+			<fieldset>
+				<legend>{t('reader.display.writing')}</legend>
+				{#each [{ value: 'horizontal', label: t('reader.display.horizontal') }, { value: 'vertical', label: t('reader.display.vertical') }] as w (w.value)}
+					<label class="row">
+						<input
+							type="radio"
+							name="{id}-writing"
+							value={w.value}
+							checked={writing.mode === w.value}
+							aria-describedby={writing.declared ? `${id}-writing-hint` : undefined}
+							onchange={() => writing.onchange(w.value as WritingMode)}
+						/>
+						{w.label}
+					</label>
+				{/each}
+				{#if writing.declared}<p id="{id}-writing-hint" class="hint">{t('reader.display.declaredVertical')}</p>{/if}
+			</fieldset>
+		{/if}
 
 		<!-- Saved sentences (#279): off by default; the popup's Save this sentence works either way. -->
 		<div class="save-sentences">

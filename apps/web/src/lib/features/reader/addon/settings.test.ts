@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { DEFAULT_SETTINGS, normalizeServer, readSettings, triggerHeld, TRIGGER_KEYS } from './settings';
+import { DEFAULT_SETTINGS, lookupsActive, normalizeServer, pageSettingsOf, readEnabled, readSettings, triggerHeld, TRIGGER_KEYS } from './settings';
 
 describe('normalizeServer', () => {
 	it.each([
@@ -62,5 +62,23 @@ describe('triggerHeld', () => {
 	});
 	it('lists the keys the options page offers', () => {
 		expect([...TRIGGER_KEYS]).toEqual(['shift', 'alt', 'ctrl', 'none']);
+	});
+});
+
+describe('the on/off switch (#372)', () => {
+	it('is on unless false is stored: nothing stored, or junk, is on', () => {
+		expect(readEnabled(undefined)).toBe(true);
+		expect(readEnabled(true)).toBe(true);
+		expect(readEnabled(false)).toBe(false);
+		expect(readEnabled('false')).toBe(true);
+		expect(readEnabled(0)).toBe(true);
+	});
+	it('the page settings carry it, and lookups run only when set up and on', () => {
+		const s = readSettings({ server: 'https://a.example', token: 'qq_pat_x', workspaceId: 3, trigger: 'alt' });
+		expect(pageSettingsOf(s, false)).toEqual({ configured: true, enabled: false, trigger: 'alt' });
+		expect(pageSettingsOf(s, true)).toEqual({ configured: true, enabled: true, trigger: 'alt' });
+		expect(lookupsActive({ configured: true, enabled: true, trigger: 'shift' })).toBe(true);
+		expect(lookupsActive({ configured: true, enabled: false, trigger: 'shift' })).toBe(false);
+		expect(lookupsActive({ configured: false, enabled: true, trigger: 'shift' })).toBe(false);
 	});
 });

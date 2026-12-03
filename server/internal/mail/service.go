@@ -11,6 +11,7 @@ import (
 	"time"
 
 	"qinqin/internal/i18n"
+	"qinqin/internal/metrics"
 	"qinqin/internal/netguard"
 	"qinqin/internal/secretbox"
 )
@@ -76,7 +77,7 @@ const (
 )
 
 // sentAt is one send for the hourly cap; anon marks mails an unauthenticated
-// request can trigger (reset links, sign-in codes).
+// request can trigger (reset links, sign-in codes, the sign-ups waiting notice).
 type sentAt struct {
 	t    time.Time
 	anon bool
@@ -128,6 +129,25 @@ func (s *Service) Enqueue(j Job) bool {
 	}
 }
 
+// EnqueueWait hands j to the worker, waiting for room in the queue until ctx
+// ends (false then). For background senders only (#316's bulk notices),
+// never a request.
+func (s *Service) EnqueueWait(ctx context.Context, j Job) bool {
+	if s == nil {
+		return false
+	}
+	if len(j.AcceptLanguage) > i18n.MaxAcceptLanguage {
+		j.AcceptLanguage = j.AcceptLanguage[:i18n.MaxAcceptLanguage]
+	}
+	select {
+	case s.q().ch <- j:
+		return true
+	case <-ctx.Done():
+		s.logf("mail: dropped kind=%s user=%d reason=shutdown", j.Kind, j.UserID)
+		return false
+	}
+}
+
 // language resolves a job's language on the worker, so the request that
 // queued it does the same work for a known and an unknown account. A failed
 // read counts as no setting.
@@ -147,7 +167,9 @@ func (s *Service) accountSetting(ctx context.Context, userID int64) string {
 	return setting
 }
 
-func anonymousKind(k Kind) bool { return k == KindReset || k == KindLoginCode }
+func anonymousKind(k Kind) bool {
+	return k == KindReset || k == KindLoginCode || k == KindRegistrationWaiting
+}
 
 // underCap reports whether another mail may go out within the global hourly
 // cap, and records it. Mails an anonymous request can trigger may use only
@@ -207,11 +229,13 @@ func (s *Service) Run(ctx context.Context) {
 func (s *Service) deliver(ctx context.Context, j Job) {
 	if !s.underCap(j.Kind) {
 		s.logf("mail: dropped kind=%s user=%d reason=hourly_cap", j.Kind, j.UserID)
+		metrics.MailDelivered("dropped")
 		return
 	}
 	t, cfg, err := s.Store.Stored(ctx)
 	if err != nil || cfg == nil {
 		s.logf("mail: failed kind=%s user=%d category=unconfigured", j.Kind, j.UserID)
+		metrics.MailDelivered("failed")
 		return
 	}
 	data := j.Data
@@ -231,12 +255,14 @@ func (s *Service) deliver(ctx context.Context, j Job) {
 	msg, err := Render(j.Kind, s.language(ctx, j), data)
 	if err != nil {
 		s.logf("mail: failed kind=%s user=%d category=template", j.Kind, j.UserID)
+		metrics.MailDelivered("failed")
 		return
 	}
 	msg.To = j.To
 	raw, err := Compose(Sender{Address: cfg.FromAddress, Name: cfg.FromName}, msg, s.clock(), rand.Reader)
 	if err != nil {
 		s.logf("mail: failed kind=%s user=%d category=compose", j.Kind, j.UserID)
+		metrics.MailDelivered("failed")
 		return
 	}
 	if err := s.tune(t).Send(ctx, cfg.FromAddress, j.To, raw); err != nil {
@@ -246,7 +272,9 @@ func (s *Service) deliver(ctx context.Context, j Job) {
 			cat = se.Category
 		}
 		s.logf("mail: failed kind=%s user=%d category=%s", j.Kind, j.UserID, cat)
+		metrics.MailDelivered("failed")
 		return
 	}
 	s.logf("mail: sent kind=%s user=%d", j.Kind, j.UserID)
+	metrics.MailDelivered("sent")
 }

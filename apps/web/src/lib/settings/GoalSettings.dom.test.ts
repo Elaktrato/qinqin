@@ -4,7 +4,8 @@ import { studyDay as studyDayOf } from '$lib/time/studyDay';
 /** One rule object, as the session's StudyDays caches it. */
 const SHARED_DAY = studyDayOf([]);
 import { testContext, type TestContext } from '$lib/testing/context';
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/svelte';
+import { tick } from 'svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('$lib/studycore/data', async (importOriginal) => ({
@@ -71,7 +72,7 @@ beforeEach(() => vi.clearAllMocks());
 afterEach(() => cleanup());
 
 async function form() {
-	await screen.findByRole('heading', { name: 'Daily goal' });
+	await screen.findByRole('heading', { name: 'Daily goals' });
 	await waitFor(() => expect((screen.getByLabelText('Count') as HTMLSelectElement).disabled).toBe(false));
 	return {
 		metric: screen.getByLabelText('Count') as HTMLSelectElement,
@@ -222,6 +223,8 @@ describe('GoalSettings', () => {
 			'Counter readings',
 			'Counters',
 			'Course lessons',
+			// Review ahead and cram answers (#303).
+			'Flashcard practice',
 			'Grammar lessons',
 			'Journal entries',
 			'Look-alike characters',
@@ -229,7 +232,9 @@ describe('GoalSettings', () => {
 			'Reading',
 			'Script practice',
 			// The registered drills (#180).
-			'Tone pairs'
+			'Tone pairs',
+			// Translation exercises (#307).
+			'Translation'
 		]);
 		expect(screen.getByText(/Could not load the activity list/)).toBeTruthy();
 		vi.mocked(fetchActivity).mockResolvedValue({ from: today, to: today, timeZone: 'UTC', sources: SOURCES, cells: [] });
@@ -247,5 +252,120 @@ describe('GoalSettings', () => {
 		vi.mocked(getStudyData).mockResolvedValue({ decks: [], cards: [], goals: goal('activity:review', 9) });
 		await fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
 		await waitFor(() => expect((screen.getByLabelText('Target') as HTMLInputElement).value).toBe('9'));
+	});
+});
+
+describe('GoalSettings: the other goals (#162)', () => {
+	const multi = (others: { id: string; metric: string; target: number }[]) => ({
+		...goal('activity:review', 50),
+		others: others.map(({ id, metric, target }) => ({ id, history: [{ from: '2026-01-01', metric, target }] }))
+	});
+
+	async function ready() {
+		await screen.findByRole('heading', { name: 'More goals' });
+		await waitFor(() => expect((screen.getAllByLabelText('Count')[0] as HTMLSelectElement).disabled).toBe(false));
+	}
+
+	it('offers Add a goal once there is a main goal, and adds one from its own form', async () => {
+		setup({ goals: goal('activity:review', 50) });
+		await ready();
+		expect(screen.getByRole('heading', { name: 'Main goal' })).toBeTruthy();
+		await fireEvent.click(screen.getByRole('button', { name: 'Add a goal' }));
+		const added = screen.getByRole('form', { name: 'New goal' });
+		const metric = within(added).getByLabelText('Count') as HTMLSelectElement;
+		await waitFor(() => expect(document.activeElement).toBe(metric));
+		// The main goal's metric is not offered again.
+		expect([...metric.options].map((o) => o.value)).toEqual(['', 'flashcards:new', 'flashcards:studyTime', 'activity:read']);
+		await fireEvent.change(metric, { target: { value: 'activity:read' } });
+		await fireEvent.input(within(added).getByLabelText('Target'), { target: { value: '20' } });
+		await fireEvent.click(within(added).getByRole('button', { name: 'Save goal' }));
+		await waitFor(() => expect(saveGoals).toHaveBeenCalledTimes(1));
+		const row = vi.mocked(saveGoals).mock.calls[0][2];
+		expect(row.history).toEqual(goal('activity:review', 50).history);
+		expect(row.others).toEqual([
+			{ id: expect.stringMatching(/^[0-9a-z]{8}$/), history: [{ from: today, metric: 'activity:read', target: 20 }] }
+		]);
+	});
+
+	it('Cancel closes the new form and gives the focus back to Add a goal', async () => {
+		setup({ goals: goal('activity:review', 50) });
+		await ready();
+		await fireEvent.click(screen.getByRole('button', { name: 'Add a goal' }));
+		await fireEvent.click(within(screen.getByRole('form', { name: 'New goal' })).getByRole('button', { name: 'Cancel' }));
+		await waitFor(() => expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Add a goal' })));
+		expect(screen.queryByRole('form', { name: 'New goal' })).toBeNull();
+	});
+
+	it('edits, removes and promotes one other goal without touching the rest', async () => {
+		setup({ goals: multi([{ id: 'b', metric: 'flashcards:new', target: 10 }]) });
+		await ready();
+		const other = screen.getByRole('form', { name: 'Goal: 10 new cards' });
+		await fireEvent.click(within(other).getByRole('button', { name: 'Make main goal' }));
+		await waitFor(() => expect(saveGoals).toHaveBeenCalledTimes(1));
+		const swapped = vi.mocked(saveGoals).mock.calls[0][2];
+		expect(swapped.history.at(-1)).toEqual({ from: today, metric: 'flashcards:new', target: 10 });
+		expect((swapped.others as { history: unknown[] }[])[0].history.at(-1)).toEqual({ from: today, metric: 'activity:review', target: 50 });
+
+		await fireEvent.click(within(screen.getByRole('form', { name: 'Goal: 10 new cards' })).getByRole('button', { name: 'Remove goal' }));
+		await waitFor(() => expect(saveGoals).toHaveBeenCalledTimes(2));
+		const removed = vi.mocked(saveGoals).mock.calls[1][2];
+		expect(removed.history).toEqual(goal('activity:review', 50).history);
+		expect((removed.others as { history: unknown[] }[])[0].history.at(-1)).toEqual({ from: today, metric: null, target: null });
+	});
+
+	it('removing the main goal promotes the first other goal and says so', async () => {
+		setup({ goals: multi([{ id: 'b', metric: 'flashcards:new', target: 10 }]) });
+		await ready();
+		await fireEvent.click(within(screen.getByRole('form', { name: 'Main goal of this workspace' })).getByRole('button', { name: 'Remove goal' }));
+		await waitFor(() => expect(saveGoals).toHaveBeenCalledTimes(1));
+		expect(await screen.findByText('Main goal removed. New main goal: 10 new cards.')).toBeTruthy();
+	});
+
+	it('follows the goals row when a later round brings it, not a change of another workspace', async () => {
+		// A row written in the second of the load arrives only with the next pull round (docs/contracts/sync), or
+		// another tab or device writes it later: the open section must show it then.
+		setup();
+		const { metric } = await form();
+		expect(metric.value).toBe('');
+		expect(screen.queryByRole('heading', { name: 'More goals' })).toBeNull();
+		const calls = vi.mocked(getStudyData).mock.calls.length;
+		vi.mocked(getStudyData).mockResolvedValue({
+			decks: [],
+			cards: [],
+			goals: multi([{ id: 'b', metric: 'flashcards:new', target: 10 }])
+		});
+		ctx.session.study.cache.markStale(2);
+		await tick();
+		expect(vi.mocked(getStudyData).mock.calls.length).toBe(calls);
+		ctx.session.study.cache.markStale(1);
+		expect(await screen.findByRole('form', { name: 'Goal: 10 new cards' })).toBeTruthy();
+		await waitFor(() => expect((screen.getAllByLabelText('Count')[0] as HTMLSelectElement).value).toBe('activity:review'));
+	});
+
+	it('keeps what is typed in the main form when the row arrives', async () => {
+		setup({ goals: goal('activity:review', 50) });
+		const { target } = await form();
+		await fireEvent.input(target, { target: { value: '70' } });
+		vi.mocked(getStudyData).mockResolvedValue({ decks: [], cards: [], goals: multi([{ id: 'b', metric: 'flashcards:new', target: 10 }]) });
+		ctx.session.study.cache.markStale(1);
+		expect(await screen.findByRole('form', { name: 'Goal: 10 new cards' })).toBeTruthy();
+		expect((screen.getAllByLabelText('Target')[0] as HTMLInputElement).value).toBe('70');
+	});
+
+	it('at five goals Add a goal gives way to the limit', async () => {
+		setup({
+			goals: multi([
+				{ id: 'b', metric: 'flashcards:new', target: 10 },
+				{ id: 'c', metric: 'flashcards:studyTime', target: 10 },
+				{ id: 'd', metric: 'activity:read', target: 10 },
+				{ id: 'e', metric: 'activity:journal', target: 1 }
+			])
+		});
+		await ready();
+		expect(screen.getAllByRole('form')).toHaveLength(5);
+		expect(screen.getByText('You have 5 goals, the most a workspace can have.')).toBeTruthy();
+		expect(screen.queryByRole('button', { name: 'Add a goal' })).toBeNull();
+		// Still one primary action on the section.
+		expect(primaryActions(document.body)).toHaveLength(1);
 	});
 });

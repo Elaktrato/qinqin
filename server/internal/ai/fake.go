@@ -34,6 +34,8 @@ import (
 //   - FollowUp (followup.go): "A fake answer in <explanation language> about
 //     <quote>."; [[fake:fine]] judges the original fine, [[fake:empty]]
 //     answers an empty one, [[fake:401]] a rejected key, [[fake:busy]] busy.
+//   - ReviewTranslation and TranslationPrompts (translation.go, #307): Review's
+//     corrections of the answer and two translations; five fixed prompts.
 type Fake struct{}
 
 func (Fake) Validate(_ context.Context, c Credentials) error {

@@ -96,9 +96,9 @@ func TestStudyEligibility(t *testing.T) {
 		t.Fatalf("alice: status %d", status)
 	}
 	want := map[string]string{
-		key(taberu):  "sentence,writing,reverse,cloze",
-		key(mizu):    "sentence,reverse,cloze",
-		key(watashi): "reverse",
+		key(taberu):  "sentence,writing,reverse,cloze,listening,dictation",
+		key(mizu):    "sentence,reverse,cloze,listening,dictation",
+		key(watashi): "reverse,listening,dictation",
 		"999999":     "",
 	}
 	if len(got) != len(want) {
@@ -112,8 +112,8 @@ func TestStudyEligibility(t *testing.T) {
 	}
 
 	_, got = eligibilityOf(t, ts.URL, bob, mizu)
-	if strings.Join(got[key(mizu)], ",") != "reverse" {
-		t.Errorf("bob: 水 = %v, want [reverse]: another user's sentence never counts", got[key(mizu)])
+	if strings.Join(got[key(mizu)], ",") != "reverse,listening,dictation" {
+		t.Errorf("bob: 水 = %v, want [reverse listening dictation]: another user's sentence never counts", got[key(mizu)])
 	}
 
 	if status, _ := eligibilityOf(t, ts.URL, "", mizu); status != http.StatusUnauthorized {

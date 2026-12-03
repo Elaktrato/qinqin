@@ -21,6 +21,9 @@ export interface CardActionsDeps {
 	dropSiblingCards(workspaceId: number, ids: readonly string[]): Promise<StudyCard[]>;
 	skipKind(workspaceId: number, entryId: number, kind: StudyCardKind): Promise<StudyCard[]>;
 	unskipKind(workspaceId: number, entryId: number, kind: StudyCardKind): Promise<StudyCard[]>;
+	/** Suspends or unsuspends words (#302: the vocab ids and their companions). */
+	suspendCards(workspaceId: number, ids: readonly string[], opts: { word: true }): Promise<StudyCard[]>;
+	unsuspendCards(workspaceId: number, ids: readonly string[], opts: { word: true }): Promise<StudyCard[]>;
 	/** Called after every action, failed ones included: show the stored state. */
 	onchanged: () => void | Promise<void>;
 	setTimer?: typeof setTimeout;
@@ -48,7 +51,9 @@ const KIND_LABEL: Partial<Record<StudyCardKind, MessageKey>> = {
 	tone: 'study.cardType.tone',
 	reverse: 'study.cardType.reverse',
 	cloze: 'study.cardType.cloze',
-	read: 'study.cardType.read'
+	read: 'study.cardType.read',
+	listening: 'study.cardType.listening',
+	dictation: 'study.cardType.dictation'
 };
 
 function label(kind: StudyCardKind): string {
@@ -68,6 +73,9 @@ export interface CardActions {
 	dropKind(workspaceId: number, ids: string[]): Promise<void>;
 	skip(workspaceId: number, entryId: number, kind: StudyCardKind): Promise<void>;
 	unskip(workspaceId: number, entryId: number, kind: StudyCardKind): Promise<void>;
+	/** Suspends the words with these vocab ids (#302); undoable like a move. */
+	suspend(workspaceId: number, ids: string[]): Promise<void>;
+	unsuspend(workspaceId: number, ids: string[]): Promise<void>;
 	undo(): Promise<void>;
 	state: { subscribe(fn: (s: CardActionsState) => void): () => void };
 	pauseTimer(): void;
@@ -198,6 +206,24 @@ export function createCardActions(deps: CardActionsDeps): CardActions {
 					() => deps.unskipKind(workspaceId, entryId, kind),
 					t('study.actions.kindOn', { kind: label(kind) }),
 					false
+				)
+			),
+		suspend: (workspaceId, ids) =>
+			run(() =>
+				changing(
+					workspaceId,
+					() => deps.suspendCards(workspaceId, ids, { word: true }),
+					t('study.actions.suspended', { count: ids.length }),
+					true
+				)
+			),
+		unsuspend: (workspaceId, ids) =>
+			run(() =>
+				changing(
+					workspaceId,
+					() => deps.unsuspendCards(workspaceId, ids, { word: true }),
+					t('study.actions.unsuspended', { count: ids.length }),
+					true
 				)
 			),
 		undo: async () => {

@@ -25,16 +25,35 @@ export function revokeSessions(scope: 'others' | 'all'): Promise<{ revoked: numb
 	return api('/api/account/sessions/revoke', { method: 'POST', body: { scope } });
 }
 
+/** The password policy a form shows before submit (#316, docs/contracts/auth/password-policy.json). */
+export interface PasswordPolicy {
+	minLength: number;
+	maxLength: number;
+	digit: boolean;
+	upper: boolean;
+	lower: boolean;
+	special: boolean;
+	notUsername: boolean;
+	notCommon: boolean;
+}
+
 export interface AuthOptions {
-	registration: 'closed' | 'invite' | 'open';
+	/** approval (#321): the form is open, the account waits for an administrator. */
+	registration: 'closed' | 'invite' | 'approval' | 'open';
 	emailPolicy: 'off' | 'optional' | 'required';
 	passwordReset: boolean;
 	emailCodeLogin: boolean;
 	passwordMinLength: number;
+	/** #316; missing from an older server. */
+	passwordPolicy?: PasswordPolicy;
 	/** False when the server has no usable QINQIN_SECRET: authenticator apps cannot be set up. */
 	totpAvailable?: boolean;
 	/** Effective: two-step sign-in is required of everyone (false while mail is not set up). */
 	mfaEnforced?: boolean;
+	/** The server has a public HTTPS address to bind passkeys to (#156). */
+	passkeys?: boolean;
+	/** The enabled sign-in providers (#337), empty without QINQIN_PUBLIC_URL. */
+	providers?: { slug: string; name: string }[];
 }
 
 /** The public instance switches the sign-in pages need before anyone is signed in. */
@@ -63,8 +82,11 @@ export interface PutEmailResult {
 
 /** An enrolment session sends no password (the server skips it there). */
 /** `code`: the authenticator or recovery code, for accounts that have an authenticator. */
-export function putEmail(email: string | null, currentPassword?: string, code?: string): Promise<PutEmailResult> {
-	return api('/api/account/email', { method: 'PUT', body: { email, ...(currentPassword ? { currentPassword } : {}), ...(code ? { code } : {}) } });
+export function putEmail(email: string | null, currentPassword?: string, code?: string, passkeyConfirmation?: string): Promise<PutEmailResult> {
+	return api('/api/account/email', {
+		method: 'PUT',
+		body: { email, ...(currentPassword ? { currentPassword } : {}), ...(code ? { code } : {}), ...(passkeyConfirmation ? { passkeyConfirmation } : {}) }
+	});
 }
 
 export interface SelfDeletionPreview {
@@ -78,6 +100,8 @@ export interface SelfDeletionPreview {
 	journalEntries?: number;
 	/** Open conversations of the partner (#185). */
 	journalConversations?: number;
+	/** Translation exercises (#307). */
+	translationExercises?: number;
 	journalPhotos: number;
 	aiKeys: number;
 	sessions: number;
@@ -91,12 +115,33 @@ export interface SelfDeletionPreview {
 	accessTokens?: number;
 	/** 1 when the account has a profile picture (#189). */
 	avatar?: number;
+	/** Clips of AI voices (#301). */
+	aiAudio?: number;
+	/** Indexed pieces of the own-content search (#308). */
+	searchIndex?: number;
+	/** Your themes (#311). */
+	ownThemes?: number;
+	/** People you blocked (#329). */
+	blocks?: number;
+	/** Moderators' warnings to you (#329). */
+	warnings?: number;
+	/** Your friends (#236). */
+	friends?: number;
+	/** Your shared journal entries (#59). */
+	journalShares?: number;
+	/** Your books shared with groups (#322). */
+	libraryShares?: number;
+	/** Your shared mnemonics and notes (#332). */
+	sharedNotes?: number;
+	/** Your waiting and rejected dictionary correction suggestions (#333). */
+	corrections?: number;
 }
 
 export function accountDeletionPreview(): Promise<SelfDeletionPreview> {
 	return api('/api/account/deletion-preview');
 }
 
-export function deleteAccount(password: string, confirm: string, code?: string): Promise<void> {
-	return api('/api/account', { method: 'DELETE', body: { password, confirm, ...(code ? { code } : {}) } });
+export function deleteAccount(password: string, confirm: string, code?: string, passkeyConfirmation?: string): Promise<void> {
+	const body = passkeyConfirmation ? { confirm, passkeyConfirmation } : { password, confirm, ...(code ? { code } : {}) };
+	return api('/api/account', { method: 'DELETE', body });
 }

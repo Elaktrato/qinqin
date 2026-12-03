@@ -78,6 +78,8 @@ func DrillRules(ids []string) []Rule {
 
 var coreRules = []Rule{
 	{Type: "review", Feature: "flashcards"},
+	// A review-ahead or cram answer (#303, docs/contracts/study/practice.json): a cell of its own, never a review.
+	{Type: "practice", Feature: "flashcards"},
 	{Type: "read", Feature: "reader", Measure: &Measure{Field: "seconds", Min: 30, Max: 7200}, PointsPer: 300},
 	{Type: "journal", Feature: "journal", DistinctBy: "entryId"},
 	{Type: "script", Feature: "scripts"},

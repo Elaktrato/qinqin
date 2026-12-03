@@ -149,12 +149,19 @@ export function isEligible(
 			return entry.kind === 'word' && (entry.senses?.length ?? 0) > 0;
 		case 'cloze':
 			return ctx.hasCloze === true;
+		case 'listening':
+			// Graded on the meaning (#135): a word with a gloss, as for reverse. The sound is checked when shown.
+			return entry.kind === 'word' && (entry.senses?.length ?? 0) > 0;
+		case 'dictation':
+			// The front shows the meaning to tell homophones apart (#229): a word with a gloss. The sound is checked when shown.
+			return entry.kind === 'word' && (entry.senses?.length ?? 0) > 0;
 		default:
 			return false;
 	}
 }
 
-function fromCard(card: StudyCard): FlowItem {
+/** fromCard: the queue item of a stored card. */
+export function fromCard(card: StudyCard): FlowItem {
 	const item: FlowItem = {
 		cardId: card.id,
 		kind: card.kind,
@@ -520,7 +527,9 @@ export function sessionCounts(
 		tone: 0,
 		reverse: 0,
 		cloze: 0,
-		read: 0
+		read: 0,
+		listening: 0,
+		dictation: 0
 	};
 	let due = 0;
 	for (const item of items) {
@@ -555,7 +564,7 @@ export function tierForCard(
 
 /** Whether Space/Enter outside a field reveals the answer of this kind of card. */
 export function revealsOnKey(kind: StudyCardKind): boolean {
-	return kind === 'vocab' || kind === 'reverse' || kind === 'read';
+	return kind === 'vocab' || kind === 'reverse' || kind === 'read' || kind === 'listening' || kind === 'dictation';
 }
 
 /**

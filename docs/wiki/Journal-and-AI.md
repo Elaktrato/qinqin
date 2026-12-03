@@ -11,6 +11,7 @@ The AI features (a review with corrections in the margin, topic ideas, a [conver
 On a wide screen the journal is three columns: your entries on the left (date, title, a small dot when an entry has been reviewed), the page in the middle (date, title, text), and the margin on the right (topic ideas while you write; corrections after a review, like comments in a document). From 720 px the page and margin stay side by side and the entries move behind an **All entries** link; on a phone the list is its own view and the entry shows one column.
 
 - **New entry** starts one; the text saves by itself as you type ("Saving…", "Saved"; "Not saved. Retrying when you keep typing, or press Save."). An entry holds up to 50,000 characters; a review reads at most 5,000 ("Longer than 5,000 characters: you can save it, but shorten it to get a review"). **Delete** removes an entry and its review (asked first).
+- **Share this entry** (below the text) lets friends and groups read it, comment and suggest corrections ([Journal sharing](Journal-sharing)).
 - **Upload photo** starts a photo draft ([Photo to entry](#photo-to-entry)); **Resume photo draft** comes back to an open one.
 - **Journal settings** (per workspace): **Correction guidance** (up to 2,000 characters, for example "I am a beginner, keep explanations short"; it cannot change the languages or the format of the review) and the **Explanation language** the AI explains in (English, German, French, Spanish, Italian, Portuguese, Dutch, Russian, Japanese, Chinese (Simplified), Chinese (Traditional) or Korean).
 
@@ -35,6 +36,17 @@ Every correction can be asked about (#298): open it in the margin (or the phone'
 - A thread holds up to 5 questions, an entry or a conversation up to 30, a question up to 500 characters (answers are cut at 1,500). As with the partner, a lost answer is picked up when it arrives, and asking the same question again never asks the AI twice.
 - The questions are stored with the review: they sync, are part of [your data](Your-data) and backups, and go with the entry, a new review, or the conversation (discarding or saving it). After you edit the entry, a question about the earlier text is marked **About an earlier version of the entry**.
 
+## Watch out on grammar lessons
+
+A grammar lesson shows **Watch out** when one of your reviewed entries has a grammar mistake on that point (#375):
+what you wrote, the correction and a link to the entry. qinqin matches a correction to a lesson by the grammar form
+the lesson's title names (〜ために, ように, 只有……才……): the correction must add that form where it changes your text,
+and the form must belong to one grammar point (lessons of two packs teaching the same point count as one). It is
+deliberately careful, so some mistakes show nowhere: suggestions and spelling or word-choice corrections never count,
+nor a mistake you marked **Not a mistake**, nor one-character forms (は, で, 了, 的) or two-kana ones in Japanese
+(ない, れる), which hide inside other words. Nothing is stored for it: it is worked out from your current reviews each
+time, so it goes with the entry, a new review or the mark, and nobody else ever sees it.
+
 ## Topic ideas
 
 **Get ideas** (in the margin, and **Ideas for today** in the list) asks for writing prompts based on your recently studied words and the openings of your last entries, with **Words to try**. **Start an entry** begins an entry from an idea.
@@ -56,7 +68,7 @@ The partner always answers in the workspace's language and script; a reply mostl
 Choose a photo of a handwritten or printed page (JPEG, PNG or WebP, up to 10 MiB and 25 megapixels). On the server it is stripped of metadata including GPS, rotated upright and shrunk, and kept only while the draft is open. Then:
 
 - **Read with AI** sends it to your provider ("Sends this photo to your AI provider with your own key"). A model that cannot read photos makes this unavailable ("<model> can't read photos") and the page offers **Read offline instead**.
-- **Read offline** runs Tesseract on the server and sends the photo nowhere else ("Runs on the server; the photo goes nowhere else"). It reads Chinese (simplified and traditional), Japanese and Latin-script languages; vertical Japanese is read poorly. Other languages have no offline model, and a server without Tesseract shows it as "not installed on this server".
+- **Read offline** runs Tesseract on the server and sends the photo nowhere else ("Runs on the server; the photo goes nowhere else"). It reads Chinese (simplified and traditional), Japanese and Latin-script languages. For a Japanese page written top to bottom, tick **Vertical Japanese** first ("For reading offline a page written top to bottom, right to left"): the server then reads it with its vertical model, one line per column from right to left. The direction is never guessed; Read with AI handles both directions without the box. A server without the vertical model shows the box unavailable ("This server has no model for vertical Japanese. Read it with AI, or type the entry yourself."). Other languages have no offline model, and a server without Tesseract shows it as "not installed on this server".
 
 There is no automatic fallback between the two. The transcription is a draft: check it against the photo (**Show photo**), edit it and **Save as entry**, or **Discard**. The photo is deleted when you save or discard the draft; a draft forgotten for about an hour expires (your text is kept and can still be saved).
 
@@ -84,11 +96,29 @@ A custom endpoint shows "Added by your admin · <host>" wherever you type a key 
 
 ## What is sent, and when
 
-Only when you press an AI button, and only to the active provider: the entry text (up to 5,000 characters) with your guidance for a review; recently studied words and the openings of your last entries for topic ideas; for each conversation turn your new message, the last 12 messages, the topic, your level, your guidance and up to 40 of your most recently studied words (never your whole deck); one re-encoded photo for a transcription; or, for [AI examples](Searching-and-entries#ai-examples), the word, its first reading, up to five of its meanings, up to ten of its existing examples (your own saved sentences among them) and your level. Nothing is sent when you open the page or pick a photo. If a reply is not valid in the expected shape, the server asks once more (a second counted call), and otherwise reports a bad reply; nothing from a malformed reply reaches the page.
+Only when you press an AI button, and only to the active provider: the entry text (up to 5,000 characters) with your guidance for a review; recently studied words and the openings of your last entries for topic ideas; for each conversation turn your new message, the last 12 messages, the topic, your level, your guidance and up to 40 of your most recently studied words (never your whole deck); one re-encoded photo for a transcription; for a [translation exercise](Practice-and-drills#translation-chinese-and-japanese), the sentence, its original (Tatoeba or course) and your answer, or for new AI sentences the level and up to 40 recently studied words; or, for [AI examples](Searching-and-entries#ai-examples), the word, its first reading, up to five of its meanings, up to ten of its existing examples (your own saved sentences among them) and your level. Nothing is sent when you open the page or pick a photo. If a reply is not valid in the expected shape, the server asks once more (a second counted call), and otherwise reports a bad reply; nothing from a malformed reply reaches the page.
 
 ## Limits
 
 30 provider calls per user and rolling hour across all providers (checking a key, a repeated request, every conversation turn and every generation of AI examples count), one AI call in flight per user, 5,000 characters per review, 1,000 characters per conversation message, 50 messages per conversation, 20 open conversations per workspace, 10 MiB and 25 megapixels per photo, at most 10 pending photos and 30 uploads per user and hour, 60 offline reads per user and hour, replies capped at 8 MiB and 150 seconds per call. When the hourly limit is used up the page says "You have used all AI calls for this hour. Try again in …".
+
+## AI voices
+
+An optional voice for words and sentences that have no recording, made by your own provider with your own key (**off
+by default**). Switch it on per workspace in Settings → Workspaces → Audio → **AI voice**, choose the provider (OpenAI
+or Google Gemini, when you hold a working key for one; the active provider of the journal can be another), the voice,
+the model and the speed, and **Listen** to a sample. It then speaks every play button without a recording, listening
+and dictation cards, course lessons and read aloud in the reader; a recording from an audio pack always plays first,
+and the device voice takes over when the AI voice fails, is offline or hits its limit (the page says so once).
+
+- **Sent:** only the text being spoken (with the model and the voice); nothing else about you or your study.
+- **Kept:** each clip is made once and stored on your server for your own use, up to 200 MB per account; the clips
+  played least recently are removed first. **Clear AI audio** empties it. AI audio is not in server backups or
+  exports, never shared or bundled, and is deleted with your account.
+- **Limits:** 200 new clips per rolling hour (separate from the 30 calls above; clips already stored are free), one
+  at a time, 300 characters per clip.
+- The voices are marked as AI in Settings and on the Sources page. The model ids and voices are marked
+  `UNVERIFIED 2026-11-30` in `registry.go` until the owner's real-key run (#301).
 
 ## Provider notes
 
@@ -131,11 +161,11 @@ Back up `QINQIN_SECRET` separately from `/data`; it is never written there, and 
 
 ### Offline OCR
 
-The published image bundles Tesseract 5 with the Chinese Simplified and Traditional, Japanese and English standard models (`chi_sim`, `chi_tra`, `jpn`, `eng`). Chinese uses `chi_sim+chi_tra`, Japanese `jpn` and the Latin-script workspace languages `eng`; other languages have no offline reading. The Alpine packages ship no vertical Japanese model (`jpn_vert`).
+The published image bundles Tesseract 5 with the Chinese Simplified and Traditional, Japanese and English standard models (`chi_sim`, `chi_tra`, `jpn`, `eng`). Chinese uses `chi_sim+chi_tra`, Japanese `jpn` and the Latin-script workspace languages `eng`; other languages have no offline reading. The image adds the vertical Japanese model `jpn_vert` from tessdata 4.1.0 (Apache-2.0, 3 MB), used when the learner ticks **Vertical Japanese** ([details](Admin-AI-and-OCR#offline-photo-reading-ocr)).
 
 - Tesseract runs with fixed arguments and no shell, 60 seconds at most per photo, at most 2 processes at once server-wide (a third request waits 5 seconds, then gets "busy"), and at most 60 offline reads per user and hour.
 - Without the `tesseract` binary the server starts and logs `offline OCR: not available (tesseract not found)`, and the page shows **Read offline** as unavailable. That is normal in local development unless you install `tesseract` and the models yourself. `QINQIN_TESSERACT` points to another binary; `TESSDATA_PREFIX` is passed through.
-- The OCR packages add about 193 MB to the image; the standard models were chosen over the smaller `tessdata_fast` ones for accuracy on handwriting and small print. Build with `docker build --build-arg WITH_OCR=0 .` to leave them out: offline reading then shows as unavailable and AI reading is unaffected. See [Deploying](Admin-deploying).
+- The OCR packages and `jpn_vert` add about 196 MB to the image; the standard models were chosen over the smaller `tessdata_fast` ones for accuracy on handwriting and small print. Build with `docker build --build-arg WITH_OCR=0 .` to leave them out: offline reading then shows as unavailable and AI reading is unaffected. See [Deploying](Admin-deploying).
 
 ### Photo routes
 
@@ -147,6 +177,6 @@ All need a bearer token; a foreign workspace or photo is a 404.
 | `GET /api/journal/photos/{id}` | the stored JPEG (`no-store`) |
 | `PUT /api/journal/photos/{id}/keepalive` | 204; keeps an open draft's photo alive |
 | `DELETE /api/journal/photos/{id}` | 204 |
-| `POST /api/journal/transcribe` | `{workspaceId, photoId, engine: "ai"\|"offline"}` → `{text, engine, unreadable}`. `ai` sends the stored photo to the provider with the user's key (it counts toward the 30 calls per hour); `offline` runs Tesseract. Neither stores anything beyond refreshing the photo's last-seen time. 409 `ocr_language_missing` or `ocr_unavailable`, 503 `busy`, 429 `rate_limited` |
+| `POST /api/journal/transcribe` | `{workspaceId, photoId, engine: "ai"\|"offline", layout?: "horizontal"\|"vertical"}` → `{text, engine, unreadable}`. `ai` sends the stored photo to the provider with the user's key (it counts toward the 30 calls per hour); `offline` runs Tesseract, with `jpn_vert` for `layout: "vertical"` (offline in a Japanese workspace only, else 400 `bad_request`; 409 `ocr_language_missing` without the model). Neither stores anything beyond refreshing the photo's last-seen time. 409 `ocr_language_missing` or `ocr_unavailable`, 503 `busy`, 429 `rate_limited` |
 
 A photo is deleted when its draft is saved or discarded, when its workspace is deleted, and by a janitor (at startup and every 15 minutes) when it was not seen for an hour or is over 24 hours old. The janitor also removes files without a row and rows without a file. Every route: [API routes](API-Routes).

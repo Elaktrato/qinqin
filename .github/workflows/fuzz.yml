@@ -1,0 +1,45 @@
+name: fuzz
+
+# Every Go fuzz target for a minute each (#324). The seed corpora already run in
+# every `go test` of the build workflow; this goes further, nightly and by hand.
+on:
+  schedule:
+    - cron: "41 2 * * *"
+  workflow_dispatch:
+    inputs:
+      seconds:
+        description: "Seconds per fuzz target"
+        default: "60"
+
+permissions:
+  contents: read
+
+jobs:
+  fuzz:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: server/go.mod
+          cache-dependency-path: server/go.sum
+      # The input goes through the environment, never into the script text.
+      - name: Fuzz every parser
+        env:
+          FUZZ_SECONDS: ${{ github.event.inputs.seconds || '60' }}
+        run: |
+          case "$FUZZ_SECONDS" in ''|*[!0-9]*) echo "seconds must be a number"; exit 1;; esac
+          scripts/fuzz.sh "$FUZZ_SECONDS"
+      # A crash leaves its input under testdata/fuzz/: keep it to reproduce
+      # (go test -run 'FuzzXxx/<file>') and commit it with the fix.
+      - name: Keep failing inputs
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: fuzz-failures
+          path: server/**/testdata/fuzz/

@@ -3,7 +3,8 @@
 	// the goal streak. All logic lives in lib/goals (loadGoal.ts is the load).
 	import GoalRing from '$lib/goals/GoalRing.svelte';
 	import { t } from '$lib/i18n';
-	import { streakText } from '$lib/goals/goalText';
+	import { otherGoalText, streakText } from '$lib/goals/goalText';
+	import type { GoalDay } from '$lib/goals/progress';
 	import { loadGoalStatus, type GoalView } from '$lib/goals/loadGoal';
 	import { onContextStale } from '$lib/studycore/currentContext';
 	import { errorText } from '$lib/api/apiErrors';
@@ -33,7 +34,12 @@
 					: 'ready'
 	);
 	const shownError = $derived(shown.error || (activityFailed ? (goal?.activityError ?? '') : ''));
-	const hasGoal = $derived(goal !== null && (goal.today.status !== 'none' || goal.today.unavailable));
+	// Other goals (#162) count too: a primary removed by an older client leaves only the list.
+	const hasGoal = $derived(
+		goal !== null && (goal.today.status !== 'none' || goal.today.unavailable || goal.others.length > 0)
+	);
+	const barOf = (day: GoalDay): boolean =>
+		!day.unavailable && (day.status === 'met' || day.status === 'open' || day.status === 'missed');
 
 	async function load(workspace: number | null, force = false): Promise<void> {
 		if (workspace === null) {
@@ -88,6 +94,23 @@
 				{#if goal.streak !== null}
 					<p class="streak">{streakText(goal.streak)}</p>
 				{/if}
+				{#if goal.others.length > 0}
+					<!-- The other goals (#162): progress only, under the main goal's ring. -->
+					<h3 class="others-title" id="daily-goal-others">{t('widgets.goal.others')}</h3>
+					<ul class="others" aria-labelledby="daily-goal-others">
+						{#each goal.others as other (other.id)}
+							<li class:reached={other.day.status === 'met'}>
+								<span class="line">
+									{#if other.day.status === 'met'}<span class="check" aria-hidden="true">✓</span>{/if}
+									{otherGoalText(other.day, goal.sources, goal.activityError)}
+								</span>
+								{#if barOf(other.day)}
+									<span class="bar" aria-hidden="true"><span style:width={`${other.day.fraction * 100}%`}></span></span>
+								{/if}
+							</li>
+						{/each}
+					</ul>
+				{/if}
 			</div>
 		{/if}
 	{/if}
@@ -109,6 +132,57 @@
 	.streak {
 		margin: 0;
 		font-size: 0.85rem;
+	}
+
+	.others-title {
+		margin: 0.3rem 0 0;
+		font-size: 0.85rem;
+		font-weight: 600;
+	}
+
+	.others {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		gap: 0.55rem;
+	}
+
+	.others li {
+		display: grid;
+		gap: 0.25rem;
+		min-width: 0;
+	}
+
+	.line {
+		font-size: 0.9rem;
+		overflow-wrap: anywhere;
+	}
+
+	.reached .line {
+		font-weight: 600;
+	}
+
+	.check {
+		font-weight: var(--weight-strong);
+		color: var(--good);
+		margin-inline-end: 0.25rem;
+	}
+
+	/* A thin accent bar on a faint track; decorative, the line says it all. */
+	.bar {
+		display: block;
+		height: 0.3rem;
+		border-radius: 999px;
+		background: color-mix(in srgb, currentColor 25%, transparent);
+		overflow: hidden;
+	}
+
+	.bar > span {
+		display: block;
+		height: 100%;
+		background: var(--accent);
+		border-radius: inherit;
 	}
 
 	.edit,

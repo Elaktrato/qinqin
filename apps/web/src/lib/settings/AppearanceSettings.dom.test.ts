@@ -42,6 +42,7 @@ async function setup(
 		saveRow: vi.fn(saveRow),
 		storage: () => null,
 		media: () => null,
+		contrastMedia: () => null,
 		root: () => root
 	};
 	store = createThemeStore(deps);

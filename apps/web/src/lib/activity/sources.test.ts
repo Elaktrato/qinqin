@@ -15,7 +15,7 @@ describe('the activity sources', () => {
 				unit: 'measure' in r.rule && r.rule.measure?.field === 'seconds' ? 'seconds' : 'count'
 			}))
 		);
-		expect([...LOG_CHANGING_TYPES]).toEqual(['review', 'read', 'journal', 'script', 'grammar', 'course', ...DRILL_IDS.map((id) => `drill.${id}`)]);
+		expect([...LOG_CHANGING_TYPES]).toEqual(['review', 'practice', 'read', 'journal', 'script', 'grammar', 'course', ...DRILL_IDS.map((id) => `drill.${id}`)]);
 	});
 
 	it('every registered drill is a count source of Practice, worded from the catalogue', () => {
@@ -35,6 +35,8 @@ describe('the activity sources', () => {
 	it('every drill answer changes what the log readers show, a registered drill or not', () => {
 		expect(changesLog('review')).toBe(true);
 		expect(changesLog('grammar')).toBe(true);
+		// A practice answer (#303) changes EXP and the streak.
+		expect(changesLog('practice')).toBe(true);
 		expect(changesLog('drill.tone-pairs')).toBe(true);
 		expect(changesLog('drill.sample')).toBe(true);
 		expect(changesLog('drill.weakest')).toBe(false);

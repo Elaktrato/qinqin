@@ -62,13 +62,18 @@ func Activity(ctx context.Context, sqlDB *sql.DB, userID int64, windows []studyd
 		return nil, fmt.Errorf("stats: encode windows: %w", err)
 	}
 	fromS, toS := first.UTC().Format(tsLayout), last.UTC().Format(tsLayout)
+	// The replaced reviews and practice answers, read once for both rules.
+	voided := ""
 	for _, r := range rules {
 		query := ruleQuery(r, workspace != nil)
 		args := ruleArgs(r, userID, r.Type, fromS, toS, workspace, string(encoded))
-		if r.Type == reviewType {
-			voided, err := replacedReviews(ctx, sqlDB, userID, fromS, toS)
-			if err != nil {
-				return nil, err
+		if r.Type == reviewType || r.Type == practiceType {
+			if voided == "" {
+				v, err := replacedReviews(ctx, sqlDB, userID, fromS, toS)
+				if err != nil {
+					return nil, err
+				}
+				voided = v
 			}
 			query = withoutReplaced(query)
 			args = append(args, voided)
@@ -191,8 +196,12 @@ func ruleArgs(rule Rule, userID int64, typ, from, to string, workspace *int64, w
 }
 
 // reviewType is the core review event: a changed grade (#131) replaces an
-// earlier review, which then scores nothing (events.Replaced).
-const reviewType = "review"
+// earlier review, which then scores nothing (events.Replaced). A practice
+// answer (#303) follows the same rule among practice answers.
+const (
+	reviewType   = "review"
+	practiceType = "practice"
+)
 
 // withoutReplaced narrows a rule statement to events not listed in ?11
 // (a JSON array of ids).
@@ -201,7 +210,8 @@ func withoutReplaced(query string) string {
 }
 
 // replacedReviews returns, as a JSON array, the ids of the user's reviews
-// in [from, to) that a changed grade replaced (docs/contracts/events/
+// and practice answers (#303, each type a rule of its own) in [from, to)
+// that a changed grade replaced (docs/contracts/events/
 // review-replace.json). A link needs the same second, so a family never
 // leaves the window: the replacements in it are read first, then their
 // targets by id, always of this user only. The LIKE prefilter skips the
@@ -213,17 +223,17 @@ func replacedReviews(ctx context.Context, sqlDB *sql.DB, userID int64, from, to 
 		for rows.Next() {
 			var r events.Review
 			var payload string
-			if err := rows.Scan(&r.ID, &r.WorkspaceID, &r.TS, &payload); err != nil {
+			if err := rows.Scan(&r.ID, &r.WorkspaceID, &r.TS, &r.Type, &payload); err != nil {
 				return nil, err
 			}
-			r.Type, r.Payload = reviewType, json.RawMessage(payload)
+			r.Payload = json.RawMessage(payload)
 			list = append(list, r)
 		}
 		return list, rows.Err()
 	}
-	rows, err := sqlDB.QueryContext(ctx, `SELECT id, workspace_id, ts, payload FROM study_events INDEXED BY idx_study_events_user_type_ts
-		WHERE user_id = ? AND type = 'review' AND ts >= ? AND ts < ?
-		AND payload LIKE '%"replaces"%' AND json_valid(payload) AND json_type(payload, '$.replaces') = 'text'`, userID, from, to)
+	rows, err := sqlDB.QueryContext(ctx, `SELECT id, workspace_id, ts, type, payload FROM study_events INDEXED BY idx_study_events_user_type_ts
+		WHERE user_id = ? AND type IN (?, ?) AND ts >= ? AND ts < ?
+		AND payload LIKE '%"replaces"%' AND json_valid(payload) AND json_type(payload, '$.replaces') = 'text'`, userID, reviewType, practiceType, from, to)
 	if err != nil {
 		return "", fmt.Errorf("stats: replaced reviews: %w", err)
 	}
@@ -244,8 +254,8 @@ func replacedReviews(ctx context.Context, sqlDB *sql.DB, userID int64, from, to 
 		}
 	}
 	ids, _ := json.Marshal(targets)
-	rows, err = sqlDB.QueryContext(ctx, `SELECT id, workspace_id, ts, payload FROM study_events
-		WHERE user_id = ? AND type = 'review' AND id IN (SELECT value FROM json_each(?))`, userID, string(ids))
+	rows, err = sqlDB.QueryContext(ctx, `SELECT id, workspace_id, ts, type, payload FROM study_events
+		WHERE user_id = ? AND type IN (?, ?) AND id IN (SELECT value FROM json_each(?))`, userID, reviewType, practiceType, string(ids))
 	if err != nil {
 		return "", fmt.Errorf("stats: replaced review targets: %w", err)
 	}

@@ -59,10 +59,10 @@ func TestAuditHoldsNoSecrets(t *testing.T) {
 	setAuthSetting(t, sqlDB, "email_policy", "optional")
 	var inv inviteCreated
 	decodeJSON(t, doJSON(t, "POST", ts.URL, "/api/admin/invites", owner, map[string]any{}), &inv)
-	regCode(t, ts, "", map[string]any{"username": "joiner", "password": "joiner-pass-secret", "invite": inv.Token, "email": "joiner@example.org"})
-	doJSON(t, "POST", ts.URL, "/api/admin/users", owner, map[string]any{"username": "carla", "password": "carla-temp-secret", "email": "carla@example.org"})
+	regCode(t, ts, "", map[string]any{"username": "joiner", "password": "Joiner-pass-secret1", "invite": inv.Token, "email": "joiner@example.org"})
+	doJSON(t, "POST", ts.URL, "/api/admin/users", owner, map[string]any{"username": "carla", "password": "Carla-temp-secret1", "email": "carla@example.org"})
 	_, link, _ := issueReset(t, ts.URL, owner, userID(t, sqlDB, "carla"), map[string]any{})
-	doJSON(t, "POST", ts.URL, "/api/auth/reset", "", map[string]any{"token": tokenOf(link.Path), "password": "carla-reset-secret"})
+	doJSON(t, "POST", ts.URL, "/api/auth/reset", "", map[string]any{"token": tokenOf(link.Path), "password": "Carla-reset-secret1"})
 	doJSON(t, "PATCH", ts.URL, "/api/admin/users/"+itoa(userID(t, sqlDB, "joiner")), owner, map[string]any{"email": "other@example.org", "mustChangePassword": true})
 	resp := doJSON(t, "GET", ts.URL, "/api/admin/audit?limit=100", owner, nil)
 	raw, _ := io.ReadAll(resp.Body)

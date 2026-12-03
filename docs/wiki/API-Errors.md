@@ -7,15 +7,18 @@ Every error body is JSON `{"error": code, "message": "English sentence"}`. Branc
 | Code | Status | Meaning |
 |---|---|---|
 | `bad_request` | 400 | Malformed or incomplete request: a body that is not the JSON the route reads, or a query parameter or form field that is missing or not in its format; the message names it. The AI routes answer it with 422 when the provider refused the request. |
-| `unauthorized` | 401 | No session, or the token is unknown, idle for 90 days or revoked, or the access token is unknown, expired or revoked. The client drops its token and shows sign-in. |
+| `unauthorized` | 401 | No session, or the token is unknown, idle for 90 days, older than 365 days or revoked, or the access token is unknown, expired or revoked. The client drops its token and shows sign-in. |
 | `bad_credentials` | 401 | Wrong username or password at sign-in (anonymous step, not a lost session). |
-| `forbidden` | 403 | The route needs an administrator. |
+| `forbidden` | 403 | The route needs an administrator, or (on a group's group-admin routes, #313) a group admin of that group; a plain member of the group gets it, anyone outside the group gets not_found. |
 | `registration_closed` | 403 | Registration is closed: only an administrator creates accounts (the instance already has users and the mode is closed). |
+| `account_pending` | 403 | Sign-in with the right password of a sign-up that waits for an administrator's approval (#321, registrations.json): no session. Only after the right password; a wrong one is bad_credentials. |
+| `queue_full` | 503 | Registration in the approval mode: 200 sign-ups already wait for approval (#321). Try again later. |
+| `invalid_message` | 422 | An administrator's message in a registration decision is longer than 500 characters or has control characters other than line breaks and tabs (#321). |
 | `invite_invalid` | 403 | The invite link is unknown, expired, used up or revoked (one code and one body for all four, so a guesser learns nothing). |
 | `email_required` | 422 | The email policy is required and no address was sent. |
 | `email_disabled` | 422 | The email policy is off and an address was sent. |
 | `invalid_email` | 422 | Not a usable email address (one @, a dotted domain, at most 254 bytes). |
-| `email_taken` | 409 | Another account already uses that email address (compared case-insensitively). |
+| `email_taken` | 409 | Another account has already verified that email address (compared case-insensitively). Answered when the code is entered (POST /api/account/email/verify) and to administrators; registration and an email change never tell it (#325). |
 | `mail_unavailable` | 409 | The setting needs a working mail server and none is configured. |
 | `invalid_language` | 422 | A language code that is not well formed: a workspace or admin language that is not like es or pt-br, or an interface language that is neither empty (follow the browser) nor a language tag in canonical case (language, optional script, optional region: en, zh-Hant, pt-BR; see i18n/language-tags.json). Syntax only: an unsupported but well-formed tag is stored. |
 | `invalid_host` | 422 | The mail server host name is empty, too long, or has a scheme, path or space. |
@@ -26,7 +29,7 @@ Every error body is JSON `{"error": code, "message": "English sentence"}`. Branc
 | `invalid_public_url` | 422 | The public URL is not an absolute http(s) address without path, query, fragment or login. |
 | `password_reentry_required` | 422 | The server, port, security, user name or public URL changed (or the stored password cannot be read): the mail password must be sent again. |
 | `recipient_required` | 422 | A test mail needs a recipient and the account has no email address. |
-| `secret_unavailable` | 409 | QINQIN_SECRET is missing or invalid, so a secret (mail password, two-factor secret) cannot be stored. |
+| `secret_unavailable` | 409 | QINQIN_SECRET is missing or invalid, so a secret (mail password, two-factor secret, off-site backup credential) cannot be stored. |
 | `smtp_test_failed` | 502 | The test mail failed. The body carries category (connect, blocked, tls, auth, sender, recipient, timeout, protocol) and smtpCode when the server gave a reply code; never the server's text. |
 | `code_invalid` | 403 | A one-time code (email code, authenticator code, recovery code) is wrong. The emailed-code and sign-in second steps carry attemptsLeft; the re-authentication checks before an account or administrator action do not (their budget is per user). 403 on routes with a session, 401 on the anonymous sign-in steps (login/mfa, email-login/verify), so the client never mistakes it for a lost session. |
 | `challenge_expired` | 403 | The code challenge is gone: expired (10 minutes), spent, or tried 5 times. Start again (401 on the anonymous sign-in steps, 403 with a session). |
@@ -36,15 +39,46 @@ Every error body is JSON `{"error": code, "message": "English sentence"}`. Branc
 | `email_unverified` | 409 | The email method needs a verified address: confirm it first. |
 | `mfa_required` | 409 | On an account route: turning this method off would leave the account without a second step while the administrator requires one. (On the sign-in route the same code is a 200 status word, see login-responses.json.) |
 | `method_unavailable` | 409 | The second-step method asked for (an emailed code) is not available for this account or instance. |
+| `passkeys_unavailable` | 409 | Passkeys (#156) are off on this server: it has no public HTTPS address to bind them to (QINQIN_PUBLIC_URL, or the public address in Admin, Email). reason: no_public_url, not_https, ip_address or not_a_domain. |
+| `passkey_origin_mismatch` | 409 | A passkey ceremony was started from another address than the server's one public address (the request's Origin differs); origin names the address to open instead. Passkeys work at exactly one address. |
+| `passkey_expired` | 409 | The passkey ceremony (or its registration, confirmation or second step) is unknown, expired (5 minutes), already used or belongs to another session or challenge. Start again. |
+| `passkey_invalid` | 401 | On the anonymous sign-in steps: the passkey assertion was not accepted (wrong signature, origin, RP ID or challenge, no user verification, an unknown or removed passkey, a counter that went back). The second step carries attemptsLeft. |
+| `passkey_rejected` | 403 | With a session: the new passkey's attestation or the confirming assertion was not accepted (no user verification, wrong origin or RP ID, a bad signature). Nothing was stored. |
+| `passkey_exists` | 409 | This authenticator's passkey is already registered (to this or another account). |
+| `passkey_limit` | 409 | The account already has 20 passkeys. |
+| `invalid_passkey_name` | 422 | A passkey's name must be 1 to 64 characters (no control characters). |
+| `oidc_unavailable` | 409 | Sign-in providers (#337) need QINQIN_PUBLIC_URL with an https:// domain name (or http://localhost): without it no provider is offered and the provider routes answer this. |
+| `provider_unavailable` | 502 | The sign-in provider's discovery document or keys could not be fetched (unreachable, not HTTPS, a mismatched issuer, a private address without QINQIN_OIDC_ALLOW_PRIVATE). Try again later. |
+| `oidc_handoff_invalid` | 409 | Completing a provider sign-in: the handoff is unknown, expired (2 minutes), already used, or the binding secret is not the one the start answered (another browser or tab), or a link or confirmation is finished by another session. Start again. (409, not 401: a signed-in client keeps its session.) |
+| `oidc_not_linked` | 403 | A provider sign-in found no linked account and no account may be made here (registration closed, invite only without an invite, or the provider does not allow sign-ups); or a confirmation was asked of a provider the caller has not linked. Sign in another way and link it under Settings, Account. |
+| `oidc_already_linked` | 409 | The account is already linked to this provider (one link per provider). |
+| `oidc_subject_taken` | 409 | This provider account is already linked to another qinqin account. |
+| `oidc_wrong_account` | 403 | A provider confirmation came from another provider account than the one linked to the caller. |
+| `provider_account_exists` | 409 | A provider sign-in without a link whose provider vouches for the email (email_verified) matched an address verified on a qinqin account: no account is made and nothing is linked. Sign in to that account and link the provider there. |
+| `last_sign_in_method` | 409 | Unlinking would leave the account without a way to sign in (no password, passkey or other link). |
+| `password_not_set` | 403 | Setting the first password of an account made through a sign-in provider needs a providerConfirmation (or a passkeyConfirmation). |
+| `invalid_provider` | 422 | A sign-in provider's settings are not valid; field names the slug, name, issuer (https without query or fragment; it cannot change), clientId or scopes. |
+| `provider_slug_taken` | 409 | Another sign-in provider already uses this short name. |
+| `provider_discovery_failed` | 422 | Saving an enabled provider: its issuer could not be discovered over HTTPS with the same issuer, an HTTPS token endpoint and keys, and S256 PKCE when it lists methods; reason is a word (issuer_mismatch, insecure, blocked, timeout, document, no_pkce, failed). Save it disabled to keep the settings. |
+| `provider_has_links` | 409 | A sign-in provider with linked accounts cannot be deleted (links counts them); disable it instead. |
+| `confirmation_invalid` | 403 | The passkeyConfirmation or providerConfirmation (#337) of a sensitive action is unknown, expired (5 minutes), already used, or from another session or user. Confirm again. |
 | `email_login_unavailable` | 409 | Sign-in by emailed code is switched off (or the server has no mail): use the password. |
-| `password_login_required` | 403 | Two-step sign-in is required and this account has no authenticator, so an emailed code alone cannot sign in: use the password. |
+| `password_login_required` | 403 | Two-step sign-in is required and this account has no authenticator, so an emailed code alone (or a sign-in provider whose two-step sign-in is not trusted, #337, when the second step is email) cannot sign in: use the password. |
+| `maintenance` | 503 | The server is in maintenance (#340, maintenance/): every write is refused before it runs, and a sign-in that is not an administrator's. The body carries maintenance {active, message, until}; Retry-After is the seconds to the expected end when one is set. Nothing was stored: a client keeps what it queued (the review outbox, the lookup buffer) and sends it after maintenance. |
+| `maintenance_forced` | 409 | PUT /api/admin/maintenance tried to end a maintenance that QINQIN_MAINTENANCE forces on: remove the variable and restart the server. |
 | `mail_outage` | 503 | Sign-in refused (fail closed): the account's second step is an emailed code and the server cannot send mail. Retry later; an administrator can fix Admin, Email or run qinqin recover --reset-mfa. |
 | `last_admin` | 409 | The change would leave the instance without an active administrator. |
+| `group_name_taken` | 409 | Another group already has this name (names compare case-folded, #313). |
+| `group_locked` | 409 | A member tried to leave a locked group (#313); a group admin unlocks it or removes them. |
+| `invalid_inactivity_policy` | 422 | The inactive account policy (#341) breaks a rule; the body carries rule: warn_range, disable_range, delete_range, no_action, order or groups (docs/contracts/inactivity/policy.json). |
+| `announcement_limit` | 409 | Announcements (#320): the server keeps 200 announcements and each group 50; delete old ones first. |
+| `last_group_admin` | 409 | The group's last group admin tried to leave (#313); the server admin names another group admin first. |
+| `permission_denied` | 403 | The caller's groups do not allow this (#319, group-permissions/keys.json): a group denies the permission, or no group allows it and the server default is off. The body carries permission (the key). Answered before the body is read on a wholly gated route; anonymous callers still get unauthorized. |
 | `self_target` | 409 | An administrator tried to disable or delete their own account, or reset their own two-step sign-in, through the admin routes (Settings, Account does these). |
 | `invalid_request` | 422 | A well-formed request the server will not do (for example cancelling a forced password change), or a value out of its range (a label too long, an unknown highlight colour); the message names the field. |
 | `token_invalid` | 400 | A reset link is unknown, expired, already used or belongs to a disabled account (one code and one body for all of them). |
 | `confirm_mismatch` | 422 | The typed confirmation (the username) does not match the account being deleted. |
-| `password_required` | 422 | An administrator action that needs the acting administrator's own password (the list on the wiki page Admin-users-and-registration, Re-authentication: e.g. grant admin, delete another user, change an address, save the mail settings, lower a sign-in protection) came without currentPassword. An administrator with an authenticator also sends code (403 code_invalid). On PUT /api/admin/settings/smtp the same code can also mean the mail account's user name needs a password; the message says which. |
+| `password_required` | 422 | An administrator action that needs the acting administrator's own password (the list on the wiki page Admin-users-and-registration, Re-authentication: e.g. grant admin, delete another user, change an address, save the mail settings, lower a sign-in protection) came without currentPassword. An administrator with an authenticator or a passkey also sends code (an authenticator or recovery code; 403 code_invalid), or sends passkeyConfirmation instead of both. On PUT /api/admin/settings/smtp the same code can also mean the mail account's user name needs a password; the message says which. |
 | `invalid_invite` | 422 | An invite parameter is out of range (uses 1-100, expiry 1-90 days, note at most 100 characters). |
 | `invalid_setting` | 422 | A settings value outside its vocabulary. |
 | `account_disabled` | 403 | Right password, but an administrator disabled the account. |
@@ -52,23 +86,42 @@ Every error body is JSON `{"error": code, "message": "English sentence"}`. Branc
 | `mfa_enrollment_required` | 403 | The session must enrol a second factor before anything else; the token stays valid. |
 | `wrong_password` | 403 | The re-entered current password is wrong. 403, never 401, so the client keeps its token. |
 | `current_password_required` | 403 | The current password was not sent but this session must give it (everything except the session born from the temporary-password login). Refused before any attempt is counted; show the field. |
-| `export_running` | 409 | An export of the user's data is already streaming (backup contract). Try again when it has finished. |
+| `export_running` | 409 | An export of the user's data is already streaming (backup contract), or one of the user's card exports (export contract, #141). Try again when it has finished. |
+| `export_no_cards` | 422 | Card export (#141): none of the requested card ids is one of the caller's live cards in that workspace. |
+| `export_no_anki_cards` | 422 | Card export (#141): an Anki package was asked for, but none of the cards is of a kind Anki takes (vocab, reverse, cloze); export them as CSV. |
+| `shared_deck_empty` | 422 | Shared decks (#142): the deck to publish has no words (no vocab card). |
+| `shared_deck_too_large` | 422 | Shared decks (#142): a shared deck holds at most 2,000 words; publish a smaller deck. |
+| `shared_deck_pending` | 409 | Shared decks (#142): the deck waits for a server administrator's approval and cannot be imported yet. |
+| `assignment_exists` | 409 | Classes (#187): this deck, text, lesson or unit is already assigned to the group. |
+| `too_many_assignments` | 422 | Classes (#187): a group holds at most 200 assignments; delete old ones first. |
+| `assignment_target_unknown` | 422 | Classes (#187): the target is not available to the group: an unknown deck, a book not shared with the group, or a lesson or unit that is not installed. |
+| `shared_deck_not_imported` | 403 | Shared decks (#336): only people who imported the deck on this server rate it or comment on it; import it first. |
+| `export_too_large` | 422 | Card export (#141): past a limit of the export contract (the reviews of a history, the size of the Anki collection); export fewer cards, or without the history. |
 | `restore_running` | 409 | A restore of the user's data is running (or an export is refused because one is). Poll the stage; nothing can be started beside it. |
 | `backup_running` | 409 | An administrator's whole-server backup is already running; one at a time. |
+| `confirm_required` | 422 | Applying an update (#155): the body did not confirm that the server restarts and that migrations cannot be undone. |
+| `update_unavailable` | 409 | An update cannot be applied (or its provider tested) now; reason names why: no_provider, provider_misconfigured, check_disabled, no_update, target_changed (the newest release is no longer the one asked for) or image_pinned (Portainer and Watchtower cannot move a pinned tag). |
+| `update_running` | 409 | An update is already under way (within its 10-minute wait); one at a time. |
+| `backup_required` | 409 | Applying an update: the newest server backup with the database is older than an hour or missing (backup: {lastAt, ageSeconds, fresh, maxAgeSeconds}); make one, or send skipBackup: true. |
+| `provider_failed` | 502 | The deployment provider refused the update or could not be reached; reason is unreachable, blocked, timeout, unauthorized, rejected or not_writable, attemptId the logged attempt. Never the provider's address. |
+| `nothing_to_seed` | 409 | Run seed after an update: no installed bundled pack differs from the image's, or the server has no seed roots. |
+| `seed_running` | 409 | Run seed after an update: a seed is already running; one at a time. |
+| `repair_running` | 409 | Health (#309): the same repair (package rebuild or search reindex) is already running in the background; wait until it has finished. |
 | `stage_not_ready` | 409 | The uploaded backup is still being checked, was refused or was already used; apply only when the status is ready. |
 | `unresolved_entries` | 409 | The backup refers to words this server does not have; send "unresolved": "drop" to restore without them (the report lists them first). |
 | `unsupported_media_type` | 415 | The restore upload must be sent as application/zip. |
 | `backup_too_large` | 413 | A backup upload above 128 MiB, or an archive beyond the entry, line or expanded-size caps (also a stage error code). |
 | `restore_busy` | 409 | Another restore is being applied on this server (only one at a time; a restore holds the database write lock about 30 s per million events). Retry-After is 30; try again later. |
 | `backup_too_many_events` | 422 | Stage error code: the backup holds more than 2,000,000 study events, which a restore refuses. |
-| `backup_invalid` | 422 | Stage error code, not an HTTP status: the uploaded file is not a valid qinqin backup (hostile or damaged zip, bad checksum, unknown field) or cannot be restored here (language not set up). status carries the stage, the HTTP answer of the status route is 200. |
+| `backup_invalid` | 422 | POST /api/account/restore answers it at once (422) for a body that is not a zip by its first bytes (#324). Otherwise a stage error code, not an HTTP status: the uploaded file is not a valid qinqin backup (hostile or damaged zip, bad checksum, unknown field) or cannot be restored here (language not set up). status carries the stage, the HTTP answer of the status route is 200. |
 | `backup_version_unsupported` | 422 | Stage error code: the archive's formatVersion is not one this server reads (formats are never guessed). |
 | `backup_too_large_to_restore` | 422 | Export refused: the archive would exceed what a restore accepts (128 MiB compressed, 2 GiB expanded, 64 MiB per book), so no download link is issued. |
 | `insufficient_storage` | 507 | Admin server backup: the data volume lacks room for a snapshot of the database (database + WAL + 64 MiB). |
 | `not_found` | 404 | No such object (or it belongs to someone else), or no such API path. |
 | `username_taken` | 409 | The username exists (compared case-insensitively). |
 | `too_large` | 413 | Request body above the route's cap. |
-| `weak_password` | 422 | The new password breaks the policy (10-256 characters, not the username). message names the rule. |
+| `weak_password` | 422 | The new password breaks the policy (password-policy.json: length, a digit, both letter cases, a special character, not the username, not a common password when the administrator installed a list). rules lists every failed rule id; message names the first. |
+| `invalid_selection` | 422 | A bulk action (admin-bulk.json) without an action, a selection that is empty, longer than 1000 or repeats an id, a group without members, or two kinds of scope at once. |
 | `invalid_username` | 422 | The username breaks the policy (3-32 letters, digits, dot, underscore, hyphen; no @). message names the rule. |
 | `rate_limited` | 429 | Too many attempts; Retry-After carries the wait in whole seconds. Never retry automatically. On the AI routes: the hourly AI call limit is used up. |
 | `internal` | 500 | Unexpected server error; nothing was changed. |
@@ -92,6 +145,7 @@ Every error body is JSON `{"error": code, "message": "English sentence"}`. Branc
 | `ai_disabled` | 409 | AI routes: QINQIN_SECRET is missing or invalid, or the server's AI provider setting is invalid; no key can be stored or used. |
 | `key_undecryptable` | 409 | AI routes: the stored key was sealed with another QINQIN_SECRET and cannot be read; enter it again. |
 | `in_flight` | 409 | AI routes: another AI request of this user is still running. |
+| `no_speech` | 409 | POST /api/ai/speech: the chosen provider has no speech output (#301). Use the device voice or choose OpenAI or Google Gemini. |
 | `no_vision` | 409 | POST /api/journal/photos/{id}/transcribe: the active model cannot read photos; the message names model and provider. Offer offline reading. |
 | `unknown_provider` | 404 | AI routes: no provider with that id. |
 | `invalid_model` | 422 | The model id is empty or not letters, digits and . _ : / @ - (at most 200 characters). |
@@ -121,6 +175,7 @@ Every error body is JSON `{"error": code, "message": "English sentence"}`. Branc
 | `annotation_not_found` | 404 | Journal follow-up questions: the correction is not in the entry's review or the conversation. |
 | `conversation_limit` | 409 | Journal conversation partner: 20 conversations are open in the workspace already; save or discard one first. |
 | `too_many_photos` | 409 | Journal photos: 10 photo drafts are open already; finish or discard one first. |
+| `quota_exceeded` | 413 | Uploads (#317): the upload does not fit the user's storage quota; the answer adds category, usedBytes and limitBytes (storage/quotas.json). Also a stage error code: a personal restore's books do not fit the books quota. |
 | `ocr_unavailable` | 409 | Journal photos: offline reading (OCR) is not installed on this server. |
 | `ocr_language_missing` | 409 | Journal photos: offline reading has no model for the entry's language; the message names it. |
 | `ocr_failed` | 422 | Journal photos: offline reading failed on this photo. |
@@ -135,12 +190,23 @@ Every error body is JSON `{"error": code, "message": "English sentence"}`. Branc
 | `language_unknown` | 422 | The workspace language is not registered on this server; an administrator adds it under Admin, Languages. |
 | `language_built_in` | 409 | Admin languages: a built-in language cannot be removed. |
 | `language_in_use` | 409 | Admin languages: workspaces or installed packs still use the language. The body carries usage, counts only (never who): {workspaces, dictionaries, levelLists, frequencyPacks, sentencePacks, grammarPacks, audioPacks, legacySentences}, each an integer (dictionaries and legacySentences 0 or 1). legacySentences: shared sentences without a registry row (imported before v0.2.0; GET /api/admin/packs does not list them); the message names each such pack with its removal route DELETE /api/admin/sentences/{pack}. |
-| `pack_invalid` | 400 | The uploaded pack is not a valid pack; the message names the rule it breaks (never a server path). |
+| `pack_invalid` | 400 | The uploaded pack is not a valid pack (not a zip by its first bytes, an archive the upload rules refuse, docs/contracts/uploads/); the message names the rule it breaks (never a server path). |
 | `pack_type_unsupported` | 422 | The pack's type is unknown or cannot be installed through this route (audio packs are installed on the host). |
 | `pack_language_required` | 422 | A plain Yomitan dictionary names no study language (index.json sourceLanguage): upload it again with the multipart field language (docs/contracts/yomitan/). |
 | `pack_staged` | 429 | A pack is already staged for review: install or discard it first. |
 | `pack_import_running` | 409 | A pack import is already running on this server; try again when it has finished. |
-| `import_busy` | 429 | A library import from a source is already running for this user; wait for it to finish. |
+| `import_busy` | 429 | A library import from a source, or a text import fetching a web page (POST /api/library/import kind url), is already running for this user; wait for it to finish. |
+| `theme_invalid` | 400 | Your themes (#311): the theme, or the imported theme file, breaks the theme-file rules (docs/contracts/themes/README.md, Validation) or its id does not start with own-; the body adds code and path of the first problem (a file that is not JSON text answers without them). |
+| `theme_contrast` | 422 | Your themes (#311): a text check of the theme is below 4.5:1, so it is not saved; the body adds checks (every review check) and blocking (the failing text checks). |
+| `theme_limit` | 409 | Your themes (#311): the account already keeps 32 themes; delete one first. |
+| `friend_limit` | 409 | Friends (#236): the account already has 100 friends; accepting or asking for another is refused. |
+| `challenge_limit` | 409 | Group challenges (#334): the group already has 20 challenges that have not ended. |
+| `entry_changed` | 409 | Journal sharing (#59): a peer correction named a text hash that is no longer the entry's text; reload the entry and mark the span again. |
+| `import_unsupported` | 415 | POST /api/library/import: not a text, epub or subtitle file (a binary file), or the web page has a content type the import does not read (library/import.json). |
+| `import_encoding` | 422 | POST /api/library/import: the text file is in no encoding the server recognises (UTF-8, UTF-16 with a byte order mark, Shift_JIS, EUC-JP, GB18030, Big5); save it as UTF-8. |
+| `import_empty` | 422 | POST /api/library/import: the text, subtitles or page hold no Chinese or Japanese text (no Han, no kana). |
+| `url_blocked` | 422 | POST /api/library/import kind url: the address is not an absolute http(s) URL without login, or it (or a redirect) points at an address the network guard refuses: link-local, metadata, unspecified or multicast always, private ones unless QINQIN_IMPORT_ALLOW_PRIVATE is set. |
+| `fetch_failed` | 502 | POST /api/library/import kind url: the page could not be fetched (no answer, more than 20 seconds, more than 5 redirects, or a status other than 2xx). The message never carries the address. |
 | `book_exists` | 409 | The book is already in this workspace's library. |
 | `bookmark_limit` | 409 | The book already has the maximum number of bookmarks (200). |
 | `highlight_limit` | 409 | The book already has the maximum number of highlights (2000). |
@@ -156,3 +222,11 @@ Every error body is JSON `{"error": code, "message": "English sentence"}`. Branc
 | `unknown_time_zone` | 400 | PUT /api/me/time-zone: the zone is not an IANA name this server knows (study-day/time-zone-api.json). |
 | `too_many_changes` | 409 | PUT /api/me/time-zone: the account has the most zone changes the history keeps (study-day/). |
 | `licence_mismatch` | 409 | POST /api/admin/packs/staged/{token}: the licence sent is not exactly the staged pack's (the administrator confirms the licence the review showed). |
+| `invalid_offsite_setting` | 422 | PUT /api/admin/offsite-backup: a setting is not valid; field names it (target, endpoint, region, bucket, prefix, accessKeyId, url, username, schedule, keep). offsite-backup/. |
+| `secret_required` | 422 | PUT /api/admin/offsite-backup: S3 and WebDAV need the secret access key or the password, and none is stored or sent. |
+| `secret_reentry_required` | 422 | PUT /api/admin/offsite-backup: the target changed (or the stored credential cannot be read): send the secret access key or the password again. |
+| `local_dir_unavailable` | 409 | PUT /api/admin/offsite-backup: the local target was chosen but QINQIN_BACKUP_LOCAL_DIR does not name an existing directory outside the data directory. |
+| `key_required` | 409 | PUT /api/admin/offsite-backup: scheduled backups cannot be turned on before a backup passphrase is set. |
+| `passphrase_invalid` | 422 | Off-site backups: a new passphrase is not 12 to 1024 characters, or a restore test was sent without one. |
+| `offsite_not_ready` | 409 | POST /api/admin/offsite-backup/run or /restore-test: the setup is incomplete; reason is the run error code (not_configured, no_key, secret_unavailable, local_dir_unavailable). offsite-backup/. |
+| `upload_timeout` | 408 | Every upload route (#324, docs/contracts/uploads/): the upload sent nothing for 60 s, or took longer than its route's total (2, 5 or 30 minutes). Try again on a faster connection; nothing was stored. |

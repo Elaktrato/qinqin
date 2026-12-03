@@ -1,5 +1,6 @@
 import { testContext, type TestContext } from '$lib/testing/context';
 import { cleanup, render, screen, waitFor } from '@testing-library/svelte';
+import { tick } from 'svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('$lib/goals/loadGoal', () => ({ loadGoalStatus: vi.fn() }));
@@ -50,6 +51,7 @@ function view(partial: Partial<GoalView> = {}): GoalView {
 		streak: { current: 4, todayMet: false, capped: false },
 		sources: SOURCES,
 		limitsNew: 20,
+		others: [],
 		activityError: null,
 		...partial
 	};
@@ -88,6 +90,39 @@ describe('DailyGoalWidget', () => {
 		expect(screen.getByText('32 of 50 flashcard reviews today')).toBeTruthy();
 		expect(screen.getByText('Goal streak: 4 days')).toBeTruthy();
 		expect(screen.getByRole('link', { name: 'Edit goal' }).getAttribute('href')).toBe('/settings?tab=study');
+	});
+
+	it('lists the other goals under the ring, with their state in words (#162)', async () => {
+		vi.mocked(loadGoalStatus).mockResolvedValue(
+			view({
+				others: [
+					{ id: 'b', day: today({ metric: 'flashcards:new', target: 10, amount: 4, fraction: 0.4 }) },
+					{ id: 'c', day: today({ metric: 'flashcards:studyTime', target: 5, amount: 6, fraction: 1, status: 'met' }) },
+					{ id: 'd', day: today({ metric: 'activity:pomodoro', target: 3, amount: 0, fraction: 0, status: 'none', unavailable: true }) }
+				]
+			})
+		);
+		render(DailyGoalWidget, { context: ctx.context });
+		const list = await screen.findByRole('list', { name: 'More goals' });
+		const items = [...list.querySelectorAll('li')].map((li) => li.textContent?.replace(/\s+/g, ' ').trim());
+		expect(items).toEqual([
+			'4 of 10 new cards today',
+			'✓ Goal reached: 6 of 5 minutes of flashcard study today',
+			"3 pomodoro: This goal's activity is no longer counted"
+		]);
+		// One ring only: the main goal's.
+		expect(screen.getAllByRole('progressbar')).toHaveLength(1);
+		expect(screen.getByText('Goal streak: 4 days')).toBeTruthy();
+	});
+
+	it('shows the other goals when there is no main goal today', async () => {
+		vi.mocked(loadGoalStatus).mockResolvedValue(
+			view({ today: NONE, streak: null, others: [{ id: 'b', day: today({ metric: 'flashcards:new', target: 10, amount: 4 }) }] })
+		);
+		render(DailyGoalWidget, { context: ctx.context });
+		expect(await screen.findByText('4 of 10 new cards today')).toBeTruthy();
+		expect(screen.queryByRole('link', { name: 'Set a daily goal' })).toBeNull();
+		expect(screen.queryByRole('progressbar')).toBeNull();
 	});
 
 	it('has no streak line when the streak is hidden', async () => {
@@ -132,6 +167,22 @@ describe('DailyGoalWidget', () => {
 		render(DailyGoalWidget, { context: ctx.context });
 		expect(await screen.findByText('Choose a workspace in the header to set a daily goal.')).toBeTruthy();
 		expect(loadGoalStatus).not.toHaveBeenCalled();
+	});
+
+	it('follows the goals row when a later round brings it, not a change of another workspace (#162)', async () => {
+		vi.mocked(loadGoalStatus).mockResolvedValue(view({ row: null, today: NONE, streak: null }));
+		render(DailyGoalWidget, { context: ctx.context });
+		await screen.findByRole('link', { name: 'Set a daily goal' });
+		const calls = vi.mocked(loadGoalStatus).mock.calls.length;
+		vi.mocked(loadGoalStatus).mockResolvedValue(
+			view({ others: [{ id: 'b', day: today({ metric: 'flashcards:new', target: 10, amount: 4, fraction: 0.4 }) }] })
+		);
+		ctx.session.study.cache.markStale(2);
+		await tick();
+		expect(vi.mocked(loadGoalStatus).mock.calls.length).toBe(calls);
+		ctx.session.study.cache.markStale(1);
+		expect(await screen.findByText('4 of 10 new cards today')).toBeTruthy();
+		expect(screen.getByRole('progressbar').getAttribute('aria-valuetext')).toBe('32 of 50 flashcard reviews today');
 	});
 
 	it('shows the error with Try again, which forces a reload', async () => {
