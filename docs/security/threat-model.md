@@ -151,7 +151,10 @@ Can a file make the server crash, hang, write outside its directory, or serve sc
   images pack), `server/internal/imaging`, `server/internal/avatar`.
 - Reader input: `server/internal/library/epub`, `server/internal/library/textimport` (`html.go`, `subtitles.go`,
   `decode.go`, `fetch.go`), `server/internal/library/sources`.
-- Personal restore (`server/internal/backup/restore.go`, `handlers_backup_restore.go`), themes
+- Personal restore (`server/internal/backup/restore.go`, `handlers_backup_restore.go`): a personal archive is
+  untrusted input from its own user. The manifest's SHA-256 sums are unkeyed (integrity, not authenticity), which
+  is accepted because the restore re-validates every entry and applies the routes' rules (group permissions, the
+  books quota); there is no MAC (#330 review). Themes
   (`server/internal/themes`), journal photos and OCR (`server/internal/journal/ocr.go`, the server's only
   `exec.Command`).
 - Sync pushes as a parser of client data: `server/internal/sync`.

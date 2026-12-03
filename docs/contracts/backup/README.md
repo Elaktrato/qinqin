@@ -8,6 +8,13 @@ implementation runs.
 
 ## Entries (Store or Deflate only, no encryption)
 
+The manifest's `sha256` per file is an integrity check, not authenticity: it is not keyed, so anyone who edits an
+archive (its own user included) can write matching sums. That is accepted, and no MAC is added, because a restore
+never trusts an archive: every entry is checked as untrusted input (names, caps, types and ranges, book files as
+chapter lists, the profile picture re-encoded), and what it writes then goes through the same rules as the routes
+(group permissions and the books quota, see [Restore rules in short](#restore-rules-in-short)). An edited archive can restore only
+what its user could have made through the app (#330 review).
+
 ```
 manifest.json            written LAST: format, formatVersion (2), appVersion, schemaVersion, createdAt,
                          user {id, username}, counts, files [{name, bytes, sha256}]
