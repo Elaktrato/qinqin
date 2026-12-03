@@ -2,7 +2,7 @@
 // docker: node --test scripts/update-agent.test.mjs
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { chmodSync, existsSync, mkdtempSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { chmodSync, existsSync, lstatSync, mkdtempSync, readdirSync, readFileSync, symlinkSync, writeFileSync, mkdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { test } from 'node:test';
@@ -116,4 +116,68 @@ test('a failing pull is reported', () => {
 	assert.equal(st.state, 'failed');
 	assert.match(st.message, /pull failed/);
 	assert.deepEqual(a.calls(), ['compose pull qinqin']);
+});
+
+// #330 review infra-1: the shared updates directory is writable by the
+// container, which may plant symlinks there. The agent runs as root on the
+// host, so it must never follow one.
+test('a request.taken symlink to a host directory does not receive the request', () => {
+	const a = setup();
+	const hostDir = join(dirname(a.updates), 'host-cron.d');
+	mkdirSync(hostDir);
+	writeFileSync(join(a.updates, 'request.json'), '* * * * * root id > /tmp/pwned\n');
+	symlinkSync(hostDir, join(a.updates, 'request.taken'));
+	a.run();
+	assert.deepEqual(readdirSync(hostDir), []);
+	assert.deepEqual(a.calls(), []);
+});
+
+test('planted status symlinks never overwrite a host file', () => {
+	const a = setup();
+	const hostFile = join(dirname(a.updates), 'shadow');
+	writeFileSync(hostFile, 'precious host file\n');
+	symlinkSync(hostFile, join(a.updates, 'status.json'));
+	// The container cannot see host PIDs, so it sprays a range of .status.<pid>.
+	const base = spawnSync('sh', ['-c', 'echo $$'], { encoding: 'utf8' }).stdout.trim();
+	for (let p = Number(base); p < Number(base) + 3000; p++) symlinkSync(hostFile, join(a.updates, `.status.${p}`));
+	a.request(good);
+	const r = a.run();
+	assert.equal(r.status, 0, r.stderr);
+	assert.equal(readFileSync(hostFile, 'utf8'), 'precious host file\n');
+	assert.equal(lstatSync(join(a.updates, 'status.json')).isSymbolicLink(), false);
+	assert.equal(a.status().state, 'done');
+});
+
+test('a request.json that is a symlink is refused without reading its target', () => {
+	const a = setup();
+	const hostFile = join(dirname(a.updates), 'elsewhere.json');
+	writeFileSync(hostFile, JSON.stringify(good) + '\n');
+	symlinkSync(hostFile, join(a.updates, 'request.json'));
+	const r = a.run();
+	assert.notEqual(r.status, 0);
+	assert.deepEqual(a.calls(), []);
+	assert.equal(a.status().state, 'failed');
+	assert.equal(existsSync(join(a.updates, 'request.json')), false);
+	assert.equal(readFileSync(hostFile, 'utf8'), JSON.stringify(good) + '\n');
+});
+
+test('a request.json that is not a regular file (a FIFO) is refused without hanging', () => {
+	const a = setup();
+	const mk = spawnSync('mkfifo', [join(a.updates, 'request.json')]);
+	if (mk.status !== 0) return;
+	const r = spawnSync('sh', [script], {
+		env: { PATH: process.env.PATH, QINQIN_AGENT_CONF: join(dirname(a.updates), 'agent.conf') },
+		encoding: 'utf8',
+		timeout: 10000
+	});
+	assert.equal(r.error, undefined, 'the agent hung on a FIFO');
+	assert.notEqual(r.status, 0);
+	assert.deepEqual(a.calls(), []);
+});
+
+test('the agent leaves no file of its own with a predictable name in the shared directory', () => {
+	const a = setup();
+	a.request(good);
+	assert.equal(a.run().status, 0);
+	assert.deepEqual(readdirSync(a.updates).sort(), ['status.json']);
 });

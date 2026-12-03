@@ -24,22 +24,39 @@ SERVICE=${SERVICE:-qinqin}
 STATE_DIR=${STATE_DIR:-/var/lib/qinqin-update}
 DOCKER=${DOCKER:-docker}
 
+# The shared directory is writable by the container, so every name in it may be
+# a symlink, a FIFO or a directory the container planted (#330 review infra-1).
+# The agent never opens, follows or creates a file there by name: the request
+# is renamed (mv -T: never into a directory) into STATE_DIR, which is root-only
+# and outside the share, and checked there; status.json is written in STATE_DIR
+# and renamed over the old one, which replaces a planted symlink instead of
+# following it.
 req="$UPDATES_DIR/request.json"
-[ -f "$req" ] || exit 0
-taken="$UPDATES_DIR/request.taken"
-mv -f "$req" "$taken"
+[ -e "$req" ] || [ -L "$req" ] || exit 0
+umask 077
+mkdir -p "$STATE_DIR"
+taken="$STATE_DIR/request.$$"
+rm -rf -- "$taken"
+mv -T -f -- "$req" "$taken"
+trap 'rm -rf -- "$taken"' EXIT
 
 now() { date -u +%Y-%m-%dT%H:%M:%SZ; }
 
 # status STATE MESSAGE: writes status.json atomically (the message is the
 # agent's own text, never the request's).
 status() {
-	tmp="$UPDATES_DIR/.status.$$"
+	tmp=$(mktemp "$STATE_DIR/status.XXXXXX")
 	printf '{"nonce":"%s","state":"%s","at":"%s","message":"%s"}\n' "$nonce" "$1" "$(now)" "$2" >"$tmp"
-	mv -f "$tmp" "$UPDATES_DIR/status.json"
+	chmod 0644 "$tmp"
+	mv -T -f -- "$tmp" "$UPDATES_DIR/status.json"
 }
 
-body=$(head -c 4096 "$taken" | tr -d '\n\r')
+nonce=""
+if [ -L "$taken" ] || [ ! -f "$taken" ]; then
+	status failed "the request is not a regular file"
+	exit 1
+fi
+body=$(head -c 4096 -- "$taken" | tr -d '\n\r')
 nonce=$(printf '%s' "$body" | sed -n 's/.*"nonce"[[:space:]]*:[[:space:]]*"\([0-9a-f]*\)".*/\1/p')
 tag=$(printf '%s' "$body" | sed -n 's/.*"tag"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p')
 
@@ -53,7 +70,6 @@ if ! printf '%s' "$tag" | grep -Eqx 'latest|v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.
 	exit 1
 fi
 
-mkdir -p "$STATE_DIR"
 seen="$STATE_DIR/seen-nonces"
 touch "$seen"
 if grep -qx "$nonce" "$seen"; then

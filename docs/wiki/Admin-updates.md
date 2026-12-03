@@ -87,7 +87,7 @@ qinqin asks it to update only its own image repository. Verified only against a 
 
 ### The host agent
 
-For plain `docker compose` on a Linux host: `deploy/host-agent/` in the repository has the script, a systemd path unit that watches for the request, its service and an example configuration, with install steps in its README. The container gets a shared directory (`QINQIN_UPDATE_AGENT_DIR`, mounted from the host); the agent runs as root on the host, takes only a release tag (or `latest`) from the request, never an image name, refuses a request it has already applied, sets `QINQIN_IMAGE` in the compose `.env`, pulls, recreates the qinqin service and writes its status back, which the page shows.
+For plain `docker compose` on a Linux host: `deploy/host-agent/` in the repository has the script, a systemd path unit that watches for the request, its service and an example configuration, with install steps in its README. The container gets a shared directory (`QINQIN_UPDATE_AGENT_DIR`, mounted from the host); the agent runs as root on the host, takes only a release tag (or `latest`) from the request, never an image name, refuses a request it has already applied, treats every name in the shared directory as the container's (it moves the request into its own root-only state directory before reading it, refuses a request that is not a plain file, and never follows a link the container left there), sets `QINQIN_IMAGE` in the compose `.env`, pulls, recreates the qinqin service and writes its status back, which the page shows.
 
 ### Not recommended: the Docker socket in qinqin
 

@@ -282,6 +282,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   drawn and one stroke flickered); **Play** after **Pause** plays every stroke again; the page no longer jumps by
   about 37 px when the stroke data arrives; the progress line is empty while **Loop** runs. Checked in a real browser
   in light and dark at 360 px (`e2e/tests/stroke-player.spec.ts`).
+- **Host update agent** (#330 review infra-1): the agent, which runs as root on the host, no longer follows links the
+  container leaves in the shared updates directory: it moves the request into its own root-only directory before
+  reading it, refuses anything but a plain file and replaces `status.json` instead of writing through it. Before, a
+  compromised container could make it drop a file into any host directory or overwrite a host file. Reinstall
+  `qinqin-update.sh` from this release.
 
 ## Security
 

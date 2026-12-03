@@ -89,7 +89,7 @@ token in `localStorage` (`qinqin.token`, `apps/web/src/lib/api/client.ts`).
 | Outbound request guard | `netguard`: link-local, metadata, unspecified and multicast never; loopback and private only with the feature's `QINQIN_*_ALLOW_PRIVATE`; the dialled address checked after DNS; redirects checked or not followed; no environment proxy where it would bypass the check; push always on the strict policy | `server/internal/netguard`, `server/internal/ai/netguard.go`, `server/internal/library/textimport/fetch.go`, `server/internal/library/sources`, `server/internal/webpush/send.go`, `server/internal/offsite/target.go`, `server/internal/update/trigger.go`, `server/cmd/qinqin/*_env.go` |
 | Client addresses | `X-Forwarded-For` believed only from trusted proxies (`QINQIN_TRUSTED_PROXIES`), walked from the right; addresses only as hashed in-memory limiter keys | `server/internal/api/client_ip.go` |
 | Metrics | A separate listener, off by default, a token required off loopback, no labels a request can choose freely | `server/internal/metrics`, `server/cmd/qinqin/metrics_env.go` |
-| Update path | The container never gets the Docker socket; provider secrets from the environment only; applying needs the password, the second step and a recent backup (or a recorded skip) | `server/internal/update`, `server/internal/api/handlers_update_apply.go`, `deploy/host-agent/` |
+| Update path | The container never gets the Docker socket; the host agent treats the shared directory as hostile (no symlink is followed, the request is moved into a root-only directory first); provider secrets from the environment only; applying needs the password, the second step and a recent backup (or a recorded skip) | `server/internal/update`, `server/internal/api/handlers_update_apply.go`, `deploy/host-agent/` |
 | Maintenance | A read-only mode that still lets sign-out, revocation, blocks and moderation through | `server/internal/maintenance`, `docs/contracts/maintenance/` |
 | Service worker | The API cache partitioned by SHA-256 of the `Authorization` value; other partitions deleted at sign-in, all at sign-out, a 401 deletes the partition; lookup rows scrubbed before caching; `no-store` answers never cached | `apps/web/src/service-worker.ts`, `apps/web/src/lib/pwa/sw/`, `docs/contracts/pwa/` |
 
@@ -195,7 +195,9 @@ Is the shipped deployment safe by default, and can the server be turned against 
 - CI and release: `.github/workflows/*.yml`, `.github/dependabot.yml`, `.github/vulnerability-exceptions.json`,
   `scripts/workflows.test.mjs`, `scripts/vuln-gate.test.mjs`.
 - The update path: `server/internal/update` (`check.go`, `provider.go`, `trigger.go`), `handlers_update_apply.go`,
-  `deploy/host-agent/qinqin-update.sh` (runs as root on the host and reads a request file the container writes).
+  `deploy/host-agent/qinqin-update.sh` (runs as root on the host and reads a request file the container writes; it
+  moves the request out of the shared directory before reading it and never follows a name the container controls,
+  `scripts/update-agent.test.mjs`).
 - Backups: `server/internal/backup`, `server/internal/offsite`, `server/cmd/qinqin/backup.go`, `backup_decrypt.go`.
 - Outbound requests: `server/internal/netguard` and every client on it (AI `server/internal/ai/netguard.go`, push
   `server/internal/webpush/send.go`, mail `server/internal/mail/send.go`, OIDC `server/internal/api/oidc_client.go`,
