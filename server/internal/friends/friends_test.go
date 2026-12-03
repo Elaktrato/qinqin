@@ -113,7 +113,7 @@ func TestAcceptCrossingDeclineUnfriend(t *testing.T) {
 	must(t, w.s.DeleteRequest(ctx, w.cat, in[0].ID))
 	// Unfriend removes both ways, the nudges and the goal.
 	must(t, w.s.Nudge(ctx, w.ben, w.cat, friends.NudgeKeepGoing))
-	_, err = w.s.SetGoal(ctx, w.ben, w.cat, 20, "2026-11-30")
+	_, err = w.s.SetGoal(ctx, w.ben, w.cat, 20, "2026-11-30", "2026-11-30")
 	must(t, err)
 	must(t, w.s.Unfriend(ctx, w.cat, w.ben))
 	if ok, _ := w.s.AreFriends(ctx, w.ben, w.cat); ok {
@@ -173,23 +173,23 @@ func TestSharedGoalProposeAccept(t *testing.T) {
 	w := newWorld(t)
 	befriend(t, w, w.ben, w.cat)
 	week := "2026-11-30"
-	if _, err := w.s.SetGoal(ctx, w.ben, w.cat, 4, week); !errors.Is(err, friends.ErrInput) {
+	if _, err := w.s.SetGoal(ctx, w.ben, w.cat, 4, week, week); !errors.Is(err, friends.ErrInput) {
 		t.Errorf("4 minutes: %v", err)
 	}
-	if _, err := w.s.SetGoal(ctx, w.ben, w.ann, 20, week); !errors.Is(err, friends.ErrNotFound) {
+	if _, err := w.s.SetGoal(ctx, w.ben, w.ann, 20, week, week); !errors.Is(err, friends.ErrNotFound) {
 		t.Errorf("a goal with a stranger: %v", err)
 	}
-	g, err := w.s.SetGoal(ctx, w.ben, w.cat, 20, week)
+	g, err := w.s.SetGoal(ctx, w.ben, w.cat, 20, week, week)
 	must(t, err)
 	if g.Accepted || g.ProposedBy != w.ben {
 		t.Errorf("proposal %+v", g)
 	}
 	// The proposer repeating it does not accept it.
-	g, _ = w.s.SetGoal(ctx, w.ben, w.cat, 20, week)
+	g, _ = w.s.SetGoal(ctx, w.ben, w.cat, 20, week, week)
 	if g.Accepted {
 		t.Error("the proposer accepted their own goal")
 	}
-	g, _ = w.s.SetGoal(ctx, w.cat, w.ben, 20, week)
+	g, _ = w.s.SetGoal(ctx, w.cat, w.ben, 20, week, week)
 	if !g.Accepted {
 		t.Errorf("same minutes by the friend: %+v, want accepted", g)
 	}
@@ -198,7 +198,7 @@ func TestSharedGoalProposeAccept(t *testing.T) {
 		t.Errorf("goal %+v", got)
 	}
 	// Other minutes: a new proposal.
-	g, _ = w.s.SetGoal(ctx, w.cat, w.ben, 30, week)
+	g, _ = w.s.SetGoal(ctx, w.cat, w.ben, 30, week, week)
 	if g.Accepted || g.ProposedBy != w.cat {
 		t.Errorf("counter proposal %+v", g)
 	}

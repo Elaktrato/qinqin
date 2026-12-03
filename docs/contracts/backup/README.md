@@ -151,6 +151,12 @@ drafts, tombstoned (deleted) keyed rows and typed study rows, own sentences, the
 dictionary and pack content, data packages (`<data>/packages`: shared data, rebuilt by the server, never user
 data). A restore never changes who can sign in.
 
+Rows kept on a restore that name a workspace (workspace-limited access tokens, journal shares, shared decks,
+challenge targets, reminder facts, and the reactions to the user's milestones, whose item id names the workspace)
+follow the workspace to its new id. A row of a workspace the archive does not hold is handled as a workspace delete
+handles it: the token (audited), the journal share and the challenge target go, a shared deck stays
+(`restore_community_test.go`; `TestEveryKeptWorkspaceTableIsRemapped` holds every kept table with a `workspace_id` to it).
+
 ## Caps (checked on the bytes read, declared sizes ignored)
 
 Upload 128 MiB (a server never PRODUCES an archive above its own upload cap, 2 GiB expanded or 64 MiB per book:
