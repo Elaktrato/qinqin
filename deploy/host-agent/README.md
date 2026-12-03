@@ -28,4 +28,8 @@ services:
 ```
 
 Edit `PathExists=` in `qinqin-update.path` if your directory differs. The agent takes only the tag from a request
-(`latest` or a release tag), never an image repository, and refuses a request it has already applied.
+(`latest` or a release tag), never an image repository, and refuses a request it has already applied. The
+shared directory is writable by the container, so the agent treats every name in it as hostile: it moves the request
+into `STATE_DIR` (root-only, outside the share) before reading it, refuses anything but a plain file, and writes
+`status.json` by renaming a file from `STATE_DIR` over it, never by following a link. Keep `STATE_DIR` outside the
+shared directory.

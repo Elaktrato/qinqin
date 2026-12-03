@@ -22,9 +22,10 @@
 	// goes through these settings and carries the public URL.
 	let ownPassword = $state('');
 	let ownCode = $state('');
+	let ownPasskey = $state('');
 	let sawCodeInvalid = $state(false);
-	const needsCode = $derived(reauthNeedsCode(app.auth.user?.mfa?.totp, sawCodeInvalid));
-	const reauthOk = $derived(reauthReady(ownPassword, needsCode, ownCode));
+	const needsCode = $derived(reauthNeedsCode(app.auth.user?.mfa, sawCodeInvalid));
+	const reauthOk = $derived(reauthReady(ownPassword, needsCode, ownCode, ownPasskey));
 	let saveFields = $state<ReturnType<typeof ReauthFields> | null>(null);
 	let removeFields = $state<ReturnType<typeof ReauthFields> | null>(null);
 
@@ -58,7 +59,7 @@
 					typeof raw.category === 'string' ? raw.category : '',
 					typeof raw.smtpCode === 'number' ? raw.smtpCode : undefined
 				);
-			} else if (reauthFields && ['wrong_password', 'code_invalid', 'rate_limited'].includes(body?.error ?? '')) {
+			} else if (reauthFields && ['wrong_password', 'code_invalid', 'rate_limited', 'confirmation_invalid'].includes(body?.error ?? '')) {
 				// the administrator's own re-authentication was refused
 				refused = body!.error;
 				error = reauthError(refused);
@@ -70,6 +71,7 @@
 			}
 		} finally {
 			busy = false;
+			ownPasskey = ''; // a confirmation is spent by the attempt
 		}
 		if (refused && reauthFields) {
 			if (refused === 'code_invalid') sawCodeInvalid = true;
@@ -85,9 +87,9 @@
 		event.preventDefault();
 		if (!draft || !reauthOk) return;
 		void run(async () => {
-			saved = await putSmtp({ ...payloadFrom(draft!), ...reauthBody(ownPassword, needsCode, ownCode) });
+			saved = await putSmtp({ ...payloadFrom(draft!), ...reauthBody(ownPassword, needsCode, ownCode, ownPasskey) });
 			draft = draftFrom(saved);
-			ownPassword = ownCode = '';
+			ownPassword = ownCode = ownPasskey = '';
 			status = t('admin.email.saved');
 		}, t('admin.email.error.save'), () => saveFields);
 	};
@@ -100,8 +102,8 @@
 
 	const remove = () =>
 		run(async () => {
-			await deleteSmtp(reauthBody(ownPassword, needsCode, ownCode));
-			ownPassword = ownCode = '';
+			await deleteSmtp(reauthBody(ownPassword, needsCode, ownCode, ownPasskey));
+			ownPassword = ownCode = ownPasskey = '';
 			saved = await getSmtp();
 			draft = draftFrom(saved);
 			confirmRemove = false;
@@ -182,7 +184,7 @@
 				required
 			/>
 			{#if !confirmRemove}
-				<ReauthFields bind:this={saveFields} bind:password={ownPassword} bind:code={ownCode} {needsCode} passwordLabel={t('admin.email.ownPasswordSave')} />
+				<ReauthFields bind:this={saveFields} bind:password={ownPassword} bind:code={ownCode} bind:passkey={ownPasskey} {needsCode} passwordLabel={t('admin.email.ownPasswordSave')} />
 			{/if}
 			<div class="actions">
 				<Button type="submit" variant="primary" disabled={busy || confirmRemove || !reauthOk}>{t('admin.email.save')}</Button>
@@ -197,11 +199,11 @@
 			<h3>{t('admin.email.remove.title')}</h3>
 			{#if confirmRemove}
 				<p>{t('admin.email.remove.text')}</p>
-				<ReauthFields bind:this={removeFields} bind:password={ownPassword} bind:code={ownCode} {needsCode} passwordLabel={t('admin.email.ownPasswordRemove')} />
+				<ReauthFields bind:this={removeFields} bind:password={ownPassword} bind:code={ownCode} bind:passkey={ownPasskey} {needsCode} passwordLabel={t('admin.email.ownPasswordRemove')} />
 				<Button tone="danger" disabled={busy || !reauthOk} onclick={remove}>{t('admin.email.remove.yes')}</Button>
-				<Button onclick={() => ((confirmRemove = false), (ownPassword = ownCode = ''))}>{t('common.action.cancel')}</Button>
+				<Button onclick={() => ((confirmRemove = false), (ownPassword = ownCode = ownPasskey = ''))}>{t('common.action.cancel')}</Button>
 			{:else}
-				<Button tone="danger" onclick={() => ((confirmRemove = true), (ownPassword = ownCode = ''))}
+				<Button tone="danger" onclick={() => ((confirmRemove = true), (ownPassword = ownCode = ownPasskey = ''))}
 					>{t('admin.email.remove.open')}</Button
 				>
 			{/if}

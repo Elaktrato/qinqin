@@ -28,6 +28,7 @@ export function popupView(settings: AddonSettings, check: CheckResult | null): P
 		switch (check.problem) {
 			case 'token':
 			case 'server':
+			case 'insecure':
 				return { kind: 'notSetUp', reason: 'token' };
 			case 'tokenWorkspace':
 				return { kind: 'notSetUp', reason: 'tokenWorkspace' };

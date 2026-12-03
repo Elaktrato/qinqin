@@ -30,7 +30,8 @@
 #                    the data volume; it is never written to /data.
 #   QINQIN_IMAGE     default ghcr.io/elaktrato/qinqin:latest. Pin a release,
 #                    e.g. ghcr.io/elaktrato/qinqin:v0.4.1 (tags: latest, v*, sha).
-#   QINQIN_PORT      published host port, default 8080.
+#   QINQIN_PORT      published host port, default 8080; 127.0.0.1:8080
+#                    publishes it on loopback only (a reverse proxy on the host).
 # Backups: users download their data in the app; admins create server backups
 #                    (Settings, Admin, Backup) or run `docker exec <c> qinqin backup --out /data/backups/x.tar.gz`.
 #                    /data/backups lives in the data volume; bind-mount a host path there to keep archives outside it.
@@ -89,12 +90,15 @@
 #                    /data/updates).
 #   QINQIN_TRUSTED_PROXIES  which peers may tell the server a client's address
 #                    through X-Forwarded-For (sign-in limits are per client).
-#                    Empty = private networks (right behind a reverse proxy on
-#                    a Docker or LAN network). "none" = ignore the header:
-#                    set it when NOTHING reverse-proxies to qinqin, because a
-#                    client that reaches the port directly could otherwise
-#                    forge the header and dodge the per-client limits. Or a
-#                    comma list of CIDRs/addresses (a CDN's ranges, one proxy).
+#                    Default here: "none", the header is ignored. Docker's
+#                    userland proxy (IPv6 clients, loopback, rootless or
+#                    desktop Docker) can make any client arrive from the
+#                    bridge gateway, a private address, so trusting private
+#                    peers by default would let clients forge the header.
+#                    Behind a reverse proxy, name it: "private" (a proxy on a
+#                    Docker or LAN network; then publish the port on loopback,
+#                    QINQIN_PORT=127.0.0.1:8080, or not at all) or a comma
+#                    list of CIDRs/addresses (one proxy, a CDN's ranges).
 #   QINQIN_EXTENSION_ORIGINS  which browser add-on addresses may call the token
 #                    routes (CORS). Empty = the qinqin add-on in Chromium
 #                    browsers. "none" = no add-on. Or a comma list of exact
@@ -158,7 +162,7 @@ services:
       QINQIN_BACKUP_LOCAL_DIR: ${QINQIN_BACKUP_LOCAL_DIR:-}
       QINQIN_BACKUP_ALLOW_PRIVATE: ${QINQIN_BACKUP_ALLOW_PRIVATE:-}
       QINQIN_AI_PROVIDER: ${QINQIN_AI_PROVIDER:-}
-      QINQIN_TRUSTED_PROXIES: ${QINQIN_TRUSTED_PROXIES:-}
+      QINQIN_TRUSTED_PROXIES: ${QINQIN_TRUSTED_PROXIES:-none}
       QINQIN_EXTENSION_ORIGINS: ${QINQIN_EXTENSION_ORIGINS:-}
       QINQIN_UPDATE_TOKEN: ${QINQIN_UPDATE_TOKEN:-}
       # The image this container runs, so Settings, Admin, Updates knows its tag.

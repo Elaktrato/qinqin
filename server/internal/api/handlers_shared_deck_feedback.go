@@ -94,8 +94,9 @@ func (s *server) handleUnrateSharedDeck(w http.ResponseWriter, r *http.Request) 
 }
 
 // handleSharedDeckComments serves GET /api/shared-decks/{id}/comments:
-// {comments}, newest first with their replies; people on either side of a
-// block are left out.
+// {comments}, newest first with their replies; people the caller cannot
+// reach (a block either way, or the contact rule: #330 review authz-2) are
+// left out, and so are the replies under their comments.
 func (s *server) handleSharedDeckComments(w http.ResponseWriter, r *http.Request) {
 	u := s.requireUser(w, r)
 	if u == nil {
@@ -105,12 +106,11 @@ func (s *server) handleSharedDeckComments(w http.ResponseWriter, r *http.Request
 	if !ok {
 		return
 	}
-	blocked, err := s.blockedPeers(r, u)
-	if err != nil {
-		writeInternal(w, r)
-		return
+	reach := s.reachOf(r, u)
+	list, err := s.sharedDecks().Comments(r.Context(), d.ID, u.ID, func(id int64) bool { return !reach.ok(id) })
+	if err == nil {
+		err = reach.err
 	}
-	list, err := s.sharedDecks().Comments(r.Context(), d.ID, u.ID, func(id int64) bool { return blocked[id] })
 	if err != nil {
 		writeInternal(w, r)
 		return

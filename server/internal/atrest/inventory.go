@@ -76,7 +76,7 @@ var Inventory = []Entry{
 	{"password_resets", "token_hash", Hashed, "SHA-256 of a 256-bit reset link token"},
 	{"auth_challenges", "token_hash", Hashed, "SHA-256 of a 256-bit sign-in challenge token"},
 	{"auth_challenges", "code_hash", Hashed, "SHA-256 of an emailed one-time code (10 minutes, 5 tries)"},
-	{"mfa_recovery_codes", "code_hash", Hashed, "argon2id of a single-use recovery code"},
+	{"mfa_recovery_codes", "code_hash", Hashed, "SHA-256 (domain-separated) of a single-use recovery code of 80 random bits: too many to try even offline, so no slow hash is needed"},
 
 	// Encrypted with something else.
 	{"offsite_backup_settings", "key_wrapped", Encrypted, "the off-site backup key's private half, encrypted with the administrator's passphrase (age scrypt); the server cannot open it"},

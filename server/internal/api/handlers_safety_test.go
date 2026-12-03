@@ -188,9 +188,12 @@ func TestEverySocialRouteIsDeclared(t *testing.T) {
 		t.Errorf("social routes not declared in socialRoutes (api/safety_social.go): %v", got)
 	}
 	// The rule itself, on routes a later feature might add.
-	later := []string{"POST /api/friends/requests", "POST /api/decks/{id}/share", "GET /api/feed", "POST /api/journal/entries/{id}/comments", "GET /api/decks"}
+	later := []string{"POST /api/friends/requests", "POST /api/decks/{id}/share", "GET /api/feed", "POST /api/journal/entries/{id}/comments", "GET /api/decks",
+		// #330 review authz-2: the shared decks, the activity feed and avatars are social too.
+		"DELETE /api/shared-decks/{id}/rating", "GET /api/activity/groups/{id}", "GET /api/avatars/{userId}"}
 	got := api.UndeclaredSocialRoutes(later, map[string]string{}, map[string]string{})
-	if strings.Join(got, ",") != "POST /api/friends/requests,POST /api/decks/{id}/share,GET /api/feed,POST /api/journal/entries/{id}/comments" {
+	if strings.Join(got, ",") != "POST /api/friends/requests,POST /api/decks/{id}/share,GET /api/feed,POST /api/journal/entries/{id}/comments,"+
+		"DELETE /api/shared-decks/{id}/rating,GET /api/activity/groups/{id},GET /api/avatars/{userId}" {
 		t.Errorf("undeclared %v", got)
 	}
 	if got := api.UndeclaredSocialRoutes(later[:2], map[string]string{"POST /api/friends/requests": "body userId"}, map[string]string{"POST /api/decks/{id}/share": "exports a file"}); len(got) != 0 {

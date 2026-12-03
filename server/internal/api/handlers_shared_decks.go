@@ -170,11 +170,10 @@ func (s *server) handleListSharedDecks(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	// The listing leaves out people on either side of a block in SQL
-	// (safety.NotBlockedSQL); this marks the interaction check made.
-	if _, err := s.blockedPeers(r, u); err != nil {
-		writeInternal(w, r)
-		return
-	}
+	// (safety.NotBlockedSQL), and then the authors the contact rule keeps
+	// the caller from (#330 review authz-2: GET /api/shared-decks/{id}
+	// answers 404 for those). The page may come out shorter than the limit.
+	reach := s.reachOf(r, u)
 	q := r.URL.Query()
 	lang := strings.ToLower(strings.TrimSpace(q.Get("language")))
 	sort := q.Get("sort")
@@ -187,9 +186,15 @@ func (s *server) handleListSharedDecks(w http.ResponseWriter, r *http.Request) {
 		writeInternal(w, r)
 		return
 	}
-	out := make([]sharedDeckView, len(decks))
-	for i, d := range decks {
-		out[i] = sharedDeckOf(d, u)
+	out := make([]sharedDeckView, 0, len(decks))
+	for _, d := range decks {
+		if reach.ok(d.UserID) {
+			out = append(out, sharedDeckOf(d, u))
+		}
+	}
+	if reach.err != nil {
+		writeInternal(w, r)
+		return
 	}
 	writeJSON(w, http.StatusOK, map[string]any{"decks": out})
 }

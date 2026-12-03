@@ -5,6 +5,53 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #330 review — backup, storage: a restore's books keep the books quota (contract 126)
+
+- **Personal restore** (`backup/README.md`, `storage/README.md`, `auth/errors.json`): a book file must be a list of
+  chapters within an EPUB import's limits, else the stage is invalid; applying a restore checks the archive's books
+  against the `books` quota (the current books not counted) and ends with the stage error `quota_exceeded` when they
+  do not fit.
+
+## #330 review — backup, group permissions: a restore applies the permissions (contract 125)
+
+- **Personal restore** (`backup/README.md`, `group-permissions/keys.json` parts): without `changeLanguage`,
+  `changeTheme` or `uploadTexts` the restore keeps the current interface language, own themes and theme choice and
+  leaves the archive's books out. The finished restore's `result` gains `skipped` (a list of `interfaceLanguage`,
+  `ownThemes`, `themeChoice`, `books`; empty when nothing was skipped).
+
+## #330 review — challenges: participants follow the contact rule (contract 124)
+
+- **`GET /api/challenges/{id}`** (`challenges/README.md`): the people list, the ranking and the total leave out the
+  participants the contact rule keeps from the viewer (`directContact`), as they leave out people across a block.
+
+## #330 review — yomitan, storage: dictionaries and epubs count what they store (contract 123)
+
+- **Quota** (`yomitan/README.md`): a personal or group dictionary counts (and is checked as) the sum of its zip
+  entries' sizes, not the file's size, and may unpack to at most 256 MiB (413 `too_large`).
+- **Quotas** (`storage/README.md`): an epub upload counts the larger of the file and the chapters it stores.
+
+## #330 review — storage: catalogue imports count towards the books quota (contract 122)
+
+- **Quotas** (`storage/README.md`): `POST /api/library/sources/{source}/import` answers 413 `quota_exceeded` like a
+  text import when the book does not fit the books quota or the total (before: never checked).
+
+## #330 review — safety: a hide belongs to its scope (contract 121)
+
+- **Moderation** (`safety/README.md`): a report answers `hiddenHere` next to `hidden`: whether this queue may lift the
+  hide. A group admin's `unhide` lifts only the hide made from that group's queue and answers 403 `forbidden` when the
+  item is hidden by the server's administration or another group only; a server admin's lifts every hide. Clients
+  offer unhide on `hiddenHere`.
+
+## #330 review — accounts: one re-authentication rule for administrators (contract 120)
+
+- **Administrator re-authentication** (`auth/README.md`, `admin-reauth.json`): every re-authenticated admin route now
+  takes `passkeyConfirmation` instead of `currentPassword`/`code`, and an administrator whose second step is a passkey
+  gives a recovery code as `code` with the password (before: the password alone; 403 `code_invalid` now). The bulk
+  actions and the inactive account policy already did; it is one rule now.
+- `PUT /api/account/email` asks a passkey-only account for a recovery code (or a passkey confirmation) too.
+- A provider sign-in answers 409 `provider_account_exists` only where it could otherwise make a new account; with
+  sign-up closed to it the answer is 403 `oidc_not_linked`.
+
 ## Fix wave — safety report kinds (contract 119)
 
 - `safety/rules.json` `kinds` now lists every kind a report may name on this server: `deck` (#142) and `deckComment`

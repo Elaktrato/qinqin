@@ -655,16 +655,15 @@ func TestOIDCEmailMatchNeverTakesOverAnAccount(t *testing.T) {
 	_ = alice
 	attacker := map[string]any{"sub": "attacker", "email": "Alice@corp.example", "email_verified": true}
 
-	// Registration closed: told nothing beyond "not linked" or the mailbox case,
-	// and never signed in as alice.
-	for _, mode := range []string{"closed", "open"} {
-		if mode == "open" {
-			e.registration(t, "open")
-		}
-		r, out := e.signIn(t, attacker, nil)
-		if r.StatusCode != 409 || out["error"] != "provider_account_exists" || out["token"] != nil {
-			t.Fatalf("%s: verified email match = %d %v", mode, r.StatusCode, out)
-		}
+	// Registration closed: told nothing beyond "not linked" (#330 review: the
+	// mailbox case is told only where a new account could be made), and never
+	// signed in as alice.
+	if r, out := e.signIn(t, attacker, nil); r.StatusCode != 403 || out["error"] != "oidc_not_linked" || out["token"] != nil {
+		t.Fatalf("closed: verified email match = %d %v", r.StatusCode, out)
+	}
+	e.registration(t, "open")
+	if r, out := e.signIn(t, attacker, nil); r.StatusCode != 409 || out["error"] != "provider_account_exists" || out["token"] != nil {
+		t.Fatalf("open: verified email match = %d %v", r.StatusCode, out)
 	}
 	if n := e.count(t, `SELECT COUNT(*) FROM oidc_links`); n != 0 {
 		t.Fatalf("an email match made %d links", n)
@@ -988,5 +987,38 @@ func TestBulkPasswordChangeSkipsAndSignsOutAProviderOnlyAccount(t *testing.T) {
 	// The next provider sign-in is a full session, not a forced change.
 	if r, out := e.signIn(t, sub("carol-kc"), nil); r.StatusCode != 200 || out["status"] != "ok" {
 		t.Fatalf("carol after the bulk action = %d %v", r.StatusCode, out)
+	}
+}
+
+// #330 accounts review: whether an address has an account is told (409
+// provider_account_exists) only when the sign-in could otherwise make a new
+// account; where sign-up is closed to it, the answer is the same
+// oidc_not_linked as for any other unlinked provider account.
+func TestOIDCAccountExistsIsToldOnlyWhereSignUpIsPossible(t *testing.T) {
+	e := newOIDCEnv(t)
+	e.addProvider(t, nil)
+	registerUser(t, e.url, "alice", e.owner)
+	e.db.Exec(`UPDATE users SET email = 'alice@corp.example', email_norm = 'alice@corp.example', email_verified_at = 't' WHERE username = 'alice'`)
+	vouched := map[string]any{"sub": "probe", "email": "alice@corp.example", "email_verified": true}
+	unknown := map[string]any{"sub": "probe2", "email": "nobody@corp.example", "email_verified": true}
+	same := func(label string) {
+		t.Helper()
+		r1, o1 := e.signIn(t, vouched, nil)
+		r2, o2 := e.signIn(t, unknown, nil)
+		if r1.StatusCode != 403 || o1["error"] != "oidc_not_linked" || r2.StatusCode != r1.StatusCode || o2["error"] != o1["error"] {
+			t.Errorf("%s: taken address = %d %v, free address = %d %v; want both 403 oidc_not_linked", label, r1.StatusCode, o1, r2.StatusCode, o2)
+		}
+	}
+	same("closed")
+	e.registration(t, "open")
+	same("open, provider without sign-ups")
+	e.setProvider(t, map[string]any{"allowSignup": true})
+	e.registration(t, "invite")
+	same("invite only, no invite")
+	e.registration(t, "approval")
+	same("approval")
+	e.registration(t, "open")
+	if r, out := e.signIn(t, vouched, nil); r.StatusCode != 409 || out["error"] != "provider_account_exists" {
+		t.Errorf("open with sign-ups = %d %v, want 409 provider_account_exists", r.StatusCode, out)
 	}
 }

@@ -19,10 +19,10 @@ token in `localStorage` (`qinqin.token`, `apps/web/src/lib/api/client.ts`).
 
 | Asset | Where it lives | Why it matters |
 |---|---|---|
-| Accounts and credentials | `users.hash` (argon2id), `mfa_totp` (sealed), `mfa_recovery_codes` (argon2id), `passkeys` (public keys), `oidc_links`, `registration_requests` | Taking over an account, above all an administrator's |
+| Accounts and credentials | `users.hash` (argon2id), `mfa_totp` (sealed), `mfa_recovery_codes` (SHA-256 of 80-bit random codes), `passkeys` (public keys), `oidc_links`, `registration_requests` | Taking over an account, above all an administrator's |
 | Sessions and tokens | `sessions.token_hash`, `access_tokens.token_hash` (SHA-256), the web's `qinqin.token`, the service worker's API cache | A live bearer token is the account; there is no cookie or CSRF layer to fall back on |
 | Single-use credentials | `invites`, `password_resets`, `auth_challenges` (SHA-256), download tickets in a path | Invite links create accounts; reset links and codes take them over |
-| Study data | Workspaces, cards, review events, notes, own sentences, stats, the search index of own texts | Private by default; personal exports and restores move all of it |
+| Study data | Workspaces, cards, review events, notes, own sentences, stats, the search index of own texts | Private by default; personal exports and restores move all of it (a restore applies the group permissions the routes apply, #330 review authz-1) |
 | Journals and shared content | Journal entries (draft photos under `/data/journal/<user>/`), shared journal entries and comments, shared library books (`/data/books/<user>/`), shared notes and decks, corrections, challenges, the activity feed, friends, avatars | Personal writing; shared items cross from one user to others and are rendered in their browsers |
 | AI keys and provider credentials | `ai_keys.ciphertext` (sealed, bound to user, provider and a custom endpoint's address); admin-registered custom endpoints | Cost and access at a third party in the user's name; a custom endpoint is an outbound target an admin chooses |
 | Server secrets | `QINQIN_SECRET` (+ `_PREVIOUS`); the SMTP password, OIDC client secrets, the S3/WebDAV credential and the VAPID private key (sealed, `server/internal/atrest/inventory.go`); `QINQIN_UPDATE_URL`, `QINQIN_UPDATE_PROVIDER_TOKEN`, `QINQIN_UPDATE_TOKEN`, `QINQIN_METRICS_TOKEN` (environment only) | Each opens a door outside qinqin: the mailbox, the identity provider, the backup bucket, the Docker host |
@@ -35,7 +35,7 @@ token in `localStorage` (`qinqin.token`, `apps/web/src/lib/api/client.ts`).
 |---|---|---|
 | Anonymous | Public routes (`access: public` in `docs/contracts/auth/permissions.json`): sign-in, registration (when open), reset, invites, lookups and segmentation, `/healthz`, `/api/version`, the web app's files, CSP reports | An account, enumeration, a denial of service, a way past the sign-in throttles |
 | Signed-in user | `user`/`session` routes for their own data; personal access tokens (`qq_pat_…`, `read`/`write`); uploads (epub, text, photos, avatar, own theme, personal restore); sync pushes | Another user's data, workspace or group, an admin route, more storage or CPU than the quotas allow |
-| Group admin | `group-admin` routes of their own groups (#313): members, group permissions (#319), classes, removing shared books, challenges | Members' data beyond what the group shows, another group, server-admin powers |
+| Group admin | `group-admin` routes of their own groups (#313): members, group permissions (#319), classes, removing shared books, challenges, their group's report queue (a hide they make is their group's; their unhide lifts only that, never a server admin's or another group's hide, #330 review authz-3) | Members' data beyond what the group shows, another group, server-admin powers |
 | Server administrator | Admin routes: users, settings, packs and dictionaries, AI endpoints, SMTP, OIDC, off-site backup, updates, maintenance, the audit log | Trusted with the server, not with users' plain-text secrets (sealed) or the host (no Docker socket); a stolen admin session is the attacker this protects against |
 | A malicious file | A pack, a Yomitan dictionary, an epub, a text or subtitle file, a fetched web page, an image, an SVG picture in an images pack, a theme, a personal backup | Code execution, a zip bomb, path traversal, stored XSS (the v0.8.0 finding came through an images pack), memory or CPU exhaustion |
 | A malicious author of shared content | Writes a shared journal entry, comment, correction, shared note, book, deck, challenge, display name or avatar | Script in other readers' browsers, harassment past a block, reaching people the contact rule keeps away |
@@ -85,11 +85,11 @@ token in `localStorage` (`qinqin.token`, `apps/web/src/lib/api/client.ts`).
 | Secrets at rest (#328) | Every secret-looking column classified (a test fails otherwise); AES-256-GCM sealing bound to the row; `qinqin secret status/rotate/forget-unreadable`; umask 077 and a tightened data directory; secrets never in API answers, the audit log or log lines (tested) | `server/internal/atrest`, `server/internal/secretbox`, `server/cmd/qinqin/secret.go`, `perms.go` |
 | Backups | The server backup download behind the password and second step, through a single-use ticket; personal exports hold no secrets (tested); off-site archives encrypted with age to a key only the admin's passphrase opens | `server/internal/backup`, `server/internal/offsite`, `server/internal/api/handlers_backup.go`, `handlers_admin_offsite.go` |
 | Social safety (#329) | Two-way silent blocks; `safety.CanInteract` before any person reaches another; the contact rule; reports and moderation; per-feature budgets | `server/internal/safety`, `server/internal/api/safety_social.go`, `handlers_safety.go`, `docs/contracts/safety/` |
-| Quotas (#317) | Per-user storage quotas by category, refused before writing; orphan sweeps | `server/internal/storage`, `server/internal/api/handlers_storage_quotas.go`, `docs/contracts/storage/` |
+| Quotas (#317) | Per-user storage quotas by category, refused before writing, a personal restore's books included (#330 review uploads-2); orphan sweeps | `server/internal/storage`, `server/internal/api/handlers_storage_quotas.go`, `docs/contracts/storage/` |
 | Outbound request guard | `netguard`: link-local, metadata, unspecified and multicast never; loopback and private only with the feature's `QINQIN_*_ALLOW_PRIVATE`; the dialled address checked after DNS; redirects checked or not followed; no environment proxy where it would bypass the check; push always on the strict policy | `server/internal/netguard`, `server/internal/ai/netguard.go`, `server/internal/library/textimport/fetch.go`, `server/internal/library/sources`, `server/internal/webpush/send.go`, `server/internal/offsite/target.go`, `server/internal/update/trigger.go`, `server/cmd/qinqin/*_env.go` |
-| Client addresses | `X-Forwarded-For` believed only from trusted proxies (`QINQIN_TRUSTED_PROXIES`), walked from the right; addresses only as hashed in-memory limiter keys | `server/internal/api/client_ip.go` |
+| Client addresses | `X-Forwarded-For` believed only from trusted proxies (`QINQIN_TRUSTED_PROXIES`; the compose file trusts none by default, because Docker's userland proxy makes outside clients look private), walked from the right; addresses only as hashed in-memory limiter keys | `server/internal/api/client_ip.go` |
 | Metrics | A separate listener, off by default, a token required off loopback, no labels a request can choose freely | `server/internal/metrics`, `server/cmd/qinqin/metrics_env.go` |
-| Update path | The container never gets the Docker socket; provider secrets from the environment only; applying needs the password, the second step and a recent backup (or a recorded skip) | `server/internal/update`, `server/internal/api/handlers_update_apply.go`, `deploy/host-agent/` |
+| Update path | The container never gets the Docker socket; the host agent treats the shared directory as hostile (no symlink is followed, the request is moved into a root-only directory first); provider secrets from the environment only; applying needs the password, the second step and a recent backup (or a recorded skip) | `server/internal/update`, `server/internal/api/handlers_update_apply.go`, `deploy/host-agent/` |
 | Maintenance | A read-only mode that still lets sign-out, revocation, blocks and moderation through | `server/internal/maintenance`, `docs/contracts/maintenance/` |
 | Service worker | The API cache partitioned by SHA-256 of the `Authorization` value; other partitions deleted at sign-in, all at sign-out, a 401 deletes the partition; lookup rows scrubbed before caching; `no-store` answers never cached | `apps/web/src/service-worker.ts`, `apps/web/src/lib/pwa/sw/`, `docs/contracts/pwa/` |
 
@@ -151,7 +151,10 @@ Can a file make the server crash, hang, write outside its directory, or serve sc
   images pack), `server/internal/imaging`, `server/internal/avatar`.
 - Reader input: `server/internal/library/epub`, `server/internal/library/textimport` (`html.go`, `subtitles.go`,
   `decode.go`, `fetch.go`), `server/internal/library/sources`.
-- Personal restore (`server/internal/backup/restore.go`, `handlers_backup_restore.go`), themes
+- Personal restore (`server/internal/backup/restore.go`, `handlers_backup_restore.go`): a personal archive is
+  untrusted input from its own user. The manifest's SHA-256 sums are unkeyed (integrity, not authenticity), which
+  is accepted because the restore re-validates every entry and applies the routes' rules (group permissions, the
+  books quota); there is no MAC (#330 review). Themes
   (`server/internal/themes`), journal photos and OCR (`server/internal/journal/ocr.go`, the server's only
   `exec.Command`).
 - Sync pushes as a parser of client data: `server/internal/sync`.
@@ -195,7 +198,9 @@ Is the shipped deployment safe by default, and can the server be turned against 
 - CI and release: `.github/workflows/*.yml`, `.github/dependabot.yml`, `.github/vulnerability-exceptions.json`,
   `scripts/workflows.test.mjs`, `scripts/vuln-gate.test.mjs`.
 - The update path: `server/internal/update` (`check.go`, `provider.go`, `trigger.go`), `handlers_update_apply.go`,
-  `deploy/host-agent/qinqin-update.sh` (runs as root on the host and reads a request file the container writes).
+  `deploy/host-agent/qinqin-update.sh` (runs as root on the host and reads a request file the container writes; it
+  moves the request out of the shared directory before reading it and never follows a name the container controls,
+  `scripts/update-agent.test.mjs`).
 - Backups: `server/internal/backup`, `server/internal/offsite`, `server/cmd/qinqin/backup.go`, `backup_decrypt.go`.
 - Outbound requests: `server/internal/netguard` and every client on it (AI `server/internal/ai/netguard.go`, push
   `server/internal/webpush/send.go`, mail `server/internal/mail/send.go`, OIDC `server/internal/api/oidc_client.go`,

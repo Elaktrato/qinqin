@@ -198,10 +198,13 @@ an unknown `status` as "not signed in".
 
 ## Administration (web only in v0.4.0)
 Email addresses are validated as: one `@`, an ASCII local part (non-ASCII is `422 invalid_email`), an IDNA domain
-stored in punycode, at most 254 bytes. Administrator re-authentication: the acting administrator's own `currentPassword` (`422 password_required`,
-`403 wrong_password`) and, from an administrator who has an authenticator, a `code` (authenticator or unused
-recovery code, `403 code_invalid`, checked after the password, its own per-user budget). An administrator whose
-only second step is the emailed code gives the password alone. Exactly these actions need it:
+stored in punycode, at most 254 bytes. Administrator re-authentication (one rule for every route below, #330 review
+accounts-1, contract 120): a `passkeyConfirmation` of this session (`403 confirmation_invalid`), or the acting
+administrator's own `currentPassword` (`422 password_required`, `403 wrong_password`) plus the second step, whatever
+it is: from an administrator with an authenticator a `code` (authenticator or unused recovery code), from one whose
+second step is a passkey an unused recovery code as `code` (`403 code_invalid`, checked after the password, its own
+per-user budget). An administrator whose only second step is the emailed code, or who has none, gives the password
+alone. Exactly these actions need it:
 
 | Route | When |
 |---|---|
@@ -211,7 +214,7 @@ only second step is the emailed code gives the password alone. Exactly these act
 | `POST /api/admin/users/{id}/reset-link` | always |
 | `POST /api/admin/users/{id}/mfa/reset` | always |
 | `PATCH /api/admin/settings/auth` | turning `mfaEnforced` off, `emailCodeLogin` on, opening `registration`, lowering `emailPolicy`, `signOutOthers: true`, a smaller `passwordMinLength`, a `passwordMaxAgeDays` turned off or made longer |
-| `POST /api/admin/users/bulk` | always, and stricter: a passkey confirmation, or the password plus the second step whatever it is (a recovery code when it is a passkey); see `admin-bulk.json` |
+| `POST /api/admin/users/bulk` | always; see `admin-bulk.json` |
 | `PUT` and `DELETE /api/admin/settings/smtp` | always (a new `publicUrl` also needs the stored mail password again) |
 | `POST /api/admin/backup` | always |
 
@@ -340,7 +343,8 @@ credentials -> [mfa] -> [password change] -> [enrolment] -> full.
   method after a provider), `mfa_enrollment_required`; 403 `password_login_required` when the account's only second
   step is email and it has a password. When the administrator trusts the provider's two-step sign-in (`trustMfa`),
   the sign-in is complete by itself. Refusals: 403 `oidc_not_linked`, 409 `provider_account_exists` (the provider
-  vouches for an email verified on an account: nothing is made or linked), 403 `account_disabled`, `invite_invalid`,
+  vouches for an email verified on an account: nothing is made or linked; told only where this sign-in could
+  otherwise make a new account, else 403 `oidc_not_linked`, contract 120), 403 `account_disabled`, `invite_invalid`,
   422 `email_required`.
 - **New accounts** through a provider need the registration mode (`open`, or `invite` with `invite` given at start)
   AND the provider's `allowSignup`. They have no password (`me.hasPassword: false`, `needsCurrentPassword: false`),
@@ -380,7 +384,9 @@ credentials -> [mfa] -> [password change] -> [enrolment] -> full.
 - `POST /api/account/mfa/email {enabled:true}` in an enrolment session answers 202 `{confirm:true}` and mails a code;
   `POST /api/account/mfa/email/confirm {code}` finishes it (and only then ends the restriction).
 - `POST /api/auth/login` may answer 503 `mail_outage` (second step by email while mail is down): retry later.
-- `PUT /api/account/email` also takes `code` (authenticator or recovery code) for accounts with an authenticator.
+- `PUT /api/account/email` from a full session asks for the second step like the other own sensitive changes:
+  `code` (authenticator or recovery code) for accounts with an authenticator, a recovery code for accounts whose
+  second step is a passkey, or `passkeyConfirmation` instead of password and code (contract 120).
 
 ## Changelog
 

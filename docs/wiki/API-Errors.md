@@ -78,7 +78,7 @@ Every error body is JSON `{"error": code, "message": "English sentence"}`. Branc
 | `invalid_request` | 422 | A well-formed request the server will not do (for example cancelling a forced password change), or a value out of its range (a label too long, an unknown highlight colour); the message names the field. |
 | `token_invalid` | 400 | A reset link is unknown, expired, already used or belongs to a disabled account (one code and one body for all of them). |
 | `confirm_mismatch` | 422 | The typed confirmation (the username) does not match the account being deleted. |
-| `password_required` | 422 | An administrator action that needs the acting administrator's own password (the list on the wiki page Admin-users-and-registration, Re-authentication: e.g. grant admin, delete another user, change an address, save the mail settings, lower a sign-in protection) came without currentPassword. An administrator with an authenticator also sends code (403 code_invalid). On PUT /api/admin/settings/smtp the same code can also mean the mail account's user name needs a password; the message says which. |
+| `password_required` | 422 | An administrator action that needs the acting administrator's own password (the list on the wiki page Admin-users-and-registration, Re-authentication: e.g. grant admin, delete another user, change an address, save the mail settings, lower a sign-in protection) came without currentPassword. An administrator with an authenticator or a passkey also sends code (an authenticator or recovery code; 403 code_invalid), or sends passkeyConfirmation instead of both. On PUT /api/admin/settings/smtp the same code can also mean the mail account's user name needs a password; the message says which. |
 | `invalid_invite` | 422 | An invite parameter is out of range (uses 1-100, expiry 1-90 days, note at most 100 characters). |
 | `invalid_setting` | 422 | A settings value outside its vocabulary. |
 | `account_disabled` | 403 | Right password, but an administrator disabled the account. |
@@ -175,7 +175,7 @@ Every error body is JSON `{"error": code, "message": "English sentence"}`. Branc
 | `annotation_not_found` | 404 | Journal follow-up questions: the correction is not in the entry's review or the conversation. |
 | `conversation_limit` | 409 | Journal conversation partner: 20 conversations are open in the workspace already; save or discard one first. |
 | `too_many_photos` | 409 | Journal photos: 10 photo drafts are open already; finish or discard one first. |
-| `quota_exceeded` | 413 | Uploads (#317): the upload does not fit the user's storage quota; the answer adds category, usedBytes and limitBytes (storage/quotas.json). |
+| `quota_exceeded` | 413 | Uploads (#317): the upload does not fit the user's storage quota; the answer adds category, usedBytes and limitBytes (storage/quotas.json). Also a stage error code: a personal restore's books do not fit the books quota. |
 | `ocr_unavailable` | 409 | Journal photos: offline reading (OCR) is not installed on this server. |
 | `ocr_language_missing` | 409 | Journal photos: offline reading has no model for the entry's language; the message names it. |
 | `ocr_failed` | 422 | Journal photos: offline reading failed on this photo. |

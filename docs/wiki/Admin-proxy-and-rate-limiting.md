@@ -86,11 +86,23 @@ Let them pass unchanged and do not add a second copy of any of them:
 
 ## Trusted proxies and client addresses
 
-Sign-in and registration are limited per client address, so the server must see the real address. It believes `X-Forwarded-For` only when the TCP peer is a trusted proxy. By default that means the private networks a Docker or LAN proxy connects from: 127.0.0.0/8, ::1, 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 100.64.0.0/10, 169.254.0.0/16, fc00::/7 and fe80::/10. `QINQIN_TRUSTED_PROXIES` replaces that set with a comma list of CIDRs or addresses (for example a CDN's ranges in front of your proxy), or `none` to ignore the header. A bad value stops the server at startup.
+Sign-in and registration are limited per client address, so the server must see the real address. It believes `X-Forwarded-For` only when the TCP peer is a trusted proxy, named by `QINQIN_TRUSTED_PROXIES`:
 
-> **Warning: the default is spoofable without a proxy.** On an install with **no** reverse proxy any client on your LAN (or any peer the network layer makes look private) can send a forged `X-Forwarded-For` and get a fresh per-client limit for every request. The same happens when the proxy layer rewrites the source address: Docker's userland proxy for IPv6, rootless Docker or Podman, Docker Desktop, or router port forwarding that masquerades connections can all make every client look like a private address. The per-username limit and the hash gate still hold, but **set `QINQIN_TRUSTED_PROXIES=none` whenever nothing reverse-proxies to qinqin**, and list your proxy's address when you run one.
+- **`docker-compose.yml` sets `none` unless you set the variable**: the header is ignored. Right for an install with no reverse proxy.
+- **`private`**: the private networks a Docker or LAN proxy connects from (127.0.0.0/8, ::1, 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 100.64.0.0/10, 169.254.0.0/16, fc00::/7 and fe80::/10). This is also what the server trusts when it runs without the compose file and the variable is empty.
+- **A comma list** of CIDRs or addresses (your proxy's address, a CDN's ranges in front of it), which may include `private`. A bad value stops the server at startup.
 
-The first time a forwarded header is honoured the server logs one line, `auth: honouring X-Forwarded-For from a trusted proxy; set QINQIN_TRUSTED_PROXIES=none if you have no reverse proxy`, so you can tell. Addresses are used only as in-memory limiter keys (hashed with a per-process secret): never stored, never logged.
+**Behind a reverse proxy, set it**, or every person counts as the proxy's one address and shares one sign-in limit:
+
+| Your proxy | Set |
+|---|---|
+| Caddy or Traefik in a container on qinqin's Docker network | `QINQIN_TRUSTED_PROXIES=private`, and remove the `ports:` entry (the proxy reaches `qinqin:8080` over the network) or publish on loopback |
+| nginx or another proxy on the host, to `127.0.0.1:8080` | `QINQIN_TRUSTED_PROXIES=private` and `QINQIN_PORT=127.0.0.1:8080` (the port on loopback only) |
+| A proxy on another machine of your LAN | its address, for example `QINQIN_TRUSTED_PROXIES=192.168.1.10` |
+
+> **Why not trust private peers by default?** The compose file publishes the port on every interface. Docker passes outside IPv4 clients through with their own address, but its userland proxy (IPv6 clients of an IPv4-only container network, connections to the host's loopback, rootless Docker or Podman, Docker Desktop) and router port forwarding that masquerades connections make every client arrive from a private address, usually the bridge gateway. Trusting private peers there would let any client forge `X-Forwarded-For` and get a fresh per-client limit for every request. With `private` set, keep the port off the public interfaces (loopback or not published) so only your proxy arrives from a private address. The per-username limit and the hash gate hold either way.
+
+The first time a forwarded header is honoured the server logs one line, `auth: honouring X-Forwarded-For from a trusted proxy; set QINQIN_TRUSTED_PROXIES=none if you have no reverse proxy`, so you can tell. With nothing trusted, the first forwarded header that arrives from a private-network peer logs `auth: ignoring X-Forwarded-For from a private-network peer; …`: if that peer is your proxy, set the variable as above. Addresses are used only as in-memory limiter keys (hashed with a per-process secret): never stored, never logged.
 
 ## Sign-in throttling
 

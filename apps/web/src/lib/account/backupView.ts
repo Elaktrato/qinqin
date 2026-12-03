@@ -39,11 +39,30 @@ export interface Report {
 
 export type StageStatus = 'validating' | 'ready' | 'invalid' | 'running' | 'done' | 'failed';
 
+/** What a restore left to the user's group permissions (#330 review authz-1): kept as it was, or left out. */
+export type RestoreSkipped = 'interfaceLanguage' | 'ownThemes' | 'themeChoice' | 'books';
+
+/** The sentence for one skipped part; null for a value this client does not know. */
+export function skippedKey(s: string): MessageKey | null {
+	switch (s) {
+		case 'interfaceLanguage':
+			return 'account.data.skipped.interfaceLanguage';
+		case 'ownThemes':
+			return 'account.data.skipped.ownThemes';
+		case 'themeChoice':
+			return 'account.data.skipped.themeChoice';
+		case 'books':
+			return 'account.data.skipped.books';
+		default:
+			return null;
+	}
+}
+
 export interface StageView {
 	status: StageStatus;
 	report: Report | null;
 	error: { code: string; message: string; detail?: string } | null;
-	result: { restored: Counts; droppedRows: number; revokedSessions: number } | null;
+	result: { restored: Counts; droppedRows: number; revokedSessions: number; skipped?: RestoreSkipped[] } | null;
 }
 
 /** "3 workspaces, 9 876 reviews, ..." for the non-zero counts. */

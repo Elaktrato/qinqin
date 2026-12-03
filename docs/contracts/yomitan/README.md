@@ -44,9 +44,12 @@ user, in Settings → Data, when their groups allow `importDictionaries`, `group
   with `scope` (`server` | `group` | `personal`) and, for a group one, `groupId` and `groupName`; the entry page's
   sense groups carry `scope` for a group or personal dictionary (absent for a server one). The web labels them.
 - **Data packages:** none (the local rule): offline lookup of a group or personal dictionary is not served yet.
-- **Quota (#317):** the file's size (`bytes`) counts towards the storage total of the user who installed it (the
-  owner of a personal one, the group admin who added a group one); over it, `413 quota_exceeded` with
-  `category: "total"` before anything is imported. `GET /api/account/storage` lists it as category `dictionaries`.
+- **Quota (#317):** what the zip unpacks to (the sum of its entries' sizes, or the file's size if that is larger;
+  `bytes`) counts towards the storage total of the user who installed it (the owner of a personal one, the group
+  admin who added a group one); over it, `413 quota_exceeded` with `category: "total"` before anything is imported
+  (#330 review uploads-3: before, the file's size, while the import may grow the database by up to 200 times that).
+  A personal or group dictionary may unpack to at most 256 MiB (`413 too_large`); an administrator's has the archive
+  rules' limits. `GET /api/account/storage` lists it as category `dictionaries`.
 - **Deleting:** removing one purges it (senses, pictures, licence texts, its frequency pack, its headwords' forms and
   readings; the headword rows stay as tombstones with their key cleared). Deleting an account purges its personal
   dictionaries (deletion preview `dictionaries`) and clears `installed_by` of the group ones it added; deleting a

@@ -10,17 +10,17 @@
  "serverQueue": {"reports": [{
   "id": 5, "target": {"kind": "user", "id": 4}, "subject": {"id": 4, "name": "ben"}, "reporter": {"id": 3, "name": "ann"},
   "group": {"id": 7, "name": "Class 3B"}, "reason": "harassment", "note": "Rude to cat.", "status": "open", "resolution": null,
-  "hidden": false, "createdAt": "2026-12-02T10:00:00Z", "resolvedAt": null
+  "hidden": false, "hiddenHere": false, "createdAt": "2026-12-02T10:00:00Z", "resolvedAt": null
  }]},
  "groupQueue": {"reports": [{
   "id": 5, "target": {"kind": "user", "id": 4}, "subject": {"id": 4, "name": "ben"},
   "group": {"id": 7, "name": "Class 3B"}, "reason": "harassment", "note": "Rude to cat.", "status": "open", "resolution": null,
-  "hidden": false, "createdAt": "2026-12-02T10:00:00Z", "resolvedAt": null
+  "hidden": false, "hiddenHere": false, "createdAt": "2026-12-02T10:00:00Z", "resolvedAt": null
  }]},
  "actionRequest": {"action": "warn", "message": "Please be kind."},
  "actionAnswer": {"report": {
   "id": 5, "target": {"kind": "user", "id": 4}, "subject": {"id": 4, "name": "ben"},
   "group": {"id": 7, "name": "Class 3B"}, "reason": "harassment", "note": "Rude to cat.", "status": "closed", "resolution": "warn",
-  "hidden": false, "createdAt": "2026-12-02T10:00:00Z", "resolvedAt": "2026-12-02T10:05:00Z"
+  "hidden": false, "hiddenHere": false, "createdAt": "2026-12-02T10:00:00Z", "resolvedAt": "2026-12-02T10:05:00Z"
  }}
 }

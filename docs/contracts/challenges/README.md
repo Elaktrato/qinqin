@@ -52,8 +52,10 @@ position). The workspace must be the caller's (404 otherwise). Kinds (`kinds.jso
 - Everyone in the group: the challenge, the number of participants, and the shared total.
 - Participants and the group's group admins (`canSeePeople`): each participant's user name, kind, workspace
   language, target, amount, met and rank. Numbers only, never study content.
-- The list and the total leave out people across a block with the viewer (#329), people whose `social` is denied,
-  and people who left the group; the total is the sum over the people the viewer sees.
+- The list and the total leave out people the viewer cannot reach (`safety.CanInteract`: a block either way, #329, or
+  the contact rule, `directContact`, #330 review authz-2), people whose `social` is denied, and people who left the
+  group; the total is the sum over the people the viewer sees. A person left out is not shown without a name either,
+  and is not ranked: the more private choice.
 - The ranking (when on) ranks a person only among people with the same kind, language and target, by amount, ties
   sharing a rank; without a comparable other the rank is null.
 

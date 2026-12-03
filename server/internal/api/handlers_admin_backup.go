@@ -23,9 +23,10 @@ func (s *server) handleAdminBackupStart(w http.ResponseWriter, r *http.Request) 
 		return
 	}
 	var req struct {
-		CurrentPassword string   `json:"currentPassword"`
-		Code            string   `json:"code"` // authenticator or recovery code, for admins who have one
-		Include         []string `json:"include"`
+		CurrentPassword     string   `json:"currentPassword"`
+		Code                string   `json:"code"` // authenticator or recovery code, for admins who have one
+		PasskeyConfirmation string   `json:"passkeyConfirmation"`
+		Include             []string `json:"include"`
 	}
 	if !readAccountBodyStrict(w, r, &req) {
 		return
@@ -40,7 +41,7 @@ func (s *server) handleAdminBackupStart(w http.ResponseWriter, r *http.Request) 
 		return
 	}
 	// The archive holds every password hash: password, and a code from an admin with an authenticator.
-	if !s.requireAdminReauth(w, r, admin.ID, req.CurrentPassword, req.Code) {
+	if !s.requireAdminReauth(w, r, admin.ID, req.CurrentPassword, req.Code, req.PasskeyConfirmation) {
 		return
 	}
 	if inc.DB {

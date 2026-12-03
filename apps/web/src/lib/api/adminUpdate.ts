@@ -101,8 +101,9 @@ export interface ApplyStatus {
 export interface ApplyRequest {
 	target: string;
 	confirm: boolean;
-	currentPassword: string;
+	currentPassword?: string;
 	code?: string;
+	passkeyConfirmation?: string;
 	skipBackup?: boolean;
 }
 

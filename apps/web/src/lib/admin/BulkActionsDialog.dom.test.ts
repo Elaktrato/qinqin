@@ -65,7 +65,7 @@ describe('BulkActionsDialog', () => {
 		await fireEvent.click(screen.getByLabelText('Sign out on every device'));
 		await fireEvent.input(screen.getByLabelText('Your own password, to confirm'), { target: { value: 'pw' } });
 		expect(f.submit.disabled).toBe(true);
-		await fireEvent.input(screen.getByLabelText('Authenticator or recovery code (yours)'), { target: { value: 'abcd-efgh' } });
+		await fireEvent.input(screen.getByLabelText('Recovery code (yours)'), { target: { value: 'abcd-efgh' } });
 		expect(f.submit.disabled).toBe(false);
 	});
 

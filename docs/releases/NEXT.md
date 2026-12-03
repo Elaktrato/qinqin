@@ -4,6 +4,13 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Upgrading
 
+- **Behind a reverse proxy, set `QINQIN_TRUSTED_PROXIES`** (#330 review): `docker-compose.yml` now trusts no
+  forwarded header unless you set it, because Docker's userland proxy can make any client arrive from a private
+  address and forge `X-Forwarded-For`. Set `private` for Caddy, Traefik or nginx on the Docker network or the host
+  (and publish the port on loopback, `QINQIN_PORT=127.0.0.1:8080`, or not at all), or your proxy's address; otherwise
+  everyone behind the proxy shares one sign-in limit. The server logs a hint when it ignores a forwarded header
+  from a private address ([Trusted proxies](../wiki/Admin-proxy-and-rate-limiting.md#trusted-proxies-and-client-addresses)).
+
 - **New passwords follow a password policy** (#316): at least 12 characters with a number, an uppercase and a
   lowercase letter and a special character, not the username and, when a list is installed, not a common password. Existing passwords keep
   working; an administrator can require new ones (Settings → Admin → Security). `QINQIN_BOOTSTRAP_PASSWORD`,
@@ -319,9 +326,55 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   drawn and one stroke flickered); **Play** after **Pause** plays every stroke again; the page no longer jumps by
   about 37 px when the stroke data arrives; the progress line is empty while **Loop** runs. Checked in a real browser
   in light and dark at 360 px (`e2e/tests/stroke-player.spec.ts`).
+- **Host update agent** (#330 review infra-1): the agent, which runs as root on the host, no longer follows links the
+  container leaves in the shared updates directory: it moves the request into its own root-only directory before
+  reading it, refuses anything but a plain file and replaces `status.json` instead of writing through it. Before, a
+  compromised container could make it drop a file into any host directory or overwrite a host file. Reinstall
+  `qinqin-update.sh` from this release.
+- **Catalogue imports** (#330 review infra-2): the Aozora and Gutenberg client now refuses the same addresses as every
+  other outbound request (cloud metadata, carrier-grade NAT, NAT64 and 6to4 forms of loopback and link-local), not
+  only private and loopback ones.
+- **Lookup add-on and plain http** (#330 review webclient-1): the add-on takes an `http://` server only on your own
+  network (as the Android app does) and says why on its options page; it sends its access token with every request,
+  which plain http to a public server would expose. A saved public `http://` address is dropped: enter the server's
+  `https://` address again.
+- **Shared decks and the contact rule** (#330 review authz-2): the shared-deck list and a deck's comments now leave
+  out people the contact rule keeps apart (for example two members of a class with direct contact switched off),
+  not only blocked people; opening such a deck already answered "not found".
+- **Challenges and the contact rule** (#330 review authz-2, contract 124): a challenge's page leaves out the
+  participants a group's rules keep you from contacting (not named, not ranked, not in the total you see).
+- **Catalogue imports and storage quotas** (#330 review uploads-1): a book imported from Aozora or Gutenberg now
+  counts towards the books quota like an uploaded one; over the quota the import is refused before anything is
+  downloaded.
+- **Personal and group dictionaries and storage quotas** (#330 review uploads-3): such a dictionary now counts what
+  it unpacks to, not the size of its zip (a small zip could fill the database far past the quota), and may unpack to
+  at most 256 MiB. Dictionaries added before the upgrade keep the size they were counted with. An epub counts the
+  chapters it stores when they are larger than the file.
 
 ## Security
 
+- **Administrator re-authentication** (#330 review accounts-1, contract 120): administrators whose second step is a
+  passkey now give a recovery code with the password (or confirm with the passkey) for every re-authenticated admin
+  action, as the bulk actions already asked; every such action offers **Confirm with a passkey instead**.
+- **Passkey sign-in under load** (#330 review accounts-2): anonymous passkey sign-in options and provider sign-ins
+  can no longer fill the server's in-memory stores and lock everyone out of passkeys (separate, per-client capped
+  pools; IPv6 clients counted per /56 there).
+- **Provider sign-in and existing addresses** (#330 review accounts): a provider sign-in tells that an address has
+  an account only where it could otherwise make one.
+- **Changing your address with a passkey account** (#330 review accounts): it asks for your second step (a recovery
+  code or the passkey) as an account with an authenticator does.
+- **Restoring a backup and storage quotas** (#330 review uploads-2, contract 126): a restore checks the backup's
+  books against your books quota (your current books, which it replaces, not counted) and stops before anything
+  changes when they do not fit. A book file in a backup must be a list of chapters within the limits of an epub
+  import; a hand-edited archive with anything else is refused when it is checked.
+- **Restoring a backup follows your group's permissions** (#330 review authz-1, contract 125): without the
+  permission to change the interface language or the theme, or to upload books and texts, a personal restore keeps
+  the current language, own themes and theme choice and leaves the backup's books out, and says so when it is done.
+  Before, a restore set them anyway, also from an edited archive.
+- **Moderation scopes** (#330 review authz-3, migration 103, contract 121): a hide belongs to whoever made it. A
+  group admin's **Show again** lifts only their own group's hide; before, it lifted any hide of the item, including
+  one the server's administrators made, for every group the item is shared with. Hides made before the upgrade from
+  a group's queue stay that group's; every other one becomes the server's.
 - **Security policy, threat model and hardening guide** (#330): `SECURITY.md` says how to report a vulnerability
   privately (GitHub's **Report a vulnerability**), which versions get fixes (the latest release line) and what to
   expect; `docs/security/threat-model.md` names the assets, actors, trust boundaries and existing controls; the wiki

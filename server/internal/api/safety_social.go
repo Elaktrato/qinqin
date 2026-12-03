@@ -44,7 +44,7 @@ var socialRoutes = map[string]string{
 	"GET /api/friends/nudges":               "list: each nudge's sender (canReach)",
 	"PUT /api/friends/{userId}/goal":        "the friend in the path",
 	// Group challenges (#334): the participants a viewer sees.
-	"GET /api/challenges/{id}": "list: each participant (blockedPeers, their social permission, active in the group)",
+	"GET /api/challenges/{id}": "list: each participant (reachOf, their social permission, active in the group)",
 	// Journal sharing (#59): every one also checks the other person's shareJournal permission (journalReach).
 	"PUT /api/journal/entries/{id}/share":       "each person in people (a friend in reach); a group's members get notices only in reach",
 	"GET /api/journal/shared":                   "list: each share's owner (journalReach)",
@@ -75,11 +75,18 @@ var socialRoutes = map[string]string{
 var socialSegments = []string{
 	"friends", "friend-requests", "nudges", "nudge", "shared", "share", "shares", "comments", "ratings", "feed",
 	"challenges", "corrections", "messages", "peers", "follow", "followers", "reactions",
+	// #330 review authz-2: segments are compared whole, so these were not seen.
+	"shared-decks", "activity", "avatars",
 }
 
 // notSocial exempts routes whose path holds a social segment but which
 // connect nobody to anybody, each with its reason.
 var notSocial = map[string]string{
+	// #330 review authz-2: found once the guard saw "avatars". The address
+	// names the picture by a 128-bit hash of its content and is only given
+	// out in answers that already made the person's reach check.
+	"GET /api/avatars/{user}/{hash}":     "a picture by the content hash an answer that passed the reach check named",
+	"GET /api/stats/activity":            "the caller's own study activity; reaches nobody",
 	"PUT /api/friends/sharing":           "the caller's own switches; reaches nobody",
 	"DELETE /api/friend-requests/{id}":   "declining or cancelling a request ends contact, also across a block",
 	"DELETE /api/friends/{userId}":       "ending a friendship ends contact, also across a block",
@@ -255,6 +262,39 @@ func (s *server) requireInteract(w http.ResponseWriter, r *http.Request, me *mod
 		return false
 	}
 	return true
+}
+
+// reachOf is the interaction check of a list route that names other
+// people (#330 review authz-2): ok(id) is safety.CanInteract (blocks and the
+// contact rule), asked once per person for the request. A failed check
+// leaves the person out and is kept in err; the handler answers 500 when err
+// is set after building the list.
+func (s *server) reachOf(r *http.Request, me *model.User) *reach {
+	markSocialChecked(r)
+	return &reach{s: s, r: r, me: me.ID, seen: map[int64]bool{}}
+}
+
+type reach struct {
+	s    *server
+	r    *http.Request
+	me   int64
+	seen map[int64]bool
+	err  error
+}
+
+func (x *reach) ok(id int64) bool {
+	if id == x.me {
+		return true
+	}
+	if v, done := x.seen[id]; done {
+		return v
+	}
+	v, err := x.s.safetyStore().CanInteract(x.r.Context(), x.me, id)
+	if err != nil && x.err == nil {
+		x.err = err
+	}
+	x.seen[id] = v && err == nil
+	return x.seen[id]
 }
 
 // blockedPeers is the interaction check of a list route: the people the

@@ -78,14 +78,15 @@ export function targetLabel(kind: string): string {
 
 /**
  * The actions a moderator may take on a report: suspending is the server administrator's; hiding is for content
- * (unhide only when hidden, hide only when not); an open report can be dismissed.
+ * (unhide only when hidden by a hide this queue may lift, hide only when not hidden); an open report can be dismissed.
  */
-export function actionsFor(scope: ReportScope, r: Pick<Report, 'target' | 'status' | 'hidden'>): Action[] {
+export function actionsFor(scope: ReportScope, r: Pick<Report, 'target' | 'status' | 'hidden' | 'hiddenHere'>): Action[] {
 	const allowed = scope.kind === 'server' ? ACTIONS : GROUP_ADMIN_ACTIONS;
 	return allowed.filter((a) => {
 		if (CONTENT_ONLY_ACTIONS.includes(a) && r.target.kind === 'user') return false;
 		if (a === 'hide') return !r.hidden;
-		if (a === 'unhide') return r.hidden;
+		// A queue lifts only its own hide (#330 review authz-3): the server's lifts any, a group's only that group's.
+		if (a === 'unhide') return r.hiddenHere;
 		if (a === 'dismiss') return r.status === 'open';
 		return true;
 	});

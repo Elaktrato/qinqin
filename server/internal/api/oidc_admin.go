@@ -132,8 +132,9 @@ type adminOIDCBody struct {
 	AllowSignup  *bool   `json:"allowSignup"`
 	TrustMFA     *bool   `json:"trustMfa"`
 	// The acting administrator's re-authentication.
-	CurrentPassword string `json:"currentPassword"`
-	Code            string `json:"code"`
+	CurrentPassword     string `json:"currentPassword"`
+	Code                string `json:"code"`
+	PasskeyConfirmation string `json:"passkeyConfirmation"`
 }
 
 // oidcUpdateNeedsReauth: a change that opens a way in or lowers a
@@ -246,7 +247,7 @@ func (s *server) handleAdminCreateOIDC(w http.ResponseWriter, r *http.Request) {
 	in.Enabled = b.Enabled != nil && *b.Enabled
 	in.AllowSignup = b.AllowSignup != nil && *b.AllowSignup
 	in.TrustMFA = b.TrustMFA != nil && *b.TrustMFA
-	if !s.requireAdminReauth(w, r, admin.ID, b.CurrentPassword, b.Code) {
+	if !s.requireAdminReauth(w, r, admin.ID, b.CurrentPassword, b.Code, b.PasskeyConfirmation) {
 		return
 	}
 	// Validate (and discover) before storing: a dry run on a disabled copy.
@@ -290,7 +291,7 @@ func (s *server) handleAdminUpdateOIDC(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusUnprocessableEntity, "invalid_provider", "The issuer and the short name cannot change. Add a new provider instead.", map[string]any{"field": "issuer"})
 		return
 	}
-	if oidcUpdateNeedsReauth(cur, b) && !s.requireAdminReauth(w, r, admin.ID, b.CurrentPassword, b.Code) {
+	if oidcUpdateNeedsReauth(cur, b) && !s.requireAdminReauth(w, r, admin.ID, b.CurrentPassword, b.Code, b.PasskeyConfirmation) {
 		return
 	}
 	next := cur
@@ -339,7 +340,7 @@ func (s *server) handleAdminDeleteOIDC(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusConflict, "provider_has_links", "Accounts are still linked to this provider. Disable it instead.", map[string]any{"links": cur.Links})
 		return
 	}
-	if !s.requireAdminReauth(w, r, admin.ID, b.CurrentPassword, b.Code) {
+	if !s.requireAdminReauth(w, r, admin.ID, b.CurrentPassword, b.Code, b.PasskeyConfirmation) {
 		return
 	}
 	switch err := s.providers().Delete(r.Context(), id); {

@@ -9,7 +9,7 @@
 	import Msg from '$lib/ui/Msg.svelte';
 	import {
 		canApply, clearLocalAfterRestore, errorText, formatBytes, needsDropAck, nextPollDelay, replaceSentence,
-		restoreSentence, stageProblem, unresolvedLines, type StageView
+		restoreSentence, skippedKey, stageProblem, unresolvedLines, type StageView
 	} from './backupView';
 	import { Button, Field, Section } from '$lib/ui';
 	import { useApp } from '$lib/context/context';
@@ -240,6 +240,10 @@
 			{#if droppedReviews}{t('account.data.droppedReviews', { count: droppedReviews })}{/if}
 			{t('account.data.reloadSoon')}
 		</p>
+		{#each view.result.skipped ?? [] as part (part)}
+			{@const key = skippedKey(part)}
+			{#if key}<p class="hint">{t(key)}</p>{/if}
+		{/each}
 		<p class="actions">
 			<Button onclick={reload}>{t('account.data.reloadNow')}</Button>
 			<Button onclick={safety}>{t('account.data.downloadBefore')}</Button>

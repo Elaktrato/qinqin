@@ -3,10 +3,10 @@
 // server's CORS lets the add-on in); GET /api/auth/me is session-only for tokens.
 
 import type { Workspace } from '$lib/api/types';
-import { normalizeServer } from './settings';
+import { normalizeServer, serverProblem } from './settings';
 
 /** Why a check failed: the address, the network or CORS, the token, a workspace-limited token, anything else. */
-export type CheckProblem = 'server' | 'unreachable' | 'token' | 'tokenWorkspace' | 'other';
+export type CheckProblem = 'server' | 'insecure' | 'unreachable' | 'token' | 'tokenWorkspace' | 'other';
 
 export type CheckResult = { ok: true; workspaces: Workspace[] } | { ok: false; problem: CheckProblem };
 
@@ -22,7 +22,7 @@ async function errorCode(response: Response): Promise<string> {
 /** checkServer asks the server for the token's workspaces. */
 export async function checkServer(fetchFn: typeof fetch, server: string, token: string): Promise<CheckResult> {
 	const origin = normalizeServer(server);
-	if (origin === null) return { ok: false, problem: 'server' };
+	if (origin === null) return { ok: false, problem: serverProblem(server) ?? 'server' };
 	if (token.trim() === '') return { ok: false, problem: 'token' };
 	let response: Response;
 	try {

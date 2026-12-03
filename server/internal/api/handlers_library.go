@@ -117,6 +117,16 @@ func (s *server) handleUploadBook(w http.ResponseWriter, r *http.Request) {
 		writeInternal(w, r)
 		return
 	}
+	// The quota counts what is stored (#330 review uploads-3): the chapters
+	// may be far larger than the compressed epub.
+	stored, err := json.Marshal(chapters)
+	if err != nil {
+		writeInternal(w, r)
+		return
+	}
+	if int64(len(stored)) > up.Size && s.refuseOverQuota(w, r, u.ID, intake.Epub, int64(len(stored))) {
+		return
+	}
 	// The epub's own dc:language decides; the form field only fills in
 	// a missing one. An epub that declares an unsupported language is
 	// refused whatever the form says.

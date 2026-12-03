@@ -40,10 +40,12 @@ Every route by which one person reaches another, or sees what another shared:
 1. **Declare it** in `socialRoutes` (`server/internal/api/safety_social.go`) with how it finds the other person.
    `TestEverySocialRouteIsDeclared` fails on an undeclared route whose path holds a social segment (`friends`,
    `friend-requests`, `nudges`, `shared`, `share`, `shares`, `comments`, `ratings`, `feed`, `challenges`,
-   `corrections`, `messages`, `peers`, `follow`, `followers`, `reactions`); a route that connects nobody is exempted
-   in `notSocial` with its reason.
-2. **Check** on every successful answer: `requireInteract(w, r, me, other)` for one other person, `blockedPeers(r,
-   me)` for a list (leave those people out; in SQL, `safety.NotBlockedSQL`). A declared route that answers below 400
+   `corrections`, `messages`, `peers`, `follow`, `followers`, `reactions`, `shared-decks`, `activity`, `avatars`;
+   segments are compared whole); a route that connects nobody is exempted in `notSocial` with its reason.
+2. **Check** on every successful answer: `requireInteract(w, r, me, other)` for one other person; for a list that
+   names other people `reachOf(r, me)` and leave out everyone its `ok(id)` refuses (blocks and the contact rule,
+   #330 review authz-2; `safety.NotBlockedSQL` may narrow the SQL first). `blockedPeers(r, me)` alone covers only
+   blocks: use it only where the contact rule is checked another way. A declared route that answers below 400
    without either check trips the guard: a log line in production, a 500 and a failed package run in the api tests.
 3. **Probe it**: add a probe to `blockProbes` (`server/internal/api/handlers_safety_test.go`) that calls the route
    across a block and expects the refusal; `TestEverySocialRouteHasABlockProbe` fails on a declared route without
@@ -81,10 +83,15 @@ linked in (`internal/api` `TestSafetyRulesFixtureKinds`); the safety package's o
   |---|---|---|---|
   | `dismiss` | yes | yes | nothing else |
   | `hide` | yes | yes | content only (422 for a person): hidden from everyone but its owner and moderators, kept for review |
-  | `unhide` | yes | yes | lifts a hide |
+  | `unhide` | yes | yes | lifts a hide: a server admin's every hide of the item; a group admin's only the hide made from that group's queue (403 `forbidden` when the item is hidden by the server's administration or another group only) |
   | `warn` | yes | yes | a warning to the reported person: the reason and an optional message (up to 500 characters) |
   | `suspend` | yes | 403 | disables the account (sessions and tokens revoked); 403 for an administrator |
 
+- **A hide belongs to the scope that made it** (#330 review authz-3): the server's administration or one group. An
+  item carries at most one hide per scope, and any of them keeps it hidden for everyone (content shared with
+  several groups included). A report answers `hidden` (any hide) and `hiddenHere` (a hide this queue may lift: in the
+  server's queue any hide, in a group's queue that group's own); the web offers **Show again** only for `hiddenHere`.
+  A deleted group's hides stay until a server admin lifts them.
 - **The reporter is never shown to the reported person**: a warning names its reason and who gave it (`source`
   `server`, or `group` with the group), never the report or its author.
 - **Warnings** `GET /api/safety/warnings` (the caller's unseen ones) and `POST /api/safety/warnings/{id}/seen` (204;

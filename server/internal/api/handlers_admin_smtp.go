@@ -26,8 +26,9 @@ type smtpBody struct {
 	PublicURL   string  `json:"publicUrl"`
 	// The acting administrator's re-authentication (PUT only; a draft
 	// test ignores it).
-	CurrentPassword string `json:"currentPassword"`
-	Code            string `json:"code"`
+	CurrentPassword     string `json:"currentPassword"`
+	Code                string `json:"code"`
+	PasskeyConfirmation string `json:"passkeyConfirmation"`
 }
 
 func (b smtpBody) input() mail.Input {
@@ -145,7 +146,7 @@ func (s *server) handlePutSMTP(w http.ResponseWriter, r *http.Request) {
 		}
 		return
 	}
-	if !s.requireAdminReauth(w, r, admin.ID, req.CurrentPassword, req.Code) {
+	if !s.requireAdminReauth(w, r, admin.ID, req.CurrentPassword, req.Code, req.PasskeyConfirmation) {
 		return
 	}
 	if err := s.mail.Store.Save(r.Context(), p, admin.ID); err != nil {
@@ -170,13 +171,14 @@ func (s *server) handleDeleteSMTP(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	var req struct {
-		CurrentPassword string `json:"currentPassword"`
-		Code            string `json:"code"`
+		CurrentPassword     string `json:"currentPassword"`
+		Code                string `json:"code"`
+		PasskeyConfirmation string `json:"passkeyConfirmation"`
 	}
 	if !readAccountBodyStrict(w, r, &req) {
 		return
 	}
-	if !s.requireAdminReauth(w, r, admin.ID, req.CurrentPassword, req.Code) {
+	if !s.requireAdminReauth(w, r, admin.ID, req.CurrentPassword, req.Code, req.PasskeyConfirmation) {
 		return
 	}
 	if err := s.mail.Store.Delete(r.Context()); err != nil {

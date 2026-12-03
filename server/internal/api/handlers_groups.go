@@ -529,12 +529,13 @@ func (s *server) handleAdminPatchGroup(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	var req struct {
-		Name             *string `json:"name"`
-		Description      *string `json:"description"`
-		Locked           *bool   `json:"locked"`
-		AllowNewAccounts *bool   `json:"allowNewAccounts"`
-		CurrentPassword  string  `json:"currentPassword"`
-		Code             string  `json:"code"`
+		Name                *string `json:"name"`
+		Description         *string `json:"description"`
+		Locked              *bool   `json:"locked"`
+		AllowNewAccounts    *bool   `json:"allowNewAccounts"`
+		CurrentPassword     string  `json:"currentPassword"`
+		Code                string  `json:"code"`
+		PasskeyConfirmation string  `json:"passkeyConfirmation"`
 	}
 	if !readAccountBodyStrict(w, r, &req) {
 		return
@@ -545,7 +546,7 @@ func (s *server) handleAdminPatchGroup(w http.ResponseWriter, r *http.Request) {
 		s.groupFail(w, r, err)
 		return
 	}
-	if groupPatchNeedsReauth(cur, req.AllowNewAccounts) && !s.requireAdminReauth(w, r, admin.ID, req.CurrentPassword, req.Code) {
+	if groupPatchNeedsReauth(cur, req.AllowNewAccounts) && !s.requireAdminReauth(w, r, admin.ID, req.CurrentPassword, req.Code, req.PasskeyConfirmation) {
 		return
 	}
 	g, err := st.Update(r.Context(), admin.ID, id, groups.Patch{Name: req.Name, Description: req.Description, Locked: req.Locked, AllowNewAccounts: req.AllowNewAccounts})
@@ -569,9 +570,10 @@ func (s *server) handleAdminDeleteGroup(w http.ResponseWriter, r *http.Request) 
 		return
 	}
 	var req struct {
-		Confirm         string `json:"confirm"`
-		CurrentPassword string `json:"currentPassword"`
-		Code            string `json:"code"`
+		Confirm             string `json:"confirm"`
+		CurrentPassword     string `json:"currentPassword"`
+		Code                string `json:"code"`
+		PasskeyConfirmation string `json:"passkeyConfirmation"`
 	}
 	if !readAccountBody(w, r, &req) {
 		return
@@ -586,7 +588,7 @@ func (s *server) handleAdminDeleteGroup(w http.ResponseWriter, r *http.Request) 
 		writeError(w, http.StatusUnprocessableEntity, "confirm_mismatch", "Type the group's name exactly to confirm.")
 		return
 	}
-	if !s.requireAdminReauth(w, r, admin.ID, req.CurrentPassword, req.Code) {
+	if !s.requireAdminReauth(w, r, admin.ID, req.CurrentPassword, req.Code, req.PasskeyConfirmation) {
 		return
 	}
 	if err := st.Delete(r.Context(), admin.ID, id); err != nil {
@@ -614,9 +616,10 @@ func (s *server) handleAdminSetGroupMember(w http.ResponseWriter, r *http.Reques
 		return
 	}
 	var req struct {
-		Role            string `json:"role"`
-		CurrentPassword string `json:"currentPassword"`
-		Code            string `json:"code"`
+		Role                string `json:"role"`
+		CurrentPassword     string `json:"currentPassword"`
+		Code                string `json:"code"`
+		PasskeyConfirmation string `json:"passkeyConfirmation"`
 	}
 	if !readAccountBodyStrict(w, r, &req) {
 		return
@@ -630,7 +633,7 @@ func (s *server) handleAdminSetGroupMember(w http.ResponseWriter, r *http.Reques
 		s.groupFail(w, r, err)
 		return
 	}
-	if groupMemberNeedsReauth(req.Role) && !s.requireAdminReauth(w, r, admin.ID, req.CurrentPassword, req.Code) {
+	if groupMemberNeedsReauth(req.Role) && !s.requireAdminReauth(w, r, admin.ID, req.CurrentPassword, req.Code, req.PasskeyConfirmation) {
 		return
 	}
 	m, created, err := st.SetMember(r.Context(), admin.ID, id, target, req.Role)

@@ -22,6 +22,7 @@ import (
 	"qinqin/internal/avatar"
 	"qinqin/internal/events"
 	"qinqin/internal/intake"
+	"qinqin/internal/library"
 	"qinqin/internal/sentences"
 )
 
@@ -429,7 +430,8 @@ func (a *Archive) validate() error {
 	}); err != nil {
 		return err
 	}
-	// book content: only for books listed in books.json, syntax-checked as a stream
+	// book content: only for books listed in books.json, decoded chapter by
+	// chapter as the reader's chapter list within the EPUB import's limits
 	for name := range a.files {
 		kind, id, _ := KnownName(name)
 		if kind != KindBook {
@@ -438,7 +440,7 @@ func (a *Archive) validate() error {
 		if !bookIDs[id] {
 			return invalid("a book file belongs to no book of the archive")
 		}
-		if err := read(name, func(r io.Reader) error { return checkJSONArrayStream(r, name) }); err != nil {
+		if err := read(name, func(r io.Reader) error { return checkBookStream(r, name) }); err != nil {
 			return err
 		}
 		a.bookFiles[id] = true
@@ -568,35 +570,57 @@ func decodeStrict(b []byte, v any) error {
 	return nil
 }
 
-// checkJSONArrayStream verifies that r is one JSON array, token by token
-// (memory O(depth), whatever the size).
-func checkJSONArrayStream(r io.Reader, name string) error {
-	dec := json.NewDecoder(r)
-	t, err := dec.Token()
-	if d, ok := t.(json.Delim); err != nil || !ok || d != '[' {
+// The limits a restored book file keeps: the same as an EPUB import's
+// (internal/library/epub), so a restore stores nothing an import would refuse.
+const (
+	maxBookText       = 32 << 20 // title, run and ruby bytes
+	maxBookRuns       = 2_000_000
+	maxBookParagraphs = 500_000
+	maxBookChapters   = 2000
+)
+
+// checkBookStream verifies that r is a book's content file: one JSON array
+// of chapters ({"title", "paragraphs": [[{"text", "ruby"}]], "vertical"}),
+// decoded one chapter at a time, within the import limits (#330 review
+// uploads-2). Anything else, a number for a title or a paragraph that is not
+// a list of runs, is refused before the restore writes a file.
+func checkBookStream(r io.Reader, name string) error {
+	keep := func(err error, format string) error {
 		var ie *InvalidError
 		if errors.As(err, &ie) {
 			return err
 		}
-		return invalid("%s is not a JSON array", name)
+		return invalid(format, name)
 	}
-	depth := 1
-	for depth > 0 {
-		t, err := dec.Token()
-		if err != nil {
-			var ie *InvalidError
-			if errors.As(err, &ie) {
-				return err
-			}
-			return invalid("%s is not valid JSON", name)
+	dec := json.NewDecoder(r)
+	t, err := dec.Token()
+	if d, ok := t.(json.Delim); err != nil || !ok || d != '[' {
+		return keep(err, "%s is not a list of chapters")
+	}
+	var text, runs, paras, chapters int
+	for dec.More() {
+		var ch library.Chapter
+		if err := dec.Decode(&ch); err != nil {
+			return keep(err, "%s holds something that is not a chapter")
 		}
-		if d, ok := t.(json.Delim); ok {
-			if d == '[' || d == '{' {
-				depth++
-			} else {
-				depth--
+		chapters++
+		text += len(ch.Title)
+		paras += len(ch.Paragraphs)
+		for _, p := range ch.Paragraphs {
+			runs += len(p)
+			for _, run := range p {
+				text += len(run.Text) + len(run.Ruby)
 			}
 		}
+		if !utf8.ValidString(ch.Title) {
+			return invalid("%s holds a chapter title that is not UTF-8", name)
+		}
+		if chapters > maxBookChapters || paras > maxBookParagraphs || runs > maxBookRuns || text > maxBookText {
+			return invalid("%s is larger than a book may be", name)
+		}
+	}
+	if t, err := dec.Token(); err != nil || t != json.Delim(']') {
+		return keep(err, "%s is not a list of chapters")
 	}
 	if _, err := dec.Token(); err != io.EOF {
 		return invalid("%s has trailing data", name)

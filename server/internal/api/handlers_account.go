@@ -350,9 +350,10 @@ func (s *server) handlePutEmail(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	var req struct {
-		Email           *string `json:"email"`
-		CurrentPassword string  `json:"currentPassword"`
-		Code            string  `json:"code"` // authenticator or recovery code, for users who have one
+		Email               *string `json:"email"`
+		CurrentPassword     string  `json:"currentPassword"`
+		Code                string  `json:"code"` // authenticator or recovery code, for users who have one
+		PasskeyConfirmation string  `json:"passkeyConfirmation"`
 	}
 	if !readAccountBody(w, r, &req) {
 		return
@@ -369,18 +370,12 @@ func (s *server) handlePutEmail(w http.ResponseWriter, r *http.Request) {
 	if !s.applyEmailFormat(w, r, set.EmailPolicy, req.Email, &nu) {
 		return
 	}
-	if p.Restriction() == "" {
-		if !s.verifyOwnPassword(w, r, p.User.ID, req.CurrentPassword) {
-			return
-		}
-		// The address is the recovery channel: whoever holds a stolen session
-		// and the password must not be able to move it without the second factor.
-		if has, herr := auth.HasTOTP(r.Context(), s.db, p.User.ID); herr != nil {
-			writeInternal(w, r)
-			return
-		} else if has && !s.secondFactorOK(w, r, p.User.ID, req.Code) {
-			return
-		}
+	// The address is the recovery channel: whoever holds a stolen session and
+	// the password must not be able to move it without the second step, an
+	// authenticator's or a passkey's (#330 accounts review: a passkey-only
+	// account gives a recovery code or a passkey confirmation).
+	if p.Restriction() == "" && !s.confirmOwn(w, r, p, ownProof{Password: req.CurrentPassword, Code: req.Code, PasskeyConfirmation: req.PasskeyConfirmation}, true) {
+		return
 	}
 	oldEmail := p.User.Email
 	if err := auth.SetOwnEmail(r.Context(), s.db, p.User.ID, nu.Email, nu.EmailNorm); err != nil {

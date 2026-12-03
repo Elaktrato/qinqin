@@ -8,6 +8,13 @@ implementation runs.
 
 ## Entries (Store or Deflate only, no encryption)
 
+The manifest's `sha256` per file is an integrity check, not authenticity: it is not keyed, so anyone who edits an
+archive (its own user included) can write matching sums. That is accepted, and no MAC is added, because a restore
+never trusts an archive: every entry is checked as untrusted input (names, caps, types and ranges, book files as
+chapter lists, the profile picture re-encoded), and what it writes then goes through the same rules as the routes
+(group permissions and the books quota, see [Restore rules in short](#restore-rules-in-short)). An edited archive can restore only
+what its user could have made through the app (#330 review).
+
 ```
 manifest.json            written LAST: format, formatVersion (2), appVersion, schemaVersion, createdAt,
                          user {id, username}, counts, files [{name, bytes, sha256}]
@@ -163,7 +170,10 @@ Upload 128 MiB (a server never PRODUCES an archive above its own upload cap, 2 G
 the export is refused with `backup_too_large_to_restore`); manifest 1 MiB; one JSONL line 1 MiB; a JSON array file or book file 64 MiB; all
 entries together 2 GiB; at most 10 000 entries; a row value 256 KiB; names exactly as above, no
 duplicates; book files only for ids listed in `library/books.json`. Entry names are never joined into
-a path: only integer book ids build file names.
+a path: only integer book ids build file names. A book file is read as a list of chapters (`[{"title",
+"paragraphs": [[{"text", "ruby"}]], "vertical"}]`, every field of its type) within an EPUB import's limits: 32 MiB
+of text, 2,000,000 runs, 500,000 paragraphs, 2000 chapters; anything else makes the stage invalid (#330 review
+uploads-2).
 
 ## Remapping on restore
 
@@ -218,7 +228,9 @@ ids) is restored unchanged. Cases: the `lookups:` rows of `remap.json`; the samp
 At most 2,000,000 events (`backup_too_many_events`), one restore applied at a time server-wide
 (`restore_busy`, Retry-After 30), event `ts` normalised to UTC whole seconds like a normal push, a card
 id collision after remapping makes the stage invalid (never fails at apply), safety exports: newest three
-or one week.
+or one week. The archive's books go through the user's `books` storage quota (`storage/README.md`) as an upload
+does, counted by the book files' sizes, with the user's current books not counted (the restore replaces them):
+over it, the apply ends with the stage error **`quota_exceeded`** and nothing changes (#330 review uploads-2).
 
 ## Restore rules in short
 
@@ -228,6 +240,14 @@ transaction that deletes the user's rows through the same registry as account de
 by the schema guard test) and inserts the archive's. Account identity and security tables are never
 touched; only the user's OTHER sessions are revoked. Books are staged beside the target and moved after
 the commit. Restore replaces; there is no merging import.
+
+**Group permissions** (#319, #330 review authz-1): a restore applies the user's permissions as the routes do, never
+refusing the restore for them. Without `changeLanguage` the account's interface language stays as it is and each
+restored workspace loses `settings.interfaceLanguage`; without `changeTheme` the current own themes stay (the
+archive's are left out) and the archive's `appearance` row is left out when it would change the theme choice (the
+current row stays); without `uploadTexts` the archive's books, bookmarks and highlights are left out. The finished
+restore's `result.skipped` lists what was kept or left out: `interfaceLanguage`, `ownThemes`, `themeChoice`,
+`books` (an empty list when nothing was).
 
 ## Server backup (not a user archive)
 

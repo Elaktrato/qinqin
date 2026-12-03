@@ -49,6 +49,7 @@
 	let skipBackup = $state(false);
 	let password = $state('');
 	let code = $state('');
+	let passkey = $state('');
 	let sawCodeInvalid = $state(false);
 	let busy = $state(false);
 	let formError = $state('');
@@ -60,7 +61,7 @@
 	let seedLine = $state('');
 	const stop = new AbortController();
 
-	const needsCode = $derived(reauthNeedsCode(app.auth.user?.mfa?.totp, sawCodeInvalid));
+	const needsCode = $derived(reauthNeedsCode(app.auth.user?.mfa, sawCodeInvalid));
 	const configured = $derived(status?.provider.configured ?? false);
 	const manualSteps = $derived(
 		status !== null &&
@@ -128,17 +129,17 @@
 	async function submit(event: SubmitEvent): Promise<void> {
 		event.preventDefault();
 		if (!status?.target) return;
-		const form = { confirm, skipBackup, password, code, needsCode, busy };
+		const form = { confirm, skipBackup, password, code, passkey, needsCode, busy };
 		if (!canSubmit(status, form)) return;
 		busy = true;
 		formError = '';
 		const from = status.installed;
 		const target = status.target.version;
 		try {
-			const r = reauthBody(password, needsCode, code);
-			await applyUpdate({ target, confirm: true, currentPassword: r.currentPassword, code: r.code, skipBackup: skipBackup && !status.backup.fresh });
+			await applyUpdate({ target, confirm: true, ...reauthBody(password, needsCode, code, passkey), skipBackup: skipBackup && !status.backup.fresh });
 			password = '';
 			code = '';
+			passkey = '';
 			open = false;
 			busy = false;
 			await load();
@@ -148,6 +149,7 @@
 			const errCode = err instanceof ApiError ? err.code : undefined;
 			formError = applyErrorText(errCode, body);
 			if (errCode === 'code_invalid') sawCodeInvalid = true;
+			passkey = '';
 			const f = reauthFocus(errCode);
 			if (f.clear === 'code') code = '';
 			if (f.clear === 'password') password = '';
@@ -236,7 +238,7 @@
 							<span>{t('admin.update.apply.skipBackup')} <span class="hint">{t('admin.update.apply.skipBackupWarning')}</span></span>
 						</label>
 					{/if}
-					<ReauthFields bind:this={fields} bind:password bind:code {needsCode} />
+					<ReauthFields bind:this={fields} bind:password bind:code bind:passkey {needsCode} />
 					<p class="row">
 						<Button type="submit" variant="primary" disabled={!canSubmit(status, { confirm, skipBackup, password, code, needsCode, busy })}
 							>{busy ? t('admin.update.apply.submitting') : t('admin.update.apply.submit')}</Button

@@ -165,7 +165,7 @@ The same list applies when an administrator deletes someone and when people dele
 
 ### Re-authentication
 
-These actions ask for **your own password again** and, if you have an authenticator app, a current code from it or an unused recovery code:
+These actions ask for **your own password again** plus your second step: with an authenticator app a current code from it or an unused recovery code, with a passkey as your second step an unused recovery code. Or press **Confirm with a passkey instead** and use your passkey alone:
 
 - making someone an administrator (also by creating them as one);
 - removing admin from, or disabling, another administrator;
@@ -176,7 +176,8 @@ These actions ask for **your own password again** and, if you have an authentica
 - saving or removing the email settings;
 - a Security change that lowers a protection (turning required two-step sign-in off, allowing sign-in by emailed code, opening registration, lowering the email policy) or signs everyone else out;
 - a server backup;
-- making someone a group admin, allowing a group's invite links to create accounts, deleting a group.
+- making someone a group admin, allowing a group's invite links to create accounts, deleting a group;
+- the bulk actions, saving the inactive account policy switched on, the off-site backup settings and key, applying an update, adding, changing or removing a sign-in provider.
 
 An administrator whose only second step is an emailed code gives the password alone, so give administrators an authenticator app. Wrong codes here have their own budget (10 per 15 minutes, 30 a day) and do not lock you out of signing in. The exact rules are in `docs/contracts/auth/README.md` ("Administration") and `admin-reauth.json`.
 
@@ -199,6 +200,6 @@ Safety for the social features (#329). Everything starts private; these are the 
 - **Blocking**: anyone can block a person they can see (a group admin of their group; a group admin the group's members; an administrator anyone). A block works both ways and is silent: neither reaches the other (friend requests, comments, shares as those features arrive) or sees what the other shares. Each person manages their list in Settings → Privacy → Blocked people. Blocks are not in the audit log.
 - **Reporting**: Report next to a person (and later on shared content) opens a dialog with a reason (spam, harassment, hate, sexual content, violence, self-harm, personal information, impersonation, something else) and an optional note. The dialog says who reads it; the reported person is never told who reported. The app always says "sent", whether or not the report was kept (a report about someone the reporter cannot see is dropped), so a report never confirms that an account exists. 20 reports per person per day.
 - **Admin → Reports**: every report, open or closed, with who reported. **Dismiss**, **Hide** (content only: hidden from everyone but its owner, kept for review), **Show again**, **Warn** (the person sees the reason and your optional message once as a banner, from "the server's administrators") and **Disable account** (as Admin → Users → Disable: signed out everywhere; never an administrator).
-- **Group admins** see the reports filed in their group on the group's page, without who reported, and never a report about themselves (that one only reaches you). They can dismiss, hide, show again and warn; disabling accounts is yours.
+- **Group admins** see the reports filed in their group on the group's page, without who reported, and never a report about themselves (that one only reaches you). They can dismiss, hide, show again and warn; disabling accounts is yours. **Show again** lifts only their group's own hide: content you hid (or another group's admins hid, for example a book shared with several groups) stays hidden until you show it again, which lifts every hide.
 - **Audit log**: `report_created` (the reporter, the report's id) and `report_action` (who, about whom, what), never a note or a message.
 - **Delete rules**: a deleted account's blocks (either side) and warnings go; reports about it go; reports it made stay without the reporter. A deleted group leaves its reports with you. The server backup holds all of it; a personal backup lists the person's blocks and warnings for information only.

@@ -28,10 +28,12 @@ reporting a vulnerability: [SECURITY.md](https://github.com/Elaktrato/qinqin/blo
 - **Forwarded headers.** Send `X-Forwarded-For` (nginx: `$proxy_add_x_forwarded_for`), plus `X-Forwarded-Proto` and
   `Host` or `X-Forwarded-Host`. The sign-in limits count per client address and believe `X-Forwarded-For` only from a
   trusted proxy; the Health page uses the other two to compare the address with `QINQIN_PUBLIC_URL`.
-- **Trusted proxies.** The default trusts every private-network peer. Set `QINQIN_TRUSTED_PROXIES` to your proxy's
-  address (or a CDN's ranges), or to `none` when nothing reverse-proxies to qinqin
+- **Trusted proxies.** The compose file trusts no forwarded header (`none`). Behind a proxy set
+  `QINQIN_TRUSTED_PROXIES` to its address, or `private` for a proxy on the Docker network or the host, and then keep
+  port 8080 off the public interfaces
   ([Trusted proxies and client addresses](Admin-proxy-and-rate-limiting#trusted-proxies-and-client-addresses)).
-  Otherwise any client that reaches port 8080 directly can forge the header and get a fresh limit per request.
+  Docker's userland proxy can make any outside client arrive from a private address, so with `private` and the port
+  published on every interface a client could forge the header and get a fresh limit per request.
 - **Rate limiting.** qinqin throttles sign-in, registration, codes, resets, mail, uploads, AI calls, lookups and
   segmentation itself, in memory ([Sign-in throttling](Admin-proxy-and-rate-limiting#sign-in-throttling),
   [Other limits](Admin-proxy-and-rate-limiting#other-limits)); a restart clears those counters. A proxy limit on
@@ -122,8 +124,8 @@ If the host can reach sensitive internal services, an egress firewall for the co
 - **Root.** The image has no `USER`: the server runs as root inside the container. The compose file sets
   `no-new-privileges` and mounts no Docker socket. A `user:` override is not tested (the data directory must stay
   writable). For an unprivileged process on the host, run the container under Docker's user-namespace remapping or
-  rootless Docker or Podman; with rootless networking set `QINQIN_TRUSTED_PROXIES` explicitly, since client addresses
-  can then look private.
+  rootless Docker or Podman; with rootless networking keep `QINQIN_TRUSTED_PROXIES` at `none` or your proxy's exact address,
+  since client addresses can then look private.
 - **Files.** The server creates its files for its own user only and removes group and other access from the data
   directory, the database and `backups/` at start ([Files on disk](Admin-secrets#files-on-disk)). Keep the data volume
   and any bind-mounted backup directory unreadable to other host users.
@@ -134,7 +136,7 @@ If the host can reach sensitive internal services, an egress firewall for the co
 ## Never expose publicly
 
 - **Port 8080 next to the proxy.** Publish it on loopback (`127.0.0.1:8080:8080`) or keep it on the proxy's network;
-  a direct path skips HTTPS and, with the default trusted proxies, lets clients forge their address.
+  a direct path skips HTTPS and, with `QINQIN_TRUSTED_PROXIES=private`, lets clients forge their address.
 - **The metrics port** (`QINQIN_METRICS_ADDR`) and Prometheus.
 - **The Docker socket**, Portainer's and Watchtower's APIs, and the host agent's shared directory
   (`QINQIN_UPDATE_AGENT_DIR`).

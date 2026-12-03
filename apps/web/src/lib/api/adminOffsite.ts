@@ -76,8 +76,9 @@ export interface OffsitePut {
 	time: string;
 	timeZone: string;
 	keep: number;
-	currentPassword: string;
+	currentPassword?: string;
 	code?: string;
+	passkeyConfirmation?: string;
 }
 
 const obj = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
@@ -119,7 +120,7 @@ export function putOffsite(body: OffsitePut): Promise<OffsiteAnswer> {
 	return api('/api/admin/offsite-backup', { method: 'PUT', body });
 }
 
-export function newOffsiteKey(body: { passphrase: string; currentPassword: string; code?: string }): Promise<OffsiteAnswer> {
+export function newOffsiteKey(body: { passphrase: string; currentPassword?: string; code?: string; passkeyConfirmation?: string }): Promise<OffsiteAnswer> {
 	return api('/api/admin/offsite-backup/key', { method: 'POST', body });
 }
 

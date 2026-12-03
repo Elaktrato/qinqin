@@ -6,7 +6,7 @@ import type { BlockedPerson, Report, ReportInput, Warning } from './safety';
 // exactly the members the client's types read.
 const BLOCK: (keyof BlockedPerson)[] = ['userId', 'username', 'blockedAt'];
 const WARNING: (keyof Warning)[] = ['id', 'source', 'group', 'reason', 'message', 'createdAt'];
-const REPORT: (keyof Report)[] = ['id', 'target', 'subject', 'group', 'reason', 'note', 'status', 'resolution', 'hidden', 'createdAt', 'resolvedAt'];
+const REPORT: (keyof Report)[] = ['id', 'target', 'subject', 'group', 'reason', 'note', 'status', 'resolution', 'hidden', 'hiddenHere', 'createdAt', 'resolvedAt'];
 const keys = (o: object) => Object.keys(o).sort();
 const sorted = (k: string[]) => [...k].sort();
 
