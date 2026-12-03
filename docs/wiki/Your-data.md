@@ -24,7 +24,7 @@ Restore **replaces all** your data with the backup's, in one transaction: if it 
 
 The profile picture is replaced too: a backup without one removes your current picture, and the backup's picture is checked and saved again like a new upload.
 
-Before anything changes the server saves your current data to a safety export (newest only, kept 7 days); the app links to it so you can undo a restore. Your other devices are signed out and reload. Your sign-in, password and two-step setup are never touched.
+Before anything changes the server saves your current data to a safety export (newest only, kept 7 days); the app links to it so you can undo a restore. Your other devices are signed out and reload. Your sign-in, password and two-step setup are never touched. What you share with other people stays: your shared journal entries with their comments, your published decks, the challenges you joined and the reactions to your milestones follow the restored workspace.
 
 Words are matched by dictionary identity, not internal id, so a backup restores onto another server. Cards, reviews, edits, personal notes, known-word marks and sentences of words that server does not have are dropped, never guessed: the report lists them and you must tick "drop them". Install the dictionary and restore again to bring them back.
 

@@ -278,6 +278,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Fixed
 
+- **Restoring a personal backup keeps what you share** (review server-1): journal shares (with other people's comments
+  and corrections), challenge targets, published decks, reminder facts and reactions to milestones now follow the
+  restored workspace's new id. Before, the next visit to the shared journal deleted the shares, you dropped out of
+  your challenges and re-publishing a deck made a second deck.
 - **Stroke player** (#18): **Play** draws the strokes one by one over the outline (before, the whole character stayed
   drawn and one stroke flickered); **Play** after **Pause** plays every stroke again; the page no longer jumps by
   about 37 px when the stroke data arrives; the progress line is empty while **Loop** runs. Checked in a real browser
