@@ -111,8 +111,66 @@ cannot name is left out.
 
 ## i18n: not reviewed
 
-(filled in at task 4)
+No teacher reviews (owner decision 2026-12-02); de and ja written here and self-checked against the glossaries
+(milestone = Meilenstein / マイルストーン, streak = Serie / 連続記録, day streak = Tage in Folge / {n}日連続, course /
+unit / section = Kurs / Einheit / Abschnitt and コース / ユニット / セクション, level = Stufe / 級, deck = Deck / デッキ;
+du; です/ます, no あなた, no spaces around placeholders). 30 new keys (en, de, ja, notes), none changed — for #376.
+Open terms: "applaud" (applaudieren / 拍手する) is in neither glossary; the permission label "Activity feed" is
+"Aktivitäten" / 「アクティビティ」 and may be confused with #315's group admins' "Activity" view; German "Was du teilst".
+
+- `groups.feed.clap`
+- `groups.feed.clapNamed`
+- `groups.feed.intro`
+- `groups.feed.item.deck`
+- `groups.feed.item.graduated`
+- `groups.feed.item.level`
+- `groups.feed.item.section`
+- `groups.feed.item.streak`
+- `groups.feed.item.unit`
+- `groups.feed.kind.deck`
+- `groups.feed.kind.level`
+- `groups.feed.kind.section`
+- `groups.feed.kind.streak`
+- `groups.feed.kind.unit`
+- `groups.feed.loadFailed`
+- `groups.feed.mine.group`
+- `groups.feed.mine.kinds`
+- `groups.feed.mine.kindsHint`
+- `groups.feed.mine.save`
+- `groups.feed.mine.saveFailed`
+- `groups.feed.mine.saved`
+- `groups.feed.mine.title`
+- `groups.feed.none`
+- `groups.feed.preview.none`
+- `groups.feed.preview.off`
+- `groups.feed.preview.title`
+- `groups.feed.reactFailed`
+- `groups.feed.title`
+- `groups.permissions.key.shareActivity.hint`
+- `groups.permissions.key.shareActivity.label`
 
 ## Execution record
 
-(filled in per task)
+- Task 1 (plan) — 302f3541.
+- Task 2 (store, migration 102, delete rules: account, leaving, removal, group deletion) — 54b4d2fd. `feed_test.go` was
+  written first and red at compile time (no package), then one red run (the test's own deck seeds broke a unique
+  index), then green. `LevelDeckID` is checked against `decks/system-deck-ids.json`.
+- Task 3 (routes, `shareActivity`, guard declarations in `activity_social.go`, block probes, matrix probes,
+  maintenance classes, fixtures, contract 116) — 2023d150. The handler tests were written before the handlers but
+  first run after them (red only at compile time); the fixture and permission walk failures were then fixed by
+  regenerating and by adding the key to `group-permissions/api.json`.
+- Task 4 (web: client, rules, `GroupFeed.svelte`, permission label, 30 i18n keys, jsdom tests, e2e spec) — 387ab4f7.
+  `feed.test.ts` (the contract replay) was red first (no module), then green; the component's jsdom tests were
+  written with it. Two catalogue rules caught on the way: one primary action per page (Save is secondary) and
+  sentence case ("What I share" → "Your sharing").
+- Task 5 (wiki `Group-activity-feed.md`, sidebar, NEXT.md) and this record; the folder rules and the contracts
+  overview learned `activityfeed` / `activity-feed/` after the full vitest named them.
+- Gates (2026-12-03, this worktree): Go gofmt 0 files, vet clean, `go test -p 2 ./...` 100 packages ok, 0 failures
+  (the known IPv6 test did not fail here); `npm run check` 0 errors 0 warnings (2874 files); `npm run build` ok; full
+  vitest 1016 files / 19608 tests passed, 0 errors (after the folder-rule and overview fix; the run before failed only
+  those two repo tests); `node --test scripts/*.test.mjs` 402 pass 0 fail; `gen-api-docs --check` ok;
+  `check-sources` ok; no conflict markers.
+- Not built: the Home widget (ruling), the `challenge` kind (#334, ruling).
+- Not verified in a browser (owner rule: no local Playwright): the group page's feed and sharing form at 360 px and in
+  the Android WebView; `e2e/tests/activity-feed.spec.ts` was written, not run (CI runs it; `/groups/{id}` is already in
+  `phone-width.spec.ts`).

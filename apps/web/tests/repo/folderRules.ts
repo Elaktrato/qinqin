@@ -46,6 +46,7 @@ export const LOGIC_FOLDERS = [
 export const FEATURE_FOLDERS = [
 	'account',
 	'activity',
+	'activityfeed',
 	'admin',
 	'aids',
 	'announcements',
