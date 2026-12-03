@@ -1333,7 +1333,7 @@
 	"groups.feed.mine.group": "Checkbox (#335): share with this group (off by default).",
 	"groups.feed.mine.kinds": "Legend of the kind checkboxes (#335).",
 	"groups.feed.mine.kindsHint": "Hint under the kind checkboxes (#335).",
-	"groups.feed.mine.save": "Button (#335): save the sharing choices.",
+	"groups.feed.mine.save": "Button (#335): save the sharing choices. Named apart from groups.settings.save, which is on the same page.",
 	"groups.feed.mine.saveFailed": "Error when saving the sharing choices fails (#335).",
 	"groups.feed.mine.saved": "Status after saving the sharing choices (#335).",
 	"groups.feed.mine.title": "Sub-section on the group page (#335): the caller's own sharing switches and the preview.",

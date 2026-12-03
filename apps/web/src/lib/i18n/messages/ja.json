@@ -3359,7 +3359,7 @@
 	"groups.feed.mine.group": "自分のマイルストーンをこのグループと共有する",
 	"groups.feed.mine.kinds": "共有するマイルストーン",
 	"groups.feed.mine.kindsHint": "この選択は、共有するすべてのグループに適用されます。オンにするまで、すべてオフのままです。",
-	"groups.feed.mine.save": "保存",
+	"groups.feed.mine.save": "共有設定を保存",
 	"groups.feed.mine.saveFailed": "選択内容を保存できませんでした。",
 	"groups.feed.mine.saved": "保存しました。",
 	"groups.feed.mine.title": "共有する内容",

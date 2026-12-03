@@ -3359,7 +3359,7 @@
 	"groups.feed.mine.group": "Meine Meilensteine mit dieser Gruppe teilen",
 	"groups.feed.mine.kinds": "Welche Meilensteine",
 	"groups.feed.mine.kindsHint": "Diese Auswahl gilt für jede Gruppe, mit der du teilst. Alles bleibt aus, bis du es einschaltest.",
-	"groups.feed.mine.save": "Speichern",
+	"groups.feed.mine.save": "Auswahl speichern",
 	"groups.feed.mine.saveFailed": "Deine Auswahl konnte nicht gespeichert werden.",
 	"groups.feed.mine.saved": "Gespeichert.",
 	"groups.feed.mine.title": "Was du teilst",

@@ -81,7 +81,7 @@ describe('GroupFeed (#335)', () => {
 		render(GroupFeed, { props: { groupId: 3 }, context: ctx.context });
 		await fireEvent.click(await screen.findByRole('checkbox', { name: 'Share my milestones with this group' }));
 		await fireEvent.click(screen.getByRole('checkbox', { name: 'Streaks of 7 days and more' }));
-		await fireEvent.click(screen.getByRole('button', { name: 'Save' }));
+		await fireEvent.click(screen.getByRole('button', { name: 'Save sharing' }));
 		await waitFor(() => expect(api.saveFeedSharing).toHaveBeenCalledWith({ kinds: { ...off, streak: true }, groups: [8, 3] }));
 		expect(await screen.findByText('Saved.')).toBeTruthy();
 	});

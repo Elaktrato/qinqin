@@ -3359,7 +3359,7 @@
 	"groups.feed.mine.group": "Share my milestones with this group",
 	"groups.feed.mine.kinds": "Which milestones",
 	"groups.feed.mine.kindsHint": "These choices apply to every group you share with. Everything stays off until you switch it on.",
-	"groups.feed.mine.save": "Save",
+	"groups.feed.mine.save": "Save sharing",
 	"groups.feed.mine.saveFailed": "Your choices could not be saved.",
 	"groups.feed.mine.saved": "Saved.",
 	"groups.feed.mine.title": "Your sharing",

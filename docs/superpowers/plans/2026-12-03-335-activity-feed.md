@@ -112,6 +112,8 @@ cannot name is left out.
 
 ## i18n: not reviewed
 
+Changed after CI (orchestrator, 2026-12-03): `groups.feed.mine.save` is now "Save sharing" / „Auswahl speichern“ / 「共有設定を保存」, named apart from `groups.settings.save` on the same page (two "Save" buttons broke `groups.spec.ts` and are ambiguous for screen readers; „Freigabe“ means approval in the German glossary, so it was not used).
+
 No teacher reviews (owner decision 2026-12-02); de and ja written here and self-checked against the glossaries
 (milestone = Meilenstein / マイルストーン, streak = Serie / 連続記録, day streak = Tage in Folge / {n}日連続, course /
 unit / section = Kurs / Einheit / Abschnitt and コース / ユニット / セクション, level = Stufe / 級, deck = Deck / デッキ;
