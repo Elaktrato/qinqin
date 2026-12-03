@@ -73,6 +73,8 @@ export interface DeletionPreview {
 	corrections?: number;
 	/** Shared decks the account published (#142). */
 	sharedDecks?: number;
+	/** Done marks of class assignments (#187). */
+	assignmentMarks?: number;
 	/** Comments on shared decks (#336). */
 	deckComments?: number;
 	/** Group challenges the account made (#334). */

@@ -59,48 +59,56 @@ var maintenanceClasses = map[string]maintClass{
 	// administrator and makes no account during maintenance); linking,
 	// unlinking and the provider settings are writes; a provider
 	// confirmation only proves the person, like a passkey confirmation.
-	"POST /api/auth/oidc/{slug}/start":                             mSignIn,
-	"GET /api/auth/oidc/callback":                                  mRead, // turns a flow into a handoff in memory; the session comes from complete
-	"POST /api/auth/oidc/complete":                                 mSignIn,
-	"GET /api/account/oidc":                                        mRead,
-	"POST /api/account/oidc/{slug}/link":                           mWrite,
-	"POST /api/account/oidc/{slug}/confirm":                        mAllow, // confirms an allowed admin action, like a passkey confirmation
-	"DELETE /api/account/oidc/links/{id}":                          mWrite,
-	"GET /api/admin/oidc/providers":                                mRead,
-	"POST /api/admin/oidc/providers":                               mWrite,
-	"PUT /api/admin/oidc/providers/{id}":                           mWrite,
-	"DELETE /api/admin/oidc/providers/{id}":                        mWrite,
-	"POST /api/auth/email-login/start":                             mWrite,
-	"POST /api/auth/email-login/verify":                            mWrite,
-	"POST /api/auth/logout":                                        mAllow, // signing out never waits
-	"POST /api/account/password":                                   mWrite,
-	"GET /api/account/sessions":                                    mRead,
-	"DELETE /api/account/sessions/{id}":                            mAllow, // containing a stolen session never waits
-	"POST /api/account/sessions/revoke":                            mAllow, // containing a stolen session never waits
-	"GET /api/account/tokens":                                      mRead,
-	"POST /api/account/tokens":                                     mWrite,
-	"DELETE /api/account/tokens":                                   mAllow, // containing a stolen token never waits
-	"DELETE /api/account/tokens/{id}":                              mAllow, // containing a stolen token never waits
-	"GET /api/auth/options":                                        mRead,
-	"GET /api/admin/settings/auth":                                 mRead,
-	"PATCH /api/admin/settings/auth":                               mWrite,
-	"GET /api/admin/settings/smtp":                                 mRead,
-	"PUT /api/admin/settings/smtp":                                 mWrite,
-	"DELETE /api/admin/settings/smtp":                              mWrite,
-	"POST /api/admin/settings/smtp/test":                           mWrite,
-	"POST /api/auth/invite/check":                                  mWrite,
-	"POST /api/admin/invites":                                      mWrite,
-	"GET /api/admin/invites":                                       mRead,
-	"DELETE /api/admin/invites/{id}":                               mWrite,
-	"GET /api/groups":                                              mRead,
-	"POST /api/groups/join/check":                                  mWrite,
-	"POST /api/groups/join":                                        mWrite,
-	"GET /api/groups/{id}":                                         mRead,
-	"POST /api/groups/{id}/accept":                                 mWrite,
-	"POST /api/groups/{id}/leave":                                  mWrite,
-	"PATCH /api/groups/{id}":                                       mWrite,
-	"GET /api/groups/{id}/members":                                 mRead,
-	"GET /api/groups/{id}/overview":                                mRead, // #315: numbers only
+	"POST /api/auth/oidc/{slug}/start":      mSignIn,
+	"GET /api/auth/oidc/callback":           mRead, // turns a flow into a handoff in memory; the session comes from complete
+	"POST /api/auth/oidc/complete":          mSignIn,
+	"GET /api/account/oidc":                 mRead,
+	"POST /api/account/oidc/{slug}/link":    mWrite,
+	"POST /api/account/oidc/{slug}/confirm": mAllow, // confirms an allowed admin action, like a passkey confirmation
+	"DELETE /api/account/oidc/links/{id}":   mWrite,
+	"GET /api/admin/oidc/providers":         mRead,
+	"POST /api/admin/oidc/providers":        mWrite,
+	"PUT /api/admin/oidc/providers/{id}":    mWrite,
+	"DELETE /api/admin/oidc/providers/{id}": mWrite,
+	"POST /api/auth/email-login/start":      mWrite,
+	"POST /api/auth/email-login/verify":     mWrite,
+	"POST /api/auth/logout":                 mAllow, // signing out never waits
+	"POST /api/account/password":            mWrite,
+	"GET /api/account/sessions":             mRead,
+	"DELETE /api/account/sessions/{id}":     mAllow, // containing a stolen session never waits
+	"POST /api/account/sessions/revoke":     mAllow, // containing a stolen session never waits
+	"GET /api/account/tokens":               mRead,
+	"POST /api/account/tokens":              mWrite,
+	"DELETE /api/account/tokens":            mAllow, // containing a stolen token never waits
+	"DELETE /api/account/tokens/{id}":       mAllow, // containing a stolen token never waits
+	"GET /api/auth/options":                 mRead,
+	"GET /api/admin/settings/auth":          mRead,
+	"PATCH /api/admin/settings/auth":        mWrite,
+	"GET /api/admin/settings/smtp":          mRead,
+	"PUT /api/admin/settings/smtp":          mWrite,
+	"DELETE /api/admin/settings/smtp":       mWrite,
+	"POST /api/admin/settings/smtp/test":    mWrite,
+	"POST /api/auth/invite/check":           mWrite,
+	"POST /api/admin/invites":               mWrite,
+	"GET /api/admin/invites":                mRead,
+	"DELETE /api/admin/invites/{id}":        mWrite,
+	"GET /api/groups":                       mRead,
+	"POST /api/groups/join/check":           mWrite,
+	"POST /api/groups/join":                 mWrite,
+	"GET /api/groups/{id}":                  mRead,
+	"POST /api/groups/{id}/accept":          mWrite,
+	"POST /api/groups/{id}/leave":           mWrite,
+	"PATCH /api/groups/{id}":                mWrite,
+	"GET /api/groups/{id}/members":          mRead,
+	"GET /api/groups/{id}/overview":         mRead, // #315: numbers only
+	// Classes (#187).
+	"GET /api/groups/{id}/assignments":                             mRead,
+	"POST /api/groups/{id}/assignments":                            mWrite,
+	"PATCH /api/groups/{id}/assignments/{assignmentId}":            mWrite,
+	"DELETE /api/groups/{id}/assignments/{assignmentId}":           mWrite,
+	"PUT /api/groups/{id}/assignments/{assignmentId}/done":         mWrite,
+	"GET /api/groups/{id}/assignments/progress":                    mRead,
+	"GET /api/assignments":                                         mRead,
 	"GET /api/admin/dashboard":                                     mRead, // #338: totals only
 	"GET /api/admin/user-overview":                                 mRead,
 	"GET /api/admin/user-overview/{id}":                            mRead,

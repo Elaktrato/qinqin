@@ -121,6 +121,9 @@ var seedSQL = map[string][]string{
 	"challenge_members": {`INSERT INTO challenge_members (challenge_id, user_id, workspace_id, kind, amount, joined_at) VALUES (999999, ?1, (SELECT MIN(id) FROM workspaces WHERE user_id = ?1), 'reviews', 1, 't')`},
 	"group_members": {`INSERT INTO user_groups (name, name_norm, created_at, updated_at) VALUES ('g' || ?1, 'g' || ?1, 't', 't')`,
 		`INSERT INTO group_members (group_id, user_id, role, status, join_seq, joined_at, created_at) VALUES ((SELECT id FROM user_groups WHERE name_norm = 'g' || ?1), ?1, 'group_admin', 'active', ?1, 't', 't')`},
+	// #187: an assignment the user made (kept, author cleared) and a done mark (goes).
+	"class_assignments":      {`INSERT INTO class_assignments (group_id, user_id, kind, target, created_at, updated_at) VALUES (1, ?1, 'deck', 'x' || ?1, 't', 't')`},
+	"class_assignment_marks": {`INSERT INTO class_assignment_marks (assignment_id, user_id, marked_at) VALUES (1, ?1, 't')`},
 	// #314: a mark of what a default wrote.
 	"default_marks": {`INSERT INTO default_marks (user_id, target, value, applied_at) VALUES (?1, 'interfaceLanguage', '"de"', 't')`},
 }
@@ -247,7 +250,7 @@ func TestDeleteUserRemovesEverythingPersonal(t *testing.T) {
 	sqlDB.Exec(`UPDATE auth_settings SET updated_by = ?`, a)
 
 	prev, err := auth.DeletionPreview(ctx, sqlDB, a)
-	want := auth.Preview{Workspaces: 1, StudyEvents: 1, KeyedRows: 1, Cards: 1, Books: 1, JournalEntries: 1, JournalConversations: 1, JournalPhotos: 1, AIKeys: 1, Sessions: 1, Overlays: 1, Sentences: 1, ExampleReports: 1, PictureReports: 1, AccessTokens: 1, Avatar: 1, AIAudio: 1, TranslationExercises: 1, SearchIndex: 1, Passkeys: 1, LinkedAccounts: 1, OwnThemes: 1, Groups: 1, Blocks: 1, Warnings: 1, Dictionaries: 1, Friends: 1, JournalShares: 1, LibraryShares: 1, SharedNotes: 1, Corrections: 1, SharedDecks: 1, DeckComments: 1, Challenges: 1}
+	want := auth.Preview{Workspaces: 1, StudyEvents: 1, KeyedRows: 1, Cards: 1, Books: 1, JournalEntries: 1, JournalConversations: 1, JournalPhotos: 1, AIKeys: 1, Sessions: 1, Overlays: 1, Sentences: 1, ExampleReports: 1, PictureReports: 1, AccessTokens: 1, Avatar: 1, AIAudio: 1, TranslationExercises: 1, SearchIndex: 1, Passkeys: 1, LinkedAccounts: 1, OwnThemes: 1, Groups: 1, Blocks: 1, Warnings: 1, Dictionaries: 1, Friends: 1, JournalShares: 1, LibraryShares: 1, SharedNotes: 1, Corrections: 1, SharedDecks: 1, DeckComments: 1, AssignmentMarks: 1, Challenges: 1}
 	if err != nil || prev != want {
 		t.Fatalf("preview = %+v (%v), want %+v", prev, err, want)
 	}
@@ -287,6 +290,11 @@ func TestDeleteUserRemovesEverythingPersonal(t *testing.T) {
 	sqlDB.QueryRow(`SELECT COUNT(*) FROM announcements WHERE created_by = ?`, b).Scan(&annOther)
 	if ann != 1 || annOther != 1 {
 		t.Errorf("announcements: %d kept without author, %d of the other user; want 1 and 1", ann, annOther)
+	}
+	var cls int
+	sqlDB.QueryRow(`SELECT COUNT(*) FROM class_assignments WHERE user_id IS NULL AND target = 'x' || ?`, a).Scan(&cls)
+	if cls != 1 {
+		t.Errorf("class assignments kept without author = %d, want 1 (they belong to the class)", cls)
 	}
 	var kept, keptOther int
 	sqlDB.QueryRow(`SELECT COUNT(*) FROM update_attempts WHERE actor_id IS NULL`).Scan(&kept)

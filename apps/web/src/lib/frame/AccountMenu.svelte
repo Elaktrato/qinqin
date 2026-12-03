@@ -88,6 +88,7 @@
 				{#if !restricted}
 					<MenuItem href="/settings" icon="settings">{t('nav.settings')}</MenuItem>
 					<MenuItem href="/announcements" icon="info">{t('announcements.menu')}</MenuItem>
+					<MenuItem href="/assignments" icon="check">{t('groups.class.mine.menu')}</MenuItem>
 					{#if themeAllowed}
 					<MenuItem
 						keepOpen

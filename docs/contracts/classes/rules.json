@@ -1,0 +1,53 @@
+{
+  "doc": "Classes (#187, contract 114): the assignment shape, the student's link per kind, the order of Assigned to me and the keys of every answer. Go: server/internal/classes/contract_test.go, server/internal/api/contract_classes_test.go; web: apps/web/src/lib/classes/assignments.test.ts.",
+  "limits": { "maxPerGroup": 200, "maxNote": 500 },
+  "kinds": ["deck", "text", "grammarLesson", "courseUnit"],
+  "done": ["marked", "auto"],
+  "targets": [
+    { "kind": "deck", "target": "12", "valid": true },
+    { "kind": "deck", "target": "0", "valid": false },
+    { "kind": "deck", "target": "012", "valid": false },
+    { "kind": "deck", "target": "1234567890123456789", "valid": false },
+    { "kind": "text", "target": "7", "valid": true },
+    { "kind": "text", "target": "seven", "valid": false },
+    { "kind": "grammarLesson", "target": "zh-grammar:le-change", "valid": true },
+    { "kind": "grammarLesson", "target": "zh.grammar_2:le", "valid": true },
+    { "kind": "grammarLesson", "target": "zh-grammar", "valid": false },
+    { "kind": "grammarLesson", "target": "zh-grammar:Le-Change", "valid": false },
+    { "kind": "grammarLesson", "target": "a:b:c", "valid": false },
+    { "kind": "courseUnit", "target": "zh-course-mini/hello", "valid": true },
+    { "kind": "courseUnit", "target": "zh-course-mini/hello/x", "valid": false },
+    { "kind": "courseUnit", "target": "/hello", "valid": false },
+    { "kind": "video", "target": "1", "valid": false }
+  ],
+  "dueDates": [
+    { "value": "2026-12-20", "valid": true },
+    { "value": "2028-02-29", "valid": true },
+    { "value": "2026-02-30", "valid": false },
+    { "value": "2026-1-5", "valid": false },
+    { "value": "2026-12-20T00:00:00Z", "valid": false }
+  ],
+  "hrefs": [
+    { "kind": "deck", "target": "12", "href": "/flashcards/shared/12" },
+    { "kind": "text", "target": "7", "href": "/reader" },
+    { "kind": "grammarLesson", "target": "zh-grammar:le-change", "href": "/grammar/zh-grammar/le-change" },
+    { "kind": "courseUnit", "target": "zh-course-mini/hello", "href": "/courses/zh-course-mini" }
+  ],
+  "mineOrder": {
+    "note": "Assigned to me: not done first; then by due date, none last; then by id.",
+    "input": [
+      { "id": 1, "dueDate": "2026-12-20", "done": null },
+      { "id": 2, "dueDate": null, "done": null },
+      { "id": 3, "dueDate": "2026-12-05", "done": null },
+      { "id": 4, "dueDate": "2026-12-04", "done": "marked" },
+      { "id": 5, "dueDate": null, "done": "auto" }
+    ],
+    "expect": [3, 1, 2, 4, 5]
+  },
+  "answers": {
+    "assignment": ["id", "groupId", "kind", "target", "title", "titles", "available", "note", "dueDate", "createdAt", "done"],
+    "teacherAdds": ["doneCount", "studentCount"],
+    "mineAdds": ["groupName"],
+    "student": ["id", "username", "done", "doneCount"]
+  }
+}

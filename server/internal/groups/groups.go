@@ -23,6 +23,7 @@ import (
 
 	"qinqin/internal/announcements"
 	"qinqin/internal/auth"
+	"qinqin/internal/classes"
 	"qinqin/internal/model"
 )
 
@@ -458,6 +459,12 @@ func (s *Store) Delete(ctx context.Context, actorID, id int64) error {
 			return fmt.Errorf("delete group corrections: %w", err)
 		}
 	}
+	// Its assignments (#187, migration 100) with the students' marks.
+	for _, q := range classes.ForgetGroupSQL {
+		if _, err := tx.ExecContext(ctx, q, id); err != nil {
+			return fmt.Errorf("delete group assignments: %w", err)
+		}
+	}
 	// Its permissions (#319, migration 081).
 	if _, err := tx.ExecContext(ctx, `DELETE FROM group_permissions WHERE group_id = ?`, id); err != nil {
 		return fmt.Errorf("delete group permissions: %w", err)
@@ -673,6 +680,9 @@ func (s *Store) Remove(ctx context.Context, actorID, groupID, userID int64, byGr
 	if _, err := tx.ExecContext(ctx, `DELETE FROM group_members WHERE group_id = ? AND user_id = ?`, groupID, userID); err != nil {
 		return fmt.Errorf("remove member: %w", err)
 	}
+	if _, err := tx.ExecContext(ctx, classes.ForgetMemberSQL, groupID, userID); err != nil {
+		return fmt.Errorf("remove member's assignment marks: %w", err)
+	}
 	if err := audit(ctx, tx, "group_member_removed", actorID, &userID, groupID, nil); err != nil {
 		return err
 	}
@@ -710,6 +720,10 @@ func (s *Store) Leave(ctx context.Context, userID, groupID int64) error {
 			return ErrLastGroupAdmin
 		}
 		return ErrLocked
+	}
+	// Their own marks of the group's assignments (#187) go with them.
+	if _, err := tx.ExecContext(ctx, classes.ForgetMemberSQL, groupID, userID); err != nil {
+		return fmt.Errorf("leave: assignment marks: %w", err)
 	}
 	action := "group_member_left"
 	if st.Status == StatusPending {

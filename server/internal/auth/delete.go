@@ -353,6 +353,17 @@ var userTables = []UserTable{
 			`DELETE FROM shared_decks WHERE user_id = ?1`},
 		PreviewKey: "sharedDecks", Count: `SELECT COUNT(*) FROM shared_decks WHERE user_id = ?1`,
 		Export: ExportSkip, ExportReason: "decks published on this server; the deck file moves a deck", Restore: RestoreKeep},
+	// Classes (#187, migration 100): an assignment the user made as a group
+	// admin stays with the class, without its author; the user's own done
+	// marks go. Group content and a mark about it: never exported, a restore
+	// keeps them.
+	{Name: "class_assignments", Columns: []string{"user_id"},
+		Statements: []string{`UPDATE class_assignments SET user_id = NULL WHERE user_id = ?1`},
+		Export:     ExportSkip, ExportReason: "assignments of a class on this server: they belong to the group", Restore: RestoreKeep},
+	{Name: "class_assignment_marks", Columns: []string{"user_id"},
+		Statements: []string{`DELETE FROM class_assignment_marks WHERE user_id = ?1`},
+		PreviewKey: "assignmentMarks", Count: `SELECT COUNT(*) FROM class_assignment_marks WHERE user_id = ?1`,
+		Export: ExportSkip, ExportReason: "done marks of a class's assignments on this server", Restore: RestoreKeep},
 	// Ratings and comments on shared decks (#336, migration 099): the user's
 	// comments with the replies to them and their reports and hidden marks,
 	// their ratings and import records. Community data of this server: never
@@ -493,6 +504,7 @@ type Preview struct {
 	SharedNotes          int `json:"sharedNotes"`          // shared mnemonics and notes (#332)
 	Corrections          int `json:"corrections"`          // waiting and rejected dictionary corrections (#333)
 	SharedDecks          int `json:"sharedDecks"`          // published decks (#142)
+	AssignmentMarks      int `json:"assignmentMarks"`      // done marks of class assignments (#187)
 	DeckComments         int `json:"deckComments"`         // comments on shared decks (#336)
 	Challenges           int `json:"challenges"`           // group challenges the account made (#334)
 }
@@ -511,7 +523,7 @@ func DeletionPreview(ctx context.Context, sqlDB *sql.DB, id int64) (Preview, err
 		"books": &p.Books, "journalEntries": &p.JournalEntries, "journalConversations": &p.JournalConversations, "journalPhotos": &p.JournalPhotos, "aiKeys": &p.AIKeys, "sessions": &p.Sessions,
 		"overlays": &p.Overlays, "sentences": &p.Sentences, "exampleReports": &p.ExampleReports, "pictureReports": &p.PictureReports, "accessTokens": &p.AccessTokens, "avatar": &p.Avatar, "aiAudio": &p.AIAudio,
 		"translationExercises": &p.TranslationExercises, "searchIndex": &p.SearchIndex, "passkeys": &p.Passkeys, "linkedAccounts": &p.LinkedAccounts, "ownThemes": &p.OwnThemes, "groups": &p.Groups,
-		"blocks": &p.Blocks, "friends": &p.Friends, "journalShares": &p.JournalShares, "libraryShares": &p.LibraryShares, "sharedNotes": &p.SharedNotes, "corrections": &p.Corrections, "warnings": &p.Warnings, "dictionaries": &p.Dictionaries, "sharedDecks": &p.SharedDecks, "deckComments": &p.DeckComments, "challenges": &p.Challenges}
+		"blocks": &p.Blocks, "friends": &p.Friends, "journalShares": &p.JournalShares, "libraryShares": &p.LibraryShares, "sharedNotes": &p.SharedNotes, "corrections": &p.Corrections, "warnings": &p.Warnings, "dictionaries": &p.Dictionaries, "sharedDecks": &p.SharedDecks, "deckComments": &p.DeckComments, "assignmentMarks": &p.AssignmentMarks, "challenges": &p.Challenges}
 	for _, t := range userTables {
 		if t.PreviewKey == "" {
 			continue

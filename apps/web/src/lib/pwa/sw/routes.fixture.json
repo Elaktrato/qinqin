@@ -160,6 +160,10 @@
 		"access": "group-admin"
 	},
 	{
+		"pattern": "DELETE /api/groups/{id}/assignments/{assignmentId}",
+		"access": "group-admin"
+	},
+	{
 		"pattern": "DELETE /api/groups/{id}/dictionaries/{dictId}",
 		"access": "group-admin"
 	},
@@ -480,6 +484,10 @@
 		"access": "public"
 	},
 	{
+		"pattern": "GET /api/assignments",
+		"access": "user"
+	},
+	{
 		"pattern": "GET /api/audio-packs",
 		"access": "public"
 	},
@@ -637,6 +645,14 @@
 	},
 	{
 		"pattern": "GET /api/groups/{id}/announcements",
+		"access": "group-admin"
+	},
+	{
+		"pattern": "GET /api/groups/{id}/assignments",
+		"access": "user"
+	},
+	{
+		"pattern": "GET /api/groups/{id}/assignments/progress",
 		"access": "group-admin"
 	},
 	{
@@ -1017,6 +1033,10 @@
 	},
 	{
 		"pattern": "PATCH /api/groups/{id}/announcements/{announcementId}",
+		"access": "group-admin"
+	},
+	{
+		"pattern": "PATCH /api/groups/{id}/assignments/{assignmentId}",
 		"access": "group-admin"
 	},
 	{
@@ -1428,6 +1448,10 @@
 		"access": "group-admin"
 	},
 	{
+		"pattern": "POST /api/groups/{id}/assignments",
+		"access": "group-admin"
+	},
+	{
 		"pattern": "POST /api/groups/{id}/challenges",
 		"access": "user"
 	},
@@ -1709,6 +1733,10 @@
 	},
 	{
 		"pattern": "PUT /api/friends/{userId}/mute",
+		"access": "user"
+	},
+	{
+		"pattern": "PUT /api/groups/{id}/assignments/{assignmentId}/done",
 		"access": "user"
 	},
 	{

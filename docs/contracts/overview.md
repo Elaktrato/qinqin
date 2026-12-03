@@ -49,7 +49,7 @@ where the rule is implemented today.
 
 Every folder, in dependency order (this page's sync model and Events sections after `sync/`):
 
-`auth/` → `groups/` → `group-permissions/` → `user-overview/` → `dashboard/` → `announcements/` → `inactivity/` → `safety/` → `friends/` → `challenges/` → `journal-sharing/` → `library-sharing/` → `shared-notes/` → `corrections/` → `languages/` → `study-day/` → `packages/` → `yomitan/` → `sync/` → `keyed/` → `features/` → `version/` → `events/` → `study/` → `cards/` → `tones/` → `scheduler/` → `decks/` → `shared-decks/` →
+`auth/` → `groups/` → `group-permissions/` → `user-overview/` → `dashboard/` → `announcements/` → `inactivity/` → `safety/` → `friends/` → `challenges/` → `journal-sharing/` → `library-sharing/` → `shared-notes/` → `corrections/` → `languages/` → `study-day/` → `packages/` → `yomitan/` → `sync/` → `keyed/` → `features/` → `version/` → `events/` → `study/` → `cards/` → `tones/` → `scheduler/` → `decks/` → `shared-decks/` → `classes/` →
 `levels/` → `frequency/` → `senses/` → `goals/` → `studyplan/` → `weekly/` → `stats/` → `milestones/` → `lemma/` → `segment/` → `reader/` → `library/` → `graded/` → `notes/` → `lookups/` →
 `radicals/` → `strokes/` → `handwriting/` → `origins/` → `images/` → `aids/` → `starter/` → `topics/` → `journal/` → `grammar/` → `courses/` → `readnext/` → `drills/` → `conjugation/` → `counters/` → `lookalikes/` → `translation/` → `notebook/` → `settings/` → `defaults/` → `audio/` → `shortcuts/` → `reminders/` → `themes/` → `fonts/` → `overlays/` → `examples/` → `backup/` → `uploads/` → `export/` → `search/` → `storage/` → `health/` → `offsite-backup/` → `updates/` → `maintenance/` → `pwa/` → `addon/` → `i18n/` → `headers/`
 

@@ -162,6 +162,7 @@ func newAuthzWorld(t *testing.T) *authzWorld {
 	w.seedChallenges(t)
 	w.seedJournalShares(t)
 	w.seedLibraryShares(t)
+	w.seedAssignments(t)
 	w.seedSharedNotes(t)
 	w.seedCorrections(t)
 	w.seedDictionaries(t)
@@ -734,6 +735,20 @@ var authzProbes = map[string][]authzProbe{
 	"POST /api/library/shared/{id}/open":            {{path: "/api/library/shared/{book}/open", body: `{"workspace":{wsA}}`}},
 	"GET /api/library/books/{id}/shared-highlights": {{path: "/api/library/books/{book}/shared-highlights"}},
 	"PUT /api/library/books/{id}/shared-highlights": {{path: "/api/library/books/{book}/shared-highlights", body: `{"show":true}`}},
+	// Classes (#187): bob's class grpB's assignment is none of alice's; she is
+	// a plain member of grpC (403 on the teachers' routes), and under her own
+	// group or grpC bob's assignment is none of theirs.
+	"GET /api/groups/{id}/assignments": {{path: "/api/groups/{grpB}/assignments"}},
+	"POST /api/groups/{id}/assignments": {{path: "/api/groups/{grpB}/assignments", body: `{"kind":"deck","target":"{shdB}"}`},
+		{path: "/api/groups/{grpC}/assignments", body: `{"kind":"deck","target":"{shdB}"}`, want: 403}},
+	"PATCH /api/groups/{id}/assignments/{assignmentId}": {{path: "/api/groups/{grpB}/assignments/{asgB}", body: `{"note":"taken"}`},
+		{path: "/api/groups/{grpC}/assignments/{asgB}", body: `{"note":"taken"}`, want: 403},
+		{path: "/api/groups/{grpA}/assignments/{asgB}", body: `{"note":"taken"}`}},
+	"DELETE /api/groups/{id}/assignments/{assignmentId}": {{path: "/api/groups/{grpB}/assignments/{asgB}"},
+		{path: "/api/groups/{grpC}/assignments/{asgB}", want: 403}, {path: "/api/groups/{grpA}/assignments/{asgB}"}},
+	"PUT /api/groups/{id}/assignments/{assignmentId}/done": {{path: "/api/groups/{grpB}/assignments/{asgB}/done", body: `{"done":true}`},
+		{path: "/api/groups/{grpC}/assignments/{asgB}/done", body: `{"done":true}`}},
+	"GET /api/groups/{id}/assignments/progress":     {{path: "/api/groups/{grpB}/assignments/progress"}, {path: "/api/groups/{grpC}/assignments/progress", want: 403}},
 	"DELETE /api/groups/{id}/shared-books/{bookId}": {{path: "/api/groups/{grpB}/shared-books/{book}"}, {path: "/api/groups/{grpC}/shared-books/{book}", want: 403}},
 	// Dictionary corrections (#333): bob's suggestion and group are none of alice's.
 	"DELETE /api/corrections/{id}":            {{path: "/api/corrections/{corrB}"}},
@@ -803,6 +818,8 @@ var authzLeakPaths = []string{
 	"/api/journal/shared/notices",
 	"/api/announcements",
 	"/api/announcements/public",
+	"/api/assignments",
+	"/api/groups/{grpC}/assignments",
 	"/api/entries/{entry}",
 	"/api/entries/{entry}/examples",
 	"/api/search?q=学习",
@@ -1043,6 +1060,7 @@ func TestAuthorizationMatrix(t *testing.T) {
 		{"/api/groups/{grpB}/members", `"id":{bobID}`},
 		{"/api/groups/{grpB}/invites", `"id":{invB},`},
 		{"/api/groups/{grpB}/announcements", authzMarker},
+		{"/api/groups/{grpB}/assignments", authzMarker},
 		{"/api/groups/{grpB}/reports?status=open", authzMarker},
 		{"/api/safety/warnings", authzMarker},
 	} {

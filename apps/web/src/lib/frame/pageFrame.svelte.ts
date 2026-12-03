@@ -93,7 +93,9 @@ const ROUTE_TITLES: Record<string, () => string> = {
 	// The shared journal (#59) is no section; a shared entry keeps its title.
 	'/shared-journal': () => t('journalShare.title'),
 	// Announcements (#320) are no section either.
-	'/announcements': () => t('announcements.title')
+	'/announcements': () => t('announcements.title'),
+	// Assigned to me (#187) is no section either.
+	'/assignments': () => t('groups.class.mine.title')
 };
 
 /**
