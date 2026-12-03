@@ -5,6 +5,16 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #335 — community: group activity feed (contract 116)
+
+- **New contract `activity-feed/`** with the fixture `api.json` (kinds, limits, answers, the preview rule; Go and web).
+  Items come from the seen milestone rows of shared families (streaks from 7 days, course units and sections, levels)
+  and published shared decks; everything off until switched on per kind and per group. **New routes**
+  `GET|PUT /api/activity/sharing`, `GET /api/groups/{id}/activity`, `GET /api/groups/{id}/activity/preview`,
+  `PUT /api/groups/{id}/activity/reaction`.
+- **New permission key** `shareActivity` (`group-permissions/keys.json`, `api.json`).
+- Migration 102: `activity_sharing`, `activity_groups`, `activity_reactions`.
+
 ## #187 — classes: teacher and class mode (contract 114)
 
 - **New contract `classes/`** with the fixture `rules.json` (assignment shape, links, the Assigned to me order, answer

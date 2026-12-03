@@ -102,12 +102,18 @@ var maintenanceClasses = map[string]maintClass{
 	"GET /api/groups/{id}/members":          mRead,
 	"GET /api/groups/{id}/overview":         mRead, // #315: numbers only
 	// Classes (#187).
-	"GET /api/groups/{id}/assignments":                             mRead,
-	"POST /api/groups/{id}/assignments":                            mWrite,
-	"PATCH /api/groups/{id}/assignments/{assignmentId}":            mWrite,
-	"DELETE /api/groups/{id}/assignments/{assignmentId}":           mWrite,
-	"PUT /api/groups/{id}/assignments/{assignmentId}/done":         mWrite,
-	"GET /api/groups/{id}/assignments/progress":                    mRead,
+	"GET /api/groups/{id}/assignments":                     mRead,
+	"POST /api/groups/{id}/assignments":                    mWrite,
+	"PATCH /api/groups/{id}/assignments/{assignmentId}":    mWrite,
+	"DELETE /api/groups/{id}/assignments/{assignmentId}":   mWrite,
+	"PUT /api/groups/{id}/assignments/{assignmentId}/done": mWrite,
+	"GET /api/groups/{id}/assignments/progress":            mRead,
+	// The group activity feed (#335).
+	"GET /api/activity/sharing":                                    mRead,
+	"PUT /api/activity/sharing":                                    mWrite,
+	"GET /api/groups/{id}/activity":                                mRead,
+	"GET /api/groups/{id}/activity/preview":                        mRead,
+	"PUT /api/groups/{id}/activity/reaction":                       mWrite,
 	"GET /api/assignments":                                         mRead,
 	"GET /api/admin/dashboard":                                     mRead, // #338: totals only
 	"GET /api/admin/user-overview":                                 mRead,

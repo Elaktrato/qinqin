@@ -296,6 +296,10 @@
 		"access": "user"
 	},
 	{
+		"pattern": "GET /api/activity/sharing",
+		"access": "user"
+	},
+	{
 		"pattern": "GET /api/admin/announcements",
 		"access": "admin"
 	},
@@ -625,6 +629,14 @@
 	},
 	{
 		"pattern": "GET /api/groups/{id}",
+		"access": "user"
+	},
+	{
+		"pattern": "GET /api/groups/{id}/activity",
+		"access": "user"
+	},
+	{
+		"pattern": "GET /api/groups/{id}/activity/preview",
 		"access": "user"
 	},
 	{
@@ -1616,6 +1628,10 @@
 		"access": "session"
 	},
 	{
+		"pattern": "PUT /api/activity/sharing",
+		"access": "user"
+	},
+	{
 		"pattern": "PUT /api/admin/defaults",
 		"access": "admin"
 	},
@@ -1705,6 +1721,10 @@
 	},
 	{
 		"pattern": "PUT /api/friends/{userId}/mute",
+		"access": "user"
+	},
+	{
+		"pattern": "PUT /api/groups/{id}/activity/reaction",
 		"access": "user"
 	},
 	{

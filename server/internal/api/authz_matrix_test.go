@@ -729,7 +729,11 @@ var authzProbes = map[string][]authzProbe{
 		{path: "/api/groups/{grpC}/assignments/{asgB}", want: 403}, {path: "/api/groups/{grpA}/assignments/{asgB}"}},
 	"PUT /api/groups/{id}/assignments/{assignmentId}/done": {{path: "/api/groups/{grpB}/assignments/{asgB}/done", body: `{"done":true}`},
 		{path: "/api/groups/{grpC}/assignments/{asgB}/done", body: `{"done":true}`}},
-	"GET /api/groups/{id}/assignments/progress":     {{path: "/api/groups/{grpB}/assignments/progress"}, {path: "/api/groups/{grpC}/assignments/progress", want: 403}},
+	"GET /api/groups/{id}/assignments/progress": {{path: "/api/groups/{grpB}/assignments/progress"}, {path: "/api/groups/{grpC}/assignments/progress", want: 403}},
+	// The activity feed (#335): bob's group alice is not in.
+	"GET /api/groups/{id}/activity":                 {{path: "/api/groups/{grpB}/activity"}},
+	"GET /api/groups/{id}/activity/preview":         {{path: "/api/groups/{grpB}/activity/preview"}},
+	"PUT /api/groups/{id}/activity/reaction":        {{path: "/api/groups/{grpB}/activity/reaction", body: `{"userId":{bobID},"item":"m:1:streak:7","reacted":true}`}},
 	"DELETE /api/groups/{id}/shared-books/{bookId}": {{path: "/api/groups/{grpB}/shared-books/{book}"}, {path: "/api/groups/{grpC}/shared-books/{book}", want: 403}},
 	// Dictionary corrections (#333): bob's suggestion and group are none of alice's.
 	"DELETE /api/corrections/{id}":            {{path: "/api/corrections/{corrB}"}},
@@ -789,6 +793,7 @@ var authzLeakPaths = []string{
 	"/api/announcements/public",
 	"/api/assignments",
 	"/api/groups/{grpC}/assignments",
+	"/api/groups/{grpC}/activity",
 	"/api/entries/{entry}",
 	"/api/entries/{entry}/examples",
 	"/api/search?q=学习",

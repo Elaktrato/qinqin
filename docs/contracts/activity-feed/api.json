@@ -1,0 +1,54 @@
+{
+ "version": 1,
+ "rule": "activity-feed/api",
+ "note": "The answers of the group activity feed routes (#335, README.md). Decoded by Go (server/internal/activityfeed/contract_test.go: the kinds and limits; server/internal/api/contract_activity_test.go: live answers have exactly these shapes) and by the web (apps/web/src/lib/activityfeed/feed.test.ts). Every item member is always present: null where the kind has none. course and part are title maps (language tag -> text) from the installed course; level and scheme name an installed level scheme's level; deck names a shared deck.",
+ "kinds": ["streak", "unit", "section", "level", "deck"],
+ "limits": {"windowDays": 30, "minStreak": 7, "maxItems": 100, "maxItemId": 300},
+ "sharing": {
+  "route": "GET /api/activity/sharing",
+  "answer": {"sharing": {"kinds": {"streak": true, "unit": true, "section": false, "level": false, "deck": false}, "groups": [3]}}
+ },
+ "putSharing": {
+  "route": "PUT /api/activity/sharing",
+  "body": {"kinds": {"streak": true, "unit": true, "section": false, "level": false, "deck": false}, "groups": [3]},
+  "status": 200,
+  "errors": {"notAMember": 422, "missingMember": 400, "unknownMember": 400}
+ },
+ "feed": {
+  "route": "GET /api/groups/{id}/activity",
+  "answer": {"items": [
+   {"id": "m:12:streak:30", "userId": 9, "username": "tom", "kind": "streak", "day": "2026-12-02", "language": "ja",
+    "streak": 30, "course": null, "part": null, "level": null, "scheme": null, "deck": null, "reactions": 2, "reacted": true},
+   {"id": "m:12:course-unit:ja-course:u1", "userId": 9, "username": "tom", "kind": "unit", "day": "2026-12-01", "language": "ja",
+    "streak": null, "course": {"en": "Japanese path"}, "part": {"en": "Greetings"}, "level": null, "scheme": null, "deck": null, "reactions": 0, "reacted": false},
+   {"id": "m:14:level-complete:d-lvl-jlpt-kanji-62c91d56", "userId": 4, "username": "ana", "kind": "level", "day": "2026-11-28", "language": "ja",
+    "streak": null, "course": null, "part": null, "level": "N5", "scheme": "JLPT kanji", "deck": null, "reactions": 1, "reacted": false},
+   {"id": "deck:5", "userId": 4, "username": "ana", "kind": "deck", "day": "2026-11-27", "language": "zh",
+    "streak": null, "course": null, "part": null, "level": null, "scheme": null, "deck": {"id": 5, "name": "Kitchen words"}, "reactions": 0, "reacted": false}
+  ]},
+  "errors": {"notAMember": 404}
+ },
+ "preview": {
+  "route": "GET /api/groups/{id}/activity/preview",
+  "answer": {"items": [
+   {"id": "m:12:streak:30", "userId": 9, "username": "tom", "kind": "streak", "day": "2026-12-02", "language": "ja",
+    "streak": 30, "course": null, "part": null, "level": null, "scheme": null, "deck": null, "reactions": 2, "reacted": false},
+   {"id": "m:12:course-section:ja-course:s1", "userId": 9, "username": "tom", "kind": "section", "day": "2026-12-02", "language": "ja",
+    "streak": null, "course": {"en": "Japanese path"}, "part": {"en": "First steps"}, "level": null, "scheme": null, "deck": null, "reactions": 0, "reacted": false}
+  ]}
+ },
+ "reaction": {
+  "route": "PUT /api/groups/{id}/activity/reaction",
+  "body": {"userId": 9, "item": "m:12:streak:30", "reacted": true},
+  "status": 200,
+  "answer": {"reactions": 3, "reacted": true},
+  "errors": {"ownItem": 422, "unknownItem": 404, "outOfReach": 404, "missingMember": 400}
+ },
+ "visible": {
+  "note": "Which items the web shows in the preview for a set of switches: the items whose kind is switched on (the server's feed applies the same rule with the saved switches and the group).",
+  "cases": [
+   {"kinds": {"streak": false, "unit": false, "section": false, "level": false, "deck": false}, "items": ["streak", "unit", "deck"], "expect": []},
+   {"kinds": {"streak": true, "unit": false, "section": false, "level": false, "deck": true}, "items": ["streak", "unit", "deck"], "expect": ["streak", "deck"]}
+  ]
+ }
+}

@@ -97,6 +97,13 @@ var gatedRoutes = map[string]permissions.Key{
 	"DELETE /api/shared-notes/{id}":       permissions.ShareNotes,
 	"PUT /api/shared-notes/{id}/vote":     permissions.ShareNotes,
 
+	// The group activity feed (#335): every route.
+	"GET /api/activity/sharing":              permissions.ShareActivity,
+	"PUT /api/activity/sharing":              permissions.ShareActivity,
+	"GET /api/groups/{id}/activity":          permissions.ShareActivity,
+	"GET /api/groups/{id}/activity/preview":  permissions.ShareActivity,
+	"PUT /api/groups/{id}/activity/reaction": permissions.ShareActivity,
+
 	"PUT /api/me/interface-language": permissions.ChangeLanguage,
 
 	// Your themes (#311): making or importing one; listing, exporting and deleting stay free.

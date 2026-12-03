@@ -298,6 +298,10 @@
 			"class": "read"
 		},
 		{
+			"pattern": "GET /api/activity/sharing",
+			"class": "read"
+		},
+		{
 			"pattern": "GET /api/admin/announcements",
 			"class": "read"
 		},
@@ -627,6 +631,14 @@
 		},
 		{
 			"pattern": "GET /api/groups/{id}",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/groups/{id}/activity",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/groups/{id}/activity/preview",
 			"class": "read"
 		},
 		{
@@ -1618,6 +1630,10 @@
 			"class": "write"
 		},
 		{
+			"pattern": "PUT /api/activity/sharing",
+			"class": "write"
+		},
+		{
 			"pattern": "PUT /api/admin/defaults",
 			"class": "write"
 		},
@@ -1707,6 +1723,10 @@
 		},
 		{
 			"pattern": "PUT /api/friends/{userId}/mute",
+			"class": "write"
+		},
+		{
+			"pattern": "PUT /api/groups/{id}/activity/reaction",
 			"class": "write"
 		},
 		{

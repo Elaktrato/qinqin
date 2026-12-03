@@ -130,6 +130,18 @@
    "default": true,
    "routes": ["POST /api/shared-decks"],
    "parts": []
+  },
+  {
+   "key": "shareActivity",
+   "default": true,
+   "routes": [
+    "GET /api/activity/sharing",
+    "PUT /api/activity/sharing",
+    "GET /api/groups/{id}/activity",
+    "GET /api/groups/{id}/activity/preview",
+    "PUT /api/groups/{id}/activity/reaction"
+   ],
+   "parts": ["a person whose shareActivity is denied is out of reach in the activity feed: their items are left out of every group's feed (activity-feed/README.md)"]
   }
  ],
  "reserved": [
