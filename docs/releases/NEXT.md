@@ -278,6 +278,9 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Fixed
 
+- **Phone bottom bar and taps** (#188): a tap on a button right after typing in a field brought the bottom bar back
+  while the tap was still being delivered, so in the Android app a button just above the keyboard could miss the
+  tap. The bar now comes back only after the tap is over (it still steps aside at once).
 - **Shared deck updates and workspaces** (#142): switching workspace while **Update my copy…** was open could write
   that workspace's update into the workspace switched to. The question now closes on a switch, and **Update** plans
   again from the copy's current rows.

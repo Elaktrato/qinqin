@@ -42,29 +42,61 @@ export function typesText(el: Element | null): boolean {
 /**
  * watchKeyboard calls `change` with true/false whenever the keyboard opens
  * or closes (and once at the start); returns the unsubscribe.
+ *
+ * Opening (the bar steps aside) is reported at once. Closing after a focus
+ * change waits until the tap that moved focus is over: a tap on a button
+ * blurs the field on mousedown, and Chromium hit-tests again before mouseup,
+ * so a bar back in between would take the button's click (review web-2).
+ * It waits for the finger to lift (pointerup) and then one task, after the
+ * click.
  */
 export function watchKeyboard(change: (open: boolean) => void, win: Window = window): () => void {
 	const coarse = typeof win.matchMedia === 'function' ? win.matchMedia('(pointer: coarse)') : null;
 	let last: boolean | null = null;
-	const check = (): void => {
+	let pressed = false;
+	let waiting = false;
+	const isOpen = (): boolean => {
 		const vv = win.visualViewport;
 		const shrunk = viewportShrunk(win.innerHeight, vv ? { height: vv.height, scale: vv.scale } : null);
 		const typing = coarse?.matches === true && typesText(win.document.activeElement);
-		const open = shrunk || typing;
+		return shrunk || typing;
+	};
+	const check = (): void => {
+		const open = isOpen();
 		if (open !== last) {
 			last = open;
 			change(open);
 		}
 	};
-	// focusout fires before the next element has focus: check after it settles.
-	const later = (): void => void setTimeout(check);
+	// A focus change: hide now, show only after the tap (focusout fires before the next element has focus).
+	const later = (): void => {
+		if (pressed) waiting = true;
+		else void setTimeout(check);
+	};
+	const focused = (): void => (isOpen() ? check() : later());
+	const down = (): void => {
+		pressed = true;
+	};
+	const up = (): void => {
+		pressed = false;
+		if (!waiting) return;
+		waiting = false;
+		void setTimeout(check);
+	};
+	const opts = { capture: true, passive: true } as const;
 	win.visualViewport?.addEventListener('resize', check);
-	win.document.addEventListener('focusin', check);
+	win.document.addEventListener('focusin', focused);
 	win.document.addEventListener('focusout', later);
+	win.document.addEventListener('pointerdown', down, opts);
+	win.document.addEventListener('pointerup', up, opts);
+	win.document.addEventListener('pointercancel', up, opts);
 	check();
 	return () => {
 		win.visualViewport?.removeEventListener('resize', check);
-		win.document.removeEventListener('focusin', check);
+		win.document.removeEventListener('focusin', focused);
 		win.document.removeEventListener('focusout', later);
+		win.document.removeEventListener('pointerdown', down, opts);
+		win.document.removeEventListener('pointerup', up, opts);
+		win.document.removeEventListener('pointercancel', up, opts);
 	};
 }
