@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { parseGoalsRow, type GoalsRow } from '$lib/goals/goals';
 import type { MetricOption } from '$lib/goals/goalText';
-import { formFrom, limitHint, planForm, validateForm } from './goalForm';
+import { formFrom, limitHint, newGoalId, optionsFor, planForm, planOther, planOtherAction, validateForm } from './goalForm';
 
 const OPTIONS: MetricOption[] = [
 	{ metric: 'activity:review', label: 'Flashcard reviews', unit: 'count' },
@@ -129,5 +129,82 @@ describe('planForm', () => {
 		expect(planForm(null, { metric: 'flashcards:new', target: '0', showStreak: true }, OPTIONS, today)).toEqual({
 			error: 'Enter a whole number from 1 to 9999'
 		});
+	});
+});
+
+describe('the other goals (#162)', () => {
+	const today = '2026-11-30';
+	const MULTI: GoalsRow = {
+		version: 1,
+		showStreak: true,
+		history: [{ from: '2026-11-01', metric: 'activity:review', target: 50 }],
+		others: [{ id: 'b', history: [{ from: '2026-11-20', metric: 'flashcards:new', target: 10 }] }]
+	};
+
+	it('removing the main goal promotes the first other goal and says which', () => {
+		const plan = planForm(MULTI, { metric: '', target: '', showStreak: true }, OPTIONS, today);
+		expect(plan).toMatchObject({ promoted: { metric: 'flashcards:new', target: 10 } });
+		expect((plan as { row: GoalsRow }).row.history.at(-1)).toEqual({ from: today, metric: 'flashcards:new', target: 10 });
+	});
+
+	it('refuses a main goal another goal already counts', () => {
+		expect(planForm(MULTI, { metric: 'flashcards:new', target: '5', showStreak: true }, OPTIONS, today)).toEqual({
+			error: 'Another goal already counts this; choose something else.'
+		});
+	});
+
+	it('offers each form only the metrics no other goal of today counts, its own included', () => {
+		const metrics = (own: string | null, metric: '' | 'flashcards:new' | 'activity:review') =>
+			optionsFor(OPTIONS, MULTI, today, own, metric).map((o) => o.metric);
+		expect(metrics('primary', 'activity:review')).toEqual(['activity:review', 'flashcards:studyTime', 'activity:read']);
+		expect(metrics('b', 'flashcards:new')).toEqual(['flashcards:new', 'flashcards:studyTime', 'activity:read']);
+		expect(metrics(null, '')).toEqual(['flashcards:studyTime', 'activity:read']);
+	});
+
+	it('keeps a metric that is no longer a source selectable, in words', () => {
+		const list = optionsFor(OPTIONS, MULTI, today, 'x', 'activity:pomodoro');
+		expect(list.at(-1)).toEqual({ metric: 'activity:pomodoro', label: 'pomodoro (no longer counted)', unit: 'count' });
+	});
+
+	it('adds, edits, removes and promotes another goal', () => {
+		const added = planOther(MULTI, { metric: 'activity:read', target: '20' }, OPTIONS, today, null, 'c');
+		expect((added as { row: GoalsRow }).row.others).toEqual([
+			...(MULTI.others as unknown[]),
+			{ id: 'c', history: [{ from: today, metric: 'activity:read', target: 20 }] }
+		]);
+		expect(planOther(MULTI, { metric: '', target: '' }, OPTIONS, today, null, 'c')).toEqual({ error: 'Choose what to count' });
+		expect(planOther(MULTI, { metric: 'flashcards:new', target: '10' }, OPTIONS, today, 'b', 'x')).toEqual({ row: null });
+		expect(planOther(MULTI, { metric: 'flashcards:new', target: '10' }, OPTIONS, today, 'gone', 'x')).toEqual({
+			error: 'This goal was changed elsewhere; check your goals again.'
+		});
+		expect(planOtherAction(MULTI, { remove: 'b' }, today)).toHaveProperty('row.others.0.history.1', {
+			from: today,
+			metric: null,
+			target: null
+		});
+		expect(planOtherAction(MULTI, { makePrimary: 'b' }, today)).toHaveProperty('row.history.1', {
+			from: today,
+			metric: 'flashcards:new',
+			target: 10
+		});
+	});
+
+	it('refuses a sixth goal', () => {
+		const full: GoalsRow = {
+			...MULTI,
+			others: ['b', 'c', 'd', 'e'].map((id, i) => ({
+				id,
+				history: [{ from: '2026-11-20', metric: ['flashcards:new', 'flashcards:studyTime', 'activity:read', 'activity:journal'][i], target: 1 }]
+			}))
+		};
+		expect(planOther(full, { metric: 'activity:quiz', target: '1' }, [...OPTIONS, { metric: 'activity:quiz', label: 'Quiz', unit: 'count' }], today, null, 'f')).toEqual({
+			error: 'You have 5 goals, the most a workspace can have.'
+		});
+	});
+
+	it('makes random slot ids', () => {
+		const a = newGoalId();
+		expect(a).toMatch(/^[0-9a-z]{8}$/);
+		expect(newGoalId()).not.toBe(a);
 	});
 });

@@ -12,6 +12,7 @@
 	import { getCharsUnderRadical, getEntry } from '$lib/api/entries';
 	import type { Entry, EntryBase, EntryDetail } from '$lib/api/types';
 	import Anatomy from '$lib/aids/Anatomy.svelte';
+	import CharacterOrigin from '$lib/aids/CharacterOrigin.svelte';
 	import EntryPicture from '$lib/aids/EntryPicture.svelte';
 	import WordMap from '$lib/aids/WordMap.svelte';
 	import { chineseScript } from '$lib/features/practice/lookAlikes/sets';
@@ -34,6 +35,8 @@
 	import { languageLabel } from '$lib/languages';
 	import { entryRadicalLinks } from '$lib/radicals/selection';
 	import EntryNote from '$lib/notes/EntryNote.svelte';
+	import SharedNotes from '$lib/notes/SharedNotes.svelte';
+	import EntryCorrections from '$lib/corrections/EntryCorrections.svelte';
 	import { joinForms, otherForms } from '$lib/features/reader/entryDisplay';
 	import Chip from '$lib/ui/Chip.svelte';
 	import IconButton from '$lib/ui/IconButton.svelte';
@@ -62,6 +65,8 @@
 	import { loadProviderNames } from '$lib/features/journal/providerNames';
 
 	const session = useSession();
+	// Bumped when a shared mnemonic was copied into the note (#332): the note reloads.
+	let noteVersion = $state(0);
 	const roman = useRomanisation();
 	const app = useApp();
 
@@ -532,6 +537,8 @@
 				{#if readNote}<p class="read-note" role="status">{readNote}</p>{/if}
 				{#if exampleError}<p class="example-error" role="alert">{exampleError}</p>{/if}
 				{#key entry.id}<AiExamples entry={entry} onkept={addSentence} />{/key}
+				{#key entry.id}<EntryCorrections {entry} />{/key}
+				{#key entry.id}<CharacterOrigin entryId={entry.id} written={entry.written} language={entry.language} />{/key}
 				{#key entry.id}<WordMap
 						entryId={entry.id}
 						{entry}
@@ -609,9 +616,19 @@
 					</section>
 				{/if}
 				{#if !editing && session.workspaces.current}
-					{#key `${session.workspaces.current.id}:${entry.id}`}
+					{#key `${session.workspaces.current.id}:${entry.id}:${noteVersion}`}
 						<EntryNote workspaceId={session.workspaces.current.id} entryId={entry.id} />
 					{/key}
+					{#if session.permissions.can('shareNotes')}
+						{#key `${session.workspaces.current.id}:${entry.id}`}
+							<SharedNotes
+								entryId={entry.id}
+								entryLanguage={entry.language}
+								workspaceId={session.workspaces.current.id}
+								oncopied={() => noteVersion++}
+							/>
+						{/key}
+					{/if}
 				{/if}
 				{#if entry.radicalId !== null}
 					<section class="section" aria-labelledby="radical-heading">
@@ -688,7 +705,8 @@
 
 	.written {
 		margin: 0;
-		font-size: 3.5rem;
+		/* The study text size (#234); a headword this large grows at most 1.5×. */
+		font-size: calc(3.5rem * min(var(--study-scale, 1), 1.5));
 		font-weight: var(--weight-regular);
 		line-height: 1.05;
 		/* Give the written form room without letting a long word overflow. */

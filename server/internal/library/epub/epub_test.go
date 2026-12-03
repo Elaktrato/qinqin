@@ -45,7 +45,7 @@ func xhtml(body string) string {
 }
 
 // buildZip writes the named files into an in-memory zip.
-func buildZip(t *testing.T, files map[string]string, order []string) []byte {
+func buildZip(t testing.TB, files map[string]string, order []string) []byte {
 	t.Helper()
 	var buf bytes.Buffer
 	zw := zip.NewWriter(&buf)
@@ -64,7 +64,7 @@ func buildZip(t *testing.T, files map[string]string, order []string) []byte {
 	return buf.Bytes()
 }
 
-func buildEpub(t *testing.T, lang string, chapters map[string]string, manifestOrder, spine []string) []byte {
+func buildEpub(t testing.TB, lang string, chapters map[string]string, manifestOrder, spine []string) []byte {
 	t.Helper()
 	files := map[string]string{
 		"META-INF/container.xml": containerXML,
@@ -208,5 +208,28 @@ func TestParseTitleHeadingDroppedOnce(t *testing.T) {
 	// A chapter that is only its heading keeps it, so it is not empty.
 	if chs[1].Title != "Part Two" || len(chs[1].Paragraphs) != 1 {
 		t.Errorf("heading-only chapter = %+v", chs[1])
+	}
+}
+
+func TestExtractHTMLWideBlocks(t *testing.T) {
+	page := `<article><h1>題</h1><section><blockquote>引用</blockquote><table><tr><td>一</td><td>二</td></tr></table>` +
+		`<ruby>漢<rt>かん</rt></ruby>字<script>x()</script></section></article>`
+	title, paras, err := epub.ExtractHTML([]byte(page))
+	if err != nil {
+		t.Fatal(err)
+	}
+	var got []string
+	for _, p := range paras {
+		var s string
+		for _, r := range p {
+			s += r.Text
+			if r.Ruby != "" {
+				s += "(" + r.Ruby + ")"
+			}
+		}
+		got = append(got, s)
+	}
+	if title != "題" || strings.Join(got, "|") != "引用|一|二|漢(かん)字" {
+		t.Fatalf("%q %q", title, got)
 	}
 }

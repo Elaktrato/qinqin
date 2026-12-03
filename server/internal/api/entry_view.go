@@ -10,6 +10,7 @@ import (
 	"qinqin/internal/levels"
 	"qinqin/internal/lexicon"
 	"qinqin/internal/model"
+	"qinqin/internal/pack"
 	"qinqin/internal/sentences"
 )
 
@@ -36,6 +37,9 @@ type entryResponse struct {
 	// (pictureTargets, docs/contracts/images/): a client that answers
 	// pictures offline from the images packages asks the same ones (#274).
 	PictureTargets []string `json:"pictureTargets"`
+	// Corrections (#333) are the dictionary corrections applied to this
+	// answer (docs/contracts/corrections/): the page labels them.
+	Corrections []appliedCorrection `json:"corrections,omitempty"`
 }
 
 // formView is one written form of an entry: its text, its source flags
@@ -61,6 +65,13 @@ type senseGroup struct {
 	// Rich: a Yomitan sense's structured content and tag notes
 	// (docs/contracts/yomitan/); absent for every other sense.
 	Rich json.RawMessage `json:"rich,omitempty"`
+	// Scope (#318): "group" or "personal" for a group or personal
+	// dictionary's sense (the page labels it); absent for a server one.
+	Scope string `json:"scope,omitempty"`
+	// Corrected (#333): "server" or "group" when an approved correction
+	// changed or added this sense, with its id; absent otherwise.
+	Corrected    string `json:"corrected,omitempty"`
+	CorrectionID int64  `json:"correctionId,omitempty"`
 }
 
 // searchGloss is the first gloss of one dictionary for a search hit.
@@ -159,7 +170,7 @@ func buildEntryResponse(ctx context.Context, sqlDB *sql.DB, e *lexicon.Entry, vi
 		d := dicts[sn.DictionaryID]
 		resp.SenseGroups = append(resp.SenseGroups, senseGroup{
 			DictionaryID: d.ID, DictionaryName: d.Name, PackID: d.PackID, License: d.License, Attribution: d.Attribution,
-			POS: sn.POS, Tags: sn.Tags, Glosses: sn.Glosses, Xrefs: sn.Xrefs, Rich: richOf(sn.Rich),
+			POS: sn.POS, Tags: sn.Tags, Glosses: sn.Glosses, Xrefs: sn.Xrefs, Rich: richOf(sn.Rich), Scope: scopeLabel(d.Scope),
 		})
 		for _, g := range sn.Glosses {
 			resp.Senses = append(resp.Senses, model.SenseView{
@@ -186,4 +197,13 @@ func buildEntryResponse(ctx context.Context, sqlDB *sql.DB, e *lexicon.Entry, vi
 		return nil, err
 	}
 	return resp, nil
+}
+
+// scopeLabel is a dictionary's scope as the entry and lookup answers carry
+// it: "" for a server dictionary (#318).
+func scopeLabel(scope string) string {
+	if scope == pack.ScopeServer {
+		return ""
+	}
+	return scope
 }

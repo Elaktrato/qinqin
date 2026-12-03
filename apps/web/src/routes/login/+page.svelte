@@ -7,11 +7,18 @@
 	import { apiErrorBody } from '$lib/api/client';
 	import { getAuthOptions, type AuthOptions } from '$lib/api/account';
 	import { emailLoginStart, mfaSendEmail } from '$lib/api/mfa';
-	import { firstMethod, otherMethods, type MfaChallenge, type MfaMethod } from '$lib/account/loginFlow';
+	import { firstMethod, otherMethods, usableMethods, type MfaChallenge, type MfaMethod } from '$lib/account/loginFlow';
+	import { browserPasskeys, PasskeyCancelled, passkeySecondStep, passkeySignIn } from '$lib/account/passkeyFlow';
+	import { conditionalSupported, passkeysSupported } from '$lib/account/webauthn';
 	import { codeFailure, otpAttrs, otpComplete, resendText, reconcileOtp } from '$lib/account/otpInput';
 	import { Button, Field } from '$lib/ui';
 	import type { SignInResult } from '$lib/auth/auth.svelte';
 	import { useApp } from '$lib/context/context';
+	import ProviderButtons from '$lib/account/ProviderButtons.svelte';
+	import { completeProvider } from '$lib/api/oidc';
+	import type { LoginBody } from '$lib/api/mfa';
+	import { finishProviderFlow, flowStorage } from '$lib/account/oidcFlow';
+	import PublicAnnouncements from '$lib/announcements/PublicAnnouncements.svelte';
 	const app = useApp();
 
 	type View = 'password' | 'mfa' | 'emailStart' | 'emailCode';
@@ -37,17 +44,107 @@
 	let timer: ReturnType<typeof setInterval> | undefined;
 
 	const attrs = $derived(otpAttrs(method));
-	const others = $derived(mfa ? otherMethods(mfa.methods, method) : []);
+	// Passkeys (#156): the server offers them and this browser can run them
+	// (the Android shell's WebView cannot yet, so it never sees the button).
+	const browserCan = typeof window !== 'undefined' && passkeysSupported(window);
+	const canPasskey = $derived(options?.passkeys === true && browserCan);
+	const methods = $derived(mfa ? usableMethods(mfa.methods, browserCan) : []);
+	const others = $derived(mfa ? otherMethods(methods, method) : []);
+	// The browser's passkey autofill in the username field, while it waits.
+	let autofill: AbortController | null = null;
 
 	onMount(() => {
+		// Back from a sign-in provider: finish that, without the passkey
+		// autofill (its own failure must not cover the provider's answer).
+		const returning = location.hash.includes('oidc');
+		void finishProvider();
 		// The links below follow the instance's switches; without them the page
 		// still signs in.
 		getAuthOptions().then(
-			(o) => (options = o),
+			(o) => {
+				options = o;
+				if (!returning) void startAutofill();
+			},
 			() => undefined
 		);
 	});
-	onDestroy(() => clearInterval(timer));
+	onDestroy(() => {
+		clearInterval(timer);
+		autofill?.abort();
+	});
+
+	/** Offers the account's passkeys in the username field's autofill (conditional UI), where the browser can. */
+	async function startAutofill() {
+		const deps = browserPasskeys(window);
+		if (!canPasskey || !deps || autofill || !(await conditionalSupported(window))) return;
+		autofill = new AbortController();
+		try {
+			const body = await passkeySignIn(deps, { conditional: true, signal: autofill.signal });
+			await settled(await app.auth.completeLogin(body));
+		} catch (err) {
+			// Cancelled or aborted: nothing to say; a refusal is said like the button's.
+			if (!(err instanceof PasskeyCancelled) && autofill && !autofill.signal.aborted) {
+				error = authErrorMessage(err, t('auth.signIn.passkeyFailed'));
+			}
+		} finally {
+			autofill = null;
+		}
+	}
+
+	/** Back from a sign-in provider (#337): #oidc=<handoff> finishes like a password sign-in. */
+	async function finishProvider() {
+		const hash = location.hash;
+		if (!hash.includes('oidc')) return;
+		history.replaceState(history.state, '', location.pathname + location.search);
+		await run(async () => {
+			const out = await finishProviderFlow(hash, flowStorage(), (h, b) => completeProvider(h, b, false));
+			if (!out) return;
+			if (out.kind === 'error') {
+				error = t(out.key);
+				return;
+			}
+			await settled(await app.auth.completeLogin(out.result as LoginBody));
+		}, t('auth.oidc.failed'));
+	}
+
+	function stopAutofill() {
+		autofill?.abort();
+		autofill = null;
+	}
+
+	function signInWithPasskey() {
+		const deps = browserPasskeys(window);
+		if (!deps) return;
+		stopAutofill();
+		notice = '';
+		void run(async () => {
+			try {
+				await settled(await app.auth.completeLogin(await passkeySignIn(deps)));
+			} catch (err) {
+				if (err instanceof PasskeyCancelled) {
+					error = t('account.passkeys.cancelled');
+					return;
+				}
+				throw err;
+			}
+		}, t('auth.signIn.passkeyFailed'));
+	}
+
+	function answerWithPasskey() {
+		const deps = browserPasskeys(window);
+		if (!deps || !mfa) return;
+		void run(async () => {
+			try {
+				await settled(await app.auth.completeLogin(await passkeySecondStep(deps, mfa!.challenge)));
+			} catch (err) {
+				if (err instanceof PasskeyCancelled) {
+					error = t('account.passkeys.cancelled');
+					return;
+				}
+				throw err;
+			}
+		}, t('auth.signIn.passkeyFailed'));
+	}
 
 	function startCountdown(seconds: number) {
 		clearInterval(timer);
@@ -71,8 +168,9 @@
 
 	async function settled(result: SignInResult) {
 		if (result.kind === 'mfa') {
+			stopAutofill();
 			mfa = result.mfa;
-			method = firstMethod(result.mfa.methods);
+			method = firstMethod(usableMethods(result.mfa.methods, browserCan));
 			notice = '';
 			await enter('mfa');
 		}
@@ -85,6 +183,7 @@
 		codeChallenge = '';
 		await enter('password');
 		notice = text;
+		void startAutofill();
 	}
 
 	async function run(fn: () => Promise<void>, fallback: string) {
@@ -159,6 +258,7 @@
 </svelte:head>
 
 <div class="page-body auth">
+	<PublicAnnouncements />
 	{#if view === 'password'}
 		<h1 tabindex="-1" bind:this={heading}>{t('auth.signIn.title')}</h1>
 
@@ -166,7 +266,7 @@
 			<Field
 				label={t('auth.signIn.username')}
 				name="username"
-				autocomplete="username"
+				autocomplete={canPasskey ? 'username webauthn' : 'username'}
 				bind:value={username}
 				required
 			/>
@@ -192,11 +292,22 @@
 			>
 		</form>
 
+		{#if canPasskey}
+			<p class="hint"><Button disabled={busy} onclick={signInWithPasskey}>{t('auth.signIn.passkey')}</Button></p>
+		{/if}
 		{#if options?.emailCodeLogin}
 			<p class="hint"><Button variant="plain" onclick={() => enter('emailStart')}>{t('auth.signIn.emailCodeLink')}</Button></p>
 		{/if}
+		<ProviderButtons providers={options?.providers} disabled={busy} heading={t('auth.oidc.orSignInWith')} onstart={stopAutofill} />
 	{:else if view === 'mfa' && mfa}
 		<h1 tabindex="-1" bind:this={heading}>{t('auth.mfa.title')}</h1>
+		{#if method === 'passkey'}
+			<p>{t('auth.mfa.passkeyIntro')}</p>
+			{#if error}
+				<p class="error" role="alert">{error}</p>
+			{/if}
+			<Button variant="primary" busy={busy} onclick={answerWithPasskey}>{t('auth.mfa.passkeySubmit')}</Button>
+		{:else}
 		<form onsubmit={submitCode}>
 			{#if method === 'email'}
 				<p>
@@ -230,6 +341,7 @@
 				>{busy ? t('auth.mfa.checking') : t('common.action.continue')}</Button
 			>
 		</form>
+		{/if}
 		{#if method === 'email'}
 			<p class="hint">
 				{resendText(resendLeft)}
@@ -239,7 +351,13 @@
 		<p class="hint">
 			{#each others as other (other)}
 				<Button variant="plain" onclick={() => pick(other)}>
-					{other === 'recovery' ? t('auth.mfa.useRecovery') : other === 'email' ? t('auth.mfa.useEmail') : t('auth.mfa.useApp')}
+					{other === 'recovery'
+						? t('auth.mfa.useRecovery')
+						: other === 'email'
+							? t('auth.mfa.useEmail')
+							: other === 'passkey'
+								? t('auth.mfa.usePasskey')
+								: t('auth.mfa.useApp')}
 				</Button>
 			{/each}
 			<Button variant="plain" onclick={() => backToStart('')}>{t('auth.mfa.backToSignIn')}</Button>

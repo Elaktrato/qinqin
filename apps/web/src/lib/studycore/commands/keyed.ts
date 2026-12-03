@@ -10,11 +10,20 @@ import { STUDY_PLAN_KEY } from '$lib/studyplan/row';
 import { PartialPushError } from '$lib/sync/push';
 import { knownMarkKey, knownMarkRow, type KnownBatch } from '../knownMarks';
 import { VACATION_PREFIX, type VacationPeriod } from '../vacation';
+import { LEECH_POLICY_KEY } from '../leech';
 import { deleteData, pushKeyedRows, putData, replanned, requireWorkspaceArg } from './write';
 
 /** saveVacation stores one vacation period (user-global: no workspace). */
 export async function saveVacation(study: StudyState, period: VacationPeriod): Promise<void> {
 	await putData(study, null, `${VACATION_PREFIX}${period.id}`, period);
+}
+
+/**
+ * saveLeechPolicy stores the learner's leech policy (#66, user-global), the row
+ * as given: the caller writes it with writeLeechPolicy on the row it read.
+ */
+export async function saveLeechPolicy(study: StudyState, row: Record<string, unknown>): Promise<void> {
+	await putData(study, null, LEECH_POLICY_KEY, row);
 }
 
 /** deleteVacation tombstones one vacation period. */

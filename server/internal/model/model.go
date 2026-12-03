@@ -55,6 +55,8 @@ type Dictionary struct {
 	Notice      string     `json:"notice"`
 	UpdatedAt   time.Time  `json:"updatedAt"`
 	DeletedAt   *time.Time `json:"deletedAt"`
+	// Scope (#318): server, group or personal; not serialised here.
+	Scope string `json:"-"`
 }
 
 // StrokePack is one installed strokes pack (internal/strokes) as the

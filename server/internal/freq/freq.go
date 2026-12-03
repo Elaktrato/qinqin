@@ -25,6 +25,7 @@ import (
 	"strconv"
 	"strings"
 
+	"qinqin/internal/intake"
 	"qinqin/internal/pack"
 )
 
@@ -304,6 +305,15 @@ func readYomitan(dir string) ([]row, error) {
 			return nil, err
 		}
 		defer zr.Close()
+		info, err := os.Stat(zips[0])
+		if err != nil {
+			return nil, err
+		}
+		// The intake's archive rules (#324): no duplicates (the fs view
+		// would show one of them), links or zip bombs.
+		if err := intake.CheckZip(&zr.Reader, info.Size(), intake.YomitanZip); err != nil {
+			return nil, fmt.Errorf("%s: %w", filepath.Base(zips[0]), err)
+		}
 		fsys = &zr.Reader
 	}
 
@@ -576,12 +586,14 @@ type PackInfo struct {
 	Local bool
 }
 
-// Packs lists the installed packs in priority order (ord): the first pack
-// with data for a term is the one whose frequency ordering applies.
+// Packs lists the installed packs ctx's viewer may see (#318: the
+// server's, their own and their groups') in priority order (ord): the
+// first pack with data for a term is the one whose frequency ordering
+// applies.
 func (s Store) Packs(ctx context.Context) ([]PackInfo, error) {
 	rows, err := s.DB.QueryContext(ctx, `
 		SELECT id, pack_id, name, version, language, license, attribution, notice, ord, content_hash, local
-		FROM frequency_packs WHERE deleted_at IS NULL ORDER BY ord, id`)
+		FROM frequency_packs WHERE deleted_at IS NULL AND `+pack.VisibleCondition(ctx, "frequency_packs")+` ORDER BY ord, id`)
 	if err != nil {
 		return nil, err
 	}

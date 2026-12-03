@@ -2,7 +2,7 @@
 // per entry, the companion kinds the server says a study session can make of it
 // (POST /api/study/eligibility). Planning reads it as `skip` — the
 // `kind:entryId` keys it rules out — so a count never promises a word salad,
-// writing, tone, reverse or cloze card the session would drop when shown. An entry it
+// writing, tone, reverse, cloze, listening or dictation card the session would drop when shown. An entry it
 // does not know (not asked yet, or the request failed) is ruled out of nothing:
 // it is planned as before and checked when shown. A drop when shown rules the
 // kind out for the rest of the session (it replaces the per-tab memory of
@@ -11,7 +11,7 @@
 import type { StudyCardKind } from '$lib/studycore/types';
 
 /** The kinds the server decides, in kind order. */
-export const SERVER_KINDS = ['sentence', 'writing', 'tone', 'reverse', 'cloze'] as const;
+export const SERVER_KINDS = ['sentence', 'writing', 'tone', 'reverse', 'cloze', 'listening', 'dictation'] as const;
 export type ServerKind = (typeof SERVER_KINDS)[number];
 
 /** Entries are asked again after this long (a pack or a sentence may have arrived). */

@@ -81,3 +81,17 @@ describe('hanzi.css: study text by its lang', () => {
 		document.body.innerHTML = '';
 	});
 });
+
+describe('hanzi.css: Latin spacing (#234)', () => {
+	it('carries the spacing as custom properties: on in body, off in study text, on again in romanisations and other languages', () => {
+		const on = '--latin-letter-spacing: var(--reading-letter-spacing, 0em); --latin-word-spacing: var(--reading-word-spacing, 0em);';
+		const off = '--latin-letter-spacing: normal; --latin-word-spacing: normal;';
+		expect(rule('body')).toBe(on);
+		expect(rule("html[lang|='ja'] body, body [lang|='zh'], body [lang|='ja']")).toBe(off);
+		expect(rule("body [lang|='zh-Latn'], body [lang|='ja-Latn'], body [lang]:not([lang|='zh'], [lang|='ja'])")).toBe(on);
+		expect(rule(':where(body, body *)')).toBe('letter-spacing: var(--latin-letter-spacing); word-spacing: var(--latin-word-spacing);');
+	});
+
+	// jsdom does not substitute var(); the computed spacing is checked in Chromium (e2e reading-settings.spec.ts).
+});
+

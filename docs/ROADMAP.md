@@ -10,6 +10,11 @@ group issues by release, labels by area (`backend`, `web`, `mobile`, `flashcards
   JMdict/KANJIDIC2 bundling, levels, sentences, overlays, events, plugins, search, sync,
   seed CLI, Docker) and the SvelteKit web app (entry/search/editing, stroke order,
   workspaces, sources).
+- **v0.9.0** — courses, drills, graded readers, the browser add-on, own Yomitan dictionaries, German and Japanese
+  interface ([notes](releases/v0.9.0.md)).
+- **v0.10.0** — learning together (groups, friends, shared decks, journals, books and mnemonics, corrections, classes,
+  challenges, activity feed) and running a server for others (permissions, safety, sign-in services, passkeys,
+  backups, updates, health, quotas, metrics, the security review #330) ([notes](releases/v0.10.0.md)).
 - **On develop after v0.1.0**
   - Flashcards Round 1 (study loop: decks, vocab cards, 4-grade FSRS derived from review
     events, EXP), Round 2 (level sessions, per-character mastery, the map, since moved to Stats → Characters at `/stats/characters`) and

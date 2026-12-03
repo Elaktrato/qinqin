@@ -1,0 +1,10 @@
+{
+  "id": "atkinson-hyperlegible",
+  "name": "Atkinson Hyperlegible",
+  "version": "1.006",
+  "type": "font",
+  "license": "OFL-1.1",
+  "attribution": "Atkinson Hyperlegible by the Braille Institute of America (designed by Applied Design Works) (SIL OFL 1.1), https://github.com/googlefonts/atkinson-hyperlegible at 1cb311624b2d. Copyright 2020 Braille Institute of America, Inc.",
+  "notice": "Atkinson Hyperlegible by the Braille Institute of America (designed by Applied Design Works), under the SIL Open Font License 1.1: the authors' own WOFF2 files, unmodified (no subsetting, no renaming), from [github.com/googlefonts/atkinson-hyperlegible](https://github.com/googlefonts/atkinson-hyperlegible) at commit 1cb311624b2d. qinqin offers it as a reading font for Latin text (Settings → Appearance).",
+  "format": "font-slices"
+}

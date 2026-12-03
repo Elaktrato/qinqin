@@ -4,15 +4,21 @@
 import { DEFAULT_CONFIG, newSessionSeed, type StudySessionConfig } from '$lib/features/flashcards/session/session';
 import { scheduleFor } from '$lib/studycore/scheduler';
 import { isDueNow, type StudyContext } from '$lib/studycore/studyContext';
-import { CARD_KINDS, type ReviewEvent } from '$lib/studycore/types';
+import { isSuspended } from '$lib/studycore/suspend';
+import { CARD_KINDS, type ReviewEvent, type StudyCard } from '$lib/studycore/types';
 
-/** dueCardIds: the cards of the list whose schedule is due at `now` (none on a vacation day). */
+/**
+ * dueCardIds: the cards of the list whose schedule is due at `now` (none on a
+ * vacation day). With `cards`, a suspended card is left out (#302), as the
+ * session leaves it out.
+ */
 export function dueCardIds(
 	cardIds: readonly string[],
 	reviews: readonly ReviewEvent[],
 	now: Date,
 	w: readonly number[],
-	ctx: StudyContext
+	ctx: StudyContext,
+	cards?: ReadonlyMap<string, StudyCard>
 ): string[] {
 	const byCard = new Map<string, ReviewEvent[]>();
 	for (const r of reviews) {
@@ -21,6 +27,8 @@ export function dueCardIds(
 		else list.push(r);
 	}
 	return cardIds.filter((id) => {
+		const card = cards?.get(id);
+		if (card !== undefined && isSuspended(card)) return false;
 		const schedule = scheduleFor(id, byCard.get(id) ?? [], now, w, ctx.clock);
 		return schedule !== null && isDueNow(schedule, now, ctx);
 	});

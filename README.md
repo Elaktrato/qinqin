@@ -99,8 +99,10 @@ before it listens (about 2 minutes, once; `QINQIN_AUTO_SEED=0` turns that off). 
   stored mail password are unavailable; everything else works. With it
   (`head -c 32 /dev/urandom | base64`) users' AI keys, the mail password and authenticator secrets are stored
   encrypted. Back it up separately from the data volume; it is never written there.
-- **No reverse proxy in front?** Set `QINQIN_TRUSTED_PROXIES=none`. For HTTPS (needed to install the app
-  and study offline) put a proxy in front: Caddy, Traefik and nginx examples are in the wiki.
+- For HTTPS (needed to install the app and study offline) put a proxy in front: Caddy, Traefik and nginx
+  examples are in the wiki. **Behind a proxy, set `QINQIN_TRUSTED_PROXIES=private`** (or the proxy's address) and
+  keep the port off the public interfaces (`QINQIN_PORT=127.0.0.1:8080`); the compose file trusts no forwarded
+  header by default.
 - Data lives in the named volume `qinqin-data` (`QINQIN_DATA_VOLUME=./data` bind-mounts a folder instead);
   `QINQIN_PORT` changes the port, `QINQIN_IMAGE` pins the image. Set variables in a `.env` file next to
   `docker-compose.yml` or in the Portainer stack.

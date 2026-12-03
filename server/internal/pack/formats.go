@@ -11,6 +11,11 @@ const (
 	// files: index.json and the banks), a local dictionary
 	// (docs/contracts/yomitan/).
 	FormatYomitan = "yomitan"
+	// FormatGlossesJSON is a short-meanings dictionary (#373): glosses.json,
+	// lines {word, reading, glosses} it adds as one short sense to the word
+	// entry another dictionary made (docs/contracts/senses/, "Short senses");
+	// it never makes an entry.
+	FormatGlossesJSON = "glosses-json"
 
 	// Frequency pack formats: a Yomitan dictionary (zip or directory of
 	// term_meta_bank files) and a term,reading,rank CSV.
@@ -39,12 +44,15 @@ const (
 	// FormatCourseJSON is a course pack: course.json, one course's skeleton
 	// (docs/contracts/courses/).
 	FormatCourseJSON = "course-json"
+	// FormatOriginsJSONL is an origins pack: origins.jsonl, one character
+	// origin record per line (docs/contracts/origins/).
+	FormatOriginsJSONL = "origins-jsonl"
 )
 
 // Formats is every valid manifest format, in the order the validation
 // message lists them.
 var Formats = []string{
-	FormatJSON, FormatCedict, FormatUnihan, FormatJMdict, FormatKanjidic2, FormatYomitan,
+	FormatJSON, FormatCedict, FormatUnihan, FormatJMdict, FormatKanjidic2, FormatYomitan, FormatGlossesJSON,
 	FormatYomitanFreq, FormatFreqCSV,
-	FormatAudioIndex, FormatComponentsTSV, FormatStrokesJSONLGz, FormatThemesJSON, FormatFontSlices, FormatRulesJSON, FormatImagesSVG, FormatCourseJSON,
+	FormatAudioIndex, FormatComponentsTSV, FormatStrokesJSONLGz, FormatThemesJSON, FormatFontSlices, FormatRulesJSON, FormatImagesSVG, FormatCourseJSON, FormatOriginsJSONL,
 }

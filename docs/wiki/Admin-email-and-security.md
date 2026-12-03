@@ -1,5 +1,7 @@
 # Email, two-step sign-in and security
 
+A checklist for a server on the internet (HTTPS, the proxy, secrets, backups, updates, what never to expose): [Hardening a server](Admin-hardening).
+
 ## Email (Admin → Email)
 
 Email is optional and lives in the server itself. A mail server lets people reset passwords, confirm addresses and get sign-in codes, lets you require two-step sign-in, and lets accounts that opt in get [study reminders](Reminders) by email (one digest a day at most, with a one-click unsubscribe link and the `List-Unsubscribe` headers). The form has: **Server**, **Port**, **Connection security**, **User name** and **Password**, **Sender address**, **Sender name**, and **Address of this site** (the address people use to reach qinqin; it goes into reset links).
@@ -32,12 +34,80 @@ A password reset or reset link never removes two-step sign-in, and a reset link 
 
 Locked-out users: a recovery code, an administrator's **Reset two-step sign-in** (Admin → Users; see [Users, registration and invites](Admin-users-and-registration)), or `qinqin recover --username NAME --reset-mfa`.
 
+## Passkeys
+
+People can add passkeys (WebAuthn) in Settings → Account and sign in with them; a passkey always checks the person's
+fingerprint, face or PIN, so it is a complete sign-in and also the second step after a password (it satisfies
+"Require two-factor authentication for everyone"). Attestation is not asked for, so any authenticator works.
+
+- **The address:** passkeys are bound to one address, the server's public address: `QINQIN_PUBLIC_URL` when set (see
+  [Environment variables](Admin-environment-variables)), otherwise the **Public address** of Admin → Email. It must be
+  `https://` with a domain name (`http://localhost` also works for testing). An IP address, plain http or no address
+  turns passkeys off and Settings says why. Changing the host name later makes existing passkeys unusable (they stay
+  listed and can be removed); people add new ones.
+- **One address only:** a person who opens qinqin under another name (a second domain, the bare IP) is told to open
+  the public address. Behind a reverse proxy, set `QINQIN_PUBLIC_URL` to the address people type.
+- **Admin → Users** shows how many passkeys someone has; **Reset two-step sign-in** removes all of them (audited
+  `mfa_reset` with the count). The audit log records `passkey_added`, `passkey_renamed`, `passkey_removed` and
+  `passkey_clone_warning` (a passkey whose signature counter went backwards, refused: a sign of a copied key).
+- Passkey sign-ins are throttled like password sign-ins (per client and per account); asking for the sign-in options
+  (once per visit of the sign-in page) has its own per-client limit of 30, then one every 2 seconds.
+- Stored: public keys and their metadata only; deleted with the account, never in a personal export, kept in the
+  server backup.
+
+## Sign-in services (OpenID Connect)
+
+Admin → **Sign-in** lets people sign in with an account at an OpenID Connect service: a self-hosted Keycloak,
+Authentik or Authelia, or Google or Microsoft (#337). GitHub, Discord and X come later (#343).
+
+- **Needs `QINQIN_PUBLIC_URL`** with an `https://` address and a domain name (or `http://localhost` for testing). The
+  page shows the **callback URL** (`<QINQIN_PUBLIC_URL>/api/auth/oidc/callback`): register it as the redirect URI of
+  an app (a "client") at the service, then copy the client ID and secret into qinqin. The secret is stored encrypted
+  with `QINQIN_SECRET` and never shown again; without `QINQIN_SECRET` only public clients work.
+- **The issuer** is checked strictly and cannot change later: Keycloak `https://<host>/realms/<realm>`, Authentik
+  `https://<host>/application/o/<app-slug>/`, Authelia its own address, Google `https://accounts.google.com`,
+  Microsoft `https://login.microsoftonline.com/<tenant-id>/v2.0` (your tenant; the multi-tenant `common` endpoint is
+  refused). The service must answer over HTTPS; one at a private address (your LAN) needs
+  `QINQIN_OIDC_ALLOW_PRIVATE=1`. Saving an enabled service checks that it can be reached.
+- **New accounts** through a service need both the registration mode (open, or invite only with an invite link) and
+  the service's **Allow new accounts** switch (off by default). Such accounts have no password until the person sets
+  one, and their email address is stored unverified.
+- **Two-step sign-in:** after a service, qinqin asks for its own second step (authenticator, passkey, recovery code;
+  never an emailed code). **Trust this service's two-step sign-in** (off by default) skips it: turn it on only if
+  the service always asks for a second step.
+- **No takeover by email:** a service sign-in finds an account only through a link the person made themselves while
+  signed in. An address that matches an existing account never links or signs in; when the service vouches for it,
+  the person is told to sign in and link it.
+- **Turning a service off** keeps the links; the list counts the people who can sign in only through it. A service
+  with links cannot be deleted. Creating or deleting a service, enabling it, allowing sign-ups, trusting its two-step
+  sign-in and a new client ID or secret ask for your own password (and code).
+- **Not stored:** the service's tokens. A link holds the service's account id and the email it showed at linking.
+- **The Android app** does not offer these sign-ins yet (the service's page would open in the system browser); use a
+  browser.
+
 ## Passwords, sessions and tokens
 
-- Passwords are hashed with argon2id. Session tokens are 64 random hex characters; the database keeps only their SHA-256, so a stolen database or backup (taken after migration 032) hands out no live session. A session unused for 90 days stops working and is pruned.
+- Passwords are hashed with argon2id. Session tokens are 64 random hex characters; the database keeps only their SHA-256, so a stolen database or backup (taken after migration 032) hands out no live session. A session unused for 90 days, or signed in more than 365 days ago, stops working and is pruned.
 - Personal access tokens (`qq_pat_…`) are stored the same way and never reach account, admin, backup or AI routes ([API access tokens](API-Access-tokens)).
-- Every response carries `Referrer-Policy: no-referrer` and `X-Frame-Options: DENY`. There is no Content-Security-Policy yet.
-- Secrets (AI keys, the SMTP password, authenticator secrets) are sealed with `QINQIN_SECRET`; keep it safe, and see [Backup, recovery and the command line](Admin-backup-and-recovery#rotating-qinqin_secret) for rotation.
+- Every response carries a strict `Content-Security-Policy` and the other browser security headers; HSTS is on when `QINQIN_PUBLIC_URL` is https ([Security headers](Admin-proxy-and-rate-limiting#security-headers)).
+- Secrets (AI keys, the SMTP password, authenticator secrets, the push key, the off-site credential) are sealed with `QINQIN_SECRET`; keep it safe. Where every secret lives, rotation and what backups hold: [Secrets at rest](Admin-secrets).
+- **Password policy** (Admin → Security → Passwords, #316): new passwords need at least 12 characters (raise it up
+  to 128), a number, an uppercase and a lowercase letter and a special character, and may not be the username. The rules cannot be switched off.
+  The **common-password check** is optional: no list ships with qinqin (the terms of the data it comes from are
+  not confirmed yet, [Sources](https://github.com/Elaktrato/qinqin/blob/develop/docs/sources.md)). To use one, build
+  it with `node scripts/passwords/build-common.mjs --out <file>` (or bring your own: one password per line, plain or
+  gzip) and set `QINQIN_COMMON_PASSWORDS_FILE` to its path; the server refuses to start when the file cannot be
+  read. Admin → Security shows whether a list is installed, and the password forms list the rule only then. An optional maximum age (off by default) asks for a new password at the first sign-in
+  after it. Existing passwords are not checked until you require new passwords.
+- **Sign everyone out** (Admin → Security) and **Act on selected** (Admin → Users, after ticking people): require a
+  new password at the next sign-in, sign out on every device, or both, optionally revoking access tokens and
+  emailing the people (verified addresses, when mail is set up). The dialog counts the people, sessions and tokens
+  first. A required change also ends the sessions and tokens; passkeys and two-step sign-in stay, and someone who
+  signs in with a passkey chooses the new password right after. You keep the session you are using and are never
+  asked for a new password yourself (your other sessions end): change your own password if it may be known. It
+  asks for your password plus your second step (authenticator or recovery code; a recovery code when your second
+  step is a passkey), or a passkey confirmation; five runs, then one per 12 minutes. Every run is in the audit log,
+  with one line per changed account. A group's page (Admin → Groups) has the same action for its active members (#313).
 - Sign-in, registration and code routes are throttled ([Reverse proxy, rate limiting and trusted proxies](Admin-proxy-and-rate-limiting#sign-in-throttling)).
 
 ## AI providers

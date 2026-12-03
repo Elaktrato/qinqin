@@ -492,10 +492,17 @@
 <style>
 	.scope-toggle {
 		display: inline-flex;
+		flex-wrap: wrap;
 		align-items: center;
-		gap: var(--space-2);
+		gap: 0 var(--space-2);
+		max-width: 100%;
 		min-height: var(--hit);
 		font-size: 0.85rem;
+	}
+	/* At the largest reading settings (#234) a label wraps inside itself before the group breaks the line. */
+	.scope-label {
+		min-width: 0;
+		overflow-wrap: anywhere;
 	}
 
 	.scope-label {

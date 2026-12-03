@@ -8,7 +8,7 @@
 // stack that follows the pack family in hanziStack: silent by design.
 
 import { getFonts, type FontList, type InstalledFontFace } from '$lib/api/fonts';
-import { installedFaces, packFamily, type HanziFace, type InstalledFaces } from './hanzi';
+import { installedFaces, packFamily, type InstalledFaces } from './hanzi';
 
 /** The slice of a FontFaceSet (document.fonts) used here. */
 export interface FontFaceSetLike {
@@ -40,7 +40,7 @@ export function createPackFaces(overrides: Partial<PackFacesDeps> = {}) {
 	const deps: PackFacesDeps = { ...defaultDeps, ...overrides };
 	let faces = $state.raw<readonly InstalledFontFace[]>([]);
 	const installed = $derived(installedFaces(faces));
-	const needs = new Map<string, ReadonlySet<HanziFace>>();
+	const needs = new Map<string, ReadonlySet<string>>();
 	const registered = new Map<string, FontFace>();
 
 	function wanted(): Map<string, Wanted> {
@@ -106,8 +106,8 @@ export function createPackFaces(overrides: Partial<PackFacesDeps> = {}) {
 			}
 			sync();
 		},
-		/** need: the faces `owner` (the app's choice, the reader) wants registered now. */
-		need(owner: string, list: readonly HanziFace[]): void {
+		/** need: the faces `owner` (the app's choices, the reader) wants registered now: hanzi faces and the Latin reading faces. */
+		need(owner: string, list: readonly string[]): void {
 			needs.set(owner, new Set(list));
 			sync();
 		},

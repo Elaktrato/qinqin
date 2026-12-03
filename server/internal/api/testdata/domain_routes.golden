@@ -71,7 +71,7 @@ rows foreign: GET /api/rows?workspace=2 -> 404 [application/json] {"error":"work
 rows own: GET /api/rows?workspace=5 -> 200 [application/json] []
 journal foreign: GET /api/journal/capabilities?workspace=2 -> 404 [application/json] {"error":"workspace_not_found","message":"No such workspace."}
 journal unknown: GET /api/journal/capabilities?workspace=999 -> 404 [application/json] {"error":"workspace_not_found","message":"No such workspace."}
-journal own: GET /api/journal/capabilities?workspace=5 -> 200 [application/json] {"ai":{"secret":"missing","provider":"","fake":false,"key":null,"keys":[],"active":null,"models":[{"id":"claude-opus-5-5","label":"Claude Opus 5.5"},{"id":"claude-sonnet-5-5","label":"Claude Sonnet 5.5"},{"id":"claude-haiku-5-5","label":"Claude Haiku 5.5"}],"usage":{"callsLastHour":0,"limitPerHour":0,"inputTokens":0,"outputTokens":0},"available":false,"reason":"no_secret"},"ocr":{"available":false,"language":"ko","languageReady":false}}
+journal own: GET /api/journal/capabilities?workspace=5 -> 200 [application/json] {"ai":{"secret":"missing","provider":"","fake":false,"key":null,"keys":[],"active":null,"models":[{"id":"claude-opus-5-5","label":"Claude Opus 5.5"},{"id":"claude-sonnet-5-5","label":"Claude Sonnet 5.5"},{"id":"claude-haiku-5-5","label":"Claude Haiku 5.5"}],"usage":{"callsLastHour":0,"limitPerHour":0,"inputTokens":0,"outputTokens":0},"available":false,"reason":"no_secret"},"ocr":{"available":false,"language":"ko","languageReady":false,"verticalReady":false}}
 packages: GET /api/packages -> 200 [application/json] {"format":1,"instanceId":"<id>","languages":["es","ko","zh"],"building":false,"packages":[]}
 
 ## admin languages
@@ -124,9 +124,9 @@ entry: GET /api/audio/entries/1 -> 200 [application/json] {"terms":[{"url":"/api
 ## install, list, entry credits, uninstall
 empty: GET /api/dictionaries -> 200 [application/json] []
 install as user: POST /api/admin/dictionaries -> 403 [application/json] {"error":"forbidden","message":"Administrator access is required."}
-install: POST /api/admin/dictionaries -> 201 [application/json] {"id":1,"name":"Mkgloss demo dictionary","version":"1.0","license":"CC BY-SA 4.0","attribution":"Qinqin test fixtures","notice":"","packId":"mkgloss","language":"zh","local":false}
-install again: POST /api/admin/dictionaries -> 201 [application/json] {"id":1,"name":"Mkgloss demo dictionary","version":"1.0","license":"CC BY-SA 4.0","attribution":"Qinqin test fixtures","notice":"","packId":"mkgloss","language":"zh","local":false}
-list: GET /api/dictionaries -> 200 [application/json] [{"id":1,"name":"Mkgloss demo dictionary","version":"1.0","license":"CC BY-SA 4.0","attribution":"Qinqin test fixtures","notice":"","packId":"mkgloss","language":"zh","local":false}]
+install: POST /api/admin/dictionaries -> 201 [application/json] {"id":1,"name":"Mkgloss demo dictionary","version":"1.0","license":"CC BY-SA 4.0","attribution":"Qinqin test fixtures","notice":"","packId":"mkgloss","language":"zh","local":false,"scope":"server"}
+install again: POST /api/admin/dictionaries -> 201 [application/json] {"id":1,"name":"Mkgloss demo dictionary","version":"1.0","license":"CC BY-SA 4.0","attribution":"Qinqin test fixtures","notice":"","packId":"mkgloss","language":"zh","local":false,"scope":"server"}
+list: GET /api/dictionaries -> 200 [application/json] [{"id":1,"name":"Mkgloss demo dictionary","version":"1.0","license":"CC BY-SA 4.0","attribution":"Qinqin test fixtures","notice":"","packId":"mkgloss","language":"zh","local":false,"scope":"server"}]
 entry: GET /api/entries/1 -> 200 [application/json] {"id":1,"language":"zh","kind":"character","written":"好","readings":[{"type":"pinyin","value":"hǎo","plain":"hao","ord":0},{"type":"bopomofo","value":"ㄏㄠˇ","plain":"ㄏㄠˇ","ord":1}],"attrs":{},"radicalId":null,"updatedAt":"<ts>","deletedAt":null,"forms":[{"text":"好","flags":[]}],"senses":[{"dictionaryId":1,"dictionaryName":"Mkgloss demo dictionary","packId":"mkgloss","license":"CC BY-SA 4.0","attribution":"Qinqin test fixtures","gloss":"good"}],"senseGroups":[{"dictionaryId":1,"dictionaryName":"Mkgloss demo dictionary","packId":"mkgloss","license":"CC BY-SA 4.0","attribution":"Qinqin test fixtures","pos":[],"tags":["reading:hǎo"],"glosses":["good"],"xrefs":[]}],"variants":[],"badges":[],"sentences":[],"characters":[],"pictureTargets":["好","好"]}
 languages: GET /api/languages -> 200 [application/json] [{"code":"ja","name":"ja","installed":false,"kind":"code"},{"code":"zh","name":"zh","installed":true,"kind":"code"}]
 uninstall not a number: DELETE /api/admin/dictionaries/NaN -> 404 [application/json] {"error":"not_found","message":"Dictionary not found."}
@@ -140,9 +140,9 @@ entry after: GET /api/entries/1 -> 200 [application/json] {"id":1,"language":"zh
 # accounts, audit, ai, levels, sentences
 
 ## auth options and registration
-options before any user: GET /api/auth/options -> 200 [application/json] {"emailCodeLogin":false,"emailPolicy":"off","mfaEnforced":false,"passwordMinLength":10,"passwordReset":false,"registration":"closed","totpAvailable":false}
+options before any user: GET /api/auth/options -> 200 [application/json] {"emailCodeLogin":false,"emailPolicy":"off","mfaEnforced":false,"passkeys":false,"passwordMinLength":12,"passwordPolicy":{"minLength":12,"maxLength":256,"digit":true,"upper":true,"lower":true,"special":true,"notUsername":true,"notCommon":false},"passwordReset":false,"providers":[],"registration":"closed","totpAvailable":false}
 register before any user: POST /api/auth/register -> 403 [application/json] {"error":"registration_closed","message":"Registration is closed. Ask an administrator for an invite link or an account."}
-options: GET /api/auth/options -> 200 [application/json] {"emailCodeLogin":false,"emailPolicy":"off","mfaEnforced":false,"passwordMinLength":10,"passwordReset":false,"registration":"closed","totpAvailable":false}
+options: GET /api/auth/options -> 200 [application/json] {"emailCodeLogin":false,"emailPolicy":"off","mfaEnforced":false,"passkeys":false,"passwordMinLength":12,"passwordPolicy":{"minLength":12,"maxLength":256,"digit":true,"upper":true,"lower":true,"special":true,"notUsername":true,"notCommon":false},"passwordReset":false,"providers":[],"registration":"closed","totpAvailable":false}
 register while closed: POST /api/auth/register -> 403 [application/json] {"error":"registration_closed","message":"Registration is closed. Ask an administrator for an invite link or an account."}
 
 ## audit

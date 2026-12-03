@@ -963,7 +963,7 @@ const listRows = (text) =>
  * first. Several candidates resolve to the one clearly first (kana-written,
  * then more priority tags, then more tags in all), else ambiguous.
  */
-function findEntry(form, reading, index) {
+export function findEntry(form, reading, index) {
 	const found = index.byKey.get(reading ? `${form}\t${reading}` : `\t${form}`) ?? [];
 	if (found.length === 0) return { entry: null };
 	// A kana row names a kana-written word first (はい the reply, not 肺 the lung).
@@ -1126,7 +1126,7 @@ const toHiragana = (s) => s.replace(/[ァ-ヶ]/gu, (c) => String.fromCharCode(c.
  * (しいんと, a sound word, carries the id of 死因 "cause of death"): the word
  * is then matched by form and reading instead.
  */
-function idReadingFits(e, reading) {
+export function idReadingFits(e, reading) {
 	const want = toHiragana(reading);
 	const adverb = [...e.pos].some((p) => p.startsWith('adv'));
 	return e.rebs.some((r) => {

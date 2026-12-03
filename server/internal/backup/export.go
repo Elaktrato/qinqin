@@ -22,6 +22,7 @@ import (
 	"qinqin/internal/journal"
 	"qinqin/internal/study"
 	"qinqin/internal/study/rows"
+	"qinqin/internal/themes"
 )
 
 // Meta is what the manifest records about the producing server.
@@ -208,6 +209,84 @@ func WriteUser(ctx context.Context, db *sql.DB, dataDir string, userID int64, w 
 		}
 		f.Enabled = en != 0
 		acc.Features = append(acc.Features, f)
+	}
+	if err := closeRows(rows); err != nil {
+		return man, err
+	}
+	own, err := themes.ListOwn(ctx, tx, userID)
+	if err != nil {
+		return man, fmt.Errorf("backup: own themes: %w", err)
+	}
+	for _, th := range own {
+		b, err := th.MarshalJSON()
+		if err != nil {
+			return man, fmt.Errorf("backup: own themes: %w", err)
+		}
+		acc.OwnThemes = append(acc.OwnThemes, b)
+	}
+	// Group memberships, for information only (#313).
+	rows, err = tx.QueryContext(ctx, `
+		SELECT g.name, m.role, m.status, m.joined_at FROM group_members m JOIN user_groups g ON g.id = m.group_id
+		WHERE m.user_id = ? ORDER BY g.name_norm, g.id`, userID)
+	if err != nil {
+		return man, fmt.Errorf("backup: groups: %w", err)
+	}
+	for rows.Next() {
+		var g GroupMembership
+		var joined sql.NullString
+		if err := rows.Scan(&g.Name, &g.Role, &g.Status, &joined); err != nil {
+			rows.Close()
+			return man, err
+		}
+		if g.Role == "group_admin" {
+			g.Role = "groupAdmin"
+		}
+		if joined.Valid {
+			g.JoinedAt = &joined.String
+		}
+		acc.Groups = append(acc.Groups, g)
+	}
+	if err := closeRows(rows); err != nil {
+		return man, err
+	}
+	// Blocks and warnings, for information only (#329).
+	rows, err = tx.QueryContext(ctx, `
+		SELECT u.username, b.created_at FROM user_blocks b JOIN users u ON u.id = b.target_id
+		WHERE b.user_id = ? ORDER BY u.username COLLATE NOCASE, b.target_id`, userID)
+	if err != nil {
+		return man, fmt.Errorf("backup: blocks: %w", err)
+	}
+	for rows.Next() {
+		var b BlockedPerson
+		if err := rows.Scan(&b.Username, &b.BlockedAt); err != nil {
+			rows.Close()
+			return man, err
+		}
+		acc.Blocks = append(acc.Blocks, b)
+	}
+	if err := closeRows(rows); err != nil {
+		return man, err
+	}
+	rows, err = tx.QueryContext(ctx, `
+		SELECT w.source, g.name, w.reason, w.message, w.created_at, w.seen_at
+		FROM safety_warnings w LEFT JOIN user_groups g ON g.id = w.group_id WHERE w.user_id = ? ORDER BY w.id`, userID)
+	if err != nil {
+		return man, fmt.Errorf("backup: warnings: %w", err)
+	}
+	for rows.Next() {
+		var w AccountWarning
+		var group, seen sql.NullString
+		if err := rows.Scan(&w.Source, &group, &w.Reason, &w.Message, &w.CreatedAt, &seen); err != nil {
+			rows.Close()
+			return man, err
+		}
+		if group.Valid {
+			w.Group = &group.String
+		}
+		if seen.Valid {
+			w.SeenAt = &seen.String
+		}
+		acc.Warnings = append(acc.Warnings, w)
 	}
 	if err := closeRows(rows); err != nil {
 		return man, err
@@ -458,7 +537,7 @@ func writeEvents(ctx context.Context, tx *sql.Tx, a *archiveWriter, userID int64
 			}
 			e.Payload = json.RawMessage(payload)
 			switch e.Type {
-			case "review":
+			case "review", practiceEvent:
 				var p struct {
 					CardID string `json:"cardId"`
 				}

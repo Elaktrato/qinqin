@@ -49,6 +49,7 @@ export type UserActionId =
 	| 'resetLink'
 	| 'revokeResetLink'
 	| 'signOutEverywhere'
+	| 'groups'
 	| 'resetMfa'
 	| 'removePicture'
 	| 'delete';
@@ -85,6 +86,7 @@ const ACTION_LABELS: Record<UserActionId, MessageKey> = {
 	resetLink: 'admin.users.action.resetLink',
 	revokeResetLink: 'admin.users.action.revokeResetLink',
 	signOutEverywhere: 'admin.users.action.signOutEverywhere',
+	groups: 'admin.users.action.groups',
 	resetMfa: 'admin.users.action.resetMfa',
 	removePicture: 'admin.users.action.removePicture',
 	delete: 'admin.users.action.delete'
@@ -129,13 +131,14 @@ export function userRows(users: readonly AdminUserDto[], selfId: number, now: Da
 		const plain = (id: UserActionId): UserAction => ({ id, label: t(ACTION_LABELS[id]), disabled: false });
 		const actions: UserAction[] = [u.admin ? guard('removeAdmin') : plain('makeAdmin')];
 		if (!self) actions.push(u.disabled ? plain('enable') : guard('disable'));
-		actions.push(plain('requirePasswordChange'), plain('resetLink'), plain('revokeResetLink'), plain('signOutEverywhere'));
+		actions.push(plain('requirePasswordChange'), plain('resetLink'), plain('revokeResetLink'), plain('signOutEverywhere'), plain('groups'));
 		// Not for oneself: Settings, Account manages one's own factors (the server answers self_target).
 		if (!self && hasSecondStep(u)) actions.push(plain('resetMfa'));
 		if (u.avatarUrl) actions.push(plain('removePicture'));
 		if (!self) actions.push(guard('delete'));
 		const status = [u.disabled ? t('admin.users.status.disabled') : t('admin.users.status.active')];
 		if (u.mustChangePassword) status.push(t('admin.users.status.mustChangePassword'));
+		if (u.mfa?.passkeys) status.push(t('admin.users.status.passkeys', { count: u.mfa.passkeys }));
 		return {
 			id: u.id,
 			username: u.username,
@@ -153,20 +156,45 @@ export function userRows(users: readonly AdminUserDto[], selfId: number, now: Da
 // No look-alike characters (0/O, 1/l/I) so the password survives being read out.
 const ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789';
 
-/**
- * generateTempPassword returns `length` characters from a 57-character alphabet
- * using unbiased rejection sampling over `crypto.getRandomValues`.
- */
-export function generateTempPassword(
-	length = 16,
-	fill: (bytes: Uint8Array) => Uint8Array = (b) => crypto.getRandomValues(b)
-): string {
-	const limit = 256 - (256 % ALPHABET.length);
+const UPPER = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
+const LOWER = 'abcdefghijkmnopqrstuvwxyz';
+const DIGITS = '23456789';
+
+type Fill = (bytes: Uint8Array) => Uint8Array;
+const cryptoFill: Fill = (b) => crypto.getRandomValues(b);
+
+/** Rounds of random bytes a draw may take before the source counts as broken (a real one needs one or two). */
+const MAX_ROUNDS = 64;
+
+/** sampleFrom returns `length` characters of `set` by unbiased rejection sampling over `fill`; bounded. */
+function sampleFrom(set: string, length: number, fill: Fill): string {
+	const limit = 256 - (256 % set.length);
 	let out = '';
-	while (out.length < length) {
+	for (let round = 0; out.length < length; round++) {
+		if (round === MAX_ROUNDS) throw new Error('the random source gave no usable bytes');
 		for (const byte of fill(new Uint8Array(length * 2))) {
-			if (byte < limit && out.length < length) out += ALPHABET[byte % ALPHABET.length];
+			if (byte < limit && out.length < length) out += set[byte % set.length];
 		}
 	}
 	return out;
+}
+
+/** sampleChars returns `length` characters of the alphabet by unbiased rejection sampling over `fill`. */
+export function sampleChars(length: number, fill: Fill = cryptoFill): string {
+	return sampleFrom(ALPHABET, length, fill);
+}
+
+/**
+ * generateTempPassword returns four groups of four alphabet characters joined by hyphens (the special character
+ * of the password policy, #316). It has a digit and both letter cases by construction: 13 characters from the whole
+ * alphabet plus one uppercase letter, one lowercase letter and one digit, each put at a random place. No "draw
+ * again until it fits" loop: that never ended when the random source repeated itself.
+ */
+export function generateTempPassword(fill: Fill = cryptoFill): string {
+	const chars = [...sampleChars(13, fill)];
+	for (const set of [UPPER, LOWER, DIGITS]) {
+		const at = ALPHABET.indexOf(sampleFrom(ALPHABET.slice(0, chars.length + 1), 1, fill)); // a place 0..length
+		chars.splice(at, 0, sampleFrom(set, 1, fill));
+	}
+	return chars.join('').match(/.{4}/g)!.join('-');
 }

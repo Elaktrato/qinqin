@@ -56,8 +56,7 @@
 		busy = true;
 		error = '';
 		try {
-			const days = expiry === 'none' ? null : Number(expiry);
-			const out = await createInvite(invitePayload(Number(maxUses), days, note));
+			const out = await createInvite(invitePayload(Number(maxUses), Number(expiry), note));
 			created = inviteLink(location.origin, out.path);
 			copied = false;
 			note = '';
@@ -110,10 +109,7 @@
 		<Select
 			label={t('admin.invites.expires')}
 			bind:value={expiry}
-			options={EXPIRY_CHOICES.map((c) => ({
-				value: c.days === null ? 'none' : String(c.days),
-				label: c.label
-			}))}
+			options={EXPIRY_CHOICES.map((c) => ({ value: String(c.days), label: c.label }))}
 		/>
 		<Field label={t('admin.invites.note')} bind:value={note} maxlength={100} autocomplete="off" />
 		<Button type="submit" variant="primary" disabled={busy}>{t('admin.invites.create')}</Button>
@@ -154,7 +150,7 @@
 				<tbody>
 					{#each rows as row (row.id)}
 						<tr>
-							<th scope="row">{row.note}</th>
+							<th scope="row">{row.note}{#if row.group}<span class="group"><Chip>{row.group}</Chip></span>{/if}</th>
 							<td><Chip>{row.state}</Chip></td>
 							<td>{row.uses}</td>
 							<td>{row.expires}</td>
@@ -201,6 +197,10 @@
 		flex-wrap: wrap;
 		gap: var(--space-2);
 		align-items: center;
+	}
+
+	.group {
+		margin-inline-start: var(--space-2);
 	}
 
 	.hint,

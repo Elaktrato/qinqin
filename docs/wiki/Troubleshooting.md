@@ -9,7 +9,7 @@ Check the container log first (Portainer: Containers, `qinqin`, Logs; or `docker
 | `docker pull` or the Portainer deployment fails with `unauthorized` | The image package on GitHub is private: make it public, or give Portainer a registry login with a `read:packages` token ([Deploying](Admin-deploying#release-images-and-versions)) |
 | Portainer cannot find `deploy/portainer-stack.yml` | That file is gone; set the stack's compose path to `docker-compose.yml` |
 | A fresh install starts empty after an upgrade of the old quick start | The data was in `./data`; set `QINQIN_DATA_VOLUME=./data` |
-| Container keeps restarting | Read its log. A bad host path in `QINQIN_DATA_VOLUME`, or no write permission (`create data directory ...`): fix the ownership (the image runs as root). `QINQIN_TRUSTED_PROXIES: ...`: a malformed value. `QINQIN_BOOTSTRAP_ADMIN: ...` or `QINQIN_BOOTSTRAP_PASSWORD: ...`: the bootstrap username or password breaks the rules (3 to 32 letters, digits, `.`, `_`, `-`; a password of 10 to 256 characters, not the username; the default name is `admin`; `false`, `none`, `no`, `0` and similar are refused: use `off`) |
+| Container keeps restarting | Read its log. A bad host path in `QINQIN_DATA_VOLUME`, or no write permission (`create data directory ...`): fix the ownership (the image runs as root). `QINQIN_TRUSTED_PROXIES: ...`: a malformed value. `QINQIN_BOOTSTRAP_ADMIN: ...` or `QINQIN_BOOTSTRAP_PASSWORD: ...`: the bootstrap username or password breaks the rules (3 to 32 letters, digits, `.`, `_`, `-`; a password of at least 12 characters with a number, both letter cases and a special character, not the username and, when a list is installed, not a common password; the default name is `admin`; `false`, `none`, `no`, `0` and similar are refused: use `off`) |
 | The bootstrap admin's generated password is lost | It is printed once (`bootstrap: initial password ...`) on the first start only. If nobody has signed in, run `qinqin recover --username <name>` to set a new temporary one |
 | "port is already allocated" | Change `QINQIN_PORT` |
 | `docker stop` takes long, or the log ends without `shutdown complete` | The server waits up to 10 s for requests and up to 10 s for background work; Docker kills it after `stop_grace_period` (30 s in `docker-compose.yml`, Docker's default is 10 s). Keep 30 s in your own compose file. Lines `... did not stop before the shutdown deadline` name what was cut; it is redone on the next start ([Stopping and restarting](Admin-deploying#stopping-and-restarting)) |
@@ -45,6 +45,8 @@ Check the container log first (Portainer: Containers, `qinqin`, Logs; or `docker
 | 502 or 504 on an AI review | The proxy's read timeout is below 180 seconds |
 | No install button, "Installing needs HTTPS" in Settings | The site is opened over plain HTTP; use HTTPS (or `http://localhost`) |
 | Users do not get new versions after an update | The proxy caches `/service-worker.js`; it must pass through with `no-cache` |
+| A blank page or a missing feature, `csp: … refused …` lines in the server log | The browser refused something under the content security policy. A proxy that adds its own `Content-Security-Policy` blocks more: remove it. Otherwise report the log line as a bug ([Security headers](Admin-proxy-and-rate-limiting#security-headers)) |
+| The site stays on HTTPS after you switched back to plain HTTP | HSTS: `QINQIN_PUBLIC_URL` was an https address, and browsers keep HTTPS for a year. Clear the site's HSTS entry in the browser |
 
 ## Mail
 
@@ -64,6 +66,7 @@ Check the container log first (Portainer: Containers, `qinqin`, Logs; or `docker
 | Nobody can register | The default registration mode is `closed`: create accounts or invite links in Settings → Admin |
 | AI says "Turned off by the server" or is unavailable | The provider is not in `QINQIN_AI_PROVIDERS`, no key is stored, or the secret is missing; Settings → AI shows the reason |
 | "Read offline" is unavailable | The image was built without Tesseract (`WITH_OCR=0`), or the workspace language has no offline model ([AI providers and offline OCR](Admin-AI-and-OCR#offline-photo-reading-ocr)) |
+| "Vertical Japanese" is unavailable | The server's Tesseract has no `jpn_vert` model (a self-build or a host install without it; [AI providers and offline OCR](Admin-AI-and-OCR#offline-photo-reading-ocr)) |
 | The study modal or the advanced study settings say some saved study items could not be read | Those cards, decks or settings were saved by a newer version of qinqin (another device or app) or are damaged. They are left out and kept unchanged on the server; everything else loads. Reload the page or update the app to show them. Until then this version will not change them (it says so if you try) |
 | Offline reviews are not sent | Open the app online again; reviews leave the device when you next open the app. They stay for that user only ([Install as an app and study offline](Install-and-offline)) |
 | An import from Aozora or Gutenberg fails | The server needs direct outbound HTTPS; environment proxies are intentionally not used ([Email, two-step sign-in and security](Admin-email-and-security#outbound-requests)) |

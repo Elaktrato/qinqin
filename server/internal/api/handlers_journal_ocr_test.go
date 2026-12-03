@@ -22,6 +22,7 @@ type fakeOCR struct {
 	text  string
 	err   error
 	calls atomic.Int32
+	last  atomic.Value // the models of the last Recognize
 }
 
 func (f *fakeOCR) Available() bool { return f != nil && f.avail }
@@ -36,8 +37,9 @@ func (f *fakeOCR) HasLanguages(l string) bool {
 	}
 	return true
 }
-func (f *fakeOCR) Recognize(_ context.Context, _ []byte, _ string) (string, error) {
+func (f *fakeOCR) Recognize(_ context.Context, _ []byte, langs string) (string, error) {
 	f.calls.Add(1)
+	f.last.Store(langs)
 	return f.text, f.err
 }
 
@@ -220,6 +222,100 @@ func TestCapabilitiesOCR(t *testing.T) {
 		t.Errorf("no OCR: %+v", c)
 	}
 	_ = os.Stderr
+}
+
+func TestTranscribeVertical(t *testing.T) {
+	ocr := newOCR()
+	e := newJournalEnvOpts(t, ai.Fake{}, true, api.WithOCR(ocr))
+	ja := createWorkspace(t, e.url, e.token, "ja", "")
+	jp := e.uploadOK(t, e.token, ja)
+	read := func(ws int64, photo, engine, layout string) (int, map[string]any) {
+		t.Helper()
+		resp := doJSON(t, http.MethodPost, e.url, "/api/journal/transcribe", e.token, map[string]any{"workspaceId": ws, "photoId": photo, "engine": engine, "layout": layout})
+		var out map[string]any
+		json.NewDecoder(resp.Body).Decode(&out)
+		return resp.StatusCode, out
+	}
+
+	// No vertical model installed: refused before any read.
+	if status, out := read(ja, jp, "offline", "vertical"); status != 409 || out["error"] != "ocr_language_missing" || out["message"] != "Offline reading has no model for vertical Japanese." {
+		t.Fatalf("no jpn_vert: %d %v", status, out)
+	}
+	if ocr.calls.Load() != 0 {
+		t.Fatal("OCR ran without the model")
+	}
+
+	ocr.langs["jpn_vert"] = true
+	ocr.text = "きょうは雨でした。"
+	if status, out := read(ja, jp, "offline", "vertical"); status != 200 || out["text"] != "きょうは雨でした。" || out["engine"] != "offline" {
+		t.Fatalf("vertical: %d %v", status, out)
+	}
+	if got := ocr.last.Load(); got != "jpn_vert" {
+		t.Fatalf("vertical read used %v, want jpn_vert", got)
+	}
+	for _, layout := range []string{"horizontal", ""} {
+		if status, _ := read(ja, jp, "offline", layout); status != 200 {
+			t.Fatalf("layout %q: %d", layout, status)
+		}
+		if got := ocr.last.Load(); got != "jpn" {
+			t.Fatalf("layout %q used %v, want jpn", layout, got)
+		}
+	}
+
+	// Vertical is Japanese and offline only; an unknown layout is malformed.
+	calls := ocr.calls.Load()
+	zp := e.uploadOK(t, e.token, e.ws)
+	for _, c := range []struct {
+		ws            int64
+		photo, engine string
+		layout        string
+	}{
+		{e.ws, zp, "offline", "vertical"},
+		{ja, jp, "ai", "vertical"},
+		{ja, jp, "offline", "sideways"},
+		{ja, jp, "offline", "Vertical"},
+	} {
+		if status, _ := read(c.ws, c.photo, c.engine, c.layout); status != 400 {
+			t.Errorf("%+v: %d, want 400", c, status)
+		}
+	}
+	if ocr.calls.Load() != calls {
+		t.Fatal("a refused layout ran OCR")
+	}
+	// The AI engine still takes an explicit horizontal layout.
+	if status, out := read(ja, jp, "ai", "horizontal"); status != 200 || out["engine"] != "ai" {
+		t.Fatalf("ai horizontal: %d %v", status, out)
+	}
+}
+
+func TestCapabilitiesVerticalReady(t *testing.T) {
+	type caps struct {
+		OCR struct {
+			VerticalReady *bool `json:"verticalReady"`
+		} `json:"ocr"`
+	}
+	ocr := newOCR()
+	e := newJournalEnvOpts(t, ai.Fake{}, true, api.WithOCR(ocr))
+	ja := createWorkspace(t, e.url, e.token, "ja", "")
+	get := func(ws int64) *bool {
+		var c caps
+		decodeJSON(t, doJSON(t, http.MethodGet, e.url, "/api/journal/capabilities?workspace="+strconv.FormatInt(ws, 10), e.token, nil), &c)
+		return c.OCR.VerticalReady
+	}
+	if v := get(ja); v == nil || *v {
+		t.Fatalf("ja without jpn_vert: %v", v)
+	}
+	ocr.langs["jpn_vert"] = true
+	if v := get(ja); v == nil || !*v {
+		t.Fatalf("ja with jpn_vert: %v", v)
+	}
+	if v := get(e.ws); v == nil || *v {
+		t.Fatalf("zh: %v", v)
+	}
+	ocr.avail = false
+	if v := get(ja); v == nil || *v {
+		t.Fatalf("no OCR: %v", v)
+	}
 }
 
 func TestTranscribeOfflineBusyDoesNotCount(t *testing.T) {

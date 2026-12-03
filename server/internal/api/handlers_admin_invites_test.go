@@ -45,10 +45,10 @@ func TestInviteCreateListRevokeCheck(t *testing.T) {
 		keys = append(keys, k)
 	}
 	sort.Strings(keys)
-	if got := strings.Join(keys, ","); got != "createdAt,createdBy,expiresAt,id,maxUses,note,state,uses" {
+	if got := strings.Join(keys, ","); got != "createdAt,createdBy,expiresAt,group,id,maxUses,note,state,uses" {
 		t.Errorf("invite keys = %s", got)
 	}
-	doJSON(t, "PATCH", ts.URL, "/api/admin/settings/auth", owner, map[string]any{"registration": "invite", "currentPassword": "secret-pass-owner"})
+	doJSON(t, "PATCH", ts.URL, "/api/admin/settings/auth", owner, map[string]any{"registration": "invite", "currentPassword": "Secret-pass-1-owner"})
 	decodeJSON(t, doJSON(t, "GET", ts.URL, "/api/admin/invites", owner, nil), &list)
 	if list.Invites[0]["state"] != "active" {
 		t.Errorf("state = %v, want active", list.Invites[0]["state"])
@@ -80,15 +80,15 @@ func TestInviteCreateListRevokeCheck(t *testing.T) {
 			t.Errorf("create %v = %d, want 422", bad, r.StatusCode)
 		}
 	}
-	// defaults: one use, seven days; explicit null: no expiry
+	// defaults: one use, seven days; explicit null: refused, every invite
+	// expires within 90 days (#321, #325 finding 10)
 	var d inviteCreated
 	decodeJSON(t, doJSON(t, "POST", ts.URL, "/api/admin/invites", owner, map[string]any{}), &d)
 	if d.Invite["maxUses"] != float64(1) || d.Invite["expiresAt"] == nil {
 		t.Errorf("defaults = %v", d.Invite)
 	}
-	decodeJSON(t, doJSON(t, "POST", ts.URL, "/api/admin/invites", owner, map[string]any{"expiresInDays": nil}), &d)
-	if d.Invite["expiresAt"] != nil {
-		t.Errorf("explicit null expiry = %v", d.Invite["expiresAt"])
+	if r := doJSON(t, "POST", ts.URL, "/api/admin/invites", owner, map[string]any{"expiresInDays": nil}); r.StatusCode != 422 {
+		t.Errorf("explicit null expiry = %d, want 422", r.StatusCode)
 	}
 	// authorization
 	for _, call := range [][2]string{{"GET", "/api/admin/invites"}, {"POST", "/api/admin/invites"}, {"DELETE", "/api/admin/invites/1"}} {
@@ -107,7 +107,7 @@ func TestInviteCreateListRevokeCheck(t *testing.T) {
 	// invite_used after a registration
 	doJSON(t, "POST", ts.URL, "/api/admin/invites", owner, nil)
 	tok := mkInvite(t, sqlDB, 1)
-	if st, _ := regCode(t, ts, "", map[string]any{"username": "joiner", "password": "long-enough-pw", "invite": tok}); st != 201 {
+	if st, _ := regCode(t, ts, "", map[string]any{"username": "joiner", "password": "Long-enough-pw1", "invite": tok}); st != 201 {
 		t.Fatal("register by invite failed")
 	}
 	var n int

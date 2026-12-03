@@ -165,9 +165,10 @@ describe('applyStartupTheme (before the app mounts)', () => {
 	});
 });
 
-describe('the first-paint script in app.html', () => {
-	const html = readFileSync(resolve(__dirname, '../../app.html'), 'utf8');
-	const match = html.match(/<script>([\s\S]*?)<\/script>/);
+describe('the first-paint script (static/boot/theme.js, loaded by app.html)', () => {
+	// A file of its own since #326 (no inline scripts); `match![1]` is its whole text.
+	const text = readFileSync(resolve(__dirname, '../../../static/boot/theme.js'), 'utf8');
+	const match: [string, string] | null = [text, text];
 
 	it('exists, runs before the app and reads the same key', () => {
 		expect(match).not.toBeNull();

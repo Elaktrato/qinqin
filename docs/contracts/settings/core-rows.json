@@ -14,7 +14,8 @@
   "activity-heatmap",
   "character-map-summary",
   "summary-numbers",
-  "reviews-per-day"
+  "reviews-per-day",
+  "review-forecast"
  ],
  "defaultLayout": [
   "course-continue",

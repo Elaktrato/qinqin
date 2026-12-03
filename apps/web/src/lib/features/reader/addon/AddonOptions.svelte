@@ -7,7 +7,7 @@
 	import type { AddonBrowser } from './browserApi';
 	import { checkServer, pickWorkspace, type CheckProblem } from './options';
 	import { ownOrigin } from './origin';
-	import { normalizeServer, readSettings, TRIGGER_KEYS, type TriggerKey } from './settings';
+	import { normalizeServer, readSettings, serverProblem, TRIGGER_KEYS, type TriggerKey } from './settings';
 
 	// The add-on's options page (#58): the server, the personal access token (never the password), the lookup
 	// workspace and the trigger key. "Check" lists the token's workspaces; "Save" stores the settings in the
@@ -27,6 +27,7 @@
 	const origin = $derived(ownOrigin(browser.url('')) ?? '');
 	const PROBLEMS: Record<CheckProblem, MessageKey> = {
 		server: 'reader.addon.options.problem.server',
+		insecure: 'reader.addon.options.problem.insecure',
 		unreachable: 'reader.addon.options.problem.unreachable',
 		token: 'reader.addon.options.problem.token',
 		tokenWorkspace: 'reader.addon.options.problem.tokenWorkspace',
@@ -78,7 +79,7 @@
 		event.preventDefault();
 		const origin = normalizeServer(server);
 		if (origin === null) {
-			problem = 'server';
+			problem = serverProblem(server) ?? 'server';
 			return;
 		}
 		server = origin;

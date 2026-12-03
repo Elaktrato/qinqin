@@ -7,6 +7,7 @@
 // results) lives in the DOM-free HoverLookup and NestedScan, what a tap is
 // in tapGesture, and where the word scrolls to in keepAbove.
 import { isImeKey } from '$lib/ui/ime';
+import { defaultMatcher } from '$lib/shortcuts/bindings';
 import { lookupAt } from '$lib/api/lookup';
 import type { LookupResult } from '$lib/api/types';
 import { DwellCounter } from '$lib/lookups/dwell';
@@ -33,11 +34,15 @@ import { PopupStack } from './popupStack.svelte';
 import { lookupSelection, selectionSpanTarget } from './selectionLookup';
 import { TAP_IGNORE, TAP_SETTLE_MS, TapTracker, tapProbes, touchClick, type PointerSample } from './tapGesture';
 
+// The registry's `reader.close` (#306, a fixed key: Escape); a handled event is not ours.
+const isCloseKey = defaultMatcher('reader.close');
+
 const HOVER_DEBOUNCE_MS = 80;
 const SELECTION_DEBOUNCE_MS = 250;
 const HIGHLIGHT = 'reader-lookup';
 
 /** What the whole open stack shares: how it was opened and its language. */
+
 export interface StackInfo {
 	/** Hover stacks close after the grace delay; selection stacks (a selection or a tap) are sticky. */
 	mode: 'hover' | 'selection';
@@ -180,7 +185,7 @@ export class LookupController implements PopupHost {
 	attach(): () => void {
 		const onKey = (e: KeyboardEvent) => {
 			// Escape that cancels an IME composition (or was handled) is not ours.
-			if (e.key === 'Escape' && this.info && !isImeKey(e) && !e.defaultPrevented) {
+			if (this.info && !isImeKey(e) && isCloseKey(e)) {
 				// Handled: the shell's back button reads this as "closed something" and does not also go back.
 				e.preventDefault();
 				this.closeTop();

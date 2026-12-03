@@ -115,6 +115,32 @@ are there from the start. A traditional-Chinese workspace (zh-Hant) gets the tra
 The sets (53 Chinese, 56 Japanese) are written for qinqin (CC BY 4.0) and were reviewed by agents acting as Chinese and
 Japanese teachers, not yet by a person.
 
+## Translation (Chinese and Japanese)
+
+**Translation** (#307) asks you to translate a sentence into the language you study and has your own AI check it
+(Settings → AI; the [journal's](Journal-and-AI) explanation language and guidance apply). **Translate a sentence**
+under the drill opens the exercise page:
+
+- **Choose a sentence** from three sources: **Tatoeba sentences** (English translations of the Tatoeba example
+  sentences filed under the words in your cards, credited "Tatoeba · owner" with a link, or "Tatoeba #id" when
+  the pack names no owner, CC BY 2.0 FR), **Course
+  texts** (the English lines of the reading texts of the course units you have started), or **AI sentences**: choose a
+  level and **Write new sentences** asks your AI for five sentences in your explanation language, using some of the
+  words you study recently; they are marked as written by AI.
+- **Type your translation** (one line, at most 500 characters, through your keyboard's input; Enter while converting
+  does not send) and **Check my translation**: one AI call returns the mistakes and suggestions of your answer (as in a
+  journal review), a short summary and one to three model translations. A Tatoeba or course sentence also shows the
+  original. You can ask **follow-up questions** about each correction and about the whole check, and mark a mistake as
+  not a mistake, as in the journal.
+- **Your exercises** lists them, newest first; an exercise can be deleted.
+
+Each exercise is a drill answer: **Again** with a mistake (it goes into the [mistake notebook](Mistake-notebook)),
+**Good** without. The **Translation** drill then brings back the sentences you got wrong, on their own schedule: it
+shows the sentence, you type or just think the translation, **Show translations** shows the model translations and
+the original, and you say **I had it** or **Not yet** (no AI call); **Translate it again and ask the AI** opens a new
+exercise of the sentence. Only the sentence, its original and your answer are sent to your provider; the hourly AI
+limit applies.
+
 ## What a drill answer counts for
 
 Each answer is saved as a study event (`drill.<drill>`), like a review: it is sent at once, or later when you are
@@ -129,5 +155,5 @@ Practice is a feature you can switch off in Settings → Features; switching it 
 
 For developers: the conjugation rules are in `docs/contracts/conjugation/`, the measure-word and counter rules in
 `docs/contracts/counters/` (the table and its review notes: `server/internal/counters/table/`), the look-alike rules in
-`docs/contracts/lookalikes/` (the sets and their review notes: `apps/web/src/lib/features/practice/lookAlikes/data/`); the drill rules are in `docs/contracts/drills/` (item keys, the event, schedules, the rounds, counting) and
+`docs/contracts/lookalikes/` (the sets and their review notes: `apps/web/src/lib/features/practice/lookAlikes/data/`), the translation exercises in `docs/contracts/translation/`; the drill rules are in `docs/contracts/drills/` (item keys, the event, schedules, the rounds, counting) and
 [Development](Development#drills) explains how a drill plugs in.

@@ -1,0 +1,101 @@
+{
+  "_doc": "Storage overview (#310, README.md). The categories and table groups in report order; the constants the server applies; an answer of each route. Sizes are apparent file sizes in bytes; a database share's bytes are an estimate (the table's bytes times the owner's share of its rows), its rows exact. No field names a file, an item, a date of an item or any content. Go: server/internal/api/storage_contract_test.go (the live answers have exactly these keys) and server/internal/storage (categories, groups). Web: apps/web/src/lib/admin/storageView.test.ts.",
+  "categories": ["database", "packs", "importedDictionaries", "dataPackages", "books", "journalPhotos", "avatars", "aiAudio", "backups", "cache", "temporary", "other"],
+  "userCategories": ["books", "journalPhotos", "avatars", "aiAudio", "backups"],
+  "groups": ["userData", "packContent", "searchIndex", "server", "free", "other"],
+  "constants": { "freshSeconds": 600, "topUsers": 20, "largestItems": 20, "largestTables": 15, "usersPageDefault": 50, "usersPageMax": 200 },
+  "phases": ["files", "database", "done"],
+  "running": {
+    "scan": { "running": true, "startedAt": "2026-12-01T10:00:00Z", "progress": { "phase": "files", "files": 1200, "bytes": 52000000 }, "failed": false },
+    "report": null,
+    "freshSeconds": 600
+  },
+  "answer": {
+    "scan": { "running": false, "startedAt": null, "progress": null, "failed": false },
+    "freshSeconds": 600,
+    "report": {
+      "computedAt": "2026-12-01T10:00:04Z",
+      "durationMs": 4120,
+      "stale": false,
+      "disk": { "totalBytes": 100000000000, "freeBytes": 40000000000 },
+      "totalBytes": 1771000000,
+      "files": 5321,
+      "categories": [
+        { "id": "database", "bytes": 900000000, "files": 3 },
+        { "id": "packs", "bytes": 500000000, "files": 4100 },
+        { "id": "importedDictionaries", "bytes": 30000000, "files": 2 },
+        { "id": "dataPackages", "bytes": 200000000, "files": 12 },
+        { "id": "books", "bytes": 60000000, "files": 300 },
+        { "id": "journalPhotos", "bytes": 40000000, "files": 120 },
+        { "id": "avatars", "bytes": 1000000, "files": 20 },
+        { "id": "aiAudio", "bytes": 30000000, "files": 700 },
+        { "id": "backups", "bytes": 9000000, "files": 4 },
+        { "id": "cache", "bytes": 1000000, "files": 50 },
+        { "id": "temporary", "bytes": 0, "files": 0 },
+        { "id": "other", "bytes": 0, "files": 10 }
+      ],
+      "database": {
+        "fileBytes": 880000000, "walBytes": 20000000, "shmBytes": 32768, "pageBytes": 880000000,
+        "groups": [
+          { "id": "userData", "bytes": 120000000 },
+          { "id": "packContent", "bytes": 700000000 },
+          { "id": "searchIndex", "bytes": 50000000 },
+          { "id": "server", "bytes": 2000000 },
+          { "id": "free", "bytes": 8000000 },
+          { "id": "other", "bytes": 0 }
+        ],
+        "tables": [
+          { "name": "senses", "group": "packContent", "bytes": 400000000, "rows": 1500000 },
+          { "name": "study_events", "group": "userData", "bytes": 80000000, "rows": 900000 }
+        ]
+      },
+      "packs": [
+        {
+          "type": "dictionary", "packId": "cc-cedict", "name": "CC-CEDICT", "version": "2026-11-01", "installed": true, "local": false,
+          "files": { "bytes": 60000000, "files": 2 }, "audio": { "bytes": 0, "files": 0 }, "fonts": { "bytes": 0, "files": 0 },
+          "database": { "bytes": 300000000, "rows": 400000 }, "totalBytes": 360000000
+        },
+        {
+          "type": "levels", "packId": "old-levels", "name": "", "version": "", "installed": false, "local": false,
+          "files": { "bytes": 30000, "files": 1 }, "audio": { "bytes": 0, "files": 0 }, "fonts": { "bytes": 0, "files": 0 },
+          "database": { "bytes": 0, "rows": 0 }, "totalBytes": 30000
+        }
+      ],
+      "orphans": [{ "id": "journalPhotos", "bytes": 60000, "files": 1 }],
+      "largest": [
+        { "category": "books", "userId": 2, "username": "alice", "bytes": 12000000 },
+        { "category": "aiAudio", "userId": 3, "username": "bobby", "bytes": 9000000 }
+      ],
+      "users": [
+        {
+          "id": 2, "username": "alice",
+          "books": { "bytes": 50000000, "files": 210 }, "journalPhotos": { "bytes": 1000000, "files": 4 },
+          "avatars": { "bytes": 50000, "files": 2 }, "aiAudio": { "bytes": 0, "files": 0 }, "backups": { "bytes": 0, "files": 0 },
+          "database": { "bytes": 30000000, "rows": 210000 }, "searchIndex": { "bytes": 20000000, "rows": 300 },
+          "totalBytes": 101050000
+        }
+      ],
+      "userCount": 3
+    }
+  },
+  "usersPage": {
+    "request": "GET /api/admin/storage/users?offset=0&limit=50",
+    "answer": {
+      "computedAt": "2026-12-01T10:00:04Z",
+      "total": 3,
+      "users": [
+        {
+          "id": 2, "username": "alice",
+          "books": { "bytes": 50000000, "files": 210 }, "journalPhotos": { "bytes": 1000000, "files": 4 },
+          "avatars": { "bytes": 50000, "files": 2 }, "aiAudio": { "bytes": 0, "files": 0 }, "backups": { "bytes": 0, "files": 0 },
+          "database": { "bytes": 30000000, "rows": 210000 }, "searchIndex": { "bytes": 20000000, "rows": 300 },
+          "totalBytes": 101050000
+        }
+      ]
+    },
+    "beforeAScan": { "computedAt": null, "total": 0, "users": [] }
+  },
+  "refresh": { "status": 202, "answer": { "scan": { "running": true, "startedAt": "2026-12-01T10:05:00Z", "progress": { "phase": "files", "files": 0, "bytes": 0 }, "failed": false } } },
+  "clearAIAudio": { "request": "DELETE /api/admin/storage/users/3/ai-audio", "answer": { "clips": 700, "bytes": 30000000 }, "audit": { "action": "ai_audio_cleared", "detail": { "count": 700, "bytes": 30000000 } } },
+  "pruneBackups": { "request": "POST /api/admin/storage/backups/prune", "answer": { "files": 2, "bytes": 4000000 }, "audit": { "action": "safety_exports_pruned", "detail": { "count": 2, "bytes": 4000000 } } }
+}

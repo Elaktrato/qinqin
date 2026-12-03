@@ -30,7 +30,7 @@ it is a local copy; it is never in a data package or a backup and never shown to
 (`docs/contracts/yomitan/README.md`). The only Yomitan file in the repository is the test fixture
 `server/internal/yomitan/testdata/fixture/`, written for the tests and dedicated to the public domain (CC0 1.0).
 
-The repository bundles four upstream dictionaries, one frequency list and
+The repository bundles four upstream dictionaries (and a short-meanings dictionary from OpenJLPT), one frequency list and
 four level lists (HSK 3.0 characters, HSK 3.0 words, JLPT kanji, JLPT words) under `plugins/data/` so that a fresh clone or Docker image
 seeds offline (`qinqin seed`):
 
@@ -44,6 +44,8 @@ seeds offline (`qinqin seed`):
 | **Jōyō kanji by school grade** (`joyo-grades`), derived from KANJIDIC2 | The 2,136 jōyō kanji by school grade (Grade 1–6, Secondary) | CC BY-SA 4.0 (EDRDG) | https://www.edrdg.org/wiki/index.php/KANJIDIC_Project |
 | **JLPT kanji (approximate)** (`jlpt-kanji`), Jonathan Waller's levels via OpenJLPT, gaps filled from KANJIDIC2 | Kanji by approximate JLPT level N5–N1 | CC BY-SA 4.0 (OpenJLPT, EDRDG); Waller's levels CC BY (credit tanos.co.uk) | https://www.tanos.co.uk/jlpt/, https://github.com/evanclan/OpenJLPT |
 | **JLPT words (approximate)** (`jlpt-words`), Jonathan Waller's levels via OpenJLPT, a reviewed core list, and qinqin's estimate (Jiten ranks, JMdict, `jlpt-kanji`) for the rest | 9,997 words by approximate JLPT level ≈ N5–≈ N1 (no official list since 2010) | CC BY-SA 4.0 (adapts OpenJLPT, the Jiten ranks and JMdict; Waller's levels CC BY, credit tanos.co.uk; the core list CC BY 4.0, qinqin contributors) | https://www.tanos.co.uk/jlpt/, https://github.com/evanclan/OpenJLPT, `scripts/prepare-jlpt-words.mjs` |
+| **Short meanings (JLPT words, Waller via OpenJLPT)** (`ja-glosses-openjlpt`), a short-meanings dictionary | Waller's short English meanings of 7,811 JLPT words, shown first on Japanese cards and in the lookup popup (JMdict in full on the entry page) | CC BY-SA 4.0 (OpenJLPT); Waller's glosses CC BY (credit tanos.co.uk), some repaired from JMdict (EDRDG, CC BY-SA 4.0) | https://www.tanos.co.uk/jlpt/, https://github.com/evanclan/OpenJLPT |
+| **Word example sentences (OpenJLPT, Tatoeba)** (`ja-sentences-openjlpt`) | 13,714 Tatoeba sentences, up to two per JLPT word, each credited with its Tatoeba id; furigana readings from OpenJLPT where it gives them | CC BY-SA 4.0 (OpenJLPT: the choice and the furigana); the sentences CC BY 2.0 FR (Tatoeba) | https://github.com/evanclan/OpenJLPT, https://tatoeba.org |
 | **KanjiVG components** (`kanjivg-components`), derived from KanjiVG r20260714 | The parts each kanji is drawn from (6,312 kanji), for the radical and part lookup | CC BY-SA 3.0 (© Ulrich Apel); the derived index under the same licence | https://kanjivg.tagaini.net |
 
 Optional, local only (not bundled): **Chinese components** (`zh-components`) for the radical and part lookup; see "Character components".
@@ -148,6 +150,11 @@ unverified facts marked unverified) must stay the same in both places.
   CC BY 4.0. The Grammar page lists both packs as one list per level, qinqin's lessons first. Not reviewed by a native
   speaker for qinqin; a spot sample as the app shows it goes to teacher agents
   (`docs/superpowers/plans/2026-11-30-openjlpt-grammar-sample.md`).
+  Since #373 each point also carries OpenJLPT's **topic tags** (`tags`, 1 to 3 per point from OpenJLPT's controlled
+  vocabulary of 70, e.g. `permission`, `giving-receiving`; CC BY-SA 4.0 like the rest of the pack): ids only, kept in
+  this pack, so `ja-grammar` stays CC BY 4.0. The Grammar page filters by them; a `ja-grammar` lesson is found
+  through the points it shares (the server merges the tags at runtime, nothing is written into `ja-grammar`). The
+  labels shown for the tags ("Giving and receiving") are qinqin's own words in its catalogues (CC BY 4.0).
 
 ## Courses
 
@@ -353,6 +360,83 @@ gzip); Japanese 55,871 sentences under 28,100 words, about 21 MB raw. A full
      `node scripts/check-sources.mjs` and commit `pin.json`, `rules.json` and
      both pack folders together: once `pin.json` is pinned, `check-sources` requires
      both packs at the pinned export date. A build without a pin is refused.
+
+## OpenJLPT word sentences and short meanings (#373)
+
+Two packs read OpenJLPT's vocabulary files (`data/json/vocab/n5.json` … `n1.json` at release 0.3.0, commit
+`0d1d3410bec90bd4098a7c72de820543cb4f707c`, SHA-256 pinned in `scripts/prepare-level-packs.mjs`, `OPENJLPT_SHA256`,
+the same files `jlpt-words` reads). `node scripts/build-openjlpt-words.mjs --openjlpt <dir>` builds both from a clone
+kept outside the repository (the clone commands are in `scripts/prepare-level-packs.mjs`); a re-run on the same input
+gives the same bytes and `--check` compares. OpenJLPT lists 7,811 words (N5 674, N4 630, N3 1,659, N2 1,778, N1
+3,070; `data/json/meta.json`), 7,245 of them with examples. Romaji is never read.
+
+- **Word example sentences (OpenJLPT, Tatoeba)** (`ja-sentences-openjlpt`, type `sentences`; bundled): 13,714 of the
+  13,718 example sentences OpenJLPT gives the words (up to two each), found by OpenJLPT through Tatoeba's Japanese word index
+  (the Tanaka Corpus "B lines"). **Sentences and translations: Tatoeba, CC BY 2.0 FR**, written by Tatoeba's
+  contributors; OpenJLPT gives each sentence's Tatoeba id (`tatoeba_id`) but no owner and no translation id, so qinqin
+  credits each sentence as "Tatoeba #<id>" linked to `https://tatoeba.org/sentences/show/<id>`, the page that names
+  its contributor (as OpenJLPT's NOTICE does; the issue's licence ruling). **The choice of sentences and the furigana:
+  OpenJLPT, CC BY-SA 4.0**, so the pack is CC BY-SA 4.0 (`LICENSE`, OpenJLPT's legal code; `LICENSE-TATOEBA` gives the
+  CC BY 2.0 FR URI as its section 4a allows). The kana reading is OpenJLPT's furigana (`{漢字|かな}`) with the notation
+  removed, only where OpenJLPT gives it (present "only when every kanji could be read with confidence") and its base
+  text is the sentence: 10,514 sentences; the others have no reading and qinqin's own furigana applies. Each word group
+  names the JMdict word OpenJLPT means — by its `jmdict_id` (7,797 words), else its form and reading (1) — written as
+  `jlpt-words` writes it, so the import (form and reading) finds it: OpenJLPT's kana あびる is filed under 浴びる. The
+  bundled JMdict (`plugins/data/jmdict`, its SHA-256 in `ATTRIBUTION.md`) is the build's third input. On a full seed,
+  7 groups find no word (OpenJLPT's する verbs and set phrases such as おまちください). 2,820 of the
+  sentences are also in `ja-sentences-tatoeba`; an entry lists such a sentence once (the copy with an owner). The
+  sentences feed the entry page and the sentence, cloze and Read the sentence cards like every sentences pack. Four
+  sentences two teacher agents found wrong or unsuitable in a 30-word sample are left out by id
+  (`scripts/openjlpt-words/skip.tsv`, CC BY 4.0, ids and reasons only, `scripts/openjlpt-words/NOTICE`); no text is
+  changed.
+- **Short meanings (JLPT words, Waller via OpenJLPT)** (`ja-glosses-openjlpt`, type `dictionary`, format
+  `glosses-json`; bundled): OpenJLPT's `meanings` of the 7,811 words — **Jonathan Waller's English glosses (CC BY,
+  credit tanos.co.uk**, his statement is quoted under "Level lists"), most important first, which OpenJLPT cleaned up
+  and in part repaired from JMdict (EDRDG, CC BY-SA 4.0) — read from OpenJLPT (CC BY-SA 4.0), so the pack is **CC BY-SA
+  4.0** (`LICENSE`, OpenJLPT's legal code). Credit: "Short English meanings of JLPT words from Jonathan Waller's JLPT
+  Resources (tanos.co.uk), CC BY, as read from OpenJLPT (https://github.com/evanclan/OpenJLPT), OpenJLPT contributors,
+  CC BY-SA 4.0". Each line is filed under the JMdict word OpenJLPT means, like the sentences, and becomes one sense
+  tagged `short` on it (never a new entry; on a full seed 7,800 lines attach to 7,687 words and 11 find none); the sense display rule shows it first on cards and in the lookup popup with JMdict behind "more", and
+  the entry page keeps every dictionary in full (`docs/contracts/senses/`). Hiding the dictionary in a workspace's
+  settings brings the full popup back. Seeding imports it after the other dictionaries.
+
+Not reviewed by a native speaker for qinqin; OpenJLPT's text is unchanged.
+
+## Character origins (Wiktionary)
+
+How a Han character's shape came about (its kind, components and a short explanation, #230) comes from the
+**"Glyph origin" sections of English Wiktionary** (<https://en.wiktionary.org>), by way of the per-language extracts
+**kaikki.org** (<https://kaikki.org/dictionary/>) publishes, made with **wiktextract**
+(<https://github.com/tatuylonen/wiktextract>). The repository holds the tool, `server/tools/wiktionary` (#202), and
+its pin, `server/tools/wiktionary/pin.json`; the pack is **generated, not yet committed**: it needs the owner to pin
+the extract on a machine that can reach kaikki.org (the plan `docs/superpowers/plans/2026-12-01-202-wiktionary.md`,
+"Local follow-up"). `scripts/check-sources.mjs` ties it to the pin through `GENERATED_PACKS`: absent while the
+Chinese extract is unpinned, present at the extract date once it is pinned.
+
+| Pack | Provides | License | Upstream |
+|---|---|---|---|
+| **Wiktionary character origins** (`han-origins-wiktionary`) | For each Han character with a "Glyph origin" in its Chinese entry: the kind (pictogram, phono-semantic compound, …), the components with their roles and glosses, and the explanation paragraph (`docs/contracts/origins/`) | CC BY-SA 4.0 (Wiktionary's text; the derived data under the same licence) | https://kaikki.org/dictionary/Chinese/ |
+
+- **Licence.** Wiktionary's text is dual-licensed CC BY-SA 4.0 (since June 2023; older text CC BY-SA 3.0, whose section 4(b) allows an adaptation under a later version, so the derived data can be 4.0) and GFDL
+  (<https://en.wiktionary.org/wiki/Wiktionary:Copyrights>); the pack uses CC BY-SA 4.0, ships its legal code as
+  `LICENSE` and is shared under the same licence. wiktextract's code is MIT (its `LICENSE`, read at commit
+  `71325e5` on 2026-12-01; files under its `tests/` are CC BY-SA or GFDL); the tool reuses none of its code.
+  **kaikki.org's own statement about the extracted data was not read** when the tool was written (no network to
+  kaikki.org from the build container): `pin.json` ships a placeholder `licence.statement` that every command
+  refuses until the owner records what kaikki.org's pages and Wiktionary's licensing page state.
+- **Attribution.** Wikimedia's terms of use accept a link to the page, whose history lists its authors. Every origin
+  is shown (entry page and course card, #230) with "Wiktionary" linked to
+  `https://en.wiktionary.org/wiki/<character>#Chinese` and its licence (contract rule); the
+  Sources page shows the manifest notice (Wiktionary, kaikki.org, wiktextract, the extract date, CC BY-SA 4.0, "may
+  contain errors"); `ATTRIBUTION.md` records the extract, its SHA-256, the licence check and the changes. wiktextract's
+  README asks that kaikki.org be linked and the LREC 2022 paper cited in academic work: the notice links both
+  kaikki.org and wiktextract.
+- **Changes.** Only the paragraph holding the glyph origin is kept (wiktextract merges the word's etymology into the
+  same text), cut after its last full sentence within 1,000 bytes; kind and components are read from the templates and
+  the text by a program. No ancient-script images (they are per-file Commons licences, #312).
+- **Other languages.** The same tool converts any kaikki.org extract into a dictionary pack (format `json`) under the
+  git-ignored `plugins/upstream/wiktionary/packs/`, for local use; v0.10.0 bundles none (full dictionaries for new
+  languages are #201, which decides caps per language).
 
 ## Frequency data
 
@@ -1083,6 +1167,27 @@ licence texts are committed at `apps/web/static/OPENCC-JS-LICENSE.TXT` and
 package; a web test keeps them identical) and served by the running app at
 `/OPENCC-JS-LICENSE.TXT` and `/OPENCC-APACHE-2.0.TXT`.
 
+## Offline OCR models (journal photos)
+
+The Docker image's offline photo reading is [Tesseract](https://github.com/tesseract-ocr/tesseract) 5
+(Apache-2.0; it links Leptonica, BSD-2-Clause) with models from
+[tesseract-ocr/tessdata](https://github.com/tesseract-ocr/tessdata) tag 4.1.0, Apache-2.0. None of it is
+committed or compiled into the binary; `--build-arg WITH_OCR=0` leaves all of it out.
+
+- **Alpine packages** `tesseract-ocr` and `tesseract-ocr-data-{eng,chi_sim,chi_tra,jpn}` (Alpine 3.22's APKBUILD
+  builds the models from tessdata 4.1.0; unpinned, like every apk in the image).
+- **`jpn_vert`** (vertical Japanese, #152): Alpine packages no `_vert` model, so `scripts/fetch-tessdata-vert.sh`
+  (the Dockerfile's `tessdata` stage) downloads `jpn_vert.traineddata` (3,039,939 bytes, SHA-256
+  `36879c1aa07634302c9dcb2c1ed4f8fb347c705ad7522dd693ee2e9d68028a79`) and `LICENSE` (SHA-256
+  `cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30`, Apache-2.0) from tessdata commit
+  `4767ea922bcc460e70b87b1d303ebdfed0897da8` (tag 4.1.0) and refuses on any mismatch. The licence is byte-identical to
+  `apps/web/static/TESSERACT-APACHE-2.0.TXT`; the image also keeps it in `/usr/share/licenses/tessdata-jpn_vert/`.
+  Under the owner's 20 MB line for a build argument of its own, so it follows `WITH_OCR`.
+
+The Sources page credits Tesseract (with the models it ships) and Leptonica through the journal feature. The vertical
+test photo `server/internal/journal/testdata/vertical-ja.jpg` is the project's own text (CC BY 4.0) set in Noto Sans
+JP (SIL OFL 1.1, which puts no terms on documents made with the font).
+
 ## Interface font
 
 The interface is set in [Figtree](https://github.com/erikdkennedy/figtree) 2.001
@@ -1161,6 +1266,33 @@ image): [subset-font](https://github.com/papandreou/subset-font) (BSD-3-Clause) 
 licence), [fontverter](https://github.com/papandreou/fontverter) (BSD-3-Clause) with
 [wawoff2](https://github.com/fontello/wawoff2) (MIT; Google's WOFF2 encoder).
 
+## Reading fonts (Latin)
+
+Two faces for reading Latin text (the interface, glosses, translations and romanisations;
+Settings → Appearance → Reading, #234) come as **committed** font packs of type `font`
+under `plugins/data`, so a fresh server seeds them and `qinqin serve` installs one whose id
+has no row yet (an administrator's uninstall stays). Unlike the hanzi packs they are **not
+modified**: each pack carries its authors' own WOFF2 files **byte for byte**, one file per
+slice (the slice's `unicodeRange` is the font's cmap), with no subsetting and no renaming, so
+it distributes the Original Version (OFL-FAQ 2.2) under its own name. Built by
+`node scripts/prepare-font-pack.mjs --source <id> --out plugins/data/<id>` from the pins in
+that script (URL at a commit, SHA-256 and size of each file and of its `OFL.txt`); a test
+checks that the committed slices and `LICENSE` are exactly the pinned files. Each `OFL.txt`
+was read on 2026-12-01: the SIL Open Font License 1.1 text, with the copyright notice quoted
+below (`node scripts/check-sources.mjs`, rule j, checks that it appears here and in the pack's
+attribution).
+
+| Pack | Face | Original | Licence and copyright notice |
+|---|---|---|---|
+| **Atkinson Hyperlegible** (`atkinson-hyperlegible`) | Legible, Latin: Regular, Italic, Bold, Bold Italic (version 1.006, 97,040 bytes) | [googlefonts/atkinson-hyperlegible](https://github.com/googlefonts/atkinson-hyperlegible) `fonts/webfonts/*.woff2` at `1cb311624b2d` (the commit google/fonts `ofl/atkinsonhyperlegible` was built from) | SIL OFL 1.1, no Reserved Font Name; "Copyright 2020 Braille Institute of America, Inc." |
+| **OpenDyslexic** (`opendyslexic`) | Dyslexic, Latin: Regular, Italic, Bold, Bold Italic (versions 0.950–0.990, 437,216 bytes) | [antijingoist/opendyslexic](https://github.com/antijingoist/opendyslexic) `compiled/OpenDyslexic-{Regular,Italic,Bold,BoldItalic}.woff2` at `1824da5c0e41` (main, 2025-08-11; the newest tag, v0.91.12, is from 2019) | SIL OFL 1.1 with the Reserved Font Name "OpenDyslexic" (kept: the files are unmodified); "Copyright (c) 2019-07-29, Abbie Gonzalez (https://abbiecod.es\|support@abbiecod.es), with Reserved Font Name OpenDyslexic. Copyright (c) 12/2012 - 2019" |
+
+The fonts' own name tables say "Copyright 2020 Braille Institute of America, Inc." and
+"Copyright © 2019 by Abbie Gonzalez. All rights reserved." (the latter beside the OFL
+licence entry); the packs keep them unchanged. Without an installed pack the setting falls
+back to a copy of the face on the device, then Verdana (Legible) or Comic Sans MS (Dyslexic),
+then Figtree.
+
 ## Level packs
 
 A levels pack is a directory with a `manifest.json` (`"type": "levels"`, `language`,
@@ -1232,3 +1364,15 @@ Build a pack into the gitignored `plugins/data-images/` (a default seed root whe
 (needs Node 22 or newer and `unzip`; the Docker image does it in its `images` stage, `--build-arg WITH_IMAGES=0`
 skips it, and ships the packs under `/opt/qinqin/images`). `node scripts/build-picture-map.mjs --cache <dir>
 [--report <dir>]` rebuilds the mappings after a new pin or a changed dictionary.
+
+## Common-password list (password policy, #316): optional, not bundled, pending licence confirmation
+
+qinqin ships **no** common-password list. The reviewed candidate is SecLists'
+`Passwords/Common-Credentials/xato-net-10-million-passwords-1000000.txt` at commit
+`9da935688c0f18a57964f436962aab9e106b1855` ([SecLists](https://github.com/danielmiessler/SecLists), **MIT**, Copyright
+(c) 2018 Daniel Miessler), the top million of Mark Burnett's 2015 "ten million passwords" release, whose own terms are
+not confirmed yet; until they are, it is not bundled (unclear-licence data never is). An administrator who accepts
+them builds it with `node scripts/passwords/build-common.mjs --out <file>` (pin and SHA-256 in
+`scripts/passwords/pin.json`; it keeps the lower-cased ASCII entries of at least 10 characters with a letter and a
+digit, 71,816 entries, and writes the licence text beside the file) and sets `QINQIN_COMMON_PASSWORDS_FILE`. The list
+is never shown to anyone: the server only checks a new password against it.

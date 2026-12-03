@@ -44,7 +44,7 @@ collection). Keys in use:
 
 | Key | Shape | Default (absent or malformed) | Owner (web) | Written by |
 | --- | --- | --- | --- | --- |
-| `reader` | object | `reader/display-settings.json` (its own parse rules; not repeated here) | `features/reader/displaySettings.ts` | reader display options |
+| `reader` | object | `reader/display-settings.json` (its own parse rules; not repeated here); `writingModes` per book: `reader/vertical.json` | `features/reader/displaySettings.ts` | reader display options |
 | `hiddenDictionaries` | array of dictionary ids | none hidden; only positive integers count, others are ignored, duplicates collapse; anything but an array hides nothing | `dictionaryVisibility.ts` | the dictionary visibility switches |
 | `audioAutoplay` | boolean | `false` (anything but a boolean) | `audio/settings.ts` | audio settings |
 | `audioDeviceVoice` | boolean | `true` (anything but a boolean) | `audio/settings.ts` | audio settings |
@@ -56,8 +56,11 @@ collection). Keys in use:
 | `interfaceLanguage` | string: a language tag (`i18n/language-tags.json`, not empty) | absent: the account's interface language (`""`, `null`, a malformed tag or any other value reads the same); see `interface-language.json` | `i18n/workspaceLanguage.ts` | Settings > Workspaces > Interface language (`null` clears it) |
 | `masteryMap` | object `{grading, includeOutside, levels}` | each member alone: the language's default grading, `includeOutside` false, every level; see `mastery-map.json` | `stats/mapGrading.ts` | Stats → Characters (a member at a time, by merge patch) |
 | `tones` | object `{showSandhi: boolean, gradeSpoken: boolean}` | `showSandhi` true, `gradeSpoken` false, member by member (anything but a boolean is the default); see `tones.json` | `exercises/toneSettings.ts` | Settings > Study > Tones (a switch at a time, by merge patch; Chinese workspaces) |
+| `dictation` | object `{slow: boolean, freeReplays: integer}` | `slow` false, `freeReplays` 3, member by member (anything but a boolean is false; a finite number is rounded half up and clamped to 0–10, anything else is 3); see `cards/dictation.json` `settings` | `features/flashcards/cards/dictation.ts` | Settings > Study > Dictation (a member at a time, by merge patch) |
 | `conjugation` | object `{families: {<family>: boolean}}` | each family alone: its default of `conjugation/families.json` (polite, polite-past, negative, past, te-form on; the rest off; not a boolean, unknown members ignored); see `conjugation/settings.json` | `exercises/conjugationSettings.ts` | Settings > Study > Conjugation (a family at a time, by merge patch; Japanese workspaces) |
 | `readNext` | object `{target: integer}` | `target` 95; a finite number is rounded half up and clamped to 90–98, anything else is 95; see `readnext/target.json` | `features/reader/readNext/target.ts` | the Read next section of the library (#183, by merge patch) |
+| `readAloud` | object `{rate: number, shadowing: boolean}` | `rate` 0.9, snapped to the nearest of 0.6, 0.75, 0.9, 1, 1.25 (anything but a finite number is 0.9); `shadowing` false (anything but a boolean), member by member; see `reader/read-aloud.json` | `features/reader/readAloud.ts` | the reader's read-aloud bar (#232, a member at a time, by merge patch) |
+| `aiVoice` | object `{enabled: boolean, provider: string, model: string, voice: string, speed: number}` | `enabled` false (anything but `true`; the owner's "off by default"), `provider`/`model`/`voice` `""` (anything but a string; trimmed; over 200 characters reads as `""`), `speed` 1 snapped to the nearest of 0.75, 0.9, 1, 1.25 (ties to the slower; anything but a finite number is 1), member by member; on = enabled with a provider; see `audio/ai-voice.json` | `audio/aiVoice.ts` | Settings > Workspaces > Audio > AI voice (#301, a member at a time, by merge patch) |
 
 Readers ignore keys they do not know, and a writer never removes them: clients change settings only by a
 **merge patch**, never by writing the whole object. A restore remaps `hiddenDictionaries` (`backup/`).
@@ -173,7 +176,7 @@ last write wins; `sync/`).
 - Write (`serializeLayout`): always `version: 1` with the ids as given.
 - Widget ids the web registry knows (`widgets`), in registry order (the core widgets, then each feature's in the
   feature order, #295): `daily-goal`, `weekly-summary`, `flashcards-summary`, `word-states`, `reading-time`,
-  `scripts-progress`, Courses' `course-continue` (#225), then Stats' `activity-heatmap`, `character-map-summary`, `summary-numbers`, `reviews-per-day`.
+  `scripts-progress`, Courses' `course-continue` (#225), then Stats' `activity-heatmap`, `character-map-summary`, `summary-numbers`, `reviews-per-day`, `review-forecast` (#304).
 
 Ruling: Android shares `home-layout` with the web (one per user) and keeps every widget id it does not know
 stored, in place — a per-platform key would be a new row type and the web already keeps unknown ids — cost: a

@@ -18,3 +18,16 @@ func TestExampleRequestLeavesFoldedGlossesOut(t *testing.T) {
 		t.Errorf("glosses %q", r.Glosses)
 	}
 }
+
+// #373: the units a short sense folds are not slang: an AI example request is
+// given the short meaning first, then the dictionary's own.
+func TestExampleRequestKeepsGlossesFoldedBehindAShortSense(t *testing.T) {
+	e := lexicon.Entry{Language: "ja", Kind: "word", Key: "j:1", Forms: []lexicon.Form{{Text: "会う"}}, Senses: []lexicon.Sense{
+		{Glosses: []string{"to encounter", "(slang) to date"}},
+		{Tags: []string{lexicon.TagShort}, Glosses: []string{"to meet"}},
+	}}
+	r := sentences.RequestFor(e, nil, "N5", true)
+	if !slices.Equal(r.Glosses, []string{"to meet", "to encounter"}) {
+		t.Errorf("glosses %q", r.Glosses)
+	}
+}

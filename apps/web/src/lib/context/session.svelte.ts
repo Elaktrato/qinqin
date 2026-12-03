@@ -9,8 +9,11 @@ import type { Auth } from '$lib/auth/auth.svelte';
 import { EventLog } from '$lib/events';
 import { LookupsState } from '../lookups/state';
 import { FeatureSwitches } from '../features/switches.svelte';
+import { Permissions } from '../groups/permissions.svelte';
 import { StudyDays } from '../time/studyDays';
 import { Notices } from '$lib/frame/notices.svelte';
+import { Announcements } from '$lib/announcements/state.svelte';
+import { Warnings } from '$lib/safety/warnings.svelte';
 import type { Connectivity } from '../pwa/offlineState.svelte';
 import { createStudyState, type StudyState } from '$lib/studycore/data';
 import { ReviewOutbox } from '$lib/studycore/events';
@@ -27,6 +30,8 @@ import { keyedData } from '../sync/keyed';
 import { WorkspaceRecovery } from '$lib/workspace/workspaceGone';
 import { Workspaces } from '$lib/workspace/workspaces.svelte';
 import { createPlayer, type Player } from '../audio/player';
+import { AiVoice } from '../audio/aiVoice.svelte';
+import { t } from '../i18n';
 import { clipObjectUrl, readyClipUrl } from '../audio/source';
 import { SessionCaches } from './caches';
 import type { AppDeps } from './deps';
@@ -52,8 +57,14 @@ export class Session {
 
 	/** The one-line notice of the shell. */
 	readonly notices = new Notices();
+	/** The announcements the user sees (#320): the banner and the list. */
+	readonly announcements: Announcements;
+	/** The moderators' warnings to the user (#329), each shown once. */
+	readonly warnings: Warnings;
 	/** The caller's feature switches. */
 	readonly features: FeatureSwitches;
+	/** What the caller's groups allow (#319): pages hide the rest; the server enforces it. */
+	readonly permissions: Permissions;
 	/** Event posting and the short-lived log cache of the widgets. */
 	readonly events: EventLog;
 	/** The learner's zone history and the StudyDay of now. */
@@ -69,6 +80,8 @@ export class Session {
 	/** The caches of server answers (audio, characters, entry bases, schemes, clips, ...). */
 	readonly caches = new SessionCaches();
 	#player: Player | null = null;
+	/** The AI voice of the current workspace (#301): off unless the learner switched it on. */
+	readonly aiVoice: AiVoice;
 	/** The lookup history recorder (#72). */
 	readonly lookups = new LookupsState();
 	/** The saved study setup of each workspace (the keyed row `study-setup`). */
@@ -83,6 +96,10 @@ export class Session {
 		this.#user = user;
 		const { api, local, session, now } = deps;
 		this.features = new FeatureSwitches({ api, alive: () => this.alive });
+		this.announcements = new Announcements({ api, now, alive: () => this.alive, document: deps.document });
+		this.onDispose(() => this.announcements.dispose());
+		this.warnings = new Warnings({ api, alive: () => this.alive });
+		this.permissions = new Permissions({ api, alive: () => this.alive });
 		this.zone = new StudyDays({ local });
 		this.onDispose(() => this.zone.dispose());
 		this.events = new EventLog({
@@ -136,6 +153,11 @@ export class Session {
 			exists: (ws) => !this.workspaces.loaded || this.workspaces.list.some((w) => w.id === ws)
 		});
 		this.eligibility = new EligibilityIndex({ fetch: (ids) => fetchEligibility(api, ids), now });
+		this.aiVoice = new AiVoice({
+			settings: () => this.workspaces.current?.settings,
+			clips: this.caches.clips,
+			notify: (device) => this.notices.show(t(device ? 'common.audio.aiVoiceUnavailableDevice' : 'common.audio.aiVoiceUnavailable'))
+		});
 		if (deps.document !== null) this.onDispose(this.lookups.recorder.attach(deps.document));
 		this.onDispose((reason) => {
 			this.#player?.stop();
@@ -163,7 +185,9 @@ export class Session {
 			undefined,
 			undefined,
 			(url) => clipObjectUrl(this.caches.clips, url),
-			(url) => readyClipUrl(this.caches.clips, url)
+			(url) => readyClipUrl(this.caches.clips, url),
+			undefined,
+			this.aiVoice
 		);
 		return this.#player;
 	}

@@ -1,0 +1,1869 @@
+{
+	"_doc": "GENERATED from server/internal/api/maintenance_routes.go by maintenance_test.go (UPDATE_MAINTENANCE_FIXTURE=1). What every route does while maintenance is on (README.md): read passes; write answers 503 maintenance before the handler runs; allow passes (ending maintenance, signing out, containing a credential, updates, backups, repairs); sign-in passes and a session is given to administrators only (503 maintenance for anyone else). A route missing here fails the server's tests.",
+	"routes": [
+		{
+			"pattern": "DELETE /api/account",
+			"class": "write"
+		},
+		{
+			"pattern": "DELETE /api/account/avatar",
+			"class": "write"
+		},
+		{
+			"pattern": "DELETE /api/account/dictionaries/{id}",
+			"class": "write"
+		},
+		{
+			"pattern": "DELETE /api/account/mfa/totp",
+			"class": "write"
+		},
+		{
+			"pattern": "DELETE /api/account/oidc/links/{id}",
+			"class": "write"
+		},
+		{
+			"pattern": "DELETE /api/account/passkeys/{id}",
+			"class": "write"
+		},
+		{
+			"pattern": "DELETE /api/account/restore/{token}",
+			"class": "write"
+		},
+		{
+			"pattern": "DELETE /api/account/sessions/{id}",
+			"class": "allow"
+		},
+		{
+			"pattern": "DELETE /api/account/tokens",
+			"class": "allow"
+		},
+		{
+			"pattern": "DELETE /api/account/tokens/{id}",
+			"class": "allow"
+		},
+		{
+			"pattern": "DELETE /api/admin/announcements/{id}",
+			"class": "write"
+		},
+		{
+			"pattern": "DELETE /api/admin/dictionaries/{id}",
+			"class": "write"
+		},
+		{
+			"pattern": "DELETE /api/admin/groups/{id}",
+			"class": "write"
+		},
+		{
+			"pattern": "DELETE /api/admin/groups/{id}/members/{userId}",
+			"class": "write"
+		},
+		{
+			"pattern": "DELETE /api/admin/invites/{id}",
+			"class": "write"
+		},
+		{
+			"pattern": "DELETE /api/admin/languages/{code}",
+			"class": "write"
+		},
+		{
+			"pattern": "DELETE /api/admin/oidc/providers/{id}",
+			"class": "write"
+		},
+		{
+			"pattern": "DELETE /api/admin/packs/staged/{token}",
+			"class": "write"
+		},
+		{
+			"pattern": "DELETE /api/admin/packs/{type}/{packId}",
+			"class": "write"
+		},
+		{
+			"pattern": "DELETE /api/admin/schemes/{id}",
+			"class": "write"
+		},
+		{
+			"pattern": "DELETE /api/admin/sentences/{pack}",
+			"class": "write"
+		},
+		{
+			"pattern": "DELETE /api/admin/settings/smtp",
+			"class": "write"
+		},
+		{
+			"pattern": "DELETE /api/admin/shared-decks/{id}",
+			"class": "allow"
+		},
+		{
+			"pattern": "DELETE /api/admin/storage/users/{id}/ai-audio",
+			"class": "write"
+		},
+		{
+			"pattern": "DELETE /api/admin/users/{id}",
+			"class": "write"
+		},
+		{
+			"pattern": "DELETE /api/admin/users/{id}/avatar",
+			"class": "write"
+		},
+		{
+			"pattern": "DELETE /api/admin/users/{id}/reset-link",
+			"class": "write"
+		},
+		{
+			"pattern": "DELETE /api/ai/custom-providers/{id}",
+			"class": "write"
+		},
+		{
+			"pattern": "DELETE /api/ai/keys/{provider}",
+			"class": "write"
+		},
+		{
+			"pattern": "DELETE /api/ai/speech",
+			"class": "write"
+		},
+		{
+			"pattern": "DELETE /api/challenges/{id}",
+			"class": "write"
+		},
+		{
+			"pattern": "DELETE /api/challenges/{id}/me",
+			"class": "write"
+		},
+		{
+			"pattern": "DELETE /api/corrections/{id}",
+			"class": "write"
+		},
+		{
+			"pattern": "DELETE /api/entries/{id}/examples/{draftId}",
+			"class": "write"
+		},
+		{
+			"pattern": "DELETE /api/entries/{id}/sentences/{sentenceId}",
+			"class": "write"
+		},
+		{
+			"pattern": "DELETE /api/events/lookups",
+			"class": "write"
+		},
+		{
+			"pattern": "DELETE /api/friend-requests/{id}",
+			"class": "write"
+		},
+		{
+			"pattern": "DELETE /api/friends/{userId}",
+			"class": "write"
+		},
+		{
+			"pattern": "DELETE /api/friends/{userId}/goal",
+			"class": "write"
+		},
+		{
+			"pattern": "DELETE /api/groups/{id}/announcements/{announcementId}",
+			"class": "write"
+		},
+		{
+			"pattern": "DELETE /api/groups/{id}/assignments/{assignmentId}",
+			"class": "write"
+		},
+		{
+			"pattern": "DELETE /api/groups/{id}/dictionaries/{dictId}",
+			"class": "write"
+		},
+		{
+			"pattern": "DELETE /api/groups/{id}/invites/{inviteId}",
+			"class": "write"
+		},
+		{
+			"pattern": "DELETE /api/groups/{id}/members/{userId}",
+			"class": "write"
+		},
+		{
+			"pattern": "DELETE /api/groups/{id}/shared-books/{bookId}",
+			"class": "write"
+		},
+		{
+			"pattern": "DELETE /api/journal/conversations/{id}",
+			"class": "write"
+		},
+		{
+			"pattern": "DELETE /api/journal/entries/{id}",
+			"class": "write"
+		},
+		{
+			"pattern": "DELETE /api/journal/entries/{id}/share",
+			"class": "write"
+		},
+		{
+			"pattern": "DELETE /api/journal/photos/{id}",
+			"class": "write"
+		},
+		{
+			"pattern": "DELETE /api/journal/shared/{id}/comments/{commentId}",
+			"class": "write"
+		},
+		{
+			"pattern": "DELETE /api/library/books/{id}",
+			"class": "write"
+		},
+		{
+			"pattern": "DELETE /api/library/books/{id}/bookmarks/{bid}",
+			"class": "write"
+		},
+		{
+			"pattern": "DELETE /api/library/books/{id}/highlights/{hid}",
+			"class": "write"
+		},
+		{
+			"pattern": "DELETE /api/library/books/{id}/share",
+			"class": "write"
+		},
+		{
+			"pattern": "DELETE /api/push/subscriptions/{id}",
+			"class": "write"
+		},
+		{
+			"pattern": "DELETE /api/rows/{key}",
+			"class": "write"
+		},
+		{
+			"pattern": "DELETE /api/safety/blocks/{userId}",
+			"class": "write"
+		},
+		{
+			"pattern": "DELETE /api/shared-decks/{id}",
+			"class": "write"
+		},
+		{
+			"pattern": "DELETE /api/shared-decks/{id}/comments/{commentId}",
+			"class": "write"
+		},
+		{
+			"pattern": "DELETE /api/shared-decks/{id}/rating",
+			"class": "write"
+		},
+		{
+			"pattern": "DELETE /api/shared-notes/{id}",
+			"class": "write"
+		},
+		{
+			"pattern": "DELETE /api/themes/own/{id}",
+			"class": "write"
+		},
+		{
+			"pattern": "DELETE /api/translation/exercises/{id}",
+			"class": "write"
+		},
+		{
+			"pattern": "DELETE /api/workspaces/{id}",
+			"class": "write"
+		},
+		{
+			"pattern": "GET /api/account/default-decks",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/account/deletion-preview",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/account/dictionaries",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/account/export/{ticket}",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/account/oidc",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/account/passkeys",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/account/permissions",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/account/restore/safety-export/{ticket}",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/account/restore/{token}",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/account/sessions",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/account/storage",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/account/tokens",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/activity/sharing",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/admin/announcements",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/admin/audit",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/admin/backup/{ticket}",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/admin/corrections",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/admin/corrections/export",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/admin/dashboard",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/admin/defaults",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/admin/dictionaries/scoped",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/admin/groups",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/admin/groups/{id}",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/admin/groups/{id}/defaults",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/admin/groups/{id}/permissions",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/admin/health",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/admin/inactivity",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/admin/invites",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/admin/languages/usage",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/admin/maintenance",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/admin/offsite-backup",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/admin/oidc/providers",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/admin/packs",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/admin/packs/staged/{token}",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/admin/permissions",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/admin/registrations",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/admin/reports",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/admin/settings/auth",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/admin/settings/smtp",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/admin/shared-decks",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/admin/storage",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/admin/storage/files",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/admin/storage/orphans",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/admin/storage/quotas",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/admin/storage/users",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/admin/update",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/admin/update/apply",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/admin/user-overview",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/admin/user-overview/{id}",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/admin/users",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/admin/users/{id}",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/admin/users/{id}/deletion-preview",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/admin/users/{id}/groups",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/ai/providers",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/ai/speech",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/ai/status",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/announcements",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/announcements/public",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/assignments",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/audio-packs",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/audio-packs/{id}/credits",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/audio/clips/{file}",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/audio/entries/{id}",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/auth/me",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/auth/oidc/callback",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/auth/options",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/avatars/{user}/{hash}",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/challenges",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/challenges/{id}",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/characters",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/component-packs",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/components",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/corrections/mine",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/courses",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/courses/{id}",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/dictionaries",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/dictionaries/{id}/media",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/drills/counters",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/entries/{id}",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/entries/{id}/chars",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/entries/{id}/compounds",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/entries/{id}/examples",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/entries/{id}/homophones",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/entries/{id}/origin",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/entries/{id}/shared-notes",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/events",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/export/cards/{ticket}",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/features",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/fonts",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/frequency-packs",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/frequency-packs/{id}/top",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/friends",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/friends/candidates",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/friends/nudges",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/grammar",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/grammar/{pack}/{lesson}",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/groups",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/groups/{id}",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/groups/{id}/activity",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/groups/{id}/activity/preview",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/groups/{id}/announcements",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/groups/{id}/assignments",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/groups/{id}/assignments/progress",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/groups/{id}/corrections",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/groups/{id}/corrections/export",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/groups/{id}/defaults",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/groups/{id}/dictionaries",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/groups/{id}/invites",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/groups/{id}/members",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/groups/{id}/overview",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/groups/{id}/permissions",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/groups/{id}/reports",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/image-packs",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/images/entries/{id}",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/images/reports",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/journal/capabilities",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/journal/conversations",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/journal/conversations/{id}",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/journal/conversations/{id}/followups",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/journal/entries",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/journal/entries/{id}",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/journal/entries/{id}/followups",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/journal/entries/{id}/review",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/journal/entries/{id}/share",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/journal/photos/{id}",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/journal/settings",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/journal/shared",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/journal/shared/notices",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/journal/shared/{id}",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/journal/suggestions",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/journal/watch-out/{pack}/{lesson}",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/languages",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/lemma-packs",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/library/books",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/library/books/{id}",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/library/books/{id}/bookmarks",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/library/books/{id}/chapters/{n}",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/library/books/{id}/highlights",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/library/books/{id}/share",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/library/books/{id}/shared-highlights",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/library/graded",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/library/shared",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/library/sources",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/library/sources/{source}/browse",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/library/sources/{source}/search",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/lookup",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/maintenance",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/me/time-zone",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/origin-packs",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/packages",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/packages/{id}/{revision}",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/push/subscriptions",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/push/vapid-key",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/reminders/plan",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/reminders/unsubscribe",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/rows",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/rows/{key}",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/safety/blocks",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/safety/warnings",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/schemes",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/schemes/{id}/characters",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/schemes/{id}/entries",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/search",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/search/own",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/segment/at",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/sentence-packs",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/shared-decks",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/shared-decks/{id}",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/shared-decks/{id}/comments",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/shared-decks/{id}/file",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/starter-sets",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/starter-sets/{id}",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/stats/activity",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/stroke-packs",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/stroke-shapes",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/sync/pull",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/themes",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/themes/own",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/themes/own/{id}/export",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/translation/exercises",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/translation/exercises/{id}",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/translation/exercises/{id}/followups",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/translation/prompts",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/translation/prompts/ai",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/version",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/workspaces",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /fonts/{file}",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /hanzi/{file}",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /healthz",
+			"class": "read"
+		},
+		{
+			"pattern": "PATCH /api/account/passkeys/{id}",
+			"class": "write"
+		},
+		{
+			"pattern": "PATCH /api/admin/announcements/{id}",
+			"class": "write"
+		},
+		{
+			"pattern": "PATCH /api/admin/groups/{id}",
+			"class": "write"
+		},
+		{
+			"pattern": "PATCH /api/admin/settings/auth",
+			"class": "write"
+		},
+		{
+			"pattern": "PATCH /api/admin/update/settings",
+			"class": "write"
+		},
+		{
+			"pattern": "PATCH /api/admin/users/{id}",
+			"class": "write"
+		},
+		{
+			"pattern": "PATCH /api/ai/custom-providers/{id}",
+			"class": "write"
+		},
+		{
+			"pattern": "PATCH /api/groups/{id}",
+			"class": "write"
+		},
+		{
+			"pattern": "PATCH /api/groups/{id}/announcements/{announcementId}",
+			"class": "write"
+		},
+		{
+			"pattern": "PATCH /api/groups/{id}/assignments/{assignmentId}",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/account/avatar",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/account/default-decks/done",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/account/dictionaries",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/account/email/resend",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/account/email/verify",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/account/export",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/account/mfa/email",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/account/mfa/email/confirm",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/account/mfa/recovery-codes",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/account/mfa/totp/confirm",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/account/mfa/totp/setup",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/account/oidc/{slug}/confirm",
+			"class": "allow"
+		},
+		{
+			"pattern": "POST /api/account/oidc/{slug}/link",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/account/passkeys/confirm/begin",
+			"class": "allow"
+		},
+		{
+			"pattern": "POST /api/account/passkeys/confirm/finish",
+			"class": "allow"
+		},
+		{
+			"pattern": "POST /api/account/passkeys/register/begin",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/account/passkeys/register/finish",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/account/password",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/account/restore",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/account/restore/safety-export",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/account/restore/{token}",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/account/sessions/revoke",
+			"class": "allow"
+		},
+		{
+			"pattern": "POST /api/account/tokens",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/admin/announcements",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/admin/backup",
+			"class": "allow"
+		},
+		{
+			"pattern": "POST /api/admin/corrections/{id}/decision",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/admin/defaults/apply",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/admin/dictionaries",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/admin/groups",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/admin/groups/{id}/defaults/apply",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/admin/health/repair",
+			"class": "allow"
+		},
+		{
+			"pattern": "POST /api/admin/inactivity/preview",
+			"class": "read"
+		},
+		{
+			"pattern": "POST /api/admin/invites",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/admin/languages",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/admin/offsite-backup/key",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/admin/offsite-backup/restore-test",
+			"class": "allow"
+		},
+		{
+			"pattern": "POST /api/admin/offsite-backup/run",
+			"class": "allow"
+		},
+		{
+			"pattern": "POST /api/admin/oidc/providers",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/admin/packs",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/admin/packs/staged/{token}",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/admin/registrations/{id}/approve",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/admin/registrations/{id}/deny",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/admin/reports/{id}/actions",
+			"class": "allow"
+		},
+		{
+			"pattern": "POST /api/admin/settings/smtp/test",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/admin/shared-decks/{id}/approve",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/admin/storage/backups/prune",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/admin/storage/orphans/remove",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/admin/storage/refresh",
+			"class": "allow"
+		},
+		{
+			"pattern": "POST /api/admin/update/apply",
+			"class": "allow"
+		},
+		{
+			"pattern": "POST /api/admin/update/check",
+			"class": "allow"
+		},
+		{
+			"pattern": "POST /api/admin/update/provider/test",
+			"class": "allow"
+		},
+		{
+			"pattern": "POST /api/admin/update/seed",
+			"class": "allow"
+		},
+		{
+			"pattern": "POST /api/admin/users",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/admin/users/bulk",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/admin/users/bulk/preview",
+			"class": "read"
+		},
+		{
+			"pattern": "POST /api/admin/users/{id}/mfa/reset",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/admin/users/{id}/reset-link",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/admin/users/{id}/sessions/revoke",
+			"class": "allow"
+		},
+		{
+			"pattern": "POST /api/ai/custom-providers",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/ai/keys/{provider}/test",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/ai/speech",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/announcements/{id}/dismiss",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/audio/resolve",
+			"class": "read"
+		},
+		{
+			"pattern": "POST /api/auth/email-login/start",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/auth/email-login/verify",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/auth/invite/check",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/auth/login",
+			"class": "sign-in"
+		},
+		{
+			"pattern": "POST /api/auth/login/mfa",
+			"class": "sign-in"
+		},
+		{
+			"pattern": "POST /api/auth/login/mfa/email",
+			"class": "sign-in"
+		},
+		{
+			"pattern": "POST /api/auth/login/mfa/passkey/begin",
+			"class": "sign-in"
+		},
+		{
+			"pattern": "POST /api/auth/login/mfa/passkey/finish",
+			"class": "sign-in"
+		},
+		{
+			"pattern": "POST /api/auth/logout",
+			"class": "allow"
+		},
+		{
+			"pattern": "POST /api/auth/oidc/complete",
+			"class": "sign-in"
+		},
+		{
+			"pattern": "POST /api/auth/oidc/{slug}/start",
+			"class": "sign-in"
+		},
+		{
+			"pattern": "POST /api/auth/passkey/begin",
+			"class": "sign-in"
+		},
+		{
+			"pattern": "POST /api/auth/passkey/finish",
+			"class": "sign-in"
+		},
+		{
+			"pattern": "POST /api/auth/register",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/auth/reset",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/auth/reset-request",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/auth/reset/check",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/challenges/{id}/seen",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/csp-report",
+			"class": "allow"
+		},
+		{
+			"pattern": "POST /api/drills/conjugation/words",
+			"class": "read"
+		},
+		{
+			"pattern": "POST /api/drills/measure-words/words",
+			"class": "read"
+		},
+		{
+			"pattern": "POST /api/entries/bases",
+			"class": "read"
+		},
+		{
+			"pattern": "POST /api/entries/frequency-ranks",
+			"class": "read"
+		},
+		{
+			"pattern": "POST /api/entries/{id}/corrections",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/entries/{id}/examples",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/entries/{id}/examples/{draftId}/keep",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/entries/{id}/sentences",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/entries/{id}/sentences/{sentenceId}/translation/ai",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/entries/{id}/shared-notes",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/events/batch",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/export/cards",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/friend-requests",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/friend-requests/{id}/accept",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/friends/nudges/{id}/seen",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/friends/{userId}/nudges",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/groups/join",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/groups/join/check",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/groups/{id}/accept",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/groups/{id}/announcements",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/groups/{id}/assignments",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/groups/{id}/challenges",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/groups/{id}/corrections/{correctionId}/decision",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/groups/{id}/defaults/apply",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/groups/{id}/dictionaries",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/groups/{id}/invites",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/groups/{id}/leave",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/groups/{id}/members",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/groups/{id}/reports/{reportId}/actions",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/images/reports",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/journal/conversations",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/journal/conversations/{id}/followups/ask",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/journal/conversations/{id}/save",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/journal/conversations/{id}/turn",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/journal/entries/{id}/followups/ask",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/journal/photos",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/journal/review",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/journal/shared/notices/seen",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/journal/shared/{id}/comments",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/journal/shared/{id}/corrections",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/journal/suggestions",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/journal/transcribe",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/library/books/{id}/bookmarks",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/library/books/{id}/highlights",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/library/import",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/library/read-next",
+			"class": "read"
+		},
+		{
+			"pattern": "POST /api/library/shared/{id}/open",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/library/sources/{source}/import",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/library/upload",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/push/subscriptions",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/reminders/test",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/reminders/unsubscribe",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/safety/blocks",
+			"class": "allow"
+		},
+		{
+			"pattern": "POST /api/safety/reports",
+			"class": "allow"
+		},
+		{
+			"pattern": "POST /api/safety/warnings/{id}/seen",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/segment",
+			"class": "read"
+		},
+		{
+			"pattern": "POST /api/shared-decks",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/shared-decks/file",
+			"class": "read"
+		},
+		{
+			"pattern": "POST /api/shared-decks/{id}/comments",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/shared-decks/{id}/import",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/study/eligibility",
+			"class": "read"
+		},
+		{
+			"pattern": "POST /api/sync/push",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/themes/own/import",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/translation/exercises",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/translation/exercises/{id}/followups/ask",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/translation/prompts/ai",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/workspaces",
+			"class": "write"
+		},
+		{
+			"pattern": "PUT /api/account/email",
+			"class": "write"
+		},
+		{
+			"pattern": "PUT /api/activity/sharing",
+			"class": "write"
+		},
+		{
+			"pattern": "PUT /api/admin/defaults",
+			"class": "write"
+		},
+		{
+			"pattern": "PUT /api/admin/groups/{id}/defaults",
+			"class": "write"
+		},
+		{
+			"pattern": "PUT /api/admin/groups/{id}/members/{userId}",
+			"class": "write"
+		},
+		{
+			"pattern": "PUT /api/admin/groups/{id}/permissions",
+			"class": "write"
+		},
+		{
+			"pattern": "PUT /api/admin/inactivity",
+			"class": "write"
+		},
+		{
+			"pattern": "PUT /api/admin/maintenance",
+			"class": "allow"
+		},
+		{
+			"pattern": "PUT /api/admin/offsite-backup",
+			"class": "write"
+		},
+		{
+			"pattern": "PUT /api/admin/oidc/providers/{id}",
+			"class": "write"
+		},
+		{
+			"pattern": "PUT /api/admin/permissions",
+			"class": "write"
+		},
+		{
+			"pattern": "PUT /api/admin/settings/smtp",
+			"class": "write"
+		},
+		{
+			"pattern": "PUT /api/admin/shared-decks/settings",
+			"class": "write"
+		},
+		{
+			"pattern": "PUT /api/admin/storage/quotas/groups/{id}",
+			"class": "write"
+		},
+		{
+			"pattern": "PUT /api/admin/storage/quotas/server",
+			"class": "write"
+		},
+		{
+			"pattern": "PUT /api/admin/storage/quotas/users/{id}",
+			"class": "write"
+		},
+		{
+			"pattern": "PUT /api/admin/users/{id}/inactivity-exempt",
+			"class": "write"
+		},
+		{
+			"pattern": "PUT /api/ai/active",
+			"class": "write"
+		},
+		{
+			"pattern": "PUT /api/ai/keys/{provider}",
+			"class": "write"
+		},
+		{
+			"pattern": "PUT /api/challenges/{id}/me",
+			"class": "write"
+		},
+		{
+			"pattern": "PUT /api/entries/{id}",
+			"class": "write"
+		},
+		{
+			"pattern": "PUT /api/entries/{id}/sentences/{sentenceId}/translation",
+			"class": "write"
+		},
+		{
+			"pattern": "PUT /api/features/{id}",
+			"class": "write"
+		},
+		{
+			"pattern": "PUT /api/friends/sharing",
+			"class": "write"
+		},
+		{
+			"pattern": "PUT /api/friends/{userId}/goal",
+			"class": "write"
+		},
+		{
+			"pattern": "PUT /api/friends/{userId}/mute",
+			"class": "write"
+		},
+		{
+			"pattern": "PUT /api/groups/{id}/activity/reaction",
+			"class": "write"
+		},
+		{
+			"pattern": "PUT /api/groups/{id}/assignments/{assignmentId}/done",
+			"class": "write"
+		},
+		{
+			"pattern": "PUT /api/groups/{id}/challenge-settings",
+			"class": "write"
+		},
+		{
+			"pattern": "PUT /api/groups/{id}/defaults",
+			"class": "write"
+		},
+		{
+			"pattern": "PUT /api/groups/{id}/permissions",
+			"class": "write"
+		},
+		{
+			"pattern": "PUT /api/journal/conversations/{id}/followups/marks",
+			"class": "write"
+		},
+		{
+			"pattern": "PUT /api/journal/entries/{id}",
+			"class": "write"
+		},
+		{
+			"pattern": "PUT /api/journal/entries/{id}/followups/marks",
+			"class": "write"
+		},
+		{
+			"pattern": "PUT /api/journal/entries/{id}/share",
+			"class": "write"
+		},
+		{
+			"pattern": "PUT /api/journal/photos/{id}/keepalive",
+			"class": "write"
+		},
+		{
+			"pattern": "PUT /api/journal/settings",
+			"class": "write"
+		},
+		{
+			"pattern": "PUT /api/journal/shared/{id}/corrections/{commentId}",
+			"class": "write"
+		},
+		{
+			"pattern": "PUT /api/library/books/{id}/bookmarks/{bid}",
+			"class": "write"
+		},
+		{
+			"pattern": "PUT /api/library/books/{id}/highlights/{hid}",
+			"class": "write"
+		},
+		{
+			"pattern": "PUT /api/library/books/{id}/position",
+			"class": "write"
+		},
+		{
+			"pattern": "PUT /api/library/books/{id}/share",
+			"class": "write"
+		},
+		{
+			"pattern": "PUT /api/library/books/{id}/shared-highlights",
+			"class": "write"
+		},
+		{
+			"pattern": "PUT /api/me/interface-language",
+			"class": "write"
+		},
+		{
+			"pattern": "PUT /api/me/time-zone",
+			"class": "write"
+		},
+		{
+			"pattern": "PUT /api/reminders/facts",
+			"class": "write"
+		},
+		{
+			"pattern": "PUT /api/rows/{key}",
+			"class": "write"
+		},
+		{
+			"pattern": "PUT /api/shared-decks/{id}/comments/{commentId}",
+			"class": "write"
+		},
+		{
+			"pattern": "PUT /api/shared-decks/{id}/rating",
+			"class": "write"
+		},
+		{
+			"pattern": "PUT /api/shared-notes/{id}",
+			"class": "write"
+		},
+		{
+			"pattern": "PUT /api/shared-notes/{id}/vote",
+			"class": "write"
+		},
+		{
+			"pattern": "PUT /api/themes/own/{id}",
+			"class": "write"
+		},
+		{
+			"pattern": "PUT /api/translation/exercises/{id}/followups/marks",
+			"class": "write"
+		},
+		{
+			"pattern": "PUT /api/workspaces/{id}",
+			"class": "write"
+		}
+	]
+}

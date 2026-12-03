@@ -7,6 +7,9 @@
 // others count for it. Stored data is never rewritten.
 
 import { cardKey } from './reviewParse';
+import { laterReset } from './reset';
+import { mergeTags } from './tags';
+import { strongerMark } from './leech';
 import { CARD_KINDS, type ReviewEvent, type StudyCard, type StudyCardKind } from './types';
 
 /**
@@ -47,8 +50,8 @@ export function keyOf(card: StudyCard): string {
  * mergeInto returns the survivor enriched by its duplicates: it stays in
  * every deck any of them was in (a card added to a deck on another device
  * must not vanish from that deck), and a missing written snapshot or
- * sentence is taken from the oldest duplicate that has one. The
- * survivor's own fields always win.
+ * sentence is taken from the oldest duplicate that has one, and so is a
+ * suspension. The survivor's own fields always win.
  */
 function mergeInto(survivor: StudyCard, others: readonly StudyCard[]): StudyCard {
 	const merged: StudyCard = { ...survivor, deckIds: [...survivor.deckIds] };
@@ -69,6 +72,17 @@ function mergeInto(survivor: StudyCard, others: readonly StudyCard[]): StudyCard
 			const union = cleanSkipKinds([...(merged.skipKinds ?? []), ...other.skipKinds]);
 			if (union.length > 0) merged.skipKinds = union;
 		}
+		// A suspended duplicate suspends the card (#302, study/suspend.json).
+		if (merged.suspended === undefined && other.suspended !== undefined) {
+			merged.suspended = { ...other.suspended };
+		}
+		// Tags join; the latest reset wins (#305, study/card-browser.json).
+		if (other.tags !== undefined) merged.tags = mergeTags(merged.tags ?? [], other.tags);
+		const reset = laterReset(merged.reset, other.reset);
+		if (reset !== undefined) merged.reset = reset;
+		// The leech mark with more lapses wins (#66, study/leeches.json).
+		const leech = strongerMark(merged.leech, other.leech);
+		if (leech !== undefined) merged.leech = leech;
 	}
 	return merged;
 }

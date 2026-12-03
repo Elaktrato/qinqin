@@ -78,3 +78,17 @@ export async function withRecovery(fn, { counter, recover, enabled = true, since
 		return done(await fn(), true);
 	}
 }
+
+/**
+ * pickTarget: the DevTools page target to attach to after a relaunch. `prefixes` are in order of preference (the page
+ * that was in use, then the other start page: the first-run screen or the server); the first prefix with a page wins.
+ * Returns the target or null.
+ */
+export function pickTarget(targets, prefixes) {
+	const pages = (targets ?? []).filter((t) => t?.type === 'page' && typeof t.url === 'string');
+	for (const prefix of prefixes) {
+		const hit = pages.find((t) => t.url.startsWith(prefix));
+		if (hit) return hit;
+	}
+	return null;
+}

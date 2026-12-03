@@ -1,0 +1,34 @@
+{
+ "version": 1,
+ "rule": "group-permissions/resolve",
+ "note": "How one permission resolves for one user (#319). groups: the user's ACTIVE memberships (pending ones are left out by the server before this rule); each has the server admin's value (inherit | allow | deny) and narrowed (a group admin's narrowing: true makes the group's value deny). A group's value is deny when narrowed, else the server admin's value. Then: a server admin is always granted (reason serverAdmin); any group deny -> not granted (denied); else any group allow -> granted (group); else the server default (default). A user in no group gets the server default. Go: server/internal/permissions/resolve_test.go; web: apps/web/src/lib/permissions/resolve.test.ts.",
+ "cases": [
+  {"name": "no group, default on", "serverAdmin": false, "default": true, "groups": [], "expect": {"allowed": true, "reason": "default"}},
+  {"name": "no group, default off", "serverAdmin": false, "default": false, "groups": [], "expect": {"allowed": false, "reason": "default"}},
+  {"name": "one group inherits the default on", "serverAdmin": false, "default": true, "groups": [{"value": "inherit", "narrowed": false}], "expect": {"allowed": true, "reason": "default"}},
+  {"name": "one group inherits the default off", "serverAdmin": false, "default": false, "groups": [{"value": "inherit", "narrowed": false}], "expect": {"allowed": false, "reason": "default"}},
+  {"name": "a group allows what the default turns off", "serverAdmin": false, "default": false, "groups": [{"value": "allow", "narrowed": false}], "expect": {"allowed": true, "reason": "group"}},
+  {"name": "a group denies what the default allows", "serverAdmin": false, "default": true, "groups": [{"value": "deny", "narrowed": false}], "expect": {"allowed": false, "reason": "denied"}},
+  {"name": "any group allows: one allows, one inherits a default off", "serverAdmin": false, "default": false, "groups": [{"value": "inherit", "narrowed": false}, {"value": "allow", "narrowed": false}], "expect": {"allowed": true, "reason": "group"}},
+  {"name": "a deny beats an allow in another group", "serverAdmin": false, "default": true, "groups": [{"value": "allow", "narrowed": false}, {"value": "deny", "narrowed": false}], "expect": {"allowed": false, "reason": "denied"}},
+  {"name": "a deny beats an allow whatever the join order", "serverAdmin": false, "default": false, "groups": [{"value": "deny", "narrowed": false}, {"value": "allow", "narrowed": false}], "expect": {"allowed": false, "reason": "denied"}},
+  {"name": "a group admin narrows an allow to deny", "serverAdmin": false, "default": false, "groups": [{"value": "allow", "narrowed": true}], "expect": {"allowed": false, "reason": "denied"}},
+  {"name": "a group admin narrows the inherited default", "serverAdmin": false, "default": true, "groups": [{"value": "inherit", "narrowed": true}], "expect": {"allowed": false, "reason": "denied"}},
+  {"name": "a narrowing beats another group's allow", "serverAdmin": false, "default": true, "groups": [{"value": "allow", "narrowed": false}, {"value": "inherit", "narrowed": true}], "expect": {"allowed": false, "reason": "denied"}},
+  {"name": "narrowing a deny keeps it a deny", "serverAdmin": false, "default": true, "groups": [{"value": "deny", "narrowed": true}], "expect": {"allowed": false, "reason": "denied"}},
+  {"name": "two groups inherit: the default decides", "serverAdmin": false, "default": true, "groups": [{"value": "inherit", "narrowed": false}, {"value": "inherit", "narrowed": false}], "expect": {"allowed": true, "reason": "default"}},
+  {"name": "a server admin is granted despite a deny", "serverAdmin": true, "default": false, "groups": [{"value": "deny", "narrowed": true}], "expect": {"allowed": true, "reason": "serverAdmin"}},
+  {"name": "a server admin in no group, default off", "serverAdmin": true, "default": false, "groups": [], "expect": {"allowed": true, "reason": "serverAdmin"}}
+ ],
+ "groupValue": {
+  "note": "What a group gives its members for one key, as the group admin's view shows it: the server admin's value resolved against the default (inherit -> the default), then the narrowing. given: what the server admin gives; effective: after the narrowing.",
+  "cases": [
+   {"value": "inherit", "default": true, "narrowed": false, "given": true, "effective": true},
+   {"value": "inherit", "default": false, "narrowed": false, "given": false, "effective": false},
+   {"value": "allow", "default": false, "narrowed": false, "given": true, "effective": true},
+   {"value": "allow", "default": false, "narrowed": true, "given": true, "effective": false},
+   {"value": "deny", "default": true, "narrowed": false, "given": false, "effective": false},
+   {"value": "inherit", "default": true, "narrowed": true, "given": true, "effective": false}
+  ]
+ }
+}

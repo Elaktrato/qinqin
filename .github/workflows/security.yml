@@ -1,0 +1,157 @@
+name: security
+
+# What qinqin is built from, checked (#327). On every pull request and push to main or develop, daily (new
+# advisories appear without a commit) and by hand:
+# - go: the module downloads match go.sum (go mod verify); govulncheck fails on any vulnerability with a call path
+#   from qinqin's code; the licences of every Go dependency against the project's rule.
+# - npm (web and add-on, Android shell, font tools): install from the lockfile without install scripts, check the
+#   registry signatures and provenance (npm audit signatures), fail on high and critical advisories, check licences.
+# - gradle-wrapper: the committed gradle-wrapper.jar is an official Gradle release.
+# - image: the Docker image, built without the data downloads (WITH_AUDIO/IMAGES/KANJIVG=0: data, not software),
+#   scanned by Trivy (owner decision); HIGH and CRITICAL with a fix available fail.
+# Accepted findings live in .github/vulnerability-exceptions.json, each with a reason and a review date; past it the
+# check fails until someone looks again. Policy: docs/superpowers/plans/2026-12-01-327-supply-chain.md.
+# Pull requests get the read-only token and no secrets; nothing here writes anywhere.
+
+on:
+  pull_request:
+    branches: [main, develop]
+  push:
+    branches: [main, develop]
+  schedule:
+    - cron: "29 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: security-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  go:
+    name: go (govulncheck, licences)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    env:
+      # go.mod's toolchain line (the patched standard library) wins over the go line setup-go reads.
+      GOTOOLCHAIN: auto
+      GOVULNCHECK_VERSION: v1.10.0
+      GO_LICENSES_VERSION: v2.0.1
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 26
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: server/go.mod
+          cache-dependency-path: server/go.sum
+      - name: Verify the module downloads against go.sum
+        working-directory: server
+        run: |
+          go version
+          go mod download
+          go mod verify
+      # Installed by version through the Go module proxy, checked against the checksum database.
+      - name: govulncheck
+        working-directory: server
+        run: |
+          go install "golang.org/x/vuln/cmd/govulncheck@${GOVULNCHECK_VERSION}"
+          "$(go env GOPATH)/bin/govulncheck" -format json ./... > "$RUNNER_TEMP/govulncheck.json"
+          node ../scripts/vuln-gate.mjs go "$RUNNER_TEMP/govulncheck.json"
+      - name: Dependency licences
+        working-directory: server
+        run: |
+          go install "github.com/google/go-licenses/v2@${GO_LICENSES_VERSION}"
+          "$(go env GOPATH)/bin/go-licenses" report ./... > "$RUNNER_TEMP/go-licenses.csv"
+          node ../scripts/check-licences.mjs go "$RUNNER_TEMP/go-licenses.csv" qinqin
+
+  npm:
+    name: npm (${{ matrix.dir }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        # apps/web's lockfile also builds the browser add-on (apps/extension has no dependencies of its own).
+        dir: [apps/web, apps/android, scripts/fonts]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 26
+      - name: Install from the lockfile, no install scripts
+        working-directory: ${{ matrix.dir }}
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Registry signatures and provenance
+        working-directory: ${{ matrix.dir }}
+        run: npm audit signatures
+      # npm audit exits non-zero on findings; the gate reads the report (and fails on a report that is not one).
+      - name: Known vulnerabilities
+        working-directory: ${{ matrix.dir }}
+        env:
+          DIR: ${{ matrix.dir }}
+        run: |
+          npm audit --json > "$RUNNER_TEMP/npm-audit.json" || true
+          node "$GITHUB_WORKSPACE/scripts/vuln-gate.mjs" npm "$DIR" "$RUNNER_TEMP/npm-audit.json"
+      - name: Dependency licences
+        env:
+          DIR: ${{ matrix.dir }}
+        run: node scripts/check-licences.mjs npm "$DIR/package-lock.json"
+
+  gradle-wrapper:
+    name: gradle-wrapper
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: gradle/actions/wrapper-validation@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+
+  image:
+    name: image (Trivy)
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 26
+      - name: Build the image (software only)
+        run: >-
+          docker build
+          --build-arg WITH_AUDIO=0 --build-arg WITH_IMAGES=0 --build-arg WITH_KANJIVG=0
+          -t qinqin:scan .
+      - name: Trivy's ignore file from the exceptions
+        run: node scripts/vuln-gate.mjs trivyignore image .trivyignore.yaml
+      # trivy-action's tags were force-pushed to malicious commits in March 2026: the action is pinned by commit
+      # (a release made after the incident) and Trivy itself by version.
+      - name: Scan the image
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          version: v0.70.0
+          scan-type: image
+          image-ref: qinqin:scan
+          scanners: vuln
+          severity: HIGH,CRITICAL
+          ignore-unfixed: true
+          exit-code: "1"
+          format: table
+          trivyignores: .trivyignore.yaml

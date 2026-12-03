@@ -15,6 +15,7 @@ import (
 	"unicode"
 
 	"qinqin/internal/ai"
+	"qinqin/internal/permissions"
 )
 
 const maxAIKeyBody = 4 << 10
@@ -69,6 +70,7 @@ var aiMessages = map[string]string{
 	"no_selection":      "Choose which provider to use in Settings → AI.",
 	"unknown_provider":  "That provider does not exist.",
 	"provider_disabled": "This provider is turned off by the server.",
+	"no_speech":         "This provider has no AI voices. Choose OpenAI or Google Gemini.",
 	"endpoint_blocked":  "That address is not allowed.",
 	"forbidden":         "Only an admin can do that.",
 	"invalid_endpoint":  "That endpoint is not valid.",
@@ -80,8 +82,12 @@ func writeAIError(w http.ResponseWriter, err error) {
 	var ae *apiError
 	var rl *ai.RateLimitedError
 	var busy *ai.BusyError
+	var pd *errPermissionDenied
 	code, msg := "", ""
 	switch {
+	case errors.As(err, &pd):
+		writePermissionDenied(w, pd.key) // #319
+		return
 	case errors.As(err, &ae):
 		code, msg = ae.code, ae.msg
 	case errors.Is(err, ai.ErrNoKey):
@@ -97,7 +103,7 @@ func writeAIError(w http.ResponseWriter, err error) {
 	}
 	status := http.StatusUnprocessableEntity
 	switch code {
-	case "no_key", "ai_disabled", "key_undecryptable", "in_flight", "no_selection", "no_vision", "provider_disabled":
+	case "no_key", "ai_disabled", "key_undecryptable", "in_flight", "no_selection", "no_vision", "no_speech", "provider_disabled":
 		status = http.StatusConflict
 	case "unknown_provider":
 		status = http.StatusNotFound
@@ -107,12 +113,15 @@ func writeAIError(w http.ResponseWriter, err error) {
 		status = http.StatusRequestEntityTooLarge
 	case "rate_limited":
 		status = http.StatusTooManyRequests
-		wait := time.Minute
+		wait, limit := time.Minute, ai.HourlyLimit
 		if errors.As(err, &rl) {
 			wait = rl.RetryAfter
+			if rl.Limit > 0 {
+				limit = rl.Limit
+			}
 		}
 		w.Header().Set("Retry-After", strconv.Itoa(secondsCeil(wait)))
-		msg = fmt.Sprintf("You have used %d AI calls this hour. Try again in %d minutes.", ai.HourlyLimit, max(1, int(math.Ceil(wait.Minutes()))))
+		msg = fmt.Sprintf("You have used %d AI calls this hour. Try again in %d minutes.", limit, max(1, int(math.Ceil(wait.Minutes()))))
 	case "busy":
 		status = http.StatusServiceUnavailable
 		wait := 30 * time.Second
@@ -151,12 +160,30 @@ func (s *server) handleAIStatus(w http.ResponseWriter, r *http.Request) {
 	if u == nil {
 		return
 	}
-	st, err := s.ai.Status(r.Context(), u.ID)
+	st, err := s.aiStatus(r.Context(), u.ID)
 	if err != nil {
 		writeInternal(w, r)
 		return
 	}
 	writeJSON(w, http.StatusOK, st)
+}
+
+// aiStatus is the caller's AI status. #319: without aiOwnKey nothing AI is
+// available, whatever is stored (reason permission_denied), so every page
+// that reads the status hides its AI controls.
+func (s *server) aiStatus(ctx context.Context, userID int64) (ai.Status, error) {
+	st, err := s.ai.Status(ctx, userID)
+	if err != nil {
+		return st, err
+	}
+	d, err := permissions.AllowedUser(ctx, s.db, userID, permissions.AIOwnKey)
+	if err != nil {
+		return st, err
+	}
+	if !d.Allowed {
+		st.Available, st.Reason = false, "permission_denied"
+	}
+	return st, nil
 }
 
 // providerOut is a provider as the API lists it. Built-in base URLs are never
@@ -389,7 +416,7 @@ func (s *server) handleSetActiveAI(w http.ResponseWriter, r *http.Request) {
 }
 
 func (s *server) writeAIStatus(w http.ResponseWriter, r *http.Request, userID int64) {
-	st, err := s.ai.Status(r.Context(), userID)
+	st, err := s.aiStatus(r.Context(), userID)
 	if err != nil {
 		writeInternal(w, r)
 		return

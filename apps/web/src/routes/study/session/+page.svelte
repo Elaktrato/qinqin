@@ -14,13 +14,29 @@
 	import { activate, canSound, headwordClips } from '$lib/audio/button';
 	import { withShownWritten } from '$lib/features/flashcards/cards/cardView';
 	import { readAudioSettings } from '$lib/audio/settings';
-	import { autoplayDue, cardAudio, isPlayKey, preloadClips } from '$lib/audio/cue';
+	import { autoplayDue, cardAudio, preloadClips } from '$lib/audio/cue';
+	import { useShortcutScope } from '$lib/shortcuts/store.svelte';
+	import { suspendedNote } from '$lib/features/flashcards/session/suspendNote';
+	import { ariaKeys, keyLabel } from '$lib/shortcuts/labels';
+	import { SHORTCUTS } from '$lib/shortcuts/registry';
 	import { getSchemeEntries, getSchemes } from '$lib/api/schemes';
 	import type { Entry, EntryBase, SegmentMatch, Sentence } from '$lib/api/types';
 	import ClozeCard from '$lib/features/flashcards/cards/ClozeCard.svelte';
 	import ReverseCard from '$lib/features/flashcards/cards/ReverseCard.svelte';
 	import SentenceCard from '$lib/features/flashcards/cards/SentenceCard.svelte';
 	import ReadCard from '$lib/features/flashcards/cards/ReadCard.svelte';
+	import ListeningCard from '$lib/features/flashcards/cards/ListeningCard.svelte';
+	import DictationCard from '$lib/features/flashcards/cards/DictationCard.svelte';
+	import { DICTATION_SLOW, dictationHintEntry, readDictationSettings } from '$lib/features/flashcards/cards/dictation';
+	import {
+		listeningAudio,
+		listeningSound,
+		voiceReady,
+		type ListeningSound,
+		type NoSound
+	} from '$lib/features/flashcards/cards/listening';
+	import { getHomophones, type Homophone } from '$lib/api/homophones';
+	import type { CardAudio } from '$lib/audio/cue';
 	import { readSentenceOf } from '$lib/features/flashcards/cards/readSentence';
 	import { scheduleIndex } from '$lib/features/flashcards/decks/deckStats';
 	import { EMPTY_KNOWN_INDEX, knownIndex, type KnownIndex } from '$lib/studycore/known';
@@ -33,6 +49,7 @@
 		clozeDistractorPool,
 		deckSessionPlan,
 		dropItem,
+		fromCard,
 		isEligible,
 		levelSessionItems,
 		rememberDrop,
@@ -46,10 +63,13 @@
 	} from '$lib/features/flashcards/session/cardFlow';
 	import {
 		backFrom,
+		dropUpcoming,
 		pushStep,
 		regradeAction,
 		regradeQueue,
 		replaceSessionReview,
+		suspendInQueue,
+		unsuspendInQueue,
 		type GradedStep
 	} from '$lib/features/flashcards/session/regrade';
 	import { companionEntryIds } from '$lib/features/flashcards/session/eligibility.svelte';
@@ -78,9 +98,16 @@ import type { Run } from '$lib/studycore/vacation';
 	import { buildLevelPlan, type LevelUnit } from '$lib/features/flashcards/session/levelQueue';
 	import { MAX_RESHOWS, applyGrade, progressOf, removeAt } from '$lib/features/flashcards/session/requeue';
 	import { SESSION_CONFIG_KEY, loadConfig } from '$lib/features/flashcards/session/session';
+	import { focusRequestOf, practiceRequestOf, recordsPractice } from '$lib/features/flashcards/session/practiceSession';
+	import { planPractice } from '$lib/features/flashcards/session/practicePlan';
+	import { planFocus } from '$lib/features/flashcards/session/focusPlan';
 	import { safeFrom } from '$lib/routing/here';
 	import { companionNote, plansOffline, sessionStartError, showCompanionNote } from '$lib/features/flashcards/session/sessionStart';
-	import { addCard } from '$lib/features/flashcards/commands/cards';
+	import { addCard, restoreCards, suspendCards, unsuspendCards } from '$lib/features/flashcards/commands/cards';
+	import { catchUpLeeches, markLeeches } from '$lib/features/flashcards/commands/leeches';
+	import { LEECHES_QUERY, leechAtAnswer, leechNote as leechNoteText, sessionCopy, withMarks } from '$lib/features/flashcards/session/leechStep';
+	import { DEFAULT_LEECH_POLICY, type LeechPolicy } from '$lib/studycore/leech';
+	import { flashcardsHref } from '$lib/features/flashcards/route';
 	import { loadStudyData, withStudy } from '$lib/studycore/data';
 	import { activeWeights } from '$lib/studycore/readModel';
 	import { getFrequencyPacks } from '$lib/api/frequency';
@@ -91,6 +118,8 @@ import type { Run } from '$lib/studycore/vacation';
 	import { mixFlowQueue } from '$lib/features/flashcards/session/sessionMix';
 	import {
 		CARD_KINDS,
+		type AnswerEvent,
+		type PracticeEvent,
 		type ReviewEvent,
 		type ReviewGrade,
 		type ReviewMeta,
@@ -138,7 +167,24 @@ import type { Run } from '$lib/studycore/vacation';
 	const session = useSession();
 	const app = useApp();
 
-	const GRADE_KEYS: Record<string, ReviewGrade> = { '1': 1, '2': 2, '3': 3, '4': 4 };
+	// The session's keys come from the shortcut registry (#306): the learner's own keys, else the defaults.
+	const shortcuts = useShortcutScope('study');
+	useShortcutScope('study.flip', shortcuts);
+	useShortcutScope('study.grade', shortcuts);
+	const GRADES: readonly ReviewGrade[] = [1, 2, 3, 4];
+	/** gradeOfKey: the grade a key press gives (study.grade.1–4), or undefined. */
+	function gradeOfKey(event: KeyboardEvent): ReviewGrade | undefined {
+		return GRADES.find((grade) => shortcuts.matches(`study.grade.${grade}`, event));
+	}
+	// The key line describes the default keys; with the learner's own keys it points to the overlay.
+	const STUDY_SCOPES = new Set(['study', 'study.flip', 'study.grade', 'study.tone', 'study.tiles', 'choice']);
+	const ownKeys = $derived(
+		SHORTCUTS.some((s) => STUDY_SCOPES.has(s.scope) && !s.fixed && shortcuts.keysOf(s.id).join(' ') !== s.keys.join(' '))
+	);
+	const ownKeysLine = $derived.by(() => {
+		const help = shortcuts.keysOf('global.help');
+		return help.length > 0 ? t('study.session.keysCustom', { key: keyLabel(help[0]).text }) : t('study.session.keysCustomNoHelp');
+	});
 	const GRADE_NAMES: Record<ReviewGrade, string> = {
 		1: t('study.grade.again'),
 		2: t('study.grade.hard'),
@@ -210,11 +256,16 @@ import type { Run } from '$lib/studycore/vacation';
 		void pictureTick;
 		return visualAids.pictures && (session.caches.pictures.peek(id) ?? null) !== null;
 	};
+	// A dictation card (#229) offers no reading hint for a word whose written form is a reading: it would be the answer.
+	const hintEntryOf = (current: { item: FlowItem; entry: Entry }) => {
+		const entry = hintsForEntry(current.entry, { hasPicture: hasPicture(current.entry.id), romanisation: romanisation.prefs });
+		return current.item.kind === 'dictation' ? dictationHintEntry(entry) : entry;
+	};
 	const hintPlanOf = (current: { item: FlowItem; entry: Entry }) =>
 		resolveHints({
 			cardKind: current.item.kind,
 			settings: hintSettings,
-			entry: hintsForEntry(current.entry, { hasPicture: hasPicture(current.entry.id), romanisation: romanisation.prefs }),
+			entry: hintEntryOf(current),
 			forced: starterOf(current)?.forced
 		});
 	$effect(() => {
@@ -230,7 +281,9 @@ import type { Run } from '$lib/studycore/vacation';
 		tone: t('study.cardType.tone'),
 		reverse: t('study.cardType.reverse'),
 		cloze: t('study.cardType.cloze'),
-		read: t('study.cardType.read')
+		read: t('study.cardType.read'),
+		listening: t('study.cardType.listening'),
+		dictation: t('study.cardType.dictation')
 	};
 
 	const STUDY_KINDS: readonly StudyCardKind[] = CARD_KINDS;
@@ -249,7 +302,9 @@ import type { Run } from '$lib/studycore/vacation';
 		tone: t('study.session.keys.tone'),
 		reverse: t('study.session.keys.reverse'),
 		cloze: t('study.session.keys.cloze'),
-		read: t('study.session.keys.read')
+		read: t('study.session.keys.read'),
+		listening: t('study.session.keys.listening'),
+		dictation: t('study.session.keys.dictation')
 	};
 
 	// The SPA has no SSR, so the tab's setup is readable during init.
@@ -259,6 +314,21 @@ import type { Run } from '$lib/studycore/vacation';
 	// per tab (sessionSeedOf), never a new one per load.
 	const sessionSeed = sessionSeedOf(config);
 	const kinds: StudyCardKind[] = CARD_KINDS.filter((kind) => config.cardTypes.includes(kind));
+	// A practice session (#303, docs/contracts/study/practice.json): review ahead or cram. Its answers are
+	// `practice` events that no scheduler reads, unless review ahead counts as real reviews; it plans stored
+	// cards only (no companions), applies no limits and buries nothing.
+	const practiceMode = config.practice ?? null;
+	const recordsAsPractice = practiceMode !== null && recordsPractice(practiceMode);
+	// A focus session (#76) is planned like one but records ordinary reviews.
+	const focusMode = practiceMode?.type === 'focus';
+	const practiceLabel =
+		practiceMode === null
+			? null
+			: practiceMode.type === 'focus'
+				? t('study.focus.tag')
+				: practiceMode.type === 'ahead'
+					? t('study.practice.ahead')
+					: t('study.practice.cram');
 	// The order of card types (#132): the same seed, so a reload keeps the mix.
 	// Deck sessions show a new word's Recognise card before its other types;
 	// a character level gates writing itself.
@@ -288,6 +358,10 @@ import type { Run } from '$lib/studycore/vacation';
 			choices: string[];
 			accepted: Set<string>;
 		};
+		/** Listening (#135): the word's sound, what the front can play, and why it cannot. */
+		listening?: { audio: CardAudio; sound: ListeningSound; noSound: NoSound | null };
+		/** Dictation (#229): the same sound as a listening card. */
+		dictation?: { audio: CardAudio; sound: ListeningSound; noSound: NoSound | null };
 	}
 
 	/**
@@ -392,6 +466,9 @@ import type { Run } from '$lib/studycore/vacation';
 	let drillAnswers = $state.raw<readonly DrillAnswer[]>([]);
 	// And its course steps (#225).
 	let courseSteps = $state.raw<readonly CourseStep[]>([]);
+	// And its practice answers (#303), and this session's: EXP and the streak count them, no schedule reads them.
+	let practiceAnswers = $state.raw<readonly PracticeEvent[]>([]);
+	let sessionPractice = $state.raw<PracticeEvent[]>([]);
 	// Back (#131): the graded showings of this session (newest last) and the
 	// one shown again, if any (an index into `steps`; null: the current card).
 	let steps = $state.raw<GradedStep<Resolved>[]>([]);
@@ -401,6 +478,12 @@ import type { Run } from '$lib/studycore/vacation';
 	let reshown = $state(0);
 	// Said once a graded answer buried related cards; cleared by the next grade.
 	let buryNote = $state('');
+	// The learner's leech policy (#66), read with the session's data; the line said
+	// when an answer made a card a leech (cleared by the next grade), and how
+	// many cards became leeches in this session (the summary).
+	let leechPolicy = $state.raw<LeechPolicy>(DEFAULT_LEECH_POLICY);
+	let leechNote = $state('');
+	let newLeeches = $state(0);
 	// Segmenter results per sentence id for this session (cloze blanks).
 	let segmentCache = new Map<number, Promise<SegmentMatch[]>>();
 	let entries = $state.raw<Record<number, Entry>>({});
@@ -440,6 +523,10 @@ import type { Run } from '$lib/studycore/vacation';
 	// The card being shown and how far the learner got with it. `done`
 	// unlocks the grade buttons; `suggested` is preselected on them.
 	let reverseCard = $state<ReverseCard | null>(null);
+	let listeningCard = $state<ListeningCard | null>(null);
+	let dictationCard = $state<DictationCard | null>(null);
+	// The listening cards' homophones (#135), by entry id; absent = not asked or unavailable.
+	let homophones = $state.raw<Record<string, Homophone[]>>({});
 	let resolved = $state.raw<Resolved | null>(null);
 	let done = $state(false);
 	let suggested = $state<ReviewGrade | null>(null);
@@ -516,16 +603,23 @@ import type { Run } from '$lib/studycore/vacation';
 	const showGrammar = $derived(sessionReady && grammarPending && (queue.length === 0 || (complete && viewing === null)));
 	const allGrammarRuns = $derived([...grammarRuns, ...sessionGrammarRuns]);
 
-	const historyXp = $derived(xpFromReviews(reviews, studyDay.dayOf, grammarRuns, drillAnswers, courseSteps));
-	const totalXp = $derived(xpFromReviews([...reviews, ...sessionReviews], studyDay.dayOf, allGrammarRuns, drillAnswers, courseSteps));
+	const historyXp = $derived(xpFromReviews(reviews, studyDay.dayOf, grammarRuns, drillAnswers, courseSteps, practiceAnswers));
+	const allPractice = $derived([...practiceAnswers, ...sessionPractice]);
+	const totalXp = $derived(
+		xpFromReviews([...reviews, ...sessionReviews], studyDay.dayOf, allGrammarRuns, drillAnswers, courseSteps, allPractice)
+	);
 	const sessionXp = $derived(totalXp - historyXp);
 	const progress = $derived(levelProgress(totalXp));
-	const streak = $derived(dailyStreak([...reviews, ...sessionReviews], Date.now(), studyDay, sessionVacation, allGrammarRuns, drillAnswers, courseSteps));
+	const streak = $derived(
+		dailyStreak([...reviews, ...sessionReviews], Date.now(), studyDay, sessionVacation, allGrammarRuns, drillAnswers, courseSteps, allPractice)
+	);
 	// Per-kind XP of this session and the grammar runs' EXP; whatever they do not explain is the daily bonus.
 	const kindXp = $derived(xpByKind(sessionReviews));
 	const grammarXp = $derived(sessionGrammarRuns.length * LESSON_RUN_XP);
+	// A practice answer's EXP (#303) has no daily bonus, so this is all of it.
+	const practiceXp = $derived(xpFromReviews([], studyDay.dayOf, [], [], [], sessionPractice));
 	const dailyBonusXp = $derived(
-		sessionXp - grammarXp - Object.values(kindXp).reduce((sum, value) => sum + value, 0)
+		sessionXp - grammarXp - practiceXp - Object.values(kindXp).reduce((sum, value) => sum + value, 0)
 	);
 
 	function grammarFinished(runs: GrammarRun[]): void {
@@ -578,11 +672,16 @@ import type { Run } from '$lib/studycore/vacation';
 		grammarRuns = [];
 		drillAnswers = [];
 		courseSteps = [];
+		practiceAnswers = [];
+		sessionPractice = [];
 		steps = [];
 		backAt = null;
 		index = 0;
 		reshown = 0;
 		buryNote = '';
+		leechNote = '';
+		newLeeches = 0;
+		leechPolicy = DEFAULT_LEECH_POLICY;
 		orderNote = '';
 		segmentCache = new Map();
 		entries = {};
@@ -630,11 +729,26 @@ import type { Run } from '$lib/studycore/vacation';
 				await session.eligibility.ensure(companionEntryIds(data.cards));
 				if (seq !== requestSeq) return;
 			}
+			// Leeches (#66): the rule acts on every card it is due on before the queue is
+			// planned (answers given offline, a lowered threshold), so a suspended leech is
+			// not planned. A failure waits for the next start.
+			leechPolicy = data.leechPolicy ?? DEFAULT_LEECH_POLICY;
+			if (!offlineSession) {
+				try {
+					const at = new Date().toISOString();
+					const marked = await catchUpLeeches(session.study, workspaceId, data, { at });
+					if (seq !== requestSeq) return;
+					if (marked.length > 0) data.cards = withMarks(data.cards, marked, leechPolicy, at);
+				} catch {
+					// Retried at the next start or when the card browser opens.
+				}
+			}
 			const history = data.reviews;
 			reviews = history;
 			grammarRuns = data.grammarRuns;
 			drillAnswers = data.drillAnswers ?? [];
 			courseSteps = data.courseSteps ?? [];
+			practiceAnswers = data.practice ?? [];
 			weights = activeWeights(data);
 			const loaded = contextForData(session.zone, data, workspaceId);
 			sessionClock = loaded.clock;
@@ -647,7 +761,7 @@ import type { Run } from '$lib/studycore/vacation';
 			const now = new Date();
 			// The order of new cards (#75): ranks or level keys only for entries
 			// that can be new; offline or on failure the order added, with a note.
-			const order = await sessionNewKey(
+			const order = practiceMode !== null ? { key: null, note: undefined } : await sessionNewKey(
 				{
 					mode: config.mode,
 					order: sessionNewOrder(config),
@@ -671,7 +785,37 @@ import type { Run } from '$lib/studycore/vacation';
 			if (seq !== requestSeq) return;
 			orderNote = order.note ?? '';
 			const keyOf = order.key;
-			if (config.mode === 'levels') {
+			const practiceRequest = practiceRequestOf(config, levelRequest.entries.map((entry) => entry.id));
+			const focusRequest = focusRequestOf(config);
+			if (focusRequest !== null) {
+				// A focus session (#76): the weakest characters' cards or the leeches, from every deck, shuffled with
+				// the seed; answered as ordinary reviews.
+				queue = planFocus({
+					request: focusRequest,
+					cards: data.cards,
+					scheduleOf: (cardId) => schedules.get(cardId) ?? null,
+					reviews: history,
+					now,
+					day: loaded.day,
+					seed: sessionSeed
+				}).map(fromCard);
+				reserve = [];
+				backfillLeft = 0;
+			} else if (practiceRequest !== null) {
+				// Review ahead or cram (#303): stored cards only, in the planner's order (cram shuffled with the seed).
+				queue = planPractice({
+					request: practiceRequest,
+					cards: data.cards,
+					scheduleOf: (cardId) => schedules.get(cardId) ?? null,
+					reviews: history,
+					practice: data.practice ?? [],
+					now,
+					day: loaded.day,
+					seed: sessionSeed
+				}).map(fromCard);
+				reserve = [];
+				backfillLeft = 0;
+			} else if (config.mode === 'levels') {
 				// Character levels study recognition and writing; word levels vocab
 				// only. Companions are deck-only. A dropped virtual item (no stroke
 				// data) is replaced from the reserve, as in a deck session.
@@ -799,6 +943,21 @@ import type { Run } from '$lib/studycore/vacation';
 				return isEligible('tone', entry, { language, hasSentence: false }) ? base : null;
 			case 'reverse':
 				return isEligible('reverse', entry, { language, hasSentence: false }) ? base : null;
+			case 'listening': {
+				if (!isEligible('listening', entry, { language, hasSentence: false })) return null;
+				const listening = await resolveListening(item, entry);
+				// A planned card that cannot make a sound on this device is never created (#135); a stored one says why.
+				if (listening.sound === 'none' && item.virtual) return null;
+				fetchHomophones(item.entryId);
+				return { ...base, listening };
+			}
+			case 'dictation': {
+				if (!isEligible('dictation', entry, { language, hasSentence: false })) return null;
+				const dictation = await resolveListening(item, entry);
+				// As listening (#135): a planned card that cannot make a sound here is never created; a stored one says why.
+				if (dictation.sound === 'none' && item.virtual) return null;
+				return { ...base, dictation };
+			}
 			case 'read': {
 				// Exactly its own sentence (#184); one that is gone or blank drops the card.
 				const own = readSentenceOf(item.card ?? {}, entry.sentences);
@@ -810,6 +969,43 @@ import type { Run } from '$lib/studycore/vacation';
 			default:
 				return null;
 		}
+	}
+
+	/**
+	 * resolveListening finds a listening card's sound (#135): a headword clip of the installed packs (online only:
+	 * recordings are not kept offline), else the AI voice when it is on and online (#301), else the device voice when
+	 * the setting is on and the device has one.
+	 */
+	async function resolveListening(item: FlowItem, entry: Entry): Promise<NonNullable<Resolved['listening']>> {
+		const online = app.offline.online;
+		let res: AudioResolution | undefined = online ? audioMap[String(item.entryId)] : undefined;
+		if (res === undefined && online && app.auth.token) {
+			res = (await resolveAudio(session.caches.audio, [item.entryId]))[String(item.entryId)];
+		}
+		// The AI voice (#301) only online: offline it would only delay the device voice.
+		const audio = listeningAudio(entry, res, audioSettings, item.card?.reading, session.aiVoice.on && online);
+		const voice = audio.clips.length === 0 && audio.deviceVoice ? await voiceReady(audio.lang) : false;
+		const sound = listeningSound(audio, voice);
+		return { audio, sound, noSound: sound === 'none' ? { offline: !online, voiceOff: !audioSettings.deviceVoice } : null };
+	}
+
+	/** fetchHomophones asks once per entry for the words that sound the same; a failure only means none are shown. */
+	function fetchHomophones(entryId: number): void {
+		const key = String(entryId);
+		if (key in homophones || !app.auth.token || !app.offline.online) return;
+		void getHomophones(entryId).then(
+			(words) => (homophones = { ...homophones, [key]: words }),
+			() => undefined
+		);
+	}
+
+	/** skipListening leaves a stored listening or dictation card without a sound for later: nothing is recorded, it stays due. */
+	async function skipListening(item: FlowItem): Promise<void> {
+		session.player.stop();
+		dropIneligible(item, null);
+		gradedMessage = t('flashcards.listening.skipped');
+		await tick();
+		faceHeading?.focus();
 	}
 
 	/** segmentOf caches one sentence's segmenter matches for the session. */
@@ -932,22 +1128,56 @@ import type { Run } from '$lib/studycore/vacation';
 		});
 	}
 
-	// Vocab, tone and reverse cards pronounce their word (reverse only after the reveal).
+	// Vocab, tone and reverse cards pronounce their word (reverse only after the reveal); a listening card's front
+	// is its word's sound (#135), and so is a dictation card's (#229).
 	function hasWordAudio(item: FlowItem): boolean {
-		return item.kind === 'vocab' || item.kind === 'tone' || item.kind === 'reverse';
+		return item.kind === 'vocab' || item.kind === 'tone' || item.kind === 'reverse' || hearsFirst(item);
+	}
+
+	/** A card whose front is its word's sound: listening (#135) and dictation (#229). */
+	function hearsFirst(item: FlowItem): boolean {
+		return item.kind === 'listening' || item.kind === 'dictation';
 	}
 
 	const audioSettings = $derived(readAudioSettings(session.workspaces.current?.settings));
+	const dictationSettings = $derived(readDictationSettings(session.workspaces.current?.settings));
 	const currentAudio = $derived(
-		shownCard !== null && hasWordAudio(shownCard.item)
-			? cardAudio(shownCard.entry, audioMap[String(shownCard.item.entryId)], audioSettings)
-			: null
+		shownCard !== null && hearsFirst(shownCard.item)
+			? (shownCard.listening ?? shownCard.dictation) !== undefined && (shownCard.listening ?? shownCard.dictation)?.sound !== 'none'
+				? ((shownCard.listening ?? shownCard.dictation)?.audio ?? null)
+				: null
+			: shownCard !== null && hasWordAudio(shownCard.item)
+				? cardAudio(shownCard.entry, audioMap[String(shownCard.item.entryId)], audioSettings, session.aiVoice.on && app.offline.online)
+				: null
 	);
+	let listenedFor: string | null = null;
+
+	// A listening card plays its word once on its own when it appears (#135): the front is the sound. So does a
+	// dictation card (#229), at its setting's speed; that first play is not a replay.
+	$effect(() => {
+		const current = resolved;
+		if (current === null || !hearsFirst(current.item) || done || viewing !== null) return;
+		const key = `${index}:${current.item.cardId}`;
+		if (listenedFor === key) return;
+		listenedFor = key;
+		const heard = current.listening ?? current.dictation;
+		if (heard?.sound === undefined || heard.sound === 'none') return;
+		untrack(() => {
+			if (current.item.kind === 'dictation') {
+				playCurrent(dictationSettings.slow ? DICTATION_SLOW : undefined);
+				dictationCard?.markPlayed();
+				return;
+			}
+			playCurrent();
+			listeningCard?.markPlayed();
+		});
+	});
 	let autoplayedFor: string | null = null;
 
-	function playCurrent(): void {
+	/** playCurrent plays the card's word; `rate` 0.75 is a dictation card's slow playback (#229). */
+	function playCurrent(rate?: number): void {
 		if (!canSound(currentAudio) || currentAudio === null) return;
-		void activate(session.player, currentAudio, currentAudio.lang).catch(() => {});
+		void activate(session.player, currentAudio, currentAudio.lang, rate === 1 ? undefined : rate).catch(() => {});
 	}
 
 	// Autoplay: once per card, right after the reveal, only when the workspace
@@ -1030,7 +1260,7 @@ import type { Run } from '$lib/studycore/vacation';
 	 * A re-show is practice (never recorded): no interval.
 	 */
 	const intervals = $derived.by((): Record<ReviewGrade, number> | null => {
-		if (!done || resolved === null || finishedAt === null || resolved.item.reshow !== undefined) return null;
+		if (!done || resolved === null || finishedAt === null || resolved.item.reshow !== undefined || recordsAsPractice) return null;
 		const item = resolved.item;
 		return nextIntervals(
 			item.virtual ? null : item.cardId,
@@ -1047,7 +1277,7 @@ import type { Run } from '$lib/studycore/vacation';
 	 * A practice step (a re-show) has none.
 	 */
 	const backIntervals = $derived.by((): Record<ReviewGrade, number> | null => {
-		if (viewing === null || viewing.review === null) return null;
+		if (viewing === null || viewing.review === null || recordsAsPractice) return null;
 		const own = viewing.review.id;
 		return nextIntervals(
 			viewing.item.cardId,
@@ -1088,7 +1318,7 @@ import type { Run } from '$lib/studycore/vacation';
 		const workspaceId = sessionWorkspaceId;
 		if (at === null || grading || workspaceId === null) return;
 		const step = steps[at];
-		if (step === undefined) return;
+		if (step === undefined || step.suspended === true) return;
 		const action = regradeAction(step, value);
 		if (action === 'none') {
 			await leaveBack();
@@ -1103,13 +1333,20 @@ import type { Run } from '$lib/studycore/vacation';
 				if (sessionWorkspaceId !== workspaceId) return;
 				// Not kept (its workspace was deleted): the notice said so.
 				if (next === null) return;
-				sessionReviews = replaceSessionReview(sessionReviews, review.id, next);
+				// A practice answer is replaced by a practice answer (#303).
+				if (next.type === 'practice') sessionPractice = replaceSessionReview(sessionPractice, review.id, next);
+				else sessionReviews = replaceSessionReview(sessionReviews, review.id, next);
 				review = next;
 			}
 			queue = regradeQueue(queue, index, step, value);
 			steps = steps.map((other, i) => (i === at ? { ...other, grade: value, review } : other));
-			gradedMessage =
-				shownIntervals === null
+			// A changed grade undoes the leech this answer made, or (now Again) asks the rule (#66).
+			if (step.leech !== undefined && value !== 1) await undoLeech(at, workspaceId);
+			else if (step.leech === undefined && value === 1 && review?.type === 'review') await leechAfterAnswer(at, workspaceId, index + 1);
+			if (sessionWorkspaceId !== workspaceId) return;
+			gradedMessage = recordsAsPractice
+				? t('study.session.practiceRegraded', { grade: GRADE_NAMES[value] })
+				: shownIntervals === null
 					? t('study.session.regrade.changedPractice', { grade: GRADE_NAMES[value] })
 					: t('study.session.regrade.changed', { grade: GRADE_NAMES[value], when: longInterval(shownIntervals[value]) });
 			backAt = null;
@@ -1119,6 +1356,151 @@ import type { Run } from '$lib/studycore/vacation';
 		} finally {
 			grading = false;
 		}
+	}
+
+	/**
+	 * leechAfterAnswer asks the leech rule about the card of step `at`, whose
+	 * Again was just recorded (#66, docs/contracts/study/leeches.json). Due and
+	 * online, the card's rows are written (tag, mark, with suspend a leech
+	 * suspension; its showings from `frontier` on leave the queue) and the step keeps the
+	 * rows as they were for Back. Offline only the line is said: the next online
+	 * start writes it. A failed write is silent: the next start retries.
+	 */
+	async function leechAfterAnswer(at: number, workspaceId: number, frontier: number): Promise<void> {
+		const step = steps[at];
+		if (step === undefined) return;
+		const cardId = step.item.cardId;
+		const card = cards.find((c) => c.id === cardId);
+		const verdict = leechAtAnswer(leechPolicy, card, [...reviews, ...sessionReviews]);
+		if (!verdict.due || card === undefined) return;
+		const policy = leechPolicy;
+		const when = new Date().toISOString();
+		if (offlineSession) {
+			cards = cards.map((c) => (c.id === cardId ? sessionCopy(policy, c, verdict.lapses, when, true) : c));
+			leechNote = leechNoteText(verdict.lapses, 'offline');
+			return;
+		}
+		try {
+			const before = await markLeeches(session.study, workspaceId, [{ cardId, lapses: verdict.lapses }], policy, { at: when });
+			if (sessionWorkspaceId !== workspaceId) return;
+			const suspends = policy.action === 'suspend' && card.suspended === undefined;
+			cards = cards.map((c) => (c.id === cardId ? sessionCopy(policy, c, verdict.lapses, when, false) : c));
+			if (suspends) queue = dropUpcoming(queue, frontier, cardId);
+			steps = steps.map((other, i) => (i === at ? { ...other, leech: { before, card } } : other));
+			newLeeches += 1;
+			leechNote = leechNoteText(verdict.lapses, suspends ? 'suspended' : 'tagged');
+		} catch {
+			// The next session start (or the card browser) writes it.
+		}
+	}
+
+	/** undoLeech writes the rows of step `at` back as they were before its answer made the card a leech. */
+	async function undoLeech(at: number, workspaceId: number): Promise<void> {
+		const step = steps[at];
+		const made = step?.leech;
+		if (step === undefined || made === undefined) return;
+		try {
+			await restoreCards(session.study, workspaceId, made.before, { onlyLive: true });
+			if (sessionWorkspaceId !== workspaceId) return;
+			cards = cards.map((c) => (c.id === made.card.id ? made.card : c));
+			steps = steps.map((other, i) => {
+				if (i !== at) return other;
+				const { leech: _gone, ...rest } = other;
+				void _gone;
+				return rest;
+			});
+			newLeeches = Math.max(0, newLeeches - 1);
+			leechNote = '';
+		} catch {
+			// The card stays a leech; the learner can untag it in the card browser.
+		}
+	}
+
+	/**
+	 * canSuspend: the card on screen is a stored card (a virtual item has no
+	 * row to mark until its first grade) and nothing else is running (#302).
+	 */
+	const canSuspend = $derived(
+		viewing === null && !complete && !grading && resolved !== null && resolved.item.virtual !== true && !offlineSession
+	);
+
+	/**
+	 * suspendCurrent suspends the card on screen (#302, key S): its row gains
+	 * extra.suspended, it and its pending re-shows leave the queue and the
+	 * next card shows. Back reaches the step, where Unsuspend undoes it.
+	 */
+	async function suspendCurrent(): Promise<void> {
+		const current = resolved;
+		const workspaceId = sessionWorkspaceId;
+		if (!canSuspend || current === null || workspaceId === null) return;
+		const item = current.item;
+		gradeError = '';
+		grading = true;
+		try {
+			await suspendCards(session.study, workspaceId, [item.cardId]);
+			if (sessionWorkspaceId !== workspaceId) return;
+			steps = pushStep(steps, {
+				pos: index,
+				item,
+				grade: null,
+				suspended: true,
+				suggested: null,
+				finishedAt: finishedAt ?? Date.now(),
+				review: null,
+				tier: current.tier,
+				shown: current
+			});
+			cards = cards.map((card) => (card.id === item.cardId ? { ...card, suspended: { at: new Date().toISOString(), reason: 'manual' } } : card));
+			if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+			buryNote = '';
+			leechNote = '';
+			queue = suspendInQueue(queue, index);
+			gradedMessage = suspendedNote(shortcuts.keysOf('study.back'));
+			ensureEntry(queue[index]);
+			await tick();
+			faceHeading?.focus();
+		} catch (err) {
+			if (sessionWorkspaceId === workspaceId) gradeError = errorText(err, t('study.session.suspendFailed'));
+		} finally {
+			grading = false;
+		}
+	}
+
+	/** unsuspendStep undoes a suspend shown by Back: the card comes again after the current one. */
+	async function unsuspendStep(): Promise<void> {
+		const at = backAt;
+		const workspaceId = sessionWorkspaceId;
+		if (at === null || grading || workspaceId === null) return;
+		const step = steps[at];
+		if (step === undefined || step.suspended !== true) return;
+		gradeError = '';
+		grading = true;
+		try {
+			await unsuspendCards(session.study, workspaceId, [step.item.cardId]);
+			if (sessionWorkspaceId !== workspaceId) return;
+			cards = cards.map((card) => {
+				if (card.id !== step.item.cardId) return card;
+				const { suspended: _gone, ...rest } = card;
+				void _gone;
+				return rest;
+			});
+			queue = unsuspendInQueue(queue, index, step.item);
+			steps = steps.filter((_, i) => i !== at);
+			gradedMessage = t('study.session.unsuspendedNote');
+			backAt = null;
+			ensureEntry(queue[index]);
+			await tick();
+			faceHeading?.focus();
+		} catch (err) {
+			if (sessionWorkspaceId === workspaceId) gradeError = errorText(err, t('study.session.unsuspendFailed'));
+		} finally {
+			grading = false;
+		}
+	}
+
+	/** withSuspendKey adds "S suspends" while the card on screen can be suspended. */
+	function withSuspendKey(keys: string): string {
+		return canSuspend ? t('study.session.keysSuspend', { keys }) : keys;
 	}
 
 	/** The card's first deck (General for general) and its level ("JLPT kanji N5"), each a tag on the face (#286). */
@@ -1180,6 +1562,11 @@ import type { Run } from '$lib/studycore/vacation';
 			reverseCard.finish();
 			return;
 		}
+		// A dictation card (#229) likewise checks what was typed and counts its replays.
+		if (resolved.item.kind === 'dictation' && dictationCard !== null) {
+			dictationCard.finish();
+			return;
+		}
 		void onCardDone({ suggested: null, meta: {} });
 	}
 
@@ -1234,7 +1621,11 @@ import type { Run } from '$lib/studycore/vacation';
 						currentWorkspaceId: session.workspaces.current?.id ?? null,
 						entry: current.entry,
 						addCard: withStudy(session.study, addCard),
-						recordReview: (...args) => session.outbox.recordReview(...args)
+						recordReview:
+							practiceMode !== null && practiceMode.type !== 'focus' && recordsAsPractice
+								? (ws, cardId, grade, mode, meta) =>
+										session.outbox.recordPractice(ws, cardId, grade, mode ?? item.kind, practiceMode.type, meta)
+								: (...args) => session.outbox.recordReview(...args)
 					})
 			});
 			if (!step.ok) {
@@ -1245,7 +1636,7 @@ import type { Run } from '$lib/studycore/vacation';
 			buzzOnGrade(session.workspaces.current?.settings, value);
 
 			const result = step.recorded;
-			let recorded: ReviewEvent | null = null;
+			let recorded: AnswerEvent | null = null;
 			if (result === null) {
 				// A re-show is practice: no review event, so FSRS, XP, streak and
 				// the log count the card once.
@@ -1259,10 +1650,15 @@ import type { Run } from '$lib/studycore/vacation';
 				// that was not kept (its workspace is gone) has no id to name: its
 				// step changes the session only, like practice.
 				recorded = result.review ?? null;
-				sessionReviews = [
-					...sessionReviews,
-					recorded ?? sessionReview(result.card, value, workspaceId, item.kind, meta)
-				];
+				if (recordsAsPractice) {
+					// A practice answer (#303): EXP and the streak only; a lost one (its workspace is gone) counts nowhere.
+					if (recorded?.type === 'practice') sessionPractice = [...sessionPractice, recorded];
+				} else {
+					sessionReviews = [
+						...sessionReviews,
+						recorded?.type === 'review' ? recorded : sessionReview(result.card, value, workspaceId, item.kind, meta)
+					];
+				}
 			}
 			const gradedItem =
 				result === null ? item : { ...item, cardId: result.card.id, virtual: false, card: result.card };
@@ -1276,16 +1672,18 @@ import type { Run } from '$lib/studycore/vacation';
 				tier: current.tier,
 				shown: { ...current, item: gradedItem }
 			});
-			gradedMessage =
-				shownIntervals === null
+			gradedMessage = recordsAsPractice
+				? t('study.session.practiceGraded', { grade: GRADE_NAMES[value] })
+				: shownIntervals === null
 					? t('study.session.gradedPractice', { grade: GRADE_NAMES[value] })
 					: t('study.session.graded', { grade: GRADE_NAMES[value], when: longInterval(shownIntervals[value]) });
 			// The grade bar goes with the card; the next card's heading takes the
 			// focus (below), so Space/Enter keep reaching the window.
 			if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
 			buryNote = '';
-			if (result !== null) {
-				// The answer may bury the word's other cards until tomorrow.
+			leechNote = '';
+			if (result !== null && !recordsAsPractice) {
+				// The answer may bury the word's other cards until tomorrow (a practice answer buries nothing, #303).
 				const next = buryAfterAnswer({ queue: step.queue, reserve, backfillLeft }, index, {
 					kind: item.kind,
 					entryId: item.entryId,
@@ -1301,6 +1699,11 @@ import type { Run } from '$lib/studycore/vacation';
 				queue = step.queue;
 			}
 			index = step.index;
+			// Leeches (#66): an Again recorded as a review may make the card a leech now.
+			if (value === 1 && recorded?.type === 'review') {
+				await leechAfterAnswer(steps.length - 1, workspaceId, index);
+				if (sessionWorkspaceId !== workspaceId) return;
+			}
 			ensureEntry(queue[index]);
 			// Screen readers hear the new card; keyboard users keep Space/Enter.
 			await tick();
@@ -1336,24 +1739,30 @@ import type { Run } from '$lib/studycore/vacation';
 	 * tones), then 1–4 grade. The runner never handles a key before then.
 	 */
 	function onKeydown(event: KeyboardEvent): void {
+		// The registry refuses held, handled, composing and Ctrl/Meta presses (lib/shortcuts).
 		if (event.defaultPrevented || event.repeat) return;
-		if (event.metaKey || event.ctrlKey || event.altKey) return;
 		// Back (#131): Z steps back, Escape returns; never into a field or a card's input.
 		if (!blocksGradeKeys(event.target)) {
-			if ((event.key === 'z' || event.key === 'Z') && steps.length > 0 && !grading) {
+			if (shortcuts.matches('study.back', event) && steps.length > 0 && !grading) {
 				event.preventDefault();
 				void goBack();
 				return;
 			}
-			if (event.key === 'Escape' && viewing !== null) {
+			if (shortcuts.matches('study.leave', event) && viewing !== null) {
 				event.preventDefault();
 				void leaveBack();
 				return;
 			}
+			// Suspend (#302): S (study.suspend), before or after the answer.
+			if (shortcuts.matches('study.suspend', event) && canSuspend) {
+				event.preventDefault();
+				void suspendCurrent();
+				return;
+			}
 		}
 		if (viewing !== null) {
-			if (blocksGradeKeys(event.target)) return;
-			const value = GRADE_KEYS[event.key];
+			if (blocksGradeKeys(event.target) || viewing.suspended === true) return;
+			const value = gradeOfKey(event);
 			if (value !== undefined) {
 				event.preventDefault();
 				void regrade(value);
@@ -1364,8 +1773,20 @@ import type { Run } from '$lib/studycore/vacation';
 		if (current === null || complete) return;
 
 		if (!done) {
+			// A listening card's front is its sound (#135): P plays it again before the answer too.
+			if (current.item.kind === 'listening' && !isInteractive(event.target) && shortcuts.matches('study.play', event) && canSound(currentAudio)) {
+				event.preventDefault();
+				playCurrent();
+				return;
+			}
+			// A dictation card (#229) replays with P, or Alt+P from its field (study.play is a field shortcut); it counts.
+			if (current.item.kind === 'dictation' && shortcuts.matches('study.play', event) && canSound(currentAudio)) {
+				event.preventDefault();
+				dictationCard?.replay();
+				return;
+			}
 			if (!revealsOnKey(current.item.kind) || isInteractive(event.target)) return;
-			if (event.key === ' ' || event.key === 'Enter') {
+			if (shortcuts.matches('study.reveal', event)) {
 				event.preventDefault();
 				revealByKey();
 			}
@@ -1373,13 +1794,13 @@ import type { Run } from '$lib/studycore/vacation';
 		}
 
 		if (blocksGradeKeys(event.target)) return;
-		if (isPlayKey(event) && canSound(currentAudio)) {
+		if (shortcuts.matches('study.play', event) && canSound(currentAudio)) {
 			// Only after the reveal: this branch is past the `!done` return.
 			event.preventDefault();
 			playCurrent();
 			return;
 		}
-		const value = GRADE_KEYS[event.key];
+		const value = gradeOfKey(event);
 		if (value !== undefined) {
 			event.preventDefault();
 			void submitGrade(value, 'key-digit');
@@ -1446,15 +1867,19 @@ import type { Run } from '$lib/studycore/vacation';
 	{:else if showGrammar}
 		<ReviewRound embedded onDone={grammarFinished} />
 	{:else if queue.length === 0 && sessionGrammarRuns.length === 0}
-		<Section title={t('study.session.empty')} level={2}>
-			<p class="hint">{t('study.session.emptyText')}</p>
+		<Section title={focusMode ? t('study.focus.empty') : practiceMode !== null ? t('study.session.practiceEmpty') : t('study.session.empty')} level={2}>
+			<p class="hint">{focusMode ? t('study.focus.emptyText') : practiceMode !== null ? t('study.session.practiceEmptyText') : t('study.session.emptyText')}</p>
 			<div class="actions"><Button href="/study" onclick={(e: MouseEvent) => backToStudy(e, true)}>{t('study.session.back')}</Button></div>
 		</Section>
 	{:else if (complete || queue.length === 0) && viewing === null}
 		<h1 class="summary-title">{t('study.session.complete')}</h1>
 		<Section>
 			<div class="stats">
-				<Stat value={formatNumber(sessionReviews.length)} label={t('study.session.reviews', { count: sessionReviews.length })} />
+				{#if recordsAsPractice}
+					<Stat value={formatNumber(sessionPractice.length)} label={t('study.session.practiceAnswers', { count: sessionPractice.length })} />
+				{:else}
+					<Stat value={formatNumber(sessionReviews.length)} label={t('study.session.reviews', { count: sessionReviews.length })} />
+				{/if}
 				{#if sessionGrammarRuns.length > 0}
 					<Stat value={formatNumber(sessionGrammarRuns.length)} label={t('study.session.grammar', { count: sessionGrammarRuns.length })} />
 				{/if}
@@ -1473,10 +1898,22 @@ import type { Run } from '$lib/studycore/vacation';
 				{#if grammarXp > 0}
 					<li>{t('study.session.grammarXp')} <strong>+{grammarXp}</strong></li>
 				{/if}
+				{#if practiceXp > 0}
+					<li>{t('study.session.practiceXp')} <strong>+{practiceXp}</strong></li>
+				{/if}
 				{#if dailyBonusXp > 0}
 					<li>{t('study.session.dailyBonus')} <strong>+{dailyBonusXp}</strong></li>
 				{/if}
 			</ul>
+			{#if recordsAsPractice}
+				<p class="hint" data-practice-unchanged>{t('study.session.practiceUnchanged')}</p>
+			{/if}
+			{#if newLeeches > 0}
+				<p class="leeches" data-new-leeches>
+					{t('study.session.leech.summary', { count: newLeeches })}
+					<a href={`${flashcardsHref({ view: 'cards' })}?${LEECHES_QUERY}`}>{t('study.session.leech.show')}</a>
+				</p>
+			{/if}
 		</Section>
 		<Section>
 			<div
@@ -1500,7 +1937,7 @@ import type { Run } from '$lib/studycore/vacation';
 			<div class="actions">
 				<Button variant="primary" href={safeFrom(config.from)} onclick={(e: MouseEvent) => backToStudy(e, false)}>{t('study.session.done')}</Button>
 				{#if steps.length > 0}
-					<Button aria-keyshortcuts="z" onclick={() => void goBack()}>{t('study.session.regrade.summaryBack')}</Button>
+					<Button aria-keyshortcuts={ariaKeys(shortcuts.keysOf('study.back'))} onclick={() => void goBack()}>{t('study.session.regrade.summaryBack')}</Button>
 				{/if}
 			</div>
 		</Section>
@@ -1526,17 +1963,26 @@ import type { Run } from '$lib/studycore/vacation';
 					})
 				: t('study.session.count', { position: queueProgress.position, total: queueProgress.total })}
 			done={shownDone && shownCard !== null}
-			keys={viewing !== null
-				? t('study.session.regrade.keys')
-				: withBackKey(withHintKey(
-						done && canSound(currentAudio)
+			keys={ownKeys
+				? ownKeysLine
+				: viewing !== null
+				? viewing.suspended === true
+					? t('study.session.suspendedKeys')
+					: t('study.session.regrade.keys')
+				: withSuspendKey(withBackKey(withHintKey(
+						done && canSound(currentAudio) && !hearsFirst(item)
 							? t('study.session.keysPlays', { keys: KEY_HINTS[item.kind] })
 							: KEY_HINTS[item.kind]
-					))}
+					)))}
 			bind:heading={faceHeading}
 		>
 			{#snippet chips()}
-				{#if viewing !== null}
+				{#if practiceLabel !== null}
+					<Tag>{practiceLabel}</Tag>
+				{/if}
+				{#if viewing !== null && viewing.suspended === true}
+					<Tag>{t('study.session.suspendedChip')}</Tag>
+				{:else if viewing !== null && viewing.grade !== null}
 					<Tag>{t('study.session.regrade.chip', { grade: GRADE_NAMES[viewing.grade] })}</Tag>
 				{/if}
 				{#if item.kind === 'sentence' && shownCard !== null}
@@ -1561,6 +2007,9 @@ import type { Run } from '$lib/studycore/vacation';
 				{#if buryNote}
 					<p class="hint" role="status">{buryNote}</p>
 				{/if}
+				{#if leechNote}
+					<p class="hint leech-note" role="status" data-leech-note>{leechNote}</p>
+				{/if}
 				{#if orderNote}
 					<p class="hint" role="status">{orderNote}</p>
 				{/if}
@@ -1569,7 +2018,13 @@ import type { Run } from '$lib/studycore/vacation';
 				{/if}
 			{/snippet}
 			{#snippet grades()}
-				{#if viewing !== null}
+				{#if viewing !== null && viewing.suspended === true}
+					<div class="unsuspend">
+						<Button variant="primary" disabled={grading} onclick={() => void unsuspendStep()}
+							>{t('study.session.unsuspend')}</Button
+						>
+					</div>
+				{:else if viewing !== null}
 					<GradeBar
 						intervals={backIntervals}
 						suggested={viewing.suggested}
@@ -1592,7 +2047,7 @@ import type { Run } from '$lib/studycore/vacation';
 					<Button
 						variant="plain"
 						aria-label={t('study.session.regrade.backLabel')}
-						aria-keyshortcuts="z"
+						aria-keyshortcuts={ariaKeys(shortcuts.keysOf('study.back'))}
 						disabled={grading || backAt === 0}
 						onclick={() => void goBack()}>{t('study.session.regrade.back')}</Button
 					>
@@ -1600,6 +2055,14 @@ import type { Run } from '$lib/studycore/vacation';
 				{#if viewing !== null}
 					<Button variant="plain" aria-keyshortcuts="Escape" onclick={() => void leaveBack()}
 						>{t('study.session.regrade.return')}</Button
+					>
+				{:else if resolved !== null && resolved.item.virtual !== true && !offlineSession}
+					<Button
+						variant="plain"
+						aria-label={t('study.session.suspendLabel')}
+						aria-keyshortcuts={ariaKeys(shortcuts.keysOf('study.suspend'))}
+						disabled={!canSuspend}
+						onclick={() => void suspendCurrent()}>{t('study.session.suspend')}</Button
 					>
 				{/if}
 			{/snippet}
@@ -1675,6 +2138,35 @@ import type { Run } from '$lib/studycore/vacation';
 							onDone={onCardDone}
 							onTranslated={(next) => translatedSentences.set(next.id, next)}
 						/>
+					{:else if current.item.kind === 'listening' && current.listening !== undefined}
+						<ListeningCard
+							bind:this={listeningCard}
+							item={current.item}
+							entry={current.entry}
+							revealed={done}
+							onDone={onCardDone}
+							audio={current.listening.audio}
+							sound={current.listening.sound}
+							noSound={current.listening.noSound}
+							onPlay={playCurrent}
+							onSkip={viewing === null && !current.item.virtual ? () => void skipListening(current.item) : undefined}
+							homophones={homophones[String(current.entry.id)] ?? null}
+						/>
+					{:else if current.item.kind === 'dictation' && current.dictation !== undefined}
+						<DictationCard
+							bind:this={dictationCard}
+							item={current.item}
+							entry={current.entry}
+							revealed={done}
+							language={sessionLanguage || current.entry.language}
+							onDone={onCardDone}
+							audio={current.dictation.audio}
+							sound={current.dictation.sound}
+							noSound={current.dictation.noSound}
+							settings={dictationSettings}
+							onPlay={(rate) => playCurrent(rate)}
+							onSkip={viewing === null && !current.item.virtual ? () => void skipListening(current.item) : undefined}
+						/>
 					{:else if current.item.kind === 'tone'}
 						<ToneCard
 							item={current.item}
@@ -1712,6 +2204,11 @@ import type { Run } from '$lib/studycore/vacation';
 
 	.loading-card {
 		text-align: center;
+	}
+
+	.unsuspend {
+		display: flex;
+		justify-content: center;
 	}
 
 	.error {
@@ -1774,6 +2271,19 @@ import type { Run } from '$lib/studycore/vacation';
 
 	.streak {
 		margin: var(--space-3) 0;
+	}
+
+	.leeches {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-1) var(--space-2);
+		margin: var(--space-3) 0 0;
+	}
+
+	.leeches a {
+		display: inline-flex;
+		align-items: center;
+		min-height: var(--hit);
 	}
 
 	@media (forced-colors: active) {

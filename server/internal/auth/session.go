@@ -15,8 +15,12 @@ import (
 )
 
 // SessionIdle is how long a session may go unused before it stops
-// authenticating (and the janitor prunes it). There is no absolute limit.
+// authenticating (and the janitor prunes it).
 const SessionIdle = 90 * 24 * time.Hour
+
+// SessionMaxAge is how long a session lives at most, however often it is
+// used (#325): a copied token does not live forever.
+const SessionMaxAge = 365 * 24 * time.Hour
 
 // lastUsedEvery bounds how often a session's last_used_at is written, so
 // reads do not become writes.
@@ -66,17 +70,73 @@ func NewSession(ctx context.Context, sqlDB *sql.DB, userID int64, o LoginOptions
 	}
 	token := hex.EncodeToString(randomBytes(32))
 	at := now()
-	if _, err := sqlDB.ExecContext(ctx,
+	tx, err := sqlDB.BeginTx(ctx, nil)
+	if err != nil {
+		return "", fmt.Errorf("begin new session: %w", err)
+	}
+	defer tx.Rollback()
+	if err := expirePasswordTx(ctx, tx, userID); err != nil {
+		return "", err
+	}
+	if _, err := tx.ExecContext(ctx,
 		`INSERT INTO sessions (token_hash, user_id, level, device, created_at, last_used_at) VALUES (?, ?, ?, ?, ?, ?)`,
 		hashToken(token), userID, level, CleanDevice(o.Device), at, at); err != nil {
 		return "", fmt.Errorf("insert session: %w", err)
 	}
+	if err := tx.Commit(); err != nil {
+		return "", fmt.Errorf("commit new session: %w", err)
+	}
 	return token, nil
 }
 
+// expirePasswordTx applies the password policy's maximum age (#316) at a
+// sign-in: a password older than the age (from its last change, else the
+// account's creation) must be changed. The flag and the watermark are set
+// before the new session exists, so that session may choose the new password
+// without the old one, like the temporary-password session; the other
+// sessions stay (an expiry is not a compromise) but are restricted to the
+// change, since the flag is read on every request.
+func expirePasswordTx(ctx context.Context, tx *sql.Tx, userID int64) error {
+	p, err := LoadPasswordPolicy(ctx, tx)
+	if err != nil {
+		return err
+	}
+	if p.MaxAgeDays <= 0 {
+		return nil
+	}
+	cutoff := nowFunc().UTC().AddDate(0, 0, -p.MaxAgeDays).Format(time.RFC3339)
+	res, err := tx.ExecContext(ctx, `
+		UPDATE users SET must_change_password = 1, updated_at = ?,
+		       must_change_after = COALESCE((SELECT seq FROM sqlite_sequence WHERE name = 'sessions'), 0)
+		WHERE id = ? AND must_change_password = 0 AND COALESCE(password_changed_at, created_at) < ?`,
+		now(), userID, cutoff)
+	if err != nil {
+		return fmt.Errorf("expire password: %w", err)
+	}
+	if n, _ := res.RowsAffected(); n == 0 {
+		return nil
+	}
+	return Audit(ctx, tx, AuditEvent{Action: "password_expired", ActorID: userID, TargetID: &userID,
+		Detail: map[string]any{"days": p.MaxAgeDays}})
+}
+
+// MustChangePassword reports the user's forced-change flag as stored now
+// (a sign-in may have just set it: expirePasswordTx).
+func MustChangePassword(ctx context.Context, q querier, userID int64) (bool, error) {
+	var must int
+	err := q.QueryRowContext(ctx, `SELECT must_change_password FROM users WHERE id = ?`, userID).Scan(&must)
+	if errors.Is(err, sql.ErrNoRows) {
+		return false, ErrUserNotFound
+	}
+	if err != nil {
+		return false, fmt.Errorf("read must change: %w", err)
+	}
+	return must != 0, nil
+}
+
 // Authenticate resolves the bearer token of r. nil, nil means the request
-// is not authenticated (no token, unknown, idle too long, or the user is
-// disabled); an error means the lookup failed.
+// is not authenticated (no token, unknown, idle too long, older than
+// SessionMaxAge, or the user is disabled); an error means the lookup failed.
 func Authenticate(r *http.Request, sqlDB *sql.DB) (*Principal, error) {
 	token := bearerToken(r)
 	// An access token is never looked up as a session (and the reverse:
@@ -95,8 +155,9 @@ func Authenticate(r *http.Request, sqlDB *sql.DB) (*Principal, error) {
 		       users.must_change_password, users.must_change_after, users.created_at,
 		       sessions.id, sessions.level, sessions.last_used_at
 		FROM sessions JOIN users ON users.id = sessions.user_id
-		WHERE sessions.token_hash = ? AND users.disabled_at IS NULL AND sessions.last_used_at > ?`,
-		hashToken(token), at.Add(-SessionIdle).Format(time.RFC3339)).Scan(
+		WHERE sessions.token_hash = ? AND users.disabled_at IS NULL AND sessions.last_used_at > ?
+		  AND sessions.created_at > ?`,
+		hashToken(token), at.Add(-SessionIdle).Format(time.RFC3339), at.Add(-SessionMaxAge).Format(time.RFC3339)).Scan(
 		&p.User.ID, &p.User.Username, &admin, &email, &verified, &must, &mustAfter, &p.User.CreatedAt,
 		&p.SessionID, &p.Level, &lastUsed)
 	if errors.Is(err, sql.ErrNoRows) {
@@ -152,23 +213,64 @@ type execer interface {
 }
 
 // revokeCredentials is the one containment helper: it deletes every
-// session of userID except exceptSessionID (0: all) AND every access token
-// of the user, in the caller's transaction, and returns both counts. Every
-// action that signs a user out (password change or reset, recovery, MFA
-// reset, disable, session revocation) goes through here, so none can
-// forget the tokens; a static test refuses per-user session deletes
-// elsewhere.
+// session of userID except exceptSessionID (0: all), every access token and
+// every pending sign-in challenge of the user, in the caller's transaction,
+// and returns the session and token counts. Every action that signs a user
+// out (password change or reset, recovery, MFA reset, disable, session
+// revocation) goes through here, so none can forget the tokens; a static
+// test refuses per-user session deletes elsewhere.
 func revokeCredentials(ctx context.Context, ex execer, userID, exceptSessionID int64) (sessions, tokens int64, err error) {
-	res, err := ex.ExecContext(ctx, `DELETE FROM sessions WHERE user_id = ? AND id <> ?`, userID, exceptSessionID)
-	if err != nil {
-		return 0, 0, fmt.Errorf("revoke sessions: %w", err)
-	}
-	sessions, _ = res.RowsAffected()
 	tokens, err = revokeTokens(ctx, ex, userID)
 	if err != nil {
 		return 0, 0, err
 	}
+	sessions, err = revokeSessionsOnly(ctx, ex, userID, exceptSessionID)
+	if err != nil {
+		return 0, 0, err
+	}
 	return sessions, tokens, nil
+}
+
+// revokeSessionsOnly is revokeCredentials without the access tokens: the
+// sessions but exceptSessionID, the sign-ins under way and the in-memory
+// passkey state. Only a sign-out that keeps tokens on purpose (#316's bulk
+// sign-out without the token option) calls it directly.
+func revokeSessionsOnly(ctx context.Context, ex execer, userID, exceptSessionID int64) (int64, error) {
+	res, err := ex.ExecContext(ctx, `DELETE FROM sessions WHERE user_id = ? AND id <> ?`, userID, exceptSessionID)
+	if err != nil {
+		return 0, fmt.Errorf("revoke sessions: %w", err)
+	}
+	sessions, _ := res.RowsAffected()
+	if err := dropSignInChallenges(ctx, ex, userID); err != nil {
+		return 0, err
+	}
+	// Sign-in state kept outside the database (passkey ceremonies and
+	// confirmations, #156) goes too; dropped even if the caller's
+	// transaction later rolls back, which only costs a restart.
+	if hook, ok := ctx.Value(revokeHookKey{}).(func(userID, exceptSessionID int64)); ok && hook != nil {
+		hook(userID, exceptSessionID)
+	}
+	return sessions, nil
+}
+
+type revokeHookKey struct{}
+
+// WithRevokeHook makes every credential revocation under ctx (containment,
+// password change or reset, two-step reset, disable, delete) also call hook
+// with the user and the session it spares (0: none).
+func WithRevokeHook(ctx context.Context, hook func(userID, exceptSessionID int64)) context.Context {
+	return context.WithValue(ctx, revokeHookKey{}, hook)
+}
+
+// dropSignInChallenges deletes the user's sign-ins under way (a second step
+// whose password was already proven, an emailed sign-in code), so none can
+// finish after a containment or a password change (#325).
+func dropSignInChallenges(ctx context.Context, ex execer, userID int64) error {
+	if _, err := ex.ExecContext(ctx, `DELETE FROM auth_challenges WHERE user_id = ? AND kind IN (?, ?)`,
+		userID, ChallengeMFA, ChallengeEmailLogin); err != nil {
+		return fmt.Errorf("drop sign-in challenges: %w", err)
+	}
+	return nil
 }
 
 // ListSessions returns the sessions of userID, most recently used first.
@@ -268,6 +370,27 @@ func RevokeAllExcept(ctx context.Context, sqlDB *sql.DB, actorID, exceptSessionI
 		return 0, fmt.Errorf("revoke all access tokens: %w", err)
 	}
 	tokens, _ := res.RowsAffected()
+	// Every pending sign-in and reset link goes too (#316), and the
+	// in-memory passkey state of every user (the actor keeps their session's).
+	if _, err := tx.ExecContext(ctx, `DELETE FROM auth_challenges WHERE kind IN (?, ?)`, ChallengeMFA, ChallengeEmailLogin); err != nil {
+		return 0, fmt.Errorf("drop all sign-in challenges: %w", err)
+	}
+	if _, err := tx.ExecContext(ctx, `DELETE FROM password_resets WHERE used_at IS NULL`); err != nil {
+		return 0, fmt.Errorf("drop all pending resets: %w", err)
+	}
+	if hook, ok := ctx.Value(revokeHookKey{}).(func(userID, exceptSessionID int64)); ok && hook != nil {
+		ids, err := queryIDs(ctx, tx, `SELECT id FROM users`)
+		if err != nil {
+			return 0, err
+		}
+		for _, id := range ids {
+			keep := int64(0)
+			if id == actorID {
+				keep = exceptSessionID
+			}
+			hook(id, keep)
+		}
+	}
 	if err := Audit(ctx, tx, AuditEvent{Action: "sessions_revoked", ActorID: actorID, Detail: map[string]any{"scope": "everyone", "count": n, "tokens": tokens}}); err != nil {
 		return 0, err
 	}

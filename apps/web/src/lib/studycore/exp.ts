@@ -1,6 +1,7 @@
 // EXP, levels and streaks are derived from the review log, the grammar
-// lesson runs (#277), the drill answers (drills.ts) and the course steps
-// (courseCounting.ts, #225), never stored.
+// lesson runs (#277), the drill answers (drills.ts), the course steps
+// (courseCounting.ts, #225) and the practice answers (practice.ts, #303),
+// never stored.
 // Day boundaries are the learner's day (lib/time/studyDay.ts), recomputed
 // for the whole log, so every device agrees on what "today" is.
 
@@ -9,7 +10,7 @@ import { isVacationDay, type Run } from './vacation';
 import { COURSE_STEP_XP, type CourseStep } from './courseCounting';
 import type { DrillAnswer } from './drills';
 import type { GrammarRun } from './grammarRuns';
-import type { ReviewEvent, ReviewGrade, StudyCardKind } from './types';
+import type { AnswerEvent, PracticeEvent, ReviewEvent, ReviewGrade, StudyCardKind } from './types';
 
 /** Base XP of one review by card kind. */
 export const BASE_XP: Record<StudyCardKind, number> = {
@@ -19,7 +20,11 @@ export const BASE_XP: Record<StudyCardKind, number> = {
 	tone: 8,
 	reverse: 10,
 	cloze: 15,
-	read: 15
+	read: 15,
+	// The same as vocab: a client from before #135 reads a listening review as vocab and counts the same EXP.
+	listening: 10,
+	// The same as vocab, for the same reason (#229).
+	dictation: 10
 };
 
 export const GRADE_BONUS: Record<ReviewGrade, number> = { 1: 0, 2: 0, 3: 5, 4: 10 };
@@ -33,6 +38,9 @@ export const LESSON_RUN_XP = 20;
 /** XP of one drill answer before its grade bonus (docs/contracts/drills/counting.json). */
 export const DRILL_ANSWER_XP = 5;
 
+/** XP of one practice answer (review ahead, cram; #303) before its grade bonus: a drill answer's (study/practice.json). */
+export const PRACTICE_ANSWER_XP = 5;
+
 interface ValidReview {
 	id: string;
 	at: number;
@@ -40,7 +48,7 @@ interface ValidReview {
 	grade: ReviewGrade;
 }
 
-function validReviews(reviews: readonly ReviewEvent[]): ValidReview[] {
+function validReviews(reviews: readonly AnswerEvent[]): ValidReview[] {
 	const out: ValidReview[] = [];
 	for (const review of reviews) {
 		if (review === null || typeof review !== 'object') continue;
@@ -71,8 +79,10 @@ function validReviews(reviews: readonly ReviewEvent[]): ValidReview[] {
  * review (`dayOf` maps an instant in ms to its day, StudyDay.dayOf), and
  * LESSON_RUN_XP per grammar lesson run (readable runs, grammarRuns.ts) and
  * DRILL_ANSWER_XP plus the grade bonus per drill answer (drills.ts) and
- * COURSE_STEP_XP per course step (courseCounting.ts); a day with runs,
- * answers or steps only has no daily bonus. Only the day count matters,
+ * COURSE_STEP_XP per course step (courseCounting.ts) and PRACTICE_ANSWER_XP
+ * plus the grade bonus per practice answer (practice.ts, #303: readable, not
+ * replaced); a day with runs, answers, steps or practice only has no daily
+ * bonus. Only the day count matters,
  * so the total never depends on event order.
  */
 export function xpFromReviews(
@@ -80,11 +90,13 @@ export function xpFromReviews(
 	dayOf: (ms: number) => string,
 	lessonRuns: readonly GrammarRun[] = [],
 	drillAnswers: readonly Pick<DrillAnswer, 'grade'>[] = [],
-	courseSteps: readonly unknown[] = []
+	courseSteps: readonly unknown[] = [],
+	practice: readonly PracticeEvent[] = []
 ): number {
 	const valid = validReviews(reviews);
 	let total = lessonRuns.length * LESSON_RUN_XP + courseSteps.length * COURSE_STEP_XP;
 	for (const answer of drillAnswers) total += DRILL_ANSWER_XP + GRADE_BONUS[answer.grade];
+	for (const answer of validReviews(practice)) total += PRACTICE_ANSWER_XP + GRADE_BONUS[answer.grade];
 	for (const review of valid) {
 		total += BASE_XP[review.mode] + GRADE_BONUS[review.grade];
 	}
@@ -107,7 +119,9 @@ export function xpByKind(reviews: readonly ReviewEvent[]): Record<StudyCardKind,
 		tone: 0,
 		reverse: 0,
 		cloze: 0,
-		read: 0
+		read: 0,
+		listening: 0,
+		dictation: 0
 	};
 	for (const review of validReviews(reviews)) {
 		out[review.mode] += BASE_XP[review.mode] + GRADE_BONUS[review.grade];
@@ -159,7 +173,8 @@ export function streakRuns(days: readonly string[], vacation: readonly Run[]): n
 
 /**
  * dailyStreak counts consecutive learner days with a review, a finished
- * grammar lesson (#277), a drill answer or a course step (#225) (civil dates, so a 23 or 25 hour day is one day). The
+ * grammar lesson (#277), a drill answer, a course step (#225) or a practice
+ * answer (#303) (civil dates, so a 23 or 25 hour day is one day). The
  * current run counts back from today, or from yesterday while today has none
  * yet. Days after `now` (clock skew, a device set ahead) are ignored for both
  * the current run and the best run.
@@ -171,7 +186,8 @@ export function dailyStreak(
 	vacation: readonly Run[] = [],
 	lessonRuns: readonly GrammarRun[] = [],
 	drillAnswers: readonly Pick<DrillAnswer, 'at'>[] = [],
-	courseSteps: readonly Pick<CourseStep, 'at'>[] = []
+	courseSteps: readonly Pick<CourseStep, 'at'>[] = [],
+	practice: readonly PracticeEvent[] = []
 ): { current: number; best: number; todayDone: boolean } {
 	const today = day.today(now);
 	const onVacation = (d: string): boolean => isVacationDay(vacation, d);
@@ -179,7 +195,7 @@ export function dailyStreak(
 	// review on one does not count (docs/contracts/scheduler/).
 	const days = [
 		...new Set(
-			[...validReviews(reviews), ...lessonRuns, ...drillAnswers, ...courseSteps]
+			[...validReviews(reviews), ...lessonRuns, ...drillAnswers, ...courseSteps, ...validReviews(practice)]
 				.map((item) => day.dayOf(item.at))
 				.filter((d) => d <= today && !onVacation(d))
 		)

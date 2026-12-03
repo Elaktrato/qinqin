@@ -54,5 +54,9 @@ public class ServerStoreTest {
         assertFalse(ServerStore.isAllowedOrigin("http://256.1.1.1"));
         assertFalse(ServerStore.isAllowedOrigin("http://my_nas"));
         assertFalse(ServerStore.isAllowedOrigin("ftp://nas"));
+        // #330 review: a dotless number is an IPv4 address in another spelling (1249767432 = 74.125.224.72), not a
+        // home network name; java.net.URI keeps it as is.
+        assertFalse(ServerStore.isAllowedOrigin("http://1249767432"));
+        assertFalse(ServerStore.isAllowedOrigin("http://0x4a7de048"));
     }
 }

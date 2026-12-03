@@ -6,11 +6,23 @@
 // shapes. Contract: docs/contracts/study/ (rows.json, lww.json).
 
 import { cleanSkipKinds } from './canonical';
-import { cleanCardTypes, type DeckSettings } from './deckSettings';
+import { cleanCardTypes, foreignKinds, type DeckSettings } from './deckSettings';
 import { validWeights, type ParamSet } from './fsrsParams';
 import type { LimitPair } from './limits';
 import { parseNewOrder, type NewOrder } from './newOrder';
-import { CARD_KINDS, OPT_IN_KINDS, type Deck, type DeckSource, type OptInKind, type StudyCard, type StudyCardKind } from './types';
+import { parseSuspension, suspendedExtra, SUSPENDED_MEMBER } from './suspend';
+import { parseTags, tagsExtra, TAGS_MEMBER } from './tags';
+import { parseReset, resetExtra, RESET_MEMBER } from './reset';
+import { leechMarkExtra, parseLeechMark, LEECH_MARK_MEMBER } from './leech';
+import {
+	CARD_KINDS,
+	OPT_IN_KINDS,
+	isForeignKind,
+	type Deck,
+	type DeckSource,
+	type StudyCard,
+	type StudyCardKind
+} from './types';
 
 export type StudyCollection = 'cards' | 'decks' | 'deckSettings' | 'limits' | 'fsrsSets' | 'fsrsActive';
 
@@ -39,7 +51,8 @@ export interface CardBody {
 	written: string | null;
 	entryKind: 'character' | null;
 	sentenceId: number | null;
-	skipKinds: StudyCardKind[];
+	/** Known non-vocab kinds in kind order, then a newer client's kind tokens as given (contract 61). */
+	skipKinds: string[];
 	deckIds: string[];
 	createdAt: string;
 	extra: Extra;
@@ -55,7 +68,8 @@ export interface DeckBody {
 
 export interface DeckSettingsBody {
 	deckId: string;
-	cardTypes: OptInKind[];
+	/** Known opt-in kinds in kind order, then a newer client's kind tokens as given (contract 61). */
+	cardTypes: string[];
 	newOrder: NewOrder | null;
 	extra: Extra;
 }
@@ -164,10 +178,14 @@ function sameKeys(o: Record<string, unknown>, keys: readonly string[]): boolean 
 	return own.length === keys.length && keys.every((k) => k in o);
 }
 
-/** The listed members of `list` in the order of `allowed`; null on a duplicate or a stranger. */
-function inOrder<T extends string>(list: unknown, allowed: readonly T[]): T[] | null {
+/**
+ * The listed members of `list` in the order of `allowed`, then its foreign kind tokens in the order given
+ * (contract 61: a newer client's kind is kept); null on a duplicate, a known kind outside `allowed` or a value
+ * that is not a kind token.
+ */
+function inOrder(list: unknown, allowed: readonly string[]): string[] | null {
 	if (!Array.isArray(list) || new Set(list).size !== list.length) return null;
-	const out = allowed.filter((k) => list.includes(k));
+	const out = [...allowed.filter((k) => list.includes(k)), ...list.filter(isForeignKind)];
 	return out.length === list.length ? out : null;
 }
 
@@ -323,6 +341,20 @@ export function parseRow(c: StudyCollection, raw: unknown): StudyRow | null {
 	return row;
 }
 
+/**
+ * foreignCard: whether a card row the strict decode refused is a card of a
+ * foreign kind (a newer client's kind, contract 61) and otherwise readable.
+ * The study load protects such a row like an unreadable one (never
+ * rewritten, its id never reused) but does not count or report it: it is
+ * not damaged, this version simply does not study its kind
+ * (docs/contracts/cards/README.md, "Unknown card kinds").
+ */
+export function foreignCard(raw: unknown): boolean {
+	if (!isRecord(raw) || !isForeignKind(raw.kind)) return false;
+	// The rules of a known kind without a rule of its own (skipKinds stays a vocab member).
+	return parseRow('cards', { ...raw, kind: 'sentence' }) !== null;
+}
+
 /** The collection a row was parsed from. */
 export function collectionOf(row: StudyRow): StudyCollection | undefined {
 	return (row as Tagged)[COLLECTION];
@@ -391,16 +423,49 @@ export function cardOf(r: CardBody): StudyCard {
 	if (r.written !== null) card.written = r.written;
 	if (r.entryKind === 'character') card.entryKind = 'character';
 	if (r.sentenceId !== null) card.sentenceId = r.sentenceId;
-	if (r.kind === 'vocab' && r.skipKinds.length > 0) card.skipKinds = [...r.skipKinds];
+	if (r.kind === 'vocab') {
+		const known = r.skipKinds.filter((kind): kind is StudyCardKind => (CARD_KINDS as readonly string[]).includes(kind));
+		const kept = r.skipKinds.filter(isForeignKind);
+		if (known.length > 0) card.skipKinds = known;
+		// A newer client's kinds (contract 61): kept for the write back, never planned on.
+		if (kept.length > 0) card.keptSkipKinds = kept;
+	}
 	// The pinned reading (#346) is a member of extra, not a typed one.
 	const reading = r.extra.reading;
 	if (typeof reading === 'string' && reading !== '') card.reading = reading;
+	// So is the suspension (#302).
+	const suspended = parseSuspension(r.extra[SUSPENDED_MEMBER]);
+	if (suspended !== null) card.suspended = suspended;
+	// And the tags and the reset (#305).
+	const tags = parseTags(r.extra[TAGS_MEMBER]);
+	if (tags.length > 0) card.tags = tags;
+	const reset = parseReset(r.extra[RESET_MEMBER]);
+	if (reset !== null) card.reset = reset;
+	// And the leech mark (#66).
+	const leech = parseLeechMark(r.extra[LEECH_MARK_MEMBER]);
+	if (leech !== null) card.leech = leech;
 	// Key order as the legacy rows had it (tests compare objects).
 	return orderCard(card);
 }
 
 function orderCard(card: StudyCard): StudyCard {
-	const { id, kind, entryId, written, entryKind, sentenceId, skipKinds, deckIds, createdAt, reading } = card;
+	const {
+		id,
+		kind,
+		entryId,
+		written,
+		entryKind,
+		sentenceId,
+		skipKinds,
+		keptSkipKinds,
+		deckIds,
+		createdAt,
+		reading,
+		suspended,
+		tags,
+		reset,
+		leech
+	} = card;
 	return {
 		id,
 		kind,
@@ -409,15 +474,25 @@ function orderCard(card: StudyCard): StudyCard {
 		...(entryKind === undefined ? {} : { entryKind }),
 		...(sentenceId === undefined ? {} : { sentenceId }),
 		...(skipKinds === undefined ? {} : { skipKinds }),
+		...(keptSkipKinds === undefined ? {} : { keptSkipKinds }),
 		deckIds,
 		createdAt,
-		...(reading === undefined ? {} : { reading })
+		...(reading === undefined ? {} : { reading }),
+		...(suspended === undefined ? {} : { suspended }),
+		...(tags === undefined ? {} : { tags }),
+		...(reset === undefined ? {} : { reset }),
+		...(leech === undefined ? {} : { leech })
 	};
 }
 
-/** cardRow: the typed body of a study card; `extra` is the stored row's, echoed back (with the card's pinned reading). */
+/**
+ * cardRow: the typed body of a study card; `extra` is the stored row's, echoed
+ * back with the card's pinned reading and its suspension (suspend.ts
+ * suspendedExtra: a card that is not suspended drops a readable one).
+ */
 export function cardRow(c: StudyCard, extra: Extra = {}): CardBody {
-	const skipKinds = c.kind === 'vocab' ? cleanSkipKinds(c.skipKinds ?? []) : [];
+	// A newer client's kinds go back after the known ones, unchanged (contract 61).
+	const skipKinds = c.kind === 'vocab' ? [...cleanSkipKinds(c.skipKinds ?? []), ...foreignKinds(c.keptSkipKinds ?? [])] : [];
 	const body: CardBody = {
 		id: c.id,
 		kind: c.kind,
@@ -430,7 +505,10 @@ export function cardRow(c: StudyCard, extra: Extra = {}): CardBody {
 		createdAt: c.createdAt,
 		extra: {}
 	};
-	const kept = c.reading === undefined ? extra : { ...extra, reading: c.reading };
+	const kept = leechMarkExtra(
+		resetExtra(tagsExtra(suspendedExtra(c.reading === undefined ? extra : { ...extra, reading: c.reading }, c.suspended), c.tags), c.reset),
+		c.leech
+	);
 	body.extra = withoutShadowed('cards', { ...body, extra: kept });
 	return body;
 }
@@ -447,18 +525,21 @@ export function deckRow(d: Deck, extra: Extra = {}): DeckBody {
 
 /** settingsOf: deck settings with `extra` as stored (an unreadable order stays there). */
 export function settingsOf(r: DeckSettingsBody): DeckSettings {
+	const kept = foreignKinds(r.cardTypes);
 	return {
 		deckId: r.deckId,
-		cardTypes: [...r.cardTypes],
+		cardTypes: cleanCardTypes(r.cardTypes),
 		...(r.newOrder === null ? {} : { newOrder: r.newOrder }),
-		extra: { ...r.extra }
+		extra: { ...r.extra },
+		// A newer client's card types (contract 61): kept for the write back, never planned on.
+		...(kept.length === 0 ? {} : { keptCardTypes: kept })
 	};
 }
 
 export function settingsRow(s: DeckSettings): DeckSettingsBody {
 	const body: DeckSettingsBody = {
 		deckId: s.deckId,
-		cardTypes: cleanCardTypes(s.cardTypes),
+		cardTypes: [...cleanCardTypes(s.cardTypes), ...foreignKinds(s.keptCardTypes ?? [])],
 		newOrder: parseNewOrder(s.newOrder),
 		extra: {}
 	};

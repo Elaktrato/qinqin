@@ -10,6 +10,8 @@ import type { EntryBasesCache } from '../context/caches';
 
 
 export const BASES_CHUNK = 500;
+/** The optional members every base is asked for (#305: the card browser searches glosses and shows levels). */
+export const BASE_EXTRAS = ['glosses', 'levels'] as const;
 const CONCURRENCY = 2;
 
 // Ids a request is (or is about to be) busy with, so concurrent callers share it
@@ -76,7 +78,7 @@ export async function loadEntryBases(
 			try {
 				const rows = await api<EntryBase[]>('/api/entries/bases', {
 					method: 'POST',
-					body: { ids: job.ids }
+					body: { ids: job.ids, with: BASE_EXTRAS }
 				});
 				for (const row of Array.isArray(rows) ? rows : []) cache.cache.set(row.id, row);
 				for (const id of job.ids) cache.inflight.delete(id);

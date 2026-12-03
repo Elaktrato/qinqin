@@ -4,10 +4,13 @@
 
 - **Per user**, in the app: Settings → Account → Your data ([Your data](Your-data)). It holds one person's study data and never secrets, passwords or packs. A restore needs a proxy body limit of at least 130 MB, like pack uploads.
 - **Whole server**, administrators only: Settings → Admin → Backup, or `qinqin backup` from cron.
+- **Off-site, on a schedule**: the whole-server backup, encrypted and sent to S3-compatible storage, WebDAV or a mounted directory ([below](#off-site-backups)).
+
+Before a personal restore the server keeps a copy of the person's data in `backups/pre-restore/` (the newest three, and any younger than 7 days). Settings → Admin → [Storage](Admin-storage) shows their size and can remove all but each person's newest, the one they can download.
 
 ### Server backup in the app
 
-Under **Include** choose the database, books, packs and audio, enter **Your password** (and an authenticator or recovery code if you use one), and **Create server backup**: a `qinqin-server-<date>.tar.gz` downloads. It holds `BACKUP-INFO.json` (checksums), `qinqin.db` (a consistent `VACUUM INTO` snapshot taken while the server runs) with `avatars/` (the profile pictures, which travel with the database), `books/`, `packs/` and `audio/`. It never holds `journal/`, `cache/`, `tmp/`, `backups/`, `packages/` or `fonts/`.
+Under **Include** choose the database, books, packs and audio, enter **Your password** (and an authenticator or recovery code if you use one), and **Create server backup**: a `qinqin-server-<date>.tar.gz` downloads. It holds `BACKUP-INFO.json` (checksums), `qinqin.db` (a consistent `VACUUM INTO` snapshot taken while the server runs, with the search index of the learners' own texts, #308) with `avatars/` (the profile pictures, which travel with the database), `books/`, `packs/` and `audio/`. It never holds `journal/`, `ai-speech/` (the AI voice clips, a cache made again on demand, #301), `cache/`, `tmp/`, `backups/`, `packages/` or `fonts/`.
 
 - **Data packages are rebuilt, not backed up**: after a restore the server builds them again at start, to the same revisions and content hashes, so clients keep the files they have.
 - **Font packs**: their slices live in `/data/fonts`, which the archive does not include. Copy that folder yourself, or install the font packs again after a restore ([Data packs on the server](Admin-data-packs)).
@@ -39,13 +42,83 @@ docker exec <container> qinqin backup --out /data/backups/qinqin-$(date +%F).tar
 
 Copying the whole volume of a stopped container also works, without the app. A book added while the backup ran may be left as an orphan file, a book deleted during it may lack its text.
 
-Restoring without the same secret loses the sealed values: users enter AI keys again, the admin re-enters the SMTP password, and **users with an authenticator can no longer pass the second step**: they sign in with a recovery code, or you reset their two-step sign-in (Settings → Admin → Users).
+Restoring without the same secret loses the sealed values (the start log counts them; see [Restoring with a
+different `QINQIN_SECRET`](Admin-secrets#restoring-with-a-different-qinqin_secret)): users enter AI keys again, the admin re-enters the SMTP password, and **users with an authenticator can no longer pass the second step**: they sign in with a recovery code, or you reset their two-step sign-in (Settings → Admin → Users).
 
 A server backup is a copy of everything at that moment, so sessions and [access tokens](API-Access-tokens) revoked after it was taken come back with it. After restoring one, sign everyone out: in Settings → Admin → Users choose **Sign out everywhere** for each user (it ends their sessions and revokes their access tokens), yourself last; or turn on **Require two-factor authentication for everyone** with **Sign everyone else out now**, which ends every other session and revokes every access token (yours too) in one step. People then sign in again and make new tokens.
 
+## Off-site backups
+
+Settings → Admin → Backup → **Off-site backups** (#233) backs the whole server up on a schedule to storage outside the
+machine, so a dead disk does not take the backups with it. A backup is the archive described above (database, avatars,
+books, packs, audio), encrypted on the server before it leaves.
+
+### The passphrase
+
+Set a **backup passphrase** first (12 characters or more; a sentence of several words is good). It makes a backup key
+(an [age](https://age-encryption.org) key, hybrid post-quantum). The server keeps the public half and the private half
+**encrypted with your passphrase**; it never stores the passphrase itself. It can encrypt backups unattended but not
+decrypt them, and neither can anyone who steals the database and `QINQIN_SECRET`.
+
+**Keep the passphrase somewhere safe and apart from the server** (a password manager). Without it no off-site backup
+can be restored, and nobody can recover it. A new passphrase makes a new key: older backups still need the old
+passphrase. Setting it asks for your own password (and code).
+
+### Targets
+
+| Target | What you enter | Notes |
+|---|---|---|
+| **S3-compatible storage** (AWS, Backblaze B2, MinIO, Hetzner, Wasabi…) | endpoint (`https://…`), region, bucket, optional folder, path-style addresses, access key ID, secret access key | MinIO and most non-AWS providers want path-style addresses. One backup is one upload of at most 5 GB |
+| **WebDAV** (Nextcloud, ownCloud) | the folder URL (`https://cloud.example.org/remote.php/dav/files/<you>/qinqin/`), username, password | the folder is created when missing (its parent must exist). In Nextcloud use an app password |
+| **A directory on the server** | nothing: the operator sets `QINQIN_BACKUP_LOCAL_DIR` | for a NAS share or second disk mounted into the container; it must be outside `/data` |
+
+- The secret access key and the WebDAV password are sealed with `QINQIN_SECRET` like the SMTP password, never shown
+  again, and re-sealed after a [rotation](#rotating-qinqin_secret). Changing the endpoint, bucket, region, access key,
+  addressing, URL or username asks for them again.
+- Connections use HTTPS only, never follow redirects, and never reach link-local or cloud-metadata addresses. A target on
+  your LAN (a MinIO, a Nextcloud at home) needs `QINQIN_BACKUP_ALLOW_PRIVATE=1` and a certificate the container trusts.
+- Saving the settings asks for your own password (and code): they decide where every user's data goes.
+
+### Schedule, retention and status
+
+- **Daily** or **weekly** (a weekday) at a time in a time zone; **keep** the newest 7 by default (1 to 90). After each
+  successful backup older ones beyond that number are deleted from the target. Only files named like
+  `qinqin-backup-20261201T020000Z-<key>.tar.gz.age` are ever deleted; the key files (`qinqin-backup-key-<key>.age`) and
+  anything else in the folder stay.
+- A run missed while the server was down happens once at the next start.
+- **Back up now** runs one at once (not more than one a minute). One backup at a time: it also waits for a download
+  from the section above.
+- The page shows the last success, a newer failure and why, the last restore test, the next run and the recent runs.
+  A failed scheduled backup is logged and mailed to every administrator with a confirmed address (when mail is set up).
+- Each run needs free space on the data volume for the database snapshot plus the encrypted archive (both in
+  `/data/tmp`, removed afterwards).
+
+### Restore test
+
+Enter the passphrase under **Restore test**: the server downloads the newest backup **and its key file from the target**,
+decrypts it, checks every file against its checksum and opens the database it holds. Nothing on the server changes. Run
+it after setting things up and now and then: it is the proof that the backups and your passphrase work.
+
+### Restoring an off-site backup
+
+On any machine with the qinqin binary or image (or the `age` tool, version 1.3 or newer):
+
+1. Download the newest `qinqin-backup-…tar.gz.age` and the `qinqin-backup-key-<key>.age` whose `<key>` matches it
+   (with your provider's console, `rclone`, `aws s3 cp`, the Nextcloud web page…).
+2. Decrypt: `qinqin backup-decrypt --key qinqin-backup-key-<key>.age --in qinqin-backup-….tar.gz.age --out backup.tar.gz`
+   (it asks for the passphrase; `QINQIN_BACKUP_PASSPHRASE` works for scripts). In Docker:
+   `docker run --rm -it -v "$PWD:/work" -w /work <image> qinqin backup-decrypt …`. Or with age:
+   `age -d -o key.txt qinqin-backup-key-<key>.age` and `age -d -i key.txt -o backup.tar.gz qinqin-backup-….tar.gz.age`
+   (delete `key.txt` afterwards).
+3. Restore `backup.tar.gz` as in [Restoring a server backup](#restoring-a-server-backup-offline), with the same
+   `QINQIN_SECRET`.
+
 ## Rotating `QINQIN_SECRET`
 
-Put the old value into `QINQIN_SECRET_PREVIOUS`, set the new one in `QINQIN_SECRET`, and restart once. At start the AI keys, the SMTP password and the authenticator secrets sealed with the previous secret are re-encrypted with the new one (the log gives counts, for example `rotated 3 AI keys to the new QINQIN_SECRET`); then remove `QINQIN_SECRET_PREVIOUS`. A key sealed with a secret the server no longer knows shows as "enter it again" instead of failing. Keep the secret backed up separately from `/data`.
+`qinqin secret rotate` re-seals every value in one transaction and changes nothing when a value opens with neither
+secret; `qinqin secret status` shows what is sealed with which secret ([Secrets at rest, rotation and
+backups](Admin-secrets#checking-and-rotating-qinqin_secret)). Or put the old value into `QINQIN_SECRET_PREVIOUS`, set
+the new one in `QINQIN_SECRET`, and restart once. At start the AI keys, the SMTP password, the off-site backup credential and the authenticator secrets sealed with the previous secret are re-encrypted with the new one (the log gives counts, for example `rotated 3 AI keys to the new QINQIN_SECRET`); then remove `QINQIN_SECRET_PREVIOUS`. A key sealed with a secret the server no longer knows shows as "enter it again" instead of failing. Keep the secret backed up separately from `/data`.
 
 ## The command line
 
@@ -55,8 +128,11 @@ Run these inside the container: `docker compose exec qinqin qinqin <command>`, o
 |---|---|
 | `qinqin serve [--addr :8080]` | The server; the default command of the image |
 | `qinqin seed [--packs <dir>[,<dir>...]]` | Installs every pack found under the pack roots and builds their data packages. Idempotent: re-running replaces each pack's own rows only. Run it while the server is idle (a write waits at most 5 seconds). Under Docker it sees only the image's packs; mount extra folders and name all roots with `--packs` ([Deploying](Admin-deploying#what-qinqin-seed-does)). Run it again when an upgrade's log asks for it ([Upgrading](Admin-upgrading)) |
-| `qinqin adduser --username <name> [--admin]` | Creates a user. The password (10 to 256 characters, not the username) comes from `QINQIN_PASSWORD` or else one line of standard input; a terminal echoes what is typed, so for a script prefer the variable or a pipe |
+| `qinqin adduser --username <name> [--admin]` | Creates a user. The password (the password policy, [Users and registration](Admin-users-and-registration)) comes from `QINQIN_PASSWORD` or else one line of standard input; a terminal echoes what is typed, so for a script prefer the variable or a pipe |
 | `qinqin recover --username <name> [--enable] [--admin] [--reset-mfa]` | For a locked-out account: sets a new temporary password, which must be changed at the next sign-in, and ends every session of the account. The password comes from `QINQIN_PASSWORD` or one line of standard input; a terminal echoes what you type, so prefer the variable or a pipe. `--enable` re-enables a disabled account; `--admin` makes it an administrator (on a disabled account it needs `--enable`); `--reset-mfa` also removes the authenticator, the recovery codes and the email-code method. Pending reset links are cancelled |
 | `qinqin backup --out <file or -> [--only db,books,packs,audio]` | The server archive, as above |
+| `qinqin doctor [--json] [--quick] [--fix] [--remove-orphans] [--packs <dir>[,<dir>...]]` | The health checks: database, packs, download packages, search, settings, storage and bundled packs, with the fix for each finding; exit code 1 on a problem. `--fix` applies the safe repairs; never migrates. See [Health checks](Admin-health) |
+| `qinqin secret status`, `qinqin secret rotate`, `qinqin secret forget-unreadable` | Counts the sealed values per secret; re-seals what `QINQIN_SECRET_PREVIOUS` sealed under `QINQIN_SECRET` in one transaction (nothing changes if anything opens with neither); clears values no secret opens. The secrets come from the two variables, never from arguments ([Secrets at rest](Admin-secrets)) |
+| `qinqin backup-decrypt --key <key file> --in <backup> --out <file or ->` | Decrypts an [off-site backup](#restoring-an-off-site-backup) into the server archive. The passphrase comes from `QINQIN_BACKUP_PASSPHRASE` or one line of standard input (a terminal echoes it). Needs no data directory and no `QINQIN_SECRET` |
 
 Example: `docker compose exec -e QINQIN_PASSWORD='a new temporary one' qinqin qinqin recover --username alice --reset-mfa`. An administrator without a prompt (a script or provisioning, with `QINQIN_BOOTSTRAP_ADMIN=off` so the server does not also create `admin`): `docker compose exec -e QINQIN_PASSWORD='at least ten characters' qinqin qinqin adduser --admin --username you`.

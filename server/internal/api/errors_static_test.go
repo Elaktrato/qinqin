@@ -57,11 +57,14 @@ var statusNames = map[string]int{
 	// Success and redirect statuses: never errors.
 	"StatusOK": 200, "StatusCreated": 201, "StatusAccepted": 202, "StatusNoContent": 204,
 	"StatusPartialContent": 206, "StatusNotModified": 304,
+	// The provider callback's redirect to the web app (#337).
+	"StatusSeeOther": 303,
 }
 
 // passThroughStatus are the functions that forward a status they were
 // given (the writers themselves); their status argument is not checked.
-var passThroughStatus = map[string]bool{"writeError": true, "writeJSON": true, "WriteHeader": true}
+// replayHeld sends on the answer the social guard held back in tests (#329).
+var passThroughStatus = map[string]bool{"writeError": true, "writeJSON": true, "WriteHeader": true, "replayHeld": true}
 
 // statusValues resolves a status argument to the net/http constants it can
 // hold: an http.StatusX constant, or a local variable every assignment of
@@ -104,6 +107,10 @@ func statusValues(fn *ast.FuncDecl, e ast.Expr) (vals []int, ok bool) {
 // writeError, each with every code it can produce. A computed code anywhere
 // else fails: name the code at the call site.
 var dynamicCodeWriters = map[string][]string{
+	// The upload intake's refusals (uploads.go, #324): every rule's tooLarge
+	// and badType code and the shared ones (TestIntakeCodesAreListed).
+	"writeUploadError": {"bad_request", "upload_timeout", "too_large", "photo_too_large", "backup_too_large",
+		"pack_invalid", "epub_unreadable", "import_unsupported", "unsupported_image", "backup_invalid", "theme_invalid"},
 	// The AI error mapper (handlers_ai.go): the codes of ai.Error.
 	"writeAIError": {"bad_request", "busy", "rate_limited", "no_key", "no_selection", "provider_disabled", "ai_disabled",
 		"key_undecryptable", "in_flight", "no_vision", "unknown_provider", "invalid_model", "invalid_key",

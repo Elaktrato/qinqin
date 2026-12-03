@@ -22,11 +22,16 @@
 	import { emailSection } from '$lib/account/emailView';
 	import DeleteAccountDialog from './DeleteAccountDialog.svelte';
 	import YourData from '$lib/account/YourData.svelte';
+	import AccountStorage from './AccountStorage.svelte';
 	import ProfilePicture from '$lib/account/ProfilePicture.svelte';
 	import TwoFactorManage from '$lib/account/TwoFactorManage.svelte';
+	import Passkeys from '$lib/account/Passkeys.svelte';
+	import LinkedAccounts from '$lib/account/LinkedAccounts.svelte';
 	import EmailVerify from '$lib/account/EmailVerify.svelte';
+	import PasskeyConfirm from '$lib/account/PasskeyConfirm.svelte';
 	import { mailAvailable } from '$lib/account/mfaView';
-	import { confirmProblem, passwordHint, passwordProblem } from '$lib/account/passwordRules';
+	import { DEFAULT_POLICY, confirmProblem, passwordProblem, type PasswordPolicy } from '$lib/account/passwordRules';
+	import PasswordRules from '$lib/account/PasswordRules.svelte';
 	import {
 		logoutEverywhereConfirm,
 		sessionRows,
@@ -36,8 +41,12 @@
 	import AccessTokens from './AccessTokens.svelte';
 	import { containmentNote } from '$lib/account/tokensView';
 	import { Button, Field, Section, Select } from '$lib/ui';
-	import { useApp } from '$lib/context/context';
+	import { useApp, useOptionalSession } from '$lib/context/context';
 	const app = useApp();
+	// #319: the caller's groups may fix the interface language (the server refuses a change).
+	const optionalSession = useOptionalSession();
+	const languageAllowed = $derived(optionalSession?.permissions.can('changeLanguage') ?? true);
+	const friendsAllowed = $derived(optionalSession?.permissions.can('social') ?? true);
 
 	let current = $state('');
 	let next = $state('');
@@ -85,12 +94,19 @@
 	let deleting = $state(false);
 	const emailView = $derived(emailSection(emailPolicy, app.auth.user?.email ?? null));
 
-	async function saveEmail(next: string | null): Promise<void> {
+	// The address is the recovery channel: a full session gives the second step too, whatever it is (#330 review):
+	// an authenticator or recovery code, a recovery code when it is a passkey, or a passkey confirmation instead.
+	const emailMfa = $derived(app.auth.user?.mfa);
+	const emailNeedsCode = $derived(!!emailMfa?.totp || (emailMfa?.passkeys ?? 0) > 0);
+
+	async function saveEmail(next: string | null, passkeyConfirmation?: string): Promise<void> {
 		if (emailBusy) return;
 		emailError = emailDone = '';
 		emailBusy = true;
 		try {
-			const res = await putEmail(next, emailPassword, emailCode.trim() || undefined);
+			const res = passkeyConfirmation
+				? await putEmail(next, undefined, undefined, passkeyConfirmation)
+				: await putEmail(next, emailPassword, emailCode.trim() || undefined);
 			verifying = res.verification === 'sent';
 			emailDone =
 				next === null
@@ -141,10 +157,12 @@
 		}
 	}
 
+	let policy = $state<PasswordPolicy>(DEFAULT_POLICY);
+
 	onMount(() => {
 		void loadSessions();
 		getAuthOptions().then(
-			(o) => ((emailPolicy = o.emailPolicy), (optionsAll = o)),
+			(o) => ((emailPolicy = o.emailPolicy), (optionsAll = o), (policy = o.passwordPolicy ?? DEFAULT_POLICY)),
 			() => undefined
 		);
 	});
@@ -155,7 +173,7 @@
 		pwError = '';
 		pwDone = '';
 		const problem =
-			passwordProblem(app.auth.user?.username ?? '', next) ?? confirmProblem(next, confirm);
+			passwordProblem(app.auth.user?.username ?? '', next, policy) ?? confirmProblem(next, confirm);
 		if (problem) {
 			pwError = problem;
 			return;
@@ -254,12 +272,16 @@
 				bind:value={emailPassword}
 				required
 			/>
-			{#if app.auth.user?.mfa?.totp}
+			{#if emailNeedsCode}
 				<label>
-					{t('settings.account.email.code')}
+					{t(emailMfa?.totp ? 'settings.account.email.code' : 'settings.account.email.recoveryCode')}
 					<input name="email-code" autocomplete="one-time-code" bind:value={emailCode} required />
 				</label>
 			{/if}
+			<PasskeyConfirm
+				disabled={emailBusy || emailDraft.trim() === ''}
+				onconfirmed={(c) => saveEmail(emailDraft.trim() === '' ? null : emailDraft.trim(), c)}
+			/>
 			{#if emailError}<p class="error" role="alert">{emailError}</p>{/if}
 			<p class="ok" role="status">{emailDone}</p>
 			<div class="actions">
@@ -284,7 +306,26 @@
 	{/if}
 </Section>
 
+<Section title={t('settings.account.groups.title')}>
+	<p class="hint">{t('settings.account.groups.hint')}</p>
+	<p><a href="/groups">{t('settings.account.groups.open')}</a></p>
+</Section>
+
+{#if friendsAllowed}
+	<Section title={t('settings.account.friends.title')}>
+		<p class="hint">{t('settings.account.friends.hint')}</p>
+		<p><a href="/friends">{t('settings.account.friends.open')}</a></p>
+	</Section>
+	<Section title={t('settings.account.challenges.title')}>
+		<p class="hint">{t('settings.account.challenges.hint')}</p>
+		<p><a href="/challenges">{t('settings.account.challenges.open')}</a></p>
+	</Section>
+{/if}
+
 <Section title={t('settings.account.interfaceLanguage.title')}>
+	{#if !languageAllowed}
+		<p class="hint">{t('groups.permissions.off.changeLanguage')}</p>
+	{:else}
 	<form onsubmit={saveLanguage} class="stack">
 		<Select
 			label={t('settings.account.interfaceLanguage.label')}
@@ -302,10 +343,15 @@
 			>{languageBusy ? t('settings.account.interfaceLanguage.saving') : t('settings.account.interfaceLanguage.save')}</Button
 		>
 	</form>
+	{/if}
 </Section>
 
 <TwoFactorManage options={optionsAll} />
+<Passkeys />
+<LinkedAccounts />
 
+<!-- An account made through a sign-in provider sets its first password under Linked accounts (#337). -->
+{#if app.auth.user?.hasPassword !== false}
 <Section title={t('settings.account.password.title')}>
 	<form onsubmit={submitPassword} class="stack">
 		<Field
@@ -323,7 +369,7 @@
 			bind:value={next}
 			required
 		/>
-		<p class="hint" id="account-password-rules">{passwordHint()}</p>
+		<PasswordRules id="account-password-rules" password={next} username={app.auth.user?.username ?? ''} {policy} />
 		<Field
 			label={t('settings.account.password.repeat')}
 			type="password"
@@ -343,6 +389,7 @@
 		>
 	</form>
 </Section>
+{/if}
 
 <Section title={t('settings.account.sessions.title')}>
 	<p class="hint">{t('settings.account.sessions.intro')}</p>
@@ -400,6 +447,8 @@
 {#key tokensKey}
 	<AccessTokens oncount={(n) => (tokenCount = n)} />
 {/key}
+
+<AccountStorage />
 
 <YourData />
 

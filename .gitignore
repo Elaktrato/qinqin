@@ -9,7 +9,8 @@
 # images packs built by scripts/prepare-images-pack.mjs (CC BY-SA 4.0 pictures; never committed)
 /plugins/data-images/
 # upstream downloads of data tooling (the pinned Tatoeba export of
-# server/tools/tatoeba, its reports and review samples; never committed)
+# server/tools/tatoeba, the kaikki.org extracts of server/tools/wiktionary,
+# their reports and review samples; never committed)
 /plugins/upstream/
 # font packs built by scripts/prepare-font-pack.mjs (large; never committed)
 /plugins/data-fonts/
@@ -42,3 +43,6 @@ syllabus*.tsv
 
 # the owner's own Yomitan dictionary for local import tests (commercial; never committed)
 /example dictionary local/
+
+# Trivy ignore file, generated in CI from .github/vulnerability-exceptions.json (scripts/vuln-gate.mjs)
+/.trivyignore.yaml

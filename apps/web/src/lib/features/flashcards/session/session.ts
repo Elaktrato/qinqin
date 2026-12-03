@@ -8,6 +8,7 @@ import { t } from '$lib/i18n';
 import { appPath } from '$lib/routing/here';
 import { parseNewOrder, type SessionNewOrder } from '$lib/studycore/newOrder';
 import type { TypeOrder } from './sessionMix';
+import { parsePracticeConfig, type PracticeConfig } from './practiceSession';
 import { CARD_KINDS } from '$lib/studycore/types';
 
 /**
@@ -52,8 +53,16 @@ export interface StudySessionConfig {
 	from?: string;
 	/** Run the grammar review round after the cards (#181, the setup's `grammar` while the feature is on). */
 	grammar?: boolean;
-	/** Only these cards, when due (the mistake notebook's "Practise my mistakes", #227); absent: every card. */
+	/**
+	 * Only these cards, when due (the mistake notebook's "Practise my mistakes", #227); absent: every card. A cram
+	 * session over a list of cards (#303, `practice.source` "cards") studies exactly these, due or not.
+	 */
 	cardIds?: string[];
+	/**
+	 * A practice session (#303, practiceSession.ts): review ahead or cram, which leaves the schedule alone unless
+	 * review ahead counts as real reviews. Absent: an ordinary session.
+	 */
+	practice?: PracticeConfig;
 }
 
 /** sessionNewOrder is the setup's order of new cards, random by default. */
@@ -86,7 +95,9 @@ export const CARD_TYPES = [
 	{ id: 'tone', get label() { return t('study.cardType.tone'); }, available: true },
 	{ id: 'reverse', get label() { return t('study.cardType.reverse'); }, available: true },
 	{ id: 'cloze', get label() { return t('study.cardType.cloze'); }, available: true },
-	{ id: 'read', get label() { return t('study.cardType.read'); }, available: true }
+	{ id: 'read', get label() { return t('study.cardType.read'); }, available: true },
+	{ id: 'listening', get label() { return t('study.cardType.listening'); }, available: true },
+	{ id: 'dictation', get label() { return t('study.cardType.dictation'); }, available: true }
 ] as const;
 
 /** The documented starting point: General deck, 20 new, 100 reviews. */
@@ -197,9 +208,12 @@ function parseConfig(raw: string): StudySessionConfig | null {
 	}
 
 	if (!isRecord(parsed)) return null;
-	const { mode, schemeId, levelName, deckIds, newLimit, reviewLimit, cardTypes, newOrder, studyAll, seed, typeOrder, from, grammar, cardIds } =
+	const { mode, schemeId, levelName, deckIds, newLimit, reviewLimit, cardTypes, newOrder, studyAll, seed, typeOrder, from, grammar, cardIds, practice } =
 		parsed;
 	if (!isStringArray(deckIds) || !isStringArray(cardTypes)) return null;
+	// A practice member that cannot be read drops the setup: it must never run as an ordinary session (#303).
+	const practiceConfig = practice === undefined ? null : parsePracticeConfig(practice);
+	if (practice !== undefined && practiceConfig === null) return null;
 	if (typeof newLimit !== 'number' || typeof reviewLimit !== 'number') return null;
 
 	// Only a path of this app: a stored address cannot send Back to another site.
@@ -223,7 +237,8 @@ function parseConfig(raw: string): StudySessionConfig | null {
 		...(typeof seed === 'number' && Number.isFinite(seed) ? { seed } : {}),
 		// An unknown order of card types is the default (mixed); it never discards the setup.
 		...(typeOrder === 'mixed' || typeOrder === 'grouped' ? { typeOrder } : {}),
-		...(origin !== null ? { from: origin } : {})
+		...(origin !== null ? { from: origin } : {}),
+		...(practiceConfig !== null ? { practice: practiceConfig } : {})
 	};
 	// A missing or unreadable order is the default (random); it never discards the setup.
 	if (newOrder === 'deck' || newOrder === 'random') config.newOrder = newOrder;

@@ -1,13 +1,17 @@
 package api_test
 
 import (
+	"context"
 	"io"
 	"net/http"
 	"strconv"
 	"strings"
 	"testing"
 
+	"qinqin/internal/lang"
+	"qinqin/internal/levels"
 	"qinqin/internal/model"
+	"qinqin/internal/pack"
 )
 
 func postBases(t *testing.T, tsURL, token string, body any) *http.Response {
@@ -129,5 +133,74 @@ func TestEntryBasesAppliesOnlyTheCallersOverlay(t *testing.T) {
 	entry := getEntryBody(t, ts.URL, fa)
 	if entry.Written != b.Written {
 		t.Errorf("anonymous entry %q vs bob's base %q", entry.Written, b.Written)
+	}
+}
+
+// #305: "with" adds the entry's glosses (sense order, distinct, at most 8)
+// and its lowest level per scheme; unknown names are ignored, and without
+// "with" the rows carry neither member.
+func TestEntryBasesWithGlossesAndLevels(t *testing.T) {
+	lang.Register(lang.Zh{})
+	ts, sqlDB := newServer(t)
+	ids := seedSchemeEntries(t, sqlDB)
+	pk, err := pack.LoadPack(levelsFixture)
+	if err != nil {
+		t.Fatalf("load fixture pack: %v", err)
+	}
+	if _, err := levels.Import(context.Background(), sqlDB, pk); err != nil {
+		t.Fatalf("import fixture scheme: %v", err)
+	}
+	alice := registerUser(t, ts.URL, "alice", "")
+
+	type level struct {
+		Scheme string `json:"scheme"`
+		Level  string `json:"level"`
+	}
+	type row struct {
+		ID      int64     `json:"id"`
+		Written string    `json:"written"`
+		Glosses *[]string `json:"glosses"`
+		Levels  *[]level  `json:"levels"`
+	}
+	read := func(body map[string]any) []row {
+		t.Helper()
+		resp := postBases(t, ts.URL, alice, body)
+		if resp.StatusCode != http.StatusOK {
+			t.Fatalf("status = %d", resp.StatusCode)
+		}
+		var got []row
+		decodeJSON(t, resp, &got)
+		return got
+	}
+
+	plain := read(map[string]any{"ids": []int64{ids.nihao}})
+	if len(plain) != 1 || plain[0].Glosses != nil || plain[0].Levels != nil {
+		t.Fatalf("without with: %+v, want no glosses or levels", plain)
+	}
+
+	got := read(map[string]any{"ids": []int64{ids.nihao, ids.yinhang}, "with": []string{"glosses", "levels", "later"}})
+	if len(got) != 2 {
+		t.Fatalf("rows = %+v", got)
+	}
+	if got[0].Glosses == nil || len(*got[0].Glosses) != 1 || (*got[0].Glosses)[0] != "hello" {
+		t.Errorf("你好 glosses = %v, want [hello]", got[0].Glosses)
+	}
+	if got[0].Levels == nil || len(*got[0].Levels) != 1 || (*got[0].Levels)[0] != (level{"HSK mini", "1"}) {
+		t.Errorf("你好 levels = %+v, want HSK mini 1", got[0].Levels)
+	}
+	if got[1].Glosses == nil || len(*got[1].Glosses) != 1 || (*got[1].Glosses)[0] != "bank" {
+		t.Errorf("银行 glosses = %v, want [bank]", got[1].Glosses)
+	}
+	if got[1].Levels == nil || len(*got[1].Levels) != 1 || (*got[1].Levels)[0] != (level{"HSK mini", "2"}) {
+		t.Errorf("银行 levels = %+v, want HSK mini 2", got[1].Levels)
+	}
+
+	only := read(map[string]any{"ids": []int64{ids.hao}, "with": []string{"levels"}})
+	if len(only) != 1 || only[0].Glosses != nil || only[0].Levels == nil {
+		t.Errorf("with levels only: %+v, want levels (a list) and no glosses", only)
+	}
+
+	if resp := postBases(t, ts.URL, alice, map[string]any{"ids": []int64{ids.nihao}, "with": "glosses"}); resp.StatusCode != http.StatusBadRequest {
+		t.Errorf("with as a string: status = %d, want 400", resp.StatusCode)
 	}
 }

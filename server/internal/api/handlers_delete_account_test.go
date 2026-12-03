@@ -34,7 +34,7 @@ func TestAdminDeletesUserEverythingGoes(t *testing.T) {
 	if r := doJSON(t, "DELETE", ts.URL, "/api/admin/users/"+itoa(ownerID), owner, map[string]string{"confirm": "owner"}); r.StatusCode != 409 {
 		t.Errorf("admin deleting self via admin route = %d, want 409", r.StatusCode)
 	}
-	if r := doJSON(t, "DELETE", ts.URL, path, owner, map[string]string{"confirm": "bobby", "currentPassword": "secret-pass-owner"}); r.StatusCode != 204 {
+	if r := doJSON(t, "DELETE", ts.URL, path, owner, map[string]string{"confirm": "bobby", "currentPassword": "Secret-pass-1-owner"}); r.StatusCode != 204 {
 		t.Fatalf("delete = %d", r.StatusCode)
 	}
 	if r := doJSON(t, "GET", ts.URL, "/api/auth/me", bob, nil); r.StatusCode != 401 {
@@ -58,7 +58,7 @@ func TestAdminDeletesUserEverythingGoes(t *testing.T) {
 	if r := doJSON(t, "DELETE", ts.URL, path, owner, map[string]string{"confirm": "bobby"}); r.StatusCode != 404 {
 		t.Errorf("delete again = %d, want 404", r.StatusCode)
 	}
-	if st, _ := loginRaw(t, ts.URL, "bobby", "secret-pass-bobby"); st != 401 {
+	if st, _ := loginRaw(t, ts.URL, "bobby", "Secret-pass-1-bobby"); st != 401 {
 		t.Errorf("login as the deleted user = %d", st)
 	}
 }
@@ -73,7 +73,7 @@ func TestSelfDeleteNeedsPasswordAndUsername(t *testing.T) {
 	if prev["sessions"] != 1 {
 		t.Errorf("preview = %v", prev)
 	}
-	if r := doJSON(t, "DELETE", ts.URL, "/api/account", bob, map[string]string{"password": "secret-pass-bobby", "confirm": "nope"}); r.StatusCode != 422 {
+	if r := doJSON(t, "DELETE", ts.URL, "/api/account", bob, map[string]string{"password": "Secret-pass-1-bobby", "confirm": "nope"}); r.StatusCode != 422 {
 		t.Errorf("confirm mismatch = %d", r.StatusCode)
 	}
 	r := doJSON(t, "DELETE", ts.URL, "/api/account", bob, map[string]string{"password": "wrong-password-x", "confirm": "bobby"})
@@ -85,7 +85,7 @@ func TestSelfDeleteNeedsPasswordAndUsername(t *testing.T) {
 	if r := doJSON(t, "GET", ts.URL, "/api/auth/me", bob, nil); r.StatusCode != 200 {
 		t.Errorf("session lost after a wrong password: %d", r.StatusCode)
 	}
-	if r := doJSON(t, "DELETE", ts.URL, "/api/account", bob, map[string]string{"password": "secret-pass-bobby", "confirm": "bobby"}); r.StatusCode != 204 {
+	if r := doJSON(t, "DELETE", ts.URL, "/api/account", bob, map[string]string{"password": "Secret-pass-1-bobby", "confirm": "bobby"}); r.StatusCode != 204 {
 		t.Fatalf("self delete = %d", r.StatusCode)
 	}
 	if r := doJSON(t, "GET", ts.URL, "/api/auth/me", bob, nil); r.StatusCode != 401 {
@@ -95,7 +95,7 @@ func TestSelfDeleteNeedsPasswordAndUsername(t *testing.T) {
 		t.Error("user row remains")
 	}
 	// the last administrator cannot delete themselves
-	r = doJSON(t, "DELETE", ts.URL, "/api/account", owner, map[string]string{"password": "secret-pass-owner", "confirm": "owner"})
+	r = doJSON(t, "DELETE", ts.URL, "/api/account", owner, map[string]string{"password": "Secret-pass-1-owner", "confirm": "owner"})
 	decodeJSON(t, r, &e)
 	if r.StatusCode != 409 || e.Error != "last_admin" {
 		t.Errorf("last admin self delete = %d %s", r.StatusCode, e.Error)

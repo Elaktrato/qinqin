@@ -20,6 +20,20 @@ export interface EntrySense {
 	xrefs: string[];
 	/** A Yomitan sense's structured content, tag notes and kanji info (richGloss.ts); absent otherwise. */
 	rich?: unknown;
+	/** A group or personal dictionary's sense (#318); absent for a server dictionary. */
+	scope?: DictionaryScope;
+	/** An approved dictionary correction changed or added this sense (#333); absent otherwise. */
+	corrected?: 'server' | 'group';
+}
+
+/** The scope a dictionary is installed in (#318, docs/contracts/yomitan/README.md "Scopes"). */
+export type DictionaryScope = 'server' | 'group' | 'personal';
+
+/** The label key of a group or personal dictionary, null for a server one (the page shows no label). */
+export function scopeLabelKey(scope: DictionaryScope | undefined): 'entry.page.scopePersonal' | 'entry.page.scopeGroup' | null {
+	if (scope === 'personal') return 'entry.page.scopePersonal';
+	if (scope === 'group') return 'entry.page.scopeGroup';
+	return null;
 }
 
 /**

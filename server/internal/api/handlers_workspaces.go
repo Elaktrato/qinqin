@@ -9,6 +9,7 @@ import (
 	"strconv"
 	"time"
 
+	"qinqin/internal/permissions"
 	"qinqin/internal/workspaces"
 )
 
@@ -159,6 +160,15 @@ func (s *server) handleUpdateWorkspace(w http.ResponseWriter, r *http.Request) {
 		merged, err := json.Marshal(obj)
 		if err != nil {
 			writeInternal(w, r)
+			return
+		}
+		// #319: changing the workspace's interface language needs changeLanguage.
+		changes, err := s.workspaceLanguageChanges(r.Context(), u.ID, id, merged)
+		if err != nil {
+			writeInternal(w, r)
+			return
+		}
+		if changes && !s.requirePermission(w, r, u, permissions.ChangeLanguage) {
 			return
 		}
 		patch.Settings = merged

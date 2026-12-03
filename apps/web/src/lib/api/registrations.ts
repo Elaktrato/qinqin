@@ -1,0 +1,35 @@
+// The registration approval queue (#321, docs/contracts/auth/registrations.json).
+import { api } from './client';
+import type { User } from '$lib/auth/auth.svelte';
+
+export interface RegistrationRequest {
+	id: number;
+	username: string;
+	/** As typed at sign-up, unverified; null when none was given. */
+	email: string | null;
+	createdAt: string;
+	/** When the sign-up is deleted if nobody decides (30 days after it was made). */
+	expiresAt: string;
+	/** The group of a group admin's invite, pre-selected on approval. */
+	group: { id: number; name: string } | null;
+}
+
+export interface RegistrationList {
+	requests: RegistrationRequest[];
+	/** The queue cap. */
+	max: number;
+}
+
+export async function listRegistrations(): Promise<RegistrationList> {
+	const out = await api<RegistrationList>('/api/admin/registrations');
+	return { requests: Array.isArray(out?.requests) ? out.requests : [], max: out?.max ?? 0 };
+}
+
+/** `notified`: a decision mail was queued (mail is set up and the sign-up gave an address). */
+export function approveRegistration(id: number, body: { groupIds: number[]; message: string }): Promise<{ user: User; notified: boolean }> {
+	return api(`/api/admin/registrations/${id}/approve`, { method: 'POST', body });
+}
+
+export function denyRegistration(id: number, message: string): Promise<{ notified: boolean }> {
+	return api(`/api/admin/registrations/${id}/deny`, { method: 'POST', body: { message } });
+}

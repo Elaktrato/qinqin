@@ -12,11 +12,16 @@ export interface CardAudio {
 	speakText: string;
 	lang: string;
 	deviceVoice: boolean;
+	/** The AI voice is on (#301): it speaks where there is no clip, before the device voice. */
+	ai?: boolean;
 }
 
-/** cardAudio is the audio of a card's entry: its headword clips, with the device-voice fallback per the settings. */
-export function cardAudio(entry: Entry, res: AudioResolution | null | undefined, settings: AudioSettings): CardAudio {
-	return { clips: headwordClips(res ?? null), speakText: entry.written, lang: entry.language, deviceVoice: settings.deviceVoice };
+/**
+ * cardAudio is the audio of a card's entry: its headword clips, with the AI voice (`ai`, #301) and the device-voice
+ * fallback per the settings.
+ */
+export function cardAudio(entry: Entry, res: AudioResolution | null | undefined, settings: AudioSettings, ai = false): CardAudio {
+	return { clips: headwordClips(res ?? null), speakText: entry.written, lang: entry.language, deviceVoice: settings.deviceVoice, ...(ai ? { ai } : {}) };
 }
 
 /**
@@ -33,11 +38,6 @@ export function autoplayDue(i: {
 	key: string;
 }): boolean {
 	return i.done && i.autoplay && i.ready && i.playedFor !== i.key;
-}
-
-/** isPlayKey is the study key `p` (the session only honours it after the reveal). */
-export function isPlayKey(e: { key: string; ctrlKey?: boolean; metaKey?: boolean; altKey?: boolean }): boolean {
-	return !e.ctrlKey && !e.metaKey && !e.altKey && e.key.toLowerCase() === 'p';
 }
 
 /** preloadClips warms the clip cache of a card that is about to be shown. */

@@ -1,0 +1,282 @@
+<script lang="ts">
+	// Import your own text (#69, docs/contracts/library/README.md "Importing your own text"): paste, a file or a web
+	// address; Next asks the server for a preview (title, language, format, chapters), the confirm step lets the
+	// title be changed and imports. The input is sent again for the import: the server keeps nothing in between.
+	import { tick } from 'svelte';
+	import { t } from '$lib/i18n';
+	import { Button, Field, Tabs } from '$lib/ui';
+	import { importText, previewImport, type ImportKind, type ImportPreview } from '$lib/api/library';
+	import type { Book } from '$lib/api/types';
+	import { languageLabel } from '$lib/languages';
+	import { apiErrorMessage } from './errors';
+	import { bookHref } from './route';
+	import { IMPORT_ACCEPT, formatLabel, importProblem, languageConflict } from './textImport';
+
+	let {
+		workspaceId,
+		language,
+		onimported
+	}: {
+		workspaceId: number;
+		/** The workspace's language: imported books must be in it. */
+		language: string;
+		onimported: (book: Book) => void;
+	} = $props();
+
+	/** How many chapter titles the confirm step lists. */
+	const SHOWN = 5;
+
+	let tab = $state('paste');
+	const kind = $derived(tab as ImportKind);
+	let text = $state('');
+	let file = $state<File | undefined>(undefined);
+	let url = $state('');
+	let title = $state('');
+	let preview = $state<ImportPreview | null>(null);
+	let busy = $state(false);
+	let error = $state('');
+	let added = $state<Book | null>(null);
+	let fileInput = $state<HTMLInputElement | undefined>(undefined);
+	let confirmHeading = $state<HTMLElement | undefined>(undefined);
+
+	const tabs = $derived([
+		{ id: 'paste', label: t('reader.import.tab.paste') },
+		{ id: 'file', label: t('reader.import.tab.file') },
+		{ id: 'url', label: t('reader.import.tab.url') }
+	]);
+	const conflict = $derived(preview ? languageConflict(preview, language) : '');
+	const format = $derived.by(() => {
+		if (!preview) return '';
+		const name = formatLabel(preview.format);
+		return preview.encoding && preview.encoding !== 'UTF-8'
+			? t('reader.import.withEncoding', { format: name, encoding: preview.encoding })
+			: name;
+	});
+
+	function input() {
+		return { kind, workspaceId, text, file, url: url.trim() };
+	}
+
+	async function next(): Promise<void> {
+		error = '';
+		added = null;
+		const problem = importProblem({ kind, text, file, url });
+		if (problem) {
+			error = problem;
+			return;
+		}
+		busy = true;
+		try {
+			const p = await previewImport(input());
+			preview = p;
+			title = p.title;
+			await tick();
+			confirmHeading?.focus();
+		} catch (err) {
+			error = apiErrorMessage(err, kind === 'file' ? 'fileImport' : 'textImport');
+		} finally {
+			busy = false;
+		}
+	}
+
+	async function commit(): Promise<void> {
+		error = '';
+		busy = true;
+		try {
+			const book = await importText({ ...input(), title: title.trim() });
+			added = book;
+			preview = null;
+			text = '';
+			file = undefined;
+			url = '';
+			if (fileInput) fileInput.value = '';
+			onimported(book);
+		} catch (err) {
+			error = apiErrorMessage(err, kind === 'file' ? 'fileImport' : 'textImport');
+		} finally {
+			busy = false;
+		}
+	}
+
+	function back(): void {
+		preview = null;
+		error = '';
+	}
+
+	function onFile(event: Event): void {
+		file = (event.currentTarget as HTMLInputElement).files?.[0];
+		error = '';
+	}
+</script>
+
+<div class="import">
+	{#if preview}
+		<section class="confirm" aria-labelledby="import-confirm-heading">
+			<h3 id="import-confirm-heading" tabindex="-1" bind:this={confirmHeading}>{t('reader.import.confirmHeading')}</h3>
+			<Field label={t('reader.import.titleLabel')} bind:value={title} lang={preview.language} maxlength={200} />
+			<dl aria-label={t('reader.import.facts')}>
+				<div>
+					<dt>{t('reader.import.languageTerm')}</dt>
+					<dd>{languageLabel(preview.language)}</dd>
+				</div>
+				<div>
+					<dt>{t('reader.import.formatTerm')}</dt>
+					<dd>{format}</dd>
+				</div>
+				<div>
+					<dt>{t('reader.import.sizeTerm')}</dt>
+					<dd>{t('reader.import.characters', { count: preview.characters })}</dd>
+				</div>
+				<div>
+					<dt>{t('reader.import.chaptersTerm')}</dt>
+					<dd>{t('reader.library.chapters', { count: preview.chapterCount })}</dd>
+				</div>
+			</dl>
+			<ol class="chapters" lang={preview.language}>
+				{#each preview.chapters.slice(0, SHOWN) as chapter, i (i)}
+					<li>{chapter.title || t('reader.chapter', { n: i + 1 })}</li>
+				{/each}
+			</ol>
+			{#if preview.chapterCount > SHOWN}
+				<p class="more">{t('reader.import.moreChapters', { count: preview.chapterCount - SHOWN })}</p>
+			{/if}
+			{#if conflict}
+				<p class="error" role="alert">{conflict}</p>
+			{/if}
+			<div class="row">
+				<Button variant="primary" busy={busy} disabled={busy || !!conflict} onclick={commit}
+					>{t('reader.import.import')}</Button
+				>
+				<Button disabled={busy} onclick={back}>{t('common.action.back')}</Button>
+			</div>
+		</section>
+	{:else}
+		<Tabs label={t('reader.import.tabs')} {tabs} bind:selected={tab} onselect={() => (error = '')}>
+			{#snippet panel(id: string)}
+				<div class="panel">
+					{#if id === 'paste'}
+						<Field
+							label={t('reader.import.textLabel')}
+							hint={t('reader.import.textHint')}
+							multiline
+							bind:value={text}
+							lang={language}
+						/>
+					{:else if id === 'file'}
+						<input
+							bind:this={fileInput}
+							class="visually-hidden"
+							type="file"
+							accept={IMPORT_ACCEPT}
+							aria-label={t('reader.import.fileLabel')}
+							onchange={onFile}
+							disabled={busy}
+						/>
+						<div class="row">
+							<Button disabled={busy} onclick={() => fileInput?.click()}>{t('reader.import.chooseFile')}</Button>
+							{#if file}<span class="chosen">{t('reader.import.chosenFile', { name: file.name })}</span>{/if}
+						</div>
+						<p class="hint">{t('reader.import.fileHint')}</p>
+					{:else}
+						<Field
+							label={t('reader.import.urlLabel')}
+							hint={t('reader.import.urlHint')}
+							type="url"
+							inputmode="url"
+							autocomplete="url"
+							bind:value={url}
+						/>
+					{/if}
+				</div>
+			{/snippet}
+		</Tabs>
+		<div class="row">
+			<Button variant="primary" busy={busy} disabled={busy} onclick={next}>{t('reader.import.next')}</Button>
+		</div>
+	{/if}
+
+	<p class="status" role="status" aria-live="polite">
+		{#if busy}{preview ? t('reader.import.importing') : t('reader.import.reading')}{:else if added}{t(
+				'reader.library.added',
+				{ title: added.title }
+			)}
+			<a href={bookHref(added.id, 0)}>{t('reader.import.read')}</a>{/if}
+	</p>
+	{#if error && !conflict}
+		<p class="error" role="alert">{error}</p>
+	{/if}
+</div>
+
+<style>
+	.import {
+		display: grid;
+		gap: var(--space-3);
+		min-width: 0;
+	}
+
+	.panel {
+		display: grid;
+		gap: var(--space-2);
+		padding-block: var(--space-3);
+		min-width: 0;
+	}
+
+	.row {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-2);
+		align-items: center;
+	}
+
+	.chosen {
+		overflow-wrap: anywhere;
+		min-width: 0;
+	}
+
+	.hint,
+	.more {
+		margin: 0;
+		font-size: var(--font-size-label);
+		color: var(--readable-muted);
+	}
+
+	.confirm {
+		display: grid;
+		gap: var(--space-3);
+		min-width: 0;
+	}
+
+	.confirm h3 {
+		margin: 0;
+	}
+
+	dl {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+		gap: var(--space-2) var(--space-4);
+		margin: 0;
+	}
+
+	dt {
+		font-size: var(--font-size-label);
+		color: var(--readable-muted);
+	}
+
+	dd {
+		margin: 0;
+		overflow-wrap: anywhere;
+	}
+
+	.chapters {
+		margin: 0;
+		padding-inline-start: var(--space-5);
+		overflow-wrap: anywhere;
+	}
+
+	.error {
+		margin: 0;
+		color: var(--readable-bad);
+		padding-inline-start: var(--space-2);
+		border-inline-start: 3px solid var(--bad);
+	}
+</style>

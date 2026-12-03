@@ -8,12 +8,14 @@ import { UNCONFIGURED, type PageSettings } from './settings';
 // hovered sentence and nothing else. jsdom has no layout, so the caret under the pointer is given.
 
 const FRAME_URL = 'chrome-extension://keaehilnhkohflebpfgbkgehngcoecpg/';
-const SIGNED_IN: PageSettings = { configured: true, trigger: 'shift' };
+const SIGNED_IN: PageSettings = { configured: true, enabled: true, trigger: 'shift' };
 
 /** The keys the content script registered with the background, and whether the settings were ever read. */
 let registered: string[] = [];
 let settingsRead = false;
 let registerAnswer = true;
+/** The background's settings push, as the content script listens for it. */
+let pushSettings: (message: unknown) => void = () => undefined;
 
 function browser(): AddonBrowser {
 	return {
@@ -22,6 +24,11 @@ function browser(): AddonBrowser {
 			return {};
 		},
 		saveSettings: async () => undefined,
+		loadEnabled: async () => undefined,
+		saveEnabled: async () => undefined,
+		onEnabledChange: () => () => undefined,
+		openOptions: async () => undefined,
+		openTab: async () => undefined,
 		onSettingsChange: () => {
 			settingsRead = true;
 			return () => undefined;
@@ -33,7 +40,10 @@ function browser(): AddonBrowser {
 		},
 		claimFrame: async () => false,
 		pageSettings: async () => ({ qinqin: 1, type: 'pageSettings', ...SIGNED_IN }),
-		onPageSettingsChange: () => () => undefined
+		onPageSettingsChange: (fn) => {
+			pushSettings = fn;
+			return () => undefined;
+		}
 	};
 }
 
@@ -125,6 +135,38 @@ describe('PageAgent', () => {
 		expect(document.querySelector('qinqin-addon')).toBeNull();
 	});
 
+	it('does nothing while switched off in the toolbar panel (#372)', () => {
+		start({ ...SIGNED_IN, enabled: false });
+		move({ shift: true });
+		vi.advanceTimersByTime(HOVER_DEBOUNCE_MS * 2);
+		expect(iframes).toHaveLength(0);
+		// Switched on again: the background's push is enough, no reload.
+		pushSettings({ qinqin: 1, type: 'pageSettings', ...SIGNED_IN });
+		move({ shift: true });
+		vi.advanceTimersByTime(HOVER_DEBOUNCE_MS);
+		expect(iframes).toHaveLength(1);
+	});
+
+	it('switching off closes an open popup and stops looking up (#372)', async () => {
+		start();
+		move({ shift: true });
+		vi.advanceTimersByTime(HOVER_DEBOUNCE_MS);
+		const { received, port } = await connect();
+		port.postMessage(pageMessage({ type: 'shown', start: 3, end: 4 }));
+		await new Promise((r) => setTimeout(r, 20));
+		received.length = 0;
+		pushSettings({ qinqin: 1, type: 'pageSettings', ...SIGNED_IN, enabled: false });
+		await new Promise((r) => setTimeout(r, 20));
+		expect(received).toEqual([{ qinqin: 1, type: 'close' }]);
+		received.length = 0;
+		vi.useFakeTimers();
+		move({ shift: true });
+		vi.advanceTimersByTime(HOVER_DEBOUNCE_MS * 2);
+		vi.useRealTimers();
+		await new Promise((r) => setTimeout(r, 20));
+		expect(received).toEqual([]);
+	});
+
 	it('does not look up without the trigger key, or for a touch or pen', () => {
 		start();
 		move();
@@ -149,7 +191,7 @@ describe('PageAgent', () => {
 	});
 
 	it('the trigger key is the one set: Alt, or none for plain hover', async () => {
-		start({ configured: true, trigger: 'alt' });
+		start({ configured: true, enabled: true, trigger: 'alt' });
 		move({ shift: true });
 		vi.advanceTimersByTime(HOVER_DEBOUNCE_MS);
 		expect(iframes).toHaveLength(0);
@@ -158,7 +200,7 @@ describe('PageAgent', () => {
 		expect(iframes).toHaveLength(1);
 		stop?.();
 		iframes = [];
-		start({ configured: true, trigger: 'none' });
+		start({ configured: true, enabled: true, trigger: 'none' });
 		move({ ctrl: true });
 		vi.advanceTimersByTime(HOVER_DEBOUNCE_MS);
 		expect(iframes).toHaveLength(0);

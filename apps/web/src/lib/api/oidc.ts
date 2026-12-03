@@ -1,0 +1,140 @@
+// Sign-in providers (OpenID Connect) and linked sign-in accounts (#337,
+// docs/contracts/auth/oidc.json). A flow is start → the provider → the
+// server's callback (which sends the browser back with #oidc=<handoff>) →
+// complete with the binding secret the start answered.
+
+import type { Reauth } from '$lib/admin/reauth';
+import { api } from './client';
+import type { LoginBody } from './mfa';
+import type { OwnProof } from './passkeys';
+
+export interface ProviderButton {
+	slug: string;
+	name: string;
+}
+
+/** What start answers: where to send the browser and the secret that finishes the flow. */
+export interface OidcStart {
+	url: string;
+	binding: string;
+	expiresAt: string;
+}
+
+export interface LinkedAccount {
+	id: number;
+	providerId: number;
+	slug: string;
+	name: string;
+	/** The email the provider showed at linking (display only). */
+	email: string | null;
+	createdAt: string;
+	lastUsedAt: string | null;
+}
+
+export interface LinkedAccounts {
+	available: boolean;
+	providers: ProviderButton[];
+	links: LinkedAccount[];
+	hasPassword: boolean;
+	passkeys: number;
+}
+
+/** A completed link or confirmation; a sign-in completes with a LoginBody. */
+export type OidcComplete =
+	| LoginBody
+	| { status: 'linked'; link: LinkedAccount }
+	| { status: 'confirmed'; confirmation: string; expiresAt: string };
+
+/** A proof of a sensitive change, with a provider confirmation as one more way. */
+export interface ProviderProof extends OwnProof {
+	providerConfirmation?: string;
+}
+
+export function startProviderSignIn(slug: string, opts: { invite?: string; return?: 'web' | 'app' } = {}): Promise<OidcStart> {
+	return api(`/api/auth/oidc/${encodeURIComponent(slug)}/start`, { method: 'POST', body: opts, auth: false });
+}
+
+/** Completes a flow; the bearer is sent when signed in (a link or confirmation needs the session that began it). */
+export function completeProvider(handoff: string, binding: string, signedIn: boolean): Promise<OidcComplete> {
+	return api('/api/auth/oidc/complete', { method: 'POST', body: { handoff, binding }, auth: signedIn });
+}
+
+export function listLinkedAccounts(): Promise<LinkedAccounts> {
+	return api('/api/account/oidc');
+}
+
+export function startLink(slug: string, proof: ProviderProof): Promise<OidcStart> {
+	return api(`/api/account/oidc/${encodeURIComponent(slug)}/link`, { method: 'POST', body: proof });
+}
+
+export function startProviderConfirm(slug: string): Promise<OidcStart> {
+	return api(`/api/account/oidc/${encodeURIComponent(slug)}/confirm`, { method: 'POST', body: {} });
+}
+
+export function unlinkAccount(id: number, proof: ProviderProof): Promise<void> {
+	return api(`/api/account/oidc/links/${id}`, { method: 'DELETE', body: proof });
+}
+
+/** The first password of an account made through a provider, confirmed with the provider or a passkey (+ code). */
+export function setFirstPassword(newPassword: string, proof: ProviderProof): Promise<{ status: 'ok' }> {
+	return api('/api/account/password', { method: 'POST', body: { newPassword, signOutOthers: false, ...proof } });
+}
+
+// ── Admin ───────────────────────────────────────────────────────────────
+
+export interface AdminProvider {
+	id: number;
+	slug: string;
+	name: string;
+	issuer: string;
+	clientId: string;
+	secret: 'none' | 'set' | 'undecryptable';
+	scopes: string;
+	enabled: boolean;
+	allowSignup: boolean;
+	trustMfa: boolean;
+	createdAt: string;
+	updatedAt: string;
+	links: number;
+	onlyMethod: number;
+}
+
+export interface AdminProviders {
+	providers: AdminProvider[];
+	available: boolean;
+	secretsAvailable: boolean;
+	callbackUrl?: string;
+	reason?: string;
+}
+
+export interface ProviderInput {
+	slug?: string;
+	name?: string;
+	issuer?: string;
+	clientId?: string;
+	/** Omitted: unchanged; '': removed. */
+	clientSecret?: string;
+	scopes?: string;
+	enabled?: boolean;
+	allowSignup?: boolean;
+	trustMfa?: boolean;
+	currentPassword?: string;
+	code?: string;
+	passkeyConfirmation?: string;
+}
+
+export function adminListProviders(): Promise<AdminProviders> {
+	return api('/api/admin/oidc/providers');
+}
+
+export function adminCreateProvider(input: ProviderInput): Promise<AdminProviders> {
+	return api('/api/admin/oidc/providers', { method: 'POST', body: input });
+}
+
+export function adminUpdateProvider(id: number, input: ProviderInput): Promise<AdminProviders> {
+	return api(`/api/admin/oidc/providers/${id}`, { method: 'PUT', body: input });
+}
+
+export function adminDeleteProvider(id: number, reauth: Reauth): Promise<void> {
+	return api(`/api/admin/oidc/providers/${id}`, { method: 'DELETE', body: reauth });
+}

@@ -2,21 +2,21 @@ import type { InviteDto } from '$lib/api/adminSettings';
 import { t, type MessageKey } from '$lib/i18n';
 import { formatDate } from '$lib/i18n/format';
 
-function choice(days: number | null): { readonly label: string; days: number | null } {
+function choice(days: number): { readonly label: string; days: number } {
 	return {
 		days,
 		get label() {
-			return days === null ? t('admin.invites.expiry.none') : t('admin.invites.expiry.days', { count: days });
+			return t('admin.invites.expiry.days', { count: days });
 		}
 	};
 }
 
-export const EXPIRY_CHOICES: ReadonlyArray<{ readonly label: string; days: number | null }> = [
+/** Every invite expires within 90 days (#321); there is no "never". */
+export const EXPIRY_CHOICES: ReadonlyArray<{ readonly label: string; days: number }> = [
 	choice(1),
 	choice(7),
 	choice(30),
-	choice(90),
-	choice(null)
+	choice(90)
 ];
 
 export const DEFAULT_EXPIRY_DAYS = 7;
@@ -24,9 +24,9 @@ export const DEFAULT_EXPIRY_DAYS = 7;
 /** The request body of the create form; uses are clamped to 1-100 like the server. */
 export function invitePayload(
 	maxUses: number,
-	expiresInDays: number | null,
+	expiresInDays: number,
 	note: string
-): { maxUses: number; expiresInDays: number | null; note: string } {
+): { maxUses: number; expiresInDays: number; note: string } {
 	const uses = Number.isFinite(maxUses) ? Math.min(100, Math.max(1, Math.trunc(maxUses))) : 1;
 	return { maxUses: uses, expiresInDays, note: note.trim() };
 }
@@ -50,9 +50,11 @@ export interface InviteRow {
 	uses: string;
 	expires: string;
 	canRevoke: boolean;
+	/** The group a group invite adds its user to (#313), else null. */
+	group: string | null;
 }
 
-/** Rows of the invite list: "2 / 5" uses, an expiry date or "Never", Revoke while not revoked. */
+/** Rows of the invite list: "2 / 5" uses, an expiry date ("Never" for a link from before #321), Revoke while not revoked. */
 export function inviteRows(invites: readonly InviteDto[]): InviteRow[] {
 	return invites.map((i) => ({
 		id: i.id,
@@ -60,7 +62,8 @@ export function inviteRows(invites: readonly InviteDto[]): InviteRow[] {
 		state: stateLabel(i.state),
 		uses: t('admin.invites.uses', { uses: i.uses, max: i.maxUses }),
 		expires: i.expiresAt ? formatDate(i.expiresAt) : t('admin.invites.never'),
-		canRevoke: i.state !== 'revoked'
+		canRevoke: i.state !== 'revoked',
+		group: i.group?.name ?? null
 	}));
 }
 

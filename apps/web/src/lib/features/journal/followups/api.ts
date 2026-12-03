@@ -9,6 +9,7 @@ import { parseFollowups } from './followups';
 import type { Followups, FollowupSource } from './types';
 
 function path(workspaceId: number, source: FollowupSource, id: string, tail = ''): string {
+	if (source === 'exercise') return `/api/translation/exercises/${encodeURIComponent(id)}/followups${tail}?workspace=${workspaceId}`;
 	const base = source === 'conversation' ? 'conversations' : 'entries';
 	return `/api/journal/${base}/${encodeURIComponent(id)}/followups${tail}?workspace=${workspaceId}`;
 }

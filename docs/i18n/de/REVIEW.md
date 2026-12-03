@@ -1,5 +1,103 @@
 # Review record: German interface catalogue (de, #144)
 
+## Community, moderation and admin strings (2026-12-03, #376)
+
+### Who reviewed
+
+- **Reviewer A, "Frau Albers"** and **Reviewer B, "Herr Vogt"**: agents acting as native-German teachers and
+  software localisers. They worked independently and did not see each other's findings.
+- **Adjudicator**: an agent acting as a senior German localisation editor and native German teacher. It applied the
+  findings, settled the disagreements and swept the whole catalogue for the decisions.
+- Date: 2026-12-03. **These are agent reviews only; no person has reviewed these strings.** The owner reviews later.
+
+Scope: the 1,496 keys added or changed in v0.10.0 (1,472 interface keys of `apps/web/src/lib/i18n/messages/de.json`
+and 24 mail keys of `server/internal/mail/messages/de.json`), with the English source and the developer's note. The
+mail keys had no finding.
+
+### Counts
+
+| Reviewer | error | improve | total | applied as proposed | merged | decided against |
+|---|---|---|---|---|---|---|
+| A (Frau Albers) | 29 | 84 | 113 | 97 | 16 | 0 |
+| B (Herr Vogt) | 21 | 80 | 101 | 80 | 19 | 2 |
+| total | 50 | 164 | 214 | 177 | 35 | 2 |
+
+The findings cover 133 keys; both reviewers flagged 81 of them. 131 keys changed. „Merged“ means the key was fixed
+with the other reviewer's wording or a combined one. All 50 error findings are fixed. Decided against (both B,
+improve): `admin.security.passwords.fixed` back to „Zahl“ (the learner's checklist now says „Ziffer“ instead, as A
+proposed and #316 decided) and `groups.error.action` to „Das hat nicht geklappt“ (the fallback goes the other way).
+
+The sweep then changed 11 more strings outside the reviewed findings: seven fallback errors
+(`account.mfa.failed`, `account.passkeys.failed`, `admin.reauth.error.fallback`, `admin.users.error.action`,
+`lookups.actionFailed`, `study.actions.failed`, `flashcards.browse.export.failed` „Der Export ist fehlgeschlagen.“),
+`groups.defaults.study.from` / `.noneOfMine` („kopieren“, with the button), and two sentences whose opening read as
+the formal address: `journal.settings.guidanceHint` („Sie können weder …“ → „Die Sprachen und das Format der
+Durchsicht lassen sich damit nicht ändern.“) and `sources.lede` („Ihre Nachweise …“ → „Die Nachweise und Lizenzen
+dazu …“). The mail catalogue needed no change.
+
+Code: the rating average of shared decks (#336) was passed to the message as a raw number and showed „4.5“. It is
+now formatted in the interface locale with at most one decimal (`formatRating` in
+`features/flashcards/shared/feedback.ts`, for the list and the deck page; „4,5 ★ (2)“, „4,5 von 5“), in every
+language. Tests pin the `de` locale in `SharedDecks.dom.test.ts` and `DeckFeedback.dom.test.ts`.
+
+### Glossary decisions
+
+Written into `GLOSSARY.md` („Community, moderation and admin strings (#376)“).
+
+| Term | Before | Now | Who |
+|---|---|---|---|
+| fallback error | „Das hat nicht geklappt.“ / „Das ist fehlgeschlagen.“, „Versuche es“ | „Das ist fehlgeschlagen. Versuch es noch einmal.“ everywhere | A (B proposed the other direction) |
+| assign (group classes) | aufgeben / Aufgabe stellen | zuweisen („Zuweisen“, „Zugewiesen.“, „Aufgabe zuweisen“) | A; B's „Aufgabe stellen“ not used |
+| upvote | Hochstimmen / hochstimmen | toggle „Hilfreich“, prose „als hilfreich markieren“, count „Stimme(n)“ | B; A's „Stimme geben“ not used |
+| applaud | „{name} applaudieren“ | verb with a dative („ihnen applaudieren“, B); the toggle's name a noun „Applaus für {name} (bisher {count})“ (A) | both, combined |
+| Activity feed (permission) | Aktivitäten | „Meilensteine in Gruppen“; „Aktivität“ stays the group admins' numbers view | combined (A „Meilensteine teilen“, B „Meilensteine“) |
+| friend | „als Freund“, „Von einem Freund“, „# Freund“ | plural „Freunde“ kept; neutral singulars („Freundschaftsanfrage“, „befreundet“, „Freundschaften“) | both |
+| learner / participant | Leser, Verfasser, Autor | Lernende / Teilnehmende / Person / Mitglieder | both |
+| moderators | „Eine Moderation“, „Eine Moderatorin oder ein Moderator“ | „die Moderation“ | both |
+| mnemonic, report, nudge, challenge | – | Eselsbrücke, melden/Meldung, Anstupser, Challenge (kept) | both |
+| reviewer's / teacher's note | Notiz, Hinweis | Anmerkung | both |
+| shared total (challenges) | Gemeinsames Ziel | Gemeinsame Summe | B |
+| group admins / server admins | Gruppenadmins, Serveradmins, Administratorin oder Administrator | Gruppen-Admins / die Administration | both |
+| journal photos | Journalfotos | Tagebuchfotos | both |
+| digit (passwords) | Zahl (learner) / Ziffer (admin) | Ziffer | A |
+| decimal separator in ratings | raw „4.5“ | locale-formatted „4,5“ (code) | both |
+
+### Notable corrections
+
+Meaning
+- `admin.maintenance.forced`: „hält die Wartung an“ (= stops it) → „hält die Wartung eingeschaltet“ (both; A's verb).
+- `safety.queue.warnWhat`: „Wer gemeldet hat, sieht sie nie.“ (the reporter never sees the warning) → „Wer sie
+  gemeldet hat, erfährt sie nie.“ (both).
+- `admin.dashboard.busiestDay`: „Höchstens“ (= at most) → „Höchster Tageswert“ (both; B's wording).
+- `groups.class.assign.submit` / `.done` / `.none`: „Aufgeben“, „Aufgegeben.“ read as „give up“ → „Zuweisen“,
+  „Zugewiesen.“, „Noch nichts zugewiesen.“.
+- `groups.join.privacy`: „deinen Benutzernamen, nur als Zahlen“ → „… und, nur als Zahlen, wie aktiv du bist“ (B).
+- `admin.signups.approve*` / `deny*`: the registration is approved, not the person (A; glossary #321).
+- `challenges.total.hint`: „Die Summe zählt die Personen“ → „In die Summe fließen nur die Zahlen der Personen ein, die
+  du sehen kannst.“ (B's point, the adjudicator's wording).
+- `flashcards.publish.level`: „Niveau“ → „Stufe“ (both; HSK/JLPT level).
+
+Grammar
+- `notes.shared.copyTooLong`: „würde zu lang“ → „würde zu lang werden“ (both).
+- `admin.inactivity.state.onSince`, `admin.maintenance.statusOnSince`: „seit dem {date}“ (A).
+- `flashcards.shared.report.flagged`: „aus dem geteilten Deck entfernt“, tag in „…“, no „der Autor“ (B).
+
+Register
+- Sentence-initial „Sie“/„Ihr(e)“ that read as the formal address: `admin.inactivity.unwarnable`,
+  `flashcards.shared.fileIntro`, `groups.activity.intro`, `notes.shared.confirmWithdraw`, `reader.share.hint`,
+  `safety.blocked.intro` (and two more in the sweep).
+- `friends.goal.proposed`: the dropped-subject „Warte auf {name}.“ → „Die Antwort von {name} steht noch aus.“ (both).
+- Thirteen trailing ellipses lost their space („Wird geladen…“; both).
+
+### Left for the owner's review
+
+- „Hilfreich“ for the upvote toggle next to the count „# Stimmen“: please check it on screen.
+- „Meilensteine in Gruppen“ as the permission label (neither reviewer's exact wording).
+- Generic masculine kept in two non-person labels: `reader.library.unknownAuthor` „Unbekannter Autor“ and the search
+  placeholder `reader.sources.placeholder` „Titel, Autor oder …“ (book metadata, not a person in the app).
+- „Niveau“ stays in the prose „auf deinem Niveau“ / „Dein Niveau“ (entry examples, AI conversation); the glossary's
+  „Stufe“ rule was applied only to the HSK/JLPT level in `flashcards.publish.level`.
+
 ## Who reviewed
 
 - **Reviewer A, "Dr. Keller"**: an agent acting as a native-German teacher, at high reasoning effort.
@@ -150,3 +248,730 @@ Five new keys of the Grammar page, read by two native-German teacher agents ("Be
 - `grammar.browse.alsoIn`: Becker (nit) proposed „Auch im Paket {pack}:“. Not applied: the bare pack name already
   reads well and matches „Aus {pack}“ elsewhere; kept „Auch in {pack}:“.
 - `grammar.browse.levels`: no finding; kept „Stufen“.
+
+## Suspended cards (2026-11-30, v0.10.0 #302)
+
+25 new keys (`study.actions.(un)suspended`, `study.session.suspend*`/`unsuspend*`, `entry.study.suspend*`,
+`entry.cards.(un)suspend*`/`showSuspended`, `flashcards.deck.suspendedCount`, `stats.summary.suspended`,
+`stats.map.cellPaused`/`tipPaused`), plus `stats.map.cell` from the fix wave. Read by two native-German teacher agents
+("Becker", "Wolf"); both: ship after fixes, nothing blocking. The term („aussetzen“ / „wieder aufnehmen“ /
+„ausgesetzt“, Anki DE, apart from „zurückstellen“ for burying) had no finding.
+
+- `study.session.suspendLabel`, `entry.study.suspendLabel`: both: „kommt in keiner Wiederholung mehr“ is not
+  idiomatic (Wolf: „kommen“ needs „vor“; Becker proposed „Lernsitzung“). Applied (Wolf's wording): „Sie erscheint
+  nicht mehr in deinen Wiederholungen …“ / „Seine Karten erscheinen nicht mehr in deinen Wiederholungen …“.
+- `entry.study.suspendFailed`: both: one does not „change“ a suspension; the message serves both directions.
+  Applied (Wolf): „Dieses Wort ließ sich nicht aussetzen oder wieder aufnehmen.“
+- `stats.summary.suspended`: both: „zählt … für deine Wiederholungen“ is wrong, German says „zur Trefferquote“; Becker:
+  the capital „Sie zählen“ after the colon reads like formal Sie. Applied (Becker): „… ist ausgesetzt und bleibt bei
+  deinen Wiederholungen und der Trefferquote außen vor.“ (plural „bleiben“).
+- `study.session.suspendedNote`: Wolf: „Mit Z“ gives a phone user nothing to act on; name the visible Back button.
+  Applied, in every language (the English source changed too): „Karte ausgesetzt. Über „Zurück“ (Taste Z) kannst du
+  sie wieder aufnehmen.“
+- `study.session.keysSuspend`: both (nit): „S setzt aus“ evokes a stalling engine. Applied: „{keys} · S setzt die
+  Karte aus“.
+- `stats.map.tipPaused`: Becker (nit): needs the possessive; Wolf (nit): a fragment like the other tip parts. Applied
+  (both combined): „Alle Karten dieses Zeichens ausgesetzt“.
+- `study.session.unsuspendedNote`: Becker (nit): „kommt … noch einmal“ is colloquial. Applied: „Sie erscheint nach der
+  aktuellen Karte noch einmal.“
+- `flashcards.deck.suspendedCount`: Wolf (nit): alone on the deck page „3 ausgesetzt“ lacks a noun. Not applied
+  (orchestrator: keep the rest); the line sits under the deck's numbers, which name the cards.
+- `stats.map.cell` (new in the fix wave, „{char}, {stage}“): the cell label was a hard-coded template; no teacher read
+  it (it has no words).
+
+## Keyboard shortcuts (2026-11-30, #306)
+
+The 66 new keys of the `?` overlay, Settings → Keyboard and the study key line, read by two native-German teacher
+agents ("Becker", "Wolf"). Both approved after the should-fixes. Applied (orchestrator's decisions):
+
+- Code, found by Wolf: the refusal of a Ctrl/Meta press printed a hard-coded „Ctrl“. The modifier names are catalogue
+  keys now (`app.shortcuts.key.ctrl` „Strg“, `app.shortcuts.key.meta` „Meta“); Apple devices keep ⌃ ⌘ ⌥ ⇧.
+- Code, found by Wolf: a grade without a key read „…, Taste Keine Taste“ in the grade buttons' accessible names. Four
+  variants without the key part now (`study.session.grade{Next,NextSuggested,Practice,PracticeSuggested}NoKey`).
+- `app.shortcuts.action.grade` (Wolf): it was quoted again inside other messages („Taste für „Mit „Gut“ bewerten“
+  ändern“). Now quote-free „Bewerten: {grade}“ (English "Grade: {grade}").
+- `app.shortcuts.scope.tone` (both): „Ton-Karten“ (glossary).
+- `settings.keyboard.reserved` (both: „Wähl“ → „Wähle“; Wolf: a named key needs an article): „Diese Taste ({key}) ist
+  für den Browser oder das System reserviert. Wähle eine andere.“
+- `settings.keyboard.saved` (Wolf: „… nutzt jetzt Leertaste.“ has no article): „Neue Taste für „{action}“: {key}.“
+- `settings.keyboard.clash` (Wolf, same reason): „Diese Taste ({key}) ist schon für „{other}“ vergeben.“
+- `app.shortcuts.action.closeLookup` (both: a verbal noun can't be closed): Becker's „Wörterbuch-Pop-up schließen“
+  (the reader calls it Pop-up); not Wolf's „Wörterbuchfenster schließen“.
+- `study.session.keysCustom` / `keysCustomNoHelp` (both; Becker's compact form, matching the other key lines):
+  „Tasten: eigene Belegung · {key} zeigt sie“, „Tasten: eigene Belegung · siehe Einstellungen → Tastatur“ (arrow as
+  in the glossary). Not applied: Wolf's sentence forms.
+- `settings.keyboard.intro` (both): no bare „?,“, „Tastenbelegung“, „der aktuellen Ansicht“ (Wolf's word in Becker's
+  sentence).
+- `app.shortcuts.action.help` (both, nit): „Tastenkürzel zeigen“.
+- `settings.keyboard.needsKeyboard` (both, nit): „physische Tastatur“.
+- `settings.keyboard.saveFailed` (Becker, nit): „Deine Tastenbelegung ließ sich nicht speichern. …“
+- `settings.keyboard.resetDone` (both, nit): Wolf's „„{action}“ nutzt wieder die Standardbelegung.“ (an action may
+  have two keys); not Becker's „… ist wieder auf den Standard zurückgesetzt.“
+- `app.shortcuts.scope.choice` (both, nit): Wolf's „Antwortmöglichkeiten“; not Becker's „Antwortauswahl“.
+- `app.shortcuts.noKey`: kept „Keine Taste“ (fine alone, Wolf; it is no longer composed after „Taste“).
+- Glossary: „Tastatur“ added to the Settings tabs row.
+
+## Review forecast (2026-11-30, #304)
+
+The 21 new keys of the forecast widget (`widgets.forecast.*`, `stats.forecast.*`), read by two native-German teacher
+agents ("Becker", "Wolf"). Two must-fixes (both teachers found both), the rest should-fixes and nits. Applied
+(orchestrator's decisions):
+
+- `stats.forecast.summary` (must-fix, both): it had no full stop, and the widget put `newCards` straight after it in
+  the same paragraph („… 4 heute Dazu kommen …“; English and Japanese the same). Now a full sentence in every language
+  with Wolf's „davon“: „… in den nächsten {days} Tagen, davon {today} heute.“ The widget joins the two sentences per
+  language (code: `joinSentences`, no space after 。).
+- `stats.forecast.overdueAfter` (must-fix, both): „für 3. Dez.“ lacks the article and breaks the glossary's „am“ before
+  a date. Now „Darunter ist/sind # überfällige Karte(n), sie wird/werden nach deinem Urlaub am {day} mitgezählt.“
+  (Becker's „Darunter“, Wolf's „am … mitgezählt“; not Wolf's longer „Unter den Wiederholungen“).
+- `stats.forecast.overdue` (both): parallel: „Darunter ist/sind …, sie wird/werden heute mitgezählt.“
+- `stats.forecast.newCards` (both: „nach deinen Tageslimits“ reads as temporal): Becker's „im Rahmen deiner
+  Tageslimits“; not Wolf's „laut deinen Tageslimits“.
+- `stats.forecast.note` (both: „Plan“ collides with the Lernplan; „stehen“ is loose): Wolf's „Berechnet nach dem
+  heutigen Stand deiner Karten. Jede Wiederholung plant spätere ein, die hier noch nicht zu sehen sind.“
+- `stats.forecast.allVacation` (Wolf, nit: „im … im“): „Du hast den ganzen Zeitraum Urlaub.“ (orchestrator's wording).
+- `study.session.unsuspendedNote` (Wolf, nit, a #302 leftover: the capital „Sie“ after the colon reads like the formal
+  Sie): „Karte wieder aufgenommen – sie erscheint nach der aktuellen Karte noch einmal.“
+- Not applied: `widgets.forecast.title` „Wiederholungsprognose“ (Becker, nit, optional); „Wiederholungsvorschau“ fits
+  360 px and stays.
+
+## Review ahead and cram (2026-11-30, #303)
+
+The 32 new keys of review ahead and cram (`study.practice.*`, `study.session.practice*`, `activity.source.practice.*`),
+read by two native-German teacher agents ("Becker", "Wolf"). No must-fix. Applied (orchestrator's decisions):
+
+- Behaviour, all languages (both, should-fix/nit; Japanese and the English source the same): with „Als echte
+  Wiederholungen zählen“ on, the hints and the title still promised an unchanged schedule. The promise is now its own
+  line, `study.practice.unchanged` „Dein Wiederholungsplan bleibt, wie er ist.“, shown only while the answers are
+  practice; the title is neutral („Wiederholungen vorziehen oder pauken“, Wolf's idea, with the full form); the hints
+  lost the sentence (aheadHint takes Wolf's „die am frühesten fälligen zuerst“). Test in `StudyModal.dom.test.ts`.
+- `study.practice.fromSetup` (both): the practice view replaces the study window, so „hier gewählten“ pointed at
+  nothing, and „Nutzt …“ dropped the subject (Wolf): Wolf's „Es gelten die zuvor gewählten Decks oder die Stufe sowie
+  die Kartentypen.“
+- `study.practice.sourceSetup` (both): Becker's „Zuvor gewählte Decks oder Stufe“; not Wolf's „Gewählte Decks oder
+  Stufe“.
+- `study.practice.open` (both): bare „Vorziehen“ reads as „bevorzugen“: „Wiederholungen vorziehen oder pauken…“.
+- `study.practice.realNote` (both): „Intervalle“ as in the catalogue, the comparison with a review on the due day:
+  Wolf's wording with „weniger stark“.
+- `study.practice.sourceFailed` (Becker): „Kürzlich nicht gewusst“ (a later Gut does not undo it).
+- `study.session.practiceXp` (Becker): „Kartenübungen“, not the area name „Üben“.
+- `study.practice.cramHint` (both, nit): Becker's „Karten deiner Wahl, so oft du willst.“
+- Glossary: bare „Vorziehen“ only for the chip and the tag (both); Wiederholungsplan apart from Zeitplan / Lernplan /
+  Zeitplanung (Becker).
+- Not applied: `study.practice.ahead` as the session tag (Wolf, nit, „acceptable“): the tag keeps the chip's word next
+  to the card's kind.
+
+
+## Card browser (2026-11-30, #305)
+
+The 121 new keys of the card browser (`flashcards.browse.*`, `flashcards.title.cards`), read by two native-German
+teacher agents ("Becker", "Wolf"). Wolf's two must-fix and the shared should-fix applied (orchestrator's decisions):
+
+- Behaviour, all languages: `panel.days` is a plural with the number passed in (both: „1 Tage“ / "1 days");
+  `done.tagged` / `done.untagged` quote the tag („{tag}“; Wolf; en “{tag}”, ja 「{tag}」); the wide table's Last
+  review column is 9rem and Lapses 5.5rem, so „Zuletzt wiederholt“ and „Vergessen“ are not cut (Wolf); the phone
+  row's lapses text does not wrap (Wolf). Tests: `plurals.test.ts`.
+- `reset.text`, `delete.text` (both; Wolf must-fix): sentence-initial „Ihre …“ read as Sie next to „deinem“: „Die
+  bisherigen Wiederholungen …“, „zählen weiterhin“ (Wolf); the one form „Die Karte beginnt von vorn …“ (Becker).
+- `reset.confirm` (Becker): one form „Karte zurücksetzen“ (the panel's single card).
+- `panel.suspendedSince` (Becker): „seit dem {day}“.
+- `filter.dueHint` (both): „Tage, von heute aus gezählt: … Ein leeres Feld bedeutet: keine Grenze.“ (Becker's opening,
+  Wolf's ending).
+- `filter.tags` (both): Wolf's „Tags (Karte hat alle)“, not Becker's longer „… alle gewählten“.
+- `lapsesShort` (both): „#× vergessen“ as the glossary writes it.
+- `state.learning` (Wolf): „In Lernphase“, beside „In Wiederholung“ (kept; Becker's „In Wiederholungsphase“ nit not
+  applied).
+- `move.deck` (both): „Zieldeck“. `filter.lapses` (both): „Wie oft vergessen“. `saved.deleteNamed` (Wolf): „…“ quotes.
+- Glossary (Wolf): the Tag row says German Anki mostly writes „Schlagwörter“ and we keep „Tag“ for brevity.
+- Not applied (nits): `panel.when` „Zeitpunkt“, `filter.dueFrom` „Von Tag“, `bulk.reset` „Zeitplan zurücksetzen…“,
+  `done.moved` „ins Deck …“ (would need `flashcards.deck.moveQuestion` too) (Becker); `filter.due` „Fälligkeit“,
+  `saved.delete` „Filter löschen“ (Wolf).
+- New with the #303 merge: `bulk.cram` „Diese Karten pauken“ (#303's term).
+
+
+## Multiple daily goals (2026-11-30, #162)
+
+The 22 new and changed keys of several daily goals (`goals.name.*`, `goals.item.status`, `settings.goal.*`,
+`weekly.goal.other*`, `weekly.term.otherGoal`, `widgets.goal.*`), read by two native-German teacher agents ("Becker",
+"Wolf"). No must-fix. Applied (orchestrator's decisions):
+
+- All languages (both): `settings.goal.formLabel` names the main goal („Hauptziel dieses Arbeitsbereichs“; en "Main
+  goal of this workspace"), so a screen reader tells the forms apart; `settings.goal.title` and `widgets.goal.title`
+  plural („Tagesziele“; en "Daily goals").
+- `settings.goal.hint` (both, should-fix): the plural clause „frühere Tage behalten ihre damaligen Ziele“; the opening
+  „Tagesziele für diesen Arbeitsbereich:“ (Becker).
+- `settings.goal.duplicate` (Wolf): „Diese Aktivität zählt schon ein anderes Ziel; wähle eine andere.“
+- `settings.goal.gone` (Wolf): „… an anderer Stelle geändert oder entfernt …“.
+- `widgets.goal.description` (both): „Fortschritt bei deinen Tageszielen“.
+- `settings.goal.mainHint` (Becker): „sowie“ for the first „und“.
+- Not applied: `goals.name.studyTime` „Minuten Kartenlernen“ (Wolf, nit; it would have to change with
+  `goals.progress.studyTime`).
+
+## Leeches (2026-11-30, #66)
+
+The 19 new keys of leeches (`study.session.leech.*`, `flashcards.browse.filter.leech`, `flashcards.browse.saved.leeches`,
+`settings.leeches.*`), read by two native-German teacher agents ("Becker", "Wolf"). No must-fix. Applied
+(orchestrator's decisions):
+
+- `settings.leeches.action.tag` / `.suspend` (both, should-fix): „Tag „leech“ hinzufügen“ / „Tag „leech“ hinzufügen und
+  aussetzen“ (Wolf's verb, as the browser's „Tag hinzufügen…“; the old 42-character option would be cut off in the
+  closed select at 360 px). Becker's „vergeben“ not applied.
+- `settings.leeches.threshold` (Wolf, should-fix): „Grenze für Problemkarten“; „Problemkarte ab“ + „8× vergessen“ was
+  „ab vergessen“. The option stays „#× vergessen“.
+- `settings.leeches.hint` (both, should-fix): present perfect, noun phrases with the glossary terms, three sentences,
+  „die die Grenze schon erreicht haben“ and „zu Beginn deiner nächsten Lernsitzung“ (Wolf's version).
+- The three session lines (Wolf should-fix, Becker nit): „#-mal“, as the catalogue and Duden write it with digits.
+- `study.session.leech.offline` (Wolf): „Sie wird markiert, sobald du wieder online lernst.“ (no second „Problemkarte“;
+  it happens at the next online session, not on reconnecting).
+- `settings.leeches.intro` (Wolf, nit): „Die Einstellung betrifft alle deine Arbeitsbereiche.“ (no doubled „gilt“).
+- Glossary (Wolf, nit): the Leeches rows follow the decisions; nested quotes as ‚leech‘ inside „…“.
+
+## Listening cards (2026-11-30, #135)
+
+The 23 new and changed keys of listening cards (`study.cardType.listening`, `study.session.kind.listening`,
+`study.session.keys.listening`, `study.setup.info.listening`, `settings.hints.kind.written*`, `flashcards.listening.*`,
+`flashcards.hint.shownWritten`, `flashcards.hint.written`, and the opt-in lists `flashcards.deck.optInHint`,
+`flashcards.list.extras`, `flashcards.settings.cardTypesHint`, `study.types.intro`), read by two native-German
+teacher agents ("Becker", "Wolf") after a first builder-side review. Applied (orchestrator's decisions):
+
+- All languages (Wolf, must-fix): the written-form hint was announced as the picture; new
+  `flashcards.hint.shownWritten` „Hinweis gezeigt: die Schreibung.“ The hidden label before the word was read in the
+  study language; it now comes from `flashcards.hint.written` „Schreibung: {written}“ with only the word in `lang`.
+- `noSound.noClip` (both, should-fix): „Kein installiertes Audiopaket enthält eine Aufnahme dieses Worts.“ (the old
+  line assumed packs were installed; en changed with it).
+- `noSound.noVoice` (both): „Auf diesem Gerät ist keine Stimme für diese Sprache installiert; in den
+  Sprachausgabe-Einstellungen des Geräts kannst du eine hinzufügen.“
+- `settings.hints.kind.writtenNote` (Becker): „… Nur auf Hören-Karten, die vorne nur den Klang abspielen.“
+- `homophones` (Becker): „Gleich klingende Wörter“ (glossary row too). `skipNote` (Wolf): „Die Karte wird nicht
+  bewertet und bleibt fällig.“ `front` (Becker): „Wort zum Anhören“. Keys line without „noch einmal“ (Becker).
+- Glossary (Wolf): the Listening row note names the {kind}-Karte template and the prose lists, and „abspielen“ is the
+  verb, „Klang“ the noun.
+- Not applied: `homophones` „Klingt gleich“ (Wolf; Becker's plural noun phrase taken), `skipNote` „Es wird keine
+  Bewertung gespeichert …“ (Becker; Wolf's taken), `noClip` „Für dieses Wort ist keine Aufnahme installiert.“ (Wolf;
+  Becker's taken).
+
+## Focus sessions (2026-11-30, #76)
+
+The 18 new keys of focus sessions (`study.focus.*`, `stats.map.practiseWeak`, `flashcards.widget.focus`), read by two
+native-German teacher agents ("Becker", "Wolf"). No must-fix. Applied (orchestrator's decisions):
+
+- `study.focus.weakHint` (both, should-fix): a noun phrase with the head noun first, like the leeches hint: „Die
+  schwächste Karte jedes Worts, das eines deiner schwächsten Zeichen auf der Lernlandkarte enthält.“
+- `study.focus.fromSetup` (both, should-fix): „aus allen Decks“ read as belonging to the card types; Wolf's „Es gelten
+  die zuvor gewählten Kartentypen; geübt wird mit Karten aus allen Decks.“
+- `study.focus.intro` (Becker should-fix, Wolf nit): no „Übe … Übung“; Becker's „Übe gezielt, wo es am meisten hakt.
+  Deine Antworten zählen als normale Wiederholungen – dein Wiederholungsplan und die Lernlandkarte passen sich daran
+  an.“
+- `study.focus.emptyText` (Becker nit, Wolf should-fix): Becker's „bereits wiederholte Karte … lerne erst noch etwas
+  weiter“.
+- `study.focus.start` (both, nit): „Schwächen üben“ (as practice.weakest.start and the heading); „Üben starten“ stays
+  review ahead and cram's, which leave the schedule alone.
+- `study.focus.suspended` (Becker, nit): „… wird/werden nicht abgefragt.“ instead of the colloquial „bleibt außen vor“.
+- Glossary (both, nit): rows for the start button, the Problemkarten chip and the reviewed card.
+- Not applied: the tag „Schwachstellen“ (Becker, optional; the glossary's „Schwächen“ stays).
+
+## Dictation (2026-11-30, #229)
+
+The 21 new keys of dictation cards and the four changed opt-in lists, read by two native-German teacher agents
+("Becker", "Wolf"). One input verb throughout: „eintippen“ (aufschreiben/schreiben suggested the Schreiben card).
+Applied (orchestrator's decisions):
+
+- `flashcards.dictation.freeLeft` (both, should-fix): one „Du kannst es noch einmal abspielen, ohne dass es als
+  Hinweis zählt.“, other „Du kannst es noch #-mal abspielen, ohne dass es als Hinweis zählt.“ (Wolf). With no free
+  replay left (also 0 free before the first play) the card shows `replayHint` instead (a code change, tested; the
+  parser refuses `=0`). Becker's „Abspielen ohne Hinweis: noch #“ not used.
+- `study.setup.info.dictation` (Wolf, should-fix): „Hör dir das Wort an und tipp es ein (nur Wörter).“
+- `flashcards.dictation.prompt` (both, nit): „Hör zu und tipp dann das Wort ein.“ (Wolf; Becker's „schreib … auf“ not used).
+- `flashcards.dictation.field` (Wolf): „Tipp ein, was du hörst“. `flashcards.dictation.front` (Wolf): „Wort zum Anhören und Eintippen“.
+- `flashcards.dictation.answer` (both): „Richtige Schreibung“.
+- `settings.dictation.intro` (Wolf): „So spielen Diktat-Karten das Wort ab, bevor du es eintippst.“
+- `settings.dictation.slowNote` (both): „… mit „Normales Tempo“ auf der Karte …“.
+- `settings.dictation.freeReplaysNote` (Becker): „zählt als Hinweis“ (no „ein“) and „bevor du antwortest“.
+- Glossary (Wolf): the Diktat row says the learner's input is „eintippen“.
+- Not applied: none beyond the alternatives named above.
+
+## Read aloud (2026-11-30, #232)
+
+The 30 new keys of read aloud in the reader (`reader.aloud.*` and four `app.shortcuts.action.*`), read by two
+native-German teacher agents ("Becker", "Wolf"). Applied (orchestrator's decisions):
+
+- `reader.aloud.shadowing` (Wolf should-fix; Becker kept the loanword): „Nachsprechen“ — the mode pauses so the
+  learner repeats afterwards, which German teaching calls Nachsprechen; it matches the hint and „Sprich den Satz nach“.
+  The hint is now visible under the switch (a code change, tested; both reviewers noted it was only a tooltip).
+- `reader.aloud.selectionEnd` (both, should-fix): „Ende der Auswahl“ (Becker), parallel to „Ende des Buchs“.
+- `reader.aloud.noVoice` (Wolf, nit): „Auf diesem Gerät ist keine Stimme für {language} installiert, …“.
+- `reader.aloud.noVoiceFix`, `reader.aloud.failed` (both, nit): „Sprachausgabe-Einstellungen deines Geräts“, as the
+  button under the message.
+- `reader.aloud.nothing` (Wolf, nit): „Hier gibt es nichts vorzulesen.“
+- The no-voice sentences are joined with `joinSentences` (a code change for Japanese; German unchanged).
+- Glossary: rows for Sprachausgabe, Stimme, Vorlesen and Nachsprechen.
+- Not applied: Wolf's „Auswahl zu Ende vorgelesen“ (Becker's shorter form chosen).
+
+## Text import (2026-11-30, #69)
+
+The new keys of the text import (`reader.import.*`, `reader.source.*`, `reader.error.textImport`, five `apiError.*`)
+and the neighbours it made stale, read by two native-German teacher agents ("Becker", "Wolf"). Applied
+(orchestrator's decisions):
+
+- `apiError.importEmpty` (both, must-fix): „Darin wurde kein chinesischer oder japanischer Text gefunden. Nimm einen
+  Text, eine Datei oder eine Webseite auf Chinesisch oder Japanisch.“ (Becker); en and ja got a next step too.
+- `apiError.importUnsupported` (both): „Dieses Format lässt sich nicht importieren. Nimm eine Text-, EPUB- oder
+  Untertiteldatei oder gib eine Webadresse ein.“ — the code also answers a web address.
+- `apiError.importEncoding`: matches the English (a file: save as UTF-8; a web page: copy and paste the text).
+- `reader.import.reading` (both): „Text wird eingelesen…“ (Wolf). `reader.import.formatTerm` (both): „Format“ (Wolf).
+- `reader.error.textImport` (both): „Der Text ließ sich nicht importieren. Versuch es noch einmal.“ (Wolf).
+- `reader.import.hint` (both): „… Der Text kommt in die Bibliothek …“.
+- `reader.import.chooseFile` / `chosenFile` (both): „Datei auswählen“ / „Ausgewählt: {name}“.
+- `reader.import.urlHint` (both): „Der Server ruft die Seite ab …“. `apiError.urlBlocked` (Becker): „Gib … ein“.
+- `reader.import.moreChapters` (Wolf, nit): „… und # weitere Kapitel“.
+- `reader.library.emptyHint` (both): retired (its meaning changed); new `reader.library.emptyHintImport` „Füge oben
+  einen eigenen Text hinzu oder importiere einen Text aus einer Quelle.“
+- `apiError.epubUnreadable` (now reachable from the panel): a next step, „Wähle eine andere EPUB-Datei oder kopiere
+  den Text und füge ihn ein.“
+- Code: an import over 20 MB shows the limit (`reader.error.fileTooLarge` for a file, new `reader.error.textTooLarge`
+  „Dieser Text ist zu groß für den Import (höchstens 20 MB).“ for a paste or page) instead of the generic too-large text.
+- Not applied: Becker's „Text wird analysiert…“ and „Erkannt als“ (Wolf's forms chosen).
+- Follow-up (second review of the two late strings): `reader.error.textTooLarge` says what to do and that splitting
+  only helps a pasted text: „Dieser Text ist zu groß für den Import (höchstens 20 MB). Einen eingefügten Text kannst
+  du in mehreren Teilen importieren.“; `reader.library.emptyHintImport`: „Füge oben einen eigenen Text hinzu oder
+  importiere etwas aus einer Quelle.“ Code: the empty-library line lost the space between its two sentences (Svelte
+  drops the whitespace at the start of an `{#if}` block); it is joined with `joinSentences` now (tested).
+
+## Card export (2026-11-30, #141)
+
+The 21 new keys of the card export (`flashcards.browse.export.*` and three `apiError.export*`), read by two
+native-German teacher agents ("Becker", "Wolf"). Applied (orchestrator's decisions):
+
+- Every language: `failed` says what to do („… Versuch es noch einmal.“, both); `apiError.exportTooLarge` names the
+  one switch („… oder ohne Wiederholungsplan und bisherige Wiederholungen.“, both); `schedulingHint` says only the
+  exported file starts over („Sonst beginnt in der exportierten Datei jede Karte als neue Karte.“).
+- `sources` (Becker must-fix, Wolf should-fix): „… werden nicht exportiert. Die Datei nennt die Wörterbücher und
+  Beispielsätze, die sie nutzt: Lass diese Nachweise drin, wenn du die Datei weitergibst.“ — credits are „Nachweise“
+  as on the Sources page (Wolf); „Angaben“ are the known-word declarations. Becker's „Quellenangaben“ not taken.
+- `noAnki` / `apiError.exportNoAnkiCards` (Becker): „Keine dieser Karten lässt sich als Anki-Paket exportieren. Wähle
+  CSV.“ / „… Exportiere sie als CSV.“ — „passt in …“ read as a size limit.
+- `csvOnly` (both): „# Karte kommt / # Karten kommen nicht in die Anki-Datei. Nur als CSV exportieren lassen sich:
+  {kinds}.“ (Becker's form; „fehlt“ sounded like data loss).
+- `apiError.exportNoCards` (both, nit): „Diese Karten gibt es nicht mehr. …“.
+- `tooMany` (both, nit): „Ein Export kann höchstens # Karten umfassen. Filtere enger oder wähle weniger Karten aus.“
+- `csv` (Becker, nit): „CSV für Tabellenprogramme“; `csvHint` (Wolf, nit): „… die Nachweise der Karte“; `apkgHint`
+  (Becker, nit): „… eines Wortes … zu einer gemeinsamen Anki-Notiz …“.
+- Glossary: credits = „die Nachweise“ (not „Angaben“), the CSV row, the csvOnly and noAnki patterns.
+- Not applied: Wolf's „Lass diese Nachweise in der Datei“ and his tooMany wording (Becker's forms chosen).
+
+## AI voices (2026-11-30, #301)
+
+The 27 new keys of AI voices (`settings.audio.ai.*`, `common.audio.aiVoice*`, `apiError.noSpeech`,
+`admin.delete.preview.aiAudio`, `sources.audio.aiVoice`, the changed `settings.workspaces.audioHint`), read by two
+native-German teacher agents ("Becker", "Wolf"). Applied (orchestrator's decisions):
+
+- `common.audio.aiVoiceUnavailable` (Wolf should-fix, Becker nit; code): two variants, „Die KI-Stimme ist gerade nicht
+  verfügbar.“ and, when the device voice takes over, „…, deshalb spricht die Gerätestimme.“ (`…Device`, tested).
+- `settings.audio.ai.lede` (both): „Gerätestimme“ and the cost per new clip: „…; dein Anbieter kann dir jeden neuen
+  Clip in Rechnung stellen.“
+- `settings.audio.ai.storage` (both): „auf diesem Server“, „insgesamt bis zu 200 MB“, „Serversicherungen“.
+- `settings.audio.ai.usage` (both; Wolf: the cache is per account): „KI-Audio für dein Konto auf diesem Server: …“;
+  `settings.workspaces.audioHint` says the stored KI-Audio belongs to the account.
+- `settings.audio.ai.privacy` (both): „Nur der Text, der vorgelesen werden soll, wird … gesendet.“
+- `settings.audio.ai.playing` (both): no space before the ellipsis.
+- `sources.audio.aiVoice` (both): who switches it on (eine lernende Person) and what is kept (die Clips), Wolf's form.
+- `settings.audio.ai.noKey` (both, nit): two short sentences. `settings.audio.ai.choose`: „Anbieter auswählen…“.
+  `settings.audio.ai.sampleFailed` (Wolf): „ließ sich … nicht abspielen“. `apiError.noSpeech` (both): „bietet keine
+  KI-Stimmen an. Wähle in den KI-Einstellungen …“.
+- Not applied: Becker's „Sie springt ein…“ lede and „Kosten anfallen“ (the cost wording now names each new clip).
+
+## Handwriting lookup (2026-12-01, #70)
+
+The 15 new keys of the handwriting lookup (`search.byDrawing`, `search.draw.*`, `search.handwriting.*`,
+`flashcards.dictation.write`), read by two native-German teacher agents ("Becker", "Wolf"). Applied (builder's
+decisions):
+
+- `search.draw.unsupported` (both, should-fix): „Zeichen durch Schreiben finden kannst du nur in einer Lernsprache mit
+  Strichdaten, etwa Chinesisch oder Japanisch.“ — no spoken „geht nur“, and it names the study language.
+- `search.handwriting.clear` (both, should-fix): „Alles löschen“ (not „Leeren“, a container's word).
+- `search.handwriting.noData` (both, should-fix): „…, deshalb kannst du keine Zeichen durch Schreiben finden.“ (Becker's
+  form; „das Schreiben findet“ was a calque).
+- Glossary: a section „Handwriting lookup (#70)“; the writing pad row's example now uses the short imperative
+  („Schreib das Zeichen …“, Becker).
+- Not applied: Becker's nits on `search.draw.intro` („spielt keine Rolle“; Wolf: „egal“ suits du) and
+  `search.handwriting.noMatch` („Versuch, …“; Wolf: OK as is).
+
+## Translation exercises (2026-12-01, #307)
+
+The 57 new keys of translation exercises (`practice.translation.*`, `activity.source.drill.translation.*`,
+`admin.delete.preview.translationExercises`), read by two native-German teacher agents (R1, R2). Applied:
+
+- Agreed by both: `answerHint` (R2: „Schreib sie … Geprüft wird über deinen eigenen KI-Schlüssel.“: „ihn“ had no
+  referent, the glossary's KI-Schlüssel), `askAboutReview` („Rückfrage zur Korrektur insgesamt“, R2's form),
+  `checking`/`generating` (no space before the ellipsis), `description` („… und lass ihn von deiner eigenen KI
+  korrigieren. Sätze, bei denen du Fehler gemacht hast, kommen hier wieder dran.“), `drill.askAi` („… und von der KI
+  prüfen lassen“: not a Rückfrage), `drill.hadIt` („Hatte ich richtig“), `drill.hint` (R2's form with „überleg sie dir
+  nur“), `drill.notYetDone` („Wird bald noch einmal abgefragt.“: no dropped subject), `level`/`noneAi` („Stufe“; Niveau
+  is only the Niveau-Check), `noneCourse`/`noneTatoeba` (spaced en dash and lower-case „sie“: a capital „Sie“ after a
+  colon reads as formal address), `waiting` („Das dauert länger – die Antwort steht noch aus…“), `translateThis` (a
+  heading, so the imperative „Übersetze diesen Satz“).
+- R1 only: `source.courseLine` „Aus dem Kurs „{course}““ (an English title in quotes).
+- Glossary: model translation = „Musterübersetzung“; the self-grade pair „Hatte ich richtig“ / „Noch nicht“.
+
+## Health checks (2026-12-01, #309)
+
+The 92 new keys of Settings → Admin → Health (`admin.health.*`, `settings.admin.health`, two audit actions), read by two
+native-German teacher agents (R1, R2) in two rounds (the second after the plurals were rebuilt to span whole messages,
+which the message format requires). Applied:
+
+- Agreed by both: `admin.audit.action.healthRepair` („über/in der Systemprüfung eine Reparatur“: the check itself is
+  not repaired), `cliHint` („Prüfsummen aller Dateien“), `error`/`loadError` (not the colloquial „laufen“), the
+  integrity finding („Beende den Server, leg eine Kopie … an“: „sichere“ clashed with „Sicherung“, „anhalten“ reads as
+  pausing), `migrations.newer` (the version reference and „wieder her“), `migrations.pending` (no restart as subject;
+  round 2: „steht noch aus“), the plural agreement of `packs.files.ok`, `packs.orphans.orphans`, `seed.missing.ok` and
+  `secret.unsealable` (now whole-message plurals), `seed.missing.missing` („Bei einer Neuinstallation wäre es
+  vorhanden“), `seed.missing.outdated` („Version {bundled}“), `mail.notConfigured` (Bestätigungscodes, glossary),
+  `push.notCreated` (not „anmelden“, reserved for sign-in), `push.ok`/`secret.ok`/`secret.unsealable` („entschlüsseln“,
+  the opposite of the „verschlüsselt“ used for sealed), `secret.invalid` („kein Base64-Wert von 32 Byte“),
+  `secret.missing` (Authenticator-App), `backup.none`, `disk.critical` (Download-Pakete, not Pakete), `intro`,
+  `repairStarted` („Die Reparatur läuft …“), `run` „Noch einmal prüfen“.
+- One reviewer, applied: `packages.state.failed` „Der letzte Build …“ (R2), `staleTerms` (R2, keeps „gespeichert“),
+  `publicUrl.mismatch` „unter {seen}“ (R2), `disk.low`/`disk.ok` word order (R1); round 2: `more` one branch „… und
+  noch #.“ (gender), „Schriftartdatei“ (R2: „Schrift“ is the Scripts feature), `rotationPending` „beim nächsten
+  Start“, `orphans.orphans` one branch „zu einem gelöschten Konto“ (the English follows).
+- Not applied: none.
+- Glossary: a section „Health checks (#309)“.
+
+## Reading settings (2026-12-01, #234)
+
+The 31 new keys of Settings → Appearance → Reading (`settings.appearance.reading.*`, `uiSize`, `studySize`, `size`,
+`latinFont`, `lineSpacing`, `letterSpacing`, `wordSpacing`, `textSpacing`, `contrast`, `readingRuler`,
+`preview.translation`), read by two native-German teacher agents (R1, R2). Applied:
+
+- Agreed by both: `reading.hint` „Abstände im Text“ (bare „Abstände“ is the layout setting on the same tab);
+  `size.percent` „{percent} %“ with a non-breaking space; `latinFont.legend` „Schriftart für lateinische Buchstaben“
+  (parallel to the hanzi font, no „Schriftart … Schrift“); `latinFont.system` names the device's installed copy;
+  spacing options „Normal / Groß / Größer“ and line spacing „Normal / Größer / Am größten“ (a lone „Weiter“ reads as
+  Continue); `letterSpacing.legend` „Buchstabenabstand“ („Zeichen“ means hanzi and kana here); `textSpacing.hint`
+  („… behält seine Abstände“); `contrast.system` „Wie auf dem Gerät“; `readingRuler.hint` „hebt … hervor“ (never
+  „markiert“: that is the reader's highlight) and „an der angetippten Stelle“.
+- Both changed `studySize.legend` to the glossary's Lernsprache: R2's „Textgröße der Lernsprache“ (R1: „in der“).
+  `latinFont.system`: R2's „Auf diesem Server ist die Schriftart nicht installiert, …“. `readingRuler.hint`: R2's
+  „Streifen“ (a „Band“ is also a volume), R1's „unter dem Mauszeiger“.
+- R1 only: `contrast.hint` („Bei hohem Kontrast wird … verwendet“, not a setting as the subject of „zeigt“),
+  `contrast.active` („ist aktiv“, „dein gewähltes Design“).
+- Glossary: a section „Reading settings (#234)“.
+- Sources page (second round, two more agents): `sources.fonts.notice` reworded in English for the Latin packs („the
+  hanzi and kanji packs here“); German „die hier aufgeführten Hanzi- und Kanji-Pakete, sofern eines installiert ist“
+  and „Jedes dieser Pakete“ (both: „hier, wo“ read as a place; the reading fonts must not be included), R2's
+  „jeweils“ and „ihre Lizenz“. New `sources.fonts.readingNotice`: „Leseschriften für lateinischen Text“ (both: no
+  „Schriften … Schrift“), R2's „Originaldateien“.
+
+## Storage overview (2026-12-01, #310)
+
+The 67 new keys of the storage overview (`admin.storage.*`, `settings.admin.storage`, two audit actions), read by two
+native-German teacher agents (R1, R2). Applied:
+
+- Agreed by both: `admin.audit.action.safetyExportsPruned` (R1's relative clause „…, die vor einer Wiederherstellung
+  angelegt wurden“: „vor“ attached to „entfernt“), `actionError` (not the spoken „geklappt“: „Das ist
+  fehlgeschlagen.“, R2), `backupsHint` (R1's form: „dieser Person“ had no referent), `clearConfirm` (KI-Schlüssel; R2's
+  form), `largest` „Größte Einzelposten“ („Eintrag“ is reserved), `usersHint` (one clause, R2), `group.userData`
+  „Benutzerdaten“.
+- `scan.files` (both nits): „1 Dateien“ is fixed at the source: the English, German and Japanese messages are now
+  plurals over the raw count (`{count}`), German with R2's „bisher # Dateien mit {size}“.
+- Glossary: a section „Storage overview (#310)“.
+- Not applied: none.
+
+## Search your own texts (2026-12-01, #308)
+
+The 18 new keys of the own-content search (`search.own.*`, `admin.delete.preview.searchIndex`), read by two
+native-German teacher agents ("Becker", "Wolf"). Applied (builder's decisions):
+
+- `search.own.also` (both, should-fix): „Es wurde auch nach {words} gesucht.“ — a whole sentence instead of the
+  clipped participle. The list inside is built with the interface locale (`formatList`, „… und …“).
+- `search.own.searching` (both, should-fix): no space before the ellipsis („…durchsucht…“), as the other status lines.
+- `search.own.none` (both, nit): „„{query}“ kommt in deinem Tagebuch, deinen Büchern, Notizen und Sätzen nicht vor.“
+  (Becker's word order).
+- `search.own.more`: „Mehr zeigen“, the wording of the reader's read-next list (both had passed „Mehr anzeigen“).
+- `search.own.untitled` dropped: the journal's own „Eintrag ohne Titel“ (`journal.untitled`) is used.
+- Glossary: „deine eigenen Texte“, Ergebnis / Treffer, the also-searched sentence.
+- Checked, nothing to change: the retry button is the shared „Noch einmal versuchen“; „Notizen“ matches the entry
+  page; the deletion line has no possessive.
+
+## Vertical text (2026-12-01, #150)
+
+The 4 new keys of the reader's writing direction (`reader.display.writing`, `.horizontal`, `.vertical`,
+`.declaredVertical`), read by two native-German teacher agents ("Becker", "Wolf"). Applied (builder's decisions):
+
+- `reader.display.declaredVertical` (both, nit): „Dieses Buch ist im Original senkrecht gesetzt.“ — the hint stays
+  visible after switching to Waagerecht; „im Original“ keeps it true and says why vertical was chosen.
+- `writing`, `horizontal`, `vertical` (both): fine as they are; the pair Waagerecht/Senkrecht kept.
+- Glossary: a section „Vertical text (#150)“.
+
+## Updates from Settings (2026-12-01, #153, #155)
+
+The 94 new keys of applying an update (`admin.update.apply.*`, four audit actions, seven `apiError.*`), read by two
+native-German teacher agents (R1, R2). Applied (builder's decisions):
+
+- Agreed by both: `waiting` as a status line („Version {version} wird gestartet. …“, not the order „Warte, bis …“);
+  „Anbieter“ → „Update-Dienst“ / „der Dienst“ in every provider string (Anbieter is the AI provider); `manual.image`
+  and `rollback.image` with the object „den Stack neu bereitstellen“ and „die Option „Re-pull image““;
+  `manual.check` without a sentence-initial „Sie“ after the colon (R2's form); `backup.needed` („muss … vorliegen“,
+  R1); `rollback.restoreAny` (R2's relative clause, no „deine“); `oneWay` (R1's form); `blocked.imagePinned`
+  („an einen festen Tag gebunden“); `problem.insecureUrl` („unverschlüsseltes HTTP an eine öffentliche Adresse“).
+- One reviewer, applied: `state.sent` („die neue Version steht noch aus“, R2), `log.deletedUser` („ein gelöschtes
+  Admin-Konto“, R2), `back`, `backup.none`, `composeNote` („Das Update tauscht nur das Image aus“), `notWritable`
+  and `badDir` („Agentenverzeichnis“), `blockedUrl` („nicht erlaubte Adresse“) (R1/R2 nits).
+- Fixed before the review: `error.backupRequired` said „ohne zu aktualisieren“ (not to update at all); now „ohne
+  Sicherung zu aktualisieren“.
+- Glossary: a section „Updates from Settings (#153, #155)“.
+
+## Upload intake (2026-12-01, #324)
+
+One new key, `apiError.uploadTimeout` (an upload stopped for taking too long), read by two native-German teacher
+agents. Both kept „Der Upload hat zu lange gedauert und wurde abgebrochen. Versuch es mit einer schnelleren
+Verbindung noch einmal.“ (glossary „der Upload“, the catalogue's „Versuch es … noch einmal“; plain „Verbindung“
+reads as the device's network link). Nothing changed.
+
+## Character origins (2026-12-01, #230)
+
+The 21 new keys of the character origin (`entry.origin.*`, `sources.origins.*`, `sources.error.origins`,
+`packs.type.origins`, `packs.uninstall.origins`), read by two native-German teacher agents (R1, R2). Applied:
+
+- Both, should-fix: `kind.ideogrammicCompound` „Zusammengesetztes Ideogramm“ and `kind.phonoSemanticCompound`
+  „Laut-Bedeutungs-Zeichen“ (the German terms name a kind of Zeichen, not a „Zusammensetzung“; the latter mirrors the
+  role labels Laut / Bedeutung); `packs.uninstall.origins` (no plural „Zeichenherkünfte“, „bleiben erhalten“, „die
+  mitgelieferten Pakete neu“); `sources.origins.notice` („Jede Erklärung … verlinkt auf …“, R1's form).
+- Both, nit: `otherLanguage` „Aus dem Wiktionary-Eintrag, Abschnitt {language}.“ (not readable as the entry for the
+  word „Chinesisch“, and no declension of the placeholder).
+- Decided: `kind.phoneticLoan` „Lehnzeichen“ (R1; R2 offered „Lautentlehnung“ as a nit): it names a kind of character
+  like the others. `shownFor` „Gezeigt wird die Herkunft der Form {char}.“ (R1's clearer form over R2's „Bezieht sich
+  auf …“). `role.part` stays „Teil“ (R2: „Bestandteil“ is too long for the small label; R1's nit not applied).
+- Glossary: the six categories, the roles, Zeichenherkunft without a plural.
+
+## Browser add-on toolbar panel (2026-12-01, #372)
+
+The 21 new keys of the add-on's toolbar panel (`reader.addon.popup.*`), read by two native-German teacher agents (R1,
+R2) with the screen described and the glossary. Applied:
+
+- Agreed by both: `notSetUp.missing` with the full imperative „wähle einen Arbeitsbereich aus“ (glossary „Wähle …“;
+  R2's „auswählen“ for a select); `unreachable`: no trailing „ebenfalls“.
+- Both R1 and the Japanese reviewers found the English of `unreachable` indirect ("Lookups need the server too"): the
+  English is now "Lookups won't work until it can be reached.", and the German takes R1's matching sentence
+  („Nachschlagen funktioniert erst wieder, wenn der Server erreichbar ist.“).
+- R1 only: `notSetUp.token` „ein neues Token ein“ (the bare „ein neues ein“ stalls the reader).
+- Not applied: R1's optional „am Mac“ for `hint.alt` (R2: OK as „auf dem Mac“).
+- Glossary: a section „Browser add-on toolbar panel (#372)“.
+
+## Vertical Japanese in the photo import (2026-12-01, #152)
+
+The 3 new keys `journal.photo.vertical`, `journal.photo.verticalNote`, `journal.photo.verticalMissing` and the changed
+`journal.credit.tesseract` (adds `jpn_vert`), read by two native-German teacher agents (A, B). Applied (builder's
+decisions):
+
+- `journal.photo.vertical` (B; A: OK): „Senkrecht geschriebenes Japanisch“ — the writing is vertical, not the language.
+- `journal.photo.verticalNote` (B; A: OK): „… kommt mit beiden Schreibrichtungen zurecht.“ — bare „Richtungen“ could
+  read as top-down and right-left.
+- `journal.photo.verticalMissing` (both: „Lies das Foto mit KI“ is off): „Dieser Server hat kein Modell für senkrecht
+  geschriebenes Japanisch. Lass die Seite mit KI lesen oder tippe den Eintrag selbst ab.“ (A's „Lass … lesen“, B's
+  „die Seite“).
+- `journal.credit.tesseract` (both; B optional): „…; es wird nichts weitergegeben.“ instead of the word-for-word
+  „nichts wird irgendwohin gesendet“.
+
+## Theme editor (2026-12-01, #311)
+
+The 101 new keys `settings.themeEditor.*`, `settings.appearance.makeTheme`, `settings.appearance.ownThemes`,
+`apiError.themeContrast`, `apiError.themeInvalid`, `apiError.themeLimit` and `admin.delete.preview.ownThemes`, read by
+two native-German teacher agents (R1, R2) with the screen described and the glossary (theme = das Design). Applied
+(builder's decisions):
+
+- Agreed by both: `check.warns` „Zu niedrig, nur eine Warnung“ („Hinweis“ is the glossary's hint); `derived.hint`
+  „Diese Farben werden aus den Farben oben abgeleitet, damit sie lesbar bleiben. Um sie anzupassen, ändere die Farben
+  oben.“; `filesHint` without the capitalised „Sie“ after a colon (R2's „Ein Design-Paket kann ein Admin für alle auf
+  diesem Server installieren.“); `full` with the glossary formula „bereits die Höchstzahl von {count} Designs“;
+  `startHint` „von jedem anderen Design entsteht eine neue Kopie“ (R2; the original stays); `apiError.themeContrast`
+  „zu blass zum Lesen“ (R2, as `blocked`); `deleteHint` „Überall, wo du es verwendest, gilt stattdessen das
+  Standarddesign von qinqin.“ (R2's „Überall, wo“, R1's „gilt stattdessen“).
+- R1 only: `check.blocks` „Zu niedrig, Speichern nicht möglich“ (the comma kept, as `check.warns`); `accentsHint`
+  „heben … hervor“ (the glossary keeps „markieren“ for reader marks); `token.panel` „Hintergrund“ („Nebentext auf
+  Seite“ read like a page reference); `token.raised` „Nebenflächen“ („Text auf Abgehobene Flächen“ did not decline).
+- R2 only: `started` „Ausgangsdesign: „{name}“.“ (the term of `startFrom`); `token.accentNamed` „Akzentfarbe {name}“
+  (as the group and the hints).
+
+## Off-site backups (2026-12-01, #233)
+
+The 120 new keys of the off-site backups (109 `admin.offsite.*`, four audit actions, seven `apiError.*`) and the failure
+mail (`mail.offsiteFailed.*`, server catalogue), read by two native-German teacher agents (R1, R2,
+`claude -p --effort high`, no tools). Applied (builder's decisions):
+
+- Agreed by both: `passphrase.set` (the date in brackets tied to the key, R1's form), `ownPassword` „Dein Passwort zum
+  Speichern“ and `ownPasswordKey` „Dein Passwort zum Festlegen der Passphrase“, `target.title` „Ziel der Sicherungen“
+  and `field.target`, `local.on` („abgelegt“, not „gehen in“), `secret.set` (one sentence: „Es“ did not fit
+  „Schlüssel“), `secret.undecryptable` (R2's „Zugangsdaten … Gib sie erneut ein.“), `secret.keep` „Gespeicherte
+  Zugangsdaten behalten“ (a noun, merging both), `keep` „Anzahl aufbewahrter Sicherungen“, `status.testFailed` (a full
+  sentence), `status.off` „ausgeschaltet“, `runStarted` / `test.started` („wurde gestartet … sobald“, R2),
+  `error.insufficientStorage` (Datenträger and Speicherplatz, as #310's glossary).
+- One reviewer, applied: `actionError` „Das ist fehlgeschlagen. Versuch es noch einmal.“ (R1: „geklappt“ is spoken;
+  the wording of #310), `field.endpoint` / `field.url` HTTPS in capitals (R1), `passphrase.warning` „wiederbeschaffen“,
+  `restoreHelp` („Zum Wiederherstellen …“), `runs.manual` „manuell“ („von Hand“ is the handwriting term),
+  `error.wrongPassphrase` (no calque of „öffnet“), `field.username` (R2).
+- `keepHint` was rewritten in all three languages after the Japanese review (it read as "every older backup").
+- The failure mail: both passed it as it is.
+- Glossary: a section „Off-site backups (#233)“.
+
+## Grammar topics (2026-12-01, #373)
+
+The 73 new keys (`grammar.browse.topic`, `grammar.browse.allTopics`, `grammar.lesson.topics` and the 70 labels
+`grammar.tag.*` of OpenJLPT's topic tags), read by two native-German teacher agents (R1, R2) with the screens described
+and the glossary. Applied (builder's decisions):
+
+- Agreed by both: `topic` „Satzthema (は)“ (not „Thema (は)“ next to the filter „Thema“), `emphasis` „Hervorhebung“
+  („Betonung“ reads as stress or pitch accent), `degree` „Ausmaß“, `addition` „Hinzufügung“ („Ergänzung“ is the
+  valency term), `limitation` „Einschränkung (nur)“, `tendency` „Tendenz“ (R1 nit, R2 should-fix).
+- `range` (both: „Umfang“ is size): „Bereich“ instead of the proposed „Spanne (von … bis)“ — the tag also covers
+  scope (〜に限らず, 〜を問わず, 〜の中で一番), not only spans.
+- R1 only (nit): `recollection` „Erinnern“ („Erinnerung“ reads as a reminder; R2 agreed with a caveat).
+- Not applied: `appearance` „Anschein (wirkt, sieht aus)“ (R1 nit, optional; R2: unambiguous); `demonstrative`
+  „Demonstrativa“ (R2 nit; R1 accepted „Zeigewörter“).
+
+## An address in use on another account (2026-12-01, #325)
+
+The changed `apiError.emailTaken` ("That email address is already in use on another account. Use a different
+address."; it now shows when the code for a new address is entered, and to administrators), read by two native-German
+teacher agents (R1, R2) with both screens described and the glossary. Both: the draft is OK. Applied R1's polish:
+„Diese E-Mail-Adresse wird bereits von einem anderen Konto verwendet. Gib eine andere Adresse ein.“ („bereits“ as in
+the old string; „Gib … ein“ names the action in both forms, where R2 kept „Nimm“).
+
+## Passkeys (2026-12-01, #156)
+
+The 51 new keys of passkeys (`account.passkeys.*`, `account.mfa.statePasskey`, `auth.signIn.passkey*`,
+`auth.mfa.*Passkey*`, `admin.*.passkeys`, `apiError.passkey*`, `apiError.confirmationInvalid`), read by two
+native-German teacher agents (A, B) with `claude -p --effort high`. Applied (builder's decisions):
+
+- Both agreed: „unterstützt keine Passkeys“ (the Chrome/Android/Windows wording); the admin hints as „Für Passkeys …
+  Wende dich an einen Admin.“ (no sentence starting with „Bitte einen Admin“); `defaultName` „{browser} ({platform})“
+  (no one preposition fits „auf dem iPhone“ / „unter Linux“); „den Passkey“ instead of „ihn“ in `removeConfirm`; the
+  glossary limit pattern „bereits die Höchstzahl von 20 Passkeys erreicht“; `confirmFailed` with „ließ sich nicht“;
+  never „nimm dein Passwort“ but „verwende dein Passwort“; one biometric trio „Fingerabdruck, Gesichtserkennung oder
+  (Geräte-)PIN“, never bare „Gesicht“.
+- One reviewer, taken: `adding` „Warten auf dein Gerät…“ (B: a status line, no imperative); `statePasskey` „per
+  Passkey“ (A); `passkeyExpired` „von vorn“ (A); `passkeyInvalid` „angenommen“ (A); `passkeyExists` „Diesen Passkey
+  hast du schon hinzugefügt.“ (A: one verb, hinzufügen); `passkeyRejected` as an instruction (B); `passkeyIntro`
+  „verlangt dazu …“ (A).
+- From the Japanese review: „On this device only“ was wrong when the list is read on another device; English is now
+  „On one device only“, German „Nur auf einem Gerät“.
+- Glossary proposal (not yet added): der Passkey / die Passkeys, synchronisiert, Passwortmanager, Gesichtserkennung.
+
+## Watch out on grammar lessons (2026-12-01, #375)
+
+The 5 new keys `grammar.watchOut.*` (the box on a grammar lesson with the learner's own journal corrections on the
+point), read by two native-German teacher agents (A, B) with the screen described and the glossary. Applied (builder's
+decisions):
+
+- `title` (both): „Aufgepasst“ — „Vorsicht“ reads like a hazard sign.
+- `intro` (A; B: OK either way): „… zu diesem Grammatikpunkt:“ — the glossary term, clearer than a bare „Punkt“.
+- `fix` (both: „…, korrigiert zu …“ is a calque): „Du hast {quote} geschrieben, die Korrektur lautet {correction}“
+  (B's wording; A's „richtig ist“ would vouch for the AI). B's product note applied in every language: no final full
+  stop, because a correction may end in its own 。.
+- `more` (both: „Und 1 weitere“ is poor; A: add the noun, B: a full sentence): „In deinem Tagebuch steht noch eine
+  weitere Korrektur.“ / „… stehen noch # weitere Korrekturen.“
+- `entry` (both OK): „{title}, {date}“.
+
+## Password policy and bulk account actions (2026-12-02, #316)
+
+The new keys `account.password.*` (the rule checklist), `apiError.weakPassword*`, `apiError.invalidSelection`,
+`admin.security.passwords*`, `admin.bulk.*`, three audit lines, two `admin.users.select*` labels and the three
+notification mails (`mail.passwordChangeRequired.*`, `mail.signedOut*`), read by two native-German teacher agents
+(A, B) with the screens described and the glossary. Applied (builder's decisions):
+
+- Both agreed: `weakPasswordCommon` „wird zu häufig verwendet“ (not „zu gängig“); the bulk audit lines without
+  „viele“ (a selection can be two people): „hat von mehreren Personen auf einmal neue Passwörter verlangt“ / „hat
+  mehrere Personen auf einmal abgemeldet“ (A's wording, B's „per Sammelaktion“ not taken); `passwordExpired` as a
+  request, „wurde um ein neues Passwort gebeten“ (A); `everyone.text` „Bei einem Sicherheitsvorfall“; `tokenLine`
+  without a sentence-initial „Sie“: „Diese Personen haben {tokens}.“ (B); `includesSelf` „Das schließt dich ein“ (B;
+  „Du bist dabei“ sounds like „you're in“); `notify` „E-Mail an # Person(en) mit bestätigter Adresse senden“; `self`
+  „falls andere es kennen könnten“ (B); `done` „{people} betroffen“ (people are not „geändert“; English changed to
+  „affected“ to match).
+- One reviewer, taken: `hint` „… sowie einem Sonderzeichen“ (B); `invalidSelection` „alle oder einzelne Personen“
+  (A); `requireChangeHint` with a second „werden“ (A, repairs the zeugma).
+- The rule texts use „! oder %“: „#“ cannot appear in a message outside a plural.
+## Access token expiry (2026-12-01, #328)
+
+Two new keys (`settings.tokens.expiringSoon`, `settings.tokens.renewSoon`) and one changed
+(`settings.tokens.form.expiryRange`, now with `{max}`), read by two native-German teacher agents (R1, R2) with the
+screen described and the glossary. Applied (builder's decisions):
+
+- Agreed by both: `expiryRange` „Die Gültigkeitsdauer muss 1 bis {max} Tage betragen.“ (R1 should-fix, R2 nit:
+  „Gültigkeit … betragen“ pairs a non-amount with *betragen*).
+- Both OK: `expiringSoon` (Skript = program script here, not Schriften), `renewSoon` „Bald ersetzen“.
+- Not applied: a plural on `{max}` for a one-day maximum (both nits, English too) — an administrator capping tokens
+  at one day is not a realistic setting.
+
+## Groups with group admins (2026-12-02, #313)
+
+The 110 new keys (`groups.*`, `admin.groups.*`, the user list's groups dialog `admin.users.groups.*` and its action,
+`admin.delete.preview.groups`, `settings.admin.groups`, `settings.account.groups.*`, `apiError.groupNameTaken`,
+`apiError.groupLocked`, `apiError.lastGroupAdmin`), read by two native-German teacher agents (R1, R2, `claude -p
+--effort high`, no tools) with the screens described and the glossary. Applied (builder's decisions):
+
+- Agreed by both: „gesperrt“ alone reads as a banned account, so the lock is „Austritt gesperrt“ (tag), „Austritt
+  sperren: Mitglieder können die Gruppe nicht selbst verlassen“ (box), and R2's „Diese Gruppe kannst du nicht selbst
+  verlassen. Frag die Gruppen-Admins …“ (`groups.leave.locked`, `apiError.groupLocked`; plural, gender-neutral);
+  `apiError.lastGroupAdmin` „Niemand außer dir ist Gruppen-Admin. Die Administration muss zuerst eine weitere Person
+  dazu ernennen.“ (R2; the glossary avoids „der letzte …“); `newAccountsHint` without „Ihre“ after the colon (R1's
+  form, naming „An“); `invites.intro` „Wer einen dieser Links hat, …“; `join.error` „Dieser Link oder Code lässt sich
+  nicht verwenden.“ („Einladung“ stays for the invitation by username); `page.gone` „… oder du bist kein Mitglied.“;
+  `apiError.groupNameTaken` „Es gibt schon eine Gruppe mit diesem Namen.“
+- `groups.error.action`: both proposed „funktioniert“; applied the wording #233 settled on, „Das ist fehlgeschlagen.
+  Versuch es noch einmal.“
+- One reviewer, applied: the re-authentication prompts as „Bestätige mit deinem Passwort, dass …“ (R1),
+  `lockedHint` „weiterhin“ (R1), the typed name in „…“ (R1), `join.hint` „Link oder Code bekommst du von den
+  Gruppen-Admins.“ (R2), `add.user` „Person hinzufügen“ (R2), `admin.groups.intro` „die Lerndaten der Mitglieder“ (R2).
+- Not applied: „der Gruppe „{name}““ around group names (R1, optional): it costs width on a phone.
+- The English lock labels were sharpened to match („Leaving locked“, „Lock leaving: …“). The delete dialog's line was
+  split into the plural part and `admin.groups.delete.keeps` (a plural must be the whole message), and
+  `groups.members.withdrawn` was added for a withdrawn invitation.
+- Glossary: a section „Groups (#313)“.
+
+## Permissions per group (2026-12-02, #319)
+
+The 31 new keys (`groups.permissions.*`, `apiError.permissionDenied`), read by two native-German teacher agents (R1,
+R2, `claude -p --effort high`, no tools) with the screens described and the glossary. Applied (builder's decisions):
+
+- Agreed by both: „Anzeigesprache“ for the interface language (`key.changeLanguage.label` „Anzeigesprache ändern“,
+  `off.changeLanguage`, R2's „… kann hier nicht geändert werden“); „Tagebuch-Durchsichten“ in `key.aiOwnKey.hint`
+  (the glossary's term for the AI review); `key.changeTheme.hint` „Hellen oder dunklen Modus, Designs und
+  Akzentfarbe wählen. Lese- und Barrierefreiheitseinstellungen lassen sich immer ändern.“ („bleiben frei“ was
+  unclear); `liftNamed` with the permission name in „…“ (it is an infinitive phrase); `admin.intro` without the
+  genitive chain, „hat ein „Verbieten“ in einer davon Vorrang … Gruppen-Admins können Berechtigungen nur
+  ausschalten.“; `defaults.heading` „Standardberechtigungen“.
+- One reviewer, applied: „mitgeliefert“ for the built-in sources (R1, glossary); the closed compound „Serverstandard“
+  in both options and the quote in `defaults.intro` (R1; R2 accepted the hyphen, the glossary closes such compounds).
+- English follow-up: `liftNamed` quotes the name too („Turn “{name}” back on“).
+- Glossary: a section „Permissions per group (#319)“.
+
+## Optional common-password list and group bulk action (2026-12-02, #316 after the owner's decision)
+
+Five keys (`admin.security.passwords.fixed`, `.commonOn`, `.commonOff`, `admin.bulk.group.open`,
+`admin.bulk.dialog.titleGroup`), two reviewers (A, B). Both: `fixed` needs „Ziffer“ (not „Zahl“) and the username rule
+in its own clause; B's wording taken („…; der Benutzername ist als Passwort nicht erlaubt.“). The rest OK from both.
+
+## Registration approval (2026-12-02, #321)
+
+## Sign-in services and linked accounts (2026-12-02, #337)
+
+The 104 new keys (`auth.oidc.*`, `account.linked.*`, `admin.signin.*`, `settings.admin.signin`,
+`admin.delete.preview.linkedAccounts` and 14 `apiError.*` codes), read by two native-German teacher agents (R1, R2,
+`claude -p --effort high`, no tools) with the screens described and the glossary. „Anbieter“ stays the AI provider
+and „Dienst“ the update service, so the sign-in providers are „Anmeldedienste“. Applied (builder's decisions):
+
+- Agreed by both: `orSignUpWith` „Oder registriere dich mit einem anderen Konto:“; `shellHint` „funktioniert“ for the
+  spoken „geht“; `admin.signin.trustOn` without the Sie-like „Ihre“ („Zwei-Faktor-Anmeldung des Dienstes zählt“);
+  `secretHint` in German word order; the unambiguous „dieses Konto“ in `lastMethod`, `apiError.oidcNotLinked` and
+  `apiError.providerAccountExists` (R2's wording each); `admin.signin.intro` (R2), `allowSignupHint` and
+  `trustMfaHint` (R2's sentences, no double „nach“).
+- One reviewer, applied: `unlinkOf` „Verknüpfung mit {provider} aufheben“ (R1, a screen reader label may be
+  explicit), `providerDiscoveryFailed` „ließen sich nicht … abrufen. Prüf die URL …“ (R1), `deleteConfirm` „Es ist
+  kein Konto damit verknüpft.“ (R2), `scopesHint` „angefordert“ (R2), `passwordNotSet` „eines“ (R2).
+
+## Bulk password change and accounts without a password (2026-12-02, #337 × #316)
+
+One new key, `admin.bulk.preview.passwordless`, read by two native-teacher agents (R1, R2, `claude -p --effort high`,
+no tools). Both proposed a rewrite; applied as they agreed (German: both the same text, the passive „wird abgemeldet“
+and „Anmeldung über einen Anmeldedienst“, since an account does not sign itself in; Japanese: 「該当するアカウント」 for
+any count, and R2's 「ログイン用サービスを利用しています」 against the doubled ログイン).

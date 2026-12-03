@@ -7,7 +7,7 @@
 
 import { errorText } from '$lib/api/apiErrors';
 import { t } from '$lib/i18n';
-import { GENERAL_DECK_ID, type ReviewEvent, type ReviewGrade, type ReviewMeta, type StudyCard, type StudyCardKind } from '$lib/studycore/types';
+import { GENERAL_DECK_ID, type AnswerEvent, type ReviewGrade, type ReviewMeta, type StudyCard, type StudyCardKind } from '$lib/studycore/types';
 
 /** One queue item as both session modes represent it. */
 export interface GradeableItem {
@@ -54,7 +54,7 @@ export type RecordReview = (
 	grade: ReviewGrade,
 	mode: StudyCardKind,
 	meta?: ReviewMeta
-) => Promise<ReviewEvent | null | void>;
+) => Promise<AnswerEvent | null | void>;
 
 export interface GradeItemInput {
 	item: GradeableItem;
@@ -77,7 +77,7 @@ export type GradeItemResult =
 			card: StudyCard;
 			created: boolean;
 			/** The recorded review event; absent when the recorder kept none. */
-			review?: ReviewEvent;
+			review?: AnswerEvent;
 	  }
 	| { ok: false; error: string };
 

@@ -168,6 +168,49 @@ type Account struct {
 	// v1 archive before #73) leaves the setting unchanged on restore, and an
 	// invalid tag is ignored.
 	InterfaceLanguage *string `json:"interfaceLanguage,omitempty"`
+	// OwnThemes are the user's own themes (#311, docs/contracts/themes/), each
+	// in the canonical theme-file form. A restore replaces the user's themes
+	// with these (none when absent), each validated like PUT
+	// /api/themes/own/{id}; a theme that fails is dropped.
+	OwnThemes []json.RawMessage `json:"ownThemes,omitempty"`
+	// Groups lists the user's group memberships and requests (#313) for
+	// information only: a restore never reads it (memberships are the
+	// server's to give). Absent in older archives.
+	Groups []GroupMembership `json:"groups,omitempty"`
+	// Blocks and Warnings (#329) list the people the user blocked (by
+	// username) and the moderators' warnings to the user, for information
+	// only: a restore never reads them (another server's ids are other
+	// people). Absent when empty and in older archives.
+	Blocks   []BlockedPerson  `json:"blocks,omitempty"`
+	Warnings []AccountWarning `json:"warnings,omitempty"`
+}
+
+// BlockedPerson is one line of account.json's blocks.
+type BlockedPerson struct {
+	Username  string `json:"username"`
+	BlockedAt string `json:"blockedAt"`
+}
+
+// AccountWarning is one line of account.json's warnings: where it came from
+// (server | group, with the group's name at export time), the reason code,
+// the moderator's message and when it was given and seen.
+type AccountWarning struct {
+	Source    string  `json:"source"`
+	Group     *string `json:"group"`
+	Reason    string  `json:"reason"`
+	Message   string  `json:"message"`
+	CreatedAt string  `json:"createdAt"`
+	SeenAt    *string `json:"seenAt"`
+}
+
+// GroupMembership is one line of account.json's groups: the group's name
+// at export time (never this server's id), the role (member | groupAdmin),
+// the status (active | pending) and when it became active.
+type GroupMembership struct {
+	Name     string  `json:"name"`
+	Role     string  `json:"role"`
+	Status   string  `json:"status"`
+	JoinedAt *string `json:"joinedAt"`
 }
 
 // EntryRef identifies a dictionary entry portably: (language, kind,

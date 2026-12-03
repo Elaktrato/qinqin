@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from 'vitest';
-import { rangeForSpan, runPointAt, selectionSpan } from './dom';
+import { rangeForSpan, runPointAt, selectionPlaces, selectionSpan } from './dom';
 import type { Run } from './paragraphText';
 
 // The markup ChapterText emits: a run element whose pieces (data-o = UTF-16
@@ -83,5 +83,19 @@ describe('dom mapping with readings inside pieces', () => {
 		range.setStart(container.querySelector('rt')!.firstChild!, 1);
 		range.setEnd(container.querySelector('[data-o="2"]')!.firstChild!, 1);
 		expect(selectionSpan(container, range, () => plainRuns)).toEqual({ p: 0, start: 0, end: 3 });
+	});
+
+	it('a selection across paragraphs has a start and an end place (read aloud, #232)', () => {
+		const container = mount(
+			'<p data-p="0"><span data-r="0">今日は晴れ。</span></p><p data-p="1"><span data-r="0">明日は雨。</span></p>'
+		);
+		const runsOf = (p: number): Run[] => [{ text: p === 0 ? '今日は晴れ。' : '明日は雨。' }];
+		const range = document.createRange();
+		range.setStart(container.querySelector('[data-p="0"] [data-r]')!.firstChild!, 3);
+		range.setEnd(container.querySelector('[data-p="1"] [data-r]')!.firstChild!, 2);
+		expect(selectionPlaces(container, range, runsOf)).toEqual({ from: { p: 0, offset: 3 }, to: { p: 1, offset: 2 } });
+		const outside = document.createRange();
+		outside.selectNodeContents(document.body.appendChild(document.createElement('div')));
+		expect(selectionPlaces(container, outside, runsOf)).toBeNull();
 	});
 });

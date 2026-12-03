@@ -10,7 +10,10 @@ import (
 )
 
 // handleCreateInvite serves POST /api/admin/invites. expiresInDays absent
-// means 7 days, an explicit null means no expiry.
+// means 7 days; every invite expires within 90 (an explicit null is refused,
+// #321).
+// groupId makes a group invite (#313): it adds its user to the group and,
+// made by a server admin, may create accounts whatever the group allows.
 func (s *server) handleCreateInvite(w http.ResponseWriter, r *http.Request) {
 	admin := s.requireAdmin(w, r)
 	if admin == nil {
@@ -20,6 +23,7 @@ func (s *server) handleCreateInvite(w http.ResponseWriter, r *http.Request) {
 		MaxUses       *int            `json:"maxUses"`
 		ExpiresInDays json.RawMessage `json:"expiresInDays"`
 		Note          string          `json:"note"`
+		GroupID       *int64          `json:"groupId"`
 	}
 	if !readAccountBody(w, r, &req) {
 		return
@@ -38,13 +42,21 @@ func (s *server) handleCreateInvite(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 	}
-	inv, token, err := auth.CreateInvite(r.Context(), s.db, admin.ID, maxUses, days, req.Note)
+	inv, token, err := auth.CreateInviteFor(r.Context(), s.db, admin.ID, auth.InviteRequest{MaxUses: maxUses, ExpiresInDays: days, Note: req.Note, GroupID: req.GroupID})
 	if errors.Is(err, auth.ErrInviteInput) {
 		writeError(w, http.StatusUnprocessableEntity, "invalid_invite", err.Error())
 		return
 	}
+	if errors.Is(err, auth.ErrGroupNotFound) {
+		writeNoGroup(w)
+		return
+	}
 	if err != nil {
 		writeInternal(w, r)
+		return
+	}
+	if req.GroupID != nil {
+		s.writeGroupInvite(w, r, inv, token, *req.GroupID, true)
 		return
 	}
 	if set, err := auth.LoadSettings(r.Context(), s.db); err == nil && set.Registration == "closed" {

@@ -1,0 +1,158 @@
+package api_test
+
+import (
+	"database/sql"
+	"net/http"
+	"net/http/httptest"
+	"slices"
+	"testing"
+	"time"
+
+	"qinqin/internal/api"
+	"qinqin/internal/dbtest"
+	"qinqin/internal/doctor"
+)
+
+type healthEnv struct {
+	ts           *httptest.Server
+	db           *sql.DB
+	dir          string
+	done         chan string
+	owner, alice string
+}
+
+func newHealthEnv(t *testing.T) healthEnv {
+	t.Helper()
+	e := healthEnv{dir: t.TempDir(), db: dbtest.Open(t), done: make(chan string, 8)}
+	e.ts = newTestServer(e.db, api.New(e.db, e.dir, nil, api.WithHealthDone(e.done), api.WithPackRoots([]string{t.TempDir()})))
+	t.Cleanup(e.ts.Close)
+	e.owner = registerUser(t, e.ts.URL, "owner", "")
+	e.alice = registerUser(t, e.ts.URL, "alice", e.owner)
+	return e
+}
+
+type healthAnswer struct {
+	Report    doctor.Report `json:"report"`
+	Repairing []string      `json:"repairing"`
+}
+
+func (e healthEnv) get(t *testing.T, header map[string]string) healthAnswer {
+	t.Helper()
+	req, _ := http.NewRequest("GET", e.ts.URL+"/api/admin/health", nil)
+	req.Header.Set("Authorization", "Bearer "+e.owner)
+	for k, v := range header {
+		req.Header.Set(k, v)
+	}
+	resp, err := http.DefaultClient.Do(req)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer resp.Body.Close()
+	if resp.StatusCode != 200 {
+		t.Fatalf("GET /api/admin/health = %d", resp.StatusCode)
+	}
+	var a healthAnswer
+	decodeJSON(t, resp, &a)
+	return a
+}
+
+func healthCode(r doctor.Report, check string) string {
+	for _, f := range r.Findings {
+		if f.Check == check {
+			return f.Code
+		}
+	}
+	return ""
+}
+
+func TestHealthRoutesAreForAdminsOnly(t *testing.T) {
+	e := newHealthEnv(t)
+	routes := []struct {
+		method, path string
+		body         any
+	}{
+		{"GET", "/api/admin/health", nil},
+		{"POST", "/api/admin/health/repair", map[string]string{"repair": "checkpoint"}},
+	}
+	for _, rt := range routes {
+		if r := doJSON(t, rt.method, e.ts.URL, rt.path, "", rt.body); r.StatusCode != 401 {
+			t.Errorf("anonymous %s %s = %d, want 401", rt.method, rt.path, r.StatusCode)
+		}
+		if r := doJSON(t, rt.method, e.ts.URL, rt.path, e.alice, rt.body); r.StatusCode != 403 {
+			t.Errorf("user %s %s = %d, want 403", rt.method, rt.path, r.StatusCode)
+		}
+	}
+	var n int
+	e.db.QueryRow(`SELECT COUNT(*) FROM auth_audit WHERE action = 'health_repair'`).Scan(&n)
+	if n != 0 {
+		t.Errorf("a refused repair ran: %d audit rows", n)
+	}
+}
+
+func TestHealthReportSeesTheRequest(t *testing.T) {
+	e := newHealthEnv(t)
+	a := e.get(t, nil)
+	if a.Report.Mode != doctor.Quick || len(a.Report.Findings) < len(doctor.Checks) || a.Repairing == nil {
+		t.Fatalf("answer %+v", a)
+	}
+	if got := healthCode(a.Report, doctor.CheckProxy); got != "ok" {
+		t.Errorf("proxy: %s", got)
+	}
+	if got := healthCode(a.Report, doctor.CheckSeedPins); got != "skipped" {
+		t.Errorf("pins in quick mode: %s", got)
+	}
+	if _, err := e.db.Exec(`INSERT INTO smtp_settings (id, host, port, tls_mode, from_address, public_url, updated_at)
+		VALUES (1, 'smtp.example.org', 587, 'starttls', 'qq@example.org', 'https://qq.example.org', 't')`); err != nil {
+		t.Fatal(err)
+	}
+	// The test server's peer is loopback, a trusted proxy: its forwarded
+	// headers are the origin.
+	a = e.get(t, map[string]string{"X-Forwarded-Proto": "https", "X-Forwarded-Host": "qq.example.org", "X-Forwarded-For": "203.0.113.9"})
+	if got := healthCode(a.Report, doctor.CheckPublicURL); got != "ok" {
+		t.Errorf("public URL through the proxy: %s", got)
+	}
+	a = e.get(t, nil)
+	if got := healthCode(a.Report, doctor.CheckPublicURL); got != "mismatch" {
+		t.Errorf("public URL reached directly: %s", got)
+	}
+}
+
+func TestHealthRepairs(t *testing.T) {
+	e := newHealthEnv(t)
+	if r := doJSON(t, "POST", e.ts.URL, "/api/admin/health/repair", e.owner, map[string]string{"repair": "dropEverything"}); r.StatusCode != 400 {
+		t.Errorf("unknown repair = %d", r.StatusCode)
+	}
+	r := doJSON(t, "POST", e.ts.URL, "/api/admin/health/repair", e.owner, map[string]string{"repair": doctor.RepairCheckpoint})
+	if r.StatusCode != 200 {
+		t.Fatalf("checkpoint = %d", r.StatusCode)
+	}
+	r = doJSON(t, "POST", e.ts.URL, "/api/admin/health/repair", e.owner, map[string]string{"repair": doctor.RepairReindexSearch})
+	if r.StatusCode != 202 {
+		t.Fatalf("reindex = %d", r.StatusCode)
+	}
+	select {
+	case got := <-e.done:
+		if got != doctor.RepairReindexSearch {
+			t.Errorf("finished %s", got)
+		}
+	case <-time.After(30 * time.Second):
+		t.Fatal("the reindex did not finish")
+	}
+	if a := e.get(t, nil); len(a.Repairing) != 0 {
+		t.Errorf("still repairing %v", a.Repairing)
+	}
+	rows, err := e.db.Query(`SELECT json_extract(detail, '$.scope') FROM auth_audit WHERE action = 'health_repair' AND actor_id = ? ORDER BY id`, userID(t, e.db, "owner"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer rows.Close()
+	var scopes []string
+	for rows.Next() {
+		var s string
+		rows.Scan(&s)
+		scopes = append(scopes, s)
+	}
+	if !slices.Equal(scopes, []string{doctor.RepairCheckpoint, doctor.RepairReindexSearch}) {
+		t.Errorf("audited %v", scopes)
+	}
+}

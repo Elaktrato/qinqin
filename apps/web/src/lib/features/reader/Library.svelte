@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { t } from '$lib/i18n';
 	import Msg from '$lib/ui/Msg.svelte';
-	import { deleteBook, listAllBooks, listBooks, uploadBook } from '$lib/api/library';
+	import { deleteBook, listAllBooks, listBooks } from '$lib/api/library';
 	import type { Book } from '$lib/api/types';
 	import WorkspaceLabel from '$lib/workspace/WorkspaceLabel.svelte';
 	import { languageLabel } from '$lib/languages';
@@ -14,16 +14,20 @@
 	import { useSession } from '$lib/context/context';
 	import { heldValue, holdValue } from '$lib/widgets/widgetLoad.svelte';
 	import ReadNextSection from './readNext/ReadNextSection.svelte';
+	import ImportPanel from './ImportPanel.svelte';
+	import { sourceLabel } from './textImport';
+	import { joinSentences } from '$lib/stats/forecast';
+	import { isLinkedCopy } from '$lib/api/libraryShare';
+	import BookSharePanel from './BookSharePanel.svelte';
+	import SharedBooks from './SharedBooks.svelte';
 	const session = useSession();
 
-	const MAX_BYTES = 20 * 1024 * 1024;
-
 	// The library of the selected workspace: switching the workspace in
-	// the header shows that workspace's books, and uploads go there.
+	// the header shows that workspace's books, and imports go there.
 	const workspace = $derived(session.workspaces.current);
 	const workspaceId = $derived(workspace?.id ?? null);
 	// The language books of this workspace must have; '' when the reader
-	// does not support the workspace's language (no uploads then).
+	// does not support the workspace's language (no imports then).
 	const bookLanguage = $derived(initialUploadLanguage(workspace?.language ?? null));
 
 	let books = $state<Book[]>([]);
@@ -33,10 +37,11 @@
 	let stale = $state('');
 	let actionError = $state('');
 	let status = $state('');
-	let uploading = $state(false);
 	let confirmingId = $state<number | null>(null);
 	let deletingId = $state<number | null>(null);
-	let fileInput = $state<HTMLInputElement | undefined>(undefined);
+	// The book whose share panel is open (#322).
+	let sharingId = $state<number | null>(null);
+	const canShare = $derived(session.permissions.can('shareTexts'));
 	// When this library is empty: the user's books in other workspaces
 	// (after the upgrade they may sit in another workspace than this one).
 	let elsewhere = $state<Book[]>([]);
@@ -95,34 +100,11 @@
 		void load(id, held !== undefined);
 	});
 
-	async function onFile(event: Event): Promise<void> {
-		const el = event.currentTarget as HTMLInputElement;
-		const file = el.files?.[0];
-		if (!file) return;
+	/** A text imported in this workspace goes to the top of the list (the import panel says so and links it). */
+	function imported(book: Book): void {
 		actionError = '';
 		status = '';
-		const id = workspaceId;
-		if (id === null || !bookLanguage) {
-			el.value = '';
-			return;
-		}
-		if (file.size > MAX_BYTES) {
-			actionError = t('reader.error.fileTooLarge');
-			el.value = '';
-			return;
-		}
-		uploading = true;
-		try {
-			// The language fills in for an epub that does not declare one.
-			const book = await uploadBook(file, id, bookLanguage);
-			if (id === workspaceId) show(id, [book, ...books]);
-			status = t('reader.library.added', { title: book.title });
-		} catch (err) {
-			actionError = apiErrorMessage(err, 'upload');
-		} finally {
-			uploading = false;
-			el.value = '';
-		}
+		if (book.workspaceId === workspaceId) show(book.workspaceId, [book, ...books.filter((b) => b.id !== book.id)]);
 	}
 
 	async function remove(book: Book): Promise<void> {
@@ -153,26 +135,17 @@
 	{#if workspace}
 		{#key workspace.id}<ReadNextSection {workspace} />{/key}
 		<section class="upload" aria-labelledby="upload-heading">
-			<h2 id="upload-heading">{t('reader.library.addEpub')}</h2>
-			{#if bookLanguage}
-				<p class="hint">
-					{t('reader.library.languageHint', { language: languageLabel(bookLanguage) })}
-				</p>
-				<div class="row">
-					<input
-						bind:this={fileInput}
-						id="epub-file"
-						class="visually-hidden"
-						type="file"
-						accept=".epub,application/epub+zip"
-						aria-label={t('reader.library.file')}
-						onchange={onFile}
-						disabled={uploading}
-					/>
-					<Button variant="primary" disabled={uploading} onclick={() => fileInput?.click()}
-						>{t('reader.library.addEpub')}</Button
-					>
-				</div>
+			<h2 id="upload-heading">{t('reader.import.heading')}</h2>
+			{#if bookLanguage && workspaceId !== null}
+				{#if session.permissions.can('uploadTexts')}
+					<p class="hint">
+						{t('reader.import.hint', { language: languageLabel(bookLanguage) })}
+					</p>
+					{#key workspaceId}<ImportPanel {workspaceId} language={bookLanguage} onimported={imported} />{/key}
+				{:else}
+					<!-- #319: the server refuses uploads and imports; the curated sources stay open. -->
+					<p class="hint">{t('groups.permissions.off.uploadTexts')}</p>
+				{/if}
 				<p>
 					<Msg key="reader.library.browse">{#snippet link(text: string)}<a href={SOURCES_HREF}>{text}</a>{/snippet}</Msg>
 				</p>
@@ -185,7 +158,7 @@
 	{/if}
 
 	<p class="status" role="status" aria-live="polite">
-		{#if uploading}{t('reader.library.uploading')}{:else}{status}{/if}
+		{status}
 	</p>
 	{#if actionError}
 		<p class="error" role="alert">{actionError}</p>
@@ -201,8 +174,7 @@
 		<Button onclick={() => workspaceId !== null && load(workspaceId)}>{t('reader.library.retry')}</Button>
 	{:else if books.length === 0}
 		<p>
-			{t('reader.library.empty')}{#if bookLanguage}
-				{t('reader.library.emptyHint')}{/if}
+			{joinSentences([t('reader.library.empty'), bookLanguage ? t('reader.library.emptyHintImport') : ''])}
 		</p>
 		{#if others.length > 0}
 			<section class="elsewhere" aria-labelledby="elsewhere-heading">
@@ -233,7 +205,7 @@
 						<span class="meta">
 							<span lang={book.language}>{book.author || t('reader.library.unknownAuthor')}</span> · {languageLabel(
 								book.language
-							)} · {book.source} · {t('reader.library.chapters', { count: book.chapterCount })}
+							)} · {sourceLabel(book.source)} · {t('reader.library.chapters', { count: book.chapterCount })}
 						</span>
 					</div>
 					{#if confirmingId === book.id}
@@ -245,15 +217,29 @@
 							<Button onclick={() => (confirmingId = null)}>{t('common.action.cancel')}</Button>
 						</span>
 					{:else}
+						{#if canShare && !isLinkedCopy(book)}
+							<Button
+								aria-label={t('reader.share.buttonNamed', { title: book.title })}
+								aria-expanded={sharingId === book.id}
+								onclick={() => (sharingId = sharingId === book.id ? null : book.id)}>{t('reader.share.button')}</Button
+							>
+						{/if}
 						<Button
 							tone="danger"
 							aria-label={t('reader.library.deleteNamed', { title: book.title })}
 							onclick={() => (confirmingId = book.id)}>{t('reader.editor.delete')}</Button
 						>
 					{/if}
+					{#if sharingId === book.id}
+						<BookSharePanel bookId={book.id} onclose={() => (sharingId = null)} />
+					{/if}
 				</li>
 			{/each}
 		</ul>
+	{/if}
+
+	{#if canShare && workspace && workspaceId !== null}
+		{#key workspaceId}<SharedBooks {workspaceId} language={workspace.language} />{/key}
 	{/if}
 </div>
 
@@ -293,14 +279,6 @@
 		gap: var(--space-2) var(--space-4);
 		padding-block: var(--space-2);
 		border-bottom: 1px solid var(--hair);
-	}
-
-	.row {
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--space-2);
-		align-items: center;
-		margin-bottom: var(--space-2);
 	}
 
 	.books {

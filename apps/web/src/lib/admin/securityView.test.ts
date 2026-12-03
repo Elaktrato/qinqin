@@ -4,7 +4,7 @@ import { EMAIL_CHOICES, needsEmail, REGISTRATION_CHOICES, auditLine, switchState
 
 describe('security view', () => {
 	it('has a sentence per registration mode and email policy', () => {
-		expect(REGISTRATION_CHOICES.map((c) => c.value)).toEqual(['closed', 'invite', 'open']);
+		expect(REGISTRATION_CHOICES.map((c) => c.value)).toEqual(['closed', 'invite', 'approval', 'open']);
 		expect(EMAIL_CHOICES.map((c) => c.value)).toEqual(['off', 'optional', 'required']);
 		expect([...REGISTRATION_CHOICES, ...EMAIL_CHOICES].every((c) => c.hint.length > 10)).toBe(true);
 	});

@@ -66,7 +66,7 @@ func TestTokenRoutesNeedAFullSession(t *testing.T) {
 	captureLog(t)
 	ts, sqlDB := newLooseServer(t)
 	alice := registerUser(t, ts.URL, "alice", "")
-	st, c, _, _ := createTok(t, ts.URL, alice, tokenBody("n", "write", 30, nil, "secret-pass-alice"))
+	st, c, _, _ := createTok(t, ts.URL, alice, tokenBody("n", "write", 30, nil, "Secret-pass-1-alice"))
 	if st != 201 {
 		t.Fatal(st)
 	}
@@ -98,14 +98,14 @@ func TestCreateListRevokeTokens(t *testing.T) {
 	bob := registerUser(t, ts.URL, "bob", alice)
 	wsA := createWorkspace(t, ts.URL, alice, "zh", "A")
 	wsBob := createWorkspace(t, ts.URL, bob, "zh", "B")
-	st, c, e, h := createTok(t, ts.URL, alice, tokenBody("  cron sync ", "write", 90, nil, "secret-pass-alice"))
+	st, c, e, h := createTok(t, ts.URL, alice, tokenBody("  cron sync ", "write", 90, nil, "Secret-pass-1-alice"))
 	if st != 201 || !patShape.MatchString(c.Token) || h.Get("Cache-Control") != "no-store" {
 		t.Fatalf("create: %d %+v %+v cache %q", st, c.AccessToken, e, h.Get("Cache-Control"))
 	}
 	if c.AccessToken["name"] != "cron sync" || c.AccessToken["hint"] != c.Token[7:13] || c.AccessToken["workspaceId"] != nil || c.AccessToken["lastUsedAt"] != nil {
 		t.Errorf("accessToken %+v", c.AccessToken)
 	}
-	st, lim, _, _ := createTok(t, ts.URL, alice, tokenBody("reader", "read", 7, wsA, "secret-pass-alice"))
+	st, lim, _, _ := createTok(t, ts.URL, alice, tokenBody("reader", "read", 7, wsA, "Secret-pass-1-alice"))
 	if st != 201 || lim.AccessToken["workspaceId"] != float64(wsA) {
 		t.Fatalf("limited create: %d %+v", st, lim.AccessToken)
 	}
@@ -115,7 +115,7 @@ func TestCreateListRevokeTokens(t *testing.T) {
 	}
 	// Foreign and unknown workspaces are 404.
 	for _, ws := range []any{wsBob, 99999} {
-		if st, _, e, _ := createTok(t, ts.URL, alice, tokenBody("n", "read", 7, ws, "secret-pass-alice")); st != 404 || e.Error != "not_found" {
+		if st, _, e, _ := createTok(t, ts.URL, alice, tokenBody("n", "read", 7, ws, "Secret-pass-1-alice")); st != 404 || e.Error != "not_found" {
 			t.Errorf("workspace %v: %d %+v", ws, st, e)
 		}
 	}
@@ -185,11 +185,11 @@ func TestCreateTokenRefusals(t *testing.T) {
 		body map[string]any
 		msg  string
 	}{
-		{tokenBody(" ", "read", 7, nil, "secret-pass-alice"), "The name must be 1 to 64 characters."},
-		{tokenBody(strings.Repeat("x", 65), "read", 7, nil, "secret-pass-alice"), "The name must be 1 to 64 characters."},
-		{tokenBody("n", "admin", 7, nil, "secret-pass-alice"), "The scope must be read or write."},
-		{tokenBody("n", "read", 0, nil, "secret-pass-alice"), "The expiry must be 1 to 365 days."},
-		{tokenBody("n", "read", 366, nil, "secret-pass-alice"), "The expiry must be 1 to 365 days."},
+		{tokenBody(" ", "read", 7, nil, "Secret-pass-1-alice"), "The name must be 1 to 64 characters."},
+		{tokenBody(strings.Repeat("x", 65), "read", 7, nil, "Secret-pass-1-alice"), "The name must be 1 to 64 characters."},
+		{tokenBody("n", "admin", 7, nil, "Secret-pass-1-alice"), "The scope must be read or write."},
+		{tokenBody("n", "read", 0, nil, "Secret-pass-1-alice"), "The expiry must be 1 to 365 days."},
+		{tokenBody("n", "read", 366, nil, "Secret-pass-1-alice"), "The expiry must be 1 to 365 days."},
 	} {
 		if st, _, e, _ := createTok(t, ts.URL, alice, c.body); st != 422 || e.Error != "invalid_token_request" || e.Message != c.msg {
 			t.Errorf("%v: %d %+v", c.body, st, e)
@@ -207,15 +207,15 @@ func TestCreateTokenRefusals(t *testing.T) {
 	}
 	// Matrix 20: the 21st live token is refused; an expired one does not count.
 	for i := 0; i < 20; i++ {
-		if st, _, e, _ := createTok(t, ts.URL, alice, tokenBody("n", "read", 7, nil, "secret-pass-alice")); st != 201 {
+		if st, _, e, _ := createTok(t, ts.URL, alice, tokenBody("n", "read", 7, nil, "Secret-pass-1-alice")); st != 201 {
 			t.Fatalf("create %d: %d %+v", i, st, e)
 		}
 	}
-	if st, _, e, _ := createTok(t, ts.URL, alice, tokenBody("n", "read", 7, nil, "secret-pass-alice")); st != 409 || e.Error != "token_limit" {
+	if st, _, e, _ := createTok(t, ts.URL, alice, tokenBody("n", "read", 7, nil, "Secret-pass-1-alice")); st != 409 || e.Error != "token_limit" {
 		t.Errorf("21st: %d %+v", st, e)
 	}
 	sqlDB.Exec(`UPDATE access_tokens SET expires_at = '2000-01-01T00:00:00Z' WHERE id = (SELECT MIN(id) FROM access_tokens)`)
-	if st, _, e, _ := createTok(t, ts.URL, alice, tokenBody("n", "read", 7, nil, "secret-pass-alice")); st != 201 {
+	if st, _, e, _ := createTok(t, ts.URL, alice, tokenBody("n", "read", 7, nil, "Secret-pass-1-alice")); st != 201 {
 		t.Errorf("after one expired: %d %+v", st, e)
 	}
 }
@@ -230,11 +230,11 @@ func TestCreateTokenBudgets(t *testing.T) {
 	ts, _ := newPolicyServer(t, api.WithAuthPolicy(p))
 	alice := registerUser(t, ts.URL, "alice", "")
 	for i := 0; i < 3; i++ {
-		if st, _, e, _ := createTok(t, ts.URL, alice, tokenBody("n", "read", 7, nil, "secret-pass-alice")); st != 201 {
+		if st, _, e, _ := createTok(t, ts.URL, alice, tokenBody("n", "read", 7, nil, "Secret-pass-1-alice")); st != 201 {
 			t.Fatalf("create %d: %d %+v", i, st, e)
 		}
 	}
-	st, _, e, h := createTok(t, ts.URL, alice, tokenBody("n", "read", 7, nil, "secret-pass-alice"))
+	st, _, e, h := createTok(t, ts.URL, alice, tokenBody("n", "read", 7, nil, "Secret-pass-1-alice"))
 	if st != 429 || e.Error != "rate_limited" || h.Get("Retry-After") == "" {
 		t.Errorf("4th create: %d %+v %q", st, e, h.Get("Retry-After"))
 	}
@@ -259,5 +259,49 @@ func TestCaptureLogSeesTheLog(t *testing.T) {
 	log.Print("probe")
 	if !strings.Contains(buf.String(), "probe") {
 		t.Error("log capture does not see log.Print")
+	}
+}
+
+// #325 finding 3: a user with an authenticator gives a current code (or a
+// recovery code) to create an access token, like an email change; the
+// password alone, or a wrong code, creates nothing.
+func TestTokenCreateAsksTheSecondFactor(t *testing.T) {
+	captureLog(t)
+	e := newMailEnv(t, mailOpts{configure: true})
+	bob := registerUser(t, e.ts.URL, "bobby", e.owner)
+	secret, recovery := e.enrolTOTP(t, bob, "Secret-pass-1-bobby")
+	e.clk.advance(30 * time.Second)
+	count := func() int {
+		var n int
+		e.db.QueryRow(`SELECT COUNT(*) FROM access_tokens`).Scan(&n)
+		return n
+	}
+	body := func(code string) map[string]any {
+		b := tokenBody("n", "read", 30, nil, "Secret-pass-1-bobby")
+		if code != "" {
+			b["code"] = code
+		}
+		return b
+	}
+	for _, c := range []struct{ name, code string }{{"no code", ""}, {"wrong code", "000000"}} {
+		st, _, er, _ := createTok(t, e.ts.URL, bob, body(c.code))
+		if st != 403 || er.Error != "code_invalid" {
+			t.Errorf("%s: %d %s, want 403 code_invalid", c.name, st, er.Error)
+		}
+	}
+	if n := count(); n != 0 {
+		t.Fatalf("%d tokens were created without the second factor", n)
+	}
+	if st, c, er, _ := createTok(t, e.ts.URL, bob, body(e.code(secret, 0))); st != 201 || !patShape.MatchString(c.Token) {
+		t.Fatalf("with the code: %d %s", st, er.Error)
+	}
+	if st, _, er, _ := createTok(t, e.ts.URL, bob, body(recovery[0])); st != 201 {
+		t.Fatalf("with a recovery code: %d %s", st, er.Error)
+	}
+	// a wrong password is still refused first
+	b := body(e.code(secret, 30*time.Second))
+	b["currentPassword"] = "wrong-password-bobby"
+	if st, _, er, _ := createTok(t, e.ts.URL, bob, b); st != 403 || er.Error != "wrong_password" {
+		t.Errorf("wrong password: %d %s", st, er.Error)
 	}
 }

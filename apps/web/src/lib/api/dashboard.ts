@@ -1,0 +1,58 @@
+// The server dashboard (#338, docs/contracts/dashboard/README.md; server: handlers_admin_dashboard.go). Server-wide
+// totals only: no answer holds a user, a name or content.
+import { api } from './client';
+import type { StorageCategory } from './adminStorage';
+
+export type DashboardDays = 30 | 90;
+
+export interface DashboardDay {
+	/** A UTC day, YYYY-MM-DD. */
+	day: string;
+	activeUsers: number;
+	reviews: number;
+	signUps: number;
+	journalEntries: number;
+}
+
+export interface DashboardAnswer {
+	computedAt: string;
+	days: DashboardDays;
+	users: { total: number; admins: number; disabled: number; active7: number; active30: number };
+	usage: DashboardDay[];
+	/** Null before the first storage report. */
+	storage: {
+		computedAt: string;
+		totalBytes: number;
+		databaseBytes: number;
+		walBytes: number;
+		categories: { id: StorageCategory; bytes: number }[];
+	} | null;
+	health: { ok: number; warning: number; problem: number };
+	jobs: {
+		maintenance: boolean;
+		inactivityPolicy: boolean;
+		/** Null: mail is not set up. */
+		mailQueue: number | null;
+		offsite: { status: 'running' | 'ok' | 'failed'; startedAt: string; finishedAt: string | null } | null;
+		update: { state: string; requestedAt: string; finishedAt: string | null } | null;
+	};
+	sinceStart: {
+		startedAt: string;
+		mailSent: number;
+		mailFailed: number;
+		mailDropped: number;
+		backupsOk: number;
+		backupsFailed: number;
+		syncErrors: number;
+		aiErrors: number;
+		updateCheckErrors: number;
+		loginFailures: number;
+	};
+	queues: { openReports: number; waitingSignUps: number };
+	adminActions: { action: string; count: number }[];
+}
+
+/** GET /api/admin/dashboard?days=. */
+export function getDashboard(days: DashboardDays): Promise<DashboardAnswer> {
+	return api(`/api/admin/dashboard?days=${days}`);
+}

@@ -126,9 +126,10 @@ func (rs *restoreStore) sweep(now time.Time) int {
 func (s *server) restoreDir() string { return filepath.Join(s.dataDir, "tmp", "restore") }
 
 // CleanBackupTemp removes leftovers of an interrupted run: staged restores,
-// server-backup snapshots and book staging directories. It runs at start-up.
+// temporary Anki collections of card exports (#141), server-backup snapshots and book staging directories. It runs at start-up.
 func CleanBackupTemp(dataDir string) {
 	os.RemoveAll(filepath.Join(dataDir, "tmp", "restore"))
+	os.RemoveAll(filepath.Join(dataDir, "tmp", "card-export"))
 	// A snapshot younger than an hour may belong to a `qinqin backup` that is
 	// running beside this server: leave it.
 	if matches, err := filepath.Glob(filepath.Join(dataDir, "tmp", "backup-*")); err == nil {

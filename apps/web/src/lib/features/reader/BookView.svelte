@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { useShortcutScope } from '$lib/shortcuts/store.svelte';
 	import { hasReadings } from '$lib/languages/profiles';
 	import { profileOf } from '$lib/languages/profiles';
 	import { UserError } from '$lib/api/userError';
@@ -31,6 +32,7 @@
 	import type { Book, Chapter } from '$lib/api/types';
 	import BookmarksPanel from './BookmarksPanel.svelte';
 	import ChapterText from './ChapterText.svelte';
+	import ReadingRuler from './ReadingRuler.svelte';
 	import DisplayPanel from './DisplayPanel.svelte';
 	import { createDisplayController, type DisplayController } from './displayController';
 	import { DEFAULT_DISPLAY } from './displaySettings';
@@ -49,6 +51,7 @@
 	import { addWords, markWords } from './wordActions';
 	import HighlightEditor from './HighlightEditor.svelte';
 	import HighlightsPanel from './HighlightsPanel.svelte';
+	import GroupHighlights from './GroupHighlights.svelte';
 	import { HighlightList } from './highlightList.svelte';
 	import { visibleHighlights, type Highlight, type HighlightColor } from './highlights';
 	import {
@@ -71,7 +74,7 @@
 	import PopupStackView from './PopupStackView.svelte';
 	import ReaderRail from './ReaderRail.svelte';
 	import ContentsPanel from './ContentsPanel.svelte';
-	import { Icon, IconButton } from '$lib/ui';
+	import { Button, Icon, IconButton } from '$lib/ui';
 	import { setPageActions } from '$lib/frame/pageFrame.svelte';
 	import { FRAME_PHONE_BREAKPOINT } from '$lib/frame/breakpoint';
 	import {
@@ -83,21 +86,38 @@
 	import { topParagraph as firstInView } from './visibility';
 	import { BookmarkList, bookmarkKey, inWidget, isTextEntry } from './bookmarkList.svelte';
 	import { bookmarkedParagraphs, snippetAt, type Bookmark } from './bookmarks';
-	import { paragraphElement, rangeForSpan } from './dom';
+	import { paragraphElement, rangeForSpan, selectionPlaces } from './dom';
 	import { apiErrorMessage } from './errors';
 	import { displayRuns, paragraphString } from './paragraphText';
 	import { inPopup } from './popupPointer.svelte';
 	import { chapterTitle, formatPosition, type Position } from './position';
 	import { jumpPlan, restoreDecision, restorePlan } from './restore';
 	import { PositionSaver } from './positionSaver';
+	import { columnDelta, parseWritingModes, verticalSupported, writingModeOf, writingModePatch, type WritingMode } from './vertical';
 	import { browserStorage, loadPrefs, saveFurigana, saveVariant } from './prefs';
 	import { LIBRARY_HREF, bookHref, safeHttpUrl, type SourcePlace } from './route';
 	import { LookupController } from './useLookup.svelte';
 	import { recordLookup } from '$lib/lookups/sink';
 	import { prepareVariant, type Variant } from './variants';
-	import { useSession } from '$lib/context/context';
+	import { useApp, useSession } from '$lib/context/context';
+	import { aiVoiceSource, deviceVoice, withFallback, type VoiceSource } from '$lib/audio/voice';
+	import { keepAwake } from '$lib/native/awake';
+	import { languageLabel } from '$lib/languages';
+	import ReadAloudBar from './ReadAloudBar.svelte';
+	import { ReadAloudPlayer } from './readAloudPlayer.svelte';
+	import { liveText } from './readAloudText';
+	import {
+		DEFAULT_RATE,
+		planRange,
+		readAloudPatch,
+		readAloudSettings,
+		type Place,
+		type PlannedUtterance,
+		type ReadAloudSettings
+	} from './readAloud';
 
 	const session = useSession();
+	const app = useApp();
 
 	let { id, chapter, at = null }: { id: number; chapter: number; at?: SourcePlace | null } = $props();
 
@@ -234,6 +254,96 @@
 		}
 	}
 
+	// --- writing direction (#150, vertical.ts) ---
+
+	// The book declares vertical text (every chapter of it carries the flag);
+	// the learner's choice per book lives in the workspace's reader settings.
+	const declaredVertical = $derived(content?.data.vertical === true);
+	// The choice just made, shown at once while it is saved (and kept when the save fails).
+	let chosenMode = $state<{ bookId: number; mode: WritingMode } | null>(null);
+	const storedMode = $derived.by((): WritingMode | null => {
+		if (!book) return null;
+		if (chosenMode?.bookId === book.id) return chosenMode.mode;
+		return studyWorkspaceId === null ? null : (parseWritingModes(settingsOf(studyWorkspaceId))[String(book.id)] ?? null);
+	});
+	const writingMode = $derived(writingModeOf(book?.language ?? '', declaredVertical, storedMode));
+	const vertical = $derived(writingMode === 'vertical');
+
+	function changeWritingMode(mode: WritingMode): void {
+		const current = book;
+		if (!current) return;
+		displayNotice = '';
+		chosenMode = { bookId: current.id, mode };
+		const wsId = studyWorkspaceId;
+		if (wsId === null) return;
+		session.workspaces
+			.setSettings(wsId, writingModePatch(current.id, mode, settingsOf(wsId)))
+			.catch((err: unknown) => (displayNotice = apiErrorMessage(err, 'display')));
+	}
+
+	// The column (the chapter's <article>) scrolls sideways in vertical text.
+	let column = $state<HTMLElement | null>(null);
+	const chapterTitleId = $props.id();
+
+	// Turning the direction keeps the first paragraph in view in view.
+	let shownVertical: boolean | null = null;
+	$effect(() => {
+		const now = vertical;
+		const ready = content !== null && container !== null;
+		untrack(() => {
+			if (!ready) return;
+			const before = shownVertical;
+			shownVertical = now;
+			if (before === null || before === now) return;
+			lookup.close();
+			const p = topParagraph;
+			if (p === null) return;
+			void tick().then(() => {
+				const el = container && paragraphElement(container, p);
+				el?.scrollIntoView({ block: 'start' });
+			});
+		});
+	});
+
+	// A vertical wheel turns the column's lines (towards later lines); Page
+	// Down/Up, Space, Home and End move it a screen at a time while it (or a
+	// paragraph in it, after a jump) has focus. Arrow keys scroll it natively.
+	$effect(() => {
+		const el = column;
+		if (!el || !vertical) return;
+		const onWheel = (e: WheelEvent): void => {
+			if (e.ctrlKey || Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+			const before = el.scrollLeft;
+			const unit = e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? el.clientWidth : 1;
+			el.scrollBy({ left: -e.deltaY * unit, behavior: 'instant' });
+			if (el.scrollLeft !== before) e.preventDefault();
+		};
+		const onKey = (e: KeyboardEvent): void => {
+			const target = e.target instanceof HTMLElement ? e.target : null;
+			if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || !target) return;
+			if (target !== el && !(target.matches('p[data-p]') && el.contains(target))) return;
+			const page = Math.max(40, el.clientWidth * 0.9);
+			const step =
+				e.key === 'PageDown' || (e.key === ' ' && !e.shiftKey)
+					? -page
+					: e.key === 'PageUp' || (e.key === ' ' && e.shiftKey)
+						? page
+						: null;
+			const behavior = reducedMotion() ? 'instant' : 'smooth';
+			if (step !== null) el.scrollBy({ left: step, behavior });
+			else if (e.key === 'Home') el.scrollTo({ left: 0, behavior });
+			else if (e.key === 'End') el.scrollTo({ left: -el.scrollWidth, behavior });
+			else return;
+			e.preventDefault();
+		};
+		el.addEventListener('wheel', onWheel, { passive: false });
+		el.addEventListener('keydown', onKey);
+		return () => {
+			el.removeEventListener('wheel', onWheel);
+			el.removeEventListener('keydown', onKey);
+		};
+	});
+
 	let showAll = $state(false);
 	const reveal = createReveal({ onAll: (v) => (showAll = v) });
 
@@ -325,13 +435,16 @@
 	});
 	onDestroy(() => readings.stop());
 
+	// The reader's keys come from the shortcut registry (#306, scope reader): the learner's own keys.
+	const shortcuts = useShortcutScope('reader');
+
 	// `R` shows or hides every concealed reading (smart mode, outside fields).
 	$effect(() => {
 		const onKey = (e: KeyboardEvent): void => {
 			if (display.readings !== 'smart') return;
 			const target = e.target instanceof HTMLElement ? e.target : null;
 			const busy = highlightKeyBusy(target, document, inPopup(e.target));
-			if (!revealKey(e, { busy })) return;
+			if (!revealKey(e, { busy, matches: (ev) => shortcuts.matches('reader.reveal', ev, false) })) return;
 			e.preventDefault();
 			reveal.toggleAll();
 		};
@@ -618,7 +731,7 @@
 			const target = e.target instanceof HTMLElement ? e.target : null;
 			// A focused or open listbox, menu or dialog owns the keys too.
 			const busy = isTextEntry(target) || inWidget(target, document);
-			if (!bookmarkKey(e, { typing: busy, popupOpen })) return;
+			if (!bookmarkKey(e, { typing: busy, popupOpen, matches: (ev) => shortcuts.matches('reader.bookmark', ev, false) })) return;
 			e.preventDefault();
 			toggleBookmark();
 		};
@@ -918,7 +1031,8 @@
 			return highlightNotice;
 		},
 		pick: (color) => void highlightSelection(actionTarget(), color, false),
-		note: () => void highlightSelection(actionTarget(), lastColor, true)
+		note: () => void highlightSelection(actionTarget(), lastColor, true),
+		readAloud: () => readSelectionAloud()
 	};
 
 	// `h` highlights the current selection in the last colour.
@@ -926,7 +1040,7 @@
 		const onKey = (e: KeyboardEvent): void => {
 			const target = e.target instanceof HTMLElement ? e.target : null;
 			const busy = highlightKeyBusy(target, document, inPopup(e.target));
-			if (!highlightKey(e, { busy })) return;
+			if (!highlightKey(e, { busy, matches: (ev) => shortcuts.matches('reader.highlight', ev, false) })) return;
 			const span =
 				lookup.currentSelection() ?? (lookup.info?.mode === 'selection' ? actionTarget() : null);
 			if (!span) return;
@@ -1103,6 +1217,239 @@
 	const bookmarkAlert = $derived(bookmarks.error || (bookmarksFailed ? bookmarks.loadError : ''));
 	const highlightAlert = $derived(highlights.error || (highlightsFailed ? highlights.loadError : ''));
 
+	// --- read aloud (#232) ---
+
+	// The device voice reads from the paragraph in view (or the selection) to the chapter's end and on into the next
+	// chapter; the sentence being spoken is a CSS highlight. The player is readAloudPlayer.svelte.ts, the rules
+	// readAloud.ts (contract reader/read-aloud.json); speed and shadowing are the workspace setting `readAloud`.
+	const ALOUD_HIGHLIGHT = 'reader-aloud';
+	let voiceSource: VoiceSource | null = null;
+	let aloudMark = $state.raw<PlannedUtterance | null>(null);
+	// The chapter the plan was made for, and the one a turn is on its way to.
+	let aloudChapter: number | null = null;
+	let aloudTurnTo: number | null = null;
+	let aloudButton = $state<HTMLElement | undefined>(undefined);
+	let aloudPause = $state<HTMLElement | undefined>(undefined);
+	let aloudBar = $state<HTMLElement | undefined>(undefined);
+	const aloud = new ReadAloudPlayer({
+		// The AI voice first when it is on (#301), the device voice behind it; asked again at each start.
+		voice: () => {
+			const device = (voiceSource ??= deviceVoice());
+			return session.aiVoice.on ? withFallback(aiVoiceSource(session.aiVoice, session.player), device) : device;
+		},
+		keepAwake,
+		onSentence: (u) => {
+			aloudMark = u;
+			drawAloud(u, true);
+		},
+		onChapterEnd: turnAloudChapter
+	});
+	const bookLanguage = $derived(book ? languageLabel(book.language) : '');
+	const aloudLive = $derived(liveText(aloud, bookLanguage));
+	// The voice of the book's script: traditional characters read best with a Taiwanese voice.
+	const speechLang = $derived(book?.language === 'zh' && variant === 'traditional' ? 'zh-TW' : (book?.language ?? ''));
+	const canReadAloud = $derived(book !== null && content !== null && content.n === chapter && paragraphs.length > 0);
+
+	// Speed and shadowing: the workspace's setting (another device's change arrives with the next pull), a change
+	// shown at once while it saves; without a workspace they last for this visit.
+	let aloudLocal = $state<ReadAloudSettings>({ rate: DEFAULT_RATE, shadowing: false });
+	let aloudPending = $state<Partial<ReadAloudSettings>>({});
+	const aloudPrefs = $derived<ReadAloudSettings>({
+		...(studyWorkspaceId === null ? aloudLocal : readAloudSettings(settingsOf(studyWorkspaceId))),
+		...aloudPending
+	});
+	$effect(() => {
+		const p = aloudPrefs;
+		untrack(() => {
+			aloud.setRate(p.rate);
+			if (aloud.shadowing !== p.shadowing) aloud.setShadowing(p.shadowing);
+		});
+	});
+	async function changeAloud(change: Partial<ReadAloudSettings>): Promise<void> {
+		const wsId = studyWorkspaceId;
+		if (wsId === null) {
+			aloudLocal = { ...aloudLocal, ...change };
+			return;
+		}
+		aloudPending = { ...aloudPending, ...change };
+		displayNotice = '';
+		try {
+			await session.workspaces.setSettings(wsId, readAloudPatch(change));
+		} catch (err) {
+			displayNotice = apiErrorMessage(err, 'display');
+		} finally {
+			const rest = { ...aloudPending };
+			for (const k of Object.keys(change) as (keyof ReadAloudSettings)[]) if (rest[k] === change[k]) delete rest[k];
+			aloudPending = rest;
+		}
+	}
+
+	function reducedMotion(): boolean {
+		return typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+	}
+
+	// The sentence's start goes to the middle of the screen when the sentence is not wholly in view above the bar.
+	// Vertical text: a sentence outside the column's left or right edge is brought to its middle first.
+	function scrollAlong(range: Range): void {
+		if (typeof range.getBoundingClientRect !== 'function') return;
+		const rect = range.getBoundingClientRect();
+		const barTop = aloudBar?.getBoundingClientRect().top ?? window.innerHeight;
+		if (vertical && column) {
+			const sideways = columnDelta(rect, column.getBoundingClientRect());
+			if (sideways !== 0) column.scrollBy({ left: sideways, behavior: reducedMotion() ? 'instant' : 'smooth' });
+			if (rect.top >= 0 && rect.bottom <= Math.min(window.innerHeight, barTop)) return;
+			// Only the page's own (up and down) scroll is left to do.
+			const middle = (rect.top + Math.min(rect.bottom, rect.top + window.innerHeight / 2)) / 2;
+			window.scrollBy({ top: middle - window.innerHeight / 2, behavior: reducedMotion() ? 'instant' : 'smooth' });
+			return;
+		}
+		if (rect.top >= 0 && rect.bottom <= Math.min(window.innerHeight, barTop)) return;
+		const start = range.startContainer;
+		const el = start instanceof Element ? start : start.parentElement;
+		el?.scrollIntoView({ block: 'center', behavior: reducedMotion() ? 'auto' : 'smooth' });
+	}
+
+	function drawAloud(u: PlannedUtterance | null, scroll: boolean): void {
+		const runs = u ? paragraphs[u.p] : undefined;
+		const range = u && runs && container ? rangeForSpan(container, u.p, runs, u.start, u.end) : null;
+		if (typeof CSS !== 'undefined' && 'highlights' in CSS) {
+			if (range) CSS.highlights.set(ALOUD_HIGHLIGHT, new Highlight(range));
+			else CSS.highlights.delete(ALOUD_HIGHLIGHT);
+		}
+		if (scroll && range) scrollAlong(range);
+	}
+	// The paragraph re-rendered under the highlight (readings arriving, a highlight, the display): draw it again.
+	$effect(() => {
+		void readings.pieces;
+		void readings.words;
+		void visible.drawn;
+		void display;
+		void paragraphs;
+		const u = aloudMark;
+		void tick().then(() => {
+			if (aloudMark === u) drawAloud(u, false);
+		});
+	});
+
+	/** The selection in the chapter text right now, as places; null without one. */
+	function selectionNow(): { from: Place; to: Place } | null {
+		const selection = typeof window === 'undefined' ? null : window.getSelection();
+		if (!container || !selection || selection.rangeCount === 0 || selection.isCollapsed) return null;
+		return selectionPlaces(container, selection.getRangeAt(0), (p) => paragraphs[p]);
+	}
+
+	function startAloud(range: { from: Place; to: Place } | null): void {
+		if (!canReadAloud || !content) return;
+		const texts = paragraphs.map((p) => paragraphString(p));
+		const from = range?.from ?? { p: topParagraph ?? 0, offset: 0 };
+		aloudChapter = content.n;
+		aloudTurnTo = null;
+		// A word or recording playing now would talk over the voice.
+		session.player.stop();
+		void aloud.start(planRange(texts, from, range?.to ?? null), { lang: speechLang, openEnded: range === null });
+		void tick().then(() => aloudPause?.focus());
+	}
+
+	function readSelectionAloud(): void {
+		const span = actionTarget();
+		const range = selectionNow() ?? (span ? { from: { p: span.p, offset: span.start }, to: { p: span.p, offset: span.end } } : null);
+		lookup.close();
+		window.getSelection()?.removeAllRanges();
+		startAloud(range);
+	}
+
+	// The chapter ran out: on to the next one (the URL changes as with the chapter link); false at the book's end.
+	function turnAloudChapter(): boolean {
+		if (!content || content.n + 1 >= chapterCount) return false;
+		const next = content.n + 1;
+		aloudTurnTo = next;
+		goto(bookHref(id, next)).catch(() => {
+			if (aloudTurnTo === next) aloud.close();
+		});
+		return true;
+	}
+	// A turn lands: go on from the first paragraph. Any other chapter change (a link, the contents, a bookmark
+	// elsewhere) or a chapter that fails to load ends read aloud.
+	$effect(() => {
+		const loaded = content;
+		const n = chapter;
+		const failed = chapterError !== '';
+		untrack(() => {
+			if (!aloud.open) return;
+			if (aloud.state === 'turning') {
+				if (n !== aloudTurnTo || failed) {
+					aloud.close();
+				} else if (loaded && loaded.n === n) {
+					aloudChapter = n;
+					aloudTurnTo = null;
+					void tick().then(() => aloud.continueWith(planRange(paragraphs.map((p) => paragraphString(p)), { p: 0, offset: 0 }, null)));
+				}
+				return;
+			}
+			if (n !== aloudChapter) aloud.close();
+		});
+	});
+	// Another book, or the script changed under the plan's offsets: stop.
+	$effect(() => {
+		void openBookId;
+		void variant;
+		untrack(() => aloud.close());
+	});
+
+	// The page out of sight (the screen locked, another app or tab): pause where it is.
+	$effect(() => {
+		const onVisibility = (): void => {
+			if (document.visibilityState === 'hidden') aloud.hidden();
+		};
+		document.addEventListener('visibilitychange', onVisibility);
+		return () => document.removeEventListener('visibilitychange', onVisibility);
+	});
+	onDestroy(() => {
+		aloud.close();
+		drawAloud(null, false);
+	});
+
+	// Focus: a problem replacing the controls takes focus into the bar; the bar closing gives it back to Read aloud.
+	let aloudWasOpen = false;
+	$effect(() => {
+		const state = aloud.state;
+		untrack(() => {
+			const active = document.activeElement;
+			const lost = active === null || active === document.body || !active.isConnected;
+			if (state === 'problem') {
+				void tick().then(() => {
+					if (aloudBar && (lost || aloudBar.contains(document.activeElement) || document.activeElement === document.body))
+						aloudBar.querySelector<HTMLElement>('button')?.focus();
+				});
+			} else if (state === 'idle' && aloudWasOpen) {
+				void tick().then(() => {
+					const now = document.activeElement;
+					if (now === null || now === document.body) aloudButton?.focus();
+				});
+			}
+			aloudWasOpen = state !== 'idle';
+		});
+	});
+
+	// The keys (#306 registry): P reads aloud, pauses and resumes; S stops; `,` and `.` move by sentence.
+	$effect(() => {
+		const onKey = (e: KeyboardEvent): void => {
+			const target = e.target instanceof HTMLElement ? e.target : null;
+			if (highlightKeyBusy(target, document, inPopup(e.target))) return;
+			let act: (() => void) | null = null;
+			if (shortcuts.matches('reader.aloud', e, false)) act = () => (aloud.open ? aloud.toggle() : startAloud(selectionNow()));
+			else if (!aloud.open) return;
+			else if (shortcuts.matches('reader.aloud.stop', e, false)) act = () => aloud.stop();
+			else if (shortcuts.matches('reader.aloud.previous', e, false)) act = () => aloud.previous();
+			else if (shortcuts.matches('reader.aloud.next', e, false)) act = () => aloud.next();
+			if (!act) return;
+			e.preventDefault();
+			act();
+		};
+		window.addEventListener('keydown', onKey);
+		return () => window.removeEventListener('keydown', onKey);
+	});
+
 	// --- reading time ---
 
 	// One timer per opened book. The effect re-runs (cleanup first) when
@@ -1227,7 +1574,14 @@
 	<div class="reading">
 		<div class="top-row">
 			<a class="back" href={LIBRARY_HREF}>{t('reader.sources.back')}</a>
-			<span class="page-rail-button">{@render railButton((el) => (pageButton = el))}</span>
+			<span class="top-actions">
+				{#if canReadAloud && !aloud.open}
+					<Button variant="plain" icon="sound" bind:element={aloudButton} onclick={() => startAloud(selectionNow())}
+						>{t('reader.aloud.start')}</Button
+					>
+				{/if}
+				<span class="page-rail-button">{@render railButton((el) => (pageButton = el))}</span>
+			</span>
 		</div>
 
 		{#if bookError}
@@ -1264,8 +1618,17 @@
 			{:else if !content || content.n !== chapter}
 				<p aria-live="polite">{t('reader.book.loadingChapter')}</p>
 			{:else}
-				<article>
-					<h2 class="chapter-title" lang={content.data.title.trim() ? textLang : undefined}>
+				<!-- Vertical text (#150): the article is the one column, scrolling sideways; a labelled, focusable region
+				     so the keyboard can scroll it (the page itself never scrolls sideways). -->
+				<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+				<article
+					class:vertical
+					bind:this={column}
+					tabindex={vertical ? 0 : undefined}
+					role={vertical ? 'region' : undefined}
+					aria-labelledby={vertical ? chapterTitleId : undefined}
+				>
+					<h2 id={chapterTitleId} class="chapter-title" lang={content.data.title.trim() ? textLang : undefined}>
 						{chapterTitle(content.data.title, content.n)}
 					</h2>
 					<ChapterText
@@ -1280,10 +1643,26 @@
 						{marked}
 						highlights={visible.drawn}
 						onhighlight={editFromText}
+						{vertical}
 						bind:container
 					/>
+					<ReadingRuler column={container} enabled={(app.theme.preview ?? app.theme.appearance).readingRuler} />
 				</article>
 				{@render chapterNav()}
+				{#if vertical && lookup.info !== null}
+					<!-- Room under the column, so the phone sheet can lift a word at its foot (keepWordAbove). -->
+					<div class="sheet-room" aria-hidden="true"></div>
+				{/if}
+			{/if}
+			{#if aloud.open}
+				<ReadAloudBar
+					player={aloud}
+					language={bookLanguage}
+					onrate={(rate) => void changeAloud({ rate })}
+					onshadowing={(shadowing) => void changeAloud({ shadowing })}
+					bind:pauseButton={aloudPause}
+					bind:element={aloudBar}
+				/>
 			{/if}
 
 			<footer class="credits">
@@ -1353,6 +1732,9 @@
 						script={book?.language === 'zh'
 							? { value: prefs.variant, onchange: (v) => (prefs.variant = v), error: variantError || undefined }
 							: undefined}
+						writing={verticalSupported(book?.language ?? '')
+							? { mode: writingMode, declared: declaredVertical, onchange: changeWritingMode }
+							: undefined}
 						error={displayNotice}
 						notice={readings.failed > 0 ? t('reader.book.readingsFailed') : ''}
 					/>
@@ -1396,6 +1778,17 @@
 						onedit={editFromPanel}
 						onretry={() => void highlights.load(id)}
 					/>
+					{#if session.permissions.can('shareTexts')}
+						{#key id}<GroupHighlights
+								bookId={id}
+								lang={textLang}
+								titles={chapterTitles}
+								onjump={(h) => {
+									closeSheet();
+									if (!jumpTo(formatPosition(h.chapter, h.paragraph))) highlights.error = t('reader.book.highlightMissing');
+								}}
+							/>{/key}
+					{/if}
 				{/if}
 			{/snippet}
 		</ReaderRail>
@@ -1406,9 +1799,17 @@
 	<p class="visually-hidden" role="alert">{bookmarkAlert}</p>
 	<p class="visually-hidden" role="status" aria-live="polite">{highlightLive}</p>
 	<p class="visually-hidden" role="alert">{highlightAlert}</p>
+	<!-- Read aloud: state changes only (readAloudText.ts), never each sentence. -->
+	<p class="visually-hidden" role="status" aria-live="polite">{aloudLive}</p>
 </div>
 
 <style>
+	/* The reading ruler (#234) is drawn behind the text: the article is its positioned, isolated host. */
+	article {
+		position: relative;
+		isolation: isolate;
+	}
+
 	/* The reading page (design §9 "Reader"): the text column gets the width,
 	   centred in the space left of the rail; the rail sits at the right edge. */
 	.book {
@@ -1459,6 +1860,13 @@
 		color: var(--readable-muted);
 	}
 
+	.top-actions {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--space-2);
+		margin-inline-start: auto;
+	}
+
 	/* The book line: small, the title and author in the book's script. */
 	.book-line {
 		display: flex;
@@ -1496,6 +1904,40 @@
 		font-size: var(--font-size-m);
 		font-weight: var(--weight-medium);
 		color: var(--readable-muted);
+	}
+
+	/* Vertical text (#150): one column of the window's height less the reader's chrome (between 16em and 40em of
+	   the reader text), its lines right to left, scrolling sideways inside the page. */
+	article.vertical {
+		writing-mode: vertical-rl;
+		/* An orthogonal flow sizes its block axis (the width) to its content: hold it to the reading column. */
+		width: 100%;
+		max-width: 100%;
+		inline-size: clamp(20rem, calc(100svh - 11rem - var(--bottom-bar-space, 0px)), 50rem);
+		max-inline-size: none;
+		overflow-x: auto;
+		overflow-y: hidden;
+		overscroll-behavior-x: contain;
+	}
+
+	article.vertical:focus-visible {
+		outline: 2px solid var(--focus-colour);
+		outline-offset: 2px;
+	}
+
+	article.vertical .chapter-title {
+		margin: 0 0 0 var(--space-4);
+	}
+
+	.sheet-room {
+		display: none;
+	}
+
+	@media (max-width: 719.98px) {
+		.sheet-room {
+			display: block;
+			block-size: 70svh;
+		}
 	}
 
 	.chapters {

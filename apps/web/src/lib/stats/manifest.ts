@@ -8,6 +8,8 @@ import ActivityHeatmap from '$lib/activity/ActivityHeatmap.svelte';
 import ActivityHome from '$lib/widgets/ActivityHome.svelte';
 import CharacterMapSummary from '$lib/widgets/CharacterMapSummary.svelte';
 import ReviewsPerDayWidget from '$lib/widgets/ReviewsPerDayWidget.svelte';
+import ReviewForecastWidget from '$lib/widgets/ReviewForecastWidget.svelte';
+import ReviewForecastHome from '$lib/widgets/ReviewForecastHome.svelte';
 import SummaryWidget from '$lib/widgets/SummaryWidget.svelte';
 
 export const statsDef: FeatureDef = {
@@ -66,6 +68,23 @@ export const statsDef: FeatureDef = {
 			size: 'wide',
 			surfaces: ['stats', 'home'],
 			component: ReviewsPerDayWidget
+		},
+		{
+			// #304: the reviews and new cards of the coming days; flashcards data only.
+			id: 'review-forecast',
+			get title() {
+				return t('widgets.forecast.title');
+			},
+			get description() {
+				return t('widgets.forecast.description');
+			},
+			owner: 'stats',
+			requires: ['flashcards'],
+			size: 'wide',
+			surfaces: ['stats', 'home'],
+			component: ReviewForecastWidget,
+			// Home: this week as a small strip.
+			homeComponent: ReviewForecastHome
 		}
 	]
 };

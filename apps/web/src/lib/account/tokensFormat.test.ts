@@ -35,6 +35,7 @@ describe('tokens.json', () => {
 			[
 				'create',
 				'create_limited',
+				'create_default',
 				'list',
 				'revoke_one',
 				'revoke_all',
@@ -45,6 +46,7 @@ describe('tokens.json', () => {
 				'invalid_name',
 				'invalid_days',
 				'wrong_password',
+				'code_invalid',
 				'unauthorized_expired',
 				'foreign_revoke'
 			].sort()
@@ -72,12 +74,19 @@ describe('tokens.json', () => {
 		expect(text).not.toMatch(/qq_pat_[0-9a-f]{64}/);
 		for (const [name, c] of cases) {
 			const body = JSON.stringify(c.body ?? null);
-			if (name === 'create' || name === 'create_limited') {
+			if (name === 'create' || name === 'create_limited' || name === 'create_default') {
 				expect((c.body as { token: string }).token).toBe('<token>');
 			} else {
 				expect(body).not.toContain('"token"');
 			}
 		}
+	});
+
+	it('create_default names no lifetime; the list carries the default and the longest', () => {
+		expect('expiresInDays' in (tokens.create_default.request.body as object)).toBe(false);
+		const body = tokens.list.body as { defaultDays: number; maxDays: number };
+		expect(body.defaultDays).toBe(90);
+		expect(body.maxDays).toBe(365);
 	});
 
 	it('list rows carry no secret', () => {

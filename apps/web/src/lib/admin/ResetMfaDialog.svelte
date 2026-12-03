@@ -32,15 +32,16 @@
 
 	const uid = $props.id();
 	let sawCodeInvalid = $state(false);
-	const needsCode = $derived(reauthNeedsCode(app.auth.user?.mfa?.totp, sawCodeInvalid));
+	const needsCode = $derived(reauthNeedsCode(app.auth.user?.mfa, sawCodeInvalid));
 	let fields = $state<ReturnType<typeof ReauthFields> | null>(null);
 	let password = $state('');
 	let code = $state('');
+	let passkey = $state('');
 	let busy = $state(false);
 	let error = $state('');
 	let closed = false;
 
-	const ready = $derived(!busy && reauthReady(password, needsCode, code));
+	const ready = $derived(!busy && reauthReady(password, needsCode, code, passkey));
 
 	function finish(reset: boolean): void {
 		if (closed) return;
@@ -54,7 +55,7 @@
 		busy = true;
 		error = '';
 		try {
-			await resetUserMfa(id, reauthBody(password, needsCode, code));
+			await resetUserMfa(id, reauthBody(password, needsCode, code, passkey));
 			password = code = '';
 			finish(true);
 		} catch (err) {
@@ -62,6 +63,7 @@
 			error = resetError(kind);
 			if (kind === 'not_found') ongone();
 			if (kind === 'code_invalid') sawCodeInvalid = true;
+			passkey = '';
 			const f = reauthFocus(kind);
 			if (f.clear === 'code') code = '';
 			if (f.clear === 'password') password = '';
@@ -84,7 +86,7 @@
 		<ul id="{uid}-what">
 			{#each resetLines(mfa) as line (line)}<li>{line}</li>{/each}
 		</ul>
-		<ReauthFields bind:this={fields} bind:password bind:code {needsCode} />
+		<ReauthFields bind:this={fields} bind:password bind:code bind:passkey {needsCode} />
 		{#if error}<p class="error" role="alert">{error}</p>{/if}
 	</form>
 	{#snippet actions()}

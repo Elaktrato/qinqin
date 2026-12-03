@@ -151,6 +151,11 @@ type Service struct {
 	// lookup route sets it; the segmenter, which looks up every token,
 	// does not need them.
 	WithLevels bool
+	// Correct, when set, layers the dictionary corrections (#333) on the
+	// entries shown: it gets the pack entries and answers the corrected
+	// ones in the same order. Ranking and the matched reading stay on the
+	// pack values; the results show the corrected readings and senses.
+	Correct func(ctx context.Context, es []lexicon.Entry) ([]lexicon.Entry, error)
 }
 
 // probe is one dictionary-side text tried for a prefix of the source.
@@ -333,6 +338,20 @@ func (s Service) LookupIn(ctx context.Context, l Lang, text string, offset int, 
 	out := make([]Result, len(cands))
 	for i, c := range cands {
 		out[i] = result(language, matches[c.at], freqs[c.at], names, window, offset)
+	}
+	if s.Correct != nil {
+		shown := make([]lexicon.Entry, len(cands))
+		for i, c := range cands {
+			shown[i] = matches[c.at].entry
+		}
+		fixed, err := s.Correct(ctx, shown)
+		if err != nil {
+			return nil, err
+		}
+		for i := range out {
+			out[i].Readings = fixed[i].Readings
+			out[i].Senses = sensesOut(fixed[i].Senses, names)
+		}
 	}
 	if s.WithLevels {
 		ids := make([]int64, len(out))
@@ -530,7 +549,6 @@ func result(language string, m *match, freqs []Frequency, names map[int64]string
 		Reasons:     append([]string{}, m.probe.reasons...),
 		Tags:        []string{},
 		Frequencies: append([]Frequency{}, freqs...),
-		Senses:      make([]SenseOut, len(e.Senses)),
 		Pri:         e.Pri,
 		Lemma:       m.probe.form,
 		ViaReading:  m.reading >= 0,
@@ -551,13 +569,20 @@ func result(language string, m *match, freqs []Frequency, names map[int64]string
 	if len(e.Senses) > 0 && slices.Contains(e.Senses[0].Tags, tagUK) {
 		r.Tags = append(r.Tags, tagUsuallyKana)
 	}
-	for i, s := range e.Senses {
-		r.Senses[i] = SenseOut{
+	r.Senses = sensesOut(e.Senses, names)
+	return r
+}
+
+// sensesOut renders senses with their dictionaries' names.
+func sensesOut(senses []lexicon.Sense, names map[int64]string) []SenseOut {
+	out := make([]SenseOut, len(senses))
+	for i, s := range senses {
+		out[i] = SenseOut{
 			DictionaryID: s.DictionaryID, DictionaryName: names[s.DictionaryID],
 			POS: s.POS, Tags: s.Tags, Glosses: s.Glosses, Xrefs: s.Xrefs, Rich: s.Rich,
 		}
 	}
-	return r
+	return out
 }
 
 // dropRetired removes from order the entries that have no active sense

@@ -33,7 +33,7 @@ release. To check the download: `sha256sum -c --ignore-missing SHA256SUMS`.
 2. Open `chrome://extensions` (Edge: `edge://extensions`) and turn on **Developer mode**.
 3. **Load unpacked** and choose the folder (the one with `manifest.json` in it).
 4. The add-on's id is `keaehilnhkohflebpfgbkgehngcoecpg`, the one a qinqin server allows by default. Its options page
-   opens from **Details → Extension options**.
+   opens from **Details → Extension options**, or from the add-on's toolbar panel (**Settings**).
 
 To update, unzip the new release over the folder and press the reload button on the add-on's card.
 
@@ -66,13 +66,36 @@ hover with the trigger key).
    limited to one workspace is refused). Choose an expiry; you can revoke the token there at any time. See
    [API access tokens](API-Access-tokens).
 2. In the add-on's options: your **server address** (`https://qinqin.example.org`), the **access token**, then
-   **Check**. "Connected." means the server took the token.
+   **Check**. "Connected." means the server took the token. Plain `http://` works only for a server on your own
+   network (`localhost`, `192.168.…`, `10.…`, a name without dots or ending in `.local`), as in the Android app: the
+   add-on sends the token with every request, and over plain http anyone on the way could read it.
 3. Choose the **workspace**: lookups use its study language, and new cards go to it.
 4. Choose the **trigger key**: Shift (default), Alt (Option), Ctrl, or none (look up on plain hover; a held Ctrl
    or Cmd still leaves the page alone). Inside a popup, Shift always looks up the popup's words, as in the reader.
 5. **Save**. Pages opened from now on use the new settings (reload a page that was already open).
 
 **Forget the token** removes it from the add-on; revoke it on the server too if you no longer need it.
+
+## The toolbar panel
+
+Click the add-on's button in the browser's toolbar (in Chrome and Edge, pin it from the puzzle-piece menu first) to
+open a small panel:
+
+- **Workspace**: the workspace lookups use (its study language) and new cards go to. The same choice as on the
+  options page.
+- **Look up words** (On / Off): pauses or resumes lookups on every page at once, without reloading them. An open
+  popup closes when you turn it off. The add-on remembers it after a browser restart, and the toolbar button is
+  dimmed (grey) while lookups are off.
+- Under it, the key to hold ("Hold Shift and point at a word to look it up."), as set on the options page.
+- **Settings** opens the options page; **Search** opens a field, and the word opens in your server's search in a new
+  tab; **Help** opens this page.
+
+Until the add-on has a server address and an access token, or while the server refuses the token, the panel says
+**Not set up yet** and offers **Open settings**. If the server cannot be reached, the panel says so; the switch still
+works. The panel never shows the token.
+
+The panel, the options page and the popups use your browser's language when qinqin has it (English, German,
+Japanese), English otherwise.
 
 ## Use it
 
@@ -111,8 +134,8 @@ address lets no page act as a signed-in user.
   allows this add-on's address (above). A Firefox user sees this until the operator adds their address.
 - **"The server did not accept this token"**: the token is wrong, expired or revoked. Make a new one.
 - **"This token is limited to one workspace"**: make a token for **All workspaces**.
-- **No popup on a page**: the add-on is not set up (no server, token or workspace saved), the trigger key is not
-  held, the text is in a form field or an image.
+- **No popup on a page**: lookups are switched off in the toolbar panel (the button is grey), the add-on is not set
+  up (no server, token or workspace saved), the trigger key is not held, the text is in a form field or an image.
   Pages of the browser itself (`chrome://`, the web stores, `about:` pages) do not run add-ons. In Firefox, check the
   add-on's website permission (above).
 

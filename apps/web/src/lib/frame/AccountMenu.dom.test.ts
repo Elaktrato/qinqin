@@ -40,6 +40,7 @@ async function store(failSave = false): Promise<ThemeStore> {
 		saveRow: vi.fn(async () => {
 			if (failSave) throw new Error('offline');
 		}),
+		fetchOwnThemes: vi.fn(async () => ({ themes: [], limit: 32 })),
 		storage: () => null,
 		media: () => null,
 		root: () => root
@@ -84,7 +85,7 @@ describe('AccountMenu', () => {
 		const group = menu.querySelector('[role="group"]') as HTMLElement;
 		expect(group.getAttribute('aria-labelledby')).toBeTruthy();
 		expect(document.getElementById(group.getAttribute('aria-labelledby')!)?.textContent?.trim()).toBe('mei');
-		expect(names()).toEqual(['Settings', 'Theme qinqin Day', 'Sources', 'Sign out']);
+		expect(names()).toEqual(['Settings', 'Announcements', 'Assigned to me', 'Theme qinqin Day', 'Sources', 'Sign out']);
 		expect(screen.getByRole('menuitem', { name: 'Settings' }).getAttribute('href')).toBe('/settings');
 		expect(screen.getByRole('menuitem', { name: 'Sources' }).getAttribute('href')).toBe('/sources');
 		// Laid out as "Theme   Day ›", named as one phrase.
@@ -94,7 +95,7 @@ describe('AccountMenu', () => {
 	it('Admin settings only for admins', async () => {
 		const trigger = await mount(me(true));
 		await fireEvent.click(trigger);
-		expect(names()).toEqual(['Settings', 'Theme qinqin Day', 'Admin settings', 'Sources', 'Sign out']);
+		expect(names()).toEqual(['Settings', 'Announcements', 'Assigned to me', 'Theme qinqin Day', 'Admin settings', 'Sources', 'Sign out']);
 		expect(screen.getByRole('menuitem', { name: 'Admin settings' }).getAttribute('href')).toBe('/settings?tab=admin');
 	});
 
@@ -127,7 +128,7 @@ describe('AccountMenu', () => {
 		await fireEvent.click(screen.getByRole('menuitem', { name: /^Theme/ }));
 		await fireEvent.keyDown(screen.getByRole('menu'), { key: 'Escape' });
 		await fireEvent.click(trigger);
-		expect(names()).toEqual(['Settings', 'Theme qinqin Day', 'Sources', 'Sign out']);
+		expect(names()).toEqual(['Settings', 'Announcements', 'Assigned to me', 'Theme qinqin Day', 'Sources', 'Sign out']);
 	});
 
 	it('Sign out calls requestSignOut', async () => {

@@ -106,7 +106,7 @@ func TestEveryErrorAnswerIsCodedJSON(t *testing.T) {
 			bodies = []string{"", "{}", "{", `{"workspaceId": 999999, "workspace": 999999, "ids": [1]}`,
 				// Plausible credentials, challenges and tokens reach the deeper sign-in branches.
 				`{"username": "gate-user", "password": "not the password 1", "challenge": "c", "method": "totp", "code": "123456",
-				  "token": "t", "invite": "i", "email": "a@example.org", "newPassword": "a new password 123",
+				  "token": "t", "invite": "i", "email": "a@example.org", "newPassword": "A new password 123!",
 				  "currentPassword": "wrong password 1"}`}
 		}
 		a := fresh()

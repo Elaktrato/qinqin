@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "rule": "cards/listening",
+  "note": "Listening cards (#135, cards/README.md 'Listening'). soundKeys: lexicon.SoundKey (Go, server/internal/lexicon/homophones_contract_test.go), the key two readings share when they sound the same — homophones (GET /api/entries/{id}/homophones) are the words with a sound reading (the language profile's readings: pinyin, kana) of the same key. speakText: what the device voice says for the card (web listeningSpeakText, apps/web/src/lib/features/flashcards/cards/listening.contract.test.ts): Japanese speaks the pinned reading when it is one of the kana readings, else the first kana reading, else the written form; other languages speak the written form. sound: what the card's front can play (web listeningSound): a clip of the installed audio packs first, else the device voice when the setting is on, there is text to speak and the device has a voice for the language, else none.",
+  "soundKeys": [
+    { "language": "zh", "value": "gōng shì", "key": "gōngshì" },
+    { "language": "zh", "value": "Gōng Shì", "key": "gōngshì" },
+    { "language": "zh", "value": "xī'ān", "key": "xīān" },
+    { "language": "zh", "value": "shì", "key": "shì" },
+    { "language": "zh", "value": "shí", "key": "shí", "note": "the tone mark stays: shí and shì are different sounds" },
+    { "language": "zh", "value": "shi\u0300", "key": "shì", "note": "a decomposed tone mark (i + U+0300) is the same sound (NFC)" },
+    { "language": "ja", "value": "コウ", "key": "こう", "note": "katakana folds to hiragana" },
+    { "language": "ja", "value": "こう", "key": "こう" },
+    { "language": "ja", "value": "はし", "key": "はし" },
+    { "language": "ja", "value": "ハシ", "key": "はし" },
+    { "language": "ja", "value": "コーヒー", "key": "こーひー", "note": "the long-vowel mark stays" },
+    { "language": "es", "value": "Ola", "key": "ola" }
+  ],
+  "speakText": [
+    { "name": "Chinese: the written form", "language": "zh", "written": "公式", "readings": [{ "type": "pinyin", "value": "gōng shì" }], "expect": "公式" },
+    { "name": "Japanese: the first kana reading", "language": "ja", "written": "今日", "readings": [{ "type": "kana", "value": "きょう" }, { "type": "kana", "value": "こんにち" }], "expect": "きょう" },
+    { "name": "Japanese: the pinned reading (#346)", "language": "ja", "written": "今日", "readings": [{ "type": "kana", "value": "きょう" }, { "type": "kana", "value": "こんにち" }], "pinned": "こんにち", "expect": "こんにち" },
+    { "name": "Japanese: a pin that is no kana reading is no pin", "language": "ja", "written": "今日", "readings": [{ "type": "kana", "value": "きょう" }], "pinned": "kyou", "expect": "きょう" },
+    { "name": "Japanese without a kana reading: the written form", "language": "ja", "written": "ＯＫ", "readings": [], "expect": "ＯＫ" },
+    { "name": "another language: the written form", "language": "es", "written": "hola", "readings": [], "expect": "hola" }
+  ],
+  "sound": [
+    { "name": "a clip of the installed audio packs comes first", "clips": 1, "deviceVoice": false, "speakText": "公式", "voice": false, "expect": "clip" },
+    { "name": "no clip: the device voice", "clips": 0, "deviceVoice": true, "speakText": "公式", "voice": true, "expect": "voice" },
+    { "name": "no clip, the device voice switched off", "clips": 0, "deviceVoice": false, "speakText": "公式", "voice": true, "expect": "none" },
+    { "name": "no clip, no voice for the language on this device", "clips": 0, "deviceVoice": true, "speakText": "公式", "voice": false, "expect": "none" },
+    { "name": "no clip, nothing to speak", "clips": 0, "deviceVoice": true, "speakText": "", "voice": true, "expect": "none" }
+  ]
+}

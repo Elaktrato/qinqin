@@ -3,7 +3,7 @@
 import { execFileSync, spawn } from 'node:child_process';
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { RelaunchCounter, withRecovery } from './recover.mjs';
+import { RelaunchCounter, pickTarget, withRecovery } from './recover.mjs';
 import { PAGE_STATE, diagnose } from './diagnose.mjs';
 
 export const PKG = process.env.E2E_PACKAGE || 'io.github.elaktrato.qinqin';
@@ -184,15 +184,18 @@ export class Cdp {
 
 /** connectPage: attaches to the app's WebView page whose URL starts with `prefix` (adb forward + /json + WebSocket). */
 export async function connectPage(prefix, { timeout = 60_000 } = {}) {
+	// One prefix, or several in order of preference (pickTarget): the first that has a page is attached.
+	const prefixes = Array.isArray(prefix) ? prefix : [prefix];
 	return waitFor(
-		`a WebView page at ${prefix}`,
+		`a WebView page at ${prefixes.join(' or ')}`,
 		async () => {
 			const pid = appPid();
 			if (!pid) return null;
 			adb(['forward', 'tcp:9222', `localabstract:webview_devtools_remote_${pid}`]);
 			const res = await fetch('http://127.0.0.1:9222/json');
-			const pages = (await res.json()).filter((t) => t.type === 'page' && t.url.startsWith(prefix));
-			if (pages.length === 0) return null;
+			const target = pickTarget(await res.json(), prefixes);
+			if (!target) return null;
+			const pages = [target];
 			const ws = new WebSocket(pages[0].webSocketDebuggerUrl);
 			await new Promise((resolve, reject) => {
 				ws.addEventListener('open', resolve, { once: true });
@@ -206,7 +209,7 @@ export async function connectPage(prefix, { timeout = 60_000 } = {}) {
 				cdp.close();
 				return null;
 			}
-			cdp.prefix = prefix;
+			cdp.prefix = prefixes.find((p) => target.url.startsWith(p));
 			return cdp;
 		},
 		{ timeout, interval: 1000 }

@@ -54,20 +54,55 @@ location / {
 
 - **A certificate chain Android trusts** (a public CA such as Let's Encrypt). The app uses the phone's system trust store only; a private CA must be installed on the phone, and a self-signed certificate is refused with a "not trusted" message. Serve the full chain.
 - **`GET /api/version` must stay reachable without a sign-in** and without a redirect to another host: the app checks an address with it. A redirect to another host (for example `www.`) is reported and the new address offered.
-- **Do not add framing or content-security headers that block the app.** qinqin sets none of CSP, CORS or `Service-Worker-Allowed` itself, and needs none: the shell injects its bridge through the WebView, not through the page, so a `Content-Security-Policy` does not stop it. If you add one, it must allow what the web app itself needs (its own scripts, styles and workers, `blob:` and `data:` images, requests to its own origin); the shell adds nothing to it. `X-Frame-Options: DENY` and `Referrer-Policy: no-referrer`, which qinqin sets, are fine.
+- **Do not add framing or content-security headers of your own.** qinqin sets its own `Content-Security-Policy` and
+  browser headers ([Security headers](#security-headers)); the shell injects its bridge through the WebView, not
+  through the page, so the policy does not stop it. A second policy from the proxy is enforced *as well* and can only
+  block more.
 - **Cookies and the `Authorization` header** pass as for a browser; the app keeps the WebView's cookies.
 - **The service worker** is served from `/` with scope `/` and `Cache-Control: no-cache`; do not cache it. It needs https (or `localhost`).
 - **Uploads** (backups, photos, packs) use the limits above; the WebView sends them like a browser.
 - **No WebSocket** is used.
 - **Plain http on a home network** works for the app (with a warning on its first screen) but there is no service worker, so no offline start.
 
+## Security headers
+
+qinqin sets these itself on every response (#326; the exact values are in `docs/contracts/headers/policy.json`).
+Let them pass unchanged and do not add a second copy of any of them:
+
+- **`Content-Security-Policy`:** the web app runs only its own scripts and styles (SvelteKit's start-up script is
+  allowed by its hash, computed by the server from its own build), loads pictures and audio only from itself and
+  `blob:`, talks only to its own origin, may not be framed, and uses Trusted Types. API answers get a policy that
+  allows nothing. Browsers report violations to `POST /api/csp-report`; they appear in the server log as
+  `csp: <directive> refused <what> on /<page>` (at most 30 lines a minute). A line there after an upgrade or with a
+  new browser is worth a bug report.
+- `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`, `X-Frame-Options: DENY`,
+  `Cross-Origin-Opener-Policy: same-origin`, `Cross-Origin-Resource-Policy: same-origin` and a `Permissions-Policy`
+  that allows only the camera, keeping the screen awake, the clipboard, sharing, full screen and passkeys.
+- **`Strict-Transport-Security: max-age=31536000`** when `QINQIN_PUBLIC_URL` is an `https://` address, whatever the
+  proxy forwards (behind a TLS proxy qinqin itself sees plain HTTP). Without it, or with an `http://` address, no
+  HSTS is sent, so a plain-HTTP home server keeps working. It covers this host only (no `includeSubDomains`); once a
+  browser has seen it, that browser uses HTTPS for the host for a year.
+- **CORS** stays closed except for the browser add-on's origins ([Browser add-on](Browser-Add-on)).
+
 ## Trusted proxies and client addresses
 
-Sign-in and registration are limited per client address, so the server must see the real address. It believes `X-Forwarded-For` only when the TCP peer is a trusted proxy. By default that means the private networks a Docker or LAN proxy connects from: 127.0.0.0/8, ::1, 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 100.64.0.0/10, 169.254.0.0/16, fc00::/7 and fe80::/10. `QINQIN_TRUSTED_PROXIES` replaces that set with a comma list of CIDRs or addresses (for example a CDN's ranges in front of your proxy), or `none` to ignore the header. A bad value stops the server at startup.
+Sign-in and registration are limited per client address, so the server must see the real address. It believes `X-Forwarded-For` only when the TCP peer is a trusted proxy, named by `QINQIN_TRUSTED_PROXIES`:
 
-> **Warning: the default is spoofable without a proxy.** On an install with **no** reverse proxy any client on your LAN (or any peer the network layer makes look private) can send a forged `X-Forwarded-For` and get a fresh per-client limit for every request. The same happens when the proxy layer rewrites the source address: Docker's userland proxy for IPv6, rootless Docker or Podman, Docker Desktop, or router port forwarding that masquerades connections can all make every client look like a private address. The per-username limit and the hash gate still hold, but **set `QINQIN_TRUSTED_PROXIES=none` whenever nothing reverse-proxies to qinqin**, and list your proxy's address when you run one.
+- **`docker-compose.yml` sets `none` unless you set the variable**: the header is ignored. Right for an install with no reverse proxy.
+- **`private`**: the private networks a Docker or LAN proxy connects from (127.0.0.0/8, ::1, 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 100.64.0.0/10, 169.254.0.0/16, fc00::/7 and fe80::/10). This is also what the server trusts when it runs without the compose file and the variable is empty.
+- **A comma list** of CIDRs or addresses (your proxy's address, a CDN's ranges in front of it), which may include `private`. A bad value stops the server at startup.
 
-The first time a forwarded header is honoured the server logs one line, `auth: honouring X-Forwarded-For from a trusted proxy; set QINQIN_TRUSTED_PROXIES=none if you have no reverse proxy`, so you can tell. Addresses are used only as in-memory limiter keys (hashed with a per-process secret): never stored, never logged.
+**Behind a reverse proxy, set it**, or every person counts as the proxy's one address and shares one sign-in limit:
+
+| Your proxy | Set |
+|---|---|
+| Caddy or Traefik in a container on qinqin's Docker network | `QINQIN_TRUSTED_PROXIES=private`, and remove the `ports:` entry (the proxy reaches `qinqin:8080` over the network) or publish on loopback |
+| nginx or another proxy on the host, to `127.0.0.1:8080` | `QINQIN_TRUSTED_PROXIES=private` and `QINQIN_PORT=127.0.0.1:8080` (the port on loopback only) |
+| A proxy on another machine of your LAN | its address, for example `QINQIN_TRUSTED_PROXIES=192.168.1.10` |
+
+> **Why not trust private peers by default?** The compose file publishes the port on every interface. Docker passes outside IPv4 clients through with their own address, but its userland proxy (IPv6 clients of an IPv4-only container network, connections to the host's loopback, rootless Docker or Podman, Docker Desktop) and router port forwarding that masquerades connections make every client arrive from a private address, usually the bridge gateway. Trusting private peers there would let any client forge `X-Forwarded-For` and get a fresh per-client limit for every request. With `private` set, keep the port off the public interfaces (loopback or not published) so only your proxy arrives from a private address. The per-username limit and the hash gate hold either way.
+
+The first time a forwarded header is honoured the server logs one line, `auth: honouring X-Forwarded-For from a trusted proxy; set QINQIN_TRUSTED_PROXIES=none if you have no reverse proxy`, so you can tell. With nothing trusted, the first forwarded header that arrives from a private-network peer logs `auth: ignoring X-Forwarded-For from a private-network peer; …`: if that peer is your proxy, set the variable as above. Addresses are used only as in-memory limiter keys (hashed with a per-process secret): never stored, never logged.
 
 ## Sign-in throttling
 
@@ -79,6 +114,7 @@ The first time a forwarded header is honoured the server logs one line, `auth: h
 | Pair | client and username | 5 failures free, then a lock of 60 s doubling to 15 min; a success clears it and marks the pair known-good for 30 days |
 | Username | username, any client | burst 20 failures, one more per minute; a known-good pair is exempt |
 | Hash gate | the server | at most min(4, CPUs) hashes at once, 3 s wait, then 503 |
+| Sign-ups (`signup`, `signup-all`, #321) | address; the server | in the approval mode only, counted for sign-ups that would wait: 3 an hour per address, 30 an hour in all; at most 200 waiting (`503 queue_full`) |
 
 Each table holds at most 65,536 keys, and the known-good marks live in their own table, so a flood of new failing keys cannot erase them. A locked key is refused (429 with `Retry-After`) before the password is checked, unknown usernames behave exactly like known ones, and an administrator creating users is not throttled. A distributed attack can keep an account refused for new devices and networks while it lasts; the owner's usual device keeps signing in. Errors of both routes are JSON `{"error", "message"}`: `rate_limited`, `busy`, `bad_credentials`, `registration_closed`, `username_taken`, `bad_request`, `too_large`. Client contract: `docs/contracts/auth/throttling.md`.
 

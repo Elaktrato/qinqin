@@ -5,6 +5,9 @@
 	import SystemDeckDetail from './decks/SystemDeckDetail.svelte';
 	import StarterDeckDetail from './decks/StarterDeckDetail.svelte';
 	import DeckList from './decks/DeckList.svelte';
+	import CardBrowser from './browse/CardBrowser.svelte';
+	import SharedDecks from './shared/SharedDecks.svelte';
+	import SharedDeckDetail from './shared/SharedDeckDetail.svelte';
 	import { flashcardsTitle, parseDecodedFlashcardsRoute } from './route';
 
 	let { rest }: { rest: string } = $props();
@@ -17,9 +20,12 @@
 </svelte:head>
 
 <!-- A new route is a fresh view: no state leaks between decks. -->
-<div class="page-body">
+<!-- The card browser's table needs more room than a reading column (#305). -->
+<div class="page-body" class:browse={route.view === 'cards'}>
 	{#key rest}
-		{#if route.view === 'deck'}
+		{#if route.view === 'cards'}
+			<CardBrowser />
+		{:else if route.view === 'deck'}
 			<DeckDetail deckId={route.deckId} />
 		{:else if route.view === 'settings'}
 			<DeckSettingsView deckId={route.deckId} />
@@ -27,8 +33,18 @@
 			<SystemDeckDetail {route} />
 		{:else if route.view === 'system-frequency'}
 			<StarterDeckDetail {route} />
+		{:else if route.view === 'shared'}
+			<SharedDecks />
+		{:else if route.view === 'shared-deck'}
+			<SharedDeckDetail id={route.id} />
 		{:else}
 			<DeckList />
 		{/if}
 	{/key}
 </div>
+
+<style>
+	.page-body.browse {
+		max-width: 80rem;
+	}
+</style>

@@ -12,7 +12,7 @@ const UNSAFE = ['{@html', 'innerHTML', 'outerHTML', 'insertAdjacentHTML'];
 
 describe('note rendering', () => {
 	it('finds the note components and the host pages', () => {
-		expect(Object.keys(notes).sort()).toEqual(['./EntryNote.svelte', './NoteAnswer.svelte']);
+		expect(Object.keys(notes).sort()).toEqual(['./EntryNote.svelte', './NoteAnswer.svelte', './SharedNotes.svelte']);
 		expect(Object.keys(pages).length).toBe(2);
 	});
 

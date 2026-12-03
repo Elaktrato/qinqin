@@ -153,7 +153,7 @@ func TestRestoreFlowStageApplyAndIsolation(t *testing.T) {
 	e.wait(t)
 	// another user's token is invisible on every verb
 	for _, m := range []string{"GET", "DELETE", "POST"} {
-		if r := doJSON(t, m, e.ts.URL, "/api/account/restore/"+rt, bob, map[string]any{"confirm": "bobby", "password": "secret-pass-bobby"}); r.StatusCode != 404 {
+		if r := doJSON(t, m, e.ts.URL, "/api/account/restore/"+rt, bob, map[string]any{"confirm": "bobby", "password": "Secret-pass-1-bobby"}); r.StatusCode != 404 {
 			t.Errorf("%s of another user's stage = %d, want 404", m, r.StatusCode)
 		}
 	}
@@ -166,7 +166,7 @@ func TestRestoreFlowStageApplyAndIsolation(t *testing.T) {
 		t.Fatalf("status %d %+v %+v err %+v", st, view, view.Report, view.Error)
 	}
 	// destructive: password, username
-	if c, eb := e.apply(t, alice, rt, map[string]any{"confirm": "nope", "password": "secret-pass-alice"}); c != 422 || eb.Error != "confirm_mismatch" {
+	if c, eb := e.apply(t, alice, rt, map[string]any{"confirm": "nope", "password": "Secret-pass-1-alice"}); c != 422 || eb.Error != "confirm_mismatch" {
 		t.Errorf("confirm mismatch = %d %+v", c, eb)
 	}
 	if c, eb := e.apply(t, alice, rt, map[string]any{"confirm": "alice", "password": "wrong-password-x"}); c != 403 || eb.Error != "wrong_password" {
@@ -178,10 +178,10 @@ func TestRestoreFlowStageApplyAndIsolation(t *testing.T) {
 	if n := e.count(t, `SELECT COUNT(*) FROM keyed_rows WHERE user_id = ? AND key = 'milestone:later'`, aliceID); n != 1 {
 		t.Fatal("data changed before the restore was confirmed")
 	}
-	if c, eb := e.apply(t, alice, rt, map[string]any{"confirm": "alice", "password": "secret-pass-alice", "surprise": 1}); c != 400 {
+	if c, eb := e.apply(t, alice, rt, map[string]any{"confirm": "alice", "password": "Secret-pass-1-alice", "surprise": 1}); c != 400 {
 		t.Errorf("unknown body field = %d %+v", c, eb)
 	}
-	if c, eb := e.apply(t, alice, rt, map[string]any{"confirm": "alice", "password": "secret-pass-alice"}); c != 202 {
+	if c, eb := e.apply(t, alice, rt, map[string]any{"confirm": "alice", "password": "Secret-pass-1-alice"}); c != 202 {
 		t.Fatalf("apply = %d %+v", c, eb)
 	}
 	e.wait(t)
@@ -243,9 +243,14 @@ func TestRestoreFlowStageApplyAndIsolation(t *testing.T) {
 func TestRestoreUploadCapAndContentType(t *testing.T) {
 	e := newBackupEnv(t, api.WithRestoreCap(2000))
 	alice := registerUser(t, e.ts.URL, "alice", "")
-	code, _, eb := e.upload(t, alice, bytes.Repeat([]byte("z"), 5000))
+	code, _, eb := e.upload(t, alice, append([]byte("PK\x03\x04"), bytes.Repeat([]byte("z"), 5000)...))
 	if code != 413 || eb.Error != "backup_too_large" {
 		t.Errorf("over the cap = %d %+v", code, eb)
+	}
+	// #324: a body that is not a zip is refused at once, by its first bytes.
+	code, _, eb = e.upload(t, alice, bytes.Repeat([]byte("z"), 5000))
+	if code != 422 || eb.Error != "backup_invalid" {
+		t.Errorf("not a zip = %d %+v", code, eb)
 	}
 	if ents, _ := os.ReadDir(filepath.Join(e.data, "tmp", "restore")); len(ents) != 0 {
 		t.Errorf("%d files left after a rejected upload", len(ents))
@@ -282,8 +287,8 @@ func TestRestoreInvalidArchivesAreMarkedInvalidAndChangeNothing(t *testing.T) {
 		body []byte
 		code string
 	}{
-		"not a zip": {[]byte("hello"), "backup_invalid"},
-		"zip slip":  {build(func(m map[string][]byte) { m["../../etc/passwd"] = []byte("x") }), "backup_invalid"},
+		"truncated zip": {[]byte("PK\x03\x04hello"), "backup_invalid"},
+		"zip slip":      {build(func(m map[string][]byte) { m["../../etc/passwd"] = []byte("x") }), "backup_invalid"},
 		"version 1": {build(func(m map[string][]byte) {
 			m["manifest.json"] = bytes.Replace(m["manifest.json"], []byte(`"formatVersion": 2`), []byte(`"formatVersion": 1`), 1)
 			delete(m, "../../etc/passwd")
@@ -300,7 +305,7 @@ func TestRestoreInvalidArchivesAreMarkedInvalidAndChangeNothing(t *testing.T) {
 			if view.Status != "invalid" || view.Error == nil || view.Error.Code != c.code {
 				t.Errorf("status %+v err %+v, want invalid %s", view.Status, view.Error, c.code)
 			}
-			if c, _ := e.apply(t, alice, rt, map[string]any{"confirm": "alice", "password": "secret-pass-alice"}); c != 409 {
+			if c, _ := e.apply(t, alice, rt, map[string]any{"confirm": "alice", "password": "Secret-pass-1-alice"}); c != 409 {
 				t.Errorf("apply of an invalid stage = %d, want 409", c)
 			}
 			if n := e.count(t, `SELECT COUNT(*) FROM workspaces WHERE user_id = ?`, aliceID); n != 1 {
@@ -330,7 +335,7 @@ func TestRestoreUnresolvedNeedsTheAcknowledgement(t *testing.T) {
 	if view.Status != "ready" || view.Report.Unresolved.EntryCount != 1 {
 		t.Fatalf("view %+v %+v", view.Status, view.Report)
 	}
-	if c, eb := e.apply(t, alice, rt, map[string]any{"confirm": "alice", "password": "secret-pass-alice"}); c != 409 || eb.Error != "unresolved_entries" {
+	if c, eb := e.apply(t, alice, rt, map[string]any{"confirm": "alice", "password": "Secret-pass-1-alice"}); c != 409 || eb.Error != "unresolved_entries" {
 		t.Errorf("without the acknowledgement = %d %+v", c, eb)
 	}
 	// cards are typed study rows (migration 038); a leftover plugin row would count too
@@ -339,7 +344,7 @@ func TestRestoreUnresolvedNeedsTheAcknowledgement(t *testing.T) {
 	if n := e.count(t, cards, aliceID); n != 1 {
 		t.Error("data changed")
 	}
-	if c, eb := e.apply(t, alice, rt, map[string]any{"confirm": "alice", "password": "secret-pass-alice", "unresolved": "drop"}); c != 202 {
+	if c, eb := e.apply(t, alice, rt, map[string]any{"confirm": "alice", "password": "Secret-pass-1-alice", "unresolved": "drop"}); c != 202 {
 		t.Fatalf("apply = %d %+v", c, eb)
 	}
 	e.wait(t)
@@ -390,7 +395,7 @@ func TestDeletingTheAccountDiscardsItsStage(t *testing.T) {
 	if ents, _ := os.ReadDir(filepath.Join(e.data, "tmp", "restore")); len(ents) != 1 {
 		t.Fatalf("%d stage files", len(ents))
 	}
-	if r := doJSON(t, "DELETE", e.ts.URL, "/api/account", bob, map[string]string{"password": "secret-pass-bobby", "confirm": "bobby"}); r.StatusCode != 204 {
+	if r := doJSON(t, "DELETE", e.ts.URL, "/api/account", bob, map[string]string{"password": "Secret-pass-1-bobby", "confirm": "bobby"}); r.StatusCode != 204 {
 		t.Fatalf("delete = %d", r.StatusCode)
 	}
 	if ents, _ := os.ReadDir(filepath.Join(e.data, "tmp", "restore")); len(ents) != 0 {
@@ -402,12 +407,12 @@ func TestRestoreUploadsAreRateLimited(t *testing.T) {
 	e := newBackupEnv(t)
 	alice := registerUser(t, e.ts.URL, "alice", "")
 	for i := 0; i < 5; i++ {
-		if code, _, _ := e.upload(t, alice, []byte("x")); code != 202 {
+		if code, _, _ := e.upload(t, alice, []byte("PK\x03\x04x")); code != 202 {
 			t.Fatalf("upload %d = %d", i, code)
 		}
 		e.wait(t)
 	}
-	if code, _, eb := e.upload(t, alice, []byte("x")); code != 429 || eb.Error != "rate_limited" {
+	if code, _, eb := e.upload(t, alice, []byte("PK\x03\x04x")); code != 429 || eb.Error != "rate_limited" {
 		t.Errorf("sixth upload = %d %+v", code, eb)
 	}
 }
@@ -416,22 +421,22 @@ func TestRestoreNeedsASecondFactorWhenTheUserHasOne(t *testing.T) {
 	done := make(chan int64, 16)
 	e := newMailEnv(t, mailOpts{configure: true, apiOpts: []api.Option{api.WithStageDone(done)}})
 	bob := registerUser(t, e.ts.URL, "bobby", e.owner)
-	secret, _ := e.enrolTOTP(t, bob, "secret-pass-bobby")
+	secret, _ := e.enrolTOTP(t, bob, "Secret-pass-1-bobby")
 	be := &backupEnv{ts: e.ts, db: e.db, done: done}
 	archive := be.export(t, bob)
 	_, rt, _ := be.upload(t, bob, archive)
 	be.wait(t)
-	if c, eb := be.apply(t, bob, rt, map[string]any{"confirm": "bobby", "password": "secret-pass-bobby"}); c != 403 || eb.Error != "code_invalid" {
+	if c, eb := be.apply(t, bob, rt, map[string]any{"confirm": "bobby", "password": "Secret-pass-1-bobby"}); c != 403 || eb.Error != "code_invalid" {
 		t.Errorf("without a code = %d %+v", c, eb)
 	}
-	if c, eb := be.apply(t, bob, rt, map[string]any{"confirm": "bobby", "password": "secret-pass-bobby", "code": "000000"}); c != 403 || eb.Error != "code_invalid" {
+	if c, eb := be.apply(t, bob, rt, map[string]any{"confirm": "bobby", "password": "Secret-pass-1-bobby", "code": "000000"}); c != 403 || eb.Error != "code_invalid" {
 		t.Errorf("wrong code = %d %+v", c, eb)
 	}
 	if st, v := be.status(t, bob, rt); st != 200 || v.Status != "ready" {
 		t.Errorf("a refused apply changed the stage: %d %s", st, v.Status)
 	}
 	e.clk.advance(31 * time.Second) // the confirm code of the enrolment is spent for its step
-	if c, eb := be.apply(t, bob, rt, map[string]any{"confirm": "bobby", "password": "secret-pass-bobby", "code": e.code(secret, 0)}); c != 202 {
+	if c, eb := be.apply(t, bob, rt, map[string]any{"confirm": "bobby", "password": "Secret-pass-1-bobby", "code": e.code(secret, 0)}); c != 202 {
 		t.Fatalf("with the code = %d %+v", c, eb)
 	}
 	be.wait(t)
@@ -485,7 +490,9 @@ func TestTwoUploadsOfOneUserNeverBothSurvive(t *testing.T) {
 		resp.Body.Close()
 		first <- resp.StatusCode
 	}()
-	pw.Write([]byte("PK")) // the first upload has taken its slot and holds its file open
+	// The first upload has taken its slot and holds its file open: a zip's
+	// first bytes, past the 512 the intake sniffs before it creates the file.
+	pw.Write(append([]byte("PK\x03\x04"), make([]byte, 600)...))
 	deadline := time.Now().Add(5 * time.Second)
 	for time.Now().Before(deadline) {
 		if ents, _ := os.ReadDir(filepath.Join(e.data, "tmp", "restore")); len(ents) == 1 {

@@ -33,8 +33,12 @@ export interface Deck {
 	source?: DeckSource;
 }
 
-/** `read` (Read the sentence, #184): made only by the learner, one card per own sentence. */
-export type StudyCardKind = 'vocab' | 'sentence' | 'writing' | 'tone' | 'reverse' | 'cloze' | 'read';
+/**
+ * `read` (Read the sentence, #184): made only by the learner, one card per own sentence. `listening` (#135): the
+ * word's sound on the front, its meaning recalled; opt-in per deck. `dictation` (#229): the word's sound
+ * on the front, the word typed; opt-in per deck.
+ */
+export type StudyCardKind = 'vocab' | 'sentence' | 'writing' | 'tone' | 'reverse' | 'cloze' | 'read' | 'listening' | 'dictation';
 
 export const CARD_KINDS: readonly StudyCardKind[] = [
 	'vocab',
@@ -43,13 +47,15 @@ export const CARD_KINDS: readonly StudyCardKind[] = [
 	'tone',
 	'reverse',
 	'cloze',
-	'read'
+	'read',
+	'listening',
+	'dictation'
 ];
 
 /** Kinds a deck must switch on (deckcfg:) before they are planned. */
-export type OptInKind = 'reverse' | 'cloze';
+export type OptInKind = 'reverse' | 'cloze' | 'listening' | 'dictation';
 
-export const OPT_IN_KINDS: readonly OptInKind[] = ['reverse', 'cloze'];
+export const OPT_IN_KINDS: readonly OptInKind[] = ['reverse', 'cloze', 'listening', 'dictation'];
 
 /**
  * Kinds that exist only as cards the learner made (#184): never planned as a
@@ -64,6 +70,21 @@ export type UncheckableKind = OptInKind | OwnKind;
 
 export const UNCHECKABLE_KINDS: readonly UncheckableKind[] = [...OPT_IN_KINDS, ...OWN_KINDS];
 
+const KIND_TOKEN = /^[a-z][a-z0-9-]{0,31}$/;
+
+/** isKindToken: the shape of every card kind, known or not (contract 61). */
+export function isKindToken(value: unknown): value is string {
+	return typeof value === 'string' && KIND_TOKEN.test(value);
+}
+
+/**
+ * isForeignKind: a kind token this version does not know, a newer client's
+ * card kind (docs/contracts/cards/README.md, "Unknown card kinds"). Its cards
+ * are protected and skipped; in `skipKinds` and `cardTypes` it is kept.
+ */
+export function isForeignKind(value: unknown): value is string {
+	return isKindToken(value) && !(CARD_KINDS as readonly string[]).includes(value);
+}
 
 /** Anki-style grades: 1 Again, 2 Hard, 3 Good, 4 Easy. */
 export type ReviewGrade = 1 | 2 | 3 | 4;
@@ -102,6 +123,31 @@ export interface ReviewEvent {
 	payload: ReviewPayload;
 }
 
+/** Which kind of practice session an answer came from (#303, docs/contracts/study/practice.json). */
+export type PracticeSession = 'ahead' | 'cram';
+
+/** The payload of a `practice` study event: a review's, plus the session kind. */
+export interface PracticePayload extends ReviewPayload {
+	session: PracticeSession;
+}
+
+/**
+ * One answer in a review-ahead or cram session (#303): a study event of its
+ * own type that no scheduler reads. EXP, the streak and the activity cell
+ * `practice` count it.
+ */
+export interface PracticeEvent {
+	id: string;
+	workspaceId: number;
+	device: string;
+	ts: string;
+	type: 'practice';
+	payload: PracticePayload;
+}
+
+/** A graded flashcard answer: a review, or a practice answer (#303). */
+export type AnswerEvent = ReviewEvent | PracticeEvent;
+
 /** One study card. A card may belong to several decks at once. */
 export interface StudyCard {
 	id: string;
@@ -120,6 +166,12 @@ export interface StudyCard {
 	 * lazy creation does not bring them back. Absent = nothing skipped.
 	 */
 	skipKinds?: StudyCardKind[];
+	/**
+	 * Vocab rows only: the kinds of `skipKinds` a newer client wrote that this
+	 * version does not know (contract 61), written back unchanged after the
+	 * known ones so an edit here never drops them. Absent = none.
+	 */
+	keptSkipKinds?: string[];
 	deckIds: string[];
 	createdAt: string;
 	/**
@@ -128,6 +180,44 @@ export interface StudyCard {
 	 * `extra.reading`; set when the Starter words are added.
 	 */
 	reading?: string;
+	/**
+	 * Set while the card is suspended (#302): no session plans it, its reviews
+	 * and schedule stay. Stored as the row's `extra.suspended`
+	 * (docs/contracts/study/suspend.json); read and written by suspend.ts.
+	 */
+	suspended?: Suspension;
+	/**
+	 * The card's tags (#305), one word each; absent without any. Stored as the
+	 * row's `extra.tags` (docs/contracts/study/card-browser.json; tags.ts).
+	 */
+	tags?: string[];
+	/**
+	 * Set once the card's schedule was reset (#305): its reviews up to `at` no
+	 * longer count for it. Stored as the row's `extra.reset` (reset.ts).
+	 */
+	reset?: CardReset;
+	/**
+	 * Set once the leech rule acted on the card (#66): when, and at how many
+	 * lapses. Never shown; stored as the row's `extra.leech` (leech.ts).
+	 */
+	leech?: LeechMark;
+}
+
+/** The leech rule's mark on a card (#66): it acted at `lapses` lapses, at `at`. */
+export interface LeechMark {
+	at: string;
+	lapses: number;
+}
+
+/** A card's reset (#305): the instant its schedule started over. */
+export interface CardReset {
+	at: string;
+}
+
+/** A card's suspension (#302): when, and why (`manual`, `leech` (#66), or a newer client's reason as read). */
+export interface Suspension {
+	at: string;
+	reason: string;
 }
 
 /** The parsed `limits:*` rows of one workspace. */
@@ -146,6 +236,8 @@ export interface StudyData {
 	deckSettings?: Record<string, DeckSettings>;
 	/** The user's vacation periods (user-global rows), absent when there are none. */
 	vacations?: VacationPeriod[];
+	/** The user's leech policy (the user-global `leech-policy` row, #66, studycore/leech.ts); absent without one: the default. */
+	leechPolicy?: { threshold: number; action: 'tag' | 'suspend' | 'off' };
 	/** The workspace's daily limit rows; absent without any. */
 	limits?: StudyLimits;
 	/** The workspace's `goals:workspace` row ('newer': a newer client's); absent without one. */
@@ -175,6 +267,11 @@ export interface StudyHistory extends StudyData {
 	 * Practice area schedules them. `historyOf` always sets it; absent means none (test mocks).
 	 */
 	drillAnswers?: DrillAnswer[];
+	/**
+	 * The workspace's practice answers (#303, practice.ts), in replay order, replaced ones left out: EXP and the
+	 * streak count them, no scheduler reads them. `historyOf` always sets it; absent means none (test mocks).
+	 */
+	practice?: PracticeEvent[];
 	/** The workspace's course steps (#225, courseCounting.ts), in replay order: EXP and the streak count them. `historyOf` always sets it; absent means none (test mocks). */
 	courseSteps?: CourseStep[];
 	/** The workspace's `course` events (#222) as logged (queued ones included), for the course derivation. */

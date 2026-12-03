@@ -5,6 +5,906 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #330 review — backup, storage: a restore's books keep the books quota (contract 126)
+
+- **Personal restore** (`backup/README.md`, `storage/README.md`, `auth/errors.json`): a book file must be a list of
+  chapters within an EPUB import's limits, else the stage is invalid; applying a restore checks the archive's books
+  against the `books` quota (the current books not counted) and ends with the stage error `quota_exceeded` when they
+  do not fit.
+
+## #330 review — backup, group permissions: a restore applies the permissions (contract 125)
+
+- **Personal restore** (`backup/README.md`, `group-permissions/keys.json` parts): without `changeLanguage`,
+  `changeTheme` or `uploadTexts` the restore keeps the current interface language, own themes and theme choice and
+  leaves the archive's books out. The finished restore's `result` gains `skipped` (a list of `interfaceLanguage`,
+  `ownThemes`, `themeChoice`, `books`; empty when nothing was skipped).
+
+## #330 review — challenges: participants follow the contact rule (contract 124)
+
+- **`GET /api/challenges/{id}`** (`challenges/README.md`): the people list, the ranking and the total leave out the
+  participants the contact rule keeps from the viewer (`directContact`), as they leave out people across a block.
+
+## #330 review — yomitan, storage: dictionaries and epubs count what they store (contract 123)
+
+- **Quota** (`yomitan/README.md`): a personal or group dictionary counts (and is checked as) the sum of its zip
+  entries' sizes, not the file's size, and may unpack to at most 256 MiB (413 `too_large`).
+- **Quotas** (`storage/README.md`): an epub upload counts the larger of the file and the chapters it stores.
+
+## #330 review — storage: catalogue imports count towards the books quota (contract 122)
+
+- **Quotas** (`storage/README.md`): `POST /api/library/sources/{source}/import` answers 413 `quota_exceeded` like a
+  text import when the book does not fit the books quota or the total (before: never checked).
+
+## #330 review — safety: a hide belongs to its scope (contract 121)
+
+- **Moderation** (`safety/README.md`): a report answers `hiddenHere` next to `hidden`: whether this queue may lift the
+  hide. A group admin's `unhide` lifts only the hide made from that group's queue and answers 403 `forbidden` when the
+  item is hidden by the server's administration or another group only; a server admin's lifts every hide. Clients
+  offer unhide on `hiddenHere`.
+
+## #330 review — accounts: one re-authentication rule for administrators (contract 120)
+
+- **Administrator re-authentication** (`auth/README.md`, `admin-reauth.json`): every re-authenticated admin route now
+  takes `passkeyConfirmation` instead of `currentPassword`/`code`, and an administrator whose second step is a passkey
+  gives a recovery code as `code` with the password (before: the password alone; 403 `code_invalid` now). The bulk
+  actions and the inactive account policy already did; it is one rule now.
+- `PUT /api/account/email` asks a passkey-only account for a recovery code (or a passkey confirmation) too.
+- A provider sign-in answers 409 `provider_account_exists` only where it could otherwise make a new account; with
+  sign-up closed to it the answer is 403 `oidc_not_linked`.
+
+## Fix wave — safety report kinds (contract 119)
+
+- `safety/rules.json` `kinds` now lists every kind a report may name on this server: `deck` (#142) and `deckComment`
+  (#336) were registered but missing. No behaviour changed; a client that offers a report for a kind should read the
+  list again.
+
+## Review fixes — shared decks: merge (contract 118)
+
+- **`shared-decks/merge.json`:** the deck row's `shared` member gains `flagged` (the entries whose card this copy
+  tagged `removed-by-author`; absent when empty). Only the copy that flagged a card clears the tag, and only when no
+  other live shared-deck copy still flags it (new case input `flaggedElsewhere`); importing or updating another deck
+  never clears it (review web-3). Three new cases; three cases gain `flagged`.
+- **`shared-decks/merge.json`:** the `shared` member also gains `keptOut` (the entries the importer took out that the
+  version no longer has; absent when empty), so a word the importer took out stays out when the author drops it in
+  one version and brings it back in a later one (review web-4). Three new cases; one case gains `keptOut`.
+- **Import and update:** the deck row is now the plan's last write, and a push the server applied only in part is
+  planned once more from the link the first plan started from (README "Import and update").
+
+## review server-2 — friends: accepting a shared goal across a week boundary (contract 117)
+
+- **`friends/` "The shared goal"**: `PUT /api/friends/{userId}/goal` with the same minutes accepts the waiting
+  proposal the caller's list shows (the earlier of the two people's current weeks), and the goal keeps the proposal's
+  week. Before, the proposal had to be of the caller's own ISO week, so friends in different weeks (time zones) made
+  counter-proposals instead. No answer shape changes.
+
+## #335 — community: group activity feed (contract 116)
+
+- **New contract `activity-feed/`** with the fixture `api.json` (kinds, limits, answers, the preview rule; Go and web).
+  Items come from the seen milestone rows of shared families (streaks from 7 days, course units and sections, levels)
+  and published shared decks; everything off until switched on per kind and per group. **New routes**
+  `GET|PUT /api/activity/sharing`, `GET /api/groups/{id}/activity`, `GET /api/groups/{id}/activity/preview`,
+  `PUT /api/groups/{id}/activity/reaction`.
+- **New permission key** `shareActivity` (`group-permissions/keys.json`, `api.json`).
+- Migration 102: `activity_sharing`, `activity_groups`, `activity_reactions`.
+
+## #334 — group challenges (contract 115)
+
+- **New contract `challenges/`** with the fixtures `api.json` (Go and web) and `kinds.json` (the target kinds, the
+  longest run and the ranking; Go and web). **New routes** `GET /api/challenges`, `POST /api/groups/{id}/challenges`,
+  `PUT /api/groups/{id}/challenge-settings`, `GET|DELETE /api/challenges/{id}`, `PUT|DELETE /api/challenges/{id}/me`,
+  `POST /api/challenges/{id}/seen`.
+- **Permission key `social`** now also gates the seven challenge routes (not the group admins' switch).
+- **New error** `challenge_limit` (409). **Deletion preview:** new count `challenges`. One route joins
+  `socialRoutes`, six `notSocial`. **New throttle** `social-challenge` (20 a day).
+
+## #187 — classes: teacher and class mode (contract 114)
+
+- **New contract `classes/`** with the fixture `rules.json` (assignment shape, links, the Assigned to me order, answer
+  keys; Go and web). A class is a group; its group admins assign decks, texts, grammar lessons and course units with
+  an optional note and due date. **New routes** `GET|POST /api/groups/{id}/assignments`,
+  `PATCH|DELETE /api/groups/{id}/assignments/{assignmentId}`, `PUT /api/groups/{id}/assignments/{assignmentId}/done`,
+  `GET /api/groups/{id}/assignments/progress`, `GET /api/assignments`.
+- **New errors** `assignment_exists` (409), `too_many_assignments` and `assignment_target_unknown` (422). **Deletion
+  preview:** new count `assignmentMarks`.
+
+## #336 — ratings and comments on shared decks (contract 113)
+
+- **New fixture `shared-decks/ratings.json`** (Go and web): the stars, the comment limit, the listing's sorts and
+  their order. **New routes** `PUT|DELETE /api/shared-decks/{id}/rating`, `GET|POST /api/shared-decks/{id}/comments`,
+  `PUT|DELETE /api/shared-decks/{id}/comments/{commentId}`; `GET /api/shared-decks` takes `sort=newest|rating|imports`.
+- **Changed answers:** a server deck carries `rating: {average, count}` and `imports`; the preview and the import of a
+  server deck add `myRating` (1–5 or null) and `imported`. The import route records the caller's import.
+- **New error** `shared_deck_not_imported` (403). **Deletion preview:** new count `deckComments`. The #329 content
+  kind `deckComment` is registered; four routes join `socialRoutes`, one `notSocial`. **New throttle** `social-rate`
+  (100 a day).
+
+## #142 — shared decks (contract 112)
+
+- **New contract `shared-decks/`** with the fixtures `deck-file.json` (the deck file, Go and web) and `merge.json` (import
+  and update by card, web). **New routes** `GET|POST /api/shared-decks`, `GET /api/shared-decks/{id}`,
+  `POST /api/shared-decks/{id}/import`, `GET /api/shared-decks/{id}/file`, `DELETE /api/shared-decks/{id}`,
+  `POST /api/shared-decks/file`, `GET /api/admin/shared-decks`, `PUT /api/admin/shared-decks/settings`,
+  `POST /api/admin/shared-decks/{id}/approve`, `DELETE /api/admin/shared-decks/{id}`.
+- **Permission key `publishDecks`** shipped (was reserved): gates `POST /api/shared-decks`.
+- **New errors** `shared_deck_empty`, `shared_deck_too_large` (422) and `shared_deck_pending` (409). **Deletion
+  preview:** new count `sharedDecks`. The #329 content kind `deck` is registered; four routes join `socialRoutes`.
+- A deck row may carry the member `shared` (kept in `extra`): the copy of a shared deck.
+
+## #333 — dictionary corrections, suggested by anyone, reviewed by an admin (contract 111)
+
+- **New folder `corrections/`** with `api.json` (answers, kinds, limits, patch shapes) and `rules.json` (the layer,
+  the licence): a correction of one field of an entry (reading, meaning, part of speech, measure word, example) for
+  the server or a group, reviewed by server admins or the group's group admins, applied on top of the packs (server,
+  then group, then the personal overlay) and flagged when a pack update changes the corrected field.
+- **New routes:** `POST /api/entries/{id}/corrections`, `GET /api/corrections/mine`, `DELETE /api/corrections/{id}`,
+  `GET /api/admin/corrections`, `POST /api/admin/corrections/{id}/decision`, `GET /api/admin/corrections/export`,
+  `GET /api/groups/{id}/corrections`, `POST /api/groups/{id}/corrections/{correctionId}/decision`,
+  `GET /api/groups/{id}/corrections/export`.
+- **Entry answers** (`GET|PUT /api/entries/{id}`): new optional `corrections` and, on a sense group, `corrected` and
+  `correctionId`; `POST /api/entries/bases` and `GET /api/lookup` show corrected readings and senses.
+- **Safety:** the content kind `correction` is registered; new social budget `suggest` (30 a day). **Audit:**
+  `correction_approved`, `correction_rejected`, `correction_reverted`. **Deletion preview:** new count `corrections`.
+
+## #332 — shared mnemonics and notes on entries, for a group or the whole server (contract 110)
+
+- **New folder `shared-notes/`** with `api.json` (answers, limits) and `rules.json` (text, language, the interface
+  language first, copy into my note): a note published on an entry to the whole server or one of the author's
+  groups, named or anonymous (`author: null` for everyone else), upvotes with visible counts.
+- **New routes:** `GET|POST /api/entries/{id}/shared-notes`, `PUT|DELETE /api/shared-notes/{id}`,
+  `PUT /api/shared-notes/{id}/vote`.
+- **Permission key `shareNotes`** (new): it gates every shared notes route; a denied person's notes are out of reach.
+- **Personal notes:** a copied note keeps the shared note's id in the row member `copiedFrom` (`notes/` keeps
+  unknown members verbatim).
+- **Safety:** the content kind `note` is registered (`safety/rules.json` `kinds`); an anonymous note reports to the
+  server administrators only. **Deletion preview:** new count `sharedNotes`. **Offline:** the list joins the service
+  worker's API allowlist.
+
+## #322 — the shared reading library: books shared with groups, linked copies, group highlights (contract 109)
+
+- **New folder `library-sharing/`** with `api.json` (answers, limits, the linked source): a library book shared with
+  groups; members read it through a linked copy of their own (`source: "shared"`, `sourceId` the original's id),
+  whose chapters are the original's; group highlights off by default (the sharer per group, each reader for their
+  own).
+- **New routes:** `GET|PUT|DELETE /api/library/books/{id}/share`, `GET /api/library/shared`,
+  `POST /api/library/shared/{id}/open`, `GET|PUT /api/library/books/{id}/shared-highlights`,
+  `DELETE /api/groups/{id}/shared-books/{bookId}`.
+- **Permission key `shareTexts`** shipped (was reserved): it gates every route but the group admin's removal, and
+  a denied person's copies do not read.
+- **Library answers:** a book may now have `source: "shared"`; the list and get leave out a copy that lost its book.
+- **Safety:** the content kind `book` is registered (`safety/rules.json` `kinds`). **Deletion preview:** new count
+  `libraryShares`.
+
+## #59 — journal sharing: shared entries, comments and peer corrections (contract 108)
+
+- **New folder `journal-sharing/`** with `api.json` (answers, limits, statuses, notice kinds, the push payload): a
+  share of one entry with friends and groups, read live; comments with one level of replies; peer corrections in
+  the review's annotation shape that the author accepts or dismisses; notices.
+- **New routes:** `GET|PUT|DELETE /api/journal/entries/{id}/share`, `GET /api/journal/shared`,
+  `GET /api/journal/shared/{id}`, `POST /api/journal/shared/{id}/comments`, `POST /api/journal/shared/{id}/corrections`,
+  `PUT /api/journal/shared/{id}/corrections/{commentId}`, `DELETE /api/journal/shared/{id}/comments/{commentId}`,
+  `GET /api/journal/shared/notices`, `POST /api/journal/shared/notices/seen`.
+- **Permission key `shareJournal`** shipped (was reserved): it gates every route.
+- **Safety:** the content kinds `journalShare` and `journalComment` are registered (`safety/rules.json` `kinds`).
+- **Push:** a new payload kind `journal` (route `/shared-journal`); **mail:** a new kind `journal_activity`.
+- **New error** `entry_changed` (409). **Deletion preview:** new count `journalShares`.
+
+## #236 — friends: studying together on one server (contract 106)
+
+- **New folder `friends/`** with `api.json` (answers, limits, streak cases): friend requests (202 whatever happened),
+  friendships, four sharing switches (all off), the shared numbers computed on request (streak, today's goal, this
+  week, course), nudges (muted per friend, one unseen per pair) and one shared goal per pair.
+- **New routes:** `GET /api/friends`, `PUT /api/friends/sharing`, `GET /api/friends/candidates`,
+  `POST /api/friend-requests`, `POST /api/friend-requests/{id}/accept`, `DELETE /api/friend-requests/{id}`,
+  `DELETE /api/friends/{userId}`, `PUT /api/friends/{userId}/mute`, `POST /api/friends/{userId}/nudges`,
+  `GET /api/friends/nudges`, `POST /api/friends/nudges/{id}/seen`, `PUT|DELETE /api/friends/{userId}/goal`.
+- **Permission keys `social` and `directContact`** shipped (were reserved): `social` gates every friends route (its
+  server default is the administrator's switch); `directContact` turns on #329's contact rule.
+- **New error** `friend_limit` (409). **Deletion preview:** new count `friends`.
+
+## #338 — the server dashboard (contract 105)
+
+- **New route** `GET /api/admin/dashboard?days=30|90` (admin, anonymous 401, others 403, no tokens, `no-store`,
+  maintenance `read`): totals only. **New fixture `dashboard/dashboard.json`** with the field list of every part.
+
+## #318 — dictionaries for everyone, a group or one user (contract 104)
+
+- **Scopes** (`yomitan/README.md` "Scopes"): a dictionary is `server`, `group` or `personal`; group and personal
+  ones are local packs seen only by their scope (admins included). `GET /api/dictionaries` answers each with `scope`
+  (and `groupId`, `groupName`); the entry page's sense groups carry `scope` for a group or personal dictionary.
+- **New routes:** `GET|POST /api/account/dictionaries`, `DELETE /api/account/dictionaries/{id}`,
+  `GET|POST /api/groups/{id}/dictionaries`, `DELETE /api/groups/{id}/dictionaries/{dictId}`,
+  `GET /api/admin/dictionaries/scoped` (metadata only).
+- **Permission key `importDictionaries`** shipped (was reserved): gates `POST /api/account/dictionaries`.
+- **Quota:** a group or personal dictionary counts towards its installer's total; `GET /api/account/storage` gains
+  the category `dictionaries`. **Deletion preview:** new count `dictionaries`.
+
+## #317 — storage quotas, the file browser and orphaned files (contract 103)
+
+- **New fixture `storage/quotas.json`** and README section "Quotas": server, group and user quotas (off by default),
+  `GET /api/account/storage`, `GET /api/admin/storage/files`, `GET|POST /api/admin/storage/orphans[/remove]`.
+- **New error `quota_exceeded`** (413, with `category`, `usedBytes`, `limitBytes`) on the epub, text import, journal
+  photo and profile picture uploads; `uploads/intake.json` gains `shared.quotaExceeded` and each rule's `quota`.
+- `health/report.json`: `storage.orphans` gains the code `strays`.
+- The storage page no longer shows the scan's `orphans` list (the answer still carries it); the live orphan list
+  replaces it.
+
+## #337 — sign-in providers (OpenID Connect) and linked sign-in accounts (contract 102)
+
+- **New fixture `auth/oidc.json`** and README section "Sign-in providers": the three-step flow (start → the
+  provider → `GET /api/auth/oidc/callback`'s 303 with `#oidc=<handoff>` or `#oidc-error=<code>` → `POST
+  /api/auth/oidc/complete {handoff, binding}`), linked accounts, provider confirmations and the admin routes.
+- **New routes:** `POST /api/auth/oidc/{slug}/start`, `GET /api/auth/oidc/callback`, `POST /api/auth/oidc/complete`,
+  `GET /api/account/oidc`, `POST /api/account/oidc/{slug}/link`, `POST /api/account/oidc/{slug}/confirm`, `DELETE
+  /api/account/oidc/links/{id}`, `GET|POST /api/admin/oidc/providers`, `PUT|DELETE /api/admin/oidc/providers/{id}`.
+  None takes an access token or is cached by the service worker.
+- **`GET /api/auth/options`** gains `providers: [{slug, name}]`. **`GET /api/auth/me`** gains `hasPassword` (false for
+  an account made through a provider; `needsCurrentPassword` is then false too).
+- **Re-authentication:** `providerConfirmation` is accepted wherever `passkeyConfirmation` is (it replaces the code
+  only for a provider trusted for two-step sign-in); `POST /api/account/password` takes `providerConfirmation`,
+  `passkeyConfirmation` and `code` to set an account's first password. `admin-reauth.json` gains `oidcProvider`.
+- **Errors:** new `oidc_unavailable`, `oidc_already_linked`, `oidc_subject_taken`, `provider_account_exists`,
+  `last_sign_in_method`, `provider_slug_taken`, `provider_has_links`, `oidc_handoff_invalid` (409),
+  `oidc_not_linked`, `oidc_wrong_account`, `password_not_set` (403), `invalid_provider`,
+  `provider_discovery_failed` (422), `provider_unavailable` (502).
+- **Deletion preview:** new count `linkedAccounts`. **Audit:** `oidc_provider_created`, `oidc_provider_updated`,
+  `oidc_provider_deleted`, `oidc_linked`, `oidc_unlinked`, `oidc_user_created`, `oidc_sign_in` (detail `provider`).
+- **Throttling:** a new named bucket `oidc-start` (20, then one per 3 s per client; per user for confirm).
+
+## #341 — the inactive account policy (contract 101)
+
+- **New contract `inactivity/`**: what counts as activity, the policy and its rules (`policy.json`, replayed by Go and
+  the web form), exemptions, the warn / disable / delete timeline with the dates a warning names and accounts that
+  cannot be warned (`timeline.json`, replayed by Go), the answers (`inactivity.json`).
+- **New routes:** `GET|PUT /api/admin/inactivity`, `POST /api/admin/inactivity/preview`,
+  `PUT /api/admin/users/{id}/inactivity-exempt` (administrators; never an access token; never cached).
+- **Re-authentication:** saving the policy switched on needs the strong re-authentication of the bulk actions
+  (`auth/admin-reauth.json`).
+- **Errors:** new `invalid_inactivity_policy` (422, with `rule`).
+- **Audit:** new actions `inactive_warned`, `inactive_notified`, `inactive_cleared`, `inactive_disabled`,
+  `inactive_deleted` (actor "inactivity policy"), `inactivity_policy_changed`, `inactivity_exempt_set`.
+- **Mail:** new kinds `inactive_warning` and `inactive_disabled` (subjects name only the site).
+## #315 — user overview (contract 100)
+
+- **New contract `user-overview/`**: numbers only per user (`overview.json`: what each viewer gets per row, the query
+  bounds and sort keys, the answers). A server admin sees account, groups, activity, storage and security state; a
+  group admin sees only the activity numbers (days since active, reviews in 7 and 30 days) with the username, role
+  and join date of the group's active members.
+- **New routes:** `GET /api/admin/user-overview`, `GET /api/admin/user-overview/{id}` (server admin, anonymous 401),
+  `GET /api/groups/{id}/overview` (group admins; not in the group 404, a member 403). No access tokens, no
+  service-worker caching.
+
+## #326 — content security policy and browser headers (contract 99)
+
+- **New folder `headers/`** (README, fixture `policy.json`): the enforced content security policy of the web app
+  (scripts and styles only from the server's files; SvelteKit's bootstrap by the hashes of the inline scripts of the
+  built `index.html`; the route announcer's style attribute by its hash; `img-src`/`media-src` `'self' blob:`;
+  `connect-src 'self'`; no frames; Trusted Types with the policies `svelte-trusted-html`, `default` and `qinqin-inert-parse`), the API's
+  policy, and the headers on every response (`nosniff`, `no-referrer`, `DENY`, COOP and CORP `same-origin`,
+  `Permissions-Policy`, HSTS when `QINQIN_PUBLIC_URL` is https).
+- **Web clients:** no inline script, inline style attribute, `<style>` element, `{@html}` or `innerHTML`; the
+  first-paint scripts are `static/boot/*.js`.
+- **New route** `POST /api/csp-report` (public, never a token, server-owned; 204; 413 `too_large` over 16 KiB).
+## #314 — defaults for new users and groups (contract 98)
+
+- **New contract `defaults/`**: the default profile (`profile.json`), the precedence (`precedence.json`: the user,
+  the groups in join order, the server, the app) and what applying writes (`apply.json`: only values with no value,
+  or still the value a default wrote; a tombstone is a choice; decks are granted once).
+- **New routes:** `GET|PUT /api/admin/defaults`, `POST /api/admin/defaults/apply`, `GET|PUT
+  /api/admin/groups/{id}/defaults`, `POST /api/admin/groups/{id}/defaults/apply`, `GET|PUT
+  /api/groups/{id}/defaults` and `POST /api/groups/{id}/defaults/apply` (group admins), `GET
+  /api/account/default-decks`, `POST /api/account/default-decks/done`. No access tokens, no service-worker caching.
+- **Rows a default writes** (`appearance`, `study-setup`, `goals:workspace`) carry the edit time
+  1970-01-01T00:00:00Z, so any pushed edit beats them. A client applies the granted decks with the add-to-deck plan
+  and marks them done.
+
+## #321 — registration approval queue (contract 97)
+
+- **New registration mode `approval`** (`auth/options.json`, `PATCH /api/admin/settings/auth`): anyone may ask
+  for an account; it exists only once an administrator approves it. Re-authentication rank closed < invite <
+  approval < open (`auth/admin-reauth.json`).
+- **New fixture `auth/registrations.json`:** `POST /api/auth/register` answers `202 {"status":"pending"}` in the
+  approval mode (no account, no token; a honeypot field `website`); `POST /api/auth/login` answers `403
+  account_pending` to the right password of a waiting sign-up; `GET /api/admin/registrations`, `POST
+  /api/admin/registrations/{id}/approve {groupIds?, message?}` (201 `{user, notified}`), `POST
+  .../{id}/deny {message?}` (200 `{notified}`). None takes an access token or is cached by the service worker.
+- **Errors:** new `account_pending` (403), `queue_full` (503), `invalid_message` (422).
+- **Invites (`auth/invites.json`):** every invite expires within 90 days; `expiresInDays: null` is refused (422
+  `invalid_invite`). Existing invites without an expiry expire 30 days after the upgrade (migration 082).
+- **Throttles:** new `signup`, `signup-all` (metrics label values of `qinqin_auth_throttled_total`).
+- **Audit:** new actions `registration_approved`, `registration_denied`, `registration_expired`; new detail key
+  `notified`.
+- **Mail:** new kinds `registration_waiting` (administrators, at most once an hour, naming nobody),
+  `registration_approved`, `registration_denied` (with the administrator's message when given).
+
+## #340 — maintenance mode (contract 96)
+
+- **New contract `maintenance/`**: what every route does while the server is read-only (`routes.json`, generated;
+  classes `read`, `write`, `allow`, `sign-in`; a route without a class fails the server's tests), the public status,
+  the refusal, the admin answers, the limits and the environment values (`maintenance.json`).
+- **New routes:** `GET /api/maintenance` (public), `GET|PUT /api/admin/maintenance` (admin). None takes an access
+  token or is cached by the service worker.
+- **Every write route** may now answer **503 `maintenance`** (`Retry-After` when an end is set; body member
+  `maintenance {active, message, until}`). Clients treat it as transient: keep the queued reviews and lookups and
+  send them afterwards. A sign-in that is not an administrator's answers it too, once the password is right.
+- **Errors:** new `maintenance` (503), `maintenance_forced` (409).
+- **Audit:** new actions `maintenance_started`, `maintenance_updated`, `maintenance_ended` (actor `cli` from the
+  command line).
+- **Server:** migration 084 (`maintenance_state`, storage group server); `qinqin maintenance on|off|status`;
+  `QINQIN_MAINTENANCE`, `QINQIN_MAINTENANCE_MESSAGE`.
+
+## #329 — safety for the social features: block, report, rate limits, moderation (contract 95)
+
+- **New contract `safety/`**: blocking, the interaction rule every social feature applies (`interact.json`, replayed
+  by Go), reports and the moderation queues, warnings, hidden content, the social throttles and the steps a later
+  social route follows (`README.md`); the fixed lists (`rules.json`) and the answers (`safety.json`).
+- **New routes:** `GET|POST /api/safety/blocks`, `DELETE /api/safety/blocks/{userId}`, `POST /api/safety/reports`
+  (always 202 `{}`), `GET /api/safety/warnings`, `POST /api/safety/warnings/{id}/seen`, `GET /api/admin/reports`,
+  `POST /api/admin/reports/{id}/actions`, `GET /api/groups/{id}/reports`,
+  `POST /api/groups/{id}/reports/{reportId}/actions`. None takes an access token or is cached by the service worker.
+- **Permission table:** the warning route is `object`; the group routes `group` / `group-admin`.
+- **Group permissions:** new reserved key `directContact` (#236 ships it).
+- **Changed answers:** the deletion preview gains `blocks` and `warnings`; the personal export's `account.json` gains
+  `blocks` and `warnings` (for information, never restored).
+- **Audit:** new actions `report_created`, `report_action`; new detail keys `reportId`, `kind`.
+- **Throttles:** `social-friend-request`, `social-nudge`, `social-comment`, `social-share`, `social-publish`,
+  `social-report` (per user and day; 429 `rate_limited`).
+
+## #320 — announcements to everyone or a group (contract 94)
+
+- **New contract `announcements/`**: the model, who writes and who sees what (`README.md`), the answers
+  (`announcements.json`), the audience, time and dismissal rules (`visibility.json`, replayed by Go and the web's
+  banner rule) and the body's plain-text format with links (`body.json`).
+- **New routes:** `GET /api/announcements`, `POST /api/announcements/{id}/dismiss`, `GET /api/announcements/public`,
+  `GET|POST /api/groups/{id}/announcements`, `PATCH|DELETE /api/groups/{id}/announcements/{announcementId}`,
+  `GET|POST /api/admin/announcements`, `PATCH|DELETE /api/admin/announcements/{id}`. None takes an access token or is
+  cached by the service worker.
+- **Permission table:** the dismiss route is `object` (not visible: 404); the group routes are `group` /
+  `group-admin`.
+- **Errors:** new `announcement_limit` (409); `mail_unavailable` also answers an emailed announcement without a mail
+  server.
+- **Audit:** new actions `announcement_created`, `announcement_updated`, `announcement_deleted`; new detail key
+  `announcementId`.
+- **Mail:** new kind `announcement` (subject names only the site).
+## #316 — a password policy, bulk password resets and sign everyone out (contract 93)
+
+- **New fixture `auth/password-policy.json`** (README "Password and username policy"): new passwords need at least
+  `minLength` characters (12 by default, the administrator may raise it up to 128), a digit, an uppercase and a
+  lowercase letter and a special character, not the username and, when the administrator installed a list
+  (`QINQIN_COMMON_PASSWORDS_FILE`; none is bundled), not a common password. Go and web decode it; the web shows each
+  rule as met before submit (`notCommon` is server-only, and `passwordPolicy.notCommon` is false without a list).
+- **Changed answers:** `GET /api/auth/options` gains `passwordPolicy` and `passwordMinLength` is 12;
+  `422 weak_password` gains `rules` (every failed rule id); `GET|PATCH /api/admin/settings/auth` gain
+  `passwordMinLength`, `passwordMaxAgeDays` and the read-only `commonPasswords {installed, entries}` (lowering them needs re-authentication, `admin-reauth.json`); a sign-in
+  past the maximum age answers `password_change_required`.
+- **New routes** `POST /api/admin/users/bulk/preview` and `POST /api/admin/users/bulk` (administrators, never an
+  access token, never cached offline), fixture `auth/admin-bulk.json`: require a password change at the next
+  sign-in and/or sign out every account, a selection or a group's active members (#313), with or without access tokens, with notification mails;
+  re-authentication with a passkey confirmation or the password plus the second step. New error code
+  `invalid_selection`.
+- **Sign everyone else out** with two-step enforcement (`signOutOthers`) now also ends pending sign-ins and reset
+  links.
+
+## #319 — permissions per group (contract 92)
+
+- **New contract `group-permissions/`**: the keys and every route each gates (`keys.json`), the rule for several
+  groups (`resolve.json`: any deny wins, else any allow, else the server default; server administrators always
+  granted; group admins only narrow), the answers (`api.json`).
+- **New routes:** `GET /api/account/permissions`, `GET|PUT /api/admin/permissions`, `GET|PUT
+  /api/admin/groups/{id}/permissions`, `GET|PUT /api/groups/{id}/permissions` (group admins). No access tokens, no
+  service-worker caching.
+- **Gated:** `POST /api/library/upload|import` (`uploadTexts`); the AI routes and every AI provider call
+  (`aiOwnKey`); `PUT /api/me/interface-language` and a workspace's `interfaceLanguage` (`changeLanguage`); the
+  theme choice of the `appearance` row (`changeTheme`: mode, a slot's theme or accent; 403 on the rows API, refused
+  alone in a sync push and counted in `dataRefused`; the reading and accessibility settings stay free), and making
+  or importing your own themes (`PUT /api/themes/own/{id}`, `POST /api/themes/own/import`).
+- **AI status:** new `reason` `permission_denied` (`available: false`) when the caller's groups do not allow AI.
+- **Errors:** new `permission_denied` (403, with `permission`).
+- **Audit:** new actions `permission_default_changed`, `group_permission_changed`, `group_permission_narrowed`.
+
+## #313 — user groups with group admins (contract 91)
+
+- **New contract `groups/`**: the group and role model (`README.md`), what each role may do (`roles.json`, replayed
+  per role against the server), the answers (`groups.json`) and when the server administrator re-authenticates
+  (`reauth.json`: granting group admin, allowing new accounts, deleting a group).
+- **New routes:** `GET /api/groups`, `POST /api/groups/join/check`, `POST /api/groups/join`, `GET|PATCH
+  /api/groups/{id}`, `POST /api/groups/{id}/accept|leave`, `GET|POST /api/groups/{id}/members`, `DELETE
+  /api/groups/{id}/members/{userId}`, `GET|POST /api/groups/{id}/invites`, `DELETE
+  /api/groups/{id}/invites/{inviteId}`, `GET|POST /api/admin/groups`, `GET|PATCH|DELETE /api/admin/groups/{id}`,
+  `PUT|DELETE /api/admin/groups/{id}/members/{userId}`, `GET /api/admin/users/{id}/groups`. None takes an access
+  token or is cached by the service worker.
+- **Permission table (`auth/permissions.json`):** the reserved owner `group` and access class `group-admin` are now
+  used: not in the group answers 404 `not_found`, a plain member on a group-admin route 403 `forbidden`.
+- **Invites (`auth/invites.json`):** every invite carries `group` (null, or `{id, name}`); `state` `inactive` also
+  marks a group invite whose creator no longer stands; `POST /api/admin/invites` takes `groupId`. Registering with a
+  group invite joins the group.
+- **Errors:** new `group_name_taken`, `group_locked`, `last_group_admin` (409); `forbidden`'s meaning covers the
+  group-admin routes.
+- **Deletion preview:** new count `groups`. **Personal backup:** `account.json` `groups` (optional, information
+  only, never restored).
+- **Audit:** new actions `group_created`, `group_updated`, `group_deleted`, `group_member_added`,
+  `group_role_changed`, `group_member_requested`, `group_member_accepted`, `group_member_declined`,
+  `group_member_joined`, `group_member_left`, `group_member_removed`, `group_invite_created`,
+  `group_invite_revoked`; new detail key `groupId`.
+## #311 — your themes: the theme editor (contract 90)
+
+- **`themes/README.md`** "Your themes": up to 32 personal themes per account, each a theme of the theme file whose id
+  starts with `own-`; a failing text check (4.5:1) blocks a save, 3:1 checks warn. New fixture **`themes/own-themes.json`**
+  (rule `themes/own-themes`): limits, validation, blocking and warnings, import and export ids, CSS-injection cases.
+- **New routes** (signed in, own rows only, no access tokens): `GET /api/themes/own`, `PUT` and `DELETE
+  /api/themes/own/{id}`, `POST /api/themes/own/import` (nothing stored), `GET /api/themes/own/{id}/export?as=file|pack`.
+  New error codes `theme_invalid` (400), `theme_contrast` (422), `theme_limit` (409) (`auth/errors.json`).
+- **Theme packs:** an uploaded pack may not use a theme id starting with `own-` (400 `pack_invalid`).
+- **`uploads/intake.json`**: the rule `theme` (field `file`, 256 KiB, text, memory, 2 min; `too_large`, `theme_invalid`).
+- **Deletion preview**: the field `ownThemes` (`auth/admin-users.json`). **Backup**: `account.json` `ownThemes`
+  (optional; a restore replaces your themes, each validated again).
+- **Service worker** (`pwa/`): `GET /api/themes/own` is kept per credential.
+- Stored data: migration 074 `user_themes` (user data).
+
+## #328 — secrets at rest: token lifetime from the server (contract 89)
+
+- **Personal access tokens (`auth/tokens.json`)**: `expiresInDays` may be absent or `null` on
+  `POST /api/account/tokens`; the token then lives the server's default, 90 days unless the operator set
+  `QINQIN_TOKEN_DAYS` (owner decision). The longest lifetime is 365 days unless the operator lowered it
+  (`QINQIN_TOKEN_MAX_DAYS`); a longer request is `422 invalid_token_request` naming the limit. `GET
+  /api/account/tokens` adds `defaultDays` and `maxDays`: offer lifetimes up to `maxDays`, preselect `defaultDays`,
+  and flag a live token that expires within 7 days. New case `create_default`.
+## #309 — health checks, `qinqin doctor` (contract 87)
+
+- **New folder `health/`** (README, fixture `report.json`): the 21 checks in report order with every code and its level,
+  the finding (`check`, `code`, `level`, `params`, `message`, `fix` with `command`, `settings`, `repair`), the modes
+  (`full` for the command line, `quick` for the web) and the three safe repairs.
+- **New routes** (administrators; anonymous 401, non-admin 403; never a token; never cached offline):
+  `GET /api/admin/health` (the quick checks with the request's view, and the repairs running) and `POST
+  /api/admin/health/repair` (`checkpoint`, `rebuildPackages`, `reindexSearch`; audited `health_repair`).
+- **New error code** `repair_running` (409).
+- **New command** `qinqin doctor` (`--json` prints a report of this contract).
+- Nothing stored: a report is computed on request.
+
+## #375 — a watch-out line on a grammar point from your own journal corrections (contract 86)
+
+- **New route** `GET /api/journal/watch-out/{pack}/{lesson}?workspace=` (signed in, no access token, owner
+  workspace, never cached offline): `{point, items: [{entryId, date, title, annotationId, quote, correction}], more}`,
+  the caller's grammar mistakes of the workspace's current entry reviews that introduce one of the point's forms, at
+  most 3. Computed on read, nothing stored.
+- **New fixture** `journal/watch-out.json`: the forms of a point's title (`minFormRunes` ja 3, zh 2), the match rule
+  (introduced, starting where the correction differs, a form two unlinked points claim is nobody's, the longer form
+  wins), which annotations take part, and the lenient reads of the answer. Go and web decode it.
+
+## #156 — passkeys (contract 85)
+
+- **New fixture `auth/passkeys.json`** (README "Passkeys"): WebAuthn sign-in, the second step with a passkey,
+  register, list, rename, remove, confirmation of sensitive actions and every refusal. One relying party: the host of
+  `QINQIN_PUBLIC_URL` (new variable) or of the email settings' public address; user verification always required.
+- **New routes:** `POST /api/auth/passkey/{begin,finish}`, `POST /api/auth/login/mfa/passkey/{begin,finish}`
+  (public, sign-in throttling); `GET /api/account/passkeys`, `POST /api/account/passkeys/register/{begin,finish}`,
+  `PATCH|DELETE /api/account/passkeys/{id}`, `POST /api/account/passkeys/confirm/{begin,finish}` (full session, never
+  a token, own rows only). None is cached offline.
+- **Changed answers:** `GET /api/auth/options` gains `passkeys`; `me.mfa` and `AdminUser.mfa` gain `passkeys`; the
+  deletion preview gains `passkeys`; `mfa_required.methods` may contain `passkey`; `recoveryCodesLeft` also counts
+  for an account with only passkeys. `POST /api/account/tokens`, `DELETE /api/account/mfa/totp`,
+  `POST /api/account/mfa/recovery-codes`, `POST /api/account/mfa/totp/setup` and `DELETE /api/account` accept
+  `passkeyConfirmation` (on token creation it stands for the password and #325's second-factor code). An account whose
+  second step is a passkey must give a recovery code (or a confirmation) where an authenticator code was asked.
+- **New error codes:** `passkeys_unavailable`, `passkey_origin_mismatch`, `passkey_expired` (409), `passkey_invalid`
+  (401), `passkey_rejected`, `confirmation_invalid` (403), `passkey_exists`, `passkey_limit` (409),
+  `invalid_passkey_name` (422). Audit actions `passkey_added`, `passkey_renamed`, `passkey_removed`,
+  `passkey_clone_warning`; detail keys `passkeyId`, `passkeys`.
+- **Stored:** migration 073 (`passkeys`, `passkey_handles`): deleted with the account, never exported.
+
+## #325 — accounts and sessions review (contract 82)
+
+- **Email addresses belong to whoever proves them** (`auth/README.md`, migration 076): only verified addresses are
+  unique. `POST /api/auth/register` and `PUT /api/account/email` no longer answer `409 email_taken`; an address
+  another account uses is stored unverified, like a free one. `POST /api/account/email/verify` answers `409
+  email_taken` when another account verified the address first. Reset links and sign-in codes go to the verified
+  holder only. Administrators still get `email_taken` (`errors.json` meaning updated).
+- **`POST /api/account/tokens` takes `code`**: a user with an authenticator also sends a current or recovery code
+  (`403 code_invalid`); `tokens.json` gains the case `code_invalid`.
+- **Sessions end 365 days after sign-in** however often they are used (a 401 `unauthorized` like an idle session).
+- **Containment also ends sign-ins under way**: a password change or reset, an MFA reset, disabling and every sign-out
+  of all sessions delete the user's pending second-step and emailed sign-in challenges (`401 challenge_expired`).
+- **Audit**: new action `recovery_codes_regenerated` (no detail).
+
+## #373 — more from OpenJLPT: word sentences, grammar tags, short meanings (contract 81)
+
+- **Sense display (`senses/`)**: a new class **`short`**. A sense tagged `short` (a `glosses-json` dictionary's line)
+  gives a short unit, shown before every other unit; when an entry has one, every other unit is `folded` (cards and
+  the lookup popup show the short meaning with the rest behind "more"; the entry page shows all). The one gloss of
+  server lists is the short one; `GET /api/search` hits and AI example requests skip only folded sensitive units. The
+  `short` tag is never a chip; the popup ignores it on a dictionary the workspace hides. New cases in
+  `senses/display.json`.
+- **New dictionary format `glosses-json`** (`glosses.json` `{"entries": [{"word", "reading", "glosses"}]}`): each line
+  is one sense tagged `short` and `reading:<reading>` on the word entry with that form and reading; it never makes an
+  entry (unknown words are skipped and counted); seeding imports it after the other dictionaries. Pack
+  `ja-glosses-openjlpt` (Waller's glosses via OpenJLPT, CC BY-SA 4.0).
+- **Sentences packs**: a word group may carry `reading` (resolved by form and reading); a sentence's credit may be
+  its `id` alone (`tid` optional; a `tby` still needs its `tid`), shown "Tatoeba #<id>". A Tatoeba sentence two packs
+  give one entry is listed once by `GET /api/entries/{id}` and the eligibility rule (the copy with an owner, else the
+  first, in the first copy's place). Pack `ja-sentences-openjlpt` (13,714 Tatoeba sentences via OpenJLPT).
+- **Grammar**: a lesson may carry `tags` (0–10 ids `^[a-z]+(-[a-z]+)*$`, at most 40 characters). `GET /api/grammar`
+  summaries carry `tags` when the point has any: the lesson's own, then those of the installed lessons of other packs
+  teaching the same point (`sameAs`, either direction); `GET /api/grammar/{pack}/{lesson}` adds `tags` (always an
+  array, the same rule; the lesson's own stay in `lesson.tags`). Go: `grammar.PointTags` (for #375).
+- **Translation prompts (`translation/`)**: of the rows of one Tatoeba id, the prompt takes one row whole, the one
+  naming its owner and its translation's id first (it took the smallest value of each column, which could pair one
+  copy's English text with the other copy's credit).
+- No new route, no stored-data change, no migration.
+
+## #233 — off-site backups (contract 80)
+
+- **New folder `offsite-backup/`** (README, fixture `offsite-backup.json`): scheduled whole-server backups encrypted with
+  age to a key only the administrator's passphrase opens, stored on S3-compatible storage, a WebDAV folder or
+  `QINQIN_BACKUP_LOCAL_DIR`; object names and retention (the newest `keep`, default 7); the schedule; the run log and its
+  error codes; the restore test; `qinqin backup-decrypt`.
+- **New routes** (administrators; anonymous 401, non-admin 403; never a token; never cached offline):
+  `GET`/`PUT /api/admin/offsite-backup` (PUT re-authenticates), `POST /api/admin/offsite-backup/key` (re-authenticates),
+  `POST /api/admin/offsite-backup/run`, `POST /api/admin/offsite-backup/restore-test` (202 each, one a minute).
+- **New error codes**: `invalid_offsite_setting` (with `field`), `secret_required`, `secret_reentry_required`,
+  `local_dir_unavailable`, `key_required`, `passphrase_invalid`, `offsite_not_ready` (with `reason`); `backup_running` and
+  `secret_unavailable` cover off-site backups too. `auth/admin-reauth.json` lists the two re-authenticated actions.
+- **Audit actions** `offsite_backup_configured`, `offsite_backup_key_created`, `offsite_backup_started`,
+  `offsite_backup_restore_tested`. **Mail kind** `offsite_failed`.
+- Stored data: migration 071 (`offsite_backup_settings`, `offsite_backup_runs`); server tables, in the server backup,
+  never in a personal export.
+
+## #153 + #155 — apply an update from Settings (contract 79)
+
+- **New folder `updates/`** (README, fixture `apply.json`): the deployment providers (`manual` by default,
+  `portainer`, `watchtower`, `agent`), configured only through the environment or files, never shown (an
+  administrator sees `{kind, configured, problem?, allowPrivate}`); the outbound rules; the image tag
+  (`QINQIN_IMAGE`) and its pinning; the apply sequence; the attempt log (migration 072, newest 50 kept); the host
+  agent's `request.json` and `status.json`; the reseed after an update.
+- **New routes** (administrators; anonymous 401, non-admin 403; never a token; never cached offline):
+  `GET /api/admin/update/apply`, `POST /api/admin/update/apply` (re-authentication; 202), `POST
+  /api/admin/update/provider/test` (asks the provider for nothing), `POST /api/admin/update/seed` (202).
+- **New error codes**: `confirm_required` (422), `update_unavailable` (409, `reason`), `update_running` (409),
+  `backup_required` (409, `backup`), `provider_failed` (502, `reason`, `attemptId`), `nothing_to_seed` (409),
+  `seed_running` (409).
+- **Audit**: new actions `update_requested`, `update_failed`, `update_completed`, `packs_reseeded`; the detail
+  vocabulary gains `provider`, `backupSkipped`, `reason` and `db`; `server_backup_created` now carries `db`.
+- **The release check is off** on a fresh instance and after the upgrade, unless an administrator had switched it
+  on themselves (`GET /api/admin/update` answers `check.state: "disabled"` until then).
+
+## #234 — reading settings (contract 78)
+
+- **`themes/appearance.json`**: the `appearance` row gains the reading settings `latinFont` (`default`, `legible`,
+  `dyslexic`), `uiSize` (100, 115, 130, 150) and `studySize` (100–200), snapped to the nearest; `lineSpacing`,
+  `letterSpacing`, `wordSpacing`, `contrast` (`system`, `standard`, `high`) and `readingRuler`, each parsed on its own
+  (defaults, adjustments, parse, write cases). **Resolve** takes the device's contrast preference (`prefersMore`):
+  `high`, or `system` on a device that prefers more contrast, paints the high-contrast theme of the slot's scheme.
+- **`themes/themes-api.json`**: the built-in `qinqin` pack gains `qinqin-contrast-light` and `qinqin-contrast-dark`
+  (every text colour and accent at 7:1).
+- **`fonts/`**: `faces.json` takes the faces `legible` and `dyslexic` with the new script `Latn` (only together;
+  otherwise `bad-script`; `faces-valid.json`, `faces-invalid.json`); `GET /api/fonts` orders them after `kai` and `Latn`
+  after `Jpan`. Whole-file packs: each slice one upstream WOFF2 unchanged. The packs `atkinson-hyperlegible` and
+  `opendyslexic` are committed and installed by `qinqin serve` when absent.
+
+## #323 — the permission table and the authorization matrix (contract 77)
+
+- **New fixture `auth/permissions.json`** (rule `auth/permissions`, `auth/README.md` "The permission table"):
+  GENERATED from the route table; every route with `access`, `allow`, `token` and the new `owner` (server, self,
+  object, workspace, ticket, shared, admin). Decoded by Go (`permissions_test.go`, `authz_matrix_test.go`) and by
+  `scripts/gen-api-docs.mjs` (the Owner column of `docs/wiki/API-Routes.md`).
+- **Rule written down:** another user's object or workspace answers 404, never 403.
+- **Changed answer:** `POST /api/events/batch` counts an event whose id belongs to another user's event as
+  `accepted`, not as a duplicate (the answer no longer confirms the id); the other user's event is untouched.
+- Reserved values for groups (#313): `owner` `group`, `access` `group-admin`.
+
+## #372 — the browser add-on's toolbar panel (contract 76)
+
+- **`addon/README.md`**: a section "The stored state and the toolbar panel": the `enabled` item in the add-on's
+  `storage.local` (only `false` is off), the panel's reads and writes, the dimmed toolbar icon, and the content
+  script's rule (it looks up only while set up **and** switched on; switching off closes an open popup).
+- **`addon/messages.json`** `pageSettings`: the background's message gains `enabled` (boolean). A message without it
+  reads as on (an older background); a non-boolean `enabled` is invalid. New valid and invalid cases.
+- No route, no stored server data, no migration.
+
+## #230 — character origins on entries (contract 75)
+
+- **New pack type `origins`** (format `origins-jsonl`, registry `origin_packs`, one language, uploadable, no data
+  package): `packages/pack-types.json` gains its row (last, so no type moved). Migration 069.
+- **New route** `GET /api/entries/{id}/origin` (signed in, no tokens): `{"origin": null}` or the origin of a
+  one-character entry — the headword's record, else a variant's (`char` names it), the entry language's packs first;
+  components with the `entryId` of their character entry; `source {packId, name, language, license, section}`.
+  New fixture `origins/answer.json` (rule `origins/answer`): answers, the lenient decode, and the Wiktionary section of
+  a pack language (`zh` Chinese, `ja` Japanese, `ko` Korean, `vi` Vietnamese, else Translingual).
+- **New route** `GET /api/origin-packs` (public, no tokens): the installed packs with their notice (Sources page).
+- Not kept by the service worker (offline: no origin shown). No user data.
+
+## #324 — the shared upload intake (contract 74)
+
+- **New contract folder `uploads/`** with the fixture `uploads/intake.json` (rule `uploads/intake`): one intake for
+  every upload route (`POST /api/admin/packs`, `/api/admin/dictionaries`, `/api/library/upload`,
+  `/api/library/import`, `/api/account/avatar`, `/api/journal/photos`, `/api/account/restore`): the caps enforced
+  while reading, the content types sniffed from the first 512 bytes (never the name or the client's `Content-Type`),
+  the form fields (at most 16 parts, 8 KiB each), the deadlines (60 s without a byte; 2, 5 or 30 minutes in total),
+  and the archive rules every zip passes (entries, sizes, a 200:1 ratio, overlapping members, unsafe names,
+  duplicates ignoring case and file/folder clashes, links and special files, encryption, methods).
+- **New error code** `upload_timeout` (408, `auth/errors.json`).
+- **Changed answers**: a file whose first bytes are not a type the route accepts is refused before the rest is read,
+  so it gets the route's type code instead of its size code (a 21 MiB text sent as an epub is 422
+  `epub_unreadable`, not 413); `POST /api/account/restore` answers a body that is not a zip at once with 422
+  `backup_invalid` (it was a token whose stage then turned invalid); the text import refuses a name and a content
+  that disagree (a `.epub` that is not a zip, a zip named `.txt`, a PDF, a pasted zip) with 415
+  `import_unsupported`; zips that break an archive rule are `pack_invalid`, `epub_unreadable`, `backup_invalid` or
+  `backup_too_large` with `archive refused (<reason>)` in the message.
+- Book titles and authors never keep bidi marks, overrides or isolates, and a file name is display metadata only.
+## #310 — storage overview (contract 73)
+
+- **New folder `storage/`** (README, fixture `storage.json`): the twelve categories of the data directory, the
+  database's table groups (`userData`, `packContent`, `searchIndex`, `server`, `free`, `other`), what a user's and a
+  pack's numbers hold (database shares are estimates by row share), the largest items (category, owner and size only),
+  orphans, the scan's phases and the 10-minute freshness.
+- **New routes** (administrators; anonymous 401, non-admin 403; never a token; never cached offline):
+  `GET /api/admin/storage`, `POST /api/admin/storage/refresh`, `GET /api/admin/storage/users?offset=&limit=`,
+  `DELETE /api/admin/storage/users/{id}/ai-audio` (audited `ai_audio_cleared`), `POST
+  /api/admin/storage/backups/prune` (audited `safety_exports_pruned`: every safety export but each user's newest).
+- The audit detail vocabulary gains `bytes`.
+- Nothing stored: the report is kept in the server's memory.
+
+## #150 — vertical text (contract 72)
+
+- **New fixture `reader/vertical.json`** (rule `reader/vertical`): when an epub declares Japanese vertical text (spine
+  `page-progression-direction="rtl"`, or `writing-mode: vertical-rl` on a chapter's root), which direction a book is
+  shown in, the upright (縦中横) digit runs, and the parse of the per-book choice.
+- **Chapters** (`GET /api/library/books/{id}/chapters/{n}`) may carry `vertical: true` (every chapter of a declaring
+  epub); a missing key is false.
+- **Workspace settings**: the `reader` object gains `writingModes` (`{ "<bookId>": "horizontal" | "vertical" }`,
+  at most 500, written one key at a time by merge patch).
+
+## #202 — Wiktionary converter and the character-origin record (contract 71)
+
+- **New contract folder `origins/`** with the fixtures `origins.json` (rule `origins/record`: one line of an origins
+  pack's `origins.jsonl` — `char`, `kind` of eight, optional `components [{char, role, gloss?}]`, `text`; limits;
+  the Wiktionary page link a client shows with every origin) and `convert.json` (rule `origins/convert`: how
+  `server/tools/wiktionary` turns a kaikki.org extract line into a record).
+- **Pack type `origins`, format `origins-jsonl`** are named by the contract; #230 registers them. The generated pack
+  `han-origins-wiktionary` is absent until the owner pins the kaikki.org Chinese extract and runs the tool.
+- The tool also converts any pinned extract to a dictionary pack in the existing `json` format (not bundled).
+- No route, no stored data, no client behaviour yet: Go `internal/origins` reads and writes the record, web
+  `lib/origins/origin.ts` decodes it.
+
+## #308 — search own content (contract 70)
+
+- Renumbered on merge: built as 68; #70 took 68 and #307 69.
+- **New contract folder `search/`** with the fixtures `search/passages.json` (rule `search/passages`: the query rule,
+  the term rule, the snippet, highlights, hits and place of a piece, the limits) and `search/results.json` (rule
+  `search/results`: answers, the links a client makes of them, a snippet cut at its highlights).
+- **New route** `GET /api/search/own?workspace=&q=&source=&limit=&offset=`: the caller's own journal entries, books,
+  notes and own sentences matching the query and its dictionary expansion (kana, pinyin, inflected Japanese);
+  signed-in users, never a token; 404 `workspace_not_found`, 400 `bad_request`. Never cached.
+- **Deletion preview**: the field `searchIndex` (the indexed pieces of the account).
+- Stored data: migration 065 (`search_docs`, the FTS5 table `search_fts`, the queue `search_dirty`, triggers on
+  `journal_entries`, `library_books`, `keyed_rows` and `sentences`); derived, never in a personal export, deleted with
+  the account and the workspace.
+
+## #307 — translation exercises (contract 69)
+
+- **New folder `translation/`** (README, fixture `translation.json`, rule `translation/translation`): prompt keys
+  (`tatoeba:<id>`, `course:<pack>:<unit>:<line>`, `ai:d<16 hex>`), what an answer accepts (one line, 1 to 500 code
+  points), how the server stores the model's translations (one line, at most 400 code points, mostly in the studied
+  language's script, at most 3) and AI prompts (at most 5 of 200), the grade of an exercise (1 with a mistake, else
+  3), its drill event, the translation drill's candidates and a client's lenient read of an exercise.
+- **New routes** under `/api/translation/` (signed-in users, `?workspace=`, never a token, never cached offline):
+  `GET prompts?source=tatoeba|course`, `GET`/`POST prompts/ai`, `GET`/`POST exercises`, `GET`/`DELETE
+  exercises/{id}`, and the follow-up routes of #298 on `exercises/{id}` (`GET followups`, `POST followups/ask`, `PUT
+  followups/marks`).
+- **`drills/drills.json`**: `translation` joins the `registry` (Go `drills.IDs`, web `DRILL_IDS`);
+  **`events/activity.json`**: the `drill.translation` count rule (feature `practice`).
+- **`journal/followups.json`**: the source `exercise` (a whole-review thread is allowed), an `ask` and a `reads` case.
+- `FollowUpRequest` sends an exercise's prompt; nothing else of the learner leaves the server.
+- **Deletion preview**: the field `translationExercises` (`auth/admin-users.json`).
+- Stored data: migration 067 `translation_exercises`, `translation_prompt_drafts`, and `journal_followups` accepts
+  the source `exercise`. A personal backup carries `journal:exercise:<id>` and `journal:followups:exercise:<id>`;
+  drafts are never backed up. Deleted with the workspace and the account.
+
+## #70 — handwriting lookup (contract 68)
+
+- **New contract folder `handwriting/`** with the fixtures `shapes.json` (rule `handwriting/shapes`: a character's
+  medians as a shape string, 6 points per stroke, 64 steps, base64url), `route.json` (rule `handwriting/route`: which
+  characters and shapes a language gets) and `match.json` (rule `handwriting/match`: the order-free matcher's
+  constants and drawn cases).
+- **New route** `GET /api/stroke-shapes?language=` (public, no tokens): the shapes of every character of the
+  installed strokes packs that list the language, the shape `GET /hanzi/` would serve for it; gzip, weak ETag,
+  revalidated each visit; not cached by the service worker.
+- Web: `/search/draw` (draw a character to find it) and the dictation card's **Write** button.
+
+## #301 — AI voices (contract 67)
+
+- **New contract folder `audio/`** with the fixture `audio/ai-voice.json` (rule `audio/ai-voice`): the voice order of a
+  play (a recording, then an AI voice when switched on, online and not cooling down, then the device voice), the cache
+  key of a generated clip (sha256 over a prefix, language, provider, model, voice, speed and the NFC-trimmed text), the
+  limits (200 MB per user, 300 code points, 8 MiB per clip, 200 speech calls an hour, 60 s cool-down), the
+  least-recently-used eviction and the workspace setting `aiVoice {enabled, provider, model, voice, speed}`.
+- **New routes** `POST /api/ai/speech` (the audio of a text: cached or made with the caller's key), `GET
+  /api/ai/speech` (`{bytes, clips, capBytes}`), `DELETE /api/ai/speech` (204); signed-in users, never a token.
+- **`GET /api/ai/providers`**: a provider may carry `speech {defaultModel, models, defaultVoice, voices}` (OpenAI and
+  Google Gemini).
+- **New error code** `no_speech` (409, `auth/errors.json`).
+- **Deletion preview**: the field `aiAudio` (the clips of the account).
+- **`settings/workspace-settings.json`**: the key `aiVoice` and a merge case (one member at a time).
+- Stored data: migration 064 `ai_speech_clips` (no text), files under `<data>/ai-speech/<user>/`; never in a personal
+  export or a server backup, deleted with the account.
+
+## #141 — card export as CSV and Anki (contract 66)
+
+- **New folder `export/`** (README, fixture `cards.json`, rule `export/cards`): `POST /api/export/cards` (a session;
+  the caller's own live cards of one of the caller's workspaces, 1 to 50,000, body at most 8 MiB, 10 at once then 30
+  per hour) issues a 60 s single-use ticket; `GET /api/export/cards/{ticket}` streams a CSV (one row per card of every
+  kind, the 21 `columns`) or an Anki `.apkg` (collection schema 11: vocab and reverse of one entry as one note with
+  two templates, cloze cards as cloze notes, the other kinds CSV only, counted as `csvOnly`). With `scheduling` the
+  client sends each reviewed card's schedule (the server has no FSRS) and the package carries the revlog of the
+  counted reviews.
+- **Licensing rule**: meanings only from dictionaries that are not local (never a Yomitan file's senses or the
+  readings of a headword it made); every row and note names its sources; no media.
+- **New error codes** (`auth/errors.json`): `export_no_cards`, `export_no_anki_cards`, `export_too_large` (422);
+  `export_running` also covers a running card export.
+
+## #69 — import your own text (contract 65)
+
+- **New route `POST /api/library/import`** (`library/README.md` "Importing your own text"; never with an access token):
+  paste, a text, epub or subtitle file (SRT, VTT, ASS/SSA) or a web page fetched through the network guard, previewed
+  (`preview=1`: title, languages, format, encoding, chapters) or stored as a library book (`source` `paste`, `file`,
+  `subtitles`, `upload`, `web`; `sourceUrl` for a page).
+- **New fixture `library/import.json`** (rule `library-import`): limits, extensions, sources, chapter headings and
+  cuts, subtitles, the language rule, encoding detection, titles, the route's error codes.
+- **New error codes** (`auth/errors.json`): `import_unsupported` (415), `import_encoding` (422), `import_empty` (422),
+  `url_blocked` (422), `fetch_failed` (502); `import_busy` also covers a page fetch.
+- **New setting** `QINQIN_IMPORT_ALLOW_PRIVATE` (server environment): page fetches from private addresses.
+
+## #232 — read aloud in the reader (contract 64)
+
+- **New fixture `reader/read-aloud.json`** (rule `reader/read-aloud`; reader README "Read aloud"): the utterances of a
+  paragraph (the saved-sentence rule, trimmed, unspeakable pieces dropped, 300 code points at most, cut at a pause
+  mark), the range read (the paragraph in view to the chapter's end, or a selection clipped), the shadowing turn
+  (`clamp(round(1.5 × spoken ms), 1000, 60000)`) and the workspace setting `readAloud {rate, shadowing}`.
+- **`settings/workspace-settings.json`**: the key `readAloud` and a merge case (one member at a time).
+- **`shortcuts/shortcuts.json`**: four reader shortcuts `reader.aloud` (P), `reader.aloud.stop` (S),
+  `reader.aloud.previous` (`,`), `reader.aloud.next` (`.`), and two remap cases.
+- No route, no stored row: the setting travels in the workspace settings.
+
+## #229 — dictation cards (contract 63)
+
+- **New card kind `dictation`** (`cards/README.md` "Dictation"; last in kind order, opt-in per deck after `reverse`,
+  `cloze` and `listening`): the front plays the word and shows its meaning, the learner types it; EXP 10, never
+  mastery; buries and is buried as an opt-in kind. `study/rows.json`, `card-ids.json`, `burying.json`,
+  `deck-session.json`, `languages/profiles.json` (every language's `cardKinds`), `study/setup.json` (`unchecked`),
+  `scheduler/xp.json`, `decks/char-mastery.json`, `backup/study-rows.json`.
+- **`POST /api/study/eligibility`** answers `dictation` for a `word` entry with a gloss (`eligibility.json`).
+- **New fixture `cards/dictation.json`** (rule `cards/dictation`): normalising a typed answer, the verdict (right,
+  reading, wrong, empty) and its grade, the character marks, replays as hints (3 free by default), the card result,
+  the `dictation` setting, the hint entry of a kana word, the slow rates (0.75).
+- **`hints.json`**: `dictation` defaults (reading `hint`, picture `never`, romanisation `hint`); `written` is not
+  applicable on dictation (it is the answer).
+- **Workspace setting `dictation`** `{slow, freeReplays}` (`settings/README.md`, `workspace-settings.json` `keys`).
+- **`shortcuts/`**: `study.play` is a `field: "alt"` shortcut (Alt+P replays from a text field).
+
+## #76 — focus sessions from weak characters and leeches (contract 62)
+
+- **New fixture `study/focus.json`** (rule `study/focus`; study README "Focus sessions"): the weak characters (the
+  map's strength below 80, weakest first, tie by code point) and what a focus session plans: reviewed, not suspended,
+  not buried cards of the chosen card types from every deck; for `weak` the weakest card of each word that contains a
+  weak character (one card per word), for `leeches` the leeches (#66), weakest first; the first `size` (10, 20, 50,
+  100; leeches also all), shuffled with the session seed. The answers are ordinary `review` events. No route, row or
+  event change: the server stores nothing new.
+
+## #135 — listening cards; unknown card kinds are skipped, never refused (contract 61)
+
+- **New card kind `listening`** (`cards/README.md` "Listening"; last in kind order, opt-in per deck after `reverse` and
+  `cloze`): the front plays the word, the learner recalls its meaning, self-graded; EXP 10, never mastery; buries and
+  is buried as an opt-in kind. `study/rows.json`, `card-ids.json`, `burying.json`, `deck-session.json`,
+  `languages/profiles.json` (every language's `cardKinds`), `study/setup.json` (`unchecked`), `scheduler/xp.json`,
+  `decks/char-mastery.json`, `backup/study-rows.json`.
+- **`POST /api/study/eligibility`** answers `listening` for a `word` entry with a gloss (`eligibility.json`).
+- **New hint kind `written`** (`hints.json`): the written form, a hint only on listening cards (default `hint`; reading
+  `hint`, picture `never` there); stored in the workspace setting `hints` like reading and picture.
+- **New route `GET /api/entries/{id}/homophones`** and fixture `cards/listening.json` (rule `cards/listening`): the
+  words that sound the same (sound keys), what the device voice says and what the front can play.
+- **Foreign kinds** (`cards/README.md` "Unknown card kinds"): a kind token (`^[a-z][a-z0-9-]{0,31}$`) that is not a
+  known kind. The server stores, pulls, backs up and restores such a card verbatim instead of refusing the push (400)
+  or failing the export; `skipKinds` and `cardTypes` may hold foreign kinds after the known ones.
+- **`study/rows.json`**: the "unknown kind" case is now valid (`foreign: true`); new cases for kind tokens, foreign
+  kinds in `skipKinds` and `cardTypes`, and known kinds outside a list's kinds.
+- **`sync/unreadable-rows.json`**: a card of a foreign kind is protected but not counted (`expect.foreign`); a vocab
+  card and deck settings naming a foreign kind are readable and write it back unchanged (`expect.kept`).
+- **`backup/study-rows.json`**: the codec carries foreign kinds (the `bogus` skip kind is now kept; a kind that is
+  not a kind token stays `unreadable`).
+
+## #66 — leeches: the per-user policy, the leech mark, the Leeches filter (contract 60)
+
+- **New fixture `study/leeches.json`** (rule `study/leeches`; study README "Leeches"): the learner's policy in the
+  user-global keyed row `leech-policy` `{"version": 1, "threshold": 2-99, "action": "tag" | "suspend" | "off"}` (no row
+  or a bad one: 8 and `tag`; an unknown action reads as `tag`; unknown members kept on write); the client member
+  `extra.leech = {at, lapses}` of a card row (the rule acted at that many lapses; never shown); when the rule acts (at
+  the threshold without a mark or with a mark older than the card's reset, then every `ceil(threshold / 2)` further
+  lapses); what acting writes (the tag `leech`, the mark, with `suspend` a suspension of reason `leech` unless already
+  suspended); what counts as a leech (tagged `leech` or suspended for `leech`). Lapses are `card-browser.json`'s:
+  practice answers (#303) never count. The server stores the member and the row verbatim (no route change).
+- **`study/card-browser.json`**: the filter query gains `leech=1` (the Leeches filter), written after `lapses`; every
+  parsed query has `leech` (false without it).
+- **`study/canonical.json`**: merged duplicates take the leech mark with more lapses (equal: the later one).
+- **`keyed/families.json`**: new user-global family `leech-policy`.
+
+## #162 — multiple daily goals per workspace (contract 59)
+
+- **`goals:workspace` gains the member `others`** (`goals/README.md` "Other goals"): up to 5 goals per workspace on
+  a day, the primary goal (`history`, unchanged) plus goal slots `{id, history}` with the same history rules. The
+  row stays `version: 1`: a client that knows only the primary keeps showing it, its streak and flowers, and
+  writes `others` back verbatim (unknown top-level keys were always kept). Nothing is migrated.
+- **New fixture `goals/goal-others.json`** (rule `goals/goal-others`): reading the slots (unreadable ones kept in
+  place), the goals of a day, and the edits `add`, `set`, `remove` (removing the primary promotes the first other
+  goal) and `makePrimary` (a swap from today), with the refusals `full`, `duplicate` and `unknown`; 100 entries
+  per slot, 20 slots.
+- The primary goal alone drives the ring, the goal streak, the heatmap flower and the weekly summary's goal line
+  (owner, option C); other goals have no streak. Stats → Week adds one line per other goal.
+- No route, no server code: the row is a keyed row and travels through sync, backup, restore and account delete
+  verbatim (pinned by `server/internal/backup/goals_test.go`).
+
+## #305 — card browser: tags, reset, the filter query, saved filters (contract 58)
+
+- **New fixture `study/card-browser.json`** (rule `study/card-browser`; study README "Card browser"): card tags as the
+  client member `extra.tags` (one word each, 1–40 characters, case-insensitive, at most 20); the reset mark
+  `extra.reset = {at}` (the card's reviews up to `at` stop counting for it: new again; EXP, streaks and the heatmap
+  keep them); lapses (Again after a card's first review; #66 counts the same); the filter query of the browser's
+  address and of saved filters (parameters, canonical form, matching, sorting); the saved filters row. The server
+  stores both members verbatim (no typed member, no route change for them).
+- **`study/canonical.json`**: merged duplicates take the union of the tags and the latest reset.
+- **`keyed/families.json`**: new workspace family `card-filters` (saved card filters).
+- **`POST /api/entries/bases`** (`decks/README.md`): optional `"with": ["glosses", "levels"]` adds `glosses` and
+  `levels` to every row; without it nothing changes, unknown names are ignored.
+
+## #303 — review ahead and cram: practice events (contract 57)
+
+- **New event type `practice`** (`events/README.md`, Event types and Payloads): an answer in a review-ahead or cram
+  session, `{cardId, mode, grade, session: "ahead" | "cram", meta?, replaces?}`. No scheduler reads it; a client
+  that knows only `review` ignores it (its parser reads `type: "review"` only). "Count these as real reviews" (off by
+  default) writes ordinary `review` events instead.
+- **New fixture `study/practice.json`** (rule `study/practice`; `study/README.md` "Practice sessions"): parsing and
+  writing a practice answer, reviews and practice answers read apart, what review ahead and cram plan (suspended
+  cards never), EXP (5 + the grade bonus per answer, no daily bonus of its own) and the streak.
+- **`events/activity.json`**: a new core rule `practice` (count, feature `flashcards`): `GET /api/stats/activity`
+  lists one more source and scores practice answers in cells of their own; replaced practice answers count nothing.
+- **`events/review-replace.json`**: a link needs both events to be of the same type (two new cases); `practice`
+  answers follow the rule among themselves.
+- **`backup/remap.json`**: a `practice` event's `cardId` follows its card on restore like a review's.
+
+## #304 — review forecast (contract 56)
+
+- **New fixture `stats/forecast.json`** (rule `stats/forecast`; `stats/README.md` "The review forecast"): the reviews
+  due on each learner day of the next 7, 30 or 90 days by word state (learning, young, mature), plus the new cards
+  the daily limits admit day by day. A card counts on the learner day of its due instant (before today: today, and
+  overdue; buried today: tomorrow), vacation dates hold nothing (their cards move to the next date), suspended cards
+  are left out, new cards follow `admit()` of `scheduler/daily-limits` from what earlier days left. Derived, never
+  stored; in-app only (no route, no server code).
+- **Widget id `review-forecast`** (Stats, requires flashcards) joins the web registry list in
+  `settings/core-rows.json`; it is not in the default Home layout.
+
+## #306 — Keyboard shortcuts: the registry, the keyed row `shortcuts` (contract 55)
+
+- **New folder `shortcuts/`** (`shortcuts.json`; web `lib/shortcuts/*.contract.test.ts`): the registry of every
+  keyboard shortcut (id, scope, default keys, fixed widget conventions, the hint's Alt-in-a-text-field rule), the
+  scopes active together, the written form of a key and how a key press becomes it (Shift exact for letters only,
+  Alt by the physical key, no Ctrl or Meta, IME compositions never), the reserved keys, matching, and the learner's
+  own keys: the user-global keyed row `shortcuts` `{"version": 1, "keys": {"<id>": "<key>"}}`, how it resolves (the
+  learner's key wins over another shortcut's default) and when a remap is refused (`unknown`, `fixed`, `invalid`,
+  `reserved`, `clash` naming the other shortcut).
+- **Suspend (#302, contract 54) is a shortcut:** `study.suspend`, scope `study`, default `S`, remappable.
+- **`keyed/families.json`:** the family `shortcuts` (user-global). No new route: the row syncs, backs up, restores
+  and goes with the account like every keyed row.
+
+## #302 — suspended cards (contract 54)
+
+- **New fixture `study/suspend.json`** (rule `study/suspend`; README "Suspended cards"): a card is suspended by the
+  client member `extra.suspended = {at, reason}` of its typed row (`reason` `manual` or `leech`, #66; other strings
+  kept). How it is read, how a card write keeps or drops it, what every planner leaves out (never due, never new,
+  never a companion source, no level item), and resuming from the kept review history. The server stores it
+  verbatim (no typed member, no route change); an older client keeps it on its card writes.
+- **`study/rows.json`** and **`backup/study-rows.json`**: a card with `extra.suspended` (decoded strictly, carried
+  through push, pull, backup and restore).
+- **`study/canonical.json`**: a merged card is suspended when the survivor or a duplicate is.
+- **`decks/deck-stats.json`**: deck numbers gain `suspended` (the scope's suspended cards); due, new and retention
+  leave suspended cards out.
+
 ## #58 — Browser add-on: token scope, CORS for the add-on's origins, routes and frame messages (contract 53)
 
 - **New folder `addon/`**: the add-on signs in with a `write` personal access token without a workspace limit and

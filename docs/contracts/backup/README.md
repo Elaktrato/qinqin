@@ -8,11 +8,22 @@ implementation runs.
 
 ## Entries (Store or Deflate only, no encryption)
 
+The manifest's `sha256` per file is an integrity check, not authenticity: it is not keyed, so anyone who edits an
+archive (its own user included) can write matching sums. That is accepted, and no MAC is added, because a restore
+never trusts an archive: every entry is checked as untrusted input (names, caps, types and ranges, book files as
+chapter lists, the profile picture re-encoded), and what it writes then goes through the same rules as the routes
+(group permissions and the books quota, see [Restore rules in short](#restore-rules-in-short)). An edited archive can restore only
+what its user could have made through the app (#330 review).
+
 ```
 manifest.json            written LAST: format, formatVersion (2), appVersion, schemaVersion, createdAt,
                          user {id, username}, counts, files [{name, bytes, sha256}]
 account.json             {username, timeZones [{zone, from, createdAt}], features [{id, enabled}],
-                         interfaceLanguage?}  optional (#73): '' or a language tag (i18n/language-tags.json)
+                         interfaceLanguage?, ownThemes?, groups?, blocks?, warnings?}  interfaceLanguage optional (#73): '' or a language tag
+                         (i18n/language-tags.json); ownThemes optional (#311): your themes, each in the theme file's form;
+                         groups optional (#313): [{name, role member|groupAdmin, status active|pending, joinedAt|null}], for information only;
+                         blocks optional (#329): [{username, blockedAt}]; warnings optional (#329): [{source server|group,
+                         group name|null, reason, message, createdAt, seenAt|null}], both for information only
 account/avatar.jpg       optional (#189): the profile picture, its 256 px JPEG (manifest count `avatar`, 0 or 1)
 refs/entries.json        [{id, language, kind, extKey, written}]   entries any exported row refers to (cards, notes, edits, events)
 refs/dictionaries.json   [{id, packId}]                              dictionaries named by hiddenDictionaries
@@ -53,16 +64,17 @@ row). A typed-family row the codec cannot read, or one without a workspace, is d
 (`library_deletions`, sync bookkeeping that is never exported); every client pulls in full after a
 restore.
 
-### Journal documents (#199, #185, #298)
+### Journal documents (#199, #185, #298, #307)
 
-The journal's entries, reviews, topic ideas, settings, conversations and follow-up questions are typed storage
-(`journal/README.md`).
+The journal's entries, reviews, topic ideas, settings, conversations and follow-up questions, and the translation
+exercises (`translation/README.md`), are typed storage (`journal/README.md`).
 The archive carries each as a workspace row of the `rows` family in its keyed form: `journal:entry:<id>` (the entry
 as the routes answer it), `journal:review:<entryId>`, `journal:suggestions`, `journal:settings`,
 `journal:conversation:<id>` (the conversation with its messages, as `GET` answers it),
-`journal:followups:entry:<entryId>` and `journal:followups:conversation:<id>` (the follow-ups document, as `GET`
+`journal:exercise:<id>` (a translation exercise, as `GET` answers it), `journal:followups:entry:<entryId>`,
+`journal:followups:conversation:<id>` and `journal:followups:exercise:<id>` (the follow-ups document, as `GET`
 answers it), version 1, `updatedAt` the document's stamp, counted under `rows`; per workspace the entries come
-before their reviews, and the reviews and conversations before their follow-ups (a document of an earlier review
+before their reviews, and the reviews, conversations and exercises before their follow-ups (a document of an earlier review
 is not exported). A follow-ups document is restored only when it keeps the live rules against the restored review
 or conversation (`journal/README.md#follow-up-questions`). A restore remaps the workspace and writes each into its table through the store's own validation;
 one that does not decode, that the store refuses, or a review whose entry the archive did not restore first is
@@ -90,7 +102,9 @@ the topic ideas, the export's). A journal row without a workspace is dropped by 
 ### The keyed-row codec (`study-rows.json`)
 
 `FromLegacy(key, data)` reads a keyed row exactly as the v0.3.0 web parsers did (key/payload agreement,
-`deckIds` cleaned to unique strings, `skipKinds`/`cardTypes` to known kinds in kind order, limits only at
+`deckIds` cleaned to unique strings, `skipKinds`/`cardTypes` to known kinds in kind order followed by the foreign kind
+tokens once each as given (contract 61: a card of a foreign kind is carried verbatim too, `cards/README.md`
+"Unknown card kinds"; a kind that is not a kind token is still `unreadable`), limits only at
 `version: 1`, members beyond a source or order variant dropped). A row the v0.3.0 parsers ignored is
 `unreadable` (and so is a card whose `entryId` is not an integer in `1..2^53-1`; a `sentenceId` that is not
 one stays in `extra`, since the v0.3.0 web read such a card). `ToLegacy` writes the keyed object back; deck
@@ -114,6 +128,19 @@ key is absent or null (older archives), and ignores an invalid tag without faili
 refused restore). A server from before #73 decodes `account.json` strictly and refuses such an archive as malformed: restoring
 into an older server is not supported.
 
+`account.json` `ownThemes` (#311, `themes/README.md` "Your themes") is written when the user has themes (left out
+when none). A restore **replaces** the user's themes with the archive's (none when the key is absent), each validated
+as `PUT /api/themes/own/{id}` does (the theme-file rules, the `own-` id, no failing text check); a theme that fails, an
+id given twice or one past the 32 is dropped (counted in `droppedRows`), never a refused restore.
+
+`account.json` `groups` (#313) lists the user's group memberships and requests at export time by the group's name
+(never this server's id), for information only: a restore never reads it, so it never adds or removes a membership
+(memberships are given by the groups' admins). Absent when the user is in no group.
+
+`account.json` `blocks` and `warnings` (#329, `../safety/README.md`) list the people the user blocked (by username,
+never this server's id) and the moderators' warnings to the user, for information only: a restore never reads them
+(another server's ids are other people; a warning is this server's moderation record). Absent when empty.
+
 ### Profile picture (#189)
 
 `account/avatar.jpg` is the 256 px square the server serves (`auth/avatar.json`); the manifest counts it as
@@ -131,13 +158,22 @@ drafts, tombstoned (deleted) keyed rows and typed study rows, own sentences, the
 dictionary and pack content, data packages (`<data>/packages`: shared data, rebuilt by the server, never user
 data). A restore never changes who can sign in.
 
+Rows kept on a restore that name a workspace (workspace-limited access tokens, journal shares, shared decks,
+challenge targets, reminder facts, and the reactions to the user's milestones, whose item id names the workspace)
+follow the workspace to its new id. A row of a workspace the archive does not hold is handled as a workspace delete
+handles it: the token (audited), the journal share and the challenge target go, a shared deck stays
+(`restore_community_test.go`; `TestEveryKeptWorkspaceTableIsRemapped` holds every kept table with a `workspace_id` to it).
+
 ## Caps (checked on the bytes read, declared sizes ignored)
 
 Upload 128 MiB (a server never PRODUCES an archive above its own upload cap, 2 GiB expanded or 64 MiB per book:
 the export is refused with `backup_too_large_to_restore`); manifest 1 MiB; one JSONL line 1 MiB; a JSON array file or book file 64 MiB; all
 entries together 2 GiB; at most 10 000 entries; a row value 256 KiB; names exactly as above, no
 duplicates; book files only for ids listed in `library/books.json`. Entry names are never joined into
-a path: only integer book ids build file names.
+a path: only integer book ids build file names. A book file is read as a list of chapters (`[{"title",
+"paragraphs": [[{"text", "ruby"}]], "vertical"}]`, every field of its type) within an EPUB import's limits: 32 MiB
+of text, 2,000,000 runs, 500,000 paragraphs, 2000 chapters; anything else makes the stage invalid (#330 review
+uploads-2).
 
 ## Remapping on restore
 
@@ -192,7 +228,9 @@ ids) is restored unchanged. Cases: the `lookups:` rows of `remap.json`; the samp
 At most 2,000,000 events (`backup_too_many_events`), one restore applied at a time server-wide
 (`restore_busy`, Retry-After 30), event `ts` normalised to UTC whole seconds like a normal push, a card
 id collision after remapping makes the stage invalid (never fails at apply), safety exports: newest three
-or one week.
+or one week. The archive's books go through the user's `books` storage quota (`storage/README.md`) as an upload
+does, counted by the book files' sizes, with the user's current books not counted (the restore replaces them):
+over it, the apply ends with the stage error **`quota_exceeded`** and nothing changes (#330 review uploads-2).
 
 ## Restore rules in short
 
@@ -202,6 +240,14 @@ transaction that deletes the user's rows through the same registry as account de
 by the schema guard test) and inserts the archive's. Account identity and security tables are never
 touched; only the user's OTHER sessions are revoked. Books are staged beside the target and moved after
 the commit. Restore replaces; there is no merging import.
+
+**Group permissions** (#319, #330 review authz-1): a restore applies the user's permissions as the routes do, never
+refusing the restore for them. Without `changeLanguage` the account's interface language stays as it is and each
+restored workspace loses `settings.interfaceLanguage`; without `changeTheme` the current own themes stay (the
+archive's are left out) and the archive's `appearance` row is left out when it would change the theme choice (the
+current row stays); without `uploadTexts` the archive's books, bookmarks and highlights are left out. The finished
+restore's `result.skipped` lists what was kept or left out: `interfaceLanguage`, `ownThemes`, `themeChoice`,
+`books` (an empty list when nothing was).
 
 ## Server backup (not a user archive)
 

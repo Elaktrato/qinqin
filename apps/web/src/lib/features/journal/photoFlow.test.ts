@@ -10,10 +10,13 @@ import {
 	photoReducer,
 	photoToDelete,
 	scaledSize,
+	transcribeErrorView,
+	verticalChoice,
 	type PhotoEvent,
 	type PhotoState
 } from './photoFlow';
 import type { AiErrorView } from './aiErrors';
+import { ApiError } from '$lib/api/client';
 
 const view: AiErrorView = { text: 'x', settingsLink: false, offlineInstead: true, poll: false };
 const MIB = 1024 * 1024;
@@ -188,5 +191,36 @@ describe('offlineButtonLabel', () => {
 		expect(offlineButtonLabel({ failedEngine: 'offline', offlineInstead: true })).toBe('Read offline');
 		expect(offlineButtonLabel({ failedEngine: null, offlineInstead: false })).toBe('Read offline');
 		expect(offlineButtonLabel({ failedEngine: 'ai', offlineInstead: false })).toBe('Read offline');
+	});
+});
+
+describe('verticalChoice (#152)', () => {
+	const ready = { available: true, languageReady: true, verticalReady: true };
+	it('is offered in a Japanese workspace only', () => {
+		expect(verticalChoice('ja', ready)).toEqual({ shown: true, disabled: false, note: expect.stringContaining('top to bottom') });
+		expect(verticalChoice('zh', ready).shown).toBe(false);
+		expect(verticalChoice('en', ready).shown).toBe(false);
+	});
+	it('is hidden while the capabilities load or without offline reading', () => {
+		expect(verticalChoice('ja', null).shown).toBe(false);
+		expect(verticalChoice('ja', { available: false, languageReady: false, verticalReady: false }).shown).toBe(false);
+	});
+	it('is disabled with the fallback when the server has no vertical model', () => {
+		const missing = verticalChoice('ja', { available: true, languageReady: true, verticalReady: false });
+		expect(missing).toEqual({ shown: true, disabled: true, note: expect.stringContaining('no model for vertical Japanese') });
+		// An older server without the field reads as no model.
+		expect(verticalChoice('ja', { available: true, languageReady: true }).disabled).toBe(true);
+	});
+});
+
+describe('transcribeErrorView (#152)', () => {
+	const missing = () =>
+		new ApiError(409, JSON.stringify({ error: 'ocr_language_missing', message: 'x' }));
+	it('names the vertical model when a vertical read finds none', () => {
+		expect(transcribeErrorView(missing(), true).text).toMatch(/no model for vertical Japanese/);
+	});
+	it('keeps the usual text otherwise', () => {
+		expect(transcribeErrorView(missing(), false).text).toBe('Offline reading has no model for this language.');
+		expect(transcribeErrorView(new TypeError('offline'), true).text).not.toMatch(/vertical/);
 	});
 });

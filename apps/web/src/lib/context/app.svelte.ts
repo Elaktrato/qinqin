@@ -12,7 +12,9 @@ import { createNavLayoutStore, type NavLayoutStore } from '../frame/navLayoutSto
 import { PageFrame } from '../frame/pageFrame.svelte';
 import { InstallPrompt } from '../pwa/installPrompt.svelte';
 import { createThemeStore, type ThemeStore } from '../theme/store.svelte';
+import { ShortcutStore } from '../shortcuts/store.svelte';
 import { Connectivity } from '../pwa/offlineState.svelte';
+import { MaintenanceState } from '../maintenance/state.svelte';
 import { createWorkerRegistration, type WorkerRegistration } from '../pwa/register.svelte';
 import { Auth, type AuthState } from '$lib/auth/auth.svelte';
 import type { AppDeps } from './deps';
@@ -23,12 +25,16 @@ export class AppContext {
 	readonly auth: Auth;
 	/** Online or not, saved copies, the queued and prepared counts (the offline banner). */
 	readonly offline: Connectivity;
+	/** The server's maintenance mode (#340): the banner, and what ends it. */
+	readonly maintenance: MaintenanceState;
 	/** The deferred browser install prompt. */
 	readonly install = new InstallPrompt();
 	/** The service worker's registration and its waiting update. */
 	readonly worker: WorkerRegistration;
 	/** The installed themes, the person's appearance row and the device's light/dark switch. */
 	readonly theme: ThemeStore;
+	/** The learner's keyboard shortcuts (#306): their keys, the screen's scopes, the `?` overlay. */
+	readonly shortcuts = new ShortcutStore();
 	/** The person's phone navigation (bottom bar or side menu). */
 	readonly navLayout: NavLayoutStore;
 	/** The faces of the installed font packs. */
@@ -44,6 +50,16 @@ export class AppContext {
 	constructor(deps: AppDeps) {
 		this.deps = deps;
 		this.offline = new Connectivity({ now: deps.now, timers: deps.timers, browserOnline: deps.online });
+		// When maintenance ends, what waited (reviews, lookups) is sent now
+		// instead of at the next back-off step.
+		this.maintenance = new MaintenanceState({
+			api: deps.api,
+			timers: deps.timers,
+			onEnd: () => {
+				void this.#session?.outbox.flush();
+				void this.#session?.lookups.recorder.flush();
+			}
+		});
 		this.worker = createWorkerRegistration(
 			deps.worker ?? { isSecureContext: false, serviceWorker: undefined, reload: () => undefined, setInterval: () => 0 }
 		);
@@ -72,11 +88,13 @@ export class AppContext {
 			restricted: () => this.auth.restricted(),
 			workspaceGone: () => void this.#session?.recovery.recover(),
 			answered: (headers) => this.offline.reportResponse(headers),
-			unreachable: () => this.offline.reportNetworkFailure()
+			unreachable: () => this.offline.reportNetworkFailure(),
+			maintenance: (status) => this.maintenance.report(status)
 		});
 		const stops = [
 			this.auth.followTabs(),
 			this.offline.watch(this.deps.window),
+			this.maintenance.watch(this.deps.window, this.deps.document),
 			this.install.capture(this.deps.window as EventTarget | null),
 			removeObserver
 		];

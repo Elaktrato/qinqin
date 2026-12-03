@@ -46,7 +46,7 @@ function isTerminator(cps: string[], i: number): boolean {
  *   closing mark, whitespace or the end: mid-sentence pauses are common;
  * - a line break always ends a sentence (and forgets open quotes).
  */
-function sentenceEnds(cps: string[]): number[] {
+export function sentenceEnds(cps: string[]): number[] {
 	const ends: number[] = [];
 	let depth = 0; // open quotes and brackets
 	let i = 0;

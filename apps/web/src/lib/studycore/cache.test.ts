@@ -229,8 +229,8 @@ describe('StudyCache: unreadable rows across rounds', () => {
 	it('protects an unreadable row, and frees its identity when a readable version arrives', async () => {
 		const s = setup();
 		s.server.putTyped('cards', cardAt('a', 1, '2026-01-01T00:00:00Z'));
-		// A newer client's card kind: unreadable here, identity `bad` readable.
-		s.server.putTyped('cards', { ...cardAt('bad', 2, '2026-01-01T00:00:00Z'), kind: 'drawing' as never });
+		// A damaged card kind (not a kind token): unreadable here, identity `bad` readable.
+		s.server.putTyped('cards', { ...cardAt('bad', 2, '2026-01-01T00:00:00Z'), kind: 'Drawing!' as never });
 		const first = await s.cache.view(WS);
 		expect(ids(first.data.cards)).toEqual(['a']);
 		expect(first.counts).toEqual({ cards: 1 });
@@ -241,6 +241,23 @@ describe('StudyCache: unreadable rows across rounds', () => {
 		expect(ids(second.data.cards)).toEqual(['a', 'bad']);
 		expect(second.counts).toEqual({});
 		expect(second.snapshot.unreadable.size).toBe(0);
+	});
+});
+
+describe('StudyCache: a card of a foreign kind (contract 61)', () => {
+	it('is protected but neither loaded nor counted, across rounds', async () => {
+		const s = setup();
+		s.server.putTyped('cards', cardAt('a', 1, '2026-01-01T00:00:00Z'));
+		// A newer client's card kind: a kind token this version does not know.
+		s.server.putTyped('cards', { ...cardAt('c-drawing-2', 2, '2026-01-01T00:00:00Z'), kind: 'drawing' as never });
+		const first = await s.cache.view(WS);
+		expect(ids(first.data.cards)).toEqual(['a']);
+		expect(first.counts).toEqual({});
+		expect(first.snapshot.unreadable.has('cards:c-drawing-2')).toBe(true);
+		await s.advance(9_000);
+		const second = await s.cache.view(WS, { current: true });
+		expect(ids(second.data.cards)).toEqual(['a']);
+		expect(second.snapshot.unreadable.has('cards:c-drawing-2')).toBe(true);
 	});
 });
 

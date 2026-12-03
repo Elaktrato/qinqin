@@ -46,6 +46,8 @@ const (
 	factorPassword  = "password"
 	factorEmailCode = "email_code" // an emailed sign-in code
 	factorReset     = "reset"      // a reset link
+	factorPasskey   = "passkey"    // a passkey with user verification: both factors at once (#156)
+	factorProvider  = "provider"   // a sign-in provider (#337): one factor unless the admin trusts its two-step sign-in
 )
 
 var (
@@ -65,8 +67,8 @@ func (s *server) emailMethodUsable(ctx context.Context, u model.User, set auth.S
 
 // planSignIn applies the rules of the smtp-mfa spec section 5 after a first
 // factor was proven:
-//  1. an authenticator -> second step (totp, recovery, + email when that
-//     method is on and usable);
+//  1. an authenticator or a passkey -> second step (totp and/or passkey,
+//     recovery, + email when that method is on and usable);
 //  2. the email method on and usable -> email;
 //  3. enforced (and mail works) with a verified address -> email;
 //  4. enforced -> an enrolment session;
@@ -81,6 +83,13 @@ func (s *server) emailMethodUsable(ctx context.Context, u model.User, set auth.S
 // mailbox-only by construction and fails closed (errMailUnavailable) while
 // mail is down.
 func (s *server) planSignIn(ctx context.Context, u model.User, factor string) (signInPlan, error) {
+	// Maintenance (#340): only an administrator signs in; refused before any
+	// challenge or mail.
+	if refused, err := s.signInRefused(ctx, u); err != nil {
+		return signInPlan{}, err
+	} else if refused {
+		return signInPlan{}, errMaintenance
+	}
 	st, err := auth.LoadMFAState(ctx, s.db, u.ID)
 	if err != nil {
 		return signInPlan{}, err
@@ -93,14 +102,42 @@ func (s *server) planSignIn(ctx context.Context, u model.User, factor string) (s
 	usable := s.emailMethodUsable(ctx, u, set)
 	addr := u.Email != nil && u.EmailVerified && set.EmailPolicy != "off"
 	// Would this account have an email second step if mail worked?
-	dependent := !st.TOTP && (st.Email || (set.MFAEnforced && addr))
+	dependent := !st.SecondStep() && (st.Email || (set.MFAEnforced && addr))
 	switch {
-	case st.TOTP:
-		methods := []string{"totp", "recovery"}
+	case st.SecondStep():
+		// An authenticator or a passkey (#156): either answers, as does a
+		// recovery code.
+		var methods []string
+		if st.TOTP {
+			methods = append(methods, "totp")
+		}
+		if st.Passkeys > 0 {
+			methods = append(methods, "passkey")
+		}
+		methods = append(methods, "recovery")
 		if factor == factorPassword && st.Email && usable {
 			methods = append(methods, "email")
 		}
 		return signInPlan{kind: "challenge", methods: methods}, nil
+	case factor == factorProvider:
+		// Like an emailed code, a provider is not followed by an emailed
+		// code (the mailbox may be the provider's own account): an account
+		// whose second step is email signs in with its password; one
+		// without a password (made through a provider) enrols instead.
+		if dependent {
+			has, err := auth.HasPassword(ctx, s.db, u.ID)
+			if err != nil {
+				return signInPlan{}, err
+			}
+			if has {
+				return signInPlan{}, errPasswordRequired
+			}
+			return signInPlan{kind: "enroll", methods: s.enrolMethods(ctx, set)}, nil
+		}
+		if enforced {
+			return signInPlan{kind: "enroll", methods: s.enrolMethods(ctx, set)}, nil
+		}
+		return signInPlan{}, nil
 	case factor == factorEmailCode:
 		if dependent || enforced {
 			return signInPlan{}, errPasswordRequired
@@ -187,6 +224,16 @@ func (s *server) respondSignIn(w http.ResponseWriter, r *http.Request, u model.U
 		}
 		writeJSON(w, http.StatusOK, map[string]any{"status": "mfa_required", "challenge": ctok, "methods": plan.methods,
 			"emailHint": hint, "expiresAt": ch.ExpiresAt.UTC().Format(time.RFC3339)})
+		return
+	}
+	// The sign-in may have just set the flag (the password's maximum age,
+	// #316): read it as stored.
+	// (A sign-in hook in tests may answer for a user that is not stored.)
+	switch must, err := auth.MustChangePassword(r.Context(), s.db, u.ID); {
+	case err == nil:
+		u.MustChangePassword = must
+	case !errors.Is(err, auth.ErrUserNotFound):
+		writeInternal(w, r)
 		return
 	}
 	status := "ok"
@@ -360,7 +407,11 @@ func (s *server) handleLoginMFA(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	refund()
-	token, err := auth.NewSession(r.Context(), s.db, u.ID, auth.LoginOptions{Device: ch.Device})
+	token, err := s.newSession(r.Context(), u, auth.LoginOptions{Device: ch.Device})
+	if errors.Is(err, errMaintenance) {
+		s.writeSignInMaintenance(w, r)
+		return
+	}
 	if err != nil {
 		writeInternal(w, r)
 		return
@@ -513,6 +564,10 @@ func (s *server) handleEmailLoginVerify(w http.ResponseWriter, r *http.Request) 
 		return
 	}
 	plan, err := s.planSignIn(r.Context(), u, factorEmailCode)
+	if errors.Is(err, errMaintenance) {
+		s.writeSignInMaintenance(w, r)
+		return
+	}
 	if errors.Is(err, errPasswordRequired) {
 		writeError(w, http.StatusForbidden, "password_login_required", "Two-step sign-in is required here: sign in with your password.")
 		return
@@ -523,7 +578,10 @@ func (s *server) handleEmailLoginVerify(w http.ResponseWriter, r *http.Request) 
 	}
 	token := ""
 	if !plan.challenge() {
-		if token, err = auth.NewSession(r.Context(), s.db, u.ID, auth.LoginOptions{Device: ch.Device}); err != nil {
+		if token, err = s.newSession(r.Context(), u, auth.LoginOptions{Device: ch.Device}); errors.Is(err, errMaintenance) {
+			s.writeSignInMaintenance(w, r)
+			return
+		} else if err != nil {
 			writeInternal(w, r)
 			return
 		}

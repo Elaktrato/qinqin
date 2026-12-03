@@ -1,0 +1,155 @@
+{
+ "version": 1,
+ "rule": "group-permissions/keys",
+ "note": "The permission keys (#319), in display order. default: the built-in server default (an administrator changes it in Admin, Groups). routes: every route the key gates as a whole (signed in and not granted: 403 permission_denied with permission, before the body is read). parts: where the key gates part of a route (the same error, or a refused sync row). reserved: names fixed for features still to come; the server refuses them until their issue adds them with a contract bump. Go: server/internal/api/permissions_walk_test.go checks routes against the server's table and walks them; web: apps/web/src/lib/permissions/keys.test.ts.",
+ "keys": [
+  {
+   "key": "uploadTexts",
+   "default": true,
+   "routes": ["POST /api/library/upload", "POST /api/library/import"],
+   "parts": ["POST /api/account/restore/{token} (a personal restore, #330 review authz-1): the archive's books (with their bookmarks and highlights) are left out, and the result's skipped names books"]
+  },
+  {
+   "key": "aiOwnKey",
+   "default": true,
+   "routes": [
+    "PUT /api/ai/keys/{provider}",
+    "POST /api/ai/keys/{provider}/test",
+    "PUT /api/ai/active",
+    "POST /api/ai/speech",
+    "POST /api/entries/{id}/examples",
+    "POST /api/entries/{id}/sentences/{sentenceId}/translation/ai",
+    "POST /api/journal/review",
+    "POST /api/journal/suggestions",
+    "POST /api/journal/conversations/{id}/turn",
+    "POST /api/journal/entries/{id}/followups/ask",
+    "POST /api/journal/conversations/{id}/followups/ask",
+    "POST /api/translation/prompts/ai",
+    "POST /api/translation/exercises",
+    "POST /api/translation/exercises/{id}/followups/ask"
+   ],
+   "parts": [
+    "every call to the AI provider (POST /api/journal/transcribe with engine ai included) answers 403 permission_denied",
+    "GET /api/ai/status and the journal capabilities report available false with reason permission_denied"
+   ]
+  },
+  {
+   "key": "changeLanguage",
+   "default": true,
+   "routes": ["PUT /api/me/interface-language"],
+   "parts": ["PUT /api/workspaces/{id}: settings.interfaceLanguage different from the stored one answers 403 permission_denied", "POST /api/account/restore/{token}: the account's current interface language stays and each restored workspace drops settings.interfaceLanguage; the result's skipped names interfaceLanguage"]
+  },
+  {
+   "key": "changeTheme",
+   "default": true,
+   "routes": ["PUT /api/themes/own/{id}", "POST /api/themes/own/import"],
+   "parts": [
+    "PUT /api/rows/appearance that changes the theme choice (themes/README.md: mode, a slot's theme or accent, parsed by the appearance rules) answers 403 permission_denied; the reading and accessibility settings in the row stay free",
+    "DELETE /api/rows/appearance answers 403 permission_denied",
+    "POST /api/sync/push: an appearance row that changes the theme choice, or deletes the row, is refused alone and counted in dataRefused", "POST /api/account/restore/{token}: the current own themes stay (the archive's are left out) and an appearance row that would change the theme choice is left out, the current row staying; the result's skipped names ownThemes and themeChoice"]
+  },
+  {
+   "key": "importDictionaries",
+   "default": true,
+   "routes": ["POST /api/account/dictionaries"],
+   "parts": []
+  },
+  {
+   "key": "social",
+   "default": true,
+   "routes": [
+    "GET /api/friends",
+    "PUT /api/friends/sharing",
+    "GET /api/friends/candidates",
+    "POST /api/friend-requests",
+    "POST /api/friend-requests/{id}/accept",
+    "DELETE /api/friend-requests/{id}",
+    "DELETE /api/friends/{userId}",
+    "PUT /api/friends/{userId}/mute",
+    "POST /api/friends/{userId}/nudges",
+    "GET /api/friends/nudges",
+    "POST /api/friends/nudges/{id}/seen",
+    "PUT /api/friends/{userId}/goal",
+    "DELETE /api/friends/{userId}/goal",
+    "GET /api/challenges",
+    "POST /api/groups/{id}/challenges",
+    "GET /api/challenges/{id}",
+    "DELETE /api/challenges/{id}",
+    "PUT /api/challenges/{id}/me",
+    "DELETE /api/challenges/{id}/me",
+    "POST /api/challenges/{id}/seen"
+   ],
+   "parts": ["a person whose social is denied is left out of other people's friends lists and answers 404 to their requests, nudges and goals (friends/README.md)", "a person whose social is denied is left out of other people's challenge pages and totals (challenges/README.md)"]
+  },
+  {
+   "key": "directContact",
+   "default": true,
+   "routes": [],
+   "parts": ["safety.CanInteract (safety/README.md, the contact rule): denied, a member reaches and is reached by only the group admins of their active groups, the members of groups they lead and server admins; every social route answers 404 across it"]
+  },
+  {
+   "key": "shareJournal",
+   "default": true,
+   "routes": [
+    "GET /api/journal/entries/{id}/share",
+    "PUT /api/journal/entries/{id}/share",
+    "DELETE /api/journal/entries/{id}/share",
+    "GET /api/journal/shared",
+    "GET /api/journal/shared/{id}",
+    "POST /api/journal/shared/{id}/comments",
+    "POST /api/journal/shared/{id}/corrections",
+    "PUT /api/journal/shared/{id}/corrections/{commentId}",
+    "DELETE /api/journal/shared/{id}/comments/{commentId}",
+    "GET /api/journal/shared/notices",
+    "POST /api/journal/shared/notices/seen"
+   ],
+   "parts": ["a person whose shareJournal is denied is out of reach in journal sharing: their shares are not listed, their comments and notices are left out, and they cannot be chosen (journal-sharing/README.md)"]
+  },
+  {
+   "key": "shareTexts",
+   "default": true,
+   "routes": [
+    "GET /api/library/books/{id}/share",
+    "PUT /api/library/books/{id}/share",
+    "DELETE /api/library/books/{id}/share",
+    "GET /api/library/shared",
+    "POST /api/library/shared/{id}/open",
+    "GET /api/library/books/{id}/shared-highlights",
+    "PUT /api/library/books/{id}/shared-highlights"
+   ],
+   "parts": ["a person whose shareTexts is denied is out of reach in the shared library: their shared books are not listed, their highlights are left out, and the books others shared do not open for them, also through the reader's own routes (library-sharing/README.md)"]
+  },
+  {
+   "key": "shareNotes",
+   "default": true,
+   "routes": [
+    "GET /api/entries/{id}/shared-notes",
+    "POST /api/entries/{id}/shared-notes",
+    "PUT /api/shared-notes/{id}",
+    "DELETE /api/shared-notes/{id}",
+    "PUT /api/shared-notes/{id}/vote"
+   ],
+   "parts": ["a person whose shareNotes is denied is out of reach in shared notes: their notes are left out of other people's lists (shared-notes/README.md)"]
+  },
+  {
+   "key": "publishDecks",
+   "default": true,
+   "routes": ["POST /api/shared-decks"],
+   "parts": []
+  },
+  {
+   "key": "shareActivity",
+   "default": true,
+   "routes": [
+    "GET /api/activity/sharing",
+    "PUT /api/activity/sharing",
+    "GET /api/groups/{id}/activity",
+    "GET /api/groups/{id}/activity/preview",
+    "PUT /api/groups/{id}/activity/reaction"
+   ],
+   "parts": ["a person whose shareActivity is denied is out of reach in the activity feed: their items are left out of every group's feed (activity-feed/README.md)"]
+  }
+ ],
+ "reserved": [
+ ]
+}

@@ -1,0 +1,47 @@
+{
+  "doc": "Applying an update through a deployment provider (#153, #155). providers: the kinds; problems: why a configured provider is unusable; blocked: why an update cannot be applied now (GET blocked, update_unavailable's reason, update_running); failures: a provider failure's kind (provider_failed's reason, an attempt's error, the provider test's reason); states: an attempt's state; pinning: how the image's tag moves; images: QINQIN_IMAGE read by the server; agentTags: the tag the host agent is asked for; answer: GET /api/admin/update/apply; applied: POST /api/admin/update/apply's 202; agentRequest and agentStatus: the host agent's files. Go: server/internal/update/contract_test.go, server/internal/api/handlers_update_apply_test.go. Web: apps/web/src/lib/admin/updateApplyView.test.ts.",
+  "providers": ["manual", "portainer", "watchtower", "agent"],
+  "problems": ["unknown_provider", "missing_url", "bad_url", "insecure_url", "blocked_url", "missing_token", "ambiguous_secret", "bad_dir"],
+  "blocked": ["no_provider", "provider_misconfigured", "check_disabled", "no_update", "target_changed", "image_pinned", "update_running"],
+  "failures": ["unreachable", "blocked", "timeout", "unauthorized", "rejected", "not_writable"],
+  "states": ["requested", "sent", "rejected", "completed", "older", "timed_out"],
+  "pinning": ["unknown", "moving", "release", "other"],
+  "images": [
+    { "env": "", "repo": "", "tag": "", "pinning": "unknown" },
+    { "env": "ghcr.io/elaktrato/qinqin:latest", "repo": "ghcr.io/elaktrato/qinqin", "tag": "latest", "pinning": "moving" },
+    { "env": "ghcr.io/elaktrato/qinqin", "repo": "ghcr.io/elaktrato/qinqin", "tag": "", "pinning": "moving" },
+    { "env": "ghcr.io/elaktrato/qinqin:v0.9.0", "repo": "ghcr.io/elaktrato/qinqin", "tag": "v0.9.0", "pinning": "release" },
+    { "env": "ghcr.io/elaktrato/qinqin:sha-abc1234", "repo": "ghcr.io/elaktrato/qinqin", "tag": "sha-abc1234", "pinning": "other" },
+    { "env": "not an image!", "repo": "", "tag": "", "pinning": "unknown" }
+  ],
+  "agentTags": [
+    { "pinning": "moving", "target": "0.10.0", "tag": "latest" },
+    { "pinning": "release", "target": "0.10.0", "tag": "v0.10.0" },
+    { "pinning": "other", "target": "0.10.0", "tag": "v0.10.0" },
+    { "pinning": "unknown", "target": "0.10.0", "tag": "v0.10.0" }
+  ],
+  "limits": { "backupMaxAgeSeconds": 3600, "waitSeconds": 600, "providerAnswerSeconds": 10, "keepAttempts": 50, "listedAttempts": 10 },
+  "answer": {
+    "provider": { "kind": "portainer", "configured": true, "allowPrivate": true },
+    "image": { "ref": "ghcr.io/elaktrato/qinqin:latest", "repo": "ghcr.io/elaktrato/qinqin", "tag": "latest", "pinning": "moving" },
+    "installed": "0.9.0",
+    "target": { "version": "0.10.0", "tag": "v0.10.0" },
+    "blocked": "",
+    "backup": { "lastAt": "2026-12-01T09:40:00Z", "ageSeconds": 1200, "fresh": true, "maxAgeSeconds": 3600 },
+    "running": null,
+    "agent": null,
+    "attempts": [
+      { "id": 3, "requestedAt": "2026-11-20T08:00:00Z", "actor": "admin", "provider": "portainer", "from": "0.8.0", "target": "0.9.0", "image": "ghcr.io/elaktrato/qinqin:latest", "backupAt": "2026-11-20T07:50:00Z", "backupSkipped": false, "state": "completed", "finishedAt": "2026-11-20T08:03:00Z", "resultVersion": "0.9.0" },
+      { "id": 2, "requestedAt": "2026-11-19T08:00:00Z", "actor": "", "provider": "portainer", "from": "0.8.0", "target": "0.9.0", "image": "ghcr.io/elaktrato/qinqin:latest", "backupAt": null, "backupSkipped": true, "state": "rejected", "error": "unauthorized", "finishedAt": "2026-11-19T08:00:01Z" }
+    ],
+    "seed": { "available": true, "due": ["hsk-mini"], "running": false, "lastRunAt": null, "lastCount": 0, "failed": false },
+    "waitSeconds": 600
+  },
+  "applied": {
+    "attempt": { "id": 4, "requestedAt": "2026-12-01T10:00:00Z", "actor": "admin", "provider": "portainer", "from": "0.9.0", "target": "0.10.0", "image": "ghcr.io/elaktrato/qinqin:latest", "backupAt": "2026-12-01T09:40:00Z", "backupSkipped": false, "state": "sent", "finishedAt": null },
+    "waitSeconds": 600
+  },
+  "agentRequest": { "version": 1, "id": 4, "nonce": "0123456789abcdef0123456789abcdef", "tag": "v0.10.0", "requestedAt": "2026-12-01T10:00:00Z" },
+  "agentStatus": { "nonce": "0123456789abcdef0123456789abcdef", "state": "running", "at": "2026-12-01T10:00:05Z", "message": "pulling ghcr.io/elaktrato/qinqin:v0.10.0" },
+  "agentStates": ["running", "done", "failed"]
+}

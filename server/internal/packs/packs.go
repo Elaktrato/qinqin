@@ -39,6 +39,15 @@ type Installed struct {
 // every type package's not-found error is (errors.Is).
 var ErrNotFound = pack.ErrNotFound
 
+// DemoPacks are the example packs of plugins/data: `qinqin seed` imports
+// them, the first-start auto-seed does not, and qinqin doctor does not miss
+// them.
+var DemoPacks = map[string]bool{"es-demo": true}
+
+// AutoSeedMarker is the server_meta key of the first-start auto-seed:
+// "running" while it has not finished, "done" once it has (cmd/qinqin).
+const AutoSeedMarker = "packs_auto_seed"
+
 // ErrUnknownType reports a pack type this package does not manage.
 var ErrUnknownType = errors.New("packs: unknown type")
 
@@ -217,7 +226,7 @@ func List(ctx context.Context, sqlDB *sql.DB) ([]Installed, error) {
 	var out []Installed
 	for _, d := range pack.All {
 		rows, err := sqlDB.QueryContext(ctx, `SELECT pack_id, name, version, `+d.LanguageColumn()+`, license, attribution, notice, updated_at
-			FROM `+d.Registry+` WHERE deleted_at IS NULL`)
+			FROM `+d.Registry+` WHERE deleted_at IS NULL AND pack_id NOT LIKE '~%'`) // #318: never a group or personal pack
 		if err != nil {
 			return nil, fmt.Errorf("packs: list %s: %w", d.Type, err)
 		}

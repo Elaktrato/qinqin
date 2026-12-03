@@ -186,7 +186,7 @@ func TestEventsPagedHandler(t *testing.T) {
 			Token string `json:"token"`
 		}
 		r := doJSON(t, http.MethodPost, ts.URL, "/api/account/tokens", alice, map[string]any{"name": "script", "scope": "read",
-			"expiresInDays": 1, "workspaceId": wsZh, "currentPassword": "secret-pass-alice"})
+			"expiresInDays": 1, "workspaceId": wsZh, "currentPassword": "Secret-pass-1-alice"})
 		decodeJSON(t, r, &tk)
 		if r.StatusCode != 201 || tk.Token == "" {
 			t.Fatalf("create token: %d", r.StatusCode)

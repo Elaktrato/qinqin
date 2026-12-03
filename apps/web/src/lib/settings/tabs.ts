@@ -7,10 +7,12 @@ export const SETTINGS_TABS = [
 	'layout',
 	'appearance',
 	'study',
+	'keyboard',
 	'features',
 	'notifications',
 	'ai',
 	'account',
+	'privacy',
 	'data',
 	'admin'
 ] as const;
@@ -29,6 +31,9 @@ export const SETTINGS_TAB_LABELS: Readonly<Record<SettingsTab, string>> = {
 	get study() {
 		return t('settings.tabs.study');
 	},
+	get keyboard() {
+		return t('settings.tabs.keyboard');
+	},
 	get features() {
 		return t('settings.tabs.features');
 	},
@@ -41,6 +46,9 @@ export const SETTINGS_TAB_LABELS: Readonly<Record<SettingsTab, string>> = {
 	get account() {
 		return t('settings.tabs.account');
 	},
+	get privacy() {
+		return t('settings.tabs.privacy');
+	},
 	get data() {
 		return t('settings.tabs.data');
 	},
@@ -49,23 +57,45 @@ export const SETTINGS_TAB_LABELS: Readonly<Record<SettingsTab, string>> = {
 	}
 };
 
-const ADMIN_ONLY: readonly SettingsTab[] = ['data', 'admin'];
+// Data is everyone's since #318 (one's own dictionaries); the packs and languages in it stay the admin's.
+const ADMIN_ONLY: readonly SettingsTab[] = ['admin'];
 
-/** visibleSettingsTabs: the Data tab (packs) and the Admin tab (users, invites, security) are for admins only. */
+/** visibleSettingsTabs: the Admin tab (users, invites, security) is for admins only. */
 export function visibleSettingsTabs(admin: boolean): SettingsTab[] {
 	return SETTINGS_TABS.filter((tab) => admin || !ADMIN_ONLY.includes(tab));
 }
 
 /** The sections of the Admin tab (`?tab=admin&section=`). Email arrives with the mail settings. */
-export const ADMIN_SECTIONS = ['users', 'invites', 'email', 'security', 'backup', 'updates'] as const;
+export const ADMIN_SECTIONS = ['dashboard', 'users', 'overview', 'groups', 'announcements', 'reports', 'corrections', 'invites', 'signups', 'email', 'security', 'signin', 'inactivity', 'backup', 'storage', 'health', 'updates', 'maintenance'] as const;
 export type AdminSection = (typeof ADMIN_SECTIONS)[number];
 
 export const ADMIN_SECTION_LABELS: Readonly<Record<AdminSection, string>> = {
 	get users() {
 		return t('settings.admin.users');
 	},
+	get dashboard() {
+		return t('settings.admin.dashboard');
+	},
+	get overview() {
+		return t('settings.admin.overview');
+	},
+	get groups() {
+		return t('settings.admin.groups');
+	},
+	get announcements() {
+		return t('settings.admin.announcements');
+	},
+	get reports() {
+		return t('settings.admin.reports');
+	},
 	get invites() {
 		return t('settings.admin.invites');
+	},
+	get corrections() {
+		return t('settings.admin.corrections');
+	},
+	get signups() {
+		return t('settings.admin.signups');
 	},
 	get email() {
 		return t('settings.admin.email');
@@ -73,13 +103,33 @@ export const ADMIN_SECTION_LABELS: Readonly<Record<AdminSection, string>> = {
 	get security() {
 		return t('settings.admin.security');
 	},
+	get inactivity() {
+		return t('settings.admin.inactivity');
+	},
+	get signin() {
+		return t('settings.admin.signin');
+	},
 	get backup() {
 		return t('settings.admin.backup');
 	},
+	get storage() {
+		return t('settings.admin.storage');
+	},
+	get health() {
+		return t('settings.admin.health');
+	},
 	get updates() {
 		return t('settings.admin.updates');
+	},
+	get maintenance() {
+		return t('settings.admin.maintenance');
 	}
 };
+
+/** The Sign-ups tab label with the number of waiting sign-ups (#321): the in-app notice for administrators. */
+export function signupsLabel(waiting: number): string {
+	return waiting > 0 ? t('settings.admin.signupsWaiting', { waiting }) : ADMIN_SECTION_LABELS.signups;
+}
 
 /** parseAdminSection reads `?section=`; anything unknown is Users. */
 export function parseAdminSection(value: string | null): AdminSection {

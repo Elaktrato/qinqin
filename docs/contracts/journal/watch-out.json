@@ -1,0 +1,170 @@
+{
+  "doc": "#375: the watch-out line of a grammar point. forms: the forms a point's title gives (language, title -> forms, each a list of parts). minFormRunes: the least characters of a form by language (kana are syllables: two occur inside unrelated words, れる in 忘れる; a Han character is a morpheme). matches: which installed points a correction (quote -> correction) matches, given the points' titles and sameAs; the change is the correction without the longest prefix and suffix it shares with the quote, and a form counts only when one of its parts starts where the change starts. corrections: which annotations of an entry's current review take part (grammar mistakes not marked 'not a mistake'). reads: how a client reads the answer of GET /api/journal/watch-out/{pack}/{lesson}. Go: server/internal/grammar/forms_contract_test.go (forms, matches), server/internal/journal/watchout_contract_test.go (corrections); web: apps/web/src/lib/features/grammar/watchOut.test.ts (reads).",
+  "limits": { "items": 3, "minFormRunes": { "ja": 3, "zh": 2 } },
+  "forms": [
+    { "language": "ja", "title": "〜によると / 〜によれば", "forms": [["によると"], ["によれば"]] },
+    { "language": "ja", "title": "ように: so that something happens", "forms": [["ように"]] },
+    { "language": "ja", "title": "〜てから", "forms": [["てから"]] },
+    { "language": "ja", "title": "〜ほど〜ない", "forms": [["ほど", "ない"]] },
+    { "language": "ja", "title": "〜の中で〜が一番", "forms": [["の中で", "が一番"]] },
+    { "language": "ja", "title": "Place に あります: where things are", "forms": [["あります"]] },
+    { "language": "ja", "title": "得る / 得ない: can possibly happen; cannot possibly", "forms": [["得ない"]] },
+    { "language": "ja", "title": "の至り and の極み: the height of, utmost", "forms": [["の至り"], ["の極み"]] },
+    { "language": "ja", "title": "この / その / あの / どの", "forms": [] },
+    { "language": "ja", "title": "〜れる / 〜られる", "forms": [["られる"]] },
+    { "language": "ja", "title": "〜に（time）", "forms": [] },
+    { "language": "ja", "title": "〜まで（even）", "forms": [] },
+    { "language": "ja", "title": "末(に): after a long … , finally", "forms": [] },
+    { "language": "ja", "title": "は and が: topic and subject", "forms": [] },
+    { "language": "ja", "title": "ている / ている", "forms": [["ている"]] },
+    { "language": "ja", "title": "〜ページ目", "forms": [["ページ目"]] },
+    { "language": "ja", "title": "Question word + ても: no matter who, what, how", "forms": [] },
+    { "language": "ja", "title": "Question word + ても / でも", "forms": [] },
+    { "language": "zh", "title": "只有……才…… and 只要……就……: only if… and as long as…", "forms": [["只有", "才"], ["只要", "就"]] },
+    { "language": "zh", "title": "Modal verbs: 会 能 想 要 可以", "forms": [["可以"]] },
+    { "language": "zh", "title": "Prefixes 小- and 第-", "forms": [] },
+    { "language": "zh", "title": "过: past experience", "forms": [] },
+    { "language": "zh", "title": "Several attributives before one noun: their order", "forms": [] },
+    { "language": "zh", "title": "〜ために", "forms": [] },
+    { "language": "es", "title": "Ser y estar: ser para la identidad", "forms": [] },
+    { "language": "ko", "title": "-(으)면: 만약", "forms": [] }
+  ],
+  "matches": [
+    {
+      "name": "the correction introduces the form",
+      "language": "ja",
+      "points": [{ "point": "p:tame-ni", "title": "〜ために" }, { "point": "p:noni", "title": "〜のに（purpose）" }],
+      "quote": "日本語を勉強するの",
+      "correction": "日本語を勉強するために",
+      "want": ["p:tame-ni"]
+    },
+    {
+      "name": "a form contained in another introduced form gives way",
+      "language": "ja",
+      "points": [{ "point": "p:tame-ni", "title": "〜ために" }, { "point": "p:tame-ni-wa", "title": "〜ためには" }],
+      "quote": "行くのは",
+      "correction": "行くためには",
+      "want": ["p:tame-ni-wa"]
+    },
+    {
+      "name": "a form the quote already has is not introduced",
+      "language": "ja",
+      "points": [{ "point": "p:tame-ni", "title": "〜ために" }],
+      "quote": "行くためにを",
+      "correction": "行くために",
+      "want": []
+    },
+    {
+      "name": "a form two unlinked points claim is nobody's",
+      "language": "ja",
+      "points": [{ "point": "a:you-ni", "title": "ように: so that something happens" }, { "point": "b:you-ni", "title": "〜ように" }],
+      "quote": "上手になるため",
+      "correction": "上手になるように",
+      "want": []
+    },
+    {
+      "name": "points joined by sameAs share the form and the line",
+      "language": "ja",
+      "points": [{ "point": "a:you-ni", "title": "ように: so that something happens" }, { "point": "b:you-ni", "title": "〜ように", "sameAs": ["a:you-ni"] }],
+      "quote": "上手になるため",
+      "correction": "上手になるように",
+      "want": ["a:you-ni", "b:you-ni"]
+    },
+    {
+      "name": "every part, in order",
+      "language": "ja",
+      "points": [{ "point": "p:hodo-nai", "title": "〜ほど〜ない" }],
+      "quote": "昨日より寒くない",
+      "correction": "昨日ほど寒くない",
+      "want": ["p:hodo-nai"]
+    },
+    {
+      "name": "parts out of order are not the form",
+      "language": "ja",
+      "points": [{ "point": "p:hodo-nai", "title": "〜ほど〜ない" }],
+      "quote": "寒い",
+      "correction": "寒くないほど",
+      "want": []
+    },
+    {
+      "name": "a single particle is never a form",
+      "language": "ja",
+      "points": [{ "point": "p:wa", "title": "〜は" }, { "point": "p:ga", "title": "〜が（subject）" }],
+      "quote": "私が",
+      "correction": "私は",
+      "want": []
+    },
+    {
+      "name": "Chinese, two parts",
+      "language": "zh",
+      "points": [{ "point": "z:zhiyou", "title": "只有……才…… and 只要……就……: only if… and as long as…" }],
+      "quote": "只有努力，就能成功",
+      "correction": "只有努力，才能成功",
+      "want": ["z:zhiyou"]
+    },
+    {
+      "name": "the form starts where the change starts",
+      "language": "ja",
+      "points": [{ "point": "p:te-iru", "title": "〜ている" }],
+      "quote": "毎日パンを食べる",
+      "correction": "毎日パンを食べている",
+      "want": ["p:te-iru"]
+    },
+    {
+      "name": "of two changes, only a form at the first counts",
+      "language": "ja",
+      "points": [{ "point": "p:te-kara", "title": "〜てから" }, { "point": "p:te-iru", "title": "〜ている" }],
+      "quote": "食べた後、見る",
+      "correction": "食べてから、見ている",
+      "want": ["p:te-kara"]
+    },
+    {
+      "name": "a form that only overlaps the change is not introduced by it (ています is not います)",
+      "language": "ja",
+      "points": [{ "point": "p:arimasu", "title": "あります and います: there is, I have" }],
+      "quote": "テレビを見ます",
+      "correction": "テレビを見ています",
+      "want": []
+    },
+    {
+      "name": "a form that begins in the unchanged text is not introduced (わかった is not 〜かった)",
+      "language": "ja",
+      "points": [{ "point": "p:katta", "title": "〜かった（past adjective）" }],
+      "quote": "よくわかる",
+      "correction": "よくわかった",
+      "want": []
+    },
+    {
+      "name": "no point, no match",
+      "language": "ja",
+      "points": [],
+      "quote": "行く",
+      "correction": "行った",
+      "want": []
+    }
+  ],
+  "corrections": [
+    { "name": "a grammar mistake", "annotation": { "id": "a1", "category": "grammar", "kind": "mistake" }, "counts": true },
+    { "name": "category trimmed and case-folded", "annotation": { "id": "a1", "category": " Grammar ", "kind": "mistake" }, "counts": true },
+    { "name": "no kind reads as a mistake", "annotation": { "id": "a1", "category": "grammar", "kind": "" }, "counts": true },
+    { "name": "an unknown kind reads as a mistake", "annotation": { "id": "a1", "category": "grammar", "kind": "bogus" }, "counts": true },
+    { "name": "a suggestion", "annotation": { "id": "a1", "category": "grammar", "kind": "suggestion" }, "counts": false },
+    { "name": "word choice", "annotation": { "id": "a1", "category": "word choice", "kind": "mistake" }, "counts": false },
+    { "name": "spelling", "annotation": { "id": "a1", "category": "spelling", "kind": "mistake" }, "counts": false },
+    { "name": "marked not a mistake", "annotation": { "id": "a1", "category": "grammar", "kind": "mistake" }, "notMistakes": ["a1"], "counts": false },
+    { "name": "another annotation's mark", "annotation": { "id": "a1", "category": "grammar", "kind": "mistake" }, "notMistakes": ["a2"], "counts": true }
+  ],
+  "reads": [
+    {
+      "name": "an answer",
+      "raw": { "point": "p:x", "items": [{ "entryId": "e1", "date": "2026-11-30", "title": "Ferien", "annotationId": "a2", "quote": "行くの", "correction": "行くために" }], "more": 2 },
+      "want": { "point": "p:x", "items": [{ "entryId": "e1", "date": "2026-11-30", "title": "Ferien", "annotationId": "a2", "quote": "行くの", "correction": "行くために" }], "more": 2 }
+    },
+    {
+      "name": "lenient: missing members, malformed items dropped, a bad more is 0",
+      "raw": { "items": [{ "entryId": "e1", "quote": "a", "correction": "b" }, { "entryId": 3, "quote": "a", "correction": "b" }, { "entryId": "e2", "correction": "b" }, "x"], "more": "many" },
+      "want": { "point": "", "items": [{ "entryId": "e1", "date": "", "title": "", "annotationId": "", "quote": "a", "correction": "b" }], "more": 0 }
+    },
+    { "name": "not an object", "raw": null, "want": { "point": "", "items": [], "more": 0 } }
+  ]
+}

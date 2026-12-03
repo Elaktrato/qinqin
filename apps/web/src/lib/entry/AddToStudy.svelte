@@ -2,10 +2,11 @@
 	import { errorText } from '$lib/api/apiErrors';
 	import { UserError } from '$lib/api/userError';
 	import { t } from '$lib/i18n';
-	import { addCard } from '$lib/features/flashcards/commands/cards';
+	import { addCard, suspendCards, unsuspendCards } from '$lib/features/flashcards/commands/cards';
+	import { isSuspended } from '$lib/studycore/suspend';
 	import { GENERAL_DECK_ID } from '$lib/studycore/types';
 	import { getStudyData, hasCard } from '$lib/studycore/data';
-	import type { Deck } from '$lib/studycore/types';
+	import type { Deck, StudyCard } from '$lib/studycore/types';
 	import Button from '$lib/ui/Button.svelte';
 	import Chip from '$lib/ui/Chip.svelte';
 	import Icon from '$lib/ui/Icon.svelte';
@@ -46,6 +47,13 @@
 	// for entries that were already in the deck.
 	let justAdded = $state(false);
 	let error = $state('');
+	// The word's cards in the checked workspace (its Read the sentence cards
+	// are the learner's own and stay out): Suspend acts on them (#302).
+	let wordCards = $state.raw<StudyCard[]>([]);
+	const suspended = $derived(wordCards.some(isSuspended));
+	let suspending = $state(false);
+	// Bumped after a suspend or unsuspend: the check reads the cards again.
+	let reread = $state(0);
 
 	// The phone bar's Add to deck follows this (it is rendered outside this
 	// component's markup).
@@ -58,16 +66,25 @@
 	// comes from the session's study cache (studycore/data.ts).
 	/** The workspace the "in deck" check ran against: an add goes there (#174). */
 	let checkedWorkspace: number | null = null;
+	let checkedKey = '';
 
 	$effect(() => {
 		const id = entryId;
 		const workspaceId = session.workspaces.current?.id ?? null;
+		void reread;
+		// Only a new entry or workspace starts over; a re-read keeps what is shown.
+		const key = `${id}:${workspaceId}`;
+		const again = key === checkedKey;
+		checkedKey = key;
 		checkedWorkspace = workspaceId;
 		let stale = false;
-		inDeck = null;
-		justAdded = false;
-		error = '';
-		decks = [];
+		if (!again) {
+			inDeck = null;
+			justAdded = false;
+			error = '';
+			decks = [];
+			wordCards = [];
+		}
 		void (async () => {
 			if (workspaceId === null) {
 				// addCard would throw; keep the button enabled so a click
@@ -82,6 +99,7 @@
 					(a, b) => a.createdAt.localeCompare(b.createdAt) || a.id.localeCompare(b.id)
 				);
 				inDeck = hasCard(data.cards, id);
+				wordCards = data.cards.filter((card) => card.entryId === id && card.kind !== 'read');
 			} catch {
 				if (stale) return;
 				inDeck = false;
@@ -95,6 +113,23 @@
 	/** addToGeneral is the phone bar's one-click add (the same path as the button). */
 	export function addToGeneral(): void {
 		void add(GENERAL_DECK_ID);
+	}
+
+	/** setSuspended suspends or unsuspends the word's cards (#302) in the workspace the check ran against. */
+	async function setSuspended(suspend: boolean): Promise<void> {
+		const ws = checkedWorkspace;
+		if (suspending || ws === null || wordCards.length === 0) return;
+		suspending = true;
+		error = '';
+		try {
+			const ids = wordCards.map((card) => card.id);
+			await (suspend ? suspendCards : unsuspendCards)(session.study, ws, ids, { word: true });
+		} catch (err) {
+			error = errorText(err, t('entry.study.suspendFailed'));
+		} finally {
+			suspending = false;
+			reread += 1;
+		}
 	}
 
 	async function add(deckId: string): Promise<void> {
@@ -122,6 +157,7 @@
 			});
 			inDeck = true;
 			justAdded = true;
+			reread += 1;
 			onadded?.();
 		} catch (err) {
 			error = errorText(err, t('entry.study.addFailed'));
@@ -135,6 +171,21 @@
 	<div class="actions">
 		{#if inDeck === true}
 			<span class="in-study"><Chip tone="good"><Icon name="check" size="s" />{t('entry.study.inDeck')}</Chip></span>
+			{#if wordCards.length > 0}
+				{#if suspended}
+					<Chip>{t('entry.study.suspended')}</Chip>
+					<Button variant="plain" disabled={suspending} onclick={() => void setSuspended(false)}
+						>{t('entry.study.unsuspend')}</Button
+					>
+				{:else}
+					<Button
+						variant="plain"
+						disabled={suspending}
+						aria-label={t('entry.study.suspendLabel')}
+						onclick={() => void setSuspended(true)}>{t('entry.study.suspend')}</Button
+					>
+				{/if}
+			{/if}
 		{:else}
 			<Button
 				variant="primary"

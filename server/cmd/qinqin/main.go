@@ -6,6 +6,9 @@
 //	qinqin adduser --data <dir> --username <name> [--admin]
 //	qinqin recover --data <dir> --username <name> [--enable] [--admin] [--reset-mfa]
 //	qinqin backup  --out <file|-> [--data <dir>] [--only db,books,packs,audio]
+//	qinqin doctor  [--data <dir>] [--packs <dirs>] [--json] [--quick] [--fix] [--remove-orphans]
+//	qinqin secret  status|rotate|forget-unreadable [--data <dir>]
+//	qinqin maintenance on|off|status [--data <dir>] [--message <text>] [--until <time> | --for <duration>]
 package main
 
 import (
@@ -27,10 +30,12 @@ import (
 	"time"
 
 	"qinqin/internal/ai"
+	"qinqin/internal/announcements"
 	"qinqin/internal/api"
 	"qinqin/internal/auth"
 	"qinqin/internal/datapkg"
 	"qinqin/internal/db"
+	"qinqin/internal/inactivity"
 	"qinqin/internal/journal"
 	"qinqin/internal/lang"
 	"qinqin/internal/lemmapack"
@@ -39,9 +44,11 @@ import (
 	"qinqin/internal/library/sources/aozora"
 	"qinqin/internal/library/sources/graded"
 	"qinqin/internal/library/sources/gutenberg"
+	"qinqin/internal/maintenance"
 	"qinqin/internal/netguard"
 	"qinqin/internal/packs"
 	"qinqin/internal/reminders"
+	"qinqin/internal/secheaders"
 	"qinqin/internal/update"
 	"qinqin/internal/webdist"
 )
@@ -50,6 +57,7 @@ import (
 var errUsage = errors.New("usage error")
 
 func main() {
+	setPrivateUmask()
 	args := os.Args[1:]
 	cmd := "serve"
 	if len(args) > 0 && len(args[0]) > 0 && args[0][0] != '-' {
@@ -67,8 +75,27 @@ func main() {
 		err = recoverCmd(args, os.Stdin, os.Stderr)
 	case "backup":
 		err = backupCmd(args, os.Stdout, os.Stderr)
+	case "backup-decrypt":
+		err = backupDecryptCmd(args, os.Stdin, os.Stdout, os.Stderr, os.Getenv)
+	case "doctor":
+		var code int
+		code, err = doctorCmd(args, os.Stdout, os.Stderr)
+		if err != nil && !errors.Is(err, flag.ErrHelp) {
+			log.Print(err)
+		}
+		if err != nil && code == 0 {
+			code = 1
+		}
+		if errors.Is(err, flag.ErrHelp) {
+			code = 0
+		}
+		os.Exit(code)
+	case "secret":
+		err = secretCmd(args, os.Stdout, os.Stderr, os.Getenv)
+	case "maintenance":
+		err = maintenanceCmd(args, os.Stdout, os.Stderr, os.Getenv, time.Now)
 	default:
-		err = fmt.Errorf("%w: unknown command %q (want serve, seed, adduser, recover or backup)", errUsage, cmd)
+		err = fmt.Errorf("%w: unknown command %q (want serve, seed, adduser, recover, backup, backup-decrypt, doctor, secret or maintenance)", errUsage, cmd)
 	}
 	if errors.Is(err, flag.ErrHelp) {
 		return
@@ -113,8 +140,11 @@ func openDataForSeed(dataDir string) (*sql.DB, error) {
 }
 
 func openDataWith(dataDir string, open func(string) (*sql.DB, error)) (*sql.DB, error) {
-	if err := os.MkdirAll(dataDir, 0o755); err != nil {
+	if err := os.MkdirAll(dataDir, 0o700); err != nil {
 		return nil, fmt.Errorf("create data directory %s: %w", dataDir, err)
+	}
+	if changed := tightenData(dataDir); len(changed) > 0 {
+		log.Printf("data directory: removed group and other access from %d entries (#328)", len(changed))
 	}
 	return open(filepath.Join(dataDir, "qinqin.db"))
 }
@@ -164,6 +194,33 @@ func serve(ctx context.Context, data string, listen func() (net.Listener, error)
 	extOrigins, err := api.ParseExtensionOrigins(os.Getenv("QINQIN_EXTENSION_ORIGINS"))
 	if err != nil {
 		return fmt.Errorf("QINQIN_EXTENSION_ORIGINS: %w", err)
+	}
+	common, err := auth.CommonPasswordsFromEnv(os.Getenv)
+	if err != nil {
+		return err
+	}
+	if common.Len() > 0 {
+		log.Printf("password policy: common-password list with %d entries", common.Len())
+	}
+	publicURL, err := publicURLFromEnv(os.Getenv)
+	if err != nil {
+		return err
+	}
+	// Maintenance mode (#340): QINQIN_MAINTENANCE=on starts the server
+	// read-only whatever the database says; a value that is neither on nor
+	// off stops the start rather than guess.
+	maintForced, err := maintenance.FromEnv(os.Getenv)
+	if err != nil {
+		return err
+	}
+	if maintForced != nil {
+		log.Printf("maintenance: on (QINQIN_MAINTENANCE): writes are refused until it is removed and the server restarted")
+	}
+	// Prometheus metrics (#158): off unless QINQIN_METRICS_ADDR names a
+	// separate listener; never on the main port.
+	metricsCfg, err := metricsFromEnv(os.Getenv, os.ReadFile)
+	if err != nil {
+		return err
 	}
 	registerLanguages()
 	sqlDB, err := openData(data)
@@ -221,8 +278,22 @@ func serve(ctx context.Context, data string, listen func() (net.Listener, error)
 	// minutes, only for accounts that opted in; it stops with bg.
 	pushSubject := os.Getenv("QINQIN_VAPID_SUBJECT")
 	pushProvider := &reminders.PushProvider{DB: sqlDB, Cur: sec.Current, Prev: sec.Previous, Subject: pushSubject}
-	reminderJob := &reminders.Scheduler{DB: sqlDB, Mail: mailSvc, PublicURL: mailSvc.PublicURL, Push: pushProvider.SenderFor, Seal: sec.Current, Prev: sec.Previous, Logf: log.Printf}
+	// Maintenance (#340) pauses the reminders and the package builds.
+	maint := &maintenance.Switch{DB: sqlDB, Forced: maintForced}
+	reminderJob := &reminders.Scheduler{DB: sqlDB, Mail: mailSvc, PublicURL: mailSvc.PublicURL, Push: pushProvider.SenderFor, Seal: sec.Current, Prev: sec.Previous, Logf: log.Printf,
+		Paused: maint.Active}
 	runJanitor(func() { reminderJob.Run(bg) })
+	// Announcements sent by email (#320): one mail per recipient after the
+	// start, paced by the mail service's hourly cap; it stops with bg.
+	// Maintenance (#340) pauses it like the reminders.
+	announcementMail := &announcements.Mailer{DB: sqlDB, Mail: mailSvc, PublicURL: mailSvc.PublicURL, Logf: log.Printf, Paused: maint.Active}
+	runJanitor(func() { announcementMail.Run(bg) })
+	offsiteJob := offsiteFromEnv(ctx, sqlDB, data, sec, mailSvc, os.Getenv, log.Printf)
+	// After every start-up rotation: values no secret opens (#328).
+	warnUnreadableSecrets(ctx, sqlDB, sec, log.Printf)
+	// Personal access token lifetime; a lowered maximum applies to older tokens.
+	tokens := tokenPolicyFromEnv(os.Getenv, log.Printf)
+	clampTokens(ctx, sqlDB, tokens, log.Printf)
 	// Rule tables changed by another process (`qinqin seed` while serving)
 	// take effect within half a minute (#176).
 	runJanitor(func() { lemmapack.Watch(bg, sqlDB, lemmaWatchEvery, nil) })
@@ -264,6 +335,12 @@ func serve(ctx context.Context, data string, listen func() (net.Listener, error)
 		log.Printf("%v", err)
 	}
 
+	// The Latin reading fonts (#234): installed when absent, so an upgraded
+	// server offers them without a re-seed; an uninstall is respected.
+	if err := autoInstallReadingFonts(ctx, sqlDB, filepath.Join(data, "fonts"), defaultPacks(), log.Printf); err != nil {
+		log.Printf("%v", err)
+	}
+
 	// Data packages: one builder goroutine; the startup reconcile builds what
 	// is missing or stale in the background (the catalogue says building).
 	// Lemmatizer rule tables first: sync the bundled lemma-rules packs (a
@@ -272,10 +349,38 @@ func serve(ctx context.Context, data string, listen func() (net.Listener, error)
 	// import commits its rows and its licence texts in two transactions, and
 	// a build between them would publish a revision without the texts.
 	pkgs, pkgsDone := startPackages(bg, sqlDB, data, log.Printf, func(b *datapkg.Builder) {
+		b.SetPause(maint.Active, 30*time.Second)
 		loadLemmaTables(ctx, sqlDB, defaultPacks(), log.Printf, packs.WithOnChange(b.PackChanged))
 	})
 
+	// Updates applied from Settings (#153, #155): the deployment provider
+	// comes from the environment (manual unless set; never the Docker
+	// socket), and an update asked for before this start is settled against
+	// the version that runs now.
+	build := buildInfo()
+	updCfg := update.ProviderFromEnv(os.Getenv, os.ReadFile, data)
+	log.Print(updCfg.LogLine())
+	if err := update.SettleAttempts(ctx, sqlDB, build.Version, time.Now()); err != nil {
+		log.Printf("update: settle the update log: %v", err)
+	}
+
+	// Browser security headers (#326): HSTS when the public address is https.
+	headerCfg := headerConfig(publicURL)
+	if headerCfg.HSTS {
+		log.Printf("headers: Strict-Transport-Security on (QINQIN_PUBLIC_URL is https)")
+	}
 	var apiJobs api.Jobs
+	var metricsLn net.Listener
+	if metricsCfg.on() && ctx.Err() == nil {
+		if metricsLn, err = net.Listen("tcp", metricsCfg.Addr); err != nil {
+			log.Printf("metrics listen: %v", err)
+			cancelBg()
+			<-mailDone
+			<-pkgsDone
+			return fmt.Errorf("QINQIN_METRICS_ADDR: %w", err)
+		}
+		defer metricsLn.Close()
+	}
 	if ctx.Err() != nil {
 		log.Printf("shutting down: stopped during startup, before listening")
 	} else if ln, err := listen(); err != nil {
@@ -286,9 +391,24 @@ func serve(ctx context.Context, data string, listen func() (net.Listener, error)
 		return err
 	} else {
 		log.Printf("qinqin listening on %s (data: %s)", ln.Addr(), data)
-		srv := newHTTPServer(rootHandler(webdist.Dist, api.New(sqlDB, data, librarySources(data, sqlDB), api.WithAI(aiSvc), api.WithMail(mailSvc), api.WithPush(pushSubject, netguard.GuardPolicy{}), api.WithSecrets(sec.Current, sec.Previous), api.WithOCR(tess), api.WithStageSweeper(bg, 5*time.Minute), api.WithBackgroundGroup(&apiJobs), api.WithTrustedProxies(trusted), api.WithExtensionOrigins(extOrigins), api.WithPackages(pkgs), api.WithBuild(buildInfo()), api.WithUpdateChecker(update.NewChecker(update.Config{Token: os.Getenv("QINQIN_UPDATE_TOKEN")})))))
+		var instrument func(http.Handler) http.Handler
+		var stopMetrics func()
+		if metricsLn != nil {
+			reg := newMetricsRegistry(sqlDB, data, mailSvc)
+			instrument = reg.Instrument
+			msrv := newMetricsServer(reg.Handler(metricsCfg.Token))
+			stopMetrics = serveMetrics(msrv, metricsLn, metricsCfg.Token != "", log.Printf)
+		}
+		handler := api.New(sqlDB, data, librarySources(data, sqlDB), api.WithAI(aiSvc), api.WithMail(mailSvc), api.WithPush(pushSubject, netguard.GuardPolicy{}), api.WithImportPolicy(importPolicyFromEnv(os.Getenv, log.Printf)), api.WithSecrets(sec.Current, sec.Previous), api.WithTokenPolicy(tokens), api.WithOCR(tess), api.WithStageSweeper(bg, 5*time.Minute), api.WithOIDCPolicy(oidcPolicyFromEnv(os.Getenv, log.Printf)), api.WithInactivity(inactivity.DefaultEvery), api.WithBackgroundGroup(&apiJobs), api.WithTrustedProxies(trusted), api.WithExtensionOrigins(extOrigins), api.WithPublicURL(publicURL), api.WithCommonPasswords(common), api.WithPackages(pkgs), api.WithPackRoots(defaultPacks()), api.WithBuild(build), api.WithUpdateChecker(update.NewChecker(update.Config{Token: os.Getenv("QINQIN_UPDATE_TOKEN")})), api.WithUpdateProvider(update.NewProvider(updCfg), update.ParseImage(os.Getenv("QINQIN_IMAGE"))), api.WithReseeder(&bundledReseeder{db: sqlDB, dataDir: data, roots: defaultPacks(), onChange: pkgs.PackChanged}), api.WithOffsite(offsiteJob), api.WithMaintenance(maintForced))
+		// Scheduled off-site backups (#233): checked every minute once the
+		// API has given the runner its backup slot; they stop with bg.
+		runJanitor(func() { offsiteJob.Run(bg, time.Minute) })
+		srv := newHTTPServer(instrumented(instrument, rootHandler(webdist.Dist, handler, headerCfg)))
 		if err := runHTTP(ctx, srv, ln, httpGrace, log.Printf); err != nil {
 			log.Printf("%v", err)
+		}
+		if stopMetrics != nil {
+			stopMetrics()
 		}
 	}
 	if shutdownHooks.afterHTTP != nil {
@@ -376,6 +496,45 @@ func waitStep(name string, done <-chan struct{}, deadline time.Time, logf func(s
 	}
 }
 
+// instrumented wraps h in the metrics middleware when metrics are on; off,
+// h is served as is (no cost).
+func instrumented(instrument func(http.Handler) http.Handler, h http.Handler) http.Handler {
+	if instrument == nil {
+		return h
+	}
+	return instrument(h)
+}
+
+// serveMetrics serves the metrics listener in the background and returns
+// the function that stops it (the main server has stopped by then; a scrape
+// in flight gets a moment to finish).
+func serveMetrics(srv *http.Server, ln net.Listener, withToken bool, logf func(string, ...any)) func() {
+	auth := "no token (loopback only)"
+	if withToken {
+		auth = "bearer token required"
+	}
+	logf("metrics listening on %s (/metrics, %s)", ln.Addr(), auth)
+	if metricsListening != nil {
+		metricsListening(ln.Addr())
+	}
+	served := make(chan struct{})
+	go func() {
+		defer close(served)
+		if err := srv.Serve(ln); err != nil && !errors.Is(err, http.ErrServerClosed) {
+			logf("metrics server: %v", err)
+		}
+	}()
+	return func() {
+		ctx, cancel := context.WithTimeout(context.Background(), 2*time.Second)
+		defer cancel()
+		if err := srv.Shutdown(ctx); err != nil {
+			srv.Close()
+		}
+		<-served
+		logf("metrics server stopped")
+	}
+}
+
 // newHTTPServer is the HTTP server of serve (#170): a client gets 10 s to
 // send its request headers and an idle keep-alive connection is closed after
 // 125 s (longer than Caddy's 2-minute upstream keep-alive, so the proxy
@@ -420,34 +579,38 @@ func lexiconPinyin(st lexicon.Store) sources.Phonetics {
 
 // rootHandler mounts the API on /api/, /hanzi/, /fonts/ and /healthz and the web frontend on
 // everything else. The SPA handler must never shadow the API, and the API's
-// own mux stays the sole owner of its routes.
-func rootHandler(web fs.FS, apiHandler http.Handler) http.Handler {
+// own mux stays the sole owner of its routes. Every response carries the
+// browser security headers (#326, docs/contracts/headers/): the web app's
+// content security policy, which names the hashes of the inline scripts of
+// the build's index.html (SvelteKit's bootstrap), or the API's.
+func rootHandler(web fs.FS, apiHandler http.Handler, cfg secheaders.Config) http.Handler {
+	hashes, err := webdist.InlineScriptHashes(web)
+	if err != nil {
+		// The policy then allows no inline script: the page stays blank
+		// rather than open.
+		log.Printf("%v; the web app's inline scripts are not allowed", err)
+	}
+	api := secheaders.API(apiHandler)
 	mux := http.NewServeMux()
-	mux.Handle("/api/", apiHandler)
-	mux.Handle("/healthz", apiHandler)
+	mux.Handle("/api/", api)
+	mux.Handle("/healthz", api)
 	// Stroke files come from the installed strokes pack (same URL as the
 	// static files of v0.3, so old shells and the worker keep working).
-	mux.Handle("/hanzi/", apiHandler)
+	mux.Handle("/hanzi/", api)
 	// Font pack slices (#97) come from <data>/fonts through the API.
-	mux.Handle("/fonts/", apiHandler)
+	mux.Handle("/fonts/", api)
 	// The trailing-slash form would otherwise fall through to the SPA and
 	// answer 200 HTML to a health probe.
-	mux.Handle("/healthz/{$}", http.RedirectHandler("/healthz", http.StatusPermanentRedirect))
-	mux.Handle("/", webdist.Handler(web))
-	return browserHeaders(mux)
+	mux.Handle("/healthz/{$}", secheaders.API(http.RedirectHandler("/healthz", http.StatusPermanentRedirect)))
+	mux.Handle("/", secheaders.App(hashes, webdist.Handler(web)))
+	return secheaders.Every(cfg, mux)
 }
 
-// browserHeaders adds the headers every response (API, health and static)
-// carries: no Referer is sent from a page of this app (reset and invite
-// links keep their secret in the fragment, but nothing should leak further),
-// and no other site may frame it. There is deliberately no CSP yet.
-func browserHeaders(next http.Handler) http.Handler {
-	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		h := w.Header()
-		h.Set("Referrer-Policy", "no-referrer")
-		h.Set("X-Frame-Options", "DENY")
-		next.ServeHTTP(w, r)
-	})
+// headerConfig is what the browser headers depend on: HSTS when the
+// public address (QINQIN_PUBLIC_URL, as publicURLFromEnv read it) is https
+// (owner decision, 2026-11-27).
+func headerConfig(publicURL string) secheaders.Config {
+	return secheaders.Config{HSTS: secheaders.HSTSFromPublicURL(publicURL)}
 }
 
 // envOr returns the environment variable key, or def when it is empty.

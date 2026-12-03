@@ -44,6 +44,7 @@ var IDs = []string{
 	"counters",         // Japanese counters (#179)
 	"counter-readings", // Japanese number + counter readings (#179)
 	"look-alikes",      // look-alike characters (#228)
+	"translation",      // translation exercises (#307)
 }
 
 var idPattern = regexp.MustCompile(`^[a-z][a-z0-9]*(-[a-z0-9]+)*$`)

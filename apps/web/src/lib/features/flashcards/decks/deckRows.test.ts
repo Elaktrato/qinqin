@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import type { EntryBase } from '$lib/api/types';
 import type { Schedule } from '$lib/studycore/scheduler';
 import type { StudyCard, StudyCardKind } from '$lib/studycore/types';
-import { PAGE_SIZE, deckRows, filterRows, visibleCount, type RowQuery } from './deckRows';
+import { PAGE_SIZE, deckRows, filterRows, visibleCount, wordSuspended, type RowQuery } from './deckRows';
 import type { ScheduleIndex } from './deckStats';
 import * as build from '$lib/testing/study';
 
@@ -97,6 +97,18 @@ describe('deckRows', () => {
 		const bases = new Map([[1, base(1, '好', [['hǎo', 'hao3']])]]);
 		const [row] = deckRows([card('vocab', 1)], 'd1', new Map(), bases);
 		expect(row.written).toBe('好');
+	});
+});
+
+describe('suspended words (#302)', () => {
+	const at = { at: '2026-03-01T00:00:00Z', reason: 'manual' };
+	it('a word reads as suspended only when every card of it is (its own Read the sentence cards aside)', () => {
+		const [all] = deckRows([card('vocab', 1, ['d1'], { suspended: at }), card('writing', 1, ['d1'], { suspended: at })], 'd1', new Map());
+		const [some] = deckRows([card('vocab', 2, ['d1'], { suspended: at }), card('writing', 2)], 'd1', new Map());
+		const [none] = deckRows([card('vocab', 3)], 'd1', new Map());
+		const [withRead] = deckRows([card('vocab', 4, ['d1'], { suspended: at }), card('read', 4, ['d1'], { sentenceId: 9 })], 'd1', new Map());
+		expect([all, some, none, withRead].map(wordSuspended)).toEqual([true, false, false, true]);
+		expect(some.suspended).toBe(1);
 	});
 });
 

@@ -77,35 +77,48 @@ func TestTokenContractFixturesMatchTheServer(t *testing.T) {
 		run  func() (int, any)
 	}{
 		{"create", func() (int, any) {
-			st, out := create(tokenBody("cron sync", "write", 90, nil, "secret-pass-alice"), &write)()
+			st, out := create(tokenBody("cron sync", "write", 90, nil, "Secret-pass-1-alice"), &write)()
 			writeID = int64(out.(map[string]any)["accessToken"].(map[string]any)["id"].(float64))
 			callJSON(t, ts, "GET", "/api/workspaces", write, nil) // a first use
 			return st, out
 		}},
-		{"create_limited", create(tokenBody("reader export", "read", 7, ws, "secret-pass-alice"), &read)},
+		{"create_limited", create(tokenBody("reader export", "read", 7, ws, "Secret-pass-1-alice"), &read)},
 		{"list", func() (int, any) { return callJSON(t, ts, "GET", "/api/account/tokens", alice, nil) }},
 		{"read_only", func() (int, any) {
 			return callJSON(t, ts, "POST", "/api/events/batch", read, map[string]any{"events": []any{}})
 		}},
 		{"not_allowed", func() (int, any) { return callJSON(t, ts, "GET", "/api/auth/me", write, nil) }},
 		{"workspace", func() (int, any) { return callJSON(t, ts, "GET", "/api/sync/pull", read, nil) }},
-		{"invalid_name", create(tokenBody("   ", "read", 30, nil, "secret-pass-alice"), &junk)},
-		{"invalid_days", create(tokenBody("forever", "read", 366, nil, "secret-pass-alice"), &junk)},
+		{"invalid_name", create(tokenBody("   ", "read", 30, nil, "Secret-pass-1-alice"), &junk)},
+		{"invalid_days", create(tokenBody("forever", "read", 366, nil, "Secret-pass-1-alice"), &junk)},
 		{"wrong_password", create(tokenBody("cron sync", "read", 30, nil, "not-the-password"), &junk)},
+		{"code_invalid", func() (int, any) {
+			// A user with an authenticator, on a server that can keep one.
+			e := newMailEnv(t, mailOpts{configure: true})
+			carl := registerUser(t, e.ts.URL, "carl", e.owner)
+			e.enrolTOTP(t, carl, "Secret-pass-1-carl")
+			b := tokenBody("cron sync", "read", 30, nil, "Secret-pass-1-carl")
+			b["code"] = "000000"
+			r := doJSON(t, "POST", e.ts.URL, "/api/account/tokens", carl, b)
+			var out any
+			decodeJSON(t, r, &out)
+			return r.StatusCode, out
+		}},
 		{"foreign_revoke", func() (int, any) {
 			return callJSON(t, ts, "DELETE", "/api/account/tokens/"+strconv.FormatInt(writeID, 10), bob, nil)
 		}},
 		{"limit", func() (int, any) {
 			for i := 0; i < 18; i++ {
-				if st, _ := create(tokenBody("filler", "read", 30, nil, "secret-pass-alice"), &junk)(); st != 201 {
+				if st, _ := create(tokenBody("filler", "read", 30, nil, "Secret-pass-1-alice"), &junk)(); st != 201 {
 					t.Fatalf("filler %d: %d", i, st)
 				}
 			}
-			return create(tokenBody("one too many", "read", 30, nil, "secret-pass-alice"), &junk)()
+			return create(tokenBody("one too many", "read", 30, nil, "Secret-pass-1-alice"), &junk)()
 		}},
 		{"revoke_one", func() (int, any) {
 			return callJSON(t, ts, "DELETE", "/api/account/tokens/"+strconv.FormatInt(writeID, 10), alice, nil)
 		}},
+		{"create_default", create(map[string]any{"name": "nightly", "scope": "read", "workspaceId": nil, "currentPassword": "Secret-pass-1-alice"}, &junk)},
 		{"unauthorized_expired", func() (int, any) { return callJSON(t, ts, "GET", "/api/workspaces", write, nil) }},
 		{"revoke_all", func() (int, any) { return callJSON(t, ts, "DELETE", "/api/account/tokens", alice, nil) }},
 	}

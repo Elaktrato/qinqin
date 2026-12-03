@@ -95,7 +95,7 @@ func TestHouseThemesLead(t *testing.T) {
 	for _, th := range got[1].Themes {
 		extras = append(extras, th.ID)
 	}
-	if want := "qinqin-day,qinqin-night,qinqin-deep"; strings.Join(house, ",") != want {
+	if want := "qinqin-day,qinqin-night,qinqin-deep,qinqin-contrast-light,qinqin-contrast-dark"; strings.Join(house, ",") != want {
 		t.Errorf("qinqin themes %v, want %s", house, want)
 	}
 	if want := "qinqin-neon-light,qinqin-neon-dark,qinqin-pigment-light,qinqin-pigment-dark,qinqin-pop-light,qinqin-pop-dark"; strings.Join(extras, ",") != want {
@@ -196,5 +196,46 @@ func TestBuiltinMatchesTheMockup(t *testing.T) {
 			b, _ := json.Marshal(accents[a.Key])
 			check("accent:"+a.Key, a.Color, b)
 		}
+	}
+}
+
+// The high-contrast pair (#234) passes a stricter bar than the review: every
+// text colour (text, muted, bad, the grades) and every accent reaches 7:1
+// (WCAG AAA) on panel, chrome and raised, and button text on every accent
+// reaches 7:1 too.
+func TestHighContrastThemesReachAAA(t *testing.T) {
+	const aaa = 7.0
+	want := map[string]string{HighContrastLight: "light", HighContrastDark: "dark"}
+	found := 0
+	for _, p := range Builtin() {
+		for _, th := range p.Themes {
+			scheme, ok := want[th.ID]
+			if !ok {
+				continue
+			}
+			found++
+			if p.Manifest.ID != "qinqin" || th.Scheme != scheme {
+				t.Errorf("%s: pack %s scheme %s, want the qinqin pack, %s", th.ID, p.Manifest.ID, th.Scheme, scheme)
+			}
+			c := th.Colors
+			fgs := map[string]string{"text": c.Text, "muted": c.Muted, "bad": c.Bad, "good": c.Good, "warn": c.Warn,
+				"gradeAgain": c.GradeAgain, "gradeHard": c.GradeHard, "gradeGood": c.GradeGood, "gradeEasy": c.GradeEasy}
+			for _, a := range th.Accents {
+				fgs["accent:"+a.Key] = a.Color
+				if d := Derive(th, a.Key); Ratio(d.OnAccent, d.Accent) < aaa {
+					t.Errorf("%s: on-accent on %s %.2f:1, want %.0f", th.ID, a.Key, Ratio(d.OnAccent, d.Accent), aaa)
+				}
+			}
+			for name, fg := range fgs {
+				for bgName, bg := range map[string]string{"panel": c.Panel, "chrome": c.Chrome, "raised": c.Raised} {
+					if r := Ratio(fg, bg); r < aaa {
+						t.Errorf("%s: %s on %s %.2f:1, want %.0f", th.ID, name, bgName, r, aaa)
+					}
+				}
+			}
+		}
+	}
+	if found != 2 {
+		t.Fatalf("%d high-contrast themes, want %s and %s", found, HighContrastLight, HighContrastDark)
 	}
 }

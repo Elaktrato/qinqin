@@ -111,6 +111,32 @@ describe('weekSummary', () => {
 		expect(() => weekSummary(weekPasses, { ...inputsOf(base), monday: '2026-11-23' })).toThrow(RangeError);
 	});
 
+	it('counts each other goal of the week apart, the main goal line unchanged (#162)', () => {
+		const input = inputsOf(base);
+		const days = (s: ReturnType<typeof weekSummary>) => s.days.filter((d) => d.state !== 'upcoming').map((d) => d.date);
+		const plain = weekSummary(new Map() as WeekPasses, input);
+		const [first, second] = days(plain);
+		const row = parseGoalsRow({
+			version: 1,
+			history: [{ from: '2026-01-01', metric: 'flashcards:new', target: 1 }],
+			others: [
+				// A goal no review can miss: every counted day of the week is met.
+				{ id: 'easy', history: [{ from: '2026-01-01', metric: 'flashcards:studyTime', target: 1440 }, { from: second, metric: 'flashcards:new', target: 1 }] },
+				// Retired before the week: not listed.
+				{ id: 'gone', history: [{ from: '2026-01-01', metric: 'flashcards:new', target: 5 }, { from: '2026-02-01', metric: null, target: null }] }
+			]
+		}) as GoalsRow;
+		const summary = weekSummary(new Map() as WeekPasses, { ...input, goals: row });
+		const main = weekSummary(new Map() as WeekPasses, { ...input, goals: parseGoalsRow({ version: 1, history: row.history }) as GoalsRow });
+		expect(summary.goal).toEqual(main.goal);
+		expect(summary.otherGoals.map((g) => g.id)).toEqual(['easy']);
+		// The goal of its last day in the week names it; the days count as the main line counts them.
+		expect(summary.otherGoals[0]).toMatchObject({ metric: 'flashcards:new', target: 1 });
+		expect(summary.otherGoals[0].of).toBeGreaterThan(0);
+		expect(first).not.toBe(second);
+		expect(plain.otherGoals).toEqual([]);
+	});
+
 	it('counts drill answer days of the workspace in the streak', () => {
 		const input = inputsOf(base);
 		const plain = weekSummary(weekPasses, input).streak;

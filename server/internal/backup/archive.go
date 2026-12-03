@@ -11,6 +11,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"os"
 	"sort"
 	"strconv"
 	"strings"
@@ -20,6 +21,8 @@ import (
 	"qinqin/internal/ai"
 	"qinqin/internal/avatar"
 	"qinqin/internal/events"
+	"qinqin/internal/intake"
+	"qinqin/internal/library"
 	"qinqin/internal/sentences"
 )
 
@@ -71,6 +74,7 @@ var (
 // read); the iterators read an entry again when the restore applies it.
 type Archive struct {
 	zr         *zip.ReadCloser
+	size       int64
 	files      map[string]*zip.File
 	sizes      map[string]int64
 	Manifest   Manifest
@@ -134,7 +138,12 @@ func Open(path string) (*Archive, error) {
 	if err != nil {
 		return nil, invalid("this is not a readable zip archive")
 	}
-	a := &Archive{zr: zr, files: map[string]*zip.File{}, sizes: map[string]int64{}, bookFiles: map[int64]bool{}}
+	info, err := os.Stat(path)
+	if err != nil {
+		zr.Close()
+		return nil, invalid("this is not a readable zip archive")
+	}
+	a := &Archive{zr: zr, size: info.Size(), files: map[string]*zip.File{}, sizes: map[string]int64{}, bookFiles: map[int64]bool{}}
 	if err := a.validate(); err != nil {
 		zr.Close()
 		return nil, err
@@ -160,6 +169,22 @@ func (a *Archive) validate() error {
 			return invalid("an entry uses an unsupported compression method")
 		}
 		a.files[f.Name] = f
+	}
+	// The intake's archive rules (#324): no links or special files, no
+	// overlapping members, no member compressed like a bomb. The caps on
+	// the bytes read still apply to every member.
+	lim := intake.BackupZip
+	lim.MaxEntries, lim.MaxTotal = capEntries, capTotal
+	lim.MaxEntry = min(lim.MaxEntry, capTotal)
+	if err := intake.CheckZip(&a.zr.Reader, a.size, lim); err != nil {
+		var ae *intake.ArchiveError
+		if errors.As(err, &ae) && (ae.Reason == intake.ReasonSize || ae.Reason == intake.ReasonEntries) {
+			return tooLarge("%s", ae.Detail)
+		}
+		if errors.As(err, &ae) {
+			return invalid("%s", ae.Detail)
+		}
+		return invalid("the archive is damaged or truncated")
 	}
 	mf, ok := a.files[NameManifest]
 	if !ok {
@@ -405,7 +430,8 @@ func (a *Archive) validate() error {
 	}); err != nil {
 		return err
 	}
-	// book content: only for books listed in books.json, syntax-checked as a stream
+	// book content: only for books listed in books.json, decoded chapter by
+	// chapter as the reader's chapter list within the EPUB import's limits
 	for name := range a.files {
 		kind, id, _ := KnownName(name)
 		if kind != KindBook {
@@ -414,7 +440,7 @@ func (a *Archive) validate() error {
 		if !bookIDs[id] {
 			return invalid("a book file belongs to no book of the archive")
 		}
-		if err := read(name, func(r io.Reader) error { return checkJSONArrayStream(r, name) }); err != nil {
+		if err := read(name, func(r io.Reader) error { return checkBookStream(r, name) }); err != nil {
 			return err
 		}
 		a.bookFiles[id] = true
@@ -544,35 +570,57 @@ func decodeStrict(b []byte, v any) error {
 	return nil
 }
 
-// checkJSONArrayStream verifies that r is one JSON array, token by token
-// (memory O(depth), whatever the size).
-func checkJSONArrayStream(r io.Reader, name string) error {
-	dec := json.NewDecoder(r)
-	t, err := dec.Token()
-	if d, ok := t.(json.Delim); err != nil || !ok || d != '[' {
+// The limits a restored book file keeps: the same as an EPUB import's
+// (internal/library/epub), so a restore stores nothing an import would refuse.
+const (
+	maxBookText       = 32 << 20 // title, run and ruby bytes
+	maxBookRuns       = 2_000_000
+	maxBookParagraphs = 500_000
+	maxBookChapters   = 2000
+)
+
+// checkBookStream verifies that r is a book's content file: one JSON array
+// of chapters ({"title", "paragraphs": [[{"text", "ruby"}]], "vertical"}),
+// decoded one chapter at a time, within the import limits (#330 review
+// uploads-2). Anything else, a number for a title or a paragraph that is not
+// a list of runs, is refused before the restore writes a file.
+func checkBookStream(r io.Reader, name string) error {
+	keep := func(err error, format string) error {
 		var ie *InvalidError
 		if errors.As(err, &ie) {
 			return err
 		}
-		return invalid("%s is not a JSON array", name)
+		return invalid(format, name)
 	}
-	depth := 1
-	for depth > 0 {
-		t, err := dec.Token()
-		if err != nil {
-			var ie *InvalidError
-			if errors.As(err, &ie) {
-				return err
-			}
-			return invalid("%s is not valid JSON", name)
+	dec := json.NewDecoder(r)
+	t, err := dec.Token()
+	if d, ok := t.(json.Delim); err != nil || !ok || d != '[' {
+		return keep(err, "%s is not a list of chapters")
+	}
+	var text, runs, paras, chapters int
+	for dec.More() {
+		var ch library.Chapter
+		if err := dec.Decode(&ch); err != nil {
+			return keep(err, "%s holds something that is not a chapter")
 		}
-		if d, ok := t.(json.Delim); ok {
-			if d == '[' || d == '{' {
-				depth++
-			} else {
-				depth--
+		chapters++
+		text += len(ch.Title)
+		paras += len(ch.Paragraphs)
+		for _, p := range ch.Paragraphs {
+			runs += len(p)
+			for _, run := range p {
+				text += len(run.Text) + len(run.Ruby)
 			}
 		}
+		if !utf8.ValidString(ch.Title) {
+			return invalid("%s holds a chapter title that is not UTF-8", name)
+		}
+		if chapters > maxBookChapters || paras > maxBookParagraphs || runs > maxBookRuns || text > maxBookText {
+			return invalid("%s is larger than a book may be", name)
+		}
+	}
+	if t, err := dec.Token(); err != nil || t != json.Delim(']') {
+		return keep(err, "%s is not a list of chapters")
 	}
 	if _, err := dec.Token(); err != io.EOF {
 		return invalid("%s has trailing data", name)
@@ -585,7 +633,7 @@ func okText(s string, max int) bool {
 }
 
 func (a *Archive) checkAccount() error {
-	if !okText(a.Account.Username, 200) || len(a.Account.TimeZones) > 200 || len(a.Account.Features) > 1000 {
+	if !okText(a.Account.Username, 200) || len(a.Account.TimeZones) > 200 || len(a.Account.Features) > 1000 || len(a.Account.OwnThemes) > 1000 {
 		return invalid("account.json is malformed")
 	}
 	for _, tz := range a.Account.TimeZones {

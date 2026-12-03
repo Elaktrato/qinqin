@@ -59,14 +59,26 @@ classical line (书 "abbr. for 書經", 水 "surname Shui", 云 "(classical) to 
 sense is minor, its later glosses too ("Shui ethnic group"); a minor-looking gloss later in an everyday sense leaves
 it everyday (喝 "to drink; variant of 嗬"). Capitalised pinyin alone does not make a line minor.
 
+## Short senses (#373)
+
+A sense tagged **`short`** is a short meaning: a `glosses-json` dictionary (`ja-glosses-openjlpt`, Waller's glosses
+via OpenJLPT) tags every sense it adds, with the line's reading as a reading tag. Its unmarked glosses are a unit of
+class `short`; its marked glosses form a sensitive unit as usual. When an entry has a short unit (after the pin),
+every other unit is folded behind it: cards and the lookup popup show the short meaning with the rest behind "more",
+the entry page shows every unit (it ignores folding), the dictionary that gave it included. A client shows the tag
+nowhere as a chip. In the popup, the short sense of a dictionary the workspace hides counts as an ordinary sense (its
+tag is ignored), so hiding the dictionary brings the full popup back.
+
 ## Units, order and folding
 
-1. Each sense gives at most two **units**, in this order: its unmarked glosses (class `everyday`, or `minor` for a
-   minor sense; `mark` null), then its marked glosses (class `sensitive`, `mark` the strongest of theirs). Glosses
-   keep their order inside a unit; a sense without glosses gives none.
-2. **Order:** every everyday unit in sense order, then every minor unit, then every sensitive unit.
-3. **Folding:** sensitive units are `folded` unless the entry has no everyday and no minor unit (a word whose only
-   meaning is vulgar, 鸡巴: it is shown, marked, in the stored order). Minor units are never folded.
+1. Each sense gives at most two **units**, in this order: its unmarked glosses (class `short` for a short sense,
+   `everyday`, or `minor` for a minor sense; `mark` null), then its marked glosses (class `sensitive`, `mark` the
+   strongest of theirs). Glosses keep their order inside a unit; a sense without glosses gives none.
+2. **Order:** every short unit in sense order, then every everyday unit, then every minor unit, then every sensitive
+   unit.
+3. **Folding:** sensitive units are `folded` unless the entry has no short, no everyday and no minor unit (a word
+   whose only meaning is vulgar, 鸡巴: it is shown, marked, in the stored order). With a short unit, every everyday
+   and minor unit is folded too; otherwise minor units are never folded.
 4. **The one gloss** a list shows is the first gloss of the first unit (`gloss` in the fixture).
 
 ## Where clients apply it
@@ -82,5 +94,6 @@ it everyday (喝 "to drink; variant of 嗬"). Capitalised pinyin alone does not 
   entry keeps them for completeness).
 - **Server lists:** the `gloss` of `GET /api/starter-sets/{id}` entries (pinned to the word's `reading`) and of
   `GET /api/frequency-packs/{id}/top` entries, the
-  first gloss per dictionary of `GET /api/search` hits, the `gloss` of an entry's `characters`, and the glosses an AI
-  example request is given (folded units left out).
+  first gloss per dictionary of `GET /api/search` hits (there only folded sensitive units are skipped, not the units
+  a short sense folds), the `gloss` of an entry's `characters`, and the glosses an AI
+  example request is given (folded sensitive units left out).

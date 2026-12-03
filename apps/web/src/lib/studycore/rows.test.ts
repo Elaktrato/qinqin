@@ -11,6 +11,7 @@ import {
 	cardRow,
 	deckOf,
 	deckRow,
+	foreignCard,
 	identityOf,
 	limitsOf,
 	limitsRow,
@@ -35,6 +36,8 @@ interface RowsCase {
 	name: string;
 	collection: StudyCollection;
 	valid: boolean;
+	/** A card of a foreign kind (contract 61): valid on the server, protected and skipped here. */
+	foreign?: boolean;
 	row: Record<string, unknown>;
 }
 
@@ -59,8 +62,16 @@ describe('study rows contract (docs/contracts/study/rows.json)', () => {
 			const parsed = parseRow(c.collection, structuredClone(c.row));
 			if (!c.valid) {
 				expect(parsed).toBeNull();
+				expect(foreignCard(structuredClone(c.row))).toBe(false);
 				return;
 			}
+			if (c.foreign === true) {
+				// A valid row of a kind this version does not study (contract 61): not loaded, protected quietly.
+				expect(parsed).toBeNull();
+				expect(foreignCard(structuredClone(c.row))).toBe(true);
+				return;
+			}
+			expect(foreignCard(structuredClone(c.row))).toBe(false);
 			expect(parsed).not.toBeNull();
 			// Encoding back gives the fixture row as JSON values.
 			expect(JSON.parse(JSON.stringify(serializeRow(parsed!)))).toEqual(c.row);
@@ -69,6 +80,52 @@ describe('study rows contract (docs/contracts/study/rows.json)', () => {
 			expect(identityOf(c.collection, parsed!)).toBe(want);
 		});
 	}
+
+	it('keeps a newer client\'s kinds in skipKinds and cardTypes through a read and a write (contract 61)', () => {
+		const vocab = (rowsFixture.cases as RowsCase[])[0].row;
+		const card = parseRow('cards', { ...vocab, skipKinds: ['tone', 'flash'] }) as CardRow;
+		expect(card).not.toBeNull();
+		const study = cardOf(card);
+		expect(study.skipKinds).toEqual(['tone']);
+		expect(study.keptSkipKinds).toEqual(['flash']);
+		// An edit of the known kinds writes the foreign one back after them.
+		expect(cardRow({ ...study, skipKinds: ['writing', 'tone'] }, card.extra).skipKinds).toEqual(['writing', 'tone', 'flash']);
+		expect(cardRow({ ...study, skipKinds: [] }, card.extra).skipKinds).toEqual(['flash']);
+		const ds = (rowsFixture.cases as RowsCase[]).find((c) => c.collection === 'deckSettings' && c.valid)!.row;
+		const settings = parseRow('deckSettings', { ...ds, cardTypes: ['cloze', 'flash'] }) as DeckSettingsRow;
+		expect(settings).not.toBeNull();
+		const s = settingsOf(settings);
+		expect(s.cardTypes).toEqual(['cloze']);
+		expect(s.keptCardTypes).toEqual(['flash']);
+		expect(settingsRow({ ...s, cardTypes: ['reverse', 'cloze'] }).cardTypes).toEqual(['reverse', 'cloze', 'flash']);
+		expect(settingsRow({ ...s, cardTypes: [] }).cardTypes).toEqual(['flash']);
+	});
+
+	it('a vocab card with a newer client\'s skip kind, a leech mark (#66) and other extra members loses nothing on write', () => {
+		const vocab = (rowsFixture.cases as RowsCase[])[0].row;
+		const extra = {
+			leech: { at: '2026-11-30T09:00:00Z', lapses: 8 },
+			suspended: { at: '2026-11-30T09:00:00Z', reason: 'leech' },
+			futureMember: { x: 1 }
+		};
+		const row = parseRow('cards', { ...vocab, skipKinds: ['listening', 'flash'], extra }) as CardRow;
+		expect(row).not.toBeNull();
+		const card = cardOf(row);
+		expect(card.skipKinds).toEqual(['listening']);
+		expect(card.keptSkipKinds).toEqual(['flash']);
+		expect(card.leech).toEqual({ at: '2026-11-30T09:00:00Z', lapses: 8 });
+		// Moving the card (another deck) writes everything back: the foreign kind after the known ones, the mark,
+		// the suspension and the member this version does not know.
+		const written = cardRow({ ...card, deckIds: ['general', 'd2'] }, row.extra);
+		expect(written.skipKinds).toEqual(['listening', 'flash']);
+		expect(written.extra).toEqual(extra);
+		expect(parseRow('cards', { ...written, workspaceId: 7, updatedAt: '2026-11-30T10:00:00Z' })).not.toBeNull();
+		// Clearing the mark (the card is no leech any more) keeps the foreign kind.
+		const cleared = cardRow({ ...card, leech: undefined }, row.extra);
+		expect(cleared.skipKinds).toEqual(['listening', 'flash']);
+		expect(cleared.extra).not.toHaveProperty('leech');
+		expect(cleared.extra).toHaveProperty('futureMember');
+	});
 
 	it('never parses a row of an unknown collection', () => {
 		expect(parseRow('card' as StudyCollection, (rowsFixture.cases as RowsCase[])[0].row)).toBeNull();

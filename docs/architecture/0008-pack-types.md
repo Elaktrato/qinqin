@@ -4,7 +4,7 @@
 
 Accepted
 
-Touched by: #179, #182, #216, #221, #274, #299. A merge from one of these issues that changes what this record names updates the record.
+Touched by: #179, #182, #216, #221, #230, #274, #299. A merge from one of these issues that changes what this record names updates the record.
 
 ## Context
 
@@ -15,7 +15,7 @@ the types; the type's behaviour, the manifest, pack loading and the not-found er
 manifest, `packs` held a twelve-way `errors.Is` chain, and the registry rows were written in three different
 ways (some rewrote every row on every import). #192 made one pack system; the plan is
 `docs/superpowers/plans/2026-11-24-pack-system.md`. #179 (measure words) and #182 (pitch accent) may add
-types. #179 decided against a pack type (its plan's Ruling): the Chinese measure words are read from the installed CC-CEDICT at request time, and the Japanese counters table is project data embedded in `server/internal/counters`, like the Starter lists. #216 added `images` (pictures and a word mapping) as the last row, the way the record asks of a type that only adds; #274 gave it its data package (`images`), steps 6 and 7 below; #221 appended `course` (one course's skeleton, no data package) after it.
+types. #179 decided against a pack type (its plan's Ruling): the Chinese measure words are read from the installed CC-CEDICT at request time, and the Japanese counters table is project data embedded in `server/internal/counters`, like the Starter lists. #216 added `images` (pictures and a word mapping) as the last row, the way the record asks of a type that only adds; #274 gave it its data package (`images`), steps 6 and 7 below; #221 appended `course` (one course's skeleton, no data package) after it, and #230 `origins` (character origins, no data package, served per entry) after that.
 
 ## Decision
 
@@ -35,8 +35,8 @@ types. #179 decided against a pack type (its plan's Ruling): the Chinese measure
   terms. `pack` cannot hold the behaviour: the type packages import `pack`.
 - **Every generic place loops over the table**: the manifest validation, `List`, `Find`, `Supported`,
   `Installable`, `RegistryTerms`, `Import`, `Uninstall` (one `pack.ErrNotFound` check), the seed order
-  (`importRank` in `server/cmd/qinqin/seed.go`), the startup licence check (`staleCheckTables` in
-  `server/cmd/qinqin/packcheck.go`), the data package plan (`registries` and `Plan` in
+  (`importRank` in `server/cmd/qinqin/seed.go`), the startup licence check and `qinqin doctor` (`FindStaleTerms` in
+  `server/internal/doctor/packs.go`), the data package plan (`registries` and `Plan` in
   `server/internal/datapkg/spec.go`) and `AffectedIDs`.
 - **One way to write a registry row**: `UpsertRegistry`, the `IS NOT excluded` upsert. An unchanged pack is
   not written, and its data rows are skipped (by a `content_hash` column, or by comparing the stored rows and
@@ -135,7 +135,7 @@ Not allowed:
 - `server/internal/pack/manifest_messages_test.go`: `TestManifestMessagesArePinned`;
   `server/internal/pack/upsert_test.go`: `TestUpsertRegistry`.
 - `server/cmd/qinqin/seed_order_test.go`: `TestSeedOrderIsPinned`, `TestSeedOrderAcrossRootsIsByPath`; `server/cmd/qinqin/packtype_test.go`:
-  `TestLicenceCheckAndSeedCoverEveryPackType`; `server/internal/datapkg/packtype_test.go`:
+  `TestSeedCoversEveryPackType` (the licence check reads every registry of `pack.All` itself: `doctor.FindStaleTerms`, #309); `server/internal/datapkg/packtype_test.go`:
   `TestPackageTypesFollowThePackTypeTable`.
 - Review: a new hand-written list of types, a stage check that belongs to every type, a transaction that
   bypasses `BeginWrite` (the concurrency test catches it only for the transactions an import or uninstall of

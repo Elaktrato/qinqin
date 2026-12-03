@@ -69,7 +69,7 @@ export async function loadNotebook(session: Session, workspace: Workspace, now: 
 	const cards = new Map(history.cards.map((card) => [card.id, card]));
 	const ctxOfDay = contextForData(session.zone, history, workspace.id, now.getTime());
 	const notebookCards = notebookCardIds(items);
-	const dueCards = dueCardIds(notebookCards, history.reviews, now, activeWeights(history), ctxOfDay);
+	const dueCards = dueCardIds(notebookCards, history.reviews, now, activeWeights(history), ctxOfDay, cards);
 	const cardDecks = [...new Set(dueCards.flatMap((id) => cards.get(id)?.deckIds ?? []))];
 	return {
 		items,

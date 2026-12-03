@@ -27,9 +27,9 @@ describe('parseSettingsTab', () => {
 		for (const tab of SETTINGS_TABS) expect(parseSettingsTab(tab, true)).toBe(tab);
 	});
 
-	it('hides the Data tab from everyone else', () => {
-		expect(parseSettingsTab('data', false)).toBe('workspaces');
-		expect(parseSettingsTab('data')).toBe('workspaces');
+	it('opens the Data tab for everyone (#318)', () => {
+		expect(parseSettingsTab('data', false)).toBe('data');
+		expect(parseSettingsTab('data')).toBe('data');
 		expect(parseSettingsTab('data', true)).toBe('data');
 		expect(SETTINGS_TAB_LABELS.data).toBe('Data');
 	});
@@ -73,22 +73,34 @@ describe('features tab', () => {
 
 describe('account tab', () => {
 	it('is visible to everyone, between AI and Data', () => {
-		expect(visibleSettingsTabs(false)).toEqual(['workspaces', 'layout', 'appearance', 'study', 'features', 'notifications', 'ai', 'account']);
+		expect(visibleSettingsTabs(false)).toEqual(['workspaces', 'layout', 'appearance', 'study', 'keyboard', 'features', 'notifications', 'ai', 'account', 'privacy', 'data']);
 		expect(visibleSettingsTabs(true)).toEqual([
 			'workspaces',
 			'layout',
 			'appearance',
 			'study',
+			'keyboard',
 			'features',
 			'notifications',
 			'ai',
 			'account',
+			'privacy',
 			'data',
 			'admin'
 		]);
 		expect(SETTINGS_TAB_LABELS.account).toBe('Account');
 		expect(parseSettingsTab('account')).toBe('account');
 		expect(settingsTabHref('account')).toBe('/settings?tab=account');
+	});
+});
+
+describe('keyboard tab (#306)', () => {
+	it('is visible to everyone, after Study, and deep-linkable', () => {
+		expect(SETTINGS_TABS.indexOf('keyboard')).toBe(SETTINGS_TABS.indexOf('study') + 1);
+		expect(parseSettingsTab('keyboard')).toBe('keyboard');
+		expect(SETTINGS_TAB_LABELS.keyboard).toBe('Keyboard');
+		expect(settingsTabHref('keyboard')).toBe('/settings?tab=keyboard');
+		expect(settingsTitleParts('keyboard', null)).toEqual(['Keyboard', 'Settings']);
 	});
 });
 
@@ -123,8 +135,8 @@ describe('tabKeyTarget', () => {
 });
 
 describe('visibleSettingsTabs', () => {
-	it('shows the Data and Admin tabs to admins only, Admin last', () => {
-		expect(visibleSettingsTabs(false)).not.toContain('data');
+	it('shows the Admin tab to admins only, Admin last; Data to everyone (#318)', () => {
+		expect(visibleSettingsTabs(false)).toContain('data');
 		expect(visibleSettingsTabs(false)).not.toContain('admin');
 		const admin = visibleSettingsTabs(true);
 		expect(admin.slice(-2)).toEqual(['data', 'admin']);
@@ -139,9 +151,12 @@ describe('the Admin tab', () => {
 		expect(SETTINGS_TAB_LABELS.admin).toBe('Admin');
 	});
 	it('has the sections Users, Invites, Email, Security with Users as the default', () => {
-		expect([...ADMIN_SECTIONS]).toEqual(['users', 'invites', 'email', 'security', 'backup', 'updates']);
+		expect([...ADMIN_SECTIONS]).toEqual(['dashboard', 'users', 'overview', 'groups', 'announcements', 'reports', 'corrections', 'invites', 'signups', 'email', 'security', 'signin', 'inactivity', 'backup', 'storage', 'health', 'updates', 'maintenance']);
+		expect(parseAdminSection('health')).toBe('health');
+		expect(parseAdminSection('dashboard')).toBe('dashboard');
 		expect(parseAdminSection(null)).toBe('users');
 		expect(parseAdminSection('invites')).toBe('invites');
+		expect(parseAdminSection('storage')).toBe('storage');
 		expect(parseAdminSection('email')).toBe('email');
 		expect(parseAdminSection('nope')).toBe('users');
 		expect(adminSectionHref('security')).toBe('/settings?tab=admin&section=security');
@@ -173,5 +188,20 @@ describe('the Appearance tab', () => {
 		expect(SETTINGS_TAB_LABELS.appearance).toBe('Appearance');
 		expect(settingsTabHref('appearance')).toBe('/settings?tab=appearance');
 		expect(settingsTitleParts('appearance', null)).toEqual(['Appearance', 'Settings']);
+	});
+});
+
+describe('the Privacy tab and the Reports section (#329)', () => {
+	it('Privacy is for everyone, after Account', () => {
+		expect(visibleSettingsTabs(false)).toContain('privacy');
+		expect(SETTINGS_TABS.indexOf('privacy')).toBe(SETTINGS_TABS.indexOf('account') + 1);
+		expect(parseSettingsTab('privacy')).toBe('privacy');
+		expect(settingsTabHref('privacy')).toBe('/settings?tab=privacy');
+		expect(SETTINGS_TAB_LABELS.privacy).toBe('Privacy');
+	});
+	it('Reports is an Admin section', () => {
+		expect(ADMIN_SECTIONS).toContain('reports');
+		expect(parseAdminSection('reports')).toBe('reports');
+		expect(adminSectionHref('reports')).toBe('/settings?tab=admin&section=reports');
 	});
 });

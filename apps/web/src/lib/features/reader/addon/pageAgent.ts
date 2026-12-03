@@ -8,7 +8,7 @@ import { caretUnderPoint } from '../dom';
 import type { AddonBrowser } from './browserApi';
 import { cutSentence, pageRuns, rangeOf, type PageCut, type PageRuns } from './pageText';
 import { CONNECT, frameMessage, parsePageMessage, type FrameMessage, type Rect } from './protocol';
-import { UNCONFIGURED, triggerHeld, type PageSettings } from './settings';
+import { UNCONFIGURED, lookupsActive, triggerHeld, type PageSettings } from './settings';
 import { parsePageSettingsMessage } from './worker';
 
 /** The reader's hover debounce (useLookup.svelte.ts). */
@@ -58,9 +58,12 @@ export class PageAgent {
 		this.#caretAt = caretAt;
 	}
 
-	/** Whether the add-on is set up: a server, a token and a workspace (the background says; the page never sees the token). */
-	get configured(): boolean {
-		return this.#settings.configured;
+	/**
+	 * Whether the add-on looks up: set up (a server, a token and a workspace) and switched on in the toolbar panel
+	 * (#372). The background says; the page never sees the token.
+	 */
+	get active(): boolean {
+		return lookupsActive(this.#settings);
 	}
 
 	/** start listens on the page; returns the stop. */
@@ -86,7 +89,14 @@ export class PageAgent {
 		win.document.addEventListener('visibilitychange', onHide);
 		const stopSettings = this.#browser.onPageSettingsChange((message) => {
 			const settings = parsePageSettingsMessage(message);
-			if (settings !== null) this.#settings = settings;
+			if (settings === null) return;
+			this.#settings = settings;
+			// Switched off (or no longer set up): nothing stays open or waits to look up.
+			if (!this.active) {
+				clearTimeout(this.#timer);
+				this.#pointing = false;
+				if (this.#open) this.#send({ type: 'close' });
+			}
 		});
 		return () => {
 			clearTimeout(this.#timer);
@@ -103,7 +113,7 @@ export class PageAgent {
 	}
 
 	#move(e: PointerEvent): void {
-		if (e.pointerType !== 'mouse' || !this.configured) return;
+		if (e.pointerType !== 'mouse' || !this.active) return;
 		// Over a popup the frame takes the pointer (nested lookups, buttons); elsewhere the page keeps it.
 		if (this.#open && inRects(this.#rects, e.clientX, e.clientY)) {
 			clearTimeout(this.#timer);

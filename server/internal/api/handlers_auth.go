@@ -10,6 +10,7 @@ import (
 	"slices"
 
 	"qinqin/internal/auth"
+	"qinqin/internal/metrics"
 	"qinqin/internal/model"
 )
 
@@ -20,6 +21,10 @@ type credentials struct {
 	DeviceName string  `json:"deviceName"` // login only; a client's own label for the session
 	Email      *string `json:"email"`      // register only
 	Invite     string  `json:"invite"`     // register only: the token from an invite link
+	// Website is a honeypot (register only, #321): the form hides it from
+	// people, so a filled one is a bot. It answers like a queued sign-up and
+	// stores nothing.
+	Website string `json:"website"`
 }
 
 // handleRegister creates a user (registration spec section 2). Order: the
@@ -27,7 +32,9 @@ type credentials struct {
 // everyone else, the legacy admin path (a valid unrestricted admin creates
 // a non-admin with the given password), then the instance mode: closed refuses,
 // invite needs a valid invite, open takes anyone (an invite supplied in
-// either mode is spent and must be valid). Registering never makes an
+// either mode is spent and must be valid), approval queues the sign-up for an
+// administrator (#321: 202 pending, no account until approved; a server
+// admin's invite skips the queue, a group admin's is spent and queued). Registering never makes an
 // administrator: serve bootstraps the first one before the port opens, or
 // the operator creates it with `qinqin adduser --admin` (#211); an empty
 // instance is closed whatever its stored mode. Every password hash runs behind
@@ -96,7 +103,18 @@ func (s *server) handleRegister(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusForbidden, "invite_invalid", inviteInvalidMessage)
 		return
 	}
-	if useInvite {
+	queue := !isAdmin && set.Registration == "approval"
+	if queue && useInvite {
+		q, err := auth.InviteQueues(r.Context(), s.db, req.Invite)
+		if errors.Is(err, auth.ErrInviteInvalid) {
+			writeError(w, http.StatusForbidden, "invite_invalid", inviteInvalidMessage)
+			return
+		} else if err != nil {
+			internal()
+			return
+		}
+		queue = q
+	} else if useInvite {
 		if _, err := auth.CheckInvite(r.Context(), s.db, req.Invite); errors.Is(err, auth.ErrInviteInvalid) {
 			writeError(w, http.StatusForbidden, "invite_invalid", inviteInvalidMessage)
 			return
@@ -116,12 +134,22 @@ func (s *server) handleRegister(w http.ResponseWriter, r *http.Request) {
 		}
 		return
 	}
-	if err := auth.CheckPassword(req.Username, req.Password); err != nil {
-		writeError(w, http.StatusUnprocessableEntity, "weak_password", auth.PolicyReason(err))
+	if !s.checkNewPassword(w, r, req.Username, req.Password) {
 		return
 	}
 	nu := auth.NewUser{Username: req.Username, EmailVerified: isAdmin}
-	if !s.applyEmail(w, r, set.EmailPolicy, req.Email, &nu, 0) {
+	// Whether an address is in use is never told to someone registering
+	// (#325): their address is stored unverified, and only the account that
+	// proves it owns it. An administrator's address counts as verified, and
+	// they may learn that it is taken.
+	if isAdmin && !s.applyEmail(w, r, set.EmailPolicy, req.Email, &nu, 0) {
+		return
+	}
+	if !isAdmin && !s.applyEmailFormat(w, r, set.EmailPolicy, req.Email, &nu) {
+		return
+	}
+	if queue {
+		s.queueRegistration(w, r, req, nu)
 		return
 	}
 	var u model.User
@@ -167,6 +195,7 @@ func (s *server) handleRegister(w http.ResponseWriter, r *http.Request) {
 				log.Printf("auth: audit of a created user failed: %v", aerr)
 			}
 		}
+		s.applyNewAccountDefaults(r.Context(), u.ID) // #314: its groups (an invite's), then the server
 		writeJSON(w, http.StatusCreated, u)
 	}
 }
@@ -174,6 +203,7 @@ func (s *server) handleRegister(w http.ResponseWriter, r *http.Request) {
 const (
 	registrationClosedMessage = "Registration is closed. Ask an administrator for an invite link or an account."
 	inviteInvalidMessage      = "This invite link is no longer valid."
+	accountPendingMessage     = "Your sign-up is waiting for an administrator's approval."
 )
 
 // applyEmailFormat validates the request's email against the policy and
@@ -201,8 +231,8 @@ func (s *server) applyEmailFormat(w http.ResponseWriter, r *http.Request, policy
 	return true
 }
 
-// applyEmail is applyEmailFormat plus the "taken" lookup (registration and
-// admin routes, where the caller is allowed to learn it).
+// applyEmail is applyEmailFormat plus the "taken" lookup (administrators,
+// who are allowed to learn it; their addresses count as verified).
 func (s *server) applyEmail(w http.ResponseWriter, r *http.Request, policy string, email *string, nu *auth.NewUser, exceptID int64) bool {
 	if !s.applyEmailFormat(w, r, policy, email, nu) {
 		return false
@@ -291,12 +321,22 @@ func (s *server) handleLogin(w http.ResponseWriter, r *http.Request) {
 		l.pair.Succeed(pair, s.now())
 		refund()
 		writeError(w, http.StatusForbidden, "account_disabled", "This account has been disabled. Ask an administrator.")
+	case errors.Is(err, auth.ErrAccountPending):
+		// The right password of a waiting sign-up (#321): told, no session.
+		l.pair.Succeed(pair, s.now())
+		refund()
+		writeError(w, http.StatusForbidden, "account_pending", accountPendingMessage)
 	case errors.Is(err, errMailUnavailable):
 		l.pair.Succeed(pair, s.now()) // the password was right
 		refund()
 		s.writeMailOutage(w)
+	case errors.Is(err, errMaintenance):
+		l.pair.Succeed(pair, s.now()) // the password was right
+		refund()
+		s.writeSignInMaintenance(w, r)
 	case errors.Is(err, auth.ErrBadCredentials):
 		l.pair.Fail(pair, s.now()) // the account token stays spent
+		metrics.LoginFailed()
 		writeError(w, http.StatusUnauthorized, "bad_credentials", "Wrong username or password.")
 	case err != nil && r.Context().Err() != nil:
 		l.pair.Abort(pair) // the client went away: nothing to count, nothing to say
@@ -339,15 +379,25 @@ func (s *server) handleAuthOptions(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	mail := s.mailConfigured(r.Context())
+	providers, err := s.publicProviders(r.Context())
+	if err != nil {
+		writeInternal(w, r)
+		return
+	}
+	set.Password.Common = s.common
+	policy := set.Password.View()
 	w.Header().Set("Cache-Control", "no-store")
 	writeJSON(w, http.StatusOK, map[string]any{
 		"registration":      set.Registration,
 		"emailPolicy":       set.EmailPolicy,
 		"passwordReset":     mail,
 		"emailCodeLogin":    mail && set.EmailCodeLogin,
-		"passwordMinLength": auth.MinPasswordRunes,
+		"passwordMinLength": policy.MinLength,
+		"passwordPolicy":    policy,
 		"totpAvailable":     s.mfa.Available(),
 		"mfaEnforced":       mail && set.MFAEnforced,
+		"passkeys":          s.passkeysAvailable(r.Context()),
+		"providers":         providers,
 	})
 }
 
@@ -389,6 +439,11 @@ func (s *server) handleMe(w http.ResponseWriter, r *http.Request) {
 		writeInternal(w, r)
 		return
 	}
+	hasPassword, err := auth.HasPassword(r.Context(), s.db, p.User.ID)
+	if err != nil {
+		writeInternal(w, r)
+		return
+	}
 	writeJSON(w, http.StatusOK, struct {
 		model.User
 		MFA         auth.MFAState `json:"mfa"`
@@ -402,7 +457,10 @@ func (s *server) handleMe(w http.ResponseWriter, r *http.Request) {
 		InterfaceLanguage string `json:"interfaceLanguage"`
 		// AvatarURL is the profile picture (#189, auth/avatar.json), null for none.
 		AvatarURL *string `json:"avatarUrl"`
-	}{p.User, st, p.Restriction(), !p.TemporarySession, lang, avatarURL})
+		// HasPassword is false for an account made through a sign-in
+		// provider until a password is set (#337).
+		HasPassword bool `json:"hasPassword"`
+	}{p.User, st, p.Restriction(), !p.TemporarySession && hasPassword, lang, avatarURL, hasPassword})
 }
 
 // The access gate. Every handler reaches a session through one of the

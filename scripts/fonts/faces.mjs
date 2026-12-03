@@ -11,8 +11,10 @@ export const MAX_FACES_BYTES = 4 << 20;
 export const MAX_FACES = 16;
 export const MAX_SLICES = 1500;
 export const MAX_SLICE_BYTES = 2 << 20;
-export const FACES = ['sans', 'serif', 'kai'];
-export const SCRIPTS = ['Hans', 'Hant', 'Jpan'];
+export const FACES = ['sans', 'serif', 'kai', 'legible', 'dyslexic'];
+export const SCRIPTS = ['Hans', 'Hant', 'Jpan', 'Latn'];
+/** The Latin reading faces (#234): only with script Latn, which no other face takes. */
+export const LATIN_FACES = ['legible', 'dyslexic'];
 export const STYLES = ['normal', 'italic'];
 
 const FILE = /^slices\/([0-9a-f]{64})\.woff2$/;
@@ -178,7 +180,7 @@ export function parseFaces(text) {
 		dupAt(path);
 		strict(f, path, ['face', 'script', 'original', 'weight', 'style', 'slices']);
 		if (!FACES.includes(f.face)) fail('bad-face', `${path}.face`);
-		if (!SCRIPTS.includes(f.script)) fail('bad-script', `${path}.script`);
+		if (!SCRIPTS.includes(f.script) || LATIN_FACES.includes(f.face) !== (f.script === 'Latn')) fail('bad-script', `${path}.script`);
 		if (!validName(f.original)) fail('bad-original', `${path}.original`);
 		const w = parseWeight(f.weight);
 		if (!w) fail('bad-weight', `${path}.weight`);
@@ -225,6 +227,18 @@ function addSpan(list, r) {
 	if (lo < list.length && list[lo][0] <= r[1]) return false;
 	list.splice(lo, 0, r);
 	return true;
+}
+
+/**
+ * oflCopyright is the copyright notice at the head of an OFL.txt: its text
+ * before the sentence "This Font Software is licensed", white space
+ * collapsed (Reserved Font Names included). check-sources rule j wants it in
+ * docs/sources.md and in the pack's attribution.
+ */
+export function oflCopyright(text) {
+	const head = text.replace(/^\uFEFF/, '').split(/This Font Software is licensed/)[0];
+	if (head.length === text.replace(/^\uFEFF/, '').length) return '';
+	return head.replace(/\s+/g, ' ').trim();
 }
 
 /** checkPackDir checks a built pack directory as the server's import does; throws on the first problem. */

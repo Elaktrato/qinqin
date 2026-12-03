@@ -1,0 +1,25 @@
+{
+	"_doc": "Maintenance mode (#340, README.md). status: the public GET /api/maintenance answer, on and off. refused: what every write answers while it is on. admin: GET and PUT /api/admin/maintenance. limits: the message and the expected end. audit: the actions a change writes. env: the values of QINQIN_MAINTENANCE. Decoded by server/internal/api/maintenance_contract_test.go and apps/web/src/lib/maintenance/state.test.ts.",
+	"status": {
+		"on": {"active": true, "message": "Updating to v0.10.0. Reading works; changes wait until about noon.", "until": "2026-12-02T12:00:00Z"},
+		"off": {"active": false, "message": "", "until": null}
+	},
+	"refused": {
+		"status": 503,
+		"headers": {"Retry-After": "seconds to until, rounded up; absent without until or once it has passed", "Cache-Control": "no-store"},
+		"body": {
+			"error": "maintenance",
+			"message": "The server is in maintenance: changes are paused. Try again later.",
+			"maintenance": {"active": true, "message": "Updating to v0.10.0. Reading works; changes wait until about noon.", "until": "2026-12-02T12:00:00Z"}
+		}
+	},
+	"admin": {
+		"get": {"active": true, "message": "Updating to v0.10.0. Reading works; changes wait until about noon.", "until": "2026-12-02T12:00:00Z", "since": "2026-12-02T10:00:00Z", "forced": false, "writesInFlight": 0},
+		"put": {"active": true, "message": "Updating to v0.10.0. Reading works; changes wait until about noon.", "until": "2026-12-02T12:00:00Z"},
+		"putOff": {"active": false},
+		"errors": {"missingActive": 400, "badUntil": 400, "unknownMember": 400, "tooLong": 422, "untilPast": 422, "untilTooFar": 422, "forcedOff": 409}
+	},
+	"limits": {"messageChars": 500, "untilMaxDays": 30},
+	"audit": ["maintenance_started", "maintenance_updated", "maintenance_ended"],
+	"env": {"on": ["on", "1", "true"], "off": ["", "off", "0", "false"]}
+}

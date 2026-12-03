@@ -1,6 +1,8 @@
 <script lang="ts">
 	// A word (or character) introduced in a lesson (#222, Ruling 13): its form, its reading as the workspace's
-	// romanisation setting allows (#284), its gloss and the device voice.
+	// romanisation setting allows (#284), its gloss and the device voice; a single character also shows its
+	// origin (#230), without links out of the lesson.
+	import CharacterOrigin from '$lib/aids/CharacterOrigin.svelte';
 	import PlayButton from '$lib/components/PlayButton.svelte';
 	import { studyLang } from '$lib/i18n/lang';
 	import { t } from '$lib/i18n';
@@ -19,6 +21,7 @@
 	{#if reading}<p class="reading">{reading}</p>{/if}
 	<p class="gloss">{word.gloss ?? t('courses.player.noGloss')}</p>
 	<PlayButton clips={[]} speakText={word.form} lang={language} {deviceVoice} label={word.form} />
+	<div class="origin"><CharacterOrigin entryId={word.entryId} written={word.form} {language} heading={null} links={false} /></div>
 </section>
 
 <style>
@@ -48,5 +51,15 @@
 
 	.gloss {
 		font-size: var(--font-size-l);
+	}
+
+	.origin {
+		width: 100%;
+		max-width: 32rem;
+		text-align: start;
+	}
+
+	.origin:empty {
+		display: none;
 	}
 </style>

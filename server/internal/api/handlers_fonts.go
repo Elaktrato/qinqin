@@ -126,7 +126,7 @@ func (s *server) handleFontFile(w http.ResponseWriter, r *http.Request) {
 	}
 	defer f.Close()
 	h := w.Header()
-	h.Set("Content-Type", "font/woff2")
+	setFileHeaders(h, "font/woff2")
 	h.Set("Cache-Control", "public, max-age=31536000, immutable")
 	h.Set("ETag", `"`+m[1]+`"`)
 	serveContent(w, r, time.Time{}, f)

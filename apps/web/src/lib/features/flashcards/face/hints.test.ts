@@ -14,7 +14,7 @@ const plan: HintPlan = { always: ['reading'], onRequest: ['picture'] };
 
 describe('the hint registry', () => {
 	it('keeps one definition per kind in the fixed order', () => {
-		expect(HINT_REGISTRY.map((d) => d.id)).toEqual(['reading', 'picture', 'romanisation']);
+		expect(HINT_REGISTRY.map((d) => d.id)).toEqual(['reading', 'picture', 'written', 'romanisation']);
 	});
 
 	it('picture is ready (#212) and offered only for an entry that has one', () => {
@@ -30,14 +30,15 @@ describe('hintsForEntry', () => {
 		expect(hintsForEntry({ readings: [{ type: 'pinyin', value: 'ma1' }] })).toEqual({
 			hasReading: true,
 			hasPicture: false,
-			hasRomanisation: false
+			hasRomanisation: false,
+			hasWritten: false
 		});
-		expect(hintsForEntry({ readings: [] })).toEqual({ hasReading: false, hasPicture: false, hasRomanisation: false });
+		expect(hintsForEntry({ readings: [] })).toEqual({ hasReading: false, hasPicture: false, hasRomanisation: false, hasWritten: false });
 	});
 
 	it('offers a picture only when the caller says the entry has one', () => {
-		expect(hintsForEntry({ readings: [] }, { hasPicture: true })).toEqual({ hasReading: false, hasPicture: true, hasRomanisation: false });
-		expect(hintsForEntry({ readings: [] }, {})).toEqual({ hasReading: false, hasPicture: false, hasRomanisation: false });
+		expect(hintsForEntry({ readings: [] }, { hasPicture: true })).toEqual({ hasReading: false, hasPicture: true, hasRomanisation: false, hasWritten: false });
+		expect(hintsForEntry({ readings: [] }, {})).toEqual({ hasReading: false, hasPicture: false, hasRomanisation: false, hasWritten: false });
 	});
 });
 

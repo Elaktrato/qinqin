@@ -5,7 +5,6 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
-	"io"
 	"io/fs"
 	"log"
 	"net/http"
@@ -16,6 +15,7 @@ import (
 
 	"qinqin/internal/fonts"
 	"qinqin/internal/images"
+	"qinqin/internal/intake"
 	"qinqin/internal/lemmapack"
 	"qinqin/internal/pack"
 	"qinqin/internal/packs"
@@ -48,6 +48,10 @@ func (s *server) handleListPacks(w http.ResponseWriter, r *http.Request) {
 // uninstalls one pack of any type. Pack files under <data>/packs stay.
 func (s *server) handleUninstallPack(w http.ResponseWriter, r *http.Request) {
 	if u := s.requireAdmin(w, r); u == nil {
+		return
+	}
+	if scopedPackID(r.PathValue("packId")) {
+		writeError(w, http.StatusNotFound, "not_found", "Pack not found.") // #318: a group or personal pack is its owner's
 		return
 	}
 	s.packMu.Lock()
@@ -197,8 +201,6 @@ type stagedResponse struct {
 	Themes    []stagedTheme   `json:"themes,omitempty"`
 }
 
-const tooLargeMessage = "The pack zip is larger than 128 MiB — use qinqin seed for larger packs."
-
 // handleStagePack serves POST /api/admin/packs: the multipart "pack" zip
 // is streamed to disk, extracted and validated into a stage directory and
 // described back (manifest as parsed, what it would replace) so the admin
@@ -243,11 +245,12 @@ func (s *server) handleStagePack(w http.ResponseWriter, r *http.Request) {
 		}
 	}()
 
-	r.Body = http.MaxBytesReader(w, r.Body, maxPackUpload+1<<20)
-	size, language, ok := s.receivePackZip(w, r, zipPath)
-	if !ok {
+	up, err := intake.Receive(w, r, intake.Pack, zipPath)
+	if err != nil {
+		writeUploadError(w, r, err)
 		return
 	}
+	size, language := up.Size, strings.TrimSpace(up.Fields["language"])
 	if err := os.Mkdir(dir, 0o755); err != nil {
 		writeInternal(w, r)
 		return
@@ -376,68 +379,6 @@ func (s *server) handleStagePack(w http.ResponseWriter, r *http.Request) {
 	staged = true
 	resp.ExpiresAt = st.expires.UTC().Format(time.RFC3339)
 	writeJSON(w, http.StatusCreated, resp)
-}
-
-// receivePackZip streams the multipart "pack" part of the request into
-// path and returns its size and the "language" field sent before it (the
-// study language of a plain Yomitan zip, "" none). It answers the error itself and reports
-// false on any problem; the 413 covers both the body cap and the zip cap.
-func (s *server) receivePackZip(w http.ResponseWriter, r *http.Request, path string) (int64, string, bool) {
-	tooLarge := func() { writeError(w, http.StatusRequestEntityTooLarge, "too_large", tooLargeMessage) }
-	language := ""
-	mr, err := r.MultipartReader()
-	if err != nil {
-		writeError(w, http.StatusBadRequest, "bad_request", "Multipart form with a pack zip required.")
-		return 0, "", false
-	}
-	for {
-		part, err := mr.NextPart()
-		if err == io.EOF {
-			writeError(w, http.StatusBadRequest, "bad_request", "Multipart field \"pack\" with the pack zip required.")
-			return 0, "", false
-		}
-		if err != nil {
-			var big *http.MaxBytesError
-			if errors.As(err, &big) {
-				tooLarge()
-			} else {
-				writeError(w, http.StatusBadRequest, "bad_request", "Multipart form with a pack zip required.")
-			}
-			return 0, "", false
-		}
-		if part.FormName() == "language" && part.FileName() == "" {
-			v, err := io.ReadAll(io.LimitReader(part, 64))
-			if err != nil {
-				writeError(w, http.StatusBadRequest, "bad_request", "The upload was interrupted.")
-				return 0, "", false
-			}
-			language = strings.TrimSpace(string(v))
-			continue
-		}
-		if part.FormName() != "pack" || part.FileName() == "" {
-			continue
-		}
-		f, err := os.OpenFile(path, os.O_CREATE|os.O_WRONLY|os.O_TRUNC, 0o600)
-		if err != nil {
-			writeInternal(w, r)
-			return 0, "", false
-		}
-		n, err := io.Copy(f, io.LimitReader(part, maxPackUpload+1))
-		cerr := f.Close()
-		var big *http.MaxBytesError
-		switch {
-		case errors.As(err, &big) || n > maxPackUpload:
-			tooLarge()
-			return 0, "", false
-		case err != nil:
-			writeError(w, http.StatusBadRequest, "bad_request", "The upload was interrupted.")
-			return 0, "", false
-		case cerr != nil:
-			writeInternal(w, r)
-			return 0, "", false
-		}
-		return n, language, true
-	}
 }
 
 // handleDiscardStaged serves DELETE /api/admin/packs/staged/{token}.

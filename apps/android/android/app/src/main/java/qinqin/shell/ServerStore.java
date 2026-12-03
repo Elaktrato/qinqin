@@ -107,6 +107,10 @@ final class ServerStore {
             return a == 127 || a == 10 || (a == 172 && b >= 16 && b <= 31) || (a == 192 && b == 168) || (a == 169 && b == 254);
         }
         if (h.equals("localhost") || h.endsWith(".localhost") || h.endsWith(".local")) return true;
+        // A dotless number (decimal, octal or 0x hex) is an IPv4 address in another spelling, which
+        // java.net.URI keeps as is: never a home network name (#330 review; address.ts sees the dotted
+        // form WHATWG URL makes of it and refuses a public one).
+        if (h.matches("^(0x[0-9a-f]*|[0-9]+)$")) return false;
         return !h.contains(".");
     }
 

@@ -36,6 +36,7 @@ const NO_GOAL: GoalView = {
 	streak: null,
 	sources: [],
 	limitsNew: 20,
+	others: [],
 	activityError: null
 };
 
@@ -64,6 +65,7 @@ const WITH_GOAL: GoalView = {
 		}
 	],
 	limitsNew: 20,
+	others: [],
 	activityError: null
 };
 

@@ -21,7 +21,9 @@ import {
   skipKind,
   unskipKind,
   moveCards,
-  restoreCards
+  restoreCards,
+  suspendCards,
+  unsuspendCards
 } from './cards';
 import { createDeck, deleteDeck, saveDeckCardTypes, saveDeckNewOrder, renameDeck } from './decks';
 import { loadStudyData, onStudyChange, loadRawStudyData, ALL_WORKSPACES, withStudy } from '$lib/studycore/data';
@@ -744,6 +746,59 @@ describe("card commands", () => {
       serve([vocab]);
       await moveCards(ctx.session.study, WORKSPACE_ID, ["c-vocab-42"], GENERAL_DECK_ID);
       expect(writtenRows()).toHaveLength(1);
+    });
+
+    describe("suspending (#302)", () => {
+      const AT = "2026-11-30T10:00:00Z";
+      const suspendedOf = (key: string) =>
+        (writtenRows().find((entry) => entry.key === key)?.body as { suspended?: unknown } | undefined)?.suspended;
+
+      it("suspends one card and its stored duplicates, not the word's other cards", async () => {
+        serve([vocab, companion, dupe, other]);
+        const before = await suspendCards(ctx.session.study, WORKSPACE_ID, ["c-vocab-42"], { at: AT });
+        expect(writtenRows().map((entry) => entry.key).sort()).toEqual(["card:01DUPE", "card:c-vocab-42"]);
+        expect(suspendedOf("card:c-vocab-42")).toEqual({ at: AT, reason: "manual" });
+        expect(before.map((row) => row.id).sort()).toEqual(["01DUPE", "c-vocab-42"]);
+        expect(before.every((row) => row.suspended === undefined)).toBe(true);
+      });
+
+      it("suspends the whole word (its companions too) with word: true, with a reason", async () => {
+        serve([vocab, companion, dupe, other]);
+        await suspendCards(ctx.session.study, WORKSPACE_ID, ["c-vocab-42"], { word: true, reason: "leech", at: AT });
+        expect(writtenRows().map((entry) => entry.key).sort()).toEqual([
+          "card:01DUPE",
+          "card:c-vocab-42",
+          "card:c-writing-42",
+        ]);
+        expect(suspendedOf("card:c-writing-42")).toEqual({ at: AT, reason: "leech" });
+      });
+
+      it("leaves rows already suspended alone and unsuspends by dropping the member", async () => {
+        const held = { ...vocab, suspended: { at: AT, reason: "manual" } };
+        serve([held, other]);
+        expect(await suspendCards(ctx.session.study, WORKSPACE_ID, ["c-vocab-42"])).toEqual([]);
+        expect(writtenRows()).toEqual([]);
+        const before = await unsuspendCards(ctx.session.study, WORKSPACE_ID, ["c-vocab-42", "c-vocab-43"]);
+        expect(writtenRows().map((entry) => entry.key)).toEqual(["card:c-vocab-42"]);
+        expect(writtenRows()[0].body).toEqual(vocab);
+        expect(before).toEqual([held]);
+      });
+
+      it("undo puts the old state back through restoreCards", async () => {
+        serve([vocab]);
+        const before = await suspendCards(ctx.session.study, WORKSPACE_ID, ["c-vocab-42"], { at: AT });
+        vi.mocked(fetch).mockClear();
+        serve([{ ...vocab, suspended: { at: AT, reason: "manual" } }]);
+        await restoreCards(ctx.session.study, WORKSPACE_ID, before, { onlyLive: true });
+        expect(writtenRows()).toEqual([{ key: "card:c-vocab-42", workspaceId: WORKSPACE_ID, body: vocab }]);
+      });
+
+      it("writes nothing for unknown ids or an empty list", async () => {
+        serve([vocab]);
+        expect(await suspendCards(ctx.session.study, WORKSPACE_ID, ["nope"])).toEqual([]);
+        expect(await unsuspendCards(ctx.session.study, WORKSPACE_ID, [])).toEqual([]);
+        expect(writtenRows()).toEqual([]);
+      });
     });
 
     it("rejects an empty target and the move leaves the store untouched", async () => {

@@ -52,7 +52,7 @@ func TestTOTPSetupAndConfirm(t *testing.T) {
 		t.Fatalf("wrong password = %d %s", r.StatusCode, eb.Error)
 	}
 	var s setupResp
-	r = doJSON(t, "POST", e.ts.URL, "/api/account/mfa/totp/setup", bob, map[string]any{"password": "secret-pass-bobby"})
+	r = doJSON(t, "POST", e.ts.URL, "/api/account/mfa/totp/setup", bob, map[string]any{"password": "Secret-pass-1-bobby"})
 	decodeJSON(t, r, &s)
 	if r.StatusCode != 200 || len(s.Secret) != 32 || r.Header.Get("Cache-Control") != "no-store" {
 		t.Fatalf("setup = %d %+v", r.StatusCode, s)
@@ -67,7 +67,7 @@ func TestTOTPSetupAndConfirm(t *testing.T) {
 	}
 	// the secret is shown once: me never carries it
 	me := readBody(t, doJSON(t, "GET", e.ts.URL, "/api/auth/me", bob, nil).Body)
-	if strings.Contains(me, s.Secret) || !strings.Contains(me, `"mfa":{"totp":false,"email":false,"recoveryCodesLeft":0}`) {
+	if strings.Contains(me, s.Secret) || !strings.Contains(me, `"mfa":{"totp":false,"email":false,"recoveryCodesLeft":0,"passkeys":0}`) {
 		t.Errorf("me = %s", me)
 	}
 	// a wrong confirm code is 403 code_invalid
@@ -94,13 +94,13 @@ func TestTOTPSetupAndConfirm(t *testing.T) {
 		t.Errorf("mfa_enabled rows = %d", n)
 	}
 	// a second setup needs a current code
-	r = doJSON(t, "POST", e.ts.URL, "/api/account/mfa/totp/setup", bob, map[string]any{"password": "secret-pass-bobby"})
+	r = doJSON(t, "POST", e.ts.URL, "/api/account/mfa/totp/setup", bob, map[string]any{"password": "Secret-pass-1-bobby"})
 	decodeJSON(t, r, &eb)
 	if r.StatusCode != 403 || eb.Error != "code_invalid" {
 		t.Errorf("replacing without a code = %d %s", r.StatusCode, eb.Error)
 	}
 	e.clk.advance(30 * time.Second)
-	r = doJSON(t, "POST", e.ts.URL, "/api/account/mfa/totp/setup", bob, map[string]any{"password": "secret-pass-bobby", "code": e.code(s.Secret, 0)})
+	r = doJSON(t, "POST", e.ts.URL, "/api/account/mfa/totp/setup", bob, map[string]any{"password": "Secret-pass-1-bobby", "code": e.code(s.Secret, 0)})
 	if r.StatusCode != 200 {
 		t.Errorf("replacing with a code = %d", r.StatusCode)
 	}
@@ -109,8 +109,8 @@ func TestTOTPSetupAndConfirm(t *testing.T) {
 func TestTOTPDisableRegenerateAndRecovery(t *testing.T) {
 	e := newMailEnv(t, mailOpts{configure: true})
 	bob := registerUser(t, e.ts.URL, "bobby", e.owner)
-	secret, codes := e.enrolTOTP(t, bob, "secret-pass-bobby")
-	pw := "secret-pass-bobby"
+	secret, codes := e.enrolTOTP(t, bob, "Secret-pass-1-bobby")
+	pw := "Secret-pass-1-bobby"
 	var eb errBody
 	// a wrong code on disable and regenerate is 403 code_invalid, never 401
 	e.clk.advance(30 * time.Second)
@@ -159,10 +159,10 @@ func TestTOTPDisableRegenerateAndRecovery(t *testing.T) {
 func TestMFAWrongCodesAreBudgetedPerUser(t *testing.T) {
 	e := newMailEnv(t, mailOpts{configure: true})
 	bob := registerUser(t, e.ts.URL, "bobby", e.owner)
-	e.enrolTOTP(t, bob, "secret-pass-bobby")
+	e.enrolTOTP(t, bob, "Secret-pass-1-bobby")
 	var last int
 	for i := 0; i < 12; i++ {
-		r := doJSON(t, "POST", e.ts.URL, "/api/account/mfa/recovery-codes", bob, map[string]any{"password": "secret-pass-bobby", "code": "000000"})
+		r := doJSON(t, "POST", e.ts.URL, "/api/account/mfa/recovery-codes", bob, map[string]any{"password": "Secret-pass-1-bobby", "code": "000000"})
 		last = r.StatusCode
 	}
 	if last != 429 {
@@ -174,7 +174,7 @@ func TestMFAEmailMethod(t *testing.T) {
 	e := newMailEnv(t, mailOpts{configure: true})
 	setAuthSetting(t, e.db, "email_policy", "optional")
 	bob := registerUser(t, e.ts.URL, "bobby", e.owner)
-	pw := "secret-pass-bobby"
+	pw := "Secret-pass-1-bobby"
 	var eb errBody
 	r := doJSON(t, "POST", e.ts.URL, "/api/account/mfa/email", bob, map[string]any{"enabled": true, "password": pw})
 	decodeJSON(t, r, &eb)
@@ -241,7 +241,7 @@ func TestMFAWithoutSecretIsUnavailable(t *testing.T) {
 	e := newMailEnv(t, mailOpts{noSecret: true, smtp: smtpNoAuth()})
 	bob := registerUser(t, e.ts.URL, "bobby", e.owner)
 	var eb errBody
-	r := doJSON(t, "POST", e.ts.URL, "/api/account/mfa/totp/setup", bob, map[string]any{"password": "secret-pass-bobby"})
+	r := doJSON(t, "POST", e.ts.URL, "/api/account/mfa/totp/setup", bob, map[string]any{"password": "Secret-pass-1-bobby"})
 	decodeJSON(t, r, &eb)
 	if r.StatusCode != 409 || eb.Error != "secret_unavailable" {
 		t.Fatalf("= %d %s", r.StatusCode, eb.Error)
@@ -276,9 +276,9 @@ func TestMFARoutesRefusePasswordChangeSessionsAndAnonymous(t *testing.T) {
 func TestAdminUserListShowsWhichFactorsNotSecrets(t *testing.T) {
 	e := newMailEnv(t, mailOpts{configure: true})
 	bob := registerUser(t, e.ts.URL, "bobby", e.owner)
-	secret, codes := e.enrolTOTP(t, bob, "secret-pass-bobby")
+	secret, codes := e.enrolTOTP(t, bob, "Secret-pass-1-bobby")
 	body := readBody(t, doJSON(t, "GET", e.ts.URL, "/api/admin/users", e.owner, nil).Body)
-	if !strings.Contains(body, `"mfa":{"totp":true,"email":false}`) || strings.Contains(body, secret) || strings.Contains(body, codes[0]) {
+	if !strings.Contains(body, `"mfa":{"totp":true,"email":false,"passkeys":0}`) || strings.Contains(body, secret) || strings.Contains(body, codes[0]) {
 		t.Errorf("admin list = %s", body)
 	}
 }
@@ -286,7 +286,7 @@ func TestAdminUserListShowsWhichFactorsNotSecrets(t *testing.T) {
 func TestAdminResetsAUsersTwoFactor(t *testing.T) {
 	e := newMailEnv(t, mailOpts{configure: true})
 	bob := registerUser(t, e.ts.URL, "bobby", e.owner)
-	secret, _ := e.enrolTOTP(t, bob, "secret-pass-bobby")
+	secret, _ := e.enrolTOTP(t, bob, "Secret-pass-1-bobby")
 	e.db.Exec(`UPDATE users SET mfa_email = 1 WHERE username = 'bobby'`)
 	id := userIDOf(t, e, "bobby")
 	path := "/api/admin/users/" + id + "/mfa/reset"
@@ -300,17 +300,17 @@ func TestAdminResetsAUsersTwoFactor(t *testing.T) {
 	if r := doJSON(t, "POST", e.ts.URL, path, e.owner, map[string]any{"currentPassword": "wrong-password-x"}); r.StatusCode != 403 {
 		t.Fatalf("wrong password = %d", r.StatusCode)
 	}
-	if r := doJSON(t, "POST", e.ts.URL, path, bob, map[string]any{"currentPassword": "secret-pass-bobby"}); r.StatusCode != 403 {
+	if r := doJSON(t, "POST", e.ts.URL, path, bob, map[string]any{"currentPassword": "Secret-pass-1-bobby"}); r.StatusCode != 403 {
 		t.Fatalf("as a user = %d", r.StatusCode)
 	}
 	if r := doJSON(t, "POST", e.ts.URL, path, "", map[string]any{}); r.StatusCode != 403 {
 		t.Fatalf("anonymous = %d", r.StatusCode)
 	}
 	// self is refused
-	if r := doJSON(t, "POST", e.ts.URL, "/api/admin/users/"+userIDOf(t, e, "owner")+"/mfa/reset", e.owner, map[string]any{"currentPassword": "secret-pass-owner"}); r.StatusCode != 409 {
+	if r := doJSON(t, "POST", e.ts.URL, "/api/admin/users/"+userIDOf(t, e, "owner")+"/mfa/reset", e.owner, map[string]any{"currentPassword": "Secret-pass-1-owner"}); r.StatusCode != 409 {
 		t.Fatalf("self = %d", r.StatusCode)
 	}
-	if r := doJSON(t, "POST", e.ts.URL, path, e.owner, map[string]any{"currentPassword": "secret-pass-owner"}); r.StatusCode != 204 {
+	if r := doJSON(t, "POST", e.ts.URL, path, e.owner, map[string]any{"currentPassword": "Secret-pass-1-owner"}); r.StatusCode != 204 {
 		t.Fatalf("reset = %d", r.StatusCode)
 	}
 	var totp, codes, flag int
@@ -333,7 +333,7 @@ func TestAdminResetsAUsersTwoFactor(t *testing.T) {
 		t.Errorf("login after reset = %d %v", st, body)
 	}
 	_ = secret
-	if r := doJSON(t, "POST", e.ts.URL, "/api/admin/users/9999/mfa/reset", e.owner, map[string]any{"currentPassword": "secret-pass-owner"}); r.StatusCode != 404 {
+	if r := doJSON(t, "POST", e.ts.URL, "/api/admin/users/9999/mfa/reset", e.owner, map[string]any{"currentPassword": "Secret-pass-1-owner"}); r.StatusCode != 404 {
 		t.Errorf("unknown user = %d", r.StatusCode)
 	}
 }
@@ -341,8 +341,8 @@ func TestAdminResetsAUsersTwoFactor(t *testing.T) {
 func TestAdminMFAResetAsksAnAdminWithTwoFactorForTheCode(t *testing.T) {
 	e := newMailEnv(t, mailOpts{configure: true})
 	bob := registerUser(t, e.ts.URL, "bobby", e.owner)
-	e.enrolTOTP(t, bob, "secret-pass-bobby")
-	secret, _ := e.enrolTOTP(t, e.owner, "secret-pass-owner")
+	e.enrolTOTP(t, bob, "Secret-pass-1-bobby")
+	secret, _ := e.enrolTOTP(t, e.owner, "Secret-pass-1-owner")
 	e.clk.advance(31 * time.Second) // the enrolment's code is spent for its step
 	path := "/api/admin/users/" + userIDOf(t, e, "bobby") + "/mfa/reset"
 	bobHasTOTP := func() bool {
@@ -351,12 +351,12 @@ func TestAdminMFAResetAsksAnAdminWithTwoFactorForTheCode(t *testing.T) {
 		return n == 1
 	}
 	var eb errBody
-	r := doJSON(t, "POST", e.ts.URL, path, e.owner, map[string]any{"currentPassword": "secret-pass-owner"})
+	r := doJSON(t, "POST", e.ts.URL, path, e.owner, map[string]any{"currentPassword": "Secret-pass-1-owner"})
 	decodeJSON(t, r, &eb)
 	if r.StatusCode != 403 || eb.Error != "code_invalid" || !bobHasTOTP() {
 		t.Fatalf("without a code = %d %+v (bob keeps totp: %v)", r.StatusCode, eb, bobHasTOTP())
 	}
-	r = doJSON(t, "POST", e.ts.URL, path, e.owner, map[string]any{"currentPassword": "secret-pass-owner", "code": "000000"})
+	r = doJSON(t, "POST", e.ts.URL, path, e.owner, map[string]any{"currentPassword": "Secret-pass-1-owner", "code": "000000"})
 	decodeJSON(t, r, &eb)
 	if r.StatusCode != 403 || eb.Error != "code_invalid" || !bobHasTOTP() {
 		t.Fatalf("wrong code = %d %+v", r.StatusCode, eb)
@@ -367,7 +367,7 @@ func TestAdminMFAResetAsksAnAdminWithTwoFactorForTheCode(t *testing.T) {
 	if r.StatusCode != 403 || eb.Error != "wrong_password" || !bobHasTOTP() {
 		t.Fatalf("wrong password with a right code = %d %+v", r.StatusCode, eb)
 	}
-	if r := doJSON(t, "POST", e.ts.URL, path, e.owner, map[string]any{"currentPassword": "secret-pass-owner", "code": e.code(secret, 0)}); r.StatusCode != 204 {
+	if r := doJSON(t, "POST", e.ts.URL, path, e.owner, map[string]any{"currentPassword": "Secret-pass-1-owner", "code": e.code(secret, 0)}); r.StatusCode != 204 {
 		t.Fatalf("with the right code = %d", r.StatusCode)
 	}
 	if bobHasTOTP() || e.sessionCount(t, "bobby") != 0 {
@@ -387,7 +387,7 @@ func TestAdminMFAResetRemovesPendingSetupChallengesAndTokens(t *testing.T) {
 	var tk struct {
 		Token string `json:"token"`
 	}
-	r := doJSON(t, "POST", e.ts.URL, "/api/account/tokens", bob, map[string]any{"name": "phone", "scope": "read", "expiresInDays": 30, "currentPassword": "secret-pass-bobby"})
+	r := doJSON(t, "POST", e.ts.URL, "/api/account/tokens", bob, map[string]any{"name": "phone", "scope": "read", "expiresInDays": 30, "currentPassword": "Secret-pass-1-bobby"})
 	decodeJSON(t, r, &tk)
 	if r.StatusCode != 201 || tk.Token == "" {
 		t.Fatalf("create token = %d", r.StatusCode)
@@ -397,7 +397,7 @@ func TestAdminMFAResetRemovesPendingSetupChallengesAndTokens(t *testing.T) {
 	}
 	// emailed codes as the second step, and an authenticator setup begun but not confirmed
 	e.db.Exec(`UPDATE users SET email = 'bobby@example.org', email_norm = 'bobby@example.org', email_verified_at = 't', mfa_email = 1 WHERE username = 'bobby'`)
-	if r := doJSON(t, "POST", e.ts.URL, "/api/account/mfa/totp/setup", bob, map[string]any{"password": "secret-pass-bobby"}); r.StatusCode != 200 {
+	if r := doJSON(t, "POST", e.ts.URL, "/api/account/mfa/totp/setup", bob, map[string]any{"password": "Secret-pass-1-bobby"}); r.StatusCode != 200 {
 		t.Fatalf("setup = %d", r.StatusCode)
 	}
 	if st, body := e.loginAs(t, "bobby"); st != 200 || body["status"] != "mfa_required" {
@@ -420,7 +420,7 @@ func TestAdminMFAResetRemovesPendingSetupChallengesAndTokens(t *testing.T) {
 	if r.StatusCode != 409 || eb.Error != "self_target" {
 		t.Errorf("self with a wrong password = %d %q, want 409 self_target", r.StatusCode, eb.Error)
 	}
-	if r := doJSON(t, "POST", e.ts.URL, "/api/admin/users/"+userIDOf(t, e, "bobby")+"/mfa/reset", e.owner, map[string]any{"currentPassword": "secret-pass-owner"}); r.StatusCode != 204 {
+	if r := doJSON(t, "POST", e.ts.URL, "/api/admin/users/"+userIDOf(t, e, "bobby")+"/mfa/reset", e.owner, map[string]any{"currentPassword": "Secret-pass-1-owner"}); r.StatusCode != 204 {
 		t.Fatalf("reset = %d", r.StatusCode)
 	}
 	if count(pending) != 0 || count(challenges) != 0 {
@@ -432,7 +432,7 @@ func TestAdminMFAResetRemovesPendingSetupChallengesAndTokens(t *testing.T) {
 	// the audit row says how much was revoked (counts only, never a secret)
 	var detail string
 	e.db.QueryRow(`SELECT detail FROM auth_audit WHERE action = 'mfa_reset'`).Scan(&detail)
-	if detail != `{"revoked":1,"tokens":1}` {
+	if detail != `{"passkeys":0,"revoked":1,"tokens":1}` {
 		t.Errorf("audit detail = %s", detail)
 	}
 }

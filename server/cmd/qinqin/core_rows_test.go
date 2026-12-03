@@ -18,7 +18,9 @@ import (
 // TestUserGlobalCoreRows proves the user-global settings rows the web
 // keeps (the home layout, docs/contracts/settings/core-rows.json; the
 // appearance, themes/appearance.json; the navigation layout,
-// settings/nav-layout.json; the widget options, settings/widget-options.json)
+// settings/nav-layout.json; the widget options, settings/widget-options.json;
+// the keyboard shortcuts, shortcuts/shortcuts.json; the leech policy,
+// study/leeches.json)
 // need nothing of their own on the server: the keyed rows store holds each
 // user-global (#199), every pull form carries it with a null workspace (also
 // a pull narrowed to one workspace), a push follows last-write-wins, and
@@ -44,7 +46,8 @@ func TestUserGlobalCoreRows(t *testing.T) {
 	}
 	cases := [][2]string{{"home-layout", `{"version":1,"widgets":["flashcards-summary","activity-heatmap"]}`}}
 	for _, p := range []string{"../../../docs/contracts/themes/appearance.json", "../../../docs/contracts/settings/nav-layout.json",
-		"../../../docs/contracts/settings/widget-options.json"} {
+		"../../../docs/contracts/settings/widget-options.json", "../../../docs/contracts/shortcuts/shortcuts.json",
+		"../../../docs/contracts/study/leeches.json"} {
 		k, r := fixtureRow(p)
 		cases = append(cases, [2]string{k, r})
 	}

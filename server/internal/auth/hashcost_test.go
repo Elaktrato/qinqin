@@ -12,11 +12,11 @@ import (
 
 // The production parameters are what Hash uses unless a test lowers them.
 func TestHashUsesTheProductionParameters(t *testing.T) {
-	h := auth.Hash("secret-pass-1")
+	h := auth.Hash("Secret-pass-1-1")
 	if !strings.Contains(h, "$m=65536,t=3,p=4$") {
 		t.Fatalf("hash %q, want m=65536,t=3,p=4", h)
 	}
-	if !auth.Verify(h, "secret-pass-1") {
+	if !auth.Verify(h, "Secret-pass-1-1") {
 		t.Error("the hash does not verify")
 	}
 }
@@ -25,12 +25,12 @@ func TestHashUsesTheProductionParameters(t *testing.T) {
 // restore brings the production parameters back.
 func TestSetHashCostForTests(t *testing.T) {
 	restore := auth.SetHashCostForTests(64, 1)
-	h := auth.Hash("secret-pass-1")
+	h := auth.Hash("Secret-pass-1-1")
 	restore()
 	if !strings.Contains(h, "$m=64,t=1,p=4$") {
 		t.Fatalf("hash %q, want m=64,t=1,p=4", h)
 	}
-	if !auth.Verify(h, "secret-pass-1") || auth.Verify(h, "wrong") {
+	if !auth.Verify(h, "Secret-pass-1-1") || auth.Verify(h, "wrong") {
 		t.Error("a low-cost hash does not verify as it should")
 	}
 	if h := auth.Hash("x"); !strings.Contains(h, "$m=65536,t=3,p=4$") {

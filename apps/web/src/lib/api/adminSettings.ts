@@ -1,7 +1,8 @@
 import { api } from './client';
 import type { Reauth } from '$lib/admin/reauth';
 
-export type Registration = 'closed' | 'invite' | 'open';
+/** approval (#321): anyone may ask for an account; an administrator approves it first. */
+export type Registration = 'closed' | 'invite' | 'approval' | 'open';
 export type EmailPolicy = 'off' | 'optional' | 'required';
 
 export interface AuthSettings {
@@ -12,6 +13,11 @@ export interface AuthSettings {
 	mfaEnforcedEffective?: boolean;
 	emailCodeLogin: boolean;
 	mail: { configured: boolean };
+	/** The password policy (#316): minimum length 12–128, maximum age in days (0: off). */
+	passwordMinLength: number;
+	passwordMaxAgeDays: number;
+	/** Whether a common-password list is installed (QINQIN_COMMON_PASSWORDS_FILE); missing from an older server. */
+	commonPasswords?: { installed: boolean; entries: number };
 }
 
 export function getAuthSettings(): Promise<AuthSettings> {
@@ -19,7 +25,7 @@ export function getAuthSettings(): Promise<AuthSettings> {
 }
 
 export function patchAuthSettings(
-	patch: Partial<Pick<AuthSettings, 'registration' | 'emailPolicy' | 'mfaEnforced' | 'emailCodeLogin'>> & { signOutOthers?: boolean } & Partial<Reauth>
+	patch: Partial<Pick<AuthSettings, 'registration' | 'emailPolicy' | 'mfaEnforced' | 'emailCodeLogin' | 'passwordMinLength' | 'passwordMaxAgeDays'>> & { signOutOthers?: boolean } & Partial<Reauth>
 ): Promise<AuthSettings> {
 	return api('/api/admin/settings/auth', { method: 'PATCH', body: patch });
 }
@@ -48,6 +54,8 @@ export interface InviteDto {
 	createdAt: string;
 	createdBy: { id: number; name: string };
 	state: 'active' | 'expired' | 'used_up' | 'revoked' | 'inactive';
+	/** The group a group invite adds its user to (#313); null for a plain invite. */
+	group?: { id: number; name: string } | null;
 }
 
 export async function listInvites(): Promise<InviteDto[]> {
@@ -57,7 +65,8 @@ export async function listInvites(): Promise<InviteDto[]> {
 
 export function createInvite(body: {
 	maxUses: number;
-	expiresInDays: number | null;
+	/** 1-90: every invite expires (#321). */
+	expiresInDays: number;
 	note: string;
 }): Promise<{ invite: InviteDto; token: string; path: string }> {
 	return api('/api/admin/invites', { method: 'POST', body });

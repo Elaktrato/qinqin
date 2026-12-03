@@ -64,5 +64,6 @@ export interface JournalSettings {
 
 export interface Capabilities {
 	ai: AiStatus;
-	ocr: { available: boolean; languageReady: boolean; language: string };
+	/** verticalReady: a Japanese workspace's vertical model is installed (#152; absent on older servers). */
+	ocr: { available: boolean; languageReady: boolean; language: string; verticalReady?: boolean };
 }

@@ -4,7 +4,7 @@ Settings → Account → **Your data** lets every user download all their data a
 
 ## Download my data
 
-You get a zip of JSON files (format version 2). It contains: workspaces and settings, study history, flashcards and decks, vacation periods, limits and daily goals, your [exam targets](Study-plan), word edits, personal notes on words, words you marked as known, your lookup history, your own sentences (with the AI examples you kept, still marked AI-written, and the book and place a sentence was saved from), library books with bookmarks and highlights, journal entries with their reviews and your follow-up questions about them, your open journal conversations (with their questions) and your journal settings, grammar lesson runs (part of the study history; an older backup's lesson progress becomes one run per lesson on restore), FSRS parameter sets, the settings that follow your account (appearance, home layout, heatmap layout, reader display), your feature switches, the [milestones](Milestones) you have seen, your time-zone history, your interface language and your [profile picture](Accounts-and-sign-in#profile-picture) (as the 256 px picture the server keeps). The file is named `qinqin-<username>-<date>-<time>.zip`. The download link is a one-time ticket valid for 60 seconds, and you can make six downloads per hour.
+You get a zip of JSON files (format version 2). It contains: workspaces and settings, study history, flashcards and decks, vacation periods, limits and daily goals, your [exam targets](Study-plan), word edits, personal notes on words, words you marked as known, your lookup history, your own sentences (with the AI examples you kept, still marked AI-written, and the book and place a sentence was saved from), library books with bookmarks and highlights, journal entries with their reviews and your follow-up questions about them, your open journal conversations (with their questions) and your journal settings, grammar lesson runs (part of the study history; an older backup's lesson progress becomes one run per lesson on restore), FSRS parameter sets, the settings that follow your account (appearance, home layout, heatmap layout, reader display), your feature switches, the [milestones](Milestones) you have seen, your time-zone history, your interface language, your [profile picture](Accounts-and-sign-in#profile-picture) (as the 256 px picture the server keeps) and, for information only, the groups you are in (name, role and since when; a restore never changes your groups). The [search index of your own texts](Searching-and-entries#search-your-own-texts) is not in it: it is built again from the restored texts. The file is named `qinqin-<username>-<date>-<time>.zip`. The download link is a one-time ticket valid for 60 seconds, and you can make six downloads per hour.
 
 It never contains: your password, email, sessions, access tokens, two-step secrets and recovery codes, AI keys, invites, the audit log, SMTP settings, the server secret, journal photo drafts, AI example drafts you have not kept and your reports of AI examples (both stay on the server and go with your account), deleted rows, dictionary and pack content, or data packages. After moving to another server you enter your AI keys again.
 
@@ -24,7 +24,15 @@ Restore **replaces all** your data with the backup's, in one transaction: if it 
 
 The profile picture is replaced too: a backup without one removes your current picture, and the backup's picture is checked and saved again like a new upload.
 
-Before anything changes the server saves your current data to a safety export (newest only, kept 7 days); the app links to it so you can undo a restore. Your other devices are signed out and reload. Your sign-in, password and two-step setup are never touched.
+Before anything changes the server saves your current data to a safety export (newest only, kept 7 days); the app links to it so you can undo a restore. Your other devices are signed out and reload. Your sign-in, password and two-step setup are never touched. What you share with other people stays: your shared journal entries with their comments, your published decks, the challenges you joined and the reactions to your milestones follow the restored workspace.
+
+If your group's settings do not let you change the interface language or the theme, or upload books and texts, a
+restore follows them as the app does: your current interface language, own themes and theme choice stay, and the
+backup's books are left out. The app says what was kept or left out when the restore is done.
+
+A storage quota applies to a restore's books as to an upload: if the backup's books do not fit your books quota,
+the restore stops before anything changes and says so. Your current books are not counted, since the restore
+replaces them.
 
 Words are matched by dictionary identity, not internal id, so a backup restores onto another server. Cards, reviews, edits, personal notes, known-word marks and sentences of words that server does not have are dropped, never guessed: the report lists them and you must tick "drop them". Install the dictionary and restore again to bring them back.
 

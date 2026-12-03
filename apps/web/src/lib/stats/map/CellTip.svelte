@@ -42,6 +42,7 @@
 		const { stage, score, reviewedCards } = tip.cell;
 		const parts = [STAGE_LABEL[stage], t('stats.map.tipScore', { score })];
 		if (reviewedCards > 0) parts.push(t('stats.map.tipCards', { count: reviewedCards }));
+		if (tip.cell.paused === true) parts.push(t('stats.map.tipPaused'));
 		return parts.join(' · ');
 	});
 	const roman = useRomanisation();

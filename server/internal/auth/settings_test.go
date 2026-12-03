@@ -13,7 +13,7 @@ import (
 func TestSettingsDefaultsAndUpdateAudited(t *testing.T) {
 	sqlDB := dbtest.Open(t)
 	ctx := context.Background()
-	admin, _ := auth.CreateUser(ctx, sqlDB, "alice", "secret-pass-1", true)
+	admin, _ := auth.CreateUser(ctx, sqlDB, "alice", "Secret-pass-1-1", true)
 	got, err := auth.LoadSettings(ctx, sqlDB)
 	if err != nil || got.Registration != "closed" || got.EmailPolicy != "off" || got.MFAEnforced || got.EmailCodeLogin {
 		t.Fatalf("defaults = %+v (%v)", got, err)

@@ -42,7 +42,7 @@ afterEach(() => {
 describe('the settings tab row in the lighter look (#106)', () => {
 	afterEach(() => ctx.app.auth.set({ token: null, user: null }));
 
-	it('is a tablist with eight tabs for a member and ten for an admin', async () => {
+	it('is a tablist with eleven tabs for a member (Data since #318) and twelve for an admin', async () => {
 		render(Page, { context: ctx.context });
 		const list = screen.getByRole('tablist', { name: 'Settings' });
 		expect([...list.querySelectorAll('[role="tab"]')].map((tab) => tab.textContent?.trim())).toEqual([
@@ -50,15 +50,18 @@ describe('the settings tab row in the lighter look (#106)', () => {
 			'Layout',
 			'Appearance',
 			'Study',
+			'Keyboard',
 			'Features',
 			'Notifications',
 			'AI',
-			'Account'
+			'Account',
+			'Privacy',
+			'Data'
 		]);
 		cleanup();
 		ctx.app.auth.set({ token: 't', user: { id: 1, username: 'root', admin: true } as never });
 		render(Page, { context: ctx.context });
-		expect(screen.getAllByRole('tab')).toHaveLength(10);
+		expect(screen.getAllByRole('tab')).toHaveLength(12);
 	});
 
 	it('the ?tab=data deep link selects Data', async () => {

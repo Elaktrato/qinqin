@@ -37,6 +37,7 @@
 	import Menu from '$lib/ui/Menu.svelte';
 	import MenuItem from '$lib/ui/MenuItem.svelte';
 	import ResultRow from './ResultRow.svelte';
+	import OwnResults from '$lib/search/own/OwnResults.svelte';
 	import EntryView from '$lib/entry/EntryView.svelte';
 	import { useApp } from '$lib/context/context';
 	import { useSession } from '$lib/context/context';
@@ -359,6 +360,7 @@
 			/>
 			{#if lang !== null && usesHan(lang)}
 				<IconButton label={t('search.byParts')} icon="parts" href="/search/parts" />
+				<IconButton label={t('search.byDrawing')} icon="draw" href="/search/draw" />
 			{/if}
 		</div>
 	</form>
@@ -467,6 +469,12 @@
 			{hasFilters(filters) ? t('search.enterQueryFiltered') : t('search.enterQuery')}
 		</p>
 	{/if}
+
+	<OwnResults
+		query={searched ? activeQuery : ''}
+		workspaceId={session.workspaces.current?.id ?? null}
+		language={lang}
+	/>
 		</div>
 
 		<div class="detail-pane">

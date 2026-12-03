@@ -12,7 +12,7 @@ export interface AdminUserDto {
 	createdAt: string;
 	lastSeenAt: string | null;
 	/** Which second steps the user has (never a secret); absent from servers before v0.3.0. */
-	mfa?: { totp: boolean; email: boolean };
+	mfa?: { totp: boolean; email: boolean; passkeys?: number };
 	/** The profile picture's path, or null (docs/contracts/auth/avatar.json). */
 	avatarUrl?: string | null;
 }
@@ -28,6 +28,8 @@ export interface DeletionPreview {
 	journalEntries?: number;
 	/** Open conversations of the partner (#185). */
 	journalConversations?: number;
+	/** Translation exercises (#307). */
+	translationExercises?: number;
 	journalPhotos: number;
 	aiKeys: number;
 	sessions: number;
@@ -41,6 +43,42 @@ export interface DeletionPreview {
 	accessTokens?: number;
 	/** 1 when the account has a profile picture (#189). */
 	avatar?: number;
+	/** Registered passkeys (#156). */
+	passkeys?: number;
+	/** Linked sign-in accounts (#337). */
+	linkedAccounts?: number;
+	/** Clips of AI voices (#301). */
+	aiAudio?: number;
+	/** Indexed pieces of the own-content search (#308). */
+	searchIndex?: number;
+	/** Your themes (#311). */
+	ownThemes?: number;
+	/** Group memberships and requests that end (#313). */
+	groups?: number;
+	/** People the account blocked (#329). */
+	blocks?: number;
+	/** Moderators' warnings to the account (#329). */
+	warnings?: number;
+	/** Personal dictionaries (#318). */
+	dictionaries?: number;
+	/** Friends (#236). */
+	friends?: number;
+	/** Shared journal entries (#59). */
+	journalShares?: number;
+	/** Books shared with groups (#322). */
+	libraryShares?: number;
+	/** Shared mnemonics and notes (#332). */
+	sharedNotes?: number;
+	/** Waiting and rejected dictionary correction suggestions (#333). */
+	corrections?: number;
+	/** Shared decks the account published (#142). */
+	sharedDecks?: number;
+	/** Done marks of class assignments (#187). */
+	assignmentMarks?: number;
+	/** Comments on shared decks (#336). */
+	deckComments?: number;
+	/** Group challenges the account made (#334). */
+	challenges?: number;
 }
 
 export async function listUsers(): Promise<AdminUserDto[]> {
@@ -56,6 +94,7 @@ export function createUser(body: {
 	/** Creating an administrator: the acting administrator's own password (and code). */
 	currentPassword?: string;
 	code?: string;
+	passkeyConfirmation?: string;
 }): Promise<AdminUserDto> {
 	return api('/api/admin/users', { method: 'POST', body });
 }
@@ -70,6 +109,7 @@ export function patchUser(
 		/** The acting administrator's own password (and code); needed to grant admin. */
 		currentPassword?: string;
 		code?: string;
+		passkeyConfirmation?: string;
 	}
 ): Promise<AdminUserDto> {
 	return api(`/api/admin/users/${id}`, { method: 'PATCH', body });
@@ -109,4 +149,48 @@ export function deleteUser(id: number, confirm: string, reauth: Reauth): Promise
  */
 export function resetUserMfa(id: number, reauth: Reauth): Promise<void> {
 	return api(`/api/admin/users/${id}/mfa/reset`, { method: 'POST', body: { ...reauth } });
+}
+
+/** The accounts of a bulk action (#316, docs/contracts/auth/admin-bulk.json): everyone, a selection or a group's active members. */
+export type BulkScope = { all: true } | { userIds: number[] } | { groupId: number };
+
+export interface BulkPreview {
+	users: number;
+	sessions: number;
+	tokens: number;
+	tokenOwners: number;
+	reachableByEmail: number;
+	includesSelf: boolean;
+	/** Accounts without a password (#337): a required change signs them out instead. */
+	passwordless?: number;
+	mail: { configured: boolean };
+}
+
+export interface BulkRequest {
+	scope: BulkScope;
+	requirePasswordChange: boolean;
+	signOut: boolean;
+	revokeTokens: boolean;
+	notify: boolean;
+	currentPassword?: string;
+	code?: string;
+	passkeyConfirmation?: string;
+}
+
+export interface BulkResult {
+	users: number;
+	sessions: number;
+	tokens: number;
+	skippedSelf: boolean;
+	/** Accounts without a password signed out instead of flagged (#337). */
+	skippedPasswordless?: number;
+	emailsQueued: number;
+}
+
+export function previewBulk(scope: BulkScope): Promise<BulkPreview> {
+	return api('/api/admin/users/bulk/preview', { method: 'POST', body: { scope } });
+}
+
+export function runBulk(body: BulkRequest): Promise<BulkResult> {
+	return api('/api/admin/users/bulk', { method: 'POST', body });
 }

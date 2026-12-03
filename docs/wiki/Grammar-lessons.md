@@ -20,9 +20,19 @@ qinqin's lessons have 4–8 example sentences each. The levels are estimates, no
 
 Each lesson row shows its title and a one-line summary; a finished lesson has a tick and your best score (for example `4/5`).
 
+**Topic** (#373), above the levels: show only the lessons of one grammar topic, such as *Conditions*, *Giving and
+receiving* or *Particles*. The topics are OpenJLPT's tags (1 to 3 per point); qinqin's own lessons have none of their
+own but are found through the OpenJLPT points that teach the same point. **All topics** shows every lesson again.
+The filter appears only when an installed pack has topics.
+
 Opening a lesson (`/p/grammar/<pack>/<lesson>`) shows:
 
-- the title and summary,
+- the title and summary, and the point's **Topics** (#373) when it has any,
+- **Watch out** (#375), only when your own [journal](Journal-and-AI#review) has a correction on this point: what you
+  wrote (struck through), what the review corrected it to, and a link to the entry; up to three, then "And 2 more
+  corrections in your journal." Only your own corrections in the current workspace, and only when it has the lesson's language and
+  the journal is switched on. See [Journal and AI](Journal-and-AI#watch-out-on-grammar-lessons) for how a correction
+  is matched.
 - the **pattern** (such as `A + 是 + B`), marked by an accent line,
 - the explanation,
 - **Examples**: each sentence with the grammar point in the accent colour, its reading and its translation. **Show readings** hides or shows the readings; the choice is remembered in this browser.

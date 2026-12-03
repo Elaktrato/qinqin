@@ -36,6 +36,12 @@ describe('previewLines', () => {
 		expect(previewLines({ ...zero, avatar: 1 })).toEqual(['The profile picture']);
 		expect(previewLines({ ...zero, avatar: 0 })).toEqual(['Nothing else: there is no data in this account yet.']);
 	});
+	it('counts the search index of own content (#308)', () => {
+		expect(previewLines({ ...zero, searchIndex: 1 })).toEqual(['1 passage in the search index of their own texts']);
+		expect(previewLines({ ...zero, searchIndex: 12 })).toEqual(['12 passages in the search index of their own texts']);
+		expect(previewLines({ ...zero, ownThemes: 1 })).toEqual(['1 theme of their own']);
+		expect(previewLines({ ...zero, ownThemes: 3 })).toEqual(['3 themes of their own']);
+	});
 	it('says so when there is nothing', () => {
 		expect(previewLines(zero)).toEqual(['Nothing else: there is no data in this account yet.']);
 	});

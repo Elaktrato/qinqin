@@ -151,8 +151,8 @@ the record before changing the structure it covers; an issue that changes a rule
 
 ## When you add a route
 
-1. Register it in the route table in `server/internal/api/api.go` with its access class and token rule.
-2. Regenerate the route fixture: `UPDATE_ROUTES_FIXTURE=1 go test -run RoutesFixture ./internal/api/` (from `server/`); for token rules `UPDATE_TOKEN_ROUTES_FIXTURE=1 go test -run TokenRoutesFixture ./internal/api/` (it writes `docs/contracts/auth/tokens-routes.json`).
+1. Register it in the route table in `server/internal/api/api.go` with its access class, token rule (`noTok` by default) and ownership (`ownSelf`, `ownObject`, `ownWorkspace`, …; the permission table, `docs/contracts/auth/README.md`). Another user's object or workspace answers 404, never 403.
+2. Regenerate the fixtures: `UPDATE_ROUTES_FIXTURE=1 go test -run 'RoutesFixture|PermissionsFixture' ./internal/api/` (from `server/`; it writes the service worker's route list and `docs/contracts/auth/permissions.json`); for token rules `UPDATE_TOKEN_ROUTES_FIXTURE=1 go test -run TokenRoutesFixture ./internal/api/` (it writes `docs/contracts/auth/tokens-routes.json`). A route that names an object or a workspace also needs a probe in `authzProbes` (`server/internal/api/authz_matrix_test.go`): a request that names another user's object, which must answer 404. A group route (`ownGroup`, `/api/groups/{id}…`, access `user` or `group-admin`; `requireGroup` / `requireGroupAdmin`) needs a probe at a group the caller is not in (404) and, for a `group-admin` route, one at a group the caller is a plain member of (403).
 3. Decide in `apps/web/src/lib/pwa/sw/classify.ts` whether the service worker may cache it offline (default: no).
 4. Run `node scripts/gen-api-docs.mjs` to refresh [API routes](API-Routes) and [API errors](API-Errors), and describe the route on [API reference](API-Reference). A new error code goes into `docs/contracts/auth/errors.json` and gets an `apiError.<code>` key in the catalogue.
 
@@ -221,7 +221,8 @@ Every screen that shows a reading follows it, new screens included (drills, cour
 browser add-on): render a typed reading through `ReadingText` (or the flashcards' `ReadingTable`), which hide a
 hidden type, and ask `useRomanisation()` (`apps/web/src/lib/languages/useRomanisation.ts`) for anything else:
 `roman.shown(readings)` for a list, `roman.shows(type)` for one, `roman.text(value, language)` for a plain reading
-string (typed by its script). A hidden reading the learner asks for is a hint (on a card, the `romanisation` hint
+string (typed by its script). While the first workspace list is loading (`workspaces.loading`), `useRomanisation()`
+shows no romanisation at all, so a page that paints first never shows a reading the learner hid. A hidden reading the learner asks for is a hint (on a card, the `romanisation` hint
 kind). The guard `apps/web/src/lib/languages/romanisation.lint.test.ts` scans the markup of every component for the
 known reading fields: a new component that prints one must use the helper and be added to its `RENDERERS` list, and a
 new reading field goes into `READING_FIELDS` (`romanisationGuard.ts`). Tone colours and furigana keep their own
@@ -236,12 +237,33 @@ switches.
    builds the web app and runs the browser end-to-end suite
    (`npm run e2e`; above). On a failure the traces, screenshots, videos, the HTML report and the server logs
    are uploaded as the `e2e-failure` artifact, kept 7 days.
-3. **image** (pushes to `main` and `v*` tags only, after `test` and `e2e`): builds and pushes `ghcr.io/elaktrato/qinqin` with the tags `latest` (from `main`), the version tag and `sha-<commit>`. A release tag that is not semver fails here.
-4. **release** (`v*` tags only, after the image): creates the GitHub Release `qinqin <tag>` as a **draft**, with `docs/releases/<tag>.md` as its text when that file exists and GitHub's generated notes otherwise. A tag with a hyphen becomes a pre-release. A re-run for a tag that already has a release changes nothing.
+3. **image** (pushes to `main` and `v*` tags only, after `test` and `e2e`): builds the image, scans it with Trivy (a HIGH or CRITICAL finding with a fix available stops the job before anything is pushed), then pushes `ghcr.io/elaktrato/qinqin` with the tags `latest` (from `main`), the version tag and `sha-<commit>`, with BuildKit's SBOM and provenance attestations, and keeps an SPDX and a CycloneDX SBOM as the `image-sbom` artifact. A release tag that is not semver fails here.
+4. **release** (`v*` tags only, after the image): creates the GitHub Release `qinqin <tag>` as a **draft**, with `docs/releases/<tag>.md` as its text when that file exists and GitHub's generated notes otherwise, and attaches the add-on zips, `SHA256SUMS` and the image SBOMs (`qinqin-<tag>-image.spdx.json`, `qinqin-<tag>-image.cdx.json`). A tag with a hyphen becomes a pre-release. A re-run for a tag that already has a release only replaces those files.
 
 The Android APK is **not built or signed in CI**. The owner builds it on their own machine with `apps/android/scripts/release-local.sh <tag>`, uploads it to the draft release and publishes it ([release checklist](https://github.com/Elaktrato/qinqin/blob/develop/docs/release-checklist.md)); the keystore never leaves that machine and GitHub holds no signing secret. Pull requests that touch the shell still run the emulator workflow (`android-emulator.yml`).
 
+`.github/workflows/tessdata-stage.yml` builds only the `tessdata` stage (the pinned `jpn_vert` model, #152) and reads `server/internal/journal/testdata/vertical-ja.jpg` with it on Alpine's Tesseract, on the same triggers. CI's Go job installs `tesseract-ocr-jpn-vert`, so the vertical reading test runs for real there (`QINQIN_REQUIRE_TESSERACT=1`).
+
 `.github/workflows/audio-stage.yml` builds only the Dockerfile's `audio` stage on pull requests that touch the Dockerfile, `.github/` or the audio scripts, weekly, and by hand, so a broken pin or an unreachable `media.kanjialive.com` shows before release day.
+
+### Supply chain
+
+`.github/workflows/security.yml` (#327) runs on the same pushes and pull requests, daily and by hand:
+
+- **go**: `go mod verify`, then `govulncheck`, which fails on any vulnerability with a call path from qinqin's code (the module and package-level findings are only listed), and the licences of every Go dependency (`go-licenses`).
+- **npm** (`apps/web`, which also builds the add-on, `apps/android` and `scripts/fonts`): `npm ci --ignore-scripts`, `npm audit signatures` (registry signatures and provenance), `npm audit` failing on high and critical advisories (dev dependencies included: they run in CI), and the licences in the lockfile.
+- **gradle-wrapper**: the committed `gradle-wrapper.jar` is an official Gradle release; the wrapper's `distributionSha256Sum` pins the Gradle download.
+- **image**: the Docker image (without the data downloads, which are data, not software) scanned by Trivy; HIGH and CRITICAL with a fix available fail.
+
+The emulator workflow also writes the Maven dependencies the APK ships (`releaseRuntimeClasspath`) as Gradle lock state (a CI-only init script, `.github/gradle/`), checks that the lock state holds nothing else and is not empty (`vuln-gate.mjs lockfile`), and scans it with Trivy, after the emulator run so a finding never hides the test results. Gradle's own tooling (the Android Gradle plugin, lint, the unified test platform) is not scanned: it never reaches a phone, and its fixes come with plugin updates, which Dependabot proposes.
+
+**Accepting a finding.** Add it to `.github/vulnerability-exceptions.json`: the id (GHSA, CVE or GO id), the scope (`go`, `image`, `gradle` or `npm:<directory>`), the package, the severity, why it does not affect qinqin, the date added and a `review_by` date. Past that date the check fails until someone renews the entry with a fresh reason or removes it; an entry nothing needs any more is reported. `scripts/vuln-gate.mjs` applies the policy and turns the `image` and `gradle` entries into Trivy's ignore file.
+
+**Licences.** `scripts/check-licences.mjs` allows permissive licences (MIT, ISC, BSD, Apache-2.0, 0BSD, BlueOak, CC0, Unlicense, Zlib, CC-BY-4.0), MPL-2.0 and Python-2.0 only in development dependencies, and `hanzi-writer-data` (Arphic, a separate data pack) by name. A dependency with another licence, or none, fails ([Licensing](https://github.com/Elaktrato/qinqin/blob/develop/LICENSING.md)).
+
+**Pinning.** Every action is pinned to a full commit SHA with its version in a comment, every base image in the `Dockerfile` (and the `# syntax=` frontend) by digest, and the lockfiles are installed with `npm ci` and `go mod verify`. Every workflow declares least-privilege `permissions:` per job and a timeout; checkouts keep no credentials; nothing a pull request runs gets a secret; `pull_request_target` is not used. `scripts/workflows.test.mjs` (part of `node --test scripts/*.test.mjs`) fails a branch that breaks one of these rules.
+
+**Updates.** Dependabot (`.github/dependabot.yml`) opens grouped pull requests against `develop` every Monday for the Go modules, the three npm lockfiles, the Gradle build, the Dockerfile's base images and the actions: one for the minor and patch updates of each, majors one by one, after a cooldown of a few days (a hijacked release is usually pulled by then).
 
 `.github/workflows/wiki.yml` publishes `docs/wiki/` to the GitHub wiki on pushes to `main` that change `docs/wiki/`, and by hand from any branch (Run workflow). It needs the repository secret `WIKI_TOKEN`; without it the job prints a notice and succeeds without publishing (`docs/wiki/README.md`).
 

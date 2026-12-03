@@ -1,0 +1,175 @@
+package api
+
+import (
+	"context"
+	"encoding/json"
+	"log"
+	"net/http"
+	"regexp"
+	"strconv"
+	"unicode/utf8"
+
+	"qinqin/internal/ai"
+	"qinqin/internal/aispeech"
+	"qinqin/internal/permissions"
+)
+
+// AI voices (#301, docs/contracts/audio/): the audio of a text spoken by the
+// provider the learner chose, with their own key, made once and kept in their
+// cache (internal/aispeech). Only the text, the model and the voice go to
+// the provider.
+
+// maxSpeechBody caps POST /api/ai/speech: 300 code points of text (4 bytes
+// each, JSON-escaped at worst 12) and short ids.
+const maxSpeechBody = 8 << 10
+
+// speechLang is a language tag as the clients speak it ("zh", "zh-TW", "ja").
+var speechLang = regexp.MustCompile(`^[A-Za-z]{2,3}(-[A-Za-z0-9]{1,8}){0,3}$`)
+
+// handleAISpeak serves POST /api/ai/speech {text, lang, provider, model?,
+// voice?}: 200 with the audio. A clip in the caller's cache answers at once
+// (X-Qinqin-Speech: hit): no key is decrypted and nothing is counted.
+// Otherwise one speech call (the limiter's speech lane: 200 an hour, one in
+// flight) makes it with the caller's key for that provider; it is stored,
+// evicting the least recently used clips over 200 MB, and answered (miss).
+func (s *server) handleAISpeak(w http.ResponseWriter, r *http.Request) {
+	u := s.requireUser(w, r)
+	if u == nil {
+		return
+	}
+	body, ok := readBody(w, r, maxSpeechBody)
+	if !ok {
+		return
+	}
+	var in struct {
+		Text     *string `json:"text"`
+		Lang     *string `json:"lang"`
+		Provider *string `json:"provider"`
+		Model    string  `json:"model"`
+		Voice    string  `json:"voice"`
+	}
+	if json.Unmarshal(body, &in) != nil || in.Text == nil || in.Lang == nil || in.Provider == nil {
+		writeError(w, http.StatusBadRequest, "bad_request", "The body must be {text, lang, provider} with strings, and optionally model and voice.")
+		return
+	}
+	text := aispeech.Normalize(*in.Text)
+	if n := utf8.RuneCountInString(text); n == 0 || n > aispeech.MaxTextRunes {
+		writeError(w, http.StatusUnprocessableEntity, "invalid_request", "The text must be 1 to "+strconv.Itoa(aispeech.MaxTextRunes)+" characters.")
+		return
+	}
+	lang := *in.Lang
+	if len(lang) > 16 || !speechLang.MatchString(lang) {
+		writeError(w, http.StatusUnprocessableEntity, "invalid_request", "lang must be a language tag such as zh, zh-TW or ja.")
+		return
+	}
+	if err := s.aiUsable(); err != nil {
+		writeAIError(w, err)
+		return
+	}
+	spec, err := s.ai.Lookup(r.Context(), *in.Provider)
+	if err != nil {
+		writeAIError(w, err)
+		return
+	}
+	if spec.Speech == nil {
+		writeAIError(w, ai.ErrNoSpeech)
+		return
+	}
+	model, voice := in.Model, in.Voice
+	if model == "" {
+		model = spec.Speech.DefaultModel
+	}
+	if voice == "" {
+		voice = spec.Speech.DefaultVoice
+	}
+	if !spec.Speech.HasModel(model) || !spec.Speech.HasVoice(voice) {
+		writeError(w, http.StatusUnprocessableEntity, "invalid_request", spec.Name+" does not offer that speech model or voice.")
+		return
+	}
+	key := aispeech.Key(text, lang, spec.ID, model, voice, aispeech.GenerationSpeed)
+	audio, mediaType, hit, err := s.speech.Get(r.Context(), u.ID, key)
+	if err != nil {
+		log.Printf("ai speak: read the cache: %v", err)
+		writeInternal(w, r)
+		return
+	}
+	if hit {
+		writeSpeech(w, mediaType, audio, "hit")
+		return
+	}
+	release, err := s.ai.Limiter.AcquireSpeech(r.Context(), u.ID)
+	if err != nil {
+		writeAIError(w, err)
+		return
+	}
+	defer release()
+	// Only a call that may run decrypts the key.
+	if err := s.permissionError(r.Context(), u.ID, permissions.AIOwnKey); err != nil { // #319, as runAI
+		writeAIError(w, err)
+		return
+	}
+	speaker, spec, creds, err := s.ai.SpeakerFor(r.Context(), u.ID, spec.ID)
+	if err != nil {
+		writeAIError(w, err)
+		return
+	}
+	creds.Model = model
+	ctx, cancel := context.WithTimeout(context.WithoutCancel(r.Context()), aiProviderTimeout)
+	defer cancel()
+	reply, err := speaker.Speak(ctx, creds, ai.SpeakRequest{Text: text, Language: lang, Voice: voice, Speed: 1})
+	if err == nil && (len(reply.Audio) == 0 || len(reply.Audio) > ai.MaxSpeechBytes || (reply.Ext != "mp3" && reply.Ext != "wav")) {
+		err = ai.ErrBadReply
+	}
+	s.recordAICalls(ctx, u.ID, ai.KindSpeak, spec.ID, model, ai.CallResult{Model: reply.Model, Usage: reply.Usage}, err)
+	if err != nil {
+		// Never err.Error(): provider errors can carry request details.
+		log.Printf("ai speak failed: provider=%s code=%q", spec.ID, ai.Code(err))
+		writeAIError(w, err)
+		return
+	}
+	clip := aispeech.Clip{Key: key, Provider: spec.ID, Model: model, Voice: voice, Lang: lang, MediaType: reply.MediaType, Ext: reply.Ext}
+	if err := s.speech.Put(ctx, u.ID, clip, reply.Audio); err != nil {
+		// The learner still hears it; the next play makes it again.
+		log.Printf("ai speak: store the clip of user %d: %v", u.ID, err)
+	}
+	writeSpeech(w, reply.MediaType, reply.Audio, "miss")
+}
+
+func writeSpeech(w http.ResponseWriter, mediaType string, audio []byte, cache string) {
+	h := w.Header()
+	setFileHeaders(h, mediaType)
+	h.Set("Content-Length", strconv.Itoa(len(audio)))
+	h.Set("Cache-Control", "private, no-store")
+	h.Set("X-Qinqin-Speech", cache)
+	w.WriteHeader(http.StatusOK)
+	_, _ = w.Write(audio)
+}
+
+// handleAISpeechUsage serves GET /api/ai/speech: the caller's cache.
+func (s *server) handleAISpeechUsage(w http.ResponseWriter, r *http.Request) {
+	u := s.requireUser(w, r)
+	if u == nil {
+		return
+	}
+	bytes, clips, err := s.speech.Usage(r.Context(), u.ID)
+	if err != nil {
+		writeInternal(w, r)
+		return
+	}
+	writeJSON(w, http.StatusOK, map[string]any{"bytes": bytes, "clips": clips, "capBytes": aispeech.CapBytes})
+}
+
+// handleAISpeechClear serves DELETE /api/ai/speech: the caller's clips go,
+// rows and files (204).
+func (s *server) handleAISpeechClear(w http.ResponseWriter, r *http.Request) {
+	u := s.requireUser(w, r)
+	if u == nil {
+		return
+	}
+	if err := s.speech.Clear(r.Context(), u.ID); err != nil {
+		log.Printf("ai speech: clear the cache of user %d: %v", u.ID, err)
+		writeInternal(w, r)
+		return
+	}
+	w.WriteHeader(http.StatusNoContent)
+}

@@ -275,7 +275,7 @@ func TestAddUser(t *testing.T) {
 	dir := t.TempDir()
 	args := []string{"--data", dir, "--admin", "--username", "erik"}
 
-	if err := adduserCmd(args, strings.NewReader("s3cret-pw-1234\n"), io.Discard); err != nil {
+	if err := adduserCmd(args, strings.NewReader("S3cret-pw-1234\n"), io.Discard); err != nil {
 		t.Fatalf("adduser: %v", err)
 	}
 	// reopen: adduser created it
@@ -284,7 +284,7 @@ func TestAddUser(t *testing.T) {
 		t.Fatalf("reopen db: %v", err)
 	}
 	defer sqlDB.Close()
-	if _, err := auth.Login(ctx, sqlDB, "erik", "s3cret-pw-1234"); err != nil {
+	if _, err := auth.Login(ctx, sqlDB, "erik", "S3cret-pw-1234"); err != nil {
 		t.Errorf("login as the new user: %v", err)
 	}
 	var admin bool

@@ -6,29 +6,18 @@ import (
 	"encoding/hex"
 	"encoding/json"
 	"errors"
-	"io"
 	"net/http"
 	"path/filepath"
 	"strconv"
 	"strings"
 
+	"qinqin/internal/intake"
 	"qinqin/internal/library"
 	"qinqin/internal/library/epub"
 )
 
-const (
-	// maxEpubBody caps an uploaded epub file.
-	maxEpubBody = 20 << 20
-	// multipartOverhead is slack for the multipart framing and the
-	// small non-file fields around the epub.
-	multipartOverhead = 1 << 20
-	// maxUploadMemory is how much of the form is held in memory before
-	// the multipart reader spills to temp files.
-	maxUploadMemory = 1 << 20
-)
-
 func (s *server) library() library.Store {
-	return library.Store{DB: s.db, Dir: filepath.Join(s.dataDir, "books")}
+	return library.Store{DB: s.db, Dir: filepath.Join(s.dataDir, "books"), Linked: s.linkedBook}
 }
 
 // libraryError maps a store error to a response; internal errors never
@@ -98,13 +87,15 @@ func (s *server) handleUploadBook(w http.ResponseWriter, r *http.Request) {
 	if u == nil {
 		return
 	}
-	r.Body = http.MaxBytesReader(w, r.Body, maxEpubBody+multipartOverhead)
-	if err := r.ParseMultipartForm(maxUploadMemory); err != nil {
-		badBody(w, err)
+	up, err := intake.Receive(w, r, intake.Epub, "")
+	if err != nil {
+		writeUploadError(w, r, err)
 		return
 	}
-	defer r.MultipartForm.RemoveAll()
-	workspaceID, ok := parseWorkspaceID(r.FormValue("workspace"))
+	if s.refuseOverQuota(w, r, u.ID, intake.Epub, up.Size) {
+		return
+	}
+	workspaceID, ok := parseWorkspaceID(formField(up, r, "workspace"))
 	if !ok {
 		writeError(w, http.StatusBadRequest, "bad_request", "Form field \"workspace\" with a workspace id required.")
 		return
@@ -115,21 +106,7 @@ func (s *server) handleUploadBook(w http.ResponseWriter, r *http.Request) {
 		libraryError(w, err)
 		return
 	}
-	file, _, err := r.FormFile("file")
-	if err != nil {
-		writeError(w, http.StatusBadRequest, "bad_request", "Multipart field \"file\" with the epub required.")
-		return
-	}
-	defer file.Close()
-	data, err := io.ReadAll(io.LimitReader(file, maxEpubBody+1))
-	if err != nil {
-		badBody(w, err)
-		return
-	}
-	if len(data) > maxEpubBody {
-		writeError(w, http.StatusRequestEntityTooLarge, "too_large", "Epub too large.")
-		return
-	}
+	data := up.Data
 
 	meta, chapters, err := epub.Parse(bytes.NewReader(data), int64(len(data)))
 	if err != nil {
@@ -140,13 +117,23 @@ func (s *server) handleUploadBook(w http.ResponseWriter, r *http.Request) {
 		writeInternal(w, r)
 		return
 	}
+	// The quota counts what is stored (#330 review uploads-3): the chapters
+	// may be far larger than the compressed epub.
+	stored, err := json.Marshal(chapters)
+	if err != nil {
+		writeInternal(w, r)
+		return
+	}
+	if int64(len(stored)) > up.Size && s.refuseOverQuota(w, r, u.ID, intake.Epub, int64(len(stored))) {
+		return
+	}
 	// The epub's own dc:language decides; the form field only fills in
 	// a missing one. An epub that declares an unsupported language is
 	// refused whatever the form says.
 	declared := strings.TrimSpace(meta.Language) != ""
 	language := epubLanguage(meta.Language)
 	if !declared {
-		language = epubLanguage(r.FormValue("language"))
+		language = epubLanguage(formField(up, r, "language"))
 	}
 	if language == "" {
 		msg := "language must be zh or ja"
@@ -294,5 +281,6 @@ func (s *server) handleDeleteBook(w http.ResponseWriter, r *http.Request) {
 		libraryError(w, err)
 		return
 	}
+	s.pruneCopies(r.Context(), id) // #322: the members' copies of a shared book go with it
 	w.WriteHeader(http.StatusNoContent)
 }

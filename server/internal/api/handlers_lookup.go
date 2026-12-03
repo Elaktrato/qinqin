@@ -1,6 +1,7 @@
 package api
 
 import (
+	"context"
 	"encoding/json"
 	"log"
 	"net/http"
@@ -157,6 +158,10 @@ func (s *server) handleLookup(w http.ResponseWriter, r *http.Request) {
 	}
 	svc := s.lookupService()
 	svc.WithLevels = true
+	svc.Correct = func(ctx context.Context, es []lexicon.Entry) ([]lexicon.Entry, error) {
+		fixed, _, err := s.correctEntries(ctx, es)
+		return fixed, err
+	}
 	found, err := svc.Lookup(r.Context(), language, text, offset, kinds)
 	if err != nil {
 		log.Printf("lookup %s: %v", language, err)

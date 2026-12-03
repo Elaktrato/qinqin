@@ -1,6 +1,6 @@
 # Reader
 
-The Reader (`/reader`, in the main navigation) is part of the app; you can switch it off for yourself in [Settings → Features](Settings-tour#features). It is a library of books you import, with a lookup popup in the style of Yomitan, bookmarks, highlights and notes. The library belongs to a workspace: the library page lists the current workspace's books only, and reading time counts for the book's workspace. If the current library is empty but other workspaces hold books, the page lists them with a button to switch.
+The Reader (`/reader`, in the main navigation) is part of the app; you can switch it off for yourself in [Settings → Features](Settings-tour#features). It is a library of books you import, with a lookup popup in the style of Yomitan, bookmarks, highlights and notes. The library belongs to a workspace: the library page lists the current workspace's books only, and reading time counts for the book's workspace. If the current library is empty but other workspaces hold books, the page lists them with a button to switch. **Share** next to a book shares it with your groups, and **Shared with you** lists what others share with you ([Shared library](Shared-library)).
 
 ## Importing books
 
@@ -59,6 +59,7 @@ The **Display** tab of the side rail holds the reading display (for Chinese and 
 - **Mark words by how well I know them** (word highlighting, off by default): a **new** word (no flashcard) gets a thin solid underline in the theme's accent, a word you are **learning** (it has a flashcard below the threshold) a thin dotted underline; words you know stay plain. The underline style, not only the colour, tells the two apart (also in Windows high-contrast mode), and the text colour never changes. Nothing is drawn inside your own highlights. The threshold slider shows with Smart or with highlighting on: a word counts as known from that memory score, or when you marked it with **I know this**. Only the first dictionary entry of a word counts, the one whose reading is shown.
 
 - **Save new sentences of words in study** (off by default): see [Saving more sentences of a word](#saving-more-sentences-of-a-word).
+- **Writing direction** (Japanese books only): **Horizontal** or **Vertical (top to bottom)**, remembered per book. See [Vertical text](#vertical-text-縦書き).
 
 These apply in the Reader only; entry pages and flashcards always show readings.
 
@@ -90,6 +91,27 @@ At the right edge of the page is a side rail of five icons: **Contents** (the ch
 ## Reading time
 
 The Reader records active reading time in bursts (a burst under 30 seconds is not recorded, idle gaps count at most 2 minutes, a hidden tab does not count). It feeds the heatmap and the Reading time widget ([Stats and heatmap](Stats-and-heatmap)).
+
+## Vertical text (縦書き)
+
+A Japanese book can be read in vertical text: characters run top to bottom and lines right to left, as in a printed
+Japanese book. The text is one column as tall as the window; you scroll it sideways (swipe, a mouse wheel, the arrow
+keys, or Page Down and Space once the column has focus), and the page itself never scrolls sideways. The chapter title
+is the first line.
+
+- **Switching**: Display → **Writing direction**. Your choice is remembered for that book (in the workspace's
+  settings, so other devices follow it). Without a choice, a book is shown vertically only when the book file says
+  so (an epub set right to left, or styled vertically); the Display tab then says "This book is set vertically".
+  Chinese books are always horizontal.
+- **Numbers and Latin text**: one or two digits stand upright across the line (縦中横, as in 12月25日); longer
+  numbers (2026), decimals, times and Latin words run sideways. Full-width digits are upright anyway.
+- **Everything else works as before**: looking words up (the popup opens next to the word; on a phone the sheet
+  keeps the word above it), ruby on the right of the characters with the same hiding and reveal, highlights,
+  bookmarks, the reading position (the first paragraph in view, now the right-most), a saved sentence's link, read
+  aloud (the column follows the sentence), and hidden romanisation.
+- **Fonts**: only the writing direction changes. The bundled Japanese fonts (Noto Sans JP, Noto Serif JP, Klee One)
+  carry vertical forms (`vert`, `vrt2`) for the punctuation, brackets, small kana and the long vowel mark, and the
+  font packs keep them. LXGW WenKai (the Chinese Kai pack) has `vert` but no `vrt2`; it is not used for Japanese.
 
 ## Not covered by real-device checks
 

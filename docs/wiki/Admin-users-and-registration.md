@@ -1,6 +1,6 @@
 # Users, registration and invites
 
-All of this lives in **Settings → Admin** (`/settings?tab=admin`), which only administrators see. Its sections are Users, Invites, Email, Security and Backup (`/settings?tab=admin&section=users` and so on).
+All of this lives in **Settings → Admin** (`/settings?tab=admin`), which only administrators see. Its sections are Users, Overview, Groups, Invites, Sign-ups, Email, Security, Sign-in, Backup, Storage and Updates (`/settings?tab=admin&section=users` and so on).
 
 ## The first administrator
 
@@ -12,17 +12,138 @@ Who may create an account:
 
 - `closed` (the default): nobody registers; administrators create accounts.
 - `invite`: only people holding an invite link.
+- `approval` (**With approval**): anyone may ask for an account, but it exists only once an administrator approves it in **Sign-ups** (below). An administrator's invite link skips the approval.
 - `open`: anyone who reaches the server.
 
 The **email policy** decides whether addresses are collected: `off` (the default: nothing personal is asked or shown), `optional`, or `required` (new accounts need one; existing accounts are only asked, never locked out).
 
-Opening registration or lowering the email policy asks for your own password again (see "Re-authentication" below); tightening does not.
+Opening registration (closed → invite → with approval → open, any step up) or lowering the email policy asks for your own password again (see "Re-authentication" below); tightening does not.
 
-Account rules the server enforces: usernames are 3 to 32 letters, digits, dots, underscores or hyphens, unique regardless of case and width (`Bob`, `bob` and a fullwidth `Ｂob` are one name; a name mixing Latin with Cyrillic or Greek letters is refused). Passwords need 10 to 256 characters and may not equal the username. Email domains are stored in their ASCII (punycode) form, so `bücher.de` and `xn--bcher-kva.de` are one address; a part before the `@` with non-ASCII letters is refused.
+Account rules the server enforces: usernames are 3 to 32 letters, digits, dots, underscores or hyphens, unique regardless of case and width (`Bob`, `bob` and a fullwidth `Ｂob` are one name; a name mixing Latin with Cyrillic or Greek letters is refused). New passwords follow the password policy: at least 12 characters (an administrator may ask for more) with a number, an uppercase and a lowercase letter and a special character, not the username and, when a list is installed, not a common password (at most 256 characters). Settings → Admin → Security → Passwords raises the minimum length (12 to 128) and sets an optional maximum age (off by default; a sign-in after it asks for a new password). The policy applies to new passwords; existing ones are checked only when you require new passwords or the maximum age passes. Email domains are stored in their ASCII (punycode) form, so `bücher.de` and `xn--bcher-kva.de` are one address; a part before the `@` with non-ASCII letters is refused.
 
 ## Invites (Admin → Invites)
 
-**Create invite link** with 1 to 100 uses, an expiry of 1, 7, 30 or 90 days or never, and an optional note. The link has the form `https://your-server/register#invite=...` and is shown **once**, when created; the server keeps only a hash, and the token sits in the URL fragment, which browsers never send to a server. **Revoke** a link at any time. While registration is `closed` invites are kept but inactive ("Invites do not work while registration is closed"). An expired, used up, revoked or unknown link all get the same answer.
+**Create invite link** with 1 to 100 uses, an expiry of 1, 7, 30 or 90 days, and an optional note. Every invite expires within 90 days (#321): a forgotten link stops working on its own. Links made before this rule that never expired got 30 days from the upgrade. The link has the form `https://your-server/register#invite=...` and is shown **once**, when created; the server keeps only a hash, and the token sits in the URL fragment, which browsers never send to a server. **Revoke** a link at any time. While registration is `closed` invites are kept but inactive ("Invites do not work while registration is closed"). An expired, used up, revoked or unknown link all get the same answer.
+
+## Sign-ups (Admin → Sign-ups)
+
+With registration set to **With approval** (#321), a person who fills in the register form gets a "Waiting for approval" page instead of an account. Until an administrator decides, **no account exists**: the person cannot sign in (signing in with the chosen password only says the sign-up is waiting), no session, access token, reset link or data can exist for them, and their username counts as taken. Nothing is checked or told about the email address they typed (it is stored unconfirmed, as for any new account).
+
+- **The list** shows each waiting sign-up's username, email address (if given), when it was made and when it will be deleted, and the group of a group admin's invite. The tab label shows how many wait, so you see it from any Admin section. When mail is set up, administrators with a confirmed address also get an email that sign-ups wait, at most one an hour, naming nobody.
+- **Approve** creates the account with the username, password and address the person chose (the address stays unconfirmed until they confirm it) and can add it to groups; a group admin's invite pre-selects its group. **Deny** deletes what they entered; they can sign up again. Both can send an optional **message** (up to 500 characters) in the decision email, when mail is set up and the person gave an address. The message is sent, never stored.
+- **Expiry:** a sign-up nobody decides is deleted after 30 days, without an email.
+- **Invites in this mode:** an administrator's invite link makes the account at once; a group admin's link (of a group that allows new accounts) puts the person in the queue with its group pre-selected.
+- **Spam protection:** the form has a hidden field that only bots fill (they get the same answer and nothing is stored); at most 3 sign-ups an hour from one address and 30 an hour in all are accepted; at most 200 may wait. There is no CAPTCHA and no third party sees your visitors.
+- **Audit log:** approvals (naming the new account), denials and expiries (naming nobody: the person never had an account). The message is never logged.
+- **Stored data:** waiting sign-ups are server data: they are in the server backup and in nobody's personal export. Their client address is never stored.
+
+## The user overview (Admin → Overview)
+
+Settings → Admin → **Overview** (`/settings?tab=admin&section=overview`, #315) helps you see who is studying and who
+might need help. **Only numbers are shown**, never anyone's decks, cards, journal, notes, books, searches or study
+history. Per person:
+
+- **Activity:** how many whole days since they last studied ("in the last 24 hours", "3 days ago", "never") and their
+  flashcard reviews in the last 7 and 30 days (a changed grade counts once).
+- **Account:** email (hidden while the email policy is `off`), administrator, disabled, a password change pending, when
+  the account was created, and their groups.
+- **Storage:** their total from the last [storage](Admin-storage) measurement (opening the overview starts one when
+  it is missing or old).
+- **Sign-in state:** which second factors they have (authenticator app, emailed codes, passkeys), live sessions, the
+  last sign-in (the start of their newest live session: no history is kept, so it is unknown after signing out
+  everywhere), last seen, unexpired access tokens and the soonest expiry.
+
+Filter by name or email, group, "not studied for 7, 14, 30 or 90 days" and "without two-step sign-in"; sort by any
+column; **Export as CSV** saves every person matching the filter (the column names are the API's field names, the
+same in every language; text a spreadsheet would run as a formula is defused). **Details** shows the last 30 days as
+a small chart (in the person's own time zone, by the same rules as their heatmap), their sessions with the device
+label, and their access tokens by scope and expiry, never by name. The actions (disable, sign out everywhere, reset
+two-step sign-in, require a password change, delete, groups) stay in **Users**.
+
+Activity is computed on request and kept for a minute; everything else is read fresh each time. There is no streak:
+a streak depends on each person's goals, vacation days and freezes and is worked out in their app.
+
+**Group admins** see an **Activity** section on their group's page (`/groups/<id>`): for each active member (not
+invitations still open, not disabled accounts) only the username, role, join date and the same three activity
+numbers. Members are told this when they accept an invitation or join with a link. A group admin of one group gets
+"not found" for any other group, a plain member "forbidden". API: `GET /api/admin/user-overview`,
+`GET /api/admin/user-overview/{id}`, `GET /api/groups/{id}/overview`
+([docs/contracts/user-overview](https://github.com/Elaktrato/qinqin/tree/develop/docs/contracts/user-overview)).
+
+## Groups (Admin → Groups)
+
+Groups bring people on one server together: a family, a class, a book club, a team (#313). A person can be in several groups. Later features build on them: permissions per group, defaults for new members, the [user overview](#the-user-overview-admin--overview), classes and sharing.
+
+- **Create** a group with a name (unique, up to 80 characters) and a description. **Manage** opens it: rename it, change the description, **lock leaving** (members cannot leave on their own, for example a class), and allow its group admins' invite links to **create new accounts** (off by default; registration must not be closed). The list flags a group that has **no group admin**.
+- **Members**: add any account at once and choose its role, **Member** or **Group admin**; change a role or remove anyone. A group can have several group admins. **Users → Groups** shows one person's groups and adds or removes them there too.
+- **Group admins** (a role below the server administrators) manage their own group on its page (`/groups/<id>`): they invite an existing account by its exact username (the person accepts or declines), remove plain members, lock or unlock leaving, edit the description and make invite links. They cannot rename or delete the group, make other group admins, reach another group, or touch anyone's account, password, two-step sign-in or deletion, and they never see anyone's decks, journal or study history; they see their members' activity as numbers ([below](#the-user-overview-admin--overview)).
+- **Invite links** of a group add their user to it. A group admin's link always expires (1 to 90 days) and works only while they are still a group admin; it creates accounts only when the group allows new accounts. An administrator's link (Admin → Invites with a group) may create accounts in any case. Members join with the link at `/groups#join=...`.
+- **Leaving**: members leave a group on its page unless leaving is locked. The last group admin cannot leave; name another one first. **Deleting** a group (typed name and your password) removes its memberships and invite links, never an account or study data. A deleted account's memberships go with it; a group whose last group admin was deleted stays, without one.
+- Group admins can also write **announcements** to their group (below).
+- Making someone a group admin, allowing new accounts and deleting a group ask for your password again (below). Every change is in the audit log with who made it.
+
+## Announcements (Admin → Announcements)
+
+A message to everyone or to groups (#320): planned maintenance, a new course, a class note. It shows as a banner at the top of the app until each person dismisses it or it ends; the account menu's **Announcements** lists the current and past ones.
+
+- **Write**: a title, a text (plain text; web addresses such as `https://…` become links, nothing else is formatted), the text's language, **Info** or **Important**, a start (empty: now) and an optional end. **Who sees it**: everyone, or chosen groups. The audience is worked out each time someone opens the app: a person who joins a group later sees its announcements, one who leaves no longer does; a person only asked to join sees none.
+- **Translations**: optionally the same title and text in other languages; everyone sees the one for their interface language, else the main text.
+- **Important announcements to everyone** also show on the sign-in page. Group announcements never do.
+- **Email** (needs a [mail server](Admin-email-and-security)): one mail per person, only to confirmed addresses, in their language, after the start; it skips people who already dismissed the banner and is paced by the server's hourly mail limit. The subject names only your site.
+- **Group admins** write to their own group on the group's page; such an announcement belongs to the group (any of its group admins edits or deletes it) and cannot be emailed. Here you see them too and can edit or delete them.
+- **Delete rules**: deleting a group deletes its own announcements and those that went to that group only (never widening them to everyone). A deleted account's dismissals go; announcements it wrote stay without an author. The server backup holds announcements; a personal backup does not.
+- At most 200 server announcements and 50 per group are kept. Every change is in the audit log (by id, never the text).
+### Permissions per group
+
+What members of a group may do (#319). The permissions: **Upload books and texts** (your own files, pasted text, subtitles or a web page; books from the built-in sources stay available), **AI features with your own key**, **Change the interface language**, **Change the theme** (light or dark mode, themes and accents; the reading and accessibility settings in Appearance always stay free), **Add own dictionaries**, **Friends and challenges** (#236, #334: friends, sharing study numbers, nudges and [group challenges](Group-challenges); turning the default off switches them off for the whole server, and a person without it is out of reach for others too) and **Contact other members** (off: members reach only their group admins and server administrators, never each other).
+
+**Share decks** (#142) is one more: publishing your own flashcard decks for others ([Shared decks](Flashcards-decks-limits-vacation#shared-decks)). Importing shared decks stays free.
+
+- **Default permissions** (Admin → Groups, below the list): what people may do when no group decides, that is people in no group and groups set to "Server default". Everything is allowed out of the box, as before.
+- **A group's permissions** (Manage → Permissions): per permission **Server default**, **Allow** or **Deny**. A person in several groups gets a permission if any of their groups allows it, **unless one of them denies it**: a deny always wins. Invitations not yet accepted do not count.
+- **Group admins can only narrow**: on the group's page they turn a permission off for their group (a deny for its members, themselves included); they can never turn on what you do not give. Their narrowing shows as "Turned off by a group admin" in your view, and **Turn back on** lifts it.
+- **Server administrators** are never restricted by a group.
+- **The server enforces every permission**: a request for something not allowed answers `403 permission_denied`, whatever the app shows, also for access tokens. The app hides what is not allowed and says why ("Your group's settings …"). Turning off the language or the theme keeps each person's current choice.
+- Every change (a default, a group's value, a narrowing, lifting one) is in the audit log with who made it. Deleting a group deletes its permissions; the server backup holds them.
+
+### Defaults for new accounts and members
+
+What a new account, or a new member of a group, starts with (#314): the **interface language**, the **theme and
+appearance** (a copy of your own: **Use my current appearance**), **feature switches** (on, off or no default) and
+**workspaces** (a language and an optional name) with **decks** (the Starter deck, level decks) and **study
+settings** copied from one of your own workspaces of that language (study switches such as hints and romanisation,
+daily limits and card kinds, the daily goal).
+
+- **Where:** the server's defaults in Admin → Groups (below the permissions), a group's in Manage → Defaults; a group
+  admin edits their group's defaults on the group's page.
+- **A default never overwrites a choice someone made.** It fills only what a person has not set; once they change
+  something it is theirs. Resetting a setting (for example the appearance) counts as a choice too.
+- **Order:** a person's own choice, then the groups in the order they joined, then the server's defaults, then the
+  app's. A value that came from a lower default (the server's) is replaced when the person joins a group with its
+  own default for it.
+- **When:** when an account is created (also through a group's invite link, by an administrator or with
+  `qinqin adduser`) and when someone joins a group. **Apply to existing members** (or accounts) fills in what
+  existing people have not chosen and adds the decks; pick the parts, **Check how many**, then **Apply**. It never
+  removes a deck or changes what someone picked; it is in the audit log.
+- **Decks** are added by the app the next time the person opens it online (each deck once; deleting it later is
+  their choice). A deck whose pack is not installed is skipped.
+- **Your own themes are private**: a default never uses one (the built-in theme stands in).
+- Turning off **Change the theme** or **Change the interface language** does not lock the default: a member who has
+  not chosen gets the group's default and keeps it; one who chose keeps theirs.
+- Deleting a group deletes its defaults; the server backup holds them.
+
+## Inactive accounts (Admin → Inactive accounts)
+
+Accounts that are not used for a long time can be warned by email, then disabled and/or deleted with all their data (#341). **Off by default.** The suggested timeline is a warning at 11 months and deletion at 12.
+
+- **Use** is a sign-in or any synced activity (every request the app or a script makes with a session or an access token). Using the account starts the count again, also after a warning.
+- **Steps**: the warning always comes first; then disabling, deleting, or both, each after its own number of months (1 to 120, each later than the one before).
+- **The warning** is one email to the confirmed address with the date of each next step and a link to the sign-in page. Every step waits for the date the email named, so a person always gets the full notice, also when you switch the policy on late or shorten it. When disabled, a person gets a second email naming the deletion date. Deleting is the normal account deletion (everything the deletion preview lists). Emails count against the server's hourly mail limit; a warning that could not be sent is tried again, and nothing happens until one went out.
+- **Without a confirmed address** (or without a mail server, or with email addresses off) nobody can be warned: such accounts are **disabled, never deleted**, and never sooner after you switch the policy on than a warning's notice.
+- **Never touched**: administrators (also disabled ones), group admins, accounts you disabled yourself, accounts you mark as exempt, members of groups you choose, and (optional, on by default) accounts with an active access token.
+- **Preview first**: the page shows who would be warned, disabled or deleted, and when, before it lets you switch the policy on; switching on asks for your password and second step (or a passkey), like the bulk actions. Mark accounts as exempt from the preview's list.
+- A disabled account cannot sign in: re-enable it under Users, which starts its count again.
+- The policy runs every hour. Every step is in the audit log ("System sent a warning about the unused account", and so on); the email address and the dates are not.
 
 ## Users (Admin → Users)
 
@@ -38,13 +159,13 @@ A disabled account answers `account_disabled` when the right password is given, 
 
 ### What deleting an account removes
 
-The same list applies when an administrator deletes someone and when people delete themselves (Settings → Account, with their password and username typed). Removed in one step: workspaces, study events, flashcards and decks, journal entries with their reviews, topic ideas and settings, settings rows (notes, lookup history, known words, goals, exam targets, vacations, layouts, appearance), feature switches, edited dictionary entries, sentences the user added, library books with their bookmarks, highlights and files, journal photo drafts and their files, the profile picture and its files, AI keys and selection, AI usage records, time-zone history, sessions, reset links, and invites the account created.
+The same list applies when an administrator deletes someone and when people delete themselves (Settings → Account, with their password and username typed). Removed in one step: workspaces, study events, flashcards and decks, journal entries with their reviews, topic ideas and settings, settings rows (notes, lookup history, known words, goals, exam targets, vacations, layouts, appearance), feature switches, edited dictionary entries, sentences the user added, library books with their bookmarks, highlights and files, the search index of their own texts, journal photo drafts and their files, the profile picture and its files, AI keys and selection, AI usage records, time-zone history, sessions, reset links, invites the account created, its group memberships (the groups stay), and its friendships, friend requests, nudges and shared goals (#236).
 
 **Kept**: AI endpoints the account registered as administrator (their creator becomes nobody), installed packs, languages and dictionaries, and the audit log (the name in it becomes `deleted user #<id>`). The last active administrator cannot delete themselves.
 
 ### Re-authentication
 
-These actions ask for **your own password again** and, if you have an authenticator app, a current code from it or an unused recovery code:
+These actions ask for **your own password again** plus your second step: with an authenticator app a current code from it or an unused recovery code, with a passkey as your second step an unused recovery code. Or press **Confirm with a passkey instead** and use your passkey alone:
 
 - making someone an administrator (also by creating them as one);
 - removing admin from, or disabling, another administrator;
@@ -54,7 +175,9 @@ These actions ask for **your own password again** and, if you have an authentica
 - resetting someone's two-step sign-in;
 - saving or removing the email settings;
 - a Security change that lowers a protection (turning required two-step sign-in off, allowing sign-in by emailed code, opening registration, lowering the email policy) or signs everyone else out;
-- a server backup.
+- a server backup;
+- making someone a group admin, allowing a group's invite links to create accounts, deleting a group;
+- the bulk actions, saving the inactive account policy switched on, the off-site backup settings and key, applying an update, adding, changing or removing a sign-in provider.
 
 An administrator whose only second step is an emailed code gives the password alone, so give administrators an authenticator app. Wrong codes here have their own budget (10 per 15 minutes, 30 a day) and do not lock you out of signing in. The exact rules are in `docs/contracts/auth/README.md` ("Administration") and `admin-reauth.json`.
 
@@ -69,3 +192,14 @@ Run `qinqin recover` in the container ([Backup, recovery and the command line](A
 ## Related
 
 [Email, two-step sign-in and security](Admin-email-and-security), [Accounts and sign-in](Accounts-and-sign-in) (the user's side).
+
+## Reports and blocking
+
+Safety for the social features (#329). Everything starts private; these are the tools against abuse.
+
+- **Blocking**: anyone can block a person they can see (a group admin of their group; a group admin the group's members; an administrator anyone). A block works both ways and is silent: neither reaches the other (friend requests, comments, shares as those features arrive) or sees what the other shares. Each person manages their list in Settings → Privacy → Blocked people. Blocks are not in the audit log.
+- **Reporting**: Report next to a person (and later on shared content) opens a dialog with a reason (spam, harassment, hate, sexual content, violence, self-harm, personal information, impersonation, something else) and an optional note. The dialog says who reads it; the reported person is never told who reported. The app always says "sent", whether or not the report was kept (a report about someone the reporter cannot see is dropped), so a report never confirms that an account exists. 20 reports per person per day.
+- **Admin → Reports**: every report, open or closed, with who reported. **Dismiss**, **Hide** (content only: hidden from everyone but its owner, kept for review), **Show again**, **Warn** (the person sees the reason and your optional message once as a banner, from "the server's administrators") and **Disable account** (as Admin → Users → Disable: signed out everywhere; never an administrator).
+- **Group admins** see the reports filed in their group on the group's page, without who reported, and never a report about themselves (that one only reaches you). They can dismiss, hide, show again and warn; disabling accounts is yours. **Show again** lifts only their group's own hide: content you hid (or another group's admins hid, for example a book shared with several groups) stays hidden until you show it again, which lifts every hide.
+- **Audit log**: `report_created` (the reporter, the report's id) and `report_action` (who, about whom, what), never a note or a message.
+- **Delete rules**: a deleted account's blocks (either side) and warnings go; reports about it go; reports it made stay without the reporter. A deleted group leaves its reports with you. The server backup holds all of it; a personal backup lists the person's blocks and warnings for information only.

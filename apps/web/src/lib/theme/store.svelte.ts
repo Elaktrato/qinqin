@@ -6,12 +6,19 @@
 // every real paint is kept as this device's last tokens. Offline without the
 // list, what is painted stays and a device switch repaints from the stored
 // tokens. A theme that is gone paints the slot default; the row is never
-// rewritten for it.
+// rewritten for it. Your themes (#311, GET /api/themes/own) join the list
+// after the installed ones while someone is signed in; a row that names one
+// is painted only once they are known (an offline start keeps the last
+// tokens instead of flashing the slot default).
 
 import { getThemes, type ListedTheme, type ThemePack, type ThemesAnswer } from '$lib/api/themes';
+import { listOwnThemes, type OwnThemes } from '$lib/api/ownThemes';
+import { ApiError } from '$lib/api/client';
+import { OWN_PREFIX } from './editor';
 import { keyedData } from '$lib/sync/keyed';
 import {
 	APPEARANCE_KEY,
+	highContrast,
 	parseAppearance,
 	resolveAppearance,
 	slotFor,
@@ -40,8 +47,12 @@ export interface ThemeStoreDeps {
 	/** The stored row, null when there is none. */
 	loadRow(): Promise<unknown>;
 	saveRow(value: unknown): Promise<void>;
+	/** Your themes (GET /api/themes/own); default: the API. */
+	fetchOwnThemes?(): Promise<OwnThemes>;
 	storage(): Storage | null;
 	media(): MediaQueryList | null;
+	/** The device's contrast preference (`prefers-contrast: more`, #234). */
+	contrastMedia(): MediaQueryList | null;
 	root(): HTMLElement | null;
 }
 
@@ -60,6 +71,7 @@ const defaultDeps: ThemeStoreDeps = {
 	// find() reads through the list route: no row is an empty 200, not a 404.
 	loadRow: () => coreData().find(APPEARANCE_KEY),
 	saveRow: async (value) => void (await coreData().put(APPEARANCE_KEY, value)),
+	fetchOwnThemes: listOwnThemes,
 	storage: () => {
 		try {
 			return typeof localStorage === 'undefined' ? null : localStorage;
@@ -70,6 +82,13 @@ const defaultDeps: ThemeStoreDeps = {
 	media: () => {
 		try {
 			return typeof matchMedia === 'function' ? matchMedia('(prefers-color-scheme: dark)') : null;
+		} catch {
+			return null;
+		}
+	},
+	contrastMedia: () => {
+		try {
+			return typeof matchMedia === 'function' ? matchMedia('(prefers-contrast: more)') : null;
 		} catch {
 			return null;
 		}
@@ -94,7 +113,16 @@ export function createThemeStore(overrides: Partial<ThemeStoreDeps> = {}) {
 	let rowLoaded = $state(false);
 	let userId = $state<number | null>(null);
 	let preview = $state.raw<Appearance | null>(null);
+	let own = $state.raw<ListedTheme[]>([]);
+	let ownLimit = $state(0);
+	let ownLoaded = $state(false);
+	// The installed themes, then your themes (an id an installed theme already has is left out).
+	const allThemes = $derived.by(() => {
+		const ids = new Set(themes.map((t) => t.id));
+		return own.length === 0 ? themes : [...themes, ...own.filter((t) => !ids.has(t.id))];
+	});
 	let prefersDark = $state(false);
+	let prefersMore = $state(false);
 	const appearance = $derived(parseAppearance(row));
 
 	let media: MediaQueryList | null = null;
@@ -107,12 +135,18 @@ export function createThemeStore(overrides: Partial<ThemeStoreDeps> = {}) {
 		}
 	};
 
+	let contrastMedia: MediaQueryList | null = null;
+	const onContrast = (e: { matches: boolean }) => {
+		prefersMore = e.matches;
+		paint(true);
+	};
+
 	function themeOf(id: string): ListedTheme | undefined {
-		return themes.find((t) => t.id === id);
+		return allThemes.find((t) => t.id === id);
 	}
 
 	function resolvable() {
-		return themes.map((t) => ({
+		return allThemes.map((t) => ({
 			id: t.id,
 			scheme: t.scheme,
 			defaultAccent: t.defaultAccent,
@@ -124,8 +158,8 @@ export function createThemeStore(overrides: Partial<ThemeStoreDeps> = {}) {
 		const list = resolvable();
 		return {
 			slot: slotFor(a.mode, prefersDark),
-			light: resolveAppearance({ ...a, mode: 'light' }, list, prefersDark),
-			dark: resolveAppearance({ ...a, mode: 'dark' }, list, prefersDark)
+			light: resolveAppearance({ ...a, mode: 'light' }, list, prefersDark, prefersMore),
+			dark: resolveAppearance({ ...a, mode: 'dark' }, list, prefersDark, prefersMore)
 		};
 	}
 
@@ -142,6 +176,10 @@ export function createThemeStore(overrides: Partial<ThemeStoreDeps> = {}) {
 		const root = deps.root();
 		if (root === null || !themesLoaded || (!rowLoaded && preview === null)) return false;
 		const a = preview ?? appearance;
+		// A personal theme is painted only once your themes are known; high
+		// contrast (#234) replaces every slot theme, so it never waits for them.
+		const namesOwn = a.light.theme.startsWith(OWN_PREFIX) || a.dark.theme.startsWith(OWN_PREFIX);
+		if (!ownLoaded && namesOwn && !highContrast(a, prefersMore)) return false;
 		const pair = resolveFor(a);
 		const current = pair[pair.slot];
 		if (animate) animateThemeChange(root);
@@ -165,9 +203,42 @@ export function createThemeStore(overrides: Partial<ThemeStoreDeps> = {}) {
 		}
 	}
 
+	/** loadOwn: your themes for user `id`; an old server without the route (404) has none. */
+	async function loadOwn(id: number): Promise<void> {
+		const fetchOwn = deps.fetchOwnThemes ?? listOwnThemes;
+		try {
+			const answer = await fetchOwn();
+			if (userId !== id) return;
+			own = answer.themes;
+			ownLimit = answer.limit;
+		} catch (err) {
+			if (userId !== id || !(err instanceof ApiError && err.status === 404)) return;
+			own = [];
+			ownLimit = 0;
+		}
+		ownLoaded = true;
+		paint();
+	}
+
 	return {
+		/** Every theme a slot may name: the installed ones, then your themes. */
 		get themes() {
-			return themes;
+			return allThemes;
+		},
+		/** Your themes (#311), oldest first; empty when signed out. */
+		get ownThemes() {
+			return own;
+		},
+		get ownLoaded() {
+			return ownLoaded;
+		},
+		/** How many themes you may keep (the server's answer; 0 until known). */
+		get ownLimit() {
+			return ownLimit;
+		},
+		/** refreshOwn reloads your themes (after the editor saved or deleted one) and repaints. */
+		async refreshOwn(): Promise<void> {
+			if (userId !== null) await loadOwn(userId);
 		},
 		get packs() {
 			return packs;
@@ -190,6 +261,10 @@ export function createThemeStore(overrides: Partial<ThemeStoreDeps> = {}) {
 		get prefersDark() {
 			return prefersDark;
 		},
+		/** The device prefers more contrast (`contrast: system` then paints the high-contrast theme). */
+		get prefersMore() {
+			return prefersMore;
+		},
 		/** The slot, theme and accent painted now (the preview's while there is one). */
 		get current(): Resolved {
 			const pair = resolveFor(preview ?? appearance);
@@ -208,11 +283,16 @@ export function createThemeStore(overrides: Partial<ThemeStoreDeps> = {}) {
 			media = deps.media();
 			prefersDark = media?.matches ?? false;
 			media?.addEventListener('change', onMedia);
+			contrastMedia = deps.contrastMedia();
+			prefersMore = contrastMedia?.matches ?? false;
+			contrastMedia?.addEventListener('change', onContrast);
 			await refreshThemes();
 		},
 		stop(): void {
 			media?.removeEventListener('change', onMedia);
 			media = null;
+			contrastMedia?.removeEventListener('change', onContrast);
+			contrastMedia = null;
 		},
 
 		/** setUser: load the person's row (null: signed out — forget it, keep what is painted). */
@@ -221,7 +301,11 @@ export function createThemeStore(overrides: Partial<ThemeStoreDeps> = {}) {
 			row = null;
 			rowLoaded = false;
 			preview = null;
+			own = [];
+			ownLimit = 0;
+			ownLoaded = false;
 			if (id === null) return;
+			const ownDone = loadOwn(id);
 			try {
 				const value = await deps.loadRow();
 				if (userId !== id) return;
@@ -231,6 +315,7 @@ export function createThemeStore(overrides: Partial<ThemeStoreDeps> = {}) {
 			} catch {
 				// Offline or a server error: the last tokens stay painted.
 			}
+			await ownDone;
 		},
 
 		/** setPreview paints a choice without saving it; null returns to the saved one. */
