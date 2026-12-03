@@ -19,7 +19,7 @@ token in `localStorage` (`qinqin.token`, `apps/web/src/lib/api/client.ts`).
 
 | Asset | Where it lives | Why it matters |
 |---|---|---|
-| Accounts and credentials | `users.hash` (argon2id), `mfa_totp` (sealed), `mfa_recovery_codes` (argon2id), `passkeys` (public keys), `oidc_links`, `registration_requests` | Taking over an account, above all an administrator's |
+| Accounts and credentials | `users.hash` (argon2id), `mfa_totp` (sealed), `mfa_recovery_codes` (SHA-256 of 80-bit random codes), `passkeys` (public keys), `oidc_links`, `registration_requests` | Taking over an account, above all an administrator's |
 | Sessions and tokens | `sessions.token_hash`, `access_tokens.token_hash` (SHA-256), the web's `qinqin.token`, the service worker's API cache | A live bearer token is the account; there is no cookie or CSRF layer to fall back on |
 | Single-use credentials | `invites`, `password_resets`, `auth_challenges` (SHA-256), download tickets in a path | Invite links create accounts; reset links and codes take them over |
 | Study data | Workspaces, cards, review events, notes, own sentences, stats, the search index of own texts | Private by default; personal exports and restores move all of it |
