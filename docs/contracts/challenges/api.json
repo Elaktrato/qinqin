@@ -1,0 +1,42 @@
+{
+ "version": 1,
+ "rule": "challenges/api",
+ "note": "The answers of the challenge routes (#334, README.md), compared by shape with live answers (server/internal/api/contract_challenges_test.go) and decoded by the web (apps/web/src/lib/api/challenges.test.ts, decodeChallenges / decodeChallenge). total is null without a shared total; me and notice are null for a person who has not joined; rank is null with the ranking off or without a comparable target; people is empty when canSeePeople is false.",
+ "limits": {"maxName": 80, "maxDays": 92, "maxOpen": 20, "endsSoonDays": 2, "notices": ["met", "endsSoon"], "budgets": {"challenge": 20}},
+ "list": {
+  "route": "GET /api/challenges",
+  "answer": {
+   "groups": [{"id": 3, "name": "Class 3B", "groupAdmin": false, "membersCreate": true, "canCreate": true}],
+   "challenges": [
+    {"id": 12, "groupId": 3, "groupName": "Class 3B", "name": "December sprint", "start": "2026-12-01", "end": "2026-12-31",
+     "total": {"kind": "reviews", "amount": 2000}, "ranking": true, "mine": false, "canDelete": false, "participants": 3,
+     "me": {"kind": "courseUnit", "workspaceId": 5, "language": "zh", "target": 6, "course": "zh-hsk-course", "unit": "u6", "amount": 4, "met": false},
+     "notice": "endsSoon"}
+   ],
+   "kinds": [{"kind": "reviews", "max": 100000, "count": true}]
+  }
+ },
+ "create": {
+  "route": "POST /api/groups/{id}/challenges",
+  "put": {"name": "December sprint", "start": "2026-12-01", "end": "2026-12-31", "total": {"kind": "reviews", "amount": 2000}, "ranking": true},
+  "status": 201
+ },
+ "settings": {"route": "PUT /api/groups/{id}/challenge-settings", "put": {"membersCreate": true}, "answer": {"membersCreate": true}},
+ "join": {"route": "PUT /api/challenges/{id}/me", "puts": [{"workspaceId": 5, "kind": "reviews", "amount": 300}, {"workspaceId": 5, "kind": "courseUnit", "amount": 0, "course": "zh-hsk-course", "unit": "u6"}], "status": 204},
+ "seen": {"route": "POST /api/challenges/{id}/seen", "put": {"notice": "met"}, "status": 204},
+ "detail": {
+  "route": "GET /api/challenges/{id}",
+  "answer": {
+   "challenge": {"id": 12, "groupId": 3, "groupName": "Class 3B", "name": "December sprint", "start": "2026-12-01", "end": "2026-12-31",
+    "total": {"kind": "reviews", "amount": 2000}, "ranking": true, "mine": false, "canDelete": false, "participants": 2,
+    "me": {"kind": "reviews", "workspaceId": 5, "language": "zh", "target": 500, "course": "", "unit": "", "amount": 310, "met": false},
+    "notice": null},
+   "total": {"kind": "reviews", "target": 2000, "amount": 790, "met": false},
+   "canSeePeople": true,
+   "people": [
+    {"userId": 7, "username": "mei", "me": false, "kind": "reviews", "language": "ja", "target": 500, "course": "", "unit": "", "amount": 480, "met": false, "rank": null},
+    {"userId": 9, "username": "tom", "me": true, "kind": "reviews", "language": "zh", "target": 500, "course": "", "unit": "", "amount": 310, "met": false, "rank": null}
+   ]
+  }
+ }
+}
