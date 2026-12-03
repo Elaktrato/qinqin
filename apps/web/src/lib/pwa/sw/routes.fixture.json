@@ -120,6 +120,14 @@
 		"access": "user"
 	},
 	{
+		"pattern": "DELETE /api/challenges/{id}",
+		"access": "user"
+	},
+	{
+		"pattern": "DELETE /api/challenges/{id}/me",
+		"access": "user"
+	},
+	{
 		"pattern": "DELETE /api/corrections/{id}",
 		"access": "user"
 	},
@@ -509,6 +517,14 @@
 	},
 	{
 		"pattern": "GET /api/avatars/{user}/{hash}",
+		"access": "user"
+	},
+	{
+		"pattern": "GET /api/challenges",
+		"access": "user"
+	},
+	{
+		"pattern": "GET /api/challenges/{id}",
 		"access": "user"
 	},
 	{
@@ -1344,6 +1360,10 @@
 		"access": "public"
 	},
 	{
+		"pattern": "POST /api/challenges/{id}/seen",
+		"access": "user"
+	},
+	{
 		"pattern": "POST /api/csp-report",
 		"access": "public"
 	},
@@ -1430,6 +1450,10 @@
 	{
 		"pattern": "POST /api/groups/{id}/assignments",
 		"access": "group-admin"
+	},
+	{
+		"pattern": "POST /api/groups/{id}/challenges",
+		"access": "user"
 	},
 	{
 		"pattern": "POST /api/groups/{id}/corrections/{correctionId}/decision",
@@ -1684,6 +1708,10 @@
 		"access": "user"
 	},
 	{
+		"pattern": "PUT /api/challenges/{id}/me",
+		"access": "user"
+	},
+	{
 		"pattern": "PUT /api/entries/{id}",
 		"access": "user"
 	},
@@ -1710,6 +1738,10 @@
 	{
 		"pattern": "PUT /api/groups/{id}/assignments/{assignmentId}/done",
 		"access": "user"
+	},
+	{
+		"pattern": "PUT /api/groups/{id}/challenge-settings",
+		"access": "group-admin"
 	},
 	{
 		"pattern": "PUT /api/groups/{id}/defaults",

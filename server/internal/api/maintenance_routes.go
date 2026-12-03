@@ -494,9 +494,18 @@ var maintenanceClasses = map[string]maintClass{
 	"POST /api/shared-decks/{id}/comments":               mWrite,
 	"PUT /api/shared-decks/{id}/comments/{commentId}":    mWrite,
 	"DELETE /api/shared-decks/{id}/comments/{commentId}": mWrite,
-	"POST /api/shared-decks/file":                        mRead,
-	"GET /api/admin/shared-decks":                        mRead,
-	"PUT /api/admin/shared-decks/settings":               mWrite,
-	"POST /api/admin/shared-decks/{id}/approve":          mWrite,
-	"DELETE /api/admin/shared-decks/{id}":                mAllow, // removing harmful content never waits
+	// #334: group challenges.
+	"GET /api/challenges":                       mRead,
+	"POST /api/groups/{id}/challenges":          mWrite,
+	"PUT /api/groups/{id}/challenge-settings":   mWrite,
+	"GET /api/challenges/{id}":                  mRead,
+	"DELETE /api/challenges/{id}":               mWrite,
+	"PUT /api/challenges/{id}/me":               mWrite,
+	"DELETE /api/challenges/{id}/me":            mWrite,
+	"POST /api/challenges/{id}/seen":            mWrite,
+	"POST /api/shared-decks/file":               mRead,
+	"GET /api/admin/shared-decks":               mRead,
+	"PUT /api/admin/shared-decks/settings":      mWrite,
+	"POST /api/admin/shared-decks/{id}/approve": mWrite,
+	"DELETE /api/admin/shared-decks/{id}":       mAllow, // removing harmful content never waits
 }

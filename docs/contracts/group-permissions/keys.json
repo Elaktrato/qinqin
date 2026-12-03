@@ -71,9 +71,16 @@
     "GET /api/friends/nudges",
     "POST /api/friends/nudges/{id}/seen",
     "PUT /api/friends/{userId}/goal",
-    "DELETE /api/friends/{userId}/goal"
+    "DELETE /api/friends/{userId}/goal",
+    "GET /api/challenges",
+    "POST /api/groups/{id}/challenges",
+    "GET /api/challenges/{id}",
+    "DELETE /api/challenges/{id}",
+    "PUT /api/challenges/{id}/me",
+    "DELETE /api/challenges/{id}/me",
+    "POST /api/challenges/{id}/seen"
    ],
-   "parts": ["a person whose social is denied is left out of other people's friends lists and answers 404 to their requests, nudges and goals (friends/README.md)"]
+   "parts": ["a person whose social is denied is left out of other people's friends lists and answers 404 to their requests, nudges and goals (friends/README.md)", "a person whose social is denied is left out of other people's challenge pages and totals (challenges/README.md)"]
   },
   {
    "key": "directContact",

@@ -122,6 +122,14 @@
 			"class": "write"
 		},
 		{
+			"pattern": "DELETE /api/challenges/{id}",
+			"class": "write"
+		},
+		{
+			"pattern": "DELETE /api/challenges/{id}/me",
+			"class": "write"
+		},
+		{
 			"pattern": "DELETE /api/corrections/{id}",
 			"class": "write"
 		},
@@ -511,6 +519,14 @@
 		},
 		{
 			"pattern": "GET /api/avatars/{user}/{hash}",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/challenges",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/challenges/{id}",
 			"class": "read"
 		},
 		{
@@ -1346,6 +1362,10 @@
 			"class": "write"
 		},
 		{
+			"pattern": "POST /api/challenges/{id}/seen",
+			"class": "write"
+		},
+		{
 			"pattern": "POST /api/csp-report",
 			"class": "allow"
 		},
@@ -1431,6 +1451,10 @@
 		},
 		{
 			"pattern": "POST /api/groups/{id}/assignments",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/groups/{id}/challenges",
 			"class": "write"
 		},
 		{
@@ -1686,6 +1710,10 @@
 			"class": "write"
 		},
 		{
+			"pattern": "PUT /api/challenges/{id}/me",
+			"class": "write"
+		},
+		{
 			"pattern": "PUT /api/entries/{id}",
 			"class": "write"
 		},
@@ -1711,6 +1739,10 @@
 		},
 		{
 			"pattern": "PUT /api/groups/{id}/assignments/{assignmentId}/done",
+			"class": "write"
+		},
+		{
+			"pattern": "PUT /api/groups/{id}/challenge-settings",
 			"class": "write"
 		},
 		{

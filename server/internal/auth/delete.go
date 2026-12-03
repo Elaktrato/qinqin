@@ -63,6 +63,7 @@ const (
 	skipSharedNotes   = "notes shared on this server, with other people's votes (#332): the personal note keeps a copy"
 	skipCorrections   = "dictionary corrections suggested on this server (#333): reviewed server content, its ids mean nothing elsewhere"
 	skipDeckFeedback  = "ratings and comments on decks shared on this server (#336): their ids mean nothing elsewhere"
+	skipChallenges    = "group challenges of this server (#334): their ids mean nothing elsewhere"
 	skipSecurity      = "security or account data: never part of a personal export"
 	skipDraft         = "temporary drafts"
 	skipIndex         = "a derived search index, rebuilt from the content"
@@ -382,6 +383,18 @@ var userTables = []UserTable{
 	{Name: "shared_deck_imports", Columns: []string{"user_id"},
 		Statements: []string{`DELETE FROM shared_deck_imports WHERE user_id = ?1`},
 		Export:     ExportSkip, ExportReason: skipDeckFeedback, Restore: RestoreKeep},
+	// Group challenges (#334, migration 101): the challenges the user made
+	// (with every target in them) and the user's own targets. Community data
+	// of this server: never in a personal export, kept on restore.
+	{Name: "challenges", Columns: []string{"user_id"},
+		Statements: []string{
+			`DELETE FROM challenge_members WHERE challenge_id IN (SELECT id FROM challenges WHERE user_id = ?1)`,
+			`DELETE FROM challenges WHERE user_id = ?1`},
+		PreviewKey: "challenges", Count: `SELECT COUNT(*) FROM challenges WHERE user_id = ?1`,
+		Export: ExportSkip, ExportReason: skipChallenges, Restore: RestoreKeep},
+	{Name: "challenge_members", Columns: []string{"user_id", "workspace_id"},
+		Statements: []string{`DELETE FROM challenge_members WHERE user_id = ?1`},
+		Export:     ExportSkip, ExportReason: skipChallenges, Restore: RestoreKeep},
 	// Two-factor data and pending one-time-code challenges: secrets, never exported.
 	{Name: "mfa_totp", Columns: []string{"user_id"}, Statements: []string{`DELETE FROM mfa_totp WHERE user_id = ?1`},
 		Export: ExportSkip, ExportReason: skipSecurity, Restore: RestoreKeep},
@@ -493,6 +506,7 @@ type Preview struct {
 	SharedDecks          int `json:"sharedDecks"`          // published decks (#142)
 	AssignmentMarks      int `json:"assignmentMarks"`      // done marks of class assignments (#187)
 	DeckComments         int `json:"deckComments"`         // comments on shared decks (#336)
+	Challenges           int `json:"challenges"`           // group challenges the account made (#334)
 }
 
 // DeletionPreview counts what DeleteUser would remove, from the same
@@ -509,7 +523,7 @@ func DeletionPreview(ctx context.Context, sqlDB *sql.DB, id int64) (Preview, err
 		"books": &p.Books, "journalEntries": &p.JournalEntries, "journalConversations": &p.JournalConversations, "journalPhotos": &p.JournalPhotos, "aiKeys": &p.AIKeys, "sessions": &p.Sessions,
 		"overlays": &p.Overlays, "sentences": &p.Sentences, "exampleReports": &p.ExampleReports, "pictureReports": &p.PictureReports, "accessTokens": &p.AccessTokens, "avatar": &p.Avatar, "aiAudio": &p.AIAudio,
 		"translationExercises": &p.TranslationExercises, "searchIndex": &p.SearchIndex, "passkeys": &p.Passkeys, "linkedAccounts": &p.LinkedAccounts, "ownThemes": &p.OwnThemes, "groups": &p.Groups,
-		"blocks": &p.Blocks, "friends": &p.Friends, "journalShares": &p.JournalShares, "libraryShares": &p.LibraryShares, "sharedNotes": &p.SharedNotes, "corrections": &p.Corrections, "warnings": &p.Warnings, "dictionaries": &p.Dictionaries, "sharedDecks": &p.SharedDecks, "deckComments": &p.DeckComments, "assignmentMarks": &p.AssignmentMarks}
+		"blocks": &p.Blocks, "friends": &p.Friends, "journalShares": &p.JournalShares, "libraryShares": &p.LibraryShares, "sharedNotes": &p.SharedNotes, "corrections": &p.Corrections, "warnings": &p.Warnings, "dictionaries": &p.Dictionaries, "sharedDecks": &p.SharedDecks, "deckComments": &p.DeckComments, "assignmentMarks": &p.AssignmentMarks, "challenges": &p.Challenges}
 	for _, t := range userTables {
 		if t.PreviewKey == "" {
 			continue

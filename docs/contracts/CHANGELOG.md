@@ -5,6 +5,16 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #334 — group challenges (contract 115)
+
+- **New contract `challenges/`** with the fixtures `api.json` (Go and web) and `kinds.json` (the target kinds, the
+  longest run and the ranking; Go and web). **New routes** `GET /api/challenges`, `POST /api/groups/{id}/challenges`,
+  `PUT /api/groups/{id}/challenge-settings`, `GET|DELETE /api/challenges/{id}`, `PUT|DELETE /api/challenges/{id}/me`,
+  `POST /api/challenges/{id}/seen`.
+- **Permission key `social`** now also gates the seven challenge routes (not the group admins' switch).
+- **New error** `challenge_limit` (409). **Deletion preview:** new count `challenges`. One route joins
+  `socialRoutes`, six `notSocial`. **New throttle** `social-challenge` (20 a day).
+
 ## #187 — classes: teacher and class mode (contract 114)
 
 - **New contract `classes/`** with the fixture `rules.json` (assignment shape, links, the Assigned to me order, answer
