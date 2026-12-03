@@ -28,6 +28,12 @@ When the server has a frequency list for the workspace language, the page shows 
 - Server administrators can make new and updated decks wait for approval (off by default) and approve or remove them on the same page. The author sees how often a deck was imported.
 - **Ratings and comments** (#336): once you imported a deck on this server, you can give it 1 to 5 stars (one rating per person; change or remove it any time) and write comments (plain text, up to 1,000 characters; edit or delete your own). The deck's author cannot rate their own deck but can reply to comments. Every deck shows its average, the number of ratings and how many people imported it; the list sorts by **Newest**, **Best rated** or **Most imported**. Comments are newest first; people you blocked, or who blocked you, are left out. **Report** on a comment sends it to the moderators, who can hide it (the writer still sees it, marked as hidden). Deleting a deck or an account removes its ratings and comments.
 
+## Moving a deck in and out
+
+- **Out to Anki or a spreadsheet:** open the deck's cards in the card browser (**Browse this deck's cards**), select them and press **Export…** ([The card browser](Flashcards-study-sessions#the-card-browser)): a CSV or an Anki `.apkg`, with or without your schedule.
+- **To another qinqin server:** share the deck, or open your shared deck and press **Download deck file**; on the other server, **Import a deck file** on the Shared decks page. A deck file holds the word list only, never your progress or notes.
+- **To other people on this server:** share it (above).
+
 ## Daily limits
 
 Each deck admits at most N new cards (default 20) and N reviews (default 200) per study day, however many sessions you start. Set the workspace value under Settings, Study, Daily limits; it is the default for every deck. A deck's own settings can use that value, its own number, or no limit. A card in several decks must fit every one. Cards you are not shown stay due and come back later; scheduling is not touched. The home widget shows what is left today ("18 reviews · 5 new left today", or "Done for today — daily limit reached"; the new cards include the Word Salad, writing, tone, reverse and cloze cards a session would make of your words for the card types you study), and each deck on the Decks page its own "… left today". A [daily goal](Daily-goals) of new cards above the workspace's new-card limit cannot be reached by studying; Settings says so, and does not raise the limit for you.
