@@ -193,6 +193,7 @@ describe('SharedDeckPreview', () => {
 			deckId: 'd-shr-abcdefabcdefabcdefabcdef',
 			update: false,
 			fromVersion: null,
+			previous: null,
 			writes: [{ op: 'x' } as never]
 		};
 		vi.mocked(planSharedImport).mockReturnValue(plan);
@@ -210,6 +211,7 @@ describe('SharedDeckPreview', () => {
 			deckId: 'd-shr-abcdefabcdefabcdefabcdef',
 			update: true,
 			fromVersion: 1,
+			previous: null,
 			writes: [{ op: 'x' } as never]
 		};
 		vi.mocked(planSharedImport).mockReturnValue(plan);
@@ -227,6 +229,7 @@ describe('SharedDeckPreview', () => {
 			deckId: 'd-shr-abcdefabcdefabcdefabcdef',
 			update: true,
 			fromVersion: 1,
+			previous: null,
 			writes: [{ op: 'x' } as never]
 		};
 		vi.mocked(planSharedImport).mockReturnValue(plan);
@@ -248,6 +251,7 @@ describe('SharedDeckPreview', () => {
 			deckId: 'd-shr-abcdefabcdefabcdefabcdef',
 			update: true,
 			fromVersion: 1,
+			previous: null,
 			writes: [{ op: 'x' } as never]
 		};
 		vi.mocked(planSharedImport).mockReturnValue(plan);

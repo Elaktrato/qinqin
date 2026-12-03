@@ -74,7 +74,10 @@ deck's (else none) and "in the deck" meaning a live vocab card of `e` lists the 
 - The deck settings row gets the deck's `cardTypes` only when no live settings row of the copy exists.
 
 The client shows the counts (added, already, kept out, flagged, skipped) before an update is applied; **Keep my
-copy** writes nothing.
+copy** writes nothing. **Update** plans again from the rows at that moment. The deck row (with the new `shared`) is
+the last write, so a push that stops early leaves the link at the version before. When the server skips a row of
+the push (it holds a newer one), the client plans once more against the refreshed rows with the `previous` the
+first plan started from (the deck row may have landed), so a word that never arrived is added, not kept out.
 
 ## Who sees a deck
 

@@ -55,13 +55,13 @@ describe('planSharedImport', () => {
 		const plan = planSharedImport(preview, raw([card(1, ['general'])], undefined), new Date('2026-12-02T10:00:00Z'));
 		expect(plan.update).toBe(false);
 		const byCollection = plan.writes.map((w) => w.collection);
-		expect(byCollection).toEqual(['decks', 'deckSettings', 'cards', 'cards']);
-		const deck = plan.writes[0].row as { id: string; name: string; extra: Record<string, unknown> };
+		expect(byCollection).toEqual(['deckSettings', 'cards', 'cards', 'decks']);
+		const deck = plan.writes[3].row as { id: string; name: string; extra: Record<string, unknown> };
 		expect(deck.id).toBe(deckId);
 		expect(deck.name).toBe('Animals');
 		expect(sharedLinkOf(deck.extra)).toEqual({ sourceId: SRC, version: 2, entryIds: [1, 3] });
-		expect((plan.writes[1].row as { cardTypes: string[] }).cardTypes).toEqual(['cloze']);
-		const cards = plan.writes.slice(2).map((w) => w.row as { id: string; deckIds: string[]; extra: Record<string, unknown> });
+		expect((plan.writes[0].row as { cardTypes: string[] }).cardTypes).toEqual(['cloze']);
+		const cards = plan.writes.slice(1, 3).map((w) => w.row as { id: string; deckIds: string[]; extra: Record<string, unknown> });
 		expect(cards.map((c) => c.id)).toEqual(['c-vocab-1', 'c-vocab-3']);
 		expect(cards[0].deckIds).toEqual(['general', deckId]);
 		expect(cards[1].extra.reading).toBeUndefined();
@@ -73,7 +73,9 @@ describe('planSharedImport', () => {
 		const plan = planSharedImport(preview, raw(cards, { sourceId: SRC, version: 1, entryIds: [1, 2] }), new Date('2026-12-02T10:00:00Z'));
 		expect(plan.update).toBe(true);
 		expect(plan.fromVersion).toBe(1);
-		const deck = plan.writes[0].row as { name: string; extra: Record<string, unknown> };
+		expect(plan.previous).toEqual({ sourceId: SRC, version: 1, entryIds: [1, 2] });
+		expect(plan.writes.at(-1)?.collection).toBe('decks');
+		const deck = plan.writes.at(-1)!.row as { name: string; extra: Record<string, unknown> };
 		expect(deck.name).toBe('My animals');
 		expect(deck.extra.note).toBe('kept');
 		const rows = plan.writes.filter((w) => w.collection === 'cards').map((w) => w.row as { id: string; extra: { tags?: string[] } });

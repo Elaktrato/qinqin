@@ -19,13 +19,13 @@
 	import { saveFile } from '$lib/native/files';
 	import ReportDialog from '$lib/safety/ReportDialog.svelte';
 	import { loadRawStudyData } from '$lib/studycore/data';
-	import { pushStudy } from '$lib/studycore/commands/write';
 	import { Button } from '$lib/ui';
 	import { useSession } from '$lib/context/context';
 	import { useRomanisation } from '$lib/languages/useRomanisation';
 	import { flashcardsHref } from '../route';
 	import { deckFileName } from './deckFile';
 	import { planSharedImport, sharedDeckId, sharedLinkOf, type ImportPlan } from './sharedImport';
+	import { pushSharedImport } from './applyImport';
 	import { cardKindsText, licenceLabel, reportLines } from './sharedView';
 	import DeckFeedback from './DeckFeedback.svelte';
 
@@ -91,7 +91,7 @@
 			if (source.kind === 'server') importedNow = true;
 			const raw = await loadRawStudyData(session.study, ws);
 			const plan = planSharedImport(fresh, raw, new Date());
-			if (!plan.update) await apply(plan, ws);
+			if (!plan.update) await apply(fresh, plan, ws);
 			// Switched away while planning: the prompt would ask about another workspace's copy.
 			else if (workspace?.id === ws) pending = { plan, fresh, ws };
 		} catch (err) {
@@ -101,8 +101,8 @@
 		}
 	}
 
-	async function apply(plan: ImportPlan, ws: number): Promise<void> {
-		if (plan.writes.length > 0) await pushStudy(session.study, ws, plan.writes);
+	async function apply(fresh: SharedPreview, plan: ImportPlan, ws: number): Promise<void> {
+		await pushSharedImport(session.study, ws, fresh, plan);
 		pending = null;
 		if (workspace?.id !== ws) return;
 		done = plan;
@@ -119,7 +119,7 @@
 		try {
 			// The rows may have changed while the prompt was open (another tab or device): plan again.
 			const raw = await loadRawStudyData(session.study, ws);
-			await apply(planSharedImport(fresh, raw, new Date()), ws);
+			await apply(fresh, planSharedImport(fresh, raw, new Date()), ws);
 		} catch (err) {
 			error = errorText(err, t('flashcards.shared.importFailed'));
 		} finally {

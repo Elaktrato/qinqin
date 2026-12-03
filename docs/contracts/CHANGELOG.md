@@ -14,6 +14,8 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
 - **`shared-decks/merge.json`:** the `shared` member also gains `keptOut` (the entries the importer took out that the
   version no longer has; absent when empty), so a word the importer took out stays out when the author drops it in
   one version and brings it back in a later one (review web-4). Three new cases; one case gains `keptOut`.
+- **Import and update:** the deck row is now the plan's last write, and a push the server applied only in part is
+  planned once more from the link the first plan started from (README "Import and update").
 
 ## #335 — community: group activity feed (contract 116)
 

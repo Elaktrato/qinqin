@@ -278,6 +278,9 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Fixed
 
+- **Shared decks: updates interrupted half-way** (#142): when the server kept a newer version of one of your cards
+  (changed on another device a moment before), an update could save the new version of your copy without that
+  word, and later updates then treated it as one you had taken out. The update now finishes the missing words.
 - **Shared decks: words you took out** (#142, contract 118): a word you had taken out of your copy came back when
   the author dropped it in one version and brought it back in a later one. It now stays out.
 - **Shared decks: the `removed-by-author` tag** (#142, contract 118): importing or updating one shared deck could
