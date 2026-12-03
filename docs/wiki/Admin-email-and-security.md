@@ -1,5 +1,7 @@
 # Email, two-step sign-in and security
 
+A checklist for a server on the internet (HTTPS, the proxy, secrets, backups, updates, what never to expose): [Hardening a server](Admin-hardening).
+
 ## Email (Admin → Email)
 
 Email is optional and lives in the server itself. A mail server lets people reset passwords, confirm addresses and get sign-in codes, lets you require two-step sign-in, and lets accounts that opt in get [study reminders](Reminders) by email (one digest a day at most, with a one-click unsubscribe link and the `List-Unsubscribe` headers). The form has: **Server**, **Port**, **Connection security**, **User name** and **Password**, **Sender address**, **Sender name**, and **Address of this site** (the address people use to reach qinqin; it goes into reset links).
