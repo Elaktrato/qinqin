@@ -278,6 +278,9 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Fixed
 
+- **Shared deck updates and workspaces** (#142): switching workspace while **Update my copy…** was open could write
+  that workspace's update into the workspace switched to. The question now closes on a switch, and **Update** plans
+  again from the copy's current rows.
 - **Stroke player** (#18): **Play** draws the strokes one by one over the outline (before, the whole character stayed
   drawn and one stroke flickered); **Play** after **Pause** plays every stroke again; the page no longer jumps by
   about 37 px when the stroke data arrives; the progress line is empty while **Loop** runs. Checked in a real browser

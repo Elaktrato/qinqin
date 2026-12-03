@@ -220,4 +220,46 @@ describe('SharedDeckPreview', () => {
 		await fireEvent.click(screen.getByRole('button', { name: 'Keep my copy' }));
 		expect(pushStudy).not.toHaveBeenCalled();
 	});
+
+	it('a workspace switch while the update prompt is open closes it and writes nothing (review web-1)', async () => {
+		const plan: ImportPlan = {
+			merge: { added: [], already: [11], keptOut: [], flagged: [12], unflagged: [], skipped: [], shared: { sourceId: 'abcdefabcdefabcdefabcdef', version: 2, entryIds: [11] } } as never,
+			deckId: 'd-shr-abcdefabcdefabcdefabcdef',
+			update: true,
+			fromVersion: 1,
+			writes: [{ op: 'x' } as never]
+		};
+		vi.mocked(planSharedImport).mockReturnValue(plan);
+		vi.mocked(pushStudy).mockResolvedValue(undefined as never);
+		render(SharedDeckPreview, { props: { preview: preview(), source: { kind: 'file' } }, context: ctx.context });
+		await fireEvent.click(screen.getByRole('button', { name: 'Import' }));
+		await screen.findByRole('heading', { name: 'Update your copy' });
+		expect(vi.mocked(loadRawStudyData).mock.calls.at(-1)?.[1]).toBe(1);
+		// The learner switches workspace from the top bar (no navigation): the plan of workspace 1 must go.
+		ctx.session.workspaces.set({ list: [], current: { id: 2, language: 'zh', name: 'zh 2' } as never });
+		await waitFor(() => expect(screen.queryByRole('heading', { name: 'Update your copy' })).toBeNull());
+		expect(screen.queryByRole('button', { name: 'Update' })).toBeNull();
+		expect(pushStudy).not.toHaveBeenCalled();
+	});
+
+	it('Update plans again from the rows of the workspace it was planned for (review web-1)', async () => {
+		const plan: ImportPlan = {
+			merge: { added: [], already: [11], keptOut: [], flagged: [12], unflagged: [], skipped: [], shared: { sourceId: 'abcdefabcdefabcdefabcdef', version: 2, entryIds: [11] } } as never,
+			deckId: 'd-shr-abcdefabcdefabcdefabcdef',
+			update: true,
+			fromVersion: 1,
+			writes: [{ op: 'x' } as never]
+		};
+		vi.mocked(planSharedImport).mockReturnValue(plan);
+		vi.mocked(pushStudy).mockResolvedValue(undefined as never);
+		render(SharedDeckPreview, { props: { preview: preview(), source: { kind: 'file' } }, context: ctx.context });
+		await fireEvent.click(screen.getByRole('button', { name: 'Import' }));
+		await screen.findByRole('heading', { name: 'Update your copy' });
+		const planned = vi.mocked(planSharedImport).mock.calls.length;
+		await fireEvent.click(screen.getByRole('button', { name: 'Update' }));
+		await waitFor(() => expect(pushStudy).toHaveBeenCalled());
+		expect(vi.mocked(planSharedImport).mock.calls.length).toBe(planned + 1);
+		expect(vi.mocked(loadRawStudyData).mock.calls.at(-1)?.[1]).toBe(1);
+		expect(vi.mocked(pushStudy).mock.calls[0][1]).toBe(1);
+	});
 });

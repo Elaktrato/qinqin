@@ -1,7 +1,9 @@
 <script lang="ts">
 	// One shared deck (#142): what it holds, who made it and under which licence, its words with the ones no
 	// dictionary here has, and Import (or Update / Keep my copy when a copy exists). The copy is planned from the
-	// stored rows (sharedImport.ts) and pushed through sync; skipped words are listed afterwards. A server deck also
+	// stored rows (sharedImport.ts) and pushed through sync; skipped words are listed afterwards. The update prompt and
+	// the report belong to the workspace they were made in: switching workspace drops them, and Update plans again from
+	// that workspace's current rows. A server deck also
 	// shows its ratings and comments (#336, DeckFeedback), which open up for the learner once they imported it.
 	//
 	// API: <SharedDeckPreview preview source onremoved? />
@@ -9,6 +11,7 @@
 	//   source     { kind: 'server', id } or { kind: 'file' }
 	//   onremoved  called after the author unpublished the deck
 	import { errorText } from '$lib/api/apiErrors';
+	import { untrack } from 'svelte';
 	import { importSharedDeck, sharedDeckFile, unpublishDeck, type SharedPreview } from '$lib/api/sharedDecks';
 	import { t } from '$lib/i18n';
 	import { formatDate } from '$lib/i18n/format';
@@ -42,8 +45,11 @@
 	let copyExists = $state(false);
 	let busy = $state(false);
 	let error = $state('');
-	let pending = $state.raw<ImportPlan | null>(null);
+	// The update waiting for the learner's answer, with the deck version it came from and the workspace it was planned
+	// in; the report of the last import, with its workspace.
+	let pending = $state.raw<{ plan: ImportPlan; fresh: SharedPreview; ws: number } | null>(null);
 	let done = $state.raw<ImportPlan | null>(null);
+	let doneWs: number | null = null;
 	let reporting = $state(false);
 	let reported = $state('');
 	let confirmRemove = $state(false);
@@ -65,6 +71,14 @@
 	$effect(() => {
 		void readCopy();
 	});
+	// A workspace switch (the top bar's menu keeps this page) makes the prompt and the report another workspace's.
+	$effect(() => {
+		const ws = workspace?.id;
+		untrack(() => {
+			if (pending !== null && pending.ws !== ws) pending = null;
+			if (done !== null && doneWs !== ws) done = null;
+		});
+	});
 
 	async function start(): Promise<void> {
 		const ws = workspace?.id;
@@ -77,8 +91,9 @@
 			if (source.kind === 'server') importedNow = true;
 			const raw = await loadRawStudyData(session.study, ws);
 			const plan = planSharedImport(fresh, raw, new Date());
-			if (plan.update) pending = plan;
-			else await apply(plan, ws);
+			if (!plan.update) await apply(plan, ws);
+			// Switched away while planning: the prompt would ask about another workspace's copy.
+			else if (workspace?.id === ws) pending = { plan, fresh, ws };
 		} catch (err) {
 			error = errorText(err, t('flashcards.shared.importFailed'));
 		} finally {
@@ -88,19 +103,23 @@
 
 	async function apply(plan: ImportPlan, ws: number): Promise<void> {
 		if (plan.writes.length > 0) await pushStudy(session.study, ws, plan.writes);
-		done = plan;
 		pending = null;
+		if (workspace?.id !== ws) return;
+		done = plan;
+		doneWs = ws;
 		copyExists = true;
 		copyVersion = plan.merge.shared.version;
 	}
 
 	async function confirmUpdate(): Promise<void> {
-		const ws = workspace?.id;
-		if (pending === null || ws === undefined) return;
+		if (pending === null || busy) return;
+		const { fresh, ws } = pending;
 		busy = true;
 		error = '';
 		try {
-			await apply(pending, ws);
+			// The rows may have changed while the prompt was open (another tab or device): plan again.
+			const raw = await loadRawStudyData(session.study, ws);
+			await apply(planSharedImport(fresh, raw, new Date()), ws);
 		} catch (err) {
 			error = errorText(err, t('flashcards.shared.importFailed'));
 		} finally {
@@ -192,7 +211,7 @@
 		<section class="confirm" aria-label={t('flashcards.shared.updateTitle')}>
 			<h3>{t('flashcards.shared.updateTitle')}</h3>
 			<ul>
-				{#each reportLines(pending.merge) as line (line)}<li>{line}</li>{/each}
+				{#each reportLines(pending.plan.merge) as line (line)}<li>{line}</li>{/each}
 			</ul>
 			<p class="hint">{t('flashcards.shared.updateKeeps')}</p>
 			<Button variant="primary" disabled={busy} {busy} onclick={() => void confirmUpdate()}>{t('flashcards.shared.update')}</Button>
