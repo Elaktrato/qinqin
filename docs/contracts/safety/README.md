@@ -40,10 +40,12 @@ Every route by which one person reaches another, or sees what another shared:
 1. **Declare it** in `socialRoutes` (`server/internal/api/safety_social.go`) with how it finds the other person.
    `TestEverySocialRouteIsDeclared` fails on an undeclared route whose path holds a social segment (`friends`,
    `friend-requests`, `nudges`, `shared`, `share`, `shares`, `comments`, `ratings`, `feed`, `challenges`,
-   `corrections`, `messages`, `peers`, `follow`, `followers`, `reactions`); a route that connects nobody is exempted
-   in `notSocial` with its reason.
-2. **Check** on every successful answer: `requireInteract(w, r, me, other)` for one other person, `blockedPeers(r,
-   me)` for a list (leave those people out; in SQL, `safety.NotBlockedSQL`). A declared route that answers below 400
+   `corrections`, `messages`, `peers`, `follow`, `followers`, `reactions`, `shared-decks`, `activity`, `avatars`;
+   segments are compared whole); a route that connects nobody is exempted in `notSocial` with its reason.
+2. **Check** on every successful answer: `requireInteract(w, r, me, other)` for one other person; for a list that
+   names other people `reachOf(r, me)` and leave out everyone its `ok(id)` refuses (blocks and the contact rule,
+   #330 review authz-2; `safety.NotBlockedSQL` may narrow the SQL first). `blockedPeers(r, me)` alone covers only
+   blocks: use it only where the contact rule is checked another way. A declared route that answers below 400
    without either check trips the guard: a log line in production, a 500 and a failed package run in the api tests.
 3. **Probe it**: add a probe to `blockProbes` (`server/internal/api/handlers_safety_test.go`) that calls the route
    across a block and expects the refusal; `TestEverySocialRouteHasABlockProbe` fails on a declared route without

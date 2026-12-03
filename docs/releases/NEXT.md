@@ -301,6 +301,9 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   network (as the Android app does) and says why on its options page; it sends its access token with every request,
   which plain http to a public server would expose. A saved public `http://` address is dropped: enter the server's
   `https://` address again.
+- **Shared decks and the contact rule** (#330 review authz-2): the shared-deck list and a deck's comments now leave
+  out people the contact rule keeps apart (for example two members of a class with direct contact switched off),
+  not only blocked people; opening such a deck already answered "not found".
 
 ## Security
 
