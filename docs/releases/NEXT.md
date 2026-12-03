@@ -117,6 +117,12 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   date, and see only whether each student is done (never scores, answers or study history). Students find them on
   the group page and under **Assigned to me** (account menu); grammar lessons and course units count as done by
   themselves, decks and texts are marked done. Migration 100.
+- **Group activity feed** (#335, contract 116): a group's page shows the milestones its members chose to share with
+  it in the last 30 days: streaks of 7 days and more, course units, sections and courses finished, levels completed
+  and decks published, never study history or counts. Everything is off until you switch each kind on and share with
+  a group (under **Your sharing** on the group page, with a preview of exactly what the group sees). One reaction
+  (👏), no comments; report and block apply. The new group permission **Activity feed** (`shareActivity`) turns it
+  off. Migration 102.
 - **Ratings and comments on shared decks** (#336, contract 113): after importing a shared deck you can rate it (1 to
   5 stars, one rating each) and comment on it; its author replies. Decks show their average, number of ratings and
   importers, and the list sorts by newest, best rated or most imported. Report and block apply; moderators can hide a
