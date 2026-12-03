@@ -21,7 +21,7 @@
 	import { formatDate } from '$lib/i18n/format';
 	import ReportDialog from '$lib/safety/ReportDialog.svelte';
 	import { Button } from '$lib/ui';
-	import { cleanComment, COMMENT_MAX, STARS } from './feedback';
+	import { cleanComment, COMMENT_MAX, formatRating, STARS } from './feedback';
 
 	let {
 		deckId,
@@ -196,7 +196,7 @@
 	<h3 id="{uid}-ratings">{t('flashcards.shared.rating.title')}</h3>
 	<p>
 		{shownRating.count > 0
-			? `${t('flashcards.shared.rating.summary', { average: shownRating.average })} · ${t('flashcards.shared.rating.count', { count: shownRating.count })}`
+			? `${t('flashcards.shared.rating.summary', { average: formatRating(shownRating.average) })} · ${t('flashcards.shared.rating.count', { count: shownRating.count })}`
 			: t('flashcards.shared.rating.none')} · {t('flashcards.shared.imports', { count: imports })}
 	</p>
 	{#if !mine && imported}
