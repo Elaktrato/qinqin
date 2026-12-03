@@ -5105,6 +5105,7 @@
 	"settings.account.email.current": "現在のアドレス：{email}",
 	"settings.account.email.error": "メールアドレスを保存できませんでした。",
 	"settings.account.email.none": "アドレスは保存されていません。",
+	"settings.account.email.recoveryCode": "リカバリーコードのいずれか",
 	"settings.account.email.remove": "メールアドレスを削除",
 	"settings.account.email.removed": "メールアドレスを削除しました。",
 	"settings.account.email.save": "メールアドレスを保存",

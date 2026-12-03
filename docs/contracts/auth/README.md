@@ -384,7 +384,9 @@ credentials -> [mfa] -> [password change] -> [enrolment] -> full.
 - `POST /api/account/mfa/email {enabled:true}` in an enrolment session answers 202 `{confirm:true}` and mails a code;
   `POST /api/account/mfa/email/confirm {code}` finishes it (and only then ends the restriction).
 - `POST /api/auth/login` may answer 503 `mail_outage` (second step by email while mail is down): retry later.
-- `PUT /api/account/email` also takes `code` (authenticator or recovery code) for accounts with an authenticator.
+- `PUT /api/account/email` from a full session asks for the second step like the other own sensitive changes:
+  `code` (authenticator or recovery code) for accounts with an authenticator, a recovery code for accounts whose
+  second step is a passkey, or `passkeyConfirmation` instead of password and code (contract 120).
 
 ## Changelog
 

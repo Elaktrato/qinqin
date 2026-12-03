@@ -5105,6 +5105,7 @@
 	"settings.account.email.current": "Aktuelle Adresse: {email}",
 	"settings.account.email.error": "Die E-Mail-Adresse ließ sich nicht speichern.",
 	"settings.account.email.none": "Keine Adresse gespeichert.",
+	"settings.account.email.recoveryCode": "Einer deiner Wiederherstellungscodes",
 	"settings.account.email.remove": "E-Mail entfernen",
 	"settings.account.email.removed": "E-Mail-Adresse entfernt.",
 	"settings.account.email.save": "E-Mail speichern",

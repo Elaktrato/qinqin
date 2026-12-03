@@ -1833,6 +1833,7 @@
 	"settings.account.challenges.title": "Account settings section: group challenges (#334).",
 	"settings.account.delete.cannotUndo": "<download> wraps a button that downloads the user's data.",
 	"settings.account.delete.typeToConfirm": "Label of a text field; {name} is the user's own username, which they must type exactly.",
+	"settings.account.email.recoveryCode": "Changing one's own email address when the account's second step is a passkey: the password plus an unused recovery code (or confirm with the passkey instead).",
 	"settings.account.friends.hint": "Account settings hint (#236).",
 	"settings.account.friends.open": "Account settings link (#236).",
 	"settings.account.friends.title": "Account settings section: friends (#236).",

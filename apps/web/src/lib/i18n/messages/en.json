@@ -5105,6 +5105,7 @@
 	"settings.account.email.current": "Current address: {email}",
 	"settings.account.email.error": "Could not save the email address.",
 	"settings.account.email.none": "No address saved.",
+	"settings.account.email.recoveryCode": "One of your recovery codes",
 	"settings.account.email.remove": "Remove email",
 	"settings.account.email.removed": "Email address removed.",
 	"settings.account.email.save": "Save email",

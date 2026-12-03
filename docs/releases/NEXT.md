@@ -315,6 +315,8 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   pools; IPv6 clients counted per /56 there).
 - **Provider sign-in and existing addresses** (#330 review accounts): a provider sign-in tells that an address has
   an account only where it could otherwise make one.
+- **Changing your address with a passkey account** (#330 review accounts): it asks for your second step (a recovery
+  code or the passkey) as an account with an authenticator does.
 - **Security policy, threat model and hardening guide** (#330): `SECURITY.md` says how to report a vulnerability
   privately (GitHub's **Report a vulnerability**), which versions get fixes (the latest release line) and what to
   expect; `docs/security/threat-model.md` names the assets, actors, trust boundaries and existing controls; the wiki

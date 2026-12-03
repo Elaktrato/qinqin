@@ -28,6 +28,7 @@
 	import Passkeys from '$lib/account/Passkeys.svelte';
 	import LinkedAccounts from '$lib/account/LinkedAccounts.svelte';
 	import EmailVerify from '$lib/account/EmailVerify.svelte';
+	import PasskeyConfirm from '$lib/account/PasskeyConfirm.svelte';
 	import { mailAvailable } from '$lib/account/mfaView';
 	import { DEFAULT_POLICY, confirmProblem, passwordProblem, type PasswordPolicy } from '$lib/account/passwordRules';
 	import PasswordRules from '$lib/account/PasswordRules.svelte';
@@ -93,12 +94,19 @@
 	let deleting = $state(false);
 	const emailView = $derived(emailSection(emailPolicy, app.auth.user?.email ?? null));
 
-	async function saveEmail(next: string | null): Promise<void> {
+	// The address is the recovery channel: a full session gives the second step too, whatever it is (#330 review):
+	// an authenticator or recovery code, a recovery code when it is a passkey, or a passkey confirmation instead.
+	const emailMfa = $derived(app.auth.user?.mfa);
+	const emailNeedsCode = $derived(!!emailMfa?.totp || (emailMfa?.passkeys ?? 0) > 0);
+
+	async function saveEmail(next: string | null, passkeyConfirmation?: string): Promise<void> {
 		if (emailBusy) return;
 		emailError = emailDone = '';
 		emailBusy = true;
 		try {
-			const res = await putEmail(next, emailPassword, emailCode.trim() || undefined);
+			const res = passkeyConfirmation
+				? await putEmail(next, undefined, undefined, passkeyConfirmation)
+				: await putEmail(next, emailPassword, emailCode.trim() || undefined);
 			verifying = res.verification === 'sent';
 			emailDone =
 				next === null
@@ -264,12 +272,16 @@
 				bind:value={emailPassword}
 				required
 			/>
-			{#if app.auth.user?.mfa?.totp}
+			{#if emailNeedsCode}
 				<label>
-					{t('settings.account.email.code')}
+					{t(emailMfa?.totp ? 'settings.account.email.code' : 'settings.account.email.recoveryCode')}
 					<input name="email-code" autocomplete="one-time-code" bind:value={emailCode} required />
 				</label>
 			{/if}
+			<PasskeyConfirm
+				disabled={emailBusy || emailDraft.trim() === ''}
+				onconfirmed={(c) => saveEmail(emailDraft.trim() === '' ? null : emailDraft.trim(), c)}
+			/>
 			{#if emailError}<p class="error" role="alert">{emailError}</p>{/if}
 			<p class="ok" role="status">{emailDone}</p>
 			<div class="actions">
