@@ -46,6 +46,10 @@ type sharedDeckView struct {
 	Hidden      bool             `json:"hidden"`
 	Downloads   *int             `json:"downloads,omitempty"`
 	UpdatedAt   string           `json:"updatedAt,omitempty"`
+	// #336: the ratings and the number of people who imported it here
+	// (absent for a deck file).
+	Rating  *shareddecks.Rating `json:"rating,omitempty"`
+	Imports *int                `json:"imports,omitempty"`
 }
 
 func sharedDeckOf(d shareddecks.Deck, viewer *model.User) sharedDeckView {
@@ -55,6 +59,8 @@ func sharedDeckOf(d shareddecks.Deck, viewer *model.User) sharedDeckView {
 	if d.GroupID != nil {
 		v.Group = &sharedDeckGroup{ID: *d.GroupID, Name: d.GroupName}
 	}
+	imports := d.Imports
+	v.Rating, v.Imports = &shareddecks.Rating{Average: d.RatingAverage, Count: d.RatingCount}, &imports
 	if v.Mine || viewer.Admin {
 		n := d.Downloads
 		v.Downloads = &n
@@ -82,7 +88,8 @@ func (s *server) sharedDecks() *shareddecks.Store {
 
 // writeSharedPreview resolves a deck's words against this server's
 // dictionaries (local headwords left out) and answers the preview.
-func (s *server) writeSharedPreview(w http.ResponseWriter, r *http.Request, view sharedDeckView, language string, words []shareddecks.Word) {
+// extra adds members to the answer (a server deck's myRating and imported).
+func (s *server) writeSharedPreview(w http.ResponseWriter, r *http.Request, view sharedDeckView, language string, words []shareddecks.Word, extra map[string]any) {
 	res, err := shareddecks.Resolve(r.Context(), starter.Lexicon{Store: lexicon.Store{DB: s.db, NoLocal: true}}, language, words)
 	if err != nil {
 		writeInternal(w, r)
@@ -98,7 +105,25 @@ func (s *server) writeSharedPreview(w http.ResponseWriter, r *http.Request, view
 			matched++
 		}
 	}
-	writeJSON(w, http.StatusOK, map[string]any{"deck": view, "words": out, "matched": matched, "unmatched": len(res) - matched})
+	answer := map[string]any{"deck": view, "words": out, "matched": matched, "unmatched": len(res) - matched}
+	for k, v := range extra {
+		answer[k] = v
+	}
+	writeJSON(w, http.StatusOK, answer)
+}
+
+// standingOf is the caller's part of a server deck's preview (#336): their
+// stars (null: none) and whether they imported it here.
+func (s *server) standingOf(r *http.Request, deckID, userID int64) (map[string]any, error) {
+	stars, imported, err := s.sharedDecks().Standing(r.Context(), deckID, userID)
+	if err != nil {
+		return nil, err
+	}
+	var my any
+	if stars > 0 {
+		my = stars
+	}
+	return map[string]any{"myRating": my, "imported": imported}, nil
 }
 
 func writeNoSharedDeck(w http.ResponseWriter) {
@@ -152,7 +177,12 @@ func (s *server) handleListSharedDecks(w http.ResponseWriter, r *http.Request) {
 	}
 	q := r.URL.Query()
 	lang := strings.ToLower(strings.TrimSpace(q.Get("language")))
-	decks, err := s.sharedDecks().List(r.Context(), u.ID, shareddecks.ListQuery{Language: lang, Text: q.Get("q")})
+	sort := q.Get("sort")
+	if sort != "" && !shareddecks.ValidSort(sort) {
+		writeError(w, http.StatusBadRequest, "bad_request", "sort is one of: "+strings.Join(shareddecks.Sorts, ", ")+".")
+		return
+	}
+	decks, err := s.sharedDecks().List(r.Context(), u.ID, shareddecks.ListQuery{Language: lang, Text: q.Get("q"), Sort: sort})
 	if err != nil {
 		writeInternal(w, r)
 		return
@@ -174,11 +204,17 @@ func (s *server) handleGetSharedDeck(w http.ResponseWriter, r *http.Request) {
 	if !ok {
 		return
 	}
-	s.writeSharedPreview(w, r, sharedDeckOf(d, u), d.Language, d.Words)
+	extra, err := s.standingOf(r, d.ID, u.ID)
+	if err != nil {
+		writeInternal(w, r)
+		return
+	}
+	s.writeSharedPreview(w, r, sharedDeckOf(d, u), d.Language, d.Words, extra)
 }
 
 // handleImportSharedDeck serves POST /api/shared-decks/{id}/import: the
-// preview again (the client plans the copy from it), counted as a download.
+// preview again (the client plans the copy from it), counted as a download
+// and recorded as the caller's import (#336).
 func (s *server) handleImportSharedDeck(w http.ResponseWriter, r *http.Request) {
 	u := s.requireUser(w, r)
 	if u == nil {
@@ -192,12 +228,28 @@ func (s *server) handleImportSharedDeck(w http.ResponseWriter, r *http.Request) 
 		writeError(w, http.StatusConflict, "shared_deck_pending", "This deck waits for an administrator's approval.")
 		return
 	}
-	if err := s.sharedDecks().CountImport(r.Context(), d.ID); err != nil {
+	st := s.sharedDecks()
+	if err := st.CountImport(r.Context(), d.ID); err != nil {
 		writeInternal(w, r)
 		return
 	}
-	d.Downloads++
-	s.writeSharedPreview(w, r, sharedDeckOf(d, u), d.Language, d.Words)
+	// #336: the record that lets the importer rate and comment (the
+	// author's own import too, which rates nothing).
+	if err := st.RecordImport(r.Context(), d.ID, u.ID); err != nil {
+		writeInternal(w, r)
+		return
+	}
+	d, err := st.Get(r.Context(), d.ID)
+	if err != nil {
+		writeInternal(w, r)
+		return
+	}
+	extra, err := s.standingOf(r, d.ID, u.ID)
+	if err != nil {
+		writeInternal(w, r)
+		return
+	}
+	s.writeSharedPreview(w, r, sharedDeckOf(d, u), d.Language, d.Words, extra)
 }
 
 // handleSharedDeckFile serves GET /api/shared-decks/{id}/file: the deck
@@ -231,7 +283,7 @@ func (s *server) handleResolveDeckFile(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusUnprocessableEntity, "invalid_request", strings.TrimPrefix(err.Error(), shareddecks.ErrInvalid.Error()+": "))
 		return
 	}
-	s.writeSharedPreview(w, r, sharedDeckOfFile(f), f.Language, f.Words)
+	s.writeSharedPreview(w, r, sharedDeckOfFile(f), f.Language, f.Words, nil)
 }
 
 // handlePublishSharedDeck serves POST /api/shared-decks: publish (201) or

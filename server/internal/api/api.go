@@ -627,6 +627,13 @@ func (s *server) routes() []route {
 		{"POST /api/shared-decks/{id}/import", s.handleImportSharedDeck, accUser, nil, noTok, ownShared},
 		{"GET /api/shared-decks/{id}/file", s.handleSharedDeckFile, accUser, nil, noTok, ownShared},
 		{"DELETE /api/shared-decks/{id}", s.handleDeleteSharedDeck, accUser, nil, noTok, ownObject},
+		// Ratings and comments on shared decks (#336): only importers rate and comment.
+		{"PUT /api/shared-decks/{id}/rating", s.handleRateSharedDeck, accUser, nil, noTok, ownShared},
+		{"DELETE /api/shared-decks/{id}/rating", s.handleUnrateSharedDeck, accUser, nil, noTok, ownShared},
+		{"GET /api/shared-decks/{id}/comments", s.handleSharedDeckComments, accUser, nil, noTok, ownShared},
+		{"POST /api/shared-decks/{id}/comments", s.handleAddSharedDeckComment, accUser, nil, noTok, ownShared},
+		{"PUT /api/shared-decks/{id}/comments/{commentId}", s.handleEditSharedDeckComment, accUser, nil, noTok, ownObject},
+		{"DELETE /api/shared-decks/{id}/comments/{commentId}", s.handleDeleteSharedDeckComment, accUser, nil, noTok, ownObject},
 		{"GET /api/admin/shared-decks", s.handleAdminSharedDecks, accAdmin, nil, noTok, ownAdmin},
 		{"PUT /api/admin/shared-decks/settings", s.handlePutSharedDeckSettings, accAdmin, nil, noTok, ownAdmin},
 		{"POST /api/admin/shared-decks/{id}/approve", s.handleApproveSharedDeck, accAdmin, nil, noTok, ownAdmin},
