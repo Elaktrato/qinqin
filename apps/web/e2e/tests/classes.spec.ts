@@ -43,7 +43,12 @@ test('a teacher assigns a text; a student marks it done; the teacher sees who is
 	await page.getByRole('combobox', { name: msg('groups.class.assign.kind'), exact: true }).selectOption('text');
 	await page.getByRole('combobox', { name: msg('groups.class.assign.target'), exact: true }).selectOption({ label: title });
 	await page.getByLabel(msg('groups.class.field.due'), { exact: true }).fill('2099-01-10');
-	await page.getByRole('button', { name: msg('groups.class.assign.submit'), exact: true }).click();
+	// Leave the field first: on a touch screen a focused field counts as the keyboard being open and the bottom bar
+	// steps aside (lib/frame/keyboard.ts). A click straight from the field blurs it on mousedown, the bar comes back
+	// over the Assign button before mouseup, and the click never reaches the button.
+	await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+	await expect(page.locator('html')).not.toHaveAttribute('data-keyboard');
+	await page.getByRole('button',{ name: msg('groups.class.assign.submit'), exact: true }).click();
 	await expect(page.getByRole('status').filter({ hasText: msg('groups.class.assign.done') })).toBeVisible();
 	await expect(page.getByText(msg('groups.class.doneCount', { done: 0, total: 1 }))).toBeVisible();
 	await expectNoSidewaysScroll(page, 'the class page as its teacher');
