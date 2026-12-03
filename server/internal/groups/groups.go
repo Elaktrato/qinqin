@@ -433,6 +433,23 @@ func (s *Store) Delete(ctx context.Context, actorID, id int64) error {
 			return fmt.Errorf("delete group challenges: %w", err)
 		}
 	}
+	// Its library shares (#322, migration 095): a book shared with no other
+	// group is no longer shared, so its reports and hidden marks go (as
+	// libraryshare.RemoveFromGroup does); members' linked copies are pruned
+	// when they next read. Its journal share targets (#59, migration 094):
+	// the shares stay with their other targets.
+	for _, q := range []string{
+		`DELETE FROM reports WHERE content_kind = 'book' AND content_id IN (SELECT book_id FROM library_shares WHERE group_id = ?1)
+			AND content_id NOT IN (SELECT book_id FROM library_shares WHERE group_id <> ?1)`,
+		`DELETE FROM hidden_content WHERE content_kind = 'book' AND content_id IN (SELECT book_id FROM library_shares WHERE group_id = ?1)
+			AND content_id NOT IN (SELECT book_id FROM library_shares WHERE group_id <> ?1)`,
+		`DELETE FROM library_shares WHERE group_id = ?1`,
+		`DELETE FROM journal_share_targets WHERE group_id = ?1`,
+	} {
+		if _, err := tx.ExecContext(ctx, q, id); err != nil {
+			return fmt.Errorf("delete group shares: %w", err)
+		}
+	}
 	// Its storage quota (#317, migration 090).
 	if _, err := tx.ExecContext(ctx, `DELETE FROM storage_quotas WHERE scope = 'group' AND group_id = ?`, id); err != nil {
 		return fmt.Errorf("delete group storage quota: %w", err)
