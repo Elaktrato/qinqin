@@ -35,7 +35,9 @@ devices.
 - Participants and the group's group admins also see each participant's user name, what counts, the language, the
   target and the progress number. Nobody sees what you study, your decks or your journal.
 - People you blocked or who blocked you are left out of what you see (also of the total you see), and so are people
-  whose **Friends and challenges** permission is off ([Admin: users and registration](Admin-users-and-registration)).
+  whose **Friends and challenges** permission is off ([Admin: users and registration](Admin-users-and-registration))
+  and people a group's rules keep you from contacting (for example two members of a class with direct contact
+  switched off: neither sees the other, not even without a name).
 - With the ranking on, people are only ranked against others with the same kind of target, language and amount.
 
 ## Notices

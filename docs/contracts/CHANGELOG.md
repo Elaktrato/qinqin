@@ -5,6 +5,11 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #330 review — challenges: participants follow the contact rule (contract 124)
+
+- **`GET /api/challenges/{id}`** (`challenges/README.md`): the people list, the ranking and the total leave out the
+  participants the contact rule keeps from the viewer (`directContact`), as they leave out people across a block.
+
 ## #330 review — yomitan, storage: dictionaries and epubs count what they store (contract 123)
 
 - **Quota** (`yomitan/README.md`): a personal or group dictionary counts (and is checked as) the sum of its zip

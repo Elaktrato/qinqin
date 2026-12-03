@@ -353,19 +353,17 @@ func (s *server) requireChallenge(w http.ResponseWriter, r *http.Request) (*mode
 // handleChallenge serves GET /api/challenges/{id}: the challenge, the
 // total over the participants the caller sees, and, for participants and
 // the group's group admins, each participant's progress (numbers only)
-// with the ranking. People across a block, whose social permission is
-// denied or who left the group are left out.
+// with the ranking. People the caller cannot reach (a block either way, or
+// the contact rule: #330 review authz-2), whose social permission is denied
+// or who left the group are left out: not named, not ranked, not counted in
+// the total.
 func (s *server) handleChallenge(w http.ResponseWriter, r *http.Request) {
 	u, c, standing, ok := s.requireChallenge(w, r)
 	if !ok {
 		return
 	}
 	ctx := r.Context()
-	blocked, err := s.blockedPeers(r, u)
-	if err != nil {
-		writeInternal(w, r)
-		return
-	}
+	reach := s.reachOf(r, u)
 	v, err := s.viewOf(ctx, u, c, standing.GroupAdmin())
 	if err != nil {
 		writeInternal(w, r)
@@ -389,7 +387,11 @@ func (s *server) handleChallenge(w http.ResponseWriter, r *http.Request) {
 	}
 	for _, m := range ms {
 		if m.UserID != u.ID {
-			if blocked[m.UserID] {
+			if !reach.ok(m.UserID) {
+				if reach.err != nil {
+					writeInternal(w, r)
+					return
+				}
 				continue
 			}
 			st, err := groups.StandingOf(ctx, s.db, c.GroupID, m.UserID)

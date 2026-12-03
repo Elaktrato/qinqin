@@ -44,7 +44,7 @@ var socialRoutes = map[string]string{
 	"GET /api/friends/nudges":               "list: each nudge's sender (canReach)",
 	"PUT /api/friends/{userId}/goal":        "the friend in the path",
 	// Group challenges (#334): the participants a viewer sees.
-	"GET /api/challenges/{id}": "list: each participant (blockedPeers, their social permission, active in the group)",
+	"GET /api/challenges/{id}": "list: each participant (reachOf, their social permission, active in the group)",
 	// Journal sharing (#59): every one also checks the other person's shareJournal permission (journalReach).
 	"PUT /api/journal/entries/{id}/share":       "each person in people (a friend in reach); a group's members get notices only in reach",
 	"GET /api/journal/shared":                   "list: each share's owner (journalReach)",
