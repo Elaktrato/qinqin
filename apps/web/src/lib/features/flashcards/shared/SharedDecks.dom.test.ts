@@ -1,6 +1,8 @@
 import { testContext, type TestContext } from '$lib/testing/context';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { installCatalogue, resetCatalogue } from '$lib/i18n';
+import en from '$lib/i18n/messages/en.json';
 
 vi.mock('$app/navigation', () => ({ goto: vi.fn() }));
 vi.mock('$lib/api/sharedDecks', () => ({
@@ -108,6 +110,17 @@ describe('SharedDecks', () => {
 		expect(screen.getByText('Imported by 3 people')).toBeTruthy();
 		await fireEvent.change(screen.getByLabelText('Sort by'), { target: { value: 'rating' } });
 		await waitFor(() => expect(listSharedDecks).toHaveBeenLastCalledWith({ q: '', language: 'zh', sort: 'rating' }));
+	});
+
+	it('formats the rating average in the format locale (#376)', async () => {
+		installCatalogue('en', en, 'de');
+		try {
+			vi.mocked(listSharedDecks).mockResolvedValue([deck({ rating: { average: 4.5, count: 2 }, imports: 3 })]);
+			render(SharedDecks, { context: ctx.context });
+			await screen.findByText('4,5 ★ (2)');
+		} finally {
+			resetCatalogue();
+		}
 	});
 
 	it('a file that is not a deck file is refused here, without asking the server', async () => {

@@ -23,7 +23,7 @@
 	import { LIMITS, parseDeckFile } from './deckFile';
 	import SharedDeckPreview from './SharedDeckPreview.svelte';
 	import { licenceLabel } from './sharedView';
-	import { SORTS } from './feedback';
+	import { formatRating, SORTS } from './feedback';
 
 	const app = useApp();
 	const session = useSession();
@@ -143,7 +143,7 @@
 		</span>
 		{#if d.status === 'pending'}<span class="badge">{t('flashcards.shared.waitingShort')}</span>{/if}
 		{#if d.hidden}<span class="badge">{t('flashcards.shared.hiddenShort')}</span>{/if}
-		{#if d.rating && d.rating.count > 0}<span class="muted">{t('flashcards.shared.rating.short', { average: d.rating.average, count: d.rating.count })}</span>{/if}
+		{#if d.rating && d.rating.count > 0}<span class="muted">{t('flashcards.shared.rating.short', { average: formatRating(d.rating.average), count: d.rating.count })}</span>{/if}
 		{#if d.imports}<span class="muted">{t('flashcards.shared.imports', { count: d.imports })}</span>{/if}
 		{#if d.downloads !== undefined && d.mine}<span class="muted">{t('flashcards.shared.downloads', { count: d.downloads })}</span>{/if}
 	</li>

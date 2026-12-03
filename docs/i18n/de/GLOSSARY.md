@@ -466,3 +466,34 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font names stay as they are.
 | default (for new accounts or members, #314) | die Voreinstellung, die Voreinstellungen | not „Standard“ (that is the server default of a permission) |
 | apply to existing members | für bisherige Mitglieder übernehmen | button „Übernehmen“ |
 | study settings (#314) | die Lerneinstellungen | |
+
+## Community, moderation and admin strings (#376)
+
+Settled by the #376 adjudication (2026-12-03) from two independent agent reviews; binding for new strings.
+
+| English | German | Note |
+|---|---|---|
+| nudge / to nudge / mute nudges | der Anstupser, die Anstupser / anstupsen / Anstupser stummschalten | the banner heading is „Anstupser“ (the line names the sender) |
+| friend / friends | Freunde (feature, page, lists, generic plural) | never the masculine singular: „Freundschaftsanfrage senden“, „{name} aus deinen Freunden entfernen“, „Du und {name} seid nicht mehr befreundet“, counts „# Freundschaft(en)“, „Entferne zuerst jemanden“ |
+| learner / student (group members, classes) | die Lernenden | „Andere Lernende“, „{done} von {total} Lernenden“; never „Schüler“, „Leser“, „Verfasser“, „Autor“ for a person in the app; „Person“ where any account is meant („Person blockieren“) |
+| participant (challenges) | die Teilnehmenden | „Mitglieder“ where membership is the point |
+| mnemonic / shared mnemonics | die Eselsbrücke / geteilte Eselsbrücken | the learner's own note stays „Notiz“ |
+| upvote (shared mnemonics) | Hilfreich (toggle button, aria-pressed) / als hilfreich markieren (prose) / # Stimme, # Stimmen (count) | not „hochstimmen“ (not German); the count stays „Stimmen“: „Die Stimmen dafür gehen dabei verloren.“ |
+| report / a report (moderation) | melden / die Meldung | reasons as short verb phrases („Gibt persönliche Daten weiter“) |
+| moderator(s) | die Moderation | collective and neutral like „die Administration“; never „Eine Moderation“ or „eine Moderatorin oder ein Moderator“ |
+| applaud / applause (group milestones) | applaudieren (with a dative: „ihnen applaudieren“) / der Applaus | the toggle's accessible name is a noun: „Applaus für {name} (bisher {count})“ |
+| Activity feed (the group's shared milestones, #335) | Meilensteine; the permission label „Meilensteine in Gruppen“ | keeps it apart from the group admins' numbers view „Aktivität“ (groups.activity.*) |
+| assign / assignment (group classes, #187) | zuweisen / die Aufgabe | button „Zuweisen“, form „Aufgabe zuweisen“, „Zugewiesen.“, „Noch nichts zugewiesen.“; never „aufgeben“ (reads as give up) |
+| teacher's note on an assignment / reviewer's note on a correction | die Anmerkung | „Notiz“ is the learner's note, „Hinweis“ the study hint |
+| shared total (challenges) | die gemeinsame Summe | „Ziel“ is each participant's own target |
+| fallback error („That did not work.“) | „Das ist fehlgeschlagen. Versuch es noch einmal.“ | one wording everywhere (#313, #233); never „Das hat nicht geklappt“ or „Versuche es“ |
+| group admins | die Gruppen-Admins | with the hyphen; the server's administrators in prose: „die Administration“, never „Serveradmins“ |
+| journal photos | die Tagebuchfotos | journal = Tagebuch; never „Journalfotos“ |
+| interface language | die Anzeigesprache | never „Oberflächensprache“ |
+| server default (quota, permission) | der Serverstandard | the defaults for new members stay „Voreinstellungen“ |
+| digit (password rules) | die Ziffer | the learner's checklist and the admin rule alike |
+| Copy (from my workspace, study defaults) | Kopieren / Aus meinem Arbeitsbereich kopieren | „Übernehmen“ is the Apply button on the same page |
+| challenge | die Challenge, die Challenges | kept: short and common in German apps |
+| since + a formatted date | seit dem {date} | as the „am“ rule for dates |
+| ellipsis after a word | „Wird geladen…“, „Teilen…“ | no space before a trailing ellipsis; a space only where „…“ stands for left-out words („Reisen …“, „Weiter mit …“) |
+| decimal numbers shown to people | formatted in the interface locale: „4,5 ★ (12)“, „4,5 von 5“ | the code formats them (`formatNumber`, `formatRating`); never a raw number in a message |

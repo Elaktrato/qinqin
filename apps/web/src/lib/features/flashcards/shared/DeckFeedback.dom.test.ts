@@ -1,6 +1,8 @@
 import { testContext, type TestContext } from '$lib/testing/context';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { installCatalogue, resetCatalogue } from '$lib/i18n';
+import en from '$lib/i18n/messages/en.json';
 
 vi.mock('$lib/api/sharedDecks', () => ({
 	deckComments: vi.fn(),
@@ -69,6 +71,16 @@ describe('DeckFeedback (#336)', () => {
 		await fireEvent.click(screen.getByRole('button', { name: 'Remove my rating' }));
 		expect(unrateSharedDeck).toHaveBeenCalledWith(7);
 		await screen.findByText(/4 out of 5 · 1 rating/);
+	});
+
+	it('formats the average in the format locale (#376)', () => {
+		installCatalogue('en', en, 'de');
+		try {
+			render(DeckFeedback, { context: ctx.context, props: props({ rating: { average: 4.5, count: 2 } }) });
+			expect(screen.getByText(/4,5 out of 5 · 2 ratings/)).toBeTruthy();
+		} finally {
+			resetCatalogue();
+		}
 	});
 
 	it('before an import there are no stars and no comment box', async () => {

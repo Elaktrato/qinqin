@@ -1,5 +1,103 @@
 # Review record: German interface catalogue (de, #144)
 
+## Community, moderation and admin strings (2026-12-03, #376)
+
+### Who reviewed
+
+- **Reviewer A, "Frau Albers"** and **Reviewer B, "Herr Vogt"**: agents acting as native-German teachers and
+  software localisers. They worked independently and did not see each other's findings.
+- **Adjudicator**: an agent acting as a senior German localisation editor and native German teacher. It applied the
+  findings, settled the disagreements and swept the whole catalogue for the decisions.
+- Date: 2026-12-03. **These are agent reviews only; no person has reviewed these strings.** The owner reviews later.
+
+Scope: the 1,496 keys added or changed in v0.10.0 (1,472 interface keys of `apps/web/src/lib/i18n/messages/de.json`
+and 24 mail keys of `server/internal/mail/messages/de.json`), with the English source and the developer's note. The
+mail keys had no finding.
+
+### Counts
+
+| Reviewer | error | improve | total | applied as proposed | merged | decided against |
+|---|---|---|---|---|---|---|
+| A (Frau Albers) | 29 | 84 | 113 | 97 | 16 | 0 |
+| B (Herr Vogt) | 21 | 80 | 101 | 80 | 19 | 2 |
+| total | 50 | 164 | 214 | 177 | 35 | 2 |
+
+The findings cover 133 keys; both reviewers flagged 81 of them. 131 keys changed. „Merged“ means the key was fixed
+with the other reviewer's wording or a combined one. All 50 error findings are fixed. Decided against (both B,
+improve): `admin.security.passwords.fixed` back to „Zahl“ (the learner's checklist now says „Ziffer“ instead, as A
+proposed and #316 decided) and `groups.error.action` to „Das hat nicht geklappt“ (the fallback goes the other way).
+
+The sweep then changed 11 more strings outside the reviewed findings: seven fallback errors
+(`account.mfa.failed`, `account.passkeys.failed`, `admin.reauth.error.fallback`, `admin.users.error.action`,
+`lookups.actionFailed`, `study.actions.failed`, `flashcards.browse.export.failed` „Der Export ist fehlgeschlagen.“),
+`groups.defaults.study.from` / `.noneOfMine` („kopieren“, with the button), and two sentences whose opening read as
+the formal address: `journal.settings.guidanceHint` („Sie können weder …“ → „Die Sprachen und das Format der
+Durchsicht lassen sich damit nicht ändern.“) and `sources.lede` („Ihre Nachweise …“ → „Die Nachweise und Lizenzen
+dazu …“). The mail catalogue needed no change.
+
+Code: the rating average of shared decks (#336) was passed to the message as a raw number and showed „4.5“. It is
+now formatted in the interface locale with at most one decimal (`formatRating` in
+`features/flashcards/shared/feedback.ts`, for the list and the deck page; „4,5 ★ (2)“, „4,5 von 5“), in every
+language. Tests pin the `de` locale in `SharedDecks.dom.test.ts` and `DeckFeedback.dom.test.ts`.
+
+### Glossary decisions
+
+Written into `GLOSSARY.md` („Community, moderation and admin strings (#376)“).
+
+| Term | Before | Now | Who |
+|---|---|---|---|
+| fallback error | „Das hat nicht geklappt.“ / „Das ist fehlgeschlagen.“, „Versuche es“ | „Das ist fehlgeschlagen. Versuch es noch einmal.“ everywhere | A (B proposed the other direction) |
+| assign (group classes) | aufgeben / Aufgabe stellen | zuweisen („Zuweisen“, „Zugewiesen.“, „Aufgabe zuweisen“) | A; B's „Aufgabe stellen“ not used |
+| upvote | Hochstimmen / hochstimmen | toggle „Hilfreich“, prose „als hilfreich markieren“, count „Stimme(n)“ | B; A's „Stimme geben“ not used |
+| applaud | „{name} applaudieren“ | verb with a dative („ihnen applaudieren“, B); the toggle's name a noun „Applaus für {name} (bisher {count})“ (A) | both, combined |
+| Activity feed (permission) | Aktivitäten | „Meilensteine in Gruppen“; „Aktivität“ stays the group admins' numbers view | combined (A „Meilensteine teilen“, B „Meilensteine“) |
+| friend | „als Freund“, „Von einem Freund“, „# Freund“ | plural „Freunde“ kept; neutral singulars („Freundschaftsanfrage“, „befreundet“, „Freundschaften“) | both |
+| learner / participant | Leser, Verfasser, Autor | Lernende / Teilnehmende / Person / Mitglieder | both |
+| moderators | „Eine Moderation“, „Eine Moderatorin oder ein Moderator“ | „die Moderation“ | both |
+| mnemonic, report, nudge, challenge | – | Eselsbrücke, melden/Meldung, Anstupser, Challenge (kept) | both |
+| reviewer's / teacher's note | Notiz, Hinweis | Anmerkung | both |
+| shared total (challenges) | Gemeinsames Ziel | Gemeinsame Summe | B |
+| group admins / server admins | Gruppenadmins, Serveradmins, Administratorin oder Administrator | Gruppen-Admins / die Administration | both |
+| journal photos | Journalfotos | Tagebuchfotos | both |
+| digit (passwords) | Zahl (learner) / Ziffer (admin) | Ziffer | A |
+| decimal separator in ratings | raw „4.5“ | locale-formatted „4,5“ (code) | both |
+
+### Notable corrections
+
+Meaning
+- `admin.maintenance.forced`: „hält die Wartung an“ (= stops it) → „hält die Wartung eingeschaltet“ (both; A's verb).
+- `safety.queue.warnWhat`: „Wer gemeldet hat, sieht sie nie.“ (the reporter never sees the warning) → „Wer sie
+  gemeldet hat, erfährt sie nie.“ (both).
+- `admin.dashboard.busiestDay`: „Höchstens“ (= at most) → „Höchster Tageswert“ (both; B's wording).
+- `groups.class.assign.submit` / `.done` / `.none`: „Aufgeben“, „Aufgegeben.“ read as „give up“ → „Zuweisen“,
+  „Zugewiesen.“, „Noch nichts zugewiesen.“.
+- `groups.join.privacy`: „deinen Benutzernamen, nur als Zahlen“ → „… und, nur als Zahlen, wie aktiv du bist“ (B).
+- `admin.signups.approve*` / `deny*`: the registration is approved, not the person (A; glossary #321).
+- `challenges.total.hint`: „Die Summe zählt die Personen“ → „In die Summe fließen nur die Zahlen der Personen ein, die
+  du sehen kannst.“ (B's point, the adjudicator's wording).
+- `flashcards.publish.level`: „Niveau“ → „Stufe“ (both; HSK/JLPT level).
+
+Grammar
+- `notes.shared.copyTooLong`: „würde zu lang“ → „würde zu lang werden“ (both).
+- `admin.inactivity.state.onSince`, `admin.maintenance.statusOnSince`: „seit dem {date}“ (A).
+- `flashcards.shared.report.flagged`: „aus dem geteilten Deck entfernt“, tag in „…“, no „der Autor“ (B).
+
+Register
+- Sentence-initial „Sie“/„Ihr(e)“ that read as the formal address: `admin.inactivity.unwarnable`,
+  `flashcards.shared.fileIntro`, `groups.activity.intro`, `notes.shared.confirmWithdraw`, `reader.share.hint`,
+  `safety.blocked.intro` (and two more in the sweep).
+- `friends.goal.proposed`: the dropped-subject „Warte auf {name}.“ → „Die Antwort von {name} steht noch aus.“ (both).
+- Thirteen trailing ellipses lost their space („Wird geladen…“; both).
+
+### Left for the owner's review
+
+- „Hilfreich“ for the upvote toggle next to the count „# Stimmen“: please check it on screen.
+- „Meilensteine in Gruppen“ as the permission label (neither reviewer's exact wording).
+- Generic masculine kept in two non-person labels: `reader.library.unknownAuthor` „Unbekannter Autor“ and the search
+  placeholder `reader.sources.placeholder` „Titel, Autor oder …“ (book metadata, not a person in the app).
+- „Niveau“ stays in the prose „auf deinem Niveau“ / „Dein Niveau“ (entry examples, AI conversation); the glossary's
+  „Stufe“ rule was applied only to the HSK/JLPT level in `flashcards.publish.level`.
+
 ## Who reviewed
 
 - **Reviewer A, "Dr. Keller"**: an agent acting as a native-German teacher, at high reasoning effort.
