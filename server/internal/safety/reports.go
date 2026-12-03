@@ -7,6 +7,7 @@ import (
 	"errors"
 	"fmt"
 	"slices"
+	"strconv"
 
 	"qinqin/internal/auth"
 	"qinqin/internal/groups"
@@ -65,16 +66,19 @@ type NameRef = auth.NameRef
 // the reporter (null once their account is gone); a group admin's view
 // never carries the field.
 type Report struct {
-	ID           int64
-	Target       Target
-	Subject      NameRef
-	Reporter     *NameRef
-	Group        *NameRef
-	Reason       string
-	Note         string
-	Status       string
-	Resolution   *string
-	Hidden       bool
+	ID         int64
+	Target     Target
+	Subject    NameRef
+	Reporter   *NameRef
+	Group      *NameRef
+	Reason     string
+	Note       string
+	Status     string
+	Resolution *string
+	Hidden     bool
+	// HiddenHere: a hide this scope may lift (the server's view: any hide;
+	// a group's: the hide its admins made).
+	HiddenHere   bool
 	CreatedAt    string
 	ResolvedAt   *string
 	withReporter bool
@@ -84,7 +88,7 @@ type Report struct {
 func (r Report) MarshalJSON() ([]byte, error) {
 	m := map[string]any{
 		"id": r.ID, "target": r.Target, "subject": r.Subject, "group": r.Group, "reason": r.Reason, "note": r.Note,
-		"status": r.Status, "resolution": r.Resolution, "hidden": r.Hidden, "createdAt": r.CreatedAt, "resolvedAt": r.ResolvedAt,
+		"status": r.Status, "resolution": r.Resolution, "hidden": r.Hidden, "hiddenHere": r.HiddenHere, "createdAt": r.CreatedAt, "resolvedAt": r.ResolvedAt,
 	}
 	if r.withReporter {
 		m["reporter"] = r.Reporter
@@ -192,17 +196,27 @@ func (s *Store) Report(ctx context.Context, reporterID int64, in ReportInput) (b
 	return true, nil
 }
 
-const reportColumns = `r.id, r.content_kind, r.content_id, r.target_id, t.username, r.created_by, p.username, r.group_id, g.name,
+// reportColumns are a report's columns in a scope: hidden is any hide of
+// the content, hiddenHere a hide the scope may lift (sc.GroupID is an
+// integer, written into the SQL).
+func reportColumns(sc Scope) string {
+	here := ""
+	if !sc.server() {
+		here = ` AND h.scope_group = ` + strconv.FormatInt(sc.GroupID, 10)
+	}
+	return `r.id, r.content_kind, r.content_id, r.target_id, t.username, r.created_by, p.username, r.group_id, g.name,
 	r.reason, r.note, r.status, r.resolution, r.created_at, r.resolved_at,
-	EXISTS (SELECT 1 FROM hidden_content h WHERE h.content_kind = r.content_kind AND h.content_id = r.content_id)
+	EXISTS (SELECT 1 FROM hidden_content h WHERE h.content_kind = r.content_kind AND h.content_id = r.content_id),
+	EXISTS (SELECT 1 FROM hidden_content h WHERE h.content_kind = r.content_kind AND h.content_id = r.content_id` + here + `)
 	FROM reports r JOIN users t ON t.id = r.target_id LEFT JOIN users p ON p.id = r.created_by LEFT JOIN user_groups g ON g.id = r.group_id`
+}
 
 func scanReport(sc interface{ Scan(...any) error }, sc2 Scope) (Report, error) {
 	var r Report
 	var reporter, group sql.NullInt64
 	var reporterName, groupName, resolution, resolved sql.NullString
 	if err := sc.Scan(&r.ID, &r.Target.Kind, &r.Target.ID, &r.Subject.ID, &r.Subject.Name, &reporter, &reporterName, &group, &groupName,
-		&r.Reason, &r.Note, &r.Status, &resolution, &r.CreatedAt, &resolved, &r.Hidden); err != nil {
+		&r.Reason, &r.Note, &r.Status, &resolution, &r.CreatedAt, &resolved, &r.Hidden, &r.HiddenHere); err != nil {
 		return Report{}, err
 	}
 	if sc2.server() {
@@ -245,7 +259,7 @@ func (s *Store) List(ctx context.Context, sc Scope, status string) ([]Report, er
 		where += " AND r.status = ?"
 		args = append(args, status)
 	}
-	rows, err := s.DB.QueryContext(ctx, `SELECT `+reportColumns+` WHERE `+where+` ORDER BY r.created_at DESC, r.id DESC LIMIT `+fmt.Sprint(MaxList), args...)
+	rows, err := s.DB.QueryContext(ctx, `SELECT `+reportColumns(sc)+` WHERE `+where+` ORDER BY r.created_at DESC, r.id DESC LIMIT `+fmt.Sprint(MaxList), args...)
 	if err != nil {
 		return nil, fmt.Errorf("list reports: %w", err)
 	}
@@ -264,7 +278,7 @@ func (s *Store) List(ctx context.Context, sc Scope, status string) ([]Report, er
 // Get is one report in a scope; ErrNotFound outside it.
 func (s *Store) Get(ctx context.Context, sc Scope, id int64) (Report, error) {
 	where, args := scopeWhere(sc)
-	r, err := scanReport(s.DB.QueryRowContext(ctx, `SELECT `+reportColumns+` WHERE r.id = ? AND `+where, append([]any{id}, args...)...), sc)
+	r, err := scanReport(s.DB.QueryRowContext(ctx, `SELECT `+reportColumns(sc)+` WHERE r.id = ? AND `+where, append([]any{id}, args...)...), sc)
 	if errors.Is(err, sql.ErrNoRows) {
 		return Report{}, ErrNotFound
 	}
@@ -278,7 +292,10 @@ func (s *Store) Get(ctx context.Context, sc Scope, id int64) (Report, error) {
 // audits it (report_action: the moderator, the reported person, reportId and
 // the action). Group admins may dismiss, hide, unhide and warn; suspending
 // is for server admins and never reaches an administrator. hide and unhide
-// are for content only. message goes with a warning.
+// are for content only. A hide belongs to its scope (#330 review authz-3):
+// a group admin's unhide lifts only their group's hide (ErrNotAllowed when
+// the only hides are another scope's); a server admin's lifts every hide.
+// message goes with a warning.
 func (s *Store) Act(ctx context.Context, actorID int64, sc Scope, reportID int64, action, message string) (Report, error) {
 	if !slices.Contains(actions, action) {
 		return Report{}, fmt.Errorf("%w: unknown action", ErrInput)
@@ -325,12 +342,21 @@ func (s *Store) Act(ctx context.Context, actorID int64, sc Scope, reportID int64
 	at := s.now()
 	switch action {
 	case ActionHide:
-		if _, err := tx.ExecContext(ctx, `INSERT INTO hidden_content (content_kind, content_id, report_id, created_by, created_at) VALUES (?, ?, ?, ?, ?)
-			ON CONFLICT (content_kind, content_id) DO NOTHING`, r.Target.Kind, r.Target.ID, r.ID, actorID, at); err != nil {
+		if _, err := tx.ExecContext(ctx, `INSERT INTO hidden_content (content_kind, content_id, scope_group, report_id, created_by, created_at) VALUES (?, ?, ?, ?, ?, ?)
+			ON CONFLICT (content_kind, content_id, scope_group) DO NOTHING`, r.Target.Kind, r.Target.ID, sc.GroupID, r.ID, actorID, at); err != nil {
 			return Report{}, fmt.Errorf("hide: %w", err)
 		}
 	case ActionUnhide:
-		if _, err := tx.ExecContext(ctx, `DELETE FROM hidden_content WHERE content_kind = ? AND content_id = ?`, r.Target.Kind, r.Target.ID); err != nil {
+		if sc.server() {
+			if _, err := tx.ExecContext(ctx, `DELETE FROM hidden_content WHERE content_kind = ? AND content_id = ?`, r.Target.Kind, r.Target.ID); err != nil {
+				return Report{}, fmt.Errorf("unhide: %w", err)
+			}
+			break
+		}
+		if r.Hidden && !r.HiddenHere {
+			return Report{}, ErrNotAllowed
+		}
+		if _, err := tx.ExecContext(ctx, `DELETE FROM hidden_content WHERE content_kind = ? AND content_id = ? AND scope_group = ?`, r.Target.Kind, r.Target.ID, sc.GroupID); err != nil {
 			return Report{}, fmt.Errorf("unhide: %w", err)
 		}
 	case ActionWarn:

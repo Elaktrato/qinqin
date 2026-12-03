@@ -5,6 +5,13 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #330 review — safety: a hide belongs to its scope (contract 121)
+
+- **Moderation** (`safety/README.md`): a report answers `hiddenHere` next to `hidden`: whether this queue may lift the
+  hide. A group admin's `unhide` lifts only the hide made from that group's queue and answers 403 `forbidden` when the
+  item is hidden by the server's administration or another group only; a server admin's lifts every hide. Clients
+  offer unhide on `hiddenHere`.
+
 ## #330 review — accounts: one re-authentication rule for administrators (contract 120)
 
 - **Administrator re-authentication** (`auth/README.md`, `admin-reauth.json`): every re-authenticated admin route now

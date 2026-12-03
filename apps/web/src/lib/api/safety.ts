@@ -49,6 +49,8 @@ export interface Report {
 	status: 'open' | 'closed';
 	resolution: string | null;
 	hidden: boolean;
+	/** A hide this queue may lift: in the server's queue any hide, in a group's queue that group's own (#330 review authz-3). */
+	hiddenHere: boolean;
 	createdAt: string;
 	resolvedAt: string | null;
 }

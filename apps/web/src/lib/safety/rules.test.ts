@@ -14,15 +14,20 @@ describe('the lists follow docs/contracts/safety/rules.json', () => {
 });
 
 describe('actionsFor', () => {
-	const person = { target: { kind: 'user', id: 4 }, status: 'open' as const, hidden: false };
-	const deck = { target: { kind: 'deck', id: 9 }, status: 'open' as const, hidden: false };
+	const person = { target: { kind: 'user', id: 4 }, status: 'open' as const, hidden: false, hiddenHere: false };
+	const deck = { target: { kind: 'deck', id: 9 }, status: 'open' as const, hidden: false, hiddenHere: false };
 	it('a person: no hiding; suspending only for the server administrator', () => {
 		expect(actionsFor({ kind: 'server' }, person)).toEqual(['dismiss', 'warn', 'suspend']);
 		expect(actionsFor({ kind: 'group', groupId: 7 }, person)).toEqual(['dismiss', 'warn']);
 	});
 	it('content: hide, or unhide once hidden', () => {
 		expect(actionsFor({ kind: 'group', groupId: 7 }, deck)).toEqual(['dismiss', 'hide', 'warn']);
-		expect(actionsFor({ kind: 'server' }, { ...deck, status: 'closed', hidden: true })).toEqual(['unhide', 'warn', 'suspend']);
+		expect(actionsFor({ kind: 'server' }, { ...deck, status: 'closed', hidden: true, hiddenHere: true })).toEqual(['unhide', 'warn', 'suspend']);
+	});
+	it("a group admin lifts only the group's own hide (#330 review authz-3)", () => {
+		const group = { kind: 'group' as const, groupId: 7 };
+		expect(actionsFor(group, { ...deck, hidden: true, hiddenHere: true })).toEqual(['dismiss', 'unhide', 'warn']);
+		expect(actionsFor(group, { ...deck, hidden: true, hiddenHere: false })).toEqual(['dismiss', 'warn']);
 	});
 });
 
