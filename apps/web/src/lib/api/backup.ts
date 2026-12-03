@@ -46,9 +46,11 @@ export function safetyExportTicket(): Promise<TicketReply> {
 }
 
 export interface ServerBackupBody {
-	currentPassword: string;
+	currentPassword?: string;
 	/** Authenticator or recovery code, for an administrator who has two-factor sign-in. */
 	code?: string;
+	/** A passkey confirmation instead of the password and code. */
+	passkeyConfirmation?: string;
 	include: string[];
 }
 

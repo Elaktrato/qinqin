@@ -165,7 +165,7 @@ The same list applies when an administrator deletes someone and when people dele
 
 ### Re-authentication
 
-These actions ask for **your own password again** and, if you have an authenticator app, a current code from it or an unused recovery code:
+These actions ask for **your own password again** plus your second step: with an authenticator app a current code from it or an unused recovery code, with a passkey as your second step an unused recovery code. Or press **Confirm with a passkey instead** and use your passkey alone:
 
 - making someone an administrator (also by creating them as one);
 - removing admin from, or disabling, another administrator;
@@ -176,7 +176,8 @@ These actions ask for **your own password again** and, if you have an authentica
 - saving or removing the email settings;
 - a Security change that lowers a protection (turning required two-step sign-in off, allowing sign-in by emailed code, opening registration, lowering the email policy) or signs everyone else out;
 - a server backup;
-- making someone a group admin, allowing a group's invite links to create accounts, deleting a group.
+- making someone a group admin, allowing a group's invite links to create accounts, deleting a group;
+- the bulk actions, saving the inactive account policy switched on, the off-site backup settings and key, applying an update, adding, changing or removing a sign-in provider.
 
 An administrator whose only second step is an emailed code gives the password alone, so give administrators an authenticator app. Wrong codes here have their own budget (10 per 15 minutes, 30 a day) and do not lock you out of signing in. The exact rules are in `docs/contracts/auth/README.md` ("Administration") and `admin-reauth.json`.
 

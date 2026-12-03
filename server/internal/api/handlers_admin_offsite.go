@@ -139,18 +139,19 @@ func (s *server) handleGetOffsite(w http.ResponseWriter, r *http.Request) {
 // offsiteBody is PUT /api/admin/offsite-backup. Secret: absent or null
 // keeps the stored one, "" clears it, a string replaces it.
 type offsiteBody struct {
-	Enabled         bool                   `json:"enabled"`
-	Target          string                 `json:"target"`
-	S3              offsite.S3Settings     `json:"s3"`
-	WebDAV          offsite.WebDAVSettings `json:"webdav"`
-	Secret          *string                `json:"secret"`
-	Frequency       string                 `json:"frequency"`
-	Weekday         int                    `json:"weekday"`
-	Time            string                 `json:"time"`
-	TimeZone        string                 `json:"timeZone"`
-	Keep            int                    `json:"keep"`
-	CurrentPassword string                 `json:"currentPassword"`
-	Code            string                 `json:"code"`
+	Enabled             bool                   `json:"enabled"`
+	Target              string                 `json:"target"`
+	S3                  offsite.S3Settings     `json:"s3"`
+	WebDAV              offsite.WebDAVSettings `json:"webdav"`
+	Secret              *string                `json:"secret"`
+	Frequency           string                 `json:"frequency"`
+	Weekday             int                    `json:"weekday"`
+	Time                string                 `json:"time"`
+	TimeZone            string                 `json:"timeZone"`
+	Keep                int                    `json:"keep"`
+	CurrentPassword     string                 `json:"currentPassword"`
+	Code                string                 `json:"code"`
+	PasskeyConfirmation string                 `json:"passkeyConfirmation"`
 }
 
 func (b offsiteBody) input() offsite.Input {
@@ -224,7 +225,7 @@ func (s *server) handlePutOffsite(w http.ResponseWriter, r *http.Request) {
 		}
 		return
 	}
-	if !s.requireAdminReauth(w, r, admin.ID, req.CurrentPassword, req.Code) {
+	if !s.requireAdminReauth(w, r, admin.ID, req.CurrentPassword, req.Code, req.PasskeyConfirmation) {
 		return
 	}
 	if _, err := s.offsite.Store.Save(r.Context(), in, admin.ID); err != nil {
@@ -249,9 +250,10 @@ func (s *server) handleOffsiteKey(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	var req struct {
-		Passphrase      string `json:"passphrase"`
-		CurrentPassword string `json:"currentPassword"`
-		Code            string `json:"code"`
+		Passphrase          string `json:"passphrase"`
+		CurrentPassword     string `json:"currentPassword"`
+		Code                string `json:"code"`
+		PasskeyConfirmation string `json:"passkeyConfirmation"`
 	}
 	if !readAccountBodyStrict(w, r, &req) {
 		return
@@ -260,7 +262,7 @@ func (s *server) handleOffsiteKey(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusUnprocessableEntity, "passphrase_invalid", "The passphrase must be 12 to 1024 characters.")
 		return
 	}
-	if !s.requireAdminReauth(w, r, admin.ID, req.CurrentPassword, req.Code) {
+	if !s.requireAdminReauth(w, r, admin.ID, req.CurrentPassword, req.Code, req.PasskeyConfirmation) {
 		return
 	}
 	var key offsite.Key

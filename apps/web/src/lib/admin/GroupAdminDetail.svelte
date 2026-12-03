@@ -52,9 +52,10 @@
 	let asking = $state<{ label: string; run: (r: Reauth) => Promise<void> } | null>(null);
 	let password = $state('');
 	let code = $state('');
+	let passkey = $state('');
 	let sawCodeInvalid = $state(false);
 	let fields = $state<ReturnType<typeof ReauthFields> | null>(null);
-	const needsCode = $derived(reauthNeedsCode(app.auth.user?.mfa?.totp, sawCodeInvalid));
+	const needsCode = $derived(reauthNeedsCode(app.auth.user?.mfa, sawCodeInvalid));
 
 	const candidates = $derived(users.filter((u) => !u.disabled && !members.some((m) => m.id === u.id && m.status === 'active')));
 	const roleOptions = $derived([
@@ -114,6 +115,7 @@
 			return false;
 		} finally {
 			busy = false;
+			passkey = ''; // a confirmation is spent by the attempt
 		}
 	}
 
@@ -125,6 +127,7 @@
 		}
 		password = '';
 		code = '';
+		passkey = '';
 		asking = { label, run: async (r) => fn(r) };
 		void tick().then(() => fields?.focusField('password'));
 		pendingDone = done;
@@ -133,8 +136,8 @@
 
 	async function confirmAsk(event: SubmitEvent): Promise<void> {
 		event.preventDefault();
-		if (!asking || !reauthReady(password, needsCode, code)) return;
-		const ok = await act(asking.run as (r?: Reauth) => Promise<void>, pendingDone, reauthBody(password, needsCode, code));
+		if (!asking || !reauthReady(password, needsCode, code, passkey)) return;
+		const ok = await act(asking.run as (r?: Reauth) => Promise<void>, pendingDone, reauthBody(password, needsCode, code, passkey));
 		if (ok) asking = null;
 	}
 
@@ -182,9 +185,9 @@
 			{#if asking}
 				<form class="ask" onsubmit={confirmAsk} aria-label={asking.label}>
 					<p>{asking.label}</p>
-					<ReauthFields bind:this={fields} bind:password bind:code {needsCode} />
+					<ReauthFields bind:this={fields} bind:password bind:code bind:passkey {needsCode} />
 					<div class="actions">
-						<Button type="submit" variant="primary" disabled={busy || !reauthReady(password, needsCode, code)}>{t('admin.groups.confirm.submit')}</Button>
+						<Button type="submit" variant="primary" disabled={busy || !reauthReady(password, needsCode, code, passkey)}>{t('admin.groups.confirm.submit')}</Button>
 						<Button disabled={busy} onclick={() => (asking = null)}>{t('common.action.cancel')}</Button>
 					</div>
 				</form>

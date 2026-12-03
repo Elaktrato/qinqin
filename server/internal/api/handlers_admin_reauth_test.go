@@ -1,11 +1,14 @@
 package api_test
 
 import (
+	"context"
 	"database/sql"
 	"net/http"
 	"strconv"
 	"testing"
 	"time"
+
+	"qinqin/internal/auth"
 )
 
 // adminReauthRoute is one destructive admin action: fresh() prepares a new
@@ -272,5 +275,42 @@ func TestWrongReauthCodesDoNotSpendTheSignInCodeBudget(t *testing.T) {
 	}
 	if st, body := e.mfaStep(t, body["challenge"].(string), "totp", e.code(secret, 0)); st != 200 || body["status"] != "ok" {
 		t.Errorf("sign-in after wrong reauth codes = %d %v", st, body)
+	}
+}
+
+// #330 review accounts-1: an administrator whose second step is a passkey
+// (no authenticator) is asked for more than the password on every
+// re-authenticated route: a recovery code with the password, or a passkey
+// confirmation (the same rule as the bulk actions). A stolen admin session
+// plus a phished password is not enough.
+func TestPasskeyAdminReauthNeedsMoreThanThePassword(t *testing.T) {
+	for _, rt := range adminReauthRoutes() {
+		t.Run(rt.name, func(t *testing.T) {
+			e := newMailEnv(t, mailOpts{configure: true})
+			ownerID, _ := strconv.ParseInt(userIDOf(t, e, "owner"), 10, 64)
+			if _, err := e.db.Exec(`INSERT INTO passkeys (user_id, credential_id, public_key, sign_count, name, created_at)
+				VALUES (?, x'0102030405060708090a0b0c0d0e0f10', x'02', 0, 'key', 't')`, ownerID); err != nil {
+				t.Fatal(err)
+			}
+			codes, err := auth.NewRecoveryCodes(context.Background(), e.db, ownerID)
+			if err != nil {
+				t.Fatal(err)
+			}
+			m, p, b := rt.fresh(t, e, 1)
+			var eb errBody
+			r := doJSON(t, m, e.ts.URL, p, e.owner, with(b, "currentPassword", "Secret-pass-1-owner"))
+			decodeJSON(t, r, &eb)
+			if r.StatusCode != 403 || eb.Error != "code_invalid" {
+				t.Errorf("password alone = %d %q, want 403 code_invalid", r.StatusCode, eb.Error)
+			}
+			r = doJSON(t, m, e.ts.URL, p, e.owner, with(b, "passkeyConfirmation", "not-a-confirmation"))
+			decodeJSON(t, r, &eb)
+			if r.StatusCode != 403 || eb.Error != "confirmation_invalid" {
+				t.Errorf("unknown passkey confirmation = %d %q, want 403 confirmation_invalid", r.StatusCode, eb.Error)
+			}
+			if r := doJSON(t, m, e.ts.URL, p, e.owner, with(b, "currentPassword", "Secret-pass-1-owner", "code", codes[0])); r.StatusCode != rt.ok {
+				t.Errorf("password + recovery code = %d, want %d", r.StatusCode, rt.ok)
+			}
+		})
 	}
 }

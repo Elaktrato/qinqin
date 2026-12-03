@@ -19,14 +19,15 @@
 	let typed = $state('');
 	let password = $state('');
 	let code = $state('');
+	let passkey = $state('');
 	let sawCodeInvalid = $state(false);
 	let busy = $state(false);
 	let error = $state('');
 	let input = $state<HTMLInputElement | HTMLTextAreaElement | undefined>(undefined);
 	let fields = $state<ReturnType<typeof ReauthFields> | null>(null);
 	let closed = false;
-	const needsCode = $derived(reauthNeedsCode(app.auth.user?.mfa?.totp, sawCodeInvalid));
-	const ready = $derived(typed === name && reauthReady(password, needsCode, code) && !busy);
+	const needsCode = $derived(reauthNeedsCode(app.auth.user?.mfa, sawCodeInvalid));
+	const ready = $derived(typed === name && reauthReady(password, needsCode, code, passkey) && !busy);
 
 	function finish(deleted: boolean): void {
 		if (closed) return;
@@ -40,13 +41,14 @@
 		busy = true;
 		error = '';
 		try {
-			await adminDeleteGroup(id, typed, reauthBody(password, needsCode, code));
+			await adminDeleteGroup(id, typed, reauthBody(password, needsCode, code, passkey));
 			finish(true);
 		} catch (err) {
 			const b = apiErrorBody(err);
 			error = reauthError(b?.error, errorText(err, t('admin.groups.delete.error')));
 			busy = false;
 			if (b?.error === 'code_invalid') sawCodeInvalid = true;
+			passkey = '';
 			const f = reauthFocus(b?.error);
 			if (f.clear === 'code') code = '';
 			if (f.clear === 'password') password = '';
@@ -72,7 +74,7 @@
 			<p>{t('admin.groups.delete.cannotUndo')}</p>
 		</div>
 		<Field label={t('admin.groups.delete.typeToConfirm', { name })} bind:element={input} bind:value={typed} autocomplete="off" />
-		<ReauthFields bind:this={fields} bind:password bind:code {needsCode} />
+		<ReauthFields bind:this={fields} bind:password bind:code bind:passkey {needsCode} />
 		{#if error}<p class="error" role="alert">{error}</p>{/if}
 	</form>
 	{#snippet actions()}

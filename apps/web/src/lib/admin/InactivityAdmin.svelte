@@ -249,7 +249,7 @@
 					<p class="hint" data-testid="inactivity-preview-first">{t('admin.inactivity.previewFirst')}</p>
 				{/if}
 				{#if needsReauth && draft && previewed === draftKey(draft)}
-					<ReauthFields bind:this={fields} bind:password bind:code {needsCode} />
+					<ReauthFields bind:this={fields} bind:password bind:code {needsCode} offerPasskey={false} />
 					<PasskeyConfirm disabled={busy || !canSave(draft, previewed)} onconfirmed={(c) => save({ passkeyConfirmation: c })} />
 				{/if}
 			</fieldset>

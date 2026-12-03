@@ -105,7 +105,7 @@ func (s *server) handleAdminSaveInactivity(w http.ResponseWriter, r *http.Reques
 		writeInactivityError(w, verr)
 		return
 	}
-	if p.Enabled && !s.requireAdminStrongReauth(w, r, ap, req.CurrentPassword, req.Code, req.PasskeyConfirmation) {
+	if p.Enabled && !s.requireAdminReauth(w, r, ap.User.ID, req.CurrentPassword, req.Code, req.PasskeyConfirmation) {
 		return
 	}
 	if _, err := inactivity.Save(r.Context(), s.db, ap.User.ID, p, time.Now()); err != nil {

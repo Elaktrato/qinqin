@@ -18,8 +18,9 @@
 	let selected = $state(new Set(PARTS.map((p) => p.id)));
 	let password = $state('');
 	let code = $state('');
+	let passkey = $state('');
 	let sawCodeInvalid = $state(false);
-	const needsCode = $derived(reauthNeedsCode(app.auth.user?.mfa?.totp, sawCodeInvalid));
+	const needsCode = $derived(reauthNeedsCode(app.auth.user?.mfa, sawCodeInvalid));
 	let fields = $state<ReturnType<typeof ReauthFields> | null>(null);
 	let busy = $state(false);
 	let error = $state('');
@@ -34,13 +35,12 @@
 
 	async function create(event: SubmitEvent): Promise<void> {
 		event.preventDefault();
-		if (!canCreate(selected, password, busy, needsCode, code)) return;
+		if (!(passkey !== '' ? !busy && selected.size > 0 : canCreate(selected, password, busy, needsCode, code))) return;
 		busy = true;
 		error = '';
 		started = false;
 		try {
-			const r = reauthBody(password, needsCode, code);
-			const out = await createServerBackup({ currentPassword: r.currentPassword, code: r.code, include: includeBody(selected) });
+			const out = await createServerBackup({ ...reauthBody(password, needsCode, code, passkey), include: includeBody(selected) });
 			password = '';
 			code = '';
 			started = true;
@@ -59,6 +59,7 @@
 			}
 		} finally {
 			busy = false;
+			passkey = '';
 		}
 	}
 </script>
@@ -75,7 +76,7 @@
 				</label>
 			{/each}
 		</fieldset>
-		<ReauthFields bind:this={fields} bind:password bind:code {needsCode} passwordLabel={t('admin.backup.yourPassword')} />
+		<ReauthFields bind:this={fields} bind:password bind:code bind:passkey {needsCode} passwordLabel={t('admin.backup.yourPassword')} />
 		<Button type="submit" variant="primary" disabled={!canCreate(selected, password, busy, needsCode, code)}
 			>{t('admin.backup.create')}</Button
 		>

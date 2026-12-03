@@ -61,12 +61,14 @@
 	let confirmPictureFirst = $state<HTMLElement>();
 	let ownPassword = $state('');
 	let ownCode = $state('');
+	let ownPasskey = $state('');
 	// Creating an administrator re-authenticates too.
 	let createPassword = $state('');
 	let createCode = $state('');
+	let createPasskey = $state('');
 	// The server asked for a code although "me" says no authenticator (a stale copy).
 	let sawCodeInvalid = $state(false);
-	const needsCode = $derived(reauthNeedsCode(app.auth.user?.mfa?.totp, sawCodeInvalid));
+	const needsCode = $derived(reauthNeedsCode(app.auth.user?.mfa, sawCodeInvalid));
 	let askFields = $state<ReturnType<typeof ReauthFields> | null>(null);
 	let createFields = $state<ReturnType<typeof ReauthFields> | null>(null);
 
@@ -99,7 +101,9 @@
 	/** A re-authentication refusal: fixed sentence, clear and focus the field to fix. True if it was one. */
 	async function reauthRefused(err: unknown, which: 'ask' | 'create'): Promise<boolean> {
 		const kind = apiErrorBody(err)?.error;
-		if (!kind || !['wrong_password', 'password_required', 'code_invalid', 'rate_limited', 'busy'].includes(kind)) return false;
+		if (which === 'ask') ownPasskey = '';
+		else createPasskey = ''; // a confirmation is spent by the attempt
+		if (!kind || !['wrong_password', 'password_required', 'code_invalid', 'rate_limited', 'busy', 'confirmation_invalid'].includes(kind)) return false;
 		error = reauthError(kind);
 		if (kind === 'code_invalid') sawCodeInvalid = true;
 		const f = reauthFocus(kind);
@@ -138,7 +142,7 @@
 	async function create(event: SubmitEvent): Promise<void> {
 		event.preventDefault();
 		if (busy) return;
-		if (makeAdmin && !reauthReady(createPassword, needsCode, createCode)) return;
+		if (makeAdmin && !reauthReady(createPassword, needsCode, createCode, createPasskey)) return;
 		busy = true;
 		error = createNote = '';
 		let refused: unknown = null;
@@ -148,10 +152,10 @@
 				password,
 				...(emailPolicy !== 'off' && email.trim() ? { email: email.trim() } : {}),
 				admin: makeAdmin,
-				...(makeAdmin ? reauthBody(createPassword, needsCode, createCode) : {})
+				...(makeAdmin ? reauthBody(createPassword, needsCode, createCode, createPasskey) : {})
 			});
 			createNote = t('admin.users.created', { name: created.username });
-			username = password = email = createPassword = createCode = '';
+			username = password = email = createPassword = createCode = createPasskey = '';
 			makeAdmin = false;
 			await load();
 		} catch (err) {
@@ -190,7 +194,7 @@
 		const target = users.find((u) => u.id === row.id);
 		if (actionNeedsReauth(id, { admin: !!target?.admin, self: row.id === app.auth.user?.id }) && !reauth) {
 			askPassword = { id: row.id, username: row.username, action: id };
-			ownPassword = ownCode = '';
+			ownPassword = ownCode = ownPasskey = '';
 			error = '';
 			await tick();
 			askFields?.focusField('password');
@@ -239,7 +243,7 @@
 			}
 			if (reauth) {
 				askPassword = null;
-				ownPassword = ownCode = '';
+				ownPassword = ownCode = ownPasskey = '';
 			}
 			await load();
 		} catch (err) {
@@ -303,18 +307,18 @@
 			onsubmit={(event) => {
 				event.preventDefault();
 				const a = askPassword;
-				if (a && reauthReady(ownPassword, needsCode, ownCode))
-					void run({ id: a.id, username: a.username }, a.action, reauthBody(ownPassword, needsCode, ownCode));
+				if (a && reauthReady(ownPassword, needsCode, ownCode, ownPasskey))
+					void run({ id: a.id, username: a.username }, a.action, reauthBody(ownPassword, needsCode, ownCode, ownPasskey));
 			}}
 		>
 			<ReauthFields
 				bind:this={askFields}
 				bind:password={ownPassword}
-				bind:code={ownCode}
+				bind:code={ownCode} bind:passkey={ownPasskey}
 				{needsCode}
 				passwordLabel={t('admin.users.confirm.ownPassword', { name: askPassword.username })}
 			/>
-			<Button type="submit" variant="primary" disabled={busy || !reauthReady(ownPassword, needsCode, ownCode)}
+			<Button type="submit" variant="primary" disabled={busy || !reauthReady(ownPassword, needsCode, ownCode, ownPasskey)}
 				>{t('admin.users.confirm.submit')}</Button
 			>
 			<Button onclick={() => (askPassword = null)}>{t('common.action.cancel')}</Button>
@@ -442,14 +446,14 @@
 				<ReauthFields
 					bind:this={createFields}
 					bind:password={createPassword}
-					bind:code={createCode}
+					bind:code={createCode} bind:passkey={createPasskey}
 					{needsCode}
 					passwordLabel={t('admin.users.create.ownPassword')}
 				/>
 			</div>
 		{/if}
 		<p class="ok" role="status">{createNote}</p>
-		<Button type="submit" variant="primary" disabled={busy || (makeAdmin && !reauthReady(createPassword, needsCode, createCode))}
+		<Button type="submit" variant="primary" disabled={busy || (makeAdmin && !reauthReady(createPassword, needsCode, createCode, createPasskey))}
 			>{t('admin.users.create.submit')}</Button
 		>
 	</form>

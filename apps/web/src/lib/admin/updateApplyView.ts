@@ -99,6 +99,8 @@ export interface ApplyForm {
 	code: string;
 	needsCode: boolean;
 	busy: boolean;
+	/** A passkey confirmation instead of the password and code. */
+	passkey?: string;
 }
 
 /** Whether "Update now" may be pressed; the server checks everything again. */
@@ -109,7 +111,7 @@ export function canSubmit(s: ApplyStatus, f: ApplyForm): boolean {
 		f.confirm &&
 		!f.busy &&
 		(s.backup.fresh || f.skipBackup) &&
-		reauthReady(f.password, f.needsCode, f.code)
+		reauthReady(f.password, f.needsCode, f.code, f.passkey)
 	);
 }
 

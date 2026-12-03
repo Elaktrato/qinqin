@@ -390,6 +390,7 @@
 	"admin.overview.twoStep.email": "Lower case in English: part of a list in admin.overview.twoStep.some.",
 	"admin.overview.twoStep.some": "{methods} is a list such as \"authenticator app and 1 passkey\".",
 	"admin.overview.twoStep.totp": "Lower case in English: part of a list in admin.overview.twoStep.some.",
+	"admin.reauth.recoveryCode": "Re-authentication field for an administrator whose second step is a passkey: one of their own recovery codes goes here (or they confirm with the passkey instead).",
 	"admin.security.passwords": "Legend of the password policy settings.",
 	"admin.security.passwords.characters": "An option of the minimum length (12 or more).",
 	"admin.security.passwords.commonOff": "Shown under the password rules when no list is installed; the list is not shipped with qinqin. Keep the variable name as is.",

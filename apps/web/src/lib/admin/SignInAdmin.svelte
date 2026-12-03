@@ -29,12 +29,13 @@
 	let draft = $state<ProviderDraft>(blankDraft());
 	let password = $state('');
 	let code = $state('');
+	let passkey = $state('');
 	let sawCodeInvalid = $state(false);
 	let error = $state('');
 	let notice = $state('');
 	let busy = $state(false);
 
-	const needsCode = $derived(reauthNeedsCode(app.auth.user?.mfa?.totp, sawCodeInvalid));
+	const needsCode = $derived(reauthNeedsCode(app.auth.user?.mfa, sawCodeInvalid));
 	const unavailable = $derived(list ? availabilityKey(list) : null);
 	const askReauth = $derived(
 		mode.kind === 'add' || mode.kind === 'delete' || (mode.kind === 'edit' && providerReauthNeeded(mode.p, providerUpdate(mode.p, draft)))
@@ -67,19 +68,20 @@
 		} catch (err) {
 			const c = err instanceof ApiError ? err.code : undefined;
 			if (c === 'code_invalid') sawCodeInvalid = true;
-			error = c && ['wrong_password', 'password_required', 'code_invalid', 'rate_limited'].includes(c) ? reauthError(c) : errorText(err, t('admin.signin.saveFailed'));
+			error = c && ['wrong_password', 'password_required', 'code_invalid', 'rate_limited', 'confirmation_invalid'].includes(c) ? reauthError(c) : errorText(err, t('admin.signin.saveFailed'));
 		} finally {
 			busy = false;
+			passkey = ''; // a confirmation is spent by the attempt
 		}
 	}
 
 	function submit(event: SubmitEvent) {
 		event.preventDefault();
-		const reauth = askReauth ? reauthBody(password, needsCode, code) : {};
+		const reauth = askReauth ? reauthBody(password, needsCode, code, passkey) : {};
 		const m = mode;
 		if (m.kind === 'add') void act(async () => void (await adminCreateProvider({ ...providerCreate(draft), ...reauth })), t('admin.signin.added'));
 		else if (m.kind === 'edit') void act(async () => void (await adminUpdateProvider(m.p.id, { ...providerUpdate(m.p, draft), ...reauth })), t('admin.signin.saved'));
-		else if (m.kind === 'delete') void act(() => adminDeleteProvider(m.p.id, reauthBody(password, needsCode, code)), t('admin.signin.deleted'));
+		else if (m.kind === 'delete') void act(() => adminDeleteProvider(m.p.id, reauthBody(password, needsCode, code, passkey)), t('admin.signin.deleted'));
 	}
 </script>
 
@@ -209,7 +211,7 @@
 					<p class="hint">{t('admin.signin.field.trustMfaHint')}</p>
 				{/if}
 				{#if askReauth}
-					<ReauthFields bind:password bind:code {needsCode} />
+					<ReauthFields bind:password bind:code bind:passkey {needsCode} />
 				{/if}
 				{#if error}<p class="error" role="alert">{error}</p>{/if}
 				<div class="actions">

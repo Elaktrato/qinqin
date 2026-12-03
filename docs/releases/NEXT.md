@@ -307,6 +307,9 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Security
 
+- **Administrator re-authentication** (#330 review accounts-1, contract 120): administrators whose second step is a
+  passkey now give a recovery code with the password (or confirm with the passkey) for every re-authenticated admin
+  action, as the bulk actions already asked; every such action offers **Confirm with a passkey instead**.
 - **Passkey sign-in under load** (#330 review accounts-2): anonymous passkey sign-in options and provider sign-ins
   can no longer fill the server's in-memory stores and lock everyone out of passkeys (separate, per-client capped
   pools; IPv6 clients counted per /56 there).

@@ -40,10 +40,12 @@
 	let testPass = $state('');
 	let ownPassword = $state('');
 	let ownCode = $state('');
+	let ownPasskey = $state('');
 	let keyPassword = $state('');
 	let keyCode = $state('');
+	let keyPasskey = $state('');
 	let sawCodeInvalid = $state(false);
-	const needsCode = $derived(reauthNeedsCode(app.auth.user?.mfa?.totp, sawCodeInvalid));
+	const needsCode = $derived(reauthNeedsCode(app.auth.user?.mfa, sawCodeInvalid));
 	let saveFields = $state<ReturnType<typeof ReauthFields> | null>(null);
 	let keyFields = $state<ReturnType<typeof ReauthFields> | null>(null);
 	let timer: ReturnType<typeof setTimeout> | undefined;
@@ -90,7 +92,7 @@
 			await fn();
 		} catch (err) {
 			const code = err instanceof ApiError ? err.code : undefined;
-			if (fields && code && ['wrong_password', 'code_invalid', 'rate_limited', 'password_required'].includes(code)) {
+			if (fields && code && ['wrong_password', 'code_invalid', 'rate_limited', 'password_required', 'confirmation_invalid'].includes(code)) {
 				refused = code;
 				error = reauthError(refused);
 			} else {
@@ -98,6 +100,7 @@
 			}
 		} finally {
 			busy = false;
+			ownPasskey = keyPasskey = ''; // a confirmation is spent by the attempt
 		}
 		if (refused && fields) {
 			if (refused === 'code_invalid') sawCodeInvalid = true;
@@ -110,11 +113,11 @@
 
 	const setKey = (event: SubmitEvent) => {
 		event.preventDefault();
-		if (passphraseProblem(pass, passAgain) || !reauthReady(keyPassword, needsCode, keyCode)) return;
+		if (passphraseProblem(pass, passAgain) || !reauthReady(keyPassword, needsCode, keyCode, keyPasskey)) return;
 		void act(
 			async () => {
-				answer = await newOffsiteKey({ passphrase: pass, ...reauthBody(keyPassword, needsCode, keyCode) });
-				pass = passAgain = keyPassword = keyCode = '';
+				answer = await newOffsiteKey({ passphrase: pass, ...reauthBody(keyPassword, needsCode, keyCode, keyPasskey) });
+				pass = passAgain = keyPassword = keyCode = keyPasskey = '';
 				notice = t('admin.offsite.passphrase.saved');
 			},
 			t('admin.offsite.actionError'),
@@ -125,12 +128,12 @@
 
 	const save = (event: SubmitEvent) => {
 		event.preventDefault();
-		if (!draft || !reauthReady(ownPassword, needsCode, ownCode)) return;
+		if (!draft || !reauthReady(ownPassword, needsCode, ownCode, ownPasskey)) return;
 		void act(
 			async () => {
-				answer = await putOffsite({ ...payloadFrom(draft!), ...reauthBody(ownPassword, needsCode, ownCode) });
+				answer = await putOffsite({ ...payloadFrom(draft!), ...reauthBody(ownPassword, needsCode, ownCode, ownPasskey) });
 				draft = draftFrom(answer.settings);
-				ownPassword = ownCode = '';
+				ownPassword = ownCode = ownPasskey = '';
 				notice = t('admin.offsite.saved');
 			},
 			t('admin.offsite.saveError'),
@@ -194,9 +197,9 @@
 				error={passphraseText(passProblem)}
 				bind:value={passAgain}
 			/>
-			<ReauthFields bind:this={keyFields} bind:password={keyPassword} bind:code={keyCode} {needsCode} passwordLabel={t('admin.offsite.ownPasswordKey')} />
+			<ReauthFields bind:this={keyFields} bind:password={keyPassword} bind:code={keyCode} bind:passkey={keyPasskey} {needsCode} passwordLabel={t('admin.offsite.ownPasswordKey')} />
 			<div class="actions">
-				<Button type="submit" disabled={busy || pass === '' || passphraseProblem(pass, passAgain) !== '' || !reauthReady(keyPassword, needsCode, keyCode)}
+				<Button type="submit" disabled={busy || pass === '' || passphraseProblem(pass, passAgain) !== '' || !reauthReady(keyPassword, needsCode, keyCode, keyPasskey)}
 					>{t('admin.offsite.passphrase.save')}</Button
 				>
 			</div>
@@ -285,9 +288,9 @@
 					required
 				/>
 			</fieldset>
-			<ReauthFields bind:this={saveFields} bind:password={ownPassword} bind:code={ownCode} {needsCode} passwordLabel={t('admin.offsite.ownPassword')} />
+			<ReauthFields bind:this={saveFields} bind:password={ownPassword} bind:code={ownCode} bind:passkey={ownPasskey} {needsCode} passwordLabel={t('admin.offsite.ownPassword')} />
 			<div class="actions">
-				<Button type="submit" disabled={busy || !reauthReady(ownPassword, needsCode, ownCode)}>{t('admin.offsite.save')}</Button>
+				<Button type="submit" disabled={busy || !reauthReady(ownPassword, needsCode, ownCode, ownPasskey)}>{t('admin.offsite.save')}</Button>
 			</div>
 		</form>
 

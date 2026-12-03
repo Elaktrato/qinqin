@@ -5,6 +5,13 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #330 review — accounts: one re-authentication rule for administrators (contract 120)
+
+- **Administrator re-authentication** (`auth/README.md`, `admin-reauth.json`): every re-authenticated admin route now
+  takes `passkeyConfirmation` instead of `currentPassword`/`code`, and an administrator whose second step is a passkey
+  gives a recovery code as `code` with the password (before: the password alone; 403 `code_invalid` now). The bulk
+  actions and the inactive account policy already did; it is one rule now.
+
 ## #335 — community: group activity feed (contract 116)
 
 - **New contract `activity-feed/`** with the fixture `api.json` (kinds, limits, answers, the preview rule; Go and web).

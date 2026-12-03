@@ -94,6 +94,7 @@ export function createUser(body: {
 	/** Creating an administrator: the acting administrator's own password (and code). */
 	currentPassword?: string;
 	code?: string;
+	passkeyConfirmation?: string;
 }): Promise<AdminUserDto> {
 	return api('/api/admin/users', { method: 'POST', body });
 }
@@ -108,6 +109,7 @@ export function patchUser(
 		/** The acting administrator's own password (and code); needed to grant admin. */
 		currentPassword?: string;
 		code?: string;
+		passkeyConfirmation?: string;
 	}
 ): Promise<AdminUserDto> {
 	return api(`/api/admin/users/${id}`, { method: 'PATCH', body });

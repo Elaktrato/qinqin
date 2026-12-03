@@ -43,15 +43,16 @@
 	let pending = $state<{ patch: SettingsPatch; saved: string } | null>(null);
 	let ownPassword = $state('');
 	let ownCode = $state('');
+	let ownPasskey = $state('');
 	let sawCodeInvalid = $state(false);
-	const needsCode = $derived(reauthNeedsCode(app.auth.user?.mfa?.totp, sawCodeInvalid));
+	const needsCode = $derived(reauthNeedsCode(app.auth.user?.mfa, sawCodeInvalid));
 	let fields = $state<ReturnType<typeof ReauthFields> | null>(null);
 	// Bumped to redraw the controls from the stored settings (after Cancel or a refusal).
 	let shown = $state(0);
 
 	function cancelPending(): void {
 		pending = null;
-		ownPassword = ownCode = '';
+		ownPassword = ownCode = ownPasskey = '';
 		// the radio or checkbox the person clicked shows the stored value again
 		shown++;
 	}
@@ -104,7 +105,7 @@
 		if (busy || !settings) return;
 		if (!reauth && settingsPatchNeedsReauth(settings, patch)) {
 			pending = { patch, saved };
-			ownPassword = ownCode = '';
+			ownPassword = ownCode = ownPasskey = '';
 			error = '';
 			await tick();
 			fields?.focusField('password');
@@ -117,7 +118,7 @@
 			settings = await patchAuthSettings({ ...patch, ...reauth });
 			status = saved;
 			pending = null;
-			ownPassword = ownCode = '';
+			ownPassword = ownCode = ownPasskey = '';
 		} catch (err) {
 			const kind = apiErrorBody(err)?.error ?? '';
 			const fallback = message(err, t('admin.security.error.save'));
@@ -125,6 +126,7 @@
 			refused = kind;
 		} finally {
 			busy = false;
+			ownPasskey = ''; // a confirmation is spent by the attempt
 		}
 		if (refused && reauth) {
 			if (refused === 'code_invalid') sawCodeInvalid = true;
@@ -150,12 +152,12 @@
 			onsubmit={(event) => {
 				event.preventDefault();
 				const p = pending;
-				if (p && reauthReady(ownPassword, needsCode, ownCode)) void change(p.patch, p.saved, reauthBody(ownPassword, needsCode, ownCode));
+				if (p && reauthReady(ownPassword, needsCode, ownCode, ownPasskey)) void change(p.patch, p.saved, reauthBody(ownPassword, needsCode, ownCode, ownPasskey));
 			}}
 		>
 			<p>{t('admin.security.confirm.text')}</p>
-			<ReauthFields bind:this={fields} bind:password={ownPassword} bind:code={ownCode} {needsCode} passwordLabel={t('admin.security.confirm.ownPassword')} />
-			<Button type="submit" variant="primary" disabled={busy || !reauthReady(ownPassword, needsCode, ownCode)}
+			<ReauthFields bind:this={fields} bind:password={ownPassword} bind:code={ownCode} bind:passkey={ownPasskey} {needsCode} passwordLabel={t('admin.security.confirm.ownPassword')} />
+			<Button type="submit" variant="primary" disabled={busy || !reauthReady(ownPassword, needsCode, ownCode, ownPasskey)}
 				>{t('admin.security.confirm.submit')}</Button
 			>
 			<Button onclick={cancelPending}>{t('common.action.cancel')}</Button>

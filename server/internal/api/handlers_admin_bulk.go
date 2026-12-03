@@ -102,7 +102,7 @@ func (s *server) handleAdminBulk(w http.ResponseWriter, r *http.Request) {
 		}
 		return
 	}
-	if !s.requireAdminStrongReauth(w, r, ap, req.CurrentPassword, req.Code, req.PasskeyConfirmation) {
+	if !s.requireAdminReauth(w, r, ap.User.ID, req.CurrentPassword, req.Code, req.PasskeyConfirmation) {
 		return
 	}
 	l := s.authLimiter("admin-bulk")
@@ -149,46 +149,4 @@ func (s *server) notifyBulk(targets []auth.MailTarget, requireChange, tokens boo
 			}
 		}
 	})
-}
-
-// requireAdminStrongReauth re-authenticates the acting administrator before
-// an action that reaches every account (#316): a passkey confirmation of this
-// session, or the password plus the account's second step: an authenticator
-// or recovery code, or a recovery code when the second step is a passkey
-// (stricter than requireAdminReauth, which asks such an administrator for the
-// password alone). Codes spend the administrator's reauth-code budget, so
-// they never lock the administrator out of signing in. An administrator
-// whose only second step is the emailed code, or who has none, gives the
-// password. False: a response was written.
-func (s *server) requireAdminStrongReauth(w http.ResponseWriter, r *http.Request, ap *auth.Principal, password, code, passkeyConfirmation string) bool {
-	if passkeyConfirmation != "" {
-		return s.takePasskeyConfirmation(w, ap, passkeyConfirmation)
-	}
-	if !s.requireAdminPassword(w, r, ap.User.ID, password) {
-		return false
-	}
-	st, err := auth.LoadMFAState(r.Context(), s.db, ap.User.ID)
-	if err != nil {
-		writeInternal(w, r)
-		return false
-	}
-	switch {
-	case st.TOTP:
-		return s.adminReauthCodeOK(w, r, ap.User.ID, code)
-	case st.Passkeys > 0:
-		refund, ok := s.codeBudgetNamed(w, int64Key(ap.User.ID), "reauth-code", "reauth-code-day")
-		if !ok {
-			return false
-		}
-		if err := auth.UseRecoveryCode(r.Context(), s.db, ap.User.ID, code); err != nil {
-			if errors.Is(err, auth.ErrRecoveryInvalid) {
-				writeError(w, http.StatusForbidden, "code_invalid", "That code is not right.")
-			} else {
-				writeInternal(w, r)
-			}
-			return false
-		}
-		refund()
-	}
-	return true
 }

@@ -306,11 +306,12 @@ func (s *server) handleApplyUpdate(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	var req struct {
-		Target          string `json:"target"`
-		Confirm         bool   `json:"confirm"`
-		CurrentPassword string `json:"currentPassword"`
-		Code            string `json:"code"`
-		SkipBackup      bool   `json:"skipBackup"`
+		Target              string `json:"target"`
+		Confirm             bool   `json:"confirm"`
+		CurrentPassword     string `json:"currentPassword"`
+		Code                string `json:"code"`
+		PasskeyConfirmation string `json:"passkeyConfirmation"`
+		SkipBackup          bool   `json:"skipBackup"`
 	}
 	if !readAccountBodyStrict(w, r, &req) {
 		return
@@ -362,7 +363,7 @@ func (s *server) handleApplyUpdate(w http.ResponseWriter, r *http.Request) {
 	if !bv.Fresh {
 		backupAt = time.Time{}
 	}
-	if !s.requireAdminReauth(w, r, admin.ID, req.CurrentPassword, req.Code) {
+	if !s.requireAdminReauth(w, r, admin.ID, req.CurrentPassword, req.Code, req.PasskeyConfirmation) {
 		return
 	}
 	if ok, retry := s.authLimiter("update-apply").Allow("all"); !ok {

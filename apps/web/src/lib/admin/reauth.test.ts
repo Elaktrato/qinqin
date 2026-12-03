@@ -1,14 +1,24 @@
 import { describe, expect, it } from 'vitest';
 import errors from '../../../../../docs/contracts/auth/errors.json';
-import { reauthErrorFallback, reauthBody, reauthError, reauthFocus, reauthNeedsCode, reauthReady } from './reauth';
+import { reauthErrorFallback, reauthBody, reauthCodeLabel, reauthError, reauthFocus, reauthNeedsCode, reauthReady } from './reauth';
 
 describe('reauthNeedsCode', () => {
-	it('asks for a code when the administrator has an authenticator, or after the server asked for one', () => {
-		expect(reauthNeedsCode(true, false)).toBe(true);
-		expect(reauthNeedsCode(false, false)).toBe(false);
+	it('asks for a code when the administrator has a second step other than email, or after the server asked for one', () => {
+		expect(reauthNeedsCode({ totp: true }, false)).toBe(true);
+		// #330 review accounts-1: a passkey as the second step needs a recovery code with the password
+		expect(reauthNeedsCode({ totp: false, passkeys: 1 }, false)).toBe(true);
+		expect(reauthNeedsCode({ totp: false, passkeys: 0 }, false)).toBe(false);
 		expect(reauthNeedsCode(undefined, false)).toBe(false);
 		// a stale copy of "me" (authenticator added in another tab) can still finish
-		expect(reauthNeedsCode(false, true)).toBe(true);
+		expect(reauthNeedsCode({ totp: false }, true)).toBe(true);
+	});
+});
+
+describe('reauthCodeLabel', () => {
+	it('names a recovery code when the second step is a passkey alone', () => {
+		expect(reauthCodeLabel({ totp: true, passkeys: 1 })).toBe('admin.reauth.code');
+		expect(reauthCodeLabel({ totp: false, passkeys: 2 })).toBe('admin.reauth.recoveryCode');
+		expect(reauthCodeLabel(undefined)).toBe('admin.reauth.code');
 	});
 });
 
@@ -19,6 +29,9 @@ describe('reauthReady', () => {
 		expect(reauthReady('pw', true, ' ')).toBe(false);
 		expect(reauthReady('pw', true, '123456')).toBe(true);
 	});
+	it('is ready with a passkey confirmation alone', () => {
+		expect(reauthReady('', true, '', 'conf')).toBe(true);
+	});
 });
 
 describe('reauthBody', () => {
@@ -26,6 +39,9 @@ describe('reauthBody', () => {
 		expect(reauthBody('pw', false, '123456')).toEqual({ currentPassword: 'pw' });
 		expect(reauthBody('pw', true, ' 123456 ')).toEqual({ currentPassword: 'pw', code: '123456' });
 		expect(reauthBody('pw', true, '')).toEqual({ currentPassword: 'pw' });
+	});
+	it('sends a passkey confirmation instead of the password and code', () => {
+		expect(reauthBody('pw', true, '123456', 'conf')).toEqual({ passkeyConfirmation: 'conf' });
 	});
 });
 
@@ -38,7 +54,8 @@ describe('reauthError', () => {
 		expect(reauthError('busy')).toContain('busy');
 		expect(reauthError('something_new')).toBe(reauthErrorFallback());
 		expect(reauthError(undefined, 'Could not delete the account.')).toBe('Could not delete the account.');
-		for (const code of ['wrong_password', 'password_required', 'code_invalid', 'rate_limited', 'busy']) {
+		expect(reauthError('confirmation_invalid')).toBe('The passkey confirmation has expired or was already used. Confirm again.');
+		for (const code of ['wrong_password', 'password_required', 'code_invalid', 'rate_limited', 'busy', 'confirmation_invalid']) {
 			expect(Object.keys(errors)).toContain(code);
 		}
 	});

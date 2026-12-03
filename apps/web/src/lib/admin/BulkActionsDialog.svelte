@@ -127,7 +127,7 @@
 			</fieldset>
 			<p class="hint">{t('admin.bulk.passkeys')}</p>
 			<p class="hint">{t('admin.bulk.self')}</p>
-			<ReauthFields bind:this={fields} bind:password bind:code {needsCode} passwordLabel={t('admin.bulk.confirm.ownPassword')} />
+			<ReauthFields bind:this={fields} bind:password bind:code {needsCode} offerPasskey={false} passwordLabel={t('admin.bulk.confirm.ownPassword')} />
 			<PasskeyConfirm disabled={busy || !canApply(options)} onconfirmed={(c) => apply({ passkeyConfirmation: c })} />
 		{/if}
 		{#if error}<p class="error" role="alert">{error}</p>{/if}

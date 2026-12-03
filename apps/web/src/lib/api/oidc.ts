@@ -3,6 +3,7 @@
 // server's callback (which sends the browser back with #oidc=<handoff>) →
 // complete with the binding secret the start answered.
 
+import type { Reauth } from '$lib/admin/reauth';
 import { api } from './client';
 import type { LoginBody } from './mfa';
 import type { OwnProof } from './passkeys';
@@ -119,6 +120,7 @@ export interface ProviderInput {
 	trustMfa?: boolean;
 	currentPassword?: string;
 	code?: string;
+	passkeyConfirmation?: string;
 }
 
 export function adminListProviders(): Promise<AdminProviders> {
@@ -133,6 +135,6 @@ export function adminUpdateProvider(id: number, input: ProviderInput): Promise<A
 	return api(`/api/admin/oidc/providers/${id}`, { method: 'PUT', body: input });
 }
 
-export function adminDeleteProvider(id: number, reauth: { currentPassword: string; code?: string }): Promise<void> {
+export function adminDeleteProvider(id: number, reauth: Reauth): Promise<void> {
 	return api(`/api/admin/oidc/providers/${id}`, { method: 'DELETE', body: reauth });
 }
