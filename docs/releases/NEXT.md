@@ -278,6 +278,8 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Fixed
 
+- **The limit of 20 open challenges per group holds under parallel requests** (review): the count and the insert are
+  now one statement; before, simultaneous creates could all pass the count.
 - **Accepting a friend's shared goal across a week boundary** (review server-2): when one friend's week had already
   started and the other's had not (time zones), answering with the same minutes made a new proposal instead of
   accepting it.
