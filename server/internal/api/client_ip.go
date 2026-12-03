@@ -28,9 +28,12 @@ func mustPrefixes(cidrs ...string) []netip.Prefix {
 }
 
 // ParseTrustedProxies parses a comma list of CIDRs and bare addresses
-// (a bare address is a /32 or /128). "" gives DefaultTrustedProxies;
-// "none" gives an empty, non-nil set (the header is ignored). An error
-// names the bad item.
+// (a bare address is a /32 or /128); the item "private" stands for
+// DefaultTrustedProxies. "" gives DefaultTrustedProxies; "none" gives an
+// empty, non-nil set (the header is ignored). An error names the bad item.
+// docker-compose.yml passes "none" unless the administrator sets the
+// variable (#330 review): Docker's userland proxy can make outside clients
+// arrive from the bridge gateway, a private address.
 func ParseTrustedProxies(v string) ([]netip.Prefix, error) {
 	v = strings.TrimSpace(v)
 	if v == "" {
@@ -43,6 +46,10 @@ func ParseTrustedProxies(v string) ([]netip.Prefix, error) {
 	for _, item := range strings.Split(v, ",") {
 		item = strings.TrimSpace(item)
 		if item == "" {
+			continue
+		}
+		if strings.EqualFold(item, "private") {
+			out = append(out, DefaultTrustedProxies...)
 			continue
 		}
 		if p, err := netip.ParsePrefix(item); err == nil {
@@ -112,6 +119,11 @@ func (s *server) clientIP(r *http.Request) netip.Addr {
 	}
 	cur := normAddr(peer)
 	if !s.isTrusted(cur) {
+		if len(s.trustedProxies()) == 0 && (cur.IsPrivate() || cur.IsLoopback()) && r.Header.Get("X-Forwarded-For") != "" {
+			s.untrustedOnce.Do(func() {
+				log.Printf("auth: ignoring X-Forwarded-For from a private-network peer; if a reverse proxy runs there, set QINQIN_TRUSTED_PROXIES to its address (or \"private\") so sign-in limits count per client")
+			})
+		}
 		return cur
 	}
 	var hops []string

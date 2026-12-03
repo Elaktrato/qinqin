@@ -68,3 +68,15 @@ func TestComposeAllowsTheShutdown(t *testing.T) {
 		t.Errorf("stop_grace_period %ds, want at least %ds", secs, need)
 	}
 }
+
+// #330 review (shared infra/accounts): the compose file publishes the port on
+// every interface, and Docker's userland proxy (IPv6 clients of an IPv4
+// network, loopback, rootless and desktop setups) makes such clients arrive
+// from the bridge gateway, a private address. So the stack trusts no
+// forwarded header unless the administrator names the proxy.
+func TestComposeTrustsNoProxyByDefault(t *testing.T) {
+	compose := readRepoFile(t, "docker-compose.yml")
+	if !regexp.MustCompile(`(?m)^\s+QINQIN_TRUSTED_PROXIES: \$\{QINQIN_TRUSTED_PROXIES:-none\}\s*$`).MatchString(compose) {
+		t.Error("docker-compose.yml must default QINQIN_TRUSTED_PROXIES to none")
+	}
+}

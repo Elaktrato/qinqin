@@ -114,6 +114,7 @@ type server struct {
 	readNext      readnext.Memory // POST /api/library/read-next: shared texts' tallies, one count at a time
 
 	forwardedOnce sync.Once       // logs the first honoured X-Forwarded-For
+	untrustedOnce sync.Once       // logs the first ignored one from a private peer while none is trusted
 	trusted       []netip.Prefix  // proxies whose X-Forwarded-For is believed; nil: DefaultTrustedProxies
 	extOrigins    map[string]bool // add-on origins CORS allows (cors.go); nil: DefaultExtensionOrigins
 

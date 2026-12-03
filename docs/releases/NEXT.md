@@ -4,6 +4,13 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Upgrading
 
+- **Behind a reverse proxy, set `QINQIN_TRUSTED_PROXIES`** (#330 review): `docker-compose.yml` now trusts no
+  forwarded header unless you set it, because Docker's userland proxy can make any client arrive from a private
+  address and forge `X-Forwarded-For`. Set `private` for Caddy, Traefik or nginx on the Docker network or the host
+  (and publish the port on loopback, `QINQIN_PORT=127.0.0.1:8080`, or not at all), or your proxy's address; otherwise
+  everyone behind the proxy shares one sign-in limit. The server logs a hint when it ignores a forwarded header
+  from a private address ([Trusted proxies](../wiki/Admin-proxy-and-rate-limiting.md#trusted-proxies-and-client-addresses)).
+
 - **New passwords follow a password policy** (#316): at least 12 characters with a number, an uppercase and a
   lowercase letter and a special character, not the username and, when a list is installed, not a common password. Existing passwords keep
   working; an administrator can require new ones (Settings → Admin → Security). `QINQIN_BOOTSTRAP_PASSWORD`,
