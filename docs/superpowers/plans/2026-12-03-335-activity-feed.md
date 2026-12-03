@@ -107,6 +107,7 @@ cannot name is left out.
 
 - Two or three accounts in a group on phones: switch kinds and the group on, see the preview, reach a 7-day streak
   or finish a course unit (dismiss the card), see the item in the group, react, report and block, leave the group.
+- Follow-up (orchestrator, 2026-12-03): a `challenge` kind ("a challenge met") from #334's records, now merged in.
 - The group page's feed at 360 px and in the Android WebView (no browser was run here; the e2e spec runs in CI).
 
 ## i18n: not reviewed

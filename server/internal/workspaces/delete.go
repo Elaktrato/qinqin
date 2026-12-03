@@ -74,6 +74,8 @@ func rules() []rule {
 		rule{Rule: Rule{Table: "journal_shares"}, del: func(ctx context.Context, tx *sql.Tx, _ *Deleted, userID, id int64) error {
 			return journalshare.DeleteWorkspaceTx(ctx, tx, userID, id)
 		}},
+		// The person's challenge targets in the workspace (#334): they leave those challenges.
+		byWorkspace("challenge_members"),
 		rule{Rule: Rule{Table: "library_deletions", Keep: "the sync log of deleted library rows: the delete of " +
 			"the books writes their rows here, so a device that pulls every workspace learns that the books, " +
 			"bookmarks and highlights are gone; removed with the user and on a restore"}},

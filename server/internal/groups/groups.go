@@ -423,6 +423,16 @@ func (s *Store) Delete(ctx context.Context, actorID, id int64) error {
 			return fmt.Errorf("delete group shared decks: %w", err)
 		}
 	}
+	// Its challenges (#334, migration 101) with every target, and its switch.
+	for _, q := range []string{
+		`DELETE FROM challenge_members WHERE challenge_id IN (SELECT id FROM challenges WHERE group_id = ?1)`,
+		`DELETE FROM challenges WHERE group_id = ?1`,
+		`DELETE FROM challenge_group_settings WHERE group_id = ?1`,
+	} {
+		if _, err := tx.ExecContext(ctx, q, id); err != nil {
+			return fmt.Errorf("delete group challenges: %w", err)
+		}
+	}
 	// Its storage quota (#317, migration 090).
 	if _, err := tx.ExecContext(ctx, `DELETE FROM storage_quotas WHERE scope = 'group' AND group_id = ?`, id); err != nil {
 		return fmt.Errorf("delete group storage quota: %w", err)

@@ -44,7 +44,12 @@ test('an importer rates and comments on a shared deck; its author replies', asyn
 	await expect(rinPage.getByText(msg('flashcards.shared.rating.count', { count: 1 }), { exact: false })).toBeVisible();
 	const text = `Clear and short ${tag}`;
 	await rinPage.getByRole('button', { name: msg('flashcards.shared.comments.write') }).click();
-	await rinPage.getByRole('textbox', { name: msg('flashcards.shared.comments.label') }).fill(text);
+	const box = rinPage.getByRole('textbox', { name: msg('flashcards.shared.comments.label') });
+	await box.fill(text);
+	// Close the on-screen keyboard first, as a phone user does: with the field focused the bottom bar steps aside
+	// (lib/frame/keyboard.ts), and a click's mousedown blurs the field, so the bar comes back between mousedown and
+	// mouseup over a Post button low on the screen and swallows the click (CI at 08b0c3d5).
+	await box.blur();
 	await rinPage.getByRole('button', { name: msg('flashcards.shared.comments.post') }).click();
 	await expect(rinPage.getByText(text)).toBeVisible();
 	await expectNoSidewaysScroll(rinPage, 'a shared deck with ratings and comments');
@@ -55,7 +60,9 @@ test('an importer rates and comments on a shared deck; its author replies', asyn
 	await expect(page.getByText(msg('flashcards.shared.rating.summary', { average: 4 }), { exact: false })).toBeVisible();
 	await expect(page.getByText(text)).toBeVisible();
 	await page.getByRole('button', { name: msg('flashcards.shared.comments.reply') }).click();
-	await page.getByRole('textbox', { name: msg('flashcards.shared.comments.replyLabel') }).fill('Thank you');
+	const reply = page.getByRole('textbox', { name: msg('flashcards.shared.comments.replyLabel') });
+	await reply.fill('Thank you');
+	await reply.blur(); // the keyboard closes first (see above)
 	await page.getByRole('button', { name: msg('flashcards.shared.comments.post') }).click();
 	await expect(page.getByText('Thank you')).toBeVisible();
 	await expectNoSidewaysScroll(page, 'the author view of a shared deck');

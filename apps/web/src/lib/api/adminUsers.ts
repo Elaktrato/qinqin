@@ -77,6 +77,8 @@ export interface DeletionPreview {
 	assignmentMarks?: number;
 	/** Comments on shared decks (#336). */
 	deckComments?: number;
+	/** Group challenges the account made (#334). */
+	challenges?: number;
 }
 
 export async function listUsers(): Promise<AdminUserDto[]> {

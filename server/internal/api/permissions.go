@@ -53,6 +53,15 @@ var gatedRoutes = map[string]permissions.Key{
 	"POST /api/translation/exercises":                              permissions.AIOwnKey,
 	"POST /api/translation/exercises/{id}/followups/ask":           permissions.AIOwnKey,
 
+	// Group challenges (#334): every route but the group admins' switch.
+	"GET /api/challenges":              permissions.Social,
+	"POST /api/groups/{id}/challenges": permissions.Social,
+	"GET /api/challenges/{id}":         permissions.Social,
+	"DELETE /api/challenges/{id}":      permissions.Social,
+	"PUT /api/challenges/{id}/me":      permissions.Social,
+	"DELETE /api/challenges/{id}/me":   permissions.Social,
+	"POST /api/challenges/{id}/seen":   permissions.Social,
+
 	// Friends (#236): every route; the server default is the administrator's switch.
 	"GET /api/friends":                      permissions.Social,
 	"PUT /api/friends/sharing":              permissions.Social,

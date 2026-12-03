@@ -1,0 +1,35 @@
+{
+ "version": 1,
+ "rule": "challenges/kinds",
+ "note": "The target kinds (#334, README.md \"Progress\") in display order: max is the largest amount, count marks the kinds counted inside the challenge's days (a shared total uses one). A courseUnit's amount is the unit's 1-based position in course order, set by the server. Go: server/internal/challenges/contract_test.go (the table, the longest run and the ranking); web: apps/web/src/lib/challenges/view.test.ts.",
+ "kinds": [
+  {"kind": "reviews", "max": 100000, "count": true},
+  {"kind": "readingMinutes", "max": 100000, "count": true},
+  {"kind": "lessons", "max": 100000, "count": true},
+  {"kind": "grammarPoints", "max": 100000, "count": true},
+  {"kind": "journalEntries", "max": 100000, "count": true},
+  {"kind": "streakDays", "max": 92, "count": false},
+  {"kind": "courseUnit", "max": 2000, "count": false},
+  {"kind": "level", "max": 20, "count": false}
+ ],
+ "longestRun": {
+  "note": "streakDays: the longest run of consecutive active learner days inside from..to (challenges.LongestRun).",
+  "cases": [
+   {"from": "2026-11-29", "to": "2026-12-05", "days": ["2026-11-28", "2026-11-30", "2026-12-01", "2026-12-02", "2026-12-04"], "expect": 3},
+   {"from": "2026-12-01", "to": "2026-12-01", "days": ["2026-12-01"], "expect": 1},
+   {"from": "2026-12-01", "to": "2026-12-07", "days": [], "expect": 0}
+  ]
+ },
+ "rank": {
+  "note": "The ranking ranks a person only among people with the same kind, language and target, by amount, ties sharing a rank; 0 (null in answers): no comparable other (challenges.Rank).",
+  "cases": [
+   {"rows": [
+     {"kind": "reviews", "language": "zh", "target": 500, "amount": 120},
+     {"kind": "reviews", "language": "zh", "target": 500, "amount": 300},
+     {"kind": "reviews", "language": "zh", "target": 500, "amount": 120},
+     {"kind": "reviews", "language": "ja", "target": 500, "amount": 900},
+     {"kind": "reviews", "language": "zh", "target": 200, "amount": 900}
+    ], "expect": [2, 1, 2, 0, 0]}
+  ]
+ }
+}

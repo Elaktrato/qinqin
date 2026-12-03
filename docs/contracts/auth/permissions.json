@@ -182,6 +182,18 @@
 			"owner": "self"
 		},
 		{
+			"pattern": "DELETE /api/challenges/{id}",
+			"access": "user",
+			"token": null,
+			"owner": "object"
+		},
+		{
+			"pattern": "DELETE /api/challenges/{id}/me",
+			"access": "user",
+			"token": null,
+			"owner": "object"
+		},
+		{
 			"pattern": "DELETE /api/corrections/{id}",
 			"access": "user",
 			"token": null,
@@ -802,6 +814,18 @@
 			"access": "user",
 			"token": null,
 			"owner": "shared"
+		},
+		{
+			"pattern": "GET /api/challenges",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
+			"pattern": "GET /api/challenges/{id}",
+			"access": "user",
+			"token": null,
+			"owner": "object"
 		},
 		{
 			"pattern": "GET /api/characters",
@@ -2197,6 +2221,12 @@
 			"owner": "ticket"
 		},
 		{
+			"pattern": "POST /api/challenges/{id}/seen",
+			"access": "user",
+			"token": null,
+			"owner": "object"
+		},
+		{
 			"pattern": "POST /api/csp-report",
 			"access": "public",
 			"token": null,
@@ -2334,6 +2364,12 @@
 		{
 			"pattern": "POST /api/groups/{id}/assignments",
 			"access": "group-admin",
+			"token": null,
+			"owner": "group"
+		},
+		{
+			"pattern": "POST /api/groups/{id}/challenges",
+			"access": "user",
 			"token": null,
 			"owner": "group"
 		},
@@ -2740,6 +2776,12 @@
 			"owner": "self"
 		},
 		{
+			"pattern": "PUT /api/challenges/{id}/me",
+			"access": "user",
+			"token": null,
+			"owner": "object"
+		},
+		{
 			"pattern": "PUT /api/entries/{id}",
 			"access": "user",
 			"token": {
@@ -2790,6 +2832,12 @@
 		{
 			"pattern": "PUT /api/groups/{id}/assignments/{assignmentId}/done",
 			"access": "user",
+			"token": null,
+			"owner": "group"
+		},
+		{
+			"pattern": "PUT /api/groups/{id}/challenge-settings",
+			"access": "group-admin",
 			"token": null,
 			"owner": "group"
 		},

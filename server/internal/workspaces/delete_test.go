@@ -88,6 +88,7 @@ var seedSQL = map[string][]string{
 	"journal_followups":         {`INSERT INTO journal_followups (user_id, workspace_id, source, source_id, threads, not_mistakes, updated_at) VALUES (?1, ?2, 'entry', 'e' || ?3, '[]', '[]', 't')`},
 	"translation_exercises":     {`INSERT INTO translation_exercises (user_id, workspace_id, id, prompt_key, prompt, answer, annotations, translations, created_at) VALUES (?1, ?2, 'x' || ?3, 'tatoeba:1', '{}', 'a', '[]', '[]', 't')`},
 	"translation_prompt_drafts": {`INSERT INTO translation_prompt_drafts (user_id, workspace_id, id, seq, text, language, level, created_at) VALUES (?1, ?2, 'd' || ?3, 1, 'a', 'en', 'beginner', 't')`},
+	"challenge_members":         {`INSERT INTO challenge_members (challenge_id, user_id, workspace_id, kind, amount, joined_at) VALUES (?3, ?1, ?2, 'reviews', 1, 't')`},
 	"journal_shares":            {`INSERT INTO journal_shares (user_id, workspace_id, entry_id, created_at) VALUES (?1, ?2, 'e' || ?3, 't')`},
 	"journal_photos":            {`INSERT INTO journal_photos (id, user_id, workspace_id, created_at, last_seen_at) VALUES ('ph' || ?3, ?1, ?2, 't', 't')`},
 	"search_docs":               {`INSERT INTO search_docs (user_id, workspace_id, language, source, ref, title, body, updated_at) VALUES (?1, ?2, 'zh', 'journal', 'e' || ?3, '', 'x', 't')`},
