@@ -538,12 +538,25 @@ func (s *server) handlePutFriendGoal(w http.ResponseWriter, r *http.Request) {
 	if !ok {
 		return
 	}
-	_, today, err := friends.Today(r.Context(), s.db, u.ID, s.now())
+	now := s.now()
+	_, today, err := friends.Today(r.Context(), s.db, u.ID, now)
 	if err != nil {
 		writeInternal(w, r)
 		return
 	}
-	if _, err := s.friendsStore().SetGoal(r.Context(), u.ID, id, in.Minutes, friends.Monday(today).String()); err != nil {
+	// The goal the list shows (the earlier of the two current weeks) is the
+	// one the same minutes accept, also across an ISO-week boundary.
+	_, theirToday, err := friends.Today(r.Context(), s.db, id, now)
+	if err != nil {
+		writeInternal(w, r)
+		return
+	}
+	week := friends.Monday(today)
+	shown := week
+	if theirs := friends.Monday(theirToday); theirs.Before(shown) {
+		shown = theirs
+	}
+	if _, err := s.friendsStore().SetGoal(r.Context(), u.ID, id, in.Minutes, week.String(), shown.String()); err != nil {
 		s.friendsFail(w, r, err)
 		return
 	}

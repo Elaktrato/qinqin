@@ -33,6 +33,25 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
 - A provider sign-in answers 409 `provider_account_exists` only where it could otherwise make a new account; with
   sign-up closed to it the answer is 403 `oidc_not_linked`.
 
+## Review fixes — shared decks: merge (contract 118)
+
+- **`shared-decks/merge.json`:** the deck row's `shared` member gains `flagged` (the entries whose card this copy
+  tagged `removed-by-author`; absent when empty). Only the copy that flagged a card clears the tag, and only when no
+  other live shared-deck copy still flags it (new case input `flaggedElsewhere`); importing or updating another deck
+  never clears it (review web-3). Three new cases; three cases gain `flagged`.
+- **`shared-decks/merge.json`:** the `shared` member also gains `keptOut` (the entries the importer took out that the
+  version no longer has; absent when empty), so a word the importer took out stays out when the author drops it in
+  one version and brings it back in a later one (review web-4). Three new cases; one case gains `keptOut`.
+- **Import and update:** the deck row is now the plan's last write, and a push the server applied only in part is
+  planned once more from the link the first plan started from (README "Import and update").
+
+## review server-2 — friends: accepting a shared goal across a week boundary (contract 117)
+
+- **`friends/` "The shared goal"**: `PUT /api/friends/{userId}/goal` with the same minutes accepts the waiting
+  proposal the caller's list shows (the earlier of the two people's current weeks), and the goal keeps the proposal's
+  week. Before, the proposal had to be of the caller's own ISO week, so friends in different weeks (time zones) made
+  counter-proposals instead. No answer shape changes.
+
 ## #335 — community: group activity feed (contract 116)
 
 - **New contract `activity-feed/`** with the fixture `api.json` (kinds, limits, answers, the preview rule; Go and web).

@@ -466,10 +466,14 @@ func (s *Store) GoalOf(ctx context.Context, a, b int64, week string) (*Goal, err
 	return &g, nil
 }
 
-// SetGoal proposes minutes a day for week (a Monday) to a friend, or
-// accepts the friend's waiting proposal when it has the same minutes and
-// week. ErrNotFound for someone who is not a friend.
-func (s *Store) SetGoal(ctx context.Context, userID, friendID int64, minutes int, week string) (Goal, error) {
+// SetGoal proposes minutes a day for week (the caller's current Monday)
+// to a friend, or accepts the friend's waiting proposal when it has the same
+// minutes. shown is the week the caller's list shows goals from (the
+// earlier of the two people's current weeks, as GoalOf takes it): a
+// proposal shown there is accepted with its own week, so two friends in
+// different ISO weeks (time zones) can still accept each other's goal.
+// ErrNotFound for someone who is not a friend.
+func (s *Store) SetGoal(ctx context.Context, userID, friendID int64, minutes int, week, shown string) (Goal, error) {
 	if minutes < MinGoalMinutes || minutes > MaxGoalMinutes {
 		return Goal{}, fmt.Errorf("%w: minutes must be %d to %d", ErrInput, MinGoalMinutes, MaxGoalMinutes)
 	}
@@ -478,13 +482,16 @@ func (s *Store) SetGoal(ctx context.Context, userID, friendID int64, minutes int
 	} else if !ok {
 		return Goal{}, ErrNotFound
 	}
-	cur, err := s.GoalOf(ctx, userID, friendID, week)
+	if shown > week {
+		shown = week
+	}
+	cur, err := s.GoalOf(ctx, userID, friendID, shown)
 	if err != nil {
 		return Goal{}, err
 	}
 	lo, hi := pair(userID, friendID)
 	now := s.stamp()
-	if cur != nil && cur.ProposedBy == friendID && !cur.Accepted && cur.Minutes == minutes && cur.Week == week {
+	if cur != nil && cur.ProposedBy == friendID && !cur.Accepted && cur.Minutes == minutes {
 		if _, err := s.DB.ExecContext(ctx, `UPDATE friend_goals SET accepted_at = ? WHERE user_id = ? AND target_id = ?`, now, lo, hi); err != nil {
 			return Goal{}, fmt.Errorf("friends: accept goal: %w", err)
 		}

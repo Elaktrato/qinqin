@@ -49,22 +49,35 @@ The server **resolves** each word against its dictionaries in the deck's languag
 resolves to nothing. The client copies the deck with the add-to-deck plan (`decks/add-to-deck.json`) into the deck
 `d-shr-<sourceId>` (named as the shared deck; a character entry is added as one) and pushes the rows through
 `POST /api/sync/push`. The deck row carries the member `shared: {sourceId, version, entryIds}` (kept in the row's
-`extra` by every client and server): the entries of the last import.
+`extra` by every client and server): the entries of the last import, `keptOut` the entries the importer took out
+that the last version no longer had, and `flagged` the entries whose card this copy tagged (both absent when empty).
 
 Per resolved entry `e` (repeated entries once), with `previous` the deck row's `shared` when its `sourceId` is the
 deck's (else none) and "in the deck" meaning a live vocab card of `e` lists the copy's deck:
 
-- `e` in `previous.entryIds` and not in the deck → **kept out** (the importer took it out; never added again);
+- `e` in `previous.entryIds`, `previous.keptOut` or `previous.flagged` and not in the deck → **kept out** (the
+  importer took it out; never added again, even after the author dropped it in one version and brought it back);
 - in the deck → **already**; otherwise → **added** (created or joined, `add-to-deck.json`).
 - A word without an entry is **skipped** and listed (written form and reading).
 - An entry of `previous.entryIds` that the new version no longer has and whose vocab card is in the deck is
   **flagged**: its vocab card gets the tag `removed-by-author` (`study/card-browser.json` tags); it is never deleted.
-  A flagged entry back in a later version loses the tag (**unflagged**). Nothing else of a card is rewritten.
-- The new `shared` is `{sourceId, version, entryIds: every resolved entry of this version}`.
+  A card that already has the tag (another shared deck flagged it) gets no second write, but this copy records the
+  entry as flagged too. Nothing else of a card is rewritten.
+- The tag is per card and one card can be in several shared decks, so only the copy that flagged an entry clears
+  it: an entry of `previous.flagged` back in a later version loses the tag (**unflagged**) unless the `shared.flagged`
+  of another live `d-shr-` deck row still lists it (`flaggedElsewhere`). Importing or updating any other deck never
+  touches the tag.
+- The new `shared` is `{sourceId, version, entryIds: every resolved entry of this version, keptOut, flagged}`:
+  `keptOut` the entries of `previous.entryIds` and `previous.keptOut` that this version does not have and that are
+  not in the deck; `flagged` is `previous.flagged` without the entries back in this version, plus the entries flagged
+  now.
 - The deck settings row gets the deck's `cardTypes` only when no live settings row of the copy exists.
 
 The client shows the counts (added, already, kept out, flagged, skipped) before an update is applied; **Keep my
-copy** writes nothing.
+copy** writes nothing. **Update** plans again from the rows at that moment. The deck row (with the new `shared`) is
+the last write, so a push that stops early leaves the link at the version before. When the server skips a row of
+the push (it holds a newer one), the client plans once more against the refreshed rows with the `previous` the
+first plan started from (the deck row may have landed), so a word that never arrived is added, not kept out.
 
 ## Who sees a deck
 

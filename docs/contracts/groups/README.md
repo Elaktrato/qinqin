@@ -76,7 +76,8 @@ membership-scoped: a server administrator who is not in the group gets 404 there
 ## Delete rules
 
 - **A group deleted** (server administrator; typed name and re-authentication): its memberships and invites go in
-  the same transaction.
+  the same transaction, and with them the group's library shares (a book shared with no other group loses its
+  reports and hidden marks) and the journal share targets naming the group (the shares keep their other targets).
 - **A member's account deleted:** their memberships and requests go, and the invites they made. A group whose last
   group admin goes stays without one; `adminCount` 0 shows it to the server administrator.
 - **The deletion preview** counts `groups`: the memberships and requests that end.

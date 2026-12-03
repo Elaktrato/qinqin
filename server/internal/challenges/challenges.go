@@ -183,17 +183,19 @@ func (s *Store) Create(ctx context.Context, userID, groupID int64, in New, today
 		}
 		kind, amount = in.Total.Kind, in.Total.Amount
 	}
-	var open int
-	if err := s.DB.QueryRowContext(ctx, `SELECT COUNT(*) FROM challenges WHERE group_id = ? AND end_date >= ?`, groupID, today.String()).Scan(&open); err != nil {
-		return 0, fmt.Errorf("challenges: count: %w", err)
-	}
-	if open >= MaxOpen {
-		return 0, ErrTooMany
-	}
+	// The limit check and the insert are one statement, so parallel creates
+	// cannot all pass the count (SQLite runs a write statement alone).
 	res, err := s.DB.ExecContext(ctx, `INSERT INTO challenges (group_id, user_id, name, start_date, end_date, total_kind, total_amount, ranking, created_at)
-		VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`, groupID, userID, name, start.String(), end.String(), kind, amount, in.Ranking, s.stamp())
+		SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?
+		WHERE (SELECT COUNT(*) FROM challenges WHERE group_id = ? AND end_date >= ?) < ?`,
+		groupID, userID, name, start.String(), end.String(), kind, amount, in.Ranking, s.stamp(), groupID, today.String(), MaxOpen)
 	if err != nil {
 		return 0, fmt.Errorf("challenges: create: %w", err)
+	}
+	if n, err := res.RowsAffected(); err != nil {
+		return 0, fmt.Errorf("challenges: create: %w", err)
+	} else if n == 0 {
+		return 0, ErrTooMany
 	}
 	return res.LastInsertId()
 }
