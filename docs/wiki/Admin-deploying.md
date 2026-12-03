@@ -101,7 +101,7 @@ Portainer needs no special file: `docker-compose.yml` is plain compose. It uses 
 4. **First sign-in.** Containers, `qinqin`, Logs: the line `bootstrap: initial password (shown once, never again): ...` holds the password of the administrator `admin` (or of `QINQIN_BOOTSTRAP_ADMIN`; with `QINQIN_BOOTSTRAP_PASSWORD` set, that password, which is not logged). Sign in and choose a new password. The first start has already installed the bundled packs before it opened the port ([the auto-seed](#the-auto-seed-on-the-first-start)); the demo packs are not installed, `qinqin seed` adds them and local packs.
 
    **Or create the admin yourself.** Set `QINQIN_BOOTSTRAP_ADMIN=off` before the first start, then Containers, `qinqin`, Console, command `/bin/sh`, Connect, and run `qinqin adduser --username <name> --admin` (with `--admin`, or the account is an ordinary user). `adduser` asks for the password and needs a terminal; Portainer's console provides one (the typed password is echoed). Until then registration stays closed.
-5. Put a reverse proxy with HTTPS in front ([Reverse proxy, rate limiting and trusted proxies](Admin-proxy-and-rate-limiting)), then run the checklist below.
+5. Put a reverse proxy with HTTPS in front ([Reverse proxy, rate limiting and trusted proxies](Admin-proxy-and-rate-limiting)), then run the checklist below. Before opening the server to the internet, go through [Hardening a server](Admin-hardening).
 
 ## Data directory
 
@@ -136,4 +136,4 @@ The bundled packs themselves stay in the image (`/opt/qinqin/packs`, `/opt/qinqi
 
 ## Next
 
-[Upgrading](Admin-upgrading), [Backup, recovery and the command line](Admin-backup-and-recovery), [Troubleshooting](Troubleshooting).
+[Hardening a server](Admin-hardening), [Upgrading](Admin-upgrading), [Backup, recovery and the command line](Admin-backup-and-recovery), [Troubleshooting](Troubleshooting).

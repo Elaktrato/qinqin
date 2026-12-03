@@ -285,6 +285,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Security
 
+- **Security policy, threat model and hardening guide** (#330): `SECURITY.md` says how to report a vulnerability
+  privately (GitHub's **Report a vulnerability**), which versions get fixes (the latest release line) and what to
+  expect; `docs/security/threat-model.md` names the assets, actors, trust boundaries and existing controls; the wiki
+  page [Hardening a server](../wiki/Admin-hardening.md) is a checklist for self-hosters.
 - **A content security policy** (#326, contract 99): the web app runs only its own scripts and styles, talks only to
   its own server, cannot be framed and uses Trusted Types; the API's answers allow nothing. Every response also
   carries `nosniff`, `no-referrer`, COOP and CORP `same-origin` and a narrow `Permissions-Policy`, and
