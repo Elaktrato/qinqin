@@ -13,6 +13,7 @@ import (
 	_ "qinqin/internal/journalshare"
 	_ "qinqin/internal/libraryshare"
 	"qinqin/internal/safety"
+	_ "qinqin/internal/shareddecks"
 	_ "qinqin/internal/sharednotes"
 )
 

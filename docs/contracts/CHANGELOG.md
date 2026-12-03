@@ -5,6 +5,12 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## Fix wave — safety report kinds (contract 119)
+
+- `safety/rules.json` `kinds` now lists every kind a report may name on this server: `deck` (#142) and `deckComment`
+  (#336) were registered but missing. No behaviour changed; a client that offers a report for a kind should read the
+  list again.
+
 ## #335 — community: group activity feed (contract 116)
 
 - **New contract `activity-feed/`** with the fixture `api.json` (kinds, limits, answers, the preview rule; Go and web).

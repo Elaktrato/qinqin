@@ -53,12 +53,14 @@ Content a moderator hid is left out for everyone but its owner (shown as hidden)
 (`safety.NotHiddenSQL(kind, idColumn)` or `safety.IsHidden`). Deleting content calls `safety.ForgetContent` in the
 same transaction. A reportable kind registers itself (`safety.RegisterKind`, a name from `reservedKinds`, with a
 `Lookup` that gives the owner, the group and whether the viewer sees the item). A social action spends its daily
-budget with `socialBudget(w, userID, action)`. Every sharing dialog says exactly who will see what.
+budget with `socialBudget(w, userID, action)`. `rules.json` `kinds` is checked against the server with every feature
+linked in (`internal/api` `TestSafetyRulesFixtureKinds`); the safety package's own tests register a test-only kind
+(`RegisterTestKind`), never a feature's name. Every sharing dialog says exactly who will see what.
 
 ## Reports
 
 - `POST /api/safety/reports` `{target: {kind, id}, reason, note?, groupId?}`. `kind` is `user` (the id is the
-  account's) or a registered content kind (`rules.json` `kinds`: `journalShare` and `journalComment` since #59, `book` since #322, `note` since #332); `reason` one of `rules.json` `reasons`; `note` up to 1,000 characters of
+  account's) or a registered content kind (`rules.json` `kinds`: `journalShare` and `journalComment` since #59, `book` since #322, `note` since #332, `correction` since #333, `deck` since #142, `deckComment` since #336); `reason` one of `rules.json` `reasons`; `note` up to 1,000 characters of
   plain text (line breaks allowed, no other control characters).
 - The answer is **202 `{}` whether or not the report was stored**: a report never confirms that an id exists. It is
   stored only for a person the reporter can see (as for blocking) or content the kind says the reporter sees, never

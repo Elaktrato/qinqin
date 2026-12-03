@@ -9,6 +9,7 @@ import (
 	"testing"
 
 	"qinqin/internal/api"
+	"qinqin/internal/safety"
 )
 
 // docs/contracts/safety/safety.json against a real server (#329): each
@@ -104,5 +105,18 @@ func TestSafetyRulesFixtureBudgets(t *testing.T) {
 	sort.Strings(want)
 	if got := api.SocialThrottles(); !slices.Equal(got, want) {
 		t.Errorf("throttles %v, rules.json %v", got, want)
+	}
+}
+
+// rules.json "kinds" are the target kinds the server, with every feature
+// linked in, accepts in a report: user and each registered content kind.
+func TestSafetyRulesFixtureKinds(t *testing.T) {
+	f := readSafetyFixture(t, "rules.json")
+	want := []string{}
+	for _, k := range f["kinds"].([]any) {
+		want = append(want, k.(string))
+	}
+	if got := safety.Kinds(); !slices.Equal(got, want) {
+		t.Errorf("the server's report kinds %v, rules.json %v", got, want)
 	}
 }
