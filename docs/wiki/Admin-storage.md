@@ -63,7 +63,8 @@ and profile pictures, in total or per kind, in megabytes (empty: not set, 0: no 
 quota per **group** or one for a single **person**. For each limit, a person's own quota applies first, then the most
 generous quota among their groups, then the server default.
 
-An upload that would go over a limit is refused with "This upload doesn't fit your storage quota". Nothing is ever
+An upload that would go over a limit is refused with "This upload doesn't fit your storage quota", and so is a book
+imported from Aozora or Gutenberg. Nothing is ever
 deleted because of a quota, also not when you lower one below what someone already stores. People see their own usage,
 their limits and a notice when they are close to a limit in Settings → Account → Storage. Every quota change is in
 the audit log. Pack, dictionary and backup uploads are not limited.

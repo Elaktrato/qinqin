@@ -304,6 +304,9 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 - **Shared decks and the contact rule** (#330 review authz-2): the shared-deck list and a deck's comments now leave
   out people the contact rule keeps apart (for example two members of a class with direct contact switched off),
   not only blocked people; opening such a deck already answered "not found".
+- **Catalogue imports and storage quotas** (#330 review uploads-1): a book imported from Aozora or Gutenberg now
+  counts towards the books quota like an uploaded one; over the quota the import is refused before anything is
+  downloaded.
 
 ## Security
 

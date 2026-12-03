@@ -113,7 +113,10 @@ user's **active** groups that set it (`0` beats any number); else the server def
 
 **At upload time** (#324's intake): an epub upload or text import (`books`), a journal photo (`journalPhotos`) or a
 profile picture (`avatars`, replacing the current one, which is not counted) is checked after the file is read into
-memory and before anything is stored. `used + size > limit` for the category or the total answers **413
+memory and before anything is stored. A book imported from a catalogue source (`POST
+/api/library/sources/{source}/import`, `books`, #330 review uploads-1) is checked twice: before the download (a user
+already at the limit is refused without a request to the source) and with the size of the fetched chapters before
+it is stored. `used + size > limit` for the category or the total answers **413
 `quota_exceeded`** with `category` (a key), `usedBytes` and `limitBytes`. Pack, dictionary and backup uploads and theme
 imports are not checked. A quota never deletes anything; lowering one below a user's usage only refuses new uploads.
 

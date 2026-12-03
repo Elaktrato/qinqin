@@ -5,6 +5,11 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #330 review — storage: catalogue imports count towards the books quota (contract 122)
+
+- **Quotas** (`storage/README.md`): `POST /api/library/sources/{source}/import` answers 413 `quota_exceeded` like a
+  text import when the book does not fit the books quota or the total (before: never checked).
+
 ## #330 review — safety: a hide belongs to its scope (contract 121)
 
 - **Moderation** (`safety/README.md`): a report answers `hiddenHere` next to `hidden`: whether this queue may lift the
