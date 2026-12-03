@@ -308,7 +308,7 @@
 	.replies {
 		margin-top: var(--space-2);
 		padding-inline-start: var(--space-3);
-		border-inline-start: 2px solid color-mix(in srgb, currentColor 25%, transparent);
+		border-inline-start: 1px solid color-mix(in srgb, currentColor 35%, transparent);
 	}
 
 	.comments li {
