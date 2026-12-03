@@ -230,6 +230,12 @@
 			"owner": "group"
 		},
 		{
+			"pattern": "DELETE /api/groups/{id}/assignments/{assignmentId}",
+			"access": "group-admin",
+			"token": null,
+			"owner": "group"
+		},
+		{
 			"pattern": "DELETE /api/groups/{id}/dictionaries/{dictId}",
 			"access": "group-admin",
 			"token": null,
@@ -722,6 +728,12 @@
 			"owner": "server"
 		},
 		{
+			"pattern": "GET /api/assignments",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
 			"pattern": "GET /api/audio-packs",
 			"access": "public",
 			"token": {
@@ -997,6 +1009,18 @@
 		},
 		{
 			"pattern": "GET /api/groups/{id}/announcements",
+			"access": "group-admin",
+			"token": null,
+			"owner": "group"
+		},
+		{
+			"pattern": "GET /api/groups/{id}/assignments",
+			"access": "user",
+			"token": null,
+			"owner": "group"
+		},
+		{
+			"pattern": "GET /api/groups/{id}/assignments/progress",
 			"access": "group-admin",
 			"token": null,
 			"owner": "group"
@@ -1644,6 +1668,12 @@
 			"owner": "group"
 		},
 		{
+			"pattern": "PATCH /api/groups/{id}/assignments/{assignmentId}",
+			"access": "group-admin",
+			"token": null,
+			"owner": "group"
+		},
+		{
 			"pattern": "POST /api/account/avatar",
 			"access": "user",
 			"token": null,
@@ -2284,6 +2314,12 @@
 			"owner": "group"
 		},
 		{
+			"pattern": "POST /api/groups/{id}/assignments",
+			"access": "group-admin",
+			"token": null,
+			"owner": "group"
+		},
+		{
 			"pattern": "POST /api/groups/{id}/corrections/{correctionId}/decision",
 			"access": "group-admin",
 			"token": null,
@@ -2720,6 +2756,12 @@
 			"access": "user",
 			"token": null,
 			"owner": "self"
+		},
+		{
+			"pattern": "PUT /api/groups/{id}/assignments/{assignmentId}/done",
+			"access": "user",
+			"token": null,
+			"owner": "group"
 		},
 		{
 			"pattern": "PUT /api/groups/{id}/defaults",

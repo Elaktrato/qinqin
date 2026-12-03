@@ -5,6 +5,16 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #187 — classes: teacher and class mode (contract 114)
+
+- **New contract `classes/`** with the fixture `rules.json` (assignment shape, links, the Assigned to me order, answer
+  keys; Go and web). A class is a group; its group admins assign decks, texts, grammar lessons and course units with
+  an optional note and due date. **New routes** `GET|POST /api/groups/{id}/assignments`,
+  `PATCH|DELETE /api/groups/{id}/assignments/{assignmentId}`, `PUT /api/groups/{id}/assignments/{assignmentId}/done`,
+  `GET /api/groups/{id}/assignments/progress`, `GET /api/assignments`.
+- **New errors** `assignment_exists` (409), `too_many_assignments` and `assignment_target_unknown` (422). **Deletion
+  preview:** new count `assignmentMarks`.
+
 ## #336 — ratings and comments on shared decks (contract 113)
 
 - **New fixture `shared-decks/ratings.json`** (Go and web): the stars, the comment limit, the listing's sorts and

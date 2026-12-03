@@ -25,6 +25,7 @@
 - [Friends](Friends)
 - [Journal sharing](Journal-sharing)
 - [Shared library](Shared-library)
+- [Classes and assignments](Classes)
 - [Shared mnemonics](Shared-mnemonics)
 - [Dictionary corrections](Dictionary-corrections)
 - [Settings tour](Settings-tour)

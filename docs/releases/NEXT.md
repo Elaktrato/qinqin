@@ -112,6 +112,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   `removed-by-author`, nothing is deleted; words no dictionary here has are skipped and listed. Decks also download
   as a file that another qinqin server can import. Publishing is the new group permission **Share decks**; an
   administrator can require approval (off by default). Blocks and reports apply. Migration 098.
+- **Classes and assignments** (#187, contract 114): a class is a group and its group admins are the teachers. They
+  assign shared decks, texts shared with the group, grammar lessons and course units, with an optional note and due
+  date, and see only whether each student is done (never scores, answers or study history). Students find them on
+  the group page and under **Assigned to me** (account menu); grammar lessons and course units count as done by
+  themselves, decks and texts are marked done. Migration 100.
 - **Ratings and comments on shared decks** (#336, contract 113): after importing a shared deck you can rate it (1 to
   5 stars, one rating each) and comment on it; its author replies. Decks show their average, number of ratings and
   importers, and the list sorts by newest, best rated or most imported. Report and block apply; moderators can hide a
