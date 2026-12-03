@@ -5,6 +5,13 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## review server-2 — friends: accepting a shared goal across a week boundary (contract 117)
+
+- **`friends/` "The shared goal"**: `PUT /api/friends/{userId}/goal` with the same minutes accepts the waiting
+  proposal the caller's list shows (the earlier of the two people's current weeks), and the goal keeps the proposal's
+  week. Before, the proposal had to be of the caller's own ISO week, so friends in different weeks (time zones) made
+  counter-proposals instead. No answer shape changes.
+
 ## #335 — community: group activity feed (contract 116)
 
 - **New contract `activity-feed/`** with the fixture `api.json` (kinds, limits, answers, the preview rule; Go and web).

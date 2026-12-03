@@ -278,6 +278,9 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Fixed
 
+- **Accepting a friend's shared goal across a week boundary** (review server-2): when one friend's week had already
+  started and the other's had not (time zones), answering with the same minutes made a new proposal instead of
+  accepting it.
 - **Restoring a personal backup keeps what you share** (review server-1): journal shares (with other people's comments
   and corrections), challenge targets, published decks, reminder facts and reactions to milestones now follow the
   restored workspace's new id. Before, the next visit to the shared journal deleted the shares, you dropped out of

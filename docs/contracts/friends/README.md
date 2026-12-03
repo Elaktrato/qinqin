@@ -60,7 +60,9 @@ another's 404). No push or e-mail yet.
 ## The shared goal
 
 `PUT /api/friends/{userId}/goal {minutes}` (5–240): proposes "both study `minutes` a day this week" for the caller's
-current ISO week, or **accepts** the friend's waiting proposal when the minutes are the same. Other minutes replace
+current ISO week, or **accepts** the friend's waiting proposal when the minutes are the same. The proposal accepted is
+the one the caller's list shows (its week is not before the earlier of the two people's current weeks), and it keeps its
+own week, so two friends in different ISO weeks (time zones) can accept each other's goal. Other minutes replace
 it as the caller's proposal. One goal per pair; `DELETE` ends it. In `GET /api/friends` each friend's `goal` is
 `{minutes, week, proposedByMe, accepted, me, friend}`; once accepted, `me` and `friend` give `{days}`: the learner
 days of that week (each in their own zone) with at least `minutes` of flashcards study time. A goal of an earlier week
