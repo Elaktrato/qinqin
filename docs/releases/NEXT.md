@@ -278,6 +278,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Fixed
 
+- **Groups: accepting an invitation could answer "internal error"** when the person's other requests wrote at the
+  same moment (seen once in CI). Every group change now takes the database's write lock first, so it waits for the
+  other write instead of failing.
+- **Safety contract** (contract 119): `docs/contracts/safety/rules.json` lists `deck` and `deckComment` among the
+  kinds a report may name, as the server has accepted since #142 and #336.
 - **The Docker image carries the Go dependency licence texts**: `/usr/share/licenses/qinqin-go/` holds the
   `LICENSE`, `NOTICE` and `COPYING` files of every Go module compiled into the server and the Go standard library's
   licence (`LICENSING.md`, "Dependencies"); the image build collects them with `go-licenses` and fails when one is
