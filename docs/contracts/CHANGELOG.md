@@ -5,6 +5,12 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #330 review — yomitan, storage: dictionaries and epubs count what they store (contract 123)
+
+- **Quota** (`yomitan/README.md`): a personal or group dictionary counts (and is checked as) the sum of its zip
+  entries' sizes, not the file's size, and may unpack to at most 256 MiB (413 `too_large`).
+- **Quotas** (`storage/README.md`): an epub upload counts the larger of the file and the chapters it stores.
+
 ## #330 review — storage: catalogue imports count towards the books quota (contract 122)
 
 - **Quotas** (`storage/README.md`): `POST /api/library/sources/{source}/import` answers 413 `quota_exceeded` like a

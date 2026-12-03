@@ -95,8 +95,8 @@ A Yomitan dictionary can also be added **for yourself** (Settings → Data → M
 you, or by the group's members: in lookups, search and on entry pages, where its meanings carry a "Personal
 dictionary" or "Group dictionary" label. Nobody else sees it — administrators included, who see only its name, owner
 and size under Settings → Admin → Storage. It is never reviewed for redistribution (it is never redistributed), never
-in a data package (offline lookups do not have it yet), and its file size counts towards the storage of whoever
-added it. Removing it, deleting the account or deleting the group removes it with everything it added. Only plain
+in a data package (offline lookups do not have it yet), and what it unpacks to (at most 256 MiB) counts towards the storage of
+whoever added it. Removing it, deleting the account or deleting the group removes it with everything it added. Only plain
 Yomitan zips can be added this way; other dictionary formats are installed for everyone by an administrator.
 
 ## A frequency pack, for example

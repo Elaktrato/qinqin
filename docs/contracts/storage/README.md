@@ -116,9 +116,11 @@ profile picture (`avatars`, replacing the current one, which is not counted) is 
 memory and before anything is stored. A book imported from a catalogue source (`POST
 /api/library/sources/{source}/import`, `books`, #330 review uploads-1) is checked twice: before the download (a user
 already at the limit is refused without a request to the source) and with the size of the fetched chapters before
-it is stored. `used + size > limit` for the category or the total answers **413
-`quota_exceeded`** with `category` (a key), `usedBytes` and `limitBytes`. Pack, dictionary and backup uploads and theme
-imports are not checked. A quota never deletes anything; lowering one below a user's usage only refuses new uploads.
+it is stored. An epub counts the larger of the file and the chapters it stores (#330 review uploads-3: a chapter can
+be up to 200 times its compressed size). `used + size > limit` for the category or the total answers **413
+`quota_exceeded`** with `category` (a key), `usedBytes` and `limitBytes`. A personal or group dictionary counts
+towards the total by what it unpacks to (`yomitan/README.md`). The administrators' pack and dictionary uploads,
+backup uploads and theme imports are not checked. A quota never deletes anything; lowering one below a user's usage only refuses new uploads.
 
 `GET /api/account/storage` answers the caller's own files by category (measured now), the limits that apply, and
 `near` (at least `nearShare` of a limit) and `full` (at or over a limit). Settings → Account → Storage shows it.

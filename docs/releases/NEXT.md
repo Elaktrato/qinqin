@@ -307,6 +307,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 - **Catalogue imports and storage quotas** (#330 review uploads-1): a book imported from Aozora or Gutenberg now
   counts towards the books quota like an uploaded one; over the quota the import is refused before anything is
   downloaded.
+- **Personal and group dictionaries and storage quotas** (#330 review uploads-3): such a dictionary now counts what
+  it unpacks to, not the size of its zip (a small zip could fill the database far past the quota), and may unpack to
+  at most 256 MiB. Dictionaries added before the upgrade keep the size they were counted with. An epub counts the
+  chapters it stores when they are larger than the file.
 
 ## Security
 

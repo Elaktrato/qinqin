@@ -3,6 +3,7 @@ package api
 import (
 	"archive/zip"
 	"errors"
+	"fmt"
 	"log"
 	"net/http"
 	"os"
@@ -92,6 +93,10 @@ func (s *server) handleDeleteGroupDictionary(w http.ResponseWriter, r *http.Requ
 	s.deleteScoped(w, r, r.PathValue("dictId"), pack.PurgeGroup, gid)
 }
 
+// maxScopedUnpacked is what a personal or group Yomitan dictionary may
+// unpack to (#330 review uploads-3).
+const maxScopedUnpacked = 256 << 20
+
 // importScoped receives a plain Yomitan zip (multipart "pack", field
 // "language" first), checks the installer's quota and imports it into sc.
 func (s *server) importScoped(w http.ResponseWriter, r *http.Request, sc pack.InstallScope) {
@@ -116,8 +121,33 @@ func (s *server) importScoped(w http.ResponseWriter, r *http.Request, sc pack.In
 		writeUploadError(w, r, err)
 		return
 	}
-	// The quota (#317): the file's size counts towards the installer's total.
-	if err := storage.CheckQuota(r.Context(), s.db, s.dataDir, sc.InstalledBy, storage.QuotaTotal, max(up.Size, 1), false); err != nil {
+	zr, err := zip.OpenReader(zipPath)
+	plain := err == nil && yomitan.IsPlainZip(&zr.Reader)
+	var unpacked uint64
+	if err == nil {
+		for _, f := range zr.File {
+			unpacked += f.UncompressedSize64
+		}
+		zr.Close()
+	}
+	if !plain {
+		writeError(w, http.StatusBadRequest, "pack_invalid", "Only a Yomitan dictionary (its .zip as downloaded) can be added here.")
+		return
+	}
+	// A personal or group dictionary unpacks to at most maxScopedUnpacked
+	// (#330 review uploads-3; an administrator's has the archive rules'
+	// 2 GiB). The zip's entries state their sizes, and reading an entry
+	// past its stated size fails, so the sum bounds what the import reads.
+	if unpacked > maxScopedUnpacked {
+		writeError(w, http.StatusRequestEntityTooLarge, "too_large",
+			fmt.Sprintf("This dictionary unpacks to more than %d MiB; a personal or group dictionary may unpack to at most that.", maxScopedUnpacked>>20))
+		return
+	}
+	// The quota (#317): what the dictionary unpacks to counts towards the
+	// installer's total (#330 review uploads-3: before, the zip's size,
+	// while the import grew the database by up to 200 times that).
+	counted := max(up.Size, int64(unpacked))
+	if err := storage.CheckQuota(r.Context(), s.db, s.dataDir, sc.InstalledBy, storage.QuotaTotal, max(counted, 1), false); err != nil {
 		var over *storage.QuotaExceeded
 		if errors.As(err, &over) {
 			writeError(w, http.StatusRequestEntityTooLarge, "quota_exceeded", "This upload does not fit your storage quota.",
@@ -125,15 +155,6 @@ func (s *server) importScoped(w http.ResponseWriter, r *http.Request, sc pack.In
 			return
 		}
 		writeInternal(w, r)
-		return
-	}
-	zr, err := zip.OpenReader(zipPath)
-	plain := err == nil && yomitan.IsPlainZip(&zr.Reader)
-	if err == nil {
-		zr.Close()
-	}
-	if !plain {
-		writeError(w, http.StatusBadRequest, "pack_invalid", "Only a Yomitan dictionary (its .zip as downloaded) can be added here.")
 		return
 	}
 	if err := stageYomitan(stage, zipPath, strings.TrimSpace(up.Fields["language"])); err != nil {
@@ -153,7 +174,7 @@ func (s *server) importScoped(w http.ResponseWriter, r *http.Request, sc pack.In
 		writeError(w, http.StatusBadRequest, "pack_invalid", "Invalid pack.")
 		return
 	}
-	sc.Bytes = up.Size
+	sc.Bytes = counted
 	pk.Manifest.ID = pack.ScopedID(sc, pk.Manifest.ID)
 	ctx := pack.WithInstallScope(r.Context(), sc)
 	s.packMu.Lock()
