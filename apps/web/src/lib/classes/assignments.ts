@@ -33,8 +33,8 @@ export function validDueDate(value: string): boolean {
 	const m = DATE.exec(value);
 	if (!m) return false;
 	const [y, mo, d] = [Number(m[1]), Number(m[2]), Number(m[3])];
-	const day = new Date(Date.UTC(y, mo - 1, d));
-	return day.getUTCFullYear() === y && day.getUTCMonth() === mo - 1 && day.getUTCDate() === d;
+	const day = new Date(y, mo - 1, d, 12);
+	return day.getFullYear() === y && day.getMonth() === mo - 1 && day.getDate() === d;
 }
 
 /** assignmentHref: where a student opens the assignment. */
