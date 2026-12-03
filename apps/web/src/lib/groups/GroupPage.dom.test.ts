@@ -32,6 +32,13 @@ vi.mock('$lib/api/classes', () => ({
 }));
 
 vi.mock('$lib/classes/targets', () => ({ loadTargets: vi.fn(async () => []) }));
+vi.mock('$lib/api/activityFeed', () => ({
+	groupFeed: vi.fn(async () => []),
+	feedPreview: vi.fn(async () => []),
+	loadFeedSharing: vi.fn(async () => ({ kinds: { streak: false, unit: false, section: false, level: false, deck: false }, groups: [] })),
+	saveFeedSharing: vi.fn(),
+	reactToItem: vi.fn()
+}));
 
 import * as api from '$lib/api/groups';
 import { ApiError } from '$lib/api/client';
