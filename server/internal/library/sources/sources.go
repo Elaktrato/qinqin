@@ -11,6 +11,7 @@ import (
 	"io"
 	"net"
 	"net/http"
+	"net/netip"
 	"net/url"
 	"os"
 	"path/filepath"
@@ -19,6 +20,7 @@ import (
 	"time"
 
 	"qinqin/internal/library"
+	"qinqin/internal/netguard"
 )
 
 // Result is one search hit. Reading is the title's reading (hiragana
@@ -133,19 +135,7 @@ func NewHTTPClient(cacheDir, userAgent string) *HTTPClient {
 		Timeout: dialTimeout,
 		// Control sees the resolved address, so it also stops hostnames
 		// that resolve (or rebind) to a non-public IP.
-		Control: func(network, address string, _ syscall.RawConn) error {
-			if s.AllowPrivate {
-				return nil
-			}
-			host, _, err := net.SplitHostPort(address)
-			if err != nil {
-				return ErrBlocked
-			}
-			if ip := net.ParseIP(host); ip == nil || !isPublic(ip) {
-				return ErrBlocked
-			}
-			return nil
-		},
+		Control: s.control,
 	}
 	// No Proxy on purpose (not http.ProxyFromEnvironment): the dialer Control hook
 	// must see the real target IP, and a proxy would bypass the SSRF guard.
@@ -159,9 +149,21 @@ func NewHTTPClient(cacheDir, userAgent string) *HTTPClient {
 	return s.view(nil)
 }
 
-func isPublic(ip net.IP) bool {
-	return !(ip.IsLoopback() || ip.IsPrivate() || ip.IsLinkLocalUnicast() || ip.IsLinkLocalMulticast() ||
-		ip.IsInterfaceLocalMulticast() || ip.IsMulticast() || ip.IsUnspecified())
+// control is the dialer's Control hook: it sees the resolved address, so it
+// also stops hostnames that resolve (or rebind) to a non-public IP. The
+// address policy is netguard's, the one every outbound client uses (#330
+// review infra-2): cloud metadata, CGNAT, NAT64/6to4/Teredo forms of
+// loopback and link-local and the reserved ranges are refused, and
+// AllowPrivate admits loopback and private networks, never those.
+func (s *shared) control(_, address string, _ syscall.RawConn) error {
+	ap, err := netip.ParseAddrPort(address)
+	if err != nil {
+		return ErrBlocked
+	}
+	if !netguard.AllowedAddr(ap.Addr(), netguard.GuardPolicy{AllowPrivate: s.AllowPrivate}) {
+		return ErrBlocked
+	}
+	return nil
 }
 
 func (s *shared) view(check func(*url.URL) error) *HTTPClient {

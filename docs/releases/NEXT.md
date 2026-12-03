@@ -287,6 +287,9 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   reading it, refuses anything but a plain file and replaces `status.json` instead of writing through it. Before, a
   compromised container could make it drop a file into any host directory or overwrite a host file. Reinstall
   `qinqin-update.sh` from this release.
+- **Catalogue imports** (#330 review infra-2): the Aozora and Gutenberg client now refuses the same addresses as every
+  other outbound request (cloud metadata, carrier-grade NAT, NAT64 and 6to4 forms of loopback and link-local), not
+  only private and loopback ones.
 
 ## Security
 
