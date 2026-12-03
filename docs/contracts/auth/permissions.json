@@ -350,6 +350,18 @@
 			"owner": "object"
 		},
 		{
+			"pattern": "DELETE /api/shared-decks/{id}/comments/{commentId}",
+			"access": "user",
+			"token": null,
+			"owner": "object"
+		},
+		{
+			"pattern": "DELETE /api/shared-decks/{id}/rating",
+			"access": "user",
+			"token": null,
+			"owner": "shared"
+		},
+		{
 			"pattern": "DELETE /api/shared-notes/{id}",
 			"access": "user",
 			"token": null,
@@ -1461,6 +1473,12 @@
 			"owner": "shared"
 		},
 		{
+			"pattern": "GET /api/shared-decks/{id}/comments",
+			"access": "user",
+			"token": null,
+			"owner": "shared"
+		},
+		{
 			"pattern": "GET /api/shared-decks/{id}/file",
 			"access": "user",
 			"token": null,
@@ -2530,6 +2548,12 @@
 			"owner": "server"
 		},
 		{
+			"pattern": "POST /api/shared-decks/{id}/comments",
+			"access": "user",
+			"token": null,
+			"owner": "shared"
+		},
+		{
 			"pattern": "POST /api/shared-decks/{id}/import",
 			"access": "user",
 			"token": null,
@@ -2858,6 +2882,18 @@
 				"workspace": "query"
 			},
 			"owner": "workspace"
+		},
+		{
+			"pattern": "PUT /api/shared-decks/{id}/comments/{commentId}",
+			"access": "user",
+			"token": null,
+			"owner": "object"
+		},
+		{
+			"pattern": "PUT /api/shared-decks/{id}/rating",
+			"access": "user",
+			"token": null,
+			"owner": "shared"
 		},
 		{
 			"pattern": "PUT /api/shared-notes/{id}",

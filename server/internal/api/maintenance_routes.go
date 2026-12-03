@@ -481,15 +481,22 @@ var maintenanceClasses = map[string]maintClass{
 	"GET /api/groups/{id}/reports":                              mRead,
 	"POST /api/groups/{id}/reports/{reportId}/actions":          mWrite,
 	// Shared decks (#142).
-	"GET /api/shared-decks":                     mRead,
-	"POST /api/shared-decks":                    mWrite,
-	"GET /api/shared-decks/{id}":                mRead,
-	"POST /api/shared-decks/{id}/import":        mWrite,
-	"GET /api/shared-decks/{id}/file":           mRead,
-	"DELETE /api/shared-decks/{id}":             mWrite,
-	"POST /api/shared-decks/file":               mRead,
-	"GET /api/admin/shared-decks":               mRead,
-	"PUT /api/admin/shared-decks/settings":      mWrite,
-	"POST /api/admin/shared-decks/{id}/approve": mWrite,
-	"DELETE /api/admin/shared-decks/{id}":       mAllow, // removing harmful content never waits
+	"GET /api/shared-decks":              mRead,
+	"POST /api/shared-decks":             mWrite,
+	"GET /api/shared-decks/{id}":         mRead,
+	"POST /api/shared-decks/{id}/import": mWrite,
+	"GET /api/shared-decks/{id}/file":    mRead,
+	"DELETE /api/shared-decks/{id}":      mWrite,
+	// #336: ratings and comments on shared decks.
+	"PUT /api/shared-decks/{id}/rating":                  mWrite,
+	"DELETE /api/shared-decks/{id}/rating":               mWrite,
+	"GET /api/shared-decks/{id}/comments":                mRead,
+	"POST /api/shared-decks/{id}/comments":               mWrite,
+	"PUT /api/shared-decks/{id}/comments/{commentId}":    mWrite,
+	"DELETE /api/shared-decks/{id}/comments/{commentId}": mWrite,
+	"POST /api/shared-decks/file":                        mRead,
+	"GET /api/admin/shared-decks":                        mRead,
+	"PUT /api/admin/shared-decks/settings":               mWrite,
+	"POST /api/admin/shared-decks/{id}/approve":          mWrite,
+	"DELETE /api/admin/shared-decks/{id}":                mAllow, // removing harmful content never waits
 }

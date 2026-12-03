@@ -52,8 +52,13 @@ type Deck struct {
 	Status      string
 	Downloads   int
 	Hidden      bool
-	CreatedAt   string
-	UpdatedAt   string
+	// Ratings and imports (#336): the average stars (one decimal, 0 with
+	// none), the number of ratings and of people who imported it here.
+	RatingAverage float64
+	RatingCount   int
+	Imports       int
+	CreatedAt     string
+	UpdatedAt     string
 }
 
 // File is the deck as a deck file.
@@ -82,7 +87,10 @@ func (s *Store) now() string {
 
 const deckColumns = `d.id, d.source_id, d.user_id, COALESCE(u.username, ''), d.workspace_id, d.deck_id, d.group_id, COALESCE(g.name, ''),
 	d.name, d.description, d.language, d.level, d.licence, d.author, d.card_types, d.words, d.word_count, d.version, d.status,
-	d.downloads, ` + `EXISTS (SELECT 1 FROM hidden_content hc WHERE hc.content_kind = 'deck' AND hc.content_id = d.id)` + `, d.created_at, d.updated_at`
+	d.downloads, ` + `EXISTS (SELECT 1 FROM hidden_content hc WHERE hc.content_kind = 'deck' AND hc.content_id = d.id)` + `, d.created_at, d.updated_at,
+	COALESCE((SELECT AVG(r.stars) FROM shared_deck_ratings r WHERE r.deck_id = d.id), 0) AS rating_avg,
+	(SELECT COUNT(*) FROM shared_deck_ratings r WHERE r.deck_id = d.id) AS rating_count,
+	(SELECT COUNT(*) FROM shared_deck_imports i WHERE i.deck_id = d.id) AS imports`
 
 const deckFrom = ` FROM shared_decks d LEFT JOIN users u ON u.id = d.user_id LEFT JOIN user_groups g ON g.id = d.group_id`
 
@@ -93,7 +101,7 @@ func scanDeck(sc interface{ Scan(...any) error }, withWords bool) (Deck, error) 
 	var hidden int
 	if err := sc.Scan(&d.ID, &d.SourceID, &d.UserID, &d.OwnerName, &d.WorkspaceID, &d.DeckID, &group, &d.GroupName, &d.Name,
 		&d.Description, &d.Language, &d.Level, &d.Licence, &d.Author, &cardTypes, &words, &d.WordCount, &d.Version, &d.Status,
-		&d.Downloads, &hidden, &d.CreatedAt, &d.UpdatedAt); err != nil {
+		&d.Downloads, &hidden, &d.CreatedAt, &d.UpdatedAt, &d.RatingAverage, &d.RatingCount, &d.Imports); err != nil {
 		return Deck{}, err
 	}
 	if group.Valid {
@@ -101,6 +109,7 @@ func scanDeck(sc interface{ Scan(...any) error }, withWords bool) (Deck, error) 
 		d.GroupID = &g
 	}
 	d.Hidden = hidden != 0
+	d.RatingAverage = roundAverage(d.RatingAverage)
 	if err := json.Unmarshal([]byte(cardTypes), &d.CardTypes); err != nil {
 		d.CardTypes = []string{}
 	}
@@ -169,6 +178,25 @@ type ListQuery struct {
 	Language string // "" for every language
 	Text     string // matched in the name, description, level and author
 	Limit    int    // 1..200 (default 100)
+	Sort     string // "" or "newest", "rating", "imports" (#336; ValidSort)
+}
+
+// The listing's orders (#336): newest first; rated decks first by average,
+// then number of ratings; most importers first. Each ends newest first.
+var sortOrders = map[string]string{
+	"":        `d.updated_at DESC, d.id DESC`,
+	"newest":  `d.updated_at DESC, d.id DESC`,
+	"rating":  `rating_count > 0 DESC, rating_avg DESC, rating_count DESC, d.updated_at DESC, d.id DESC`,
+	"imports": `imports DESC, d.updated_at DESC, d.id DESC`,
+}
+
+// Sorts are the listing's sort names.
+var Sorts = []string{"newest", "rating", "imports"}
+
+// ValidSort reports whether sort names an order of the listing.
+func ValidSort(sort string) bool {
+	_, ok := sortOrders[sort]
+	return ok && sort != ""
 }
 
 // List returns the decks viewer sees in the listing (VisibleTo without the
@@ -193,7 +221,11 @@ func (s *Store) List(ctx context.Context, viewer int64, lq ListQuery) ([]Deck, e
 		where += ` AND (lower(d.name) LIKE ?3 ESCAPE '\' OR lower(d.description) LIKE ?3 ESCAPE '\' OR lower(d.level) LIKE ?3 ESCAPE '\' OR lower(d.author) LIKE ?3 ESCAPE '\')`
 		args = append(args, like)
 	}
-	rows, err := s.DB.QueryContext(ctx, `SELECT `+deckColumns+deckFrom+` WHERE `+where+` ORDER BY d.updated_at DESC, d.id DESC LIMIT `+fmt.Sprint(limit), args...)
+	order, ok := sortOrders[lq.Sort]
+	if !ok {
+		return nil, fmt.Errorf("list shared decks: unknown sort %q", lq.Sort)
+	}
+	rows, err := s.DB.QueryContext(ctx, `SELECT `+deckColumns+deckFrom+` WHERE `+where+` ORDER BY `+order+` LIMIT `+fmt.Sprint(limit), args...)
 	if err != nil {
 		return nil, fmt.Errorf("list shared decks: %w", err)
 	}
@@ -308,6 +340,11 @@ func (s *Store) Delete(ctx context.Context, id int64) error {
 		return err
 	}
 	defer tx.Rollback()
+	for _, q := range deckFeedbackSQL(`SELECT ?1`) {
+		if _, err := tx.ExecContext(ctx, q, id); err != nil {
+			return fmt.Errorf("delete shared deck feedback: %w", err)
+		}
+	}
 	res, err := tx.ExecContext(ctx, `DELETE FROM shared_decks WHERE id = ?`, id)
 	if err != nil {
 		return fmt.Errorf("delete shared deck: %w", err)

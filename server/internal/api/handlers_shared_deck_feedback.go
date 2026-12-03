@@ -1,0 +1,221 @@
+package api
+
+import (
+	"errors"
+	"net/http"
+	"strings"
+
+	"qinqin/internal/shareddecks"
+)
+
+// Ratings and comments on shared decks (#336, docs/contracts/shared-decks/
+// README.md "Ratings and comments"): only people who imported a deck here
+// rate it (1-5, one rating each) or comment on it; its author replies. Every
+// route but the two removals goes through visibleSharedDeck (who sees the
+// deck, the block check) and is declared social (shared_decks_social.go).
+// No route takes an access token; the service worker caches none.
+
+func deckFeedbackFail(w http.ResponseWriter, r *http.Request, err error) {
+	switch {
+	case errors.Is(err, shareddecks.ErrNotFound):
+		writeError(w, http.StatusNotFound, "not_found", "Not found.")
+	case errors.Is(err, shareddecks.ErrNotImported):
+		writeError(w, http.StatusForbidden, "shared_deck_not_imported", "Import this deck first to rate it or comment on it.")
+	case errors.Is(err, shareddecks.ErrInput):
+		writeError(w, http.StatusUnprocessableEntity, "invalid_request", strings.TrimPrefix(err.Error(), shareddecks.ErrInput.Error()+": "))
+	default:
+		writeInternal(w, r)
+	}
+}
+
+// handleRateSharedDeck serves PUT /api/shared-decks/{id}/rating {stars}:
+// {rating, myRating}. Spends the social-rate budget.
+func (s *server) handleRateSharedDeck(w http.ResponseWriter, r *http.Request) {
+	u := s.requireUser(w, r)
+	if u == nil {
+		return
+	}
+	d, ok := s.visibleSharedDeck(w, r, u)
+	if !ok {
+		return
+	}
+	var in struct {
+		Stars *int `json:"stars"`
+	}
+	if !readShareBody(w, r, &in) {
+		return
+	}
+	if in.Stars == nil {
+		writeError(w, http.StatusBadRequest, "bad_request", "stars is required.")
+		return
+	}
+	if !s.socialBudget(w, u.ID, "rate") {
+		return
+	}
+	rating, err := s.sharedDecks().Rate(r.Context(), d, u.ID, *in.Stars)
+	if err != nil {
+		deckFeedbackFail(w, r, err)
+		return
+	}
+	writeJSON(w, http.StatusOK, map[string]any{"rating": rating, "myRating": *in.Stars})
+}
+
+// handleUnrateSharedDeck serves DELETE /api/shared-decks/{id}/rating: the
+// caller's rating removed (none: nothing changes); {rating, myRating: null}.
+// A deck the caller does not see is 404; a block does not stop a removal.
+func (s *server) handleUnrateSharedDeck(w http.ResponseWriter, r *http.Request) {
+	u := s.requireUser(w, r)
+	if u == nil {
+		return
+	}
+	id, ok := groupPathID(w, r, "id", "shared deck")
+	if !ok {
+		return
+	}
+	st := s.sharedDecks()
+	d, err := st.Get(r.Context(), id)
+	if err == nil {
+		var visible bool
+		visible, err = shareddecks.VisibleTo(r.Context(), s.db, u.ID, d)
+		if err == nil && !visible {
+			err = shareddecks.ErrNotFound
+		}
+	}
+	if err != nil {
+		deckFeedbackFail(w, r, err)
+		return
+	}
+	rating, err := st.Unrate(r.Context(), d.ID, u.ID)
+	if err != nil {
+		writeInternal(w, r)
+		return
+	}
+	writeJSON(w, http.StatusOK, map[string]any{"rating": rating, "myRating": nil})
+}
+
+// handleSharedDeckComments serves GET /api/shared-decks/{id}/comments:
+// {comments}, newest first with their replies; people on either side of a
+// block are left out.
+func (s *server) handleSharedDeckComments(w http.ResponseWriter, r *http.Request) {
+	u := s.requireUser(w, r)
+	if u == nil {
+		return
+	}
+	d, ok := s.visibleSharedDeck(w, r, u)
+	if !ok {
+		return
+	}
+	blocked, err := s.blockedPeers(r, u)
+	if err != nil {
+		writeInternal(w, r)
+		return
+	}
+	list, err := s.sharedDecks().Comments(r.Context(), d.ID, u.ID, func(id int64) bool { return blocked[id] })
+	if err != nil {
+		writeInternal(w, r)
+		return
+	}
+	writeJSON(w, http.StatusOK, map[string]any{"comments": list})
+}
+
+// handleAddSharedDeckComment serves POST /api/shared-decks/{id}/comments
+// {text, replyTo?}: 201 {comment}. Spends the social-comment budget.
+func (s *server) handleAddSharedDeckComment(w http.ResponseWriter, r *http.Request) {
+	u := s.requireUser(w, r)
+	if u == nil {
+		return
+	}
+	d, ok := s.visibleSharedDeck(w, r, u)
+	if !ok {
+		return
+	}
+	var in struct {
+		Text    *string `json:"text"`
+		ReplyTo *int64  `json:"replyTo"`
+	}
+	if !readShareBody(w, r, &in) {
+		return
+	}
+	if in.Text == nil {
+		writeError(w, http.StatusBadRequest, "bad_request", "text is required.")
+		return
+	}
+	if in.ReplyTo != nil {
+		// The person replied to must be in reach too.
+		parent, err := s.sharedDecks().Comments(r.Context(), d.ID, u.ID, nil)
+		if err != nil {
+			writeInternal(w, r)
+			return
+		}
+		for _, c := range parent {
+			if c.ID == *in.ReplyTo && !s.requireInteract(w, r, u, c.UserID) {
+				return
+			}
+		}
+	}
+	if !s.socialBudget(w, u.ID, "comment") {
+		return
+	}
+	c, err := s.sharedDecks().AddComment(r.Context(), d, u.ID, *in.Text, in.ReplyTo)
+	if err != nil {
+		deckFeedbackFail(w, r, err)
+		return
+	}
+	writeJSON(w, http.StatusCreated, map[string]any{"comment": c})
+}
+
+// handleEditSharedDeckComment serves PUT /api/shared-decks/{id}/comments/
+// {commentId} {text}: the caller's own comment changed (anyone else's: 404).
+func (s *server) handleEditSharedDeckComment(w http.ResponseWriter, r *http.Request) {
+	u := s.requireUser(w, r)
+	if u == nil {
+		return
+	}
+	d, ok := s.visibleSharedDeck(w, r, u)
+	if !ok {
+		return
+	}
+	cid, ok := groupPathID(w, r, "commentId", "comment")
+	if !ok {
+		return
+	}
+	var in struct {
+		Text *string `json:"text"`
+	}
+	if !readShareBody(w, r, &in) {
+		return
+	}
+	if in.Text == nil {
+		writeError(w, http.StatusBadRequest, "bad_request", "text is required.")
+		return
+	}
+	c, err := s.sharedDecks().EditComment(r.Context(), d.ID, u.ID, cid, *in.Text)
+	if err != nil {
+		deckFeedbackFail(w, r, err)
+		return
+	}
+	writeJSON(w, http.StatusOK, map[string]any{"comment": c})
+}
+
+// handleDeleteSharedDeckComment serves DELETE /api/shared-decks/{id}/
+// comments/{commentId}: the caller's own comment removed with its replies
+// (204; anyone else's: 404). Removing needs no sight of the deck.
+func (s *server) handleDeleteSharedDeckComment(w http.ResponseWriter, r *http.Request) {
+	u := s.requireUser(w, r)
+	if u == nil {
+		return
+	}
+	id, ok := groupPathID(w, r, "id", "shared deck")
+	if !ok {
+		return
+	}
+	cid, ok := groupPathID(w, r, "commentId", "comment")
+	if !ok {
+		return
+	}
+	if err := s.sharedDecks().DeleteComment(r.Context(), id, u.ID, cid); err != nil {
+		deckFeedbackFail(w, r, err)
+		return
+	}
+	w.WriteHeader(http.StatusNoContent)
+}

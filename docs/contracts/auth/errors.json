@@ -89,6 +89,7 @@
   "assignment_exists": {"status": 409, "meaning": "Classes (#187): this deck, text, lesson or unit is already assigned to the group."},
   "too_many_assignments": {"status": 422, "meaning": "Classes (#187): a group holds at most 200 assignments; delete old ones first."},
   "assignment_target_unknown": {"status": 422, "meaning": "Classes (#187): the target is not available to the group: an unknown deck, a book not shared with the group, or a lesson or unit that is not installed."},
+  "shared_deck_not_imported": {"status": 403, "meaning": "Shared decks (#336): only people who imported the deck on this server rate it or comment on it; import it first."},
   "export_too_large": {"status": 422, "meaning": "Card export (#141): past a limit of the export contract (the reviews of a history, the size of the Anki collection); export fewer cards, or without the history."},
   "restore_running": {"status": 409, "meaning": "A restore of the user's data is running (or an export is refused because one is). Poll the stage; nothing can be started beside it."},
   "backup_running": {"status": 409, "meaning": "An administrator's whole-server backup, an off-site backup or a restore test is already running; one at a time (offsite-backup/)."},

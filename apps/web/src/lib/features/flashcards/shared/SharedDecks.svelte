@@ -11,17 +11,19 @@
 		sharedDecksAdmin,
 		takeDownSharedDeck,
 		type SharedDeck,
+		type SharedDeckSort,
 		type SharedDecksAdmin,
 		type SharedPreview
 	} from '$lib/api/sharedDecks';
-	import { t } from '$lib/i18n';
+	import { t, type MessageKey } from '$lib/i18n';
 	import { languageLabel } from '$lib/languages';
-	import { Button, Field, Section } from '$lib/ui';
+	import { Button, Field, Section, Select } from '$lib/ui';
 	import { useApp, useSession } from '$lib/context/context';
 	import { flashcardsHref } from '../route';
 	import { LIMITS, parseDeckFile } from './deckFile';
 	import SharedDeckPreview from './SharedDeckPreview.svelte';
 	import { licenceLabel } from './sharedView';
+	import { SORTS } from './feedback';
 
 	const app = useApp();
 	const session = useSession();
@@ -29,13 +31,21 @@
 	const admin = $derived(app.auth.user?.admin === true);
 
 	let query = $state('');
+	// The listing's order (#336); changing it reloads (load reads it).
+	let sort = $state<string>('newest');
+	const SORT_LABELS: Record<SharedDeckSort, MessageKey> = {
+		newest: 'flashcards.shared.sort.newest',
+		rating: 'flashcards.shared.sort.rating',
+		imports: 'flashcards.shared.sort.imports'
+	};
+	const sortOptions = $derived(SORTS.map((s) => ({ value: s, label: t(SORT_LABELS[s]) })));
 	let decks = $state.raw<SharedDeck[]>([]);
 	let phase = $state<'loading' | 'ready' | 'error'>('loading');
 	let error = $state('');
 
 	async function load(): Promise<void> {
 		try {
-			decks = await listSharedDecks({ q: query.trim(), language });
+			decks = await listSharedDecks({ q: query.trim(), language, sort: sort as SharedDeckSort });
 			phase = 'ready';
 		} catch (err) {
 			error = errorText(err, t('flashcards.shared.loadFailed'));
@@ -133,6 +143,8 @@
 		</span>
 		{#if d.status === 'pending'}<span class="badge">{t('flashcards.shared.waitingShort')}</span>{/if}
 		{#if d.hidden}<span class="badge">{t('flashcards.shared.hiddenShort')}</span>{/if}
+		{#if d.rating && d.rating.count > 0}<span class="muted">{t('flashcards.shared.rating.short', { average: d.rating.average, count: d.rating.count })}</span>{/if}
+		{#if d.imports}<span class="muted">{t('flashcards.shared.imports', { count: d.imports })}</span>{/if}
 		{#if d.downloads !== undefined && d.mine}<span class="muted">{t('flashcards.shared.downloads', { count: d.downloads })}</span>{/if}
 	</li>
 {/snippet}
@@ -145,6 +157,13 @@
 	<Field label={t('flashcards.shared.search')} type="search" bind:value={query} />
 	<Button type="submit">{t('flashcards.shared.searchButton')}</Button>
 </form>
+<div class="sort">
+	<Select
+		label={t('flashcards.shared.sort.label')}
+		options={sortOptions}
+		bind:value={sort}
+	/>
+</div>
 
 {#if phase === 'loading'}
 	<p role="status">{t('flashcards.shared.loading')}</p>
@@ -224,6 +243,11 @@
 {/if}
 
 <style>
+	.sort {
+		max-width: 20rem;
+		margin-block-end: var(--space-3);
+	}
+
 	.search {
 		display: flex;
 		flex-wrap: wrap;

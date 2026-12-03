@@ -75,6 +75,8 @@ export interface DeletionPreview {
 	sharedDecks?: number;
 	/** Done marks of class assignments (#187). */
 	assignmentMarks?: number;
+	/** Comments on shared decks (#336). */
+	deckComments?: number;
 }
 
 export async function listUsers(): Promise<AdminUserDto[]> {
