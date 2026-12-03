@@ -62,6 +62,7 @@ const (
 	skipLibraryShares = "shared books and the choices about other people's books of this server (#322): their ids mean nothing elsewhere"
 	skipSharedNotes   = "notes shared on this server, with other people's votes (#332): the personal note keeps a copy"
 	skipCorrections   = "dictionary corrections suggested on this server (#333): reviewed server content, its ids mean nothing elsewhere"
+	skipDeckFeedback  = "ratings and comments on decks shared on this server (#336): their ids mean nothing elsewhere"
 	skipSecurity      = "security or account data: never part of a personal export"
 	skipDraft         = "temporary drafts"
 	skipIndex         = "a derived search index, rebuilt from the content"
@@ -340,11 +341,36 @@ var userTables = []UserTable{
 	// restore keeps them.
 	{Name: "shared_decks", Columns: []string{"user_id", "workspace_id"},
 		Statements: []string{
+			// Their decks' ratings, imports and comments (#336) first.
+			`DELETE FROM reports WHERE content_kind = 'deckComment' AND content_id IN (SELECT id FROM shared_deck_comments WHERE deck_id IN (SELECT id FROM shared_decks WHERE user_id = ?1))`,
+			`DELETE FROM hidden_content WHERE content_kind = 'deckComment' AND content_id IN (SELECT id FROM shared_deck_comments WHERE deck_id IN (SELECT id FROM shared_decks WHERE user_id = ?1))`,
+			`DELETE FROM shared_deck_comments WHERE deck_id IN (SELECT id FROM shared_decks WHERE user_id = ?1)`,
+			`DELETE FROM shared_deck_ratings WHERE deck_id IN (SELECT id FROM shared_decks WHERE user_id = ?1)`,
+			`DELETE FROM shared_deck_imports WHERE deck_id IN (SELECT id FROM shared_decks WHERE user_id = ?1)`,
 			`DELETE FROM hidden_content WHERE content_kind = 'deck' AND content_id IN (SELECT id FROM shared_decks WHERE user_id = ?1)`,
 			`DELETE FROM reports WHERE content_kind = 'deck' AND content_id IN (SELECT id FROM shared_decks WHERE user_id = ?1)`,
 			`DELETE FROM shared_decks WHERE user_id = ?1`},
 		PreviewKey: "sharedDecks", Count: `SELECT COUNT(*) FROM shared_decks WHERE user_id = ?1`,
 		Export: ExportSkip, ExportReason: "decks published on this server; the deck file moves a deck", Restore: RestoreKeep},
+	// Ratings and comments on shared decks (#336, migration 099): the user's
+	// comments with the replies to them and their reports and hidden marks,
+	// their ratings and import records. Community data of this server: never
+	// in a personal export, kept on restore.
+	{Name: "shared_deck_comments", Columns: []string{"user_id"},
+		Statements: []string{
+			`DELETE FROM reports WHERE content_kind = 'deckComment' AND content_id IN (SELECT id FROM shared_deck_comments WHERE user_id = ?1 OR reply_to IN (SELECT id FROM shared_deck_comments WHERE user_id = ?1))`,
+			`DELETE FROM hidden_content WHERE content_kind = 'deckComment' AND content_id IN (SELECT id FROM shared_deck_comments WHERE user_id = ?1 OR reply_to IN (SELECT id FROM shared_deck_comments WHERE user_id = ?1))`,
+			`DELETE FROM shared_deck_comments WHERE reply_to IN (SELECT id FROM shared_deck_comments WHERE user_id = ?1)`,
+			`DELETE FROM shared_deck_comments WHERE user_id = ?1`,
+		},
+		PreviewKey: "deckComments", Count: `SELECT COUNT(*) FROM shared_deck_comments WHERE user_id = ?1`,
+		Export: ExportSkip, ExportReason: skipDeckFeedback, Restore: RestoreKeep},
+	{Name: "shared_deck_ratings", Columns: []string{"user_id"},
+		Statements: []string{`DELETE FROM shared_deck_ratings WHERE user_id = ?1`},
+		Export:     ExportSkip, ExportReason: skipDeckFeedback, Restore: RestoreKeep},
+	{Name: "shared_deck_imports", Columns: []string{"user_id"},
+		Statements: []string{`DELETE FROM shared_deck_imports WHERE user_id = ?1`},
+		Export:     ExportSkip, ExportReason: skipDeckFeedback, Restore: RestoreKeep},
 	// Two-factor data and pending one-time-code challenges: secrets, never exported.
 	{Name: "mfa_totp", Columns: []string{"user_id"}, Statements: []string{`DELETE FROM mfa_totp WHERE user_id = ?1`},
 		Export: ExportSkip, ExportReason: skipSecurity, Restore: RestoreKeep},
@@ -454,6 +480,7 @@ type Preview struct {
 	SharedNotes          int `json:"sharedNotes"`          // shared mnemonics and notes (#332)
 	Corrections          int `json:"corrections"`          // waiting and rejected dictionary corrections (#333)
 	SharedDecks          int `json:"sharedDecks"`          // published decks (#142)
+	DeckComments         int `json:"deckComments"`         // comments on shared decks (#336)
 }
 
 // DeletionPreview counts what DeleteUser would remove, from the same
@@ -470,7 +497,7 @@ func DeletionPreview(ctx context.Context, sqlDB *sql.DB, id int64) (Preview, err
 		"books": &p.Books, "journalEntries": &p.JournalEntries, "journalConversations": &p.JournalConversations, "journalPhotos": &p.JournalPhotos, "aiKeys": &p.AIKeys, "sessions": &p.Sessions,
 		"overlays": &p.Overlays, "sentences": &p.Sentences, "exampleReports": &p.ExampleReports, "pictureReports": &p.PictureReports, "accessTokens": &p.AccessTokens, "avatar": &p.Avatar, "aiAudio": &p.AIAudio,
 		"translationExercises": &p.TranslationExercises, "searchIndex": &p.SearchIndex, "passkeys": &p.Passkeys, "linkedAccounts": &p.LinkedAccounts, "ownThemes": &p.OwnThemes, "groups": &p.Groups,
-		"blocks": &p.Blocks, "friends": &p.Friends, "journalShares": &p.JournalShares, "libraryShares": &p.LibraryShares, "sharedNotes": &p.SharedNotes, "corrections": &p.Corrections, "warnings": &p.Warnings, "dictionaries": &p.Dictionaries, "sharedDecks": &p.SharedDecks}
+		"blocks": &p.Blocks, "friends": &p.Friends, "journalShares": &p.JournalShares, "libraryShares": &p.LibraryShares, "sharedNotes": &p.SharedNotes, "corrections": &p.Corrections, "warnings": &p.Warnings, "dictionaries": &p.Dictionaries, "sharedDecks": &p.SharedDecks, "deckComments": &p.DeckComments}
 	for _, t := range userTables {
 		if t.PreviewKey == "" {
 			continue

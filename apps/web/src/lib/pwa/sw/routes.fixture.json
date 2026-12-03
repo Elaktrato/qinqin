@@ -220,6 +220,14 @@
 		"access": "user"
 	},
 	{
+		"pattern": "DELETE /api/shared-decks/{id}/comments/{commentId}",
+		"access": "user"
+	},
+	{
+		"pattern": "DELETE /api/shared-decks/{id}/rating",
+		"access": "user"
+	},
+	{
 		"pattern": "DELETE /api/shared-notes/{id}",
 		"access": "user"
 	},
@@ -873,6 +881,10 @@
 	},
 	{
 		"pattern": "GET /api/shared-decks/{id}",
+		"access": "user"
+	},
+	{
+		"pattern": "GET /api/shared-decks/{id}/comments",
 		"access": "user"
 	},
 	{
@@ -1540,6 +1552,10 @@
 		"access": "user"
 	},
 	{
+		"pattern": "POST /api/shared-decks/{id}/comments",
+		"access": "user"
+	},
+	{
 		"pattern": "POST /api/shared-decks/{id}/import",
 		"access": "user"
 	},
@@ -1737,6 +1753,14 @@
 	},
 	{
 		"pattern": "PUT /api/rows/{key}",
+		"access": "user"
+	},
+	{
+		"pattern": "PUT /api/shared-decks/{id}/comments/{commentId}",
+		"access": "user"
+	},
+	{
+		"pattern": "PUT /api/shared-decks/{id}/rating",
 		"access": "user"
 	},
 	{

@@ -24,6 +24,15 @@ export interface SharedDeck {
 	hidden: boolean;
 	downloads?: number;
 	updatedAt?: string;
+	/** #336: absent for a deck file. */
+	rating?: DeckRating;
+	imports?: number;
+}
+
+/** A deck's ratings (#336): the average (one decimal, 0 with none) and how many. */
+export interface DeckRating {
+	average: number;
+	count: number;
 }
 
 /** A word of a preview; `entryId` null when no dictionary on this server has it (the import skips it). */
@@ -39,6 +48,9 @@ export interface SharedPreview {
 	words: ResolvedWord[];
 	matched: number;
 	unmatched: number;
+	/** #336, a server deck only: the caller's stars (null: none) and whether they imported it here. */
+	myRating?: number | null;
+	imported?: boolean;
 }
 
 export interface PublishInput {
@@ -52,10 +64,13 @@ export interface PublishInput {
 	groupId?: number;
 }
 
-export async function listSharedDecks(query: { q?: string; language?: string } = {}): Promise<SharedDeck[]> {
+export type SharedDeckSort = 'newest' | 'rating' | 'imports';
+
+export async function listSharedDecks(query: { q?: string; language?: string; sort?: SharedDeckSort } = {}): Promise<SharedDeck[]> {
 	const params = new URLSearchParams();
 	if (query.q) params.set('q', query.q);
 	if (query.language) params.set('language', query.language);
+	if (query.sort && query.sort !== 'newest') params.set('sort', query.sort);
 	const qs = params.toString();
 	const out = await api<{ decks: SharedDeck[] }>(`/api/shared-decks${qs ? `?${qs}` : ''}`);
 	return Array.isArray(out?.decks) ? out.decks : [];
@@ -109,4 +124,55 @@ export function approveSharedDeck(id: number): Promise<{ deck: SharedDeck }> {
 
 export function takeDownSharedDeck(id: number): Promise<void> {
 	return api(`/api/admin/shared-decks/${id}`, { method: 'DELETE' });
+}
+
+// Ratings and comments (#336, docs/contracts/shared-decks/README.md): only people who imported a deck here rate
+// it (one rating each) or comment on it; its author replies.
+
+export interface RatingAnswer {
+	rating: DeckRating;
+	myRating: number | null;
+}
+
+export function rateSharedDeck(id: number, stars: number): Promise<RatingAnswer> {
+	return api<RatingAnswer>(`/api/shared-decks/${id}/rating`, { method: 'PUT', body: { stars } });
+}
+
+export function unrateSharedDeck(id: number): Promise<RatingAnswer> {
+	return api<RatingAnswer>(`/api/shared-decks/${id}/rating`, { method: 'DELETE' });
+}
+
+/** A comment on a shared deck, or (replyTo set) its author's reply; `hidden` only ever on the caller's own. */
+export interface DeckComment {
+	id: number;
+	userId: number;
+	username: string;
+	replyTo: number | null;
+	text: string;
+	createdAt: string;
+	updatedAt: string;
+	hidden: boolean;
+	replies?: DeckComment[];
+}
+
+export async function deckComments(id: number): Promise<DeckComment[]> {
+	const out = await api<{ comments: DeckComment[] }>(`/api/shared-decks/${id}/comments`);
+	return Array.isArray(out?.comments) ? out.comments : [];
+}
+
+export async function addDeckComment(id: number, text: string, replyTo?: number): Promise<DeckComment> {
+	const out = await api<{ comment: DeckComment }>(`/api/shared-decks/${id}/comments`, {
+		method: 'POST',
+		body: replyTo === undefined ? { text } : { text, replyTo }
+	});
+	return out.comment;
+}
+
+export async function editDeckComment(id: number, commentId: number, text: string): Promise<DeckComment> {
+	const out = await api<{ comment: DeckComment }>(`/api/shared-decks/${id}/comments/${commentId}`, { method: 'PUT', body: { text } });
+	return out.comment;
+}
+
+export function deleteDeckComment(id: number, commentId: number): Promise<void> {
+	return api(`/api/shared-decks/${id}/comments/${commentId}`, { method: 'DELETE' });
 }

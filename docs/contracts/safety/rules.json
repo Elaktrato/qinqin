@@ -9,5 +9,5 @@
  "kinds": ["user", "book", "correction", "journalComment", "journalShare", "note"],
  "reservedKinds": ["deck", "deckRating", "deckComment", "journalShare", "journalComment", "book", "bookHighlight", "note", "correction", "challenge", "feedItem"],
  "limits": {"note": 1000, "message": 500, "queue": 200},
- "throttles": {"friend-request": 20, "nudge": 20, "comment": 100, "share": 50, "publish": 10, "report": 20, "suggest": 30}
+ "throttles": {"friend-request": 20, "nudge": 20, "comment": 100, "share": 50, "publish": 10, "report": 20, "suggest": 30, "rate": 100}
 }

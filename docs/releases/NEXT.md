@@ -112,6 +112,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   `removed-by-author`, nothing is deleted; words no dictionary here has are skipped and listed. Decks also download
   as a file that another qinqin server can import. Publishing is the new group permission **Share decks**; an
   administrator can require approval (off by default). Blocks and reports apply. Migration 098.
+- **Ratings and comments on shared decks** (#336, contract 113): after importing a shared deck you can rate it (1 to
+  5 stars, one rating each) and comment on it; its author replies. Decks show their average, number of ratings and
+  importers, and the list sorts by newest, best rated or most imported. Report and block apply; moderators can hide a
+  comment. Migration 099.
 - **Server dashboard** (#338, Settings → Admin → Dashboard, first in the list): totals for the whole server on one
   page, each linking to its section: accounts and how many studied in the last 7 and 30 days, a chart of people who
   studied, reviews, new accounts and journal entries per day over 30 or 90 days, storage, health check results,

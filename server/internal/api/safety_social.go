@@ -270,7 +270,8 @@ var socialActions = map[string]int{
 	"share":          50,
 	"publish":        10,
 	"report":         20,
-	"suggest":        30, // dictionary corrections (#333)
+	"suggest":        30,  // dictionary corrections (#333)
+	"rate":           100, // ratings of shared decks (#336)
 }
 
 func socialThrottle(action string) string { return "social-" + action }

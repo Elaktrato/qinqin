@@ -5,6 +5,17 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #336 — ratings and comments on shared decks (contract 113)
+
+- **New fixture `shared-decks/ratings.json`** (Go and web): the stars, the comment limit, the listing's sorts and
+  their order. **New routes** `PUT|DELETE /api/shared-decks/{id}/rating`, `GET|POST /api/shared-decks/{id}/comments`,
+  `PUT|DELETE /api/shared-decks/{id}/comments/{commentId}`; `GET /api/shared-decks` takes `sort=newest|rating|imports`.
+- **Changed answers:** a server deck carries `rating: {average, count}` and `imports`; the preview and the import of a
+  server deck add `myRating` (1–5 or null) and `imported`. The import route records the caller's import.
+- **New error** `shared_deck_not_imported` (403). **Deletion preview:** new count `deckComments`. The #329 content
+  kind `deckComment` is registered; four routes join `socialRoutes`, one `notSocial`. **New throttle** `social-rate`
+  (100 a day).
+
 ## #142 — shared decks (contract 112)
 
 - **New contract `shared-decks/`** with the fixtures `deck-file.json` (the deck file, Go and web) and `merge.json` (import

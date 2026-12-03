@@ -407,6 +407,12 @@ func (s *Store) Delete(ctx context.Context, actorID, id int64) error {
 	// Its shared decks (#142, migration 098) go with it, never widened to
 	// everyone, with their reports and hidden marks.
 	for _, q := range []string{
+		// Their ratings, imports and comments (#336) first.
+		`DELETE FROM reports WHERE content_kind = 'deckComment' AND content_id IN (SELECT id FROM shared_deck_comments WHERE deck_id IN (SELECT id FROM shared_decks WHERE group_id = ?1))`,
+		`DELETE FROM hidden_content WHERE content_kind = 'deckComment' AND content_id IN (SELECT id FROM shared_deck_comments WHERE deck_id IN (SELECT id FROM shared_decks WHERE group_id = ?1))`,
+		`DELETE FROM shared_deck_comments WHERE deck_id IN (SELECT id FROM shared_decks WHERE group_id = ?1)`,
+		`DELETE FROM shared_deck_ratings WHERE deck_id IN (SELECT id FROM shared_decks WHERE group_id = ?1)`,
+		`DELETE FROM shared_deck_imports WHERE deck_id IN (SELECT id FROM shared_decks WHERE group_id = ?1)`,
 		`DELETE FROM hidden_content WHERE content_kind = 'deck' AND content_id IN (SELECT id FROM shared_decks WHERE group_id = ?1)`,
 		`DELETE FROM reports WHERE content_kind = 'deck' AND content_id IN (SELECT id FROM shared_decks WHERE group_id = ?1)`,
 		`DELETE FROM shared_decks WHERE group_id = ?1`,
