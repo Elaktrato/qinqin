@@ -43,6 +43,8 @@ var socialRoutes = map[string]string{
 	"POST /api/friends/{userId}/nudges":     "the friend in the path",
 	"GET /api/friends/nudges":               "list: each nudge's sender (canReach)",
 	"PUT /api/friends/{userId}/goal":        "the friend in the path",
+	// Group challenges (#334): the participants a viewer sees.
+	"GET /api/challenges/{id}": "list: each participant (blockedPeers, their social permission, active in the group)",
 	// Journal sharing (#59): every one also checks the other person's shareJournal permission (journalReach).
 	"PUT /api/journal/entries/{id}/share":       "each person in people (a friend in reach); a group's members get notices only in reach",
 	"GET /api/journal/shared":                   "list: each share's owner (journalReach)",
@@ -84,6 +86,13 @@ var notSocial = map[string]string{
 	"PUT /api/friends/{userId}/mute":     "the caller's own setting about a friend; reaches nobody",
 	"POST /api/friends/nudges/{id}/seen": "the caller's own notice; reaches nobody",
 	"DELETE /api/friends/{userId}/goal":  "ending the shared goal ends contact, also across a block",
+	// Group challenges (#334).
+	"GET /api/challenges":              "the caller's groups' challenges with counts and the caller's own target; no other person is named",
+	"POST /api/groups/{id}/challenges": "creating a challenge reaches nobody; members join it themselves",
+	"DELETE /api/challenges/{id}":      "removing content ends contact, also across a block",
+	"PUT /api/challenges/{id}/me":      "the caller's own target; reaches nobody",
+	"DELETE /api/challenges/{id}/me":   "leaving a challenge ends contact, also across a block",
+	"POST /api/challenges/{id}/seen":   "the caller's own notice; reaches nobody",
 	// Journal sharing (#59).
 	"GET /api/journal/entries/{id}/share":                  "the caller's own entry's audience; reaches nobody",
 	"DELETE /api/journal/entries/{id}/share":               "ending a share ends contact, also across a block",
@@ -272,6 +281,7 @@ var socialActions = map[string]int{
 	"report":         20,
 	"suggest":        30,  // dictionary corrections (#333)
 	"rate":           100, // ratings of shared decks (#336)
+	"challenge":      20,  // group challenges created (#334)
 }
 
 func socialThrottle(action string) string { return "social-" + action }

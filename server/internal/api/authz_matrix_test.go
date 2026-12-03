@@ -159,6 +159,7 @@ func newAuthzWorld(t *testing.T) *authzWorld {
 	w.seedSharedDecks(t)
 	w.seedSharedDeckComments(t)
 	w.seedFriends(t)
+	w.seedChallenges(t)
 	w.seedJournalShares(t)
 	w.seedLibraryShares(t)
 	w.seedSharedNotes(t)
@@ -467,6 +468,24 @@ func (w *authzWorld) seedFriends(t *testing.T) {
 	w.set("nudgeB", nudge)
 }
 
+// seedChallenges (#334): chB is a challenge of bob's group (alice is not
+// in it), chC one of bob's class (alice is a plain member there); bob joined
+// chB with his workspace.
+func (w *authzWorld) seedChallenges(t *testing.T) {
+	t.Helper()
+	for _, ch := range [][3]string{{"chB", w.ids["grpB"], authzMarker}, {"chC", w.ids["grpC"], "class challenge"}} {
+		res, err := w.db.Exec(`INSERT INTO challenges (group_id, user_id, name, start_date, end_date, created_at) VALUES (?, ?, ?, '2026-01-01', '2099-01-31', 't')`, ch[1], w.bobID, ch[2])
+		if err != nil {
+			t.Fatal(err)
+		}
+		id, _ := res.LastInsertId()
+		w.set(ch[0], id)
+	}
+	if _, err := w.db.Exec(`INSERT INTO challenge_members (challenge_id, user_id, workspace_id, kind, amount, joined_at) VALUES (?, ?, ?, 'reviews', 7, 't')`, w.ids["chB"], w.bobID, w.ids["wsB"]); err != nil {
+		t.Fatal(err)
+	}
+}
+
 // seedJournalShares (#59): shB is bob's share of his entry jb1 with dora,
 // cmtB dora's comment on it. alice is in neither.
 func (w *authzWorld) seedJournalShares(t *testing.T) {
@@ -726,6 +745,17 @@ var authzProbes = map[string][]authzProbe{
 	"PUT /api/shared-notes/{id}":      {{path: "/api/shared-notes/{noteB}", body: `{"text":"x","language":"en"}`}},
 	"DELETE /api/shared-notes/{id}":   {{path: "/api/shared-notes/{noteB}"}},
 	"PUT /api/shared-notes/{id}/vote": {{path: "/api/shared-notes/{noteB}/vote", body: `{"voted":true}`}},
+	// Challenges (#334): bob's group's challenge answers alice 404; in the class she is a plain member of, she may
+	// not delete bob's challenge (403) nor join it with bob's workspace (404).
+	"GET /api/challenges/{id}":       {{path: "/api/challenges/{chB}"}},
+	"DELETE /api/challenges/{id}":    {{path: "/api/challenges/{chB}"}, {path: "/api/challenges/{chC}", want: 403}},
+	"PUT /api/challenges/{id}/me":    {{path: "/api/challenges/{chB}/me", body: `{"workspaceId":{wsA},"kind":"reviews","amount":1}`}, {path: "/api/challenges/{chC}/me", body: `{"workspaceId":{wsB},"kind":"reviews","amount":1}`}},
+	"DELETE /api/challenges/{id}/me": {{path: "/api/challenges/{chB}/me"}},
+	"POST /api/challenges/{id}/seen": {{path: "/api/challenges/{chB}/seen", body: `{"notice":"met"}`}},
+	"POST /api/groups/{id}/challenges": {{path: "/api/groups/{grpB}/challenges", body: `{"name":"x","start":"2026-01-01","end":"2099-01-01"}`},
+		{path: "/api/groups/{grpC}/challenges", body: `{"name":"x","start":"2026-01-01","end":"2099-01-01"}`, want: 403}},
+	"PUT /api/groups/{id}/challenge-settings": {{path: "/api/groups/{grpB}/challenge-settings", body: `{"membersCreate":true}`},
+		{path: "/api/groups/{grpC}/challenge-settings", body: `{"membersCreate":true}`, want: 403}},
 	// Friends (#236): bob's request and nudge are none of alice's.
 	"POST /api/friend-requests/{id}/accept": {{path: "/api/friend-requests/{frqB}/accept"}},
 	"DELETE /api/friend-requests/{id}":      {{path: "/api/friend-requests/{frqB}"}},
@@ -767,6 +797,7 @@ var authzLeakPaths = []string{
 	"/api/safety/warnings",
 	"/api/friends",
 	"/api/friends/nudges",
+	"/api/challenges",
 	"/api/journal/shared",
 	"/api/library/shared",
 	"/api/journal/shared/notices",
