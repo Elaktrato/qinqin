@@ -278,6 +278,9 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Fixed
 
+- **Shared decks: the `removed-by-author` tag** (#142, contract 118): importing or updating one shared deck could
+  take away the tag another shared deck had put on a card both share. Only the deck that tagged a card takes the tag
+  away now, and only when no other deck still has it tagged.
 - **Phone bottom bar and taps** (#188): a tap on a button right after typing in a field brought the bottom bar back
   while the tap was still being delivered, so in the Android app a button just above the keyboard could miss the
   tap. The bar now comes back only after the tap is over (it still steps aside at once).

@@ -5,6 +5,13 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## Review fixes — shared decks: merge (contract 118)
+
+- **`shared-decks/merge.json`:** the deck row's `shared` member gains `flagged` (the entries whose card this copy
+  tagged `removed-by-author`; absent when empty). Only the copy that flagged a card clears the tag, and only when no
+  other live shared-deck copy still flags it (new case input `flaggedElsewhere`); importing or updating another deck
+  never clears it (review web-3). Three new cases; three cases gain `flagged`.
+
 ## #335 — community: group activity feed (contract 116)
 
 - **New contract `activity-feed/`** with the fixture `api.json` (kinds, limits, answers, the preview rule; Go and web).

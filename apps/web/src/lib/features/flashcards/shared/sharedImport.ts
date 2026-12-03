@@ -15,11 +15,20 @@ import { cleanCardTypes, type DeckWord } from './deckFile';
 export const SHARED_DECK_PREFIX = 'd-shr-';
 export const FLAG_TAG = 'removed-by-author';
 
-/** The deck row's `shared` member: the source, its version and the entries the last import put in. */
+/**
+ * The deck row's `shared` member: the source, its version, the entries the last import put in and the entries
+ * whose `removed-by-author` tag this copy set (absent when none). The tag is per card and one card can be in
+ * several shared decks: only the copy that flagged a card clears the tag, and only once no other copy flags it.
+ */
 export interface SharedLink {
 	sourceId: string;
 	version: number;
 	entryIds: number[];
+	flagged?: number[];
+}
+
+function entryList(v: unknown): number[] {
+	return Array.isArray(v) ? v.filter((e): e is number => typeof e === 'number' && Number.isInteger(e) && e > 0) : [];
 }
 
 export function sharedDeckId(sourceId: string): string {
@@ -32,8 +41,8 @@ export function sharedLinkOf(extra: Record<string, unknown> | undefined): Shared
 	if (typeof s !== 'object' || s === null) return null;
 	const o = s as Record<string, unknown>;
 	if (typeof o.sourceId !== 'string' || typeof o.version !== 'number' || !Array.isArray(o.entryIds)) return null;
-	const entryIds = o.entryIds.filter((e): e is number => typeof e === 'number' && Number.isInteger(e) && e > 0);
-	return { sourceId: o.sourceId, version: o.version, entryIds };
+	const flagged = entryList(o.flagged);
+	return { sourceId: o.sourceId, version: o.version, entryIds: entryList(o.entryIds), ...(flagged.length > 0 ? { flagged } : {}) };
 }
 
 export interface MergeCard {
@@ -47,6 +56,8 @@ export interface MergeInput {
 	words: readonly ResolvedWord[];
 	previous: SharedLink | null;
 	cards: readonly MergeCard[];
+	/** The entries another live shared-deck copy lists in its `flagged`: their tag stays. */
+	flaggedElsewhere?: readonly number[];
 }
 
 export interface MergeResult {
@@ -61,7 +72,10 @@ export interface MergeResult {
 
 /** planSharedMerge: the sets of merge.json, in deck order. */
 export function planSharedMerge(input: MergeInput): MergeResult {
-	const previous = input.previous?.sourceId === input.deck.sourceId ? new Set(input.previous.entryIds) : new Set<number>();
+	const same = input.previous?.sourceId === input.deck.sourceId ? input.previous : null;
+	const previous = new Set(same?.entryIds ?? []);
+	const flaggedBefore = new Set(same?.flagged ?? []);
+	const elsewhere = new Set(input.flaggedElsewhere ?? []);
 	const inDeck = new Set<number>();
 	const tagged = new Set<number>();
 	for (const c of input.cards) {
@@ -90,11 +104,18 @@ export function planSharedMerge(input: MergeInput): MergeResult {
 		if (inDeck.has(e)) out.already.push(e);
 		else if (previous.has(e)) out.keptOut.push(e);
 		else out.added.push(e);
-		if (tagged.has(e)) out.unflagged.push(e);
+		// Back in this version: this copy's flag goes, the tag too unless another copy still flags the card.
+		if (flaggedBefore.has(e) && tagged.has(e) && !elsewhere.has(e)) out.unflagged.push(e);
 	}
+	const flagged = new Set<number>();
+	for (const e of flaggedBefore) if (!matched.has(e)) flagged.add(e);
 	for (const e of previous) {
-		if (!matched.has(e) && inDeck.has(e) && !tagged.has(e)) out.flagged.push(e);
+		if (matched.has(e) || !inDeck.has(e) || flaggedBefore.has(e)) continue;
+		flagged.add(e);
+		// A card another copy tagged already gets no second write.
+		if (!tagged.has(e)) out.flagged.push(e);
 	}
+	if (flagged.size > 0) out.shared.flagged = [...flagged];
 	return out;
 }
 
@@ -132,11 +153,17 @@ export function planSharedImport(
 	const storedExtra = extraOf(raw, 'decks', deckId);
 	const previous = existing === null ? null : sharedLinkOf(storedExtra);
 	const vocab = raw.cards.filter((c) => c.kind === 'vocab');
+	const flaggedElsewhere: number[] = [];
+	for (const d of raw.decks) {
+		if (d.id === deckId || !d.id.startsWith(SHARED_DECK_PREFIX)) continue;
+		flaggedElsewhere.push(...(sharedLinkOf(extraOf(raw, 'decks', d.id))?.flagged ?? []));
+	}
 	const merge = planSharedMerge({
 		deck: preview.deck,
 		words: preview.words,
 		previous,
-		cards: vocab.map((c) => ({ entryId: c.entryId, inDeck: c.deckIds.includes(deckId), tags: c.tags ?? [] }))
+		cards: vocab.map((c) => ({ entryId: c.entryId, inDeck: c.deckIds.includes(deckId), tags: c.tags ?? [] })),
+		flaggedElsewhere
 	});
 	const firstWord = new Map<number, ResolvedWord>();
 	for (const w of preview.words) if (w.entryId !== null && !firstWord.has(w.entryId)) firstWord.set(w.entryId, w);
