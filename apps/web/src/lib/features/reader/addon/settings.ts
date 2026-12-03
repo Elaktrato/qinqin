@@ -8,7 +8,7 @@ export const TRIGGER_KEYS = ['shift', 'alt', 'ctrl', 'none'] as const;
 export type TriggerKey = (typeof TRIGGER_KEYS)[number];
 
 export interface AddonSettings {
-	/** The server's origin (`https://host[:port]`), '' until set. */
+	/** The server's origin (`https://host[:port]`, or `http://` to a private host), '' until set. */
 	server: string;
 	/** The personal access token, '' until set. */
 	token: string;
@@ -19,23 +19,72 @@ export interface AddonSettings {
 
 export const DEFAULT_SETTINGS: Readonly<AddonSettings> = Object.freeze({ server: '', token: '', workspaceId: null, trigger: 'shift' });
 
+function ipv4(host: string): number[] | null {
+	const m = /^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/.exec(host);
+	if (!m) return null;
+	const parts = m.slice(1).map(Number);
+	return parts.every((n) => n <= 255) ? parts : null;
+}
+
 /**
- * normalizeServer turns what the learner typed into the server's origin: http or https only (https when no scheme is
- * given), no credentials, any path dropped (the API is always at /api/ of the origin). Null when it is not one.
+ * isPrivateHost: whether plain http may be used for this host (as URL.hostname writes it: IPv6 in brackets). The
+ * Android shell's rule, kept identical to apps/android/src/firstrun/address.ts (cleartext.test.ts compares them):
+ * localhost, *.localhost, *.local, a single-label name (a home network name such as `nas`), 127/8, 10/8,
+ * 172.16/12, 192.168/16, 169.254/16, and IPv6 ::1, fc00::/7 and fe80::/10. Not 100.64/10 (carrier-grade NAT).
  */
-export function normalizeServer(input: string): string | null {
+export function isPrivateHost(host: string): boolean {
+	const h = host.toLowerCase().replace(/\.$/, '');
+	if (h.startsWith('[') && h.endsWith(']')) {
+		const v6 = h.slice(1, -1);
+		if (v6 === '::1') return true;
+		const first = v6.split(':')[0];
+		if (first === '') return false;
+		const n = parseInt(first, 16);
+		return (n >= 0xfc00 && n <= 0xfdff) || (n >= 0xfe80 && n <= 0xfebf);
+	}
+	const v4 = ipv4(h);
+	if (v4) {
+		const [a, b] = v4;
+		return a === 127 || a === 10 || (a === 172 && b >= 16 && b <= 31) || (a === 192 && b === 168) || (a === 169 && b === 254);
+	}
+	if (h === 'localhost' || h.endsWith('.localhost') || h.endsWith('.local')) return true;
+	return !h.includes('.');
+}
+
+/** Why an address cannot be the server: not an http(s) address at all, or plain http to a public host. */
+export type ServerProblem = 'server' | 'insecure';
+
+function parseServer(input: string): { origin: string } | { problem: ServerProblem } {
 	const text = input.trim();
-	if (text === '') return null;
+	if (text === '') return { problem: 'server' };
 	const withScheme = /^[a-z][a-z0-9+.-]*:/i.test(text) ? text : `https://${text}`;
 	let url: URL;
 	try {
 		url = new URL(withScheme);
 	} catch {
-		return null;
+		return { problem: 'server' };
 	}
-	if (url.protocol !== 'https:' && url.protocol !== 'http:') return null;
-	if (url.hostname === '' || url.username !== '' || url.password !== '') return null;
-	return url.origin;
+	if (url.protocol !== 'https:' && url.protocol !== 'http:') return { problem: 'server' };
+	if (url.hostname === '' || url.username !== '' || url.password !== '') return { problem: 'server' };
+	// The token goes with every request (#330 review): plain http only on the person's own network.
+	if (url.protocol === 'http:' && !isPrivateHost(url.hostname)) return { problem: 'insecure' };
+	return { origin: url.origin };
+}
+
+/**
+ * normalizeServer turns what the learner typed into the server's origin: https (when no scheme is given, too), or
+ * http to a private host only (isPrivateHost), no credentials, any path dropped (the API is always at /api/ of the
+ * origin). Null when it is not one; serverProblem says why.
+ */
+export function normalizeServer(input: string): string | null {
+	const r = parseServer(input);
+	return 'origin' in r ? r.origin : null;
+}
+
+/** serverProblem: why normalizeServer refuses `input`, null when it accepts it. */
+export function serverProblem(input: string): ServerProblem | null {
+	const r = parseServer(input);
+	return 'problem' in r ? r.problem : null;
 }
 
 /** readSettings: the stored settings, each member checked; anything unusable is its default. */

@@ -4286,6 +4286,7 @@
 	"reader.addon.options.origin.hint": "If your server's administrator set QINQIN_EXTENSION_ORIGINS, it must list this address. Firefox gives every installation its own.",
 	"reader.addon.options.origin.title": "This add-on's address",
 	"reader.addon.options.privacy": "Only the sentence you point at is sent to your server, never the page's address or the rest of the page.",
+	"reader.addon.options.problem.insecure": "Plain http:// is only for a server on your own network: the add-on sends your access token with every request, and anyone on the way could read it. Use the server's https:// address.",
 	"reader.addon.options.problem.other": "Something went wrong. Try again.",
 	"reader.addon.options.problem.server": "Enter the server's address, starting with https:// or http://.",
 	"reader.addon.options.problem.token": "The server did not accept this token. Check it, or make a new one.",

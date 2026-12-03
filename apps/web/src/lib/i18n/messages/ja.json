@@ -4286,6 +4286,7 @@
 	"reader.addon.options.origin.hint": "サーバーの管理者がQINQIN_EXTENSION_ORIGINSを設定している場合は、このアドレスを含める必要があります。Firefoxではインストールごとに異なるアドレスになります。",
 	"reader.addon.options.origin.title": "この拡張機能のアドレス",
 	"reader.addon.options.privacy": "サーバーに送信されるのは、ポインターを合わせた文だけです。ページのアドレスやページのほかの部分は送信されません。",
+	"reader.addon.options.problem.insecure": "暗号化されない http:// は、自分のネットワーク内のサーバーにだけ使えます。この拡張機能はリクエストのたびにアクセストークンを送るため、途中で誰かに読まれるおそれがあります。サーバーの https:// のアドレスを使ってください。",
 	"reader.addon.options.problem.other": "問題が発生しました。もう一度お試しください。",
 	"reader.addon.options.problem.server": "https:// または http:// で始まるサーバーのアドレスを入力してください。",
 	"reader.addon.options.problem.token": "サーバーがこのトークンを受け付けませんでした。トークンを確認するか、新しく作成してください。",

@@ -66,7 +66,9 @@ hover with the trigger key).
    limited to one workspace is refused). Choose an expiry; you can revoke the token there at any time. See
    [API access tokens](API-Access-tokens).
 2. In the add-on's options: your **server address** (`https://qinqin.example.org`), the **access token**, then
-   **Check**. "Connected." means the server took the token.
+   **Check**. "Connected." means the server took the token. Plain `http://` works only for a server on your own
+   network (`localhost`, `192.168.…`, `10.…`, a name without dots or ending in `.local`), as in the Android app: the
+   add-on sends the token with every request, and over plain http anyone on the way could read it.
 3. Choose the **workspace**: lookups use its study language, and new cards go to it.
 4. Choose the **trigger key**: Shift (default), Alt (Option), Ctrl, or none (look up on plain hover; a held Ctrl
    or Cmd still leaves the page alone). Inside a popup, Shift always looks up the popup's words, as in the reader.

@@ -290,6 +290,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 - **Catalogue imports** (#330 review infra-2): the Aozora and Gutenberg client now refuses the same addresses as every
   other outbound request (cloud metadata, carrier-grade NAT, NAT64 and 6to4 forms of loopback and link-local), not
   only private and loopback ones.
+- **Lookup add-on and plain http** (#330 review webclient-1): the add-on takes an `http://` server only on your own
+  network (as the Android app does) and says why on its options page; it sends its access token with every request,
+  which plain http to a public server would expose. A saved public `http://` address is dropped: enter the server's
+  `https://` address again.
 
 ## Security
 

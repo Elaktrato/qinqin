@@ -1618,6 +1618,7 @@
 	"practice.translation.source.tatoeba": "Source button: example sentences from Tatoeba (a proper name, the sentence collection tatoeba.org).",
 	"practice.translation.title": "Title of the translation drill (#307) on the Practice list and its rounds.",
 	"practice.translation.translations": "Heading over one to three translations the AI gives (and, in the drill, the original sentence).",
+	"reader.addon.options.problem.insecure": "Shown when the learner enters a plain http address of a public server in the lookup add-on's options. Private network = home or school network (localhost, 192.168.x.x, a name without dots).",
 	"reader.addon.popup.hint.off": "Under the switch in the add-on's toolbar panel while the switch is off.",
 	"reader.addon.popup.hint.plain": "Under the switch in the add-on's toolbar panel, when no trigger key is chosen (plain hover looks up).",
 	"reader.addon.popup.hint.shift": "Under the switch in the add-on's toolbar panel, when the trigger key chosen on the options page is Shift.",
