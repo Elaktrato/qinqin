@@ -11,6 +11,9 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   tagged `removed-by-author`; absent when empty). Only the copy that flagged a card clears the tag, and only when no
   other live shared-deck copy still flags it (new case input `flaggedElsewhere`); importing or updating another deck
   never clears it (review web-3). Three new cases; three cases gain `flagged`.
+- **`shared-decks/merge.json`:** the `shared` member also gains `keptOut` (the entries the importer took out that the
+  version no longer has; absent when empty), so a word the importer took out stays out when the author drops it in
+  one version and brings it back in a later one (review web-4). Three new cases; one case gains `keptOut`.
 
 ## #335 — community: group activity feed (contract 116)
 

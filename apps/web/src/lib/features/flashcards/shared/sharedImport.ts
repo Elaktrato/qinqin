@@ -16,14 +16,17 @@ export const SHARED_DECK_PREFIX = 'd-shr-';
 export const FLAG_TAG = 'removed-by-author';
 
 /**
- * The deck row's `shared` member: the source, its version, the entries the last import put in and the entries
- * whose `removed-by-author` tag this copy set (absent when none). The tag is per card and one card can be in
- * several shared decks: only the copy that flagged a card clears the tag, and only once no other copy flags it.
+ * The deck row's `shared` member: the source, its version, the entries the last import put in, the entries the
+ * importer took out that this version no longer has (`keptOut`, so they stay out if the author brings them back)
+ * and the entries whose `removed-by-author` tag this copy set (`flagged`); both absent when empty. The tag is per
+ * card and one card can be in several shared decks: only the copy that flagged a card clears the tag, and only
+ * once no other copy flags it.
  */
 export interface SharedLink {
 	sourceId: string;
 	version: number;
 	entryIds: number[];
+	keptOut?: number[];
 	flagged?: number[];
 }
 
@@ -41,8 +44,15 @@ export function sharedLinkOf(extra: Record<string, unknown> | undefined): Shared
 	if (typeof s !== 'object' || s === null) return null;
 	const o = s as Record<string, unknown>;
 	if (typeof o.sourceId !== 'string' || typeof o.version !== 'number' || !Array.isArray(o.entryIds)) return null;
+	const keptOut = entryList(o.keptOut);
 	const flagged = entryList(o.flagged);
-	return { sourceId: o.sourceId, version: o.version, entryIds: entryList(o.entryIds), ...(flagged.length > 0 ? { flagged } : {}) };
+	return {
+		sourceId: o.sourceId,
+		version: o.version,
+		entryIds: entryList(o.entryIds),
+		...(keptOut.length > 0 ? { keptOut } : {}),
+		...(flagged.length > 0 ? { flagged } : {})
+	};
 }
 
 export interface MergeCard {
@@ -74,7 +84,10 @@ export interface MergeResult {
 export function planSharedMerge(input: MergeInput): MergeResult {
 	const same = input.previous?.sourceId === input.deck.sourceId ? input.previous : null;
 	const previous = new Set(same?.entryIds ?? []);
+	const keptBefore = new Set(same?.keptOut ?? []);
 	const flaggedBefore = new Set(same?.flagged ?? []);
+	// Every entry an earlier import put in; one not in the deck now was taken out (or deleted) by the importer.
+	const remembered = new Set([...previous, ...keptBefore, ...flaggedBefore]);
 	const elsewhere = new Set(input.flaggedElsewhere ?? []);
 	const inDeck = new Set<number>();
 	const tagged = new Set<number>();
@@ -102,7 +115,7 @@ export function planSharedMerge(input: MergeInput): MergeResult {
 		matched.add(e);
 		out.shared.entryIds.push(e);
 		if (inDeck.has(e)) out.already.push(e);
-		else if (previous.has(e)) out.keptOut.push(e);
+		else if (remembered.has(e)) out.keptOut.push(e);
 		else out.added.push(e);
 		// Back in this version: this copy's flag goes, the tag too unless another copy still flags the card.
 		if (flaggedBefore.has(e) && tagged.has(e) && !elsewhere.has(e)) out.unflagged.push(e);
@@ -115,6 +128,10 @@ export function planSharedMerge(input: MergeInput): MergeResult {
 		// A card another copy tagged already gets no second write.
 		if (!tagged.has(e)) out.flagged.push(e);
 	}
+	// Taken out and not in this version: remembered, so a later version bringing it back keeps it out.
+	const keptOut = new Set<number>();
+	for (const e of [...previous, ...keptBefore]) if (!matched.has(e) && !inDeck.has(e)) keptOut.add(e);
+	if (keptOut.size > 0) out.shared.keptOut = [...keptOut];
 	if (flagged.size > 0) out.shared.flagged = [...flagged];
 	return out;
 }

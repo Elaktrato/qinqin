@@ -278,6 +278,8 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Fixed
 
+- **Shared decks: words you took out** (#142, contract 118): a word you had taken out of your copy came back when
+  the author dropped it in one version and brought it back in a later one. It now stays out.
 - **Shared decks: the `removed-by-author` tag** (#142, contract 118): importing or updating one shared deck could
   take away the tag another shared deck had put on a card both share. Only the deck that tagged a card takes the tag
   away now, and only when no other deck still has it tagged.

@@ -124,3 +124,19 @@ describe('flags of several shared decks on one card (review web-3)', () => {
 		expect(row.extra.tags ?? []).toEqual([]);
 	});
 });
+
+describe('a word the importer took out, across an author removal and return (review web-4)', () => {
+	const w = (entryId: number) => ({ written: `w${entryId}`, reading: '', entryId });
+
+	it('stays out', () => {
+		// v1 imported 1 and 2; the learner took 2 out of the deck (card 2 no longer lists it).
+		const cards = [
+			{ entryId: 1, inDeck: true, tags: [] },
+			{ entryId: 2, inDeck: false, tags: [] }
+		];
+		const v2 = planSharedMerge({ deck: { sourceId: SRC, version: 2 }, words: [w(1)], previous: { sourceId: SRC, version: 1, entryIds: [1, 2] }, cards });
+		const v3 = planSharedMerge({ deck: { sourceId: SRC, version: 3 }, words: [w(1), w(2)], previous: v2.shared, cards });
+		expect(v3.added).toEqual([]);
+		expect(v3.keptOut).toEqual([2]);
+	});
+});
