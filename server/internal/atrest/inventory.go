@@ -126,6 +126,7 @@ var Inventory = []Entry{
 	{"users", "password_changed_at", NotSecret, "a date"},
 	{"users", "username_key", NotSecret, "folded user name for uniqueness"},
 	{"registration_requests", "username_key", NotSecret, "folded user name of a waiting sign-up, for uniqueness (#321)"},
+	{"challenge_members", "challenge_id", NotSecret, "the id of a group challenge (#334), not a sign-in challenge"},
 }
 
 // secretWords are the parts (split at "_") of a column name that make it
