@@ -278,6 +278,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Fixed
 
+- **The Docker image carries the Go dependency licence texts**: `/usr/share/licenses/qinqin-go/` holds the
+  `LICENSE`, `NOTICE` and `COPYING` files of every Go module compiled into the server and the Go standard library's
+  licence (`LICENSING.md`, "Dependencies"); the image build collects them with `go-licenses` and fails when one is
+  missing.
 - **Stroke player** (#18): **Play** draws the strokes one by one over the outline (before, the whole character stayed
   drawn and one stroke flickered); **Play** after **Pause** plays every stroke again; the page no longer jumps by
   about 37 px when the stroke data arrives; the progress line is empty while **Loop** runs. Checked in a real browser

@@ -123,3 +123,21 @@ test('the image installs the vertical Japanese model with the OCR (#152)', () =>
 	const wf = readFileSync(join(root, '.github/workflows/build.yml'), 'utf8');
 	assert.match(wf, /apt-get install -y tesseract-ocr tesseract-ocr-jpn-vert/);
 });
+
+// The image carries the licence texts of the Go modules in the binary: go-licenses, installed by
+// exact version (the security workflow's), saves them in the build stage, and the runtime stage
+// copies them to /usr/share/licenses/qinqin-go with the Go standard library's licence.
+test('the image ships the Go dependency licence texts', () => {
+	const df = readFileSync(join(root, 'Dockerfile'), 'utf8');
+	const build = df.split(/^FROM /m).filter((p) => /^\S+ AS build\b/.test(p));
+	assert.equal(build.length, 1, 'stage build exists');
+	const pin = /^ARG GO_LICENSES_VERSION=(v\d+\.\d+\.\d+)$/m.exec(build[0]);
+	assert.ok(pin, 'go-licenses pinned to an exact version');
+	const wf = readFileSync(join(root, '.github/workflows/security.yml'), 'utf8');
+	assert.equal(/GO_LICENSES_VERSION: (\S+)/.exec(wf)?.[1], pin[1], 'the same version as the security workflow');
+	assert.match(build[0], /go install "github\.com\/google\/go-licenses\/v2@\$\{GO_LICENSES_VERSION\}"/);
+	assert.match(build[0], /go-licenses save \.\/cmd\/qinqin --ignore qinqin --save_path \/out\/licenses/);
+	assert.match(build[0], /cp "\$\(go env GOROOT\)\/LICENSE" \/out\/licenses\/std\/LICENSE/);
+	assert.match(df, /^COPY --from=build \/out\/licenses \/usr\/share\/licenses\/qinqin-go$/m);
+	assert.match(readFileSync(join(root, 'LICENSING.md'), 'utf8'), /\/usr\/share\/licenses\/qinqin-go\//);
+});
