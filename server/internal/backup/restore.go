@@ -29,6 +29,7 @@ import (
 	"qinqin/internal/lang"
 	"qinqin/internal/library"
 	"qinqin/internal/permissions"
+	"qinqin/internal/storage"
 	"qinqin/internal/study"
 	"qinqin/internal/study/rows"
 	"qinqin/internal/themes"
@@ -248,6 +249,18 @@ func Restore(ctx context.Context, d RestoreDeps, userID, keepSessionID int64, a 
 		var err error
 		if pm, err = permsOf(ctx, d.DB, userID); err != nil {
 			return err
+		}
+		// The books go through the books quota exactly as an import would
+		// (#330 review uploads-2); the restore replaces every book, so what
+		// the user holds there now is not counted.
+		if len(a.bookFiles) > 0 && pm.texts {
+			var adding int64
+			for id := range a.bookFiles {
+				adding += a.sizes[BookName(id)]
+			}
+			if err := storage.CheckQuota(ctx, d.DB, d.DataDir, userID, storage.CatBooks, adding, true); err != nil {
+				return err
+			}
 		}
 		if _, err := WriteSafetyExport(ctx, d, userID); err != nil {
 			return err

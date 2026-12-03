@@ -30,6 +30,10 @@ If your group's settings do not let you change the interface language or the the
 restore follows them as the app does: your current interface language, own themes and theme choice stay, and the
 backup's books are left out. The app says what was kept or left out when the restore is done.
 
+A storage quota applies to a restore's books as to an upload: if the backup's books do not fit your books quota,
+the restore stops before anything changes and says so. Your current books are not counted, since the restore
+replaces them.
+
 Words are matched by dictionary identity, not internal id, so a backup restores onto another server. Cards, reviews, edits, personal notes, known-word marks and sentences of words that server does not have are dropped, never guessed: the report lists them and you must tick "drop them". Install the dictionary and restore again to bring them back.
 
 Limits and side effects:

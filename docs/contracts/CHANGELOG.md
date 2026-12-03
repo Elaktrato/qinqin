@@ -5,6 +5,13 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #330 review — backup, storage: a restore's books keep the books quota (contract 126)
+
+- **Personal restore** (`backup/README.md`, `storage/README.md`, `auth/errors.json`): a book file must be a list of
+  chapters within an EPUB import's limits, else the stage is invalid; applying a restore checks the archive's books
+  against the `books` quota (the current books not counted) and ends with the stage error `quota_exceeded` when they
+  do not fit.
+
 ## #330 review — backup, group permissions: a restore applies the permissions (contract 125)
 
 - **Personal restore** (`backup/README.md`, `group-permissions/keys.json` parts): without `changeLanguage`,

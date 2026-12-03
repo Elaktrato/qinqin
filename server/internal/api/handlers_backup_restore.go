@@ -11,6 +11,7 @@ import (
 	"qinqin/internal/auth"
 	"qinqin/internal/backup"
 	"qinqin/internal/intake"
+	"qinqin/internal/storage"
 )
 
 type stageView struct {
@@ -282,6 +283,8 @@ func (s *server) runRestore(st *restoreStage, keepSession int64, drop bool) {
 		serr = &stageError{Code: backup.CodeInvalid, Message: "This backup cannot be restored on this server. Nothing was changed."}
 	case errors.Is(err, backup.ErrUserGone):
 		serr = &stageError{Code: "not_found", Message: "The account no longer exists."}
+	case errors.As(err, new(*storage.QuotaExceeded)):
+		serr = &stageError{Code: "quota_exceeded", Message: "This backup's books do not fit your storage quota. Nothing was changed."}
 	default:
 		log.Printf("restore of user %d failed: %v", st.userID, err)
 		serr = &stageError{Code: "internal", Message: "The restore failed. Nothing was changed."}

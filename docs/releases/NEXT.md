@@ -363,6 +363,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   an account only where it could otherwise make one.
 - **Changing your address with a passkey account** (#330 review accounts): it asks for your second step (a recovery
   code or the passkey) as an account with an authenticator does.
+- **Restoring a backup and storage quotas** (#330 review uploads-2, contract 126): a restore checks the backup's
+  books against your books quota (your current books, which it replaces, not counted) and stops before anything
+  changes when they do not fit. A book file in a backup must be a list of chapters within the limits of an epub
+  import; a hand-edited archive with anything else is refused when it is checked.
 - **Restoring a backup follows your group's permissions** (#330 review authz-1, contract 125): without the
   permission to change the interface language or the theme, or to upload books and texts, a personal restore keeps
   the current language, own themes and theme choice and leaves the backup's books out, and says so when it is done.

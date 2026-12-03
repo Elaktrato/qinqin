@@ -163,7 +163,10 @@ Upload 128 MiB (a server never PRODUCES an archive above its own upload cap, 2 G
 the export is refused with `backup_too_large_to_restore`); manifest 1 MiB; one JSONL line 1 MiB; a JSON array file or book file 64 MiB; all
 entries together 2 GiB; at most 10 000 entries; a row value 256 KiB; names exactly as above, no
 duplicates; book files only for ids listed in `library/books.json`. Entry names are never joined into
-a path: only integer book ids build file names.
+a path: only integer book ids build file names. A book file is read as a list of chapters (`[{"title",
+"paragraphs": [[{"text", "ruby"}]], "vertical"}]`, every field of its type) within an EPUB import's limits: 32 MiB
+of text, 2,000,000 runs, 500,000 paragraphs, 2000 chapters; anything else makes the stage invalid (#330 review
+uploads-2).
 
 ## Remapping on restore
 
@@ -218,7 +221,9 @@ ids) is restored unchanged. Cases: the `lookups:` rows of `remap.json`; the samp
 At most 2,000,000 events (`backup_too_many_events`), one restore applied at a time server-wide
 (`restore_busy`, Retry-After 30), event `ts` normalised to UTC whole seconds like a normal push, a card
 id collision after remapping makes the stage invalid (never fails at apply), safety exports: newest three
-or one week.
+or one week. The archive's books go through the user's `books` storage quota (`storage/README.md`) as an upload
+does, counted by the book files' sizes, with the user's current books not counted (the restore replaces them):
+over it, the apply ends with the stage error **`quota_exceeded`** and nothing changes (#330 review uploads-2).
 
 ## Restore rules in short
 

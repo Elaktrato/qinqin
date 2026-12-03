@@ -120,7 +120,8 @@ it is stored. An epub counts the larger of the file and the chapters it stores (
 be up to 200 times its compressed size). `used + size > limit` for the category or the total answers **413
 `quota_exceeded`** with `category` (a key), `usedBytes` and `limitBytes`. A personal or group dictionary counts
 towards the total by what it unpacks to (`yomitan/README.md`). The administrators' pack and dictionary uploads,
-backup uploads and theme imports are not checked. A quota never deletes anything; lowering one below a user's usage only refuses new uploads.
+backup uploads and theme imports are not checked; applying a personal restore checks the archive's books against
+`books`, without the books it replaces (stage error `quota_exceeded`, `backup/README.md`, #330 review uploads-2). A quota never deletes anything; lowering one below a user's usage only refuses new uploads.
 
 `GET /api/account/storage` answers the caller's own files by category (measured now), the limits that apply, and
 `near` (at least `nearShare` of a limit) and `full` (at or over a limit). Settings → Account → Storage shows it.
