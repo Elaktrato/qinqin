@@ -22,6 +22,17 @@ vi.mock('$lib/api/announcements', () => ({
 	deleteAnnouncement: vi.fn()
 }));
 
+vi.mock('$lib/api/classes', () => ({
+	groupAssignments: vi.fn(async () => []),
+	assignmentProgress: vi.fn(async () => []),
+	createAssignment: vi.fn(),
+	editAssignment: vi.fn(),
+	deleteAssignment: vi.fn(),
+	markAssignment: vi.fn()
+}));
+
+vi.mock('$lib/classes/targets', () => ({ loadTargets: vi.fn(async () => []) }));
+
 import * as api from '$lib/api/groups';
 import { ApiError } from '$lib/api/client';
 import { primaryActions } from '$lib/ui/testing/primary';
