@@ -23,6 +23,7 @@
 - [Weekly summary](Weekly-summary)
 - [Milestones](Milestones)
 - [Friends](Friends)
+- [Group challenges](Group-challenges)
 - [Journal sharing](Journal-sharing)
 - [Shared library](Shared-library)
 - [Shared mnemonics](Shared-mnemonics)
