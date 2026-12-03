@@ -289,6 +289,20 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   and corrections), challenge targets, published decks, reminder facts and reactions to milestones now follow the
   restored workspace's new id. Before, the next visit to the shared journal deleted the shares, you dropped out of
   your challenges and re-publishing a deck made a second deck.
+- **Shared decks: updates interrupted half-way** (#142): when the server kept a newer version of one of your cards
+  (changed on another device a moment before), an update could save the new version of your copy without that
+  word, and later updates then treated it as one you had taken out. The update now finishes the missing words.
+- **Shared decks: words you took out** (#142, contract 118): a word you had taken out of your copy came back when
+  the author dropped it in one version and brought it back in a later one. It now stays out.
+- **Shared decks: the `removed-by-author` tag** (#142, contract 118): importing or updating one shared deck could
+  take away the tag another shared deck had put on a card both share. Only the deck that tagged a card takes the tag
+  away now, and only when no other deck still has it tagged.
+- **Phone bottom bar and taps** (#188): a tap on a button right after typing in a field brought the bottom bar back
+  while the tap was still being delivered, so in the Android app a button just above the keyboard could miss the
+  tap. The bar now comes back only after the tap is over (it still steps aside at once).
+- **Shared deck updates and workspaces** (#142): switching workspace while **Update my copy…** was open could write
+  that workspace's update into the workspace switched to. The question now closes on a switch, and **Update** plans
+  again from the copy's current rows.
 - **Stroke player** (#18): **Play** draws the strokes one by one over the outline (before, the whole character stayed
   drawn and one stroke flickered); **Play** after **Pause** plays every stroke again; the page no longer jumps by
   about 37 px when the stroke data arrives; the progress line is empty while **Loop** runs. Checked in a real browser
