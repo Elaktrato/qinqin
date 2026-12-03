@@ -35,7 +35,14 @@ const (
 	oidcConfirmTTL     = 5 * time.Minute
 	oidcAuthTimeWindow = 10 * time.Minute
 	oidcClockSkew      = 2 * time.Minute
-	maxOIDCEntries     = 10000
+	maxOIDCEntries     = 10000 // entries bound to an account
+	// Anonymous entries (a sign-in's flow and handoff) have their own pool,
+	// as the passkey ceremonies do (#330 review accounts-2): at most
+	// maxOIDCAnonPerClient per client and maxOIDCAnon in all, a new one
+	// replacing the oldest instead of being refused.
+	maxOIDCAnon          = 2000
+	maxOIDCAnonPerClient = 8
+	maxOIDCPerUser       = 16
 )
 
 // Purposes of a flow.
@@ -57,8 +64,9 @@ type oidcEntry struct {
 	kind       string
 	purpose    string
 	providerID int64
-	userID     int64 // link, confirm: the account; a sign-in's handoff: 0
-	sessionID  int64 // link, confirm: the session that began
+	userID     int64  // link, confirm: the account; a sign-in's handoff: 0
+	client     string // a sign-in (userID 0): anonCeremonyClientKey of the caller
+	sessionID  int64  // link, confirm: the session that began
 	binding    string
 	invite     string
 	appReturn  bool
@@ -91,15 +99,41 @@ func (st *oidcStore) put(at time.Time, token string, e oidcEntry, ttl time.Durat
 	if st.m == nil {
 		st.m = map[string]oidcEntry{}
 	}
-	if len(st.m) >= maxOIDCEntries {
-		for k, v := range st.m {
-			if !v.expires.After(at) {
-				delete(st.m, k)
+	var anon, bound, mine int
+	var oldestAnon, oldestMine string
+	var oldestAnonAt, oldestMineAt time.Time
+	for k, v := range st.m {
+		if !v.expires.After(at) {
+			delete(st.m, k)
+			continue
+		}
+		same := false
+		if v.userID == 0 {
+			anon++
+			if oldestAnon == "" || v.expires.Before(oldestAnonAt) {
+				oldestAnon, oldestAnonAt = k, v.expires
+			}
+			same = e.userID == 0 && v.client == e.client
+		} else {
+			bound++
+			same = v.userID == e.userID
+		}
+		if same {
+			mine++
+			if oldestMine == "" || v.expires.Before(oldestMineAt) {
+				oldestMine, oldestMineAt = k, v.expires
 			}
 		}
-		if len(st.m) >= maxOIDCEntries {
-			return errOIDCStoreFull
-		}
+	}
+	switch {
+	case e.userID == 0 && mine >= maxOIDCAnonPerClient:
+		delete(st.m, oldestMine)
+	case e.userID == 0 && anon >= maxOIDCAnon:
+		delete(st.m, oldestAnon)
+	case e.userID != 0 && mine >= maxOIDCPerUser:
+		delete(st.m, oldestMine)
+	case e.userID != 0 && bound >= maxOIDCEntries:
+		return errOIDCStoreFull
 	}
 	e.expires = at.Add(ttl)
 	st.m[oidcKey(e.kind, token)] = e
@@ -235,7 +269,8 @@ func (s *server) beginFlow(w http.ResponseWriter, r *http.Request, p auth.OIDCPr
 // return?}: a sign-in (or sign-up) with the provider. Public; the
 // oidc-start bucket.
 func (s *server) handleOIDCStart(w http.ResponseWriter, r *http.Request) {
-	if !s.oidcStartAllowed(w, clientKeyString(s.clientIP(r))) {
+	client := anonCeremonyClientKey(s.clientIP(r))
+	if !s.oidcStartAllowed(w, client) {
 		return
 	}
 	var req struct {
@@ -262,7 +297,7 @@ func (s *server) handleOIDCStart(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 	}
-	s.beginFlow(w, r, p, oidcEntry{purpose: oidcLogin, invite: req.Invite, appReturn: req.Return == "app"})
+	s.beginFlow(w, r, p, oidcEntry{purpose: oidcLogin, client: client, invite: req.Invite, appReturn: req.Return == "app"})
 }
 
 func (s *server) oidcStartAllowed(w http.ResponseWriter, key string) bool {

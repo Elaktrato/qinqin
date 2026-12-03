@@ -167,3 +167,21 @@ func clientKeyString(a netip.Addr) string {
 	}
 	return a.String()
 }
+
+// anonCeremonyClientKey keys the anonymous ceremony routes (the passkey
+// sign-in options and the provider sign-in start) and their per-client share
+// of the in-memory stores: IPv4 as is, IPv6 masked to its /56 (#330 review
+// accounts-2). Coarser than clientKeyString's /64 because a single home
+// connection often gets a /56, i.e. 256 /64s, which would otherwise be 256
+// clients there.
+func anonCeremonyClientKey(a netip.Addr) string {
+	if !a.IsValid() {
+		return "unknown"
+	}
+	a = normAddr(a)
+	if a.Is6() {
+		p, _ := a.Prefix(56)
+		return p.String()
+	}
+	return a.String()
+}

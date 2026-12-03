@@ -41,17 +41,28 @@ const (
 
 const (
 	passkeyCeremonyTTL = 5 * time.Minute
-	maxCeremonies      = 10000
-	maxPasskeyBody     = 16 << 10
-	passkeyRPName      = "qinqin"
+	maxCeremonies      = 10000 // ceremonies bound to an account
+	// Anonymous ceremonies (a username-less sign-in) have their own pool
+	// (#330 review accounts-2): at most maxAnonPerClient per client
+	// (anonCeremonyClientKey) and maxAnonCeremonies in all; a new one
+	// replaces the client's (or, when the pool is full, everyone's) oldest
+	// instead of being refused, and never displaces an account's ceremony.
+	maxAnonCeremonies = 2000
+	maxAnonPerClient  = 8
+	// An account keeps at most this many open ceremonies and confirmations;
+	// a new one replaces its oldest.
+	maxCeremoniesPerUser = 16
+	maxPasskeyBody       = 16 << 10
+	passkeyRPName        = "qinqin"
 )
 
 // passkeyCeremony is one ceremony in flight (or a finished confirmation).
 type passkeyCeremony struct {
 	kind        string
-	userID      int64 // 0 for a username-less sign-in
-	sessionID   int64 // register, confirm, confirmed: the session that began it
-	challengeID int64 // mfa: the second-step challenge it answers
+	userID      int64  // 0 for a username-less sign-in
+	client      string // a username-less sign-in: anonCeremonyClientKey of the caller
+	sessionID   int64  // register, confirm, confirmed: the session that began it
+	challengeID int64  // mfa: the second-step challenge it answers
 	name        string
 	data        webauthn.SessionData
 	expires     time.Time
@@ -76,15 +87,41 @@ func (c *ceremonyStore) put(at time.Time, pc passkeyCeremony) (string, error) {
 	if c.m == nil {
 		c.m = map[string]passkeyCeremony{}
 	}
-	if len(c.m) >= maxCeremonies {
-		for k, v := range c.m {
-			if !v.expires.After(at) {
-				delete(c.m, k)
+	var anon, bound, mine int
+	var oldestAnon, oldestMine string
+	var oldestAnonAt, oldestMineAt time.Time
+	for k, v := range c.m {
+		if !v.expires.After(at) {
+			delete(c.m, k)
+			continue
+		}
+		same := false
+		if v.userID == 0 {
+			anon++
+			if oldestAnon == "" || v.expires.Before(oldestAnonAt) {
+				oldestAnon, oldestAnonAt = k, v.expires
+			}
+			same = pc.userID == 0 && v.client == pc.client
+		} else {
+			bound++
+			same = v.userID == pc.userID
+		}
+		if same {
+			mine++
+			if oldestMine == "" || v.expires.Before(oldestMineAt) {
+				oldestMine, oldestMineAt = k, v.expires
 			}
 		}
-		if len(c.m) >= maxCeremonies {
-			return "", errCeremoniesFull
-		}
+	}
+	switch {
+	case pc.userID == 0 && mine >= maxAnonPerClient:
+		delete(c.m, oldestMine)
+	case pc.userID == 0 && anon >= maxAnonCeremonies:
+		delete(c.m, oldestAnon)
+	case pc.userID != 0 && mine >= maxCeremoniesPerUser:
+		delete(c.m, oldestMine)
+	case pc.userID != 0 && bound >= maxCeremonies:
+		return "", errCeremoniesFull
 	}
 	token := auth.NewOpaqueToken()
 	pc.expires = at.Add(passkeyCeremonyTTL)
@@ -325,7 +362,8 @@ func (s *server) handlePasskeyLoginBegin(w http.ResponseWriter, r *http.Request)
 	// visit (the browser's autofill), which must not use up the password
 	// sign-in's client bucket. Nothing is verified here; finish spends the
 	// sign-in buckets.
-	if ok, retry := s.authLimiter("passkey-begin").Allow(clientKeyString(s.clientIP(r))); !ok {
+	client := anonCeremonyClientKey(s.clientIP(r))
+	if ok, retry := s.authLimiter("passkey-begin").Allow(client); !ok {
 		s.logThrottled("passkey-begin")
 		writeRateLimited(w, retry)
 		return
@@ -339,7 +377,7 @@ func (s *server) handlePasskeyLoginBegin(w http.ResponseWriter, r *http.Request)
 		writeInternal(w, r)
 		return
 	}
-	s.beginAnswer(w, r, passkeyCeremony{kind: ceremonyLogin, data: *data}, assertion.Response)
+	s.beginAnswer(w, r, passkeyCeremony{kind: ceremonyLogin, client: client, data: *data}, assertion.Response)
 }
 
 // handlePasskeyLoginFinish serves POST /api/auth/passkey/finish {ceremony,
