@@ -4,6 +4,7 @@ import (
 	"context"
 	"database/sql"
 	"errors"
+	"slices"
 	"strings"
 	"testing"
 	"time"
@@ -260,7 +261,7 @@ func TestReportsAreStoredOnlyForKnownTargetsAndOncePerReporter(t *testing.T) {
 		why string
 	}{
 		{safety.ReportInput{Target: safety.Target{Kind: safety.KindUser, ID: w.ann}, Reason: "rude"}, "an unknown reason"},
-		{safety.ReportInput{Target: safety.Target{Kind: "deck", ID: 1}, Reason: "spam"}, "a kind no feature registered"},
+		{safety.ReportInput{Target: safety.Target{Kind: unregisteredKind(), ID: 1}, Reason: "spam"}, "a kind no feature registered"},
 		{safety.ReportInput{Target: safety.Target{Kind: "nope", ID: 1}, Reason: "spam"}, "an unknown kind"},
 		{safety.ReportInput{Target: safety.Target{Kind: safety.KindUser, ID: w.ann}, Reason: "other", Note: strings.Repeat("x", 1001)}, "a note too long"},
 		{safety.ReportInput{Target: safety.Target{Kind: safety.KindUser, ID: w.ann}, Reason: "other", Note: "bell\a"}, "a control character"},
@@ -338,11 +339,26 @@ func TestTheGroupQueueHidesTheReporterAndReportsAboutTheViewer(t *testing.T) {
 	}
 }
 
+// unregisteredKind is a reserved content kind no feature has registered yet
+// (once every one is, an unknown name stands in).
+func unregisteredKind() string {
+	for _, k := range safety.ReservedKinds() {
+		if !slices.Contains(safety.Kinds(), k) {
+			return k
+		}
+	}
+	return "nope"
+}
+
+// testKindName is the content kind testKind registers: not a feature's kind,
+// as the features' kinds are registered in this test binary too.
+const testKindName = "testComment"
+
 // testKind registers a content kind for the test: items 1..3 owned by
 // owner, in group (0: none); item 3 is not visible to anyone but the owner.
 func testKind(t *testing.T, owner, group int64) {
 	t.Helper()
-	undo := safety.RegisterKind(safety.ContentKind{Name: "deckComment", Lookup: func(_ context.Context, _ safety.Queryer, viewer, id int64) (safety.Content, error) {
+	undo := safety.RegisterTestKind(safety.ContentKind{Name: testKindName, Lookup: func(_ context.Context, _ safety.Queryer, viewer, id int64) (safety.Content, error) {
 		if id < 1 || id > 3 {
 			return safety.Content{}, safety.ErrNotFound
 		}
@@ -359,7 +375,7 @@ func TestContentReportsHideUnhideAndForget(t *testing.T) {
 	w := newWorld(t)
 	testKind(t, w.cat, w.class)
 	in := func(id int64) safety.ReportInput {
-		return safety.ReportInput{Target: safety.Target{Kind: "deckComment", ID: id}, Reason: "hate"}
+		return safety.ReportInput{Target: safety.Target{Kind: testKindName, ID: id}, Reason: "hate"}
 	}
 	if ok, err := w.s.Report(ctx, w.ben, in(1)); err != nil || !ok {
 		t.Fatalf("report content: %v %v", ok, err)
@@ -370,7 +386,7 @@ func TestContentReportsHideUnhideAndForget(t *testing.T) {
 		}
 	}
 	list, _ := w.s.List(ctx, safety.GroupScope(w.class, w.ann), safety.StatusOpen)
-	if len(list) != 1 || list[0].Subject.ID != w.cat || list[0].Group == nil || list[0].Target != (safety.Target{Kind: "deckComment", ID: 1}) {
+	if len(list) != 1 || list[0].Subject.ID != w.cat || list[0].Group == nil || list[0].Target != (safety.Target{Kind: testKindName, ID: 1}) {
 		t.Fatalf("the group admin's queue = %+v", list)
 	}
 	id := list[0].ID
@@ -381,18 +397,18 @@ func TestContentReportsHideUnhideAndForget(t *testing.T) {
 	if !r.Hidden || r.Status != safety.StatusClosed || r.Resolution == nil || *r.Resolution != safety.ActionHide {
 		t.Errorf("after hide: %+v", r)
 	}
-	if h, _ := safety.IsHidden(ctx, w.db, "deckComment", 1); !h {
+	if h, _ := safety.IsHidden(ctx, w.db, testKindName, 1); !h {
 		t.Error("IsHidden after hide")
 	}
 	var visible int
-	w.db.QueryRow(`SELECT COUNT(*) FROM (SELECT 1 AS id UNION SELECT 2) c WHERE ` + safety.NotHiddenSQL("deckComment", "c.id")).Scan(&visible)
+	w.db.QueryRow(`SELECT COUNT(*) FROM (SELECT 1 AS id UNION SELECT 2) c WHERE ` + safety.NotHiddenSQL(testKindName, "c.id")).Scan(&visible)
 	if visible != 1 {
 		t.Errorf("NotHiddenSQL left %d of 2, want 1", visible)
 	}
 	if _, err := w.s.Act(ctx, w.root, safety.ServerScope(), id, safety.ActionUnhide, ""); err != nil {
 		t.Fatal(err)
 	}
-	if h, _ := safety.IsHidden(ctx, w.db, "deckComment", 1); h {
+	if h, _ := safety.IsHidden(ctx, w.db, testKindName, 1); h {
 		t.Error("still hidden after unhide")
 	}
 	if _, err := w.s.Act(ctx, w.root, safety.ServerScope(), id, safety.ActionHide, ""); err != nil {
@@ -400,7 +416,7 @@ func TestContentReportsHideUnhideAndForget(t *testing.T) {
 	}
 	// The content is deleted the normal way: its mark and its reports go.
 	tx, _ := w.db.Begin()
-	if err := safety.ForgetContent(ctx, tx, "deckComment", 1); err != nil {
+	if err := safety.ForgetContent(ctx, tx, testKindName, 1); err != nil {
 		t.Fatal(err)
 	}
 	tx.Commit()

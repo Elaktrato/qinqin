@@ -11,6 +11,11 @@ describe('the lists follow docs/contracts/safety/rules.json', () => {
 		expect(NOTE_MAX).toBe(rules.limits.note);
 		expect(MESSAGE_MAX).toBe(rules.limits.message);
 	});
+	it('kinds: user, then content kinds from the reserved list (deck and deckComment among them)', () => {
+		expect(rules.kinds[0]).toBe('user');
+		for (const kind of rules.kinds.slice(1)) expect(rules.reservedKinds).toContain(kind);
+		expect(rules.kinds).toEqual(expect.arrayContaining(['deck', 'deckComment']));
+	});
 });
 
 describe('actionsFor', () => {

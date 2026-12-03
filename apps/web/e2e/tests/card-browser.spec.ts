@@ -67,7 +67,11 @@ test('filters in the address, a saved filter, a bulk tag with undo, a reset and 
 	await page.getByRole('button', { name: msg('flashcards.browse.bulk.addTag') }).click();
 	await page.getByRole('dialog').getByLabel(msg('flashcards.browse.tag.label')).fill('verbs');
 	await page.getByRole('dialog').getByRole('button', { name: msg('flashcards.browse.tag.add') }).click();
-	await expect(page.getByText(msg('flashcards.browse.done.tagged', { count: 3, tag: 'verbs' }))).toBeVisible();
+	const toast = page.getByText(msg('flashcards.browse.done.tagged', { count: 3, tag: 'verbs' }));
+	await expect(toast).toBeVisible();
+	// The toast offers Undo for 10 s (UNDO_MS) unless the pointer rests on it; under load the server poll below can
+	// take longer than that, so the pointer holds the toast open first.
+	await toast.hover();
 	await expect.poll(() => tagged(learner, ws)).toHaveLength(3);
 	await page.getByRole('button', { name: msg('common.action.undo') }).click();
 	await expect.poll(() => tagged(learner, ws)).toEqual([]);

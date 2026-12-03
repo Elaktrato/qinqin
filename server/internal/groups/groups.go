@@ -231,7 +231,7 @@ func (s *Store) Create(ctx context.Context, actorID int64, name, description str
 	if err != nil {
 		return Group{}, err
 	}
-	tx, err := s.DB.BeginTx(ctx, nil)
+	tx, err := pack.BeginWrite(ctx, s.DB)
 	if err != nil {
 		return Group{}, fmt.Errorf("begin create group: %w", err)
 	}
@@ -317,7 +317,7 @@ func (s *Store) Update(ctx context.Context, actorID, id int64, p Patch) (Group, 
 	if p.AllowNewAccounts != nil {
 		allow = *p.AllowNewAccounts
 	}
-	tx, err := s.DB.BeginTx(ctx, nil)
+	tx, err := pack.BeginWrite(ctx, s.DB)
 	if err != nil {
 		return Group{}, fmt.Errorf("begin update group: %w", err)
 	}
@@ -365,7 +365,7 @@ func (s *Store) Update(ctx context.Context, actorID, id int64, p Patch) (Group, 
 // clears it from waiting sign-ups, in one transaction (foreign keys do not cascade
 // here: db.go, decision #1).
 func (s *Store) Delete(ctx context.Context, actorID, id int64) error {
-	tx, err := s.DB.BeginTx(ctx, nil)
+	tx, err := pack.BeginWrite(ctx, s.DB)
 	if err != nil {
 		return fmt.Errorf("begin delete group: %w", err)
 	}
@@ -588,7 +588,7 @@ func (s *Store) SetMember(ctx context.Context, actorID, groupID, userID int64, r
 	if stored == "" {
 		return Member{}, false, fmt.Errorf("%w: role must be member or groupAdmin", ErrInput)
 	}
-	tx, err := s.DB.BeginTx(ctx, nil)
+	tx, err := pack.BeginWrite(ctx, s.DB)
 	if err != nil {
 		return Member{}, false, fmt.Errorf("begin set member: %w", err)
 	}
@@ -635,7 +635,7 @@ func (s *Store) SetMember(ctx context.Context, actorID, groupID, userID int64, r
 // declines. Someone already in the group (active or pending) is returned
 // as is (created false). ErrUserNotFound for an unknown or disabled name.
 func (s *Store) Request(ctx context.Context, actorID, groupID int64, username string) (Member, bool, error) {
-	tx, err := s.DB.BeginTx(ctx, nil)
+	tx, err := pack.BeginWrite(ctx, s.DB)
 	if err != nil {
 		return Member{}, false, fmt.Errorf("begin request: %w", err)
 	}
@@ -679,7 +679,7 @@ func (s *Store) Request(ctx context.Context, actorID, groupID int64, username st
 // group admin is ErrNotAllowed, themselves ErrSelf (leave instead). A server
 // admin removes anyone, the last group admin included.
 func (s *Store) Remove(ctx context.Context, actorID, groupID, userID int64, byGroupAdmin bool) error {
-	tx, err := s.DB.BeginTx(ctx, nil)
+	tx, err := pack.BeginWrite(ctx, s.DB)
 	if err != nil {
 		return fmt.Errorf("begin remove: %w", err)
 	}
@@ -720,7 +720,7 @@ func (s *Store) Remove(ctx context.Context, actorID, groupID, userID int64, byGr
 // ErrLastGroupAdmin. One guarded statement decides, so two group admins
 // leaving at once cannot both go.
 func (s *Store) Leave(ctx context.Context, userID, groupID int64) error {
-	tx, err := s.DB.BeginTx(ctx, nil)
+	tx, err := pack.BeginWrite(ctx, s.DB)
 	if err != nil {
 		return fmt.Errorf("begin leave: %w", err)
 	}
@@ -768,7 +768,7 @@ func (s *Store) Leave(ctx context.Context, userID, groupID int64) error {
 // Accept turns the caller's request into an active membership. Accepting
 // an active membership again is a no-op; no row at all is ErrNotMember.
 func (s *Store) Accept(ctx context.Context, userID, groupID int64) error {
-	tx, err := s.DB.BeginTx(ctx, nil)
+	tx, err := pack.BeginWrite(ctx, s.DB)
 	if err != nil {
 		return fmt.Errorf("begin accept: %w", err)
 	}

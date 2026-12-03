@@ -16,10 +16,15 @@ import * as api from '$lib/api/challenges';
 import * as coursesApi from '$lib/api/courses';
 import type { Workspace } from '$lib/api/types';
 import ChallengePage from './ChallengePage.svelte';
+import { isoDate } from './view';
 
 let ctx: TestContext = testContext();
 function detail(edit?: (d: api.ChallengeDetail) => void): api.ChallengeDetail {
 	const d = api.decodeChallenge(structuredClone(fx.detail.answer)) as api.ChallengeDetail;
+	// The fixture's challenge runs through 2026-12-31; the page judges it by today's date, so it is moved to run
+	// around today (an ended challenge has no Join button).
+	d.challenge.start = isoDate(new Date(), -3);
+	d.challenge.end = isoDate(new Date(), 27);
 	edit?.(d);
 	return d;
 }

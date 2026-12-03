@@ -2,9 +2,12 @@ package api_test
 
 import (
 	"database/sql"
+	"encoding/json"
+	"fmt"
 	"strings"
 	"sync"
 	"testing"
+	"time"
 )
 
 type resetIssued struct {
@@ -170,19 +173,25 @@ func TestResetConcurrentUsesOneWinner(t *testing.T) {
 	var wg sync.WaitGroup
 	var mu sync.Mutex
 	got := map[int]int{}
+	var answers []string // status, error code and time of each answer, for a failure message
 	for i := 0; i < 6; i++ {
 		wg.Add(1)
 		go func() {
 			defer wg.Done()
+			start := time.Now()
 			r := doJSON(t, "POST", ts.URL, "/api/auth/reset", "", map[string]any{"token": tok, "password": "Concurrent-pass-1-" + string(rune('a'+i))})
+			var e errBody
+			_ = json.NewDecoder(r.Body).Decode(&e) // a 200 has no error code; a non-JSON body leaves it empty
+			r.Body.Close()
 			mu.Lock()
 			got[r.StatusCode]++
+			answers = append(answers, fmt.Sprintf("%d %s %v", r.StatusCode, e.Error, time.Since(start).Round(time.Millisecond)))
 			mu.Unlock()
 		}()
 	}
 	wg.Wait()
 	if got[200] != 1 || got[400] != 5 {
-		t.Errorf("statuses = %v, want one 200 and five 400", got)
+		t.Errorf("statuses = %v, want one 200 and five 400; answers: %v", got, answers)
 	}
 }
 

@@ -26,6 +26,13 @@ its own data pack with its licence text (`docs/sources.md`, "Stroke-order data")
 module and every npm package against this list in the `security` workflow (#327); a new dependency with another
 licence, or none, fails there.
 
+The Docker image carries the licence texts of the Go modules compiled into the server: `/usr/share/licenses/qinqin-go/`
+holds each module's `LICENSE`, `NOTICE` and `COPYING` files under its module path (for example
+`/usr/share/licenses/qinqin-go/modernc.org/sqlite/LICENSE`) and the Go standard library's licence under `std/LICENSE`.
+The image's build stage collects them with `go-licenses save` (the version the `security` workflow uses) and fails
+when a module's licence cannot be found. The web app's npm packages are bundled into the SPA; their licence notices
+are kept in the built files.
+
 ## Content the project writes: CC BY 4.0
 
 Content written by the qinqin project is under

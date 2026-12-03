@@ -221,7 +221,8 @@ Every screen that shows a reading follows it, new screens included (drills, cour
 browser add-on): render a typed reading through `ReadingText` (or the flashcards' `ReadingTable`), which hide a
 hidden type, and ask `useRomanisation()` (`apps/web/src/lib/languages/useRomanisation.ts`) for anything else:
 `roman.shown(readings)` for a list, `roman.shows(type)` for one, `roman.text(value, language)` for a plain reading
-string (typed by its script). A hidden reading the learner asks for is a hint (on a card, the `romanisation` hint
+string (typed by its script). While the first workspace list is loading (`workspaces.loading`), `useRomanisation()`
+shows no romanisation at all, so a page that paints first never shows a reading the learner hid. A hidden reading the learner asks for is a hint (on a card, the `romanisation` hint
 kind). The guard `apps/web/src/lib/languages/romanisation.lint.test.ts` scans the markup of every component for the
 known reading fields: a new component that prints one must use the helper and be added to its `RENDERERS` list, and a
 new reading field goes into `READING_FIELDS` (`romanisationGuard.ts`). Tone colours and furigana keep their own
