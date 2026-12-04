@@ -95,8 +95,22 @@ intended diffs and keeps the add-on building. No contract change, no migration, 
 
 ## Local follow-up
 
-(filled in at the end)
+- The first CI run of the `e2e` job proves (or not) that the runner's pixels match this container's; if it fails
+  only on font rendering, take the actual images from `e2e-failure` or raise the tolerance, and record it.
+- Owner: mark `addon` (and `e2e`, `test`) as required status checks for `develop` and the integration branch in
+  GitHub's branch protection (a setting, not in the repository).
+- Compare the 62 baselines against the canvas once the first screen PRs have changed them.
 
 ## Execution record
 
-(filled in at the end)
+- `7fdcd02b` plan; `d6793824` #406 (entry, rule, build mark, `addon` job, docs); `e2d38e23` #402 (project, spec,
+  62 baselines, update command, docs).
+- #406 test-first: the planted-tree test was written before `addonEntryFindings`; it was not run red under vitest
+  (the shared web lock was busy), but the rule run on the real tree with the old extension import reported it.
+  Bundles: `background.js` byte-identical, `content.js` same size (13,135 B), pages within 46 B.
+- #402: baselines generated once and then compared twice more: 62/62 passed each time (1.7–1.9 min).
+- Gates: check-sources ok; `node --test scripts/*.test.mjs` 415 pass, 0 fail, 4 skipped; gen-api-docs --check ok;
+  gofmt 0, go vet ok, go test only the two env-only `internal/ai` failures (`TestHostnameResolvingToEmbeddedFormIsRefused`
+  and `TestBuiltinBlocksMetadata`: the agent proxy answers 403; no Go change on this branch); svelte-check 0 errors
+  0 warnings; build ok; vitest 1053 files, 20,139 passed, 3 skipped; e2e 329 passed, 1 skipped (14.4 min, the 62
+  baselines included).
