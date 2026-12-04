@@ -997,3 +997,21 @@ place described. Eleven OK by both. Applied:
   than 「存在しません」 — R1's 「ここにはもうありません」.
 - Both noted that `{counts}` in `stage.barLabel` must be joined with 「、」: the stage bar now joins with the
   locale's list format (`formatList`), which gives 「、」 in Japanese.
+
+## The frame and navigation, the workspace order (2026-12-04, #356, #398)
+
+Twenty-two new or changed keys (the five places `nav.study`, `nav.read`, `nav.dictionary`, `nav.progress`,
+`nav.community`; the bell `nav.bell`, `nav.bell.new`; the workspace sheet `nav.workspaces.add`,
+`nav.workspaces.current`; the offline note `pwa.offline.*`; the Study place `study.place.*`; the workspace order
+`settings.workspaces.move*`, `settings.workspaces.moved`; `settings.navLayout.ruleFits`), read by two native-Japanese
+teacher agents (R1, R2, `claude -p --effort high`, no tools) with the frame described (five labels side by side on a
+360 px phone, about 72 px each). Sixteen OK by both. **Agent reviews only; no person has reviewed these strings.**
+Applied:
+
+- Agreed by both: `nav.community` 交流 (コミュニティ is about 72 px at 12 px and would be cut off in the bar; the
+  Community page's heading follows it); `nav.read` 読書 (the other labels are nouns); `nav.bell.new`
+  「お知らせ、新着#件」 (full-width brackets are read out by some screen readers); `study.place.all` 「すべて学習」
+  (まとめて reads as "in one batch"); `settings.navLayout.ruleFits` 「すべての項目が収まるため、バーにすべて表示されます。」
+  (場所 reads as a physical location; R2's word order).
+- R1 only, taken: `pwa.offline.queued` 「#件の復習結果がこの端末に保存されています。オンラインになると送信されます。」
+  (two sentences read better aloud; 復習結果 is what is saved).

@@ -1006,3 +1006,22 @@ place described. Twelve OK by both. Applied:
 - `confirm.noWay`: R2's sentence (one verb, „anlegen“ for both).
 - `tags.more`: both warned that „1 weiterer Tag“ is read as „one more day“; the app says „Tags“ everywhere, so the
   neuter „# weiteres Tag / # weitere Tags“ (das Tag) keeps the term and loses the day.
+
+## The frame and navigation, the workspace order (2026-12-04, #356, #398)
+
+Twenty-two new or changed keys (the five places `nav.study`, `nav.read`, `nav.dictionary`, `nav.progress`,
+`nav.community`; the bell `nav.bell`, `nav.bell.new`; the workspace sheet `nav.workspaces.add`,
+`nav.workspaces.current`; the offline note `pwa.offline.*`; the Study place `study.place.*`; the workspace order
+`settings.workspaces.move*`, `settings.workspaces.moved`; `settings.navLayout.ruleFits`), read by two native-German
+teacher agents (R1, R2, `claude -p --effort high`, no tools) with the frame described (five labels side by side on a
+360 px phone). Fifteen OK by both. **Agent reviews only; no person has reviewed these strings.** Applied, all agreed
+by both:
+
+- `nav.bell.new`: „Benachrichtigungen, # neue“ (a bare „neu“ after the number sounds clipped read aloud).
+- `settings.workspaces.moveUp`/`moveDown`: „verschieben“, the usual verb for reordering.
+- `settings.navLayout.ruleFits`: „Alle deine Bereiche passen in die Leiste, daher werden sie alle angezeigt.“ (R2).
+- `study.place.all`: „Alles Fällige lernen“ — „Alles lernen“ reads as „learn everything“; the button studies the due
+  cards.
+- `study.place.tools`: „Lernmöglichkeiten“ — „Bereich“ already names the places.
+- `pwa.offline.unreachableSince`: both against the inverted word order; R2's „Gespeicherte Daten werden angezeigt
+  (Stand: {time} Uhr).“, which cannot be read as „from 14:02 on“.
