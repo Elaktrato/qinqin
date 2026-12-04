@@ -89,7 +89,15 @@ per-session key that is useless without the cookie (and the cookie without it).
   bearer token (finding 5) — cost if wrong: none; API clients do not send it.
 - Ruling: both cookie names are read on any site, not only `__Host-` on https (finding 12) — the cookie half alone is
   nothing, so a planted unprefixed cookie can only make an anonymous request; a site moving from http to https keeps
-  its sessions — cost if wrong: none found.
+  its sessions — cost if wrong: planted cookies could crowd the real one out (second review, finding 1), so the
+  `__Host-` cookie is always tried first, up to 16 candidates are checked in one query, and a lockout needs a
+  plain-http site where the planter already sees the traffic.
+- Ruling: a cookie answer's `Cache-Control` gets `private` unless it already says `public`, `private` or `no-store`
+  (a bare `no-cache` becomes `private, no-cache`) (second review, finding 2) — cost if wrong: none.
+- Ruling: `Vary: Cookie, X-Qinqin-Csrf` only on cookie-authenticated answers, not on signed-out ones (second review,
+  finding 7) — a browser serving a stored signed-out answer to a signed-in request is wrong content, not a leak, and
+  every API answer already passes the service worker, which partitions by key — cost if wrong: a stale view until
+  the next request.
 - Ruling: a state-changing cookie request that succeeds costs one more indexed lookup (is its session still alive?)
   (finding 11) — it is how logout, revocation and account deletion clear the cookie without each handler knowing
   about cookies — cost if wrong: a small per-write cost.

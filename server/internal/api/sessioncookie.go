@@ -39,7 +39,7 @@ const (
 
 // maxCookieCandidates bounds the session cookies one request may try (a
 // browser sends every cookie of that name a service on the host has set).
-const maxCookieCandidates = 4
+const maxCookieCandidates = 16
 
 // wantsCookie reports whether a sign-in answers in cookie mode: the web app
 // sends X-Qinqin-Csrf on every request (its key, or "-" while signed out),
@@ -69,17 +69,21 @@ func (s *server) cookieToken(r *http.Request) string {
 	default:
 		return ""
 	}
+	// The __Host- cookie first (only one can exist, and no other site can set
+	// it): cookies planted with longer paths come first in the header and must
+	// not crowd it out.
 	var tokens []string
+	add := func(value string) {
+		if tok := auth.JoinSession(value, key); tok != "" && !slices.Contains(tokens, tok) && len(tokens) < maxCookieCandidates {
+			tokens = append(tokens, tok)
+		}
+	}
+	if c, err := r.Cookie(secureSessionCookie); err == nil {
+		add(c.Value)
+	}
 	for _, c := range r.Cookies() {
-		if c.Name != sessionCookie && c.Name != secureSessionCookie {
-			continue
-		}
-		tok := auth.JoinSession(c.Value, key)
-		if tok == "" || slices.Contains(tokens, tok) {
-			continue
-		}
-		if tokens = append(tokens, tok); len(tokens) == maxCookieCandidates {
-			break
+		if c.Name == sessionCookie {
+			add(c.Value)
 		}
 	}
 	switch len(tokens) {
@@ -88,12 +92,12 @@ func (s *server) cookieToken(r *http.Request) string {
 	case 1:
 		return tokens[0]
 	}
-	for _, tok := range tokens {
-		if alive, err := auth.SessionAlive(r.Context(), s.db, tok); err == nil && alive {
-			return tok
-		}
+	tok, err := auth.LiveSession(r.Context(), s.db, tokens)
+	if err != nil {
+		log.Printf("auth: session cookie: not checked: %v", err)
+		return ""
 	}
-	return ""
+	return tok
 }
 
 // cookieGate puts the token of a usable session cookie in the request
@@ -132,8 +136,11 @@ func (c *cookieWriter) decide(status int) {
 	// Before #377 every authenticated request carried Authorization, which
 	// keeps a shared cache from storing its answer; a cookie does not.
 	h := c.Header()
-	if h.Get("Cache-Control") == "" {
+	switch cc := strings.ToLower(h.Get("Cache-Control")); {
+	case cc == "":
 		h.Set("Cache-Control", "private")
+	case !strings.Contains(cc, "public") && !strings.Contains(cc, "private") && !strings.Contains(cc, "no-store"):
+		h.Set("Cache-Control", "private, "+h.Get("Cache-Control"))
 	}
 	h.Add("Vary", "Cookie")
 	h.Add("Vary", csrfHeader)

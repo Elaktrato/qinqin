@@ -112,6 +112,12 @@ func TestRotateSessionKeepsTheRowAndKillsTheOldToken(t *testing.T) {
 	if _, _, err := auth.RotateSession(ctx, sqlDB, id, old); !errors.Is(err, auth.ErrSessionGone) {
 		t.Errorf("second rotation: %v, want ErrSessionGone", err)
 	}
+	if live, err := auth.LiveSession(ctx, sqlDB, []string{old, "x", fresh}); err != nil || live != fresh {
+		t.Errorf("LiveSession = %q %v, want the fresh token", live, err)
+	}
+	if live, err := auth.LiveSession(ctx, sqlDB, []string{old}); err != nil || live != "" {
+		t.Errorf("LiveSession(old) = %q %v", live, err)
+	}
 	alive, err := auth.SessionAlive(ctx, sqlDB, fresh)
 	if err != nil || !alive {
 		t.Errorf("alive(fresh) = %v %v", alive, err)

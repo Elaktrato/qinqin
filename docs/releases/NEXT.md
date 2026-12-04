@@ -8,7 +8,9 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 - **The web app's session moves to a cookie** (#377): nobody has to sign in again. The first time the new version
   opens, it trades the session token it kept in the browser's storage for an `HttpOnly` cookie (the token is replaced,
   so a copy of the old one stops working; tabs take turns). A server in maintenance mode postpones the move to the
-  next start. The cookie is `Secure` when the browser reached the site over https
+  next start. A script that signed in with a password from a page of the site itself now gets the cookie instead of a
+  token; scripts should use an [access token](https://github.com/Elaktrato/qinqin/wiki/API-Access-tokens). The cookie
+  is `Secure` when the browser reached the site over https
   ([Hardening](https://github.com/Elaktrato/qinqin/wiki/Admin-hardening)). Scripts and the browser add-on are
   unchanged.
 

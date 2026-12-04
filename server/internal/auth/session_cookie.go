@@ -7,6 +7,7 @@ import (
 	"errors"
 	"fmt"
 	"net/http"
+	"strings"
 	"time"
 )
 
@@ -80,17 +81,15 @@ func sessionToken(r *http.Request) string {
 // not hold oldToken (revoked, already rotated).
 func RotateSession(ctx context.Context, sqlDB *sql.DB, id int64, oldToken string) (string, time.Time, error) {
 	fresh := randomToken()
-	res, err := sqlDB.ExecContext(ctx, `UPDATE sessions SET token_hash = ? WHERE id = ? AND token_hash = ?`,
-		hashToken(fresh), id, hashToken(oldToken))
-	if err != nil {
-		return "", time.Time{}, fmt.Errorf("rotate session: %w", err)
-	}
-	if n, _ := res.RowsAffected(); n == 0 {
+	// One statement: the old token is never dead without the answer that names the new one.
+	var created string
+	err := sqlDB.QueryRowContext(ctx, `UPDATE sessions SET token_hash = ? WHERE id = ? AND token_hash = ? RETURNING created_at`,
+		hashToken(fresh), id, hashToken(oldToken)).Scan(&created)
+	if errors.Is(err, sql.ErrNoRows) {
 		return "", time.Time{}, ErrSessionGone
 	}
-	var created string
-	if err := sqlDB.QueryRowContext(ctx, `SELECT created_at FROM sessions WHERE id = ?`, id).Scan(&created); err != nil {
-		return "", time.Time{}, fmt.Errorf("read rotated session: %w", err)
+	if err != nil {
+		return "", time.Time{}, fmt.Errorf("rotate session: %w", err)
 	}
 	at, err := time.Parse(time.RFC3339, created)
 	if err != nil {
@@ -111,6 +110,40 @@ func SessionAlive(ctx context.Context, sqlDB *sql.DB, token string) (bool, error
 		return false, fmt.Errorf("session alive: %w", err)
 	}
 	return true, nil
+}
+
+// LiveSession is the first of tokens whose session row still exists, or ""
+// (one query for all of them).
+func LiveSession(ctx context.Context, sqlDB *sql.DB, tokens []string) (string, error) {
+	if len(tokens) == 0 {
+		return "", nil
+	}
+	hashes := make([]any, len(tokens))
+	for i, t := range tokens {
+		hashes[i] = hashToken(t)
+	}
+	rows, err := sqlDB.QueryContext(ctx, `SELECT token_hash FROM sessions WHERE token_hash IN (?`+strings.Repeat(", ?", len(tokens)-1)+`)`, hashes...)
+	if err != nil {
+		return "", fmt.Errorf("live session: %w", err)
+	}
+	defer rows.Close()
+	live := map[string]bool{}
+	for rows.Next() {
+		var h string
+		if err := rows.Scan(&h); err != nil {
+			return "", fmt.Errorf("live session: %w", err)
+		}
+		live[h] = true
+	}
+	if err := rows.Err(); err != nil {
+		return "", fmt.Errorf("live session: %w", err)
+	}
+	for i, t := range tokens {
+		if live[hashes[i].(string)] {
+			return t, nil
+		}
+	}
+	return "", nil
 }
 
 // randomToken is a new session token: 32 random bytes as 64 hex characters.

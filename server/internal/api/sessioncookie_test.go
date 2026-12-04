@@ -125,7 +125,17 @@ func TestCookieAnswersArePrivate(t *testing.T) {
 	if !strings.Contains(vary, "Cookie") || !strings.Contains(vary, csrfHeader) {
 		t.Errorf("Vary %q", vary)
 	}
-	// A handler's own Cache-Control stays.
+	// A handler's no-cache becomes private too; public, private or no-store stay as they are.
+	for in, want := range map[string]string{"no-cache": "private, no-cache", "no-store": "no-store", "public, max-age=60": "public, max-age=60", "private, max-age=5": "private, max-age=5"} {
+		rec := httptest.NewRecorder()
+		wr := &cookieWriter{ResponseWriter: rec, s: w.s, r: httptest.NewRequest("GET", "/", nil)}
+		rec.Header().Set("Cache-Control", in)
+		wr.WriteHeader(200)
+		if got := rec.Header().Get("Cache-Control"); got != want {
+			t.Errorf("Cache-Control %q became %q, want %q", in, got, want)
+		}
+	}
+	// The writer passes Flush on.
 	var cw http.ResponseWriter = &cookieWriter{ResponseWriter: httptest.NewRecorder(), r: httptest.NewRequest("GET", "/", nil)}
 	if _, ok := cw.(http.Flusher); !ok {
 		t.Error("cookieWriter must pass Flush on (streamed backups)")
@@ -257,6 +267,17 @@ func TestCookieWithoutItsKeyIsAnonymous(t *testing.T) {
 	}
 	if rec := w.call("GET", "/api/auth/me", "", planted); rec.Code != 200 || !strings.Contains(rec.Body.String(), `"alice"`) {
 		t.Errorf("planted cookie first = %d", rec.Code)
+	}
+	// Many planted cookies (longer paths go first in the header) never crowd out the __Host- one.
+	crowd := func(r *http.Request) {
+		for i := 0; i < 40; i++ {
+			r.AddCookie(&http.Cookie{Name: "qinqin_session", Value: strings.Repeat(string("0123456789abcdef"[i%16]), 32)})
+		}
+		r.AddCookie(&http.Cookie{Name: "__Host-qinqin_session", Value: c.Value})
+		r.Header.Set(csrfHeader, key)
+	}
+	if rec := w.call("GET", "/api/auth/me", "", crowd); rec.Code != 200 {
+		t.Errorf("crowded __Host- cookie = %d", rec.Code)
 	}
 	// None of the refused requests ended the session.
 	if rec := w.call("GET", "/api/auth/me", "", withCookie(c, key)); rec.Code != 200 {

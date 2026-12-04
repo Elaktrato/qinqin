@@ -1,6 +1,7 @@
 
-// The session (#377, docs/contracts/auth/session-cookie.json): the token is an HttpOnly cookie the page never sees.
-// The page keeps only the session's key (a hash of the token, useless without the cookie) under SESSION_KEY and
+// The session (#377, docs/contracts/auth/session-cookie.json): the token's first half is an HttpOnly cookie the page
+// never sees. The page keeps the second half, the session key, under SESSION_KEY: half of the credential (useless
+// without the cookie, but never to be logged or put in a URL), and
 // sends it as X-Qinqin-Csrf on every request to its own API; while signed out it sends "-", which asks a sign-in for
 // the cookie. TOKEN_KEY is where earlier versions kept the bearer token: a token found there is used as a bearer
 // until it moves to the cookie (POST /api/auth/session/cookie, Auth.loadMe).
