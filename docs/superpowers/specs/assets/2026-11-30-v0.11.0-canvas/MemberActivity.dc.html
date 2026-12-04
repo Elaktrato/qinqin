@@ -65,7 +65,7 @@ class Component extends DCLogic {
     const radiosOf = (key, rows) => rows.map(([id, label, sub]) => ({ label, sub: sub ?? '', ...radio(this.state[key] === id), pick: () => this.setState({ [key]: id }) }));
     const rowsOf = (rows) => rows.map(([name, sub, value, href, tone]) => ({ name, sub, value: value ?? '', href: href ?? '#', color: tone === 'muted' ? c.muted : c.text, valueColor: tone === 'accent' ? c.accent : tone === 'bad' ? c.bad : tone === 'good' ? c.good : c.muted }));
     const rulesFor = (pw) => [['12 characters or more', pw.length >= 12], ['A number', /\d/.test(pw)], ['An uppercase letter', /[A-Z]/.test(pw)], ['A lowercase letter', /[a-z]/.test(pw)], ['A special character', /[^A-Za-z0-9]/.test(pw)]].map(([label, ok]) => ({ label, mark: ok ? '✓' : '·', color: ok ? c.good : c.muted }));
-    return { theme, c, rows: [['Mei', 'studied today', '412', '1,620'], ['Elak (you)', 'today', '318', '1,402'], ['Jonas', 'yesterday', '205', '990'], ['Ana', '3 days ago', '88', '640'], ['Lena', 'hidden', '–', '–'], ['Tomás', 'never', '0', '0']].map(([name, last, w, m]) => ({ name, last: `Last studied ${last}`, w, m })) };
+    return { theme, c, rows: [['Mei', 'today', '412', '1,620'], ['Elak (you)', 'today', '318', '1,402'], ['Jonas', 'yesterday', '205', '990'], ['Ana', '3 days ago', '88', '640'], ['Lena', 'hidden', '–', '–'], ['Tomás', 'never', '0', '0']].map(([name, last, w, m]) => ({ name, last: last === 'hidden' ? 'Chose not to appear' : `Last studied ${last}`, w, m })) };
   }
 }
 </script>

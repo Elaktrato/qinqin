@@ -26,8 +26,8 @@ input::placeholder,textarea::placeholder{color:inherit;opacity:.55}
   <main style="flex-grow: 1; display: flex; flex-direction: column; padding: 0 20px 18px 20px; min-height: 0">
     <span style="font-size: 14px; color: {{c.muted}}">Chat in Chinese with an AI partner at your level. Every message can be looked up and corrected.</span>
     <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 50px; border-bottom: 1px solid {{c.hair}}">
-      <span style="font-size: 15px; font-weight: 600">Your level</span>
-      <div role="radiogroup" aria-label="Your level" style="display: flex; gap: 14px">
+      <span style="font-size: 15px; font-weight: 600">Level</span>
+      <div role="radiogroup" aria-label="Level" style="display: flex; gap: 14px">
         <sc-for list="{{level}}" as="t" hint-placeholder-count="3">
           <button role="radio" aria-checked="{{t.selected}}" onClick="{{t.pick}}" style="height: 40px; padding: 0; border: none; border-bottom: 2.5px solid {{t.border}}; background: transparent; color: {{t.color}}; font: inherit; font-size: 14px; font-weight: {{t.weight}}">{{t.label}}</button>
         </sc-for>

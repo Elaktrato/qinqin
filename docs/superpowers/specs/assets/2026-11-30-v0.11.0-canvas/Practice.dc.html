@@ -37,7 +37,7 @@ input::placeholder,textarea::placeholder{color:inherit;opacity:.55}
     <h2 style="margin: 20px 0 0 0; padding-bottom: 8px; border-bottom: 1px solid {{c.line}}; font-size: 12px; font-weight: 700; color: {{c.muted}}; text-transform: uppercase; letter-spacing: 0.06em">Tone pairs: how often you’re right</h2>
     <div style="display: grid; grid-template-columns: 26px repeat(5, minmax(0, 1fr)); gap: 3px; margin-top: 10px; font-size: 11px; color: {{c.muted}}; text-align: center">
       <span></span><sc-for list="{{cols}}" as="h" hint-placeholder-count="5"><span>{{h}}</span></sc-for>
-      <sc-for list="{{grid}}" as="g" hint-placeholder-count="30"><span title="{{g.tip}}" style="height: 26px; border-radius: 6px; display: flex; align-items: center; justify-content: center; background: {{g.bg}}; color: {{g.fg}}; font-weight: {{g.weight}}">{{g.text}}</span></sc-for>
+      <sc-for list="{{grid}}" as="g" hint-placeholder-count="24"><span title="{{g.tip}}" style="height: 26px; border-radius: 6px; display: flex; align-items: center; justify-content: center; background: {{g.bg}}; color: {{g.fg}}; font-weight: {{g.weight}}">{{g.text}}</span></sc-for>
     </div>
     <p style="margin: 10px 0 0 0; font-size: 12px; line-height: 1.5; color: {{c.muted}}">Tap a pair to drill only that one. Pale means you haven’t practised it much yet.</p>
   </main>
@@ -76,7 +76,7 @@ class Component extends DCLogic {
     const iconRows = (rows) => rows.map(([name, sub, count, icon, href]) => ({ name, sub, count: count ?? '', icon, href: href ?? '#', countColor: count && /due|new|weak/.test(count) ? c.accent : c.muted }));
     return { theme, c, drills: iconRows([['Tone pairs', 'Hear two syllables, pick the tones', '6 weak', 'M3 16c3-8 6-8 9 0s6 8 9 0', 'CardTonePair.dc.html'], ['Measure words', '个, 本, 张… with the right noun', '12 due', 'M4 7h16M4 12h10M4 17h13', 'CardMeasure.dc.html'], ['Look-alikes', '未/末, 己/已/巳', '4 weak', 'M5 5h6v6H5zM13 13h6v6h-6z', 'CardLookalike.dc.html'], ['Translation', 'Your own sentences, checked by AI', '', 'M4 6h8M8 4v2M5 10c2 4 5 6 8 7M12 6c-1 4-4 8-8 10M14 20l4-9 4 9M15.5 17h5', 'TranslateHome.dc.html'], ['Conjugation', 'Japanese verbs and adjectives', 'in 🇯🇵', 'M4 12h6l2-4 2 8 2-4h4', 'CardConjugation.dc.html']]),
       cols: ['1', '2', '3', '4', '0'],
-      grid: (() => { const acc = [[92, 88, 70, 95, 90], [84, 61, 58, 80, 86], [77, 52, 40, 73, 81], [90, 85, 66, 89, 93], [0, 0, 0, 0, 0]]; const out = []; acc.forEach((row, i) => { out.push({ text: String(i + 1 > 4 ? 0 : i + 1), bg: 'transparent', fg: c.muted, weight: 700, tip: '' }); row.forEach((a, j) => { const s = i === 4 ? -1 : a >= 85 ? 3 : a >= 70 ? 2 : a >= 55 ? 1 : 0; out.push({ text: i === 4 ? '' : `${a}`, bg: s < 0 ? c.hair : ramp[s], fg: s >= 3 ? c.onAccent : c.text, weight: 600, tip: i === 4 ? '' : `Tone ${i + 1} then ${j === 4 ? 'neutral' : j + 1}: ${a}% right` }); }); }); return out.slice(0, 30); })() };
+      grid: (() => { const acc = [[92, 88, 70, 95, 90], [84, 61, 58, 80, 86], [77, 52, 40, 73, 81], [90, 85, 66, 89, 93]]; const out = []; acc.forEach((row, i) => { out.push({ text: String(i + 1 > 4 ? 0 : i + 1), bg: 'transparent', fg: c.muted, weight: 700, tip: '' }); row.forEach((a, j) => { const s = i === 4 ? -1 : a >= 85 ? 3 : a >= 70 ? 2 : a >= 55 ? 1 : 0; out.push({ text: i === 4 ? '' : `${a}`, bg: s < 0 ? c.hair : ramp[s], fg: s >= 3 ? c.onAccent : c.text, weight: 600, tip: i === 4 ? '' : `Tone ${i + 1} then ${j === 4 ? 'neutral' : j + 1}: ${a}% right` }); }); }); return out; })() };
   }
 }
 </script>
