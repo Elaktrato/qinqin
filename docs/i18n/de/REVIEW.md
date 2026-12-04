@@ -983,3 +983,18 @@ summary fragments for context, read by two native-German teacher agents (R1, R2,
 with the stage key described. Both: everything OK, Gefestigt and Beherrscht clearly apart. Applied: `study.stage.learning`
 „In Lernphase“ (R1; R2 if there is room): a bare „Lernen“ reads as an action among the adjectives of the key. The
 summary fragment was already „{count} in Lernphase“.
+
+## Component library: states, confirm sheet, stage names (2026-12-04, #355)
+
+Seventeen new keys (`common.state.*`, `common.confirm.*`, `common.stage.*`, `common.mastery.label`,
+`common.tags.more`), read by two native-German teacher agents (R1, R2, `claude -p --effort high`, no tools) with each
+place described. Twelve OK by both. Applied:
+
+- Agreed by both: menu paths with „unter“ (`confirm.noWay`, `state.off.text`); `state.off.text` with „das“, which
+  fits after any feature title (an „es“ only after a neuter one); `mastery.label` „Zu {percent} Prozent beherrscht,
+  {stage}“ (a noun stack read aloud otherwise); `state.noWorkspace.text` names the studied language, not a working
+  one — R2's „Dafür brauchst du eine Sprache, die du lernst.“; `state.notFound.title` without „gibt es nicht mehr“
+  (it contradicts „verschoben“) — R2's „Das ist nicht mehr da“.
+- `confirm.noWay`: R2's sentence (one verb, „anlegen“ for both).
+- `tags.more`: both warned that „1 weiterer Tag“ is read as „one more day“; the app says „Tags“ everywhere, so the
+  neuter „# weiteres Tag / # weitere Tags“ (das Tag) keeps the term and loses the day.

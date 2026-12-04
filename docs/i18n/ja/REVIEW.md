@@ -976,3 +976,17 @@ tools). R1: all OK (習得 for Mastered). R2: 習熟 instead of 習得, since �
 above 定着. Applied R2's 習熟 for `study.stage.mastered` and `stats.wordStateSummary.mastered` (the glossary row
 follows). Not taken here: both noted that the summary joins its fragments with ", " (`wordStateSummary`, an older
 code path); left for the area issue that rebuilds the word-state bar (#363).
+
+## Component library: states, confirm sheet, stage names (2026-12-04, #355)
+
+Seventeen new keys (`common.state.*`, `common.confirm.*`, `common.stage.*`, `common.mastery.label`,
+`common.tags.more`), read by two native-Japanese teacher agents (R1, R2, `claude -p --effort high`, no tools) with each
+place described. Eleven OK by both. Applied:
+
+- Agreed by both: menu paths in 「」 (`confirm.noWay`, `state.off.text`); 「パスキーを追加」 for "add a passkey";
+  `confirm.password` as a noun-phrase label 「〜（確認用）」 — R2's 「ご自身のパスワード（確認用）」;
+  `state.notFound.text` 「削除または移動された可能性があります。」 (both verbs passive); `state.noWorkspace.text` says
+  why rather than repeating 「選ぶ」 — R1's 「利用するには学習言語が必要です。」; `state.notFound.title` less absolute
+  than 「存在しません」 — R1's 「ここにはもうありません」.
+- Both noted that `{counts}` in `stage.barLabel` must be joined with 「、」: the stage bar now joins with the
+  locale's list format (`formatList`), which gives 「、」 in Japanese.
