@@ -35,7 +35,7 @@
 		title?: string;
 		text?: string;
 		action?: { label: string; href?: string; onclick?: (e: MouseEvent) => void };
-		level?: 1 | 2 | 3;
+		level?: 1 | 2 | 3 | 4;
 		layout?: 'page' | 'inline';
 		icon?: IconName;
 		children?: Snippet;

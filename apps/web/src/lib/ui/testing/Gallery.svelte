@@ -51,6 +51,8 @@
 	import Banner from '../Banner.svelte';
 	import Tabs from '../Tabs.svelte';
 	import Tooltip from '../Tooltip.svelte';
+	import LoadState from '../LoadState.svelte';
+	import { Resource } from '../resource.svelte';
 	import { LUCIDE_NAMES, type IconName } from '../icons/lucide';
 	import PitchLines from '$lib/speaking/PitchLines.svelte';
 	import CourseStream from '../CourseStream.svelte';
@@ -129,6 +131,39 @@
 	const offerNone: ReauthOffer = { password: false, code: 'none', passkey: false, providers: [], available: false };
 	const noop = () => {};
 	const noPasskey = async () => null;
+	// LoadState (#403): one resource in each state. A loader that throws at once settles before the first paint, so
+	// the written gallery shows every state without waiting.
+	const failing = (status: number, code?: string) => (): never => {
+		throw Object.assign(new Error(`HTTP ${status}`), { status, code });
+	};
+	const words = ['学习', '故乡', '你好'];
+	const loadLoading = new Resource<string[]>(() => new Promise(() => {}));
+	void loadLoading.load();
+	const loadReady = new Resource<string[]>(failing(500));
+	loadReady.set(words);
+	const loadEmpty = new Resource<string[]>(failing(500));
+	loadEmpty.set([]);
+	const loadError = new Resource<string[]>(failing(500));
+	void loadError.load();
+	const loadOff = new Resource<string[]>(failing(500), { gate: () => 'off' });
+	void loadOff.load();
+	const loadNoWorkspace = new Resource<string[]>(failing(500), { gate: () => 'no-workspace' });
+	void loadNoWorkspace.load();
+	const loadNotFound = new Resource<string[]>(failing(404));
+	void loadNotFound.load();
+	const loadStale = new Resource<string[]>(failing(503));
+	loadStale.set(words);
+	void loadStale.reload();
+	const loadStates: [string, Resource<string[]>][] = [
+		['Loading', loadLoading],
+		['Ready', loadReady],
+		['Empty', loadEmpty],
+		['Error', loadError],
+		['Switched off', loadOff],
+		['No workspace', loadNoWorkspace],
+		['Not found', loadNotFound],
+		['Refresh failed', loadStale]
+	];
 </script>
 
 <div class="gallery">
@@ -431,6 +466,20 @@
 			<UndoStrip message="Card suspended" onaction={noop} floating={false} duration={0} />
 			<Banner heading="New version" actionLabel="Reload" onaction={noop} dismissLabel="Dismiss" ondismiss={noop}><p>qinqin 0.11.1 is ready.</p></Banner>
 			<Banner tone="important" heading="Maintenance"><p>Read-only until 22:30. Your reviews wait on this phone.</p></Banner>
+		</div>
+	</section>
+
+	<section data-gallery="LoadState">
+		<SectionHeading text="Loaded content and its states" />
+		<div class="phone">
+			{#each loadStates as [name, r] (name)}
+				<SectionHeading text={name} level={3} />
+				<LoadState resource={r} layout="inline" level={4} empty={{ title: 'No words yet', text: 'Add words while you read.' }} off={{ title: 'Words are switched off' }}>
+					{#snippet children(list)}
+						<p class="load-words" lang="zh-Hans">{list.join(' · ')}</p>
+					{/snippet}
+				</LoadState>
+			{/each}
 		</div>
 	</section>
 

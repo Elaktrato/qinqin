@@ -228,6 +228,14 @@ describe('CorrectionQueue', () => {
 });
 
 describe('MyCorrections', () => {
+	it('shows the States pattern: an error with Try again, then the empty list (#403)', async () => {
+		vi.mocked(api.myCorrections).mockRejectedValueOnce(new TypeError('Failed to fetch')).mockResolvedValueOnce([]);
+		render(MyCorrections);
+		expect((await screen.findByRole('alert')).textContent).toContain('Check your connection and try again.');
+		await fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
+		expect(await screen.findByRole('heading', { name: 'You have not suggested a correction yet.' })).toBeTruthy();
+	});
+
 	it('shows the status and the note and withdraws a waiting one', async () => {
 		vi.mocked(api.myCorrections).mockResolvedValue([
 			{

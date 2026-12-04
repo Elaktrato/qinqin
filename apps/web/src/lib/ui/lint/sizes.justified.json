@@ -1,0 +1,9 @@
+[
+	{
+		"rule": "spacing",
+		"file": "app.css",
+		"text": "margin: -1px",
+		"count": 1,
+		"reason": "The sr-only class: the standard 1px clip that keeps text for screen readers off the screen; not a space anyone sees, so no token can stand for it."
+	}
+]
