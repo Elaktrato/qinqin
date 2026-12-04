@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Entry: further down (origin, word map, AI examples)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&amp;family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Sans+JP:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+input::placeholder,textarea::placeholder{color:inherit;opacity:.55}
+@keyframes qq-ring{0%{transform:scale(.35);opacity:.7}100%{transform:scale(1.6);opacity:0}}
+@media (prefers-reduced-motion: reduce){.qq-ring{animation:none!important;opacity:.25}}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: {{c.page}}; color: {{c.text}}; font-family: Figtree, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+  <header style="display: flex; align-items: center; gap: 4px; height: 56px; padding: 0 4px; flex-shrink: 0">
+    <a href="Entry.dc.html" aria-label="Back" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: {{c.text}}">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
+    </a>
+    <span style="flex-grow: 1; font-size: 17px; font-weight: 800">故乡, further down</span>
+  </header>
+  <main style="flex-grow: 1; display: flex; flex-direction: column; padding: 0 20px 18px 20px; min-height: 0">
+<h2 style="margin: 0 0 0 0; padding-bottom: 8px; border-bottom: 1px solid {{c.line}}; font-size: 12px; font-weight: 700; color: {{c.muted}}; text-transform: uppercase; letter-spacing: 0.06em">Where 故 comes from</h2>
+    <div style="display: flex; gap: 14px; align-items: center; padding-top: 10px">
+      <span lang="zh-Hant" style="font-family: 'Noto Sans SC', sans-serif; font-size: 40px; color: {{c.muted}}">古</span><span style="font-size: 18px; color: {{c.muted}}">+</span><span lang="zh-Hans" style="font-family: 'Noto Sans SC', sans-serif; font-size: 40px; color: {{c.muted}}">攵</span>
+      <span style="font-size: 13px; line-height: 1.5; color: {{c.muted}}">古 “old” gives the sound gù; 攵, a hand with a stick, adds “to make”: what has been made old, the past.</span>
+    </div>
+    <h2 style="margin: 20px 0 0 0; padding-bottom: 8px; border-bottom: 1px solid {{c.line}}; font-size: 12px; font-weight: 700; color: {{c.muted}}; text-transform: uppercase; letter-spacing: 0.06em">Word map</h2>
+    <svg width="100%" height="150" viewBox="0 0 350 150" role="img" aria-label="Word map for 故乡: 家乡, 老家, 故事, 乡下, 回乡" style="margin-top: 6px">
+      <path d="M175 75L70 30M175 75L280 30M175 75L60 120M175 75L290 120M175 75L175 135" stroke="{{c.line}}" stroke-width="1.5"></path>
+      <sc-for list="{{nodes}}" as="n" hint-placeholder-count="6"><text x="{{n.x}}" y="{{n.y}}" text-anchor="middle" font-family="Noto Sans SC, sans-serif" font-size="{{n.size}}" font-weight="{{n.weight}}" fill="{{n.color}}">{{n.t}}</text></sc-for>
+    </svg>
+    <h2 style="margin: 20px 0 0 0; padding-bottom: 8px; border-bottom: 1px solid {{c.line}}; font-size: 12px; font-weight: 700; color: {{c.muted}}; text-transform: uppercase; letter-spacing: 0.06em">Examples from AI</h2>
+    <sc-for list="{{ai}}" as="e" hint-placeholder-count="2">
+      <div style="display: flex; flex-direction: column; gap: 3px; padding: 10px 0; border-bottom: 1px solid {{c.hair}}">
+        <span lang="zh-Hans" style="font-family: 'Noto Sans SC', sans-serif; font-size: 16px">{{e.zh}}</span><span style="font-size: 13px; color: {{c.muted}}">{{e.en}}</span>
+        <span style="display: flex; gap: 16px; margin-top: 4px; font-size: 13px; font-weight: 700"><span style="color: {{c.accent}}">Keep</span><span style="color: {{c.muted}}">Delete</span><span style="color: {{c.muted}}">Report</span></span>
+      </div>
+    </sc-for>
+    <h2 style="margin: 20px 0 0 0; padding-bottom: 8px; border-bottom: 1px solid {{c.line}}; font-size: 12px; font-weight: 700; color: {{c.muted}}; text-transform: uppercase; letter-spacing: 0.06em">From My grammar notes</h2>
+    <span style="padding-top: 8px; font-size: 14px; line-height: 1.5">Literary; in speech people say 老家 or 家乡. Often after 回到, 想念, 离开.</span>
+    <span style="margin-top: 8px; font-size: 12px; color: {{c.muted}}">Sentences: Tatoeba #2385, #4021 · <a href="Sources.dc.html" style="color: {{c.accent}}; text-decoration: none; font-weight: 700">Sources</a></span>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["day","night"],"default":"day"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {};
+  }
+  renderVals() {
+    const theme = this.props.theme ?? 'day';
+    const night = theme === 'night';
+    const c = night
+      ? { page: '#201533', line: '#1e579c', hair: 'rgba(174,187,219,0.16)', soft: '#252446', text: '#ffffff', muted: '#aebbdb', accent: '#0ce6f2', onAccent: '#201533', good: '#7fd8b0', bad: '#f08aa0', off: '#3a3960', logo: '/_blob/c9bf423820619c7122a04bfbbde2b1e4' }
+      : { page: '#ffffff', line: '#c6e2ee', hair: '#e8f3f8', soft: '#eef9fd', text: '#201533', muted: '#4b4d73', accent: '#0077b3', onAccent: '#ffffff', good: '#2e8b6f', bad: '#c8556a', off: '#d5e3ea', logo: '/_blob/68c350af79f6217a859763b9bba89a22' };
+    const sw = (key) => { const on = !!this.state[key]; return { checked: on ? 'true' : 'false', track: on ? c.accent : c.off, knob: on ? c.onAccent : c.page, side: on ? 'flex-end' : 'flex-start', toggle: () => this.setState({ [key]: !on }) }; };
+    const P = night
+      ? [['#203562', '#7ab8ff'], ['#3b2a66', '#b69cff'], ['#1d4a45', '#7fd8b0'], ['#4a1d3b', '#ff7ab8']]
+      : [['#cfe9f5', '#1e579c'], ['#e6dcfb', '#6b3fd6'], ['#d7f1e3', '#0b6b47'], ['#f8dceb', '#a3195f']];
+    const face = (initial, i) => ({ initial, tint: P[i % 4][0], ink: P[i % 4][1] });
+    const G = night ? { again: '#f08aa0', hard: '#f0b878', good: '#7fd8b0', easy: '#7ab8ff' } : { again: '#c8556a', hard: '#b5762a', good: '#2e8b6f', easy: '#2a7ab8' };
+    const ramp = night
+      ? ['rgba(12,230,242,0.14)', 'rgba(12,230,242,0.32)', 'rgba(12,230,242,0.55)', '#0ce6f2', '#e8fdff']
+      : ['rgba(0,119,179,0.12)', 'rgba(0,119,179,0.3)', 'rgba(0,119,179,0.55)', '#0077b3', '#203562'];
+    const mark = (s) => (s < 0 ? 'transparent' : ramp[Math.max(s, 1)]);
+    const STAGE = ['New', 'Learning', 'Young', 'Mature', 'Mastered'];
+    const tabsOf = (labels, cur, key) => labels.map((label) => { const on = cur === label; return { label, selected: on ? 'true' : 'false', border: on ? c.accent : 'transparent', color: on ? c.accent : c.muted, weight: on ? 700 : 600, pick: () => this.setState({ [key]: label }) }; });
+    const radio = (on) => ({ checked: on ? 'true' : 'false', ring: on ? c.accent : c.line, dot: on ? c.accent : 'transparent', weight: on ? 700 : 500 });
+    const stepOf = (key, step, min, max, fmt) => { const v = this.state[key]; return { value: fmt ? fmt(v) : String(v), less: () => this.setState({ [key]: Math.max(min, v - step) }), more: () => this.setState({ [key]: Math.min(max, v + step) }) }; };
+    const checksOf = (key, labels) => labels.map((label, i) => { const on = !!this.state[key][i]; return { label, checked: on ? 'true' : 'false', ring: on ? c.accent : c.line, fill: on ? c.accent : 'transparent', tick: on ? '✓' : '', toggle: () => { const n = [...this.state[key]]; n[i] = !on; this.setState({ [key]: n }); } }; });
+    const radiosOf = (key, rows) => rows.map(([id, label, sub]) => ({ label, sub: sub ?? '', ...radio(this.state[key] === id), pick: () => this.setState({ [key]: id }) }));
+    const rowsOf = (rows) => rows.map(([name, sub, value, href, tone]) => ({ name, sub, value: value ?? '', href: href ?? '#', color: tone === 'muted' ? c.muted : c.text, valueColor: tone === 'accent' ? c.accent : tone === 'bad' ? c.bad : tone === 'good' ? c.good : c.muted }));
+    const rulesFor = (pw) => [['12 characters or more', pw.length >= 12], ['A number', /\d/.test(pw)], ['An uppercase letter', /[A-Z]/.test(pw)], ['A lowercase letter', /[a-z]/.test(pw)], ['A special character', /[^A-Za-z0-9]/.test(pw)]].map(([label, ok]) => ({ label, mark: ok ? '✓' : '·', color: ok ? c.good : c.muted }));
+    return { theme, c, nodes: [['故乡', 175, 82, 22, 800, c.accent], ['家乡', 70, 24, 16, 600, c.text], ['老家', 280, 24, 16, 600, c.text], ['故事', 60, 138, 16, 600, c.muted], ['乡下', 290, 138, 16, 600, c.muted], ['回乡', 175, 148, 15, 600, c.muted]].map(([t, x, y, size, weight, color]) => ({ t, x: String(x), y: String(y), size: String(size), weight: String(weight), color })), ai: [['离开故乡十年了，他还记得那条小河。', 'Ten years after leaving his hometown, he still remembers that little river.'], ['每到春节，很多人都要回故乡。', 'Every Spring Festival, many people go back to their hometowns.']].map(([zh, en]) => ({ zh, en })) };
+  }
+}
+</script>
+</body>
+</html>

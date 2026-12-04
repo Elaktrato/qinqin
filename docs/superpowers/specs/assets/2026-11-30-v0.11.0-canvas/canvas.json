@@ -272,7 +272,7 @@
    "title": "Card: meaning → word",
    "w": 390,
    "x": 0,
-   "y": 3672
+   "y": 4896
   },
   "CardSalad.dc.html": {
    "h": 844,
@@ -280,7 +280,7 @@
    "title": "Card: build the sentence",
    "w": 390,
    "x": 470,
-   "y": 3672
+   "y": 4896
   },
   "CardCloze.dc.html": {
    "h": 844,
@@ -288,7 +288,7 @@
    "title": "Card: fill the gap",
    "w": 390,
    "x": 940,
-   "y": 3672
+   "y": 4896
   },
   "CardWriting.dc.html": {
    "h": 844,
@@ -296,7 +296,7 @@
    "title": "Card: write it",
    "w": 390,
    "x": 1410,
-   "y": 3672
+   "y": 4896
   },
   "CardTone.dc.html": {
    "h": 844,
@@ -304,7 +304,7 @@
    "title": "Card: tones",
    "w": 390,
    "x": 1880,
-   "y": 3672
+   "y": 4896
   },
   "CardListening.dc.html": {
    "h": 844,
@@ -312,7 +312,7 @@
    "title": "Card: listen",
    "w": 390,
    "x": 2350,
-   "y": 3672
+   "y": 4896
   },
   "CardReadSentence.dc.html": {
    "h": 844,
@@ -320,7 +320,7 @@
    "title": "Card: read the sentence",
    "w": 390,
    "x": 2820,
-   "y": 3672
+   "y": 4896
   },
   "CardDictation.dc.html": {
    "h": 844,
@@ -328,7 +328,7 @@
    "title": "Card: dictation",
    "w": 390,
    "x": 3290,
-   "y": 3672
+   "y": 4896
   },
   "CardSpeaking.dc.html": {
    "h": 844,
@@ -336,7 +336,7 @@
    "title": "Card: say it",
    "w": 390,
    "x": 3760,
-   "y": 3672
+   "y": 4896
   },
   "CardGrammar.dc.html": {
    "h": 844,
@@ -344,7 +344,7 @@
    "title": "Card: grammar review",
    "w": 390,
    "x": 4230,
-   "y": 3672
+   "y": 4896
   },
   "CardConjugation.dc.html": {
    "h": 844,
@@ -352,7 +352,7 @@
    "title": "Drill: conjugation (Japanese)",
    "w": 390,
    "x": 0,
-   "y": 4896
+   "y": 6120
   },
   "CardMeasure.dc.html": {
    "h": 844,
@@ -360,7 +360,7 @@
    "title": "Drill: measure words",
    "w": 390,
    "x": 470,
-   "y": 4896
+   "y": 6120
   },
   "CardTonePair.dc.html": {
    "h": 844,
@@ -368,7 +368,7 @@
    "title": "Drill: tone pairs",
    "w": 390,
    "x": 940,
-   "y": 4896
+   "y": 6120
   },
   "CardLookalike.dc.html": {
    "h": 844,
@@ -376,7 +376,7 @@
    "title": "Drill: look-alikes",
    "w": 390,
    "x": 1410,
-   "y": 4896
+   "y": 6120
   },
   "Read.dc.html": {
    "h": 844,
@@ -384,7 +384,7 @@
    "title": "Read",
    "w": 390,
    "x": 0,
-   "y": 6120
+   "y": 7344
   },
   "Reader.dc.html": {
    "h": 844,
@@ -392,7 +392,7 @@
    "title": "Reader with lookup",
    "w": 390,
    "x": 470,
-   "y": 6120
+   "y": 7344
   },
   "ReaderSelect.dc.html": {
    "h": 844,
@@ -400,7 +400,7 @@
    "title": "Reader: a selection (highlight, note, look up, copy)",
    "w": 390,
    "x": 940,
-   "y": 6120
+   "y": 7344
   },
   "ReaderMarks.dc.html": {
    "h": 844,
@@ -408,7 +408,7 @@
    "title": "Reader: contents, bookmarks, highlights",
    "w": 390,
    "x": 1410,
-   "y": 6120
+   "y": 7344
   },
   "Import.dc.html": {
    "h": 844,
@@ -416,7 +416,7 @@
    "title": "Import",
    "w": 390,
    "x": 1880,
-   "y": 6120
+   "y": 7344
   },
   "ImportConfirm.dc.html": {
    "h": 844,
@@ -424,7 +424,7 @@
    "title": "Import: check and add",
    "w": 390,
    "x": 2350,
-   "y": 6120
+   "y": 7344
   },
   "Journal.dc.html": {
    "h": 844,
@@ -432,11 +432,11 @@
    "title": "Journal entry",
    "w": 390,
    "x": 2820,
-   "y": 6120
+   "y": 7344
   },
   "JournalList.dc.html": {
    "x": 3290,
-   "y": 6120,
+   "y": 7344,
    "w": 390,
    "h": 844,
    "title": "Journal: your entries",
@@ -444,7 +444,7 @@
   },
   "JournalAsk.dc.html": {
    "x": 3760,
-   "y": 6120,
+   "y": 7344,
    "w": 390,
    "h": 844,
    "title": "Journal: ask about a correction",
@@ -456,7 +456,7 @@
    "is_interactive": true,
    "title": "Journal: talk it through (AI)",
    "x": 4230,
-   "y": 6120
+   "y": 7344
   },
   "JournalPhoto.dc.html": {
    "w": 390,
@@ -464,7 +464,7 @@
    "is_interactive": true,
    "title": "Journal: from a photo",
    "x": 4700,
-   "y": 6120
+   "y": 7344
   },
   "JournalShare.dc.html": {
    "w": 390,
@@ -472,7 +472,7 @@
    "is_interactive": true,
    "title": "Journal: share for corrections",
    "x": 5170,
-   "y": 6120
+   "y": 7344
   },
   "Dictionary.dc.html": {
    "h": 844,
@@ -480,7 +480,7 @@
    "title": "Dictionary",
    "w": 390,
    "x": 0,
-   "y": 7344
+   "y": 9792
   },
   "DictionaryMany.dc.html": {
    "h": 844,
@@ -488,7 +488,7 @@
    "title": "Dictionary: many matches (gu)",
    "w": 390,
    "x": 470,
-   "y": 7344
+   "y": 9792
   },
   "Entry.dc.html": {
    "h": 844,
@@ -496,7 +496,7 @@
    "title": "Dictionary entry",
    "w": 390,
    "x": 940,
-   "y": 7344
+   "y": 9792
   },
   "Character.dc.html": {
    "h": 844,
@@ -504,7 +504,7 @@
    "title": "Character page",
    "w": 390,
    "x": 1410,
-   "y": 7344
+   "y": 9792
   },
   "CharStats.dc.html": {
    "h": 844,
@@ -512,7 +512,7 @@
    "title": "Character stats",
    "w": 390,
    "x": 1880,
-   "y": 7344
+   "y": 9792
   },
   "Radical.dc.html": {
    "h": 844,
@@ -520,11 +520,11 @@
    "title": "Radical / part page (攵)",
    "w": 390,
    "x": 2350,
-   "y": 7344
+   "y": 9792
   },
   "MnemonicShare.dc.html": {
    "x": 2820,
-   "y": 7344,
+   "y": 9792,
    "w": 390,
    "h": 844,
    "title": "Entry: share your mnemonic",
@@ -532,7 +532,7 @@
   },
   "MnemonicsShared.dc.html": {
    "x": 3290,
-   "y": 7344,
+   "y": 9792,
    "w": 390,
    "h": 844,
    "title": "Entry: mnemonics others shared",
@@ -544,7 +544,7 @@
    "is_interactive": true,
    "title": "Dictionary: draw a character",
    "x": 3760,
-   "y": 7344
+   "y": 9792
   },
   "SearchParts.dc.html": {
    "w": 390,
@@ -552,7 +552,7 @@
    "is_interactive": true,
    "title": "Dictionary: find by parts",
    "x": 4230,
-   "y": 7344
+   "y": 9792
   },
   "Lookups.dc.html": {
    "w": 390,
@@ -560,7 +560,7 @@
    "is_interactive": true,
    "title": "Words you looked up",
    "x": 4700,
-   "y": 7344
+   "y": 9792
   },
   "SearchAll.dc.html": {
    "w": 390,
@@ -568,7 +568,7 @@
    "is_interactive": true,
    "title": "Search your journal and books",
    "x": 5170,
-   "y": 7344
+   "y": 9792
   },
   "EntrySuggest.dc.html": {
    "w": 390,
@@ -576,7 +576,7 @@
    "is_interactive": true,
    "title": "Entry: suggest a correction",
    "x": 5640,
-   "y": 7344
+   "y": 9792
   },
   "Progress.dc.html": {
    "h": 844,
@@ -584,7 +584,7 @@
    "title": "Progress",
    "w": 390,
    "x": 0,
-   "y": 8568
+   "y": 11016
   },
   "ProgressCharacters.dc.html": {
    "h": 844,
@@ -592,7 +592,7 @@
    "title": "Progress: Characters",
    "w": 390,
    "x": 470,
-   "y": 8568
+   "y": 11016
   },
   "ProgressForecast.dc.html": {
    "h": 844,
@@ -600,7 +600,7 @@
    "title": "Progress: Forecast",
    "w": 390,
    "x": 940,
-   "y": 8568
+   "y": 11016
   },
   "ProgressGoals.dc.html": {
    "h": 844,
@@ -608,7 +608,7 @@
    "title": "Progress: Goals",
    "w": 390,
    "x": 1410,
-   "y": 8568
+   "y": 11016
   },
   "ProgressGrading.dc.html": {
    "h": 844,
@@ -616,11 +616,11 @@
    "title": "Progress: choose the characters (Change)",
    "w": 390,
    "x": 1880,
-   "y": 8568
+   "y": 11016
   },
   "ProgressGoalEdit.dc.html": {
    "x": 2350,
-   "y": 8568,
+   "y": 11016,
    "w": 390,
    "h": 844,
    "title": "Progress: edit a goal",
@@ -632,7 +632,7 @@
    "is_interactive": true,
    "title": "Your week",
    "x": 2820,
-   "y": 8568
+   "y": 11016
   },
   "Milestones.dc.html": {
    "w": 390,
@@ -640,7 +640,7 @@
    "is_interactive": true,
    "title": "Milestones",
    "x": 3290,
-   "y": 8568
+   "y": 11016
   },
   "Community.dc.html": {
    "h": 844,
@@ -648,11 +648,11 @@
    "title": "Community: Activity",
    "w": 390,
    "x": 0,
-   "y": 9792
+   "y": 12240
   },
   "CommunityGroups.dc.html": {
    "x": 470,
-   "y": 9792,
+   "y": 12240,
    "w": 390,
    "h": 844,
    "title": "Community: Groups",
@@ -660,7 +660,7 @@
   },
   "CommunityFriends.dc.html": {
    "x": 940,
-   "y": 9792,
+   "y": 12240,
    "w": 390,
    "h": 844,
    "title": "Community: Friends",
@@ -668,7 +668,7 @@
   },
   "CommunityShared.dc.html": {
    "x": 1410,
-   "y": 9792,
+   "y": 12240,
    "w": 390,
    "h": 844,
    "title": "Community: Shared",
@@ -680,11 +680,11 @@
    "is_interactive": true,
    "title": "Group page: Book club",
    "x": 1880,
-   "y": 9792
+   "y": 12240
   },
   "GroupNew.dc.html": {
    "x": 2350,
-   "y": 9792,
+   "y": 12240,
    "w": 390,
    "h": 844,
    "title": "Community: start a group",
@@ -692,7 +692,7 @@
   },
   "GroupJoin.dc.html": {
    "x": 2820,
-   "y": 9792,
+   "y": 12240,
    "w": 390,
    "h": 844,
    "title": "Community: join with an invite",
@@ -700,7 +700,7 @@
   },
   "FriendAdd.dc.html": {
    "x": 3290,
-   "y": 9792,
+   "y": 12240,
    "w": 390,
    "h": 844,
    "title": "Community: add a friend",
@@ -708,7 +708,7 @@
   },
   "DeckShared.dc.html": {
    "x": 3760,
-   "y": 9792,
+   "y": 12240,
    "w": 390,
    "h": 844,
    "title": "Shared deck: rate and comment",
@@ -716,7 +716,7 @@
   },
   "GroupManage.dc.html": {
    "x": 4230,
-   "y": 9792,
+   "y": 12240,
    "w": 390,
    "h": 844,
    "title": "Group: manage",
@@ -724,7 +724,7 @@
   },
   "ChallengeNew.dc.html": {
    "x": 4700,
-   "y": 9792,
+   "y": 12240,
    "w": 390,
    "h": 844,
    "title": "Group: start a challenge",
@@ -736,11 +736,11 @@
    "is_interactive": true,
    "title": "Report (comment, deck or person)",
    "x": 5170,
-   "y": 9792
+   "y": 12240
   },
   "ProfileMe.dc.html": {
    "x": 0,
-   "y": 11016,
+   "y": 14688,
    "w": 390,
    "h": 844,
    "title": "Profile: yours",
@@ -748,7 +748,7 @@
   },
   "ProfileEdit.dc.html": {
    "x": 470,
-   "y": 11016,
+   "y": 14688,
    "w": 390,
    "h": 844,
    "title": "Profile: edit",
@@ -756,7 +756,7 @@
   },
   "ProfilePrivacy.dc.html": {
    "x": 940,
-   "y": 11016,
+   "y": 14688,
    "w": 390,
    "h": 844,
    "title": "Profile: what others see",
@@ -764,7 +764,7 @@
   },
   "Profile.dc.html": {
    "x": 1410,
-   "y": 11016,
+   "y": 14688,
    "w": 390,
    "h": 844,
    "title": "Profile: a friend (Mei)",
@@ -772,7 +772,7 @@
   },
   "WorkspaceManage.dc.html": {
    "x": 1880,
-   "y": 11016,
+   "y": 14688,
    "w": 390,
    "h": 844,
    "title": "Manage workspaces",
@@ -784,11 +784,11 @@
    "title": "Settings",
    "w": 390,
    "x": 0,
-   "y": 12240
+   "y": 15912
   },
   "SettingsAccount.dc.html": {
    "x": 470,
-   "y": 12240,
+   "y": 15912,
    "w": 390,
    "h": 844,
    "title": "Settings: account",
@@ -800,7 +800,7 @@
    "is_interactive": true,
    "title": "Settings: change password",
    "x": 940,
-   "y": 12240
+   "y": 15912
   },
   "SettingsTwoStep.dc.html": {
    "w": 390,
@@ -808,7 +808,7 @@
    "is_interactive": true,
    "title": "Settings: two-step sign-in",
    "x": 1410,
-   "y": 12240
+   "y": 15912
   },
   "SettingsTokens.dc.html": {
    "w": 390,
@@ -816,11 +816,11 @@
    "is_interactive": true,
    "title": "Settings: access tokens",
    "x": 1880,
-   "y": 12240
+   "y": 15912
   },
   "SettingsStudy.dc.html": {
    "x": 2350,
-   "y": 12240,
+   "y": 15912,
    "w": 390,
    "h": 844,
    "title": "Settings: study",
@@ -832,7 +832,7 @@
    "is_interactive": true,
    "title": "Settings: what you already know",
    "x": 2820,
-   "y": 12240
+   "y": 15912
   },
   "Placement.dc.html": {
    "w": 390,
@@ -840,7 +840,7 @@
    "is_interactive": true,
    "title": "Placement test",
    "x": 3290,
-   "y": 12240
+   "y": 15912
   },
   "SettingsTimeOff.dc.html": {
    "w": 390,
@@ -848,7 +848,7 @@
    "is_interactive": true,
    "title": "Settings: time off",
    "x": 3760,
-   "y": 12240
+   "y": 15912
   },
   "SettingsScheduling.dc.html": {
    "w": 390,
@@ -856,11 +856,11 @@
    "is_interactive": true,
    "title": "Settings: scheduling and leeches",
    "x": 4230,
-   "y": 12240
+   "y": 15912
   },
   "SettingsDisplay.dc.html": {
    "x": 4700,
-   "y": 12240,
+   "y": 15912,
    "w": 390,
    "h": 844,
    "title": "Settings: reading aids",
@@ -868,7 +868,7 @@
   },
   "SettingsSound.dc.html": {
    "x": 5170,
-   "y": 12240,
+   "y": 15912,
    "w": 390,
    "h": 844,
    "title": "Settings: sound and speaking",
@@ -876,7 +876,7 @@
   },
   "SettingsFeatures.dc.html": {
    "x": 0,
-   "y": 13464,
+   "y": 17136,
    "w": 390,
    "h": 844,
    "title": "Settings: features",
@@ -888,11 +888,11 @@
    "is_interactive": true,
    "title": "Settings: AI",
    "x": 470,
-   "y": 13464
+   "y": 17136
   },
   "SettingsAppearance.dc.html": {
    "x": 940,
-   "y": 13464,
+   "y": 17136,
    "w": 390,
    "h": 844,
    "title": "Settings: appearance",
@@ -904,7 +904,7 @@
    "is_interactive": true,
    "title": "Settings: your own theme",
    "x": 1410,
-   "y": 13464
+   "y": 17136
   },
   "SettingsLayout.dc.html": {
    "w": 390,
@@ -912,7 +912,7 @@
    "is_interactive": true,
    "title": "Settings: home and navigation",
    "x": 1880,
-   "y": 13464
+   "y": 17136
   },
   "SettingsAccess.dc.html": {
    "w": 390,
@@ -920,11 +920,11 @@
    "is_interactive": true,
    "title": "Settings: easier reading",
    "x": 2350,
-   "y": 13464
+   "y": 17136
   },
   "SettingsNotify.dc.html": {
    "x": 2820,
-   "y": 13464,
+   "y": 17136,
    "w": 390,
    "h": 844,
    "title": "Settings: notifications",
@@ -932,7 +932,7 @@
   },
   "SettingsShortcuts.dc.html": {
    "x": 3290,
-   "y": 13464,
+   "y": 17136,
    "w": 390,
    "h": 844,
    "title": "Settings: keyboard and lookup",
@@ -940,7 +940,7 @@
   },
   "SettingsData.dc.html": {
    "x": 3760,
-   "y": 13464,
+   "y": 17136,
    "w": 390,
    "h": 844,
    "title": "Settings: dictionaries and packs",
@@ -952,7 +952,7 @@
    "is_interactive": true,
    "title": "Settings: one dictionary (rename, order)",
    "x": 4230,
-   "y": 13464
+   "y": 17136
   },
   "DictionaryAdd.dc.html": {
    "w": 390,
@@ -960,11 +960,11 @@
    "is_interactive": true,
    "title": "Settings: add a dictionary (any format)",
    "x": 4700,
-   "y": 13464
+   "y": 17136
   },
   "SettingsAbout.dc.html": {
    "x": 5170,
-   "y": 13464,
+   "y": 17136,
    "w": 390,
    "h": 844,
    "title": "Settings: about and licences",
@@ -972,7 +972,7 @@
   },
   "AdminHome.dc.html": {
    "x": 0,
-   "y": 14688,
+   "y": 18360,
    "w": 390,
    "h": 844,
    "title": "Admin: server",
@@ -980,7 +980,7 @@
   },
   "AdminUsers.dc.html": {
    "x": 470,
-   "y": 14688,
+   "y": 18360,
    "w": 390,
    "h": 844,
    "title": "Admin: accounts",
@@ -988,7 +988,7 @@
   },
   "AdminUser.dc.html": {
    "x": 940,
-   "y": 14688,
+   "y": 18360,
    "w": 390,
    "h": 844,
    "title": "Admin: one account",
@@ -1000,7 +1000,7 @@
    "is_interactive": true,
    "title": "Admin: confirm with your password",
    "x": 1410,
-   "y": 14688
+   "y": 18360
   },
   "AdminUserNew.dc.html": {
    "w": 390,
@@ -1008,7 +1008,7 @@
    "is_interactive": true,
    "title": "Admin: new account",
    "x": 1880,
-   "y": 14688
+   "y": 18360
   },
   "AdminRoles.dc.html": {
    "w": 390,
@@ -1016,7 +1016,7 @@
    "is_interactive": true,
    "title": "Admin: roles and permissions",
    "x": 2350,
-   "y": 14688
+   "y": 18360
   },
   "AdminGroups.dc.html": {
    "w": 390,
@@ -1024,11 +1024,11 @@
    "is_interactive": true,
    "title": "Admin: groups and their permissions",
    "x": 2820,
-   "y": 14688
+   "y": 18360
   },
   "AdminSignup.dc.html": {
    "x": 3290,
-   "y": 14688,
+   "y": 18360,
    "w": 390,
    "h": 844,
    "title": "Admin: sign-up and invites",
@@ -1036,7 +1036,7 @@
   },
   "AdminAudit.dc.html": {
    "x": 3760,
-   "y": 14688,
+   "y": 18360,
    "w": 390,
    "h": 844,
    "title": "Admin: activity log",
@@ -1048,7 +1048,7 @@
    "is_interactive": true,
    "title": "Admin: security and passwords",
    "x": 0,
-   "y": 15912
+   "y": 19584
   },
   "AdminEmail.dc.html": {
    "w": 390,
@@ -1056,7 +1056,7 @@
    "is_interactive": true,
    "title": "Admin: email (mail server)",
    "x": 470,
-   "y": 15912
+   "y": 19584
   },
   "AdminBackup.dc.html": {
    "w": 390,
@@ -1064,7 +1064,7 @@
    "is_interactive": true,
    "title": "Admin: backups",
    "x": 940,
-   "y": 15912
+   "y": 19584
   },
   "AdminUpdates.dc.html": {
    "w": 390,
@@ -1072,7 +1072,7 @@
    "is_interactive": true,
    "title": "Admin: updates",
    "x": 1410,
-   "y": 15912
+   "y": 19584
   },
   "AdminDoctor.dc.html": {
    "w": 390,
@@ -1080,11 +1080,11 @@
    "is_interactive": true,
    "title": "Admin: health check",
    "x": 1880,
-   "y": 15912
+   "y": 19584
   },
   "AdminDefaults.dc.html": {
    "x": 2350,
-   "y": 15912,
+   "y": 19584,
    "w": 390,
    "h": 844,
    "title": "Admin: defaults for new accounts",
@@ -1092,7 +1092,7 @@
   },
   "AdminData.dc.html": {
    "x": 2820,
-   "y": 15912,
+   "y": 19584,
    "w": 390,
    "h": 844,
    "title": "Admin: dictionaries, files, storage",
@@ -1104,7 +1104,7 @@
    "is_interactive": true,
    "title": "Admin: moderation (reports, corrections)",
    "x": 3290,
-   "y": 15912
+   "y": 19584
   },
   "AdminAnnounce.dc.html": {
    "w": 390,
@@ -1112,35 +1112,835 @@
    "is_interactive": true,
    "title": "Admin: announcements and maintenance",
    "x": 3760,
-   "y": 15912
+   "y": 19584
   },
   "NightHome.dc.html": {
    "h": 844,
    "title": "Home in qinqin Night",
    "w": 390,
    "x": 0,
-   "y": 17136
+   "y": 20808
   },
   "TopBar.dc.html": {
    "h": 64,
    "title": "Component: top bar",
    "w": 390,
    "x": 470,
-   "y": 17136
+   "y": 20808
   },
   "TabBar.dc.html": {
    "h": 84,
    "title": "Component: bottom bar",
    "w": 390,
    "x": 940,
-   "y": 17136
+   "y": 20808
   },
   "KoiField.dc.html": {
    "h": 400,
    "title": "Component: koi pond (procedural, seed and count)",
    "w": 390,
    "x": 1410,
-   "y": 17136
+   "y": 20808
+  },
+  "HomeWidgets.dc.html": {
+   "x": 4700,
+   "y": 1224,
+   "w": 390,
+   "h": 844,
+   "title": "Home: further down (plan, course, forecast, read next)",
+   "is_interactive": true
+  },
+  "StartOffer.dc.html": {
+   "x": 5170,
+   "y": 1224,
+   "w": 390,
+   "h": 844,
+   "title": "Home: a fresh workspace (how to start)",
+   "is_interactive": true
+  },
+  "Practice.dc.html": {
+   "x": 6110,
+   "y": 2448,
+   "w": 390,
+   "h": 844,
+   "title": "Practice: every drill",
+   "is_interactive": true
+  },
+  "Notebook.dc.html": {
+   "x": 6580,
+   "y": 2448,
+   "w": 390,
+   "h": 844,
+   "title": "Mistake notebook",
+   "is_interactive": true
+  },
+  "CourseTest.dc.html": {
+   "x": 7050,
+   "y": 2448,
+   "w": 390,
+   "h": 844,
+   "title": "Course: unit test",
+   "is_interactive": true
+  },
+  "CourseResult.dc.html": {
+   "x": 7520,
+   "y": 2448,
+   "w": 390,
+   "h": 844,
+   "title": "Course: test result",
+   "is_interactive": true
+  },
+  "ScriptsPractice.dc.html": {
+   "x": 7990,
+   "y": 2448,
+   "w": 390,
+   "h": 844,
+   "title": "Scripts: practice round",
+   "is_interactive": true
+  },
+  "DeckSettings.dc.html": {
+   "x": 8460,
+   "y": 2448,
+   "w": 390,
+   "h": 844,
+   "title": "Deck settings",
+   "is_interactive": true
+  },
+  "DeckPublish.dc.html": {
+   "x": 8930,
+   "y": 2448,
+   "w": 390,
+   "h": 844,
+   "title": "Deck: publish",
+   "is_interactive": true
+  },
+  "GradedBrowse.dc.html": {
+   "x": 5640,
+   "y": 7344,
+   "w": 390,
+   "h": 844,
+   "title": "Read: graded readers",
+   "is_interactive": true
+  },
+  "ImportText.dc.html": {
+   "x": 6110,
+   "y": 7344,
+   "w": 390,
+   "h": 844,
+   "title": "Read: add your own text",
+   "is_interactive": true
+  },
+  "ReaderDisplay.dc.html": {
+   "x": 6580,
+   "y": 7344,
+   "w": 390,
+   "h": 844,
+   "title": "Reader: display",
+   "is_interactive": true
+  },
+  "ReaderAloud.dc.html": {
+   "x": 7050,
+   "y": 7344,
+   "w": 390,
+   "h": 844,
+   "title": "Reader: read aloud",
+   "is_interactive": true
+  },
+  "BookShare.dc.html": {
+   "x": 7520,
+   "y": 7344,
+   "w": 390,
+   "h": 844,
+   "title": "Reader: share a book",
+   "is_interactive": true
+  },
+  "TalkStart.dc.html": {
+   "x": 7990,
+   "y": 7344,
+   "w": 390,
+   "h": 844,
+   "title": "Journal: talk, start",
+   "is_interactive": true
+  },
+  "JournalSettings.dc.html": {
+   "x": 8460,
+   "y": 7344,
+   "w": 390,
+   "h": 844,
+   "title": "Journal: settings",
+   "is_interactive": true
+  },
+  "SharedJournal.dc.html": {
+   "x": 8930,
+   "y": 7344,
+   "w": 390,
+   "h": 844,
+   "title": "Shared journal",
+   "is_interactive": true
+  },
+  "SharedEntry.dc.html": {
+   "x": 9400,
+   "y": 7344,
+   "w": 390,
+   "h": 844,
+   "title": "Shared journal: an entry",
+   "is_interactive": true
+  },
+  "StudyPlan.dc.html": {
+   "x": 3760,
+   "y": 11016,
+   "w": 390,
+   "h": 844,
+   "title": "Study plan: exam target",
+   "is_interactive": true
+  },
+  "Challenges.dc.html": {
+   "x": 5640,
+   "y": 12240,
+   "w": 390,
+   "h": 844,
+   "title": "Community: challenges",
+   "is_interactive": true
+  },
+  "ChallengePage.dc.html": {
+   "x": 6110,
+   "y": 12240,
+   "w": 390,
+   "h": 844,
+   "title": "Community: one challenge",
+   "is_interactive": true
+  },
+  "Assigned.dc.html": {
+   "x": 6580,
+   "y": 12240,
+   "w": 390,
+   "h": 844,
+   "title": "Classes: assigned to me",
+   "is_interactive": true
+  },
+  "ClassProgress.dc.html": {
+   "x": 7050,
+   "y": 12240,
+   "w": 390,
+   "h": 844,
+   "title": "Classes: class progress (teacher)",
+   "is_interactive": true
+  },
+  "FriendSharing.dc.html": {
+   "x": 7520,
+   "y": 12240,
+   "w": 390,
+   "h": 844,
+   "title": "Friends: shared goal, nudges, what you share",
+   "is_interactive": true
+  },
+  "GroupAdmin.dc.html": {
+   "x": 7990,
+   "y": 12240,
+   "w": 390,
+   "h": 844,
+   "title": "Group: admin tools",
+   "is_interactive": true
+  },
+  "Announcements.dc.html": {
+   "x": 8460,
+   "y": 12240,
+   "w": 390,
+   "h": 844,
+   "title": "Announcements",
+   "is_interactive": true
+  },
+  "MyCorrections.dc.html": {
+   "x": 8930,
+   "y": 12240,
+   "w": 390,
+   "h": 844,
+   "title": "Your dictionary corrections",
+   "is_interactive": true
+  },
+  "BlockSheet.dc.html": {
+   "x": 9400,
+   "y": 12240,
+   "w": 390,
+   "h": 844,
+   "title": "Block someone",
+   "is_interactive": true
+  },
+  "ModerateSheet.dc.html": {
+   "x": 9870,
+   "y": 12240,
+   "w": 390,
+   "h": 844,
+   "title": "Moderator: warn or suspend",
+   "is_interactive": true
+  },
+  "Banners.dc.html": {
+   "x": 1880,
+   "y": 20808,
+   "w": 390,
+   "h": 844,
+   "title": "Banners: notices at the top",
+   "is_interactive": true
+  },
+  "AccountFiles.dc.html": {
+   "x": 5640,
+   "y": 15912,
+   "w": 390,
+   "h": 844,
+   "title": "Settings: your files and storage",
+   "is_interactive": true
+  },
+  "SettingsBlocked.dc.html": {
+   "x": 6110,
+   "y": 15912,
+   "w": 390,
+   "h": 844,
+   "title": "Settings: privacy and blocked people",
+   "is_interactive": true
+  },
+  "SettingsStudyMore.dc.html": {
+   "x": 6580,
+   "y": 15912,
+   "w": 390,
+   "h": 844,
+   "title": "Settings: more study options",
+   "is_interactive": true
+  },
+  "SettingsVoice.dc.html": {
+   "x": 5640,
+   "y": 17136,
+   "w": 390,
+   "h": 844,
+   "title": "Settings: AI voices",
+   "is_interactive": true
+  },
+  "ShortcutsOverlay.dc.html": {
+   "x": 6110,
+   "y": 17136,
+   "w": 390,
+   "h": 844,
+   "title": "Keyboard shortcuts (press ?)",
+   "is_interactive": true
+  },
+  "Sources.dc.html": {
+   "x": 6580,
+   "y": 17136,
+   "w": 390,
+   "h": 844,
+   "title": "Sources and credits",
+   "is_interactive": true
+  },
+  "AdminOverview.dc.html": {
+   "x": 4230,
+   "y": 18360,
+   "w": 390,
+   "h": 844,
+   "title": "Admin: who needs help",
+   "is_interactive": true
+  },
+  "AdminBulk.dc.html": {
+   "x": 4700,
+   "y": 18360,
+   "w": 390,
+   "h": 844,
+   "title": "Admin: bulk actions",
+   "is_interactive": true
+  },
+  "AdminSignIn.dc.html": {
+   "x": 4230,
+   "y": 19584,
+   "w": 390,
+   "h": 844,
+   "title": "Admin: sign-in providers",
+   "is_interactive": true
+  },
+  "AdminInactivity.dc.html": {
+   "x": 4700,
+   "y": 19584,
+   "w": 390,
+   "h": 844,
+   "title": "Admin: inactive accounts",
+   "is_interactive": true
+  },
+  "AdminStorage.dc.html": {
+   "x": 5170,
+   "y": 19584,
+   "w": 390,
+   "h": 844,
+   "title": "Admin: storage, files, quotas",
+   "is_interactive": true
+  },
+  "EntryMore.dc.html": {
+   "x": 6110,
+   "y": 9792,
+   "w": 390,
+   "h": 844,
+   "title": "Entry: further down (origin, word map, AI examples)",
+   "is_interactive": true
+  },
+  "AddonPopup.dc.html": {
+   "x": 0,
+   "y": 22032,
+   "w": 390,
+   "h": 520,
+   "title": "Browser add-on: popup",
+   "is_interactive": true
+  },
+  "AddonFrame.dc.html": {
+   "x": 470,
+   "y": 22032,
+   "w": 390,
+   "h": 844,
+   "title": "Browser add-on: lookup on a web page",
+   "is_interactive": true
+  },
+  "AddonOptions.dc.html": {
+   "x": 940,
+   "y": 22032,
+   "w": 390,
+   "h": 844,
+   "title": "Browser add-on: options",
+   "is_interactive": true
+  },
+  "SignInCode.dc.html": {
+   "x": 4700,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Sign in with an emailed code",
+   "is_interactive": true
+  },
+  "ResetPassword.dc.html": {
+   "x": 5170,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Sign in: new password from the link",
+   "is_interactive": true
+  },
+  "SignUpWaiting.dc.html": {
+   "x": 5640,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Sign up: waiting for approval",
+   "is_interactive": true
+  },
+  "TwoStepSetup.dc.html": {
+   "x": 6110,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Two-step sign-in: set it up",
+   "is_interactive": true
+  },
+  "RecoveryCodes.dc.html": {
+   "x": 6580,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Two-step sign-in: recovery codes",
+   "is_interactive": true
+  },
+  "LevelCheck.dc.html": {
+   "x": 7050,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Level check: a question",
+   "is_interactive": true
+  },
+  "LevelResult.dc.html": {
+   "x": 7520,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Placement and level check: result",
+   "is_interactive": true
+  },
+  "FirstWorkspace.dc.html": {
+   "x": 7990,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Empty: your first workspace",
+   "is_interactive": true
+  },
+  "ServerErrors.dc.html": {
+   "x": 8460,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Android first run: server errors",
+   "is_interactive": true
+  },
+  "StudyChoose.dc.html": {
+   "x": 5640,
+   "y": 1224,
+   "w": 390,
+   "h": 844,
+   "title": "Study: choose what to study",
+   "is_interactive": true
+  },
+  "LevelDecks.dc.html": {
+   "x": 0,
+   "y": 3672,
+   "w": 390,
+   "h": 844,
+   "title": "Cards: ready-made decks",
+   "is_interactive": true
+  },
+  "LevelDeck.dc.html": {
+   "x": 470,
+   "y": 3672,
+   "w": 390,
+   "h": 844,
+   "title": "Cards: one level deck",
+   "is_interactive": true
+  },
+  "CardDetail.dc.html": {
+   "x": 940,
+   "y": 3672,
+   "w": 390,
+   "h": 844,
+   "title": "Cards: one card",
+   "is_interactive": true
+  },
+  "CardFilters.dc.html": {
+   "x": 1410,
+   "y": 3672,
+   "w": 390,
+   "h": 844,
+   "title": "Cards: filters",
+   "is_interactive": true
+  },
+  "DeckNew.dc.html": {
+   "x": 1880,
+   "y": 3672,
+   "w": 390,
+   "h": 844,
+   "title": "Cards: new deck",
+   "is_interactive": true
+  },
+  "DeckDelete.dc.html": {
+   "x": 2350,
+   "y": 3672,
+   "w": 390,
+   "h": 844,
+   "title": "Cards: delete a deck",
+   "is_interactive": true
+  },
+  "SharedDecks.dc.html": {
+   "x": 2820,
+   "y": 3672,
+   "w": 390,
+   "h": 844,
+   "title": "Shared decks: browse",
+   "is_interactive": true
+  },
+  "SharedPreview.dc.html": {
+   "x": 3290,
+   "y": 3672,
+   "w": 390,
+   "h": 844,
+   "title": "Shared decks: preview",
+   "is_interactive": true
+  },
+  "LessonWord.dc.html": {
+   "x": 3760,
+   "y": 3672,
+   "w": 390,
+   "h": 844,
+   "title": "Lesson step: a new word",
+   "is_interactive": true
+  },
+  "LessonReading.dc.html": {
+   "x": 4230,
+   "y": 3672,
+   "w": 390,
+   "h": 844,
+   "title": "Lesson step: a reading text",
+   "is_interactive": true
+  },
+  "LessonDone.dc.html": {
+   "x": 4700,
+   "y": 3672,
+   "w": 390,
+   "h": 844,
+   "title": "Lesson done",
+   "is_interactive": true
+  },
+  "CoursePlacement.dc.html": {
+   "x": 5170,
+   "y": 3672,
+   "w": 390,
+   "h": 844,
+   "title": "Course: your place",
+   "is_interactive": true
+  },
+  "CourseNext.dc.html": {
+   "x": 5640,
+   "y": 3672,
+   "w": 390,
+   "h": 844,
+   "title": "Course: what comes next",
+   "is_interactive": true
+  },
+  "TranslateHome.dc.html": {
+   "x": 6110,
+   "y": 3672,
+   "w": 390,
+   "h": 844,
+   "title": "Practice: translation",
+   "is_interactive": true
+  },
+  "RoundDone.dc.html": {
+   "x": 6580,
+   "y": 3672,
+   "w": 390,
+   "h": 844,
+   "title": "Practice: round done",
+   "is_interactive": true
+  },
+  "GrammarPractice.dc.html": {
+   "x": 7050,
+   "y": 3672,
+   "w": 390,
+   "h": 844,
+   "title": "Grammar: lesson practice",
+   "is_interactive": true
+  },
+  "ScriptsLetter.dc.html": {
+   "x": 7520,
+   "y": 3672,
+   "w": 390,
+   "h": 844,
+   "title": "Scripts: one letter",
+   "is_interactive": true
+  },
+  "HangulBuild.dc.html": {
+   "x": 7990,
+   "y": 3672,
+   "w": 390,
+   "h": 844,
+   "title": "Scripts: build a Hangul syllable",
+   "is_interactive": true
+  },
+  "ReaderWords.dc.html": {
+   "x": 0,
+   "y": 8568,
+   "w": 390,
+   "h": 844,
+   "title": "Reader: words in this chapter",
+   "is_interactive": true
+  },
+  "GroupHighlights.dc.html": {
+   "x": 470,
+   "y": 8568,
+   "w": 390,
+   "h": 844,
+   "title": "Reader: group highlights",
+   "is_interactive": true
+  },
+  "SourcesSearch.dc.html": {
+   "x": 940,
+   "y": 8568,
+   "w": 390,
+   "h": 844,
+   "title": "Read: find a book",
+   "is_interactive": true
+  },
+  "HighlightEdit.dc.html": {
+   "x": 1410,
+   "y": 8568,
+   "w": 390,
+   "h": 844,
+   "title": "Reader: edit a highlight",
+   "is_interactive": true
+  },
+  "JournalEditor.dc.html": {
+   "x": 1880,
+   "y": 8568,
+   "w": 390,
+   "h": 844,
+   "title": "Journal: writing an entry",
+   "is_interactive": true
+  },
+  "JournalReview.dc.html": {
+   "x": 2350,
+   "y": 8568,
+   "w": 390,
+   "h": 844,
+   "title": "Journal: the overall review",
+   "is_interactive": true
+  },
+  "EntryEdit.dc.html": {
+   "x": 6580,
+   "y": 9792,
+   "w": 390,
+   "h": 844,
+   "title": "Entry: edit your copy",
+   "is_interactive": true
+  },
+  "EntryStrokes.dc.html": {
+   "x": 7050,
+   "y": 9792,
+   "w": 390,
+   "h": 844,
+   "title": "Entry: strokes and picture",
+   "is_interactive": true
+  },
+  "MemberActivity.dc.html": {
+   "x": 0,
+   "y": 13464,
+   "w": 390,
+   "h": 844,
+   "title": "Group: member activity",
+   "is_interactive": true
+  },
+  "GroupFeed.dc.html": {
+   "x": 470,
+   "y": 13464,
+   "w": 390,
+   "h": 844,
+   "title": "Group: milestones feed",
+   "is_interactive": true
+  },
+  "AssignForm.dc.html": {
+   "x": 940,
+   "y": 13464,
+   "w": 390,
+   "h": 844,
+   "title": "Classes: assign something",
+   "is_interactive": true
+  },
+  "GroupInvite.dc.html": {
+   "x": 1410,
+   "y": 13464,
+   "w": 390,
+   "h": 844,
+   "title": "Groups: an invitation",
+   "is_interactive": true
+  },
+  "SharedGoal.dc.html": {
+   "x": 1880,
+   "y": 13464,
+   "w": 390,
+   "h": 844,
+   "title": "Friends: propose a shared goal",
+   "is_interactive": true
+  },
+  "SignInMethods.dc.html": {
+   "x": 2350,
+   "y": 14688,
+   "w": 390,
+   "h": 844,
+   "title": "Settings: ways to sign in",
+   "is_interactive": true
+  },
+  "YourData.dc.html": {
+   "x": 2820,
+   "y": 14688,
+   "w": 390,
+   "h": 844,
+   "title": "Settings: your data",
+   "is_interactive": true
+  },
+  "TokenCreated.dc.html": {
+   "x": 3290,
+   "y": 14688,
+   "w": 390,
+   "h": 844,
+   "title": "Settings: a new token",
+   "is_interactive": true
+  },
+  "SignOutUnsent.dc.html": {
+   "x": 3760,
+   "y": 14688,
+   "w": 390,
+   "h": 844,
+   "title": "Sign out with unsent reviews",
+   "is_interactive": true
+  },
+  "SettingsAids.dc.html": {
+   "x": 7050,
+   "y": 17136,
+   "w": 390,
+   "h": 844,
+   "title": "Settings: visual aids",
+   "is_interactive": true
+  },
+  "NotifyChannels.dc.html": {
+   "x": 7520,
+   "y": 17136,
+   "w": 390,
+   "h": 844,
+   "title": "Settings: where reminders go",
+   "is_interactive": true
+  },
+  "KeyRebind.dc.html": {
+   "x": 7990,
+   "y": 17136,
+   "w": 390,
+   "h": 844,
+   "title": "Settings: change a key",
+   "is_interactive": true
+  },
+  "AdminAI.dc.html": {
+   "x": 5640,
+   "y": 19584,
+   "w": 390,
+   "h": 844,
+   "title": "Admin: AI for everyone",
+   "is_interactive": true
+  },
+  "AdminPacks.dc.html": {
+   "x": 6110,
+   "y": 19584,
+   "w": 390,
+   "h": 844,
+   "title": "Admin: packs",
+   "is_interactive": true
+  },
+  "AdminPackReview.dc.html": {
+   "x": 6580,
+   "y": 19584,
+   "w": 390,
+   "h": 844,
+   "title": "Admin: review a pack",
+   "is_interactive": true
+  },
+  "AdminLanguages.dc.html": {
+   "x": 7050,
+   "y": 19584,
+   "w": 390,
+   "h": 844,
+   "title": "Admin: languages",
+   "is_interactive": true
+  },
+  "AddonSetup.dc.html": {
+   "x": 1410,
+   "y": 22032,
+   "w": 390,
+   "h": 844,
+   "title": "Browser add-on: first setup",
+   "is_interactive": true
+  },
+  "States.dc.html": {
+   "x": 2350,
+   "y": 20808,
+   "w": 390,
+   "h": 844,
+   "title": "States: empty, loading, error, off, not found",
+   "is_interactive": true
+  },
+  "SideMenu.dc.html": {
+   "x": 2820,
+   "y": 20808,
+   "w": 390,
+   "h": 844,
+   "title": "Navigation: side menu",
+   "is_interactive": true
   }
  },
  "createdOnFiles": {
@@ -1154,7 +1954,7 @@
  "notes": {
   "n1": {
    "kind": "title1",
-   "maxW": 4620,
+   "maxW": 8850,
    "text": "Getting started: first open, sign in, setup",
    "w": 240,
    "x": 0,
@@ -1162,7 +1962,7 @@
   },
   "n2": {
    "kind": "title1",
-   "maxW": 4620,
+   "maxW": 6030,
    "text": "Home and Study",
    "w": 240,
    "x": 0,
@@ -1170,7 +1970,7 @@
   },
   "n3": {
    "kind": "title1",
-   "maxW": 6030,
+   "maxW": 9320,
    "text": "Study: lessons, decks and cards, grammar, scripts",
    "w": 240,
    "x": 0,
@@ -1182,7 +1982,7 @@
    "text": "Card kinds (the word card is the session above)",
    "w": 240,
    "x": 0,
-   "y": 3412
+   "y": 4636
   },
   "n5": {
    "kind": "title1",
@@ -1190,87 +1990,119 @@
    "text": "Drills",
    "w": 240,
    "x": 0,
-   "y": 4636
+   "y": 5860
   },
   "n6": {
    "kind": "title1",
-   "maxW": 5560,
+   "maxW": 9790,
    "text": "Read and Journal",
-   "w": 240,
-   "x": 0,
-   "y": 5860
-  },
-  "n7": {
-   "kind": "title1",
-   "maxW": 6030,
-   "text": "Dictionary",
    "w": 240,
    "x": 0,
    "y": 7084
   },
-  "n8": {
+  "n7": {
    "kind": "title1",
-   "maxW": 3680,
-   "text": "Progress",
-   "w": 240,
-   "x": 0,
-   "y": 8308
-  },
-  "n9": {
-   "kind": "title1",
-   "maxW": 5560,
-   "text": "Community",
+   "maxW": 7440,
+   "text": "Dictionary",
    "w": 240,
    "x": 0,
    "y": 9532
   },
-  "n10": {
+  "n8": {
    "kind": "title1",
-   "maxW": 2270,
-   "text": "You: profile",
+   "maxW": 4150,
+   "text": "Progress",
    "w": 240,
    "x": 0,
    "y": 10756
   },
-  "n11": {
+  "n9": {
    "kind": "title1",
-   "maxW": 5560,
-   "text": "Settings",
+   "maxW": 10260,
+   "text": "Community",
    "w": 240,
    "x": 0,
    "y": 11980
   },
-  "n12": {
-   "kind": "title1",
-   "maxW": 5560,
-   "text": "Settings: features, AI, look, data",
-   "w": 240,
-   "x": 0,
-   "y": 13204
-  },
-  "n13": {
+  "n10": {
    "kind": "title1",
    "maxW": 4150,
-   "text": "Server admin: people",
+   "text": "You: profile",
    "w": 240,
    "x": 0,
    "y": 14428
   },
-  "n14": {
+  "n11": {
    "kind": "title1",
-   "maxW": 4150,
-   "text": "Server admin: server and content",
+   "maxW": 6970,
+   "text": "Settings",
    "w": 240,
    "x": 0,
    "y": 15652
   },
-  "n15": {
+  "n12": {
    "kind": "title1",
-   "maxW": 1800,
-   "text": "Night theme and shared parts",
+   "maxW": 8380,
+   "text": "Settings: features, AI, look, data",
    "w": 240,
    "x": 0,
    "y": 16876
+  },
+  "n13": {
+   "kind": "title1",
+   "maxW": 5090,
+   "text": "Server admin: people",
+   "w": 240,
+   "x": 0,
+   "y": 18100
+  },
+  "n14": {
+   "kind": "title1",
+   "maxW": 7440,
+   "text": "Server admin: server and content",
+   "w": 240,
+   "x": 0,
+   "y": 19324
+  },
+  "n15": {
+   "kind": "title1",
+   "maxW": 3210,
+   "text": "Night theme and shared parts",
+   "w": 240,
+   "x": 0,
+   "y": 20548
+  },
+  "n16": {
+   "kind": "title1",
+   "maxW": 1800,
+   "text": "Browser add-on",
+   "w": 240,
+   "x": 0,
+   "y": 21772
+  },
+  "r17": {
+   "kind": "title1",
+   "maxW": 8380,
+   "text": "Study, more: decks, courses, practice, grammar, scripts",
+   "w": 240,
+   "x": 0,
+   "y": 3412
+  },
+  "r18": {
+   "kind": "title1",
+   "maxW": 2740,
+   "text": "Read and Journal, more",
+   "w": 240,
+   "x": 0,
+   "y": 8308
+  },
+  "r19": {
+   "kind": "title1",
+   "maxW": 2270,
+   "text": "Community, more",
+   "w": 240,
+   "x": 0,
+   "y": 13204
   }
  },
  "order": [
@@ -1416,7 +2248,107 @@
   "NightHome.dc.html",
   "TopBar.dc.html",
   "TabBar.dc.html",
-  "KoiField.dc.html"
+  "KoiField.dc.html",
+  "HomeWidgets.dc.html",
+  "StartOffer.dc.html",
+  "Practice.dc.html",
+  "Notebook.dc.html",
+  "CourseTest.dc.html",
+  "CourseResult.dc.html",
+  "ScriptsPractice.dc.html",
+  "DeckSettings.dc.html",
+  "DeckPublish.dc.html",
+  "GradedBrowse.dc.html",
+  "ImportText.dc.html",
+  "ReaderDisplay.dc.html",
+  "ReaderAloud.dc.html",
+  "BookShare.dc.html",
+  "TalkStart.dc.html",
+  "JournalSettings.dc.html",
+  "SharedJournal.dc.html",
+  "SharedEntry.dc.html",
+  "StudyPlan.dc.html",
+  "Challenges.dc.html",
+  "ChallengePage.dc.html",
+  "Assigned.dc.html",
+  "ClassProgress.dc.html",
+  "FriendSharing.dc.html",
+  "GroupAdmin.dc.html",
+  "Announcements.dc.html",
+  "MyCorrections.dc.html",
+  "BlockSheet.dc.html",
+  "ModerateSheet.dc.html",
+  "Banners.dc.html",
+  "AccountFiles.dc.html",
+  "SettingsBlocked.dc.html",
+  "SettingsStudyMore.dc.html",
+  "SettingsVoice.dc.html",
+  "ShortcutsOverlay.dc.html",
+  "Sources.dc.html",
+  "AdminOverview.dc.html",
+  "AdminBulk.dc.html",
+  "AdminSignIn.dc.html",
+  "AdminInactivity.dc.html",
+  "AdminStorage.dc.html",
+  "EntryMore.dc.html",
+  "AddonPopup.dc.html",
+  "AddonFrame.dc.html",
+  "AddonOptions.dc.html",
+  "SignInCode.dc.html",
+  "ResetPassword.dc.html",
+  "SignUpWaiting.dc.html",
+  "TwoStepSetup.dc.html",
+  "RecoveryCodes.dc.html",
+  "LevelCheck.dc.html",
+  "LevelResult.dc.html",
+  "FirstWorkspace.dc.html",
+  "ServerErrors.dc.html",
+  "StudyChoose.dc.html",
+  "LevelDecks.dc.html",
+  "LevelDeck.dc.html",
+  "CardDetail.dc.html",
+  "CardFilters.dc.html",
+  "DeckNew.dc.html",
+  "DeckDelete.dc.html",
+  "SharedDecks.dc.html",
+  "SharedPreview.dc.html",
+  "LessonWord.dc.html",
+  "LessonReading.dc.html",
+  "LessonDone.dc.html",
+  "CoursePlacement.dc.html",
+  "CourseNext.dc.html",
+  "TranslateHome.dc.html",
+  "RoundDone.dc.html",
+  "GrammarPractice.dc.html",
+  "ScriptsLetter.dc.html",
+  "HangulBuild.dc.html",
+  "ReaderWords.dc.html",
+  "GroupHighlights.dc.html",
+  "SourcesSearch.dc.html",
+  "HighlightEdit.dc.html",
+  "JournalEditor.dc.html",
+  "JournalReview.dc.html",
+  "EntryEdit.dc.html",
+  "EntryStrokes.dc.html",
+  "MemberActivity.dc.html",
+  "GroupFeed.dc.html",
+  "AssignForm.dc.html",
+  "GroupInvite.dc.html",
+  "SharedGoal.dc.html",
+  "SignInMethods.dc.html",
+  "YourData.dc.html",
+  "TokenCreated.dc.html",
+  "SignOutUnsent.dc.html",
+  "SettingsAids.dc.html",
+  "NotifyChannels.dc.html",
+  "KeyRebind.dc.html",
+  "AdminAI.dc.html",
+  "AdminPacks.dc.html",
+  "AdminPackReview.dc.html",
+  "AdminLanguages.dc.html",
+  "AddonSetup.dc.html",
+  "States.dc.html",
+  "SideMenu.dc.html"
  ],
  "pages": [],
  "title": "qinqin mobile redesign"
