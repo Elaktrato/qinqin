@@ -24,8 +24,8 @@ var (
 // CleanField turns an Anki field into plain text: with html, script and
 // style blocks and ruby annotations go with their content, block tags
 // become a space, other tags go and entities are decoded; sound references
-// go; the text is NFC, control and bidi characters are removed and every
-// run of white space is one space, trimmed.
+// go; control and bidi characters are removed, every run of white space is
+// one space, trimmed, and the text is NFC.
 func CleanField(s string, isHTML bool) string {
 	if isHTML {
 		s = scriptOrStyle.ReplaceAllString(s, "")
@@ -34,8 +34,11 @@ func CleanField(s string, isHTML bool) string {
 		s = anyTag.ReplaceAllString(s, "")
 		s = html.UnescapeString(s)
 	}
-	s = soundRef.ReplaceAllString(s, "")
-	s = norm.NFC.String(s)
+	// Each pass shortens s, so this ends; one pass could leave a reference
+	// its removal made ([sou[sound:a]nd:b]).
+	for soundRef.MatchString(s) {
+		s = soundRef.ReplaceAllString(s, "")
+	}
 	var b strings.Builder
 	space := false
 	for _, r := range s {
@@ -52,7 +55,8 @@ func CleanField(s string, isHTML bool) string {
 		space = false
 		b.WriteRune(r)
 	}
-	return b.String()
+	// NFC last: removing a character above can join a base and its mark.
+	return norm.NFC.String(b.String())
 }
 
 // SplitFurigana reads Anki's furigana syntax (日本[にほん]): the written
