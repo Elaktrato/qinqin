@@ -30,10 +30,12 @@ server-side.
 | `pitch.worker.ts`, `worker.ts` | the analysis off the main thread, with a direct fallback where workers are missing |
 | `microphone.ts` | capture: `getUserMedia` + `MediaRecorder`, decoded to samples; the permission states as data; a test double |
 | `PitchLines.svelte` | the two pitch lines, an SVG from tokens, named for screen readers, no animation |
-| `testing/synth.ts` | synthetic signals for the tests: harmonic tones with a known contour, chirps, noise, silence |
+| `lib/testing/speechSignals.ts` | synthetic signals for the tests: harmonic tones with a known contour, chirps, noise, silence |
+| `lib/testing/fakeMicrophone.ts` | the microphone test double (a prepared take, or a problem) |
+| `lib/testing/SpeakingLab.svelte` | the lab page's component (English only, never ships) |
 
 **Tech:** TypeScript, Svelte 5, vitest (unit + gallery). The lab page for a real microphone is a separate Vite
-config under `apps/web/speaking-lab/` that never enters the app build.
+config under `apps/web/speaking-lab/` (`npm run speaking-lab`) that never enters the app build.
 
 ## Rulings
 
@@ -69,6 +71,14 @@ config under `apps/web/speaking-lab/` that never enters the app build.
 - Ruling: no route; the live try-out is a lab page (`npm run speaking-lab`, own Vite config) and the gallery shows
   `PitchLines` with synthetic data in Day and Night — a dev route would ship in the SPA and fall under every route
   rule; the lab never ships — cost if wrong: the owner runs one command to try it.
+- Ruling: `lib/speaking` is a feature folder (record 0004, `FEATURE_FOLDERS`) — it holds a component
+  (`PitchLines`) beside its logic — cost if wrong: a reclassification.
+- Ruling: a low level or low falling syllable counts as a (half) 3rd tone wherever it stands, when the take has two or
+  more syllables and a range of at least 3 semitones; a single syllable has no known height, so a flat one is heard
+  as a 1st tone ("your 3rd tone stayed flat") — kind to connected speech, strict where it can be — cost if wrong: a
+  final 3rd tone that does not rise again is let through.
+- Ruling: the worker reports error codes (`bad_sample_rate`, `analysis_failed`), never error text — the errmsg lint
+  (#168); screens show their own words — cost if wrong: none.
 - Ruling: no new interface strings — nothing user-facing ships in this PR; the feedback is data (`ToneVerdict`,
   `heard`, `confidence`) that #359/#136 turn into text with their strings — cost if wrong: none.
 
@@ -102,4 +112,15 @@ No new keys.
 
 ## Execution record
 
-(filled in as tasks land)
+- Tasks 2–9 test-first (each test file written and seen failing on the missing module, then the module); task 10's
+  `PitchLines` and its dom test were written together, and the lab's dom test after the lab; task 11 changed the Go
+  constant and the fixture together (the existing fixture tests then passed; not seen failing first).
+- The lab driven end to end in Playwright Chromium with a fake microphone fed a synthetic WAV (four syllables, mā má
+  mǎ mà): getUserMedia → MediaRecorder → decodeAudioData → the worker → "1 2 3 4, all right", analysed in 85 ms;
+  with the same WAV loaded as the model clip: distance 0.08 st, coverage 98 %, sure. Not a real voice or phone.
+- Screenshots: `docs/superpowers/screenshots/v0.11.0/213/PitchLines.{day,night}.png` (the gallery's PitchLines
+  section, catppuccin-latte and -mocha, 390 px, scale 1). No screen exists yet (#359), so no board to match.
+- Gates (2b7e91d8): Go gofmt clean, vet ok, 100 packages ok, only the known `internal/ai`
+  `TestHostnameResolvingToEmbeddedFormIsRefused`; scripts 410 pass / 0 fail; api docs ok; check-sources ok; no
+  conflict markers; npm ci ok; check 0 errors 0 warnings (2922 files); build ok; vitest 1036 files, 19,796 passed,
+  3 skipped; e2e 266 passed, 1 skipped.
