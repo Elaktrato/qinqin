@@ -2,8 +2,8 @@
 // workspace read, the plan and 100 pushes of 200 rows) against a stub server
 // that answers at once. Not part of `vitest run` (bulk.scale.test.ts counts the
 // requests instead); run with
-//   npx vitest bench --run --project unit src/lib/features/flashcards/commands/bulk.bench.ts
-import { bench, describe, vi } from 'vitest';
+//   npx vitest bench --run --project 'unit*' src/lib/features/flashcards/commands/bulk.bench.ts
+import { describe, test, vi, type BenchFn } from 'vitest';
 
 import { newSession, studyContext } from '$lib/testing/context';
 import { WORKSPACE_ID, card, deck, fakeStorage, isPush, itemsOf, jsonResponse, pluginRow, rawResponse } from '$lib/testing/studyFetch';
@@ -31,38 +31,40 @@ vi.stubGlobal(
 const ctx = studyContext();
 const opts = () => ({ iterations: 5, time: 0 });
 
+// Vitest 5: bench is a fixture of the test context, and a benchmark runs when its run() is awaited.
+const timed = (name: string, fn: BenchFn) =>
+	test(name, async ({ bench }) => {
+		await bench(name, fn).run(opts());
+	});
+
 describe('bulk actions on 20,000 cards', () => {
-	bench(
+	timed(
 		'suspend: read, plan, 100 pushes',
 		async () => {
 			newSession(ctx);
 			await bulkCards(ctx.session.study, WORKSPACE_ID, ids, { type: 'suspend' });
-		},
-		opts()
+		}
 	);
-	bench(
+	timed(
 		'suspend, then its undo (100 pushes each)',
 		async () => {
 			newSession(ctx);
 			const before = await bulkCards(ctx.session.study, WORKSPACE_ID, ids, { type: 'suspend' });
 			await bulkRestore(ctx.session.study, WORKSPACE_ID, before, { revive: false });
-		},
-		opts()
+		}
 	);
-	bench(
+	timed(
 		'move to another deck',
 		async () => {
 			newSession(ctx);
 			await bulkCards(ctx.session.study, WORKSPACE_ID, ids, { type: 'move', deckId: 'deck-2' });
-		},
-		opts()
+		}
 	);
-	bench(
+	timed(
 		'add a tag',
 		async () => {
 			newSession(ctx);
 			await bulkCards(ctx.session.study, WORKSPACE_ID, ids, { type: 'tag', tag: 'leech' });
-		},
-		opts()
+		}
 	);
 });
