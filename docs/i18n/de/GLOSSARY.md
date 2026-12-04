@@ -152,7 +152,7 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font names stay as they are.
 | Read the sentence (card type) | Satzlesen / die Satzlesen-Karte | compact name that compounds („Satzlesen-Karte“); use it for study.cardType.read and study.session.kind.read too |
 | {kind} card (card type name + card) | „{kind}-Karte“ | Umkehr-Karte, Lückentext-Karte, Satzlesen-Karte |
 | General (default deck) | Allgemein | deck name |
-| mastered (deck/stats counts) | beherrscht | keep apart from mature = gefestigt |
+| mastered (deck/stats counts; the fifth study stage, #354: Beherrscht) | beherrscht | keep apart from mature = gefestigt |
 | studied (counts) | gelernt | |
 | Recall (30-day share, stats) | die Trefferquote | „Trefferquote, letzte 30 Tage“ |
 | On vacation | Im Urlaub | vacation = der Urlaub |

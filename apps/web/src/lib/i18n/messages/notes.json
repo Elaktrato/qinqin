@@ -1994,6 +1994,8 @@
 	"sources.noteOn": "Screen-reader text after the \"Note\" link of a table row; {name} is a pack name.",
 	"sources.origins.notice": "Sources page: what the character origin packs are and how they are credited.",
 	"sources.origins.title": "Sources page section heading for the character origin data packs.",
+	"stage.mastered": "The fifth study stage (#354), after Mature: a word whose card holds for 180 days or more, a character scoring 80 or more. Keep it a different word from stage.mature.",
+	"stage.none": "A word or character with no card or no review yet; shown in the stage key next to the five stages.",
 	"stats.duration.hours": "{minutes} is two digits (\"1 h 05 min\").",
 	"stats.duration.underMinute": "\"Less than one minute\"; {less} is the sign \"<\" (a literal \"<\" is not allowed in a message).",
 	"stats.forecast.allVacation": "Shown when every day of the chosen range is a vacation day: nothing is due.",
