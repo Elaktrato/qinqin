@@ -75,6 +75,7 @@ const ROUTE_TITLES: Record<string, () => string> = {
 	'/account/password': () => t('auth.forced.passwordTitle'),
 	'/account/two-factor-setup': () => t('account.mfa.setUp'),
 	'/reset': () => t('auth.reset.title'),
+	'/email-change': () => t('account.emailChange.title'),
 	'/login': () => t('auth.signIn.title'),
 	'/register': () => t('auth.register.title'),
 	// Practice is a section only while a drill applies; its pages keep their title without one.

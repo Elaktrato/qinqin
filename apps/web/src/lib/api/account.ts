@@ -78,6 +78,42 @@ export interface PutEmailResult {
 	emailVerified: boolean;
 	/** `sent`: a code was mailed; `unavailable`: no mail server; `none`: nothing to verify. */
 	verification: 'sent' | 'unavailable' | 'none';
+	/** A confirmed address is not replaced at once (#378): the pending change, else null. */
+	emailChange: EmailChange | null;
+}
+
+/**
+ * A pending change of a confirmed address (#378, docs/contracts/auth/email-change.json): it applies when the old
+ * address has agreed through its link and the new one is proven with its code. `newEmail` null: a removal.
+ */
+export interface EmailChange {
+	newEmail: string | null;
+	newConfirmed: boolean;
+	oldConfirmed: boolean;
+	createdAt: string;
+	expiresAt: string;
+}
+
+export interface EmailChangeState {
+	emailChange: EmailChange | null;
+}
+
+export interface EmailChangeLinkResult {
+	status: 'confirmed' | 'changed' | 'cancelled';
+}
+
+export function getEmailChange(): Promise<EmailChangeState> {
+	return api('/api/account/email/change');
+}
+
+/** The session cancels its own pending change (204, also when there is none). */
+export function cancelEmailChange(): Promise<void> {
+	return api('/api/account/email/change', { method: 'DELETE' });
+}
+
+/** The old address's link: agree to the change (once) or cancel it. No session needed. */
+export function answerEmailChangeLink(action: 'confirm' | 'cancel', token: string): Promise<EmailChangeLinkResult> {
+	return api(`/api/auth/email-change/${action}`, { method: 'POST', body: { token }, auth: false });
 }
 
 /** An enrolment session sends no password (the server skips it there). */

@@ -518,7 +518,7 @@ test('the journal photo import with the vertical Japanese choice fits a 360 px p
 test.describe('signed out', () => {
 	test.use({ signedIn: false });
 	test('the sign-in and registration pages fit a 360 px phone', async ({ page }) => {
-		for (const path of ['/login', '/register', '/reset']) await check(page, path);
+		for (const path of ['/login', '/register', '/reset', '/email-change#t=example']) await check(page, path);
 	});
 });
 
