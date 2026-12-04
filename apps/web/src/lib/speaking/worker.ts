@@ -5,7 +5,10 @@ import { analyse, type Analysis } from './analyse';
 import type { AnalyseRequest, AnalyseResponse } from './pitch.worker';
 
 export interface PitchAnalyser {
-	/** The analysis of a mono take. The samples' buffer is handed to the worker (it is unusable afterwards). */
+	/**
+	 * The analysis of a mono take. The samples' buffer is handed to the worker (it is unusable afterwards). Rejects
+	 * with an Error whose message is an AnalysisError code; screens show their own text for it.
+	 */
 	analyse(samples: Float32Array, sampleRate: number): Promise<Analysis>;
 	/** Stops the worker; pending and later requests are rejected. */
 	dispose(): void;
@@ -54,7 +57,7 @@ export function createAnalyser(deps: AnalyserDeps = {}): PitchAnalyser {
 			if (disposed) return Promise.reject(new Error('the analyser is closed'));
 			if (!worker) {
 				return new Promise((resolve, reject) => {
-					if (!(sampleRate > 0)) reject(new Error('bad sample rate'));
+					if (!(sampleRate > 0)) reject(new Error('bad_sample_rate'));
 					else resolve(analyse(samples, sampleRate));
 				});
 			}
@@ -65,9 +68,9 @@ export function createAnalyser(deps: AnalyserDeps = {}): PitchAnalyser {
 				const request: AnalyseRequest = { id, samples, sampleRate };
 				try {
 					w.postMessage(request, [samples.buffer]);
-				} catch (e) {
+				} catch {
 					pending.delete(id);
-					reject(e instanceof Error ? e : new Error(String(e)));
+					reject(new Error('analysis_failed'));
 				}
 			});
 		},

@@ -42,7 +42,7 @@ describe('the worker', () => {
 
 	it('answers a bad request with an error', () => {
 		const out = handleMessage({ id: 3, samples: new Float32Array(10), sampleRate: 0 });
-		expect(out).toEqual({ id: 3, error: 'bad sample rate' });
+		expect(out).toEqual({ id: 3, error: 'bad_sample_rate' });
 	});
 });
 
@@ -88,7 +88,7 @@ describe('createAnalyser', () => {
 
 	it('rejects when the worker reports an error', async () => {
 		const analyser = createAnalyser({ makeWorker: () => new LoopbackWorker() as unknown as Worker });
-		await expect(analyser.analyse(new Float32Array(10), 0)).rejects.toThrow('bad sample rate');
+		await expect(analyser.analyse(new Float32Array(10), 0)).rejects.toThrow('bad_sample_rate');
 	});
 
 	it('rejects pending requests when the worker fails or is disposed', async () => {
