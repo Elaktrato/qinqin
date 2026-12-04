@@ -29,10 +29,6 @@ input::placeholder,textarea::placeholder{color:inherit;opacity:.55}
     <div style="display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-top: 24px">
       <sc-for list="{{digits}}" as="d" hint-placeholder-count="6"><span style="height: 56px; display: flex; align-items: center; justify-content: center; border-bottom: 2px solid {{d.line}}; font-size: 26px; font-weight: 800">{{d.v}}</span></sc-for>
     </div>
-    <button role="switch" aria-checked="{{trust.checked}}" onClick="{{trust.toggle}}" style="display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0; border: none; border-bottom: 1px solid {{c.hair}}; background: transparent; color: {{c.text}}; font: inherit; text-align: left">
-      <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 600">Don’t ask again on this phone for 30 days</span><span style="font-size: 12px; color: {{c.muted}}"></span></span>
-      <span style="flex-shrink: 0; width: 44px; height: 26px; border-radius: 13px; background: {{trust.track}}; display: flex; align-items: center; padding: 3px; box-sizing: border-box; justify-content: {{trust.side}}"><span style="width: 20px; height: 20px; border-radius: 10px; background: {{trust.knob}}"></span></span>
-    </button>
     <a href="Main.dc.html" style="margin-top: 22px; display: flex; align-items: center; justify-content: center; height: 52px; border-radius: 18px; background: {{c.accent}}; color: {{c.onAccent}}; text-decoration: none; font-size: 16px; font-weight: 700; flex-shrink: 0">Continue</a>
     <h2 style="margin: 20px 0 0 0; padding-bottom: 8px; border-bottom: 1px solid {{c.line}}; font-size: 12px; font-weight: 700; color: {{c.muted}}; text-transform: uppercase; letter-spacing: 0.06em">Other ways</h2>
     <button style="width: 100%; display: flex; flex-direction: column; justify-content: center; gap: 1px; min-height: 52px; padding: 0; border: none; border-bottom: 1px solid {{c.hair}}; background: transparent; color: {{c.text}}; font: inherit; text-align: left; text-decoration: none"><span style="font-size: 15px; font-weight: 700">Use a passkey</span><span style="font-size: 12px; color: {{c.muted}}">Fingerprint or screen lock</span></button>
@@ -45,7 +41,7 @@ input::placeholder,textarea::placeholder{color:inherit;opacity:.55}
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { trust: false };
+    this.state = {};
   }
   renderVals() {
     const theme = this.props.theme ?? 'day';
@@ -71,7 +67,7 @@ class Component extends DCLogic {
     const radiosOf = (key, rows) => rows.map(([id, label, sub]) => ({ label, sub: sub ?? '', ...radio(this.state[key] === id), pick: () => this.setState({ [key]: id }) }));
     const rowsOf = (rows) => rows.map(([name, sub, value, href, tone]) => ({ name, sub, value: value ?? '', href: href ?? '#', color: tone === 'muted' ? c.muted : c.text, valueColor: tone === 'accent' ? c.accent : tone === 'bad' ? c.bad : tone === 'good' ? c.good : c.muted }));
     const rulesFor = (pw) => [['12 characters or more', pw.length >= 12], ['A number', /\d/.test(pw)], ['An uppercase letter', /[A-Z]/.test(pw)], ['A lowercase letter', /[a-z]/.test(pw)], ['A special character', /[^A-Za-z0-9]/.test(pw)]].map(([label, ok]) => ({ label, mark: ok ? '✓' : '·', color: ok ? c.good : c.muted }));
-    return { theme, c, digits: ['4', '8', '1', '', '', ''].map((v, i) => ({ v, line: i === 3 ? c.accent : v ? c.text : c.line })), trust: sw('trust') };
+    return { theme, c, digits: ['4', '8', '1', '', '', ''].map((v, i) => ({ v, line: i === 3 ? c.accent : v ? c.text : c.line })) };
   }
 }
 </script>
