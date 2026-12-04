@@ -1,13 +1,13 @@
 package api
 
 import (
-	"crypto/subtle"
 	"io"
 	"log"
 	"net"
 	"net/http"
 	"net/netip"
 	"net/url"
+	"slices"
 	"strings"
 	"time"
 
@@ -16,13 +16,16 @@ import (
 
 // The web app's session cookie (#377, docs/contracts/auth/session-cookie.json).
 //
-// The cookie carries the session token, HttpOnly, so no page script can read
-// it. It authenticates a request only together with the session's key (a
-// hash of the token the page keeps instead) in X-Qinqin-Csrf, and only when
-// the browser does not say the request came from another site: a forged
-// request cannot send a custom header (CORS never allows this one) nor know
-// the key, so it runs as an anonymous one. A request with an Authorization
-// header never reads the cookie.
+// The session token is split in two (auth.SplitSession): the cookie, HttpOnly,
+// carries the first half, so no page script can read it; the page keeps the
+// second half, the session key, and sends it in X-Qinqin-Csrf. Only both
+// together are the session, so neither a service on another port of the same
+// host (it sees the cookie) nor a page script (it sees the key) holds a
+// credential. The cookie counts only when the browser does not say the
+// request came from another site: a forged request cannot send a custom
+// header (CORS never allows this one) nor know the key, so it runs as an
+// anonymous one. A request with an Authorization header never reads the
+// cookie.
 
 const (
 	// csrfHeader carries the session key; on a sign-in it asks for cookie mode.
@@ -34,19 +37,31 @@ const (
 	secureSessionCookie = "__Host-qinqin_session"
 )
 
-// wantsCookie reports whether a sign-in asked for cookie mode: the web app
-// sends X-Qinqin-Csrf on every request (its key, or "-" while signed out).
-func wantsCookie(r *http.Request) bool { return r.Header.Get(csrfHeader) != "" }
+// maxCookieCandidates bounds the session cookies one request may try (a
+// browser sends every cookie of that name a service on the host has set).
+const maxCookieCandidates = 4
 
-// cookieToken is the session token of the request's cookie when the request
-// may use it: no Authorization header, the browser does not mark it as coming
-// from another site, and X-Qinqin-Csrf holds that token's key. "" otherwise.
-func cookieToken(r *http.Request) string {
+// wantsCookie reports whether a sign-in answers in cookie mode: the web app
+// sends X-Qinqin-Csrf on every request (its key, or "-" while signed out),
+// and a browser marks every request of a page to its own site
+// Sec-Fetch-Site: same-origin, which no page script can drop, so a script
+// that signs in never gets a bearer token in the body.
+func wantsCookie(r *http.Request) bool {
+	return r.Header.Get(csrfHeader) != "" || r.Header.Get("Sec-Fetch-Site") == "same-origin"
+}
+
+// cookieToken is the session token of the request's cookie and key when the
+// request may use them: no Authorization header, the browser does not mark it
+// as coming from another site, and a session cookie joined with
+// X-Qinqin-Csrf makes a token. With several session cookies (one planted by
+// another service on the host), the one whose token is a live session. ""
+// otherwise.
+func (s *server) cookieToken(r *http.Request) string {
 	if r.Header.Get("Authorization") != "" {
 		return ""
 	}
 	key := r.Header.Get(csrfHeader)
-	if len(key) != 64 {
+	if len(key) != auth.SessionHalf {
 		return ""
 	}
 	switch r.Header.Get("Sec-Fetch-Site") {
@@ -54,23 +69,42 @@ func cookieToken(r *http.Request) string {
 	default:
 		return ""
 	}
+	var tokens []string
 	for _, c := range r.Cookies() {
 		if c.Name != sessionCookie && c.Name != secureSessionCookie {
 			continue
 		}
-		if subtle.ConstantTimeCompare([]byte(auth.SessionKey(c.Value)), []byte(key)) == 1 {
-			return c.Value
+		tok := auth.JoinSession(c.Value, key)
+		if tok == "" || slices.Contains(tokens, tok) {
+			continue
+		}
+		if tokens = append(tokens, tok); len(tokens) == maxCookieCandidates {
+			break
+		}
+	}
+	switch len(tokens) {
+	case 0:
+		return ""
+	case 1:
+		return tokens[0]
+	}
+	for _, tok := range tokens {
+		if alive, err := auth.SessionAlive(r.Context(), s.db, tok); err == nil && alive {
+			return tok
 		}
 	}
 	return ""
 }
 
 // cookieGate puts the token of a usable session cookie in the request
-// context (auth.Authenticate reads it there) and watches the answer: a 401,
-// or a state-changing request that ended its own session, clears the cookie.
+// context (auth.Authenticate reads it there) and watches the answer: it is
+// private to the browser, and a state-changing request that ended its own
+// session clears the cookie. A 401 does not: a dead pair cannot tell a stale
+// key (another tab signed in anew and set a new cookie) from a dead cookie,
+// and a cookie without its key is nothing.
 func (s *server) cookieGate(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		tok := cookieToken(r)
+		tok := s.cookieToken(r)
 		if tok == "" {
 			next.ServeHTTP(w, r)
 			return
@@ -80,8 +114,8 @@ func (s *server) cookieGate(next http.Handler) http.Handler {
 	})
 }
 
-// cookieWriter decides, once, just before the answer's headers go out,
-// whether the answer clears the session cookie.
+// cookieWriter decides, once, just before the answer's headers go out, its
+// cache headers and whether it clears the session cookie.
 type cookieWriter struct {
 	http.ResponseWriter
 	s       *server
@@ -91,14 +125,19 @@ type cookieWriter struct {
 }
 
 func (c *cookieWriter) decide(status int) {
-	if c.decided {
+	if c.decided || status < 200 {
 		return
 	}
 	c.decided = true
-	switch {
-	case status == http.StatusUnauthorized:
-		c.s.clearSessionCookie(c.ResponseWriter, c.r)
-	case status < 400 && isStateChanging(c.r.Method):
+	// Before #377 every authenticated request carried Authorization, which
+	// keeps a shared cache from storing its answer; a cookie does not.
+	h := c.Header()
+	if h.Get("Cache-Control") == "" {
+		h.Set("Cache-Control", "private")
+	}
+	h.Add("Vary", "Cookie")
+	h.Add("Vary", csrfHeader)
+	if status < 400 && isStateChanging(c.r.Method) {
 		// Logout, revoking the current session, signing out everywhere,
 		// deleting the account: the session this cookie names is gone.
 		alive, err := auth.SessionAlive(c.r.Context(), c.s.db, c.token)
@@ -109,6 +148,14 @@ func (c *cookieWriter) decide(status int) {
 		if !alive {
 			c.s.clearSessionCookie(c.ResponseWriter, c.r)
 		}
+	}
+}
+
+// Flush passes a flush on (streamed answers); the headers go out with it.
+func (c *cookieWriter) Flush() {
+	c.decide(http.StatusOK)
+	if f, ok := c.ResponseWriter.(http.Flusher); ok {
+		f.Flush()
 	}
 }
 
@@ -141,31 +188,36 @@ func isStateChanging(method string) bool {
 	return true
 }
 
-// cookieSecure reports whether the site is reached over https: an https
-// QINQIN_PUBLIC_URL, a TLS connection, or a trusted proxy's
-// X-Forwarded-Proto: https. A plain-http site (localhost, a LAN address)
-// gets a cookie without Secure, which a browser would not store there.
+// cookieSecure reports whether this request reached the site over https: a
+// TLS connection, a trusted proxy's X-Forwarded-Proto: https, the browser's
+// Origin (its scheme decides when present), or, without one, a Host that is
+// the host of an https QINQIN_PUBLIC_URL. A request over plain http (a
+// localhost or LAN address, even of a site with an https public URL) gets a
+// cookie without Secure, which a browser would not store there.
 func (s *server) cookieSecure(r *http.Request) bool {
-	if u, err := url.Parse(s.publicURL); err == nil && strings.EqualFold(u.Scheme, "https") && u.Host != "" {
-		return true
-	}
 	if r.TLS != nil {
 		return true
 	}
-	if !strings.EqualFold(strings.TrimSpace(r.Header.Get("X-Forwarded-Proto")), "https") {
-		return false
+	if strings.EqualFold(strings.TrimSpace(r.Header.Get("X-Forwarded-Proto")), "https") {
+		var peer netip.Addr
+		if ap, err := netip.ParseAddrPort(r.RemoteAddr); err == nil {
+			peer = ap.Addr()
+		} else if host, _, err := net.SplitHostPort(r.RemoteAddr); err == nil {
+			peer, _ = netip.ParseAddr(host)
+		}
+		if peer.IsValid() && s.isTrusted(normAddr(peer)) {
+			return true
+		}
 	}
-	var peer netip.Addr
-	if ap, err := netip.ParseAddrPort(r.RemoteAddr); err == nil {
-		peer = ap.Addr()
-	} else if host, _, err := net.SplitHostPort(r.RemoteAddr); err == nil {
-		peer, _ = netip.ParseAddr(host)
+	if o, err := url.Parse(r.Header.Get("Origin")); err == nil && o.Host != "" {
+		return strings.EqualFold(o.Scheme, "https")
 	}
-	return peer.IsValid() && s.isTrusted(normAddr(peer))
+	u, err := url.Parse(s.publicURL)
+	return err == nil && strings.EqualFold(u.Scheme, "https") && u.Host != "" && strings.EqualFold(u.Host, r.Host)
 }
 
-// setSessionCookie writes the session cookie for token, valid until the
-// session's absolute end (created + auth.SessionMaxAge).
+// setSessionCookie writes the session cookie (the token's first half), valid
+// until the session's absolute end (created + auth.SessionMaxAge).
 func (s *server) setSessionCookie(w http.ResponseWriter, r *http.Request, token string, created time.Time) {
 	secure := s.cookieSecure(r)
 	name := sessionCookie
@@ -176,7 +228,8 @@ func (s *server) setSessionCookie(w http.ResponseWriter, r *http.Request, token 
 	if maxAge < 1 {
 		maxAge = 1
 	}
-	http.SetCookie(w, &http.Cookie{Name: name, Value: token, Path: "/", MaxAge: maxAge,
+	half, _ := auth.SplitSession(token)
+	http.SetCookie(w, &http.Cookie{Name: name, Value: half, Path: "/", MaxAge: maxAge,
 		HttpOnly: true, Secure: secure, SameSite: http.SameSiteStrictMode})
 }
 
@@ -195,7 +248,8 @@ func (s *server) clearSessionCookie(w http.ResponseWriter, r *http.Request) {
 }
 
 // sessionAnswer is the session part of a sign-in answer: in cookie mode the
-// cookie is set and the body names the session's key; otherwise the body
+// cookie is set and the body names the session's key (the token's second
+// half); otherwise the body
 // carries the bearer token as before.
 func (s *server) sessionAnswer(w http.ResponseWriter, r *http.Request, body map[string]any, token string) {
 	if !wantsCookie(r) {
@@ -203,7 +257,7 @@ func (s *server) sessionAnswer(w http.ResponseWriter, r *http.Request, body map[
 		return
 	}
 	s.setSessionCookie(w, r, token, s.now())
-	body["session"] = auth.SessionKey(token)
+	_, body["session"] = auth.SplitSession(token)
 }
 
 // handleSessionCookie serves POST /api/auth/session/cookie: a session that
@@ -234,7 +288,8 @@ func (s *server) handleSessionCookie(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	s.setSessionCookie(w, r, fresh, created)
-	writeJSON(w, http.StatusOK, map[string]any{"session": auth.SessionKey(fresh)})
+	_, key := auth.SplitSession(fresh)
+	writeJSON(w, http.StatusOK, map[string]any{"session": key})
 }
 
 // bearerOf is the value of an "Authorization: Bearer <x>" header, or "".

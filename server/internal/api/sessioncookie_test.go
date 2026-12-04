@@ -71,8 +71,8 @@ func (w *cookieWorld) loginCookie(t *testing.T, prep func(r *http.Request)) (*ht
 	if len(cookies) != 1 {
 		t.Fatalf("cookies = %v", rec.Header().Values("Set-Cookie"))
 	}
-	if auth.SessionKey(cookies[0].Value) != key {
-		t.Fatal("session is not the key of the cookie's token")
+	if len(cookies[0].Value) != auth.SessionHalf || len(key) != auth.SessionHalf {
+		t.Fatalf("cookie %d / key %d characters, want two halves of the token", len(cookies[0].Value), len(key))
 	}
 	return cookies[0], key
 }
@@ -95,12 +95,51 @@ func TestCookieModeSignInSetsAStrictHttpOnlyCookie(t *testing.T) {
 	if want := int(auth.SessionMaxAge.Seconds()); c.MaxAge < want-60 || c.MaxAge > want {
 		t.Errorf("Max-Age = %d, want the session's absolute lifetime %d", c.MaxAge, want)
 	}
-	if len(key) != 64 {
-		t.Errorf("session key %q", key)
-	}
 	// The cookie with its key is the session.
 	if rec := w.call("GET", "/api/auth/me", "", withCookie(c, key)); rec.Code != 200 {
 		t.Fatalf("me with cookie and key = %d %s", rec.Code, rec.Body)
+	}
+	// Neither half is a credential on its own (another service on the same host sees the cookie, a page script the
+	// key); both together are the session token.
+	bearer := func(tok string) func(r *http.Request) {
+		return func(r *http.Request) { r.Header.Set("Authorization", "Bearer "+tok) }
+	}
+	for name, tok := range map[string]string{"cookie": c.Value, "key": key, "key+cookie": key + c.Value} {
+		if rec := w.call("GET", "/api/auth/me", "", bearer(tok)); rec.Code != 401 {
+			t.Errorf("%s as a bearer = %d, want 401", name, rec.Code)
+		}
+	}
+	if rec := w.call("GET", "/api/auth/me", "", bearer(c.Value+key)); rec.Code != 200 {
+		t.Errorf("cookie+key as a bearer = %d", rec.Code)
+	}
+}
+
+func TestCookieAnswersArePrivate(t *testing.T) {
+	w := newCookieWorld(t)
+	c, key := w.loginCookie(t, nil)
+	rec := w.call("GET", "/api/auth/me", "", withCookie(c, key))
+	if cc := rec.Header().Get("Cache-Control"); !strings.Contains(cc, "private") && !strings.Contains(cc, "no-store") {
+		t.Errorf("Cache-Control %q: a shared cache must not keep a cookie-authenticated answer", cc)
+	}
+	vary := strings.Join(rec.Header().Values("Vary"), ",")
+	if !strings.Contains(vary, "Cookie") || !strings.Contains(vary, csrfHeader) {
+		t.Errorf("Vary %q", vary)
+	}
+	// A handler's own Cache-Control stays.
+	var cw http.ResponseWriter = &cookieWriter{ResponseWriter: httptest.NewRecorder(), r: httptest.NewRequest("GET", "/", nil)}
+	if _, ok := cw.(http.Flusher); !ok {
+		t.Error("cookieWriter must pass Flush on (streamed backups)")
+	}
+}
+
+func TestSameOriginSignInIsAlwaysCookieMode(t *testing.T) {
+	w := newCookieWorld(t)
+	// A page script cannot drop Sec-Fetch-Site: a same-origin sign-in never gets a token in its body, header or not.
+	rec := w.call("POST", "/api/auth/login", `{"username":"alice","password":"Secret-pass-1-alice"}`, func(r *http.Request) {
+		r.Header.Set("Sec-Fetch-Site", "same-origin")
+	})
+	if rec.Code != 200 || strings.Contains(rec.Body.String(), `"token"`) || !strings.Contains(rec.Body.String(), `"session"`) || len(rec.Result().Cookies()) != 1 {
+		t.Errorf("same-origin sign-in = %d %s %v", rec.Code, rec.Body, rec.Header().Values("Set-Cookie"))
 	}
 }
 
@@ -137,7 +176,9 @@ func TestCookieIsSecureWhenTheSiteIsHTTPS(t *testing.T) {
 			t.Errorf("%s: me = %d", name, rec.Code)
 		}
 	}
-	check("public url", newCookieWorld(t, WithPublicURL("https://qinqin.example.org")), nil)
+	pub := newCookieWorld(t, WithPublicURL("https://qinqin.example.org"))
+	check("public url", pub, func(r *http.Request) { r.Host = "qinqin.example.org" })
+	check("https origin", newCookieWorld(t), func(r *http.Request) { r.Header.Set("Origin", "https://qinqin.example.org") })
 	check("tls", newCookieWorld(t), func(r *http.Request) { r.TLS = &tls.ConnectionState{} })
 	check("trusted proxy", newCookieWorld(t), func(r *http.Request) {
 		r.RemoteAddr = "127.0.0.1:5555"
@@ -152,6 +193,23 @@ func TestCookieIsSecureWhenTheSiteIsHTTPS(t *testing.T) {
 	if c.Secure {
 		t.Errorf("untrusted proxy: %+v", c)
 	}
+	// An https public URL, the site reached over plain http on a LAN address (the Android shell at home): a Secure
+	// cookie would be dropped there, and signing in would never stick.
+	for name, prep := range map[string]func(r *http.Request){
+		"lan host": func(r *http.Request) { r.Host = "192.168.1.10:8080" },
+		"lan origin": func(r *http.Request) {
+			r.Host = "192.168.1.10:8080"
+			r.Header.Set("Origin", "http://192.168.1.10:8080")
+		},
+	} {
+		c, key := pub.loginCookie(t, prep)
+		if c.Secure || c.Name != "qinqin_session" {
+			t.Errorf("%s: public https, request over http: %+v", name, c)
+		}
+		if rec := pub.call("GET", "/api/auth/me", "", func(r *http.Request) { prep(r); withCookie(c, key)(r) }); rec.Code != 200 {
+			t.Errorf("%s: me = %d", name, rec.Code)
+		}
+	}
 }
 
 func TestCookieWithoutItsKeyIsAnonymous(t *testing.T) {
@@ -163,7 +221,8 @@ func TestCookieWithoutItsKeyIsAnonymous(t *testing.T) {
 		"empty key":          func(r *http.Request) { withCookie(c, "")(r); r.Header.Set(csrfHeader, "") },
 		"dash":               func(r *http.Request) { withCookie(c, "")(r); r.Header.Set(csrfHeader, "-") },
 		"another key":        withCookie(c, otherKey),
-		"the token as key":   withCookie(c, c.Value),
+		"the cookie as key":  withCookie(c, c.Value),
+		"the token as key":   withCookie(c, c.Value+key),
 		"cross-site":         func(r *http.Request) { withCookie(c, key)(r); r.Header.Set("Sec-Fetch-Site", "cross-site") },
 		"same-site":          func(r *http.Request) { withCookie(c, key)(r); r.Header.Set("Sec-Fetch-Site", "same-site") },
 		"bearer header wins": func(r *http.Request) { withCookie(c, key)(r); r.Header.Set("Authorization", "Bearer x") },
@@ -190,6 +249,15 @@ func TestCookieWithoutItsKeyIsAnonymous(t *testing.T) {
 	if rec := w.call("GET", "/api/auth/me", "", both); rec.Code != 200 {
 		t.Errorf("two cookies = %d", rec.Code)
 	}
+	// A cookie planted by another service on the host (its own session's half) next to the real one: the real one.
+	planted := func(r *http.Request) {
+		r.AddCookie(&http.Cookie{Name: "qinqin_session", Value: other.Value})
+		r.AddCookie(&http.Cookie{Name: "qinqin_session", Value: c.Value})
+		r.Header.Set(csrfHeader, key)
+	}
+	if rec := w.call("GET", "/api/auth/me", "", planted); rec.Code != 200 || !strings.Contains(rec.Body.String(), `"alice"`) {
+		t.Errorf("planted cookie first = %d", rec.Code)
+	}
 	// None of the refused requests ended the session.
 	if rec := w.call("GET", "/api/auth/me", "", withCookie(c, key)); rec.Code != 200 {
 		t.Errorf("after refusals me = %d", rec.Code)
@@ -214,12 +282,12 @@ func TestLogoutAndRevocationClearTheCookie(t *testing.T) {
 	if rec.Code != 204 || !cleared(rec) {
 		t.Fatalf("logout = %d, Set-Cookie %v", rec.Code, rec.Header().Values("Set-Cookie"))
 	}
-	// The dead cookie with its key: 401, and the answer clears it again.
+	// A 401 never clears the cookie: a dead pair cannot tell a stale key (another tab signed in anew, setting a new
+	// cookie) from a dead cookie, and a cookie without its key is nothing.
 	rec = w.call("GET", "/api/auth/me", "", withCookie(c, key))
-	if rec.Code != 401 || !cleared(rec) {
+	if rec.Code != 401 || len(rec.Header().Values("Set-Cookie")) != 0 {
 		t.Errorf("dead cookie me = %d, Set-Cookie %v", rec.Code, rec.Header().Values("Set-Cookie"))
 	}
-	// A 401 of a cookie whose key did not match never clears it (it may be another tab's live session).
 	c2, _ := w.loginCookie(t, nil)
 	rec = w.call("GET", "/api/auth/me", "", withCookie(c2, ""))
 	if rec.Code != 401 || len(rec.Header().Values("Set-Cookie")) != 0 {
@@ -302,7 +370,7 @@ func TestBearerSessionMovesToTheCookie(t *testing.T) {
 		t.Errorf("body = %v, want only session", moved)
 	}
 	cs := rec.Result().Cookies()
-	if len(cs) != 1 || cs[0].Value == old || auth.SessionKey(cs[0].Value) != moved["session"] || !cs[0].HttpOnly {
+	if len(cs) != 1 || cs[0].Value+moved["session"].(string) == old || len(cs[0].Value) != auth.SessionHalf || !cs[0].HttpOnly {
 		t.Fatalf("cookie %v body %v", cs, moved)
 	}
 	if rec := w.call("GET", "/api/auth/me", "", bearer(old)); rec.Code != 401 {

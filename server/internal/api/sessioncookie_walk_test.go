@@ -17,8 +17,8 @@ import (
 //
 //   - the cookie with its key in X-Qinqin-Csrf answers exactly as the bearer
 //     token does (the same gate decision: status and code);
-//   - the cookie without its key, with another session's key, with the token
-//     itself as the key, or from another site (Sec-Fetch-Site) answers exactly
+//   - the cookie without its key, with another session's key, with the cookie
+//     or the whole token as the key, or from another site (Sec-Fetch-Site) answers exactly
 //     as no credential at all: a forged request never acts as the session's
 //     user, on reads and on every state-changing request alike.
 func TestRouteWalkSessionCookie(t *testing.T) {
@@ -70,7 +70,7 @@ func TestRouteWalkSessionCookie(t *testing.T) {
 	}
 	cookie := func(tok, key string, extra ...string) func(r *http.Request) {
 		return func(r *http.Request) {
-			r.AddCookie(&http.Cookie{Name: "qinqin_session", Value: tok})
+			r.AddCookie(&http.Cookie{Name: "qinqin_session", Value: tok[:auth.SessionHalf]})
 			if key != "" {
 				r.Header.Set(csrfHeader, key)
 			}
@@ -99,11 +99,13 @@ func TestRouteWalkSessionCookie(t *testing.T) {
 			{"enr", a.enr, b.enr, b.user},
 		} {
 			want := do(rt.pattern, bearer(who.viaBearer))
-			key := auth.SessionKey(who.viaCookie)
+			_, key := auth.SplitSession(who.viaCookie)
+			_, othersKey := auth.SplitSession(who.someoneElse)
 			// The forged forms first: they must leave the session alive for the real one.
 			for form, prep := range map[string]func(r *http.Request){
 				"no key":         cookie(who.viaCookie, ""),
-				"another's key":  cookie(who.viaCookie, auth.SessionKey(who.someoneElse)),
+				"another's key":  cookie(who.viaCookie, othersKey),
+				"cookie as key":  cookie(who.viaCookie, who.viaCookie[:auth.SessionHalf]),
 				"token as key":   cookie(who.viaCookie, who.viaCookie),
 				"cross-site":     cookie(who.viaCookie, key, "Sec-Fetch-Site", "cross-site"),
 				"same-site":      cookie(who.viaCookie, key, "Sec-Fetch-Site", "same-site"),

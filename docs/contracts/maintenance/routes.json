@@ -1383,7 +1383,7 @@
 		},
 		{
 			"pattern": "POST /api/auth/session/cookie",
-			"class": "allow"
+			"class": "write"
 		},
 		{
 			"pattern": "POST /api/challenges/{id}/seen",

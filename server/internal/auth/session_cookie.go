@@ -2,7 +2,6 @@ package auth
 
 import (
 	"context"
-	"crypto/sha256"
 	"database/sql"
 	"encoding/hex"
 	"errors"
@@ -12,24 +11,48 @@ import (
 )
 
 // The web app's session cookie (#377, docs/contracts/auth/session-cookie.json).
-// The cookie holds the same session token a bearer carries; the API's cookie
-// gate puts it in the request context only after the request proved it came
-// from the app (its session key in X-Qinqin-Csrf), so Authenticate never reads
-// a cookie itself.
+// In cookie mode the session token is split in two: the first half is the
+// HttpOnly cookie, the second the key the page keeps and sends as its CSRF
+// header. Neither half alone is a credential (a service on another port of
+// the same host sees the cookie; a page script sees the key); the API's
+// cookie gate joins them and puts the token in the request context, so
+// Authenticate never reads a cookie itself.
 
 // ErrSessionGone: the session to rotate does not exist (any more) under the
 // presented token.
 var ErrSessionGone = errors.New("session gone")
 
-// sessionKeyLabel separates the key's hash from the stored token hash.
-const sessionKeyLabel = "qinqin session key v1\x00"
+// SessionHalf is the length of each half of a session token: 32 hex
+// characters, 128 random bits.
+const SessionHalf = 32
 
-// SessionKey is the per-session key the web app keeps in place of the token
-// and sends as its CSRF header: hex SHA-256 of a fixed label and the token.
-// It cannot be turned back into the token and is not what the table stores.
-func SessionKey(token string) string {
-	sum := sha256.Sum256([]byte(sessionKeyLabel + token))
-	return hex.EncodeToString(sum[:])
+// SplitSession is the cookie half and the key half of a session token.
+func SplitSession(token string) (cookie, key string) {
+	if len(token) != 2*SessionHalf {
+		return "", ""
+	}
+	return token[:SessionHalf], token[SessionHalf:]
+}
+
+// JoinSession is the session token of a cookie half and a key half, or ""
+// unless both are SessionHalf lower-case hex characters.
+func JoinSession(cookie, key string) string {
+	if !isHalf(cookie) || !isHalf(key) {
+		return ""
+	}
+	return cookie + key
+}
+
+func isHalf(s string) bool {
+	if len(s) != SessionHalf {
+		return false
+	}
+	for i := 0; i < len(s); i++ {
+		if c := s[i]; (c < '0' || c > '9') && (c < 'a' || c > 'f') {
+			return false
+		}
+	}
+	return true
 }
 
 type cookieTokenKey struct{}

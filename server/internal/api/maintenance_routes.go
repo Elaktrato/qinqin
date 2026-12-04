@@ -73,7 +73,7 @@ var maintenanceClasses = map[string]maintClass{
 	"POST /api/auth/email-login/start":      mWrite,
 	"POST /api/auth/email-login/verify":     mWrite,
 	"POST /api/auth/logout":                 mAllow, // signing out never waits
-	"POST /api/auth/session/cookie":         mAllow, // moves an existing session to the cookie (#377); creates none
+	"POST /api/auth/session/cookie":         mWrite, // rotates the token (#377): a restore must not lose it; the app keeps its bearer meanwhile
 	"POST /api/account/password":            mWrite,
 	"GET /api/account/sessions":             mRead,
 	"DELETE /api/account/sessions/{id}":     mAllow, // containing a stolen session never waits

@@ -2,10 +2,9 @@ package auth_test
 
 import (
 	"context"
-	"crypto/sha256"
-	"encoding/hex"
 	"errors"
 	"net/http"
+	"strings"
 	"testing"
 
 	"qinqin/internal/auth"
@@ -14,23 +13,20 @@ import (
 
 // The session cookie (#377, docs/contracts/auth/session-cookie.json).
 
-func TestSessionKeyIsDerivedAndNotTheTokenOrItsHash(t *testing.T) {
-	tok := "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
-	k := auth.SessionKey(tok)
-	if len(k) != 64 {
-		t.Fatalf("key length %d, want 64 hex", len(k))
+func TestSplitSessionHalvesTheToken(t *testing.T) {
+	tok := "0123456789abcdef0123456789abcdef" + "fedcba9876543210fedcba9876543210"
+	cookie, key := auth.SplitSession(tok)
+	if cookie != tok[:32] || key != tok[32:] || len(cookie) != auth.SessionHalf || len(key) != auth.SessionHalf {
+		t.Fatalf("split %q %q", cookie, key)
 	}
-	sum := sha256.Sum256([]byte(tok))
-	if k == tok || k == hex.EncodeToString(sum[:]) {
-		t.Fatal("the key must be neither the token nor its stored hash")
+	if auth.JoinSession(cookie, key) != tok {
+		t.Fatal("join must undo split")
 	}
-	if auth.SessionKey(tok) != k || auth.SessionKey(tok[:63]+"0") == k {
-		t.Fatal("the key must be a function of the token")
-	}
-	// The contract pins the derivation (session-cookie.json).
-	want := sha256.Sum256([]byte("qinqin session key v1\x00" + tok))
-	if k != hex.EncodeToString(want[:]) {
-		t.Fatalf("key %s does not follow the contract", k)
+	// Only two lower-case hex halves of the right length make a session token.
+	for _, bad := range [][2]string{{cookie, ""}, {"", key}, {cookie, key + "0"}, {cookie, strings.ToUpper(key)}, {cookie, "-"}, {tok, key}} {
+		if got := auth.JoinSession(bad[0], bad[1]); got != "" {
+			t.Errorf("join(%q, %q) = %q, want none", bad[0], bad[1], got)
+		}
 	}
 }
 
