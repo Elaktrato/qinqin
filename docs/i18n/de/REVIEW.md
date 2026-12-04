@@ -1006,3 +1006,10 @@ place described. Twelve OK by both. Applied:
 - `confirm.noWay`: R2's sentence (one verb, „anlegen“ for both).
 - `tags.more`: both warned that „1 weiterer Tag“ is read as „one more day“; the app says „Tags“ everywhere, so the
   neuter „# weiteres Tag / # weitere Tags“ (das Tag) keeps the term and loses the day.
+
+## Water switches (2026-12-04, #357)
+
+Five new keys (`settings.appearance.water.title`, `.koi.label`, `.koi.sub`, `.waterMotion.label`, `.waterMotion.sub`),
+read by two native-German teacher agents (R1, R2, `claude -p --effort high`, no tools) with the place described. All
+five OK by both: „Kois“ is the Duden plural (both), „Wellen“ is the everyday word for the ripples, and „still“ fits the
+water. Kept as written; R1's „verlangt“ for „wünscht“ was offered only as a more neutral option.
