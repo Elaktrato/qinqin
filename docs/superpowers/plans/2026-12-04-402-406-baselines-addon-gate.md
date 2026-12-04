@@ -62,7 +62,36 @@ intended diffs and keeps the add-on building. No contract change, no migration, 
 
 ## Rulings
 
-(filled in as made)
+- Ruling: the baselines run inside the existing `e2e` job (and `npm run e2e`), not a path-filtered workflow — the
+  e2e job already runs on every PR, and a path filter leaves a required check pending on PRs that skip it — cost:
+  about two more minutes on every PR, also those that touch no screen.
+- Ruling: Day and Night get every core screen; the other bundled themes get Home only (every theme of the qinqin pack,
+  the first theme of each other pack, read from the packs) — 26 themes × 9 screens × 2 widths would be 468 PNGs that
+  every screen PR rewrites — cost: a theme-specific break on a screen other than Home in a pack theme is not caught.
+- Ruling: viewport shots (360 × 740 and 1280 × 800), not full-page — fixed sizes, small PNGs, no flake from content
+  height — cost: a change below the first screen is not caught.
+- Ruling: tolerance `threshold 0.2` per pixel and `maxDiffPixelRatio 0.001` per shot, and the CJK/emoji fallback
+  fonts pinned at capture (`capture.css`) to the fonts `playwright install-deps chromium` installs on Ubuntu 24.04
+  (the same packages and Chromium revision 1243 as this container) — CI could not be run from here, so the pixels
+  of CI's runner are not proven equal — cost if wrong: the first CI run fails on font rendering; then raise the ratio
+  or regenerate the baselines from CI's `e2e-failure` artifact (actual images), and record it here.
+- Ruling: the `screenshots` project runs with `bypassCSP` — Playwright's capture stylesheet and stopped animations
+  are inline styles the app's policy refuses (the first run failed every shot on it) — cost: these 62 tests no
+  longer catch a policy violation; every other spec and `csp.spec.ts` still do.
+- Ruling: the learner is one fixed `mei` per worker and the page clock starts at 2026-12-01 09:30 UTC; the server's
+  clock is real (it has no fake clock) — the shots use a fresh account with no study history, so no server-dated
+  number shows — cost: a future screen that shows a server date in these states needs a mask or seeded data.
+- Ruling: `pull_request` also on `feature/**` — "required for every redesign PR" needs CI on PRs into the integration
+  branch — cost: CI minutes on such PRs; marking `addon` (and `e2e`) as required checks in branch protection is the
+  owner's setting (Local follow-up).
+- Ruling: the add-on entry is one `index.ts` re-exporting what `apps/extension/src` uses, and the build marks it free
+  of side effects so each bundle keeps only what it imports — the content script and background stayed the same
+  size (background byte-identical, content reordered only) — cost: a future module behind the entry with import-time
+  side effects would land in every bundle that imports the entry.
+- Ruling: the two stylesheets (`app.css`, `lib/fonts/hanzi.css`) stay direct imports of the add-on pages, allowed
+  by name in the rule — a stylesheet in the entry would be a side effect in every script — cost: none known.
+- Ruling: the baseline rule lives in milestone plan §2 and `docs/wiki/Development.md`; it is not a contract (no
+  shared data rule changes), so no contract number is used.
 
 ## Local follow-up
 
