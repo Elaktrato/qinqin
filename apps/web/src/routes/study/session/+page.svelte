@@ -140,7 +140,7 @@ import type { Run } from '$lib/studycore/vacation';
 	import { pictureFor } from '$lib/aids/pictures';
 	import { readVisualAids } from '$lib/aids/visualAids';
 	import { useRomanisation } from '$lib/languages/useRomanisation';
-	import { applyHints, hintsForEntry, readHintSettings, resolveHints, type HintKind, type HintMode } from '$lib/features/flashcards/face/hints';
+	import { applyHints, EMPTY_PLAN, hintsForEntry, readHintSettings, resolveHints, type HintKind, type HintMode } from '$lib/features/flashcards/face/hints';
 	import {
 		readStarterSettings,
 		replayStarter,
@@ -261,13 +261,17 @@ import type { Run } from '$lib/studycore/vacation';
 		const entry = hintsForEntry(current.entry, { hasPicture: hasPicture(current.entry.id), romanisation: romanisation.prefs });
 		return current.item.kind === 'dictation' ? dictationHintEntry(entry) : entry;
 	};
-	const hintPlanOf = (current: { item: FlowItem; entry: Entry }) =>
-		resolveHints({
-			cardKind: current.item.kind,
-			settings: hintSettings,
-			entry: hintEntryOf(current),
-			forced: starterOf(current)?.forced
-		});
+	// current is null for a moment when the card leaves: the page still reads the leaving card's hints (the key
+	// line) before its HintScope is gone, and Svelte (5.59) no longer keeps the {@const} at its last card then.
+	const hintPlanOf = (current: { item: FlowItem; entry: Entry } | null) =>
+		current === null
+			? EMPTY_PLAN
+			: resolveHints({
+					cardKind: current.item.kind,
+					settings: hintSettings,
+					entry: hintEntryOf(current),
+					forced: starterOf(current)?.forced
+				});
 	$effect(() => {
 		const id = shownCard?.entry.id;
 		if (id === undefined || !visualAids.pictures) return;
