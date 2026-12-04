@@ -23,7 +23,6 @@ func confirmedUser(t *testing.T, sqlDB *sql.DB, name, email string) int64 {
 	return id
 }
 
-
 func userEmail(t *testing.T, sqlDB *sql.DB, id int64) (email string, verified bool) {
 	t.Helper()
 	var e, v sql.NullString

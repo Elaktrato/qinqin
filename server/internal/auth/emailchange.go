@@ -112,7 +112,6 @@ func StartEmailChange(ctx context.Context, sqlDB *sql.DB, userID int64, newEmail
 
 const emailChangeColumns = `new_email, new_email_norm, old_email_norm, new_confirmed_at, old_confirmed_at, created_at, expires_at`
 
-
 func scanEmailChange(row rowScanner) (EmailChange, error) {
 	var ch EmailChange
 	var newEmail, newNorm, newAt, oldAt sql.NullString
