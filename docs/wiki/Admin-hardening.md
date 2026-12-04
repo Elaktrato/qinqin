@@ -12,10 +12,12 @@ reporting a vulnerability: [SECURITY.md](https://github.com/Elaktrato/qinqin/blo
   every request (the web app's session cookie, an app's or script's `Authorization` header); over plain HTTP anyone on
   the path can read it.
 - **The session cookie** of the web app is `HttpOnly` and `SameSite=Strict`, so no script in the page can read it. It
-  is also `Secure` (named `__Host-qinqin_session`) when the site is https: `QINQIN_PUBLIC_URL` is `https://`, the
-  connection is TLS, or a trusted proxy sends `X-Forwarded-Proto: https`. Behind a TLS proxy, set the public URL or
-  trust the proxy, or the cookie goes out without `Secure`. On a plain-HTTP home server the cookie has no `Secure`
-  (browsers would not keep it there), which is as exposed as the HTTP connection itself.
+  holds only half of the session; the page keeps the other half, so another service on the same host (cookies are
+  shared across ports) cannot use what it sees. It is also `Secure` (named `__Host-qinqin_session`) when the
+  request reached the site over https: TLS, a trusted proxy's `X-Forwarded-Proto: https`, the browser's `https://`
+  origin, or the host of an `https://` `QINQIN_PUBLIC_URL`. On a plain-HTTP home server the cookie has no `Secure`
+  (browsers would not keep it there), which is as exposed as the HTTP connection itself; on https, keep
+  `QINQIN_PUBLIC_URL` set so browsers get `Strict-Transport-Security` and never fall back to HTTP.
 - **Set `QINQIN_PUBLIC_URL`** to the address people type, for example `https://qinqin.example.org`. With an `https://`
   address the server sends `Strict-Transport-Security` (one year, this host only), so browsers stop trying HTTP.
   Passkeys and sign-in services (OpenID Connect) need it too, and Settings → Admin → Health warns when the address a
