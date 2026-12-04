@@ -87,8 +87,17 @@ describe('changeFrom / isDirty / previewOf', () => {
 			letterSpacing: 'normal',
 			wordSpacing: 'normal',
 			contrast: 'system',
-			readingRuler: false
+			readingRuler: false,
+			koi: true,
+			waterMotion: true
 		});
+	});
+
+	it('a water switch is a change of its own (#357)', () => {
+		const saved = parseAppearance(null);
+		expect(changeFrom({ ...saved, koi: false }, saved)).toEqual({ koi: false });
+		expect(changeFrom({ ...saved, waterMotion: false }, saved)).toEqual({ waterMotion: false });
+		expect(isDirty({ ...saved, koi: false }, saved)).toBe(true);
 	});
 
 	it('a reading setting is a change of its own (#234)', () => {
