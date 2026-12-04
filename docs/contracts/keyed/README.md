@@ -19,7 +19,7 @@ scope; the shapes of the documents are pinned by the folder each family names (`
 | `study-plan` | workspace | `studyplan/` (`row.json`) |
 | `card-filters` | workspace | `study/` (`card-browser.json`) |
 | `vacation:<ULID>` | user-global | `scheduler/` |
-| `home-layout`, `activity-view`, `widget-options`, `nav-layout` | user-global | `settings/` |
+| `home-layout`, `activity-view`, `widget-options`, `nav-layout`, `workspace-order` | user-global | `settings/` |
 | `appearance` | user-global | `themes/` |
 | `reminders` | user-global | `reminders/` |
 | `shortcuts` | user-global | `shortcuts/` |

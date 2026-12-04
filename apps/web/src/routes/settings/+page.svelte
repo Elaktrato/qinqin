@@ -53,7 +53,7 @@
 		visibleSettingsTabs,
 		type SettingsTab
 	} from '$lib/settings/tabs';
-	import { Button, Chip, Field, Section, Tabs } from '$lib/ui';
+	import { Button, Chip, Field, IconButton, Section, Tabs } from '$lib/ui';
 	import { useApp } from '$lib/context/context';
 	import { useSession } from '$lib/context/context';
 
@@ -128,6 +128,28 @@
 
 	function coverageOf(workspace: Workspace) {
 		return coverage(workspace.language, allDictionaries ?? [], allSchemes ?? []);
+	}
+
+	// Reordering (#398): Move up / Move down on each row, the keyboard and screen-reader way to change the order
+	// (the drag screen is #366's). The list follows at once; the new place is announced; focus stays on the
+	// button that was used, or goes to the other one when the row reached an end.
+	let orderStatus = $state('');
+	const moveButtons: Record<string, HTMLElement | undefined> = {};
+
+	async function moveWorkspace(workspace: Workspace, direction: -1 | 1): Promise<void> {
+		const name = workspaceName(workspace);
+		const moving = session.workspaces.move(workspace.id, direction);
+		await tick();
+		const list = session.workspaces.list;
+		const at = list.findIndex((w) => w.id === workspace.id);
+		const atEnd = direction === -1 ? at === 0 : at === list.length - 1;
+		moveButtons[`${workspace.id}:${atEnd ? -direction : direction}`]?.focus();
+		orderStatus = t('settings.workspaces.moved', { workspace: name, position: at + 1, count: list.length });
+		try {
+			await moving;
+		} catch {
+			orderStatus = t('settings.workspaces.moveFailed');
+		}
 	}
 
 	async function closeDictionaries(id: number): Promise<void> {
@@ -272,6 +294,24 @@
 									{t('settings.workspaces.rename')}
 								</Button>
 								{#if session.workspaces.list.length > 1}
+									<span class="order">
+										<IconButton
+											icon="arrow-up"
+											label={t('settings.workspaces.moveUp', { workspace: workspaceName(workspace) })}
+											disabled={session.workspaces.list[0]?.id === workspace.id}
+											bind:element={moveButtons[`${workspace.id}:-1`]}
+											onclick={() => void moveWorkspace(workspace, -1)}
+										/>
+										<IconButton
+											icon="arrow-down"
+											label={t('settings.workspaces.moveDown', { workspace: workspaceName(workspace) })}
+											disabled={session.workspaces.list.at(-1)?.id === workspace.id}
+											bind:element={moveButtons[`${workspace.id}:1`]}
+											onclick={() => void moveWorkspace(workspace, 1)}
+										/>
+									</span>
+								{/if}
+								{#if session.workspaces.list.length > 1}
 									<Button
 										tone="danger"
 										element={deleteButtons[workspace.id]}
@@ -294,6 +334,7 @@
 					</li>
 				{/each}
 			</ul>
+			<p class="visually-hidden" role="status">{orderStatus}</p>
 			{#if session.workspaces.list.length === 1}
 				<p class="hint">{t('settings.workspaces.onlyOne')}</p>
 			{/if}
@@ -458,6 +499,10 @@
 		flex-wrap: wrap;
 		align-items: center;
 		gap: var(--space-2) var(--space-3);
+	}
+
+	.order {
+		display: inline-flex;
 	}
 
 	.rename :global(.rename-field) {

@@ -8,6 +8,7 @@ import { ApiError } from '$lib/api/client';
 import type { Workspace } from '$lib/api/types';
 import type { Api } from '$lib/context/deps';
 import { forgetWorkspace } from './workspaceDelete';
+import { applyWorkspaceOrder, moveWorkspace, moveWorkspaceTo } from './order';
 
 export const WORKSPACE_KEY = 'qinqin.workspace';
 
@@ -36,6 +37,11 @@ export interface WorkspacesDeps {
 	dropReviews?(workspaceId: number): void;
 	/** False once the session ended: a late answer then changes nothing outside this object. */
 	alive(): boolean;
+	/**
+	 * The person's workspace order (#398, lib/workspace/order.ts: the keyed row `workspace-order`). Absent: the
+	 * server's order, nothing read or written (tests that do not need it).
+	 */
+	order?: { load(): Promise<number[]>; save(order: readonly number[]): Promise<number[]> };
 }
 
 export class Workspaces {
@@ -44,15 +50,26 @@ export class Workspaces {
 	#loaded = $state(false);
 	#loading = $state(false);
 	#loadError = $state('');
+	// The person's order (ids); the list reads in it. A failed read keeps the last one (or the server's order).
+	#order = $state.raw<number[]>([]);
+	#ordered = $derived(applyWorkspaceOrder(this.#state.list, this.#order));
 	// Counts load() calls so only the most recently started one applies.
 	#loadSeq = 0;
+	// Counts order changes: a read that started before one never overwrites it.
+	#orderSeq = 0;
 
 	constructor(deps: WorkspacesDeps) {
 		this.#deps = deps;
 	}
 
+	/** The workspaces in the person's order (#398): the stored order, then any other in the server's order. */
 	get list(): Workspace[] {
-		return this.#state.list;
+		return this.#ordered;
+	}
+
+	/** The stored order (ids, possibly of deleted workspaces); [] for the server's order. */
+	get order(): readonly number[] {
+		return this.#order;
 	}
 
 	get current(): Workspace | null {
@@ -106,8 +123,13 @@ export class Workspaces {
 			if (seq === this.#loadSeq) this.#loading = false;
 		}
 		if (seq !== this.#loadSeq || !this.#deps.alive()) return list;
+		// The person's order (#398) after the list: awaited only when nothing is selected on this device yet (the
+		// first of the order is chosen then); otherwise it lands when it arrives and the list follows.
 		const persisted = this.#readSelection();
-		const current = list.find((workspace) => workspace.id === persisted) ?? list[0] ?? null;
+		const order = this.#readOrder();
+		if (persisted === null || !list.some((workspace) => workspace.id === persisted)) await order;
+		if (seq !== this.#loadSeq || !this.#deps.alive()) return list;
+		const current = list.find((workspace) => workspace.id === persisted) ?? applyWorkspaceOrder(list, this.#order)[0] ?? null;
 		this.#persistSelection(current?.id ?? null);
 		this.#state = { list, current };
 		this.#loaded = true;
@@ -142,6 +164,51 @@ export class Workspaces {
 		return this.#replace(await this.#deps.api<Workspace>(`/api/workspaces/${id}`, { method: 'PUT', body: { settings: patch } }));
 	}
 
+	/** reloadOrder re-reads the person's order (the app came back to the front: another device may have changed it). */
+	async reloadOrder(): Promise<void> {
+		await this.#readOrder();
+	}
+
+	/**
+	 * move moves a workspace one place up (-1) or down (1) in the person's order and saves the whole order. The
+	 * list follows at once; a failed save puts the order back and rejects (the caller says so).
+	 */
+	move(id: number, direction: -1 | 1): Promise<void> {
+		return this.setOrder(moveWorkspace(this.#state.list, this.#order, id, direction));
+	}
+
+	/** moveTo puts a workspace at `index` (0-based, clamped): the drag of Settings → Workspaces (#366). */
+	moveTo(id: number, index: number): Promise<void> {
+		return this.setOrder(moveWorkspaceTo(this.#state.list, this.#order, id, index));
+	}
+
+	/** setOrder shows `order` at once and saves it; a failed save puts the previous order back and rejects. */
+	async setOrder(order: readonly number[]): Promise<void> {
+		const before = this.#order;
+		const seq = ++this.#orderSeq;
+		this.#order = [...order];
+		if (this.#deps.order === undefined) return;
+		try {
+			const saved = await this.#deps.order.save(order);
+			if (seq === this.#orderSeq && this.#deps.alive()) this.#order = saved;
+		} catch (err) {
+			if (seq === this.#orderSeq && this.#deps.alive()) this.#order = before;
+			throw err;
+		}
+	}
+
+	async #readOrder(): Promise<void> {
+		const store = this.#deps.order;
+		if (store === undefined) return;
+		const seq = this.#orderSeq;
+		try {
+			const order = await store.load();
+			if (seq === this.#orderSeq && this.#deps.alive()) this.#order = order;
+		} catch {
+			// Offline or a failed read: the last order (or the server's) stays.
+		}
+	}
+
 	/** select switches the current workspace and persists the choice. */
 	select(id: number): void {
 		const current = this.#state.list.find((workspace) => workspace.id === id) ?? null;
@@ -173,7 +240,7 @@ export class Workspaces {
 		}
 		const { list: all, current: was } = this.#state;
 		const list = all.filter((workspace) => workspace.id !== id);
-		const current = was?.id === id ? (list[0] ?? null) : was;
+		const current = was?.id === id ? (applyWorkspaceOrder(list, this.#order)[0] ?? null) : was;
 		if (was?.id === id) this.#persistSelection(current?.id ?? null);
 		this.#state = { list, current };
 	}

@@ -10,6 +10,7 @@ import { EventLog } from '$lib/events';
 import { LookupsState } from '../lookups/state';
 import { FeatureSwitches } from '../features/switches.svelte';
 import { Permissions } from '../groups/permissions.svelte';
+import { loadWorkspaceOrder, saveWorkspaceOrder } from '../workspace/order';
 import { StudyDays } from '../time/studyDays';
 import { Notices } from '$lib/frame/notices.svelte';
 import { Announcements } from '$lib/announcements/state.svelte';
@@ -114,7 +115,14 @@ export class Session {
 			}
 		});
 		this.onDispose(() => this.events.dispose());
-		this.workspaces = new Workspaces({ api, local, session, alive: () => this.alive, dropReviews: (id) => void this.outbox.dropWorkspace(id) });
+		this.workspaces = new Workspaces({
+			api,
+			local,
+			session,
+			alive: () => this.alive,
+			dropReviews: (id) => void this.outbox.dropWorkspace(id),
+			order: { load: () => loadWorkspaceOrder(api), save: (order) => saveWorkspaceOrder(api, order) }
+		});
 		this.onDispose((reason) => this.workspaces.dispose(reason));
 		this.recovery = new WorkspaceRecovery({ workspaces: this.workspaces, notices: this.notices, now, local, session, dropReviews: (id) => void this.outbox.dropWorkspace(id) });
 		this.outbox = new ReviewOutbox({
