@@ -3,7 +3,6 @@
 	import { pageTitle } from '$lib/routing/pageTitle';
 	import { t } from '$lib/i18n';
 	import EntryView from '$lib/entry/EntryView.svelte';
-	import { setFrameTitle } from '$lib/frame/pageFrame.svelte';
 
 	function parseEntryId(raw: string | undefined): number | null {
 		if (!raw || !/^\d+$/.test(raw)) return null;
@@ -23,7 +22,6 @@
 	const written = $derived(loaded.id === entryId ? loaded.written : '');
 	const loadState = $derived(status.id === entryId ? status.state : 'loading');
 	const notFound = $derived(loadState === 'notfound');
-	setFrameTitle(() => written);
 </script>
 
 <svelte:head>

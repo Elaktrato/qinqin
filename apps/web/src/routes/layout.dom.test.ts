@@ -123,14 +123,16 @@ describe('layout auth guard', () => {
 		expect(mains[0].textContent).toContain('page body');
 	});
 
-	it('the phone bar in side-menu mode: the menu button, the title and the flag; no nav until the drawer opens', async () => {
+	it('the phone bar in side-menu mode: the menu button, the logo, the bell and the flag; no nav until the menu opens', async () => {
 		const { findByText, container } = mountAt('/stats/week', 'tok', { version: 1, phone: 'drawer' });
 		await findByText('page body');
 		await waitFor(() => expect(app.navLayout.phone).toBe('drawer'));
 		const phone = container.querySelector('[data-frame="phone"]') as HTMLElement;
 		expect(phone.closest('header')).toBe(desktop(container).closest('header'));
 		expect(within(phone).getByRole('button', { name: 'Open menu' })).toBeTruthy();
-		expect(phone.querySelector('.title')?.textContent).toBe('Stats');
+		expect(phone.querySelector('.title')).toBeNull();
+		expect(within(phone).getByRole('link', { name: 'qinqin, home' })).toBeTruthy();
+		expect(within(phone).getByRole('link', { name: 'Notifications' })).toBeTruthy();
 		expect(within(phone).queryByRole('navigation')).toBeNull();
 		// Only the desktop nav exists (CSS hides it on the phone).
 		expect(container.querySelectorAll('nav[aria-label="Main"]')).toHaveLength(1);
@@ -154,7 +156,8 @@ describe('layout auth guard', () => {
 		expect(main.compareDocumentPosition(nav) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
 		expect(nav.closest('header')).toBeNull();
 		const bar = within(nav).getByRole('navigation', { name: 'Main' });
-		expect(within(bar).getByRole('link', { name: 'Search' }).getAttribute('aria-current')).toBe('page');
+		expect(within(bar).getAllByRole('link').map((a) => a.textContent)).toEqual(['Study', 'Read', 'Dictionary', 'Progress', 'Community']);
+		expect(within(bar).getByRole('link', { name: 'Dictionary' }).getAttribute('aria-current')).toBe('page');
 		expect(document.documentElement.hasAttribute('data-bottom-bar')).toBe(true);
 	});
 

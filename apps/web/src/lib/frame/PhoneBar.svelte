@@ -1,15 +1,11 @@
 <script lang="ts">
-	// The phone bar (design §9, "Frame — phone"): the menu button, the page
-	// title (plain text: pages keep their own h1), the page's actions
-	// (pageFrame.svelte.ts) and the workspace flag. The menu button opens
-	// the drawer (NavDrawer in lib/ui Drawer); the drawer closes itself when
-	// the page changes.
+	// The phone top bar (v0.11.0 design §8, TopBar board; #356): the logo (46px, the Home link) on the left; on the
+	// right the bell (an accent dot while something is new), the workspace flag (opens the switcher sheet) and the
+	// avatar (the account menu: the profile's place until #364 builds the profile page). No page title (v0.9.0: just
+	// the logo); a page's own title is its h1.
 	//
-	// Bottom-bar mode (#188, the person's `nav-layout`): the sections are in
-	// the bottom bar (BottomBar.svelte), so there is no menu button and no
-	// drawer; the avatar (the account menu) follows the flag instead. The bar
-	// starts with the logo, a link to Home (#293), instead of the title: the
-	// bottom bar marks the section, and a page's own title is its h1.
+	// Side-menu mode (the person's `nav-layout`, Settings → Home and navigation): a menu button before the logo
+	// opens the side menu (NavDrawer in lib/ui Drawer), which closes itself when the page changes.
 	import { page } from '$app/state';
 	import { t } from '$lib/i18n';
 	import Drawer from '$lib/ui/Drawer.svelte';
@@ -17,28 +13,23 @@
 	import { onLeavePhoneFrame } from './breakpoint';
 	import NavDrawer from './NavDrawer.svelte';
 	import AccountMenu from './AccountMenu.svelte';
+	import Bell from './Bell.svelte';
+	import BrandLink from './BrandLink.svelte';
 	import type { PhoneMode } from './navLayout';
-	import { phoneTitle } from './pageFrame.svelte';
 	import type { FrameSection } from './sections';
-	import WorkspaceMenu from './WorkspaceMenu.svelte';
-	import { useApp } from '$lib/context/context';
-	import { APP_NAME } from './app';
-	import Logo from './Logo.svelte';
-	const app = useApp();
+	import WorkspaceSwitch from './WorkspaceSwitch.svelte';
 
 	let {
 		sections,
 		current,
-		mode = 'drawer'
+		mode = 'bar'
 	}: { sections: readonly FrameSection[]; current: string | null; mode?: PhoneMode } = $props();
 
 	const uid = $props.id();
 	const drawerId = `${uid}-drawer`;
 	let open = $state(false);
 
-	const title = $derived(phoneTitle(app.frame.title, current, sections, page.url?.pathname ?? '/'));
-
-	// A navigation (a link, Back, a redirect) closes the drawer.
+	// A navigation (a link, Back, a redirect) closes the side menu.
 	let lastPath: string | undefined;
 	$effect(() => {
 		const path = page.url?.pathname;
@@ -46,11 +37,8 @@
 		lastPath = path;
 	});
 
-	// Leaving the phone frame with the drawer open closes it. The menu button
-	// is hidden with the bar then, so focus goes to the page instead (after
-	// the drawer's own focus return to the button).
-	// Switching to the bottom bar (Settings, another device) closes the drawer.
-	// The menu button goes with the drawer, so focus goes to the page.
+	// Switching to the bottom bar (Settings, another device) closes the side menu; its button goes with it, so
+	// focus goes to the page.
 	$effect(() => {
 		if (mode === 'bar' && open) {
 			open = false;
@@ -58,6 +46,7 @@
 		}
 	});
 
+	// Leaving the phone frame with the side menu open closes it (the button is hidden with the bar then).
 	$effect(() => {
 		if (!open) return;
 		return onLeavePhoneFrame(() => {
@@ -67,7 +56,7 @@
 	});
 </script>
 
-<div class="phone-bar" class:bar-mode={mode === 'bar'}>
+<div class="phone-bar">
 	{#if mode === 'drawer'}
 		<IconButton
 			label={t('nav.drawer.open')}
@@ -78,20 +67,12 @@
 			onclick={() => (open = true)}
 		/>
 	{/if}
-	{#if mode === 'bar'}
-		<a
-			class="brand"
-			href="/"
-			aria-label={t('nav.brand.home', { app: APP_NAME })}
-			aria-current={current === 'home' ? 'page' : undefined}><Logo size={32} /></a
-		>
-		<span class="spacer"></span>
-	{:else}
-		<span class="title">{title}</span>
-	{/if}
-	{#if app.frame.actions}<span class="actions">{@render app.frame.actions()}</span>{/if}
-	<WorkspaceMenu />
-	{#if mode === 'bar'}<AccountMenu />{/if}
+	<BrandLink current={current === 'home'} />
+	<span class="end">
+		<Bell placement="below-end" />
+		<WorkspaceSwitch />
+		<AccountMenu />
+	</span>
 </div>
 
 {#if mode === 'drawer'}
@@ -105,49 +86,13 @@
 		display: flex;
 		align-items: center;
 		gap: var(--space-1);
-		min-height: 3rem;
-		padding: 0 var(--space-2);
+		min-height: 4rem;
+		padding: 0 var(--space-3) 0 var(--space-3);
 	}
-	/* The logo (bottom-bar mode): the desktop brand's mark and colour in a
-	   44 px touch target; the spacer keeps the actions, flag and avatar right. */
-	.brand {
-		display: inline-grid;
-		place-items: center;
-		flex: none;
-		width: 2.75rem;
-		height: 2.75rem;
-		border-radius: var(--radius);
-		color: var(--accent);
-		text-decoration: none;
-	}
-	.brand:hover {
-		background: var(--raised);
-	}
-	.brand:focus-visible {
-		outline: var(--focus-ring);
-		outline-offset: var(--focus-ring-offset);
-	}
-	.spacer {
-		flex: 1;
-	}
-	.title {
-		flex: 1;
-		min-width: 0;
-		padding-inline-start: var(--space-1);
-		overflow: hidden;
-		text-overflow: ellipsis;
-		white-space: nowrap;
-		font-size: var(--font-size-m);
-		font-weight: var(--weight-strong);
-	}
-	@media (forced-colors: active) {
-		.brand {
-			color: Highlight;
-		}
-	}
-	.actions {
+	.end {
 		display: inline-flex;
 		align-items: center;
 		gap: var(--space-1);
+		margin-inline-start: auto;
 	}
 </style>

@@ -85,18 +85,17 @@ describe('AccountMenu', () => {
 		const group = menu.querySelector('[role="group"]') as HTMLElement;
 		expect(group.getAttribute('aria-labelledby')).toBeTruthy();
 		expect(document.getElementById(group.getAttribute('aria-labelledby')!)?.textContent?.trim()).toBe('mei');
-		expect(names()).toEqual(['Settings', 'Announcements', 'Assigned to me', 'Theme qinqin Day', 'Sources', 'Sign out']);
+		expect(names()).toEqual(['Settings', 'Theme qinqin Day', 'Sources', 'Sign out']);
 		expect(screen.getByRole('menuitem', { name: 'Settings' }).getAttribute('href')).toBe('/settings');
 		expect(screen.getByRole('menuitem', { name: 'Sources' }).getAttribute('href')).toBe('/sources');
 		// Laid out as "Theme   Day ›", named as one phrase.
 		expect(screen.getByRole('menuitem', { name: 'Theme: qinqin Day' })).toBeTruthy();
 	});
 
-	it('Admin settings only for admins', async () => {
+	it('has no Admin item even for admins: Admin is reached from Settings (#356)', async () => {
 		const trigger = await mount(me(true));
 		await fireEvent.click(trigger);
-		expect(names()).toEqual(['Settings', 'Announcements', 'Assigned to me', 'Theme qinqin Day', 'Admin settings', 'Sources', 'Sign out']);
-		expect(screen.getByRole('menuitem', { name: 'Admin settings' }).getAttribute('href')).toBe('/settings?tab=admin');
+		expect(names()).toEqual(['Settings', 'Theme qinqin Day', 'Sources', 'Sign out']);
 	});
 
 	it('Theme opens the theme level in place: Back, the painted slot as radio items, Appearance settings…', async () => {
@@ -128,7 +127,7 @@ describe('AccountMenu', () => {
 		await fireEvent.click(screen.getByRole('menuitem', { name: /^Theme/ }));
 		await fireEvent.keyDown(screen.getByRole('menu'), { key: 'Escape' });
 		await fireEvent.click(trigger);
-		expect(names()).toEqual(['Settings', 'Announcements', 'Assigned to me', 'Theme qinqin Day', 'Sources', 'Sign out']);
+		expect(names()).toEqual(['Settings', 'Theme qinqin Day', 'Sources', 'Sign out']);
 	});
 
 	it('Sign out calls requestSignOut', async () => {

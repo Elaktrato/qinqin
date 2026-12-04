@@ -4,7 +4,6 @@
 	import { t } from '$lib/i18n';
 	import { errorText } from '$lib/api/apiErrors';
 	import { pageTitle } from '$lib/routing/pageTitle';
-	import { setFrameTitle } from '$lib/frame/pageFrame.svelte';
 	import { useSession } from '$lib/context/context';
 	import { answerEvent } from './answer';
 	import { availableDrills, deviceStorage } from './drills';
@@ -88,10 +87,6 @@
 			: route.view === 'drillWeakest' && drill !== undefined
 				? t('practice.round.drillWeakestTitle', { drill: drill.title })
 				: (drill?.title ?? '')
-	);
-
-	setFrameTitle(() =>
-		translationView ? t('practice.translation.pageTitle') : route.view === 'list' ? t('practice.title') : roundTitle || t('practice.title')
 	);
 
 	async function record(entry: RoundEntry, answer: DrillAnswerInput): Promise<boolean> {

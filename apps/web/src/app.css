@@ -83,7 +83,7 @@
 	/* The phone bottom bar (#188): the height of its items, without the
 	   safe area. --bottom-bar-space is what the bar covers at the bottom of
 	   the window: 0 unless the bar shows (below). */
-	--bottom-bar-height: 3.5rem;
+	--bottom-bar-height: 3.75rem;
 	--bottom-bar-space: 0px;
 	--layer-float: 50;
 	--layer-modal: 100;

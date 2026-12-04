@@ -1,46 +1,48 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { browserTimers } from '../context/deps';
-import { ALL_SENT_MS, Connectivity, offlineMessage, type OfflineState } from './offlineState.svelte';
+import { ALL_SENT_MS, Connectivity, offlineNote, type OfflineState } from './offlineState.svelte';
 
 const base: OfflineState = { online: true, servedFromCacheAt: null, queued: 0, allSentAt: null, prepared: null };
 
-describe('offlineMessage', () => {
+describe('offlineNote (the offline note in the frame, #356)', () => {
 	it('is null when everything is normal', () => {
-		expect(offlineMessage(base, 0)).toBeNull();
+		expect(offlineNote(base, 0)).toBeNull();
 	});
 
 	it('offline, nothing queued', () => {
-		expect(offlineMessage({ ...base, online: false }, 0)).toBe("You're offline. Study works with saved cards.");
+		expect(offlineNote({ ...base, online: false }, 0)).toEqual({ title: 'You’re offline', text: 'Study works with saved cards.', icon: 'offline' });
 	});
 
 	it('offline with a queue, singular and plural', () => {
-		expect(offlineMessage({ ...base, online: false, queued: 1 }, 0)).toBe(
-			"You're offline. 1 review is saved on this device and will be sent when you're back online."
+		expect(offlineNote({ ...base, online: false, queued: 1 }, 0)?.text).toBe(
+			'1 review is saved on this device and will be sent when you’re back online.'
 		);
-		expect(offlineMessage({ ...base, online: false, queued: 3 }, 0)).toBe(
-			"You're offline. 3 reviews are saved on this device and will be sent when you're back online."
+		expect(offlineNote({ ...base, online: false, queued: 3 }, 0)?.text).toBe(
+			'3 reviews are saved on this device and will be sent when you’re back online.'
 		);
 	});
 
 	it('data served from the saved copy shows its local time', () => {
 		const at = new Date(2026, 10, 16, 14, 2, 0).toISOString();
-		expect(offlineMessage({ ...base, servedFromCacheAt: at }, 0)).toBe(
-			"Can't reach the server. Showing saved data from 14:02."
-		);
+		expect(offlineNote({ ...base, servedFromCacheAt: at }, 0)).toEqual({
+			title: 'Can’t reach the server',
+			text: 'Showing saved data from 14:02.',
+			icon: 'offline'
+		});
 	});
 
 	it('a saved-copy time that cannot be read still gives a sentence', () => {
-		expect(offlineMessage({ ...base, servedFromCacheAt: 'garbage' }, 0)).toBe("Can't reach the server. Showing saved data.");
+		expect(offlineNote({ ...base, servedFromCacheAt: 'garbage' }, 0)?.text).toBe('Showing saved data.');
 	});
 
 	it('"All reviews sent." only for its five seconds', () => {
-		expect(offlineMessage({ ...base, allSentAt: 1000 }, 1000 + ALL_SENT_MS - 1)).toBe('All reviews sent.');
-		expect(offlineMessage({ ...base, allSentAt: 1000 }, 1000 + ALL_SENT_MS)).toBeNull();
+		expect(offlineNote({ ...base, allSentAt: 1000 }, 1000 + ALL_SENT_MS - 1)).toEqual({ title: 'All reviews sent.', icon: 'check' });
+		expect(offlineNote({ ...base, allSentAt: 1000 }, 1000 + ALL_SENT_MS)).toBeNull();
 	});
 
 	it('offline wins over a stale saved-copy notice', () => {
 		const at = new Date().toISOString();
-		expect(offlineMessage({ ...base, online: false, servedFromCacheAt: at }, 0)).toMatch(/^You're offline/);
+		expect(offlineNote({ ...base, online: false, servedFromCacheAt: at }, 0)?.title).toBe('You’re offline');
 	});
 });
 

@@ -22,7 +22,7 @@
 	//
 	// mode 'sheet' (below 1000px): nothing in the page. `open` shows the
 	// shared bottom Sheet (lib/ui) with the same panels behind text tabs; the
-	// caller owns the button that opens it (the frame's phone bar).
+	// caller owns the button that opens it (the reader's row above the text).
 	let {
 		tabs,
 		active,

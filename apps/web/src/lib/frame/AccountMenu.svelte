@@ -1,8 +1,8 @@
 <script lang="ts">
-	// The account menu of the frame (design §9, §10): the avatar opens it.
-	// First level: the user's name (the label of the item group, not an
-	// item), Settings, Theme · <current> (a drill-in level inside the same
-	// popup, plan Ruling), Admin settings for admins, Sources, Sign out. The
+	// The account menu of the frame (design §9, §10): the avatar opens it — the profile's place until #364
+	// builds the profile page (#356). First level: the user's name (the label of the item group, not an
+	// item), Settings, Theme · <current> (a drill-in level inside the same popup, plan Ruling), Sources,
+	// Sign out. Admin is in Settings (its Admin tab); Announcements and Assigned are in Community (#356). The
 	// theme level: Back, the painted slot's themes, Appearance settings…;
 	// ArrowLeft or Back returns to the first level with focus on Theme,
 	// Escape closes the whole menu. A restricted session (forced password
@@ -87,8 +87,6 @@
 				<MenuItem separator />
 				{#if !restricted}
 					<MenuItem href="/settings" icon="settings">{t('nav.settings')}</MenuItem>
-					<MenuItem href="/announcements" icon="info">{t('announcements.menu')}</MenuItem>
-					<MenuItem href="/assignments" icon="check">{t('groups.class.mine.menu')}</MenuItem>
 					{#if themeAllowed}
 					<MenuItem
 						keepOpen
@@ -100,9 +98,6 @@
 							><span>{t('nav.account.theme')}</span> <span class="value">{themeName}<Icon name="forward" size="s" /></span></span
 						></MenuItem
 					>
-					{/if}
-					{#if app.auth.user?.admin}
-						<MenuItem href="/settings?tab=admin" icon="admin">{t('nav.account.adminSettings')}</MenuItem>
 					{/if}
 				{/if}
 				{#if !restricted && (keyboard || app.shortcuts.keyboardSeen)}

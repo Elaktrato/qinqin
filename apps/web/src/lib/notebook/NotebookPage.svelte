@@ -7,7 +7,6 @@
 	import { t } from '$lib/i18n';
 	import { errorText } from '$lib/api/apiErrors';
 	import { pageTitle } from '$lib/routing/pageTitle';
-	import { setFrameTitle } from '$lib/frame/pageFrame.svelte';
 	import { useSession } from '$lib/context/context';
 	import { Button, Dialog, Section } from '$lib/ui';
 	import { saveConfig } from '$lib/features/flashcards/session/session';
@@ -63,8 +62,6 @@
 	const cardCount = $derived(data === null ? 0 : notebookCardIds(data.items).length);
 	const linked = $derived(data === null ? 0 : linkedItems(data.items).length);
 	const title = $derived(route.view === 'practise' ? t('study.notebook.practise.title') : t('study.notebook.title'));
-
-	setFrameTitle(() => title);
 
 	async function mark(payload: NotebookPayload, done: string): Promise<void> {
 		const ws = workspace;

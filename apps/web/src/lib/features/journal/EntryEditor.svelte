@@ -13,7 +13,6 @@
 	import { journalEntriesFor } from './journalEntries.svelte';
 	import Field from '$lib/ui/Field.svelte';
 	import Button from '$lib/ui/Button.svelte';
-	import { setFrameTitle } from '$lib/frame/pageFrame.svelte';
 	import { aiErrorView, type AiErrorView } from './aiErrors';
 	import { anchorAnnotations, isOutdated, originalCounts } from './anchor';
 	import { requestReview } from './api';
@@ -473,8 +472,6 @@
 	function closeIdeasSheet(): void {
 		ideasSheet = false;
 	}
-
-	setFrameTitle(() => title || date);
 
 	const studyLanguage = $derived(studyLang(language));
 

@@ -8,7 +8,6 @@
 	import { errorText } from '$lib/api/apiErrors';
 	import { getSchemes } from '$lib/api/schemes';
 	import type { Scheme } from '$lib/api/types';
-	import { setFrameTitle } from '$lib/frame/pageFrame.svelte';
 	import { useSession } from '$lib/context/context';
 	import { Button, Chip, Dialog, Field, Section, Select } from '$lib/ui';
 	import { saveWorkspaceLimits } from '$lib/features/flashcards/commands/settings';
@@ -50,8 +49,6 @@
 	let confirm = $state<'remove' | 'goal' | 'limit' | null>(null);
 	let seq = 0;
 	let loadedFor = -1;
-
-	setFrameTitle(() => t('study.plan.title'));
 
 	const today = $derived(session.zone.day().today());
 	const row = $derived(view?.kind === 'ready' ? view.target.row : view?.kind === 'unavailable' ? view.row : null);

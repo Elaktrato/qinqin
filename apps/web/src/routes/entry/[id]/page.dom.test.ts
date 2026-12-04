@@ -228,13 +228,12 @@ describe('entry page written forms', () => {
 });
 
 
-describe('entry page titles and the phone bar (#104)', () => {
-	it('names the frame and the document after the word', async () => {
+describe('entry page titles (#104)', () => {
+	it('names the document after the word', async () => {
 		vi.mocked(getEntry).mockResolvedValue(entry({ written: '你' }));
 		render(Page, { context: ctx.context });
 		await screen.findByRole('heading', { name: '你' });
-		await waitFor(() => expect(ctx.app.frame.title).toBe('你'));
-		expect(document.title).toBe('你 · qinqin');
+		await waitFor(() => expect(document.title).toBe('你 · qinqin'));
 	});
 
 	it('does not say "not found" while the entry is loading or after a network error', async () => {
@@ -263,6 +262,5 @@ describe('entry page titles and the phone bar (#104)', () => {
 		(page as unknown as { params: Record<string, string> }).params = { id: '999' };
 		await tick();
 		await waitFor(() => expect(document.title).toBe('Entry not found · qinqin'));
-		expect(ctx.app.frame.title === null || ctx.app.frame.title === '').toBe(true);
 	});
 });
