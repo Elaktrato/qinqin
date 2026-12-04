@@ -226,7 +226,10 @@ the same rules to its Compose components.
 - **Focus:** every focusable element shows `outline: var(--focus-ring)` with `--focus-ring-offset` on
   `:focus-visible`; in forced colours the ring is `Highlight` and fills that carry state become borders.
 - **Motion** uses `--motion-fast` / `--motion-medium` with `--ease-standard` only, so `prefers-reduced-motion`
-  stops it everywhere.
+  stops it everywhere. The water (v0.11.0 design §7, #357) has its own timings (a ripple ring 1.6 s, a day's start
+  within 3.2 s, the done check 2.4 s twice, the server rings 4.8 s, the koi's slow swim); every water part also
+  stops under `prefers-reduced-motion` (in script and in CSS) and with the person's `waterMotion` off, and is then
+  drawn still.
 - **Never colour alone:** every coloured meaning also has text, shape or line style (grades have names, stages
   names, the suggested grade an underline).
 - **Tokens only:** components hold no colour literal and no `prefers-color-scheme`; the painted theme (also when
@@ -235,7 +238,7 @@ the same rules to its Compose components.
 **The component library** (web: `apps/web/src/lib/ui/`, re-exported by `index.ts`; each file's header documents its
 API; every export has a gallery entry in qinqin Day and Night, `gallery.gallery.test.ts`; Android builds the same set
 in Compose). Every visible word is a prop the caller fills from the catalogue. The top and bottom bars are the
-frame's (#356); ripples, lotus and koi the water's (#357).
+frame's (#356).
 
 | Component | API | Rule it carries |
 | --- | --- | --- |
@@ -282,6 +285,12 @@ frame's (#356); ripples, lotus and koi the water's (#357).
 | `Banner` | `tone?` (`info`/`important`), `heading?`, `label?`, `dismissLabel?`, `ondismiss?`, `actionLabel?`, `actionHref?`, `onaction?`, content | a soft rounded fill with a dot by tone, an optional action and dismiss; no inline style (#320, #340) |
 | `Stat` | `value`, `label`, `change?` (`{text, direction}`) | big number, small muted label; the change in words plus an arrow |
 | `Panel` | `raised?` | the one box: the content surface, an inset that must read as one object |
+| `RippleMark` | `strength` (0–1), `vacation?`, `animate?`, `delay?` (ms), `size?`, `label?` | a drop with one to three rings (light, from a half, full; a vacation day one dashed ring) in `--accent`; `animate` spreads the rings from the middle out after `delay`; still otherwise and under reduced motion (faint) |
+| `LotusMark` | `size?`, `label?`, `art?` | today's lotus: petals in `--accent`, the pad in `--good`, on `--raised`; `art` is the owner's drawing (#107) |
+| `KoiField` | `seed`, `count?` (0–24), `width?`, `height?`, `place?` (`top`/`bottom`), `still?`, `art?` (SVG koi URLs) | the procedural pond behind a view (the parent isolates it); the same seed and size draw the same pond (the board's mulberry32); koi colours from `--chart-2`, `--warn`, `--muted` with `--grade-again` and `--chart-2` spots at 18–33 %; hidden from assistive technology |
+| `DoneCheck` | `still?`, `label?` | the session-done check: two accent rings ripple out twice, then rest faintly |
+| `ServerRings` | `size?`, `still?`, children | three slow `--line` rings behind the server screen's logo |
+| `CourseStream` | `points`, `width`, `height` | the course path as a stream: a `--accent-14` band with a dotted accent line |
 | `Chip` | `tone?` (`neutral`/`accent`/`good`) | superseded by `Tag` (v0.11.0: pills only for tags); the area issues move its callers |
 
 ## The `appearance` row
@@ -297,7 +306,8 @@ server stores it like any keyed row and never validates it.
   "dark":  { "theme": "qinqin-night", "accent": "cyan" },
   "corners": "soft", "spacing": "comfortable", "hanziFont": "sans",
   "latinFont": "default", "uiSize": 100, "studySize": 100, "lineSpacing": "normal",
-  "letterSpacing": "normal", "wordSpacing": "normal", "contrast": "system", "readingRuler": false }
+  "letterSpacing": "normal", "wordSpacing": "normal", "contrast": "system", "readingRuler": false,
+  "koi": true, "waterMotion": true }
 ```
 
 - **Defaults** (no row, a deleted row, or anything that is not a row): the object above.
@@ -310,7 +320,8 @@ server stores it like any keyed row and never validates it.
   `default` | `legible` | `dyslexic` else `default`; `uiSize` and `studySize` a number snapped to the nearest of
   their sizes (below; a tie goes to the smaller, beyond the ends the end), anything else 100; `lineSpacing`
   `normal` | `relaxed` | `loose` else `normal`; `letterSpacing` and `wordSpacing` `normal` | `wide` | `wider` else
-  `normal`; `contrast` `system` | `standard` | `high` else `system`; `readingRuler` a boolean else `false`.
+  `normal`; `contrast` `system` | `standard` | `high` else `system`; `readingRuler` a boolean else `false`. The water
+  switches (#357): `koi` and `waterMotion` each a boolean else `true`.
 - **Resolve**: the slot is `mode`, or for `system` the device's dark preference (`prefers-color-scheme`, Android's
   night mode); the theme is the slot's theme when it is installed (`GET /api/themes`), else the slot's default
   theme (a removed pack: the row is not rewritten, so the choice comes back when the pack does); the accent is
@@ -339,9 +350,19 @@ server stores it like any keyed row and never validates it.
     Chinese and Japanese study text keeps normal spacing, its romanisations take it again. The largest values
     together are WCAG 1.4.12's text spacing.
   - `contrast`: see Resolve. `readingRuler`: the reader's reading ruler (a band behind the line being read).
+- **The water** (#357, v0.11.0 design §7; Settings → Appearance → Water): `koi` shows the koi pond behind Study and
+  the course (`false`: no pond); `waterMotion` lets the water move — the ripples on Home's week, the koi's swim, the
+  session-done check and the server rings (`false`: drawn still). A device that asks for less motion
+  (`prefers-reduced-motion`, Android's remove-animations setting) keeps the water still whatever `waterMotion` says.
+  The ripples on Home's week play only on the first Home open of the learner's day (lib `activity/rippleDay.ts`: per
+  user on the device, not in this row).
 
 Fixture: `appearance.json` (`defaults`, `adjustments`, the example `row`, `parse`, `resolve` — with stand-in
 `themes` listing each theme's `accentChoices`, and `prefersMore` — and `write` cases).
+
+Ruling: the water switches are per account, in this row (#357) — the SettingsAppearance board puts them with the
+other appearance choices, and a person who finds the koi distracting finds them so on every device — cost: a person
+who wants the koi on one device only cannot have that.
 
 Ruling: the reading settings are per account, in this row (#234) — a reading need is the person's on every device and
 language, as the issue asks — cost: a person who wants larger text on one device only uses the browser's zoom there.

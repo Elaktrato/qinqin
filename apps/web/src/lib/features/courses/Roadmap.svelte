@@ -5,10 +5,10 @@
 	import { goto } from '$app/navigation';
 	import { onMount } from 'svelte';
 	import { errorText } from '$lib/api/apiErrors';
-	import { useSession } from '$lib/context/context';
+	import { useApp, useSession } from '$lib/context/context';
 	import { getLanguage, t } from '$lib/i18n';
 	import { pageTitle } from '$lib/routing/pageTitle';
-	import { Button, Select, Tag } from '$lib/ui';
+	import { Button, KoiField, Select, Tag } from '$lib/ui';
 	import { addCourseCards, markCourseKnown, uncardedMetWords } from './cards';
 	import type { CourseWord } from '$lib/api/courses';
 	import { pickCourse } from './courseData';
@@ -22,6 +22,9 @@
 	let { courseId }: { courseId: string | null } = $props();
 
 	const session = useSession();
+	const app = useApp();
+	// The water (#357, design §7; Course board): the koi pond behind the course, off with "Koi in the background".
+	const look = $derived(app.theme.preview ?? app.theme.appearance);
 	const workspace = session.workspaces.current;
 	// The page is keyed on its route (CoursesPage): a new course id is a new view.
 	// svelte-ignore state_referenced_locally
@@ -110,6 +113,7 @@
 </svelte:head>
 
 <div class="page-body roadmap">
+	{#if look.koi}<KoiField seed={11} count={9} height={560} still={!look.waterMotion} />{/if}
 	{#if view === null}
 		<h1>{t('features.courses.title')}</h1>
 		<p>{t('courses.roadmap.noWorkspace')}</p>
@@ -230,6 +234,12 @@
 </div>
 
 <style>
+	/* The koi pond sits behind the page's content (#357). */
+	.roadmap {
+		position: relative;
+		isolation: isolate;
+	}
+
 	.graduation {
 		display: grid;
 		gap: var(--space-2);

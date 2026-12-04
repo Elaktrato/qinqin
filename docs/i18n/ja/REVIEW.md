@@ -997,3 +997,15 @@ place described. Eleven OK by both. Applied:
   than 「存在しません」 — R1's 「ここにはもうありません」.
 - Both noted that `{counts}` in `stage.barLabel` must be joined with 「、」: the stage bar now joins with the
   locale's list format (`formatList`), which gives 「、」 in Japanese.
+
+## Water switches (2026-12-04, #357)
+
+Five new keys (`settings.appearance.water.title`, `.koi.label`, `.koi.sub`, `.waterMotion.label`, `.waterMotion.sub`),
+read by two native-Japanese teacher agents (R1, R2, `claude -p --effort high`, no tools) with the place described.
+`koi.label` and `koi.sub` OK by both. Applied:
+
+- Agreed by both: `waterMotion.sub` 「端末で動きを減らす設定のときは常に静止します」 — 「視差効果を減らす」 is only the iOS
+  name, and 「静止します」 says the water is drawn still (「止まります」 reads as halting midway).
+- `water.title` 「水の演出」 (R2; R1 offered it if the bare 「水」 reads too bare): a settings heading should say it is
+  decoration.
+- `waterMotion.label` 「波紋と鯉の動き」 (R2): 「波紋と動き」 read as switching the ripples themselves on and off.
