@@ -1,5 +1,5 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/svelte';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import DialogHarness from './testing/DialogHarness.svelte';
 import DrawerHarness from './testing/DrawerHarness.svelte';
 import MenuInDialogHarness from './testing/MenuInDialogHarness.svelte';
@@ -8,6 +8,18 @@ import { dismissTop, hasDismissable } from './dismissStack';
 
 // The overlays of lib/ui register while open, so the Android back button (lib/native) closes them innermost first.
 describe('overlays on the dismiss stack', () => {
+	// The back button is pressed by a touch user, whose focus is not :focus-visible, so no IconButton tooltip is
+	// open to take the first press (Tooltip.svelte). jsdom (31) treats every focus as :focus-visible, as if the
+	// overlay were opened from the keyboard; this restores the touch case.
+	let matches: ReturnType<typeof vi.spyOn>;
+	beforeEach(() => {
+		const original = Element.prototype.matches;
+		matches = vi.spyOn(Element.prototype, 'matches').mockImplementation(function (this: Element, selectors: string) {
+			return selectors === ':focus-visible' ? false : original.call(this, selectors);
+		});
+	});
+	afterEach(() => matches.mockRestore());
+
 	it('a Dialog is dismissed from the stack, and leaves it', async () => {
 		const onclose = vi.fn();
 		render(DialogHarness, { onclose });

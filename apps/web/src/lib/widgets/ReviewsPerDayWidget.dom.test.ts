@@ -120,7 +120,8 @@ describe('ReviewsPerDayWidget', () => {
 		const today = container.querySelector('[data-day="2026-11-18"] .bar') as HTMLElement;
 		const zero = container.querySelector('[data-day="2026-11-16"]') as HTMLElement;
 		expect(busiest.style.height).toBe('100%');
-		expect(parseFloat(today.style.height)).toBeCloseTo((7 / 21) * 100, 5);
+		// Inline styles keep 6 significant digits, as in browsers (jsdom 31): 33.3333%.
+		expect(parseFloat(today.style.height)).toBeCloseTo((7 / 21) * 100, 3);
 		expect(zero.querySelector('.bar')).toBeNull();
 		expect(zero.getAttribute('data-day')).toBe('2026-11-16');
 		expect(zero.getAttribute('title')).toBe('16 Nov: 0 reviews');
