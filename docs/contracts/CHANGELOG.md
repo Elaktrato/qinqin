@@ -5,6 +5,12 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #213 — headers: the microphone for speaking practice (contract 130)
+
+- **`Permissions-Policy`** (`headers/README.md`, `headers/policy.json`): `microphone=(self)` instead of
+  `microphone=()`, so the app's own pages may ask for the microphone (speaking practice; the pitch is analysed on the
+  device and nothing is uploaded). Other origins and frames still may not; the browser still asks the person.
+
 ## #330 review — backup, storage: a restore's books keep the books quota (contract 126)
 
 - **Personal restore** (`backup/README.md`, `storage/README.md`, `auth/errors.json`): a book file must be a list of
