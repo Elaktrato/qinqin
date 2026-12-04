@@ -437,7 +437,7 @@ describe('session states keep the page outline (#101)', () => {
 
 describe('the open page (#101)', () => {
 	function shown(): string[] {
-		return screen.getAllByRole('button').filter((b) => b.closest('[role="group"]')).map((b) => b.querySelector('.when')?.textContent ?? '');
+		return screen.getAllByRole('button').filter((b) => b.closest('[role="group"]')).map((b) => b.querySelector('.detail')?.textContent ?? '');
 	}
 
 	it('shows the next interval on each grade button once the card is done', async () => {
@@ -484,7 +484,7 @@ describe('the open page (#101)', () => {
 			DEFAULT_W,
 			IDENTITY_CLOCK
 		)!.due;
-		expect(shortInterval(Date.parse(due) - r.at.getTime())).toBe(good.querySelector('.when')!.textContent);
+		expect(shortInterval(Date.parse(due) - r.at.getTime())).toBe(good.querySelector('.detail')!.textContent);
 	});
 
 	it('announces "Good. Next review in 10 minutes." in a polite status after a grade', async () => {

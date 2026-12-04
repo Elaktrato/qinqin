@@ -118,5 +118,33 @@
 		"text": "border-top: 3px solid var(--readable-muted)",
 		"count": 1,
 		"reason": "A word map's branch line is the branch's kind drawn as a pattern (#276): solid, dashed, dotted or double is the cue that is not a colour, and a 1px dotted or double line cannot be told apart."
+	},
+	{
+		"rule": "caps",
+		"file": "lib/ui/SectionHeading.svelte",
+		"text": "text-transform: uppercase",
+		"count": 1,
+		"reason": "The v0.11.0 section heading (design §5): the one upper-case text in the interface; the catalogue keeps sentence case and CSS raises it, so no screen sets its own caps."
+	},
+	{
+		"rule": "border",
+		"file": "lib/ui/RadioList.svelte",
+		"text": "border: 2px solid var(--line)",
+		"count": 1,
+		"reason": "The 20px radio ring (design §5): the control's own shape, not a box around content."
+	},
+	{
+		"rule": "border",
+		"file": "lib/ui/CheckGrid.svelte",
+		"text": "border: 2px solid var(--line)",
+		"count": 1,
+		"reason": "The 18px checkbox (design §5): the control's own shape, not a box around content."
+	},
+	{
+		"rule": "shadow",
+		"file": "lib/ui/FaceStack.svelte",
+		"text": "box-shadow: 0 0 0 2px var(--panel)",
+		"count": 1,
+		"reason": "Overlapping faces are cut apart by a ring in the page colour (Community board): a separation, not a floating shadow."
 	}
 ]

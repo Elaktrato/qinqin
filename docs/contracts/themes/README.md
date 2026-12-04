@@ -178,63 +178,111 @@ second account on the same browser sees the first account's theme for a moment a
 
 ## Design rules and base components
 
-The rules every screen follows (design §5), in tokens. Android applies the same rules to its Compose
-components.
+The rules every screen follows (v0.11.0 design §5; #355 moved the components to them), in tokens. Android applies
+the same rules to its Compose components.
 
-- **A box needs a reason.** Group with space (`--space-*`) and small labels. A fill, border, radius or shadow marks
-  one element as a separate object: the content surface (`panel`, `--radius-large`), a floating layer (menu,
-  popup, sheet, dialog: `panel` + `--hair` outline + `--shadow-float`), the selected row (`--selected-wash`). Never
-  a box per block.
-- **Hairlines, not blocks.** Separators and outlines are 1px `--hair`.
-- **Tags are outline pills** (owner, #286): a level, a deck or a status shown as a tag is a `Tag` — a 1px outline in
-  its text colour, no fill, rounded ends. The only pills: navigation and buttons never are.
-- **Colour only where it means something:** the accent (current place, the primary action, readings), grades,
-  semantic states, data. Neutral (`--text`, `--readable-muted`, `--hair`, `--raised`) everywhere else.
-- **One primary action per view** in the soft accent tint (`--primary-wash` behind `--text`: the tint carries the
-  accent; accent-coloured text on it falls below 4.5:1 in some themes). Hover changes no text colour or fill (an
-  underline; secondary's outline turns `--line`).
-  Secondary actions are a `--hair` outline or plain text. A filled accent (`--accent` behind `--on-accent`) is
-  rare.
-- **Type** (changed in v0.11.0, design §5): titles, big numbers and the active tab or row go up to 800
-  (`--weight-heavy`); body 400–600. Section headings are `--font-size-section`, `--weight-bold`, upper case,
-  `--tracking-section`, `--readable-muted`, with a 1px `--line` rule under them; every other label is sentence
-  case, `--font-size-label`, `--readable-muted`. Secondary text is `--readable-muted`, never faded with `opacity`.
-  The base components below move to these rules with the component library (#355); until then they stay at 600.
-- **Icons:** line icons, 1.5 stroke on a 24 grid, `currentColor` (`--icon-s/m/l`). Icon-only buttons always have
-  an accessible name and a tooltip on hover and keyboard focus.
-- **Fields are an underline** (`--line`, 2px `--accent` when focused), not a box.
-- **Active state:** navigation shows a small accent dot (top bar) or a short accent bar (rail); tabs a 2px accent
-  underline.
+- **Open style, no boxes.** Sections are separated by space, a section heading and hairlines. A fill, border, radius
+  or shadow marks one element as separate: the content surface (`panel`, `--radius-large`), a floating layer (menu,
+  popup, sheet, dialog: `panel` + `--hair` outline + `--shadow-float`), the selected item (`--selected-wash`), a
+  banner (`--raised`). Never a box per block.
+- **Hairlines, not blocks.** Separators are 1px `--hair` (under each row); a section heading has a 1px `--line` rule.
+- **Section headings** are `--font-size-section`, `--weight-bold`, upper case, `--tracking-section`,
+  `--readable-muted`, with a 1px `--line` rule under them (`SectionHeading`; the only upper-case text — the
+  catalogue keeps sentence case and CSS raises it). Every other label is sentence case.
+- **Rows:** label (15px, 600), optional sub line (12px, `--readable-muted`), optional value on the right (14px), a
+  chevron when it opens something; at least `--row-min`, a 1px `--hair` line under each.
+- **Tabs and small choices are underline tabs**, never pills: the selected one in the readable accent, a 2.5px
+  `--accent` underline, `--weight-bold`; the rest `--readable-muted` at 600; 44px high.
+- **Pills only for tags** (owner, #286; v0.11.0): a `Tag` is a `--outline-width` (1.5px) outline in its text colour,
+  no fill, rounded ends, 13px. Tags are ordered level, frequency, word kind, then the person's own tags (in the
+  readable accent); at most three are drawn, the last place becoming "+n" for the rest (`tags.json`).
+- **Colour only where it means something:** the accent (current place, the primary action, readings), grades, stages,
+  semantic states, data. Neutral (`--text`, `--readable-muted`, `--hair`, `--line`, `--raised`) everywhere else.
+- **Buttons:** one primary per view, `--control-primary` (52px) high, `--radius-button`, filled `--accent` with
+  `--on-accent` text (4.5:1 for the default accent; the offered accents below it are listed in
+  `Button.contrast.test.ts`). Secondary `--control-secondary` (48px) with a 1.5px `--line` outline. Quiet actions are
+  `--reading-accent` text links. Destructive actions are text at the bottom (muted "Leave", red "Delete":
+  `ActionPair`), never a big red button. Hover changes no text colour or fill (an underline). Disabled is not faded.
+- **Type:** titles, big numbers and the active tab or row go up to 800 (`--weight-heavy`); body 400–600. Secondary
+  text is `--readable-muted`, never faded with `opacity`.
+- **Icons:** line icons, 1.5 stroke on a 24 grid, `currentColor` (`--icon-s/m/l`); 40px where they are the main
+  thing (the Study grid). Icon-only buttons are 44px round targets with an accessible name and a tooltip.
+- **Fields are an underline** (1.5px `--line`, 2.5px `--accent` when focused), label above in 12px, 700, muted;
+  search is an underline with a magnifier.
+- **Switches, radios, checkboxes, steppers:** a 44×26 switch (accent track and a moved knob when on); a 20px radio
+  ring with a 10px dot; an 18px rounded checkbox with a tick; round 36px minus/plus around a big number (44px
+  targets).
+- **Bottom sheets:** `--radius-sheet` top corners, a grab handle, the screen dimmed behind, up to 85 % high (the
+  reader's word popup 55 %). Plain confirmations are a sheet with the destructive action as text; a sensitive one
+  re-authenticates with whatever the route and the person allow (`auth/reauth-offer.json`).
+- **States** (one pattern): empty, loading, error, switched off, no workspace and not found sit where the content
+  would be, with a short title, one line of why and at most one action (`StateNote`); loading is a few grey lines in
+  the content's shape (`Skeleton`), never a whole-screen spinner; undo after an action is a dark strip at the bottom
+  (`UndoStrip`).
+- **Stages:** marks, rings, bars and the donut paint the `--stage-*` tokens from the stage module
+  (`docs/contracts/stages/`) and say the stage's name in words (a key, the accessible name).
+- **Faces:** a circle with the initial (800) on one of four tints per theme (each a chart series mixed into `panel`,
+  the letter the series mixed toward `text`, 4.5:1 in every built-in theme), or the photo.
 - **Focus:** every focusable element shows `outline: var(--focus-ring)` with `--focus-ring-offset` on
   `:focus-visible`; in forced colours the ring is `Highlight` and fills that carry state become borders.
 - **Motion** uses `--motion-fast` / `--motion-medium` with `--ease-standard` only, so `prefers-reduced-motion`
   stops it everywhere.
-- **Never colour alone:** every coloured meaning also has text, shape or line style.
+- **Never colour alone:** every coloured meaning also has text, shape or line style (grades have names, stages
+  names, the suggested grade an underline).
 - **Tokens only:** components hold no colour literal and no `prefers-color-scheme`; the painted theme (also when
   the person forces Light or Dark) is the only source of colour.
 
-**Base components** (web: `apps/web/src/lib/ui/`, re-exported by `index.ts`; each file's header documents its API;
-Android builds the same set in Compose). Every visible word is a prop the caller fills from the catalogue.
+**The component library** (web: `apps/web/src/lib/ui/`, re-exported by `index.ts`; each file's header documents its
+API; every export has a gallery entry in qinqin Day and Night, `gallery.gallery.test.ts`; Android builds the same set
+in Compose). Every visible word is a prop the caller fills from the catalogue. The top and bottom bars are the
+frame's (#356); ripples, lotus and koi the water's (#357).
 
 | Component | API | Rule it carries |
 | --- | --- | --- |
 | `Icon` | `name`, `size` (`s`/`m`/`l` or px), `label?` | Lucide shapes (`icons/lucide.ts`), stroke 1.5, `currentColor`; decorative unless labelled |
-| `IconButton` | `label` (required), `icon`, `size?`, `pressed?`, `href?`, `disabled?`, `tooltip?`, `placement?` | named + tooltip on hover/focus; no box at rest; 44px target on touch |
+| `IconButton` | `label` (required), `icon`, `size?`, `tone?` (`accent`/`filled`), `pressed?`, `href?`, `disabled?`, `tooltip?`, `placement?` | named + tooltip on hover/focus; no box at rest; a 44px round target |
 | `Tooltip` | `text`, `placement?`, `describe?`, `open?`, `suppress?`, children(`tipId`) | hover and keyboard focus, hoverable, Escape hides (WCAG 1.4.13) |
-| `Button` | `variant` (`secondary`/`primary`/`plain`/`filled`), `tone?` (`danger`), `type?`, `form?`, `href?`, `busy?`, `icon?` | one primary in the soft tint; secondary a hairline; filled rare; disabled not faded |
-| `Field` | `label`, `bind:value`, `type?`, `hint?`, `error?`, `hideLabel?`, `multiline?` | an underline; 2px accent on focus; hint and error linked; error has a `bad` bar |
-| `Select` | `label`, `bind:value`, `options` (`{value, label}[]`), `hint?`, `error?`, `hideLabel?` | an underline like `Field`, the native arrow kept; hint and error linked; error has a `bad` bar |
-| `Tabs` | `label`, `tabs` (`{id, label, href?}`), `bind:selected`, `onselect?`, `panel?` | text tabs, 2px accent underline; APG tabs, or links with `aria-current` for routes |
-| `Menu` / `MenuItem` | `label`, `icon?` / `text?` / `trigger?` (snippet), `menuLabel?`, `align?`, `direction?`, `bind:open` / `onselect?`, `href?`, `checked?`, `icon?`, `keepOpen?`, `focus?`, `label?`, `separator?` | floating layer; roving focus, typeahead, Escape returns focus; a check mark for the chosen item; a `trigger` snippet draws custom content (flag, avatar) inside a named button with a tooltip; a `keepOpen` item changes the popup's content in place (drill-in level) and focus settles on the item marked `focus` |
+| `Button` | `variant` (`secondary`/`primary`/`plain`/`filled`), `tone?` (`danger`/`muted`), `type?`, `form?`, `href?`, `busy?`, `icon?`, `wide?` | 52px filled primary; 48px outlined secondary; plain = accent text link; disabled not faded |
+| `ActionPair` | `quiet?`, `danger?` (`{label, onclick?, href?, disabled?}`) | the destructive text pair at the bottom of a view |
+| `SectionHeading` | `text`, `level?`, `id?`, `focusable?`, `actions?` | the upper-case section heading with its `--line` rule |
+| `Section` | `title?`, `level?`, `actions?`, `headingId?`, `focusable?` | an unboxed group headed by `SectionHeading`; untitled ones a hairline apart |
+| `Row` | `label`, `sub?`, `value?`, `tone?`, `href?` (link row), `onclick?` (action row), `chevron?`, `danger?`, `disabled?`, `lead?`, `trail?`, `lang?` | link, action and info rows; `--row-min`, a `--hair` line under each |
+| `SwitchRow` | `label`, `sub?`, `bind:checked`, `disabled?`, `onchange?` | the whole row is one `switch`; 44×26 track |
+| `RadioList` | `label`, `bind:value`, `options` (`{value, label, sub?, disabled?}`), `onchange?` | a radiogroup of rows, roving focus, arrow keys |
+| `CheckGrid` | `label`, `bind:values`, `options`, `columns?`, `onchange?` | native checkboxes in a fieldset, two columns |
+| `InlineChoice` | `label`, `bind:value`, `options`, `hideLabel?`, `onchange?` | the inline underline choice (also the segmented control); a radiogroup |
+| `Stepper` | `label`, `sub?`, `bind:value`, `min`, `max`, `step?`, `format?`, `lessLabel`, `moreLabel`, `onchange?` | named minus/plus around a live number |
+| `SliderRow` | `label`, `bind:value`, `min`, `max`, `step?`, `format?`, `note?`, `onchange?` | a native range with its value in words |
+| `Tabs` | `label`, `tabs` (`{id, label, href?}`), `bind:selected`, `onselect?`, `panel?`, `fill?` | underline tabs; APG tabs, or links with `aria-current` for routes |
+| `Field` | `label`, `bind:value`, `type?`, `hint?`, `error?`, `hideLabel?`, `multiline?`, `start?`, `end?` | an underline; 2.5px accent on focus; hint and error linked; error has a `bad` bar |
+| `SearchField` | `label`, `bind:value`, `placeholder?`, `id?`, `onkeydown?` | an underline with a magnifier; `type="search"` |
+| `Select` | `label`, `bind:value`, `options` (`{value, label}[]`), `hint?`, `error?`, `hideLabel?` | an underline like `Field`, the native arrow kept |
+| `Tag` | `tone?` (`neutral`/`accent`), `lang?`, `label?` | a 1.5px outline and no fill, rounded ends, 13px; outline and text in one readable colour (text 4.5:1, outline 3:1 on `panel`) |
+| `TagList` | `tags` (`{kind, label, lang?}[]`), `max?`, `label?` | the tag order and "+n" (`tags.json`) |
+| `StageMark` | `glyph`, `stage`, `lang?`, `href?`, `onclick?`, `size?` | a glyph over a 14×3px stage bar; New and Learning share the lighter bar; named "学, Mature" |
+| `StageKey` | `stages?`, `label?` | the stage names beside their bars |
+| `MasteryRing` | `value`, `stage?`, `size?` (`l`/`s`), `href?`, `onclick?`, `label?` | the score as a ring in its stage colour; named with the percent and the stage |
+| `StageBar` | `counts`, `total?`, `height?`, `label?` | the stacked stage bar; named with the counts in words |
+| `Donut` | `segments` (`{label, value, tone}`: a stage or `chart-1…4`), `total?`, `value?`, `caption?`, `label`, `href?` | the donut; the caller names it in words |
+| `GradeRow` | `items` (`{id, tone, label, detail?, name?, note?}`), `suggested?`, `chosen?`, `busy?`, `onpick`, `label` | four grades: a dot in the grade colour, the name and the interval; the suggestion underlined |
+| `Face` | `name`, `size?` (`xs`…`xxl`), `picture?`, `alt?`, `tint?` | a ready picture or the initial on one of four tints (`frame/Avatar` loads a profile picture into it) |
+| `FaceStack` | `people`, `label`, `max?` | overlapping faces and "+n"; one named image |
+| `IconTile` | `label`, `href`, `icon`, `badge?`, `badgeLabel?` | a 40px accent icon over its label; the badge in words in the name |
+| `ChatThread` | `messages` (`{id, who, text, mine, lang?}`), `label` | a log: own messages on `--raised`, the other side plain |
+| `ProgressLine` | `label`, `value`, `max`, `steps?`, `dots?`, `text?`, `showText?` | a 6px progress line, segments or dots; a progressbar with its value in words |
+| `Sheet` | `bind:open`, `label`, `title?`, `onclose?`, `onnext?`, `onprev?`, `initialFocus?`, `maxHeight?` | the bottom sheet; drag down to close, swipe or arrows to page |
+| `ConfirmSheet` | `bind:open`, `title`, `text?`, `confirmLabel`, `offer?`, `providerConfirmed?`, `note?`, `busy?`, `error?`, `onconfirm`, `oncancel?`, `onprovider?`, `confirmPasskey?` (the passkey ceremony; no passkey without it) | a plain confirmation (destructive text) or a re-authentication with the offered ways (`auth/reauth-offer.json`) |
 | `Dialog` | `bind:open`, `title`, `description?`, `describedBy?`, `onclose?`, `initialFocus?`, `dismissible?`, `actions` | native modal `<dialog>`; focus in, trapped, returned; Escape closes once |
-| `Drawer` | `bind:open`, `label`, `id?`, `initialFocus?`, `onclose?` | the phone menu (#99): a modal side drawer from the inline-start edge on `--chrome`, `min(20rem, 85vw)` wide; Escape, the scrim or a swipe toward the start (beyond a third of its width) closes it; focus returns to the opener |
-| `Sheet` | `bind:open`, `label`, `onclose?`, `onnext?`, `onprev?`, `initialFocus?` | the bottom sheet of the reader lookup and the journal corrections; drag down to close, swipe or arrows to page |
-| `Chip` | `tone?` (`neutral`/`accent`/`good`) | small text on `raised`, no border; `good` adds a dot |
-| `Tag` | `tone?` (`neutral`/`accent`) | a tag (#286): a 1px outline and no fill, rounded ends, label size; outline and text in one readable colour (`--readable-muted`, or `--reading-accent`), at least 4.5:1 on `panel`; tags only, never navigation or buttons |
-| `Banner` | `tone?` (`info`/`important`), `heading?`, `label?`, `dismissLabel?`, `ondismiss?`, content | a band at the top of the page: icon by tone, a coloured start edge, optional dismiss button; the tone is a class, no inline style (#320; #340's maintenance notice uses it too) |
-| `Stat` | `value`, `label`, `change?` (`{text, direction}`) | big light number, small muted label; the change in words plus an arrow |
-| `Section` | `title?`, `level?`, `actions?` | unboxed group; a hairline between Sections |
+| `Drawer` | `bind:open`, `label`, `id?`, `initialFocus?`, `onclose?` | the phone side drawer (#99) |
+| `Menu` / `MenuItem` | as before (#98, #99) | floating layer; roving focus, typeahead, Escape returns focus |
+| `StateNote` | `kind` (`empty`/`error`/`off`/`no-workspace`/`not-found`), `title?`, `text?`, `action?`, `level?`, `layout?`, `icon?` | the one States pattern; an error is announced |
+| `Skeleton` | `shape?` (`rows`/`text`/`grid`), `count?`, `label?` | loading as grey lines; announced once; still under reduced motion |
+| `Notice` | `title`, `text?`, `icon?` | the offline note: icon, bold title, one line, a `--line` rule |
+| `UndoStrip` | `message`, `actionLabel?`, `onaction`, `ondismiss?`, `duration?`, `floating?` | the dark undo strip; stays while hovered or focused |
+| `Banner` | `tone?` (`info`/`important`), `heading?`, `label?`, `dismissLabel?`, `ondismiss?`, `actionLabel?`, `actionHref?`, `onaction?`, content | a soft rounded fill with a dot by tone, an optional action and dismiss; no inline style (#320, #340) |
+| `Stat` | `value`, `label`, `change?` (`{text, direction}`) | big number, small muted label; the change in words plus an arrow |
 | `Panel` | `raised?` | the one box: the content surface, an inset that must read as one object |
+| `Chip` | `tone?` (`neutral`/`accent`/`good`) | superseded by `Tag` (v0.11.0: pills only for tags); the area issues move its callers |
 
 ## The `appearance` row
 
@@ -443,3 +491,4 @@ it implements the validation only if it ever installs theme packs itself (it doe
 | `appearance.json` | the `appearance` row: defaults, parse, resolve, write, the example row | Go `server/cmd/qinqin/core_appearance_test.go`, `server/internal/backup/appearance_test.go` (the example row through every pull form, push, export and restore); web `apps/web/src/lib/theme/appearance.test.ts` |
 | `own-themes.json` | your themes: the prefix and limits, one personal theme's validation, blocking and warning checks, import and export ids, the CSS-injection cases | Go `server/internal/themes/own_test.go`, `server/internal/api/handlers_own_themes_test.go`; web `apps/web/src/lib/theme/editor.test.ts`, `apps/web/src/lib/api/ownThemes.test.ts` |
 | `derive.json` | derived tokens | Go `server/internal/themes/derive_test.go`; web `apps/web/src/lib/theme/derive.test.ts` (also the CSS property table) |
+| `tags.json` | the tag order: level, frequency, word kind, own; at most three, then "+n" (#355) | web `apps/web/src/lib/ui/tags.test.ts` |

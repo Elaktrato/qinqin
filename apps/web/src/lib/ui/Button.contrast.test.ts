@@ -55,21 +55,9 @@ const STATES: { state: string; selectors: string[] }[] = [
 ];
 
 /**
- * Filled (a rare variant no screen uses yet) puts --on-accent on the accent: the contract guarantees 4.5:1
- * for the default accent only (README, Contrast). These offered accents stay below it; a new one fails.
+ * Primary and filled put --on-accent on the accent (v0.11.0 design §5): the contract guarantees 4.5:1 for the
+ * default accent only (README, Contrast). These offered accents stay below it; a new one fails.
  */
-/**
- * Solarized Light's own `text` is 4.99:1 on its panel (the contract asks 4.5), so no tint fits under it: the
- * primary wash of these accents leaves it at 4.15-4.27. Theme data, not the Button; a new one fails.
- */
-const PRIMARY_BELOW: readonly string[] = [
-	'solarized-light/blue',
-	'solarized-light/magenta',
-	'solarized-light/orange',
-	'solarized-light/red',
-	'solarized-light/violet'
-];
-
 const FILLED_BELOW: readonly string[] = [
 	'catppuccin-latte/teal',
 	'nord/sea',
@@ -120,7 +108,6 @@ it('the filled exceptions are offered accents of built-in themes, never a defaul
 		expect(accentChoices(theme)).toContain(accent);
 		expect(theme.defaultAccent).not.toBe(accent);
 	}
-	for (const id of PRIMARY_BELOW) expect(id.startsWith('solarized-light/')).toBe(true);
 });
 
 const cases = BUILTIN_THEMES.flatMap((theme) => accentChoices(theme).map((accent) => ({ id: `${theme.id}/${accent}`, theme, accent })));
@@ -133,8 +120,7 @@ describe.each(cases)('$id', ({ theme, accent }) => {
 		const p = paint(selectors);
 		const r = ratio(colour(p.fg, vars, panel), colour(p.bg, vars, panel));
 		const id = `${theme.id}/${accent}`;
-		const known =
-			(state.startsWith('filled') && FILLED_BELOW.includes(id)) || (state.startsWith('primary') && PRIMARY_BELOW.includes(id));
+		const known = (state.startsWith('filled') || state.startsWith('primary')) && FILLED_BELOW.includes(id);
 		if (known) expect(r).toBeLessThan(MIN_TEXT);
 		else expect(r).toBeGreaterThanOrEqual(MIN_TEXT);
 	});

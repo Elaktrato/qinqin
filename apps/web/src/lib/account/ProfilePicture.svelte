@@ -249,7 +249,7 @@
 		</div>
 	{:else}
 		<div class="current">
-			<Avatar name={user?.username ?? ''} size="xl" src={user?.avatarUrl ?? null} alt={t('settings.account.avatar.current')} />
+			<Avatar name={user?.username ?? ''} size="xxl" src={user?.avatarUrl ?? null} alt={t('settings.account.avatar.current')} />
 			<div class="stack">
 				<p class="hint">{t('settings.account.avatar.hint')}</p>
 				<div class="actions">

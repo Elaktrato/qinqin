@@ -44,7 +44,7 @@ describe('Stats switched off (#295)', () => {
 		setUrl('/stats');
 		ctx.session.features.set({ list: [], status: 'loading' });
 		render(Layout, { props: { children: view }, context: ctx.context });
-		expect(screen.getByRole('status').textContent).toBe('Loading…');
+		expect(screen.getByRole('status').textContent?.trim()).toBe('Loading…');
 		expect(screen.queryByText('the view')).toBeNull();
 	});
 });

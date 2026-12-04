@@ -2,10 +2,12 @@
 // the 64 px square while it covers the drawn size in device pixels, else the
 // 256 px one. Pure: the caller passes the device pixel ratio.
 
-/** The drawn sizes in CSS pixels: the bar and lists (m), the menu header (l), the settings preview (xl). */
-export const AVATAR_PX = { m: 28, l: 36, xl: 96 } as const;
+import { FACE_PX, type FaceSize } from '$lib/ui/faceSize';
 
-export type AvatarSize = keyof typeof AVATAR_PX;
+/** The drawn sizes in CSS pixels: the library face's sizes (lib/ui/faceSize). */
+export const AVATAR_PX = FACE_PX;
+
+export type AvatarSize = FaceSize;
 
 const SMALL = 64;
 

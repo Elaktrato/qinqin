@@ -80,7 +80,7 @@
 
 <div class="account-menu" bind:this={wrapper}>
 	<Menu label={t('nav.account.menu')} bind:open {align} {direction} tooltipPlacement={direction === 'up' ? 'above' : align === 'end' ? 'below-end' : 'below'} triggerClass="avatar-trigger">
-		{#snippet trigger()}<Avatar {name} src={picture} />{/snippet}
+		{#snippet trigger()}<Avatar {name} size="s" src={picture} />{/snippet}
 		{#if level === 'top'}
 			<div class="group" role="group" aria-labelledby="{uid}-who">
 				<div class="who"><Avatar {name} size="l" src={picture} /><b id="{uid}-who">{name}</b></div>

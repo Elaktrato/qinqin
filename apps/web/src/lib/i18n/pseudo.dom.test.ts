@@ -7,7 +7,7 @@ import AppSection from '$lib/pwa/AppSection.svelte';
 import EmailVerify from '$lib/account/EmailVerify.svelte';
 import Badges from '$lib/entry/Badges.svelte';
 import NoteAnswer from '$lib/notes/NoteAnswer.svelte';
-import StageBar from '$lib/stats/map/StageBar.svelte';
+import MapStageBar from '$lib/stats/map/MapStageBar.svelte';
 import LimitField from '$lib/settings/LimitField.svelte';
 import CreateTokenDialog from '$lib/settings/CreateTokenDialog.svelte';
 import ResetMfaDialog from '$lib/admin/ResetMfaDialog.svelte';
@@ -39,8 +39,8 @@ const SAMPLES: Sample[] = [
 	{ name: 'NoteAnswer', component: NoteAnswer, props: { text: '记住这个字' } },
 	// stats and weekly (Task 14)
 	{
-		name: 'StageBar',
-		component: StageBar,
+		name: 'MapStageBar',
+		component: MapStageBar,
 		props: { byStage: { none: 3, new: 2, learning: 1, young: 1, mature: 1, mastered: 4 } }
 	},
 	// settings, part 1 (Task 15)

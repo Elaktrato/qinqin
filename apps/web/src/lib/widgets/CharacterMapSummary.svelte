@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { hasCharacterMap } from '$lib/languages/profiles';
-	import StageBar from '$lib/stats/map/StageBar.svelte';
+	import MapStageBar from '$lib/stats/map/MapStageBar.svelte';
 	import { t } from '$lib/i18n';
 	import Msg from '$lib/ui/Msg.svelte';
 	import { onContextStale } from '$lib/studycore/currentContext';
@@ -110,7 +110,7 @@
 			<p class="total">
 				<strong>{learnedSummary(stats.learned, stats.total)}</strong>
 			</p>
-			<StageBar byStage={stats.byStage} size="large" />
+			<MapStageBar byStage={stats.byStage} size="large" />
 			<ul class="legend">
 				{#each STAGE_INFO as item (item.stage)}
 					<li>
@@ -135,7 +135,7 @@
 </div>
 
 <style>
-	/* The map's stage colours (routes/stats/characters), for StageBar and the
+	/* The map's stage colours (routes/stats/characters), for MapStageBar and the
 	   legend: the single-hue mastery ramp (design §9), the legend names each. */
 	.tile {
 		height: 100%;

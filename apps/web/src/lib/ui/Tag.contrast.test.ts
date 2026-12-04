@@ -43,12 +43,12 @@ function colour(value: string, vars: Record<TokenName, string>, panel: string): 
 }
 
 describe('Tag paint (pinned to the source)', () => {
-	it('an outline of 1px, no fill, rounded ends, in the label size', () => {
+	it('an outline of 1.5px (the outline token), no fill, rounded ends, 13px (v0.11.0 design §5)', () => {
 		const base = decls('.tag');
-		expect(base.border).toMatch(/^1px solid var\(--/);
+		expect(base.border).toMatch(/^var\(--outline-width\) solid var\(--/);
 		expect(base.background).toBe('transparent');
 		expect(base['border-radius']).toBe('999px');
-		expect(base['font-size']).toBe('var(--font-size-label)');
+		expect(base['font-size']).toBe('0.8125rem');
 	});
 
 	it('forced colours draw the outline and text in system colours', () => {

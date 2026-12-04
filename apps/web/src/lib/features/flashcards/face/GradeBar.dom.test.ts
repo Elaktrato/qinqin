@@ -3,7 +3,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import GradeBar from './GradeBar.svelte';
 import { testContext } from '$lib/testing/context';
 import { ShortcutStore } from '$lib/shortcuts/store.svelte';
-import source from './GradeBar.svelte?raw';
+import source from '$lib/ui/GradeRow.svelte?raw';
 
 afterEach(cleanup);
 
@@ -26,7 +26,7 @@ describe('GradeBar (#101)', () => {
 
 	it('each shows the short interval as visible text', () => {
 		render(GradeBar, { intervals: NEW_CARD, suggested: null, busy: false, ongrade: vi.fn() });
-		const shown = screen.getAllByRole('button').map((b) => b.querySelector('.when')!.textContent);
+		const shown = screen.getAllByRole('button').map((b) => b.querySelector('.detail')!.textContent);
 		expect(shown).toEqual(['<1m', '6m', '10m', '8d']);
 		expect(screen.getAllByRole('button').map((b) => b.querySelector('.name')!.textContent)).toEqual([
 			'Again',
@@ -48,7 +48,7 @@ describe('GradeBar (#101)', () => {
 		const buttons = screen.getAllByRole('button');
 		expect(buttons[1].getAttribute('aria-label')).toBe('Hard, practice only, key 2');
 		expect(buttons[0].getAttribute('aria-label')).toBe('Again (suggested), practice only, key 1');
-		expect(buttons.map((b) => b.querySelector('.when')!.textContent)).toEqual(Array(4).fill('practice'));
+		expect(buttons.map((b) => b.querySelector('.detail')!.textContent)).toEqual(Array(4).fill('practice'));
 	});
 
 	it('busy disables all four with aria-busy on the group', () => {
@@ -74,15 +74,13 @@ describe('GradeBar (#101)', () => {
 		expect(screen.getByRole('group', { name: 'Grade this card' })).toBeTruthy();
 	});
 
-	it('source: grade text in --readable-grade-*, lines in --grade-*, no title, forced colours', () => {
+	it('source (GradeRow): names in --text with a dot in --grade-*, no title, forced colours (v0.11.0 design §9)', () => {
 		const style = source.slice(source.indexOf('<style'));
-		for (const g of ['again', 'hard', 'good', 'easy']) {
-			expect(style).toContain(`var(--readable-grade-${g})`);
-			expect(style).toContain(`var(--grade-${g})`);
-		}
+		for (const g of ['again', 'hard', 'good', 'easy']) expect(style).toContain(`var(--grade-${g})`);
+		expect(style).toMatch(/color: var\(--text\)/);
 		expect(style).not.toMatch(/#[0-9a-fA-F]{3,8}\b|\brgba?\(|opacity|text-transform/);
 		expect(source).not.toMatch(/\btitle=/);
-		expect(style).toMatch(/@media \(forced-colors: active\)[\s\S]*ButtonText[\s\S]*Highlight/);
+		expect(style).toMatch(/@media \(forced-colors: active\)[\s\S]*CanvasText[\s\S]*Highlight/);
 		expect(style).toMatch(/tabular-nums/);
 	});
 

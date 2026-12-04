@@ -3,6 +3,8 @@
 	// small label on a --raised wash, no border (§5: no bordered pills). The
 	// text says the meaning; `good` adds a dot in --good (a shape, so the
 	// colour is never the only cue); `accent` uses the readable accent text.
+	// v0.11.0 (design §5 "pills only for tags", #355): a new screen uses Tag or TagList; the area issues move the
+	// remaining Chips to them as they restyle their screens, then Chip goes.
 	//
 	// API: <Chip tone?>text</Chip>
 	//   tone  'neutral' (default) | 'accent' | 'good'

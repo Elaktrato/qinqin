@@ -9,6 +9,7 @@ import FeaturePage from './FeaturePage.svelte';
 import FeatureStub from './FeatureStub.test.svelte';
 import { FLASHCARDS_ID, READER_ID } from './index';
 import source from './FeatureGate.svelte?raw';
+import stateSource from '$lib/ui/StateNote.svelte?raw';
 
 let ctx: TestContext = testContext();
 beforeEach(() => {
@@ -48,10 +49,11 @@ describe('FeaturePage', () => {
 		expect(primaryActions(document.body)).toHaveLength(0);
 	});
 
-	it('the notice is muted text with a recognisable text link (#106)', () => {
-		const css = source.slice(source.indexOf('<style>'));
-		expect(css).toMatch(/\.notice\s*\{[^}]*color:\s*var\(--readable-muted\)/);
-		expect(css).toMatch(/\.notice a\s*\{[^}]*text-decoration:\s*underline/);
+	it('the switched-off state is the library StateNote: muted text with a recognisable text link (#106, #355)', () => {
+		expect(source).toMatch(/<StateNote kind="off"/);
+		const css = stateSource.slice(stateSource.indexOf('<style>'));
+		expect(css).toMatch(/\.text\s*\{[^}]*color:\s*var\(--readable-muted\)/);
+		expect(css).toMatch(/\.text :global\(a\)\s*\{[^}]*text-decoration:\s*underline/);
 	});
 
 	it('another feature switched off does not hide this one', async () => {

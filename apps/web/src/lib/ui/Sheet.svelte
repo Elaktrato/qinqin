@@ -1,7 +1,9 @@
 <script lang="ts">
 	import { isImeKey } from '$lib/ui/ime';
-	// The bottom sheet (design §9): the reader's lookup and the journal's
-	// corrections on the phone. A modal dialog (lib/ui/modal.ts: focus moves
+	// The bottom sheet (v0.11.0 design §5, §9): focused choices (start a group,
+	// share a mnemonic, the long-press menu, export), the reader's lookup and the
+	// journal's corrections. Rounded 28px top corners (--radius-sheet), a grab
+	// handle, the screen dimmed behind, up to 85 % high (the lookup 55 %). A modal dialog (lib/ui/modal.ts: focus moves
 	// in, Tab stays inside, Escape closes, focus returns) anchored to the
 	// bottom edge, as wide as the screen up to 40rem, scrolling inside.
 	// Dragging the handle down past a quarter of its height (or a quick flick)
@@ -9,7 +11,8 @@
 	// onprev), with the arrow keys as the keyboard path. Slides in with
 	// --motion-medium (nothing moves under reduced motion).
 	//
-	// API: <Sheet bind:open label onclose? onnext? onprev? initialFocus?>content</Sheet>
+	// API: <Sheet bind:open label title? onclose? onnext? onprev? initialFocus?>content</Sheet>
+	//   title         a visible heading (19px, 800) at the top; the dialog is named by it
 	//   open          bindable; the sheet exists only while open
 	//   label         the accessible name (t(…)), e.g. the looked-up word
 	//   onclose       called when the person dismisses it (or the browser closes it natively)
@@ -27,6 +30,7 @@
 	let {
 		open = $bindable(false),
 		label,
+		title,
 		onclose,
 		returnFocus,
 		onnext,
@@ -37,6 +41,7 @@
 	}: {
 		open?: boolean;
 		label: string;
+		title?: string;
 		onclose?: () => void;
 		/** Where focus goes after the sheet is gone (the lookup's paragraph), else the opener. */
 		returnFocus?: () => HTMLElement | null;
@@ -176,6 +181,7 @@
 			<IconButton label={t('common.action.close')} icon="close" placement="start" onclick={dismiss} />
 		</div>
 		<div class="body" role="presentation" onpointerdown={(e) => down(e, false)} onpointerup={up}>
+			{#if title}<h2 class="title">{title}</h2>{/if}
 			{@render children?.()}
 		</div>
 	</dialog>
@@ -197,7 +203,7 @@
 		flex-direction: column;
 		border: 1px solid var(--hair);
 		border-bottom: 0;
-		border-radius: var(--radius-large) var(--radius-large) 0 0;
+		border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
 		background: var(--panel);
 		color: var(--text);
 		box-shadow: var(--shadow-float);
@@ -208,8 +214,12 @@
 	.sheet.dragging {
 		transition: none;
 	}
+	/* The screen dimmed behind (the boards: Day the text colour at 38 %, Night a deep dim of the page). */
 	.sheet::backdrop {
-		background: color-mix(in srgb, var(--chrome) 50%, transparent);
+		background: color-mix(in srgb, var(--text) 38%, transparent);
+	}
+	:global(html[data-scheme='dark']) .sheet::backdrop {
+		background: color-mix(in srgb, var(--chrome) 75%, transparent);
 	}
 	.top {
 		display: grid;
@@ -231,10 +241,16 @@
 		touch-action: none;
 	}
 	.grab i {
-		width: 2.25rem;
-		height: 4px;
-		border-radius: 2px;
+		width: 2.5rem;
+		height: 5px;
+		border-radius: 3px;
 		background: var(--line);
+	}
+	.title {
+		margin: 0 0 var(--space-2);
+		font-size: 1.1875rem;
+		font-weight: var(--weight-heavy);
+		line-height: var(--line-tight);
 	}
 	.body {
 		flex: 1;
@@ -242,7 +258,7 @@
 		overflow-y: auto;
 		overscroll-behavior: contain;
 		/* viewport-fit=cover: the last rows stay above the home indicator. */
-		padding: 0 var(--space-4) calc(var(--space-5) + env(safe-area-inset-bottom, 0px));
+		padding: 0 1.25rem calc(var(--space-5) + env(safe-area-inset-bottom, 0px));
 		touch-action: pan-y;
 	}
 	@keyframes sheet-in {

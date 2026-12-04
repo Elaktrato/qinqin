@@ -58,6 +58,7 @@ export const WANTED = {
 	display: 'type',
 	draw: 'signature',
 	edit: 'pencil',
+	empty: 'inbox',
 	'expand-down': 'chevron-down',
 	'expand-up': 'chevron-up',
 	external: 'external-link',
@@ -75,6 +76,8 @@ export const WANTED = {
 	milestone: 'award',
 	minus: 'minus',
 	more: 'ellipsis',
+	'not-found': 'search-x',
+	offline: 'wifi-off',
 	palette: 'palette',
 	parts: 'layout-panel-left',
 	pause: 'pause',
@@ -89,8 +92,11 @@ export const WANTED = {
 	sound: 'volume-2',
 	stats: 'chart-no-axes-column',
 	study: 'square-stack',
+	'switched-off': 'toggle-left',
+	undo: 'undo-2',
 	user: 'circle-user',
-	words: 'case-sensitive'
+	words: 'case-sensitive',
+	workspace: 'languages'
 };
 
 function main() {

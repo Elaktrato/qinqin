@@ -1,10 +1,38 @@
 <script lang="ts">
-	// The component gallery (#98): every base component in its variants and
-	// states, for the gallery test and the screenshots. It lives in testing/
-	// and no route imports it, so it never ships (notShipped.test.ts).
-	// Floating layers render open by prop inside a transformed frame, which
-	// becomes the containing block of their fixed position.
+	// The component gallery (#98; the v0.11.0 library, #355): every library part in its variants and states, for
+	// the gallery test and the screenshots (each <section data-gallery> is one screenshot, in qinqin Day and Night).
+	// It lives in testing/ and no route imports it, so it never ships (notShipped.test.ts). Floating layers render
+	// open by prop inside a transformed frame, which becomes the containing block of their fixed position.
+	import ActionPair from '../ActionPair.svelte';
 	import Button from '../Button.svelte';
+	import ChatThread from '../ChatThread.svelte';
+	import CheckGrid from '../CheckGrid.svelte';
+	import ConfirmSheet from '../ConfirmSheet.svelte';
+	import Donut from '../Donut.svelte';
+	import Face from '../Face.svelte';
+	import FaceStack from '../FaceStack.svelte';
+	import GradeRow from '../GradeRow.svelte';
+	import IconTile from '../IconTile.svelte';
+	import InlineChoice from '../InlineChoice.svelte';
+	import MasteryRing from '../MasteryRing.svelte';
+	import Notice from '../Notice.svelte';
+	import ProgressLine from '../ProgressLine.svelte';
+	import RadioList from '../RadioList.svelte';
+	import Row from '../Row.svelte';
+	import SearchField from '../SearchField.svelte';
+	import SectionHeading from '../SectionHeading.svelte';
+	import Skeleton from '../Skeleton.svelte';
+	import SliderRow from '../SliderRow.svelte';
+	import StageBar from '../StageBar.svelte';
+	import StageKey from '../StageKey.svelte';
+	import StageMark from '../StageMark.svelte';
+	import StateNote from '../StateNote.svelte';
+	import Stepper from '../Stepper.svelte';
+	import SwitchRow from '../SwitchRow.svelte';
+	import TagList from '../TagList.svelte';
+	import UndoStrip from '../UndoStrip.svelte';
+	import type { ReauthOffer } from '../reauth';
+	import type { Stage } from '$lib/stages/stages';
 	import Chip from '../Chip.svelte';
 	import Tag from '../Tag.svelte';
 	import Dialog from '../Dialog.svelte';
@@ -25,7 +53,6 @@
 	import Tooltip from '../Tooltip.svelte';
 	import { LUCIDE_NAMES, type IconName } from '../icons/lucide';
 	import PitchLines from '$lib/speaking/PitchLines.svelte';
-	import { STAGE_INFO } from '$lib/stages/stages';
 
 	const icons = Object.keys(LUCIDE_NAMES) as IconName[];
 	// Speaking (#213): a model saying a 2nd then a 4th tone, and a take whose 4th tone falls too little, with a gap
@@ -45,36 +72,72 @@
 		{ value: 'grade', label: 'Grade' },
 		{ value: 'frequency', label: 'Frequency' }
 	];
+	let newPerDay = $state(15);
+	let retention = $state(90);
+	let toneColours = $state(true);
+	let sandhi = $state(false);
+	let role = $state('member');
+	let order = $state('mixed');
+	let kinds = $state(['word', 'meaning', 'tones']);
+	let query = $state('');
+	let password = $state('correct-horse-7!');
+	const marks: [string, Stage][] = [
+		['学', 'mastered'],
+		['习', 'mature'],
+		['故', 'young'],
+		['乡', 'learning'],
+		['你', 'new'],
+		['龍', 'none']
+	];
+	const grades = [
+		{ id: 1, tone: 'again' as const, label: 'Again', detail: '<1m' },
+		{ id: 2, tone: 'hard' as const, label: 'Hard', detail: '6m' },
+		{ id: 3, tone: 'good' as const, label: 'Good', detail: '3d' },
+		{ id: 4, tone: 'easy' as const, label: 'Easy', detail: '8d' }
+	];
+	const offerAll: ReauthOffer = {
+		password: true,
+		code: 'code',
+		passkey: true,
+		providers: [
+			{ slug: 'google', name: 'Google' },
+			{ slug: 'x', name: 'X' }
+		],
+		available: true
+	};
+	const offerPassword: ReauthOffer = { password: true, code: 'none', passkey: false, providers: [], available: true };
+	const offerProvider: ReauthOffer = { password: false, code: 'recovery', passkey: false, providers: [{ slug: 'google', name: 'Google' }], available: true };
+	const offerNone: ReauthOffer = { password: false, code: 'none', passkey: false, providers: [], available: false };
+	const noop = () => {};
+	const noPasskey = async () => null;
 </script>
 
 <div class="gallery">
-	<section data-gallery="Icon">
-		<h2>Icons</h2>
-		<div class="row icons">
-			{#each icons as name (name)}<span class="icon-cell"><Icon {name} size="l" /><small>{name}</small></span>{/each}
-		</div>
-	</section>
-
-	<section data-gallery="Button">
-		<h2>Buttons</h2>
-		<div class="row">
-			<Button variant="primary">Show answer</Button>
-			<Button>Edit</Button>
-			<Button variant="plain">Skip</Button>
-			<Button variant="filled">Sign in</Button>
-			<Button tone="danger">Delete deck</Button>
-			<Button variant="plain" tone="danger">Remove</Button>
-			<Button icon="add">Add to deck</Button>
-			<Button disabled>Disabled</Button>
-			<Button busy variant="primary">Saving</Button>
+	<section data-gallery="Button ActionPair">
+		<SectionHeading text="Buttons" />
+		<div class="phone">
+			<Button variant="primary" wide>Show answer</Button>
+			<Button wide>Find a shared deck</Button>
+			<div class="row">
+				<Button variant="plain">Bring cards from Anki</Button>
+				<Button icon="add">Add to deck</Button>
+				<Button variant="filled">Sign in</Button>
+			</div>
+			<div class="row">
+				<Button disabled>Disabled</Button>
+				<Button busy variant="primary">Saving</Button>
+				<Button tone="danger">Delete deck</Button>
+			</div>
+			<ActionPair quiet={{ label: 'Leave group', onclick: noop }} danger={{ label: 'Delete group', onclick: noop }} />
 		</div>
 	</section>
 
 	<section data-gallery="IconButton">
-		<h2>Icon buttons and a tooltip</h2>
+		<SectionHeading text="Icon buttons and a tooltip" />
 		<div class="row tall">
 			<IconButton label="Search" icon="search" />
-			<IconButton label="Play pronunciation" icon="sound" />
+			<IconButton label="Play pronunciation" icon="sound" tone="accent" />
+			<IconButton label="Send" icon="arrow-up" tone="filled" />
 			<IconButton label="Bookmark" icon="bookmark" pressed />
 			<IconButton label="Delete" icon="delete" disabled />
 			<Tooltip text="Home" open>
@@ -83,36 +146,324 @@
 		</div>
 	</section>
 
-	<section data-gallery="Field">
-		<h2>Fields</h2>
-		<div class="grid">
-			<Field label="Search" type="search" hideLabel placeholder="Search words, readings, meanings" />
-			<Field label="Type the word" bind:value={word} hint="Pinyin with tone numbers works too" />
-			<Field label="Email" value="mei@" error="Not an email address" />
-			<Field label="Note" multiline value="A note about this word." />
+	<section data-gallery="SectionHeading Section Panel">
+		<SectionHeading text="Section headings and sections" />
+		<div class="phone">
+			<SectionHeading text="In “Study all”" level={3} />
+			<SectionHeading text="HSK 1–3 · 412 of 900" level={3}>
+				{#snippet actions()}<Button variant="plain">Change</Button>{/snippet}
+			</SectionHeading>
+			<Section title="Meanings" level={3}>
+				<p>to study; to learn</p>
+			</Section>
+			<Section title="Characters" level={3}>
+				{#snippet actions()}<IconButton label="Edit characters" icon="edit" size="s" />{/snippet}
+				<p>学 习</p>
+			</Section>
+			<Panel raised><p>A raised inset: the one box that needs a reason.</p></Panel>
 		</div>
 	</section>
 
-	<section data-gallery="Select">
-		<h2>Selects</h2>
-		<div class="grid">
+	<section data-gallery="Row">
+		<SectionHeading text="Rows" />
+		<div class="phone">
+			<Row label="What you already know" value="HSK 1" href="#known" />
+			<Row label="Scheduling and leeches" sub="Fitted two weeks ago" value="Adjusted" href="#scheduling" />
+			<Row label="Make them choose a new password" sub="At their next sign-in" onclick={noop} />
+			<Row label="Delete account and data" onclick={noop} danger />
+			<Row label="Flashcards and drills" value="46 due" tone="good" />
+			<Row label="Journal corrections" value="Saved, sent later" />
+			<Row label="学习" lang="zh-Hans" sub="xuéxí · to study" href="#entry">
+				{#snippet trail()}<MasteryRing value={74} size="s" />{/snippet}
+			</Row>
+			<Row label="Mei" sub="Studied 20 minutes today" href="#mei">
+				{#snippet lead()}<Face name="Mei" />{/snippet}
+			</Row>
+			<Row label="Disabled link" href="#off" disabled />
+		</div>
+	</section>
+
+	<section data-gallery="SwitchRow RadioList CheckGrid InlineChoice Stepper SliderRow">
+		<SectionHeading text="Controls in rows" />
+		<div class="phone">
+			<Stepper
+				label="New words a day"
+				sub="About 46 reviews a day after a month"
+				bind:value={newPerDay}
+				min={0}
+				max={50}
+				step={5}
+				lessLabel="Fewer"
+				moreLabel="More"
+			/>
+			<Stepper label="At the lower end" value={0} min={0} max={10} lessLabel="Fewer" moreLabel="More" />
+			<SliderRow label="How much to remember" bind:value={retention} min={80} max={97} format={(n) => `${n}%`} note="Fewer reviews, a little more forgetting" />
+			<InlineChoice
+				label="New cards come"
+				bind:value={order}
+				options={[
+					{ value: 'mixed', label: 'Mixed' },
+					{ value: 'after', label: 'After reviews' },
+					{ value: 'before', label: 'Before' }
+				]}
+			/>
+			<SwitchRow label="Colour the tones" sub="Pinyin and characters in four tone colours" bind:checked={toneColours} />
+			<SwitchRow label="Show tone changes" sub="Mark where 不, 一 and 3-3 pairs change tone" bind:checked={sandhi} />
+			<SwitchRow label="Switched off by the server" checked={false} disabled />
+			<SectionHeading text="Server role" level={3} />
+			<RadioList
+				label="Server role"
+				bind:value={role}
+				options={[
+					{ value: 'member', label: 'Member', sub: 'Studies, reads and joins groups' },
+					{ value: 'admin', label: 'Administrator', sub: 'Runs this server' },
+					{ value: 'guest', label: 'Guest', sub: 'Not on this server', disabled: true }
+				]}
+			/>
+			<SectionHeading text="In “Study all”" level={3} />
+			<CheckGrid
+				label="In “Study all”"
+				bind:values={kinds}
+				options={[
+					{ value: 'word', label: 'Word' },
+					{ value: 'meaning', label: 'Meaning → word' },
+					{ value: 'write', label: 'Write it' },
+					{ value: 'tones', label: 'Tones' },
+					{ value: 'listen', label: 'Listen' },
+					{ value: 'grammar', label: 'Grammar', disabled: true }
+				]}
+			/>
+		</div>
+	</section>
+
+	<section data-gallery="Tabs">
+		<SectionHeading text="Underline tabs" />
+		<div class="phone">
+			<Tabs label="Progress views" tabs={[{ id: 'overview', label: 'Overview' }, { id: 'characters', label: 'Characters' }, { id: 'forecast', label: 'Forecast' }, { id: 'goals', label: 'Goals' }]} selected="characters" fill />
+			<Tabs label="Stats views" {tabs} selected="overview">
+				{#snippet panel(id)}<p>Panel: {id}</p>{/snippet}
+			</Tabs>
+			<Tabs label="Stats pages" tabs={tabs.map((t) => ({ ...t, href: `#${t.id}` }))} selected="week" />
+		</div>
+	</section>
+
+	<section data-gallery="Field SearchField Select">
+		<SectionHeading text="Fields, search and selects" />
+		<div class="phone">
+			<SearchField label="Search in this deck" placeholder="Search in this deck" bind:value={query} />
+			<Field label="User name or email" value="elak" autocomplete="username" />
+			<Field label="Password" type="password" bind:value={password}>
+				{#snippet end()}<IconButton label="Show the password" icon="display" size="s" />{/snippet}
+			</Field>
+			<Field label="Type the word" bind:value={word} hint="Pinyin with tone numbers works too" />
+			<Field label="Email" value="mei@" error="Not an email address" />
+			<Field label="Note" multiline value="A note about this word." />
 			<Select label="Group by" bind:value={grouping} options={groupings} />
-			<Select label="Stage" value="all" options={[{ value: 'all', label: 'All' }]} hint="One choice at a time" />
 			<Select label="Sort" value="a" options={[{ value: 'a', label: 'A' }]} error="Choose a sort order" />
 			<Select label="Disabled" value="a" options={[{ value: 'a', label: 'A' }]} disabled />
 		</div>
 	</section>
 
-	<section data-gallery="Tabs">
-		<h2>Tabs</h2>
-		<Tabs label="Stats views" {tabs} selected="overview">
-			{#snippet panel(id)}<p>Panel: {id}</p>{/snippet}
-		</Tabs>
-		<Tabs label="Stats pages" tabs={tabs.map((t) => ({ ...t, href: `#${t.id}` }))} selected="week" />
+	<section data-gallery="Tag TagList Chip">
+		<SectionHeading text="Tags" />
+		<div class="phone">
+			<TagList tags={[{ kind: 'own', label: 'Travel' }, { kind: 'wordKind', label: 'noun' }, { kind: 'level', label: '≈ HSK 3' }]} label="Tags" />
+			<TagList
+				tags={[
+					{ kind: 'own', label: 'Book: 故乡', lang: 'zh-Hans' },
+					{ kind: 'level', label: 'HSK 2' },
+					{ kind: 'frequency', label: 'Top 500' },
+					{ kind: 'wordKind', label: 'verb' }
+				]}
+				label="Tags, collapsed"
+			/>
+			<div class="row">
+				<Tag>new</Tag>
+				<Tag tone="accent">Travel</Tag>
+				<Chip>HSK 1 (old chip)</Chip>
+			</div>
+		</div>
 	</section>
 
-	<section data-gallery="Menu">
-		<h2>Menus</h2>
+	<section data-gallery="StageMark StageKey MasteryRing StageBar Donut Tokens">
+		<SectionHeading text="Stages: marks, rings, bars and the donut" />
+		<div class="phone">
+			<StageKey label="Stages" stages={['none', 'new', 'learning', 'young', 'mature', 'mastered']} />
+			<div class="row">
+				{#each marks as [glyph, stage] (glyph)}<StageMark {glyph} {stage} lang="zh-Hans" href="#c-{glyph}" />{/each}
+			</div>
+			<div class="row">
+				<MasteryRing value={74} href="#stats" />
+				<MasteryRing value={92} />
+				<MasteryRing value={12} />
+				<MasteryRing value={0} />
+				<MasteryRing value={55} size="s" />
+				<MasteryRing value={88} size="s" />
+			</div>
+			<StageBar label="HSK 1" counts={{ new: 40, learning: 60, young: 90, mature: 150, mastered: 60, none: 100 }} height={4} />
+			<StageBar label="HSK 2" counts={{ learning: 10, young: 5 }} total={300} />
+			<StageBar label="HSK 3" counts={{}} />
+			<div class="row">
+				<Donut
+					label="Characters: 412 of 900 in HSK 1–3 at Mature or better"
+					value="412"
+					caption="of 900"
+					total={900}
+					segments={[
+						{ label: 'Mastered', value: 180, tone: 'mastered' },
+						{ label: 'Mature', value: 232, tone: 'mature' },
+						{ label: 'Young', value: 120, tone: 'young' },
+						{ label: 'Learning', value: 80, tone: 'learning' },
+						{ label: 'New', value: 40, tone: 'new' }
+					]}
+					href="#map"
+				/>
+				<Donut
+					label="Time this week by area"
+					value="3 h"
+					caption="52 min"
+					segments={[
+						{ label: 'Cards', value: 120, tone: 'chart-1' },
+						{ label: 'Reading', value: 70, tone: 'chart-2' },
+						{ label: 'Journal', value: 30, tone: 'chart-3' },
+						{ label: 'Drills', value: 12, tone: 'chart-4' }
+					]}
+				/>
+			</div>
+			<ul class="row swatches" aria-label="Chart series">
+				{#each [1, 2, 3, 4] as n (n)}
+					<li><span class="swatch chart-{n}" aria-hidden="true"></span>Series {n}</li>
+				{/each}
+			</ul>
+		</div>
+	</section>
+
+	<section data-gallery="GradeRow">
+		<SectionHeading text="Grade row" />
+		<div class="phone">
+			<GradeRow label="Grade this card" items={grades} suggested={3} onpick={noop} />
+			<GradeRow label="Grade this card again" items={grades.map((g) => ({ ...g, note: 'your grade' }))} suggested={3} chosen={1} onpick={noop} />
+			<GradeRow label="Grading" items={grades} busy onpick={noop} />
+		</div>
+	</section>
+
+	<section data-gallery="Face FaceStack">
+		<SectionHeading text="Faces" />
+		<div class="row">
+			<Face name="Mei" size="xs" />
+			<Face name="Jonas" size="s" />
+			<Face name="Lina" />
+			<Face name="Kenji" size="l" />
+			<Face name="Ana" size="xl" />
+			<Face name="Émile" size="xxl" alt="Émile" />
+			{#each [0, 1, 2, 3] as tint (tint)}<Face name="T" {tint} />{/each}
+			<FaceStack label="Mei, Jonas, Lina and 3 others" people={[{ name: 'Mei' }, { name: 'Jonas' }, { name: 'Lina' }, { name: 'Kenji' }, { name: 'Ana' }, { name: 'Bo' }]} />
+		</div>
+	</section>
+
+	<section data-gallery="IconTile">
+		<SectionHeading text="Icon grid tiles" />
+		<div class="tiles">
+			<IconTile label="Cards" icon="study" href="#cards" badge="48" badgeLabel="48 due" />
+			<IconTile label="Grammar" icon="grammar" href="#grammar" />
+			<IconTile label="Reader" icon="reader" href="#reader" badge="2" badgeLabel="2 new" />
+			<IconTile label="Journal" icon="journal" href="#journal" />
+			<IconTile label="Progress" icon="stats" href="#progress" />
+			<IconTile label="Settings" icon="settings" href="#settings" />
+		</div>
+	</section>
+
+	<section data-gallery="ChatThread">
+		<SectionHeading text="Chat thread" />
+		<div class="phone">
+			<ChatThread
+				label="Your questions about this sentence"
+				messages={[
+					{ id: 1, who: 'Tutor', mine: false, text: 'With two actions in a row, 了 goes after the second one: 去超市买了.' },
+					{ id: 2, who: 'You', mine: true, text: 'But can I ever say 我去了超市? Is that wrong on its own?' },
+					{ id: 3, who: 'Tutor', mine: false, text: 'On its own it’s fine: 我去了超市 means “I went to the supermarket.”' }
+				]}
+			/>
+		</div>
+	</section>
+
+	<section data-gallery="ProgressLine">
+		<SectionHeading text="Progress lines" />
+		<div class="phone">
+			<ProgressLine label="Session progress" value={7} max={20} text="7/20" showText />
+			<ProgressLine label="Lesson steps" value={2} max={4} steps text="2 of 4" showText />
+			<ProgressLine label="Setup" value={2} max={4} steps dots text="Step 2 of 4" />
+		</div>
+	</section>
+
+	<section data-gallery="StateNote Skeleton Notice UndoStrip Banner">
+		<SectionHeading text="States, notices and banners" />
+		<div class="phone">
+			<StateNote kind="empty" title="No cards yet" text="Start with a deck made for your level, or add words while you read." action={{ label: 'Add the HSK 1 deck', href: '#hsk1' }} />
+			<StateNote kind="empty" layout="inline" title="Nothing to study right now" text="You’re done for today. 12 cards come back in 3 hours." action={{ label: 'Practise anyway', onclick: noop }} />
+			<StateNote kind="error" layout="inline" action={{ label: 'Try again', onclick: noop }} />
+			<StateNote kind="off" layout="inline" title="Journal is switched off" action={{ label: 'Open Settings', href: '#features' }} />
+			<StateNote kind="no-workspace" layout="inline" action={{ label: 'Choose', onclick: noop }} />
+			<StateNote kind="not-found" layout="inline" action={{ label: 'Back to search', href: '#search' }} />
+			<Skeleton />
+			<Skeleton shape="text" count={4} />
+			<Skeleton shape="grid" count={3} />
+			<Notice title="You’re offline" text="Cards, the dictionary and downloaded books still work. 23 reviews will sync when you’re back." />
+			<UndoStrip message="Card suspended" onaction={noop} floating={false} duration={0} />
+			<Banner heading="New version" actionLabel="Reload" onaction={noop} dismissLabel="Dismiss" ondismiss={noop}><p>qinqin 0.11.1 is ready.</p></Banner>
+			<Banner tone="important" heading="Maintenance"><p>Read-only until 22:30. Your reviews wait on this phone.</p></Banner>
+		</div>
+	</section>
+
+	<section data-gallery="Sheet">
+		<SectionHeading text="Bottom sheet" />
+		<div class="frame">
+			<Sheet open label="Start a group" title="Start a group">
+				<Field label="Name" value="Book club" />
+				<Button variant="primary" wide>Start the group</Button>
+			</Sheet>
+		</div>
+	</section>
+
+	<section data-gallery="ConfirmSheet">
+		<SectionHeading text="Confirm sheets" />
+		<div class="frames">
+			<div class="frame">
+				<ConfirmSheet open title="Delete this note?" text="It’s gone from every device." confirmLabel="Delete" onconfirm={noop} />
+			</div>
+			<div class="frame">
+				<ConfirmSheet
+					open
+					title="Make Jonas choose a new password?"
+					text="He’s signed out on every device now."
+					confirmLabel="Confirm"
+					offer={offerAll}
+					note="It’s noted in the activity log."
+					onconfirm={noop}
+					confirmPasskey={noPasskey}
+				/>
+			</div>
+			<div class="frame">
+				<ConfirmSheet open title="Unlink Google?" confirmLabel="Unlink" offer={offerPassword} error="That password is not right." onconfirm={noop} />
+			</div>
+			<div class="frame">
+				<ConfirmSheet
+					open
+					title="Remove this passkey?"
+					confirmLabel="Remove"
+					offer={offerProvider}
+					providerConfirmed={{ name: 'Google', confirmation: 'c' }}
+					onconfirm={noop}
+				/>
+			</div>
+			<div class="frame">
+				<ConfirmSheet open title="Reset two-step sign-in?" confirmLabel="Reset" offer={offerNone} onconfirm={noop} />
+			</div>
+		</div>
+	</section>
+
+	<section data-gallery="Dialog Drawer Menu">
+		<SectionHeading text="Dialog, drawer and menus" />
 		<div class="row menus">
 			<Menu label="Workspace" text="Chinese" menuLabel="Workspaces" align="start" open>
 				<MenuItem checked={true}>Chinese</MenuItem>
@@ -123,121 +474,46 @@
 			<Menu label="More actions" icon="more">
 				<MenuItem icon="edit">Rename</MenuItem>
 			</Menu>
-			<!-- Custom triggers (#99): the frame's flag and avatar. -->
 			<Menu label="Workspace: Chinese">
 				{#snippet trigger()}<Flag code="zh" size={20} decorative />{/snippet}
 				<MenuItem checked={true}>Chinese</MenuItem>
 			</Menu>
-			<Menu label="Account menu">
-				{#snippet trigger()}<span class="avatar" aria-hidden="true">U</span>{/snippet}
-				<MenuItem keepOpen icon="palette">Theme</MenuItem>
-			</Menu>
+		</div>
+		<div class="frames">
+			<div class="frame">
+				<Dialog open title="Delete this deck?" description="Its cards and their history are removed. This cannot be undone.">
+					{#snippet actions()}
+						<Button>Keep</Button>
+						<Button tone="danger">Delete</Button>
+					{/snippet}
+				</Dialog>
+			</div>
+			<div class="frame">
+				<Drawer open label="Menu">
+					<a href="#home">Home</a>
+					<a href="#decks">Decks</a>
+				</Drawer>
+			</div>
 		</div>
 	</section>
 
-	<section data-gallery="Chip">
-		<h2>Chips</h2>
-		<div class="row">
-			<Chip>HSK 1</Chip>
-			<Chip tone="accent">Top 500</Chip>
-			<Chip tone="good">In 2 decks</Chip>
+	<section data-gallery="Stat PitchLines">
+		<SectionHeading text="Numbers and pitch lines" />
+		<div class="row stats">
+			<Stat value="12" label="Day streak" change={{ text: 'Same as last week', direction: 'same' }} />
+			<Stat value="1,204" label="Words known" change={{ text: '+38 since last week', direction: 'up' }} />
+			<Stat value="87%" label="Recall, last 30 days" change={{ text: '−2 points', direction: 'down' }} />
 		</div>
-	</section>
-
-	<section data-gallery="Tag">
-		<h2>Tags</h2>
-		<div class="row">
-			<Tag>new</Tag>
-			<Tag>Again, look 2 of 3</Tag>
-			<Tag>General</Tag>
-			<Tag tone="accent">≈ HSK 2</Tag>
-		</div>
-	</section>
-
-	<section data-gallery="Banner">
-		<h2>Banners</h2>
-		<Banner heading="New course" dismissLabel="Dismiss" ondismiss={() => {}}><p>HSK 3 starts in January.</p></Banner>
-		<Banner tone="important" heading="Maintenance on Sunday"><p>The server is down from 8 to 9 am.</p></Banner>
-	</section>
-
-	<section data-gallery="PitchLines">
-		<h2>Pitch lines</h2>
 		<div class="grid">
 			<PitchLines model={pitchModel} learner={pitchTake} marks={[0.3]} label="Your pitch beside the model's: the second syllable falls less" />
 			<PitchLines learner={pitchTake} label="Your pitch" />
 		</div>
 	</section>
 
-	<section data-gallery="Tokens">
-		<h2>Stage scale and chart series</h2>
-		<!-- The colour tokens #354 adds (docs/contracts/themes/README.md, Derived tokens): the study stages of
-		     lib/stages with their names, and the four chart series. -->
-		<ul class="row swatches" aria-label="Stages">
-			{#each STAGE_INFO as item (item.stage)}
-				<li><span class="swatch st-{item.stage}" aria-hidden="true"></span>{item.label}</li>
-			{/each}
-		</ul>
-		<ul class="row swatches" aria-label="Chart series">
-			{#each [1, 2, 3, 4] as n (n)}
-				<li><span class="swatch chart-{n}" aria-hidden="true"></span>Series {n}</li>
-			{/each}
-		</ul>
-	</section>
-
-	<section data-gallery="Stat">
-		<h2>Numbers</h2>
-		<div class="row stats">
-			<Stat value="12" label="Day streak" change={{ text: 'Same as last week', direction: 'same' }} />
-			<Stat value="1,204" label="Words known" change={{ text: '+38 since last week', direction: 'up' }} />
-			<Stat value="87%" label="Recall, last 30 days" change={{ text: '−2 points', direction: 'down' }} />
-			<Stat value="9 h" label="Studied this month" />
-		</div>
-	</section>
-
-	<section data-gallery="Section Panel">
-		<h2>Sections and a panel</h2>
-		<Panel>
-			<Section title="Meanings" level={3}>
-				<p>to study; to learn</p>
-			</Section>
-			<Section title="Characters" level={3}>
-				{#snippet actions()}<IconButton label="Edit characters" icon="edit" size="s" />{/snippet}
-				<p>学 习</p>
-			</Section>
-		</Panel>
-		<Panel raised><p>A raised inset.</p></Panel>
-	</section>
-
-	<section data-gallery="Dialog">
-		<h2>Dialog</h2>
-		<div class="frame">
-			<Dialog open title="Delete this deck?" description="Its cards and their history are removed. This cannot be undone.">
-				{#snippet actions()}
-					<Button>Keep</Button>
-					<Button tone="danger">Delete</Button>
-				{/snippet}
-			</Dialog>
-		</div>
-	</section>
-
-	<section data-gallery="Drawer">
-		<h2>Drawer</h2>
-		<div class="frame">
-			<Drawer open label="Menu">
-				<a href="#home">Home</a>
-				<a href="#decks">Decks</a>
-			</Drawer>
-		</div>
-	</section>
-
-	<section data-gallery="Sheet">
-		<h2>Sheet</h2>
-		<div class="frame">
-			<Sheet open label="学习">
-				<p class="term">学习 <Chip>HSK 1</Chip></p>
-				<p>xuéxí — to study; to learn</p>
-				<div class="row"><Button variant="primary" icon="add">Add to deck</Button><Button>I know this</Button></div>
-			</Sheet>
+	<section data-gallery="Icon">
+		<SectionHeading text="Icons" />
+		<div class="row icons">
+			{#each icons as name (name)}<span class="icon-cell"><Icon {name} size="l" /><small>{name}</small></span>{/each}
 		</div>
 	</section>
 </div>
@@ -251,11 +527,17 @@
 		color: var(--text);
 		font-family: var(--font-ui);
 	}
-	h2 {
-		margin: 0 0 var(--space-3);
-		font-size: var(--font-size-label);
-		font-weight: var(--weight-medium);
-		color: var(--readable-muted);
+	section {
+		display: grid;
+		gap: var(--space-3);
+		padding: var(--space-2) 0 var(--space-4);
+		background: var(--panel);
+	}
+	/* A phone-wide column (390px boards), so a section's screenshot reads like the boards. */
+	.phone {
+		display: grid;
+		gap: var(--space-2);
+		max-width: 24.375rem;
 	}
 	.row {
 		display: flex;
@@ -270,14 +552,11 @@
 		min-height: 13rem;
 		align-items: flex-start;
 	}
-	.avatar {
-		display: inline-grid;
-		place-items: center;
-		width: 1.75rem;
-		height: 1.75rem;
-		border-radius: 50%;
-		background: var(--raised);
-		font-weight: var(--weight-strong);
+	.tiles {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		row-gap: var(--space-4);
+		max-width: 24.375rem;
 	}
 	.icons {
 		gap: var(--space-2);
@@ -300,9 +579,15 @@
 	.stats {
 		gap: var(--space-6);
 	}
+	.frames {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(22rem, 1fr));
+		gap: var(--space-4);
+	}
 	.frame {
 		position: relative;
-		height: 22rem;
+		height: 30rem;
+		max-width: 24.375rem;
 		overflow: hidden;
 		border: 1px dashed var(--hair);
 		border-radius: var(--radius);
@@ -310,9 +595,6 @@
 	}
 	.frame :global(dialog) {
 		position: absolute;
-	}
-	.term {
-		font-size: var(--font-size-xl);
 	}
 	.swatches {
 		list-style: none;
@@ -328,25 +610,6 @@
 		width: 2.5rem;
 		height: 0.75rem;
 		border-radius: 3px;
-	}
-	.st-none {
-		box-sizing: border-box;
-		border: 1px solid var(--stage-none);
-	}
-	.st-new {
-		background: var(--stage-new);
-	}
-	.st-learning {
-		background: var(--stage-learning);
-	}
-	.st-young {
-		background: var(--stage-young);
-	}
-	.st-mature {
-		background: var(--stage-mature);
-	}
-	.st-mastered {
-		background: var(--stage-mastered);
 	}
 	.chart-1 {
 		background: var(--chart-1);

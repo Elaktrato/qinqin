@@ -3,44 +3,12 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { testContext } from '$lib/testing/context';
 import Avatar from './Avatar.svelte';
 
-const initial = (name: string) => {
-	const { container } = render(Avatar, { name });
-	return container.querySelector('.avatar')?.textContent;
-};
-
 afterEach(() => {
 	cleanup();
 	vi.unstubAllGlobals();
 });
 
-describe('Avatar', () => {
-	it('is the first letter, upper-cased; ? for an empty name', () => {
-		expect(initial('mei')).toBe('M');
-		expect(initial('  li')).toBe('L');
-		expect(initial('')).toBe('?');
-		expect(initial('学习')).toBe('学');
-	});
-
-	it('takes a whole grapheme: combining marks, flags, ZWJ emoji', () => {
-		expect(initial('émile')).toBe('É');
-		expect(initial('\u{1F1EF}\u{1F1F5}tokyo')).toBe('\u{1F1EF}\u{1F1F5}');
-		expect(initial('\u{1F469}‍\u{1F4BB}dev')).toBe('\u{1F469}‍\u{1F4BB}');
-		expect(initial('\u{1F44B}\u{1F3FD}hi')).toBe('\u{1F44B}\u{1F3FD}');
-	});
-
-	it('keeps a letter whose upper case is longer (ß stays ß, not SS)', () => {
-		expect(initial('ßtraße')).toBe('ß');
-		expect(initial('ǉubica')).toBe('Ǉ');
-	});
-
-	it('falls back to code points without Intl.Segmenter', () => {
-		vi.stubGlobal('Intl', { ...Intl, Segmenter: undefined });
-		expect(initial('mei')).toBe('M');
-		expect(initial('ßa')).toBe('ß');
-	});
-});
-
-describe('Avatar with a picture', () => {
+describe('Avatar: a face with the profile picture', () => {
 	const url = '/api/avatars/1/0123456789abcdef0123456789abcdef';
 	let made = 0;
 	const stub = (answer: () => Response) => {
@@ -93,7 +61,7 @@ describe('Avatar with a picture', () => {
 
 	it('names the person when it stands alone (alt)', async () => {
 		stub(() => new Response('jpg', { status: 200 }));
-		const { container } = render(Avatar, { props: { name: 'mei', src: url, size: 'xl', alt: 'Your profile picture' }, context: testContext().context });
+		const { container } = render(Avatar, { props: { name: 'mei', src: url, size: 'xxl', alt: 'Your profile picture' }, context: testContext().context });
 		const box = container.querySelector('.avatar');
 		expect(box?.getAttribute('role')).toBe('img');
 		expect(box?.getAttribute('aria-label')).toBe('Your profile picture');

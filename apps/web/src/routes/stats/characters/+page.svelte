@@ -13,7 +13,7 @@
 	import type { Scheme } from '$lib/api/types';
 	import CellTip from '$lib/stats/map/CellTip.svelte';
 	import CharGrid from '$lib/stats/map/CharGrid.svelte';
-	import StageBar from '$lib/stats/map/StageBar.svelte';
+	import MapStageBar from '$lib/stats/map/MapStageBar.svelte';
 	import {
 		cellStates,
 		filterCells,
@@ -616,7 +616,7 @@
 				<strong>{learnedSummary(totals.learned, totals.total)}</strong>
 				<span class="hint small">{t('widgets.characters.learnedRule', { threshold: MASTERY_THRESHOLD })}</span>
 			</p>
-			<StageBar byStage={totals.byStage} size="large" />
+			<MapStageBar byStage={totals.byStage} size="large" />
 			<ul class="stage-legend" aria-label={t('stats.map.legend')}>
 				{#each STAGE_INFO as item (item.stage)}
 					<li>
@@ -805,7 +805,7 @@
 							{#if filtering}
 								<span class="shown" aria-hidden="true">{t('stats.map.shown', { shown: formatCount(view.shown.length) })}</span>
 							{/if}
-							<StageBar byStage={view.stats.byStage} decorative />
+							<MapStageBar byStage={view.stats.byStage} decorative />
 						</button>
 					</h3>
 					<div id="cells-{view.id}">
