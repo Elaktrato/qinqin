@@ -2320,6 +2320,7 @@
     },
     "defaultAccent": "cyan"
    },
+   "accent": null,
    "expect": {
     "accentKey": "cyan",
     "accent": "#0ce6f2",
@@ -2525,6 +2526,7 @@
     },
     "defaultAccent": "grey"
    },
+   "accent": null,
    "expect": {
     "accentKey": "grey",
     "accent": "#bbbbbb",

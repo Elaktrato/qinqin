@@ -6754,7 +6754,7 @@
 	"study.setup.title": "Lernen",
 	"study.setup.unit.characters": "{count, plural, one {Zeichen} other {Zeichen}}",
 	"study.setup.unit.words": "{count, plural, one {Wort} other {Wörter}}",
-	"study.stage.learning": "Lernen",
+	"study.stage.learning": "In Lernphase",
 	"study.stage.mastered": "Beherrscht",
 	"study.stage.mature": "Gefestigt",
 	"study.stage.new": "Neu",

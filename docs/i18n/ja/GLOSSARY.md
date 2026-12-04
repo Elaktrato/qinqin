@@ -152,7 +152,7 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font/licence names stay as they are. Pu
 | English | Japanese | Note |
 |---|---|---|
 | General (the default deck) | 一般 | in running text 「一般」 |
-| Mastered (the fifth study stage, #354) | 習得 | after 定着 (Mature); the stage key needs two different words. The deck "mastered" count keeps 定着 |
+| Mastered (the fifth study stage, #354) | 習熟 | after 定着 (Mature); 習熟 reads clearly above 定着 (習得 only says "acquired"). The deck "mastered" count keeps 定着 |
 | mastered (deck/word stats) | 定着 | same word as mature; studied = 学習済み, not studied = 未学習 |
 | vacation / On vacation | 休暇 / 休暇中 | goal paused = 目標は一時停止 |
 | review ahead (practice session, #303) | 先取り復習 | the schedule does not change |
