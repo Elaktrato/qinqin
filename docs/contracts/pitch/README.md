@@ -49,7 +49,9 @@ the layout of Kanjium's `accents.txt`, which an administrator can install unchan
   accents column that breaks `accents.json`, no rows at all, more than 1,000,000 rows or more than 64 MiB of text.
 - A row whose reading is not kana (`reading`) or whose downstep is past the reading's last mora (`downstep`) is
   **skipped** and counted; the import result says how many rows were skipped.
-- A term and reading that repeat are merged into the first row (accents appended, exact repeats dropped).
+- A term and reading that repeat are merged into the first row (accents appended, exact repeats dropped). Whenever
+  accents are merged (here and in the entry rule below), untagged accents move before tagged ones, keeping their
+  order, so the canonical form, where a tag carries over, reads back the same.
 
 The import (Go `pitch.Import`) stores each row with its key and canonical accents (`pitch_accents`); re-importing an
 unchanged pack writes nothing (record 0008). The data package `pitch.<packId>` holds the table
