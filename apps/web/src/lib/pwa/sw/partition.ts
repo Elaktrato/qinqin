@@ -14,8 +14,8 @@ export interface SubtleDigest {
 	digest(algorithm: string, data: BufferSource): Promise<ArrayBuffer>;
 }
 
-/** A session key (docs/contracts/auth/session-cookie.json): 64 hex digits. */
-const SESSION_KEY_SHAPE = /^[0-9a-f]{64}$/;
+/** A session key (docs/contracts/auth/session-cookie.json): the token's second half, 32 hex digits. */
+const SESSION_KEY_SHAPE = /^[0-9a-f]{32}$/;
 
 /**
  * requestCredential is what a request is partitioned by: its Authorization header (an access token, or a session not

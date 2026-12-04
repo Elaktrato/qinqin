@@ -3,6 +3,7 @@
 
 import { expect, test } from '../support/fixtures';
 import { login } from '../support/api';
+import { ADMIN } from '../support/build';
 
 test.use({ signedIn: false });
 
@@ -25,14 +26,23 @@ test('signing in sets an HttpOnly cookie the page cannot read; signing out clear
 		values: Object.keys(localStorage).map((k) => localStorage.getItem(k) ?? '')
 	}));
 	expect(seen.cookie).not.toContain('qinqin_session');
-	expect(seen.key).toMatch(/^[0-9a-f]{64}$/);
+	expect(seen.key).toMatch(/^[0-9a-f]{32}$/);
 	expect(seen.legacy).toBeNull();
 	// Nothing the page can read holds the token.
 	for (const v of seen.values) expect(v).not.toContain(cookies[0].value);
 
-	// The token alone is a bearer no more than the key alone is a session.
+	// Neither half is a session alone: the key without the cookie, the cookie as a bearer.
 	const asKey = await fetch(`${baseURL}/api/auth/me`, { headers: { 'x-qinqin-csrf': seen.key! } });
 	expect(asKey.status).toBe(401);
+	const asBearer = await fetch(`${baseURL}/api/auth/me`, { headers: { authorization: `Bearer ${cookies[0].value}` } });
+	expect(asBearer.status).toBe(401);
+	// A page script that signs in without the header still gets no token (Sec-Fetch-Site: same-origin).
+	const scripted = await page.evaluate(async ([u, p]) => {
+		const res = await fetch('/api/auth/login', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ username: u, password: p }) });
+		return Object.keys(await res.json());
+	}, [learner.username, learner.password]);
+	expect(scripted).toContain('session');
+	expect(scripted).not.toContain('token');
 
 	await page.reload();
 	await expect(page.getByRole('navigation', { name: 'Main' })).toBeVisible();
@@ -51,7 +61,7 @@ test('a session kept by an earlier version moves to the cookie without signing i
 	await page.goto('/');
 	await expect(page.getByRole('navigation', { name: 'Main' })).toBeVisible();
 	await expect.poll(() => page.evaluate(() => localStorage.getItem('qinqin.token'))).toBeNull();
-	expect(await page.evaluate(() => localStorage.getItem('qinqin.sessionKey'))).toMatch(/^[0-9a-f]{64}$/);
+	expect(await page.evaluate(() => localStorage.getItem('qinqin.sessionKey'))).toMatch(/^[0-9a-f]{32}$/);
 	expect((await ctx.cookies()).filter((c) => SESSION_COOKIE.test(c.name) && c.httpOnly)).toHaveLength(1);
 	// The token that sat in localStorage works no more.
 	const old = await fetch(`${baseURL}/api/auth/me`, { headers: { authorization: `Bearer ${legacy}` } });
@@ -74,4 +84,18 @@ test('two tabs share the session: signing out in one signs out the other', async
 	await expect(a).toHaveURL(/\/login$/);
 	await expect(b).toHaveURL(/\/login$/);
 	await ctx.close();
+});
+
+test('a password reset link signs in with the cookie', async ({ page, context, admin, learner }) => {
+	const { id } = await learner.api.get<{ id: number }>('/api/auth/me');
+	const link = await admin.post<{ path: string }>(`/api/admin/users/${id}/reset-link`, { currentPassword: ADMIN.password });
+	await page.goto(link.path);
+	const fresh = `Reset-pass-${Date.now()}-x`;
+	await page.getByLabel('New password', { exact: true }).fill(fresh);
+	await page.getByLabel('Repeat the new password').fill(fresh);
+	await page.getByRole('button', { name: 'Set password and sign in' }).click();
+	await expect(page.getByRole('navigation', { name: 'Main' })).toBeVisible();
+	expect((await context.cookies()).filter((c) => SESSION_COOKIE.test(c.name) && c.httpOnly)).toHaveLength(1);
+	expect(await page.evaluate(() => localStorage.getItem('qinqin.sessionKey'))).toMatch(/^[0-9a-f]{32}$/);
+	expect(await page.evaluate(() => localStorage.getItem('qinqin.token'))).toBeNull();
 });

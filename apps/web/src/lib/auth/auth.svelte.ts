@@ -11,7 +11,7 @@ import { cleanupPartitions, ownPartition } from '$lib/pwa/partitions';
 import { clearPackages } from '$lib/packages/store';
 import { clearReceipts } from '$lib/pwa/prepareOffline';
 import { browserPushEnv, forgetThisDevice } from '$lib/pwa/push';
-import { ApiError, SESSION_KEY, TOKEN_KEY, clearToken, getLegacyToken, getToken, setSessionKey, setToken } from '$lib/api/client';
+import { ApiError, SESSION_KEY, TOKEN_KEY, clearToken, getLegacyToken, getToken, setSessionKey } from '$lib/api/client';
 import type { AppDeps } from '$lib/context/deps';
 import type { SessionEndReason } from '$lib/context/session.svelte';
 
@@ -216,14 +216,12 @@ export class Auth {
 	}
 
 	/**
-	 * signInWithToken stores the session the server just issued (login, reset
-	 * link): the session key of a cookie sign-in, or a bearer token (`legacy`),
-	 * and loads its user. A session without a user is no session: when `me`
-	 * fails it is forgotten (a 401 already did) so the page can show the error.
+	 * #signInWithKey stores the session the server just issued (a cookie sign-in: the cookie is set, the page keeps
+	 * the session key, #377) and loads its user. A session without a user is no session: when `me` fails it is
+	 * forgotten (a 401 already did) so the page can show the error.
 	 */
-	async signInWithToken(token: string, legacy = true): Promise<User> {
-		if (legacy) setToken(token);
-		else setSessionKey(token);
+	async #signInWithKey(token: string): Promise<User> {
+		setSessionKey(token);
 		try {
 			const me = await this.loadMe(token);
 			if (!me) throw new Error('login did not return a user');
@@ -283,23 +281,30 @@ export class Auth {
 		// A status this client does not know must not store a session.
 		if (step.kind === 'mfa') return { kind: 'mfa', mfa: step.mfa };
 		if (!hasSession(step)) throw new UserError('auth.error.stepUnsupported');
-		if (response.session) return { kind: 'session', user: await this.signInWithToken(response.session, false), step };
-		if (!response.token) throw new UserError('auth.error.stepUnsupported');
-		return { kind: 'session', user: await this.signInWithToken(response.token), step };
+		// The web app signs in in cookie mode only (#377): it never stores a bearer token a sign-in answers.
+		if (!response.session) throw new UserError('auth.error.stepUnsupported');
+		return { kind: 'session', user: await this.#signInWithKey(response.session), step };
 	}
 
 	/**
 	 * Moves a legacy bearer session to the HttpOnly cookie (POST /api/auth/session/cookie): the server replaces the
 	 * token and answers the session key, which replaces the token in storage. A 401 has already signed out (or, when
-	 * another tab moved it first, left that tab's key in place); any other failure keeps the bearer for now.
+	 * another tab moved it first, left that tab's key in place); any other failure keeps the bearer for now. Tabs
+	 * take turns (a browser-wide lock where there is one): a tab that finds the token already moved sends nothing.
 	 */
 	async #moveToCookie(): Promise<void> {
-		try {
-			const out = await this.#deps.api<{ session?: unknown }>('/api/auth/session/cookie', { method: 'POST', body: {} });
-			if (typeof out?.session === 'string' && out.session !== '') setSessionKey(out.session);
-		} catch (err) {
-			if (!(err instanceof ApiError)) console.warn('session: the move to the cookie waits for the server', err);
-		}
+		const move = async () => {
+			if (getLegacyToken() === null) return;
+			try {
+				const out = await this.#deps.api<{ session?: unknown }>('/api/auth/session/cookie', { method: 'POST', body: {} });
+				if (typeof out?.session === 'string' && out.session !== '') setSessionKey(out.session);
+			} catch (err) {
+				if (!(err instanceof ApiError) || err.status !== 401) console.warn('session: the move to the cookie waits', err);
+			}
+		};
+		const locks = typeof navigator === 'undefined' ? undefined : navigator.locks;
+		if (locks?.request) await locks.request('qinqin-session-move', move);
+		else await move();
 	}
 
 	/** Offline copies of the API (all partitions), the kept packages (#274) and the "prepared" receipts. Best effort. */

@@ -58,7 +58,7 @@ describe('the return from the provider', () => {
 	it('completes with the kept binding, signs in, and strips the fragment', async () => {
 		sessionStorage.setItem(OIDC_FLOW_KEY, JSON.stringify({ binding: 'bind-1', pending: { kind: 'signIn' } }));
 		history.replaceState(null, '', '/login#oidc=handoff-1');
-		const body = { status: 'ok', token: 'tok', user: {} };
+		const body = { status: 'ok', session: 'k'.repeat(32), user: {} };
 		vi.mocked(completeProvider).mockResolvedValue(body as never);
 		render(Page, { context: ctx.context });
 		await waitFor(() => expect(ctx.app.auth.completeLogin).toHaveBeenCalledWith(body));

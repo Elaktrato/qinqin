@@ -30,8 +30,8 @@ function fakeStorage(): Storage {
 	} as Storage;
 }
 
-const K1 = 'a'.repeat(64);
-const K2 = 'b'.repeat(64);
+const K1 = 'a'.repeat(32);
+const K2 = 'b'.repeat(32);
 
 function sent(): Headers {
 	const [, init] = vi.mocked(fetch).mock.calls.at(-1)!;

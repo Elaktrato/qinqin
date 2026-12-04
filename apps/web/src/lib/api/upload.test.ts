@@ -58,10 +58,10 @@ describe('uploadWithProgress', () => {
 	});
 
 	it('sends the session key of a cookie session and no bearer (#377)', async () => {
-		vi.stubGlobal('localStorage', { getItem: (k: string) => (k === 'qinqin.sessionKey' ? 'k'.repeat(64) : null), setItem() {}, removeItem() {} });
+		vi.stubGlobal('localStorage', { getItem: (k: string) => (k === 'qinqin.sessionKey' ? 'k'.repeat(32) : null), setItem() {}, removeItem() {} });
 		const { x, xhr } = setup();
 		void uploadWithProgress('/api/admin/packs', new FormData(), { xhr }).catch(() => undefined);
-		expect(x.headers['x-qinqin-csrf']).toBe('k'.repeat(64));
+		expect(x.headers['x-qinqin-csrf']).toBe('k'.repeat(32));
 		expect(x.headers.authorization).toBeUndefined();
 	});
 

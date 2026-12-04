@@ -60,7 +60,7 @@ describe('auth store', () => {
 			vi.fn(async (input: RequestInfo | URL) => {
 				const url = String(input);
 				if (url === '/api/auth/register') return jsonResponse(user, 201);
-				if (url === '/api/auth/login') return jsonResponse({ status: 'ok', token: 'token-1' });
+				if (url === '/api/auth/login') return jsonResponse({ status: 'ok', session: 'token-1' });
 				if (url === '/api/auth/me') return jsonResponse(user);
 				return new Response('not found', { status: 404 });
 			})
@@ -76,7 +76,7 @@ describe('auth store', () => {
 	it('logs in, persists the token, and hydrates the user', async () => {
 		await app.auth.login('ada', 'pw');
 
-		expect(localStorage.getItem('qinqin.token')).toBe('token-1');
+		expect(localStorage.getItem('qinqin.sessionKey')).toBe('token-1');
 		expect(app.auth.state).toEqual({ token: 'token-1', user });
 		expect(vi.mocked(fetch).mock.calls.map(([url]) => String(url))).toEqual([
 			'/api/auth/login',
@@ -89,7 +89,7 @@ describe('auth store', () => {
 		vi.mocked(fetch).mockImplementation(async (input: RequestInfo | URL) => {
 			const url = String(input);
 			if (url === '/api/auth/login') {
-				return jsonResponse({ status: 'password_change_required', token: 'token-2', user: restricted });
+				return jsonResponse({ status: 'password_change_required', session: 'token-2', user: restricted });
 			}
 			if (url === '/api/auth/me') return jsonResponse(restricted);
 			return new Response('not found', { status: 404 });
@@ -97,7 +97,7 @@ describe('auth store', () => {
 
 		await app.auth.login('ada', 'pw');
 
-		expect(localStorage.getItem('qinqin.token')).toBe('token-2');
+		expect(localStorage.getItem('qinqin.sessionKey')).toBe('token-2');
 		expect(app.auth.state.token).toBe('token-2');
 		expect(app.auth.restriction).toBe('password_change');
 	});
@@ -111,7 +111,7 @@ describe('auth store', () => {
 		const created = await app.auth.register('ada', 'pw');
 
 		expect(created).toEqual({ kind: 'created', user });
-		expect(localStorage.getItem('qinqin.token')).toBe('token-1');
+		expect(localStorage.getItem('qinqin.sessionKey')).toBe('token-1');
 		expect(app.auth.state).toEqual({ token: 'token-1', user });
 		expect(vi.mocked(fetch).mock.calls.map(([url]) => String(url))).toEqual([
 			'/api/auth/register',
@@ -175,7 +175,7 @@ describe('auth store', () => {
 	it('login drops the token again when the user cannot be loaded (non-401 failure)', async () => {
 		vi.mocked(fetch).mockImplementation(async (input: RequestInfo | URL) => {
 			const url = String(input);
-			if (url === '/api/auth/login') return jsonResponse({ status: 'ok', token: 'token-1' });
+			if (url === '/api/auth/login') return jsonResponse({ status: 'ok', session: 'token-1' });
 			return new Response('boom', { status: 500 });
 		});
 
@@ -201,14 +201,14 @@ describe('auth store', () => {
 		const calls: Array<string | undefined> = [];
 		vi.mocked(fetch).mockImplementation(async (input: RequestInfo | URL, init?: RequestInit) => {
 			const url = String(input);
-			if (url === '/api/auth/login') return jsonResponse({ status: 'ok', token: 'token-1' });
-			calls.push((init?.headers as Record<string, string>).authorization);
+			if (url === '/api/auth/login') return jsonResponse({ status: 'ok', session: 'token-1' });
+			calls.push((init?.headers as Record<string, string>)['x-qinqin-csrf']);
 			return jsonResponse(user);
 		});
 
 		await app.auth.login('ada', 'pw');
 
-		expect(calls).toEqual(['Bearer token-1']);
+		expect(calls).toEqual(['token-1']);
 		expect(app.auth.state).toEqual({ token: 'token-1', user });
 	});
 

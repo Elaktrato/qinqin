@@ -12,7 +12,7 @@ import { clearToken } from '$lib/api/client';
 import { createAppContext, type AppContext } from '$lib/context/app.svelte';
 import { fakeDeps } from '$lib/testing/context';
 
-const K = 'c'.repeat(64);
+const K = 'c'.repeat(32);
 const user = {
 	id: 1,
 	username: 'ada',
@@ -90,6 +90,42 @@ describe('auth with the session cookie', () => {
 		expect(calls('/api/auth/login')[0].get('x-qinqin-csrf')).toBe('-');
 		expect(calls('/api/auth/me')[0].get('x-qinqin-csrf')).toBe(K);
 		expect(calls('/api/auth/me')[0].get('authorization')).toBeNull();
+	});
+
+	it('a sign-in answer that carries a bearer token is refused: the app stores no token', async () => {
+		routes['/api/auth/login'] = () => json({ status: 'ok', token: 't'.repeat(64), user });
+		await expect(app.auth.signIn('ada', 'pw')).rejects.toThrow();
+		expect(localStorage.getItem('qinqin.token')).toBeNull();
+		expect(localStorage.getItem('qinqin.sessionKey')).toBeNull();
+		expect(app.auth.state.token).toBeNull();
+	});
+
+	it('two starts at once move the session once (the move takes a browser-wide lock)', async () => {
+		let held: Promise<unknown> = Promise.resolve();
+		vi.stubGlobal('navigator', {
+			...navigator,
+			locks: {
+				request: (_name: string, run: () => Promise<unknown>) => {
+					const next = held.then(run);
+					held = next.catch(() => undefined);
+					return next;
+				}
+			}
+		});
+		localStorage.setItem('qinqin.token', 'legacy-token');
+		await Promise.all([app.auth.loadMe(), app.auth.loadMe()]);
+		expect(calls('/api/auth/session/cookie')).toHaveLength(1);
+		expect(app.auth.state).toEqual({ token: K, user });
+	});
+
+	it('a move the server refuses for another reason keeps the bearer and says so', async () => {
+		const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+		localStorage.setItem('qinqin.token', 'legacy-token');
+		routes['/api/auth/session/cookie'] = () => json({ error: 'maintenance', message: 'x' }, 503);
+		await app.auth.loadMe();
+		expect(localStorage.getItem('qinqin.token')).toBe('legacy-token');
+		expect(warn).toHaveBeenCalled();
+		warn.mockRestore();
 	});
 
 	it('moves a legacy bearer token to the cookie at start', async () => {

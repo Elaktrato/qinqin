@@ -78,8 +78,8 @@ describe('ownPartition with the session cookie (#377)', () => {
 			clearToken();
 			setToken('legacy');
 			expect(await ownPartition('legacy')).toBe(await partitionName('Bearer legacy'));
-			setSessionKey('k'.repeat(64));
-			expect(await ownPartition('k'.repeat(64))).toBe(await partitionName(`Session ${'k'.repeat(64)}`));
+			setSessionKey('k'.repeat(32));
+			expect(await ownPartition('k'.repeat(32))).toBe(await partitionName(`Session ${'k'.repeat(32)}`));
 		} finally {
 			clearToken();
 			g.localStorage = before;

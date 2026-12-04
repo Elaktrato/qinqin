@@ -164,7 +164,7 @@ export function setSessionKey(key: string): void {
 	}
 }
 
-/** setToken stores a legacy bearer token (an API-style sign-in); the cookie session replaces it. */
+/** setToken stores a legacy bearer token: what an earlier version kept (tests set one up); the app never writes one (#377). */
 export function setToken(token: string): void {
 	memoryKey = null;
 	remove(SESSION_KEY);

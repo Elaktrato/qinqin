@@ -389,8 +389,8 @@ describe('font', () => {
 });
 
 describe('session cookie partitions (#377)', () => {
-	const K1 = 'a'.repeat(64);
-	const K2 = 'b'.repeat(64);
+	const K1 = 'a'.repeat(32);
+	const K2 = 'b'.repeat(32);
 	function keyed(key: string): Request {
 		return new Request(ORIGIN + '/api/workspaces', { headers: { 'x-qinqin-csrf': key } });
 	}
@@ -405,7 +405,7 @@ describe('session cookie partitions (#377)', () => {
 	});
 
 	it('a signed-out request ("-", or a key of the wrong shape) is never stored', () => {
-		for (const key of ['-', '', 'A'.repeat(64), 'a'.repeat(63)]) {
+		for (const key of ['-', '', 'A'.repeat(32), 'a'.repeat(31), 'a'.repeat(64)]) {
 			expect(classify(keyed(key), { origin: ORIGIN, shellUrls })).toBe('bypass');
 		}
 	});
