@@ -2434,6 +2434,18 @@
 			"owner": "self"
 		},
 		{
+			"pattern": "POST /api/import/anki",
+			"access": "user",
+			"token": null,
+			"owner": "workspace"
+		},
+		{
+			"pattern": "POST /api/import/anki/preview",
+			"access": "user",
+			"token": null,
+			"owner": "workspace"
+		},
+		{
 			"pattern": "POST /api/journal/conversations",
 			"access": "user",
 			"token": null,

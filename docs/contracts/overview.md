@@ -33,7 +33,7 @@ where the rule is implemented today.
 | Settings | `settings/` (workspace settings keys and their merge; the user-global keyed rows `home-layout`, `activity-view`, `widget-options` and `nav-layout`) |
 | Keyboard | `shortcuts/` (the shortcut registry, keys and matching, the learner's own keys in the `shortcuts` row) |
 | Reminders | `reminders/` (the opt-in `reminders` row, the client's facts, the plan the shell schedules local notifications from, web push routes, the email unsubscribe link) |
-| Data safety | `backup/` (archive format 2, id remapping), `export/` (card export as CSV and Anki, #141) |
+| Data safety | `backup/` (archive format 2, id remapping), `export/` (card export as CSV and Anki, #141), `anki-import/` (Anki import, #60) |
 | Search | `search/` (search your own content: journal, books, notes, own sentences; the query, term and passage rules, the route, #308) |
 | Starter mode | `starter/` (the stage of a word from its own review history, what the front shows at each stage, the `starter` workspace setting, the Starter set format and its routes; builds on `cards/` hints and `images/`) |
 | Courses (data) | `topics/` (the topic list and the topic labels of words that fill course units by theme; nothing stored per user), `courses/` (the course pack, the fill rule and `GET /api/courses/{id}`, the `course` progress events and the path-state derivation) |
@@ -52,7 +52,7 @@ Every folder, in dependency order (this page's sync model and Events sections af
 
 `auth/` → `groups/` → `group-permissions/` → `user-overview/` → `dashboard/` → `announcements/` → `inactivity/` → `safety/` → `friends/` → `activity-feed/` → `challenges/` → `journal-sharing/` → `library-sharing/` → `shared-notes/` → `corrections/` → `languages/` → `study-day/` → `packages/` → `yomitan/` → `sync/` → `keyed/` → `features/` → `version/` → `events/` → `study/` → `cards/` → `tones/` → `scheduler/` → `decks/` → `shared-decks/` → `classes/` →
 `levels/` → `frequency/` → `senses/` → `goals/` → `studyplan/` → `weekly/` → `stages/` → `stats/` → `milestones/` → `lemma/` → `segment/` → `reader/` → `library/` → `graded/` → `notes/` → `lookups/` →
-`radicals/` → `strokes/` → `handwriting/` → `origins/` → `pitch/` → `images/` → `aids/` → `starter/` → `topics/` → `journal/` → `grammar/` → `courses/` → `readnext/` → `drills/` → `conjugation/` → `counters/` → `lookalikes/` → `translation/` → `notebook/` → `settings/` → `defaults/` → `audio/` → `shortcuts/` → `reminders/` → `themes/` → `fonts/` → `overlays/` → `examples/` → `backup/` → `uploads/` → `export/` → `search/` → `storage/` → `health/` → `offsite-backup/` → `updates/` → `maintenance/` → `pwa/` → `addon/` → `i18n/` → `headers/`
+`radicals/` → `strokes/` → `handwriting/` → `origins/` → `pitch/` → `images/` → `aids/` → `starter/` → `topics/` → `journal/` → `grammar/` → `courses/` → `readnext/` → `drills/` → `conjugation/` → `counters/` → `lookalikes/` → `translation/` → `notebook/` → `settings/` → `defaults/` → `audio/` → `shortcuts/` → `reminders/` → `themes/` → `fonts/` → `overlays/` → `examples/` → `backup/` → `uploads/` → `export/` → `anki-import/` → `search/` → `storage/` → `health/` → `offsite-backup/` → `updates/` → `maintenance/` → `pwa/` → `addon/` → `i18n/` → `headers/`
 
 ## Sync model
 

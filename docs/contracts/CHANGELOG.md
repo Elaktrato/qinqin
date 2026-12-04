@@ -5,6 +5,17 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #60 — Anki import (contract 133)
+
+- **New folder `anki-import/`**: `POST /api/import/anki/preview` and `POST /api/import/anki` read an Anki package or
+  a text export, match notes to dictionary entries and write cards, decks, deck settings and review events (fixtures
+  `fields.json`, `csv.json`, `reviews.json`, `event-ids.json`, `preview.json`, `result.json`).
+- **Uploads** (`uploads/intake.json`): the rule `anki` and the archive kind `anki`.
+- **Errors** (`auth/errors.json`): `anki_import_running`, `anki_import_unsupported`, `anki_import_unreadable`,
+  `anki_import_empty`, `anki_import_too_large`.
+- **Export** (`export/README.md`): the Anki package's `col.conf` names `schedVer: 2` (its learning rows use four
+  buttons; without it a reader takes the v1 scheduler).
+
 ## #182 — pitch: Japanese pitch accent (contract 132)
 
 - **New `pitch/`** (`pitch/README.md`): mora segmentation and the reading key (`morae.json`), the downstep → H/L

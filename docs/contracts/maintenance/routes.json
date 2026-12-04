@@ -1510,6 +1510,14 @@
 			"class": "write"
 		},
 		{
+			"pattern": "POST /api/import/anki",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/import/anki/preview",
+			"class": "read"
+		},
+		{
 			"pattern": "POST /api/journal/conversations",
 			"class": "write"
 		},

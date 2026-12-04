@@ -18,4 +18,7 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   2.1.2 (BSD 3-clause); `qinqin seed` installs it. The server serves an entry's accents at
   `GET /api/entries/{id}/pitch` and builds the `pitch` data package for offline use; the Sources page credits the pack.
   The pitch lines on entries and cards come with #281. Kanjium's accent list is not bundled (its source is not
-  stated) but can be installed as a local pack (`docs/sources.md`, "Pitch accent"). Contract 128, migration 105.
+  stated) but can be installed as a local pack (`docs/sources.md`, "Pitch accent"). Contract 132, migration 105.
+
+- **Bring cards from Anki** (#60): import an Anki package (`.apkg`, `.colpkg`) or a text export with your review
+  history, from the Decks page. Notes are matched to your dictionaries; the schedule carries over through FSRS.
