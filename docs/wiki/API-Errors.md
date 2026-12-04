@@ -89,6 +89,11 @@ Every error body is JSON `{"error": code, "message": "English sentence"}`. Branc
 | `export_running` | 409 | An export of the user's data is already streaming (backup contract), or one of the user's card exports (export contract, #141). Try again when it has finished. |
 | `export_no_cards` | 422 | Card export (#141): none of the requested card ids is one of the caller's live cards in that workspace. |
 | `export_no_anki_cards` | 422 | Card export (#141): an Anki package was asked for, but none of the cards is of a kind Anki takes (vocab, reverse, cloze); export them as CSV. |
+| `anki_import_running` | 409 | Anki import (#60): an import of the caller's is already running; try again when it has finished. |
+| `anki_import_unsupported` | 415 | Anki import (#60): the file is neither a zip (an Anki package) nor text (a CSV or text export). |
+| `anki_import_unreadable` | 422 | Anki import (#60): the package holds no readable Anki collection (damaged, not Anki's, or an unsafe archive), or the text is not a readable CSV. |
+| `anki_import_empty` | 422 | Anki import (#60): the file holds no notes. |
+| `anki_import_too_large` | 413 | Anki import (#60): the file is past a limit of anki-import/README.md (collection size, notes, cards, reviews, note types, decks, columns); export a deck at a time. |
 | `shared_deck_empty` | 422 | Shared decks (#142): the deck to publish has no words (no vocab card). |
 | `shared_deck_too_large` | 422 | Shared decks (#142): a shared deck holds at most 2,000 words; publish a smaller deck. |
 | `shared_deck_pending` | 409 | Shared decks (#142): the deck waits for a server administrator's approval and cannot be imported yet. |

@@ -806,6 +806,12 @@ var authzProbes = map[string][]authzProbe{
 	"DELETE /api/groups/{id}/dictionaries/{dictId}": {{path: "/api/groups/{grpB}/dictionaries/{gdictB}"}, {path: "/api/groups/{grpC}/dictionaries/{gdictB}", want: 403},
 		{path: "/api/groups/{grpA}/dictionaries/{gdictB}"}, {path: "/api/groups/{grpA}/dictionaries/{dictB}"}},
 	"DELETE /api/rows/{key}": {{path: "/api/rows/known:1?workspace={wsB}"}},
+
+	// The Anki import (#60): bob's workspace, or a deck id alice does not have, is 404.
+	"POST /api/import/anki/preview": {{path: "/api/import/anki/preview", form: map[string]string{"workspace": "{wsB}"}},
+		{path: "/api/import/anki/preview", form: map[string]string{"workspace": "{wsA}", "deck": "d-bob"}}},
+	"POST /api/import/anki": {{path: "/api/import/anki", form: map[string]string{"workspace": "{wsB}"}},
+		{path: "/api/import/anki", form: map[string]string{"workspace": "{wsA}", "deck": "d-bob"}}},
 }
 
 // authzLeakPaths are reads whose answer would show bob's data if a per-user

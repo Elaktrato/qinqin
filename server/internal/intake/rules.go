@@ -94,7 +94,9 @@ var (
 )
 
 // Rules lists every upload rule, in the contract's order.
-func Rules() []Rule { return []Rule{Pack, Dictionary, Epub, TextImport, Avatar, Photo, Backup, Theme, Anki} }
+func Rules() []Rule {
+	return []Rule{Pack, Dictionary, Epub, TextImport, Avatar, Photo, Backup, Theme, Anki}
+}
 
 // The archive limits by kind (docs/contracts/uploads/intake.json
 // "archives"). Each reader may hold its own lower caps on top.

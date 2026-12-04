@@ -137,6 +137,7 @@ type server struct {
 	tickets     *ticketStore // single-use download tickets (personal export, admin backup)
 	backups     backupState  // in-flight exports, restores and server backups
 	cardExports cardExports  // running card exports, one per user (#141)
+	ankiImports cardExports  // running Anki imports, one per user (#60)
 
 	restores   *restoreStore    // staged restores of personal backups
 	exportCap  int64            // largest export in bytes; 0: backup.MaxUpload (tests lower it)
@@ -791,6 +792,12 @@ func (s *server) routes() []route {
 		{"GET /api/account/export/{ticket}", s.handleExportDownload, accPublic, nil, noTok, ownTicket},
 		{"POST /api/export/cards", s.handleCardExportStart, accUser, nil, noTok, ownWorkspace},
 		{"GET /api/export/cards/{ticket}", s.handleCardExportDownload, accPublic, nil, noTok, ownTicket},
+		// The Anki import (#60, docs/contracts/anki-import/): an Anki package
+		// or a text export into the caller's workspace (another user's
+		// answers 404); a session only, no access tokens. The preview stores
+		// nothing.
+		{"POST /api/import/anki/preview", s.handleAnkiImportPreview, accUser, nil, noTok, ownWorkspace},
+		{"POST /api/import/anki", s.handleAnkiImport, accUser, nil, noTok, ownWorkspace},
 		{"POST /api/account/restore", s.handleRestoreUpload, accUser, nil, noTok, ownSelf},
 		{"POST /api/account/restore/safety-export", s.handleSafetyExportTicket, accUser, nil, noTok, ownSelf},
 		{"GET /api/account/restore/safety-export/{ticket}", s.handleSafetyExportDownload, accPublic, nil, noTok, ownTicket},

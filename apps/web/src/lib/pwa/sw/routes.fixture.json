@@ -1500,6 +1500,14 @@
 		"access": "user"
 	},
 	{
+		"pattern": "POST /api/import/anki",
+		"access": "user"
+	},
+	{
+		"pattern": "POST /api/import/anki/preview",
+		"access": "user"
+	},
+	{
 		"pattern": "POST /api/journal/conversations",
 		"access": "user"
 	},

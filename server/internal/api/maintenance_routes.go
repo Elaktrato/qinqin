@@ -199,6 +199,8 @@ var maintenanceClasses = map[string]maintClass{
 	"GET /api/account/export/{ticket}":                             mRead,
 	"POST /api/export/cards":                                       mWrite,
 	"GET /api/export/cards/{ticket}":                               mRead,
+	"POST /api/import/anki/preview":                                mRead,
+	"POST /api/import/anki":                                        mWrite,
 	"POST /api/account/restore":                                    mWrite,
 	"POST /api/account/restore/safety-export":                      mWrite,
 	"GET /api/account/restore/safety-export/{ticket}":              mRead,
