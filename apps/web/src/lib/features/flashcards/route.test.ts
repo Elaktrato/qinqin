@@ -13,7 +13,8 @@ const ROUTES: FlashcardsRoute[] = [
 	{ view: 'system-frequency', packId: 'jiten-frequency', size: 500 },
 	{ view: 'system-frequency', packId: 'My Pack/ü', size: 2000 },
 	{ view: 'shared' },
-	{ view: 'shared-deck', id: 42 }
+	{ view: 'shared-deck', id: 42 },
+	{ view: 'anki' }
 ];
 
 describe('flashcards route', () => {
@@ -87,6 +88,8 @@ describe('flashcardsTitle', () => {
 		expect(flashcardsTitle({ view: 'system-frequency', packId: 'f', size: 500 })).toEqual(['Starter deck', 'Flashcards']);
 		expect(flashcardsTitle({ view: 'shared' })).toEqual(['Shared decks', 'Flashcards']);
 		expect(flashcardsTitle({ view: 'shared-deck', id: 3 })).toEqual(['Shared deck', 'Flashcards']);
+		expect(flashcardsTitle({ view: 'anki' })).toEqual(['Bring cards from Anki', 'Flashcards']);
+		expect(parseFlashcardsRoute('anki/x')).toEqual({ view: 'list' });
 		expect(parseFlashcardsRoute('shared/0')).toEqual({ view: 'list' });
 		expect(parseFlashcardsRoute('shared/abc')).toEqual({ view: 'list' });
 	});
