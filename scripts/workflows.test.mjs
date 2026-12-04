@@ -358,3 +358,40 @@ test('Dependabot covers every lockfile, the Gradle build, the Dockerfile and the
 	const missing = want.filter(([e, d]) => !has(e, d)).map(([e, d]) => `${e} ${d}`);
 	assert.deepEqual(missing, []);
 });
+
+/** outputDirProblems lists every trivy-action `output:` whose folder no earlier step of the same job creates
+ *  (Trivy does not create it: the v0.10.0 tag build failed on dist/sbom/). */
+export function outputDirProblems(text) {
+	const bad = [];
+	const jobs = text.split(/\n(?= {2}[A-Za-z0-9_-]+:\s*$)/m);
+	for (const job of jobs) {
+		const lines = job.split('\n');
+		let inTrivy = false;
+		for (let i = 0; i < lines.length; i++) {
+			const line = lines[i];
+			if (/^\s*-\s/.test(line)) inTrivy = false;
+			if (/uses:\s*aquasecurity\/trivy-action@/.test(line)) inTrivy = true;
+			const m = /^\s*output:\s*['"]?([^\s'"#]+)/.exec(line);
+			if (!inTrivy || !m || !m[1].includes('/')) continue;
+			const dir = m[1].slice(0, m[1].lastIndexOf('/'));
+			const before = lines.slice(0, i).join('\n');
+			if (!new RegExp(`mkdir -p [^\\n]*\\b${dir.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&')}\\b`).test(before))
+				bad.push(`${m[1]} (no earlier mkdir -p ${dir})`);
+		}
+	}
+	return bad;
+}
+
+test('outputDirProblems finds a Trivy output whose folder is never made', () => {
+	const job = (steps) => `jobs:\n  image:\n    steps:\n${steps}`;
+	const trivy = '      - uses: aquasecurity/trivy-action@abc # v1\n        with:\n          output: dist/sbom/x.json\n';
+	assert.deepEqual(outputDirProblems(job(trivy)), ['dist/sbom/x.json (no earlier mkdir -p dist/sbom)']);
+	assert.deepEqual(outputDirProblems(job('      - run: mkdir -p dist/sbom\n' + trivy)), []);
+	assert.deepEqual(outputDirProblems(job('      - uses: actions/upload-artifact@abc # v1\n        with:\n          output: dist/a/b\n')), []);
+});
+
+test('every Trivy output folder is created before Trivy writes to it', () => {
+	for (const f of readdirSync(wfDir).filter((n) => n.endsWith('.yml'))) {
+		assert.deepEqual(outputDirProblems(readFileSync(join(wfDir, f), 'utf8')), [], f);
+	}
+});
