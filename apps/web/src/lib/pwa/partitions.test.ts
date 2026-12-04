@@ -13,7 +13,8 @@ describe('partitionName', () => {
 	});
 
 	it('the page names its own partition exactly as the worker does', async () => {
-		expect(await ownPartition('tok')).toBe(await partitionName('Bearer tok'));
+		// Nothing stored: a session is a cookie session named by its key.
+		expect(await ownPartition('tok')).toBe(await partitionName('Session tok'));
 	});
 });
 
@@ -58,5 +59,30 @@ describe('cleanupPartitions', () => {
 			match: () => Promise.resolve(undefined)
 		};
 		await expect(cleanupPartitions(broken, null)).resolves.toBeUndefined();
+	});
+});
+
+describe('ownPartition with the session cookie (#377)', () => {
+	it('names a cookie session by its key and a legacy bearer by its header', async () => {
+		const { clearToken, setSessionKey, setToken } = await import('../api/client');
+		const store = new Map<string, string>();
+		const local = {
+			getItem: (k: string) => store.get(k) ?? null,
+			setItem: (k: string, v: string) => void store.set(k, v),
+			removeItem: (k: string) => void store.delete(k)
+		};
+		const g = globalThis as unknown as { localStorage?: unknown };
+		const before = g.localStorage;
+		g.localStorage = local;
+		try {
+			clearToken();
+			setToken('legacy');
+			expect(await ownPartition('legacy')).toBe(await partitionName('Bearer legacy'));
+			setSessionKey('k'.repeat(64));
+			expect(await ownPartition('k'.repeat(64))).toBe(await partitionName(`Session ${'k'.repeat(64)}`));
+		} finally {
+			clearToken();
+			g.localStorage = before;
+		}
 	});
 });

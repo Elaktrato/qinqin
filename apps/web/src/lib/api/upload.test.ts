@@ -49,12 +49,20 @@ function setup() {
 
 describe('uploadWithProgress', () => {
 	beforeEach(() => {
-		vi.stubGlobal('localStorage', { getItem: () => 'tok-1', setItem() {}, removeItem() {} });
+		vi.stubGlobal('localStorage', { getItem: (k: string) => (k === 'qinqin.token' ? 'tok-1' : null), setItem() {}, removeItem() {} });
 		goto.mockReset();
 	});
 	afterEach(() => {
 		vi.unstubAllGlobals();
 		setApiObserver(null);
+	});
+
+	it('sends the session key of a cookie session and no bearer (#377)', async () => {
+		vi.stubGlobal('localStorage', { getItem: (k: string) => (k === 'qinqin.sessionKey' ? 'k'.repeat(64) : null), setItem() {}, removeItem() {} });
+		const { x, xhr } = setup();
+		void uploadWithProgress('/api/admin/packs', new FormData(), { xhr }).catch(() => undefined);
+		expect(x.headers['x-qinqin-csrf']).toBe('k'.repeat(64));
+		expect(x.headers.authorization).toBeUndefined();
 	});
 
 	it('sends the bearer token and forwards progress', async () => {

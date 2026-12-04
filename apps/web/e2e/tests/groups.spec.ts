@@ -5,28 +5,28 @@
 import { randomBytes } from 'node:crypto';
 import type { Browser, Page } from '@playwright/test';
 import { expect, test } from '../support/fixtures';
-import { Api, login } from '../support/api';
+import { Api, login, sessionState, signInPage } from '../support/api';
 import { ADMIN } from '../support/build';
 import { PHONE, expectNoSidewaysScroll } from '../support/layout';
 import { msg } from '../support/messages';
 
 test.use({ viewport: PHONE, hasTouch: true, isMobile: true });
 
-async function account(server: { url: string }, admin: Api, prefix: string): Promise<{ username: string; api: Api }> {
+async function account(server: { url: string }, admin: Api, prefix: string): Promise<{ username: string; password: string; api: Api }> {
 	const username = `${prefix}-${randomBytes(4).toString('hex')}`;
 	const password = `e2e-${randomBytes(8).toString('hex')}-Pw!`;
 	await admin.post('/api/auth/register', { username, password });
 	// The shared sign-in (support/api.ts): its own forwarded address, so the
 	// per-address sign-in limit never trips, and a failed sign-in fails here.
-	return { username, api: new Api(server.url, await login(server.url, username, password)) };
+	return { username, password, api: new Api(server.url, await login(server.url, username, password)) };
 }
 
-async function signedInPage(browser: Browser, baseURL: string, token: string): Promise<Page> {
+async function signedInPage(browser: Browser, baseURL: string, who: { username: string; password: string }): Promise<Page> {
 	const ctx = await browser.newContext({
 		viewport: PHONE,
 		hasTouch: true,
 		isMobile: true,
-		storageState: { cookies: [], origins: [{ origin: baseURL, localStorage: [{ name: 'qinqin.token', value: token }] }] }
+		storageState: await sessionState(baseURL, who.username, who.password)
 	});
 	return ctx.newPage();
 }
@@ -59,7 +59,7 @@ test('a group admin invites people; members see the group, not its members', asy
 	await expectNoSidewaysScroll(page, 'the group page as its group admin');
 
 	// tom accepts the invitation on his phone; he sees the group admins, never the member list.
-	const tomPage = await signedInPage(browser, baseURL!, tom.api.token);
+	const tomPage = await signedInPage(browser, baseURL!, tom);
 	await tomPage.goto('/groups');
 	await tomPage.getByRole('button', { name: msg('groups.request.acceptNamed', { name }) }).click();
 	await expect(tomPage.getByRole('status').filter({ hasText: msg('groups.request.accepted', { name }) })).toBeVisible();
@@ -70,7 +70,7 @@ test('a group admin invites people; members see the group, not its members', asy
 	await expectNoSidewaysScroll(tomPage, 'the group page as a member');
 
 	// ann joins with the link: the fragment opens the join step, she confirms.
-	const annPage = await signedInPage(browser, baseURL!, ann.api.token);
+	const annPage = await signedInPage(browser, baseURL!, ann);
 	await annPage.goto(link);
 	await expect(annPage.getByText(msg('groups.join.confirm', { name }))).toBeVisible();
 	await annPage.getByRole('button', { name: msg('groups.join.submit'), exact: true }).click();
@@ -98,7 +98,7 @@ test('a group admin invites people; members see the group, not its members', asy
 
 test('the server administrator manages a group in Settings → Admin → Groups', async ({ page, admin }) => {
 	const name = `Club ${randomBytes(3).toString('hex')}`;
-	await page.addInitScript((token) => localStorage.setItem('qinqin.token', token), admin.token);
+	await signInPage(page, admin.base, ADMIN.username, ADMIN.password);
 	await page.goto('/settings?tab=admin&section=groups');
 	await page.getByRole('textbox', { name: msg('groups.field.name'), exact: true }).fill(name);
 	await page.getByRole('button', { name: msg('admin.groups.create.submit') }).click();

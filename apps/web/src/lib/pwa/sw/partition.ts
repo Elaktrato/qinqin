@@ -1,8 +1,9 @@
 // Per-credential API cache partitions. Shared by the worker and the page so
 // both name a partition the same way. The name is a hash of the request's own
-// Authorization header: the worker never learns an identity, and a different
-// token (another user, or the same user after a new login) can only ever find
-// an empty partition.
+// credential (requestCredential): its Authorization header, or the session key
+// of a cookie session (#377): the worker never learns an identity, and a
+// different session (another user, or the same user after a new login) can
+// only ever find an empty partition.
 
 /** Every API cache name of every generation starts with this. */
 export const API_CACHE_FAMILY = 'qinqin-api-v';
@@ -13,7 +14,22 @@ export interface SubtleDigest {
 	digest(algorithm: string, data: BufferSource): Promise<ArrayBuffer>;
 }
 
-/** partitionName: `qinqin-api-v1-` + the first 32 hex digits of SHA-256(Authorization). */
+/** A session key (docs/contracts/auth/session-cookie.json): 64 hex digits. */
+const SESSION_KEY_SHAPE = /^[0-9a-f]{64}$/;
+
+/**
+ * requestCredential is what a request is partitioned by: its Authorization header (an access token, or a session not
+ * yet moved to the cookie), else `Session <key>` for a cookie session's X-Qinqin-Csrf; null for a signed-out request
+ * ("-" or none), which is never stored.
+ */
+export function requestCredential(headers: { get(name: string): string | null }): string | null {
+	const authorization = headers.get('authorization');
+	if (authorization) return authorization;
+	const key = headers.get('x-qinqin-csrf');
+	return key !== null && SESSION_KEY_SHAPE.test(key) ? `Session ${key}` : null;
+}
+
+/** partitionName: `qinqin-api-v1-` + the first 32 hex digits of SHA-256(credential). */
 export async function partitionName(
 	authorization: string,
 	subtle: SubtleDigest = globalThis.crypto.subtle

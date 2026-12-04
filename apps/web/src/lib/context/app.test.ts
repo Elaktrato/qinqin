@@ -50,7 +50,8 @@ describe('the session follows the token', () => {
 	});
 
 	it('a stored token gets a session at once and adopts the user when `me` answers', async () => {
-		localStorage.setItem('qinqin.token', 'stored');
+		// A cookie session's key (#377); a legacy qinqin.token first waits for its move to the cookie.
+		localStorage.setItem('qinqin.sessionKey', 'stored');
 		const loading = app.auth.loadMe();
 		const first = app.session;
 		expect(first?.user).toBeNull();

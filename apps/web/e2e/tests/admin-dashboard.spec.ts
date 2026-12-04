@@ -2,13 +2,15 @@
 // sees server-wide totals (never a name), switches the chart to 90 days and follows a link to a detail section.
 
 import { expect, test } from '../support/fixtures';
+import { signInPage } from '../support/api';
+import { ADMIN } from '../support/build';
 import { PHONE, expectNoSidewaysScroll } from '../support/layout';
 import { msg } from '../support/messages';
 
 test.use({ viewport: PHONE, hasTouch: true, isMobile: true });
 
 test('the administrator sees the dashboard on a phone, totals only', async ({ page, admin, learner }) => {
-	await page.addInitScript((token) => localStorage.setItem('qinqin.token', token), admin.token);
+	await signInPage(page, admin.base, ADMIN.username, ADMIN.password);
 	await page.goto('/settings?tab=admin&section=dashboard');
 	await expect(page.getByRole('heading', { name: msg('admin.dashboard.title'), exact: true })).toBeVisible();
 	const nav = page.getByRole('navigation', { name: msg('settings.admin.sections') });

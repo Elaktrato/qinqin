@@ -5,14 +5,14 @@
 import { randomBytes } from 'node:crypto';
 import type { Browser, Page } from '@playwright/test';
 import { expect, test } from '../support/fixtures';
-import { Api } from '../support/api';
+import { Api, sessionState, signInPage } from '../support/api';
 import { ADMIN } from '../support/build';
 import { PHONE, expectNoSidewaysScroll } from '../support/layout';
 import { msg } from '../support/messages';
 
 test.use({ viewport: PHONE, hasTouch: true, isMobile: true });
 
-async function account(server: { url: string }, admin: Api, prefix: string): Promise<{ id: number; username: string; api: Api }> {
+async function account(server: { url: string }, admin: Api, prefix: string): Promise<{ id: number; username: string; password: string; api: Api }> {
 	const username = `${prefix}-${randomBytes(4).toString('hex')}`;
 	const password = `e2e-${randomBytes(8).toString('hex')}-Pw!`;
 	await admin.post('/api/auth/register', { username, password });
@@ -24,15 +24,15 @@ async function account(server: { url: string }, admin: Api, prefix: string): Pro
 	const { token } = (await res.json()) as { token: string };
 	const api = new Api(server.url, token);
 	const me = await api.get<{ id: number }>('/api/auth/me');
-	return { id: me.id, username, api };
+	return { id: me.id, username, password, api };
 }
 
-async function signedInPage(browser: Browser, baseURL: string, token: string): Promise<Page> {
+async function signedInPage(browser: Browser, baseURL: string, who: { username: string; password: string }): Promise<Page> {
 	const ctx = await browser.newContext({
 		viewport: PHONE,
 		hasTouch: true,
 		isMobile: true,
-		storageState: { cookies: [], origins: [{ origin: baseURL, localStorage: [{ name: 'qinqin.token', value: token }] }] }
+		storageState: await sessionState(baseURL, who.username, who.password)
 	});
 	return ctx.newPage();
 }
@@ -46,7 +46,7 @@ test('a group denies uploads and a group admin turns the theme off; the member s
 	await admin.call('PUT', `/api/admin/groups/${group.id}/members/${lee.id}`, { role: 'member' });
 
 	// The server administrator: Settings → Admin → Groups → the group → Permissions.
-	await page.addInitScript((token) => localStorage.setItem('qinqin.token', token), admin.token);
+	await signInPage(page, admin.base, ADMIN.username, ADMIN.password);
 	await page.goto('/settings?tab=admin&section=groups');
 	await expect(page.getByRole('heading', { name: msg('groups.permissions.defaults.heading') })).toBeVisible();
 	await page.getByRole('button', { name: msg('admin.groups.manageNamed', { name }) }).click();
@@ -56,7 +56,7 @@ test('a group denies uploads and a group admin turns the theme off; the member s
 	await expectNoSidewaysScroll(page, 'a group’s permissions as the server administrator');
 
 	// The group admin narrows: the theme is turned off for the group.
-	const kimPage = await signedInPage(browser, baseURL!, kim.api.token);
+	const kimPage = await signedInPage(browser, baseURL!, kim);
 	await kimPage.goto(`/groups/${group.id}`);
 	const theme = kimPage.getByRole('checkbox', { name: msg('groups.permissions.key.changeTheme.label') });
 	await expect(theme).toBeChecked();
@@ -66,7 +66,7 @@ test('a group denies uploads and a group admin turns the theme off; the member s
 	await expectNoSidewaysScroll(kimPage, 'a group’s permissions as its group admin');
 
 	// The member: notes instead of the controls, and the server refuses.
-	const leePage = await signedInPage(browser, baseURL!, lee.api.token);
+	const leePage = await signedInPage(browser, baseURL!, lee);
 	await leePage.goto('/settings?tab=appearance');
 	await expect(leePage.getByText(msg('groups.permissions.off.changeTheme'))).toBeVisible();
 	await expect(leePage.getByRole('group', { name: msg('settings.appearance.mode.legend') })).toHaveCount(0);

@@ -5,7 +5,7 @@
 
 import { randomBytes } from 'node:crypto';
 import { expect, test } from '../support/fixtures';
-import { Api } from '../support/api';
+import { Api, sessionState } from '../support/api';
 import { PHONE, expectNoSidewaysScroll } from '../support/layout';
 import { msg } from '../support/messages';
 
@@ -34,7 +34,7 @@ test('a member shares a streak with the group; another member sees it and applau
 		viewport: PHONE,
 		hasTouch: true,
 		isMobile: true,
-		storageState: { cookies: [], origins: [{ origin: baseURL!, localStorage: [{ name: 'qinqin.token', value: mate.token }] }] }
+		storageState: await sessionState(baseURL!, username, password)
 	});
 	const matePage = await ctx.newPage();
 	await matePage.goto(`/groups/${group.id}`);

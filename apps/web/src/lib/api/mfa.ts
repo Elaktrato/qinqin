@@ -4,9 +4,10 @@
 import { api } from './client';
 import type { OwnProof } from './passkeys';
 
-/** A login-shaped answer: a session (`token`), or `mfa_required` with a challenge. */
+/** A login-shaped answer: a session (`session`: the cookie's key; `token` for a bearer sign-in), or `mfa_required` with a challenge. */
 export interface LoginBody {
 	status: string;
+	session?: string;
 	token?: string;
 	challenge?: string;
 	methods?: string[];

@@ -387,3 +387,26 @@ describe('font', () => {
 		expect((await caches.open(FONT_CACHE)).entries.size).toBe(0);
 	});
 });
+
+describe('session cookie partitions (#377)', () => {
+	const K1 = 'a'.repeat(64);
+	const K2 = 'b'.repeat(64);
+	function keyed(key: string): Request {
+		return new Request(ORIGIN + '/api/workspaces', { headers: { 'x-qinqin-csrf': key } });
+	}
+
+	it('a cookie session is partitioned by its key, as the page names it', async () => {
+		fetchMock.mockResolvedValueOnce(json(['of-1']));
+		await run(keyed(K1));
+		expect(await caches.keys()).toEqual([await partitionName(`Session ${K1}`)]);
+		fetchMock.mockRejectedValue(new TypeError('offline'));
+		expect(await (await run(keyed(K1))).json()).toEqual(['of-1']);
+		await expect(run(keyed(K2))).rejects.toThrow();
+	});
+
+	it('a signed-out request ("-", or a key of the wrong shape) is never stored', () => {
+		for (const key of ['-', '', 'A'.repeat(64), 'a'.repeat(63)]) {
+			expect(classify(keyed(key), { origin: ORIGIN, shellUrls })).toBe('bypass');
+		}
+	});
+});

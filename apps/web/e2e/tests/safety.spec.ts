@@ -5,6 +5,7 @@
 
 import { randomBytes } from 'node:crypto';
 import { expect, test } from '../support/fixtures';
+import { sessionState } from '../support/api';
 import { ADMIN } from '../support/build';
 import { PHONE, expectNoSidewaysScroll } from '../support/layout';
 import { msg } from '../support/messages';
@@ -51,7 +52,7 @@ test('report and block a group admin, the queues, a warning', async ({ page, bro
 	expect(reports).toEqual({ reports: [] });
 
 	// The server administrator sees it with the reporter and warns.
-	const adminCtx = await browser.newContext({ viewport: PHONE, storageState: { cookies: [], origins: [{ origin: baseURL!, localStorage: [{ name: 'qinqin.token', value: admin.token }] }] } });
+	const adminCtx = await browser.newContext({ viewport: PHONE, storageState: await sessionState(baseURL!, ADMIN.username, ADMIN.password) });
 	const adminPage = await adminCtx.newPage();
 	await adminPage.goto('/settings?tab=admin&section=reports');
 	const queue = adminPage.getByRole('list', { name: msg('safety.queue.title') });
@@ -66,7 +67,7 @@ test('report and block a group admin, the queues, a warning', async ({ page, bro
 	await adminCtx.close();
 
 	// The teacher sees the warning once, without the reporter.
-	const teacherCtx = await browser.newContext({ viewport: PHONE, storageState: { cookies: [], origins: [{ origin: baseURL!, localStorage: [{ name: 'qinqin.token', value: token }] }] } });
+	const teacherCtx = await browser.newContext({ viewport: PHONE, storageState: await sessionState(baseURL!, teacher, password) });
 	const teacherPage = await teacherCtx.newPage();
 	await teacherPage.goto('/');
 	const banner = teacherPage.locator('.safety-warnings section');
