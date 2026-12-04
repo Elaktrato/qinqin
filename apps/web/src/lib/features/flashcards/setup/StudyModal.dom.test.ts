@@ -506,3 +506,18 @@ describe('the study modal: focus sessions (#76)', () => {
 		expect(within(dialog).getByRole('button', { name: 'Start studying' })).toBeTruthy();
 	});
 });
+
+describe('the koi pond behind Study all (#357)', () => {
+	it('a small pond at the bottom of the modal; the setting hides it', async () => {
+		const dialog = await open();
+		const field = dialog.querySelector('.study-modal .koi-field.bottom') as HTMLElement;
+		expect(field.getAttribute('aria-hidden')).toBe('true');
+		expect(field.querySelectorAll('.koi')).toHaveLength(4);
+		cleanup();
+		ctx.app.theme.setPreview({ ...ctx.app.theme.appearance, koi: false });
+		const again = await open();
+		expect(again.querySelector('.koi-field')).toBeNull();
+		ctx.app.theme.setPreview(null);
+	});
+});
+

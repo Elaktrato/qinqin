@@ -41,7 +41,7 @@
 	import { HANZI_SAMPLES, READING_SAMPLE, hasPackFace, type HanziScript, type InstalledFaces } from '$lib/fonts/hanzi';
 	import { readingLang, studyLang } from '$lib/i18n/lang';
 	import { accentOptions, changeFrom, isDirty, previewOf, slotThemeGroups } from './appearanceForm';
-	import { Button, Panel, Section } from '$lib/ui';
+	import { Button, Panel, Section, SwitchRow } from '$lib/ui';
 	import { useApp, useOptionalSession } from '$lib/context/context';
 	const app = useApp();
 	// #319: the caller's groups may fix the theme choice (mode, themes, accents); the reading and accessibility
@@ -321,6 +321,23 @@
 			<p class="hint" id="appearance-hanzi-font-system">{t('settings.appearance.hanziFont.system')}</p>
 		{/if}
 	</fieldset>
+
+	<!-- The water (#357, design §7; the SettingsAppearance board): the koi behind Study and the course, and whether
+	     the ripples and koi move (they are still under reduced motion either way). -->
+	<Section title={t('settings.appearance.water.title')} level={3}>
+		<SwitchRow
+			label={t('settings.appearance.koi.label')}
+			sub={t('settings.appearance.koi.sub')}
+			checked={draft.koi}
+			onchange={(on) => update({ ...draft, koi: on }, editing)}
+		/>
+		<SwitchRow
+			label={t('settings.appearance.waterMotion.label')}
+			sub={t('settings.appearance.waterMotion.sub')}
+			checked={draft.waterMotion}
+			onchange={(on) => update({ ...draft, waterMotion: on }, editing)}
+		/>
+	</Section>
 
 	<Section title={t('settings.appearance.reading.title')} level={3}>
 		<div class="reading">

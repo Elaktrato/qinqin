@@ -24,7 +24,7 @@
 	import { planSetup } from './setupPlan';
 	import { companionNote, plansOffline, showCompanionNote } from '../session/sessionStart';
 	import type { StudyCardKind } from '$lib/studycore/types';
-	import { Button, Dialog, IconButton, Sheet } from '$lib/ui';
+	import { Button, Dialog, IconButton, KoiField, Sheet } from '$lib/ui';
 	import UnreadableRowsNotice from '../UnreadableRowsNotice.svelte';
 	import PracticeView from './PracticeView.svelte';
 	import FocusView from './FocusView.svelte';
@@ -39,6 +39,8 @@
 	const app = useApp();
 	const session = useSession();
 	const modal = session.studyModal;
+	// The water (#357, design §7; Study board): a small koi pond behind Study all, off with "Koi in the background".
+	const look = $derived(app.theme.preview ?? app.theme.appearance);
 	const data = createSetupData(session, { fresh: false });
 
 	let phone = $state(typeof matchMedia === 'function' && matchMedia(PHONE_MEDIA_QUERY).matches);
@@ -246,6 +248,7 @@
 {#snippet body(withTitle: boolean)}
 	<!-- svelte-ignore a11y_no_static_element_interactions -->
 	<div class="study-modal" onkeydown={() => (touched = true)} onpointerdown={() => (touched = true)}>
+		{#if look.koi}<KoiField seed={3} count={4} height={220} place="bottom" still={!look.waterMotion} />{/if}
 		{#if withTitle}<h2 class="title">{t('study.modal.title')}</h2>{/if}
 		{#if focusSource !== null && setup !== null}
 			<FocusView
@@ -355,6 +358,8 @@
 
 <style>
 	.study-modal {
+		position: relative;
+		isolation: isolate;
 		display: grid;
 		gap: var(--space-3);
 	}

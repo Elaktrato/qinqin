@@ -5,6 +5,15 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #357 — themes: the water parts and the water switches (contract 135)
+
+- **The `appearance` row** (`themes/README.md`, `themes/appearance.json`): two new members, `koi` (the koi pond behind
+  Study and the course) and `waterMotion` (whether the water moves), each a boolean, default `true`; anything else
+  parses to the default. Fixture: the defaults, the example row, three parse cases and a write case.
+- **Design rules and base components** (`themes/README.md`): the water parts `RippleMark`, `LotusMark`, `KoiField`,
+  `DoneCheck`, `ServerRings` and `CourseStream` join the component table; every water part is still under
+  `prefers-reduced-motion` and with `waterMotion` off.
+
 ## #355 — themes, auth: the component library's rules, the tag order and the confirm sheet (contract 134)
 
 - **Design rules and base components** (`themes/README.md`): the v0.11.0 rules (design §5) replace the 2026-11-16

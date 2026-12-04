@@ -82,12 +82,12 @@ describe('component gallery', () => {
 		expect(total).toBeGreaterThan(100);
 	});
 
-	it('shows every part of design §9 that the library owns (the frame and the water are #356 and #357)', () => {
+	it('shows every part of design §9 that the library owns (the frame is #356)', () => {
 		const { container } = render(Gallery);
 		const shown = new Set(
 			[...container.querySelectorAll('[data-gallery]')].flatMap((el) => el.getAttribute('data-gallery')!.split(' '))
 		);
-		const parts = ['SectionHeading', 'Row', 'SwitchRow', 'RadioList', 'CheckGrid', 'InlineChoice', 'Stepper', 'SliderRow', 'Tabs', 'Field', 'SearchField', 'Button', 'ActionPair', 'Sheet', 'ConfirmSheet', 'Tag', 'TagList', 'StageMark', 'MasteryRing', 'StageBar', 'Donut', 'GradeRow', 'Face', 'FaceStack', 'IconTile', 'ChatThread', 'ProgressLine', 'StateNote', 'Skeleton', 'Notice', 'UndoStrip', 'Banner'];
+		const parts = ['SectionHeading', 'Row', 'SwitchRow', 'RadioList', 'CheckGrid', 'InlineChoice', 'Stepper', 'SliderRow', 'Tabs', 'Field', 'SearchField', 'Button', 'ActionPair', 'Sheet', 'ConfirmSheet', 'Tag', 'TagList', 'StageMark', 'MasteryRing', 'StageBar', 'Donut', 'GradeRow', 'Face', 'FaceStack', 'IconTile', 'ChatThread', 'ProgressLine', 'StateNote', 'Skeleton', 'Notice', 'UndoStrip', 'Banner', 'RippleMark', 'LotusMark', 'KoiField', 'DoneCheck', 'ServerRings', 'CourseStream'];
 		expect(parts.filter((p) => !shown.has(p))).toEqual([]);
 		// The States board: every kind of state, and loading as grey lines.
 		const kinds = [...container.querySelectorAll('[data-state]')].map((el) => el.getAttribute('data-state'));
