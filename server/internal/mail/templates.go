@@ -26,7 +26,7 @@ const (
 	// address asked for (body only).
 	KindEmailChangeConfirm Kind = "email_change_confirm"
 	KindEmailRemoveConfirm Kind = "email_remove_confirm"
-	KindReminder     Kind = "reminder"
+	KindReminder           Kind = "reminder"
 	// KindOffsiteFailed tells the administrators a scheduled off-site
 	// backup failed (#233).
 	KindOffsiteFailed Kind = "offsite_failed"

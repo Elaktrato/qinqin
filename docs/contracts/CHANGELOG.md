@@ -5,6 +5,20 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #378 — auth: a confirmed address changes only with the old address's consent (contract 139)
+
+- **`PUT /api/account/email`** for an account with a confirmed address starts a pending change instead of
+  replacing the address: the old address gets a confirm-or-cancel link, the new one its code; the answer keeps
+  the old `email` and adds `emailChange`. Without mail: `409 mail_unavailable`. Three requests an hour per
+  account. Accepts `providerConfirmation` as re-authentication. The direct answer adds `emailChange: null`.
+- **New routes** `GET` and `DELETE /api/account/email/change` (session), `POST /api/auth/email-change/confirm`
+  and `/cancel {token}` (public, per-client throttle). `POST /api/account/email/verify` answers
+  `{emailVerified, emailChange}`; `/resend` serves the pending new address.
+- **New fixture** `auth/email-change.json`; `auth/errors.json` meanings of `email_taken`, `mail_unavailable`,
+  `nothing_to_verify`, `token_invalid`. New mails `email_change_confirm`, `email_remove_confirm`. Audit
+  actions `email_change_requested`, `email_change_new_confirmed`, `email_change_old_confirmed`,
+  `email_changed`, `email_change_cancelled`, `email_change_expired`. Migration 107 `email_changes`.
+
 ## #355 — themes, auth: the component library's rules, the tag order and the confirm sheet (contract 134)
 
 - **Design rules and base components** (`themes/README.md`): the v0.11.0 rules (design §5) replace the 2026-11-16

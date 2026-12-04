@@ -416,3 +416,73 @@ func TestAnUnconfirmedAddressStillChangesDirectly(t *testing.T) {
 		t.Errorf("direct change = %d %+v", st, v)
 	}
 }
+
+// docs/contracts/auth/email-change.json: every case is replayed against the
+// server and compared by shape (and the error or status word).
+func TestEmailChangeContractFixturesMatchTheServer(t *testing.T) {
+	fx := readFixture(t, "email-change.json")
+	e, bob := newBob(t)
+	carla := registerUser(t, e.ts.URL, "carla", e.owner)
+	type result struct {
+		status int
+		body   any
+	}
+	got := map[string]result{}
+	call := func(name, method, path, tok string, body any) {
+		st, b := callJSON(t, e.ts, method, path, tok, body)
+		got[name] = result{st, b}
+	}
+	call("none", "GET", "/api/account/email/change", bob, nil)
+	call("direct", "PUT", "/api/account/email", carla, map[string]any{"email": "first@example.org", "currentPassword": "Secret-pass-1-carla"})
+	call("start", "PUT", "/api/account/email", bob, map[string]any{"email": "new@example.org", "currentPassword": bobPassword})
+	call("pending", "GET", "/api/account/email/change", bob, nil)
+	mails := e.waitMails(t, 3)
+	code, token := codeIn(t, mailTo(mails, "new@example.org")[0]), linkToken(t, mailTo(mails, "old@example.org")[0])
+	call("verify_waiting", "POST", "/api/account/email/verify", bob, map[string]any{"code": code})
+	call("confirm_changed", "POST", "/api/auth/email-change/confirm", "", map[string]any{"token": token})
+	call("token_invalid", "POST", "/api/auth/email-change/confirm", "", map[string]any{"token": token})
+	// bob now has new@example.org, confirmed: remove it, confirm from it first.
+	call("start_removal", "PUT", "/api/account/email", bob, map[string]any{"email": nil, "currentPassword": bobPassword})
+	removal := linkToken(t, e.waitMails(t, 5)[4])
+	call("cancel", "POST", "/api/auth/email-change/cancel", "", map[string]any{"token": removal})
+	e.putEmail(t, bob, map[string]any{"email": "third@example.org", "currentPassword": bobPassword})
+	third := e.waitMails(t, 7)
+	call("confirm_waiting", "POST", "/api/auth/email-change/confirm", "", map[string]any{"token": linkToken(t, mailTo(third[5:], "new@example.org")[0])})
+	call("session_cancel", "DELETE", "/api/account/email/change", bob, nil)
+	e.db.Exec(`DELETE FROM smtp_settings`)
+	call("mail_unavailable", "PUT", "/api/account/email", bob, map[string]any{"email": "fourth@example.org", "currentPassword": bobPassword})
+	for name, raw := range fx {
+		if strings.HasPrefix(name, "_") {
+			continue
+		}
+		var c fixtureCase
+		decodeString(t, string(raw), &c)
+		r, ok := got[name]
+		if !ok {
+			t.Errorf("fixture %q is not exercised", name)
+			continue
+		}
+		if r.status != c.Status {
+			t.Errorf("%s: status %d, fixture says %d", name, r.status, c.Status)
+		}
+		if c.Body == nil {
+			if r.body != nil {
+				t.Errorf("%s: body %v, fixture says none", name, r.body)
+			}
+			continue
+		}
+		sameShape(t, "email-change.json/"+name, c.Body, r.body)
+		w, _ := c.Body.(map[string]any)
+		g, _ := r.body.(map[string]any)
+		for _, k := range []string{"error", "status", "verification"} {
+			if w[k] != nil && w[k] != g[k] {
+				t.Errorf("%s: %s %v, fixture says %v", name, k, g[k], w[k])
+			}
+		}
+	}
+	for name := range got {
+		if _, ok := fx[name]; !ok {
+			t.Errorf("case %q has no fixture", name)
+		}
+	}
+}

@@ -1,0 +1,63 @@
+{
+  "_doc": "Changing a confirmed email address (#378, README 'Changing a confirmed address'). PUT /api/account/email for an account whose address is confirmed (verified) starts a pending change instead of replacing it: the old address gets a link (/email-change#t=<token>, 24 hours) to confirm or cancel, the new address a six-digit code for POST /api/account/email/verify (a removal, email null, needs only the old address). The change applies when both agree; until then the account keeps the old address. emailChange: null when nothing is pending; newEmail null means the address is being removed. Replayed against the server by server/internal/api/email_change_test.go; decoded by the web test lib/api/emailChange.test.ts. Requests show <token> and <code> where the mails carry the real values.",
+  "start": {
+    "request": {"method": "PUT", "path": "/api/account/email", "body": {"email": "new@example.org", "currentPassword": "<password>"}},
+    "status": 200,
+    "body": {"email": "old@example.org", "emailVerified": true, "verification": "sent", "emailChange": {"newEmail": "new@example.org", "newConfirmed": false, "oldConfirmed": false, "createdAt": "2026-12-04T10:00:00Z", "expiresAt": "2026-12-05T10:00:00Z"}}
+  },
+  "start_removal": {
+    "request": {"method": "PUT", "path": "/api/account/email", "body": {"email": null, "currentPassword": "<password>"}},
+    "status": 200,
+    "body": {"email": "old@example.org", "emailVerified": true, "verification": "none", "emailChange": {"newEmail": null, "newConfirmed": true, "oldConfirmed": false, "createdAt": "2026-12-04T10:00:00Z", "expiresAt": "2026-12-05T10:00:00Z"}}
+  },
+  "direct": {
+    "request": {"method": "PUT", "path": "/api/account/email", "body": {"email": "first@example.org", "currentPassword": "<password>"}},
+    "status": 200,
+    "body": {"email": "first@example.org", "emailVerified": false, "verification": "sent", "emailChange": null}
+  },
+  "pending": {
+    "request": {"method": "GET", "path": "/api/account/email/change"},
+    "status": 200,
+    "body": {"emailChange": {"newEmail": "new@example.org", "newConfirmed": false, "oldConfirmed": false, "createdAt": "2026-12-04T10:00:00Z", "expiresAt": "2026-12-05T10:00:00Z"}}
+  },
+  "none": {
+    "request": {"method": "GET", "path": "/api/account/email/change"},
+    "status": 200,
+    "body": {"emailChange": null}
+  },
+  "verify_waiting": {
+    "request": {"method": "POST", "path": "/api/account/email/verify", "body": {"code": "<code>"}},
+    "status": 200,
+    "body": {"emailVerified": true, "emailChange": {"newEmail": "new@example.org", "newConfirmed": true, "oldConfirmed": false, "createdAt": "2026-12-04T10:00:00Z", "expiresAt": "2026-12-05T10:00:00Z"}}
+  },
+  "confirm_waiting": {
+    "request": {"method": "POST", "path": "/api/auth/email-change/confirm", "body": {"token": "<token>"}},
+    "status": 200,
+    "body": {"status": "confirmed"}
+  },
+  "confirm_changed": {
+    "request": {"method": "POST", "path": "/api/auth/email-change/confirm", "body": {"token": "<token>"}},
+    "status": 200,
+    "body": {"status": "changed"}
+  },
+  "cancel": {
+    "request": {"method": "POST", "path": "/api/auth/email-change/cancel", "body": {"token": "<token>"}},
+    "status": 200,
+    "body": {"status": "cancelled"}
+  },
+  "session_cancel": {
+    "request": {"method": "DELETE", "path": "/api/account/email/change"},
+    "status": 204,
+    "body": null
+  },
+  "token_invalid": {
+    "request": {"method": "POST", "path": "/api/auth/email-change/confirm", "body": {"token": "<token>"}},
+    "status": 400,
+    "body": {"error": "token_invalid", "message": "This link is not valid any more. If the change is still wanted, it has to be asked for again."}
+  },
+  "mail_unavailable": {
+    "request": {"method": "PUT", "path": "/api/account/email", "body": {"email": "new@example.org", "currentPassword": "<password>"}},
+    "status": 409,
+    "body": {"error": "mail_unavailable", "message": "A confirmed email address can only be changed when this server can send email. Ask an administrator."}
+  }
+}

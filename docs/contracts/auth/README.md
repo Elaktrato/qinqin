@@ -27,6 +27,7 @@ examples of its throttling subset and a test checks that both agree on every cod
 | `passkeys.json` | Passkeys (WebAuthn, #156): sign-in, the second step, register, list, rename, remove, confirmation of sensitive actions and every refusal (decoded by Go and web tests) |
 | `oidc.json` | Sign-in providers (OpenID Connect, #337): start, the callback's redirect, completion (sign-in, link, confirmation), linked accounts, unlinking, the admin provider routes and every refusal (decoded by Go and web tests) |
 | `reset.json` | Reset link check and use (a login-shaped answer) |
+| `email-change.json` | Changing or removing a confirmed address (#378): the pending change, the new address's code, the old address's confirm and cancel link, the session's cancel and the refusals (replayed by Go, decoded by the web test) |
 | `tokens.json` | Personal access tokens: create (the token is shown once), list, revoke one / all, and every refusal of the token gate |
 | `permissions.json` | GENERATED from the route table: the permission table (rule `auth/permissions`, below): every route with its access, the restrictions it accepts, its access token rule and the ownership it enforces |
 | `tokens-routes.json` | GENERATED from the route table: every route an access token may use, its scope and how a workspace-limited token fares (`any`, `query`, `refused`) |
@@ -278,6 +279,37 @@ credentials -> [mfa] -> [password change] -> [enrolment] -> full.
   ever go to the account that verified the address. Administrators still see `409 email_taken` (an address
   they enter counts as verified). A client shows `email_taken` on the verify step as "this address is
   already in use on another account: use another address".
+- **Changing a confirmed address (#378, `email-change.json`).** When the account's address is confirmed
+  (verified), `PUT /api/account/email` with another address, or with `null`, does not replace it: after the
+  usual re-authentication (password and the second step, a passkey confirmation, or a linked-account
+  confirmation `providerConfirmation`) it starts a **pending change** and answers `200` with the unchanged
+  `email`, `emailVerified: true`, `verification` (`sent`: a code went to the new address; `none` for a removal)
+  and `emailChange`. The change applies only when **both** sides agree:
+  - the **old address** consents: it gets a link `/email-change#t=<token>` (256-bit, only its SHA-256 stored,
+    24 hours). The page posts `POST /api/auth/email-change/confirm {token}` (`200 {status: "confirmed"}` while
+    the new address is still to be proven, `{status: "changed"}` when the change applied) or
+    `POST /api/auth/email-change/cancel {token}` (`200 {status: "cancelled"}`). The link confirms once; it can
+    still cancel until the change applies. Unknown, expired, replaced, cancelled or applied: `400
+    token_invalid`. Both are public routes (no session), throttled per client like reset links. The token
+    stays in the fragment, so it never reaches a server log or a mail scanner's request.
+  - the **new address** is proven with the six-digit code mailed to it, entered in the session that asked
+    (`POST /api/account/email/verify {code}`, the same challenge rules; answers `{emailVerified: true,
+    emailChange}`; `409 email_taken` drops the change when another account proved the address first).
+    `POST /api/account/email/resend` sends the pending address a new code. A removal needs no code.
+  Until then the account keeps its old address for everything (reset links, sign-in and second-step codes).
+  Completion stores the new address as verified (or removes it), drops pending reset links and mails the
+  old address the "address changed" notice. `GET /api/account/email/change` answers `{emailChange: {newEmail,
+  newConfirmed, oldConfirmed, createdAt, expiresAt} | null}` (`newEmail: null`: a removal); `DELETE` cancels
+  the session's own change (`204`, also when there is none). One pending change per account: a new request
+  replaces it (the old link stops working). It ends after 24 hours, and with every containment action
+  (password change or reset, signing out, a two-step reset, disabling), when the address is set directly
+  (an administrator, or saving the current address again) and with the account. **Without mail** a
+  confirmed address does not change: `409 mail_unavailable` (an administrator can set it). At most three
+  requests an hour per account (`429 rate_limited`). An unconfirmed or missing address still changes
+  directly, as before. Audit actions (no address, no token): `email_change_requested` (`to`: an address or a
+  removal), `email_change_new_confirmed`, `email_change_old_confirmed`, `email_changed` (`to`),
+  `email_change_cancelled` (`reason`: `session`, `old_address`, `replaced`, `containment`, `address_set`,
+  `taken`, `address_changed`), `email_change_expired`.
 - The client never computes TOTP and never stores a challenge beyond its screen.
 
 ## Passkeys (WebAuthn, #156; `passkeys.json`)
