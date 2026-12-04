@@ -17,6 +17,9 @@ test.use({ viewport: PHONE, hasTouch: true, isMobile: true, serviceWorkers: 'blo
 async function padBox(page: Page) {
 	const pad = page.getByTestId('handwriting-pad');
 	await expect(pad).toBeVisible();
+	// The 52 px buttons (#355) push the pad below the fold on a phone, behind the sticky answer bar: draw on it the way
+	// a person would, after scrolling it to the middle of the screen.
+	await pad.evaluate((el) => el.scrollIntoView({ block: 'center' }));
 	return (await pad.boundingBox())!;
 }
 
