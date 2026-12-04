@@ -53,14 +53,6 @@ input::placeholder,textarea::placeholder{color:inherit;opacity:.55}
       <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 600">Stronger contrast</span><span style="font-size: 12px; color: {{c.muted}}">Darker text and lines in both themes</span></span>
       <span style="flex-shrink: 0; width: 44px; height: 26px; border-radius: 13px; background: {{contrast.track}}; display: flex; align-items: center; padding: 3px; box-sizing: border-box; justify-content: {{contrast.side}}"><span style="width: 20px; height: 20px; border-radius: 10px; background: {{contrast.knob}}"></span></span>
     </button>
-    <button role="switch" aria-checked="{{big.checked}}" onClick="{{big.toggle}}" style="display: flex; align-items: center; gap: 12px; min-height: 54px; padding: 0; border: none; border-bottom: 1px solid {{c.hair}}; background: transparent; color: {{c.text}}; font: inherit; text-align: left">
-      <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 600">Bigger buttons</span><span style="font-size: 12px; color: {{c.muted}}">Every tap target at least 56 px</span></span>
-      <span style="flex-shrink: 0; width: 44px; height: 26px; border-radius: 13px; background: {{big.track}}; display: flex; align-items: center; padding: 3px; box-sizing: border-box; justify-content: {{big.side}}"><span style="width: 20px; height: 20px; border-radius: 10px; background: {{big.knob}}"></span></span>
-    </button>
-    <button role="switch" aria-checked="{{motion.checked}}" onClick="{{motion.toggle}}" style="display: flex; align-items: center; gap: 12px; min-height: 54px; padding: 0; border: none; border-bottom: 1px solid {{c.hair}}; background: transparent; color: {{c.text}}; font: inherit; text-align: left">
-      <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 600">Less movement</span><span style="font-size: 12px; color: {{c.muted}}">No ripples, koi or card flips</span></span>
-      <span style="flex-shrink: 0; width: 44px; height: 26px; border-radius: 13px; background: {{motion.track}}; display: flex; align-items: center; padding: 3px; box-sizing: border-box; justify-content: {{motion.side}}"><span style="width: 20px; height: 20px; border-radius: 10px; background: {{motion.knob}}"></span></span>
-    </button>
     <button role="switch" aria-checked="{{focus.checked}}" onClick="{{focus.toggle}}" style="display: flex; align-items: center; gap: 12px; min-height: 54px; padding: 0; border: none; border-bottom: 1px solid {{c.hair}}; background: transparent; color: {{c.text}}; font: inherit; text-align: left">
       <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 600">Reading ruler</span><span style="font-size: 12px; color: {{c.muted}}">A soft band follows the line you’re on in the reader</span></span>
       <span style="flex-shrink: 0; width: 44px; height: 26px; border-radius: 13px; background: {{focus.track}}; display: flex; align-items: center; padding: 3px; box-sizing: border-box; justify-content: {{focus.side}}"><span style="width: 20px; height: 20px; border-radius: 10px; background: {{focus.knob}}"></span></span>
@@ -100,7 +92,7 @@ class Component extends DCLogic {
     const rowsOf = (rows) => rows.map(([name, sub, value, href, tone]) => ({ name, sub, value: value ?? '', href: href ?? '#', color: tone === 'muted' ? c.muted : c.text, valueColor: tone === 'accent' ? c.accent : tone === 'bad' ? c.bad : tone === 'good' ? c.good : c.muted }));
     const rulesFor = (pw) => [['12 characters or more', pw.length >= 12], ['A number', /\d/.test(pw)], ['An uppercase letter', /[A-Z]/.test(pw)], ['A lowercase letter', /[a-z]/.test(pw)], ['A special character', /[^A-Za-z0-9]/.test(pw)]].map(([label, ok]) => ({ label, mark: ok ? '✓' : '·', color: ok ? c.good : c.muted }));
     return { theme, c, font: tabsOf(['Figtree', 'Atkinson', 'Lexend'], this.state.font, 'font'), spacing: tabsOf(['Normal', 'Wide'], this.state.spacing, 'spacing'), lines: tabsOf(['1.5', '1.8', '2.1'], this.state.lines, 'lines'),
-      contrast: sw('contrast'), big: sw('big'), motion: sw('motion'), focus: sw('focus'),
+      contrast: sw('contrast'), focus: sw('focus'),
       fontFamily: this.state.font === 'Figtree' ? 'Figtree, sans-serif' : this.state.font === 'Atkinson' ? '"Atkinson Hyperlegible", Verdana, sans-serif' : 'Lexend, Verdana, sans-serif', lh: this.state.lines, ls: this.state.spacing === 'Wide' ? '0.06em' : '0'  };
   }
 }
