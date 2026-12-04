@@ -1,0 +1,59 @@
+{
+  "doc": "The web app's session cookie (#377; README 'Session cookie'). The session token is an HttpOnly cookie; the page keeps only the session key (hex SHA-256 of keyLabel + token) and sends it as the CSRF header. The example tokens are made-up values, not real sessions. Go: server/internal/api/sessioncookie_contract_test.go. Web: apps/web/src/lib/api/sessionCookieContract.test.ts.",
+  "names": {
+    "cookie": "qinqin_session",
+    "secureCookie": "__Host-qinqin_session",
+    "csrfHeader": "X-Qinqin-Csrf",
+    "signedOut": "-",
+    "storageKey": "qinqin.sessionKey",
+    "legacyStorageKey": "qinqin.token",
+    "partitionCredential": "Session <key>"
+  },
+  "keyLabel": "qinqin session key v1\u0000",
+  "keys": [
+    { "token": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef", "key": "cf0e2407c4b74bff2e114653dd8637b3f47babfbe34873ffd2c04b30b5a86108" },
+    { "token": "fedcba9876543210fedcba9876543210fedcba9876543210fedcba9876543210", "key": "d5558c759a8789131dfd7183c4f6c0a38457177b5c91fc8573e030fa082916da" }
+  ],
+  "setCookie": {
+    "doc": "A new session (Max-Age: the absolute lifetime, 365 days; a moved session: what is left of it). Secure and the __Host- name when the site is https: an https QINQIN_PUBLIC_URL, TLS, or a trusted proxy's X-Forwarded-Proto: https.",
+    "http": "qinqin_session=0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef; Path=/; Max-Age=31536000; HttpOnly; SameSite=Strict",
+    "https": "__Host-qinqin_session=0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef; Path=/; Max-Age=31536000; HttpOnly; Secure; SameSite=Strict"
+  },
+  "clearCookie": {
+    "doc": "Sent on a 401 to a request whose cookie and key matched, and on a state-changing request that ended its own session (logout, revoking it, signing out everywhere, deleting the account).",
+    "http": ["qinqin_session=; Path=/; Max-Age=0; HttpOnly; SameSite=Strict", "__Host-qinqin_session=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Strict"]
+  },
+  "signIn": {
+    "doc": "Every sign-in answer that makes a session (POST /api/auth/login, /login/mfa, /email-login/verify, /passkey/finish, /login/mfa/passkey/finish, /oidc/complete, /reset). With the header (any value; the web app sends '-' or its key): the cookie is set and the body names the key instead of the token. Without it: unchanged, the bearer token in the body (login-responses.json).",
+    "request": { "method": "POST", "path": "/api/auth/login", "headers": { "X-Qinqin-Csrf": "-" }, "body": { "username": "alice", "password": "<password>" } },
+    "status": 200,
+    "setCookie": "http",
+    "body": {
+      "status": "ok",
+      "session": "cf0e2407c4b74bff2e114653dd8637b3f47babfbe34873ffd2c04b30b5a86108",
+      "user": { "id": 1, "username": "alice", "admin": false, "email": null, "emailVerified": false, "mustChangePassword": false, "createdAt": "2026-11-15T12:00:00Z" }
+    }
+  },
+  "move": {
+    "doc": "POST /api/auth/session/cookie: a bearer session (the web app before #377) moves to the cookie. The token is replaced in place (same session: id, level, device, creation time); the old token stops working. Errors: 400 bad_request without a bearer session token or without the header; 401 unauthorized for an unknown or already moved token; 403 token_not_allowed for an access token.",
+    "request": { "method": "POST", "path": "/api/auth/session/cookie", "headers": { "Authorization": "Bearer <session token>", "X-Qinqin-Csrf": "-" }, "body": {} },
+    "status": 200,
+    "setCookie": "http (Max-Age: the rest of the session's 365 days)",
+    "body": { "session": "<the new token's key>" }
+  },
+  "requests": {
+    "doc": "Whether the cookie (token keys[0].token) authenticates a request. Any other answer is the anonymous one: the cookie is ignored, never an error.",
+    "cases": [
+      { "name": "the cookie and its key", "headers": { "X-Qinqin-Csrf": "cf0e2407c4b74bff2e114653dd8637b3f47babfbe34873ffd2c04b30b5a86108" }, "session": true },
+      { "name": "same-origin fetch", "headers": { "X-Qinqin-Csrf": "cf0e2407c4b74bff2e114653dd8637b3f47babfbe34873ffd2c04b30b5a86108", "Sec-Fetch-Site": "same-origin" }, "session": true },
+      { "name": "no key", "headers": {}, "session": false },
+      { "name": "signed-out marker", "headers": { "X-Qinqin-Csrf": "-" }, "session": false },
+      { "name": "another session's key", "headers": { "X-Qinqin-Csrf": "d5558c759a8789131dfd7183c4f6c0a38457177b5c91fc8573e030fa082916da" }, "session": false },
+      { "name": "the token as the key", "headers": { "X-Qinqin-Csrf": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef" }, "session": false },
+      { "name": "upper-case key", "headers": { "X-Qinqin-Csrf": "CF0E2407C4B74BFF2E114653DD8637B3F47BABFBE34873FFD2C04B30B5A86108" }, "session": false },
+      { "name": "another site", "headers": { "X-Qinqin-Csrf": "cf0e2407c4b74bff2e114653dd8637b3f47babfbe34873ffd2c04b30b5a86108", "Sec-Fetch-Site": "cross-site" }, "session": false },
+      { "name": "a sibling subdomain", "headers": { "X-Qinqin-Csrf": "cf0e2407c4b74bff2e114653dd8637b3f47babfbe34873ffd2c04b30b5a86108", "Sec-Fetch-Site": "same-site" }, "session": false },
+      { "name": "an Authorization header", "headers": { "X-Qinqin-Csrf": "cf0e2407c4b74bff2e114653dd8637b3f47babfbe34873ffd2c04b30b5a86108", "Authorization": "Bearer qq_pat_example" }, "session": false }
+    ]
+  }
+}

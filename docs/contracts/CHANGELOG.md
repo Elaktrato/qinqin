@@ -5,6 +5,17 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #377 — auth: the web app's session moves to an HttpOnly cookie (contract 138)
+
+- **Session cookie** (new `auth/session-cookie.json`, README "Session cookie"): a sign-in that sends `X-Qinqin-Csrf`
+  sets `qinqin_session` (`__Host-qinqin_session` with `Secure` on https), `HttpOnly`, `SameSite=Strict`, and answers
+  `session` (the session key) instead of `token`. The cookie authenticates only with its key in `X-Qinqin-Csrf` and
+  never from another site; otherwise the request is anonymous. 401s and requests that end their own session clear it.
+- **New route** `POST /api/auth/session/cookie`: a bearer session moves to the cookie (its token replaced in place).
+- **Unchanged:** a sign-in without the header still answers the bearer token (`login-responses.json`); access tokens
+  and the add-on (which never sends the header).
+- **Service worker:** a cookie session's partition is the digest of `Session <key>`.
+
 ## #355 — themes, auth: the component library's rules, the tag order and the confirm sheet (contract 134)
 
 - **Design rules and base components** (`themes/README.md`): the v0.11.0 rules (design §5) replace the 2026-11-16
