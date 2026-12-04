@@ -59,47 +59,54 @@
 	/* Not studied: the empty track with a dashed outline (stage 0 is an
 	   outline, not a fill: its ramp step is ~1:1 against stage 1's). --muted
 	   is the ≥ 3:1 edge; --line is a hairline below 3:1 in 14 of 15 themes. */
-	.st-unknown {
+	.st-none {
 		background: transparent;
 		outline: 1px dashed var(--muted);
 		outline-offset: -1px;
 		min-width: 0;
 	}
 
-	.st-fresh {
-		background: var(--mastery-1);
+	.st-new {
+		background: var(--stage-new);
 	}
 
 	.st-learning {
-		background: var(--mastery-2);
+		background: var(--stage-learning);
+	}
+
+	.st-young {
+		background: var(--stage-young);
 	}
 
 	.st-mature {
-		background: var(--mastery-3);
+		background: var(--stage-mature);
 	}
 
-	.st-learned {
-		background: var(--mastery-4);
+	.st-mastered {
+		background: var(--stage-mastered);
 	}
 
 	@media (forced-colors: active) {
 		.bar {
 			border-color: CanvasText;
 		}
-		.st-unknown {
+		.st-none {
 			outline-color: CanvasText;
 			outline-style: dotted;
 		}
-		.st-fresh {
+		.st-new {
 			border: 1px dashed CanvasText;
 		}
 		.st-learning {
 			border: 1px solid CanvasText;
 		}
-		.st-mature {
+		.st-young {
 			border: 2px solid CanvasText;
 		}
-		.st-learned {
+		.st-mature {
+			border: 3px solid CanvasText;
+		}
+		.st-mastered {
 			border: 3px double CanvasText;
 		}
 	}

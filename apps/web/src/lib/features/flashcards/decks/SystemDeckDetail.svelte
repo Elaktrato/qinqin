@@ -4,7 +4,8 @@
 	import { goto } from '$app/navigation';
 	import { getSchemes } from '$lib/api/schemes';
 	import type { EntryBase } from '$lib/api/types';
-	import { WORD_STATES, classifySchedule } from '$lib/stats/wordStates';
+	import { WORD_STATES } from '$lib/stats/wordStates';
+	import { wordStage } from '$lib/stages/stages';
 	import { errorText } from '$lib/api/apiErrors';
 	import { saveConfig } from '../session/session';
 	import { here } from '$lib/routing/here';
@@ -76,7 +77,7 @@
 	function stateLabel(entryId: number): string {
 		const cardId = vocabByEntry.get(entryId);
 		if (cardId === undefined || data === null) return t('flashcards.system.notStudied');
-		const state = classifySchedule(data.index.get(cardId) ?? null);
+		const state = wordStage(data.index.get(cardId) ?? null);
 		return WORD_STATES.find((s) => s.state === state)?.label ?? t('flashcards.system.notStudied');
 	}
 

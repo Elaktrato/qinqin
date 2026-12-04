@@ -1,10 +1,11 @@
 <script lang="ts">
 	// The theme editor's live preview (#311): real parts of the app painted with the draft — a flashcard with its
-	// grade buttons, reader text with word marks, a highlight and the lookup popup, buttons and tags, and the mastery
+	// grade buttons, reader text with word marks, a highlight and the lookup popup, buttons and tags, and the stage
 	// ramp of the heatmap. The draft's tokens are custom properties on this box only (previewStyle: `--name: #hex`
 	// and nothing else), so the rest of the page keeps the painted theme. The samples are inert: nothing in them can
 	// be focused or pressed.
 	import { t } from '$lib/i18n';
+	import { STAGES } from '$lib/stages/stages';
 	import { previewStyle } from '$lib/theme/editor';
 	import type { Theme } from '$lib/theme/types';
 	import { Button, Tag } from '$lib/ui';
@@ -54,8 +55,8 @@
 						<Button variant="filled">{t('settings.themeEditor.preview.filled')}</Button>
 						<Button tone="danger">{t('settings.themeEditor.preview.danger')}</Button>
 					</div>
-					<div class="mastery" aria-hidden="true">
-						{#each [0, 1, 2, 3, 4] as stage (stage)}<span class="cell m{stage}"></span>{/each}
+					<div class="stages" aria-hidden="true">
+						{#each STAGES as stage (stage)}<span class="cell st-{stage}"></span>{/each}
 					</div>
 					<p class="muted">{t('settings.themeEditor.preview.muted')}</p>
 				</section>
@@ -209,7 +210,7 @@
 		flex-wrap: wrap;
 		gap: var(--space-2);
 	}
-	.mastery {
+	.stages {
 		display: flex;
 		gap: var(--space-1);
 	}
@@ -218,20 +219,23 @@
 		height: 1.5rem;
 		border-radius: 4px;
 	}
-	.m0 {
+	.st-none {
 		box-sizing: border-box;
-		border: 1px solid var(--mastery-0);
+		border: 1px solid var(--stage-none);
 	}
-	.m1 {
-		background: var(--mastery-1);
+	.st-new {
+		background: var(--stage-new);
 	}
-	.m2 {
-		background: var(--mastery-2);
+	.st-learning {
+		background: var(--stage-learning);
 	}
-	.m3 {
-		background: var(--mastery-3);
+	.st-young {
+		background: var(--stage-young);
 	}
-	.m4 {
-		background: var(--mastery-4);
+	.st-mature {
+		background: var(--stage-mature);
+	}
+	.st-mastered {
+		background: var(--stage-mastered);
 	}
 </style>

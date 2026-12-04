@@ -274,7 +274,7 @@ describe('scheduleIndex', () => {
 			['c-vocab-1', { state: 2, stability: 500, difficulty: 3, due: '2026-03-09T00:00:00.000Z' }]
 		]);
 		const got = deckNumbers({ deckId: 'd1', cards, decks: [deck('d1')], reviews, index, kinds: ['vocab'], now: NOW, w: DEFAULT_W, ctx: { ...UTC_CONTEXT, day: utcDay as never }, addDays });
-		expect(got.states.mature).toBe(1);
+		expect(got.states.mastered).toBe(1);
 		expect(got.mastered).toBe(1);
 		expect(got.due).toBe(1);
 	});

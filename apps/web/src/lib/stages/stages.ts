@@ -80,12 +80,12 @@ export function stageToken(stage: Stage): string {
 }
 
 const LABELS: Record<Stage, MessageKey> = {
-	none: 'stage.none',
-	new: 'stage.new',
-	learning: 'stage.learning',
-	young: 'stage.young',
-	mature: 'stage.mature',
-	mastered: 'stage.mastered'
+	none: 'study.stage.none',
+	new: 'study.stage.new',
+	learning: 'study.stage.learning',
+	young: 'study.stage.young',
+	mature: 'study.stage.mature',
+	mastered: 'study.stage.mastered'
 };
 
 /** stageLabel is a stage's visible name (also the accessible name next to its colour). */

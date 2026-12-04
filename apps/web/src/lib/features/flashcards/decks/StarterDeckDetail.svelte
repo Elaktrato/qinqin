@@ -3,7 +3,8 @@
 	import { readingBeside } from '$lib/entry/displayForm';
 	import { getFrequencyPacks } from '$lib/api/frequency';
 	import type { StarterEntry } from '$lib/api/frequency';
-	import { WORD_STATES, classifySchedule } from '$lib/stats/wordStates';
+	import { WORD_STATES } from '$lib/stats/wordStates';
+	import { wordStage } from '$lib/stages/stages';
 	import { errorText } from '$lib/api/apiErrors';
 	import { knownEntries } from '$lib/studycore/known';
 	import { PartialPushError } from '$lib/sync/push';
@@ -92,7 +93,7 @@
 	function stateLabel(entryId: number): string {
 		const cardId = vocabByEntry.get(entryId);
 		if (cardId === undefined || data === null) return t('flashcards.system.notStudied');
-		const state = classifySchedule(data.index.get(cardId) ?? null);
+		const state = wordStage(data.index.get(cardId) ?? null);
 		return WORD_STATES.find((s) => s.state === state)?.label ?? t('flashcards.system.notStudied');
 	}
 

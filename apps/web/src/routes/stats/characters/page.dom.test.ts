@@ -45,7 +45,7 @@ function mastery(): Map<string, CharMastery> {
 	return new Map(
 		CHARS.map((char, index) => [
 			char.c,
-			{ score: SCORES[index], stage: 'unknown', reviewedCards: 0 }
+			{ score: SCORES[index], stage: 'none', reviewedCards: 0 }
 		])
 	);
 }
@@ -134,30 +134,31 @@ describe('Stats → Characters', () => {
 		const container = await ready();
 		const cells = [...container.querySelectorAll<HTMLElement>('.cell')];
 		const stages = cells.map((cell) => [...cell.classList].find((name) => name.startsWith('st-')));
-		expect(stages).toEqual(['st-unknown', 'st-fresh', 'st-learning', 'st-mature', 'st-learned']);
+		expect(stages).toEqual(['st-none', 'st-new', 'st-learning', 'st-young', 'st-mastered']);
 		expect(cells.map((cell) => cell.getAttribute('aria-label'))).toEqual([
 			'一, not studied',
-			'二, started',
-			'三, growing',
-			'四, solid',
-			'五, learned'
+			'二, new',
+			'三, learning',
+			'四, young',
+			'五, mastered'
 		]);
 	});
 
-	it('the legend lists the five stage names with decorative swatches, in order', async () => {
+	it('the legend lists the stage names with decorative swatches, in order', async () => {
 		const container = await ready();
 		const legend = screen.getByRole('list', { name: 'Stages' });
 		expect([...legend.querySelectorAll('li')].map((li) => li.textContent?.trim())).toEqual([
 			'Not studied',
-			'Started',
-			'Growing',
-			'Solid',
-			'Learned'
+			'New',
+			'Learning',
+			'Young',
+			'Mature',
+			'Mastered'
 		]);
 		for (const swatch of legend.querySelectorAll('.swatch')) {
 			expect(swatch.getAttribute('aria-hidden')).toBe('true');
 		}
-		expect(container.querySelectorAll('.stage-legend .swatch')).toHaveLength(5);
+		expect(container.querySelectorAll('.stage-legend .swatch')).toHaveLength(6);
 	});
 
 	it('goes by HSK in a Chinese workspace with nothing outside: map, counts and Grading (#163)', async () => {
@@ -369,8 +370,8 @@ describe('the mastery map in the single-hue ramp (source checks)', () => {
 	});
 
 	it('the stage-0 cell is an outline, not a fill', () => {
-		expect(charGrid).toMatch(/\.st-unknown\s*\{[^}]*box-shadow:\s*inset 0 0 0 1px var\(--muted\)/);
-		expect(charGrid).toMatch(/\.st-unknown\s*\{[^}]*background:\s*transparent/);
+		expect(charGrid).toMatch(/\.st-none\s*\{[^}]*box-shadow:\s*inset 0 0 0 1px var\(--muted\)/);
+		expect(charGrid).toMatch(/\.st-none\s*\{[^}]*background:\s*transparent/);
 	});
 
 	it('cells are 34px on desktop and 30px on the phone', () => {

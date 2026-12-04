@@ -57,7 +57,7 @@
    "expect": {
     "学": {
      "score": 51,
-     "stage": "mature",
+     "stage": "young",
      "reviewedCards": 3
     },
     "习": {
@@ -67,7 +67,7 @@
     },
     "生": {
      "score": 12,
-     "stage": "fresh",
+     "stage": "new",
      "reviewedCards": 1
     }
    }
@@ -180,7 +180,7 @@
    "expect": {
     "水": {
      "score": 19,
-     "stage": "fresh",
+     "stage": "new",
      "reviewedCards": 1
     }
    }
@@ -231,12 +231,12 @@
    "expect": {
     "火": {
      "score": 7,
-     "stage": "fresh",
+     "stage": "new",
      "reviewedCards": 1
     },
     "山": {
      "score": 7,
-     "stage": "fresh",
+     "stage": "new",
      "reviewedCards": 1
     }
    }
@@ -266,7 +266,7 @@
    "expect": {
     "": {
      "score": 0,
-     "stage": "unknown",
+     "stage": "none",
      "reviewedCards": 0
     },
     "木": {
@@ -323,53 +323,15 @@
    "expect": {
     "大": {
      "score": 100,
-     "stage": "learned",
+     "stage": "mastered",
      "reviewedCards": 1
     },
     "小": {
      "score": 0,
-     "stage": "unknown",
+     "stage": "none",
      "reviewedCards": 2
     }
    }
-  }
- ],
- "stages": [
-  {
-   "score": 0,
-   "stage": "unknown"
-  },
-  {
-   "score": 1,
-   "stage": "fresh"
-  },
-  {
-   "score": 24,
-   "stage": "fresh"
-  },
-  {
-   "score": 25,
-   "stage": "learning"
-  },
-  {
-   "score": 49,
-   "stage": "learning"
-  },
-  {
-   "score": 50,
-   "stage": "mature"
-  },
-  {
-   "score": 79,
-   "stage": "mature"
-  },
-  {
-   "score": 80,
-   "stage": "learned"
-  },
-  {
-   "score": 100,
-   "stage": "learned"
   }
  ],
  "cells": [
@@ -393,7 +355,7 @@
     },
     "學": {
      "score": 85,
-     "stage": "learned",
+     "stage": "mastered",
      "reviewedCards": 1
     }
    },
@@ -401,7 +363,7 @@
     {
      "c": "学",
      "score": 85,
-     "stage": "learned",
+     "stage": "mastered",
      "reviewedCards": 1
     }
    ]
@@ -421,12 +383,12 @@
    "mastery": {
     "国": {
      "score": 60,
-     "stage": "mature",
+     "stage": "young",
      "reviewedCards": 1
     },
     "國": {
      "score": 60,
-     "stage": "mature",
+     "stage": "young",
      "reviewedCards": 4
     }
    },
@@ -434,7 +396,7 @@
     {
      "c": "国",
      "score": 60,
-     "stage": "mature",
+     "stage": "young",
      "reviewedCards": 4
     }
    ]
@@ -458,7 +420,7 @@
    "mastery": {
     "龙": {
      "score": 0,
-     "stage": "unknown",
+     "stage": "none",
      "reviewedCards": 0
     }
    },
@@ -466,13 +428,13 @@
     {
      "c": "龍",
      "score": 0,
-     "stage": "unknown",
+     "stage": "none",
      "reviewedCards": 0
     },
     {
      "c": "一",
      "score": 0,
-     "stage": "unknown",
+     "stage": "none",
      "reviewedCards": 0
     }
    ]

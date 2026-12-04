@@ -1,5 +1,5 @@
 // Mastery stage 0 ("not studied") against stage 1: the ramp's first two
-// steps (--mastery-0 = hair, --mastery-1 = accent at 14%) are about 1.0-1.05:1
+// steps (--stage-none = hair, --stage-new = accent at 14%) are about 1.0-1.05:1
 // apart in every theme, so colour cannot tell them apart. Stage 0 is drawn
 // as the contract says -- no fill, an outline -- and the outline carries a
 // shape cue. Its colour is --muted, at least 3:1 on the panel in every
@@ -15,10 +15,10 @@ import summary from '$lib/widgets/CharacterMapSummary.svelte?raw';
 import tip from './CellTip.svelte?raw';
 import page from '../../../routes/stats/characters/+page.svelte?raw';
 
-/** The declarations of the rules whose selector ends in `.st-unknown`. */
+/** The declarations of the rules whose selector ends in `.st-none`. */
 function unknown(src: string): string {
 	const css = src.slice(src.indexOf('<style>'));
-	return [...css.matchAll(/[^{}]*\.st-unknown\s*\{([^}]*)\}/g)].map((m) => m[1]).join(';');
+	return [...css.matchAll(/[^{}]*\.st-none\s*\{([^}]*)\}/g)].map((m) => m[1]).join(';');
 }
 
 describe.each([
@@ -29,7 +29,7 @@ describe.each([
 ])('%s', (_name, src) => {
 	it('draws stage 0 without the ramp fill', () => {
 		const d = unknown(src);
-		expect(d).not.toMatch(/--mastery-0|--st-unknown-bar/);
+		expect(d).not.toMatch(/--stage-none|--st-none-bar/);
 		expect(d).toMatch(/transparent/);
 	});
 
@@ -54,7 +54,7 @@ describe('the map cell and its legend cues', () => {
 	});
 
 	it('CharacterMapSummary’s stage-0 edge is --muted', () => {
-		expect(summary).toMatch(/--st-unknown-edge:\s*var\(--muted\)/);
+		expect(summary).toMatch(/--st-none-edge:\s*var\(--muted\)/);
 	});
 
 	it('--muted is at least 3:1 on every built-in panel', () => {

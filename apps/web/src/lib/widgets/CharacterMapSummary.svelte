@@ -141,12 +141,13 @@
 		height: 100%;
 
 		--st-edge: var(--hair);
-		--st-unknown-bg: color-mix(in srgb, currentColor 4%, transparent);
-		--st-unknown-edge: var(--muted);
-		--st-fresh-bar: var(--mastery-1);
-		--st-learning-bar: var(--mastery-2);
-		--st-mature-bar: var(--mastery-3);
-		--st-learned-bar: var(--mastery-4);
+		--st-none-bg: color-mix(in srgb, currentColor 4%, transparent);
+		--st-none-edge: var(--muted);
+		--st-new-bar: var(--stage-new);
+		--st-learning-bar: var(--stage-learning);
+		--st-young-bar: var(--stage-young);
+		--st-mature-bar: var(--stage-mature);
+		--st-mastered-bar: var(--stage-mastered);
 	}
 
 	.total {
@@ -179,26 +180,30 @@
 	}
 
 	/* Not studied: no fill, a dashed outline (as the map's own legend). */
-	.st-unknown {
+	.st-none {
 		background: transparent;
 		border-style: dashed;
-		border-color: var(--st-unknown-edge);
+		border-color: var(--st-none-edge);
 	}
 
-	.st-fresh {
-		background: var(--st-fresh-bar);
+	.st-new {
+		background: var(--st-new-bar);
 	}
 
 	.st-learning {
 		background: var(--st-learning-bar);
 	}
 
+	.st-young {
+		background: var(--st-young-bar);
+	}
+
 	.st-mature {
 		background: var(--st-mature-bar);
 	}
 
-	.st-learned {
-		background: var(--st-learned-bar);
+	.st-mastered {
+		background: var(--st-mastered-bar);
 	}
 
 	.note {

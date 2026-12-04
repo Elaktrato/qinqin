@@ -206,22 +206,26 @@
 		min-width: 3px;
 	}
 
-	/* Text carries every number; the accent ramp only repeats it (design §9,
-	   "cards by state as one stacked bar in the accent ramp"). */
+	/* Text carries every number; the stage colours (lib/stages) only repeat
+	   it (design §6, the stage scale). */
 	.ws-new {
-		background: var(--accent-14);
+		background: var(--stage-new);
 	}
 
 	.ws-learning {
-		background: var(--accent-32);
+		background: var(--stage-learning);
 	}
 
 	.ws-young {
-		background: var(--accent-58);
+		background: var(--stage-young);
 	}
 
 	.ws-mature {
-		background: var(--accent-100);
+		background: var(--stage-mature);
+	}
+
+	.ws-mastered {
+		background: var(--stage-mastered);
 	}
 
 	.legend {

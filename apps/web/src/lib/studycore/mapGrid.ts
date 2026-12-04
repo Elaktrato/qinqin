@@ -4,7 +4,8 @@
 // the grouping and mastery logic; this module only shapes the page.
 
 import type { CharRow } from '$lib/api/types';
-import { t, type MessageKey } from '$lib/i18n';
+import { t } from '$lib/i18n';
+import { STAGE_INFO } from '$lib/stages/stages';
 import { formatNumber } from '$lib/i18n/format';
 import {
 	buildSections,
@@ -17,28 +18,8 @@ import {
 	type Stage
 } from './charGroups';
 
-/**
- * The five stages in legend order, with their visible names. The names are
- * deliberately not the word states' (New/Learning/Young/Mature, see
- * lib/stats/wordStates.ts): a word's schedule state and a character's mastery
- * band are different things. The stage ids stay as they are in code.
- */
-function stage(id: Stage, label: MessageKey): { stage: Stage; readonly label: string } {
-	return {
-		stage: id,
-		get label() {
-			return t(label);
-		}
-	};
-}
-
-export const STAGE_INFO: readonly { stage: Stage; readonly label: string }[] = [
-	stage('unknown', 'stats.map.stage.unknown'),
-	stage('fresh', 'stats.map.stage.fresh'),
-	stage('learning', 'stats.map.stage.learning'),
-	stage('mature', 'stats.map.stage.mature'),
-	stage('learned', 'stats.map.stage.learned')
-];
+/** The stages in legend order, with their visible names (lib/stages, one scale for words and characters). */
+export { STAGE_INFO };
 
 /**
  * defaultOpenSections is the open state a grouping starts with: every

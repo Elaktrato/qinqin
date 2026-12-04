@@ -62,8 +62,8 @@ studies, reverse and cloze cards only where a deck of the scope switches them on
    open-ended period ends today) holds nothing; a card whose day falls on one moves to the next date that is not.
    Due instants come from the study clock and so never fall inside a run; only cards overdue from before a run, and
    every card while today is a vacation date, move.
-4. The card's **series** is its word state now (`classifySchedule`, the word states of Stats): `learning` (state
-   learning or relearning), `young` (review, stability < 21 days), `mature` (review, stability >= 21 days).
+4. The card's **series** is its stage now (`stages/`, `wordStage`): `learning` (state learning or relearning),
+   `young` (review, stability < 21 days), `mature` (review, stability >= 21 days: Mature and Mastered together).
 5. **New cards**: the never-reviewed cards in the session's new order (`createdAt`, then id). Each day that is not a
    vacation date admits, from the cards earlier days left, what `admit()` (`scheduler/` "Limits") lets through with
    no session cap: every existing deck of the card needs new-card allowance, each admission uses one slot of each.

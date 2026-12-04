@@ -41,7 +41,7 @@ const SAMPLES: Sample[] = [
 	{
 		name: 'StageBar',
 		component: StageBar,
-		props: { byStage: { unknown: 3, fresh: 2, learning: 1, mature: 1, learned: 4 } }
+		props: { byStage: { none: 3, new: 2, learning: 1, young: 1, mature: 1, mastered: 4 } }
 	},
 	// settings, part 1 (Task 15)
 	{

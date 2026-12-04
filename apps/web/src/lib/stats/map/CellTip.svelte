@@ -140,47 +140,55 @@
 		border: 1px solid var(--line);
 	}
 
-	.st-unknown {
+	.st-none {
 		background: transparent;
 		border-style: dashed;
 		border-color: var(--muted);
 	}
 
-	.st-fresh {
-		background: var(--mastery-1);
+	.st-new {
+		background: var(--stage-new);
 	}
 
 	.st-learning {
-		background: var(--mastery-2);
+		background: var(--stage-learning);
+	}
+
+	.st-young {
+		background: var(--stage-young);
 	}
 
 	.st-mature {
-		background: var(--mastery-3);
+		background: var(--stage-mature);
 	}
 
-	.st-learned {
-		background: var(--mastery-4);
+	.st-mastered {
+		background: var(--stage-mastered);
 	}
 
 	@media (forced-colors: active) {
 		.swatch {
 			border-color: CanvasText;
 		}
-		.st-unknown {
+		.st-none {
 			border-style: dotted;
 		}
-		.st-fresh {
+		.st-new {
 			border-style: dashed;
 		}
 		.st-learning {
 			border-style: solid;
 			border-width: 1px;
 		}
-		.st-mature {
+		.st-young {
 			border-style: solid;
 			border-width: 2px;
 		}
-		.st-learned {
+		.st-mature {
+			border-style: solid;
+			border-width: 3px;
+		}
+		.st-mastered {
 			border-style: double;
 			border-width: 3px;
 		}
