@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { ANALYSIS_RATE, resample, toMono } from './resample';
-import { tone } from './testing/synth';
+import { tone } from '$lib/testing/speechSignals';
 
 function rms(x: Float32Array): number {
 	let s = 0;

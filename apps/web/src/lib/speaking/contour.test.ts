@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { semitones, toContour, voicing } from './contour';
 import { trackPitch, type PitchFrame } from './yin';
-import { concat, hz, mix, noise, silence, tone } from './testing/synth';
+import { concat, hz, mix, noise, silence, tone } from '$lib/testing/speechSignals';
 
 const RATE = 16000;
 

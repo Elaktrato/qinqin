@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { trackPitch } from './yin';
-import { chirp, concat, hz, noise, silence, tone } from './testing/synth';
+import { chirp, concat, hz, noise, silence, tone } from '$lib/testing/speechSignals';
 
 const RATE = 16000;
 

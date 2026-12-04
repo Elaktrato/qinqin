@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { compareContours } from './compare';
 import { toContour } from './contour';
 import { trackPitch } from './yin';
-import { concat, hz, silence, tone, type PitchPath } from './testing/synth';
+import { concat, hz, silence, tone, type PitchPath } from '$lib/testing/speechSignals';
 
 const RATE = 16000;
 
