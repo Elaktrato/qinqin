@@ -22,7 +22,7 @@ RUN npm run build
 
 # Builder: Go >= 1.26 is required (modernc.org/sqlite floor). Pure Go, no CGO,
 # so the binary is static.
-FROM golang:1.26-alpine@sha256:ecb67f987aa1a57794c91d19ade7ae0209f2f0f5496aaef9e6ae85ddf92d02ab AS build
+FROM golang:1.27-alpine@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280 AS build
 WORKDIR /src
 COPY server/go.mod server/go.sum ./
 RUN go mod download
@@ -55,7 +55,7 @@ RUN GOBIN=/tmp/tools go install "github.com/google/go-licenses/v2@${GO_LICENSES_
 # and built here rather than committed (see docs/sources.md, "Audio").
 # --build-arg WITH_AUDIO=0 skips the download; /out then stays empty, so the
 # runtime stage always has an /opt/qinqin/audio root for `qinqin seed`.
-FROM alpine:3.22@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f AS audio
+FROM alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf AS audio
 ARG WITH_AUDIO=1
 # Optional overrides of the pins in scripts/fetch-audio-kanjialive.sh (empty =
 # the script's own value); a new upstream snapshot needs them, or a mirror.
@@ -78,7 +78,7 @@ RUN mkdir -p /out && if [ "$WITH_AUDIO" = "1" ]; then sh /src/scripts/fetch-audi
 # are kept. They are shipped as separate packs next to the binary, never compiled
 # into it or into the web build (docs/sources.md, "Pictures"). --build-arg
 # WITH_IMAGES=0 skips the download; /out then stays empty.
-FROM alpine:3.22@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f AS images
+FROM alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf AS images
 ARG WITH_IMAGES=1
 RUN apk add --no-cache unzip nodejs ca-certificates
 COPY scripts/images-lib.mjs scripts/images-io.mjs scripts/prepare-images-pack.mjs /src/scripts/
@@ -93,7 +93,7 @@ RUN mkdir -p /out && if [ "$WITH_IMAGES" = "1" ]; then \
 # is shipped as a separate data pack next to the binary, never compiled into it or into
 # the web build (docs/sources.md, "Stroke-order data"). --build-arg WITH_KANJIVG=0 skips
 # the download; /out then stays empty.
-FROM alpine:3.22@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f AS kanjivg
+FROM alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf AS kanjivg
 ARG WITH_KANJIVG=1
 RUN apk add --no-cache bash git nodejs ca-certificates
 COPY scripts/fetch-kanjivg-strokes.sh scripts/prepare-kanjivg-strokes.mjs /src/scripts/
@@ -104,14 +104,14 @@ RUN mkdir -p /out && if [ "$WITH_KANJIVG" = "1" ]; then bash /src/scripts/fetch-
 # fetches it (3.0 MB, Apache-2.0) from tessdata at the tag Alpine builds its
 # other models from, pinned by commit and SHA-256 (scripts/fetch-tessdata-vert.sh).
 # It follows WITH_OCR: with WITH_OCR=0 nothing is downloaded and /out stays empty.
-FROM alpine:3.22@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f AS tessdata
+FROM alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf AS tessdata
 ARG WITH_OCR=1
 RUN apk add --no-cache curl ca-certificates
 COPY scripts/fetch-tessdata-vert.sh /src/scripts/
 RUN mkdir -p /out && if [ "$WITH_OCR" = "1" ]; then sh /src/scripts/fetch-tessdata-vert.sh /out; fi
 
 # Runtime: alpine, not scratch — the compose healthcheck needs busybox wget.
-FROM alpine:3.22@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f
+FROM alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
 # The runtime takes the Alpine security fixes released since the pinned base digest was built (#327); the
 # digest itself moves through Dependabot.
 RUN apk upgrade --no-cache
