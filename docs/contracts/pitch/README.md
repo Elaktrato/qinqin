@@ -28,7 +28,12 @@ The fixtures' rows are written for the tests (the accents are those of common di
   and the particle low (`HLLL`); for n ≥ 2 the first is low, morae 2…n high, the rest and the particle low (`LHHL`
   for 3 of 3 morae, `LHLL` for 2 of 3). The **kind** names it: `heiban` (0), `atamadaka` (1), `odaka` (n = the number
   of morae, n ≥ 2), `nakadaka` (any other). A client draws the line from `pattern` and labels it from `downstep`
-  ("downstep after the 2nd mora"; 0: "no downstep").
+  ("downstep after the 2nd mora"; 0: "no downstep"). Odaka and heiban have the same letters on the word's own morae
+  and differ only on the particle (`LHL` against `LHH`), so a client must draw the particle to show the difference;
+  the speaking feedback (#213) gives no verdict for an odaka word said without a particle.
+- The speaking feedback's `PitchAccentPattern {morae, downstep}` (web `lib/speaking/japanese.ts`) uses the same
+  numbering; web `accentPatterns` (`lib/pitch/answer.ts`) makes it from a served reading, and #213's `countMorae`
+  counts by the mora rule above.
 - **Accents** (`accents.json`): a reading can have several accents, the more usual first. A pack writes them as
   `0,2`; a part-of-speech tag in round brackets applies to its item and the untagged items after it: `(副)1,(形動)0`.
   Tags are the source's own labels, served as given (`tag`), never translated by the server.

@@ -1,8 +1,9 @@
 // Stage 2 of #213 for Japanese: where the take's downstep (the fall from high to low) falls, against the word's
-// pitch-accent pattern. #182 brings the pattern data (after its licence check); until then this module defines the
-// shape it consumes, `PitchAccentPattern`, in the usual dictionary form: the mora after which the pitch falls.
+// pitch-accent pattern. #182 brings the pattern data (contract 128, docs/contracts/pitch/; `accentPatterns` in
+// lib/pitch/answer.ts makes this shape from a reading's pitch): the mora after which the pitch falls.
 
 import type { Contour } from './contour';
+import { splitMorae } from '$lib/pitch/pitch';
 
 export interface PitchAccentPattern {
 	/** The word's length in morae. */
@@ -36,14 +37,12 @@ export function patternPitches(p: PitchAccentPattern): { morae: MoraPitch[]; par
 	return { morae, particle: p.downstep === 0 ? 'H' : 'L' };
 }
 
-/** Small kana that join the mora before them (ゃ, ゅ, ょ, ぁ…); っ, ん and ー are morae of their own. */
-const JOINING = /[ゃゅょぁぃぅぇぉゎャュョァィゥェォヮ]/;
-
-/** countMorae: the number of morae in a kana reading. */
+/**
+ * countMorae: the number of morae in a kana reading, by the mora rule of contract 128 (docs/contracts/pitch/morae.json:
+ * small ゃ, ゅ, ょ, ぁ… join the mora before them; っ, ん and ー are morae of their own); 0 for a text that is not kana.
+ */
 export function countMorae(kana: string): number {
-	let n = 0;
-	for (const ch of kana) if (/[぀-ヿ]/.test(ch) && !JOINING.test(ch)) n++;
-	return n;
+	return splitMorae(kana)?.length ?? 0;
 }
 
 export interface AccentFeedback {

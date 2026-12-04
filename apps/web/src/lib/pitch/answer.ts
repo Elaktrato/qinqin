@@ -2,6 +2,7 @@
 // pitch accent of an entry's readings, decoded leniently. Readings are kana; the answer
 // carries no romanisation.
 import { pattern, splitMorae, type PitchKind } from './pitch';
+import type { PitchAccentPattern } from '$lib/speaking/japanese';
 
 /** One served accent of a reading. */
 export interface PitchAccent {
@@ -68,4 +69,12 @@ export function decodePitchAnswer(raw: unknown): ReadingPitch[] | null {
 		if (got !== null) out.push(got);
 	}
 	return out;
+}
+
+/**
+ * accentPatterns gives a reading's accents in the shape the speaking feedback compares against (#213,
+ * lib/speaking/japanese.ts): the word's morae and the downstep, the same numbering (0 heiban, n after the n-th mora).
+ */
+export function accentPatterns(r: ReadingPitch): PitchAccentPattern[] {
+	return r.accents.map((a) => ({ morae: r.morae.length, downstep: a.downstep }));
 }
