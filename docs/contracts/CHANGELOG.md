@@ -5,6 +5,12 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #213 — headers: the microphone for speaking practice (contract 130)
+
+- **`Permissions-Policy`** (`headers/README.md`, `headers/policy.json`): `microphone=(self)` instead of
+  `microphone=()`, so the app's own pages may ask for the microphone (speaking practice; the pitch is analysed on the
+  device and nothing is uploaded). Other origins and frames still may not; the browser still asks the person.
+
 ## #182 — pitch: Japanese pitch accent (contract 128)
 
 - **New `pitch/`** (`pitch/README.md`): mora segmentation and the reading key (`morae.json`), the downstep → H/L

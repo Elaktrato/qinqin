@@ -71,6 +71,7 @@ export const FEATURE_FOLDERS = [
 	'settings',
 	'shortcuts',
 	'sources',
+	'speaking',
 	'starter',
 	'stats',
 	'studyplan',

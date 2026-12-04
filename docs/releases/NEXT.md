@@ -5,9 +5,13 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Upgrading
 
-(nothing yet)
+- A reverse proxy that sets its own `Permissions-Policy` must now allow `microphone=(self)` for speaking practice
+  (#213); qinqin's own header does.
 
-## New
+## Changes
+
+- Speaking feedback groundwork (#213): the pitch of a recording is tracked on the device (nothing is uploaded) and
+  compared with the model clip, Mandarin tones per syllable and the Japanese downstep. The card screens follow.
 
 - **Japanese pitch accent data (#182).** A new pack type `pitch` holds the pitch accent of each reading (the mora the
   pitch falls after, several accents per reading). The bundled `unidic-pitch` pack takes the accent types of UniDic

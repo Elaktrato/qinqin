@@ -33,6 +33,8 @@ npm --prefix apps/web install
 npm --prefix apps/web run dev
 ```
 
+Speaking feedback (#213, `apps/web/src/lib/speaking/`): `npm --prefix apps/web run speaking-lab` serves a page on its own (no server needed) to record yourself and see the pitch line, the Mandarin tone verdicts or the Japanese downstep; give it a model clip to compare with. localhost counts as secure, so the browser offers the microphone; nothing leaves the page. The lab never enters the app build.
+
 Mail: `python3 scripts/smtp-sink.py --port 2525 --dir ./mail` ([Email, two-step sign-in and security](Admin-email-and-security)). AI without a key: `QINQIN_AI_PROVIDER=fake` (a deterministic test provider that never leaves the server). Without `tesseract` offline OCR shows as unavailable, which is normal.
 
 ## Gates

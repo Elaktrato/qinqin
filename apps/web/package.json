@@ -10,7 +10,8 @@
 		"preview": "vite preview",
 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json && tsc -p e2e",
 		"test": "vitest run",
-		"e2e": "playwright test -c e2e"
+		"e2e": "playwright test -c e2e",
+		"speaking-lab": "vite --config speaking-lab/vite.config.ts"
 	},
 	"devDependencies": {
 		"@playwright/test": "1.63.0",
