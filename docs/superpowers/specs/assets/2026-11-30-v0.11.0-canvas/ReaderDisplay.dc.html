@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Reader: display</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+input::placeholder,textarea::placeholder{color:inherit;opacity:.55}
+@keyframes qq-ring{0%{transform:scale(.35);opacity:.7}100%{transform:scale(1.6);opacity:0}}
+@media (prefers-reduced-motion: reduce){.qq-ring{animation:none!important;opacity:.25}}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: {{c.page}}; color: {{c.text}}; font-family: Figtree, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+  <div aria-hidden="true" style="position: absolute; inset: 0"><dc-import name="Reader" theme="{{theme}}" hint-size="390px,844px"></dc-import></div>
+  <a href="Reader.dc.html" aria-label="Close" style="position: absolute; inset: 0; background: {{dim}}"></a>
+  <section role="dialog" aria-label="Display" style="position: absolute; left: 0; right: 0; bottom: 0; height: 72%; box-sizing: border-box; border-radius: 28px 28px 0 0; background: {{c.page}}; box-shadow: 0 -12px 40px rgba(32,21,51,0.18); padding: 10px 20px 22px 20px; display: flex; flex-direction: column">
+    <div style="align-self: center; width: 40px; height: 5px; border-radius: 3px; background: {{c.line}}"></div>
+    <span style="margin-top: 14px; font-size: 19px; font-weight: 800">Display</span>
+    <div style="display: flex; align-items: center; gap: 12px; min-height: 52px; border-bottom: 1px solid {{c.hair}}"><span style="font-size: 15px; font-weight: 600">Text size</span><input type="range" min="16" max="32" value="21" aria-label="Text size" style="flex-grow: 1; accent-color: {{c.accent}}"></div>
+    <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 50px; border-bottom: 1px solid {{c.hair}}">
+      <span style="font-size: 15px; font-weight: 600">Line spacing</span>
+      <div role="radiogroup" aria-label="Line spacing" style="display: flex; gap: 14px">
+        <sc-for list="{{lines}}" as="t" hint-placeholder-count="3">
+          <button role="radio" aria-checked="{{t.selected}}" onClick="{{t.pick}}" style="height: 40px; padding: 0; border: none; border-bottom: 2.5px solid {{t.border}}; background: transparent; color: {{t.color}}; font: inherit; font-size: 14px; font-weight: {{t.weight}}">{{t.label}}</button>
+        </sc-for>
+      </div>
+    </div>
+    <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 50px; border-bottom: 1px solid {{c.hair}}">
+      <span style="font-size: 15px; font-weight: 600">Pinyin above</span>
+      <div role="radiogroup" aria-label="Pinyin above" style="display: flex; gap: 14px">
+        <sc-for list="{{ruby}}" as="t" hint-placeholder-count="3">
+          <button role="radio" aria-checked="{{t.selected}}" onClick="{{t.pick}}" style="height: 40px; padding: 0; border: none; border-bottom: 2.5px solid {{t.border}}; background: transparent; color: {{t.color}}; font: inherit; font-size: 14px; font-weight: {{t.weight}}">{{t.label}}</button>
+        </sc-for>
+      </div>
+    </div>
+    <button role="switch" aria-checked="{{vertical.checked}}" onClick="{{vertical.toggle}}" style="display: flex; align-items: center; gap: 12px; min-height: 54px; padding: 0; border: none; border-bottom: 1px solid {{c.hair}}; background: transparent; color: {{c.text}}; font: inherit; text-align: left">
+      <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 600">Vertical text (縦書き)</span><span style="font-size: 12px; color: {{c.muted}}">Japanese books; reads right to left</span></span>
+      <span style="flex-shrink: 0; width: 44px; height: 26px; border-radius: 13px; background: {{vertical.track}}; display: flex; align-items: center; padding: 3px; box-sizing: border-box; justify-content: {{vertical.side}}"><span style="width: 20px; height: 20px; border-radius: 10px; background: {{vertical.knob}}"></span></span>
+    </button>
+    <button role="switch" aria-checked="{{marks.checked}}" onClick="{{marks.toggle}}" style="display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0; border: none; border-bottom: 1px solid {{c.hair}}; background: transparent; color: {{c.text}}; font: inherit; text-align: left">
+      <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 600">Mark new and learning words</span><span style="font-size: 12px; color: {{c.muted}}"></span></span>
+      <span style="flex-shrink: 0; width: 44px; height: 26px; border-radius: 13px; background: {{marks.track}}; display: flex; align-items: center; padding: 3px; box-sizing: border-box; justify-content: {{marks.side}}"><span style="width: 20px; height: 20px; border-radius: 10px; background: {{marks.knob}}"></span></span>
+    </button>
+    <button role="switch" aria-checked="{{ruler.checked}}" onClick="{{ruler.toggle}}" style="display: flex; align-items: center; gap: 12px; min-height: 54px; padding: 0; border: none; border-bottom: 1px solid {{c.hair}}; background: transparent; color: {{c.text}}; font: inherit; text-align: left">
+      <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 600">Reading ruler</span><span style="font-size: 12px; color: {{c.muted}}">A soft band on the line you’re on</span></span>
+      <span style="flex-shrink: 0; width: 44px; height: 26px; border-radius: 13px; background: {{ruler.track}}; display: flex; align-items: center; padding: 3px; box-sizing: border-box; justify-content: {{ruler.side}}"><span style="width: 20px; height: 20px; border-radius: 10px; background: {{ruler.knob}}"></span></span>
+    </button>
+    <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 50px; border-bottom: 1px solid {{c.hair}}">
+      <span style="font-size: 15px; font-weight: 600">Page</span>
+      <div role="radiogroup" aria-label="Page" style="display: flex; gap: 14px">
+        <sc-for list="{{bg}}" as="t" hint-placeholder-count="3">
+          <button role="radio" aria-checked="{{t.selected}}" onClick="{{t.pick}}" style="height: 40px; padding: 0; border: none; border-bottom: 2.5px solid {{t.border}}; background: transparent; color: {{t.color}}; font: inherit; font-size: 14px; font-weight: {{t.weight}}">{{t.label}}</button>
+        </sc-for>
+      </div>
+    </div>
+    <a href="ReaderAloud.dc.html" style="display: flex; align-items: center; gap: 12px; min-height: 50px; border-bottom: 1px solid {{c.hair}}; color: {{c.text}}; text-decoration: none">
+      <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 1px; min-width: 0"><span style="font-size: 15px; font-weight: 600">Read aloud</span><span style="font-size: 12px; color: {{c.muted}}">Highlights each sentence as it’s read</span></span><span style="font-size: 14px; color: {{c.muted}}; text-align: right">Xiaomei · 0.9×</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{c.muted}}" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex-shrink: 0"><path d="M9 6l6 6-6 6"></path></svg>
+    </a>
+    <p style="margin: 10px 0 0 0; font-size: 12px; line-height: 1.5; color: {{c.muted}}">Applies to this book. Your defaults are in Settings → Reading aids.</p>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["day","night"],"default":"day"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { l: 'Normal', r: 'New only', vertical: false, marks: true, ruler: true, bg: 'Theme' };
+  }
+  renderVals() {
+    const theme = this.props.theme ?? 'day';
+    const night = theme === 'night';
+    const c = night
+      ? { page: '#201533', line: '#1e579c', hair: 'rgba(174,187,219,0.16)', soft: '#252446', text: '#ffffff', muted: '#aebbdb', accent: '#0ce6f2', onAccent: '#201533', good: '#7fd8b0', bad: '#f08aa0', off: '#3a3960', logo: '/_blob/c9bf423820619c7122a04bfbbde2b1e4' }
+      : { page: '#ffffff', line: '#c6e2ee', hair: '#e8f3f8', soft: '#eef9fd', text: '#201533', muted: '#4b4d73', accent: '#0077b3', onAccent: '#ffffff', good: '#2e8b6f', bad: '#c8556a', off: '#d5e3ea', logo: '/_blob/68c350af79f6217a859763b9bba89a22' };
+    const sw = (key) => { const on = !!this.state[key]; return { checked: on ? 'true' : 'false', track: on ? c.accent : c.off, knob: on ? c.onAccent : c.page, side: on ? 'flex-end' : 'flex-start', toggle: () => this.setState({ [key]: !on }) }; };
+    const P = night
+      ? [['#203562', '#7ab8ff'], ['#3b2a66', '#b69cff'], ['#1d4a45', '#7fd8b0'], ['#4a1d3b', '#ff7ab8']]
+      : [['#cfe9f5', '#1e579c'], ['#e6dcfb', '#6b3fd6'], ['#d7f1e3', '#0b6b47'], ['#f8dceb', '#a3195f']];
+    const face = (initial, i) => ({ initial, tint: P[i % 4][0], ink: P[i % 4][1] });
+    const G = night ? { again: '#f08aa0', hard: '#f0b878', good: '#7fd8b0', easy: '#7ab8ff' } : { again: '#c8556a', hard: '#b5762a', good: '#2e8b6f', easy: '#2a7ab8' };
+    const ramp = night
+      ? ['rgba(12,230,242,0.14)', 'rgba(12,230,242,0.32)', 'rgba(12,230,242,0.55)', '#0ce6f2', '#e8fdff']
+      : ['rgba(0,119,179,0.12)', 'rgba(0,119,179,0.3)', 'rgba(0,119,179,0.55)', '#0077b3', '#203562'];
+    const mark = (s) => (s < 0 ? 'transparent' : ramp[Math.max(s, 1)]);
+    const STAGE = ['New', 'Learning', 'Young', 'Mature', 'Mastered'];
+    const tabsOf = (labels, cur, key) => labels.map((label) => { const on = cur === label; return { label, selected: on ? 'true' : 'false', border: on ? c.accent : 'transparent', color: on ? c.accent : c.muted, weight: on ? 700 : 600, pick: () => this.setState({ [key]: label }) }; });
+    const radio = (on) => ({ checked: on ? 'true' : 'false', ring: on ? c.accent : c.line, dot: on ? c.accent : 'transparent', weight: on ? 700 : 500 });
+    const stepOf = (key, step, min, max, fmt) => { const v = this.state[key]; return { value: fmt ? fmt(v) : String(v), less: () => this.setState({ [key]: Math.max(min, v - step) }), more: () => this.setState({ [key]: Math.min(max, v + step) }) }; };
+    const checksOf = (key, labels) => labels.map((label, i) => { const on = !!this.state[key][i]; return { label, checked: on ? 'true' : 'false', ring: on ? c.accent : c.line, fill: on ? c.accent : 'transparent', tick: on ? '✓' : '', toggle: () => { const n = [...this.state[key]]; n[i] = !on; this.setState({ [key]: n }); } }; });
+    const radiosOf = (key, rows) => rows.map(([id, label, sub]) => ({ label, sub: sub ?? '', ...radio(this.state[key] === id), pick: () => this.setState({ [key]: id }) }));
+    const rowsOf = (rows) => rows.map(([name, sub, value, href, tone]) => ({ name, sub, value: value ?? '', href: href ?? '#', color: tone === 'muted' ? c.muted : c.text, valueColor: tone === 'accent' ? c.accent : tone === 'bad' ? c.bad : tone === 'good' ? c.good : c.muted }));
+    const rulesFor = (pw) => [['12 characters or more', pw.length >= 12], ['A number', /\d/.test(pw)], ['An uppercase letter', /[A-Z]/.test(pw)], ['A lowercase letter', /[a-z]/.test(pw)], ['A special character', /[^A-Za-z0-9]/.test(pw)]].map(([label, ok]) => ({ label, mark: ok ? '✓' : '·', color: ok ? c.good : c.muted }));
+    const iconRows = (rows) => rows.map(([name, sub, count, icon, href]) => ({ name, sub, count: count ?? '', icon, href: href ?? '#', countColor: count && /due|new|weak/.test(count) ? c.accent : c.muted }));
+    return { theme, c, dim: night ? 'rgba(10,6,20,0.6)' : 'rgba(32,21,51,0.38)', lines: tabsOf(['Tight', 'Normal', 'Wide'], this.state.l, 'l'), ruby: tabsOf(['Always', 'New only', 'Never'], this.state.r, 'r'), vertical: sw('vertical'), marks: sw('marks'), ruler: sw('ruler'), bg: tabsOf(['Theme', 'Paper', 'Dark'], this.state.bg, 'bg') };
+  }
+}
+</script>
+</body>
+</html>

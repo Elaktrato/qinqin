@@ -35,7 +35,7 @@ input::placeholder,textarea::placeholder{color:inherit;opacity:.55}
           <span style="font-size: 12px; color: {{c.muted}}">{{r.what}} · reported by {{r.by}} · {{r.when}}</span>
           <span style="font-size: 15px; line-height: 1.45">“{{r.text}}”</span>
           <span style="font-size: 12px; color: {{c.muted}}">Reason: {{r.reason}}</span>
-          <span style="display: flex; gap: 18px; margin-top: 6px; font-size: 14px; font-weight: 800"><span style="color: {{c.bad}}">Remove</span><span style="color: {{c.muted}}">Keep it</span><span style="color: {{c.muted}}">Warn {{r.author}}</span></span>
+          <span style="display: flex; gap: 18px; margin-top: 6px; font-size: 14px; font-weight: 800"><a href="ModerateSheet.dc.html" style="color: {{c.bad}}; text-decoration: none">Remove and act</a><span style="color: {{c.muted}}">Keep it</span><span style="color: {{c.muted}}">Warn {{r.author}}</span></span>
         </div>
       </sc-for>
     </sc-if>
