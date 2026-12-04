@@ -126,7 +126,9 @@ func (e *ankiEnv) upload(t *testing.T, path, token string, fields map[string]str
 	return resp.StatusCode, code, m
 }
 
-func ankiWS(id int64) map[string]string { return map[string]string{"workspace": strconv.FormatInt(id, 10)} }
+func ankiWS(id int64) map[string]string {
+	return map[string]string{"workspace": strconv.FormatInt(id, 10)}
+}
 
 // sameShape: every object of got has exactly the members of want's object
 // at the same place (lists: against want's first item).
