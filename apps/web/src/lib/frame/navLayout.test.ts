@@ -13,6 +13,7 @@ import {
 	BAR_MAX_ITEMS,
 	DEFAULT_BAR,
 	NAV_LAYOUT_KEY,
+	OLD_DEFAULT_BAR,
 	PHONE_MODES,
 	loadNavLayout,
 	moveInBar,
@@ -33,6 +34,7 @@ const fixture = JSON.parse(
 	key: string;
 	scope: string;
 	defaults: NavLayout;
+	oldDefault: string[];
 	phoneModes: string[];
 	maxItems: number;
 	row: unknown;
@@ -51,6 +53,7 @@ describe('nav-layout contract', () => {
 		expect(NAV_LAYOUT_KEY).toBe(fixture.key);
 		expect([...PHONE_MODES]).toEqual(fixture.phoneModes);
 		expect([...DEFAULT_BAR]).toEqual(fixture.defaults.bar);
+		expect([...OLD_DEFAULT_BAR]).toEqual(fixture.oldDefault);
 		expect(BAR_MAX_ITEMS).toBe(fixture.maxItems);
 		expect(parseNavLayout(null)).toEqual(fixture.defaults);
 	});
@@ -73,7 +76,7 @@ describe('nav-layout contract', () => {
 
 	it('a parsed default bar is a copy (editing it never changes the defaults)', () => {
 		const layout = parseNavLayout(null);
-		layout.bar.push('stats');
+		layout.bar.push('home');
 		expect([...DEFAULT_BAR]).toEqual(fixture.defaults.bar);
 	});
 });
