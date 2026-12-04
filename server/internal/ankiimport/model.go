@@ -21,7 +21,7 @@ const (
 	MaxReviews     = 500_000
 	MaxNoteTypes   = 200
 	MaxDecks       = 1_000
-	MaxColumns     = 64      // fields of a note type, columns of a text file
+	MaxColumns     = 64       // fields of a note type, columns of a text file
 	MaxFieldsBytes = 64 << 10 // a note's fields together (a text file's cell)
 	MaxWordRunes   = 64       // a written form or reading longer than this is not a word
 	// MaxCollectionBytes caps the collection as read (after zstd).

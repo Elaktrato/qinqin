@@ -217,13 +217,13 @@ func TestContractReviews(t *testing.T) {
 func TestContractEventIDs(t *testing.T) {
 	var fx struct {
 		Cases []struct {
-			Name                string
-			UserID              int64 `json:"userId"`
-			WS                  int64 `json:"workspaceId"`
-			GUID                string
-			Ord                 int
-			RevlogID            int64 `json:"revlogId"`
-			ID                  string
+			Name     string
+			UserID   int64 `json:"userId"`
+			WS       int64 `json:"workspaceId"`
+			GUID     string
+			Ord      int
+			RevlogID int64 `json:"revlogId"`
+			ID       string
 		} `json:"cases"`
 	}
 	readFixture(t, "event-ids.json", &fx)
