@@ -114,6 +114,8 @@
 		padding-inline: env(safe-area-inset-left, 0px) env(safe-area-inset-right, 0px);
 		border-top: 1px solid var(--hair);
 		background: var(--chrome);
+		/* The bar fills the band, so its edge is the screen's edge. */
+		display: grid;
 	}
 	/* The on-screen keyboard is open: the bar stays out of the way. */
 	.bottom-bar.keyboard {
