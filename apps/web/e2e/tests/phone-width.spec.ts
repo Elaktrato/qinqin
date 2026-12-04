@@ -98,6 +98,8 @@ test('every main page fits a 360 px phone', async ({ page, learner }) => {
 		'/notebook',
 		'/notebook/practise',
 		'/plan',
+		// The Community place (#356).
+		'/community',
 		'/groups',
 		'/friends',
 		'/challenges',

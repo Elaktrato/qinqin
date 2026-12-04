@@ -48,9 +48,10 @@ test('the sample drill: a round, its answers on the server, the weakest round', 
 
 	await page.getByRole('link', { name: 'Back to the drills' }).click();
 	await expect(page.getByText('Your 5 weakest items, from every drill.')).toBeVisible();
-	await page.getByRole('navigation', { name: 'Main' }).getByRole('button', { name: 'More' }).click();
-	await expect(page.getByRole('dialog').getByRole('link', { name: 'Practice' })).toBeVisible();
-	await page.keyboard.press('Escape');
+	// Practice is one of the Study place's tiles (#356).
+	await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Study' }).click();
+	await expect(page.getByRole('list', { name: 'Ways to study' }).getByRole('link', { name: 'Practice' })).toBeVisible();
+	await page.goBack();
 
 	await page.getByRole('link', { name: 'Practise weakest' }).click();
 	await expect(page).toHaveURL(/\/practice\/weakest$/);
