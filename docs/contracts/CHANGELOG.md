@@ -5,6 +5,17 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #355 — themes, auth: the component library's rules, the tag order and the confirm sheet (contract 133)
+
+- **Design rules and base components** (`themes/README.md`): the v0.11.0 rules (design §5) replace the 2026-11-16
+  ones — the 52px filled primary and the 48px outlined secondary button, destructive actions as text, upper-case
+  section headings, 2.5px underline tabs and inline choices, 1.5px outline tags, underline fields with a 2.5px focus
+  line, 44px round icon buttons, the bottom sheet's 28px corners, the one States pattern, four face tints per theme.
+  The component table lists the library (`apps/web/src/lib/ui`).
+- **Tag order** (new `themes/tags.json`): level, frequency, word kind, own; at most three pills, the last place "+n".
+- **Re-authentication offer** (new `auth/reauth-offer.json`): which ways the confirm sheet offers — password (+ code
+  or recovery code), passkey, linked-account confirmation — from the route and the person; no server change.
+
 ## #354 — themes, stages: v0.11.0 tokens, house themes and the study stages (contract 131)
 
 - **Stages** (new `stages/README.md`, `stages/stages.json`): one scale for words and characters — not studied, New,

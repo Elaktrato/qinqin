@@ -21,6 +21,7 @@ examples of its throttling subset and a test checks that both agree on every cod
 | `admin-users.json` | `AdminUser` (with `avatarUrl`), create / patch, last-admin and self-target refusals, reset link, deletion preview and delete, the re-authentication refusals |
 | `admin-settings.json` | Re-authentication of the Security and Email settings routes (PATCH settings/auth, PUT and DELETE settings/smtp) |
 | `admin-reauth.json` | The rule for when PATCH users/{id} and PATCH settings/auth need re-authentication, as cases (decoded by Go and web tests) |
+| `reauth-offer.json` | Which ways the confirm sheet offers to re-authenticate (#355): the route's accepted proofs crossed with the person's password, two-step state and linked accounts, and the Android shell (decoded by the web test `lib/account/reauthOffer.test.ts`) |
 | `mfa-login.json` | `mfa_required`, the second step, `mfa_enrollment_required`, sign-in by emailed code |
 | `mfa-setup.json` | Authenticator setup and confirm (secret and recovery codes shown once) |
 | `passkeys.json` | Passkeys (WebAuthn, #156): sign-in, the second step, register, list, rename, remove, confirmation of sensitive actions and every refusal (decoded by Go and web tests) |
@@ -232,6 +233,12 @@ admin screens; an account's own settings use the routes above, `PUT /api/account
 exact list is on the wiki page `docs/wiki/Admin-users-and-registration.md`, "What deleting an account removes").
 
 ## Client rules
+A sensitive action confirms in the confirm sheet (v0.11.0, #355) with the ways `reauth-offer.json` lists: the
+password (+ an authenticator code, or a recovery code when the second step is passkeys alone), a passkey
+confirmation, or a fresh sign-in at a linked provider where the route takes `providerConfirmation` (own-account
+routes; administrator routes not yet, #367). One proof goes to the route in its own shape (`password` or
+`currentPassword`).
+
 Send `deviceName`; treat the token as opaque; on 401 drop the token and show sign-in; on a 403 with a
 restriction code show that screen; never retry a 429 or 503 automatically; never log tokens or passwords.
 
