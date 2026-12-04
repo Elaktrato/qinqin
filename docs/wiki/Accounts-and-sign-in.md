@@ -96,7 +96,11 @@ The picture shows on the account button of the top bar and the phone bar, in the
 
 ## Email address
 
-If the server's email policy is `optional` or `required`, set or change your address in Settings, Account. Changing it needs your password and, if you have one, an authenticator code; it cancels open reset links and notifies the old address. A new address is unconfirmed until you enter the code mailed to it. An address belongs to the account that confirms it: neither registering nor changing your address tells you whether someone else uses it, so nobody can find out who has an account by trying addresses. If another account has already confirmed the address, entering the code says so, and you choose a different one. Reset links and sign-in codes only go to a confirmed address. With email policy `off` (the default) no address is asked for or shown.
+If the server's email policy is `optional` or `required`, set or change your address in Settings, Account. Changing it needs your password and, if you have one, an authenticator code (or a passkey, or a sign-in with a linked account).
+
+**Changing a confirmed address** takes both addresses: your current address gets a link to agree to the change (or to cancel it), and the new address gets a code that you enter in Settings, Account. Only when both have agreed does the address change; until then reset links and codes still go to the current address. Removing a confirmed address needs the link only. The request lasts 24 hours; Settings, Account shows what it still waits for and lets you cancel it, and changing your password or signing out everywhere cancels it too. If you no longer have access to your current address, ask an administrator to set the new one. When the change is done, open reset links are cancelled and the old address is told. A server without email cannot change a confirmed address this way (ask an administrator).
+
+An address that is not confirmed yet changes at once, and the new address is unconfirmed until you enter the code mailed to it. An address belongs to the account that confirms it: neither registering nor changing your address tells you whether someone else uses it, so nobody can find out who has an account by trying addresses. If another account has already confirmed the address, entering the code says so, and you choose a different one. Reset links and sign-in codes only go to a confirmed address. With email policy `off` (the default) no address is asked for or shown.
 
 ## Mails in your language
 
