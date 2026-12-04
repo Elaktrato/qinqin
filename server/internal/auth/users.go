@@ -498,7 +498,9 @@ func (u *Users) IssueReset(ctx context.Context, actorID, id int64, ttl time.Dura
 // SetOwnEmail stores (or, with nil, clears) the user's own address. A
 // self-entered address is unverified; re-saving the same address (any
 // letter case) keeps its verification. ErrEmailTaken when another account
-// has it.
+// has it; ErrEmailNeedsConsent when the stored address is confirmed and
+// this is not the same address (#378: that change waits for both
+// addresses, StartEmailChange).
 func SetOwnEmail(ctx context.Context, sqlDB *sql.DB, userID int64, email, norm *string) error {
 	tx, err := sqlDB.BeginTx(ctx, nil)
 	if err != nil {
@@ -509,7 +511,7 @@ func SetOwnEmail(ctx context.Context, sqlDB *sql.DB, userID int64, email, norm *
 		UPDATE users SET
 		  email_verified_at = CASE WHEN ?2 IS NOT NULL AND email_norm IS ?2 THEN email_verified_at ELSE NULL END,
 		  email = ?1, email_norm = ?2, updated_at = ?3
-		WHERE id = ?4`, email, norm, now(), userID)
+		WHERE id = ?4 AND (email_verified_at IS NULL OR (?2 IS NOT NULL AND email_norm IS ?2))`, email, norm, now(), userID)
 	if err != nil {
 		if isUniqueViolation(err) {
 			return ErrEmailTaken
@@ -517,7 +519,13 @@ func SetOwnEmail(ctx context.Context, sqlDB *sql.DB, userID int64, email, norm *
 		return fmt.Errorf("set email: %w", err)
 	}
 	if n, _ := res.RowsAffected(); n == 0 {
-		return ErrUserNotFound
+		var one int
+		if err := tx.QueryRowContext(ctx, `SELECT 1 FROM users WHERE id = ?`, userID).Scan(&one); errors.Is(err, sql.ErrNoRows) {
+			return ErrUserNotFound
+		} else if err != nil {
+			return fmt.Errorf("read user: %w", err)
+		}
+		return ErrEmailNeedsConsent // #378: a confirmed address is replaced only through StartEmailChange
 	}
 	if err := dropEmailChange(ctx, tx, userID, cancelAdmin); err != nil { // #378: a stale change of an older address
 		return err

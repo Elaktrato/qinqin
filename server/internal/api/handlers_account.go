@@ -387,15 +387,21 @@ func (s *server) handlePutEmail(w http.ResponseWriter, r *http.Request) {
 		writeInternal(w, r)
 		return
 	}
-	if cur.Email != nil && cur.EmailVerified {
-		sameAddress := nu.EmailNorm != nil && strings.EqualFold(*nu.EmailNorm, *cur.Email)
-		if !sameAddress {
-			s.startEmailChange(w, r, p.User.ID, *cur.Email, nu.Email, nu.EmailNorm)
-			return
-		}
+	if cur.Email != nil && cur.EmailVerified && !sameNorm(nu.EmailNorm, storedNorm(cur.Email)) {
+		s.startEmailChange(w, r, p.User.ID, *cur.Email, nu.Email, nu.EmailNorm)
+		return
 	}
 	oldEmail := cur.Email
 	if err := auth.SetOwnEmail(r.Context(), s.db, p.User.ID, nu.Email, nu.EmailNorm); err != nil {
+		if errors.Is(err, auth.ErrEmailNeedsConsent) {
+			// Confirmed since the read above: it waits for both addresses too.
+			if cur, err = auth.LoadUser(r.Context(), s.db, p.User.ID); err != nil || cur.Email == nil {
+				writeInternal(w, r)
+				return
+			}
+			s.startEmailChange(w, r, p.User.ID, *cur.Email, nu.Email, nu.EmailNorm)
+			return
+		}
 		if !writeUserError(w, err) {
 			writeInternal(w, r)
 		}
@@ -573,6 +579,15 @@ func (s *server) handleEmailVerify(w http.ResponseWriter, r *http.Request) {
 		writeInternal(w, r)
 		return
 	}
+	// A code for an address that is neither the pending change's nor the
+	// account's (the change was dropped meanwhile) proves nothing.
+	if u, err := auth.LoadUser(r.Context(), s.db, p.User.ID); err != nil {
+		writeInternal(w, r)
+		return
+	} else if !sameNorm(storedNorm(u.Email), &ch.EmailNorm) {
+		writeError(w, http.StatusForbidden, "challenge_expired", "This code has expired or was tried too often. Ask for a new one.")
+		return
+	}
 	if err := auth.MarkEmailVerified(r.Context(), s.db, p.User.ID, ch.EmailNorm); errors.Is(err, auth.ErrEmailTaken) {
 		// Told only now, to whoever holds the mailbox (#325).
 		writeError(w, http.StatusConflict, "email_taken", "That email address is already in use.")
@@ -602,22 +617,17 @@ func (s *server) handleEmailResend(w http.ResponseWriter, r *http.Request) {
 	}
 	// The address waiting for its code: a pending change's new address
 	// (#378), else an unverified address of the account.
-	var target string
+	var target, norm string
 	switch pending, perr := auth.LoadEmailChange(r.Context(), s.db, u.ID); {
-	case perr == nil && pending.NewEmail != nil && !pending.NewConfirmed:
-		target = *pending.NewEmail
+	case perr == nil && pending.NewEmail != nil && pending.NewNorm != nil && !pending.NewConfirmed:
+		target, norm = *pending.NewEmail, *pending.NewNorm
 	case perr != nil && !errors.Is(perr, auth.ErrNoEmailChange):
 		writeInternal(w, r)
 		return
 	case u.Email != nil && !u.EmailVerified:
-		target = *u.Email
+		target, norm = *u.Email, *storedNorm(u.Email)
 	default:
 		writeError(w, http.StatusConflict, "nothing_to_verify", "There is no unverified email address on this account.")
-		return
-	}
-	_, norm, nerr := auth.NormalizeEmail(target)
-	if nerr != nil {
-		writeInternal(w, r)
 		return
 	}
 	ch, err := auth.LoadUserChallenge(r.Context(), s.db, p.User.ID, auth.ChallengeEmailVerify)
@@ -669,4 +679,19 @@ func (s *server) checkNewPassword(w http.ResponseWriter, r *http.Request, userna
 		writeInternal(w, r)
 	}
 	return false
+}
+
+// storedNorm is the normalised form of a stored address (stored addresses
+// are NormalizeEmail's display form, whose norm is its lower case).
+func storedNorm(email *string) *string {
+	if email == nil {
+		return nil
+	}
+	n := strings.ToLower(*email)
+	return &n
+}
+
+// sameNorm: both normalised addresses are given and equal.
+func sameNorm(a, b *string) bool {
+	return a != nil && b != nil && *a == *b
 }

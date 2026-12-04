@@ -23,6 +23,10 @@ var (
 	ErrNoConfirmedEmail = errors.New("no confirmed email address")
 	// ErrNoEmailChange: no live pending change (or not for that address).
 	ErrNoEmailChange = errors.New("no pending email change")
+	// ErrEmailNeedsConsent: SetOwnEmail found a confirmed address it may
+	// not replace (it was confirmed after the caller looked); the change
+	// has to go through StartEmailChange.
+	ErrEmailNeedsConsent = errors.New("a confirmed email address changes only with its consent")
 )
 
 // EmailChange is a pending change. NewEmail nil: the address is being
@@ -259,8 +263,8 @@ func completeEmailChange(ctx context.Context, tx *sql.Tx, userID int64, ch Email
 		WHERE id = ? AND email_norm = ? AND email_verified_at IS NOT NULL`,
 		ch.NewEmail, ch.NewNorm, verified, at, userID, ch.OldNorm)
 	if err != nil {
-		if isUniqueViolation(err) {
-			return out, ErrEmailTaken
+		if isUniqueViolation(err) { // EmailTaken ran in this transaction; kept for safety
+			return out, dropTaken(ctx, tx, userID)
 		}
 		return out, fmt.Errorf("apply email change: %w", err)
 	}

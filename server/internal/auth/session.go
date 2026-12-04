@@ -380,8 +380,14 @@ func RevokeAllExcept(ctx context.Context, sqlDB *sql.DB, actorID, exceptSessionI
 	if _, err := tx.ExecContext(ctx, `DELETE FROM password_resets WHERE used_at IS NULL`); err != nil {
 		return 0, fmt.Errorf("drop all pending resets: %w", err)
 	}
-	if _, err := tx.ExecContext(ctx, `DELETE FROM email_changes`); err != nil { // #378
-		return 0, fmt.Errorf("drop all pending email changes: %w", err)
+	changed, err := queryIDs(ctx, tx, `SELECT user_id FROM email_changes`) // #378
+	if err != nil {
+		return 0, err
+	}
+	for _, id := range changed {
+		if err := dropEmailChange(ctx, tx, id, cancelContainment); err != nil {
+			return 0, err
+		}
 	}
 	if hook, ok := ctx.Value(revokeHookKey{}).(func(userID, exceptSessionID int64)); ok && hook != nil {
 		ids, err := queryIDs(ctx, tx, `SELECT id FROM users`)

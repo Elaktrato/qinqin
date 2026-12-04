@@ -388,3 +388,54 @@ func TestEmailChangeAuditHoldsNoAddressOrToken(t *testing.T) {
 		}
 	}
 }
+
+// SetOwnEmail never replaces a confirmed address itself, whatever the
+// caller read before (a code proved between the read and the write): only
+// the same address (a case change) passes and stays confirmed.
+func TestSetOwnEmailRefusesToReplaceAConfirmedAddress(t *testing.T) {
+	ctx := context.Background()
+	sqlDB, _ := usersFixture(t)
+	u := confirmedUser(t, sqlDB, "sol", "old@example.org")
+	if err := auth.SetOwnEmail(ctx, sqlDB, u, strp("new@example.org"), strp("new@example.org")); !errors.Is(err, auth.ErrEmailNeedsConsent) {
+		t.Fatalf("replace: %v, want ErrEmailNeedsConsent", err)
+	}
+	if err := auth.SetOwnEmail(ctx, sqlDB, u, nil, nil); !errors.Is(err, auth.ErrEmailNeedsConsent) {
+		t.Fatalf("clear: %v, want ErrEmailNeedsConsent", err)
+	}
+	if e, v := userEmail(t, sqlDB, u); e != "old@example.org" || !v {
+		t.Fatalf("address now %q verified=%v", e, v)
+	}
+	must(t, auth.SetOwnEmail(ctx, sqlDB, u, strp("Old@Example.org"), strp("old@example.org")))
+	if e, v := userEmail(t, sqlDB, u); e != "Old@Example.org" || !v {
+		t.Fatalf("case change: %q verified=%v", e, v)
+	}
+	if err := auth.SetOwnEmail(ctx, sqlDB, 99999, nil, nil); !errors.Is(err, auth.ErrUserNotFound) {
+		t.Fatalf("missing user: %v", err)
+	}
+}
+
+// Sign everyone out audits every change it drops and takes the new
+// addresses' codes with it.
+func TestSignEveryoneOutAuditsTheDroppedChanges(t *testing.T) {
+	ctx := context.Background()
+	sqlDB, _ := usersFixture(t)
+	admin := mkUser(t, sqlDB, "admin", true)
+	u := confirmedUser(t, sqlDB, "tam", "old@example.org")
+	_, _, err := auth.StartEmailChange(ctx, sqlDB, u, strp("new@example.org"), strp("new@example.org"))
+	must(t, err)
+	_, err = sqlDB.Exec(`INSERT INTO auth_challenges (token_hash, user_id, kind, code_hash, email_norm, sends, created_at, expires_at)
+		SELECT 'h378', ?, ?, 'x', 'new@example.org', 1, created_at, expires_at FROM email_changes WHERE user_id = ?`, u, auth.ChallengeEmailVerify, u)
+	must(t, err)
+	before := len(auditActions(t, sqlDB, "email_change_cancelled"))
+	_, err = auth.RevokeAllExcept(ctx, sqlDB, admin, 0)
+	must(t, err)
+	got := auditActions(t, sqlDB, "email_change_cancelled")
+	if len(got) != before+1 || !strings.Contains(got[len(got)-1], "containment") {
+		t.Fatalf("cancel audits %v", got)
+	}
+	var n int
+	must(t, sqlDB.QueryRow(`SELECT count(*) FROM auth_challenges WHERE user_id = ? AND kind = ?`, u, auth.ChallengeEmailVerify).Scan(&n))
+	if n != 0 {
+		t.Fatalf("%d verify codes left", n)
+	}
+}
