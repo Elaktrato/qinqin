@@ -3,13 +3,17 @@
 	// low contrast, behind Study, the course and the Study all button. The same seed always draws the same pond
 	// (lib/ui/water.ts pond, the board's random sequence). The koi swim slowly; `still` (the person's "Ripples and
 	// movement" off) and reduced motion keep them still. The owner may supply SVG koi later: `art` takes their URLs
-	// (one per colour kind, reused in turn) instead of the procedural drawing. Never announced, never in the way: it
-	// fills its positioned parent behind the content (the parent's content needs `position: relative`).
+	// (one per colour kind, reused in turn) instead of the procedural drawing. Never announced, never in the way: a
+	// band `height` px high across its parent's width, at the parent's top or bottom, behind the parent's content (the
+	// parent sets `position: relative; isolation: isolate`). The koi keep their size: a wider parent gets a wider
+	// pond, drawn for its measured width (the same seed and size always draw the same pond).
 	//
-	// API: <KoiField seed count? width? height? still? art? />
+	// API: <KoiField seed count? width? height? place? still? art? />
 	//   seed           any number; the same seed draws the same pond
 	//   count          koi, 0–24 (default 6)
-	//   width, height  the pond's size in its own units (default 390 × 400, the board); it covers its parent
+	//   width          the pond's width before it is measured (default 390, the board's phone)
+	//   height         the band's height in px (default 400)
+	//   place          'top' (default) | 'bottom' of the parent
 	//   still          no swimming
 	//   art            SVG koi URLs instead of the procedural koi
 	import { pond, prefersReducedMotion } from './water';
@@ -19,11 +23,30 @@
 		count = 6,
 		width = 390,
 		height = 400,
+		place = 'top',
 		still = false,
 		art
-	}: { seed: number; count?: number; width?: number; height?: number; still?: boolean; art?: readonly string[] } = $props();
+	}: {
+		seed: number;
+		count?: number;
+		width?: number;
+		height?: number;
+		place?: 'top' | 'bottom';
+		still?: boolean;
+		art?: readonly string[];
+	} = $props();
 
-	const field = $derived(pond(seed, count, width, height));
+	let box = $state<HTMLDivElement>();
+	let measured = $state(0);
+	$effect(() => {
+		const el = box;
+		if (!el || typeof ResizeObserver !== 'function') return;
+		const observer = new ResizeObserver(() => (measured = Math.round(el.clientWidth)));
+		observer.observe(el);
+		return () => observer.disconnect();
+	});
+	const w = $derived(measured > 0 ? measured : width);
+	const field = $derived(pond(seed, count, w, height));
 	const reduced = prefersReducedMotion();
 	const swim = $derived(!still && !reduced);
 
@@ -42,8 +65,8 @@
 	const BODY = 'M0 -32C10 -30 13 -14 11 0C9 12 5 20 0 26C-5 20 -9 12 -11 0C-13 -14 -10 -30 0 -32Z';
 </script>
 
-<div class="koi-field" class:swim aria-hidden="true" data-koi-seed={seed}>
-	<svg viewBox="0 0 {width} {height}" preserveAspectRatio="xMidYMid slice" focusable="false">
+<div class="koi-field {place}" class:swim aria-hidden="true" data-koi-seed={seed} style:height="{height}px" bind:this={box}>
+	<svg viewBox="0 0 {w} {height}" preserveAspectRatio="xMidYMid slice" focusable="false">
 		{#each field.rings as ring, i (i)}
 			<circle class="pond-ring" cx={ring.x} cy={ring.y} r={ring.d / 2} opacity={ring.opacity} />
 		{/each}
@@ -67,10 +90,17 @@
 <style>
 	.koi-field {
 		position: absolute;
-		inset: 0;
-		z-index: 0;
+		left: 0;
+		right: 0;
+		z-index: -1;
 		overflow: hidden;
 		pointer-events: none;
+	}
+	.top {
+		top: 0;
+	}
+	.bottom {
+		bottom: 0;
 	}
 	svg {
 		display: block;

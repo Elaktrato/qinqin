@@ -103,3 +103,28 @@ describe('the course roadmap (#222)', () => {
 		await screen.findByRole('heading', { level: 1, name: 'Test course' });
 	});
 });
+
+describe('the koi pond behind the course (#357)', () => {
+	it('swims behind the roadmap, hidden from screen readers', async () => {
+		render(Roadmap, { props: { courseId: null }, context: ctx.context });
+		await screen.findByRole('heading', { level: 1, name: 'Test course' });
+		const field = document.querySelector('.roadmap .koi-field') as HTMLElement;
+		expect(field.getAttribute('aria-hidden')).toBe('true');
+		expect(field.querySelectorAll('.koi')).toHaveLength(9);
+	});
+
+	it('the setting hides the koi; "Ripples and movement" off keeps them still', async () => {
+		ctx.app.theme.setPreview({ ...ctx.app.theme.appearance, koi: true, waterMotion: false });
+		const { unmount } = render(Roadmap, { props: { courseId: null }, context: ctx.context });
+		await screen.findByRole('heading', { level: 1, name: 'Test course' });
+		expect(document.querySelector('.koi-field')).not.toBeNull();
+		expect(document.querySelector('.koi-field.swim')).toBeNull();
+		unmount();
+		ctx.app.theme.setPreview({ ...ctx.app.theme.appearance, koi: false });
+		render(Roadmap, { props: { courseId: null }, context: ctx.context });
+		await screen.findByRole('heading', { level: 1, name: 'Test course' });
+		expect(document.querySelector('.koi-field')).toBeNull();
+		ctx.app.theme.setPreview(null);
+	});
+});
+
