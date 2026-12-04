@@ -218,7 +218,12 @@ the same rules to its Compose components.
 - **States** (one pattern): empty, loading, error, switched off, no workspace and not found sit where the content
   would be, with a short title, one line of why and at most one action (`StateNote`); loading is a few grey lines in
   the content's shape (`Skeleton`), never a whole-screen spinner; undo after an action is a dark strip at the bottom
-  (`UndoStrip`).
+  (`UndoStrip`). A screen that loads draws them through `LoadState` and `resource()` (#403), not its own
+  loading and error pair.
+- **Sizes from tokens:** font sizes, corner radii and spacing use `--font-size-*`, `--radius*` and `--space-*`, so a
+  theme and the person's corner and spacing settings reach them. The size lint (`lib/ui/lint/sizes.ts`, #404) counts
+  the literal ones per file against a baseline that may only go down; an exception carries its reason in
+  `sizes.justified.json`.
 - **Stages:** marks, rings, bars and the donut paint the `--stage-*` tokens from the stage module
   (`docs/contracts/stages/`) and say the stage's name in words (a key, the accessible name).
 - **Faces:** a circle with the initial (800) on one of four tints per theme (each a chart series mixed into `panel`,
@@ -277,6 +282,7 @@ frame's (#356); ripples, lotus and koi the water's (#357).
 | `Menu` / `MenuItem` | as before (#98, #99) | floating layer; roving focus, typeahead, Escape returns focus |
 | `StateNote` | `kind` (`empty`/`error`/`off`/`no-workspace`/`not-found`), `title?`, `text?`, `action?`, `level?`, `layout?`, `icon?` | the one States pattern; an error is announced |
 | `Skeleton` | `shape?` (`rows`/`text`/`grid`), `count?`, `label?` | loading as grey lines; announced once; still under reduced motion |
+| `LoadState` | `resource` (a `Resource` from `resource(load, {key?, gate?, empty?, notFound?, noWorkspace?})`), `layout?`, `level?`, `shape?`, `count?`, `empty?`, `off?`, `noWorkspace?`, `notFound?`, `error?`, `errorText?`, content snippet | a screen's loaded content and its States in one place (#403): `Skeleton` while loading, `StateNote` for error (Try again), empty, switched off, no workspace and not found; a failed refresh keeps the content with one quiet line |
 | `Notice` | `title`, `text?`, `icon?` | the offline note: icon, bold title, one line, a `--line` rule |
 | `UndoStrip` | `message`, `actionLabel?`, `onaction`, `ondismiss?`, `duration?`, `floating?` | the dark undo strip; stays while hovered or focused |
 | `Banner` | `tone?` (`info`/`important`), `heading?`, `label?`, `dismissLabel?`, `ondismiss?`, `actionLabel?`, `actionHref?`, `onaction?`, content | a soft rounded fill with a dot by tone, an optional action and dismiss; no inline style (#320, #340) |
