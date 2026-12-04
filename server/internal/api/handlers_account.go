@@ -340,20 +340,24 @@ func (s *server) deleteOwnAccount(w http.ResponseWriter, r *http.Request, u *mod
 // instance policy (off refuses an address, required refuses clearing). A
 // full session re-asks the password (403 wrong_password, reauth limiter): an
 // address is a recovery channel; an enrolment session (the user just proved
-// the password at sign-in and needs an address for email codes) does not. A
-// changed address is unverified; with mail configured a six-digit code goes
-// to it ("verification": "sent"), otherwise "unavailable"; "none" when there
-// is nothing to verify (cleared, or the same verified address).
+// the password at sign-in and needs an address for email codes) does not.
+// A confirmed address is not replaced here (#378): the change waits for the
+// old address's consent and the new address's code (startEmailChange,
+// "emailChange" in the answer). An unconfirmed or missing address changes
+// directly: the new one is unverified; with mail configured a six-digit
+// code goes to it ("verification": "sent"), otherwise "unavailable";
+// "none" when there is nothing to verify (cleared, or the same address).
 func (s *server) handlePutEmail(w http.ResponseWriter, r *http.Request) {
 	p := s.requirePrincipal(w, r, restrictionMFAEnrollment)
 	if p == nil {
 		return
 	}
 	var req struct {
-		Email               *string `json:"email"`
-		CurrentPassword     string  `json:"currentPassword"`
-		Code                string  `json:"code"` // authenticator or recovery code, for users who have one
-		PasskeyConfirmation string  `json:"passkeyConfirmation"`
+		Email                *string `json:"email"`
+		CurrentPassword      string  `json:"currentPassword"`
+		Code                 string  `json:"code"` // authenticator or recovery code, for users who have one
+		PasskeyConfirmation  string  `json:"passkeyConfirmation"`
+		ProviderConfirmation string  `json:"providerConfirmation"` // a linked sign-in account (#337, #378)
 	}
 	if !readAccountBody(w, r, &req) {
 		return
@@ -374,10 +378,23 @@ func (s *server) handlePutEmail(w http.ResponseWriter, r *http.Request) {
 	// the password must not be able to move it without the second step, an
 	// authenticator's or a passkey's (#330 accounts review: a passkey-only
 	// account gives a recovery code or a passkey confirmation).
-	if p.Restriction() == "" && !s.confirmOwn(w, r, p, ownProof{Password: req.CurrentPassword, Code: req.Code, PasskeyConfirmation: req.PasskeyConfirmation}, true) {
+	if p.Restriction() == "" && !s.confirmOwn(w, r, p, ownProof{Password: req.CurrentPassword, Code: req.Code,
+		PasskeyConfirmation: req.PasskeyConfirmation, ProviderConfirmation: req.ProviderConfirmation}, true) {
 		return
 	}
-	oldEmail := p.User.Email
+	cur, err := auth.LoadUser(r.Context(), s.db, p.User.ID)
+	if err != nil {
+		writeInternal(w, r)
+		return
+	}
+	if cur.Email != nil && cur.EmailVerified {
+		sameAddress := nu.EmailNorm != nil && strings.EqualFold(*nu.EmailNorm, *cur.Email)
+		if !sameAddress {
+			s.startEmailChange(w, r, p.User.ID, *cur.Email, nu.Email, nu.EmailNorm)
+			return
+		}
+	}
+	oldEmail := cur.Email
 	if err := auth.SetOwnEmail(r.Context(), s.db, p.User.ID, nu.Email, nu.EmailNorm); err != nil {
 		if !writeUserError(w, err) {
 			writeInternal(w, r)
@@ -411,7 +428,12 @@ func (s *server) handlePutEmail(w http.ResponseWriter, r *http.Request) {
 			verification = "sent"
 		}
 	}
-	writeJSON(w, http.StatusOK, map[string]any{"email": u.Email, "emailVerified": u.EmailVerified, "verification": verification})
+	pending, err := s.loadEmailChangeView(r.Context(), u.ID)
+	if err != nil {
+		writeInternal(w, r)
+		return
+	}
+	writeJSON(w, http.StatusOK, map[string]any{"email": u.Email, "emailVerified": u.EmailVerified, "verification": verification, "emailChange": pending})
 }
 
 // verifyOwnPassword re-asks the caller's password for a sensitive change:
@@ -524,6 +546,33 @@ func (s *server) handleEmailVerify(w http.ResponseWriter, r *http.Request) {
 		}
 		return
 	}
+	// The code of a pending change's new address (#378): it proves that
+	// side; the change applies when the old address has consented too.
+	if pending, err := auth.LoadEmailChange(r.Context(), s.db, p.User.ID); err == nil && pending.NewNorm != nil && *pending.NewNorm == ch.EmailNorm {
+		out, err := auth.ConfirmEmailChangeNew(r.Context(), s.db, p.User.ID, ch.EmailNorm)
+		switch {
+		case errors.Is(err, auth.ErrEmailTaken):
+			writeError(w, http.StatusConflict, "email_taken", "That email address is already in use.")
+			return
+		case errors.Is(err, auth.ErrNoEmailChange):
+			writeError(w, http.StatusForbidden, "challenge_expired", "This code has expired or was tried too often. Ask for a new one.")
+			return
+		case err != nil:
+			writeInternal(w, r)
+			return
+		}
+		s.notifyEmailChanged(r, out)
+		v, err := s.loadEmailChangeView(r.Context(), p.User.ID)
+		if err != nil {
+			writeInternal(w, r)
+			return
+		}
+		writeJSON(w, http.StatusOK, map[string]any{"emailVerified": true, "emailChange": v})
+		return
+	} else if err != nil && !errors.Is(err, auth.ErrNoEmailChange) {
+		writeInternal(w, r)
+		return
+	}
 	if err := auth.MarkEmailVerified(r.Context(), s.db, p.User.ID, ch.EmailNorm); errors.Is(err, auth.ErrEmailTaken) {
 		// Told only now, to whoever holds the mailbox (#325).
 		writeError(w, http.StatusConflict, "email_taken", "That email address is already in use.")
@@ -532,7 +581,7 @@ func (s *server) handleEmailVerify(w http.ResponseWriter, r *http.Request) {
 		writeInternal(w, r)
 		return
 	}
-	writeJSON(w, http.StatusOK, map[string]bool{"emailVerified": true})
+	writeJSON(w, http.StatusOK, map[string]any{"emailVerified": true, "emailChange": nil})
 }
 
 // handleEmailResend serves POST /api/account/email/resend: a new code for
@@ -551,18 +600,32 @@ func (s *server) handleEmailResend(w http.ResponseWriter, r *http.Request) {
 		writeInternal(w, r)
 		return
 	}
-	if u.Email == nil || u.EmailVerified {
+	// The address waiting for its code: a pending change's new address
+	// (#378), else an unverified address of the account.
+	var target string
+	switch pending, perr := auth.LoadEmailChange(r.Context(), s.db, u.ID); {
+	case perr == nil && pending.NewEmail != nil && !pending.NewConfirmed:
+		target = *pending.NewEmail
+	case perr != nil && !errors.Is(perr, auth.ErrNoEmailChange):
+		writeInternal(w, r)
+		return
+	case u.Email != nil && !u.EmailVerified:
+		target = *u.Email
+	default:
 		writeError(w, http.StatusConflict, "nothing_to_verify", "There is no unverified email address on this account.")
 		return
 	}
-	_, norm, nerr := auth.NormalizeEmail(*u.Email)
+	_, norm, nerr := auth.NormalizeEmail(target)
 	if nerr != nil {
 		writeInternal(w, r)
 		return
 	}
 	ch, err := auth.LoadUserChallenge(r.Context(), s.db, p.User.ID, auth.ChallengeEmailVerify)
+	if err == nil && ch.EmailNorm != norm {
+		err = auth.ErrChallengeInvalid // a code for another address is never resent to this one
+	}
 	if errors.Is(err, auth.ErrChallengeInvalid) {
-		if err := s.startEmailVerification(r.Context(), u.ID, *u.Email, &norm, r.Header.Get("Accept-Language")); err != nil {
+		if err := s.startEmailVerification(r.Context(), u.ID, target, &norm, r.Header.Get("Accept-Language")); err != nil {
 			writeInternal(w, r)
 			return
 		}
@@ -579,7 +642,7 @@ func (s *server) handleEmailResend(w http.ResponseWriter, r *http.Request) {
 	case errors.As(err, &ce):
 		writeRateLimitedAs(w, ce.Retry, "code requests")
 	case errors.Is(err, auth.ErrChallengeInvalid):
-		if err := s.startEmailVerification(r.Context(), u.ID, *u.Email, &norm, r.Header.Get("Accept-Language")); err != nil {
+		if err := s.startEmailVerification(r.Context(), u.ID, target, &norm, r.Header.Get("Accept-Language")); err != nil {
 			writeInternal(w, r)
 			return
 		}
@@ -587,7 +650,7 @@ func (s *server) handleEmailResend(w http.ResponseWriter, r *http.Request) {
 	case err != nil:
 		writeInternal(w, r)
 	default:
-		s.mailCode(u.ID, mail.KindVerifyEmail, *u.Email, code, r.Header.Get("Accept-Language"))
+		s.mailCode(u.ID, mail.KindVerifyEmail, target, code, r.Header.Get("Accept-Language"))
 		writeJSON(w, http.StatusAccepted, map[string]int{"resendAfter": int(auth.ResendEvery.Seconds())})
 	}
 }

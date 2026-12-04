@@ -52,7 +52,7 @@ const (
 	cancelOldAddress  = "old_address"     // the old address's link cancelled it
 	cancelReplaced    = "replaced"        // a new request replaced it
 	cancelContainment = "containment"     // a password change, sign-out, disable or two-step reset
-	cancelAdmin       = "admin"           // the address was set directly (an administrator, or an unconfirmed one)
+	cancelAdmin       = "address_set"     // the address was set directly (an administrator, or an unconfirmed one)
 	cancelTaken       = "taken"           // another account proved the new address first
 	cancelGone        = "address_changed" // the old address was no longer the account's at completion
 )
@@ -308,6 +308,9 @@ func CancelEmailChangeByToken(ctx context.Context, sqlDB *sql.DB, token string) 
 	if err != nil {
 		return 0, fmt.Errorf("cancel email change: %w", err)
 	}
+	if _, err := tx.ExecContext(ctx, `DELETE FROM auth_challenges WHERE user_id = ? AND kind = ?`, userID, ChallengeEmailVerify); err != nil {
+		return 0, fmt.Errorf("drop verify challenges: %w", err)
+	}
 	if err := Audit(ctx, tx, AuditEvent{Action: "email_change_cancelled", ActorID: userID, TargetID: &userID,
 		Detail: map[string]any{"reason": cancelOldAddress}}); err != nil {
 		return 0, err
@@ -349,6 +352,11 @@ func dropEmailChange(ctx context.Context, ex execer, userID int64, reason string
 	}
 	if n, _ := res.RowsAffected(); n == 0 {
 		return nil
+	}
+	// The code mailed to the new address goes with it (a confirmed address
+	// has no other verification under way).
+	if _, err := ex.ExecContext(ctx, `DELETE FROM auth_challenges WHERE user_id = ? AND kind = ?`, userID, ChallengeEmailVerify); err != nil {
+		return fmt.Errorf("drop verify challenges: %w", err)
 	}
 	return Audit(ctx, ex, AuditEvent{Action: "email_change_cancelled", ActorID: userID, TargetID: &userID,
 		Detail: map[string]any{"reason": reason}})

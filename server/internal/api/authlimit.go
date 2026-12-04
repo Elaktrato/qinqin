@@ -70,6 +70,11 @@ func DefaultAuthPolicy() AuthPolicy {
 			"ident": {Burst: 5, Every: 12 * time.Minute, MaxKeys: authTableCap},
 			// Reset mails per user: 3 per hour, beyond that silently skipped.
 			"reset-mail": {Burst: 3, Every: 20 * time.Minute, MaxKeys: authTableCap},
+			// Changes of a confirmed address started per user (#378): each
+			// mails the old address, so 3 an hour. The links that confirm or
+			// cancel one, per client: like reset links (10, then one per 30 s).
+			"email-change":      {Burst: 3, Every: 20 * time.Minute, MaxKeys: authTableCap},
+			"email-change-link": {Burst: 10, Every: 30 * time.Second, MaxKeys: authTableCap},
 			// Wrong one-time codes per user across challenges: 10 per 15
 			// minutes and 30 per day (MFA, email-code sign-in, setup).
 			"mfa":     {Burst: 10, Every: 90 * time.Second, MaxKeys: authTableCap},

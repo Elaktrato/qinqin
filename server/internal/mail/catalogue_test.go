@@ -16,7 +16,7 @@ import (
 
 var allKinds = []Kind{KindReset, KindLoginCode, KindMFACode, KindVerifyEmail, KindTest, KindEmailChanged, KindReminder, KindOffsiteFailed, KindPasswordChangeRequired, KindSignedOut, KindSignedOutTokens, KindAnnouncement,
 	KindRegistrationWaiting, KindRegistrationApproved, KindRegistrationDenied,
-	KindInactiveWarning, KindInactiveDisabled, KindJournalActivity}
+	KindInactiveWarning, KindInactiveDisabled, KindJournalActivity, KindEmailChangeConfirm, KindEmailRemoveConfirm}
 
 // lineKinds are the body-only lines the reminder mail is built from.
 var lineKinds = []Kind{"reminder_due", "reminder_goal", "reminder_streak", "reminder_test", "reminder_page_ask", "reminder_page_button", "reminder_page_done", "registration_note", "inactive_disable_on", "inactive_delete_on", "inactive_kept"}
@@ -25,7 +25,7 @@ var lineKinds = []Kind{"reminder_due", "reminder_goal", "reminder_streak", "remi
 // replaced, except the reset mail's hour, which is now a real plural.
 func TestEnglishMailsKeepTheirText(t *testing.T) {
 	d := TemplateData{Site: "words.example.org", Link: "https://words.example.org/reset#t=abc", Code: "123456", Minutes: 10, Hours: 1, Lines: "3 cards are due.", Unsubscribe: "https://words.example.org/u?t=T",
-		Title: "Maintenance on Sunday", Text: "The server is down from 8 to 9.\nSee https://status.example.org", User: "alice"}
+		Title: "Maintenance on Sunday", Text: "The server is down from 8 to 9.\nSee https://status.example.org", User: "alice", Address: "new@example.org"}
 	want := map[Kind][2]string{
 		KindReset:                  {"Reset your qinqin password", "Someone asked to reset the password of your words.example.org account.\n\nOpen this link within 1 hour to choose a new password:\n\nhttps://words.example.org/reset#t=abc\n\nIf this was not you, ignore this message: nothing changes until the link is used.\n"},
 		KindLoginCode:              {"Your qinqin sign-in code", "Your sign-in code for words.example.org is:\n\n123456\n\nIt is valid for 10 minutes and works once.\n\nIf this was not you, ignore this message and do not share the code with anyone.\n"},
@@ -44,6 +44,8 @@ func TestEnglishMailsKeepTheirText(t *testing.T) {
 		KindRegistrationWaiting:    {"A sign-up is waiting on qinqin", "Someone asked for an account on words.example.org.\n\nOpen Settings, Admin, Sign-ups to approve or deny it. A sign-up that nobody decides is deleted after 30 days.\n\nYou get this email because you are an administrator of words.example.org. You get at most one of these emails an hour.\n"},
 		KindRegistrationApproved:   {"Your qinqin account was approved", "Your sign-up on words.example.org was approved. You can sign in now with the username and password you chose.\n\nIf you did not sign up, ignore this message.\n"},
 		KindRegistrationDenied:     {"Your qinqin sign-up was not approved", "Your sign-up on words.example.org was not approved, and what you entered was deleted.\n\nIf you did not sign up, ignore this message.\n"},
+		KindEmailChangeConfirm:     {"Confirm the change of your qinqin email address", "Someone signed in to your words.example.org account asked to change its email address to:\n\nnew@example.org\n\nThe address changes only if you agree here. Open this link within 1 hour to confirm or cancel the change:\n\nhttps://words.example.org/reset#t=abc\n\nIf this was not you, open the link, cancel the change and then change your password: someone knows it.\n"},
+		KindEmailRemoveConfirm:     {"Confirm the removal of your qinqin email address", "Someone signed in to your words.example.org account asked to remove its email address. Without an address, password reset links and sign-in codes can no longer be sent by email.\n\nThe address is removed only if you agree here. Open this link within 1 hour to confirm or cancel the removal:\n\nhttps://words.example.org/reset#t=abc\n\nIf this was not you, open the link, cancel the removal and then change your password: someone knows it.\n"},
 		KindEmailChanged:           {"Your qinqin email address was changed", "The email address of your words.example.org account was changed.\n\nFrom now on, password reset links and sign-in codes go to the new address. Reset links that were still open were cancelled.\n\nIf this was not you, someone with access to your session changed it: sign in, review Settings, Account, and ask your administrator for help if you cannot.\n"},
 	}
 	for _, k := range allKinds {
@@ -72,7 +74,7 @@ func TestMailCatalogue(t *testing.T) {
 	if err != nil || len(files) == 0 {
 		t.Fatalf("no catalogue files (%v)", err)
 	}
-	allowed := map[string]bool{"site": true, "link": true, "code": true, "minutes": true, "hours": true, "count": true, "lines": true, "unsubscribe": true, "title": true, "text": true, "note": true, "message": true, "user": true, "date": true}
+	allowed := map[string]bool{"site": true, "link": true, "code": true, "minutes": true, "hours": true, "count": true, "lines": true, "unsubscribe": true, "title": true, "text": true, "note": true, "message": true, "user": true, "date": true, "address": true}
 	var en map[string]string
 	for _, f := range files {
 		raw, err := os.ReadFile(f)
@@ -113,7 +115,7 @@ func TestMailCatalogue(t *testing.T) {
 				if !allowed[a] {
 					t.Errorf("%s %s: argument %q", f, k, a)
 				}
-				if parts[2] == "subject" && (a == "code" || a == "link" || a == "unsubscribe" || a == "lines" || a == "count" || a == "title" || a == "text" || a == "note" || a == "message" || a == "user") {
+				if parts[2] == "subject" && (a == "code" || a == "link" || a == "unsubscribe" || a == "lines" || a == "count" || a == "title" || a == "text" || a == "note" || a == "message" || a == "user" || a == "address") {
 					t.Errorf("%s %s: %s in a subject", f, k, a)
 				}
 			}

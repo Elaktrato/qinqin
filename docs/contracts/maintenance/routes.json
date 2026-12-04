@@ -14,6 +14,10 @@
 			"class": "write"
 		},
 		{
+			"pattern": "DELETE /api/account/email/change",
+			"class": "allow"
+		},
+		{
 			"pattern": "DELETE /api/account/mfa/totp",
 			"class": "write"
 		},
@@ -267,6 +271,10 @@
 		},
 		{
 			"pattern": "GET /api/account/dictionaries",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/account/email/change",
 			"class": "read"
 		},
 		{
@@ -1312,6 +1320,14 @@
 		{
 			"pattern": "POST /api/audio/resolve",
 			"class": "read"
+		},
+		{
+			"pattern": "POST /api/auth/email-change/cancel",
+			"class": "allow"
+		},
+		{
+			"pattern": "POST /api/auth/email-change/confirm",
+			"class": "write"
 		},
 		{
 			"pattern": "POST /api/auth/email-login/start",

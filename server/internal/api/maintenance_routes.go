@@ -147,6 +147,10 @@ var maintenanceClasses = map[string]maintClass{
 	"PUT /api/account/email":                                       mWrite,
 	"POST /api/account/email/verify":                               mWrite,
 	"POST /api/account/email/resend":                               mWrite,
+	"GET /api/account/email/change":                                mRead,
+	"DELETE /api/account/email/change":                             mAllow, // cancelling a change of the recovery address contains (#378)
+	"POST /api/auth/email-change/confirm":                          mWrite,
+	"POST /api/auth/email-change/cancel":                           mAllow, // cancelling a change of the recovery address contains (#378)
 	"GET /api/account/deletion-preview":                            mRead,
 	"DELETE /api/account":                                          mWrite,
 	"POST /api/account/avatar":                                     mWrite,

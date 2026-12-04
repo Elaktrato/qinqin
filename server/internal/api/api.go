@@ -728,6 +728,12 @@ func (s *server) routes() []route {
 		{"PUT /api/account/email", s.handlePutEmail, accSession, []string{restrictionMFAEnrollment}, noTok, ownSelf},
 		{"POST /api/account/email/verify", s.handleEmailVerify, accSession, []string{restrictionMFAEnrollment}, noTok, ownSelf},
 		{"POST /api/account/email/resend", s.handleEmailResend, accSession, []string{restrictionMFAEnrollment}, noTok, ownSelf},
+		// A pending change of a confirmed address (#378): the session reads
+		// and cancels its own; the old address's link confirms or cancels.
+		{"GET /api/account/email/change", s.handleGetEmailChange, accSession, []string{restrictionMFAEnrollment}, noTok, ownSelf},
+		{"DELETE /api/account/email/change", s.handleDeleteEmailChange, accSession, []string{restrictionMFAEnrollment}, noTok, ownSelf},
+		{"POST /api/auth/email-change/confirm", s.handleEmailChangeConfirm, accPublic, nil, noTok, ownTicket},
+		{"POST /api/auth/email-change/cancel", s.handleEmailChangeCancel, accPublic, nil, noTok, ownTicket},
 		{"GET /api/account/deletion-preview", s.handleAccountDeletionPreview, accUser, nil, noTok, ownSelf},
 		{"DELETE /api/account", s.handleDeleteAccount, accUser, nil, noTok, ownSelf},
 		// Profile pictures (#189): any signed-in user of the server sees a
