@@ -13,8 +13,7 @@ vi.mock('$lib/api/ankiImport', async (importOriginal) => ({
 }));
 vi.mock('$lib/studycore/data', async (importOriginal) => ({
 	...(await importOriginal<typeof import('$lib/studycore/data')>()),
-	getStudyData: vi.fn(async () => ({ decks: [{ id: 'd1', name: 'Mine', createdAt: '2026-01-01T00:00:00Z' }], cards: [] })),
-	loadStudyHistory: vi.fn(async () => ({}))
+	getStudyData: vi.fn(async () => ({ decks: [{ id: 'd1', name: 'Mine', createdAt: '2026-01-01T00:00:00Z' }], cards: [] }))
 }));
 
 import { previewAnkiImport, runAnkiImport, type AnkiPreview, type AnkiResult } from '$lib/api/ankiImport';
@@ -67,6 +66,7 @@ describe('the Anki import screen', () => {
 	it('reads the file again with a changed field and imports with the learner choice', async () => {
 		vi.mocked(previewAnkiImport).mockResolvedValue(apkg);
 		vi.mocked(runAnkiImport).mockResolvedValue(result.examples[0].answer as AnkiResult);
+		const markStale = vi.spyOn(ctx.session.study.cache, 'markStale');
 		render(AnkiImport, { context: ctx.context });
 		const file = choose();
 		await screen.findByText('3 of 4 notes found in your dictionaries');
@@ -80,6 +80,7 @@ describe('the Anki import screen', () => {
 		await fireEvent.click(await screen.findByRole('button', { name: 'Import 3 words' }));
 		await screen.findByText('Imported');
 		expect(runAnkiImport).toHaveBeenCalledWith(file, expect.objectContaining({ workspaceId: 1, deck: 'd1' }));
+		expect(markStale).toHaveBeenCalledWith(1);
 		expect(screen.getByRole('status').textContent).toContain('New cards');
 		expect(screen.getByRole('link', { name: 'Back to your decks' }).getAttribute('href')).toBe('/flashcards');
 	});

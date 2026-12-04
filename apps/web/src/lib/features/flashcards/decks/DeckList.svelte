@@ -17,6 +17,7 @@
 	import StarterDecks from './StarterDecks.svelte';
 	import { deckSessionConfig, loadedSetup, sessionKinds } from './studyStart';
 	import { onContextStale } from '$lib/studycore/currentContext';
+	import { onStudyChange, touches } from '$lib/studycore/data';
 	import { deckLeftText } from '../session/limitsText';
 	import { limitsLeftToday } from './DeckLimitsSlot';
 	import { flashcardsHref } from '../route';
@@ -37,6 +38,19 @@
 	const language = $derived(session.workspaces.current?.language ?? '');
 	// A new learner day (or zone) changes what is due and on vacation.
 	$effect(() => onContextStale(session.zone, () => void store.load(workspaceId)));
+	// Rows written elsewhere (another device, the Anki import on the server) arrive in a later round: follow it.
+	$effect(() => {
+		const id = workspaceId;
+		const again = (touched: number): void => {
+			if (touches(touched, id)) void store.load(id);
+		};
+		const offLog = session.events.onChange(again);
+		const offWrite = onStudyChange(session.study, again);
+		return () => {
+			offLog();
+			offWrite();
+		};
+	});
 
 	const summary = $derived.by(() => {
 		const data = store.data;

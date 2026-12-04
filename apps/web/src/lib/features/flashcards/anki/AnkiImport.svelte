@@ -13,7 +13,7 @@
 		type AnkiPreview,
 		type AnkiResult
 	} from '$lib/api/ankiImport';
-	import { getStudyData, loadStudyHistory } from '$lib/studycore/data';
+	import { getStudyData } from '$lib/studycore/data';
 	import { GENERAL_DECK_ID } from '$lib/studycore/types';
 	import { useSession } from '$lib/context/context';
 	import { Button, Section, Select } from '$lib/ui';
@@ -91,9 +91,10 @@
 		error = '';
 		try {
 			result = await runAnkiImport(file, { workspaceId: ws, mappings, deck });
-			// The deck list and the session read the new rows on their next pull (a later round when they were
-			// written in this second); drop the held copies now.
-			void loadStudyHistory(session.study, ws, { force: true }).catch(() => undefined);
+			// The server wrote the rows: the next read waits for a fresh round, and the views that listen follow
+			// the round after it (a row written in this second ships one round later).
+			session.study.cache.markStale(ws);
+			session.study.deps.events.invalidate(ws);
 		} catch (err) {
 			error = errorText(err, t('flashcards.anki.failed'));
 		} finally {
