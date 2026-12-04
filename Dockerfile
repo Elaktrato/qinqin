@@ -142,7 +142,8 @@ COPY --from=build /out/licenses /usr/share/licenses/qinqin-go
 # The bundled seed packs (CC-CEDICT, Unihan, JMdict, KANJIDIC2, the Jiten
 # frequency list, the HSK 3.0 character and word level lists, the
 # approximate JLPT kanji level list, the KanjiVG component index
-# (kanjivg-components, CC BY-SA 3.0, about 190 KB), the Chinese and
+# (kanjivg-components, CC BY-SA 3.0, about 190 KB), the UniDic pitch accents
+# (unidic-pitch, BSD 3-clause, about 1.4 MB), the Chinese and
 # Japanese grammar packs zh-grammar and ja-grammar, the Chinese and Japanese courses zh-course and ja-course,
 # the Latin reading fonts atkinson-hyperlegible and opendyslexic (about 540 KB; serve installs them when absent),
 # and the demo pack es-demo), so a fresh stack installs them

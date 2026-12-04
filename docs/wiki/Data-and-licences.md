@@ -27,6 +27,7 @@ The image ships these under `/opt/qinqin/packs` (source: `plugins/data/`):
 | [KANJIDIC2](https://www.edrdg.org/wiki/index.php/KANJIDIC_Project) (`kanjidic2`) | Kanji readings, meanings, stroke counts, radicals | CC BY-SA 4.0 (EDRDG) |
 | [Jiten frequency list](https://jiten.moe/frequency-dictionaries) (`jiten-frequency`) | Japanese word frequency ranks (converted to CSV, ranks unmodified) | CC BY-SA 4.0 (Jitensoft) |
 | [KanjiVG](https://kanjivg.tagaini.net) (`kanjivg-components`) | The parts each kanji is drawn from (6,312 kanji), derived from KanjiVG r20260714, for the radical and part lookup | CC BY-SA 3.0 (© Ulrich Apel); the derived index under the same licence |
+| [UniDic](https://clrd.ninjal.ac.jp/unidic/) (`unidic-pitch`) | Japanese pitch accents (the downstep of 213,356 written forms and readings), the accent types of UniDic 2.1.2 | BSD 3-clause (© The UniDic Consortium) |
 | HSK 3.0 characters (`hsk-chars`) | The official characters to recognise (认读字) per level, HSK 1–6 and 7–9 (3,088 characters) | No reuse licence granted; see "The HSK lists" |
 | HSK 3.0 words (`hsk-words`) | The official word list, HSK 1–6 and 7–9 (11,000 rows, 10,959 entries; edition 2025-11, effective 2026-07) | No reuse licence granted; see "The HSK lists" |
 | Jōyō grades (`joyo-grades`) | The 2,136 jōyō kanji by school grade (Grade 1–6, Secondary), derived from KANJIDIC2 | CC BY-SA 4.0 (EDRDG) |
