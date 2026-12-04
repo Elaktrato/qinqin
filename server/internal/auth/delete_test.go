@@ -70,6 +70,7 @@ var seedSQL = map[string][]string{
 	"oidc_links": {`INSERT OR IGNORE INTO oidc_providers (id, slug, name, issuer, client_id, created_at, updated_at) VALUES (900, 'seed', 'Seed', 'https://id.example.org', 'c', 't', 't')`,
 		`INSERT INTO oidc_links (user_id, provider_id, subject, created_at) VALUES (?1, 900, 'sub-' || ?1, 't')`},
 	"auth_challenges": {`INSERT INTO auth_challenges (token_hash, kind, user_id, expires_at, created_at) VALUES ('ch' || ?1, 'mfa', ?1, 't', 't')`},
+	"email_changes":   {`INSERT INTO email_changes (user_id, new_email, new_email_norm, old_email_norm, token_hash, created_at, expires_at) VALUES (?1, 'n@example.org', 'n@example.org', 'o@example.org', 'ec' || ?1, 't', 't')`},
 	"invites":         {`INSERT INTO invites (token_hash, max_uses, created_by, created_at) VALUES ('ih' || ?1, 1, ?1, 't')`},
 	// #313: a group per seeded user (a group is server data and stays), and the membership.
 	// #341: the durable last activity (a session's trigger may have written it

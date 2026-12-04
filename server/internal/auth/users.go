@@ -421,6 +421,9 @@ func setEmailTx(ctx context.Context, tx *sql.Tx, actorID, id int64, email, norm 
 	if n, _ := res.RowsAffected(); n == 0 {
 		return ErrUserNotFound
 	}
+	if err := dropEmailChange(ctx, tx, id, cancelAdmin); err != nil { // #378
+		return err
+	}
 	if err := Audit(ctx, tx, AuditEvent{Action: "settings_changed", ActorID: actorID, TargetID: &id,
 		Detail: map[string]any{"field": "email", "to": email != nil}}); err != nil {
 		return err
@@ -515,6 +518,9 @@ func SetOwnEmail(ctx context.Context, sqlDB *sql.DB, userID int64, email, norm *
 	}
 	if n, _ := res.RowsAffected(); n == 0 {
 		return ErrUserNotFound
+	}
+	if err := dropEmailChange(ctx, tx, userID, cancelAdmin); err != nil { // #378: a stale change of an older address
+		return err
 	}
 	if err := Audit(ctx, tx, AuditEvent{Action: "settings_changed", ActorID: userID, TargetID: &userID,
 		Detail: map[string]any{"field": "email", "to": email != nil}}); err != nil {

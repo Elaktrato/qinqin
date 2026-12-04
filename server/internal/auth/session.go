@@ -270,7 +270,9 @@ func dropSignInChallenges(ctx context.Context, ex execer, userID int64) error {
 		userID, ChallengeMFA, ChallengeEmailLogin); err != nil {
 		return fmt.Errorf("drop sign-in challenges: %w", err)
 	}
-	return nil
+	// A pending change of the confirmed address ends too (#378): an owner
+	// who reacts to a compromise ends the attacker's change.
+	return dropEmailChange(ctx, ex, userID, cancelContainment)
 }
 
 // ListSessions returns the sessions of userID, most recently used first.
@@ -377,6 +379,9 @@ func RevokeAllExcept(ctx context.Context, sqlDB *sql.DB, actorID, exceptSessionI
 	}
 	if _, err := tx.ExecContext(ctx, `DELETE FROM password_resets WHERE used_at IS NULL`); err != nil {
 		return 0, fmt.Errorf("drop all pending resets: %w", err)
+	}
+	if _, err := tx.ExecContext(ctx, `DELETE FROM email_changes`); err != nil { // #378
+		return 0, fmt.Errorf("drop all pending email changes: %w", err)
 	}
 	if hook, ok := ctx.Value(revokeHookKey{}).(func(userID, exceptSessionID int64)); ok && hook != nil {
 		ids, err := queryIDs(ctx, tx, `SELECT id FROM users`)
