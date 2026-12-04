@@ -146,5 +146,40 @@
 		"text": "box-shadow: 0 0 0 2px var(--panel)",
 		"count": 1,
 		"reason": "Overlapping faces are cut apart by a ring in the page colour (Community board): a separation, not a floating shadow."
+	},
+	{
+		"rule": "opacity",
+		"file": "lib/ui/CourseStream.svelte",
+		"text": ".dots",
+		"count": 1,
+		"reason": "The course stream's dotted line (#357): a decorative graphic, not text."
+	},
+	{
+		"rule": "opacity",
+		"file": "lib/ui/DoneCheck.svelte",
+		"text": ".ring",
+		"count": 1,
+		"reason": "The session-done check's resting ring (#357): a faint decorative circle, not text."
+	},
+	{
+		"rule": "opacity",
+		"file": "lib/ui/RippleMark.svelte",
+		"text": ".rings",
+		"count": 1,
+		"reason": "The ripple rings drawn faintly under reduced motion (#357, design §7): a graphic, not text."
+	},
+	{
+		"rule": "opacity",
+		"file": "lib/ui/ServerRings.svelte",
+		"text": ".ring",
+		"count": 1,
+		"reason": "The server screen's resting rings (#357): faint decorative circles, not text."
+	},
+	{
+		"rule": "opacity",
+		"file": "lib/ui/ServerRings.svelte",
+		"text": ".play .ring",
+		"count": 1,
+		"reason": "The server rings before their animation starts (#357): hidden decorative circles, not text."
 	}
 ]

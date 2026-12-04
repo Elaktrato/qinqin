@@ -66,7 +66,7 @@ describe('claimRipples (the once-a-day rule)', () => {
 		expect(claimRipples(storage, 5, '2026-12-04', new Map())).toBe(false);
 	});
 
-	it('without storage (private mode, blocked site data) the rule holds for the tab', () => {
+	it('without storage (private mode, blocked site data) a memory the caller holds keeps the rule; none: still', () => {
 		const memory = new Map<string, string>();
 		const throwing = {
 			getItem: () => {
@@ -80,6 +80,8 @@ describe('claimRipples (the once-a-day rule)', () => {
 		expect(claimRipples(throwing, 5, '2026-12-04', memory)).toBe(false);
 		expect(claimRipples(null, 5, '2026-12-05', memory)).toBe(true);
 		expect(claimRipples(null, 5, '2026-12-05', memory)).toBe(false);
+		// With neither storage nor a memory: still (the calmer guess).
+		expect(claimRipples(null, 5, '2026-12-06')).toBe(false);
 	});
 
 	it('an unknown user (offline boot) keeps its own key', () => {
