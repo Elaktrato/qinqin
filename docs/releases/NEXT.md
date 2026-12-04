@@ -10,6 +10,15 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Changes
 
+- **The new frame (#356, #398).** qinqin is organised in five places — Study, Read, Dictionary, Progress and
+  Community — shown as the phone's new default bottom bar and as icons in the desktop top bar. The top bar has the
+  logo (Home), a bell with a dot while something is new, the workspace flag (on a phone a sheet with "Add a
+  language") and the avatar. Study gathers Decks, Practice, Grammar, Scripts, Courses, Journal and the mistake
+  notebook; Community gathers friends, groups, challenges, assignments, the shared journal and announcements.
+  Admin moves to Settings. A bottom bar still on the old default (Home, Decks, Reader, Search) becomes the five
+  places; a bar you arranged stays. The offline notice is now a note inside the frame. Your workspace order is
+  yours to set in Settings → Workspaces and syncs to every device. Contract 135, no migration.
+
 - Speaking feedback groundwork (#213): the pitch of a recording is tracked on the device (nothing is uploaded) and
   compared with the model clip, Mandarin tones per syllable and the Japanese downstep. The card screens follow.
 

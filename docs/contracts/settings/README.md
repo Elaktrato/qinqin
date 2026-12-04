@@ -17,10 +17,15 @@ Fixtures:
   `lib/widgets/options.test.ts`; Go: `cmd/qinqin/core_rows_test.go`,
   `internal/backup/widget_options_test.go`).
 - `nav-layout.json` — the user-global row `nav-layout` (a keyed row, `keyed/`) (the phone navigation): `row` (an
-  example), `parse` (`value` → `{phone, bar}` read), `write` (`stored` + `change` → the row written) and `items`
-  (visible section ids + `bar` → the bottom bar's items, the More rows and the current item; `bar: null` is the
-  default pins) (web: `lib/frame/navLayout.test.ts`, `lib/frame/barItems.test.ts`; Go:
-  `cmd/qinqin/core_rows_test.go`, `internal/backup/nav_layout_test.go`).
+  example), `defaults` and `oldDefault` (#356), `parse` (`value` → `{phone, bar}` read), `write` (`stored` +
+  `change` → the row written), `parents` (a member's place) and `items` (visible section ids + `bar` → the bottom
+  bar's items, the More rows and the current item; `bar: null` is the default pins) (web:
+  `lib/frame/navLayout.test.ts`, `lib/frame/barItems.test.ts`; Go: `cmd/qinqin/core_rows_test.go`,
+  `internal/backup/nav_layout_test.go`).
+- `workspace-order.json` — the user-global row `workspace-order` (#398, a keyed row, `keyed/`): `row` (an example),
+  `parse` (`value` → the order read), `write` (`stored` + `order` → the row written), `apply` (the server's list +
+  the order → the list shown), `move` and `moveTo` (one place up or down, or to an index → the order written) (web:
+  `lib/workspace/order.test.ts`; Go: `cmd/qinqin/core_rows_test.go`).
 - `romanisation.json` — the workspace-settings key `romanisation` (#284, below): `parse`, `shown` (the rule
   `isReadingShown`), `textType` (a plain reading string typed by its script), `languages` (the switches of a
   language, its profile's `romanisations`) and `patch` (web: `lib/languages/romanisation.test.ts`; Go:
@@ -219,23 +224,33 @@ write) — cost: none.
 
 **`nav-layout`** — `{"version": 1, "phone": "bar" | "drawer", "bar": [section id, ...]}`: the phone frame's
 navigation (below 720 px) and the sections pinned to its bottom bar, in order. Design:
-`docs/superpowers/specs/2026-11-22-phone-bottom-bar-design.md` (issue #188). No row = `{phone: "bar", bar: ["home",
-"flashcards", "reader", "search"]}`. Desktop and tablet widths ignore it. Section ids are the frame's
-(`lib/frame/sections.ts`): `home`, `search`, a core feature's slug (`flashcards`, `reader`, `journal`,
-`grammar`), `stats`.
+`docs/superpowers/specs/2026-11-22-phone-bottom-bar-design.md` (issue #188) and the v0.11.0 redesign §8 (#356).
+No row = `{phone: "bar", bar: ["study", "reader", "search", "stats", "community"]}` (the five places). Desktop and
+tablet widths ignore it (the desktop top bar shows the same places as icons). Section ids are the frame's
+(`lib/frame/sections.ts`) and keep their meaning, so stored pins do too:
+
+- the **places**: `study` (Study), `reader` (Read), `search` (Dictionary), `stats` (Progress), `community`
+  (Community); Study shows while one of its members does, Community always;
+- `home` (Home: the logo; in the bar only when pinned);
+- the **members** of Study (`parents`): `flashcards`, `practice`, `grammar`, `scripts`, `courses`, `journal` — a
+  core feature's slug, shown by its feature switch and language rule; on the bar only when pinned or under More;
+- any other id (a plugin's section): top level, like a place.
 
 - Read (`parseNavLayout`): an object with an integer `version` ≥ 1; a **newer version is read leniently** (its
   `phone` and `bar` count). A non-object row, or a missing, non-integer or below-1 `version`, is the defaults.
   `phone` other than `"bar"` or `"drawer"` (missing, unknown, not a string) is `"bar"`. `bar`: only non-empty
   strings count, each once (the first wins); a missing or non-list `bar` is the default pins; an empty list stays
-  empty (every section under More).
+  empty. **The old default** (`oldDefault`: exactly `["home", "flashcards", "reader", "search"]`, the #188 default
+  that rows written by its editor hold) reads as the new default (#356): only people still on the old default
+  move; every other stored bar is kept as it is.
 - Show (`barItems`, the `items` cases): pins count when the section is visible; ids not visible (switched off,
-  unknown) are **skipped and stay stored**, so they return in their place when the section does.
-  At most **five items**: when all visible sections fit (five or fewer), all are shown — the pins in their order,
-  then the others in frame order — and there is no More. Otherwise the first **four** visible pins, then **More**,
-  whose rows are the remaining pins in their order, then the unpinned sections in frame order (Home first). The
-  current item is the current section's, or More when the section is one of its rows, or none (Settings, Sources,
-  the account pages).
+  unknown) are **skipped and stay stored**, so they return in their place when the section does. The bar's list is
+  the visible pins in their order, then the unpinned **top-level** sections (the places, a plugin's section) in
+  frame order, Home excepted. At most **five items**: five or fewer are all shown and there is no More. Otherwise
+  the first **four**, then **More**, whose rows are the rest of the list, then the unpinned members in frame order.
+  The current item is the current section's own item, else its place's (a member's page marks Study), else More
+  when the section or its place is one of its rows, else none (Settings, Sources, the account pages; Home when it
+  is not pinned).
 - Write (`withNavLayout`): the stored object with only the changed members (`phone`, `bar`) replaced. **Every
   other key is kept**; `version` is kept when it is an integer ≥ 1 (so a newer version is never written back as
   1), else 1; a non-object row is replaced by a fresh version 1 row. A member not changed is not added (changing
@@ -246,9 +261,34 @@ navigation (below 720 px) and the sections pinned to its bottom bar, in order. D
 - The server stores the row like any user-global keyed row (no code of its own); it syncs, and a restore brings
   it back unchanged.
 
-Ruling: the five-item rule fills nothing: with more than five visible sections and fewer than four visible pins,
-the bar shows those pins and More — cost: a person who unpins a lot gets a short bar (the editor's preview shows
-it); filling the gaps would bring back a section the person just took out.
+Ruling (#356): an unpinned place still shows after the pins — the places are the frame's own navigation, and a
+bar without one would leave its pages reachable only through the side menu or the desktop — cost: switching a
+place's "In the bar" off moves it to the end rather than out.
+
+Ruling (#356): only a bar exactly equal to the old default moves to the new one, on read; nothing is rewritten on
+the server — cost: a person who deliberately chose those four pins gets the five places (the editor's Reset and
+pins bring theirs back in two taps).
+
+**`workspace-order`** (#398) — `{"version": 1, "order": [workspace id, ...]}`: the person's order of their
+workspaces, which the workspace switcher sheet (phone), the workspace menu (desktop), the side menu and Settings →
+Workspaces follow. No row = the server's order (`GET /api/workspaces`).
+
+- Read (`parseWorkspaceOrder`): an object with an integer `version` ≥ 1 (a newer version is read leniently);
+  `order`: positive integers only, each once (the first wins); anything else is the empty order.
+- Apply (`applyWorkspaceOrder`): the ordered ids that still exist, in order, then every other workspace in the
+  server's order (a new workspace goes last; a deleted one drops out). The selection's fallback (no or a stale
+  stored workspace) is the first workspace in this order.
+- Move (`moveWorkspace`, `moveWorkspaceTo`): from the list shown, one place up or down (clamped at the ends) or to an
+  index (the drag screen of #366); the whole order is written.
+- Write (`withWorkspaceOrder`): the stored object with `order` replaced, every other key kept, `version` kept when
+  it is an integer ≥ 1; re-read before write (`saveWorkspaceOrder`), last write wins.
+- The server stores it like any user-global keyed row; it syncs. A restore brings it back unchanged; restored
+  workspaces get new ids, so their order falls back to the server's order.
+
+Ruling: a keyed row, not a column or a route — the order is the person's view, not the workspace's; the keyed
+store already syncs and backs up user-global rows — cost: ids are not remapped on a restore (above).
+
+Ruling: Android reads and writes `workspace-order` the same way — cost: none.
 
 Ruling: Android reads and writes `nav-layout` the same way (its phone frame follows `phone` and `bar`; lenient
 read, unknown keys kept, re-read before write) — cost: none.

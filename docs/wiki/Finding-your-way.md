@@ -1,47 +1,61 @@
 # Finding your way
 
-Every signed-in page sits in the same frame. On a screen 720 px wide or more it is a raised page under a top bar; below 720 px (a phone) it is a slim bar at the top, with the sections in a bar at the bottom or in a side menu. There is no footer.
+Every signed-in page sits in the same frame. On a screen 720 px wide or more it is a raised page under a top bar; below 720 px (a phone) it is a top bar with the places in a bar at the bottom or in a side menu. There is no footer.
 
-## The top bar (720 px and wider)
+## The five places
 
-- **The logo**, on the left, is the link to the home page (its tooltip says "Home"). There is no separate Home icon.
-- **The sections**, in the middle, as icons. Hover or focus one to see its name. In order:
-  1. **Search** (also the place of entries and the [lookup history](Searching-and-entries#lookup-history)),
-  2. **Decks**, **Reader**, **Journal**, **Grammar**, **Scripts**, **Practice** and **Courses** (Scripts only in a workspace whose language has a writing system to practise, Practice only once a drill applies to its language), unless you switched them off in Settings → Features,
-  3. **Stats**, last, unless you switched it off too.
+qinqin is organised in five places, the same on the desktop and on a phone:
 
-  The current section has an accent-coloured icon with a small dot. Until your settings have loaded only Search shows, so a feature you switched off (Stats included) never flashes in.
-- **On the right**: the flag of the current workspace and your avatar.
+1. **Study**: **Study all** (the study setup for every due card) and your study tools as tiles — **Decks**, **Practice**, **Grammar**, **Scripts**, **Courses** and **Journal**, the ones you have switched on (Scripts only in a workspace whose language has a writing system to practise, Practice only once a drill applies to its language) — and the **Mistake notebook**. Study shows while at least one of them is on. On any of their pages, Study is marked as the current place.
+2. **Read**: the Reader's library and your books (unless you switched the Reader off).
+3. **Dictionary**: search and entries, with the [lookup history](Searching-and-entries#lookup-history).
+4. **Progress**: Stats and the study plan (unless you switched Stats off).
+5. **Community**: **Friends** and **Challenges** (when your groups allow them), **Groups**, **Assigned to me**, the **Shared journal** and **Announcements**.
+
+Until your settings have loaded, a feature you switched off (Stats included) never flashes in.
+
+## The top bar
+
+- **The logo**, on the left, is the link to the home page (its tooltip says "Home"). There is no separate Home icon or button.
+- **On a screen 720 px or wider**, the places sit in the middle as icons. Hover or focus one to see its name; the current one is in the accent colour on a soft pill.
+- **On the right**: **the bell** (your notifications; a small accent dot while something is new — for now the announcements you have not dismissed), the **flag** of the current workspace and **your avatar** (the account menu).
+
+The top bar shows no page name: the page's own heading names the page.
 
 ## On a phone (under 720 px)
 
-A phone shows the sections either in a **bottom bar** (the default) or in a **side menu**; you choose in Settings → Layout.
+A phone shows the places either in a **bottom bar** (the default) or in a **side menu**; you choose in Settings → Layout.
 
-With the **bottom bar**, the sections are at the bottom of the screen and the top bar has **the logo** on the left (a link to the home page, as on the desktop), the page's own buttons, the workspace flag and your avatar (the account menu). The top bar shows no section or page name: the bottom bar marks the section, and the page's heading names the page.
+The **bottom bar** shows Study, Read, Dictionary, Progress and Community, each an icon with its name; the current one is in the accent colour on a soft pill. In Settings → Layout you can pin other items, such as Decks or Home, before them: when more than five items would show, the bar shows four and **More**, which lists the rest and **Edit the bar**. If you had kept the old default bar (Home, Decks, Reader, Search), you now get the five places; a bar you arranged yourself stays as it was.
 
-With the **side menu**, the top bar has the **menu button**, the title of the page and the workspace flag. The menu button opens a drawer:
+With the **side menu**, the top bar starts with the **menu button**. It opens a drawer:
 
-- at the top, your workspaces as a row of flags (tap one to switch) and **+** (**Add workspace**, which opens Settings → Workspaces); the current workspace is named under the row,
-- the sections with their names: **Home** first (there is no logo to tap), then the same sections as on the desktop, Stats last,
-- at the bottom, your account: the avatar opens the account menu, beside your name and a Settings button.
+- at the top, your workspaces as a row of flags in your order (tap one to switch) and **+** (**Add a language**, which opens Settings → Workspaces); the current workspace is named under the row,
+- **Home** and the five places, then **Notifications**,
+- at the bottom, you: your picture, your name and a **Settings** link.
 
 The drawer closes when you follow a link or switch workspace, with Escape, by tapping outside it, by swiping it toward the edge, or when the window grows to the desktop width. While it is open, keyboard focus stays inside it (it starts on the current workspace's flag) and returns to the menu button afterwards.
 
 ## The workspace flag
 
-The flag opens the workspace menu: each workspace with its flag, language and name, a check on the current one, and **Manage workspaces**, which opens Settings → Workspaces (where new ones are made). A single workspace without a name shows only its flag. See [Workspaces and languages](Workspaces-and-languages).
+On a phone the flag opens the **workspace sheet**: your workspaces in your order, each with its flag and name ("Current" on the one you are in), **Add a language** and, at the bottom, **Manage workspaces** (Settings → Workspaces). On the desktop it opens the same list as a menu, with a check on the current one. A single workspace without a name shows only its flag. See [Workspaces and languages](Workspaces-and-languages).
+
+You choose the order in Settings → Workspaces with **Move up** and **Move down** on each workspace. The order belongs to your account, so every device shows it; a new workspace goes last.
 
 ## The account menu
 
 The avatar opens it. It names you and offers:
 
-- **Settings** ([Settings tour](Settings-tour)),
+- **Settings** ([Settings tour](Settings-tour)); administrators reach the admin pages from Settings → Admin,
 - **Theme: <current theme>**, a quick switch between the themes of the light or dark mode you see now, with **Appearance settings…** at the end ([Appearance and themes](Appearance-and-themes)),
-- **Admin settings**, for administrators,
 - **Sources**: credits and licences of all data and software in use,
 - **Sign out** (if reviews made offline have not been sent yet, qinqin asks first, see [Install and offline](Install-and-offline#several-people-on-one-device)).
 
-Settings, Sources and the account pages are reached from here; they belong to no section.
+Settings, Sources and the account pages are reached from here; they belong to no place.
+
+## Offline
+
+When the device is offline, or the server cannot be reached, a note at the top of the page says so and how many reviews wait on the device to be sent; once they are sent it says "All reviews sent." for a moment. See [Install and offline](Install-and-offline).
 
 ## The home page
 
@@ -62,10 +76,11 @@ A page of a feature you switched off (Decks, Reader, Stats …) says "You switch
 ## Keyboard and screen readers
 
 - The first Tab stop on every page is **Skip to content**, which moves focus to the page itself.
-- The logo is named "qinqin, home". Every icon-only control (sections, flag, avatar, menu button) has a name and a tooltip, and the current section is marked for screen readers.
+- The logo is named "qinqin, home". Every icon-only control (places, bell, flag, avatar, menu button) has a name and a tooltip, and the current place is marked for screen readers. The bell's name says how many notifications are new ("Notifications, 2 new").
+- **Move up** and **Move down** in Settings → Workspaces keep focus on the button you used and say the workspace's new place.
 - Menus open with Enter or Space and are moved through with the arrow keys; Escape closes them.
 - Every page has its own title in the browser tab ("Characters · Stats · qinqin").
 
 ## Old addresses
 
-Links from older versions keep working: `/p/flashcards` opens the Decks page, `/p/reader` the Reader, `/p/journal` the Journal, `/p/grammar` Grammar, `/study/map` opens Stats → Characters, and `/study` opens the study modal over the home page. Any other `/p/…` address is gone.
+Links from older versions keep working: `/p/flashcards` opens the Decks page, `/p/reader` the Reader, `/p/journal` the Journal, `/p/grammar` Grammar, `/study/map` opens Stats → Characters, and `/study` opened directly (a bookmark, a reminder) opens the study modal over the Study place. Any other `/p/…` address is gone.
