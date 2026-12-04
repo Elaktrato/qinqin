@@ -8,8 +8,14 @@ reporting a vulnerability: [SECURITY.md](https://github.com/Elaktrato/qinqin/blo
 ## HTTPS and `QINQIN_PUBLIC_URL`
 
 - **Serve qinqin over HTTPS only.** The app speaks plain HTTP on port 8080 and expects a reverse proxy to end TLS
-  ([Reverse proxy, rate limiting and trusted proxies](Admin-proxy-and-rate-limiting)). The sign-in token travels in
-  the `Authorization` header of every request; over plain HTTP anyone on the path can read it.
+  ([Reverse proxy, rate limiting and trusted proxies](Admin-proxy-and-rate-limiting)). The sign-in token travels with
+  every request (the web app's session cookie, an app's or script's `Authorization` header); over plain HTTP anyone on
+  the path can read it.
+- **The session cookie** of the web app is `HttpOnly` and `SameSite=Strict`, so no script in the page can read it. It
+  is also `Secure` (named `__Host-qinqin_session`) when the site is https: `QINQIN_PUBLIC_URL` is `https://`, the
+  connection is TLS, or a trusted proxy sends `X-Forwarded-Proto: https`. Behind a TLS proxy, set the public URL or
+  trust the proxy, or the cookie goes out without `Secure`. On a plain-HTTP home server the cookie has no `Secure`
+  (browsers would not keep it there), which is as exposed as the HTTP connection itself.
 - **Set `QINQIN_PUBLIC_URL`** to the address people type, for example `https://qinqin.example.org`. With an `https://`
   address the server sends `Strict-Transport-Security` (one year, this host only), so browsers stop trying HTTP.
   Passkeys and sign-in services (OpenID Connect) need it too, and Settings → Admin → Health warns when the address a

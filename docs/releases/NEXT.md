@@ -5,10 +5,22 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Upgrading
 
+- **The web app's session moves to a cookie** (#377): nobody has to sign in again. The first time the new version
+  opens, it trades the session token it kept in the browser's storage for an `HttpOnly` cookie (the token is replaced,
+  so a copy of the old one stops working). Behind a TLS proxy without `QINQIN_PUBLIC_URL`, trust the proxy
+  (`QINQIN_TRUSTED_PROXIES`) and send `X-Forwarded-Proto` so the cookie is `Secure`
+  ([Hardening](https://github.com/Elaktrato/qinqin/wiki/Admin-hardening)). Scripts and the browser add-on are
+  unchanged.
+
 - A reverse proxy that sets its own `Permissions-Policy` must now allow `microphone=(self)` for speaking practice
   (#213); qinqin's own header does.
 
 ## Changes
+
+- **Session cookie** (#377): the web app keeps its session in an `HttpOnly`, `SameSite=Strict` cookie (`Secure` on
+  https) instead of `localStorage`, so a script injected into the page can no longer read the token. Requests carry a
+  per-session key against cross-site request forgery; a forged request from another site counts as signed out.
+  Contract 138; new route `POST /api/auth/session/cookie`.
 
 - Speaking feedback groundwork (#213): the pitch of a recording is tracked on the device (nothing is uploaded) and
   compared with the model clip, Mandarin tones per syllable and the Japanese downstep. The card screens follow.

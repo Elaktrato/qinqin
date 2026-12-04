@@ -12,7 +12,7 @@ key that is useless without the cookie.
   64-hex session token as before (only its SHA-256 is stored; no schema change, no migration).
 - **The session key (CSRF token).** `key = hex(SHA-256("qinqin session key v1" ‖ 0x00 ‖ token))`: derived, never
   stored, cannot be turned back into the token. The sign-in answer gives it to the page as `session`; the page keeps it
-  in `localStorage` (`qinqin.session`) and sends it as `X-Qinqin-Csrf` on every API request. A cookie authenticates a
+  in `localStorage` (`qinqin.sessionKey`) and sends it as `X-Qinqin-Csrf` on every API request. A cookie authenticates a
   request **only** with its key in that header (any method), and only when `Sec-Fetch-Site` is absent,
   `same-origin` or `none`. Otherwise the cookie is ignored: the request is anonymous. A forged request (another
   site, or a sibling subdomain of the same site) cannot set the header (a custom header needs a CORS preflight,

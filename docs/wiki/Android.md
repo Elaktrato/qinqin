@@ -57,7 +57,7 @@ Checked in an Android emulator by CI on a pull request that changes the shell, t
 
 What is stored on the phone is small: the app shell (about 3 MB) and the cards the web app prepared (about 20 KB per card, plus the stroke data of the characters you wrote). The images packages of the workspace language are kept for offline pictures (about 2 MB, [Install and offline](Install-and-offline)); dictionaries, audio and the stroke data packs stay on the server. The WebView allows about 60 % of the phone's free-disk space, so space is not a limit, and the data is in the app's private area: clearing the app's storage in Android's settings (or **Settings, Account, App, Clear offline data**) removes it. The app asks Android to keep it, but the WebView may say no; the data is not removed by Android's cache cleaning. Reviews graded offline reach the disk a few seconds after the grade: open the app online after an offline session, and do not kill the app in the first seconds after grading.
 
-The session token is kept in the app's private web storage like in a browser; it is not in backups, and ending the session on the server (Settings, sessions) invalidates it.
+The session is an `HttpOnly` cookie in the app's private WebView storage, like in a browser (no page script can read it); it is not in backups, and ending the session on the server (Settings, sessions) invalidates it. The app writes its cookies to disk whenever it goes to the background.
 
 The outbox is sent when the app opens, when it returns to the front and when the phone reports a connection; there is no background work.
 
