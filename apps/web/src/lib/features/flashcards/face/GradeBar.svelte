@@ -1,10 +1,10 @@
 <script lang="ts">
-	// The grade bar (#101, design §9): four grades as coloured text over a
-	// thin underline in their grade colour, each with the next interval the
-	// same scheduler would give (`nextIntervals`); the suggested one has the
-	// full-strength line and a faint wash of its colour. Text in the
-	// readable grade tokens (a grade colour below 4.5:1 reads in --text),
-	// lines in the raw grade colour. A re-show (intervals null) is practice.
+	// The grade bar (#101; v0.11.0 design §9): the session's grades drawn by the
+	// library's GradeRow (a dot in the grade colour, the name, the next interval
+	// the same scheduler would give, `nextIntervals`; the suggested one
+	// underlined). This file owns the session meaning: the names with the next
+	// review and the learner's key (#306), practice for a re-show (intervals
+	// null).
 	//
 	// Back (#131): `chosen` is the grade the card got; the buttons become
 	// toggles (aria-pressed) and the chosen one says "your grade".
@@ -15,6 +15,7 @@
 	import type { ReviewGrade } from '$lib/studycore/types';
 	import { keyLabel } from '$lib/shortcuts/labels';
 	import { useShortcuts } from '$lib/shortcuts/store.svelte';
+	import GradeRow from '$lib/ui/GradeRow.svelte';
 
 	type Source = 'click' | 'activation';
 
@@ -71,121 +72,25 @@
 			? t('study.session.gradeNextSuggested', { grade: label, when, key })
 			: t('study.session.gradeNext', { grade: label, when, key });
 	}
+
+	const items = $derived(
+		GRADES.map((option) => ({
+			id: option.grade,
+			tone: option.key as 'again' | 'hard' | 'good' | 'easy',
+			label: option.label,
+			detail: intervals === null ? t('study.session.practice') : shortInterval(intervals[option.grade]),
+			name: nameOf(option.grade, option.label),
+			note: t('study.session.regrade.yourGrade')
+		}))
+	);
 </script>
 
-<div class="grades" role="group" aria-label={t('study.session.grades')} aria-busy={busy ? 'true' : undefined}>
-	{#each GRADES as option (option.grade)}
-		<button
-			type="button"
-			class="gb {option.key}"
-			class:sugg={suggested === option.grade}
-			class:mine={chosen === option.grade}
-			aria-pressed={chosen === null ? undefined : chosen === option.grade ? 'true' : 'false'}
-			data-suggested={suggested === option.grade ? '' : undefined}
-			bind:this={buttons[option.grade - 1]}
-			disabled={busy}
-			aria-label={nameOf(option.grade, option.label)}
-			onclick={(event) =>
-				// detail 0: activated from the keyboard, not a pointer.
-				ongrade(option.grade, event.detail === 0 ? 'activation' : 'click')}
-		>
-			<span class="name">{option.label}</span>
-			<span class="when"
-				>{intervals === null ? t('study.session.practice') : shortInterval(intervals[option.grade])}</span
-			>
-			{#if chosen === option.grade}<span class="yours">{t('study.session.regrade.yourGrade')}</span>{/if}
-		</button>
-	{/each}
-</div>
-
-<style>
-	.grades {
-		display: grid;
-		grid-template-columns: repeat(4, minmax(0, 1fr));
-		gap: var(--space-2);
-	}
-	.gb {
-		display: grid;
-		justify-items: center;
-		gap: 1px;
-		min-width: 0;
-		padding: var(--space-2) var(--space-1) 0.5625rem;
-		border: 0;
-		border-radius: 0;
-		background: transparent;
-		box-shadow: inset 0 -2px 0 color-mix(in srgb, var(--line-colour) 35%, transparent);
-		color: var(--text-colour);
-		font: inherit;
-		font-size: var(--font-size-s);
-		font-weight: var(--weight-strong);
-		line-height: var(--line-tight);
-		cursor: pointer;
-		transition: background-color var(--motion-fast) var(--ease-standard);
-	}
-	.again {
-		--line-colour: var(--grade-again);
-		--text-colour: var(--readable-grade-again);
-	}
-	.hard {
-		--line-colour: var(--grade-hard);
-		--text-colour: var(--readable-grade-hard);
-	}
-	.good {
-		--line-colour: var(--grade-good);
-		--text-colour: var(--readable-grade-good);
-	}
-	.easy {
-		--line-colour: var(--grade-easy);
-		--text-colour: var(--readable-grade-easy);
-	}
-	.gb.sugg {
-		box-shadow: inset 0 -2px 0 var(--line-colour);
-		background: color-mix(in srgb, var(--line-colour) 10%, transparent);
-	}
-	.gb.mine .name {
-		text-decoration: underline;
-		text-decoration-thickness: 2px;
-		text-underline-offset: 0.2em;
-	}
-	.yours {
-		color: var(--readable-muted);
-		font-size: var(--font-size-xs);
-		font-weight: var(--weight-regular);
-	}
-	.gb:hover:not(:disabled) .name {
-		text-decoration: underline;
-		text-underline-offset: 0.2em;
-	}
-	.gb:focus-visible {
-		outline: var(--focus-ring);
-		outline-offset: var(--focus-ring-offset);
-	}
-	.gb:disabled {
-		cursor: progress;
-	}
-	.name {
-		max-width: 100%;
-		overflow-wrap: anywhere;
-	}
-	.when {
-		color: var(--readable-muted);
-		font-size: var(--font-size-xs);
-		font-weight: var(--weight-regular);
-		font-variant-numeric: tabular-nums;
-		white-space: nowrap;
-	}
-	@media (pointer: coarse) {
-		.gb {
-			min-height: var(--hit);
-		}
-	}
-	@media (forced-colors: active) {
-		.gb {
-			box-shadow: none;
-			border-bottom: 2px solid ButtonText;
-		}
-		.gb.sugg {
-			border-bottom: 3px solid Highlight;
-		}
-	}
-</style>
+<GradeRow
+	{items}
+	{suggested}
+	chosen={chosen === null ? undefined : chosen}
+	{busy}
+	label={t('study.session.grades')}
+	bind:buttons
+	onpick={(id, source) => ongrade(id as ReviewGrade, source)}
+/>

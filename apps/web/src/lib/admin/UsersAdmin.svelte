@@ -18,7 +18,7 @@
 	import { DEFAULT_POLICY, type PasswordPolicy } from '$lib/account/passwordRules';
 	import PasswordRules from '$lib/account/PasswordRules.svelte';
 	import { removeUserAvatar } from '$lib/api/avatar';
-	import Avatar from '$lib/frame/Avatar.svelte';
+	import Face from '$lib/ui/Face.svelte';
 	import DeleteUserDialog from './DeleteUserDialog.svelte';
 	import ResetMfaDialog from './ResetMfaDialog.svelte';
 	import UserGroupsDialog from './UserGroupsDialog.svelte';
@@ -388,7 +388,7 @@
 									onchange={(e) => toggle(row.id, e.currentTarget.checked)}
 								/>
 							</td>
-							<th scope="row"><span class="who"><Avatar name={row.username} src={row.avatarUrl} />{row.username}</span>{#if row.self} <Chip>{t('admin.users.you')}</Chip>{/if}</th>
+							<th scope="row"><span class="who"><Face name={row.username} src={row.avatarUrl} />{row.username}</span>{#if row.self} <Chip>{t('admin.users.you')}</Chip>{/if}</th>
 							{#if emailPolicy !== 'off'}<td>{row.email}</td>{/if}
 							<td>{row.role}</td>
 							<td>{#each row.status as s (s)}<Chip>{s}</Chip>{/each}</td>

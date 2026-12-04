@@ -1,10 +1,10 @@
 import { cleanup, fireEvent, render, waitFor } from '@testing-library/svelte';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { testContext } from '$lib/testing/context';
-import Avatar from './Avatar.svelte';
+import Face from './Face.svelte';
 
 const initial = (name: string) => {
-	const { container } = render(Avatar, { name });
+	const { container } = render(Face, { name });
 	return container.querySelector('.avatar')?.textContent;
 };
 
@@ -13,7 +13,7 @@ afterEach(() => {
 	vi.unstubAllGlobals();
 });
 
-describe('Avatar', () => {
+describe('Face', () => {
 	it('is the first letter, upper-cased; ? for an empty name', () => {
 		expect(initial('mei')).toBe('M');
 		expect(initial('  li')).toBe('L');
@@ -40,7 +40,7 @@ describe('Avatar', () => {
 	});
 });
 
-describe('Avatar with a picture', () => {
+describe('Face with a picture', () => {
 	const url = '/api/avatars/1/0123456789abcdef0123456789abcdef';
 	let made = 0;
 	const stub = (answer: () => Response) => {
@@ -53,7 +53,7 @@ describe('Avatar with a picture', () => {
 	it('shows the picture once it has loaded, the small file for the bar', async () => {
 		stub(() => new Response('jpg', { status: 200 }));
 		const ctx = testContext();
-		const { container } = render(Avatar, { props: { name: 'mei', src: url }, context: ctx.context });
+		const { container } = render(Face, { props: { name: 'mei', src: url }, context: ctx.context });
 		expect(container.querySelector('.avatar')?.textContent).toBe('M'); // the letter until it is there
 		await waitFor(() => expect(container.querySelector('img')?.getAttribute('src')).toBe('blob:pic-1'));
 		expect(vi.mocked(fetch).mock.calls[0][0]).toBe(`${url}?size=64`);
@@ -65,7 +65,7 @@ describe('Avatar with a picture', () => {
 	it('falls back to the letter when the picture fails to load or to show', async () => {
 		stub(() => new Response('{"error":"not_found","message":"x"}', { status: 404 }));
 		const ctx = testContext();
-		const failed = render(Avatar, { props: { name: 'mei', src: url }, context: ctx.context });
+		const failed = render(Face, { props: { name: 'mei', src: url }, context: ctx.context });
 		await waitFor(() => expect(fetch).toHaveBeenCalled());
 		await new Promise((r) => queueMicrotask(() => r(null)));
 		expect(failed.container.querySelector('img')).toBeNull();
@@ -73,7 +73,7 @@ describe('Avatar with a picture', () => {
 		cleanup();
 
 		stub(() => new Response('not really a jpeg', { status: 200 }));
-		const broken = render(Avatar, { props: { name: 'mei', src: url }, context: testContext().context });
+		const broken = render(Face, { props: { name: 'mei', src: url }, context: testContext().context });
 		const img = await waitFor(() => {
 			const el = broken.container.querySelector('img');
 			if (!el) throw new Error('no img yet');
@@ -86,14 +86,14 @@ describe('Avatar with a picture', () => {
 
 	it('loads nothing without a session or without a picture', () => {
 		stub(() => new Response('jpg', { status: 200 }));
-		render(Avatar, { props: { name: 'mei', src: url }, context: testContext({ user: null }).context });
-		render(Avatar, { props: { name: 'mei', src: null }, context: testContext().context });
+		render(Face, { props: { name: 'mei', src: url }, context: testContext({ user: null }).context });
+		render(Face, { props: { name: 'mei', src: null }, context: testContext().context });
 		expect(fetch).not.toHaveBeenCalled();
 	});
 
 	it('names the person when it stands alone (alt)', async () => {
 		stub(() => new Response('jpg', { status: 200 }));
-		const { container } = render(Avatar, { props: { name: 'mei', src: url, size: 'xl', alt: 'Your profile picture' }, context: testContext().context });
+		const { container } = render(Face, { props: { name: 'mei', src: url, size: 'xxl', alt: 'Your profile picture' }, context: testContext().context });
 		const box = container.querySelector('.avatar');
 		expect(box?.getAttribute('role')).toBe('img');
 		expect(box?.getAttribute('aria-label')).toBe('Your profile picture');

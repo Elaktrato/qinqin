@@ -1,18 +1,28 @@
 <script lang="ts">
-	// The account's avatar (design §9): the profile picture (#189) when there
-	// is one and it has loaded, else the name's first letter in a circle — also
-	// when the picture fails to load or to show. Decorative by default: the
-	// control around it carries the name; `alt` names it where it stands alone.
+	// A face (v0.11.0 design §5, §9; was frame/Avatar): a person's profile
+	// picture (#189) when there is one and it has loaded, else the name's first
+	// letter (800) in a circle on a soft tint — one of four tint pairs per theme,
+	// chosen from the name so a person keeps theirs — also when the picture fails
+	// to load or to show. Decorative by default: the control around it carries
+	// the name; `alt` names it where it stands alone.
+	//
+	// API: <Face name size? src? alt? tint? />
+	//   size  'xs' 26 | 's' 28 | 'm' 32 (default) | 'l' 36 | 'xl' 52 | 'xxl' 96 px
+	//   tint  0–3, else from the name (faceTint)
 	import { avatarObjectUrl } from '$lib/api/avatar';
 	import { existingApp } from '$lib/context/context';
-	import { AVATAR_PX, avatarSrc, type AvatarSize } from './avatarImage';
+	import { AVATAR_PX, avatarSrc, type AvatarSize } from '$lib/frame/avatarImage';
+	import { faceTint } from './faceTint';
 
 	let {
 		name,
 		size = 'm',
 		src = null,
-		alt = ''
-	}: { name: string; size?: AvatarSize; src?: string | null; alt?: string } = $props();
+		alt = '',
+		tint
+	}: { name: string; size?: AvatarSize; src?: string | null; alt?: string; tint?: number } = $props();
+
+	const tintIndex = $derived(((tint ?? faceTint(name)) % 4 + 4) % 4);
 
 	const session = existingApp()?.session ?? null;
 
@@ -59,7 +69,7 @@
 </script>
 
 <span
-	class="avatar {size}"
+	class="avatar face {size} tint-{tintIndex}"
 	aria-hidden={alt ? undefined : 'true'}
 	role={alt ? 'img' : undefined}
 	aria-label={alt || undefined}
@@ -71,22 +81,55 @@
 		display: inline-grid;
 		place-items: center;
 		flex: none;
-		width: 1.75rem;
-		height: 1.75rem;
+		width: 2rem;
+		height: 2rem;
 		overflow: hidden;
 		border-radius: 50%;
-		background: var(--selected-wash);
-		color: var(--reading-accent);
-		font-size: var(--font-size-label);
-		font-weight: var(--weight-strong);
+		background: var(--face-tint);
+		color: var(--face-ink);
+		font-size: 0.8125rem;
+		font-weight: var(--weight-heavy);
 		line-height: 1;
+	}
+	/* Four tint pairs per theme from the chart series (tokens only): a soft wash of the series on the page, and the
+	   series pulled toward the text colour for the letter (Face.contrast.test.ts measures 4.5:1). */
+	.tint-0 {
+		--face-tint: color-mix(in srgb, var(--chart-1) 16%, var(--panel));
+		--face-ink: color-mix(in srgb, var(--chart-1) 20%, var(--text));
+	}
+	.tint-1 {
+		--face-tint: color-mix(in srgb, var(--chart-2) 16%, var(--panel));
+		--face-ink: color-mix(in srgb, var(--chart-2) 20%, var(--text));
+	}
+	.tint-2 {
+		--face-tint: color-mix(in srgb, var(--chart-3) 16%, var(--panel));
+		--face-ink: color-mix(in srgb, var(--chart-3) 20%, var(--text));
+	}
+	.tint-3 {
+		--face-tint: color-mix(in srgb, var(--chart-4) 16%, var(--panel));
+		--face-ink: color-mix(in srgb, var(--chart-4) 20%, var(--text));
+	}
+	.xs {
+		width: 1.625rem;
+		height: 1.625rem;
+		font-size: 0.6875rem;
+	}
+	.s {
+		width: 1.75rem;
+		height: 1.75rem;
+		font-size: var(--font-size-label);
 	}
 	.l {
 		width: 2.25rem;
 		height: 2.25rem;
-		font-size: 1rem;
+		font-size: var(--font-size-s);
 	}
 	.xl {
+		width: 3.25rem;
+		height: 3.25rem;
+		font-size: 1.3125rem;
+	}
+	.xxl {
 		width: 6rem;
 		height: 6rem;
 		font-size: 2.5rem;

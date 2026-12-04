@@ -9,7 +9,7 @@
 	import { errorText } from '$lib/api/apiErrors';
 	import { removeAvatar, uploadAvatar } from '$lib/api/avatar';
 	import { useApp } from '$lib/context/context';
-	import Avatar from '$lib/frame/Avatar.svelte';
+	import Face from '$lib/ui/Face.svelte';
 	import { t } from '$lib/i18n';
 	import { Button } from '$lib/ui';
 	import {
@@ -249,7 +249,7 @@
 		</div>
 	{:else}
 		<div class="current">
-			<Avatar name={user?.username ?? ''} size="xl" src={user?.avatarUrl ?? null} alt={t('settings.account.avatar.current')} />
+			<Face name={user?.username ?? ''} size="xxl" src={user?.avatarUrl ?? null} alt={t('settings.account.avatar.current')} />
 			<div class="stack">
 				<p class="hint">{t('settings.account.avatar.hint')}</p>
 				<div class="actions">
