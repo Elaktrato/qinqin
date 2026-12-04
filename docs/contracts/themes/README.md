@@ -240,7 +240,7 @@ frame's (#356); ripples, lotus and koi the water's (#357).
 | Component | API | Rule it carries |
 | --- | --- | --- |
 | `Icon` | `name`, `size` (`s`/`m`/`l` or px), `label?` | Lucide shapes (`icons/lucide.ts`), stroke 1.5, `currentColor`; decorative unless labelled |
-| `IconButton` | `label` (required), `icon`, `size?`, `tone?` (`accent`/`filled`), `pressed?`, `href?`, `disabled?`, `tooltip?`, `placement?` | named + tooltip on hover/focus; no box at rest; a 44px round target |
+| `IconButton` | `label` (required), `icon`, `size?`, `tone?` (`accent`/`filled`), `pressed?`, `href?`, `disabled?`, `tooltip?`, `placement?`, `dot?` | named + tooltip on hover/focus; no box at rest; a 44px round target; `dot`: an 8px accent dot for something new (the bell), said in the label too |
 | `Tooltip` | `text`, `placement?`, `describe?`, `open?`, `suppress?`, children(`tipId`) | hover and keyboard focus, hoverable, Escape hides (WCAG 1.4.13) |
 | `Button` | `variant` (`secondary`/`primary`/`plain`/`filled`), `tone?` (`danger`/`muted`), `type?`, `form?`, `href?`, `busy?`, `icon?`, `wide?` | 52px filled primary; 48px outlined secondary; plain = accent text link; disabled not faded |
 | `ActionPair` | `quiet?`, `danger?` (`{label, onclick?, href?, disabled?}`) | the destructive text pair at the bottom of a view |
@@ -254,6 +254,7 @@ frame's (#356); ripples, lotus and koi the water's (#357).
 | `Stepper` | `label`, `sub?`, `bind:value`, `min`, `max`, `step?`, `format?`, `lessLabel`, `moreLabel`, `onchange?` | named minus/plus around a live number |
 | `SliderRow` | `label`, `bind:value`, `min`, `max`, `step?`, `format?`, `note?`, `onchange?` | a native range with its value in words |
 | `Tabs` | `label`, `tabs` (`{id, label, href?}`), `bind:selected`, `onselect?`, `panel?`, `fill?` | underline tabs; APG tabs, or links with `aria-current` for routes |
+| `TabBar` | `label`, `items` (`{id, label, href, icon}`), `current?`, `more?` (`{label, expanded, controls?, onclick}`) | the bottom bar (#356): icon over a 12px label, the current place in the readable accent at 700 on a 56×30 `raised` pill, `aria-current="page"`; More opens the caller's sheet |
 | `Field` | `label`, `bind:value`, `type?`, `hint?`, `error?`, `hideLabel?`, `multiline?`, `start?`, `end?` | an underline; 2.5px accent on focus; hint and error linked; error has a `bad` bar |
 | `SearchField` | `label`, `bind:value`, `placeholder?`, `id?`, `onkeydown?` | an underline with a magnifier; `type="search"` |
 | `Select` | `label`, `bind:value`, `options` (`{value, label}[]`), `hint?`, `error?`, `hideLabel?` | an underline like `Field`, the native arrow kept |

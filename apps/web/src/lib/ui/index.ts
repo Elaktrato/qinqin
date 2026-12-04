@@ -41,6 +41,7 @@ export { default as Stat } from './Stat.svelte';
 export { default as StateNote } from './StateNote.svelte';
 export { default as Stepper } from './Stepper.svelte';
 export { default as SwitchRow } from './SwitchRow.svelte';
+export { default as TabBar } from './TabBar.svelte';
 export { default as Tabs } from './Tabs.svelte';
 export { default as Tag } from './Tag.svelte';
 export { default as TagList } from './TagList.svelte';

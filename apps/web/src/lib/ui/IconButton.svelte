@@ -15,6 +15,8 @@
 	//   tooltip    false only where the same words are visible next to it
 	//   placement  where the tooltip opens (Tooltip)
 	//   tooltipSuppressed  hides the tooltip for now (its menu is open)
+	//   dot        a small accent dot at the icon's corner (something new: the bell's unread dot); the label says it
+	//              in words too ("Notifications, 3 new")
 	//   class      extra classes (kept with the component's own)
 	//   …rest      passed to the <button>/<a> (aria-haspopup, aria-expanded, …);
 	//              the component's own name and pressed state win over it
@@ -34,6 +36,7 @@
 		tooltip?: boolean;
 		placement?: 'below' | 'above' | 'start' | 'end' | 'below-end';
 		tooltipSuppressed?: boolean;
+		dot?: boolean;
 		onclick?: (e: MouseEvent) => void;
 		element?: HTMLElement;
 		class?: string;
@@ -50,6 +53,7 @@
 		tooltip = true,
 		placement = 'below',
 		tooltipSuppressed = false,
+		dot = false,
 		onclick,
 		element = $bindable(),
 		class: className = '',
@@ -65,7 +69,9 @@
 
 {#snippet control()}
 	{#if href}
-		<a {...rest} bind:this={element} class="icon-button {tone} {className}" {href} aria-label={label} {onclick}><Icon name={icon} {size} /></a>
+		<a {...rest} bind:this={element} class="icon-button {tone} {className}" {href} aria-label={label} {onclick}
+			><Icon name={icon} {size} />{#if dot}<span class="dot" aria-hidden="true"></span>{/if}</a
+		>
 	{:else}
 		<button
 			{...rest}
@@ -75,7 +81,7 @@
 			aria-label={label}
 			aria-pressed={pressed === undefined ? rest['aria-pressed'] : pressed}
 			{disabled}
-			{onclick}><Icon name={icon} {size} /></button
+			{onclick}><Icon name={icon} {size} />{#if dot}<span class="dot" aria-hidden="true"></span>{/if}</button
 		>
 	{/if}
 {/snippet}
@@ -90,6 +96,7 @@
 
 <style>
 	.icon-button {
+		position: relative;
 		display: inline-grid;
 		place-items: center;
 		box-sizing: border-box;
@@ -107,6 +114,17 @@
 	}
 	.icon-button:hover {
 		background: var(--raised);
+	}
+	/* Something new (the bell): an 8px accent dot at the icon's top end, ringed in the bar's colour. */
+	.dot {
+		position: absolute;
+		top: 0.625rem;
+		inset-inline-end: 0.6875rem;
+		width: 8px;
+		height: 8px;
+		border-radius: 50%;
+		background: var(--accent);
+		outline: 2px solid var(--chrome);
 	}
 	.icon-button:focus-visible {
 		outline: var(--focus-ring);
