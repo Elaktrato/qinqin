@@ -49,8 +49,8 @@
 	--icon-l: 24px;
 	/* Floating layers only (menus, popups, sheets). */
 	--shadow-float: 0 1px 3px rgb(0 0 0 / 0.12), 0 12px 32px -12px rgb(0 0 0 / 0.35);
-	/* Type (#98): labels ~12.5px, weights top out at 600, big numbers
-	   regular and slightly tight (design §5). */
+	/* Type (#98): labels ~12.5px, big numbers regular and slightly tight
+	   (design §5); the v0.11.0 weights 700 and 800 are below. */
 	--font-size-label: 0.78125rem;
 	--weight-regular: 400;
 	--weight-medium: 500;
@@ -66,6 +66,20 @@
 	--focus-ring: 2px solid var(--focus-colour);
 	--focus-ring-offset: 2px;
 	--hit: 2.75rem;
+	/* The v0.11.0 type and sizes (design §5, #354): titles and big numbers up
+	   to 800, upper-case 12px section headings, the 52px primary and 48px
+	   secondary buttons, 46px rows; button and sheet corners follow the
+	   person's corner setting (18px and 28px with the default). */
+	--weight-bold: 700;
+	--weight-heavy: 800;
+	--font-size-section: 0.75rem;
+	--tracking-section: 0.06em;
+	--control-primary: 3.25rem;
+	--control-secondary: 3rem;
+	--row-min: 2.875rem;
+	--outline-width: 1.5px;
+	--radius-button: calc(var(--radius) + 8px);
+	--radius-sheet: calc(var(--radius) + 18px);
 	/* The phone bottom bar (#188): the height of its items, without the
 	   safe area. --bottom-bar-space is what the bar covers at the bottom of
 	   the window: 0 unless the bar shows (below). */

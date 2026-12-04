@@ -1,11 +1,15 @@
 {
  "version": 1,
  "rule": "themes/derive",
- "_doc": "Derived tokens (docs/contracts/themes/README.md, Derived tokens). alpha: the two hex digits appended for a percentage, floor((p*255+50)/100). Ratios as contrast.json (rounded to two decimals).",
+ "_doc": "Derived tokens (docs/contracts/themes/README.md, Derived tokens). alpha: the two hex digits appended for a percentage, floor((p*255+50)/100). mix(a, b, p): a + floor(((b - a)*p + 50)/100) per channel. Ratios as contrast.json (rounded to two decimals).",
  "alpha": [
   {
    "p": 14,
    "hex": "24"
+  },
+  {
+   "p": 16,
+   "hex": "29"
   },
   {
    "p": 24,
@@ -14,6 +18,10 @@
   {
    "p": 32,
    "hex": "52"
+  },
+  {
+   "p": 41,
+   "hex": "69"
   },
   {
    "p": 55,
