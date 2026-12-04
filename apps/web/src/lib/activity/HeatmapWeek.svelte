@@ -1,35 +1,52 @@
 <script lang="ts">
 	import { t } from '$lib/i18n';
 	import { formatWeekday } from '$lib/i18n/format';
+	import { LotusMark, RippleMark } from '$lib/ui';
+	import { rippleDelays } from '$lib/ui/water';
 	import type { HeatCell } from './cells';
 	import HeatmapDayList from './HeatmapDayList.svelte';
 
-	// This week: Monday..Sunday of the learner's week as seven large tiles
-	// with the amount under each (design §9 "Home"). The whole block is one
-	// link to Stats → Week; the tiles inside are decorative.
+	// This week: Monday..Sunday of the learner's week as seven water marks
+	// with the amount under each (design §9 "Home"; the water, v0.11.0 design
+	// §7, #357): a studied day ripples (one to three rings by its tint level),
+	// a vacation day is a dashed ring, today is the lotus, a day to come a
+	// faint outline. The whole block is one link to Stats → Week; the marks
+	// inside are decorative (the day list names each day).
 	interface Props {
 		/** Seven cells, Monday first; days after today are `future`. */
 		cells: readonly HeatCell[];
 		/** "29 flashcard reviews to go today", "Goal reached", "84 points this week". */
 		summary: string;
+		/** Play the ripples (the first Home open of the day, with "Ripples and movement" on); else they are still. */
+		animate?: boolean;
 	}
-	let { cells, summary }: Props = $props();
+	let { cells, summary, animate = false }: Props = $props();
+
+	// Each day starts at random within 3.2 s, so they don't run left to right; drawn once per open.
+	const delays = rippleDelays(7);
 </script>
 
 <p class="summary">{summary}</p>
 <a class="week" href="/stats/week" aria-label={t('widgets.activity.week.link')}>
 	<span class="week-days" aria-hidden="true">
-		{#each cells as cell (cell.day)}
+		{#each cells as cell, i (cell.day)}
 			<span class="day">
 				<span class="wd">{formatWeekday(cell.day, 'short')}</span>
 				<span
-					class="tile level-{cell.future ? 0 : cell.level}"
+					class="mark"
 					class:future={cell.future}
 					class:vacation={cell.vacation}
 					class:today={cell.today}
 					data-day={cell.day}
+					data-level={cell.future ? undefined : cell.level}
 					title={cell.future ? undefined : cell.label}
-				></span>
+				>
+					{#if cell.today}
+						<LotusMark size={40} />
+					{:else if !cell.future}
+						<RippleMark strength={cell.level / 4} vacation={cell.vacation} {animate} delay={delays[i] ?? 0} size={40} />
+					{/if}
+				</span>
 				<span class="amount">{cell.future ? '' : cell.amountText}</span>
 			</span>
 		{/each}
@@ -82,12 +99,22 @@
 		color: var(--readable-muted);
 	}
 
-	.week-days .tile {
-		display: block;
-		width: 100%;
-		max-width: 4.75rem;
-		aspect-ratio: 1;
-		border-radius: calc(var(--radius) * 0.8);
+	.mark {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 2.75rem;
+		height: 2.75rem;
+	}
+
+	/* A day still to come: a faint dashed circle, so it never reads as an empty past day. */
+	.mark.future::before {
+		content: '';
+		width: 0.75rem;
+		height: 0.75rem;
+		box-sizing: border-box;
+		border: 1px dashed var(--line);
+		border-radius: 50%;
 	}
 
 	/* The amount line keeps its height on future days. */
