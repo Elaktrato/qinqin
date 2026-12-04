@@ -31,7 +31,7 @@
 	import SwitchRow from '../SwitchRow.svelte';
 	import TagList from '../TagList.svelte';
 	import UndoStrip from '../UndoStrip.svelte';
-	import type { ReauthOffer } from '$lib/account/reauthOffer';
+	import type { ReauthOffer } from '../reauth';
 	import type { Stage } from '$lib/stages/stages';
 	import Chip from '../Chip.svelte';
 	import Tag from '../Tag.svelte';
@@ -109,6 +109,7 @@
 	const offerProvider: ReauthOffer = { password: false, code: 'recovery', passkey: false, providers: [{ slug: 'google', name: 'Google' }], available: true };
 	const offerNone: ReauthOffer = { password: false, code: 'none', passkey: false, providers: [], available: false };
 	const noop = () => {};
+	const noPasskey = async () => null;
 </script>
 
 <div class="gallery">
@@ -439,6 +440,7 @@
 					offer={offerAll}
 					note="It’s noted in the activity log."
 					onconfirm={noop}
+					confirmPasskey={noPasskey}
 				/>
 			</div>
 			<div class="frame">

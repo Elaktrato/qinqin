@@ -1,30 +1,28 @@
 <script lang="ts">
-	// A face (v0.11.0 design §5, §9; was frame/Avatar): a person's profile
-	// picture (#189) when there is one and it has loaded, else the name's first
-	// letter (800) in a circle on a soft tint — one of four tint pairs per theme,
-	// chosen from the name so a person keeps theirs — also when the picture fails
-	// to load or to show. Decorative by default: the control around it carries
-	// the name; `alt` names it where it stands alone.
+	// A face (v0.11.0 design §5, §9): a person's picture when one is given and
+	// it shows, else the name's first letter (800) in a circle on a soft tint —
+	// one of four tint pairs per theme, chosen from the name so a person keeps
+	// theirs — also when the picture fails to show. Decorative by default: the
+	// control around it carries the name; `alt` names it where it stands alone.
+	// Loading a profile picture (#189) is frame/Avatar's job: it hands the
+	// loaded file in as `picture`.
 	//
-	// API: <Face name size? src? alt? tint? />
-	//   size  'xs' 26 | 's' 28 | 'm' 32 (default) | 'l' 36 | 'xl' 52 | 'xxl' 96 px
-	//   tint  0–3, else from the name (faceTint)
-	import { avatarObjectUrl } from '$lib/api/avatar';
-	import { existingApp } from '$lib/context/context';
-	import { AVATAR_PX, avatarSrc, type AvatarSize } from '$lib/frame/avatarImage';
+	// API: <Face name size? picture? alt? tint? />
+	//   size     'xs' 26 | 's' 28 | 'm' 32 (default) | 'l' 36 | 'xl' 52 | 'xxl' 96 px (faceSize.ts)
+	//   picture  a URL ready to show (an object URL), or null for the letter
+	//   tint     0–3, else from the name (faceTint)
 	import { faceTint } from './faceTint';
+	import type { FaceSize } from './faceSize';
 
 	let {
 		name,
 		size = 'm',
-		src = null,
+		picture = null,
 		alt = '',
 		tint
-	}: { name: string; size?: AvatarSize; src?: string | null; alt?: string; tint?: number } = $props();
+	}: { name: string; size?: FaceSize; picture?: string | null; alt?: string; tint?: number } = $props();
 
 	const tintIndex = $derived(((tint ?? faceTint(name)) % 4 + 4) % 4);
-
-	const session = existingApp()?.session ?? null;
 
 	// The first user-perceived character (a grapheme: a letter with its
 	// combining marks, a flag, a ZWJ emoji), else the first code point where
@@ -44,28 +42,8 @@
 	}
 
 	const initial = $derived(upper(firstGrapheme(name.trim()) ?? '?'));
-	const file = $derived(
-		src ? avatarSrc(src, AVATAR_PX[size], typeof window === 'undefined' ? 1 : window.devicePixelRatio) : null
-	);
 
-	let shown = $state<string | null>(null);
 	let broken = $state<string | null>(null);
-
-	$effect(() => {
-		const want = file;
-		shown = null;
-		if (want === null || session === null) return;
-		let live = true;
-		avatarObjectUrl(session.caches.avatars, want).then(
-			(url) => {
-				if (live) shown = url;
-			},
-			() => undefined // the letter stays
-		);
-		return () => {
-			live = false;
-		};
-	});
 </script>
 
 <span
@@ -73,7 +51,7 @@
 	aria-hidden={alt ? undefined : 'true'}
 	role={alt ? 'img' : undefined}
 	aria-label={alt || undefined}
-	>{#if shown && shown !== broken}<img src={shown} alt="" onerror={() => (broken = shown)} />{:else}{initial}{/if}</span
+	>{#if picture && picture !== broken}<img src={picture} alt="" onerror={() => (broken = picture)} />{:else}{initial}{/if}</span
 >
 
 <style>

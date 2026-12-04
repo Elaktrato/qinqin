@@ -8,14 +8,14 @@ import { describe, expect, it } from 'vitest';
 import { ratio } from '$lib/theme/contrast';
 import { BUILTIN_THEMES } from '$lib/theme/testing/builtinThemes';
 import grid from './CharGrid.svelte?raw';
-import bar from './StageBar.svelte?raw';
+import bar from './MapStageBar.svelte?raw';
 import tip from './CellTip.svelte?raw';
 import page from '../../../routes/stats/characters/+page.svelte?raw';
 
 const styleOf = (source: string): string => source.slice(source.indexOf('<style>'));
 const mapSources: [string, string][] = [
 	['CharGrid', grid],
-	['StageBar', bar],
+	['MapStageBar', bar],
 	['CellTip', tip],
 	['stats/characters', page]
 ];

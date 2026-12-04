@@ -23,7 +23,7 @@ import { loadStudyData } from '$lib/studycore/data';
 import CharactersPage from './+page.svelte';
 import charGrid from '$lib/stats/map/CharGrid.svelte?raw';
 import cellTip from '$lib/stats/map/CellTip.svelte?raw';
-import stageBar from '$lib/stats/map/StageBar.svelte?raw';
+import stageBar from '$lib/stats/map/MapStageBar.svelte?raw';
 import pageSource from './+page.svelte?raw';
 
 let ctx: TestContext = testContext();
@@ -364,7 +364,7 @@ describe('the mastery map in the single-hue ramp (source checks)', () => {
 	it.each([
 		['CharGrid', charGrid],
 		['CellTip', cellTip],
-		['StageBar', stageBar]
+		['MapStageBar', stageBar]
 	])('%s uses only the mastery ramp and neutral tokens for colour', (_name, source) => {
 		expect(tokens(source).filter((token) => COLOUR_TOKEN.test(token))).toEqual([]);
 	});

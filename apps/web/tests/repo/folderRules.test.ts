@@ -45,7 +45,7 @@ const file = (path: string, text = ''): SourceFile => ({ path, text });
 const imp = (spec: string): string => `<script lang="ts">import X from '${spec}';</script>`;
 
 describe('the web folder rules hold on apps/web/src', () => {
-	it('lib/ui imports nothing but lib/ui, lib/i18n and lib/theme', () => {
+	it('lib/ui imports nothing but lib/ui, lib/i18n, lib/theme and lib/stages', () => {
 		expect(uiImportFindings(tree)).toEqual([]);
 	});
 

@@ -15,7 +15,7 @@
 	import Icon from '$lib/ui/Icon.svelte';
 	import Menu from '$lib/ui/Menu.svelte';
 	import MenuItem from '$lib/ui/MenuItem.svelte';
-	import Face from '$lib/ui/Face.svelte';
+	import Avatar from './Avatar.svelte';
 	import ThemeMenuItems from './ThemeMenuItems.svelte';
 	import { useApp, useOptionalSession } from '$lib/context/context';
 	const app = useApp();
@@ -80,10 +80,10 @@
 
 <div class="account-menu" bind:this={wrapper}>
 	<Menu label={t('nav.account.menu')} bind:open {align} {direction} tooltipPlacement={direction === 'up' ? 'above' : align === 'end' ? 'below-end' : 'below'} triggerClass="avatar-trigger">
-		{#snippet trigger()}<Face {name} size="s" src={picture} />{/snippet}
+		{#snippet trigger()}<Avatar {name} size="s" src={picture} />{/snippet}
 		{#if level === 'top'}
 			<div class="group" role="group" aria-labelledby="{uid}-who">
-				<div class="who"><Face {name} size="l" src={picture} /><b id="{uid}-who">{name}</b></div>
+				<div class="who"><Avatar {name} size="l" src={picture} /><b id="{uid}-who">{name}</b></div>
 				<MenuItem separator />
 				{#if !restricted}
 					<MenuItem href="/settings" icon="settings">{t('nav.settings')}</MenuItem>

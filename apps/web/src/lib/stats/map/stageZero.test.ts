@@ -10,7 +10,7 @@ import { describe, expect, it } from 'vitest';
 import { ratio } from '$lib/theme/contrast';
 import { BUILTIN_THEMES } from '$lib/theme/testing/builtinThemes';
 import grid from './CharGrid.svelte?raw';
-import bar from './StageBar.svelte?raw';
+import bar from './MapStageBar.svelte?raw';
 import summary from '$lib/widgets/CharacterMapSummary.svelte?raw';
 import tip from './CellTip.svelte?raw';
 import page from '../../../routes/stats/characters/+page.svelte?raw';
@@ -23,7 +23,7 @@ function unknown(src: string): string {
 
 describe.each([
 	['CharGrid', grid],
-	['StageBar', bar],
+	['MapStageBar', bar],
 	['CellTip', tip],
 	['stats/characters', page]
 ])('%s', (_name, src) => {
@@ -46,7 +46,7 @@ describe('the map cell and its legend cues', () => {
 
 	it.each([
 		['CharGrid', grid],
-		['StageBar', bar],
+		['MapStageBar', bar],
 		['CellTip', tip],
 		['stats/characters', page]
 	])('%s’s stage-0 outline names --muted', (_name, src) => {
@@ -67,7 +67,7 @@ describe('the map cell and its legend cues', () => {
 	});
 
 	it.each([
-		['StageBar', bar],
+		['MapStageBar', bar],
 		['CharacterMapSummary', summary],
 		['stats/characters', page]
 	])('%s keeps a dashed stage-0 swatch', (_name, src) => {

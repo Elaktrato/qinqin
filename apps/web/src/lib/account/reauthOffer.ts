@@ -6,6 +6,10 @@
 
 import type { Reauth } from '$lib/admin/reauth';
 import type { ProviderProof } from '$lib/api/oidc';
+import type { ReauthOffer, ReauthProof } from '$lib/ui/reauth';
+import { browserPasskeys, PasskeyCancelled, passkeyConfirm, type PasskeyDeps } from './passkeyFlow';
+
+export type { ReauthOffer, ReauthProof };
 
 export interface ReauthRoute {
 	password: boolean;
@@ -30,13 +34,6 @@ export interface ReauthEnv {
 	inShell: boolean;
 }
 
-export interface ReauthOffer {
-	password: boolean;
-	code: 'none' | 'code' | 'recovery';
-	passkey: boolean;
-	providers: { slug: string; name: string }[];
-	available: boolean;
-}
 
 export function reauthOffer(person: ReauthPerson, route: ReauthRoute, env: ReauthEnv): ReauthOffer {
 	const totp = !!person.mfa?.totp;
@@ -51,10 +48,6 @@ export function reauthOffer(person: ReauthPerson, route: ReauthRoute, env: Reaut
 }
 
 /** One confirmation from the sheet, before it is shaped for a route. */
-export type ReauthProof =
-	| { kind: 'password'; password: string; code?: string }
-	| { kind: 'passkey'; confirmation: string }
-	| { kind: 'provider'; confirmation: string; code?: string };
 
 const codeOf = (code: string | undefined): { code?: string } => {
 	const c = code?.trim() ?? '';
@@ -73,4 +66,22 @@ export function adminReauthBody(proof: ReauthProof): Reauth {
 	if (proof.kind === 'passkey') return { passkeyConfirmation: proof.confirmation };
 	if (proof.kind === 'provider') throw new Error('administrator routes take no provider confirmation');
 	return { currentPassword: proof.password, ...codeOf(proof.code) };
+}
+
+/**
+ * The sheet's `confirmPasskey` for this browser (#156): runs the passkey confirmation ceremony and resolves to its
+ * token, or to null when the person cancelled it; throws when it failed or passkeys are missing. `api` stands in for
+ * the server calls in tests.
+ */
+export function passkeyConfirmer(win: Window, api?: PasskeyDeps['api']): () => Promise<string | null> {
+	return async () => {
+		const deps = browserPasskeys(win);
+		if (!deps) throw new Error('passkeys unavailable');
+		try {
+			return await passkeyConfirm({ ...deps, api });
+		} catch (err) {
+			if (err instanceof PasskeyCancelled) return null;
+			throw err;
+		}
+	};
 }

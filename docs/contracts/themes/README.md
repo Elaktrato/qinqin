@@ -265,13 +265,13 @@ frame's (#356); ripples, lotus and koi the water's (#357).
 | `StageBar` | `counts`, `total?`, `height?`, `label?` | the stacked stage bar; named with the counts in words |
 | `Donut` | `segments` (`{label, value, tone}`: a stage or `chart-1…4`), `total?`, `value?`, `caption?`, `label`, `href?` | the donut; the caller names it in words |
 | `GradeRow` | `items` (`{id, tone, label, detail?, name?, note?}`), `suggested?`, `chosen?`, `busy?`, `onpick`, `label` | four grades: a dot in the grade colour, the name and the interval; the suggestion underlined |
-| `Face` | `name`, `size?` (`xs`…`xxl`), `src?`, `alt?`, `tint?` | the photo or the initial on one of four tints |
+| `Face` | `name`, `size?` (`xs`…`xxl`), `picture?`, `alt?`, `tint?` | a ready picture or the initial on one of four tints (`frame/Avatar` loads a profile picture into it) |
 | `FaceStack` | `people`, `label`, `max?` | overlapping faces and "+n"; one named image |
 | `IconTile` | `label`, `href`, `icon`, `badge?`, `badgeLabel?` | a 40px accent icon over its label; the badge in words in the name |
 | `ChatThread` | `messages` (`{id, who, text, mine, lang?}`), `label` | a log: own messages on `--raised`, the other side plain |
 | `ProgressLine` | `label`, `value`, `max`, `steps?`, `dots?`, `text?`, `showText?` | a 6px progress line, segments or dots; a progressbar with its value in words |
 | `Sheet` | `bind:open`, `label`, `title?`, `onclose?`, `onnext?`, `onprev?`, `initialFocus?`, `maxHeight?` | the bottom sheet; drag down to close, swipe or arrows to page |
-| `ConfirmSheet` | `bind:open`, `title`, `text?`, `confirmLabel`, `offer?`, `providerConfirmed?`, `note?`, `busy?`, `error?`, `onconfirm`, `oncancel?`, `onprovider?` | a plain confirmation (destructive text) or a re-authentication with the offered ways (`auth/reauth-offer.json`) |
+| `ConfirmSheet` | `bind:open`, `title`, `text?`, `confirmLabel`, `offer?`, `providerConfirmed?`, `note?`, `busy?`, `error?`, `onconfirm`, `oncancel?`, `onprovider?`, `confirmPasskey?` (the passkey ceremony; no passkey without it) | a plain confirmation (destructive text) or a re-authentication with the offered ways (`auth/reauth-offer.json`) |
 | `Dialog` | `bind:open`, `title`, `description?`, `describedBy?`, `onclose?`, `initialFocus?`, `dismissible?`, `actions` | native modal `<dialog>`; focus in, trapped, returned; Escape closes once |
 | `Drawer` | `bind:open`, `label`, `id?`, `initialFocus?`, `onclose?` | the phone side drawer (#99) |
 | `Menu` / `MenuItem` | as before (#98, #99) | floating layer; roving focus, typeahead, Escape returns focus |

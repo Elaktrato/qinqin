@@ -7,8 +7,11 @@ export interface SourceFile {
 	text: string;
 }
 
-/** What `lib/ui` may import besides itself: translated labels and the design tokens. */
-export const UI_MAY_IMPORT = ['lib/ui/', 'lib/i18n/', 'lib/theme/'];
+/**
+ * What `lib/ui` may import besides itself: translated labels, the design tokens and the shared stage meanings
+ * (`lib/stages`, #354: the library's stage marks, rings and bars draw them as they draw tokens; #355).
+ */
+export const UI_MAY_IMPORT = ['lib/ui/', 'lib/i18n/', 'lib/theme/', 'lib/stages/'];
 
 /**
  * The shared layers below the features: they hold logic only, so a component never sits in them (it goes to

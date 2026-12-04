@@ -2,7 +2,7 @@
 // re-authentication with the ways the route and the person allow (lib/account/reauthOffer).
 import { fireEvent, render, screen } from '@testing-library/svelte';
 import { describe, expect, it, vi } from 'vitest';
-import type { ReauthOffer } from '$lib/account/reauthOffer';
+import type { ReauthOffer } from '$lib/ui/reauth';
 import ConfirmSheet from './ConfirmSheet.svelte';
 
 const offer = (o: Partial<ReauthOffer>): ReauthOffer => ({ password: true, code: 'none', passkey: false, providers: [], available: true, ...o });
@@ -41,6 +41,31 @@ describe('ConfirmSheet', () => {
 		expect(screen.getByLabelText('A recovery code')).toBeTruthy();
 		await fireEvent.click(screen.getByRole('button', { name: 'Confirm with a passkey instead' }));
 		await vi.waitFor(() => expect(onconfirm).toHaveBeenCalledWith({ kind: 'passkey', confirmation: 'pk-token' }));
+	});
+
+	it('says so when the passkey is cancelled or fails, and offers none without a ceremony', async () => {
+		const onconfirm = vi.fn();
+		const cancelled = render(ConfirmSheet, { open: true, title: 'Remove?', confirmLabel: 'Remove', offer: offer({ passkey: true }), onconfirm, confirmPasskey: async () => null });
+		await fireEvent.click(screen.getByRole('button', { name: 'Confirm with a passkey instead' }));
+		await vi.waitFor(() => expect(screen.getByRole('alert').textContent).toBeTruthy());
+		const cancelText = screen.getByRole('alert').textContent;
+		cancelled.unmount();
+		const failed = render(ConfirmSheet, {
+			open: true,
+			title: 'Remove?',
+			confirmLabel: 'Remove',
+			offer: offer({ passkey: true }),
+			onconfirm,
+			confirmPasskey: async () => {
+				throw new Error('no');
+			}
+		});
+		await fireEvent.click(screen.getByRole('button', { name: 'Confirm with a passkey instead' }));
+		await vi.waitFor(() => expect(screen.getByRole('alert').textContent).not.toBe(cancelText));
+		failed.unmount();
+		render(ConfirmSheet, { open: true, title: 'Remove?', confirmLabel: 'Remove', offer: offer({ passkey: true }), onconfirm });
+		expect(screen.queryByRole('button', { name: 'Confirm with a passkey instead' })).toBeNull();
+		expect(onconfirm).not.toHaveBeenCalled();
 	});
 
 	it('a linked account starts the provider flow; back from it, no password is asked', async () => {

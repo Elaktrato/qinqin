@@ -22,7 +22,8 @@ reads. #278 split it (`docs/superpowers/plans/2026-11-27-278-study-core.md` has 
 Under `apps/web/src/lib/`:
 
 - **`lib/ui`**: generic building blocks with no domain knowledge (`Button`, `Dialog`, `Tabs`, `Msg`, ...). It
-  imports only itself, `lib/i18n` (translated labels) and `lib/theme` (the design tokens).
+  imports only itself, `lib/i18n` (translated labels), `lib/theme` (the design tokens) and `lib/stages` (the shared
+  stage meanings its stage marks, rings and bars draw; v0.11.0 #355).
 - **`lib/frame`**: the app chrome (top bar, phone bar, drawer, menus, `Logo`, the page frame, the shell's
   notices, the app's name in `app.ts`).
 - **Feature folders**: everything owned by one feature, UI and logic. The four switchable core features live
@@ -89,7 +90,7 @@ Allowed:
 
 - `lib/ui` imported from anywhere.
 - A feature folder importing `lib/ui`, `lib/components`, the logic folders and another feature's public piece
-  (the widget board shows `StageBar` from `lib/stats/map` and the widget the flashcards manifest names; the reader
+  (the widget board shows `MapStageBar` from `lib/stats/map` and the widget the flashcards manifest names; the reader
   adds a word to a deck with flashcards' `commands/cards`; the settings pages save the flashcard limits with its
   `commands/settings`).
 - Flashcards importing the study core and `lib/exercises`.

@@ -3,7 +3,7 @@
 	// line of why, and the action. Two kinds from one part:
 	//   a plain confirmation (no `offer`): the destructive action as red text at the end, "Cancel" as muted text
 	//     at the start (ActionPair) — never a big red button;
-	//   a re-authentication (`offer`, lib/account/reauthOffer): whichever ways the server accepts and the person
+	//   a re-authentication (`offer`: ./reauth, worked out by lib/account/reauthOffer): whichever ways the server accepts and the person
 	//     has — their own password (+ an authenticator or recovery code), a passkey confirmation (#156), or a fresh
 	//     sign-in at a linked account (#337) — and the 52px primary "Confirm".
 	// The sheet never calls the server for the action: it hands one proof (ReauthProof) to `onconfirm`, and the
@@ -16,11 +16,11 @@
 	//   offer              null/undefined: a plain confirmation
 	//   providerConfirmed  { name, confirmation } — a provider sign-in already done for this action
 	//   note               a small line under the fields ("It's noted in the activity log")
-	//   confirmPasskey     runs the browser passkey ceremony (default: lib/account/passkeyFlow)
+	//   confirmPasskey     runs the passkey ceremony: its token, or null when cancelled (lib/account/reauthOffer's
+	//                      passkeyConfirmer); without it the sheet offers no passkey
 	import { tick } from 'svelte';
 	import { t } from '$lib/i18n';
-	import { browserPasskeys, PasskeyCancelled, passkeyConfirm } from '$lib/account/passkeyFlow';
-	import type { ReauthOffer, ReauthProof } from '$lib/account/reauthOffer';
+	import type { ReauthOffer, ReauthProof } from './reauth';
 	import ActionPair from './ActionPair.svelte';
 	import Button from './Button.svelte';
 	import Field from './Field.svelte';
@@ -39,7 +39,7 @@
 		onconfirm,
 		oncancel,
 		onprovider,
-		confirmPasskey = defaultPasskey
+		confirmPasskey
 	}: {
 		open?: boolean;
 		title: string;
@@ -53,7 +53,7 @@
 		onconfirm: (proof: ReauthProof | null) => void;
 		oncancel?: () => void;
 		onprovider?: (slug: string) => void;
-		confirmPasskey?: () => Promise<string>;
+		confirmPasskey?: () => Promise<string | null>;
 	} = $props();
 
 	const uid = $props.id();
@@ -76,18 +76,13 @@
 	const askCode = $derived(!!offer && offer.code !== 'none' && (offer.password || !!providerConfirmed));
 	const codeLabel = $derived(t(offer?.code === 'recovery' ? 'common.confirm.recoveryCode' : 'common.confirm.code'));
 	const viaProvider = $derived(!!offer && !!providerConfirmed);
+	const withPasskeyOffered = $derived(!!offer?.passkey && !!confirmPasskey);
 	const ready = $derived(
 		!busy &&
 			!!offer &&
 			(viaProvider || (offer.password && password !== '')) &&
 			(!askCode || code.trim() !== '')
 	);
-
-	async function defaultPasskey(): Promise<string> {
-		const deps = browserPasskeys(window);
-		if (!deps) throw new Error('passkeys unavailable');
-		return passkeyConfirm(deps);
-	}
 
 	function close(): void {
 		open = false;
@@ -102,13 +97,15 @@
 	}
 
 	async function withPasskey(): Promise<void> {
-		if (passkeyBusy || busy) return;
+		if (passkeyBusy || busy || !confirmPasskey) return;
 		passkeyBusy = true;
 		passkeyError = '';
 		try {
-			onconfirm({ kind: 'passkey', confirmation: await confirmPasskey() });
-		} catch (err) {
-			passkeyError = err instanceof PasskeyCancelled ? t('account.passkeys.cancelled') : t('account.passkeys.confirmFailed');
+			const confirmation = await confirmPasskey();
+			if (confirmation === null) passkeyError = t('account.passkeys.cancelled');
+			else onconfirm({ kind: 'passkey', confirmation });
+		} catch {
+			passkeyError = t('account.passkeys.confirmFailed');
 		} finally {
 			passkeyBusy = false;
 		}
@@ -152,9 +149,9 @@
 					/>
 				{/if}
 				{#if note}<p class="note">{note}</p>{/if}
-				{#if !providerConfirmed && (offer.passkey || offer.providers.length > 0)}
+				{#if !providerConfirmed && (withPasskeyOffered || offer.providers.length > 0)}
 					<div class="other">
-						{#if offer.passkey}
+						{#if withPasskeyOffered}
 							<Button variant="plain" busy={passkeyBusy} disabled={busy} onclick={() => void withPasskey()}
 								>{t('account.passkeys.confirmInstead')}</Button
 							>
