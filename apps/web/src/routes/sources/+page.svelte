@@ -9,6 +9,7 @@
 	import type { ComponentPack, Dictionary, FrequencyPack, LemmaPack, Scheme, StrokePack } from '$lib/api/types';
 	import { getComponentPacks, getLemmaPacks } from '$lib/api/components';
 	import { getOriginPacks, type OriginPack } from '$lib/api/origins';
+	import { getPitchPacks, type PitchPack } from '$lib/api/pitch';
 	import { getStrokePacks } from '$lib/api/packages';
 	import { imagePacks, type ImagePackInfo } from '$lib/api/images';
 	import { imagesSection } from '$lib/sources/imagesSection';
@@ -26,6 +27,7 @@
 		componentsSection,
 		lemmaSection,
 		originsSection,
+		pitchSection,
 		creditView,
 		fontsSection,
 		packTable,
@@ -163,6 +165,21 @@
 		}
 	}
 
+	// The Pitch accent section (#182) exists only while a pitch pack is installed.
+	let pitchPacks = $state<PitchPack[]>([]);
+	let pitchError = $state('');
+	const pitch = $derived(pitchSection(pitchPacks, pitchError));
+
+	async function loadPitch(): Promise<void> {
+		pitchError = '';
+		try {
+			pitchPacks = await getPitchPacks();
+		} catch (err) {
+			pitchPacks = [];
+			pitchError = message(err, t('sources.error.pitch'));
+		}
+	}
+
 	// The Stroke data section exists only while a stroke pack is installed.
 	let strokePacks = $state<StrokePack[]>([]);
 	let strokesError = $state('');
@@ -274,6 +291,7 @@
 		loadSchemes();
 		loadComponents();
 		loadOrigins();
+		loadPitch();
 		loadLemma();
 		loadStrokes();
 		loadImages();
@@ -595,6 +613,45 @@
 			<p class="notice">
 				{t('sources.origins.notice')}
 			</p>
+		</section>
+	{/if}
+
+	{#if pitch.show}
+		<section>
+			<h2 id="sources-pitch">{t('sources.pitch.title')}</h2>
+			{#if pitchError}
+				<p class="error" role="alert">{pitchError}</p>
+				<Button onclick={loadPitch}>{t('sources.retry')}</Button>
+			{:else}
+				<!-- svelte-ignore a11y_no_noninteractive_tabindex (a scrollable region is keyboard reachable, WCAG 2.1.1) -->
+				<div class="ui-table-scroll" tabindex="0" role="region" aria-labelledby="sources-pitch">
+					<table class="ui-table" aria-labelledby="sources-pitch">
+						<thead>
+							<tr>
+								<th scope="col">{t('sources.col.name')}</th>
+								{@render noteHeader(pitch.table)}
+								<th scope="col">{t('sources.col.language')}</th>
+								<th scope="col">{t('sources.col.version')}</th>
+								<th scope="col">{t('sources.license')}</th>
+								<th scope="col">{t('sources.attribution')}</th>
+							</tr>
+						</thead>
+						<tbody>
+							{#each pitch.table.rows as row (row.key)}
+								<tr>
+									<th scope="row" class="name">{@render cell(row.name, row.language)}</th>
+									{@render noteCell(pitch.table, row.noteId, row.name)}
+									<td title={row.language}>{languageLabel(row.language)}</td>
+									<td>{row.version}</td>
+									<td>{@render cell(row.license, row.language)}</td>
+									<td>{@render cell(row.attribution, row.language)}</td>
+								</tr>
+							{/each}
+						</tbody>
+					</table>
+				</div>
+				{@render notes(pitch.table)}
+			{/if}
 		</section>
 	{/if}
 

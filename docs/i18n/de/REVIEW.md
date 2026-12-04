@@ -975,3 +975,11 @@ One new key, `admin.bulk.preview.passwordless`, read by two native-teacher agent
 no tools). Both proposed a rewrite; applied as they agreed (German: both the same text, the passive „wird abgemeldet“
 and „Anmeldung über einen Anmeldedienst“, since an account does not sign itself in; Japanese: 「該当するアカウント」 for
 any count, and R2's 「ログイン用サービスを利用しています」 against the doubled ログイン).
+
+## Pitch accent (2026-12-04, #182)
+
+Four new keys (`packs.type.pitch`, `packs.uninstall.pitch`, `sources.error.pitch`, `sources.pitch.title`), read by two
+native-German teacher agents (R1, R2, `claude -p --effort high`, no tools) with the analogous character-origin strings.
+Both found „Tonhöhenakzent“ the right term and the uninstall text fine. Applied: R2's `sources.error.pitch` „Die
+Nachweise zum Tonhöhenakzent ließen sich nicht laden.“ (the genitive plural read as credits for single accents; „zum“
+matches the heading). R1 had found the old wording OK.

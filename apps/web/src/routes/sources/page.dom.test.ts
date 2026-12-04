@@ -21,6 +21,7 @@ const pack = {
 
 let components: () => Response;
 let originPacks: () => Response;
+let pitchPacks: () => Response;
 let lemmaPacks: () => Response;
 let strokes: () => Response;
 let imagePacks: () => Response;
@@ -71,6 +72,7 @@ function json(body: unknown, status = 200): Response {
 beforeEach(() => {
 	components = () => json([pack]);
 	originPacks = () => json([]);
+	pitchPacks = () => json([]);
 	lemmaPacks = () =>
 		json([{ packId: 'ja-lemma', name: 'Japanese lemmatizer rules', version: '2026-11-22', language: 'ja', license: 'CC0-1.0', attribution: 'Rule table written for qinqin', notice: '' }]);
 	strokes = () => json([strokePack]);
@@ -91,6 +93,7 @@ beforeEach(() => {
 			const path = new URL(String(input), 'http://localhost').pathname;
 			if (path === '/api/component-packs') return components();
 			if (path === '/api/origin-packs') return originPacks();
+			if (path === '/api/pitch-packs') return pitchPacks();
 			if (path === '/api/lemma-packs') return lemmaPacks();
 			if (path === '/api/stroke-packs') return strokes();
 			if (path === '/api/image-packs') return imagePacks();
@@ -215,6 +218,36 @@ describe('sources page: character origins (#230)', () => {
 		await screen.findByRole('heading', { name: 'Frequency lists' });
 		await new Promise((r) => setTimeout(r, 0));
 		expect(screen.queryByRole('heading', { name: 'Character origins' })).toBeNull();
+	});
+});
+
+describe('sources page: pitch accent (#182)', () => {
+	const unidic = {
+		packId: 'unidic-pitch',
+		name: 'UniDic accent types',
+		version: '2.1.2',
+		language: 'ja',
+		license: 'BSD-3-Clause',
+		attribution: 'UniDic 2.1.2, © The UniDic Consortium (NINJAL)',
+		notice: 'The accent types of UniDic 2.1.2.'
+	};
+
+	it("lists the pack with its licence, attribution and the pack's notice", async () => {
+		pitchPacks = () => json([unidic]);
+		render(Page);
+		const heading = await screen.findByRole('heading', { name: 'Pitch accent' });
+		const section = heading.closest('section')!;
+		await waitFor(() => expect(within(section).getAllByText('UniDic accent types').length).toBeGreaterThan(0));
+		expect(within(section).getByText('BSD-3-Clause')).toBeTruthy();
+		expect(within(section).getByText('UniDic 2.1.2, © The UniDic Consortium (NINJAL)')).toBeTruthy();
+		expect(within(section).getByText('The accent types of UniDic 2.1.2.')).toBeTruthy();
+	});
+
+	it('is hidden when no pitch pack is installed', async () => {
+		render(Page);
+		await screen.findByRole('heading', { name: 'Frequency lists' });
+		await new Promise((r) => setTimeout(r, 0));
+		expect(screen.queryByRole('heading', { name: 'Pitch accent' })).toBeNull();
 	});
 });
 
