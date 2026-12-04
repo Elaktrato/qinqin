@@ -5,6 +5,16 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #182 — pitch: Japanese pitch accent (contract 132)
+
+- **New `pitch/`** (`pitch/README.md`): mora segmentation and the reading key (`morae.json`), the downstep → H/L
+  pattern and kind (`patterns.json`), the accents column with several accents and tags (`accents.json`), the
+  `pitch-tsv` pack file (`pack.json`), which rows belong to an entry and the answer of
+  **`GET /api/entries/{id}/pitch`** (`answer.json`); **`GET /api/pitch-packs`** lists the packs' credits.
+- **Packages** (`packages/pack-types.json`, `catalogue.json`, `schemas.json`): the pack type `pitch` (registry
+  `pitch_packs`, one language, uploadable, format `pitch-tsv`) and its data package `pitch.<packId>` with the table
+  `pitch (term, reading, key, accents)`.
+
 ## #354 — themes, stages: v0.11.0 tokens, house themes and the study stages (contract 131)
 
 - **Stages** (new `stages/README.md`, `stages/stages.json`): one scale for words and characters — not studied, New,

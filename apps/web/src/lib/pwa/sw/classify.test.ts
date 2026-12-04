@@ -118,6 +118,13 @@ describe('classify: spec table', () => {
 		}
 	});
 
+	it('pitch accents are never cached offline (#182, decision: bypass; offline clients read the pitch data package)', () => {
+		for (const url of ['/api/entries/12/pitch', '/api/pitch-packs']) {
+			expect(kind(url), url).toBe('bypass');
+			expect(kind(url, { auth: false }), url).toBe('bypass');
+		}
+	});
+
 	it('the watch-out line is never cached offline (#375, decision: bypass; it quotes your own writing, offline it is absent)', () => {
 		expect(routes.some((r) => r.pattern === 'GET /api/journal/watch-out/{pack}/{lesson}' && r.access === 'user')).toBe(true);
 		const url = '/api/journal/watch-out/ja-grammar/n4-you-ni?workspace=3';

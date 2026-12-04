@@ -528,6 +528,52 @@
    }
   },
   {
+   "name": "pitch.unidic-pitch",
+   "valid": true,
+   "manifest": {
+    "format": "qinqin-package",
+    "formatVersion": 1,
+    "id": "pitch.unidic-pitch",
+    "type": "pitch",
+    "languages": [
+     "ja"
+    ],
+    "revision": 1,
+    "contentHash": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "instanceId": "01JD8Z3Q4M5N6P7R8S9T0V1W2X",
+    "builtAt": "2026-12-04T10:00:00Z",
+    "requires": [],
+    "sources": [
+     {
+      "type": "pitch",
+      "packId": "unidic-pitch",
+      "name": "UniDic accent types",
+      "version": "2.1.2",
+      "license": "BSD-3-Clause",
+      "attribution": "UniDic 2.1.2, © The UniDic Consortium (NINJAL); accent types (aType) extracted by qinqin",
+      "notice": ""
+     }
+    ],
+    "files": [
+     {
+      "name": "data.sqlite",
+      "bytes": 9437184,
+      "sha256": "1111111111111111111111111111111111111111111111111111111111111111"
+     },
+     {
+      "name": "NOTICE.md",
+      "bytes": 912,
+      "sha256": "2222222222222222222222222222222222222222222222222222222222222222"
+     },
+     {
+      "name": "LICENSES/unidic-pitch/LICENSE",
+      "bytes": 1477,
+      "sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+     }
+    ]
+   }
+  },
+  {
    "name": "lemma-rules.ja-lemma",
    "valid": true,
    "manifest": {

@@ -94,6 +94,7 @@ var Inventory = []Entry{
 	{"passkey_handles", "handle", NotSecret, "the WebAuthn user handle, a random id (no personal data); it signs nothing"},
 	{"permission_defaults", "perm_key", NotSecret, "a permission's name such as aiOwnKey (#319), not a key"},
 	{"group_permissions", "perm_key", NotSecret, "a permission's name such as aiOwnKey (#319), not a key"},
+	{"pitch_accents", "key", NotSecret, "a pitch-accent pack row's lookup key: the reading in hiragana (#182), not a key"},
 	{"auth_settings", "password_min_length", NotSecret, "the password policy's minimum length (#316), a number"},
 	{"inactivity_policy", "exempt_token_holders", NotSecret, "whether holders of an access token are exempt from the inactive account policy (#341), a flag"},
 	{"auth_settings", "password_max_age_days", NotSecret, "the password policy's maximum age in days (#316), a number"},

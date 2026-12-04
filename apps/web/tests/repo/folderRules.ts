@@ -28,6 +28,7 @@ export const LOGIC_FOLDERS = [
 	'native',
 	'origins',
 	'packages',
+	'pitch',
 	'radicals',
 	'routing',
 	'security',

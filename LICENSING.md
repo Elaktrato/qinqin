@@ -171,6 +171,13 @@ the data (a collection, as with the dictionaries above), so the MIT code stays M
 never compiled into the binary and never bundled in the web build: the server serves them from the installed packs.
 This position is the project owner's to confirm; it is not legal advice. See `docs/sources.md`, "Pictures".
 
+### Pitch accents (UniDic): BSD 3-clause
+
+The Japanese pitch-accent pack (`unidic-pitch`, #182) is extracted from UniDic 2.1.2 (© The UniDic Consortium), which
+is offered under the GPL, the LGPL or the BSD licence; the pack uses the BSD 3-clause licence and carries its text and
+copyright notice. Like the other data it stays a data pack served by the running server. Kanjium's CC BY-SA 4.0 accent
+list names no source for its accents and is not bundled (local-only). See `docs/sources.md`, "Pitch accent".
+
 ### Stroke-order data (KanjiVG): CC BY-SA 3.0, accepted
 
 The Japanese stroke-order data (`kanjivg-strokes`, #62) and the component index (`kanjivg-components`) are derived from

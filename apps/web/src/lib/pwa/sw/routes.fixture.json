@@ -592,6 +592,10 @@
 		"access": "user"
 	},
 	{
+		"pattern": "GET /api/entries/{id}/pitch",
+		"access": "user"
+	},
+	{
 		"pattern": "GET /api/entries/{id}/shared-notes",
 		"access": "user"
 	},
@@ -858,6 +862,10 @@
 	{
 		"pattern": "GET /api/packages/{id}/{revision}",
 		"access": "user"
+	},
+	{
+		"pattern": "GET /api/pitch-packs",
+		"access": "public"
 	},
 	{
 		"pattern": "GET /api/push/subscriptions",

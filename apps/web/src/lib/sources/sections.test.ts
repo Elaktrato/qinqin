@@ -34,7 +34,7 @@ const READER_V030_SOURCES: SourceCredit[] = [
 ];
 import { coreCredits } from './coreCredits';
 import { localLicensePath } from './credits';
-import { componentsSection, creditView, fontsSection, lemmaSection, originsSection, packTable, featureCredits, sentencePackSources, strokesSection, themesSection } from './sections';
+import { componentsSection, creditView, fontsSection, lemmaSection, originsSection, pitchSection, packTable, featureCredits, sentencePackSources, strokesSection, themesSection } from './sections';
 
 describe('packTable', () => {
 	it('builds rows and a note per pack with a notice, with unique ids', () => {
@@ -513,5 +513,29 @@ describe('originsSection', () => {
 		]);
 		expect(s.table.notes).toHaveLength(1);
 		expect(s.table.notes[0].id).toBe('note-origins-0');
+	});
+});
+
+describe('pitchSection (#182)', () => {
+	const pack = {
+		packId: 'unidic-pitch',
+		name: 'UniDic accent types',
+		version: '2.1.2',
+		language: 'ja',
+		license: 'BSD-3-Clause',
+		attribution: 'UniDic 2.1.2, © The UniDic Consortium (NINJAL)',
+		notice: 'The accent types of [UniDic](https://clrd.ninjal.ac.jp/unidic/).'
+	};
+	it('is hidden without packs and without an error, and shown on an error', () => {
+		expect(pitchSection([], '').show).toBe(false);
+		expect(pitchSection([], 'Could not load.').show).toBe(true);
+	});
+	it("shows each pack's credits and its notice", () => {
+		const s = pitchSection([pack], '');
+		expect(s.show).toBe(true);
+		expect(s.table.rows.map((r) => [r.name, r.language, r.version, r.license, r.attribution])).toEqual([
+			['UniDic accent types', 'ja', '2.1.2', 'BSD-3-Clause', 'UniDic 2.1.2, © The UniDic Consortium (NINJAL)']
+		]);
+		expect(s.table.notes[0].id).toBe('note-pitch-0');
 	});
 });

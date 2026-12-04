@@ -18,6 +18,7 @@ import (
 	"qinqin/internal/levels"
 	"qinqin/internal/origins"
 	"qinqin/internal/pack"
+	"qinqin/internal/pitch"
 	"qinqin/internal/sentences"
 	"qinqin/internal/strokes"
 	"qinqin/internal/themes"
@@ -285,6 +286,22 @@ var handlers = []handler{
 		},
 		uninstall: func(ctx context.Context, sqlDB *sql.DB, packID string, _ options) error {
 			return origins.Uninstall(ctx, sqlDB, packID)
+		},
+	},
+	{
+		typ: pack.TypePitch,
+		importPack: func(ctx context.Context, sqlDB *sql.DB, pk pack.Pack, _ options) (string, error) {
+			r, err := pitch.Import(ctx, sqlDB, pk)
+			if err != nil {
+				return "", err
+			}
+			if r.Skipped > 0 {
+				return fmt.Sprintf("%d pitch-accent rows (%d skipped)", r.Rows, r.Skipped), nil
+			}
+			return fmt.Sprintf("%d pitch-accent rows", r.Rows), nil
+		},
+		uninstall: func(ctx context.Context, sqlDB *sql.DB, packID string, _ options) error {
+			return pitch.Uninstall(ctx, sqlDB, packID)
 		},
 	},
 }

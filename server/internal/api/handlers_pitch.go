@@ -1,0 +1,91 @@
+package api
+
+import (
+	"net/http"
+	"slices"
+
+	"qinqin/internal/pitch"
+)
+
+// pitchAnswer is GET /api/entries/{id}/pitch (docs/contracts/pitch/,
+// answer.json): the pitch accent of each reading that has one.
+type pitchAnswer struct {
+	Pitch []pitchReading `json:"pitch"`
+}
+
+// pitchReading is one reading's pitch: the reading as stored (kana, never
+// romanised), its morae, its accents and the pack they come from.
+type pitchReading struct {
+	Reading string             `json:"reading"`
+	Morae   []string           `json:"morae"`
+	Accents []pitch.AccentInfo `json:"accents"`
+	Source  pitchSource        `json:"source"`
+}
+
+type pitchSource struct {
+	PackID  string `json:"packId"`
+	Name    string `json:"name"`
+	License string `json:"license"`
+}
+
+// pitchPackBody is one installed pitch pack as GET /api/pitch-packs serves
+// it, with the credits the Sources page shows.
+type pitchPackBody struct {
+	PackID      string `json:"packId"`
+	Name        string `json:"name"`
+	Version     string `json:"version"`
+	Language    string `json:"language"`
+	License     string `json:"license"`
+	Attribution string `json:"attribution"`
+	Notice      string `json:"notice"`
+}
+
+// handleEntryPitch serves GET /api/entries/{id}/pitch (#182): for each kana
+// reading of the entry (search-only readings left out), the accents of the
+// first installed pitch pack of the entry's language that matches it
+// (pitch.Lookup). Nothing matching is {"pitch":[]}.
+func (s *server) handleEntryPitch(w http.ResponseWriter, r *http.Request) {
+	if s.requireUser(w, r) == nil {
+		return
+	}
+	e, ok := s.entryFromPath(w, r)
+	if !ok {
+		return
+	}
+	word := pitch.Word{Language: e.Language, UK: e.UK}
+	for _, f := range e.Forms {
+		word.Forms = append(word.Forms, f.Text)
+	}
+	for _, rd := range e.Readings {
+		if rd.Type == "kana" && !slices.Contains(rd.Flags, "sk") {
+			word.Readings = append(word.Readings, rd.Value)
+		}
+	}
+	found, err := pitch.Lookup(r.Context(), s.db, word)
+	if err != nil {
+		writeInternal(w, r)
+		return
+	}
+	out := pitchAnswer{Pitch: make([]pitchReading, 0, len(found))}
+	for _, f := range found {
+		out.Pitch = append(out.Pitch, pitchReading{Reading: f.Reading, Morae: f.Morae, Accents: f.Accents,
+			Source: pitchSource{PackID: f.Pack.PackID, Name: f.Pack.Name, License: f.Pack.License}})
+	}
+	writeJSON(w, http.StatusOK, out)
+}
+
+// handleListPitchPacks serves GET /api/pitch-packs with every installed
+// pitch pack's credits, by pack id.
+func (s *server) handleListPitchPacks(w http.ResponseWriter, r *http.Request) {
+	list, err := pitch.List(r.Context(), s.db)
+	if err != nil {
+		writeInternal(w, r)
+		return
+	}
+	out := make([]pitchPackBody, 0, len(list))
+	for _, p := range list {
+		out = append(out, pitchPackBody{PackID: p.PackID, Name: p.Name, Version: p.Version, Language: p.Language,
+			License: p.License, Attribution: p.Attribution, Notice: p.Notice})
+	}
+	writeJSON(w, http.StatusOK, out)
+}

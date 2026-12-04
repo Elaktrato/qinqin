@@ -416,6 +416,7 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font/licence names stay as they are. Pu
 | English | Japanese | Note |
 |---|---|---|
 | character origin (glyph origin) | 字源 | |
+| pitch accent (Japanese) | アクセント | as in Japanese accent dictionaries; if a screen also shows the accent colour, use 高低アクセント in every pitch string together (#182) |
 | the six categories (六書) | 象形 / 指事 / 会意 / 形声 / 仮借 / 転注 | bare terms, as kanji dictionaries use them |
 | simplified form / other origin | 簡略化された字形 / その他の成り立ち | not 簡体字: the label also shows on Japanese kanji |
 | component roles (meaning, sound, part) | 意符 / 音符 / 部品 | always as a set; the list is 部品 |

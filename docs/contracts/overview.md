@@ -42,6 +42,7 @@ where the rule is implemented today.
 | Stroke order | `strokes/` (`GET /hanzi/U<HEX>.json`, the optional `?lang=` and which strokes pack answers for it) |
 | Handwriting lookup | `handwriting/` (`GET /api/stroke-shapes`, the shape strings, the order-free matcher) |
 | Character origins | `origins/` (the origins pack and its record: kind, components, explanation; an entry's origin and the packs' credits; the Wiktionary link shown with it; how `server/tools/wiktionary` converts kaikki.org extracts) |
+| Pitch accent | `pitch/` (the pitch pack and its rows; morae, downstep, H/L pattern and kind; which accents belong to an entry; `GET /api/entries/{id}/pitch` and the packs' credits) |
 | Look | `themes/` (theme files and packs, contrast, derived tokens, the `appearance` row, `GET /api/themes`), `fonts/` (font packs, `faces.json`, `GET /api/fonts`, the slice files) |
 | Interface text | `i18n/` (catalogue format, key scheme, message syntax, Android conversion, interface-language negotiation, formatting locale) |
 
@@ -51,7 +52,7 @@ Every folder, in dependency order (this page's sync model and Events sections af
 
 `auth/` → `groups/` → `group-permissions/` → `user-overview/` → `dashboard/` → `announcements/` → `inactivity/` → `safety/` → `friends/` → `activity-feed/` → `challenges/` → `journal-sharing/` → `library-sharing/` → `shared-notes/` → `corrections/` → `languages/` → `study-day/` → `packages/` → `yomitan/` → `sync/` → `keyed/` → `features/` → `version/` → `events/` → `study/` → `cards/` → `tones/` → `scheduler/` → `decks/` → `shared-decks/` → `classes/` →
 `levels/` → `frequency/` → `senses/` → `goals/` → `studyplan/` → `weekly/` → `stages/` → `stats/` → `milestones/` → `lemma/` → `segment/` → `reader/` → `library/` → `graded/` → `notes/` → `lookups/` →
-`radicals/` → `strokes/` → `handwriting/` → `origins/` → `images/` → `aids/` → `starter/` → `topics/` → `journal/` → `grammar/` → `courses/` → `readnext/` → `drills/` → `conjugation/` → `counters/` → `lookalikes/` → `translation/` → `notebook/` → `settings/` → `defaults/` → `audio/` → `shortcuts/` → `reminders/` → `themes/` → `fonts/` → `overlays/` → `examples/` → `backup/` → `uploads/` → `export/` → `search/` → `storage/` → `health/` → `offsite-backup/` → `updates/` → `maintenance/` → `pwa/` → `addon/` → `i18n/` → `headers/`
+`radicals/` → `strokes/` → `handwriting/` → `origins/` → `pitch/` → `images/` → `aids/` → `starter/` → `topics/` → `journal/` → `grammar/` → `courses/` → `readnext/` → `drills/` → `conjugation/` → `counters/` → `lookalikes/` → `translation/` → `notebook/` → `settings/` → `defaults/` → `audio/` → `shortcuts/` → `reminders/` → `themes/` → `fonts/` → `overlays/` → `examples/` → `backup/` → `uploads/` → `export/` → `search/` → `storage/` → `health/` → `offsite-backup/` → `updates/` → `maintenance/` → `pwa/` → `addon/` → `i18n/` → `headers/`
 
 ## Sync model
 
