@@ -4,7 +4,7 @@
 
 Accepted
 
-Touched by: #278 (the study core), #284 (the reading convention), #222 (the courses feature stays off flashcards), #227 (the `notebook` feature folder), #226 (the `studyplan` feature folder), #70 (the `handwriting` logic folder, `HandwritingInput` in `lib/components`). A merge from an issue that changes what this record names adds it here and
+Touched by: #278 (the study core), #284 (the reading convention), #222 (the courses feature stays off flashcards), #227 (the `notebook` feature folder), #226 (the `studyplan` feature folder), #70 (the `handwriting` logic folder, `HandwritingInput` in `lib/components`), #406 (the browser add-on's entry point). A merge from an issue that changes what this record names adds it here and
 updates the record.
 
 ## Context
@@ -74,6 +74,12 @@ Under `apps/web/src/lib/`:
 
 Imports across folders use `$lib/...`; inside one folder they stay relative.
 
+**The browser add-on's entry point** (#406): `lib/features/reader/addon` is the add-on's code (#58), and
+`lib/features/reader/addon/index.ts` lists what the add-on (`apps/extension/src`) may use of it. The add-on imports
+only that entry and two stylesheets (`src/app.css`, `lib/fonts/hanzi.css`), never another file of the web code; the
+rest of the web code, too, reaches the folder through the entry only. A redesign that renames what the entry lists
+changes the entry, and the add-on's CI job (`addon` in `.github/workflows/build.yml`) says so.
+
 ## Consequences
 
 - A file's folder says who owns it; a component used by one feature lives with that feature.
@@ -108,6 +114,8 @@ Not allowed:
 - Two components with the same file name.
 - A loose module at the top of `lib/` (the guard's allow-list, `LOOSE_ALLOWED`, is empty).
 - A re-export left at an old path after a move.
+- `apps/extension/src` importing web code other than `$lib/features/reader/addon` (the entry) and the two
+  stylesheets, or any web file outside `lib/features/reader/addon` importing a file inside it other than the entry.
 - A shipped file in `lib/studycore` or `lib/exercises` importing `lib/features/flashcards`, `routes/study` or
   `routes/flashcards`; the same for the courses feature (`lib/features/courses`, `routes/courses`, #222), whose
   lessons build on the study core only.
@@ -125,7 +133,8 @@ Not allowed:
   folder in none of `LOGIC_FOLDERS`, `FEATURE_FOLDERS` and `STRUCTURE_FOLDERS`), `studyCoreImportFindings` (a
   shipped file of `STUDY_CORE_FOLDERS` importing `FLASHCARDS`) and `unresolvedImportFindings`
   (a `$lib/` or relative import of a shipped file that names no file, so no import is silently left out of the
-  checks). Imports are read with comments stripped (`stripComments`), static, dynamic (a plain or template
+  checks) and `addonEntryFindings` (`ADDON_ENTRY`, `ADDON_STYLES`: the add-on's files, read from
+  `apps/extension/src`, and the web files outside `ADDON_FOLDER` reach it through the entry only). Imports are read with comments stripped (`stripComments`), static, dynamic (a plain or template
   string), side-effect and re-export alike; a `.js` ending names the `.ts` file. It also fails when a folder
   or an allowed loose file it names is gone, or a folder is in two classes.
 - Review: whether a new folder is a feature or a logic layer (the guard only demands that it is classified),

@@ -179,6 +179,14 @@ function common(svelte) {
 	};
 }
 
+/**
+ * The add-on's public entry point (#406, lib/features/reader/addon/index.ts): only re-exports, so it is marked free of
+ * side effects and each script and page takes only the modules behind the names it imports (the content script never
+ * bundles the popup's components).
+ */
+export const ADDON_ENTRY = join(webRoot, 'src', 'lib', 'features', 'reader', 'addon', 'index.ts');
+const treeshake = { moduleSideEffects: (id) => resolve(id) !== ADDON_ENTRY };
+
 /** The names a build writes under its output directory (and nothing else is removed there). */
 const OUTPUTS = /^(chromium|firefox|\.stage|SHA256SUMS|qinqin-addon-(chromium|firefox)-.+\.zip)$/;
 
@@ -214,6 +222,7 @@ export async function build({ out = join(extRoot, 'dist'), version } = {}) {
 			modulePreload: false,
 			rollupOptions: {
 				input: { frame: join(extRoot, 'frame.html'), options: join(extRoot, 'options.html'), popup: join(extRoot, 'popup.html') },
+				treeshake,
 				output: { assetFileNames: 'assets/[hash][extname]', chunkFileNames: 'assets/[hash].js', entryFileNames: 'assets/[name]-[hash].js' }
 			}
 		}
@@ -229,7 +238,7 @@ export async function build({ out = join(extRoot, 'dist'), version } = {}) {
 				target: 'es2022',
 				cssCodeSplit: false,
 				lib: { entry: join(extRoot, 'src', `${name}.ts`), formats: ['iife'], name: 'qinqinAddon', fileName: () => `${name}.js` },
-				rollupOptions: { output: { inlineDynamicImports: true } }
+				rollupOptions: { treeshake, output: { inlineDynamicImports: true } }
 			}
 		});
 	}
