@@ -24,7 +24,7 @@ input::placeholder,textarea::placeholder{color:inherit;opacity:.55}
     <span style="flex-grow: 1; font-size: 17px; font-weight: 800">Friends</span>
   </header>
   <main style="flex-grow: 1; display: flex; flex-direction: column; padding: 0 20px 18px 20px; min-height: 0">
-    <h2 style="margin: 0 0 0 0; padding-bottom: 8px; border-bottom: 1px solid {{c.line}}; font-size: 12px; font-weight: 700; color: {{c.muted}}; text-transform: uppercase; letter-spacing: 0.06em">Shared goal</h2>
+    <a href="SharedGoal.dc.html" style="text-decoration: none"><h2 style="margin: 0 0 0 0; padding-bottom: 8px; border-bottom: 1px solid {{c.line}}; font-size: 12px; font-weight: 700; color: {{c.muted}}; text-transform: uppercase; letter-spacing: 0.06em">Shared goal · change</h2></a>
     <span style="padding-top: 10px; font-size: 15px"><b>30 minutes a day</b> <span style="color: {{c.muted}}">· with Mei and Jonas · day 6</span></span>
     <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; padding-top: 10px">
       <sc-for list="{{week}}" as="d" hint-placeholder-count="7"><span style="height: 26px; border-radius: 13px; background: {{d}}"></span></sc-for>

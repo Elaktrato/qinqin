@@ -50,6 +50,14 @@ input::placeholder,textarea::placeholder{color:inherit;opacity:.55}
         </div>
       </sc-for>
     </sc-if>
+    <sc-if value="{{isDecks}}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; flex-direction: column; gap: 4px; padding: 14px 0; border-bottom: 1px solid {{c.hair}}">
+        <span style="font-size: 12px; color: {{c.muted}}">Shared deck · Elak · for everyone · yesterday</span>
+        <span style="font-size: 16px; font-weight: 700">HSK 3 words</span>
+        <span style="font-size: 13px; color: {{c.muted}}">600 words · 118 own example sentences · <a href="SharedPreview.dc.html" style="color: {{c.accent}}; text-decoration: none; font-weight: 700">Preview</a></span>
+        <span style="display: flex; gap: 18px; margin-top: 6px; font-size: 14px; font-weight: 800"><span style="color: {{c.accent}}">Publish</span><span style="color: {{c.muted}}">Decline</span></span>
+      </div>
+    </sc-if>
     <p style="margin: 10px 0 0 0; font-size: 12px; line-height: 1.5; color: {{c.muted}}">Accepted corrections go into a local layer on top of the dictionary, so updates don’t overwrite them.</p>
   </main>
 </div>
@@ -84,7 +92,7 @@ class Component extends DCLogic {
     const radiosOf = (key, rows) => rows.map(([id, label, sub]) => ({ label, sub: sub ?? '', ...radio(this.state[key] === id), pick: () => this.setState({ [key]: id }) }));
     const rowsOf = (rows) => rows.map(([name, sub, value, href, tone]) => ({ name, sub, value: value ?? '', href: href ?? '#', color: tone === 'muted' ? c.muted : c.text, valueColor: tone === 'accent' ? c.accent : tone === 'bad' ? c.bad : tone === 'good' ? c.good : c.muted }));
     const rulesFor = (pw) => [['12 characters or more', pw.length >= 12], ['A number', /\d/.test(pw)], ['An uppercase letter', /[A-Z]/.test(pw)], ['A lowercase letter', /[a-z]/.test(pw)], ['A special character', /[^A-Za-z0-9]/.test(pw)]].map(([label, ok]) => ({ label, mark: ok ? '✓' : '·', color: ok ? c.good : c.muted }));
-    return { theme, c, tabs: tabsOf(['Reports · 1', 'Corrections · 2'], this.state.tab, 'tab'), isReports: this.state.tab.startsWith('Reports'), isFixes: this.state.tab.startsWith('Corr'),
+    return { theme, c, tabs: tabsOf(['Reports · 1', 'Corrections · 2', 'Decks · 1'], this.state.tab, 'tab'), isReports: this.state.tab.startsWith('Reports'), isFixes: this.state.tab.startsWith('Corr'), isDecks: this.state.tab.startsWith('Decks'),
       reports: [{ what: 'Comment on “Market words”', by: 'Ana', when: '09:15', text: 'This deck is useless, whoever made it is an idiot', reason: 'Rude', author: 'Sam' }],
       fixes: [{ dict: 'CC-CEDICT', by: 'Mei', when: 'yesterday', word: '故乡 gùxiāng', old: 'hometown; native place; homeland', new: 'hometown; native place (often literary, with nostalgia)' }, { dict: 'Wiktionary (Chinese)', by: 'Jonas', when: '3 days ago', word: '斤 jīn', old: 'a unit of weight', new: 'a unit of weight, 500 g in mainland China (600 g in Taiwan)' }] };
   }

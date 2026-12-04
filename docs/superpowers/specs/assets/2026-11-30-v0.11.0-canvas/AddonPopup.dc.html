@@ -23,10 +23,6 @@ input::placeholder,textarea::placeholder{color:inherit;opacity:.55}
       <img src="{{c.logo}}" alt="" width="34" height="34">
       <span style="flex-grow: 1; display: flex; flex-direction: column"><span style="font-size: 16px; font-weight: 800">qinqin</span><span style="font-size: 12px; color: {{c.muted}}">Elak’s qinqin · signed in</span></span>
     </div>
-    <button role="switch" aria-checked="{{on.checked}}" onClick="{{on.toggle}}" style="display: flex; align-items: center; gap: 12px; min-height: 54px; padding: 0; border: none; border-bottom: 1px solid {{c.hair}}; background: transparent; color: {{c.text}}; font: inherit; text-align: left">
-      <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 600">Look up on this site</span><span style="font-size: 12px; color: {{c.muted}}">news.example.cn</span></span>
-      <span style="flex-shrink: 0; width: 44px; height: 26px; border-radius: 13px; background: {{on.track}}; display: flex; align-items: center; padding: 3px; box-sizing: border-box; justify-content: {{on.side}}"><span style="width: 20px; height: 20px; border-radius: 10px; background: {{on.knob}}"></span></span>
-    </button>
     <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 50px; border-bottom: 1px solid {{c.hair}}">
       <span style="font-size: 15px; font-weight: 600">Workspace</span>
       <div role="radiogroup" aria-label="Workspace" style="display: flex; gap: 14px">
@@ -49,7 +45,7 @@ input::placeholder,textarea::placeholder{color:inherit;opacity:.55}
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { on: true, w: '🇨🇳' };
+    this.state = { w: '🇨🇳' };
   }
   renderVals() {
     const theme = this.props.theme ?? 'day';
@@ -75,7 +71,7 @@ class Component extends DCLogic {
     const radiosOf = (key, rows) => rows.map(([id, label, sub]) => ({ label, sub: sub ?? '', ...radio(this.state[key] === id), pick: () => this.setState({ [key]: id }) }));
     const rowsOf = (rows) => rows.map(([name, sub, value, href, tone]) => ({ name, sub, value: value ?? '', href: href ?? '#', color: tone === 'muted' ? c.muted : c.text, valueColor: tone === 'accent' ? c.accent : tone === 'bad' ? c.bad : tone === 'good' ? c.good : c.muted }));
     const rulesFor = (pw) => [['12 characters or more', pw.length >= 12], ['A number', /\d/.test(pw)], ['An uppercase letter', /[A-Z]/.test(pw)], ['A lowercase letter', /[a-z]/.test(pw)], ['A special character', /[^A-Za-z0-9]/.test(pw)]].map(([label, ok]) => ({ label, mark: ok ? '✓' : '·', color: ok ? c.good : c.muted }));
-    return { theme, c, on: sw('on'), ws: tabsOf(['🇨🇳', '🇯🇵'], this.state.w, 'w') };
+    return { theme, c, ws: tabsOf(['🇨🇳', '🇯🇵'], this.state.w, 'w') };
   }
 }
 </script>
