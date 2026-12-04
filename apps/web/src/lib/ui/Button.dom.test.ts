@@ -67,15 +67,24 @@ describe('Button', () => {
 		expect(b.querySelector('svg')!.getAttribute('aria-hidden')).toBe('true');
 	});
 
-	it('paints with tokens: soft accent tint for primary, on-accent for filled, hairline for secondary', () => {
-		expect(rule('.primary')).toMatch(/background: var\(--primary-wash\)/);
-		expect(rule('.primary')).toMatch(/color: var\(--text\)/);
+	it('paints with tokens: a 52px filled primary, a 48px outlined secondary, accent text links (design §5)', () => {
+		expect(rule('.primary')).toMatch(/min-height: var\(--control-primary\)/);
+		expect(rule('.primary')).toMatch(/background: var\(--accent\)/);
+		expect(rule('.primary')).toMatch(/color: var\(--on-accent\)/);
+		expect(rule('.button')).toMatch(/min-height: var\(--control-secondary\)/);
+		expect(rule('.button')).toMatch(/border-radius: var\(--radius-button\)/);
+		expect(rule('.secondary')).toMatch(/border-color: var\(--line\)/);
+		expect(rule('.plain')).toMatch(/color: var\(--reading-accent\)/);
+		expect(rule('.plain')).toMatch(/min-height: var\(--hit\)/);
 		expect(rule('.filled')).toMatch(/background: var\(--accent\)/);
-		expect(rule('.filled')).toMatch(/color: var\(--on-accent\)/);
-		expect(rule('.secondary')).toMatch(/border-color: var\(--hair\)/);
 		expect(rule('.danger')).toMatch(/color: var\(--readable-bad\)/);
 		// Disabled text stays readable: no opacity fade.
 		expect(rule('.button:disabled')).not.toMatch(/opacity/);
 		expect(source).toMatch(/@media \(forced-colors: active\)/);
+	});
+
+	it('wide fills its container', () => {
+		render(Button, { children: text('Show answer'), variant: 'primary', wide: true });
+		expect(screen.getByRole('button', { name: 'Show answer' }).className).toContain('wide');
 	});
 });
