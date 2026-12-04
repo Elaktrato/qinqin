@@ -24,8 +24,14 @@
 	import Tabs from '../Tabs.svelte';
 	import Tooltip from '../Tooltip.svelte';
 	import { LUCIDE_NAMES, type IconName } from '../icons/lucide';
+	import PitchLines from '$lib/speaking/PitchLines.svelte';
 
 	const icons = Object.keys(LUCIDE_NAMES) as IconName[];
+	// Speaking (#213): a model saying a 2nd then a 4th tone, and a take whose 4th tone falls too little, with a gap
+	// where the voice stops between the syllables.
+	const pitchTimes = Array.from({ length: 60 }, (_, i) => i * 0.01);
+	const pitchModel = pitchTimes.map((t) => ({ time: t, st: t < 0.27 ? -3 + (t / 0.27) * 7 : t < 0.33 ? null : 5 - ((t - 0.33) / 0.27) * 9 }));
+	const pitchTake = pitchTimes.map((t) => ({ time: t, st: t < 0.25 ? -2 + (t / 0.25) * 5 : t < 0.34 ? null : 3 - ((t - 0.34) / 0.26) * 3 }));
 	const tabs = [
 		{ id: 'overview', label: 'Overview' },
 		{ id: 'characters', label: 'Characters' },
@@ -151,6 +157,14 @@
 		<h2>Banners</h2>
 		<Banner heading="New course" dismissLabel="Dismiss" ondismiss={() => {}}><p>HSK 3 starts in January.</p></Banner>
 		<Banner tone="important" heading="Maintenance on Sunday"><p>The server is down from 8 to 9 am.</p></Banner>
+	</section>
+
+	<section data-gallery="PitchLines">
+		<h2>Pitch lines</h2>
+		<div class="grid">
+			<PitchLines model={pitchModel} learner={pitchTake} marks={[0.3]} label="Your pitch beside the model's: the second syllable falls less" />
+			<PitchLines learner={pitchTake} label="Your pitch" />
+		</div>
 	</section>
 
 	<section data-gallery="Stat">
