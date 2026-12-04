@@ -1,21 +1,50 @@
-// The base components (#98). APIs: the header comment of each file and
-// docs/contracts/themes/README.md "Design rules and base components".
+// The component library (#98; the v0.11.0 parts of design §9, #355). APIs: the header comment of each file and
+// docs/contracts/themes/README.md "Design rules and base components". Every export has a gallery entry
+// (testing/Gallery.svelte, gallery.gallery.test.ts) in qinqin Day and Night.
+export { default as ActionPair } from './ActionPair.svelte';
 export { default as Banner } from './Banner.svelte';
 export { default as Button } from './Button.svelte';
+export { default as ChatThread } from './ChatThread.svelte';
+export { default as CheckGrid } from './CheckGrid.svelte';
 export { default as Chip } from './Chip.svelte';
+export { default as ConfirmSheet } from './ConfirmSheet.svelte';
 export { default as Dialog } from './Dialog.svelte';
+export { default as Donut } from './Donut.svelte';
 export { default as Drawer } from './Drawer.svelte';
+export { default as Face } from './Face.svelte';
+export { default as FaceStack } from './FaceStack.svelte';
 export { default as Field } from './Field.svelte';
+export { default as GradeRow } from './GradeRow.svelte';
 export { default as Icon } from './Icon.svelte';
 export { default as IconButton } from './IconButton.svelte';
+export { default as IconTile } from './IconTile.svelte';
+export { default as InlineChoice } from './InlineChoice.svelte';
+export { default as MasteryRing } from './MasteryRing.svelte';
 export { default as Menu } from './Menu.svelte';
 export { default as MenuItem } from './MenuItem.svelte';
+export { default as Notice } from './Notice.svelte';
 export { default as Panel } from './Panel.svelte';
+export { default as ProgressLine } from './ProgressLine.svelte';
+export { default as RadioList } from './RadioList.svelte';
+export { default as Row } from './Row.svelte';
+export { default as SearchField } from './SearchField.svelte';
 export { default as Section } from './Section.svelte';
+export { default as SectionHeading } from './SectionHeading.svelte';
 export { default as Select } from './Select.svelte';
 export { default as Sheet } from './Sheet.svelte';
+export { default as Skeleton } from './Skeleton.svelte';
+export { default as SliderRow } from './SliderRow.svelte';
+export { default as StageBar } from './StageBar.svelte';
+export { default as StageKey } from './StageKey.svelte';
+export { default as StageMark } from './StageMark.svelte';
 export { default as Stat } from './Stat.svelte';
+export { default as StateNote } from './StateNote.svelte';
+export { default as Stepper } from './Stepper.svelte';
+export { default as SwitchRow } from './SwitchRow.svelte';
 export { default as Tabs } from './Tabs.svelte';
 export { default as Tag } from './Tag.svelte';
+export { default as TagList } from './TagList.svelte';
 export { default as Tooltip } from './Tooltip.svelte';
+export { default as UndoStrip } from './UndoStrip.svelte';
 export type { IconName } from './icons/lucide';
+export { orderTags, TAG_KINDS, TAG_MAX, type TagItem, type TagKind } from './tags';
