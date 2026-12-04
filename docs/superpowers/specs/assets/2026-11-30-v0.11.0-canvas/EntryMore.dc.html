@@ -30,10 +30,10 @@ input::placeholder,textarea::placeholder{color:inherit;opacity:.55}
       <span style="font-size: 13px; line-height: 1.5; color: {{c.muted}}">古 “old” gives the sound gù; 攵, a hand with a stick, adds “to make”: what has been made old, the past.</span>
     </div>
     <h2 style="margin: 20px 0 0 0; padding-bottom: 8px; border-bottom: 1px solid {{c.line}}; font-size: 12px; font-weight: 700; color: {{c.muted}}; text-transform: uppercase; letter-spacing: 0.06em">Word map</h2>
-    <svg width="100%" height="150" viewBox="0 0 350 150" role="img" aria-label="Word map for 故乡: 家乡, 老家, 故事, 乡下, 回乡" style="margin-top: 6px">
-      <path d="M175 75L70 30M175 75L280 30M175 75L60 120M175 75L290 120M175 75L175 135" stroke="{{c.line}}" stroke-width="1.5"></path>
-      <sc-for list="{{nodes}}" as="n" hint-placeholder-count="6"><text x="{{n.x}}" y="{{n.y}}" text-anchor="middle" font-family="Noto Sans SC, sans-serif" font-size="{{n.size}}" font-weight="{{n.weight}}" fill="{{n.color}}">{{n.t}}</text></sc-for>
-    </svg>
+    <div role="img" aria-label="Word map for 故乡: 家乡, 老家, 故事, 乡下, 回乡" style="position: relative; width: 350px; height: 160px; margin-top: 6px">
+      <svg width="350" height="160" viewBox="0 0 350 160" aria-hidden="true" style="position: absolute; inset: 0"><path d="M175 80L70 28M175 80L280 28M175 80L60 128M175 80L290 128M175 80L175 140" stroke="{{c.line}}" stroke-width="1.5"></path></svg>
+      <sc-for list="{{nodes}}" as="n" hint-placeholder-count="6"><span lang="zh-Hans" style="position: absolute; left: {{n.left}}; top: {{n.top}}; transform: translate(-50%, -50%); padding: 2px 8px; border-radius: 10px; background: {{c.page}}; font-family: 'Noto Sans SC', sans-serif; font-size: {{n.size}}; font-weight: {{n.weight}}; color: {{n.color}}">{{n.t}}</span></sc-for>
+    </div>
     <h2 style="margin: 20px 0 0 0; padding-bottom: 8px; border-bottom: 1px solid {{c.line}}; font-size: 12px; font-weight: 700; color: {{c.muted}}; text-transform: uppercase; letter-spacing: 0.06em">Examples from AI</h2>
     <sc-for list="{{ai}}" as="e" hint-placeholder-count="2">
       <div style="display: flex; flex-direction: column; gap: 3px; padding: 10px 0; border-bottom: 1px solid {{c.hair}}">
@@ -77,7 +77,7 @@ class Component extends DCLogic {
     const radiosOf = (key, rows) => rows.map(([id, label, sub]) => ({ label, sub: sub ?? '', ...radio(this.state[key] === id), pick: () => this.setState({ [key]: id }) }));
     const rowsOf = (rows) => rows.map(([name, sub, value, href, tone]) => ({ name, sub, value: value ?? '', href: href ?? '#', color: tone === 'muted' ? c.muted : c.text, valueColor: tone === 'accent' ? c.accent : tone === 'bad' ? c.bad : tone === 'good' ? c.good : c.muted }));
     const rulesFor = (pw) => [['12 characters or more', pw.length >= 12], ['A number', /\d/.test(pw)], ['An uppercase letter', /[A-Z]/.test(pw)], ['A lowercase letter', /[a-z]/.test(pw)], ['A special character', /[^A-Za-z0-9]/.test(pw)]].map(([label, ok]) => ({ label, mark: ok ? '✓' : '·', color: ok ? c.good : c.muted }));
-    return { theme, c, nodes: [['故乡', 175, 82, 22, 800, c.accent], ['家乡', 70, 24, 16, 600, c.text], ['老家', 280, 24, 16, 600, c.text], ['故事', 60, 138, 16, 600, c.muted], ['乡下', 290, 138, 16, 600, c.muted], ['回乡', 175, 148, 15, 600, c.muted]].map(([t, x, y, size, weight, color]) => ({ t, x: String(x), y: String(y), size: String(size), weight: String(weight), color })), ai: [['离开故乡十年了，他还记得那条小河。', 'Ten years after leaving his hometown, he still remembers that little river.'], ['每到春节，很多人都要回故乡。', 'Every Spring Festival, many people go back to their hometowns.']].map(([zh, en]) => ({ zh, en })) };
+    return { theme, c, nodes: [['故乡', 175, 80, 22, 800, c.accent], ['家乡', 70, 28, 16, 600, c.text], ['老家', 280, 28, 16, 600, c.text], ['故事', 60, 128, 16, 600, c.muted], ['乡下', 290, 128, 16, 600, c.muted], ['回乡', 175, 145, 15, 600, c.muted]].map(([t, x, y, size, weight, color]) => ({ t, left: `${x}px`, top: `${y}px`, size: `${size}px`, weight: String(weight), color })), ai: [['离开故乡十年了，他还记得那条小河。', 'Ten years after leaving his hometown, he still remembers that little river.'], ['每到春节，很多人都要回故乡。', 'Every Spring Festival, many people go back to their hometowns.']].map(([zh, en]) => ({ zh, en })) };
   }
 }
 </script>
