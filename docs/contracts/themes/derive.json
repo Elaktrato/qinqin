@@ -63,7 +63,7 @@
     "accentKey": "mauve",
     "accent": "#cba6f7",
     "onAccent": "#11111b",
-    "hair": "#45475a8c",
+    "hair": "#a6adc829",
     "accentTints": {
      "14": "#cba6f724",
      "32": "#cba6f752",
@@ -72,13 +72,6 @@
     },
     "primaryWash": "#cba6f724",
     "selectedWash": "#cba6f724",
-    "mastery": [
-     "#45475a8c",
-     "#cba6f724",
-     "#cba6f752",
-     "#cba6f794",
-     "#cba6f7ff"
-    ],
     "readingAccent": "#cba6f7",
     "highlightWash": "#f9e2af3d",
     "highlights": {
@@ -119,7 +112,21 @@
      "hard": "#fab387",
      "good": "#a6e3a1",
      "easy": "#89b4fa"
-    }
+    },
+    "stages": {
+     "none": "#a6adc829",
+     "new": "#cba6f724",
+     "learning": "#cba6f752",
+     "young": "#cba6f794",
+     "mature": "#cba6f7ff",
+     "mastered": "#cdd1f4"
+    },
+    "charts": [
+     "#338ced",
+     "#e76624",
+     "#00a888",
+     "#d28e05"
+    ]
    }
   },
   {
@@ -157,7 +164,7 @@
     "accentKey": "mauve",
     "accent": "#8839ef",
     "onAccent": "#ffffff",
-    "hair": "#ccd0da8c",
+    "hair": "#ccd0da69",
     "accentTints": {
      "14": "#8839ef24",
      "32": "#8839ef52",
@@ -166,13 +173,6 @@
     },
     "primaryWash": "#8839ef24",
     "selectedWash": "#8839ef24",
-    "mastery": [
-     "#ccd0da8c",
-     "#8839ef24",
-     "#8839ef52",
-     "#8839ef94",
-     "#8839efff"
-    ],
     "readingAccent": "#8839ef",
     "highlightWash": "#df8e1d3d",
     "highlights": {
@@ -213,7 +213,21 @@
      "hard": "#4c4f69",
      "good": "#4c4f69",
      "easy": "#4c4f69"
-    }
+    },
+    "stages": {
+     "none": "#ccd0da69",
+     "new": "#8839ef24",
+     "learning": "#8839ef52",
+     "young": "#8839ef94",
+     "mature": "#8839efff",
+     "mastered": "#614798"
+    },
+    "charts": [
+     "#0077b3",
+     "#f47230",
+     "#00b894",
+     "#f2a600"
+    ]
    }
   },
   {
@@ -251,7 +265,7 @@
     "accentKey": "mauve",
     "accent": "#8839ef",
     "onAccent": "#ffffff",
-    "hair": "#ccd0da8c",
+    "hair": "#ccd0da69",
     "accentTints": {
      "14": "#8839ef24",
      "32": "#8839ef52",
@@ -260,13 +274,6 @@
     },
     "primaryWash": "#8839ef24",
     "selectedWash": "#8839ef24",
-    "mastery": [
-     "#ccd0da8c",
-     "#8839ef24",
-     "#8839ef52",
-     "#8839ef94",
-     "#8839efff"
-    ],
     "readingAccent": "#8839ef",
     "highlightWash": "#df8e1d3d",
     "highlights": {
@@ -307,7 +314,21 @@
      "hard": "#4c4f69",
      "good": "#4c4f69",
      "easy": "#4c4f69"
-    }
+    },
+    "stages": {
+     "none": "#ccd0da69",
+     "new": "#8839ef24",
+     "learning": "#8839ef52",
+     "young": "#8839ef94",
+     "mature": "#8839efff",
+     "mastered": "#614798"
+    },
+    "charts": [
+     "#0077b3",
+     "#f47230",
+     "#00b894",
+     "#f2a600"
+    ]
    }
   },
   {
@@ -344,7 +365,7 @@
     "accentKey": "mauve",
     "accent": "#cba6f7",
     "onAccent": "#11111b",
-    "hair": "#45475a8c",
+    "hair": "#a6adc829",
     "accentTints": {
      "14": "#cba6f724",
      "32": "#cba6f752",
@@ -353,13 +374,6 @@
     },
     "primaryWash": "#cba6f724",
     "selectedWash": "#cba6f724",
-    "mastery": [
-     "#45475a8c",
-     "#cba6f724",
-     "#cba6f752",
-     "#cba6f794",
-     "#cba6f7ff"
-    ],
     "readingAccent": "#cba6f7",
     "highlightWash": "#f9e2af3d",
     "highlights": {
@@ -400,7 +414,21 @@
      "hard": "#fab387",
      "good": "#a6e3a1",
      "easy": "#89b4fa"
-    }
+    },
+    "stages": {
+     "none": "#a6adc829",
+     "new": "#cba6f724",
+     "learning": "#cba6f752",
+     "young": "#cba6f794",
+     "mature": "#cba6f7ff",
+     "mastered": "#cdd1f4"
+    },
+    "charts": [
+     "#338ced",
+     "#e76624",
+     "#00a888",
+     "#d28e05"
+    ]
    }
   },
   {
@@ -437,7 +465,7 @@
     "accentKey": "mauve",
     "accent": "#cba6f7",
     "onAccent": "#11111b",
-    "hair": "#45475a8c",
+    "hair": "#a6adc829",
     "accentTints": {
      "14": "#cba6f724",
      "32": "#cba6f752",
@@ -446,13 +474,6 @@
     },
     "primaryWash": "#cba6f724",
     "selectedWash": "#cba6f724",
-    "mastery": [
-     "#45475a8c",
-     "#cba6f724",
-     "#cba6f752",
-     "#cba6f794",
-     "#cba6f7ff"
-    ],
     "readingAccent": "#cba6f7",
     "highlightWash": "#f9e2af3d",
     "highlights": {
@@ -493,7 +514,21 @@
      "hard": "#fab387",
      "good": "#a6e3a1",
      "easy": "#89b4fa"
-    }
+    },
+    "stages": {
+     "none": "#a6adc829",
+     "new": "#cba6f724",
+     "learning": "#cba6f752",
+     "young": "#cba6f794",
+     "mature": "#cba6f7ff",
+     "mastered": "#cdd1f4"
+    },
+    "charts": [
+     "#338ced",
+     "#e76624",
+     "#00a888",
+     "#d28e05"
+    ]
    }
   },
   {
@@ -530,7 +565,7 @@
     "accentKey": "sky",
     "accent": "#c6e6f5",
     "onAccent": "#ffffff",
-    "hair": "#ccd0da8c",
+    "hair": "#ccd0da69",
     "accentTints": {
      "14": "#c6e6f524",
      "32": "#c6e6f552",
@@ -539,13 +574,6 @@
     },
     "primaryWash": "#c6e6f524",
     "selectedWash": "#c6e6f524",
-    "mastery": [
-     "#ccd0da8c",
-     "#c6e6f524",
-     "#c6e6f552",
-     "#c6e6f594",
-     "#c6e6f5ff"
-    ],
     "readingAccent": "#4c4f69",
     "highlightWash": "#df8e1d3d",
     "highlights": {
@@ -585,7 +613,21 @@
      "hard": "#4c4f69",
      "good": "#4c4f69",
      "easy": "#1e66f5"
-    }
+    },
+    "stages": {
+     "none": "#ccd0da69",
+     "new": "#c6e6f524",
+     "learning": "#c6e6f552",
+     "young": "#c6e6f594",
+     "mature": "#c6e6f5ff",
+     "mastered": "#77849a"
+    },
+    "charts": [
+     "#0077b3",
+     "#f47230",
+     "#00b894",
+     "#f2a600"
+    ]
    }
   },
   {
@@ -624,7 +666,7 @@
     "accentKey": "teal",
     "accent": "#018580",
     "onAccent": "#ffffff",
-    "hair": "#ccd0da8c",
+    "hair": "#ccd0da69",
     "accentTints": {
      "14": "#01858024",
      "32": "#01858052",
@@ -633,13 +675,6 @@
     },
     "primaryWash": "#01858024",
     "selectedWash": "#01858024",
-    "mastery": [
-     "#ccd0da8c",
-     "#01858024",
-     "#01858052",
-     "#01858094",
-     "#018580ff"
-    ],
     "readingAccent": "#018580",
     "highlightWash": "#df8e1d3d",
     "highlights": {
@@ -681,7 +716,21 @@
      "hard": "#4c4f69",
      "good": "#4c4f69",
      "easy": "#1e66f5"
-    }
+    },
+    "stages": {
+     "none": "#ccd0da69",
+     "new": "#01858024",
+     "learning": "#01858052",
+     "young": "#01858094",
+     "mature": "#018580ff",
+     "mastered": "#326271"
+    },
+    "charts": [
+     "#0077b3",
+     "#f47230",
+     "#00b894",
+     "#f2a600"
+    ]
    }
   },
   {
@@ -720,7 +769,7 @@
     "accentKey": "deep",
     "accent": "#058580",
     "onAccent": "#ffffff",
-    "hair": "#ccd0da8c",
+    "hair": "#ccd0da69",
     "accentTints": {
      "14": "#05858024",
      "32": "#05858052",
@@ -729,13 +778,6 @@
     },
     "primaryWash": "#05858024",
     "selectedWash": "#05858024",
-    "mastery": [
-     "#ccd0da8c",
-     "#05858024",
-     "#05858052",
-     "#05858094",
-     "#058580ff"
-    ],
     "readingAccent": "#4c4f69",
     "highlightWash": "#df8e1d3d",
     "highlights": {
@@ -777,7 +819,21 @@
      "hard": "#4c4f69",
      "good": "#4c4f69",
      "easy": "#1e66f5"
-    }
+    },
+    "stages": {
+     "none": "#ccd0da69",
+     "new": "#05858024",
+     "learning": "#05858052",
+     "young": "#05858094",
+     "mature": "#058580ff",
+     "mastered": "#336271"
+    },
+    "charts": [
+     "#0077b3",
+     "#f47230",
+     "#00b894",
+     "#f2a600"
+    ]
    }
   },
   {
@@ -816,7 +872,7 @@
     "accentKey": "grey",
     "accent": "#959595",
     "onAccent": "#ffffff",
-    "hair": "#ccd0da8c",
+    "hair": "#ccd0da69",
     "accentTints": {
      "14": "#95959524",
      "32": "#95959552",
@@ -825,13 +881,6 @@
     },
     "primaryWash": "#95959524",
     "selectedWash": "#95959524",
-    "mastery": [
-     "#ccd0da8c",
-     "#95959524",
-     "#95959552",
-     "#95959594",
-     "#959595ff"
-    ],
     "readingAccent": "#4c4f69",
     "highlightWash": "#df8e1d3d",
     "highlights": {
@@ -873,7 +922,21 @@
      "hard": "#4c4f69",
      "good": "#4c4f69",
      "easy": "#1e66f5"
-    }
+    },
+    "stages": {
+     "none": "#ccd0da69",
+     "new": "#95959524",
+     "learning": "#95959552",
+     "young": "#95959594",
+     "mature": "#959595ff",
+     "mastered": "#666878"
+    },
+    "charts": [
+     "#0077b3",
+     "#f47230",
+     "#00b894",
+     "#f2a600"
+    ]
    }
   },
   {
@@ -912,7 +975,7 @@
     "accentKey": "deep",
     "accent": "#058580",
     "onAccent": "#ffffff",
-    "hair": "#ccd0da8c",
+    "hair": "#ccd0da69",
     "accentTints": {
      "14": "#05858024",
      "32": "#05858052",
@@ -921,13 +984,6 @@
     },
     "primaryWash": "#05858024",
     "selectedWash": "#05858024",
-    "mastery": [
-     "#ccd0da8c",
-     "#05858024",
-     "#05858052",
-     "#05858094",
-     "#058580ff"
-    ],
     "readingAccent": "#4c4f69",
     "highlightWash": "#df8e1d3d",
     "highlights": {
@@ -969,7 +1025,21 @@
      "hard": "#4c4f69",
      "good": "#4c4f69",
      "easy": "#1e66f5"
-    }
+    },
+    "stages": {
+     "none": "#ccd0da69",
+     "new": "#05858024",
+     "learning": "#05858052",
+     "young": "#05858094",
+     "mature": "#058580ff",
+     "mastered": "#336271"
+    },
+    "charts": [
+     "#0077b3",
+     "#f47230",
+     "#00b894",
+     "#f2a600"
+    ]
    }
   },
   {
@@ -1008,7 +1078,7 @@
     "accentKey": "teal",
     "accent": "#018580",
     "onAccent": "#ffffff",
-    "hair": "#ccd0da8c",
+    "hair": "#ccd0da69",
     "accentTints": {
      "14": "#01858024",
      "32": "#01858052",
@@ -1017,13 +1087,6 @@
     },
     "primaryWash": "#01858024",
     "selectedWash": "#01858024",
-    "mastery": [
-     "#ccd0da8c",
-     "#01858024",
-     "#01858052",
-     "#01858094",
-     "#018580ff"
-    ],
     "readingAccent": "#018580",
     "highlightWash": "#df8e1d3d",
     "highlights": {
@@ -1065,7 +1128,21 @@
      "hard": "#4c4f69",
      "good": "#4c4f69",
      "easy": "#1e66f5"
-    }
+    },
+    "stages": {
+     "none": "#ccd0da69",
+     "new": "#01858024",
+     "learning": "#01858052",
+     "young": "#01858094",
+     "mature": "#018580ff",
+     "mastered": "#326271"
+    },
+    "charts": [
+     "#0077b3",
+     "#f47230",
+     "#00b894",
+     "#f2a600"
+    ]
    }
   },
   {
@@ -1104,7 +1181,7 @@
     "accentKey": "teal",
     "accent": "#018580",
     "onAccent": "#ffffff",
-    "hair": "#ccd0da8c",
+    "hair": "#ccd0da69",
     "accentTints": {
      "14": "#01858024",
      "32": "#01858052",
@@ -1113,13 +1190,6 @@
     },
     "primaryWash": "#01858024",
     "selectedWash": "#01858024",
-    "mastery": [
-     "#ccd0da8c",
-     "#01858024",
-     "#01858052",
-     "#01858094",
-     "#018580ff"
-    ],
     "readingAccent": "#018580",
     "highlightWash": "#df8e1d3d",
     "highlights": {
@@ -1161,7 +1231,21 @@
      "hard": "#4c4f69",
      "good": "#4c4f69",
      "easy": "#1e66f5"
-    }
+    },
+    "stages": {
+     "none": "#ccd0da69",
+     "new": "#01858024",
+     "learning": "#01858052",
+     "young": "#01858094",
+     "mature": "#018580ff",
+     "mastered": "#326271"
+    },
+    "charts": [
+     "#0077b3",
+     "#f47230",
+     "#00b894",
+     "#f2a600"
+    ]
    }
   },
   {
@@ -1200,7 +1284,7 @@
     "accentKey": "teal",
     "accent": "#018580",
     "onAccent": "#ffffff",
-    "hair": "#ccd0da8c",
+    "hair": "#ccd0da69",
     "accentTints": {
      "14": "#01858024",
      "32": "#01858052",
@@ -1209,13 +1293,6 @@
     },
     "primaryWash": "#01858024",
     "selectedWash": "#01858024",
-    "mastery": [
-     "#ccd0da8c",
-     "#01858024",
-     "#01858052",
-     "#01858094",
-     "#018580ff"
-    ],
     "readingAccent": "#018580",
     "highlightWash": "#df8e1d3d",
     "highlights": {
@@ -1257,7 +1334,21 @@
      "hard": "#4c4f69",
      "good": "#4c4f69",
      "easy": "#1e66f5"
-    }
+    },
+    "stages": {
+     "none": "#ccd0da69",
+     "new": "#01858024",
+     "learning": "#01858052",
+     "young": "#01858094",
+     "mature": "#018580ff",
+     "mastered": "#326271"
+    },
+    "charts": [
+     "#0077b3",
+     "#f47230",
+     "#00b894",
+     "#f2a600"
+    ]
    }
   },
   {
@@ -1296,7 +1387,7 @@
     "accentKey": "teal",
     "accent": "#018580",
     "onAccent": "#ffffff",
-    "hair": "#ccd0da8c",
+    "hair": "#ccd0da69",
     "accentTints": {
      "14": "#01858024",
      "32": "#01858052",
@@ -1305,13 +1396,6 @@
     },
     "primaryWash": "#01858024",
     "selectedWash": "#01858024",
-    "mastery": [
-     "#ccd0da8c",
-     "#01858024",
-     "#01858052",
-     "#01858094",
-     "#018580ff"
-    ],
     "readingAccent": "#018580",
     "highlightWash": "#df8e1d3d",
     "highlights": {
@@ -1353,7 +1437,21 @@
      "hard": "#4c4f69",
      "good": "#4c4f69",
      "easy": "#1e66f5"
-    }
+    },
+    "stages": {
+     "none": "#ccd0da69",
+     "new": "#01858024",
+     "learning": "#01858052",
+     "young": "#01858094",
+     "mature": "#018580ff",
+     "mastered": "#326271"
+    },
+    "charts": [
+     "#0077b3",
+     "#f47230",
+     "#00b894",
+     "#f2a600"
+    ]
    }
   },
   {
@@ -1391,7 +1489,7 @@
     "accentKey": "mauve",
     "accent": "#8839ef",
     "onAccent": "#ffffff",
-    "hair": "#ccd0da8c",
+    "hair": "#ccd0da69",
     "accentTints": {
      "14": "#8839ef24",
      "32": "#8839ef52",
@@ -1400,13 +1498,6 @@
     },
     "primaryWash": "#8839ef24",
     "selectedWash": "#8839ef24",
-    "mastery": [
-     "#ccd0da8c",
-     "#8839ef24",
-     "#8839ef52",
-     "#8839ef94",
-     "#8839efff"
-    ],
     "readingAccent": "#8839ef",
     "highlightWash": "#df8e1e3d",
     "highlights": {
@@ -1447,7 +1538,21 @@
      "hard": "#4c4f69",
      "good": "#4c4f69",
      "easy": "#4c4f69"
-    }
+    },
+    "stages": {
+     "none": "#ccd0da69",
+     "new": "#8839ef24",
+     "learning": "#8839ef52",
+     "young": "#8839ef94",
+     "mature": "#8839efff",
+     "mastered": "#614798"
+    },
+    "charts": [
+     "#0077b3",
+     "#f47230",
+     "#00b894",
+     "#f2a600"
+    ]
    }
   },
   {
@@ -1484,7 +1589,7 @@
     "accentKey": "mauve",
     "accent": "#cba6f7",
     "onAccent": "#11111b",
-    "hair": "#45475a8c",
+    "hair": "#a6adc829",
     "accentTints": {
      "14": "#cba6f724",
      "32": "#cba6f752",
@@ -1493,13 +1598,6 @@
     },
     "primaryWash": "#cba6f724",
     "selectedWash": "#cba6f724",
-    "mastery": [
-     "#45475a8c",
-     "#cba6f724",
-     "#cba6f752",
-     "#cba6f794",
-     "#cba6f7ff"
-    ],
     "readingAccent": "#cba6f7",
     "highlightWash": "#f9e2af3d",
     "highlights": {
@@ -1540,7 +1638,21 @@
      "hard": "#fab387",
      "good": "#a6e3a1",
      "easy": "#89b4fa"
-    }
+    },
+    "stages": {
+     "none": "#a6adc829",
+     "new": "#cba6f724",
+     "learning": "#cba6f752",
+     "young": "#cba6f794",
+     "mature": "#cba6f7ff",
+     "mastered": "#cdd1f4"
+    },
+    "charts": [
+     "#338ced",
+     "#e76624",
+     "#00a888",
+     "#d28e05"
+    ]
    }
   },
   {
@@ -1577,7 +1689,7 @@
     "accentKey": "mauve",
     "accent": "#cba6f7",
     "onAccent": "#11111b",
-    "hair": "#45475a8c",
+    "hair": "#a6adc829",
     "accentTints": {
      "14": "#cba6f724",
      "32": "#cba6f752",
@@ -1586,13 +1698,6 @@
     },
     "primaryWash": "#cba6f724",
     "selectedWash": "#cba6f724",
-    "mastery": [
-     "#45475a8c",
-     "#cba6f724",
-     "#cba6f752",
-     "#cba6f794",
-     "#cba6f7ff"
-    ],
     "readingAccent": "#cba6f7",
     "highlightWash": "#f9e2af3d",
     "highlights": {
@@ -1633,7 +1738,21 @@
      "hard": "#fab387",
      "good": "#a6e3a1",
      "easy": "#89b4fa"
-    }
+    },
+    "stages": {
+     "none": "#a6adc829",
+     "new": "#cba6f724",
+     "learning": "#cba6f752",
+     "young": "#cba6f794",
+     "mature": "#cba6f7ff",
+     "mastered": "#cdd1f4"
+    },
+    "charts": [
+     "#338ced",
+     "#e76624",
+     "#00a888",
+     "#d28e05"
+    ]
    }
   },
   {
@@ -1670,7 +1789,7 @@
     "accentKey": "mauve",
     "accent": "#cba6f7",
     "onAccent": "#50647c",
-    "hair": "#45475a8c",
+    "hair": "#a6adc829",
     "accentTints": {
      "14": "#cba6f724",
      "32": "#cba6f752",
@@ -1679,13 +1798,6 @@
     },
     "primaryWash": "#cba6f724",
     "selectedWash": "#cba6f724",
-    "mastery": [
-     "#45475a8c",
-     "#cba6f724",
-     "#cba6f752",
-     "#cba6f794",
-     "#cba6f7ff"
-    ],
     "readingAccent": "#cba6f7",
     "highlightWash": "#f9e2af3d",
     "highlights": {
@@ -1726,7 +1838,21 @@
      "hard": "#fab387",
      "good": "#a6e3a1",
      "easy": "#89b4fa"
-    }
+    },
+    "stages": {
+     "none": "#a6adc829",
+     "new": "#cba6f724",
+     "learning": "#cba6f752",
+     "young": "#cba6f794",
+     "mature": "#cba6f7ff",
+     "mastered": "#cdd1f4"
+    },
+    "charts": [
+     "#338ced",
+     "#e76624",
+     "#00a888",
+     "#d28e05"
+    ]
    }
   },
   {
@@ -1765,7 +1891,7 @@
     "accentKey": "teal",
     "accent": "#018580",
     "onAccent": "#ffffff",
-    "hair": "#ccd0da8c",
+    "hair": "#ccd0da69",
     "accentTints": {
      "14": "#01858024",
      "32": "#01858052",
@@ -1774,13 +1900,6 @@
     },
     "primaryWash": "#01858024",
     "selectedWash": "#01858024",
-    "mastery": [
-     "#ccd0da8c",
-     "#01858024",
-     "#01858052",
-     "#01858094",
-     "#018580ff"
-    ],
     "readingAccent": "#018580",
     "highlightWash": "#df8e1d3d",
     "highlights": {
@@ -1822,7 +1941,21 @@
      "hard": "#018580",
      "good": "#4c4f69",
      "easy": "#1e66f5"
-    }
+    },
+    "stages": {
+     "none": "#ccd0da69",
+     "new": "#01858024",
+     "learning": "#01858052",
+     "young": "#01858094",
+     "mature": "#018580ff",
+     "mastered": "#326271"
+    },
+    "charts": [
+     "#0077b3",
+     "#f47230",
+     "#00b894",
+     "#f2a600"
+    ]
    }
   },
   {
@@ -1861,7 +1994,7 @@
     "accentKey": "teal",
     "accent": "#018580",
     "onAccent": "#ffffff",
-    "hair": "#ccd0da8c",
+    "hair": "#ccd0da69",
     "accentTints": {
      "14": "#01858024",
      "32": "#01858052",
@@ -1870,13 +2003,6 @@
     },
     "primaryWash": "#01858024",
     "selectedWash": "#01858024",
-    "mastery": [
-     "#ccd0da8c",
-     "#01858024",
-     "#01858052",
-     "#01858094",
-     "#018580ff"
-    ],
     "readingAccent": "#018580",
     "highlightWash": "#df8e1d3d",
     "highlights": {
@@ -1918,7 +2044,21 @@
      "hard": "#4c4f69",
      "good": "#4c4f69",
      "easy": "#1e66f5"
-    }
+    },
+    "stages": {
+     "none": "#ccd0da69",
+     "new": "#01858024",
+     "learning": "#01858052",
+     "young": "#01858094",
+     "mature": "#018580ff",
+     "mastered": "#326271"
+    },
+    "charts": [
+     "#0077b3",
+     "#f47230",
+     "#00b894",
+     "#f2a600"
+    ]
    }
   },
   {
@@ -1960,7 +2100,7 @@
     "accentKey": "orange",
     "accent": "#fe8019",
     "onAccent": "#1d2021",
-    "hair": "#5049458c",
+    "hair": "#a8998429",
     "accentTints": {
      "14": "#fe801924",
      "32": "#fe801952",
@@ -1969,13 +2109,6 @@
     },
     "primaryWash": "#fe801924",
     "selectedWash": "#fe801924",
-    "mastery": [
-     "#5049458c",
-     "#fe801924",
-     "#fe801952",
-     "#fe801994",
-     "#fe8019ff"
-    ],
     "readingAccent": "#fe8019",
     "readableBad": "#ebdbb2",
     "readableMuted": "#a89984",
@@ -2021,6 +2154,435 @@
      "hard": "#fe8019",
      "good": "#b8bb26",
      "easy": "#83a598"
+    },
+    "stages": {
+     "none": "#a8998429",
+     "new": "#fe801924",
+     "learning": "#fe801952",
+     "young": "#fe801994",
+     "mature": "#fe8019ff",
+     "mastered": "#edd2a3"
+    },
+    "charts": [
+     "#338ced",
+     "#e76624",
+     "#00a888",
+     "#d28e05"
+    ]
+   }
+  },
+  {
+   "name": "qinqin Day (house theme, v0.11.0 values)",
+   "note": "light: hair = alpha(line, 41) gives the canvas #e8f3f8 on white; Mastered = mix(accent, text, 65) = #153760; the light chart series",
+   "theme": {
+    "id": "qinqin-day",
+    "name": "qinqin Day",
+    "family": "qinqin",
+    "scheme": "light",
+    "colors": {
+     "chrome": "#ffffff",
+     "panel": "#ffffff",
+     "raised": "#eef9fd",
+     "line": "#c6e2ee",
+     "text": "#201533",
+     "muted": "#4b4d73",
+     "good": "#0b8457",
+     "warn": "#946500",
+     "bad": "#d2294f",
+     "gradeAgain": "#c8556a",
+     "gradeHard": "#b5762a",
+     "gradeGood": "#2e8b6f",
+     "gradeEasy": "#2a7ab8"
+    },
+    "accents": {
+     "azure": "#0077b3",
+     "blue": "#1e579c",
+     "navy": "#203562",
+     "teal": "#00808a",
+     "violet": "#6b3fd6",
+     "pink": "#c4237a"
+    },
+    "defaultAccent": "azure"
+   },
+   "accent": "azure",
+   "expect": {
+    "accentKey": "azure",
+    "accent": "#0077b3",
+    "onAccent": "#ffffff",
+    "hair": "#c6e2ee69",
+    "accentTints": {
+     "14": "#0077b324",
+     "32": "#0077b352",
+     "58": "#0077b394",
+     "100": "#0077b3ff"
+    },
+    "primaryWash": "#0077b324",
+    "selectedWash": "#0077b324",
+    "stages": {
+     "none": "#c6e2ee69",
+     "new": "#0077b324",
+     "learning": "#0077b352",
+     "young": "#0077b394",
+     "mature": "#0077b3ff",
+     "mastered": "#153760"
+    },
+    "charts": [
+     "#0077b3",
+     "#f47230",
+     "#00b894",
+     "#f2a600"
+    ],
+    "readingAccent": "#0077b3",
+    "highlightWash": "#9465003d",
+    "highlights": {
+     "yellow": "#946500",
+     "green": "#009425",
+     "blue": "#002594",
+     "pink": "#94004a"
+    },
+    "wordMarks": {
+     "new": {
+      "color": "#0077b3",
+      "style": "solid"
+     },
+     "learning": {
+      "color": "#946500",
+      "style": "dotted"
+     }
+    },
+    "correctionMarks": {
+     "mistake": {
+      "color": "#c8556a",
+      "style": "wavy"
+     },
+     "suggestion": {
+      "color": "#2a7ab8",
+      "style": "dotted"
+     }
+    },
+    "readableBad": "#d2294f",
+    "readableMuted": "#4b4d73",
+    "focusRing": "#0077b3",
+    "accentChoices": [
+     "azure",
+     "blue",
+     "navy",
+     "teal",
+     "violet",
+     "pink"
+    ],
+    "readableGrades": {
+     "again": "#201533",
+     "hard": "#201533",
+     "good": "#201533",
+     "easy": "#2a7ab8"
+    }
+   }
+  },
+  {
+   "name": "qinqin Night (house theme, v0.11.0 values)",
+   "note": "dark: hair = alpha(muted, 16) is the canvas rgba(174,187,219,0.16); Mastered = mix(accent, text, 90) = #e7fdfe; the dark chart series",
+   "theme": {
+    "id": "qinqin-night",
+    "name": "qinqin Night",
+    "family": "qinqin",
+    "scheme": "dark",
+    "colors": {
+     "chrome": "#201533",
+     "panel": "#201533",
+     "raised": "#252446",
+     "line": "#1e579c",
+     "text": "#ffffff",
+     "muted": "#aebbdb",
+     "good": "#5fe39a",
+     "warn": "#ffc857",
+     "bad": "#ff6b8b",
+     "gradeAgain": "#f08aa0",
+     "gradeHard": "#f0b878",
+     "gradeGood": "#7fd8b0",
+     "gradeEasy": "#7ab8ff"
+    },
+    "accents": {
+     "cyan": "#0ce6f2",
+     "azure": "#0098db",
+     "sky": "#7ab8ff",
+     "violet": "#b69cff",
+     "pink": "#ff7ab8",
+     "gold": "#ffd166"
+    },
+    "defaultAccent": "cyan"
+   },
+   "expect": {
+    "accentKey": "cyan",
+    "accent": "#0ce6f2",
+    "onAccent": "#201533",
+    "hair": "#aebbdb29",
+    "accentTints": {
+     "14": "#0ce6f224",
+     "32": "#0ce6f252",
+     "58": "#0ce6f294",
+     "100": "#0ce6f2ff"
+    },
+    "primaryWash": "#0ce6f224",
+    "selectedWash": "#0ce6f224",
+    "stages": {
+     "none": "#aebbdb29",
+     "new": "#0ce6f224",
+     "learning": "#0ce6f252",
+     "young": "#0ce6f294",
+     "mature": "#0ce6f2ff",
+     "mastered": "#e7fdfe"
+    },
+    "charts": [
+     "#338ced",
+     "#e76624",
+     "#00a888",
+     "#d28e05"
+    ],
+    "readingAccent": "#0ce6f2",
+    "highlightWash": "#ffc8573d",
+    "highlights": {
+     "yellow": "#ffc857",
+     "green": "#57ff81",
+     "blue": "#5781ff",
+     "pink": "#ff57ab"
+    },
+    "wordMarks": {
+     "new": {
+      "color": "#0ce6f2",
+      "style": "solid"
+     },
+     "learning": {
+      "color": "#ffc857",
+      "style": "dotted"
+     }
+    },
+    "correctionMarks": {
+     "mistake": {
+      "color": "#f08aa0",
+      "style": "wavy"
+     },
+     "suggestion": {
+      "color": "#7ab8ff",
+      "style": "dotted"
+     }
+    },
+    "readableBad": "#ff6b8b",
+    "readableMuted": "#aebbdb",
+    "focusRing": "#0ce6f2",
+    "accentChoices": [
+     "cyan",
+     "azure",
+     "sky",
+     "violet",
+     "pink",
+     "gold"
+    ],
+    "readableGrades": {
+     "again": "#f08aa0",
+     "hard": "#f0b878",
+     "good": "#7fd8b0",
+     "easy": "#7ab8ff"
+    }
+   }
+  },
+  {
+   "name": "high contrast dark keeps strong hairlines",
+   "note": "line #ffffff is 21:1 on panel (>= 7): hair = alpha(line, 55)",
+   "theme": {
+    "id": "qinqin-contrast-dark",
+    "name": "qinqin High contrast dark",
+    "family": "qinqin",
+    "scheme": "dark",
+    "colors": {
+     "chrome": "#0a0a0a",
+     "panel": "#000000",
+     "raised": "#1f1f1f",
+     "line": "#ffffff",
+     "text": "#ffffff",
+     "muted": "#d9d9d9",
+     "good": "#7dffa8",
+     "warn": "#ffd84d",
+     "bad": "#ff9e9e",
+     "gradeAgain": "#ff9e9e",
+     "gradeHard": "#ffb86b",
+     "gradeGood": "#7dffa8",
+     "gradeEasy": "#8cc8ff"
+    },
+    "accents": {
+     "yellow": "#ffd84d",
+     "cyan": "#5ff1ff",
+     "sky": "#8cc8ff",
+     "pink": "#ff9ed2"
+    },
+    "defaultAccent": "yellow"
+   },
+   "accent": "yellow",
+   "expect": {
+    "accentKey": "yellow",
+    "accent": "#ffd84d",
+    "onAccent": "#0a0a0a",
+    "hair": "#ffffff8c",
+    "accentTints": {
+     "14": "#ffd84d24",
+     "32": "#ffd84d52",
+     "58": "#ffd84d94",
+     "100": "#ffd84dff"
+    },
+    "primaryWash": "#ffd84d24",
+    "selectedWash": "#ffd84d24",
+    "stages": {
+     "none": "#ffffff8c",
+     "new": "#ffd84d24",
+     "learning": "#ffd84d52",
+     "young": "#ffd84d94",
+     "mature": "#ffd84dff",
+     "mastered": "#fffbed"
+    },
+    "charts": [
+     "#338ced",
+     "#e76624",
+     "#00a888",
+     "#d28e05"
+    ],
+    "readingAccent": "#ffd84d",
+    "highlightWash": "#ffd84d3d",
+    "highlights": {
+     "yellow": "#ffd84d",
+     "green": "#4dff7a",
+     "blue": "#4d7aff",
+     "pink": "#ff4da6"
+    },
+    "wordMarks": {
+     "new": {
+      "color": "#ffd84d",
+      "style": "solid"
+     },
+     "learning": {
+      "color": "#ffd84d",
+      "style": "dotted"
+     }
+    },
+    "correctionMarks": {
+     "mistake": {
+      "color": "#ff9e9e",
+      "style": "wavy"
+     },
+     "suggestion": {
+      "color": "#8cc8ff",
+      "style": "dotted"
+     }
+    },
+    "readableBad": "#ff9e9e",
+    "readableMuted": "#d9d9d9",
+    "focusRing": "#ffd84d",
+    "accentChoices": [
+     "yellow",
+     "cyan",
+     "sky",
+     "pink"
+    ],
+    "readableGrades": {
+     "again": "#ff9e9e",
+     "hard": "#ffb86b",
+     "good": "#7dffa8",
+     "easy": "#8cc8ff"
+    }
+   }
+  },
+  {
+   "name": "Mastered below 3:1 falls back to text",
+   "note": "mix(#bbbbbb, #999999, 65) = #a5a5a5 is 2.4:1 on white, so Mastered is text",
+   "theme": {
+    "id": "faint",
+    "name": "Faint",
+    "scheme": "light",
+    "colors": {
+     "chrome": "#f4f4f4",
+     "panel": "#ffffff",
+     "raised": "#eeeeee",
+     "line": "#dddddd",
+     "text": "#999999",
+     "muted": "#aaaaaa",
+     "good": "#999999",
+     "warn": "#999999",
+     "bad": "#999999",
+     "gradeAgain": "#999999",
+     "gradeHard": "#999999",
+     "gradeGood": "#999999",
+     "gradeEasy": "#999999"
+    },
+    "accents": {
+     "grey": "#bbbbbb"
+    },
+    "defaultAccent": "grey"
+   },
+   "expect": {
+    "accentKey": "grey",
+    "accent": "#bbbbbb",
+    "onAccent": "#ffffff",
+    "hair": "#dddddd69",
+    "accentTints": {
+     "14": "#bbbbbb24",
+     "32": "#bbbbbb52",
+     "58": "#bbbbbb94",
+     "100": "#bbbbbbff"
+    },
+    "primaryWash": "#bbbbbb24",
+    "selectedWash": "#bbbbbb24",
+    "stages": {
+     "none": "#dddddd69",
+     "new": "#bbbbbb24",
+     "learning": "#bbbbbb52",
+     "young": "#bbbbbb94",
+     "mature": "#bbbbbbff",
+     "mastered": "#999999"
+    },
+    "charts": [
+     "#0077b3",
+     "#f47230",
+     "#00b894",
+     "#f2a600"
+    ],
+    "readingAccent": "#999999",
+    "highlightWash": "#9999993d",
+    "highlights": {
+     "yellow": "#999999",
+     "green": "#999999",
+     "blue": "#999999",
+     "pink": "#999999"
+    },
+    "wordMarks": {
+     "new": {
+      "color": "#bbbbbb",
+      "style": "solid"
+     },
+     "learning": {
+      "color": "#999999",
+      "style": "dotted"
+     }
+    },
+    "correctionMarks": {
+     "mistake": {
+      "color": "#999999",
+      "style": "wavy"
+     },
+     "suggestion": {
+      "color": "#999999",
+      "style": "dotted"
+     }
+    },
+    "readableBad": "#999999",
+    "readableMuted": "#999999",
+    "focusRing": "#999999",
+    "accentChoices": [
+     "grey"
+    ],
+    "readableGrades": {
+     "again": "#999999",
+     "hard": "#999999",
+     "good": "#999999",
+     "easy": "#999999"
     }
    }
   }

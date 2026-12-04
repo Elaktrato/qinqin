@@ -22,7 +22,7 @@
 	   --line, --text, --muted, --good, --warn, --bad, --grade-*, --accent,
 	   --on-accent, --hair, --reading-accent, --readable-bad, --readable-muted,
 	   --accent-14/32/58/100, the
-	   washes, --mastery-0..4) and the person's --radius and --space are set
+	   washes, --stage-none..mastered, --chart-1..4) and the person's --radius and --space are set
 	   on :root by lib/theme/apply.ts (app.html paints this device's last
 	   ones before the app loads; the compiled-in qinqin Day/Night
 	   otherwise). docs/contracts/themes/README.md lists them. */

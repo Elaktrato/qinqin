@@ -35,6 +35,15 @@ export interface Mark {
 	style: 'solid' | 'dotted' | 'wavy';
 }
 
+export interface StageColors {
+	none: string;
+	new: string;
+	learning: string;
+	young: string;
+	mature: string;
+	mastered: string;
+}
+
 export interface Derived {
 	accentKey: string;
 	accent: string;
@@ -43,7 +52,10 @@ export interface Derived {
 	accentTints: Record<'14' | '32' | '58' | '100', string>;
 	primaryWash: string;
 	selectedWash: string;
-	mastery: string[];
+	/** The study stages' colours (docs/contracts/stages/): none is an outline (hair), new..mature the accent tints, mastered the accent mixed toward text. */
+	stages: StageColors;
+	/** The four chart series (design §6), fixed per scheme. */
+	charts: string[];
 	readingAccent: string;
 	/** Error text: `bad` when it is at least 4.5:1 on panel, else `text`. */
 	readableBad: string;
