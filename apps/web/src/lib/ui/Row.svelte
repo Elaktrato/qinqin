@@ -6,7 +6,9 @@
 	//   action row  `onclick`: a button whose label is bolder (700), no chevron ("Sign out everywhere")
 	//   info row    neither: plain text with its value ("Dictionary · Installed packs")
 	//
-	// API: <Row label sub? value? tone? href? onclick? chevron? danger? disabled? lead? trail? lang? />
+	// API: <Row label sub? value? tone? href? onclick? current? chevron? danger? disabled? lead? trail? lang? />
+	//   onclick   on a link row, runs as it is followed too (a sheet closing itself)
+	//   current   a link row to the page being shown: aria-current="page", the label in the accent
 	//   tone      the value's colour: 'muted' (default) | 'accent' | 'good' | 'bad' (text says it too: never colour alone)
 	//   chevron   force the chevron on or off (default: on for a link row)
 	//   danger    an action row in red text (a destructive action that opens a confirm sheet)
@@ -23,6 +25,7 @@
 		tone = 'muted',
 		href,
 		onclick,
+		current = false,
 		chevron,
 		danger = false,
 		disabled = false,
@@ -36,6 +39,7 @@
 		tone?: 'muted' | 'accent' | 'good' | 'bad';
 		href?: string;
 		onclick?: (e: MouseEvent) => void;
+		current?: boolean;
 		chevron?: boolean;
 		danger?: boolean;
 		disabled?: boolean;
@@ -60,7 +64,9 @@
 {/snippet}
 
 {#if kind === 'link'}
-	<a class="row link" {href} aria-disabled={disabled ? 'true' : undefined}>{@render inner()}</a>
+	<a class="row link" {href} {onclick} aria-current={current ? 'page' : undefined} aria-disabled={disabled ? 'true' : undefined}
+		>{@render inner()}</a
+	>
 {:else if kind === 'action'}
 	<button type="button" class="row action" class:danger {disabled} {onclick}>{@render inner()}</button>
 {:else}
@@ -109,6 +115,9 @@
 		font-size: 0.9375rem;
 		font-weight: var(--weight-strong);
 		line-height: var(--line-tight);
+	}
+	.link[aria-current='page'] .label {
+		color: var(--reading-accent);
 	}
 	.info .label {
 		font-weight: var(--weight-regular);
@@ -170,6 +179,9 @@
 		.link:focus-visible,
 		.action:focus-visible {
 			outline-color: Highlight;
+		}
+		.link[aria-current='page'] .label {
+			color: Highlight;
 		}
 	}
 </style>

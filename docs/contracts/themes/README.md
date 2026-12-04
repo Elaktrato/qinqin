@@ -246,7 +246,7 @@ frame's (#356); ripples, lotus and koi the water's (#357).
 | `ActionPair` | `quiet?`, `danger?` (`{label, onclick?, href?, disabled?}`) | the destructive text pair at the bottom of a view |
 | `SectionHeading` | `text`, `level?`, `id?`, `focusable?`, `actions?` | the upper-case section heading with its `--line` rule |
 | `Section` | `title?`, `level?`, `actions?`, `headingId?`, `focusable?` | an unboxed group headed by `SectionHeading`; untitled ones a hairline apart |
-| `Row` | `label`, `sub?`, `value?`, `tone?`, `href?` (link row), `onclick?` (action row), `chevron?`, `danger?`, `disabled?`, `lead?`, `trail?`, `lang?` | link, action and info rows; `--row-min`, a `--hair` line under each |
+| `Row` | `label`, `sub?`, `value?`, `tone?`, `href?` (link row), `onclick?` (action row; on a link row it runs as it is followed), `current?` (a link row to the page shown: `aria-current="page"`, the label in the accent), `chevron?`, `danger?`, `disabled?`, `lead?`, `trail?`, `lang?` | link, action and info rows; `--row-min`, a `--hair` line under each |
 | `SwitchRow` | `label`, `sub?`, `bind:checked`, `disabled?`, `onchange?` | the whole row is one `switch`; 44×26 track |
 | `RadioList` | `label`, `bind:value`, `options` (`{value, label, sub?, disabled?}`), `onchange?` | a radiogroup of rows, roving focus, arrow keys |
 | `CheckGrid` | `label`, `bind:values`, `options`, `columns?`, `onchange?` | native checkboxes in a fieldset, two columns |

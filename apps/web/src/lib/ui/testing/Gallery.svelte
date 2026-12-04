@@ -189,6 +189,7 @@
 				{#snippet lead()}<Face name="Mei" />{/snippet}
 			</Row>
 			<Row label="Disabled link" href="#off" disabled />
+			<Row label="Grammar (the page you are on)" href="#grammar" current />
 		</div>
 	</section>
 
