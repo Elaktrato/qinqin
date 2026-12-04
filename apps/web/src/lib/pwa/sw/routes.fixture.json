@@ -1380,6 +1380,10 @@
 		"access": "public"
 	},
 	{
+		"pattern": "POST /api/auth/session/cookie",
+		"access": "session"
+	},
+	{
 		"pattern": "POST /api/challenges/{id}/seen",
 		"access": "user"
 	},
