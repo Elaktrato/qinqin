@@ -594,6 +594,10 @@
 			"class": "read"
 		},
 		{
+			"pattern": "GET /api/entries/{id}/pitch",
+			"class": "read"
+		},
+		{
 			"pattern": "GET /api/entries/{id}/shared-notes",
 			"class": "read"
 		},
@@ -859,6 +863,10 @@
 		},
 		{
 			"pattern": "GET /api/packages/{id}/{revision}",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/pitch-packs",
 			"class": "read"
 		},
 		{
@@ -1500,6 +1508,14 @@
 		{
 			"pattern": "POST /api/images/reports",
 			"class": "write"
+		},
+		{
+			"pattern": "POST /api/import/anki",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/import/anki/preview",
+			"class": "read"
 		},
 		{
 			"pattern": "POST /api/journal/conversations",

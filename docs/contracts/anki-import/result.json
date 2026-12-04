@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "rule": "anki-import/result",
+  "note": "Example answers of POST /api/import/anki. The Go test checks that a real answer has exactly these members; the web decodes each example strictly.",
+  "examples": [
+    {
+      "name": "a first import",
+      "answer": { "decksCreated": 2, "cardsCreated": 4, "cardsJoined": 0, "cardsAlready": 0, "cardsUnreadable": 0, "reviewsAdded": 3, "reviewsKnown": 0, "unmatched": 1, "otherCards": 1, "withoutHistory": 0, "media": 2 }
+    },
+    {
+      "name": "the same file again",
+      "answer": { "decksCreated": 0, "cardsCreated": 0, "cardsJoined": 0, "cardsAlready": 4, "cardsUnreadable": 0, "reviewsAdded": 0, "reviewsKnown": 3, "unmatched": 1, "otherCards": 1, "withoutHistory": 0, "media": 2 }
+    }
+  ],
+  "invalid": [
+    { "name": "a missing member", "answer": { "decksCreated": 0, "cardsCreated": 1 } },
+    { "name": "a negative count", "answer": { "decksCreated": -1, "cardsCreated": 0, "cardsJoined": 0, "cardsAlready": 0, "cardsUnreadable": 0, "reviewsAdded": 0, "reviewsKnown": 0, "unmatched": 0, "otherCards": 0, "withoutHistory": 0, "media": 0 } }
+  ]
+}

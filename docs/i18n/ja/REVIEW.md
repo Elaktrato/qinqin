@@ -977,6 +977,13 @@ above 定着. Applied R2's 習熟 for `study.stage.mastered` and `stats.wordStat
 follows). Not taken here: both noted that the summary joins its fragments with ", " (`wordStateSummary`, an older
 code path); left for the area issue that rebuilds the word-state bar (#363).
 
+## Pitch accent (2026-12-04, #182)
+
+Four new keys (`packs.type.pitch`, `packs.uninstall.pitch`, `sources.error.pitch`, `sources.pitch.title`), read by two
+native-Japanese teacher agents (R1, R2, `claude -p --effort high`, no tools) with the analogous 字源 strings. Both: all
+four OK; アクセント alone is what accent dictionaries (NHK, OJAD) use. Both noted that 高低アクセント would be needed in
+all four keys together if a screen also shows the accent colour (アクセントカラー); recorded in the glossary.
+
 ## Component library: states, confirm sheet, stage names (2026-12-04, #355)
 
 Seventeen new keys (`common.state.*`, `common.confirm.*`, `common.stage.*`, `common.mastery.label`,

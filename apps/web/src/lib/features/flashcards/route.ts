@@ -9,7 +9,8 @@ export type FlashcardsRoute =
 	| { view: 'system-level'; packId: string; level: string }
 	| { view: 'system-frequency'; packId: string; size: 500 | 1000 | 2000 }
 	| { view: 'shared' }
-	| { view: 'shared-deck'; id: number };
+	| { view: 'shared-deck'; id: number }
+	| { view: 'anki' };
 
 const STARTER_SIZES: Record<string, 500 | 1000 | 2000> = { '500': 500, '1000': 1000, '2000': 2000 };
 
@@ -28,6 +29,7 @@ export function parseFlashcardsRoute(rest: string): FlashcardsRoute {
 	}
 	if (parts.length === 1 && parts[0] === 'cards') return { view: 'cards' };
 	if (parts.length === 1 && parts[0] === 'shared') return { view: 'shared' };
+	if (parts.length === 1 && parts[0] === 'anki') return { view: 'anki' };
 	if (parts.length === 2 && parts[0] === 'shared' && /^[1-9][0-9]{0,15}$/.test(parts[1])) {
 		return { view: 'shared-deck', id: Number(parts[1]) };
 	}
@@ -78,6 +80,8 @@ export function flashcardsHref(route: FlashcardsRoute): string {
 			return '/flashcards/shared';
 		case 'shared-deck':
 			return `/flashcards/shared/${route.id}`;
+		case 'anki':
+			return '/flashcards/anki';
 	}
 }
 
@@ -89,7 +93,8 @@ const VIEW_TITLES: Record<FlashcardsRoute['view'], MessageKey> = {
 	'system-level': 'flashcards.title.levelDeck',
 	'system-frequency': 'flashcards.title.starterDeck',
 	shared: 'flashcards.title.shared',
-	'shared-deck': 'flashcards.title.sharedDeck'
+	'shared-deck': 'flashcards.title.sharedDeck',
+	anki: 'flashcards.title.anki'
 };
 
 /** flashcardsTitle is the document title of a flashcards view, most specific first (pageTitle adds the app name). */

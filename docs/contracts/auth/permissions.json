@@ -936,6 +936,12 @@
 			"owner": "server"
 		},
 		{
+			"pattern": "GET /api/entries/{id}/pitch",
+			"access": "user",
+			"token": null,
+			"owner": "server"
+		},
+		{
 			"pattern": "GET /api/entries/{id}/shared-notes",
 			"access": "user",
 			"token": null,
@@ -1386,6 +1392,12 @@
 				"scope": "read",
 				"workspace": "any"
 			},
+			"owner": "server"
+		},
+		{
+			"pattern": "GET /api/pitch-packs",
+			"access": "public",
+			"token": null,
 			"owner": "server"
 		},
 		{
@@ -2420,6 +2432,18 @@
 			"access": "user",
 			"token": null,
 			"owner": "self"
+		},
+		{
+			"pattern": "POST /api/import/anki",
+			"access": "user",
+			"token": null,
+			"owner": "workspace"
+		},
+		{
+			"pattern": "POST /api/import/anki/preview",
+			"access": "user",
+			"token": null,
+			"owner": "workspace"
 		},
 		{
 			"pattern": "POST /api/journal/conversations",

@@ -259,6 +259,23 @@
     }
    ],
    "indexes": []
+  },
+  {
+   "type": "pitch",
+   "tables": [
+    {
+     "name": "pitch",
+     "sql": "CREATE TABLE pitch (term TEXT NOT NULL, reading TEXT NOT NULL, key TEXT NOT NULL, accents TEXT NOT NULL)",
+     "order": [
+      "key",
+      "term",
+      "reading"
+     ]
+    }
+   ],
+   "indexes": [
+    "CREATE INDEX pitch_key ON pitch (key)"
+   ]
   }
  ]
 }

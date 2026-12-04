@@ -382,6 +382,7 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font names stay as they are.
 | English | German | Note |
 |---|---|---|
 | character origin (glyph origin) | die Zeichenherkunft | collective; no plural „Herkünfte“ |
+| pitch accent (Japanese) | der Tonhöhenakzent, die Tonhöhenakzente | the linguists' term; a section heading in the singular (#182) |
 | the six categories (六書) | Piktogramm / Ideogramm / Zusammengesetztes Ideogramm / Laut-Bedeutungs-Zeichen / Lehnzeichen / Abgeleitetes Zeichen | 象形 / 指事 / 會意 / 形聲 / 假借 / 轉注; a kind of character, never „… Zusammensetzung“ |
 | simplified form / other origin | Vereinfachte Form / Sonstige Herkunft | |
 | component roles (meaning, sound, part) | Bedeutung / Laut / Teil | short labels after the component; the list is „Bestandteile“ |

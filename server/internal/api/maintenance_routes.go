@@ -199,6 +199,8 @@ var maintenanceClasses = map[string]maintClass{
 	"GET /api/account/export/{ticket}":                             mRead,
 	"POST /api/export/cards":                                       mWrite,
 	"GET /api/export/cards/{ticket}":                               mRead,
+	"POST /api/import/anki/preview":                                mRead,
+	"POST /api/import/anki":                                        mWrite,
 	"POST /api/account/restore":                                    mWrite,
 	"POST /api/account/restore/safety-export":                      mWrite,
 	"GET /api/account/restore/safety-export/{ticket}":              mRead,
@@ -210,6 +212,7 @@ var maintenanceClasses = map[string]maintClass{
 	"GET /api/entries/{id}/compounds":                              mRead,
 	"GET /api/entries/{id}/homophones":                             mRead,
 	"GET /api/entries/{id}/origin":                                 mRead,
+	"GET /api/entries/{id}/pitch":                                  mRead,
 	"POST /api/entries/bases":                                      mRead, // looks up the bases of the words sent
 	"POST /api/drills/conjugation/words":                           mRead, // looks up words for the drill
 	"POST /api/drills/measure-words/words":                         mRead, // looks up words for the drill
@@ -262,6 +265,7 @@ var maintenanceClasses = map[string]maintClass{
 	"GET /api/component-packs":                            mRead,
 	"GET /api/lemma-packs":                                mRead,
 	"GET /api/origin-packs":                               mRead,
+	"GET /api/pitch-packs":                                mRead,
 	"GET /api/frequency-packs/{id}/top":                   mRead,
 	"GET /api/grammar":                                    mRead,
 	"GET /api/grammar/{pack}/{lesson}":                    mRead,

@@ -1,0 +1,134 @@
+{
+  "version": 1,
+  "rule": "anki-import/reviews",
+  "note": "One Anki card's revlog rows (any order) and what the import makes of them: the review events (in id order) and the card's reset mark. now is the import's time. at is the review's instant (the revlog id, milliseconds); the stored event ts is its whole second.",
+  "earliest": "2006-01-01T00:00:00Z",
+  "maxDurationMs": 3600000,
+  "cases": [
+    {
+      "name": "learn, review, lapse and relearn keep their grades (v2/v3 scheduler)",
+      "schedV1": false, "cardNew": false, "now": "2026-12-01T00:00:00Z",
+      "rows": [
+        { "id": 1768035600000, "ease": 3, "ivl": -600, "factor": 0, "time": 4200, "type": 0 },
+        { "id": 1768036200000, "ease": 3, "ivl": 1, "factor": 2500, "time": 3000, "type": 0 },
+        { "id": 1768122000000, "ease": 1, "ivl": -600, "factor": 2300, "time": 9000, "type": 1 },
+        { "id": 1768467600000, "ease": 4, "ivl": 4, "factor": 2300, "time": 2000, "type": 2 }
+      ],
+      "expect": {
+        "reviews": [
+          { "at": "2026-01-10T09:00:00.000Z", "grade": 3, "durationMs": 4200, "revlogId": 1768035600000 },
+          { "at": "2026-01-10T09:10:00.000Z", "grade": 3, "durationMs": 3000, "revlogId": 1768036200000 },
+          { "at": "2026-01-11T09:00:00.000Z", "grade": 1, "durationMs": 9000, "revlogId": 1768122000000 },
+          { "at": "2026-01-15T09:00:00.000Z", "grade": 4, "durationMs": 2000, "revlogId": 1768467600000 }
+        ],
+        "reset": null
+      }
+    },
+    {
+      "name": "the v1 scheduler's three learning buttons: 2 is Good, 3 is Easy; review rows keep four",
+      "schedV1": true, "cardNew": false, "now": "2026-12-01T00:00:00Z",
+      "rows": [
+        { "id": 1768036200000, "ease": 3, "ivl": 4, "factor": 2500, "time": 0, "type": 0 },
+        { "id": 1768035600000, "ease": 2, "ivl": -600, "factor": 0, "time": 0, "type": 0 },
+        { "id": 1768122000000, "ease": 2, "ivl": 6, "factor": 2500, "time": 0, "type": 1 },
+        { "id": 1768467600000, "ease": 2, "ivl": -600, "factor": 2300, "time": 0, "type": 2 }
+      ],
+      "expect": {
+        "reviews": [
+          { "at": "2026-01-10T09:00:00.000Z", "grade": 3, "durationMs": 0, "revlogId": 1768035600000 },
+          { "at": "2026-01-10T09:10:00.000Z", "grade": 4, "durationMs": 0, "revlogId": 1768036200000 },
+          { "at": "2026-01-11T09:00:00.000Z", "grade": 2, "durationMs": 0, "revlogId": 1768122000000 },
+          { "at": "2026-01-15T09:00:00.000Z", "grade": 3, "durationMs": 0, "revlogId": 1768467600000 }
+        ],
+        "reset": null
+      }
+    },
+    {
+      "name": "Forget (manual, interval 0) sets the reset mark; set-due-date rows are not reviews",
+      "schedV1": false, "cardNew": false, "now": "2026-12-01T00:00:00Z",
+      "rows": [
+        { "id": 1768035600000, "ease": 3, "ivl": 1, "factor": 2500, "time": 1000, "type": 0 },
+        { "id": 1768122000000, "ease": 0, "ivl": 10, "factor": 2500, "time": 0, "type": 4 },
+        { "id": 1768467600000, "ease": 0, "ivl": 30, "factor": 2500, "time": 0, "type": 5 },
+        { "id": 1769932800000, "ease": 0, "ivl": 0, "factor": 0, "time": 0, "type": 4 },
+        { "id": 1769934600000, "ease": 3, "ivl": -600, "factor": 0, "time": 1500, "type": 0 }
+      ],
+      "expect": {
+        "reviews": [
+          { "at": "2026-01-10T09:00:00.000Z", "grade": 3, "durationMs": 1000, "revlogId": 1768035600000 },
+          { "at": "2026-02-01T08:30:00.000Z", "grade": 3, "durationMs": 1500, "revlogId": 1769934600000 }
+        ],
+        "reset": "2026-02-01T08:00:00.000Z"
+      }
+    },
+    {
+      "name": "a filtered-deck row without rescheduling (factor 0) is not a review; with a factor it is",
+      "schedV1": false, "cardNew": false, "now": "2026-12-01T00:00:00Z",
+      "rows": [
+        { "id": 1768035600000, "ease": 3, "ivl": 0, "factor": 0, "time": 1000, "type": 3 },
+        { "id": 1768122000000, "ease": 3, "ivl": 3, "factor": 2500, "time": 1000, "type": 3 }
+      ],
+      "expect": {
+        "reviews": [{ "at": "2026-01-11T09:00:00.000Z", "grade": 3, "durationMs": 1000, "revlogId": 1768122000000 }],
+        "reset": null
+      }
+    },
+    {
+      "name": "out-of-range rows are left out: ease outside 1..4, an unknown type, before 2006, after now",
+      "schedV1": false, "cardNew": false, "now": "2026-02-01T00:00:00Z",
+      "rows": [
+        { "id": 1768035600000, "ease": 5, "ivl": 1, "factor": 2500, "time": 0, "type": 1 },
+        { "id": 1768036200000, "ease": 3, "ivl": 1, "factor": 2500, "time": 0, "type": 9 },
+        { "id": 1000, "ease": 3, "ivl": 1, "factor": 2500, "time": 0, "type": 1 },
+        { "id": 1772359200000, "ease": 3, "ivl": 1, "factor": 2500, "time": 0, "type": 1 },
+        { "id": 1768122000000, "ease": 2, "ivl": 1, "factor": 2500, "time": -5, "type": 1 }
+      ],
+      "expect": {
+        "reviews": [{ "at": "2026-01-11T09:00:00.000Z", "grade": 2, "durationMs": 0, "revlogId": 1768122000000 }],
+        "reset": null
+      }
+    },
+    {
+      "name": "the duration is capped at an hour",
+      "schedV1": false, "cardNew": false, "now": "2026-12-01T00:00:00Z",
+      "rows": [{ "id": 1768035600000, "ease": 3, "ivl": 1, "factor": 2500, "time": 7200000, "type": 1 }],
+      "expect": {
+        "reviews": [{ "at": "2026-01-10T09:00:00.000Z", "grade": 3, "durationMs": 3600000, "revlogId": 1768035600000 }],
+        "reset": null
+      }
+    },
+    {
+      "name": "a card Anki shows as new after reviews (forgotten by an Anki that logged nothing) resets after its last review",
+      "schedV1": false, "cardNew": true, "now": "2026-12-01T00:00:00Z",
+      "rows": [
+        { "id": 1768035600000, "ease": 3, "ivl": 1, "factor": 2500, "time": 0, "type": 0 },
+        { "id": 1768122000000, "ease": 3, "ivl": 3, "factor": 2500, "time": 0, "type": 1 }
+      ],
+      "expect": {
+        "reviews": [
+          { "at": "2026-01-10T09:00:00.000Z", "grade": 3, "durationMs": 0, "revlogId": 1768035600000 },
+          { "at": "2026-01-11T09:00:00.000Z", "grade": 3, "durationMs": 0, "revlogId": 1768122000000 }
+        ],
+        "reset": "2026-01-11T09:00:00.000Z"
+      }
+    },
+    {
+      "name": "a new card whose Forget follows its last review keeps that reset",
+      "schedV1": false, "cardNew": true, "now": "2026-12-01T00:00:00Z",
+      "rows": [
+        { "id": 1768035600000, "ease": 3, "ivl": 1, "factor": 2500, "time": 0, "type": 0 },
+        { "id": 1768122000000, "ease": 0, "ivl": 0, "factor": 0, "time": 0, "type": 4 }
+      ],
+      "expect": {
+        "reviews": [{ "at": "2026-01-10T09:00:00.000Z", "grade": 3, "durationMs": 0, "revlogId": 1768035600000 }],
+        "reset": "2026-01-11T09:00:00.000Z"
+      }
+    },
+    {
+      "name": "no rows: nothing",
+      "schedV1": false, "cardNew": true, "now": "2026-12-01T00:00:00Z",
+      "rows": [],
+      "expect": { "reviews": [], "reset": null }
+    }
+  ]
+}

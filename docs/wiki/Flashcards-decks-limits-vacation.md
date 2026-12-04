@@ -30,6 +30,7 @@ When the server has a frequency list for the workspace language, the page shows 
 
 ## Moving a deck in and out
 
+- **In from Anki:** on the Decks page, **Bring cards from Anki**, then choose an Anki export: a package (`.apkg`, `.colpkg`, with or without "support older Anki versions") or a text export (`.txt`, `.csv`). qinqin shows how many notes it found in your dictionaries, which field it takes as the word (and the reading) of each note type, with an example, and where the cards go (decks named as in Anki, General or one of your decks); change a field and it reads the file again. **Import** makes a card for each found note (template 1 a word card, template 2 a reverse card, a cloze note a cloze card) and brings its review history, so your schedule carries over (computed by FSRS from the same reviews). Notes whose word is in no dictionary stay out and are listed; pictures and sounds stay in Anki. Importing the same file again adds nothing twice. Nothing of the file is kept on the server.
 - **Out to Anki or a spreadsheet:** open the deck's cards in the card browser (**Browse this deck's cards**), select them and press **Export…** ([The card browser](Flashcards-study-sessions#the-card-browser)): a CSV or an Anki `.apkg`, with or without your schedule.
 - **To another qinqin server:** share the deck, or open your shared deck and press **Download deck file**; on the other server, **Import a deck file** on the Shared decks page. A deck file holds the word list only, never your progress or notes.
 - **To other people on this server:** share it (above).

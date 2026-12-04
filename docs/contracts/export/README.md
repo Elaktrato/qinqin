@@ -89,7 +89,8 @@ formula injection); a reader takes `'` followed by one of these as the rest.
 ## Anki package
 
 A zip of `collection.anki2` (Anki's collection schema 11, the legacy collection every Anki 2.1+ and AnkiDroid import)
-and `media` (`{}`). Only `apkgKinds` go in: **vocab and reverse cards of one entry are one note** of the note type
+and `media` (`{}`); `col.conf` names `schedVer: 2` (the revlog's learning rows use four buttons; #60 reads an absent
+`schedVer` as Anki does, the v1 scheduler). Only `apkgKinds` go in: **vocab and reverse cards of one entry are one note** of the note type
 "qinqin vocab" (fields Written, Reading, Meaning, Reverse, Source; templates Recognition and Reverse, the reverse
 template generated only when Reverse is `y`, which it is when the reverse card is exported); **a cloze card is a note**
 of the cloze note type "qinqin cloze" (fields Text, Back Extra, Source). Writing, tone, sentence (word salad), read,

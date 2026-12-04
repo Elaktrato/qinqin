@@ -56,7 +56,8 @@ const RENDERERS: readonly string[] = [
 
 /** file -> why it may print a reading whatever the setting. */
 const EXEMPT: Readonly<Record<string, string>> = {
-	'lib/settings/VisualAidsSettings.svelte': 'the tone colour and contour previews draw a fixed sample (mā má mǎ mà ma), not a reading of the learner'
+	'lib/settings/VisualAidsSettings.svelte': 'the tone colour and contour previews draw a fixed sample (mā má mǎ mà ma), not a reading of the learner',
+	'lib/features/flashcards/anki/AnkiImport.svelte': "its .reading is the index of a note type's reading field (the mapping); it shows written forms only"
 };
 
 function svelteFiles(dir: string, out: string[] = []): string[] {

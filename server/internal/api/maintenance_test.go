@@ -36,6 +36,7 @@ var queryPOSTs = map[string]bool{
 	"POST /api/admin/users/bulk/preview":   true,
 	"POST /api/admin/inactivity/preview":   true, // #341: the dry run reads only (inactivity.PreviewOf)
 	"POST /api/shared-decks/file":          true, // #142: reads a deck file and resolves its words; stores nothing
+	"POST /api/import/anki/preview":        true, // #60: reads an Anki file and matches its notes; stores nothing (its temp files go)
 }
 
 func TestEveryRouteHasAMaintenanceClass(t *testing.T) {

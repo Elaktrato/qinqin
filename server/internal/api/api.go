@@ -137,6 +137,7 @@ type server struct {
 	tickets     *ticketStore // single-use download tickets (personal export, admin backup)
 	backups     backupState  // in-flight exports, restores and server backups
 	cardExports cardExports  // running card exports, one per user (#141)
+	ankiImports cardExports  // running Anki imports, one per user (#60)
 
 	restores   *restoreStore    // staged restores of personal backups
 	exportCap  int64            // largest export in bytes; 0: backup.MaxUpload (tests lower it)
@@ -791,6 +792,12 @@ func (s *server) routes() []route {
 		{"GET /api/account/export/{ticket}", s.handleExportDownload, accPublic, nil, noTok, ownTicket},
 		{"POST /api/export/cards", s.handleCardExportStart, accUser, nil, noTok, ownWorkspace},
 		{"GET /api/export/cards/{ticket}", s.handleCardExportDownload, accPublic, nil, noTok, ownTicket},
+		// The Anki import (#60, docs/contracts/anki-import/): an Anki package
+		// or a text export into the caller's workspace (another user's
+		// answers 404); a session only, no access tokens. The preview stores
+		// nothing.
+		{"POST /api/import/anki/preview", s.handleAnkiImportPreview, accUser, nil, noTok, ownWorkspace},
+		{"POST /api/import/anki", s.handleAnkiImport, accUser, nil, noTok, ownWorkspace},
 		{"POST /api/account/restore", s.handleRestoreUpload, accUser, nil, noTok, ownSelf},
 		{"POST /api/account/restore/safety-export", s.handleSafetyExportTicket, accUser, nil, noTok, ownSelf},
 		{"GET /api/account/restore/safety-export/{ticket}", s.handleSafetyExportDownload, accPublic, nil, noTok, ownTicket},
@@ -820,6 +827,8 @@ func (s *server) routes() []route {
 		{"GET /api/entries/{id}/homophones", s.handleEntryHomophones, accUser, nil, noTok, ownServer},
 		// The character origin (#230): signed in, like the word map's compounds; no tokens.
 		{"GET /api/entries/{id}/origin", s.handleEntryOrigin, accUser, nil, noTok, ownServer},
+		// The pitch accent of an entry's readings (#182): signed in, like the origin; no tokens.
+		{"GET /api/entries/{id}/pitch", s.handleEntryPitch, accUser, nil, noTok, ownServer},
 		{"POST /api/entries/bases", s.handleEntryBases, accUser, nil, tokReadGlobal, ownServer},
 		// The conjugation trainer (#178): its words and their forms; no tokens.
 		{"POST /api/drills/conjugation/words", s.handleConjugationWords, accUser, nil, noTok, ownServer},
@@ -878,6 +887,7 @@ func (s *server) routes() []route {
 		{"GET /api/component-packs", s.handleListComponentPacks, accPublic, nil, tokReadGlobal, ownServer},
 		{"GET /api/lemma-packs", s.handleListLemmaPacks, accPublic, nil, tokReadGlobal, ownServer},
 		{"GET /api/origin-packs", s.handleListOriginPacks, accPublic, nil, noTok, ownServer},
+		{"GET /api/pitch-packs", s.handleListPitchPacks, accPublic, nil, noTok, ownServer},
 		{"GET /api/frequency-packs/{id}/top", s.handleFrequencyTop, accUser, nil, noTok, ownServer},
 		{"GET /api/grammar", s.handleListGrammar, accPublic, nil, tokReadGlobal, ownServer},
 		{"GET /api/grammar/{pack}/{lesson}", s.handleGrammarLesson, accPublic, nil, tokReadGlobal, ownServer},

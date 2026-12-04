@@ -36,11 +36,12 @@ export const PACK_TYPE_LABELS: Readonly<Record<PackType, string>> = labelRecord(
 	theme: 'packs.type.theme',
 	images: 'packs.type.images',
 	course: 'packs.type.course',
-	origins: 'packs.type.origins'
+	origins: 'packs.type.origins',
+	pitch: 'packs.type.pitch'
 });
 
 // The server's list order (docs/contracts/packages/pack-types.json).
-const TYPE_ORDER: PackType[] = ['dictionary', 'frequency', 'levels', 'sentences', 'grammar', 'audio', 'components', 'strokes', 'lemma-rules', 'theme', 'font', 'images', 'course', 'origins'];
+const TYPE_ORDER: PackType[] = ['dictionary', 'frequency', 'levels', 'sentences', 'grammar', 'audio', 'components', 'strokes', 'lemma-rules', 'theme', 'font', 'images', 'course', 'origins', 'pitch'];
 
 /** packLanguages is the languages a listed pack covers: a strokes pack's list, else its one language. */
 export function packLanguages(pack: InstalledPack): string[] {
@@ -125,7 +126,8 @@ const UNINSTALL: Record<PackType, MessageKey> = {
 	theme: 'packs.uninstall.theme',
 	images: 'packs.uninstall.images',
 	course: 'packs.uninstall.course',
-	origins: 'packs.uninstall.origins'
+	origins: 'packs.uninstall.origins',
+	pitch: 'packs.uninstall.pitch'
 };
 
 /** uninstallWarning says what an uninstall removes and what stays. */
