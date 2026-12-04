@@ -354,7 +354,8 @@ accents), Dracula (muted 3.03 / 3.36, on raised 1.94), Nord (`bad` 3.05, muted o
 muted on raised 4.17), Solarized Light (text on chrome 4.39, muted, `bad` 4.29, a grade, three accents), Solarized
 Dark (muted on chrome and raised 4.11, `bad` 3.25), Catppuccin Frappé, Everforest and Kanagawa (muted on raised
 4.26, 4.44, 4.34). All eleven house themes (`qinqin` and `qinqin-extras`) pass every check of the review, with no
-pair below its minimum (measured 2026-11-18; the high-contrast pair 2026-12-01).
+pair below its minimum (measured 2026-11-18; the high-contrast pair 2026-12-01; qinqin Day and Night with their v0.11.0
+values 2026-12-04: Day's softened grades are 3.76–4.59:1 on white, so their names use `readableGrades`).
 
 **High contrast** (#234): `qinqin-contrast-light` (accent `blue`) and `qinqin-contrast-dark` (accent `yellow`) reach
 **7:1** (WCAG AAA) for `text`, `muted`, `good`, `warn`, `bad`, the four grades and every accent on `panel`, `chrome`

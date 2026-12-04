@@ -5,6 +5,23 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #354 — themes, stages: v0.11.0 tokens, house themes and the study stages (contract 127)
+
+- **Stages** (new `stages/README.md`, `stages/stages.json`): one scale for words and characters — not studied, New,
+  Learning, Young, Mature, Mastered. Words: Mastered = Review with stability ≥ 180 days. Characters: 1–24 New,
+  25–49 Learning, 50–64 Young (new), 65–79 Mature, 80+ Mastered (was 50–79 mature, 80+ learned). Stage ids
+  `unknown`, `fresh`, `learned` become `none`, `new`, `mastered` (`decks/char-mastery.json`; its `stages` cases moved
+  to `stages/stages.json`). Deck numbers' `states` gain `mastered` (`decks/deck-stats.json`); the deck `mastered`
+  count (score ≥ 80) is unchanged; the forecast, the weekly summary and milestones count Mastered as mature.
+- **Derived tokens** (`themes/README.md`, `themes/derive.json`): `mastery` is replaced by `stages` (`none` … `mastered`,
+  `--stage-*`), with Mastered = the accent mixed toward text (`mix`); new `charts` (`--chart-1` … `--chart-4`, fixed per
+  scheme); `hair` follows the scheme (`alpha(line, 41)` light, `alpha(muted, 16)` dark, `alpha(line, 55)` when `line`
+  reaches 7:1). `--mastery-0` … `--mastery-4` are gone.
+- **Built-in themes**: qinqin Day (chrome `#ffffff`, softened grades) and Night (panel `#201533`, raised `#252446`,
+  softened grades) take the v0.11.0 canvas values.
+- **Fixed scale tokens**: `--weight-bold`, `--weight-heavy`, `--font-size-section`, `--tracking-section`,
+  `--control-primary`, `--control-secondary`, `--row-min`, `--outline-width`, `--radius-button`, `--radius-sheet`.
+
 ## #330 review — backup, storage: a restore's books keep the books quota (contract 126)
 
 - **Personal restore** (`backup/README.md`, `storage/README.md`, `auth/errors.json`): a book file must be a list of
