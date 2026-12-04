@@ -53,6 +53,7 @@
 	import { contextForData, currentContext } from '$lib/studycore/currentContext';
 	import type { StudyContext } from '$lib/studycore/studyContext';
 	import { MASTERY_THRESHOLD, masteryForChars } from '$lib/studycore/mastery';
+	import { stageLabel } from '$lib/stages/stages';
 	import { DEFAULT_W } from '$lib/studycore/fsrsParams';
 	import { loadStudyData } from '$lib/studycore/data';
 	import { activeWeights } from '$lib/studycore/readModel';
@@ -68,9 +69,9 @@
 
 	const FILTERS: { value: StageFilter; label: string; stages: Stage[] }[] = [
 		{ value: 'all', label: t('stats.map.filter.all'), stages: [] },
-		{ value: 'not-started', label: t('stats.map.filter.notStarted'), stages: ['unknown'] },
-		{ value: 'learning', label: t('stats.map.filter.learning'), stages: ['fresh', 'learning', 'mature'] },
-		{ value: 'learned', label: t('stats.map.filter.learned'), stages: ['learned'] }
+		{ value: 'not-started', label: stageLabel('none'), stages: ['none'] },
+		{ value: 'learning', label: t('stats.map.filter.learning'), stages: ['new', 'learning', 'young', 'mature'] },
+		{ value: 'learned', label: stageLabel('mastered'), stages: ['mastered'] }
 	];
 
 	let workspaceId = $state<number | null>(null);
@@ -355,9 +356,9 @@
 
 	const filterCounts = $derived<Record<StageFilter, number>>({
 		all: totals.total,
-		'not-started': totals.byStage.unknown,
-		learning: totals.byStage.fresh + totals.byStage.learning + totals.byStage.mature,
-		learned: totals.byStage.learned
+		'not-started': totals.byStage.none,
+		learning: totals.byStage.new + totals.byStage.learning + totals.byStage.young + totals.byStage.mature,
+		learned: totals.byStage.mastered
 	});
 
 	const levelHint = $derived(universe?.stale === true || grouping?.gap === true);
@@ -924,26 +925,30 @@
 		border: 1px solid var(--line);
 	}
 
-	.swatch.st-unknown {
+	.swatch.st-none {
 		background: transparent;
 		border-style: dashed;
 		border-color: var(--muted);
 	}
 
-	.swatch.st-fresh {
-		background: var(--mastery-1);
+	.swatch.st-new {
+		background: var(--stage-new);
 	}
 
 	.swatch.st-learning {
-		background: var(--mastery-2);
+		background: var(--stage-learning);
+	}
+
+	.swatch.st-young {
+		background: var(--stage-young);
 	}
 
 	.swatch.st-mature {
-		background: var(--mastery-3);
+		background: var(--stage-mature);
 	}
 
-	.swatch.st-learned {
-		background: var(--mastery-4);
+	.swatch.st-mastered {
+		background: var(--stage-mastered);
 	}
 
 	.controls {

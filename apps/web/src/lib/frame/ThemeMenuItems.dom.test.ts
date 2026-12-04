@@ -117,7 +117,7 @@ describe('theme menu items (the quick theme switch)', () => {
 		await fireEvent.click(screen.getByRole('button', { name: 'Theme: qinqin Night' }));
 		await fireEvent.click(screen.getByRole('menuitemradio', { name: 'Nord' }));
 		expect((await screen.findByRole('alert')).textContent).toBe('Could not change the theme. Try again.');
-		expect(root.style.getPropertyValue('--panel')).toBe('#252446');
+		expect(root.style.getPropertyValue('--panel')).toBe('#201533');
 	});
 
 	it('without the saved row, offers only the settings link', async () => {

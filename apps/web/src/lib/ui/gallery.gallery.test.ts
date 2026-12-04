@@ -24,7 +24,10 @@ function builtinTheme(pack: string, id: string): Theme {
 	return themes.find((th: Theme) => th.id === id);
 }
 
+// qinqin Day and Night first (the v0.11.0 library, #355, shows every part in both), then three others.
 const THEMES: [string, string][] = [
+	['qinqin', 'qinqin-day'],
+	['qinqin', 'qinqin-night'],
 	['catppuccin', 'catppuccin-latte'],
 	['catppuccin', 'catppuccin-mocha'],
 	['gruvbox', 'gruvbox']

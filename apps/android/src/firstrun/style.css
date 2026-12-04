@@ -2,7 +2,7 @@
    (style.test.ts compares them). It follows the phone's light or dark setting. */
 :root {
 	color-scheme: light;
-	--chrome: #e3f4fa;
+	--chrome: #ffffff;
 	--panel: #ffffff;
 	--raised: #eef9fd;
 	--line: #c6e2ee;
@@ -18,8 +18,8 @@
 	:root {
 		color-scheme: dark;
 		--chrome: #201533;
-		--panel: #252446;
-		--raised: #203562;
+		--panel: #201533;
+		--raised: #252446;
 		--line: #1e579c;
 		--text: #ffffff;
 		--muted: #aebbdb;

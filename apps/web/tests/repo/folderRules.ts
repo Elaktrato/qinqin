@@ -32,6 +32,7 @@ export const LOGIC_FOLDERS = [
 	'routing',
 	'security',
 	'session',
+	'stages',
 	'studycore',
 	'sync',
 	'theme',

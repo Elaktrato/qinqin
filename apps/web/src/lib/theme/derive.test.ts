@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import fixture from '../../../../../docs/contracts/themes/derive.json';
-import { cssVariables, derive, withAlpha, TOKEN_NAMES } from './derive';
+import { cssVariables, derive, mix, withAlpha, TOKEN_NAMES } from './derive';
 import type { Theme } from './types';
 
 describe('docs/contracts/themes/derive.json', () => {
@@ -23,7 +23,7 @@ describe('cssVariables', () => {
 
 	it('sets exactly the properties of the README table', () => {
 		expect(Object.keys(vars).sort()).toEqual([...TOKEN_NAMES].sort());
-		expect(TOKEN_NAMES).toHaveLength(40);
+		expect(TOKEN_NAMES).toHaveLength(45);
 	});
 
 	it('maps theme colours, grades and derived tokens', () => {
@@ -31,10 +31,22 @@ describe('cssVariables', () => {
 		expect(vars['--grade-again']).toBe('#f38ba8');
 		expect(vars['--accent']).toBe('#cba6f7');
 		expect(vars['--on-accent']).toBe('#11111b');
-		expect(vars['--hair']).toBe('#45475a8c');
+		// Dark: hair = alpha(muted, 16).
+		expect(vars['--hair']).toBe('#a6adc829');
 		expect(vars['--accent-58']).toBe('#cba6f794');
-		expect(vars['--mastery-0']).toBe('#45475a8c');
-		expect(vars['--mastery-4']).toBe('#cba6f7ff');
+		expect(vars['--stage-none']).toBe('#a6adc829');
+		expect(vars['--stage-new']).toBe('#cba6f724');
+		expect(vars['--stage-learning']).toBe('#cba6f752');
+		expect(vars['--stage-young']).toBe('#cba6f794');
+		expect(vars['--stage-mature']).toBe('#cba6f7ff');
+		// Dark: Mastered = mix(accent, text, 90).
+		expect(vars['--stage-mastered']).toBe('#cdd1f4');
+		expect([vars['--chart-1'], vars['--chart-2'], vars['--chart-3'], vars['--chart-4']]).toEqual([
+			'#338ced',
+			'#e76624',
+			'#00a888',
+			'#d28e05'
+		]);
 		expect(vars['--highlight-wash']).toBe('#f9e2af3d');
 		expect(vars['--reading-accent']).toBe('#cba6f7');
 		expect(vars['--readable-bad']).toBe('#f38ba8');
@@ -43,5 +55,16 @@ describe('cssVariables', () => {
 		expect(vars['--readable-grade-hard']).toBe('#fab387');
 		expect(vars['--readable-grade-good']).toBe('#a6e3a1');
 		expect(vars['--readable-grade-easy']).toBe('#89b4fa');
+	});
+});
+
+describe('mix', () => {
+	it('moves each channel toward the second colour, half up in both directions', () => {
+		expect(mix('#000000', '#ffffff', 50)).toBe('#808080');
+		expect(mix('#ffffff', '#000000', 50)).toBe('#808080');
+		expect(mix('#0077b3', '#201533', 65)).toBe('#153760');
+		expect(mix('#0ce6f2', '#ffffff', 90)).toBe('#e7fdfe');
+		expect(mix('#123456', '#abcdef', 0)).toBe('#123456');
+		expect(mix('#123456', '#abcdef', 100)).toBe('#abcdef');
 	});
 });

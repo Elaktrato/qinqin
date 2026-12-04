@@ -54,7 +54,7 @@ Families in this fixed order (the order breaks ties in lists):
 | --- | --- | --- | --- |
 | `reviews` | `reviews:<n>` | 100, 500, 1000, 2500, 5000, 10000, 25000, 50000, 100000 | valid reviews (`isValidReview`) of the local log (outbox included), any card, deleted cards included |
 | `words-studied` | `words-studied:<n>` | 10, 50, 100, 250, 500, 1000, 2500, 5000, 10000 | distinct entries of live vocab cards in an existing deck with at least one valid review |
-| `words-mature` | `words-mature:<n>` | 10, 50, 100, 250, 500, 1000, 2500, 5000 | live vocab cards in an existing deck whose replayed schedule is mature (`classifySchedule`) |
+| `words-mature` | `words-mature:<n>` | 10, 50, 100, 250, 500, 1000, 2500, 5000 | live vocab cards in an existing deck whose replayed schedule is mature or mastered (`stages/` `matureOrBeyond`) |
 | `characters-learned` | `characters-learned:<n>` | 10, 50, 100, 250, 500, 1000, 2000, 3000, 5000 | Han languages only: universe cells learned (`cellStates`, score ≥ `MASTERY_THRESHOLD`) |
 | `streak` | `streak:<n>` | 3, 7, 14, 30, 60, 100, 180, 365, 500, 730, 1000 | the vacation-neutral daily streak of reviews, grammar lessons, drill answers and practice answers (`study/practice.json`, #303) (`dailyStreak` rule), any run |
 | `days-active` | `days-active:<n>` | 10, 30, 50, 100, 200, 365, 500, 1000 | non-vacation learner dates with a valid review, a counted `read` event (`readSeconds > 0`), a counted `journal` event (string `entryId`), a grammar lesson run, a drill answer (`drills/`) or a practice answer (`study/practice.json`) |
@@ -125,7 +125,7 @@ At the first event at which its quantity, applied in event order, reaches the th
 - `days-active`: a date counts once, when it is not a vacation date and has a valid review, a `read` event with
   `readSeconds > 0`, a `journal` event with a non-empty string `entryId` or a grammar lesson run.
 - `reading-hours:<n>`: reached when the running sum of `readSeconds` is at least `n × 3600`.
-- Mature: `classifySchedule` = review state (2) and stability ≥ 21 days. Scope: live vocab cards with at least one
+- Mature: `stages/` `matureOrBeyond` (Mature or Mastered) = review state (2) and stability ≥ 21 days. Scope: live vocab cards with at least one
   existing deck (a card in no existing deck, a reverse card, a deleted card never count).
 - Characters: the universe cells of the workspace language (`chars`); a glyph's score is the rounded mean of the
   per-card strength (`decks/char-mastery.json`) over the cards of the mastery kinds (vocab, sentence, writing,

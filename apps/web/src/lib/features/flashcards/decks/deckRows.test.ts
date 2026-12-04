@@ -83,7 +83,7 @@ describe('deckRows', () => {
 			['c-reverse-1', sched(2, 3, '2026-03-12T00:00:00.000Z')]
 		]);
 		const [row] = deckRows(cards, 'd1', index);
-		expect(row.state).toBe('mature');
+		expect(row.state).toBe('mastered');
 		expect(row.score).toBe(90);
 		expect(row.nextDue).toBe('2026-03-12T00:00:00.000Z');
 	});

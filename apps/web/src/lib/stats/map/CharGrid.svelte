@@ -302,65 +302,75 @@
 	/* Not studied: an outline, no fill. --muted is the ≥ 3:1 edge every
 	   built-in theme carries (--line is 1.33-2.79 on the panel in 14 of 15;
 	   Dracula's 3.03 line is the exception). */
-	.st-unknown {
+	.st-none {
 		background: transparent;
 		box-shadow: inset 0 0 0 1px var(--muted);
 		color: var(--text);
 	}
 
-	.st-unknown .glyph {
+	.st-none .glyph {
 		background: transparent;
 	}
 
-	.st-fresh {
-		background: var(--mastery-1);
+	.st-new {
+		background: var(--stage-new);
 		color: var(--text);
 	}
 
 	.st-learning {
-		background: var(--mastery-2);
+		background: var(--stage-learning);
+		color: var(--text);
+	}
+
+	.st-young {
+		background: var(--stage-young);
 		color: var(--text);
 	}
 
 	.st-mature {
-		background: var(--mastery-3);
+		background: var(--stage-mature);
 		color: var(--text);
 	}
 
-	.st-learned {
-		background: var(--mastery-4);
+	.st-mastered {
+		background: var(--stage-mastered);
 		color: var(--text);
 	}
 
-	/* Started but not learned: a bar on the glyph's panel tile whose length
-	   grows with the band (a quarter, a half, three quarters), so fresh,
-	   learning and mature differ from each other and from "not studied"
-	   without colour. */
-	.st-fresh::after,
+	/* Studied but not mastered: a bar on the glyph's panel tile whose length
+	   grows with the stage (a fifth, two, three, four fifths), so new,
+	   learning, young and mature differ from each other and from "not
+	   studied" without colour. */
+	.st-new::after,
 	.st-learning::after,
+	.st-young::after,
 	.st-mature::after {
 		content: '';
 		position: absolute;
 		left: calc(var(--glyph-inset) + 0.2rem);
 		bottom: calc(var(--glyph-inset) + 0.18rem);
-		width: calc((100% - 2 * var(--glyph-inset) - 0.4rem) * 0.25);
+		width: calc((100% - 2 * var(--glyph-inset) - 0.4rem) * 0.2);
 		height: 0.16rem;
 		border-radius: 0.1rem;
 		background: currentColor;
 	}
 
 	.st-learning::after {
-		width: calc((100% - 2 * var(--glyph-inset) - 0.4rem) * 0.5);
+		width: calc((100% - 2 * var(--glyph-inset) - 0.4rem) * 0.4);
+	}
+
+	.st-young::after {
+		width: calc((100% - 2 * var(--glyph-inset) - 0.4rem) * 0.6);
 	}
 
 	.st-mature::after {
-		width: calc((100% - 2 * var(--glyph-inset) - 0.4rem) * 0.75);
+		width: calc((100% - 2 * var(--glyph-inset) - 0.4rem) * 0.8);
 	}
 
-	/* Learned: a corner tick on the panel tile, so the band does not rely on
+	/* Mastered: a corner tick on the panel tile, so the band does not rely on
 	   colour alone. --text on --panel is the same ≥ 4.5:1 pair as the glyph;
 	   the check is a --panel notch in the tick. */
-	.st-learned::after {
+	.st-mastered::after {
 		content: '';
 		position: absolute;
 		top: var(--glyph-inset);
@@ -372,7 +382,7 @@
 		clip-path: polygon(0 0, 100% 0, 100% 100%);
 	}
 
-	.st-learned::before {
+	.st-mastered::before {
 		content: '';
 		position: absolute;
 		top: calc(var(--glyph-inset) + 0.08rem);
@@ -437,11 +447,11 @@
 		.glyph {
 			background: transparent;
 		}
-		.st-unknown {
+		.st-none {
 			border-style: dotted;
 			border-width: 1px;
 		}
-		.st-fresh {
+		.st-new {
 			border-style: dashed;
 			border-width: 1px;
 		}
@@ -449,21 +459,26 @@
 			border-style: solid;
 			border-width: 1px;
 		}
-		.st-mature {
+		.st-young {
 			border-style: solid;
 			border-width: 2px;
 		}
-		.st-learned {
+		.st-mature {
+			border-style: solid;
+			border-width: 3px;
+		}
+		.st-mastered {
 			border-style: double;
 			border-width: 3px;
 		}
-		.st-fresh::after,
+		.st-new::after,
 		.st-learning::after,
+		.st-young::after,
 		.st-mature::after,
-		.st-learned::after {
+		.st-mastered::after {
 			background: CanvasText;
 		}
-		.st-learned::before {
+		.st-mastered::before {
 			border-color: Canvas;
 		}
 	}

@@ -14,7 +14,8 @@ import { dueCounts } from '../session/dueCounts';
 import { isValidReview, scheduleFor, type Schedule } from '$lib/studycore/scheduler';
 import type { DeckSettings } from '$lib/studycore/deckSettings';
 import type { Deck, ReviewEvent, StudyCard, StudyCardKind } from '$lib/studycore/types';
-import { classifySchedule, emptyCounts, type WordStateCounts } from '$lib/stats/wordStates';
+import { emptyCounts, type WordStateCounts } from '$lib/stats/wordStates';
+import { wordStage } from '$lib/stages/stages';
 import type { StudyContext } from '$lib/studycore/studyContext';
 import type { StudyClock } from '$lib/studycore/studyClock';
 
@@ -154,7 +155,7 @@ export function deckNumbers(input: DeckNumbersInput): DeckNumbers {
 	for (const card of scope) {
 		if (card.kind !== 'vocab') continue;
 		const schedule = index.get(card.id) ?? null;
-		const state = classifySchedule(schedule);
+		const state = wordStage(schedule);
 		states[state] += 1;
 		states.total += 1;
 		if (schedule !== null && cardScore(schedule.stability) >= MASTERY_THRESHOLD) mastered += 1;

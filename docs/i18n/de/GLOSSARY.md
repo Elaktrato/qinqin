@@ -26,7 +26,7 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font names stay as they are.
 | correction | die Korrektur | |
 | due | fällig | „3 fällig“, „fällige Karten“ |
 | overdue | überfällig | |
-| new / learning / young / mature | neu / in Lernphase (short: Lernen) / jung / gefestigt | Anki DE uses „ausgereift“; „gefestigt“ says what it means for a learner (firmly learnt) and is short. As stats labels: Neu, Lernen, Jung, Gefestigt. |
+| new / learning / young / mature | neu / in Lernphase (short: Lernen) / jung / gefestigt | Anki DE uses „ausgereift“; „gefestigt“ says what it means for a learner (firmly learnt) and is short. As stats labels: Neu, Lernen, Jung, Gefestigt; in the stage key (#354) In Lernphase, since a bare „Lernen“ reads as an action among adjectives. |
 | lapse | das Vergessen (count: „vergessen“), Rückfall | Anki-like: a known card forgotten again; „3× vergessen“. |
 | review ahead (practice session, #303) | Vorziehen (chip and session tag only) / Wiederholungen vorziehen (links, headings, prose) | the schedule stays; not „Vorauslernen“. Bare „vorziehen“ also means „bevorzugen“: use the full form wherever no legend or hint stands next to it |
 | cram (practice session, #303) | Pauken (label) / pauken | everyday word for exam cramming, fits du |
@@ -152,7 +152,7 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font names stay as they are.
 | Read the sentence (card type) | Satzlesen / die Satzlesen-Karte | compact name that compounds („Satzlesen-Karte“); use it for study.cardType.read and study.session.kind.read too |
 | {kind} card (card type name + card) | „{kind}-Karte“ | Umkehr-Karte, Lückentext-Karte, Satzlesen-Karte |
 | General (default deck) | Allgemein | deck name |
-| mastered (deck/stats counts) | beherrscht | keep apart from mature = gefestigt |
+| mastered (deck/stats counts; the fifth study stage, #354: Beherrscht) | beherrscht | keep apart from mature = gefestigt |
 | studied (counts) | gelernt | |
 | Recall (30-day share, stats) | die Trefferquote | „Trefferquote, letzte 30 Tage“ |
 | On vacation | Im Urlaub | vacation = der Urlaub |

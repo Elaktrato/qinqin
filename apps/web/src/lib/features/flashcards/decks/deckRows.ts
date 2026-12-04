@@ -11,7 +11,8 @@ import { cleanSkipKinds } from '$lib/studycore/canonical';
 import { foldSearch } from '$lib/studycore/charGroups';
 import { cardScore } from '$lib/studycore/mastery';
 import type { StudyCard, StudyCardKind } from '$lib/studycore/types';
-import { WORD_STATES, classifySchedule, type WordState } from '$lib/stats/wordStates';
+import { WORD_STATES, type WordState } from '$lib/stats/wordStates';
+import { wordStage } from '$lib/stages/stages';
 import type { ScheduleIndex } from './deckStats';
 
 export interface DeckRow {
@@ -80,7 +81,7 @@ export function deckRows(
 			vocab,
 			siblings,
 			skipped: cleanSkipKinds(vocab?.skipKinds ?? []),
-			state: classifySchedule(schedule),
+			state: wordStage(schedule),
 			score: schedule === null ? 0 : cardScore(schedule.stability),
 			nextDue,
 			suspended: group.filter(isSuspended).length,

@@ -8,7 +8,7 @@
 // Rule and fixtures: docs/contracts/milestones/ (reached.json).
 
 import type { CharRow } from '$lib/api/types';
-import { classifySchedule } from '$lib/stats/wordStates';
+import { isMatureOrBeyond, wordStage } from '$lib/stages/stages';
 import { MASTERY_KINDS, MASTERY_THRESHOLD, cardStrength, masteryFromSchedules } from '$lib/studycore/mastery';
 import type { Schedule } from '$lib/studycore/scheduler';
 import type { StudyCard } from '$lib/studycore/types';
@@ -186,7 +186,7 @@ export function sweep(
 				}
 			}
 			if (!entry.scoped) continue;
-			const isMature = classifySchedule(p.schedule) === 'mature';
+			const isMature = isMatureOrBeyond(wordStage(p.schedule));
 			if (isMature === matureNow[p.card]) continue;
 			matureNow[p.card] = isMature;
 			mature += isMature ? 1 : -1;

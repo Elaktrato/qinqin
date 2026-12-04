@@ -975,3 +975,11 @@ One new key, `admin.bulk.preview.passwordless`, read by two native-teacher agent
 no tools). Both proposed a rewrite; applied as they agreed (German: both the same text, the passive „wird abgemeldet“
 and „Anmeldung über einen Anmeldedienst“, since an account does not sign itself in; Japanese: 「該当するアカウント」 for
 any count, and R2's 「ログイン用サービスを利用しています」 against the doubled ログイン).
+
+## Study stages (2026-12-04, #354)
+
+Seven new keys (`study.stage.none|new|learning|young|mature|mastered`, `stats.wordStateSummary.mastered`) and two
+summary fragments for context, read by two native-German teacher agents (R1, R2, `claude -p --effort high`, no tools)
+with the stage key described. Both: everything OK, Gefestigt and Beherrscht clearly apart. Applied: `study.stage.learning`
+„In Lernphase“ (R1; R2 if there is room): a bare „Lernen“ reads as an action among the adjectives of the key. The
+summary fragment was already „{count} in Lernphase“.

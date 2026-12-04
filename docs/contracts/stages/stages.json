@@ -1,0 +1,195 @@
+{
+ "version": 1,
+ "rule": "stages/stages",
+ "_doc": "The five study stages and 'not studied' (docs/contracts/stages/README.md). Words: the vocab card's derived FSRS schedule (state 0 new, 1 learning, 2 review, 3 relearning; stability in days). Characters: the 0-100 mastery score of decks/char-mastery.json.",
+ "order": [
+  "none",
+  "new",
+  "learning",
+  "young",
+  "mature",
+  "mastered"
+ ],
+ "tokens": {
+  "none": "--stage-none",
+  "new": "--stage-new",
+  "learning": "--stage-learning",
+  "young": "--stage-young",
+  "mature": "--stage-mature",
+  "mastered": "--stage-mastered"
+ },
+ "words": {
+  "matureStabilityDays": 21,
+  "masteredStabilityDays": 180,
+  "cases": [
+   {
+    "name": "no card",
+    "note": "not studied: the word has no card",
+    "card": false,
+    "schedule": null,
+    "expect": "none"
+   },
+   {
+    "name": "never reviewed",
+    "note": "a card with no schedule yet",
+    "card": true,
+    "schedule": null,
+    "expect": "new"
+   },
+   {
+    "name": "FSRS new",
+    "note": "state 0",
+    "card": true,
+    "schedule": {
+     "state": 0,
+     "stability": 0
+    },
+    "expect": "new"
+   },
+   {
+    "name": "learning",
+    "note": "state 1",
+    "card": true,
+    "schedule": {
+     "state": 1,
+     "stability": 0.4
+    },
+    "expect": "learning"
+   },
+   {
+    "name": "relearning with a long stability",
+    "note": "state 3 is learning whatever the stability",
+    "card": true,
+    "schedule": {
+     "state": 3,
+     "stability": 250
+    },
+    "expect": "learning"
+   },
+   {
+    "name": "young",
+    "note": "review under 21 days",
+    "card": true,
+    "schedule": {
+     "state": 2,
+     "stability": 3.2
+    },
+    "expect": "young"
+   },
+   {
+    "name": "young at the edge",
+    "note": "just under 21",
+    "card": true,
+    "schedule": {
+     "state": 2,
+     "stability": 20.99
+    },
+    "expect": "young"
+   },
+   {
+    "name": "mature at 21",
+    "note": "21 days is mature",
+    "card": true,
+    "schedule": {
+     "state": 2,
+     "stability": 21
+    },
+    "expect": "mature"
+   },
+   {
+    "name": "mature under 180",
+    "note": "just under 180",
+    "card": true,
+    "schedule": {
+     "state": 2,
+     "stability": 179.99
+    },
+    "expect": "mature"
+   },
+   {
+    "name": "mastered at 180",
+    "note": "180 days is mastered",
+    "card": true,
+    "schedule": {
+     "state": 2,
+     "stability": 180
+    },
+    "expect": "mastered"
+   },
+   {
+    "name": "mastered beyond a year",
+    "note": "no upper edge",
+    "card": true,
+    "schedule": {
+     "state": 2,
+     "stability": 900
+    },
+    "expect": "mastered"
+   }
+  ]
+ },
+ "characters": {
+  "from": {
+   "new": 1,
+   "learning": 25,
+   "young": 50,
+   "mature": 65,
+   "mastered": 80
+  },
+  "masteryThreshold": 80,
+  "cases": [
+   {
+    "score": 0,
+    "expect": "none"
+   },
+   {
+    "score": 1,
+    "expect": "new"
+   },
+   {
+    "score": 24,
+    "expect": "new"
+   },
+   {
+    "score": 25,
+    "expect": "learning"
+   },
+   {
+    "score": 49,
+    "expect": "learning"
+   },
+   {
+    "score": 50,
+    "expect": "young"
+   },
+   {
+    "score": 64,
+    "expect": "young"
+   },
+   {
+    "score": 65,
+    "expect": "mature"
+   },
+   {
+    "score": 79,
+    "expect": "mature"
+   },
+   {
+    "score": 80,
+    "expect": "mastered"
+   },
+   {
+    "score": 100,
+    "expect": "mastered"
+   }
+  ]
+ },
+ "matureOrBeyond": {
+  "none": false,
+  "new": false,
+  "learning": false,
+  "young": false,
+  "mature": true,
+  "mastered": true
+ }
+}

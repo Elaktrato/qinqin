@@ -7,6 +7,7 @@
 	// decorative: the summary, the legend and "Show as table" carry every
 	// number (design §9, "never colour alone"). `compact` is the Home strip:
 	// this week (today and the next six days), totals under the bars.
+	import { stageLabel } from '$lib/stages/stages';
 	import { errorText } from '$lib/api/apiErrors';
 	import { useSession } from '$lib/context/context';
 	import { featureEnabled, FLASHCARDS_ID } from '$lib/features';
@@ -154,10 +155,10 @@
 
 	/** The segments of a day's bar, bottom first: mature, young, learning, new. */
 	const PARTS = [
-		{ key: 'mature', label: () => t('stats.wordState.mature') },
-		{ key: 'young', label: () => t('stats.wordState.young') },
-		{ key: 'learning', label: () => t('stats.wordState.learning') },
-		{ key: 'fresh', label: () => t('stats.wordState.new') }
+		{ key: 'mature', label: () => stageLabel('mature') },
+		{ key: 'young', label: () => stageLabel('young') },
+		{ key: 'learning', label: () => stageLabel('learning') },
+		{ key: 'fresh', label: () => stageLabel('new') }
 	] as const;
 	// The legend reads like the word states: new, learning, young, mature.
 	const LEGEND = [...PARTS].reverse();
@@ -480,21 +481,21 @@
 		align-self: end;
 	}
 
-	/* The word states' accent ramp (WordStatesWidget): one meaning per colour across Stats. */
+	/* The stage colours (lib/stages): one meaning per colour across Stats. */
 	.fc-fresh {
-		background: var(--accent-14);
+		background: var(--stage-new);
 	}
 
 	.fc-learning {
-		background: var(--accent-32);
+		background: var(--stage-learning);
 	}
 
 	.fc-young {
-		background: var(--accent-58);
+		background: var(--stage-young);
 	}
 
 	.fc-mature {
-		background: var(--accent-100);
+		background: var(--stage-mature);
 	}
 
 	.axis {

@@ -32,9 +32,9 @@ describe('the Stats overview widgets in the lighter look', () => {
 		expect(styleOf(source)).not.toMatch(/border:\s*1px solid var\(--accent\)/);
 	});
 
-	it('WordStatesWidget draws the cards-by-state bar on the accent ramp, with a legend in words', () => {
+	it('WordStatesWidget draws the cards-by-state bar in the stage colours, with a legend in words', () => {
 		const css = styleOf(wordStates);
-		for (const token of ['--accent-14', '--accent-32', '--accent-58', '--accent-100']) {
+		for (const token of ['--stage-new', '--stage-learning', '--stage-young', '--stage-mature', '--stage-mastered']) {
 			expect(css).toContain(`var(${token})`);
 		}
 		expect(wordStates).toMatch(/\{#each WORD_STATES as item/);

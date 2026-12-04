@@ -157,7 +157,7 @@ describe('theme store', () => {
 		const store = createThemeStore(deps);
 		await store.start();
 		await store.setUser(1);
-		expect(panel()).toBe('#252446');
+		expect(panel()).toBe('#201533');
 		expect(accent()).toBe('#ff7ab8');
 		expect(deps.saveRow).not.toHaveBeenCalled();
 		expect(store.row).toEqual(row);
@@ -188,7 +188,7 @@ describe('theme store', () => {
 		const store = createThemeStore(deps);
 		await store.start();
 		media.flip(true);
-		expect(panel()).toBe('#252446');
+		expect(panel()).toBe('#201533');
 	});
 
 	it('a row that fails to load keeps what is painted', async () => {

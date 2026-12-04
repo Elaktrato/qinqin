@@ -15,7 +15,7 @@ import {
 } from '$lib/studycore/scheduler';
 import type { StudyClock } from '$lib/studycore/studyClock';
 import type { ReviewEvent, StudyCard } from '$lib/studycore/types';
-import { classifySchedule } from '../stats/wordStates';
+import { isMatureOrBeyond, wordStage } from '$lib/stages/stages';
 
 export interface Timelines {
 	/** The card's schedule after each valid review; [] when it has none. */
@@ -143,8 +143,8 @@ export function wordsReachingMature(
 		if (card.kind !== 'vocab' || !card.deckIds.some((id) => deckIds.has(id))) continue;
 		const timeline = t.of(card.id);
 		if (timeline.length === 0) continue;
-		if (classifySchedule(scheduleAt(timeline, after)) !== 'mature') continue;
-		if (classifySchedule(scheduleAt(timeline, before)) === 'mature') continue;
+		if (!isMatureOrBeyond(wordStage(scheduleAt(timeline, after)))) continue;
+		if (isMatureOrBeyond(wordStage(scheduleAt(timeline, before)))) continue;
 		n += 1;
 	}
 	return n;

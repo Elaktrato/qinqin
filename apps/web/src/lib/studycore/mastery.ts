@@ -7,19 +7,16 @@ import { scheduleFor, type Schedule } from './scheduler';
 import type { StudyClock } from './studyClock';
 import type { ReviewEvent, StudyCard, StudyCardKind } from './types';
 
-/** The five bands the mastery map colours. */
-export type MasteryStage = 'unknown' | 'fresh' | 'learning' | 'mature' | 'learned';
+import { MASTERY_THRESHOLD, charStage, type Stage } from '$lib/stages/stages';
 
-/**
- * The lower edge of the `learned` band: a character at or above this
- * score counts as mastered. The single source for every consumer.
- */
-export const MASTERY_THRESHOLD = 80;
+/** The lower edge of Mastered (80), from the stage module. */
+export { MASTERY_THRESHOLD };
 
 export interface CharMastery {
 	/** 0–100, the rounded mean of the per-card strength. */
 	score: number;
-	stage: MasteryStage;
+	/** The stage of the score (lib/stages `charStage`). */
+	stage: Stage;
 	/** Reviewed cards whose written form contains the character. */
 	reviewedCards: number;
 	/**
@@ -60,20 +57,8 @@ export function cardScore(stability: number): number {
 	return Math.round(100 * cardStrength(stability));
 }
 
-/**
- * stageOf maps a 0–100 score to its colour band. Zero is its own band:
- * no reviewed card means "unknown" rather than a weak "fresh".
- */
-export function stageOf(score: number): MasteryStage {
-	if (score === 0) return 'unknown';
-	if (score < 25) return 'fresh';
-	if (score < 50) return 'learning';
-	if (score < MASTERY_THRESHOLD) return 'mature';
-	return 'learned';
-}
-
 function unknownMastery(): CharMastery {
-	return { score: 0, stage: 'unknown', reviewedCards: 0 };
+	return { score: 0, stage: 'none', reviewedCards: 0 };
 }
 
 /**
@@ -151,7 +136,7 @@ export function masteryFromSchedules(
 		const score = Math.round((100 * total.sum) / total.count);
 		mastery.set(char, {
 			score,
-			stage: stageOf(score),
+			stage: charStage(score),
 			reviewedCards: total.count,
 			...(total.suspended > 0 ? { suspended: total.suspended } : {})
 		});

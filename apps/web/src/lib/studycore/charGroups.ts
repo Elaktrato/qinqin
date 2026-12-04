@@ -5,9 +5,10 @@
 
 import type { CharRow, Scheme } from '$lib/api/types';
 import { t, type MessageKey } from '$lib/i18n';
-import { MASTERY_THRESHOLD, stageOf, type CharMastery, type MasteryStage } from './mastery';
+import { MASTERY_THRESHOLD, type CharMastery } from './mastery';
+import { charStage, type Stage } from '$lib/stages/stages';
 
-export type Stage = MasteryStage;
+export type { Stage };
 
 // Re-exported from mastery.ts, the single source of the `learned` edge.
 export { MASTERY_THRESHOLD };
@@ -336,13 +337,13 @@ export function cellStates(
 			}
 		}
 		const paused = reviewedCards > 0 && suspended === reviewedCards;
-		return { char: row, score, stage: stageOf(score), reviewedCards, ...(paused ? { paused: true as const } : {}) };
+		return { char: row, score, stage: charStage(score), reviewedCards, ...(paused ? { paused: true as const } : {}) };
 	});
 }
 
 /** sectionStats counts a section's cells per stage and those learned. */
 export function sectionStats(cells: readonly CellState[]): SectionStats {
-	const byStage: Record<Stage, number> = { unknown: 0, fresh: 0, learning: 0, mature: 0, learned: 0 };
+	const byStage: Record<Stage, number> = { none: 0, new: 0, learning: 0, young: 0, mature: 0, mastered: 0 };
 	let learned = 0;
 	for (const cell of cells) {
 		byStage[cell.stage] += 1;
@@ -390,11 +391,11 @@ function haystackOf(row: CharRow): string {
 function matchesStage(cell: CellState, filter: StageFilter): boolean {
 	switch (filter) {
 		case 'not-started':
-			return cell.stage === 'unknown';
+			return cell.stage === 'none';
 		case 'learning':
-			return cell.stage !== 'unknown' && cell.stage !== 'learned';
+			return cell.stage !== 'none' && cell.stage !== 'mastered';
 		case 'learned':
-			return cell.stage === 'learned';
+			return cell.stage === 'mastered';
 		default:
 			return true;
 	}

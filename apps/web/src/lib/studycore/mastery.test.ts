@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 
 import charMasteryFixture from '../../../../../docs/contracts/decks/char-mastery.json';
 import { DEFAULT_W } from './fsrsParams';
-import { cardScore, masteryForChars, masteryFromSchedules, MASTERY_KINDS, MAX_STABILITY_DAYS, stageOf, type CharMastery } from './mastery';
+import { cardScore, masteryForChars, masteryFromSchedules, MASTERY_KINDS, MAX_STABILITY_DAYS, type CharMastery } from './mastery';
 import { scheduleFor, type Schedule } from './scheduler';
 import type { ReviewEvent, ReviewGrade, StudyCard } from './types';
 import * as build from '$lib/testing/study';
@@ -64,12 +64,12 @@ describe('masteryForChar', () => {
 
 		expect(masteryForChar('猫', cards, [], NOW)).toEqual({
 			score: 0,
-			stage: 'unknown',
+			stage: 'none',
 			reviewedCards: 0
 		});
 		expect(masteryForChar('猫', cards, goodHistory('other', [0]), NOW)).toEqual({
 			score: 0,
-			stage: 'unknown',
+			stage: 'none',
 			reviewedCards: 0
 		});
 	});
@@ -80,7 +80,7 @@ describe('masteryForChar', () => {
 		expect(result.reviewedCards).toBe(1);
 		expect(result.score).toBeGreaterThan(0);
 		expect(result.score).toBeLessThan(25);
-		expect(result.stage).toBe('fresh');
+		expect(result.stage).toBe('new');
 	});
 
 	it('ranks a longer spaced history higher than a single review', () => {
@@ -93,15 +93,15 @@ describe('masteryForChar', () => {
 		);
 
 		expect(long.score).toBeGreaterThan(short.score);
-		expect(long.stage).toBe('learned');
+		expect(long.stage).toBe('mastered');
 	});
 
 	it('derives the stage from the score band', () => {
 		const cases: Array<{ offsets: number[]; stage: string }> = [
-			{ offsets: [0], stage: 'fresh' },
+			{ offsets: [0], stage: 'new' },
 			{ offsets: [0, 1], stage: 'learning' },
-			{ offsets: [0, 1, 11], stage: 'mature' },
-			{ offsets: [0, 1, 11, 41], stage: 'learned' }
+			{ offsets: [0, 1, 11], stage: 'young' },
+			{ offsets: [0, 1, 11, 41], stage: 'mastered' }
 		];
 
 		for (const { offsets, stage } of cases) {
@@ -196,7 +196,7 @@ describe('masteryForChar', () => {
 
 		expect(masteryForChar('猫', [legacy], history, NOW)).toEqual({
 			score: 0,
-			stage: 'unknown',
+			stage: 'none',
 			reviewedCards: 0
 		});
 	});
@@ -224,7 +224,7 @@ describe('masteryForChars across card kinds', () => {
 		const map = masteryForChars(['猫', '爱', '狗'], cards, reviews, NOW, DEFAULT_W, IDENTITY_CLOCK);
 		expect(map.get('猫')?.reviewedCards).toBe(2);
 		expect(map.get('爱')?.reviewedCards).toBe(1);
-		expect(map.get('狗')?.stage).toBe('unknown');
+		expect(map.get('狗')?.stage).toBe('none');
 	});
 
 	it('ignores a non-vocab card without a snapshot', () => {
@@ -274,12 +274,12 @@ describe('masteryForChars', () => {
 
 		expect(masteryForChars([''], cards, history, NOW, DEFAULT_W, IDENTITY_CLOCK).get('')).toEqual({
 			score: 0,
-			stage: 'unknown',
+			stage: 'none',
 			reviewedCards: 0
 		});
 		expect(masteryForChar('', cards, history, NOW)).toEqual({
 			score: 0,
-			stage: 'unknown',
+			stage: 'none',
 			reviewedCards: 0
 		});
 	});
@@ -288,7 +288,7 @@ describe('masteryForChars', () => {
 		const map = masteryForChars(['猫', '狗'], [card('c1', '猫')], goodHistory('c1', [0]), NOW, DEFAULT_W, IDENTITY_CLOCK);
 
 		expect(map.size).toBe(2);
-		expect(map.get('狗')).toEqual({ score: 0, stage: 'unknown', reviewedCards: 0 });
+		expect(map.get('狗')).toEqual({ score: 0, stage: 'none', reviewedCards: 0 });
 	});
 
 	it('counts one card once per character even when the written form repeats it', () => {
@@ -302,26 +302,6 @@ describe('masteryForChars', () => {
 
 	it('returns an empty map for no characters', () => {
 		expect(masteryForChars([], [card('c1', '猫')], goodHistory('c1', [0]), NOW, DEFAULT_W, IDENTITY_CLOCK).size).toBe(0);
-	});
-});
-
-describe('stageOf', () => {
-	it('maps the exact band boundaries', () => {
-		const cases: Array<[number, string]> = [
-			[0, 'unknown'],
-			[1, 'fresh'],
-			[24, 'fresh'],
-			[25, 'learning'],
-			[49, 'learning'],
-			[50, 'mature'],
-			[79, 'mature'],
-			[80, 'learned'],
-			[100, 'learned']
-		];
-
-		for (const [score, stage] of cases) {
-			expect(stageOf(score), String(score)).toBe(stage);
-		}
 	});
 });
 
@@ -383,7 +363,7 @@ describe('masteryFromSchedules', () => {
 		const expected = Math.round((cardScore(150) + cardScore(5)) / 2);
 		expect(Math.abs(m.get('好')!.score - expected)).toBeLessThanOrEqual(1);
 		expect(m.get('好')!.reviewedCards).toBe(2);
-		expect(m.get('学')).toEqual({ score: 0, stage: 'unknown', reviewedCards: 0 });
+		expect(m.get('学')).toEqual({ score: 0, stage: 'none', reviewedCards: 0 });
 	});
 
 	it('equals masteryForChars with the replayed schedules', () => {
@@ -409,14 +389,12 @@ describe('docs/contracts/decks/char-mastery.json', () => {
 		masteryKinds: string[];
 		maxStabilityDays: number;
 		cases: { name: string; chars: string[]; cards: StudyCard[]; schedules: Record<string, number | null>; expect: Record<string, CharMastery> }[];
-		stages: { score: number; stage: string }[];
 	};
-	it('has the kinds and the stage bands', () => {
+	it('has the kinds (the stage bands are stages/stages.json)', () => {
 		expect(fixture.rule).toBe('decks/char-mastery');
 		expect([...MASTERY_KINDS]).toEqual(fixture.masteryKinds);
 		expect(MAX_STABILITY_DAYS).toBe(fixture.maxStabilityDays);
 		expect(cardScore(fixture.maxStabilityDays)).toBe(100);
-		for (const s of fixture.stages) expect(stageOf(s.score), String(s.score)).toBe(s.stage);
 	});
 	for (const c of fixture.cases) {
 		it(c.name, () => {

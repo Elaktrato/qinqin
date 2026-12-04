@@ -50,7 +50,17 @@ const NEW_TOKENS: Record<string, string> = {
 	'--focus-ring-offset': '2px',
 	'--hit': '2.75rem',
 	'--layer-float': '50',
-	'--layer-modal': '100'
+	'--layer-modal': '100',
+	'--weight-bold': '700',
+	'--weight-heavy': '800',
+	'--font-size-section': '0.75rem',
+	'--tracking-section': '0.06em',
+	'--control-primary': '3.25rem',
+	'--control-secondary': '3rem',
+	'--row-min': '2.875rem',
+	'--outline-width': '1.5px',
+	'--radius-button': 'calc(var(--radius) + 8px)',
+	'--radius-sheet': 'calc(var(--radius) + 18px)'
 };
 
 describe('fixed scale tokens', () => {

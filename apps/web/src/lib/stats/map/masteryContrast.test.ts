@@ -25,7 +25,7 @@ describe('mastery text contrast (the plan’s m0-m4 ≥ 4.5:1 check)', () => {
 		const css = styleOf(grid);
 		expect(grid).toMatch(/<span class="glyph">\{cell\.char\.c\}<\/span>/);
 		expect(css).toMatch(/\.glyph\s*\{[^}]*background:\s*var\(--panel\)/);
-		for (const stage of ['fresh', 'learning', 'mature', 'learned']) {
+		for (const stage of ['new', 'learning', 'young', 'mature', 'mastered']) {
 			expect(css).toMatch(new RegExp(`\\.st-${stage}\\s*\\{[^}]*color:\\s*var\\(--text\\)`));
 		}
 		expect(css).not.toMatch(/\.st-mature\s*\{[^}]*--on-accent/);
@@ -41,8 +41,8 @@ describe('mastery text contrast (the plan’s m0-m4 ≥ 4.5:1 check)', () => {
 	});
 
 	it('stage 0 keeps no ramp fill: its outlined tile is transparent', () => {
-		expect(styleOf(grid)).toMatch(/\.st-unknown\s*\{[^}]*background:\s*transparent/);
-		expect(styleOf(grid)).toMatch(/\.st-unknown\s+\.glyph\s*\{[^}]*background:\s*transparent/);
+		expect(styleOf(grid)).toMatch(/\.st-none\s*\{[^}]*background:\s*transparent/);
+		expect(styleOf(grid)).toMatch(/\.st-none\s+\.glyph\s*\{[^}]*background:\s*transparent/);
 	});
 
 	it('the stage-0 outlines use --muted, at least 3:1 on every built-in panel', () => {

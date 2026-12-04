@@ -967,3 +967,12 @@ One new key, `admin.bulk.preview.passwordless`, read by two native-teacher agent
 no tools). Both proposed a rewrite; applied as they agreed (German: both the same text, the passive „wird abgemeldet“
 and „Anmeldung über einen Anmeldedienst“, since an account does not sign itself in; Japanese: 「該当するアカウント」 for
 any count, and R2's 「ログイン用サービスを利用しています」 against the doubled ログイン).
+
+## Study stages (2026-12-04, #354)
+
+Seven new keys (`study.stage.none|new|learning|young|mature|mastered`, `stats.wordStateSummary.mastered`) and two
+summary fragments for context, read by two native-Japanese teacher agents (R1, R2, `claude -p --effort high`, no
+tools). R1: all OK (習得 for Mastered). R2: 習熟 instead of 習得, since 習得 only says "acquired" and may not read as
+above 定着. Applied R2's 習熟 for `study.stage.mastered` and `stats.wordStateSummary.mastered` (the glossary row
+follows). Not taken here: both noted that the summary joins its fragments with ", " (`wordStateSummary`, an older
+code path); left for the area issue that rebuilds the word-state bar (#363).

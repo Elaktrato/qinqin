@@ -25,6 +25,7 @@
 	import Tooltip from '../Tooltip.svelte';
 	import { LUCIDE_NAMES, type IconName } from '../icons/lucide';
 	import PitchLines from '$lib/speaking/PitchLines.svelte';
+	import { STAGE_INFO } from '$lib/stages/stages';
 
 	const icons = Object.keys(LUCIDE_NAMES) as IconName[];
 	// Speaking (#213): a model saying a 2nd then a 4th tone, and a take whose 4th tone falls too little, with a gap
@@ -167,6 +168,22 @@
 		</div>
 	</section>
 
+	<section data-gallery="Tokens">
+		<h2>Stage scale and chart series</h2>
+		<!-- The colour tokens #354 adds (docs/contracts/themes/README.md, Derived tokens): the study stages of
+		     lib/stages with their names, and the four chart series. -->
+		<ul class="row swatches" aria-label="Stages">
+			{#each STAGE_INFO as item (item.stage)}
+				<li><span class="swatch st-{item.stage}" aria-hidden="true"></span>{item.label}</li>
+			{/each}
+		</ul>
+		<ul class="row swatches" aria-label="Chart series">
+			{#each [1, 2, 3, 4] as n (n)}
+				<li><span class="swatch chart-{n}" aria-hidden="true"></span>Series {n}</li>
+			{/each}
+		</ul>
+	</section>
+
 	<section data-gallery="Stat">
 		<h2>Numbers</h2>
 		<div class="row stats">
@@ -296,5 +313,51 @@
 	}
 	.term {
 		font-size: var(--font-size-xl);
+	}
+	.swatches {
+		list-style: none;
+		padding: 0;
+	}
+	.swatches li {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--space-2);
+	}
+	.swatch {
+		display: inline-block;
+		width: 2.5rem;
+		height: 0.75rem;
+		border-radius: 3px;
+	}
+	.st-none {
+		box-sizing: border-box;
+		border: 1px solid var(--stage-none);
+	}
+	.st-new {
+		background: var(--stage-new);
+	}
+	.st-learning {
+		background: var(--stage-learning);
+	}
+	.st-young {
+		background: var(--stage-young);
+	}
+	.st-mature {
+		background: var(--stage-mature);
+	}
+	.st-mastered {
+		background: var(--stage-mastered);
+	}
+	.chart-1 {
+		background: var(--chart-1);
+	}
+	.chart-2 {
+		background: var(--chart-2);
+	}
+	.chart-3 {
+		background: var(--chart-3);
+	}
+	.chart-4 {
+		background: var(--chart-4);
 	}
 </style>

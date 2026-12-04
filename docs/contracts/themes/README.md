@@ -80,10 +80,12 @@ checks like any other; the web shows the table with the result in words, not by 
 
 ## Derived tokens
 
-Never in a theme file; computed by every client from the theme and the person's accent (design §6). Ratios are
-the rounded ones of the Contrast section. `alpha(c, p)` appends to `#rrggbb` the two lower-case hex digits of
-`floor((p*255 + 50)/100)` (14 → `24`, 24 → `3d`, 32 → `52`, 55 → `8c`, 58 → `94`, 100 → `ff`); the result is drawn
-over whatever surface it sits on (CSS `#rrggbbaa`, Compose ARGB).
+Never in a theme file; computed by every client from the theme and the person's accent (design §6; v0.11.0 design
+§6 for `hair`, `stages` and `charts`). Ratios are the rounded ones of the Contrast section. `alpha(c, p)` appends to
+`#rrggbb` the two lower-case hex digits of `floor((p*255 + 50)/100)` (14 → `24`, 16 → `29`, 24 → `3d`, 32 → `52`,
+41 → `69`, 55 → `8c`, 58 → `94`, 100 → `ff`); the result is drawn over whatever surface it sits on (CSS `#rrggbbaa`,
+Compose ARGB). `mix(a, b, p)` moves each channel of `a` toward `b` by `p` percent: `a + floor(((b − a)·p + 50)/100)`
+per channel (integer arithmetic; `floor` toward minus infinity, so both directions round half up).
 
 | Token | Rule |
 | --- | --- |
@@ -91,10 +93,11 @@ over whatever surface it sits on (CSS `#rrggbbaa`, Compose ARGB).
 | `accentKey` | the requested key when it is in `accentChoices`, else `defaultAccent` (also for no key, an unknown key, an accent below 3:1) |
 | `accent` | the colour of `accentKey` |
 | `onAccent` | `chrome` when `ratio(chrome, accent) >= ratio(#ffffff, accent)`, else `#ffffff` (text on a filled accent) |
-| `hair` | `alpha(line, 55)` — separators and outlines, 1px |
+| `hair` | `alpha(line, 55)` when `ratio(line, panel) >= 7` (the high-contrast themes keep strong lines); else `alpha(line, 41)` on a `light` theme and `alpha(muted, 16)` on a `dark` one — separators, 1px (qinqin Day gives the canvas `#e8f3f8` on white, Night the canvas `rgba(174,187,219,0.16)`) |
 | `accentTints` | `{"14", "32", "58", "100"}` → `alpha(accent, p)` |
 | `primaryWash`, `selectedWash` | `alpha(accent, 14)` — the one primary action's background; the selected reader word |
-| `mastery` | `[hair, tint 14, tint 32, tint 58, tint 100]` — stage 0 is an **outline** in `hair` (no fill), stages 1–4 fills |
+| `stages` | the study stages (`docs/contracts/stages/`): `{none: hair, new: tint 14, learning: tint 32, young: tint 58, mature: tint 100, mastered}` — `none` (not studied) is an **outline** (no fill), the others fills. `mastered` = `mix(accent, text, 65)` on a `light` theme, `mix(accent, text, 90)` on a `dark` one, or `text` when that mix is below 3:1 on `panel` (Day `#153760`, Night `#e7fdfe`; every built-in theme reaches 3:1 without the fallback, `builtin_test.go`) |
+| `charts` | the four series of a chart with several series, **fixed per scheme** (validated with the dataviz validator for Day and Night, design §6): `light` `[#0077b3, #f47230, #00b894, #f2a600]`, `dark` `[#338ced, #e76624, #00a888, #d28e05]`. A one-series chart uses `accent` or the stage colours. Measured, not required: on white the last three light series are 2.88, 2.54 and 2.05:1, so a chart always names its series in a legend or table (never colour alone) |
 | `readingAccent` | `accent` when `ratio(accent, panel) >= 4.5`, else `text` — small accent-coloured text (readings) |
 | `readableBad` | `bad` when `ratio(bad, panel) >= 4.5`, else `text` — error text; a non-colour cue (a bar in `bad`, a graphic at 3:1) marks it as an error either way |
 | `readableMuted` | `muted` when `ratio(muted, panel) >= 4.5`, else `text` — secondary text (hints, group labels); `muted` itself stays for non-text uses |
@@ -118,9 +121,11 @@ camelCase):
 | `--accent-14`, `--accent-32`, `--accent-58`, `--accent-100` | the accent tints |
 | `--primary-wash`, `--selected-wash`, `--highlight-wash` | the washes |
 | `--highlight-yellow`, `--highlight-green`, `--highlight-blue`, `--highlight-pink` | the highlight colours |
-| `--mastery-0` … `--mastery-4` | the mastery ramp |
+| `--stage-none`, `--stage-new`, `--stage-learning`, `--stage-young`, `--stage-mature`, `--stage-mastered` | `stages` |
+| `--chart-1` … `--chart-4` | `charts` |
 
-Fixture: `derive.json` (the alpha table; Mocha and Latte, an accent below 3:1, an unknown and a missing accent,
+Fixture: `derive.json` (the alpha table; qinqin Day and Night as built in, the high-contrast dark theme's strong
+hairline, a Mastered below 3:1 that falls back to `text`; Mocha and Latte, an accent below 3:1, an unknown and a missing accent,
 a theme whose every accent fails, both sides of the 4.5 and 3 roundings, `readableBad`, `readableMuted` and a grade (`readableGrades.hard`) on both sides of 4.5, Gruvbox as built in, the
 highlight hues with a half step rounding up, the focus ring on both sides of 3 on `raised` and below 3 on `chrome`).
 
@@ -137,10 +142,14 @@ values. The person's adjustments scale two of them: `--radius` (corners: 4 / 10 
 | `--space-1` … `--space-6` | 0.25, 0.5, 0.75, 1, 1.5, 2rem, each times `--space` |
 | `--icon-s`, `--icon-m`, `--icon-l` | 16, 20, 24px |
 | `--shadow-float` | `0 1px 3px rgb(0 0 0 / 0.12), 0 12px 32px -12px rgb(0 0 0 / 0.35)` — menus, popups and sheets only |
-| `--font-size-label` | `0.78125rem` — 12.5px labels (sentence case, `--readable-muted`, never all caps) |
+| `--font-size-label` | `0.78125rem` — 12.5px labels (sentence case, `--readable-muted`; only section headings are upper case) |
 | `--weight-regular` | `400` — body text and big numbers |
 | `--weight-medium` | `500` — emphasis inside text, big numbers that need a little weight |
-| `--weight-strong` | `600` — headings, the selected tab, the primary action; type never goes above it |
+| `--weight-strong` | `600` — headings, the selected tab, the primary action |
+| `--weight-bold` | `700` — section headings, the selected underline tab (v0.11.0 design §5) |
+| `--weight-heavy` | `800` — screen titles, big numbers, the active tab or row; type never goes above it (v0.11.0 design §5) |
+| `--font-size-section` | `0.75rem` — 12px section headings: `--weight-bold`, upper case, `--tracking-section`, `--readable-muted`, a 1px `--line` rule under them (v0.11.0 design §5) |
+| `--tracking-section` | `0.06em` — the section heading's letter spacing |
 | `--line-tight` | `1.15` — big numbers, headings |
 | `--line-body` | `calc(1.5 * var(--line-scale, 1))` — running text, 1.5 times the person's line spacing (#234; the reader sets its own ~2.2 for ruby, scaled the same way) |
 | `--tracking-tight` | `-0.01em` — big numbers |
@@ -150,6 +159,12 @@ values. The person's adjustments scale two of them: `--radius` (corners: 4 / 10 
 | `--focus-ring` | `2px solid var(--focus-colour)` — every `:focus-visible` outline (forced colours: `Highlight`) |
 | `--focus-ring-offset` | `2px` |
 | `--hit` | `2.75rem` — the smallest touch target (44px) on coarse pointers |
+| `--control-primary` | `3.25rem` — the one primary button of a view, 52px high (v0.11.0 design §5) |
+| `--control-secondary` | `3rem` — secondary buttons, 48px high |
+| `--row-min` | `2.875rem` — the lowest row (46px; rows are 46–58px with a 1px `--hair` under each) |
+| `--outline-width` | `1.5px` — secondary buttons and tag outlines |
+| `--radius-button` | `calc(var(--radius) + 8px)` — buttons: 18px with the default corners, following the person's corner setting |
+| `--radius-sheet` | `calc(var(--radius) + 18px)` — the top corners of a bottom sheet: 28px with the default corners |
 | `--layer-float` | `50` — menus, popups, tooltips |
 | `--layer-modal` | `100` — dialogs and sheets |
 
@@ -180,9 +195,11 @@ components.
   underline; secondary's outline turns `--line`).
   Secondary actions are a `--hair` outline or plain text. A filled accent (`--accent` behind `--on-accent`) is
   rare.
-- **Type tops out at 600** (`--weight-strong`). Big numbers are `--weight-regular`, large, `--line-tight`,
-  `--tracking-tight`. Labels are sentence case, `--font-size-label`, `--readable-muted` — no all-caps labels.
-  Secondary text is `--readable-muted`, never faded with `opacity`.
+- **Type** (changed in v0.11.0, design §5): titles, big numbers and the active tab or row go up to 800
+  (`--weight-heavy`); body 400–600. Section headings are `--font-size-section`, `--weight-bold`, upper case,
+  `--tracking-section`, `--readable-muted`, with a 1px `--line` rule under them; every other label is sentence
+  case, `--font-size-label`, `--readable-muted`. Secondary text is `--readable-muted`, never faded with `opacity`.
+  The base components below move to these rules with the component library (#355); until then they stay at 600.
 - **Icons:** line icons, 1.5 stroke on a 24 grid, `currentColor` (`--icon-s/m/l`). Icon-only buttons always have
   an accessible name and a tooltip on hover and keyboard focus.
 - **Fields are an underline** (`--line`, 2px `--accent` when focused), not a box.
@@ -337,7 +354,8 @@ accents), Dracula (muted 3.03 / 3.36, on raised 1.94), Nord (`bad` 3.05, muted o
 muted on raised 4.17), Solarized Light (text on chrome 4.39, muted, `bad` 4.29, a grade, three accents), Solarized
 Dark (muted on chrome and raised 4.11, `bad` 3.25), Catppuccin Frappé, Everforest and Kanagawa (muted on raised
 4.26, 4.44, 4.34). All eleven house themes (`qinqin` and `qinqin-extras`) pass every check of the review, with no
-pair below its minimum (measured 2026-11-18; the high-contrast pair 2026-12-01).
+pair below its minimum (measured 2026-11-18; the high-contrast pair 2026-12-01; qinqin Day and Night with their v0.11.0
+values 2026-12-04: Day's softened grades are 3.76–4.59:1 on white, so their names use `readableGrades`).
 
 **High contrast** (#234): `qinqin-contrast-light` (accent `blue`) and `qinqin-contrast-dark` (accent `yellow`) reach
 **7:1** (WCAG AAA) for `text`, `muted`, `good`, `warn`, `bad`, the four grades and every accent on `panel`, `chrome`
