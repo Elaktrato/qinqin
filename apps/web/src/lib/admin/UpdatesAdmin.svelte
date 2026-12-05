@@ -106,9 +106,4 @@
 		overflow: auto;
 		font: inherit;
 	}
-	.choice {
-		display: flex;
-		gap: var(--space-2, 0.5rem);
-		align-items: flex-start;
-	}
 </style>

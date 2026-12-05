@@ -411,10 +411,6 @@
 		min-width: 0;
 	}
 
-	.workspace h4 {
-		margin: 0;
-		overflow-wrap: anywhere;
-	}
 
 	.chips,
 	.actions,
