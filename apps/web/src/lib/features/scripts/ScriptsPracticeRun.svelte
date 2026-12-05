@@ -142,7 +142,7 @@
 				showText
 			/>
 		</div>
-		<div class="prompt">
+		<div class="prompt" class:compact={q.mode === 'write' || q.mode === 'type'}>
 			<p class="ask">{promptLabel(mode)}</p>
 			{#if !promptHidden}<span class="shown" lang={q.mode === 'recognise' || q.mode === 'read' ? system.language : undefined}>{q.prompt}</span>{/if}
 			{#if q.speak !== null}
@@ -231,6 +231,18 @@
 		gap: var(--space-2);
 		min-height: 12rem;
 		text-align: center;
+	}
+
+	/* Writing and typing need the room below: the prompt stays one line high. */
+	.prompt.compact {
+		flex: none;
+		flex-direction: row;
+		flex-wrap: wrap;
+		min-height: 0;
+	}
+
+	.compact .shown {
+		font-size: var(--font-size-xxl);
 	}
 
 	.ask,
