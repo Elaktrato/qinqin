@@ -57,6 +57,7 @@ export const FEATURE_FOLDERS = [
 	'announcements',
 	'challenges',
 	'classes',
+	'community',
 	'corrections',
 	'entry',
 	'friends',
@@ -69,7 +70,9 @@ export const FEATURE_FOLDERS = [
 	'milestones',
 	'notebook',
 	'notes',
+	'notifications',
 	'placement',
+	'profiles',
 	'pwa',
 	'reminders',
 	'safety',
@@ -131,8 +134,12 @@ export const ROUTE_FEATURES: Record<string, string> = {
 	'+page.svelte': 'widgets',
 	account: 'account',
 	announcements: 'announcements',
-	// The Community place (#356): tiles of the community pages, part of the frame.
-	community: 'frame',
+	// The Community place (#356, #364): its tabs.
+	community: 'community',
+	// The inbox behind the bell (#365) and the profiles (#364).
+	notifications: 'notifications',
+	people: 'profiles',
+	profile: 'profiles',
 	assignments: 'classes',
 	challenges: 'challenges',
 	corrections: 'corrections',
