@@ -2,11 +2,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('$app/navigation', () => ({ goto: vi.fn() }));
 
-import { newSession, studyContext, type TestContext } from '$lib/testing/context';
-import { StudyServer } from '$lib/testing/studyServer';
-import { cardRow, type CardRow, type DeckRow } from '$lib/studycore/rows';
-import { getStudyData } from '$lib/studycore/data';
-import * as build from '$lib/testing/study';
+import { newSession, studyContext, type TestContext } from '#lib/testing/context.ts';
+import { StudyServer } from '#lib/testing/studyServer.ts';
+import { cardRow, type CardRow, type DeckRow } from '#lib/studycore/rows.ts';
+import { getStudyData } from '#lib/studycore/data.ts';
+import * as build from '#lib/testing/study.ts';
 import { addCourseCards, courseDeckId, markCourseKnown, planCourseCards, recordFirstReviews, uncardedMetWords } from './cards';
 import { testCourse } from './testing/course';
 

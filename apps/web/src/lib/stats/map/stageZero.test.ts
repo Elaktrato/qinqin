@@ -7,11 +7,11 @@
 // The map cell is the
 // design's 1px solid outline (mock .mc.m0), the legend/bar swatches dashed.
 import { describe, expect, it } from 'vitest';
-import { ratio } from '$lib/theme/contrast';
-import { BUILTIN_THEMES } from '$lib/theme/testing/builtinThemes';
+import { ratio } from '#lib/theme/contrast.ts';
+import { BUILTIN_THEMES } from '#lib/theme/testing/builtinThemes.ts';
 import grid from './CharGrid.svelte?raw';
 import bar from './MapStageBar.svelte?raw';
-import summary from '$lib/widgets/CharacterMapSummary.svelte?raw';
+import summary from '#lib/widgets/CharacterMapSummary.svelte?raw';
 import tip from './CellTip.svelte?raw';
 import page from '../../../routes/stats/characters/+page.svelte?raw';
 

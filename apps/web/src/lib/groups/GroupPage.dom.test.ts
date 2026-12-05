@@ -1,8 +1,8 @@
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$lib/api/groups', () => ({
+vi.mock('#lib/api/groups.ts', () => ({
 	getGroup: vi.fn(),
 	groupMembers: vi.fn(),
 	acceptGroup: vi.fn(),
@@ -15,14 +15,14 @@ vi.mock('$lib/api/groups', () => ({
 	revokeGroupInvite: vi.fn()
 }));
 
-vi.mock('$lib/api/announcements', () => ({
+vi.mock('#lib/api/announcements.ts', () => ({
 	managedAnnouncements: vi.fn(async () => ({ announcements: [], mail: false })),
 	createAnnouncement: vi.fn(),
 	updateAnnouncement: vi.fn(),
 	deleteAnnouncement: vi.fn()
 }));
 
-vi.mock('$lib/api/classes', () => ({
+vi.mock('#lib/api/classes.ts', () => ({
 	groupAssignments: vi.fn(async () => []),
 	assignmentProgress: vi.fn(async () => []),
 	createAssignment: vi.fn(),
@@ -31,8 +31,8 @@ vi.mock('$lib/api/classes', () => ({
 	markAssignment: vi.fn()
 }));
 
-vi.mock('$lib/classes/targets', () => ({ loadTargets: vi.fn(async () => []) }));
-vi.mock('$lib/api/activityFeed', () => ({
+vi.mock('#lib/classes/targets.ts', () => ({ loadTargets: vi.fn(async () => []) }));
+vi.mock('#lib/api/activityFeed.ts', () => ({
 	groupFeed: vi.fn(async () => []),
 	feedPreview: vi.fn(async () => []),
 	loadFeedSharing: vi.fn(async () => ({ kinds: { streak: false, unit: false, section: false, level: false, deck: false }, groups: [] })),
@@ -40,9 +40,9 @@ vi.mock('$lib/api/activityFeed', () => ({
 	reactToItem: vi.fn()
 }));
 
-import * as api from '$lib/api/groups';
-import { ApiError } from '$lib/api/client';
-import { primaryActions } from '$lib/ui/testing/primary';
+import * as api from '#lib/api/groups.ts';
+import { ApiError } from '#lib/api/client.ts';
+import { primaryActions } from '#lib/ui/testing/primary.ts';
 import GroupPage from './GroupPage.svelte';
 
 let ctx: TestContext = testContext();

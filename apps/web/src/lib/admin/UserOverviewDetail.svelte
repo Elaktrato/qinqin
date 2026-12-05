@@ -2,12 +2,12 @@
 	// One user in the overview (#315): the same numbers over the last 30 learner days, the live sessions and the
 	// unexpired access tokens (never their names). The actions stay in Admin -> Users.
 	import { onMount } from 'svelte';
-	import { errorText } from '$lib/api/apiErrors';
-	import { getUserOverviewDetail, type OverviewDetail } from '$lib/api/overview';
-	import { t } from '$lib/i18n';
-	import { formatDate, formatDateTime } from '$lib/i18n/format';
-	import { adminSectionHref } from '$lib/settings/tabs';
-	import { Button, Dialog } from '$lib/ui';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { getUserOverviewDetail, type OverviewDetail } from '#lib/api/overview.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { formatDate, formatDateTime } from '#lib/i18n/format.ts';
+	import { adminSectionHref } from '#lib/settings/tabs.ts';
+	import { Button, Dialog } from '#lib/ui/index.ts';
 	import { formatSize } from './storageView';
 	import { chartBars, reviewsLine, sinceLabel, twoStepLabel } from './overviewView';
 

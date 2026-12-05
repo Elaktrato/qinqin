@@ -1,5 +1,5 @@
 // The browser add-on's public entry point (#406): everything apps/extension may use of the web code, and nothing
-// else. The add-on's pages and scripts import from `$lib/features/reader/addon` only, never from a file inside this
+// else. The add-on's pages and scripts import from `#lib/features/reader/addon/index.ts` only, never from a file inside this
 // folder (apps/web/tests/repo/folderRules.ts, `addonEntryFindings`), so a rename or a redesign of the web code behind
 // this list shows up here, in one file, and in the add-on's checks (the `addon` job of .github/workflows/build.yml).
 //

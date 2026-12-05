@@ -12,7 +12,7 @@ export function setsTitle(source: string): boolean {
 
 /**
  * featurePageImports: the page components lib/features/index.ts registers
- * (`feature(ID, 'title key', def, X)` with `import X from '$lib/...'`), as
+ * (`feature(ID, 'title key', def, X)` with `import X from '#lib/...'`), as
  * paths under src/lib.
  */
 export function featurePageImports(featuresSource: string): string[] {
@@ -20,7 +20,7 @@ export function featurePageImports(featuresSource: string): string[] {
 	for (const m of featuresSource.matchAll(/^import\s+(\w+)\s+from\s+'([^']+)';/gm)) imports.set(m[1], m[2]);
 	return [...featuresSource.matchAll(/^\s*feature\(\s*\w+,\s*'[^']+',\s*\w+,\s*(\w+)\s*\),?\s*$/gm)].map((c) => {
 		const path = imports.get(c[1]);
-		if (!path?.startsWith('$lib/')) throw new Error(`feature page component ${c[1]} has no $lib default import`);
-		return path.slice('$lib/'.length);
+		if (!path?.startsWith('#lib/')) throw new Error(`feature page component ${c[1]} has no #lib default import`);
+		return path.slice('#lib/'.length);
 	});
 }

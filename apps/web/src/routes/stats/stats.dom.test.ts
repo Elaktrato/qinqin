@@ -1,11 +1,11 @@
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, render, screen, within } from '@testing-library/svelte';
 import { createRawSnippet } from 'svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$app/state', () => import('$lib/testing/appState.svelte'));
+vi.mock('$app/state', () => import('#lib/testing/appState.svelte.ts'));
 
-import { setUrl } from '$lib/testing/appState.svelte';
+import { setUrl } from '#lib/testing/appState.svelte.ts';
 import Layout from './+layout.svelte';
 
 let ctx: TestContext = testContext();

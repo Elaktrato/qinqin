@@ -2,14 +2,14 @@
 // notes from the API, the feature credits from the core features (lib/features),
 // and the app's own credits. The page only renders what this returns.
 
-import type { SentencePack } from '$lib/api/packs';
-import type { ThemePack } from '$lib/api/themes';
-import type { ComponentPack, LemmaPack, StrokePack } from '$lib/api/types';
-import type { OriginPack } from '$lib/api/origins';
-import type { PitchPack } from '$lib/api/pitch';
-import type { FontList } from '$lib/api/fonts';
-import { t } from '$lib/i18n';
-import { licenseUrl } from '$lib/sources/licenses';
+import type { SentencePack } from '#lib/api/packs.ts';
+import type { ThemePack } from '#lib/api/themes.ts';
+import type { ComponentPack, LemmaPack, StrokePack } from '#lib/api/types.ts';
+import type { OriginPack } from '#lib/api/origins.ts';
+import type { PitchPack } from '#lib/api/pitch.ts';
+import type { FontList } from '#lib/api/fonts.ts';
+import { t } from '#lib/i18n/index.ts';
+import { licenseUrl } from '#lib/sources/licenses.ts';
 import { localLicensePath, type LicenseText, type SourceCredit } from './credits';
 import { cjkLang, parseNotice, safeHref, type NoticeParagraph } from './notice';
 

@@ -19,7 +19,7 @@
 	//   confirmPasskey     runs the passkey ceremony: its token, or null when cancelled (lib/account/reauthOffer's
 	//                      passkeyConfirmer); without it the sheet offers no passkey
 	import { tick } from 'svelte';
-	import { t } from '$lib/i18n';
+	import { t } from '#lib/i18n/index.ts';
 	import type { ReauthOffer, ReauthProof } from './reauth';
 	import ActionPair from './ActionPair.svelte';
 	import Button from './Button.svelte';

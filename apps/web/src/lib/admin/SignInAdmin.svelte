@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { ApiError } from '$lib/api/client';
-	import { errorText } from '$lib/api/apiErrors';
+	import { ApiError } from '#lib/api/client.ts';
+	import { errorText } from '#lib/api/apiErrors.ts';
 	import {
 		adminCreateProvider,
 		adminDeleteProvider,
@@ -9,10 +9,10 @@
 		adminUpdateProvider,
 		type AdminProvider,
 		type AdminProviders
-	} from '$lib/api/oidc';
-	import { t } from '$lib/i18n';
-	import { Button, Chip, Field, Section } from '$lib/ui';
-	import { useApp } from '$lib/context/context';
+	} from '#lib/api/oidc.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { Button, Chip, Field, Section } from '#lib/ui/index.ts';
+	import { useApp } from '#lib/context/context.ts';
 	import ReauthFields from './ReauthFields.svelte';
 	import { reauthBody, reauthError, reauthNeedsCode } from './reauth';
 	import { availabilityKey, blankDraft, draftOf, providerCreate, providerReauthNeeded, providerUpdate, type ProviderDraft } from './signInAdminView';

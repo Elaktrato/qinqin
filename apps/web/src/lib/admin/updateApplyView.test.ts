@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import contract from '../../../../../docs/contracts/updates/apply.json';
-import type { ApplyStatus, UpdateAttempt } from '$lib/api/adminUpdate';
+import type { ApplyStatus, UpdateAttempt } from '#lib/api/adminUpdate.ts';
 import {
 	BLOCKED_KEYS,
 	FAILURE_TEXT,

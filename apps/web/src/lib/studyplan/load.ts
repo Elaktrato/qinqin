@@ -3,24 +3,24 @@
 // target level (one request per level, held for the session), and the workspace's course while Courses is on. The
 // rules are progress.ts and pace.ts (docs/contracts/studyplan/); this module only gathers their input.
 
-import type { Course } from '$lib/api/courses';
-import { getSchemes } from '$lib/api/schemes';
-import type { Scheme, Workspace } from '$lib/api/types';
-import type { Session } from '$lib/context/session.svelte';
-import { COURSES_ID, FLASHCARDS_ID, featureEnabled } from '$lib/features';
-import type { FeatureSwitch } from '$lib/features/switches.svelte';
-import { workspaceCourse } from '$lib/features/courses/courseData';
-import { knownKeys } from '$lib/features/courses/progress';
-import { loadLevelItems } from '$lib/features/flashcards/decks/systemDeckItems';
-import { levelDecks } from '$lib/features/flashcards/decks/systemDecks';
-import { goalOn, type Goal } from '$lib/goals/goals';
-import { declarableSchemes } from '$lib/placement/levels';
-import { deriveCourseState, type CourseState } from '$lib/studycore/courseProgress';
-import { loadStudyHistory } from '$lib/studycore/data';
-import { effectiveLimits } from '$lib/studycore/limits';
-import type { StudyEvent } from '$lib/events';
-import type { StudyHistory } from '$lib/studycore/types';
-import { vacationRuns } from '$lib/studycore/vacation';
+import type { Course } from '#lib/api/courses.ts';
+import { getSchemes } from '#lib/api/schemes.ts';
+import type { Scheme, Workspace } from '#lib/api/types.ts';
+import type { Session } from '#lib/context/session.svelte.ts';
+import { COURSES_ID, FLASHCARDS_ID, featureEnabled } from '#lib/features/index.ts';
+import type { FeatureSwitch } from '#lib/features/switches.svelte.ts';
+import { workspaceCourse } from '#lib/features/courses/courseData.ts';
+import { knownKeys } from '#lib/features/courses/progress.ts';
+import { loadLevelItems } from '#lib/features/flashcards/decks/systemDeckItems.ts';
+import { levelDecks } from '#lib/features/flashcards/decks/systemDecks.ts';
+import { goalOn, type Goal } from '#lib/goals/goals.ts';
+import { declarableSchemes } from '#lib/placement/levels.ts';
+import { deriveCourseState, type CourseState } from '#lib/studycore/courseProgress.ts';
+import { loadStudyHistory } from '#lib/studycore/data.ts';
+import { effectiveLimits } from '#lib/studycore/limits.ts';
+import type { StudyEvent } from '#lib/events/index.ts';
+import type { StudyHistory } from '#lib/studycore/types.ts';
+import { vacationRuns } from '#lib/studycore/vacation.ts';
 import { planPace, type PlanPace } from './pace';
 import { planProgress, type PlanProgress, type ProgressCourse } from './progress';
 import type { StudyPlanRow } from './row';

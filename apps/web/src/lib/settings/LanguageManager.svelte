@@ -1,13 +1,13 @@
 <script lang="ts">
-	import { errorText } from '$lib/api/apiErrors';
+	import { errorText } from '#lib/api/apiErrors.ts';
 	import { onMount, tick } from 'svelte';
-	import { t } from '$lib/i18n';
-	import { languageUsage, registerLanguage, removeLanguage } from '$lib/api/adminLanguages';
-	import { listLanguages } from '$lib/api/languages';
-	import { listPacks } from '$lib/api/packs';
-	import { languageLabel } from '$lib/languages';
+	import { t } from '#lib/i18n/index.ts';
+	import { languageUsage, registerLanguage, removeLanguage } from '#lib/api/adminLanguages.ts';
+	import { listLanguages } from '#lib/api/languages.ts';
+	import { listPacks } from '#lib/api/packs.ts';
+	import { languageLabel } from '#lib/languages/index.ts';
 	import { inUseLines, languageRows, normalizeCode, type LanguageRow } from './languagesView';
-	import { Button, Field } from '$lib/ui';
+	import { Button, Field } from '#lib/ui/index.ts';
 
 	// Admin view of every known language: where its data comes from, how
 	// many workspaces use it, and registration/removal of data-only ones.

@@ -10,11 +10,11 @@
 	// landmark named like the desktop bar ("Main"), so landmark navigation
 	// reaches it directly.
 	import { page } from '$app/state';
-	import { t } from '$lib/i18n';
-	import Icon from '$lib/ui/Icon.svelte';
-	import Row from '$lib/ui/Row.svelte';
-	import TabBar, { type TabBarItem } from '$lib/ui/TabBar.svelte';
-	import Sheet from '$lib/ui/Sheet.svelte';
+	import { t } from '#lib/i18n/index.ts';
+	import Icon from '#lib/ui/Icon.svelte';
+	import Row from '#lib/ui/Row.svelte';
+	import TabBar, { type TabBarItem } from '#lib/ui/TabBar.svelte';
+	import Sheet from '#lib/ui/Sheet.svelte';
 	import { barItems, MORE } from './barItems';
 	import { onLeavePhoneFrame } from './breakpoint';
 	import { watchKeyboard } from './keyboard';

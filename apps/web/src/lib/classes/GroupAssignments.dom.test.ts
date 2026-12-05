@@ -1,8 +1,8 @@
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$lib/api/classes', () => ({
+vi.mock('#lib/api/classes.ts', () => ({
 	groupAssignments: vi.fn(),
 	assignmentProgress: vi.fn(),
 	createAssignment: vi.fn(),
@@ -10,11 +10,11 @@ vi.mock('$lib/api/classes', () => ({
 	deleteAssignment: vi.fn(),
 	markAssignment: vi.fn()
 }));
-vi.mock('$lib/classes/targets', () => ({ loadTargets: vi.fn() }));
+vi.mock('#lib/classes/targets.ts', () => ({ loadTargets: vi.fn() }));
 
-import * as api from '$lib/api/classes';
-import type { Assignment } from '$lib/api/classes';
-import { loadTargets } from '$lib/classes/targets';
+import * as api from '#lib/api/classes.ts';
+import type { Assignment } from '#lib/api/classes.ts';
+import { loadTargets } from '#lib/classes/targets.ts';
 import GroupAssignments from './GroupAssignments.svelte';
 
 let ctx: TestContext = testContext();

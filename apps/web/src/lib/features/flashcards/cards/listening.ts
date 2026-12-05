@@ -1,14 +1,14 @@
 // Listening cards (#135, docs/contracts/cards/listening.json): the front plays the word, the learner recalls its
 // meaning. What the device voice says, what the front can play, and why it cannot play anything.
 
-import type { AudioResolution } from '$lib/api/audio';
-import type { Entry } from '$lib/api/types';
-import { headwordClips } from '$lib/audio/button';
-import type { CardAudio } from '$lib/audio/cue';
-import { hasDeviceVoice } from '$lib/audio/player';
-import type { AudioSettings } from '$lib/audio/settings';
-import { profileOf } from '$lib/languages/profiles';
-import { nativeSpeech, probeVoice } from '$lib/native/speech';
+import type { AudioResolution } from '#lib/api/audio.ts';
+import type { Entry } from '#lib/api/types.ts';
+import { headwordClips } from '#lib/audio/button.ts';
+import type { CardAudio } from '#lib/audio/cue.ts';
+import { hasDeviceVoice } from '#lib/audio/player.ts';
+import type { AudioSettings } from '#lib/audio/settings.ts';
+import { profileOf } from '#lib/languages/profiles.ts';
+import { nativeSpeech, probeVoice } from '#lib/native/speech.ts';
 
 /**
  * listeningSpeakText: what the device voice says. Japanese speaks the card's pinned reading when it is one of the

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import fixture from '../../../../../../docs/contracts/segment/cases.json';
 import zhFixture from '../../../../../../docs/contracts/segment/zh-cases.json';
-import type { SegmentMatch } from '$lib/api/types';
+import type { SegmentMatch } from '#lib/api/types.ts';
 import { readingParts, unreachedEntries } from './readingText';
 
 // The fixture's tokens as /api/segment sends them with readings: offsets in

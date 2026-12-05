@@ -33,13 +33,13 @@
 	import TagList from '../TagList.svelte';
 	import UndoStrip from '../UndoStrip.svelte';
 	import type { ReauthOffer } from '../reauth';
-	import type { Stage } from '$lib/stages/stages';
+	import type { Stage } from '#lib/stages/stages.ts';
 	import Chip from '../Chip.svelte';
 	import Tag from '../Tag.svelte';
 	import Dialog from '../Dialog.svelte';
 	import Drawer from '../Drawer.svelte';
 	import Field from '../Field.svelte';
-	import Flag from '$lib/components/Flag.svelte';
+	import Flag from '#lib/components/Flag.svelte';
 	import Icon from '../Icon.svelte';
 	import IconButton from '../IconButton.svelte';
 	import Menu from '../Menu.svelte';
@@ -55,7 +55,7 @@
 	import LoadState from '../LoadState.svelte';
 	import { Resource } from '../resource.svelte';
 	import { LUCIDE_NAMES, type IconName } from '../icons/lucide';
-	import PitchLines from '$lib/speaking/PitchLines.svelte';
+	import PitchLines from '#lib/speaking/PitchLines.svelte';
 	import CourseStream from '../CourseStream.svelte';
 	import DoneCheck from '../DoneCheck.svelte';
 	import KoiField from '../KoiField.svelte';

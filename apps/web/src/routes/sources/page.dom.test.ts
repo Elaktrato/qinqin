@@ -3,10 +3,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-vi.mock('$app/state', () => import('$lib/testing/appState.svelte'));
+vi.mock('$app/state', () => import('#lib/testing/appState.svelte.ts'));
 vi.mock('$app/navigation', () => ({ goto: vi.fn(() => Promise.resolve()) }));
 
-import { primaryActions } from '$lib/ui/testing/primary';
+import { primaryActions } from '#lib/ui/testing/primary.ts';
 import Page from './+page.svelte';
 
 const pack = {

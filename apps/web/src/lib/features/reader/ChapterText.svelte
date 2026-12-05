@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { isImeKey } from '$lib/ui/ime';
+	import { isImeKey } from '#lib/ui/ime.ts';
 	import { onDestroy } from 'svelte';
 	import { planParagraph, type PlanSeg } from './chapterPlan';
 	import { DEFAULT_DISPLAY, fontStack, type ReaderDisplay } from './displaySettings';
@@ -8,11 +8,11 @@
 	import type { Run } from './paragraphText';
 	import { createReveal, type Reveal } from './reveal';
 	import { shownPieces, shownRuns, type Piece } from './smartReadings';
-	import { useRomanisation } from '$lib/languages/useRomanisation';
+	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
 	import type { LookupController } from './useLookup.svelte';
 	import type { WordRange } from './wordRanges';
 	import { uprightRanges } from './vertical';
-	import { useApp } from '$lib/context/context';
+	import { useApp } from '#lib/context/context.ts';
 	const app = useApp();
 
 	// Renders the chapter as real, selectable text. The markup is the

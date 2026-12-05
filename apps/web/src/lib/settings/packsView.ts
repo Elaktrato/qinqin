@@ -2,11 +2,11 @@
 // deliberate: a licence is only ever shown "as stated by the pack", and
 // nothing here says or hints that a licence was checked or is fine.
 
-import type { InstalledPack, PackType, StagedPack, StagedTheme } from '$lib/api/packs';
-import type { CatalogueRow } from '$lib/api/packages';
-import type { UploadProgress } from '$lib/api/upload';
-import { labelRecord, t, type MessageKey } from '$lib/i18n';
-import { formatNumber } from '$lib/i18n/format';
+import type { InstalledPack, PackType, StagedPack, StagedTheme } from '#lib/api/packs.ts';
+import type { CatalogueRow } from '#lib/api/packages.ts';
+import type { UploadProgress } from '#lib/api/upload.ts';
+import { labelRecord, t, type MessageKey } from '#lib/i18n/index.ts';
+import { formatNumber } from '#lib/i18n/format.ts';
 
 /** The heading over a pack's licence. */
 export function licenceLabel(): string {

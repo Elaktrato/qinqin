@@ -2,13 +2,13 @@
 	// The unit's reading text (#222, Ruling 23): every word the learner has not reached carries its reading (as the
 	// workspace's romanisation setting allows, #284) and is listed below with its gloss; the translation is one tap
 	// away. Words are found with the server's segmenter; offline the text shows plain.
-	import { getEntry } from '$lib/api/entries';
-	import { segmentWithReadings } from '$lib/api/segment';
-	import type { CourseText } from '$lib/api/courses';
-	import { studyLang } from '$lib/i18n/lang';
-	import { getLanguage, t } from '$lib/i18n';
-	import { useRomanisation } from '$lib/languages/useRomanisation';
-	import { Button } from '$lib/ui';
+	import { getEntry } from '#lib/api/entries.ts';
+	import { segmentWithReadings } from '#lib/api/segment.ts';
+	import type { CourseText } from '#lib/api/courses.ts';
+	import { studyLang } from '#lib/i18n/lang.ts';
+	import { getLanguage, t } from '#lib/i18n/index.ts';
+	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
+	import { Button } from '#lib/ui/index.ts';
 	import { shortGloss } from './flow';
 	import { readingParts, unreachedEntries, type ReadingPart } from './readingText';
 	import { titleText } from './roadmap';

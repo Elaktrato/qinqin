@@ -1,6 +1,6 @@
-import type { AdminUserDto } from '$lib/api/adminUsers';
-import { t, type MessageKey } from '$lib/i18n';
-import { formatRelative } from '$lib/i18n/format';
+import type { AdminUserDto } from '#lib/api/adminUsers.ts';
+import { t, type MessageKey } from '#lib/i18n/index.ts';
+import { formatRelative } from '#lib/i18n/format.ts';
 import { hasSecondStep } from './mfaResetView';
 import { userPatchNeedsReauth, type UserPatchChange } from './adminReauthRules';
 

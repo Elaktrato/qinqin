@@ -1,7 +1,7 @@
 // The pending change of a confirmed address (#378, docs/contracts/auth/email-change.json): what the account screen
 // says while it waits, and what the old address's link page says afterwards.
-import { t } from '$lib/i18n';
-import type { EmailChange, EmailChangeLinkResult } from '$lib/api/account';
+import { t } from '#lib/i18n/index.ts';
+import type { EmailChange, EmailChangeLinkResult } from '#lib/api/account.ts';
 
 export interface EmailChangeSteps {
 	title: string;

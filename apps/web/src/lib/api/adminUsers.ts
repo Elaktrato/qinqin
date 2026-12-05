@@ -1,5 +1,5 @@
 import { api } from './client';
-import type { Reauth } from '$lib/admin/reauth';
+import type { Reauth } from '#lib/admin/reauth.ts';
 
 export interface AdminUserDto {
 	id: number;

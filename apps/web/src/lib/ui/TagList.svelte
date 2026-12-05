@@ -7,7 +7,7 @@
 	//   tags   TagItem[] (lib/ui/tags.ts): { kind, label, lang? }
 	//   max    the most pills drawn, the count included (default 3)
 	//   label  the list's accessible name (default none)
-	import { t } from '$lib/i18n';
+	import { t } from '#lib/i18n/index.ts';
 	import Tag from './Tag.svelte';
 	import { TAG_MAX, orderTags, type TagItem } from './tags';
 

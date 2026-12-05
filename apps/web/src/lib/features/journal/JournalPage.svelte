@@ -1,19 +1,19 @@
 <script lang="ts">
-	import { t } from '$lib/i18n';
-	import { pageTitle } from '$lib/routing/pageTitle';
+	import { t } from '#lib/i18n/index.ts';
+	import { pageTitle } from '#lib/routing/pageTitle.ts';
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
 	import { onMount } from 'svelte';
-	import { getAiStatus } from '$lib/api/ai';
-	import { aiBanner as bannerOf } from '$lib/settings/aiSettingsView';
+	import { getAiStatus } from '#lib/api/ai.ts';
+	import { aiBanner as bannerOf } from '#lib/settings/aiSettingsView.ts';
 	import { aiButtonGate, entryTitle } from './editorLogic';
 	import EntryEditor from './EntryEditor.svelte';
 	import EntriesColumn from './EntriesColumn.svelte';
 	import JournalMargin from './JournalMargin.svelte';
 	import CorrectionSheet from './CorrectionSheet.svelte';
-	import { studyLang } from '$lib/i18n/lang';
-	import { PHONE_MEDIA_QUERY } from '$lib/frame/breakpoint';
-	import Button from '$lib/ui/Button.svelte';
+	import { studyLang } from '#lib/i18n/lang.ts';
+	import { PHONE_MEDIA_QUERY } from '#lib/frame/breakpoint.ts';
+	import Button from '#lib/ui/Button.svelte';
 	import PhotoImport from './PhotoImport.svelte';
 	import JournalSettingsView from './JournalSettings.svelte';
 	import TalkPage from './conversation/TalkPage.svelte';
@@ -21,7 +21,7 @@
 	import { getCapabilities } from './api';
 	import { journalHref, parseJournalRoute } from './route';
 	import type { Capabilities } from './types';
-	import { useSession } from '$lib/context/context';
+	import { useSession } from '#lib/context/context.ts';
 	const session = useSession();
 
 	let { rest }: { rest: string } = $props();

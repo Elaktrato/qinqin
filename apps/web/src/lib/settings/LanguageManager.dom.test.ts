@@ -1,18 +1,18 @@
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$lib/api/languages', () => ({ listLanguages: vi.fn() }));
-vi.mock('$lib/api/packs', () => ({ listPacks: vi.fn() }));
-vi.mock('$lib/api/adminLanguages', () => ({
+vi.mock('#lib/api/languages.ts', () => ({ listLanguages: vi.fn() }));
+vi.mock('#lib/api/packs.ts', () => ({ listPacks: vi.fn() }));
+vi.mock('#lib/api/adminLanguages.ts', () => ({
 	languageUsage: vi.fn(),
 	registerLanguage: vi.fn(),
 	removeLanguage: vi.fn()
 }));
 
-import { ApiError } from '$lib/api/client';
-import { languageUsage, registerLanguage, removeLanguage } from '$lib/api/adminLanguages';
-import { listLanguages } from '$lib/api/languages';
-import { listPacks } from '$lib/api/packs';
+import { ApiError } from '#lib/api/client.ts';
+import { languageUsage, registerLanguage, removeLanguage } from '#lib/api/adminLanguages.ts';
+import { listLanguages } from '#lib/api/languages.ts';
+import { listPacks } from '#lib/api/packs.ts';
 import LanguageManager from './LanguageManager.svelte';
 
 function setup() {

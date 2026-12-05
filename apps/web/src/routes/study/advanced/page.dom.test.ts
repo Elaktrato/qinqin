@@ -1,41 +1,41 @@
-import { StudyDays } from '$lib/time/studyDays';
+import { StudyDays } from '#lib/time/studyDays.ts';
 import type { MockInstance } from 'vitest';
-import { studyDay as studyDayOf } from '$lib/time/studyDay';
+import { studyDay as studyDayOf } from '#lib/time/studyDay.ts';
 /** One rule object, as the session's StudyDays caches it. */
 const SHARED_DAY = studyDayOf([]);
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { Scheme } from '$lib/api/types';
+import type { Scheme } from '#lib/api/types.ts';
 
 const { goto } = vi.hoisted(() => ({ goto: vi.fn(() => Promise.resolve()) }));
 vi.mock('$app/navigation', () => ({ goto }));
-vi.mock('$lib/api/schemes', () => ({
+vi.mock('#lib/api/schemes.ts', () => ({
 	getSchemes: vi.fn(),
 	getSchemeEntries: vi.fn(),
 	fetchSchemeCharacters: vi.fn()
 }));
-vi.mock('$lib/api/characters', () => ({ fetchCharacters: vi.fn() }));
-vi.mock('$lib/api/frequency', () => ({ getFrequencyPacks: vi.fn(async () => []) }));
-vi.mock('$lib/studycore/data', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/studycore/data')>()),
+vi.mock('#lib/api/characters.ts', () => ({ fetchCharacters: vi.fn() }));
+vi.mock('#lib/api/frequency.ts', () => ({ getFrequencyPacks: vi.fn(async () => []) }));
+vi.mock('#lib/studycore/data.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/studycore/data.ts')>()),
 	loadStudyData: vi.fn()
 }));
-vi.mock('$lib/features/flashcards/commands/decks', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/features/flashcards/commands/decks')>()),
+vi.mock('#lib/features/flashcards/commands/decks.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/features/flashcards/commands/decks.ts')>()),
 	saveDeckCardTypesForDecks: vi.fn()
 }));
 
-import { fetchCharacters } from '$lib/api/characters';
-import { getFrequencyPacks } from '$lib/api/frequency';
-import { fetchSchemeCharacters, getSchemeEntries, getSchemes } from '$lib/api/schemes';
-import { saveDeckCardTypesForDecks } from '$lib/features/flashcards/commands/decks';
-import { loadStudyData } from '$lib/studycore/data';
-import { defaultSetup, type StudySetup } from '$lib/features/flashcards/setup/setup';
-import { StudySetups } from '$lib/features/flashcards/setup/setupStore.svelte';
+import { fetchCharacters } from '#lib/api/characters.ts';
+import { getFrequencyPacks } from '#lib/api/frequency.ts';
+import { fetchSchemeCharacters, getSchemeEntries, getSchemes } from '#lib/api/schemes.ts';
+import { saveDeckCardTypesForDecks } from '#lib/features/flashcards/commands/decks.ts';
+import { loadStudyData } from '#lib/studycore/data.ts';
+import { defaultSetup, type StudySetup } from '#lib/features/flashcards/setup/setup.ts';
+import { StudySetups } from '#lib/features/flashcards/setup/setupStore.svelte.ts';
 import { tick } from 'svelte';
-import { studyDay } from '$lib/time/studyDay';
-import * as build from '$lib/testing/study';
+import { studyDay } from '#lib/time/studyDay.ts';
+import * as build from '#lib/testing/study.ts';
 import Page from './+page.svelte';
 
 let currentStudyDay!: MockInstance<StudyDays['day']>;

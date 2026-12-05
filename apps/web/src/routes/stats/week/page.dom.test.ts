@@ -1,30 +1,30 @@
-import { EventLog } from '$lib/events';
+import { EventLog } from '#lib/events/index.ts';
 import type { MockInstance } from 'vitest';
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, render, screen, waitFor } from '@testing-library/svelte';
 import { tick } from 'svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$app/state', () => import('$lib/testing/appState.svelte'));
+vi.mock('$app/state', () => import('#lib/testing/appState.svelte.ts'));
 vi.mock('$app/navigation', () => ({ goto: vi.fn(() => Promise.resolve()) }));
-vi.mock('$lib/weekly/loadWeek', () => ({ loadWeek: vi.fn(), loadWeekCharacters: vi.fn() }));
-vi.mock('$lib/milestones/loadMilestones', () => ({ loadMilestones: vi.fn(), markSeen: vi.fn() }));
-vi.mock('$lib/studycore/currentContext', () => ({ onContextStale: vi.fn(() => () => {}) }));
-vi.mock('$lib/studycore/data', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/studycore/data')>()),
+vi.mock('#lib/weekly/loadWeek.ts', () => ({ loadWeek: vi.fn(), loadWeekCharacters: vi.fn() }));
+vi.mock('#lib/milestones/loadMilestones.ts', () => ({ loadMilestones: vi.fn(), markSeen: vi.fn() }));
+vi.mock('#lib/studycore/currentContext.ts', () => ({ onContextStale: vi.fn(() => () => {}) }));
+vi.mock('#lib/studycore/data.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/studycore/data.ts')>()),
 	onStudyChange: vi.fn(() => () => {})
 }));
 
 import { goto } from '$app/navigation';
 import { fireEvent, within } from '@testing-library/svelte';
-import { loadMilestones, markSeen, type MilestonesView } from '$lib/milestones/loadMilestones';
-import { givenTimelines } from '$lib/weekly/replay';
-import { onContextStale } from '$lib/studycore/currentContext';
-import { onStudyChange } from '$lib/studycore/data';
-import { setUrl } from '$lib/testing/appState.svelte';
-import { loadWeek, loadWeekCharacters, type WeekView } from '$lib/weekly/loadWeek';
-import type { WeekSummary } from '$lib/weekly/summary';
-import { oldestWeek } from '$lib/weekly/week';
+import { loadMilestones, markSeen, type MilestonesView } from '#lib/milestones/loadMilestones.ts';
+import { givenTimelines } from '#lib/weekly/replay.ts';
+import { onContextStale } from '#lib/studycore/currentContext.ts';
+import { onStudyChange } from '#lib/studycore/data.ts';
+import { setUrl } from '#lib/testing/appState.svelte.ts';
+import { loadWeek, loadWeekCharacters, type WeekView } from '#lib/weekly/loadWeek.ts';
+import type { WeekSummary } from '#lib/weekly/summary.ts';
+import { oldestWeek } from '#lib/weekly/week.ts';
 import Page from './+page.svelte';
 
 // The session's event log (record 0009): its methods, faked on the class.

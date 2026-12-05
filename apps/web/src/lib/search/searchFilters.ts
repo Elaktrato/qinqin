@@ -1,4 +1,4 @@
-import type { Scheme } from '$lib/api/types';
+import type { Scheme } from '#lib/api/types.ts';
 
 /** The filters of the search page, mirrored in the URL. '' means unset. */
 export interface SearchFilters {

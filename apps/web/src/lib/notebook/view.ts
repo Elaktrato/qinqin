@@ -2,18 +2,18 @@
 // way out, where to practise it), the groups, and what "Practise my mistakes" asks. The rules are the core's
 // (`lib/studycore/notebook.ts`); this module only words and links them.
 
-import { t, type MessageKey } from '$lib/i18n';
-import { formatDate } from '$lib/i18n/format';
-import type { Course } from '$lib/api/courses';
-import { courseHref } from '$lib/features/courses/route';
-import { lessonLabel, titleText } from '$lib/features/courses/roadmap';
-import { grammarHref } from '$lib/features/grammar/route';
-import { practiceHref } from '$lib/features/practice/route';
-import type { DrillDef, DrillItem, RoundEntry } from '$lib/features/practice/types';
-import { ROUND_SIZE } from '$lib/studycore/drills';
-import { splitPoint } from '$lib/studycore/grammarRuns';
-import { LEAVE_AFTER, NOTEBOOK_GROUPS, type NotebookGroup, type NotebookItem } from '$lib/studycore/notebook';
-import type { StudyCard, StudyCardKind } from '$lib/studycore/types';
+import { t, type MessageKey } from '#lib/i18n/index.ts';
+import { formatDate } from '#lib/i18n/format.ts';
+import type { Course } from '#lib/api/courses.ts';
+import { courseHref } from '#lib/features/courses/route.ts';
+import { lessonLabel, titleText } from '#lib/features/courses/roadmap.ts';
+import { grammarHref } from '#lib/features/grammar/route.ts';
+import { practiceHref } from '#lib/features/practice/route.ts';
+import type { DrillDef, DrillItem, RoundEntry } from '#lib/features/practice/types.ts';
+import { ROUND_SIZE } from '#lib/studycore/drills.ts';
+import { splitPoint } from '#lib/studycore/grammarRuns.ts';
+import { LEAVE_AFTER, NOTEBOOK_GROUPS, type NotebookGroup, type NotebookItem } from '#lib/studycore/notebook.ts';
+import type { StudyCard, StudyCardKind } from '#lib/studycore/types.ts';
 
 export { NOTEBOOK_HREF, PRACTISE_HREF } from './href';
 

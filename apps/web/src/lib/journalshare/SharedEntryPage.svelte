@@ -4,7 +4,7 @@
 	// and replies, the comments with replies, and the forms to comment and to suggest a correction. Every person's
 	// text is rendered as text.
 	import { onMount } from 'svelte';
-	import { errorText } from '$lib/api/apiErrors';
+	import { errorText } from '#lib/api/apiErrors.ts';
 	import {
 		addComment,
 		addCorrection,
@@ -14,13 +14,13 @@
 		type CorrectionStatus,
 		type ShareComment,
 		type SharedEntry
-	} from '$lib/api/journalShare';
-	import ReviewText from '$lib/features/journal/ReviewText.svelte';
-	import { t, type MessageKey } from '$lib/i18n';
-	import { formatDay } from '$lib/i18n/format';
-	import { useSession } from '$lib/context/context';
-	import ReportDialog from '$lib/safety/ReportDialog.svelte';
-	import { Button, Field, Section, Select } from '$lib/ui';
+	} from '#lib/api/journalShare.ts';
+	import ReviewText from '#lib/features/journal/ReviewText.svelte';
+	import { t, type MessageKey } from '#lib/i18n/index.ts';
+	import { formatDay } from '#lib/i18n/format.ts';
+	import { useSession } from '#lib/context/context.ts';
+	import ReportDialog from '#lib/safety/ReportDialog.svelte';
+	import { Button, Field, Section, Select } from '#lib/ui/index.ts';
 	import { codePointSpan, placeCorrections } from './view';
 
 	let { id, ontitle }: { id: number; ontitle?: (title: string) => void } = $props();

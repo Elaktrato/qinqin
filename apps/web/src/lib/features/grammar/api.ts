@@ -1,4 +1,4 @@
-import { ApiError, api } from '$lib/api/client';
+import { ApiError, api } from '#lib/api/client.ts';
 import type { LessonView, PackInfo } from './types';
 
 /** listGrammar queries GET /api/grammar: installed grammar packs, optionally of one language. */

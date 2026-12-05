@@ -3,10 +3,10 @@
 	// progress, making a challenge in a group where they may (group admins; members when the group allows it), and
 	// the group admins' switch that allows it. The server computes every number.
 	import { onMount } from 'svelte';
-	import { errorText } from '$lib/api/apiErrors';
-	import { createChallenge, KINDS, loadChallenges, setMembersCreate, type ChallengeKind, type ChallengesView } from '$lib/api/challenges';
-	import { t } from '$lib/i18n';
-	import { Button, Field, Section, Select } from '$lib/ui';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { createChallenge, KINDS, loadChallenges, setMembersCreate, type ChallengeKind, type ChallengesView } from '#lib/api/challenges.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { Button, Field, Section, Select } from '#lib/ui/index.ts';
 	import { bar, isoDate, kindLabel, noticeText, progressLine, stateOn, validAmount } from './view';
 
 	let view = $state<ChallengesView | null>(null);

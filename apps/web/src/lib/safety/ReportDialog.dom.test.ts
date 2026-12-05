@@ -1,13 +1,13 @@
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$lib/api/safety', () => ({
+vi.mock('#lib/api/safety.ts', () => ({
 	sendReport: vi.fn(),
 	blockPerson: vi.fn()
 }));
 
-import * as api from '$lib/api/safety';
+import * as api from '#lib/api/safety.ts';
 import ReportDialog from './ReportDialog.svelte';
 
 let ctx: TestContext = testContext();

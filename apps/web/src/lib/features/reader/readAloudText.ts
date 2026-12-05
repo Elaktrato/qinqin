@@ -1,8 +1,8 @@
 // What read aloud (#232) says about itself: the problem message the bar shows, and the reader's live region text.
 // The live region carries state changes only (reading, paused, stopped, the next chapter, the end, a problem): the
 // learner's turn reads as "reading", so a screen reader never talks over the voice or the learner each sentence.
-import { t } from '$lib/i18n';
-import { joinSentences } from '$lib/stats/forecast';
+import { t } from '#lib/i18n/index.ts';
+import { joinSentences } from '#lib/stats/forecast.ts';
 import type { AloudEnd, AloudProblem, AloudState } from './readAloudPlayer.svelte';
 
 /** problemText: what went wrong and what to do (language: the book's language name). */

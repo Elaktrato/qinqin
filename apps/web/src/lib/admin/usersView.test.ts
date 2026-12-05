@@ -1,6 +1,6 @@
-import { DEFAULT_POLICY, failedRules } from '$lib/account/passwordRules';
+import { DEFAULT_POLICY, failedRules } from '#lib/account/passwordRules.ts';
 import { describe, expect, it } from 'vitest';
-import type { AdminUserDto } from '$lib/api/adminUsers';
+import type { AdminUserDto } from '#lib/api/adminUsers.ts';
 import { lastAdminReason, actionNeedsReauth, generateTempPassword, lastSeenLabel, sampleChars, userRows } from './usersView';
 
 const u = (id: number, o: Partial<AdminUserDto> = {}): AdminUserDto => ({

@@ -2,10 +2,10 @@
 	// Every announcement the reader sees (#320), current and past, newest first: the account menu's Announcements.
 	// Dismissed ones stay here; nothing on this page changes what the server keeps.
 	import { onMount } from 'svelte';
-	import { useSession } from '$lib/context/context';
-	import { getLanguage, t } from '$lib/i18n';
-	import { formatDateTime } from '$lib/i18n/format';
-	import { Chip } from '$lib/ui';
+	import { useSession } from '#lib/context/context.ts';
+	import { getLanguage, t } from '#lib/i18n/index.ts';
+	import { formatDateTime } from '#lib/i18n/format.ts';
+	import { Chip } from '#lib/ui/index.ts';
 	import AnnouncementBody from './AnnouncementBody.svelte';
 	import { isActive, pickText } from './rules';
 

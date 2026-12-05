@@ -1,8 +1,8 @@
 // The words around starting a study session without a connection.
 
-import { t } from '$lib/i18n';
+import { t } from '#lib/i18n/index.ts';
 import type { StudySessionMode } from './session';
-import type { StudyCardKind } from '$lib/studycore/types';
+import type { StudyCardKind } from '#lib/studycore/types.ts';
 
 export function companionNote(): string {
 	return t('study.offline.companion');

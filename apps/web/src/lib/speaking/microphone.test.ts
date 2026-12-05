@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { createMicrophone, microphoneProblem, queryMicrophone, type MediaRecorderLike, type MicrophoneDeps, type MicrophoneState } from './microphone';
-import { fakeMicrophone } from '$lib/testing/fakeMicrophone';
+import { fakeMicrophone } from '#lib/testing/fakeMicrophone.ts';
 
 function domError(name: string): Error {
 	const e = new Error(name);

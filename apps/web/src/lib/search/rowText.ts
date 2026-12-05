@@ -1,8 +1,8 @@
 // The search result row's text (#104): the first gloss the workspace does
 // not hide and the kind · level line.
 
-import { t } from '$lib/i18n';
-import type { SearchHit } from '$lib/api/types';
+import { t } from '#lib/i18n/index.ts';
+import type { SearchHit } from '#lib/api/types.ts';
 
 /** firstGloss: the first gloss of a visible dictionary, or '' when all are hidden. */
 export function firstGloss(hit: SearchHit, hidden: ReadonlySet<number>): string {

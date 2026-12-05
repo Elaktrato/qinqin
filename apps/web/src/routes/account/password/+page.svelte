@@ -1,14 +1,14 @@
 <script lang="ts">
-	import { errorText } from '$lib/api/apiErrors';
+	import { errorText } from '#lib/api/apiErrors.ts';
 	import { goto } from '$app/navigation';
 	import { onMount } from 'svelte';
-	import { api, apiErrorBody } from '$lib/api/client';
-	import { DEFAULT_POLICY, confirmProblem, loadPasswordPolicy, passwordProblem, type PasswordPolicy } from '$lib/account/passwordRules';
-	import PasswordRules from '$lib/account/PasswordRules.svelte';
-	import { pageTitle } from '$lib/routing/pageTitle';
-	import { t } from '$lib/i18n';
-	import { Button, Field } from '$lib/ui';
-	import { useApp } from '$lib/context/context';
+	import { api, apiErrorBody } from '#lib/api/client.ts';
+	import { DEFAULT_POLICY, confirmProblem, loadPasswordPolicy, passwordProblem, type PasswordPolicy } from '#lib/account/passwordRules.ts';
+	import PasswordRules from '#lib/account/PasswordRules.svelte';
+	import { pageTitle } from '#lib/routing/pageTitle.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { Button, Field } from '#lib/ui/index.ts';
+	import { useApp } from '#lib/context/context.ts';
 	const app = useApp();
 
 	let current = $state('');

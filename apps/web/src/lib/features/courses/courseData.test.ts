@@ -1,9 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$lib/api/courses', async (importOriginal) => ({ ...(await importOriginal<typeof import('$lib/api/courses')>()), courses: vi.fn(), course: vi.fn() }));
+vi.mock('#lib/api/courses.ts', async (importOriginal) => ({ ...(await importOriginal<typeof import('#lib/api/courses.ts')>()), courses: vi.fn(), course: vi.fn() }));
 
-import { course, courses, type CourseInfo } from '$lib/api/courses';
-import { memoryStorage, newSession, testContext, type TestContext } from '$lib/testing/context';
+import { course, courses, type CourseInfo } from '#lib/api/courses.ts';
+import { memoryStorage, newSession, testContext, type TestContext } from '#lib/testing/context.ts';
 import { COURSE_COPY_PREFIX, chosenCourse, heldCourse, heldCourseList, onCourseChange, pickCourse, refreshCourse, refreshCourseList, workspaceCourse } from './courseData';
 import { testCourse } from './testing/course';
 

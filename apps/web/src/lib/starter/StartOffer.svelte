@@ -4,21 +4,21 @@
 	// place in the course (#224) or declare the levels I know (#74). It took the place of the separate course-start,
 	// Starter and placement offers; their "Not now" keys still count. Quiet on any failure: the offer is a nicety.
 	import { goto } from '$app/navigation';
-	import { getSchemes } from '$lib/api/schemes';
-	import { starterSets } from '$lib/api/starter';
-	import { t } from '$lib/i18n';
-	import { useSession } from '$lib/context/context';
-	import { COURSES_ID, featureEnabled } from '$lib/features';
-	import { onCourseChange, workspaceCourse } from '$lib/features/courses/courseData';
-	import { courseHome } from '$lib/features/courses/home';
-	import { courseState } from '$lib/features/courses/progress';
-	import { courseHref } from '$lib/features/courses/route';
-	import { placementFirst } from '$lib/features/courses/tests';
-	import { languageLabel } from '$lib/languages';
-	import { declarableSchemes } from '$lib/placement/levels';
-	import { isDismissed, setDismissed } from '$lib/placement/offer';
-	import { loadStudyHistory, onStudyChange, touches } from '$lib/studycore/data';
-	import { Button, RadioList } from '$lib/ui';
+	import { getSchemes } from '#lib/api/schemes.ts';
+	import { starterSets } from '#lib/api/starter.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { useSession } from '#lib/context/context.ts';
+	import { COURSES_ID, featureEnabled } from '#lib/features/index.ts';
+	import { onCourseChange, workspaceCourse } from '#lib/features/courses/courseData.ts';
+	import { courseHome } from '#lib/features/courses/home.ts';
+	import { courseState } from '#lib/features/courses/progress.ts';
+	import { courseHref } from '#lib/features/courses/route.ts';
+	import { placementFirst } from '#lib/features/courses/tests.ts';
+	import { languageLabel } from '#lib/languages/index.ts';
+	import { declarableSchemes } from '#lib/placement/levels.ts';
+	import { isDismissed, setDismissed } from '#lib/placement/offer.ts';
+	import { loadStudyHistory, onStudyChange, touches } from '#lib/studycore/data.ts';
+	import { Button, RadioList } from '#lib/ui/index.ts';
 	import { isStarterDismissed, setStarterDismissed } from './offer';
 	import { readStarterSettings, starterProfile } from './starter';
 	import { isCourseStartDismissed, setCourseStartDismissed, startWays, type StartWay } from './startOffer';

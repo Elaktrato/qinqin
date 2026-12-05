@@ -1,4 +1,4 @@
-import type { SentenceSource } from '$lib/api/types';
+import type { SentenceSource } from '#lib/api/types.ts';
 
 export type ReaderRoute =
 	| { view: 'library' }

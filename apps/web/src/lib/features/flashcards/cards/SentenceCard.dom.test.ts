@@ -1,10 +1,10 @@
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import type { Entry, Sentence } from '$lib/api/types';
+import type { Entry, Sentence } from '#lib/api/types.ts';
 import type { FlowItem } from '../session/cardFlow';
 
 // Three tokens: the segmenter finds the two words, the full stop is its own tile.
-vi.mock('$lib/api/segment', () => ({
+vi.mock('#lib/api/segment.ts', () => ({
 	segmentBatch: vi.fn(async () => [
 		{ start: 0, end: 1, entryIds: [1] },
 		{ start: 1, end: 3, entryIds: [2] }

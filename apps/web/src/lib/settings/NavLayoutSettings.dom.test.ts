@@ -1,10 +1,10 @@
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { FeatureSwitch } from '$lib/features/switches.svelte';
-import { FLASHCARDS_ID, READER_ID } from '$lib/features';
-import { DEFAULT_BAR, type NavLayout, type NavLayoutChange } from '$lib/frame/navLayout';
-import { createNavLayoutStore } from '$lib/frame/navLayoutStore.svelte';
+import type { FeatureSwitch } from '#lib/features/switches.svelte.ts';
+import { FLASHCARDS_ID, READER_ID } from '#lib/features/index.ts';
+import { DEFAULT_BAR, type NavLayout, type NavLayoutChange } from '#lib/frame/navLayout.ts';
+import { createNavLayoutStore } from '#lib/frame/navLayoutStore.svelte.ts';
 import NavLayoutSettings from './NavLayoutSettings.svelte';
 
 let ctx: TestContext = testContext();

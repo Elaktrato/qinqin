@@ -10,7 +10,7 @@ import {
 	type StarterProfile,
 	type StarterReview
 } from './starter';
-import type { ReviewGrade } from '$lib/studycore/types';
+import type { ReviewGrade } from '#lib/studycore/types.ts';
 
 const toReviews = (list: { at: string; grade: number }[]): StarterReview[] =>
 	list.map((r) => ({ at: r.at, grade: r.grade as ReviewGrade }));

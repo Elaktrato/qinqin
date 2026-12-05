@@ -1,8 +1,8 @@
 // The widget registry: the widgets the current user can see right now: the
 // core app's and those of the core features that are on (lib/features).
 
-import { featureWidgets } from '$lib/features';
-import type { FeatureSwitch } from '$lib/features/switches.svelte';
+import { featureWidgets } from '#lib/features/index.ts';
+import type { FeatureSwitch } from '#lib/features/switches.svelte.ts';
 import { coreWidgets } from './core';
 import type { WidgetDef } from './types';
 

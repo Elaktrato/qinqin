@@ -3,7 +3,7 @@
 // translations (mode `recall`); the AI-reviewed exercises themselves are answers of mode `exercise`
 // (TranslatePage). The items come from the server's exercise list; offline the drill has none.
 
-import { t } from '$lib/i18n';
+import { t } from '#lib/i18n/index.ts';
 import type { DrillDef, DrillItem } from '../types';
 import { listExercises } from './api';
 import { TRANSLATION_DRILL, latestByKey, translationCandidates, type Exercise } from './exercise';

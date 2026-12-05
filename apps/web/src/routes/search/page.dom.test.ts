@@ -1,17 +1,17 @@
-import { EventLog } from '$lib/events';
+import { EventLog } from '#lib/events/index.ts';
 import type { MockInstance } from 'vitest';
-import { testContext, type TestContext, workspacesState } from '$lib/testing/context';
+import { testContext, type TestContext, workspacesState } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { tick } from 'svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { Entry, SearchHit } from '$lib/api/types';
+import type { Entry, SearchHit } from '#lib/api/types.ts';
 
-vi.mock('$app/state', () => import('$lib/testing/appState.svelte'));
+vi.mock('$app/state', () => import('#lib/testing/appState.svelte.ts'));
 vi.mock('$app/navigation', () => ({ goto: vi.fn(() => Promise.resolve()) }));
-vi.mock('$lib/api/search', () => ({ search: vi.fn() }));
+vi.mock('#lib/api/search.ts', () => ({ search: vi.fn() }));
 // The own-content section (#308) has its own tests (lib/search/own); here it finds nothing.
-vi.mock('$lib/api/ownSearch', async (orig) => ({
-	...(await orig<typeof import('$lib/api/ownSearch')>()),
+vi.mock('#lib/api/ownSearch.ts', async (orig) => ({
+	...(await orig<typeof import('#lib/api/ownSearch.ts')>()),
 	searchOwn: vi.fn(async () => ({
 		query: '',
 		expanded: [],
@@ -20,31 +20,31 @@ vi.mock('$lib/api/ownSearch', async (orig) => ({
 		results: []
 	}))
 }));
-vi.mock('$lib/api/schemes', () => ({ getSchemes: vi.fn(() => Promise.resolve([])) }));
-vi.mock('$lib/api/entries', () => ({
+vi.mock('#lib/api/schemes.ts', () => ({ getSchemes: vi.fn(() => Promise.resolve([])) }));
+vi.mock('#lib/api/entries.ts', () => ({
 	getEntry: vi.fn(),
 	getCharsUnderRadical: vi.fn(async () => []),
 	getSharedEntry: vi.fn()
 }));
-vi.mock('$lib/lookups/sink', () => ({ recordLookup: vi.fn() }));
-vi.mock('$lib/entry/AddToStudy.svelte', () => ({ default: () => ({}) }));
-vi.mock('$lib/entry/StrokePlayer.svelte', () => ({ default: () => ({}) }));
-vi.mock('$lib/notes/store', async (orig) => ({
-	...(await orig<typeof import('$lib/notes/store')>()),
+vi.mock('#lib/lookups/sink.ts', () => ({ recordLookup: vi.fn() }));
+vi.mock('#lib/entry/AddToStudy.svelte', () => ({ default: () => ({}) }));
+vi.mock('#lib/entry/StrokePlayer.svelte', () => ({ default: () => ({}) }));
+vi.mock('#lib/notes/store.ts', async (orig) => ({
+	...(await orig<typeof import('#lib/notes/store.ts')>()),
 	loadNote: vi.fn(async () => null)
 }));
-vi.mock('$lib/api/audio', () => ({ getEntryAudio: vi.fn(async () => ({ terms: [], syllables: null })) }));
-vi.mock('$lib/api/frequency', () => ({
+vi.mock('#lib/api/audio.ts', () => ({ getEntryAudio: vi.fn(async () => ({ terms: [], syllables: null })) }));
+vi.mock('#lib/api/frequency.ts', () => ({
 	getEntryRanks: vi.fn(async () => ({ pack: null, ranks: [] }))
 }));
 
 import { goto } from '$app/navigation';
-import { getEntry } from '$lib/api/entries';
-import { recordLookup } from '$lib/lookups/sink';
-import { search } from '$lib/api/search';
-import { getSchemes } from '$lib/api/schemes';
-import { PHONE_MEDIA_QUERY, FRAME_PHONE_BREAKPOINT } from '$lib/frame/breakpoint';
-import { setUrl } from '$lib/testing/appState.svelte';
+import { getEntry } from '#lib/api/entries.ts';
+import { recordLookup } from '#lib/lookups/sink.ts';
+import { search } from '#lib/api/search.ts';
+import { getSchemes } from '#lib/api/schemes.ts';
+import { PHONE_MEDIA_QUERY, FRAME_PHONE_BREAKPOINT } from '#lib/frame/breakpoint.ts';
+import { setUrl } from '#lib/testing/appState.svelte.ts';
 import Page from './+page.svelte';
 
 // The session's event log (record 0009): its methods, faked on the class.
@@ -577,7 +577,7 @@ describe('the search layout switch (#104)', () => {
 
 	it('links the detail not-found state back to the current search URL (#104)', async () => {
 		searchMock.mockResolvedValue([hit(7, '勤奋')]);
-		getEntryMock.mockRejectedValue(new (await import('$lib/api/client')).ApiError(404, 'not found'));
+		getEntryMock.mockRejectedValue(new (await import('#lib/api/client.ts')).ApiError(404, 'not found'));
 		setUrl('/search?q=qin&kind=word&e=999');
 		render(Page, { context: ctx.context });
 		expect(await screen.findByRole('heading', { level: 2, name: 'Entry not found' })).toBeTruthy();

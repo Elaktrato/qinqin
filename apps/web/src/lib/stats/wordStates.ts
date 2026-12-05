@@ -6,12 +6,12 @@
 // The states are the study stages of lib/stages (`wordStage`): New,
 // Learning, Young, Mature (21 days of stability) and Mastered (180 days).
 
-import { t, type MessageKey } from '$lib/i18n';
-import { GENERAL_DECK_ID } from '$lib/studycore/types';
-import { scheduleFor, type Schedule } from '$lib/studycore/scheduler';
-import type { StudyClock } from '$lib/studycore/studyClock';
-import type { Deck, ReviewEvent, StudyCard } from '$lib/studycore/types';
-import { STAGE_INFO, STUDIED_STAGES, wordStage, type StudiedStage } from '$lib/stages/stages';
+import { t, type MessageKey } from '#lib/i18n/index.ts';
+import { GENERAL_DECK_ID } from '#lib/studycore/types.ts';
+import { scheduleFor, type Schedule } from '#lib/studycore/scheduler.ts';
+import type { StudyClock } from '#lib/studycore/studyClock.ts';
+import type { Deck, ReviewEvent, StudyCard } from '#lib/studycore/types.ts';
+import { STAGE_INFO, STUDIED_STAGES, wordStage, type StudiedStage } from '#lib/stages/stages.ts';
 
 export type WordState = StudiedStage;
 

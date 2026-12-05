@@ -1,16 +1,16 @@
 // The panel's request ids and its poll's lifetime (#186 fix wave), with the
 // generate flow (runGenerate) faked so a lost answer ends at once.
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('$app/navigation', () => ({ goto: vi.fn(async () => {}) }));
-vi.mock('$lib/api/examples', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/api/examples')>()),
+vi.mock('#lib/api/examples.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/api/examples.ts')>()),
 	getExamples: vi.fn(async () => ({ drafts: [], defaultLevel: 'beginner', lastRequest: null }))
 }));
-vi.mock('$lib/api/ai', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/api/ai')>()),
+vi.mock('#lib/api/ai.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/api/ai.ts')>()),
 	getAiStatus: vi.fn(async () => ({ available: true })),
 	getAiProviders: vi.fn(async () => ({ providers: [], canManageCustom: false, privateAllowed: false }))
 }));

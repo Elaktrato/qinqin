@@ -1,11 +1,11 @@
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { installCatalogue, resetCatalogue } from '$lib/i18n';
-import en from '$lib/i18n/messages/en.json';
+import { installCatalogue, resetCatalogue } from '#lib/i18n/index.ts';
+import en from '#lib/i18n/messages/en.json';
 
 vi.mock('$app/navigation', () => ({ goto: vi.fn() }));
-vi.mock('$lib/api/sharedDecks', () => ({
+vi.mock('#lib/api/sharedDecks.ts', () => ({
 	listSharedDecks: vi.fn(),
 	getSharedDeck: vi.fn(),
 	importSharedDeck: vi.fn(),
@@ -24,12 +24,12 @@ vi.mock('$lib/api/sharedDecks', () => ({
 	rateSharedDeck: vi.fn(),
 	unrateSharedDeck: vi.fn()
 }));
-vi.mock('$lib/studycore/data', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/studycore/data')>()),
+vi.mock('#lib/studycore/data.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/studycore/data.ts')>()),
 	loadRawStudyData: vi.fn()
 }));
-vi.mock('$lib/studycore/commands/write', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/studycore/commands/write')>()),
+vi.mock('#lib/studycore/commands/write.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/studycore/commands/write.ts')>()),
 	pushStudy: vi.fn()
 }));
 vi.mock('./sharedImport', async (importOriginal) => ({
@@ -45,9 +45,9 @@ import {
 	setRequireApproval,
 	type SharedDeck,
 	type SharedPreview
-} from '$lib/api/sharedDecks';
-import { loadRawStudyData } from '$lib/studycore/data';
-import { pushStudy } from '$lib/studycore/commands/write';
+} from '#lib/api/sharedDecks.ts';
+import { loadRawStudyData } from '#lib/studycore/data.ts';
+import { pushStudy } from '#lib/studycore/commands/write.ts';
 import { planSharedImport, type ImportPlan } from './sharedImport';
 import SharedDecks from './SharedDecks.svelte';
 import SharedDeckPreview from './SharedDeckPreview.svelte';

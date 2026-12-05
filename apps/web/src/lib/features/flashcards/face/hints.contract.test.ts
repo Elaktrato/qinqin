@@ -16,8 +16,8 @@ import {
 	type HintMode,
 	type HintSettings
 } from './hints';
-import { CARD_KINDS, type ReviewGrade, type StudyCardKind } from '$lib/studycore/types';
-import { readRomanisation } from '$lib/languages/romanisation';
+import { CARD_KINDS, type ReviewGrade, type StudyCardKind } from '#lib/studycore/types.ts';
+import { readRomanisation } from '#lib/languages/romanisation.ts';
 
 type Expected = 'defaults' | Partial<Record<HintKind, 'defaults' | Record<string, string>>>;
 

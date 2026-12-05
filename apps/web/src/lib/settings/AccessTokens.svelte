@@ -1,12 +1,12 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { errorText } from '$lib/api/apiErrors';
-	import { t } from '$lib/i18n';
-	import { listTokens, revokeAllTokens, revokeToken } from '$lib/api/tokens';
-	import { DEFAULT_LIFETIME, soonCount, tokenRows, type TokenDto, type TokenLifetime } from '$lib/account/tokensView';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { listTokens, revokeAllTokens, revokeToken } from '#lib/api/tokens.ts';
+	import { DEFAULT_LIFETIME, soonCount, tokenRows, type TokenDto, type TokenLifetime } from '#lib/account/tokensView.ts';
 	import CreateTokenDialog from './CreateTokenDialog.svelte';
-	import { Button, Section } from '$lib/ui';
-	import { useApp, useSession } from '$lib/context/context';
+	import { Button, Section } from '#lib/ui/index.ts';
+	import { useApp, useSession } from '#lib/context/context.ts';
 	const session = useSession();
 	const app = useApp();
 

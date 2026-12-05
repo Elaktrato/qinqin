@@ -1,12 +1,12 @@
-import { testContext, testUser, type TestContext } from '$lib/testing/context';
+import { testContext, testUser, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { ApiError } from '$lib/api/client';
+import { ApiError } from '#lib/api/client.ts';
 
 
-vi.mock('$lib/api/adminSettings', () => ({ getSmtp: vi.fn(), putSmtp: vi.fn(), deleteSmtp: vi.fn(), testSmtp: vi.fn() }));
-import * as api from '$lib/api/adminSettings';
-import { primaryActions } from '$lib/ui/testing/primary';
+vi.mock('#lib/api/adminSettings.ts', () => ({ getSmtp: vi.fn(), putSmtp: vi.fn(), deleteSmtp: vi.fn(), testSmtp: vi.fn() }));
+import * as api from '#lib/api/adminSettings.ts';
+import { primaryActions } from '#lib/ui/testing/primary.ts';
 import EmailAdmin from './EmailAdmin.svelte';
 
 const initial = { username: 'owner', mfa: { totp: false } };

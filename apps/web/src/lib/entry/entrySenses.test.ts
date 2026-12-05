@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { SenseGroup, SenseView } from '$lib/api/types';
+import type { SenseGroup, SenseView } from '#lib/api/types.ts';
 import { dictionaryGroups, entrySenses, pageGroups, shownGlosses, unitsOf } from './entrySenses';
 
 function group(dictionaryId: number, glosses: string[], extra: Partial<SenseGroup> = {}): SenseGroup {

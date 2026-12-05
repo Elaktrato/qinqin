@@ -1,9 +1,9 @@
 // The Android back button against the real LookupController: back offers an Escape key press to the page, and the
 // open lookup popup must claim it (preventDefault), or the press would close the popup AND go back in history.
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { LookupResult } from '$lib/api/types';
+import type { LookupResult } from '#lib/api/types.ts';
 import type { HoverDeps, HoverShown } from './hoverLookup';
-import { onBack, pressEscape } from '$lib/native/back';
+import { onBack, pressEscape } from '#lib/native/back.ts';
 
 const hover = vi.hoisted(() => ({ deps: null as HoverDeps | null }));
 vi.mock('./hoverLookup', async (orig) => {

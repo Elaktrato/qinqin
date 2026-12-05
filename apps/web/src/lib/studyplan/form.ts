@@ -1,8 +1,8 @@
 // The target form's choices (#226): the workspace language's real level lists (the bundled samples left out, as
 // Settings → Study's "levels you know") and their levels by `ord`. Pure.
 
-import type { Scheme } from '$lib/api/types';
-import { declarableSchemes } from '$lib/placement/levels';
+import type { Scheme } from '#lib/api/types.ts';
+import { declarableSchemes } from '#lib/placement/levels.ts';
 import type { StudyPlanRow } from './row';
 
 export interface FormChoice {

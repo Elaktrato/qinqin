@@ -228,10 +228,10 @@ function normalize(parts: string[]): string | null {
 	return out.join('/');
 }
 
-/** Whether a specifier names a source file under `src` (`$lib/...` or relative, generated `$types` aside). */
+/** Whether a specifier names a source file under `src` (`#lib/...` or relative, generated `$types` aside). */
 function namesSource(from: string, spec: string): boolean {
 	const bare = spec.replace(/\?.*$/, '');
-	if (bare === '$lib' || bare.startsWith('$lib/')) return true;
+	if (bare === '#lib' || bare.startsWith('#lib/')) return true;
 	if (!bare.startsWith('./') && !bare.startsWith('../')) return false;
 	if (/(^|\/)\$types$/.test(bare)) return false;
 	return normalize([...from.split('/').slice(0, -1), ...bare.split('/')]) !== null;
@@ -245,7 +245,7 @@ export function resolveSpec(from: string, spec: string, known: Set<string>): str
 	if (!namesSource(from, spec)) return null;
 	const bare = spec.replace(/\?.*$/, '');
 	const base =
-		bare === '$lib' || bare.startsWith('$lib/')
+		bare === '#lib' || bare.startsWith('#lib/')
 			? normalize(['lib', ...bare.slice(5).split('/')])
 			: normalize([...from.split('/').slice(0, -1), ...bare.split('/')]);
 	if (base === null) return null;
@@ -404,10 +404,10 @@ export function unclassifiedFolderFindings(files: SourceFile[]): string[] {
 		.map((d) => `lib/${d} is not classified (logic, feature or structure folder)`);
 }
 
-/** The web source file (below `src`) an import of the add-on names: `$lib/...` or a relative path into apps/web/src. */
+/** The web source file (below `src`) an import of the add-on names: `#lib/...` or a relative path into apps/web/src. */
 function extensionTarget(from: string, spec: string, known: Set<string>): { target: string | null } | null {
 	const bare = spec.replace(/\?.*$/, '');
-	if (bare === '$lib' || bare.startsWith('$lib/')) return { target: resolveSpec('lib/_.ts', spec, known) };
+	if (bare === '#lib' || bare.startsWith('#lib/')) return { target: resolveSpec('lib/_.ts', spec, known) };
 	if (!bare.startsWith('./') && !bare.startsWith('../')) return null;
 	const inRepo = normalize([...from.split('/').slice(0, -1), ...bare.split('/')]);
 	if (inRepo === null || !inRepo.startsWith('apps/web/src/')) return null;

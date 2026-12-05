@@ -1,9 +1,9 @@
 // Pure logic of Settings -> Admin -> Health (#309, docs/contracts/health/): the findings of the quick checks, worded
 // from their stable code and params (the server's English line is the fallback), grouped by area.
-import { labelRecord, t, type MessageArgs, type MessageKey } from '$lib/i18n';
-import { formatNumber } from '$lib/i18n/format';
-import type { HealthFinding, HealthLevel, HealthReport, HealthRepair } from '$lib/api/adminHealth';
-import { ADMIN_SECTIONS, ADMIN_SECTION_LABELS, adminSectionHref, type AdminSection } from '$lib/settings/tabs';
+import { labelRecord, t, type MessageArgs, type MessageKey } from '#lib/i18n/index.ts';
+import { formatNumber } from '#lib/i18n/format.ts';
+import type { HealthFinding, HealthLevel, HealthReport, HealthRepair } from '#lib/api/adminHealth.ts';
+import { ADMIN_SECTIONS, ADMIN_SECTION_LABELS, adminSectionHref, type AdminSection } from '#lib/settings/tabs.ts';
 import { formatSize } from './storageView';
 
 export type HealthArea = 'database' | 'packs' | 'packages' | 'search' | 'settings' | 'storage' | 'seed';

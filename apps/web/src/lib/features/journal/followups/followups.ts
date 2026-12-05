@@ -3,8 +3,8 @@
 // pressed, which answers are about an older version, and the mistake counts
 // with the "not a mistake" marks. Pure.
 
-import { t } from '$lib/i18n';
-import { formatNumber } from '$lib/i18n/format';
+import { t } from '#lib/i18n/index.ts';
+import { formatNumber } from '#lib/i18n/format.ts';
 import { annotationKind } from '../review';
 import type { AiGate } from '../editorLogic';
 import { plainText } from '../editorLogic';

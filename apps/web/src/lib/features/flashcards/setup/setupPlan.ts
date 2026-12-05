@@ -5,21 +5,21 @@
 // why nothing can start. Pure: the real planners (cardFlow, levelQueue) with
 // the data the caller loaded.
 
-import { t } from '$lib/i18n';
-import type { EntryBase, Scheme } from '$lib/api/types';
+import { t } from '#lib/i18n/index.ts';
+import type { EntryBase, Scheme } from '#lib/api/types.ts';
 import { deckSessionItems, sessionCounts } from '../session/cardFlow';
-import { enabledKinds, type DeckSettings } from '$lib/studycore/deckSettings';
+import { enabledKinds, type DeckSettings } from '#lib/studycore/deckSettings.ts';
 import { levelEntryCount, levelPlanCounts, levelTypeWarnings, levelUsable, type LevelUnit } from '../session/levelQueue';
-import { limitsOf } from '$lib/studycore/limits';
-import { cardsInDecks } from '$lib/studycore/readModel';
+import { limitsOf } from '#lib/studycore/limits.ts';
+import { cardsInDecks } from '#lib/studycore/readModel.ts';
 import { CARD_TYPES, type StudySessionMode } from '../session/session';
 import { buriedLevelEntries, buriedNow } from '../session/siblings';
 import { COMPANION_KINDS } from '../session/sessionStart';
-import { hasStrokeData } from '$lib/writing/strokeIndex';
-import { writableChars } from '$lib/exercises/writing';
-import { profileOf } from '$lib/languages/profiles';
-import type { StudyContext } from '$lib/studycore/studyContext';
-import { OPT_IN_KINDS, OWN_KINDS, type OptInKind, type ReviewEvent, type StudyCard, type StudyCardKind } from '$lib/studycore/types';
+import { hasStrokeData } from '#lib/writing/strokeIndex.ts';
+import { writableChars } from '#lib/exercises/writing.ts';
+import { profileOf } from '#lib/languages/profiles.ts';
+import type { StudyContext } from '#lib/studycore/studyContext.ts';
+import { OPT_IN_KINDS, OWN_KINDS, type OptInKind, type ReviewEvent, type StudyCard, type StudyCardKind } from '#lib/studycore/types.ts';
 
 /** The counts distinguish "none" from "some"; the session applies its own caps. */
 const COUNT_CAP = 999;

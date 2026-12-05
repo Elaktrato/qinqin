@@ -4,7 +4,7 @@
 // values are rejected, never silently clipped (migrateParameters clips).
 
 import { CLAMP_PARAMETERS, checkParameters, default_w, migrateParameters } from 'ts-fsrs';
-import { t } from '$lib/i18n';
+import { t } from '#lib/i18n/index.ts';
 
 export const DEFAULT_W: readonly number[] = default_w;
 

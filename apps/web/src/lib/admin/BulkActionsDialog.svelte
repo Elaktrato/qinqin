@@ -1,16 +1,16 @@
 <script lang="ts">
 	import { onMount, tick } from 'svelte';
-	import { t } from '$lib/i18n';
-	import { errorText } from '$lib/api/apiErrors';
-	import { apiErrorBody } from '$lib/api/client';
-	import { previewBulk, runBulk, type BulkPreview, type BulkResult, type BulkScope } from '$lib/api/adminUsers';
-	import PasskeyConfirm from '$lib/account/PasskeyConfirm.svelte';
-	import Button from '$lib/ui/Button.svelte';
-	import Dialog from '$lib/ui/Dialog.svelte';
+	import { t } from '#lib/i18n/index.ts';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { apiErrorBody } from '#lib/api/client.ts';
+	import { previewBulk, runBulk, type BulkPreview, type BulkResult, type BulkScope } from '#lib/api/adminUsers.ts';
+	import PasskeyConfirm from '#lib/account/PasskeyConfirm.svelte';
+	import Button from '#lib/ui/Button.svelte';
+	import Dialog from '#lib/ui/Dialog.svelte';
 	import ReauthFields from './ReauthFields.svelte';
 	import { bulkNeedsCode, bulkRequest, canApply, effectiveOptions, NO_OPTIONS, previewLines, type BulkOptions } from './bulkView';
 	import { reauthError, reauthFocus, reauthReady } from './reauth';
-	import { useApp } from '$lib/context/context';
+	import { useApp } from '#lib/context/context.ts';
 	const app = useApp();
 
 	// Bulk account actions (#316): require new passwords and/or sign people out, for everyone or a selection.

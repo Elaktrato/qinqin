@@ -1,13 +1,13 @@
-import type { StudyState } from '$lib/studycore/data';
+import type { StudyState } from '#lib/studycore/data.ts';
 // Settings commands (#193): FSRS parameter sets, the active set, and the daily
 // limit rows of the workspace and its decks.
 
-import { newUlid } from '$lib/events/ulid';
-import type { ParamSet } from '$lib/studycore/fsrsParams';
-import type { LimitPair } from '$lib/studycore/limits';
-import { activeRow, limitsRow, setRow, studyKey, type FsrsActiveRow } from '$lib/studycore/rows';
-import { extraOf, studyDelete, studyWrite } from '$lib/studycore/plan';
-import { pushOptional, pushStudy, replanned, requireWorkspaceArg } from '$lib/studycore/commands/write';
+import { newUlid } from '#lib/events/ulid.ts';
+import type { ParamSet } from '#lib/studycore/fsrsParams.ts';
+import type { LimitPair } from '#lib/studycore/limits.ts';
+import { activeRow, limitsRow, setRow, studyKey, type FsrsActiveRow } from '#lib/studycore/rows.ts';
+import { extraOf, studyDelete, studyWrite } from '#lib/studycore/plan.ts';
+import { pushOptional, pushStudy, replanned, requireWorkspaceArg } from '#lib/studycore/commands/write.ts';
 
 /** saveParamSet stores a new ULID-keyed parameter set; it never makes it active. */
 export async function saveParamSet(

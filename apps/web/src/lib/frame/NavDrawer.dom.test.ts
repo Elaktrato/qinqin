@@ -1,7 +1,7 @@
-import { testContext, type TestContext, workspacesState } from '$lib/testing/context';
+import { testContext, type TestContext, workspacesState } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { FLASHCARDS_ID, READER_ID } from '$lib/features';
+import { FLASHCARDS_ID, READER_ID } from '#lib/features/index.ts';
 import { frameSections } from './sections';
 import PhoneHarness from './testing/PhoneHarness.svelte';
 

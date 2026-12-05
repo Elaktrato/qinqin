@@ -1,10 +1,10 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { errorText } from '$lib/api/apiErrors';
-	import { listPasskeys, removePasskey, renamePasskey, type OwnProof, type PasskeyList } from '$lib/api/passkeys';
-	import { t } from '$lib/i18n';
-	import { Button, Field, Section } from '$lib/ui';
-	import { useApp } from '$lib/context/context';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { listPasskeys, removePasskey, renamePasskey, type OwnProof, type PasskeyList } from '#lib/api/passkeys.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { Button, Field, Section } from '#lib/ui/index.ts';
+	import { useApp } from '#lib/context/context.ts';
 	import { browserPasskeys, PasskeyAlreadyHere, PasskeyCancelled, passkeyRegister } from './passkeyFlow';
 	import { defaultPasskeyName, needsSecondStep, passkeyRows, passkeySection } from './passkeysView';
 	import { passkeysSupported } from './webauthn';

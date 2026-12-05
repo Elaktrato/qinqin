@@ -1,7 +1,7 @@
 // The theme editor's names for colour tokens and token groups (#311): a review pair names `accent:<key>` and
 // `onAccent` as well as the 13 colours.
-import { t, type MessageKey } from '$lib/i18n';
-import type { ColorKey } from '$lib/theme/types';
+import { t, type MessageKey } from '#lib/i18n/index.ts';
+import type { ColorKey } from '#lib/theme/types.ts';
 
 export const TOKEN_LABELS: Record<ColorKey, MessageKey> = {
 	chrome: 'settings.themeEditor.token.chrome',

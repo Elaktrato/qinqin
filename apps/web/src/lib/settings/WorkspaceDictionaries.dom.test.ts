@@ -1,7 +1,7 @@
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, describe, expect, it, vi, beforeEach } from 'vitest';
-import type { Dictionary, Workspace } from '$lib/api/types';
+import type { Dictionary, Workspace } from '#lib/api/types.ts';
 
 
 import WorkspaceDictionaries from './WorkspaceDictionaries.svelte';

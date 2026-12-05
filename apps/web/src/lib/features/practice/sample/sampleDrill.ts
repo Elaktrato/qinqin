@@ -2,7 +2,7 @@
 // a question that shows the item and asks "Did you know it?", Right (Good) or Wrong (Again). It applies to every
 // language and reads nothing from the decks.
 
-import { t } from '$lib/i18n';
+import { t } from '#lib/i18n/index.ts';
 import type { DrillDef, DrillItem } from '../types';
 import SampleQuestion from './SampleQuestion.svelte';
 

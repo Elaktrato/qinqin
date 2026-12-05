@@ -1,11 +1,11 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/svelte';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import type { Entry } from '$lib/api/types';
-import type { CardAudio } from '$lib/audio/cue';
+import type { Entry } from '#lib/api/types.ts';
+import type { CardAudio } from '#lib/audio/cue.ts';
 import type { FlowItem } from '../session/cardFlow';
 import type { HintPlan } from '../face/hints';
 
-vi.mock('$lib/components/PlayButton.svelte', () => ({ default: () => ({}) }));
+vi.mock('#lib/components/PlayButton.svelte', () => ({ default: () => ({}) }));
 
 import DictationCard from './DictationCard.svelte';
 import CardHarness from '../face/testing/CardHarness.svelte';

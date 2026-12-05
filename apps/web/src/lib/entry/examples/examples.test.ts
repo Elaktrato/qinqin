@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
-import { ApiError } from '$lib/api/client';
-import type { ExampleDraft, Generated } from '$lib/api/examples';
+import { ApiError } from '#lib/api/client.ts';
+import type { ExampleDraft, Generated } from '#lib/api/examples.ts';
 import { aiLabel, generateErrorText, generatedText, reasonLabel, runGenerate } from './examples';
 
 const draft = (id: number, requestId: string): ExampleDraft => ({

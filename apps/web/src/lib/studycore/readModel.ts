@@ -51,12 +51,12 @@ import { VACATION_PREFIX, parseVacation, type VacationPeriod } from './vacation'
 import { LEECH_POLICY_KEY, parseLeechPolicy } from './leech';
 import { KNOWN_PREFIX, parseKnownBatch, parseKnownMark } from './knownMarks';
 import type { StudySnapshot } from './plan';
-import { GOALS_KEY, parseGoalsRow, type ParsedGoals } from '$lib/goals/goals';
-import { STUDY_PLAN_KEY, parseStudyPlanRow, type ParsedStudyPlan } from '$lib/studyplan/row';
-import { MILESTONE_KEY_PREFIX } from '$lib/milestones/catalogue';
-import { parseSeenRows, tombstoneStamps } from '$lib/milestones/seen';
-import { keyedRowOf, type KeyedRow } from '$lib/sync/keyed';
-import type { StudyEvent } from '$lib/events';
+import { GOALS_KEY, parseGoalsRow, type ParsedGoals } from '#lib/goals/goals.ts';
+import { STUDY_PLAN_KEY, parseStudyPlanRow, type ParsedStudyPlan } from '#lib/studyplan/row.ts';
+import { MILESTONE_KEY_PREFIX } from '#lib/milestones/catalogue.ts';
+import { parseSeenRows, tombstoneStamps } from '#lib/milestones/seen.ts';
+import { keyedRowOf, type KeyedRow } from '#lib/sync/keyed.ts';
+import type { StudyEvent } from '#lib/events/index.ts';
 import type { ReviewEvent, StudyCard, StudyData, StudyHistory, Deck } from './types';
 
 /** activeWeights is the workspace's FSRS weights; the defaults without a set. */

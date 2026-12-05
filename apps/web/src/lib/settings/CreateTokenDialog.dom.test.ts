@@ -1,12 +1,12 @@
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$lib/api/tokens', () => ({ createToken: vi.fn() }));
+vi.mock('#lib/api/tokens.ts', () => ({ createToken: vi.fn() }));
 
-import { createToken } from '$lib/api/tokens';
-import { ApiError } from '$lib/api/client';
-import { deferred, escape, pressEnter } from '$lib/ui/testing/dialogForm';
-import { primaryActions } from '$lib/ui/testing/primary';
+import { createToken } from '#lib/api/tokens.ts';
+import { ApiError } from '#lib/api/client.ts';
+import { deferred, escape, pressEnter } from '#lib/ui/testing/dialogForm.ts';
+import { primaryActions } from '#lib/ui/testing/primary.ts';
 import CreateTokenDialog from './CreateTokenDialog.svelte';
 
 const created = { token: 'qq_secret', accessToken: { id: 3 } };

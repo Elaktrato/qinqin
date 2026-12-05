@@ -5,7 +5,7 @@
 	// model's text is rendered as text only. The kind is a shape (filled dot
 	// vs ring) plus the visually hidden word, never colour alone. A mistake the
 	// learner marked as not a mistake (#298) is a dashed ring, "Not a mistake".
-	import { t } from '$lib/i18n';
+	import { t } from '#lib/i18n/index.ts';
 	import { categoryLabel, type Correction } from './corrections';
 
 	let {

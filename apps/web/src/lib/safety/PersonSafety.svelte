@@ -4,8 +4,8 @@
 	// what happened.
 	//
 	// API: <PersonSafety userId name groupId? />
-	import { t } from '$lib/i18n';
-	import { Button } from '$lib/ui';
+	import { t } from '#lib/i18n/index.ts';
+	import { Button } from '#lib/ui/index.ts';
 	import BlockDialog from './BlockDialog.svelte';
 	import ReportDialog from './ReportDialog.svelte';
 

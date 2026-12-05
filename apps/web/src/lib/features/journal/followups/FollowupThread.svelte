@@ -6,10 +6,10 @@
 	// is on its way (read-only, never disabled), so a phone keyboard stays up.
 	// The model's text is rendered as text only. Logic: followups.ts and
 	// followupsState.svelte.ts.
-	import { t } from '$lib/i18n';
+	import { t } from '#lib/i18n/index.ts';
 	import { tick } from 'svelte';
-	import { Button, Field } from '$lib/ui';
-	import { isImeKey } from '$lib/ui/ime';
+	import { Button, Field } from '#lib/ui/index.ts';
+	import { isImeKey } from '#lib/ui/ime.ts';
 	import { answeredBy } from '../answeredBy';
 	import { askGate, isOlder } from './followups';
 	import type { FollowupsState } from './followupsState.svelte';

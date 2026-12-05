@@ -1,8 +1,8 @@
 <script lang="ts">
-	import { t } from '$lib/i18n';
+	import { t } from '#lib/i18n/index.ts';
 	import { onDestroy, onMount, untrack } from 'svelte';
 	import { beforeNavigate, goto } from '$app/navigation';
-	import { ApiError } from '$lib/api/client';
+	import { ApiError } from '#lib/api/client.ts';
 	import { aiErrorView } from './aiErrors';
 	import { deletePhoto, keepPhotoAlive, photoObjectUrl, transcribe, uploadPhoto } from './api';
 	import { clearDraft, loadDraft, saveDraft } from './photoDraftStore';
@@ -28,7 +28,7 @@
 	import { journalHref } from './route';
 	import { newEntry, recordJournalEvent, saveEntry } from './store';
 	import type { Capabilities } from './types';
-	import { useSession } from '$lib/context/context';
+	import { useSession } from '#lib/context/context.ts';
 
 	const session = useSession();
 

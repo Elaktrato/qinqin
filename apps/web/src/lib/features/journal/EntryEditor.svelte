@@ -1,8 +1,8 @@
 <script lang="ts">
-	import { t } from '$lib/i18n';
-	import { errorText } from '$lib/api/apiErrors';
-	import { formatDate, formatDay, formatNumber } from '$lib/i18n/format';
-	import { studyLang } from '$lib/i18n/lang';
+	import { t } from '#lib/i18n/index.ts';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { formatDate, formatDay, formatNumber } from '#lib/i18n/format.ts';
+	import { studyLang } from '#lib/i18n/lang.ts';
 	import { onDestroy, onMount, tick, untrack } from 'svelte';
 	import { beforeNavigate, goto } from '$app/navigation';
 	import OverallReview from './OverallReview.svelte';
@@ -11,8 +11,8 @@
 	import CorrectionSheet from './CorrectionSheet.svelte';
 	import { corrections } from './corrections';
 	import { journalEntriesFor } from './journalEntries.svelte';
-	import Field from '$lib/ui/Field.svelte';
-	import Button from '$lib/ui/Button.svelte';
+	import Field from '#lib/ui/Field.svelte';
+	import Button from '#lib/ui/Button.svelte';
 	import { aiErrorView, type AiErrorView } from './aiErrors';
 	import { anchorAnnotations, isOutdated, originalCounts } from './anchor';
 	import { requestReview } from './api';
@@ -38,7 +38,7 @@
 	} from './editorLogic';
 	import { pollForReview } from './reviewPoll';
 	import { journalHref, newEntryHref } from './route';
-	import { PHONE_MEDIA_QUERY } from '$lib/frame/breakpoint';
+	import { PHONE_MEDIA_QUERY } from '#lib/frame/breakpoint.ts';
 	import {
 		deleteEntry,
 		getEntry,
@@ -49,16 +49,16 @@
 		saveEntry
 	} from './store';
 	import type { JournalEntry, Review } from './types';
-	import { useSession } from '$lib/context/context';
-	import { newUlid } from '$lib/events/ulid';
-	import { useRomanisation } from '$lib/languages/useRomanisation';
-	import { romanisationsOf } from '$lib/languages/romanisation';
+	import { useSession } from '#lib/context/context.ts';
+	import { newUlid } from '#lib/events/ulid.ts';
+	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
+	import { romanisationsOf } from '#lib/languages/romanisation.ts';
 	import { loadProviderNames } from './providerNames';
 	import FollowupThread from './followups/FollowupThread.svelte';
 	import { askFollowup, getFollowups, markNotMistake } from './followups/api';
 	import { hidesRomanisation } from './followups/followups';
 	import { FollowupsState, type AskContext } from './followups/followupsState.svelte';
-	import EntrySharePanel from '$lib/journalshare/EntrySharePanel.svelte';
+	import EntrySharePanel from '#lib/journalshare/EntrySharePanel.svelte';
 
 	const session = useSession();
 	const romanisation = useRomanisation();

@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
 
-import type { EntryBase } from '$lib/api/types';
-import type { Schedule } from '$lib/studycore/scheduler';
-import type { StudyCard, StudyCardKind } from '$lib/studycore/types';
+import type { EntryBase } from '#lib/api/types.ts';
+import type { Schedule } from '#lib/studycore/scheduler.ts';
+import type { StudyCard, StudyCardKind } from '#lib/studycore/types.ts';
 import { PAGE_SIZE, deckRows, filterRows, visibleCount, wordSuspended, type RowQuery } from './deckRows';
 import type { ScheduleIndex } from './deckStats';
-import * as build from '$lib/testing/study';
+import * as build from '#lib/testing/study.ts';
 
 const NOW = new Date('2026-03-10T12:00:00.000Z');
 const ALL: RowQuery = { text: '', state: 'all', kind: 'all', dueNow: false, sort: 'added' };

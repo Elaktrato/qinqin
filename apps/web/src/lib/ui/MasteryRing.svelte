@@ -10,8 +10,8 @@
 	//   stage  overrides charStage(value)
 	//   size   'l' (default) | 's'
 	//   label  the accessible name (default: the percent and the stage)
-	import { t } from '$lib/i18n';
-	import { charStage, stageLabel, type Stage } from '$lib/stages/stages';
+	import { t } from '#lib/i18n/index.ts';
+	import { charStage, stageLabel, type Stage } from '#lib/stages/stages.ts';
 
 	let {
 		value,

@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
-import type { EntryPicture } from '$lib/api/images';
-import { ApiError } from '$lib/api/client';
-import type { OfflinePictures } from '$lib/packages/offlinePictures';
+import type { EntryPicture } from '#lib/api/images.ts';
+import { ApiError } from '#lib/api/client.ts';
+import type { OfflinePictures } from '#lib/packages/offlinePictures.ts';
 import { onlineOrKept, PictureCache, pictureFor, reportPicture } from './pictures';
 
 const apple: EntryPicture = {

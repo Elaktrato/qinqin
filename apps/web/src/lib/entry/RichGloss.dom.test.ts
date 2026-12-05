@@ -1,7 +1,7 @@
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, render } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import type { SenseGroup } from '$lib/api/types';
+import type { SenseGroup } from '#lib/api/types.ts';
 import Senses from './Senses.svelte';
 
 // A Yomitan sense's rich gloss on the entry page (#299): the whitelist, never HTML.

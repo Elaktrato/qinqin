@@ -1,9 +1,9 @@
 // What a role may do in a group, when the server administrator re-authenticates, and the small text rules of the
 // group screens (#313). The server decides everything; these rules only choose which controls to show. Pinned by
 // docs/contracts/groups/roles.json and reauth.json (rules.test.ts reads both).
-import type { AdminGroup, AdminGroupPatch, GroupRole, GroupStatus } from '$lib/api/groups';
-import { t } from '$lib/i18n';
-import { formatList } from '$lib/i18n/format';
+import type { AdminGroup, AdminGroupPatch, GroupRole, GroupStatus } from '#lib/api/groups.ts';
+import { t } from '#lib/i18n/index.ts';
+import { formatList } from '#lib/i18n/format.ts';
 
 /** A caller's place in a group as the group screens know it. */
 export type Standing = 'groupAdmin' | 'member' | 'pending';

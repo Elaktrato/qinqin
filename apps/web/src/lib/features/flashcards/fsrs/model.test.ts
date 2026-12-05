@@ -1,7 +1,7 @@
 import { createEmptyCard, default_w, forgetting_curve, fsrs, Rating, type Grade } from 'ts-fsrs';
 import { describe, expect, it } from 'vitest';
 
-import { DEFAULT_W } from '$lib/studycore/fsrsParams';
+import { DEFAULT_W } from '#lib/studycore/fsrsParams.ts';
 import { daysBetween, numberNum, replay, retrievability, type Step } from './model';
 
 function mulberry32(seed: number): () => number {

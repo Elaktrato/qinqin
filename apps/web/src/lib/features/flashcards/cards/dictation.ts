@@ -2,10 +2,10 @@
 // How a typed answer is checked and marked, how replays count, the workspace setting and the playback rates.
 // The sound itself (clip or device voice, and the no-sound state) is the listening card's (./listening.ts).
 
-import { parsePinyin } from '$lib/exercises/tones';
-import { profileOf } from '$lib/languages/profiles';
-import { SPEECH_RATE } from '$lib/native/speech';
-import type { ReviewGrade, ReviewMeta } from '$lib/studycore/types';
+import { parsePinyin } from '#lib/exercises/tones.ts';
+import { profileOf } from '#lib/languages/profiles.ts';
+import { SPEECH_RATE } from '#lib/native/speech.ts';
+import type { ReviewGrade, ReviewMeta } from '#lib/studycore/types.ts';
 import { lowerForHints, type HintEntry } from '../face/hints';
 
 /** Slow playback is 0.75 of the normal rate (owner, 2026-11-27). */

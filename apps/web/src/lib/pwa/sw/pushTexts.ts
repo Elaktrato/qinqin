@@ -8,8 +8,8 @@
 // Why the Cache API and not IndexedDB: a cache is reachable from both the page and the worker without a schema or
 // a version upgrade, and the worker already holds `caches`. The entry never holds user data: interface text only.
 
-import type { MessageKey } from '$lib/i18n';
-import { formatMessage } from '$lib/i18n/message';
+import type { MessageKey } from '#lib/i18n/index.ts';
+import { formatMessage } from '#lib/i18n/message.ts';
 import type { CacheStorageLike } from './strategies';
 
 export const PUSH_TEXTS_CACHE = 'qinqin-push-texts-v1';

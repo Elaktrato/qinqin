@@ -4,13 +4,13 @@
 // widget) call this; concurrent calls for the same workspace, learner day
 // and force flag (and signed-in user) share one promise, dropped once it settles.
 
-import type { Session } from '$lib/context/session.svelte';
-import { errorText } from '$lib/api/apiErrors';
+import type { Session } from '#lib/context/session.svelte.ts';
+import { errorText } from '#lib/api/apiErrors.ts';
 import { t } from '../i18n';
 import { fetchActivity, type ActivityResponse, type ActivitySource } from '../api/stats';
-import { loadStudyHistory } from '$lib/studycore/data';
-import { effectiveLimits } from '$lib/studycore/limits';
-import { vacationRuns } from '$lib/studycore/vacation';
+import { loadStudyHistory } from '#lib/studycore/data.ts';
+import { effectiveLimits } from '#lib/studycore/limits.ts';
+import { vacationRuns } from '#lib/studycore/vacation.ts';
 import { addDays } from '../time/studyDay';
 import { NO_AMOUNTS, activityAmounts, amountsOf, flashcardAmounts } from './amounts';
 import { activityType, goalOn, goalsOn, metricsBetween, otherSlots, slotRow, type GoalsRow } from './goals';

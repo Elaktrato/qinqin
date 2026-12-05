@@ -2,10 +2,10 @@
 	// Settings -> Admin -> Health (#309, docs/contracts/health/): the quick checks of `qinqin doctor`, what needs
 	// attention with its fix, and the safe repairs.
 	import { onMount } from 'svelte';
-	import { errorText } from '$lib/api/apiErrors';
-	import { getHealth, runRepair, type HealthAnswer, type HealthFinding, type HealthRepair } from '$lib/api/adminHealth';
-	import { t } from '$lib/i18n';
-	import { Button, Section } from '$lib/ui';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { getHealth, runRepair, type HealthAnswer, type HealthFinding, type HealthRepair } from '#lib/api/adminHealth.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { Button, Section } from '#lib/ui/index.ts';
 	import { LEVEL_LABELS, REPAIR_LABELS, areas, findingText, fixOf, summaryLine, tookLine } from './healthView';
 
 	let answer = $state<HealthAnswer | null>(null);

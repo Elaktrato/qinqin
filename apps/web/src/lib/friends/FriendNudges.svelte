@@ -2,10 +2,10 @@
 	// Nudges from friends (#236) as a banner at the top of the page, each until closed (which tells the server). Loads
 	// once when the session may use friends (#319 social); a failed load shows nothing.
 	import { onMount } from 'svelte';
-	import { myNudges, seeNudge, type Nudge } from '$lib/api/friends';
-	import type { Session } from '$lib/context/session.svelte';
-	import { t } from '$lib/i18n';
-	import { Banner } from '$lib/ui';
+	import { myNudges, seeNudge, type Nudge } from '#lib/api/friends.ts';
+	import type { Session } from '#lib/context/session.svelte.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { Banner } from '#lib/ui/index.ts';
 
 	let { session }: { session: Session } = $props();
 	let list = $state<Nudge[]>([]);

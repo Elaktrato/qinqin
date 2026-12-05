@@ -3,7 +3,7 @@
 // signOut.ts call it (the open dialog's count is the app context's
 // `logoutPrompt`).
 
-import { t } from '$lib/i18n';
+import { t } from '#lib/i18n/index.ts';
 
 export interface LogoutDecision {
 	decision: 'signout' | 'ask';

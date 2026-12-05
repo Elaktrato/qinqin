@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import de from '$lib/i18n/messages/de.json';
-import ja from '$lib/i18n/messages/ja.json';
+import de from '#lib/i18n/messages/de.json';
+import ja from '#lib/i18n/messages/ja.json';
 import { pressLabel } from './labels';
 
 // A press with Ctrl or Meta has no written form (it is reserved); the refusal names it (#306 review).

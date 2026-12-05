@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { isImeKey } from '$lib/ui/ime';
-	import { t } from '$lib/i18n';
-	import Msg from '$lib/ui/Msg.svelte';
+	import { isImeKey } from '#lib/ui/ime.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import Msg from '#lib/ui/Msg.svelte';
 	import { tick } from 'svelte';
 	import { snippetAt } from './bookmarks';
 	import type { HighlightList } from './highlightList.svelte';

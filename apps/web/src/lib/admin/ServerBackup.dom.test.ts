@@ -1,11 +1,11 @@
-import { testContext, testUser, type TestContext } from '$lib/testing/context';
+import { testContext, testUser, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, describe, expect, it, vi, beforeEach } from 'vitest';
-import { ApiError } from '$lib/api/client';
+import { ApiError } from '#lib/api/client.ts';
 
-vi.mock('$lib/api/backup', () => ({ createServerBackup: vi.fn() }));
-import * as api from '$lib/api/backup';
-import { primaryActions } from '$lib/ui/testing/primary';
+vi.mock('#lib/api/backup.ts', () => ({ createServerBackup: vi.fn() }));
+import * as api from '#lib/api/backup.ts';
+import { primaryActions } from '#lib/ui/testing/primary.ts';
 import ServerBackup from './ServerBackup.svelte';
 
 const initial = { username: 'owner', mfa: { totp: false } };

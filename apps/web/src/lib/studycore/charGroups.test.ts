@@ -1,9 +1,9 @@
 import { describe, expect, it, vi } from 'vitest';
-import type { CharRow, Scheme } from '$lib/api/types';
+import type { CharRow, Scheme } from '#lib/api/types.ts';
 import type { CharMastery } from './mastery';
 import charMasteryFixture from '../../../../../docs/contracts/decks/char-mastery.json';
 import { MASTERY_THRESHOLD as MASTERY_SOURCE } from './mastery';
-import { charStage as stageOf } from '$lib/stages/stages';
+import { charStage as stageOf } from '#lib/stages/stages.ts';
 import {
 	MASTERY_THRESHOLD,
 	buildSections,

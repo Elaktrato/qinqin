@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { tick } from 'svelte';
-	import { t } from '$lib/i18n';
-	import { Field } from '$lib/ui';
-	import { existingApp } from '$lib/context/context';
-	import PasskeyConfirm from '$lib/account/PasskeyConfirm.svelte';
+	import { t } from '#lib/i18n/index.ts';
+	import { Field } from '#lib/ui/index.ts';
+	import { existingApp } from '#lib/context/context.ts';
+	import PasskeyConfirm from '#lib/account/PasskeyConfirm.svelte';
 	import { reauthCodeLabel } from './reauth';
 
 	// The acting administrator's own password and, when asked for, their

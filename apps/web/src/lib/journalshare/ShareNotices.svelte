@@ -4,10 +4,10 @@
 	// failed load shows nothing. Not on the shared journal pages, which list the notices themselves.
 	import { onMount } from 'svelte';
 	import { page } from '$app/state';
-	import { seeShareNotices, shareNotices, type ShareNotice } from '$lib/api/journalShare';
-	import type { Session } from '$lib/context/session.svelte';
-	import { t } from '$lib/i18n';
-	import { Banner } from '$lib/ui';
+	import { seeShareNotices, shareNotices, type ShareNotice } from '#lib/api/journalShare.ts';
+	import type { Session } from '#lib/context/session.svelte.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { Banner } from '#lib/ui/index.ts';
 
 	let { session }: { session: Session } = $props();
 	let list = $state<ShareNotice[]>([]);

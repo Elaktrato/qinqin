@@ -1,11 +1,11 @@
-import { testContext, updateWorkspaces } from '$lib/testing/context';
+import { testContext, updateWorkspaces } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$lib/api/library', () => ({ gradedCatalogue: vi.fn() }));
+vi.mock('#lib/api/library.ts', () => ({ gradedCatalogue: vi.fn() }));
 
-import { gradedCatalogue } from '$lib/api/library';
-import type { Book, GradedText, Workspace } from '$lib/api/types';
+import { gradedCatalogue } from '#lib/api/library.ts';
+import type { Book, GradedText, Workspace } from '#lib/api/types.ts';
 import fixture from '../../../../../../../docs/contracts/graded/catalogue.json';
 import GradedPanel from './GradedPanel.svelte';
 

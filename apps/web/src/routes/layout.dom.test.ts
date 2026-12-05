@@ -1,23 +1,23 @@
-import { EventLog } from '$lib/events';
+import { EventLog } from '#lib/events/index.ts';
 import type { MockInstance } from 'vitest';
 import { cleanup, render, waitFor, within } from '@testing-library/svelte';
 import { createRawSnippet } from 'svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$app/state', () => import('$lib/testing/appState.svelte'));
+vi.mock('$app/state', () => import('#lib/testing/appState.svelte.ts'));
 vi.mock('$app/navigation', () => ({ goto: vi.fn(() => Promise.resolve()), afterNavigate: vi.fn(), beforeNavigate: vi.fn() }));
-vi.mock('$lib/api/client', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/api/client')>()),
+vi.mock('#lib/api/client.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/api/client.ts')>()),
 	api: vi.fn(() => Promise.resolve([]))
 }));
 
 import { beforeNavigate, goto } from '$app/navigation';
 import { fireEvent } from '@testing-library/svelte';
-import { api } from '$lib/api/client';
-import { createAppContext, type AppContext } from '$lib/context/app.svelte';
-import { contextOf } from '$lib/context/context';
-import { fakeDeps } from '$lib/testing/context';
-import { setUrl } from '$lib/testing/appState.svelte';
+import { api } from '#lib/api/client.ts';
+import { createAppContext, type AppContext } from '#lib/context/app.svelte.ts';
+import { contextOf } from '#lib/context/context.ts';
+import { fakeDeps } from '#lib/testing/context.ts';
+import { setUrl } from '#lib/testing/appState.svelte.ts';
 import Layout from './+layout.svelte';
 import { dataRow } from '../lib/testing/keyed';
 

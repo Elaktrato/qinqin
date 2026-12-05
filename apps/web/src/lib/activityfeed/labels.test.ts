@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import en from '$lib/i18n/messages/en.json';
-import de from '$lib/i18n/messages/de.json';
-import ja from '$lib/i18n/messages/ja.json';
+import en from '#lib/i18n/messages/en.json';
+import de from '#lib/i18n/messages/de.json';
+import ja from '#lib/i18n/messages/ja.json';
 
 // The group page shows the group settings form and the feed's "Your sharing" form together:
 // two submit buttons with the same name are ambiguous for screen readers (and for e2e locators).

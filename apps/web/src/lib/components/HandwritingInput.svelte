@@ -4,15 +4,15 @@
 	// search's draw page (a result is a link) and the dictation card's Write button (a result is typed into the
 	// answer). The candidates come from GET /api/stroke-shapes, loaded once per language for the session.
 	import { onMount } from 'svelte';
-	import { errorText } from '$lib/api/apiErrors';
-	import { fetchStrokeShapes, type StrokeShapes } from '$lib/api/strokeShapes';
-	import { useSession } from '$lib/context/context';
-	import { recognise, type Hit } from '$lib/handwriting/recognise';
-	import { t } from '$lib/i18n';
-	import { studyLang } from '$lib/i18n/lang';
-	import Button from '$lib/ui/Button.svelte';
-	import { appendInk, createPalmGate, toPadUnit } from '$lib/writing/ink';
-	import type { Pt } from '$lib/writing/strokes';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { fetchStrokeShapes, type StrokeShapes } from '#lib/api/strokeShapes.ts';
+	import { useSession } from '#lib/context/context.ts';
+	import { recognise, type Hit } from '#lib/handwriting/recognise.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { studyLang } from '#lib/i18n/lang.ts';
+	import Button from '#lib/ui/Button.svelte';
+	import { appendInk, createPalmGate, toPadUnit } from '#lib/writing/ink.ts';
+	import type { Pt } from '#lib/writing/strokes.ts';
 
 	interface Props {
 		/** The study language (a workspace code; `zh-TW` asks for `zh`'s candidates). */

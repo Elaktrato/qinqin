@@ -1,10 +1,10 @@
 <script lang="ts">
-	import { t } from '$lib/i18n';
-	import { getFrequencyPacks } from '$lib/api/frequency';
-	import { errorText } from '$lib/api/apiErrors';
+	import { t } from '#lib/i18n/index.ts';
+	import { getFrequencyPacks } from '#lib/api/frequency.ts';
+	import { errorText } from '#lib/api/apiErrors.ts';
 	import { noPackHint } from '../session/newOrderView';
 	import { flashcardsHref } from '../route';
-	import { Button, Section } from '$lib/ui';
+	import { Button, Section } from '#lib/ui/index.ts';
 	import { addDeckFromOverview } from './addDeckFromOverview';
 	import {
 		loadStarterEntries,
@@ -16,8 +16,8 @@
 		starterTitle,
 		type StarterDeck
 	} from './starterDecks';
-	import type { StarterEntry } from '$lib/api/frequency';
-	import { useSession } from '$lib/context/context';
+	import type { StarterEntry } from '#lib/api/frequency.ts';
+	import { useSession } from '#lib/context/context.ts';
 	const session = useSession();
 
 	// Starter decks (#75): Top 500/1000/2000 of each installed frequency pack

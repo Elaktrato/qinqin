@@ -2,8 +2,8 @@ import { describe, expect, it } from 'vitest';
 import fixture from '../../../../../docs/contracts/uploads/intake.json';
 import { API_ERROR_KEYS } from './apiErrors';
 import { MAX_PACK_UPLOAD } from './packs';
-import { MAX_UPLOAD_BYTES } from '$lib/features/journal/photoFlow';
-import { IMPORT_MAX_BYTES } from '$lib/features/reader/textImport';
+import { MAX_UPLOAD_BYTES } from '#lib/features/journal/photoFlow.ts';
+import { IMPORT_MAX_BYTES } from '#lib/features/reader/textImport.ts';
 import { MAX_THEME_FILE } from './ownThemes';
 import { ANKI_MAX_BYTES } from './ankiImport';
 

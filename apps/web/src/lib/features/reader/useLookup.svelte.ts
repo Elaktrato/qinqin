@@ -6,11 +6,11 @@
 // and selections into text offsets. The timing (grace, aborts, stale
 // results) lives in the DOM-free HoverLookup and NestedScan, what a tap is
 // in tapGesture, and where the word scrolls to in keepAbove.
-import { isImeKey } from '$lib/ui/ime';
-import { defaultMatcher } from '$lib/shortcuts/bindings';
-import { lookupAt } from '$lib/api/lookup';
-import type { LookupResult } from '$lib/api/types';
-import { DwellCounter } from '$lib/lookups/dwell';
+import { isImeKey } from '#lib/ui/ime.ts';
+import { defaultMatcher } from '#lib/shortcuts/bindings.ts';
+import { lookupAt } from '#lib/api/lookup.ts';
+import type { LookupResult } from '#lib/api/types.ts';
+import { DwellCounter } from '#lib/lookups/dwell.ts';
 import {
 	caretFromPoint,
 	highlightSpan,

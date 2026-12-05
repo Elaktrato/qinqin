@@ -1,12 +1,12 @@
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, describe, expect, it, vi, beforeEach } from 'vitest';
 
-vi.mock('$lib/api/adminUsers', () => ({ resetUserMfa: vi.fn() }));
+vi.mock('#lib/api/adminUsers.ts', () => ({ resetUserMfa: vi.fn() }));
 
-import { resetUserMfa } from '$lib/api/adminUsers';
-import { ApiError } from '$lib/api/client';
-import { deferred, escape, pressEnter } from '$lib/ui/testing/dialogForm';
+import { resetUserMfa } from '#lib/api/adminUsers.ts';
+import { ApiError } from '#lib/api/client.ts';
+import { deferred, escape, pressEnter } from '#lib/ui/testing/dialogForm.ts';
 import ResetMfaDialog from './ResetMfaDialog.svelte';
 
 let ctx: TestContext = testContext();

@@ -1,23 +1,23 @@
-import { testContext, type TestContext } from '$lib/testing/context';
+import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { installCatalogue, resetCatalogue } from '$lib/i18n';
-import en from '$lib/i18n/messages/en.json';
+import { installCatalogue, resetCatalogue } from '#lib/i18n/index.ts';
+import en from '#lib/i18n/messages/en.json';
 import preview from '../../../../../../../docs/contracts/anki-import/preview.json';
 import result from '../../../../../../../docs/contracts/anki-import/result.json';
 
-vi.mock('$lib/api/ankiImport', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/api/ankiImport')>()),
+vi.mock('#lib/api/ankiImport.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/api/ankiImport.ts')>()),
 	previewAnkiImport: vi.fn(),
 	runAnkiImport: vi.fn()
 }));
-vi.mock('$lib/studycore/data', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/studycore/data')>()),
+vi.mock('#lib/studycore/data.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/studycore/data.ts')>()),
 	getStudyData: vi.fn(async () => ({ decks: [{ id: 'd1', name: 'Mine', createdAt: '2026-01-01T00:00:00Z' }], cards: [] }))
 }));
 
-import { previewAnkiImport, runAnkiImport, type AnkiPreview, type AnkiResult } from '$lib/api/ankiImport';
-import { ApiError } from '$lib/api/client';
+import { previewAnkiImport, runAnkiImport, type AnkiPreview, type AnkiResult } from '#lib/api/ankiImport.ts';
+import { ApiError } from '#lib/api/client.ts';
 import AnkiImport from './AnkiImport.svelte';
 
 const apkg = preview.examples[0].answer as AnkiPreview;

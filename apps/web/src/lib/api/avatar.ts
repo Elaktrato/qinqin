@@ -2,7 +2,7 @@
 // served only with the bearer token, so an <img> shows it through an object
 // URL the session's AvatarCache holds (revoked when the session ends).
 
-import type { AvatarCache } from '$lib/context/caches';
+import type { AvatarCache } from '#lib/context/caches.ts';
 import { api, apiBlob, isOwnApiPath } from './client';
 
 /** uploadAvatar sends the (already cropped) picture; the server answers its new avatarUrl. */

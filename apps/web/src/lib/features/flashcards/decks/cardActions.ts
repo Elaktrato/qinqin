@@ -6,10 +6,10 @@
 // or the pointer rests on it. Pure and framework-free; components render
 // its `state` and call its methods.
 
-import { errorText } from '$lib/api/apiErrors';
-import { t, type MessageKey } from '$lib/i18n';
+import { errorText } from '#lib/api/apiErrors.ts';
+import { t, type MessageKey } from '#lib/i18n/index.ts';
 import { PartialCardsError } from '../commands/cards';
-import type { StudyCard, StudyCardKind } from '$lib/studycore/types';
+import type { StudyCard, StudyCardKind } from '#lib/studycore/types.ts';
 
 export const UNDO_MS = 10000;
 

@@ -2,11 +2,11 @@
 	// /community, the Community place (v0.11.0 design §8; #356): the community pages as icon tiles — Friends and
 	// Challenges where the person's groups allow `social`, Groups, Assigned to me, the shared journal and the
 	// announcements. Always in the frame (groups and announcements are always usable).
-	import { useSession } from '$lib/context/context';
-	import { t } from '$lib/i18n';
-	import { pageTitle } from '$lib/routing/pageTitle';
-	import { IconTile } from '$lib/ui';
-	import type { IconName } from '$lib/ui/icons/lucide';
+	import { useSession } from '#lib/context/context.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { pageTitle } from '#lib/routing/pageTitle.ts';
+	import { IconTile } from '#lib/ui/index.ts';
+	import type { IconName } from '#lib/ui/icons/lucide.ts';
 
 	const session = useSession();
 	const social = $derived(session.permissions.can('social'));

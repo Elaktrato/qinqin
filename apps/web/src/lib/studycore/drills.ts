@@ -6,7 +6,7 @@
 
 import { forgetting_curve } from 'ts-fsrs';
 
-import type { StudyEvent } from '$lib/events';
+import type { StudyEvent } from '#lib/events/index.ts';
 import { DEFAULT_W } from './fsrsParams';
 import { compareById } from './reviewOrder';
 import { scheduleTimeline, type Schedule } from './scheduler';

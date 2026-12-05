@@ -1,17 +1,17 @@
 <script lang="ts">
-	import { t } from '$lib/i18n';
-	import PopupStackView from '$lib/features/reader/PopupStackView.svelte';
-	import { LookupController } from '$lib/features/reader/useLookup.svelte';
-	import { recordLookup } from '$lib/lookups/sink';
+	import { t } from '#lib/i18n/index.ts';
+	import PopupStackView from '#lib/features/reader/PopupStackView.svelte';
+	import { LookupController } from '#lib/features/reader/useLookup.svelte.ts';
+	import { recordLookup } from '#lib/lookups/sink.ts';
 	import { loadDisplayLesson, type DisplayLesson } from './lessonData';
 	import { browserReadingsStorage, loadReadings, saveReadings } from './readings';
 	import { grammarHref } from './route';
-	import { Button, Chip } from '$lib/ui';
+	import { Button, Chip } from '#lib/ui/index.ts';
 	import { topicLabel } from './topics';
 	import WatchOutLine from './WatchOutLine.svelte';
-	import GrammarDiagram from '$lib/aids/GrammarDiagram.svelte';
-	import { useSession } from '$lib/context/context';
-	import { useRomanisation } from '$lib/languages/useRomanisation';
+	import GrammarDiagram from '#lib/aids/GrammarDiagram.svelte';
+	import { useSession } from '#lib/context/context.ts';
+	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
 	const session = useSession();
 
 	let { pack, lessonId }: { pack: string; lessonId: string } = $props();

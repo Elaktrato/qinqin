@@ -4,15 +4,15 @@
 // runner creates the card. The queue is therefore a mix of real card ids
 // and stable virtual ids, never duplicate entries.
 
-import { t } from '$lib/i18n';
-import { compareCanonical } from '$lib/studycore/canonical';
+import { t } from '#lib/i18n/index.ts';
+import { compareCanonical } from '#lib/studycore/canonical.ts';
 import { buildSessionQueue, skipKindsByEntry, type QueueEntry } from './sessionQueue';
-import { isValidReview, scheduleFor, sortedReviews } from '$lib/studycore/scheduler';
-import { orderNew } from '$lib/studycore/newOrder';
-import { dayCountsCached, NO_LIMIT, type Candidate } from '$lib/studycore/limits';
-import { isDueNow, type StudyContext } from '$lib/studycore/studyContext';
-import { isSuspended } from '$lib/studycore/suspend';
-import { GENERAL_DECK_ID, type ReviewEvent, type StudyCard, type StudyCardKind } from '$lib/studycore/types';
+import { isValidReview, scheduleFor, sortedReviews } from '#lib/studycore/scheduler.ts';
+import { orderNew } from '#lib/studycore/newOrder.ts';
+import { dayCountsCached, NO_LIMIT, type Candidate } from '#lib/studycore/limits.ts';
+import { isDueNow, type StudyContext } from '#lib/studycore/studyContext.ts';
+import { isSuspended } from '#lib/studycore/suspend.ts';
+import { GENERAL_DECK_ID, type ReviewEvent, type StudyCard, type StudyCardKind } from '#lib/studycore/types.ts';
 
 export type LevelUnit = 'word' | 'character';
 

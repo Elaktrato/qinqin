@@ -3,11 +3,11 @@
 	// each text's level, kind, length and review state, its new words (glosses, readings through the hidden
 	// romanisation rule), and Read (add to the library and open) or Open. Logic: ./catalogue.ts; the add itself is
 	// the Sources page's (onread).
-	import { t } from '$lib/i18n';
-	import { useRomanisation } from '$lib/languages/useRomanisation';
-	import { gradedCatalogue } from '$lib/api/library';
-	import type { Book, GradedText } from '$lib/api/types';
-	import { Button, Chip, Select } from '$lib/ui';
+	import { t } from '#lib/i18n/index.ts';
+	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
+	import { gradedCatalogue } from '#lib/api/library.ts';
+	import type { Book, GradedText } from '#lib/api/types.ts';
+	import { Button, Chip, Select } from '#lib/ui/index.ts';
 	import { apiErrorMessage } from '../errors';
 	import { bookHref } from '../route';
 	import { KIND_KEYS, levelChoices, textsAt } from './catalogue';

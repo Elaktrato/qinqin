@@ -6,7 +6,7 @@
 	// approve, or revert. Closed ones: rejected and reverted. Export downloads the approved ones as a file.
 	//
 	// API: <CorrectionQueue scope level? />
-	import { errorText } from '$lib/api/apiErrors';
+	import { errorText } from '#lib/api/apiErrors.ts';
 	import {
 		correctionQueue,
 		decideCorrection,
@@ -16,12 +16,12 @@
 		type CorrectionScope,
 		type DecisionAction,
 		type QueueStatus
-	} from '$lib/api/corrections';
-	import { t } from '$lib/i18n';
-	import { formatDate } from '$lib/i18n/format';
-	import { studyLang } from '$lib/i18n/lang';
-	import { saveFile } from '$lib/native/files';
-	import { Button, Chip, Field, Section, Tabs } from '$lib/ui';
+	} from '#lib/api/corrections.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { formatDate } from '#lib/i18n/format.ts';
+	import { studyLang } from '#lib/i18n/lang.ts';
+	import { saveFile } from '#lib/native/files.ts';
+	import { Button, Chip, Field, Section, Tabs } from '#lib/ui/index.ts';
 	import { buildPatch, CORRECTION_LIMITS, valueText, type CorrectionForm } from './corrections';
 	import { kindLabel, statusLabel } from './labels';
 

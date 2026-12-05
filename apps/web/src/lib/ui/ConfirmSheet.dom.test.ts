@@ -2,7 +2,7 @@
 // re-authentication with the ways the route and the person allow (lib/account/reauthOffer).
 import { fireEvent, render, screen } from '@testing-library/svelte';
 import { describe, expect, it, vi } from 'vitest';
-import type { ReauthOffer } from '$lib/ui/reauth';
+import type { ReauthOffer } from '#lib/ui/reauth.ts';
 import ConfirmSheet from './ConfirmSheet.svelte';
 
 const offer = (o: Partial<ReauthOffer>): ReauthOffer => ({ password: true, code: 'none', passkey: false, providers: [], available: true, ...o });

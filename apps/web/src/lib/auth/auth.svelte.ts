@@ -3,17 +3,17 @@
 // app context follows it: a session exists while a token does and ends when it
 // goes, or when another user signs in under this tab.
 
-import { UserError } from '$lib/api/userError';
-import { resolveInterfaceLanguage, writeMirror } from '$lib/i18n/interfaceLanguage';
-import { hasSession, stepFor, type LoginStep, type MfaChallenge } from '$lib/account/loginFlow';
-import { emailLoginVerify, mfaStep, type LoginBody } from '$lib/api/mfa';
-import { cleanupPartitions, ownPartition } from '$lib/pwa/partitions';
-import { clearPackages } from '$lib/packages/store';
-import { clearReceipts } from '$lib/pwa/prepareOffline';
-import { browserPushEnv, forgetThisDevice } from '$lib/pwa/push';
-import { ApiError, SESSION_KEY, TOKEN_KEY, clearToken, getLegacyToken, getToken, setSessionKey } from '$lib/api/client';
-import type { AppDeps } from '$lib/context/deps';
-import type { SessionEndReason } from '$lib/context/session.svelte';
+import { UserError } from '#lib/api/userError.ts';
+import { resolveInterfaceLanguage, writeMirror } from '#lib/i18n/interfaceLanguage.ts';
+import { hasSession, stepFor, type LoginStep, type MfaChallenge } from '#lib/account/loginFlow.ts';
+import { emailLoginVerify, mfaStep, type LoginBody } from '#lib/api/mfa.ts';
+import { cleanupPartitions, ownPartition } from '#lib/pwa/partitions.ts';
+import { clearPackages } from '#lib/packages/store.ts';
+import { clearReceipts } from '#lib/pwa/prepareOffline.ts';
+import { browserPushEnv, forgetThisDevice } from '#lib/pwa/push.ts';
+import { ApiError, SESSION_KEY, TOKEN_KEY, clearToken, getLegacyToken, getToken, setSessionKey } from '#lib/api/client.ts';
+import type { AppDeps } from '#lib/context/deps.ts';
+import type { SessionEndReason } from '#lib/context/session.svelte.ts';
 
 /** Why a session may not use the whole app yet; null for a full session. */
 export type Restriction = 'password_change' | 'mfa_enrollment';

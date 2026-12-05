@@ -2,10 +2,10 @@
 	// Blocking a person (#329): says what a block does (both ways, silently) before it is set.
 	//
 	// API: <BlockDialog userId name onclose />   onclose(blocked)
-	import { errorText } from '$lib/api/apiErrors';
-	import { blockPerson } from '$lib/api/safety';
-	import { t } from '$lib/i18n';
-	import { Button, Dialog } from '$lib/ui';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { blockPerson } from '#lib/api/safety.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { Button, Dialog } from '#lib/ui/index.ts';
 
 	let { userId, name, onclose }: { userId: number; name: string; onclose: (blocked: boolean) => void } = $props();
 	const uid = $props.id();

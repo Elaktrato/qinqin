@@ -1,6 +1,6 @@
 import { cleanup, render, screen } from '@testing-library/svelte';
 import { afterEach, describe, expect, it } from 'vitest';
-import type { Sentence, SentenceSource as Source } from '$lib/api/types';
+import type { Sentence, SentenceSource as Source } from '#lib/api/types.ts';
 import SentenceSource from './SentenceSource.svelte';
 import Sentences from './Sentences.svelte';
 

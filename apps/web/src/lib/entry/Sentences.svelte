@@ -1,17 +1,17 @@
 <script lang="ts">
-	import { t } from '$lib/i18n';
-	import { glossLang, readingLang, studyLang } from '$lib/i18n/lang';
-	import { useRomanisation } from '$lib/languages/useRomanisation';
+	import { t } from '#lib/i18n/index.ts';
+	import { glossLang, readingLang, studyLang } from '#lib/i18n/lang.ts';
+	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
 	import type { Snippet } from 'svelte';
-	import type { Sentence, SentenceAi } from '$lib/api/types';
-	import { aiMark } from '$lib/api/examples';
-	import { markTerm } from '$lib/entry/markTerm';
-	import AiTag from '$lib/components/AiTag.svelte';
-	import SentenceCredit from '$lib/entry/SentenceCredit.svelte';
-	import SentenceSource from '$lib/entry/SentenceSource.svelte';
-	import { sourceText } from '$lib/entry/sentenceSource';
-	import ShareButton from '$lib/entry/ShareButton.svelte';
-	import { creditText, sentenceShareText } from '$lib/entry/shareText';
+	import type { Sentence, SentenceAi } from '#lib/api/types.ts';
+	import { aiMark } from '#lib/api/examples.ts';
+	import { markTerm } from '#lib/entry/markTerm.ts';
+	import AiTag from '#lib/components/AiTag.svelte';
+	import SentenceCredit from '#lib/entry/SentenceCredit.svelte';
+	import SentenceSource from '#lib/entry/SentenceSource.svelte';
+	import { sourceText } from '#lib/entry/sentenceSource.ts';
+	import ShareButton from '#lib/entry/ShareButton.svelte';
+	import { creditText, sentenceShareText } from '#lib/entry/shareText.ts';
 
 	let {
 		sentences,

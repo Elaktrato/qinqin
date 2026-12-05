@@ -2,10 +2,10 @@
 	// /flashcards/shared/{id} (#142): one shared deck's preview, its import and its file. Loading, the load error and
 	// a deck that is gone (404) are the States pattern (LoadState, #403); a new id loads again.
 	import { goto } from '$app/navigation';
-	import { loadErrorText } from '$lib/api/apiErrors';
-	import { getSharedDeck, type SharedPreview } from '$lib/api/sharedDecks';
-	import { t } from '$lib/i18n';
-	import { LoadState, resource } from '$lib/ui';
+	import { loadErrorText } from '#lib/api/apiErrors.ts';
+	import { getSharedDeck, type SharedPreview } from '#lib/api/sharedDecks.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { LoadState, resource } from '#lib/ui/index.ts';
 	import { flashcardsHref } from '../route';
 	import SharedDeckPreview from './SharedDeckPreview.svelte';
 

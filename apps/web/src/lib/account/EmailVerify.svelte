@@ -1,12 +1,12 @@
 <script lang="ts">
-	import { errorText } from '$lib/api/apiErrors';
+	import { errorText } from '#lib/api/apiErrors.ts';
 	import { onDestroy, onMount } from 'svelte';
-	import { apiErrorBody } from '$lib/api/client';
-	import { resendEmailCode, verifyEmailCode } from '$lib/api/mfa';
-	import type { EmailChange } from '$lib/api/account';
-	import { t } from '$lib/i18n';
-	import Msg from '$lib/ui/Msg.svelte';
-	import { Button } from '$lib/ui';
+	import { apiErrorBody } from '#lib/api/client.ts';
+	import { resendEmailCode, verifyEmailCode } from '#lib/api/mfa.ts';
+	import type { EmailChange } from '#lib/api/account.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import Msg from '#lib/ui/Msg.svelte';
+	import { Button } from '#lib/ui/index.ts';
 	import { codeFailure, otpAttrs, otpComplete, resendText, reconcileOtp } from './otpInput';
 
 	// Confirms a self-entered address with the six-digit code the server mailed

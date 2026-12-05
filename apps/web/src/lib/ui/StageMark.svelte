@@ -10,8 +10,8 @@
 	//   lang   the glyph's language (zh-Hans, ja, …) for the right font
 	//   href / onclick   the mark opens something (the character page); else it is an image
 	//   size   the glyph size in px (default 19)
-	import { t } from '$lib/i18n';
-	import { stageLabel, type Stage } from '$lib/stages/stages';
+	import { t } from '#lib/i18n/index.ts';
+	import { stageLabel, type Stage } from '#lib/stages/stages.ts';
 
 	let {
 		glyph,

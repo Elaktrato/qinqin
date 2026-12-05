@@ -3,9 +3,9 @@
 	// the sense display rule (docs/contracts/senses, #345): slang, vulgar and derogatory glosses are folded behind
 	// "Show n more meanings" and carry their mark when shown. Uses FaceAnswer's .fa-glosses and .fa-source.
 	import { tick } from 'svelte';
-	import { t } from '$lib/i18n';
-	import { Tag } from '$lib/ui';
-	import { markLabel } from '$lib/entry/entrySenses';
+	import { t } from '#lib/i18n/index.ts';
+	import { Tag } from '#lib/ui/index.ts';
+	import { markLabel } from '#lib/entry/entrySenses.ts';
 	import type { VocabGlossGroup } from './cardView';
 
 	let { glosses, folded }: { glosses: VocabGlossGroup[]; folded: VocabGlossGroup[] } = $props();

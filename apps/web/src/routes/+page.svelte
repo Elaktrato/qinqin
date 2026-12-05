@@ -1,19 +1,19 @@
 <script lang="ts">
 	// Home (v0.11.0 Main board, #358): the start offer for a fresh workspace, the head (streak and 28-day strip, Study
 	// all with the koi, the level, what you're studying), then the user's widgets.
-	import { pageTitle } from '$lib/routing/pageTitle';
+	import { pageTitle } from '#lib/routing/pageTitle.ts';
 	import { onMount } from 'svelte';
-	import { t } from '$lib/i18n';
-	import Msg from '$lib/ui/Msg.svelte';
-	import EmailBanner from '$lib/account/EmailBanner.svelte';
-	import StartOffer from '$lib/starter/StartOffer.svelte';
-	import LevelCheckOffer from '$lib/placement/LevelCheckOffer.svelte';
-	import HomeMilestones from '$lib/milestones/HomeMilestones.svelte';
-	import HomeHead from '$lib/home/HomeHead.svelte';
-	import { homeEmptyReason, placeWidgets, resolveLayout } from '$lib/widgets/layout';
-	import { heldLayout, refreshLayout } from '$lib/widgets/homeData';
-	import { allWidgets } from '$lib/widgets/registry';
-	import { useSession } from '$lib/context/context';
+	import { t } from '#lib/i18n/index.ts';
+	import Msg from '#lib/ui/Msg.svelte';
+	import EmailBanner from '#lib/account/EmailBanner.svelte';
+	import StartOffer from '#lib/starter/StartOffer.svelte';
+	import LevelCheckOffer from '#lib/placement/LevelCheckOffer.svelte';
+	import HomeMilestones from '#lib/milestones/HomeMilestones.svelte';
+	import HomeHead from '#lib/home/HomeHead.svelte';
+	import { homeEmptyReason, placeWidgets, resolveLayout } from '#lib/widgets/layout.ts';
+	import { heldLayout, refreshLayout } from '#lib/widgets/homeData.ts';
+	import { allWidgets } from '#lib/widgets/registry.ts';
+	import { useSession } from '#lib/context/context.ts';
 
 	const session = useSession();
 

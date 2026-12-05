@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 
 import fixture from "../../../../../docs/contracts/events/page.json";
-import { normalizeUrl } from "$lib/pwa/sw/classify";
+import { normalizeUrl } from "#lib/pwa/sw/classify.ts";
 import {
   EVENTS_PAGE_LIMIT,
   firstEventsPageUrl,

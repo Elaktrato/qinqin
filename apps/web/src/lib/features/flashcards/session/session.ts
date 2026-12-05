@@ -4,12 +4,12 @@
 // sessionStorage, so a reload of /study/session keeps its order; the setup the
 // modal starts from is the synced, per-workspace `study-setup` row (setup.ts).
 
-import { t } from '$lib/i18n';
-import { appPath } from '$lib/routing/here';
-import { parseNewOrder, type SessionNewOrder } from '$lib/studycore/newOrder';
+import { t } from '#lib/i18n/index.ts';
+import { appPath } from '#lib/routing/here.ts';
+import { parseNewOrder, type SessionNewOrder } from '#lib/studycore/newOrder.ts';
 import type { TypeOrder } from './sessionMix';
 import { parsePracticeConfig, type PracticeConfig } from './practiceSession';
-import { CARD_KINDS } from '$lib/studycore/types';
+import { CARD_KINDS } from '#lib/studycore/types.ts';
 
 /**
  * How a session picks its cards: from user decks, or from one level of a
