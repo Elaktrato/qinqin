@@ -1,6 +1,7 @@
 // The AI routes (server: handlers_ai.go, handlers_ai_custom.go). A key is
 // only ever sent, never read back.
 
+import type { Reauth } from '#lib/admin/reauth.ts';
 import { api, apiBlob } from './client';
 
 export interface StoredKey {
@@ -182,6 +183,7 @@ export function updateCustomProvider(id: string, patch: CustomPatch): Promise<Pr
 	});
 }
 
-export async function deleteCustomProvider(id: string): Promise<void> {
-	await api(`/api/ai/custom-providers/${encodeURIComponent(id)}`, { method: 'DELETE' });
+/** Every person's key for the endpoint goes with it: the administrator re-authenticates (#367). */
+export async function deleteCustomProvider(id: string, reauth: Reauth): Promise<void> {
+	await api(`/api/ai/custom-providers/${encodeURIComponent(id)}`, { method: 'DELETE', body: { ...reauth } });
 }

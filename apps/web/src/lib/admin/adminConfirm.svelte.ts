@@ -41,6 +41,9 @@ export function confirmRefusal(err: unknown): { reauth: boolean; text: string; f
 	return { reauth: false, text: '', focus: null };
 }
 
+/** Thrown by an action's `run` to show its own sentence under the fields (never the server's words). */
+export class ActionFailed extends Error {}
+
 export interface AdminAction {
 	/** Names the action for the way back from a linked-account sign-in. */
 	id: string;
@@ -53,6 +56,14 @@ export interface AdminAction {
 	run: (proof: Reauth | null) => Promise<void>;
 	/** The line under the fields when the action fails for another reason than the proof. */
 	failed: string;
+	/** Called when the person closes the sheet without confirming (Cancel, Escape, a drag down). */
+	oncancel?: () => void;
+	/**
+	 * The action needs what is on the page: a secret typed there (a client secret, a mail password, a backup key) or
+	 * a state that does not survive leaving it (a dry run). The linked-account way, which leaves the page and comes
+	 * back, is not offered — the secret would have to wait in the tab.
+	 */
+	staysOnPage?: boolean;
 }
 
 interface SheetRef {
@@ -87,7 +98,8 @@ export class AdminConfirm {
 
 	get offer(): ReauthOffer | null {
 		if (!this.action?.reauth) return null;
-		return reauthOffer(this.person, ADMIN_ROUTE, { passkeysSupported: this.#passkeys, inShell: this.#inShell });
+		const person = this.action.staysOnPage ? { ...this.person, linked: [] } : this.person;
+		return reauthOffer(person, ADMIN_ROUTE, { passkeysSupported: this.#passkeys, inShell: this.#inShell });
 	}
 
 	ask(action: AdminAction): void {
@@ -100,6 +112,7 @@ export class AdminConfirm {
 	cancel(): void {
 		this.open = false;
 		this.providerConfirmed = null;
+		this.action?.oncancel?.();
 	}
 
 	async confirm(proof: ReauthProof | null): Promise<boolean> {
@@ -114,7 +127,7 @@ export class AdminConfirm {
 			return true;
 		} catch (err) {
 			const refused = confirmRefusal(err);
-			this.error = refused.reauth ? refused.text : errorText(err, action.failed);
+			this.error = err instanceof ActionFailed ? err.message : refused.reauth ? refused.text : errorText(err, action.failed);
 			if (proof?.kind === 'provider') this.providerConfirmed = null; // spent by the attempt
 			if (refused.focus) void this.sheet?.focusField(refused.focus);
 			return false;
@@ -140,7 +153,7 @@ export class AdminConfirm {
 
 	/** After the way back: reopens the sheet of `actions[id]`, confirmed. */
 	resume(actions: (id: string) => AdminAction | null): void {
-		const kept = takeAdminConfirmation(flowStorage(), this.#here());
+		const kept = takeAdminConfirmation(flowStorage(), this.#here(), (id) => actions(id) !== null);
 		const action = kept ? actions(kept.action) : null;
 		if (!kept || !action) return;
 		this.ask(action);

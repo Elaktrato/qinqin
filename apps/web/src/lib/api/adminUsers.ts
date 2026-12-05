@@ -178,6 +178,7 @@ export interface BulkRequest {
 	currentPassword?: string;
 	code?: string;
 	passkeyConfirmation?: string;
+	providerConfirmation?: string;
 }
 
 export interface BulkResult {

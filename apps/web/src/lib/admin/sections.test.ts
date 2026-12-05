@@ -55,8 +55,9 @@ describe('admin sections (#367)', () => {
 		expect(tile('reports').badge).toBeUndefined();
 		expect(tile('health').badge).toBe('1');
 		expect(tile('storage').badge).toBe(formatSize(2048));
-		expect(tile('packs').href).toBe('/settings?tab=data');
-		expect(tile('ai').href).toBe('/settings?tab=ai');
+		expect(tile('packs').href).toBe('/settings?tab=admin&section=packs');
+		expect(tile('languages').href).toBe('/settings?tab=admin&section=languages');
+		expect(tile('ai').href).toBe('/settings?tab=admin&section=ai');
 		expect(tile('roles').href).toBe('/settings?tab=admin&section=roles');
 	});
 

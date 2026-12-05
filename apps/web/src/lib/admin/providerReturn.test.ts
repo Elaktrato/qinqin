@@ -34,6 +34,15 @@ describe('keep and take', () => {
 		expect(takeAdminConfirmation(s, back)).toBeNull();
 	});
 
+	it('leaves it for another part of the same page that knows the action (#367)', () => {
+		const s = memory();
+		keepAdminConfirmation(s, kept);
+		expect(takeAdminConfirmation(s, back, () => false)).toBeNull();
+		expect(s.data.has(ADMIN_CONFIRM_KEY)).toBe(true);
+		expect(takeAdminConfirmation(s, back, (a) => a === kept.action)).toEqual(kept);
+		expect(s.data.has(ADMIN_CONFIRM_KEY)).toBe(false);
+	});
+
 	it('drops it on another page', () => {
 		const s = memory();
 		keepAdminConfirmation(s, kept);
