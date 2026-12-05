@@ -67,7 +67,7 @@ function period(over: Partial<VacationPeriod>): VacationPeriod {
 	return { version: 1, id: 'P1', start: later(10), end: later(20), scope: 'all', createdDay: today, createdAt: `${today}T08:00:00Z`, ...over };
 }
 
-function setup(vacations: VacationPeriod[] = [], reviewTs: string[] = []) {
+function setup(vacations: VacationPeriod[] = [], reviewTs: string[] = [], part: 'study' | 'timeoff' = 'timeoff') {
 	vi.mocked(currentStudyDay).mockReturnValue(day);
 	ctx.session.workspaces.set({
 		list: [
@@ -80,7 +80,7 @@ function setup(vacations: VacationPeriod[] = [], reviewTs: string[] = []) {
 	vi.mocked(loadWorkspaceEvents).mockResolvedValue(
 		reviewTs.map((ts, i) => ({ id: `e${i}`, workspaceId: 1, device: 'w', ts, type: 'review', payload: {} })) as never
 	);
-	return render(StudySettings, { context: ctx.context });
+	return render(StudySettings, { props: { part }, context: ctx.context });
 }
 
 beforeEach(() => vi.clearAllMocks());
@@ -89,19 +89,19 @@ afterEach(() => cleanup());
 describe('StudySettings vacation', () => {
 	it('has one primary in the vacation form; its dates are Field underlines', async () => {
 		setup();
-		await screen.findByRole('heading', { name: 'Vacation' });
+		await screen.findByRole('button', { name: 'Start vacation' });
 		const form = screen.getByRole('button', { name: 'Start vacation' }).closest('form')!;
 		expect(primaryActions(form)).toHaveLength(1);
 		expect(screen.getByRole('button', { name: 'Start vacation' }).className).toContain('primary');
-		await fireEvent.click(screen.getByLabelText('On a date'));
+		await fireEvent.click(screen.getByRole('radio', { name: 'On a date' }));
 		expect(screen.getByLabelText('Start date').closest('.field')).toBeTruthy();
-		await fireEvent.click(screen.getByLabelText('Until'));
+		await fireEvent.click(screen.getByRole('radio', { name: 'Until' }));
 		expect(screen.getByLabelText('End date').closest('.field')).toBeTruthy();
 	});
 
 	it('starts a vacation now when nothing was studied today', async () => {
 		setup();
-		await screen.findByRole('heading', { name: 'Vacation' });
+		await screen.findByRole('button', { name: 'Start vacation' });
 		await fireEvent.click(screen.getByRole('button', { name: 'Start vacation' }));
 		await waitFor(() => expect(saveVacation).toHaveBeenCalledTimes(1));
 		const saved = vi.mocked(saveVacation).mock.calls[0][1];
@@ -110,7 +110,7 @@ describe('StudySettings vacation', () => {
 
 	it('starts tomorrow after studying today and says so', async () => {
 		setup([], [`${today}T00:00:01Z`]);
-		await screen.findByRole('heading', { name: 'Vacation' });
+		await screen.findByRole('button', { name: 'Start vacation' });
 		await fireEvent.click(screen.getByRole('button', { name: 'Start vacation' }));
 		await waitFor(() => expect(saveVacation).toHaveBeenCalled());
 		expect(vi.mocked(saveVacation).mock.calls[0][1].start).toBe(later(1));
@@ -119,12 +119,12 @@ describe('StudySettings vacation', () => {
 
 	it('schedules a vacation on a date with an end date, the date input starting today', async () => {
 		setup();
-		await screen.findByRole('heading', { name: 'Vacation' });
-		await fireEvent.click(screen.getByLabelText('On a date'));
+		await screen.findByRole('button', { name: 'Start vacation' });
+		await fireEvent.click(screen.getByRole('radio', { name: 'On a date' }));
 		const start = screen.getByLabelText('Start date') as HTMLInputElement;
 		expect(start.min).toBe(today);
 		await fireEvent.input(start, { target: { value: later(5) } });
-		await fireEvent.click(screen.getByLabelText('Until'));
+		await fireEvent.click(screen.getByRole('radio', { name: 'Until' }));
 		await fireEvent.input(screen.getByLabelText('End date'), { target: { value: later(9) } });
 		await fireEvent.click(screen.getByRole('button', { name: 'Schedule vacation' }));
 		await waitFor(() => expect(saveVacation).toHaveBeenCalled());
@@ -133,12 +133,12 @@ describe('StudySettings vacation', () => {
 
 	it('limits a vacation to the chosen workspaces and refuses an empty choice', async () => {
 		setup();
-		await screen.findByRole('heading', { name: 'Vacation' });
-		await fireEvent.click(screen.getByLabelText('Chosen workspaces'));
+		await screen.findByRole('button', { name: 'Start vacation' });
+		await fireEvent.click(screen.getByRole('radio', { name: 'Chosen workspaces' }));
 		await fireEvent.click(screen.getByRole('button', { name: 'Start vacation' }));
 		expect(await screen.findByRole('alert')).toHaveProperty('textContent', 'Choose at least one workspace.');
 		expect(saveVacation).not.toHaveBeenCalled();
-		await fireEvent.click(screen.getByLabelText('zh'));
+		await fireEvent.click(screen.getByRole('switch', { name: 'zh' }));
 		await fireEvent.click(screen.getByRole('button', { name: 'Start vacation' }));
 		await waitFor(() => expect(saveVacation).toHaveBeenCalled());
 		expect(vi.mocked(saveVacation).mock.calls[0][1].scope).toEqual({ workspaces: [1] });
@@ -168,8 +168,8 @@ describe('StudySettings vacation', () => {
 describe('StudySettings messages', () => {
 	it('explains a start tomorrow whose end is today', async () => {
 		setup([], [`${today}T00:00:01Z`]);
-		await screen.findByRole('heading', { name: 'Vacation' });
-		await fireEvent.click(screen.getByLabelText('Until'));
+		await screen.findByRole('button', { name: 'Start vacation' });
+		await fireEvent.click(screen.getByRole('radio', { name: 'Until' }));
 		await fireEvent.input(screen.getByLabelText('End date'), { target: { value: today } });
 		await fireEvent.click(screen.getByRole('button', { name: 'Start vacation' }));
 		expect((await screen.findByRole('alert')).textContent).toBe(
@@ -180,25 +180,25 @@ describe('StudySettings messages', () => {
 
 	it('asks for a start date when none is chosen', async () => {
 		setup();
-		await screen.findByRole('heading', { name: 'Vacation' });
-		await fireEvent.click(screen.getByLabelText('On a date'));
+		await screen.findByRole('button', { name: 'Start vacation' });
+		await fireEvent.click(screen.getByRole('radio', { name: 'On a date' }));
 		await fireEvent.submit(screen.getByRole('button', { name: 'Schedule vacation' }).closest('form')!);
 		expect((await screen.findByRole('alert')).textContent).toBe('Choose a start date.');
 	});
 });
 
 describe('StudySettings daily limits', () => {
-	it('has one primary in the limits form and number Fields for the values', async () => {
-		setup();
+	it('saves with a secondary button (the goal’s Save is the screen’s one primary) and number Fields for the values', async () => {
+		setup([], [], 'study');
 		const save = await screen.findByRole('button', { name: 'Save limits' });
-		expect(primaryActions(save.closest('form')!)).toHaveLength(1);
-		expect(save.className).toContain('primary');
+		expect(primaryActions(save.closest('form')!)).toHaveLength(0);
+		expect(save.className).toContain('secondary');
 		expect((screen.getByLabelText('New cards per day value') as HTMLInputElement).type).toBe('number');
 		expect(screen.getByLabelText('New cards per day value').closest('.field')).toBeTruthy();
 	});
 
 	it('shows the defaults and saves new values and unlimited reviews', async () => {
-		setup();
+		setup([], [], 'study');
 		const newValue = (await screen.findByLabelText('New cards per day value')) as HTMLInputElement;
 		expect(newValue.value).toBe('20');
 		expect((screen.getByLabelText('Reviews per day value') as HTMLInputElement).value).toBe('200');
@@ -233,7 +233,7 @@ describe('StudySettings daily limits', () => {
 	});
 
 	it('saves to the workspace whose limits the form shows, not one selected since (#174)', async () => {
-		setup();
+		setup([], [], 'study');
 		const newValue = (await screen.findByLabelText('New cards per day value')) as HTMLInputElement;
 		await fireEvent.input(newValue, { target: { value: '12' } });
 		// Selected since, still loading: the form shows workspace 1.
@@ -245,7 +245,7 @@ describe('StudySettings daily limits', () => {
 	});
 
 	it('refuses a bad value', async () => {
-		setup();
+		setup([], [], 'study');
 		const newValue = await screen.findByLabelText('New cards per day value');
 		await fireEvent.input(newValue, { target: { value: '-3' } });
 		await fireEvent.click(screen.getByRole('button', { name: 'Save limits' }));
@@ -256,17 +256,16 @@ describe('StudySettings daily limits', () => {
 
 describe('StudySettings limits wording', () => {
 	it('says the limits are per deck and the workspace value is the default', async () => {
-		setup();
+		setup([], [], 'study');
 		expect((await screen.findByText(/Each deck gets at most/)).textContent).toMatch(/workspace value is the default for every deck/);
 	});
 });
 
 describe('StudySettings daily goal', () => {
-	it('has the daily goal section above the vacation section', async () => {
-		setup();
-		const goal = await screen.findByRole('heading', { name: 'Daily goals' });
-		const vacation = screen.getByRole('heading', { name: 'Vacation' });
-		expect(goal.compareDocumentPosition(vacation) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+	it('has the daily goal on Study; time off is a screen of its own (#366)', async () => {
+		setup([], [], 'study');
+		expect(await screen.findByRole('heading', { name: 'Daily goals' })).toBeTruthy();
+		expect(screen.queryByRole('button', { name: 'Start vacation' })).toBeNull();
 	});
 });
 
@@ -274,7 +273,7 @@ describe('StudySettings note switch', () => {
 	const label = 'Show my notes on the answer side';
 
 	it('is checked by default in the workspace part', async () => {
-		setup();
+		setup([], [], 'study');
 		const box = (await screen.findByLabelText(label)) as HTMLInputElement;
 		await waitFor(() => expect(loadNoteCfg).toHaveBeenCalledWith(1));
 		expect(box.checked).toBe(true);
@@ -284,7 +283,7 @@ describe('StudySettings note switch', () => {
 
 	it('unchecking stores notecfg off and keeps unknown members of the loaded row', async () => {
 		vi.mocked(loadNoteCfg).mockResolvedValueOnce({ onAnswer: true, extra: { later: 1 } });
-		setup();
+		setup([], [], 'study');
 		const box = (await screen.findByLabelText(label)) as HTMLInputElement;
 		await waitFor(() => expect(loadNoteCfg).toHaveBeenCalled());
 		await new Promise((r) => setTimeout(r, 0));
@@ -295,7 +294,7 @@ describe('StudySettings note switch', () => {
 
 	it('shows a stored off value', async () => {
 		vi.mocked(loadNoteCfg).mockResolvedValueOnce({ onAnswer: false, extra: {} });
-		setup();
+		setup([], [], 'study');
 		const box = (await screen.findByLabelText(label)) as HTMLInputElement;
 		await waitFor(() => expect(box.checked).toBe(false));
 	});
@@ -303,7 +302,7 @@ describe('StudySettings note switch', () => {
 	it('stays disabled until the stored value has loaded, then saves with its members', async () => {
 		let resolve!: (v: { onAnswer: boolean; extra: Record<string, unknown> }) => void;
 		vi.mocked(loadNoteCfg).mockReturnValueOnce(new Promise((r) => (resolve = r)));
-		setup();
+		setup([], [], 'study');
 		const box = (await screen.findByLabelText(label)) as HTMLInputElement;
 		expect(box.disabled).toBe(true);
 		await fireEvent.click(box);
@@ -318,7 +317,7 @@ describe('StudySettings note switch', () => {
 
 	it('a failed load reads as on and the box can be used', async () => {
 		vi.mocked(loadNoteCfg).mockRejectedValueOnce(new Error('down'));
-		setup();
+		setup([], [], 'study');
 		const box = (await screen.findByLabelText(label)) as HTMLInputElement;
 		await waitFor(() => expect(box.disabled).toBe(false));
 		expect(box.checked).toBe(true);
@@ -326,7 +325,7 @@ describe('StudySettings note switch', () => {
 
 	it('a failed save reverts the box and shows an alert', async () => {
 		vi.mocked(saveNoteCfg).mockRejectedValueOnce(new Error('offline'));
-		setup();
+		setup([], [], 'study');
 		const box = (await screen.findByLabelText(label)) as HTMLInputElement;
 		await waitFor(() => expect(loadNoteCfg).toHaveBeenCalled());
 		await new Promise((r) => setTimeout(r, 0));

@@ -61,7 +61,7 @@ test('Home offers it on an empty workspace; a range is confirmed, written as one
 
 test('the placement test proposes a level and writes nothing until it is confirmed', async ({ page, learner }) => {
 	await switchToChinese(page);
-	await page.goto('/settings?tab=study');
+	await page.goto('/settings?tab=known');
 	await page.getByRole('button', { name: 'Take the placement test' }).click();
 
 	// Someone who knows everything: at most a handful of questions, then the result.

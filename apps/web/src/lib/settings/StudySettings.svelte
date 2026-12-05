@@ -27,11 +27,15 @@
 		reviewedTodayIn,
 		startNowNote
 	} from './vacationForm';
-	import { Button, Field, Section } from '#lib/ui/index.ts';
+	import { Button, Field, InlineChoice, Row, Section, SwitchRow } from '#lib/ui/index.ts';
 	import { useSession } from '#lib/context/context.ts';
 
 
 	const session = useSession();
+
+	// Settings → Study (`part` study: the goal, the limits, notes) and Settings → Study → Time off (`part` timeoff,
+	// #366, the SettingsTimeOff board: when, until when, which workspaces, and the periods planned). One loader.
+	let { part = 'study' }: { part?: 'study' | 'timeoff' } = $props();
 
 	// Vacation: freezes the schedule (nothing due, streak neutral). Periods are
 	// user-global rows; the pure rules live in lib/studycore/vacation.ts.
@@ -206,30 +210,54 @@
 	}
 </script>
 
-<GoalSettings />
+{#if part === 'study'}
+	<GoalSettings />
 
-<Section title={t('settings.vacation.title')}>
+	<Section title={t('settings.limits.title')}>
+		<p class="hint">{t('settings.limits.hint')}</p>
+		<form novalidate onsubmit={saveLimits} aria-label={t('settings.limits.formLabel')}>
+			<LimitField legend={t('settings.deckLimits.newPerDay')} name="ws-new" bind:state={newState} />
+			<LimitField legend={t('settings.deckLimits.reviewsPerDay')} name="ws-reviews" bind:state={reviewsState} />
+			<Button type="submit" disabled={busy || workspaceId === null}>{t('settings.deckLimits.save')}</Button>
+			{#if limitsMessage}<span role="status">{limitsMessage}</span>{/if}
+		</form>
+		{#if limitsError}
+			<p class="error" role="alert">{limitsError}</p>
+		{/if}
+	</Section>
+	<NoteSettings />
+{:else}
 	<p class="hint">{t('settings.vacation.hint')}</p>
 
 	<form
+		class="timeoff"
 		onsubmit={(e) => {
 			e.preventDefault();
 			void create();
 		}}
 	>
-		<fieldset>
-			<legend>{t('settings.vacation.start')}</legend>
-			<label><input type="radio" name="vac-start" value="now" bind:group={startMode} /> {t('settings.vacation.startNow')}</label>
-			<label><input type="radio" name="vac-start" value="date" bind:group={startMode} /> {t('settings.vacation.onDate')}</label>
+		<Section title={t('settings.vacation.dates')} level={3}>
+			<InlineChoice
+				label={t('settings.vacation.start')}
+				value={startMode}
+				options={[
+					{ value: 'now', label: t('settings.vacation.startNow') },
+					{ value: 'date', label: t('settings.vacation.onDate') }
+				]}
+				onchange={(v) => (startMode = v === 'date' ? 'date' : 'now')}
+			/>
 			{#if startMode === 'date'}
 				<Field label={t('settings.vacation.startDate')} type="date" min={today} bind:value={startDate} required />
 			{/if}
-		</fieldset>
-
-		<fieldset>
-			<legend>{t('settings.vacation.end')}</legend>
-			<label><input type="radio" name="vac-end" value="open" bind:group={endMode} /> {t('settings.vacation.untilEnd')}</label>
-			<label><input type="radio" name="vac-end" value="date" bind:group={endMode} /> {t('settings.vacation.untilDate')}</label>
+			<InlineChoice
+				label={t('settings.vacation.end')}
+				value={endMode}
+				options={[
+					{ value: 'open', label: t('settings.vacation.untilEnd') },
+					{ value: 'date', label: t('settings.vacation.untilDate') }
+				]}
+				onchange={(v) => (endMode = v === 'date' ? 'date' : 'open')}
+			/>
 			{#if endMode === 'date'}
 				<Field
 					label={t('settings.vacation.endDate')}
@@ -239,27 +267,23 @@
 					required
 				/>
 			{/if}
-		</fieldset>
-
-		<fieldset>
-			<legend>{t('settings.vacation.appliesTo')}</legend>
-			<label><input type="radio" name="vac-scope" value="all" bind:group={scopeMode} /> {t('settings.vacation.scopeAll')}</label>
-			<label><input type="radio" name="vac-scope" value="chosen" bind:group={scopeMode} /> {t('settings.vacation.scopeChosen')}</label>
+			<InlineChoice
+				label={t('settings.vacation.appliesTo')}
+				value={scopeMode}
+				options={[
+					{ value: 'all', label: t('settings.vacation.scopeAll') },
+					{ value: 'chosen', label: t('settings.vacation.scopeChosen') }
+				]}
+				onchange={(v) => (scopeMode = v === 'chosen' ? 'chosen' : 'all')}
+			/>
 			{#if scopeMode === 'chosen'}
-				<ul class="spaces">
-					{#each named as space (space.id)}
-						<li>
-							<label>
-								<input type="checkbox" checked={chosen.includes(space.id)} onchange={() => toggle(space.id)} />
-								{space.name}
-							</label>
-						</li>
-					{/each}
-				</ul>
+				{#each named as space (space.id)}
+					<SwitchRow label={space.name} checked={chosen.includes(space.id)} onchange={() => toggle(space.id)} />
+				{/each}
 			{/if}
-		</fieldset>
+		</Section>
 
-		<Button type="submit" variant="primary" disabled={busy}
+		<Button type="submit" variant="primary" wide disabled={busy}
 			>{startMode === 'now' ? t('settings.vacation.startSubmit') : t('settings.vacation.schedule')}</Button
 		>
 	</form>
@@ -272,83 +296,63 @@
 	{/if}
 
 	{#if loaded && visible.length > 0}
-		<h3>{t('settings.vacation.yours')}</h3>
-		<ul class="periods">
-			{#each visible as period (period.id)}
-				{@const status = periodStatus(period, today)}
-				<li>
-					<span>
-						{describePeriod(period, today, named)}
-						<em>({status === 'active' ? t('settings.vacation.active') : t('settings.vacation.scheduled')})</em>
-					</span>
-					{#if status === 'active'}
-						<Button
-							disabled={busy}
-							aria-label={t('settings.vacation.endNowLabel', { period: describePeriod(period, today, named) })}
-							onclick={() => void run(() => planEndEarly(period, today))}>{t('settings.vacation.endNow')}</Button
+		<Section title={t('settings.vacation.yours')}>
+			<ul class="periods">
+				{#each visible as period (period.id)}
+					{@const status = periodStatus(period, today)}
+					<li>
+						<Row
+							label={describePeriod(period, today, named)}
+							value={status === 'active' ? t('settings.vacation.active') : t('settings.vacation.scheduled')}
+							tone={status === 'active' ? 'accent' : 'muted'}
 						>
-					{:else}
-						<Button
-							disabled={busy}
-							aria-label={t('settings.vacation.cancelLabel', { period: describePeriod(period, today, named) })}
-							onclick={() => void run(() => planCancel(period, today))}>{t('common.action.cancel')}</Button
-						>
-					{/if}
-				</li>
-			{/each}
-		</ul>
+							{#snippet trail()}
+								{#if status === 'active'}
+									<Button
+										variant="plain"
+										disabled={busy}
+										aria-label={t('settings.vacation.endNowLabel', { period: describePeriod(period, today, named) })}
+										onclick={() => void run(() => planEndEarly(period, today))}>{t('settings.vacation.endNow')}</Button
+									>
+								{:else}
+									<Button
+										variant="plain"
+										tone="danger"
+										disabled={busy}
+										aria-label={t('settings.vacation.cancelLabel', { period: describePeriod(period, today, named) })}
+										onclick={() => void run(() => planCancel(period, today))}>{t('common.action.cancel')}</Button
+									>
+								{/if}
+							{/snippet}
+						</Row>
+					</li>
+				{/each}
+			</ul>
+		</Section>
 	{/if}
-</Section>
-
-<Section title={t('settings.limits.title')}>
-	<p class="hint">{t('settings.limits.hint')}</p>
-	<form novalidate onsubmit={saveLimits} aria-label={t('settings.limits.formLabel')}>
-		<LimitField legend={t('settings.deckLimits.newPerDay')} name="ws-new" bind:state={newState} />
-		<LimitField legend={t('settings.deckLimits.reviewsPerDay')} name="ws-reviews" bind:state={reviewsState} />
-		<Button type="submit" variant="primary" disabled={busy || workspaceId === null}>{t('settings.deckLimits.save')}</Button>
-		{#if limitsMessage}<span role="status">{limitsMessage}</span>{/if}
-	</form>
-	{#if limitsError}
-		<p class="error" role="alert">{limitsError}</p>
-	{/if}
-</Section>
-<NoteSettings />
+{/if}
 
 <style>
-	fieldset {
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--space-2) var(--space-4);
-		align-items: center;
-		margin-block: var(--space-3);
+	form:not(.timeoff) {
+		display: grid;
+		gap: var(--space-3);
 	}
 
-	fieldset :global(.field) {
-		flex: 1 1 12rem;
-	}
-
-	.spaces {
-		list-style: none;
-		margin: 0;
-		padding: 0;
-		width: 100%;
+	.timeoff {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--space-4);
 	}
 
 	.periods {
 		list-style: none;
+		margin: 0;
 		padding: 0;
 	}
 
-	.periods li {
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--space-2);
-		align-items: center;
-		padding-block: var(--space-2);
-	}
-
-	.periods li + li {
-		border-top: 1px solid var(--hair);
+	.hint {
+		margin: 0 0 var(--space-3);
+		color: var(--readable-muted);
 	}
 
 	.error,
