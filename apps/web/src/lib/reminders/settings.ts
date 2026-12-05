@@ -9,6 +9,9 @@ export const REMINDER_KINDS = ['due', 'goal', 'streak'] as const;
 export type ReminderKind = (typeof REMINDER_KINDS)[number];
 export const REMINDER_CHANNELS = ['email', 'push', 'device'] as const;
 export type ReminderChannel = (typeof REMINDER_CHANNELS)[number];
+/** The notification items told by push (#365, docs/contracts/notifications/); the inbox gets every item. */
+export const PEOPLE_SWITCHES = ['friendRequests', 'cheers', 'social', 'journal'] as const;
+export type PeopleSwitch = (typeof PEOPLE_SWITCHES)[number];
 export const MAX_TIMES = 3;
 export const DEFAULT_TIME = '18:00';
 
@@ -24,15 +27,17 @@ export interface ReminderSettings {
 	/** null: no quiet hours. */
 	quiet: QuietHours | null;
 	channels: Record<ReminderChannel, boolean>;
+	people: Record<PeopleSwitch, boolean>;
 }
 
-/** What a caller may change; kinds and channels merge into the stored members. */
+/** What a caller may change; kinds, channels and people merge into the stored members. */
 export interface ReminderChange {
 	enabled?: boolean;
 	kinds?: Partial<Record<ReminderKind, boolean>>;
 	times?: readonly string[];
 	quiet?: QuietHours | null;
 	channels?: Partial<Record<ReminderChannel, boolean>>;
+	people?: Partial<Record<PeopleSwitch, boolean>>;
 }
 
 const TIME = /^([01]\d|2[0-3]):[0-5]\d$/;
@@ -53,7 +58,8 @@ export function defaultReminderSettings(): ReminderSettings {
 		kinds: { due: true, goal: true, streak: true },
 		times: [DEFAULT_TIME],
 		quiet: { start: '22:00', end: '08:00' },
-		channels: { email: false, push: false, device: false }
+		channels: { email: false, push: false, device: false },
+		people: { friendRequests: true, cheers: true, social: true, journal: true }
 	};
 }
 
@@ -79,6 +85,7 @@ export function parseReminderSettings(raw: unknown): ReminderSettings {
 	out.times = cleanTimes(raw.times);
 	if ('quiet' in raw) out.quiet = parseQuiet(raw.quiet, out.quiet);
 	if (isRecord(raw.channels)) for (const c of REMINDER_CHANNELS) out.channels[c] = raw.channels[c] === true;
+	if (isRecord(raw.people)) for (const p of PEOPLE_SWITCHES) out.people[p] = typeof raw.people[p] === 'boolean' ? raw.people[p] : true;
 	return out;
 }
 
@@ -105,6 +112,7 @@ export function withReminderSettings(stored: unknown, change: ReminderChange): R
 	if (change.times !== undefined) next.times = cleanTimes([...change.times]);
 	if (change.quiet !== undefined) next.quiet = change.quiet;
 	if (change.channels !== undefined) next.channels = { ...(isRecord(base.channels) ? base.channels : {}), ...change.channels };
+	if (change.people !== undefined) next.people = { ...(isRecord(base.people) ? base.people : {}), ...change.people };
 	return next;
 }
 

@@ -111,6 +111,8 @@ test('every main page fits a 360 px phone', async ({ page, learner }) => {
 		'/profile/edit',
 		'/profile/privacy',
 		'/profile/preview?as=friend',
+		// The inbox (#365).
+		'/notifications',
 		'/challenges',
 		'/shared-journal',
 		'/announcements',

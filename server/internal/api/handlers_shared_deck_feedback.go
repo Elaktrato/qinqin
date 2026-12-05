@@ -1,10 +1,13 @@
 package api
 
 import (
+	"context"
 	"errors"
 	"net/http"
+	"strconv"
 	"strings"
 
+	"qinqin/internal/notify"
 	"qinqin/internal/shareddecks"
 )
 
@@ -161,6 +164,14 @@ func (s *server) handleAddSharedDeckComment(w http.ResponseWriter, r *http.Reque
 		deckFeedbackFail(w, r, err)
 		return
 	}
+	// The inbox (#365): a comment tells the deck's author, a reply (only the
+	// author may reply) the person replied to.
+	deck := strconv.FormatInt(d.ID, 10)
+	if in.ReplyTo == nil {
+		s.inboxAdd(r.Context(), d.UserID, notify.Event{Kind: notify.DeckComment, Actor: u.ID, Ref: d.ID, Subject: d.Name, Key: "deckComment:" + deck})
+	} else if parent := s.deckCommentAuthor(r.Context(), d.ID, u.ID, *in.ReplyTo); parent != 0 {
+		s.inboxAdd(r.Context(), parent, notify.Event{Kind: notify.DeckReply, Actor: u.ID, Ref: d.ID, Subject: d.Name, Key: "deckReply:" + deck, Count: 1})
+	}
 	writeJSON(w, http.StatusCreated, map[string]any{"comment": c})
 }
 
@@ -218,4 +229,18 @@ func (s *server) handleDeleteSharedDeckComment(w http.ResponseWriter, r *http.Re
 		return
 	}
 	w.WriteHeader(http.StatusNoContent)
+}
+
+// deckCommentAuthor is the author of comment id on deck (0: none).
+func (s *server) deckCommentAuthor(ctx context.Context, deck, viewer, id int64) int64 {
+	list, err := s.sharedDecks().Comments(ctx, deck, viewer, nil)
+	if err != nil {
+		return 0
+	}
+	for _, c := range list {
+		if c.ID == id {
+			return c.UserID
+		}
+	}
+	return 0
 }

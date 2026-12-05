@@ -143,6 +143,12 @@
 		const s = signedIn && !restricted ? session : null;
 		if (s !== null) untrack(() => s.announcements.start());
 	});
+	// The bell (#365): a full session loads the unread count once, when the tab comes back and after each navigation.
+	$effect(() => {
+		const s = signedIn && !restricted ? session : null;
+		if (s !== null) untrack(() => s.inbox.start());
+	});
+	afterNavigate(() => void app.session?.inbox.refresh());
 	// A moderator's warnings (#329): a full session loads them once.
 	$effect(() => {
 		const s = signedIn && !restricted ? session : null;

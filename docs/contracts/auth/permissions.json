@@ -1389,6 +1389,18 @@
 			"owner": "self"
 		},
 		{
+			"pattern": "GET /api/notifications",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
+			"pattern": "GET /api/notifications/unread",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
 			"pattern": "GET /api/origin-packs",
 			"access": "public",
 			"token": null,
@@ -2625,6 +2637,12 @@
 				"workspace": "refused"
 			},
 			"owner": "workspace"
+		},
+		{
+			"pattern": "POST /api/notifications/read",
+			"access": "user",
+			"token": null,
+			"owner": "self"
 		},
 		{
 			"pattern": "POST /api/push/subscriptions",

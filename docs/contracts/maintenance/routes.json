@@ -862,6 +862,14 @@
 			"class": "read"
 		},
 		{
+			"pattern": "GET /api/notifications",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/notifications/unread",
+			"class": "read"
+		},
+		{
 			"pattern": "GET /api/origin-packs",
 			"class": "read"
 		},
@@ -1623,6 +1631,10 @@
 		},
 		{
 			"pattern": "POST /api/library/upload",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/notifications/read",
 			"class": "write"
 		},
 		{

@@ -14,6 +14,7 @@ import { loadWorkspaceOrder, saveWorkspaceOrder } from '../workspace/order';
 import { StudyDays } from '../time/studyDays';
 import { Notices } from '#lib/frame/notices.svelte.ts';
 import { Announcements } from '#lib/announcements/state.svelte.ts';
+import { InboxState } from '#lib/notifications/inbox.svelte.ts';
 import { Warnings } from '#lib/safety/warnings.svelte.ts';
 import type { Connectivity } from '../pwa/offlineState.svelte';
 import { createStudyState, type StudyState } from '#lib/studycore/data.ts';
@@ -60,6 +61,8 @@ export class Session {
 	readonly notices = new Notices();
 	/** The announcements the user sees (#320): the banner and the list. */
 	readonly announcements: Announcements;
+	/** The bell's unread count of the notification inbox (#365). */
+	readonly inbox: InboxState;
 	/** The moderators' warnings to the user (#329), each shown once. */
 	readonly warnings: Warnings;
 	/** The caller's feature switches. */
@@ -99,6 +102,8 @@ export class Session {
 		this.features = new FeatureSwitches({ api, alive: () => this.alive });
 		this.announcements = new Announcements({ api, now, alive: () => this.alive, document: deps.document });
 		this.onDispose(() => this.announcements.dispose());
+		this.inbox = new InboxState({ api, alive: () => this.alive, document: deps.document });
+		this.onDispose(() => this.inbox.dispose());
 		this.warnings = new Warnings({ api, alive: () => this.alive });
 		this.permissions = new Permissions({ api, alive: () => this.alive });
 		this.zone = new StudyDays({ local });

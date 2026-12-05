@@ -46,6 +46,7 @@ import (
 	"qinqin/internal/library/sources/gutenberg"
 	"qinqin/internal/maintenance"
 	"qinqin/internal/netguard"
+	"qinqin/internal/notify"
 	"qinqin/internal/packs"
 	"qinqin/internal/reminders"
 	"qinqin/internal/secheaders"
@@ -283,6 +284,9 @@ func serve(ctx context.Context, data string, listen func() (net.Listener, error)
 	reminderJob := &reminders.Scheduler{DB: sqlDB, Mail: mailSvc, PublicURL: mailSvc.PublicURL, Push: pushProvider.SenderFor, Seal: sec.Current, Prev: sec.Previous, Logf: log.Printf,
 		Paused: maint.Active}
 	runJanitor(func() { reminderJob.Run(bg) })
+	// The inbox's held pushes (#365): sent once a person's quiet hours end.
+	inboxPush := &notify.Pusher{DB: sqlDB, Push: pushProvider.SenderFor, Logf: log.Printf, Paused: maint.Active}
+	runJanitor(func() { inboxPush.Run(bg) })
 	// Announcements sent by email (#320): one mail per recipient after the
 	// start, paced by the mail service's hourly cap; it stops with bg.
 	// Maintenance (#340) pauses it like the reminders.

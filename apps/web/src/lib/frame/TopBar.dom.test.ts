@@ -90,7 +90,7 @@ describe('TopBar', () => {
 		expect(order.indexOf(bell)).toBeGreaterThan(order.indexOf(lastPlace));
 		expect(order.indexOf(flag)).toBeGreaterThan(order.indexOf(bell));
 		expect(order.indexOf(avatar)).toBeGreaterThan(order.indexOf(flag));
-		expect(bell.getAttribute('href')).toBe('/announcements');
+		expect(bell.getAttribute('href')).toBe('/notifications');
 		expect(nav.contains(flag)).toBe(false);
 	});
 

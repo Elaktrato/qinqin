@@ -597,3 +597,25 @@ func (s *Store) Username(ctx context.Context, id int64) (string, error) {
 	}
 	return name, err
 }
+
+// Muted reports whether userID muted friendID's nudges (false when they are
+// not friends).
+func (s *Store) Muted(ctx context.Context, userID, friendID int64) (bool, error) {
+	var muted bool
+	err := s.DB.QueryRowContext(ctx, `SELECT muted FROM friends WHERE user_id = ? AND target_id = ?`, userID, friendID).Scan(&muted)
+	if errors.Is(err, sql.ErrNoRows) {
+		return false, nil
+	}
+	return muted, err
+}
+
+// OpenRequest is the id of from's waiting request to to (0: none).
+func (s *Store) OpenRequest(ctx context.Context, from, to int64) (int64, error) {
+	var id int64
+	err := s.DB.QueryRowContext(ctx, `SELECT id FROM friend_requests WHERE user_id = ? AND target_id = ? AND created_at >= ? ORDER BY id LIMIT 1`,
+		from, to, s.cutoff()).Scan(&id)
+	if errors.Is(err, sql.ErrNoRows) {
+		return 0, nil
+	}
+	return id, err
+}

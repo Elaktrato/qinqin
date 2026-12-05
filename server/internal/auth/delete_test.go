@@ -92,6 +92,9 @@ var seedSQL = map[string][]string{
 	"friend_requests": {`INSERT INTO friend_requests (user_id, target_id, label, created_at) SELECT ?1, MIN(id), 'x', 't' FROM users WHERE id <> ?1 HAVING MIN(id) IS NOT NULL`},
 	"friends":         {`INSERT INTO friends (user_id, target_id, created_at) SELECT ?1, MIN(id), 't' FROM users WHERE id <> ?1 HAVING MIN(id) IS NOT NULL`},
 	"friend_sharing":  {`INSERT INTO friend_sharing (user_id, streak, updated_at) VALUES (?1, 1, 't')`},
+	// #365: an item for the user from the first account, and the push state.
+	"notifications":     {`INSERT INTO notifications (user_id, kind, actor_id, dedupe, created_at) SELECT ?1, 'cheer', MIN(id), 'seed' || ?1, 't' FROM users WHERE id <> ?1 HAVING MIN(id) IS NOT NULL`},
+	"notification_push": {`INSERT INTO notification_push (user_id, held) VALUES (?1, 1)`},
 	// #364: the user's profile.
 	"profiles":      {`INSERT INTO profiles (user_id, name, about, updated_at) VALUES (?1, 'n', 'a', 't')`},
 	"friend_nudges": {`INSERT INTO friend_nudges (user_id, target_id, kind, created_at) SELECT ?1, MIN(id), 'keepGoing', 't' FROM users WHERE id <> ?1 HAVING MIN(id) IS NOT NULL`},

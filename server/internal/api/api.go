@@ -643,6 +643,11 @@ func (s *server) routes() []route {
 		{"PUT /api/profile/privacy", s.handlePutProfilePrivacy, accUser, nil, noTok, ownSelf},
 		{"GET /api/profile/preview", s.handleProfilePreview, accUser, nil, noTok, ownSelf},
 		{"GET /api/people/{id}", s.handleGetPerson, accUser, nil, noTok, ownShared},
+		// The notification inbox (#365, docs/contracts/notifications/): the
+		// caller's own items; the list is declared social (its actors).
+		{"GET /api/notifications", s.handleNotifications, accUser, nil, noTok, ownSelf},
+		{"GET /api/notifications/unread", s.handleNotificationsUnread, accUser, nil, noTok, ownSelf},
+		{"POST /api/notifications/read", s.handleReadNotifications, accUser, nil, noTok, ownSelf},
 		{"GET /api/admin/reports", s.handleAdminReports, accAdmin, nil, noTok, ownAdmin},
 		{"POST /api/admin/reports/{id}/actions", s.handleAdminReportAction, accAdmin, nil, noTok, ownAdmin},
 		{"GET /api/groups/{id}/reports", s.handleGroupReports, accGroupAdmin, nil, noTok, ownGroup},

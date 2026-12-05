@@ -58,6 +58,7 @@ export const PAGES: PageEntry[] = [
 	{ route: '/plan', files: ['routes/plan/+page.svelte', 'lib/studyplan/PlanPage.svelte'], owner: 'none', views: ['no target', 'plan', 'target unavailable'] },
 	{ route: '/community', files: ['routes/community/+page.svelte', 'lib/community/CommunityPlace.svelte', 'lib/community/ActivityTab.svelte', 'lib/community/SharedTab.svelte', 'lib/friends/FriendsTab.svelte', 'lib/groups/MyGroups.svelte'], owner: 'none', views: ['activity', 'groups', 'friends', 'shared'] },
 	{ route: '/community/add-friend', files: ['routes/community/add-friend/+page.svelte', 'lib/friends/FriendAdd.svelte'], owner: 'none', views: ['add a friend'] },
+	{ route: '/notifications', files: ['routes/notifications/+page.svelte', 'lib/notifications/InboxPage.svelte'], owner: 'none', views: ['inbox', 'empty'] },
 	{ route: '/profile', files: ['routes/profile/+page.svelte', 'lib/profiles/ProfileView.svelte'], owner: 'none', views: ['your profile'] },
 	{ route: '/profile/edit', files: ['routes/profile/edit/+page.svelte', 'lib/profiles/ProfileEditor.svelte'], owner: 'none', views: ['edit profile'] },
 	{ route: '/profile/privacy', files: ['routes/profile/privacy/+page.svelte', 'lib/profiles/PrivacyTable.svelte'], owner: 'none', views: ['audiences', 'audience sheet'] },

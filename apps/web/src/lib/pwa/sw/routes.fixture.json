@@ -860,6 +860,14 @@
 		"access": "user"
 	},
 	{
+		"pattern": "GET /api/notifications",
+		"access": "user"
+	},
+	{
+		"pattern": "GET /api/notifications/unread",
+		"access": "user"
+	},
+	{
 		"pattern": "GET /api/origin-packs",
 		"access": "public"
 	},
@@ -1621,6 +1629,10 @@
 	},
 	{
 		"pattern": "POST /api/library/upload",
+		"access": "user"
+	},
+	{
+		"pattern": "POST /api/notifications/read",
 		"access": "user"
 	},
 	{

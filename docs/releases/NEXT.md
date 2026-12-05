@@ -60,3 +60,13 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 - **Bring cards from Anki** (#60): import an Anki package (`.apkg`, `.colpkg`) or a text export with your review
   history, from the Decks page. Notes are matched to your dictionaries; the schedule carries over through FSRS.
+
+- **Profiles and the Community place (#364).** Your profile (from the account menu) and the profiles of your friends,
+  your group admins or members and anyone with a friend request: name, photo, a line about you, your languages and the
+  numbers you share. **What others see** gives every part its own audience (only me, friends, friends and groups,
+  everyone); every part starts private, and what you shared with friends before stays exactly that. Nobody can open a
+  profile by browsing. Community gets the tabs Activity, Groups, Friends and Shared. Contract 146, migration 116.
+
+- **Notifications (#365).** The bell opens an inbox of what happened: friend requests (accept right there), cheers,
+  upvotes, comments and replies, journal corrections, group challenges, announcements and accepted corrections. Push
+  follows Settings → Notifications (a switch per kind, held during quiet hours). Contract 146, migration 117.

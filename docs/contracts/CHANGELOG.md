@@ -5,6 +5,17 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #365 — notifications: the inbox behind the bell (contract 146)
+
+- **New `notifications/`** (`items.json`): the notification items (ten kinds: friend requests, cheers, upvotes, deck
+  comments and replies, journal comments and corrections, challenge phases, announcements, accepted corrections), what
+  each fills, the routes `GET /api/notifications`, `GET /api/notifications/unread`, `POST /api/notifications/read`, the
+  sweep (announcements and challenge phases), the challenge phase rule and the push rule (first unread item, held by
+  the quiet hours). Migration 117.
+- **`reminders/settings.json`**: the row gains `people` (`friendRequests`, `cheers`, `social`, `journal`; a boolean,
+  else `true`): which items are pushed; `journal` also governs #59's journal push and email. The push payload gains
+  the kind `inbox` (`count` = unread, `route` `/notifications`).
+
 ## #364 — profiles: your page, another person's page, an audience per part (contract 146)
 
 - **New `profiles/`** (`audience.json`, `api.json`): the four audiences `me`, `friends`, `groups`, `everyone`, the
