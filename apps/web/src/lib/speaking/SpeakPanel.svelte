@@ -23,6 +23,8 @@
 	import { browserMicrophone, decodeTake, type Microphone, type MicrophoneProblem, type MicrophoneState } from './microphone';
 	import type { KeptTake } from './recordings';
 	import { createAnalyser, type PitchAnalyser } from './worker';
+	import { DEFAULT_STRICTNESS, strictThresholds, type Strictness } from './strictness';
+	import { existingApp } from '#lib/context/context.ts';
 
 	interface Props {
 		/** The word as written (Mandarin tone sandhi reads it). */
@@ -43,6 +45,10 @@
 		earlier?: KeptTake | null;
 		/** A take ended (the speaking card is done; the caller may keep it). */
 		onTake?: (blob: Blob) => void;
+		/** Free practice outside a speaking card (Say it on a page): the privacy line says so. */
+		practice?: boolean;
+		/** How strict the feedback is (Settings → How strict); absent: this person's level on this device. */
+		strictness?: Strictness;
 		/** Test seams: the microphone, the pitch analyser, the decoder and the take's playback. */
 		microphone?: (onState: (s: MicrophoneState) => void) => Microphone;
 		analyser?: PitchAnalyser;
@@ -61,6 +67,8 @@
 		kept = false,
 		earlier = null,
 		onTake,
+		practice = false,
+		strictness,
 		microphone,
 		analyser,
 		decode = decodeTake,
@@ -68,6 +76,8 @@
 	}: Props = $props();
 
 	const uid = $props.id();
+	const app = existingApp();
+	const level = $derived(strictness ?? app?.session?.speakingStrictness?.level ?? DEFAULT_STRICTNESS);
 	let mic: Microphone | null = null;
 	let micState = $state<MicrophoneState>({ kind: 'idle' });
 	let takeUrl = $state<string | null>(null);
@@ -180,8 +190,9 @@
 				lines = { learner: line(take), model: null };
 			}
 			const pinyin = speakingPinyin(readings);
-			if (feedback.judge === 'tones' && pinyin !== null) next.tones = judgeTones(take, expectedTones(pinyin, written));
-			if (feedback.judge === 'accent' && accents.length > 0) next.accent = { match: judgeAccent(take, accents[0]).match };
+			const thresholds = strictThresholds(level);
+			if (feedback.judge === 'tones' && pinyin !== null) next.tones = judgeTones(take, expectedTones(pinyin, written), thresholds);
+			if (feedback.judge === 'accent' && accents.length > 0) next.accent = { match: judgeAccent(take, accents[0], thresholds).match };
 			outcome = next;
 		} catch {
 			outcome = { failed: true };
@@ -287,7 +298,7 @@
 		{#if micState.kind === 'recording'}<span class="dot" aria-hidden="true"></span>{/if}{statusText(micState)}
 	</p>
 	{#if model === 'none'}
-		<p class="note" data-testid="speak-no-model">{t('study.speaking.noModel')}</p>
+		<p class="note" data-testid="speak-no-model">{practice ? t('study.speaking.noModelPractice') : t('study.speaking.noModel')}</p>
 	{/if}
 	{#if advice}
 		<p class="advice" data-testid="speak-advice" aria-live="polite">{adviceText(advice)}</p>
@@ -297,7 +308,9 @@
 			{t('study.speaking.firstTry', { date: formatDate(earlier.at, { dateStyle: 'medium' }) })}
 		</button>
 	{/if}
-	<p class="privacy">{kept ? t('study.speaking.privacy.kept') : t('study.speaking.privacy.memory')}</p>
+	<p class="privacy">
+		{kept ? t('study.speaking.privacy.kept') : practice ? t('study.speaking.privacy.practice') : t('study.speaking.privacy.memory')}
+	</p>
 </div>
 
 <style>

@@ -67,8 +67,8 @@ describe('SpeakPanel (#136, CardSpeaking)', () => {
 		expect(screen.getByRole('button', { name: 'Record again' })).not.toBeNull();
 	});
 
-	it('names the first tone heard wrong, with what it sounded like', async () => {
-		setup({ samples: word(dip(0.4)), sampleRate: RATE });
+	it('names the first tone heard wrong, with what it sounded like (on Strict, #213\'s thresholds)', async () => {
+		setup({ samples: word(dip(0.4)), sampleRate: RATE }, { strictness: 'strict' });
 		await fireEvent.click(screen.getByRole('button', { name: 'Record' }));
 		await fireEvent.click(screen.getByRole('button', { name: 'Stop recording' }));
 		await waitFor(() => expect(screen.getByTestId('speak-advice').textContent).toMatch(/^xiāng: that sounded like tone [234], not tone 1\.$/));
@@ -109,5 +109,31 @@ describe('SpeakPanel (#136, CardSpeaking)', () => {
 		expect(earlier.textContent).toMatch(/^\s*Play your first try \(.*2026.*\)\s*$/);
 		await fireEvent.click(earlier);
 		expect(playTake).toHaveBeenCalledTimes(1);
+	});
+	describe('How strict (#136 part 2)', () => {
+		// mā (1st tone) said with a rise of 4 semitones: a 2nd tone, but only just past #213's threshold.
+		const rise = tone({ sampleRate: RATE, seconds: 0.3, f0: (t) => hz(200, (4 * t) / 0.3), amplitude: 0.5 });
+		const take = { samples: concat(silence(RATE, 0.1), rise, silence(RATE, 0.1)), sampleRate: RATE };
+		const ma = { written: '妈', readings: [{ type: 'pinyin', value: 'mā' }] };
+
+		it('names a mistake that is only just clear on Strict', async () => {
+			setup(take, { ...ma, strictness: 'strict' });
+			await fireEvent.click(screen.getByRole('button', { name: 'Record' }));
+			await fireEvent.click(screen.getByRole('button', { name: 'Stop recording' }));
+			await waitFor(() => expect(screen.getByTestId('speak-advice').textContent).toBe('mā: that sounded like tone 2, not tone 1.'));
+		});
+
+		it('leaves it unnamed on Normal, the default: hard to tell', async () => {
+			setup(take, ma);
+			await fireEvent.click(screen.getByRole('button', { name: 'Record' }));
+			await fireEvent.click(screen.getByRole('button', { name: 'Stop recording' }));
+			await waitFor(() => expect(screen.getByTestId('speak-advice').textContent).toBe('Hard to tell from this take. Listen and compare.'));
+		});
+	});
+
+	it('as free practice says the take is gone when it closes', () => {
+		setup({ samples: word(level(0.3)), sampleRate: RATE }, { practice: true, model: 'none' });
+		expect(screen.getByText('Your recording stays on this device and is gone when you close this.')).not.toBeNull();
+		expect(screen.getByTestId('speak-no-model').textContent).toBe('There’s no model to listen to on this device. Say it as you read it.');
 	});
 });
