@@ -5,6 +5,7 @@ import (
 	"database/sql"
 	"net/http"
 	"strconv"
+	"strings"
 	"testing"
 	"time"
 
@@ -70,6 +71,43 @@ func adminReauthRoutes() []adminReauthRoute {
 			name, p := target(t, e, n)
 			e.db.Exec(`UPDATE users SET admin = 1 WHERE username = ?`, name)
 			return "PATCH", p, map[string]any{"disabled": true}
+		}},
+		// #367 (design §12): every account action that locks someone out, signs them out or removes their data.
+		{"disable a plain user", http.StatusOK, false, func(t *testing.T, e *mailEnv, n int) (string, string, map[string]any) {
+			_, p := target(t, e, n)
+			return "PATCH", p, map[string]any{"disabled": true}
+		}},
+		{"require a new password (signs them out)", http.StatusOK, false, func(t *testing.T, e *mailEnv, n int) (string, string, map[string]any) {
+			_, p := target(t, e, n)
+			return "PATCH", p, map[string]any{"mustChangePassword": true}
+		}},
+		{"sign one account out everywhere", http.StatusOK, false, func(t *testing.T, e *mailEnv, n int) (string, string, map[string]any) {
+			_, p := target(t, e, n)
+			return "POST", p + "/sessions/revoke", map[string]any{}
+		}},
+		{"remove a profile picture", http.StatusNoContent, false, func(t *testing.T, e *mailEnv, n int) (string, string, map[string]any) {
+			name, p := target(t, e, n)
+			if _, err := e.db.Exec(`INSERT INTO user_avatars (user_id, hash, updated_at) SELECT id, ?, 't' FROM users WHERE username = ?`,
+				strings.Repeat("a", 32), name); err != nil {
+				t.Fatal(err)
+			}
+			return "DELETE", p + "/avatar", map[string]any{}
+		}},
+		{"remove someone from a group", http.StatusNoContent, false, func(t *testing.T, e *mailEnv, n int) (string, string, map[string]any) {
+			_, p := target(t, e, n)
+			uid := p[len("/api/admin/users/"):]
+			var g struct {
+				Group struct {
+					ID int64 `json:"id"`
+				} `json:"group"`
+			}
+			r := doJSON(t, "POST", e.ts.URL, "/api/admin/groups", e.owner, map[string]any{"name": "Club " + strconv.Itoa(n)})
+			decodeJSON(t, r, &g)
+			gp := "/api/admin/groups/" + strconv.FormatInt(g.Group.ID, 10)
+			if r := doJSON(t, "PUT", e.ts.URL, gp+"/members/"+uid, e.owner, map[string]any{"role": "member"}); r.StatusCode/100 != 2 {
+				t.Fatalf("add member = %d", r.StatusCode)
+			}
+			return "DELETE", gp + "/members/" + uid, map[string]any{}
 		}},
 		{"turn two-step enforcement off", http.StatusOK, false, func(t *testing.T, e *mailEnv, n int) (string, string, map[string]any) {
 			setAuthSetting(t, e.db, "mfa_enforced", "1")
@@ -239,9 +277,7 @@ func TestTighteningAdminChangesNeedNoReauth(t *testing.T) {
 		method, path string
 		body         map[string]any
 	}{
-		{"PATCH", bob, map[string]any{"disabled": true}},
 		{"PATCH", bob, map[string]any{"disabled": false}},
-		{"PATCH", bob, map[string]any{"mustChangePassword": true}},
 		{"PATCH", "/api/admin/settings/auth", map[string]any{"mfaEnforced": true}},
 		{"PATCH", "/api/admin/settings/auth", map[string]any{"emailCodeLogin": false}},
 		{"PATCH", "/api/admin/settings/auth", map[string]any{"registration": "closed", "emailPolicy": "required"}},
@@ -310,6 +346,30 @@ func TestPasskeyAdminReauthNeedsMoreThanThePassword(t *testing.T) {
 			}
 			if r := doJSON(t, m, e.ts.URL, p, e.owner, with(b, "currentPassword", "Secret-pass-1-owner", "code", codes[0])); r.StatusCode != rt.ok {
 				t.Errorf("password + recovery code = %d, want %d", r.StatusCode, rt.ok)
+			}
+		})
+	}
+}
+
+// #367: every re-authenticated admin action is in the activity log: a
+// success leaves a new row naming the acting administrator.
+func TestEveryReauthenticatedAdminActionIsLogged(t *testing.T) {
+	for _, rt := range adminReauthRoutes() {
+		t.Run(rt.name, func(t *testing.T) {
+			if rt.name == "server backup" {
+				t.Skip("logged when the backup is downloaded (server_backup_created, TestAdminServerBackup*)")
+			}
+			e := newMailEnv(t, mailOpts{configure: true})
+			m, p, b := rt.fresh(t, e, 1)
+			var before, after int
+			ownerID := userIDOf(t, e, "owner")
+			e.db.QueryRow(`SELECT COALESCE(MAX(id), 0) FROM auth_audit`).Scan(&before)
+			if r := doJSON(t, m, e.ts.URL, p, e.owner, with(b, "currentPassword", "Secret-pass-1-owner")); r.StatusCode != rt.ok {
+				t.Fatalf("action = %d, want %d", r.StatusCode, rt.ok)
+			}
+			e.db.QueryRow(`SELECT COUNT(*) FROM auth_audit WHERE id > ? AND actor_id = ?`, before, ownerID).Scan(&after)
+			if after == 0 {
+				t.Errorf("no activity log row for %s %s", m, p)
 			}
 		})
 	}

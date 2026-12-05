@@ -163,6 +163,11 @@ func (s *server) handleAdminRemoveAvatar(w http.ResponseWriter, r *http.Request)
 	if !ok {
 		return
 	}
+	// Removing someone's picture deletes their data: the acting administrator re-authenticates (#367).
+	proof, ok := readAdminProof(w, r)
+	if !ok || !s.requireAdminReauth(w, r, admin.ID, proof) {
+		return
+	}
 	err := s.users.RemoveAvatar(r.Context(), admin.ID, id, s.dataDir)
 	switch {
 	case errors.Is(err, auth.ErrNoAvatar):
