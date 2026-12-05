@@ -1,8 +1,10 @@
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { testContext, type TestContext } from '$lib/testing/context';
 
+vi.mock('$app/navigation', () => ({ goto: vi.fn(() => Promise.resolve()) }));
 vi.mock('$lib/api/starter', () => ({ starterSets: vi.fn(), starterSet: vi.fn() }));
+vi.mock('$lib/api/schemes', () => ({ getSchemes: vi.fn() }));
 vi.mock('$lib/api/courses', async (importOriginal) => ({ ...(await importOriginal<typeof import('$lib/api/courses')>()), courses: vi.fn(), course: vi.fn() }));
 vi.mock('$lib/studycore/data', async (importOriginal) => ({
 	...(await importOriginal<typeof import('$lib/studycore/data')>()),
@@ -14,7 +16,9 @@ vi.mock('$lib/features/flashcards/decks/starterSet', () => ({
 	starterSetTarget: (s: { language: string; name: string }) => ({ id: `d-starter-${s.language}`, name: s.name })
 }));
 
+import { goto } from '$app/navigation';
 import { starterSets } from '$lib/api/starter';
+import { getSchemes } from '$lib/api/schemes';
 import { course, courses } from '$lib/api/courses';
 import { loadStudyHistory, onStudyChange } from '$lib/studycore/data';
 import { testCourse } from '$lib/features/courses/testing/course';
@@ -40,57 +44,82 @@ beforeEach(() => {
 	vi.mocked(courses).mockResolvedValue([info]);
 	vi.mocked(course).mockResolvedValue(testCourse());
 	vi.mocked(loadStudyHistory).mockResolvedValue(history());
+	vi.mocked(getSchemes).mockResolvedValue([]);
 });
 afterEach(() => cleanup());
 
-describe('the course start card on Home (#225)', () => {
-	it('offers the two ways in: the course with Starter mode, or finding your place', async () => {
-		const settle = vi.fn();
-		render(StartOffer, { props: { onsettle: settle }, context: ctx.context });
-		const offer = await screen.findByTestId('course-start-offer');
+describe('the start offer on Home (#225, #358 StartOffer board)', () => {
+	it('asks how to start: the course, the Starter words, finding your place or the levels you know; Start goes that way', async () => {
+		render(StartOffer, { context: ctx.context });
+		const offer = await screen.findByTestId('start-offer');
 		expect(screen.getByRole('heading', { level: 2, name: 'How would you like to start?' })).toBeTruthy();
-		expect(screen.getByRole('heading', { level: 3, name: "I'm new to Chinese" })).toBeTruthy();
-		expect(screen.getByRole('link', { name: 'Start the course' }).getAttribute('href')).toBe('/courses/play/zh-test/sounds/listening');
-		await screen.findByRole('button', { name: 'Also add the Starter words' });
-		expect(screen.getByRole('link', { name: 'Find your place' }).getAttribute('href')).toBe('/courses/play/zh-test/section/level-1/placement');
-		expect(screen.getByRole('link', { name: 'Tell us which levels you know' }).getAttribute('href')).toBe('/settings?tab=study#known');
-		// First "deciding" (the older offers wait), then the answer.
-		expect(settle.mock.calls[0][0]).toBeNull();
-		expect(settle).toHaveBeenLastCalledWith(true);
+		expect(offer.textContent).toContain('Chinese · new workspace');
+		const group = await screen.findByRole('radiogroup', { name: 'How would you like to start?' });
+		await waitFor(() => expect(within(group).getAllByRole('radio')).toHaveLength(4));
+		expect(within(group).getAllByRole('radio').map((r) => r.textContent?.replace(/\s+/g, ' ').trim())).toEqual([
+			'Follow the course Unit by unit, from the first sounds.',
+			'Start with the most useful words A small deck to get going, in Starter mode.',
+			'Find my level first A few short exams find your place in the course.',
+			'I know some already Mark a level as known.'
+		]);
+		expect(within(group).getByRole('radio', { name: /Follow the course/ }).getAttribute('aria-checked')).toBe('true');
+		await fireEvent.click(screen.getByRole('button', { name: 'Start' }));
+		expect(goto).toHaveBeenLastCalledWith('/courses/play/zh-test/sounds/listening');
+		await fireEvent.click(within(group).getByRole('radio', { name: /Find my level first/ }));
+		await fireEvent.click(screen.getByRole('button', { name: 'Start' }));
+		expect(goto).toHaveBeenLastCalledWith('/courses/play/zh-test/section/level-1/placement');
+		await fireEvent.click(within(group).getByRole('radio', { name: /I know some already/ }));
+		await fireEvent.click(screen.getByRole('button', { name: 'Start' }));
+		expect(goto).toHaveBeenLastCalledWith('/settings?tab=study#known');
+	});
+
+	it('Not now hides it and remembers the older offers too', async () => {
+		render(StartOffer, { context: ctx.context });
+		const offer = await screen.findByTestId('start-offer');
 		await fireEvent.click(screen.getByRole('button', { name: 'Not now' }));
 		expect(offer.isConnected).toBe(false);
 		expect(localStorage.getItem('qinqin.courseStart.dismissed.1')).toBe('1');
+		expect(localStorage.getItem('qinqin.starter.dismissed.1')).toBe('1');
+		expect(localStorage.getItem('qinqin.placement.dismissed.1')).toBe('1');
 	});
 
 	it('goes away when the study data changes and the workspace is no longer empty (levels marked known)', async () => {
 		render(StartOffer, { context: ctx.context });
-		await screen.findByTestId('course-start-offer');
+		await screen.findByTestId('start-offer');
 		// The held (older) history said empty; a refresh or a write then brings the known marks.
 		const listener = vi.mocked(onStudyChange).mock.calls.at(-1)?.[1];
 		expect(listener).toBeTypeOf('function');
 		vi.mocked(loadStudyHistory).mockResolvedValue(history({ known: [{ entryId: 1 } as never] }));
 		listener?.(1);
-		await waitFor(() => expect(screen.queryByTestId('course-start-offer')).toBeNull());
+		await waitFor(() => expect(screen.queryByTestId('start-offer')).toBeNull());
 	});
 
-	it('is not shown once the workspace has a card, but still stands in for the other offers', async () => {
+	it('is not shown once the workspace has a card', async () => {
 		vi.mocked(loadStudyHistory).mockResolvedValue(history({ cards: [build.card({ id: 'c1', entryId: 1, createdAt: 't' })] }));
-		const settle = vi.fn();
-		render(StartOffer, { props: { onsettle: settle }, context: ctx.context });
-		await waitFor(() => expect(settle).toHaveBeenCalledWith(true));
-		expect(screen.queryByTestId('course-start-offer')).toBeNull();
+		render(StartOffer, { context: ctx.context });
+		await waitFor(() => expect(loadStudyHistory).toHaveBeenCalled());
+		await Promise.resolve();
+		expect(screen.queryByTestId('start-offer')).toBeNull();
 	});
 
-	it('without a course for the language, or with Courses off, it leaves the older offers to Home', async () => {
+	it('without a course: the Starter words, and the levels where the language has a list', async () => {
 		vi.mocked(courses).mockResolvedValue([]);
-		const settle = vi.fn();
-		render(StartOffer, { props: { onsettle: settle }, context: ctx.context });
-		await waitFor(() => expect(settle).toHaveBeenCalledWith(false));
-		expect(screen.queryByTestId('course-start-offer')).toBeNull();
-		cleanup();
-		ctx.session.features.set({ list: [{ id: 'courses', enabled: false }], status: 'ready' });
-		const off = vi.fn();
-		render(StartOffer, { props: { onsettle: off }, context: ctx.context });
-		await waitFor(() => expect(off).toHaveBeenCalledWith(false));
+		vi.mocked(getSchemes).mockResolvedValue([{ id: 1, name: 'HSK 3.0', language: 'zh', levels: [{ name: '1', ord: 1 }] } as never]);
+		render(StartOffer, { context: ctx.context });
+		const group = await screen.findByRole('radiogroup', { name: 'How would you like to start?' });
+		await waitFor(() => expect(within(group).getAllByRole('radio')).toHaveLength(2));
+		expect(within(group).getByRole('radio', { name: /most useful words/ })).toBeTruthy();
+		expect(within(group).getByRole('radio', { name: /I know some already/ })).toBeTruthy();
+		// The Starter way adds the words itself.
+		expect(await screen.findByRole('button', { name: 'Start' })).toBeTruthy();
+	});
+
+	it('nothing to offer without a course, a Starter set or a level list', async () => {
+		vi.mocked(courses).mockResolvedValue([]);
+		vi.mocked(starterSets).mockResolvedValue([]);
+		render(StartOffer, { context: ctx.context });
+		await waitFor(() => expect(getSchemes).toHaveBeenCalled());
+		await Promise.resolve();
+		expect(screen.queryByTestId('start-offer')).toBeNull();
 	});
 });
