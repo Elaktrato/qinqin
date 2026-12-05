@@ -65,6 +65,7 @@
 	import RippleMark from '../RippleMark.svelte';
 	import ServerRings from '../ServerRings.svelte';
 	import PageHead from '../PageHead.svelte';
+	import DeckRow from '../DeckRow.svelte';
 	import ActionBar from '../ActionBar.svelte';
 	import StreamStep from '../StreamStep.svelte';
 	import ChoiceList from '../ChoiceList.svelte';
@@ -665,6 +666,14 @@
 				{#snippet actions()}<IconButton icon="download" label="Export this deck" /><IconButton icon="filters" label="Deck settings" />{/snippet}
 			</PageHead>
 			<PageHead title="At the market" back="#course" big kicker="Unit 4 · lesson 6" sub="6 new words · 1 grammar point" />
+		</div>
+	</section>
+
+	<section data-gallery="DeckRow">
+		<SectionHeading text="Deck rows" />
+		<div class="phone">
+			<DeckRow name="HSK 3 words" href="#deck" value="31 due" due counts={{ new: 120, learning: 90, young: 160, mature: 60, mastered: 40, none: 130 }} sub="600 words · 1,580 cards" />
+			<DeckRow name="Market words" href="#deck" value="Nothing due" counts={{ new: 20, learning: 8, none: 56 }} sub="84 words" />
 		</div>
 	</section>
 

@@ -132,6 +132,16 @@
     "scripts.mastery.unseen",
     "scripts.practice.title",
     "courses.question.right",
-    "courses.question.wrong"
+    "courses.question.wrong",
+    "flashcards.anki.link",
+    "flashcards.list.deleteNamed",
+    "flashcards.list.empty",
+    "flashcards.list.extras",
+    "flashcards.list.loading",
+    "flashcards.list.new",
+    "flashcards.list.renameNamed",
+    "flashcards.list.settingsNamed",
+    "flashcards.list.studyNamed",
+    "flashcards.shared.link"
   ]
 }

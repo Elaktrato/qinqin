@@ -34,7 +34,7 @@ test('filters in the address, a saved filter, a bulk tag with undo, a reset and 
 	const school = await learner.entryId('ja', '学校');
 
 	await page.goto('/flashcards');
-	await page.getByRole('link', { name: msg('flashcards.browse.link') }).click();
+	await page.getByRole('searchbox', { name: msg('flashcards.list.search') }).press('Enter');
 	await expect(page).toHaveURL(/\/flashcards\/cards$/);
 	await expect(page.getByText(msg('flashcards.browse.count', { count: 3, shown: '3' }))).toBeVisible();
 
@@ -111,7 +111,7 @@ test('the search field follows Back and Forward', async ({ page, learner }) => {
 	const search = page.getByLabel(msg('flashcards.browse.search'));
 	await expect(search).toHaveValue('水');
 	await page.getByRole('link', { name: msg('flashcards.deck.back') }).click();
-	await page.getByRole('link', { name: msg('flashcards.browse.link') }).click();
+	await page.getByRole('searchbox', { name: msg('flashcards.list.search') }).press('Enter');
 	await expect(page).toHaveURL(/\/flashcards\/cards$/);
 	await expect(search).toHaveValue('');
 	await page.goBack();

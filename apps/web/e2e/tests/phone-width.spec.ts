@@ -71,6 +71,8 @@ test('every main page fits a 360 px phone', async ({ page, learner }) => {
 		'/',
 		'/flashcards',
 		'/flashcards/cards',
+		// Ready-made decks (#360).
+		'/flashcards/ready',
 		// Shared decks (#142): the browse list, the deck file import and the publish link.
 		'/flashcards/shared',
 		// The Anki import (#60).

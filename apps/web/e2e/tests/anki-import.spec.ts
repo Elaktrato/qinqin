@@ -9,7 +9,7 @@ const csv = 'Word,Reading,Meaning\n学校,がっこう,school\n水,みず,water\
 
 test('import a text export from Anki into a deck, then again without duplicates', async ({ page }) => {
 	await page.goto('/flashcards');
-	await page.getByRole('link', { name: msg('flashcards.anki.link') }).click();
+	await page.getByRole('link', { name: new RegExp(`^${msg('flashcards.anki.title')}`) }).click();
 	await expect(page.getByRole('heading', { level: 1, name: msg('flashcards.anki.title') })).toBeVisible();
 
 	const file = { name: 'my words.csv', mimeType: 'text/csv', buffer: Buffer.from(csv) };

@@ -83,15 +83,14 @@ test('a chip is saved for the workspace: kept after a reload and in another brow
 
 test('Advanced settings: a change there shows in the modal when the learner comes back', async ({ page, learner }) => {
 	await addCards(learner, 'ja', WORDS.map((written) => ({ kind: 'vocab' as const, written })));
-	await page.goto('/flashcards');
-	// The page's Study button, not the Study place in the top bar (#356).
-	await page.getByRole('main').getByRole('link', { name: 'Study', exact: true }).click();
+	// The Study place opens the modal (#358); the deck list has no Study button since #360.
+	await page.goto('/study');
 	const modal = page.getByRole('dialog', { name: 'Study' });
 	await expect(modal).toContainText('Start · 4');
 	// What opens "What to study"; its Advanced link opens the full page (#358).
 	await modal.getByRole('button', { name: /^What/ }).click();
 	await modal.getByRole('link', { name: /^Advanced/ }).click();
-	await expect(page).toHaveURL(/\/study\/advanced\?from=%2Fflashcards$/);
+	await expect(page).toHaveURL(/\/study\/advanced\?from=%2Fstudy$/);
 	await expect(page.getByRole('dialog', { name: 'Study' })).toHaveCount(0);
 
 	const newCards = page.getByRole('spinbutton', { name: 'New cards' });
@@ -100,7 +99,7 @@ test('Advanced settings: a change there shows in the modal when the learner come
 	await expect.poll(async () => (await savedSetup(learner))?.newLimit).toBe(3);
 
 	await page.getByRole('link', { name: 'Back to study' }).click();
-	await expect(page).toHaveURL(/\/flashcards$/);
+	await expect(page).toHaveURL(/\/study$/);
 	await expect(page.getByRole('dialog', { name: 'Study' })).toContainText('Start · 3');
 });
 

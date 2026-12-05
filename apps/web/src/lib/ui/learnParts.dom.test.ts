@@ -6,6 +6,7 @@ import { describe, expect, it, vi } from 'vitest';
 import ActionBar from './ActionBar.svelte';
 import ChoiceList from './ChoiceList.svelte';
 import PageHead from './PageHead.svelte';
+import DeckRow from './DeckRow.svelte';
 import StreamStep from './StreamStep.svelte';
 
 describe('PageHead', () => {
@@ -83,5 +84,16 @@ describe('ChoiceList', () => {
 		const wrong = screen.getByRole('button', { name: 'B Not quite' });
 		expect(wrong.getAttribute('aria-pressed')).toBe('true');
 		expect(screen.getByRole('button', { name: 'C' }).classList.contains('right')).toBe(false);
+	});
+});
+
+describe('DeckRow', () => {
+	it('links the deck with its due value, its stage bar named by the deck and its sub line', () => {
+		const { container } = render(DeckRow, { name: 'HSK 3', href: '/flashcards/deck/d1', value: '31 due', due: true, counts: { new: 2, young: 1 }, sub: '3 words' });
+		const link = screen.getByRole('link', { name: /^HSK 3 31 due/ });
+		expect(link.getAttribute('href')).toBe('/flashcards/deck/d1');
+		expect(container.querySelector('.value.due')?.textContent).toBe('31 due');
+		expect(screen.getByRole('img').getAttribute('aria-label')).toMatch(/^HSK 3/);
+		expect(container.querySelector('.sub')?.textContent).toBe('3 words');
 	});
 });
