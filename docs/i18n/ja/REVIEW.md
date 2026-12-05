@@ -1,5 +1,29 @@
 # Review record: Japanese interface catalogue (ja, #145)
 
+## Study, second part: practice, notebook, course results, scripts, decks (2026-12-05, #360)
+
+The 79 new keys of #360's second PR (practice, the notebook, course tests and results, the script trainer, grammar
+practice, deck settings and publishing, ready-made decks, a card's details and filters, shared decks). Two
+native-Japanese teacher agents (R1, R2, `claude -p --effort high`, no tools) read them with the glossary. **Agent
+reviews only; no person has reviewed these strings.** Applied (both agreed unless named):
+
+- Separators: no spaced half-width ·; a count in a tab or button goes in （） (`notebook.tab.all` 「すべて（{count}）」,
+  `practise.button`, `reviewCardsCount`, `weakest.button`), label：value with a full-width colon
+  (`practice.result.line`, `browse.panel.trailItem` 「{n}回目の復習：{grade}」, `grammar.practice.bestLine`),
+  stat lists with ・ (`browse.panel.stabilityDifficulty`), titles with の (`grammar.practice.title` 「{point}の練習」,
+  `system.levelsOf` 「{scheme}の級」, R2).
+- Glossary terms: lapses 忘却回数 (`browse.filter.lapsesAtLeastRow`), カード#枚 (`browse.filter.show`), 第{n}問／全{of}問
+  (`courses.player.question`), due 復習予定, Try again もう一度挑戦 (`translation.again`), share a deck 共有
+  (`settings.publish`), HSK levels 級, サーバー管理者 (`publish.everyoneSub`), course placement 開始位置を決める
+  (`placement.kicker`, R2; R1 「プレースメントテスト」).
+- Wording: `summary.met` 「出てきた単語」, `translation.from` 「出題元」, `graduation.line` 「全#ユニット。…自由に選べます。」,
+  `ready.intro` with 〜たり〜たりできます, `system.inYourDecks` 「追加済み {count}」 (pairs with 未追加), `shared.notFoundValue`
+  「#語（スキップ）」, `browse.panel.everyReview` 「全#回…」.
+- One reviewer, applied: `browse.panel.interval` 「間隔：{interval}」, `player.passWith` 「{percent}%以上で合格」 (R2);
+  `build.parts` 「音節の構成要素」 (R1: 部品 is the glossary term for a character's components).
+- Not as proposed: R1's `=1` branches in `browse.panel.trail` and `everyReview` (Japanese has the `other` category
+  only; the count reads fine for one). The rest OK from both.
+
 ## Community and You, the inbox (2026-12-05, #364, #365)
 
 The same 117 new keys (`profile.*`, `nav.community.*`, the new `friends.*` keys, `groups.start`, `inbox.*`,

@@ -1,5 +1,27 @@
 # Review record: German interface catalogue (de, #144)
 
+## Study, second part: practice, notebook, course results, scripts, decks (2026-12-05, #360)
+
+The 79 new keys of #360's second PR: the practice list and a round's end (`practice.*`, `practice.translation.*`), the
+notebook's tabs and buttons (`study.notebook.*`), the course's test line and results (`courses.player.*`,
+`courses.summary.met`, `courses.placement.*`, `courses.graduation.*`, `courses.reading.kicker`), the script trainer
+(`scripts.*`), grammar practice (`grammar.practice.*`), deck settings and publishing (`flashcards.settings.*`,
+`flashcards.publish.*`, `settings.deckLimits.*`), ready-made decks (`flashcards.ready.*`, `flashcards.system.*`), a
+card's details and filters (`flashcards.browse.*`) and shared decks (`flashcards.shared.*`). Two native-German teacher
+agents (R1, R2, `claude -p --effort high`, no tools) read them with the glossary. **Agent reviews only; no person has
+reviewed these strings.** Applied (both agreed unless named):
+
+- Glossary terms: lapses „vergessen“ (`browse.filter.lapsesAtLeastRow` „Mindestens so oft vergessen“), „Intervall“
+  (`browse.panel.interval`), meet a word „kennenlernen“ (`summary.met` „Kennengelernte Wörter“), Practise weakest
+  „Schwächen üben · {count}“, the area name „Üben“ (`grammar.practice.title`), „Wiederholen“ kept for flashcard reviews
+  (`translation.again` „Sätze für einen neuen Versuch“), „die Administration … freigeben“ (`publish.everyoneSub`).
+- Buttons in the infinitive and instructions in the du-imperative: `browse.filter.show` „… anzeigen“,
+  `placement.startAt` „Bei {section} beginnen“, `scripts.build.hint` „Setz … zusammen“.
+- Meaning: `scripts.letter.apart` „So unterscheidest du es“ (not „gut zu unterscheiden“), `grammar.practice.doneTitle`
+  „Übung abgeschlossen“, `practice.weakest.line` with „das, was …“.
+- One reviewer, applied: `ready.intro` „unverändert lernen“ (R1); `deckLimits.own` „Eigenes Limit“ (R2).
+- Not as proposed: R2's `system.addCount` „# Deck …“ (the count is words, not decks). The rest OK from both.
+
 ## Community and You, the inbox (2026-12-05, #364, #365)
 
 The 117 new keys of the profile pages and the privacy table (`profile.*`), the Community place's tabs
