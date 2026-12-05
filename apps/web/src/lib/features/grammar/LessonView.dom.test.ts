@@ -124,15 +124,15 @@ describe('the topics of a lesson (#373)', () => {
 		const base = await vi.mocked(loadDisplayLesson).getMockImplementation()!('basics', 'l1');
 		vi.mocked(loadDisplayLesson).mockResolvedValue({ ...base!, view: { ...base!.view, tags: ['topic', 'giving-receiving'] } });
 		render(LessonView, { props: { pack: 'basics', lessonId: 'l1' }, context: ctx.context });
-		expect(await screen.findByText('Topics')).toBeTruthy();
-		expect(screen.getByText('Topic (は)')).toBeTruthy();
+		const list = await screen.findByRole('list', { name: 'Topics' });
+		expect(list.textContent).toContain('Topic (は)');
 		expect(screen.getByText('Giving and receiving')).toBeTruthy();
 	});
 
 	it('shows no topics line without tags', async () => {
 		render(LessonView, { props: { pack: 'basics', lessonId: 'l1' }, context: ctx.context });
 		await screen.findByRole('heading', { name: 'The は particle' });
-		expect(screen.queryByText('Topics')).toBeNull();
+		expect(screen.queryByRole('list', { name: 'Topics' })).toBeNull();
 	});
 });
 
@@ -152,12 +152,12 @@ describe('the watch-out line from your own journal corrections (#375)', () => {
 	it('shows the matching corrections, each linked to its entry, and how many more', async () => {
 		vi.mocked(loadWatchOut).mockResolvedValue({ point: 'basics:l1', items: [item('E1', 'Ferien'), item('E2', '')], more: 2 });
 		render(LessonView, { props: { pack: 'basics', lessonId: 'l1' }, context: ctx.context });
-		const box = await screen.findByRole('complementary', { name: 'Watch out' });
+		const box = await screen.findByRole('region', { name: 'Watch out' });
 		expect(vi.mocked(loadWatchOut)).toHaveBeenCalledWith(1, 'basics', 'l1');
 		expect(box.querySelector('.quote')?.textContent).toBe('私が学生');
 		expect(box.querySelector('.quote')?.getAttribute('lang')).toBe('ja');
 		expect(box.querySelector('.correction')?.textContent).toBe('私は学生');
-		expect(box.querySelector('.fix')?.textContent?.replace(/\s+/g, ' ').trim()).toBe('You wrote 私が学生, corrected to 私は学生');
+		expect(box.querySelector('.fix')?.textContent?.replace(/\s+/g, ' ').trim()).toMatch(/^You wrote 私が学生, corrected to 私は学生 · Ferien, /);
 		const links = [...box.querySelectorAll('a')];
 		expect(links.map((a) => a.getAttribute('href'))).toEqual(['/journal/e/E1', '/journal/e/E2']);
 		expect(links[0].textContent).toMatch(/^Ferien, /);
@@ -169,7 +169,7 @@ describe('the watch-out line from your own journal corrections (#375)', () => {
 		render(LessonView, { props: { pack: 'basics', lessonId: 'l1' }, context: ctx.context });
 		await screen.findByRole('heading', { name: 'The は particle' });
 		await vi.waitFor(() => expect(vi.mocked(loadWatchOut)).toHaveBeenCalled());
-		expect(screen.queryByRole('complementary', { name: 'Watch out' })).toBeNull();
+		expect(screen.queryByRole('region', { name: 'Watch out' })).toBeNull();
 	});
 
 	it('does not ask in a workspace of another language, nor with the journal switched off', async () => {
@@ -184,7 +184,7 @@ describe('the watch-out line from your own journal corrections (#375)', () => {
 		render(LessonView, { props: { pack: 'basics', lessonId: 'l1' }, context: ctx.context });
 		await screen.findByRole('heading', { name: 'The は particle' });
 		expect(vi.mocked(loadWatchOut)).not.toHaveBeenCalled();
-		expect(screen.queryByRole('complementary', { name: 'Watch out' })).toBeNull();
+		expect(screen.queryByRole('region', { name: 'Watch out' })).toBeNull();
 	});
 
 	it('shows the lesson without the line when the request fails', async () => {
@@ -192,7 +192,7 @@ describe('the watch-out line from your own journal corrections (#375)', () => {
 		render(LessonView, { props: { pack: 'basics', lessonId: 'l1' }, context: ctx.context });
 		await screen.findByRole('heading', { name: 'The は particle' });
 		await vi.waitFor(() => expect(vi.mocked(loadWatchOut)).toHaveBeenCalled());
-		expect(screen.queryByRole('complementary', { name: 'Watch out' })).toBeNull();
+		expect(screen.queryByRole('region', { name: 'Watch out' })).toBeNull();
 		expect(screen.queryByRole('alert')).toBeNull();
 	});
 });

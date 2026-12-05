@@ -1,16 +1,16 @@
 <script lang="ts">
-	import { NOTEBOOK_HREF } from '$lib/notebook/href';
 	import { t } from '$lib/i18n';
 	import Msg from '$lib/ui/Msg.svelte';
 	import { getSchemes } from '$lib/api/schemes';
 	import { languageLabel } from '$lib/languages';
-	import { formatDate } from '$lib/i18n/format';
-	import { browseView, shortLevelName, topicsOf } from './browse';
+	import { formatNumber } from '$lib/i18n/format';
+	import { studyLang } from '$lib/i18n/lang';
+	import { browseView, pointGlyph, topicsOf } from './browse';
 	import { topicLabel } from './topics';
 	import { grammarHref } from './route';
 	import { loadReview, type ReviewData } from './review/review';
 	import type { Scheme } from '$lib/api/types';
-	import { Button, Chip, Section, Select } from '$lib/ui';
+	import { Button, PageHead, Row, SearchField, SectionHeading, Select, StageMark, Skeleton, StateNote } from '$lib/ui';
 	import { useSession } from '$lib/context/context';
 	const session = useSession();
 
@@ -51,288 +51,129 @@
 		options.sort((a, b) => a.label.localeCompare(b.label));
 		return [{ value: '', label: t('grammar.browse.allTopics') }, ...options];
 	});
-	const view = $derived(data === null ? null : browseView(data.packs, schemes, data.progress, data.states, now, topic));
+	// The search (#360, Grammar board): titles and summaries.
+	let search = $state('');
+	const view = $derived(data === null ? null : browseView(data.packs, schemes, data.progress, data.states, now, topic, search));
 	const levels = $derived(view?.levels ?? []);
-	const anchor = (id: string) => `grammar-level-${id}`;
+	const anyLessons = $derived((data?.packs ?? []).some((p) => (p.lessons ?? []).length > 0));
 	const toReview = $derived(data === null ? 0 : data.round.due + data.round.new);
-	// The soonest review of an installed learned point (when nothing is due).
-	const nextReview = $derived.by(() => {
-		let min: number | null = null;
-		for (const s of data?.states.values() ?? []) {
-			if (!data!.titles.has(s.point)) continue;
-			const at = Date.parse(s.due);
-			if (min === null || at < min) min = at;
-		}
-		return min;
-	});
-	const learned = $derived(nextReview !== null);
+	const lang = $derived(studyLang(workspace?.language) ?? workspace?.language);
 </script>
 
 <div class="page-body grammar">
-	<h1>
-		{t('grammar.title')}{#if workspace}<span class="lang"> · {languageLabel(workspace.language)}</span>{/if}
-	</h1>
+	<PageHead title={t('grammar.title')} back="/study">
+		{#snippet actions()}
+			{#if toReview > 0}
+				<Button variant="plain" href={grammarHref({ view: 'review' })}>{t('grammar.browse.review', { count: toReview })}</Button>
+			{/if}
+		{/snippet}
+	</PageHead>
 
 	{#if workspace === null}
-		<p>{t('grammar.chooseWorkspace')}</p>
+		<StateNote kind="no-workspace" text={t('grammar.chooseWorkspace')} />
 	{:else if error}
-		<p class="error" role="alert">{error}</p>
+		<StateNote kind="error" text={error} />
 	{:else if data === null}
-		<p role="status">{t('common.loading')}</p>
-	{:else if levels.length === 0 && topic === ''}
-		<p>
+		<Skeleton count={6} />
+	{:else if !anyLessons}
+		<StateNote kind="empty" title={t('grammar.browse.emptyTitle')}>
 			<Msg key="grammar.none">{#snippet link(text: string)}<a href="/sources">{text}</a>{/snippet}</Msg>
-		</p>
+		</StateNote>
 	{:else}
-		<p><a href={NOTEBOOK_HREF}>{t('study.notebook.link')}</a></p>
-		{#if learned}
-			<Section title={t('grammar.review.title')}>
-				{#if toReview > 0}
-					<p class="due-line">{t('grammar.review.dueCount', { count: toReview })}</p>
-					<div class="actions"><Button variant="primary" href={grammarHref({ view: 'review' })}>{t('grammar.review.start')}</Button></div>
-				{:else}
-					<p class="due-line">{t('grammar.review.nextDue', { when: formatDate(nextReview!) })}</p>
-				{/if}
-			</Section>
-		{/if}
-		{#if topicOptions.length > 1}
-			<div class="topic"><Select label={t('grammar.browse.topic')} bind:value={topic} options={topicOptions} /></div>
-		{/if}
-		{#if levels.length > 1}
-			<nav class="jump" aria-label={t('grammar.browse.levels')}>
-				{#each levels as level (level.id)}<a href={`#${anchor(level.id)}`}>{shortLevelName(level.name)}</a>{/each}
-			</nav>
+		<div class="filters">
+			<SearchField label={t('grammar.browse.search')} placeholder={t('grammar.browse.searchPlaceholder')} bind:value={search} />
+			{#if topicOptions.length > 1}
+				<div class="topic"><Select label={t('grammar.browse.topic')} bind:value={topic} options={topicOptions} /></div>
+			{/if}
+		</div>
+		{#if levels.length === 0}
+			<p class="none" role="status">{t('grammar.browse.noMatch')}</p>
 		{/if}
 		{#each levels as level (level.id)}
-			<Section>
-				<h2 class="level" id={anchor(level.id)}>
-					{level.name}
-					{#each level.badges as badge (badge)}<Chip>{badge}</Chip>{/each}
-				</h2>
+			<section class="level" aria-labelledby="grammar-level-{level.id}">
+				<SectionHeading id="grammar-level-{level.id}" text={level.name}>
+					{#snippet actions()}
+						<span class="count">
+							{#each level.badges as badge (badge)}<span class="badge">{badge}</span>{/each}
+							{t('grammar.browse.learned', { learned: formatNumber(level.learned), total: formatNumber(level.total) })}
+						</span>
+					{/snippet}
+				</SectionHeading>
 				{#each level.groups as group (group.packId)}
 					{#if level.groups.length > 1}<h3 class="pack">{group.packName}</h3>{/if}
 					<ul class="lessons">
 						{#each group.lessons as lesson (lesson.id)}
+							{@const mark = pointGlyph(lesson.title, lesson.summary)}
 							<li>
-								<a class="lesson" href={grammarHref({ view: 'lesson', pack: group.packId, lesson: lesson.id })}>
-									<span class="done" aria-hidden="true">{lesson.progress ? '✓' : ''}</span>
-									<span class="text">
-										<span class="title">{lesson.title}</span>
-										<span class="summary">{lesson.summary}</span>
-										{#if lesson.samePoint}
-											<span class="same">{t('grammar.browse.sameAs', { title: lesson.samePoint.title, level: lesson.samePoint.level })}</span>
-										{/if}
-										{#if lesson.review}
-											<span class="status" class:due={lesson.review.due}>
-												{lesson.review.due
-													? t('grammar.review.rowDue')
-													: t('grammar.review.rowNext', { when: formatDate(lesson.review.dueAt) })}
-												· {lesson.review.lastReviewed
-													? t('grammar.review.rowLast', { when: formatDate(lesson.review.lastReviewed) })
-													: t('grammar.review.rowLearned', { when: formatDate(lesson.review.learnedAt) })}
-											</span>
-										{/if}
-									</span>
-									{#if lesson.progress}
-										<span class="score">
-											<span class="visually-hidden">{`${t('grammar.bestScore')} `}</span>{lesson.progress.best}/{lesson.progress
-												.total}
+								<Row
+									href={grammarHref({ view: 'lesson', pack: group.packId, lesson: lesson.id })}
+									label={mark.label || lesson.title}
+									sub={lesson.samePoint ? t('grammar.browse.sameAs', { title: lesson.samePoint.title, level: lesson.samePoint.level }) : undefined}
+									value={lesson.review?.due ? t('grammar.browse.due') : undefined}
+									tone="accent"
+									chevron={false}
+								>
+									{#snippet lead()}
+										<span class="mark">
+											{#if mark.glyph}<StageMark glyph={mark.glyph} stage={lesson.stage} {lang} size={17} />{/if}
 										</span>
-									{/if}
-								</a>
-								{#if lesson.also.length > 0}
-									<p class="also">
-										<span class="also-label">{t('grammar.browse.alsoIn', { pack: lesson.also[0].packName })}</span>
-										{#each lesson.also as other (other.packId + ':' + other.id)}
-											<a href={grammarHref({ view: 'lesson', pack: other.packId, lesson: other.id })}
-												>{#if other.progress}<span aria-hidden="true">✓ </span><span class="visually-hidden"
-														>{`${t('grammar.browse.done')} `}</span
-													>{/if}{other.title}</a
-											>
-										{/each}
-									</p>
-								{/if}
+									{/snippet}
+								</Row>
 							</li>
 						{/each}
 					</ul>
 				{/each}
-			</Section>
+			</section>
 		{/each}
-		<Section>
+		<footer class="credits">
 			{#each view?.credits ?? [] as credit (credit.packId)}
-				<p class="credits">{credit.packName}: {credit.license} · {credit.attribution}</p>
+				<p>{credit.packName}: {credit.license} · {credit.attribution}</p>
 			{/each}
-		</Section>
+		</footer>
 	{/if}
 </div>
 
 <style>
-		/* No second page container: .page-body owns the column (#106). */
-	.lang {
-		font-weight: var(--weight-regular);
-		color: var(--readable-muted);
-	}
-
-	.level {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
+	.filters {
+		display: grid;
 		gap: var(--space-2);
-		margin-block: 0 var(--space-1);
-		font-size: var(--font-size-l);
-		scroll-margin-top: var(--space-6);
 	}
-
-	/* The topic filter (#373): one field, never wider than the column. */
 	.topic {
 		max-width: 20rem;
 	}
-
-	/* The jump links to each level: a long list on a phone (OpenJLPT plan, Task B). */
-	.jump {
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--space-1) var(--space-3);
+	.none {
+		color: var(--readable-muted);
 	}
-
-	.jump a {
+	.count {
 		display: inline-flex;
-		align-items: center;
-		min-height: var(--hit);
+		align-items: baseline;
+		gap: var(--space-2);
+		font-size: var(--font-size-xs);
+		font-weight: var(--weight-bold);
+		color: var(--readable-muted);
 	}
-
 	.pack {
-		margin-block: var(--space-3) 0;
-		font-size: var(--font-size-s);
-		font-weight: var(--weight-medium);
-		color: var(--readable-muted);
-	}
-
-	.same {
+		margin: var(--space-3) 0 0;
 		font-size: var(--font-size-s);
 		color: var(--readable-muted);
 	}
-
-	/* The same point in a later pack, inside the row it shares (no row of its own). */
-	.also {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		column-gap: var(--space-3);
-		margin: 0;
-		padding-inline-start: calc(1.25rem + var(--space-3));
-		padding-block-end: var(--space-1);
-		font-size: var(--font-size-s);
-	}
-
-	.also-label {
-		color: var(--readable-muted);
-	}
-
-	.also a {
-		display: inline-flex;
-		align-items: center;
-		min-height: var(--hit);
-		overflow-wrap: anywhere;
-	}
-
-	/* Points are hairline rows, not cards (#106). */
 	.lessons {
 		list-style: none;
 		margin: 0;
 		padding: 0;
 	}
-
-	.lessons li + li {
-		border-top: 1px solid var(--hair);
+	.mark {
+		display: inline-flex;
+		justify-content: center;
+		min-width: 4.5rem;
 	}
-
-	.lesson {
-		display: flex;
-		align-items: center;
-		gap: var(--space-3);
-		min-height: var(--hit);
-		padding-block: var(--space-2);
-		color: inherit;
-		text-decoration: none;
-	}
-
-	.lesson:hover .title {
-		text-decoration: underline;
-		text-underline-offset: 0.15em;
-	}
-
-	.lesson:focus-visible {
-		outline: var(--focus-ring);
-		outline-offset: var(--focus-ring-offset);
-	}
-
-	.done {
-		width: 1.25rem;
-		color: var(--good);
-		font-weight: var(--weight-strong);
-		text-align: center;
-	}
-
-	.text {
-		display: grid;
-		flex: 1;
-		min-width: 0;
-	}
-
-	.title {
-		font-weight: var(--weight-medium);
-	}
-
-	.summary {
-		font-size: var(--font-size-s);
-		color: var(--readable-muted);
-	}
-
-	.status {
-		font-size: var(--font-size-s);
-		color: var(--readable-muted);
-	}
-
-	.status.due {
-		color: var(--text);
-		font-weight: var(--weight-medium);
-	}
-
-	.due-line {
-		margin-block: 0 var(--space-2);
-	}
-
-	.actions {
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--space-2);
-	}
-
-	.score {
-		font-variant-numeric: tabular-nums;
-		font-weight: var(--weight-medium);
-	}
-
 	.credits {
-		margin-block: 0 var(--space-2);
-		font-size: var(--font-size-label);
+		margin-top: var(--space-5);
+		font-size: var(--font-size-xs);
 		color: var(--readable-muted);
+		overflow-wrap: anywhere;
 	}
-
-	.error {
-		color: var(--readable-bad);
-		font-weight: var(--weight-medium);
-		padding-inline-start: var(--space-2);
-		border-inline-start: 3px solid var(--bad);
-	}
-
-	.visually-hidden {
-		position: absolute;
-		width: 1px;
-		height: 1px;
-		overflow: hidden;
-		clip-path: inset(50%);
-		white-space: nowrap;
+	.credits p {
+		margin: 0;
 	}
 </style>

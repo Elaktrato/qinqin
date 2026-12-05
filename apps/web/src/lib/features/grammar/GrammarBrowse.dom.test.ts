@@ -19,7 +19,9 @@ beforeEach(() => {
 
 const ws = { id: 1, language: 'ja', name: '', settings: {}, updatedAt: '' } as never;
 
-const nothingLearned = { packs: [], progress: new Map(), states: new Map(), titles: new Map(), round: { items: [], due: 0, new: 0, newToday: 0 } };
+// One installed pack with a lesson (browseView itself is mocked).
+const installed = [{ packId: 'basics', name: 'Basic grammar', levels: [], lessons: [{ id: 'l1', level: 'n5', title: 'The は particle', summary: '', examples: 1, tags: [] }] }];
+const nothingLearned = { packs: installed, progress: new Map(), states: new Map(), titles: new Map(), round: { items: [], due: 0, new: 0, newToday: 0 } };
 
 // A browse view of one level of one pack (browse.ts).
 function view(lessons: Record<string, unknown>[], badges: string[] = []) {
@@ -29,7 +31,9 @@ function view(lessons: Record<string, unknown>[], badges: string[] = []) {
 				id: 'n5',
 				name: 'N5',
 				badges,
-				groups: [{ packId: 'basics', packName: 'Basic grammar', lessons: lessons.map((l) => ({ also: [], samePoint: null, review: null, ...l })) }]
+				learned: 1,
+				total: 2,
+				groups: [{ packId: 'basics', packName: 'Basic grammar', lessons: lessons.map((l) => ({ also: [], samePoint: null, review: null, stage: 'none', progress: null, ...l })) }]
 			}
 		],
 		credits: [{ packId: 'basics', packName: 'Basic grammar', license: 'CC BY-SA 4.0', attribution: 'Someone', version: '1' }]
@@ -51,24 +55,29 @@ afterEach(() => {
 	ctx.session.workspaces.set({ list: [], current: null });
 });
 
-describe('grammar browse in the lighter look (#106)', () => {
-	it('levels are Sections with Chips, points are rows, and there is no primary action', async () => {
+describe('the grammar list (#360, Grammar board)', () => {
+	it('levels are section headings with the learned count, points are rows with a stage mark, and there is no primary action', async () => {
+		vi.mocked(browseView).mockReturnValue(
+			view([{ id: 'l1', title: 'は: the topic', summary: 'Topic marker', stage: 'young' }], ['HSK 2']) as never
+		);
 		render(GrammarBrowse, { context: ctx.context });
-		expect(await screen.findByRole('heading', { name: /^N5/ })).toBeTruthy();
-		expect(screen.getByText('Basic grammar: CC BY-SA 4.0 · Someone')).toBeTruthy();
+		expect(await screen.findByRole('heading', { name: 'N5' })).toBeTruthy();
+		expect(screen.getByText(/1 of 2 learned/)).toBeTruthy();
 		expect(screen.getByText('HSK 2')).toBeTruthy();
-		expect(screen.getByRole('link', { name: /The は particle/ })).toBeTruthy();
-		expect(screen.getByText('8/10')).toBeTruthy();
+		const row = screen.getByRole('link', { name: /the topic/ });
+		expect(row.getAttribute('href')).toBe('/grammar/basics/l1');
+		expect(row.querySelector('[data-stage="young"]')).toBeTruthy();
+		expect(screen.getByText('Basic grammar: CC BY-SA 4.0 · Someone')).toBeTruthy();
 		expect(primaryActions(document.body)).toHaveLength(0);
 	});
 
-	it('shows no review section before a point is learned (#181)', async () => {
+	it('offers no review before a point is learned', async () => {
 		render(GrammarBrowse, { context: ctx.context });
-		await screen.findByRole('heading', { name: /^N5/ });
-		expect(screen.queryByRole('heading', { name: 'Grammar review' })).toBeNull();
+		await screen.findByRole('heading', { name: 'N5' });
+		expect(screen.queryByRole('link', { name: /^Review/ })).toBeNull();
 	});
 
-	it('shows how many points are due with Review now as the one primary (#181)', async () => {
+	it('puts Review with the count of points to review in the head (#181)', async () => {
 		vi.mocked(loadReview).mockResolvedValue({
 			...nothingLearned,
 			states: new Map([['basics:l1', learnedPoint('2026-11-23T08:00:00Z')]]),
@@ -76,34 +85,28 @@ describe('grammar browse in the lighter look (#106)', () => {
 			round: { items: [{ point: 'basics:l1', why: 'due' }], due: 1, new: 2, newToday: 0 }
 		} as never);
 		render(GrammarBrowse, { context: ctx.context });
-		expect(await screen.findByRole('heading', { name: 'Grammar review' })).toBeTruthy();
-		expect(screen.getByText('3 grammar points to review')).toBeTruthy();
-		const start = screen.getByRole('link', { name: 'Review now' });
-		expect(start.getAttribute('href')).toBe('/grammar/review');
-		expect(primaryActions(document.body)).toEqual([start]);
+		const review = await screen.findByRole('link', { name: 'Review 3' });
+		expect(review.getAttribute('href')).toBe('/grammar/review');
+		expect(review.closest('header')).toBeTruthy();
 	});
 
-	it('says when the next review is when nothing is due, and shows each lesson row its status (#181)', async () => {
-		vi.mocked(loadReview).mockResolvedValue({
-			...nothingLearned,
-			states: new Map([['basics:l1', learnedPoint('2099-01-05T08:00:00Z')]]),
-			titles: new Map([['basics:l1', 'The は particle']])
-		} as never);
+	it('marks a due point in its row', async () => {
 		vi.mocked(browseView).mockReturnValue(
-			view([
-				{
-					id: 'l1',
-					title: 'The は particle',
-					summary: 'Topic marker',
-					progress: { best: 8, total: 10 },
-					review: { due: true, dueAt: '2026-11-23T08:00:00Z', lastReviewed: '2026-11-22T08:00:00Z', learnedAt: '2026-11-20T08:00:00Z' }
-				}
-			]) as never
+			view([{ id: 'l1', title: 'The は particle', summary: 'Topic marker', stage: 'young', review: { due: true, dueAt: '2026-11-23T08:00:00Z', lastReviewed: null, learnedAt: '2026-11-20T08:00:00Z' } }]) as never
 		);
 		render(GrammarBrowse, { context: ctx.context });
-		expect(await screen.findByText(/^Next review: /)).toBeTruthy();
-		expect(screen.queryByRole('link', { name: 'Review now' })).toBeNull();
-		expect(screen.getByText(/Due for review · last reviewed/)).toBeTruthy();
+		expect(await screen.findByRole('link', { name: /The は particle.*due/ })).toBeTruthy();
+	});
+
+	it('passes the search to the list and says when nothing matches', async () => {
+		render(GrammarBrowse, { context: ctx.context });
+		await screen.findByRole('heading', { name: 'N5' });
+		vi.mocked(browseView).mockReturnValue({ levels: [], credits: [] } as never);
+		const box = screen.getByRole('searchbox', { name: 'Search grammar' }) as HTMLInputElement;
+		box.value = 'zzz';
+		box.dispatchEvent(new Event('input', { bubbles: true }));
+		await vi.waitFor(() => expect(vi.mocked(browseView).mock.lastCall?.[6]).toBe('zzz'));
+		expect(await screen.findByText('No grammar point matches.')).toBeTruthy();
 	});
 });
 
@@ -114,33 +117,18 @@ describe('two packs as one list per level (OpenJLPT plan, Task B)', () => {
 				id: 'n5',
 				name: 'Level N5 · First sentences',
 				badges: [],
+				learned: 0,
+				total: 2,
 				groups: [
-					{
-						packId: 'ja-grammar',
-						packName: 'Own lessons',
-						lessons: [
-							{
-								id: 'n5-mashou',
-								title: 'ましょう',
-								summary: 'inviting',
-								progress: null,
-								review: null,
-								samePoint: null,
-								also: [
-									{ id: 'mashou', packId: 'more', packName: 'More points', title: '〜ましょう', progress: null },
-									{ id: 'masen-ka', packId: 'more', packName: 'More points', title: '〜ませんか', progress: { best: 2, total: 3 } }
-								]
-							}
-						]
-					},
+					{ packId: 'ja-grammar', packName: 'Own lessons', lessons: [{ id: 'n5-mashou', title: 'ましょう', summary: 'inviting', stage: 'none', progress: null, review: null, samePoint: null, also: [] }] },
 					{
 						packId: 'more',
 						packName: 'More points',
-						lessons: [{ id: 'deshou', title: '〜でしょう', summary: 'probably', progress: null, review: null, also: [], samePoint: { title: 'でしょう', level: 'Level N4 · Everyday' } }]
+						lessons: [{ id: 'deshou', title: '〜でしょう', summary: 'probably', stage: 'none', progress: null, review: null, also: [], samePoint: { title: 'でしょう', level: 'Level N4 · Everyday' } }]
 					}
 				]
 			},
-			{ id: 'n4', name: 'Level N4 · Everyday', badges: [], groups: [{ packId: 'more', packName: 'More points', lessons: [{ id: 'x', title: '〜x', summary: '', progress: null, review: null, also: [], samePoint: null }] }] }
+			{ id: 'n4', name: 'Level N4 · Everyday', badges: [], learned: 0, total: 1, groups: [{ packId: 'more', packName: 'More points', lessons: [{ id: 'x', title: '〜x', summary: '', stage: 'none', progress: null, review: null, also: [], samePoint: null }] }] }
 		],
 		credits: [
 			{ packId: 'ja-grammar', packName: 'Own lessons', license: 'CC-BY-4.0', attribution: 'qinqin', version: '1' },
@@ -148,20 +136,11 @@ describe('two packs as one list per level (OpenJLPT plan, Task B)', () => {
 		]
 	};
 
-	it('names the packs of a mixed level, links the shared points in the row and jumps to each level', async () => {
+	it('names the packs of a mixed level and says which point is the same as another', async () => {
 		vi.mocked(browseView).mockReturnValue(two as never);
 		render(GrammarBrowse, { context: ctx.context });
 		expect(await screen.findByRole('heading', { name: 'Own lessons' })).toBeTruthy();
-		expect(screen.getByRole('heading', { name: 'More points' })).toBeTruthy();
-		expect(screen.getByText('Also in More points:')).toBeTruthy();
-		expect(screen.getByRole('link', { name: '〜ましょう' }).getAttribute('href')).toBe('/grammar/more/mashou');
-		expect(screen.getByRole('link', { name: /Practised:.*〜ませんか/ })).toBeTruthy();
 		expect(screen.getByText('Same point as でしょう (Level N4 · Everyday)')).toBeTruthy();
-		const jump = screen.getByRole('navigation', { name: 'Levels' });
-		expect([...jump.querySelectorAll('a')].map((a) => [a.textContent, a.getAttribute('href')])).toEqual([
-			['Level N5', '#grammar-level-n5'],
-			['Level N4', '#grammar-level-n4']
-		]);
 		expect(document.getElementById('grammar-level-n4')).toBeTruthy();
 		// A level with one pack names none.
 		expect(screen.getAllByRole('heading', { name: 'More points' })).toHaveLength(1);
@@ -191,7 +170,7 @@ describe('the topic filter (#373)', () => {
 
 	it('shows no filter when no lesson has a topic', async () => {
 		render(GrammarBrowse, { context: ctx.context });
-		await screen.findByRole('heading', { name: /^N5/ });
+		await screen.findByRole('heading', { name: 'N5' });
 		expect(screen.queryByRole('combobox', { name: 'Topic' })).toBeNull();
 	});
 });

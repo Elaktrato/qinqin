@@ -114,6 +114,22 @@
     "study.modal.summaryLevel",
     "study.summary.start",
     "study.summary.startAll",
-    "study.modal.title"
+    "study.modal.title",
+    "grammar.bestScore",
+    "grammar.browse.alsoIn",
+    "grammar.browse.done",
+    "grammar.browse.levels",
+    "grammar.lesson.all",
+    "grammar.review.dueCount",
+    "grammar.review.rowDue",
+    "grammar.review.rowLast",
+    "grammar.review.rowLearned",
+    "grammar.review.rowNext",
+    "grammar.review.start",
+    "grammar.watchOut.intro",
+    "scripts.mastery.known",
+    "scripts.mastery.learning",
+    "scripts.mastery.unseen",
+    "scripts.practice.title"
   ]
 }
