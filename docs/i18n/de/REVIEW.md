@@ -1,5 +1,29 @@
 # Review record: German interface catalogue (de, #144)
 
+## Community and You, the inbox (2026-12-05, #364, #365)
+
+The 117 new keys of the profile pages and the privacy table (`profile.*`), the Community place's tabs
+(`nav.community.*`), the friends tab (`friends.requests.{wants,notNow,waiting}`, `friends.sharing.{note,change}`,
+`friends.goal.title`), `groups.start`, the inbox (`inbox.*`), the People switches (`settings.reminders.people.*`) and
+the inbox push (`settings.reminders.notify.inbox.*`). Two native-German teacher agents (R1, R2, `claude -p --effort
+high`, no tools) read them with the glossary. **Agent reviews only; no person has reviewed these strings.** Applied
+(both agreed unless named):
+
+- Glossary terms: no masculine singular „Freund“ (`profile.action.add` „Freundschaftsanfrage senden“,
+  `profile.preview.friend` „Eine befreundete Person“); „als hilfreich markieren“, never „hochstimmen“
+  (`inbox.item.upvote`); day streak „Tage in Folge“ (`profile.stat.streak`); notification „Mitteilung“
+  (`notify.inbox.body`, `people.hint`); the fallback error „Das ist fehlgeschlagen. Versuch es noch einmal.“
+  (`profile.error.action`); „Speichern fehlgeschlagen. …“ (`privacy.error`); „Person“ not „Leute“
+  (`audience.everyoneSub`); the address is „E-Mail-Adresse“ (`privacy.exact`, `groupRequestsOff`).
+- `inbox.item.cheer` past tense; `studyTogether` „… lernen wollt“; `requests.waiting` „Antwort steht noch aus“;
+  `sharing.note` one sentence with a dash; `profile.more` „Weitere Aktionen für {name}“; `notFound.text`,
+  `edit.nameHint`, `edit.usernameFixed`, `privacy.intro` (gender-neutral), `privacy.exactSub`, `part.about` (the field
+  name in quotes), `privacy.sheet` „Sichtbarkeit: {part}“, `people.journal` „Korrekturen im Tagebuch“.
+- One reviewer, applied: `challengeHalfway` „Halbzeit bei …“ (R2); `edit.colourAuto` „Nach meinem Namen“ (R1);
+  `people.legend` „Von anderen“ (R2; R1 „Andere Lernende“).
+- Not as proposed: `profile.preview.title` both proposed „So sieht es {who}“; with the capitalised labels this reads
+  „So sieht es Eine befreundete Person“, so it is „Vorschau: {who}“ (builder). The rest OK from both.
+
 ## Course lessons, decks and cards, grammar, scripts (2026-12-05, #360)
 
 The 82 new or changed keys of the course stream and a lesson's start (`courses.stream.*`, `courses.start.*`,

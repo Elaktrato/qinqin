@@ -13,5 +13,43 @@
    "id": "flashcards",
    "enabled": true
   }
+ ],
+ "profile": {
+  "name": "Alice",
+  "about": "Reading slowly.",
+  "tint": 2,
+  "languages": [
+   "zh"
+  ],
+  "privacy": {
+   "about": "everyone",
+   "streak": "friends",
+   "goal": "me",
+   "week": "groups",
+   "course": "me",
+   "groupRequests": false
+  }
+ },
+ "notifications": [
+  {
+   "kind": "cheer",
+   "at": "2026-12-05T09:00:00Z",
+   "read": false,
+   "actor": "bob",
+   "subject": "",
+   "detail": "",
+   "phase": "keepGoing",
+   "count": 1
+  },
+  {
+   "kind": "challenge",
+   "at": "2026-12-04T00:00:00Z",
+   "read": true,
+   "actor": null,
+   "subject": "Reach your unit",
+   "detail": "Book club",
+   "phase": "halfway",
+   "count": 1
+  }
  ]
 }

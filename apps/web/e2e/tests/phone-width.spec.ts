@@ -107,6 +107,15 @@ test('every main page fits a 360 px phone', async ({ page, learner }) => {
 		'/community',
 		'/groups',
 		'/friends',
+		// The Community place's tabs and profiles (#364).
+		'/community?tab=shared',
+		'/community/add-friend',
+		'/profile',
+		'/profile/edit',
+		'/profile/privacy',
+		'/profile/preview?as=friend',
+		// The inbox (#365).
+		'/notifications',
 		'/challenges',
 		'/shared-journal',
 		'/announcements',

@@ -117,6 +117,15 @@ describe('NotificationSettings', () => {
 		await waitFor(() => expect(save).toHaveBeenCalledWith({ kinds: { goal: false } }));
 	});
 
+	it('the People switches (#365) say what is pushed; the bell gets everything', async () => {
+		const { save } = setup();
+		await ready();
+		expect(screen.getByText(/also show in the bell inside the app/)).toBeTruthy();
+		await fireEvent.click(screen.getByRole('switch', { name: 'Cheers' }));
+		await waitFor(() => expect(save).toHaveBeenCalledWith({ people: { cheers: false } }));
+		expect(screen.getByRole('switch', { name: 'Friend requests' }).getAttribute('aria-checked')).toBe('true');
+	});
+
 	it('edits, adds and removes times (one to three), saving the cleaned list', async () => {
 		const { save } = setup({ settings: { ...defaultReminderSettings(), times: ['18:00'] } });
 		await ready();

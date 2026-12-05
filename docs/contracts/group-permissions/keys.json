@@ -71,6 +71,7 @@
     "POST /api/friends/nudges/{id}/seen",
     "PUT /api/friends/{userId}/goal",
     "DELETE /api/friends/{userId}/goal",
+    "GET /api/people/{id}",
     "GET /api/challenges",
     "POST /api/groups/{id}/challenges",
     "GET /api/challenges/{id}",

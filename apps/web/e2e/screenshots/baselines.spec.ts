@@ -68,6 +68,7 @@ const SCREENS: Screen[] = [
 	{ name: 'entry', path: async (l) => `/entry/${await l.entryId('ja', '学校')}` },
 	{ name: 'journal', path: async () => '/journal' },
 	{ name: 'progress', path: async () => '/stats' },
+	{ name: 'community', path: async () => '/community' },
 	{ name: 'settings', path: async () => '/settings?tab=appearance' }
 ];
 

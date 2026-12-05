@@ -1,0 +1,427 @@
+{
+ "version": 1,
+ "rule": "notifications/items",
+ "note": "The notification items of the inbox (#365, README.md): the kinds, the members each kind fills, which switch of the reminders row's people tells about a kind outside the app (push), and the answers of the routes. Decoded strictly by Go (server/internal/notify/contract_test.go) and by the web (apps/web/src/lib/api/notifications.test.ts, lib/notifications/view.test.ts).",
+ "limits": {
+  "keepDays": 90,
+  "keepItems": 200,
+  "pageSize": 50
+ },
+ "kinds": [
+  {
+   "kind": "friendRequest",
+   "push": "friendRequests",
+   "members": [
+    "actor",
+    "request"
+   ],
+   "opens": "/people/{actor}"
+  },
+  {
+   "kind": "cheer",
+   "push": "cheers",
+   "members": [
+    "actor",
+    "phase"
+   ],
+   "phases": [
+    "keepGoing",
+    "studyTogether"
+   ],
+   "opens": "/people/{actor}"
+  },
+  {
+   "kind": "upvote",
+   "push": "social",
+   "members": [
+    "subject",
+    "ref",
+    "count"
+   ],
+   "opens": "/entry/{ref}"
+  },
+  {
+   "kind": "deckComment",
+   "push": "social",
+   "members": [
+    "actor",
+    "subject",
+    "ref",
+    "count"
+   ],
+   "opens": "/flashcards/shared/{ref}"
+  },
+  {
+   "kind": "deckReply",
+   "push": "social",
+   "members": [
+    "actor",
+    "subject",
+    "ref"
+   ],
+   "opens": "/flashcards/shared/{ref}"
+  },
+  {
+   "kind": "journalComment",
+   "push": null,
+   "members": [
+    "actor",
+    "ref",
+    "count"
+   ],
+   "opens": "/shared-journal/{ref}"
+  },
+  {
+   "kind": "journalCorrection",
+   "push": null,
+   "members": [
+    "actor",
+    "ref",
+    "count"
+   ],
+   "opens": "/shared-journal/{ref}"
+  },
+  {
+   "kind": "challenge",
+   "push": null,
+   "members": [
+    "subject",
+    "detail",
+    "ref",
+    "phase"
+   ],
+   "phases": [
+    "start",
+    "halfway",
+    "lastDay"
+   ],
+   "opens": "/challenges/{ref}"
+  },
+  {
+   "kind": "announcement",
+   "push": null,
+   "members": [
+    "subject",
+    "ref"
+   ],
+   "opens": "/announcements"
+  },
+  {
+   "kind": "correctionAccepted",
+   "push": null,
+   "members": [
+    "subject",
+    "detail",
+    "ref"
+   ],
+   "opens": "/corrections"
+  }
+ ],
+ "pushSwitches": [
+  "friendRequests",
+  "cheers",
+  "social",
+  "journal"
+ ],
+ "list": {
+  "route": "GET /api/notifications",
+  "answer": {
+   "unread": 4,
+   "items": [
+    {
+     "id": 41,
+     "kind": "friendRequest",
+     "at": "2026-12-05T09:50:00Z",
+     "read": false,
+     "actor": {
+      "userId": 12,
+      "username": "lena"
+     },
+     "subject": "",
+     "detail": "",
+     "ref": 0,
+     "count": 1,
+     "phase": "",
+     "request": {
+      "id": 31
+     }
+    },
+    {
+     "id": 40,
+     "kind": "cheer",
+     "at": "2026-12-05T09:00:00Z",
+     "read": false,
+     "actor": {
+      "userId": 7,
+      "username": "mei"
+     },
+     "subject": "",
+     "detail": "",
+     "ref": 0,
+     "count": 1,
+     "phase": "keepGoing",
+     "request": null
+    },
+    {
+     "id": 39,
+     "kind": "upvote",
+     "at": "2026-12-05T07:00:00Z",
+     "read": false,
+     "actor": null,
+     "subject": "故乡",
+     "detail": "",
+     "ref": 5120,
+     "count": 4,
+     "phase": "",
+     "request": null
+    },
+    {
+     "id": 38,
+     "kind": "announcement",
+     "at": "2026-12-05T05:00:00Z",
+     "read": false,
+     "actor": null,
+     "subject": "The server updates on Sunday at 22:00",
+     "detail": "",
+     "ref": 3,
+     "count": 1,
+     "phase": "",
+     "request": null
+    },
+    {
+     "id": 30,
+     "kind": "deckReply",
+     "at": "2026-12-04T18:00:00Z",
+     "read": true,
+     "actor": {
+      "userId": 9,
+      "username": "ana"
+     },
+     "subject": "Market words",
+     "detail": "",
+     "ref": 17,
+     "count": 1,
+     "phase": "",
+     "request": null
+    },
+    {
+     "id": 29,
+     "kind": "correctionAccepted",
+     "at": "2026-12-03T12:00:00Z",
+     "read": true,
+     "actor": null,
+     "subject": "斤",
+     "detail": "",
+     "ref": 8,
+     "count": 1,
+     "phase": "",
+     "request": null
+    },
+    {
+     "id": 28,
+     "kind": "challenge",
+     "at": "2026-12-03T00:00:00Z",
+     "read": true,
+     "actor": null,
+     "subject": "Reach your unit",
+     "detail": "Book club",
+     "ref": 6,
+     "count": 1,
+     "phase": "halfway",
+     "request": null
+    },
+    {
+     "id": 27,
+     "kind": "journalCorrection",
+     "at": "2026-12-02T20:00:00Z",
+     "read": true,
+     "actor": {
+      "userId": 7,
+      "username": "mei"
+     },
+     "subject": "",
+     "detail": "",
+     "ref": 14,
+     "count": 2,
+     "phase": "",
+     "request": null
+    },
+    {
+     "id": 26,
+     "kind": "deckComment",
+     "at": "2026-12-02T10:00:00Z",
+     "read": true,
+     "actor": {
+      "userId": 9,
+      "username": "ana"
+     },
+     "subject": "Taipei trip",
+     "detail": "",
+     "ref": 21,
+     "count": 3,
+     "phase": "",
+     "request": null
+    },
+    {
+     "id": 25,
+     "kind": "journalComment",
+     "at": "2026-12-01T10:00:00Z",
+     "read": true,
+     "actor": {
+      "userId": 7,
+      "username": "mei"
+     },
+     "subject": "",
+     "detail": "",
+     "ref": 14,
+     "count": 1,
+     "phase": "",
+     "request": null
+    }
+   ]
+  }
+ },
+ "unread": {
+  "route": "GET /api/notifications/unread",
+  "answer": {
+   "unread": 4
+  }
+ },
+ "read": {
+  "route": "POST /api/notifications/read",
+  "puts": [
+   {
+    "ids": [
+     41,
+     40
+    ]
+   },
+   {
+    "all": true
+   }
+  ],
+  "status": 204
+ },
+ "challengePhase": {
+  "note": "The phase of a running challenge on the viewer's learner day today: start on its first day, lastDay on its last, halfway from the day at or after the middle (start + floor(days / 2), days counted inclusively) up to the day before the last; none before the start or after the end. A one-day challenge is lastDay. A sweep adds only the current phase's item.",
+  "cases": [
+   {
+    "name": "first day",
+    "start": "2026-12-01",
+    "end": "2026-12-10",
+    "today": "2026-12-01",
+    "phase": "start"
+   },
+   {
+    "name": "before the middle",
+    "start": "2026-12-01",
+    "end": "2026-12-10",
+    "today": "2026-12-04",
+    "phase": "start"
+   },
+   {
+    "name": "the middle of ten days",
+    "start": "2026-12-01",
+    "end": "2026-12-10",
+    "today": "2026-12-06",
+    "phase": "halfway"
+   },
+   {
+    "name": "after the middle",
+    "start": "2026-12-01",
+    "end": "2026-12-10",
+    "today": "2026-12-09",
+    "phase": "halfway"
+   },
+   {
+    "name": "last day",
+    "start": "2026-12-01",
+    "end": "2026-12-10",
+    "today": "2026-12-10",
+    "phase": "lastDay"
+   },
+   {
+    "name": "after the end",
+    "start": "2026-12-01",
+    "end": "2026-12-10",
+    "today": "2026-12-11",
+    "phase": ""
+   },
+   {
+    "name": "before the start",
+    "start": "2026-12-01",
+    "end": "2026-12-10",
+    "today": "2026-11-30",
+    "phase": ""
+   },
+   {
+    "name": "one day",
+    "start": "2026-12-01",
+    "end": "2026-12-01",
+    "today": "2026-12-01",
+    "phase": "lastDay"
+   },
+   {
+    "name": "two days: start, then last",
+    "start": "2026-12-01",
+    "end": "2026-12-02",
+    "today": "2026-12-01",
+    "phase": "start"
+   },
+   {
+    "name": "three days: the middle day",
+    "start": "2026-12-01",
+    "end": "2026-12-03",
+    "today": "2026-12-02",
+    "phase": "halfway"
+   }
+  ]
+ },
+ "quiet": {
+  "note": "Whether a push waits: a kind whose switch is on, with reminders enabled and the push channel on, is pushed at once outside the quiet hours (minute of the person's local day; start inclusive, end exclusive, wrapping midnight) and held until they end inside them; the inbox gets the item either way.",
+  "cases": [
+   {
+    "name": "outside",
+    "quiet": {
+     "start": "22:00",
+     "end": "08:00"
+    },
+    "local": "19:30",
+    "held": false
+   },
+   {
+    "name": "inside, before midnight",
+    "quiet": {
+     "start": "22:00",
+     "end": "08:00"
+    },
+    "local": "23:10",
+    "held": true
+   },
+   {
+    "name": "inside, after midnight",
+    "quiet": {
+     "start": "22:00",
+     "end": "08:00"
+    },
+    "local": "07:59",
+    "held": true
+   },
+   {
+    "name": "the end is outside",
+    "quiet": {
+     "start": "22:00",
+     "end": "08:00"
+    },
+    "local": "08:00",
+    "held": false
+   },
+   {
+    "name": "no quiet hours",
+    "quiet": null,
+    "local": "03:00",
+    "held": false
+   }
+  ]
+ }
+}

@@ -32,6 +32,15 @@ describe('PageHead', () => {
 		expect(container.querySelector('.bar')?.textContent).toContain('Unit 4 · lesson 6');
 		expect(screen.getAllByRole('heading').map((h) => h.textContent)).toEqual(['At the market']);
 	});
+
+	it('big with a lead: the face before the title and its sub line (#364, Profile board)', () => {
+		const lead = createRawSnippet(() => ({ render: () => '<span class="face-mark">M</span>' }));
+		const { container } = render(PageHead, { title: 'Mei', big: true, sub: '@mei', lead });
+		const who = container.querySelector('.who')!;
+		expect(who.firstElementChild?.classList.contains('face-mark')).toBe(true);
+		expect(who.querySelector('h1')?.textContent).toBe('Mei');
+		expect(who.querySelector('.sub')?.textContent).toBe('@mei');
+	});
 });
 
 describe('ActionBar', () => {

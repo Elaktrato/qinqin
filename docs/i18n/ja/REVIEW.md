@@ -1,5 +1,25 @@
 # Review record: Japanese interface catalogue (ja, #145)
 
+## Community and You, the inbox (2026-12-05, #364, #365)
+
+The same 117 new keys (`profile.*`, `nav.community.*`, the new `friends.*` keys, `groups.start`, `inbox.*`,
+`settings.reminders.people.*`, `settings.reminders.notify.inbox.*`), read by two native-Japanese teacher agents (R1,
+R2, `claude -p --effort high`, no tools) with the glossary. **Agent reviews only; no person has reviewed these
+strings.** Applied (both agreed unless named):
+
+- Glossary terms: フレンド and フレンドリクエスト, never 友達 or 申請 (`nav.community.friends`, `profile.action.*`,
+  `profile.audience.*`, `profile.preview.*`, `profile.privacy.groupRequests*`, `inbox.item.friendRequest`,
+  `inbox.empty.text`, `friends.requests.wants`, `friends.sharing.note`, `people.friendRequests`); end a friendship
+  フレンド解除; Not now あとで; streak 連続記録; グループ管理者, never a bare 管理者; the fallback error
+  操作に失敗しました。…; the row separator ／ (`friendsSince`, `joined`, which is 登録, not 参加); `{count}/{max}`.
+- `inbox.group.week` この1週間 (six days, not the calendar week); `inbox.item.cheer` 応援が届きました; challenge lines
+  今日から始まります, 折り返し地点を迎えました; peer corrections are 訂正 (添削 is the AI's review:
+  `journalCorrection`, `people.journal`); `deckComment` and `journalComment`: both proposed an `=1` case so one comment does not read さんたち; the catalogue
+  rules allow no exact matches, so the builder wrote 「…に新しいコメントが#件あります（最新：{name}さん）」 instead; buttons in stem form (応援); headwords in 「」 (`upvote` R1, `correctionAccepted` R1); colour names
+  水色, すみれ色, 翡翠色, 蓮色 (R1; R2 水色 only); `note.self` R1; `requests.waiting` 承認待ち (R2); `notify.inbox.title`
+  新しい通知 (R1; R2 新着があります: not お知らせ, which is an announcement).
+- The rest OK from both.
+
 ## Course lessons, decks and cards, grammar, scripts (2026-12-05, #360)
 
 The 82 new or changed keys of the course stream and a lesson's start (`courses.stream.*`, `courses.start.*`,

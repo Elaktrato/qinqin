@@ -27,6 +27,8 @@ export const PUSH_TEXT_KEYS = [
 	'settings.reminders.notify.test.body',
 	'settings.reminders.notify.journal.title',
 	'settings.reminders.notify.journal.body',
+	'settings.reminders.notify.inbox.title',
+	'settings.reminders.notify.inbox.body',
 	'settings.reminders.notify.generic.title',
 	'settings.reminders.notify.generic.body'
 ] as const satisfies readonly MessageKey[];
@@ -52,6 +54,8 @@ export const ENGLISH_FALLBACK: Readonly<Record<PushTextKey, string>> = {
 	'settings.reminders.notify.test.body': 'Reminders work on this device.',
 	'settings.reminders.notify.journal.title': 'Shared journal',
 	'settings.reminders.notify.journal.body': 'There is something new on a shared journal entry.',
+	'settings.reminders.notify.inbox.title': 'Something new',
+	'settings.reminders.notify.inbox.body': '{count, plural, one {# new notification in qinqin.} other {# new notifications in qinqin.}}',
 	'settings.reminders.notify.generic.title': 'qinqin',
 	'settings.reminders.notify.generic.body': 'Open qinqin to see what is waiting.'
 };

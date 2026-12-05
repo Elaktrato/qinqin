@@ -130,11 +130,11 @@ describe('PhoneBar in bottom-bar mode (#188, #356)', () => {
 		expect(logo.getAttribute('aria-current')).toBe('page');
 	});
 
-	it('the bell links to the announcements; while one is new it carries the dot and says so', () => {
-		Object.defineProperty(ctx.session.announcements, 'banner', { get: () => [{ id: 1 }, { id: 2 }] });
+	it('the bell links to the inbox (#365); while something is unread it carries the dot and says so', () => {
+		ctx.session.inbox.set(2);
 		render(PhoneHarness, { props: { sections, current: null, mode: 'bar' }, context: ctx.context });
 		const bell = screen.getByRole('link', { name: 'Notifications, 2 new' });
-		expect(bell.getAttribute('href')).toBe('/announcements');
+		expect(bell.getAttribute('href')).toBe('/notifications');
 		expect(bell.querySelector('.dot')?.getAttribute('aria-hidden')).toBe('true');
 	});
 

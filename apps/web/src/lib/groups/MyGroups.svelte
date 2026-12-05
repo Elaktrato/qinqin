@@ -1,14 +1,20 @@
 <script lang="ts">
-	// The caller's groups (#313): requests to join (accept or decline), the groups they are in, and joining with
-	// an invite link or code. A link `/groups#join=<token>` opens the join step with the code filled in; the
-	// fragment never reaches a server and is dropped from the address once read.
+	// The caller's groups (#313), the Groups tab of the Community place (#364, CommunityGroups board): requests to join
+	// (accept or decline), the groups they are in as rows (members, the group admin tag), joining with an invite
+	// link or code, and Start a group for a server administrator (only they create groups: it opens Admin → Groups).
+	// A link `/groups#join=<token>` opens the join step with the code filled in; the fragment never reaches a server
+	// and is dropped from the address once read.
 	import { onMount } from 'svelte';
 	import { errorText } from '#lib/api/apiErrors.ts';
 	import { acceptGroup, checkJoin, joinGroup, leaveGroup, myGroups, type GroupView } from '#lib/api/groups.ts';
+	import { useApp } from '#lib/context/context.ts';
 	import { t } from '#lib/i18n/index.ts';
-	import { Button, Chip, Field, Section } from '#lib/ui/index.ts';
+	import { adminSectionHref } from '#lib/settings/tabs.ts';
+	import { Button, Field, Row, Section } from '#lib/ui/index.ts';
 	import { adminNames, joinToken, roleLabel } from './rules';
 
+	const app = useApp();
+	const admin = $derived(app.auth.user?.admin === true);
 	let groups = $state<GroupView[]>([]);
 	let loaded = $state(false);
 	let error = $state('');
@@ -97,7 +103,6 @@
 </script>
 
 <div class="groups">
-	<h1>{t('groups.title')}</h1>
 	{#if error}<p class="error" role="alert">{error}</p>{/if}
 	<p class="notice" role="status">{notice}</p>
 
@@ -128,23 +133,19 @@
 	{/if}
 
 	<Section title={t('groups.mine.title')}>
-		{#if mine.length > 0}
-			<ul class="list">
-				{#each mine as g (g.id)}
-					<li>
-						<div class="what">
-							<a class="name" href="/groups/{g.id}">{g.name}</a>
-							<span class="muted">{t('groups.memberCount', { count: g.memberCount })}</span>
-						</div>
-						<div class="tags">
-							{#if g.role === 'groupAdmin'}<Chip>{roleLabel(g.role)}</Chip>{/if}
-							{#if g.locked}<Chip>{t('groups.locked')}</Chip>{/if}
-						</div>
-					</li>
-				{/each}
-			</ul>
-		{:else if loaded}
-			<p class="muted">{t('groups.mine.none')}</p>
+		{#each mine as g (g.id)}
+			<Row
+				label={g.name}
+				sub={[t('groups.memberCount', { count: g.memberCount }), g.role === 'groupAdmin' ? roleLabel(g.role) : '', g.locked ? t('groups.locked') : '']
+					.filter(Boolean)
+					.join(' · ')}
+				href="/groups/{g.id}"
+			/>
+		{:else}
+			{#if loaded}<p class="muted">{t('groups.mine.none')}</p>{/if}
+		{/each}
+		{#if admin}
+			<Row label={t('groups.start')} href={adminSectionHref('groups')} />
 		{/if}
 	</Section>
 
@@ -177,11 +178,9 @@
 
 <style>
 	.groups {
+		display: grid;
+		gap: var(--space-4);
 		max-width: 40rem;
-	}
-
-	h1 {
-		margin: 0 0 var(--space-4);
 	}
 
 	.list {
@@ -211,7 +210,6 @@
 		font-weight: var(--weight-strong);
 	}
 
-	.tags,
 	.actions {
 		display: flex;
 		flex-wrap: wrap;

@@ -115,6 +115,8 @@
 		font-size: 0.9375rem;
 		font-weight: var(--weight-strong);
 		line-height: var(--line-tight);
+		/* A long name without a break (a group's, a user's) wraps instead of widening the page (#364). */
+		overflow-wrap: anywhere;
 	}
 	.link[aria-current='page'] .label {
 		color: var(--reading-accent);
@@ -129,6 +131,7 @@
 		color: var(--readable-bad);
 	}
 	.sub {
+		overflow-wrap: anywhere;
 		font-size: var(--font-size-xs);
 		line-height: var(--line-body);
 		color: var(--readable-muted);

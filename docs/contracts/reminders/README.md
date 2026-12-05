@@ -28,7 +28,8 @@ the older one, nothing else reads them as study data, and they are deleted with 
   "kinds": { "due": true, "goal": true, "streak": true },
   "times": ["18:00"],
   "quiet": { "start": "22:00", "end": "08:00" },
-  "channels": { "email": false, "push": false, "device": false } }
+  "channels": { "email": false, "push": false, "device": false },
+  "people": { "friendRequests": true, "cheers": true, "social": true, "journal": true } }
 ```
 
 Parsing (`settings.json`, `op: "parse"`): not an object, or `version` not an integer ≥ 1: the defaults; a newer version
@@ -37,7 +38,9 @@ is read leniently. `enabled`: a boolean, else `false`. `kinds.<k>` (`due`, `goal
 rest sort ascending and at most the first **3** count; none left (or not an array) is `["18:00"]`. `quiet`: absent or
 malformed is the default `{start: "22:00", end: "08:00"}`; `null` is **no quiet hours**; an object with two valid
 times that differ is active (**start inclusive, end exclusive, wrapping midnight when `end <= start`**); start equal to
-end is none. `channels.<c>` (`email`, `push`, `device`): a boolean, else `false`. A writer keeps every key it does not
+end is none. `channels.<c>` (`email`, `push`, `device`): a boolean, else `false`. `people.<p>` (`friendRequests`, `cheers`, `social`,
+`journal`; #365): a boolean, else `true` — which notification items are pushed (`notifications/README.md`); `journal`
+also allows the journal sharing push and email (#59). A writer keeps every key it does not
 know and writes `version: 1`; a newer-version row is never overwritten.
 
 `enabled` is the master switch: off, nothing is sent or scheduled whatever else is set. `channels.push` allows web push
@@ -128,7 +131,7 @@ device deletes that device's subscription (the web app remembers the id). The se
 routes (`pwa/`: `/api/` is not cached).
 
 **Payload** (encrypted with `aes128gcm`, RFC 8291; VAPID, RFC 8292; `TTL` 12 h, `Urgency: low`): JSON
-`{"v": 1, "kind": "due" | "goal" | "streak" | "test", "count": 15 | null, "route": "/study"}`; no text, no ids. Journal sharing (#59, `journal-sharing/README.md`) adds the kind `journal` (`count` null, `route` `/shared-journal`), sent when a person gets their first unseen notice and their reminders are on with the push channel; the same rule sends the mail `journal_activity` by email.
+`{"v": 1, "kind": "due" | "goal" | "streak" | "test", "count": 15 | null, "route": "/study"}`; no text, no ids. The inbox (#365, `notifications/README.md`) adds the kind `inbox` (`count` the unread items, `route` `/notifications`). Journal sharing (#59, `journal-sharing/README.md`) adds the kind `journal` (`count` null, `route` `/shared-journal`), sent when a person gets their first unseen notice and their reminders are on with the push channel; the same rule sends the mail `journal_activity` by email.
 
 ## Email unsubscribe (`unsubscribe.json`)
 

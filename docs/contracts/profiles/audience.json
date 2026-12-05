@@ -1,0 +1,30 @@
+{
+ "version": 1,
+ "rule": "profiles/audience",
+ "note": "Who sees a part of a profile (#364, README.md). audiences: the four levels in order (stored 0..3). relations: how the viewer stands to the profile's owner. visible: audience x relation -> shown. A viewer with relation none cannot open the profile at all. Go: server/internal/profiles/contract_test.go; web: apps/web/src/lib/profiles/view.test.ts.",
+ "audiences": ["me", "friends", "groups", "everyone"],
+ "relations": ["self", "friend", "group", "requester", "none"],
+ "parts": ["about", "streak", "goal", "week", "course"],
+ "defaults": {"about": "me", "streak": "me", "goal": "me", "week": "me", "course": "me", "groupRequests": true},
+ "cases": [
+  {"name": "self sees every part", "audience": "me", "relation": "self", "visible": true},
+  {"name": "only me hides from a friend", "audience": "me", "relation": "friend", "visible": false},
+  {"name": "friends shows a friend", "audience": "friends", "relation": "friend", "visible": true},
+  {"name": "friends hides from a group admin or member", "audience": "friends", "relation": "group", "visible": false},
+  {"name": "friends and groups shows a group admin or member", "audience": "groups", "relation": "group", "visible": true},
+  {"name": "friends and groups shows a friend", "audience": "groups", "relation": "friend", "visible": true},
+  {"name": "friends and groups hides from a requester", "audience": "groups", "relation": "requester", "visible": false},
+  {"name": "everyone shows a requester", "audience": "everyone", "relation": "requester", "visible": true},
+  {"name": "everyone shows a group admin or member", "audience": "everyone", "relation": "group", "visible": true},
+  {"name": "nobody without a relation, even with everyone", "audience": "everyone", "relation": "none", "visible": false},
+  {"name": "only me hides from a requester", "audience": "me", "relation": "requester", "visible": false}
+ ],
+ "stored": [
+  {"name": "today's switch off reads only me", "stored": 0, "audience": "me"},
+  {"name": "today's switch on reads friends", "stored": 1, "audience": "friends"},
+  {"name": "friends and groups", "stored": 2, "audience": "groups"},
+  {"name": "everyone", "stored": 3, "audience": "everyone"},
+  {"name": "out of range reads only me", "stored": 9, "audience": "me"},
+  {"name": "negative reads only me", "stored": -1, "audience": "me"}
+ ]
+}

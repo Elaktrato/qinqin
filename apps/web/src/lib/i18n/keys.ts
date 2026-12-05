@@ -39,7 +39,9 @@ export const KEY_AREAS = [
 	'safety',
 	'friends',
 	'journalShare',
-	'challenges'
+	'challenges',
+	'profile',
+	'inbox'
 ] as const;
 
 export type KeyArea = (typeof KEY_AREAS)[number];

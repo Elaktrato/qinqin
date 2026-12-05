@@ -25,6 +25,12 @@
      "email": false,
      "push": false,
      "device": false
+    },
+    "people": {
+     "friendRequests": true,
+     "cheers": true,
+     "social": true,
+     "journal": true
     }
    }
   },
@@ -49,6 +55,12 @@
      "email": false,
      "push": false,
      "device": false
+    },
+    "people": {
+     "friendRequests": true,
+     "cheers": true,
+     "social": true,
+     "journal": true
     }
    }
   },
@@ -75,6 +87,12 @@
      "email": false,
      "push": false,
      "device": false
+    },
+    "people": {
+     "friendRequests": true,
+     "cheers": true,
+     "social": true,
+     "journal": true
     }
    }
   },
@@ -101,6 +119,12 @@
      "email": false,
      "push": false,
      "device": false
+    },
+    "people": {
+     "friendRequests": true,
+     "cheers": true,
+     "social": true,
+     "journal": true
     }
    }
   },
@@ -147,6 +171,12 @@
      "email": true,
      "push": false,
      "device": true
+    },
+    "people": {
+     "friendRequests": true,
+     "cheers": true,
+     "social": true,
+     "journal": true
     }
    }
   },
@@ -174,6 +204,12 @@
      "email": false,
      "push": false,
      "device": false
+    },
+    "people": {
+     "friendRequests": true,
+     "cheers": true,
+     "social": true,
+     "journal": true
     }
    }
   },
@@ -204,6 +240,12 @@
      "email": false,
      "push": false,
      "device": false
+    },
+    "people": {
+     "friendRequests": true,
+     "cheers": true,
+     "social": true,
+     "journal": true
     }
    }
   },
@@ -241,6 +283,12 @@
      "email": false,
      "push": false,
      "device": false
+    },
+    "people": {
+     "friendRequests": true,
+     "cheers": true,
+     "social": true,
+     "journal": true
     }
    }
   },
@@ -276,6 +324,12 @@
      "email": false,
      "push": false,
      "device": false
+    },
+    "people": {
+     "friendRequests": true,
+     "cheers": true,
+     "social": true,
+     "journal": true
     }
    }
   },
@@ -305,6 +359,12 @@
      "email": false,
      "push": false,
      "device": false
+    },
+    "people": {
+     "friendRequests": true,
+     "cheers": true,
+     "social": true,
+     "journal": true
     }
    }
   },
@@ -332,6 +392,12 @@
      "email": false,
      "push": false,
      "device": false
+    },
+    "people": {
+     "friendRequests": true,
+     "cheers": true,
+     "social": true,
+     "journal": true
     }
    }
   },
@@ -356,6 +422,12 @@
      "email": false,
      "push": false,
      "device": false
+    },
+    "people": {
+     "friendRequests": true,
+     "cheers": true,
+     "social": true,
+     "journal": true
     }
    }
   },
@@ -382,6 +454,12 @@
      "email": false,
      "push": false,
      "device": false
+    },
+    "people": {
+     "friendRequests": true,
+     "cheers": true,
+     "social": true,
+     "journal": true
     }
    }
   },
@@ -409,6 +487,12 @@
      "email": false,
      "push": false,
      "device": false
+    },
+    "people": {
+     "friendRequests": true,
+     "cheers": true,
+     "social": true,
+     "journal": true
     }
    }
   },
@@ -439,6 +523,12 @@
      "email": false,
      "push": false,
      "device": false
+    },
+    "people": {
+     "friendRequests": true,
+     "cheers": true,
+     "social": true,
+     "journal": true
     }
    }
   },
@@ -469,6 +559,12 @@
      "email": false,
      "push": false,
      "device": false
+    },
+    "people": {
+     "friendRequests": true,
+     "cheers": true,
+     "social": true,
+     "journal": true
     }
    }
   },
@@ -500,6 +596,12 @@
      "email": false,
      "push": false,
      "device": true
+    },
+    "people": {
+     "friendRequests": true,
+     "cheers": true,
+     "social": true,
+     "journal": true
     }
    }
   },
@@ -533,6 +635,12 @@
      "email": false,
      "push": false,
      "device": false
+    },
+    "people": {
+     "friendRequests": true,
+     "cheers": true,
+     "social": true,
+     "journal": true
     }
    }
   },
@@ -560,6 +668,121 @@
      "email": false,
      "push": false,
      "device": false
+    },
+    "people": {
+     "friendRequests": true,
+     "cheers": true,
+     "social": true,
+     "journal": true
+    }
+   }
+  },
+  {
+   "name": "people switches (#365): a switch turned off, the rest default on",
+   "value": {
+    "version": 1,
+    "people": {
+     "cheers": false,
+     "social": "no"
+    }
+   },
+   "expect": {
+    "enabled": false,
+    "kinds": {
+     "due": true,
+     "goal": true,
+     "streak": true
+    },
+    "times": [
+     "18:00"
+    ],
+    "quiet": {
+     "start": "22:00",
+     "end": "08:00"
+    },
+    "channels": {
+     "email": false,
+     "push": false,
+     "device": false
+    },
+    "people": {
+     "friendRequests": true,
+     "cheers": false,
+     "social": true,
+     "journal": true
+    }
+   }
+  },
+  {
+   "name": "people not an object: all on",
+   "value": {
+    "version": 1,
+    "people": [
+     false
+    ]
+   },
+   "expect": {
+    "enabled": false,
+    "kinds": {
+     "due": true,
+     "goal": true,
+     "streak": true
+    },
+    "times": [
+     "18:00"
+    ],
+    "quiet": {
+     "start": "22:00",
+     "end": "08:00"
+    },
+    "channels": {
+     "email": false,
+     "push": false,
+     "device": false
+    },
+    "people": {
+     "friendRequests": true,
+     "cheers": true,
+     "social": true,
+     "journal": true
+    }
+   }
+  },
+  {
+   "name": "every people switch off",
+   "value": {
+    "version": 1,
+    "people": {
+     "friendRequests": false,
+     "cheers": false,
+     "social": false,
+     "journal": false
+    }
+   },
+   "expect": {
+    "enabled": false,
+    "kinds": {
+     "due": true,
+     "goal": true,
+     "streak": true
+    },
+    "times": [
+     "18:00"
+    ],
+    "quiet": {
+     "start": "22:00",
+     "end": "08:00"
+    },
+    "channels": {
+     "email": false,
+     "push": false,
+     "device": false
+    },
+    "people": {
+     "friendRequests": false,
+     "cheers": false,
+     "social": false,
+     "journal": false
     }
    }
   }

@@ -64,6 +64,7 @@ var gatedRoutes = map[string]permissions.Key{
 
 	// Friends (#236): every route; the server default is the administrator's switch.
 	"GET /api/friends":                      permissions.Social,
+	"GET /api/people/{id}":                  permissions.Social,
 	"PUT /api/friends/sharing":              permissions.Social,
 	"GET /api/friends/candidates":           permissions.Social,
 	"POST /api/friend-requests":             permissions.Social,

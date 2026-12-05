@@ -4,7 +4,10 @@ import (
 	"context"
 	"errors"
 	"net/http"
+	"strconv"
 
+	"qinqin/internal/lexicon"
+	"qinqin/internal/notify"
 	"qinqin/internal/permissions"
 	"qinqin/internal/sharednotes"
 )
@@ -243,6 +246,15 @@ func (s *server) handleVoteSharedNote(w http.ResponseWriter, r *http.Request) {
 	if err != nil {
 		sharedNoteFail(w, r, err)
 		return
+	}
+	if *in.Voted && voted && !n.Mine {
+		// The inbox (#365): the note's author sees the votes, never who cast them.
+		word := ""
+		if es, err := (lexicon.Store{DB: s.db}).GetMany(r.Context(), []int64{n.EntryID}); err == nil && len(es) == 1 {
+			word = es[0].Headword()
+		}
+		s.inboxAdd(r.Context(), n.AuthorID(), notify.Event{Kind: notify.Upvote, Ref: n.EntryID, Subject: word,
+			Key: "upvote:" + strconv.FormatInt(n.ID, 10), Count: votes})
 	}
 	writeJSON(w, http.StatusOK, map[string]any{"votes": votes, "voted": voted})
 }

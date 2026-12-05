@@ -78,14 +78,14 @@ describe('AccountMenu', () => {
 		expect(trigger.parentElement?.querySelector('[role="tooltip"]')?.textContent).toBe('Account menu');
 	});
 
-	it('lists the name (not an item), Settings, Theme · current, Sources and Sign out', async () => {
+	it('lists the name (not an item), Your profile, Settings, Theme · current, Sources and Sign out', async () => {
 		const trigger = await mount(me());
 		await fireEvent.click(trigger);
 		const menu = screen.getByRole('menu', { name: 'Account menu' });
 		const group = menu.querySelector('[role="group"]') as HTMLElement;
 		expect(group.getAttribute('aria-labelledby')).toBeTruthy();
 		expect(document.getElementById(group.getAttribute('aria-labelledby')!)?.textContent?.trim()).toBe('mei');
-		expect(names()).toEqual(['Settings', 'Theme qinqin Day', 'Sources', 'Sign out']);
+		expect(names()).toEqual(['Your profile', 'Settings', 'Theme qinqin Day', 'Sources', 'Sign out']);
 		expect(screen.getByRole('menuitem', { name: 'Settings' }).getAttribute('href')).toBe('/settings');
 		expect(screen.getByRole('menuitem', { name: 'Sources' }).getAttribute('href')).toBe('/sources');
 		// Laid out as "Theme   Day ›", named as one phrase.
@@ -95,7 +95,7 @@ describe('AccountMenu', () => {
 	it('has no Admin item even for admins: Admin is reached from Settings (#356)', async () => {
 		const trigger = await mount(me(true));
 		await fireEvent.click(trigger);
-		expect(names()).toEqual(['Settings', 'Theme qinqin Day', 'Sources', 'Sign out']);
+		expect(names()).toEqual(['Your profile', 'Settings', 'Theme qinqin Day', 'Sources', 'Sign out']);
 	});
 
 	it('Theme opens the theme level in place: Back, the painted slot as radio items, Appearance settings…', async () => {
@@ -127,7 +127,7 @@ describe('AccountMenu', () => {
 		await fireEvent.click(screen.getByRole('menuitem', { name: /^Theme/ }));
 		await fireEvent.keyDown(screen.getByRole('menu'), { key: 'Escape' });
 		await fireEvent.click(trigger);
-		expect(names()).toEqual(['Settings', 'Theme qinqin Day', 'Sources', 'Sign out']);
+		expect(names()).toEqual(['Your profile', 'Settings', 'Theme qinqin Day', 'Sources', 'Sign out']);
 	});
 
 	it('Sign out calls requestSignOut', async () => {

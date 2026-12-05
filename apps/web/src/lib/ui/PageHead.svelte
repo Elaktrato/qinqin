@@ -14,6 +14,7 @@
 	//   lang       the title's language (a deck named in the studied language)
 	//   focusable  the title takes script focus (tabindex="-1"), for a view change
 	//   actions    a snippet at the end of the bar
+	//   lead       with big, a snippet before the title and its sub line (a person's Face on a profile, #364)
 	import type { Snippet } from 'svelte';
 	import { t } from '#lib/i18n/index.ts';
 	import IconButton from './IconButton.svelte';
@@ -27,7 +28,8 @@
 		kicker,
 		lang,
 		focusable = false,
-		actions
+		actions,
+		lead
 	}: {
 		title: string;
 		back?: string;
@@ -38,6 +40,7 @@
 		lang?: string;
 		focusable?: boolean;
 		actions?: Snippet;
+		lead?: Snippet;
 	} = $props();
 </script>
 
@@ -48,9 +51,19 @@
 		{#if actions}<div class="actions">{@render actions()}</div>{/if}
 	</div>
 	{#if big}
-		<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-		<h1 class="title big-title" {lang} tabindex={focusable ? -1 : undefined}>{title}</h1>
-		{#if sub}<p class="sub">{sub}</p>{/if}
+		{#snippet heading()}
+			<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+			<h1 class="title big-title" {lang} tabindex={focusable ? -1 : undefined}>{title}</h1>
+			{#if sub}<p class="sub">{sub}</p>{/if}
+		{/snippet}
+		{#if lead}
+			<div class="who">
+				{@render lead()}
+				<div class="who-text">{@render heading()}</div>
+			</div>
+		{:else}
+			{@render heading()}
+		{/if}
 	{/if}
 </header>
 
@@ -96,6 +109,15 @@
 	}
 	.big-title {
 		font-size: var(--font-size-xl);
+	}
+	.who {
+		display: flex;
+		align-items: center;
+		gap: var(--space-3);
+	}
+	.who-text {
+		flex: 1;
+		min-width: 0;
 	}
 	.sub {
 		margin: var(--space-1) 0 0;

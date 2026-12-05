@@ -307,6 +307,22 @@
     "settings.workspaces.moveFailed",
     "settings.workspaces.moveUp",
     "settings.workspaces.moved",
-    "settings.workspaces.renameOf"
+    "settings.workspaces.renameOf",
+    "friends.error.load",
+    "friends.intro",
+    "friends.mute",
+    "friends.nudge.keepGoing",
+    "friends.nudge.sendNamed",
+    "friends.remove",
+    "friends.removeNamed",
+    "friends.sharing.course",
+    "friends.sharing.goal",
+    "friends.sharing.hint",
+    "friends.sharing.saved",
+    "friends.sharing.streak",
+    "friends.sharing.title",
+    "friends.sharing.week",
+    "friends.unmute",
+    "friends.unmuteNamed"
   ]
 }

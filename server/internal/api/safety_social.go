@@ -43,6 +43,10 @@ var socialRoutes = map[string]string{
 	"POST /api/friends/{userId}/nudges":     "the friend in the path",
 	"GET /api/friends/nudges":               "list: each nudge's sender (canReach)",
 	"PUT /api/friends/{userId}/goal":        "the friend in the path",
+	// Profiles (#364): the person in the path (canReach), then their audiences.
+	"GET /api/people/{id}": "the person in the path (canReach); only someone linked to them",
+	// The notification inbox (#365): each item's actor (CanInteract).
+	"GET /api/notifications": "list: each item's actor (blockedPeers, CanInteract)",
 	// Group challenges (#334): the participants a viewer sees.
 	"GET /api/challenges/{id}": "list: each participant (reachOf, their social permission, active in the group)",
 	// Journal sharing (#59): every one also checks the other person's shareJournal permission (journalReach).

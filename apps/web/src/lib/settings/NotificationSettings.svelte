@@ -6,7 +6,7 @@
 	// sent when nothing is due; the text says both.
 	import { onMount } from 'svelte';
 	import { t } from '#lib/i18n/index.ts';
-	import { Button, Field, Section } from '#lib/ui/index.ts';
+	import { Button, Field, Section, SwitchRow } from '#lib/ui/index.ts';
 	import { useSession } from '#lib/context/context.ts';
 	import { isShell } from '#lib/native/shell.ts';
 	import { api as defaultApi } from '#lib/api/client.ts';
@@ -16,12 +16,14 @@
 	import { devicePort, type DevicePort, type PermissionState } from '#lib/reminders/device/port.ts';
 	import {
 		MAX_TIMES,
+		PEOPLE_SWITCHES,
 		REMINDER_KINDS,
 		cleanTimes,
 		defaultReminderSettings,
 		isTime,
 		loadReminderRow,
 		saveReminderSettings,
+		type PeopleSwitch,
 		type ReminderChange,
 		type ReminderKind,
 		type ReminderSettings
@@ -62,6 +64,13 @@
 		due: 'settings.reminders.kinds.due',
 		goal: 'settings.reminders.kinds.goal',
 		streak: 'settings.reminders.kinds.streak'
+	};
+	// The notification items told by push (#365): the inbox behind the bell gets every item whatever is set here.
+	const PEOPLE_LABELS: Record<PeopleSwitch, { label: MessageKey; sub?: MessageKey }> = {
+		friendRequests: { label: 'settings.reminders.people.friendRequests' },
+		cheers: { label: 'settings.reminders.people.cheers' },
+		social: { label: 'settings.reminders.people.social' },
+		journal: { label: 'settings.reminders.people.journal' }
 	};
 	const SPARE_TIMES = ['09:00', '12:00', '20:00', '07:00', '15:00'];
 	const PUSH_FAILURE: Record<string, MessageKey> = {
@@ -146,6 +155,7 @@
 		const out: ReminderChange = { ...a, ...b };
 		if (a.kinds || b.kinds) out.kinds = { ...a.kinds, ...b.kinds };
 		if (a.channels || b.channels) out.channels = { ...a.channels, ...b.channels };
+		if (a.people || b.people) out.people = { ...a.people, ...b.people };
 		return out;
 	}
 
@@ -180,7 +190,8 @@
 			...(change.times !== undefined ? { times: cleanTimes([...change.times]) } : {}),
 			...(change.quiet !== undefined ? { quiet: change.quiet } : {}),
 			kinds: { ...settings.kinds, ...change.kinds },
-			channels: { ...settings.channels, ...change.channels }
+			channels: { ...settings.channels, ...change.channels },
+			people: { ...settings.people, ...change.people }
 		};
 		if (change.times !== undefined) timeDrafts = [...settings.times];
 		announcement = said;
@@ -331,6 +342,20 @@
 			</label>
 		{/each}
 	</fieldset>
+
+	<Section title={t('settings.reminders.people.legend')} level={3}>
+		{#each PEOPLE_SWITCHES as p (p)}
+			{@const labels = PEOPLE_LABELS[p]}
+			<SwitchRow
+				label={t(labels.label)}
+				sub={labels.sub ? t(labels.sub) : undefined}
+				checked={settings.people[p]}
+				disabled={readOnly}
+				onchange={(on) => apply({ people: { [p]: on } })}
+			/>
+		{/each}
+		<p class="hint">{t('settings.reminders.people.hint')}</p>
+	</Section>
 
 	<fieldset>
 		<legend>{t('settings.reminders.times.legend')}</legend>
