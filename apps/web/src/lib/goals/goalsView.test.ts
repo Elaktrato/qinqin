@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { goalStep, stepped, weekMet } from './goalsView';
+import { defaultTarget, goalStep, stepped, weekMet } from './goalsView';
 import type { GoalDay } from './progress';
 
 const day = (status: GoalDay['status'], extra: Partial<GoalDay> = {}): GoalDay => ({
@@ -53,5 +53,16 @@ describe('weekMet', () => {
 
 	it('is null without a goal on any day', () => {
 		expect(weekMet([day('none'), day('vacation')])).toBeNull();
+	});
+});
+
+describe('defaultTarget', () => {
+	it('starts reviews at 50, new cards at 10, minutes at 20 and any other count at 1', () => {
+		expect(defaultTarget('activity:review', 'count')).toBe(50);
+		expect(defaultTarget('flashcards:new', 'count')).toBe(10);
+		expect(defaultTarget('flashcards:studyTime', 'minutes')).toBe(20);
+		expect(defaultTarget('activity:read', 'minutes')).toBe(20);
+		expect(defaultTarget('activity:journal', 'count')).toBe(1);
+		expect(defaultTarget('', 'count')).toBe(1);
 	});
 });

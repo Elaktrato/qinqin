@@ -11,6 +11,13 @@ export function goalStep(metric: GoalMetric, unit: 'count' | 'minutes'): number 
 	return 1;
 }
 
+/** defaultTarget: where a newly chosen kind starts (the board's amounts): 50 reviews, 10 new cards, 20 minutes, else 1. */
+export function defaultTarget(metric: GoalMetric | '', unit: 'count' | 'minutes'): number {
+	if (metric === 'activity:review') return 50;
+	if (metric === 'flashcards:new') return 10;
+	return unit === 'minutes' ? 20 : 1;
+}
+
 /** stepped: the target one step up (`dir` 1) or down (-1): the next multiple of `step`, kept within 1…max. */
 export function stepped(value: number, step: number, dir: 1 | -1, max: number): number {
 	const next = dir > 0 ? Math.floor(value / step) * step + step : Math.ceil(value / step) * step - step;
