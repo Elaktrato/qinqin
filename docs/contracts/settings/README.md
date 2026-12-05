@@ -26,6 +26,10 @@ Fixtures:
   `parse` (`value` → the order read), `write` (`stored` + `order` → the row written), `apply` (the server's list +
   the order → the list shown), `move` and `moveTo` (one place up or down, or to an index → the order written) (web:
   `lib/workspace/order.test.ts`; Go: `cmd/qinqin/core_rows_test.go`).
+- `dictionary-prefs.json` — the workspace-settings keys `dictionaryOrder`, `dictionaryNames` and
+  `lookupHiddenDictionaries` (#397, below): `parseOrder`, `parseNames`, `parseLookupHidden`, `label` (the name shown),
+  `namePatch`, `rank` and `moveTo` (Settings → Dictionaries), `lookup` (the reader popup and hover lookup) and `entry`
+  (the full entry) (web: `lib/workspace/dictionaryPrefs.test.ts`; Go: the backup remap, `backup/remap.json`).
 - `romanisation.json` — the workspace-settings key `romanisation` (#284, below): `parse`, `shown` (the rule
   `isReadingShown`), `textType` (a plain reading string typed by its script), `languages` (the switches of a
   language, its profile's `romanisations`) and `patch` (web: `lib/languages/romanisation.test.ts`; Go:
@@ -51,6 +55,9 @@ collection). Keys in use:
 | --- | --- | --- | --- | --- |
 | `reader` | object | `reader/display-settings.json` (its own parse rules; not repeated here); `writingModes` per book: `reader/vertical.json` | `features/reader/displaySettings.ts` | reader display options |
 | `hiddenDictionaries` | array of dictionary ids | none hidden; only positive integers count, others are ignored, duplicates collapse; anything but an array hides nothing | `dictionaryVisibility.ts` | the dictionary visibility switches |
+| `dictionaryOrder` | array of dictionary ids | the server's order; only positive integers count, each once; dictionaries it does not name follow in the server's order; see `dictionary-prefs.json` | `workspace/dictionaryPrefs.ts` | Settings → Dictionaries and packs (drag, move up/down) and a dictionary's page (position), the whole list |
+| `dictionaryNames` | object: dictionary id (decimal string) → name | none: the pack's name; a key that is not a canonical positive id, or a name that is not a string, blank or over 80 characters, is ignored; trimmed; see `dictionary-prefs.json` | `workspace/dictionaryPrefs.ts` | a dictionary's page (a name at a time, by merge patch; `null` removes it) |
+| `lookupHiddenDictionaries` | array of dictionary ids | none left out; the `hiddenDictionaries` id rule | `workspace/dictionaryPrefs.ts` | a dictionary's page, "In the reader and hover lookup" |
 | `audioAutoplay` | boolean | `false` (anything but a boolean) | `audio/settings.ts` | audio settings |
 | `audioDeviceVoice` | boolean | `true` (anything but a boolean) | `audio/settings.ts` | audio settings |
 | `gradeHaptics` | boolean | `true` (anything but a boolean) | `native/haptics.ts` | Settings > Study > Feedback |
@@ -68,7 +75,8 @@ collection). Keys in use:
 | `aiVoice` | object `{enabled: boolean, provider: string, model: string, voice: string, speed: number}` | `enabled` false (anything but `true`; the owner's "off by default"), `provider`/`model`/`voice` `""` (anything but a string; trimmed; over 200 characters reads as `""`), `speed` 1 snapped to the nearest of 0.75, 0.9, 1, 1.25 (ties to the slower; anything but a finite number is 1), member by member; on = enabled with a provider; see `audio/ai-voice.json` | `audio/aiVoice.ts` | Settings > Workspaces > Audio > AI voice (#301, a member at a time, by merge patch) |
 
 Readers ignore keys they do not know, and a writer never removes them: clients change settings only by a
-**merge patch**, never by writing the whole object. A restore remaps `hiddenDictionaries` (`backup/`).
+**merge patch**, never by writing the whole object. A restore remaps the dictionary ids of `hiddenDictionaries`, `dictionaryOrder`, `lookupHiddenDictionaries` and
+`dictionaryNames` (`backup/`).
 
 **Merge** (`PUT /api/workspaces/{id}` `{"settings": patch}`; also `name`; at least one of the two; no other
 member): the patch must be a JSON object and is merged into the stored object by RFC 7396 (SQLite
@@ -295,3 +303,22 @@ read, unknown keys kept, re-read before write) — cost: none.
 
 **`appearance`** — the person's theme, accent and adjustments: a third user-global keyed row, specified
 with the themes in [`themes/README.md`](../themes/README.md) ("The `appearance` row", fixture `themes/appearance.json`).
+
+## The person's dictionaries (`dictionaryOrder`, `dictionaryNames`, `lookupHiddenDictionaries`, #397)
+
+Per workspace and per person, synced and backed up with the workspace; nothing changes a dictionary for anyone else
+(server, group and personal dictionaries alike; the pack's own name stays on Sources, the licence notes and the
+admin's lists).
+
+- **Order:** the entry groups its meanings by dictionary in this order, each named; the reader popup and hover lookup
+  list their senses in it, so the first meaning is the first dictionary's. Dictionaries the order does not name
+  follow in the server's order. A move writes the whole order of the dictionaries shown, then the stored ids of
+  dictionaries not shown (another language's, an uninstalled one), so a reinstall keeps its place.
+- **Names:** shown instead of the pack's name on the entry, the popup and in Settings. An empty name removes the
+  member (`null` in the merge patch).
+- **In the reader and hover lookup** (`lookupHiddenDictionaries`): off leaves the dictionary's senses out of the
+  popup; the full entry keeps them. A lookup it would leave empty keeps them. "Use this dictionary" stays
+  `hiddenDictionaries` (its senses fold behind a button everywhere).
+
+Ruling: three keys beside `hiddenDictionaries` rather than one object — the order was already read by the entry
+(#361), and each member is written alone by merge patch — cost: three remap rules instead of one.

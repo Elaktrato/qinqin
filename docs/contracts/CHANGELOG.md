@@ -5,6 +5,17 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #397 — settings: the person's names and order of their dictionaries (contract 147)
+
+- **New `settings/dictionary-prefs.json`**: the workspace-settings keys `dictionaryOrder` (ids: which dictionary
+  answers first; the entry and the popup follow it), `dictionaryNames` (`{"<id>": name}`: a name for oneself, shown
+  on the entry, the popup and in Settings) and `lookupHiddenDictionaries` (ids left out of the reader popup and hover
+  lookup; the full entry keeps them). Per workspace, by merge patch; nothing changes a dictionary for anyone else.
+- **`settings/workspace-settings.json`** lists the three keys. **`backup/remap.json`**: a restore remaps the
+  dictionary ids of all three (and of `hiddenDictionaries`, as before) by pack id, unknown ones dropped; the export's
+  `refs/dictionaries.json` names every dictionary they refer to. Members of another shape are kept as stored. No
+  route, no migration.
+
 ## #361 — shared notes: share a mnemonic with all my groups (contract 142)
 
 - **`shared-notes/api.json`** version 2: `POST /api/entries/{id}/shared-notes` and `PUT /api/shared-notes/{id}`

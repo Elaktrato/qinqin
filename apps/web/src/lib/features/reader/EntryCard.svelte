@@ -3,6 +3,7 @@
 	import { tick } from 'svelte';
 	import type { LookupResult } from '#lib/api/types.ts';
 	import { partitionSenses } from '#lib/workspace/dictionaryVisibility.ts';
+	import { dictionaryPrefs, lookupSenses } from '#lib/workspace/dictionaryPrefs.ts';
 	import AddToStudyButtons from './AddToStudyButtons.svelte';
 	import type { BookPlace } from './useLookup.svelte';
 	import { MasteryRing, TagList } from '#lib/ui/index.ts';
@@ -72,11 +73,18 @@
 	const roman = useRomanisation();
 	const reading = $derived(readingLine(result, lang, roman.shows));
 	const forms = $derived(otherForms(result));
-	const sources = $derived(dictionaryNames(result));
 	// The ring and the deck count (#362, design §12): from the book's workspace study history, refreshed when it
 	// changes (the Deck action adds the card). Nothing without a workspace to study in.
 	// Optional: an entry shown without a session (a test, a static page) has no ring.
 	const session = existingApp()?.session ?? null;
+	// The person's names and order of the dictionaries in the book's workspace (#397): the first meaning comes from
+	// their first dictionary; a dictionary they keep out of lookups is left out (shown on the full entry).
+	const own = $derived.by((): LookupResult => {
+		const list = session?.workspaces.list ?? [];
+		const ws = list.find((w) => w.id === study?.workspaceId) ?? session?.workspaces.current ?? null;
+		return { ...result, senses: lookupSenses(result.senses, dictionaryPrefs(ws)) };
+	});
+	const sources = $derived(dictionaryNames(own));
 	let known = $state<PopupStudy>({ mastery: null, decks: 0 });
 	$effect(() => {
 		const ws = study?.workspaceId;
@@ -115,7 +123,7 @@
 		};
 	});
 	const tags = $derived(popupTags(result, known.decks));
-	const allSenses = $derived(shownSenses(result, hidden));
+	const allSenses = $derived(shownSenses(own, hidden));
 	const partition = $derived(partitionSenses(allSenses, hidden));
 	let revealed = $state(false);
 	let sensesList = $state<HTMLOListElement | null>(null);

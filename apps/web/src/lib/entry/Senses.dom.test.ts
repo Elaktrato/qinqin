@@ -144,4 +144,11 @@ describe('Senses in the person dictionary order (#361, set by #397)', () => {
 			'Meanings · Unihan'
 		]);
 	});
+
+	it('shows the person’s own name for a dictionary (#397); another workspace keeps the pack’s name', () => {
+		const ws = { id: 1, language: 'zh', name: '', settings: { dictionaryNames: { '1': 'Everyday' } }, updatedAt: 't' };
+		ctx.session.workspaces.set({ list: [ws], current: ws });
+		render(Senses, { props: { senses: [sense(1, 'CEDICT', 'a'), sense(2, 'Unihan', 'b')] }, context: ctx.context });
+		expect(screen.getAllByRole('heading').map((h) => h.textContent)).toEqual(['Meanings · Everyday', 'Meanings · Unihan']);
+	});
 });
