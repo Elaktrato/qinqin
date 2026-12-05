@@ -87,7 +87,7 @@ describe('component gallery', () => {
 		const shown = new Set(
 			[...container.querySelectorAll('[data-gallery]')].flatMap((el) => el.getAttribute('data-gallery')!.split(' '))
 		);
-		const parts = ['SectionHeading', 'Row', 'SwitchRow', 'RadioList', 'CheckGrid', 'InlineChoice', 'Stepper', 'SliderRow', 'Tabs', 'Field', 'SearchField', 'Button', 'ActionPair', 'Sheet', 'ConfirmSheet', 'Tag', 'TagList', 'StageMark', 'MasteryRing', 'StageBar', 'Donut', 'GradeRow', 'Face', 'FaceStack', 'IconTile', 'ChatThread', 'ProgressLine', 'StateNote', 'Skeleton', 'Notice', 'UndoStrip', 'Banner', 'RippleMark', 'LotusMark', 'KoiField', 'DoneCheck', 'ServerRings', 'CourseStream', 'LoadState'];
+		const parts = ['SectionHeading', 'Row', 'SwitchRow', 'RadioList', 'CheckGrid', 'InlineChoice', 'Stepper', 'SliderRow', 'Tabs', 'Field', 'SearchField', 'Button', 'ActionPair', 'Sheet', 'ConfirmSheet', 'Tag', 'TagList', 'StageMark', 'MasteryRing', 'StageBar', 'Donut', 'GradeRow', 'Face', 'FaceStack', 'DateMark', 'IconTile', 'ChatThread', 'ProgressLine', 'StateNote', 'Skeleton', 'Notice', 'UndoStrip', 'Banner', 'RippleMark', 'LotusMark', 'KoiField', 'DoneCheck', 'ServerRings', 'CourseStream', 'LoadState'];
 		expect(parts.filter((p) => !shown.has(p))).toEqual([]);
 		// The States board: every kind of state, and loading as grey lines.
 		const kinds = [...container.querySelectorAll('[data-state]')].map((el) => el.getAttribute('data-state'));

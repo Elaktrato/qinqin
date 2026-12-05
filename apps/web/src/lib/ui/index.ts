@@ -9,6 +9,7 @@ export { default as CheckGrid } from './CheckGrid.svelte';
 export { default as Chip } from './Chip.svelte';
 export { default as ConfirmSheet } from './ConfirmSheet.svelte';
 export { default as CourseStream } from './CourseStream.svelte';
+export { default as DateMark } from './DateMark.svelte';
 export { default as Dialog } from './Dialog.svelte';
 export { default as DoneCheck } from './DoneCheck.svelte';
 export { default as Donut } from './Donut.svelte';

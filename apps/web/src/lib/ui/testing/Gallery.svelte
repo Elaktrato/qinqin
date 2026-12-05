@@ -9,6 +9,7 @@
 	import CheckGrid from '../CheckGrid.svelte';
 	import ConfirmSheet from '../ConfirmSheet.svelte';
 	import Donut from '../Donut.svelte';
+	import DateMark from '../DateMark.svelte';
 	import Face from '../Face.svelte';
 	import FaceStack from '../FaceStack.svelte';
 	import GradeRow from '../GradeRow.svelte';
@@ -229,7 +230,7 @@
 		</div>
 	</section>
 
-	<section data-gallery="Row">
+	<section data-gallery="Row DateMark">
 		<SectionHeading text="Rows" />
 		<div class="phone">
 			<Row label="What you already know" value="HSK 1" href="#known" />
@@ -243,6 +244,9 @@
 			</Row>
 			<Row label="Mei" sub="Studied 20 minutes today" href="#mei">
 				{#snippet lead()}<Face name="Mei" />{/snippet}
+			</Row>
+			<Row label="今天我去了超市" lang="zh-Hans" sub="1 correction · 42 characters" href="#journal">
+				{#snippet lead()}<DateMark day="2026-11-26" />{/snippet}
 			</Row>
 			<Row label="Disabled link" href="#off" disabled />
 			<Row label="Grammar (the page you are on)" href="#grammar" current />
@@ -425,6 +429,11 @@
 			<Face name="Émile" size="xxl" alt="Émile" />
 			{#each [0, 1, 2, 3] as tint (tint)}<Face name="T" {tint} />{/each}
 			<FaceStack label="Mei, Jonas, Lina and 3 others" people={[{ name: 'Mei' }, { name: 'Jonas' }, { name: 'Lina' }, { name: 'Kenji' }, { name: 'Ana' }, { name: 'Bo' }]} />
+		</div>
+			<div class="row">
+			<Face name="故乡" shape="book" lang="zh-Hans" />
+			<Face name="小猫钓鱼" shape="book" lang="zh-Hans" />
+			<Face name="学校の本" shape="book" lang="ja" />
 		</div>
 	</section>
 
