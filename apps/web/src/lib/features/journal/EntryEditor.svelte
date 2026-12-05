@@ -13,6 +13,7 @@
 	import { journalEntriesFor } from './journalEntries.svelte';
 	import Field from '$lib/ui/Field.svelte';
 	import Button from '$lib/ui/Button.svelte';
+	import { ConfirmSheet, IconButton, Sheet } from '$lib/ui';
 	import { aiErrorView, type AiErrorView } from './aiErrors';
 	import { anchorAnnotations, isOutdated, originalCounts } from './anchor';
 	import { requestReview } from './api';
@@ -114,8 +115,8 @@
 	let textarea = $state<HTMLTextAreaElement>();
 	let heading = $state<HTMLHeadingElement>();
 	let reviewHeading = $state<HTMLHeadingElement>();
-	let deleteButton = $state<HTMLButtonElement>();
-	let cancelDelete = $state<HTMLButtonElement>();
+	// The entry's share sheet (#362: opened from the share icon in the head).
+	let shareOpen = $state(false);
 	let reviewText = $state<{ focusAnnotation(id: string): Promise<void> }>();
 	let openCorrectionId = $state<string | null>(null);
 	let explanationLang = $state('en');
@@ -312,7 +313,7 @@
 		review = r;
 		openCorrectionId = null;
 		correctionSheet = false;
-		if (entry) journalEntriesFor(session.caches.journalEntries, ws).markReviewed(entry.id);
+		if (entry) journalEntriesFor(session.caches.journalEntries, ws).setReview(entry.id, r);
 		mode = 'review';
 		originals = isOutdated(text, r) ? {} : originalCounts(text, r.annotations);
 		const a = anchorAnnotations(text, r.annotations, originals);
@@ -389,16 +390,9 @@
 		await goto(newEntryHref(ideaTitle));
 	}
 
-	async function askDelete(): Promise<void> {
+	function askDelete(): void {
+		deleteError = '';
 		confirmingDelete = true;
-		await tick();
-		cancelDelete?.focus();
-	}
-
-	async function abortDelete(): Promise<void> {
-		confirmingDelete = false;
-		await tick();
-		deleteButton?.focus();
 	}
 
 	async function confirmDelete(): Promise<void> {
@@ -500,7 +494,15 @@
 
 <div class="entry-layout" class:page-with-margin={!phone}>
 	<div class="page">
-		<p class="back"><a href={journalHref({ view: 'list' })}>{t('journal.settings.back')}</a></p>
+		<div class="head">
+			<IconButton icon="back" label={t('journal.editor.back')} href={journalHref({ view: 'list' })} />
+			{#if entry && loadState === 'ready'}
+				<span class="day">{formatDay(date, { day: 'numeric', month: 'long' })}</span>
+				{#if persisted && session.permissions.can('shareJournal')}
+					<IconButton icon="share" label={t('journalShare.panel.title')} onclick={() => (shareOpen = true)} />
+				{/if}
+			{/if}
+		</div>
 
 		{#if loadState === 'loading'}
 			<p role="status">{t('common.loading')}</p>
@@ -594,31 +596,6 @@
 							{t('journal.margin.corrections', { count: correctionsList.length })}
 						</Button>
 					{/if}
-					{#if confirmingDelete}
-						<span class="confirm" role="group" aria-label={t('journal.editor.deleteQuestion')}>
-							{t('journal.editor.deleteText')}
-							<Button
-								variant="secondary"
-								tone="danger"
-								onclick={confirmDelete}
-								disabled={deleting}
-							>
-								{t('journal.editor.yesDelete')}
-							</Button>
-							<Button variant="secondary" bind:element={cancelDelete} onclick={abortDelete}>
-								{t('common.action.cancel')}
-							</Button>
-						</span>
-					{:else}
-						<Button
-							variant="plain"
-							tone="danger"
-							bind:element={deleteButton}
-							onclick={askDelete}
-						>
-							{t('journal.editor.delete')}
-						</Button>
-					{/if}
 				</div>
 				{#if reviewGate.hint && !reviewGate.enabled}
 					<p id="review-hint" class="hint">
@@ -628,9 +605,6 @@
 				{/if}
 				{#if ideasGate.hint && !ideasGate.enabled}
 					<p id="ideas-hint" class="hint">{ideasGate.hint}</p>
-				{/if}
-				{#if persisted && entry && session.permissions.can('shareJournal')}
-					{#key entry.id}<EntrySharePanel {workspaceId} entryId={entry.id} />{/key}
 				{/if}
 				{#if review && outdated}
 					<div class="outdated">
@@ -713,6 +687,11 @@
 				</p>
 			{/if}
 			{#if deleteError}<p class="error" role="alert">{deleteError}</p>{/if}
+			{#if mode === 'edit'}
+				<div class="danger-foot">
+					<Button variant="plain" tone="danger" onclick={askDelete}>{t('journal.editor.delete')}</Button>
+				</div>
+			{/if}
 		{/if}
 	</div>
 
@@ -747,6 +726,24 @@
 		</div>
 	{/if}
 </div>
+
+{#if entry}
+	{@const current = entry}
+	<ConfirmSheet
+		bind:open={confirmingDelete}
+		title={t('journal.editor.deleteQuestion')}
+		text={t('journal.editor.deleteWhy')}
+		confirmLabel={t('journal.editor.yesDelete')}
+		busy={deleting}
+		error={deleteError}
+		onconfirm={() => void confirmDelete()}
+	/>
+	{#if shareOpen && persisted}
+		<Sheet bind:open={shareOpen} title={t('journalShare.panel.title')} label={t('journalShare.panel.title')}>
+			{#key current.id}<EntrySharePanel {workspaceId} entryId={current.id} />{/key}
+		</Sheet>
+	{/if}
+{/if}
 
 {#if phone}
 	{#if correctionSheet}
@@ -806,11 +803,22 @@
 		border-inline-start: 1px solid var(--hair);
 		padding-inline-start: var(--space-4);
 	}
-	.back {
-		margin: 0;
+	.head {
+		display: flex;
+		align-items: center;
+		gap: var(--space-2);
+		margin-inline-start: calc(-1 * var(--space-2));
 	}
-	.back a {
-		color: var(--readable-muted);
+	.head .day {
+		flex: 1;
+		min-width: 0;
+		font-size: var(--font-size-l);
+		font-weight: var(--weight-heavy);
+	}
+	.danger-foot {
+		display: flex;
+		justify-content: center;
+		margin-top: var(--space-6);
 	}
 	.editor {
 		display: grid;
@@ -836,8 +844,7 @@
 		min-height: 1.4em;
 		font-size: var(--font-size-label);
 	}
-	.actions,
-	.confirm {
+	.actions {
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;

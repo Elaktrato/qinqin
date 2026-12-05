@@ -48,7 +48,7 @@ afterEach(cleanup);
 describe('JournalPage in three columns (#103)', () => {
 	it('the list view shows the entries column, the empty page and the ideas margin', async () => {
 		render(JournalPage, { props: { rest: '' }, context: ctx.context });
-		expect((await screen.findAllByRole('link', { name: 'New entry' })).length).toBeGreaterThan(0);
+		expect((await screen.findAllByRole("link", { name: "Write today's entry" })).length).toBeGreaterThan(0);
 		expect(screen.getByText('Pick an entry or start a new one.')).toBeTruthy();
 		expect(screen.getByRole('complementary', { name: 'Margin' })).toBeTruthy();
 		expect(screen.getByRole('heading', { name: 'Ideas for today' })).toBeTruthy();

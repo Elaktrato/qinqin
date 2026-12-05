@@ -380,14 +380,25 @@
 		display: grid;
 		gap: var(--space-3);
 	}
+	/* #362 (JournalTalk board): the chat thread's look (ui/ChatThread) — the partner plain at the start, you on the
+	   soft side at the end. The list stays its own: the reader's lookup needs its paragraphs and the corrections
+	   their marks (ReviewText), which the library part's text line cannot hold. */
+	.messages {
+		display: flex;
+		flex-direction: column;
+	}
 	.messages li {
+		align-self: flex-start;
 		display: grid;
 		gap: var(--space-1);
-		padding-inline-start: var(--space-3);
-		box-shadow: inset 2px 0 0 var(--hair);
+		max-width: 84%;
+		min-width: 0;
 	}
 	.messages li.learner {
-		box-shadow: inset 2px 0 0 var(--accent);
+		align-self: flex-end;
+		padding: var(--space-2) var(--space-3);
+		border-radius: var(--radius-button);
+		background: var(--raised);
 	}
 	.who {
 		font-size: var(--font-size-label);
@@ -438,10 +449,8 @@
 		}
 	}
 	@media (forced-colors: active) {
-		.messages li,
 		.messages li.learner {
-			box-shadow: none;
-			border-inline-start: 2px solid CanvasText;
+			border: 1px solid CanvasText;
 		}
 	}
 </style>

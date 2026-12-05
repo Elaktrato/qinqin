@@ -181,7 +181,7 @@
 			</div>
 			<div class="empty-page">
 				<p>{t('journal.list.pick')}</p>
-				<Button variant="secondary" href={journalHref({ view: 'new' })}>{t('journal.list.new')}</Button>
+				<Button variant="secondary" href={journalHref({ view: 'new' })}>{t('journal.list.write')}</Button>
 			</div>
 			{#if !phone}
 				<div class="list-margin" bind:this={listMargin}>

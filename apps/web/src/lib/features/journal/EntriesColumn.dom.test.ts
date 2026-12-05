@@ -1,5 +1,5 @@
 import { testContext, type TestContext } from '$lib/testing/context';
-import { cleanup, render, screen } from '@testing-library/svelte';
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { JournalEntry, Review } from './types';
 
@@ -9,6 +9,8 @@ vi.mock('./photoDraftStore', () => ({ loadDraft: vi.fn(() => null), clearDraft: 
 vi.mock('./api', () => ({ photoObjectUrl: vi.fn(async () => 'blob:x') }));
 
 import EntriesColumn from './EntriesColumn.svelte';
+import { textHash } from './textHash';
+import { primaryActions } from '$lib/ui/testing/primary';
 
 import { listEntries, getReview } from './store';
 import { loadDraft } from './photoDraftStore';
@@ -43,32 +45,54 @@ function renderColumn(over: Record<string, unknown> = {}) {
 	}, context: ctx.context });
 }
 
-describe('EntriesColumn (#103)', () => {
-	it('links New entry and lists each entry with its date and study lang', async () => {
-		renderColumn();
-		const link = await screen.findByRole('link', { name: 'New entry' });
-		expect(link.getAttribute('href')).toBe('/journal/new');
-		const title = await screen.findByText('週末');
-		expect(title.getAttribute('lang')).toBe('zh-Hans');
-		expect(screen.getByText('Mon 16 Nov')).toBeTruthy();
-		expect(screen.getByText('Tue 10 Nov')).toBeTruthy();
+describe('EntriesColumn in the JournalList look (#362)', () => {
+	it("opens with Today's idea and the one primary, Write today's entry; then Talk it through and From a photo", async () => {
+		const onideas = vi.fn();
+		renderColumn({ onideas });
+		expect(screen.getByRole('heading', { name: "Today's idea" })).toBeTruthy();
+		await fireEvent.click(screen.getByRole('button', { name: 'Ideas for today' }));
+		expect(onideas).toHaveBeenCalled();
+		const write = screen.getByRole('link', { name: "Write today's entry" });
+		expect(write.getAttribute('href')).toBe('/journal/new');
+		expect(primaryActions(document.body)).toEqual([write]);
+		expect(screen.getByRole('link', { name: /Talk it through/ }).getAttribute('href')).toBe('/journal/talk');
+		expect(screen.getByRole('link', { name: /From a photo of a page/ }).getAttribute('href')).toBe('/journal/photo');
 	});
 
-	it('marks the open entry aria-current page and gives reviewed entries a dot, a word and a tooltip', async () => {
+	it('Write is secondary beside an open entry (primaryNew false)', async () => {
+		renderColumn({ primaryNew: false });
+		expect(primaryActions(document.body)).toHaveLength(0);
+	});
+
+	it('lists the entries as dated rows with their status from the review and the count line', async () => {
+		vi.mocked(listEntries).mockResolvedValue([
+			{ ...entry('b', '2026-11-16', '週末'), text: '週末に' },
+			{ ...entry('a', '2026-11-10', 'Dinner'), text: 'abc' },
+			entry('c', '2026-11-09', 'Old')
+		]);
+		vi.mocked(getReview).mockImplementation(async (_ws, id) =>
+			id === 'b' ? ({ entryId: 'b', textHash: textHash('週末に'), annotations: [{ kind: 'mistake' }, { kind: 'mistake' }] } as Review)
+			: id === 'a' ? ({ entryId: 'a', textHash: textHash('other'), annotations: [] } as unknown as Review)
+			: null
+		);
 		renderColumn({ currentId: 'a' });
-		const open = await screen.findByRole('link', { name: /Dinner/ });
-		expect(open.getAttribute('aria-current')).toBe('page');
-		const reviewed = await screen.findByText('Reviewed');
-		expect(reviewed.classList.contains('visually-hidden')).toBe(true);
-		const row = reviewed.closest('a')!;
-		expect(row.querySelector('.reviewed-dot')?.getAttribute('title')).toBe('Reviewed');
+		const list = await screen.findByRole('list', { name: 'Entries' });
+		const rows = within(list).getAllByRole('link');
+		expect(rows[0].getAttribute('href')).toBe('/journal/e/b');
+		await waitFor(() => expect(rows[0].textContent).toContain('2 corrections'));
+		expect(rows[0].textContent).toContain('16');
+		expect(rows[0].textContent).toContain('Nov');
+		expect(rows[0].querySelector('[lang="zh-Hans"]')?.textContent).toBe('週末');
+		expect(rows[1].textContent).toContain('Changed since the review');
+		expect(rows[1].getAttribute('aria-current')).toBe('page');
+		expect(rows[2].textContent).toContain('Draft');
+		expect(screen.getByText('3 entries')).toBeTruthy();
 	});
 
-	it('offers upload, a saved draft and the settings icon button', async () => {
+	it('offers a saved photo draft and the settings icon button', async () => {
 		vi.mocked(loadDraft).mockReturnValue({ photoId: 'p1' } as never);
 		renderColumn();
-		expect(await screen.findByRole('link', { name: 'Upload photo' })).toBeTruthy();
-		expect(await screen.findByRole('link', { name: 'Resume photo draft' })).toBeTruthy();
+		expect(await screen.findByRole('link', { name: /Resume photo draft/ })).toBeTruthy();
 		const settings = screen.getByRole('link', { name: 'Journal settings' });
 		expect(settings.getAttribute('href')).toBe('/journal/settings');
 	});
@@ -81,13 +105,5 @@ describe('EntriesColumn (#103)', () => {
 		cleanup();
 		renderColumn();
 		expect(await screen.findByText(/No entries yet/)).toBeTruthy();
-	});
-
-	it('the Ideas for today button calls onideas', async () => {
-		const onideas = vi.fn();
-		renderColumn({ onideas });
-		const ideas = await screen.findByRole('button', { name: 'Ideas for today' });
-		ideas.click();
-		expect(onideas).toHaveBeenCalled();
 	});
 });
