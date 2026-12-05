@@ -644,8 +644,11 @@ async function shellSuite() {
 		screenshot('05-offline-start');
 		const text = await bodyText(cdp);
 		if (!sw.controller) throw new Error('page not controlled by the worker');
-		// The saved-server error screen (#368/#405 ServerErrors: "That didn’t work", "Can’t reach …").
-		if (/That didn’t work|Can’t reach/.test(text)) throw new Error('the first-run error screen is showing');
+		// The bundled first-run page (#368/#405), whose error screen shows when the saved server is gone. Told apart by
+		// its own markup (the messages it carries), not by words: the web app's offline note also says "Can’t reach".
+		if (await cdp.eval('!!document.querySelector("script#messages") && !!document.querySelector("#form #address")')) {
+			throw new Error('the first-run error screen is showing');
+		}
 		return { controller: sw.controller, onLine: sw.onLine, textStart: text.slice(0, 120), coldStart: num.coldStart_offline };
 	});
 
