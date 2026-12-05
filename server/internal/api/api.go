@@ -718,6 +718,7 @@ func (s *server) routes() []route {
 		{"GET /api/groups/{id}/dictionaries", s.handleGroupDictionaries, accGroupAdmin, nil, noTok, ownGroup},
 		{"POST /api/groups/{id}/dictionaries", s.handleImportGroupDictionary, accGroupAdmin, nil, noTok, ownGroup},
 		{"DELETE /api/groups/{id}/dictionaries/{dictId}", s.handleDeleteGroupDictionary, accGroupAdmin, nil, noTok, ownGroup},
+		{"POST /api/groups/{id}/dictionaries/check", s.handleCheckGroupDictionary, accGroupAdmin, nil, noTok, ownGroup},
 		// Dictionary corrections of the group's scope (#333): its group admins.
 		{"GET /api/groups/{id}/corrections", s.handleGroupCorrections, accGroupAdmin, nil, noTok, ownGroup},
 		{"POST /api/groups/{id}/corrections/{correctionId}/decision", s.handleGroupCorrectionDecision, accGroupAdmin, nil, noTok, ownGroup},
@@ -905,6 +906,7 @@ func (s *server) routes() []route {
 		{"GET /api/account/dictionaries", s.handleMyDictionaries, accUser, nil, noTok, ownSelf},
 		{"POST /api/account/dictionaries", s.handleImportMyDictionary, accUser, nil, noTok, ownSelf},
 		{"DELETE /api/account/dictionaries/{id}", s.handleDeleteMyDictionary, accUser, nil, noTok, ownObject},
+		{"POST /api/account/dictionaries/check", s.handleCheckMyDictionary, accUser, nil, noTok, ownSelf},
 		{"GET /api/frequency-packs", s.handleListFrequencyPacks, accPublic, nil, tokReadGlobal, ownServer},
 		{"GET /api/component-packs", s.handleListComponentPacks, accPublic, nil, tokReadGlobal, ownServer},
 		{"GET /api/lemma-packs", s.handleListLemmaPacks, accPublic, nil, tokReadGlobal, ownServer},

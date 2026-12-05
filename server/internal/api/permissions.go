@@ -34,7 +34,8 @@ var gatedRoutes = map[string]permissions.Key{
 	"POST /api/library/upload": permissions.UploadTexts,
 	"POST /api/library/import": permissions.UploadTexts,
 
-	"POST /api/account/dictionaries": permissions.ImportDictionaries,
+	"POST /api/account/dictionaries":       permissions.ImportDictionaries,
+	"POST /api/account/dictionaries/check": permissions.ImportDictionaries,
 
 	"POST /api/shared-decks": permissions.PublishDecks,
 

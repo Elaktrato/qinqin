@@ -1794,6 +1794,12 @@
 			"owner": "self"
 		},
 		{
+			"pattern": "POST /api/account/dictionaries/check",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
 			"pattern": "POST /api/account/email/resend",
 			"access": "session",
 			"allow": [
@@ -2469,6 +2475,12 @@
 		},
 		{
 			"pattern": "POST /api/groups/{id}/dictionaries",
+			"access": "group-admin",
+			"token": null,
+			"owner": "group"
+		},
+		{
+			"pattern": "POST /api/groups/{id}/dictionaries/check",
 			"access": "group-admin",
 			"token": null,
 			"owner": "group"

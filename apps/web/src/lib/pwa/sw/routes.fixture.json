@@ -1100,6 +1100,10 @@
 		"access": "user"
 	},
 	{
+		"pattern": "POST /api/account/dictionaries/check",
+		"access": "user"
+	},
+	{
 		"pattern": "POST /api/account/email/resend",
 		"access": "session"
 	},
@@ -1525,6 +1529,10 @@
 	},
 	{
 		"pattern": "POST /api/groups/{id}/dictionaries",
+		"access": "group-admin"
+	},
+	{
+		"pattern": "POST /api/groups/{id}/dictionaries/check",
 		"access": "group-admin"
 	},
 	{

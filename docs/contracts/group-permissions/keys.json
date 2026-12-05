@@ -51,7 +51,7 @@
   {
    "key": "importDictionaries",
    "default": true,
-   "routes": ["POST /api/account/dictionaries"],
+   "routes": ["POST /api/account/dictionaries", "POST /api/account/dictionaries/check"],
    "parts": []
   },
   {

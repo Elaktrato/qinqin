@@ -800,9 +800,10 @@ var authzProbes = map[string][]authzProbe{
 	"PUT /api/rows/{key}":                  {{path: "/api/rows/known:1?workspace={wsB}", body: `{"id":"taken"}`}},
 	// Dictionaries (#318): bob's personal dictionary is none of alice's; the
 	// group routes like the members list.
-	"DELETE /api/account/dictionaries/{id}": {{path: "/api/account/dictionaries/{dictB}"}, {path: "/api/account/dictionaries/{gdictB}"}},
-	"GET /api/groups/{id}/dictionaries":     {{path: "/api/groups/{grpB}/dictionaries"}, {path: "/api/groups/{grpC}/dictionaries", want: 403}},
-	"POST /api/groups/{id}/dictionaries":    {{path: "/api/groups/{grpB}/dictionaries", body: `{}`}, {path: "/api/groups/{grpC}/dictionaries", body: `{}`, want: 403}},
+	"DELETE /api/account/dictionaries/{id}":    {{path: "/api/account/dictionaries/{dictB}"}, {path: "/api/account/dictionaries/{gdictB}"}},
+	"GET /api/groups/{id}/dictionaries":        {{path: "/api/groups/{grpB}/dictionaries"}, {path: "/api/groups/{grpC}/dictionaries", want: 403}},
+	"POST /api/groups/{id}/dictionaries":       {{path: "/api/groups/{grpB}/dictionaries", body: `{}`}, {path: "/api/groups/{grpC}/dictionaries", body: `{}`, want: 403}},
+	"POST /api/groups/{id}/dictionaries/check": {{path: "/api/groups/{grpB}/dictionaries/check", body: `{}`}, {path: "/api/groups/{grpC}/dictionaries/check", body: `{}`, want: 403}},
 	"DELETE /api/groups/{id}/dictionaries/{dictId}": {{path: "/api/groups/{grpB}/dictionaries/{gdictB}"}, {path: "/api/groups/{grpC}/dictionaries/{gdictB}", want: 403},
 		{path: "/api/groups/{grpA}/dictionaries/{gdictB}"}, {path: "/api/groups/{grpA}/dictionaries/{dictB}"}},
 	"DELETE /api/rows/{key}": {{path: "/api/rows/known:1?workspace={wsB}"}},
