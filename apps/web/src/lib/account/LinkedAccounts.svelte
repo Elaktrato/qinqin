@@ -17,6 +17,8 @@
 	import { useApp } from '#lib/context/context.ts';
 	import { canUnlink, linkedRows, linkedSectionShown } from './linkedView';
 	import { finishProviderFlow, flowStorage, goToProvider, type PendingAction } from './oidcFlow';
+	import { keepAdminConfirmation, safeAdminBack } from '#lib/admin/providerReturn.ts';
+	import { goto } from '$app/navigation';
 	import { needsSecondStep } from './passkeysView';
 	import { DEFAULT_POLICY, confirmProblem, passwordProblem, type PasswordPolicy } from './passwordRules';
 	import PasswordRules from './PasswordRules.svelte';
@@ -93,12 +95,21 @@
 				notice = t('account.linked.linkedNotice', { provider: r.link.name });
 				return;
 			}
+			if (r.status === 'confirmed' && 'confirmation' in r && out.pending?.kind === 'confirm' && out.pending.then === 'admin') {
+				// An admin action (#367): its page reopens the confirm sheet with this confirmation.
+				const p = out.pending;
+				const back = safeAdminBack(p.back);
+				if (back && keepAdminConfirmation(flowStorage(), { back, action: p.action, provider: p.provider, confirmation: r.confirmation })) {
+					await goto(back, { replace: true });
+				}
+				return;
+			}
 			if (r.status === 'confirmed' && 'confirmation' in r && out.pending?.kind === 'confirm') {
 				confirmation = r.confirmation;
 				const p = out.pending;
 				if (p.then === 'password') action = { kind: 'password' };
 				else if (p.then === 'link') action = { kind: 'link', slug: p.slug, name: nameOf(p.slug) };
-				else action = { kind: 'unlink', id: p.linkId, name: data?.links.find((l) => l.id === p.linkId)?.name ?? '' };
+				else if (p.then === 'unlink') action = { kind: 'unlink', id: p.linkId, name: data?.links.find((l) => l.id === p.linkId)?.name ?? '' };
 				notice = t('account.linked.confirmedNotice');
 			}
 		});

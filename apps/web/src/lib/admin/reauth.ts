@@ -8,7 +8,10 @@
 
 import { t, type MessageKey } from '#lib/i18n/index.ts';
 
-export type Reauth = { currentPassword: string; code?: string } | { passkeyConfirmation: string };
+export type Reauth =
+	| { currentPassword: string; code?: string }
+	| { passkeyConfirmation: string }
+	| { providerConfirmation: string; code?: string };
 
 /** The part of the signed-in user's two-step state the form looks at. */
 export interface ReauthMfa {

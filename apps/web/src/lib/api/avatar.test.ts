@@ -26,10 +26,12 @@ describe('docs/contracts/auth/avatar.json from the client', () => {
 	it('removes your own picture and, for an administrator, another user\'s', async () => {
 		vi.mocked(fetch).mockResolvedValue(new Response(null, { status: 204 }));
 		await removeAvatar();
-		await removeUserAvatar(7);
+		await removeUserAvatar(7, { currentPassword: 'pw' });
 		const calls = vi.mocked(fetch).mock.calls as [string, RequestInit][];
 		expect([calls[0][0], calls[0][1].method]).toEqual([fixture.remove.request.path, fixture.remove.request.method]);
 		expect([calls[1][0], calls[1][1].method]).toEqual([fixture.admin_remove.request.path.replace('{id}', '7'), 'DELETE']);
+		// re-authenticated since contract 149 (#367)
+		expect(JSON.parse(String(calls[1][1].body))).toEqual({ currentPassword: 'pw' });
 	});
 
 	it('translates every refusal the contract names', () => {
