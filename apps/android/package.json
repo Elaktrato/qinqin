@@ -12,14 +12,14 @@
 		"assemble": "npm run sync && cd android && ./gradlew --no-daemon assembleDebug"
 	},
 	"dependencies": {
-		"@capacitor/android": "8.6.2",
+		"@capacitor/android": "8.6.3",
 		"@capacitor/app": "8.1.2",
-		"@capacitor/core": "8.6.2"
+		"@capacitor/core": "8.6.3"
 	},
 	"devDependencies": {
-		"@capacitor/cli": "8.6.2",
+		"@capacitor/cli": "8.6.3",
 		"@types/node": "26.6.11",
-		"esbuild": "0.25.12",
+		"esbuild": "0.28.2",
 		"jsdom": "31.0.1",
 		"typescript": "5.9.3",
 		"vitest": "5.1.2"
