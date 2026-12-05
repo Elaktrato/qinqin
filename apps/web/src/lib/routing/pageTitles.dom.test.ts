@@ -30,7 +30,7 @@ afterEach(() => {
 describe('per-route document titles', () => {
 	for (const [name, component, title] of [
 		['login', Login, 'Sign in · qinqin'],
-		['register', Register, 'Create account · qinqin'],
+		['register', Register, 'Create your account · qinqin'],
 		['search', Search, 'Search · qinqin'],
 		['sources', Sources, 'Sources · qinqin'],
 		['settings', Settings, 'Workspaces · Settings · qinqin'],
