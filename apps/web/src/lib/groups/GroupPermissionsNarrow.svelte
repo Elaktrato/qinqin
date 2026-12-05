@@ -5,7 +5,7 @@
 	import { errorText } from '#lib/api/apiErrors.ts';
 	import { groupPermissions, narrowGroupPermissions, type GroupPermissions, type PermissionKey } from '#lib/api/permissions.ts';
 	import { t } from '#lib/i18n/index.ts';
-	import { Section } from '#lib/ui/index.ts';
+	import { CheckRow, Section } from '#lib/ui/index.ts';
 	import { narrowRows } from './permissionsView';
 
 	let { groupId }: { groupId: number } = $props();
@@ -44,46 +44,21 @@
 	<p class="muted">{t('groups.permissions.groupAdmin.intro')}</p>
 	{#if error}<p class="error" role="alert">{error}</p>{/if}
 	<p class="notice" role="status">{notice}</p>
-	<ul class="rows">
+	<div class="rows">
 		{#each rows as row (row.key)}
-			<li>
-				<label class="check">
-					<input
-						type="checkbox"
-						checked={row.on}
-						disabled={busy || !row.toggleable}
-						aria-describedby={`perm-${row.key}-hint`}
-						onchange={(e) => toggle(row.key, e.currentTarget.checked)}
-					/>
-					<span>{row.label}</span>
-				</label>
-				<p class="muted" id={`perm-${row.key}-hint`}>{row.hint}{row.note ? ' ' + row.note : ''}</p>
-			</li>
+			<CheckRow
+				label={row.label}
+				checked={row.on}
+				sub={row.note ? `${row.hint} ${row.note}` : row.hint}
+				disabled={busy || !row.toggleable}
+				onchange={(on) => toggle(row.key, on)}
+			/>
 		{/each}
-	</ul>
+	</div>
 </Section>
 
 <style>
-	.rows {
-		list-style: none;
-		margin: 0;
-		padding: 0;
-		display: grid;
-		gap: var(--space-3);
-	}
-
-	.check {
-		display: flex;
-		gap: var(--space-2);
-		align-items: center;
-		min-height: 44px;
-	}
-
-	.rows p {
-		margin: 0;
-		padding-inline-start: calc(var(--space-2) + 1.25rem);
-	}
-
+	/* Open style (design §5, #369): the permissions as check rows with their hint as the sub line. */
 	.muted {
 		color: var(--readable-muted);
 	}

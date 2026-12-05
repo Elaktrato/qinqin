@@ -102,7 +102,7 @@ describe('SharedNotes', () => {
 		await fireEvent.click(screen.getByRole('button', { name: 'Share a mnemonic' }));
 		expect(screen.getByText(/Everyone on this server who uses shared mnemonics/)).toBeTruthy();
 		await fireEvent.input(screen.getByRole('textbox', { name: 'Your mnemonic' }), { target: { value: '  good = woman + child \r\n' } });
-		await fireEvent.change(screen.getByRole('combobox', { name: 'Who can see it' }), { target: { value: '3' } });
+		await fireEvent.click(screen.getByRole('radio', { name: /Class 3B/ }));
 		expect(screen.getByText('The members of Class 3B can see it, upvote it and copy it.')).toBeTruthy();
 		await fireEvent.click(screen.getByRole('checkbox', { name: 'Share anonymously' }));
 		expect(screen.getByText(/server administrators can see it if someone reports/)).toBeTruthy();
@@ -131,7 +131,7 @@ describe('SharedNotes to all my groups (#361, contract 142)', () => {
 		await items();
 		await fireEvent.click(screen.getByRole('button', { name: 'Share a mnemonic' }));
 		await fireEvent.input(screen.getByRole('textbox', { name: 'Your mnemonic' }), { target: { value: 'gu = old + tap' } });
-		await fireEvent.change(screen.getByRole('combobox', { name: 'Who can see it' }), { target: { value: 'groups' } });
+		await fireEvent.click(screen.getByRole('radio', { name: 'All my groups' }));
 		expect(screen.getByText('The members of all your groups can see it, upvote it and copy it.')).toBeTruthy();
 		await fireEvent.click(screen.getByRole('button', { name: 'Share' }));
 		await waitFor(() => expect(api.publishSharedNote).toHaveBeenCalled());
@@ -145,7 +145,7 @@ describe('SharedNotes to all my groups (#361, contract 142)', () => {
 		render(SharedNotes, { entryId: 5, entryLanguage: 'zh', workspaceId: 3 });
 		await screen.findByText('my own');
 		await fireEvent.click(screen.getByRole('button', { name: 'Edit' }));
-		expect((screen.getByRole('combobox', { name: 'Who can see it' }) as HTMLSelectElement).value).toBe('groups');
+		expect(screen.getByRole('radio', { name: 'All my groups' }).getAttribute('aria-checked')).toBe('true');
 	});
 });
 

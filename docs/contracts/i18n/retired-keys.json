@@ -645,6 +645,13 @@
     "safety.person.reportNamed",
     "safety.queue.message",
     "safety.report.choose",
-    "groups.activity.numbers"
+    "groups.activity.numbers",
+    "settings.themeEditor.defaultAccent",
+    "settings.themeEditor.keep",
+    "study.sched.back",
+    "study.sched.noWorkspace",
+    "packs.scoped.keep",
+    "notes.keep",
+    "notes.editShort"
   ]
 }

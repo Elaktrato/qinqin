@@ -74,7 +74,7 @@ describe('EntryNote', () => {
 		render(EntryNote, { workspaceId: 3, entryId: 5 });
 		await fireEvent.click(await screen.findByRole('button', { name: 'Delete note' }));
 		expect(screen.getByText('Delete this note?')).toBeTruthy();
-		await fireEvent.click(screen.getByRole('button', { name: 'Keep' }));
+		await fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
 		expect(deleteNote).not.toHaveBeenCalled();
 		expect(screen.getByTestId('note-text').textContent).toBe('bye');
 		await fireEvent.click(screen.getByRole('button', { name: 'Delete note' }));

@@ -26,6 +26,7 @@
 	<LoadState
 		resource={person}
 		shape="rows"
+		level={1}
 		notFound={{ title: t('profile.notFound.title'), text: t('profile.notFound.text'), action: { label: t('nav.community'), href: '/community' } }}
 		errorText={loadErrorText}
 	>
