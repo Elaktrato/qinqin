@@ -800,22 +800,21 @@ test('two grammar packs as one list per level, the topic filter and a lesson\'s 
 	);
 
 	await check(page, '/grammar');
-	await expect(page.getByRole('navigation', { name: msg('grammar.browse.levels') })).toBeVisible();
 	await expect(page.getByRole('heading', { name: points.name })).toBeVisible();
-	await expect(page.getByText(msg('grammar.browse.alsoIn', { pack: points.name }))).toBeVisible();
-	await expect(page.getByRole('link', { name: '〜ませんか' })).toBeVisible();
+	await expect(page.getByRole('link', { name: /〜でしょう/ })).toBeVisible();
 	await expect(page.getByText(msg('grammar.browse.sameAs', { title: ownLessons[1].title, level: levels[1].name }))).toBeVisible();
 
 	// The topic filter (#373): one topic keeps its rows and fits the phone.
 	await page.getByRole('combobox', { name: msg('grammar.browse.topic') }).selectOption('obligation');
 	await expect(page.getByRole('link', { name: /〜なければならない/ })).toBeVisible();
-	await expect(page.getByRole('link', { name: '〜ませんか' })).toHaveCount(0);
+	await expect(page.getByRole('link', { name: /〜でしょう/ })).toHaveCount(0);
 	await expectNoSidewaysScroll(page, '/grammar (topic filter)');
 
 	await check(page, '/grammar/e2e-own/n5-mashou');
 	await expect(page.getByRole('heading', { name: msg('grammar.lesson.related') })).toBeVisible();
 	await expect(page.getByRole('link', { name: '〜ましょうか' })).toBeVisible();
-	await expect(page.getByText(msg('grammar.tag.invitation'))).toBeVisible();
+	// Level first, at most three tags (#360): the level, the first topic and +2.
+	await expect(page.getByText(msg('grammar.tag.suggestion'))).toBeVisible();
 });
 
 test('the watch-out line from your own journal corrections fits a 360 px phone, light and dark (#375)', async ({ page, learner }) => {

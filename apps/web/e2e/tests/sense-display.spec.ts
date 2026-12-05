@@ -82,7 +82,7 @@ test('a Starter word shows only its pinned reading, surname lines last', async (
 
 	// The copy's deck page studies that deck.
 	await add.getByRole('link', { name: 'Open my copy' }).click();
-	await page.getByRole('button', { name: 'Study', exact: true }).click();
+	await page.getByRole('button', { name: 'Study this deck' }).click();
 	await expect(page).toHaveURL(/\/study\/session$/);
 	const seen: string[] = [];
 	for (let i = 0; i < 6 && seen.length < 2; i++) {
