@@ -1,5 +1,5 @@
 import { testContext, type TestContext } from '#lib/testing/context.ts';
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import fx from '../../../../../docs/contracts/safety/safety.json';
 
@@ -54,7 +54,9 @@ describe('ReportsQueue', () => {
 		await fireEvent.click(await screen.findByRole('button', { name: 'Warn: ben' }));
 		const dialog = await screen.findByRole('dialog', { name: 'Warn ben' });
 		expect(dialog.textContent).toContain('never see who reported');
-		await fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
+		// The moderate sheet (#364): closed with its own close button.
+		await fireEvent.click(within(dialog).getByRole('button', { name: 'Close' }));
+		await waitFor(() => expect(screen.queryByRole('dialog', { name: 'Warn ben' })).toBeNull());
 		await fireEvent.click(screen.getByRole('button', { name: 'Dismiss: ben' }));
 		await waitFor(() => expect(api.actOnReport).toHaveBeenCalledWith({ kind: 'group', groupId: 7 }, 5, 'dismiss', ''));
 		await screen.findByText('No open reports.');

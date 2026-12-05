@@ -6,12 +6,12 @@ import type { Shared } from './friends.ts';
 
 export type Audience = 'me' | 'friends' | 'groups' | 'everyone';
 export type Relation = 'self' | 'friend' | 'group' | 'requester' | 'none';
-export type ProfilePart = 'about' | 'streak' | 'goal' | 'week' | 'course';
+export type ProfilePart = 'about' | 'streak' | 'goal' | 'week' | 'course' | 'shared';
 
 export const AUDIENCES: readonly Audience[] = ['me', 'friends', 'groups', 'everyone'];
 export const RELATIONS: readonly Relation[] = ['self', 'friend', 'group', 'requester', 'none'];
-export const PROFILE_PARTS: readonly ProfilePart[] = ['about', 'streak', 'goal', 'week', 'course'];
-export const PROFILE_LIMITS = { nameMax: 40, aboutMax: 160, tints: 4, languagesMax: 12 } as const;
+export const PROFILE_PARTS: readonly ProfilePart[] = ['about', 'streak', 'goal', 'week', 'course', 'shared'];
+export const PROFILE_LIMITS = { nameMax: 40, aboutMax: 160, tints: 4, languagesMax: 12, sharedDecksMax: 10, sharedNotesMax: 5 } as const;
 
 export interface Privacy {
 	about: Audience;
@@ -19,10 +19,37 @@ export interface Privacy {
 	goal: Audience;
 	week: Audience;
 	course: Audience;
+	/** The Shared part (#364 part 2): the decks and named mnemonics the person shared. */
+	shared: Audience;
 	groupRequests: boolean;
 }
 
-export const DEFAULT_PRIVACY: Privacy = { about: 'me', streak: 'me', goal: 'me', week: 'me', course: 'me', groupRequests: true };
+export const DEFAULT_PRIVACY: Privacy = { about: 'me', streak: 'me', goal: 'me', week: 'me', course: 'me', shared: 'me', groupRequests: true };
+
+/** A shared deck on a profile. */
+export interface SharedDeckRef {
+	id: number;
+	name: string;
+	language: string;
+	words: number;
+	ratingAverage: number;
+	ratingCount: number;
+}
+
+/** A named shared mnemonic on a profile: the word and its votes (the entry shows the text). */
+export interface SharedNoteRef {
+	id: number;
+	entryId: number;
+	headword: string;
+	votes: number;
+}
+
+/** The Shared part: only what the viewer already sees in the shared lists. */
+export interface SharedItems {
+	decks: SharedDeckRef[];
+	notes: SharedNoteRef[];
+	noteCount: number;
+}
 
 export interface GroupRef {
 	id: number;
@@ -44,6 +71,8 @@ export interface ProfileView {
 	friendsSince: string | null;
 	request: { id: number; incoming: boolean } | null;
 	shared: Shared;
+	/** null while the Shared part's audience keeps it from the viewer. */
+	sharedItems: SharedItems | null;
 	groups: GroupRef[];
 }
 
@@ -64,6 +93,28 @@ const arr = <T>(v: unknown): T[] => (Array.isArray(v) ? (v as T[]) : []);
 const str = (v: unknown): string => (typeof v === 'string' ? v : '');
 const obj = (v: unknown): Record<string, unknown> => (v !== null && typeof v === 'object' ? (v as Record<string, unknown>) : {});
 const orNull = <T>(v: unknown): T | null => (v !== null && typeof v === 'object' ? (v as T) : null);
+const num = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v);
+
+function decodeSharedItems(raw: unknown): SharedItems | null {
+	if (raw === null || typeof raw !== 'object') return null;
+	const o = obj(raw);
+	const decks = arr<unknown>(o.decks)
+		.map(obj)
+		.filter((d) => num(d.id) && typeof d.name === 'string')
+		.map((d) => ({
+			id: d.id as number,
+			name: str(d.name),
+			language: str(d.language),
+			words: num(d.words) ? d.words : 0,
+			ratingAverage: num(d.ratingAverage) ? d.ratingAverage : 0,
+			ratingCount: num(d.ratingCount) ? d.ratingCount : 0
+		}));
+	const notes = arr<unknown>(o.notes)
+		.map(obj)
+		.filter((n) => num(n.id) && num(n.entryId))
+		.map((n) => ({ id: n.id as number, entryId: n.entryId as number, headword: str(n.headword), votes: num(n.votes) ? n.votes : 0 }));
+	return { decks, notes, noteCount: num(o.noteCount) ? Math.max(o.noteCount, notes.length) : notes.length };
+}
 
 function decodeView(raw: unknown, fallback: Relation): ProfileView {
 	const o = obj(raw);
@@ -88,6 +139,7 @@ function decodeView(raw: unknown, fallback: Relation): ProfileView {
 			week: orNull(shared.week),
 			course: orNull(shared.course)
 		},
+		sharedItems: decodeSharedItems(o.sharedItems),
 		groups: arr<GroupRef>(o.groups).filter((g) => typeof g?.id === 'number' && typeof g?.name === 'string')
 	};
 }

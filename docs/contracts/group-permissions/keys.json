@@ -125,6 +125,7 @@
    "default": true,
    "routes": [
     "GET /api/entries/{id}/shared-notes",
+    "GET /api/shared-notes",
     "POST /api/entries/{id}/shared-notes",
     "PUT /api/shared-notes/{id}",
     "DELETE /api/shared-notes/{id}",

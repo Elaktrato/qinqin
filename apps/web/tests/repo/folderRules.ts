@@ -55,6 +55,7 @@ export const FEATURE_FOLDERS = [
 	'admin',
 	'aids',
 	'announcements',
+	'banners',
 	'challenges',
 	'classes',
 	'community',

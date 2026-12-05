@@ -29,7 +29,7 @@ the older one, nothing else reads them as study data, and they are deleted with 
   "times": ["18:00"],
   "quiet": { "start": "22:00", "end": "08:00" },
   "channels": { "email": false, "push": false, "device": false },
-  "people": { "friendRequests": true, "cheers": true, "social": true, "journal": true } }
+  "people": { "friendRequests": true, "cheers": true, "social": true, "journal": true, "challenges": true } }
 ```
 
 Parsing (`settings.json`, `op: "parse"`): not an object, or `version` not an integer ≥ 1: the defaults; a newer version
@@ -39,8 +39,9 @@ rest sort ascending and at most the first **3** count; none left (or not an arra
 malformed is the default `{start: "22:00", end: "08:00"}`; `null` is **no quiet hours**; an object with two valid
 times that differ is active (**start inclusive, end exclusive, wrapping midnight when `end <= start`**); start equal to
 end is none. `channels.<c>` (`email`, `push`, `device`): a boolean, else `false`. `people.<p>` (`friendRequests`, `cheers`, `social`,
-`journal`; #365): a boolean, else `true` — which notification items are pushed (`notifications/README.md`); `journal`
-also allows the journal sharing push and email (#59). A writer keeps every key it does not
+`journal`; #365; `challenges`, #364 part 2): a boolean, else `true` — which notification items are pushed
+(`notifications/README.md`); `journal` also allows the journal sharing push and email (#59); `challenges` a group
+challenge's new phase. A writer keeps every key it does not
 know and writes `version: 1`; a newer-version row is never overwritten.
 
 `enabled` is the master switch: off, nothing is sent or scheduled whatever else is set. `channels.push` allows web push

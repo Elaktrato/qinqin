@@ -37,3 +37,13 @@ describe('display helpers', () => {
 		expect(today(new Date(2026, 0, 5, 23, 0))).toBe('2026-01-05');
 	});
 });
+
+describe('Assigned to me in two sections (#364 part 2, Assigned board)', () => {
+	it('splits what is still to do (in Assigned order) from what is done', async () => {
+		const { splitDone } = await import('./assignments');
+		const a = (id: number, dueDate: string | null, done: 'marked' | 'auto' | null) => ({ id, dueDate, done });
+		const out = splitDone([a(1, null, 'marked'), a(2, '2026-12-09', null), a(3, '2026-12-07', null), a(4, '2026-12-01', 'auto')]);
+		expect(out.todo.map((x) => x.id)).toEqual([3, 2]);
+		expect(out.done.map((x) => x.id)).toEqual([4, 1]);
+	});
+});

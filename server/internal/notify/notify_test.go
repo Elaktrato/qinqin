@@ -205,6 +205,14 @@ func TestDecide(t *testing.T) {
 	if got := notify.Decide(off, notify.Cheer, true, "19:00"); got != notify.Skip {
 		t.Errorf("cheers switched off: %v", got)
 	}
+	if got := notify.Decide(on, notify.Challenge, true, "19:00"); got != notify.Send {
+		t.Errorf("a challenge phase with group challenges on: %v", got)
+	}
+	noChallenges := on
+	noChallenges.People.Challenges = false
+	if got := notify.Decide(noChallenges, notify.Challenge, true, "19:00"); got != notify.Skip {
+		t.Errorf("group challenges switched off: %v", got)
+	}
 	noPush := on
 	noPush.Channels.Push = false
 	if got := notify.Decide(noPush, notify.Cheer, true, "19:00"); got != notify.Skip {
@@ -247,5 +255,85 @@ func TestPusherSendsHeldPushesAfterTheQuietHours(t *testing.T) {
 	p.Tick(ctx)
 	if len(push.sent) != 1 || push.sent[0] != `{"v":1,"kind":"inbox","count":1,"route":"/notifications"}` {
 		t.Errorf("sent %v", push.sent)
+	}
+}
+
+// challengeWorld: ann and ben are members of Book club, whose challenge runs
+// 2026-12-01..10; both have push on and a subscription.
+func challengeWorld(t *testing.T) (*world, *fakePush, *notify.Pusher) {
+	t.Helper()
+	w := newWorld(t)
+	g := &groups.Store{DB: w.db, Now: func() time.Time { return w.now }}
+	club, err := g.Create(ctx, w.root, "Book club", "")
+	must(t, err)
+	for _, u := range []int64{w.ann, w.ben} {
+		_, _, err = g.SetMember(ctx, w.root, club.ID, u, groups.RoleMember)
+		must(t, err)
+		_, err = keyed.Put(ctx, w.db, u, nil, reminders.Key, json.RawMessage(`{"version":1,"enabled":true,"channels":{"push":true}}`), nil)
+		must(t, err)
+		_, err = w.db.Exec(`INSERT INTO push_subscriptions (user_id, endpoint, p256dh, auth, created_at) VALUES (?, 'https://push.example/'||?, 'BAAA', 'AAAA', 't')`, u, u)
+		must(t, err)
+	}
+	_, err = w.db.Exec(`INSERT INTO challenges (group_id, user_id, name, start_date, end_date, ranking, created_at)
+		VALUES (?, ?, 'Reach your unit', '2026-12-01', '2026-12-10', 0, 't')`, club.ID, w.root)
+	must(t, err)
+	push := &fakePush{}
+	p := &notify.Pusher{DB: w.db, Push: func(context.Context) (reminders.PushSender, error) { return push, nil },
+		Social: func(context.Context, int64) (bool, error) { return true, nil }}
+	return w, push, p
+}
+
+func TestPusherPushesANewChallengePhaseOnce(t *testing.T) {
+	w, push, p := challengeWorld(t)
+	// ben switched group challenges off: an item, no push (the inbox gets every item when he opens it).
+	_, err := keyed.Put(ctx, w.db, w.ben, nil, reminders.Key, json.RawMessage(`{"version":1,"enabled":true,"channels":{"push":true},"people":{"challenges":false}}`), nil)
+	must(t, err)
+	// 2026-12-07 10:00 Berlin: the challenge is past its middle.
+	p.Now = func() time.Time { return time.Date(2026, 12, 7, 9, 0, 0, 0, time.UTC) }
+	p.Tick(ctx)
+	p.Tick(ctx)
+	if len(push.sent) != 1 || push.sent[0] != `{"v":1,"kind":"inbox","count":1,"route":"/notifications"}` {
+		t.Fatalf("sent %v, want one inbox push for ann", push.sent)
+	}
+	items := w.list(t, w.ann)
+	if len(items) != 1 || items[0].Kind != notify.Challenge || items[0].Phase != "halfway" {
+		t.Errorf("ann's items %+v", items)
+	}
+	// The last day is a new phase: pushed again (ann read the first).
+	must(t, w.s.MarkRead(ctx, w.ann, nil))
+	p.Now = func() time.Time { return time.Date(2026, 12, 10, 9, 0, 0, 0, time.UTC) }
+	p.Tick(ctx)
+	if len(push.sent) != 2 {
+		t.Errorf("sent %v, want a second push for the last day", push.sent)
+	}
+}
+
+func TestChallengePushWaitsForTheQuietHoursAndNeedsSocial(t *testing.T) {
+	w, push, p := challengeWorld(t)
+	p.Social = func(_ context.Context, u int64) (bool, error) { return u == w.ann, nil }
+	// 23:30 in Berlin: held.
+	p.Now = func() time.Time { return time.Date(2026, 12, 5, 22, 30, 0, 0, time.UTC) }
+	p.Tick(ctx)
+	if len(push.sent) != 0 {
+		t.Fatalf("sent inside the quiet hours: %v", push.sent)
+	}
+	// ben's groups do not allow social: no item and no push for him.
+	if items := w.list(t, w.ben); len(items) != 0 {
+		t.Errorf("ben without social got %+v", items)
+	}
+	// 08:30 in Berlin: the held push goes once.
+	p.Now = func() time.Time { return time.Date(2026, 12, 6, 7, 30, 0, 0, time.UTC) }
+	p.Tick(ctx)
+	if len(push.sent) != 1 {
+		t.Errorf("sent %v, want the held push once", push.sent)
+	}
+	// Without a Social check the pass pushes nobody (the more private default).
+	p.Social = nil
+	_, err := w.db.Exec(`DELETE FROM notifications`)
+	must(t, err)
+	p.Now = func() time.Time { return time.Date(2026, 12, 7, 9, 0, 0, 0, time.UTC) }
+	p.Tick(ctx)
+	if len(push.sent) != 1 {
+		t.Errorf("sent %v without a social check", push.sent)
 	}
 }

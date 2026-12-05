@@ -1395,3 +1395,14 @@ tools) with the screens described. **Agent reviews only; no person has reviewed 
 - Second round (the same day): three advice lines for Say it outside a card, which has no grade
   (`study.speaking.advice.practiceBefore`, `practiceCompare`, `practiceSelf`: the card's lines without "grade
   yourself"), read by two more reviewer runs (R1, R2): all three OK from both, as drafted.
+## Community, part 2: groups, challenges, classes, safety sheets, banners (2026-12-05, #364 and #365)
+161 keys (the group page and its tools, challenges, classes, the safety sheets, friends' sharing and shared goal,
+Community's Lately and Shared, the profile's Shared part, the banner queue, the corrections tabs,
+`settings.reminders.people.challenges`), read by two native-Japanese teacher agents (R1, R2, `claude -p --effort high`)
+- Both: `entry.corrections.tab.decided` 審査済み (pairs with 審査待ち); `challenges.list.how` keeps „in any of their
+  workspaces“ (R1's wording); `friends.goal.sent` without さん (several names); `groups.admin.feedSub`
+  メンバーが共有したもの; `groups.admin.permissionsSub` サーバーの許可範囲内で制限; `groups.manage.startChallengesSub`
+  …だけが始められます; `groups.new.next` with the path in 「」; `groups.page.youAdmin` as a noun phrase in the meta line;
+  `safety.block.alsoReport` あわせて….
+- R1 only, taken: `friends.goal.perDay` 1日の学習時間（分）; `groups.class.page.deleteText` names whose study and list;
+  `groups.class.page.deleteTitle` with 「{title}」; `groups.manage.canLeaveSub` as two sentences.

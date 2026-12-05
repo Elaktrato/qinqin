@@ -17,6 +17,8 @@
 	import { t } from '#lib/i18n/index.ts';
 	import BlockDialog from '#lib/safety/BlockDialog.svelte';
 	import ReportDialog from '#lib/safety/ReportDialog.svelte';
+	import { formatRating } from '#lib/features/flashcards/shared/feedback.ts';
+	import { studyLang } from '#lib/i18n/lang.ts';
 	import { Button, IconButton, Menu, MenuItem, PageHead, Row, SectionHeading, Stat } from '#lib/ui/index.ts';
 	import { displayName, handleLine, languagesLine, personAction, profileLines, profileStats } from './view.ts';
 
@@ -32,6 +34,7 @@
 	const stats = $derived(profileStats(profile.shared));
 	const lines = $derived(profileLines(profile.shared));
 	const languages = $derived(languagesLine(profile));
+	const items = $derived(profile.sharedItems);
 	const self = $derived(profile.relation === 'self' && !preview);
 
 	let busy = $state(false);
@@ -136,10 +139,25 @@
 		</div>
 	{/if}
 
-	{#if lines.length > 0}
+	{#if lines.length > 0 || items}
 		<section aria-labelledby="profile-shared">
 			<SectionHeading id="profile-shared" text={t('profile.shared')} />
 			{#each lines as line, i (i)}<Row label={line} />{/each}
+			{#if items}
+				{#each items.decks as d (d.id)}
+					<Row label={d.name} lang={studyLang(d.language)} href={`/flashcards/shared/${d.id}`}
+						sub={[t('profile.sharedItems.deck', { count: d.words }), d.ratingCount > 0 ? t('profile.sharedItems.rating', { average: formatRating(d.ratingAverage), count: d.ratingCount }) : ''].filter(Boolean).join(' · ')} />
+				{/each}
+				{#each items.notes as n (n.id)}
+					<Row label={n.headword} href={`/entry/${n.entryId}`} sub={t('profile.sharedItems.mnemonic')} value={`▲ ${n.votes}`} />
+				{/each}
+				{#if items.noteCount > items.notes.length}
+					<p class="more">{t('profile.sharedItems.more', { count: items.noteCount })}</p>
+				{/if}
+				{#if items.decks.length === 0 && items.notes.length === 0 && self}
+					<p class="more">{t('profile.sharedItems.none')}</p>
+				{/if}
+			{/if}
 		</section>
 	{/if}
 
@@ -154,7 +172,7 @@
 		</section>
 	{/if}
 
-	<p class="note">{preview ? t('profile.preview.note') : self ? t('profile.note.self') : t('profile.note.other', { name })}</p>
+	<p class="note">{preview ? t('profile.preview.note') : self ? t('profile.note.self') : t('profile.note.otherShared', { name })}</p>
 </div>
 
 {#if dialog === 'report'}
@@ -217,8 +235,12 @@
 	.error {
 		color: var(--readable-bad);
 	}
-	.note {
+	.note,
+	.more {
 		color: var(--readable-muted);
 		font-size: var(--font-size-s);
+	}
+	.more {
+		margin: var(--space-2) 0 0;
 	}
 </style>

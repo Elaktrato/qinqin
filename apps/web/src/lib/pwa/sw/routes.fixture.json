@@ -972,6 +972,10 @@
 		"access": "user"
 	},
 	{
+		"pattern": "GET /api/shared-notes",
+		"access": "user"
+	},
+	{
 		"pattern": "GET /api/starter-sets",
 		"access": "public"
 	},

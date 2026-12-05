@@ -26,14 +26,8 @@
 		restrictedTarget,
 		routeAccess
 	} from '#lib/routing/routeAccess.ts';
-	import UpdateBanner from '#lib/pwa/UpdateBanner.svelte';
+	import NoticeBanners from '#lib/banners/NoticeBanners.svelte';
 	import OfflineNote from '#lib/frame/OfflineNote.svelte';
-	import MaintenanceBanner from '#lib/maintenance/MaintenanceBanner.svelte';
-	import AnnouncementBanners from '#lib/announcements/AnnouncementBanners.svelte';
-	import SafetyWarnings from '#lib/safety/SafetyWarnings.svelte';
-	import FriendNudges from '#lib/friends/FriendNudges.svelte';
-	import ChallengeNotices from '#lib/challenges/ChallengeNotices.svelte';
-	import ShareNotices from '#lib/journalshare/ShareNotices.svelte';
 	import { persistOnceNow } from '#lib/pwa/install.ts';
 	import { prepareActiveWorkspace } from '#lib/pwa/prepareRuntime.ts';
 	import { startReminders } from '#lib/reminders/runtime.ts';
@@ -449,10 +443,9 @@
 		<!-- The page: a raised panel on the window frame (desktop), the
 		     whole width on the phone. Notices about the page sit at its top. -->
 		<div class="panel">
-			<UpdateBanner />
 			<OfflineNote />
-			<MaintenanceBanner />
-			{#if signedIn && !restricted && session !== null}<AnnouncementBanners {session} /><SafetyWarnings {session} /><FriendNudges {session} /><ChallengeNotices {session} /><ShareNotices {session} />{/if}
+			<!-- One notice at a time, the most important first (#365 Banners board). -->
+			<NoticeBanners session={signedIn && !restricted ? session : null} />
 			{#if workspaceError && signedIn && !restricted}
 				<p class="workspace-error" role="alert">
 					{workspaceError}

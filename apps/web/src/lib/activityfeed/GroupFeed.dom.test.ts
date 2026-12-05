@@ -45,8 +45,8 @@ afterEach(() => {
 	vi.clearAllMocks();
 });
 
-describe('GroupFeed (#335)', () => {
-	it('lists members’ milestones and applauds once', async () => {
+describe('GroupFeed (#335; #364 GroupFeed board)', () => {
+	it('lists members’ milestones, applauds once and offers the person menu', async () => {
 		vi.mocked(api.groupFeed).mockResolvedValue([base]);
 		vi.mocked(api.reactToItem).mockResolvedValue({ reactions: 3, reacted: true });
 		render(GroupFeed, { props: { groupId: 3 }, context: ctx.context });
@@ -57,15 +57,16 @@ describe('GroupFeed (#335)', () => {
 		expect(api.reactToItem).toHaveBeenCalledWith(3, base, true);
 		const after = await screen.findByRole('button', { name: 'Applaud tom (3 so far)' });
 		expect(after.getAttribute('aria-pressed')).toBe('true');
-		expect(screen.getByRole('button', { name: 'Report tom' })).toBeTruthy();
+		expect(screen.getByRole('button', { name: 'More for tom' })).toBeTruthy();
 	});
 
 	it('starts with everything off and previews exactly the kinds switched on', async () => {
 		vi.mocked(api.groupFeed).mockResolvedValue([]);
 		render(GroupFeed, { props: { groupId: 3 }, context: ctx.context });
 		expect(await screen.findByText('No shared milestones in the last 30 days.')).toBeTruthy();
-		const group = screen.getByRole('checkbox', { name: 'Share my milestones with this group' }) as HTMLInputElement;
-		expect(group.checked).toBe(false);
+		await fireEvent.click(screen.getByRole('tab', { name: 'Your sharing' }));
+		const group = await screen.findByRole('switch', { name: 'Share my milestones with this group' });
+		expect(group.getAttribute('aria-checked')).toBe('false');
 		for (const box of screen.getAllByRole('checkbox')) expect((box as HTMLInputElement).checked).toBe(false);
 		expect(screen.getByText('Nothing to show for the milestones you switched on.')).toBeTruthy();
 		expect(screen.getByText('This group sees none of this until you share with it.')).toBeTruthy();
@@ -79,10 +80,20 @@ describe('GroupFeed (#335)', () => {
 		vi.mocked(api.loadFeedSharing).mockResolvedValue({ kinds: { ...off }, groups: [8] });
 		vi.mocked(api.saveFeedSharing).mockImplementation(async (s) => s);
 		render(GroupFeed, { props: { groupId: 3 }, context: ctx.context });
-		await fireEvent.click(await screen.findByRole('checkbox', { name: 'Share my milestones with this group' }));
+		await fireEvent.click(await screen.findByRole('tab', { name: 'Your sharing' }));
+		await fireEvent.click(await screen.findByRole('switch', { name: 'Share my milestones with this group' }));
 		await fireEvent.click(screen.getByRole('checkbox', { name: 'Streaks of 7 days and more' }));
 		await fireEvent.click(screen.getByRole('button', { name: 'Save sharing' }));
 		await waitFor(() => expect(api.saveFeedSharing).toHaveBeenCalledWith({ kinds: { ...off, streak: true }, groups: [8, 3] }));
 		expect(await screen.findByText('Saved.')).toBeTruthy();
+	});
+
+	it('latest: the newest three with a way to all of them, nothing while there is none', async () => {
+		vi.mocked(api.groupFeed).mockResolvedValue([base, { ...base, id: 'b' }, { ...base, id: 'c' }, { ...base, id: 'd' }]);
+		render(GroupFeed, { props: { groupId: 3, latest: true }, context: ctx.context });
+		expect(await screen.findByRole('heading', { name: 'Latest' })).toBeTruthy();
+		expect(screen.getAllByText('tom reached a 30-day streak')).toHaveLength(3);
+		expect(screen.getByRole('link', { name: 'All milestones' }).getAttribute('href')).toBe('/groups/3/feed');
+		expect(api.loadFeedSharing).not.toHaveBeenCalled();
 	});
 });

@@ -974,6 +974,10 @@
 			"class": "read"
 		},
 		{
+			"pattern": "GET /api/shared-notes",
+			"class": "read"
+		},
+		{
 			"pattern": "GET /api/starter-sets",
 			"class": "read"
 		},

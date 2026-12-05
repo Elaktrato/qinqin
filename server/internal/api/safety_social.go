@@ -63,6 +63,7 @@ var socialRoutes = map[string]string{
 	"GET /api/library/books/{id}/shared-highlights": "list: each highlight's author (libraryReach)",
 	// Shared notes (#332): every one also checks the other person's shareNotes permission (noteReach).
 	"GET /api/entries/{id}/shared-notes":  "list: each note's author, also of an anonymous note (noteReach)",
+	"GET /api/shared-notes":               "list: each note's author on the caller's words, also of an anonymous note (noteReach)",
 	"POST /api/entries/{id}/shared-notes": "the audience: none is reached here; each reader's list checks the author",
 	"PUT /api/shared-notes/{id}/vote":     "the note's author (noteReach)",
 	// Dictionary corrections (#333): a suggestion reaches only the scope's reviewers.

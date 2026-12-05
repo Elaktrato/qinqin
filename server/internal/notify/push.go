@@ -84,6 +84,9 @@ type Pusher struct {
 	Every  time.Duration
 	Logf   func(string, ...any)
 	Paused func(ctx context.Context) bool
+	// Social reports whether a person's groups allow `social` (#319): only
+	// then does the challenge pass reach them. nil: nobody (the private default).
+	Social func(ctx context.Context, userID int64) (bool, error)
 }
 
 func (p *Pusher) now() time.Time {
@@ -109,13 +112,15 @@ func (p *Pusher) Run(ctx context.Context) {
 	}
 }
 
-// Tick sends each held push whose person is out of their quiet hours and
-// still has something unread; a person who switched push off in between
-// gets nothing, and the hold is dropped.
+// Tick tells about new challenge phases (challengePass), then sends each
+// held push whose person is out of their quiet hours and still has something
+// unread; a person who switched push off in between gets nothing, and the
+// hold is dropped.
 func (p *Pusher) Tick(ctx context.Context) {
 	if p.Push == nil || (p.Paused != nil && p.Paused(ctx)) {
 		return
 	}
+	p.challengePass(ctx)
 	rows, err := p.DB.QueryContext(ctx, `SELECT user_id FROM notification_push WHERE held = 1`)
 	if err != nil {
 		p.logf("notify: held: %v", err)
@@ -166,5 +171,85 @@ func (p *Pusher) Tick(ctx context.Context) {
 func (p *Pusher) logf(f string, a ...any) {
 	if p.Logf != nil {
 		p.Logf(f, a...)
+	}
+}
+
+// challengePass is the push for group challenge phases (#364 part 2): a
+// challenge phase has no moment of its own (the inbox sweeps it in when it is
+// read), so every tick looks at the people who could be told — an active
+// member of a group with a running challenge, a push subscription, reminders
+// on with the push channel and the `challenges` people switch, and `social`
+// allowed — sweeps their phases in, and tells about a new one by the push
+// rule (Decide: the first unread item, held by the quiet hours).
+func (p *Pusher) challengePass(ctx context.Context) {
+	if p.Social == nil {
+		return
+	}
+	now := p.now()
+	// Learner days lie within a day of the server's date.
+	lo, hi := now.AddDate(0, 0, -1).Format(time.DateOnly), now.AddDate(0, 0, 1).Format(time.DateOnly)
+	rows, err := p.DB.QueryContext(ctx, `SELECT DISTINCT m.user_id FROM group_members m
+		JOIN challenges c ON c.group_id = m.group_id
+		WHERE m.status = 'active' AND c.start_date <= ? AND c.end_date >= ?
+		AND EXISTS (SELECT 1 FROM push_subscriptions s WHERE s.user_id = m.user_id) ORDER BY m.user_id`, hi, lo)
+	if err != nil {
+		p.logf("notify: challenge pass: %v", err)
+		return
+	}
+	var users []int64
+	for rows.Next() {
+		var id int64
+		if rows.Scan(&id) == nil {
+			users = append(users, id)
+		}
+	}
+	rows.Close()
+	st := &Store{DB: p.DB, Now: p.Now}
+	for _, u := range users {
+		if ctx.Err() != nil {
+			return
+		}
+		set, err := reminders.LoadSettings(ctx, p.DB, u)
+		if err != nil || !set.Enabled || !set.Channels.Push || !set.People.On(PushSwitch(Challenge)) {
+			continue
+		}
+		if ok, err := p.Social(ctx, u); err != nil || !ok {
+			continue
+		}
+		before, err := st.Unread(ctx, u)
+		if err != nil {
+			continue
+		}
+		added, err := st.SweepChallenges(ctx, u, now)
+		if err != nil {
+			p.logf("notify: challenge pass: %v", err)
+			continue
+		}
+		if added == 0 {
+			continue
+		}
+		local, err := LocalClock(ctx, p.DB, u, now)
+		if err != nil {
+			continue
+		}
+		switch Decide(set, Challenge, before == 0, local) {
+		case Hold:
+			if err := st.SetHeld(ctx, u); err != nil {
+				p.logf("notify: %v", err)
+			}
+		case Send:
+			unread, err := st.Unread(ctx, u)
+			if err != nil || unread == 0 {
+				continue
+			}
+			if sender, err := p.Push(ctx); err == nil && sender != nil {
+				if _, _, err := reminders.SendCount(ctx, p.DB, sender, u, KindInbox, unread, InboxRoute, now); err != nil {
+					p.logf("notify: push: %v", err)
+				}
+			}
+			if err := st.Sent(ctx, u); err != nil {
+				p.logf("notify: %v", err)
+			}
+		}
 	}
 }

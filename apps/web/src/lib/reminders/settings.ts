@@ -10,7 +10,7 @@ export type ReminderKind = (typeof REMINDER_KINDS)[number];
 export const REMINDER_CHANNELS = ['email', 'push', 'device'] as const;
 export type ReminderChannel = (typeof REMINDER_CHANNELS)[number];
 /** The notification items told by push (#365, docs/contracts/notifications/); the inbox gets every item. */
-export const PEOPLE_SWITCHES = ['friendRequests', 'cheers', 'social', 'journal'] as const;
+export const PEOPLE_SWITCHES = ['friendRequests', 'cheers', 'social', 'journal', 'challenges'] as const;
 export type PeopleSwitch = (typeof PEOPLE_SWITCHES)[number];
 export const MAX_TIMES = 3;
 export const DEFAULT_TIME = '18:00';
@@ -59,7 +59,7 @@ export function defaultReminderSettings(): ReminderSettings {
 		times: [DEFAULT_TIME],
 		quiet: { start: '22:00', end: '08:00' },
 		channels: { email: false, push: false, device: false },
-		people: { friendRequests: true, cheers: true, social: true, journal: true }
+		people: { friendRequests: true, cheers: true, social: true, journal: true, challenges: true }
 	};
 }
 

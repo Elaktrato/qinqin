@@ -27,29 +27,31 @@ test('banners, dismissal, the list, and a group admin writing to the group', asy
 	try {
 		// The group admin writes to the group on the group's page.
 		const note = `Homework ${tag}`;
-		await page.goto(`/groups/${group.id}`);
+		await page.goto(`/groups/${group.id}/admin/announcements`);
 		await page.getByRole('textbox', { name: msg('announcements.editor.title'), exact: true }).first().fill(note);
 		await page.getByRole('textbox', { name: msg('announcements.editor.body'), exact: true }).first().fill('Page 12');
 		await page.getByRole('button', { name: msg('announcements.editor.publish'), exact: true }).click();
 		await expect(page.getByRole('list', { name: msg('announcements.manage.title') })).toContainText(note);
 
-		// The banners: the important one first; the body's markup is text, its address a link.
+		// The banners, one at a time (#365): the important one first; the body's markup is text, its address a link.
 		await page.goto('/');
-		const banners = page.locator('.announcement-banners section');
-		await expect(banners).toHaveCount(2);
-		await expect(banners.first()).toContainText(everyone);
-		await expect(banners.first()).toContainText('<b>not bold</b>');
-		await expect(banners.first().getByRole('link', { name: 'https://example.org/status' })).toHaveAttribute('rel', 'noopener noreferrer nofollow');
-		await expect(banners.nth(1)).toContainText(msg('announcements.from.group', { name: `Class ${tag}` }));
-		await expectNoSidewaysScroll(page, 'Home with banners');
+		const first = page.getByRole('region', { name: everyone });
+		await expect(first).toBeVisible();
+		await expect(first).toContainText('<b>not bold</b>');
+		await expect(first.getByRole('link', { name: 'https://example.org/status' })).toHaveAttribute('rel', 'noopener noreferrer nofollow');
+		await expect(page.getByRole('region', { name: note })).toHaveCount(0);
+		await expectNoSidewaysScroll(page, 'Home with a banner');
+		await first.getByRole('button', { name: msg('banners.next') }).click();
+		const second = page.getByRole('region', { name: note });
+		await expect(second).toContainText(msg('announcements.from.group', { name: `Class ${tag}` }));
 
 		// Dismissing hides it for this person, also after a reload; the list keeps it.
 		await page.getByRole('button', { name: msg('announcements.banner.dismiss', { title: note }) }).click();
-		await expect(banners).toHaveCount(1);
+		await expect(page.getByRole('region', { name: note })).toHaveCount(0);
 		await page.reload();
-		await expect(page.locator('.announcement-banners section')).toHaveCount(1);
+		await expect(page.getByRole('region', { name: everyone })).toBeVisible();
 		await page.goto('/announcements');
-		const list = page.getByRole('list', { name: msg('announcements.title') });
+		const list = page.getByRole('main');
 		await expect(list).toContainText(note);
 		await expect(list).toContainText(everyone);
 
@@ -62,7 +64,7 @@ test('banners, dismissal, the list, and a group admin writing to the group', asy
 		const ctx = await browser.newContext({ viewport: PHONE, storageState: await sessionState(baseURL!, username, password) });
 		const other = await ctx.newPage();
 		await other.goto('/announcements');
-		const theirs = other.getByRole('list', { name: msg('announcements.title') });
+		const theirs = other.getByRole('main');
 		await expect(theirs).toContainText(everyone);
 		await expect(theirs).not.toContainText(note);
 		await ctx.close();

@@ -3,6 +3,7 @@
 // pages stay thin.
 import type { Challenge, ChallengeKind, KindSpec } from '#lib/api/challenges.ts';
 import { t, type MessageKey } from '#lib/i18n/index.ts';
+import { daysBetweenDates } from '#lib/time/studyDay.ts';
 
 export const KIND_LABELS: Record<ChallengeKind, MessageKey> = {
 	reviews: 'challenges.kind.reviews',
@@ -69,4 +70,24 @@ export function noticeText(c: Pick<Challenge, 'name' | 'notice'>): string {
 	if (c.notice === 'met') return t('challenges.notice.met', { name: c.name });
 	if (c.notice === 'endsSoon') return t('challenges.notice.endsSoon', { name: c.name });
 	return '';
+}
+
+/** splitChallenges: running and upcoming (in the server's order) apart from finished (the latest end first). */
+export function splitChallenges<T extends Pick<Challenge, 'start' | 'end'>>(list: readonly T[], today: string): { running: T[]; finished: T[] } {
+	const running = list.filter((c) => stateOn(c, today) !== 'ended');
+	const finished = list.filter((c) => stateOn(c, today) === 'ended').sort((a, b) => (a.end < b.end ? 1 : a.end > b.end ? -1 : 0));
+	return { running, finished };
+}
+
+/** daysLeft: the learner days from today to end, both counted (0 once it ended). */
+export function daysLeft(end: string, today: string): number {
+	return Math.max(0, daysBetweenDates(today, end) + 1);
+}
+
+/** leftText words the days left of a running challenge ("4 days left", "Last day", "Ended"). */
+export function leftText(end: string, today: string): string {
+	const n = daysLeft(end, today);
+	if (n === 0) return t('challenges.card.ended');
+	if (n === 1) return t('challenges.card.lastDay');
+	return t('challenges.card.left', { count: n });
 }

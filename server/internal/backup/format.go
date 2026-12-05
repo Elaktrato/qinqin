@@ -211,6 +211,7 @@ type ProfilePrivacy struct {
 	Goal          string `json:"goal"`
 	Week          string `json:"week"`
 	Course        string `json:"course"`
+	Shared        string `json:"shared,omitempty"` // #364 part 2; absent in older archives
 	GroupRequests bool   `json:"groupRequests"`
 }
 

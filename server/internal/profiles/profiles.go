@@ -136,7 +136,7 @@ func PreviewRelation(as string) (Relation, bool) {
 
 // Parts are the parts of a profile that have an audience, in the order the
 // privacy table lists them.
-var Parts = []string{"about", "streak", "goal", "week", "course"}
+var Parts = []string{"about", "streak", "goal", "week", "course", "shared"}
 
 // Privacy is a person's audience table.
 type Privacy struct {
@@ -145,6 +145,9 @@ type Privacy struct {
 	Goal   Audience `json:"goal"`
 	Week   Audience `json:"week"`
 	Course Audience `json:"course"`
+	// Shared: the decks and named mnemonics the person shared (#364 part 2),
+	// as their profile lists them; only what the viewer already sees.
+	Shared Audience `json:"shared"`
 	// GroupRequests: the person appears in the friend candidates of the group
 	// admins and members their groups show them (#236).
 	GroupRequests bool `json:"groupRequests"`
@@ -219,10 +222,10 @@ func (s *Store) stamp() string { return s.clock().Format(time.RFC3339) }
 
 // PrivacyOf reads a person's audience table (DefaultPrivacy without a row).
 func (s *Store) PrivacyOf(ctx context.Context, userID int64) (Privacy, error) {
-	var about, streak, goal, week, course int64
+	var about, streak, goal, week, course, shared int64
 	var requests bool
-	err := s.DB.QueryRowContext(ctx, `SELECT about, streak, goal, week, course, group_requests <> 0 FROM friend_sharing WHERE user_id = ?`, userID).
-		Scan(&about, &streak, &goal, &week, &course, &requests)
+	err := s.DB.QueryRowContext(ctx, `SELECT about, streak, goal, week, course, shared, group_requests <> 0 FROM friend_sharing WHERE user_id = ?`, userID).
+		Scan(&about, &streak, &goal, &week, &course, &shared, &requests)
 	if errors.Is(err, sql.ErrNoRows) {
 		return DefaultPrivacy(), nil
 	}
@@ -230,16 +233,17 @@ func (s *Store) PrivacyOf(ctx context.Context, userID int64) (Privacy, error) {
 		return Privacy{}, fmt.Errorf("profiles: read privacy: %w", err)
 	}
 	return Privacy{About: AudienceOf(about), Streak: AudienceOf(streak), Goal: AudienceOf(goal), Week: AudienceOf(week),
-		Course: AudienceOf(course), GroupRequests: requests}, nil
+		Course: AudienceOf(course), Shared: AudienceOf(shared), GroupRequests: requests}, nil
 }
 
 // SetPrivacy replaces a person's audience table.
 func (s *Store) SetPrivacy(ctx context.Context, userID int64, p Privacy) error {
-	_, err := s.DB.ExecContext(ctx, `INSERT INTO friend_sharing (user_id, streak, goal, week, course, about, group_requests, updated_at)
-		VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+	_, err := s.DB.ExecContext(ctx, `INSERT INTO friend_sharing (user_id, streak, goal, week, course, about, shared, group_requests, updated_at)
+		VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
 		ON CONFLICT (user_id) DO UPDATE SET streak = excluded.streak, goal = excluded.goal, week = excluded.week,
-		course = excluded.course, about = excluded.about, group_requests = excluded.group_requests, updated_at = excluded.updated_at`,
-		userID, int(p.Streak), int(p.Goal), int(p.Week), int(p.Course), int(p.About), p.GroupRequests, s.stamp())
+		course = excluded.course, about = excluded.about, shared = excluded.shared, group_requests = excluded.group_requests,
+		updated_at = excluded.updated_at`,
+		userID, int(p.Streak), int(p.Goal), int(p.Week), int(p.Course), int(p.About), int(p.Shared), p.GroupRequests, s.stamp())
 	if err != nil {
 		return fmt.Errorf("profiles: save privacy: %w", err)
 	}

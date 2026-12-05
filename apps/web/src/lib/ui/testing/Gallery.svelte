@@ -95,6 +95,9 @@
 	import MeterRow from '../MeterRow.svelte';
 	import PartsTree from '../PartsTree.svelte';
 	import WordRow from '../WordRow.svelte';
+	import ProgressRow from '../ProgressRow.svelte';
+	import StarRating from '../StarRating.svelte';
+	import CommentRow from '../CommentRow.svelte';
 
 	const icons = Object.keys(LUCIDE_NAMES) as IconName[];
 	const places: { id: string; label: string; href: string; icon: IconName }[] = [
@@ -627,6 +630,35 @@
 		</div>
 	</section>
 
+	<section data-gallery="ProgressRow StarRating CommentRow">
+		<SectionHeading text="Community: progress, stars and comments" />
+		<div class="phone">
+			<ProgressRow label="Mei" sub="100 of 100 reviews" value={100} max={100} valueText="Done" done href="#mei">
+				{#snippet lead()}<Face name="Mei" size="m" />{/snippet}
+			</ProgressRow>
+			<ProgressRow label="Elak (you)" sub="Reviews" value={64} max={80} valueText="64 of 80">
+				{#snippet lead()}<Face name="Elak" size="m" />{/snippet}
+			</ProgressRow>
+			<div class="row">
+				<StarRating label="Your rating" value={4} starLabel={(n) => `${n} stars`} onchange={() => {}} />
+				<StarRating label="4.6 of 5 from 23 ratings" value={4.6} />
+			</div>
+			<CommentRow name="Mei" meta="2 days ago" text={'Exactly the words I needed at the market.\nThe measure words are a nice touch.'}>
+				{#snippet lead()}<Face name="Mei" size="m" />{/snippet}
+				{#snippet metaExtra()}<StarRating label="5 of 5" value={5} />{/snippet}
+				{#snippet actions()}<Button variant="plain">Reply</Button><Button variant="plain" tone="muted">Report</Button>{/snippet}
+				{#snippet replies()}
+					<CommentRow reply name="Ana (author)" meta="yesterday" text="Thanks! Fruit names are coming next.">
+						{#snippet lead()}<Face name="Ana" size="s" />{/snippet}
+					</CommentRow>
+				{/snippet}
+			</CommentRow>
+			<CommentRow name="Sam" meta="today" note="Reported by you · hidden until an admin looks at it" text="…">
+				{#snippet lead()}<Face name="Sam" size="m" />{/snippet}
+			</CommentRow>
+		</div>
+	</section>
+
 	<section data-gallery="TrendLine ShareBar MonthDots DayStack">
 		<SectionHeading text="Progress: reviews, time, the month and the forecast" />
 		<div class="phone">
@@ -719,6 +751,8 @@
 			<UndoStrip message="Card suspended" onaction={noop} floating={false} duration={0} />
 			<Banner heading="New version" actionLabel="Reload" onaction={noop} dismissLabel="Dismiss" ondismiss={noop}><p>qinqin 0.11.1 is ready.</p></Banner>
 			<Banner tone="important" heading="Maintenance"><p>Read-only until 22:30. Your reviews wait on this phone.</p></Banner>
+			<Banner heading="Mei nudged you" actionLabel="Study now" actionHref="#study" dismissLabel="Dismiss" ondismiss={noop}
+				queue={{ text: '2 of 5', nextLabel: 'Next', onnext: noop }}><p>Ten minutes before bed?</p></Banner>
 		</div>
 	</section>
 

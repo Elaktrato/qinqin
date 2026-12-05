@@ -19,7 +19,8 @@
 		streak: 'profile.privacy.part.streak',
 		goal: 'profile.privacy.part.goal',
 		week: 'profile.privacy.part.week',
-		course: 'profile.privacy.part.course'
+		course: 'profile.privacy.part.course',
+		shared: 'profile.privacy.part.shared'
 	};
 	const AUDIENCE_SUB: Record<Audience, MessageKey> = {
 		me: 'profile.audience.meSub',

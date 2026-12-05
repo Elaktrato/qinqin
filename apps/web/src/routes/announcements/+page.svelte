@@ -9,4 +9,4 @@
 	<title>{pageTitle(t('announcements.title'))}</title>
 </svelte:head>
 
-<AnnouncementsPage />
+<div class="page-body"><AnnouncementsPage /></div>

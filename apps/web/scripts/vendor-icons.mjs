@@ -126,6 +126,7 @@ export const WANTED = {
 	'sign-in': 'log-in',
 	'sign-out': 'log-out',
 	sliders: 'sliders-horizontal',
+	star: 'star',
 	sound: 'volume-2',
 	stats: 'chart-no-axes-column',
 	stop: 'square',

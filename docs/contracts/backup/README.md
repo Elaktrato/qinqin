@@ -25,7 +25,7 @@ account.json             {username, timeZones [{zone, from, createdAt}], feature
                          blocks optional (#329): [{username, blockedAt}]; warnings optional (#329): [{source server|group,
                          group name|null, reason, message, createdAt, seenAt|null}], both for information only;
                          profile optional (#364): {name, about, tint|null, languages, privacy {about, streak, goal, week,
-                         course: me|friends|groups|everyone, groupRequests}}; notifications optional (#365): [{kind, at,
+                         course, shared (optional, #364 part 2): me|friends|groups|everyone, groupRequests}}; notifications optional (#365): [{kind, at,
                          read, actor username|null, subject, detail, phase, count}], newest first; both for information
                          only: a restore never writes them (what others see changes only by the person's own hand;
                          the inbox names this server's people)

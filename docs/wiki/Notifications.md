@@ -15,13 +15,15 @@ blocked never shows up there.
 ## Push
 
 **Settings → Notifications** decides what is also told outside the app. Push needs reminders and the push channel on
-(both off at first); then the **People** switches choose friend requests, cheers, replies comments and upvotes, and
-journal corrections. A push says only how many new notifications there are, never a name. One push per batch: you
+(both off at first); then the **People** switches choose friend requests, cheers, replies comments and upvotes,
+journal corrections and group challenges (a challenge's start, middle and last day). A push says only how many new notifications there are, never a name. One push per batch: you
 get one when something arrives and nothing else is unread. Inside your **quiet hours** a push waits until they end;
 the bell inside the app always shows everything, whatever you choose.
 
-Challenges, announcements and accepted corrections are shown in the bell only. The banners (announcements, nudges,
-challenge notices) stay as they were.
+Announcements and accepted corrections are shown in the bell only. **Banners** at the top of the page show one at a
+time, the most important first (maintenance, a moderator's warning, important announcements, a new version, adding an
+email address, announcements, nudges, challenge notices, journal shares), with **Next** while there are more; the ones
+about people and groups are in the bell too.
 
 ## Your data
 

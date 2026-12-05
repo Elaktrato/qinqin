@@ -2,7 +2,12 @@
  "version": 2,
  "rule": "shared-notes/api",
  "note": "The answers of the shared notes routes (#332, README.md). Decoded by Go (server/internal/sharednotes/contract_test.go: the limits; server/internal/api/contract_shared_notes_test.go: live answers have exactly these shapes) and by the web (apps/web/src/lib/notes/sharedNotes.test.ts). author is null for another user's anonymous note; group null means the whole server, or all of the author's groups when allGroups is true (#361); hidden is true only on the author's own hidden note.",
- "limits": {"maxChars": 1000, "maxPerEntry": 5, "maxList": 200, "maxLanguage": 35, "budgets": {"publish": 10}},
+ "limits": {"maxChars": 1000, "maxPerEntry": 5, "maxList": 200, "maxLanguage": 35, "maxForWords": 20, "budgets": {"publish": 10}},
+ "forWords": {
+  "route": "GET /api/shared-notes?workspace={id}",
+  "note": "#364 part 2: notes other people shared on the entries of the caller's cards in one of their workspaces, each with the word as the caller's card writes it.",
+  "answer": {"notes": [{"id": 12, "entryId": 7001, "text": "女 + 子 = a woman with her child: good", "language": "en", "group": null, "allGroups": false, "anonymous": false, "author": {"userId": 9, "username": "tom"}, "mine": false, "votes": 3, "voted": true, "hidden": false, "createdAt": "2026-12-02T09:00:00Z", "updatedAt": "2026-12-02T09:00:00Z", "headword": "好"}]}
+ },
  "list": {
   "route": "GET /api/entries/{id}/shared-notes",
   "answer": {"notes": [

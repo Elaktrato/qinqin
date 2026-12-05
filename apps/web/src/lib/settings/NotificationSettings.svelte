@@ -70,7 +70,8 @@
 		friendRequests: { label: 'settings.reminders.people.friendRequests' },
 		cheers: { label: 'settings.reminders.people.cheers' },
 		social: { label: 'settings.reminders.people.social' },
-		journal: { label: 'settings.reminders.people.journal' }
+		journal: { label: 'settings.reminders.people.journal' },
+		challenges: { label: 'settings.reminders.people.challenges' }
 	};
 	const SPARE_TIMES = ['09:00', '12:00', '20:00', '07:00', '15:00'];
 	const PUSH_FAILURE: Record<string, MessageKey> = {

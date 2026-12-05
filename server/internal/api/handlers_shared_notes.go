@@ -10,6 +10,7 @@ import (
 	"qinqin/internal/notify"
 	"qinqin/internal/permissions"
 	"qinqin/internal/sharednotes"
+	"qinqin/internal/workspaces"
 )
 
 // Shared mnemonics and notes on entries (#332, docs/contracts/shared-notes/):
@@ -257,4 +258,43 @@ func (s *server) handleVoteSharedNote(w http.ResponseWriter, r *http.Request) {
 			Key: "upvote:" + strconv.FormatInt(n.ID, 10), Count: votes})
 	}
 	writeJSON(w, http.StatusOK, map[string]any{"votes": votes, "voted": voted})
+}
+
+// handleNotesForWords serves GET /api/shared-notes?workspace=<id>: {notes},
+// the notes other people shared on the entries of the caller's cards in one
+// of their workspaces (#364 part 2, the Shared tab's "Mnemonics for your
+// words"), each with the word as the caller's card writes it; authors out of
+// reach (noteReach) are left out. Another person's workspace is 404.
+func (s *server) handleNotesForWords(w http.ResponseWriter, r *http.Request) {
+	u := s.requireUser(w, r)
+	if u == nil {
+		return
+	}
+	ws, err := strconv.ParseInt(r.URL.Query().Get("workspace"), 10, 64)
+	if err != nil || ws <= 0 {
+		writeError(w, http.StatusBadRequest, "bad_request", "workspace must be a workspace id.")
+		return
+	}
+	if _, err := workspaces.Language(r.Context(), s.db, u.ID, ws); errors.Is(err, workspaces.ErrNotFound) {
+		writeError(w, http.StatusNotFound, "workspace_not_found", "No such workspace.")
+		return
+	} else if err != nil {
+		writeInternal(w, r)
+		return
+	}
+	blocked, err := s.blockedPeers(r, u)
+	if err != nil {
+		writeInternal(w, r)
+		return
+	}
+	authors := &noteAuthors{s: s, r: r, me: u.ID, blocked: blocked, seen: map[int64]bool{}}
+	notes, err := s.sharedNotesStore().ForWords(r.Context(), u.ID, ws, authors.keep)
+	if err == nil {
+		err = authors.failed
+	}
+	if err != nil {
+		sharedNoteFail(w, r, err)
+		return
+	}
+	writeJSON(w, http.StatusOK, map[string]any{"notes": notes})
 }

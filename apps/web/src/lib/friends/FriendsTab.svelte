@@ -90,7 +90,7 @@
 			{/if}
 
 			<p class="quiet">{t('friends.sharing.note')}</p>
-			<Button variant="plain" href="/profile/privacy">{t('friends.sharing.change')}</Button>
+			<Button variant="plain" href="/community/sharing">{t('friends.sharing.change')}</Button>
 		{/snippet}
 	</LoadState>
 </div>

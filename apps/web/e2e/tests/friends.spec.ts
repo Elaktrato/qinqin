@@ -53,20 +53,24 @@ test('ask, accept, share, cheer and a shared goal', async ({ page, browser, base
 	await expectNoSidewaysScroll(page, 'a friend’s profile');
 	await page.getByRole('button', { name: msg('profile.action.cheerNamed', { name: friend }) }).click();
 	await expect(page.getByText(msg('friends.nudge.sent', { name: friend }))).toBeVisible();
+	// The shared goal sheet (#364 SharedGoal board): the friend checked, 30 minutes on the stepper.
 	await page.getByRole('button', { name: msg('friends.goal.proposeNamed', { name: friend }) }).click();
-	await expect(page.getByText(msg('friends.goal.proposed', { minutes: 20, name: friend }))).toBeVisible();
+	const sheet = page.getByRole('dialog', { name: msg('friends.goal.sheetTitle') });
+	await expect(sheet.getByRole('checkbox', { name: friend })).toBeChecked();
+	await sheet.getByRole('button', { name: msg('friends.goal.propose'), exact: true }).click();
+	await expect(page.getByText(msg('friends.goal.proposed', { minutes: 30, name: friend }))).toBeVisible();
 
 	// The friend sees the nudge once and accepts the goal on the learner's profile.
 	const ctx = await browser.newContext({ viewport: PHONE, storageState: await sessionState(baseURL!, friend, password) });
 	const other = await ctx.newPage();
 	await other.goto('/');
-	const banner = other.locator('.friend-nudges section');
+	const banner = other.getByRole('region', { name: msg('friends.nudges.heading') });
 	await expect(banner).toContainText(msg('friends.nudges.keepGoing', { name: me.username }));
 	await expectNoSidewaysScroll(other, 'the nudge banner');
 	await other.getByRole('button', { name: msg('friends.nudges.close') }).click();
 	await expect(banner).toHaveCount(0);
 	await other.goto(`/people/${me.id}`);
-	await expect(other.getByText(msg('friends.goal.offer', { minutes: 20, name: me.username }))).toBeVisible();
+	await expect(other.getByText(msg('friends.goal.offer', { minutes: 30, name: me.username }))).toBeVisible();
 	await other.getByRole('button', { name: msg('friends.goal.accept') }).click();
 	await expect(other.getByText(msg('friends.goal.saved', { name: me.username }))).toBeVisible();
 	await ctx.close();

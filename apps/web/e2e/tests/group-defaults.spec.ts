@@ -55,8 +55,8 @@ test('a group admin sets a default; a new member gets it, existing members after
 
 	// The group admin: the group's page → Defaults for new members → Journal off → Save.
 	const kimPage = await signedInPage(browser, baseURL!, kim);
-	await kimPage.goto(`/groups/${group.id}`);
-	await expect(kimPage.getByRole('heading', { name: msg('groups.defaults.heading.group') })).toBeVisible();
+	await kimPage.goto(`/groups/${group.id}/admin/defaults`);
+	await expect(kimPage.getByRole('heading', { name: msg('groups.defaults.heading.group'), exact: true })).toBeVisible();
 	await kimPage.getByRole('combobox', { name: msg('features.journal.title') }).selectOption('off');
 	await kimPage.getByRole('button', { name: msg('groups.defaults.save') }).click();
 	await expect(kimPage.getByRole('status').filter({ hasText: msg('groups.defaults.saved') })).toBeVisible();

@@ -1587,6 +1587,12 @@
 			"owner": "shared"
 		},
 		{
+			"pattern": "GET /api/shared-notes",
+			"access": "user",
+			"token": null,
+			"owner": "workspace"
+		},
+		{
 			"pattern": "GET /api/starter-sets",
 			"access": "public",
 			"token": null,

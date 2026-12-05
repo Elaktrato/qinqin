@@ -110,6 +110,7 @@ test('every main page fits a 360 px phone', async ({ page, learner }) => {
 		// The Community place's tabs and profiles (#364).
 		'/community?tab=shared',
 		'/community/add-friend',
+		'/community/sharing',
 		'/profile',
 		'/profile/edit',
 		'/profile/privacy',
@@ -607,6 +608,8 @@ test('the group pages fit a 360 px phone: a long name and description (#313)', a
 	await admin.call('PUT', `/api/admin/groups/${group.id}/members/${me.id}`, { role: 'groupAdmin', currentPassword: ADMIN.password });
 	await check(page, '/groups');
 	await check(page, `/groups/${group.id}`);
+	// #364 part 2: the group's own pages.
+	for (const sub of ['admin', 'manage', 'invites', 'activity', 'feed', 'class', 'admin/announcements', 'admin/reports']) await check(page, `/groups/${group.id}/${sub}`);
 });
 
 test('the Sign-ups section and its approve dialog fit a 360 px phone: a long name, address and group (#321)', async ({ page, admin }) => {
@@ -651,7 +654,7 @@ test('an announcement banner with a long title and address fits a 360 px phone (
 	});
 	try {
 		await check(page, '/');
-		await expect(page.locator('.announcement-banners section')).toHaveCount(1);
+		await expect(page.getByRole('region', { name: 'x'.repeat(120) })).toHaveCount(1);
 		await check(page, '/announcements');
 	} finally {
 		await admin.call('DELETE', `/api/admin/announcements/${announcement.id}`);

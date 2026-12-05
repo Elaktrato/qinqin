@@ -441,6 +441,7 @@ var maintenanceClasses = map[string]maintClass{
 	// administrator's moderation never wait (like revoking a credential);
 	// unblocking, marking a warning seen and group admins' actions do.
 	"GET /api/entries/{id}/shared-notes": mRead,
+	"GET /api/shared-notes":              mRead,
 	// Dictionary corrections (#333).
 	"POST /api/entries/{id}/corrections":                        mWrite,
 	"GET /api/corrections/mine":                                 mRead,

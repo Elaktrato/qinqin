@@ -30,8 +30,8 @@ afterEach(() => {
 	vi.clearAllMocks();
 });
 
-describe('Assigned to me (#187)', () => {
-	it('lists the assignments with their group, overdue first, and marks one done', async () => {
+describe('Assigned to me (#187; #364 Assigned board)', () => {
+	it('lists what is to do (overdue first) and what is done, each with its group, and marks one done', async () => {
 		vi.mocked(api.myAssignments).mockResolvedValue([
 			base,
 			{ ...base, id: 2, kind: 'courseUnit', target: 'zh-course-mini/hello', title: 'Hello', titles: { en: 'Hello' }, dueDate: null, done: 'auto' },
@@ -39,10 +39,13 @@ describe('Assigned to me (#187)', () => {
 		]);
 		vi.mocked(api.markAssignment).mockResolvedValue({ ...base, done: 'marked' });
 		render(AssignedToMe, { context: ctx.context });
-		expect((await screen.findByRole('link', { name: 'The Fox' })).getAttribute('href')).toBe('/reader');
-		expect(screen.getByRole('link', { name: 'Hello' }).getAttribute('href')).toBe('/courses/zh-course-mini');
-		expect(screen.getAllByRole('link', { name: 'Class 3B' })[0].getAttribute('href')).toBe('/groups/3');
-		expect(screen.getByText('Overdue')).toBeTruthy();
+		const fox = await screen.findByRole('link', { name: /The Fox/ });
+		expect(fox.getAttribute('href')).toBe('/reader');
+		expect(fox.textContent).toContain('Class 3B');
+		expect(fox.textContent).toContain('Overdue');
+		expect(screen.getByRole('link', { name: /Hello/ }).getAttribute('href')).toBe('/courses/zh-course-mini');
+		expect(screen.getByRole('heading', { name: 'To do' })).toBeTruthy();
+		expect(screen.getByRole('heading', { name: 'Done' })).toBeTruthy();
 		expect(screen.getByText('No longer available')).toBeTruthy();
 		await fireEvent.click(screen.getByRole('button', { name: 'Mark The Fox done' }));
 		await waitFor(() => expect(api.markAssignment).toHaveBeenCalledWith(3, 1, true));

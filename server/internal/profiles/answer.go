@@ -18,7 +18,44 @@ type View struct {
 	FriendsSince *string        `json:"friendsSince"`
 	Request      *Request       `json:"request"`
 	Shared       friends.Shared `json:"shared"`
-	Groups       []GroupRef     `json:"groups"`
+	// SharedItems is the Shared part (#364 part 2): null when its audience
+	// keeps it from the viewer.
+	SharedItems *SharedItems `json:"sharedItems"`
+	Groups      []GroupRef   `json:"groups"`
+}
+
+// The Shared part's caps.
+const (
+	SharedDecksMax = 10
+	SharedNotesMax = 5
+)
+
+// SharedDeck is one shared deck on a profile.
+type SharedDeck struct {
+	ID            int64   `json:"id"`
+	Name          string  `json:"name"`
+	Language      string  `json:"language"`
+	Words         int     `json:"words"`
+	RatingAverage float64 `json:"ratingAverage"`
+	RatingCount   int     `json:"ratingCount"`
+}
+
+// SharedNote is one named shared mnemonic on a profile: the word it is on and
+// its votes, never its text (the entry shows it).
+type SharedNote struct {
+	ID       int64  `json:"id"`
+	EntryID  int64  `json:"entryId"`
+	Headword string `json:"headword"`
+	Votes    int    `json:"votes"`
+}
+
+// SharedItems are the decks (newest first, at most SharedDecksMax) and the
+// named mnemonics (most votes first, at most SharedNotesMax, noteCount all of
+// them) a viewer sees of a person.
+type SharedItems struct {
+	Decks     []SharedDeck `json:"decks"`
+	Notes     []SharedNote `json:"notes"`
+	NoteCount int          `json:"noteCount"`
 }
 
 // MineAnswer is GET /api/profile (and PUT /api/profile): the caller's own

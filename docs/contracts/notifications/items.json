@@ -83,7 +83,7 @@
   },
   {
    "kind": "challenge",
-   "push": null,
+   "push": "challenges",
    "members": [
     "subject",
     "detail",
@@ -121,7 +121,8 @@
   "friendRequests",
   "cheers",
   "social",
-  "journal"
+  "journal",
+  "challenges"
  ],
  "list": {
   "route": "GET /api/notifications",

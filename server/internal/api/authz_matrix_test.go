@@ -681,6 +681,7 @@ var authzProbes = map[string][]authzProbe{
 	"POST /api/library/upload":                  {{path: "/api/library/upload", form: map[string]string{"workspace": "{wsB}"}, file: "epub"}},
 	"POST /api/library/import":                  {{path: "/api/library/import", form: map[string]string{"workspace": "{wsB}", "kind": "paste", "text": "你好。", "title": "taken"}}},
 	"GET /api/library/books":                    {{path: "/api/library/books?workspace={wsB}"}},
+	"GET /api/shared-notes":                     {{path: "/api/shared-notes?workspace={wsB}"}},
 	"POST /api/library/sources/{source}/import": {{path: "/api/library/sources/stub/import", body: `{"sourceId":"x1","workspaceId":{wsB}}`}},
 	"POST /api/library/read-next":               {{path: "/api/library/read-next", body: `{"workspace":{wsB},"known":[]}`}},
 	"GET /api/rows":                             {{path: "/api/rows?workspace={wsB}"}},

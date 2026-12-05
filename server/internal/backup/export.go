@@ -811,7 +811,7 @@ func settingsDictionaryIDs(settings json.RawMessage) []int64 {
 // exportProfile is the person's profile (nil when they have neither written
 // one nor set an audience).
 func exportProfile(ctx context.Context, tx *sql.Tx, userID int64) (*AccountProfile, error) {
-	p := AccountProfile{Languages: []string{}, Privacy: ProfilePrivacy{About: "me", Streak: "me", Goal: "me", Week: "me", Course: "me", GroupRequests: true}}
+	p := AccountProfile{Languages: []string{}, Privacy: ProfilePrivacy{About: "me", Streak: "me", Goal: "me", Week: "me", Course: "me", Shared: "me", GroupRequests: true}}
 	found := false
 	var tint sql.NullInt64
 	var langs string
@@ -830,14 +830,15 @@ func exportProfile(ctx context.Context, tx *sql.Tx, userID int64) (*AccountProfi
 	case !errors.Is(err, sql.ErrNoRows):
 		return nil, fmt.Errorf("backup: profile: %w", err)
 	}
-	var about, streak, goal, week, course int64
-	err = tx.QueryRowContext(ctx, `SELECT about, streak, goal, week, course, group_requests <> 0 FROM friend_sharing WHERE user_id = ?`, userID).
-		Scan(&about, &streak, &goal, &week, &course, &p.Privacy.GroupRequests)
+	var about, streak, goal, week, course, shared int64
+	err = tx.QueryRowContext(ctx, `SELECT about, streak, goal, week, course, shared, group_requests <> 0 FROM friend_sharing WHERE user_id = ?`, userID).
+		Scan(&about, &streak, &goal, &week, &course, &shared, &p.Privacy.GroupRequests)
 	switch {
 	case err == nil:
 		found = true
 		p.Privacy.About, p.Privacy.Streak, p.Privacy.Goal = profiles.AudienceOf(about).String(), profiles.AudienceOf(streak).String(), profiles.AudienceOf(goal).String()
 		p.Privacy.Week, p.Privacy.Course = profiles.AudienceOf(week).String(), profiles.AudienceOf(course).String()
+		p.Privacy.Shared = profiles.AudienceOf(shared).String()
 	case !errors.Is(err, sql.ErrNoRows):
 		return nil, fmt.Errorf("backup: profile privacy: %w", err)
 	}

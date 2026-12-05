@@ -39,8 +39,8 @@ test('an importer rates and comments on a shared deck; its author replies', asyn
 	});
 	const rinPage = await ctx.newPage();
 	await rinPage.goto(`/flashcards/shared/${id}`);
-	const stars = rinPage.getByRole('group', { name: msg('flashcards.shared.rating.yours') });
-	await stars.getByRole('button', { name: msg('flashcards.shared.rating.star', { count: 4 }) }).click();
+	const stars = rinPage.getByRole('radiogroup', { name: msg('flashcards.shared.rating.yours') });
+	await stars.getByRole('radio', { name: msg('flashcards.shared.rating.star', { count: 4 }) }).click();
 	await expect(rinPage.getByText(msg('flashcards.shared.rating.count', { count: 1 }), { exact: false })).toBeVisible();
 	const text = `Clear and short ${tag}`;
 	await rinPage.getByRole('button', { name: msg('flashcards.shared.comments.write') }).click();
@@ -57,7 +57,7 @@ test('an importer rates and comments on a shared deck; its author replies', asyn
 
 	// The author sees the rating and replies; the list sorts by rating.
 	await page.goto(`/flashcards/shared/${id}`);
-	await expect(page.getByText(msg('flashcards.shared.rating.summary', { average: 4 }), { exact: false })).toBeVisible();
+	await expect(page.getByRole('img', { name: msg('flashcards.shared.rating.summary', { average: 4 }) })).toBeVisible();
 	await expect(page.getByText(text)).toBeVisible();
 	await page.getByRole('button', { name: msg('flashcards.shared.comments.reply') }).click();
 	const reply = page.getByRole('textbox', { name: msg('flashcards.shared.comments.replyLabel') });
