@@ -21,6 +21,8 @@
 	//   initialFocus  a selector inside to focus first (else the first focusable)
 	//   maxHeight     a lower height cap for this sheet (a CSS length, e.g. '55dvh'); default 85dvh.
 	//                 The content scrolls inside; dragging up never grows the sheet.
+	//   height        a fixed height (a CSS length; the reader's word popup at 55dvh, #362: its actions stay at the
+	//                 same place for every word); also the cap.
 	import type { Snippet } from 'svelte';
 	import { onDestroy } from 'svelte';
 	import { t } from '$lib/i18n';
@@ -37,6 +39,7 @@
 		onprev,
 		initialFocus,
 		maxHeight,
+		height,
 		children
 	}: {
 		open?: boolean;
@@ -50,6 +53,8 @@
 		initialFocus?: string;
 		/** The sheet's height cap (a CSS length; the lookup sheet's 55dvh, #282), else 85dvh. */
 		maxHeight?: string;
+		/** A fixed height (a CSS length), which is also the cap. */
+		height?: string;
 		children?: Snippet;
 	} = $props();
 
@@ -155,7 +160,8 @@
 		class="sheet"
 		class:dragging
 		style:translate={dragY ? `0 ${dragY}px` : undefined}
-		style:--sheet-max-height={maxHeight}
+		style:--sheet-max-height={height ?? maxHeight}
+		style:--sheet-height={height}
 		aria-modal="true"
 		aria-label={label}
 		onclose={dismiss}
@@ -196,6 +202,7 @@
 		box-sizing: border-box;
 		width: 100%;
 		max-width: 40rem;
+		height: var(--sheet-height, auto);
 		max-height: var(--sheet-max-height, 85dvh);
 		margin: 0 auto;
 		padding: 0;
