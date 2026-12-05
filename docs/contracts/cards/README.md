@@ -466,8 +466,9 @@ the microphone is asked for only when a speaking card first needs it). Web: `lib
 - **Done:** when a take ends, or with *Grade without recording* (always offered before a take, so a card without a
   microphone is never stuck). The answer then shows the pitch lines, one line of advice and the meaning. The learner can
   record again and play both after that.
-- **Feedback** (`feedback` cases): `compare` is `model` when the model is a clip (its pitch can be tracked), else
-  `self` (the learner's own line); `judge` is `tones` in a tonal language with a clean toned pinyin reading (each
+- **Feedback** (`feedback` cases): `compare` is `model` when the model is a clip of the installed audio packs (its pitch
+  can be tracked), else `self` (the learner's own line; a voice, AI or device, is not captured); `judge` is `tones` in a tonal language with a clean toned pinyin reading cut into its syllables (run-together pinyin
+  with more tone marks than syllables is not judged) (each
   syllable against the spoken tones after sandhi), `accent` in a kana language with pitch-accent data (#182, the
   downstep), else none. **Advice** (`advice` cases): one line from the analysis, never a grade and no suggestion: the
   first wrong tone with what it sounded like; the tones or the accent right; compare the lines; hard to tell (a failed
