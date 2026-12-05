@@ -87,6 +87,7 @@
 	let marks: Record<number, { focusAnnotation(id: string): Promise<void> } | undefined> = $state({});
 
 	const messages = $derived(conversation?.messages ?? []);
+	const headTitle = $derived(conversation ? conversation.topic || t('journal.talk.untitled') : t('journal.talk.title'));
 	const corrections = $derived(conversationCorrections(messages));
 	const sheetCorrections = $derived(corrections.list.filter((c) => c.state === 'placed'));
 	/** The learner message an annotation (m<seq>a<n>) belongs to. */
@@ -217,7 +218,7 @@
 <div class="conversation-grid">
 	<div class="chat">
 		<PageHead
-			title={conversation?.topic || t(status === 'ready' ? 'journal.talk.untitled' : 'journal.talk.title')}
+			title={headTitle}
 			lang={conversation?.topic ? studyLang : undefined}
 			back={journalHref({ view: 'talk' })}
 			backLabel={t('journal.talk.back')}

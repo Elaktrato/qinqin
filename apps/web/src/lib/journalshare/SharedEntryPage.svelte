@@ -162,7 +162,7 @@
 
 <!-- #362 part 2 (SharedEntry board): the head, who shared it and when, the text with the peer corrections marked,
      Corrections and Comments under section headings; the author's decisions, replies and the tools as quiet text. -->
-<div class="shared-entry">
+<div class="page-body shared-entry">
 	<PageHead
 		title={entry ? entry.title || formatDay(entry.date) : t('journalShare.title')}
 		back="/shared-journal"

@@ -69,7 +69,7 @@
 	{/if}
 {/snippet}
 
-<div class="shared-journal">
+<div class="page-body shared-journal">
 	<PageHead title={t('journalShare.title')} />
 	<p class="muted small">{t('journalShare.intro')}</p>
 	{#if error}<StateNote kind="error" layout="inline" text={error} />{/if}
