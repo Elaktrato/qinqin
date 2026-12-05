@@ -25,10 +25,10 @@ test('switching Stats off hides its pages, section and widgets; switching it on 
 	await expect(bar.getByRole('link')).toHaveText(['Study', 'Read', 'Dictionary', 'Community']);
 	await expect(bar.getByRole('button', { name: 'More' })).toHaveCount(0);
 
-	for (const path of ['/stats', '/stats/week', '/stats/characters']) {
+	for (const path of ['/stats', '/stats/week', '/stats/characters', '/stats/forecast']) {
 		await page.goto(path);
 		await expect(page.getByRole('heading', { level: 1, name: 'Stats are switched off' })).toBeVisible();
-		await expect(page.getByRole('navigation', { name: 'Stats views' })).toHaveCount(0);
+		await expect(page.getByRole('navigation', { name: 'Progress views' })).toHaveCount(0);
 		await expectNoSidewaysScroll(page, path);
 	}
 	await page.getByRole('link', { name: 'Settings → Features' }).click();
@@ -37,8 +37,8 @@ test('switching Stats off hides its pages, section and widgets; switching it on 
 	await expect(page.getByText('Saved', { exact: true })).toBeVisible();
 
 	await page.goto('/stats');
-	await expect(page.getByRole('heading', { level: 1, name: 'Stats' })).toBeVisible();
-	await expect(page.getByRole('navigation', { name: 'Stats views' })).toBeVisible();
+	await expect(page.getByRole('heading', { level: 1, name: 'Progress' })).toBeAttached();
+	await expect(page.getByRole('navigation', { name: 'Progress views' })).toBeVisible();
 	await page.goto('/');
 	await expect(page.locator('[data-widget="activity-heatmap"]')).toHaveCount(1);
 	await expect(page.getByRole('link', { name: 'See the week' })).toBeVisible();
