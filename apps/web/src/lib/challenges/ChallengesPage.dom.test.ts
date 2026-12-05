@@ -3,11 +3,13 @@ import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/sv
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import fx from '../../../../../docs/contracts/challenges/api.json';
 
+vi.mock('$app/navigation', () => ({ goto: vi.fn() }));
 vi.mock('#lib/api/challenges.ts', async (orig) => {
 	const real = await orig<typeof import('#lib/api/challenges.ts')>();
 	return { ...real, loadChallenges: vi.fn(), createChallenge: vi.fn(), setMembersCreate: vi.fn() };
 });
 
+import { goto } from '$app/navigation';
 import * as api from '#lib/api/challenges.ts';
 import ChallengesPage from './ChallengesPage.svelte';
 
@@ -62,6 +64,7 @@ describe('ChallengesPage (#364 Challenges and ChallengeNew boards)', () => {
 				ranking: true
 			})
 		);
+		await waitFor(() => expect(goto).toHaveBeenCalledWith(`/challenges/${fx.list.answer.challenges[0].id}`));
 	});
 
 	it('a failed load says so', async () => {
