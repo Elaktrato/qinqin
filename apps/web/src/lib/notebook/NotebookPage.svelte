@@ -221,6 +221,7 @@
 	.what {
 		display: inline-block;
 		min-width: 3.5rem;
+		max-width: 38vw;
 		font-family: var(--font-hanzi);
 		font-size: var(--font-size-l);
 		overflow-wrap: anywhere;

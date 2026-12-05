@@ -417,7 +417,7 @@ test('a new leech fits a 360 px phone: the note in the session, the summary, the
 			.toEqual(['leech']);
 		await open(page, '/flashcards/cards?leech=1');
 		await page.getByRole('button', { name: msg('flashcards.browse.filtersCount', { count: 1 }), exact: true }).click();
-		await expect(page.getByLabel(msg('flashcards.browse.filter.leech'))).toBeChecked();
+		await expect(page.getByRole('switch', { name: msg('flashcards.browse.filter.leech') })).toBeChecked();
 		await expectNoSidewaysScroll(page, '/flashcards/cards?leech=1 (filters)');
 		await page.keyboard.press('Escape');
 	});
