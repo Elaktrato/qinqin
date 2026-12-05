@@ -530,7 +530,6 @@
 						/>
 						<Field
 							label={t('journal.editor.titleLabel')}
-							hideLabel
 							data-testid="journal-title"
 							lang={studyLanguage}
 							bind:value={title}
@@ -541,7 +540,6 @@
 					</div>
 					<Field
 						label={t('journal.editor.entry')}
-						hideLabel
 						multiline
 						lang={studyLanguage}
 						data-testid="journal-entry"
@@ -570,20 +568,22 @@
 						})
 					: formatNumber(chars)}</p>
 				{#if saveState === 'error'}
-					<Button variant="secondary" onclick={() => void flush()}>{t('journal.editor.save')}</Button>
+					<Button variant="plain" onclick={() => void flush()}>{t('journal.editor.save')}</Button>
 				{/if}
+				<!-- #362 part 2 (JournalEditor board): Review as the one wide primary, the rest as quiet text actions. -->
+				<Button
+					variant="primary"
+					wide
+					onclick={runReview}
+					disabled={reviewing || !reviewGate.enabled}
+					aria-describedby={reviewGate.hint ? 'review-hint' : undefined}
+				>
+					{reviewing ? t('journal.editor.reviewingShort') : t('journal.editor.review')}
+				</Button>
 				<div class="actions">
+					<Button variant="plain" href={journalHref({ view: 'photo' })}>{t('journal.editor.photo')}</Button>
 					<Button
-						variant="primary"
-						onclick={runReview}
-						disabled={reviewing || !reviewGate.enabled}
-						aria-describedby={reviewGate.hint ? 'review-hint' : undefined}
-					>
-						{reviewing ? t('journal.editor.reviewingShort') : t('journal.editor.review')}
-					</Button>
-					<Button variant="secondary" href={journalHref({ view: 'photo' })}>{t('journal.editor.photo')}</Button>
-					<Button
-						variant="secondary"
+						variant="plain"
 						onclick={openIdeas}
 						disabled={!ideasGate.enabled}
 						aria-describedby={ideasGate.hint ? 'ideas-hint' : undefined}
@@ -591,7 +591,7 @@
 						{t('journal.ideas.title')}
 					</Button>
 					{#if review}
-						<Button variant="secondary" onclick={showReview}>
+						<Button variant="plain" onclick={showReview}>
 							{t('journal.margin.corrections', { count: correctionsList.length })}
 						</Button>
 					{/if}
@@ -609,25 +609,27 @@
 					<div class="outdated">
 						<p>{t('journal.editor.outdated')}</p>
 						<Button
-							variant="secondary"
+							variant="plain"
 							onclick={runReview}
 							disabled={reviewing || !reviewGate.enabled}
 						>
 							{t('journal.editor.reviewAgain')}
 						</Button>
-						<Button variant="secondary" onclick={showReview}>
+						<Button variant="plain" onclick={showReview}>
 							{t('journal.margin.corrections', { count: correctionsList.length })}
 						</Button>
 					</div>
 				{/if}
 			{:else if review && anchoring}
-				<h2 bind:this={reviewHeading} tabindex="-1">{t('journal.editor.review')}</h2>
+				<!-- #362 part 2 (JournalReview board): the review of the entry, its corrections in the text, the overall
+				     review under section headings, Edit and Review again as quiet text actions. -->
+				<h2 class="review-title" bind:this={reviewHeading} tabindex="-1">{t('journal.editor.review')}</h2>
 				<p class="meta">{formatDay(date, { dateStyle: 'full' })}{#if title.trim()} · <span lang={studyLanguage}>{title.trim()}</span>{/if}</p>
 				{#if outdated}
 					<div class="outdated">
 						<p>{t('journal.editor.outdated')}</p>
 						<Button
-							variant="secondary"
+							variant="plain"
 							onclick={runReview}
 							disabled={reviewing || !reviewGate.enabled}
 							aria-describedby={reviewGate.hint ? 'review-hint' : undefined}
@@ -637,7 +639,7 @@
 					</div>
 				{/if}
 				{#if phone && sheetCorrections.length > 0}
-					<Button variant="secondary" onclick={() => { openCorrection(sheetCorrections[0].annotation.id); correctionSheet = true; }}>
+					<Button variant="plain" onclick={() => { openCorrection(sheetCorrections[0].annotation.id); correctionSheet = true; }}>
 						{t('journal.sheet.open', { count: sheetCorrections.length })}
 					</Button>
 				{/if}
@@ -669,9 +671,9 @@
 					{t('journal.editor.reviewedAt', { time: formatDate(review.createdAt) })}
 				</p>
 				<div class="actions">
-					<Button variant="secondary" onclick={backToEdit}>{t('journal.editor.edit')}</Button>
+					<Button variant="plain" onclick={backToEdit}>{t('journal.editor.edit')}</Button>
 					{#if !outdated}
-						<Button variant="secondary" onclick={runReview} disabled={reviewing || !reviewGate.enabled}>
+						<Button variant="plain" onclick={runReview} disabled={reviewing || !reviewGate.enabled}>
 							{t('journal.editor.reviewAgain')}
 						</Button>
 					{/if}
@@ -862,8 +864,15 @@
 		font-weight: var(--weight-strong);
 	}
 	.meta {
+		margin: 0;
 		color: var(--readable-muted);
+		font-size: var(--font-size-label);
 		overflow-wrap: anywhere;
+	}
+	.review-title {
+		margin: 0;
+		font-size: var(--font-size-xl);
+		font-weight: var(--weight-heavy);
 	}
 	.hint {
 		color: var(--readable-muted);

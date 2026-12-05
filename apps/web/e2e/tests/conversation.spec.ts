@@ -14,7 +14,7 @@ test('a conversation with the partner is corrected, looked up and saved as an en
 	await page.getByRole('link', { name: 'Talk it through' }).click();
 	await expect(page).toHaveURL(/\/journal\/talk$/);
 	await page.getByRole('textbox', { name: 'Topic (optional)' }).fill('学校');
-	await page.getByRole('combobox', { name: 'Your level' }).selectOption('elementary');
+	await page.getByRole('radio', { name: 'Elementary' }).click();
 	await page.getByRole('button', { name: 'Start' }).click();
 	await expect(page).toHaveURL(/\/journal\/talk\/[0-9a-z]+$/);
 

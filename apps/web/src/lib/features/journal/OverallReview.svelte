@@ -5,6 +5,7 @@
 	import { loadProviderNames } from './providerNames';
 	import type { Review } from './types';
 	import { useSession } from '#lib/context/context.ts';
+	import { SectionHeading } from '#lib/ui/index.ts';
 	const session = useSession();
 
 	let {
@@ -22,17 +23,19 @@
 	);
 </script>
 
+<!-- #362 part 2 (JournalReview board): the summary with a good mark, "What went well" and "Focus next" under section
+     headings, who answered as a small line. -->
 <section class="overall" aria-labelledby="overall-heading">
-	<h3 id="overall-heading">{t('journal.overall.title')}</h3>
-	<p class="summary" lang={explanationLang}>{review.overall.summary}</p>
+	<SectionHeading id="overall-heading" text={t('journal.overall.title')} level={3} />
+	<p class="summary" lang={explanationLang}><span class="mark" aria-hidden="true"></span>{review.overall.summary}</p>
 	{#if review.overall.strengths.length > 0}
-		<h4>{t('journal.overall.strengths')}</h4>
+		<SectionHeading text={t('journal.overall.strengths')} level={4} />
 		<ul>
 			{#each review.overall.strengths as s, i (i)}<li lang={explanationLang}>{s}</li>{/each}
 		</ul>
 	{/if}
 	{#if review.overall.focus.length > 0}
-		<h4>{t('journal.overall.focus')}</h4>
+		<SectionHeading text={t('journal.overall.focus')} level={4} />
 		<ul>
 			{#each review.overall.focus as f, i (i)}<li lang={explanationLang}>{f}</li>{/each}
 		</ul>
@@ -43,23 +46,49 @@
 </section>
 
 <style>
+	.overall {
+		display: grid;
+		gap: var(--space-2);
+	}
+
 	.summary {
+		margin: 0 0 var(--space-2);
+		font-size: var(--font-size-m);
+		font-weight: var(--weight-strong);
 		white-space: pre-wrap;
 		overflow-wrap: anywhere;
 	}
 
-	h4 {
-		margin: 0.75rem 0 0.25rem;
+	.mark {
+		display: inline-block;
+		width: 0.625rem;
+		height: 0.625rem;
+		margin-inline-end: var(--space-2);
+		border-radius: 50%;
+		background: var(--good);
+		vertical-align: 0.1em;
 	}
 
 	ul {
-		margin: 0;
-		padding-left: 1.2rem;
+		margin: 0 0 var(--space-2);
+		padding-inline-start: 1.2rem;
 		overflow-wrap: anywhere;
 	}
 
+	li + li {
+		margin-top: var(--space-1);
+	}
+
 	.meta {
-		font-size: 0.85rem;
+		margin: 0;
+		font-size: var(--font-size-label);
 		color: var(--readable-muted);
+	}
+
+	@media (forced-colors: active) {
+		.mark {
+			forced-color-adjust: none;
+			background: CanvasText;
+		}
 	}
 </style>
