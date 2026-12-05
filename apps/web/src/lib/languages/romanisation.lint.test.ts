@@ -50,7 +50,6 @@ const RENDERERS: readonly string[] = [
 	'lib/features/scripts/ScriptsPracticeRun.svelte',
 	'lib/settings/AppearanceSettings.svelte',
 	'lib/stats/map/CellTip.svelte',
-	'routes/lookups/+page.svelte',
 	'routes/search/+page.svelte'
 ];
 
