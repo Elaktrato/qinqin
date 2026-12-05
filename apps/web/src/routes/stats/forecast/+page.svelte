@@ -153,7 +153,8 @@
 	function axisLabel(day: ForecastDay, i: number, count: number): string {
 		if (day.today) return t('stats.forecast.today');
 		const step = count <= 7 ? 1 : count <= 30 ? 7 : 14;
-		if (i % step !== 0) return '';
+		// A date label is wider than its column: none in the last days, where it would run off the edge.
+		if (i % step !== 0 || (count > 7 && i > count - 8)) return '';
 		return count <= 7 ? formatWeekday(day.day, 'short') : formatDay(day.day, { day: 'numeric', month: 'short' });
 	}
 
@@ -368,8 +369,10 @@
 </LoadState>
 
 <style>
+	/* One column that never grows past the screen: the table scrolls inside its own region. */
 	.forecast {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: var(--space-4);
 	}
 	.numbers {

@@ -40,11 +40,14 @@ test('the map goes by one grading with study levels and the outside switch, save
 	await two.uncheck();
 	await expect(cells).toHaveText(['好']);
 	await expect(one).toBeDisabled();
-	await sheet.getByRole('switch', { name: new RegExp(`Include characters outside ${LIST}`) }).click();
+	const outside = sheet.getByRole('switch', { name: new RegExp(`Include characters outside ${LIST}`) });
+	await outside.click();
+	await expect(outside).toHaveAttribute('aria-checked', 'true');
 	await expectNoSidewaysScroll(page, '/stats/characters with the grading sheet');
 	await sheet.getByRole('button', { name: 'Done' }).click();
 	await expect(sheet).toHaveCount(0);
-	await expect(groups).toHaveText(['Level 1', `Outside ${LIST}`]);
+	// The fixture has no character outside the list, so no Outside group appears.
+	await expect(groups).toHaveText(['Level 1']);
 
 	await expect
 		.poll(async () => {
